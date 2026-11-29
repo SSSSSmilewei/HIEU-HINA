@@ -10,7 +10,7 @@
  */
 import { Database } from "bun:sqlite";
 import { LocalD1 } from "./local-d1";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import worker from "../src/worker/index";
 
@@ -47,7 +47,7 @@ const ASSETS = {
     if (file.startsWith(clientDir) && existsSync(join(file, "index.html")) && path !== "/") {
       if (!url.pathname.endsWith("/")) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 307);
       file = join(file, "index.html");
-    } else if (!file.startsWith(clientDir) || !existsSync(file) || path.endsWith("/")) file = join(clientDir, "index.html");
+    } else if (!file.startsWith(clientDir) || !existsSync(file) || statSync(file).isDirectory() || path.endsWith("/")) file = join(clientDir, "index.html");
     const body = readFileSync(file);
     const type = TYPES[extname(file)] ?? "application/octet-stream";
     const cache = file.includes("/assets/") ? "public, max-age=31536000, immutable" : "no-cache";

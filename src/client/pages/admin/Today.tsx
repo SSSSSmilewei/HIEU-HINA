@@ -56,6 +56,11 @@ export function AdminTodayPage() {
             <div className="bar" aria-hidden="true">
               <i style={{ width: `${data.members ? Math.min(100, (evening.length / data.members) * 100) : 0}%` }} />
             </div>
+            {!!data.onLeave?.length && (
+              <span className="xsmall sub pretty">
+                今天请假 {data.onLeave.length} 人：{data.onLeave.map((l) => l.name).join("、")} · <Link to="/admin/leaves">请假审批</Link>
+              </span>
+            )}
           </div>
           <div className="night-card" style={{ gap: 10 }}>
             <span className="row" style={{ justifyContent: "space-between" }}>

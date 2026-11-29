@@ -46,6 +46,7 @@ const PATHS: Record<string, React.ReactNode> = {
   play: <path d="M8 6.5v11l9-5.5z" fill="currentColor" stroke="none" />,
   terminal: <path d="M5 8l4 4-4 4M11.5 16.5H19" />,
   code: <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />,
+  chart: <path d="M5 20V12M10 20V6M15 20v-9M20 20V9M3.5 20h17" />,
   pencil: <path d="M4 20h4L18.5 9.5l-4-4L4 16zM12.5 7.5l4 4" />,
   flag: <path d="M6 21V4M6 4h11l-2 4 2 4H6" />,
   star: <path d="M12 3.5 14.4 9l5.6.5-4.3 3.7 1.3 5.6L12 15.9l-5 2.9 1.3-5.6L4 9.5 9.6 9z" />,

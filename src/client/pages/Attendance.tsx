@@ -3,6 +3,7 @@ import { addDays } from "../../shared/heatmap";
 import { api, clock, invalidate, longDay, minutesText, shortDay, useApi, weekday } from "../api";
 import { KIND_LABEL, daysText, phaseOf, venueEnd } from "../attendance";
 import { CameraSheet, DoneOverlay } from "../components/Camera";
+import { LeaveCard } from "../components/Leave";
 import { SignatureSheet } from "../components/Signature";
 import { Icon } from "../icons";
 import { navigate, useQuery } from "../router";
@@ -199,6 +200,8 @@ export function AttendancePage() {
               </li>
             </ul>
           </section>
+
+          <LeaveCard />
 
           <section className="card" aria-labelledby="hist-h" style={{ paddingBottom: 8 }}>
             <div className="section-head" style={{ marginBottom: 6 }}>

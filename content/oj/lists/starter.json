@@ -1,0 +1,7 @@
+{
+  "format": "hiana-oj-list@1",
+  "id": "starter",
+  "title": "入门",
+  "description": "第一次刷题从这里开始：读入、输出、分支、循环，再到前缀和、二分查找和栈。每道题都可以用 C、C++、Java 或 Python 作答。",
+  "problems": ["a-plus-b", "leap-year", "reverse-number", "gcd-lcm", "bracket-match", "range-sum", "binary-search"]
+}
