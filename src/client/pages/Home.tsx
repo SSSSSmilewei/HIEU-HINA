@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ITEM_KIND_LABEL } from "../../shared/light";
 import { BlockCards } from "./Blocks";
+import { HomeBanner, HomeBento } from "./HomeBento";
 import { itemHref } from "../library";
 import { overview } from "../../shared/heatmap";
 import { api, clock, daysBetween, longDay, minutesText, mutate, useApi } from "../api";
@@ -126,10 +127,10 @@ function MemberHome({ campus }: { campus: boolean }) {
 
   return (
     <div className="page">
-      <HomeHead today={today} week={cal.data?.week} />
+      <HomeBanner today={today} week={cal.data?.week} next={next.data?.items[0]} heat={heat.data ?? undefined} campus={campus} />
+      <HomeBento today={today} />
 
-
-      <section className="hero" aria-label="今天">
+      <section className="hero" aria-label="最近的学习与签到">
         <Wall grid={grid} />
         <div className="hero-legend glass">
           <span>最近的学习</span>

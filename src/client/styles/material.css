@@ -1032,3 +1032,162 @@
     transform: scale(0.97);
   }
 }
+
+/* ---------- 首页上半部分（Material）：横幅用主色容器、波浪进度、旋转的波浪边装饰；刷题卡用第三色容器和不对称圆角 ---------- */
+
+:root[data-skin="material"] .bento-banner {
+  min-height: 236px;
+  padding: 32px 40px;
+  border: 0;
+  border-radius: 40px;
+  box-shadow: none;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-skin="material"] .bento-banner .eyebrow {
+  color: inherit;
+  opacity: 0.85;
+}
+:root[data-skin="material"] .bento-banner .welcome {
+  font-size: clamp(30px, 4vw, var(--fs-display-sm));
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+:root[data-skin="material"] .bento-progress {
+  color: var(--md-primary);
+}
+:root[data-skin="material"] .bento-progress .small {
+  color: inherit;
+}
+:root[data-skin="material"] .bento-banner .bento-progress {
+  color: var(--md-on-primary-container);
+}
+:root[data-skin="material"] .bento-banner .wave-progress {
+  color: var(--md-primary);
+}
+:root[data-skin="material"] .bento-banner .wave-track {
+  stroke: color-mix(in srgb, var(--md-on-primary-container) 22%, transparent);
+}
+:root[data-skin="material"] .bento-banner .btn-soft {
+  background: color-mix(in srgb, var(--md-on-primary-container) 10%, transparent);
+  color: var(--md-on-primary-container);
+}
+:root[data-skin="material"] .bento-deco {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+:root[data-skin="material"] .bento-deco-a {
+  right: -48px;
+  top: 50%;
+  width: 270px;
+  height: 270px;
+  margin-top: -135px;
+  animation: md-loader-spin 40s linear infinite;
+}
+:root[data-skin="material"] .bento-deco-a path {
+  fill: var(--md-tertiary);
+}
+:root[data-skin="material"] .bento-streak {
+  min-width: 180px;
+  margin-right: 8px;
+  color: var(--md-on-tertiary);
+}
+:root[data-skin="material"] .bento-streak-num {
+  font-size: 84px;
+  font-weight: 800;
+  font-stretch: 125%;
+}
+:root[data-skin="material"] .bento-streak .small {
+  font-weight: 700;
+}
+:root[data-skin="material"] .bento-card {
+  border: 0;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-surface-container-low);
+}
+:root[data-skin="material"] .bento-oj {
+  border-radius: 48px 20px 48px 20px;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+:root[data-skin="material"] .bento-oj .bento-label {
+  color: inherit;
+  opacity: 0.85;
+}
+:root[data-skin="material"] .bento-title {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 800;
+}
+:root[data-skin="material"] .bento-split .btn {
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
+}
+:root[data-skin="material"] .bento-split-main {
+  border-radius: 20px 6px 6px 20px;
+}
+:root[data-skin="material"] .bento-split-more {
+  padding: 0 14px;
+  border-radius: 6px 20px 20px 6px;
+}
+:root[data-skin="material"] .bento-split-more:active:not(:disabled) {
+  border-radius: 20px;
+}
+:root[data-skin="material"] .bento-rank {
+  background: var(--md-surface-container-high);
+}
+:root[data-skin="material"] .bento-rank-num {
+  font-size: 56px;
+  font-weight: 800;
+  font-stretch: 125%;
+  color: var(--md-primary);
+}
+:root[data-skin="material"] .bento-rank-badge {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+:root[data-skin="material"] .bento-rank-list li:first-child .bento-rank-badge {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+:root[data-skin="material"] .bento-q {
+  border-radius: var(--md-shape-lg);
+}
+:root[data-skin="material"] .bento-q:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+:root[data-skin="material"] .bento-q-mark path {
+  fill: var(--md-primary);
+}
+:root[data-skin="material"] .bento-q-mark.answered path {
+  fill: var(--md-tertiary);
+}
+:root[data-skin="material"] .bento-q-mark.resolved path {
+  fill: var(--md-secondary);
+}
+@media (max-width: 599px) {
+  :root[data-skin="material"] .bento-banner {
+    padding: 24px 22px;
+    border-radius: var(--md-shape-xl);
+  }
+  :root[data-skin="material"] .bento-deco-a {
+    width: 180px;
+    height: 180px;
+    top: auto;
+    bottom: -60px;
+    right: -50px;
+    margin-top: 0;
+  }
+  :root[data-skin="material"] .bento-streak {
+    min-width: 0;
+    color: var(--md-on-primary-container);
+  }
+  :root[data-skin="material"] .bento-streak-num {
+    font-size: 48px;
+  }
+}
