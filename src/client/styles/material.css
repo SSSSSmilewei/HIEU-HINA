@@ -7,6 +7,19 @@
  * 颜色和透明度用不回弹的 --md-ease。系统要求「减少动态效果」时一律直接切换。
  */
 
+/*
+ * Roboto Flex（SIL OFL 1.1，https://github.com/googlefonts/roboto-flex）：只取拉丁字母、数字和常用符号，保留字重（100–1000）和宽度（25–151）两个轴，
+ * 其他轴固定在默认值；放在仓库里自己提供（public/fonts/roboto-flex/），不从 Google Fonts 加载。中文仍用更纱黑体。
+ */
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("/fonts/roboto-flex/roboto-flex.woff") format("woff");
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+2010-2027, U+2030-203A, U+2212, U+2190-2193;
+}
+
 :root[data-skin="material"] {
   --md-spring: linear(0, 0.041, 0.139, 0.265, 0.396, 0.523, 0.635, 0.732, 0.81, 0.873, 0.92, 0.955, 0.98, 0.996, 1.006, 1.012, 1.015, 1.015, 1.014, 1.013, 1.011, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1);
   --md-spring-fast: linear(0, 0.073, 0.242, 0.447, 0.645, 0.814, 0.941, 1.026, 1.074, 1.093, 1.092, 1.079, 1.061, 1.041, 1.024, 1.01, 1.001, 0.995, 0.992, 0.991, 0.992, 0.993, 0.995, 0.997, 0.999, 1, 1, 1.001, 1);
@@ -44,6 +57,17 @@
   --r-card: 24px;
   --r-panel: var(--md-shape-xl);
   --r-hero: var(--md-shape-xl);
+
+  /* 拉丁字母和数字用 Roboto Flex，中文落到更纱黑体；设置里换了正文字体就以设置为准 */
+  --font-sans: var(--font-sans-user, "Roboto Flex"), "Sarasa Gothic SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  /* display 两档 */
+  --fs-display-sm: 40px;
+  --fs-display: 50px;
+}
+/* 数字：等宽数字、略宽的字形，大数字更有分量 */
+:root[data-skin="material"] .num {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 112%;
 }
 
 /* 语义变量接到 Material 颜色角色。.md-force-dark 子树要重新声明一次，变量才会取到深色的值 */
