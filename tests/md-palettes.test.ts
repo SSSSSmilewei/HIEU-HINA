@@ -32,6 +32,14 @@ describe("Material 配色", () => {
   test("「做题时总用深色」子树和深色模式同一组颜色", () => {
     for (const p of PALETTES) expect(css).toContain(`:root[data-palette="${p.id}"][data-mode="dark"],\n:root[data-palette="${p.id}"] .md-force-dark {`);
   });
+  test("液态玻璃版：每套预设都有浅深两组基色，去掉的配色已删", () => {
+    const glass = readFileSync(new URL("../src/client/styles/palettes.css", import.meta.url), "utf8");
+    for (const p of PALETTES.filter((x) => x.id !== "hiana")) {
+      expect(glass).toContain(`:root[data-palette="${p.id}"] {`);
+      expect(glass).toContain(`:root[data-palette="${p.id}"][data-mode="dark"] {`);
+    }
+    for (const old of Object.keys(PALETTE_MIGRATION)) expect(glass).not.toContain(`[data-palette="${old}"]`);
+  });
   test("迁移表只指向还在的配色", () => {
     const ids = new Set<string>(PALETTES.map((p) => p.id));
     for (const [from, to] of Object.entries(PALETTE_MIGRATION)) {
