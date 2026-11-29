@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { DEFAULT_PALETTE, MONO_CJK, type MonoCjk, PALETTES, resolvedMode, usePrefs } from "../prefs";
 import { type CustomFont, type FontSlot, exportPalette, parsePalette, saveFontFile } from "../theme";
 import { Dialog, Seg, useDialogClose, useToast } from "../ui";
+import { FontSearchDialog, PaletteSearchDialog } from "./LibrarySearch";
 
 function Tile({ label, active, onClick, children }: { label: string; active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -113,6 +114,7 @@ export function StylePickers() {
 export function PalettePicker() {
   const [prefs, setPrefs] = usePrefs();
   const [importing, setImporting] = useState(false);
+  const [searching, setSearching] = useState(false);
   const mode = resolvedMode(prefs);
   const custom = prefs.custom;
   return (
@@ -132,11 +134,15 @@ export function PalettePicker() {
             <Swatch bg={custom[mode].bg} surface={custom[mode].surface} ink={custom[mode].ink} accent={custom[mode].accent} />
           </Tile>
         )}
+        <button type="button" className="pick-tile pick-add" onClick={() => setSearching(true)}>
+          搜索配色库
+        </button>
         <button type="button" className="pick-tile pick-add" onClick={() => setImporting(true)}>
           + 导入配色
         </button>
       </div>
       {importing && <ImportPalette onClose={() => setImporting(false)} />}
+      {searching && <PaletteSearchDialog onClose={() => setSearching(false)} />}
     </div>
   );
 }
@@ -289,8 +295,9 @@ function FontRow({ slot, label, def }: { slot: FontSlot; label: string; def: str
   const toast = useToast();
   const cur = prefs.fonts[slot] ?? null;
   const system = slot === "mono" ? "ui-monospace" : "system-ui";
-  const kind = !cur ? "default" : cur.family === system && cur.source === "local" ? "system" : "custom";
+  const kind = !cur ? "default" : cur.family === system && cur.source === "local" ? "system" : cur.source === "library" ? "library" : "custom";
   const [editing, setEditing] = useState(false);
+  const [searching, setSearching] = useState(false);
   const set = (f: CustomFont | null) => setPrefs({ fonts: { ...prefs.fonts, [slot]: f } });
   return (
     <div className="stack" style={{ gap: 8 }}>
@@ -302,18 +309,26 @@ function FontRow({ slot, label, def }: { slot: FontSlot; label: string; def: str
         onChange={(v) => {
           if (v === "default") set(null);
           else if (v === "system") set({ family: system, source: "local" });
+          else if (v === "library") setSearching(true);
           else setEditing(true);
         }}
         options={[
           { value: "default" as const, label: def },
           { value: "system" as const, label: "系统" },
-          { value: "custom" as const, label: kind === "custom" && cur ? (cur.label ?? cur.family) : "自定义…" },
+          { value: "library" as const, label: kind === "library" && cur ? (cur.label ?? cur.family) : "字体库…" },
+          { value: "custom" as const, label: kind === "custom" && cur ? cur.family : "自定义…" },
         ]}
       />
+      {kind === "library" && (
+        <button type="button" className="btn btn-quiet btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => setSearching(true)}>
+          在字体库里换一款
+        </button>
+      )}
+      {searching && <FontSearchDialog slot={slot} label={label} onClose={() => setSearching(false)} />}
       {editing && (
         <FontDialog
           label={label}
-          initial={kind === "custom" && cur?.source !== "library" ? cur : null}
+          initial={kind === "custom" ? cur : null}
           onClose={() => setEditing(false)}
           onSave={async (f, file) => {
             if (file) {
