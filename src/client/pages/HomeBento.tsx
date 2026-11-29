@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { pickProblem, streakDays } from "../../shared/homeStats";
-import { type BankProblem, DIFFICULTY_TEXT } from "../../shared/ojBank";
+import type { BankProblem, Difficulty } from "../../shared/ojBank";
 import { itemHref } from "../library";
 import { longDay, useApi } from "../api";
 import type { TitledPin } from "../components/PinRows";
@@ -75,6 +75,9 @@ export function HomeBanner({ today, week, next, heat, campus }: { today?: string
     </section>
   );
 }
+
+/** 和 shared/ojBank 的 DIFFICULTY_TEXT 一样；那个文件带着 zod，首屏不加载它 */
+const DIFFICULTY_TEXT: Record<Difficulty, string> = { easy: "简单", medium: "中等", hard: "困难" };
 
 interface Bank {
   stats: Record<string, { tried: number; solved: number }>;
