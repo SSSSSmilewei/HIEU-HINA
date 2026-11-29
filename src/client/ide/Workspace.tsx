@@ -8,6 +8,8 @@ import { LANGUAGE_LABEL, type Language } from "../../shared/problem";
 import { type Monaco, loadMonaco } from "./monaco";
 import { AiPanel } from "./AiPanel";
 import { EnvDiagramPanel } from "./EnvDiagram";
+import { AntsPlay } from "./AntsPlay";
+import { CatsPlay } from "./CatsPlay";
 import { HogPlay } from "./HogPlay";
 import { SchemeRepl } from "./SchemeRepl";
 import { WwpdPanel } from "./Wwpd";
@@ -22,6 +24,8 @@ import "./ide.css";
 type Mode = "run" | "submit";
 type LeftTab = "statement" | "submissions" | "ai";
 type BottomTab = "result" | "output" | "input" | "play";
+/** 有「试玩」标签的 CS61A 项目 */
+const PLAYABLE = new Set(["hog", "cats", "ants", "scheme"]);
 type Theme = "dark" | "light";
 
 interface Layout {
@@ -113,12 +117,12 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
   /** 预测输出题填的答案：题目编号 → 按顺序的每个空 */
   const [answers, setAnswers] = useState<Record<string, string[]>>(() => readJson(`${DRAFT_PREFIX}${scope}:wwpd`, {}));
   const isWwpd = problem.kind === "wwpd";
-  /** 能在浏览器里试玩的项目（故事 3.3）：Hog 玩一局，Scheme 项目开交互式解释器 */
-  const playKind = source.kind === "assignment" && source.course === "cs61a" && (source.assignment.id === "hog" || source.assignment.id === "scheme") ? source.assignment.id : null;
+  /** 能在浏览器里试玩的项目（故事 3.3）：Hog 玩一局，Cats 打字测速，Ants 蚂蚁大战蜜蜂，Scheme 项目开交互式解释器 */
+  const playKind = source.kind === "assignment" && source.course === "cs61a" && PLAYABLE.has(source.assignment.id) ? source.assignment.id : null;
   const canPlay = playKind !== null;
   /** 试玩用的文件：编辑器里现在的代码（含没提交的草稿），不要测试和网页编辑器的文件 */
   const playFiles = () =>
-    Object.fromEntries(Object.keys(initialFiles).filter((p) => /\.(py|scm)$/.test(p) && !p.startsWith("tests/") && !p.startsWith("editor/")).map((p) => [p, files[p] ?? initialFiles[p] ?? ""]));
+    Object.fromEntries(Object.keys(initialFiles).filter((p) => /\.(py|scm|txt)$/.test(p) && !p.startsWith("tests/") && !p.startsWith("editor/")).map((p) => [p, files[p] ?? initialFiles[p] ?? ""]));
   /** 环境图题：和预测输出题一样不写代码，作答存在 answers 里 */
   const isEnv = problem.kind === "envdiagram";
   useEffect(() => {
@@ -429,7 +433,15 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
             </div>
             <div className="ide-scroll ide-console-body">
               {bottomTab === "play" && canPlay ? (
-                playKind === "hog" ? <HogPlay files={playFiles()} /> : <SchemeRepl files={playFiles()} />
+                playKind === "hog" ? (
+                  <HogPlay files={playFiles()} />
+                ) : playKind === "cats" ? (
+                  <CatsPlay files={playFiles()} />
+                ) : playKind === "ants" ? (
+                  <AntsPlay files={playFiles()} />
+                ) : (
+                  <SchemeRepl files={playFiles()} />
+                )
               ) : bottomTab === "input" ? (
                 <div className="ide-stdin">
                   <label className="ide-check">

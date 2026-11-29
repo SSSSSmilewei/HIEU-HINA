@@ -1758,3 +1758,166 @@ html.ide-dragging * {
     display: none;
   }
 }
+
+/* Cats 试玩（故事 3.3） */
+.ide-input {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--ide-line-strong);
+  border-radius: 3px;
+  background: var(--ide-input);
+  color: inherit;
+  font: inherit;
+}
+.ide-input:focus {
+  outline: 1px solid var(--ide-accent);
+  outline-offset: -1px;
+}
+.ide-cats .ide-hog-scores {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ide-cats-prompt {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--ide-line);
+  border-radius: 3px;
+  background: var(--ide-code-bg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ide-muted);
+}
+.ide-cats-prompt .is-ok {
+  color: var(--ide-ok);
+}
+.ide-cats-prompt .is-bad {
+  color: var(--ide-bad);
+  text-decoration: underline wavy;
+}
+.ide-cats-prompt .is-current {
+  color: var(--ide-strong);
+  background: var(--ide-hover);
+  border-radius: 2px;
+}
+.ide-cats-box {
+  height: auto;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+@media (max-width: 640px) {
+  .ide-cats .ide-hog-scores {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ants 试玩（故事 3.3） */
+.ide-ants-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.ide-ants-stats strong {
+  color: var(--ide-strong);
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+.ide-ants-result {
+  font-weight: 600;
+}
+.ide-ants-result.is-win {
+  color: var(--ide-ok);
+}
+.ide-ants-result.is-lose {
+  color: var(--ide-bad);
+}
+.ide-ants-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ide-ants-pick .ide-chip {
+  cursor: pointer;
+  font-family: inherit;
+  background: transparent;
+  color: inherit;
+}
+.ide-ants-pick .ide-chip.on {
+  border-color: var(--ide-accent);
+  color: var(--ide-accent);
+}
+.ide-ants-pick .ide-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ide-ants-board {
+  display: grid;
+  gap: 4px;
+  overflow-x: auto;
+}
+.ide-ants-base,
+.ide-ants-hive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--ide-muted);
+}
+.ide-ants-base {
+  border-right: 2px solid var(--ide-line-strong);
+}
+.ide-ants-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 64px;
+  padding: 3px;
+  border: 1px solid var(--ide-line);
+  border-radius: 3px;
+  background: var(--ide-code-bg);
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+.ide-ants-cell.is-wet {
+  background: color-mix(in srgb, #3b82f6 16%, var(--ide-code-bg));
+}
+.ide-ants-cell.is-clickable {
+  cursor: pointer;
+}
+.ide-ants-cell.is-clickable:hover {
+  border-color: var(--ide-accent);
+}
+.ide-ants-bug {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ide-ok) 22%, transparent);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.ide-ants-bug.is-bee {
+  background: color-mix(in srgb, #eab308 28%, transparent);
+}
+.ide-ants-bug.is-small {
+  margin-left: 8px;
+  opacity: 0.85;
+}
+.ide-ants-bug.is-hit {
+  outline: 1px solid var(--ide-bad);
+}
+.ide-ants-bug i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  color: var(--ide-muted);
+}
+.ide-hog-log li.is-dead {
+  color: var(--ide-bad);
+}
