@@ -52,6 +52,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/notices", label: "发公告", icon: "edit", match: (p) => p.startsWith("/admin/notices") },
   { to: "/admin/applications", label: "新生报名", icon: "inbox", match: (p) => p.startsWith("/admin/applications") },
   { to: "/admin/members", label: "成员", icon: "users", match: (p) => p.startsWith("/admin/members") },
+  { to: "/admin/oj", label: "卡点看板", icon: "code", match: (p) => p.startsWith("/admin/oj") },
   { to: "/admin/ranking", label: "排行与项目", icon: "chart", match: (p) => p.startsWith("/admin/ranking") },
   { to: "/admin/settings", label: "设置", icon: "sliders", match: (p) => p.startsWith("/admin/settings") },
 ];
