@@ -33,7 +33,35 @@ function Tile({ label, active, onClick, children }: { label: string; active: boo
 
 const abs = (css: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...css });
 
-/** 深浅。 */
+/** 皮肤：Material You（默认）/ 液态玻璃。两套共用同一套页面，只换样式 */
+export function SkinPicker() {
+  const [prefs, setPrefs] = usePrefs();
+  const mode = resolvedMode(prefs);
+  const [bg, surface, ink, accent] = (PALETTES.find((x) => x.id === prefs.palette) ?? PALETTES[0])[mode];
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      <span className="small sub">皮肤</span>
+      <div role="group" aria-label="皮肤" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10 }}>
+        <Tile label="Material You" active={prefs.skin === "material"} onClick={() => setPrefs({ skin: "material" })}>
+          <span style={abs({ inset: 0, background: bg })} />
+          <span style={abs({ left: 0, top: 0, bottom: 0, width: 26, background: `color-mix(in srgb, ${ink} 7%, ${bg})` })} />
+          <span style={abs({ left: 6, top: 8, width: 14, height: 8, borderRadius: 4, background: `color-mix(in srgb, ${accent} 35%, ${bg})` })} />
+          <span style={abs({ left: 34, right: 8, top: 8, height: 22, borderRadius: 14, background: `color-mix(in srgb, ${accent} 28%, ${bg})` })} />
+          <span style={abs({ left: 34, width: 34, bottom: 8, height: 14, borderRadius: 7, background: accent })} />
+          <span style={abs({ right: 8, bottom: 6, width: 18, height: 18, borderRadius: "50% 50% 50% 0", background: `color-mix(in srgb, ${accent} 55%, ${surface})` })} />
+        </Tile>
+        <Tile label="液态玻璃" active={prefs.skin === "glass"} onClick={() => setPrefs({ skin: "glass" })}>
+          <span style={abs({ inset: 0, background: `radial-gradient(circle at 20% 10%, color-mix(in srgb, ${accent} 22%, ${bg}), ${bg} 70%)` })} />
+          <span style={abs({ left: 6, top: 6, bottom: 6, width: 22, borderRadius: 8, background: `color-mix(in srgb, ${surface} 70%, transparent)`, border: `1px solid color-mix(in srgb, ${ink} 10%, transparent)` })} />
+          <span style={abs({ left: 34, right: 8, top: 8, height: 22, borderRadius: 8, background: surface, border: `1px solid color-mix(in srgb, ${ink} 8%, transparent)` })} />
+          <span style={abs({ left: 34, width: 34, bottom: 8, height: 14, borderRadius: 5, background: accent })} />
+        </Tile>
+      </div>
+    </div>
+  );
+}
+
+/** 深浅、对比度（只对 Material You 生效）、做题时总用深色 */
 export function StylePickers() {
   const [prefs, setPrefs] = usePrefs();
   return (
@@ -51,6 +79,31 @@ export function StylePickers() {
             { value: "system" as const, label: "跟随系统" },
           ]}
         />
+      </div>
+      {prefs.skin === "material" && (
+        <div className="stack" style={{ gap: 8 }}>
+          <span className="small sub">对比度</span>
+          <Seg
+            label="对比度"
+            flat
+            value={prefs.contrast}
+            onChange={(c) => setPrefs({ contrast: c })}
+            options={[
+              { value: 0 as const, label: "标准" },
+              { value: 1 as const, label: "中" },
+              { value: 2 as const, label: "高" },
+            ]}
+          />
+        </div>
+      )}
+      <div className="row" style={{ gap: 12, justifyContent: "space-between" }}>
+        <span className="stack" style={{ gap: 2 }}>
+          <span id="ide-dark-l" style={{ fontSize: "var(--fs-md)", fontWeight: 600 }}>
+            做题时总用深色
+          </span>
+          <span className="xsmall sub">刷题、作业台、仓库和测验页面始终使用深色；关闭后与网站的深浅设置保持一致</span>
+        </span>
+        <button type="button" role="switch" className="switch" aria-checked={prefs.ideDark} aria-labelledby="ide-dark-l" onClick={() => setPrefs({ ideDark: !prefs.ideDark })} />
       </div>
     </>
   );
@@ -350,6 +403,7 @@ function FontForm({
 export function AppearancePickers() {
   return (
     <>
+      <SkinPicker />
       <PalettePicker />
       <StylePickers />
       <FontPicker />

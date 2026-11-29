@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../api";
 import { useMe } from "../session";
 import { Spinner } from "../ui";
-import { PalettePicker, StylePickers } from "./Appearance";
+import { PalettePicker, SkinPicker, StylePickers } from "./Appearance";
 import { BrandMark } from "./Shell";
 
 /** 注册成功后的个性化引导：风格与深浅 → 配色 → 昵称。外观改动即时生效，保存在本机。 */
@@ -32,7 +32,7 @@ function finish() {
   }
 }
 
-const STEPS = ["深浅", "配色", "昵称"] as const;
+const STEPS = ["皮肤与深浅", "配色", "昵称"] as const;
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const { me, setMe } = useMe();
@@ -78,7 +78,12 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
         </div>
         <div key={step} className="onb-step stack" style={{ gap: 16 }}>
-          {step === 0 && <StylePickers />}
+          {step === 0 && (
+            <>
+              <SkinPicker />
+              <StylePickers />
+            </>
+          )}
           {step === 1 && <PalettePicker />}
           {step === 2 && (
             <label className="field">
