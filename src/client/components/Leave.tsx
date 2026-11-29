@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { addDays } from "../../shared/heatmap";
-import { LEAVE_AHEAD_DAYS, LEAVE_BACKFILL_DAYS, LEAVE_REASON_MAX, LEAVE_STATUS_TEXT, type LeaveStatus, checkLeaveRange } from "../../shared/leave";
+import { LEAVE_AHEAD_DAYS, LEAVE_REASON_MAX, LEAVE_STATUS_TEXT, type LeaveStatus, checkLeaveRange } from "../../shared/leave";
 import { api, invalidate, longDay, useApi } from "../api";
 import { Icon } from "../icons";
 import { Dialog, Empty, Skeleton, useConfirm, useDialogClose, useToast } from "../ui";
@@ -148,7 +148,7 @@ function LeaveForm({ today, eveningDays, onDone }: { today: string; eveningDays:
             className="input"
             type="date"
             value={from}
-            min={addDays(today, -LEAVE_BACKFILL_DAYS)}
+            min={today}
             max={addDays(today, LEAVE_AHEAD_DAYS)}
             onChange={(e) => {
               setFrom(e.target.value);
@@ -163,7 +163,7 @@ function LeaveForm({ today, eveningDays, onDone }: { today: string; eveningDays:
         </label>
       </div>
       <p className="xsmall sub">
-        {rangeErr ?? "这段时间里的每一次晚自习都会算作请假。"}最多补请 {LEAVE_BACKFILL_DAYS} 天内的假。
+        {rangeErr ?? "这段时间里的每一次晚自习都会算作请假。"}请假要在晚自习之前申请，不能为已经过去的日期补请。
       </p>
       <label className="field">
         请假原因

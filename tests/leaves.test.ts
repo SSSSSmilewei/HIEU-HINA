@@ -16,11 +16,11 @@ describe("请假规则", () => {
   test("日期范围的检查", () => {
     const today = "2026-11-30";
     expect(checkLeaveRange("2026-12-01", "2026-11-30", today, days)).toContain("不能早于");
-    expect(checkLeaveRange("2026-11-20", "2026-11-20", today, days)).toContain("7 天");
+    expect(checkLeaveRange("2026-11-26", "2026-11-30", today, days)).toContain("已经过去");
     expect(checkLeaveRange("2026-12-02", "2026-12-02", today, days)).toContain("没有晚自习");
     expect(checkLeaveRange("2026-12-01", "2027-01-15", today, days)).toContain("31 天");
     expect(checkLeaveRange("2027-03-01", "2027-03-02", today, days)).toContain("60 天");
-    expect(checkLeaveRange("2026-11-26", "2026-12-01", today, days)).toBeNull();
+    expect(checkLeaveRange("2026-11-30", "2026-12-01", today, days)).toBeNull();
   });
   test("未签到名单分成缺勤和已请假", () => {
     const missing = [{ studentNo: "1" }, { studentNo: "2" }, { studentNo: "3" }];
@@ -67,17 +67,21 @@ async function setup() {
 
 describe("请假接口", () => {
   test("申请、审批、签到表显示已请假", async () => {
-    const { call } = await setup();
+    const { env, call } = await setup();
     const today = cnDate(Date.now());
-    const from = addDays(today, -3);
-    const to = addDays(today, -1);
+    const from = today;
+    const to = addDays(today, 2);
 
     expect((await call("guest", "POST", "/api/leaves", { from, to, reason: "感冒发烧" })).status).toBe(401);
     expect((await call("lin", "POST", "/api/leaves", { from, to, reason: "" })).status).toBe(400);
+    // 不补假：过去的日期拒绝
+    const past = await call("lin", "POST", "/api/leaves", { from: addDays(today, -1), to: today, reason: "昨天发烧" });
+    expect(past.status).toBe(400);
+    expect(past.data.error).toContain("已经过去");
     const made = await call("lin", "POST", "/api/leaves", { from, to, reason: "感冒发烧，在宿舍休息" });
     expect(made.status).toBe(200);
     // 重叠的再申请一次：拒绝
-    expect((await call("lin", "POST", "/api/leaves", { from: to, to: today, reason: "还没好" })).status).toBe(409);
+    expect((await call("lin", "POST", "/api/leaves", { from: to, to: addDays(today, 3), reason: "还没好" })).status).toBe(409);
 
     const mine = await call("lin", "GET", "/api/leaves");
     expect(mine.data.leaves).toHaveLength(1);
@@ -98,7 +102,12 @@ describe("请假接口", () => {
     expect(after.data.leaves[0]).toMatchObject({ status: "approved", canCancel: false });
     expect((await call("lin", "POST", `/api/leaves/${made.data.id}/cancel`)).status).toBe(409);
 
-    const report = await call("boss", "GET", `/api/admin/attendance/report?from=${from}&to=${to}`);
+    // 签到表：已批准的请假显示「已请假」（过去的请假接口不让交，直接写进库里）
+    const lin = await env.DB.prepare("SELECT id FROM users WHERE student_no = '250101001'").first<{ id: string }>();
+    await env.DB.prepare("INSERT INTO leaves (id, user_id, from_day, to_day, reason, status, created_at) VALUES ('old', ?, ?, ?, '旧的请假', 'approved', 0)")
+      .bind(lin!.id, addDays(today, -3), addDays(today, -1))
+      .run();
+    const report = await call("boss", "GET", `/api/admin/attendance/report?from=${addDays(today, -3)}&to=${addDays(today, -1)}`);
     expect(report.status).toBe(200);
     expect(report.data.absent).toHaveLength(3);
     for (const a of report.data.absent) {

@@ -16,8 +16,6 @@ export const LEAVE_STATUS_TEXT: Record<LeaveStatus, string> = {
 
 /** 一次最多请多少天（含首尾） */
 export const MAX_LEAVE_SPAN = 31;
-/** 最多补请几天前的假（生病当天没来得及申请） */
-export const LEAVE_BACKFILL_DAYS = 7;
 /** 最多提前多久申请 */
 export const LEAVE_AHEAD_DAYS = 60;
 export const LEAVE_REASON_MAX = 300;
@@ -38,7 +36,8 @@ export function eveningDaysIn(from: string, to: string, eveningDays: number[]): 
 export function checkLeaveRange(from: string, to: string, today: string, eveningDays: number[]): string | null {
   if (to < from) return "结束日期不能早于开始日期";
   if (addDays(from, MAX_LEAVE_SPAN - 1) < to) return `一次最多请 ${MAX_LEAVE_SPAN} 天，时间更长的请分几次申请`;
-  if (from < addDays(today, -LEAVE_BACKFILL_DAYS)) return `只能补请最近 ${LEAVE_BACKFILL_DAYS} 天内的假`;
+  // 不补假（负责人 2026-11-30）：只能为今天和以后的晚自习请假
+  if (from < today) return "不能为已经过去的日期请假，请从今天或以后的日期开始";
   if (to > addDays(today, LEAVE_AHEAD_DAYS)) return `最多提前 ${LEAVE_AHEAD_DAYS} 天申请`;
   if (eveningDaysIn(from, to, eveningDays).length === 0) return "这段时间里没有晚自习，不用请假";
   return null;
