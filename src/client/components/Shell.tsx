@@ -3,6 +3,7 @@ import { useApi } from "../api";
 import { Icon, type IconName } from "../icons";
 import { Link, useLocation } from "../router";
 import { loginHref } from "../session";
+import { lastOj } from "./NavRail";
 import type { AttendanceState, Me } from "../types";
 
 interface NavItem {
@@ -18,21 +19,21 @@ interface NavItem {
   countLabel?: string;
 }
 
-const MEMBER_NAV: NavItem[] = [
+export const MEMBER_NAV: NavItem[] = [
   { to: "/", label: "首页", icon: "home", match: (p) => p === "/" },
   { to: "/courses", label: "学习", icon: "book", match: (p) => p.startsWith("/courses") || p.startsWith("/blocks") || p === "/start" },
   { to: "/oj", label: "刷题", icon: "code", match: (p) => p.startsWith("/oj") },
   { to: "/rank", label: "排行", icon: "chart", match: (p) => p === "/rank" },
   { to: "/checkin", label: "签到", icon: "camera", match: (p) => p.startsWith("/checkin") },
-  { to: "/notices", label: "公告与活动", icon: "megaphone", match: (p) => p.startsWith("/notices") },
+  { to: "/notices", label: "公告与活动", short: "公告", icon: "megaphone", match: (p) => p.startsWith("/notices") },
   { to: "/me", label: "我的", icon: "user", match: (p) => p.startsWith("/me") || p === "/password" },
 ];
 
 /** 协会介绍（含学生成就）：侧边栏单独一组 */
-const ASSOC_NAV: NavItem[] = [{ to: "/about", label: "协会介绍", icon: "flag", match: (p) => p === "/about" }];
+const ASSOC_NAV: NavItem[] = [{ to: "/about", label: "协会介绍", short: "协会", icon: "flag", match: (p) => p === "/about" }];
 
 /** 游客：只有能看的几页，最后一项是登录 */
-const GUEST_NAV: NavItem[] = [
+export const GUEST_NAV: NavItem[] = [
   MEMBER_NAV[0],
   { to: "/about", label: "协会", icon: "flag", match: (p) => p === "/about" },
   MEMBER_NAV[1],
@@ -78,7 +79,12 @@ function NavList({ items, path, label, small }: { items: NavItem[]; path: string
         {items.map((n) => (
           <Link key={n.to} to={n.to} className="nav-item" aria-current={n.match(path) ? "page" : undefined}>
             <Icon name={n.icon} />
-            {n.label}
+            <span className="nav-text">{n.label}</span>
+            {n.short && (
+              <span className="nav-short" aria-hidden="true">
+                {n.short}
+              </span>
+            )}
             {n.dot && <span className="nav-dot" aria-label="晚自习进行中" />}
             {!!n.count && (
               <span className="nav-count num" aria-label={n.countLabel ?? `${n.count} 条待处理`}>
@@ -150,6 +156,11 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
                 <span className="brand-sub">智慧算法网络协会</span>
               </span>
             </Link>
+            {/* Material 皮肤：顶部「继续做题」浮动按钮，跳到上次做题的地址（液态玻璃皮肤不显示） */}
+            <Link to={lastOj()} className="nav-fab" aria-label="继续做题">
+              <Icon name="code" size={22} />
+              <span className="nav-text">继续做题</span>
+            </Link>
             <NavList items={isMember ? member : guest} path={path} label="主导航" />
             <NavList items={ASSOC_NAV} path={path} label="协会" small />
             {isAdmin &&
@@ -157,7 +168,7 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
                 <NavList items={admin} path={path} label="管理" small />
               ) : (
                 // 不在后台时管理只占一项，侧栏不至于太长；宽屏、手机一样
-                <NavList items={[{ to: "/admin", label: "进入后台", icon: "sliders", match: () => false, count: fresh }]} path={path} label="管理" small />
+                <NavList items={[{ to: "/admin", label: "进入后台", short: "后台", icon: "sliders", match: () => false, count: fresh }]} path={path} label="管理" small />
               ))}
             {isMember ? (
               <div className="me-card">

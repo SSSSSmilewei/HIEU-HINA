@@ -1,6 +1,7 @@
 import { lazy, useEffect, useMemo, useState } from "react";
 import { api } from "./api";
 import { playHandoff } from "./handoff";
+import { IdeFrame, rememberOj } from "./components/NavRail";
 import { BrandMark, Shell } from "./components/Shell";
 import { PageContent } from "./components/PageContent";
 import { StartPage } from "./pages/Start";
@@ -167,7 +168,7 @@ export function App() {
     return (
       <MeContext.Provider value={ctx}>
         <PageContent key={path} fallback={<Boot />}>
-          {repoPage ? <RepoPage name={repoPage.name} /> : <ReposPage />}
+          <IdeFrame>{repoPage ? <RepoPage name={repoPage.name} /> : <ReposPage />}</IdeFrame>
         </PageContent>
       </MeContext.Provider>
     );
@@ -177,16 +178,19 @@ export function App() {
     return (
       <MeContext.Provider value={ctx}>
         <PageContent key={path} fallback={<Boot />}>
-          <OjBankPage />
+          <IdeFrame>
+            <OjBankPage />
+          </IdeFrame>
         </PageContent>
       </MeContext.Provider>
     );
   }
   if (ojProblem || hw) {
+    rememberOj(path);
     return (
       <MeContext.Provider value={ctx}>
         <PageContent key={path.split("/").slice(0, 5).join("/")} fallback={<Boot />}>
-          {ojProblem ? <OjWorkspacePage problem={ojProblem.id} /> : <OjWorkspacePage course={hw!.slug} assignment={hw!.assignment} problemId={hw!.problem} />}
+          <IdeFrame>{ojProblem ? <OjWorkspacePage problem={ojProblem.id} /> : <OjWorkspacePage course={hw!.slug} assignment={hw!.assignment} problemId={hw!.problem} />}</IdeFrame>
         </PageContent>
       </MeContext.Provider>
     );

@@ -464,6 +464,12 @@ img {
   transform: translateY(calc(var(--i) * 48px));
   transition: transform var(--t-slow) var(--spring);
 }
+/* 只在 Material 皮肤下显示（styles/material.css）：「继续做题」浮动按钮、收窄时的短名字、做题界面的图标栏 */
+.nav-fab,
+.nav-short,
+.md-rail {
+  display: none;
+}
 .nav-pill[hidden] {
   display: none;
 }
