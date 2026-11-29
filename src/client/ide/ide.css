@@ -1907,3 +1907,11 @@ html.ide-dragging * {
 .ide-hog-log li.is-dead {
   color: var(--ide-bad);
 }
+.ide-judging {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ide-judging .md-loader {
+  color: var(--ide-accent);
+}

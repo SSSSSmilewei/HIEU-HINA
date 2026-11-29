@@ -5,6 +5,7 @@ import { navigate } from "../router";
 import { loginHref, useMe } from "../session";
 import { type JudgeResult, VERDICT_TEXT, type Verdict } from "../../shared/judge";
 import { LANGUAGE_LABEL, type Language } from "../../shared/problem";
+import { MorphLoader } from "../components/MorphLoader";
 import { ideClass, useIdeTheme, useMonacoTheme } from "./ideTheme";
 import { type Monaco, loadMonaco } from "./monaco";
 import { AiPanel } from "./AiPanel";
@@ -449,7 +450,10 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
               ) : error ? (
                 <div className="ide-error">{error}</div>
               ) : busy ? (
-                <div className="ide-muted ide-pad">{busy === "run" ? "正在运行…" : "正在判题…"}</div>
+                <div className="ide-muted ide-pad ide-judging" role="status">
+                  <MorphLoader size={32} label={busy === "run" ? "正在运行" : "正在判题"} />
+                  {busy === "run" ? "正在运行…" : "正在判题…"}
+                </div>
               ) : !result ? (
                 <div className="ide-muted ide-pad">点「运行」用公开用例试一试；点「提交」跑全部用例（包括隐藏用例）。快捷键 Ctrl+Enter / Ctrl+Shift+Enter。</div>
               ) : bottomTab === "output" ? (
