@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, relativeTime } from "../api";
+import { type IdeTheme, ideClass, useIdeTheme, useMonacoTheme } from "../ide/ideTheme";
 import { type Monaco, loadMonaco } from "../ide/monaco";
 import { monacoLanguage } from "../ide/types";
 import { navigate } from "../router";
@@ -13,8 +14,7 @@ import "../ide/ide.css";
  * 数据都从 /api/git/* 读，平台不另存。
  */
 
-export type Theme = "dark" | "light";
-const THEME_KEY = "hiana.ide.theme";
+export type Theme = IdeTheme;
 const LEFT_KEY = "hiana.repo.left";
 const MIN_LEFT = 0.14;
 const MAX_LEFT = 0.5;
@@ -71,13 +71,6 @@ interface CommitDetail extends CommitBrief {
   diffTruncated: boolean;
 }
 
-export function readTheme(): Theme {
-  try {
-    return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
-  } catch {
-    return "dark";
-  }
-}
 function readLeft(): number {
   try {
     const v = Number(localStorage.getItem(LEFT_KEY));
@@ -94,12 +87,11 @@ function save(key: string, value: string) {
   }
 }
 
-export function useIdeShell(theme: Theme) {
+export function useIdeShell() {
   useEffect(() => {
     document.documentElement.classList.add("ide-open");
     return () => document.documentElement.classList.remove("ide-open");
   }, []);
-  useEffect(() => save(THEME_KEY, theme), [theme]);
 }
 
 function sizeText(bytes: number): string {
@@ -117,7 +109,7 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-export function TopBar({ crumbs, theme, setTheme, children, sub = "仓库", home = "/me" }: { crumbs: React.ReactNode; theme: Theme; setTheme: (t: Theme) => void; children?: React.ReactNode; sub?: string; home?: string }) {
+export function TopBar({ crumbs, children, sub = "仓库", home = "/me" }: { crumbs: React.ReactNode; children?: React.ReactNode; sub?: string; home?: string }) {
   return (
     <header className="ide-top">
       <a className="ide-brand" href={home} onClick={(e) => (e.preventDefault(), navigate(home))} title="回到平台">
@@ -129,9 +121,6 @@ export function TopBar({ crumbs, theme, setTheme, children, sub = "仓库", home
       </nav>
       <div className="ide-tools">
         {children}
-        <button className="ide-icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} title={theme === "dark" ? "切换为浅色" : "切换为深色"} aria-label="切换深浅色">
-          {theme === "dark" ? "☀" : "☾"}
-        </button>
       </div>
     </header>
   );
@@ -164,8 +153,8 @@ function CopyField({ label, value }: { label: string; value: string }) {
 
 export function ReposPage() {
   useTitle("我的仓库");
-  const [theme, setTheme] = useState<Theme>(readTheme);
-  useIdeShell(theme);
+  const theme = useIdeTheme();
+  useIdeShell();
   const [data, setData] = useState<RepoList | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -174,8 +163,8 @@ export function ReposPage() {
   const sample = data?.repos[0];
 
   return (
-    <div className="ide" data-ide-theme={theme}>
-      <TopBar crumbs={<span>我的仓库</span>} theme={theme} setTheme={setTheme} />
+    <div className={ideClass(theme)} data-ide-theme={theme}>
+      <TopBar crumbs={<span>我的仓库</span>} />
       <div className="ide-scroll repo-page">
         <div className="repo-wrap">
           {error && <div className="ide-error">{error}</div>}
@@ -428,8 +417,8 @@ type View = { kind: "code" } | { kind: "history" } | { kind: "commit"; sha: stri
 
 export function RepoPage({ name }: { name: string }) {
   useTitle(`仓库 ${name}`);
-  const [theme, setTheme] = useState<Theme>(readTheme);
-  useIdeShell(theme);
+  const theme = useIdeTheme();
+  useIdeShell();
   const [repo, setRepo] = useState<RepoDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [left, setLeft] = useState(readLeft);
@@ -477,8 +466,8 @@ export function RepoPage({ name }: { name: string }) {
   );
 
   return (
-    <div className="ide" data-ide-theme={theme}>
-      <TopBar crumbs={crumbs} theme={theme} setTheme={setTheme}>
+    <div className={ideClass(theme)} data-ide-theme={theme}>
+      <TopBar crumbs={crumbs}>
         {repo && (
           <>
             <button className="ide-btn" onClick={() => void toggleVisibility()} title="切换仓库的可见范围">
@@ -759,7 +748,6 @@ function CodeView({ path, value, theme }: { path: string; value: string; theme: 
       renderWhitespace: "selection",
       padding: { top: 8 },
       stickyScroll: { enabled: false },
-      theme: theme === "dark" ? "vs-dark" : "vs",
     });
     return () => {
       ed.dispose();
@@ -768,9 +756,7 @@ function CodeView({ path, value, theme }: { path: string; value: string; theme: 
     // 主题在下一个 effect 里换，不重建编辑器
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [monaco, path, value]);
-  useEffect(() => {
-    monaco?.editor.setTheme(theme === "dark" ? "vs-dark" : "vs");
-  }, [monaco, theme]);
+  useMonacoTheme(monaco, theme);
   if (failed) return <pre className="ide-pre repo-plain">{value}</pre>;
   return (
     <div className="ide-editor-body">

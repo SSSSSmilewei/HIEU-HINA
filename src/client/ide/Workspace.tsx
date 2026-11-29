@@ -5,6 +5,7 @@ import { navigate } from "../router";
 import { loginHref, useMe } from "../session";
 import { type JudgeResult, VERDICT_TEXT, type Verdict } from "../../shared/judge";
 import { LANGUAGE_LABEL, type Language } from "../../shared/problem";
+import { ideClass, useIdeTheme, useMonacoTheme } from "./ideTheme";
 import { type Monaco, loadMonaco } from "./monaco";
 import { AiPanel } from "./AiPanel";
 import { EnvDiagramPanel } from "./EnvDiagram";
@@ -34,7 +35,6 @@ interface Layout {
 }
 
 const LAYOUT_KEY = "hiana.ide.layout";
-const THEME_KEY = "hiana.ide.theme";
 const FONT_KEY = "hiana.ide.font";
 const DRAFT_PREFIX = "hiana.ide.draft:";
 const LANG_PREFIX = "hiana.ide.lang:";
@@ -102,7 +102,7 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
   const [openTabs, setOpenTabs] = useState<string[]>(() => [focusFile]);
 
   const [layout, setLayout] = useState<Layout>(() => readJson(LAYOUT_KEY, DEFAULT_LAYOUT));
-  const [theme, setTheme] = useState<Theme>(() => (readString(THEME_KEY) === "light" ? "light" : "dark"));
+  const theme = useIdeTheme();
   const [fontSize, setFontSize] = useState(() => Number(readString(FONT_KEY)) || DEFAULT_FONT);
   const [leftTab, setLeftTab] = useState<LeftTab>("statement");
   const [bottomTab, setBottomTab] = useState<BottomTab>("result");
@@ -148,7 +148,6 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
   }, [files, scope, editableAll, initialFiles]);
 
   useEffect(() => writeString(LAYOUT_KEY, JSON.stringify(layout)), [layout]);
-  useEffect(() => writeString(THEME_KEY, theme), [theme]);
   useEffect(() => writeString(FONT_KEY, String(fontSize)), [fontSize]);
   useEffect(() => writeString(LANG_PREFIX + scope, lang), [lang, scope]);
 
@@ -231,7 +230,7 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
   const back = source.kind === "assignment" ? `/courses/${source.course}` : "/oj";
 
   return (
-    <div className="ide" data-ide-theme={theme} style={{ ["--ide-font-size" as string]: `${fontSize}px` }}>
+    <div className={ideClass(theme)} data-ide-theme={theme} style={{ ["--ide-font-size" as string]: `${fontSize}px` }}>
       <header className="ide-top">
         <a className="ide-brand" href={back} onClick={(e) => (e.preventDefault(), navigate(back))} title="返回">
           <span className="ide-brand-mark">HI·NA</span>
@@ -286,9 +285,6 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
               </option>
             ))}
           </select>
-          <button className="ide-icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} title={theme === "dark" ? "浅色" : "深色"} aria-label="切换深浅色">
-            {theme === "dark" ? "☀" : "☾"}
-          </button>
         </div>
       </header>
 
@@ -622,9 +618,7 @@ function Editor(props: {
     if (model && model.getValue() !== props.value) model.pushEditOperations([], [{ range: model.getFullModelRange(), text: props.value }], () => null);
   }, [props.value]);
 
-  useEffect(() => {
-    monaco?.editor.setTheme(props.theme === "dark" ? "vs-dark" : "vs");
-  }, [monaco, props.theme]);
+  useMonacoTheme(monaco, props.theme);
   useEffect(() => {
     editor.current?.updateOptions({ fontSize: props.fontSize });
   }, [monaco, props.fontSize]);

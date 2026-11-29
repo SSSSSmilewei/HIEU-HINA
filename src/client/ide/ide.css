@@ -15,24 +15,26 @@ html.ide-dragging * {
 }
 
 .ide {
-  --ide-bg: #1e1e1e;
-  --ide-pane: #181818;
-  --ide-top: #141414;
-  --ide-tabbar: #1f1f1f;
-  --ide-tab-on: #1e1e1e;
-  --ide-line: #2b2b2b;
-  --ide-line-strong: #3c3c3c;
-  --ide-text: #d4d4d4;
-  --ide-strong: #f0f0f0;
-  --ide-muted: #8a8a8a;
-  --ide-hover: #2a2d2e;
-  --ide-input: #252526;
-  --ide-accent: #3794ff;
+  /* 颜色都从配色的 Material 颜色角色（--md-*，md-palettes.css）推导，跟着「外观」里的配色变；
+     深色时根元素带 md-force-dark（「做题时总用深色」或网站是深色）。状态色（通过、出错、警告）单独写 */
+  --ide-bg: var(--md-surface-container-low);
+  --ide-pane: var(--md-surface-container-low);
+  --ide-top: var(--md-surface-container);
+  --ide-tabbar: var(--md-surface-container);
+  --ide-tab-on: var(--md-surface-container-low);
+  --ide-line: color-mix(in srgb, var(--md-outline-variant) 70%, transparent);
+  --ide-line-strong: var(--md-outline-variant);
+  --ide-text: var(--md-on-surface);
+  --ide-strong: var(--md-on-surface);
+  --ide-muted: var(--md-on-surface-variant);
+  --ide-hover: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+  --ide-input: var(--md-surface-container-highest);
+  --ide-accent: var(--md-primary);
   --ide-ok: #2cbb5d;
-  --ide-bad: #f14c4c;
+  --ide-bad: var(--md-error);
   --ide-warn: #ffa116;
-  --ide-info: #b180d7;
-  --ide-code-bg: #252526;
+  --ide-info: var(--md-tertiary);
+  --ide-code-bg: var(--md-surface-container);
   --ide-ui: 13px;
   position: fixed;
   inset: 0;
@@ -47,24 +49,8 @@ html.ide-dragging * {
   color-scheme: dark;
 }
 .ide[data-ide-theme="light"] {
-  --ide-bg: #ffffff;
-  --ide-pane: #ffffff;
-  --ide-top: #f3f3f3;
-  --ide-tabbar: #f3f3f3;
-  --ide-tab-on: #ffffff;
-  --ide-line: #e5e5e5;
-  --ide-line-strong: #d0d0d0;
-  --ide-text: #262626;
-  --ide-strong: #111111;
-  --ide-muted: #6e6e6e;
-  --ide-hover: #e8e8e8;
-  --ide-input: #ffffff;
-  --ide-accent: #0066cc;
-  --ide-ok: #1a8f3e;
-  --ide-bad: #d73a3a;
-  --ide-warn: #c76a00;
-  --ide-info: #7a4fb0;
-  --ide-code-bg: #f5f5f5;
+  --ide-ok: #1a7f37;
+  --ide-warn: #a85a00;
   color-scheme: light;
 }
 .ide *,

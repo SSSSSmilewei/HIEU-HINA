@@ -4,6 +4,7 @@ import { navigate } from "../router";
 import { loginHref, useMe } from "../session";
 import type { Exam, ExamAnswer, ExamAnswers, ExamQuestion, PublicExam } from "../../shared/exam";
 import "../ide/ide.css";
+import { ideClass, useIdeTheme } from "../ide/ideTheme";
 
 /**
  * 限时测验（故事 3.5）：/courses/:slug/exam/:id。和作业台同一套深色外观。
@@ -67,6 +68,7 @@ const fmt = (ms: number) => {
 };
 
 export function ExamPage({ course, id }: { course: string; id: string }) {
+  const theme = useIdeTheme();
   const { me } = useMe();
   const [meta, setMeta] = useState<Meta | null>(null);
   const [paper, setPaper] = useState<Paper | null>(null);
@@ -181,13 +183,13 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
 
   if (!meta)
     return (
-      <div className="ide" data-ide-theme="dark">
+      <div className={ideClass(theme)} data-ide-theme={theme}>
         <div className="ide-pad ide-muted">{error ?? "加载中…"}</div>
       </div>
     );
 
   return (
-    <div className="ide" data-ide-theme="dark">
+    <div className={ideClass(theme)} data-ide-theme={theme}>
       <header className="ide-top">
         <a className="ide-brand" href={back} onClick={(e) => (e.preventDefault(), (!active || confirm("测验还在计时，离开页面不会暂停。确定离开？")) && navigate(back))} title="返回课程">
           <span className="ide-brand-mark">HI·NA</span>

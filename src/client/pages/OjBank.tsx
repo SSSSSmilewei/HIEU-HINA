@@ -4,7 +4,8 @@ import { navigate, useLocation } from "../router";
 import { useMe } from "../session";
 import { useTitle } from "../ui";
 import { allTags, type BankProblem, DIFFICULTY_TEXT, type Difficulty, filterProblems, formatRate, passRate, type ProblemList, type ProblemStat, type StatusFilter } from "../../shared/ojBank";
-import { readTheme, type Theme, TopBar, useIdeShell } from "./Repos";
+import { ideClass, useIdeTheme } from "../ide/ideTheme";
+import { TopBar, useIdeShell } from "./Repos";
 import "../ide/ide.css";
 
 /**
@@ -27,8 +28,8 @@ export function OjBankPage() {
   useTitle("刷题");
   const { me } = useMe();
   const loggedIn = !!me.role;
-  const [theme, setTheme] = useState<Theme>(readTheme);
-  useIdeShell(theme);
+  const theme = useIdeTheme();
+  useIdeShell();
   const { search } = useLocation();
   const listId = new URLSearchParams(search).get("list") ?? "";
   const [index, setIndex] = useState<Index | null>(null);
@@ -57,8 +58,8 @@ export function OjBankPage() {
   const filtered = !!(q.trim() || difficulty || tag || status !== "all");
 
   return (
-    <div className="ide" data-ide-theme={theme}>
-      <TopBar crumbs={<span>{list ? list.title : "题库"}</span>} theme={theme} setTheme={setTheme} sub="刷题" home="/" />
+    <div className={ideClass(theme)} data-ide-theme={theme}>
+      <TopBar crumbs={<span>{list ? list.title : "题库"}</span>} sub="刷题" home="/" />
       <div className="ide-scroll">
         <div className="oj-bank">
           <aside className="oj-lists" aria-label="题单">

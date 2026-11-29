@@ -865,3 +865,106 @@
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
 }
+
+/* ---------- 做题界面（Material 皮肤）：三块面板是圆角容器，中间有拖动把手；液态玻璃皮肤下保持直角密集样式 ---------- */
+
+:root[data-skin="material"] .ide {
+  --ide-bg: var(--md-surface-dim);
+  --ide-top: var(--md-surface-dim);
+  background: var(--md-surface-dim);
+}
+:root[data-skin="material"] .ide-frame .md-rail {
+  background: var(--md-surface-dim);
+}
+:root[data-skin="material"] .ide-top {
+  border-bottom: 0;
+}
+:root[data-skin="material"] .ide-main {
+  grid-template-columns: var(--ide-left) 8px minmax(0, 1fr);
+  padding: 0 8px 8px;
+}
+:root[data-skin="material"] .ide-right {
+  grid-template-rows: var(--ide-editor) 8px minmax(0, 1fr);
+}
+:root[data-skin="material"] .ide-main .ide-pane {
+  border-radius: 24px;
+  overflow: hidden;
+  animation: md-pane-in 640ms var(--md-spring) both;
+}
+:root[data-skin="material"] .ide-right > .ide-pane:first-child {
+  animation-delay: 60ms;
+}
+:root[data-skin="material"] .ide-right > .ide-pane:last-child {
+  animation-delay: 120ms;
+}
+@keyframes md-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+:root[data-skin="material"] .ide-split {
+  position: relative;
+  background: transparent;
+}
+:root[data-skin="material"] .ide-split::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 2px;
+  background: var(--md-outline);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 200ms var(--md-ease),
+    width 420ms var(--md-spring-fast),
+    height 420ms var(--md-spring-fast);
+}
+:root[data-skin="material"] .ide-split-x::after {
+  width: 4px;
+  height: 48px;
+}
+:root[data-skin="material"] .ide-split-y::after {
+  width: 48px;
+  height: 4px;
+}
+:root[data-skin="material"] .ide-split:hover {
+  background: transparent;
+}
+:root[data-skin="material"] .ide-split:hover::after {
+  background: var(--md-on-surface);
+}
+:root[data-skin="material"] .ide-split-x:active::after {
+  width: 6px;
+  height: 64px;
+}
+:root[data-skin="material"] .ide-split-y:active::after {
+  width: 64px;
+  height: 6px;
+}
+:root[data-skin="material"] .ide-btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
+  border-color: var(--md-outline-variant);
+  background: transparent;
+  font-weight: 600;
+  transition:
+    border-radius 420ms var(--md-spring-fast),
+    transform 420ms var(--md-spring-fast),
+    background-color 200ms var(--md-ease);
+}
+:root[data-skin="material"] .ide-btn:active:not(:disabled) {
+  border-radius: var(--md-shape-sm);
+  transform: scale(0.95);
+}
+:root[data-skin="material"] .ide-btn-primary {
+  background: var(--md-primary);
+  border-color: var(--md-primary);
+  color: var(--md-on-primary) !important;
+}
+:root[data-skin="material"] .ide-btn-primary:hover:not(:disabled) {
+  background: var(--md-primary);
+  filter: none;
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--md-on-primary) var(--md-state-hover), transparent);
+}
