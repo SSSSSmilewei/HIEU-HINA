@@ -77,7 +77,7 @@ function NavList({ items, path, label, small }: { items: NavItem[]; path: string
       <div className="nav-items">
         <span className="nav-pill" aria-hidden="true" hidden={i < 0} style={{ "--i": i } as React.CSSProperties} />
         {items.map((n) => (
-          <Link key={n.to} to={n.to} className="nav-item" aria-current={n.match(path) ? "page" : undefined}>
+          <Link key={n.to} to={n.to} className="nav-item" aria-current={n.match(path) ? "page" : undefined} vt={n.to === "/oj" ? "oj-hero" : undefined}>
             <Icon name={n.icon} />
             <span className="nav-text">{n.label}</span>
             {n.short && (
@@ -157,7 +157,7 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
               </span>
             </Link>
             {/* Material 皮肤：顶部「继续做题」浮动按钮，跳到上次做题的地址（液态玻璃皮肤不显示） */}
-            <Link to={lastOj()} className="nav-fab" aria-label="继续做题">
+            <Link to={lastOj()} className="nav-fab" aria-label="继续做题" vt="oj-hero">
               <Icon name="code" size={22} />
               <span className="nav-text">继续做题</span>
             </Link>

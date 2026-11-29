@@ -968,3 +968,43 @@
   filter: none;
   box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--md-on-primary) var(--md-state-hover), transparent);
 }
+
+/* ---------- 过渡：主界面 ⇄ 做题界面（浏览器的视图过渡；不支持的浏览器直接切换） ----------
+ * 点「继续做题」或侧栏「刷题」：被点的按钮「长」成整块做题区（oj-hero），侧栏收成图标栏（nav），做题界面的面板错开进场。
+ * 返回首页：图标栏展开回侧栏，首页内容浮现。弹簧只越过终点约 1.5%。 */
+
+:root[data-skin="material"] .sidebar-inner {
+  view-transition-name: nav;
+}
+:root[data-skin="material"] .ide {
+  view-transition-name: oj-hero;
+}
+:root[data-skin="material"]::view-transition-group(nav),
+:root[data-skin="material"]::view-transition-group(oj-hero) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--md-spring);
+}
+:root[data-skin="material"]::view-transition-old(nav),
+:root[data-skin="material"]::view-transition-new(nav) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+:root[data-skin="material"]::view-transition-old(oj-hero) {
+  animation: 140ms var(--md-ease-out) both fade-out;
+}
+:root[data-skin="material"]::view-transition-new(oj-hero) {
+  animation: 320ms var(--md-ease) 120ms both fade-in;
+}
+:root[data-skin="material"]::view-transition-old(root) {
+  animation: 180ms var(--md-ease-out) both fade-out;
+}
+:root[data-skin="material"]::view-transition-new(root) {
+  animation: 620ms var(--md-spring) 200ms both md-page-in;
+}
+@keyframes md-page-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
