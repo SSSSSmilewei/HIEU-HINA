@@ -33,6 +33,7 @@ const LevelMapPage = lazy(() => import("./pages/LevelMap").then((m) => ({ defaul
 const OjWorkspacePage = lazy(() => import("./pages/OjWorkspace").then((m) => ({ default: m.OjWorkspacePage })));
 const RankingPage = lazy(() => import("./pages/Ranking").then((m) => ({ default: m.RankingPage })));
 const AdminRankingPage = lazy(() => import("./pages/admin/Ranking").then((m) => ({ default: m.AdminRankingPage })));
+const AdminLeavesPage = lazy(() => import("./pages/admin/Leaves").then((m) => ({ default: m.AdminLeavesPage })));
 const OjBankPage = lazy(() => import("./pages/OjBank").then((m) => ({ default: m.OjBankPage })));
 const SeaMapPage = lazy(() => import("./pages/SeaMap").then((m) => ({ default: m.SeaMapPage })));
 const ExamPage = lazy(() => import("./pages/ExamPage").then((m) => ({ default: m.ExamPage })));
@@ -126,6 +127,7 @@ export function App() {
     else if (path === "/admin/pins") page = <AdminPinsPage />;
     else if (path === "/admin/applications") page = <AdminApplicationsPage />;
     else if (path === "/admin/ranking") page = <AdminRankingPage />;
+    else if (path === "/admin/leaves") page = <AdminLeavesPage />;
     else page = <Redirect to="/admin" />;
   } else if (path === "/") page = <HomePage />;
   else if (path === "/start") page = <StartPage />;

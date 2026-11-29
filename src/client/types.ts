@@ -147,6 +147,8 @@ export interface AdminToday {
   isEveningDay: boolean;
   code: string;
   members: number;
+  /** 今天请假已批准的人（2026-11-30 起） */
+  onLeave?: { name: string; studentNo: string }[];
   records: {
     id: string;
     kind: AttendanceKind;

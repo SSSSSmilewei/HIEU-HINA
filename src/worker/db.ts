@@ -538,6 +538,25 @@ export const MIGRATIONS: string[][] = [
     )`,
     `CREATE INDEX IF NOT EXISTS project_milestones_by_user ON project_milestones(user_id)`,
   ],
+  // v24：晚自习请假（故事 6.1）。一次申请一段日期（from_day 到 to_day，含首尾），可附一张证明图片；
+  // status 是 pending / approved / rejected / cancelled，reply 是管理者的说明
+  [
+    `CREATE TABLE IF NOT EXISTS leaves (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      from_day TEXT NOT NULL,
+      to_day TEXT NOT NULL,
+      reason TEXT NOT NULL,
+      photo TEXT,
+      status TEXT NOT NULL DEFAULT 'pending',
+      reply TEXT NOT NULL DEFAULT '',
+      reviewed_by TEXT,
+      reviewed_at INTEGER,
+      created_at INTEGER NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS leaves_by_user ON leaves(user_id, from_day)`,
+    `CREATE INDEX IF NOT EXISTS leaves_by_status ON leaves(status, created_at)`,
+  ],
 ];
 
 // 每个数据库连接只迁移一次（Worker 里通常只有一个；测试里每个用例一个内存库）

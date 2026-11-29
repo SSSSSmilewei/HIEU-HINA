@@ -31,8 +31,9 @@ interface Report {
   kind: "evening" | "venue" | null;
   rule: { days: number[]; window: [string, string] };
   records: ReportRecord[];
-  people: { studentNo: string; name: string; className: string; evening: number; venue: number; minutes: number }[];
-  absent: { day: string; names: string[] }[];
+  people: { studentNo: string; name: string; className: string; evening: number; venue: number; minutes: number; leave?: number }[];
+  /** names：缺勤；leave：没来但请假已批准（2026-11-30 起） */
+  absent: { day: string; names: string[]; leave?: string[] }[];
 }
 
 const KIND = { evening: "晚自习", venue: "大创场地" };
@@ -78,6 +79,7 @@ export function ReportPage() {
   // 场地签到 2026-11 起取消，只有这段时间里有旧的场地记录时才显示场地一列
   const venueCol = data.kind === "venue" || (data.kind !== "evening" && data.records.some((r) => r.kind === "venue"));
   const kindCol = !data.kind && venueCol;
+  const leaveCol = data.kind !== "venue" && data.people.some((p) => p.leave);
 
   return (
     <div className="page report-page">
@@ -123,6 +125,7 @@ export function ReportPage() {
                 <th>班级</th>
                 {data.kind !== "venue" && <th>晚自习</th>}
                 {venueCol && <th>场地</th>}
+                {leaveCol && <th>请假</th>}
                 <th>累计时长</th>
               </tr>
             </thead>
@@ -134,6 +137,7 @@ export function ReportPage() {
                   <td>{p.className}</td>
                   {data.kind !== "venue" && <td className="num">{p.evening} 次</td>}
                   {venueCol && <td className="num">{p.venue} 次</td>}
+                  {leaveCol && <td className="num">{p.leave ? `${p.leave} 次` : "—"}</td>}
                   <td className="num">{hours(p.minutes)}</td>
                 </tr>
               ))}
@@ -184,11 +188,19 @@ export function ReportPage() {
           <section>
             <h2>晚自习未签到</h2>
             <table className="report-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>缺勤</th>
+                  <th>已请假（经批准）</th>
+                </tr>
+              </thead>
               <tbody>
                 {data.absent.map((a) => (
                   <tr key={a.day}>
                     <td style={{ whiteSpace: "nowrap" }}>{dayLabel(a.day)}</td>
-                    <td>{a.names.length ? a.names.join("、") : "全部签到"}</td>
+                    <td>{a.names.length ? a.names.join("、") : a.leave?.length ? "无" : "全部签到"}</td>
+                    <td>{a.leave?.length ? a.leave.join("、") : "—"}</td>
                   </tr>
                 ))}
               </tbody>

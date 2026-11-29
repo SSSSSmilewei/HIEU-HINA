@@ -14,6 +14,8 @@ interface NavItem {
   dot?: boolean;
   /** 右边的数字（比如新报名有几条），0 不显示 */
   count?: number;
+  /** 数字的读屏说明，比如“3 条新报名” */
+  countLabel?: string;
 }
 
 const MEMBER_NAV: NavItem[] = [
@@ -45,6 +47,7 @@ const GUEST_NAV: NavItem[] = [
 const ADMIN_NAV: NavItem[] = [
   { to: "/admin", label: "今日签到", icon: "clipboard", match: (p) => p === "/admin" },
   { to: "/admin/report", label: "签到表", icon: "calendar", match: (p) => p === "/admin/report" },
+  { to: "/admin/leaves", label: "请假审批", icon: "flag", match: (p) => p.startsWith("/admin/leaves") },
   { to: "/admin/pins", label: "蓝色钉子", icon: "pin", match: (p) => p.startsWith("/admin/pins") },
   { to: "/admin/notices", label: "发公告", icon: "edit", match: (p) => p.startsWith("/admin/notices") },
   { to: "/admin/applications", label: "新生报名", icon: "inbox", match: (p) => p.startsWith("/admin/applications") },
@@ -77,7 +80,7 @@ function NavList({ items, path, label, small }: { items: NavItem[]; path: string
             {n.label}
             {n.dot && <span className="nav-dot" aria-label="晚自习进行中" />}
             {!!n.count && (
-              <span className="nav-count num" aria-label={`${n.count} 条新报名`}>
+              <span className="nav-count num" aria-label={n.countLabel ?? `${n.count} 条待处理`}>
                 {n.count}
               </span>
             )}
@@ -108,8 +111,13 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
   const live = !!att.data && att.data.evening.open && !att.data.evening.record && !att.data.current;
   // 管理员导航上“新生报名”旁边的数字
   const apps = useApi<{ new: number }>(isAdmin ? "/api/admin/applications/count" : null, { refreshMs: 300_000 });
-  const fresh = apps.data?.new ?? 0;
-  const admin = ADMIN_NAV.map((n) => (n.to === "/admin/applications" ? { ...n, count: fresh } : n));
+  const leaves = useApi<{ pending: number }>(isAdmin ? "/api/admin/leaves/count" : null, { refreshMs: 300_000 });
+  const newApps = apps.data?.new ?? 0;
+  const pendingLeaves = leaves.data?.pending ?? 0;
+  const fresh = newApps + pendingLeaves;
+  const admin = ADMIN_NAV.map((n) =>
+    n.to === "/admin/applications" ? { ...n, count: newApps, countLabel: `${newApps} 条新报名` } : n.to === "/admin/leaves" ? { ...n, count: pendingLeaves, countLabel: `${pendingLeaves} 条请假待审批` } : n,
+  );
 
   const member = MEMBER_NAV.filter((n) => campus || n.to !== "/checkin").map((n) => (n.to === "/checkin" ? { ...n, dot: live } : n));
   const guest = GUEST_NAV.filter((n) => n.to !== "/about" && n.to !== "/login");
@@ -125,7 +133,7 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
         </button>
         <span className="topbar-title ellipsis">{title}</span>
         {isAdmin && !inAdmin && !!fresh && (
-          <span className="nav-count num" aria-label={`${fresh} 条新报名`}>
+          <span className="nav-count num" aria-label={`${fresh} 条待处理`}>
             {fresh > 99 ? "99+" : fresh}
           </span>
         )}
