@@ -31,6 +31,7 @@ const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m
 const LevelPage = lazy(() => import("./pages/Level").then((m) => ({ default: m.LevelPage })));
 const LevelMapPage = lazy(() => import("./pages/LevelMap").then((m) => ({ default: m.LevelMapPage })));
 const OjWorkspacePage = lazy(() => import("./pages/OjWorkspace").then((m) => ({ default: m.OjWorkspacePage })));
+const OjBankPage = lazy(() => import("./pages/OjBank").then((m) => ({ default: m.OjBankPage })));
 const SeaMapPage = lazy(() => import("./pages/SeaMap").then((m) => ({ default: m.SeaMapPage })));
 const ExamPage = lazy(() => import("./pages/ExamPage").then((m) => ({ default: m.ExamPage })));
 const NoticesPage = lazy(() => import("./pages/Notices").then((m) => ({ default: m.NoticesPage })));
@@ -159,6 +160,16 @@ export function App() {
       <MeContext.Provider value={ctx}>
         <PageContent key={path} fallback={<Boot />}>
           {repoPage ? <RepoPage name={repoPage.name} /> : <ReposPage />}
+        </PageContent>
+      </MeContext.Provider>
+    );
+  }
+  // 刷题区题库（故事 5.1）：游客也能看，全屏 IDE 风格
+  if (path === "/oj") {
+    return (
+      <MeContext.Provider value={ctx}>
+        <PageContent key={path} fallback={<Boot />}>
+          <OjBankPage />
         </PageContent>
       </MeContext.Provider>
     );

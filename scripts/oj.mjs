@@ -2,6 +2,7 @@
 // 公开版本去掉隐藏用例的内容，只留个数；判题服务直接读 content/oj/，拿得到全部用例。
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { ProblemList } from "../src/shared/ojBank.ts";
 import { parseAssignment, parseProblem } from "../src/shared/problem.ts";
 
 /** 起始文件里只收文本文件，单个不超过这个大小（lab11 的电影数据库 imdb1000.sql 有 3.6 MB） */
@@ -79,23 +80,49 @@ export function loadOj(root) {
     else if (r.value.id !== id) errors.push(`${relative(root, file)}：id 要和目录名一致（${id}）`);
     else problems.push({ ...r.value, files });
   }
+  // 考试用到的题：不进刷题区的题库列表
+  const exams = join(root, "content/exams");
+  const examText = existsSync(exams) ? readdirSync(exams).filter((f) => f.endsWith(".json")).map((f) => readFileSync(join(exams, f), "utf8")).join("\n") : "";
+  for (const p of problems) p.exam = examText.includes(`"${p.id}"`);
+  // 题单（故事 5.1）
+  const lists = [];
+  const lRoot = join(base, "lists");
+  const ids = new Set(problems.map((p) => p.id));
+  for (const name of existsSync(lRoot) ? readdirSync(lRoot).filter((f) => f.endsWith(".json")).sort() : []) {
+    const file = join(lRoot, name);
+    const r = ProblemList.safeParse(JSON.parse(readFileSync(file, "utf8")));
+    if (!r.success) {
+      errors.push(...r.error.issues.map((i) => `${relative(root, file)} ${i.path.join(".")}：${i.message}`));
+      continue;
+    }
+    if (`${r.data.id}.json` !== name) errors.push(`${relative(root, file)}：id 要和文件名一致`);
+    for (const id of r.data.problems) {
+      if (!ids.has(id)) errors.push(`${relative(root, file)}：没有题目 ${id}`);
+      else if (problems.find((p) => p.id === id).exam) errors.push(`${relative(root, file)}：${id} 是考试题，不能放进题单`);
+    }
+    lists.push(r.data);
+  }
   if (errors.length) throw new Error(`OJ 题目校验失败：\n${errors.join("\n")}`);
-  return { assignments, problems };
+  return { assignments, problems, lists };
 }
 
 /** 生成 dist/client/oj/：index.json、assignments/<course>/<id>.json、problems/<id>.json */
 export function buildOj(root, out) {
-  const { assignments, problems } = loadOj(root);
+  const { assignments, problems, lists } = loadOj(root);
   const dir = join(out, "oj");
   mkdirSync(join(dir, "problems"), { recursive: true });
   for (const a of assignments) {
     mkdirSync(join(dir, "assignments", a.course), { recursive: true });
     writeFileSync(join(dir, "assignments", a.course, `${a.id}.json`), JSON.stringify({ ...a, files: a.files.map(publicFile), problems: a.problems.map(publicProblem) }));
   }
-  for (const p of problems) writeFileSync(join(dir, "problems", `${p.id}.json`), JSON.stringify(publicProblem(p)));
+  for (const p of problems) {
+    const { exam: _exam, ...rest } = p;
+    writeFileSync(join(dir, "problems", `${p.id}.json`), JSON.stringify(publicProblem(rest)));
+  }
   const index = {
     assignments: assignments.map((a) => ({ course: a.course, id: a.id, title: a.title, item: a.item, semester: a.semester, language: a.language, repoDir: a.repoDir, problems: a.problems.map((p) => ({ id: p.id, title: p.title, kind: p.kind })) })),
-    problems: problems.map((p) => ({ id: p.id, title: p.title, difficulty: p.difficulty, tags: p.tags, languages: p.languages })),
+    problems: problems.map((p) => ({ id: p.id, title: p.title, difficulty: p.difficulty, tags: p.tags, languages: p.languages, ...(p.exam ? { exam: true } : {}) })),
+    lists,
   };
   writeFileSync(join(dir, "index.json"), JSON.stringify(index));
   return { assignments: assignments.length, problems: problems.length + assignments.reduce((n, a) => n + a.problems.length, 0) };

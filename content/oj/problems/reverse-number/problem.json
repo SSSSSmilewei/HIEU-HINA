@@ -1,0 +1,220 @@
+{
+  "format": "hiana-problem@1",
+  "id": "reverse-number",
+  "title": "数字反转",
+  "titleEn": "Reverse Digits",
+  "kind": "io",
+  "languages": [
+    "cpp",
+    "c",
+    "java",
+    "python"
+  ],
+  "difficulty": "easy",
+  "statement": "给出一个整数 $n$，把它的各位数字反过来写，得到一个新的整数并输出。新整数的最高位不能是 0（除非它就是 0）；负数反转后仍是负数。\n\n例如 $123$ 反转后是 $321$，$-380$ 反转后是 $-83$，$1200$ 反转后是 $21$。\n\n### 输入格式\n\n一行，一个整数 $n$。\n\n### 输出格式\n\n一行，一个整数，表示反转后的数。\n\n### 示例\n\n```\n输入：\n123\n\n输出：\n321\n```\n\n### 数据范围\n\n$-10^{9} \\le n \\le 10^{9}$。",
+  "editable": [
+    "main.cpp",
+    "main.c",
+    "Main.java",
+    "main.py"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "123\n",
+        "output": "321\n"
+      },
+      {
+        "input": "-380\n",
+        "output": "-83\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n",
+        "hidden": true
+      },
+      {
+        "input": "1200\n",
+        "output": "21\n",
+        "hidden": true
+      },
+      {
+        "input": "-5\n",
+        "output": "-5\n",
+        "hidden": true
+      },
+      {
+        "input": "1000000000\n",
+        "output": "1\n",
+        "hidden": true
+      },
+      {
+        "input": "-1000000000\n",
+        "output": "-1\n",
+        "hidden": true
+      },
+      {
+        "input": "386833268\n",
+        "output": "862338683\n",
+        "hidden": true
+      },
+      {
+        "input": "185199652\n",
+        "output": "256991581\n",
+        "hidden": true
+      },
+      {
+        "input": "960135346\n",
+        "output": "643531069\n",
+        "hidden": true
+      },
+      {
+        "input": "618052540\n",
+        "output": "45250816\n",
+        "hidden": true
+      },
+      {
+        "input": "-512601655\n",
+        "output": "-556106215\n",
+        "hidden": true
+      },
+      {
+        "input": "-989087910\n",
+        "output": "-19780989\n",
+        "hidden": true
+      },
+      {
+        "input": "-132083140\n",
+        "output": "-41380231\n",
+        "hidden": true
+      },
+      {
+        "input": "-685422407\n",
+        "output": "-704224586\n",
+        "hidden": true
+      },
+      {
+        "input": "761993054\n",
+        "output": "450399167\n",
+        "hidden": true
+      },
+      {
+        "input": "821280271\n",
+        "output": "172082128\n",
+        "hidden": true
+      },
+      {
+        "input": "196455645\n",
+        "output": "546554691\n",
+        "hidden": true
+      },
+      {
+        "input": "886334726\n",
+        "output": "627433688\n",
+        "hidden": true
+      },
+      {
+        "input": "90003951\n",
+        "output": "15930009\n",
+        "hidden": true
+      },
+      {
+        "input": "-365036588\n",
+        "output": "-885630563\n",
+        "hidden": true
+      },
+      {
+        "input": "910293397\n",
+        "output": "793392019\n",
+        "hidden": true
+      },
+      {
+        "input": "-485559685\n",
+        "output": "-586955584\n",
+        "hidden": true
+      },
+      {
+        "input": "637541422\n",
+        "output": "224145736\n",
+        "hidden": true
+      },
+      {
+        "input": "-880104976\n",
+        "output": "-679401088\n",
+        "hidden": true
+      },
+      {
+        "input": "725503253\n",
+        "output": "352305527\n",
+        "hidden": true
+      },
+      {
+        "input": "378475729\n",
+        "output": "927574873\n",
+        "hidden": true
+      },
+      {
+        "input": "-747240066\n",
+        "output": "-660042747\n",
+        "hidden": true
+      },
+      {
+        "input": "-893720901\n",
+        "output": "-109027398\n",
+        "hidden": true
+      },
+      {
+        "input": "-474380926\n",
+        "output": "-629083474\n",
+        "hidden": true
+      },
+      {
+        "input": "-679546037\n",
+        "output": "-730645976\n",
+        "hidden": true
+      },
+      {
+        "input": "105319141\n",
+        "output": "141913501\n",
+        "hidden": true
+      },
+      {
+        "input": "82117646\n",
+        "output": "64671128\n",
+        "hidden": true
+      },
+      {
+        "input": "-294163767\n",
+        "output": "-767361492\n",
+        "hidden": true
+      },
+      {
+        "input": "-399851483\n",
+        "output": "-384158993\n",
+        "hidden": true
+      },
+      {
+        "input": "-808172161\n",
+        "output": "-161271808\n",
+        "hidden": true
+      },
+      {
+        "input": "505036027\n",
+        "output": "720630505\n",
+        "hidden": true
+      }
+    ]
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "hints": [
+    "先处理符号：记下 n 是否为负数，然后只反转它的绝对值。",
+    "不断取 n % 10 得到最后一位，再 n /= 10 去掉最后一位；新数 = 新数 × 10 + 最后一位。这样开头的 0 会自然消失。",
+    "r = 0; while (n > 0) { r = r * 10 + n % 10; n /= 10; }，最后按符号输出 r 或 -r。注意 10^9 反转后可能超过 int 范围，用 long long。"
+  ],
+  "tags": [
+    "入门",
+    "循环"
+  ]
+}

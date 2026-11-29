@@ -1,0 +1,80 @@
+{
+  "format": "hiana-problem@1",
+  "id": "count-primes",
+  "title": "素数个数",
+  "titleEn": "Counting Primes",
+  "kind": "io",
+  "languages": [
+    "cpp",
+    "c",
+    "java",
+    "python"
+  ],
+  "difficulty": "medium",
+  "statement": "给出一个正整数 $n$，求不超过 $n$ 的素数一共有多少个。素数是大于 1、并且除了 1 和它本身以外没有别的因数的整数。\n\n### 输入格式\n\n一行，一个正整数 $n$。\n\n### 输出格式\n\n一行，一个整数，表示 $1$ 到 $n$ 之间素数的个数。\n\n### 示例\n\n```\n输入：\n10\n\n输出：\n4\n```\n\n不超过 10 的素数是 2、3、5、7，共 4 个。\n\n### 数据范围\n\n$1 \\le n \\le 2 \\times 10^{6}$。",
+  "editable": [
+    "main.cpp",
+    "main.c",
+    "Main.java",
+    "main.py"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "10\n",
+        "output": "4\n"
+      },
+      {
+        "input": "100\n",
+        "output": "25\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n",
+        "hidden": true
+      },
+      {
+        "input": "2\n",
+        "output": "1\n",
+        "hidden": true
+      },
+      {
+        "input": "1000\n",
+        "output": "168\n",
+        "hidden": true
+      },
+      {
+        "input": "99991\n",
+        "output": "9592\n",
+        "hidden": true
+      },
+      {
+        "input": "1000000\n",
+        "output": "78498\n",
+        "hidden": true
+      },
+      {
+        "input": "2000000\n",
+        "output": "148933\n",
+        "hidden": true
+      },
+      {
+        "input": "1999993\n",
+        "output": "148933\n",
+        "hidden": true
+      }
+    ]
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "hints": [
+    "对每个数都试除到它的平方根，总共大约要算 n√n 次，n 很大时会超时。",
+    "反过来想：每找到一个素数 p，就把 p 的倍数全部划掉（埃拉托斯特尼筛法）。从 p×p 开始划就够了。",
+    "开一个长度 n+1 的布尔数组，初始都是“可能是素数”；for p in 2..√n：若 p 没被划掉，划掉 p*p, p*p+p, …；最后数没被划掉的个数（不算 0 和 1）。"
+  ],
+  "tags": [
+    "数学",
+    "筛法"
+  ]
+}

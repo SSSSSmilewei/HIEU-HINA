@@ -13,7 +13,7 @@ import "../ide/ide.css";
  * 数据都从 /api/git/* 读，平台不另存。
  */
 
-type Theme = "dark" | "light";
+export type Theme = "dark" | "light";
 const THEME_KEY = "hiana.ide.theme";
 const LEFT_KEY = "hiana.repo.left";
 const MIN_LEFT = 0.14;
@@ -71,7 +71,7 @@ interface CommitDetail extends CommitBrief {
   diffTruncated: boolean;
 }
 
-function readTheme(): Theme {
+export function readTheme(): Theme {
   try {
     return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
   } catch {
@@ -94,7 +94,7 @@ function save(key: string, value: string) {
   }
 }
 
-function useIdeShell(theme: Theme) {
+export function useIdeShell(theme: Theme) {
   useEffect(() => {
     document.documentElement.classList.add("ide-open");
     return () => document.documentElement.classList.remove("ide-open");
@@ -117,12 +117,12 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-function TopBar({ crumbs, theme, setTheme, children }: { crumbs: React.ReactNode; theme: Theme; setTheme: (t: Theme) => void; children?: React.ReactNode }) {
+export function TopBar({ crumbs, theme, setTheme, children, sub = "仓库", home = "/me" }: { crumbs: React.ReactNode; theme: Theme; setTheme: (t: Theme) => void; children?: React.ReactNode; sub?: string; home?: string }) {
   return (
     <header className="ide-top">
-      <a className="ide-brand" href="/me" onClick={(e) => (e.preventDefault(), navigate("/me"))} title="回到平台">
+      <a className="ide-brand" href={home} onClick={(e) => (e.preventDefault(), navigate(home))} title="回到平台">
         <span className="ide-brand-mark">HI·NA</span>
-        <span className="ide-brand-sub">仓库</span>
+        <span className="ide-brand-sub">{sub}</span>
       </a>
       <nav className="ide-crumbs" aria-label="位置">
         {crumbs}

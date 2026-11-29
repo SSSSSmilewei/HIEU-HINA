@@ -13,6 +13,7 @@ import { memberId, isAdmin } from "./common";
  *   GET  /api/oj/submissions/:id     一次提交的代码和结果（本人或管理员）
  *   GET  /api/oj/solved?prefix=      我通过了哪些题（prefix 如 cs61a/lab01）
  *   POST /api/oj/exec                运行任意代码（不判对错，VSCode 插件用；要登录）
+ *   GET  /api/oj/bank                刷题区每道题交过、通过的人数；登录了再带上我通过、交过的题（游客也能看）
  */
 
 const MINUTE_MS = 60_000;
@@ -189,6 +190,27 @@ export function ojRoutes(api: Router) {
     // 别人的提交对普通成员就像不存在
     if (!row || (row.user_id !== uid && !isAdmin(c))) throw new HttpError(404, "没有这次提交");
     return json({ submission: { ...brief(row), files: JSON.parse(row.files) as Record<string, string>, result: JSON.parse(row.result) as JudgeResult } });
+  });
+
+  api.get("/api/oj/bank", async (c) => {
+    const db = c.env.DB;
+    const BANK = "instr(problem, '/') = 0";
+    const [tried, solved] = await Promise.all([
+      db.prepare(`SELECT problem, COUNT(DISTINCT user_id) AS n FROM oj_submissions WHERE ${BANK} GROUP BY problem`).all<{ problem: string; n: number }>(),
+      db.prepare(`SELECT problem, COUNT(*) AS n FROM oj_solved WHERE ${BANK} GROUP BY problem`).all<{ problem: string; n: number }>(),
+    ]);
+    const stats: Record<string, { tried: number; solved: number }> = {};
+    for (const r of tried.results) stats[r.problem] = { tried: r.n, solved: 0 };
+    for (const r of solved.results) (stats[r.problem] ??= { tried: r.n, solved: 0 }).solved = r.n;
+    let mine: { solved: string[]; tried: string[] } | null = null;
+    if (c.user) {
+      const [ms, mt] = await Promise.all([
+        db.prepare(`SELECT problem FROM oj_solved WHERE user_id = ? AND ${BANK}`).bind(c.user.id).all<{ problem: string }>(),
+        db.prepare(`SELECT DISTINCT problem FROM oj_submissions WHERE user_id = ? AND ${BANK}`).bind(c.user.id).all<{ problem: string }>(),
+      ]);
+      mine = { solved: ms.results.map((r) => r.problem), tried: mt.results.map((r) => r.problem) };
+    }
+    return json({ stats, mine });
   });
 
   api.get("/api/oj/solved", async (c) => {

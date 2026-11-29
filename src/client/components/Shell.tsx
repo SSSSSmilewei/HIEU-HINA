@@ -19,6 +19,7 @@ interface NavItem {
 const MEMBER_NAV: NavItem[] = [
   { to: "/", label: "首页", icon: "home", match: (p) => p === "/" },
   { to: "/courses", label: "学习", icon: "book", match: (p) => p.startsWith("/courses") || p.startsWith("/blocks") || p === "/start" },
+  { to: "/oj", label: "刷题", icon: "code", match: (p) => p.startsWith("/oj") },
   { to: "/checkin", label: "签到", icon: "camera", match: (p) => p.startsWith("/checkin") },
   { to: "/notices", label: "公告与活动", icon: "megaphone", match: (p) => p.startsWith("/notices") },
   { to: "/me", label: "我的", icon: "user", match: (p) => p.startsWith("/me") || p === "/password" },
@@ -32,7 +33,8 @@ const GUEST_NAV: NavItem[] = [
   MEMBER_NAV[0],
   { to: "/about", label: "协会", icon: "flag", match: (p) => p === "/about" },
   MEMBER_NAV[1],
-  MEMBER_NAV[3],
+  MEMBER_NAV[2],
+  MEMBER_NAV[4],
   { to: "/login", label: "登录", icon: "user", match: (p) => p === "/login" },
 ];
 

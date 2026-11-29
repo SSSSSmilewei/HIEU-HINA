@@ -1,0 +1,95 @@
+{
+  "format": "hiana-problem@1",
+  "id": "gcd-lcm",
+  "title": "最大公约数与最小公倍数",
+  "titleEn": "GCD and LCM",
+  "kind": "io",
+  "languages": [
+    "cpp",
+    "c",
+    "java",
+    "python"
+  ],
+  "difficulty": "easy",
+  "statement": "给出两个正整数 $a$ 和 $b$，求它们的最大公约数和最小公倍数。\n\n### 输入格式\n\n一行，两个正整数 $a, b$，用空格隔开。\n\n### 输出格式\n\n一行，两个整数，依次是 $a$ 和 $b$ 的最大公约数、最小公倍数，用空格隔开。\n\n### 示例\n\n```\n输入：\n12 18\n\n输出：\n6 36\n```\n\n### 数据范围\n\n$1 \\le a, b \\le 10^{9}$。最小公倍数可能超过 32 位整数的范围。",
+  "editable": [
+    "main.cpp",
+    "main.c",
+    "Main.java",
+    "main.py"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "12 18\n",
+        "output": "6 36\n"
+      },
+      {
+        "input": "7 5\n",
+        "output": "1 35\n"
+      },
+      {
+        "input": "1 1\n",
+        "output": "1 1\n",
+        "hidden": true
+      },
+      {
+        "input": "1000000000 1000000000\n",
+        "output": "1000000000 1000000000\n",
+        "hidden": true
+      },
+      {
+        "input": "999999937 999999929\n",
+        "output": "1 999999866000004473\n",
+        "hidden": true
+      },
+      {
+        "input": "1073741824 387420489\n",
+        "output": "1 415989582513831936\n",
+        "hidden": true
+      },
+      {
+        "input": "146690713 145331109\n",
+        "output": "1 21318724000290717\n",
+        "hidden": true
+      },
+      {
+        "input": "367217065 989169726\n",
+        "output": "1 363240003568574190\n",
+        "hidden": true
+      },
+      {
+        "input": "77065205 202273245\n",
+        "output": "5 3117645818388045\n",
+        "hidden": true
+      },
+      {
+        "input": "569113583 726620171\n",
+        "output": "1 413529408997882693\n",
+        "hidden": true
+      },
+      {
+        "input": "461164384 868298821\n",
+        "output": "1 400428490914391264\n",
+        "hidden": true
+      },
+      {
+        "input": "520689723 316708989\n",
+        "output": "3 54969038584673349\n",
+        "hidden": true
+      }
+    ]
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "hints": [
+    "从 1 试到 min(a, b) 太慢了。想一想辗转相除法（欧几里得算法）。",
+    "gcd(a, b) = gcd(b, a mod b)，当 b 为 0 时答案是 a。最小公倍数 = a / gcd × b。",
+    "先除后乘：lcm = a / g * b，用 long long，避免 a * b 先溢出。"
+  ],
+  "tags": [
+    "数学",
+    "数论"
+  ]
+}
