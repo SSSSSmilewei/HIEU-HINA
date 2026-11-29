@@ -524,6 +524,20 @@ export const MIGRATIONS: string[][] = [
       updated_at INTEGER NOT NULL
     )`,
   ],
+  // v23：综合排行（故事 5.2）的项目分：管理者确认的项目里程碑。kind 是 start / running / showcase / hackathon，
+  // points 只有黑客松获奖用（管理者填 5–15），其余按排行配置里的分数
+  [
+    `CREATE TABLE IF NOT EXISTS project_milestones (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      points REAL,
+      note TEXT NOT NULL DEFAULT '',
+      created_by TEXT NOT NULL,
+      created_at INTEGER NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS project_milestones_by_user ON project_milestones(user_id)`,
+  ],
 ];
 
 // 每个数据库连接只迁移一次（Worker 里通常只有一个；测试里每个用例一个内存库）

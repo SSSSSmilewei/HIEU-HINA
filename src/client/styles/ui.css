@@ -5038,3 +5038,39 @@ body.pin-mode .pin-board [data-anchor]:hover {
     order: 0;
   }
 }
+
+/* 综合排行（故事 5.2，/rank） */
+.rank-parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.rank-part {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.rank-total {
+  border-color: var(--accent);
+}
+.rank-num {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rank-col {
+  text-align: right;
+  white-space: nowrap;
+}
+.table tr.rank-me td {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+@media (max-width: 640px) {
+  .rank-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

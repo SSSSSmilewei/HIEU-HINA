@@ -31,6 +31,8 @@ const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m
 const LevelPage = lazy(() => import("./pages/Level").then((m) => ({ default: m.LevelPage })));
 const LevelMapPage = lazy(() => import("./pages/LevelMap").then((m) => ({ default: m.LevelMapPage })));
 const OjWorkspacePage = lazy(() => import("./pages/OjWorkspace").then((m) => ({ default: m.OjWorkspacePage })));
+const RankingPage = lazy(() => import("./pages/Ranking").then((m) => ({ default: m.RankingPage })));
+const AdminRankingPage = lazy(() => import("./pages/admin/Ranking").then((m) => ({ default: m.AdminRankingPage })));
 const OjBankPage = lazy(() => import("./pages/OjBank").then((m) => ({ default: m.OjBankPage })));
 const SeaMapPage = lazy(() => import("./pages/SeaMap").then((m) => ({ default: m.SeaMapPage })));
 const ExamPage = lazy(() => import("./pages/ExamPage").then((m) => ({ default: m.ExamPage })));
@@ -55,7 +57,7 @@ function Redirect({ to }: { to: string }) {
 
 /** 游客也能看的页面；其余页面要登录。 */
 function guestCanSee(path: string): boolean {
-  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj");
+  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank";
 }
 
 export function App() {
@@ -123,6 +125,7 @@ export function App() {
     else if (path === "/admin/report") page = <ReportPage />;
     else if (path === "/admin/pins") page = <AdminPinsPage />;
     else if (path === "/admin/applications") page = <AdminApplicationsPage />;
+    else if (path === "/admin/ranking") page = <AdminRankingPage />;
     else page = <Redirect to="/admin" />;
   } else if (path === "/") page = <HomePage />;
   else if (path === "/start") page = <StartPage />;
@@ -137,6 +140,7 @@ export function App() {
   else if (lesson) page = <LessonPage key={lesson.slug} slug={lesson.slug} page={lesson.page} />;
   else if (path === "/checkin") page = me.member?.kind === "external" ? <Empty title="校外账号不用签到" /> : <AttendancePage />;
   else if (path === "/notices") page = <NoticesPage />;
+  else if (path === "/rank") page = <RankingPage />;
   else if (path === "/me") page = <ProfilePage me={me} onLogout={loggedOut} />;
   else page = <Empty title="没有这个页面" />;
 
