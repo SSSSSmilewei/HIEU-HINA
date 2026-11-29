@@ -1,4 +1,5 @@
 import { api } from "./api/index";
+import { libraryFile } from "./api/library";
 import { ensureSchema, getSetting } from "./db";
 import { drainQueue } from "./forgejo";
 import type { CurrentUser, Env } from "./env";
@@ -26,6 +27,8 @@ async function fillSecretsFromDb(env: Env) {
 
 async function handleApi(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
+  // 字体库和配色库的文件转发：不用数据库、不认登录，路径层数不固定，在路由之前处理
+  if (url.pathname.startsWith("/api/lib/")) return libraryFile(req);
   await ensureSchema(env.DB);
   await fillSecretsFromDb(env);
   if (url.pathname === "/api/health") {

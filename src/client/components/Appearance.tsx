@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { DEFAULT_PALETTE, PALETTES, resolvedMode, usePrefs } from "../prefs";
+import { DEFAULT_PALETTE, MONO_CJK, type MonoCjk, PALETTES, resolvedMode, usePrefs } from "../prefs";
 import { type CustomFont, type FontSlot, exportPalette, parsePalette, saveFontFile } from "../theme";
 import { Dialog, Seg, useDialogClose, useToast } from "../ui";
 
@@ -252,12 +252,34 @@ function ImportActions({ canDelete, onDelete, onApply }: { canDelete: boolean; o
   );
 }
 
-/** 字体：默认更纱黑体 / 系统字体 / 自定义（本机字体名、网址、上传文件） */
+/** 字体：界面、阅读、标题、代码四个位置；每个都能用默认、系统字体、字体库里搜到的或自定义 */
 export function FontPicker() {
+  const [prefs, setPrefs] = usePrefs();
   return (
     <div className="stack" style={{ gap: 14 }}>
-      <FontRow slot="sans" label="正文字体" def="更纱黑体" />
-      <FontRow slot="mono" label="代码字体" def="更纱等距" />
+      <FontRow slot="sans" label="界面字体" def="更纱黑体" />
+      <FontRow slot="reading" label="阅读字体（讲义和题面正文）" def="跟界面一样" />
+      <FontRow slot="display" label="标题字体" def="跟界面一样" />
+      <FontRow slot="mono" label="代码字体" def="更纱等宽" />
+      <div className="stack" style={{ gap: 8 }}>
+        <span className="small sub">代码里的中文（代码字体没有中文时用它，中文注释才对得齐）</span>
+        <Seg
+          label="代码里的中文"
+          flat
+          value={prefs.monoCjk}
+          onChange={(v) => setPrefs({ monoCjk: v })}
+          options={(Object.keys(MONO_CJK) as MonoCjk[]).map((k) => ({ value: k, label: MONO_CJK[k].label }))}
+        />
+      </div>
+      <div className="row" style={{ gap: 12, justifyContent: "space-between" }}>
+        <span className="stack" style={{ gap: 2 }}>
+          <span id="liga-l" style={{ fontSize: "var(--fs-md)", fontWeight: 600 }}>
+            代码连字
+          </span>
+          <span className="xsmall sub">打开后 JetBrains Mono、Fira Code 等字体会把 != 显示成 ≠、把 -&gt; 显示成箭头；刚学编程时建议关闭</span>
+        </span>
+        <button type="button" role="switch" className="switch" aria-checked={prefs.ligatures} aria-labelledby="liga-l" onClick={() => setPrefs({ ligatures: !prefs.ligatures })} />
+      </div>
     </div>
   );
 }
@@ -266,7 +288,7 @@ function FontRow({ slot, label, def }: { slot: FontSlot; label: string; def: str
   const [prefs, setPrefs] = usePrefs();
   const toast = useToast();
   const cur = prefs.fonts[slot] ?? null;
-  const system = slot === "sans" ? "system-ui" : "ui-monospace";
+  const system = slot === "mono" ? "ui-monospace" : "system-ui";
   const kind = !cur ? "default" : cur.family === system && cur.source === "local" ? "system" : "custom";
   const [editing, setEditing] = useState(false);
   const set = (f: CustomFont | null) => setPrefs({ fonts: { ...prefs.fonts, [slot]: f } });
@@ -285,13 +307,13 @@ function FontRow({ slot, label, def }: { slot: FontSlot; label: string; def: str
         options={[
           { value: "default" as const, label: def },
           { value: "system" as const, label: "系统" },
-          { value: "custom" as const, label: kind === "custom" && cur ? cur.family : "自定义…" },
+          { value: "custom" as const, label: kind === "custom" && cur ? (cur.label ?? cur.family) : "自定义…" },
         ]}
       />
       {editing && (
         <FontDialog
           label={label}
-          initial={kind === "custom" ? cur : null}
+          initial={kind === "custom" && cur?.source !== "library" ? cur : null}
           onClose={() => setEditing(false)}
           onSave={async (f, file) => {
             if (file) {

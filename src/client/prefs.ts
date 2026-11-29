@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useToast } from "./ui";
 import { DEFAULT_PALETTE, PALETTES, PALETTE_MIGRATION, type PaletteId } from "../shared/palettes";
-import { type CustomFont, type CustomPalette, type FontSlot, fontCss, loadUploadedFont, paletteCss } from "./theme";
+import { type CustomFont, type CustomPalette, FONT_SLOTS, type FontSlot, fontCss, loadUploadedFont, paletteCss } from "./theme";
 
 /**
  * 外观偏好：深浅、配色（含导入的配色）、字体。
@@ -22,11 +22,31 @@ export interface Prefs {
   ideDark: boolean;
   custom: CustomPalette | null;
   fonts: Partial<Record<FontSlot, CustomFont | null>>;
+  /** 代码里的中文用哪个等宽字体（西文代码字体没有中文时接在后面） */
+  monoCjk: MonoCjk;
+  /** 代码字体的连字（!= 显示成 ≠）；默认关，初学者容易看不懂 */
+  ligatures: boolean;
   /** 读到已去掉的配色时记下原来的名字，提示一次后清掉 */
   migratedFrom?: string;
   /** 下面两个由前面的字段生成，给首帧脚本用 */
   customCss?: string;
-  fontCss?: Partial<Record<FontSlot, string>>;
+  fontCss?: Partial<Record<FontSlot | "cjk", string>>;
+}
+
+/** 代码里的中文：更纱等宽（仓库自带）、霞鹜文楷等宽、Maple Mono CN（后两个经本站转发） */
+export type MonoCjk = "sarasa" | "wenkai" | "maple";
+export const MONO_CJK: Record<MonoCjk, { label: string; family: string; css: string[] }> = {
+  sarasa: { label: "更纱等宽", family: "Sarasa Mono SC", css: [] },
+  wenkai: { label: "霞鹜文楷等宽", family: "LXGW WenKai Mono", css: ["/api/lib/npm/@chinese-fonts/lxgwwenkai@3.0.0/dist/LXGWWenKaiMono-Regular/result.css"] },
+  maple: {
+    label: "Maple Mono CN",
+    family: "Maple Mono CN",
+    css: ["/api/lib/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css", "/api/lib/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css"],
+  },
+};
+export function monoCjkCss(k: MonoCjk): string {
+  const m = MONO_CJK[k] ?? MONO_CJK.sarasa;
+  return `${m.css.map((u) => `@import url("${u}");`).join("")}:root{--font-mono-cjk:"${m.family}"}`;
 }
 
 const KEY = "hiana-prefs";
@@ -62,6 +82,8 @@ export function parsePrefs(raw: Partial<Prefs> & Record<string, unknown>, ideDar
     ideDark: typeof raw.ideDark === "boolean" ? raw.ideDark : ideDarkFallback,
     custom,
     fonts: raw.fonts && typeof raw.fonts === "object" ? raw.fonts : {},
+    monoCjk: raw.monoCjk === "wenkai" || raw.monoCjk === "maple" ? raw.monoCjk : "sarasa",
+    ligatures: raw.ligatures === true,
     ...(migratedFrom ? { migratedFrom } : {}),
   };
 }
@@ -98,10 +120,13 @@ export function applyPrefs(p: Prefs) {
   const root = document.documentElement;
   const mode = resolvedMode(p);
   styleTag("hiana-custom", p.custom ? paletteCss(p.custom) : "");
-  for (const slot of ["sans", "mono"] as const) {
+  for (const slot of FONT_SLOTS) {
     styleTag(`hiana-font-${slot}`, fontCss(slot, p.fonts[slot] ?? null));
     void loadUploadedFont(slot, p.fonts[slot] ?? null);
   }
+  styleTag("hiana-font-cjk", p.monoCjk === "sarasa" ? "" : monoCjkCss(p.monoCjk));
+  if (p.ligatures) root.dataset.liga = "on";
+  else delete root.dataset.liga;
   root.dataset.mode = mode;
   root.dataset.palette = p.palette;
   root.dataset.skin = p.skin;
@@ -117,7 +142,10 @@ export function setPrefs(next: Partial<Prefs>) {
   const stored: Prefs = {
     ...p,
     customCss: p.custom ? paletteCss(p.custom) : "",
-    fontCss: { sans: fontCss("sans", p.fonts.sans ?? null), mono: fontCss("mono", p.fonts.mono ?? null) },
+    fontCss: {
+      ...Object.fromEntries(FONT_SLOTS.map((slot) => [slot, fontCss(slot, p.fonts[slot] ?? null)])),
+      cjk: p.monoCjk === "sarasa" ? "" : monoCjkCss(p.monoCjk),
+    },
   };
   try {
     localStorage.setItem(KEY, JSON.stringify(stored));

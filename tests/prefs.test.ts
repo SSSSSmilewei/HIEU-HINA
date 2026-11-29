@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { parsePrefs } from "../src/client/prefs";
+import { monoCjkCss, parsePrefs } from "../src/client/prefs";
+import { fontCss } from "../src/client/theme";
 
 /** 外观偏好的读取与迁移（故事 7.1） */
 describe("外观偏好", () => {
@@ -25,5 +26,19 @@ describe("外观偏好", () => {
   test("对比度只认 0 / 1 / 2", () => {
     expect(parsePrefs({ contrast: 2 }).contrast).toBe(2);
     expect(parsePrefs({ contrast: 5 } as never).contrast).toBe(0);
+  });
+});
+
+describe("字体", () => {
+  test("代码里的中文和连字", () => {
+    expect(parsePrefs({})).toMatchObject({ monoCjk: "sarasa", ligatures: false });
+    expect(parsePrefs({ monoCjk: "maple", ligatures: true })).toMatchObject({ monoCjk: "maple", ligatures: true });
+    expect(parsePrefs({ monoCjk: "别的" } as never).monoCjk).toBe("sarasa");
+    expect(monoCjkCss("wenkai")).toContain('@import url("/api/lib/npm/@chinese-fonts/lxgwwenkai@');
+    expect(monoCjkCss("sarasa")).toBe(':root{--font-mono-cjk:"Sarasa Mono SC"}');
+  });
+  test("字体库里的字体只引入本站转发的 CSS", () => {
+    const css = fontCss("reading", { family: "Noto Serif SC", source: "library", css: ["/api/lib/npm/@fontsource/noto-serif-sc@5.3.1/400.css", "https://evil.example/x.css", "/api/lib/x\");}body{color:red}.css"] });
+    expect(css).toBe('@import url("/api/lib/npm/@fontsource/noto-serif-sc@5.3.1/400.css");:root{--font-reading-user:"Noto Serif SC"}');
   });
 });

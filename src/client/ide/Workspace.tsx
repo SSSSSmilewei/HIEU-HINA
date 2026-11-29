@@ -6,7 +6,8 @@ import { loginHref, useMe } from "../session";
 import { type JudgeResult, VERDICT_TEXT, type Verdict } from "../../shared/judge";
 import { LANGUAGE_LABEL, type Language } from "../../shared/problem";
 import { MorphLoader } from "../components/MorphLoader";
-import { ideClass, useIdeTheme, useMonacoTheme } from "./ideTheme";
+import { readPrefs } from "../prefs";
+import { ideClass, useIdeTheme, useMonacoFont, useMonacoTheme } from "./ideTheme";
 import { type Monaco, loadMonaco } from "./monaco";
 import { AiPanel } from "./AiPanel";
 import { EnvDiagramPanel } from "./EnvDiagram";
@@ -571,7 +572,7 @@ function Editor(props: {
       automaticLayout: true,
       minimap: { enabled: false },
       fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-mono") || "monospace",
-      fontLigatures: false,
+      fontLigatures: readPrefs().ligatures,
       tabSize: 4,
       insertSpaces: true,
       scrollBeyondLastLine: false,
@@ -623,6 +624,7 @@ function Editor(props: {
   }, [props.value]);
 
   useMonacoTheme(monaco, props.theme);
+  useMonacoFont(monaco, () => editor.current);
   useEffect(() => {
     editor.current?.updateOptions({ fontSize: props.fontSize });
   }, [monaco, props.fontSize]);

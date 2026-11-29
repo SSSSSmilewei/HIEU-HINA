@@ -118,3 +118,27 @@ export function useMonacoTheme(monaco: Monaco | null, theme: IdeTheme) {
     return () => cancelAnimationFrame(id);
   }, [monaco, theme, prefs.palette, prefs.contrast, prefs.custom, prefs.theme]);
 }
+
+/**
+ * 代码字体跟着「外观」变：换字体、代码里的中文、连字开关时更新编辑器；
+ * 字体下载完以后重新量字宽（Monaco 在字体加载前按回退字体量，不重新量光标会错位）。
+ */
+export function useMonacoFont(monaco: Monaco | null, editor: () => { updateOptions(o: Record<string, unknown>): void } | null | undefined) {
+  const [prefs] = usePrefs();
+  const mono = prefs.fonts.mono;
+  useEffect(() => {
+    const ed = editor();
+    if (!monaco || !ed) return;
+    const id = requestAnimationFrame(() => {
+      const family = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() || "monospace";
+      ed.updateOptions({ fontFamily: family, fontLigatures: prefs.ligatures });
+      const first = family.split(",")[0]!.trim();
+      void Promise.all([document.fonts.load(`400 14px ${first}`), document.fonts.load(`700 14px ${first}`)])
+        .catch(() => undefined)
+        .then(() => document.fonts.ready)
+        .then(() => monaco.editor.remeasureFonts());
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [monaco, mono?.family, mono?.source, prefs.monoCjk, prefs.ligatures]);
+}

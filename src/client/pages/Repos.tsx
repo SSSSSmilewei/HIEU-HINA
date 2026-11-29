@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, relativeTime } from "../api";
-import { type IdeTheme, ideClass, useIdeTheme, useMonacoTheme } from "../ide/ideTheme";
+import { type IdeTheme, ideClass, useIdeTheme, useMonacoFont, useMonacoTheme } from "../ide/ideTheme";
+import { readPrefs } from "../prefs";
 import { type Monaco, loadMonaco } from "../ide/monaco";
 import { monacoLanguage } from "../ide/types";
 import { navigate } from "../router";
@@ -723,6 +724,7 @@ function CodeView({ path, value, theme }: { path: string; value: string; theme: 
   const host = useRef<HTMLDivElement>(null);
   const [monaco, setMonaco] = useState<Monaco | null>(null);
   const [failed, setFailed] = useState(false);
+  const edRef = useRef<{ updateOptions(o: Record<string, unknown>): void } | null>(null);
   useEffect(() => {
     let alive = true;
     loadMonaco().then(
@@ -743,13 +745,16 @@ function CodeView({ path, value, theme }: { path: string; value: string; theme: 
       automaticLayout: true,
       minimap: { enabled: false },
       fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-mono") || "monospace",
-      fontLigatures: false,
+      fontLigatures: readPrefs().ligatures,
       scrollBeyondLastLine: false,
       renderWhitespace: "selection",
       padding: { top: 8 },
       stickyScroll: { enabled: false },
     });
+    edRef.current = ed;
+    void document.fonts.ready.then(() => monaco.editor.remeasureFonts());
     return () => {
+      edRef.current = null;
       ed.dispose();
       model.dispose();
     };
@@ -757,6 +762,7 @@ function CodeView({ path, value, theme }: { path: string; value: string; theme: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [monaco, path, value]);
   useMonacoTheme(monaco, theme);
+  useMonacoFont(monaco, () => edRef.current);
   if (failed) return <pre className="ide-pre repo-plain">{value}</pre>;
   return (
     <div className="ide-editor-body">

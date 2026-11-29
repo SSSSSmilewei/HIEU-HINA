@@ -5326,3 +5326,25 @@ body.pin-mode .pin-board [data-anchor]:hover {
     min-height: 0;
   }
 }
+
+/* ---------- 字体位置：阅读（讲义和题面正文）、标题；代码连字开关（外观设置） ---------- */
+.prose,
+.lesson-body,
+.ide-md {
+  font-family: var(--font-reading);
+}
+.h1,
+.welcome,
+.bento-title {
+  font-family: var(--font-display);
+}
+:root[data-liga="on"] {
+  --code-liga: normal;
+}
+code,
+pre,
+kbd,
+samp,
+.mono {
+  font-variant-ligatures: var(--code-liga);
+}

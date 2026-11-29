@@ -10,7 +10,13 @@
 :root {
   /* 默认更纱黑体（styles/fonts.css 自带分片）；--font-*-user 是设置里导入的字体 */
   --font-sans: var(--font-sans-user, "Sarasa Gothic SC"), "Sarasa Gothic SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  --font-mono: var(--font-mono-user, "Sarasa Mono SC"), "Sarasa Mono SC", "Sarasa Gothic SC", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  /* 代码：西文代码字体后面接「代码里的中文」（默认更纱等宽），中文注释和字符串才对得齐 */
+  --font-mono: var(--font-mono-user, "Sarasa Mono SC"), var(--font-mono-cjk, "Sarasa Mono SC"), "Sarasa Mono SC", "Sarasa Gothic SC", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  /* 阅读（讲义和题面正文）、标题：没设就跟界面字体 */
+  --font-reading: var(--font-reading-user, var(--font-sans));
+  --font-display: var(--font-display-user, var(--font-sans));
+  /* 代码连字：默认关（data-liga="on" 时打开） */
+  --code-liga: none;
 
   /*
    * 字号阶梯。只用这几级，层级靠字号 + 字重 + 颜色一起拉开：
