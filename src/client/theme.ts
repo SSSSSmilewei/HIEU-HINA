@@ -174,7 +174,7 @@ const vars = (b: Base) =>
 export function paletteCss(p: CustomPalette): string {
   const safe = (s: string) => s.replace(/[;{}<>]/g, "");
   const clean = (b: Base) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, safe(v)])) as unknown as Base;
-  return `:root[data-palette="custom"]{${vars(clean(p.light))}}:root[data-palette="custom"][data-mode="dark"]{${vars(clean(p.dark))}}`;
+  return `:root[data-palette="custom"]{${vars(clean(p.light))}}:root[data-palette="custom"][data-mode="dark"],:root[data-palette="custom"] .md-force-dark{${vars(clean(p.dark))}}`;
 }
 
 /** 导出成 HIANA JSON，方便分享 */

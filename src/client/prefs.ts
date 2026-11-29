@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useToast } from "./ui";
+import { DEFAULT_PALETTE, PALETTES, PALETTE_MIGRATION, type PaletteId } from "../shared/palettes";
 import { type CustomFont, type CustomPalette, type FontSlot, fontCss, loadUploadedFont, paletteCss } from "./theme";
 
 /**
@@ -6,48 +8,70 @@ import { type CustomFont, type CustomPalette, type FontSlot, fontCss, loadUpload
  * 只存在这台设备的浏览器里。首帧前由 index.html 里的小脚本先设好（含导入配色和字体的 CSS），避免闪一下。
  */
 export type ThemeChoice = "system" | "light" | "dark";
-/** 配色主题；swatch 为 [底色, 表面, 文字, 强调色]，只用来在设置里画预览，真正的颜色在 palettes.css */
-export const PALETTES = [
-  { id: "hiana", label: "海纳橙", light: ["#f6f5f3", "#ffffff", "#1b1a19", "#f26b1d"], dark: ["#0e0d0c", "#1c1a19", "#f3f1ee", "#ff7a2e"] },
-  { id: "shanmoew-mizu", label: "shanmoew-mizu", light: ["#f2f9fa", "#ffffff", "#102c35", "#add8e6"], dark: ["#0c1a20", "#13262e", "#e3f3f6", "#add8e6"] },
-  { id: "nord", label: "Nord", light: ["#eceff4", "#ffffff", "#2e3440", "#5e81ac"], dark: ["#2e3440", "#3b4252", "#eceff4", "#88c0d0"] },
-  { id: "catppuccin", label: "Catppuccin", light: ["#eff1f5", "#ffffff", "#4c4f69", "#8839ef"], dark: ["#1e1e2e", "#313244", "#cdd6f4", "#cba6f7"] },
-  { id: "tokyo-night", label: "Tokyo Night", light: ["#e6e7ed", "#ffffff", "#343b58", "#2e7de9"], dark: ["#1a1b26", "#24283b", "#c0caf5", "#7aa2f7"] },
-  { id: "dracula", label: "Dracula", light: ["#fffbeb", "#ffffff", "#1f1f1f", "#644ac9"], dark: ["#282a36", "#343746", "#f8f8f2", "#bd93f9"] },
-  { id: "gruvbox", label: "Gruvbox", light: ["#fbf1c7", "#f9f5d7", "#3c3836", "#b57614"], dark: ["#282828", "#3c3836", "#ebdbb2", "#fabd2f"] },
-  { id: "one", label: "One", light: ["#fafafa", "#ffffff", "#383a42", "#4078f2"], dark: ["#282c34", "#2f343e", "#abb2bf", "#61afef"] },
-  { id: "solarized", label: "Solarized", light: ["#fdf6e3", "#eee8d5", "#073642", "#268bd2"], dark: ["#002b36", "#073642", "#93a1a1", "#268bd2"] },
-  { id: "kanagawa", label: "Kanagawa", light: ["#f2ecbc", "#f9f4d2", "#545464", "#4d699b"], dark: ["#1f1f28", "#2a2a37", "#dcd7ba", "#7e9cd8"] },
-  { id: "rose-pine", label: "Rosé Pine", light: ["#faf4ed", "#fffaf3", "#575279", "#907aa9"], dark: ["#191724", "#1f1d2e", "#e0def4", "#c4a7e7"] },
-  { id: "vesper", label: "Vesper", light: ["#f6f1ea", "#ffffff", "#1c1c1c", "#c2662a"], dark: ["#101010", "#1a1a1a", "#e6e6e6", "#ffc799"] },
-] as const;
-export type PaletteId = (typeof PALETTES)[number]["id"] | "custom";
-export const DEFAULT_PALETTE: PaletteId = "hiana";
+export type Skin = "glass" | "material";
+/** 对比度：0 标准、1 中、2 高（Material 的 contrastLevel 0 / 0.5 / 1，只对 Material 皮肤生效） */
+export type ContrastChoice = 0 | 1 | 2;
+export { DEFAULT_PALETTE, PALETTES, type PaletteId } from "../shared/palettes";
 export interface Prefs {
   theme: ThemeChoice;
+  /** 皮肤：没选过的人默认用 Material You（负责人 2026-11-30） */
+  skin: Skin;
   palette: PaletteId;
+  contrast: ContrastChoice;
+  /** 做题界面（刷题、作业台、仓库）总用深色；默认开 */
+  ideDark: boolean;
   custom: CustomPalette | null;
   fonts: Partial<Record<FontSlot, CustomFont | null>>;
+  /** 读到已去掉的配色时记下原来的名字，提示一次后清掉 */
+  migratedFrom?: string;
   /** 下面两个由前面的字段生成，给首帧脚本用 */
   customCss?: string;
   fontCss?: Partial<Record<FontSlot, string>>;
 }
 
 const KEY = "hiana-prefs";
+/** 以前做题界面单独的深浅开关，迁移成 ideDark */
+const OLD_IDE_THEME = "hiana.ide.theme";
 const listeners = new Set<(p: Prefs) => void>();
+
+function oldIdeDark(): boolean {
+  try {
+    return localStorage.getItem(OLD_IDE_THEME) !== "light";
+  } catch {
+    return true;
+  }
+}
+
+/** 解析存着的偏好（单独拿出来便于测试）；去掉的配色按迁移表换掉 */
+export function parsePrefs(raw: Partial<Prefs> & Record<string, unknown>, ideDarkFallback = true): Prefs {
+  const custom = raw.custom && raw.custom.light && raw.custom.dark ? raw.custom : null;
+  let palette: PaletteId = DEFAULT_PALETTE;
+  let migratedFrom = typeof raw.migratedFrom === "string" ? raw.migratedFrom : undefined;
+  const want = typeof raw.palette === "string" ? raw.palette : "";
+  if (want === "custom" && custom) palette = "custom";
+  else if (PALETTES.some((x) => x.id === want)) palette = want as PaletteId;
+  else if (want in PALETTE_MIGRATION) {
+    palette = PALETTE_MIGRATION[want]!;
+    migratedFrom = want;
+  }
+  return {
+    theme: raw.theme === "light" || raw.theme === "dark" ? raw.theme : "system",
+    skin: raw.skin === "glass" ? "glass" : "material",
+    palette,
+    contrast: raw.contrast === 1 || raw.contrast === 2 ? raw.contrast : 0,
+    ideDark: typeof raw.ideDark === "boolean" ? raw.ideDark : ideDarkFallback,
+    custom,
+    fonts: raw.fonts && typeof raw.fonts === "object" ? raw.fonts : {},
+    ...(migratedFrom ? { migratedFrom } : {}),
+  };
+}
 
 export function readPrefs(): Prefs {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Prefs>;
-    const custom = raw.custom && raw.custom.light && raw.custom.dark ? raw.custom : null;
-    return {
-      theme: raw.theme === "light" || raw.theme === "dark" ? raw.theme : "system",
-      palette: raw.palette === "custom" && custom ? "custom" : PALETTES.some((x) => x.id === raw.palette) ? (raw.palette as PaletteId) : DEFAULT_PALETTE,
-      custom,
-      fonts: raw.fonts && typeof raw.fonts === "object" ? raw.fonts : {},
-    };
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    return parsePrefs(raw && typeof raw === "object" ? raw : {}, oldIdeDark());
   } catch {
-    return { theme: "system", palette: DEFAULT_PALETTE, custom: null, fonts: {} };
+    return parsePrefs({}, oldIdeDark());
   }
 }
 
@@ -80,6 +104,9 @@ export function applyPrefs(p: Prefs) {
   }
   root.dataset.mode = mode;
   root.dataset.palette = p.palette;
+  root.dataset.skin = p.skin;
+  if (p.contrast) root.dataset.contrast = String(p.contrast);
+  else delete root.dataset.contrast;
   const computed = getComputedStyle(root).getPropertyValue("--bg").trim();
   const color = computed || (mode === "dark" ? "#0e0d0c" : "#f6f5f3");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
@@ -119,4 +146,28 @@ export function usePrefs(): [Prefs, (next: Partial<Prefs>) => void] {
     };
   }, []);
   return [p, setPrefs];
+}
+
+/** 以前那几套配色的名字（只用来提示「已换成…」） */
+const OLD_NAMES: Record<string, string> = {
+  one: "One",
+  solarized: "Solarized",
+  "tokyo-night": "Tokyo Night",
+  kanagawa: "Kanagawa",
+  dracula: "Dracula",
+  "rose-pine": "Rosé Pine",
+  vesper: "Vesper",
+};
+
+/** 选过已去掉的配色的人：提示一次换成了哪一套，然后把新的配色存下来 */
+export function PaletteMigrationNotice() {
+  const toast = useToast();
+  useEffect(() => {
+    const p = readPrefs();
+    if (!p.migratedFrom) return;
+    const to = PALETTES.find((x) => x.id === p.palette)?.label ?? p.palette;
+    toast(`配色「${OLD_NAMES[p.migratedFrom] ?? p.migratedFrom}」已停用，已换成相近的「${to}」，可在「外观」里重新选择`);
+    setPrefs({ migratedFrom: undefined });
+  }, [toast]);
+  return null;
 }
