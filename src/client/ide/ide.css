@@ -16,7 +16,7 @@ html.ide-dragging * {
 
 .ide {
   /* 颜色都从配色的 Material 颜色角色（--md-*，md-palettes.css）推导，跟着「外观」里的配色变；
-     深色时根元素带 md-force-dark（「做题时总用深色」或网站是深色）。状态色（通过、出错、警告）单独写 */
+     深色时根元素带 md-force-dark（「做题时总用深色」或网站是深色）。通过、警告用按配色调和过的 --md-success / --md-warning */
   --ide-bg: var(--md-surface-container-low);
   --ide-pane: var(--md-surface-container-low);
   --ide-top: var(--md-surface-container);
@@ -30,9 +30,9 @@ html.ide-dragging * {
   --ide-hover: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
   --ide-input: var(--md-surface-container-highest);
   --ide-accent: var(--md-primary);
-  --ide-ok: #2cbb5d;
+  --ide-ok: var(--md-success);
   --ide-bad: var(--md-error);
-  --ide-warn: #ffa116;
+  --ide-warn: var(--md-warning);
   --ide-info: var(--md-tertiary);
   --ide-code-bg: var(--md-surface-container);
   --ide-ui: 13px;
@@ -49,8 +49,6 @@ html.ide-dragging * {
   color-scheme: dark;
 }
 .ide[data-ide-theme="light"] {
-  --ide-ok: #1a7f37;
-  --ide-warn: #a85a00;
   color-scheme: light;
 }
 .ide *,
@@ -141,7 +139,7 @@ html.ide-dragging * {
 .ide-btn-primary {
   background: var(--ide-ok);
   border-color: var(--ide-ok);
-  color: #fff !important;
+  color: var(--md-on-success) !important;
   font-weight: 600;
 }
 .ide-btn-primary:hover:not(:disabled) {

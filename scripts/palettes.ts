@@ -8,7 +8,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { mdDecls, mdScheme } from "../src/shared/mdScheme";
+import { mdDecls, mdScheme, mdStatus, statusDecls } from "../src/shared/mdScheme";
 import { CONTRAST_LEVELS, PALETTES, mdVar } from "../src/shared/palettes";
 
 const lib = process.env.MCU;
@@ -29,8 +29,8 @@ for (const p of PALETTES) {
   CONTRAST_LEVELS.forEach((level, i) => {
     const c = i === 0 ? "" : `[data-contrast="${i}"]`;
     const root = `:root[data-palette="${p.id}"]${c}`;
-    out.push(`${root}[data-mode="light"] {\n${mdDecls(mdScheme(M, p.seed, p.variant, p.neutralBg, false, level))}\n}`);
-    out.push(`${root}[data-mode="dark"],\n${root} .md-force-dark {\n${mdDecls(mdScheme(M, p.seed, p.variant, p.neutralBg, true, level))}\n}`);
+    out.push(`${root}[data-mode="light"] {\n${mdDecls(mdScheme(M, p, false, level))}\n${statusDecls(mdStatus(M, p.seed, false))}\n}`);
+    out.push(`${root}[data-mode="dark"],\n${root} .md-force-dark {\n${mdDecls(mdScheme(M, p, true, level))}\n${statusDecls(mdStatus(M, p.seed, true))}\n}`);
   });
 }
 // 导入的配色（custom）没有种子色：先用它的 7 个基色（--p-*，见 theme.ts 的 paletteCss）近似出 Material 角色
@@ -48,7 +48,7 @@ const CUSTOM: Record<string, string> = {
 };
 const decl = (o: Record<string, string>) => Object.entries(o).map(([r, v]) => `  ${mdVar(r)}: ${v};`).join("\n");
 out.push(`:root[data-palette="custom"],\n:root[data-palette="custom"] .md-force-dark {\n${decl(CUSTOM)}\n}`);
-out.push(`:root[data-palette="custom"][data-mode="light"] {\n${decl({ error: "#ba1a1a", onError: "#ffffff", errorContainer: "#ffdad6", onErrorContainer: "#93000a" })}\n}`);
-out.push(`:root[data-palette="custom"][data-mode="dark"],\n:root[data-palette="custom"] .md-force-dark {\n${decl({ error: "#ffb4ab", onError: "#690005", errorContainer: "#93000a", onErrorContainer: "#ffdad6" })}\n}`);
+out.push(`:root[data-palette="custom"][data-mode="light"] {\n${decl({ error: "#ba1a1a", onError: "#ffffff", errorContainer: "#ffdad6", onErrorContainer: "#93000a" })}\n${statusDecls(mdStatus(M, "#6750a4", false))}\n}`);
+out.push(`:root[data-palette="custom"][data-mode="dark"],\n:root[data-palette="custom"] .md-force-dark {\n${decl({ error: "#ffb4ab", onError: "#690005", errorContainer: "#93000a", onErrorContainer: "#ffdad6" })}\n${statusDecls(mdStatus(M, "#6750a4", true))}\n}`);
 writeFileSync(new URL("../src/client/styles/md-palettes.css", import.meta.url), `${out.join("\n")}\n`);
 console.log("已生成 src/client/styles/md-palettes.css");

@@ -108,14 +108,14 @@
   --glow-2: transparent;
 
   --wall: var(--md-surface-container-low);
-  --heat-line: var(--md-outline-variant);
+  --heat-line: transparent;
   --l1: color-mix(in srgb, var(--md-primary) 22%, var(--md-surface-container));
   --l2: color-mix(in srgb, var(--md-primary) 45%, var(--md-surface-container));
   --l3: color-mix(in srgb, var(--md-primary) 72%, var(--md-surface-container));
   --l4: var(--md-primary);
 
-  --ok-bg: var(--md-secondary-container);
-  --ok-ink: var(--md-on-secondary-container);
+  --ok-bg: var(--md-success-container);
+  --ok-ink: var(--md-on-success-container);
   --muted-bg: var(--md-surface-container-highest);
   --muted-ink: var(--md-on-surface-variant);
   --bad-bg: var(--md-error-container);
@@ -1190,4 +1190,347 @@
   :root[data-skin="material"] .bento-streak-num {
     font-size: 48px;
   }
+}
+
+/* ---------- 组件补充（Material 3）：搜索栏、标签页、筛选标签、下拉框、复选框、表格、徽标、热力图、统计卡、选项 ----------
+   只改形状和颜色，不加、不改任何过渡和动画。圆角按同心原则：外层容器圆角 = 内层圆角 + 内边距 */
+
+/* 搜索栏：整条胶囊，高一层的表面，没有下划线 */
+:root[data-skin="material"] .search-box .input {
+  height: 48px;
+  padding-left: 46px;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+}
+:root[data-skin="material"] .search-box .input:focus {
+  box-shadow: inset 0 0 0 2px var(--md-primary);
+}
+:root[data-skin="material"] .search-box svg {
+  left: 18px;
+  color: var(--md-on-surface-variant);
+}
+
+/* 输入框：四角都圆（12px），聚焦时 2px 主色内描边，不再是带下划线的方角 */
+:root[data-skin="material"] .input {
+  border-bottom: 0;
+  border-radius: var(--md-shape-md);
+}
+:root[data-skin="material"] .input:focus {
+  box-shadow: inset 0 0 0 2px var(--md-primary);
+}
+
+/* 下拉框：和输入框同一种填充样式，右侧自带箭头 */
+:root[data-skin="material"] select:not(.oj-select):not(.ide-select) {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 40px;
+  padding: 0 40px 0 16px;
+  border: 0;
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container-highest) no-repeat right 14px center / 12px 8px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--md-on-surface-variant) 50%), linear-gradient(135deg, var(--md-on-surface-variant) 50%, transparent 50%);
+  background-size: 6px 6px, 6px 6px;
+  background-position: right 20px center, right 14px center;
+  color: var(--md-on-surface);
+  font: inherit;
+}
+:root[data-skin="material"] select:focus-visible {
+  outline-offset: 0;
+}
+
+/* 复选框、单选框：主色，18px（浏览器按主色自己挑对勾颜色，深浅模式都清楚） */
+:root[data-skin="material"] input[type="checkbox"],
+:root[data-skin="material"] input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--md-primary);
+}
+
+/* 标签页（主标签）：选中的字用主色，下面一条 3px、上角圆的指示条，宽度跟文字走 */
+:root[data-skin="material"] .tabs,
+:root[data-skin="material"] .page-tabs {
+  gap: 0;
+  border-bottom-color: var(--md-surface-container-highest);
+}
+:root[data-skin="material"] .tabs button,
+:root[data-skin="material"] .page-tabs a {
+  position: relative;
+  padding: 0 16px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom-color: transparent !important;
+  color: var(--md-on-surface-variant);
+  font-weight: 600;
+}
+:root[data-skin="material"] .tabs button:hover,
+:root[data-skin="material"] .page-tabs a:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+:root[data-skin="material"] .tabs button[aria-selected="true"],
+:root[data-skin="material"] .page-tabs a[aria-current="page"] {
+  color: var(--md-primary);
+}
+:root[data-skin="material"] .tabs button[aria-selected="true"]::after,
+:root[data-skin="material"] .page-tabs a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--md-primary);
+}
+
+/* 筛选标签：选中时前面加对勾（图例那种带色点的标签不加） */
+:root[data-skin="material"] .chip[aria-pressed="true"]:not(:has(.dot)) {
+  padding-left: 8px;
+}
+:root[data-skin="material"] .chip[aria-pressed="true"]:not(:has(.dot))::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-skin="material"] .chip-count {
+  color: inherit;
+  opacity: 0.72;
+}
+
+/* 徽标：数量用大号徽标（错误色、16px 高的胶囊） */
+:root[data-skin="material"] .nav-count {
+  min-width: 16px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: var(--md-error);
+  color: var(--md-on-error);
+  font-size: 11px;
+  line-height: 16px;
+}
+:root[data-skin="material"] .tab-count {
+  color: inherit;
+  opacity: 0.72;
+}
+
+/* 进度条：圆头，末端一个停止点（Material 3 Expressive 的线性进度） */
+:root[data-skin="material"] .bar {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  overflow: visible;
+}
+:root[data-skin="material"] .bar > i {
+  border-radius: 2px;
+}
+:root[data-skin="material"] .bar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--md-primary);
+}
+
+/* 热力图：空格子用实心的浅色块，不再是描边方框 */
+:root[data-skin="material"] .l0,
+:root[data-skin="material"] .hm-cell.l0 {
+  box-shadow: none;
+  background: var(--md-surface-container-highest);
+}
+:root[data-skin="material"] .hm-cell.today {
+  box-shadow:
+    0 0 0 2px var(--md-surface-container-low),
+    0 0 0 4px var(--md-error);
+}
+:root[data-skin="material"] .hm-cell[aria-selected="true"] {
+  box-shadow:
+    0 0 0 2px var(--md-surface-container-low),
+    0 0 0 4px var(--md-on-surface);
+}
+:root[data-skin="material"] .wall i {
+  border-radius: var(--md-shape-md);
+}
+
+/* 表格：放在圆角容器里，表头用次要文字色，选中自己那一行用次色容器 */
+:root[data-skin="material"] .table-box {
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low);
+}
+:root[data-skin="material"] .table th {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+:root[data-skin="material"] .table td {
+  padding: 12px 16px;
+  border-top-color: var(--md-outline-variant);
+}
+:root[data-skin="material"] .table tr:hover td {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+:root[data-skin="material"] .table tr.rank-me td {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+/* 统计卡（排行「我的得分」）：实心色块代替描边，总分用主色容器 */
+:root[data-skin="material"] .rank-part {
+  border: 0;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-high);
+}
+:root[data-skin="material"] .rank-total {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+:root[data-skin="material"] .rank-total .sub,
+:root[data-skin="material"] .rank-total .small {
+  color: inherit;
+}
+
+/* 课程卡：去掉卡片里的分隔线，底部信息靠留白分开 */
+:root[data-skin="material"] .course-foot {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+/* 选择题选项：实心列表项，选中用次色容器，左边是单选圆点 */
+:root[data-skin="material"] .option {
+  border: 0;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container);
+  padding: 12px 16px;
+}
+:root[data-skin="material"] .option:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), var(--md-surface-container));
+}
+:root[data-skin="material"] .option-mark {
+  border: 2px solid var(--md-on-surface-variant);
+}
+:root[data-skin="material"] .option.is-on {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+:root[data-skin="material"] .option.is-on .option-mark {
+  background: var(--md-primary);
+  border-color: var(--md-primary);
+  color: var(--md-on-primary);
+}
+:root[data-skin="material"] .option.is-wrong {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+:root[data-skin="material"] .option.is-wrong .option-mark {
+  background: var(--md-error);
+  border-color: var(--md-error);
+  color: var(--md-on-error);
+}
+
+/* 提示框 */
+:root[data-skin="material"] .callout {
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-high);
+}
+
+/* 首页横幅：圆角收到 32px，和下面 28px 的卡片成一套；刷题卡的不对称圆角也收一点 */
+:root[data-skin="material"] .bento-banner {
+  border-radius: var(--md-shape-xl-up);
+}
+:root[data-skin="material"] .bento-oj {
+  border-radius: 40px var(--md-shape-lg) 40px var(--md-shape-lg);
+}
+
+/* ---------- 做题界面（Material）：题库的搜索、下拉、题单、难度、标签 ---------- */
+
+:root[data-skin="material"] .ide .repo-input,
+:root[data-skin="material"] .ide .ide-input {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  font-family: inherit !important;
+}
+:root[data-skin="material"] .ide .repo-input:focus,
+:root[data-skin="material"] .ide .ide-input:focus {
+  outline: 2px solid var(--md-primary);
+  outline-offset: -2px;
+}
+:root[data-skin="material"] .ide .oj-select,
+:root[data-skin="material"] .ide .ide-select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 40px;
+  padding: 0 36px 0 16px;
+  border: 0;
+  border-radius: var(--md-shape-md);
+  background-color: var(--md-surface-container-highest);
+  background-image: linear-gradient(45deg, transparent 50%, var(--md-on-surface-variant) 50%), linear-gradient(135deg, var(--md-on-surface-variant) 50%, transparent 50%);
+  background-size: 6px 6px, 6px 6px;
+  background-position: right 20px center, right 14px center;
+  background-repeat: no-repeat;
+  color: var(--md-on-surface);
+}
+:root[data-skin="material"] .ide .oj-filters {
+  gap: 8px;
+}
+:root[data-skin="material"] .ide .oj-list-item {
+  padding: 10px 16px;
+  border-left: 0;
+  border-radius: var(--md-shape-full);
+}
+:root[data-skin="material"] .ide .oj-list-item.on {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-weight: 600;
+}
+:root[data-skin="material"] .ide .oj-list-item.on .oj-list-count {
+  color: inherit;
+}
+:root[data-skin="material"] .ide .repo-table th {
+  padding: 10px 12px;
+  border-bottom-color: var(--md-outline-variant);
+  font-weight: 600;
+}
+:root[data-skin="material"] .ide .repo-table td {
+  padding: 10px 12px;
+}
+:root[data-skin="material"] .ide .oj-diff {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--md-shape-sm);
+  font-weight: 600;
+}
+:root[data-skin="material"] .ide .oj-diff-easy {
+  background: var(--md-success-container);
+  color: var(--md-on-success-container);
+}
+:root[data-skin="material"] .ide .oj-diff-medium {
+  background: var(--md-warning-container);
+  color: var(--md-on-warning-container);
+}
+:root[data-skin="material"] .ide .oj-diff-hard {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+:root[data-skin="material"] .ide .ide-chip {
+  border-color: var(--md-outline-variant);
+  border-radius: var(--md-shape-sm);
+  font-family: inherit;
+}
+:root[data-skin="material"] .ide .oj-tag {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+:root[data-skin="material"] .ide .oj-tag.on {
+  border-color: transparent;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
