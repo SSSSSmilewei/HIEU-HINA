@@ -1,3 +1,4 @@
+import { avatarUrl } from "./profile";
 import { z } from "zod";
 import { getSetting } from "../db";
 import { ensureUser, forgejoEnabled } from "../forgejo";
@@ -29,7 +30,7 @@ export async function registrationOpen(db: D1Database): Promise<boolean> {
 }
 
 /** /api/auth/me 里的 member。校外账号的 studentNo 是空字符串（旧版 App 认这个字段）。 */
-export function memberJson(u: { id: string; kind: string; studentNo: string; username: string | null; email: string | null; org: string | null; name: string; displayName: string | null; className: string | null }) {
+export function memberJson(u: { id: string; kind: string; studentNo: string; username: string | null; email: string | null; org: string | null; name: string; displayName: string | null; className: string | null; avatarKey?: string | null }) {
   const external = u.kind === "external";
   return {
     id: u.id,
@@ -41,6 +42,7 @@ export function memberJson(u: { id: string; kind: string; studentNo: string; use
     name: u.name,
     displayName: u.displayName,
     className: u.className,
+    avatar: avatarUrl(u.id, u.avatarKey ?? null),
   };
 }
 

@@ -19,6 +19,8 @@ export interface Me {
     name: string;
     displayName?: string | null;
     className?: string | null;
+    /** 上传的头像地址；没传过是 null，显示名字首字 */
+    avatar?: string | null;
   };
 }
 

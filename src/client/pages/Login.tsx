@@ -331,7 +331,7 @@ export function PasswordPage({ me }: { me: Me }) {
           <h1 className="h2">密码已修改</h1>
           <p className="small sub">其他设备已退出登录</p>
         </div>
-        <button className="btn btn-primary btn-lg btn-block" type="button" onClick={() => navigate("/me", { replace: true })}>
+        <button className="btn btn-primary btn-lg btn-block" type="button" onClick={() => navigate("/settings", { replace: true })}>
           回到“我的”
         </button>
       </LoginFrame>

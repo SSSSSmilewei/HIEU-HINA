@@ -1,3 +1,4 @@
+import { Avatar } from "./Avatar";
 import { useEffect, useState } from "react";
 import { useApi } from "../api";
 import { Icon, type IconName } from "../icons";
@@ -26,7 +27,7 @@ export const MEMBER_NAV: NavItem[] = [
   { to: "/rank", label: "排行", icon: "chart", match: (p) => p === "/rank" },
   { to: "/checkin", label: "签到", icon: "camera", match: (p) => p.startsWith("/checkin") },
   { to: "/notices", label: "公告与活动", short: "公告", icon: "megaphone", match: (p) => p.startsWith("/notices") },
-  { to: "/me", label: "我的", icon: "user", match: (p) => p.startsWith("/me") || p === "/password" },
+  { to: "/me", label: "我的", icon: "user", match: (p) => p.startsWith("/me") || p.startsWith("/u/") || p === "/settings" || p === "/password" },
 ];
 
 /** 协会介绍（含学生成就）：侧边栏单独一组 */
@@ -172,18 +173,18 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
               ))}
             {isMember ? (
               <div className="me-card">
-                <span className="avatar" aria-hidden="true">
-                  {name.slice(0, 1)}
-                </span>
-                <span className="grow stack" style={{ gap: 0 }}>
+                <Link to="/me" className="me-card-link" aria-label="我的主页">
+                  <Avatar src={me.member?.avatar} name={name} />
+                </Link>
+                <Link to="/me" className="grow stack me-card-link" style={{ gap: 0, minWidth: 0 }}>
                   <span style={{ fontSize: "var(--fs-sm)", lineHeight: "22px", fontWeight: 600 }} className="ellipsis">
                     {name}
                   </span>
                   <span className="xsmall sub ellipsis">
                     {[me.member?.className, isAdmin ? "管理员" : null].filter(Boolean).join(" · ") || me.member?.studentNo}
                   </span>
-                </span>
-                <Link to="/me#settings" className="icon-btn" aria-label="外观与设置" style={{ border: 0, background: "transparent" }}>
+                </Link>
+                <Link to="/settings#settings" className="icon-btn" aria-label="外观与设置" style={{ border: 0, background: "transparent" }}>
                   <Icon name="sun" size={18} />
                 </Link>
               </div>

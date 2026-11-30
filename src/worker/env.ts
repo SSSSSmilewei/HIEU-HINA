@@ -50,6 +50,8 @@ export interface CurrentUser {
   /** 自己设置的显示名，只用于首页欢迎语；没设时为 null */
   displayName: string | null;
   className: string | null;
+  /** 上传的头像（files 表的 key）；没传过是 null */
+  avatarKey?: string | null;
   role: "member" | "admin";
   sessionVersion: number;
 }

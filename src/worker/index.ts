@@ -59,7 +59,7 @@ async function handleApi(req: Request, env: Env): Promise<Response> {
   // 每次请求都读一下账号：停用、重置密码后旧会话（网页和 App）立即失效；改成管理员也立即生效
   if (session || owner) {
     const row = await env.DB.prepare(
-      "SELECT id, student_no, name, display_name, class_name, role, session_version, kind, username, email, org FROM users WHERE id = ? AND status = 'active'",
+      "SELECT id, student_no, name, display_name, class_name, role, session_version, kind, username, email, org, avatar_key FROM users WHERE id = ? AND status = 'active'",
     )
       .bind(session?.uid ?? owner!.uid)
       .first<{
@@ -74,6 +74,7 @@ async function handleApi(req: Request, env: Env): Promise<Response> {
         username: string | null;
         email: string | null;
         org: string | null;
+        avatar_key: string | null;
       }>();
     // 改密码、重置密码以后 session_version 加一：旧会话和旧令牌一起失效
     if (!row || row.session_version !== (session ? (session.sv ?? 0) : owner!.sv)) session = null;
@@ -88,6 +89,7 @@ async function handleApi(req: Request, env: Env): Promise<Response> {
         name: row.name,
         displayName: row.display_name,
         className: row.class_name,
+        avatarKey: row.avatar_key,
         role: row.role === "admin" ? "admin" : "member",
         sessionVersion: row.session_version,
       };

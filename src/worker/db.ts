@@ -557,6 +557,15 @@ export const MIGRATIONS: string[][] = [
     `CREATE INDEX IF NOT EXISTS leaves_by_user ON leaves(user_id, from_day)`,
     `CREATE INDEX IF NOT EXISTS leaves_by_status ON leaves(status, created_at)`,
   ],
+  // v25：GitHub 式个人主页（2026-11-30）。bio 一句话简介，website / github 个人链接，avatar_key 上传的头像（files 表的 key），
+  // pinned_repos 置顶仓库（JSON 数组，最多 6 个仓库名）。主页的 README 不在这里，在仓库服务的「用户名/.profile」仓库
+  [
+    `ALTER TABLE users ADD COLUMN bio TEXT`,
+    `ALTER TABLE users ADD COLUMN website TEXT`,
+    `ALTER TABLE users ADD COLUMN github TEXT`,
+    `ALTER TABLE users ADD COLUMN avatar_key TEXT`,
+    `ALTER TABLE users ADD COLUMN pinned_repos TEXT`,
+  ],
 ];
 
 // 每个数据库连接只迁移一次（Worker 里通常只有一个；测试里每个用例一个内存库）

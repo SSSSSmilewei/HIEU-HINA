@@ -1,3 +1,4 @@
+import { Avatar } from "../components/Avatar";
 import { useMemo, useState } from "react";
 import { type SourceSeries, buildGrid, overview } from "../../shared/heatmap";
 import { api, clearCache, invalidate, longDay, relativeTime, useApi } from "../api";
@@ -15,7 +16,7 @@ const colorOf = (s: SourceSeries) => GROUP_COLOR[s.source] ?? "var(--sub)";
 const MONO: Record<string, string> = { github: "GH", "leetcode-cn": "力扣", leetcode: "LC", codeforces: "CF", atcoder: "AT", wakatime: "WT", maimemo: "墨墨", bbdc: "不背", duolingo: "多邻" };
 
 export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) {
-  useTitle("我的");
+  useTitle("设置");
   const { data, error, reload } = useApi<HeatmapPayload>("/api/heatmap");
   const [off, setOff] = useState<Set<string>>(new Set());
   const [sel, setSel] = useState<string | null>(null);
@@ -50,9 +51,7 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
   return (
     <div className="page">
       <header className="row wrap" style={{ gap: 18 }}>
-        <span className="avatar avatar-lg" aria-hidden="true">
-          {me.member?.name.slice(0, 1)}
-        </span>
+        <Avatar src={me.member?.avatar} name={me.member?.name ?? ""} className="avatar-lg" />
         <span className="grow stack" style={{ gap: 4 }}>
           <h1 className="h1" style={{ fontSize: 30, lineHeight: "38px" }}>
             {me.member?.name}
@@ -64,6 +63,12 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
             .filter(Boolean)
             .join(" · ")}</span>
         </span>
+        {me.member?.username && (
+          <Link to={`/u/${me.member.username}`} className="btn btn-ghost btn-sm">
+            <Icon name="user" size={16} />
+            我的主页
+          </Link>
+        )}
         {me.isAdmin && (
           <Link to="/admin" className="btn btn-soft btn-sm">
             <Icon name="sliders" size={16} />

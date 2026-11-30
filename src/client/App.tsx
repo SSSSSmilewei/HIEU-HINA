@@ -40,6 +40,7 @@ const OjBankPage = lazy(() => import("./pages/OjBank").then((m) => ({ default: m
 const SeaMapPage = lazy(() => import("./pages/SeaMap").then((m) => ({ default: m.SeaMapPage })));
 const ExamPage = lazy(() => import("./pages/ExamPage").then((m) => ({ default: m.ExamPage })));
 const NoticesPage = lazy(() => import("./pages/Notices").then((m) => ({ default: m.NoticesPage })));
+const UserPage = lazy(() => import("./pages/UserPage").then((m) => ({ default: m.UserPage })));
 const ProfilePage = lazy(() => import("./pages/Profile").then((m) => ({ default: m.ProfilePage })));
 const ReportPage = lazy(() => import("./pages/Report").then((m) => ({ default: m.ReportPage })));
 const ReposPage = lazy(() => import("./pages/Repos").then((m) => ({ default: m.ReposPage })));
@@ -60,7 +61,7 @@ function Redirect({ to }: { to: string }) {
 
 /** 游客也能看的页面；其余页面要登录。 */
 function guestCanSee(path: string): boolean {
-  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank";
+  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank" || path.startsWith("/u/");
 }
 
 export function App() {
@@ -118,6 +119,7 @@ export function App() {
   const block = matchPath("/blocks/:slug", path);
   const levelMap = matchPath("/courses/:slug/map", path);
   const seaMap = matchPath("/courses/:slug/sea", path);
+  const userPage = matchPath("/u/:username", path);
   const levelPage = matchPath("/courses/:slug/levels/:chapter/:level", path);
   if (path.startsWith("/admin")) {
     if (!isAdmin) page = <Empty title="这里需要管理员账号" />;
@@ -146,7 +148,10 @@ export function App() {
   else if (path === "/checkin") page = me.member?.kind === "external" ? <Empty title="校外账号不用签到" /> : <AttendancePage />;
   else if (path === "/notices") page = <NoticesPage />;
   else if (path === "/rank") page = <RankingPage />;
-  else if (path === "/me") page = <ProfilePage me={me} onLogout={loggedOut} />;
+  // 「我的」就是自己的主页（GitHub 式，/u/用户名）；还没设用户名时先去设置页设一个
+  else if (path === "/me") page = me.member?.username ? <Redirect to={`/u/${me.member.username}`} /> : <Redirect to="/settings#username-form" />;
+  else if (path === "/settings") page = <ProfilePage me={me} onLogout={loggedOut} />;
+  else if (userPage) page = <UserPage username={userPage.username} />;
   else page = <Empty title="没有这个页面" />;
 
   // 做题界面是全屏的 IDE，不套侧边栏

@@ -664,6 +664,7 @@
 
 :root[data-skin="material"] .nav-fab {
   display: inline-flex;
+  flex-shrink: 0;
   align-self: flex-start;
   align-items: center;
   gap: 12px;
