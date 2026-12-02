@@ -104,11 +104,13 @@ cd app && flutter analyze && flutter test && bash tool/check_no_material.sh   # 
 - `feat/oj-cs61a`（PR #23，已推送）：OJ、仓库、插件、CS61A、刷题、排行、请假、卡点看板，故事 1.x–6.x。
 - `feat/material-you`（已推送）← 上一条：Material You 皮肤、配色、字体，故事 7.1。
 - `feat/profile`（已推送）← 上一条：GitHub 式个人主页。
-- `feat/motion`（本机，未提交）← 上一条：动效大统一、统一导航栏、圆角，故事 8.x；本次文档整理也在这里。
+- `feat/motion`（本机，没推送）← 上一条：动效大统一、统一导航栏、圆角、文档重写（故事 8.x），并入了 `fix/small-bugs` 的三个 bug 修复。**这是第 2 版的完整内容**，以后上线就是把它合并到 `main`。
+
+本机只有一个工作目录 `HIANA-oj`（12-02 起；原来的 `HIANA-Association` 目录和 `HIANA-preview` 已删除，仓库本体搬进了 `HIANA-oj`）。本机网站用 8788 端口。
 
 **接下来（按顺序，见各故事）**
 1. 负责人看本次整理，定第 7 节的几件事。
-2. 提交 `feat/motion`（故事 8.x 已完成的部分 + 文档整理）。
+2. 推送 `feat/motion`、开总 PR（负责人 12-02 定：先只在本机整理，不推送）。
 3. 动效收尾：故事 8.6 组件动效、8.2 令牌扫描、8.7 收尾与录像。
 4. 上线准备：故事 9.x（判题服务和 Forgejo 上学校服务器、整条分支链合并、上线检查）。
 5. 有空再做的：「AI 自定、待复核」清单里的复核，`prd/platform.md` 第 9 节的零散完善。
