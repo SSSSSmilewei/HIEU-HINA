@@ -1,7 +1,7 @@
 import { z } from "zod/v4";
 
 /**
- * OJ 题目与作业包格式（PRD：docs/prd/hiana-oj.md，故事 1.1）。
+ * OJ 题目与作业包格式（PRD：docs/prd/hiana-oj-v2.md，故事 1.1）。
  *
  * - hiana-problem@1：一道题。课程作业里的题和独立刷题区的题用同一种格式。
  * - hiana-assignment@1：一份课程作业（如 CS61A lab01），带起始代码文件树和若干道题。

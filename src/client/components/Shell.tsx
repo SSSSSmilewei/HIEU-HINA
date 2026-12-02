@@ -2,7 +2,8 @@ import { Avatar } from "./Avatar";
 import { useEffect, useState } from "react";
 import { useApi } from "../api";
 import { Icon, type IconName } from "../icons";
-import { Link, useLocation } from "../router";
+import { usePrefs } from "../prefs";
+import { Link, goSectionRoot, useLocation } from "../router";
 import { loginHref } from "../session";
 import { lastOj } from "./NavRail";
 import type { AttendanceState, Me } from "../types";
@@ -70,22 +71,26 @@ export function BrandMark() {
   );
 }
 
+/** 点当前所在块的导航项：回到这一块的第一页（收回）；已经在第一页就滚回顶部 */
+export function reselect(e: React.MouseEvent, n: { to: string; match: (p: string) => boolean }, path: string) {
+  if (!n.match(path) || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  goSectionRoot(n.to, n.match);
+}
+
 function NavList({ items, path, label, small }: { items: NavItem[]; path: string; label: string; small?: boolean }) {
-  const i = items.findIndex((n) => n.match(path));
   return (
     <nav className="nav" aria-label={label}>
       {small && <span className="nav-label">{label}</span>}
       <div className="nav-items">
-        <span className="nav-pill" aria-hidden="true" hidden={i < 0} style={{ "--i": i } as React.CSSProperties} />
         {items.map((n) => (
-          <Link key={n.to} to={n.to} className="nav-item" aria-current={n.match(path) ? "page" : undefined} vt={n.to === "/oj" ? "oj-hero" : undefined}>
+          <Link key={n.to} to={n.to} className="nav-item" aria-current={n.match(path) ? "page" : undefined} onClick={(e) => reselect(e, n, path)}>
             <Icon name={n.icon} />
             <span className="nav-text">{n.label}</span>
-            {n.short && (
-              <span className="nav-short" aria-hidden="true">
-                {n.short}
-              </span>
-            )}
+            {/* 收起成图标栏时显示在图标下面的短名字 */}
+            <span className="nav-short" aria-hidden="true">
+              {n.short ?? n.label}
+            </span>
             {n.dot && <span className="nav-dot" aria-label="晚自习进行中" />}
             {!!n.count && (
               <span className="nav-count num" aria-label={n.countLabel ?? `${n.count} 条待处理`}>
@@ -99,20 +104,62 @@ function NavList({ items, path, label, small }: { items: NavItem[]; path: string
   );
 }
 
-export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
-  const { path, search } = useLocation();
-  const isMember = me.role === "member";
-  const isAdmin = !!me.isAdmin;
-  const inAdmin = path.startsWith("/admin");
-  // 手机上侧栏收起来，点左上角 ☰ 从左边滑出；换页、点遮罩、按 Esc 都会收起
+/** 导航栏的三种摆法：宽屏挤开内容、中等宽度浮在内容上方、手机上是抽屉 */
+export type NavMode = "push" | "overlay" | "drawer";
+const WIDE = "(min-width: 1200px)";
+const MID = "(min-width: 600px)";
+const modeNow = (): NavMode => (matchMedia(WIDE).matches ? "push" : matchMedia(MID).matches ? "overlay" : "drawer");
+
+export interface NavState {
+  mode: NavMode;
+  expanded: boolean;
+  /** 浮在上方 / 抽屉是否打开（宽屏不用） */
+  open: boolean;
+  setOpen: (v: boolean) => void;
+  toggle: () => void;
+}
+
+/**
+ * 导航栏的状态。宽屏展开 / 收起记在偏好里（换页不变，做题界面也一样）；
+ * 窄一些时默认收起，点按钮浮出来，换页、点遮罩、按 Esc 收回。
+ */
+export function useNav(): NavState {
+  const [prefs, setPrefs] = usePrefs();
+  const [mode, setMode] = useState<NavMode>(modeNow);
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [path, search]);
+  const { path, search } = useLocation();
+  useEffect(() => {
+    const a = matchMedia(WIDE);
+    const b = matchMedia(MID);
+    const f = () => setMode(modeNow());
+    a.addEventListener("change", f);
+    b.addEventListener("change", f);
+    return () => {
+      a.removeEventListener("change", f);
+      b.removeEventListener("change", f);
+    };
+  }, []);
+  useEffect(() => setOpen(false), [path, search, mode]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+  const expanded = mode === "push" ? !prefs.navCollapsed : mode === "drawer" ? true : open;
+  const toggle = () => (mode === "push" ? setPrefs({ navCollapsed: !prefs.navCollapsed }) : setOpen(!open));
+  return { mode, expanded, open, setOpen, toggle };
+}
+
+/** 外框上的标记：rail.css 按它摆导航栏 */
+export const navAttrs = (nav: NavState) => ({ "data-nav": nav.expanded ? "expanded" : "collapsed", "data-nav-mode": nav.mode });
+
+/** 导航栏本身：普通页面和做题界面共用 */
+export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
+  const { path, search } = useLocation();
+  const isMember = me.role === "member";
+  const isAdmin = !!me.isAdmin;
+  const inAdmin = path.startsWith("/admin");
   // 签到只给校内账号
   const campus = isMember && me.member?.kind !== "external";
   const att = useApi<AttendanceState>(campus ? "/api/attendance" : null, { refreshMs: 120_000 });
@@ -126,87 +173,111 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
   const admin = ADMIN_NAV.map((n) =>
     n.to === "/admin/applications" ? { ...n, count: newApps, countLabel: `${newApps} 条新报名` } : n.to === "/admin/leaves" ? { ...n, count: pendingLeaves, countLabel: `${pendingLeaves} 条请假待审批` } : n,
   );
-
   const member = MEMBER_NAV.filter((n) => campus || n.to !== "/checkin").map((n) => (n.to === "/checkin" ? { ...n, dot: live } : n));
   const guest = GUEST_NAV.filter((n) => n.to !== "/about" && n.to !== "/login");
-  const all = [...(isMember ? member : guest), ...ASSOC_NAV, ...(isAdmin ? admin : [])];
-  const title = all.find((n) => n.match(path))?.label ?? "海纳协会";
   const name = me.member?.name ?? "";
+  const label = nav.mode === "drawer" ? "关闭导航" : nav.expanded ? "收起导航栏" : "展开导航栏";
 
   return (
-    <div className="shell">
-      <header className="topbar">
-        <button type="button" className="icon-btn" aria-label="打开导航" aria-expanded={open} aria-controls="sidebar" onClick={() => setOpen(true)}>
-          <Icon name="menu" size={20} />
-        </button>
-        <span className="topbar-title ellipsis">{title}</span>
-        {isAdmin && !inAdmin && !!fresh && (
-          <span className="nav-count num" aria-label={`${fresh} 条待处理`}>
-            {fresh > 99 ? "99+" : fresh}
-          </span>
-        )}
-      </header>
-      {open && <div className="drawer-scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
-      <aside className="sidebar" id="sidebar" data-open={open || undefined}>
-        <div className="sidebar-inner">
-          <div className="sidebar-scroll">
-            <Link to="/" className="brand">
-              <BrandMark />
+    <aside className="sidebar" id="sidebar" data-open={nav.open || undefined}>
+      <div className="sidebar-inner">
+        <div className="sidebar-scroll">
+          <div className="rail-head">
+            <button type="button" className="rail-toggle" aria-label={label} title={label} aria-expanded={nav.expanded} aria-controls="sidebar" onClick={nav.toggle}>
+              <Icon name="menu" size={22} />
+            </button>
+            <Link to="/" className="brand" tabIndex={nav.expanded ? undefined : -1}>
               <span className="stack" style={{ gap: 1 }}>
                 <span className="brand-name">海纳协会</span>
                 <span className="brand-sub">智慧算法网络协会</span>
               </span>
             </Link>
-            {/* Material 皮肤：顶部「继续做题」浮动按钮，跳到上次做题的地址（液态玻璃皮肤不显示） */}
-            <Link to={lastOj()} className="nav-fab" aria-label="继续做题" vt="oj-hero">
-              <Icon name="code" size={22} />
-              <span className="nav-text">继续做题</span>
-            </Link>
-            <NavList items={isMember ? member : guest} path={path} label="主导航" />
-            <NavList items={ASSOC_NAV} path={path} label="协会" small />
-            {isAdmin &&
-              (inAdmin ? (
-                <NavList items={admin} path={path} label="管理" small />
-              ) : (
-                // 不在后台时管理只占一项，侧栏不至于太长；宽屏、手机一样
-                <NavList items={[{ to: "/admin", label: "进入后台", short: "后台", icon: "sliders", match: () => false, count: fresh }]} path={path} label="管理" small />
-              ))}
-            {isMember ? (
-              <div className="me-card">
-                <Link to="/me" className="me-card-link" aria-label="我的主页">
-                  <Avatar src={me.member?.avatar} name={name} />
-                </Link>
-                <Link to="/me" className="grow stack me-card-link" style={{ gap: 0, minWidth: 0 }}>
-                  <span style={{ fontSize: "var(--fs-sm)", lineHeight: "22px", fontWeight: 600 }} className="ellipsis">
-                    {name}
-                  </span>
-                  <span className="xsmall sub ellipsis">
-                    {[me.member?.className, isAdmin ? "管理员" : null].filter(Boolean).join(" · ") || me.member?.studentNo}
-                  </span>
-                </Link>
-                <Link to="/settings#settings" className="icon-btn" aria-label="外观与设置" style={{ border: 0, background: "transparent" }}>
-                  <Icon name="sun" size={18} />
-                </Link>
-              </div>
-            ) : (
-              <div className="me-card guest-card">
-                <span className="grow" style={{ fontSize: "var(--fs-sm)", lineHeight: "22px", fontWeight: 600 }}>
-                  游客
-                </span>
-                <span className="row" style={{ gap: 6 }}>
-                  <Link to={loginHref(path + search)} className="btn btn-primary btn-sm">
-                    登录
-                  </Link>
-                  <Link to={loginHref(path + search, "register")} className="btn btn-ghost btn-sm">
-                    注册
-                  </Link>
-                </span>
-              </div>
-            )}
           </div>
+          {/* Material 皮肤：「继续做题」浮动按钮，跳到上次做题的地址（液态玻璃皮肤不显示） */}
+          <Link to={lastOj()} className="nav-fab" aria-label="继续做题" ct="oj:fab">
+            <Icon name="code" size={22} />
+            <span className="nav-text">继续做题</span>
+          </Link>
+          <NavList items={isMember ? member : guest} path={path} label="主导航" />
+          <NavList items={ASSOC_NAV} path={path} label="协会" small />
+          {isAdmin &&
+            (inAdmin ? (
+              <NavList items={admin} path={path} label="管理" small />
+            ) : (
+              // 不在后台时管理只占一项，导航栏不至于太长
+              <NavList items={[{ to: "/admin", label: "进入后台", short: "后台", icon: "sliders", match: () => false, count: fresh }]} path={path} label="管理" small />
+            ))}
+          {isMember ? (
+            <div className="me-card">
+              <Link to="/me" className="me-card-link" aria-label="我的主页">
+                <Avatar src={me.member?.avatar} name={name} />
+              </Link>
+              <Link to="/me" className="grow stack me-card-link me-card-text" style={{ gap: 0, minWidth: 0 }}>
+                <span style={{ fontSize: "var(--fs-sm)", lineHeight: "22px", fontWeight: 600 }} className="ellipsis">
+                  {name}
+                </span>
+                <span className="xsmall sub ellipsis">{[me.member?.className, isAdmin ? "管理员" : null].filter(Boolean).join(" · ") || me.member?.studentNo}</span>
+              </Link>
+              <Link to="/settings#settings" className="icon-btn me-card-text" aria-label="外观与设置" style={{ border: 0, background: "transparent" }}>
+                <Icon name="sun" size={18} />
+              </Link>
+            </div>
+          ) : (
+            <div className="me-card guest-card">
+              <span className="grow me-card-text" style={{ fontSize: "var(--fs-sm)", lineHeight: "22px", fontWeight: 600 }}>
+                游客
+              </span>
+              <span className="row" style={{ gap: 6 }}>
+                <Link to={loginHref(path + search)} className="btn btn-primary btn-sm">
+                  登录
+                </Link>
+                <Link to={loginHref(path + search, "register")} className="btn btn-ghost btn-sm me-card-text">
+                  注册
+                </Link>
+              </span>
+            </div>
+          )}
         </div>
-      </aside>
-      <main className="main" id="main">
+      </div>
+    </aside>
+  );
+}
+
+/** 浮在上方或抽屉打开时的遮罩 */
+export function NavScrim({ nav }: { nav: NavState }) {
+  if (!nav.open || nav.mode === "push") return null;
+  return <div className="drawer-scrim" aria-hidden="true" onClick={() => nav.setOpen(false)} />;
+}
+
+export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
+  const { path } = useLocation();
+  const nav = useNav();
+  const isAdmin = !!me.isAdmin;
+  const isMember = me.role === "member";
+  const campus = isMember && me.member?.kind !== "external";
+  const all = [...(isMember ? MEMBER_NAV.filter((n) => campus || n.to !== "/checkin") : GUEST_NAV), ...ASSOC_NAV, ...(isAdmin ? ADMIN_NAV : [])];
+  const title = all.find((n) => n.match(path))?.label ?? "海纳协会";
+  // 手机顶栏上给管理员看的待处理数（新报名 + 请假），和导航栏里的是同一份数据
+  const apps = useApi<{ new: number }>(isAdmin ? "/api/admin/applications/count" : null, { refreshMs: 300_000 });
+  const leaves = useApi<{ pending: number }>(isAdmin ? "/api/admin/leaves/count" : null, { refreshMs: 300_000 });
+  const fresh = (apps.data?.new ?? 0) + (leaves.data?.pending ?? 0);
+
+  return (
+    <div className="shell has-rail" {...navAttrs(nav)}>
+      <header className="topbar">
+        <button type="button" className="icon-btn" aria-label="打开导航" aria-expanded={nav.open} aria-controls="sidebar" onClick={() => nav.setOpen(true)}>
+          <Icon name="menu" size={20} />
+        </button>
+        <span className="topbar-title ellipsis">{title}</span>
+        {isAdmin && !path.startsWith("/admin") && !!fresh && (
+          <span className="nav-count num" aria-label={`${fresh} 条待处理`}>
+            {fresh > 99 ? "99+" : fresh}
+          </span>
+        )}
+      </header>
+      <NavScrim nav={nav} />
+      <Sidebar me={me} nav={nav} />
+      <main className="main" id="main" data-page-root>
         {children}
       </main>
     </div>

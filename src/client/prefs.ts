@@ -18,6 +18,8 @@ export interface Prefs {
   skin: Skin;
   palette: PaletteId;
   contrast: ContrastChoice;
+  /** 宽屏（≥ 1200px）时导航栏收起成图标栏；默认展开。窄一些的屏幕总是先收起，展开时浮在内容上方 */
+  navCollapsed: boolean;
   /** 做题界面（刷题、作业台、仓库）总用深色；默认开 */
   ideDark: boolean;
   custom: CustomPalette | null;
@@ -79,6 +81,7 @@ export function parsePrefs(raw: Partial<Prefs> & Record<string, unknown>, ideDar
     skin: raw.skin === "glass" ? "glass" : "material",
     palette,
     contrast: raw.contrast === 1 || raw.contrast === 2 ? raw.contrast : 0,
+    navCollapsed: raw.navCollapsed === true,
     ideDark: typeof raw.ideDark === "boolean" ? raw.ideDark : ideDarkFallback,
     custom,
     fonts: raw.fonts && typeof raw.fonts === "object" ? raw.fonts : {},
@@ -154,7 +157,9 @@ export function setPrefs(next: Partial<Prefs>) {
   }
   const run = () => applyPrefs(p);
   const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-  if (doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(run);
+  // 换外观（深浅、配色、字体）时整页交叉淡入；只是展开 / 收起导航栏就不要，否则导航栏自己的动画会被定格
+  const looks = Object.keys(next).some((k) => k !== "navCollapsed");
+  if (looks && doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(run);
   else run();
   for (const l of listeners) l(p);
 }

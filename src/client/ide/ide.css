@@ -124,7 +124,7 @@ html.ide-dragging * {
   height: 28px;
   padding: 0 12px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-input);
   cursor: pointer;
   white-space: nowrap;
@@ -153,7 +153,7 @@ html.ide-dragging * {
   width: 28px;
   height: 28px;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: transparent;
   cursor: pointer;
   color: var(--ide-muted) !important;
@@ -173,13 +173,13 @@ html.ide-dragging * {
   max-width: 260px;
   padding: 0 6px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-input);
 }
 .ide-chip {
   padding: 2px 8px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ide-muted);
@@ -385,7 +385,7 @@ html.ide-dragging * {
   color: var(--ide-ok);
   border: 1px solid var(--ide-ok);
   padding: 0 6px;
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
 }
 .ide-meta {
   display: flex;
@@ -470,7 +470,7 @@ html.ide-dragging * {
   padding: 10px 12px;
   overflow: auto;
   border: 1px solid var(--ide-line);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
 }
 .ide-md pre code {
@@ -568,7 +568,7 @@ html.ide-dragging * {
   height: 26px;
   padding: 0 10px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: transparent;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -600,7 +600,7 @@ html.ide-dragging * {
   max-height: 260px;
   overflow: auto;
   border: 1px solid var(--ide-line);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
   font-family: var(--font-mono);
   font-size: 13px;
@@ -634,7 +634,7 @@ html.ide-dragging * {
   min-height: 80px;
   padding: 8px 10px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
   font-family: var(--font-mono) !important;
   font-size: 13px;
@@ -732,7 +732,7 @@ html.ide-dragging * {
 }
 .ide-wwpd-session {
   border: 1px solid var(--ide-line);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
   padding: 8px 10px;
 }
@@ -787,7 +787,7 @@ html.ide-dragging * {
   gap: 8px;
   padding: 6px 10px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   cursor: pointer;
 }
 .ide-wwpd-choice.is-on {
@@ -827,7 +827,7 @@ html.ide-dragging * {
 .ide-ai-entry {
   padding: 10px 12px;
   border: 1px solid var(--ide-line);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-pane);
 }
 .ide-ai-label {
@@ -892,7 +892,7 @@ html.ide-dragging * {
   padding: 10px 12px;
   border: 1px solid var(--ide-line-strong);
   border-left: 3px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-pane);
 }
 .ide-env-frame.is-ok {
@@ -976,7 +976,7 @@ html.ide-dragging * {
   align-items: baseline;
   padding: 10px 14px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
 }
 .ide-hog-player strong {
   color: var(--ide-strong);
@@ -1100,7 +1100,7 @@ html.ide-dragging * {
   padding: 12px 14px;
   border: 1px solid var(--ide-line-strong);
   border-left: 3px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-pane);
 }
 .ide-exam-q.is-ok {
@@ -1156,7 +1156,7 @@ html.ide-dragging * {
   gap: 14px;
   padding: 14px 16px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
 }
 .ide-exam-score strong {
   font-family: var(--font-mono);
@@ -1176,7 +1176,7 @@ html.ide-dragging * {
   margin: 16px 0;
   padding: 20px 24px;
   border: 2px solid var(--ide-ok);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   text-align: center;
 }
 .ide-exam-cert-title {
@@ -1225,7 +1225,7 @@ html.ide-dragging * {
 .repo-empty {
   padding: 14px 16px;
   border: 1px dashed var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   color: var(--ide-muted);
 }
 .repo-table {
@@ -1283,7 +1283,7 @@ html.ide-dragging * {
   min-width: 0;
   padding: 4px 10px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -1305,7 +1305,7 @@ html.ide-dragging * {
   height: 28px;
   padding: 0 10px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-input);
   font-family: var(--font-mono) !important;
 }
@@ -1350,7 +1350,7 @@ html.ide-dragging * {
   width: min(520px, calc(100vw - 20px));
   padding: 14px 40px 14px 14px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-pane);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
 }
@@ -1479,7 +1479,7 @@ html.ide-dragging * {
 .repo-diff {
   margin-bottom: 14px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   overflow: hidden;
 }
 .repo-diff-head {
@@ -1640,7 +1640,7 @@ html.ide-dragging * {
   height: 28px;
   padding: 0 8px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-input);
   color: var(--ide-text);
   font: inherit;
@@ -1748,7 +1748,7 @@ html.ide-dragging * {
   height: 28px;
   padding: 0 8px;
   border: 1px solid var(--ide-line-strong);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-input);
   color: inherit;
   font: inherit;
@@ -1764,7 +1764,7 @@ html.ide-dragging * {
   margin: 0;
   padding: 10px 14px;
   border: 1px solid var(--ide-line);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
   font-family: var(--font-mono);
   font-size: 14px;
@@ -1861,7 +1861,7 @@ html.ide-dragging * {
   min-height: 64px;
   padding: 3px;
   border: 1px solid var(--ide-line);
-  border-radius: 3px;
+  border-radius: var(--ide-r, 3px);
   background: var(--ide-code-bg);
   color: inherit;
   font: inherit;

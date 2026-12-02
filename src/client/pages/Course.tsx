@@ -5,6 +5,7 @@ import type { Link as PkgLink } from "../../shared/package";
 import { Prose } from "../components/Prose";
 import { type CourseState, useCourse } from "../courseData";
 import { Icon } from "../icons";
+import { TabSlide } from "../components/TabSlide";
 import { downloadJson, exportPackage, forgetPackage, itemHref, removeLocal } from "../library";
 import { loadOjIndex } from "../ojIndex";
 import { Link, navigate, useQuery } from "../router";
@@ -80,7 +81,7 @@ export function CoursePage({ slug }: { slug: string }) {
             {local && <span className="tag tag-muted">本机</span>}
             {meta.origin === "published" && <span className="tag tag-muted">发布的课程包</span>}
           </span>
-          <h1 className="h1" style={{ viewTransitionName: "course-title" }}>
+          <h1 className="h1">
             {meta.title}
           </h1>
           {meta.titleEn && meta.titleEn !== meta.title && <p className="course-en">{meta.titleEn}</p>}
@@ -110,11 +111,9 @@ export function CoursePage({ slug }: { slug: string }) {
         </div>
       )}
 
-      {tab === "intro" ? (
-        <Intro pkg={pkg} meta={meta} />
-      ) : (
-        <Contents slug={slug} meta={meta} state={state} next={next} toggle={toggle} />
-      )}
+      <TabSlide index={tab === "intro" ? 0 : 1}>
+        {tab === "intro" ? <Intro pkg={pkg} meta={meta} /> : <Contents slug={slug} meta={meta} state={state} next={next} toggle={toggle} />}
+      </TabSlide>
 
       <CourseFoot slug={slug} meta={meta} local={local} />
     </div>
@@ -387,7 +386,7 @@ function Contents({
                 const isNext = next?.id === it.id;
                 const solved = state.solved[it.id]?.length ?? 0;
                 return (
-                  <li key={it.id} className={`unit${done ? " is-done" : ""}${isNext ? " is-next" : ""}`}>
+                  <li key={it.id} className={`unit${done ? " is-done" : ""}${isNext ? " is-next" : ""}`} data-ct-host>
                     <button
                       type="button"
                       className={`check-btn${isNext ? " next" : ""}`}
@@ -398,7 +397,7 @@ function Contents({
                       {done && <Icon name="check" size={16} stroke={2.4} />}
                     </button>
                     <span className="unit-body">
-                      <Link to={itemHref(slug, it)} className="unit-title">
+                      <Link to={itemHref(slug, it)} className="unit-title" ct={`item:${it.id}`}>
                         {it.title}
                       </Link>
                       <span className="unit-meta small sub">

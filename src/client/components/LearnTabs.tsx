@@ -10,6 +10,9 @@ const TABS: { key: LearnTab; to: string; label: string }[] = [
   { key: "questions", to: "/courses?tab=questions", label: "问题" },
 ];
 
+/** 标签的顺序（换标签时内容从哪边滑进来） */
+export const LEARN_TAB_ORDER: LearnTab[] = TABS.map((t) => t.key);
+
 export function LearnTabs({ current }: { current: LearnTab }) {
   return (
     <nav className="page-tabs" aria-label="学习">

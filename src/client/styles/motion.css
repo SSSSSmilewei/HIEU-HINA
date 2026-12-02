@@ -1,0 +1,190 @@
+/*
+ * 动效令牌和换页动画（Material 3，见 docs/prd/motion-nav-v2.md）。
+ * 时长和曲线只在这里定义，别处用变量；弹簧取自官方 Compose Material 3 的「标准」一套，写成 linear()。
+ */
+:root {
+  /* 缓动 */
+  --m-std: cubic-bezier(0.2, 0, 0, 1);
+  --m-dec: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m-acc: cubic-bezier(0.3, 0, 1, 1);
+  /* 时长 */
+  --m-short: 150ms;
+  --m-medium: 200ms;
+  --m-page: 300ms;
+  --m-ct: 400ms;
+  /* 弹簧（快 1400 / 默认 700，阻尼 0.9，越过终点约 0.15%；效果类 1600，阻尼 1，不回弹），--m-spring-*-d 是停稳所需时间 */
+  --m-spring-fast: linear(0, 0.061, 0.1937, 0.3472, 0.4942, 0.6219, 0.7262, 0.8075, 0.8687, 0.9131, 0.9446, 0.9661, 0.9804, 0.9896, 0.9953, 0.9986, 1.0004, 1.0012, 1.0015, 1.0015, 1);
+  --m-spring-fast-d: 210ms;
+  --m-spring: linear(0, 0.0621, 0.1967, 0.3519, 0.4998, 0.6278, 0.7318, 0.8125, 0.8728, 0.9165, 0.9472, 0.968, 0.9818, 0.9906, 0.9959, 0.999, 1.0006, 1.0013, 1.0015, 1.0015, 1);
+  --m-spring-d: 300ms;
+  --m-effect: linear(0, 0.0698, 0.2129, 0.3696, 0.5129, 0.6331, 0.7287, 0.8023, 0.8576, 0.8984, 0.9281, 0.9494, 0.9646, 0.9754, 0.9829, 0.9882, 0.9919, 0.9944, 0.9962, 0.9974, 1);
+  --m-effect-d: 215ms;
+}
+
+/* 页内标签的内容区（components/TabSlide.tsx）：不改变原来的排版 */
+.tab-slide {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+/* ---------- 换页（浏览器的视图过渡） ----------
+ * html[data-nav-kind] 只在过渡期间存在：这时内容区叫 page，被点的元素和新页叫 ct。
+ * 导航栏、顶栏在根层，根层不做动画，直接是新状态。 */
+
+:root[data-nav-kind] :is([data-page-root], .ide[data-ide-theme]) {
+  view-transition-name: page;
+}
+:root[data-nav-kind]::view-transition-old(root),
+:root[data-nav-kind]::view-transition-new(root),
+:root[data-nav-kind]::view-transition-group(page) {
+  animation: none;
+}
+/* 图不缩放，贴左上角，超出部分由容器裁掉：变形时文字不会被拉伸 */
+:root[data-nav-kind]::view-transition-old(page),
+:root[data-nav-kind]::view-transition-new(page),
+:root[data-nav-kind]::view-transition-old(ct),
+:root[data-nav-kind]::view-transition-new(ct) {
+  height: auto;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* 换块：旧页淡出和新页淡入有重叠，新页从 98% 放大 */
+:root[data-nav-kind="fade"]::view-transition-old(page) {
+  animation: m-out calc(var(--m-page) / 2) linear both;
+}
+:root[data-nav-kind="fade"]::view-transition-new(page) {
+  transform-origin: 50% 30vh;
+  animation: m-page-in var(--m-page) var(--m-std) both;
+}
+/* 后退但找不到来时的元素：当前页缩小淡出，上一页从稍大处落回 */
+:root[data-nav-kind="back"]::view-transition-old(page),
+:root[data-nav-kind="back"]::view-transition-old(ct) {
+  transform-origin: 50% 30vh;
+  animation: m-page-away var(--m-ct) var(--m-std) both;
+}
+:root[data-nav-kind="back"]::view-transition-new(page) {
+  transform-origin: 50% 30vh;
+  animation: m-page-back var(--m-ct) var(--m-std) both;
+}
+
+/* 放大 / 收回：容器（底色不透明、带圆角）在两个位置之间变形，里面的内容交叉淡入 */
+:root[data-nav-kind]::view-transition-group(ct) {
+  z-index: 1;
+  overflow: clip;
+  border-radius: var(--ct-r, 16px);
+  background: var(--md-surface, var(--bg));
+  /* 浅浅的阴影，让变形中的容器和后面同色的页面分得开 */
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.1),
+    0 6px 16px rgb(0 0 0 / 0.08);
+  animation-duration: var(--m-ct);
+  animation-timing-function: var(--m-std);
+}
+:root[data-nav-kind="expand"]::view-transition-old(page) {
+  animation: none;
+}
+:root[data-nav-kind="expand"]::view-transition-old(ct) {
+  animation: m-ct-src-out var(--m-ct) linear both;
+}
+:root[data-nav-kind="expand"]::view-transition-new(ct) {
+  animation: m-ct-page-in var(--m-ct) linear both;
+}
+:root[data-nav-kind="collapse"]::view-transition-new(page) {
+  animation: none;
+}
+:root[data-nav-kind="collapse"]::view-transition-old(ct) {
+  animation: m-ct-page-out var(--m-ct) linear both;
+}
+:root[data-nav-kind="collapse"]::view-transition-new(ct) {
+  animation: m-ct-src-in var(--m-ct) linear both;
+}
+
+@keyframes m-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes m-page-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  20% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-page-away {
+  50%,
+  100% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.98);
+  }
+}
+@keyframes m-page-back {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* 被点元素的样子：前 30% 淡出 */
+@keyframes m-ct-src-out {
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+/* 新页内容：15%–60% 淡入 */
+@keyframes m-ct-page-in {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+/* 收回：当前页内容前 35% 淡掉 */
+@keyframes m-ct-page-out {
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+/* 收回：来时的元素最后 30% 淡回 */
+@keyframes m-ct-src-in {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-short: 0ms;
+    --m-medium: 0ms;
+    --m-page: 0ms;
+    --m-ct: 0ms;
+    --m-spring-fast-d: 0ms;
+    --m-spring-d: 0ms;
+    --m-effect-d: 0ms;
+  }
+}

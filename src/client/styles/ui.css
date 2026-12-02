@@ -257,17 +257,6 @@ img {
   animation-delay: calc(var(--i, 0) * 40ms);
 }
 
-::view-transition-old(root) {
-  animation: 300ms var(--ease-in) both fade-out;
-}
-::view-transition-new(root) {
-  animation: 620ms var(--ease) both rise;
-}
-::view-transition-group(course-title) {
-  animation-duration: 360ms;
-  animation-timing-function: var(--ease);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -346,13 +335,12 @@ img {
   padding: 16px;
   z-index: 10;
 }
-/* view-transition-name 要写在毛玻璃这一层自己身上：写在外层 .sidebar 上，Chrome 会让里面的 backdrop-filter 失效，只剩半透明的颜色，后面的字清清楚楚透出来 */
+/* 毛玻璃这一层和它的祖先都不能有 view-transition-name、filter、opacity < 1，否则 Chrome 里模糊失效（换页动画只给内容区命名，见 motion.css） */
 /* 外层是圆角玻璃，滚动放在里层：上下各留出圆角那么高，滚动条只在直边上，不会顶出圆角 */
 .sidebar-inner {
   height: 100%;
   overflow: hidden;
   padding: 14px 4px;
-  view-transition-name: sidebar;
   border-radius: var(--r-hero);
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -2277,6 +2265,8 @@ a.course-card {
   gap: 16px;
   padding: 12px 18px;
   color: var(--ink);
+  /* 悬停底色跟着卡片的圆角，不要方角顶出去 */
+  border-radius: var(--r-ctl);
 }
 .catalog-row:hover {
   text-decoration: none;

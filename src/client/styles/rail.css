@@ -1,0 +1,395 @@
+/*
+ * 导航栏（Material 3 宽导航栏，两套皮肤同一个结构，颜色由各自皮肤给）。
+ * 普通页面（.shell）和做题界面（.ide-frame）共用；外框带 .has-rail 和 data-nav / data-nav-mode（Shell.tsx 的 useNav）：
+ * - push（≥ 1200px）：展开 264px 挤开内容，收起 96px，记在偏好里；
+ * - overlay（600–1199px）：平时 96px，展开时浮在内容上方（圆角、阴影、遮罩）；
+ * - drawer（< 600px）：抽屉，从左上角 ☰ 打开。
+ * 收起时图标在上、短名字在下；展开时图标和名字并排，选中块是整行胶囊。图标的横向位置不变。
+ * 里面的东西按固定坐标摆（内容宽度固定 264px，外层宽度变化时只是裁掉右边），宽度变化时不会重新排版。
+ */
+
+:root .has-rail {
+  --rail-full: 264px;
+  --rail-w: 96px;
+  --rail-ind: var(--pill);
+  --rail-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  --rail-t: var(--m-spring-d) var(--m-spring);
+}
+:root .has-rail[data-nav-mode="push"][data-nav="expanded"] {
+  --rail-w: var(--rail-full);
+}
+:root .has-rail[data-nav-mode="overlay"] {
+  --rail-t: var(--m-spring-fast-d) var(--m-spring-fast);
+}
+:root[data-skin="material"] .has-rail {
+  --rail-ind: var(--md-secondary-container);
+  --rail-hover: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+
+/* ---------- 里面的东西（各种宽度都一样） ---------- */
+
+:root .has-rail .sidebar-scroll {
+  width: var(--rail-full);
+  padding: 12px 0 16px;
+  gap: 0;
+  overflow-x: hidden;
+}
+:root .has-rail .rail-head {
+  position: relative;
+  flex: none;
+  height: 56px;
+  margin-bottom: 8px;
+}
+:root .has-rail .rail-toggle {
+  position: absolute;
+  left: 24px;
+  top: 4px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--sub);
+  cursor: pointer;
+  transition: background-color var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .rail-toggle:hover {
+  background: var(--rail-hover);
+}
+:root .has-rail .rail-head .brand {
+  position: absolute;
+  left: 84px;
+  top: 4px;
+  padding: 0;
+  white-space: nowrap;
+  transition: opacity var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .nav-fab {
+  flex: none;
+  align-self: flex-start;
+  margin: 0 0 16px 20px;
+  height: 56px;
+  width: 148px;
+  padding: 0 0 0 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    width var(--rail-t),
+    border-radius var(--m-spring-fast-d) var(--m-spring-fast),
+    box-shadow var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .nav-fab svg {
+  flex: none;
+}
+:root .has-rail .nav-fab .nav-text {
+  transition: opacity var(--m-effect-d) var(--m-effect);
+}
+/* 按下：圆角变小，不缩放 */
+:root .has-rail .nav-fab:active {
+  transform: none;
+  border-radius: 12px;
+}
+:root .has-rail .nav {
+  flex: none;
+  margin-bottom: 8px;
+}
+:root .has-rail .nav-items {
+  gap: 0;
+}
+:root .has-rail .nav-pill {
+  display: none;
+}
+:root .has-rail .nav-label {
+  position: relative;
+  height: 28px;
+  padding: 0 0 0 36px;
+  line-height: 28px;
+  white-space: nowrap;
+  transition: color var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .nav-label::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 13px;
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity var(--m-effect-d) var(--m-effect);
+}
+
+/* 导航项：选中底色和悬停底色是两个伪元素，几何形状跟着展开 / 收起变 */
+:root .has-rail .nav-item {
+  position: relative;
+  display: block;
+  height: 56px;
+  margin: 0 12px;
+  padding: 0;
+  border-radius: 28px;
+  background: none;
+  white-space: nowrap;
+  transition:
+    height var(--rail-t),
+    margin var(--rail-t),
+    color var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .nav-item:hover {
+  background: none;
+}
+:root .has-rail .nav-item::before,
+:root .has-rail .nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--rail-full) - 24px);
+  height: 56px;
+  border-radius: 28px;
+  opacity: 0;
+  transition:
+    left var(--rail-t),
+    top var(--rail-t),
+    width var(--rail-t),
+    height var(--rail-t),
+    border-radius var(--rail-t),
+    opacity var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .nav-item::before {
+  background: var(--rail-ind);
+  box-shadow: var(--pill-shadow, none);
+}
+:root[data-skin="material"] .has-rail .nav-item::before {
+  box-shadow: none;
+}
+:root .has-rail .nav-item::after {
+  background: var(--rail-hover);
+}
+:root .has-rail .nav-item[aria-current="page"]::before,
+:root .has-rail .nav-item:hover::after {
+  opacity: 1;
+}
+:root .has-rail .nav-item svg {
+  position: absolute;
+  z-index: 1;
+  left: 26px;
+  top: 18px;
+  transition: top var(--rail-t);
+}
+:root .has-rail .nav-item .nav-text {
+  position: absolute;
+  z-index: 1;
+  left: 60px;
+  top: 16px;
+  line-height: 24px;
+  transition: opacity var(--m-effect-d) var(--m-effect) var(--m-effect-d);
+}
+:root .has-rail .nav-short {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: -12px;
+  top: 40px;
+  width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--m-effect-d) var(--m-effect);
+}
+:root .has-rail .nav-count {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  top: 16px;
+  margin: 0;
+  transition:
+    right var(--rail-t),
+    top var(--rail-t);
+}
+:root .has-rail .nav-dot {
+  position: absolute;
+  z-index: 1;
+  right: 22px;
+  top: 24px;
+  margin: 0;
+}
+:root .has-rail .me-card {
+  flex: none;
+  margin: auto 12px 0;
+  min-height: 56px;
+  overflow: hidden;
+  transition:
+    background-color var(--m-effect-d) var(--m-effect),
+    padding var(--rail-t);
+}
+:root .has-rail .me-card .me-card-text {
+  transition: opacity var(--m-effect-d) var(--m-effect);
+}
+
+/* ---------- 收起成图标栏 ---------- */
+
+:root .has-rail[data-nav="collapsed"] .rail-head .brand,
+:root .has-rail[data-nav="collapsed"] .nav-fab .nav-text,
+:root .has-rail[data-nav="collapsed"] .nav-item .nav-text,
+:root .has-rail[data-nav="collapsed"] .me-card .me-card-text {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
+}
+:root .has-rail[data-nav="collapsed"] .nav-fab {
+  width: 56px;
+}
+:root .has-rail[data-nav="collapsed"] .nav-label {
+  color: transparent;
+}
+:root .has-rail[data-nav="collapsed"] .nav-label::after {
+  opacity: 1;
+}
+:root .has-rail[data-nav="collapsed"] .nav-item {
+  height: 64px;
+  margin-bottom: 4px;
+}
+:root .has-rail[data-nav="collapsed"] .nav-item::before,
+:root .has-rail[data-nav="collapsed"] .nav-item::after {
+  left: 8px;
+  top: 4px;
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+}
+:root .has-rail[data-nav="collapsed"] .nav-item svg {
+  top: 10px;
+}
+:root .has-rail[data-nav="collapsed"] .nav-short {
+  opacity: 1;
+  transition-delay: var(--m-effect-d);
+}
+:root .has-rail[data-nav="collapsed"] .nav-item[aria-current="page"] .nav-short {
+  font-weight: 700;
+}
+:root .has-rail[data-nav="collapsed"] .nav-count {
+  right: auto;
+  left: 50px;
+  top: 0;
+}
+:root .has-rail[data-nav="collapsed"] .nav-dot {
+  right: auto;
+  left: 58px;
+  top: 6px;
+}
+:root .has-rail[data-nav="collapsed"] .me-card {
+  background: transparent;
+  padding-left: 16px;
+}
+
+/* 游客：收起时只留「登录」按钮 */
+:root .has-rail[data-nav="collapsed"] .guest-card {
+  padding: 8px 0 0 8px;
+  align-items: flex-start;
+}
+:root .has-rail[data-nav="collapsed"] .guest-card .row {
+  justify-content: flex-start;
+}
+:root .has-rail[data-nav="collapsed"] .guest-card .me-card-text {
+  display: none;
+}
+:root .has-rail[data-nav="collapsed"] .guest-card .btn-primary {
+  width: 56px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ---------- 位置：≥ 600px 常驻左边 ---------- */
+
+@media (min-width: 600px) {
+  :root .shell.has-rail {
+    flex-direction: row;
+  }
+  :root .has-rail .topbar {
+    display: none;
+  }
+  :root .has-rail > .sidebar {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    width: var(--rail-w);
+    height: 100dvh;
+    flex: 0 0 var(--rail-w);
+    padding: 0;
+    transform: none;
+    visibility: visible;
+    transition:
+      width var(--rail-t),
+      flex-basis var(--rail-t);
+  }
+  :root .ide-frame.has-rail > .sidebar {
+    position: fixed;
+    z-index: 51;
+    left: 0;
+    bottom: 0;
+  }
+  :root .has-rail .sidebar-inner {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    overflow: hidden;
+    transition:
+      width var(--rail-t),
+      border-radius var(--m-effect-d) var(--m-effect),
+      box-shadow var(--m-effect-d) var(--m-effect);
+  }
+  /* 浮在上方：外层仍占 96px，里层伸出去盖住内容 */
+  :root .has-rail[data-nav-mode="overlay"][data-nav="expanded"] .sidebar-inner {
+    width: var(--rail-full);
+    border-radius: 0 16px 16px 0;
+    box-shadow:
+      0 2px 6px 2px rgb(0 0 0 / 0.15),
+      0 1px 2px rgb(0 0 0 / 0.3);
+  }
+  :root .ide-frame.has-rail .ide {
+    left: var(--rail-w);
+    transition: left var(--rail-t);
+  }
+  :root .ide-frame.has-rail .ide-brand {
+    display: none;
+  }
+}
+
+/* 遮罩：浮在上方或抽屉打开时 */
+:root .has-rail .drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: var(--md-scrim, var(--scrim));
+  opacity: 0.32;
+  animation: fade-in var(--m-medium) var(--m-std) both;
+}
+:root[data-skin="glass"] .has-rail .drawer-scrim {
+  background: var(--scrim);
+  opacity: 1;
+}
+:root .ide-frame.has-rail .drawer-scrim {
+  z-index: 50;
+}
+
+/* 手机：抽屉（宽度和展开时一样），做题界面不显示导航栏 */
+@media (max-width: 599px) {
+  :root .has-rail > .sidebar {
+    width: var(--rail-full);
+    padding: 0;
+  }
+  :root .has-rail .sidebar-inner {
+    border-radius: 0 16px 16px 0;
+  }
+  .ide-frame.has-rail > .sidebar,
+  .ide-frame.has-rail .drawer-scrim {
+    display: none;
+  }
+}

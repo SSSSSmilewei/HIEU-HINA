@@ -1,6 +1,6 @@
 # 判题服务
 
-平台的所有判题都走这里（PRD `docs/prd/hiana-oj.md`，故事 1.2）。部署在学校服务器上，平台的 Worker 用 HTTP 加令牌调用。
+平台的所有判题都走这里（PRD `docs/prd/hiana-oj-v2.md`，故事 1.2）。部署在学校服务器上，平台的 Worker 用 HTTP 加令牌调用。
 
 ## 组成
 

@@ -66,7 +66,7 @@ export function StartBlockCard() {
   if (s.error) return null;
   const status = s.loading || s.guest ? null : s.current === 2 ? "前两项已完成" : `第 ${s.current + 1} 项，共 3 项`;
   return (
-    <Link to="/start" className="card course-card block-card">
+    <Link to="/start" className="card course-card block-card" ct="start">
       <span className="course-code">
         <span className="ellipsis">协会新成员</span>
         {status && <span className="tag tag-accent">{status}</span>}

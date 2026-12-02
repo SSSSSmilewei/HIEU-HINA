@@ -10,7 +10,7 @@ import { DeviceLinkPage, LoginPage, PasswordPage } from "./pages/Login";
 import { Onboarding, needsOnboarding } from "./components/Onboarding";
 import { NoticeGate } from "./components/NoticeGate";
 import { shouldPlayIntro } from "./intro";
-import { matchPath, navigate, useLocation } from "./router";
+import { matchPath, navigate, setPrefetcher, useLocation } from "./router";
 import { MeContext, loginHref, safeNext } from "./session";
 import type { Me } from "./types";
 import { Empty } from "./ui";
@@ -45,6 +45,28 @@ const ProfilePage = lazy(() => import("./pages/Profile").then((m) => ({ default:
 const ReportPage = lazy(() => import("./pages/Report").then((m) => ({ default: m.ReportPage })));
 const ReposPage = lazy(() => import("./pages/Repos").then((m) => ({ default: m.ReposPage })));
 const RepoPage = lazy(() => import("./pages/Repos").then((m) => ({ default: m.RepoPage })));
+
+/** 鼠标移到链接上就先下载那一页的代码，点下去时换页动画不用等（router.tsx 的 prefetch） */
+const PREFETCH: [string, () => Promise<unknown>][] = [
+  ["/courses", () => import("./pages/Courses")],
+  ["/courses/:slug/learn/:page", () => import("./pages/Lesson")],
+  ["/courses/:slug/hw/:assignment/:problem?", () => import("./pages/OjWorkspace")],
+  ["/courses/:slug", () => import("./pages/Course")],
+  ["/blocks/:slug", () => import("./pages/BlockDetail")],
+  ["/oj", () => import("./pages/OjBank")],
+  ["/oj/p/:id", () => import("./pages/OjWorkspace")],
+  ["/notices", () => import("./pages/Notices")],
+  ["/rank", () => import("./pages/Ranking")],
+  ["/u/:username", () => import("./pages/UserPage")],
+  ["/settings", () => import("./pages/Profile")],
+  ["/repos/:name?", () => import("./pages/Repos")],
+];
+setPrefetcher((path) => {
+  const hit = PREFETCH.find(([pattern]) => matchPath(pattern, path));
+  hit?.[1]().catch(() => {
+    /* 预加载失败不要紧，真正打开时还会再下载 */
+  });
+});
 
 function Boot() {
   return (

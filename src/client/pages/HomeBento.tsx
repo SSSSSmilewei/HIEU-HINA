@@ -99,7 +99,7 @@ function OjPickCard({ today }: { today?: string }) {
   }, [problems, bank.data, today]);
   const stat = pick ? bank.data?.stats[pick.id] : undefined;
   return (
-    <article className="bento-card bento-oj" data-vt-host>
+    <article className="bento-card bento-oj" data-ct-host>
       <span className="bento-label">刷题 · 今日推荐</span>
       {pick === undefined ? (
         <strong className="bento-title">正在挑选题目…</strong>
@@ -121,7 +121,7 @@ function OjPickCard({ today }: { today?: string }) {
       )}
       <span className="grow" />
       <div className="bento-split">
-        <Link to={pick ? `/oj/p/${pick.id}` : "/oj"} vt="oj-hero" className="btn bento-split-main">
+        <Link to={pick ? `/oj/p/${pick.id}` : "/oj"} ct="oj:home" className="btn bento-split-main">
           {pick ? "开始做题" : "打开题库"}
         </Link>
         <Link to="/oj" className="btn bento-split-more" aria-label="打开题库，选择其他题目">

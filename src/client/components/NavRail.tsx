@@ -1,8 +1,6 @@
-import { Icon } from "../icons";
 import { usePrefs } from "../prefs";
-import { Link, useLocation } from "../router";
 import { useMe } from "../session";
-import { BrandMark, GUEST_NAV, MEMBER_NAV } from "./Shell";
+import { NavScrim, Sidebar, navAttrs, useNav } from "./Shell";
 
 const LAST_OJ = "hiana.oj.last";
 
@@ -26,41 +24,18 @@ export function lastOj(): string {
 }
 
 /**
- * 做题界面（题库、做题、作业台、仓库）左边的图标栏（Material 皮肤，宽度 ≥ 600px 时显示）。
- * 液态玻璃皮肤和手机上不显示，做题界面仍用顶栏左上角的 HI·NA 返回。
+ * 做题界面（题库、做题、作业台、仓库）套一层：左边是和普通页面同一个导航栏（宽度 ≥ 600px 时），
+ * 展开 / 收起跟普通页面一样，不会自动收起；.ide 的左边跟着导航栏的宽度。
+ * 手机上不显示导航栏，做题界面仍用顶栏左上角的 HI·NA 返回。
  */
-export function NavRail() {
-  const { path } = useLocation();
-  const { me } = useMe();
-  const isMember = me.role === "member";
-  const campus = isMember && me.member?.kind !== "external";
-  const items = (isMember ? MEMBER_NAV : GUEST_NAV.filter((n) => n.to !== "/about" && n.to !== "/login")).filter((n) => campus || n.to !== "/checkin");
-  return (
-    <nav className="md-rail" aria-label="主导航">
-      <Link to="/" className="md-rail-brand" aria-label="海纳协会首页">
-        <BrandMark />
-      </Link>
-      {items.map((n) => {
-        const on = n.match(path) || (n.to === "/oj" && (path.startsWith("/repos") || /^\/courses\/[^/]+\/hw\//.test(path)));
-        return (
-          <Link key={n.to} to={n.to} className="md-rail-item" aria-current={on ? "page" : undefined}>
-            <span className="md-rail-icon">
-              <Icon name={n.icon} size={22} />
-            </span>
-            <span className="md-rail-label">{n.short ?? n.label}</span>
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
-/** 做题界面套一层：Material 皮肤下左边多一条图标栏，.ide 右移让出位置 */
 export function IdeFrame({ children }: { children: React.ReactNode }) {
   const [prefs] = usePrefs();
+  const { me } = useMe();
+  const nav = useNav();
   return (
-    <div className={`ide-frame${prefs.ideDark ? " md-force-dark" : ""}`}>
-      <NavRail />
+    <div className={`ide-frame has-rail${prefs.ideDark ? " md-force-dark" : ""}`} {...navAttrs(nav)}>
+      <NavScrim nav={nav} />
+      <Sidebar me={me} nav={nav} />
       {children}
     </div>
   );

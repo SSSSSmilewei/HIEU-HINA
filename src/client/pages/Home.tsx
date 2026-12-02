@@ -78,13 +78,13 @@ function GuestHome() {
         {courses.data ? (
           <div className="grid-cards">
             {hosted.map((c) => (
-              <article key={c.slug} className="card next-card" data-vt-host>
+              <article key={c.slug} className="card next-card" data-ct-host>
                 <div className="row" style={{ justifyContent: "space-between" }}>
                   <span className="course-code">{c.provider}</span>
                   <span className="small sub num">{c.itemCount} 项</span>
                 </div>
-                <Link to={`/courses/${c.slug}`} vt="course-title" className="course-title">
-                  <span data-vt>{c.title}</span>
+                <Link to={`/courses/${c.slug}`} ct={`course:${c.slug}`} className="course-title">
+                  <span>{c.title}</span>
                 </Link>
                 <p className="small sub pretty clamp-3">{c.summary}</p>
               </article>
@@ -325,7 +325,7 @@ function NextCard({ item, i }: { item: NextItem; i: number }) {
     }
   };
   return (
-    <article className="card next-card rise" style={{ "--i": i } as React.CSSProperties} data-vt-host>
+    <article className="card next-card rise" style={{ "--i": i } as React.CSSProperties} data-ct-host>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <span className="course-code">{item.provider}</span>
         {item.progress.items > 0 && (
@@ -334,8 +334,8 @@ function NextCard({ item, i }: { item: NextItem; i: number }) {
           </span>
         )}
       </div>
-      <Link to={`/courses/${item.slug}`} vt="course-title" className="course-title">
-        <span data-vt>{item.title}</span>
+      <Link to={`/courses/${item.slug}`} ct={`course:${item.slug}`} className="course-title">
+        <span>{item.title}</span>
       </Link>
       {item.progress.items > 0 && <Bar ratio={item.progress.ratio} label={`${item.title} 进度`} />}
       {u && (

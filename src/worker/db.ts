@@ -383,7 +383,7 @@ export const MIGRATIONS: string[][] = [
       PRIMARY KEY (user_id, course_slug, level_id)
     )`,
   ],
-  // v16：OJ 判题（2026-11，docs/prd/hiana-oj.md）：每次「提交」一条记录；每人每题第一次通过记一条；「运行」只记次数用来限流
+  // v16：OJ 判题（2026-11，docs/prd/hiana-oj-v2.md）：每次「提交」一条记录；每人每题第一次通过记一条；「运行」只记次数用来限流
   [
     `CREATE TABLE IF NOT EXISTS oj_submissions (
       id TEXT PRIMARY KEY,

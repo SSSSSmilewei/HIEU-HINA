@@ -21,8 +21,9 @@
 }
 
 :root[data-skin="material"] {
-  --md-spring: linear(0, 0.041, 0.139, 0.265, 0.396, 0.523, 0.635, 0.732, 0.81, 0.873, 0.92, 0.955, 0.98, 0.996, 1.006, 1.012, 1.015, 1.015, 1.014, 1.013, 1.011, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1);
-  --md-spring-fast: linear(0, 0.073, 0.242, 0.447, 0.645, 0.814, 0.941, 1.026, 1.074, 1.093, 1.092, 1.079, 1.061, 1.041, 1.024, 1.01, 1.001, 0.995, 0.992, 0.991, 0.992, 0.993, 0.995, 0.997, 0.999, 1, 1, 1.001, 1);
+  /* 旧名字留作别名，指向 motion.css 里的 Material 3 标准弹簧（几乎不回弹）；以前的 --md-spring-fast 回弹 9%，太晃 */
+  --md-spring: var(--m-spring);
+  --md-spring-fast: var(--m-spring-fast);
   --md-ease: cubic-bezier(0.2, 0, 0, 1);
   --md-ease-out: cubic-bezier(0.3, 0, 0.8, 0.15);
 
@@ -296,8 +297,8 @@
   box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor var(--md-state-focus), transparent);
 }
 :root[data-skin="material"] .btn:active:not(:disabled) {
+  transform: none;
   border-radius: var(--md-shape-md);
-  transform: scale(0.96);
   box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor var(--md-state-press), transparent);
 }
 :root[data-skin="material"] .btn:disabled {
@@ -373,8 +374,8 @@
     box-shadow 200ms var(--md-ease);
 }
 :root[data-skin="material"] .icon-btn:active {
+  transform: none;
   border-radius: var(--md-shape-md);
-  transform: scale(0.94);
 }
 :root[data-skin="material"] .icon-btn .badge-dot {
   border-color: var(--md-surface-container-high);
@@ -382,13 +383,14 @@
 
 /* ---------- 分段 → 连在一起的按钮组 ---------- */
 
+/* 分段按钮：整体是一条胶囊，选中的那段填上色调容器色（只淡入，不滑动）；每段都是胶囊，不再有大小不一的圆角 */
 :root[data-skin="material"] .seg,
 :root[data-skin="material"] .seg-flat {
-  gap: 2px;
-  padding: 0;
+  gap: 4px;
+  padding: 4px;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -397,41 +399,33 @@
   display: none;
 }
 :root[data-skin="material"] .seg button {
-  height: 40px;
+  height: 36px;
   padding: 0 16px;
-  border-radius: var(--md-shape-sm);
-  background: var(--md-surface-container-highest);
+  border-radius: var(--md-shape-full);
+  background: transparent;
   color: var(--md-on-surface-variant);
   font-weight: 600;
   transition:
-    border-radius 420ms var(--md-spring-fast),
-    transform 420ms var(--md-spring-fast),
-    background-color 200ms var(--md-ease),
-    color 200ms var(--md-ease);
-}
-:root[data-skin="material"] .seg button:first-of-type {
-  border-radius: 20px var(--md-shape-sm) var(--md-shape-sm) 20px;
-}
-:root[data-skin="material"] .seg button:last-of-type {
-  border-radius: var(--md-shape-sm) 20px 20px var(--md-shape-sm);
+    background-color var(--m-effect-d) var(--m-effect),
+    color var(--m-effect-d) var(--m-effect),
+    box-shadow var(--m-effect-d) var(--m-effect);
 }
 :root[data-skin="material"] .seg button:hover {
   box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor var(--md-state-hover), transparent);
 }
 :root[data-skin="material"] .seg button:active {
-  transform: scale(0.95);
+  transform: none;
 }
 :root[data-skin="material"] .seg button[aria-pressed="true"] {
-  border-radius: 20px;
-  background: var(--md-secondary);
-  color: var(--md-on-secondary);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 
 /* ---------- 筛选标签、小标签 ---------- */
 
 :root[data-skin="material"] .chip {
   height: 36px;
-  border-radius: var(--md-shape-sm);
+  border-radius: var(--md-shape-full);
   border: 1px solid var(--md-outline-variant);
   color: var(--md-on-surface-variant);
   font-weight: 500;
@@ -445,10 +439,9 @@
   border-color: transparent;
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
-  border-radius: var(--md-shape-md);
 }
 :root[data-skin="material"] .tag {
-  border-radius: var(--md-shape-sm);
+  border-radius: var(--md-shape-full);
   background: var(--md-surface-container-highest);
   color: var(--md-on-surface-variant);
   font-weight: 500;
@@ -696,199 +689,8 @@
     0 6px 10px 4px rgba(0, 0, 0, 0.1);
 }
 :root[data-skin="material"] .nav-fab:active {
+  transform: none;
   border-radius: var(--md-shape-xl);
-  transform: scale(0.95);
-}
-
-/* ---------- 600–899px：导航栏收窄成图标栏（小于 600px 仍是抽屉） ---------- */
-
-@media (min-width: 600px) and (max-width: 899px) {
-  :root[data-skin="material"] .shell {
-    flex-direction: row;
-  }
-  :root[data-skin="material"] .topbar,
-  :root[data-skin="material"] .drawer-scrim {
-    display: none;
-  }
-  :root[data-skin="material"] .sidebar {
-    position: sticky;
-    top: 0;
-    width: 96px;
-    flex: 0 0 96px;
-    height: 100dvh;
-    padding: 0;
-    transform: none;
-    visibility: visible;
-    transition: none;
-  }
-  :root[data-skin="material"] .sidebar-inner {
-    border-radius: 0;
-    background: var(--md-surface-container);
-    padding: 12px 0;
-  }
-  :root[data-skin="material"] .sidebar-scroll {
-    padding: 4px 8px 0;
-    align-items: center;
-    gap: 12px;
-  }
-  :root[data-skin="material"] .brand {
-    padding: 0;
-  }
-  :root[data-skin="material"] .brand > .stack,
-  :root[data-skin="material"] .nav-label,
-  :root[data-skin="material"] .nav-pill,
-  :root[data-skin="material"] .nav-fab .nav-text {
-    display: none;
-  }
-  :root[data-skin="material"] .nav-fab {
-    align-self: center;
-    width: 56px;
-    padding: 0;
-    margin: 0;
-    justify-content: center;
-  }
-  :root[data-skin="material"] .nav-items {
-    gap: 4px;
-  }
-  :root[data-skin="material"] .nav-item {
-    position: relative;
-    width: 80px;
-    height: auto;
-    padding: 4px 0 6px;
-    flex-direction: column;
-    gap: 4px;
-    border-radius: var(--md-shape-lg);
-    font-size: 12px;
-    line-height: 16px;
-    text-align: center;
-    background: none !important;
-  }
-  :root[data-skin="material"] .nav-item svg {
-    box-sizing: content-box;
-    padding: 4px 16px;
-    border-radius: var(--md-shape-lg);
-    transition: background-color 200ms var(--md-ease);
-  }
-  :root[data-skin="material"] .nav-item:hover svg {
-    background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
-  }
-  :root[data-skin="material"] .nav-item[aria-current="page"] svg {
-    background: var(--md-secondary-container);
-  }
-  :root[data-skin="material"] .nav-item[aria-current="page"] {
-    color: var(--md-on-surface);
-  }
-  :root[data-skin="material"] .nav-item:has(.nav-short) .nav-text {
-    display: none;
-  }
-  :root[data-skin="material"] .nav-short {
-    display: block;
-  }
-  :root[data-skin="material"] .nav-item .nav-text {
-    max-width: 76px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  :root[data-skin="material"] .nav-item .nav-count {
-    position: absolute;
-    top: 0;
-    right: 6px;
-    margin: 0;
-  }
-  :root[data-skin="material"] .nav-dot {
-    position: absolute;
-    top: 6px;
-    right: 18px;
-    margin: 0;
-  }
-  :root[data-skin="material"] .me-card {
-    flex-direction: column;
-    padding: 8px 4px;
-    gap: 4px;
-  }
-  :root[data-skin="material"] .me-card > .grow {
-    display: none;
-  }
-  :root[data-skin="material"] .guest-card .row {
-    flex-direction: column;
-  }
-}
-
-/* ---------- 做题界面的图标栏（≥ 600px） ---------- */
-
-@media (min-width: 600px) {
-  :root[data-skin="material"] .md-rail {
-    position: fixed;
-    z-index: 51;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 96px;
-    padding: 12px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    overflow-y: auto;
-    scrollbar-width: none;
-    background: var(--md-surface-container);
-    color: var(--md-on-surface-variant);
-    view-transition-name: nav;
-  }
-  :root[data-skin="material"] .ide-frame .ide {
-    left: 96px;
-  }
-  /* 有图标栏就不用顶栏左上角的 HI·NA 返回了 */
-  :root[data-skin="material"] .ide-frame .ide-brand {
-    display: none;
-  }
-}
-:root[data-skin="material"] .md-rail-brand {
-  margin-bottom: 12px;
-  padding: 6px;
-  border-radius: var(--md-shape-lg);
-}
-:root[data-skin="material"] .md-rail-item {
-  width: 80px;
-  padding: 4px 0 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  color: inherit;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: var(--md-shape-lg);
-}
-:root[data-skin="material"] .md-rail-item:hover {
-  text-decoration: none;
-}
-:root[data-skin="material"] .md-rail-icon {
-  width: 56px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--md-shape-lg);
-  transition:
-    background-color 200ms var(--md-ease),
-    transform 420ms var(--md-spring-fast);
-}
-:root[data-skin="material"] .md-rail-item:hover .md-rail-icon {
-  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
-}
-:root[data-skin="material"] .md-rail-item:active .md-rail-icon {
-  transform: scale(0.92);
-}
-:root[data-skin="material"] .md-rail-item[aria-current="page"] {
-  color: var(--md-on-surface);
-  font-weight: 700;
-}
-:root[data-skin="material"] .md-rail-item[aria-current="page"] .md-rail-icon {
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
 }
 
 /* ---------- 做题界面（Material 皮肤）：三块面板是圆角容器，中间有拖动把手；液态玻璃皮肤下保持直角密集样式 ---------- */
@@ -896,9 +698,6 @@
 :root[data-skin="material"] .ide {
   --ide-bg: var(--md-surface-dim);
   --ide-top: var(--md-surface-dim);
-  background: var(--md-surface-dim);
-}
-:root[data-skin="material"] .ide-frame .md-rail {
   background: var(--md-surface-dim);
 }
 :root[data-skin="material"] .ide-top {
@@ -911,22 +710,64 @@
 :root[data-skin="material"] .ide-right {
   grid-template-rows: var(--ide-editor) 8px minmax(0, 1fr);
 }
+:root[data-skin="material"] .ide {
+  /* 圆角只用三档：面板 16，里面的框和小块 8，按钮、下拉、标签、徽标都是胶囊 */
+  --ide-r: var(--md-shape-sm);
+}
 :root[data-skin="material"] .ide-main .ide-pane {
-  border-radius: 24px;
+  border-radius: var(--md-shape-lg);
   overflow: hidden;
-  animation: md-pane-in 640ms var(--md-spring) both;
 }
-:root[data-skin="material"] .ide-right > .ide-pane:first-child {
-  animation-delay: 60ms;
+/* 面板里的标签：不要竖分隔线和顶上那条强调线，选中的下面一条圆头短线（Material 的次级标签） */
+:root[data-skin="material"] .ide-tabs {
+  height: 44px;
+  padding: 0 8px;
+  gap: 4px;
+  background: transparent;
+  border-bottom: 1px solid var(--md-outline-variant);
 }
-:root[data-skin="material"] .ide-right > .ide-pane:last-child {
-  animation-delay: 120ms;
+:root[data-skin="material"] .ide-tab {
+  position: relative;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  font-weight: 500;
+  transition: color var(--m-effect-d) var(--m-effect);
 }
-@keyframes md-pane-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.98);
-  }
+:root[data-skin="material"] .ide-tab.is-on {
+  background: transparent;
+  color: var(--md-primary) !important;
+}
+:root[data-skin="material"] .ide-tab::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--md-primary);
+  opacity: 0;
+  transition: opacity var(--m-effect-d) var(--m-effect);
+}
+:root[data-skin="material"] .ide-tab.is-on::after {
+  opacity: 1;
+}
+:root[data-skin="material"] .ide-md pre {
+  border-radius: var(--md-shape-md);
+}
+/* 题库表格：悬停的底色是圆角的一整行（底色画在格子上，两头的格子圆角） */
+:root[data-skin="material"] .ide .repo-row:hover {
+  background: transparent;
+}
+:root[data-skin="material"] .ide .repo-row:hover > td {
+  background: var(--ide-hover);
+}
+:root[data-skin="material"] .ide .repo-row > td:first-child {
+  border-radius: var(--md-shape-md) 0 0 var(--md-shape-md);
+}
+:root[data-skin="material"] .ide .repo-row > td:last-child {
+  border-radius: 0 var(--md-shape-md) var(--md-shape-md) 0;
 }
 :root[data-skin="material"] .ide-split {
   position: relative;
@@ -980,8 +821,8 @@
     background-color 200ms var(--md-ease);
 }
 :root[data-skin="material"] .ide-btn:active:not(:disabled) {
+  transform: none;
   border-radius: var(--md-shape-sm);
-  transform: scale(0.95);
 }
 :root[data-skin="material"] .ide-btn-primary {
   background: var(--md-primary);
@@ -992,46 +833,6 @@
   background: var(--md-primary);
   filter: none;
   box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--md-on-primary) var(--md-state-hover), transparent);
-}
-
-/* ---------- 过渡：主界面 ⇄ 做题界面（浏览器的视图过渡；不支持的浏览器直接切换） ----------
- * 点「继续做题」或侧栏「刷题」：被点的按钮「长」成整块做题区（oj-hero），侧栏收成图标栏（nav），做题界面的面板错开进场。
- * 返回首页：图标栏展开回侧栏，首页内容浮现。弹簧只越过终点约 1.5%。 */
-
-:root[data-skin="material"] .sidebar-inner {
-  view-transition-name: nav;
-}
-:root[data-skin="material"] .ide {
-  view-transition-name: oj-hero;
-}
-:root[data-skin="material"]::view-transition-group(nav),
-:root[data-skin="material"]::view-transition-group(oj-hero) {
-  animation-duration: 520ms;
-  animation-timing-function: var(--md-spring);
-}
-:root[data-skin="material"]::view-transition-old(nav),
-:root[data-skin="material"]::view-transition-new(nav) {
-  height: 100%;
-  object-fit: none;
-  object-position: left top;
-}
-:root[data-skin="material"]::view-transition-old(oj-hero) {
-  animation: 140ms var(--md-ease-out) both fade-out;
-}
-:root[data-skin="material"]::view-transition-new(oj-hero) {
-  animation: 320ms var(--md-ease) 120ms both fade-in;
-}
-:root[data-skin="material"]::view-transition-old(root) {
-  animation: 180ms var(--md-ease-out) both fade-out;
-}
-:root[data-skin="material"]::view-transition-new(root) {
-  animation: 620ms var(--md-spring) 200ms both md-page-in;
-}
-@keyframes md-page-in {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
 }
 
 /* ---------- 首页上半部分（Material）：横幅用主色容器、波浪进度、旋转的波浪边装饰；刷题卡用第三色容器和不对称圆角 ---------- */
@@ -1285,19 +1086,6 @@
   background: var(--md-primary);
 }
 
-/* 筛选标签：选中时前面加对勾（图例那种带色点的标签不加） */
-:root[data-skin="material"] .chip[aria-pressed="true"]:not(:has(.dot)) {
-  padding-left: 8px;
-}
-:root[data-skin="material"] .chip[aria-pressed="true"]:not(:has(.dot))::before {
-  content: "";
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
 :root[data-skin="material"] .chip-count {
   color: inherit;
   opacity: 0.72;
@@ -1471,13 +1259,16 @@
   height: 40px;
   padding: 0 36px 0 16px;
   border: 0;
-  border-radius: var(--md-shape-md);
+  border-radius: var(--md-shape-full);
   background-color: var(--md-surface-container-highest);
   background-image: linear-gradient(45deg, transparent 50%, var(--md-on-surface-variant) 50%), linear-gradient(135deg, var(--md-on-surface-variant) 50%, transparent 50%);
   background-size: 6px 6px, 6px 6px;
   background-position: right 20px center, right 14px center;
   background-repeat: no-repeat;
   color: var(--md-on-surface);
+}
+:root[data-skin="material"] .ide-top .ide-select {
+  height: 32px;
 }
 :root[data-skin="material"] .ide .oj-filters {
   gap: 8px;
@@ -1506,7 +1297,7 @@
 :root[data-skin="material"] .ide .oj-diff {
   display: inline-block;
   padding: 2px 10px;
-  border-radius: var(--md-shape-sm);
+  border-radius: var(--md-shape-full);
   font-weight: 600;
 }
 :root[data-skin="material"] .ide .oj-diff-easy {
@@ -1523,7 +1314,7 @@
 }
 :root[data-skin="material"] .ide .ide-chip {
   border-color: var(--md-outline-variant);
-  border-radius: var(--md-shape-sm);
+  border-radius: var(--md-shape-full);
   font-family: inherit;
 }
 :root[data-skin="material"] .ide .oj-tag {

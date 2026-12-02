@@ -50,7 +50,7 @@ export function BlockCards({ limit }: { limit?: number }) {
       {data.slice(0, limit).map((b) => {
         const started = b.courses.some((s) => progress(s) > 0);
         return (
-          <Link key={b.slug} to={`/blocks/${b.slug}`} className="card course-card block-card">
+          <Link key={b.slug} to={`/blocks/${b.slug}`} className="card course-card block-card" ct={`block:${b.slug}`}>
             <span className="course-code">
               <span className="ellipsis">{b.audience}</span>
               {started && <span className="tag tag-accent">在学</span>}

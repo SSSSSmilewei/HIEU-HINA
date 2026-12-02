@@ -108,7 +108,7 @@ function ChapterPath({ slug, ch, passed }: { slug: string; ch: Chapter; passed: 
             const isNext = next?.id === l.id;
             return (
               <li key={l.id} className={`level-node${ok ? " is-done" : ""}${isNext ? " is-next" : ""}`}>
-                <Link to={`/courses/${slug}/levels/${ch.id}/${l.id}`} className="level-node-link">
+                <Link to={`/courses/${slug}/levels/${ch.id}/${l.id}`} className="level-node-link" ct={`level:${ch.id}/${l.id}`}>
                   <span className="level-dot num" aria-hidden="true">
                     {ok ? "✓" : i}
                   </span>

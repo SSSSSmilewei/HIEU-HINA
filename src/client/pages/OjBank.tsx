@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
-import { navigate, useLocation } from "../router";
+import { navigate, prefetch, useLocation } from "../router";
 import { useMe } from "../session";
 import { useTitle } from "../ui";
 import { allTags, type BankProblem, DIFFICULTY_TEXT, type Difficulty, filterProblems, formatRate, passRate, type ProblemList, type ProblemStat, type StatusFilter } from "../../shared/ojBank";
@@ -142,7 +142,7 @@ export function OjBankPage() {
                     const solved = mine.solved.has(p.id);
                     const tried = !solved && mine.tried.has(p.id);
                     return (
-                      <tr key={p.id} className="repo-row" onClick={() => navigate(`/oj/p/${p.id}`)}>
+                      <tr key={p.id} className="repo-row" data-ct={`oj:p:${p.id}`} onPointerEnter={() => prefetch(`/oj/p/${p.id}`)} onClick={(e) => navigate(`/oj/p/${p.id}`, { src: e.currentTarget })}>
                         <td className="oj-col-status">
                           {solved ? (
                             <span className="oj-ok" title="已通过" aria-label="已通过">
@@ -159,7 +159,7 @@ export function OjBankPage() {
                           {p.id}
                         </td>
                         <td>
-                          <a className="oj-title" href={`/oj/p/${p.id}`} onClick={(e) => (e.preventDefault(), e.stopPropagation(), navigate(`/oj/p/${p.id}`))}>
+                          <a className="oj-title" href={`/oj/p/${p.id}`} onClick={(e) => (e.preventDefault(), e.stopPropagation(), navigate(`/oj/p/${p.id}`, { src: e.currentTarget.closest("tr") }))}>
                             {p.title}
                           </a>
                           <span className="oj-langs">{p.languages.map((l) => LANG_TEXT[l] ?? l).join(" · ")}</span>
