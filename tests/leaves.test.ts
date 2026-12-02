@@ -107,6 +107,8 @@ describe("请假接口", () => {
     await env.DB.prepare("INSERT INTO leaves (id, user_id, from_day, to_day, reason, status, created_at) VALUES ('old', ?, ?, ?, '旧的请假', 'approved', 0)")
       .bind(lin!.id, addDays(today, -3), addDays(today, -1))
       .run();
+    // 签到表只把「那天已经注册的人」算进缺勤，测试里的同学是今天注册的，把注册时间调到更早
+    await env.DB.prepare("UPDATE users SET created_at = 0").run();
     const report = await call("boss", "GET", `/api/admin/attendance/report?from=${addDays(today, -3)}&to=${addDays(today, -1)}`);
     expect(report.status).toBe(200);
     expect(report.data.absent).toHaveLength(3);

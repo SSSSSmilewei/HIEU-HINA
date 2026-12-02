@@ -7,6 +7,7 @@ import {
   attendanceMinutes,
   attendanceTotals,
   autoClose,
+  cnTime,
   dailyCode,
   eveningState,
   listAttendance,
@@ -147,7 +148,8 @@ export function attendanceRoutes(api: Router) {
       )
         .bind(ev.day)
         .all<{ id: string; kind: string; in_at: number; out_at: number | null; status: string; in_photo: string | null; out_photo: string | null; name: string; student_no: string }>(),
-      c.env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active' AND role = 'member'").first<{ n: number }>(),
+      // 能签到的人：在用的校内账号（含校内的管理员；校外账号不签到）
+      c.env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active' AND kind = 'campus'").first<{ n: number }>(),
       c.env.DB.prepare(
         `SELECT u.name, u.student_no FROM leaves l JOIN users u ON u.id = l.user_id
          WHERE l.status = 'approved' AND l.from_day <= ? AND l.to_day >= ? ORDER BY u.student_no`,
@@ -204,10 +206,11 @@ export function attendanceRoutes(api: Router) {
     await autoClose(c.env.DB, rule, now);
     const [rows, members, leaves] = await Promise.all([
       listAttendance(c.env.DB, from, to, kind),
-      c.env.DB.prepare("SELECT student_no, name, class_name FROM users WHERE status = 'active' AND kind = 'campus' ORDER BY student_no").all<{
+      c.env.DB.prepare("SELECT student_no, name, class_name, created_at FROM users WHERE status = 'active' AND kind = 'campus' ORDER BY student_no").all<{
         student_no: string;
         name: string;
         class_name: string | null;
+        created_at: number;
       }>(),
       approvedLeaves(c.env.DB, from, to),
     ]);
@@ -246,7 +249,9 @@ export function attendanceRoutes(api: Router) {
         // 今晚的晚自习还没结束，先不算缺勤
         if (d === today && now <= eveningState(rule, now).endsAt) continue;
         const came = new Set(rows.filter((r) => r.day === d && r.kind === "evening").map((r) => r.student_no));
-        const missing = members.results.filter((m) => !came.has(m.student_no)).map((m) => ({ ...m, studentNo: m.student_no }));
+        // 那天晚自习结束时还没注册的人不算缺勤
+        const endsAt = eveningState(rule, cnTime(d, "12:00")).endsAt;
+        const missing = members.results.filter((m) => m.created_at <= endsAt && !came.has(m.student_no)).map((m) => ({ ...m, studentNo: m.student_no }));
         const split = splitAbsent(d, missing, leaves);
         for (const m of split.onLeave) {
           const p = people.get(m.student_no);
