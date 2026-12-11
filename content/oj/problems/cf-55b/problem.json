@@ -1,0 +1,378 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-55b",
+  "title": "Smallest number",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/55/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n最近，Vladimir 又在代数课上得了差的分数。为了避免今后再次出现这种令人不快的事情，他决定练习自己的算术能力。他在黑板上写下了四个整数 $a$、$b$、$c$、$d$。在接下来的三分钟里，他每分钟都会从黑板上任选两个数字（不一定相邻），并将它们用和或者积替换。在最后，他得到了一个数字。不幸的是，由于他记性很差，他忘记了这个数字，但他还记得最初的四个数、操作的顺序，以及他因为结果很小而感到惊讶。请帮助 Vladimir 回忆起他忘记的数字：找出通过给定的操作顺序，从原来的数中可以得到的最小结果。\n\n### 输入格式\n\n第一行包含用空格分隔的四个整数：$0 \\leq a, b, c, d \\leq 1000$，表示最初的四个数字。  \n\n第二行包含用空格分隔的三个符号（每个为 `+` 或 `*`），按操作顺序给出。（`+` 表示加法，`*` 表示乘法）\n\n### 输出格式\n\n输出一个整数，表示通过给定操作顺序可以得到的最小结果。\n\n请不要在 C++ 中使用 `%lld` 读取或输出 $64$ 位整数。建议使用 cin（你也可以使用 `%I64d`）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1 1 1\n+ + *\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n2 2 2 2\n* * +\n\n输出：\n8\n```\n\n**样例 3**\n\n```text\n输入：\n1 2 3 4\n* + +\n\n输出：\n9\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1 1 1\n+ + *",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "2 2 2 2\n* * +",
+        "output": "8",
+        "hidden": false
+      },
+      {
+        "input": "1 2 3 4\n* + +",
+        "output": "9",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force"
+  ],
+  "statementEn": "Recently, Vladimir got bad mark in algebra again. To avoid such unpleasant events in future he decided to train his arithmetic skills. He wrote four integer numbers a, b, c, d on the blackboard. During each of the next three minutes he took two numbers from the blackboard (not necessarily adjacent) and replaced them with their sum or their product. In the end he got one number. Unfortunately, due to the awful memory he forgot that number, but he remembers four original numbers, sequence of the operations and his surprise because of the very small result. Help Vladimir remember the forgotten number: find the smallest number that can be obtained from the original numbers by the given sequence of operations.\n\n### Input\n\nFirst line contains four integers separated by space: 0 ≤ a, b, c, d ≤ 1000 — the original numbers. Second line contains three signs ('+' or '*' each) separated by space — the sequence of the operations in the order of performing. ('+' stands for addition, '*' — multiplication)\n\n### Output\n\nOutput one integer number — the minimal result which can be obtained.\n\nPlease, do not use %lld specificator to read or write 64-bit integers in C++. It is preffered to use cin (also you may use %I64d).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1 1 1\n+ + *\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n2 2 2 2\n* * +\n\nOutput:\n8\n```\n\n**Example 3**\n\n```text\nInput:\n1 2 3 4\n* + +\n\nOutput:\n9\n```\n\n### Note\n"
+}

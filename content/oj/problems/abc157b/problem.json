@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc157b",
+  "title": "Bingo",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc157/tasks/abc157_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n__Bingo 游戏__\n\n你是游戏的一个玩家。你有一 $3×3$ 网格的 Bingo 卡。从上往下第 $i$ 行和从左往下第 $j$ 列的方格包含数字 $A_{i,j}$。\n\n主持人将报出 $N$ 个数字 $b_1,b_2,\\cdots b_N$。如果我们的 Bingo 卡包含这些数字中的一些，我们将在表上标记它们。\n\n确定当 $N$ 个数字被报完时，我们是否有一个 Bingo，也就是说，表上会有三个标记的数字在同一行、一列或对角线上。\n\n### 输入格式\n\n按以下格式输入：\n\n$A_{1,1}$ $A_{1,2}$ $A_{1,3}$\n \n$A_{2,1}$ $A_{2,2}$ $A_{2,3}$\n \n$A_{3,1}$ $A_{3,2}$ $A_{3,3}$\n \n$N$\n \n$b_1$\n \n$\\vdots$\n \n$b_N$\n\n### 输出格式\n\n如果我们会有一个 Bingo，输出 `Yes`，否则输出 `No`。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n84 97 66\n79 89 11\n61 59 7\n7\n89\n7\n87\n79\n24\n84\n30\n\n输出：\nYes\n```\n\n**样例 2**\n\n```text\n输入：\n41 7 46\n26 89 2\n78 92 8\n5\n6\n45\n16\n57\n17\n\n输出：\nNo\n```\n\n**样例 3**\n\n```text\n输入：\n60 88 34\n92 41 43\n65 73 48\n10\n60\n43\n88\n11\n48\n73\n65\n41\n92\n34\n\n输出：\nYes\n```\n\n### 说明/提示\n\n卡里的数各不相同，主持人报的数也各不相同，它们全部小于100。\n\n$1≤N≤10$。\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "60 88 34\n92 41 43\n65 73 48\n10\n60\n43\n88\n11\n48\n73\n65\n41\n92\n34",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "84 97 66\n79 89 11\n61 59 7\n7\n89\n7\n87\n79\n24\n84\n30",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "41 7 46\n26 89 2\n78 92 8\n5\n6\n45\n16\n57\n17",
+        "output": "No",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "We have a bingo card with a $3\\times3$ grid. The square at the $i-th$ row from the top and the $j-th$ column from the left contains the number A_{i, j}.\n\nThe MC will choose N numbers, b_1, b_2, \\cdots, b_N. If our bingo sheet contains some of those numbers, we will mark them on our sheet.\n\nDetermine whether we will have a bingo when the N numbers are chosen, that is, the sheet will contain three marked numbers in a row, column, or diagonal.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA_{1, 1} A_{1, 2} A_{1, 3}\nA_{2, 1} A_{2, 2} A_{2, 3}\nA_{3, 1} A_{3, 2} A_{3, 3}\nN\nb_1\n\\vdots\nb_N\n\n### Output\n\nIf we will have a bingo, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n84 97 66\n79 89 11\n61 59 7\n7\n89\n7\n87\n79\n24\n84\n30\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n41 7 46\n26 89 2\n78 92 8\n5\n6\n45\n16\n57\n17\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n60 88 34\n92 41 43\n65 73 48\n10\n60\n43\n88\n11\n48\n73\n65\n41\n92\n34\n\nOutput:\nYes\n```\n\n### Note\n\n* All values in input are integers.\n* $1 \\leq A_{i$, $j} \\leq 100$\n* A_{i_1, $j_1} \\neq A_{i_2$, $j_2} ((i_1$, $j_1) \\neq (i_2$, $j_2))$\n* $1 \\leq N \\leq 10$\n* $1 \\leq b_i \\leq 100$\n* $b_i \\neq b_j (i \\neq j)$\n"
+}

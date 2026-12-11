@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc165b",
+  "title": "1%",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc165/tasks/abc165_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n高桥君在 AtCoder 银行存入了 $100$ 日元。\n\n在 AtCoder 银行，每年会按照存款金额的 $1\\%$ 支付利息（复利，利息部分向下取整）。\n\n假设除了利息外，存款金额不会发生变化，那么高桥君的存款金额首次达到 $X$ 日元及以上需要多少年？\n\n### 输入格式\n\n输入以以下格式从标准输入读入。\n\n> $X$\n\n### 输出格式\n\n输出高桥君的存款金额首次达到 $X$ 日元及以上所需的年数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n103\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n1000000000000000000\n\n输出：\n3760\n```\n\n**样例 3**\n\n```text\n输入：\n1333333333\n\n输出：\n1706\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $101 \\leq X \\leq 10^{18}$\n- 输入均为整数\n\n## 样例解释 1\n\n- 第 $1$ 年后的存款金额为 $101$ 日元。\n- 第 $2$ 年后的存款金额为 $102$ 日元。\n- 第 $3$ 年后的存款金额为 $103$ 日元。\n因此，存款金额首次达到 $103$ 日元及以上是在第 $3$ 年。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1333333333",
+        "output": "1706",
+        "hidden": false
+      },
+      {
+        "input": "103",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "1000000000000000000",
+        "output": "3760",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Takahashi has a deposit of 100 $yen (the$ currency of $Japan) in$ AtCoder Bank.\n\nThe bank pays an annual interest rate of 1 % compounded annually. (A fraction of less than one yen is discarded.)\n\nAssuming that nothing other than the interest affects Takahashi's balance, in how many years does the balance reach X yen or above for the first time?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint the number of years it takes for Takahashi's balance to reach X yen or above for the first time.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n103\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1000000000000000000\n\nOutput:\n3760\n```\n\n**Example 3**\n\n```text\nInput:\n1333333333\n\nOutput:\n1706\n```\n\n### Note\n\n## Constraints\n\n* $101 \\le X \\le 10^{18}$\n* All values in input are integers.\n"
+}

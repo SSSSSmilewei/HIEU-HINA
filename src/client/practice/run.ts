@@ -1,4 +1,5 @@
 import type { CodePractice } from "../../shared/package";
+import { PYODIDE_URL as PYODIDE, SQLJS_URL as SQLJS } from "../runtimes";
 
 /**
  * 代码练手题在浏览器里判：每种语言一个 Web Worker，运行时从 jsDelivr 按需下载（第一次用时才下）。
@@ -8,8 +9,6 @@ import type { CodePractice } from "../../shared/package";
  * 超时就结束 Worker（死循环也停得下来），下次再新建。
  */
 
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
-const SQLJS = "https://cdn.jsdelivr.net/npm/sql.js@1.15.2/dist/";
 
 export interface TestResult {
   name: string;

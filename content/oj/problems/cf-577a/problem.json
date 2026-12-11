@@ -1,0 +1,314 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-577a",
+  "title": "Multiplication Table",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/577/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n让我们构建一个乘法表**[类似于小学的九九乘法表]**，其中第$i$行第$j$列表示的就是$i*j$的值。其中行与列都从$1$开始。\n\n现在给你一个数$x$，希望你统计出这张$n \\times n$乘法表中，有多少个$x$。**[详见说明部分的解释]**\n\n### 输入格式\n\n共一行，输入两个数字$n$和$x$满足$[1 \\leq n \\leq 10^5,1 \\leq x \\leq 10^9]$。其中$n$表示乘法表的大小，$x$的含义如上文所述\n\n### 输出格式\n\n一个整数，表示$x$在乘法表中出现的次数\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n10 5\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n6 12\n\n输出：\n4\n```\n\n**样例 3**\n\n```text\n输入：\n5 13\n\n输出：\n0\n```\n\n### 说明/提示\n\n对于样例$2$，我们能够画出这样一个$6 \\times 6$的乘法表**[如下图]**\n\n其中**加粗字体**，就是我们要统计的$12$，一共有$4$个。\n\n**翻译来自@丁文涛2004**",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "10 5",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "6 12",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "5 13",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "number theory"
+  ],
+  "statementEn": "Let's consider a table consisting of n rows and n columns. The cell located at the intersection of i-th row and j-th column contains number i × j. The rows and columns are numbered starting from 1.\n\nYou are given a positive integer x. Your task is to count the number of cells in a table that contain number x.\n\n### Input\n\nThe single line contains numbers n and x (1 ≤ n ≤ 105, 1 ≤ x ≤ 109) — the size of the table and the number that we are looking for in the table.\n\n### Output\n\nPrint a single number: the number of times x occurs in the table.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10 5\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n6 12\n\nOutput:\n4\n```\n\n**Example 3**\n\n```text\nInput:\n5 13\n\nOutput:\n0\n```\n\n### Note\n\nA table for the second sample test is given below. The occurrences of number 12 are marked bold.\n"
+}

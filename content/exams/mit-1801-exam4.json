@@ -1,0 +1,158 @@
+{
+  "format": "hiana-exam@1",
+  "id": "mit-1801-exam4",
+  "course": "mit-1801",
+  "item": "exam4",
+  "title": "考试 4：积分技巧（改编自 MIT 18.01SC 单元 4 考试）",
+  "source": "MIT OpenCourseWare 18.01SC（2010 秋）单元 4 考试（Exam 4）",
+  "license": "试卷与解答 © MIT OpenCourseWare 18.01SC（David Jerison 等），CC BY-NC-SA 4.0；中文改编 海纳协会，同协议",
+  "minutes": 50,
+  "pass": 0.7,
+  "certificate": false,
+  "intro": "- 限时 50 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 填空题填一个数或一个简单的表达式；判分按原文精确匹配，等价写法尽量都算对（如 `1/2` 和 `0.5`）。\n- 改编说明：原卷五道计算题的答案全部保留；把「列出积分」的第 5 题做成选择题，弧长与曲面各一问。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+  "sections": [
+    {
+      "title": "第 1 题：分部积分（4 分）",
+      "intro": "计算 $\\displaystyle\\int_1^4 \\sqrt t\\,\\ln t\\,dt$。",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "choice",
+          "prompt": "这个积分的值等于？",
+          "choices": [
+            "$\\dfrac{16}{3}\\ln 4 - \\dfrac{28}{9}$",
+            "$\\dfrac{16}{3}\\ln 4 - \\dfrac{28}{9} + c$",
+            "$\\dfrac{8}{3}\\ln 4 - \\dfrac{14}{9}$",
+            "$\\dfrac{16}{3}\\ln 4 - \\dfrac{4}{9}$"
+          ],
+          "answer": 0,
+          "points": 4,
+          "explain": "取 $u = \\ln t$、$dv = \\sqrt t\\,dt$（$v = \\tfrac23 t^{3/2}$），分部后 $\\bigl[\\tfrac23 t^{3/2}\\ln t - \\tfrac49 t^{3/2}\\bigr]_1^4 = \\tfrac{16}{3}\\ln 4 - \\tfrac{28}{9}$（定积分不写 $c$）。"
+        }
+      ]
+    },
+    {
+      "title": "第 2 题：三角积分（4 分）",
+      "intro": "计算 $\\displaystyle\\int_0^{\\pi/4} \\tan^4\\theta\\sec^6\\theta\\,d\\theta$。",
+      "questions": [
+        {
+          "id": "q2",
+          "type": "text",
+          "multiline": false,
+          "prompt": "积分的值等于多少？（填分数或小数）",
+          "accept": [
+            "188/315",
+            "0.597",
+            "0.5968",
+            "0.5970",
+            "0.60"
+          ],
+          "points": 4,
+          "explain": "$\\sec^6\\theta = (1 + \\tan^2\\theta)^2\\sec^2\\theta$，令 $u = \\tan\\theta$：$\\displaystyle\\int_0^1 u^4(1 + u^2)^2 du = \\frac15 + \\frac27 + \\frac19 = \\frac{188}{315}$。"
+        }
+      ]
+    },
+    {
+      "title": "第 3 题：部分分式（6 分）",
+      "intro": "计算 $\\displaystyle\\int \\dfrac{10}{(x - 1)(x^2 + 9)}\\,dx$。",
+      "questions": [
+        {
+          "id": "q3a",
+          "type": "choice",
+          "prompt": "正确的部分分式分解是？",
+          "choices": [
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} - \\dfrac{x + 1}{x^2 + 9}$",
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} + \\dfrac{x - 1}{x^2 + 9}$",
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{10}{x - 1} - \\dfrac{10x}{x^2 + 9}$",
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} - \\dfrac{1}{x + 9}$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "遮盖法：$x = 1$ 处 $\\dfrac{10}{1^2 + 9} = 1$；再比较系数得另一个分子是 $-(x + 1)$。"
+        },
+        {
+          "id": "q3b",
+          "type": "choice",
+          "prompt": "原函数等于？",
+          "choices": [
+            "$\\ln|x - 1| - \\dfrac12\\ln(x^2 + 9) - \\dfrac13\\tan^{-1}\\left(\\dfrac{x}{3}\\right) + c$",
+            "$\\ln|x - 1| - \\ln(x^2 + 9) - \\tan^{-1}\\left(\\dfrac{x}{3}\\right) + c$",
+            "$\\ln|x - 1| - \\dfrac12\\ln(x^2 + 9) - \\dfrac13\\tan^{-1}(x) + c$",
+            "$\\ln(x - 1) - \\dfrac12\\ln(x^2 + 9) - \\dfrac13\\tan^{-1}\\left(\\dfrac{x}{3}\\right) + c$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "三项分别积分；$\\dfrac{x}{x^2 + 9}$ 项给 $\\dfrac12\\ln(x^2 + 9)$，$\\dfrac{1}{x^2 + 9}$ 项给 $\\dfrac13\\tan^{-1}(x/3)$。只有第一项用 $|\\cdot|$（可为负）。"
+        }
+      ]
+    },
+    {
+      "title": "第 4 题：三角代换（5 分）",
+      "intro": "计算 $\\displaystyle\\int \\dfrac{1}{(5 - 4x - x^2)^{5/2}}\\,dx$。",
+      "questions": [
+        {
+          "id": "q4a",
+          "type": "choice",
+          "prompt": "配方之后，分母应该写成什么？",
+          "choices": [
+            "$\\left(9 - (x + 2)^2\\right)^{5/2}$",
+            "$\\left(9 - (x - 2)^2\\right)^{5/2}$",
+            "$\\left((x + 2)^2 - 9\\right)^{5/2}$",
+            "$\\left(5 - (x + 2)^2\\right)^{5/2}$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "$5 - 4x - x^2 = 9 - (x + 2)^2$。"
+        },
+        {
+          "id": "q4b",
+          "type": "choice",
+          "prompt": "接下来应该作哪个代换？",
+          "choices": [
+            "$x + 2 = 3\\sin\\theta$",
+            "$x + 2 = 3\\tan\\theta$",
+            "$x + 2 = 3\\sec\\theta$",
+            "$x + 2 = 9\\sin\\theta$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "形状 $9 - u^2$ 对应 $u = 3\\sin\\theta$。化简后剩 $\\dfrac{1}{3^4}\\displaystyle\\int\\sec^4\\theta\\,d\\theta$，再令 $u = \\tan\\theta$ 收尾。"
+        }
+      ]
+    },
+    {
+      "title": "第 5 题：弧长与旋转面（6 分）",
+      "intro": "",
+      "questions": [
+        {
+          "id": "q5a",
+          "type": "choice",
+          "prompt": "曲线 $x = y + y^3$ 从 $y = 1$ 到 $y = 4$ 的**弧长积分**是？",
+          "choices": [
+            "$\\displaystyle\\int_1^4 \\sqrt{(1 + 3y^2)^2 + 1}\\,dy$",
+            "$\\displaystyle\\int_1^4 \\sqrt{(1 + 3y^2)^2 - 1}\\,dy$",
+            "$\\displaystyle\\int_1^4 \\bigl(1 + 3y^2\\bigr)\\,dy$",
+            "$\\displaystyle\\int_1^4 \\sqrt{1 + y^2}\\,dy$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "以 $y$ 为参数：$x' = 1 + 3y^2$，$y' = 1$，弧长 $= \\displaystyle\\int\\sqrt{(x')^2 + (y')^2}\\,dy$。"
+        },
+        {
+          "id": "q5b",
+          "type": "choice",
+          "prompt": "星形线 $x = a\\cos^3 t$、$y = a\\sin^3 t$（$0 \\le t \\le \\pi/2$）绕 $x$ 轴旋转，所得曲面的面积等于？",
+          "choices": [
+            "$\\dfrac{6}{5}\\pi a^2$",
+            "$\\dfrac{4}{5}\\pi a^2$",
+            "$\\dfrac{3}{5}\\pi a^2$",
+            "$2\\pi a^2$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "面积 $= 2\\pi\\displaystyle\\int_0^{\\pi/2} |a|\\sin^3 t\\sqrt{9a^2\\sin^4 t\\cos^4 t}\\,dt = 6a^2\\pi\\int_0^{\\pi/2}\\sin^4 t\\cos t\\,dt = \\dfrac65\\pi a^2$。"
+        }
+      ]
+    }
+  ]
+}

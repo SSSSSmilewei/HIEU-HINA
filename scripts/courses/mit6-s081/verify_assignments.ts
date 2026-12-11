@@ -1,0 +1,91 @@
+/**
+ * 端到端判题验证（MIT 6.S081 站内作业包）：
+ *   1. parseAssignment 校验 6 个作业包；
+ *   2. 直接调 judge/src/judge.ts 的 judge()（连本地 go-judge 沙箱 http://127.0.0.1:5050）：
+ *      参考解（.staging/mit6-s081-refs/，不进仓库）必须 AC；仓库骨架必须 WA。
+ *
+ * 运行：npx -y bun@1.4.4 run scripts/courses/mit6-s081/verify_assignments.ts
+ */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseAssignment } from "../../../src/shared/problem";
+import { judge, type LoadedProblem } from "../../../judge/src/judge";
+import { GoJudge } from "../../../judge/src/sandbox";
+
+const ROOT = join(new URL(".", import.meta.url).pathname, "../../..");
+const PACKS_DIR = join(ROOT, "content/oj/assignments/mit6-s081");
+const REFS = join(ROOT, ".staging/mit6-s081-refs");
+const SB = new GoJudge("http://127.0.0.1:5050");
+
+/** pack → { 题号: 参考解文件名 }（路径相对 .staging/mit6-s081-refs/<pack>/） */
+const REF_FILES: Record<string, Record<string, string>> = {
+  "lab-util": { pingpong: "pingpong.c", primes: "primes.c", find: "find.c", xargs: "xargs.c" },
+  "lab-os-core": { walk: "walk.c", kalloc: "kalloc.c", bcache: "bcache.c" },
+};
+
+function walk(dir: string, base = ""): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const rel = base ? `${base}/${name.name}` : name.name;
+    if (name.isDirectory()) out.push(...walk(join(dir, name.name), rel));
+    else out.push(rel);
+  }
+  return out;
+}
+
+// ---- 1. parseAssignment 校验 ----
+let bad = 0;
+for (const pack of Object.keys(REF_FILES)) {
+  const dir = join(PACKS_DIR, pack);
+  const raw = JSON.parse(readFileSync(join(dir, "assignment.json"), "utf8"));
+  const r = parseAssignment(raw, walk(join(dir, "files")));
+  if (!r.ok) {
+    bad++;
+    console.log(`[校验失败] mit6-s081/${pack}:`, r.errors.slice(0, 5).join("; "));
+  } else {
+    console.log(`[校验通过] mit6-s081/${pack}: ${raw.problems.length} 题，${raw.problems.reduce((n, p) => n + p.tests.cases.length, 0)} 用例`);
+  }
+}
+if (bad) process.exit(1);
+
+// ---- 2. 实跑判题：参考解 AC / 骨架 WA ----
+let failed = 0, acTotal = 0, waTotal = 0;
+for (const [pack, problems] of Object.entries(REF_FILES)) {
+  const dir = join(PACKS_DIR, pack);
+  const raw = JSON.parse(readFileSync(join(dir, "assignment.json"), "utf8"));
+  for (const [pid, refFile] of Object.entries(problems)) {
+    const parsed = parseAssignment(raw, walk(join(dir, "files")));
+    if (!parsed.ok) {
+      console.log(`[缺题] ${pack}/${pid}:`, parsed.errors.slice(0, 2).join("; "));
+      failed++;
+      continue;
+    }
+    const problem = parsed.value.problems.find((p) => p.id === pid)!;
+    const files: Record<string, string> = {};
+    for (const f of walk(join(dir, "files"))) files[f] = readFileSync(join(dir, "files", f), "utf8");
+    const lp: LoadedProblem = { problem, files };
+
+    for (const [kind, from] of [
+      ["AC", join(REFS, pack, refFile)],
+      ["WA", join(dir, "files", refFile)],
+    ] as const) {
+      const editable = problem.editable[0];
+      const result = await judge(SB, lp, { problem: `mit6-s081/${pack}/${pid}`, language: "c", files: { [editable]: readFileSync(from, "utf8") } }, "submit");
+      const want = kind === "AC" ? result.verdict === "AC" : result.verdict !== "AC";
+      if (kind === "AC") acTotal++;
+      else waTotal++;
+      if (!want) failed++;
+      const src = kind === "AC" ? "参考解" : "官方骨架";
+      console.log(
+        `[${want ? "PASS" : "FAIL"}] mit6-s081/${pack}/${pid} <- ${src}: ${result.verdict} 用例 ${result.passed}/${result.total}` +
+          (want ? "" : `，信息：${String(result.message ?? result.stdout ?? "").slice(0, 180).replaceAll("\n", " | ")}`),
+      );
+    }
+  }
+}
+console.log(
+  failed
+    ? `\n${failed} 个判题不符合期望`
+    : `\n全部符合期望：参考解 ${acTotal} 次全 AC，骨架 ${waTotal} 次全 WA`,
+);
+process.exit(failed ? 1 : 0);

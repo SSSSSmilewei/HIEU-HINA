@@ -1,0 +1,87 @@
+{
+ "lec19": [
+  {
+   "id": "lec19-eu",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n在做任何检测之前，「买车」这一动作的期望效用 EU(buy) 是多少？",
+   "options": [
+    "−60",
+    "240",
+    "290",
+    "350"
+   ],
+   "answer": 2,
+   "explain": "EU(buy) = P(+q) · U(+q, buy) + P(−q) · U(−q, buy) = 0.7 × 500 + 0.3 × (−200) = 350 − 60 = 290。「不买」的效用为 0 < 290，因此不做检测时的最大期望效用 MEU(∅) = 290，最优动作是买车。",
+   "origin": "official"
+  },
+  {
+   "id": "lec19-test-prob",
+   "type": "text",
+   "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n花 50 美元可以做一次检测 T（结果 pass 或 fail），已知 P(T = pass | Q = +q) = 0.9，P(T = pass | Q = −q) = 0.2。请用全概率公式计算边缘概率 P(T = pass)。",
+   "answer": [
+    "0.69",
+    "0.690",
+    "69%",
+    "69/100"
+   ],
+   "explain": "P(T = pass) = P(pass | +q) P(+q) + P(pass | −q) P(−q) = 0.9 × 0.7 + 0.2 × 0.3 = 0.63 + 0.06 = 0.69；相应地 P(T = fail) = 1 − 0.69 = 0.31。",
+   "origin": "official"
+  },
+  {
+   "id": "lec19-meu-pass",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n由贝叶斯法则：P(Q = +q | T = pass) = 0.63 / 0.69 = 21/23，P(Q = +q | T = fail) = 0.07 / 0.31 = 7/31。若观察到 T = pass，买家应在「买」与「不买」之间如何选择？相应的最大期望效用 MEU(T = pass) 是多少？",
+   "options": [
+    "买；MEU = (21/23) × 500 + (2/23) × (−200) = 10100/23 ≈ 439",
+    "买；MEU = 0.9 × 500 + 0.1 × (−200) = 430",
+    "不买；MEU = 0",
+    "买；MEU = 500 − 50 = 450（应从效用中扣除检测费）"
+   ],
+   "answer": 0,
+   "explain": "EU(buy | pass) = (21/23) × 500 + (2/23) × (−200) = (10500 − 400) / 23 = 10100/23 ≈ 439.13 > 0，故应选择买，MEU(T = pass) ≈ 439。（若观察到 fail：EU(buy | fail) = (7/31) × 500 + (24/31) × (−200) ≈ −41.9 < 0，应不买，MEU(T = fail) = 0。）检测费不计入 MEU，它与 VPI 单独比较。",
+   "origin": "official"
+  },
+  {
+   "id": "lec19-vpi",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n综合前几问：MEU(∅) = 290；P(T = pass) = 0.69，MEU(T = pass) = 10100/23；P(T = fail) = 0.31，MEU(T = fail) = 0。该检测的完美信息价值 VPI(T) 是多少？50 美元的检测费该不该花？",
+   "options": [
+    "VPI = 0.69 × (10100/23) + 0.31 × 0 − 290 = 13，小于 50 美元，不该花",
+    "VPI = 0.69 × (10100/23) + 0.31 × 0 − 290 = 13，只要大于 0 就该花",
+    "VPI = MEU(T = pass) − MEU(∅) ≈ 149，大于 50 美元，该花",
+    "VPI = 50 − 13 = 37，为正，该花"
+   ],
+   "answer": 0,
+   "explain": "VPI(T) = Σt P(t) · MEU(t) − MEU(∅) = 0.69 × (10100/23) + 0.31 × 0 − 290 = 303 − 290 = 13（美元）。信息价值 13 美元 < 检测成本 50 美元，不该买这个检测结果。（官方解答用舍入后的 MEU(pass) ≈ 437 计算，得 ≈ 11.5，结论相同。）",
+   "origin": "official"
+  },
+  {
+   "id": "lec19-vpi-code",
+   "type": "code",
+   "lang": "python",
+   "title": "计算 VPI 的通用函数",
+   "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。把前几问的场景推广成通用函数：买家在「买」与「不买」之间选择，不买的效用恒为 0。\n\n请补全 vpi(p_good, p_pass_good, p_pass_bad, u_good, u_bad)，返回该场景下检测 T 的完美信息价值 VPI = Σt P(t) · MEU(t) − MEU(∅)，结果四舍五入保留两位小数。其中：\n- p_good：车况好的先验概率（坏的概率为 1 − p_good）；\n- p_pass_good / p_pass_bad：P(pass | 好) 与 P(pass | 坏)；\n- u_good / u_bad：车况好 / 坏时「买」的效用。\nMEU(∅) 与各 MEU(t) 都要在「买」与「不买」之间取最大值。",
+   "starter": "def vpi(p_good, p_pass_good, p_pass_bad, u_good, u_bad):\n    \"\"\"返回 VPI(T)，保留两位小数。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "讨论课 9 的原始参数（应为 13.0）",
+     "stdin": "vpi(0.7, 0.9, 0.2, 500, -200)\n",
+     "stdout": "13.0\n"
+    },
+    {
+     "name": "另一组参数（应为 40.0）",
+     "stdin": "vpi(0.5, 0.8, 0.1, 500, -200)\n",
+     "stdout": "40.0\n"
+    },
+    {
+     "name": "没有信息量的检测（好/坏通过的先验相同，应为 0.0）",
+     "stdin": "vpi(0.9, 0.5, 0.5, 100, 0)\n",
+     "stdout": "0.0\n"
+    }
+   ],
+   "solution": "def vpi(p_good, p_pass_good, p_pass_bad, u_good, u_bad):\n    \"\"\"返回 VPI(T)，保留两位小数。\"\"\"\n    p_bad = 1 - p_good\n    meu_none = max(p_good * u_good + p_bad * u_bad, 0.0)\n    p_pass = p_good * p_pass_good + p_bad * p_pass_bad\n    p_fail = 1 - p_pass\n    meu_pass = meu_none\n    if p_pass > 0:\n        p_good_pass = p_good * p_pass_good / p_pass\n        meu_pass = max(p_good_pass * u_good + (1 - p_good_pass) * u_bad, 0.0)\n    meu_fail = meu_none\n    if p_fail > 0:\n        p_good_fail = p_good * (1 - p_pass_good) / p_fail\n        meu_fail = max(p_good_fail * u_good + (1 - p_good_fail) * u_bad, 0.0)\n    return round(p_pass * meu_pass + p_fail * meu_fail - meu_none, 2)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "MEU(∅) = max(P(好)·u_good + P(坏)·u_bad, 0)；对每个结果 t：P(t) 用全概率公式，后验 P(好|t) 用贝叶斯法则，MEU(t) = max(后验下的期望效用, 0)；最后 VPI = Σt P(t)·MEU(t) − MEU(∅)。",
+   "origin": "official"
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "ml",
+  "id": "a4-trees",
+  "title": "作业 4：决策树与随机森林",
+  "semester": "sp22",
+  "language": "zh",
+  "source": "https://www.coursera.org/learn/advanced-learning-algorithms",
+  "license": "题目改编自 Andrew Ng《Machine Learning Specialization》官方编程练习（DeepLearning.AI & Stanford Online，Coursera）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "c2-a4",
+  "repoDir": "assignment/a4",
+  "intro": "对应官方子课 2 第四周编程练习：熵与信息增益、ID3 决策树构建、有放回抽样（bagging）的随机森林，见[讲义 7：决策树与树集成](/courses/ml/learn/decision-trees)。输出全部是精确值（0/1 预测或 6 位小数）。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "entropy-information-gain",
+      "title": "第 1 题：熵与信息增益",
+      "titleEn": "Task 1: Entropy and Information Gain",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "statement": "实现决策树的核心度量：熵与信息增益（官方子课 2 第四周「测量纯度 / 选择拆分」lab，见[讲义 7：决策树](/courses/ml/learn/decision-trees)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m k` —— 样本数与特征数；\n- `m` 行：每行 `k` 个浮点数（特征）+ 1 个整数标签；\n- 最后一行：`f s` —— 用来分裂的特征下标（0 基）与阈值；规则：特征值 $\\le s$ 进左枝、$> s$ 进右枝。\n\n**输出**（保留 6 位小数，各一行）：父节点熵 $H(\\text{parent})$；左枝熵；右枝熵；信息增益\n\n$$IG = H(\\text{parent}) - \\frac{|L|}{|P|}H(L) - \\frac{|R|}{|P|}H(R)$$\n\n熵公式：$H = -\\sum_c p_c\\log_2 p_c$（只数出现过的类别）。",
+      "statementEn": "Implement the core decision-tree measures: entropy and information gain (the measure-purity / choose-split lab of Course 2, Week 4; see [Lecture 7: Decision Trees](/courses/ml/learn/decision-trees)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m k` — samples and features;\n- `m` rows: `k` floats (features) + one integer label;\n- Last line: `f s` — the feature index (0-based) and threshold for the split; rule: values $\\le s$ go left, $> s$ go right.\n\n**Output** (6 decimal places, one line each): parent entropy $H(\\text{parent})$; left entropy; right entropy; information gain\n\n$$IG = H(\\text{parent}) - \\frac{|L|}{|P|}H(L) - \\frac{|R|}{|P|}H(R)$$\n\nEntropy: $H = -\\sum_c p_c\\log_2 p_c$ (count only the classes that appear).",
+      "editable": [
+        "entropy.py"
+      ],
+      "focus": {
+        "file": "entropy.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6 1\n1.0 0\n2.0 0\n3.0 1\n4.0 1\n5.0 1\n6.0 0\n0 2.5\n",
+            "output": "1.000000\n0.000000\n0.811278\n0.459148\n",
+            "hidden": false
+          },
+          {
+            "input": "4 2\n1.0 5.0 1\n2.0 3.0 0\n3.0 1.0 1\n4.0 2.0 0\n1 2.5\n",
+            "output": "1.000000\n1.000000\n1.000000\n0.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 7：决策树与树集成",
+          "href": "/courses/ml/learn/decision-trees"
+        }
+      ],
+      "hints": [
+        "计数用字典就行；log 的底是 2。",
+        "信息增益中的权重 $|L|/|P|$ 与 $|R|/|P|$ 分别表示左右子节点样本数占父节点样本数的比例（二分裂下 $|L|+|R|=|P|$）。",
+        "某一枝为空时它的熵是 0——注意除零保护。"
+      ],
+      "tags": [
+        "熵",
+        "信息增益",
+        "决策树"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "decision-tree-build",
+      "title": "第 2 题：ID3 决策树构建与预测",
+      "titleEn": "Task 2: ID3 Decision-Tree Construction and Prediction",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "实现类别特征的 ID3 决策树（官方子课 2 第四周的决策树 lab，见[讲义 7：决策树](/courses/ml/learn/decision-trees)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n D` —— 样本数、特征数、最大深度（根为第 0 层，**子树深度达到 `D` 就出叶**）；\n- `m` 行：每行 `n` 个整数特征 + 1 个整数标签；\n- 下一行：`Q`；再 `Q` 行查询（每行 `n` 个整数特征）。\n\n**建树规则**（保证结果唯一）：\n\n- 节点纯（标签全同）→ 叶子；无可用特征、最大信息增益 $\\le 0$、或深度达 `D` → 叶子，预测多数标签（**平票取数值较小的标签**）；\n- 否则选**信息增益最大**的未用特征分裂（平票取下标最小的特征），按该特征的所有取值分叉；每条路径上每个特征只用一次。\n\n**预测**：沿树走到叶子；查询值不在子树里时输出 0。",
+      "statementEn": "Implement the ID3 decision tree for categorical features (the decision-tree lab of Course 2, Week 4; see [Lecture 7: Decision Trees](/courses/ml/learn/decision-trees)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n D` — samples, features, max depth (the root is level 0; **a subtree reaching depth `D` becomes a leaf**);\n- `m` rows: `n` integer features + one integer label;\n- Next line: `Q`; then `Q` query rows (`n` integer features each).\n\n**Tree rules** (kept deterministic):\n\n- a pure node is a leaf; no features left, maximum information gain $\\le 0$, or depth `D` reached → a leaf predicting the majority label (**ties break to the smaller label value**);\n- otherwise split on the unused feature with **maximum information gain** (ties break to the smallest feature index), branching over all its values; each feature is used at most once per path.\n\n**Prediction**: walk to a leaf; if a query value is missing in the subtree, output 0.",
+      "editable": [
+        "tree.py"
+      ],
+      "focus": {
+        "file": "tree.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6 2 2\n1 1 0\n1 0 0\n0 1 1\n0 0 1\n1 1 1\n0 0 0\n4\n1 1\n1 0\n0 1\n0 0\n",
+            "output": "0\n0\n1\n0\n",
+            "hidden": false
+          },
+          {
+            "input": "5 2 1\n1 1 1\n1 0 1\n0 1 0\n0 0 0\n1 0 1\n3\n1 1\n0 0\n1 0\n",
+            "output": "1\n0\n1\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 7：决策树与树集成",
+          "href": "/courses/ml/learn/decision-trees"
+        }
+      ],
+      "hints": [
+        "信息增益 = 父熵 − 按特征值分组后的加权熵；对每个候选特征都算一遍。",
+        "每条路径上特征不能重复用——把 features_left 传下去时去掉当前特征。",
+        "叶子标签的平票规则是「数值小的赢」，majority 里 sorted 一遍就不出错。"
+      ],
+      "tags": [
+        "决策树",
+        "id3",
+        "信息增益"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "bagged-forest",
+      "title": "第 3 题：Bagging 随机森林（有放回抽样 + 投票）",
+      "titleEn": "Task 3: Bagged Random Forest (Bootstrap + Majority Vote)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "实现 bagging：给定 `B` 组**显式提供**的有放回抽样索引，每组建一棵深度受限的 ID3 树，森林投票（官方子课 2 第四周「使用多个决策树」lab，见[讲义 7：决策树](/courses/ml/learn/decision-trees)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n D B` —— 样本数、特征数、每棵树的最大深度、树的数量；\n- `m` 行训练数据（`n` 个整数特征 + 标签）；\n- `B` 行：每行 `m` 个 0 基索引（这棵树的 bootstrap 样本，允许重复）；\n- 下一行 `Q`；再 `Q` 行查询。\n\n**建树**：与第 2 题完全相同的 ID3 规则（纯节点/无特征/增益 $\\le 0$/深度到 `D` 出叶；多数标签平票取小；特征增益平票取下标小）。\n\n**预测**：每棵树投一票，**平票取数值较小的标签**。",
+      "statementEn": "Implement bagging: given `B` **explicitly provided** bootstrap index lists, grow one depth-limited ID3 tree per list, then let the forest vote (the using-multiple-decision-trees lab of Course 2, Week 4; see [Lecture 7: Decision Trees](/courses/ml/learn/decision-trees)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n D B` — samples, features, per-tree max depth, number of trees;\n- `m` training rows (`n` integer features + label);\n- `B` rows: `m` 0-based indices each (that tree's bootstrap sample; repeats allowed);\n- Next line `Q`; then `Q` query rows.\n\n**Trees**: exactly the ID3 rules of Task 2 (pure node / no features / gain $\\le 0$ / depth `D` → leaf; majority-label ties break to the smaller label; feature-gain ties break to the smaller index).\n\n**Prediction**: each tree casts one vote; **ties break to the smaller label value**.",
+      "editable": [
+        "forest.py"
+      ],
+      "focus": {
+        "file": "forest.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6 2 2 3\n1 1 0\n1 0 0\n0 1 1\n0 0 1\n1 1 1\n0 0 0\n0 1 2 3 0 1\n5 4 3 2 1 0\n0 0 1 1 2 2\n2\n1 1\n0 1\n",
+            "output": "0\n1\n",
+            "hidden": false
+          },
+          {
+            "input": "5 2 1 2\n1 1 1\n0 1 1\n1 0 0\n0 0 0\n1 0 1\n0 1 2 3 4\n4 3 2 1 0\n3\n1 1\n0 0\n1 0\n",
+            "output": "1\n0\n0\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 7：决策树与树集成",
+          "href": "/courses/ml/learn/decision-trees"
+        }
+      ],
+      "hints": [
+        "bootstrap 行里同一索引出现几次，样本就被复制几次——直接 rows[i] 取就行。",
+        "每棵树独立从头建，特征集也是完整的。",
+        "投票统计完别忘了平票取小标签。"
+      ],
+      "tags": [
+        "随机森林",
+        "bagging",
+        "集成学习"
+      ]
+    }
+  ]
+}

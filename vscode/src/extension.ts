@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { chmod, mkdir, readdir, stat, writeFile } from "node:fs/promises";
+import { chmod, mkdir, readdir, stat, unlink, writeFile } from "node:fs/promises";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
 import * as vscode from "vscode";
@@ -121,6 +121,9 @@ function show(err: unknown) {
 /* ───────────── 登录 ───────────── */
 
 async function setLoggedIn(token: string | null) {
+  // 退出登录或直接切换账号时都把旧的 Git 凭据文件删掉，避免残留上一个账号的明文密码（评审 P1-6）。
+  // 已下载的仓库还指向这个文件，下次登录后操作时会自动重新生成
+  await unlink(credentialFile()).catch(() => undefined);
   if (token) await ctx.secrets.store(TOKEN_KEY, token);
   else await ctx.secrets.delete(TOKEN_KEY);
   indexCache = null;

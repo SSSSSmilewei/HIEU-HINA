@@ -1,0 +1,300 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-266b",
+  "title": "Queue at the School",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/266/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n课间时，男孩和女孩们在食堂排成了一队，总共有 $n$ 个人。最初，孩子们按照进入食堂的先后顺序排列。然而，过了一会儿，男孩们觉得站在女孩前面有些尴尬，所以他们开始每秒钟让女孩向前移动一位。\n\n让我们更精确地描述这一过程。假设队列的位置从 $1$ 到 $n$ 顺序编号，位置 $1$ 的人最先被服务。然后，如果在时刻 $x$，有一个男孩站在第 $i$ 个位置，女孩站在第 $(i+1)$ 个位置，那么在时刻 $x+1$，第 $i$ 个位置将成为女孩，第 $(i+1)$ 个位置将成为男孩。时间以秒为单位给出。\n\n你得到了这些孩子的初始排列，初始时刻为 $0$ 。请你确定 $t$ 秒之后，队伍的最终排列顺序。\n\n### 输入格式\n\n第一行包含两个整数 $n$ 和 $t$ $(1 \\leq n, t \\leq 50)$，分别表示队伍中孩子的数量和需要经过的秒数。\n\n第二行包含一个字符串 $s$，表示孩子们的初始排列。如果队伍第 $i$ 个位置上是男孩，则 $s$ 的第 $i$ 个字符为 \"B\"；否则为 \"G\"。\n\n### 输出格式\n\n输出一个字符串 $a$，表示经过 $t$ 秒后的队伍排列。如果第 $i$ 个位置上是男孩，则 $a$ 的第 $i$ 个字符为 \"B\"；否则为 \"G\"。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 1\nBGGBG\n\n输出：\nGBGGB\n```\n\n**样例 2**\n\n```text\n输入：\n5 2\nBGGBG\n\n输出：\nGGBGB\n```\n\n**样例 3**\n\n```text\n输入：\n4 1\nGGGB\n\n输出：\nGGGB\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 1\nBGGBG",
+        "output": "GBGGB",
+        "hidden": false
+      },
+      {
+        "input": "5 2\nBGGBG",
+        "output": "GGBGB",
+        "hidden": false
+      },
+      {
+        "input": "4 1\nGGGB",
+        "output": "GGGB",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "graph matchings",
+    "implementation",
+    "shortest paths"
+  ],
+  "statementEn": "During the break the schoolchildren, boys and girls, formed a queue of n people in the canteen. Initially the children stood in the order they entered the canteen. However, after a while the boys started feeling awkward for standing in front of the girls in the queue and they started letting the girls move forward each second.\n\nLet's describe the process more precisely. Let's say that the positions in the queue are sequentially numbered by integers from 1 to n, at that the person in the position number 1 is served first. Then, if at time x a boy stands on the i-th position and a girl stands on the (i + 1)-th position, then at time x + 1 the i-th position will have a girl and the (i + 1)-th position will have a boy. The time is given in seconds.\n\nYou've got the initial position of the children, at the initial moment of time. Determine the way the queue is going to look after t seconds.\n\n### Input\n\nThe first line contains two integers n and t (1 ≤ n, t ≤ 50), which represent the number of children in the queue and the time after which the queue will transform into the arrangement you need to find.\n\nThe next line contains string s, which represents the schoolchildren's initial arrangement. If the i-th position in the queue contains a boy, then the i-th character of string s equals \"B\", otherwise the i-th character equals \"G\".\n\n### Output\n\nPrint string a, which describes the arrangement after t seconds. If the i-th position has a boy after the needed time, then the i-th character a must equal \"B\", otherwise it must equal \"G\".\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 1\nBGGBG\n\nOutput:\nGBGGB\n```\n\n**Example 2**\n\n```text\nInput:\n5 2\nBGGBG\n\nOutput:\nGGBGB\n```\n\n**Example 3**\n\n```text\nInput:\n4 1\nGGGB\n\nOutput:\nGGGB\n```\n\n### Note\n"
+}

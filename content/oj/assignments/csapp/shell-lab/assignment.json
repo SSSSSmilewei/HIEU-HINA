@@ -1,0 +1,106 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "csapp",
+  "id": "shell-lab",
+  "title": "Shell Lab：迷你 Shell（站内判题）",
+  "semester": "fa15",
+  "language": "zh",
+  "source": "https://csapp.cs.cmu.edu/3e/shlab.pdf",
+  "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+  "item": "shell-lab",
+  "repoDir": "lab/shell-lab",
+  "intro": "官方 Shell Lab（tsh）的站内改编版：判题把固定脚本喂给你的 shell、比对输出，重点练 fork/execvp/waitpid、SIGCHLD 异步收割、两段管道与重定向。官方讲义与 trace 工具见链接（本地装环境做原版）；站内版不需要装任何东西。",
+  "problems": [
+    {
+      "id": "mysh",
+      "title": "迷你 Shell mysh：进程、管道与后台任务",
+      "titleEn": "A mini shell: processes, pipes and background jobs",
+      "kind": "io",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "medium",
+      "source": "https://csapp.cs.cmu.edu/3e/shlab.pdf",
+      "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "实现 `mysh`（对应官方 Shell Lab 的核心）：从标准输入逐行读命令并执行。判题就是把固定脚本喂给标准输入、逐字节比对标准输出。要支持的语法：\n\n- 外部命令 `cmd a b`：fork + execvp + waitpid；\n- 后台 `cmd &`：立即打印 `[N] started`（N 从 1 递增）；子进程退出时打印 `[N] exited status S`；\n- 管道 `a | b`：两个子进程 + pipe + dup2，都等；\n- 重定向 `cmd > file`：子进程里 open + dup2；\n- 内置 `cd DIR`（无输出）、`exit`、`jobs`（每个还在跑的后台任务一行 `[N] running`）；\n- 空行与 `#` 注释行忽略。\n\n关键行为（判题会验证）：后台任务用 SIGCHLD 异步收割，退出一行都不能丢；标准输入读完（EOF）后要等所有后台任务结束、打完退出行再退出；命令不存在时打印 `mysh: command not found: <cmd>`。\n\n站内改编：官方 tsh 的 `tsh> ` 提示符、Ctrl-C（SIGINT）转发给前台作业、`myquit` 内置命令在判题脚本里用不上，站内不测；后台任务退出行的格式固定为 `[N] exited status S`。",
+      "statementEn": "Implement mysh: read commands from stdin line by line. Support external commands (fork/execvp/wait), background jobs with `&` (print `[N] started` on start and `[N] exited status S` on reaping via SIGCHLD), two-stage pipes, `>` redirection, and the builtins cd/exit/jobs. On EOF wait for all background jobs. Unknown commands print `mysh: command not found: <cmd>`.",
+      "editable": [
+        "mysh.c"
+      ],
+      "focus": {
+        "file": "mysh.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [],
+        "cflags": [
+          "-O2",
+          "-Wall"
+        ],
+        "cases": [
+          {
+            "input": "echo hello\necho world\n",
+            "output": "hello\nworld\n",
+            "args": []
+          },
+          {
+            "input": "cd /\npwd\n",
+            "output": "/\n",
+            "args": []
+          },
+          {
+            "input": "seq 5 -1 1 | sort -n\n",
+            "output": "1\n2\n3\n4\n5\n",
+            "args": []
+          },
+          {
+            "input": "echo hi > out.txt\ncat out.txt\n",
+            "output": "hi\n",
+            "args": []
+          },
+          {
+            "input": "sleep 0.1 &\nsleep 0.6 &\nsleep 1\njobs\n",
+            "output": "[1] started\n[2] started\n[1] exited status 0\n[2] exited status 0\n",
+            "args": []
+          },
+          {
+            "input": "nosuchcmd 1 2\nexit\necho never\n",
+            "output": "mysh: command not found: nosuchcmd\n",
+            "args": []
+          },
+          {
+            "input": "",
+            "output": "",
+            "args": [],
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 5000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 14 讲：进程（站内讲义）",
+          "href": "/courses/csapp/learn/lec14"
+        },
+        {
+          "label": "第 15 讲：信号（站内讲义）",
+          "href": "/courses/csapp/learn/lec15"
+        }
+      ],
+      "hints": [
+        "骨架三件套：fgets 逐行读 → strtok 拆词 → fork。后台与前台的区别只在要不要 waitpid。",
+        "SIGCHLD 处理函数里用 while (waitpid(-1, &st, WNOHANG) > 0) 循环收割；处理函数里用 write 打印（异步信号安全），不要 printf。",
+        "管道两个子进程都要 dup2 后关掉不用的两端；忘了关，读端永远等不到 EOF。"
+      ],
+      "tags": [
+        "进程",
+        "信号",
+        "管道",
+        "CSAPP"
+      ]
+    }
+  ]
+}

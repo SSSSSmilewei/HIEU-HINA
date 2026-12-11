@@ -1,5 +1,7 @@
 # Readability
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 要解决的问题
 
 在名为 `sentimental-readability` 的文件夹中，创建名为 `readability.py` 的文件，编写一个程序：先让用户输入一段文字，然后根据 Coleman-Liau 公式输出这段文字的年级水平，就像你在[习题集 2](/courses/cs50x/learn/pset-2)中做的那样，不同的是这次你的程序要用 Python 来写。

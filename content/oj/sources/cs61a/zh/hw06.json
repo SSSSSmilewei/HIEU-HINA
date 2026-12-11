@@ -1,0 +1,45 @@
+{
+ "title": "作业 6：面向对象编程、链表、可变的树",
+ "titleEn": "作业 6：面向对象编程、链表、可变的树",
+ "itemTitle": "",
+ "intro": "这次作业练习面向对象编程、链表和可变的树：实现一个自动售货机类，原地修改链表元素，并增删树的分支。六道题都是写代码题：在作业台选中题目、在编辑器里补全代码后提交，官方测试自动判对错。",
+ "introEn": "",
+ "problems": {
+  "VendingMachine": {
+   "title": "自动售货机",
+   "titleEn": "Vending Machine",
+   "statement": "在这道题里，你要造一台只卖一种商品、必要时能找零的[自动售货机](https://en.wikipedia.org/wiki/Vending_machine)。\n\n实现 `VendingMachine` 类，为一台只卖某种特定商品的售货机建模。`VendingMachine` 对象的各个方法返回字符串，用来描述机器的状态和操作。务必让你的输出与 doctest 中给出的字符串*完全*一致，包括标点和空格。\n\nPython 的格式化字符串字面量（[f-string](https://docs.python.org/3/tutorial/inputoutput.html#fancier-output-formatting)）可能会派上用场。一个简单的例子：\n\n```\n>>> feeling = 'love'\n>>> course = 'CS 61A!'\n>>> combined_string = f'I {feeling} {course}'\n>>> combined_string\n'I love CS 61A!'\n```\n",
+   "statementEn": "In this question you'll create a [vending machine](https://en.wikipedia.org/wiki/Vending_machine) that sells a single product and provides change when needed.\n\nImplement the `VendingMachine` class, which models a vending machine for one specific product. The methods of a `VendingMachine` object return strings to describe the machine’s status and operations. Ensure that your output matches *exactly* with the strings provided in the doctests, including punctuation and spacing.\n\nYou may find Python's formatted string literals, or [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#fancier-output-formatting) useful. A quick example:\n\n```\n>>> feeling = 'love'\n>>> course = 'CS 61A!'\n>>> combined_string = f'I {feeling} {course}'\n>>> combined_string\n'I love CS 61A!'\n```\n"
+  },
+  "store_digits": {
+   "title": "存入数位",
+   "titleEn": "Store Digits",
+   "statement": "写一个函数 `store_digits`，接收一个整数 `n`，返回一个链表，按相同的顺序（从左到右）包含 `n` 的各个数位。\n\n**重要**：不要使用任何字符串操作函数，例如 `str` 或 `reversed`。\n",
+   "statementEn": "Write a function `store_digits` that takes in an integer `n` and returns a linked list containing the digits of `n` in the same order (from left to right).\n\n**Important**: Do not use any string manipulation functions, such as `str` or `reversed`.\n"
+  },
+  "deep_map_mut": {
+   "title": "可变的映射",
+   "titleEn": "Mutable Mapping",
+   "statement": "实现 `deep_map_mut(func, s)`：把函数 `func` 应用到链表 `s` 的每个元素上；如果某个元素本身是链表，就递归地把 `func` 也应用到它的元素上。\n\n你的实现应当*原地修改*原链表。**不要创建任何新的链表。**函数返回 `None`。\n\n**提示**：可以用内置的 `isinstance` 函数判断一个元素是不是链表。\n\n```\n>>> s = Link(1, Link(2, Link(3, Link(4))))\n>>> isinstance(s, Link)\nTrue\n>>> isinstance(s, int)\nFalse\n```\n\n**构造检查**：这道题最后一个测试用例会检查你的函数没有创建任何新链表。如果这条 doctest 没有通过，请确认你没有通过调用构造器来创建链表，也就是\n\n```\ns = Link(1)\n```\n",
+   "statementEn": "Implement `deep_map_mut(func, s)`, which applies the function `func` to each element in the linked list `s`. If an element is itself a linked list, recursively apply `func` to its elements as well.\n\nYour implementation should *mutate* the original linked list. **Do not create any new linked lists.** The function returns `None`.\n\n**Hint**: You can use the built-in `isinstance` function to determine if an element is a linked list.\n\n```\n>>> s = Link(1, Link(2, Link(3, Link(4))))\n>>> isinstance(s, Link)\nTrue\n>>> isinstance(s, int)\nFalse\n```\n\n**Construct Check**: The final test case for this problem checks that your function does not create any new linked lists. If you are failing this doctest, make sure that you are not creating link lists by calling the constructor, i.e.\n\n```\ns = Link(1)\n```\n"
+  },
+  "prune_small": {
+   "title": "剪掉大分支",
+   "titleEn": "Prune Small",
+   "statement": "从树里删掉一些节点，叫做对树*剪枝*（pruning）。\n\n补全函数 `prune_small`：它接收一棵 `Tree` `t` 和一个数 `n`。对每个分支数超过 `n` 的节点，只保留标签最小的 `n` 个分支，把其余分支移除（*剪掉*）。\n\n**提示**：`max` 函数接收一个 `iterable`，还可以接收一个可选的 `key` 参数（它接收一个单参数函数）。例如，`max([-7, 2, -1], key=abs)` 会返回 `-7`，因为 `abs(-7)` 大于 `abs(2)` 和 `abs(-1)`。\n",
+   "statementEn": "Removing some nodes from a tree is called *pruning* the tree.\n\nComplete the function `prune_small` that takes in a `Tree` `t` and a number `n`. For each node with more than `n` branches, keep only the `n` branches with the smallest labels and remove (*prune*) the rest.\n\n**Hint**: The `max` function takes in an `iterable` as well as an optional `key` argument (which takes in a one-argument function). For example, `max([-7, 2, -1], key=abs)` would return `-7` since `abs(-7)` is greater than `abs(2)` and `abs(-1)`.\n"
+  },
+  "delete": {
+   "title": "删除节点",
+   "titleEn": "Delete",
+   "statement": "实现 `delete`：它接收一棵树 `t`，移除其中所有标签为 `x` 的非根节点。每个保留下来的节点，它的父节点是它未被移除的最近祖先。根节点永远不会被移除，即使它的标签就是 `x`。\n",
+   "statementEn": "Implement `delete`, which takes a Tree `t` and removes all non-root nodes labeled `x`. The parent of each remaining node is its nearest ancestor that was not removed. The root node is never removed, even if its label is `x`.\n"
+  },
+  "two_list": {
+   "title": "两个列表",
+   "titleEn": "Two List",
+   "statement": "实现函数 `two_list`：它接收两个列表，返回一个链表。第一个列表是我们要放进链表的值，第二个列表是每个对应值要放的份数。假设两个列表长度相同，且长度至少为 1；假设第二个列表的所有元素都大于 0。\n\n 考试练习\n\n作业里还会附上往年的考题供你练手。这些题不需要提交；想练习的话尽管试试！\n\n面向对象编程\n\n1. 2022 春季 MT2 Q8：[CS61A Presents The Game of Hoop.](https://cs61a.org/exam/sp22/mt2/61a-sp22-mt2.pdf#page=17)\n2. 2020 秋季 MT2 Q3：[Sparse Lists](https://cs61a.org/exam/fa20/mt2/61a-fa20-mt2.pdf#page=9)\n3. 2019 秋季 MT2 Q7：[Version 2.0](https://cs61a.org/exam/fa19/mt2/61a-fa19-mt2.pdf#page=8)\n\n链表\n\n1. 2020 秋季期末考 Q3：[College Party](https://cs61a.org/exam/fa20/final/61a-fa20-final.pdf#page=9)\n2. 2018 秋季 MT2 Q6：[Dr. Frankenlink](https://cs61a.org/exam/fa18/mt2/61a-fa18-mt2.pdf#page=6)\n3. 2017 春季 MT1 Q5：[Insert](https://cs61a.org/exam/sp17/mt1/61a-sp17-mt1.pdf#page=7)\n",
+   "statementEn": "Implement a function `two_list` that takes in two lists and returns a linked list. The first list contains the values that we want to put in the linked list, and the second list contains the number of each corresponding value. Assume both lists are the same size and have a length of 1 or greater. Assume all elements in the second list are greater than 0.\n\n Exam Practice\n\nHomework assignments will also contain prior exam questions for you to try. These questions have no submission component; feel free to attempt them if you'd like some practice!\n\nObject-Oriented Programming\n\n1. Spring 2022 MT2 Q8: [CS61A Presents The Game of Hoop.](https://cs61a.org/exam/sp22/mt2/61a-sp22-mt2.pdf#page=17)\n2. Fall 2020 MT2 Q3: [Sparse Lists](https://cs61a.org/exam/fa20/mt2/61a-fa20-mt2.pdf#page=9)\n3. Fall 2019 MT2 Q7: [Version 2.0](https://cs61a.org/exam/fa19/mt2/61a-fa19-mt2.pdf#page=8)\n\nLinked Lists\n\n1. Fall 2020 Final Q3: [College Party](https://cs61a.org/exam/fa20/final/61a-fa20-final.pdf#page=9)\n2. Fall 2018 MT2 Q6: [Dr. Frankenlink](https://cs61a.org/exam/fa18/mt2/61a-fa18-mt2.pdf#page=6)\n3. Spring 2017 MT1 Q5: [Insert](https://cs61a.org/exam/sp17/mt1/61a-sp17-mt1.pdf#page=7)\n"
+  }
+ }
+}

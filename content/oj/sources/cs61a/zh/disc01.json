@@ -1,0 +1,51 @@
+{
+ "title": "讨论课 1：控制、环境图",
+ "titleEn": "讨论课 1：控制、环境图",
+ "itemTitle": "",
+ "intro": "这次讨论课练习控制类的小函数：判断素数、经典的 FizzBuzz、检查数字是否有序、数互不相同的数字，再加上两个画环境图的练习。讨论课原本是小组在纸上一起做的练习；站内把每道题做成了可以直接提交的题目，代码题提交后由官方测试自动判对错，环境图题先在纸上画好再核对。",
+ "introEn": "",
+ "problems": {
+  "is_prime": {
+   "title": "判断素数",
+   "titleEn": "Is Prime?",
+   "statement": "编写一个函数：当正整数 `n` 是素数时返回 `True`，否则返回 `False`。\n\n素数 n 是指除了 1 和 n 本身之外，不能被任何数整除的数。例如，13 是素数，因为它只能被 1 和 13 整除；而 14 不是素数，因为它能被 1、2、7 和 14 整除。\n\n使用 `%` 运算符：`x % y` 返回 `x` 除以 `y` 的余数。\n\n**描述时间**：为你解决 `is_prime` 时实现的过程想出**一句话的描述**，让别人不看你的代码也能明白。尽量别照着代码念，而是描述它所执行的过程。",
+   "statementEn": "Write a function that returns `True` if a positive integer `n` is a prime number and `False` otherwise.\n\nA prime number n is a number that is not divisible by any numbers other than 1 and n itself. For example, 13 is prime, since it is only divisible by 1 and 13, but 14 is not, since it is divisible by 1, 2, 7, and 14.\n\nUse the `%` operator: `x % y` returns the remainder of `x` when divided by `y`.\n\n**Description Time**: Come up with a **one sentence description** of the process you implemented to solve `is_prime` that you think someone could understand without looking at your code. Try not to just read your code, but instead describe the process it carries out.\n"
+  },
+  "fizzbuzz": {
+   "title": "FizzBuzz",
+   "titleEn": "Fizzbuzz",
+   "statement": "实现经典的 [*Fizz Buzz* 序列](https://en.wikipedia.org/wiki/Fizz_buzz)。`fizzbuzz` 函数接收一个正整数 `n`，并对 1 到 `n` 的每个整数各打印*单独的一行*。对每个 `i`：\n\n- 如果 `i` 既能被 3 整除又能被 5 整除，打印 `fizzbuzz`。\n- 如果 `i` 能被 3 整除（但不能被 5 整除），打印 `fizz`。\n- 如果 `i` 能被 5 整除（但不能被 3 整除），打印 `buzz`。\n- 否则，打印数字 `i`。\n\n尽量让你的 `fizzbuzz` 实现简洁。",
+   "statementEn": "Implement the classic [*Fizz Buzz* sequence](https://en.wikipedia.org/wiki/Fizz_buzz). The `fizzbuzz` function takes a positive integer `n` and prints out a *single line* for each integer from 1 to `n`. For each `i`:\n\n- If `i` is divisible by both 3 and 5, print `fizzbuzz`.\n- If `i` is divisible by 3 (but not 5), print `fizz`.\n- If `i` is divisible by 5 (but not 3), print `buzz`.\n- Otherwise, print the number `i`.\n\nTry to make your implementation of `fizzbuzz` concise.\n"
+  },
+  "ordered_digits": {
+   "title": "有序的数字",
+   "titleEn": "Ordered Digits",
+   "statement": "实现函数 `ordered_digits`：它接收一个正整数，如果它的各位数字从左往右看是非降序排列的，就返回 `True`，否则返回 `False`。例如，5、11、127、1357 的数字是有序的，而 21 和 1375 的不是。\n\n如果想和助教讨论这道题，直接开口问就行。",
+   "statementEn": "Implement the function `ordered_digits`, which takes as input a positive integer and returns `True` if its digits, read left to right, are in non-decreasing order, and `False` otherwise. For example, the digits of 5, 11, 127, 1357 are ordered, but not those of 21 or 1375.\n\nIf you want to discuss this problem with a TA, just ask.\n"
+  },
+  "unique_digits": {
+   "title": "互不相同的数字",
+   "titleEn": "Unique Digits",
+   "statement": "编写一个函数，返回一个正整数中互不相同的数字的个数。\n\n**提示**：可以用 `//` 和 `%` 把一个正整数拆成个位数字和其余的数字。\n\n先定义一个函数 `has_digit(n, k)` 可能会有帮助，它判断一个数 `n` 中是否含有数字 `k`。\n\n              环境图",
+   "statementEn": "Write a function that returns the number of unique digits in a positive integer.\n\n**Hints:** You can use `//` and `%` to separate a positive integer into its one's digit and the rest of its digits.\n\nYou may find it helpful to first define a function `has_digit(n, k)`, which determines whether a number `n` has digit `k`.\n\n              Environment Diagrams\n"
+  },
+  "double trouble": {
+   "title": "环境图：双重麻烦",
+   "titleEn": "Double Trouble",
+   "statement": "在纸上或白板上画出环境图（不要让电脑替你画）！然后逐步推演这张图来核对你的答案。",
+   "statementEn": "Draw the environment diagram on paper or a whiteboard (without having the computer draw it for you)! Then, check your work by stepping through the diagram.\n"
+  },
+  "dream work": {
+   "title": "环境图：梦想协作",
+   "titleEn": "Dream Work",
+   "statement": "为下面的代码画一张环境图，然后用 PythonTutor 逐步推演这张图来核对你的答案。\n\n      选做：考试练习\n\n如果大家都提前做完了，试着做一道 2023 春季 Midterm 1 试题的轻微变体来为 Quest 做准备，这是个很不错的主意。",
+   "statementEn": "Draw an environment diagram for the code below. Then, step through the diagram with PythonTutor to check your work.\n\n      Optional: Exam Practice\n\nIf you all finish early, it's a great idea to get ready for Quest by trying out this slight variant of a Spring 2023 Midterm 1 question.\n"
+  },
+  "repeating": {
+   "title": "重复序列",
+   "titleEn": "Repeating",
+   "statement": "**定义**：如果正整数 `n` 可以由正整数 `m` 的数字重复一次或多次写出，就称 `n` 是 `m` 的一个*重复序列*。例如，616161 是 61 的重复序列，但 61616 不是。\n\n实现 `repeating`：它接收正整数 `t` 和 `n`，返回 `n` 是否是某个 `t` 位整数的重复序列。",
+   "statementEn": "**Definition**: A positive integer `n` is a *repeating sequence* of positive integer `m` if `n` is written by repeating the digits of `m` one or more times. For example, 616161 is a repeating sequence of 61, but 61616 is not.\n\nImplement `repeating` which takes positive integers `t` and `n`. It returns whether `n` is a repeating sequence of some `t`-digit integer.\n"
+  }
+ }
+}

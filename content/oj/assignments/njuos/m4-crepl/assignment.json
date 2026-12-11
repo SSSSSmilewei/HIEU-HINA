@@ -1,0 +1,78 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuos",
+ "id": "m4-crepl",
+ "title": "M4 crepl：C 语言 Read-Eval-Print-Loop",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/OS/2026/labs/M4.md",
+ "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+ "item": "lab-m4",
+ "repoDir": "minilab/m4-crepl",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "crepl",
+   "title": "crepl：逐行编译函数、动态加载并求值表达式",
+   "titleEn": "crepl: compile functions per line, load them, and evaluate expressions",
+   "kind": "io",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "hard",
+   "source": "https://jyywiki.cn/OS/2026/labs/M4.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nREPL（Read-Eval-Print Loop）让你在已加载运行时上下文的前提下交互执行代码片段，显著降低「改代码、运行、观察」的反馈成本。现代语言大多自带交互模式，而 C 这类编译型语言也可以做到——借助编译器把每一行编译成共享库，在运行时动态加载进自己的地址空间。本实验（改编自南京大学《操作系统》课程 2026 春季 MiniLab M4）实现 C 语言的 REPL：`crepl`。\n\n判题沙箱里有 `gcc`（判题本身就是用 gcc 编译你的 crepl），运行时再次调用它完全可行；动态链接器 `dlopen`/`dlsym` 也直接可用（glibc 2.34 之后 `dl*` 系列已并入 libc，无需 `-ldl`）。\n\n## 实验要求\n\n实现独立的 `crepl` 程序（写你自己的 `main`），从标准输入逐行读取，按规则处理每一行：\n\n- 若一行**以 `int ` 开头**且是一个完整的函数定义（形如 `int fib(int n) { if (n <= 1) return 1; return fib(n - 1) + fib(n - 2); }`），把它编译并加载进进程地址空间，输出一行 `OK.`。\n- 否则，该行视为一个 **int 表达式**：生成一个 wrapper 函数（例如 `int __expr_wrapper_7() { return (表达式); }`），连同之前定义过的全部函数一起编译加载，调用它求值，输出 `= <值>.`。\n- 表达式与函数都可以调用**之前定义过的函数**；不允许访问全局变量、不允许调用 C 标准库函数（与官方口径一致，测试数据不涉及）。\n- 每处理完一行必须 `fflush(stdout)`，让结果立即可见。\n\n两种行都必须「经过 `gcc` 编译、经动态链接器加载」——这正是官方实验的核心；生成的临时文件写到当前目录即可（判题工作目录可写）。\n\n## 输入格式\n\n若干行：函数定义行（`int` 开头）与表达式行交替出现。所有代码都是合法的单行 C 代码，类型只有 `int`。\n\n## 输出格式\n\n每个函数定义行对应输出一行 `OK.`；每个表达式行对应输出一行 `= <整数值>.`。\n\n## 样例\n\n输入：\n\n```text\nint fib(int n) { if (n <= 1) return 1; return fib(n - 1) + fib(n - 2); }\nfib(10)\nint gcd(int a, int b) { return b ? gcd(b, a % b) : a; }\ngcd(256, 144) * gcd(56, 84)\n1 + 2 || (fib(3) * fib(4))\n```\n\n输出：\n\n```text\nOK.\n= 89.\nOK.\n= 448.\n= 1.\n```\n\n## 说明与提示\n\n- 官方实验还提示了更底层的「迷你链接器」玩法（解析 `.o` 的重定位、自己完成装载）；站内判题只要求功能正确。\n- 把之前定义的函数**一并**写进源文件是最简单的做法：每行重新编译「全部函数 + wrapper」，O(n²) 的编译量在本题规模下绰绰有余。\n- gcc 的标准输出/错误必须重定向到 `/dev/null`（或文件），否则会污染你的 stdout 导致判题失败——这是本实验里一个真实的系统编程细节。\n\n## 数据范围与约束\n\n- 每行不超过 4000 字符，每个用例不超过 12 行；函数名符合 C 标识符规则。\n- 时间限制 8000 毫秒（每行都要编译），内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nA REPL (Read-Eval-Print Loop) executes code fragments interactively inside a live runtime, cutting the cost of the \"edit, run, observe\" cycle. Most modern languages ship one; even a compiled language like C can have one — by compiling every line into a shared library and loading it into the address space at run time. This problem is adapted from MiniLab M4 of Nanjing University's Operating Systems course (Spring 2026): build the C REPL, `crepl`.\n\nThe judging sandbox has `gcc` (your crepl is itself compiled with gcc), so invoking it again at run time is fine; the dynamic loader `dlopen`/`dlsym` works too (glibc 2.34+ merged the `dl*` functions into libc — no `-ldl` needed).\n\n## Task\n\nImplement a standalone `crepl` program (write your own `main`) that reads standard input line by line:\n\n- If a line **starts with `int `** and is a complete function definition (e.g. `int fib(int n) { if (n <= 1) return 1; return fib(n - 1) + fib(n - 2); }`), compile and load it into the address space, then print `OK.`.\n- Otherwise treat the line as an **int expression**: generate a wrapper function (e.g. `int __expr_wrapper_7() { return (expression); }`), compile it together with all previously defined functions, load, call it, and print `= <value>.`.\n- Expressions and functions may call **previously defined functions**; no global variables, no C standard library calls (same as the official rules; the test data stays within them).\n- `fflush(stdout)` after every line so results appear immediately.\n\nBoth kinds of lines must go through \"compiled by `gcc`, loaded by the dynamic linker\" — the heart of the official lab. Write temporary files into the current directory (the judging working directory is writable).\n\n## Input\n\nSeveral lines: function definitions (starting with `int`) and expressions, interleaved. Everything is valid single-line C with `int` as the only type.\n\n## Output\n\nEach function definition prints `OK.`; each expression prints `= <integer value>.`.\n\n## Examples\n\nInput:\n\n```text\nint fib(int n) { if (n <= 1) return 1; return fib(n - 1) + fib(n - 2); }\nfib(10)\nint gcd(int a, int b) { return b ? gcd(b, a % b) : a; }\ngcd(256, 144) * gcd(56, 84)\n1 + 2 || (fib(3) * fib(4))\n```\n\nOutput:\n\n```text\nOK.\n= 89.\nOK.\n= 448.\n= 1.\n```\n\n## Notes\n\n- The official lab also suggests a deeper \"mini linker\" route (parsing `.o` relocations and loading by hand); the judged version only checks functional correctness.\n- Writing all previously defined functions into the source file each time is the simplest approach: recompile \"all functions + wrapper\" per line — the O(n²) compile volume is trivial at this scale.\n- gcc's stdout/stderr must be redirected to `/dev/null` (or a file), or it pollutes your stdout and fails the judge — a real systems-programming detail of this lab.\n\n## Constraints\n\n- Each line at most 4000 characters; at most 12 lines per case; function names follow C identifier rules.\n- Time limit 8000 ms (every line triggers a compile), memory limit 256 MB.\n",
+   "editable": [
+    "crepl.c"
+   ],
+   "focus": {
+    "file": "crepl.c",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "int fib(int n) { if (n <= 1) return 1; return fib(n - 1) + fib(n - 2); }\nfib(10)\nint gcd(int a, int b) { return b ? gcd(b, a % b) : a; }\ngcd(256, 144) * gcd(56, 84)\n1 + 2 || (fib(3) * fib(4))\n",
+      "output": "OK.\n= 89.\nOK.\n= 448.\n= 1.\n"
+     },
+     {
+      "input": "int add(int a, int b) { return a + b; }\nadd(2, 3)\nint twice(int x) { return add(x, x); }\ntwice(twice(10))\nint fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\nfact(10) - twice(181)\n",
+      "output": "OK.\n= 5.\nOK.\n= 40.\nOK.\n= 3628438.\n"
+     },
+     {
+      "input": "7 * 6\n(1 << 10) - 24\n0 || 42\n100 / 7\n",
+      "output": "= 42.\n= 1000.\n= 1.\n= 14.\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 8000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 11 讲：链接和加载（站内讲义）",
+     "href": "/courses/njuos/learn/lec11"
+    }
+   ],
+   "hints": [
+    "每收到一行就重写一个 .c：先写之前全部函数，再写新函数或 wrapper，gcc -shared -fPIC 编译成 .so。",
+    "fork + execl 调 gcc 时把子进程的 stdout/stderr 都 dup2 到 /dev/null，别让编译器污染你的输出。",
+    "dlopen(\"./xxx.so\") 记得带 ./ 前缀——dlopen 对不带斜杠的名字只查库搜索路径；拿不到符号用 dlerror 排查。"
+   ],
+   "tags": [
+    "动态链接",
+    "dlopen",
+    "REPL"
+   ]
+  }
+ ]
+}

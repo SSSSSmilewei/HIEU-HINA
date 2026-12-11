@@ -1,0 +1,453 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-849a",
+  "title": "Odds and Ends",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/849/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n奇数从哪里开始，又在哪里结束？希望从哪里出现，它们是否会破碎？\n\n给定一个长度为 $n$ 的整数序列 $a_{1},a_{2},...,a_{n}$。请判断是否可以将该序列划分为奇数个非空子段，并且每个子段长度为奇数且同时以奇数开头和结尾。\n\n子段是序列的一段连续片段。例如，${3,4,5}$ 和 ${1}$ 都是序列 ${1,2,3,4,5,6}$ 的子段，而 ${1,2,4}$ 和 ${7}$ 则不是。\n\n### 输入格式\n\n输入的第一行包含一个非负整数 $n$（$1 \\leq n \\leq 100$），表示序列的长度。\n\n第二行包含 $n$ 个用空格分隔的非负整数 $a_{1},a_{2},...,a_{n}$（$0 \\leq a_{i} \\leq 100$），表示序列的每个元素。\n\n### 输出格式\n\n如果存在一种满足条件的划分方式，输出 \"Yes\"，否则输出 \"No\"。\n\n可以用任意大小写的字母输出答案。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n1 3 5\n\n输出：\nYes\n```\n\n**样例 2**\n\n```text\n输入：\n5\n1 0 1 5 1\n\n输出：\nYes\n```\n\n**样例 3**\n\n```text\n输入：\n3\n4 3 1\n\n输出：\nNo\n```\n\n**样例 4**\n\n```text\n输入：\n4\n3 9 9 3\n\n输出：\nNo\n```\n\n### 说明/提示\n\n在第一个示例中，可以将序列划分为 $1$ 个子段：${1,3,5}$，满足所有要求。\n\n在第二个示例中，可以划分为 $3$ 个子段：${1,0,1}$，${5}$，${1}$。\n\n在第三个示例中，某个子段必须以 $4$ 开头，而 $4$ 是偶数，因此无法满足条件。\n\n在第四个示例中，可以划分为 $2$ 个子段：${3,9,9}$，${3}$，但这是 $2$ 个子段，不是奇数个，因此不满足条件。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n1 3 5",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "5\n1 0 1 5 1",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "3\n4 3 1",
+        "output": "No",
+        "hidden": false
+      },
+      {
+        "input": "4\n3 9 9 3",
+        "output": "No",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Where do odds begin, and where do they end? Where does hope emerge, and will they ever break?\n\nGiven an integer sequence a1, a2, ..., an of length n. Decide whether it is possible to divide it into an odd number of non-empty subsegments, the each of which has an odd length and begins and ends with odd numbers.\n\nA subsegment is a contiguous slice of the whole sequence. For example, {3, 4, 5} and {1} are subsegments of sequence {1, 2, 3, 4, 5, 6}, while {1, 2, 4} and {7} are not.\n\n### Input\n\nThe first line of input contains a non-negative integer n (1 ≤ n ≤ 100) — the length of the sequence.\n\nThe second line contains n space-separated non-negative integers a1, a2, ..., an (0 ≤ ai ≤ 100) — the elements of the sequence.\n\n### Output\n\nOutput \"Yes\" if it's possible to fulfill the requirements, and \"No\" otherwise.\n\nYou can output each letter in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1 3 5\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n5\n1 0 1 5 1\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n3\n4 3 1\n\nOutput:\nNo\n```\n\n**Example 4**\n\n```text\nInput:\n4\n3 9 9 3\n\nOutput:\nNo\n```\n\n### Note\n\nIn the first example, divide the sequence into 1 subsegment: {1, 3, 5} and the requirements will be met.\n\nIn the second example, divide the sequence into 3 subsegments: {1, 0, 1}, {5}, {1}.\n\nIn the third example, one of the subsegments must start with 4 which is an even number, thus the requirements cannot be met.\n\nIn the fourth example, the sequence can be divided into 2 subsegments: {3, 9, 9}, {3}, but this is not a valid solution because 2 is an even number.\n"
+}

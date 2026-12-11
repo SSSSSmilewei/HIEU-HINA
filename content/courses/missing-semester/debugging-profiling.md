@@ -1,10 +1,12 @@
-<!-- video: 8VYT9TcUmKs -->
+# 第 4 讲：调试与性能分析
+
+> 原文出自 MIT CSAIL [The Missing Semester of Your CS Education（2026 版）](https://missing.csail.mit.edu/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
 
 编程中有一条金科玉律：代码不会做你期望它做的事，只会做你告诉它做的事。弥合这两者之间的差距有时相当困难。本讲将介绍应对有 bug、吃资源的代码的实用技术：调试（debugging）与性能分析（profiling）。
 
-# 调试
+## 调试
 
-## Printf 调试与日志
+### Printf 调试与日志
 
 > “最有效的调试工具仍然是仔细的思考，再配上位置恰当的打印语句。”——Brian Kernighan，《Unix 初学者指南》（_Unix for Beginners_）。
 
@@ -20,7 +22,7 @@
 
 > <strong>第三方日志</strong>：许多程序支持 `-v` 或 `--verbose` 参数，运行时会输出更多信息，这有助于找出某条命令失败的原因。有些程序甚至允许重复该参数以获得更详细的输出。调试服务（数据库、Web 服务器等）的问题时，请查看它们的日志——在 Linux 上通常位于 `/var/log/`。使用 `journalctl -u <service>` 可以查看 systemd 服务的日志。对于第三方库，可以看看它们是否支持通过环境变量或配置开启调试日志。
 
-## 调试器
+### 调试器
 
 当你清楚该打印什么、并且可以方便地修改和重新运行代码时，打印调试效果很好。而当你不确定需要哪些信息、bug 只在难以复现的条件下才出现，或者修改并重启程序代价高昂（启动时间长、需要重建复杂状态等）时，调试器就变得很有价值。
 
@@ -48,7 +50,7 @@
 
 > 可以考虑使用 GDB 的 TUI 模式（`gdb -tui`，或在 GDB 内按 `Ctrl-x a`），它会以分屏方式同时显示源代码和命令提示符。
 
-### 记录-回放调试
+#### 记录-回放调试
 
 最令人沮丧的 bug 当属 _Heisenbug_（海森堡 bug）：当你试图观察它们时，它们就好像消失了，或者行为发生了变化。竞态条件、依赖时序的 bug，以及只在特定系统条件下才出现的问题都属于这一类。传统调试在这里往往没用，因为再次运行程序会产生不同的行为（例如，打印语句可能让代码慢到足以使竞态不再发生）。
 
@@ -90,44 +92,44 @@ rr replay
 
 > <strong>rr 与并发</strong>：由于 rr 以确定性的方式记录执行，它会把线程调度串行化。这意味着某些依赖特定时序的竞态条件在 rr 下可能不会出现。rr 对调试竞态仍然有用——一旦捕获到一次失败的运行，你就可以可靠地回放它——但你可能需要多次录制才能抓到一个间歇性的 bug。对于不涉及并发的 bug，rr 的威力最大：你总能复现完全相同的执行过程，并借助反向调试追查内存破坏。
 
-## 系统调用跟踪
+### 系统调用跟踪
 
 有时你需要了解程序是如何与操作系统交互的。程序通过[系统调用](https://en.wikipedia.org/wiki/System_call)向内核请求服务——打开文件、分配内存、创建进程等等。跟踪这些调用可以揭示程序为什么卡住、它试图访问哪些文件，或者它把时间花在哪里等待。
 
-### strace（Linux）与 dtruss（macOS）
+#### strace（Linux）与 dtruss（macOS）
 
 [`strace`](https://www.man7.org/linux/man-pages/man1/strace.1.html) 可以让你观察程序发出的每一个系统调用：
 
 ```bash
 # Trace all system calls
-# 跟踪所有系统调用
+strace ./my_program
 
 # Trace only file-related calls
-# 只跟踪与文件相关的调用
+strace -e trace=file ./my_program
 
 # Follow child processes (important for programs that start other programs)
-# 跟踪子进程（对会启动其他程序的程序很重要）
+strace -f ./my_program
 
 # Trace a running process
-# 跟踪一个正在运行的进程
+strace -p <PID>
 
 # Show timing information
-# 显示耗时信息
+strace -T ./my_program
 ```
 
 > 在 macOS 和 BSD 上，可以使用 [`dtruss`](https://www.manpagez.com/man/1/dtruss/)（它封装了 `dtrace`）实现类似功能：
 
 > 想深入了解 `strace`，请看 Julia Evans 出色的 [strace 小册子](https://jvns.ca/strace-zine-unfolded.pdf)。
 
-### bpftrace 与 eBPF
+#### bpftrace 与 eBPF
 
 [eBPF](https://ebpf.io/)（扩展的伯克利包过滤器，extended Berkeley Packet Filter）是 Linux 上一项强大的技术，允许在内核中运行沙箱化的程序。[`bpftrace`](https://github.com/iovisor/bpftrace) 提供了一种用于编写 eBPF 程序的高级语法。这些是在内核中运行的任意程序，因此表达能力极强（不过语法也有点笨拙，像 awk）。它们最常见的用途是调查正在发起哪些系统调用，包括做聚合统计（如次数或延迟统计），或者查看（甚至按其过滤）系统调用的参数。
 
 ```bash
-# 在整个系统范围内跟踪文件打开操作（立即打印）
+# Trace file opens system-wide (prints immediately)
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { printf("%s %s\n", comm, str(args->filename)); }'
 
-# 按名称统计系统调用次数（按 Ctrl-C 时打印汇总）
+# Count system calls by name (prints summary on Ctrl-C)
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_* { @[probe] = count(); }'
 ```
 
@@ -136,34 +138,34 @@ sudo bpftrace -e 'tracepoint:syscalls:sys_enter_* { @[probe] = count(); }'
 `strace` 的好处是容易“直接上手”，而当你需要更低的开销、想跟踪内核函数、需要做任何形式的聚合等时，就该选用 `bpftrace`。不过请注意，`bpftrace` 必须以 `root` 身份运行，而且它通常监控整个内核，而不仅仅是某个特定进程。要针对特定程序，可以按命令名或 PID 过滤：
 
 ```bash
-# 按命令名过滤（按 Ctrl-C 时打印汇总）
+# Filter by command name (prints summary on Ctrl-C)
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_* /comm == "bash"/ { @[probe] = count(); }'
 
-# 使用 -c 从启动开始跟踪某个特定命令（cpid = 子进程 PID）
+# Trace a specific command from startup using -c (cpid = child PID)
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_* /pid == cpid/ { @[probe] = count(); }' -c 'ls -la'
 ```
 
 `-c` 参数会运行指定的命令，并把 `cpid` 设为它的 PID，这对于从程序启动那一刻起就开始跟踪很有用。被跟踪的命令退出时，bpftrace 会打印聚合后的结果。
 
-### 网络调试
+#### 网络调试
 
 对于网络问题，[`tcpdump`](https://www.man7.org/linux/man-pages/man1/tcpdump.1.html) 和 [Wireshark](https://www.wireshark.org/) 可以让你捕获并分析网络数据包：
 
 ```bash
-# 捕获 80 端口上的数据包
+# Capture packets on port 80
 sudo tcpdump -i any port 80
 
-# 捕获并保存到文件，以便用 Wireshark 分析
+# Capture and save to file for Wireshark analysis
 sudo tcpdump -i any -w capture.pcap
 ```
 
 对于 HTTPS 流量，加密使得 tcpdump 的作用有限。像 [mitmproxy](https://mitmproxy.org/) 这样的工具可以充当拦截代理，用来检查加密流量。浏览器开发者工具（Network 标签页）通常是调试 Web 应用 HTTPS 请求的最简便方式——它们会显示解密后的请求/响应数据、头部和耗时。
 
-## 内存调试
+### 内存调试
 
 内存 bug——缓冲区溢出、释放后使用（use-after-free）、内存泄漏——是最危险也最难调试的 bug 之一。它们往往不会立刻崩溃，而是以某种方式破坏内存，到很久以后才引发问题。
 
-### Sanitizer（检测器）
+#### Sanitizer（检测器）
 
 查找内存 bug 的一种方法是使用 <strong>sanitizer</strong>，这是一类编译器功能，会对你的代码插桩，在运行时检测错误。例如，被广泛使用的 <strong>AddressSanitizer（ASan）</strong>可以检测：
 - 缓冲区溢出（栈、堆和全局）
@@ -172,7 +174,7 @@ sudo tcpdump -i any -w capture.pcap
 - 内存泄漏
 
 ```bash
-# 使用 AddressSanitizer 编译
+# Compile with AddressSanitizer
 gcc -fsanitize=address -g program.c -o program
 ./program
 ```
@@ -185,7 +187,7 @@ gcc -fsanitize=address -g program.c -o program
 
 Sanitizer 需要重新编译，但速度足够快，可以用在 CI 流水线和日常开发中。
 
-### Valgrind：无法重新编译时
+#### Valgrind：无法重新编译时
 
 [Valgrind](https://valgrind.org/) 则是在类似虚拟机的环境中运行你的程序来检测内存错误。它比 sanitizer 慢，但不需要重新编译：
 
@@ -200,7 +202,7 @@ valgrind --leak-check=full ./my_program
 
 Valgrind 实际上是一个非常强大的受控执行环境，稍后讲到性能分析时我们还会再见到它！
 
-## 用 AI 辅助调试
+### 用 AI 辅助调试
 
 大语言模型已经成为出人意料地好用的调试助手。它们擅长某些能与传统工具互补的调试任务。
 
@@ -222,13 +224,13 @@ Valgrind 实际上是一个非常强大的受控执行环境，稍后讲到性�
 - 务必用真正的调试工具验证它们的建议
 - 它们最适合作为理解代码的补充，而不是替代
 
-> 这与开发环境一讲中介绍的[通用 AI 编程能力](/2026/development-environment/#ai-powered-development)不同。这里我们专门讨论把 LLM 用作调试辅助。
+> 这与开发环境一讲中介绍的[通用 AI 编程能力](/courses/missing-semester/learn/development-environment#ai-powered-development)不同。这里我们专门讨论把 LLM 用作调试辅助。
 
-# 性能分析
+## 性能分析
 
 即使你的代码在功能上表现符合预期，如果它占满了 CPU 或内存，这也可能不够好。算法课通常会教大 _O_ 记号，却不教如何找出程序中的热点。由于[过早优化是万恶之源](https://wiki.c2.com/?PrematureOptimization)，你应该了解性能分析器（profiler）和监控工具。它们能帮你弄清楚程序的哪些部分占用了大部分时间和/或资源，从而把精力集中在优化这些部分上。
 
-## 计时
+### 计时
 
 衡量性能最简单的办法就是计时。在很多场景下，直接打印代码在两点之间花费的时间就足够了。
 
@@ -247,7 +249,7 @@ sys	    0m0.028s
 
 这里请求花了近 300 毫秒（real 时间），但只用了 107ms 的 CPU 时间（user + sys）。其余时间都在等待网络。
 
-## 资源监控
+### 资源监控
 
 有时，分析程序性能的第一步是了解它实际消耗了多少资源。程序往往在资源受限时才运行缓慢。
 
@@ -263,7 +265,7 @@ sys	    0m0.028s
 
 - <strong>网络使用</strong>：[`nethogs`](https://github.com/raboof/nethogs) 和 [`iftop`](https://pdw.ex-parrot.com/iftop/) 是不错的交互式命令行工具，可按进程监控网络使用情况。
 
-## 性能数据可视化
+### 性能数据可视化
 
 人类在图表中发现规律的速度比在数字表格中快得多。分析性能时，把数据画成图往往能揭示出在原始数字中看不出来的趋势、尖峰和异常。
 
@@ -272,7 +274,7 @@ sys	    0m0.028s
 <strong>用 gnuplot 快速绘图</strong>：对于简单的命令行绘图，[`gnuplot`](http://www.gnuplot.info/) 可以直接从数据文件生成图表：
 
 ```bash
-# 绘制一个包含 timestamp,value 的简单 CSV
+# Plot a simple CSV with timestamp,value
 gnuplot -e "set datafile separator ','; plot 'latency.csv' using 1:2 with lines"
 ```
 
@@ -283,7 +285,7 @@ gnuplot -e "set datafile separator ','; plot 'latency.csv' using 1:2 with lines"
 - 可视化一个不断增长的数据结构的插入耗时，可以暴露算法复杂度问题——向量插入的图会在底层数组容量翻倍时出现特征性的尖峰
 - 按不同维度（请求类型、用户群、服务器）对指标分面，常常会发现一个“全系统”的问题实际上只局限于某一个类别
 
-## CPU 性能分析器
+### CPU 性能分析器
 
 大多数时候，人们说 _profiler_ 指的是 _CPU 性能分析器_。主要有两种类型：
 
@@ -292,7 +294,7 @@ gnuplot -e "set datafile separator ','; plot 'latency.csv' using 1:2 with lines"
 
 采样型分析器开销更低，通常更适合在生产环境中使用。
 
-### perf：采样型分析器
+#### perf：采样型分析器
 
 [`perf`](https://www.man7.org/linux/man-pages/man1/perf.1.html) 是 Linux 上标准的性能分析器。它无需重新编译就能分析任何程序：
 
@@ -322,24 +324,24 @@ $ perf stat ./slow_program
 用 `perf` 的数据生成火焰图：
 
 ```bash
-# 记录性能数据
+# Record profile
 perf record -g ./my_program
 
-# 生成火焰图（需要 flamegraph 脚本）
+# Generate flame graph (requires flamegraph scripts)
 perf script | stackcollapse-perf.pl | flamegraph.pl > flamegraph.svg
 ```
 
 > 可以考虑使用 [Speedscope](https://www.speedscope.app/) 作为基于 Web 的交互式火焰图查看器，或使用 [Perfetto](https://perfetto.dev/) 进行全面的系统级分析。
 
-### Valgrind 的 Callgrind：跟踪型分析器
+#### Valgrind 的 Callgrind：跟踪型分析器
 
 [`callgrind`](https://valgrind.org/docs/manual/cl-manual.html) 是一个性能分析工具，会记录程序的调用历史和指令计数。与采样型分析器不同，它能提供精确的调用次数，并能展示调用者与被调用者之间的关系：
 
 ```bash
-# 用 callgrind 运行
+# Run with callgrind
 valgrind --tool=callgrind ./my_program
 
-# 用 callgrind_annotate（文本）或 kcachegrind（图形界面）分析
+# Analyze with callgrind_annotate (text) or kcachegrind (GUI)
 callgrind_annotate callgrind.out.<pid>
 kcachegrind callgrind.out.<pid>
 ```
@@ -348,11 +350,11 @@ Callgrind 比采样型分析器慢，但能提供精确的调用次数，并且�
 
 > 如果你使用的是某种特定语言，可能有更专门的分析器。例如，Python 有 [`cProfile`](https://docs.python.org/3/library/profile.html) 和 [`py-spy`](https://github.com/benfred/py-spy)，Go 有 [`go tool pprof`](https://pkg.go.dev/cmd/pprof)，Rust 有 [`cargo-flamegraph`](https://github.com/flamegraph-rs/flamegraph)（它其实适用于任何编译型程序！）。
 
-## 内存分析器
+### 内存分析器
 
 内存分析器帮助你了解程序随时间推移如何使用内存，并找出内存泄漏。
 
-### Valgrind 的 Massif
+#### Valgrind 的 Massif
 
 [`massif`](https://valgrind.org/docs/manual/ms-manual.html) 分析堆内存的使用情况：
 
@@ -365,7 +367,7 @@ ms_print massif.out.<pid>
 
 > 对于 Python，[`memory-profiler`](https://pypi.org/project/memory-profiler/) 提供逐行的内存使用信息。
 
-## 基准测试
+### 基准测试
 
 当你需要比较不同实现或工具的性能时，[`hyperfine`](https://github.com/sharkdp/hyperfine) 非常适合对命令行程序做基准测试：
 
@@ -386,9 +388,9 @@ Summary
 
 > 对于 Web 开发，浏览器开发者工具自带出色的分析器。请参阅 [Firefox Profiler](https://profiler.firefox.com/docs/) 和 [Chrome DevTools](https://developers.google.com/web/tools/chrome-devtools/rendering-tools) 的文档。
 
-# 课后练习
+## 课后练习
 
-## 调试
+### 调试
 
 1. <strong>调试一个排序算法</strong>：下面的伪代码实现了归并排序，但含有一个 bug。请用你选择的语言实现它，然后使用调试器（gdb、lldb、pdb 或你所用 IDE 的调试器）找出并修复这个 bug。
 
@@ -497,7 +499,7 @@ Summary
 
 1. 使用 LLM 帮助调试一条晦涩的错误信息。试着复制一条编译器错误（尤其是来自 C++ 模板或 Rust 的），请它解释并给出修复方法。也可以试着把 `strace` 或 address sanitizer 的一些输出贴给它。
 
-## 性能分析
+### 性能分析
 
 1. 使用 `perf stat` 获取你选定的某个程序的基本性能统计数据。各个计数器分别是什么意思？
 

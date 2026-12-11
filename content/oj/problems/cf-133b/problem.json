@@ -1,0 +1,408 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-133b",
+  "title": "Unary",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/133/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nUnary 是一种极简的 Brainfuck 方言，其程序只使用一个符号进行编写。\n\nBrainfuck 程序包含 8 个命令：“+”、“-”、“[”、“]”、“<”、“>”、“.” 和 “,”（这些命令的具体含义在本题中并不重要）。Unary 程序是通过以下算法由 Brainfuck 程序生成的。首先，将每个命令替换为对应的二进制编码，转换表如下：\n\n- “>” $→$ 1000，\n- “<” $→$ 1001，\n- “+” $→$ 1010，\n- “-” $→$ 1011，\n- “.” $→$ 1100，\n- “,” $→$ 1101，\n- “[” $→$ 1110，\n- “]” $→$ 1111。\n\n接下来，将得到的所有二进制编码按程序中的顺序拼接成一个二进制数。最后，将这个二进制数用一元计数法（unary numeral system）表示——这就是与原始 Brainfuck 程序等价的 Unary 程序。\n\n现在给定一个 Brainfuck 程序，请你计算其等价的 Unary 程序的长度，并输出其对 $1000003$（$10^6+3$）取模的结果。\n\n### 输入格式\n\n输入包含一行，表示 Brainfuck 程序 $p$。字符串 $p$ 的长度在 $1$ 到 $100$ 之间（包含 $1$ 和 $100$）。$p$ 中的每个字符都是 “+”、“-”、“[”、“]”、“<”、“>”、“.” 或 “,” 之一。\n\n### 输出格式\n\n输出与原始 Brainfuck 程序等价的 Unary 程序的长度对 $1000003$ 取模后的结果。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n,.\n\n输出：\n220\n```\n\n**样例 2**\n\n```text\n输入：\n++++[>,.<-]\n\n输出：\n61425\n```\n\n### 说明/提示\n\n用一元计数法表示一个数 $n$，只需写 $1$ $n$ 次。例如，数字 $5$ 的一元表示为 $11111$。\n\n在第一个样例中，将 Brainfuck 命令替换为二进制编码后得到 1101 1100。拼接后得到二进制数 11011100，即十进制的 220。这正是等价的 Unary 程序的符号数。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": ",.",
+        "output": "220",
+        "hidden": false
+      },
+      {
+        "input": "++++[>,.<-]",
+        "output": "61425",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Unary is a minimalistic Brainfuck dialect in which programs are written using only one token.\n\nBrainfuck programs use 8 commands: \"+\", \"-\", \"[\", \"]\", \"<\", \">\", \".\" and \",\" (their meaning is not important for the purposes of this problem). Unary programs are created from Brainfuck programs using the following algorithm. First, replace each command with a corresponding binary code, using the following conversion table:\n\n- \">\"  →  1000,\n- \"<\"  →  1001,\n- \"+\"  →  1010,\n- \"-\"  →  1011,\n- \".\"  →  1100,\n- \",\"  →  1101,\n- \"[\"  →  1110,\n- \"]\"  →  1111.\n\nNext, concatenate the resulting binary codes into one binary number in the same order as in the program. Finally, write this number using unary numeral system — this is the Unary program equivalent to the original Brainfuck one.\n\nYou are given a Brainfuck program. Your task is to calculate the size of the equivalent Unary program, and print it modulo 1000003 (106 + 3).\n\n### Input\n\nThe input will consist of a single line p which gives a Brainfuck program. String p will contain between 1 and 100 characters, inclusive. Each character of p will be \"+\", \"-\", \"[\", \"]\", \"<\", \">\", \".\" or \",\".\n\n### Output\n\nOutput the size of the equivalent Unary program modulo 1000003 (106 + 3).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n,.\n\nOutput:\n220\n```\n\n**Example 2**\n\n```text\nInput:\n++++[>,.<-]\n\nOutput:\n61425\n```\n\n### Note\n\nTo write a number n in unary numeral system, one simply has to write 1 n times. For example, 5 written in unary system will be 11111.\n\nIn the first example replacing Brainfuck commands with binary code will give us 1101 1100. After we concatenate the codes, we'll get 11011100 in binary system, or 220 in decimal. That's exactly the number of tokens in the equivalent Unary program.\n"
+}

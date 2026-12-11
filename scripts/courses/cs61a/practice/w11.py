@@ -152,3 +152,42 @@ PRACTICE = {
                "第一种在宏展开时（sym1 还没改变）就用 eval 求出 expr2 的值，并加上引号放进 define。第二种在 sym1 改变之后才求 expr2，交换会失败。第三种是普通过程，define 只影响过程自己的局部帧。"),
     ],
 }
+
+# 「要做什么」页和练手题列表里显示的标题（Scheme 相关条目的填空 / 选择题没有 title）
+_TITLES = {
+    ("lab08", "composed"): "Compose：组合两个过程",
+    ("lab08", "gcd"): "Greatest Common Divisor：最大公约数",
+    ("lab08", "gcd-value"): "GCD：求值 `(gcd 24 60)`",
+    ("lab08", "swap"): "Swap：交换列表中每两个元素",
+    ("lab08", "tail"): "Tail Calls：哪个是尾递归",
+    ("lab08", "make-adder"): "Make Adder：构造加法器过程",
+    ("lab09", "using-link"): "Using Link：计算器表达式的 Link 表示",
+    ("lab09", "calc-define"): "Saving Values：给计算器加上 `define`",
+    ("lab10", "qq-1"): "WWSD：准引用（一）",
+    ("lab10", "qq-2"): "WWSD：准引用（二）",
+    ("lab10", "qq-3"): "WWSD：准引用（三）",
+    ("lab10", "qq-4"): "WWSD：准引用（四）",
+    ("lab10", "qq-5"): "WWSD：准引用（五）",
+    ("hw07", "pow"): "Pow：对数次数的幂运算",
+    ("hw07", "pow-value"): "Pow：求值 `(pow 2 10)`",
+    ("hw07", "cube"): "Repeatedly Cube：反复立方",
+    ("hw07", "cadr"): "Cadr and Caddr：只用 `car` 和 `cdr`",
+    ("hw08", "ascending"): "Ascending：判断数字列表是否不递减",
+    ("hw08", "my-filter"): "My Filter：补全过滤过程的分支",
+    ("hw08", "interleave"): "Interleave：交错合并两个列表",
+    ("hw08", "no-repeats"): "No Repeats：去掉重复元素",
+    ("hw09", "curry-cook"): "Cooking Curry：生成柯里化表达式",
+    ("hw09", "curry-cook-fill"): "Cooking Curry：补全递归情况",
+    ("hw09", "curry-consume"): "Consuming Curry：应用柯里化过程",
+    ("hw09", "switch"): "Switch to Cond：改写成 `cond` 表达式",
+    ("disc09", "fit"): "Perfect Fit：能否用 n 个平方数凑出 total",
+    ("disc09", "fit-2"): "Perfect Fit：求值 `(fit 9 3)`",
+    ("disc09", "fit-or"): "Perfect Fit：补全辅助过程 f",
+    ("disc10", "repr-expr"): "Representing Expressions：数一数 Pair 实例",
+    ("disc11", "assign"): "Multiple Assignment：能交换两个值的宏",
+}
+for _k, _qs in PRACTICE.items():
+    for _q in _qs:
+        _t = _TITLES.get((_k, _q["id"]))
+        if _t:
+            _q["title"] = _t

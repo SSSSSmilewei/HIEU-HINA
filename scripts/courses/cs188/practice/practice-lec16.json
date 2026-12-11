@@ -1,0 +1,74 @@
+{
+ "lec16": [
+  {
+   "id": "lec16-prior",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n贝叶斯网络 A → B → C → D 的各条件概率表：\nP(A)：P(+a) = 1/4，P(−a) = 3/4；\nP(B|A)：P(+b | +a) = 1/5，P(+b | −a) = 1/3；\nP(C|B)：P(+c | +b) = 1/2，P(+c | −b) = 3/4；\nP(D|C)：P(+d | +c) = 1/6，P(+d | −c) = 7/8。\n\n按先验采样（prior sampling）得到下列 8 个样本：\n（1）+a +b −c −d　（2）+a −b +c −d　（3）−a +b +c −d　（4）−a −b +c −d\n（5）+a −b −c +d　（6）+a +b +c −d　（7）−a +b −c +d　（8）−a −b +c −d\n\n用这些样本估计 P(+c)，结果是：",
+   "options": [
+    "3/8",
+    "1/2",
+    "5/8",
+    "3/4"
+   ],
+   "answer": 2,
+   "explain": "数一数 C 取 +c 的样本：第 (2)、(3)、(4)、(6)、(8) 个，共 5 个，故估计值为 5/8。先验采样中每个合法样本都按联合分布规定的概率出现，直接用频率估计概率即可。（真实值 P(+c) = 1/2 附近，样本估计有偏差，这是采样方法的天性。）",
+   "origin": "official"
+  },
+  {
+   "id": "lec16-rejection",
+   "type": "text",
+   "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n仍用上一题的网络与 8 个样本：\n（1）+a +b −c −d　（2）+a −b +c −d　（3）−a +b +c −d　（4）−a −b +c −d\n（5）+a −b −c +d　（6）+a +b +c −d　（7）−a +b −c +d　（8）−a −b +c −d\n\n现要估计 P(+c | +a, −d)。按拒绝采样（rejection sampling）：先剔除与证据 +a、−d 不一致的样本，再用余下样本中 C 取 +c 的比例作为估计值。请写出该估计值（分数或小数均可）。",
+   "answer": [
+    "2/3",
+    "0.667",
+    "0.67",
+    "0.6667",
+    "2/3（约 0.667）"
+   ],
+   "explain": "与证据 +a、−d 一致的样本只有第 (1)、(2)、(6) 个（+a +b −c −d、+a −b +c −d、+a +b +c −d）；其中 C 取 +c 的是第 (2)、(6) 个，故估计值 = 2/3。拒绝采样丢掉了 8 个样本中的 5 个——这正是它在证据罕见时效率低的原因。",
+   "origin": "official"
+  },
+  {
+   "id": "lec16-lw-weight",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n仍用同一网络。现改用似然加权（likelihood weighting）估计 P(−a | +b, −d)：证据变量固定为 B = +b、D = −d，其余变量 A、C 照常采样。对样本 (−a, +b, +c, −d)，其权重应为：",
+   "options": [
+    "P(+b | −a) · P(−d | +c) = 1/3 × 5/6 = 5/18",
+    "P(−a) · P(+b | −a) · P(−d | +c) = 3/4 × 1/3 × 5/6 = 5/24",
+    "P(+b | −a) · P(+c | +b) · P(−d | +c) = 1/3 × 1/2 × 5/6 = 5/36",
+    "1；证据被直接固定，所以所有样本的权重都相同"
+   ],
+   "answer": 0,
+   "explain": "似然加权的权重 = 各证据变量在给定其父节点（已采样取值）时取观察值的概率之积：w = P(B=+b | A=−a) · P(D=−d | C=+c) = (1/3)(5/6) = 5/18 ≈ 0.278。非证据变量的 CPT 条目不进权重，P(−a) 也不进权重——权重只负责补上被固定变量的 CPT。",
+   "origin": "official"
+  },
+  {
+   "id": "lec16-lw",
+   "type": "code",
+   "lang": "python",
+   "title": "实现似然加权的权重与估计",
+   "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n网络与条件概率表见 starter（同上一题的 A → B → C → D）。用似然加权估计 P(−a | +b, −d)，证据 B = +b、D = −d 被固定，A、C 由采样得到。请补全两个函数：\n\nlw_weight(sample)：sample 是四元组 (a, b, c, d)，元素为 '+' 或 '-'，返回该样本的权重，即每个证据变量在给定其父节点取值时取该观察值的概率之积；\nlw_estimate(samples)：samples 是上述四元组组成的列表，返回加权估计 P(A = '-' | B = '+', D = '-')：A 为 '-' 的样本权重之和 ÷ 全部样本权重之和。",
+   "starter": "# P(A)、P(B|A)、P(C|B)、P(D|C)；键的第一个分量取父节点一侧的值\nP_A = {'+': 0.25, '-': 0.75}\nP_B_given_A = {('+', '+'): 0.2, ('+', '-'): 0.8, ('-', '+'): 1/3, ('-', '-'): 2/3}\nP_C_given_B = {('+', '+'): 0.5, ('+', '-'): 0.5, ('-', '+'): 0.75, ('-', '-'): 0.25}\nP_D_given_C = {('+', '+'): 1/6, ('+', '-'): 5/6, ('-', '+'): 0.875, ('-', '-'): 0.125}\n\ndef lw_weight(sample):\n    \"\"\"sample = (a, b, c, d)，元素为 '+' 或 '-'；返回该样本的似然加权权重。\"\"\"\n    ______\n\ndef lw_estimate(samples):\n    \"\"\"返回加权估计 P(A='-' | B='+', D='-')。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "样本 (−a,+b,+c,−d) 的权重",
+     "stdin": "round(lw_weight(('-','+','+','-')), 6)\n",
+     "stdout": "0.277778\n"
+    },
+    {
+     "name": "样本 (+a,+b,−c,−d) 的权重",
+     "stdin": "round(lw_weight(('+','+','-','-')), 6)\n",
+     "stdout": "0.025\n"
+    },
+    {
+     "name": "讨论课 7 第 2 题的 4 个样本的加权估计",
+     "stdin": "round(lw_estimate([('-','+','+','-'), ('+','+','+','-'), ('+','+','-','-'), ('-','+','-','-')]), 6)\n",
+     "stdout": "0.625\n"
+    }
+   ],
+   "solution": "P_A = {'+': 0.25, '-': 0.75}\nP_B_given_A = {('+', '+'): 0.2, ('+', '-'): 0.8, ('-', '+'): 1/3, ('-', '-'): 2/3}\nP_C_given_B = {('+', '+'): 0.5, ('+', '-'): 0.5, ('-', '+'): 0.75, ('-', '-'): 0.25}\nP_D_given_C = {('+', '+'): 1/6, ('+', '-'): 5/6, ('-', '+'): 0.875, ('-', '-'): 0.125}\n\ndef lw_weight(sample):\n    a, b, c, d = sample\n    return P_B_given_A[(a, b)] * P_D_given_C[(c, d)]\n\ndef lw_estimate(samples):\n    neg = sum(lw_weight(s) for s in samples if s[0] == '-')\n    total = sum(lw_weight(s) for s in samples)\n    return neg / total\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "权重只由证据变量贡献：w = P(B=b | A=a) × P(D=d | C=c)，非证据变量的概率不乘进去；估计时把 A 为 '-' 的样本权重加起来除以总权重。",
+   "origin": "official"
+  }
+ ]
+}

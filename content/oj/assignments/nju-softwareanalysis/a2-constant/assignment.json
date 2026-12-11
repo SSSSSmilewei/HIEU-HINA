@@ -1,0 +1,178 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "nju-softwareanalysis",
+  "id": "a2-constant",
+  "title": "作业 2：常量传播与死代码检测",
+  "semester": "sp20",
+  "language": "zh",
+  "source": "https://tai-e.pascal-lab.net/intro/overview.html",
+  "license": "题目改编自南京大学《软件分析》官方实验作业（李樾、谭添，tai-e.pascal-lab.net，仅供学习交流）；站内判题改造（文本化输入、Python 判题、数据规模裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a2-constant",
+  "repoDir": "assignment/a2",
+  "intro": "对应官方实验作业 A2（常量传播和 Worklist 求解器）与 A3（死代码检测）。语言与第 1 次作业相同（迷你三地址码，官方 A3 正是「常量折叠剪枝 + 死赋值」两步）。",
+  "introEn": "Corresponds to official assignments A2 (constant propagation with the worklist solver) and A3 (dead code detection). Same language as Assignment 1 (mini three-address code); official A3 is exactly the two steps: fold-then-prune plus dead stores.",
+  "problems": [
+    {
+      "id": "constant-propagation",
+      "title": "第 1 题：常量传播（UNDEF / 常量 / NAC）",
+      "titleEn": "Task 1: Constant Propagation (UNDEF / constant / NAC)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "## 题目：常量传播\n实现**常量传播分析**：判断每个程序点上每个变量的值是「还没定义（UNDEF）」「常量 $c$」还是「非常量（NAC）」。这是前向的 may 分析，值格为 $\\mathrm{UNDEF} \\sqsubset c \\sqsubset \\mathrm{NAC}$（每个变量独立取值，整体是积格）。\n**合并（meet）规则**（在控制流汇合点按变量逐个合并）：$$\\mathrm{UNDEF} \\sqcap x = x, \\qquad c \\sqcap c = c, \\qquad c_1 \\sqcap c_2 = \\mathrm{NAC}\\ (c_1 \\ne c_2), \\qquad \\mathrm{NAC} \\sqcap x = \\mathrm{NAC}$$\n**传递函数**：`a = 常数` 得该常数；`a = input` 得 NAC；`a = b` 拷贝 $b$ 的值；`a = b OP c`：两个操作数都是常量则算出结果（除法按 C 语言**向零截断的整数除法**，除数为 0 记 NAC），任一操作数是 NAC 则得 NAC，否则（有 UNDEF、无 NAC）得 UNDEF。`if`、`print`、`return`、`goto` 不改变任何值。入口的 IN 为全 UNDEF。\n迭代求不动点（朴素迭代或 Worklist 均可，结果相同）。\n## 输入格式\n与作业 1 相同的迷你三地址码：第 1 行 $N$，接下来 $N$ 行语句，最后一条保证是 `return`。\n## 输出格式\n设 $V$ 是程序中**出现过的全部变量**（按字典序）。输出 $N$ 行：第 $i$ 行是 $\\mathrm{OUT}[i]$，按 $V$ 的顺序逐个输出 `变量=值`，值为整数、`nac` 或 `undef`，彼此用空格分隔。\n## 样例\n```text\n输入\n7\nx0 = 3\nx1 = x0 + 1\nx2 = input\nif x0 == 3 goto 5\nx3 = 5\nx4 = x1 + x2\nreturn x4\n输出\nx0=3 x1=undef x2=undef x3=undef x4=undef\nx0=3 x1=4 x2=undef x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=5 x4=undef\nx0=3 x1=4 x2=nac x3=5 x4=nac\nx0=3 x1=4 x2=nac x3=5 x4=nac\n```\n解释：语句 5 的 IN 是语句 3（跳转来）与语句 4（顺序来）的合并；$x3$ 一边 UNDEF 一边 5，按 $\\mathrm{UNDEF} \\sqcap 5 = 5$ 合并。",
+      "statementEn": "## Problem: Constant Propagation\nImplement **constant propagation**: decide whether, at each program point, each variable is UNDEF (not yet defined), a constant $c$, or not-a-constant (NAC). It is a forward may analysis over the value lattice $\\mathrm{UNDEF} \\sqsubset c \\sqsubset \\mathrm{NAC}$ (one lattice per variable; the whole state is the product lattice).\n**Meet rules** (merged per variable at control-flow joins): $$\\mathrm{UNDEF} \\sqcap x = x, \\qquad c \\sqcap c = c, \\qquad c_1 \\sqcap c_2 = \\mathrm{NAC}\\ (c_1 \\ne c_2), \\qquad \\mathrm{NAC} \\sqcap x = \\mathrm{NAC}$$\n**Transfer functions**: `a = constant` yields that constant; `a = input` yields NAC; `a = b` copies the value of `b`; for `a = b OP c`: if both operands are constants, compute the result (division is C-style truncating integer division; division by zero yields NAC); if any operand is NAC, the result is NAC; otherwise (some UNDEF, no NAC) the result is UNDEF. `if`, `print`, `return` and `goto` change nothing. The entry IN is all-UNDEF.\nIterate to a fixed point (naive iteration or worklist — same result).\n## Input Format\nThe same mini three-address code as Assignment 1: line 1 is $N$, then $N$ statements, the last one guaranteed to be `return`.\n## Output Format\nLet $V$ be all variables appearing in the program (sorted lexicographically). Output $N$ lines: line $i$ is $\\mathrm{OUT}[i]$, written as space-separated `var=value` tokens over $V$ in order, where each value is an integer, `nac`, or `undef`.\n## Example\n```text\nInput\n7\nx0 = 3\nx1 = x0 + 1\nx2 = input\nif x0 == 3 goto 5\nx3 = 5\nx4 = x1 + x2\nreturn x4\nOutput\nx0=3 x1=undef x2=undef x3=undef x4=undef\nx0=3 x1=4 x2=undef x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=5 x4=undef\nx0=3 x1=4 x2=nac x3=5 x4=nac\nx0=3 x1=4 x2=nac x3=5 x4=nac\n```\nExplanation: the IN of statement 5 merges the jump from statement 3 with the fall-through from statement 4; $x3$ is UNDEF on one side and 5 on the other, merged by $\\mathrm{UNDEF} \\sqcap 5 = 5$.",
+      "editable": [
+        "constant-propagation.py"
+      ],
+      "focus": {
+        "file": "constant-propagation.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "7\nx0 = 3\nx1 = x0 + 1\nx2 = input\nif x0 == 3 goto 5\nx3 = 5\nx4 = x1 + x2\nreturn x4\n",
+            "output": "x0=3 x1=undef x2=undef x3=undef x4=undef\nx0=3 x1=4 x2=undef x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=undef x4=undef\nx0=3 x1=4 x2=nac x3=5 x4=undef\nx0=3 x1=4 x2=nac x3=5 x4=nac\nx0=3 x1=4 x2=nac x3=5 x4=nac\n",
+            "hidden": false
+          },
+          {
+            "input": "6\nx0 = 2\nx1 = x0 * 3\nx2 = x1 - 4\nx3 = x2 / 2\nprint x3\nreturn x3\n",
+            "output": "x0=2 x1=undef x2=undef x3=undef\nx0=2 x1=6 x2=undef x3=undef\nx0=2 x1=6 x2=2 x3=undef\nx0=2 x1=6 x2=2 x3=1\nx0=2 x1=6 x2=2 x3=1\nx0=2 x1=6 x2=2 x3=1\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "值用 None（UNDEF）/ 整数 / 字符串 'nac' 三态表示；合并按变量逐个做，UNDEF 是幺元。",
+        "二元运算先看有没有 NAC，再看有没有 UNDEF，最后才真正算；除法向零截断用 int(a/b)。",
+        "变量集合 V 从全部语句里扫出来（x 开头带数字），输出顺序 sorted(V)；朴素迭代到没有 OUT 变化即可。"
+      ],
+      "knowledge": [
+        {
+          "label": "常量传播与格（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l04-dfa-applications-2"
+        },
+        {
+          "label": "格与不动点（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l05-dfa-foundations-1"
+        }
+      ],
+      "tags": [
+        "常量传播",
+        "格",
+        "Worklist"
+      ],
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "dead-code",
+      "title": "第 2 题：死代码检测（剪枝 + 死赋值）",
+      "titleEn": "Task 2: Dead Code Detection (pruning + dead stores)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "## 题目：死代码检测\n按官方作业 A3 的口径实现两类死代码：**不可达语句**（常量折叠剪掉边之后再也到不了）与**死赋值**（对「赋值之后不再被用」的变量的赋值）。\n**第一步：常量传播。** 按第 1 题的规则求每个语句的 $\\mathrm{OUT}$ 到不动点。\n**第二步：剪枝。** 对每条 `if a RELOP k goto t`：若 $a$ 在该语句的 $\\mathrm{OUT}$ 里是常量 $c$，则求值 $c \\,\\mathrm{RELOP}\\, k$：为真则只保留跳转边（后继只有 $t$），为假则只保留顺序边（后继只有 $i+1$）；$a$ 是 NAC 或 UNDEF 时两条边都保留。`goto` 不受影响。\n**第三步：可达性。** 在剪枝后的控制流图上，从语句 0 出发做可达性标记；到不了的语句是**不可达语句**。**第四步：死赋值。** 在只含**可达语句**的剪枝后控制流图上做后向活跃变量分析：一条可达的赋值语句（`a = …`，包括 `a = input`），若 $a \\notin \\mathrm{OUT}[s]$，它是**死赋值**。\n## 输入格式\n与第 1 题相同的迷你三地址码。\n## 输出格式\n输出两行：第 1 行是全部**不可达语句**的下标，升序空格分隔（没有则 `-`）；第 2 行是全部**死赋值**的下标，升序空格分隔（没有则 `-`）。不可达语句不再重复计入死赋值。\n## 样例\n```text\n输入\n7\nx0 = 3\nif x0 == 3 goto 3\nx1 = 7\nx1 = input\nx2 = x0 + 1\nprint x2\nreturn x0\n输出\n2\n3\n```\n解释：$x0 \\equiv 3$，语句 1 的条件恒真，语句 2 不可达；语句 3 给 $x1$ 赋值，但 $x1$ 从未被读，是死赋值。",
+      "statementEn": "## Problem: Dead Code Detection\nImplement the two categories of dead code from official assignment A3: **unreachable statements** (no longer reachable after constant-folded branch pruning) and **dead stores** (assignments to a variable that is never used afterwards).\n**Step 1: constant propagation.** Run Task 1's rules to a fixed point, obtaining $\\mathrm{OUT}$ of every statement.\n**Step 2: pruning.** For each `if a RELOP k goto t`: if $a$ is the constant $c$ in that statement's $\\mathrm{OUT}$, evaluate $c\\,\\mathrm{RELOP}\\,k$: if true keep only the jump edge (successor is just $t$); if false keep only the fall-through edge (successor is just $i+1$); if $a$ is NAC or UNDEF keep both. `goto` statements are unaffected.\n**Step 3: reachability.** On the pruned control-flow graph, mark the statements reachable from statement 0; the rest are **unreachable statements**. **Step 4: dead stores.** Run backward live variable analysis on the pruned graph restricted to **reachable statements**: a reachable assignment (`a = ...`, including `a = input`) with $a \\notin \\mathrm{OUT}[s]$ is a **dead store**.\n## Input Format\nThe same mini three-address code as Task 1.\n## Output Format\nOutput two lines: line 1 lists the indices of all **unreachable statements** in ascending order space-separated (`-` if none); line 2 lists the indices of all **dead stores** in ascending order space-separated (`-` if none). Unreachable statements are not double-counted as dead stores.\n## Example\n```text\nInput\n7\nx0 = 3\nif x0 == 3 goto 3\nx1 = 7\nx1 = input\nx2 = x0 + 1\nprint x2\nreturn x0\nOutput\n2\n3\n```\nExplanation: $x0 \\equiv 3$, so the condition at statement 1 is always true and statement 2 is unreachable; statement 3 assigns $x1$, which is never read, so it is a dead store.",
+      "editable": [
+        "dead-code.py"
+      ],
+      "focus": {
+        "file": "dead-code.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "7\nx0 = 3\nif x0 == 3 goto 3\nx1 = 7\nx1 = input\nx2 = x0 + 1\nprint x2\nreturn x0\n",
+            "output": "2\n3\n",
+            "hidden": false
+          },
+          {
+            "input": "6\nx0 = input\nx1 = 4\nx2 = x1 + 1\nif x1 == 4 goto 1\nx3 = 9\nreturn x2\n",
+            "output": "4 5\n0 2\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "完整复用第 1 题：先常量传播到不动点，再按 if 语句 OUT 里的常量值剪边（真→只留跳转，假→只留顺序）。",
+        "可达性从语句 0 做一遍 DFS/BFS；不可达语句直接进第一行答案，不参与后面的活跃变量。",
+        "死赋值 = 可达赋值语句的写变量 ∉ 该语句的 OUT（活跃变量后向迭代，只在可达子图上算）。"
+      ],
+      "knowledge": [
+        {
+          "label": "死代码检测（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l04-dfa-applications-2"
+        },
+        {
+          "label": "活跃变量分析（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l03-dfa-applications-1"
+        }
+      ],
+      "tags": [
+        "死代码",
+        "活跃变量",
+        "常量折叠"
+      ],
+      "timeMs": 3000,
+      "memoryMb": 256
+    }
+  ]
+}

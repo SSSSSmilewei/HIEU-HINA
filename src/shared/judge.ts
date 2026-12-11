@@ -1,22 +1,8 @@
 import { z } from "zod/v4";
-import { LANGUAGES } from "./problem";
+import { LANGUAGES, VERDICTS, VERDICT_TEXT, type Verdict } from "./ojMeta";
+export { VERDICTS, VERDICT_TEXT, type Verdict };
 
 /** 判题请求与结果（平台 ↔ 判题服务 judge/ 共用，故事 1.2、1.3） */
-
-/** 判题结果，和力扣、Codeforces 的叫法一致 */
-export const VERDICTS = ["AC", "WA", "TLE", "MLE", "OLE", "RE", "CE", "SE"] as const;
-export type Verdict = (typeof VERDICTS)[number];
-
-export const VERDICT_TEXT: Record<Verdict, string> = {
-  AC: "通过",
-  WA: "答案错误",
-  TLE: "超出时间限制",
-  MLE: "超出内存限制",
-  OLE: "输出超出限制",
-  RE: "运行错误",
-  CE: "编译错误",
-  SE: "判题系统错误",
-};
 
 /** 一次提交最多这么多文件、这么大 */
 export const MAX_SUBMIT_FILES = 20;
@@ -71,17 +57,21 @@ export interface JudgeResult {
  * 「运行」任意代码（VSCode 插件，2026-11-28）：不对应任何题目，把学员的文件和输入放进沙箱跑一次，
  * 本机不用装 Python、C、C++、Java。限时 5 秒、内存 256 MB，不能读交互输入以外的东西，没有网络。
  */
-export const EXEC_LANGUAGES = ["python", "c", "cpp", "java"] as const;
+export const EXEC_LANGUAGES = ["python", "c", "cpp", "java", "rust", "go", "typescript", "lua", "ruby", "php", "pascal", "fortran", "haskell", "nasm", "ocaml", "perl", "bash"] as const;
 export type ExecLanguage = (typeof EXEC_LANGUAGES)[number];
 export const EXEC_TIME_MS = 5_000;
 export const EXEC_MEMORY_MB = 256;
 
-/** 文件路径：相对路径，用 / 分隔，不能有 ..、空的一级或开头的 / */
+/** 文件路径：相对路径，用 / 分隔，不能有 ..、空的一级、开头的 /、前导 - 或 shell 元字符 */
+const UNSAFE_PATH_CHARS = /[;&|`$<>\\'"\n\r\t\0]/;
 const RelPath = z
   .string()
   .min(1)
   .max(200)
-  .refine((p) => !p.startsWith("/") && p.split("/").every((s) => s !== "" && s !== "." && s !== ".."), "文件路径不对");
+  .refine(
+    (p) => !p.startsWith("/") && !UNSAFE_PATH_CHARS.test(p) && p.split("/").every((s) => s !== "" && s !== "." && s !== ".." && !s.startsWith("-")),
+    "文件路径不对",
+  );
 
 export const ExecRequest = z
   .object({

@@ -1,0 +1,57 @@
+{
+  "fso-0a": [
+    {
+      "id": "fso-p0a-1",
+      "type": "choice",
+      "prompt": "官方正文「Course material」一节讲到教材应该怎么读。下列哪种学法符合官方建议？",
+      "options": [
+        "挑自己感兴趣的章节，跳着学",
+        "一个部分（part）一个部分按顺序学，前一部分的练习做得足够多再进下一部分",
+        "只做练习，教材可以不看",
+        "先把 14 个部分全部通读一遍，再从头做练习"
+      ],
+      "answer": 1,
+      "explain": "官方要求按顺序一个部分一个部分地学（掌握学习法，Mastery Learning）：教材按顺序读，前一章节的练习做到足够多再进入下一章节。",
+      "origin": "official"
+    }
+  ],
+  "fso-0b": [
+    {
+      "id": "fso-p0b-1",
+      "type": "text",
+      "prompt": "正文用 document 对象操作页面。DOM 的英文全称是什么？",
+      "answer": ["Document Object Model"],
+      "explain": "DOM 即 Document Object Model（文档对象模型），是浏览器把 HTML 页面抽象成可以用 JavaScript 操作的树形结构。",
+      "origin": "review"
+    },
+    {
+      "id": "fso-p0b-2",
+      "type": "code",
+      "lang": "javascript",
+      "title": "第一行输出",
+      "prompt": "读入一行名字，输出 `Hello, <名字>!`（逗号后有一个空格，感叹号结尾）。这是在浏览器 JS 判题环境里跑的第一段代码：readLine() 读一行输入，console.log 输出一行。",
+      "starter": "const name = readLine();\n",
+      "tests": [
+        { "name": "问候", "stdin": "Ada\n", "stdout": "Hello, Ada!" },
+        { "name": "中文名", "stdin": "小明\n", "stdout": "Hello, 小明!" }
+      ],
+      "solution": "const name = readLine();\nconsole.log(\"Hello, \" + name + \"!\");\n",
+      "hint": "字符串用 + 拼接；输出末尾记得加感叹号。",
+      "origin": "review"
+    },
+    {
+      "id": "fso-p0b-3",
+      "type": "choice",
+      "prompt": "官方正文「HTTP GET」一节。关于服务器对 GET 请求的响应，下列说法正确的是？",
+      "options": [
+        "GET 只能用来请求 HTML 文件",
+        "同一个 URL 连续发两次 GET，返回的内容一定相同",
+        "服务器可以根据请求动态生成响应，同一 URL 两次 GET 的结果可能不同",
+        "GET 请求不能带参数"
+      ],
+      "answer": 2,
+      "explain": "GET 请求可以返回任何类型的内容，也可以动态生成（如根据查询参数），所以同一 URL 两次请求可能得到不同的响应；URL 的查询字符串就是 GET 常用的参数方式。",
+      "origin": "official"
+    }
+  ]
+}

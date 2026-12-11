@@ -178,4 +178,13 @@ describe("插件第二版：在服务器上运行、仓库位置、Git 凭据", 
     expect(ownRepo("https://git.example.edu/chen/cs61a.git", "https://git.example.edu", "lin")).toBeNull();
     expect(ownRepo("git@github.com:lin/x.git", "https://git.example.edu", "lin")).toBeNull();
   });
+
+  test("运行语言识别排除头文件和无后缀文件", () => {
+    expect(execLanguage("main.c")).toBe("c");
+    expect(execLanguage("util.h")).toBeNull();
+    expect(execLanguage("util.hpp")).toBeNull();
+    expect(execLanguage("go")).toBeNull();
+    expect(execLanguage("sh")).toBeNull();
+    expect(execLanguage("/tmp/c")).toBeNull();
+  });
 });

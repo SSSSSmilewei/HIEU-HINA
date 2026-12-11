@@ -1,5 +1,7 @@
 # 第 4 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 今天，我们要拿掉你刚开始学这门课时用的许多“辅助轮”。
@@ -53,9 +55,9 @@
   
   ```
   // Prints an integer
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n = 50;
@@ -84,9 +86,9 @@
   
   ```
   // Prints an integer's address
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n = 50;
@@ -110,9 +112,9 @@
   
   ```
   // Stores and prints an integer's address
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n = 50;
@@ -128,9 +130,9 @@
   
   ```
   // Stores and prints an integer's address
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n = 50;
@@ -158,10 +160,10 @@
   
   ```
   // Prints a string
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
@@ -184,10 +186,10 @@
   
   ```
   // Prints a string's address as well the addresses of its chars
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
@@ -206,10 +208,10 @@
   
   ```
   // Declares a string with CS50 Library
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
@@ -224,9 +226,9 @@
   
   ```
   // Declares a string without CS50 Library
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char *s = "HI!";
@@ -249,9 +251,9 @@
   
   ```
   // Prints a string's chars
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char *s = "HI!";
@@ -268,9 +270,9 @@
   
   ```
   // Prints a string's chars via pointer arithmetic
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char *s = "HI!";
@@ -287,9 +289,9 @@
   
   ```
   // Prints substrings via pointer arithmetic
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char *s = "HI!";
@@ -310,16 +312,16 @@
   
   ```
   // Compares two integers
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Get two integers
       int i = get_int("i: ");
       int j = get_int("j: ");
-  
+
       // Compare integers
       if (i == j)
       {
@@ -341,16 +343,16 @@
   
   ```
   // Compares two strings' addresses
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Get two strings
       char *s = get_string("s: ");
       char *t = get_string("t: ");
-  
+
       // Compare strings' addresses
       if (s == t)
       {
@@ -374,17 +376,17 @@
   
   ```
   // Compares two strings using strcmp
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get two strings
       char *s = get_string("s: ");
       char *t = get_string("t: ");
-  
+
       // Compare strings
       if (strcmp(s, t) == 0)
       {
@@ -404,16 +406,16 @@
   
   ```
   // Prints two strings
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Get two strings
       char *s = get_string("s: ");
       char *t = get_string("t: ");
-  
+
       // Print strings
       printf("%s\n", s);
       printf("%s\n", t);
@@ -427,16 +429,16 @@
   
   ```
   // Prints two strings' addresses
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Get two strings
       char *s = get_string("s: ");
       char *t = get_string("t: ");
-  
+
       // Print strings' addresses
       printf("%p\n", s);
       printf("%p\n", t);
@@ -454,23 +456,23 @@
   
   ```
   // Capitalizes a string
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
       string s = get_string("s: ");
-  
+
       // Copy string's address
       string t = s;
-  
+
       // Capitalize first letter in string
       t[0] = toupper(t[0]);
-  
+
       // Print string twice
       printf("s: %s\n", s);
       printf("t: %s\n", t);
@@ -489,26 +491,26 @@
   
   ```
   // Capitalizes a string, checking length first
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
       string s = get_string("s: ");
-  
+
       // Copy string's address
       string t = s;
-  
+
       // Capitalize first letter in string
       if (strlen(t) > 0)
       {
           t[0] = toupper(t[0]);
       }
-  
+
       // Print string twice
       printf("s: %s\n", s);
       printf("t: %s\n", t);
@@ -523,30 +525,30 @@
   
   ```
   // Capitalizes a copy of a string
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <stdlib.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
       char *s = get_string("s: ");
-  
+
       // Allocate memory for another string
       char *t = malloc(strlen(s) + 1);
-  
+
       // Copy string into memory, including '\0'
       for (int i = 0; i <= strlen(s); i++)
       {
           t[i] = s[i];
       }
-  
+
       // Capitalize copy
       t[0] = toupper(t[0]);
-  
+
       // Print strings
       printf("s: %s\n", s);
       printf("t: %s\n", t);
@@ -560,30 +562,30 @@
   
   ```
   // Capitalizes a copy of a string, defining n in loop too
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <stdlib.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
       char *s = get_string("s: ");
-  
+
       // Allocate memory for another string
       char *t = malloc(strlen(s) + 1);
-  
+
       // Copy string into memory, including '\0'
       for (int i = 0, n = strlen(s); i <= n; i++)
       {
           t[i] = s[i];
       }
-  
+
       // Capitalize copy
       t[0] = toupper(t[0]);
-  
+
       // Print strings
       printf("s: %s\n", s);
       printf("t: %s\n", t);
@@ -597,27 +599,27 @@
   
   ```
   // Capitalizes a copy of a string using strcpy
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <stdlib.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
       char *s = get_string("s: ");
-  
+
       // Allocate memory for another string
       char *t = malloc(strlen(s) + 1);
-  
+
       // Copy string into memory
       strcpy(t, s);
-  
+
       // Capitalize copy
       t[0] = toupper(t[0]);
-  
+
       // Print strings
       printf("s: %s\n", s);
       printf("t: %s\n", t);
@@ -631,13 +633,13 @@
   
   ```
   // Capitalizes a copy of a string without memory errors
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <stdlib.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
@@ -646,27 +648,27 @@
       {
           return 1;
       }
-  
+
       // Allocate memory for another string
       char *t = malloc(strlen(s) + 1);
       if (t == NULL)
       {
           return 1;
       }
-  
+
       // Copy string into memory
       strcpy(t, s);
-  
+
       // Capitalize copy
       if (strlen(t) > 0)
       {
           t[0] = toupper(t[0]);
       }
-  
+
       // Print strings
       printf("s: %s\n", s);
       printf("t: %s\n", t);
-  
+
       // Free memory
       free(t);
       return 0;
@@ -684,10 +686,10 @@
   
   ```
   // Demonstrates memory errors via valgrind
-  
+
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   int main(void)
   {
       int *x = malloc(3 * sizeof(int));
@@ -703,10 +705,10 @@
   
   ```
   // Demonstrates memory errors via valgrind
-  
+
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   int main(void)
   {
       int *x = malloc(3 * sizeof(int));
@@ -729,7 +731,7 @@
   ```
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   int main(void)
   {
       int scores[1024];
@@ -754,21 +756,21 @@
   
   ```
   // Fails to swap two integers
-  
+
   #include <stdio.h>
-  
+
   void swap(int a, int b);
-  
+
   int main(void)
   {
       int x = 1;
       int y = 2;
-  
+
       printf("x is %i, y is %i\n", x, y);
       swap(x, y);
       printf("x is %i, y is %i\n", x, y);
   }
-  
+
   void swap(int a, int b)
   {
       int tmp = a;
@@ -795,21 +797,21 @@
   
   ```
   // Swaps two integers using pointers
-  
+
   #include <stdio.h>
-  
+
   void swap(int *a, int *b);
-  
+
   int main(void)
   {
       int x = 1;
       int y = 2;
-  
+
       printf("x is %i, y is %i\n", x, y);
       swap(&x, &y);
       printf("x is %i, y is %i\n", x, y);
   }
-  
+
   void swap(int *a, int *b)
   {
       int tmp = *a;
@@ -839,9 +841,9 @@
   
   ```
   // Gets an int from user using scanf
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n;
@@ -858,9 +860,9 @@
   
   ```
   // Dangerously gets a string from user using scanf with array
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char s[4];
@@ -875,10 +877,10 @@
   
   ```
   // Using malloc
-  
+
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   int main(void)
   {
       char *s = malloc(4);
@@ -899,7 +901,7 @@
   
   ```
   #include <stdio.h>
-  
+
   int main(void)
   {
       char s[4];
@@ -920,23 +922,23 @@
   
   ```
   // Saves names and numbers to a CSV file
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Open CSV file
       FILE *file = fopen("phonebook.csv", "a");
-  
+
       // Get name and number
       char *name = get_string("Name: ");
       char *number = get_string("Number: ");
-  
+
       // Print to file
       fprintf(file, "%s,%s\n", name, number);
-  
+
       // Close file
       fclose(file);
   }
@@ -950,11 +952,11 @@
   
   ```
   // Saves names and numbers to a CSV file, checking for NULL
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Open CSV file
@@ -963,14 +965,14 @@
       {
           return 1;
       }
-  
+
       // Get name and number
       char *name = get_string("Name: ");
       char *number = get_string("Number: ");
-  
+
       // Print to file
       fprintf(file, "%s,%s\n", name, number);
-  
+
       // Close file
       fclose(file);
   }
@@ -983,23 +985,23 @@
   
   ```
   // Copies a file
-  
+
   #include <stdio.h>
-  
+
   typedef unsigned char BYTE;
-  
+
   int main(int argc, char *argv[])
   {
       FILE *src = fopen(argv[1], "rb");
       FILE *dst = fopen(argv[2], "wb");
-  
+
       BYTE b;
-  
+
       while (fread(&b, sizeof(b), 1, src) != 0)
       {
           fwrite(&b, sizeof(b), 1, dst);
       }
-  
+
       fclose(dst);
       fclose(src);
   }

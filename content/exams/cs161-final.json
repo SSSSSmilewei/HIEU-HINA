@@ -1,0 +1,206 @@
+{
+ "format": "hiana-exam@1",
+ "id": "cs161-final",
+ "course": "cs161",
+ "item": "exam-final",
+ "title": "结课限时考核（改编自官方考试复习工作纸）",
+ "source": "UC Berkeley CS 161 Fall 2026 Exam Prep Worksheets 01–07（官方考试复习工作纸，含官方解答）",
+ "license": "题目改编自 UC Berkeley CS161 fa26 官方考试复习工作纸（cs161.org/assets/discussions/，© CS161 课程组），答案逐题对照官方解答；中文改编 海纳协会，仅供本校内部学习交流",
+ "minutes": 110,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "范围：五大单元——安全原则、内存安全（x86 栈、溢出与缓解）、现代密码学（模式、哈希/MAC、密钥交换、签名）、Web 安全（XSS/CSRF/SQLi/同源）、网络安全（DNS、TLS、攻击者模型）。\n\n- 限时 110 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存。\n- 可以看站内讲义、官方教材和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 判断题选「正确 / 错误」；十六进制带 `0x` 前缀、字母大写；2 的幂写成 `2^32` 或十进制都算对。\n- 改编说明：原卷中需要画栈图、写利用字符串的长题未收录，其余逐题改编并保留官方答案。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+ "sections": [
+  {
+   "title": "第 1 大题：安全原则（6 分）",
+   "intro": "改编自 fa26 Exam Prep 1 第 1 题（官方解答已核对）。",
+   "questions": [
+    {
+     "id": "f-q1",
+     "type": "choice",
+     "points": 2,
+     "prompt": "停电期间 Carol 下载了一个手机手电筒应用；一点开按钮，应用就申请了定位、通讯录和麦克风权限。这违反了哪条安全原则？",
+     "choices": ["安全是经济学（Security is economics）", "最小权限（Least privilege）", "职责分离（Separation of responsibility）", "从一开始就设计安全（Design in security from the start）"],
+     "answer": 1,
+     "explain": "官方解答：手电筒应用根本不需要这些权限才能实现功能；对敏感资源的过度授权违反最小权限原则。（Exam Prep 1 Q1.2）"
+    },
+    {
+     "id": "f-q2",
+     "type": "choice",
+     "points": 2,
+     "prompt": "公司要求员工每 30 天换一次工作机密码；员工记不住，只好把密码写下来或在旧密码上小改。这项政策违反了哪条安全原则？",
+     "choices": ["纵深防御（Defense in depth）", "完全仲裁（Ensure complete mediation）", "考虑人为因素（Consider human factors）", "故障安全默认（Fail-safe defaults）"],
+     "answer": 2,
+     "explain": "官方解答：强制频繁轮换密码迫使用户采取不安全的行为（写下来、小改），这是忽视人为因素的典型反例；实践界已建议逐步取消强制轮换。（Exam Prep 1 Q1.1）"
+    },
+    {
+     "id": "f-q3",
+     "type": "choice",
+     "points": 2,
+     "prompt": "一所 100 名学生、每人每年 1 万美元学费的私立学校，「我的财务」页面对暴力破解脆弱；顾问估算攻击者要花 2000 万美元租算力才能攻破，却告诉校长不必担心。他依据的是哪条原则？",
+     "choices": ["安全是经济学（Security is economics）", "从一开始就设计安全", "最小权限", "考虑人为因素"],
+     "answer": 0,
+     "explain": "官方解答：网站每年只经手 100 万美元，攻击者不值得花 2000 万美元去偷它——防御收益应与攻击成本相称。（Exam Prep 1 Q1.3）"
+    }
+   ]
+  },
+  {
+   "title": "第 2 大题：内存安全与 x86（7 分）",
+   "intro": "改编自 fa26 Exam Prep 1 第 2 题与 Exam Prep 2 第 1 题（官方解答已核对）。",
+   "questions": [
+    {
+     "id": "f-q4",
+     "type": "choice",
+     "points": 1,
+     "prompt": "正常（非恶意）程序运行时，EBP 总是大于等于 ESP。",
+     "choices": ["正确", "错误"],
+     "answer": 0,
+     "explain": "官方解答：EBP 指向当前栈帧的顶部（高地址），ESP 指向底部（低地址），正常执行中 EBP ≥ ESP。（Exam Prep 1 Q2.1）"
+    },
+    {
+     "id": "f-q5",
+     "type": "choice",
+     "points": 1,
+     "prompt": "x86 调用约定中，参数按函数签名里列出的顺序压栈。",
+     "choices": ["正确", "错误"],
+     "answer": 1,
+     "explain": "官方解答：参数是逆序压栈的。（Exam Prep 1 Q2.2）"
+    },
+    {
+     "id": "f-q6",
+     "type": "choice",
+     "points": 1,
+     "prompt": "调用约定的第 10 步「恢复旧的 eip（rip）」通常由 `ret` 指令完成。",
+     "choices": ["正确", "错误"],
+     "answer": 0,
+     "explain": "官方解答：ret 等价于 pop eip。（Exam Prep 1 Q2.4）"
+    },
+    {
+     "id": "f-q7",
+     "type": "multi",
+     "points": 2,
+     "prompt": "如下 C 代码中存在哪些内存安全漏洞？\n\n```c\nvoid sleep() {\n  char dream[24];\n  fread(dream, 24, 1, stdin);\n  count_sheep(dream);\n}\nvoid count_sheep(char* input) {\n  size_t num_sheep;\n  fread(&num_sheep, sizeof(size_t), 1, stdin);\n  if (num_sheep > 64) {\n    exit(1);\n  }\n  printf(input);\n}\n```",
+     "choices": ["栈缓冲区溢出", "格式化字符串漏洞", "堆缓冲区溢出", "差一错误（off-by-one）"],
+     "answers": [1],
+     "explain": "两处 fread 的字节数都和缓冲区大小严格相等（`dream[24]` 读 24 字节、`num_sheep` 按 sizeof 读），没有溢出；但 `printf(input)` 把用户输入当格式串解释——`%n`、`%x` 会读写栈内存，是教科书式的格式化字符串漏洞。（Exam Prep 2 Q1.4 代码）"
+    },
+    {
+     "id": "f-q8",
+     "type": "multi",
+     "points": 2,
+     "prompt": "上一题的代码里，如果利用方式是把 shellcode 写进 `dream` 再改写返回地址跳过去，下列哪些防御（各自独立考虑）能让原样的利用失败？",
+     "choices": ["ASLR（地址空间布局随机化）", "DEP/NX（不可执行页）", "都不行"],
+     "answers": [0, 1],
+     "explain": "官方解答：ASLR 让返回地址（RIP 所在处）每次都在不同地址，写死的跳转地址失效；DEP/NX 让栈上的 shellcode 不可执行。绕过要分别靠泄露地址（info leak）和 ROP。（Exam Prep 2 Q1.7）"
+    }
+   ]
+  },
+  {
+   "title": "第 3 大题：现代密码学（7 分）",
+   "intro": "改编自 fa26 Exam Prep 5 第 1 题与教材第 6—13 章要点（官方解答已核对）。",
+   "questions": [
+    {
+     "id": "f-q9",
+     "type": "choice",
+     "points": 2,
+     "prompt": "Alice 和 Bob 约定大素数 p 与生成元 g，用 Diffie–Hellman 协商会话密钥：Alice 选随机 x，发 `X = g^x mod p`；Bob 选随机 y，发 `Y = g^y mod p`。**Bob** 应该用哪个式子派生共享密钥（再喂给哈希函数）？",
+     "choices": ["X mod p", "X^y mod p", "g^(x+y) mod p", "XY mod p"],
+     "answer": 1,
+     "explain": "官方解答：Bob 用 Alice 的 X 和自己的 y：X^y = (g^x)^y = g^(xy) mod p。（Exam Prep 5 Q1.1）"
+    },
+    {
+     "id": "f-q10",
+     "type": "choice",
+     "points": 2,
+     "prompt": "同上协议，**Alice** 应该用哪个式子派生共享密钥？",
+     "choices": ["Y mod p", "Y^x mod p", "g^(x+y) mod p", "XY mod p"],
+     "answer": 1,
+     "explain": "官方解答：Alice 用 Bob 的 Y 和自己的 x：Y^x = (g^y)^x = g^(xy) mod p。两边得到同一个 g^(xy)。（Exam Prep 5 Q1.2）"
+    },
+    {
+     "id": "f-q11",
+     "type": "multi",
+     "points": 2,
+     "prompt": "关于密码学哈希、MAC 与数字签名，下列说法正确的有哪些？",
+     "choices": ["哈希函数带密钥，能提供认证性", "MAC 只有共享密钥的双方能验证，不能向第三方证明来源", "数字签名用私钥签名、任何人可用公钥验证，提供不可抵赖性", "把用户口令用普通哈希（无盐、快速）存库是安全做法"],
+     "answers": [1, 2],
+     "explain": "哈希不带密钥、只保证压缩与抗碰撞性质（教材第 7 章）；MAC 的验证能力随密钥共享扩散（第 8 章）；签名提供不可抵赖性（第 12 章）；口令应加盐并用慢哈希（第 14 章）。"
+    },
+    {
+     "id": "f-q12",
+     "type": "choice",
+     "points": 1,
+     "prompt": "CBC 模式加密后，攻击者翻转密文第 i 组的某个字节，解密结果会怎样？",
+     "choices": ["全部明文损坏", "第 i 组明文整块损坏，且第 i+1 组明文的同位字节被可控地翻转", "只有第 i+1 组明文损坏", "解密函数直接报错，不可能有任何明文信息泄露"],
+     "answer": 1,
+     "explain": "P_i = D(C_i) ⊕ C_{i-1}：C_i 变化让 D(C_i) 整块雪崩（P_i 全坏），而 P_{i+1} = D(C_{i+1}) ⊕ C_i 只在同位字节上异或了攻击者选的值——这就是 CBC 的可控比特翻转（教材第 6 章）。"
+    }
+   ]
+  },
+  {
+   "title": "第 4 大题：Web 安全（6 分）",
+   "intro": "改编自教材第 17—22 章要点与 fa26 讲义。",
+   "questions": [
+    {
+     "id": "f-q13",
+     "type": "multi",
+     "points": 2,
+     "prompt": "防御 SQL 注入，下列做法正确的有哪些？",
+     "choices": ["用参数化查询（prepared statement），用户输入只作为 ? 的参数传入", "把用户输入里的单引号过滤掉就够了", "用存储过程封装查询逻辑（参数仍以数据形式传入）", "把 SQL 语句拼接逻辑移到前端 JavaScript 里"],
+     "answers": [0, 2],
+     "explain": "根本防法是代码与数据分离：参数化查询和带参数的存储过程都做到这一点；黑名单过滤（删引号）能被编码、注释等手段绕过；挪到前端没有任何防御意义（教材第 17 章）。"
+    },
+    {
+     "id": "f-q14",
+     "type": "choice",
+     "points": 2,
+     "prompt": "判断：只把 cookie 标记为 `HttpOnly`（禁止 JavaScript 读取）就足以防住所有 XSS 攻击。",
+     "choices": ["正确", "错误"],
+     "answer": 1,
+     "explain": "HttpOnly 只保护该 cookie 不被脚本窃取；XSS 还能改页面内容、发起伪造请求、窃取其他信息。防 XSS 的根本是输出转义 + CSP（教材第 22 章）。"
+    },
+    {
+     "id": "f-q15",
+     "type": "choice",
+     "points": 2,
+     "prompt": "CSRF 攻击成立的根本前提是什么？",
+     "choices": ["服务器被入侵", "浏览器向目标站发请求时会自动附带该站的 Cookie 凭证", "受害者点击了带病毒的附件", "网站使用了 HTTPS 但证书过期"],
+     "answer": 1,
+     "explain": "恶意页面让受害者浏览器发出跨站请求，浏览器自动带上目标站 Cookie，服务器无法区分这是用户本意——防法是 CSRF token、SameSite Cookie（教材第 21 章）。"
+    }
+   ]
+  },
+  {
+   "title": "第 5 大题：网络安全（6 分）",
+   "intro": "改编自 fa26 Exam Prep 7 第 1 题与教材第 25—33 章（官方解答已核对）。",
+   "questions": [
+    {
+     "id": "f-q16",
+     "type": "multi",
+     "points": 2,
+     "prompt": "学生对 cs161.berkeley.edu 发起普通 DNS 解析（无 DNSSEC、无 DNS over HTTPS），Mallory 是学生与递归解析器之间**在路上**（in-path）的攻击者。她能做到下列哪些事？",
+     "choices": ["看到学生正在查询哪个域名", "伪造 DNS 应答，把域名映射到攻击者控制的 IP", "在浏览器完成 TLS 证书校验后解密学生的 HTTPS 流量", "直接读取真实服务器上存储的 Cookie"],
+     "answers": [0, 1],
+     "explain": "官方解答（Exam Prep 7 Q1.1）：普通 DNS 明文且无认证，在路攻击者既能看到查询又能伪造应答；但 HTTPS 的机密性由 TLS 保证（证书校验通过后流量不解密），Cookie 存在浏览器而非服务器，读取不到。"
+    },
+    {
+     "id": "f-q17",
+     "type": "choice",
+     "points": 2,
+     "prompt": "上题中改用 DNS over HTTPS（DoH）后，Mallory 还能做到哪件事？",
+     "choices": ["看到学生正在查询哪个域名", "伪造 DNS 应答把域名映射到攻击者的 IP", "两件都做不到", "两件都仍然做得到"],
+     "answer": 2,
+     "explain": "官方解答（Exam Prep 7 Q1.2）：DoH 把 DNS 查询装进加密的 HTTPS 连接，在路攻击者既看不到查询内容，也无法注入伪造应答。"
+    },
+    {
+     "id": "f-q18",
+     "type": "text",
+     "points": 2,
+     "prompt": "BGP 里 `128.32.131/24` 这个子网里有多少个地址？（写成 2 的幂或十进制均可）",
+     "accept": ["2^8", "2**8", "2 ^ 8", "256"],
+     "explain": "教材官方理解检查：前缀 24 位，剩余 32 − 24 = 8 位主机部分，共 2^8 = 256 个地址。（教材 BGP 章 Sanity check）"
+    }
+   ]
+  }
+ ]
+}

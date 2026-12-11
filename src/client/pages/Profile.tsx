@@ -13,7 +13,7 @@ import { Dialog, ErrorBox, Skeleton, Spinner, useConfirm, useDialogClose, useTit
 
 const GROUP_COLOR: Record<string, string> = { "site:attendance": "var(--l3)", "site:reflection": "var(--l2)", "site:study": "var(--l4)" };
 const colorOf = (s: SourceSeries) => GROUP_COLOR[s.source] ?? "var(--sub)";
-const MONO: Record<string, string> = { github: "GH", "leetcode-cn": "力扣", leetcode: "LC", codeforces: "CF", atcoder: "AT", wakatime: "WT", maimemo: "墨墨", bbdc: "不背", duolingo: "多邻" };
+const MONO: Record<string, string> = { github: "GH", "leetcode-cn": "力扣", leetcode: "LC", codeforces: "CF", atcoder: "AT", maimemo: "墨墨", bbdc: "不背", duolingo: "多邻" };
 
 export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) {
   useTitle("设置");
@@ -95,7 +95,7 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
         <Icon name="code" size={18} />
         <span className="stack grow" style={{ gap: 2 }}>
           <span style={{ fontWeight: 500 }}>我的仓库</span>
-          <span className="small sub">作业和刷题的代码都保存在自己的 Git 仓库里，可以查看提交历史和每次的改动，也可以克隆到本地或镜像到 GitHub。</span>
+          <span className="small sub">作业和算法试炼的代码都保存在自己的 Git 仓库里，可以查看提交历史和每次的改动，也可以克隆到本地或镜像到 GitHub。</span>
         </span>
       </Link>
 
@@ -426,7 +426,7 @@ function BindForm({ data }: { data: HeatmapPayload }) {
   const p = usable.find((x) => x.id === source);
   const groups: [string, string][] = [
     ["code", "写代码"],
-    ["algo", "刷题"],
+    ["algo", "算法练习"],
     ["english", "英语"],
   ];
   return (

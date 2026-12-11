@@ -141,10 +141,10 @@ describe("接口", () => {
     expect(hm.data.series.map((s: { source: string }) => s.source)).toEqual(["site:attendance", "site:reflection", "site:study"]);
     expect(hm.data.providers.find((p: { id: string }) => p.id === "maimemo").needsUserSecret).toContain("开放 API");
 
-    // 绑定一个待实测的平台被拒绝，提示清楚
+    // 绑定一个不支持的平台（WakaTime 已删）被拒绝，提示清楚
     const bad = await call("lin", "POST", "/api/heatmap/bindings", { source: "wakatime", handle: "lin" });
     expect(bad.status).toBe(400);
-    expect(bad.data.error).toContain("暂不支持");
+    expect(bad.data.error).toContain("不支持这个平台");
 
     // 签到：把晚自习设成每天全天，避免测试受当前时间影响；打开现场口令
     expect((await call("admin", "PUT", "/api/admin/attendance/settings", { days: "1,2,3,4,5,6,7", window: "00:00-23:59", requireCode: true })).status).toBe(200);

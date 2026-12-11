@@ -1,0 +1,42 @@
+{
+  "fso-8a": [
+    {
+      "id": "fso-p8a-1",
+      "type": "text",
+      "prompt": "官方正文「Schemas and queries」一节。GraphQL 里发起数据读取的查询用的关键字是哪个（一个英文单词）？",
+      "answer": ["query"],
+      "explain": "query 读数据、mutation 写数据、subscription 订阅，这是 GraphQL 操作的三大关键字。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p8a-2",
+      "type": "choice",
+      "prompt": "官方正文说 GraphQL 是「REST 的现代替代方案」。与 REST 相比，GraphQL 的一个主要特点是？",
+      "options": [
+        "只能配合 Python 后端",
+        "客户端用一种查询语言精确描述要什么数据，通常整张图只暴露一个端点",
+        "不支持嵌套数据的查询",
+        "必须使用 MongoDB 存数据"
+      ],
+      "answer": 1,
+      "explain": "GraphQL 把 API 建模成一张图，客户端在查询里写清要哪些字段（可以嵌套），一个端点（如 /graphql）搞定所有读写，避免 REST 的欠取/过取。",
+      "origin": "official"
+    }
+  ],
+  "fso-8b": [
+    {
+      "id": "fso-p8b-1",
+      "type": "choice",
+      "prompt": "官方正文「Doing mutations」「Updating the cache」讲过：Apollo Client 里执行 mutation 之后，让界面显示最新数据的办法是？",
+      "options": [
+        "只能手动刷新浏览器",
+        "在 mutation 里用 refetchQueries 或直接更新缓存，让 Apollo 重新渲染界面",
+        "缓存会自动全部失效，什么都不用做",
+        "必须重启服务器"
+      ],
+      "answer": 1,
+      "explain": "Apollo Client 靠本地缓存驱动界面。mutation 不会自动刷新相关查询，要 refetchQueries 重取，或用 cache.updateQuery 直接改缓存。",
+      "origin": "official"
+    }
+  ]
+}

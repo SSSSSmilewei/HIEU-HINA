@@ -1,0 +1,229 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-272a",
+  "title": "Dima and Friends",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/272/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n迪马和他的朋友们整晚都在迪马家玩捉迷藏，结果把房间弄得一团糟。早晨，他们决定要打扫一下房间。\n\n为了决定到底由谁来打扫房间，朋友们决定玩一个“报数淘汰”的游戏。首先，所有人站成一个圈，然后每个人用一只手伸出若干手指（1到5根），随后他们围着圈从迪马开始，按照所有人伸出的手指总数依次报数。报数停止时指到的人就要负责打扫房间。\n\n例如，如果只有迪马和他的一位朋友玩捉迷藏，在报数时总共伸出了 $7$ 根手指，那么最后由迪马打扫房间。如果伸出的是 $2$ 或 $8$ 根手指，则将由他的朋友打扫房间。\n\n迪马已经知道他的朋友们会分别伸出多少根手指。现在他想知道，他可以用一只手伸出多少根手指（1到5根），才能不被选中去打扫房间。请你帮助迪马计算有多少种方法不被选中。\n\n### 输入格式\n\n第一行包含一个整数 $n$ $(1 \\leq n \\leq 100)$，表示迪马的朋友数量。迪马本人不算在内。第二行包含 $n$ 个不超过 $5$ 的正整数，分别表示迪马的朋友们所伸出的手指数。\n\n每两个数字之间用一个空格隔开。\n\n### 输出格式\n\n输出一个整数，表示满足条件的方法种类数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1\n1\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n1\n2\n\n输出：\n2\n```\n\n**样例 3**\n\n```text\n输入：\n2\n3 5\n\n输出：\n3\n```\n\n### 说明/提示\n\n在第一个样例中，迪马可以伸出 $1$、$3$ 或 $5$ 根手指。如果迪马伸出 $3$ 根手指，报数过程是：迪马、朋友、迪马、朋友。\n\n在第二个样例中，迪马可以伸出 $2$ 或 $4$ 根手指。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1\n1",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "1\n2",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "2\n3 5",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Dima and his friends have been playing hide and seek at Dima's place all night. As a result, Dima's place got messy. In the morning they decided that they need to clean the place.\n\nTo decide who exactly would clean the apartment, the friends want to play a counting-out game. First, all the guys stand in a circle, and then each of them shows some number of fingers on one hand (one to five), and then the boys count in a circle, starting from Dima, the number of people, respective to the total number of fingers shown. The person on who the countdown stops will clean the apartment.\n\nFor example, if Dima and one of his friends played hide and seek, and 7 fingers were shown during the counting-out, then Dima would clean the place. If there were 2 or say, 8 fingers shown, then his friend would clean the place.\n\nDima knows how many fingers each of his friends will show during the counting-out. Now he is interested in the number of ways to show some number of fingers on one hand (one to five), so that he did not have to clean the place. Help Dima.\n\n### Input\n\nThe first line contains integer n (1 ≤ n ≤ 100) — the number of Dima's friends. Dima himself isn't considered to be his own friend. The second line contains n positive integers, not exceeding 5, representing, how many fingers the Dima's friends will show.\n\nThe numbers in the lines are separated by a single space.\n\n### Output\n\nIn a single line print the answer to the problem.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n1\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1\n2\n\nOutput:\n2\n```\n\n**Example 3**\n\n```text\nInput:\n2\n3 5\n\nOutput:\n3\n```\n\n### Note\n\nIn the first sample Dima can show 1, 3 or 5 fingers. If Dima shows 3 fingers, then the counting-out will go like that: Dima, his friend, Dima, his friend.\n\nIn the second sample Dima can show 2 or 4 fingers.\n"
+}

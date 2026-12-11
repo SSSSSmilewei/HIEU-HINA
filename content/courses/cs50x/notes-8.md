@@ -1,5 +1,7 @@
 # 第 8 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 前几周，我们向你介绍了 Python，这是一门高级编程语言，使用的构件和我们在 C 中学到的相同。今天，我们将在 HTML、CSS 和 JavaScript 中进一步扩展这些构件。
@@ -130,9 +132,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates HTML -->
-  
+
   <html lang="en">
       <head>
           <title>hello, title</title>
@@ -157,9 +159,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates paragraphs -->
-  
+
   <html lang="en">
       <head>
           <title>paragraphs</title>
@@ -194,49 +196,49 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates headings (for chapters, sections, subsections, etc.) -->
-  
+
   <html lang="en">
-  
+
       <head>
           <title>headings</title>
       </head>
-  
+
       <body>
-  
+
           <h1>One</h1>
           <p>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus convallis scelerisque quam, vel hendrerit lectus viverra eu. Praesent posuere eget lectus ut faucibus. Etiam eu velit laoreet, gravida lorem in, viverra est. Cras ut purus neque. In porttitor non lorem id lobortis. Mauris gravida metus libero, quis maximus dui porta at. Donec lacinia felis consectetur venenatis scelerisque. Nulla eu nisl sollicitudin, varius velit sit amet, vehicula erat. Curabitur sollicitudin felis sit amet orci mattis, a tempus nulla pulvinar. Aliquam erat volutpat.
           </p>
-  
+
           <h2>Two</h2>
           <p>
               Mauris ut dui in eros semper hendrerit. Morbi vel elit mi. Sed sit amet ex non quam dignissim dignissim et vel arcu. Pellentesque eget elementum orci. Morbi ac cursus ex. Pellentesque quis turpis blandit orci dapibus semper sed non nunc. Nulla et dolor nec lacus finibus volutpat. Sed non lorem diam. Donec feugiat interdum interdum. Vivamus et justo in enim blandit fermentum vel at elit. Phasellus eu ante vitae ligula varius aliquet. Etiam id posuere nibh.
           </p>
-  
+
           <h3>Three</h3>
           <p>
               Aenean venenatis convallis ante a rhoncus. Nullam in metus vel diam vehicula tincidunt. Donec lacinia metus sem, sit amet egestas elit blandit sit amet. Nunc egestas sem quis nisl mattis semper. Pellentesque ut magna congue lorem eleifend sodales. Donec tortor tortor, aliquam vitae mollis sed, interdum ut lectus. Mauris non purus quis ipsum lacinia tincidunt.
           </p>
-  
+
           <h4>Four</h4>
           <p>
               Integer at justo lacinia libero blandit aliquam ut ut dui. Quisque tincidunt facilisis venenatis. Nullam dictum odio quis lorem luctus, vel malesuada dolor luctus. Aenean placerat faucibus enim a facilisis. Maecenas eleifend quis massa sed eleifend. Ut ultricies, dui ac vulputate hendrerit, ex metus iaculis diam, vitae fermentum libero dui et ante. Phasellus suscipit, arcu ut consequat sagittis, massa urna accumsan massa, eu aliquet nulla lorem vitae arcu. Pellentesque rutrum felis et metus porta semper. Nam ac consectetur mauris.
           </p>
-  
+
           <h5>Five</h5>
           <p>
               Suspendisse rutrum vestibulum odio, sed venenatis purus condimentum sed. Morbi ornare tincidunt augue eu auctor. Vivamus sagittis ac lectus at aliquet. Nulla urna mauris, interdum non nibh in, vehicula porta enim. Donec et posuere sapien. Pellentesque ultrices scelerisque ipsum, vel fermentum nibh tincidunt et. Proin gravida porta ipsum nec scelerisque. Vestibulum fringilla erat at turpis laoreet, nec hendrerit nisi scelerisque.
           </p>
-  
+
           <h6>Six</h6>
           <p>
               Sed quis malesuada mi. Nam id purus quis augue sagittis pharetra. Nulla facilisi. Maecenas vel fringilla ante. Cras tristique, arcu sit amet blandit auctor, urna elit ultricies lacus, a malesuada eros dui id massa. Aliquam sem odio, pretium vel cursus eget, scelerisque at urna. Vestibulum posuere a turpis consectetur consectetur. Cras consequat, risus quis tempor egestas, nulla ipsum ornare erat, nec accumsan nibh lorem nec risus. Integer at iaculis lacus. Integer congue nunc massa, quis molestie felis pellentesque vestibulum. Nulla odio tortor, aliquam nec quam in, ornare aliquet sapien.
           </p>
-  
+
       </body>
-  
+
   </html>
   ```
   
@@ -247,9 +249,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates (unordered) lists -->
-  
+
   <html lang="en">
       <head>
           <title>list</title>
@@ -271,9 +273,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates (ordered) lists -->
-  
+
   <html lang="en">
       <head>
           <title>list</title>
@@ -295,9 +297,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates table -->
-  
+
   <html lang="en">
       <head>
           <title>table</title>
@@ -336,9 +338,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates image -->
-  
+
   <html lang="en">
       <head>
           <title>image</title>
@@ -356,9 +358,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates video -->
-  
+
   <html lang="en">
       <head>
           <title>video</title>
@@ -378,9 +380,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates link -->
-  
+
   <html lang="en">
       <head>
           <title>link</title>
@@ -398,9 +400,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates form -->
-  
+
   <html lang="en">
       <head>
           <title>search</title>
@@ -421,9 +423,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates additional form attributes -->
-  
+
   <html lang="en">
       <head>
           <title>search</title>
@@ -449,9 +451,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates type="email" -->
-  
+
   <html lang="en">
       <head>
           <title>register</title>
@@ -472,9 +474,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates pattern attribute for email -->
-  
+
   <html lang="en">
       <head>
           <title>register</title>
@@ -501,9 +503,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates inline CSS with P tags -->
-  
+
   <html lang="en">
       <head>
           <title>css</title>
@@ -529,9 +531,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Removes outer DIV -->
-  
+
   <html lang="en">
       <head>
           <title>css</title>
@@ -557,33 +559,33 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates class selectors -->
-  
+
   <html lang="en">
       <head>
           <style>
-  
+
               .centered
               {
                   text-align: center;
               }
-  
+
               .large
               {
                   font-size: large;
               }
-  
+
               .medium
               {
                   font-size: medium;
               }
-  
+
               .small
               {
                   font-size: small;
               }
-  
+
           </style>
           <title>css</title>
       </head>
@@ -611,17 +613,17 @@
   {
       text-align: center;
   }
-  
+
   .large
   {
       font-size: large;
   }
-  
+
   .medium
   {
       font-size: medium;
   }
-  
+
   .small
   {
       font-size: small;
@@ -635,9 +637,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates external stylesheets -->
-  
+
   <html lang="en">
       <head>
           <link href="style.css" rel="stylesheet">
@@ -678,9 +680,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates table -->
-  
+
   <html lang="en">
       <head>
           <title>phonebook</title>
@@ -719,9 +721,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates table with Bootstrap -->
-  
+
   <html lang="en">
       <head>
           <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -762,18 +764,18 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates onsubmit -->
-  
+
   <html lang="en">
       <head>
           <script>
-  
+
               function greet()
               {
                   alert('hello, ' + document.querySelector('#name').value);
               }
-  
+
           </script>
           <title>hello</title>
       </head>
@@ -793,20 +795,20 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates DOMContentLoaded -->
-  
+
   <html lang="en">
       <head>
           <script>
-  
+
               document.addEventListener('DOMContentLoaded', function() {
                   document.querySelector('form').addEventListener('submit', function(e) {
                       alert('hello, ' + document.querySelector('#name').value);
                       e.preventDefault();
                   });
               });
-  
+
           </script>
           <title>hello</title>
       </head>
@@ -826,13 +828,13 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates keyup and template literals -->
-  
+
   <html lang="en">
       <head>
           <script>
-  
+
               document.addEventListener('DOMContentLoaded', function() {
                   let input = document.querySelector('input');
                   input.addEventListener('keyup', function(event) {
@@ -845,7 +847,7 @@
                       }
                   });
               });
-  
+
           </script>
           <title>hello</title>
       </head>
@@ -866,9 +868,9 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <!-- Demonstrates programmatic changes to style -->
-  
+
   <html lang="en">
       <head>
           <title>background</title>
@@ -878,7 +880,7 @@
           <button id="green">G</button>
           <button id="blue">B</button>
           <script>
-  
+
               let body = document.querySelector('body');
               document.querySelector('#red').addEventListener('click', function() {
                   body.style.backgroundColor = 'red';
@@ -889,7 +891,7 @@
               document.querySelector('#blue').addEventListener('click', function() {
                   body.style.backgroundColor = 'blue';
               });
-  
+
           </script>
       </body>
   </html>
@@ -902,11 +904,11 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
       <head>
           <script>
-  
+
               // Toggles visibility of greeting
               function blink()
               {
@@ -920,10 +922,10 @@
                       body.style.visibility = 'hidden';
                   }
               }
-  
+
               // Blink every 500ms
               window.setInterval(blink, 500);
-  
+
           </script>
           <title>blink</title>
       </head>
@@ -940,22 +942,22 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <title>autocomplete</title>
       </head>
-  
+
       <body>
-  
+
           <input autocomplete="off" autofocus placeholder="Query" type="text">
-  
+
           <ul></ul>
-  
+
           <script src="large.js"></script>
           <script>
-        
+
               let input = document.querySelector('input');
               input.addEventListener('keyup', function(event) {
                   let html = '';
@@ -968,9 +970,9 @@
                   }
                   document.querySelector('ul').innerHTML = html;
               });
-  
+
           </script>
-  
+
       </body>
   </html>
   ```

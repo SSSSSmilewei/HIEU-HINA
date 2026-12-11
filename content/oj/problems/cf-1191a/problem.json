@@ -1,0 +1,178 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1191a",
+  "title": "Tokitsukaze and Enhancement",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1191/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n时津风是游戏“舰队 Collection”中的角色之一。在这个游戏中，每个角色都有一个共同的属性——生命值（Health Points，简称 HP）。\n\n通常，不同的 HP 值被分为 $4$ 个类别：\n\n- 如果 HP 形如 $4n+1$，即除以 $4$ 的余数为 $1$，则为 $A$ 类；\n- 如果 HP 形如 $4n+3$，即除以 $4$ 的余数为 $3$，则为 $B$ 类；\n- 如果 HP 形如 $4n+2$，即除以 $4$ 的余数为 $2$，则为 $C$ 类；\n- 如果 HP 形如 $4n$，即除以 $4$ 的余数为 $0$，则为 $D$ 类。\n\n上述 $n$ 可以为任意整数。\n\n这 $4$ 个类别的优先级从高到低依次为 $A > B > C > D$，也就是说 $A$ 类最高，$D$ 类最低。\n\n在游戏过程中，玩家可以提升角色的 HP。现在，时津风希望你帮她将 HP 增加不超过 $2$（即可以增加 $0$、$1$ 或 $2$）。她应该增加多少 HP，才能让自己的 HP 达到尽可能高的类别？\n\n### 输入格式\n\n一行一个整数 $x$（$30 \\leq x \\leq 100$），表示时津风当前的 HP 值。\n\n### 输出格式\n\n输出两个内容：一个整数 $a$（$0 \\leq a \\leq 2$）和一个大写字母 $b$（$b \\in \\lbrace A, B, C, D \\rbrace$），表示最优的做法是将 HP 增加 $a$，此时 HP 的类别为 $b$。\n\n注意，输出的字母区分大小写。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n33\n\n输出：\n0 A\n```\n\n**样例 2**\n\n```text\n输入：\n98\n\n输出：\n1 B\n```\n\n### 说明/提示\n\n对于第一个样例，时津风的 HP 已经是 $A$ 类，因此无需提升能力。\n\n对于第二个样例：\n\n- 如果不增加 HP，HP 仍为 $98$，等于 $4 \\times 24 + 2$，属于 $C$ 类；\n- 如果增加 $1$，HP 变为 $99$，等于 $4 \\times 24 + 3$，属于 $B$ 类；\n- 如果增加 $2$，HP 变为 $100$，等于 $4 \\times 25$，属于 $D$ 类。\n\n因此，最优做法是增加 $1$，使 HP 的类别变为 $B$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "33",
+        "output": "0 A",
+        "hidden": false
+      },
+      {
+        "input": "98",
+        "output": "1 B",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force"
+  ],
+  "statementEn": "Tokitsukaze is one of the characters in the game \"Kantai Collection\". In this game, every character has a common attribute — health points, shortened to HP.\n\nIn general, different values of HP are grouped into $4$ categories:\n\n- Category $A$ if HP is in the form of $(4 n + 1)$, that is, when divided by $4$, the remainder is $1$;\n- Category $B$ if HP is in the form of $(4 n + 3)$, that is, when divided by $4$, the remainder is $3$;\n- Category $C$ if HP is in the form of $(4 n + 2)$, that is, when divided by $4$, the remainder is $2$;\n- Category $D$ if HP is in the form of $4 n$, that is, when divided by $4$, the remainder is $0$.\n\nThe above-mentioned $n$ can be any integer.\n\nThese $4$ categories ordered from highest to lowest as $A > B > C > D$, which means category $A$ is the highest and category $D$ is the lowest.\n\nWhile playing the game, players can increase the HP of the character. Now, Tokitsukaze wants you to increase her HP by at most $2$ (that is, either by $0$, $1$ or $2$). How much should she increase her HP so that it has the highest possible category?\n\n### Input\n\nThe only line contains a single integer $x$ ($30 \\leq x \\leq 100$) — the value Tokitsukaze's HP currently.\n\n### Output\n\nPrint an integer $a$ ($0 \\leq a \\leq 2$) and an uppercase letter $b$ ($b \\in \\lbrace A, B, C, D \\rbrace$), representing that the best way is to increase her HP by $a$, and then the category becomes $b$.\n\nNote that the output characters are case-sensitive.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n33\n\nOutput:\n0 A\n```\n\n**Example 2**\n\n```text\nInput:\n98\n\nOutput:\n1 B\n```\n\n### Note\n\nFor the first example, the category of Tokitsukaze's HP is already $A$, so you don't need to enhance her ability.\n\nFor the second example:\n\n- If you don't increase her HP, its value is still $98$, which equals to $(4 \\times 24 + 2)$, and its category is $C$.\n- If you increase her HP by $1$, its value becomes $99$, which equals to $(4 \\times 24 + 3)$, and its category becomes $B$.\n- If you increase her HP by $2$, its value becomes $100$, which equals to $(4 \\times 25)$, and its category becomes $D$.\n\nTherefore, the best way is to increase her HP by $1$ so that the category of her HP becomes $B$.\n"
+}

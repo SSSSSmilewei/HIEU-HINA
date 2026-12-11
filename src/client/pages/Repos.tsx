@@ -176,11 +176,11 @@ export function ReposPage() {
               <section className="repo-section">
                 <h1 className="ide-h1">我的仓库</h1>
                 <p className="ide-muted">
-                  你在平台上做的作业和刷题都保存在这里，每个仓库都是真正的 Git 仓库，可以在网页里查看文件、提交历史和每一次的改动，也可以克隆到自己的电脑上。仓库默认是私有的，只有你本人和管理员能看到。
+                  你在平台上做的作业和算法试炼都保存在这里，每个仓库都是真正的 Git 仓库，可以在网页里查看文件、提交历史和每一次的改动，也可以克隆到自己的电脑上。仓库默认是私有的，只有你本人和管理员能看到。
                 </p>
                 {data.repos.length === 0 ? (
                   <div className="repo-empty">
-                    还没有仓库。第一次在作业台提交一份作业，或者刷题通过一道题以后，平台会自动建好对应的仓库。
+                    还没有仓库。第一次在作业台提交一份作业，或者在算法试炼中通过一道题以后，平台会自动建好对应的仓库。
                     <div style={{ marginTop: 10 }}>
                       <a className="ide-link" style={{ padding: 0 }} href="/courses/cs61a/sea" onClick={(e) => (e.preventDefault(), navigate("/courses/cs61a/sea"))}>
                         去 CS61A 深海地图做第一份作业

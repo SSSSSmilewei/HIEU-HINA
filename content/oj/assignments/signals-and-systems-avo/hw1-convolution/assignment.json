@@ -1,0 +1,214 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "signals-and-systems-avo",
+  "id": "hw1-convolution",
+  "title": "作业 1：卷积与 LTI 系统（第 4–6 讲）",
+  "semester": "sp11",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/",
+  "license": "站内编程作业由海纳协会依据 MIT RES.6.007 Signals and Systems（Alan V. Oppenheim，MIT OpenCourseWare，CC BY-NC-SA）课程内容自编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "hw1-convolution",
+  "repoDir": "hw/hw1",
+  "intro": "对应第 4–6 讲（卷积、LTI 系统的性质、微分与差分方程）：三道题覆盖离散线性卷积、循环卷积和差分方程的递归求解。全部用 Python 3 标准库完成（判题沙箱没有 numpy），浮点输出统一 6 位小数、按 $10^{-4}$ 容差判题。\n\n官方课程（MIT RES.6-007，Alan V. Oppenheim）的配套习题在[OCW 作业页](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/)，建议先做站内编程题、再挑官方习题纸笔练习。",
+  "problems": [
+    {
+      "id": "conv-sum",
+      "title": "第 1 题：离散时间线性卷积",
+      "titleEn": "Task 1: Discrete-Time Linear Convolution",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现离散时间信号的**线性卷积**（第 4 讲；LTI 系统的输出 $y[n] = x[n] * h[n]$）。两个序列都从 $n=0$ 开始：\n\n$$y[n] = \\sum_{k=-\\infty}^{\\infty} x[k]\\,h[n-k]$$\n\n长度为 $N$ 的 $x$ 与长度为 $M$ 的 $h$ 卷积得到长度 $N+M-1$ 的 $y$。\n\n**输入**：第 1 行两个整数 $N$ 和 $M$；第 2 行 $N$ 个浮点数（$x$ 的值）；第 3 行 $M$ 个浮点数（$h$ 的值）。\n\n**输出**：一行 $N+M-1$ 个浮点数（6 位小数），为 $y[0], y[1], \\dots$ 的值。\n\n**示例**：$x = (1, 2, 3, -1)$、$h = (0.5, 1, -2)$ 时，输出为 `0.500000 2.000000 1.500000 -1.500000 -7.000000 2.000000`（与公开测试用例一致）。判题按 $10^{-4}$ 容差比较浮点数。",
+      "statementEn": "Implement the **linear convolution** of discrete-time signals (Lecture 4; the output of an LTI system, $y[n] = x[n] * h[n]$). Both sequences start at $n = 0$:\n\n$$y[n] = \\sum_{k=-\\infty}^{\\infty} x[k]\\,h[n-k]$$\n\nConvolving $x$ of length $N$ with $h$ of length $M$ yields $y$ of length $N+M-1$.\n\n**Input**: line 1 has two integers $N$ and $M$; line 2 has $N$ floats (the values of $x$); line 3 has $M$ floats (the values of $h$).\n\n**Output**: one line of $N+M-1$ floats (6 decimals): $y[0], y[1], \\dots$\n\n**Example**: with $x = (1, 2, 3, -1)$ and $h = (0.5, 1, -2)$, the output is `0.500000 2.000000 1.500000 -1.500000 -7.000000 2.000000` (matching the public test case). Floating-point values are compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "conv-sum.py"
+      ],
+      "focus": {
+        "file": "conv-sum.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 3\n1.00 2.00 3.00 -1.00\n0.50 1.00 -2.00\n",
+            "output": "0.500000 2.000000 1.500000 -1.500000 -7.000000 2.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "按定义写双重循环：初始化 y 为 N+M-1 个 0，对每个 i、j 做 y[i+j] += x[i]*h[j]。",
+        "卷积和 $y[n]=\\sum_k x[k]h[n-k]$ 里让 $i+j$ 落在同一 $n$ 上累加，就是「翻转、平移、相乘、求和」的直接翻译。",
+        "边界：n-k 必须 同时落在 [0, N) 和 [0, M) 内；输出用 \"%.6f\" 格式化。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 4 讲：卷积（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec04"
+        }
+      ],
+      "tags": [
+        "卷积",
+        "LTI 系统"
+      ]
+    },
+    {
+      "id": "conv-circular",
+      "title": "第 2 题：N 点循环卷积",
+      "titleEn": "Task 2: N-Point Circular Convolution",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现两个 $N$ 点周期序列的**循环卷积**（第 4、10 讲；离散傅里叶级数的卷积性质）：\n\n$$y[n] = \\sum_{k=0}^{N-1} x[k]\\,h\\big[(n-k) \\bmod N\\big]$$\n\n循环卷积与 DFT 的关系：$Y[k] = X[k]\\,H[k]$（第 10–11 讲）。\n\n**输入**：第 1 行一个整数 $N$；第 2 行 $N$ 个浮点数（$x$）；第 3 行 $N$ 个浮点数（$h$）。\n\n**输出**：一行 $N$ 个浮点数（6 位小数），为 $y[0], \\dots, y[N-1]$。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Implement the **circular convolution** of two $N$-point periodic sequences (Lectures 4 and 10; the convolution property of the discrete Fourier series):\n\n$$y[n] = \\sum_{k=0}^{N-1} x[k]\\,h\\big[(n-k) \\bmod N\\big]$$\n\nCircular convolution relates to the DFT through $Y[k] = X[k]\\,H[k]$ (Lectures 10–11).\n\n**Input**: line 1 is one integer $N$; line 2 has $N$ floats ($x$); line 3 has $N$ floats ($h$).\n\n**Output**: one line of $N$ floats (6 decimals): $y[0], \\dots, y[N-1]$. Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "conv-circular.py"
+      ],
+      "focus": {
+        "file": "conv-circular.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4\n1.00 2.00 3.00 4.00\n2.00 -1.00 0.50 3.00\n",
+            "output": "5.500000 14.000000 16.500000 9.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "与线性卷积只差一步：下标 (i+j) 对 N 取模。",
+        "验证：把 x、h 补零到 2N-1 点做线性卷积再混叠（折叠相加），结果应一致。",
+        "Python 的 % 对负数也返回非负余数，直接 y[(i+j) % n] += ... 即可。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 4 讲：卷积（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec04"
+        },
+        {
+          "label": "第 10 讲：离散时间傅里叶级数（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec10"
+        }
+      ],
+      "tags": [
+        "循环卷积",
+        "DFS"
+      ]
+    },
+    {
+      "id": "lccde-response",
+      "title": "第 3 题：差分方程的递归响应",
+      "titleEn": "Task 3: Recursive Response of a Difference Equation",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "用递归法计算由**线性常系数差分方程**描述的 LTI 系统的响应（第 6 讲）：\n\n$$y[n] = a_1 y[n{-}1] + a_2 y[n{-}2] + b_0 x[n] + b_1 x[n{-}1] + b_2 x[n{-}2]$$\n\n系统因果且初始松弛（$n < 0$ 时 $y[n] = x[n] = 0$）。给定输入序列 $x[0..L-1]$，输出 $y[0..L-1]$。\n\n**输入**：第 1 行 5 个数：$a_1\\ a_2\\ b_0\\ b_1\\ b_2$；第 2 行一个整数 $L$；第 3 行 $L$ 个浮点数（$x$ 的值）。\n\n**输出**：一行 $L$ 个浮点数（6 位小数）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Compute the response of an LTI system described by a **linear constant-coefficient difference equation** by recursion (Lecture 6):\n\n$$y[n] = a_1 y[n{-}1] + a_2 y[n{-}2] + b_0 x[n] + b_1 x[n{-}1] + b_2 x[n{-}2]$$\n\nThe system is causal and initially at rest ($y[n] = x[n] = 0$ for $n < 0$). Given the input $x[0..L-1]$, output $y[0..L-1]$.\n\n**Input**: line 1 has 5 numbers $a_1\\ a_2\\ b_0\\ b_1\\ b_2$; line 2 is one integer $L$; line 3 has $L$ floats (the values of $x$).\n\n**Output**: one line of $L$ floats (6 decimals). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "lccde-response.py"
+      ],
+      "focus": {
+        "file": "lccde-response.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "0.5 0.0 1.0 0.0 0.0 3\n1.00 1.00 1.00\n",
+            "output": "1.000000 1.500000 1.750000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "从 n=0 开始顺序递推；n=0 时没有 y[-1]、x[-1]，n=1 时没有 y[-2]、x[-2]，这些项直接不加。",
+        "递归本身就是系统「记忆」的体现：维护 y[n-1]、y[n-2] 两个变量滚动前进即可。",
+        "对照第 6 讲：a1=0.5、输入为单位阶跃时，y 逐点收敛到 2（这是检验你实现的好办法）。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 6 讲：微分与差分方程表示的系统（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec06"
+        }
+      ],
+      "tags": [
+        "差分方程",
+        "递归滤波器"
+      ]
+    }
+  ]
+}

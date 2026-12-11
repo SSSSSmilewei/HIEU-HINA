@@ -1,0 +1,129 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "games101",
+ "id": "hw5-raytrace",
+ "title": "作业 5：光线求交（对应官方作业 5、6）",
+ "semester": "sp20",
+ "language": "zh",
+ "source": "http://games-cn.org/forums/topic/allhw/",
+ "license": "题目改编自闫令琪 GAMES101 官方作业 5、作业 6（games-cn.org，课程 © 闫令琪与 GAMES 课程组）；站内判题改造（去图形界面、纯数学化） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "hw5",
+ "repoDir": "hw/hw5",
+ "intro": "对应官方作业 5（Whitted 光线追踪）与作业 6（BVH 加速）的核心求交计算：**Möller–Trumbore 光线-三角形求交**与 **光线-AABB 包围盒求交**（slab 法）。这两条是光线追踪的心脏，也是作业 5 里 `Triangle::getIntersection` 与 BVH 遍历的基础。C++ 真机判题，不需要任何图形库。判题按 $10^{-4}$ 容差比较浮点数。官方完整作业（含反射递归、BVH 构建）见[官方作业总帖](http://games-cn.org/forums/topic/allhw/)。",
+ "problems": [
+  {
+   "id": "ray-triangle",
+   "title": "第 1 题：Möller–Trumbore 光线-三角形求交",
+   "titleEn": "Task 1: Ray–Triangle Intersection (Möller–Trumbore)",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现 Möller–Trumbore 光线-三角形求交（讲义第 13 讲；官方作业 5 的 `Triangle::getIntersection`）。光线 $\\vec{r}(t) = \\vec{o} + t\\,\\vec{d}$（$t \\ge 0$），三角形顶点 $v_0, v_1, v_2$。算法：\n\n$$\\vec{e}_1 = v_1 - v_0, \\quad \\vec{e}_2 = v_2 - v_0, \\quad \\vec{p} = \\vec{d} \\times \\vec{e}_2, \\quad \\det = \\vec{e}_1 \\cdot \\vec{p}$$\n\n- 若 $|\\det| < 10^{-9}$：光线与三角形（近似）平行，输出 `miss`；\n- 否则记 $inv = 1/\\det$、$\\vec{tv} = \\vec{o} - v_0$、$u = (\\vec{tv} \\cdot \\vec{p})\\, inv$、$\\vec{q} = \\vec{tv} \\times \\vec{e}_1$、$v = (\\vec{d} \\cdot \\vec{q})\\, inv$、$t = (\\vec{e}_2 \\cdot \\vec{q})\\, inv$；\n- **命中**当且仅当 $t \\ge 10^{-7}$ 且 $u \\ge -10^{-9}$ 且 $v \\ge -10^{-9}$ 且 $u + v \\le 1 + 10^{-9}$，输出 `hit t u v`（4 位小数）；否则输出 `miss`。\n\n**输入**：第 1 行一个整数 $M$；接下来 $M$ 行，每行 12 个数：$o_x\\ o_y\\ o_z$、$d_x\\ d_y\\ d_z$、$v_0$、$v_1$、$v_2$ 各 3 个数。\n\n**输出**：$M$ 行，每行 `hit t u v` 或 `miss`。",
+   "statementEn": "Implement the Möller–Trumbore ray–triangle intersection (Lecture 13; `Triangle::getIntersection` of the official Assignment 5). The ray is $\\vec{r}(t) = \\vec{o} + t\\,\\vec{d}$ ($t \\ge 0$); the triangle has vertices $v_0, v_1, v_2$. The algorithm:\n\n$$\\vec{e}_1 = v_1 - v_0, \\quad \\vec{e}_2 = v_2 - v_0, \\quad \\vec{p} = \\vec{d} \\times \\vec{e}_2, \\quad \\det = \\vec{e}_1 \\cdot \\vec{p}$$\n\n- If $|\\det| < 10^{-9}$: the ray is (nearly) parallel to the triangle — output `miss`;\n- otherwise let $inv = 1/\\det$, $\\vec{tv} = \\vec{o} - v_0$, $u = (\\vec{tv} \\cdot \\vec{p})\\, inv$, $\\vec{q} = \\vec{tv} \\times \\vec{e}_1$, $v = (\\vec{d} \\cdot \\vec{q})\\, inv$, $t = (\\vec{e}_2 \\cdot \\vec{q})\\, inv$;\n- **hit** iff $t \\ge 10^{-7}$ and $u \\ge -10^{-9}$ and $v \\ge -10^{-9}$ and $u + v \\le 1 + 10^{-9}$; output `hit t u v` (4 decimals); otherwise output `miss`.\n\n**Input**: line 1 an integer $M$; then $M$ lines of 12 numbers: $o_x\\ o_y\\ o_z$, $d_x\\ d_y\\ d_z$, then $v_0$, $v_1$, $v_2$ (3 numbers each).\n\n**Output**: $M$ lines, each `hit t u v` or `miss`.",
+   "editable": [
+    "ray-triangle.cpp"
+   ],
+   "focus": {
+    "file": "ray-triangle.cpp",
+    "symbol": "intersect"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5\n0.000 0.000 2.000 0.000 0.000 -1.000 -1.000 -1.000 0.000 2.000 -1.000 0.000 0.000 2.000 0.000\n0.000 0.000 2.000 0.500 0.500 -1.000 -1.000 -1.000 0.000 2.000 -1.000 0.000 0.000 2.000 0.000\n0.000 0.000 2.000 0.000 0.000 1.000 -1.000 -1.000 0.000 2.000 -1.000 0.000 0.000 2.000 0.000\n0.000 0.000 1.000 1.000 0.000 0.000 -1.000 -1.000 0.000 2.000 -1.000 0.000 0.000 2.000 0.000\n0.000 0.000 2.000 0.000 0.000 -1.000 0.000 0.000 -1.000 1.000 0.000 -1.000 0.000 1.000 -1.000\n",
+      "output": "hit 2.0000 0.2222 0.3333\nmiss\nmiss\nmiss\nhit 3.0000 0.0000 0.0000\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先算 p = d × e2 和 det = e1 · p，det 太小说明平行；一次叉乘的组合把 t、u、v 三个未知数全解出来。",
+    "u、v 是重心坐标：命中要求都非负、和不超过 1；t 是光线参数，要求非负（题面用 1e-7 防自相交）。",
+    "命中时三个数一起输出；任何一条不满足就 miss——注意方向量 d 不用单位化。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 13 讲：光线追踪（一）：Whitted 风格（讲义）",
+     "href": "/courses/games101/learn/lec13"
+    }
+   ],
+   "tags": [
+    "光线追踪",
+    "求交",
+    "Möller–Trumbore"
+   ]
+  },
+  {
+   "id": "ray-aabb",
+   "title": "第 2 题：光线与轴对齐包围盒求交（slab 法）",
+   "titleEn": "Task 2: Ray–AABB Intersection (Slab Method)",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现光线与**轴对齐包围盒**（AABB）求交的 slab 方法（讲义第 14 讲；官方作业 6 BVH 遍历的节点测试）。包围盒由对角点 $a$（min）与 $b$（max）给出。对三根轴分别计算光线进出两个平行平面的时刻：\n\n$$t_1 = \\frac{\\min_i - o_i}{d_i}, \\quad t_2 = \\frac{\\max_i - o_i}{d_i} \\quad (\\text{若 } t_1 > t_2 \\text{ 交换})$$\n\n- **$|d_i| < 10^{-12}$**（分量近似为 0）：光线与该对平面平行——若 $o_i$ 在 $[\\min_i, \\max_i]$ 之外则整条光线错过盒子（该轴无约束否则）；\n- 每轴取 $t_{\\text{enter}} = \\max(t_{\\text{enter}}, t_1)$、$t_{\\text{exit}} = \\min(t_{\\text{exit}}, t_2)$，初始 $t_{\\text{enter}} = -10^{30}$、$t_{\\text{exit}} = +10^{30}$；\n- **命中**当且仅当 $t_{\\text{enter}} \\le t_{\\text{exit}} + 10^{-9}$ 且 $t_{\\text{exit}} \\ge -10^{-9}$，输出 `hit t_enter t_exit`（4 位小数，光线起点在盒内时 $t_{\\text{enter}}$ 可以是负数）；否则输出 `miss`。\n\n**输入**：第 1 行一个整数 $M$；接下来 $M$ 行，每行 12 个数：$o_x\\ o_y\\ o_z$、$d_x\\ d_y\\ d_z$、$a_x\\ a_y\\ a_z$、$b_x\\ b_y\\ b_z$。\n\n**输出**：$M$ 行，每行 `hit t_enter t_exit` 或 `miss`。",
+   "statementEn": "Implement the slab method for ray–**AABB** intersection (Lecture 14; the node test of the Assignment 6 BVH traversal). The box is given by its diagonal corners $a$ (min) and $b$ (max). For each axis compute the times the ray enters and leaves the slab:\n\n$$t_1 = \\frac{\\min_i - o_i}{d_i}, \\quad t_2 = \\frac{\\max_i - o_i}{d_i} \\quad (\\text{swap if } t_1 > t_2)$$\n\n- If $|d_i| < 10^{-12}$ (the component is ~0): the ray is parallel to that pair of planes — if $o_i$ lies outside $[\\min_i, \\max_i]$ the ray misses the box entirely (otherwise the axis imposes no constraint);\n- per axis keep $t_{\\text{enter}} = \\max(t_{\\text{enter}}, t_1)$ and $t_{\\text{exit}} = \\min(t_{\\text{exit}}, t_2)$, starting from $t_{\\text{enter}} = -10^{30}$ and $t_{\\text{exit}} = +10^{30}$;\n- **hit** iff $t_{\\text{enter}} \\le t_{\\text{exit}} + 10^{-9}$ and $t_{\\text{exit}} \\ge -10^{-9}$; output `hit t_enter t_exit` (4 decimals; $t_{\\text{enter}}$ may be negative when the origin is inside the box); otherwise output `miss`.\n\n**Input**: line 1 an integer $M$; then $M$ lines of 12 numbers: $o_x\\ o_y\\ o_z$, $d_x\\ d_y\\ d_z$, $a_x\\ a_y\\ a_z$, $b_x\\ b_y\\ b_z$.\n\n**Output**: $M$ lines, each `hit t_enter t_exit` or `miss`.",
+   "editable": [
+    "ray-aabb.cpp"
+   ],
+   "focus": {
+    "file": "ray-aabb.cpp",
+    "symbol": "intersect_aabb"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5\n0.000 0.000 5.000 0.000 0.000 -1.000 -1.000 -1.000 -1.000 2.000 2.000 3.000\n0.000 0.000 0.000 1.000 0.000 0.000 -1.000 -1.000 -1.000 2.000 2.000 3.000\n-5.000 0.000 0.000 0.000 1.000 0.000 -1.000 -1.000 -1.000 2.000 2.000 3.000\n5.000 5.000 5.000 1.000 1.000 1.000 -1.000 -1.000 -1.000 2.000 2.000 3.000\n0.000 0.000 5.000 0.000 0.000 1.000 -1.000 -1.000 -1.000 2.000 2.000 3.000\n",
+      "output": "hit 2.0000 6.0000\nhit -1.0000 2.0000\nmiss\nmiss\nmiss\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "每根轴独立处理：算 t1、t2，小的当进、大的当出；进取最大、出取最小——『进最晚、出最早』。",
+    "d_i 接近 0 的轴单独处理：起点在 slab 内就跳过该轴，在 slab 外直接 miss。",
+    "命中条件是『在盒里待过一段非负时间』：t_enter ≤ t_exit 且 t_exit ≥ 0；起点在盒内时 t_enter 为负也算命中。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 14 讲：光线追踪（二）：加速结构与包围盒（讲义）",
+     "href": "/courses/games101/learn/lec14"
+    }
+   ],
+   "tags": [
+    "光线追踪",
+    "AABB",
+    "BVH"
+   ]
+  }
+ ]
+}

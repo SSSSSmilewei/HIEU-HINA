@@ -1,0 +1,88 @@
+{
+ "lec04": [
+  {
+   "id": "lec04-1",
+   "type": "choice",
+   "title": "爬山法为什么不完备",
+   "prompt": "爬山法搜索不完备的根本原因是：",
+   "options": [
+    "它可能停在局部极大值或高原上，从此再也走不到更高的位置",
+    "它每次随机重启的代价太大，理论上跑不完",
+    "它必须维护整棵搜索树，内存迟早不够",
+    "它只对连续的目标函数有效，离散状态空间用不了"
+   ],
+   "answer": 0,
+   "explain": "讲义 1.5.1：爬山法的「贪心」让它容易被困在**局部极大值**（局部看像全局最大值）和**高原**（平缓区/山肩）里，因此不完备。补救办法是**随机重启爬山法**：多换几个随机起点，总有一个可能收敛到全局最大值。B、C、D 都不是讲义给的理由——爬山法恰恰**不**维护搜索树。",
+   "origin": "review"
+  },
+  {
+   "id": "lec04-2",
+   "type": "choice",
+   "title": "模拟退火的温度",
+   "prompt": "模拟退火允许以一定概率接受让目标值**变差**的移动。这个接受概率由什么决定、怎么变化？",
+   "options": [
+    "由温度参数决定：初期温度高、坏移动容易被接受，随后按时间表降温、概率变小；降温足够慢时，算法以趋于 1 的概率到达全局最大值",
+    "固定 50%：好坏移动一视同仁",
+    "由温度参数决定，但温度越**高**，坏移动越**难**被接受",
+    "坏移动永远不被接受，否则算法不收敛"
+   ],
+   "answer": 0,
+   "explain": "讲义 1.5.2：接受概率随温度降低而减小——早期「敢闯」帮助逃出局部极大值，后期「保守」保证收敛；理论上降温足够慢时以趋近 1 的概率找到全局最大值。C 把方向说反了，D 的话算法就退化成纯爬山了。",
+   "origin": "review"
+  },
+  {
+   "id": "lec04-3",
+   "type": "choice",
+   "title": "束搜索不是 k 个爬山",
+   "prompt": "局部束搜索和「把普通爬山法独立地跑 k 份」的关键区别是：",
+   "options": [
+    "束搜索每轮从 **k 个线程的所有后继**里挑最好的 k 个：好线程能把其他线程「吸引」到自己的区域，线程之间共享信息",
+    "没有区别，束搜索就是 k 个互不通信的爬山法",
+    "束搜索每轮只保留 1 个最好的状态",
+    "束搜索保证找到全局最优解，所以更完备"
+   ],
+   "answer": 0,
+   "explain": "讲义 1.5.3 的关键一句：算法从所有线程后继的完整列表里选 k 个最好的，因此「好」的线程会把其他线程吸引过去——这正是它区别于 k 份独立爬山的地方。D 错：束搜索照样会被平缓区困住（随机束搜索就是为缓解这个问题提出的）。",
+   "origin": "review"
+  },
+  {
+   "id": "lec04-4",
+   "type": "code",
+   "lang": "python",
+   "title": "8 皇后的适应度",
+   "prompt": "讲义 1.5.4：8 皇后遗传算法的适应度函数是「互不攻击的皇后对数」。实现 `non_attacking(cols)`：`cols[i]` 是第 i 行皇后所在的列（0 起）；两个皇后**攻击** ⇔ 同列，或列差 = 行差（同对角线）；返回互不攻击的皇后对数。\n\n判题脚手架会逐行读取输入里的函数调用、打印返回值（已附在起始代码末尾，不要改动）。",
+   "starter": "def non_attacking(cols):\n    # cols[i] 是第 i 行皇后所在的列（0 起）\n    # 返回互不攻击（不同列且不同对角线）的皇后对数\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "全在同一条对角线上",
+     "stdin": "non_attacking([0, 1, 2, 3, 4, 5, 6, 7])\n",
+     "stdout": "0\n"
+    },
+    {
+     "name": "一个 8 皇后解",
+     "stdin": "non_attacking([0, 6, 4, 7, 1, 3, 5, 2])\n",
+     "stdout": "28\n"
+    },
+    {
+     "name": "四皇后解",
+     "stdin": "non_attacking([3, 1, 4, 2])\n",
+     "stdout": "6\n"
+    },
+    {
+     "name": "三皇后部分冲突",
+     "stdin": "non_attacking([0, 2, 1])\n",
+     "stdout": "2\n"
+    },
+    {
+     "name": "挤在同一列",
+     "stdin": "non_attacking([0, 0, 0, 0])\n",
+     "stdout": "0\n"
+    }
+   ],
+   "solution": "def non_attacking(cols):\n    n = len(cols)\n    cnt = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if cols[i] != cols[j] and abs(cols[i] - cols[j]) != j - i:\n                cnt += 1\n    return cnt\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "两层循环枚举所有对 (i, j)，i<j；同对角线 ⇔ |cols[i] − cols[j]| == j − i。",
+   "explain": "适应度 = C(8,2)=28 减去冲突对数：8 皇后解的适应度正是满分 28。遗传算法按适应度决定谁被选去「繁殖」。",
+   "origin": "review"
+  }
+ ]
+}

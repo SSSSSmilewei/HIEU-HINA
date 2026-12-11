@@ -1,0 +1,55 @@
+[
+  {
+    "id": "lec02-request-line",
+    "origin": "official",
+    "type": "text",
+    "prompt": "改编自 Checkpoint 0 的 webget 实验（判题器实际使用的路径）。程序收到 URL `http://cs144.keithw.org/nph-hasher/xyzzy`。按照官方实验的规则拆出主机与路径后，webget 发出的 HTTP 请求行（第一行）应该是什么？请写出完整的一行。",
+    "answer": [
+      "GET /nph-hasher/xyzzy HTTP/1.1",
+      "get /nph-hasher/xyzzy http/1.1",
+      "GET  /nph-hasher/xyzzy  HTTP/1.1"
+    ],
+    "explain": "URL 的主机部分从 // 之后到第三个斜杠（cs144.keithw.org），路径部分从第三个斜杠起（/nph-hasher/xyzzy）。请求行由方法、路径、协议版本三段构成：GET /nph-hasher/xyzzy HTTP/1.1。注意每行以回车加换行（\\r\\n）结束，请求行之后还要跟上 Host 首部、Connection: close 首部和一个空行——这三样在 HTTP 缺一不可，判题器会换用别的主机名与路径，所以 webget 必须从参数里解析而不是写死。"
+  },
+  {
+    "id": "lec02-demux-fourtuple",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "改编自 2021 秋官方期末题。你一边在浏览器里看网课回放，一边开了个标签页逛博客；两个标签页各开各的 TCP 连接，且这是机器上仅有的两个联网应用，整机只有一个 IP 地址。当一个 TCP 报文段到达时，操作系统凭什么把它交给正确的应用程序？",
+    "options": [
+      "按报文段首部的四元组（源 IP、源端口、目的 IP、目的端口）匹配到对应的套接字",
+      "按报文段的载荷内容判断它属于哪个网页",
+      "按报文段到达的先后顺序轮流分给各进程",
+      "操作系统为每个进程各分配一个独立的公网 IP 地址"
+    ],
+    "answer": 0,
+    "explain": "一块网卡一个 IP，同时承载多个进程的连接，靠的是端口多路分用：每条连接由四元组（源 IP、源端口、目的 IP、目的端口）唯一标识，操作系统查这张表把到达的报文段交给对应的套接字，再由套接字唤醒对应进程。网课与博客的目的端口不同（且各自的连接四元组不同），所以不会串台。选项 B、C 与内容或运气无关；D 也不成立——IPv4 地址稀缺，机器上几十条连接共用一个 IP 才是常态。"
+  },
+  {
+    "id": "lec02-idempotent",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "改编自 2021 秋官方期末题。一个操作是「幂等的」，指执行一次与执行多次的结果相同。考虑：① 用 DNS 查询某域名对应的 IP 地址；② 用 HTTP POST 从银行账户扣款 270,000 元；③ 发送 HTTP DELETE（若服务器收到对不存在资源的删除请求则不做任何事）；④ 把整型变量加 8。其中哪些是幂等的？",
+    "options": [
+      "① 和 ③",
+      "仅 ①",
+      "①、② 和 ③",
+      "② 和 ④"
+    ],
+    "answer": 0,
+    "explain": "官方答案：①③ 幂等。① 查询是读操作，重复查询不改变结果（IP 若变了，也与查询次数无关——正如读一个可变变量仍是幂等的）；③ DELETE 对同一资源删一次与删多次效果相同，对不存在资源删除则无事发生。② 不幂等：重发一次就多扣 27 万——所以 POST 类请求不能在超时后盲目重传，这也是它区别于 GET 的本质；④ 不幂等：加 8 执行两次变量就多了 16。幂等性直接决定一个请求能否安全重发，第 3 讲的可靠传输协议会反复用到这个概念。"
+  },
+  {
+    "id": "lec02-bytestream-capacity",
+    "origin": "official",
+    "type": "text",
+    "prompt": "改编自 Checkpoint 0 的 ByteStream 实验。按官方接口：容量（capacity）限定任意时刻已写未读、驻留在内存里的字节数。一个容量为 10 字节的 ByteStream：写端 `push(\"abcd\")`（4 字节全部被接受），读端随后 `pop(1)` 弹出 1 字节。此刻写端调用 `available_capacity()` 的返回值是多少字节？",
+    "answer": [
+      "7",
+      "7 字节",
+      "7字节",
+      "7 bytes"
+    ],
+    "explain": "available_capacity = capacity − bytes_buffered。push 后缓冲区里驻留 4 字节，pop 掉 1 字节后剩 bytes_buffered = 4 − 1 = 3，所以 available_capacity = 10 − 3 = 7。容量限制的是内存驻留量而非流的长度：哪怕容量只有 1 字节，只要读端不断消费，写端也能推完数 TB 的流——读端消费驱动写端前进，这正是流量控制的雏形，也是 lab 0 要求实现的第一个机制。"
+  }
+]

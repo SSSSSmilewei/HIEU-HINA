@@ -1,0 +1,43 @@
+[
+ {
+  "id": "lec11-q1",
+  "type": "choice",
+  "prompt": "线程 A 执行 `data = 42; flag = 1;`，线程 B 执行 `while (flag == 0) { } print(data);`（data、flag 初始为 0，均在共享内存）。在顺序一致性（SC）下，下列说法正确的是：",
+  "options": [
+   "只要 B 的循环退出（读到了 flag == 1），print 必然输出 42",
+   "B 可能输出 0，因为 coherence 不保证不同地址之间的顺序",
+   "SC 下没有任何可见性保证，必须加 fence 才能保证输出 42",
+   "B 的循环可能永不退出，因为 SC 下写可能永远不可见"
+  ],
+  "answer": 0,
+  "explain": "SC = 存在一个保留所有程序序的全局总序。A 的程序序给 W(data) < W(flag)，B 的程序序给 R(flag) < R(data)，B 读到 1 说明总序里 W(flag) < R(flag)；串起来 W(data) < W(flag) < R(flag) < R(data)，所以 B 一定读到 42。选项 B 描述的是弱序硬件上的真实风险，不是 SC 的性质；SC 下写最终必然全局可见。",
+  "origin": "review"
+ },
+ {
+  "id": "lec11-q2",
+  "type": "text",
+  "prompt": "线程 A 依次执行 $W(x)=1$、$W(y)=1$；线程 B 依次执行 $R(y)$、$R(x)$（x、y 初始为 0）。在 SC 下枚举所有合法执行，$(R(y), R(x))$ 的取值组合共有几种？",
+  "answer": [
+   "3",
+   "3 种",
+   "3种",
+   "三种"
+  ],
+  "explain": "两个线程各 2 个操作，合法交错共 C(4,2)=6 种；结果为 (1,1)、(0,1)（4 种交错）、(0,0)，去重共 3 种。(1,0) 不可能出现：R(y)=1 要求 W(y) 已先行，而 W(x) 又在 W(y) 之前（程序序），R(x) 在 R(y) 之后，故读到 y=1 时必然已能读到 x=1。6 种交错可用程序枚举验证。",
+  "origin": "review"
+ },
+ {
+  "id": "lec11-q3",
+  "type": "choice",
+  "prompt": "关于用 `volatile` 做跨线程同步，正确的说法是：",
+  "options": [
+   "volatile 只阻止编译器省略或重排该访问，不提供原子性、不生成硬件屏障，不能替代 atomic + 内存序",
+   "volatile 提供原子性与 acquire/release 语义，等价于 memory_order_seq_cst",
+   "给 data 和 flag 都加 volatile，生产者-消费者例子在 ARM 上也一定打印 42",
+   "volatile 会在 x86 上生成 LOCK 前缀，因此足以同步"
+  ],
+  "answer": 0,
+  "explain": "volatile 是对编译器的约束：访问不省略、不合并、按程序次序发出；它不管硬件重排、不管原子性、也不约束其他变量。跨线程同步必须用 std::atomic 并显式选内存序（acquire/release 或 seq_cst）。",
+  "origin": "review"
+ }
+]

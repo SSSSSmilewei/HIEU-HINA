@@ -1,0 +1,245 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-337b",
+  "title": "Routine Problem",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/337/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nManao 有一台显示器。该显示器的屏幕宽高比为 $a:b$。现在他准备观看一部电影，这部电影的画面宽高比为 $c:d$。Manao 会调整观看窗口，使得电影画面保持原有宽高比的同时，尽可能地占满整个屏幕且完全显示在屏幕之内。因此，他也许需要放大或缩小电影画面，并且始终按比例调整画面在水平和垂直方向的尺寸。\n\n请你计算，显示器上未被电影画面占据的部分（即空白区域）与整个屏幕面积的比值，并将答案以最简分数 $p/q$ 的形式输出。\n\n### 输入格式\n\n输入包含一行，包含四个用空格分隔的整数 $a$、$b$、$c$、$d$，其中 $1\\leq a,b,c,d\\leq 1000$。\n\n### 输出格式\n\n输出未被电影画面占据的屏幕部分与总屏幕面积的比值，格式为“p/q”。其中 $p$ 是非负整数，$q$ 是正整数，且 $p$ 与 $q$ 互质（无公因数大于 $1$）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1 3 2\n\n输出：\n1/3\n```\n\n**样例 2**\n\n```text\n输入：\n4 3 2 2\n\n输出：\n1/4\n```\n\n### 说明/提示\n\n样例 1：Manao 的显示器为正方形屏幕，电影画面宽高比为 3:2。显然，为了让电影画面尽可能大，画面的宽与屏幕宽相等。这种情况下，电影仅在纵向上占据了整个屏幕的 $\\frac{2}{3}$，如图所示：  \n![](/oj/assets/cf-337b/c729a7225474.png)\n\n样例 2：这次显示器的宽度是高度的 $\\frac{4}{3}$ 倍，而电影画面是正方形。此时，画面应在纵向上占满整个屏幕，但在横向上只占据了 $\\frac{3}{4}$，如图所示：  \n![](/oj/assets/cf-337b/2b79b4757041.png)\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1 3 2",
+        "output": "1/3",
+        "hidden": false
+      },
+      {
+        "input": "4 3 2 2",
+        "output": "1/4",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "math",
+    "number theory"
+  ],
+  "statementEn": "Manao has a monitor. The screen of the monitor has horizontal to vertical length ratio a:b. Now he is going to watch a movie. The movie's frame has horizontal to vertical length ratio c:d. Manao adjusts the view in such a way that the movie preserves the original frame ratio, but also occupies as much space on the screen as possible and fits within it completely. Thus, he may have to zoom the movie in or out, but Manao will always change the frame proportionally in both dimensions.\n\nCalculate the ratio of empty screen (the part of the screen not occupied by the movie) to the total screen size. Print the answer as an irreducible fraction p / q.\n\n### Input\n\nA single line contains four space-separated integers a, b, c, d (1 ≤ a, b, c, d ≤ 1000).\n\n### Output\n\nPrint the answer to the problem as \"p/q\", where p is a non-negative integer, q is a positive integer and numbers p and q don't have a common divisor larger than 1.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1 3 2\n\nOutput:\n1/3\n```\n\n**Example 2**\n\n```text\nInput:\n4 3 2 2\n\nOutput:\n1/4\n```\n\n### Note\n\nSample 1. Manao's monitor has a square screen. The movie has 3:2 horizontal to vertical length ratio. Obviously, the movie occupies most of the screen if the width of the picture coincides with the width of the screen. In this case, only 2/3 of the monitor will project the movie in the horizontal dimension:\n\nSample 2. This time the monitor's width is 4/3 times larger than its height and the movie's frame is square. In this case, the picture must take up the whole monitor in the vertical dimension and only 3/4 in the horizontal dimension:\n"
+}

@@ -1,0 +1,205 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-559a",
+  "title": "Gerald's Hexagon",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/559/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nGerald 生日时得到了一个非常奇特的六边形。这个男孩发现，这个六边形所有的内角都相等。然后他测量了它的边长，发现每一条边的长度都是整数厘米。Gerald 对这个六边形的特性研究到这里就结束了，决定在六边形上作画。\n\n他画了一些与六边形边平行的直线。这些直线把六边形划分成了边长为 1 厘米的正三角形。现在 Gerald 好奇，这样一共得到了多少个正三角形。但三角形太多，Gerald 数不过来。请你帮他计算这些三角形的数量。\n\n### 输入格式\n\n输入包含一行，包含 6 个用空格分隔的整数 $a_1, a_2, a_3, a_4, a_5, a_6$ （$1 \\leq a_i \\leq 1000$），表示顺时针方向六边形各边的长度（单位为厘米）。保证存在满足题意的正六边形且边长序列正好为输入所给。\n\n### 输出格式\n\n输出一行一个整数，表示六边形被划分出的边长为 1 厘米的正三角形的数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1 1 1 1 1\n\n输出：\n6\n```\n\n**样例 2**\n\n```text\n输入：\n1 2 1 2 1 2\n\n输出：\n13\n```\n\n### 说明/提示\n\n下面是第一组样例的六边形示意图：\n\n![](/oj/assets/cf-559a/35f9d167eb2b.png)\n\n下面是第二组样例的六边形示意图：\n\n![](/oj/assets/cf-559a/60a73a681bf7.png)\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1 1 1 1 1",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "1 2 1 2 1 2",
+        "output": "13",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "geometry",
+    "math"
+  ],
+  "statementEn": "Gerald got a very curious hexagon for his birthday. The boy found out that all the angles of the hexagon are equal to $$120^\\circ$$. Then he measured the length of its sides, and found that each of them is equal to an integer number of centimeters. There the properties of the hexagon ended and Gerald decided to draw on it.\n\nHe painted a few lines, parallel to the sides of the hexagon. The lines split the hexagon into regular triangles with sides of 1 centimeter. Now Gerald wonders how many triangles he has got. But there were so many of them that Gerald lost the track of his counting. Help the boy count the triangles.\n\n### Input\n\nThe first and the single line of the input contains 6 space-separated integers a1, a2, a3, a4, a5 and a6 (1 ≤ ai ≤ 1000) — the lengths of the sides of the hexagons in centimeters in the clockwise order. It is guaranteed that the hexagon with the indicated properties and the exactly such sides exists.\n\n### Output\n\nPrint a single integer — the number of triangles with the sides of one 1 centimeter, into which the hexagon is split.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1 1 1 1 1\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n1 2 1 2 1 2\n\nOutput:\n13\n```\n\n### Note\n\nThis is what Gerald's hexagon looks like in the first sample:\n\nAnd that's what it looks like in the second sample:\n"
+}

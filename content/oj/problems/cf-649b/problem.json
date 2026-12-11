@@ -1,0 +1,562 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-649b",
+  "title": "Floors",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/649/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 本题中文题面由海纳协会使用 AI 翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n有一栋楼有 $n$ 个单元（门洞），每个单元有 $m$ 层，每层的每个单元恰好有 $k$ 套公寓，因此整栋楼共有 $n \\cdot m \\cdot k$ 套公寓。公寓按自然顺序从 1 编号到 $n \\cdot m \\cdot k$：第一个单元第一层的第一套公寓编号为 1，第一个单元第二层的第一套公寓编号为 $k + 1$，依此类推。这栋楼的特别之处在于它是环形的：顺时针绕楼一圈，单元 1 之后是单元 2，然后是单元 3，直到单元 $n$；单元 $n$ 之后又回到单元 1。\n\nEdward 住在 $a$ 号公寓，Natasha 住在 $b$ 号公寓。沿楼梯上下一层需要 5 秒；从一个单元门口走到相邻单元的门口需要 15 秒；在同一个单元的同一层内移动不耗时。此外，每个单元都有一部电梯：电梯总是在被呼叫后恰好 10 秒到达，载客每上下一层恰好花费 1 秒，上下电梯不耗时。\n\n请帮 Edward 求出他到达 Natasha 公寓所需的最短时间。Edward 只能从所在单元的一层走出单元门口（不耗时）；如果他站在某个单元门口，可以立即进入该单元并出现在其一层（同样不耗时）。Edward 可以任选绕楼的方向。\n\n### 输入格式\n\n输入的第一行是三个数 $n, m, k$（$1 \\leq n, m, k \\leq 1000$）——楼的单元数、每个单元的层数、每层每个单元的公寓数。\n\n输入的第二行是两个数 $a$ 和 $b$（$1 \\leq a, b \\leq n \\cdot m \\cdot k$）——Edward 和 Natasha 所住公寓的编号。数据保证这两个编号不同。\n\n### 输出格式\n\n输出一个整数——Edward 从自己的公寓到 Natasha 公寓所需的最短时间（秒）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 10 5\n200 6\n\n输出：\n39\n```\n\n**样例 2**\n\n```text\n输入：\n3 1 5\n7 2\n\n输出：\n15\n```\n\n### 说明/提示\n\n在第一个测试样例中，Edward 在 4 单元 10 层，Natasha 在 1 单元 2 层。对 Edward 来说，最优方案是先乘电梯下到一层（共花 19 秒，其中等待 10 秒、乘梯 9 秒），然后逆时针绕楼走到 1 单元门口（花 15 秒），最后沿楼梯上到 2 层（花 5 秒）。因此答案是 $19 + 15 + 5 = 39$。\n\n在第二个测试样例中，Edward 住在 2 单元 1 层，Natasha 住在 1 单元 1 层。因此 Edward 直接顺时针绕楼走到 1 单元即可，需要 15 秒。",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 10 5\n200 6",
+        "output": "39",
+        "hidden": false
+      },
+      {
+        "input": "3 1 5\n7 2",
+        "output": "15",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "A building has n entrances, each entrance has m floors, and each floor of each entrance has exactly k apartments. Thus, the building has a total of n·m·k apartments. They are numbered in the natural way from 1 to n·m·k, that is, the first apartment on the first floor of the first entrance has number 1, the first apartment on the second floor of the first entrance has number k + 1, and so on. The peculiarity of this building is that it is round. That is, if you walk around it clockwise, entrance number 1 is followed by entrance number 2, then entrance number 3, and so on up to entrance number n. After entrance number n comes entrance number 1 again.\n\nEdward lives in apartment number a, and Natasha lives in apartment number b. Moving 1 floor up or down the stairs takes 5 seconds, moving from the door of one entrance to the door of the neighboring entrance takes 15 seconds, and moving within the same floor of the same entrance takes no time. Also, each entrance of the building has an elevator. It works as follows: it always arrives exactly 10 seconds after being called, and to move a passenger one floor up or down, the elevator takes exactly 1 second. Boarding and leaving are instantaneous.\n\nHelp Edward find the minimum time in which he can get to Natasha's apartment. Assume that Edward can leave an entrance only from the first floor of the corresponding entrance (this happens instantly). If Edward is standing at the door of some entrance, he can enter it and instantly appear on the first floor of that entrance (this also happens instantly). Edward can choose in which direction to walk around the building.\n\n### Input\n\nThe first line of the input contains three numbers n, m, k (1 ≤ n, m, k ≤ 1000) — the number of entrances in the building, the number of floors in each entrance, and the number of apartments on each floor of each entrance, respectively.\n\nThe second line of the input contains two numbers a and b (1 ≤ a, b ≤ n·m·k) — the numbers of the apartments in which Edward and Natasha live, respectively. It is guaranteed that these numbers are different.\n\n### Output\n\nPrint a single integer — the minimum time (in seconds) in which Edward can get from his apartment to Natasha's apartment.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 10 5\n200 6\n\nOutput:\n39\n```\n\n**Example 2**\n\n```text\nInput:\n3 1 5\n7 2\n\nOutput:\n15\n```\n\n### Note\n\nIn the first test example, Edward is in entrance 4 on floor 10, and Natasha is in entrance 1 on floor 2. Therefore, it is best for Edward to first take the elevator down to the first floor (this will take him 19 seconds, of which 10 seconds are waiting and 9 seconds are riding the elevator), then walk around the building counterclockwise to entrance number 1 (this will take him 15 seconds), and finally go up the stairs to floor number 2 (this will take him 5 seconds). Thus, the answer is 19 + 15 + 5 = 39.\n\nIn the second test example, Edward lives in entrance 2 on floor 1, and Natasha is in entrance 1 on floor 1. Therefore, it is best for Edward to simply walk around the building clockwise to entrance 1, which will take him 15 seconds.\n",
+  "titleEn": "Floors"
+}

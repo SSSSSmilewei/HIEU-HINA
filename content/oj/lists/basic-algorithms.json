@@ -1,7 +1,0 @@
-{
-  "format": "hiana-oj-list@1",
-  "id": "basic-algorithms",
-  "title": "基础算法",
-  "description": "常见的基础算法各一道：筛法、哈希表、排序与贪心、广度优先搜索、动态规划和矩阵快速幂。建议先做完「入门」题单。",
-  "problems": ["count-primes", "two-sum", "merge-intervals", "maze-shortest-path", "knapsack-01", "longest-increasing-subsequence", "fibonacci-mod"]
-}

@@ -180,7 +180,7 @@ describe("同步", () => {
     );
     expect(out[0].error).toBeUndefined();
     expect(out[0].days).toEqual({ "2026-10-21": 1 });
-    expect(out[1].error).toContain("暂未接入");
+    expect(out[1].error).toBe("未知的平台"); // WakaTime 已删
     expect(out[2].error).toBe("未知的平台");
   });
   test("清洗：去掉未来、太早、非法的值", () => {

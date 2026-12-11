@@ -1,0 +1,294 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-168a",
+  "title": "Wizards and Demonstration",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/168/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n某国住着一群巫师，他们想要组织一场示威游行。\n\n城市中有 $n$ 名居民，其中 $x$ 人是一定会参加示威的巫师。其他居民（共 $n - x$ 人）并不支持巫师，也不会参加示威游行。已知市政当局仅会对至少有 $y\\%$ 城市居民参与的示威活动作出反应。经过考虑，巫师们决定制造“克隆人”木偶代替城市居民参与示威。\n\n因此，示威队伍中只有巫师和他们制造的克隆人。市政当局分辨不出克隆人和真人，在统计比例时，只会认为城市总共还是 $n$ 人，并不会计入任何“克隆人”。\n\n请帮助巫师们计算，至少需要制造多少个克隆人，才能让参与示威的人数不少于 $y\\%$ 的城市居民。\n\n### 输入格式\n\n第一行包含三个用空格分隔的整数 $n$、$x$、$y$（$1 \\leq n, x, y \\leq 10^{4}, x \\leq n$）——居民总数、巫师人数和政府所要求的百分比。\n\n请注意，$y$ 可以大于 $100$，即政府想看到的示威人数可能会超过实际居民总数（$>n$）。\n\n### 输出格式\n\n输出一个整数，即答案——至少需要制造多少个克隆人，才能让参与示威的人数不少于 $n$ 总人数的 $y\\%$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n10 1 14\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n20 10 50\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n1000 352 146\n\n输出：\n1108\n```\n\n### 说明/提示\n\n在第一个样例中，要求至少有 $10$ 人中的 $14\\%$ 参加示威。由于人数需取整，因此至少需要 $2$ 人参加。城市中只有 $1$ 个巫师，他会到场，但还不够，因此他需要制造 $1$ 个克隆人。\n\n在第二个样例中，需要 $10$ 人参加示威。城市中有 $10$ 个巫师，他们都会到场，因此无需制造任何克隆人。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "10 1 14",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "20 10 50",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "1000 352 146",
+        "output": "1108",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Some country is populated by wizards. They want to organize a demonstration.\n\nThere are n people living in the city, x of them are the wizards who will surely go to the demonstration. Other city people (n - x people) do not support the wizards and aren't going to go to the demonstration. We know that the city administration will react only to the demonstration involving at least y percent of the city people. Having considered the matter, the wizards decided to create clone puppets which can substitute the city people on the demonstration.\n\nSo all in all, the demonstration will involve only the wizards and their puppets. The city administration cannot tell the difference between a puppet and a person, so, as they calculate the percentage, the administration will consider the city to be consisting of only n people and not containing any clone puppets.\n\nHelp the wizards and find the minimum number of clones to create to that the demonstration had no less than y percent of the city people.\n\n### Input\n\nThe first line contains three space-separated integers, n, x, y (1 ≤ n, x, y ≤ 104, x ≤ n) — the number of citizens in the city, the number of wizards and the percentage the administration needs, correspondingly.\n\nPlease note that y can exceed 100 percent, that is, the administration wants to see on a demonstration more people that actually live in the city ( > n).\n\n### Output\n\nPrint a single integer — the answer to the problem, the minimum number of clones to create, so that the demonstration involved no less than y percent of n (the real total city population).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10 1 14\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n20 10 50\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n1000 352 146\n\nOutput:\n1108\n```\n\n### Note\n\nIn the first sample it is necessary that at least 14% of 10 people came to the demonstration. As the number of people should be integer, then at least two people should come. There is only one wizard living in the city and he is going to come. That isn't enough, so he needs to create one clone.\n\nIn the second sample 10 people should come to the demonstration. The city has 10 wizards. They will all come to the demonstration, so nobody has to create any clones.\n"
+}

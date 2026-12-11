@@ -1,0 +1,414 @@
+{
+ "format": "hiana-exam@1",
+ "id": "cs61b-mt1",
+ "course": "cs61b",
+ "item": "mt1",
+ "title": "期中测验 1（改编自官方考试难度练习）",
+ "source": "UC Berkeley CS 61B 2026 春季官方考试难度练习 examprep02、examprep03（sp26 讨论课配套材料，考试范围第 1–13 讲）",
+ "license": "题目 © UC Berkeley CS 61B 课程组（2026 春季，sp26.datastructur.es/assets/discussions/），仅供协会内部学习交流；中文改编 海纳协会",
+ "minutes": 80,
+ "pass": 0.7,
+ "certificate": false,
+ "intro": "范围：Java 入门、类与引用、SLList/IntList、测试、继承、迭代器、渐近分析入门（第 1–13 讲）。\n\n- 限时 80 分钟，点「开始」后计时，到时自动交卷；作答自动保存。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论。\n- 「输出是什么」的题逐行填写；程序崩溃的写「运行时错误」，编译不过的写「编译错误」，无法预测的写「无法确定」；判分忽略多余空格。\n- 改编说明：前四道大题改编自官方考试难度练习 examprep02（引用与静态）和 examprep03（IntList），题面和答案与官方一致或等价；解析按官方解答写成。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+ "sections": [
+  {
+   "title": "第 1 大题：海象之谜——输出是什么（16 分）",
+   "intro": "考虑下面的代码。`obliterate`、`IntSquasher`、`shamble`、`agglutinate` 的实现都**未知**（可能做任何事）。写出每条打印语句的输出；无法预测就写「无法确定」。\n\n```java\npublic class Walrus {\n    public static void main(String[] args) {\n        int x = 10;\n        obliterate(x);\n        System.out.println(x);\n        int y = 20;\n        IntSquasher isq = new IntSquasher(y);\n        System.out.println(y);\n        int[] z = new int[]{1, 2, 3};\n        shamble(z[0]);\n        System.out.println(z[0]);\n        agglutinate(z);\n        System.out.println(z[1]);\n    }\n}\n```\n\n提示：`int` 是基本类型，按值传递；`int[]` 是引用类型，传的是引用的拷贝。",
+   "questions": [
+    {
+     "id": "q1a",
+     "type": "text",
+     "points": 4,
+     "prompt": "`System.out.println(x);` 打印什么？",
+     "accept": [
+      "10"
+     ],
+     "explain": "官方解答：`x` 是 `int` 基本类型，把它的值传给 `obliterate` 拷贝的是「盒子里装的值」。被调方法只能改自己的拷贝，`main` 里的 `x` 不受影响，仍打印 10。"
+    },
+    {
+     "id": "q1b",
+     "type": "text",
+     "points": 4,
+     "prompt": "`System.out.println(y);` 打印什么？",
+     "accept": [
+      "20"
+     ],
+     "explain": "官方解答：`IntSquasher isq = new IntSquasher(y);` 把 20 装进新的对象里，同样只是把 `y` 的值拷贝了一份，`y` 本身不变，打印 20。"
+    },
+    {
+     "id": "q1c",
+     "type": "text",
+     "points": 4,
+     "prompt": "`shamble(z[0]);` 之后的 `System.out.println(z[0]);` 打印什么？",
+     "accept": [
+      "1"
+     ],
+     "explain": "官方解答：`z[0]` 是 `int`，取数组元素再传值，`shamble` 拿到的是 1 这个值本身，改不了数组里的元素，打印 1。"
+    },
+    {
+     "id": "q1d",
+     "type": "text",
+     "points": 4,
+     "prompt": "`agglutinate(z);` 之后的 `System.out.println(z[1]);` 打印什么？",
+     "accept": [
+      "无法确定",
+      "unknown",
+      "不能确定"
+     ],
+     "explain": "官方解答：这次传的是整个数组——引用类型，传的是引用的拷贝，但拷贝的引用指向**同一个**数组对象。`agglutinate` 的实现未知，它可以（也可以不）改 `z[1]`，所以无法预测。"
+    }
+   ]
+  },
+  {
+   "title": "第 2 大题：MyInteger 会改变答案吗（4 分）",
+   "intro": "把第 1 大题里的 `int[] z` 换成下面这个类的数组：\n\n```java\npublic class MyInteger {\n    public int val;\n    public MyInteger(int val) {\n        this.val = val;\n    }\n    @Override\n    public String toString() {\n        return String.valueOf(this.val);\n    }\n}\n\nMyInteger[] z = new MyInteger[]{new MyInteger(1), new MyInteger(2), new MyInteger(3)};\n```\n\n`shamble` 的签名相应地接收一个 `MyInteger`。",
+   "questions": [
+    {
+     "id": "q2",
+     "type": "choice",
+     "points": 4,
+     "prompt": "换成 `MyInteger[]` 后，第 1 大题的四个输出里有几个会改变？",
+     "choices": [
+      "0 个，全都和原来一样",
+      "1 个：`shamble` 那次的 `z[0]` 变成无法确定",
+      "2 个：`shamble` 和 `agglutinate` 那两次都变成无法确定",
+      "全部变成无法确定"
+     ],
+     "answer": 1,
+     "explain": "官方解答：`int` 不是引用类型，`MyInteger` 是！把 `z[0]` 传给 `shamble` 时传的是对象引用的拷贝，`shamble` 可以通过它改到 `z[0].val`——于是那条打印变成「无法确定」。其余三个答案不变：前两个基本类型传值不变；`agglutinate` 那一条本来就是「无法确定」。"
+    }
+   ]
+  },
+  {
+   "title": "第 3 大题：WalrusReview——静态与引用（14 分）",
+   "intro": "`invertify`、`scrub`、`feed` 的实现都**未知**。写出每条打印语句的输出，每行一个。\n\n```java\npublic class WalrusReview {\n    public int v;\n    public static String name;\n\n    public WalrusReview(int v) {\n        this.v = v;\n        name = \"Scott\";\n        v = -10;\n    }\n\n    public static void main(String[] args) {\n        int z = 10;\n        WalrusReview wr = new WalrusReview(z);\n        System.out.println(z);\n        System.out.println(wr.v);\n        invertify(wr.v);\n        System.out.println(wr.v);\n        scrub(WalrusReview.name);\n        System.out.println(WalrusReview.name);\n        z = 10;\n        wr = new WalrusReview(z);\n        feed(wr);\n        System.out.println(z);\n        System.out.println(wr.v);\n        System.out.println(WalrusReview.name);\n    }\n}\n```",
+   "questions": [
+    {
+     "id": "q3a",
+     "type": "text",
+     "multiline": true,
+     "points": 6,
+     "prompt": "写出 `feed(wr);` 之前三条打印的输出（`z`、`wr.v`、`invertify` 之后的 `wr.v`），每行一个。",
+     "accept": [
+      "10\n10\n10"
+     ],
+     "explain": "官方解答：`z` 按值传进构造函数，构造函数里的 `v = -10` 改的只是参数，`z` 仍是 10。`wr.v` 被构造函数里的 `this.v = v` 设成 10。`invertify(wr.v)` 传的是 `int` 值，改不到 `wr.v`。三条都打印 10。"
+    },
+    {
+     "id": "q3b",
+     "type": "text",
+     "points": 4,
+     "prompt": "`scrub(WalrusReview.name);` 之后的 `System.out.println(WalrusReview.name);` 打印什么？",
+     "accept": [
+      "Scott"
+     ],
+     "explain": "官方解答：`name` 是 `String`，按值传递传的是引用的拷贝；`scrub` 拿到的只是拷贝的引用，而字符串对象本身不可变——通过这个参数改不了它指向的内容，也影响不到静态变量 `name` 的指向，打印 Scott。对比：`feed` 拿到的是对象引用，它能顺着对象改字段，所以后面的 `wr.v` 才无法确定。"
+    },
+    {
+     "id": "q3c",
+     "type": "text",
+     "multiline": true,
+     "points": 4,
+     "prompt": "`feed(wr);` 之后的三条打印（`z`、`wr.v`、`WalrusReview.name`）各输出什么？每行一个，无法预测的写「无法确定」。",
+     "accept": [
+      "10\n无法确定\n无法确定",
+      "10\nunknown\nunknown",
+      "10\n不能确定\n不能确定"
+     ],
+     "explain": "官方解答：`z` 是基本类型且刚被重新赋成 10，`feed` 改不到它，打印 10。`wr` 是对象引用：`feed` 可以改 `wr.v`，所以 `wr.v` 无法确定；`feed` 也可以改静态变量 `name`，所以 `name` 也无法确定。"
+    }
+   ]
+  },
+  {
+   "title": "第 4 大题：Static Books——编译还是报错（10 分）",
+   "intro": "有下面的 `Book` 和 `Library` 两个类。\n\n```java\nclass Book {\n    public String title;\n    public Library library;\n    public static Book last = null;\n\n    public Book(String name) {\n        title = name;\n        last = this;\n        library = null;\n    }\n\n    public static String lastBookTitle() {\n        return last.title;\n    }\n\n    public String getTitle() {\n        return title;\n    }\n}\n\nclass Library {\n    public Book[] books;\n    public int index;\n    public static int totalBooks = 0;\n\n    public Library(int size) {\n        books = new Book[size];\n        index = 0;\n    }\n\n    public void addBook(Book book) {\n        books[index] = book;\n        index++;\n        totalBooks++;\n        book.library = this;\n    }\n}\n```\n\n下面每一小问都**单独**考虑：只做这一处修改，其余保持原样。",
+   "questions": [
+    {
+     "id": "q4a",
+     "type": "choice",
+     "points": 2,
+     "prompt": "把 `totalBooks` 改成非静态（去掉 `static`），能编译通过吗？",
+     "choices": [
+      "能编译通过",
+      "编译错误"
+     ],
+     "answer": 0,
+     "explain": "官方解答：能编译。`addBook` 是实例方法，本来就能访问实例变量；只是 `main` 里再写 `Library.totalBooks` 会变成编译错误——但题目只问这两个类本身，所以是能编译的。"
+    },
+    {
+     "id": "q4b",
+     "type": "choice",
+     "points": 2,
+     "prompt": "把 `lastBookTitle` 改成非静态（去掉 `static`），能编译通过吗？",
+     "choices": [
+      "能编译通过",
+      "编译错误"
+     ],
+     "answer": 0,
+     "explain": "官方解答：能编译。非静态方法可以访问静态变量 `last`，没有任何限制。"
+    },
+    {
+     "id": "q4c",
+     "type": "choice",
+     "points": 2,
+     "prompt": "把 `addBook` 改成静态（加 `static`），能编译通过吗？",
+     "choices": [
+      "能编译通过",
+      "编译错误"
+     ],
+     "answer": 1,
+     "explain": "官方解答：编译错误——静态方法不能访问实例变量 `books`（静态方法属于类，不属于任何实例，没有 `this` 可言）。"
+    },
+    {
+     "id": "q4d",
+     "type": "choice",
+     "points": 2,
+     "prompt": "把 `last` 改成非静态（去掉 `static`），能编译通过吗？",
+     "choices": [
+      "能编译通过",
+      "编译错误"
+     ],
+     "answer": 1,
+     "explain": "官方解答：编译错误——静态方法 `lastBookTitle` 里访问了 `last`，`last` 变成实例变量后静态方法就够不着它了。"
+    },
+    {
+     "id": "q4e",
+     "type": "choice",
+     "points": 2,
+     "prompt": "把 `library` 改成静态（加 `static`），能编译通过吗？",
+     "choices": [
+      "能编译通过",
+      "编译错误"
+     ],
+     "answer": 0,
+     "explain": "官方解答：能编译。实例方法 `addBook` 访问静态变量毫无问题；语义上全体书共享一个「图书馆」很怪，但语法上完全合法。"
+    }
+   ]
+  },
+  {
+   "title": "第 5 大题：Static Books——main 会输出什么（16 分）",
+   "intro": "用**原始**的 `Book` 和 `Library` 类（不做第 4 大题的任何修改），跑下面的 `main`。每行写出输出；崩溃的写「运行时错误」，编译不过的写「编译错误」，一行报错后续行**继续执行**。\n\n```java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Library.totalBooks);\n        System.out.println(Book.lastBookTitle());\n        System.out.println(Book.getTitle());\n        Book goneGirl = new Book(\"Gone Girl\");\n        Book fightClub = new Book(\"Fight Club\");\n        System.out.println(goneGirl.title);\n        System.out.println(Book.lastBookTitle());\n        System.out.println(fightClub.lastBookTitle());\n        System.out.println(goneGirl.last.title);\n        Library libraryA = new Library(1);\n        Library libraryB = new Library(2);\n        libraryA.addBook(goneGirl);\n        System.out.println(libraryA.index);\n        System.out.println(libraryA.totalBooks);\n        libraryA.totalBooks = 0;\n        libraryB.addBook(fightClub);\n        libraryB.addBook(goneGirl);\n        System.out.println(libraryB.index);\n        System.out.println(Library.totalBooks);\n        System.out.println(goneGirl.library.books[0].title);\n    }\n}\n```",
+   "questions": [
+    {
+     "id": "q5a",
+     "type": "text",
+     "multiline": true,
+     "points": 6,
+     "prompt": "写出前三行的输出（`Library.totalBooks`、第一个 `Book.lastBookTitle()`、`Book.getTitle()`），每行一个。",
+     "accept": [
+      "0\n运行时错误\n编译错误",
+      "0\n空指针异常\n编译错误",
+      "0\n运行时报错\n编译错误",
+      "0\nRE\nCE"
+     ],
+     "explain": "官方解答：`totalBooks` 静态初值 0，打印 0。`lastBookTitle()` 访问 `last.title` 而 `last` 还是 `null`，抛 NullPointerException——运行时错误。`Book.getTitle()` 用类名调用实例方法，编译错误。"
+    },
+    {
+     "id": "q5b",
+     "type": "text",
+     "multiline": true,
+     "points": 5,
+     "prompt": "写出两本书建好后四行的输出（`goneGirl.title`、第二个 `Book.lastBookTitle()`、`fightClub.lastBookTitle()`、`goneGirl.last.title`），每行一个。",
+     "accept": [
+      "Gone Girl\nFight Club\nFight Club\nFight Club"
+     ],
+     "explain": "官方解答：`goneGirl.title` 是 \"Gone Girl\"。静态变量 `last` 只有一份，每建一本书都被盖成最新的：建完 `fightClub` 后 `last` 指向它，所以后三行都是 Fight Club——静态方法、实例调用静态方法、`goneGirl.last` 读到的都是同一个静态变量。"
+    },
+    {
+     "id": "q5c",
+     "type": "text",
+     "multiline": true,
+     "points": 5,
+     "prompt": "写出最后五行的输出（`libraryA.index`、`libraryA.totalBooks`、`libraryB.index`、`Library.totalBooks`、`goneGirl.library.books[0].title`，每行一个）。",
+     "accept": [
+      "1\n1\n2\n2\nFight Club",
+      "1\n1\n2\n2\nFightClub"
+     ],
+     "explain": "官方解答：`libraryA` 加了一本书，`index` 是实例变量：1。`totalBooks` 是静态变量，通过实例名访问也一样：1。把它设成 0 后，`libraryB` 加两本书，静态计数变成 2；`libraryB.index`（实例变量）是 2；`Library.totalBooks` 也是 2。最后 `goneGirl.library`——`goneGirl` 被 `libraryB.addBook` 重新登记过，`library` 字段被盖成 `libraryB`——`libraryB.books[0]` 是 `fightClub`，打印 Fight Club。"
+    }
+   ]
+  },
+  {
+   "title": "第 6 大题：skippify——链表在原地怎么变（10 分）",
+   "intro": "`IntList` 定义如下，`skippify` 让链表每隔递增个数跳着保留元素：第一次跳过 1 个、再跳过 2 个、再跳过 3 个……\n\n```java\npublic class IntList {\n    public int first;\n    public IntList rest;\n\n    public static IntList list(int... args) { ... }\n\n    public void skippify() {\n        IntList p = this;\n        int n = 1;\n        while (p != null) {\n            IntList next = p.rest;\n            for (int i = 0; i < n && next != null; i++) {\n                next = next.rest;\n            }\n            p.rest = next;\n            p = next;\n            n++;\n        }\n    }\n}\n\nIntList A = IntList.list(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);\nIntList B = IntList.list(9, 8, 7, 6, 5, 4, 3, 2, 1);\n```",
+   "questions": [
+    {
+     "id": "q6a",
+     "type": "text",
+     "points": 5,
+     "prompt": "调用 `A.skippify()` 后，A 里剩下哪些元素？（从小到大，逗号分隔）",
+     "accept": [
+      "1, 3, 6, 10",
+      "1,3,6,10",
+      "1 3 6 10"
+     ],
+     "explain": "官方解答：从 1 出发跳过 1 个（2）到 3，再跳过 2 个（4、5）到 6，再跳过 3 个（7、8、9）到 10，再跳 4 个时链表到头了。A 剩 (1, 3, 6, 10)。"
+    },
+    {
+     "id": "q6b",
+     "type": "text",
+     "points": 5,
+     "prompt": "调用 `B.skippify()` 后，B 里剩下哪些元素？（从前到后，逗号分隔）",
+     "accept": [
+      "9, 7, 4",
+      "9,7,4",
+      "9 7 4"
+     ],
+     "explain": "官方解答：从 9 跳过 1 个（8）到 7，跳过 2 个（6、5）到 4，再跳 3 个（3、2、1）到头。B 剩 (9, 7, 4)。注意答案是「从剩下的头开始」的顺序，不是数值排序。"
+    }
+   ]
+  },
+  {
+   "title": "第 7 大题：interweave 的空怎么填（10 分）",
+   "intro": "`interweave(lst, k)` 把链表 `lst` **原地**拆进 k 条链表（数组存放）：第 1 个元素进 0 号，第 2 个进 1 号……绕回 0 号；每条链表内部保持原相对顺序。例如 `[6, 5, 4, 3, 2, 1]`、k = 2 时返回 `[6, 4, 2]` 和 `[5, 3, 1]`。官方先反向再从尾部拆（倒着建链表更容易）。\n\n```java\npublic static IntList[] interweave(IntList lst, int k) {\n    IntList[] array = new IntList[k];\n    int index = k - 1;\n    IntList L = reverse(lst); // 假设 reverse 已实现正确\n    while ( ______(a)______ ) {\n        IntList prevAtIndex = ______(b)______;\n        IntList next = ______(c)______;\n        ______(d)______;\n        ______(e)______;\n        L = next;\n        index -= 1;\n        if (index < 0) {\n            ______(f)______;\n        }\n    }\n    return array;\n}\n```",
+   "questions": [
+    {
+     "id": "q7a",
+     "type": "choice",
+     "points": 2,
+     "prompt": "空 (a) 的循环条件是？",
+     "choices": [
+      "L != null",
+      "L.rest != null",
+      "index >= 0",
+      "array[index] == null"
+     ],
+     "answer": 0,
+     "explain": "官方解答：循环要把反向后的链表逐个元素处理完，条件是 L 还指向某个节点：`L != null`。"
+    },
+    {
+     "id": "q7b",
+     "type": "choice",
+     "points": 2,
+     "prompt": "空 (b) 里 `prevAtIndex` 取什么？",
+     "choices": [
+      "array[index]",
+      "L.rest",
+      "array[index].rest",
+      "next"
+     ],
+     "answer": 0,
+     "explain": "官方解答：`prevAtIndex` 记住这条分链目前已经拼好的头（数组里存的就是各分链的头），之后要把 L 接在它前面：`prevAtIndex = array[index]`。"
+    },
+    {
+     "id": "q7c",
+     "type": "choice",
+     "points": 2,
+     "prompt": "空 (c) 里 `next` 取什么？",
+     "choices": [
+      "L.rest",
+      "array[index]",
+      "next.next",
+      "prevAtIndex.rest"
+     ],
+     "answer": 0,
+     "explain": "官方解答：L 的 rest 马上要被改写，先把原来的后继存进临时变量：`next = L.rest`，处理完再 `L = next` 前进。"
+    },
+    {
+     "id": "q7d",
+     "type": "choice",
+     "points": 2,
+     "prompt": "空 (d)、(e) 依次是？",
+     "choices": [
+      "array[index] = L; array[index].rest = prevAtIndex;",
+      "L.rest = array[index]; array[index] = L;",
+      "array[index] = L.rest; array[index] = prevAtIndex;",
+      "prevAtIndex.rest = L; array[index] = L;"
+     ],
+     "answer": 0,
+     "explain": "官方解答：先把 L 立为这条分链新的头（`array[index] = L`），再把原来拼好的部分接在它后面（`array[index].rest = prevAtIndex`）。倒着建链表：每次把新节点放到最前面。"
+    },
+    {
+     "id": "q7e",
+     "type": "choice",
+     "points": 2,
+     "prompt": "空 (f)（index 绕回）是？",
+     "choices": [
+      "index = k - 1;",
+      "index = 0;",
+      "index += k;",
+      "index = k;"
+     ],
+     "answer": 0,
+     "explain": "官方解答：index 从 k−1 往下走，走到 −1 说明该绕回数组末尾，重置成 `k - 1`。反向链表从原链表的尾部开始，对应 k−1 号分链的最后一个元素。"
+    }
+   ]
+  },
+  {
+   "title": "第 8 大题：渐近分析入门（20 分）",
+   "intro": "选出每个函数或代码段的运行时间（按大 Θ）。默认把 N 当作输入规模、把基本运算当常数时间。",
+   "questions": [
+    {
+     "id": "q8a",
+     "type": "choice",
+     "points": 4,
+     "prompt": "`for (int i = 0; i < N; i++) { ... }` 循环体是常数时间操作，总运行时间是？",
+     "choices": [
+      "Θ(1)",
+      "Θ(log N)",
+      "Θ(N)",
+      "Θ(N log N)"
+     ],
+     "answer": 2,
+     "explain": "循环执行 N 次，每次常数时间：Θ(N)。"
+    },
+    {
+     "id": "q8b",
+     "type": "choice",
+     "points": 4,
+     "prompt": "```java\nfor (int i = 0; i < N; i++) {\n    for (int j = 0; j < N; j++) { ... }\n}\n```\n内层循环体是常数时间操作，总运行时间是？",
+     "choices": [
+      "Θ(N)",
+      "Θ(N log N)",
+      "Θ(N²)",
+      "Θ(N³)"
+     ],
+     "answer": 2,
+     "explain": "内层做 N 次、外层 N 轮，共 N × N 次常数操作：Θ(N²)。"
+    },
+    {
+     "id": "q8c",
+     "type": "choice",
+     "points": 4,
+     "prompt": "二分查找在有序数组里找一个数（每一步把范围折半），运行时间是？",
+     "choices": [
+      "Θ(1)",
+      "Θ(log N)",
+      "Θ(N)",
+      "Θ(N log N)"
+     ],
+     "answer": 1,
+     "explain": "范围从 N 折半到 1 需要约 log₂ N 步，每步常数时间：Θ(log N)。"
+    },
+    {
+     "id": "q8d",
+     "type": "choice",
+     "points": 4,
+     "prompt": "选择排序（selection sort）对一个**已经排好序**的 N 元素数组排序，运行时间是？",
+     "choices": [
+      "Θ(N)",
+      "Θ(N log N)",
+      "Θ(N²)",
+      "取决于输入，无法给出 Θ"
+     ],
+     "answer": 2,
+     "explain": "选择排序每轮都要扫完剩余所有元素找最小值，输入是否有序不影响它的比较次数：最好、最坏都是 Θ(N²)。"
+    },
+    {
+     "id": "q8e",
+     "type": "choice",
+     "points": 4,
+     "prompt": "按增长从慢到快排序 N、N log N、N²、2^N，正确的是？",
+     "choices": [
+      "N < N log N < N² < 2^N",
+      "N < N² < N log N < 2^N",
+      "N log N < N < N² < 2^N",
+      "N < 2^N < N log N < N²"
+     ],
+     "answer": 0,
+     "explain": "对数增长最温和：N log N 略快于 N²，指数 2^N 增长最快。常见函数从慢到快：1 < log N < N < N log N < N² < N³ < 2^N。"
+    }
+   ]
+  }
+ ]
+}

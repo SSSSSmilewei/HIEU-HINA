@@ -5,8 +5,8 @@
  * 文件只在内容变了时重新写入并重新导入，所以 Python 里的全局变量（比如 Ants 进行中的一局）在两次调用之间保留；
  * 文件一变（学员改了代码）就从头加载，旧的状态随之作废。死循环或太慢就结束 Worker，下次再新建。
  */
+import { PYODIDE_URL as PYODIDE } from "../runtimes";
 
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 const TIMEOUT_MS = 10_000;
 /** 第一次要下载 Pyodide，多给一些时间 */
 const FIRST_TIMEOUT_MS = 60_000;

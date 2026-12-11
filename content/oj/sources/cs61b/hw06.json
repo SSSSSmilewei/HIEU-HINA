@@ -1,0 +1,50 @@
+{
+ "title": "作业 6：BSTMap（二叉搜索树映射）",
+ "intro": "官方作业 6（Homework 6: BSTMap，UC Berkeley CS61B 2026 春季）要求从零实现一个以二叉搜索树为底层的映射 BSTMap。站内收两道题：必做的五个核心方法，以及官方标注 Optional、但有官方测试 `TestBSTMapExtra` 可判的三个进阶方法（iterator、keySet、remove）。\n\n**站内没收录的部分**：\n\n- Task 2「How Fast Is It?」：官方给的是交互式测速程序 `InsertRandomSpeedTest`，要你输入规模、观察 BSTMap 与 ULLMap、TreeMap、HashMap 的速度差，把观察写进 `speedTestResults.txt`——没有对错答案，站内自动判不了；渐近分析的思想见讲义「第 13–16 讲」；\n- 页面末尾的 Optional Asymptotics Problems（八道理论题）：本地不判分的练习，站内不收。\n\n`ULLMap.java` 是官方提供的无序链表版 Map61B 参考实现，只用来对照学习，**不需要修改**。官方 Gradescope 的测试与骨架里的 `TestBSTMap.java` 相同。",
+ "problems": [
+  {
+   "id": "bstmap",
+   "title": "Task 1：实现 BSTMap",
+   "titleEn": "Task 1: BSTMap",
+   "statement": "从零创建类 `BSTMap`（骨架里没有这个文件，需要自己建）：一个用二叉搜索树实现的 `Map61B`。类声明要写成\n\n```java\npublic class BSTMap<K extends Comparable<K>, V> implements Map61B<K, V>\n```\n\n（`K` 必须实现 `Comparable`，官方把这叫 bounded type parameter、有界类型参数。）实现以下五个必需方法：\n\n- `void put(K key, V value)`：把键关联到值；**键已存在时只更新值**、不新增节点（size 不变）；\n- `V get(K key)`：返回键关联的值，没有映射时返回 `null`；\n- `boolean containsKey(K key)`：是否含有该键的映射；\n- `int size()`：键值对个数；\n- `void clear()`：清空所有映射。\n\n`iterator`、`remove`、`keySet` 本题不做，直接 `throw new UnsupportedOperationException();` 即可。官方强烈建议写递归辅助方法，并避免「一臂之遥递归」（arms length recursion——判断**节点**为 null，而不是判断节点的 left/right 为 null）。\n\n官方原文：*put doesn’t always add a new value to the tree. If put is called with an existing key, it should just update the value, which shouldn’t change the size.*\n\n站内用官方测试 `TestBSTMap`（只读）判对错；官方提示这些方法互相依赖，建议按 put → get / containsKey → size → clear 的顺序实现。",
+   "statementEn": "Create the class `BSTMap` from scratch (the skeleton contains no such file; you create it yourself): a `Map61B` implemented with a binary search tree. The class declaration must read\n\n```java\npublic class BSTMap<K extends Comparable<K>, V> implements Map61B<K, V>\n```\n\n(`K` must implement `Comparable`; the officials call this a bounded type parameter.) Implement the following five required methods:\n\n- `void put(K key, V value)`: associate the key with the value; when the key already exists, **only update the value** without adding a new node (size is unchanged);\n- `V get(K key)`: return the value associated with the key, or `null` if no mapping is present;\n- `boolean containsKey(K key)`: whether the map contains a mapping for the key;\n- `int size()`: the number of key-value pairs;\n- `void clear()`: remove all mappings.\n\n`iterator`, `remove` and `keySet` are not part of this problem; simply `throw new UnsupportedOperationException();`. The officials strongly recommend writing recursive helper methods and avoiding \"arms length recursion\" (base the recursion on the **node** being null, not on the node's left/right being null).\n\nOfficial text: *put doesn’t always add a new value to the tree. If put is called with an existing key, it should just update the value, which shouldn’t change the size.*\n\nThe station judges with the official test `TestBSTMap` (read-only); the officials note that these methods depend on one another and suggest implementing them in the order put → get / containsKey → size → clear.",
+   "hints": [
+    "参照官方给的 BSTSet 例子，先定义一个私有嵌套节点类（item、left、right 三样），再加一个记录根节点和一个记录 size 的实例变量；put / get / containsKey 都从根出发，按 `compareTo` 的三种结果走左、走右或命中。",
+    "递归写法让每个方法返回「处理完的子树根」：put 里写成 `node.left = put(node.left, key, value)` 这样接回去；命中已有键时只更新值并原样返回节点，size 不要加一——官方提示里专门点了这个坑。",
+    "`clear` 最省事：根置 null、size 置 0；containsKey 可以复用 get 判 null，也可以单独写；每处比较都用 `key.compareTo(node.item)` 且方向保持一致；递归的基线情形都是「当前节点为 null」。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 17 讲：集合、extends 与二叉搜索树",
+     "href": "/courses/cs61b/learn/lec17"
+    },
+    {
+     "label": "编程作业 6：BSTMap",
+     "href": "/courses/cs61b/learn/hw06"
+    }
+   ]
+  },
+  {
+   "id": "bstmap-optional",
+   "title": "选做：iterator、keySet 与 remove",
+   "titleEn": "Optional BSTMap Methods",
+   "statement": "官方标注 Optional 的三个方法（不做不扣分，站内收成一道选做题）：在 BSTMap 里实现 `iterator()`（返回按键**升序**的键迭代器）、`keySet()`（返回所有键的集合）和 `remove(K key)`（删除该键值对并返回对应的值；键不存在时返回 `null`）。\n\n官方原文：*When implementing the iterator method, you should return an iterator over the keys, in sorted order. remove() is fairly challenging - you’ll need to implement Hibbard deletion.*\n\n`remove` 的 Hibbard 删除：被删节点有两个孩子时，用右子树中最小的节点顶替它。站内用官方测试 `TestBSTMapExtra`（只读）判。",
+   "statementEn": "The three methods the officials mark Optional (skipping them costs no points; the station collects them as one optional problem): implement in BSTMap `iterator()` (returns a key iterator in **ascending** order by key), `keySet()` (returns the set of all keys) and `remove(K key)` (removes the key-value pair and returns the associated value; returns `null` if the key does not exist).\n\nOfficial text: *When implementing the iterator method, you should return an iterator over the keys, in sorted order. remove() is fairly challenging - you’ll need to implement Hibbard deletion.*\n\nHibbard deletion in `remove`: when the node to delete has two children, replace it with the smallest node of its right subtree. The station judges with the official test `TestBSTMapExtra` (read-only).",
+   "hints": [
+    "升序迭代最省事的路子是中序遍历（先左、再自己、后右），把键收进一个 ArrayList，返回它的 iterator；keySet 同理收集（用 TreeSet 还能顺便有序去重）。",
+    "remove 先递归找目标节点：没有孩子直接摘掉；只有一个孩子就把孩子顶上来；有两个孩子就找右子树最左的节点（后继），把它的 item 复制过来，再到右子树里递归删掉那个后继。",
+    "只有真正删除了才把 size 减一；返回值是**被删键原来关联的值**，删除前先存下来；键不存在时原样返回 null、什么都不动。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 10 讲：迭代器、可迭代对象与 equals",
+     "href": "/courses/cs61b/learn/lec10"
+    },
+    {
+     "label": "第 17 讲：集合、extends 与二叉搜索树",
+     "href": "/courses/cs61b/learn/lec17"
+    }
+   ]
+  }
+ ]
+}

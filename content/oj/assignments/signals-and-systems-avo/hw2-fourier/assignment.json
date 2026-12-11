@@ -1,0 +1,218 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "signals-and-systems-avo",
+  "id": "hw2-fourier",
+  "title": "作业 2：傅里叶分析（第 7–11 讲）",
+  "semester": "sp11",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/",
+  "license": "站内编程作业由海纳协会依据 MIT RES.6.007 Signals and Systems（Alan V. Oppenheim，MIT OpenCourseWare，CC BY-NC-SA）课程内容自编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "hw2-fourier",
+  "repoDir": "hw/hw2",
+  "intro": "对应第 7–11 讲（连续时间傅里叶级数与变换、离散时间傅里叶级数与变换）：傅里叶级数系数的数值计算、Cooley-Tukey 基-2 FFT/IFFT 从零实现、按定义求 DTFT。FFT 题要求 $O(N\\log N)$ 分治实现，按定义的 $O(N^2)$ 会超时。",
+  "problems": [
+    {
+      "id": "fs-ct-coeffs",
+      "title": "第 4 题：周期信号的傅里叶级数系数",
+      "titleEn": "Task 4: Fourier Series Coefficients of a Periodic Signal",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "数值计算周期信号的**连续时间傅里叶级数**系数（第 7 讲）：\n\n$$x(t) = \\sum_{k=-\\infty}^{\\infty} a_k e^{j k \\omega_0 t}, \\qquad a_k = \\frac{1}{T} \\int_{0}^{T} x(t)\\, e^{-j k \\omega_0 t}\\, dt, \\quad \\omega_0 = \\frac{2\\pi}{T}$$\n\n周期信号在 $[0, T)$ 上以间隔 $T/K$ 均匀采样 $K$ 个点 $x_i = x(iT/K)$。用**矩形法则**近似积分（每个采样代表宽 $T/K$ 的小矩形）：\n\n$$a_k \\approx \\frac{1}{K} \\sum_{i=0}^{K-1} x_i\\, e^{-j 2\\pi k i / K}$$\n\n**输入**：第 1 行两个整数 $K$ 和 $H$；第 2 行 $K$ 个浮点数（一个周期的采样，按 $t$ 升序）。\n\n**输出**：$2H+1$ 行，第 $H+1+r$ 行是 $a_r$（$r$ 从 $-H$ 到 $H$）的「实部 虚部」（6 位小数）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Numerically compute the **continuous-time Fourier series** coefficients of a periodic signal (Lecture 7):\n\n$$x(t) = \\sum_{k=-\\infty}^{\\infty} a_k e^{j k \\omega_0 t}, \\qquad a_k = \\frac{1}{T} \\int_{0}^{T} x(t)\\, e^{-j k \\omega_0 t}\\, dt, \\quad \\omega_0 = \\frac{2\\pi}{T}$$\n\nThe signal is sampled at $K$ uniform points $x_i = x(iT/K)$ over $[0, T)$. Approximate the integral with the **rectangle rule** (each sample represents a rectangle of width $T/K$):\n\n$$a_k \\approx \\frac{1}{K} \\sum_{i=0}^{K-1} x_i\\, e^{-j 2\\pi k i / K}$$\n\n**Input**: line 1 has two integers $K$ and $H$; line 2 has $K$ floats (one period of samples, in increasing $t$).\n\n**Output**: $2H+1$ lines; line $H+1+r$ holds $a_r$ (for $r$ from $-H$ to $H$) as \"real imag\" (6 decimals). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "fs-ct-coeffs.py"
+      ],
+      "focus": {
+        "file": "fs-ct-coeffs.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "8 2\n0.00 0.71 1.00 0.71 0.00 -0.71 -1.00 -0.71\n",
+            "output": "-0.000000 -0.000000\n0.000000 0.501023\n0.000000 0.000000\n0.000000 -0.501023\n-0.000000 0.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "Python 内置复数就够用：cmath.exp(-2j*pi*k*i/K)；把 a_k 写成复数累加。",
+        "注意 k 可以是负数——复指数的周期性会自动处理，不需要特殊分支。",
+        "自查：对 x(t)=cos(2πt/T) 的采样，a_±1 应等于 0.5；直流信号 a_0 = 平均值。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 7 讲：连续时间傅里叶级数（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec07"
+        }
+      ],
+      "tags": [
+        "傅里叶级数",
+        "数值积分"
+      ]
+    },
+    {
+      "id": "fft-radix2",
+      "title": "第 5 题：Cooley-Tukey 基-2 FFT 与 IFFT",
+      "titleEn": "Task 5: Cooley-Tukey Radix-2 FFT and IFFT",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "statement": "从零实现**Cooley-Tukey 基-2 快速傅里叶变换**及其逆变换（第 9 讲末与第 10 讲；$N$ 保证是 2 的幂）：\n\n$$X[k] = \\sum_{n=0}^{N-1} x[n]\\, e^{-j 2\\pi nk/N}, \\qquad x[n] = \\frac{1}{N} \\sum_{k=0}^{N-1} X[k]\\, e^{j 2\\pi nk/N}$$\n\n要求用 $O(N \\log N)$ 的分治（蝶形）算法：按奇偶分组递归，或迭代位反转 + 蝶形；直接 $O(N^2)$ 按定义计算在本题的规模下会超时。\n\n**输入**：第 1 行两个整数 $N$ 和 $\\mathit{MODE}$（0 = DFT，1 = IDFT 含 $1/N$ 因子）；接下来 $N$ 行每行「实部 虚部」。\n\n**输出**：$N$ 行，每行「实部 虚部」（6 位小数）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Implement the **Cooley-Tukey radix-2 fast Fourier transform** and its inverse from scratch (end of Lecture 9 and Lecture 10; $N$ is guaranteed to be a power of two):\n\n$$X[k] = \\sum_{n=0}^{N-1} x[n]\\, e^{-j 2\\pi nk/N}, \\qquad x[n] = \\frac{1}{N} \\sum_{k=0}^{N-1} X[k]\\, e^{j 2\\pi nk/N}$$\n\nUse the $O(N \\log N)$ divide-and-conquer (butterfly) algorithm: split into even/odd parts recursively, or iterate with bit-reversal plus butterflies. The direct $O(N^2)$ definition will time out at this problem's sizes.\n\n**Input**: line 1 has two integers $N$ and $\\mathit{MODE}$ (0 = DFT, 1 = IDFT with the $1/N$ factor); then $N$ lines, each \"real imag\".\n\n**Output**: $N$ lines of \"real imag\" (6 decimals). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "fft-radix2.py"
+      ],
+      "focus": {
+        "file": "fft-radix2.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 0\n1.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00\n",
+            "output": "1.000000 0.000000\n1.000000 0.000000\n1.000000 0.000000\n1.000000 0.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "分治：X[k] = E[k] + W^k O[k]、X[k+N/2] = E[k] - W^k O[k]，其中 W = e^{-j2π/N}；奇偶子序列各长 N/2。",
+        "迭代写法：先按二进制位反转重排，再按长度 2, 4, 8… 逐级做蝶形；旋转因子用复数乘法更新。",
+        "逆变换只是把指数符号翻转、最后整体乘 1/N——不要重新写一套。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 9 讲：傅里叶变换性质（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec09"
+        },
+        {
+          "label": "第 10 讲：离散时间傅里叶级数（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec10"
+        }
+      ],
+      "tags": [
+        "FFT",
+        "快速算法"
+      ]
+    },
+    {
+      "id": "dtft-evaluate",
+      "title": "第 6 题：按定义求 DTFT",
+      "titleEn": "Task 6: Evaluating the DTFT by Definition",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "按定义在给定频率点上计算离散时间傅里叶变换（第 11 讲）：\n\n$$X(e^{j\\omega}) = \\sum_{n=0}^{N-1} x[n]\\, e^{-j\\omega n}$$\n\n注意 DTFT 关于 $\\omega$ 以 $2\\pi$ 为周期：$X(e^{j(\\omega + 2\\pi)}) = X(e^{j\\omega})$。\n\n**输入**：第 1 行一个整数 $N$；第 2 行 $N$ 个浮点数（$x[0..N-1]$）；第 3 行一个整数 $W$；第 4 行 $W$ 个浮点数（角频率 $\\omega$，弧度）。\n\n**输出**：$W$ 行，每行「实部 虚部」（6 位小数）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Evaluate the discrete-time Fourier transform at given frequencies by its definition (Lecture 11):\n\n$$X(e^{j\\omega}) = \\sum_{n=0}^{N-1} x[n]\\, e^{-j\\omega n}$$\n\nRemember the DTFT is periodic in $\\omega$ with period $2\\pi$: $X(e^{j(\\omega + 2\\pi)}) = X(e^{j\\omega})$.\n\n**Input**: line 1 is one integer $N$; line 2 has $N$ floats ($x[0..N-1]$); line 3 is one integer $W$; line 4 has $W$ floats (angular frequencies $\\omega$, in radians).\n\n**Output**: $W$ lines of \"real imag\" (6 decimals). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "dtft-evaluate.py"
+      ],
+      "focus": {
+        "file": "dtft-evaluate.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "3\n1.00 2.00 3.00\n3\n0.00 1.5708 3.1416\n",
+            "output": "6.000000 0.000000\n-2.000007 -1.999978\n2.000000 -0.000029\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "这就是一个复数求和：用 cmath.exp(-1j*w*n) 逐项累加。",
+        "自查：w=0 时 X 是序列之和；w=π 时是交替加减和。",
+        "输入的 ω 可以超出 [-π, π]，周期性使结果仍然唯一。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 11 讲：离散时间傅里叶变换（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec11"
+        }
+      ],
+      "tags": [
+        "DTFT"
+      ]
+    }
+  ]
+}

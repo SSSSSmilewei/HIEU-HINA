@@ -1,0 +1,308 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-979a",
+  "title": "Pizza, Pizza, Pizza!!!",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/979/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nKatie、Kuro 和 Shiro 是最好的朋友。从幼儿园开始，他们就彼此相识。因此，他们经常互相分享一切，还会一起解决一些非常难的问题。\n\n今天是 Shiro 的生日。她非常喜欢披萨，所以她想邀请朋友们到她家附近的披萨店庆祝生日，包括她最好的朋友 Katie 和 Kuro。\n\n她点了一份非常大的圆形披萨，以便招待她的许多朋友。现在有恰好 $n$ 个 Shiro 的朋友在场。因此，她需要把披萨分成 $n+1$ 份（Shiro 也要吃）。她希望每一份的大小和形状都完全相同。如果做不到，有些朋友会生气并提前离开，聚会也会提前结束。\n\nShiro 现在很饿。她想用最少的直线切割把披萨分好。一次切割是指一条直线段，线段的两端可以在披萨内部或外部。但她太懒了，不想拿起计算器。\n\n像往常一样，她会请 Katie 和 Kuro 帮忙。但他们还没到。你能帮 Shiro 解决这个问题吗？\n\n### 输入格式\n\n一行包含一个非负整数 $n$（$0 \\leq n \\leq 10^{18}$）——Shiro 的朋友数。需要将圆形披萨分成 $n+1$ 份。\n\n### 输出格式\n\n输出一个整数——Shiro 需要的最少直线切割次数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n4\n\n输出：\n5\n```\n\n### 说明/提示\n\n要将圆形披萨切成四等份，需要通过圆心做两次切割，每次切割之间的夹角为 $90^\\circ$。\n\n要将圆形披萨切成五等份，需要做五次切割。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "4",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 128,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Katie, Kuro and Shiro are best friends. They have known each other since kindergarten. That's why they often share everything with each other and work together on some very hard problems.\n\nToday is Shiro's birthday. She really loves pizza so she wants to invite her friends to the pizza restaurant near her house to celebrate her birthday, including her best friends Katie and Kuro.\n\nShe has ordered a very big round pizza, in order to serve her many friends. Exactly $n$ of Shiro's friends are here. That's why she has to divide the pizza into $n + 1$ slices (Shiro also needs to eat). She wants the slices to be exactly the same size and shape. If not, some of her friends will get mad and go home early, and the party will be over.\n\nShiro is now hungry. She wants to cut the pizza with minimum of straight cuts. A cut is a straight segment, it might have ends inside or outside the pizza. But she is too lazy to pick up the calculator.\n\nAs usual, she will ask Katie and Kuro for help. But they haven't come yet. Could you help Shiro with this problem?\n\n### Input\n\nA single line contains one non-negative integer $n$ ($0 \\le n \\leq 10^{18}$) — the number of Shiro's friends. The circular pizza has to be sliced into $n + 1$ pieces.\n\n### Output\n\nA single integer — the number of straight cuts Shiro needs.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4\n\nOutput:\n5\n```\n\n### Note\n\nTo cut the round pizza into quarters one has to make two cuts through the center with angle $90^{\\circ}$ between them.\n\nTo cut the round pizza into five equal parts one has to make five cuts.\n"
+}

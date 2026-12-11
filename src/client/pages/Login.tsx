@@ -85,7 +85,7 @@ export function LoginPage({ onLogin }: { onLogin: (me: Me) => void }) {
   const [confirm, setConfirm] = useState("");
   const [invite, setInvite] = useState(q.get("invite") ?? "");
   const [code, setCode] = useState(q.get("code") ?? "");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(q.get("expired") ? "登录已过期或已在其他设备上退出，请重新登录。" : null);
   const [busy, setBusy] = useState(false);
   const mismatch = confirm.length > 0 && confirm !== password;
   const badNo = studentNo.length > 0 && !STUDENT_NO_RE.test(studentNo.trim());
@@ -444,7 +444,7 @@ export function DeviceLinkPage({ me }: { me: Me }) {
             {data.userCode}
           </div>
           <p className="xsmall sub">
-            允许后，插件可以查看你的仓库、下载和更新仓库、在服务器上运行代码、提交作业和刷题、查看提交记录。插件不能修改密码、签到或者签发新的令牌。
+            允许后，插件可以查看你的仓库、下载和更新仓库、在服务器上运行代码、提交作业和算法试炼的题目、查看提交记录。插件不能修改密码、签到或者签发新的令牌。
           </p>
           {fail && (
             <span className="error-text xsmall" role="alert">

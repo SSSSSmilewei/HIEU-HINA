@@ -4,8 +4,13 @@ services:
   sandbox:
     build: ./sandbox
     image: hiana-judge-sandbox
+    # go-judge 需要 Linux 命名空间和 cgroup 隔离每次运行；通过资源上限和可选 -auth-token 限制影响面
     privileged: true
-    shm_size: 256m
+    shm_size: 1g
+    mem_limit: 4g
+    cpus: "4"
+    pids_limit: 512
+    command: ["-auth-token", "${SANDBOX_TOKEN:-}"]
     ports:
       - "127.0.0.1:5050:5050"
     restart: unless-stopped

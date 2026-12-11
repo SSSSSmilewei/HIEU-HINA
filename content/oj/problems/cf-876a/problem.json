@@ -1,0 +1,313 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-876a",
+  "title": "Trip For Meal",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/876/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n小熊维尼非常喜欢蜂蜜！因此他决定去拜访他的朋友们。小熊维尼有三个最好的朋友：Rabbit、Owl 和 Eeyore，他们各自住在自己的房子里。每对房子之间都有一条蜿蜒的小路。Rabbit 和 Owl 的房子之间的路径长度为 $a$ 米，Rabbit 和 Eeyore 的房子之间的路径长度为 $b$ 米，Owl 和 Eeyore 的房子之间的路径长度为 $c$ 米。\n\n为了享受生活并唱着快乐的歌曲，小熊维尼每天需要吃 $n$ 顿饭。现在他在 Rabbit 的房子里，正在吃第一顿。当他在朋友家吃饭时，如果蜂蜜快吃完了，他就会离开那座房子。如果他还没有吃够 $n$ 顿饭，他会从房子出来，前往另外一位朋友家。为此，他会选择通往其中一位朋友的小路，到达另一端的房子，再次拜访他的朋友。你可以假设，当维尼在某位朋友家吃饭时，其他朋友家的蜂蜜补给会恢复（很可能他们去补给商店了）。\n\n小熊维尼不喜欢体力活动。他想用最少的距离，完成 $n$ 次用餐。请你帮助他计算，最少需要行走多少米才能吃 $n$ 顿饭。\n\n### 输入格式\n\n第一行包含一个整数 $n$（$1 \\leq n \\leq 100$），表示需要吃饭的次数。  \n第二行包含一个整数 $a$（$1 \\leq a \\leq 100$），表示 Rabbit 和 Owl 的房子之间的距离。  \n第三行包含一个整数 $b$（$1 \\leq b \\leq 100$），表示 Rabbit 和 Eeyore 的房子之间的距离。  \n第四行包含一个整数 $c$（$1 \\leq c \\leq 100$），表示 Owl 和 Eeyore 的房子之间的距离。\n\n### 输出格式\n\n输出一个整数，表示小熊维尼要吃 $n$ 顿饭，最少需要走的路程（单位：米）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n2\n3\n1\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n1\n2\n3\n5\n\n输出：\n0\n```\n\n### 说明/提示\n\n在第一个测试用例中，对维尼来说最优的路线是：先在 Rabbit 家吃第一顿，然后去 Owl 家吃第二顿，最后去 Eeyore 家吃第三顿。这样他总共要走 $2+1=3$ 米。\n\n在第二个测试用例中，维尼只需在 Rabbit 家吃一顿饭，所以他根本不需要走路。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n2\n3\n1",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "1\n2\n3\n5",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 512,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Winnie-the-Pooh likes honey very much! That is why he decided to visit his friends. Winnie has got three best friends: Rabbit, Owl and Eeyore, each of them lives in his own house. There are winding paths between each pair of houses. The length of a path between Rabbit's and Owl's houses is a meters, between Rabbit's and Eeyore's house is b meters, between Owl's and Eeyore's house is c meters.\n\nFor enjoying his life and singing merry songs Winnie-the-Pooh should have a meal n times a day. Now he is in the Rabbit's house and has a meal for the first time. Each time when in the friend's house where Winnie is now the supply of honey is about to end, Winnie leaves that house. If Winnie has not had a meal the required amount of times, he comes out from the house and goes to someone else of his two friends. For this he chooses one of two adjacent paths, arrives to the house on the other end and visits his friend. You may assume that when Winnie is eating in one of his friend's house, the supply of honey in other friend's houses recover (most probably, they go to the supply store).\n\nWinnie-the-Pooh does not like physical activity. He wants to have a meal n times, traveling minimum possible distance. Help him to find this distance.\n\n### Input\n\nFirst line contains an integer n (1 ≤ n ≤ 100) — number of visits.\n\nSecond line contains an integer a (1 ≤ a ≤ 100) — distance between Rabbit's and Owl's houses.\n\nThird line contains an integer b (1 ≤ b ≤ 100) — distance between Rabbit's and Eeyore's houses.\n\nFourth line contains an integer c (1 ≤ c ≤ 100) — distance between Owl's and Eeyore's houses.\n\n### Output\n\nOutput one number — minimum distance in meters Winnie must go through to have a meal n times.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n2\n3\n1\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1\n2\n3\n5\n\nOutput:\n0\n```\n\n### Note\n\nIn the first test case the optimal path for Winnie is the following: first have a meal in Rabbit's house, then in Owl's house, then in Eeyore's house. Thus he will pass the distance 2 + 1 = 3.\n\nIn the second test case Winnie has a meal in Rabbit's house and that is for him. So he doesn't have to walk anywhere at all.\n"
+}

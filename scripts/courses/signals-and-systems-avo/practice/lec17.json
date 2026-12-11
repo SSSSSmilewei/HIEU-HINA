@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lec17-q1",
+    "type": "choice",
+    "prompt": "信号 $x(t)$ 带限于 $|\\omega|\\le\\omega_m$，用周期 $T$ 的冲激串采样。要保证不发生混叠（从而可用理想低通完全恢复），采样周期 $T$ 必须满足什么条件？（改编自官方习题 P17.3）",
+    "options": [
+      "$T < \\pi/\\omega_m$",
+      "$T < 2\\pi/\\omega_m$",
+      "$T > \\pi/\\omega_m$",
+      "$\\omega_m T > \\pi$"
+    ],
+    "answer": 0,
+    "explain": "采样角频率 $\\omega_s = 2\\pi/T$。无混叠要求 $\\omega_s > 2\\omega_m$，即 $2\\pi/T > 2\\omega_m$，化简得 $T < \\pi/\\omega_m$。数值验证（终端实算）：取 $\\omega_m=10$，$T=\\pi/10$ 时恰有 $\\omega_s = 2\\omega_m$，处于临界点。",
+    "origin": "official"
+  },
+  {
+    "id": "lec17-q2",
+    "type": "choice",
+    "prompt": "零阶保持相当于把样本冲激串与宽 $T$ 的矩形脉冲 $h_0(t)=u(t)-u(t-T)$ 卷积，其频率响应 $H_0(j\\omega)=\\frac{2\\sin(\\omega T/2)}{\\omega}e^{-j\\omega T/2}$。在采样角频率 $\\omega=\\omega_s=2\\pi/T$ 处，$|H_0(j\\omega)|$ 等于多少？（改编自官方习题 P17.4 的零阶保持频响）",
+    "options": [
+      "$0$",
+      "$1$",
+      "$T$",
+      "$2\\pi/T$"
+    ],
+    "answer": 0,
+    "explain": "代入 $\\omega=2\\pi/T$：分子 $2\\sin(\\pi)=0$，故 $|H_0|=0$（终端实算：$T=0.7$ 时得 $2.7\\times10^{-17}\\approx 0$）。也就是说零阶保持的频响在采样频率及其整数倍处正好为零——这解释了为什么能量主要留在基带，但它与理想低通的差别正是阶梯「锯齿」的来源。",
+    "origin": "official"
+  },
+  {
+    "id": "lec17-q3",
+    "type": "choice",
+    "prompt": "连续时间 LTI 系统满足 $\\frac{dy_c(t)}{dt}+y_c(t)=x_c(t)$，输入为单位冲激 $\\delta(t)$，故 $y_c(t)=e^{-t}u(t)$。以周期 $T$ 采样得序列 $y[n]=y_c(nT)=e^{-nT}u[n]$。要设计离散时间滤波器 $H(\\Omega)$ 使输出 $w[n]=\\delta[n]$，即 $H(\\Omega)Y(\\Omega)=1$，$H(\\Omega)$ 应取什么？（改编自官方习题 P17.7）",
+    "options": [
+      "$1-e^{-(T+j\\Omega)}$",
+      "$1+e^{-(T+j\\Omega)}$",
+      "$\\dfrac{1}{1-e^{-(T+j\\Omega)}}$",
+      "$e^{-(T+j\\Omega)}-1$"
+    ],
+    "answer": 0,
+    "explain": "$Y(\\Omega)=\\sum_{n=0}^{\\infty}e^{-nT}e^{-j\\Omega n}=\\dfrac{1}{1-e^{-(T+j\\Omega)}}$，故 $H(\\Omega)=1/Y(\\Omega)=1-e^{-(T+j\\Omega)}$，对应 $h[0]=1$、$h[1]=-e^{-T}$、其余为零。数值验证（终端实算，$T=0.3$、$\\Omega=0.7$）：$H\\cdot Y=1.000+0.000j$，恰为单位增益。",
+    "origin": "official"
+  }
+]

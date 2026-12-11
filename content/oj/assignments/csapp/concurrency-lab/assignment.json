@@ -1,0 +1,81 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "csapp",
+ "id": "concurrency-lab",
+ "title": "并发实验：多线程银行与有界队列（站内判题）",
+ "semester": "fa15",
+ "language": "zh",
+ "source": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/24-sync-basic.pdf",
+ "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+ "item": "concurrency-lab",
+ "repoDir": "lab/concurrency-lab",
+ "intro": "第 23–25 讲「并发编程」的配套实验：在判题沙箱里跑真线程——8 线程银行转账验互斥锁、1 生产者 3 消费者验条件变量。丢更新、丢数据都逃不过判题的逐字节比对。",
+ "problems": [
+  {
+   "id": "bank-queue",
+   "title": "多线程银行与有界队列（互斥锁 + 条件变量）",
+   "titleEn": "Thread-safe bank and bounded queue (mutexes + condition variables)",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/24-sync-basic.pdf",
+   "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+   "statement": "实现 `bank.c` 里的两组原语（判题驱动 test_bank_hiana.c，只读，会起真实 pthread 线程）：\n\n1. **银行**：`bank_init(n)`（每账户初始 1000）、`bank_transfer(from, to, amount)`、`bank_balance(a)`。判题开 8 个线程各做 10000 笔固定转账，结束后打印四个账户余额——任何丢更新（没加锁）都会对不上；\n2. **有界队列**：`queue_init(cap)`、`queue_put(v)`（满则等）、`queue_get()`（空则等，`queue_close()` 后返回 -1）。判题开 1 个生产者放 1..1000、3 个消费者取数，校验 sum=500500、count=1000——丢数或重复都不对。\n\n银行用一把全局锁或按账户加锁都行；队列是教科书的生产者-消费者：一把互斥锁 + not_full/not_empty 两个条件变量，等待一律用 **while 检查条件** 再 pthread_cond_wait。",
+   "statementEn": "Implement the two thread-safe primitives in bank.c. The bank: 8 threads run 10,000 deterministic transfers each over 4 accounts; final balances must match a sequential simulation. The bounded queue: 1 producer enqueues 1..1000 into a capacity-8 buffer while 3 consumers drain it; the totals must come out exactly sum=500500, count=1000. Use pthread mutexes and condition variables (recheck the condition in a while loop after waking).",
+   "editable": [
+    "bank.c"
+   ],
+   "focus": {
+    "file": "bank.c",
+    "symbol": "bank_init"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_bank_hiana.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-Wall",
+     "-pthread"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "bank -603 2257 -2 2348\nqueue sum=500500 count=1000\n",
+      "args": []
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 8000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 23 讲：并发编程（站内讲义）",
+     "href": "/courses/csapp/learn/lec23"
+    },
+    {
+     "label": "第 24 讲：同步基础（站内讲义）",
+     "href": "/courses/csapp/learn/lec24"
+    },
+    {
+     "label": "第 25 讲：同步进阶（站内讲义）",
+     "href": "/courses/csapp/learn/lec25"
+    }
+   ],
+   "hints": [
+    "银行最小正确做法：一把全局互斥锁把「读两个余额、写两个余额」整个关键区包起来；按账户加锁更快，但两把锁要按固定顺序拿（死锁！）。",
+    "队列：环形数组 + 计数；pthread_cond_wait 要在 while (条件不满足) 里调用——虚假唤醒是允许发生的。",
+    "queue_close 要 pthread_cond_broadcast 唤醒所有等待的消费者，让它们看到关闭标志后返回 -1。"
+   ],
+   "tags": [
+    "多线程",
+    "同步",
+    "CSAPP"
+   ]
+  }
+ ]
+}

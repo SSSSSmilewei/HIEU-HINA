@@ -1,0 +1,79 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61c",
+ "id": "cache-lab",
+ "title": "缓存实验：分块矩阵转置（官方改编）",
+ "semester": "sp22",
+ "language": "zh",
+ "source": "https://github.com/61c-teach/sp22-lab-starter/tree/main/lab07",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61C 课程组（2022 春季，github.com/61c-teach/sp22-lab-starter）；判题用改编自官方测试的检查（改动见题面与测试文件内的 HINA 注释）。仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "lec29",
+ "repoDir": "lab/cache-lab",
+ "intro": "这是把 CS61C 2022 春季实验 7 的缓存练习（Exercise 3）改编成的站内作业，配第 29 讲「缓存分块」食用。`transpose.c` 里有官方的朴素转置做参考，你要实现 `transpose_blocking`：把方阵按 `blocksize` 分块转置，让每个小块装进缓存、减少缓存缺失。\n\n**站内判题对官方测试的改编**（改动逐条写在 `test_transpose.c` 顶部的注释里）：官方在 n=12000 上测（要约 1.15 GB 内存，超出站内判题的内存上限），站内默认用 n=10000；官方的加速门是「比朴素版快至少 250 毫秒」（按更慢的机器校准，站内判题机上朴素版本来只要约 270 毫秒），站内改成相对门槛：分块版耗时不得超过朴素版的 75%（正确的 80×80 分块大约只要 40%）。**正确性检查原样保留**，另加一个 n=9973（不是块大小倍数）的用例，专查边界处理。\n\n官方实验里同一章还有两个不收进站内的练习：`cache.s`（手算缓存命中，纸笔题，见讨论课 10）和`matrixMultiply.c`（六种循环顺序的耗时对比演示，本地跑官方代码观察即可）。",
+ "problems": [
+  {
+   "id": "transpose-blocking",
+   "title": "分块转置 transpose_blocking",
+   "titleEn": "Cache blocking: transpose_blocking",
+   "statement": "实现 `transpose_blocking(int n, int blocksize, int *dst, int *src)`：和 `transpose_naive` 一样把 `src` 转置进 `dst`（都是 n×n 方阵、按行存储），但要按 `blocksize` 分块——外两层循环按块走，块内两层循环处理小块。**不能假设 n 是块大小的倍数**：判题里有一个 n=9973、块大小 64 的用例，边缘的碎块也要转置正确。\n\n判题（改编自官方 `test_transpose.c`，`gcc -O3`）两个用例：\n\n- n=10000、块 80：结果必须和朴素转置一致，且耗时要低于朴素版的 75%（正确分块约 40%）；\n- n=9973、块 64：只查正确性。\n\n想清楚为什么分块更快：朴素转置读 `src` 按行（命中）、写 `dst` 按列（每步跨一整行，直接映射缓存里反复互相踢），分块后读写都局限在一个小块里。",
+   "statementEn": "Implement transpose_blocking(n, blocksize, dst, src): block-wise matrix transpose matching the naive result, without assuming n is a multiple of blocksize. The adapted official test checks correctness on n=10000/bs=80 (plus a relative speedup gate) and on n=9973/bs=64.",
+   "editable": [
+    "transpose.c"
+   ],
+   "focus": {
+    "file": "transpose.c",
+    "symbol": "transpose_blocking"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_transpose.c"
+    ],
+    "cflags": [
+     "-ggdb",
+     "-Wall",
+     "-pedantic",
+     "-std=gnu99",
+     "-O3"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "Speedup sufficient",
+      "args": []
+     },
+     {
+      "input": "",
+      "output": "Speedup sufficient",
+      "args": [
+       "9973",
+       "64"
+      ]
+     }
+    ],
+    "compare": "contains"
+   },
+   "timeMs": 20000,
+   "memoryMb": 1024,
+   "hints": [
+    "外两层循环 `i`、`j` 每次加一个 `blocksize`，块内两层 `ii`、`jj` 从块起点走到「块起点 + blocksize」和 n 的较小者。",
+    "块内的下标换算和朴素版完全一样：`dst[jj + ii * n] = src[ii + jj * n]`——只是循环的层次变了。",
+    "n=9973、块 64：每行 9973/64 = 155.8 个块，最右和最下的碎块只有几十列/行，边界条件用「min(i + blocksize, n)」这类夹紧写法最不容易错。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 29 讲：缓存分块",
+     "href": "/courses/cs61c/learn/lec29"
+    },
+    {
+     "label": "第 28 讲：缓存优化",
+     "href": "/courses/cs61c/learn/lec28"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  }
+ ]
+}

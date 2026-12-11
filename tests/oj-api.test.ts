@@ -104,7 +104,7 @@ describe("OJ 判题接口", () => {
   test("参数不对 400；题目不存在 404；判题服务没配或出错 503", async () => {
     fakeJudge((b) => (b.problem === "nope" ? 404 : 500));
     const { call } = setup();
-    expect((await call("g", "POST", "/api/oj/run", { ...req, language: "rust" })).status).toBe(400);
+    expect((await call("g", "POST", "/api/oj/run", { ...req, language: "brainfuck" })).status).toBe(400);
     expect((await call("g", "POST", "/api/oj/run", { ...req, problem: "nope" })).status).toBe(404);
     expect((await call("g", "POST", "/api/oj/run", req)).status).toBe(503);
     const noJudge = setup(false);

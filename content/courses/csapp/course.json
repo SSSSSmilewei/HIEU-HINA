@@ -1,88 +1,2489 @@
 {
  "format": "hiana-course@1",
  "slug": "csapp",
- "title": "CMU CS15213: CSAPP",
+ "title": "CMU 15-213：深入理解计算机系统（CSAPP）",
+ "titleEn": "Computer Systems: A Programmer's Perspective (CMU 15-213/18-213)",
  "category": "计算机系统基础",
- "provider": "CMU",
- "instructors": [],
- "language": "C",
- "prerequisites": "CS61A, CS61B",
+ "provider": "Carnegie Mellon University（卡内基梅隆大学）",
+ "instructors": [
+  "Randal E. Bryant",
+  "David R. O'Hallaron"
+ ],
+ "language": "C、x86-64 汇编",
+ "prerequisites": "C 语言（指针、结构体、位运算），建议先修 CS61A 或 CS61B 一类的基础课",
  "difficulty": 5,
- "hours": "150 小时",
- "summary": "CMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和代码功底。",
- "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "hours": "约 180 小时",
+ "mapBiome": "night",
+ "summary": "CMU 镇系神课：从比特与整数的表示出发，一路讲到 x86-64 汇编、缓存、链接、进程与信号、虚拟内存、malloc、网络与并发，配合 Data Lab、Bomb Lab、Cache Lab、Malloc Lab 等一串著名实验。视频为 Fall 2015 全套公开录屏，讲义依据官方幻灯片与 CSAPP 教材自编并附中英对照。",
+ "tags": [
+  "CSAPP",
+  "计算机系统",
+  "汇编",
+  "操作系统基础"
+ ],
+ "license": "视频 © CMU，字幕 EugeneLiu/translationCSAPP（CC BY 4.0）；幻灯片与实验 © Randal E. Bryant、David R. O'Hallaron（CMU 15-213），实验 self-study 发放见 csapp.cs.cmu.edu/3e/labs.html；教材《深入理解计算机系统（第 3 版）》© Pearson。站内讲义由海纳协会依据官方幻灯片与教材自编（非官方翻译），实验题目为官方题目的改编；均仅限本校非商业学习交流使用，版权归原作者所有。",
  "intro": {
-  "community": "## 课程简介\n\nCMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和代码功底。\n\n这门课配合的教材由 CMU 计算机系主任 Bryant 教授执笔，也即所谓的 CSAPP。这也是我第一本认认真真一页一页读过去的计算机教材，虽然很难啃，但着实收获良多。\n\n北大购买了这门课的版权并开设了 Introduction to Computer System 这门课，但其实 CSAPP 所有的课程资源和实验代码都能在它的官方主页上访问到（具体参见下方链接）。\n\n这门课由于过于出名，全世界的码农争相学习，导致其 Project 的答案在网上几乎唾手可得。但如果你真的想锻炼自己的代码能力，希望你不要借鉴任何第三方代码。\n\n认真学完这一门课，你对计算机系统的理解绝对会上升一个台阶。\n\n## 课程资源\n\n- 课程网站：<http://csapp.cs.cmu.edu/>\n- 课程视频：<https://www.bilibili.com/video/BV1iW411d7hd>\n- 课程教材：Computer Systems: A Programmer's Perspective, 3/E\n- 课程作业：11 个 Project，[代码框架全部开源](http://csapp.cs.cmu.edu/3e/labs.html)\n\n英语有困难的同学可以参考B站UP主[九曲阑干](https://space.bilibili.com/354767108/)对 CSAPP 的[中文讲解](https://www.bilibili.com/video/BV1cD4y1D7uR)（据说CMU的中国留学生也在CMU的课堂上看这个视频呢）。另外如果大家在看完 CSAPP 后对书中的第七章链接有一定的疑问，推荐阅读《程序员的自我修养》这本书，书的副标题是链接，装载与库。这本书能够帮助我们完善对程序链接的理解，相信你在看完这本书以后可以对程序的链接，ELF 文件，动态库都将有一个更加深入的理解。十分推荐在读完 CSAPP，对计算机系统有一定的了解以后作为补充资料来阅读。\n\n有关 Lab 部分，同学们亦可参考 [Arthals](https://arthals.ink/about-me) 在北大计算机系统导论（ICS）课程中所做的详尽笔记：\n\n- [Data Lab](https://arthals.ink/posts/experience/data-lab)\n- [Bomb Lab](https://arthals.ink/posts/experience/bomb-lab)\n- [Attack Lab](https://arthals.ink/posts/experience/attack-lab)\n- [Arch Lab](https://arthals.ink/posts/experience/arch-lab)\n- [Cache Lab](https://arthals.ink/posts/experience/cache-lab)\n- [Tsh Lab](https://arthals.ink/posts/experience/tsh-lab)\n- [Malloc Lab](https://arthals.ink/posts/experience/malloc-lab)\n- [Proxy Lab](https://arthals.ink/posts/experience/proxy-lab)\n",
+  "community": "CMU 大名鼎鼎的镇系神课，以其内容庞杂、Project 巨难而闻名。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和代码功底。\n\n这门课配合的教材由 CMU 计算机系主任 Bryant 教授执笔，即所谓的 CSAPP，被公认为第一本值得逐页精读的计算机系统教材。这门课由于过于出名，全世界的程序员争相学习，导致其 Project 的答案在网上几乎唾手可得，但如果你真的想锻炼自己的代码能力，请尽量独立完成实验。\n\n认真学完这一门课，你对计算机系统的理解绝对会上升一个台阶。",
   "communitySource": {
    "kind": "website",
    "label": "csdiy.wiki",
    "url": "https://csdiy.wiki/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/CSAPP/"
   },
-  "official": "本课程是卡内基梅隆大学计算机系统入门课程。该教材采用\"程序员视角\"而非传统的\"系统实现者视角\"来介绍计算机系统，强调学生应该理解完整的系统架构，包括硬件、操作系统、编译器和网络等各个层面。课程涵盖数据表示、机器级C程序表示、处理器架构、程序优化、内存层级、链接、异常控制流、虚拟内存和内存管理、系统级I/O、基础网络编程和并发编程等主要内容。",
+  "official": "本课程是卡内基梅隆大学计算机系统入门课程（Introduction to Computer Systems，课程编号 15-213/18-213，研究生版 15-513）。该教材采用「程序员视角」而非传统的「系统实现者视角」来介绍计算机系统，强调学生应该理解完整的系统架构，包括硬件、操作系统、编译器和网络等各个层面。课程涵盖数据表示、机器级 C 程序表示、程序优化、内存层级、链接、异常控制流、虚拟内存和内存管理、系统级 I/O、基础网络编程和并发编程等主要内容。每一个抽象都从「程序在机器上运行时到底发生了什么」讲起，最终目标是让程序员的每行代码都变得可解释、可预测、可优化。",
   "officialSource": {
    "kind": "website",
-   "label": "csapp.cs.cmu.edu",
-   "url": "http://csapp.cs.cmu.edu/"
+   "label": "cs.cmu.edu/~213",
+   "url": "https://cs.cmu.edu/~213/"
   }
  },
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "http://csapp.cs.cmu.edu/"
+   "label": "CMU 15-213 官网（最新学期）",
+   "url": "https://cs.cmu.edu/~213/"
+  },
+  {
+   "kind": "website",
+   "label": "Fall 2015 官方课程主页（站内视频对应学期）",
+   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/index.html"
   },
   {
    "kind": "video",
-   "label": "视频",
+   "label": "B 站：2015 全套课程视频（26 集，中英字幕，字幕 CC BY 4.0）",
    "url": "https://www.bilibili.com/video/BV1iW411d7hd"
   },
   {
+   "kind": "video",
+   "label": "YouTube：同套录像（中英字幕合集）",
+   "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+  },
+  {
+   "kind": "textbook",
+   "label": "教材《深入理解计算机系统（第 3 版）》官方主页",
+   "url": "http://csapp.cs.cmu.edu/3e/home.html"
+  },
+  {
    "kind": "assignments",
-   "label": "作业 · 代码框架全部开源",
-   "url": "http://csapp.cs.cmu.edu/3e/labs.html"
+   "label": "CS:APP 自学实验室总页（Data/Bomb/Attack/Cache/Shell/Malloc/Proxy Lab 发放）",
+   "url": "https://csapp.cs.cmu.edu/3e/labs.html"
   },
   {
-   "kind": "labs",
-   "label": "Data Lab",
-   "url": "https://arthals.ink/posts/experience/data-lab"
+   "kind": "notes",
+   "label": "九曲阑干的中文逐章精讲（B 站，辅助参考）",
+   "url": "https://www.bilibili.com/video/BV1cD4y1D7uR"
   },
   {
-   "kind": "labs",
-   "label": "Bomb Lab",
-   "url": "https://arthals.ink/posts/experience/bomb-lab"
-  },
-  {
-   "kind": "labs",
-   "label": "Attack Lab",
-   "url": "https://arthals.ink/posts/experience/attack-lab"
-  },
-  {
-   "kind": "labs",
-   "label": "Arch Lab",
-   "url": "https://arthals.ink/posts/experience/arch-lab"
-  },
-  {
-   "kind": "labs",
-   "label": "Cache Lab",
-   "url": "https://arthals.ink/posts/experience/cache-lab"
-  },
-  {
-   "kind": "labs",
-   "label": "Tsh Lab",
-   "url": "https://arthals.ink/posts/experience/tsh-lab"
-  },
-  {
-   "kind": "labs",
-   "label": "Malloc Lab",
-   "url": "https://arthals.ink/posts/experience/malloc-lab"
-  },
-  {
-   "kind": "labs",
-   "label": "Proxy Lab",
-   "url": "https://arthals.ink/posts/experience/proxy-lab"
+   "kind": "website",
+   "label": "翻译与补充：课程视频翻译项目 translationCSAPP（GitHub）",
+   "url": "https://github.com/EugeneLiu/translationCSAPP"
   }
  ],
- "modules": [],
- "titleEn": "Computer Systems: A Programmer's Perspective"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "CMU 15-213 官网（最新学期讲义与实验）",
+       "url": "https://cs.cmu.edu/~213/"
+      },
+      {
+       "kind": "website",
+       "label": "Fall 2015 官方课程主页（视频对应学期）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/index.html"
+      },
+      {
+       "kind": "video",
+       "label": "B 站全套视频（26 集，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》官方主页",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-data",
+   "title": "第 1 单元：课程概览与数据表示",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：课程概览",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/01-overview.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 1 章（计算机系统漫游）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "amdahl",
+       "type": "text",
+       "prompt": "改编自官方第 1 讲的 Amdahl 定律例题。\n\n程序中 80% 的耗时来自 A 部分、20% 来自 B 部分。把 A 部分加速 4 倍、B 不变，整个程序的加速比是多少？（填小数或分数，如 `2.5` 或 `5/2`）",
+       "answer": [
+        "2.5",
+        "5/2"
+       ],
+       "explain": "Amdahl 定律：S = 1 / ((1 - a) + a/k) = 1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5。加速 100% 的程序只能靠优化全部。",
+       "origin": "official"
+      },
+      {
+       "id": "levels",
+       "type": "text",
+       "prompt": "官方第 1 讲把「程序从源码到指令在处理器上执行」拆成了若干层。按从高到低写出下面三个层次的名字：应用→【?】→指令集架构→微架构→电路。",
+       "answer": [
+        "isa",
+        "指令集架构",
+        "ISA"
+       ],
+       "explain": "课程的核心线索：一个 hello.c 经过预处理器、编译器、汇编器、链接器变成可执行文件；指令集架构（Instruction Set Architecture）是编译器能看到的处理器抽象。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：位、字节与整数（上）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/02-03-bits-ints.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 2.1–2.2 节（信息存储、整数表示）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "hex2int",
+       "type": "text",
+       "prompt": "改编自官方练习：一个 `int` 的十六进制表示是 `0x89ABCDEF`。写出它的十进制值（按 32 位补码解释，写负号或数字）。",
+       "answer": [
+        "-1985229329"
+       ],
+       "explain": "0x89ABCDEF 最高位为 1，是负数。值 = 0x89ABCDEF - 0x100000000 = 2309737967 - 4294967296 = -1985229329。",
+       "origin": "official"
+      },
+      {
+       "id": "byteorder",
+       "type": "choice",
+       "prompt": "改编自官方练习：小端机器上 `int x = 0x01234567` 从低地址到高地址的字节序列是什么？",
+       "options": [
+        "67 45 23 01",
+        "01 23 45 67",
+        "01 45 23 67",
+        "67 23 45 01"
+       ],
+       "answer": 0,
+       "explain": "小端：低位字节放低地址。0x01234567 的最低字节 0x67 在最前面。",
+       "origin": "official"
+      },
+      {
+       "id": "tmin",
+       "type": "text",
+       "prompt": "32 位补码能表示的最小整数是多少？（写十进制）",
+       "answer": [
+        "-2147483648",
+        "-2^31"
+       ],
+       "explain": "TMin = -2^31 = -2147483648，没有对应的正数：-TMin 溢出仍为 TMin。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：位、字节与整数（下）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/02-03-bits-ints.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 2.2–2.3 节（整数表示、运算）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "usizeof",
+       "type": "text",
+       "prompt": "改编自官方练习：`sizeof(unsigned) == sizeof(int) == 4`。`unsigned u = 4294967295u;`（即 2^32 - 1）。`u + 1` 的值是多少（十进制）？",
+       "answer": [
+        "0"
+       ],
+       "explain": "无符号数加法模 2^32：(2^32 - 1) + 1 模 2^32 = 0。",
+       "origin": "official"
+      },
+      {
+       "id": "expand",
+       "type": "choice",
+       "prompt": "官方例题：符号扩展 `short s = -1; int i = s;` 后 i 的十六进制是？",
+       "options": [
+        "0xffffffff",
+        "0x0000ffff",
+        "0x00000001",
+        "0x8000ffff"
+       ],
+       "answer": 0,
+       "explain": "补码的符号扩展是把最高位（符号位 1）复制到高位全部 16 位，得到 0xffffffff。",
+       "origin": "official"
+      },
+      {
+       "id": "mulneg",
+       "type": "text",
+       "prompt": "改编自官方期中题：`int x = -1; unsigned u = 2147483648u;`（2^31）。`(unsigned)(int)u * (unsigned)x` 等于多少？写成十六进制 `0x??????` 形式。\n\n（提示：乘法都按 32 位回绕，先算再回绕。）",
+       "answer": [
+        "0x80000000"
+       ],
+       "explain": "先把 u 转成 int = TMin = 0x80000000；再乘 -1（按 int 回绕）：0x80000000 * 0xffffffff = 0x80000000（模 2^32 回绕后）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：浮点数",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/04-float.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 2.4 节（浮点数）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "floatbits",
+       "type": "text",
+       "prompt": "官方例题：单精度 `float` 的位模式是 `sign(1) exp(8) frac(23)`。写出十进制数 `-0.5` 的十六进制位模式（`0x????????`）。\n\n（提示：0.5 = 2^-1 = 规格化数，E = -1 + 127 = 126。）",
+       "answer": [
+        "0xbf000000"
+       ],
+       "explain": "-0.5：s=1，M=1.0（frac=0），e = -1 + bias = 126 = 0x7E，位模式 = 1 01111110 00000000000000000000000 = 0xBF000000。",
+       "origin": "official"
+      },
+      {
+       "id": "denorm",
+       "type": "choice",
+       "prompt": "官方练习：规格化数的最小值（exp=1, frac=0）是 2^-126。非规格化数（exp=0, frac=1）的值是多少？",
+       "options": [
+        "2^-126 × 2^-23 = 2^-149",
+        "2^-126",
+        "0",
+        "2^-127"
+       ],
+       "answer": 0,
+       "explain": "非规格化数 M = frac/2^23，E = 1 - bias = -126，最小值 2^-23 × 2^-126 = 2^-149，比规格化最小值更小——非规格化数实现到零的平滑过渡。",
+       "origin": "official"
+      },
+      {
+       "id": "nan",
+       "type": "text",
+       "prompt": "`float f = 0.0f / 0.0f;` 得到 NaN。表达式 `f == f` 的值是 `0` 还是 `1`？",
+       "answer": [
+        "0"
+       ],
+       "explain": "IEEE 规定 NaN 与任何数（包括自己）比较都为假，`f != f` 才是真的——很多数学库用它检测 NaN。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "datalab",
+     "kind": "lab",
+     "title": "实验：Data Lab 位运算谜题（站内判题）",
+     "periods": 6,
+     "pages": [
+      {
+       "id": "datalab",
+       "title": "实验说明：站内怎么做 Data Lab"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Data Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/datalab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方自学发放（handout.tar）",
+       "url": "https://csapp.cs.cmu.edu/3e/datalab-handout.tar"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "dl-xor-hint",
+       "type": "text",
+       "prompt": "官方谜题 `bitXor`（x^y，只能用 ~ 和 &）。德摩根律展开：x^y = (x|y) & ~(x&y)，而 x|y 又等于什么？写出只用 ~ 和 & 的形式。",
+       "answer": [
+        "~(~x & ~y)"
+       ],
+       "explain": "x|y = ~(~x & ~y)，所以 x^y = ~(~x & ~y) & ~(x & y)。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-machine",
+   "title": "第 2 单元：机器级编程",
+   "items": [
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：机器级编程 I：基础",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/05-machine-basics.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 3.1–3.4 节（历史、编码、算术、访问信息）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "attorder",
+       "type": "text",
+       "prompt": "AT&T 汇编语法里 `movq %rax, %rbx` 是把哪个寄存器的值拷到哪个寄存器？用 `甲到乙` 的格式回答，例如 `rbx到rax`。",
+       "answer": [
+        "rax到rbx"
+       ],
+       "explain": "AT&T 语法源操作数在前、目的在后（Intel 语法相反）：把 %rax 拷到 %rbx。",
+       "origin": "official"
+      },
+      {
+       "id": "movsz",
+       "type": "choice",
+       "prompt": "官方练习：`movzbl %al, %eax` 做了什么？",
+       "options": [
+        "把 %al 零扩展成 32 位放进 %eax",
+        "把 %al 符号扩展成 32 位",
+        "把 %eax 低位字节拷到 %al",
+        "把 %eax 截断成 1 字节"
+       ],
+       "answer": 0,
+       "explain": "movzbl = move zero-extended byte to long：零扩展；对应的 movsbl 做符号扩展。C 里 `unsigned char` → `int` 的转换就编译成 movzbl。",
+       "origin": "official"
+      },
+      {
+       "id": "leaq",
+       "type": "text",
+       "prompt": "`leaq (%rdi,%rsi,4), %rax` 等价于哪条 C 表达式？写成 `a ? b` 之类（用 x 表示 %rdi、i 表示 %rsi）。",
+       "answer": [
+        "x + 4*i",
+        "x+4*i",
+        "&x[4*i]"
+       ],
+       "explain": "lea 计算「内存地址」但不访存：基址 x、变址 i、比例 4，地址 = x + 4i——常被编译器拿来当乘加运算用。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：机器级编程 II：控制",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/06-machine-control.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 3.5–3.6 节（算术逻辑、控制）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "cmpq",
+       "type": "text",
+       "prompt": "`cmpq %rax, %rbx` 计算的是 `rbx - rax` 还是 `rax - rbx`？回答前者填 `rbx-rax`，后者填 `rax-rbx`。",
+       "answer": [
+        "rbx-rax"
+       ],
+       "explain": "与 mov 一样源在前：cmpq %rax, %rbx 等价于算 rbx - rax 并设置条件码。紧跟着的 je/jne 等据此跳转。",
+       "origin": "official"
+      },
+      {
+       "id": "setcc",
+       "type": "choice",
+       "prompt": "`sete %al` 把什么值放进 %al？",
+       "options": [
+        "相等（ZF=1）时为 1，否则为 0",
+        "总是 1",
+        "无符号小于时为 1",
+        "有符号小于等于时为 1"
+       ],
+       "answer": 0,
+       "explain": "sete 读 ZF 标志：前一条 cmp 结果相等就写 1。",
+       "origin": "official"
+      },
+      {
+       "id": "switchjump",
+       "type": "text",
+       "prompt": "官方幻灯片：switch 的跳转表为什么比一长串 if-else 快？答案两个字以内：说它把「逐个比较」换成了什么操作？",
+       "answer": [
+        "跳转表",
+        "数组访问",
+        "查表",
+        "间接跳转"
+       ],
+       "explain": "switch 按情况值直接索引跳转表（间接跳转），O(1)；一串 if-else 是 O(n)。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：机器级编程 III：过程",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/07-machine-procedures.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 3.7 节（过程）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "callee",
+       "type": "choice",
+       "prompt": "x86-64 System V 调用约定里，哪些是 callee-saved 寄存器（被调方必须保存）？",
+       "options": [
+        "%rbx、%rbp、%r12–%r15",
+        "%rax、%rdi、%rsi、%rdx",
+        "全部寄存器",
+        "只有 %rsp"
+       ],
+       "answer": 0,
+       "explain": "caller-saved：%rax %rdi %rsi %rdx %rcx %r8 %r9；callee-saved：%rbx %rbp %r12–%r15。函数想用 callee-saved 寄存器必须先压栈保存。",
+       "origin": "official"
+      },
+      {
+       "id": "stack16",
+       "type": "text",
+       "prompt": "官方幻灯片：进入函数时 `%rsp` 保持 16 字节对齐。为什么？",
+       "answer": [
+        "为了 SSE 指令 16 字节访存的要求",
+        "sse",
+        "SSE 指令要求 16 字节对齐"
+       ],
+       "explain": "x86-64 ABI 要求 rsp+8 在 call 后 16 字节对齐，否则 movaps 等 SSE 对齐访存指令会触发通用保护异常。",
+       "origin": "official"
+      },
+      {
+       "id": "retaddr",
+       "type": "text",
+       "prompt": "call 指令把什么压进栈？（四个字）",
+       "answer": [
+        "返回地址"
+       ],
+       "explain": "call 压入返回地址再跳转；ret 从栈顶弹出返回地址跳回去——这正是缓冲区溢出攻击篡改的槽位。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：机器级编程 IV：数据",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/08-machine-data.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 3.8–3.9 节（数组、异质结构）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "align",
+       "type": "text",
+       "prompt": "官方练习：`struct { char c; int i; char d; };` 在 x86-64 上 `sizeof` 是多少？",
+       "answer": [
+        "12"
+       ],
+       "explain": "c 占 1 字节，i 要求 4 字节对齐补 3，d 占 1 字节，结构体按最大成员（int，4）取整到 4 的倍数：1+3+4+1+3 = 12。",
+       "origin": "official"
+      },
+      {
+       "id": "union",
+       "type": "choice",
+       "prompt": "`union U { double d; char c[8]; };`，先写 `u.c[0] = 1`，再读 `u.d`。哪个说法对？",
+       "options": [
+        "u.d 的值按 IEEE 754 位模式解释那 8 个字节，是一个极小的非规格化数",
+        "u.d 是 1.0",
+        "u.d 是 0",
+        "行为未定义"
+       ],
+       "answer": 0,
+       "explain": "共用体所有成员从偏移 0 共享存储；字节 0x01... 解释为 double 是 2^-1074 量级的非规格化数。",
+       "origin": "official"
+      },
+      {
+       "id": "rowmajor",
+       "type": "text",
+       "prompt": "C 二维数组 `int a[4][5]` 中 `a[i][j]` 的地址公式（用 `a`、`i`、`j` 写）是？",
+       "answer": [
+        "a + 20*i + 4*j"
+       ],
+       "explain": "按行存储：每行 5 个 int = 20 字节，`a[i][j]` 在 `a + 20i + 4j`。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：机器级编程 V：高级主题与缓冲区溢出",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/09-machine-advanced.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 3.10–3.12 节（指针、越界、缓冲区溢出）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "gets",
+       "type": "choice",
+       "prompt": "`gets(buf)` 被官方幻灯片列为最危险的函数。它的根本问题是？",
+       "options": [
+        "不检查缓冲区长度，读入超长输入时越过缓冲区覆盖栈上的返回地址",
+        "运行太慢",
+        "不处理 EOF",
+        "只能读数字"
+       ],
+       "answer": 0,
+       "explain": "没有边界检查——超长输入直接改写栈帧（返回地址、保存的寄存器），程序控制流被劫持。现代代码用 fgets 传长度。",
+       "origin": "official"
+      },
+      {
+       "id": "stackrand",
+       "type": "text",
+       "prompt": "官方对抗缓冲区溢出的三板斧是：栈随机化、限制可执行内存区、以及哪个编译器机制？（两个字）",
+       "answer": [
+        "金丝雀",
+        "stack canary",
+        "canary"
+       ],
+       "explain": "栈保护：进入函数前放一个金丝雀值，返回前检查被改没改；破解率与随机化配合显著提高攻击成本。",
+       "origin": "official"
+      },
+      {
+       "id": "rop",
+       "type": "text",
+       "prompt": "栈不可执行（NX）之后，攻击改用什么手段让程序执行想要的操作？（英文缩写 3 个字母）",
+       "answer": [
+        "ROP",
+        "rop"
+       ],
+       "explain": "面向返回编程：不注入代码，而是改写返回地址串联已有指令片段（gadget）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "bomb-lab",
+     "kind": "lab",
+     "title": "实验：Bomb Lab 二进制拆弹（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "bomb-lab",
+       "title": "拆弹指南：从反汇编到六个关卡"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Bomb Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/bomblab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方自学炸弹 bomb.tar（每人生成一颗不同炸弹）",
+       "url": "https://csapp.cs.cmu.edu/3e/bomb.tar"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "bomb-tools",
+       "type": "text",
+       "prompt": "拆弹首选工具按课上的用法顺序是哪三个？（反汇编、反编译、跟踪，英文命令名，逗号分隔）",
+       "answer": [
+        "objdump, gdb",
+        "objdump gdb"
+       ],
+       "explain": "objdump -d 看全貌、gdb 断点单步看运行时（关 jump_ 之前把答案存进 answer 文件），不猜。",
+       "origin": "official"
+      },
+      {
+       "id": "bomb-phase1",
+       "type": "choice",
+       "prompt": "第一关 `phase_1` 里 `strings_not_equal` 意味着？",
+       "options": [
+        "输入要等于一个藏在程序里的字符串",
+        "输入是数字",
+        "要输入 6 个数",
+        "是递归序列"
+       ],
+       "answer": 0,
+       "explain": "strings_not_equal 的第一个参数来自 `mov $0x... , %esi`——立即数就是密码串地址，`strings_not_equal` 打印后用 x/s 查看。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "attack-lab",
+     "kind": "lab",
+     "title": "实验：Attack Lab 缓冲区溢出攻击（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "attack-lab",
+       "title": "攻击指南：RTARGET、栈限制与 ROP"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Attack Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/attacklab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Attack Lab 发放说明",
+       "url": "https://csapp.cs.cmu.edu/3e/attacklab-release.html"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "attack-rpg",
+       "type": "text",
+       "prompt": "开栈不可执行（NX）后，第二阶段攻击靠拼接 gadget 地址。注入不了代码时用什么把已有指令串起来？（英文缩写）",
+       "answer": [
+        "ROP",
+        "rop"
+       ],
+       "explain": "ROP 链：每段 gadget 以 ret 结尾，栈上依次放地址让 ret 一节节接力——攻击指南里有完整推导。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-memory",
+   "title": "第 3 单元：程序优化与存储器层次",
+   "items": [
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：程序优化",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/10-optimization.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 5 章（优化程序性能）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "hoist",
+       "type": "text",
+       "prompt": "官方例题：把「循环内每次重算数组长度 length」提升（code motion）到循环外。什么情况下这会改变程序语义？两个字，指同一块内存多个名字。",
+       "answer": [
+        "别名",
+        "aliasing",
+        "别名 aliasing"
+       ],
+       "explain": "若循环体可能修改 length 所在内存（别名），提升就读到过期值——编译器不敢动，需要程序员显式改写或用 restrict。",
+       "origin": "official"
+      },
+      {
+       "id": "o1effect",
+       "type": "choice",
+       "prompt": "官方演示：对字符串统计长度循环，开 -O1 从 570 秒级大幅加速主要因为？",
+       "options": [
+        "消除了每轮迭代的函数调用开销（如 strlen）等明显冗余",
+        "换成了 SSE 指令",
+        "多线程并行",
+        "减少了内存占用"
+       ],
+       "answer": 0,
+       "explain": "-O1 挡掉最容易的优化；更高的 -O2/-O3 做指令级并行、循环展开，收益取决于数据依赖。",
+       "origin": "official"
+      },
+      {
+       "id": "cpe",
+       "type": "text",
+       "prompt": "性能课上用「每元素周期数 CPE」衡量循环。for 循环每次处理 1 个元素耗时 2 个时钟周期（CPE=2），加上固定开销 30 周期，处理 n=100 个元素要多少周期？",
+       "answer": [
+        "230"
+       ],
+       "explain": "30 + 2×100 = 230。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：存储器层次结构",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/11-memory-hierarchy.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 6.1–6.3 节（存储技术、局部性）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "locality",
+       "type": "choice",
+       "prompt": "官方练习：哪个数组遍历的空间局部性最好？",
+       "options": [
+        "按行连续读 `a[i][j]`（j 是内层）",
+        "按列跳着读 a[i][j]（i 是内层）",
+        "随机访问",
+        "每次访问相差 4096 字节"
+       ],
+       "answer": 0,
+       "explain": "按行遍历顺序访问连续内存，缓存行 64 字节装下 16 个 int，命中率最高。",
+       "origin": "official"
+      },
+      {
+       "id": "block",
+       "type": "text",
+       "prompt": "缓存与主存之间以什么单位传输？（中文名，两个字）",
+       "answer": [
+        "缓存行",
+        "cache line",
+        "块"
+       ],
+       "explain": "缓存行（本课 64 字节）：读 1 个字节也会把整行带进缓存，附近字节顺带受益。",
+       "origin": "official"
+      },
+      {
+       "id": "price-gap",
+       "type": "text",
+       "prompt": "按书上的存储技术金字塔：越靠近 CPU 的层越快越小越贵。最外层（机械硬盘时代）与 DRAM 的差价是几个数量级？填数字。",
+       "answer": [
+        "3"
+       ],
+       "explain": "图上磁盘比 DRAM 便宜约 1000 倍（3 个数量级），慢 1000 万倍——每层都在做容量/速度/价格的权衡。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：高速缓存",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/12-cache-memories.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 6.2–6.5 节、9.5 节（缓存、地址翻译时的缓存）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "cacheaddr",
+       "type": "text",
+       "prompt": "32 位地址、s=2、E=1、b=4 的直接映射缓存：标记（tag）、组索引、块偏移各占几位？按顺序写三个数，空格分隔，如 `20 2 10`。",
+       "answer": [
+        "26 2 4"
+       ],
+       "explain": "b=4 → 偏移 4 位；s=2 → 组索引 2 位；tag = 32 - 2 - 4 = 26 位。",
+       "origin": "official"
+      },
+      {
+       "id": "conflict",
+       "type": "text",
+       "prompt": "官方经典例：两个热点变量恰好映射到同一组、交替访问，每次都把对方踢掉（直接映射），命中率骤降。这个现象叫什么？（四个字）",
+       "answer": [
+        "冲突缺失",
+        "冲突不命中"
+       ],
+       "explain": "冲突缺失（conflict miss）——增大相联度（E>1）或调整数据布局都能缓解。Cache Lab 的转置分块练习就在治这个。",
+       "origin": "official"
+      },
+      {
+       "id": "writepolicy",
+       "type": "text",
+       "prompt": "写命中时两种策略：写穿透同时写下一层、写回攒着等逐出时写。写回需要配合缓存行里的哪个位？（两个字）",
+       "answer": [
+        "脏位",
+        "dirty",
+        "脏标记"
+       ],
+       "explain": "脏位记下「改过没写下去」，逐出时只把脏行写回，省带宽。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "cachelab",
+     "kind": "lab",
+     "title": "实验：Cache Lab（站内判题）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "cachelab",
+       "title": "实验说明：模拟器与分块转置"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Cache Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/cachelab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方自学发放（handout.tar）",
+       "url": "https://csapp.cs.cmu.edu/3e/cachelab-handout.tar"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "cl-lru",
+       "type": "text",
+       "prompt": "csim 要统计 hits/misses/evictions。组相联 E>1 时哪个替换策略要在你模拟器里实现？",
+       "answer": [
+        "LRU",
+        "lru",
+        "最近最少使用"
+       ],
+       "explain": "按官方 csim-ref 的语义：同组内踢最久未用的一行（站内判题与官方一致）。",
+       "origin": "official"
+      },
+      {
+       "id": "cl-why",
+       "type": "text",
+       "prompt": "61×67 转置官方阈值为 2000 miss 以内（站内同）。它比 32×32 难在哪？",
+       "answer": [
+        "不是缓存参数整数倍，碎块边缘处理不当就爆"
+       ],
+       "explain": "61×67 时同一行跨两个缓存行/组，对角块和边缘块要特判；分块大小选 16/17/23 这类不冲突的组合。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-linking",
+   "title": "第 4 单元：链接",
+   "items": [
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：链接",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec13",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/13-linking.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 7.1–7.6 节（链接、目标文件、符号、重定位）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "strongweak",
+       "type": "choice",
+       "prompt": "两个 .c 文件都定义了 `int x = 1;`（初始化，强符号）会怎样？",
+       "options": [
+        "链接报错：multiple definition",
+        "任取一个，不报错",
+        "运行时随机选",
+        "第二个文件里的 x 变成 0"
+       ],
+       "answer": 0,
+       "explain": "强符号重复定义链接期报错；未初始化（弱符号）重复定义可以，链接器选强符号或取第一个。",
+       "origin": "official"
+      },
+      {
+       "id": "staticlib",
+       "type": "text",
+       "prompt": "命令行静态库解析规则：lib 在链接命令中何时才被扫描去解未定义引用？写出符号解析的方向（从库里抽模块的时机）——库里模块被抽出的条件是？一句话。",
+       "answer": [
+        "当前还有未定义符号且库里有模块能定义它",
+        "扫描到该库时还有未定义引用"
+       ],
+       "explain": "按命令行从左到右；库只有在「此刻恰好有它能满足的未定义符号」时才被抽入——所以引用者要写在被引用库的左边。",
+       "origin": "official"
+      },
+      {
+       "id": "reloc",
+       "type": "text",
+       "prompt": "重定位分两步：合并同类节之后，先算什么，再改什么？（用两个词回答）",
+       "answer": [
+        "符号解析 重定位",
+        "符号定义 重定位",
+        "symbol resolution relocation"
+       ],
+       "explain": "第一步符号解析（每个引用绑定唯一定义），第二步重定位（合并节、分配地址、改指令里的地址）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "link-lab",
+     "kind": "lab",
+     "title": "实验：迷你 readelf（站内判题）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "link-lab",
+       "title": "实验说明：亲手解析 ELF"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Linking（F15 幻灯片）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/13-linking.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ll-shstrtab",
+       "type": "text",
+       "prompt": "节表里每节的 name 不是内联字符串，而是什么？",
+       "answer": [
+        ".shstrtab 中的偏移"
+       ],
+       "explain": "节名集中在 .shstrtab 节；sh_name 是它的偏移——实验里你自己实现这条索引逻辑。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-ecf",
+   "title": "第 5 单元：异常控制流",
+   "items": [
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：异常控制流：异常与进程",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec14",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/14-ecf-procs.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 8.1–8.4 节（异常、进程、进程控制）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "forkn",
+       "type": "text",
+       "prompt": "官方期中原题改编：`fork()` 一次，父子各打印一次 `x`，一共打印几次？（程序本身先打印一次不算）",
+       "answer": [
+        "2"
+       ],
+       "explain": "fork 一次得两个进程，各执行一次打印。",
+       "origin": "official"
+      },
+      {
+       "id": "forkret",
+       "type": "text",
+       "prompt": "`fork()` 在父进程里的返回值是什么？（用孩子来描述）",
+       "answer": [
+        "子进程的 PID",
+        "子进程pid",
+        "子进程的 PID（0 在子进程里）"
+       ],
+       "explain": "父进程收子进程 PID（>0），子进程里返回 0——一次调用两种返回值是唯一的区分手段。",
+       "origin": "official"
+      },
+      {
+       "id": "exec",
+       "type": "choice",
+       "prompt": "`execve(\"/bin/ls\", argv, envp)` 成功后？",
+       "options": [
+        "当前进程的代码段被 ls 替换，PID 不变，没有新进程",
+        "新建一个进程跑 ls",
+        "复制出一个进程跑 ls",
+        "什么都不发生"
+       ],
+       "answer": 0,
+       "explain": "execve 替换当前进程映像，PID 不变——与 fork 搭配才是「新程序」。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：异常控制流：信号与非本地跳转",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/15-ecf-signals.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 8.5–8.7 节（信号、非本地跳转）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "sigchld",
+       "type": "text",
+       "prompt": "父进程收到 `SIGCHLD` 说明什么？（六个字以内）",
+       "answer": [
+        "子进程终止了",
+        "子进程退出",
+        "有子进程终止"
+       ],
+       "explain": "子进程终止/停止时内核向父进程发 SIGCHLD；处理函数里用 waitpid 收尸，避免僵尸进程长期占表。",
+       "origin": "official"
+      },
+      {
+       "id": "handlerasync",
+       "type": "choice",
+       "prompt": "信号处理函数里最不该做的事是？",
+       "options": [
+        "调用 printf 这类非异步信号安全的函数",
+        "保存 errno",
+        "用 write 输出",
+        "给全局变量置标志"
+       ],
+       "answer": 0,
+       "explain": "处理函数随时可能打断主程序同在用的 stdio 缓冲区——只该用 write、置 sig_atomic_t 标志等安全操作。",
+       "origin": "official"
+      },
+      {
+       "id": "blocksig",
+       "type": "text",
+       "prompt": "官方 shlab 的经典坑：父进程在 fork 之后、waitpid 之前收到 SIGCHLD，waitpid 就可能扑空。教科书解法：fork 之前先用哪个调用把 SIGCHLD 挡住，再在 waitpid 前恢复？",
+       "answer": [
+        "sigprocmask"
+       ],
+       "explain": "先 sigprocmask 阻塞 SIGCHLD，fork，加子进程进表，解除阻塞再 waitpid——避免竞态。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "shell-lab",
+     "kind": "lab",
+     "title": "实验：迷你 Shell mysh（站内判题）",
+     "periods": 6,
+     "pages": [
+      {
+       "id": "shell-lab",
+       "title": "实验说明：进程、管道与信号"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Shell Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/shlab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方自学发放（handout.tar）",
+       "url": "https://csapp.cs.cmu.edu/3e/shlab-handout.tar"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "sl-zombie",
+       "type": "text",
+       "prompt": "子进程退出后父进程一直不 wait，子进程成为什么？（两个字）",
+       "answer": [
+        "僵尸",
+        "zombie"
+       ],
+       "explain": "僵尸进程占着进程表项直到被收尸；父进程退出后由 init 收养并回收。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-io",
+   "title": "第 6 单元：系统级 I/O",
+   "items": [
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：系统级 I/O",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec16",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/16-io.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 10 章（系统级 I/O）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "shortcount",
+       "type": "text",
+       "prompt": "`read()` 为什么可能比请求的字节数少？（五个字以内）",
+       "answer": [
+        "短计数",
+        "short count",
+        "缓冲区不足"
+       ],
+       "explain": "遇到 EOF、信号中断或缓冲区数据不足都会短读——健壮的循环必须按实际读到的字节数处理（Rio 包就是这么包的）。",
+       "origin": "official"
+      },
+      {
+       "id": "stdiobuffer",
+       "type": "choice",
+       "prompt": "`stdout` 接到磁盘文件（全缓冲）和接到终端（行缓冲/不缓冲）的区别最典型地表现为？",
+       "options": [
+        "printf 的内容不一定立刻出现在文件里，直到缓冲满或 fflush",
+        "printf 永远立刻写文件",
+        "两者无区别",
+        "文件描述符不同"
+       ],
+       "answer": 0,
+       "explain": "fork 前没 fflush 导致输出重复的坑就来自这层 stdio 缓冲——理解它才理解调试时的怪现象。",
+       "origin": "official"
+      },
+      {
+       "id": "fdnum",
+       "type": "text",
+       "prompt": "进程打开的第一个文件描述符编号通常是几？",
+       "answer": [
+        "3"
+       ],
+       "explain": "0/1/2 被 stdin/stdout/stderr 占用，新开的从 3 开始。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-vm",
+   "title": "第 7 单元：虚拟内存",
+   "items": [
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：虚拟内存：概念",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec17",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/17-vm-concepts.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 9.1–9.3 节（地址空间、VM 作为工具/缓存）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "vmtasks",
+       "type": "text",
+       "prompt": "官方总结虚拟内存三作用：把内存当磁盘缓存、每个进程独立地址空间，以及保护——第三点靠页表项里的哪一位来隔离进程？",
+       "answer": [
+        "有效位",
+        "valid",
+        "权限位",
+        "保护位"
+       ],
+       "explain": "页表项带有效位（还有读/写/执行权限位），未映射或越权的访问触发缺页异常，由内核裁决——隔离由此而来。",
+       "origin": "official"
+      },
+      {
+       "id": "pagefault",
+       "type": "choice",
+       "prompt": "缺页异常发生时？",
+       "options": [
+        "页不在物理内存：内核查页表，从磁盘把页调入（或终止进程）",
+        "硬件自动丢弃该数据",
+        "缓存行失效",
+        "程序必然崩溃"
+       ],
+       "answer": 0,
+       "explain": "缺页是 VM「缓存不命中」的正常机制，内核按需调页——对上层程序透明（除非真非法）。",
+       "origin": "official"
+      },
+      {
+       "id": "sramvm",
+       "type": "text",
+       "prompt": "按第 9.3 节的分层：DRAM 缓存磁盘（页粒度），那 VM 里负责缓存页表的「页表缓存」在芯片内、用 SRAM 做的部件叫什么？（3 个字母）",
+       "answer": [
+        "TLB"
+       ],
+       "explain": "TLB 缓存页表项，免去每次访存都查多级页表；TLB 命中是性能关键。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：虚拟内存：机制",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec18",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/18-vm-systems.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 9.4–9.8 节（地址翻译、案例）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "vpnbits",
+       "type": "text",
+       "prompt": "官方练习：64 位 x86-64 实际用 48 位虚拟地址、页 4 KB。VPN（虚页号）占多少位？",
+       "answer": [
+        "36"
+       ],
+       "explain": "页内偏移 12 位，VPN = 48 - 12 = 36 位，分成 4 级 × 9 位页表索引。",
+       "origin": "official"
+      },
+      {
+       "id": "multiwhy",
+       "type": "text",
+       "prompt": "多级页表为什么省内存？（一句话：单级页表的问题是什么）",
+       "answer": [
+        "单级页表必须给每个虚页都留表项，未用区域也占空间",
+        "单级要为全部虚页预留表项"
+       ],
+       "explain": "稀疏地址空间下大多 VPN 没用过；多级页表只给用到的区域建下层表，未用分支整个不建。",
+       "origin": "official"
+      },
+      {
+       "id": "tlbwalk",
+       "type": "text",
+       "prompt": "TLB 不命中时的代价：4 级页表的一次地址翻译最坏要访存几次？",
+       "answer": [
+        "4"
+       ],
+       "explain": "逐级查页表 4 次访存才拿到物理页号——所以 TLB 命中率至关重要（课件说 99%+）。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-malloc",
+   "title": "第 8 单元：动态内存分配",
+   "items": [
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：动态内存分配：基本概念",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec19",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/19-malloc-basic.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 9.9 节（动态内存分配）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "alignment",
+       "type": "text",
+       "prompt": "官方要求 malloc 返回 16 字节对齐（本站实验按 8 字节判题）。为什么必须对齐？",
+       "answer": [
+        "为了原子地访问对齐字长数据、SSE 对齐访存要求",
+        "硬件只支持对齐访问"
+       ],
+       "explain": "对齐访问单指令完成；不对齐访问异常或变慢，某些指令（movaps）干脆要求对齐。",
+       "origin": "official"
+      },
+      {
+       "id": "boundary",
+       "type": "text",
+       "prompt": "隐式空闲链表靠「边界标记」合并相邻空闲块。边界标记是什么？",
+       "answer": [
+        "头部之外的脚部：块尾再存一份大小",
+        "脚部",
+        "尾部再存大小信息"
+       ],
+       "explain": "每块末尾再放一份 size（footer），向前合并时能 O(1) 读到前一块大小，不用从头遍历。",
+       "origin": "official"
+      },
+      {
+       "id": "minblock",
+       "type": "text",
+       "prompt": "本课实现的分配器最小块是 4 个字（头+体+尾+双字对齐）。为什么不允许任意小块？",
+       "answer": [
+        "放不下头部和脚部，或凑不满对齐",
+        "头部脚部要占字"
+       ],
+       "explain": "块越小、每块的管理开销占比越大：4 字最小块保证头尾都在且对齐。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：动态内存分配：进阶策略",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec20",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/20-malloc-advanced.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 9.9–9.11 节（策略、显式空闲链表、垃圾回收）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "fitpolicy",
+       "type": "choice",
+       "prompt": "首次适应（first fit）相对最佳适应（best fit）的取舍是？",
+       "options": [
+        "找得快，可能把大块切碎留下碎片",
+        "从不产生碎片",
+        "总是找最大块",
+        "必须排序全部空闲块"
+       ],
+       "answer": 0,
+       "explain": "first fit 顺序找第一个能放下的，快但吃掉大块开头；best fit 慢但碎片小——分配器的经典权衡。",
+       "origin": "official"
+      },
+      {
+       "id": "seglist",
+       "type": "text",
+       "prompt": "显式空闲链表把空闲块按大小分桶（segregated free list）。相比隐式链表，找块的复杂度从「正比于堆内所有块」降到了什么？",
+       "answer": [
+        "正比于对应桶的长度",
+        "正比于该桶长度"
+       ],
+       "explain": "每次只扫目标桶；空闲块内部嵌 prev/next 指针成双向链表（块内免费空间）。",
+       "origin": "official"
+      },
+      {
+       "id": "explicit",
+       "type": "text",
+       "prompt": "显式空闲链表里，空闲块的有效载荷里放什么？（四个字）",
+       "answer": [
+        "前后指针",
+        "prev next",
+        "前后指针 prev next"
+       ],
+       "explain": "空闲不吃有效载荷——把指针嵌进块体，已分配块再复用这段空间。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "malloc-lab",
+     "kind": "lab",
+     "title": "实验：隐式空闲链表分配器（站内判题）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "malloc-lab",
+       "title": "实验说明：mm_malloc 与 mm_free"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Malloc Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/malloclab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方自学发放（handout.tar）",
+       "url": "https://csapp.cs.cmu.edu/3e/malloclab-handout.tar"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ml-coalesce",
+       "type": "text",
+       "prompt": "mm_free 里合并相邻空闲块有四种情形：前后都占、前占后空、前空后占，还有一种是什么？",
+       "answer": [
+        "前后都空"
+       ],
+       "explain": "前后都空时把三块并成一块，共改两个头部两个脚部——边界标记让每步 O(1)。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-net",
+   "title": "第 9 单元：网络编程",
+   "items": [
+    {
+     "id": "lec21",
+     "kind": "lecture",
+     "title": "第 21 讲：网络编程 I",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec21",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/21-netprog1.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 11.1–11.4 节（客户端-服务器模型、套接字）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "hostorder",
+       "type": "text",
+       "prompt": "`htons()` 把什么转成什么？两个词，箭头连接。",
+       "answer": [
+        "主机字节序到网络字节序",
+        "host到network",
+        "主机序到网络序"
+       ],
+       "explain": "网络字节序是大端；主机可能是小端——端口和地址字段必须转换，历史教训来自编码差异。",
+       "origin": "official"
+      },
+      {
+       "id": "connectrole",
+       "type": "choice",
+       "prompt": "TCP 三次握手由谁发起？",
+       "options": [
+        "客户端 connect()",
+        "服务器 accept()",
+        "双方同时",
+        "操作系统随机"
+       ],
+       "answer": 0,
+       "explain": "客户端 connect 发起 SYN；服务器 listen 后 accept 取出已完成的连接。",
+       "origin": "official"
+      },
+      {
+       "id": "dns",
+       "type": "text",
+       "prompt": "把主机名翻译成 IP 地址（DNS 查询）在程序里调哪个函数？",
+       "answer": [
+        "getaddrinfo",
+        "gethostbyname"
+       ],
+       "explain": "现代接口 getaddrinfo 同时替代 gethostbyname/gethostbyaddr，且支持 IPv6。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec22",
+     "kind": "lecture",
+     "title": "第 22 讲：网络编程 II",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec22",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=22"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/22-netprog2.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 11.5–11.6 节（Web 服务器、综合）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "selectwhy",
+       "type": "text",
+       "prompt": "单进程 echo 服务器要同时服务多个客户端，I/O 多路复用靠哪个系统调用等一组描述符就绪？",
+       "answer": [
+        "select"
+       ],
+       "explain": "select（或 poll/epoll）阻塞到任一 fd 可读/写，一个进程伺候所有连接。",
+       "origin": "official"
+      },
+      {
+       "id": "serverloop",
+       "type": "text",
+       "prompt": "官方 Tiny 服务器：浏览器请求一个文件，服务器按「读请求行→读请求头→（若 POST）读实体→发响应」处理。哪个环节最容易被初学者忽略导致挂死？（两个字，指不读完就处理）",
+       "answer": [
+        "请求头",
+        "读头"
+       ],
+       "explain": "必须把请求头读到空行为止——头没读完就响应，客户端会等，服务器也乱。",
+       "origin": "official"
+      },
+      {
+       "id": "proxy",
+       "type": "choice",
+       "prompt": "代理服务器（Proxy Lab）对客户端扮演什么角色？",
+       "options": [
+        "服务器；对真实服务器又扮演客户端",
+        "只是转发字节不解析",
+        "只做缓存",
+        "只在 DNS 层工作"
+       ],
+       "answer": 0,
+       "explain": "代理两头各演一边：收请求（server 面）、再向原站发请求（client 面）——端口与 URL 解析是实验的主要坑。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "proxy-lab",
+     "kind": "lab",
+     "title": "实验：Proxy Lab 并发代理（选做，本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "proxy-lab",
+       "title": "指南：并发 Web 代理"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方讲义：Proxy Lab（PDF）",
+       "url": "https://csapp.cs.cmu.edu/3e/proxylab.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方自学发放（handout.tar）",
+       "url": "https://csapp.cs.cmu.edu/3e/proxylab-handout.tar"
+      },
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-conc",
+   "title": "第 10 单元：并发编程",
+   "items": [
+    {
+     "id": "lec23",
+     "kind": "lecture",
+     "title": "第 23 讲：并发编程",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec23",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/23-concprog.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 12.1–12.3 节（并发、线程、共享变量）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "threadsprocesses",
+       "type": "text",
+       "prompt": "官方对比：线程相对进程的最大优势（两个词，指同一地址空间的什么东西共享）？",
+       "answer": [
+        "共享内存",
+        "共享地址空间",
+        "共享数据"
+       ],
+       "explain": "同进程的线程共享代码、堆、全局变量——切换不用换页表，通信免 IPC；代价是并发 bug。",
+       "origin": "official"
+      },
+      {
+       "id": "racecounter",
+       "type": "text",
+       "prompt": "官方经典例：两个线程各对全局 `cnt++` 一万次，结果可能少于两万。`cnt++` 需要几步？（读/改/写——写数字）",
+       "answer": [
+        "3"
+       ],
+       "explain": "load、inc、store 三步指令序列可交错执行——一次交错就丢一次更新。",
+       "origin": "official"
+      },
+      {
+       "id": "threadmodel",
+       "type": "choice",
+       "prompt": "三种构建并发服务器的方式（进程、线程、I/O 多路复用）里，线程方式的固有风险是？",
+       "options": [
+        "共享数据竞态，需要同步",
+        "不能共享状态",
+        "每连接一个 fd 太多",
+        "不能利用多核"
+       ],
+       "answer": 0,
+       "explain": "进程隔离但 IPC 贵；事件驱动省资源但代码怪；线程便宜共享但要锁。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec24",
+     "kind": "lecture",
+     "title": "第 24 讲：同步：基础",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec24",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=24"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/24-sync-basic.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 12.4–12.5 节（信号量、互斥）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "semaphore",
+       "type": "text",
+       "prompt": "信号量的两个原子操作（P 和 V）分别做什么？用中文两个词回答。",
+       "answer": [
+        "等待/占用 释放/发信号",
+        "P 等待 V 释放",
+        "减一/加一"
+       ],
+       "explain": "P（proberen）：拿不到就睡；V（verhogen）：释放资源并唤醒等待者——经典生产者-消费者靠它。",
+       "origin": "official"
+      },
+      {
+       "id": "mutexcount",
+       "type": "text",
+       "prompt": "用二元信号量做互斥锁保护 `cnt++`：临界区进 P 出 V。两个线程各一万次后 cnt 一定等于多少？",
+       "answer": [
+        "20000"
+       ],
+       "explain": "P/V 保证任一时刻只有一个线程在临界区里，交错消失，结果确定。",
+       "origin": "official"
+      },
+      {
+       "id": "prodcond",
+       "type": "text",
+       "prompt": "经典生产者-消费者：缓冲区大小 n。需要几个信号量？（三个的写「3」并说明用途；只答数字）",
+       "answer": [
+        "3"
+       ],
+       "explain": "互斥锁 1 个 + 空槽 1 个（初始 n）+ 条目 1 个（初始 0）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec25",
+     "kind": "lecture",
+     "title": "第 25 讲：同步：进阶",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec25",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=25"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/25-sync-advanced.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 12.5–12.6 节（互斥锁、生产者消费者变体、读写锁、并行）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "readerswriters",
+       "type": "text",
+       "prompt": "读者-写者问题：读可以并行、写要独占。写者可能被源源不断的读者饿死，教科书用哪个原则的排队缓解？（三个词）",
+       "answer": [
+        "先来先服务",
+        "FCFS",
+        "按到达顺序服务",
+        "排队"
+       ],
+       "explain": "读者到队尾排队（写者在等时新读者不许插队），避免写者饥饿。",
+       "origin": "official"
+      },
+      {
+       "id": "deadlock",
+       "type": "text",
+       "prompt": "死锁四条件：互斥、占有并等待、不可抢占、还有什么？（四个字）",
+       "answer": [
+        "循环等待",
+        "环路等待"
+       ],
+       "explain": "破除其一即可避免——最实用的是给锁编号并按固定顺序加锁。",
+       "origin": "official"
+      },
+      {
+       "id": "barrier",
+       "type": "text",
+       "prompt": "并行 sum 例题用「桶 + 主线程合并」而不是一把全局锁，主要为了什么？（两个字，指减少锁上的串行）",
+       "answer": [
+        "争用",
+        "竞争",
+        "contention"
+       ],
+       "explain": "本地桶各自累加，最后合并——锁的争用是并行扩展性的头号杀手。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "concurrency-lab",
+     "kind": "lab",
+     "title": "实验：多线程银行与生产者-消费者（站内判题）",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "concurrency-lab",
+       "title": "实验说明：互斥锁与条件变量"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "CS:APP 自学实验室总页（csapp.cs.cmu.edu/3e/labs.html）",
+       "url": "https://csapp.cs.cmu.edu/3e/labs.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "cc-lostupdate",
+       "type": "text",
+       "prompt": "两个线程各向同一账户转 1 元，余额少加了一笔。这类 bug 的名字？（三个字）",
+       "answer": [
+        "竞态",
+        "竞争条件",
+        "race",
+        "竞态条件"
+       ],
+       "explain": "read-modify-write 不是原子的，交错即丢失更新——用互斥锁把关键步串起来。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec26",
+     "kind": "lecture",
+     "title": "第 26 讲：线程级并行（选学）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec26",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（Fall 2015，字幕 CC BY 4.0）",
+       "url": "https://www.bilibili.com/video/BV1iW411d7hd?p=26"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：中英字幕（同学期录像）",
+       "url": "https://www.youtube.com/playlist?list=PL22J-I2Pi-Gf0s1CGDVtt4vuvlyjLxfem"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Fall 2015，英文 PDF）",
+       "url": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/26-parallelism.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材《深入理解计算机系统（第 3 版）》第 12.7 节（并发、通信与 Amdahl 定律）",
+       "url": "http://csapp.cs.cmu.edu/3e/home.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "tlp4x",
+       "type": "text",
+       "prompt": "四核（4 硬件线程）跑完全并行的任务，理想加速比是多少？（数字）",
+       "answer": [
+        "4"
+       ],
+       "explain": "理想情况核数几倍就快几倍——但内存带宽、缓存一致性会先到天花板。",
+       "origin": "official"
+      },
+      {
+       "id": "amdahl2",
+       "type": "text",
+       "prompt": "串行占比 10% 的程序在无限核上的加速比上限是多少？（数字）",
+       "answer": [
+        "10"
+       ],
+       "explain": "S ≤ 1/0.1 = 10：Amdahl 定律说明串行部分永远封顶。",
+       "origin": "official"
+      },
+      {
+       "id": "false-sharing",
+       "type": "choice",
+       "prompt": "两个线程频繁写各自变量，但这两个变量落在同一缓存行，性能骤降。这叫？",
+       "options": [
+        "伪共享（false sharing）",
+        "死锁",
+        "竞态",
+        "活锁"
+       ],
+       "answer": 0,
+       "explain": "缓存一致性协议以行为单位，互相把对方的行打失效——按 64 字节对齐隔离热点变量即可治。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "title": "考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "期末测验（改编自 CMU 15-213 往年真题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "CMU 15-213 官网往年试题（最新学期）",
+       "url": "https://cs.cmu.edu/~213/exams.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

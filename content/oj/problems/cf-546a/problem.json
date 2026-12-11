@@ -1,0 +1,145 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-546a",
+  "title": "Soldier and Bananas",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/546/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n一名士兵想要在商店购买 $w$ 根香蕉。他需要为第一根香蕉支付 $k$ 美元，为第二根香蕉支付 $2k$ 美元，以此类推（也就是说，他需要为第 $i$ 根香蕉支付 $i·k$ 美元）。\n\n他手上有 $n$ 美元。他想知道，为了买到 $w$ 根香蕉，他还需要向他的战友借多少钱？\n\n### 输入格式\n\n第一行包含三个正整数 $k, n, w$（$1 \\leq k, w \\leq 1000$，$0 \\leq n \\leq 10^9$），分别表示第一根香蕉的价格、士兵手上原有的钱数和想要购买的香蕉数量。\n\n### 输出格式\n\n输出一个整数，表示士兵需要向战友借的钱数。如果他的钱已经足够购买所需香蕉，则输出 $0$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 17 4\n\n输出：\n13\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 17 4",
+        "output": "13",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation",
+    "math"
+  ],
+  "statementEn": "A soldier wants to buy w bananas in the shop. He has to pay k dollars for the first banana, 2k dollars for the second one and so on (in other words, he has to pay i·k dollars for the i-th banana).\n\nHe has n dollars. How many dollars does he have to borrow from his friend soldier to buy w bananas?\n\n### Input\n\nThe first line contains three positive integers k, n, w (1  ≤  k, w  ≤  1000, 0 ≤ n ≤ 109), the cost of the first banana, initial number of dollars the soldier has and number of bananas he wants.\n\n### Output\n\nOutput one integer — the amount of dollars that the soldier must borrow from his friend. If he doesn't have to borrow money, output 0.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 17 4\n\nOutput:\n13\n```\n\n### Note\n"
+}

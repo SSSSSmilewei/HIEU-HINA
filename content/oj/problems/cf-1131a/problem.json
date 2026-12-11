@@ -1,0 +1,183 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1131a",
+  "title": "Sea Battle",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1131/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n为了让“海战”游戏更加有趣，Boris 决定为其增加一种新型舰船。这种舰船由两个矩形组成。第一个矩形的宽为 $w_1$，高为 $h_1$；第二个矩形的宽为 $w_2$，高为 $h_2$，其中 $w_1 \\ge w_2$。在本游戏中，场上只放置一艘由这两个矩形组成的舰船，不存在其他舰船。\n\n矩形在场上的摆放方式如下：\n\n- 第二个矩形位于第一个矩形的上方；\n- 两个矩形左对齐，即它们的左边界在同一条直线上；\n- 两个矩形紧密相连，没有空隙。\n\n具体如题目备注中的图片所示：第一个矩形为红色，第二个矩形为蓝色。\n\n形式化地，我们引入一个坐标系。第一个矩形的最左下角单元格坐标为 $(1, 1)$，最右上角单元格坐标为 $(w_1, h_1)$；第二个矩形的最左下角单元格坐标为 $(1, h_1 + 1)$，最右上角单元格坐标为 $(w_2, h_1 + h_2)$。\n\n当舰船被完全摧毁后，所有与舰船相邻（包括边或角相邻）且不属于舰船的单元格都会被标记。在备注中的图片中，这些单元格用绿色表示。\n\n请你计算，舰船被摧毁后应标记多少个单元格。游戏场地在任意方向上都是无限的。\n\n### 输入格式\n\n共四行，每行一个整数，分别为 $w_1, h_1, w_2, h_2$（$1 \\leq w_1, h_1, w_2, h_2 \\leq 10^8$，且 $w_1 \\ge w_2$）。矩形不能旋转。\n\n### 输出格式\n\n输出一个整数，表示舰船被摧毁后应标记的单元格数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 1 2 1\n\n输出：\n12\n```\n\n**样例 2**\n\n```text\n输入：\n2 2 1 2\n\n输出：\n16\n```\n\n### 说明/提示\n\n在第一个样例中，场地如下所示（红色为第一个矩形，蓝色为第二个矩形，绿色为被标记的格子）：\n\n![](/oj/assets/cf-1131a/c5998c09493f.png)\n\n在第二个样例中，场地如下所示：\n\n![](/oj/assets/cf-1131a/7aa7d5fed649.png)\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 1 2 1",
+        "output": "12",
+        "hidden": false
+      },
+      {
+        "input": "2 2 1 2",
+        "output": "16",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "In order to make the \"Sea Battle\" game more interesting, Boris decided to add a new ship type to it. The ship consists of two rectangles. The first rectangle has a width of $w_1$ and a height of $h_1$, while the second rectangle has a width of $w_2$ and a height of $h_2$, where $w_1 \\ge w_2$. In this game, exactly one ship is used, made up of two rectangles. There are no other ships on the field.\n\nThe rectangles are placed on field in the following way:\n\n- the second rectangle is on top the first rectangle;\n- they are aligned to the left, i.e. their left sides are on the same line;\n- the rectangles are adjacent to each other without a gap.\n\nSee the pictures in the notes: the first rectangle is colored red, the second rectangle is colored blue.\n\nFormally, let's introduce a coordinate system. Then, the leftmost bottom cell of the first rectangle has coordinates $(1, 1)$, the rightmost top cell of the first rectangle has coordinates $(w_1, h_1)$, the leftmost bottom cell of the second rectangle has coordinates $(1, h_1 + 1)$ and the rightmost top cell of the second rectangle has coordinates $(w_2, h_1 + h_2)$.\n\nAfter the ship is completely destroyed, all cells neighboring by side or a corner with the ship are marked. Of course, only cells, which don't belong to the ship are marked. On the pictures in the notes such cells are colored green.\n\nFind out how many cells should be marked after the ship is destroyed. The field of the game is infinite in any direction.\n\n### Input\n\nFour lines contain integers $w_1, h_1, w_2$ and $h_2$ ($1 \\leq w_1, h_1, w_2, h_2 \\leq 10^8$, $w_1 \\ge w_2$) — the width of the first rectangle, the height of the first rectangle, the width of the second rectangle and the height of the second rectangle. You can't rotate the rectangles.\n\n### Output\n\nPrint exactly one integer — the number of cells, which should be marked after the ship is destroyed.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 1 2 1\n\nOutput:\n12\n```\n\n**Example 2**\n\n```text\nInput:\n2 2 1 2\n\nOutput:\n16\n```\n\n### Note\n\nIn the first example the field looks as follows (the first rectangle is red, the second rectangle is blue, green shows the marked squares):\n\nIn the second example the field looks as:\n"
+}

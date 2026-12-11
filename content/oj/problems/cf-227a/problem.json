@@ -1,0 +1,318 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-227a",
+  "title": "Where do I Turn?",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/227/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n灾难从海外降临：三头龙 Gorynych 来到了这里。巨龙在 $C$ 点安家，引发了周边村庄的恐慌。\n\n一位勇敢的英雄决定铲除恶龙。他从 $A$ 点出发，去与 Gorynych 战斗。英雄沿一条直路从 $A$ 点出发，途中经过了 $B$ 点。英雄知道，在这片土地上，任意两条道路要么平行，要么共线，要么彼此垂直。他还知道，$B$ 点和 $C$ 点之间有一条道路。因此，英雄必须选择左转 $90$ 度、直行或者右转 $90$ 度。但他忘记了 $C$ 点具体的位置。\n\n幸运的是，一只勇猛的猎鹰从空中飞过。猎鹰可以从空中看清三点的位置。英雄询问猎鹰应该走哪条路才能走到恶龙的巢穴。\n\n你，正是那只猎鹰。请帮助英雄并告诉他如何到达 $C$ 点：左转、直行还是右转。\n\n此时，默认英雄站在 $B$ 点，背对着 $A$ 点。\n\n### 输入格式\n\n第一行输入两个用空格隔开的整数 $x_{a},y_{a}$（$|x_{a}|,|y_{a}| \\leq 10^9$），表示 $A$ 点的坐标。  \n第二行以相同格式输入 $B$ 点的坐标，第三行输入 $C$ 点的坐标。\n\n保证所有点两两不同。且保证 $B$ 点要么位于线段 $AC$ 上，要么 $\\angle ABC$ 是直角。\n\n### 输出格式\n\n输出一行。如果英雄应左转，则输出 `LEFT`；如果应直行，则输出 `TOWARDS`；如果应右转，则输出 `RIGHT`。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n0 0\n0 1\n1 1\n\n输出：\nRIGHT\n```\n\n**样例 2**\n\n```text\n输入：\n-1 -1\n-3 -3\n-4 -4\n\n输出：\nTOWARDS\n```\n\n**样例 3**\n\n```text\n输入：\n-4 -6\n-3 -7\n-2 -6\n\n输出：\nLEFT\n```\n\n### 说明/提示\n\n第一个样例的示意图：\n\n![](/oj/assets/cf-227a/ec3f1371deeb.png)红色为 $A,B,C$ 三点。蓝色箭头表示英雄面朝方向，绿色为英雄行进轨迹。\n\n第二个样例的示意图：\n\n![](/oj/assets/cf-227a/e3842436209e.png)\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "0 0\n0 1\n1 1",
+        "output": "RIGHT",
+        "hidden": false
+      },
+      {
+        "input": "-1 -1\n-3 -3\n-4 -4",
+        "output": "TOWARDS",
+        "hidden": false
+      },
+      {
+        "input": "-4 -6\n-3 -7\n-2 -6",
+        "output": "LEFT",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "geometry"
+  ],
+  "statementEn": "Trouble came from the overseas lands: a three-headed dragon Gorynych arrived. The dragon settled at point C and began to terrorize the residents of the surrounding villages.\n\nA brave hero decided to put an end to the dragon. He moved from point A to fight with Gorynych. The hero rode from point A along a straight road and met point B on his way. The hero knows that in this land for every pair of roads it is true that they are either parallel to each other, or lie on a straight line, or are perpendicular to each other. He also knows well that points B and C are connected by a road. So the hero must either turn 90 degrees to the left or continue riding straight ahead or turn 90 degrees to the right. But he forgot where the point C is located.\n\nFortunately, a Brave Falcon flew right by. It can see all three points from the sky. The hero asked him what way to go to get to the dragon's lair.\n\nIf you have not got it, you are the falcon. Help the hero and tell him how to get him to point C: turn left, go straight or turn right.\n\nAt this moment the hero is believed to stand at point B, turning his back to point A.\n\n### Input\n\nThe first input line contains two space-separated integers xa, ya (|xa|, |ya| ≤ 109) — the coordinates of point A. The second line contains the coordinates of point B in the same form, the third line contains the coordinates of point C.\n\nIt is guaranteed that all points are pairwise different. It is also guaranteed that either point B lies on segment AC, or angle ABC is right.\n\n### Output\n\nPrint a single line. If a hero must turn left, print \"LEFT\" (without the quotes); If he must go straight ahead, print \"TOWARDS\" (without the quotes); if he should turn right, print \"RIGHT\" (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0 0\n0 1\n1 1\n\nOutput:\nRIGHT\n```\n\n**Example 2**\n\n```text\nInput:\n-1 -1\n-3 -3\n-4 -4\n\nOutput:\nTOWARDS\n```\n\n**Example 3**\n\n```text\nInput:\n-4 -6\n-3 -7\n-2 -6\n\nOutput:\nLEFT\n```\n\n### Note\n\nThe picture to the first sample:\n\nThe red color shows points A, B and C. The blue arrow shows the hero's direction. The green color shows the hero's trajectory.\n\nThe picture to the second sample:\n"
+}

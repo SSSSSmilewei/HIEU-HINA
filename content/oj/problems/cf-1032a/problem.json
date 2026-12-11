@@ -1,0 +1,186 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1032a",
+  "title": "Kitchen Utensils",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1032/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n国王的生日晚宴有 $k$ 位宾客参加。晚宴非常成功：每个人都吃了几道菜（每个人吃的菜数相同），每道菜都配有一套餐具。\n\n王国中所有类型的餐具编号为 $1$ 到 $100$。已知每套餐具都相同，并且由不同类型的餐具组成，且每种类型在一套餐具中最多出现一次。例如，一套餐具可以由一个叉子、一个勺子和一把刀组成。\n\n晚宴结束后，宾客们离开，国王想知道最少可能有多少餐具被偷走。不幸的是，国王忘记了每位宾客吃了多少道菜，但他知道晚宴结束后剩下的所有餐具的类型列表。你的任务是计算最少可能被偷走的餐具数量。\n\n### 输入格式\n\n第一行包含两个整数 $n$ 和 $k$（$1 \\le n \\le 100, 1 \\le k \\le 100$），分别表示晚宴结束后剩下的餐具数量和宾客人数。\n\n第二行包含 $n$ 个整数 $a_1, a_2, \\ldots, a_n$（$1 \\le a_i \\le 100$），表示剩下的餐具类型。相同的值表示相同类型的餐具，不同的值表示不同类型的餐具。\n\n### 输出格式\n\n输出一个整数，表示最少可能被偷走的餐具数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 2\n1 2 2 1 3\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n10 3\n1 3 3 1 3 5 5 5 5 100\n\n输出：\n14\n```\n\n### 说明/提示\n\n在第一个样例中，很明显至少有一个类型为 $3$ 的餐具被偷了，因为有两位宾客，但只剩下一个这种餐具。但也有可能每个人只吃了一道菜，总共只有六套餐具，每个人都拿到一套餐具 $(1, 2, 3)$。因此答案是 $1$。\n\n在第二个样例中，可以证明每位宾客至少吃了两道菜，所以餐具总数至少为 $24$：每套餐具包含 $4$ 种餐具，每位宾客获得两套餐具。因此，至少有 $14$ 件餐具被偷。请注意，有些类型的餐具（比如类型 $2$ 和 $4$）可能并未包含在所用套餐具中。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 2\n1 2 2 1 3",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "10 3\n1 3 3 1 3 5 5 5 5 100",
+        "output": "14",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "The king's birthday dinner was attended by $k$ guests. The dinner was quite a success: every person has eaten several dishes (though the number of dishes was the same for every person) and every dish was served alongside with a new set of kitchen utensils.\n\nAll types of utensils in the kingdom are numbered from $1$ to $100$. It is known that every set of utensils is the same and consist of different types of utensils, although every particular type may appear in the set at most once. For example, a valid set of utensils can be composed of one fork, one spoon and one knife.\n\nAfter the dinner was over and the guests were dismissed, the king wondered what minimum possible number of utensils could be stolen. Unfortunately, the king has forgotten how many dishes have been served for every guest but he knows the list of all the utensils left after the dinner. Your task is to find the minimum possible number of stolen utensils.\n\n### Input\n\nThe first line contains two integer numbers $n$ and $k$ ($1 \\le n \\le 100, 1 \\le k \\le 100$)  — the number of kitchen utensils remaining after the dinner and the number of guests correspondingly.\n\nThe next line contains $n$ integers $a_1, a_2, \\ldots, a_n$ ($1 \\le a_i \\le 100$)  — the types of the utensils remaining. Equal values stand for identical utensils while different values stand for different utensils.\n\n### Output\n\nOutput a single value — the minimum number of utensils that could be stolen by the guests.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 2\n1 2 2 1 3\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n10 3\n1 3 3 1 3 5 5 5 5 100\n\nOutput:\n14\n```\n\n### Note\n\nIn the first example it is clear that at least one utensil of type $3$ has been stolen, since there are two guests and only one such utensil. But it is also possible that every person received only one dish and there were only six utensils in total, when every person got a set $(1, 2, 3)$ of utensils. Therefore, the answer is $1$.\n\nOne can show that in the second example at least $2$ dishes should have been served for every guest, so the number of utensils should be at least $24$: every set contains $4$ utensils and every one of the $3$ guests gets two such sets. Therefore, at least $14$ objects have been stolen. Please note that utensils of some types (for example, of types $2$ and $4$ in this example) may be not present in the set served for dishes.\n"
+}

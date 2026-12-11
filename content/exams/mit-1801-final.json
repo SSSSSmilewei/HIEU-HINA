@@ -1,0 +1,455 @@
+{
+  "format": "hiana-exam@1",
+  "id": "mit-1801-final",
+  "course": "mit-1801",
+  "item": "final",
+  "title": "期末考试：单变量微积分综合（改编自 MIT 18.01SC 期末考试）",
+  "source": "MIT OpenCourseWare 18.01SC（2010 秋）期末考试（Final Exam）",
+  "license": "试卷与解答 © MIT OpenCourseWare 18.01SC（David Jerison 等），CC BY-NC-SA 4.0；中文改编 海纳协会，同协议",
+  "minutes": 180,
+  "pass": 0.7,
+  "certificate": true,
+  "intro": "- 限时 180 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 填空题填一个数或一个简单的表达式；判分按原文精确匹配，等价写法尽量都算对（如 `1/2` 和 `0.5`）。\n- 改编说明：原卷 14 题 + 附加题全部保留主线；证明题改为考查关键步骤；第 6 题按题目允许的 $\\sqrt5 \\approx 2.2$ 口径给分。覆盖全课程五个单元，Unit 5（洛必达、级数、泰勒）权重按原卷第 3、7、12、13、14 题体现。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+  "sections": [
+    {
+      "title": "第 1 题：求导（4 分）",
+      "intro": "",
+      "questions": [
+        {
+          "id": "q1a",
+          "type": "choice",
+          "prompt": "$f(x) = x^3e^x$ 的导数 $f'(x)$ 是？",
+          "choices": [
+            "$e^x(x^3 + 3x^2)$",
+            "$3x^2e^x$",
+            "$x^3e^x + x^2e^x$",
+            "$e^x(3x^2)$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "乘积法则：$3x^2e^x + x^3e^x = e^x(x^3 + 3x^2)$。"
+        },
+        {
+          "id": "q1b",
+          "type": "choice",
+          "prompt": "$f(x) = \\sin(2x)$ 的七阶导数 $f^{(7)}(x)$ 是？",
+          "choices": [
+            "$-128\\cos(2x)$",
+            "$128\\cos(2x)$",
+            "$-128\\sin(2x)$",
+            "$-64\\cos(2x)$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "每求一次导乘 2、相位转 $\\pi/2$；七次后 $2^7\\cos(2x + 7\\pi/2) = -128\\cos(2x)$。"
+        }
+      ]
+    },
+    {
+      "title": "第 2 题：切线（3 分）",
+      "intro": "(a) 求 $y = 3x^2 - 5x + 2$ 在 $x = 2$ 处的切线，写成 $y = mx + b$。",
+      "questions": [
+        {
+          "id": "q2",
+          "type": "text",
+          "multiline": false,
+          "prompt": "这条切线的 $y$ 轴截距 $b$ 等于多少？",
+          "accept": [
+            "-10",
+            "−10",
+            "-10.0"
+          ],
+          "points": 3,
+          "explain": "斜率 $m = y'(2) = 7$，切点 $(2, 4)$，由 $4 = 7 \\cdot 2 + b$ 得 $b = -10$。"
+        }
+      ]
+    },
+    {
+      "title": "第 3 题：定义与洛必达（5 分）",
+      "intro": "",
+      "questions": [
+        {
+          "id": "q3a",
+          "type": "choice",
+          "prompt": "用导数的**定义**算出的 $\\dfrac{d}{dx}\\left(\\dfrac{x}{x + 1}\\right)$ 是？",
+          "choices": [
+            "$\\dfrac{1}{(x + 1)^2}$",
+            "$\\dfrac{1}{x + 1}$",
+            "$\\dfrac{x}{(x + 1)^2}$",
+            "$-\\dfrac{1}{(x + 1)^2}$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "$\\displaystyle\\lim_{t \\to x}\\frac{\\frac{t}{t+1} - \\frac{x}{x+1}}{t - x} = \\lim_{t \\to x}\\frac{1}{(t + 1)(x + 1)} = \\frac{1}{(x+1)^2}$。"
+        },
+        {
+          "id": "q3b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "$\\displaystyle\\lim_{x \\to \\sqrt3} \\frac{\\tan^{-1}(x) - \\pi/3}{x - \\sqrt3}$ 等于多少？",
+          "accept": [
+            "1/4",
+            "0.25",
+            "1 / 4"
+          ],
+          "points": 2,
+          "explain": "分子分母都趋于 0，用洛必达（或看成 $\\tan^{-1}x$ 在 $\\sqrt3$ 处导数的定义）：$\\dfrac{1}{1 + 3} = \\dfrac14$。"
+        }
+      ]
+    },
+    {
+      "title": "第 4 题：函数作图（6 分）",
+      "intro": "画 $y = \\dfrac{x}{x^2 + 1}$ 的图像。",
+      "questions": [
+        {
+          "id": "q4a",
+          "type": "text",
+          "multiline": false,
+          "prompt": "局部极大值 $y(1)$ 等于多少？",
+          "accept": [
+            "1/2",
+            "0.5",
+            "½"
+          ],
+          "points": 2,
+          "explain": "$y' = \\dfrac{1 - x^2}{(x^2 + 1)^2}$，$x = 1$ 处 $y'' < 0$，$y(1) = \\dfrac12$。"
+        },
+        {
+          "id": "q4b",
+          "type": "choice",
+          "prompt": "图像的拐点在哪些 $x$ 处？",
+          "choices": [
+            "$x = 0, \\pm\\sqrt3$",
+            "$x = 0$ only",
+            "$x = \\pm1$",
+            "$x = \\pm\\sqrt3$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "$y'' = \\dfrac{2x(x^2 - 3)}{(x^2 + 1)^3} = 0$ 在 $x = 0, \\pm\\sqrt3$。"
+        },
+        {
+          "id": "q4c",
+          "type": "choice",
+          "prompt": "下面关于这条曲线的说法，**错误**的是？",
+          "choices": [
+            "图像关于 $y$ 轴对称（偶函数）",
+            "水平渐近线是 $y = 0$",
+            "没有竖直渐近线",
+            "图像关于原点对称（奇函数）"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "它是**奇函数**（关于原点对称），关于 $y$ 轴对称的说法错误。"
+        }
+      ]
+    },
+    {
+      "title": "第 5 题：海报的最优化（5 分）",
+      "intro": "设计一张海报，印刷文字部分面积 50 平方英寸，上下页边距各 4 英寸、左右各 2 英寸。设印刷区宽 $x$、高 $y$。",
+      "questions": [
+        {
+          "id": "q5a",
+          "type": "text",
+          "multiline": false,
+          "prompt": "用纸最少时，印刷区宽 $x$ 等于多少英寸？",
+          "accept": [
+            "5"
+          ],
+          "points": 2,
+          "explain": "面积 $= 82 + \\dfrac{200}{x} + 8x$，导数 $-\\dfrac{200}{x^2} + 8 = 0$ 得 $x = 5$（二阶导为正，是最小值）。"
+        },
+        {
+          "id": "q5b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "用纸最少时，印刷区高 $y$ 等于多少英寸？",
+          "accept": [
+            "10"
+          ],
+          "points": 3,
+          "explain": "$xy = 50$，$y = 50/5 = 10$；海报总尺寸 $9 \\times 18$ 英寸。"
+        }
+      ]
+    },
+    {
+      "title": "第 6 题：巡逻飞机（4 分）",
+      "intro": "公路巡逻飞机在笔直公路上空 1 英里处飞行，对地速度 120 英里/小时。雷达测得与一辆汽车的距离是 1.5 英里，并以每小时 136 英里的速率减小。求汽车的速度。（用 $\\sqrt5 \\approx 2.2$。）",
+      "questions": [
+        {
+          "id": "q6",
+          "type": "text",
+          "multiline": false,
+          "prompt": "汽车的速度大约是多少英里/小时？",
+          "accept": [
+            "65.5",
+            "65",
+            "65.45",
+            "65.4",
+            "66"
+          ],
+          "points": 4,
+          "explain": "$\\dfrac{dy}{dt} = \\dfrac{x}{y}\\dfrac{dx}{dt} = -136$，其中 $y = \\tfrac32$、$x = \\tfrac{\\sqrt5}{2}$，解得 $\\dfrac{dx}{dt} = -\\dfrac{408}{\\sqrt5}$。汽车速度 $= \\dfrac{408}{\\sqrt5} - 120 \\approx \\dfrac{408}{2.2} - 120 \\approx 65.5$ 英里/小时。"
+        }
+      ]
+    },
+    {
+      "title": "第 7 题：极限（5 分）",
+      "intro": "",
+      "questions": [
+        {
+          "id": "q7a",
+          "type": "choice",
+          "prompt": "$\\displaystyle\\lim_{n \\to \\infty}\\sum_{i=1}^n \\sqrt{1 + \\frac{2i}{n}}\\cdot\\frac2n$ 等于？",
+          "choices": [
+            "$2\\sqrt3 - \\dfrac23$",
+            "$\\dfrac23(3)^{3/2}$",
+            "$2\\sqrt3$",
+            "$\\dfrac43\\sqrt3$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "它是 $\\sqrt{1 + x}$ 在 $[0, 2]$ 上的右黎曼和：$\\displaystyle\\int_0^2\\sqrt{1 + x}\\,dx = \\tfrac23(1 + x)^{3/2}\\Big|_0^2 = 2\\sqrt3 - \\tfrac23$。"
+        },
+        {
+          "id": "q7b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "$\\displaystyle\\lim_{h \\to 0}\\frac1h\\int_2^{2+h}\\sin(x^2)\\,dx$ 等于多少？（填 `cos(1)` 这类表达式或小数）",
+          "accept": [
+            "sin(4)",
+            "sin4",
+            "sin 4",
+            "-0.757",
+            "-0.7568",
+            "-0.76",
+            "-0.75680"
+          ],
+          "points": 2,
+          "explain": "洛必达 + 微积分第二基本定理：极限等于 $\\sin((2 + h)^2)$ 在 $h \\to 0$ 的值 $\\sin 4 \\approx -0.7568$。"
+        }
+      ]
+    },
+    {
+      "title": "第 8 题：定积分（4 分）",
+      "intro": "",
+      "questions": [
+        {
+          "id": "q8a",
+          "type": "text",
+          "multiline": false,
+          "prompt": "$\\displaystyle\\int_0^{\\pi/4} \\tan x\\sec^2x\\,dx$ 等于多少？",
+          "accept": [
+            "1/2",
+            "0.5",
+            "½"
+          ],
+          "points": 2,
+          "explain": "令 $u = \\tan x$：$\\displaystyle\\int_0^1 u\\,du = \\dfrac12$。"
+        },
+        {
+          "id": "q8b",
+          "type": "choice",
+          "prompt": "$\\displaystyle\\int_1^2 x\\ln x\\,dx$ 等于？",
+          "choices": [
+            "$2\\ln 2 - \\dfrac34$",
+            "$2\\ln 2 - \\dfrac12$",
+            "$\\ln 2 - \\dfrac34$",
+            "$2\\ln 2 - 1$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "分部积分（$u = \\ln x$）：$\\tfrac12 x^2\\ln x\\Big|_1^2 - \\displaystyle\\int_1^2\\tfrac12 x\\,dx = 2\\ln 2 - \\tfrac34$。"
+        }
+      ]
+    },
+    {
+      "title": "第 9 题：反三角代换（3 分）",
+      "intro": "计算 $\\displaystyle\\int \\dfrac{x^2\\,dx}{\\sqrt{9 - x^2}}$。",
+      "questions": [
+        {
+          "id": "q9",
+          "type": "choice",
+          "prompt": "原函数等于？",
+          "choices": [
+            "$\\dfrac92\\sin^{-1}\\left(\\dfrac{x}{3}\\right) - \\dfrac12x\\sqrt{9 - x^2} + C$",
+            "$\\dfrac92\\sin^{-1}\\left(\\dfrac{x}{3}\\right) + \\dfrac12x\\sqrt{9 - x^2} + C$",
+            "$3\\sin^{-1}\\left(\\dfrac{x}{3}\\right) - \\dfrac12x\\sqrt{9 - x^2} + C$",
+            "$-\\dfrac12x\\sqrt{9 - x^2} + C$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "令 $x = 3\\sin\\theta$，积分变成 $9\\displaystyle\\int\\sin^2\\theta\\,d\\theta$，再用 $\\sin^2\\theta = \\tfrac12(1 - \\cos2\\theta)$。"
+        }
+      ]
+    },
+    {
+      "title": "第 10 题：去核的球（3 分）",
+      "intro": "把圆盘 $x^2 + y^2 = a^2$ 绕 $y$ 轴旋转成球，再沿 $y$ 轴钻一个直径为 $a$ 的孔。剩下的「去核」球的体积是多少？",
+      "questions": [
+        {
+          "id": "q10",
+          "type": "choice",
+          "prompt": "去核球的体积等于？",
+          "choices": [
+            "$\\dfrac{\\sqrt3\\pi a^3}{2}$",
+            "$\\dfrac{4\\pi a^3}{3}$",
+            "$\\dfrac{\\pi a^3}{2}$",
+            "$\\dfrac{3\\sqrt3\\pi a^3}{4}$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "柱壳法：$V = 2\\pi\\displaystyle\\int_{a/2}^a x \\cdot 2\\sqrt{a^2 - x^2}\\,dx$；令 $u = x^2$ 算得 $V = \\dfrac{\\sqrt3\\pi a^3}{2}$。"
+        }
+      ]
+    },
+    {
+      "title": "第 11 题：数值积分（3 分）",
+      "intro": "$\\displaystyle\\int_1^5 \\frac{e^x}{x}\\,dx$ 没有初等原函数。用**两个梯形**（节点 $x = 1, 3, 5$）和下表估计它：$\\dfrac{e^x}{x}$ 在 1、3、5 处分别约 2.7、6.7、29.7。",
+      "questions": [
+        {
+          "id": "q11",
+          "type": "text",
+          "multiline": false,
+          "prompt": "梯形法则的估计值等于多少？",
+          "accept": [
+            "45.8",
+            "45.80"
+          ],
+          "points": 3,
+          "explain": "$\\dfrac{5 - 1}{2 \\cdot 2}\\bigl(2.7 + 2 \\times 6.7 + 29.7\\bigr) = 45.8$。"
+        }
+      ]
+    },
+    {
+      "title": "第 12 题：放射性衰变（5 分）",
+      "intro": "镭 226 的衰变速率 $\\dfrac{dm}{dt}$ 与当时的量 $m$ 成正比。$t = 0$ 时有 100 毫克，半衰期约 1600 年。",
+      "questions": [
+        {
+          "id": "q12a",
+          "type": "choice",
+          "prompt": "$t$ 年后剩余的质量公式是？",
+          "choices": [
+            "$m = 100\\left(\\dfrac12\\right)^{t/1600}$ 毫克",
+            "$m = 100e^{t/1600}$ 毫克",
+            "$m = 100 - \\dfrac{t}{1600}$ 毫克",
+            "$m = 100e^{-t/160}$ 毫克"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "解 $\\dfrac{dm}{dt} = Am$ 得 $m = Ce^{At}$；由半衰期 $e^{1600A} = \\dfrac12$，得 $m = 100\\left(\\dfrac12\\right)^{t/1600}$。"
+        },
+        {
+          "id": "q12b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "1000 年后剩余多少毫克？（用 $2^{-10/16} \\approx 0.65$）",
+          "accept": [
+            "65",
+            "65.0",
+            "65毫克",
+            "65 mg"
+          ],
+          "points": 2,
+          "explain": "$m = 100(0.5)^{1000/1600} \\approx 100 \\times 0.65 = 65$ 毫克。"
+        }
+      ]
+    },
+    {
+      "title": "第 13 题：考纽螺线（3 分）",
+      "intro": "考纽螺线由 $x = \\displaystyle\\int_0^t \\cos(\\pi u^2/2)\\,du$、$y = \\displaystyle\\int_0^t \\sin(\\pi u^2/2)\\,du$ 定义。求它从 $t = 0$ 到 $t = t_0$ 的弧长。",
+      "questions": [
+        {
+          "id": "q13",
+          "type": "text",
+          "multiline": false,
+          "prompt": "这段弧长等于多少？（用 $t_0$ 表示，写法如 `2*t0` 或 `t_0^2`）",
+          "accept": [
+            "t0",
+            "t_0"
+          ],
+          "points": 3,
+          "explain": "由微积分第二基本定理，$x' = \\cos\\left(\\dfrac{\\pi t^2}{2}\\right)$、$y' = \\sin\\left(\\dfrac{\\pi t^2}{2}\\right)$，于是 $\\sqrt{x'^2 + y'^2} = 1$，弧长 $= \\displaystyle\\int_0^{t_0} dt = t_0$。"
+        }
+      ]
+    },
+    {
+      "title": "第 14 题：泰勒级数（8 分）",
+      "intro": "$\\ln(1 + x)$ 在 $a = 0$ 处的泰勒级数、收敛半径，以及用前两个非零项近似 $\\ln\\tfrac32$。",
+      "questions": [
+        {
+          "id": "q14a",
+          "type": "choice",
+          "prompt": "$\\ln(1 + x)$ 在 0 处的泰勒级数是？",
+          "choices": [
+            "$x - \\dfrac{x^2}{2} + \\dfrac{x^3}{3} - \\dfrac{x^4}{4} + \\cdots = \\displaystyle\\sum_{n=1}^\\infty (-1)^{n+1}\\dfrac{x^n}{n}$",
+            "$1 + x + \\dfrac{x^2}{2} + \\dfrac{x^3}{6} + \\cdots$",
+            "$x + x^2 + \\dfrac{x^3}{2} + \\cdots$",
+            "$-\\left(x + \\dfrac{x^2}{2} + \\dfrac{x^3}{3} + \\cdots\\right)$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "由 $f^{(n)}(x) = \\dfrac{(-1)^{n+1}(n-1)!}{(1 + x)^n}$ 逐项写出。"
+        },
+        {
+          "id": "q14b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "这个级数的收敛半径等于多少？",
+          "accept": [
+            "1"
+          ],
+          "points": 1,
+          "explain": "比值判别法：$|x|\\dfrac{n}{n+1} \\to |x|$，$|x| < 1$ 收敛，半径为 1。"
+        },
+        {
+          "id": "q14c",
+          "type": "text",
+          "multiline": false,
+          "prompt": "用前两个非零项近似 $\\ln\\dfrac32$，得到的结果等于多少？",
+          "accept": [
+            "3/8",
+            "0.375",
+            "3 / 8"
+          ],
+          "points": 2,
+          "explain": "$x = \\dfrac12$：$\\dfrac12 - \\dfrac{(1/2)^2}{2} = \\dfrac38 = 0.375$（真实值 $\\approx 0.405$）。"
+        },
+        {
+          "id": "q14d",
+          "type": "text",
+          "multiline": false,
+          "prompt": "按官方解答的口径（在 $|x| \\le \\dfrac12$ 上取 $M_2 = 16$），上面近似的误差上界等于多少？",
+          "accept": [
+            "1/3",
+            "0.333",
+            "0.33",
+            "1 / 3"
+          ],
+          "points": 2,
+          "explain": "泰勒不等式：$|R_2| \\le 16 \\cdot \\dfrac{(1/2)^3}{3!} = \\dfrac13$。（若只在 $[0, \\tfrac12]$ 上估计，上界可缩到 $\\tfrac1{24}$。）"
+        }
+      ]
+    },
+    {
+      "title": "第 15 题：附加题（2 分，不做不扣分）",
+      "intro": "证明或否定：$\\dfrac{x}{1 + x^2} < \\tan^{-1}(x) < x$ 对所有 $x > 0$ 成立。",
+      "questions": [
+        {
+          "id": "q15",
+          "type": "choice",
+          "prompt": "证明的正确出发点是？",
+          "choices": [
+            "比较三个函数的**导数**的大小，再从 0 积到 $t$（三个函数在 0 处的值都是 0）",
+            "比较三个函数在很大的 $x$ 处的值",
+            "对三边同时取 $\\tan$",
+            "用中值定理分别给三个函数找临界点"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "三个导数满足 $\\dfrac{1}{1 + x^2} - \\dfrac{2x^2}{(1 + x^2)^2} < \\dfrac{1}{1 + x^2} < 1$（$x > 0$），从 0 积分即得结论——命题成立。"
+        }
+      ]
+    }
+  ]
+}

@@ -5,9 +5,16 @@
 数据来源：MIT OpenCourseWare 18.06SC 的整体课程包（CC BY-NC-SA 4.0），
 下载并解压在 .staging/course-cache/mitla/zip/（不进仓库；没有时脚本会自动下载）。
 - 课程结构：沿课程包里各页面的「Next」链接得到单元和讲次的顺序。
-- 讲义：本目录 notes/<讲次>.md，是官方讲座摘要（lecture summary）的中文翻译。
-- 习题：本目录 problems/<讲次>.md，是官方习题与解答的中文翻译；练手题在 practice.py。
+- 讲义：本目录 notes/<讲次>.md，是官方讲座摘要（lecture summary）的中文翻译；
+  notes/<讲次>.en.md 是对应的官方英文原文（与中文页结构 1:1 对齐）。
+- 习题：本目录 problems/<讲次>.md，是官方习题与解答的中文翻译；problems/<讲次>.en.md 为英文原文；
+  练手题在 practice.py。
+- 学习指南：guide.md / guide.en.md。
 - 视频：哔哩哔哩 BV1zx411g7gq（中英双语字幕，35 集）+ 官方 YouTube。
+
+产出校验：python3 scripts/courses/mitla/check.py（双语对齐与公式完整性）
+          npx -y bun@1.4.4 scripts/courses/mitla/validate.mts（CoursePackage / Exam.parse）
+考核答案验算：.staging/mitla-venv/bin/python scripts/courses/mitla/verify_exams.py（需 numpy、sympy）
 """
 import json, os, re, sys, urllib.request, zipfile
 
@@ -94,7 +101,7 @@ def resource(rid):
 def build():
     from practice import PRACTICE
 
-    mods, bodies, n_lec = [], {}, 0
+    mods, bodies, bodies_en, n_lec = [], {}, {}, 0
     for path, title, res, reading in sessions():
         if title.startswith("Unit "):
             mods.append({"id": f"unit-{len(mods) + 1}", "title": ZH[title], "items": []})
@@ -121,6 +128,9 @@ def build():
                 pid = f"{iid}-{sub}"
                 pages.append({"id": pid, "title": ptitle})
                 bodies[pid] = open(f, encoding="utf8").read()
+                f_en = f[:-3] + ".en.md"
+                if os.path.exists(f_en):
+                    bodies_en[pid] = open(f_en, encoding="utf8").read()
         if title in BILI_P:
             videos.append(L("video", "哔哩哔哩：讲座视频（中英双语字幕）", f"https://www.bilibili.com/video/{BILI}/?p={BILI_P[title]}"))
         for rid, label in res:
@@ -151,13 +161,16 @@ def build():
              "links": [L("website", "MIT OCW 18.06SC 课程网站", OCW), L("textbook", "教材 Introduction to Linear Algebra 主页", "https://math.mit.edu/~gs/linearalgebra/"),
                        L("video", "哔哩哔哩：全部 35 讲（中英双语字幕）", f"https://www.bilibili.com/video/{BILI}/")], "practice": []}
     bodies["guide"] = open(os.path.join(HERE, "guide.md"), encoding="utf8").read()
+    guide_en = os.path.join(HERE, "guide.en.md")
+    if os.path.exists(guide_en):
+        bodies_en["guide"] = open(guide_en, encoding="utf8").read()
     mods.insert(0, {"id": "start", "title": "开始之前", "items": [guide]})
-    return mods, bodies
+    return mods, bodies, bodies_en
 
 
 def main():
     ensure_zip()
-    mods, bodies = build()
+    mods, bodies, bodies_en = build()
     c = json.load(open(os.path.join(OUT, "course.json"), encoding="utf8"))
     c["title"] = "MIT 18.06SC：线性代数（Linear Algebra）"
     c["titleEn"] = "MIT 18.06SC Linear Algebra, Fall 2011"
@@ -174,11 +187,14 @@ def main():
             os.remove(os.path.join(OUT, f))
     used = [p["id"] for m in mods for it in m["items"] for p in it["pages"]]
     assert len(used) == len(set(used)) and set(used) == set(bodies), set(used) ^ set(bodies)
+    assert set(bodies_en) <= set(bodies), set(bodies_en) - set(bodies)
     for pid, body in bodies.items():
         open(os.path.join(OUT, pid + ".md"), "w", encoding="utf8").write(body)
+    for pid, body in bodies_en.items():
+        open(os.path.join(OUT, pid + ".en.md"), "w", encoding="utf8").write(body)
     open(os.path.join(OUT, "course.json"), "w", encoding="utf8").write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
     items = [it for m in mods for it in m["items"]]
-    print("模块", len(mods), "条目", len(items), "页面", len(used), "练手题", sum(len(it["practice"]) for it in items),
+    print("模块", len(mods), "条目", len(items), "页面", len(used), "英文页", len(bodies_en), "练手题", sum(len(it["practice"]) for it in items),
           "缺讲义", [it["id"] for it in items if it["kind"] == "lecture" and not any(p["title"] == "讲座摘要" for p in it["pages"])])
 
 

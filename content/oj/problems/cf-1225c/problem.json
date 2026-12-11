@@ -1,0 +1,340 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1225c",
+  "title": "p-binary",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/1225/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n### 题意简述\n\n给定整数 $n,p$，求最小的 $x$ 使得其满足\n\n$$\\sum_{1}^{x} (2^k+p)=n$$\n\n其中 $k$ 可以是任意自然数。\n\n### 输入格式\n\n一行，$n,p(1\\leq n \\leq 10^9,-1000\\leq p \\leq 1000)$。\n\n### 输出格式\n\n如果找不到这样的 $x$ 请输出 $-1$。\n\n否则输出 $x$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n24 0\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n24 1\n\n输出：\n3\n```\n\n**样例 3**\n\n```text\n输入：\n24 -1\n\n输出：\n4\n```\n\n**样例 4**\n\n```text\n输入：\n4 -7\n\n输出：\n2\n```\n\n**样例 5**\n\n```text\n输入：\n1 1\n\n输出：\n-1\n```\n\n### 说明/提示\n\n$0$-二进制数就是普通的二进制幂，因此在第一个样例中我们可以表示 $24 = (2^4 + 0) + (2^3 + 0)$。\n\n在第二个样例中，我们可以表示 $24 = (2^4 + 1) + (2^2 + 1) + (2^0 + 1)$。\n\n在第三个样例中，我们可以表示 $24 = (2^4 - 1) + (2^2 - 1) + (2^2 - 1) + (2^2 - 1)$。注意允许使用重复的加数。\n\n在第四个样例中，我们可以表示 $4 = (2^4 - 7) + (2^1 - 7)$。注意第二个加数是负数，这是允许的。\n\n在第五个样例中，无法做出任何表示。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "24 0",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "24 1",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "24 -1",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "4 -7",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "1 1",
+        "output": "-1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 512,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "bitmasks",
+    "brute force",
+    "math"
+  ],
+  "statementEn": "### Problem Statement\n\nVasya will fancy any number as long as it is an integer power of two. Petya, on the other hand, is very conservative and only likes a single integer $p$ (which may be positive, negative, or zero). To combine their tastes, they invented $p$-binary numbers of the form $2^x + p$, where $x$ is a non-negative integer.\n\nFor example, some $-9$-binary (\"minus nine\" binary) numbers are: $-8$ (minus eight), $7$ and $1015$ ($-8=2^0-9$, $7=2^4-9$, $1015=2^{10}-9$).\n\nThe boys now use $p$-binary numbers to represent everything. They now face a problem: given a positive integer $n$, what's the smallest number of $p$-binary numbers (not necessarily distinct) they need to represent $n$ as their sum? It may be possible that representation is impossible altogether. Help them solve this problem.\n\nFor example, if $p=0$ we can represent $7$ as $2^0 + 2^1 + 2^2$.\n\nAnd if $p=-9$ we can represent $7$ as one number $(2^4-9)$.\n\nNote that negative $p$-binary numbers are allowed to be in the sum (see the Notes section for an example).\n\n### Input\n\nThe only line contains two integers $n$ and $p$ ($1 \\leq n \\leq 10^9$, $-1000 \\leq p \\leq 1000$).\n\n### Output\n\nIf it is impossible to represent $n$ as the sum of any number of $p$-binary numbers, print a single integer $-1$. Otherwise, print the smallest possible number of summands.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n24 0\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n24 1\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\n24 -1\n\nOutput:\n4\n```\n\n**Example 4**\n\n```text\nInput:\n4 -7\n\nOutput:\n2\n```\n\n**Example 5**\n\n```text\nInput:\n1 1\n\nOutput:\n-1\n```\n\n### Note\n\n$0$-binary numbers are just regular binary powers, thus in the first sample case we can represent $24 = (2^4 + 0) + (2^3 + 0)$.\n\nIn the second sample case, we can represent $24 = (2^4 + 1) + (2^2 + 1) + (2^0 + 1)$.\n\nIn the third sample case, we can represent $24 = (2^4 - 1) + (2^2 - 1) + (2^2 - 1) + (2^2 - 1)$. Note that repeated summands are allowed.\n\nIn the fourth sample case, we can represent $4 = (2^4 - 7) + (2^1 - 7)$. Note that the second summand is negative, which is allowed.\n\nIn the fifth sample case, no representation is possible.\n"
+}

@@ -105,7 +105,21 @@
         "cpp",
         "java",
         "sql",
-        "scheme"
+        "scheme",
+        "rust",
+        "go",
+        "typescript",
+        "lua",
+        "ruby",
+        "php",
+        "pascal",
+        "fortran",
+        "haskell",
+        "nasm",
+        "riscv",
+        "ocaml",
+        "perl",
+        "bash"
        ]
       }
      },
@@ -116,6 +130,20 @@
        "medium",
        "hard"
       ]
+     },
+     "source": {
+      "type": "string",
+      "format": "uri"
+     },
+     "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "rating": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4000
      },
      "statement": {
       "type": "string",
@@ -188,11 +216,11 @@
            "properties": {
             "input": {
              "type": "string",
-             "maxLength": 1000000
+             "maxLength": 1048576
             },
             "output": {
              "type": "string",
-             "maxLength": 1000000
+             "maxLength": 1048576
             },
             "hidden": {
              "default": false,
@@ -210,7 +238,54 @@
           "type": "string",
           "enum": [
            "exact",
-           "unordered"
+           "unordered",
+           "ci"
+          ]
+         },
+         "checker": {
+          "anyOf": [
+           {
+            "type": "object",
+            "properties": {
+             "kind": {
+              "type": "string",
+              "const": "float"
+             },
+             "epsilon": {
+              "default": 0.000001,
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+             }
+            },
+            "required": [
+             "kind"
+            ]
+           },
+           {
+            "type": "object",
+            "properties": {
+             "kind": {
+              "type": "string",
+              "const": "testlib"
+             },
+             "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+             },
+             "timeMs": {
+              "default": 10000,
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 20000
+             }
+            },
+            "required": [
+             "kind",
+             "path"
+            ]
+           }
           ]
          }
         },
@@ -235,6 +310,191 @@
         "required": [
          "kind",
          "code"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "junit"
+         },
+         "classes": {
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "maxLength": 100,
+           "pattern": "^[A-Za-z_][A-Za-z0-9_.]*(#[A-Za-z_][A-Za-z0-9_]*)?$"
+          }
+         }
+        },
+        "required": [
+         "kind",
+         "classes"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "venus"
+         },
+         "entry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "cc": {
+          "default": false,
+          "type": "boolean"
+         },
+         "output": {
+          "type": "string",
+          "maxLength": 1048576
+         },
+         "compare": {
+          "default": "exact",
+          "type": "string",
+          "enum": [
+           "exact",
+           "ci"
+          ]
+         },
+         "maxSteps": {
+          "default": 20000,
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 100000
+         }
+        },
+        "required": [
+         "kind",
+         "entry",
+         "output"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "ctest"
+         },
+         "testFiles": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 200
+          }
+         },
+         "exclude": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 200
+          }
+         },
+         "cflags": {
+          "default": [],
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 100
+          }
+         },
+         "cases": {
+          "minItems": 1,
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "input": {
+             "type": "string",
+             "maxLength": 1048576
+            },
+            "output": {
+             "type": "string",
+             "maxLength": 1048576
+            },
+            "hidden": {
+             "default": false,
+             "type": "boolean"
+            },
+            "args": {
+             "default": [],
+             "maxItems": 10,
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+             }
+            }
+           },
+           "required": [
+            "input",
+            "output"
+           ]
+          }
+         },
+         "compare": {
+          "default": "exact",
+          "type": "string",
+          "enum": [
+           "exact",
+           "unordered",
+           "ci",
+           "contains"
+          ]
+         }
+        },
+        "required": [
+         "kind",
+         "cases"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "otest"
+         },
+         "command": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 200
+          }
+         },
+         "venus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "output": {
+          "type": "string",
+          "maxLength": 1048576
+         }
+        },
+        "required": [
+         "kind",
+         "command"
         ]
        }
       ]

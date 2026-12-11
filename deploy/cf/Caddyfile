@@ -1,0 +1,17 @@
+# HIANA 校内门 Caddyfile：hieu.hina.club 在 8443 终结 TLS、反代到本机平台 8787；8080 做 http→https 跳转。
+# 高位端口：用户级进程绑不了 80/443，路由器把外部 80→8080、443→8443 DNAT 进来。
+# 下面两个证书路径就是 deploy/cf/issue-cert.sh 里 acme.sh --install-cert 的落盘路径，签出来之前 Caddy 起不来是正常的。
+# auto_https 必须关：证书由 acme.sh 管，而且开着的话 Caddy 会去绑 :80 做自动跳转（用户级绑不了，直接起不来）。
+{
+	auto_https off
+}
+
+https://hieu.hina.club:8443 {
+	tls __HOME__/.config/hiana-door/cert/hieu.hina.club.fullchain.cer __HOME__/.config/hiana-door/cert/hieu.hina.club.key
+	reverse_proxy 127.0.0.1:8787
+}
+
+# 外部 80 经路由器 DNAT 到本机 8080；跳回标准 443（路由器再 DNAT 到 8443）
+http://hieu.hina.club:8080 {
+	redir https://hieu.hina.club{uri} 308
+}

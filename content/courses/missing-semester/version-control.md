@@ -1,4 +1,6 @@
-<!-- video: 9K8lB61dl3Y -->
+# 第 5 讲：版本控制与 Git
+
+> 原文出自 MIT CSAIL [The Missing Semester of Your CS Education（2026 版）](https://missing.csail.mit.edu/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
 
 版本控制系统（Version Control System，VCS）是用来跟踪源代码（或其他文件和文件夹集合）变更的工具。
 顾名思义，这些工具帮助我们维护变更历史；此外，它们还能促进协作。
@@ -29,12 +31,12 @@ Git 的接口确实很丑陋，但它底层的设计和思想却很优美。
 因此，我们自底向上地讲解 Git，先从数据模型讲起，之后再介绍命令行界面。
 一旦理解了数据模型，就能更好地从“命令如何操作底层数据模型”的角度来理解这些命令。
 
-# Git 的数据模型
+## Git 的数据模型
 
 Git 的精妙之处在于它经过深思熟虑的数据模型，正是这个模型使得版本控制的各种优秀特性成为可能，
 例如维护历史、支持分支以及促进协作。
 
-## 快照
+### 快照
 
 Git 把某个顶层目录下的一组文件和文件夹的历史建模为一系列快照。
 用 Git 的术语来说，文件称为“blob”，它只是一堆字节。
@@ -54,7 +56,7 @@ Git 把某个顶层目录下的一组文件和文件夹的历史建模为一系�
 
 这个顶层 tree 包含两个元素：一个 tree “foo”（它本身包含一个元素，即 blob “bar.txt”），以及一个 blob “baz.txt”。
 
-## 历史建模：关联快照
+### 历史建模：关联快照
 
 版本控制系统应该如何把快照关联起来？一种简单的模型是采用线性历史：历史就是按时间顺序排列的快照列表。
 出于很多原因，Git 并没有使用这样简单的模型。
@@ -94,7 +96,7 @@ Git 中的提交是不可变的（immutable）。
 但这并不意味着错误无法纠正；只不过，对提交历史的“编辑”实际上是创建全新的提交，
 然后更新引用（见下文）使其指向新的提交。
 
-## 用伪代码表示数据模型
+### 用伪代码表示数据模型
 
 用伪代码把 Git 的数据模型写下来，或许会很有启发：
 
@@ -116,7 +118,7 @@ type commit = struct {
 
 这是一个简洁明了的历史模型。
 
-## 对象与内容寻址
+### 对象与内容寻址
 
 “对象（object）”可以是 blob、tree 或 commit：
 
@@ -156,7 +158,7 @@ blob、tree 和 commit 以这种方式统一起来：它们都是对象。
 git is wonderful
 ```
 
-## 引用
+### 引用
 
 现在，所有快照都可以通过各自的 SHA-1 哈希值来标识。
 但这很不方便，因为人类并不擅长记住由 40 个十六进制字符组成的字符串。
@@ -188,7 +190,7 @@ def load_reference(name_or_id):
 （也就是如何设置提交的 `parents` 字段）。
 在 Git 中，“我们当前所在的位置”是一个名为“HEAD”的特殊引用。
 
-## 仓库
+### 仓库
 
 最后，我们可以（大致地）定义什么是 Git <em>仓库（repository）</em>：它就是数据 `objects` 和 `references`。
 
@@ -201,7 +203,7 @@ def load_reference(name_or_id):
 （比如这个例子中是 `git checkout master; git reset
 --hard 5d83f9e`）。
 
-# 暂存区
+## 暂存区
 
 这是另一个与数据模型相互独立的概念，但它是创建提交所用接口的一部分。
 
@@ -215,12 +217,12 @@ def load_reference(name_or_id):
 Git 通过一种叫做“暂存区（staging area）”的机制来应对这些场景，
 它允许你指定哪些修改应该包含在下一个快照中。
 
-# Git 命令行界面
+## Git 命令行界面
 
 为避免重复信息，我们不会在这份讲义中详细解释下面的各条命令。
 更多信息请参阅强烈推荐的 [Pro Git](https://git-scm.com/book/en/v2)，或者观看讲座视频。
 
-## 基础
+### 基础
 
 - `git help <command>`：获取 git 命令的帮助
 - `git init`：创建一个新的 git 仓库，数据存储在 `.git` 目录中
@@ -235,7 +237,7 @@ Git 通过一种叫做“暂存区（staging area）”的机制来应对这些�
 - `git diff <revision> <filename>`：显示某个文件在不同快照之间的差异
 - `git checkout <revision>`：更新 HEAD（如果检出的是分支，则同时更新当前分支）
 
-## 分支与合并
+### 分支与合并
 
 - `git branch`：显示分支
 - `git branch <name>`：创建分支
@@ -246,7 +248,7 @@ Git 通过一种叫做“暂存区（staging area）”的机制来应对这些�
 - `git mergetool`：使用一个好用的工具来帮助解决合并冲突
 - `git rebase`：将一组补丁变基（rebase）到新的基底上
 
-## 远程仓库
+### 远程仓库
 
 - `git remote`：列出远程仓库
 - `git remote add <name> <url>`：添加一个远程仓库
@@ -256,13 +258,13 @@ Git 通过一种叫做“暂存区（staging area）”的机制来应对这些�
 - `git pull`：等同于 `git fetch; git merge`
 - `git clone`：从远程仓库下载仓库
 
-## 撤销
+### 撤销
 
 - `git commit --amend`：编辑提交的内容/信息
 - `git reset <file>`：取消暂存某个文件
 - `git restore`：丢弃更改
 
-# Git 进阶
+## Git 进阶
 
 - `git config`：Git [高度可定制](https://git-scm.com/docs/git-config)
 - `git clone --depth=1`：浅克隆，不包含完整的版本历史
@@ -275,7 +277,7 @@ Git 通过一种叫做“暂存区（staging area）”的机制来应对这些�
 - `git worktree`：同时检出多个分支
 - `.gitignore`：[指定](https://git-scm.com/docs/gitignore)需要有意不跟踪、应被忽略的文件
 
-# 杂项
+## 杂项
 
 - <strong>图形界面</strong>：Git 有很多[图形界面客户端](https://git-scm.com/downloads/guis)。
 我们个人不用它们，而是使用命令行界面。
@@ -296,7 +298,7 @@ Git 通过一种叫做“暂存区（staging area）”的机制来应对这些�
 [GitLab](https://about.gitlab.com/) 和
 [BitBucket](https://bitbucket.org/)。
 
-# 资源
+## 资源
 
 - 强烈推荐阅读 [Pro Git](https://git-scm.com/book/en/v2)。
 既然你已经理解了数据模型，读完第 1--5 章应该就能学到熟练使用 Git 所需的大部分知识。
@@ -311,7 +313,7 @@ Scientists](https://eagain.net/articles/git-for-computer-scientists/)
 words](https://smusamashah.github.io/blog/2017/10/14/explain-git-in-simple-words)
 - [Learn Git Branching](https://learngitbranching.js.org/) 是一个基于浏览器的游戏，教你学习 Git。
 
-# 课后练习
+## 课后练习
 
 1. 如果你以前没有接触过 Git，可以试着阅读 [Pro Git](https://git-scm.com/book/en/v2) 的前几章，
    或者跟着 [Learn Git Branching](https://learngitbranching.js.org/) 之类的教程走一遍。

@@ -1,0 +1,157 @@
+{
+  "format": "hiana-exam@1",
+  "id": "mitla-exam3",
+  "course": "mitla",
+  "item": "ex3",
+  "title": "单元 3 测验（改编自 MIT 18.06SC Unit 3 考试）",
+  "source": "MIT OpenCourseWare 18.06SC 单元 3 考试（Unit 3 Exam，2011 秋季）",
+  "license": "题目 © MIT OpenCourseWare（Gilbert Strang），CC BY-NC-SA 4.0；中文改编 海纳协会，同协议",
+  "minutes": 60,
+  "pass": 0.7,
+  "certificate": false,
+  "intro": "范围：特征值与特征向量、对角化与 $A$ 的幂、对称矩阵与正定性、奇异值分解（单元 3）。\n\n- 限时 60 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 改编说明：原卷为 18.06SC 单元 3 考试（3 道大题、50 分钟、满分 100 分），本卷把每道大题改编成可直接判分的选择与多选题，考点与原卷一致；原卷全文见课程页「考试 3」条目。",
+  "sections": [
+    {
+      "title": "第 1 大题：SVD 与对角化（34 分）",
+      "intro": "基本类型一览：**奇异**（不可逆）、**对称**（$A^T = A$）、**正交**（$Q^TQ = I$）、**正定 / 半正定**（对称且特征值全正 / 全非负）、**对角**。$\\sigma_i$ 表示奇异值。",
+      "questions": [
+        {
+          "id": "q1a",
+          "type": "multi",
+          "points": 10,
+          "prompt": "如果方阵 $A$ 的 SVD 中全部 $n$ 个奇异值都等于 1（$\\Sigma = I$），那么 $A$ **一定**属于下列哪些基本类型？",
+          "choices": ["正交矩阵", "奇异矩阵", "对称矩阵", "正定或半正定矩阵"],
+          "answers": [0],
+          "explain": "$\\Sigma = I$ 说明 $A^TA = V\\Sigma^2V^T = I$，所以 $A$ 是正交矩阵（$A = U\\Sigma V^T = UV^T$，正交矩阵的乘积仍是正交矩阵）。它一定**不**奇异（$|\\det A| = 1$）；但未必对称、未必正定——例如 $A = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ 正交，却不对称（特征值还是虚数 $\\pm i$）。"
+        },
+        {
+          "id": "q1b",
+          "type": "choice",
+          "points": 8,
+          "prompt": "设 $H$ 的（标准正交的）各列是 $B$ 的特征向量：$H = \\frac12\\begin{bmatrix} 1 & 1 & -1 & -1 \\\\ 1 & -1 & -1 & 1 \\\\ 1 & 1 & 1 & 1 \\\\ 1 & -1 & 1 & -1 \\end{bmatrix}$（$H^{-1} = H^T$），$B$ 的特征值是 $\\lambda = 0, 1, 2, 3$。把 $C = (B + I)^{-1}$ 写成三个矩阵的乘积，是下列哪一个？（$\\Lambda = \\operatorname{diag}(0, 1, 2, 3)$）",
+          "choices": [
+            "$H(\\Lambda + I)^{-1}H^T$",
+            "$H(\\Lambda + I)H^T$",
+            "$H\\Lambda^{-1}H^T$",
+            "$B^{-1} + I$"
+          ],
+          "answer": 0,
+          "explain": "$B = H\\Lambda H^T$，于是 $B + I = H(\\Lambda + I)H^T$，逆矩阵就是 $C = H(\\Lambda + I)^{-1}H^T$，其中 $(\\Lambda + I)^{-1} = \\operatorname{diag}(1, \\frac12, \\frac13, \\frac14)$。$B$ 奇异（特征值含 0），不能写 $\\Lambda^{-1}$；「逆矩阵分配律」$B^{-1} + I$ 是不成立的。"
+        },
+        {
+          "id": "q1c",
+          "type": "multi",
+          "points": 8,
+          "prompt": "上题的 $B$（特征值 $0, 1, 2, 3$，特征向量标准正交）**一定**属于下列哪些基本类型？",
+          "choices": ["奇异矩阵", "对称矩阵", "半正定矩阵", "正定矩阵"],
+          "answers": [0, 1, 2],
+          "explain": "$B = H\\Lambda H^T$ 且 $H$ 正交、$\\Lambda$ 对角，所以 $B^T = H\\Lambda H^T = B$，对称；特征值全非负，半正定；特征值含 0，所以奇异、且**不**是正定。"
+        },
+        {
+          "id": "q1d",
+          "type": "multi",
+          "points": 8,
+          "prompt": "再看 $C = (B + I)^{-1}$（同上）。$C$ **一定**属于下列哪些基本类型？",
+          "choices": ["对称矩阵", "正定矩阵", "奇异矩阵", "对角矩阵"],
+          "answers": [0, 1],
+          "explain": "$C = H(\\Lambda + I)^{-1}H^T$，对称；特征值是 $1, \\frac12, \\frac13, \\frac14$，全为正，所以正定、非奇异。它一般不是对角矩阵（除非 $H$ 恰为 $I$）。"
+        }
+      ]
+    },
+    {
+      "title": "第 2 大题：特征值与矩阵的幂（33 分）",
+      "intro": "本大题关于\n\n$$A = \\begin{bmatrix} -1 & 2 & 4 \\\\ 0 & 0 & 5 \\\\ 0 & 0 & 1 \\end{bmatrix}, \\qquad A^TA = \\begin{bmatrix} 1 & -2 & -4 \\\\ -2 & 4 & 8 \\\\ -4 & 8 & 42 \\end{bmatrix}.$$",
+      "questions": [
+        {
+          "id": "q2a",
+          "type": "choice",
+          "points": 9,
+          "prompt": "$A$ 的三个特征值是？",
+          "choices": ["$-1,\\ 0,\\ 1$", "$0,\\ 1,\\ 5$", "$-1,\\ 1,\\ 4$", "$1,\\ 2,\\ 5$"],
+          "answer": 0,
+          "explain": "$A$ 是三角矩阵，特征值就是对角元 $-1, 0, 1$。对应的特征向量可取 $\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$、$\\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\end{bmatrix}$、$\\begin{bmatrix} 7 \\\\ 5 \\\\ 1 \\end{bmatrix}$，特征向量矩阵 $S$ 恰好也是上三角的。"
+        },
+        {
+          "id": "q2b",
+          "type": "choice",
+          "points": 8,
+          "prompt": "$A^{1001} = A$ 吗？",
+          "choices": [
+            "等于，因为 $(-1)^{1001} = -1$、$0^{1001} = 0$、$1^{1001} = 1$，所以 $\\Lambda^{1001} = \\Lambda$",
+            "不等于，因为 $A$ 是奇异矩阵，幂运算不适用",
+            "等于，但仅当 $A$ 对称时成立",
+            "无法确定，因为 $A$ 不可对角化"
+          ],
+          "answer": 0,
+          "explain": "$A$ 的特征值互不相同（$-1, 0, 1$），必可对角化：$A = S\\Lambda S^{-1}$。于是 $A^{1001} = S\\Lambda^{1001}S^{-1}$，而 $\\Lambda^{1001} = \\operatorname{diag}(-1, 0, 1) = \\Lambda$，所以 $A^{1001} = A$。"
+        },
+        {
+          "id": "q2c",
+          "type": "multi",
+          "points": 8,
+          "prompt": "关于同一个 $A$ 的幂与矩阵指数，下列说法**正确**的有哪些？",
+          "choices": [
+            "$A^{1000} \\ne I$（因为 $0^{1000} = 0 \\ne 1$）",
+            "$e^{At}$ 的三个对角元是 $e^{-t}$、$1$、$e^{t}$",
+            "$A$ 有 3 个线性无关的特征向量，因此可对角化",
+            "$A^{1000} = I$"
+          ],
+          "answers": [0, 1, 2],
+          "explain": "$\\Lambda^{1000} = \\operatorname{diag}(1, 0, 1) \\ne I$，所以 $A^{1000} \\ne I$（$A$ 奇异也直接否定了 $A^{1000} = I$）。$e^{At} = Se^{\\Lambda t}S^{-1}$；$S$ 与 $S^{-1}$ 都是上三角且对角元全 1，所以 $e^{At}$ 的对角元是 $e^{-t}$、$e^{0t} = 1$、$e^{t}$。三个互不相同的特征值给出 3 个线性无关的特征向量。"
+        },
+        {
+          "id": "q2d",
+          "type": "multi",
+          "points": 8,
+          "prompt": "关于 $A^TA = \\begin{bmatrix} 1 & -2 & -4 \\\\ -2 & 4 & 8 \\\\ -4 & 8 & 42 \\end{bmatrix}$，下列说法**正确**的有哪些？（不必把特征值算出来。）",
+          "choices": [
+            "有 2 个正特征值",
+            "有 1 个零特征值（$A^TA$ 奇异）",
+            "没有负特征值（$A^TA$ 半正定）",
+            "$A^TA$ 与 $A$ 的特征向量相同"
+          ],
+          "answers": [0, 1, 2],
+          "explain": "$A^TA$ 的秩等于 $A$ 的秩 $= 2$，所以有 2 个非零特征值；$A^TA$ 永远半正定，非零特征值全是正的；剩下的第 3 个特征值是 0。特征向量**不**相同：$A^TA$ 对称、特征向量可取正交组，而 $A$ 的特征向量 $(1,0,0)$、$(2,1,0)$、$(7,5,1)$ 互相不正交（例如 $A^TA(1,0,0) = (1,-2,-4)$ 不是它的倍数）。"
+        }
+      ]
+    },
+    {
+      "title": "第 3 大题：正交特征向量的展开（33 分）",
+      "intro": "设 $n \\times n$ 矩阵 $A$ 有 $n$ 个标准正交的特征向量 $q_1, \\ldots, q_n$ 和 $n$ 个**正**特征值 $\\lambda_1, \\ldots, \\lambda_n$，即 $Aq_j = \\lambda_jq_j$。任何向量 $b = c_1q_1 + c_2q_2 + \\cdots + c_nq_n$，而 $A^{-1}b = d_1q_1 + d_2q_2 + \\cdots + d_nq_n$。",
+      "questions": [
+        {
+          "id": "q3a",
+          "type": "choice",
+          "points": 11,
+          "prompt": "$A^{-1}$ 的特征值和特征向量是什么？",
+          "choices": [
+            "特征值是 $\\frac{1}{\\lambda_j}$，特征向量不变（仍是 $q_j$）",
+            "特征值是 $\\lambda_j$，特征向量不变",
+            "特征值是 $\\frac{1}{\\lambda_j}$，特征向量变成 $q_j$ 的转置",
+            "特征值是 $\\frac{1}{\\lambda_j^2}$，特征向量不变"
+          ],
+          "answer": 0,
+          "explain": "由 $Aq_j = \\lambda_jq_j$ 两边左乘 $A^{-1}$ 得 $q_j = \\lambda_jA^{-1}q_j$，即 $A^{-1}q_j = \\frac{1}{\\lambda_j}q_j$：特征向量不变，特征值取倒数。"
+        },
+        {
+          "id": "q3b",
+          "type": "choice",
+          "points": 11,
+          "prompt": "利用各 $q$ 的正交性，展开式 $b = c_1q_1 + \\cdots + c_nq_n$ 中 $c_1$ 的简便公式是？",
+          "choices": ["$q_1^Tb$", "$b$ 的第一个分量 $b_1$", "$\\lambda_1q_1^Tb$", "$q_1^Tb / \\lambda_1^2$"],
+          "answer": 0,
+          "explain": "用 $q_1^T$ 乘展开式，正交性把其余项全部消去：$q_1^Tb = c_1q_1^Tq_1 = c_1$（$q_1$ 单位长）。$c_1$ 一般不等于 $b$ 的第一个分量。"
+        },
+        {
+          "id": "q3c",
+          "type": "choice",
+          "points": 11,
+          "prompt": "同理，$A^{-1}b = d_1q_1 + \\cdots + d_nq_n$ 中 $d_1$ 的简便公式是？（可用上一问的 $c_1$。）",
+          "choices": ["$\\dfrac{c_1}{\\lambda_1}$", "$c_1\\lambda_1$", "$\\dfrac{\\lambda_1}{c_1}$", "$\\dfrac{c_1}{\\lambda_1^2}$"],
+          "answer": 0,
+          "explain": "$A^{-1}$ 把每个 $q_i$ 的系数乘上 $\\frac{1}{\\lambda_i}$，所以 $d_1 = \\frac{c_1}{\\lambda_1} = \\frac{q_1^Tb}{\\lambda_1}$。"
+        }
+      ]
+    }
+  ]
+}

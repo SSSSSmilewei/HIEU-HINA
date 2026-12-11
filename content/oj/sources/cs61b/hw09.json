@@ -1,0 +1,72 @@
+{
+ "title": "作业 9：左倾红黑树（LLRB）",
+ "intro": "官方作业 9（Homework 9: LLRBs，UC Berkeley CS61B 2026 春季）实现左倾红黑树（Left-Leaning Red-Black Tree，LLRB）。官方页面前半是长篇讲义：为什么需要平衡、红链与红节点的对应、LLRB 的四条不变量、插入后修复的三种操作（左旋、右旋、变色）以及修复向上传播的问题——写代码前值得通读。\n\n官方把作业分成三个 Task，站内一一对应三道题，分别用官方测试 `TestRedBlackTree` 的不同用例组判：直接旋转、变色、完整插入。与讲义的一个关键差别是官方声明 *for this homework, we will not be representing our LLRBs with links. Instead, we’ll be using nodes*——颜色记在**节点**上（红节点对应讲义里「来自父节点的红链」），且根节点必须是黑色（insert 已帮你把根染黑）。\n\n官方 Gradescope 的测试与骨架里的 `TestRedBlackTree.java` 相同；本作业没有站内收不了的部分。",
+ "problems": [
+  {
+   "id": "flip-colors",
+   "title": "Task 1：flipColors（变色）",
+   "titleEn": "Task 1: Color Flip",
+   "statement": "在 `src/RedBlackTree.java` 里实现 `flipColors(RBTreeNode<T> node)`：把 node 与它两个孩子共三个节点的颜色全部取反（红变黑、黑变红）。\n\n官方 javadoc：*Flips the color of node and its children. Assume that NODE has both left and right children.*\n\n这个操作对应 2-3 树里「节点分裂、中间键上浮」：颜色取反后，原来挤在一个 2-3 节点里的两个红孩子各自变黑独立，父节点变红上浮。站内判题跑官方 `TestRedBlackTree` 里与变色相关的插入用例。",
+   "statementEn": "Implement `flipColors(RBTreeNode<T> node)` in `src/RedBlackTree.java`: flip the colors of all three nodes — node and its two children (red becomes black, black becomes red).\n\nOfficial javadoc: *Flips the color of node and its children. Assume that NODE has both left and right children.*\n\nThis operation corresponds to \"a 2-3 node splits and its middle key moves up\": after the colors are flipped, the two red children that were squeezed into one 2-3 node each turn black and independent, and the parent turns red and moves up. The station judges with the insertion cases of the official `TestRedBlackTree` that involve color flipping.",
+   "hints": [
+    "节点的颜色存在布尔字段 isBlack 上；取反就是 `node.isBlack = !node.isBlack;`。",
+    "对孩子做同样的事——先取反自己，再对 left、right 各取反一次，三条赋值顺序无所谓。",
+    "方法没有返回值，直接改三个节点的字段；官方假定调用时两个孩子都在，不用判空（insert 的结构保证了这一点）。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 19 讲：红黑树",
+     "href": "/courses/cs61b/learn/lec19"
+    },
+    {
+     "label": "讨论课 8：二叉搜索树、B 树与左倾红黑树",
+     "href": "/courses/cs61b/learn/disc08"
+    }
+   ]
+  },
+  {
+   "id": "rotations",
+   "title": "Task 2：rotateRight 与 rotateLeft（旋转）",
+   "titleEn": "Task 2: Rotations",
+   "statement": "在 `src/RedBlackTree.java` 里实现两个旋转：`rotateRight(node)` 把 node 的左孩子转上来成为子树的新根，`rotateLeft(node)` 把右孩子转上来。两个方法都返回新根，并且**必须交换新旧根的颜色**。\n\n官方 javadoc：*Rotates the given node to the right. Returns the new root node of this subtree. For this implementation, make sure to swap the colors of the new root and the old root!*\n\n官方提示：*The two operations are symmetric. Should the code significantly differ?*（两个操作对称，代码不该差太多。）旋转后子树必须仍满足二叉搜索树性质。\n\n站内判题跑官方 `TestRedBlackTree` 的 `testBasicRotateRight`（直接构造子树、调 rotateRight 检查结果）以及后续的插入用例。",
+   "statementEn": "Implement the two rotations in `src/RedBlackTree.java`: `rotateRight(node)` rotates node's left child up to become the new root of the subtree, and `rotateLeft(node)` rotates the right child up. Both methods return the new root, and both **must swap the colors of the old and new roots**.\n\nOfficial javadoc: *Rotates the given node to the right. Returns the new root node of this subtree. For this implementation, make sure to swap the colors of the new root and the old root!*\n\nOfficial hint: *The two operations are symmetric. Should the code significantly differ?* (the two operations are symmetric, so the code should not differ much.) After a rotation the subtree must still satisfy the binary search tree property.\n\nThe station judges with the official `TestRedBlackTree`'s `testBasicRotateRight` (which builds a subtree directly, calls rotateRight and checks the result) and the later insertion cases.",
+   "hints": [
+    "以 rotateRight 为例：新根是 node.left；原新根的右子树挪过来挂到 node 的左边，node 整体挂到新根的右边——先在纸上把两个节点、三棵子树的新位置标清楚再写代码。",
+    "指针要双向接全：新根的 right 指向 node，node 的 left 指向原来新根的右子树；漏一半就是常见 bug。",
+    "颜色交换用临时布尔变量过一手（三行）；rotateLeft 把左右全部反过来写一遍；两个方法最后都 return 新根。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 19 讲：红黑树",
+     "href": "/courses/cs61b/learn/lec19"
+    },
+    {
+     "label": "讨论课 8：二叉搜索树、B 树与左倾红黑树",
+     "href": "/courses/cs61b/learn/disc08"
+    }
+   ]
+  },
+  {
+   "id": "insert",
+   "title": "Task 3：insert（完整插入）",
+   "titleEn": "Task 3: insert",
+   "statement": "在 `src/RedBlackTree.java` 里实现 `insertHelper(node, item)`（`insert` 官方已给：调 insertHelper 后把根染黑）。骨架的 TODO 注释把逻辑分成了五步：先处理「插入新的**红色**叶子」；然后是普通 BST 的递归下钻；回溯途中依次处理三种情况——需要左旋、需要右旋、需要变色——修复会沿递归**向上传播**，直到不再违反不变量或翻到根。\n\n官方原文：*Whenever we insert a node into a LLRB, we insert it as a red node.* 与 *Make sure to use the methods you’ve already implemented (rotateRight, rotateLeft, flipColors) to simplify the code writing.*\n\n骨架提供的 `isRed` 辅助方法（null 节点视为黑）记得用上。站内判题跑官方 `TestRedBlackTree` 的全部插入用例（testInsertSimple、testInsertFlipColor、testInsertRotateLeft、testInsertRotateRight、testInsertAllFixes、testInsertUpwardPropagation、testLeftMostInsertion）。",
+   "statementEn": "Implement `insertHelper(node, item)` in `src/RedBlackTree.java` (`insert` is already provided by the officials: it calls insertHelper and then colors the root black). The TODO comments of the skeleton divide the logic into five steps: first handle \"inserting a new **red** leaf\"; then comes the ordinary BST recursive descent; on the way back up, handle the three cases in turn — needs a left rotation, needs a right rotation, needs a color flip — and the fixes **propagate upward** along the recursion until no invariant is violated or the root is reached.\n\nOfficial text: *Whenever we insert a node into a LLRB, we insert it as a red node.* and *Make sure to use the methods you’ve already implemented (rotateRight, rotateLeft, flipColors) to simplify the code writing.*\n\nRemember to use the `isRed` helper provided by the skeleton (null nodes count as black). The station judges with all insertion cases of the official `TestRedBlackTree` (testInsertSimple, testInsertFlipColor, testInsertRotateLeft, testInsertRotateRight, testInsertAllFixes, testInsertUpwardPropagation, testLeftMostInsertion).",
+   "hints": [
+    "递归骨架：node 为 null 就返回一个新的红色叶子；否则按 compareTo 决定往左还是往右，把递归结果接回 node.left / node.right——到这里就是普通 BST 插入。",
+    "接完左右之后在同一层做三个检查（都用 isRed）：右孩子红而左孩子黑 → rotateLeft(node)；左孩子和左孩子的左孩子都红 → rotateRight(node)；两个孩子都红 → flipColors(node)。写成平行的三个 if，修复会沿递归自然向上传播。",
+    "三种检查的先后按你写的一致即可（每层至多做一到两个操作）；别动 insert 里那句 `root.isBlack = true;`；写完把 1 到 10 顺序插入、在纸上对照 TestRedBlackTree 各用例画一遍。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 19 讲：红黑树",
+     "href": "/courses/cs61b/learn/lec19"
+    },
+    {
+     "label": "编程作业 9：LLRB 树",
+     "href": "/courses/cs61b/learn/hw09"
+    }
+   ]
+  }
+ ]
+}

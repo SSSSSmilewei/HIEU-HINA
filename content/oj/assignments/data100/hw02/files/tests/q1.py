@@ -1,0 +1,67 @@
+test = {
+  'name': 'q1',
+  'points': 1,
+  'suites': [
+    {
+      'cases': [
+        {
+          'code': r"""
+sqlite> .read imdbmini.sql
+sqlite> .read q1.sql
+7633df5ce4e064547f81a30f3e8124f9
+1307ce0efe33b04d08cf722b6d4a4bfb
+d5c2f5271c023127e585a50b7ba7ed8c
+732b83cad89ce233e1e62b2efb68c8b6
+5429364d64341e455221e13d2308b39d
+8c9380e7107bc24691be6e1c8e144e90
+b8f1aa666b3bb8424000bde71a0334e5
+58d7148b494294ebbd8a6c0a43b444a8
+709b7dd51fec08c36232ac7519bd2294
+75c6b3ccd8c0fd7a4c337c7695838b4f
+6f5b1b851ae3e025b2cfa84b8b4e759a
+6d427824663d33ff720fadd86e5d934d
+ae442fbf51e37e2e2a4f20129d7c5daf
+d948d74f1f1e212063eb176db7e253f9
+2f575538e8ea1dfea38465d3004acaa0
+3e0aa4e51257c6b5d1b0618c83a35bca
+d2dfe4b9e5e6452d9ada08ac2acf622c
+af0556049021c5d10c67257ca4518256
+f4c2118f5ed92fe014aa2e5683f3ab6c
+ffac89d3bf5d7ed530e12090fc5ca365
+7819ac58c39ffd39c8d3ee17bde54094
+21b52ea5a428731b1e37380e423341dd
+641c7a23f03b212c47324f5c818b65f6
+76535c8c1654265ca5321a2d83fcdb98
+ac0017283217648d327c47cf56372ba0
+63d0e51e4b889b5a7b08f79252eb5ec5
+b93f12c3d0f7f0870cd9a418752b934b
+ab18444861d23e9c16f1c6ce52a7c02f
+5d734cf493116fb1f0a9cbc7d0dee86e
+ffb2b5ba3d0154130dffec2f300a55d1
+6580de9fa883dd4a47f21943970fa599
+ee1fa5199b57f4203dbf06cc8710058a
+4637043d67474dec4442ece889c2d8ba
+eb749eb8ccca084a24e5749a21dbadea
+e691b434ca6c15fba288521f2ec3155a
+c136d0c02c1214cea6f8898b5ceb78f6
+5d3e0120ffa1afed7eeed1e903ab3eb3
+5e2cd218fadd8f60a5d141095e5cd56d
+f2b3e3b3c9f2fd366dca95cb54813294
+e13c2389ee98bb49e6ef7091a6e3abd5
+45e2932b4cd88948edfcb1797c7524eb
+e3c822342239fbe7199985d3965909b6
+# locked
+          """,
+          'hidden': False,
+          'locked': True,
+          'multiline': False
+        }
+      ],
+      'ordered': True,
+      'scored': True,
+      'setup': '',
+      'teardown': '',
+      'type': 'sqlite'
+    }
+  ]
+}

@@ -3,8 +3,7 @@
  * 每次运行把学生的文件、只读文件和测试写进 /home/pyodide/work/<章目录>/，在那里运行。
  * 超时就结束 Worker（死循环也停得下来），下次再新建。Pyodide 和练手题用同一个版本，浏览器缓存可以共用。
  */
-
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+import { PYODIDE_URL as PYODIDE } from "../runtimes";
 
 export interface CaseFail {
   suite: number;

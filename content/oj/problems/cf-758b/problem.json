@@ -1,0 +1,410 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-758b",
+  "title": "Blown Garland",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/758/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n世界上没有什么是永恒的，Kostya 在 1 月 7 日那天看到四色彩灯串部分熄灭时明白了这一点。\n\n现在他想要更换坏掉的灯泡，但他不知道每种颜色需要准备多少灯泡。题目保证每种颜色至少有一个灯泡仍然亮着。\n\n已知彩灯串中有四种颜色的灯泡：红色、蓝色、黄色和绿色。彩灯串的排列如下：任意连续的四个灯泡中，不会出现相同颜色的灯泡。例如，彩灯串可能是“RYBGRYBGRY”、“YBGRYBGRYBG”、“BGRYB”，但不可能是“BGRYG”、“YBGRYBYGR”或“BGYBGY”。字母代表颜色：'R' 表示红色，'B' 表示蓝色，'Y' 表示黄色，'G' 表示绿色。\n\n根据每种颜色至少有一个工作灯泡的信息，计算每种颜色坏掉的灯泡数量。\n\n### 输入格式\n\n第一行包含一个字符串 $s$（$4 \\leq |s| \\leq 100$），描述彩灯串，第 $i$ 个字符表示从彩灯串起始的第 $i$ 个灯泡的颜色：\n\n- 'R' — 红色灯泡，\n- 'B' — 蓝色灯泡，\n- 'Y' — 黄色灯泡，\n- 'G' — 绿色灯泡，\n- '!' — 坏掉的灯泡。\n\n字符串 $s$ 不包含上述五种字符以外的其他字符。\n\n保证在给定的字符串中，'R'、'B'、'Y'、'G' 四个字母每个至少出现一次。\n\n保证字符串 $s$ 是一串有部分灯泡熄灭的合法彩灯串，也就是说，比如“GRBY!!!B”不会出现在输入数据中。\n\n### 输出格式\n\n仅输出一行，包含四个整数 $k_r, k_b, k_y, k_g$，分别表示坏掉的红色、蓝色、黄色和绿色灯泡的数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nRYBGRYBGR\n\n输出：\n0 0 0 0\n```\n\n**样例 2**\n\n```text\n输入：\n!RGYB\n\n输出：\n0 1 0 0\n```\n\n**样例 3**\n\n```text\n输入：\n!!!!YGRB\n\n输出：\n1 1 1 1\n```\n\n**样例 4**\n\n```text\n输入：\n!GB!RG!Y!\n\n输出：\n2 1 1 0\n```\n\n### 说明/提示\n\n在第一个示例中没有坏掉的灯泡。\n\n在第二个示例中，显然有一个蓝色灯泡坏掉了，因为根据题意，不可能有其他颜色的灯泡在其位置。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "RYBGRYBGR",
+        "output": "0 0 0 0",
+        "hidden": false
+      },
+      {
+        "input": "!RGYB",
+        "output": "0 1 0 0",
+        "hidden": false
+      },
+      {
+        "input": "!!!!YGRB",
+        "output": "1 1 1 1",
+        "hidden": false
+      },
+      {
+        "input": "!GB!RG!Y!",
+        "output": "2 1 1 0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation",
+    "number theory"
+  ],
+  "statementEn": "Nothing is eternal in the world, Kostya understood it on the 7-th of January when he saw partially dead four-color garland.\n\nNow he has a goal to replace dead light bulbs, however he doesn't know how many light bulbs for each color are required. It is guaranteed that for each of four colors at least one light is working.\n\nIt is known that the garland contains light bulbs of four colors: red, blue, yellow and green. The garland is made as follows: if you take any four consecutive light bulbs then there will not be light bulbs with the same color among them. For example, the garland can look like \"RYBGRYBGRY\", \"YBGRYBGRYBG\", \"BGRYB\", but can not look like \"BGRYG\", \"YBGRYBYGR\" or \"BGYBGY\". Letters denote colors: 'R' — red, 'B' — blue, 'Y' — yellow, 'G' — green.\n\nUsing the information that for each color at least one light bulb still works count the number of dead light bulbs of each four colors.\n\n### Input\n\nThe first and the only line contains the string s (4 ≤ |s| ≤ 100), which describes the garland, the i-th symbol of which describes the color of the i-th light bulb in the order from the beginning of garland:\n\n- 'R' — the light bulb is red,\n- 'B' — the light bulb is blue,\n- 'Y' — the light bulb is yellow,\n- 'G' — the light bulb is green,\n- '!' — the light bulb is dead.\n\nThe string s can not contain other symbols except those five which were described.\n\nIt is guaranteed that in the given string at least once there is each of four letters 'R', 'B', 'Y' and 'G'.\n\nIt is guaranteed that the string s is correct garland with some blown light bulbs, it means that for example the line \"GRBY!!!B\" can not be in the input data.\n\n### Output\n\nIn the only line print four integers kr, kb, ky, kg — the number of dead light bulbs of red, blue, yellow and green colors accordingly.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nRYBGRYBGR\n\nOutput:\n0 0 0 0\n```\n\n**Example 2**\n\n```text\nInput:\n!RGYB\n\nOutput:\n0 1 0 0\n```\n\n**Example 3**\n\n```text\nInput:\n!!!!YGRB\n\nOutput:\n1 1 1 1\n```\n\n**Example 4**\n\n```text\nInput:\n!GB!RG!Y!\n\nOutput:\n2 1 1 0\n```\n\n### Note\n\nIn the first example there are no dead light bulbs.\n\nIn the second example it is obvious that one blue bulb is blown, because it could not be light bulbs of other colors on its place according to the statements.\n"
+}

@@ -4,22 +4,22 @@
  "id": "lab09",
  "title": "实验 9：解释器",
  "semester": "sp26",
- "language": "en",
+ "language": "zh",
  "source": "https://cs61a.org/lab/lab09/",
- "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
  "item": "lab09",
  "repoDir": "lab/lab09",
- "intro": "",
+ "intro": "这次实验扩展 Calculator 解释器：Calculator 是课程自造的一门小语言，可以看作 Scheme 的子集，这组题也是后面的 Scheme 解释器项目的缩影，要给它添加新过程 `//`、新特殊形式 `and`，并用 `define` 保存值。第 1 题是「预测输出」题，先逐行填好答案再提交；其余是写代码题，在作业台编辑器里完成后提交，由官方测试判对错。",
  "problems": [
   {
    "id": "using_link",
-   "title": "Using Link",
+   "title": "使用 Link",
    "titleEn": "Using Link",
    "kind": "wwpd",
    "languages": [
     "python"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nAnswer the following questions about a `Link` instance representing the Calculator expression `(+ (- 2 4) 6 8)`.\n",
+   "statement": "一个 `Link` 实例表示着 Calculator 表达式 `(+ (- 2 4) 6 8)`，请回答关于它的下列问题。\n",
    "statementEn": "Answer the following questions about a `Link` instance representing the Calculator expression `(+ (- 2 4) 6 8)`.\n",
    "editable": [
     "lab09.py"
@@ -108,13 +108,13 @@
   },
   {
    "id": "floor_div",
-   "title": "New Procedure",
+   "title": "新过程",
    "titleEn": "New Procedure",
    "kind": "function",
    "languages": [
     "python"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nAdd the `//` operation to Calculator, a floor-division procedure such that `(// dividend divisor)` returns the result of dividing `dividend` by `divisor`, ignoring the remainder (`dividend // divisor` in Python). Handle multiple inputs as illustrated in the following example: `(// dividend divisor1 divisor2 divisor3)` evaluates to `(((dividend // divisor1) // divisor2) // divisor3)` in Python. Assume every call to `//` has at least two arguments.\n\n*Hint:* You will need to modify both the `calc_eval` and `floor_div` methods for this question!\n\n```\ncalc> (// 1 1)\n1\ncalc> (// 5 2)\n2\ncalc> (// 28 (+ 1 1) 1)\n14\n```\n\n*Hint:* Make sure that every element in a `Link` (the operator and all operands) will be `calc_eval`-uated once so that we can correctly apply the relevant Python operator to operands!\n",
+   "statement": "给 Calculator 添加 `//` 运算：这是一个向下取整的除法过程，`(// dividend divisor)` 返回 `dividend` 除以 `divisor`、舍弃余数后的结果（即 Python 里的 `dividend // divisor`）。多个输入也要能处理，如下例所示：`(// dividend divisor1 divisor2 divisor3)` 求值的结果相当于 Python 里的 `(((dividend // divisor1) // divisor2) // divisor3)`。可以假设每次调用 `//` 时都至少有两个参数。\n\n*提示*：这道题需要同时修改 `calc_eval` 和 `floor_div` 两个方法！\n\n```\ncalc> (// 1 1)\n1\ncalc> (// 5 2)\n2\ncalc> (// 28 (+ 1 1) 1)\n14\n```\n\n*提示*：请确保 `Link` 里的每个元素（运算符和所有操作数）都恰好被 `calc_eval` 求值一次，这样才能把相应的 Python 运算符正确地作用到操作数上！\n",
    "statementEn": "Add the `//` operation to Calculator, a floor-division procedure such that `(// dividend divisor)` returns the result of dividing `dividend` by `divisor`, ignoring the remainder (`dividend // divisor` in Python). Handle multiple inputs as illustrated in the following example: `(// dividend divisor1 divisor2 divisor3)` evaluates to `(((dividend // divisor1) // divisor2) // divisor3)` in Python. Assume every call to `//` has at least two arguments.\n\n*Hint:* You will need to modify both the `calc_eval` and `floor_div` methods for this question!\n\n```\ncalc> (// 1 1)\n1\ncalc> (// 5 2)\n2\ncalc> (// 28 (+ 1 1) 1)\n14\n```\n\n*Hint:* Make sure that every element in a `Link` (the operator and all operands) will be `calc_eval`-uated once so that we can correctly apply the relevant Python operator to operands!\n",
    "editable": [
     "lab09.py"
@@ -130,13 +130,13 @@
   },
   {
    "id": "eval_and",
-   "title": "New Form",
+   "title": "新形式",
    "titleEn": "New Form",
    "kind": "function",
    "languages": [
     "python"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nAdd `and` expressions to our Calculator interpreter as well as introduce the Scheme boolean values `#t` and `#f`, represented as Python `True` and `False`. The examples below assumes conditional operators (e.g. `<`, `>`, `=`, etc) have already been implemented, but you do not have to worry about them for this question.\n\n```\ncalc> (and (= 1 1) 3)\n3\ncalc> (and (+ 1 0) (< 1 0) (/ 1 0))\n#f\ncalc> (and #f (+ 1 0))\n#f\ncalc> (and 0 1 (+ 5 1)) ; 0 is a true value in Scheme!\n6\n```\n\nIn a call expression, we first evaluate the operator, then evaluate the operands, and finally apply the procedure to its arguments (just like you did for `floor_div` in the previous question). However, we cannot evaluate `and` expressions the same way we evaluate call expressions. Since `and` is a special form that short circuits on the first false argument, we need to add special logic so that we don't always evaluate all of the sub-expressions.\n\n**Important**: To check whether some `val` is a false value in Scheme, use `val is scheme_f` rather than `val == scheme_f` because in Python `0 == False` but `0 is not False` (crazy, right!).\n",
+   "statement": "给我们的 Calculator 解释器添加 `and` 表达式，同时引入 Scheme 的布尔值 `#t` 和 `#f`，它们分别用 Python 的 `True` 和 `False` 表示。下面的例子假定条件运算符（如 `<`、`>`、`=` 等）已经实现好，但本题不需要你操心它们。\n\n```\ncalc> (and (= 1 1) 3)\n3\ncalc> (and (+ 1 0) (< 1 0) (/ 1 0))\n#f\ncalc> (and #f (+ 1 0))\n#f\ncalc> (and 0 1 (+ 5 1)) ; 0 is a true value in Scheme!\n6\n```\n\n在调用表达式里，我们先求值运算符，再求值各个操作数，最后把过程应用到参数上（就像你在上一题里为 `floor_div` 所做的那样）。但 `and` 表达式不能按调用表达式的方式来求值：`and` 是一种特殊形式，遇到第一个为假的参数就会短路，所以需要添加专门的逻辑，让我们不必总是把所有子表达式都求值一遍。\n\n**重要**：要判断某个值 `val` 在 Scheme 里是不是假值，用 `val is scheme_f`，不要用 `val == scheme_f`，因为在 Python 里 `0 == False` 但 `0 is not False`（是不是很离谱！）。\n",
    "statementEn": "Add `and` expressions to our Calculator interpreter as well as introduce the Scheme boolean values `#t` and `#f`, represented as Python `True` and `False`. The examples below assumes conditional operators (e.g. `<`, `>`, `=`, etc) have already been implemented, but you do not have to worry about them for this question.\n\n```\ncalc> (and (= 1 1) 3)\n3\ncalc> (and (+ 1 0) (< 1 0) (/ 1 0))\n#f\ncalc> (and #f (+ 1 0))\n#f\ncalc> (and 0 1 (+ 5 1)) ; 0 is a true value in Scheme!\n6\n```\n\nIn a call expression, we first evaluate the operator, then evaluate the operands, and finally apply the procedure to its arguments (just like you did for `floor_div` in the previous question). However, we cannot evaluate `and` expressions the same way we evaluate call expressions. Since `and` is a special form that short circuits on the first false argument, we need to add special logic so that we don't always evaluate all of the sub-expressions.\n\n**Important**: To check whether some `val` is a false value in Scheme, use `val is scheme_f` rather than `val == scheme_f` because in Python `0 == False` but `0 is not False` (crazy, right!).\n",
    "editable": [
     "lab09.py"
@@ -152,13 +152,13 @@
   },
   {
    "id": "eval_define",
-   "title": "Saving Values",
+   "title": "保存值",
    "titleEn": "Saving Values",
    "kind": "function",
    "languages": [
     "python"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nImplement a `define` special form that binds values to symbols. This should work like `define` in Scheme: `(define <symbol> <expression>)` first evaluates the `expression`, then binds the `symbol` to the value of `expression`. The whole `define` expression evaluates to the `symbol`. Here's an example to illustrate:\n\n```\ncalc> (define a 1)\na\ncalc> a\n1\n```\n\nThis is a more involved change. Here are the 4 steps involved:\n\n1. Add a `bindings` dictionary that will store the symbols and correspondings values (done for you).\n2. Identify when the define form is given to `calc_eval` (done for you).\n3. Modify `calc_eval` to allow the lookup of symbols in `bindings` and get their values.\n4. Write the function `eval_define` which adds the defined symbol and its value to the bindings dictionary.\n",
+   "statement": "实现 `define` 特殊形式，把值绑定到符号上。它的工作方式应和 Scheme 里的 `define` 一样：`(define <symbol> <expression>)` 先对 `expression` 求值，再把 `symbol` 绑定到 `expression` 的值上。整个 `define` 表达式的求值结果是这个 `symbol`。下面是一个说明用的例子：\n\n```\ncalc> (define a 1)\na\ncalc> a\n1\n```\n\n这个改动的工程量更大一些，一共分 4 步：\n\n1. 添加一个 `bindings` 字典，用来存放符号和对应的值（已为你完成）。\n2. 识别出 `calc_eval` 收到的是 define 形式（已为你完成）。\n3. 修改 `calc_eval`，让它能在 `bindings` 里查找符号并取出它们的值。\n4. 编写函数 `eval_define`，把被定义的符号和它的值加进 bindings 字典。\n",
    "statementEn": "Implement a `define` special form that binds values to symbols. This should work like `define` in Scheme: `(define <symbol> <expression>)` first evaluates the `expression`, then binds the `symbol` to the value of `expression`. The whole `define` expression evaluates to the `symbol`. Here's an example to illustrate:\n\n```\ncalc> (define a 1)\na\ncalc> a\n1\n```\n\nThis is a more involved change. Here are the 4 steps involved:\n\n1. Add a `bindings` dictionary that will store the symbols and correspondings values (done for you).\n2. Identify when the define form is given to `calc_eval` (done for you).\n3. Modify `calc_eval` to allow the lookup of symbols in `bindings` and get their values.\n4. Write the function `eval_define` which adds the defined symbol and its value to the bindings dictionary.\n",
    "editable": [
     "lab09.py"

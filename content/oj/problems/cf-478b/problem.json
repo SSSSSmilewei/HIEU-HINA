@@ -1,0 +1,210 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-478b",
+  "title": "Random Teams",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/478/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n有 $n$ 名参赛者被划分为 $m$ 支队伍，每支队伍至少有一名参赛者。比赛结束后，同一支队伍中的每一对参赛者都成为了朋友。\n\n你的任务是编写一个程序，求出比赛结束后最多和最少可能结成的朋友对数。\n\n### 输入格式\n\n输入包含一行，包含两个用单个空格分隔的整数 $n$ 和 $m$（$1 \\le m \\le n \\le 10^{9}$），分别表示参赛者人数和队伍数。\n\n### 输出格式\n\n输出一行，包含两个整数，分别表示最少和最多可能结成的朋友对数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 1\n\n输出：\n10 10\n```\n\n**样例 2**\n\n```text\n输入：\n3 2\n\n输出：\n1 1\n```\n\n**样例 3**\n\n```text\n输入：\n6 3\n\n输出：\n3 6\n```\n\n### 说明/提示\n\n在第一个样例中，所有参赛者都在同一个队伍中，所以正好有十对朋友。\n\n在第二个样例中，无论如何分配，总有一支队伍有两名参赛者，另一支队伍有一名参赛者。因此，结成的朋友对数总是为一。\n\n在第三个样例中，最小的朋友对数可以通过将所有参赛者分别分到两人一队的队伍中实现，最大的朋友对数可以通过将参赛者分为 $1$、$1$ 和 $4$ 人的队伍实现。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 1",
+        "output": "10 10",
+        "hidden": false
+      },
+      {
+        "input": "3 2",
+        "output": "1 1",
+        "hidden": false
+      },
+      {
+        "input": "6 3",
+        "output": "3 6",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "combinatorics",
+    "greedy",
+    "math"
+  ],
+  "statementEn": "n participants of the competition were split into m teams in some manner so that each team has at least one participant. After the competition each pair of participants from the same team became friends.\n\nYour task is to write a program that will find the minimum and the maximum number of pairs of friends that could have formed by the end of the competition.\n\n### Input\n\nThe only line of input contains two integers n and m, separated by a single space (1 ≤ m ≤ n ≤ 109) — the number of participants and the number of teams respectively.\n\n### Output\n\nThe only line of the output should contain two integers kmin and kmax — the minimum possible number of pairs of friends and the maximum possible number of pairs of friends respectively.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 1\n\nOutput:\n10 10\n```\n\n**Example 2**\n\n```text\nInput:\n3 2\n\nOutput:\n1 1\n```\n\n**Example 3**\n\n```text\nInput:\n6 3\n\nOutput:\n3 6\n```\n\n### Note\n\nIn the first sample all the participants get into one team, so there will be exactly ten pairs of friends.\n\nIn the second sample at any possible arrangement one team will always have two participants and the other team will always have one participant. Thus, the number of pairs of friends will always be equal to one.\n\nIn the third sample minimum number of newly formed friendships can be achieved if participants were split on teams consisting of 2 people, maximum number can be achieved if participants were split on teams of 1, 1 and 4 people.\n"
+}

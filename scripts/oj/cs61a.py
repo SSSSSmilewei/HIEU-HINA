@@ -2,18 +2,16 @@
 
     python3 -I scripts/oj/cs61a.py <cs61a-spring-2026 存档目录> lab01 [hw01 ...]
     python3 -I scripts/oj/cs61a.py <存档目录> --all
-    python3 -I scripts/oj/cs61a.py --fa20 <CS61A-CN 目录> --all
 
-两个来源，同一个课程条目可以有两个版本，做题时可以切换（像视频换源）：
-- 2026 春季（默认）：github.com/lr2933/cs61a-spring-2026（学员整理的 UC Berkeley CS 61A 2026 春季课程网站存档），英文原文，
-  中文由我们翻译，放在 content/oj/sources/cs61a/zh/<作业>.json；
-- 2020 秋季（--fa20）：github.com/chillyhigh/CS61A-CN（2020 秋季课程网站镜像，带社区中文翻译，MIT 许可），
-  每个作业目录有中文 index.html、英文 EN.html 和起始代码 zip。作业编号加前缀 fa20-，按主题对应到 2026 春季的课程条目。
+来源（2026 春季，唯一版本；2020 秋季版已按 12-06 负责人决定下线）：
+github.com/lr2933/cs61a-spring-2026（学员整理的 UC Berkeley CS 61A 2026 春季课程网站存档），英文原文，
+中文由我们翻译，放在 content/oj/sources/cs61a/zh/<作业>.json。
 每份作业：
 - 起始代码：<类型>/<作业>/<作业>.zip 原样解压（不要 ok 客户端本身）；
 - 题目：<类型>/<作业>/index.html 里每个「Qn: 标题」小节，要有 `python3 ok -q <问题名>` 才算一道 OJ 题；
   题面里官方藏起来的解答（<solution>、.solution）一律去掉；
-- 中文：content/oj/sources/cs61a/zh/<作业>.json（人工或 AI 翻译后人工核对），没有的题先用英文原文并注明。
+- 中文：content/oj/sources/cs61a/zh/<作业>.json（机器翻译后人工核对），没有的题先用英文原文并注明。
+  题面的 statement（中文）与 statementEn（英文原文）段落一一对应，前端按「上英下中」逐段渲染。
 输出 content/oj/assignments/cs61a/<作业>/assignment.json 和 files/。重复运行结果相同。
 """
 import html
@@ -33,14 +31,7 @@ OUT = os.path.join(ROOT, "content", "oj", "assignments", "cs61a")
 ZH = os.path.join(ROOT, "content", "oj", "sources", "cs61a", "zh")
 SEMESTER = "sp26"
 SITE = "https://cs61a.org"
-LICENSE = "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会"
-FA20_SITE = "https://inst.eecs.berkeley.edu/~cs61a/fa20"
-FA20_LICENSE = "题目、起始代码与测试 © UC Berkeley CS 61A（2020 秋季）；中文翻译来自 github.com/chillyhigh/CS61A-CN（MIT 许可）。仅供协会内部学习交流"
-# 2020 秋季作业 → 2026 春季课程条目（按主题对应）。期中复习（lab03、lab09）和 Scheme（hw06）不收
-FA20_ITEM = {
-    "lab01": "lab01", "lab02": "lab02", "lab04": "lab03", "lab05": "lab04", "lab06": "lab05", "lab07": "lab06", "lab08": "lab07",
-    "hw01": "hw01", "hw02": "hw03", "hw03": "hw04", "hw04": "hw05", "hw05": "hw06",
-}
+LICENSE = "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）"
 CJK = re.compile(r"[\u4e00-\u9fff]")
 KINDS = {"lab": "lab", "hw": "hw", "disc": "disc", "proj": "proj"}
 PROJECTS = ["hog", "cats", "ants", "scheme"]
@@ -247,7 +238,7 @@ def src_for_test(srcs, test_src):
 TUTOR = re.compile(r'src="https://pythontutor\.com/[^"]*?[#?&]code=([^&"]+)')
 
 
-def env_problem(title, frag, base, taken):
+def env_problem(title, frag, base, taken, zh_q=None):
     """「画环境图」的题：程序在 PythonTutor 嵌入地址的 code= 参数里 → 环境图题（判题服务实际运行后逐帧比对）"""
     m = TUTOR.search(html.unescape(frag))
     if not m:
@@ -259,13 +250,14 @@ def env_problem(title, frag, base, taken):
     while pid in taken:
         pid += "-2"
     en = to_md(frag, base)
+    t = zh_q or {}
     return {
         "id": pid,
-        "title": f"环境图：{title}"[:80],
+        "title": t.get("title") or f"环境图：{title}"[:80],
         "titleEn": title[:80],
         "kind": "envdiagram",
         "languages": ["python"],
-        "statement": UNTRANSLATED + en,
+        "statement": t.get("statement") or (UNTRANSLATED + en),
         "statementEn": en,
         "editable": [],
         "tests": {"kind": "envdiagram", "code": code},
@@ -281,16 +273,7 @@ def ok_questions(frag):
     return out
 
 
-def page_title(page):
-    """2020 秋季镜像的标题是「实验2: 高阶函数 Lab 2: ...」，取中文部分并统一写法"""
-    m = re.search(r"<h1>(.*?)</h1>", page, re.S)
-    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
-    t = re.split(r"\s+(?:Lab|Homework)\s+\d", t)[0]
-    m = re.match(r"(实验|作业)\s*(\d+)\s*[:：]\s*(.+)", t)
-    return f"{m.group(1)} {int(m.group(2))}：{m.group(3).strip()}" if m else t
-
-
-def build(src, aid, fa20=False, kind=None):
+def build(src, aid, kind=None):
     """kind 为 proj 时是项目（hog、cats、ants、scheme）：按 Problem 分题，题与题共用同一份代码，可改的是 ok 配置里的全部源文件"""
     project = kind == "proj"
     kind = kind or re.match(r"[a-z]+", aid).group(0)
@@ -299,26 +282,16 @@ def build(src, aid, fa20=False, kind=None):
     files = read_zip(os.path.join(folder, f"{aid}.zip"))
     okfile = next(p for p in files if p.endswith(".ok") and "/" not in p)
     ok = json.loads(files[okfile])
-    out_id = f"fa20-{aid}" if fa20 else aid
+    out_id = aid
     zh_path = os.path.join(ZH, f"{out_id}.json")
     zh = json.load(open(zh_path, encoding="utf-8")) if os.path.exists(zh_path) else {}
     zq = zh.get("problems", {})
-    if fa20:
-        base = f"{FA20_SITE}/{KINDS[kind]}/{aid}"
-        en_path = os.path.join(folder, "EN.html")
-        en_sections = {}
-        if os.path.exists(en_path):
-            for _, t_en, f_en in sections(open(en_path, encoding="utf-8").read()):
-                qs = ok_questions(f_en)
-                if qs:
-                    en_sections[qs[0]] = (t_en, f_en)
-    else:
-        base = f"{SITE}/{KINDS[kind]}/{aid}"
+    base = f"{SITE}/{KINDS[kind]}/{aid}"
     problems = []
     for n, title, frag in sections(page):
         qs = ok_questions(frag)
         if not qs:
-            ep = None if fa20 else env_problem(title, frag, base, {p["id"] for p in problems})
+            ep = env_problem(title, frag, base, {p["id"] for p in problems}, zq.get(title.lower()))
             if ep:
                 problems.append(ep)
             continue
@@ -326,20 +299,10 @@ def build(src, aid, fa20=False, kind=None):
         if "survey" in q:
             continue  # 问卷（要填官方表单拿口令），不是题
         t = zq.get(q, {})
-        if fa20:
-            md = to_md(frag, base)
-            title_en, frag_en = en_sections.get(q, (title, frag))
-            en = to_md(frag_en, base)
-            # 有中文，或者去掉代码后没有英文句子（只有代码的题面不用翻译）
-            prose = re.sub(r"```.*?```|`[^`]*`", "", md, flags=re.S)
-            translated = len(CJK.findall(md)) >= 10 or not re.search(r"[A-Za-z]{2,}(?: [A-Za-z]{2,}){3}", prose)
-            statement = t.get("statement") or (md if translated else UNTRANSLATED + en)
-            title_zh = t.get("title") or re.sub(r"^WWPD:\s*", "预测输出：", title)
-        else:
-            title_en = title
-            en = to_md(frag, base)
-            statement = t.get("statement") or (UNTRANSLATED + en)
-            title_zh = t.get("title") or title_en
+        title_en = title
+        en = to_md(frag, base)
+        statement = t.get("statement") or (UNTRANSLATED + en)
+        title_zh = t.get("title") or title_en
         k = question_kind(files, q)
         concept_first = None
         if project:
@@ -375,12 +338,15 @@ def build(src, aid, fa20=False, kind=None):
             p["unlock"] = unlock_items(files[f"tests/{q}.py"], only={"concept"} if project else None)
         if concept_first:
             problems.append({
-                **{key: p[key] for key in ("languages", "statementEn")},
+                **{key: p[key] for key in ("languages",)},
                 "id": f"{p['id']}-concept",
                 "title": f"{p['title']} · 先回答几个问题"[:80],
                 "titleEn": f"{title_en} · Understanding"[:80],
                 "kind": "wwpd",
                 "statement": "动手写代码之前，先回答几道理解题，确认读懂了题目要求（官方 ok 要求先「解锁」这些题才能跑测试）。题目说明见下一道题。\n",
+                "statementEn": ("Before writing code, answer a few understanding questions to make sure you have read "
+                                 "the problem correctly (the official ok requires \"unlocking\" them before running the tests). "
+                                 "The problem statement is in the next problem.\n"),
                 "editable": p["editable"],
                 "tests": {"kind": "ok", "question": " ".join(qs)},
                 "unlock": concept_first,
@@ -397,13 +363,13 @@ def build(src, aid, fa20=False, kind=None):
         "format": "hiana-assignment@1",
         "course": "cs61a",
         "id": out_id,
-        "title": zh.get("title") or (page_title(page) if fa20 else course_item_title(f"proj-{aid}" if project else aid)) or ok.get("name", aid),
-        "semester": "fa20" if fa20 else SEMESTER,
+        "title": zh.get("title") or course_item_title(f"proj-{aid}" if project else aid) or ok.get("name", aid),
+        "semester": SEMESTER,
         "language": "zh" if untranslated * 2 < len(problems) else "en",
         "source": f"{base}/",
-        "license": FA20_LICENSE if fa20 else LICENSE,
-        "item": FA20_ITEM[aid] if fa20 else f"proj-{aid}" if project else aid,
-        "repoDir": f"fa20/{KINDS[kind]}/{aid}" if fa20 else f"{KINDS[kind]}/{aid}",
+        "license": LICENSE,
+        "item": f"proj-{aid}" if project else aid,
+        "repoDir": f"{KINDS[kind]}/{aid}",
         "intro": zh.get("intro", ""),
         "problems": problems,
     }
@@ -474,7 +440,8 @@ def course_item_title(item):
 
 def build_disc(src, aid):
     """讨论课（2026 春季）：没有 zip 和 ok 测试。每道写代码的题，起始代码在页面的 activateEditor('…') 里，
-    自带 doctest；一题一个文件，补一个 .ok 配置，就能和 lab 一样判。解答页的官方解答和提示 → explain、hints（通过后才显示讲解）。"""
+    自带 doctest；一题一个文件，补一个 .ok 配置，就能和 lab 一样判。解答页的官方解答和提示 → explain、hints（通过后才显示讲解）。
+    中文翻译在 content/oj/sources/cs61a/zh/<aid>.json，按题目的 editor 名字（也是过程名）对应。"""
     folder = os.path.join(src, "disc", aid)
     page = open(os.path.join(folder, "index.html"), encoding="utf-8").read()
     sol_path = os.path.join(src, "disc", f"sol-{aid}", "index.html")
@@ -485,11 +452,14 @@ def build_disc(src, aid):
             if m:
                 sol[m.group(3)] = frag
     base = f"{SITE}/disc/{aid}"
+    zh_path = os.path.join(ZH, f"{aid}.json")
+    zh = json.load(open(zh_path, encoding="utf-8")) if os.path.exists(zh_path) else {}
+    zq = zh.get("problems", {})
     files, problems = {}, []
     for n, title_en, frag in sections(page):
         m = EDITOR.search(frag)
         if not m:
-            ep = env_problem(title_en, frag, base, {p["id"] for p in problems})
+            ep = env_problem(title_en, frag, base, {p["id"] for p in problems}, zq.get(title_en.lower()))
             if ep:
                 problems.append(ep)
             continue
@@ -506,13 +476,14 @@ def build_disc(src, aid):
             files[HELPERS] = helpers_source(src)
         files[path] = code.rstrip() + "\n"
         en = to_md(frag, base)
+        t = zq.get(name, {})
         p = {
             "id": name if re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name) else name.lower().replace("_", "-"),
-            "title": title_en[:80],
+            "title": t.get("title") or title_en[:80],
             "titleEn": title_en[:80],
             "kind": "function",
             "languages": ["python"],
-            "statement": UNTRANSLATED + en,
+            "statement": t.get("statement") or (UNTRANSLATED + en),
             "statementEn": en,
             "editable": [path],
             "focus": {"file": path, "symbol": name},
@@ -562,26 +533,20 @@ def build_disc(src, aid):
 
 def main():
     args = sys.argv[1:]
-    fa20 = args[:1] == ["--fa20"]
-    if fa20:
-        args = args[1:]
     src, names = args[0], args[1:]
     if names == ["--all"]:
-        if fa20:
-            names = list(FA20_ITEM)
-        else:
-            names = []
-            for kind in ("lab", "hw", "disc"):
-                d = os.path.join(src, kind)
-                names += sorted(n for n in os.listdir(d) if re.fullmatch(rf"{kind}\d+", n) and (kind == "disc" or os.path.exists(os.path.join(d, n, f"{n}.zip"))))
-            names += [p for p in PROJECTS if os.path.exists(os.path.join(src, "proj", p, f"{p}.zip"))]
+        names = []
+        for kind in ("lab", "hw", "disc"):
+            d = os.path.join(src, kind)
+            names += sorted(n for n in os.listdir(d) if re.fullmatch(rf"{kind}\d+", n) and (kind == "disc" or os.path.exists(os.path.join(d, n, f"{n}.zip"))))
+        names += [p for p in PROJECTS if os.path.exists(os.path.join(src, "proj", p, f"{p}.zip"))]
     for aid in names:
-        if aid in PROJECTS and not fa20:
+        if aid in PROJECTS:
             build(src, aid, kind="proj")
-        elif aid.startswith("disc") and not fa20:
+        elif aid.startswith("disc"):
             build_disc(src, aid)
         else:
-            build(src, aid, fa20)
+            build(src, aid)
 
 
 if __name__ == "__main__":

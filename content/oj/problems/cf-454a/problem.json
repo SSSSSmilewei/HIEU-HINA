@@ -1,0 +1,138 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-454a",
+  "title": "Little Pony and Crystal Mine",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/454/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n暮光闪闪曾经从水晶矿获得了一块水晶。一个大小为 $n$（$n$ 是奇数且 $n>1$）的水晶，是一个 $n \\times n$ 的矩阵，其中内嵌有一个菱形。\n\n给定一个奇数 $n$，你需要画出一个大小为 $n$ 的水晶。矩阵中属于菱形的格子，用字符 \"D\" 表示，其他格子则用字符 \"\\*\" 表示。请参见示例以了解你需要绘制的内容。\n\n### 输入格式\n\n一行，一个整数 $n$（$3 \\leq n \\leq 101$，且 $n$ 是奇数）。\n\n### 输出格式\n\n输出一个 $n$ 大小的水晶。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n\n输出：\n*D*\nDDD\n*D*\n```\n\n**样例 2**\n\n```text\n输入：\n5\n\n输出：\n**D**\n*DDD*\nDDDDD\n*DDD*\n**D**\n```\n\n**样例 3**\n\n```text\n输入：\n7\n\n输出：\n***D***\n**DDD**\n*DDDDD*\nDDDDDDD\n*DDDDD*\n**DDD**\n***D***\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3",
+        "output": "*D*\nDDD\n*D*",
+        "hidden": false
+      },
+      {
+        "input": "5",
+        "output": "**D**\n*DDD*\nDDDDD\n*DDD*\n**D**",
+        "hidden": false
+      },
+      {
+        "input": "7",
+        "output": "***D***\n**DDD**\n*DDDDD*\nDDDDDDD\n*DDDDD*\n**DDD**\n***D***",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Twilight Sparkle once got a crystal from the Crystal Mine. A crystal of size n (n is odd; n > 1) is an n × n matrix with a diamond inscribed into it.\n\nYou are given an odd integer n. You need to draw a crystal of size n. The diamond cells of the matrix should be represented by character \"D\". All other cells of the matrix should be represented by character \"*\". Look at the examples to understand what you need to draw.\n\n### Input\n\nThe only line contains an integer n (3 ≤ n ≤ 101; n is odd).\n\n### Output\n\nOutput a crystal of size n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n*D*\nDDD\n*D*\n```\n\n**Example 2**\n\n```text\nInput:\n5\n\nOutput:\n**D**\n*DDD*\nDDDDD\n*DDD*\n**D**\n```\n\n**Example 3**\n\n```text\nInput:\n7\n\nOutput:\n***D***\n**DDD**\n*DDDDD*\nDDDDDDD\n*DDDDD*\n**DDD**\n***D***\n```\n\n### Note\n"
+}

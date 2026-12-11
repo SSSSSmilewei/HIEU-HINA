@@ -1,7 +1,7 @@
 {
  "format": "hiana-course@1",
  "slug": "cs61a",
- "title": "CS61A: Structure and Interpretation of Computer Programs",
+ "title": "CS61A：计算机程序的构造和解释（Structure and Interpretation of Computer Programs）",
  "category": "编程入门",
  "provider": "UC Berkeley",
  "instructors": [
@@ -12,9 +12,9 @@
  "prerequisites": "无",
  "difficulty": 3,
  "hours": "50 小时",
- "summary": "伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。",
+ "summary": "伯克利 CS61 系列的第一门课程，以 Python 讲授程序设计中的抽象：函数、数据抽象、面向对象与函数式编程，并介绍 Scheme 和 SQL；结课项目是用 Python 实现一个 Scheme 解释器。",
  "tags": [],
- "license": "讲义译自教材 Composing Programs（© John DeNero，CC BY-NC-SA），中文译文来自 csfive/composing-programs-zh；题目说明与练手题据 UC Berkeley CS61A 2026 春季的官方材料改写，版权归原课程组；其余文字 © 海纳协会",
+ "license": "讲义译自教材 Composing Programs（© John DeNero，CC BY-NC-SA），中文译文来自 csfive/composing-programs-zh；题目说明与练手题据 UC Berkeley CS61A 2026 春季的官方材料改写，版权归原课程组；其余文字 © 海纳协会。所有译文为非官方翻译，仅限本校非商业学习交流使用，版权归原作者所有。",
  "intro": {
   "community": "## 课程简介\n\n伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。\n\nCS61 系列是伯克利 CS 专业的入门课，其中：\n\n- CS61A: 强调抽象，让学生掌握用程序来解决实际问题，而不关注底层的硬件细节。\n- CS61B: 注重算法与数据结构以及大规模程序的构建，学生会用 Java 语言结合算法与数据结构的知识来构建千行代码级别的大型项目（一个简易的谷歌地图，一个二维版的 Minecraft）。\n- CS61C: 关注计算机体系结构，让学生理解高级语言（例如 C）是如何一步步转换为机器可以理解的 01 串并在 CPU 执行的，学生将会学习 RISC-V 架构并自己用 Logisim 实现一个 CPU。\n\nCS61B 和 CS61C 在本书中均有收录。\n\n回到 CS61A，注意这不仅仅是一门编程语言课，而是会深入到程序构造与运行的原理。最后你将在第 4 个 Project 中用 Python 实现一个 Scheme 的解释器。此外，抽象将是这门课的一大主题，你将学习到函数式编程、数据抽象、面向对象等等知识来让你的代码更易读，更模块化。当然，学习编程语言也是这门课的一大内容，你将会掌握 Python、Scheme 和 SQL 这三种编程语言，在它们的学习和比较中，相信你会拥有快速掌握一门新的编程语言的能力。\n\n注意：如果此前完全没有编程基础，直接上手 CS61A 需要一定的学习能力和自律要求。为避免课程难度过高而导致的信心挫折，可以选择一个更为友好的入门编程课程。例如伯克利的 [CS10](https://cs10.org/sp22/) 或者哈佛大学的 [CS50](https://csdiy.wiki/编程入门/C/CS50/)。\n\n## 课程资源\n\n- [课程网站](https://cs61a.org)\n- 课程网站 (页面备份): [spring2026](https://lr2933.github.io/cs61a-spring-2026/), [fall2024](https://insideempire.github.io/CS61A-Website-Archive/), [spring2022](https://cs61a.vercel.app/), [fall2022](https://web.archive.org/web/20220913035803/http://cs61a.org/), [fall2020](https://web.archive.org/web/20201219202644/https://cs61a.org/)\n- 课程视频: [youtube 合集](https://www.youtube.com/watch?v=gNv81_4X0uU&list=PLHODd-fpPyMC5Mho6PIjIGsGgBW_syyHi), [spring2024](https://www.bilibili.com/video/BV1sy411z7nA/), [fall2022](https://www.bilibili.com/video/BV1GK411Q7qp/), [fall2020](https://www.bilibili.com/video/BV1s3411G7yM/)\n- [课程教材](https://www.composingprograms.com/)\n- [课程教材电子书](https://github.com/CC-bit/UCB-CS61A-Textbook/)\n- [课程教材中文翻译](https://composingprograms.netlify.app/)\n- 课程作业: [fall2024](https://github.com/InsideEmpire/CS61A-Assignments)\n\n## 资源汇总\n\n@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/CS61A - GitHub](https://github.com/PKUFlyingPig/CS61A) 中。\n\n@InsideEmpire 在学习这门课中用到的所有资源和作业实现都汇总在 [InsideEmpire/CS61A - GitHub](https://github.com/InsideEmpire/CS61A-PathwayToSuccess/)\n",
   "communitySource": {
@@ -231,7 +231,12 @@
      "kind": "section",
      "title": "讨论课 0：入门准备",
      "periods": 2,
-     "pages": [],
+     "pages": [
+      {
+       "id": "disc00",
+       "title": "要做什么"
+      }
+     ],
      "videos": [],
      "links": [
       {
@@ -281,7 +286,7 @@
        "id": "twenty-twenty-six",
        "type": "code",
        "lang": "python",
-       "title": "2026",
+       "title": "用表达式拼出 2026",
        "prompt": "改编自官方实验 0 的「Implementing Functions」。\n\n函数 `twenty_twenty_six` 的函数体只有一条 `return` 语句。把它补完整，让函数返回 2026。试试看你能写出多有创意的表达式（例如只用一些运算符和小数字拼出 2026）。",
        "starter": "def twenty_twenty_six():\n    \"\"\"Come up with the most creative expression that evaluates to 2026\n    using only numbers and the +, *, and - operations.\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
        "tests": [
@@ -306,7 +311,8 @@
        ],
        "answer": 0,
        "explain": "`-q` 后面跟题目名称；`-u`（unlock）让你逐个回答解释器会显示什么，答对才能继续。自学者在本地运行时还要加上 `--local`。",
-       "origin": "official"
+       "origin": "official",
+       "title": "认识 ok：`-q` 和 `-u` 是什么"
       }
      ]
     },
@@ -1527,6 +1533,10 @@
      "title": "第 7 讲：函数举例",
      "periods": 2,
      "pages": [
+      {
+       "id": "lec07",
+       "title": "讲义"
+      },
       {
        "id": "cp-1-6-9",
        "title": "1.6.9 高阶函数"
@@ -5347,7 +5357,8 @@
        ],
        "answer": 0,
        "explain": "指数为偶数时折半，递归层数因此与 log exp 成正比。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Pow：对数次数的幂运算"
       },
       {
        "id": "pow-value",
@@ -5357,7 +5368,8 @@
         "1024"
        ],
        "explain": "2 的 10 次方。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Pow：求值 `(pow 2 10)`"
       },
       {
        "id": "cube",
@@ -5367,7 +5379,8 @@
         "512"
        ],
        "explain": "(2³)³ = 8³ = 512。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Repeatedly Cube：反复立方"
       },
       {
        "id": "cadr",
@@ -5377,7 +5390,8 @@
         "(car (cdr s))"
        ],
        "explain": "先用 cdr 去掉第一个元素，再用 car 取剩下部分的第一个。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Cadr and Caddr：只用 `car` 和 `cdr`"
       }
      ]
     }
@@ -5494,7 +5508,8 @@
         "(lambda (x) (f (g x)))"
        ],
        "explain": "用 lambda 创建一个接收 x 的新过程。注意 Scheme 的调用写法是 (f arg)，不是 f(arg)。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Compose：组合两个过程"
       },
       {
        "id": "gcd",
@@ -5508,7 +5523,8 @@
        ],
        "answer": 0,
        "explain": "这正是 gcd(a, b) = gcd(b, a % b) 的 Scheme 写法。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Greatest Common Divisor：最大公约数"
       },
       {
        "id": "gcd-value",
@@ -5518,7 +5534,8 @@
         "12"
        ],
        "explain": "60 除以 24 余 12，24 除以 12 余 0，所以是 12。",
-       "origin": "official"
+       "origin": "official",
+       "title": "GCD：求值 `(gcd 24 60)`"
       },
       {
        "id": "swap",
@@ -5528,7 +5545,8 @@
         "(2 1 4 3 5)"
        ],
        "explain": "1 和 2 交换、3 和 4 交换，最后剩下的 5 不动。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Swap：交换列表中每两个元素"
       },
       {
        "id": "tail",
@@ -5540,7 +5558,8 @@
        ],
        "answer": 0,
        "explain": "第二个版本在递归调用返回后还要乘以 n，递归调用不是最后一步。第一个版本把乘积作为参数传下去，递归调用就是最后一步，解释器可以复用同一个帧。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Tail Calls：哪个是尾递归"
       },
       {
        "id": "make-adder",
@@ -5550,7 +5569,8 @@
         "5"
        ],
        "explain": "(make-adder 2) 返回一个过程，再用 3 调用它。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Make Adder：构造加法器过程"
       }
      ]
     },
@@ -5670,7 +5690,8 @@
         "true"
        ],
        "explain": "25 = 9 + 16，即 3² + 4²。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Perfect Fit：能否用 n 个平方数凑出 total"
       },
       {
        "id": "fit-2",
@@ -5682,7 +5703,8 @@
         "false"
        ],
        "explain": "1 + 4 + 4 用了两次 2²，不算；找不到三个互不相同的完全平方数之和为 9。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Perfect Fit：求值 `(fit 9 3)`"
       },
       {
        "id": "fit-or",
@@ -5696,7 +5718,8 @@
        ],
        "answer": 0,
        "explain": "两种情况取「或」：不用 k²，或者用上 k²（于是总数减 k²、个数减 1）；两种情况下下一个候选都从 k + 1 开始，保证不重复。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Perfect Fit：补全辅助过程 f"
       }
      ]
     },
@@ -5812,7 +5835,8 @@
         "false"
        ],
        "explain": "最后的 3 → 2 是下降。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Ascending：判断数字列表是否不递减"
       },
       {
        "id": "my-filter",
@@ -5822,7 +5846,8 @@
         "(cons (car s) (my-filter pred (cdr s)))"
        ],
        "explain": "保留第一个元素，再接上对余下部分过滤的结果。",
-       "origin": "official"
+       "origin": "official",
+       "title": "My Filter：补全过滤过程的分支"
       },
       {
        "id": "interleave",
@@ -5832,7 +5857,8 @@
         "(7 11 8 12 9 10)"
        ],
        "explain": "交替取到 12 之后，第二个列表取完了，再接上 9、10。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Interleave：交错合并两个列表"
       },
       {
        "id": "no-repeats",
@@ -5842,7 +5868,8 @@
         "(5 4 2)"
        ],
        "explain": "按第一次出现的顺序：5、4、2。",
-       "origin": "official"
+       "origin": "official",
+       "title": "No Repeats：去掉重复元素"
       }
      ]
     },
@@ -5884,7 +5911,12 @@
      "title": "Scheme 递归艺术比赛（选做）",
      "periods": 4,
      "optional": true,
-     "pages": [],
+     "pages": [
+      {
+       "id": "proj-scheme-contest",
+       "title": "要做什么"
+      }
+     ],
      "videos": [],
      "links": [
       {
@@ -6012,7 +6044,8 @@
        ],
        "answer": 0,
        "explain": "exp.first 是 '+'；exp.rest.first 是子表达式 (- 2 4) 对应的 Link；它的 first 才是 '-'。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Using Link：计算器表达式的 Link 表示"
       },
       {
        "id": "calc-define",
@@ -6026,7 +6059,8 @@
        ],
        "answer": 0,
        "explain": "官方示例：calc_eval(Link(\"define\", Link(\"a\", Link(1, nil)))) 返回 'a'，之后 calc_eval(\"a\") 返回 1。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Saving Values：给计算器加上 `define`"
       }
      ]
     },
@@ -6135,7 +6169,8 @@
        ],
        "answer": 0,
        "explain": "最外层 (+ 1 (...)) 有三个元素，需要 3 个 Pair；内层 (* 2 3) 也有三个元素，需要 3 个 Pair。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Representing Expressions：数一数 Pair 实例"
       }
      ]
     },
@@ -6245,7 +6280,8 @@
         "(lambda (x) (lambda (y) (+ x y)))"
        ],
        "explain": "每个形参各包一层只接收一个参数的 lambda；返回的是程序（列表），并没有求值。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Cooking Curry：生成柯里化表达式"
       },
       {
        "id": "curry-cook-fill",
@@ -6255,7 +6291,8 @@
         "`(lambda (,(car formals)) ,(curry-cook (cdr formals) body))"
        ],
        "explain": "用准引用拼出 lambda 表达式：第一个形参放进参数表，函数体是对余下形参递归生成的表达式。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Cooking Curry：补全递归情况"
       },
       {
        "id": "curry-consume",
@@ -6265,7 +6302,8 @@
         "7"
        ],
        "explain": "x = 1、y = 2 已经给定，再给 z = 3：1 + 2 × 3 = 7。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Consuming Curry：应用柯里化过程"
       },
       {
        "id": "switch",
@@ -6275,7 +6313,8 @@
         "(cond ((equal? (+ 1 1) 1) 2) ((equal? (+ 1 1) 2) 4))"
        ],
        "explain": "每个选项变成一个 cond 子句：判断 expr 是否等于这个值，等于就求对应的表达式。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Switch to Cond：改写成 `cond` 表达式"
       }
      ]
     }
@@ -6394,7 +6433,8 @@
         "(1 x 3)"
        ],
        "explain": "准引用里没有逗号的部分不求值，x 仍然是符号。",
-       "origin": "official"
+       "origin": "official",
+       "title": "WWSD：准引用（一）"
       },
       {
        "id": "qq-2",
@@ -6404,7 +6444,8 @@
         "(1 2 3)"
        ],
        "explain": "逗号后面的 x 被求值成 2。",
-       "origin": "official"
+       "origin": "official",
+       "title": "WWSD：准引用（二）"
       },
       {
        "id": "qq-3",
@@ -6414,7 +6455,8 @@
         "(1 (2) 3)"
        ],
        "explain": "嵌套的列表里也可以用逗号。",
-       "origin": "official"
+       "origin": "official",
+       "title": "WWSD：准引用（三）"
       },
       {
        "id": "qq-4",
@@ -6424,7 +6466,8 @@
         "(x 6 y)"
        ],
        "explain": "只有 (* y x) 被求值。",
-       "origin": "official"
+       "origin": "official",
+       "title": "WWSD：准引用（四）"
       },
       {
        "id": "qq-5",
@@ -6434,7 +6477,8 @@
         "(1 (2 3 4) 5)"
        ],
        "explain": "(cons 2 (list 3 4)) 得到 (2 3 4)。",
-       "origin": "official"
+       "origin": "official",
+       "title": "WWSD：准引用（五）"
       }
      ]
     },
@@ -6560,7 +6604,8 @@
        ],
        "answer": 0,
        "explain": "第一种在宏展开时（sym1 还没改变）就用 eval 求出 expr2 的值，并加上引号放进 define。第二种在 sym1 改变之后才求 expr2，交换会失败。第三种是普通过程，define 只影响过程自己的局部帧。",
-       "origin": "official"
+       "origin": "official",
+       "title": "Multiple Assignment：能交换两个值的宏"
       }
      ]
     },
@@ -6955,7 +7000,13 @@
        "title": "讲义"
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英双语字幕（2024 版，同一位讲师）",
+       "url": "https://www.bilibili.com/video/BV1sy411z7nA/?p=37"
+      }
+     ],
      "links": [],
      "practice": [
       {

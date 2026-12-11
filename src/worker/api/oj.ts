@@ -24,7 +24,9 @@ export const RUNS_PER_MINUTE = 20;
 export const EXECS_PER_MINUTE = 10;
 /** 提交列表最多返回几条 */
 const LIST_LIMIT = 50;
-const JUDGE_TIMEOUT_MS = 120_000;
+// 等判题结果的上限。保持在 Bun idleTimeout（255 秒）以内，避免预备栈提前断连；
+// 注意走 Cloudflare 代理时外层还有 100 秒源站超时上限。
+const JUDGE_TIMEOUT_MS = 240_000;
 
 async function readRequest(c: Ctx): Promise<JudgeRequest> {
   const text = await c.req.text();

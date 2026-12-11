@@ -1,0 +1,76 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "csapp",
+ "id": "malloc-lab",
+ "title": "Malloc Lab：隐式空闲链表分配器（站内判题）",
+ "semester": "fa15",
+ "language": "zh",
+ "source": "https://csapp.cs.cmu.edu/3e/malloclab.pdf",
+ "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+ "item": "malloc-lab",
+ "repoDir": "lab/malloc-lab",
+ "intro": "官方 Malloc Lab 的站内改编版：判题驱动检查对齐、不重叠、数据保持、四情形合并与堆复用；「物理内存」由只读的 memlib_hiana 提供（你只能用 mem_sbrk 扩堆）。官方按吞吐率与利用率评分的部分站内不测；分桶显式链表等进阶策略请按讲义第 20 讲自行练习。",
+ "problems": [
+  {
+   "id": "implicit-alloc",
+   "title": "隐式空闲链表分配器 mm_malloc/mm_free",
+   "titleEn": "Implicit free-list allocator: mm_malloc/mm_free",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "hard",
+   "source": "https://csapp.cs.cmu.edu/3e/malloclab.pdf",
+   "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+   "statement": "实现经典 Malloc Lab 的隐式空闲链表版：`mm_init`、`mm_malloc`（首次适应 + 分割）、`mm_free`（边界标记 + 四情形合并）。判题驱动（mdriver_hiana.c，只读）四组检查：\n\n1. **对齐/越界/重叠/数据保持**：返回的指针 8 字节对齐、都在模拟堆内、互不重叠、写入的数据不丢失；\n2. **合并**：malloc a、b、c 三块，按 b、a、c 的顺序释放后，一次 `malloc(560)` 必须成功且**不扩堆**——没有全合并就过不了；\n3. **随机压力**：500 步确定性随机的分配/释放，每步都重复检查第 1 组；\n4. **复用**：全部释放后，4KB 的大块要能装回原有堆里（仍然不许扩堆）。\n\n只能用 `mem_sbrk`（memlib_hiana.h，只读）向系统要内存；块头/块脚各存一次大小的「边界标记」让 mm_free 能 O(1) 找到邻居。官方的吞吐率/利用率评分站内不测。",
+   "statementEn": "Implement the implicit free-list allocator: mm_init, first-fit mm_malloc with splitting, and mm_free with boundary-tag coalescing. The judge checks alignment/bounds/overlap/data-preservation, full coalescing (free b,a,c then a 560-byte malloc must not grow the heap), a 500-step deterministic random workload, and reuse of the freed heap. Only mem_sbrk may be used to get memory.",
+   "editable": [
+    "mm.c"
+   ],
+   "focus": {
+    "file": "mm.c",
+    "symbol": "mm_init"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "mdriver_hiana.c",
+     "memlib_hiana.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-Wall"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "PASS basic\nPASS coalesce\nPASS random-500\nPASS reuse\nALL PASSED\n",
+      "args": []
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 5000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 19 讲：动态内存分配基础（站内讲义）",
+     "href": "/courses/csapp/learn/lec19"
+    },
+    {
+     "label": "第 20 讲：分配策略（站内讲义）",
+     "href": "/courses/csapp/learn/lec20"
+    }
+   ],
+   "hints": [
+    "块格式：[头部：大小|1 位分配标记][载荷][脚部：同样内容]。遍历用「当前块地址 + 大小」走到下一块。",
+    "首次适应：从堆底走隐式链表找第一个够大的空闲块；放不下就 mem_sbrk（一次多要点，比如 4096 字节，别一次一个字节）。",
+    "合并四情形：看前块脚部和后块头部的分配位；前后都空时三块并一块，头脚都要重写。"
+   ],
+   "tags": [
+    "malloc",
+    "CSAPP"
+   ]
+  }
+ ]
+}

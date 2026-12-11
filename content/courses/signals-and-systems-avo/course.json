@@ -1,17 +1,19 @@
 {
  "format": "hiana-course@1",
  "slug": "signals-and-systems-avo",
- "title": "MIT 6.007 Signals and Systems",
+ "title": "MIT RES.6-007：信号与系统（Signals and Systems）",
  "category": "电子基础",
  "provider": "MIT",
- "instructors": [],
- "language": "Matlab Preferred",
+ "instructors": [
+  "Alan V. Oppenheim"
+ ],
+ "language": "英文视频、中文讲义（可切换英文对照）",
  "prerequisites": "Calculus, Linear Algebra",
  "difficulty": 2,
  "hours": "50-70 小时",
  "summary": "看到课程老师的名字：Prof. Alan V. Oppenheim",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "讲义与习题 © MIT OpenCourseWare（Alan V. Oppenheim），CC BY-NC-SA 4.0；中文翻译 海纳协会（非官方译文，仅限本校非商业学习交流，版权归原作者）；站内 OJ 作业与考核由海纳协会自编；介绍文字 © csdiy.wiki（MIT 许可）",
  "intro": {
   "community": "## 课程简介\n\n看到课程老师的名字：Prof. Alan V. Oppenheim\n\n好的，上这门课的理由已经足够了。\n\n## 课程资源\n\n- 课程网站：<https://ocw.mit.edu/resources/res-6-007-signals-and-systems-spring-2011/index.htm>\n- 课程视频：<https://www.bilibili.com/video/BV1CZ4y1j7hs>\n- 课程教材：Signals and Systems, 2nd Edition\n- 课程作业：<https://ocw.mit.edu/resources/res-6-007-signals-and-systems-spring-2011/assignments>\n",
   "communitySource": {
@@ -29,20 +31,2153 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "https://ocw.mit.edu/resources/res-6-007-signals-and-systems-spring-2011/index.htm"
+   "label": "课程网站 · MIT OCW RES.6-007（站内内容按 2011 年春学者版整理）",
+   "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/"
   },
   {
    "kind": "video",
-   "label": "视频",
+   "label": "视频 · 哔哩哔哩 26 集（中文字幕，与官方讲次一一对应）",
    "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs"
   },
   {
+   "kind": "textbook",
+   "label": "教材 · Signals and Systems (2nd ed.) 阅读对照表",
+   "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+  },
+  {
    "kind": "assignments",
-   "label": "作业",
-   "url": "https://ocw.mit.edu/resources/res-6-007-signals-and-systems-spring-2011/assignments"
+   "label": "作业 · 官方习题与解答（26 份 PDF）",
+   "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/"
   }
  ],
- "modules": [],
- "titleEn": "Signals and Systems"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：这门课怎么学、作业怎么交",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "MIT OCW RES.6-007 课程网站",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材 Signals and Systems（2nd ed.，Oppenheim & Willsky）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "第一部分：信号、系统与卷积",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：引言：课程总览",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "第 1 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 1 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=KJnAy6hzetw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/e6c75426e220f1a406b0b9be1f55bbc1_MITRES_6_007S11_lec01.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：第 1 章；§2.0 引言、§2.1 信号（pp. 1–12）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec01-q1",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "设 $z = \\sqrt{2}\\,e^{j\\pi/4}$，求 $\\mathrm{Re}\\{z\\}$。",
+       "options": [
+        "$1$",
+        "$\\sqrt{2}$",
+        "$0$",
+        "$2$"
+       ],
+       "answer": 0,
+       "explain": "欧拉公式展开：$z=\\sqrt{2}\\bigl(\\cos\\tfrac{\\pi}{4}+j\\sin\\tfrac{\\pi}{4}\\bigr)=\\sqrt{2}\\cdot\\tfrac{\\sqrt{2}}{2}(1+j)=1+j$，所以 $\\mathrm{Re}\\{z\\}=1$（改编自官方习题 P1.1；实算 `(math.sqrt(2)*cmath.exp(1j*math.pi/4)).real` 得 `1.0`）。"
+      },
+      {
+       "id": "lec01-q2",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "利用欧拉公式 $e^{j\\theta}=\\cos\\theta+j\\sin\\theta$，化简 $\\dfrac{e^{j\\theta}+e^{-j\\theta}}{2}$。",
+       "options": [
+        "$\\cos\\theta$",
+        "$\\sin\\theta$",
+        "$j\\sin\\theta$",
+        "$e^{j\\theta}-e^{-j\\theta}$"
+       ],
+       "answer": 0,
+       "explain": "两式相加时虚部相消：$e^{j\\theta}+e^{-j\\theta}=2\\cos\\theta$，故结果为 $\\cos\\theta$；类似地 $\\dfrac{e^{j\\theta}-e^{-j\\theta}}{2j}=\\sin\\theta$。这正是把正弦拆成复指数的基础关系（改编自官方习题 P1.3；实算 $\\theta=0.7$ 时两侧同为 $0.7648$…）。"
+      },
+      {
+       "id": "lec01-q3",
+       "type": "text",
+       "origin": "official",
+       "prompt": "计算定积分 $\\displaystyle\\int_{0}^{\\infty} e^{-2t}\\,dt$。",
+       "answer": [
+        "1/2",
+        "0.5"
+       ],
+       "explain": "$\\bigl[-\\tfrac{1}{2}e^{-2t}\\bigr]_{0}^{\\infty}=0-\\bigl(-\\tfrac{1}{2}\\bigr)=\\tfrac{1}{2}$。改编自官方习题 P1.7a；数值验证：$[0,10]$ 上黎曼和为 $0.50005$，解析值 $\\tfrac{1}{2}(1-e^{-20})=0.5$。"
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：信号与系统（上）：正弦与指数信号",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "第 2 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 2 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=6xaaeop7gJ8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/b061322022d65a4bc2ed2e2d3c54d3c5_MITRES_6_007S11_lec02.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§2.2 自变量的变换（pp. 12–16）；§2.3.1 连续时间复指数与正弦信号（pp. 17–22）；§2.4.2 离散时间复指数与正弦信号",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec02-q1",
+       "type": "text",
+       "origin": "official",
+       "prompt": "信号 $x(t)=\\cos\\bigl(\\tfrac{\\pi}{3}t+2\\pi\\bigr)$ 的基波周期是多少秒？（相位不影响周期）",
+       "answer": [
+        "6",
+        "6s",
+        "6 s",
+        "6秒"
+       ],
+       "explain": "$T=\\dfrac{2\\pi}{\\omega_0}=\\dfrac{2\\pi}{\\pi/3}=6$；延迟与相位都不改变周期。改编自官方习题 P2.1a（$\\omega_0=\\pi/3\\Rightarrow T=6$ s）；实算 `2*pi/(pi/3)` 得 `6.0`。"
+      },
+      {
+       "id": "lec02-q2",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "序列 $x[n]=\\cos\\bigl(\\tfrac{3\\pi}{4}n+\\tfrac{\\pi}{4}\\bigr)$ 的基波周期 $N$ 是多少？",
+       "options": [
+        "$N=8$",
+        "$N=6$",
+        "$N=4$",
+        "不是周期序列"
+       ],
+       "answer": 0,
+       "explain": "周期性条件 $\\Omega_0 N=2\\pi m$：$\\dfrac{\\Omega_0}{2\\pi}=\\dfrac{3}{8}$，最简分数的分母为 $8$，故 $N=8$（验证 $\\tfrac{3\\pi}{4}\\times 8=6\\pi=2\\pi\\times 3$）。改编自官方习题 P2.2a(ii)；实算穷举 $N\\le 2000$ 最小解为 $8$。"
+      },
+      {
+       "id": "lec02-q3",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "下列离散时间正弦序列中，哪一个**不是**周期序列？",
+       "options": [
+        "$\\cos\\bigl(\\tfrac{\\pi}{2}n\\bigr)$",
+        "$\\cos\\bigl(\\tfrac{3\\pi}{4}n\\bigr)$",
+        "$\\cos\\bigl(\\pi n\\bigr)$",
+        "$\\cos(3n)$"
+       ],
+       "answer": 3,
+       "explain": "前三个的 $\\Omega_0/2\\pi$ 分别是 $1/4$、$3/8$、$1/2$，都是有理数，周期分别为 $N=4,8,2$；$\\cos(3n)$ 的 $\\Omega_0/2\\pi=1/(2\\pi)\\cdot 3$ 是无理数，不存在整数 $N,m$ 使 $3N=2\\pi m$，故不周期。改编自官方习题 P2.2a(iii)；实算穷举 $N\\le 5000$ 无解。"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：信号与系统（下）：单位冲激与系统性质",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "第 3 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 3 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=jGk3w1b7UXQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/a21157f121ca5ba3d946766a5d387018_MITRES_6_007S11_lec03.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§2.4.1 离散时间单位冲激与单位阶跃（pp. 26–27）；§2.3.2 连续时间单位阶跃与单位冲激（pp. 22–25）；§2.5 系统（p",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec03-q1",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "单位冲激与单位阶跃的关系，正确的一组是？",
+       "options": [
+        "$\\delta[n]=u[n]-u[n-1]$，且 $u[n]=\\sum_{k=-\\infty}^{n}\\delta[k]$",
+        "$\\delta[n]=u[n]+u[n-1]$，且 $u[n]=\\delta[n]-\\delta[n-1]$",
+        "$u[n]=\\delta[n+1]-\\delta[n]$，且 $\\delta[n]=\\sum_{k=0}^{\\infty}u[n-k]$",
+        "$\\delta[n]=u[n]$，且 $u[n]=\\delta[n]$"
+       ],
+       "answer": 0,
+       "explain": "冲激是阶跃的一阶差分，阶跃是冲激的累加和；连续时间对应 $\\delta(t)=\\tfrac{du(t)}{dt}$、$u(t)=\\int_{-\\infty}^{t}\\delta(\\tau)\\,d\\tau$。改编自官方习题 P3.2；实算 $n=-5\\ldots5$ 上 $u[n]-u[n-1]$ 与 $\\delta[n]$ 逐点一致。"
+      },
+      {
+       "id": "lec03-q2",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "系统 $y(t)=(2+\\sin t)\\,x(t)$。下列判定正确的是？",
+       "options": [
+        "无记忆、线性、时变",
+        "无记忆、线性、时不变",
+        "有记忆、线性、时不变",
+        "无记忆、非线性、时变"
+       ],
+       "answer": 0,
+       "explain": "输出只依赖当前输入 → 无记忆；增益乘输入保持叠加 → 线性；但增益 $(2+\\sin t)$ 随 $t$ 显式变化：$T[x(t-T_0)]=(2+\\sin t)\\,x(t-T_0)\\neq(2+\\sin(t-T_0))\\,x(t-T_0)=y(t-T_0)$，故时变。改编自官方习题 P3.6a；实算（$x=\\cos t+0.3\\sin 3t$、$T_0=1$）最大偏差 $0.86\\neq 0$。"
+      },
+      {
+       "id": "lec03-q3",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "累加器 $y[n]=\\sum_{k=-\\infty}^{n}x[k]$。下列判定正确的是？",
+       "options": [
+        "线性、时不变、因果，但不稳定",
+        "线性、时不变、稳定",
+        "线性、非因果、稳定",
+        "非线性、时不变、因果"
+       ],
+       "answer": 0,
+       "explain": "求和保持叠加 → 线性（实算叠加误差 $10^{-15}$）；输入平移输出平移 → 时不变；$y[n]$ 只用到 $k\\le n$ 的输入 → 因果；但输入 $u[n]$ 时 $y[n]=n+1$ 无界增长（实算 `y[100] = 101`）→ 不稳定。求和还不可逆。改编自官方习题 P3.6c/d。"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：卷积",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "第 4 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 4 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=_vyke3vF4Nk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/27da9a018e92fc06d2cf1fbce5cd3e71_MITRES_6_007S11_lec04.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§3.0–3.3 用冲激表示信号、卷积和与卷积积分（pp. 69–90）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：LTI 系统的性质",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "第 5 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 5 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=mC3TiBJiCsY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/431b597316940ea786c72a16b8cd6371_MITRES_6_007S11_lec05.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§3.2–3.4 卷积和与卷积积分（续）、LTI 系统的性质（pp. 84–101）；§3.7 奇异函数（pp. 120–124）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec05-q1",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "积分器 $y(t)=\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau$ 的逆系统的输入输出关系是？",
+       "options": [
+        "微分器：$x(t)=\\dfrac{dy(t)}{dt}$",
+        "再积分一次：$x(t)=\\int_{-\\infty}^{t}y(\\tau)\\,d\\tau$",
+        "放大器：$x(t)=2y(t)$",
+        "延时器：$x(t)=y(t-1)$"
+       ],
+       "answer": 0,
+       "explain": "积分之后再求导恰好还原输入：$\\dfrac{d}{dt}\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau=x(t)$，所以逆系统是微分器 $x(t)=\\dfrac{dy(t)}{dt}$。改编自官方习题 P5.1；实算「累积分再差分」还原 $\\cos t$，最大误差 $10^{-12}$。"
+      },
+      {
+       "id": "lec05-q2",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "一阶递归系统 $y[n]-a\\,y[n-1]=x[n]$（初始静止，$0<a<1$）的冲激响应为 $h[n]=a^{n}u[n]$。下列判断正确的是？",
+       "options": [
+        "因果且稳定",
+        "因果但不稳定",
+        "非因果但稳定",
+        "无记忆"
+       ],
+       "answer": 0,
+       "explain": "$h[n]$ 在 $n<0$ 为零 → 因果；$|a|<1$ 时 $\\sum_{n=0}^{\\infty}|a|^{n}=\\dfrac{1}{1-|a|}$ 有限（$a=0.5$ 实算得 $2.0$）→ 稳定；$|a|\\ge 1$ 时级数发散（$a=2$ 时前 40 项和 $2.2\\times 10^{12}$）→ 不稳定。改编自官方习题 P5.2。"
+      },
+      {
+       "id": "lec05-q3",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "下列关于 LTI 系统的论断，正确的是？",
+       "options": [
+        "冲激响应有限长的离散 LTI 系统必稳定",
+        "因果的 LTI 系统必稳定",
+        "冲激响应有界（$|h[n]|\\le K$）的离散 LTI 系统必稳定",
+        "冲激响应周期且非零的连续 LTI 系统必稳定"
+       ],
+       "answer": 0,
+       "explain": "有限长（有限冲激响应 FIR）时 $\\sum|h[n]|$ 是有限项求和，必然有限 → 稳定。其余都有反例：$h(t)=u(t)$ 因果但 $\\int_{0}^{\\infty}1\\,dt=\\infty$；$h[n]=u[n]$ 有界但 $\\sum|u[n]|=\\infty$；周期非零冲激在无穷区间的绝对积分发散。改编自官方习题 P5.9（其中 (d) 真、(e)(c)(a) 假）。"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：用微分和差分方程描述的系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "第 6 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 6 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=c6jKux_RkqI"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c7ac1086bd3994495536c05eb68d9afb_MITRES_6_007S11_lec06.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§3.5 微分与差分方程描述的系统（pp. 101–111）；§3.6 LTI 系统的方框图表示（pp. 111–119）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec06-q1",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "齐次方程 $\\dfrac{d^{2}y}{dt^{2}}+3\\dfrac{dy}{dt}+2y=0$。代入 $y=e^{st}$，特征根为？",
+       "options": [
+        "$s=-1$ 与 $s=-2$",
+        "$s=1$ 与 $s=2$",
+        "$s=-2$ 与 $s=-3$",
+        "$s=0$ 与 $s=-5$"
+       ],
+       "answer": 0,
+       "explain": "代入得特征方程 $s^{2}+3s+2=(s+1)(s+2)=0$，特征根 $s=-1$、$s=-2$，齐次解族 $y_h(t)=K_1e^{-t}+K_2e^{-2t}$。改编自官方习题 P6.2；实算求根公式 $\\tfrac{-3\\pm\\sqrt{9-8}}{2}$ 得 $-1,-2$。"
+      },
+      {
+       "id": "lec06-q2",
+       "type": "text",
+       "origin": "official",
+       "prompt": "方程 $\\dfrac{dy}{dt}+\\tfrac{1}{2}y(t)=x(t)$，输入 $x(t)=e^{-t}$（$t>0$）。设特解 $y_1(t)=Ae^{-t}$，求系数 $A$。",
+       "answer": [
+        "-2",
+        "−2"
+       ],
+       "explain": "代入：$-Ae^{-t}+\\tfrac{A}{2}e^{-t}=e^{-t}$，约去 $e^{-t}$ 得 $-\\tfrac{A}{2}=1$，即 $A=-2$。改编自官方习题 P6.3b；实算 `1/(-1+0.5)` 得 `-2.0`。"
+      },
+      {
+       "id": "lec06-q3",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "初始静止的系统 $y[n]+\\tfrac{1}{2}\\,y[n-1]=x[n]$ 的单位冲激响应是？",
+       "options": [
+        "$h[n]=\\bigl(-\\tfrac{1}{2}\\bigr)^{n}u[n]$",
+        "$h[n]=\\bigl(\\tfrac{1}{2}\\bigr)^{n}u[n]$",
+        "$h[n]=(-1)^{n}u[n]$",
+        "$h[n]=\\delta[n]$"
+       ],
+       "answer": 0,
+       "explain": "初始静止加因果：$y[-1]=0$，递推 $y[n]=x[n]-\\tfrac{1}{2}y[n-1]$ 得 $y[0]=1,\\ y[1]=-\\tfrac{1}{2},\\ y[2]=\\tfrac{1}{4},\\ \\ldots$，归纳得 $h[n]=\\bigl(-\\tfrac{1}{2}\\bigr)^{n}u[n]$；代回验证 $h[n]+\\tfrac{1}{2}h[n-1]=\\delta[n]$ 逐点成立。改编自官方习题 P6.4c/d；实算递推与方程校验均通过。"
+      }
+     ]
+    },
+    {
+     "id": "hw1-convolution",
+     "kind": "assignment",
+     "title": "作业 1：卷积与 LTI 系统（站内 OJ）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方习题与解答（PDF，26 份）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "第二部分：傅里叶分析",
+   "items": [
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：连续时间傅里叶级数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "第 7 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 7 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=nuzA75DpSuw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/24eca8c9c36bf5931c022e17fd44dbfc_MITRES_6_007S11_lec07.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§4.0–4.3 连续时间 LTI 系统对复指数的响应、连续时间傅里叶级数（pp. 161–185）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec07-q1",
+       "type": "choice",
+       "prompt": "LTI 系统由微分方程 dy(t)/dt + a·y(t) = x(t)（a > 0）描述。当输入 x(t) = e^{jω0t}（对所有 t）时，系统的稳态输出为？",
+       "options": [
+        "y(t) = e^{jω0t}/(a + jω0)",
+        "y(t) = e^{jω0t}/(a - jω0)",
+        "y(t) = a·e^{jω0t}",
+        "y(t) = (a + jω0)·e^{jω0t}"
+       ],
+       "answer": 0,
+       "explain": "复指数是 LTI 系统的特征函数：设 y(t) = H·e^{jω0t}，代入方程得 jω0·H + a·H = 1，故 H = 1/(a + jω0)，输出为 e^{jω0t}/(a + jω0)。（官方习题 P7.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec07-q2",
+       "type": "choice",
+       "prompt": "信号 x(t) = 1 + cos(2πt) 以 T = 1 为周期，取 ω0 = 2π。其傅里叶级数系数为？",
+       "options": [
+        "a0 = 1，a1 = a-1 = 1/2，其余为 0",
+        "a0 = 1，a1 = a-1 = 1，其余为 0",
+        "a0 = 0，a1 = a-1 = 1/2，其余为 0",
+        "a0 = 1/2，a1 = a-1 = 1/4，其余为 0"
+       ],
+       "answer": 0,
+       "explain": "cos(2πt) = (e^{j2πt} + e^{-j2πt})/2，按谐波 kω0 = ±2π 对号入座：a±1 = 1/2；常数项给 a0 = 1；其余系数为 0。（官方习题 P7.3）",
+       "origin": "official"
+      },
+      {
+       "id": "lec07-q3",
+       "type": "text",
+       "prompt": "周期为 T 的偶对称方波：|t| < T/4 时 x(t) = +1，T/4 < |t| < T/2 时 x(t) = -1。已知 a0 = 0、a_k = 2sin(kπ/2)/(kπ)（k ≠ 0）。依次写出 a1、a2、a3 的值。",
+       "answer": [
+        "a1 = 2/π",
+        "a2 = 0",
+        "a3 = -2/(3π)"
+       ],
+       "explain": "代入 k = 1, 2, 3：a1 = 2sin(π/2)/π = 2/π；k = 2 时 sin(π) = 0，a2 = 0；a3 = 2sin(3π/2)/(3π) = -2/(3π)。偶次谐波为零，奇次谐波符号交替、按 1/k 衰减。（改编自官方讲义方波例子）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：连续时间傅里叶变换",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "第 8 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 8 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=3UkGd3LK2NY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/3730bb94a928490f9726ff18b8760e67_MITRES_6_007S11_lec08.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§4.4–4.5 非周期信号的表示：连续时间傅里叶变换（pp. 186–202）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec08-q1",
+       "type": "choice",
+       "prompt": "求 x(t) = e^{-at}u(t)（a 为正实数）的傅里叶变换 X(jω)。",
+       "options": [
+        "X(jω) = 1/(a + jω)",
+        "X(jω) = 1/(a - jω)",
+        "X(jω) = a/(a² + ω²)",
+        "X(jω) = 1/(a² + ω²)"
+       ],
+       "answer": 0,
+       "explain": "直接积分：X(jω) = ∫₀^∞ e^{-at}e^{-jωt}dt = 1/(a + jω)。a/(a² + ω²) 只是它的实部。（官方习题 P8.2）",
+       "origin": "official"
+      },
+      {
+       "id": "lec08-q2",
+       "type": "choice",
+       "prompt": "信号 x(t) = δ(t - 5) 的傅里叶变换为？",
+       "options": [
+        "X(jω) = e^{-j5ω}：模为 1，相角为 -5ω",
+        "X(jω) = e^{j5ω}：模为 1，相角为 5ω",
+        "X(jω) = 5：模为 5，相角为 0",
+        "X(jω) = 1：模为 1，相角为 0"
+       ],
+       "answer": 0,
+       "explain": "由冲激的筛选性质 X(jω) = ∫δ(t-5)e^{-jωt}dt = e^{-j5ω}。模恒为 1，相角随 ω 线性变化（-5ω），这正是时移性质 x(t-t0) ↔ X(jω)e^{-jωt0} 的体现。（官方习题 P8.2）",
+       "origin": "official"
+      },
+      {
+       "id": "lec08-q3",
+       "type": "text",
+       "prompt": "单位高度矩形脉冲 x(t)：|t| < T1/2 内为 1，其余为 0。(1) 写出其傅里叶变换 X(jω)；(2) X(0) 等于多少？",
+       "answer": [
+        "X(jω) = 2sin(ωT1/2)/ω",
+        "X(0) = T1"
+       ],
+       "explain": "积分限取 (-T1/2, T1/2)：X(jω) = ∫e^{-jωt}dt = 2sin(ωT1/2)/ω，为 sinc 型函数；ω → 0 时极限为 T1，即 X(0) 等于脉冲的面积。（官方习题 P8.1）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：傅里叶变换的性质",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "第 9 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 9 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=D1WF9YKqf3o"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/403577752d3007ed4ea30e8c61cf90d7_MITRES_6_007S11_lec09.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§4.6–4.11 傅里叶变换的性质、卷积性质、调制性质（pp. 202–235）；§6.0 引言（pp. 397–401）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec09-q1",
+       "type": "choice",
+       "prompt": "因果 LTI 系统满足微分方程 dy(t)/dt + 2y(t) = x(t)。其频率响应 H(jω) = Y(jω)/X(jω) 为？",
+       "options": [
+        "H(jω) = 1/(2 + jω)",
+        "H(jω) = 1/(1 + j2ω)",
+        "H(jω) = jω/(2 + jω)",
+        "H(jω) = 2/(2 + jω)"
+       ],
+       "answer": 0,
+       "explain": "两边取傅里叶变换：jωY + 2Y = X，故 H = 1/(2 + jω)。若输入 x = e^{-t}u(t)，则 Y = 1/[(1+jω)(2+jω)] = 1/(1+jω) - 1/(2+jω)，y(t) = e^{-t}u(t) - e^{-2t}u(t)。（官方习题 P9.7）",
+       "origin": "official"
+      },
+      {
+       "id": "lec09-q2",
+       "type": "text",
+       "prompt": "系统 dy(t)/dt + 2y(t) = x(t)，输入 x(t) = A·cos(ω0t)。要使输出 y(t) 的最大幅度为 A/3，ω0 应取多少（rad/s）？",
+       "answer": [
+        "ω0 = √5"
+       ],
+       "explain": "稳态输出为同频余弦，幅度 = A·|H(jω0)| = A/√(4 + ω0²)。令其等于 A/3：√(4 + ω0²) = 3，ω0² = 5，故 ω0 = √5 rad/s。（官方习题 P9.11）",
+       "origin": "official"
+      },
+      {
+       "id": "lec09-q3",
+       "type": "choice",
+       "prompt": "利用对偶性求 x(t) = 1/(1 + t²) 的傅里叶变换。",
+       "options": [
+        "X(jω) = π·e^{-|ω|}",
+        "X(jω) = π·e^{-ω}（仅 ω > 0）",
+        "X(jω) = 2/(1 + ω²)",
+        "X(jω) = e^{-|ω|}/π"
+       ],
+       "answer": 0,
+       "explain": "已知 e^{-a|t|} ↔ 2a/(a² + ω²)；对偶性把 t 与 ω 的角色互换：1/(1 + t²) ↔ π·e^{-|ω|}。选项 2/(1 + ω²) 是把频谱形状错当结果的常见错误。（官方习题 P9.5）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：离散时间傅里叶级数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "第 10 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 10 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=TkMsVwzd1C0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/cf3874410d609d71d6036e7572525222_MITRES_6_007S11_lec10.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§5.0–5.4 离散时间傅里叶级数与离散时间傅里叶变换（pp. 291–321）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec10-q1",
+       "type": "choice",
+       "prompt": "LTI 系统冲激响应 h[n] = (1/2)^n·u[n]，输入 x[n] = (-1)^n（对所有 n）。输出 y[n] 为？",
+       "options": [
+        "y[n] = (2/3)·(-1)^n",
+        "y[n] = (3/2)·(-1)^n",
+        "y[n] = (1/3)·(-1)^n",
+        "y[n] = 2·(-1)^n"
+       ],
+       "answer": 0,
+       "explain": "(-1)^n = e^{jπn} 是 LTI 系统的特征函数，输出 = H(π)·e^{jπn}。H(π) = Σ(1/2)^n·e^{-jπn} = Σ(-1/2)^n = 1/(1 + 1/2) = 2/3，故 y[n] = (2/3)(-1)^n。（官方习题 P10.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec10-q2",
+       "type": "choice",
+       "prompt": "周期序列 x[n] = 1 + sin(2πn/10)。其基波周期 N 与傅里叶级数系数 a1（k = 1，Ω0 = 2π/10）为？",
+       "options": [
+        "N = 10，a1 = 1/(2j)",
+        "N = 5，a1 = 1/(2j)",
+        "N = 10，a1 = 1/2",
+        "N = 20，a1 = 1/(2j)"
+       ],
+       "answer": 0,
+       "explain": "sin(2πn/10) 以 10 为周期（N = 5 时 sin(2π(n+5)/10) = -sin(2πn/10)，不满足）。用欧拉公式展开 sin(2πn/10) = (e^{j(2π/10)n} - e^{-j(2π/10)n})/(2j)，对照综合方程得 a1 = 1/(2j)、a9 = -1/(2j)、a0 = 1，其余为零。（官方习题 P10.2）",
+       "origin": "official"
+      },
+      {
+       "id": "lec10-q3",
+       "type": "text",
+       "prompt": "周期 N = 4 的序列在一个周期内为 x[0] = 1，x[1] = 0，x[2] = 2，x[3] = -1。用分析方程 a_k = (1/4)·Σ_{n=0}^{3} x[n]·e^{-jk(π/2)n} 依次求 a0、a1、a2、a3。",
+       "answer": [
+        "a0 = 1/2",
+        "a1 = -(1+j)/4",
+        "a2 = 1",
+        "a3 = -(1-j)/4"
+       ],
+       "explain": "代入各谐波复指数的值（e^{-jπ/2} = -j、e^{-jπ} = -1、e^{-j3π/2} = j 等）：a0 = (1+0+2-1)/4 = 1/2；a1 = (1 - 2 - j)/4 = -(1+j)/4；a2 = (1+2+1)/4 = 1；a3 = (-1+j)/4 = -(1-j)/4。可用综合方程代回验证还原 x[n]。（官方习题 P10.5）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：离散时间傅里叶变换",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "第 11 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 11 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=HKMY-8BqWWw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/9434f9bde960fd3b2b81de3ad442f902_MITRES_6_007S11_lec11.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§5.5–5.11 离散时间傅里叶变换的性质、卷积与调制性质、对偶性（pp. 321–347）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec11-q1",
+       "type": "choice",
+       "prompt": "求 x[n] = (1/2)^n·u[n] 的离散时间傅里叶变换。",
+       "options": [
+        "X(e^{jω}) = 1/(1 - (1/2)e^{-jω})",
+        "X(e^{jω}) = 1/(1 + (1/2)e^{-jω})",
+        "X(e^{jω}) = 1/(1 - (1/2)e^{jω})",
+        "X(e^{jω}) = 1/(1 - 2e^{-jω})"
+       ],
+       "answer": 0,
+       "explain": "按定义求和：X = Σ_{n≥0} (1/2)^n·e^{-jωn}，等比级数公比为 (1/2)e^{-jω}，故 X = 1/(1 - (1/2)e^{-jω})。注意 X(e^{j0}) = 2、X(e^{jπ}) = 2/3，变换恒为 2π 周期。（官方习题 P11.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec11-q2",
+       "type": "choice",
+       "prompt": "初始静止的 LTI 系统满足差分方程 y[n] - (1/2)y[n-1] = x[n]。其冲激响应 h[n] 为？",
+       "options": [
+        "h[n] = (1/2)^n·u[n]",
+        "h[n] = 2^n·u[n]",
+        "h[n] = (1/2)^n·u[n-1]",
+        "h[n] = (-1/2)^n·u[n]"
+       ],
+       "answer": 0,
+       "explain": "两边取 DTFT：Y·(1 - (1/2)e^{-jω}) = X，H = 1/(1 - (1/2)e^{-jω})，反变换即 h[n] = (1/2)^n u[n]；也可直接递推：h[0] = 1，h[n] = (1/2)h[n-1]。（官方习题 P11.2）",
+       "origin": "official"
+      },
+      {
+       "id": "lec11-q3",
+       "type": "choice",
+       "prompt": "把某低通滤波器的冲激响应 h[n] 乘以 (-1)^n 得到新系统。新系统的频率响应为？",
+       "options": [
+        "H_new(e^{jω}) = H(e^{j(ω-π)})",
+        "H_new(e^{jω}) = H(e^{jω})·e^{-jω}",
+        "H_new(e^{jω}) = H(e^{jω/2})",
+        "H_new(e^{jω}) = -H(e^{jω})"
+       ],
+       "answer": 0,
+       "explain": "(-1)^n = e^{jπn}，由频移性质，时域乘 e^{jπn} 对应频域右移 π：H_new(e^{jω}) = H(e^{j(ω-π)})。利用 2π 周期性，通带从 0 附近搬到 π 附近，低通变高通。（官方讲义调制性质应用）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：滤波",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "第 12 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 12 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=P5Ce9tbK86M"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/5996085dee876b97bedcf6aa82a7d9b4_MITRES_6_007S11_lec12.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§6.1–6.4 理想与非理想频率选择性滤波器（pp. 401–422）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec12-q1",
+       "type": "choice",
+       "prompt": "改编自官方习题 P12.3。一阶 RC 低通滤波器的频率响应为 $H(j\\omega)=\\frac{1}{1+j\\omega RC}$，截止频率定义为 $|H|$ 降到最大值 $1/\\sqrt{2}$ 处的频率。取 $R=1\\,\\mathrm{k\\Omega}$、$C=1\\,\\mathrm{\\mu F}$，截止频率约为多少？",
+       "options": [
+        "约 159 Hz",
+        "约 1 kHz",
+        "约 1.59 kHz",
+        "约 100 Hz"
+       ],
+       "answer": 0,
+       "explain": "截止条件 $|H|=1/\\sqrt{2}$ 对应 $\\omega_c RC=1$，即 $\\omega_c=1/RC=10^3\\ \\mathrm{rad/s}$；换算成频率 $f_c=\\omega_c/(2\\pi)\\approx 159\\ \\mathrm{Hz}$（终端实算 159.15 Hz）。这也是波德图上两条渐近线的交点。",
+       "origin": "official"
+      },
+      {
+       "id": "lec12-q2",
+       "type": "text",
+       "prompt": "改编自官方习题 P12.4。离散时间微分器的频率响应为 $H(e^{j\\Omega})=j\\Omega$（$|\\Omega|\\le\\pi$）。输入 $x[n]=\\cos\\bigl(\\frac{\\pi}{4}n+\\frac{\\pi}{6}\\bigr)$，求输出 $y[n]$。",
+       "answer": [
+        "y[n] = -(pi/4)sin(pi*n/4 + pi/6)",
+        "y[n] = -(π/4)sin(πn/4 + π/6)",
+        "-(π/4)sin(πn/4+π/6)"
+       ],
+       "explain": "把 $x[n]$ 分解成 $\\pm\\pi/4$ 两个复指数分量，分别乘以 $H(\\pm\\pi/4)=\\pm j\\pi/4$ 后叠加，得 $y[n]=-\\frac{\\pi}{4}\\sin\\bigl(\\frac{\\pi}{4}n+\\frac{\\pi}{6}\\bigr)$（终端数值验证一致）。微分器把余弦变成正弦、幅度乘上数字频率 $\\Omega_0$。",
+       "origin": "official"
+      },
+      {
+       "id": "lec12-q3",
+       "type": "choice",
+       "prompt": "改编自官方习题 P12.5。两个 LTI 系统：系统 1 为 $y_1[n]=\\frac{1}{2}\\bigl(x[n]+x[n-1]\\bigr)$，系统 2 为 $y_2[n]=\\frac{1}{2}\\bigl(x[n]-x[n-1]\\bigr)$。两者的滤波类型分别是？",
+       "options": [
+        "系统 1 低通、系统 2 高通",
+        "系统 1 高通、系统 2 低通",
+        "两者都是低通",
+        "两者都是高通"
+       ],
+       "answer": 0,
+       "explain": "$H_1(\\Omega)=\\frac{1}{2}(1+e^{-j\\Omega})=e^{-j\\Omega/2}\\cos(\\Omega/2)$：$|H_1(0)|=1$、$|H_1(\\pi)|=0$，是低通；$H_2(\\Omega)=\\frac{1}{2}(1-e^{-j\\Omega})=je^{-j\\Omega/2}\\sin(\\Omega/2)$：$|H_2(0)|=0$、$|H_2(\\pi)|=1$，是高通（终端实算验证）。求平均抑制快变化、作差抑制慢变化，直觉与公式一致。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "hw2-fourier",
+     "kind": "assignment",
+     "title": "作业 2：傅里叶分析（站内 OJ）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方习题与解答（PDF，26 份）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "第三部分：调制与采样",
+   "items": [
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：连续时间调制",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec13",
+       "title": "第 13 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 13 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=UIgA0czNj5g"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/a774c49855ba6bfe7266943eb8b5bc41_MITRES_6_007S11_lec13.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§7.0–7.3 连续时间正弦幅度调制及其应用、单边带（pp. 447–468）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec13-q1",
+       "type": "text",
+       "prompt": "改编自官方习题 P13.1。设 $x(t)=\\cos(20\\pi t)$，载波为 $\\cos(200\\pi t)$，幅度调制输出 $y(t)=x(t)\\cos(200\\pi t)$。写出 $y(t)$ 的显式表达式，并指出各分量的频率。",
+       "answer": [
+        "y(t) = (1/2)cos(180πt) + (1/2)cos(220πt)",
+        "0.5cos(180πt)+0.5cos(220πt)",
+        "y(t) = 1/2·cos(180πt) + 1/2·cos(220πt)"
+       ],
+       "explain": "由积化和差 $\\cos A\\cos B=\\frac{1}{2}[\\cos(A-B)+\\cos(A+B)]$，得 $y(t)=\\frac{1}{2}\\cos(180\\pi t)+\\frac{1}{2}\\cos(220\\pi t)$，即 90 Hz 与 110 Hz 两个边带分量（终端逐点数值验证一致）。这正是频谱搬移：10 Hz 的信息被搬到 100 Hz 载频的两侧。",
+       "origin": "official"
+      },
+      {
+       "id": "lec13-q2",
+       "type": "choice",
+       "prompt": "改编自官方习题 P13.4。异步幅度调制 $y(t)=[A+x(t)]\\cos\\omega_c t$，单音调制 $x(t)=\\cos\\omega_m t$，调制指数 $m=K/A$（$K$ 为 $x(t)$ 的最大幅度）。传输效率定义为边带功率占总功率的比例。$m=1$ 时效率是多少？",
+       "options": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "1/4"
+       ],
+       "answer": 0,
+       "explain": "$y(t)=A\\cos\\omega_c t+\\frac{K}{2}\\cos(\\omega_c-\\omega_m)t+\\frac{K}{2}\\cos(\\omega_c+\\omega_m)t$，总功率 $P_y=A^2/2+K^2/4$，边带功率 $K^2/4$，效率 $E=\\frac{K^2/4}{A^2/2+K^2/4}=\\frac{m^2}{2+m^2}$；$m=1$ 时 $E=1/3\\approx 33\\%$（终端数值积分与公式一致）。注入载波越多，发射功率的浪费越严重。",
+       "origin": "official"
+      },
+      {
+       "id": "lec13-q3",
+       "type": "text",
+       "prompt": "改编自官方习题 P13.3。同步解调系统中，解调载波与调制载波同频，但相位差 $\\Delta\\phi=\\pi/3$。经低通滤波后，解调器输出是多少（用 $x(t)$ 表示）？",
+       "answer": [
+        "x(t)/4",
+        "(1/4)x(t)",
+        "0.25x(t)"
+       ],
+       "explain": "$w(t)=x(t)\\cos\\omega_c t\\cos(\\omega_c t+\\Delta\\phi)=\\frac{1}{2}x(t)\\cos\\Delta\\phi+\\frac{1}{2}x(t)\\cos(2\\omega_c t+\\Delta\\phi)$，低通滤波去掉 $2\\omega_c$ 项后输出 $\\frac{1}{2}x(t)\\cos\\Delta\\phi$；$\\cos(\\pi/3)=\\frac{1}{2}$，故输出为 $x(t)/4$（终端实算 0.25）。若相位差为 $\\pi/2$，输出将为零。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：幅度调制演示",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec14",
+       "title": "第 14 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 14 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=KT3yNuY_FPM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/440890ad828f2ae54b340f449e24eda3_MITRES_6_007S11_lec14.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：复习 §4.6.5 时频缩放（pp. 207–208）；§7.1、§7.2.2 幅度调制与频分复用（pp. 449–464）；§7.6 连续时间频",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec14-q1",
+       "type": "choice",
+       "prompt": "改编自官方习题 P14.1。$y(t)=[A+x(t)]\\cos\\omega_c t$，$x(t)=\\cos\\omega_m t$。示波器上观察到已调信号的包络最大值为 3 V、最小值为 1 V。调制指数 $K/A$ 是多少？",
+       "options": [
+        "0.5",
+        "1",
+        "1.5",
+        "2"
+       ],
+       "answer": 0,
+       "explain": "包络为 $A+x(t)$：最大 $A+K=3$、最小 $A-K=1$，解得 $A=2$、$K=1$，$m=K/A=0.5$，即 50% 调制（终端实算）。此时包络恒正、无失真，可以用包络检波恢复 $x(t)$；若最小值跌破零（过调制），包络检波就会失真。",
+       "origin": "official"
+      },
+      {
+       "id": "lec14-q2",
+       "type": "choice",
+       "prompt": "改编自官方习题 P14.4。演示中的频谱分析仪以间隔 $T$ 截取 $N=5$ 个样本 $x[n]=x_c(nT)$ 并计算 $X[k]=\\sum_{n=0}^{N-1}x[n]e^{-j2\\pi kn/N}$。设 $x_c(t)=\\cos\\omega_0 t$ 且 $\\omega_0 T=\\frac{4\\pi}{5}$。哪些 $k$ 的 $X[k]$ 非零、幅值是多少？",
+       "options": [
+        "k=2 与 k=3，幅值各 2.5",
+        "k=0 与 k=1，幅值各 2.5",
+        "k=1 与 k=4，幅值各 2.5",
+        "只有 k=2，幅值 5"
+       ],
+       "answer": 0,
+       "explain": "$x[n]=\\cos(4\\pi n/5)$ 的数字频率恰好落在 DFT 第 2 个频点上：正频率分量贡献 $k=2$，负频率分量 $-4\\pi/5\\equiv 2\\pi-4\\pi/5$ 贡献 $k=3$，各得 $N/2=2.5$，其余 $k$ 为零（终端 DFT 实算：$X[2]=X[3]=2.5$）。若 $\\omega_0 T$ 不正落在频点上，能量会泄漏到所有频点。",
+       "origin": "official"
+      },
+      {
+       "id": "lec14-q3",
+       "type": "text",
+       "prompt": "改编自官方习题 P14.2。系统 $y(t)=x(2t)$。若 $X(j\\omega)$ 带限于 $|\\omega|\\le\\omega_M$，写出 $Y(j\\omega)$ 与 $X$ 的关系，并指出输出的带宽。",
+       "answer": [
+        "Y(jω) = (1/2)X(jω/2)，带宽 2ωM",
+        "Y(jω)=½X(jω/2)，带宽 2ωM",
+        "(1/2)X(jω/2)"
+       ],
+       "explain": "作变量代换 $\\tau=2t$：$Y(j\\omega)=\\int x(2t)e^{-j\\omega t}dt=\\frac{1}{2}\\int x(\\tau)e^{-j(\\omega/2)\\tau}d\\tau=\\frac{1}{2}X(j\\omega/2)$（用高斯脉冲做数值傅里叶变换逐点验证一致）。时间压缩一倍，频谱扩展一倍且幅度减半，输出带宽为 $2\\omega_M$。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：离散时间调制",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "第 15 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 15 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=GrnYlDAsmuA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/c0f6454b25a3207af3ada5d540227db8_MITRES_6_007S11_lec15.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§7.5 离散时间幅度调制（pp. 473–479）；§7.4 脉冲幅度调制与时分复用（pp. 469–473）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec15-q1",
+       "type": "choice",
+       "prompt": "改编自官方习题 P15.2。$y[n]=x[n]\\cos\\bigl(\\frac{\\pi}{2}n\\bigr)$，$x[n]$ 的频谱 $X(e^{j\\Omega})$ 带限于 $|\\Omega|\\le\\frac{\\pi}{4}$。在一个 $2\\pi$ 周期内，$Y(e^{j\\Omega})$ 的非零区间是？",
+       "options": [
+        "[π/4, 3π/4] 与 [−3π/4, −π/4]",
+        "[−π/4, π/4]（没有变化）",
+        "[0, π] 整段",
+        "整个周期（两份副本重叠混叠）"
+       ],
+       "answer": 0,
+       "explain": "$Y(e^{j\\Omega})=\\frac{1}{2}[X(e^{j(\\Omega-\\pi/2)})+X(e^{j(\\Omega+\\pi/2)})]$：两份副本分别以 $\\pm\\pi/2$ 为中心、各占 $\\pi/2$ 宽，即 $[\\pi/4, 3\\pi/4]$ 与 $[-3\\pi/4, -\\pi/4]$。因 $\\Omega_M=\\pi/4<\\min(\\pi/2, \\pi-\\pi/2)$，副本既不互相重叠、也不从周期边界折回（终端 DTFT 数值验证支撑区间一致）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec15-q2",
+       "type": "choice",
+       "prompt": "改编自本讲官方讲义内容：乘 $(-1)^n$ 相当于载频 $\\Omega_c=\\pi$ 的调制。把 $x[n]$ 乘以 $(-1)^n$，其频谱变成什么？",
+       "options": [
+        "X(e^{j(Ω−π)})，高低频互换",
+        "X(e^{jΩ/2})",
+        "X(e^{j2Ω})",
+        "不变"
+       ],
+       "answer": 0,
+       "explain": "$(-1)^n=e^{j\\pi n}$，由调制性质频谱平移 $\\pi$：$x[n](-1)^n\\leftrightarrow X(e^{j(\\Omega-\\pi)})=X(e^{j(\\Omega+\\pi)})$（周期 $2\\pi$ 使两者等价；终端数值验证误差在 $10^{-13}$ 量级）。效果是高频与低频互换，因此「乘 $(-1)^n$ → 低通滤波 → 再乘 $(-1)^n$」即可实现高通滤波。",
+       "origin": "official"
+      },
+      {
+       "id": "lec15-q3",
+       "type": "text",
+       "prompt": "改编自官方习题 P15.7。$w(t)=x_1(t)x_2(t)$，其中 $x_1(t)$ 带限于 3 kHz、$x_2(t)$ 带限于 4 kHz。对 $w(t)$ 冲激串采样后想用理想低通精确恢复，最大采样周期 $T$ 是多少？",
+       "answer": [
+        "T ≤ 1/14000 s ≈ 71.4 μs（fs ≥ 14 kHz）",
+        "1/14000 s",
+        "T < π/(ω1+ω2) = 71.4 μs"
+       ],
+       "explain": "由调制性质 $W(j\\omega)=\\frac{1}{2\\pi}X_1*X_2$，卷积使带宽相加：$w(t)$ 带限于 $f_1+f_2=7\\ \\mathrm{kHz}$。奈奎斯特要求 $f_s>2\\times 7000=14\\ \\mathrm{kHz}$，故 $T<\\frac{1}{14000}\\ \\mathrm{s}\\approx 71.4\\ \\mathrm{\\mu s}$（终端实算 $\\pi/(\\omega_1+\\omega_2)=7.143\\times 10^{-5}\\ \\mathrm{s}$）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：采样",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec16",
+       "title": "第 16 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 16 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=P3eLer1edx8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8708ec068ebdea2c4ee2f38fad39fb83_MITRES_6_007S11_lec16.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§8.0–8.1 采样定理、§8.3 欠采样的影响：混叠（pp. 513–531）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec16-q1",
+       "type": "text",
+       "prompt": "改编自官方习题 P16.1。以 $T=1\\ \\mathrm{ms}$ 对 $x(t)=\\cos\\omega_0 t$ 采样，得到 $x[n]=(-1)^n$。给出三个互不相同的可能 $\\omega_0$ 值。",
+       "answer": [
+        "ω0 = 1000π、3000π、5000π rad/s",
+        "10^3π、3×10^3π、5×10^3π rad/s",
+        "ω0 = (2k+1)×1000π rad/s（k=0,1,2）"
+       ],
+       "explain": "要求 $\\cos(\\omega_0 n T)=\\cos(\\pi n)=(-1)^n$，即 $\\omega_0 T$ 是 $\\pi$ 的奇数倍：$\\omega_0=(2k+1)\\pi\\times 10^3\\ \\mathrm{rad/s}$。取 $k=0,1,2$ 得 $1000\\pi$、$3000\\pi$、$5000\\pi\\ \\mathrm{rad/s}$（终端逐点验证）。仅凭样本无法区分这些频率——这就是混叠。",
+       "origin": "official"
+      },
+      {
+       "id": "lec16-q2",
+       "type": "choice",
+       "prompt": "改编自官方习题 P16.3。采样周期 $T=1\\ \\mathrm{ms}$（$f_s=1\\ \\mathrm{kHz}$），$x(t)=\\cos(2\\pi\\cdot 750t-\\pi/2)$，样本冲激串经增益 $T$、截止 500 Hz 的理想低通重建。输出 $x_r(t)$ 是？",
+       "options": [
+        "cos(500πt + π/2)（混叠到 250 Hz，相位翻转）",
+        "cos(1500πt − π/2)（原样恢复 750 Hz）",
+        "0（完全丢失）",
+        "cos(500πt − π/2)（混叠到 250 Hz，相位不变）"
+       ],
+       "answer": 0,
+       "explain": "750 Hz 超过 $f_s/2=500\\ \\mathrm{Hz}$，混叠到 $|750-1000|=250\\ \\mathrm{Hz}$，且频率倒折伴随相位反号：原样本恰与 $\\cos(2\\pi\\cdot 250t+\\pi/2)$ 的样本逐点相等（终端实算验证），故 $x_r(t)=\\cos(500\\pi t+\\pi/2)=-\\sin(500\\pi t)$。重建输出的样本与原信号的样本一致，但信号本身已经不同。",
+       "origin": "official"
+      },
+      {
+       "id": "lec16-q3",
+       "type": "choice",
+       "prompt": "改编自官方习题 P16.2。以 $T=\\frac{1}{3}\\ \\mathrm{s}$（$\\omega_s=6\\pi$）对 $\\cos\\omega_0 t$ 采样。在 $\\omega_0\\in\\{\\pi,\\ 2\\pi,\\ 3\\pi,\\ 5\\pi\\}$ 中，哪两个 $\\omega_0$ 给出完全相同的样本序列？",
+       "options": [
+        "ω0 = π 与 ω0 = 5π",
+        "ω0 = π 与 ω0 = 2π",
+        "ω0 = 2π 与 ω0 = 3π",
+        "ω0 = 3π 与 ω0 = 5π"
+       ],
+       "answer": 0,
+       "explain": "样本为 $\\cos(\\omega_0 n/3)$。$\\cos(5\\pi n/3)=\\cos(2\\pi n-\\pi n/3)=\\cos(\\pi n/3)$，与 $\\omega_0=\\pi$ 的样本完全相同（终端对 $n=0\\ldots 23$ 逐点验证；其余配对均不相同）。原因：$5\\pi-6\\pi=-\\pi$，两个频率恰差一个采样频率 $\\omega_s$，采样后不可分辨。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：插值",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec17",
+       "title": "第 17 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 17 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=_WV4JlBOQro"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8d5b8d4542cb5981605e26501d260517_MITRES_6_007S11_lec17.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§8.1.2 零阶保持采样（pp. 519–521）；§8.2 用插值重建信号（pp. 521–526）；§8.4 连续时间信号的离散时间处理（p",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec17-q1",
+       "type": "choice",
+       "prompt": "信号 $x(t)$ 带限于 $|\\omega|\\le\\omega_m$，用周期 $T$ 的冲激串采样。要保证不发生混叠（从而可用理想低通完全恢复），采样周期 $T$ 必须满足什么条件？（改编自官方习题 P17.3）",
+       "options": [
+        "$T < \\pi/\\omega_m$",
+        "$T < 2\\pi/\\omega_m$",
+        "$T > \\pi/\\omega_m$",
+        "$\\omega_m T > \\pi$"
+       ],
+       "answer": 0,
+       "explain": "采样角频率 $\\omega_s = 2\\pi/T$。无混叠要求 $\\omega_s > 2\\omega_m$，即 $2\\pi/T > 2\\omega_m$，化简得 $T < \\pi/\\omega_m$。数值验证（终端实算）：取 $\\omega_m=10$，$T=\\pi/10$ 时恰有 $\\omega_s = 2\\omega_m$，处于临界点。",
+       "origin": "official"
+      },
+      {
+       "id": "lec17-q2",
+       "type": "choice",
+       "prompt": "零阶保持相当于把样本冲激串与宽 $T$ 的矩形脉冲 $h_0(t)=u(t)-u(t-T)$ 卷积，其频率响应 $H_0(j\\omega)=\\frac{2\\sin(\\omega T/2)}{\\omega}e^{-j\\omega T/2}$。在采样角频率 $\\omega=\\omega_s=2\\pi/T$ 处，$|H_0(j\\omega)|$ 等于多少？（改编自官方习题 P17.4 的零阶保持频响）",
+       "options": [
+        "$0$",
+        "$1$",
+        "$T$",
+        "$2\\pi/T$"
+       ],
+       "answer": 0,
+       "explain": "代入 $\\omega=2\\pi/T$：分子 $2\\sin(\\pi)=0$，故 $|H_0|=0$（终端实算：$T=0.7$ 时得 $2.7\\times10^{-17}\\approx 0$）。也就是说零阶保持的频响在采样频率及其整数倍处正好为零——这解释了为什么能量主要留在基带，但它与理想低通的差别正是阶梯「锯齿」的来源。",
+       "origin": "official"
+      },
+      {
+       "id": "lec17-q3",
+       "type": "choice",
+       "prompt": "连续时间 LTI 系统满足 $\\frac{dy_c(t)}{dt}+y_c(t)=x_c(t)$，输入为单位冲激 $\\delta(t)$，故 $y_c(t)=e^{-t}u(t)$。以周期 $T$ 采样得序列 $y[n]=y_c(nT)=e^{-nT}u[n]$。要设计离散时间滤波器 $H(\\Omega)$ 使输出 $w[n]=\\delta[n]$，即 $H(\\Omega)Y(\\Omega)=1$，$H(\\Omega)$ 应取什么？（改编自官方习题 P17.7）",
+       "options": [
+        "$1-e^{-(T+j\\Omega)}$",
+        "$1+e^{-(T+j\\Omega)}$",
+        "$\\dfrac{1}{1-e^{-(T+j\\Omega)}}$",
+        "$e^{-(T+j\\Omega)}-1$"
+       ],
+       "answer": 0,
+       "explain": "$Y(\\Omega)=\\sum_{n=0}^{\\infty}e^{-nT}e^{-j\\Omega n}=\\dfrac{1}{1-e^{-(T+j\\Omega)}}$，故 $H(\\Omega)=1/Y(\\Omega)=1-e^{-(T+j\\Omega)}$，对应 $h[0]=1$、$h[1]=-e^{-T}$、其余为零。数值验证（终端实算，$T=0.3$、$\\Omega=0.7$）：$H\\cdot Y=1.000+0.000j$，恰为单位增益。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：连续时间信号的离散时间处理",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec18",
+       "title": "第 18 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 18 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=Q7aZNgY18b4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/9d7dd2f5a1a5281cbc6767e3e6188d8d_MITRES_6_007S11_lec18.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§8.4 连续时间信号的离散时间处理（pp. 531–539）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec18-q1",
+       "type": "choice",
+       "prompt": "想用「采样 + 离散时间滤波 + 重建」实现一个截止频率为 $500\\pi$ rad/s 的连续时间理想低通。采样周期 $T$ 最大可取多少？（改编自官方习题 P18.2）",
+       "options": [
+        "$1$ ms",
+        "$2$ ms",
+        "$4$ ms",
+        "$5$ ms"
+       ],
+       "answer": 1,
+       "explain": "连续域最高有效频率 $\\omega=500\\pi$ 最多映射到离散域折叠点 $\\Omega=\\pi$。由 $\\Omega=\\omega T$ 得 $T\\le\\pi/(500\\pi)=1/500$ s $=2$ ms（终端实算）。此时离散滤波器 $G(\\Omega)$ 是截止为 $\\pi$ 的理想低通；若 $T$ 更小，则 $G(\\Omega)$ 的截止相应小于 $\\pi$。",
+       "origin": "official"
+      },
+      {
+       "id": "lec18-q2",
+       "type": "choice",
+       "prompt": "采样频率为 $20$ kHz 的「采样 + 离散时间处理」系统没有抗混叠滤波器。输入 $x_c(t)=\\cos(2\\pi\\cdot27000\\,t)$ 时，输出重建信号的频率是多少 Hz？（改编自官方习题 P18.3）",
+       "options": [
+        "$27000$ Hz",
+        "$13000$ Hz",
+        "$7000$ Hz",
+        "$3000$ Hz"
+       ],
+       "answer": 2,
+       "explain": "$27000>20000/2$，混叠发生：采样序列的频率折叠为 $27000-20000=7000$ Hz（终端实算验证；同法 $17000$ Hz 折叠为 $3000$ Hz，而 $5000$ Hz 不混叠）。重建出的正弦频率由混叠后的序列频率决定，与原输入频率无关。",
+       "origin": "official"
+      },
+      {
+       "id": "lec18-q3",
+       "type": "choice",
+       "prompt": "可调带宽滤波器结构中，离散时间滤波器的截止为 $\\pi/2$，要求它对应连续时间截止 $\\omega_c$；输入端抗混叠滤波器截止为 $\\omega_a$。用 $\\omega_c$ 表示，采样周期 $T_0$ 与 $\\omega_a$ 分别应取多少？（改编自官方习题 P18.4）",
+       "options": [
+        "$T_0=\\pi/(2\\omega_c)$，$\\omega_a=2\\omega_c$",
+        "$T_0=\\pi/\\omega_c$，$\\omega_a=\\omega_c$",
+        "$T_0=\\pi/(2\\omega_c)$，$\\omega_a=\\omega_c/2$",
+        "$T_0=2\\pi/\\omega_c$，$\\omega_a=2\\omega_c$"
+       ],
+       "answer": 0,
+       "explain": "映射关系 $\\Omega=\\omega T_0$：要求 $\\pi/2$ 对应 $\\omega_c$，即 $\\pi/2=\\omega_c T_0$，故 $T_0=\\pi/(2\\omega_c)$。抗混叠截止须在半采样频率处：$\\omega_a=\\pi/T_0=2\\omega_c$（终端实算验证：$\\omega_c=100\\pi$ 时 $\\omega_c T_0=\\pi/2$、$\\omega_a=200\\pi$）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：离散时间采样",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec19",
+       "title": "第 19 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 19 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=mmkOAMOw73U"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8c33a4bc0939fa291cf78a6ca55b1e7a_MITRES_6_007S11_lec19.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§8.6 离散时间信号的采样（pp. 543–548）；§8.7 离散时间的抽取与内插（pp. 548–553）；§8.5 频域采样（pp. 54",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec19-q1",
+       "type": "choice",
+       "prompt": "序列 $x[n]$ 的频谱 $X(e^{j\\omega})$ 带限于 $|\\omega|\\le\\Omega_M=3\\pi/10$。用周期为 $N$ 的冲激串对它采样后，要以理想低通精确重建，最大可取的整数 $N$ 是多少？（改编自官方习题 P19.3）",
+       "options": [
+        "$2$",
+        "$3$",
+        "$4$",
+        "$10$"
+       ],
+       "answer": 1,
+       "explain": "无混叠要求 $\\pi/N>\\Omega_M=3\\pi/10$，即 $N<10/3$，最大整数 $N=3$（终端实算：$\\pi/3\\approx1.047>0.9425$，而 $\\pi/4\\approx0.785<0.9425$）。此时低通截止须取在 $3\\pi/10$ 与 $\\pi/3$ 之间、增益为 $N$。",
+       "origin": "official"
+      },
+      {
+       "id": "lec19-q2",
+       "type": "choice",
+       "prompt": "由 $x[n]$ 构造 $x_e[n]$：$n$ 为偶数时 $x_e[n]=x[n/2]$，$n$ 为奇数时 $x_e[n]=0$（即插零升采样）。用 $X(e^{j\\omega})$ 表示 $X_e(e^{j\\omega})$ 是什么？（改编自官方习题 P19.2）",
+       "options": [
+        "$X_e(e^{j\\omega})=X(e^{j2\\omega})$",
+        "$X_e(e^{j\\omega})=X(e^{j\\omega/2})$",
+        "$X_e(e^{j\\omega})=\\frac{1}{2}X(e^{j2\\omega})$",
+        "$X_e(e^{j\\omega})=X(e^{j\\omega})$"
+       ],
+       "answer": 0,
+       "explain": "按定义直接求和：$X_e(e^{j\\omega})=\\sum_n x_e[n]e^{-j\\omega n}=\\sum_k x[k]e^{-j\\omega 2k}=X(e^{j2\\omega})$——频谱被压缩一倍。终端数值验证：取 $x[n]=0.6^n u[n]$，在 $\\Omega=0.3,0.8,1.4$ 处直接计算的 $X_e$ 与 $X(e^{j2\\Omega})$ 之差为 $0$。",
+       "origin": "official"
+      },
+      {
+       "id": "lec19-q3",
+       "type": "text",
+       "prompt": "对连续时间信号 $x(t)$ 先以采样周期 $T=1$ ms 做 C/D 转换，再按 $y[n]=x[3n]$ 做 3:1 抽取。若把整个系统等效为一次单独的 C/D 转换，等效采样周期 $T_1$ 是多少毫秒？（只填数字，可带单位）（改编自官方习题 P19.4）",
+       "answer": [
+        "3 ms",
+        "3ms",
+        "3 毫秒",
+        "3"
+       ],
+       "explain": "抽取只保留每第 3 个样本，等效于当初直接按 $3T=3$ ms 的采样周期采样（终端实算：$3\\times1=3$）。一般地，抽取比 $M$ 与采样周期相乘：$T_1=MT$；反之若先经离散低通限带到 $\\pi/M$ 再抽取，就不会混叠。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "hw3-sampling-filtering",
+     "kind": "assignment",
+     "title": "作业 3：采样与滤波（站内 OJ）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方习题与解答（PDF，26 份）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "第四部分：变换域分析",
+   "items": [
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：拉普拉斯变换",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec20",
+       "title": "第 20 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 20 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=pSN7t79RxC4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/d9f4523002b8447ba73531bcc456cd69_MITRES_6_007S11_lec20.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§9.0–9.3 拉普拉斯变换及其收敛域、逆变换（pp. 573–590）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec20-q1",
+       "type": "choice",
+       "prompt": "设 $x(t)=3e^{2t}u(t)+4e^{3t}u(t)$。对下列哪个 $a$，$x(t)e^{-at}$ 的傅里叶变换收敛？（改编自官方习题 P20.1）",
+       "options": [
+        "$a=1$",
+        "$a=2.5$",
+        "$a=3.5$",
+        "三个都收敛"
+       ],
+       "answer": 2,
+       "explain": "加权后各项为 $3e^{(2-a)t}u(t)$ 与 $4e^{(3-a)t}u(t)$，全部衰减要求 $a>2$ 且 $a>3$，即 $a>3$——这正是 $X(s)$ 的收敛域 $\\mathrm{Re}\\{s\\}>3$。三个候选中只有 $a=3.5$ 满足（终端实算逐项验证）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec20-q2",
+       "type": "choice",
+       "prompt": "$X(s)=\\dfrac{1}{(s+1)(s+2)}$，且 $x(t)$ 为右边信号（收敛域在最右极点右侧）。$x(t)$ 是什么？（改编自官方习题 P20.4）",
+       "options": [
+        "$(e^{-t}-e^{-2t})u(t)$",
+        "$(-e^{-t}+e^{-2t})u(-t)$",
+        "$(e^{-t}+e^{-2t})u(t)$",
+        "$(-e^{-t}-e^{-2t})u(-t)$"
+       ],
+       "answer": 0,
+       "explain": "部分分式 $X(s)=\\frac{1}{s+1}-\\frac{1}{s+2}$，极点在 $-1$、$-2$。右边信号取 ROC $\\mathrm{Re}\\{s\\}>-1$，两项都取右边指数：$x(t)=(e^{-t}-e^{-2t})u(t)$。终端实算验证：$\\int_0^\\infty(e^{-t}-e^{-2t})e^{-st}dt$ 在 $s=0$ 得 $0.5$、$s=1$ 得 $0.1667$，与 $\\frac{1}{(s+1)(s+2)}$ 完全一致。若改取左边或双边 ROC，同样的 $X(s)$ 会给出完全不同的信号。",
+       "origin": "official"
+      },
+      {
+       "id": "lec20-q3",
+       "type": "choice",
+       "prompt": "LTI 系统的系统函数 $H(s)=\\dfrac{1}{s+1}$（$\\mathrm{Re}\\{s\\}>-1$）。输入 $x(t)=e^{-t/2}+2e^{-t/3}$（对所有 $t$ 成立，是两个特征函数的叠加）。输出 $y(t)$ 是什么？（改编自官方习题 P20.5）",
+       "options": [
+        "$2e^{-t/2}+3e^{-t/3}$",
+        "$e^{-t/2}+2e^{-t/3}$",
+        "$2e^{-t/2}+2e^{-t/3}$",
+        "$3e^{-t/2}+2e^{-t/3}$"
+       ],
+       "answer": 0,
+       "explain": "$e^{st}$ 是特征函数：$H(s_0)e^{s_0t}$。$H(-1/2)=\\frac{1}{1-1/2}=2$，$H(-1/3)=\\frac{1}{1-1/3}=\\frac{3}{2}$（终端实算），于是 $y(t)=2e^{-t/2}+2\\cdot\\frac{3}{2}e^{-t/3}=2e^{-t/2}+3e^{-t/3}$，对所有 $t$ 成立。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec21",
+     "kind": "lecture",
+     "title": "第 21 讲：连续时间二阶系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec21",
+       "title": "第 21 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 21 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=8g4UudyOetE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/10c777db2cf27ca7a55b08d3fd6e3e78_MITRES_6_007S11_lec21.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§9.5、§9.7 拉普拉斯变换的性质、用拉普拉斯变换分析 LTI 系统（pp. 596–611）；§4.12 一阶与二阶系统（pp. 240–2",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec21-q1",
+       "type": "choice",
+       "prompt": "LTI 系统输入 $x(t)=e^{-t}u(t)$，冲激响应 $h(t)=e^{-2t}u(t)$。用拉普拉斯变换的卷积性质求输出 $y(t)$。（改编自官方习题 P21.2）",
+       "options": [
+        "$(e^{-t}-e^{-2t})u(t)$",
+        "$(e^{-2t}-e^{-t})u(t)$",
+        "$\\frac{1}{2}(e^{-t}-e^{-2t})u(t)$",
+        "$(e^{-t}+e^{-2t})u(t)$"
+       ],
+       "answer": 0,
+       "explain": "$X(s)=\\frac{1}{s+1}$（$\\mathrm{Re}\\{s\\}>-1$），$H(s)=\\frac{1}{s+2}$（$\\mathrm{Re}\\{s\\}>-2$），$Y(s)=\\frac{1}{(s+1)(s+2)}=\\frac{1}{s+1}-\\frac{1}{s+2}$，故 $y(t)=(e^{-t}-e^{-2t})u(t)$。终端实算验证：数值卷积在 $t=1,2,3.5$ 处与解析式之差 $<3\\times10^{-5}$。",
+       "origin": "official"
+      },
+      {
+       "id": "lec21-q2",
+       "type": "choice",
+       "prompt": "系统满足微分方程 $\\frac{d^2y(t)}{dt^2}-\\frac{dy(t)}{dt}-2y(t)=x(t)$，故 $H(s)=\\frac{1}{s^2-s-2}$，极点为 $s=2$ 与 $s=-1$。若要求系统稳定，收敛域应取什么？（改编自官方习题 P21.4）",
+       "options": [
+        "$\\mathrm{Re}\\{s\\}>2$",
+        "$-1<\\mathrm{Re}\\{s\\}<2$",
+        "$\\mathrm{Re}\\{s\\}<-1$",
+        "$\\mathrm{Re}\\{s\\}>-1$"
+       ],
+       "answer": 1,
+       "explain": "稳定 ⟺ 收敛域包含虚轴。极点在 $2$ 与 $-1$，包含虚轴且不含极点的条带只有 $-1<\\mathrm{Re}\\{s\\}<2$（终端实算判别式 $9$，根 $2$ 与 $-1$）。顺带一提：取因果 ROC $\\mathrm{Re}\\{s\\}>2$ 则冲激响应 $h(t)=\\frac{1}{3}(e^{2t}-e^{-t})u(t)$ 发散——因果但不稳定。",
+       "origin": "official"
+      },
+      {
+       "id": "lec21-q3",
+       "type": "choice",
+       "prompt": "系统函数 $H(s)=\\dfrac{s}{s+1}$（零点在原点、极点在 $-1$）。用几何法（或直接计算）求频率响应在 $\\omega=1$ 处的模 $|H(j\\omega)|\\big|_{\\omega=1}$。（改编自官方习题 P21.5）",
+       "options": [
+        "$0$",
+        "$\\frac{1}{2}$",
+        "$\\frac{1}{\\sqrt{2}}$",
+        "$1$"
+       ],
+       "answer": 2,
+       "explain": "$|H(j\\omega)|=\\frac{\\omega}{\\sqrt{\\omega^2+1}}$，在 $\\omega=1$ 处 $=1/\\sqrt{2}\\approx0.707$（终端实算 $0.70710678$，相位 $\\pi/2-\\pi/4=\\pi/4$）。对照几何法：分子是到零点 $s=0$ 的距离 $1$，分母是到极点 $s=-1$ 的距离 $\\sqrt{2}$；$\\omega\\to\\infty$ 时两者趋于相等，故 $|H(j\\infty)|\\to1$、相位趋于 $0$。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec22",
+     "kind": "lecture",
+     "title": "第 22 讲：z 变换",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec22",
+       "title": "第 22 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 22 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=22"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=0Gat_aSzi5Y"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/a7c147c0ec77f3e04d6ed4ddd9d28ee1_MITRES_6_007S11_lec22.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§10.0–10.3 z 变换及其收敛域、逆变换（pp. 629–646）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec22-q1",
+       "type": "choice",
+       "prompt": "求序列 x[n] = 2^n u[n] 的 z 变换及其收敛域。",
+       "options": [
+        "X(z) = 1/(1-2z^{-1})，|z| > 2",
+        "X(z) = 1/(1-2z^{-1})，|z| < 2",
+        "X(z) = 1/(1+2z^{-1})，|z| > 2",
+        "X(z) = 2/(1-z^{-1})，|z| > 1"
+       ],
+       "answer": 0,
+       "explain": "按定义 X(z) = Σ_{n≥0} 2^n z^{-n} = Σ (2z^{-1})^n，几何级数收敛要求 |2z^{-1}| < 1，即 |z| > 2，和为 1/(1-2z^{-1})。该序列不绝对可和，傅里叶变换不收敛，但 z 变换存在。（改编自官方习题 P22.2）",
+       "origin": "official"
+      },
+      {
+       "id": "lec22-q2",
+       "type": "choice",
+       "prompt": "有理 z 变换 X(z) 的极点位于 z = 1/2 和 z = 2，且 x[n] 是右边序列。收敛域是什么？该序列的傅里叶变换是否收敛？",
+       "options": [
+        "|z| > 2；傅里叶变换不收敛",
+        "|z| > 1/2；傅里叶变换收敛",
+        "1/2 < |z| < 2；傅里叶变换收敛",
+        "|z| < 1/2；傅里叶变换不收敛"
+       ],
+       "answer": 0,
+       "explain": "右边序列的收敛域在最外侧极点之外，即 |z| > 2；该收敛域不包含单位圆，故傅里叶变换不收敛。只有当序列双边、收敛域取环带 1/2 < |z| < 2 时才包含单位圆、傅里叶变换收敛。（对应官方讲义 Transparency 22.8–22.10 与习题 P22.3）",
+       "origin": "official"
+      },
+      {
+       "id": "lec22-q3",
+       "type": "text",
+       "prompt": "LTI 系统的系统函数为 H(z) = 1/(1-(1/4)z^{-1})，|z| > 1/4。利用 z^n 是 LTI 系统特征函数这一事实，求输入 x[n] = (1/3)^n + 3(1/2)^n（对所有 n 取值）时的输出 y[n]。",
+       "answer": [
+        "y[n] = 4(1/3)^n + 6(1/2)^n"
+       ],
+       "explain": "H(1/3) = 1/(1-3/4) = 4，H(1/2) = 1/(1-1/2) = 2。由特征函数性质与线性：y[n] = 4·(1/3)^n + 3·2·(1/2)^n = 4(1/3)^n + 6(1/2)^n。（改编自官方习题 P22.1）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec23",
+     "kind": "lecture",
+     "title": "第 23 讲：连续时间滤波器到离散时间滤波器的映射",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec23",
+       "title": "第 23 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 23 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=z8sXXQxcmN4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/6b7a629ebe6c8ee01fc3376b95de4d1d_MITRES_6_007S11_lec23.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§10.5、§10.7 z 变换的性质、用 z 变换分析 LTI 系统（pp. 649–658）；§10.4 由零极点图几何求傅里叶变换（pp. ",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec23-q1",
+       "type": "choice",
+       "prompt": "因果 LTI 系统由差分方程 y[n] - 3y[n-1] + 2y[n-2] = x[n] 描述。求系统函数 H(z)、其收敛域，并判断系统是否稳定。",
+       "options": [
+        "H(z) = 1/((1-2z^{-1})(1-z^{-1}))，|z| > 2；不稳定",
+        "H(z) = 1/((1-2z^{-1})(1-z^{-1}))，|z| > 1；稳定",
+        "H(z) = 1/((1+2z^{-1})(1-z^{-1}))，|z| > 2；不稳定",
+        "H(z) = 1/((1-2z^{-1})(1-z^{-1}))，1 < |z| < 2；稳定"
+       ],
+       "answer": 0,
+       "explain": "两边取 z 变换：H(z) = 1/(1-3z^{-1}+2z^{-2}) = 1/((1-2z^{-1})(1-z^{-1}))，极点为 z = 2 与 z = 1。因果系统的收敛域在最外侧极点之外，即 |z| > 2；收敛域不含单位圆，且极点 z = 2 在单位圆外，故系统不稳定。（官方习题 P23.2）",
+       "origin": "official"
+      },
+      {
+       "id": "lec23-q2",
+       "type": "choice",
+       "prompt": "连续时间系统 d²y/dt² + 5 dy/dt + 6y(t) = x(t) + 2 dx/dt，用冲激响应不变法（采样间隔 T = 0.01）映射为离散系统。所得单位样值响应 h_d[n] 是？",
+       "options": [
+        "h_d[n] = 5e^{-0.03n}u[n] - 3e^{-0.02n}u[n]",
+        "h_d[n] = 5e^{-0.02n}u[n] - 3e^{-0.03n}u[n]",
+        "h_d[n] = 5e^{-3n}u[n] - 3e^{-2n}u[n]",
+        "h_d[n] = e^{-0.05n}u[n]"
+       ],
+       "answer": 0,
+       "explain": "H_c(s) = (1+2s)/(s²+5s+6) = 5/(s+3) - 3/(s+2)，故 h_c(t) = 5e^{-3t}u(t) - 3e^{-2t}u(t)。逐极点映射 e^{-at} → e^{-aTn}：T = 0.01 时 e^{-3T} = e^{-0.03}、e^{-2T} = e^{-0.02}，故 h_d[n] = h_c(nT) = 5e^{-0.03n}u[n] - 3e^{-0.02n}u[n]。（官方习题 P23.6，按官方解约定 h_d[n] = h_c(nT)）",
+       "origin": "official"
+      },
+      {
+       "id": "lec23-q3",
+       "type": "text",
+       "prompt": "连续时间滤波器 dy/dt + 0.5y(t) = x(t)。把一阶导数用一阶前向差分替换得到离散滤波器（假设因果）。T 在什么范围时该离散滤波器不稳定？",
+       "answer": [
+        "T > 4"
+       ],
+       "explain": "前向差分给出差分方程 (y[n+1]-y[n])/T + 0.5y[n] = x[n]，极点 z = 1-0.5T。因果系统稳定要求极点在单位圆内：|1-0.5T| < 1，即 0 < T < 4；故 T > 4 时不稳定（T = 4 时极点恰在 z = -1，为临界情形）。这也说明用前向差分替换导数可能把稳定的连续系统映射成不稳定的离散系统。（官方习题 P23.7）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec24",
+     "kind": "lecture",
+     "title": "第 24 讲：巴特沃斯滤波器",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec24",
+       "title": "第 24 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 24 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=24"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=4Q1fWMxVDZY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/6ffe3f6c387555a8db26f1f3bbaddfb5_MITRES_6_007S11_lec24.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§6.5 巴特沃斯频率选择性滤波器（pp. 422–428）；§9.7.3 巴特沃斯滤波器（pp. 611–614）；§10.8.3 双线性变换（",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec24-q1",
+       "type": "choice",
+       "prompt": "五阶巴特沃斯低通滤波器，截止频率 1 kHz，传递函数 B(s)。其幅度平方 |B(jω)|² 的表达式是？",
+       "options": [
+        "1/(1+(ω/(2000π))^{10})",
+        "1/(1+(ω/(2000π))^{5})",
+        "1/(1+(ω/(1000π))^{10})",
+        "1/(1+(ω/(2000π))^{25})"
+       ],
+       "answer": 0,
+       "explain": "|B(jω)|² = 1/(1+(ω/ω_c)^{2N})，这里 N = 5、ω_c = 2π×1000 = 2000π rad/s，故指数为 2N = 10。（官方习题 P24.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec24-q2",
+       "type": "choice",
+       "prompt": "设计巴特沃斯低通：ω_p = 2π 处衰减不超过 1 dB，ω_s = 3π 处至少衰减 15 dB。最小整数阶数 N 是多少？",
+       "options": [
+        "5",
+        "6",
+        "7",
+        "10"
+       ],
+       "answer": 1,
+       "explain": "N ≥ lg[(10^{15/10}-1)/(10^{1/10}-1)] / (2 lg(3π/2π)) = lg(30.62/0.2589)/(2 lg 1.5) ≈ 2.073/0.352 ≈ 5.88，取最小整数 N = 6。（官方习题 P24.6：N = 5.88 → 6）",
+       "origin": "official"
+      },
+      {
+       "id": "lec24-q3",
+       "type": "text",
+       "prompt": "H_c(s) = 1/(s+a)（a > 0）。用 T = 2 的双线性变换映射为离散系统函数 H_d(z)：极点位于哪里？a > 0 时它是否总在单位圆内？",
+       "answer": [
+        "z = (1-a)/(1+a)",
+        "是，a > 0 时 |z| < 1，极点总在单位圆内"
+       ],
+       "explain": "T = 2 时 s = (1-z^{-1})/(1+z^{-1})，代入得 H_d(z) = (1+z^{-1})/((1+a)+(a-1)z^{-1})，极点 z = (1-a)/(1+a)。对一切 a > 0 有 |1-a| < |1+a|，故 |z| < 1：稳定的连续系统映射后仍是稳定的离散系统。（官方习题 P24.3）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "hw4-transform-domain",
+     "kind": "assignment",
+     "title": "作业 4：变换域分析（站内 OJ）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方习题与解答（PDF，26 份）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "第五部分：反馈与结课考核",
+   "items": [
+    {
+     "id": "lec25",
+     "kind": "lecture",
+     "title": "第 25 讲：反馈",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec25",
+       "title": "第 25 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 25 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=25"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=S7MG1hgn0dY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/82de27f7726dfe97743f781d2db2faa9_MITRES_6_007S11_lec25.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§11.0–11.2 线性反馈系统、反馈的应用与影响（pp. 685–700）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec25-q1",
+       "type": "choice",
+       "prompt": "负反馈系统前向通路 H(s) = 2/(s-2)，反馈通路为常数增益 K。闭环系统稳定要求 K 满足什么条件？",
+       "options": [
+        "K > 1",
+        "K > 0",
+        "K < 1",
+        "任意 K 都稳定"
+       ],
+       "answer": 0,
+       "explain": "闭环 Q(s) = H/(1+KH) = 2/(s-2+2K)，极点 s = 2(1-K)。稳定要求极点在左半平面：2(1-K) < 0，即 K > 1。反馈把原本不稳定的开环极点 s = 2 拉进左半平面。（官方习题 P25.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec25-q2",
+       "type": "choice",
+       "prompt": "离散时间负反馈系统前向通路 H(z) = 2/(z-2)，反馈通路为常数增益 K。闭环系统稳定要求 K 在什么范围？",
+       "options": [
+        "1/2 < K < 3/2",
+        "0 < K < 1",
+        "K > 1",
+        "任意 K 都稳定"
+       ],
+       "answer": 0,
+       "explain": "闭环 Q(z) = 2/(z-2+2K)，极点 z = 2(1-K)。稳定要求极点在单位圆内：|2(1-K)| < 1，即 1/2 < K < 3/2。与连续时间对照：同一反馈方程，稳定判据从「左半平面」换成了「单位圆」。（官方习题 P25.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec25-q3",
+       "type": "text",
+       "prompt": "放大器 H(s) = Ga/(s+a)（G 为增益常数，a > 0）。加常数增益 K 的负反馈后：闭环带宽是多少？要使闭环带宽恰为开环的两倍，K 取多少？此时闭环直流增益是多少？",
+       "answer": [
+        "(1+KG)a",
+        "K = 1/G",
+        "G/2"
+       ],
+       "explain": "闭环 Q(s) = Ga/(s+(1+KG)a)，带宽由极点决定，为 (1+KG)a，而开环带宽为 a。令 (1+KG)a = 2a 得 K = 1/G；此时直流增益 = Ga/((1+KG)a) = G/(1+KG) = G/2。负反馈以直流增益减半的代价把带宽翻倍。（官方习题 P25.7）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec26",
+     "kind": "lecture",
+     "title": "第 26 讲：反馈举例：倒立摆",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec26",
+       "title": "第 26 讲讲义（官方讲义翻译）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩第 26 集（中文字幕）",
+       "url": "https://www.bilibili.com/video/BV1CZ4y1j7hs/?p=26"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 官方 YouTube（英文原版）",
+       "url": "https://www.youtube.com/watch?v=D3bblng-Kcc"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（PDF，英文）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/6dce2ba279cba5cf55050f343f6b718c_MITRES_6_007S11_lec26.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "教材阅读对照：§11.3 线性反馈系统的根轨迹分析（pp. 700–704）",
+       "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/readings/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec26-q1",
+       "type": "choice",
+       "prompt": "倒立摆小车静止（a(t) = 0）、小角度线性化后，摆角 θ 对扰动 x 的传递函数 Θ(s)/X(s) 及其极点是？",
+       "options": [
+        "1/(s²-g/L)，极点 s = ±√(g/L)",
+        "1/(s²+g/L)，极点 s = ±j√(g/L)",
+        "L/(s²+g)，极点都在左半平面",
+        "1/(s-g/L)，单个极点"
+       ],
+       "answer": 0,
+       "explain": "线性化方程 Lθ'' - gθ = Lx，拉氏变换得 Θ/X = L/(Ls²-g) = 1/(s²-g/L)，极点 s = ±√(g/L)。右半平面极点 +√(g/L) 表明竖直平衡不稳定。（官方习题 P26.1）",
+       "origin": "official"
+      },
+      {
+       "id": "lec26-q2",
+       "type": "choice",
+       "prompt": "对倒立摆使用比例反馈 a(t) = K1·θ(t)。要使冲激响应呈无阻尼等幅振荡，K1 应满足什么条件？",
+       "options": [
+        "K1 > g",
+        "K1 = g",
+        "0 < K1 < g",
+        "不存在这样的 K1"
+       ],
+       "answer": 0,
+       "explain": "闭环 Θ/X = 1/(s²-(g-K1)/L)，极点 s = ±√((g-K1)/L)。K1 > g 时极点为纯虚数 ±j√((K1-g)/L)，冲激响应是等幅振荡；K1 = g 时极点在原点重合；0 < K1 < g 时仍有右半平面实极点（指数发散）。任何情形极点都进不了左半平面，比例反馈无法稳定倒立摆。（官方习题 P26.1(b)；官方讲义 Transparency 26.9 的根轨迹：极点在原点相遇后沿虚轴移动）",
+       "origin": "official"
+      },
+      {
+       "id": "lec26-q3",
+       "type": "text",
+       "prompt": "倒立摆用比例加微分反馈 a(t) = K1·θ(t) + K2·dθ/dt。取 g = 9.8 m/s²、L = 0.5 m，要求闭环阻尼比为 1、自然频率为 3 rad/s。求 K1 与 K2。",
+       "answer": [
+        "K1 = 14.3 m/s²",
+        "K2 = 3 m/s"
+       ],
+       "explain": "闭环分母 s² + (K2/L)s + (K1-g)/L 对比标准形式 s² + 2ζω_n·s + ω_n²：ω_n² = (K1-g)/L = 9 得 K1 = 9×0.5 + 9.8 = 14.3；2ζω_n = K2/L = 6 得 K2 = 6×0.5 = 3。K1 > g 且 K2 > 0 保证两极点都在左半平面，倒立摆被稳定（此时闭环为 (s+3)²，临界阻尼）。（官方习题 P26.1(c)）",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课考核（限时测验）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ],
+ "titleEn": "MIT RES.6-007 Signals and Systems (Spring 2011)"
 }

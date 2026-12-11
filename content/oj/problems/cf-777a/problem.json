@@ -1,0 +1,414 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-777a",
+  "title": "Shell Game",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/777/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nBomboslav 喜欢在房间的窗前观察外面男孩们玩著名的贝壳游戏。该游戏由两个人进行：一个“操作者”和一个“玩家”。操作者拿三只外观相同的不透明贝壳，并将一个小球放在其中一个贝壳下。然后他通过交换部分贝壳来洗牌，玩家需要猜测小球此时的位置。\n\nBomboslav 发现男孩子们缺乏新意，于是操作者每次操作时都采取固定的模式：在奇数次操作（第 1、3、5 次等）总是交换最左边的贝壳和中间的贝壳，在偶数次操作（第 2、4、6 次等）总是交换中间贝壳和最右边的贝壳。\n\n我们将贝壳从左到右编号为 $0$ 到 $2$，即左侧贝壳为 $0$，中间为 $1$，右侧为 $2$。Bomboslav 错过了小球最初被放在哪个贝壳下，但他知道操作者一共进行了 $n$ 次操作，最后小球出现在第 $x$ 号贝壳下。现在他想知道，小球最初被放在哪个贝壳下？\n\n### 输入格式\n\n第一行输入一个整数 $n$（$1\\leq n \\leq 2\\cdot 10^9$）——操作者进行的交换次数。\n\n第二行输入一个整数 $x$（$0\\leq x \\leq 2$）——$n$ 次操作后，小球所在贝壳的编号。\n\n### 输出格式\n\n输出一个 $0$ 到 $2$ 之间的整数，表示小球最初放置的贝壳编号。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\n2\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n1\n1\n\n输出：\n0\n```\n\n### 说明/提示\n\n在第一个样例中，小球最初被放在中间的贝壳下，操作者进行了 4 次操作。\n\n1. 第一次操作时，操作者交换了左侧和中间的贝壳。小球现在在左侧贝壳下。\n2. 第二次操作时，操作者交换了中间和右侧贝壳。小球仍然在左侧贝壳下。\n3. 第三次操作时，操作者再次交换了左侧和中间的贝壳。小球回到中间贝壳下。\n4. 最后，操作者再一次交换了中间和右侧贝壳。小球现在在右侧贝壳下。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4\n2",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "1\n1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 500,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Bomboslav likes to look out of the window in his room and watch lads outside playing famous shell game. The game is played by two persons: operator and player. Operator takes three similar opaque shells and places a ball beneath one of them. Then he shuffles the shells by swapping some pairs and the player has to guess the current position of the ball.\n\nBomboslav noticed that guys are not very inventive, so the operator always swaps the left shell with the middle one during odd moves (first, third, fifth, etc.) and always swaps the middle shell with the right one during even moves (second, fourth, etc.).\n\nLet's number shells from 0 to 2 from left to right. Thus the left shell is assigned number 0, the middle shell is 1 and the right shell is 2. Bomboslav has missed the moment when the ball was placed beneath the shell, but he knows that exactly n movements were made by the operator and the ball was under shell x at the end. Now he wonders, what was the initial position of the ball?\n\n### Input\n\nThe first line of the input contains an integer n (1 ≤ n ≤ 2·109) — the number of movements made by the operator.\n\nThe second line contains a single integer x (0 ≤ x ≤ 2) — the index of the shell where the ball was found after n movements.\n\n### Output\n\nPrint one integer from 0 to 2 — the index of the shell where the ball was initially placed.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n2\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n1\n1\n\nOutput:\n0\n```\n\n### Note\n\nIn the first sample, the ball was initially placed beneath the middle shell and the operator completed four movements.\n\n1. During the first move operator swapped the left shell and the middle shell. The ball is now under the left shell.\n2. During the second move operator swapped the middle shell and the right one. The ball is still under the left shell.\n3. During the third move operator swapped the left shell and the middle shell again. The ball is again in the middle.\n4. Finally, the operators swapped the middle shell and the right shell. The ball is now beneath the right shell.\n"
+}

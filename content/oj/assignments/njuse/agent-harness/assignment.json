@@ -1,0 +1,155 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuse",
+ "id": "agent-harness",
+ "title": "Agent Harness（ReAct 循环与任务调度）",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/GSE/2026/",
+ "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+ "item": "lec08",
+ "repoDir": "lab/agent-harness",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "react-harness",
+   "title": "react-harness：ReAct 执行器与协议校验",
+   "titleEn": "react-harness: the ReAct executor with protocol checks",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nAgent 的本质是一个循环：把上下文交给模型 → 模型输出 Thought/Action → 调用工具 → 把 Observation 拼回上下文，直到模型给出 Final Answer。ReAct 论文给这套循环起了名字，今天的 Coding Agent、DeepSeek Harness 都是这个骨架的工程化。本实验（改编自南京大学《生成式软件工程》2026 秋「Agent Native 开发」与「DeepSeek Harness」两讲）要求你实现这个循环的执行器（harness）——用一份脚本化的「模型输出」驱动它，检验执行器对协议的每一条约束。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：\n\n```json\n{\"tools\": [{\"name\": \"<工具名>\", \"outputs\": {\"<参数串>\": \"<结果串>\", ...}}, ...],\n \"script\": [\"<第一条 assistant 消息>\", \"<第二条>\", ...],\n \"max_steps\": <正整数>}\n```\n\n执行器按顺序处理 `script` 里的每条 assistant 消息（第 k 条称为第 k 步，从 1 计数），规则如下：\n\n1. 消息必须**恰好**是两种形态之一：\n   - `Thought: <任意文本>\\nAction: <工具名>[<参数串>]`（`Thought: ` 后到行尾；`Action:` 后是 `工具名[参数]`，中括号原样配对）；\n   - `Final Answer: <答案文本>`。\n   形态不符 → 立即输出 `INVALID at <k>` 并结束（k 是这条消息的步数）。\n2. Action：工具名必须在 `tools` 里注册，否则输出 `ERROR unknown-tool` 结束；用**参数串**在 `outputs` 里查结果——查到则下一条 script 消息必须**逐字节等于** `Observation: <结果>`，否则输出 `INVALID at <k+1>` 结束；查不到则下一条必须是 `Observation: ERROR: tool returned nothing`，同样逐字节比对。\n3. `Final Answer` → 输出 `OK <步数> <答案文本>`（步数 = 已处理的 assistant 消息条数）并结束。\n4. script 用完仍没有 Final Answer → 输出 `BUDGET <步数>`。`max_steps` 大于 script 长度时不影响判题（执行器只按 script 推进），仅用于表达语义。\n\n## 输入格式\n\n如上 JSON；tools ≤ 20 个，script ≤ 50 条，每条 ≤ 4 KB。\n\n## 输出格式\n\n一行结果（`OK …`/`INVALID at …`/`ERROR unknown-tool`/`BUDGET …`）。\n\n## 样例\n\n输入：\n\n```json\n{\"tools\": [{\"name\": \"search\", \"outputs\": {\"南京 天气\": \"晴，12 度\"}}],\n \"script\": [\"Thought: 查天气\\nAction: search[南京 天气]\", \"Observation: 晴，12 度\", \"Final Answer: 南京今天晴\"],\n \"max_steps\": 8}\n```\n\n执行器处理第 1 条（Action），第 2 条 Observation 匹配，第 3 条 Final Answer。输出：\n\n```text\nOK 3 南京今天晴\n```\n\n若第 2 条写成 `Observation: 晴, 12 度`（逗号不同），输出 `INVALID at 2`。\n\n## 说明与提示\n\n- 「逐字节等于」是协议判定的要点——空格、标点、全角半角都算差异；执行器不做模糊匹配，正如真实 harness 不该容忍模型输出的越界偏离；\n- 工具查表是「确定性模拟工具」——真实系统里工具是副作用世界，站内用查表保证判题可复现；\n- 处理顺序：先验形态、再验注册、再查结果、再验下一条 Observation——顺序错了会在不同输入上判出不同结果。\n\n## 数据范围与约束\n\n- 如输入格式；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nAn agent is, at heart, a loop: hand the context to the model → the model emits a Thought/Action → call a tool → append the Observation to the context, until the model produces a Final Answer. The ReAct paper named the loop; today's coding agents and the DeepSeek Harness are engineering refinements of the same skeleton. This problem (adapted from the \"Agent-Native Development\" and \"DeepSeek Harness\" lectures of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to implement the loop's executor (the harness) — driven by a scripted \"model output\" that probes every constraint of the protocol.\n\n## Task\n\nRead a JSON object from standard input:\n\n```json\n{\"tools\": [{\"name\": \"<tool name>\", \"outputs\": {\"<argument string>\": \"<result string>\", ...}}, ...],\n \"script\": [\"<first assistant message>\", \"<second>\", ...],\n \"max_steps\": <positive integer>}\n```\n\nThe executor processes each assistant message in `script` in order (message k is step k, counting from 1) by these rules:\n\n1. A message must be **exactly** one of two shapes:\n   - `Thought: <any text>\\nAction: <tool name>[<argument string>]` (`Thought: ` runs to end of line; after `Action:` comes `tool[argument]` with the brackets paired literally);\n   - `Final Answer: <answer text>`.\n   Any other shape → print `INVALID at <k>` immediately and stop (k is this message's step number).\n2. For an Action: the tool name must be registered in `tools`, otherwise print `ERROR unknown-tool` and stop; look up the **argument string** in `outputs` — on a hit, the next script message must be **byte-for-byte equal** to `Observation: <result>`, otherwise print `INVALID at <k+1>` and stop; on a miss, the next message must be `Observation: ERROR: tool returned nothing`, likewise byte-for-byte.\n3. `Final Answer` → print `OK <step count> <answer text>` (the step count is the number of assistant messages processed) and stop.\n4. If the script runs out without a Final Answer → print `BUDGET <step count>`. A `max_steps` larger than the script length has no effect on judging (the executor only advances along the script); it carries semantics only.\n\n## Input\n\nThe JSON above; at most 20 tools, at most 50 script messages, each at most 4 KB.\n\n## Output\n\nOne result line (`OK ...` / `INVALID at ...` / `ERROR unknown-tool` / `BUDGET ...`).\n\n## Examples\n\nInput:\n\n```json\n{\"tools\": [{\"name\": \"search\", \"outputs\": {\"南京 天气\": \"晴，12 度\"}}],\n \"script\": [\"Thought: 查天气\\nAction: search[南京 天气]\", \"Observation: 晴，12 度\", \"Final Answer: 南京今天晴\"],\n \"max_steps\": 8}\n```\n\nThe executor processes message 1 (an Action), message 2 matches as the Observation, message 3 is the Final Answer. Output:\n\n```text\nOK 3 南京今天晴\n```\n\nIf message 2 were written `Observation: 晴, 12 度` (different comma), the output is `INVALID at 2`.\n\n## Notes\n\n- \"Byte-for-byte equality\" is the point of the protocol check — spaces, punctuation, and full/half-width forms all count as differences; the harness does no fuzzy matching, just as a real harness must not tolerate off-spec model output;\n- The lookup table is a \"deterministic simulated tool\" — in a real system tools have side effects; the table makes judging reproducible;\n- Order of checks: shape first, then registration, then the result lookup, then the following Observation — a wrong order gives different verdicts on different inputs.\n\n## Constraints\n\n- As in the input format; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"tools\": [{\"name\": \"search\", \"outputs\": {\"南京 天气\": \"晴，12 度\"}}], \"script\": [\"Thought: 查天气\\nAction: search[南京 天气]\", \"Observation: 晴，12 度\", \"Final Answer: 南京今天晴\"], \"max_steps\": 8}",
+      "output": "OK 3 南京今天晴\n"
+     },
+     {
+      "input": "{\"tools\": [{\"name\": \"calc\", \"outputs\": {}}], \"script\": [\"Thought: x\\nAction: calc[1+1]\", \"Observation: ERROR: tool returned nothing\", \"Final Answer: 2\"], \"max_steps\": 8}",
+      "output": "OK 3 2\n"
+     },
+     {
+      "input": "{\"tools\": [{\"name\": \"run\", \"outputs\": {\"ls\": \"a.py b.py\"}}], \"script\": [\"Thought: 列目录\\nAction: run[ls]\", \"Observation: a.py b.py\", \"Thought: 看文件\\nAction: run[ls]\", \"Observation: a.py b.py\", \"Final Answer: 完成两次列目录\"], \"max_steps\": 8}",
+      "output": "OK 5 完成两次列目录\n"
+     },
+     {
+      "input": "{\"tools\": [{\"name\": \"a\", \"outputs\": {\"x\": \"y\"}}], \"script\": [\"Thought: x\\nAction: a[x]\", \"Observation: y\"], \"max_steps\": 8}",
+      "output": "BUDGET 2\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 8 讲：Agent-native 开发（站内讲义）",
+     "href": "/courses/njuse/learn/lec08"
+    }
+   ],
+   "hints": [
+    "步数按 script 下标算：第 i 条（0 基）是第 i+1 步。",
+    "Action 后下一条必须逐字节等于 Observation 行——空格、标点都算。",
+    "检查顺序：形态 → 工具注册 → 查表 → 下一条 Observation。"
+   ],
+   "tags": [
+    "ReAct",
+    "Agent",
+    "协议"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "tool-scheduler",
+   "title": "tool-scheduler：确定性任务调度模拟",
+   "titleEn": "tool-scheduler: deterministic task scheduling",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nAgent Harness 里的另一件底层活：把一组带依赖的任务调度到 k 个 worker 上。构建系统的任务图（make/ninja）、CI 流水线、数据中心的作业调度都是这个问题。本实验（改编自南京大学《生成式软件工程》2026 秋「Agent Native 开发」讲的工程案例）要求你实现一个**确定性**调度模拟器——同样的输入永远得到同样的时间表，这也是可复现评测的基础。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：\n\n```json\n{\"workers\": <正整数 k>, \"tasks\": [{\"name\": \"<名>\", \"ms\": <正整数耗时>, \"deps\": [<依赖任务名>, ...]}, ...]}\n```\n\n按以下规则模拟（时间单位毫秒，从 0 开始）：\n\n- 任务的依赖全部完成后才算「就绪」；`deps` 里的名字必须在 tasks 中出现，任务名互不相同；\n- 每一时刻，空闲的 worker（按编号 1..k 从小到大）依次领取就绪任务；多个就绪任务按**输入顺序**优先；\n- 任务从被领取的时刻 start 开始，运行 ms 毫秒后完成（end = start + ms），worker 同时恢复空闲；\n- 模拟到所有任务完成。若发生循环依赖或有任务永远无法就绪，输出 `DEADLOCK`。\n\n输出每个任务一行：`<名> <start> <end> <worker>`，按输入顺序；最后一行 `makespan <最大 end>`。\n\n## 输入格式\n\n如上 JSON；任务 ≤ 200，ms ≤ 10^4，k ≤ 8。\n\n## 输出格式\n\n每任务一行加一行 makespan；或 DEADLOCK。\n\n## 样例\n\n输入：\n\n```json\n{\"workers\": 2, \"tasks\": [{\"name\": \"build\", \"ms\": 5, \"deps\": []}, {\"name\": \"test\", \"ms\": 3, \"deps\": [\"build\"]}, {\"name\": \"docs\", \"ms\": 4, \"deps\": []}]}\n```\n\n时刻 0：worker 1 领 build（0–5）、worker 2 领 docs（0–4）；时刻 4 docs 完成但 test 未就绪；时刻 5 build 完成，worker 1 领 test（5–8）。输出：\n\n```text\nbuild 0 5 1\ntest 5 8 1\ndocs 0 4 2\nmakespan 8\n```\n\n## 说明与提示\n\n- 时间推进用事件模拟：下一时刻 = 所有运行中任务的最早完成时刻，别按毫秒轮询（ms 达 10^4 时会超时）；\n- 「worker 按编号领取、任务按输入顺序」两个优先级共同保证确定性——判题按逐字节比对；\n- 循环依赖判定可以在读入后做一次拓扑检查（Kahn 算法），也可以在模拟中检测「有空闲 worker 但无就绪任务且仍有未完成任务」。\n\n## 数据范围与约束\n\n- 任务 ≤ 200、k ≤ 8、ms ≤ 10^4；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nAnother piece of groundwork inside an agent harness: scheduling a set of dependent tasks onto k workers. Build-system task graphs (make/ninja), CI pipelines, and datacenter job schedulers are all this problem. This problem (adapted from an engineering case in the \"Agent-Native Development\" lecture of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to implement a **deterministic** scheduling simulator — the same input always yields the same timeline, which is also the basis of reproducible evaluation.\n\n## Task\n\nRead a JSON object from standard input:\n\n```json\n{\"workers\": <positive integer k>, \"tasks\": [{\"name\": \"<name>\", \"ms\": <positive integer duration>, \"deps\": [<dependency task names>, ...]}, ...]}\n```\n\nSimulate by these rules (time unit: milliseconds, starting at 0):\n\n- A task becomes \"ready\" only after all its dependencies finish; every name in `deps` must appear among the tasks, and task names are distinct;\n- At every instant, idle workers (numbered 1..k, lowest first) pick up ready tasks in turn; among ready tasks, **input order** wins;\n- A task starts at the moment it is picked up, runs for ms milliseconds, and finishes at end = start + ms, freeing its worker;\n- Simulate until all tasks finish. If there is a dependency cycle or some task can never become ready, print `DEADLOCK`.\n\nOutput one line per task: `<name> <start> <end> <worker>`, in input order; then a final line `makespan <largest end>`.\n\n## Input\n\nThe JSON above; at most 200 tasks, ms ≤ 10^4, k ≤ 8.\n\n## Output\n\nOne line per task plus the makespan line; or DEADLOCK.\n\n## Examples\n\nInput:\n\n```json\n{\"workers\": 2, \"tasks\": [{\"name\": \"build\", \"ms\": 5, \"deps\": []}, {\"name\": \"test\", \"ms\": 3, \"deps\": [\"build\"]}, {\"name\": \"docs\", \"ms\": 4, \"deps\": []}]}\n```\n\nAt time 0, worker 1 takes build (0–5) and worker 2 takes docs (0–4); at time 4 docs finishes but test is not yet ready; at time 5 build finishes and worker 1 takes test (5–8). Output:\n\n```text\nbuild 0 5 1\ntest 5 8 1\ndocs 0 4 2\nmakespan 8\n```\n\n## Notes\n\n- Advance time by events: the next instant is the earliest finish time among running tasks — do not poll millisecond by millisecond (ms up to 10^4 would be too slow);\n- \"Workers pick up lowest-number-first, tasks win by input order\" together guarantee determinism — judging compares byte for byte;\n- Cycle detection can be a topological check after parsing (Kahn's algorithm), or, during simulation, \"there are idle workers but no ready task while unfinished tasks remain\".\n\n## Constraints\n\n- At most 200 tasks, k ≤ 8, ms ≤ 10^4; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"workers\": 2, \"tasks\": [{\"name\": \"build\", \"ms\": 5, \"deps\": []}, {\"name\": \"test\", \"ms\": 3, \"deps\": [\"build\"]}, {\"name\": \"docs\", \"ms\": 4, \"deps\": []}]}",
+      "output": "build 0 5 1\ntest 5 8 1\ndocs 0 4 2\nmakespan 8\n"
+     },
+     {
+      "input": "{\"workers\": 1, \"tasks\": [{\"name\": \"a\", \"ms\": 2, \"deps\": []}, {\"name\": \"b\", \"ms\": 3, \"deps\": [\"a\"]}, {\"name\": \"c\", \"ms\": 1, \"deps\": [\"b\"]}]}",
+      "output": "a 0 2 1\nb 2 5 1\nc 5 6 1\nmakespan 6\n"
+     },
+     {
+      "input": "{\"workers\": 2, \"tasks\": [{\"name\": \"a\", \"ms\": 1, \"deps\": [\"b\"]}, {\"name\": \"b\", \"ms\": 1, \"deps\": [\"a\"]}]}",
+      "output": "DEADLOCK\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 9 讲：DeepSeek Harness（站内讲义）",
+     "href": "/courses/njuse/learn/lec09"
+    }
+   ],
+   "hints": [
+    "时间推进用「最早的完成时刻」事件，别逐毫秒轮询。",
+    "worker 空闲按编号从小到大领任务；就绪任务按输入顺序。",
+    "先做拓扑检查（Kahn）判 DEADLOCK，再模拟。"
+   ],
+   "tags": [
+    "调度",
+    "图",
+    "模拟"
+   ]
+  }
+ ]
+}

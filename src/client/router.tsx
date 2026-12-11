@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 /**
  * 很小的路由：history API + 路径匹配。
- * 换页的动画按 Material 3 的规则分几种（docs/prd/appearance.md 第 5 节）：
+ * 换页的动画按 Material 3 的规则分几种（docs/appearance.md 第 5 节）：
  * - 放大：点了带 ct 的链接（课程卡片、讲义条目、题目……），被点的元素长成新页；
  * - 收回：后退时当前页缩回来时点的那个元素；
  * - 换块：其他跳转，新页从 98% 轻轻放大并淡入；

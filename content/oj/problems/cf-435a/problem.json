@@ -1,0 +1,243 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-435a",
+  "title": "Queue on Bus Stop",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/435/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n每到一年中的这个时候，俄罗斯人就会涌向乡间的度假别墅（dacha），此时公交车站会聚集很多人。人们很少单独去度假别墅，通常都是结伴同行，因此他们会以小组为单位排队等车。\n\n公交车站的队伍由 $n$ 个小组组成。从队伍前面数，第 $i$ 个小组有 $a_{i}$ 个人。每隔 $30$ 分钟，会有一辆空的公交车到达车站，每辆公交车最多可载 $m$ 个人。自然地，队伍最前面的第一组人最先上车，然后是第二组，依此类推。请注意，队伍中各组的顺序始终不变。此外，如果某个小组的全部成员无法登上当前这辆车，那么该小组将与排在其后的所有小组一起等待下一班车。\n\n你的任务是计算，运送所有 $n$ 个小组到乡间度假别墅共需要多少辆公交车。\n\n### 输入格式\n\n第一行包含两个整数 $n$ 和 $m$，表示有 $n$ 个小组，每辆公交车最多载 $m$ 个人，$1 \\leq n, m \\leq 100$。  \n第二行包含 $n$ 个整数：$a_{1}, a_{2}, ..., a_{n}$，其中 $1 \\leq a_{i} \\leq m$，表示每组的人数。\n\n### 输出格式\n\n输出一个整数——表示运送所有 $n$ 个小组到乡间度假别墅所需的公交车数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 3\n2 3 2 1\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n3 4\n1 2 1\n\n输出：\n1\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 3\n2 3 2 1",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "3 4\n1 2 1",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "It's that time of the year when the Russians flood their countryside summer cottages (dachas) and the bus stop has a lot of people. People rarely go to the dacha on their own, it's usually a group, so the people stand in queue by groups.\n\nThe bus stop queue has n groups of people. The i-th group from the beginning has ai people. Every 30 minutes an empty bus arrives at the bus stop, it can carry at most m people. Naturally, the people from the first group enter the bus first. Then go the people from the second group and so on. Note that the order of groups in the queue never changes. Moreover, if some group cannot fit all of its members into the current bus, it waits for the next bus together with other groups standing after it in the queue.\n\nYour task is to determine how many buses is needed to transport all n groups to the dacha countryside.\n\n### Input\n\nThe first line contains two integers n and m (1 ≤ n, m ≤ 100). The next line contains n integers: a1, a2, ..., an (1 ≤ ai ≤ m).\n\n### Output\n\nPrint a single integer — the number of buses that is needed to transport all n groups to the dacha countryside.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 3\n2 3 2 1\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n3 4\n1 2 1\n\nOutput:\n1\n```\n\n### Note\n"
+}

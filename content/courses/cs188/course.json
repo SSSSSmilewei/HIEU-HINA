@@ -1,17 +1,21 @@
 {
  "format": "hiana-course@1",
  "slug": "cs188",
- "title": "CS188: Introduction to Artificial Intelligence",
+ "title": "CS188：人工智能导论（Introduction to Artificial Intelligence）",
+ "titleEn": "Introduction to Artificial Intelligence",
  "category": "人工智能",
  "provider": "UC Berkeley",
- "instructors": [],
+ "instructors": [
+  "Dan Klein",
+  "Stuart Russell"
+ ],
  "language": "Python",
- "prerequisites": "CS70",
+ "prerequisites": "CS70 或等价的离散数学与概率基础；能熟练用 Python 写程序",
  "difficulty": 3,
- "hours": "50 小时",
+ "hours": "约 100 小时",
  "summary": "伯克利的人工智能入门课，课程 notes 写得非常深入浅出，基本不需要观看课程视频。课程内容的安排基本按照人工智能的经典教材 Artificial intelligence: A Modern Approach 的章节顺序，覆盖了搜索剪枝、约束满足问题、马尔可夫决策过程……",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "讲义正文译自 UC Berkeley CS188 官方教科书 BerkeleyAI/textbook（© 原作者，CC BY-SA 4.0），中文翻译由海纳协会借助语言模型批量完成（非官方翻译，仅供校内非商业学习交流）；幻灯片、视频、讨论课与项目材料 © UC Berkeley CS188 课程组，仅供学习交流；考核题改编自官方往年考试；其余文字 © 海纳协会",
  "intro": {
   "community": "## 课程简介\n\n伯克利的人工智能入门课，课程 notes 写得非常深入浅出，基本不需要观看课程视频。课程内容的安排基本按照人工智能的经典教材 <em>Artificial intelligence: A Modern Approach</em> 的章节顺序，覆盖了搜索剪枝、约束满足问题、马尔可夫决策过程、强化学习、贝叶斯网络、隐马尔可夫模型以及基础的机器学习和神经网络的相关内容。\n\n目前Spring 2024是最新一期视频与资料完整、开放了旁听gradescope的版本，大家可以在线完成书面作业并实时得到测评结果。同时课程的 6 个 Project 也是质量爆炸，复现了经典的 Packman（吃豆人）小游戏，会让你利用学到的 AI 知识，去实现相关算法，让你的吃豆人在迷宫里自由穿梭，躲避鬼怪，收集豆子。\n\n## 课程资源\n\n- 课程网站：[Spring 2024](https://inst.eecs.berkeley.edu/~cs188/sp24/)\n- 课程视频：每节课的链接详见课程网站\n- 课程教材：Artificial intelligence: A Modern Approach\n- 课程作业：在线测评书面作业和 Projects，详见课程网站\n",
   "communitySource": {
@@ -29,10 +33,3671 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站 · Spring 2024",
-   "url": "https://inst.eecs.berkeley.edu/~cs188/sp24/"
+   "label": "网站 · 2026 春季（站内内容按这一学期整理）",
+   "url": "https://inst.eecs.berkeley.edu/~cs188/sp26"
+  },
+  {
+   "kind": "textbook",
+   "label": "官方教科书（英文）",
+   "url": "https://inst.eecs.berkeley.edu/~cs188/textbook"
+  },
+  {
+   "kind": "textbook",
+   "label": "官方教科书源码（GitHub）",
+   "url": "https://github.com/BerkeleyAI/textbook"
+  },
+  {
+   "kind": "video",
+   "label": "官方课程播放列表（YouTube）",
+   "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg5tSxKiwcZt4LVwN_ek2Kxy"
+  },
+  {
+   "kind": "video",
+   "label": "哔哩哔哩：中英字幕（2024 春季全套）",
+   "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/"
+  },
+  {
+   "kind": "other",
+   "label": "官方往年考试与解答存档",
+   "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/resources/"
   }
  ],
- "modules": [],
- "titleEn": "Introduction to Artificial Intelligence"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "开始之前：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "课程网站 · 2026 春季（站内内容按这一学期整理）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书（英文，CC BY-SA 4.0）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook"
+      },
+      {
+       "kind": "video",
+       "label": "官方 YouTube 播放列表（2026 春季）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg5tSxKiwcZt4LVwN_ek2Kxy"
+      },
+      {
+       "kind": "other",
+       "label": "官方往年考试与解答存档",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/resources/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-1",
+   "title": "第 1 周：欢迎、无信息搜索",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：人工智能、智能体与环境",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-1-1",
+       "title": "1.1 智能体"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC01 Intro to AI, Rational Agents）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=16Dir4QqCUg"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec01.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 1.1 Agents",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec01-1",
+       "type": "choice",
+       "title": "PEAS 四要素",
+       "prompt": "讲义用 **PEAS** 描述来定义任务环境。PEAS 四个字母分别代表什么？",
+       "options": [
+        "性能度量（Performance Measure）、环境（Environment）、执行器（Actuators）、传感器（Sensors）",
+        "偏好（Preferences）、目标（Goals）、动作（Actions）、状态（States）",
+        "规划（Planning）、评估（Evaluation）、学习（Learning）、推理（Reasoning）",
+        "概率（Probability）、期望（Expectation）、效用（Utility）、策略（Strategy）"
+       ],
+       "answer": 0,
+       "explain": "PEAS = **P**erformance Measure 性能度量、**E**nvironment 环境、**A**ctuators 执行器、**S**ensors 传感器。性能度量描述智能体试图提升的效用；环境概括它在哪里活动、什么会影响它；执行器与传感器是它作用于环境、并从环境接收信息的手段。其余选项看着像 AI 课的词，但不是 PEAS。",
+       "origin": "review"
+      },
+      {
+       "id": "lec01-2",
+       "type": "choice",
+       "title": "环境类型",
+       "prompt": "关于讲义对环境类型的划分，下列说法正确的是：",
+       "options": [
+        "在部分可观察环境中，智能体没有完整的状态信息，必须对世界的状态维持一个内部估计",
+        "在确定性环境中，同一状态执行同一动作可能以不同概率产生多个结果",
+        "静态环境会随着智能体与它的交互而不断变化",
+        "在多智能体环境中，智能体应尽量让自己的行动完全可预测"
+       ],
+       "answer": 0,
+       "explain": "部分可观察 ⇒ 需要内部估计，正确。B 描述的是随机（stochastic）环境；C 描述的是动态（dynamic）环境；D 恰恰说反了：多智能体环境里智能体可能需要**随机化**动作，以免被别的智能体「预测」到。",
+       "origin": "review"
+      },
+      {
+       "id": "lec01-3",
+       "type": "choice",
+       "title": "反射型 vs 规划型",
+       "prompt": "反射型智能体与规划型智能体的关键区别是：",
+       "options": [
+        "反射型只根据世界的当前状态选动作；规划型维护世界模型，能先模拟各种动作的后果再挑最好的",
+        "反射型总是能更快返回最优规划，所以通常表现更好",
+        "规划型智能体不使用传感器，只靠内部模型",
+        "反射型智能体会仔细掂量每个动作的长期后果"
+       ],
+       "answer": 0,
+       "explain": "讲义 1.1：反射型智能体不思考动作后果，只看当前状态；规划型智能体维护世界模型并据此模拟动作、推断假想后果，再选最好的一个——这正是人「向前想」的做法。B 错（反射型恰恰通常表现更差）；C、D 与定义相反。",
+       "origin": "review"
+      },
+      {
+       "id": "lec01-4",
+       "type": "text",
+       "title": "理性的含义",
+       "prompt": "按讲义的说法，智能体的**理性**（rationality）意味着它追求最大化什么？（填一个词，中英文均可）",
+       "answer": [
+        "期望效用",
+        "效用",
+        "期望的效用",
+        "最大化期望效用",
+        "expected utility",
+        "期望效用（expected utility）",
+        "期望效用(expected utility)",
+        "期望效用 (expected utility)"
+       ],
+       "explain": "理性的智能体寻求**最大化自己的期望效用**（expected utility）：在给定目标或偏好下，选期望结果最好的动作序列。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：无信息搜索",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-1-2",
+       "title": "1.2 状态空间与搜索问题"
+      },
+      {
+       "id": "tb-1-3",
+       "title": "1.3 无信息搜索"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC02 State Spaces, Uninformed Search）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=-Xx0QSFYfIQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec02.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 1.2 State Spaces and Search Problems",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/state.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 1.3 Uninformed Search",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec02-1",
+       "type": "choice",
+       "title": "最小状态空间（官方）",
+       "prompt": "改编自官方讨论课 1 第 3 题「Pacfriends Unite」。M×N 网格上有 **G 只不会动的**幽灵；只有一只吃豆人（P=1），每步向上下左右移动一格并踩死所在格的幽灵，每步代价 1，目标是踩光所有幽灵。最小的状态空间表示需要几个状态？",
+       "options": [
+        "MN",
+        "MN·G",
+        "MN·2^G",
+        "(MN)^(G+1)",
+        "2^(MN)"
+       ],
+       "answer": 2,
+       "explain": "要记录的是：吃豆人在哪个格子（MN 种）× 每只幽灵在与不在（2^G 种）。幽灵不会动，所以不用记它们的位置，这就把 (MN)^(G+1) 之类排除掉了。答案 MN·2^G。",
+       "origin": "official"
+      },
+      {
+       "id": "lec02-2",
+       "type": "choice",
+       "title": "开车智能体的状态空间（官方）",
+       "prompt": "改编自官方讨论课 1 第 2 题。M×N 网格上的汽车智能体：每个状态要记「位置、朝向（N/S/E/W 四种）、速度」，速度只能取 0 到最大速度 V_max 之间的整数。状态空间的大小是？",
+       "options": [
+        "4MN",
+        "4MN·V_max",
+        "4MN·(V_max+1)",
+        "2MN·(V_max+1)",
+        "4MN·(V_max−1)"
+       ],
+       "answer": 2,
+       "explain": "状态 =（位置，朝向，速度）：MN × 4 × (V_max+1)。速度的合法取值是 {0, 1, …, V_max}，共 V_max+1 个——别把 0 漏掉（停车也是一个速度）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec02-3",
+       "type": "choice",
+       "title": "UCS 扩展顺序（官方改编）",
+       "prompt": "无向图（边上数字是代价），起点 **S**，目标 **G**：\n\n```\nS—A  2      S—B  3      S—D  5\nA—C  2      B—D  1      C—D  3\nC—G  5      D—G  2\n```\n\n按**图搜索**运行（每个状态只扩展一次）；出现平局时，按字母顺序靠前的状态先扩展。\n\n（图为自拟，题式改编自官方讨论课 1 第 1 题。）一致代价搜索的**节点扩展顺序**是？",
+       "options": [
+        "S → A → B → D → C → G",
+        "S → A → B → C → D → G",
+        "S → A → C → D → B → G",
+        "S → A → B → D → G"
+       ],
+       "answer": 1,
+       "explain": "UCS 按路径代价 g 出队：出队 S(0) 后压入 A(2)、B(3)、D(5)；出队 A(2) 压入 C(4)；出队 B(3) 压入 D(4)。C 与 D 的 g 都是 4，平局按字母序 **C 先扩展**，再 D，最后出队 G。顺序 S A B C D G，返回路径 S—B—D—G（代价 6）。对照：BFS 的顺序是 S A B D C G，DFS 的顺序是 S A C D B G——顺序不同正是因为「先扩展谁」的依据不同。",
+       "origin": "official"
+      },
+      {
+       "id": "lec02-4",
+       "type": "choice",
+       "title": "BFS 返回的路径（官方改编）",
+       "prompt": "无向图（边上数字是代价），起点 **S**，目标 **G**：\n\n```\nS—A  2      S—B  3      S—D  5\nA—C  2      B—D  1      C—D  3\nC—G  5      D—G  2\n```\n\n按**图搜索**运行（每个状态只扩展一次）；出现平局时，按字母顺序靠前的状态先扩展。\n\n（同为改编自官方讨论课 1 第 1 题的自拟图。）广度优先搜索**返回**的路径及其代价是？",
+       "options": [
+        "S—B—D—G，代价 6",
+        "S—D—G，代价 7",
+        "S—A—C—G，代价 9",
+        "S—A—C—D—G，代价 9"
+       ],
+       "answer": 1,
+       "explain": "BFS 完全不看代价，只按「最浅」找解：S 的邻居里 D 与 G 相邻，S—D—G 只有 2 条边，于是返回它，代价 7。可最优路径是 S—B—D—G（代价 6），UCS 才找得到。**只有当所有边代价相等时，BFS 才保证最优**——本图边代价不等，BFS 就翻车了。",
+       "origin": "official"
+      },
+      {
+       "id": "lec02-5",
+       "type": "code",
+       "lang": "python",
+       "title": "BFS 最短路",
+       "prompt": "把讲义 1.3.2 的 BFS 亲手写一遍。实现 `bfs_dist(n, edges, src, dst)`：`edges` 是无向边 `(u, v)` 的列表，返回从 `src` 到 `dst` 最少要经过**几条边**；走不到就返回 `-1`。\n\n判题脚手架会逐行读取输入里的函数调用、打印返回值（已附在起始代码末尾，不要改动）。",
+       "starter": "from collections import deque\n\ndef bfs_dist(n, edges, src, dst):\n    # edges 是无向边 (u, v) 的列表；返回 src 到 dst 最少经过几条边；走不到返回 -1\n    # 提示：用队列做广度优先，再维护一张「已到达」表——正是图搜索的 reached 集合\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "绕一点的路",
+         "stdin": "bfs_dist(6, [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)], 0, 4)\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "走不到",
+         "stdin": "bfs_dist(6, [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)], 0, 5)\n",
+         "stdout": "-1\n"
+        },
+        {
+         "name": "一条链",
+         "stdin": "bfs_dist(4, [(0, 1), (1, 2), (2, 3)], 0, 3)\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "有环的图",
+         "stdin": "bfs_dist(3, [(0, 1), (1, 2), (2, 0)], 2, 0)\n",
+         "stdout": "1\n"
+        }
+       ],
+       "solution": "from collections import deque\n\ndef bfs_dist(n, edges, src, dst):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    dist = {src: 0}\n    q = deque([src])\n    while q:\n        u = q.popleft()\n        if u == dst:\n            return dist[u]\n        for v in adj[u]:\n            if v not in dist:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return -1\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "每个邻居**第一次**被访问时记 dist[v] = dist[u] + 1；同一节点别重复入队。",
+       "explain": "这就是 1.3.2 的 FIFO 队列版图搜索：先访问的一定不比后访问的深，所以第一次碰到 dst 时就是最短路。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "proj0",
+     "kind": "project",
+     "title": "项目 0：开发环境与 Python 热身（选做）",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj0",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方项目页（英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj0/"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "week-2",
+   "title": "第 2 周：A* 搜索、局部搜索",
+   "items": [
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：A* 搜索与启发式函数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-1-4",
+       "title": "1.4 有信息搜索"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC03 Informed Search, A*, Heuristics）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=Mlwrx7hbKPs"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec03.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 1.4 Informed Search",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec03-1",
+       "type": "choice",
+       "title": "曼哈顿距离可采纳吗（官方）",
+       "prompt": "改编自官方讨论课 1 第 2 题。网格迷宫里的汽车智能体：朝向 N/S/E/W 四个方向之一，动作有「左转 / 右转」（只有速度为 0 时才能转）和「加速 / 减速」（先让速度 v 加 1 或减 1，再前进等于**新速度**的格数）；代价是动作数（时间步），目标是以速度 0 停在出口格。「当前位置到出口的曼哈顿距离」这个启发式可采纳吗？",
+       "options": [
+        "不可采纳：智能体先加速到高速再减速停车，平均速度可以超过每步 1 格，真实动作数可以**少于**格数，曼哈顿距离会高估",
+        "可采纳：任何情况下真实代价都不会小于两点间的曼哈顿距离",
+        "可采纳：曼哈顿距离忽略墙壁，是松弛问题的精确解，所以一定是下界",
+        "不可采纳：因为转弯也要花一个时间步，曼哈顿距离低估了真实代价"
+       ],
+       "answer": 0,
+       "explain": "官方解的关键反例：距离出口 9 格时，依次加速（走 1、2、3 格）、再减速（走 2、1、0 格），9 格只要 6 个动作——曼哈顿距离 9 高估了真实代价 6，所以**不可采纳**。B 选项是普通吃豆人（每步最多 1 格）时的正确论证，但这里速度可调，论证失效；C 同理，松弛问题的精确解不一定还是原问题的下界；D 把「高估/低估」说反了（低估恰恰是允许的）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec03-2",
+       "type": "choice",
+       "title": "哪些启发式可采纳（官方，多选）",
+       "prompt": "改编自官方讨论课 1 第 3 题。M×N 网格、只有一只吃豆人（P=1）、G 只不动的幽灵；每步上下左右移动一格、代价 1，踩到幽灵即消灭它。下列启发式中**可采纳**的有哪些？",
+       "options": [
+        "h₁：吃豆人到**每只**幽灵的曼哈顿距离之和",
+        "h₂：幽灵只数 ×（吃豆人到**最远**幽灵的曼哈顿距离）",
+        "h₃：剩余幽灵的只数",
+        "h₄：0（平凡启发式）以外的都不可采纳"
+       ],
+       "answer": [
+        2
+       ],
+       "explain": "h₃ 可采纳：一只吃豆人每步最多消灭一只幽灵，剩下的幽灵数是还需步数的下界。h₁ 不可采纳：三只幽灵在右边排成一排、距离 1、2、3 时，和是 6，实际一路走过去 3 步就踩光了——和会高估。h₂ 更是放大了同样的高估（3×3=9 > 3）。D 错：平凡启发式 h=0 恒可采纳，但 h₃ 非平凡也可采纳。",
+       "origin": "official"
+      },
+      {
+       "id": "lec03-3",
+       "type": "choice",
+       "title": "不可采纳启发式的代价（官方）",
+       "prompt": "改编自官方讨论课 1 第 2 题。网格迷宫里的汽车智能体：朝向 N/S/E/W 四个方向之一，动作有「左转 / 右转」（只有速度为 0 时才能转）和「加速 / 减速」（先让速度 v 加 1 或减 1，再前进等于**新速度**的格数）；代价是动作数（时间步），目标是以速度 0 停在出口格。如果在 **A* 图搜索**里用一个**不可采纳**的启发式，会怎样？",
+       "options": [
+        "通常仍是完备的（只要启发式有界），但**不再保证最优**：坏启发式能把最优目标「伪装」得很远，把你引向次优目标",
+        "仍然完备且仍然最优，因为图搜索维护了 reached 集合，不会漏掉任何状态",
+        "既不完备也不最优：可能根本找不到解",
+        "仍然最优，只是可能多扩展一些节点"
+       ],
+       "answer": 0,
+       "explain": "官方解：启发式只要有界，A* 图搜索最终仍会访问所有节点、找到解，所以完备性大体保得住；但最优性靠的是可采纳性，坏启发式可能让次优目标先出队。D 说反了——不可采纳恰恰可能**少**扩展节点、算得更快，这正是(e)问「不可采纳启发式的好处」：用最优性换速度。",
+       "origin": "official"
+      },
+      {
+       "id": "lec03-4",
+       "type": "choice",
+       "title": "贪心 vs A*（自拟计算题）",
+       "prompt": "无向图：S—A 代价 1、S—B 代价 2、A—G 代价 6、B—G 代价 2；启发式 h(S)=4、h(A)=1、h(B)=2、h(G)=0（这个 h 可采纳）。起点 S，目标 G。**贪心最佳优先搜索**返回的路径及代价是？",
+       "options": [
+        "S—A—G，代价 7",
+        "S—B—G，代价 4",
+        "S—A—G，代价 6",
+        "两种搜索返回的路径都一样，代价 4"
+       ],
+       "answer": 0,
+       "explain": "贪心只看 h：在 S 处比较 h(A)=1 < h(B)=2，一头扎进 A，之后被 h 拉着走到 G，返回 S—A—G（代价 7）。A* 用 f = g + h：出队 S(4)、A(1+1=2)、B(2+2=4)，最后带着 f=4 的 G 经 B 出队，返回最优的 S—B—G（代价 4）。**启发式可采纳只保证 A* 最优；贪心哪怕拿着可采纳的 h 也不最优。**",
+       "origin": "review"
+      },
+      {
+       "id": "lec03-5",
+       "type": "text",
+       "title": "f(n) 是什么",
+       "prompt": "A* 搜索给节点分配优先级的函数 f(n) 等于什么？用 g(n) 和 h(n) 写出来。",
+       "answer": [
+        "g(n) + h(n)",
+        "g(n)+h(n)",
+        "f(n) = g(n) + h(n)",
+        "f(n)=g(n)+h(n)",
+        "g + h",
+        "g+h"
+       ],
+       "explain": "f(n) = g(n) + h(n)：g 是已走掉的后向代价（UCS 用的量），h 是估计的前向代价（贪心用的量），A* 把两者相加，得到从起点到目标的**估计总代价**。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：局部搜索",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-1-5",
+       "title": "1.5 局部搜索"
+      },
+      {
+       "id": "tb-1-6",
+       "title": "1.6 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC04 Local Search）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/oDdDycxGdAk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec04.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 1.5 Local Search",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec04-1",
+       "type": "choice",
+       "title": "爬山法为什么不完备",
+       "prompt": "爬山法搜索不完备的根本原因是：",
+       "options": [
+        "它可能停在局部极大值或高原上，从此再也走不到更高的位置",
+        "它每次随机重启的代价太大，理论上跑不完",
+        "它必须维护整棵搜索树，内存迟早不够",
+        "它只对连续的目标函数有效，离散状态空间用不了"
+       ],
+       "answer": 0,
+       "explain": "讲义 1.5.1：爬山法的「贪心」让它容易被困在**局部极大值**（局部看像全局最大值）和**高原**（平缓区/山肩）里，因此不完备。补救办法是**随机重启爬山法**：多换几个随机起点，总有一个可能收敛到全局最大值。B、C、D 都不是讲义给的理由——爬山法恰恰**不**维护搜索树。",
+       "origin": "review"
+      },
+      {
+       "id": "lec04-2",
+       "type": "choice",
+       "title": "模拟退火的温度",
+       "prompt": "模拟退火允许以一定概率接受让目标值**变差**的移动。这个接受概率由什么决定、怎么变化？",
+       "options": [
+        "由温度参数决定：初期温度高、坏移动容易被接受，随后按时间表降温、概率变小；降温足够慢时，算法以趋于 1 的概率到达全局最大值",
+        "固定 50%：好坏移动一视同仁",
+        "由温度参数决定，但温度越**高**，坏移动越**难**被接受",
+        "坏移动永远不被接受，否则算法不收敛"
+       ],
+       "answer": 0,
+       "explain": "讲义 1.5.2：接受概率随温度降低而减小——早期「敢闯」帮助逃出局部极大值，后期「保守」保证收敛；理论上降温足够慢时以趋近 1 的概率找到全局最大值。C 把方向说反了，D 的话算法就退化成纯爬山了。",
+       "origin": "review"
+      },
+      {
+       "id": "lec04-3",
+       "type": "choice",
+       "title": "束搜索不是 k 个爬山",
+       "prompt": "局部束搜索和「把普通爬山法独立地跑 k 份」的关键区别是：",
+       "options": [
+        "束搜索每轮从 **k 个线程的所有后继**里挑最好的 k 个：好线程能把其他线程「吸引」到自己的区域，线程之间共享信息",
+        "没有区别，束搜索就是 k 个互不通信的爬山法",
+        "束搜索每轮只保留 1 个最好的状态",
+        "束搜索保证找到全局最优解，所以更完备"
+       ],
+       "answer": 0,
+       "explain": "讲义 1.5.3 的关键一句：算法从所有线程后继的完整列表里选 k 个最好的，因此「好」的线程会把其他线程吸引过去——这正是它区别于 k 份独立爬山的地方。D 错：束搜索照样会被平缓区困住（随机束搜索就是为缓解这个问题提出的）。",
+       "origin": "review"
+      },
+      {
+       "id": "lec04-4",
+       "type": "code",
+       "lang": "python",
+       "title": "8 皇后的适应度",
+       "prompt": "讲义 1.5.4：8 皇后遗传算法的适应度函数是「互不攻击的皇后对数」。实现 `non_attacking(cols)`：`cols[i]` 是第 i 行皇后所在的列（0 起）；两个皇后**攻击** ⇔ 同列，或列差 = 行差（同对角线）；返回互不攻击的皇后对数。\n\n判题脚手架会逐行读取输入里的函数调用、打印返回值（已附在起始代码末尾，不要改动）。",
+       "starter": "def non_attacking(cols):\n    # cols[i] 是第 i 行皇后所在的列（0 起）\n    # 返回互不攻击（不同列且不同对角线）的皇后对数\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "全在同一条对角线上",
+         "stdin": "non_attacking([0, 1, 2, 3, 4, 5, 6, 7])\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "一个 8 皇后解",
+         "stdin": "non_attacking([0, 6, 4, 7, 1, 3, 5, 2])\n",
+         "stdout": "28\n"
+        },
+        {
+         "name": "四皇后解",
+         "stdin": "non_attacking([3, 1, 4, 2])\n",
+         "stdout": "6\n"
+        },
+        {
+         "name": "三皇后部分冲突",
+         "stdin": "non_attacking([0, 2, 1])\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "挤在同一列",
+         "stdin": "non_attacking([0, 0, 0, 0])\n",
+         "stdout": "0\n"
+        }
+       ],
+       "solution": "def non_attacking(cols):\n    n = len(cols)\n    cnt = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if cols[i] != cols[j] and abs(cols[i] - cols[j]) != j - i:\n                cnt += 1\n    return cnt\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "两层循环枚举所有对 (i, j)，i<j；同对角线 ⇔ |cols[i] − cols[j]| == j − i。",
+       "explain": "适应度 = C(8,2)=28 减去冲突对数：8 皇后解的适应度正是满分 28。遗传算法按适应度决定谁被选去「繁殖」。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "proj1-search",
+     "kind": "project",
+     "title": "项目 1：搜索（吃豆人）",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj1-search",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方项目页（英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj1/"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方起始代码 zip",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/projects/search.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-3",
+   "title": "第 3 周：约束满足问题（一）",
+   "items": [
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：约束满足问题（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-2-1",
+       "title": "2.1 约束满足问题"
+      },
+      {
+       "id": "tb-2-2",
+       "title": "2.2 求解约束满足问题"
+      },
+      {
+       "id": "tb-2-3",
+       "title": "2.3 约束传播"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2023 春季，Lecture 7 CSPs）",
+       "url": "https://www.bilibili.com/video/BV1cc411g7CM/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=81z2ANjQcH4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec05.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 2.1 Constraint Satisfaction Problems",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/csps.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 2.2 Solving CSPs",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/solving.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 2.3 Filtering",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec05-1",
+       "type": "choice",
+       "title": "排课 CSP（官方）",
+       "prompt": "改编自官方讨论课 2 第 2 题。三门课与三位老师，每人同一时间只能教一门课，且只能教自己有资格教的课：\n\n- 课 1（8:00–9:00）、课 2（8:30–9:30）、课 3（9:00–10:00）、课 4（9:00–10:00）、课 5（10:30–11:30）\n- A 老师能教课 1、2、5；B 老师能教课 3、4、5；C 老师能教课 1、3、4\n\n下列赋值中，**可行解**是（Ck 表示把课 k 分给谁）：",
+       "options": [
+        "C1=A, C2=A, C3=B, C4=C, C5=B",
+        "C1=C, C2=A, C3=B, C4=C, C5=B",
+        "C1=C, C2=A, C3=B, C4=B, C5=A",
+        "C1=C, C2=A, C3=B, C4=C, C5=C"
+       ],
+       "answer": 1,
+       "explain": "各变量的域（资格当一元约束）：C1∈{A,C}，C2={A}，C3∈{B,C}，C4∈{B,C}，C5∈{A,B}；时间重叠的课不能同老师：C1≠C2、C2≠C3、C2≠C4、C3≠C4（课 5 与谁都不重叠）。A 违反 C1≠C2；C 违反 C3≠C4；D 让没资格的 C 老师教课 5。可行解共 4 组（C3、C4 互换 × C5 二选一），选项 B 是其中之一。",
+       "origin": "official"
+      },
+      {
+       "id": "lec05-2",
+       "type": "choice",
+       "title": "数一数 CSP 的解（官方）",
+       "prompt": "改编自官方讨论课 2 第 1 题「Trapped Pacman」（图改成明确的文字约束）。吃豆人被 6 条走廊围住，走廊 X₁…X₆ 首尾相接围成一圈（X₁ 与 X₆ 也相邻）。每条走廊通向陷阱（P）、幽灵（G）或出口（E）之一，变量域 {P, G, E}。风给出这些约束：\n\n- 一元：X₂≠P，X₃≠P，X₄≠P；\n- 二元（相邻两走廊）：X₁=P 或 X₂=P；X₂=E 或 X₃=E；X₃=E 或 X₄=E；X₄=P 或 X₅=P；X₅=P 或 X₆=P；X₁=P 或 X₆=P；\n- 相邻两条走廊不能**同时**是 E。\n\n若还知道 **X₆=G**，这个 CSP 一共有几组解？",
+       "options": [
+        "0 组（无解）",
+        "1 组",
+        "2 组",
+        "3 组"
+       ],
+       "answer": 2,
+       "explain": "两组解：**X=(P, E, G, E, P, G)** 和 **X=(P, G, E, G, P, G)**。推理链：由 X₅=P∨X₆=P 和 X₁=P∨X₆=P 得 X₅=X₁=P；由 X₂=E∨X₃=E 知 X₂、X₃ 中至少一个 E；再配上「相邻不同为 E」与一元约束，恰好剩这两组。（这两组正是官方答案；也可以直接枚举验证。）",
+       "origin": "official"
+      },
+      {
+       "id": "lec05-3",
+       "type": "choice",
+       "title": "前向检查抓死路（官方）",
+       "prompt": "改编自官方讨论课 2 第 1 题「Trapped Pacman」（图改成明确的文字约束）。吃豆人被 6 条走廊围住，走廊 X₁…X₆ 首尾相接围成一圈（X₁ 与 X₆ 也相邻）。每条走廊通向陷阱（P）、幽灵（G）或出口（E）之一，变量域 {P, G, E}。风给出这些约束：\n\n- 一元：X₂≠P，X₃≠P，X₄≠P；\n- 二元（相邻两走廊）：X₁=P 或 X₂=P；X₂=E 或 X₃=E；X₃=E 或 X₄=E；X₄=P 或 X₅=P；X₅=P 或 X₆=P；X₁=P 或 X₆=P；\n- 相邻两条走廊不能**同时**是 E。\n\n给 **X₁=E** 赋值后，执行一元约束并做**前向检查**。X₂ 的剩余域是？",
+       "options": [
+        "空集——说明 X₁=E 是死路，必须回溯",
+        "{P}",
+        "{G, E}",
+        "{P, G, E}（没有变化）"
+       ],
+       "answer": 0,
+       "explain": "二元约束 X₁=P∨X₂=P：既然 X₁=E，那 X₂ 必须 =P；可一元约束又禁止 X₂=P——矛盾，前向检查把 X₂ 的域剪成空集，立即回溯。事实上整个 CSP 没有任何解满足 X₁=E（对全部赋值枚举可验证：共 6 组解，全部 X₁=P）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec05-4",
+       "type": "choice",
+       "title": "弧一致性剪 X5（官方）",
+       "prompt": "改编自官方讨论课 2 第 1 题「Trapped Pacman」（图改成明确的文字约束）。吃豆人被 6 条走廊围住，走廊 X₁…X₆ 首尾相接围成一圈（X₁ 与 X₆ 也相邻）。每条走廊通向陷阱（P）、幽灵（G）或出口（E）之一，变量域 {P, G, E}。风给出这些约束：\n\n- 一元：X₂≠P，X₃≠P，X₄≠P；\n- 二元（相邻两走廊）：X₁=P 或 X₂=P；X₂=E 或 X₃=E；X₃=E 或 X₄=E；X₄=P 或 X₅=P；X₅=P 或 X₆=P；X₁=P 或 X₆=P；\n- 相邻两条走廊不能**同时**是 E。\n\n赋 X₁=E 并前向检查后，各变量的域为：X₃={G,E}，X₄={G,E}，X₅={P,G,E}，X₆={P}。现在对 X₅ 施加**弧一致性**（检查弧 X₄→X₅ 上的约束 X₄=P∨X₅=P）。X₅ 的域变成？",
+       "options": [
+        "{P}",
+        "{G, E}",
+        "{P, G}",
+        "空集"
+       ],
+       "answer": 0,
+       "explain": "弧 X₄→X₅：约束要求 X₄=P 或 X₅=P。X₄ 的域 {G,E} 里已经没有 P（一元约束删掉的），所以 X₅ **必须**取 P——G、E 被删光。这正是讲义 2.3 说的：弧一致性比前向检查剪得更狠。",
+       "origin": "official"
+      },
+      {
+       "id": "lec05-5",
+       "type": "code",
+       "lang": "python",
+       "title": "数地图着色",
+       "prompt": "讲义 2.1.1 的地图着色：n 个区域、3 种颜色（编号 0/1/2），`edges` 是相邻的 `(u, v)` 列表，要求相邻区域不同色。实现 `map_colorings(n, edges)`，返回**合法着色的个数**——这是对小规模 CSP 解个数的暴力计数。\n\n判题脚手架会逐行读取输入里的函数调用、打印返回值（已附在起始代码末尾，不要改动）。",
+       "starter": "from itertools import product\n\ndef map_colorings(n, edges):\n    # n 个区域，3 种颜色 0/1/2；edges 是相邻 (u, v) 列表\n    # 返回相邻不同色的着色个数\n    # 提示：先用 product(range(3), repeat=n) 枚举所有着色，再逐条检查约束\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "两个相邻区域",
+         "stdin": "map_colorings(2, [(0, 1)])\n",
+         "stdout": "6\n"
+        },
+        {
+         "name": "三角形",
+         "stdin": "map_colorings(3, [(0, 1), (1, 2), (2, 0)])\n",
+         "stdout": "6\n"
+        },
+        {
+         "name": "四边形环",
+         "stdin": "map_colorings(4, [(0, 1), (1, 2), (2, 3), (3, 0)])\n",
+         "stdout": "18\n"
+        },
+        {
+         "name": "没有约束",
+         "stdin": "map_colorings(3, [])\n",
+         "stdout": "27\n"
+        }
+       ],
+       "solution": "from itertools import product\n\ndef map_colorings(n, edges):\n    cnt = 0\n    for colors in product(range(3), repeat=n):\n        if all(colors[u] != colors[v] for u, v in edges):\n            cnt += 1\n    return cnt\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "3ⁿ 种着色逐一检查每条边；四边形环 C₄ 的答案是 18（可以手算核对：3×2×1×3）。",
+       "explain": "三角形 3 色只有 3!=6 种；没有约束时就是 3ⁿ。着色数随约束图结构变化——这正是讲义 2.1.1 说的「约束图能暴露 CSP 的结构」。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：约束满足问题（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-2-4",
+       "title": "2.4 排序"
+      },
+      {
+       "id": "tb-2-5",
+       "title": "2.5 局部搜索"
+      },
+      {
+       "id": "tb-2-6",
+       "title": "2.6 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2023 春季，Lecture 8 CSPs II）",
+       "url": "https://www.bilibili.com/video/BV1cc411g7CM/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=_DXf6oaknHw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec06.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 2.4 Ordering",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/ordering.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 2.5 Local Search",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/local-search.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec06-1",
+       "type": "choice",
+       "title": "MRV 先赋谁（官方）",
+       "prompt": "改编自官方讨论课 2 第 1(d) 题。前向检查后各变量的域为：X₁={P}，X₂={G,E}，X₃={G,E}，X₄={G,E}，X₅={P}，X₆={P,G,E}。按**最小剩余值（MRV）**该先给哪个变量赋值？",
+       "options": [
+        "只有 X₁",
+        "只有 X₅",
+        "X₁ 或 X₅（两者并列，取决于平局规则）",
+        "X₆"
+       ],
+       "answer": 2,
+       "explain": "MRV 挑域最小的变量：X₁ 和 X₅ 的域都只剩 1 个值，并列第一——官方答案正是「X₁ 或 X₅」。直觉：最受约束的变量最可能没值可赋而触发回溯，先处理它能尽早失败（fail early）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec06-2",
+       "type": "choice",
+       "title": "LCV 选哪个值",
+       "prompt": "MRV 决定「先给哪个变量赋值」，**最少约束值（LCV）**决定「给这个变量赋哪个值」。LCV 选：",
+       "options": [
+        "从其余未赋值变量的域中**修剪掉最少值**的那个候选值，给后面留最大的余地",
+        "修剪掉最多值的那个候选值，让失败尽早暴露",
+        "字典序最小的那个候选值",
+        "随机挑一个候选值就行，顺序不影响效率"
+       ],
+       "answer": 0,
+       "explain": "讲义 2.4：LCV 选删得最少的值——它给后面的变量留的活路最多。B 是把 MRV 的「先失败」逻辑错搬到了选值上：变量赋错值不至于立刻失败，但会殃及后面的域。LCV 有代价：要对每个候选值重跑弧一致性/前向检查来比较。",
+       "origin": "review"
+      },
+      {
+       "id": "lec06-3",
+       "type": "choice",
+       "title": "树结构 CSP 的复杂度",
+       "prompt": "讲义 2.4.1：若 CSP 的约束图**没有环**（树结构），求解复杂度能从 O(dᴺ) 降到多少（d 为域大小，N 为变量数）？",
+       "options": [
+        "O(Nd²)",
+        "O(dᴺ)——降不下来",
+        "O(N²d)",
+        "O(N+d)"
+       ],
+       "answer": 0,
+       "explain": "树结构 CSP 算法：选根、边定向、线性化（拓扑排序），反向扫一遍弧一致性（每个弧 O(d²) 级别），再正向赋值一遍即可——总代价 O(Nd²)，对变量数是**线性**的。接近树结构的 CSP 还能用割集条件化：找出大小 c 的割集，代价 O(dᶜ·(N−c)·d²)。",
+       "origin": "review"
+      },
+      {
+       "id": "lec06-4",
+       "type": "code",
+       "lang": "python",
+       "title": "实现 MRV 排序",
+       "prompt": "把讲义 2.4 的 MRV 规则写成程序：实现 `mrv_order(domains)`——`domains` 是 `{变量名: [可选值, ...]}`，返回变量名列表，按「域从小到大、并列按名字字典序」排好。",
+       "starter": "def mrv_order(domains):\n    # domains: {变量名: [可选值, ...]}\n    # 返回变量名列表：域小的在前，并列时名字字典序小的在前\n    # 提示：一行 sorted + 合适的 key 就够\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "官方讨论课的例子",
+         "stdin": "mrv_order({'X1': ['P'], 'X2': ['G', 'E'], 'X3': ['G', 'E'], 'X4': ['G', 'E'], 'X5': ['P'], 'X6': ['P', 'G', 'E']})\n",
+         "stdout": "['X1', 'X5', 'X2', 'X3', 'X4', 'X6']\n"
+        },
+        {
+         "name": "并列看名字",
+         "stdin": "mrv_order({'Z': [1], 'A': [2]})\n",
+         "stdout": "['A', 'Z']\n"
+        },
+        {
+         "name": "三个变量",
+         "stdin": "mrv_order({'A': [1, 2, 3], 'B': [1], 'C': [1, 2]})\n",
+         "stdout": "['B', 'C', 'A']\n"
+        }
+       ],
+       "solution": "def mrv_order(domains):\n    return [v for v, _ in sorted(domains.items(), key=lambda kv: (len(kv[1]), kv[0]))]\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "排序 key 用元组 `(len(域), 变量名)`，Python 会先比长度再比名字。",
+       "explain": "第一个测试正是上一题的官方例子：X₁ 和 X₅ 并列最小，字典序把 X₁ 排在最前。",
+       "origin": "review"
+      },
+      {
+       "id": "lec06-5",
+       "type": "code",
+       "lang": "python",
+       "title": "最小冲突选值",
+       "prompt": "讲义 2.5 的最小冲突启发式：每轮选一个冲突变量，把它的值改成「违反约束最少」的值。给 n 皇后实现选值这一步：`best_column(cols, row)`——`cols[i]` 是第 i 行皇后所在的列（0 起），返回列号 c（0…n−1，可以等于当前列），使第 row 行的皇后放到 c 后与其余 n−1 个皇后的**冲突最少**；并列时返回列号最小的 c。冲突 ⇔ 同列，或列差绝对值 = 行差绝对值（同对角线）。",
+       "starter": "def best_column(cols, row):\n    # cols[i] 是第 i 行皇后所在的列；返回冲突最少的列号，并列取列号最小的\n    # 冲突定义：与其它皇后同列，或 |列差| == |行差|（同对角线）\n    # 提示：对每个候选列数一遍冲突，取最小\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "四皇后解：不用动",
+         "stdin": "best_column([2, 0, 3, 1], 0)\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "挤在同一列：挪开",
+         "stdin": "best_column([0, 0, 0, 0], 0)\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "换个位置清零",
+         "stdin": "best_column([0, 0, 1, 2], 1)\n",
+         "stdout": "3\n"
+        }
+       ],
+       "solution": "def best_column(cols, row):\n    n = len(cols)\n    def conflicts(c):\n        cnt = 0\n        for j in range(n):\n            if j == row:\n                continue\n            if cols[j] == c or abs(cols[j] - c) == abs(j - row):\n                cnt += 1\n        return cnt\n    best, best_c = None, None\n    for c in range(n):\n        k = conflicts(c)\n        if best is None or k < best:\n            best, best_c = k, c\n    return best_c\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "「并列取最小列号」靠「只在 k < best 时更新」实现——相等的不会覆盖先找到的小列号。",
+       "explain": "第二组测试里第 0 行皇后挪到第 1 列：避开同列冲突又躲开两条对角线。最小冲突局部搜索正是靠这样一步步「就地改值」求解的——它不建树、不记路径。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc01",
+     "kind": "section",
+     "title": "讨论课 1：搜索",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc01",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg7YElaVxVC1LhD-THpGCUkw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 1 工作纸：搜索（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc01.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 1 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc01-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-4",
+   "title": "第 4 周：约束满足问题（二）、博弈树（一）",
+   "items": [
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：博弈树（一）：极大极小与剪枝",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-3-1",
+       "title": "3.1 博弈"
+      },
+      {
+       "id": "tb-3-2",
+       "title": "3.2 极大极小算法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC05 Games: Trees, Minimax, Pruning）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=v6RgZBjc8og"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec07.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 3.1 Games",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/games.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 3.2 Minimax",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "disc03-minimax-root",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 3 第 1(a) 题。考虑下面这棵零和博弈树：根节点是极大化层；根节点的三个子节点都是极小化层；从左到右，三个极小化节点的叶子取值分别为 (10, 8, 3)、(2, 15, 7)、(6, 5, 4)。假设双方都采取最优行动，根节点的最小最大值（minimax value）是多少？",
+       "options": [
+        "3",
+        "4",
+        "8",
+        "15"
+       ],
+       "answer": 1,
+       "explain": "三个极小化节点的值分别为 min(10, 8, 3) = 3、min(2, 15, 7) = 2、min(6, 5, 4) = 4；根节点取三者中的最大值 max(3, 2, 4) = 4。",
+       "origin": "official"
+      },
+      {
+       "id": "disc03-alphabeta-prune",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 3 第 1(b) 题。对上题的博弈树运行带 α-β 剪枝的极大极小算法：搜索从左到右进行，每次总是先访问当前节点最左边尚未访问的子节点。哪些叶子会被剪枝（即完全不被访问）？",
+       "options": [
+        "一个也剪不掉",
+        "15 和 7",
+        "5 和 4",
+        "8 和 3"
+       ],
+       "answer": 1,
+       "explain": "看完左边的极小化节点得 3，根节点的 α 更新为 3。中间的极小化节点看到第一个叶子 2 后，其值至多为 2，已不可能超过根的 α = 3，因此后面的两片叶子 15 和 7 被剪掉。右边的极小化节点看完 6 后 β = 6 > 3，看完 5 后 β = 5 > 3，都不能剪枝，最后一片叶子 4 照常访问。",
+       "origin": "official"
+      },
+      {
+       "id": "alphabeta-complexity",
+       "type": "text",
+       "prompt": "设博弈树的分支因子为 b，终止节点大约出现在深度 m 处。在最理想的情况下，α-β 剪枝能把极大极小算法的最坏时间复杂度从 O(b^m) 降到多少？请用大 O 记号回答。",
+       "answer": [
+        "O(b^(m/2))",
+        "O(b**(m/2))",
+        "O(b^{m/2})",
+        "b^(m/2)",
+        "O(b^(m / 2))"
+       ],
+       "explain": "最理想情况下，α-β 剪枝只需检查约 O(b^(m/2)) 个节点，相当于把可以求解的深度有效翻了一倍；实践中收益通常小一些，但一般仍能多搜一到两层（ply）。",
+       "origin": "review"
+      },
+      {
+       "id": "minimax-code",
+       "type": "code",
+       "lang": "python",
+       "title": "极大极小",
+       "prompt": "实现函数 minimax(node, maximizing)：博弈树中叶子节点是整数，内部节点是一个列表，列表元素是它的子节点；maximizing 为 True 表示当前层是极大化层（取子节点值的最大值），为 False 表示极小化层（取子节点值的最小值），根节点为极大化层。函数返回该节点的极大极小值。",
+       "starter": "def minimax(node, maximizing=True):\n    \"\"\"叶子节点是整数；内部节点是一个列表，元素为它的子节点。\n\n    maximizing 为 True 表示当前层取子节点值的最大值；\n    为 False 表示当前层取子节点值的最小值。根节点为极大化层。\n    \"\"\"\n    if isinstance(node, int):\n        return node\n    values = [minimax(______, ______) for child in node]\n    return ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "讨论课 3 的博弈树",
+         "stdin": "minimax([[10, 8, 3], [2, 15, 7], [6, 5, 4]])\n",
+         "stdout": "4\n"
+        },
+        {
+         "name": "两层小树",
+         "stdin": "minimax([[1, 5], [2, 7], [3, 9]])\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "叶子与内部节点混合",
+         "stdin": "minimax([4, [1, 6], 2])\n",
+         "stdout": "4\n"
+        },
+        {
+         "name": "单个叶子",
+         "stdin": "minimax(7)\n",
+         "stdout": "7\n"
+        }
+       ],
+       "solution": "def minimax(node, maximizing=True):\n    if isinstance(node, int):\n        return node\n    values = [minimax(child, not maximizing) for child in node]\n    return max(values) if maximizing else min(values)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "递归时把 maximizing 取反传给子节点；叶子的值就是它本身。当前层的值 = 所有子节点值取 max（极大化层）或 min（极小化层）。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：博弈树（二）：期望极大与蒙特卡洛树搜索",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-3-3",
+       "title": "3.3 期望极大"
+      },
+      {
+       "id": "tb-3-4",
+       "title": "3.4 一般博弈"
+      },
+      {
+       "id": "tb-3-5",
+       "title": "3.5 蒙特卡洛树搜索"
+      },
+      {
+       "id": "tb-3-6",
+       "title": "3.6 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC06 Expectimax, Monte Carlo Tree Search）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/KOiEOXi_THY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec08.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 3.3 Expectimax",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/expectimax.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 3.4 General Games",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/general.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 3.5 Monte Carlo Tree Search",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/monte-carlo.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "disc03-expectimax-root",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 3 第 1(c) 题。把第 7 讲练手题里那棵博弈树的三个极小化节点换成机会节点：每个机会节点从自己的三片叶子中等概率（各 1/3）随机选一个，根节点仍是极大化层。叶子取值从左到右仍为 (10, 8, 3)、(2, 15, 7)、(6, 5, 4)。根节点的期望极大（expectimax）值是多少？",
+       "options": [
+        "4",
+        "7",
+        "8",
+        "60/9（约 6.67）"
+       ],
+       "answer": 2,
+       "explain": "三个机会节点的期望值分别为 (10+8+3)/3 = 7、(2+15+7)/3 = 8、(6+5+4)/3 = 5；根节点取最大值 max(7, 8, 5) = 8。注意期望极大不是把所有叶子一起平均。",
+       "origin": "official"
+      },
+      {
+       "id": "disc03-expectimax-noprune",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 3 第 1(d) 题。对上题的期望极大树，为什么一般不能像极大极小那样做 α-β 剪枝？",
+       "options": [
+        "机会节点计算的是所有子节点的加权平均，任何一片尚未访问的叶子都可能取到极大或极小的值，从而改变期望值",
+        "期望极大的时间复杂度已经是多项式的，没有必要剪枝",
+        "机会节点没有子节点，剪枝无从谈起",
+        "剪枝会破坏转移函数的马尔可夫性"
+       ],
+       "answer": 0,
+       "explain": "极小化节点算 min 时，看到一部分子节点就可能确定「继续算也不可能改变根的选择」，于是可以提前停止；而期望值依赖所有子节点的加权和，单独一个叶子就能把期望值拉高或拉低任意多。只有当我们对叶子取值有已知的有限上界时，才有可能对机会节点剪枝。",
+       "origin": "official"
+      },
+      {
+       "id": "multi-agent-tuple",
+       "type": "choice",
+       "prompt": "一般博弈（非零和）：三个智能体 A、B、C 分别控制相邻的三层（A 控制根）。叶子上的效用是元组 (A 的效用, B 的效用, C 的效用)，每个智能体在它控制的节点上只最大化自己那一维。树的结构与叶子从左到右为：A 的左分支下 B₁ 的两个 C 节点分别有叶子 (3, 1, 4)、(1, 3, 9) 和 (2, 4, 0)、(5, 2, 6)；A 的右分支下 B₂ 的两个 C 节点分别有叶子 (4, 2, 8)、(2, 5, 3) 和 (0, 7, 5)、(3, 0, 2)。根节点处选中的效用元组是什么？",
+       "options": [
+        "(1, 3, 9)",
+        "(4, 2, 8)",
+        "(0, 7, 5)",
+        "(5, 2, 6)"
+       ],
+       "answer": 0,
+       "explain": "自底向上：C 层只看第 3 维——四个 C 节点分别选中 (1, 3, 9)、(5, 2, 6)、(4, 2, 8)、(0, 7, 5)；B 层只看第 2 维——B₁ 在 (1,3,9) 与 (5,2,6) 中选 3，得 (1,3,9)，B₂ 在 (4,2,8) 与 (0,7,5) 中选 7，得 (0,7,5)；A 层只看第 1 维——1 > 0，选 (1, 3, 9)。",
+       "origin": "review"
+      },
+      {
+       "id": "uct-ucb-value",
+       "type": "text",
+       "prompt": "在蒙特卡洛树搜索（MCTS）中，某节点 n 已进行 N(n) = 4 次模拟（rollout），获胜次数 U(n) = 1；它的父节点共进行了 N(PARENT(n)) = 100 次模拟。取探索参数 C = 1。该节点的 UCB1 值是多少？（可以写表达式，也可以给小数，结果四舍五入保留两位小数。）",
+       "answer": [
+        "1.32",
+        "0.25 + sqrt(ln(100)/4)",
+        "0.25+sqrt(ln(100)/4)",
+        "0.25 + √(ln(100)/4)"
+       ],
+       "explain": "UCB1(n) = U(n)/N(n) + C×sqrt(ln N(PARENT(n)) / N(n)) = 1/4 + 1×sqrt(ln 100 / 4) = 0.25 + 1.073 ≈ 1.32。第一项是「有前景」的程度，第二项是不确定度（探索项）：模拟次数越少的节点，第二项越大。",
+       "origin": "review"
+      },
+      {
+       "id": "expectimax-code",
+       "type": "code",
+       "lang": "python",
+       "title": "期望极大",
+       "prompt": "实现函数 expectimax(node, maximizing)：叶子节点是整数，内部节点是一个列表，列表元素是它的子节点；maximizing 为 True 的层是极大化层（取子节点值的最大值），为 False 的层是机会节点（所有子节点等概率出现，取平均值），根节点为极大化层。函数返回该节点的期望极大值。",
+       "starter": "def expectimax(node, maximizing=True):\n    \"\"\"叶子节点是整数；内部节点是一个列表，元素为它的子节点。\n\n    maximizing 为 True 的层取子节点值的最大值；\n    为 False 的层是机会节点：所有子节点等概率出现，取平均值。\n    根节点为极大化层。\n    \"\"\"\n    if isinstance(node, int):\n        return node\n    values = [expectimax(______, ______) for child in node]\n    return ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "讨论课 3 的博弈树（机会节点等概率）",
+         "stdin": "expectimax([[10, 8, 3], [2, 15, 7], [6, 5, 4]])\n",
+         "stdout": "8.0\n"
+        },
+        {
+         "name": "两层小树",
+         "stdin": "expectimax([[1, 5], [2, 7]])\n",
+         "stdout": "4.5\n"
+        },
+        {
+         "name": "单个叶子",
+         "stdin": "expectimax(9)\n",
+         "stdout": "9\n"
+        }
+       ],
+       "solution": "def expectimax(node, maximizing=True):\n    if isinstance(node, int):\n        return node\n    values = [expectimax(child, not maximizing) for child in node]\n    return max(values) if maximizing else sum(values) / len(values)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "机会节点这一层的值 = 所有子节点值的平均（等概率时就是算术平均）；极大化层照旧取 max。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc02",
+     "kind": "section",
+     "title": "讨论课 2：约束满足问题",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc02",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg40_abgeF6j-SsVirPL8ybH"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 2 工作纸：约束满足问题（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc02.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 2 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc02-sols.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "proj2-multiagent",
+     "kind": "project",
+     "title": "项目 2：多智能体搜索",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj2-multiagent",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方项目页（英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj2/"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方起始代码 zip",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/projects/multiagent.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-5",
+   "title": "第 5 周：博弈树（二）、MDP（一）",
+   "items": [
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：马尔可夫决策过程（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-4-1",
+       "title": "4.1 马尔可夫决策过程"
+      },
+      {
+       "id": "tb-4-2",
+       "title": "4.2 求解马尔可夫决策过程"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC17 MDPs: States, Values, Policies, Q-values）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=4LW3H_Jinr4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec09.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 4.1 Markov Decision Processes",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 4.2 Solving MDPs",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/solve.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "mdp-wrong-statement",
+       "type": "choice",
+       "prompt": "下列关于马尔可夫决策过程（MDP）的说法中，哪一项是错误的？",
+       "options": [
+        "转移函数 T(s, a, s') 表示从状态 s 采取行动 a 后到达状态 s' 的概率",
+        "马尔可夫性（无记忆性）是说：给定当前的状态和行动，未来与过去条件独立",
+        "折扣因子 γ 必须取负值，折扣效用才会是有限的",
+        "Q 状态 (s, a) 表示智能体已从状态 s 采取行动 a、但还没有落到具体后继状态"
+       ],
+       "answer": 2,
+       "explain": "只要 |γ| < 1，折扣效用就一定是有限的（可用公比为 γ 的几何级数证明）；实践中通常取 0 < γ < 1。γ 取负值反而会让同一状态的奖励在相邻时间步之间正负翻转，没有意义。",
+       "origin": "review"
+      },
+      {
+       "id": "disc04-blackjack-transition",
+       "type": "text",
+       "prompt": "改编自官方讨论课 4 第 1(a) 题。微型二十一点：你不断有放回地抽牌，每张牌等概率地为 2、3 或 4。当前总点数小于 6 时，你可以选择抽牌（Draw）或停牌（Stop）；总点数达到 6 或以上时游戏结束，效用为 0；选择停牌时，效用等于当前总点数（最多 5），游戏结束；抽牌本身没有即时奖励。折扣因子 γ = 1。状态取 0、2、3、4、5 和结束态 Done。从状态 3 选择抽牌（Draw），直接转移到 Done 的概率 T(3, Draw, Done) 是多少？",
+       "answer": [
+        "2/3",
+        "2 / 3",
+        "0.667",
+        "0.67",
+        "0.6667"
+       ],
+       "explain": "在状态 3 抽牌：抽到 2（概率 1/3）到达状态 5；抽到 3 或 4（概率合计 2/3）总点数达到 6 或以上，游戏结束进入 Done。所以 T(3, Draw, 5) = 1/3，T(3, Draw, Done) = 2/3。",
+       "origin": "official"
+      },
+      {
+       "id": "bellman-term-meaning",
+       "type": "choice",
+       "prompt": "贝尔曼方程 V*(s) = max_a Σ_s' T(s, a, s')[R(s, a, s') + γV*(s')] 中，方括号里的项 [R(s, a, s') + γV*(s')] 表示什么？",
+       "options": [
+        "先从 s 采取行动 a 到达 s'、之后一直采取最优行动所获得的总效用",
+        "只走一步的即时奖励，不包含任何未来收益",
+        "所有后继状态效用的无权平均值",
+        "某个固定策略 π 的期望效用，与最优行动无关"
+       ],
+       "answer": 0,
+       "explain": "R(s, a, s') 是这一步行动的即时奖励；V*(s') 是从 s' 出发此后一直最优行动可得的最优折扣奖励总和，乘 γ 是因为采取行动 a 用掉了一个时间步。整个求和项是按转移概率加权的期望效用，再对行动取 max 就是 V*(s)。",
+       "origin": "review"
+      },
+      {
+       "id": "discounted-utility-code",
+       "type": "code",
+       "lang": "python",
+       "title": "折扣效用",
+       "prompt": "实现函数 discounted_utility(rewards, gamma)：rewards 是按时间顺序的即时奖励列表（第 t 个元素是第 t 个时间步的奖励），gamma 是折扣因子。返回折扣效用 R₀ + γ·R₁ + γ²·R₂ + …，即第 t 步的奖励要乘上 γ 的 t 次方。",
+       "starter": "def discounted_utility(rewards, gamma):\n    \"\"\"返回 R_0 + gamma*R_1 + gamma**2*R_2 + ...。\n\n    rewards[t] 是第 t 个时间步的即时奖励。\n    \"\"\"\n    total = 0\n    for t, r in enumerate(rewards):\n        total += ______\n    return total\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "每步奖励 1、γ=0.5",
+         "stdin": "discounted_utility([1, 1, 1], 0.5)\n",
+         "stdout": "1.75\n"
+        },
+        {
+         "name": "水滑梯两次 +2、γ=0.5",
+         "stdin": "discounted_utility([2, 2], 0.5)\n",
+         "stdout": "3.0\n"
+        },
+        {
+         "name": "只有一步奖励",
+         "stdin": "discounted_utility([10], 0.1)\n",
+         "stdout": "10.0\n"
+        },
+        {
+         "name": "空奖励列表",
+         "stdin": "discounted_utility([], 0.9)\n",
+         "stdout": "0\n"
+        }
+       ],
+       "solution": "def discounted_utility(rewards, gamma):\n    total = 0\n    for t, r in enumerate(rewards):\n        total += (gamma ** t) * r\n    return total\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "enumerate(rewards) 同时给出下标 t 和奖励 r；第 t 步的奖励贡献是 (gamma ** t) * r。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：马尔可夫决策过程（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-4-3",
+       "title": "4.3 值迭代"
+      },
+      {
+       "id": "tb-4-4",
+       "title": "4.4 策略迭代"
+      },
+      {
+       "id": "tb-4-5",
+       "title": "4.5 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC18 MDPs: Dynamic Programming）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=ZToWj64rxvQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec10.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 4.3 Value Iteration",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 4.4 Policy Iteration",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "disc04-value-iteration",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 4 第 1(b) 题。微型二十一点（规则见第 9 讲练手题：状态 0、2、3、4、5 和 Done；抽牌等概率加 2、3、4；停牌得当前总点数；总点数达到 6 或以上效用为 0；γ = 1）。从 V₀ 全为 0 出发做值迭代。V₁ 在状态 0、2、3、4、5 上分别为 0、2、3、4、5。V₂(0) 是多少？",
+       "options": [
+        "0",
+        "2",
+        "3",
+        "10/3"
+       ],
+       "answer": 2,
+       "explain": "V₂(0) = max(停牌得 0，抽牌的期望 (V₁(2) + V₁(3) + V₁(4))/3 = (2+3+4)/3 = 3) = 3。顺带一提，V₂ 在五个状态上依次为 3、3、3、4、5，V₃ 之后 V(0) 才变成 10/3。",
+       "origin": "official"
+      },
+      {
+       "id": "disc04-optimal-policy",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 4 第 1(c) 题。接上题：值迭代在 V₄ 已经收敛。微型二十一点的最优策略 π*（按状态 0、2、3、4、5 依次写）是什么？",
+       "options": [
+        "Draw, Draw, Stop, Stop, Stop",
+        "Stop, Stop, Stop, Stop, Stop",
+        "Draw, Draw, Draw, Stop, Stop",
+        "Draw, Stop, Draw, Stop, Draw"
+       ],
+       "answer": 0,
+       "explain": "逐个状态比较停牌与抽牌：状态 0 停牌得 0、抽牌期望 10/3，选抽牌；状态 2 停牌得 2、抽牌期望 (4+5+0)/3 = 3，选抽牌；状态 3 停牌得 3、抽牌期望 (5×1/3 + 0×2/3) = 5/3，选停牌；状态 4、5 抽牌必然爆掉（效用 0），停牌得 4、5，选停牌。",
+       "origin": "official"
+      },
+      {
+       "id": "disc04-policy-evaluation",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 4 第 1(d) 题。接上题的微型二十一点（γ = 1）。从固定策略 π_i 出发做策略评估，π_i 按状态 0、2、3、4、5 依次为 Draw, Stop, Draw, Stop, Draw。解出 V^{π_i} 后，V^{π_i}(5) = 0。这是为什么？",
+       "options": [
+        "π_i 在状态 5 规定抽牌，而总点数已是 5，再抽任何一张牌（2、3、4）都会到 6 分以上直接进入 Done，奖励为 0，之后也没有任何奖励",
+        "状态 5 本身是终止状态，任何策略都无法给它赋值",
+        "策略评估把所有状态的值都初始化为 0 并且从不更新",
+        "γ = 1 的折扣把状态 5 的奖励全部折扣成了 0"
+       ],
+       "answer": 0,
+       "explain": "从 5 抽牌：抽到 2、3、4 都使总点数 ≥ 6，游戏以效用 0 结束，即 V^{π_i}(5) = 1×(0 + V^{π_i}(Done)) = 0。若在 5 停牌本可拿 5 分，但 π_i 偏偏规定抽牌，这正是它在策略改进一步会被改成 Stop 的原因之一。",
+       "origin": "official"
+      },
+      {
+       "id": "disc04-policy-improvement",
+       "type": "text",
+       "prompt": "改编自官方讨论课 4 第 1(d) 题。接上题：对策略 π_i（按状态 0、2、3、4、5 依次为 Draw, Stop, Draw, Stop, Draw）完成策略评估后，再做一步策略改进。π_{i+1} 是什么？（按状态 0、2、3、4、5 依次写出行动，行动名用 Draw / Stop，用逗号或空格分隔。）",
+       "answer": [
+        "Draw, Stop, Stop, Stop, Stop",
+        "Draw Stop Stop Stop Stop",
+        "Draw、Stop、Stop、Stop、Stop"
+       ],
+       "explain": "策略评估得 V^{π_i} 按状态 0、2、3、4、5 依次为 2、2、0、4、0。逐状态比较：状态 0 停牌得 0、抽牌期望 (2+0+4)/3 = 2，选 Draw；状态 2 停牌得 2、抽牌期望 (4+0+0)/3 = 4/3，选 Stop；状态 3 停牌得 3、抽牌期望 0，选 Stop；状态 4 停牌得 4，选 Stop；状态 5 停牌得 5、抽牌期望 0，选 Stop。",
+       "origin": "official"
+      },
+      {
+       "id": "racecar-value-iteration-code",
+       "type": "code",
+       "lang": "python",
+       "title": "赛车 MDP 值迭代",
+       "prompt": "教科书 4.1 节的赛车 MDP：S = {cool, warm, overheated}，动作 slow / fast，折扣因子 γ = 0.8；overheated 是终止状态，没有出边。转移与奖励：cool 上 slow 以概率 1 到 cool、奖励 1；cool 上 fast 各以 0.5 到 cool / warm、奖励 2；warm 上 slow 各以 0.5 到 cool / warm、奖励 1；warm 上 fast 以概率 1 到 overheated、奖励 −10。实现函数 racecar_values(k)：跑 k 轮值迭代（V₀ 全为 0），返回元组 (V_k(cool), V_k(warm), V_k(overheated))，每个值用 round(x, 2) 保留两位小数。转移表已在代码里给出，你只需要补上每轮的更新规则。",
+       "starter": "# 赛车 MDP（教科书 4.1 节）：S = ['cool', 'warm', 'overheated']，动作 slow / fast，gamma = 0.8\n# TRANSITIONS[(s, a)] = [(转移概率, 后继状态, 奖励), ...]；终止状态 overheated 没有出边\nTRANSITIONS = {\n    ('cool', 'slow'): [(1.0, 'cool', 1)],\n    ('warm', 'slow'): [(0.5, 'cool', 1), (0.5, 'warm', 1)],\n    ('cool', 'fast'): [(0.5, 'cool', 2), (0.5, 'warm', 2)],\n    ('warm', 'fast'): [(1.0, 'overheated', -10)],\n    ('overheated', 'slow'): [],\n    ('overheated', 'fast'): [],\n}\nSTATES = ['cool', 'warm', 'overheated']\nACTIONS = ['slow', 'fast']\nGAMMA = 0.8\n\ndef racecar_values(k):\n    \"\"\"跑 k 轮值迭代，返回 (V_k(cool), V_k(warm), V_k(overheated))，每个值 round(x, 2)。\"\"\"\n    V = {s: 0 for s in STATES}\n    for _ in range(k):\n        new_V = {}\n        for s in STATES:\n            q_values = []\n            for a in ACTIONS:\n                q = sum(p * (r + GAMMA * V[s2]) for p, s2, r in TRANSITIONS[(s, a)])\n                q_values.append(q)\n            new_V[s] = ______\n        V = new_V\n    return tuple(round(V[s], 2) for s in STATES)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "第 0 轮",
+         "stdin": "racecar_values(0)\n",
+         "stdout": "(0, 0, 0)\n"
+        },
+        {
+         "name": "第 1 轮",
+         "stdin": "racecar_values(1)\n",
+         "stdout": "(2.0, 1.0, 0)\n"
+        },
+        {
+         "name": "第 2 轮（教科书 4.3 节的表）",
+         "stdin": "racecar_values(2)\n",
+         "stdout": "(3.2, 2.2, 0)\n"
+        },
+        {
+         "name": "第 3 轮",
+         "stdin": "racecar_values(3)\n",
+         "stdout": "(4.16, 3.16, 0)\n"
+        }
+       ],
+       "solution": "# 赛车 MDP（教科书 4.1 节）：S = ['cool', 'warm', 'overheated']，动作 slow / fast，gamma = 0.8\nTRANSITIONS = {\n    ('cool', 'slow'): [(1.0, 'cool', 1)],\n    ('warm', 'slow'): [(0.5, 'cool', 1), (0.5, 'warm', 1)],\n    ('cool', 'fast'): [(0.5, 'cool', 2), (0.5, 'warm', 2)],\n    ('warm', 'fast'): [(1.0, 'overheated', -10)],\n    ('overheated', 'slow'): [],\n    ('overheated', 'fast'): [],\n}\nSTATES = ['cool', 'warm', 'overheated']\nACTIONS = ['slow', 'fast']\nGAMMA = 0.8\n\ndef racecar_values(k):\n    V = {s: 0 for s in STATES}\n    for _ in range(k):\n        new_V = {}\n        for s in STATES:\n            q_values = []\n            for a in ACTIONS:\n                q = sum(p * (r + GAMMA * V[s2]) for p, s2, r in TRANSITIONS[(s, a)])\n                q_values.append(q)\n            new_V[s] = max(q_values)\n        V = new_V\n    return tuple(round(V[s], 2) for s in STATES)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "值迭代的更新规则是 V_{k+1}(s) = max_a Σ T(s,a,s')[R + γ·V_k(s')]：每个行动先算期望 Q 值，再在所有行动中取最大。终止状态 overheated 的两个行动转移表都是空的，sum() 得 0，因此它的值每轮都保持 0。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc03",
+     "kind": "section",
+     "title": "讨论课 3：博弈树",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc03",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg7zq86VPzCRa0bLgIRxSb2w"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 3 工作纸：博弈树（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc03.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 3 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc03-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-6",
+   "title": "第 6 周：MDP（二）、强化学习（一）",
+   "items": [
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：强化学习（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-5-1",
+       "title": "5.1 强化学习"
+      },
+      {
+       "id": "tb-5-2",
+       "title": "5.2 基于模型的学习"
+      },
+      {
+       "id": "tb-5-3",
+       "title": "5.3 无模型学习"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC24 RL: Reinforcement Learning I）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=24"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=TiXS7vROBEg"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec11.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 5.1 Reinforcement Learning",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/rl.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 5.2 Model-Based Learning",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mbl.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 5.3 Model-Free Learning",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "disc5-tb-b-east-c",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 5 的 Q1(a)。\n\n一个未知环境有四个状态（A、B、C、X）和两个动作（←、→）。智能体在其中记录到如下一个回合：\n\n| s | a | s' | r |\n|---|---|----|---|\n| A | → | B | 0 |\n| B | → | C | 0 |\n| C | ← | B | 0 |\n| B | ← | A | 0 |\n| A | → | B | 0 |\n| B | → | A | 0 |\n| A | → | B | 0 |\n| B | → | C | 0 |\n| C | → | X | 1 |\n\n基于这个回合做基于模型的强化学习（model-based learning）：T̂(B, →, C) 等于多少？",
+       "options": [
+        "2/3",
+        "1/3",
+        "1/2",
+        "3/4"
+       ],
+       "answer": 0,
+       "explain": "转移函数的估计是计数比例：#(B, →, C) = 2（第 2、8 行），#(B, →) = 3（第 2、6、8 行），所以 T̂(B, →, C) = 2/3。注意 B 出发选 → 的三次中有一次到了 A，不能只数到达 C 的次数。",
+       "origin": "official"
+      },
+      {
+       "id": "disc5-qlearn-no-model",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 5 的 Q1(c)。判断对错：在 Q 学习中，并不需要学习模型（转移函数和奖励函数）就能学出各状态的 Q 值。",
+       "options": [
+        "对",
+        "错"
+       ],
+       "answer": 0,
+       "explain": "对。Q 学习是无模型方法：它直接学习每个 Q 状态的 Q 值，再由 Q 值提取最优策略，全程不显式估计转移函数 T 和奖励函数 R（模型只是被隐式地吸收进 Q 值里）。",
+       "origin": "official"
+      },
+      {
+       "id": "disc5-qlearn-c-stop",
+       "type": "text",
+       "prompt": "改编自官方讨论课 5 的 Q2(a)。\n\n吃豆人处在一个未知 MDP 中，有状态 {A, B, C} 和动作 {Stop, Go}。取 γ = 1、α = 0.5，所有 Q 值初始化为 0，按顺序处理以下样本（s, a, s', r）：\n\n(A, Go, B, 2)\n(C, Stop, A, 0)\n(B, Stop, A, -2)\n(B, Go, C, -6)\n(C, Go, A, 2)\n(A, Go, A, -2)\n\n全部处理完后，Q(C, Stop) 等于多少？",
+       "answer": [
+        "0.5",
+        "1/2",
+        "0.50"
+       ],
+       "explain": "第 1 个样本使 Q(A, Go) = 0.5×0 + 0.5×(2 + max Q(B, ·)) = 1。第 2 个样本更新 Q(C, Stop)：sample = 0 + 1×max Q(A, ·) = 1，于是 Q(C, Stop) = 0.5×0 + 0.5×1 = 0.5。之后没有再出现 (C, Stop)，所以答案就是 0.5。",
+       "origin": "official"
+      },
+      {
+       "id": "disc5-qlearn-c-go",
+       "type": "choice",
+       "prompt": "同上一题的设定（γ = 1、α = 0.5、Q 值初始为 0，样本顺序相同）。全部样本处理完后，Q(C, Go) 等于多少？",
+       "options": [
+        "1.5",
+        "0.5",
+        "2.5",
+        "3"
+       ],
+       "answer": 0,
+       "explain": "处理第 5 个样本 (C, Go, A, 2) 时，Q(A, Go) = 1（第 1 个样本更新的）、Q(A, Stop) = 0，所以 sample = 2 + 1×max{1, 0} = 3，Q(C, Go) = 0.5×0 + 0.5×3 = 1.5。之后 (C, Go) 不再被更新。",
+       "origin": "official"
+      },
+      {
+       "id": "qlearn-update",
+       "type": "code",
+       "lang": "python",
+       "title": "Q 学习更新",
+       "prompt": "实现一次 Q 学习（Q-learning）数值更新。给定 Q 值字典、一次转移 (s, a, s', r) 以及学习率 α 和折扣 γ，按 Q 学习的更新规则返回 Q(s, a) 的新值。约定见函数的文档字符串。",
+       "starter": "def q_learn(q, s, a, s2, r, alpha=0.5, gamma=1.0):\n    \"\"\"对 Q(s, a) 做一次 Q 学习更新，返回更新后的新 Q 值（不修改 q）。\n\n    q 是形如 {(状态, 动作): Q 值} 的字典；字典里查不到的 Q 状态一律按 0 处理。\n    更新规则：新值 = (1 - alpha) * 旧值 + alpha * sample，\n    其中 sample = r + gamma * max_{a'} Q(s2, a')；\n    对 s2 的各动作取最大值时，只考虑 q 中出现过的 (s2, 动作)，并且始终和 0 比较\n    （即 max 的候选里始终包含 0）。\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "空的 Q 表",
+         "stdin": "q_learn({}, 'A', 'Go', 'B', 2, 0.5, 1.0)\n",
+         "stdout": "1.0\n"
+        },
+        {
+         "name": "后继状态有已知 Q 值",
+         "stdin": "q_learn({('B', 'Go'): 4.0, ('B', 'Stop'): 1.0}, 'A', 'Go', 'B', 2, 0.5, 1.0)\n",
+         "stdout": "3.0\n"
+        },
+        {
+         "name": "被更新的 Q 状态已有值",
+         "stdin": "q_learn({('A', 'Go'): 2.0, ('B', 'Go'): 4.0}, 'A', 'Go', 'B', -1, 0.5, 1.0)\n",
+         "stdout": "2.5\n"
+        }
+       ],
+       "solution": "def q_learn(q, s, a, s2, r, alpha=0.5, gamma=1.0):\n    \"\"\"对 Q(s, a) 做一次 Q 学习更新，返回更新后的新 Q 值（不修改 q）。\"\"\"\n    old = q.get((s, a), 0.0)\n    best = max([v for (st, _at), v in q.items() if st == s2] + [0.0])\n    sample = r + gamma * best\n    return (1 - alpha) * old + alpha * sample\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "sample = r + gamma * max Q(s2, a')（候选里始终包含 0）；新值 = (1 - alpha) * 旧值 + alpha * sample。旧值查不到按 0 计。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：强化学习（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-5-4",
+       "title": "5.4 探索与利用"
+      },
+      {
+       "id": "tb-5-5",
+       "title": "5.5 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC25 RL: Reinforcement Learning II）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=25"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=XafrqwHfBKE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec12.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 5.4 Exploration and Exploitation",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/eae.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "disc5-approxq-w1-first",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 5 的 Q2(b)。\n\n取 γ = 1、α = 0.5，用两个特征做近似 Q 学习：f1(s, a) = 1；f2(s, a) 在 a = Go 时为 +1、a = Stop 时为 −1。权重 w1、w2 从 0 开始。观察到样本 (A, Go, B, 4)。\n\n做完第一次更新后，w1 等于多少？",
+       "options": [
+        "2",
+        "4",
+        "0",
+        "1"
+       ],
+       "answer": 0,
+       "explain": "更新前 Q(A, Go) = w1·f1 + w2·f2 = 0，Q(B, Go) = Q(B, Stop) = 0，所以 difference = [r + γ·max Q(B, ·)] − Q(A, Go) = 4 − 0 = 4。w1 ← w1 + α·difference·f1 = 0 + 0.5×4×1 = 2（同理 w2 也变成 2）。",
+       "origin": "official"
+      },
+      {
+       "id": "disc5-approxq-w2-second",
+       "type": "text",
+       "prompt": "接上一题：第一次更新后接着观察到样本 (B, Stop, A, 0)。做完第二次更新后，w2 等于多少？",
+       "answer": [
+        "0"
+       ],
+       "explain": "第一次更新后 w1 = w2 = 2。此时 Q(A, Go) = 2×1 + 2×1 = 4，Q(A, Stop) = 2×1 + 2×(−1) = 0，而 Q(B, Stop) = 2×1 + 2×(−1) = 0。第二次更新：difference = [0 + max Q(A, ·)] − Q(B, Stop) = 4 − 0 = 4，w2 ← 2 + 0.5×4×(−1) = 0。",
+       "origin": "official"
+      },
+      {
+       "id": "eps-greedy-prob",
+       "type": "choice",
+       "prompt": "某智能体遵循 ε-贪婪策略（epsilon-greedy），ε = 0.2，共有 4 个动作。约定：以概率 ε 从全部 4 个动作中等可能地随机选一个（随机时也可能恰好选中当前最优动作），以概率 1 − ε 执行当前策略下的最优动作。\n\n它最终执行「当前最优动作」的概率是多少？",
+       "options": [
+        "0.85",
+        "0.8",
+        "0.25",
+        "0.95"
+       ],
+       "answer": 0,
+       "explain": "P(最优动作) = (1 − ε) + ε/|A| = 0.8 + 0.2/4 = 0.85。ε-贪婪的两条路径都会落到最优动作上：按策略走的一定选它，随机走的有 1/4 的概率恰好选中它。",
+       "origin": "review"
+      },
+      {
+       "id": "regret-definition",
+       "type": "choice",
+       "prompt": "在强化学习中，用「后悔（regret）」来衡量学习算法的表现。后悔指的是什么？",
+       "options": [
+        "探索所花费的时间步数",
+        "从一开始就按最优策略行动的累计奖励，与实际运行学习算法的累计奖励之差",
+        "学到的策略与最优策略在动作选择上的不一致次数",
+        "每次更新中采样估计与当前模型值之差"
+       ],
+       "answer": 1,
+       "explain": "后悔 = 从头到尾都最优行动本可获得的累计奖励，减去实际运行学习算法真正获得的累计奖励。它把「学习期付的学费」量化成一个数，用来比较不同强化学习算法。",
+       "origin": "review"
+      },
+      {
+       "id": "qlearn-explore-fn",
+       "type": "code",
+       "lang": "python",
+       "title": "带探索函数的 Q 值更新",
+       "prompt": "实现带探索函数（exploration function）的 Q 值更新：f(s, a) = Q(s, a) + k / N(s, a)，更新式为 Q(s, a) ← (1 − α)·Q(s, a) + α·(r + γ·max_{a'} f(s', a'))。约定见函数的文档字符串。",
+       "starter": "def q_explore(q, visits, s, a, s2, r, alpha=0.5, gamma=1.0, k=1.0):\n    \"\"\"带探索函数的 Q 值更新，返回更新后的 Q(s, a) 新值（不修改 q、visits）。\n\n    探索函数 f(s, a) = Q(s, a) + k / N(s, a)，其中 N(s, a) 是 Q 状态 (s, a) 的\n    访问次数（存在 visits 字典里，查不到按 0 处理）。\n    更新规则：新值 = (1 - alpha) * 旧值 + alpha * (r + gamma * max_{a'} f(s2, a'))。\n    求 max 时只考虑 visits 里出现过的 (s2, 动作)；如果 visits 里没有 s2 的任何动作，\n    探索项 max f 按 0 处理。Q 值查不到的按 0 处理。\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "基本更新",
+         "stdin": "q_explore({('B', 'Go'): 2.0, ('B', 'Stop'): 0.0}, {('B', 'Go'): 2, ('B', 'Stop'): 4}, 'A', 'Go', 'B', 1, 0.5, 1.0, 1.0)\n",
+         "stdout": "1.75\n"
+        },
+        {
+         "name": "已有旧值",
+         "stdin": "q_explore({('A', 'Go'): 1.0, ('B', 'Go'): 2.0, ('B', 'Stop'): 0.0}, {('B', 'Go'): 2, ('B', 'Stop'): 4}, 'A', 'Go', 'B', 1, 0.5, 1.0, 1.0)\n",
+         "stdout": "2.25\n"
+        },
+        {
+         "name": "后继状态没有访问记录",
+         "stdin": "q_explore({}, {}, 'A', 'Go', 'B', 4, 0.5, 1.0, 2.0)\n",
+         "stdout": "2.0\n"
+        }
+       ],
+       "solution": "def q_explore(q, visits, s, a, s2, r, alpha=0.5, gamma=1.0, k=1.0):\n    \"\"\"带探索函数的 Q 值更新，返回更新后的 Q(s, a) 新值（不修改 q、visits）。\"\"\"\n    old = q.get((s, a), 0.0)\n    fs = [q.get((s2, at), 0.0) + k / visits[(s2, at)]\n          for (st, at) in visits if st == s2]\n    best = max(fs) if fs else 0.0\n    return (1 - alpha) * old + alpha * (r + gamma * best)\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "对 visits 里出现过的 (s2, 动作) 逐个算 f = Q + k/N 再取最大；没有记录时探索项按 0。其余和普通 Q 学习更新一样。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc04",
+     "kind": "section",
+     "title": "讨论课 4：马尔可夫决策过程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc04",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg6fl7wlML6-1zoaENqU6J9R"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 4 工作纸：马尔可夫决策过程（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc04.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 4 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc04-sols.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "proj3-rl",
+     "kind": "project",
+     "title": "项目 3：强化学习",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj3-rl",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方项目页（英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj3/"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方起始代码 zip",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/projects/reinforcement.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-7",
+   "title": "第 7 周：强化学习（二）、概率",
+   "items": [
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：概率",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-6-1",
+       "title": "6.1 概率论速览"
+      },
+      {
+       "id": "tb-6-2",
+       "title": "6.2 概率推理"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC10 Intro to Probability）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=sMNbLXsvRig"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec13.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.1 Probability Rundown",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/probability.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.2 Probabilistic Inference",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/inference.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "disc6-joint-x1x2",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 6 的 Q1。设二元随机变量 X1、X2、X3 的联合分布如下表：\n\n| X1 | X2 | X3 | P(X1, X2, X3) |\n|----|----|----|--------------|\n| 0  | 0  | 0  | 0.05 |\n| 1  | 0  | 0  | 0.10 |\n| 0  | 1  | 0  | 0.40 |\n| 1  | 1  | 0  | 0.10 |\n| 0  | 0  | 1  | 0.10 |\n| 1  | 0  | 1  | 0.05 |\n| 0  | 1  | 1  | 0.20 |\n| 1  | 1  | 1  | 0.00 |\n\nP(X1 = 1, X2 = 0) 等于多少？",
+       "options": [
+        "0.15",
+        "0.10",
+        "0.05",
+        "0.65"
+       ],
+       "answer": 0,
+       "explain": "把满足 X1 = 1 且 X2 = 0 的行相加：(1, 0, 0) → 0.10，(1, 0, 1) → 0.05，合计 0.15。这一步相当于对 X3 求和消去（边缘化）。",
+       "origin": "official"
+      },
+      {
+       "id": "disc6-marginal-x3",
+       "type": "text",
+       "prompt": "同上表的联合分布。P(X3 = 0) 等于多少？",
+       "answer": [
+        "0.65"
+       ],
+       "explain": "把 X3 = 0 的四行相加：0.05 + 0.10 + 0.40 + 0.10 = 0.65。这就是对 X1、X2 做边缘化。",
+       "origin": "official"
+      },
+      {
+       "id": "disc6-cond-x2-given-x3",
+       "type": "choice",
+       "prompt": "同上表的联合分布。P(X2 = 1 | X3 = 1) 等于多少？",
+       "options": [
+        "4/7",
+        "2/7",
+        "4/5",
+        "1/2"
+       ],
+       "answer": 0,
+       "explain": "P(X2 = 1, X3 = 1) = 0.20（只有 (0, 1, 1) 这一行），P(X3 = 1) = 0.10 + 0.05 + 0.20 + 0.00 = 0.35。按条件概率定义相除：0.20/0.35 = 4/7 ≈ 0.571。",
+       "origin": "official"
+      },
+      {
+       "id": "disc6-cond-x1-given-x2x3",
+       "type": "text",
+       "prompt": "同上表的联合分布。P(X1 = 0 | X2 = 1, X3 = 1) 等于多少？",
+       "answer": [
+        "1"
+       ],
+       "explain": "同时满足 X2 = 1、X3 = 1 的行只有 (0, 1, 1)，概率 0.20，而且其中 X1 只能取 0，所以条件概率是 0.20/0.20 = 1。",
+       "origin": "official"
+      },
+      {
+       "id": "bayes-rule",
+       "type": "code",
+       "lang": "python",
+       "title": "贝叶斯法则",
+       "prompt": "用贝叶斯法则计算条件概率：给定 P(B|A)、P(A)、P(B)，返回 P(A|B) = P(B|A)·P(A)/P(B)。",
+       "starter": "def bayes(pb_given_a, pa, pb):\n    \"\"\"用贝叶斯法则（Bayes' rule）计算 P(A | B)。\n\n    参数：pb_given_a = P(B | A)，pa = P(A)，pb = P(B)。\n    返回 P(A | B) = P(B | A) * P(A) / P(B)。\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "P(A|B)，基础",
+         "stdin": "bayes(0.8, 0.5, 0.4)\n",
+         "stdout": "1.0\n"
+        },
+        {
+         "name": "P(A|B)，对称情形",
+         "stdin": "bayes(0.6, 0.5, 0.5)\n",
+         "stdout": "0.6\n"
+        },
+        {
+         "name": "P(A|B)，小概率",
+         "stdin": "bayes(0.5, 0.25, 0.25)\n",
+         "stdout": "0.5\n"
+        }
+       ],
+       "solution": "def bayes(pb_given_a, pa, pb):\n    \"\"\"用贝叶斯法则（Bayes' rule）计算 P(A | B)。\"\"\"\n    return pb_given_a * pa / pb\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "直接代入 P(A|B) = P(B|A)·P(A)/P(B) 即可。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：贝叶斯网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-6-3",
+       "title": "6.3 贝叶斯网络的表示"
+      },
+      {
+       "id": "tb-6-4",
+       "title": "6.4 贝叶斯网络的结构"
+      },
+      {
+       "id": "tb-6-5",
+       "title": "6.5 D-分离"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC11 Bayes Nets）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=T4l6ltMMcec"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec14.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.3 Bayesian Network Representation",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/representation.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.4 Structure of Bayes Nets",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/structure.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.5 D-Separation",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/d-separation.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec14-cpt",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 的「Bayesian Network Representation」。\n\n在贝叶斯网络中，概率信息不再存放于一张巨大的表，而是分布在许多小的局部概率表中。设某个节点表示变量 X，其父节点为 A1, …, AN。与节点 X 对应的局部概率表存放的内容是：",
+       "options": [
+        "P(X)，即 X 的先验概率",
+        "P(X | A1, …, AN)，即 X 在给定全部父节点条件下的条件概率",
+        "P(X, A1, …, AN)，即 X 与其全部父节点的联合概率",
+        "P(X | 马尔可夫毯)，即 X 在给定其马尔可夫毯条件下的条件概率"
+       ],
+       "answer": 1,
+       "explain": "贝叶斯网络的每个节点 X 只需存放 P(X | parents(X))；整个联合分布由各节点的条件概率表相乘重建：P(X1, …, Xn) = ∏ P(Xi | parents(Xi))。只有根节点才存放无条件的 P(X)；「给定马尔可夫毯时与其他变量条件独立」是结构蕴含的独立性性质，不是需要查表存放的内容。",
+       "origin": "official"
+      },
+      {
+       "id": "lec14-blanket",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 的「Bayesian Network Representation」。\n\n已知：每个节点在给定其马尔可夫毯（Markov blanket）时，与图中所有其他变量条件独立。下列哪一项不属于「变量 X 的马尔可夫毯」的定义范围？",
+       "options": [
+        "X 的父节点",
+        "X 的子节点",
+        "X 的子节点的其他父节点",
+        "X 的全部祖先节点"
+       ],
+       "answer": 3,
+       "explain": "马尔可夫毯由且仅由三类节点组成：X 的父节点、X 的子节点、以及 X 的子节点的其他父节点（co-parents）。祖先节点并不自动落入马尔可夫毯：例如祖父节点，只有当它恰好也是 X 的父节点或某个子节点的其他父节点时才在毯内。",
+       "origin": "official"
+      },
+      {
+       "id": "lec14-dsep",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。\n\n用 D-分离（d-separation）判断：下列条件独立关系中，哪些是「由网络结构保证」成立的？（记号 A ⊥ B | C 表示在给定 C 时 A 与 B 条件独立。）\n\nI. U ⊥ X | T\nII. V ⊥ W | Y\nIII. Z ⊥ T | X",
+       "options": [
+        "只有 I 成立",
+        "I 和 II 成立",
+        "I 和 III 成立",
+        "II 和 III 成立"
+       ],
+       "answer": 2,
+       "explain": "I 成立：U 与 X 之间的所有路径都经过共同原因 T，观察到 T 后路径被阻断。II 不成立：V 与 W 之间有两条路径——V ← T → W（共同原因，T 未观察，活跃）与 V → Y ← W（共同效果，观察到 Y 反而被「激活」，即 explaining away），因此无论是否观察 Y 都不保证独立。III 成立：Z ← X ← T 是因果链，观察到中间节点 X 后路径被阻断。",
+       "origin": "official"
+      },
+      {
+       "id": "lec14-joint",
+       "type": "text",
+       "prompt": "考虑最简单的因果链贝叶斯网络 A → B → C，各条件概率表为：P(+a) = 0.4；P(+b | +a) = 0.7，P(+b | −a) = 0.1；P(+c | +b) = 0.25，P(+c | −b) = 0.9。请计算联合概率 P(+a, +b, −c)。",
+       "answer": [
+        "0.21",
+        "0.210",
+        "21/100"
+       ],
+       "explain": "由链式法则，P(+a, +b, −c) = P(+a) · P(+b | +a) · P(−c | +b) = 0.4 × 0.7 × (1 − 0.25) = 0.4 × 0.7 × 0.75 = 0.21。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc05",
+     "kind": "section",
+     "title": "讨论课 5：强化学习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc05",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg70Qjh5v9djygB2wBOZ6nhg"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 5 工作纸：强化学习（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc05.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 5 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc05-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-8",
+   "title": "第 8 周：期中、贝叶斯网络",
+   "items": [
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：贝叶斯网络：精确推理",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-6-6",
+       "title": "6.6 贝叶斯网络中的精确推理"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC12 Bayes Nets: Inference）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=A1hYXGAUdmU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec15.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.6 Exact Inference in Bayes Nets",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/elimination.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec15-ve-join",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 第 1 题（变量消除）。\n\n改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。查询 P(Y | +z)，证据为 Z = +z。\n\n按消去顺序 X, T, U, V, W 做变量消除。消去 X 后得到新因子 f1(+z | T) = Σx P(x | T) P(+z | x)，剩余因子为 P(T)、P(U|T)、P(V|T)、P(W|T)、P(Y|V,W) 与 f1(+z|T)。接下来消去 T：把当前所有含 T 的因子连接（相乘）并对 T 求和消去，得到的新因子 f2 是：",
+       "options": [
+        "f2(U, V, W, +z) = Σt P(t) P(U|t) P(V|t) P(W|t) f1(+z|t)",
+        "f2(U, V, W, Y, +z) = Σt P(t) P(U|t) P(V|t) P(W|t) P(Y|V,W) f1(+z|t)",
+        "f2(V, W, +z) = Σt P(t) P(V|t) P(W|t) f1(+z|t)",
+        "f2(+z) = Σt P(t) f1(+z|t)"
+       ],
+       "answer": 0,
+       "explain": "消去 T 时，必须把所有包含 T 的因子——P(T)、P(U|T)、P(V|T)、P(W|T)、f1(+z|T)——全部连接后对 T 求和；P(Y|V,W) 不含 T，不参与连接。因此新因子以 U、V、W 为未取值变量（+z 已固定为证据）。注意 P(U|T) 不能漏掉：U 此时尚未消去。",
+       "origin": "official"
+      },
+      {
+       "id": "lec15-ve-size",
+       "type": "text",
+       "prompt": "改编自官方讨论课 7 第 1 题（变量消除）。\n\n改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。查询 P(Y | +z)，证据为 Z = +z。\n\n沿用消去顺序 X, T, U, V, W（所有变量均为二值，证据 Z = +z 已固定）。该过程中生成的最大因子 f2(U, V, W, +z) 的因子表共包含多少个概率条目（多少行）？",
+       "answer": [
+        "8",
+        "8 行",
+        "8行",
+        "2^3",
+        "2^3 = 8",
+        "2^3=8"
+       ],
+       "explain": "f2 有 3 个未取值的二值变量 U、V、W，每个变量 2 个取值，故因子表大小为 2^3 = 8 行（只需为每个 (u, v, w) 组合存一个 +z 的值）。相比之下，枚举推理要构造 2^7 = 128 行的完整联合表；变量消除的意义正在于把最大因子的规模压下来。",
+       "origin": "official"
+      },
+      {
+       "id": "lec15-ve-order",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 第 1 题（变量消除）。\n\n改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。查询 P(Y | +z)，证据为 Z = +z。\n\n如果改用消去顺序 X, U, T, V, W，下列说法正确的是：",
+       "options": [
+        "最大因子仍是 8 行；消去顺序不影响因子大小",
+        "最大因子为 4 行：先消去的叶节点 U 可直接删掉（Σu P(u|T) = 1），随后消去 T 得到只含 V、W 两个未取值变量的因子",
+        "最大因子为 2 行；任何顺序都能把所有因子压到 2 行",
+        "该顺序更差：消去叶节点 U 时会生成关于 T 的巨大因子"
+       ],
+       "answer": 1,
+       "explain": "U 是叶节点（既非查询也非证据变量），消去它只需 Σu P(u|T) = 1，等于直接把该节点从图中删掉。之后消去 T 得 f(V, W, +z)（2 个未取值变量 → 4 行），消去 V 得 f(W, Y, +z)（同样 4 行），最后消去 W 得 f(Y, +z)（2 行）。全程最大因子 2^2 = 4 行，优于原顺序的 8 行——这说明消去顺序的选择直接影响计算量。",
+       "origin": "official"
+      },
+      {
+       "id": "lec15-posterior",
+       "type": "code",
+       "lang": "python",
+       "title": "用条件概率表算后验",
+       "prompt": "（自编复习题）变量消除思想的最小情形。给定「共同原因」贝叶斯网络：A 同时指向 B 和 C。starter 中已给出全部条件概率表 P(A)、P(B|A)、P(C|A)。\n\n请补全函数 posterior_a(pb, pc)：当观察到 B = pb、C = pc（取 '+' 或 '-'）时，返回 P(A = '+' | B = pb, C = pc)。请显式地用联合概率之比计算（归一化），不要硬编码答案。",
+       "starter": "P_A = {'+': 0.3, '-': 0.7}\n# P_B_given_A[(a, b)] = P(B=b | A=a)；P_C_given_A[(a, c)] = P(C=c | A=a)\nP_B_given_A = {('+', '+'): 0.9, ('+', '-'): 0.1, ('-', '+'): 0.2, ('-', '-'): 0.8}\nP_C_given_A = {('+', '+'): 0.7, ('+', '-'): 0.3, ('-', '+'): 0.4, ('-', '-'): 0.6}\n\ndef posterior_a(pb, pc):\n    \"\"\"返回 P(A='+' | B=pb, C=pc)。pb、pc 取 '+' 或 '-'。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "观察到 +b、+c 时的后验",
+         "stdin": "round(posterior_a('+', '+'), 6)\n",
+         "stdout": "0.771429\n"
+        },
+        {
+         "name": "观察到 +b、−c 时的后验",
+         "stdin": "round(posterior_a('+', '-'), 6)\n",
+         "stdout": "0.490909\n"
+        },
+        {
+         "name": "观察到 −b、−c 时的后验",
+         "stdin": "round(posterior_a('-', '-'), 6)\n",
+         "stdout": "0.026087\n"
+        }
+       ],
+       "solution": "P_A = {'+': 0.3, '-': 0.7}\nP_B_given_A = {('+', '+'): 0.9, ('+', '-'): 0.1, ('-', '+'): 0.2, ('-', '-'): 0.8}\nP_C_given_A = {('+', '+'): 0.7, ('+', '-'): 0.3, ('-', '+'): 0.4, ('-', '-'): 0.6}\n\ndef posterior_a(pb, pc):\n    \"\"\"返回 P(A='+' | B=pb, C=pc)。pb、pc 取 '+' 或 '-'。\"\"\"\n    num = P_A['+'] * P_B_given_A[('+', pb)] * P_C_given_A[('+', pc)]\n    den = num + P_A['-'] * P_B_given_A[('-', pb)] * P_C_given_A[('-', pc)]\n    return num / den\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "P(A='+', B=pb, C=pc) = P(A='+') · P(pb | A='+') · P(pc | A='+')；分母是把 A 换成 '-' 再算一遍并相加（全概率公式），最后两者相除即归一化。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：贝叶斯网络：采样",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-6-7",
+       "title": "6.7 贝叶斯网络中的近似推理：采样"
+      },
+      {
+       "id": "tb-6-8",
+       "title": "6.8 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC13 Bayes Nets: Sampling）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=kGngCS-1kjU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec16.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 6.7 Approximate Inference: Sampling",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/approximate.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec16-prior",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n贝叶斯网络 A → B → C → D 的各条件概率表：\nP(A)：P(+a) = 1/4，P(−a) = 3/4；\nP(B|A)：P(+b | +a) = 1/5，P(+b | −a) = 1/3；\nP(C|B)：P(+c | +b) = 1/2，P(+c | −b) = 3/4；\nP(D|C)：P(+d | +c) = 1/6，P(+d | −c) = 7/8。\n\n按先验采样（prior sampling）得到下列 8 个样本：\n（1）+a +b −c −d　（2）+a −b +c −d　（3）−a +b +c −d　（4）−a −b +c −d\n（5）+a −b −c +d　（6）+a +b +c −d　（7）−a +b −c +d　（8）−a −b +c −d\n\n用这些样本估计 P(+c)，结果是：",
+       "options": [
+        "3/8",
+        "1/2",
+        "5/8",
+        "3/4"
+       ],
+       "answer": 2,
+       "explain": "数一数 C 取 +c 的样本：第 (2)、(3)、(4)、(6)、(8) 个，共 5 个，故估计值为 5/8。先验采样中每个合法样本都按联合分布规定的概率出现，直接用频率估计概率即可。（真实值 P(+c) = 1/2 附近，样本估计有偏差，这是采样方法的天性。）",
+       "origin": "official"
+      },
+      {
+       "id": "lec16-rejection",
+       "type": "text",
+       "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n仍用上一题的网络与 8 个样本：\n（1）+a +b −c −d　（2）+a −b +c −d　（3）−a +b +c −d　（4）−a −b +c −d\n（5）+a −b −c +d　（6）+a +b +c −d　（7）−a +b −c +d　（8）−a −b +c −d\n\n现要估计 P(+c | +a, −d)。按拒绝采样（rejection sampling）：先剔除与证据 +a、−d 不一致的样本，再用余下样本中 C 取 +c 的比例作为估计值。请写出该估计值（分数或小数均可）。",
+       "answer": [
+        "2/3",
+        "0.667",
+        "0.67",
+        "0.6667",
+        "2/3（约 0.667）"
+       ],
+       "explain": "与证据 +a、−d 一致的样本只有第 (1)、(2)、(6) 个（+a +b −c −d、+a −b +c −d、+a +b +c −d）；其中 C 取 +c 的是第 (2)、(6) 个，故估计值 = 2/3。拒绝采样丢掉了 8 个样本中的 5 个——这正是它在证据罕见时效率低的原因。",
+       "origin": "official"
+      },
+      {
+       "id": "lec16-lw-weight",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n仍用同一网络。现改用似然加权（likelihood weighting）估计 P(−a | +b, −d)：证据变量固定为 B = +b、D = −d，其余变量 A、C 照常采样。对样本 (−a, +b, +c, −d)，其权重应为：",
+       "options": [
+        "P(+b | −a) · P(−d | +c) = 1/3 × 5/6 = 5/18",
+        "P(−a) · P(+b | −a) · P(−d | +c) = 3/4 × 1/3 × 5/6 = 5/24",
+        "P(+b | −a) · P(+c | +b) · P(−d | +c) = 1/3 × 1/2 × 5/6 = 5/36",
+        "1；证据被直接固定，所以所有样本的权重都相同"
+       ],
+       "answer": 0,
+       "explain": "似然加权的权重 = 各证据变量在给定其父节点（已采样取值）时取观察值的概率之积：w = P(B=+b | A=−a) · P(D=−d | C=+c) = (1/3)(5/6) = 5/18 ≈ 0.278。非证据变量的 CPT 条目不进权重，P(−a) 也不进权重——权重只负责补上被固定变量的 CPT。",
+       "origin": "official"
+      },
+      {
+       "id": "lec16-lw",
+       "type": "code",
+       "lang": "python",
+       "title": "实现似然加权的权重与估计",
+       "prompt": "改编自官方讨论课 7 第 2 题（采样）。\n\n网络与条件概率表见 starter（同上一题的 A → B → C → D）。用似然加权估计 P(−a | +b, −d)，证据 B = +b、D = −d 被固定，A、C 由采样得到。请补全两个函数：\n\nlw_weight(sample)：sample 是四元组 (a, b, c, d)，元素为 '+' 或 '-'，返回该样本的权重，即每个证据变量在给定其父节点取值时取该观察值的概率之积；\nlw_estimate(samples)：samples 是上述四元组组成的列表，返回加权估计 P(A = '-' | B = '+', D = '-')：A 为 '-' 的样本权重之和 ÷ 全部样本权重之和。",
+       "starter": "# P(A)、P(B|A)、P(C|B)、P(D|C)；键的第一个分量取父节点一侧的值\nP_A = {'+': 0.25, '-': 0.75}\nP_B_given_A = {('+', '+'): 0.2, ('+', '-'): 0.8, ('-', '+'): 1/3, ('-', '-'): 2/3}\nP_C_given_B = {('+', '+'): 0.5, ('+', '-'): 0.5, ('-', '+'): 0.75, ('-', '-'): 0.25}\nP_D_given_C = {('+', '+'): 1/6, ('+', '-'): 5/6, ('-', '+'): 0.875, ('-', '-'): 0.125}\n\ndef lw_weight(sample):\n    \"\"\"sample = (a, b, c, d)，元素为 '+' 或 '-'；返回该样本的似然加权权重。\"\"\"\n    ______\n\ndef lw_estimate(samples):\n    \"\"\"返回加权估计 P(A='-' | B='+', D='-')。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "样本 (−a,+b,+c,−d) 的权重",
+         "stdin": "round(lw_weight(('-','+','+','-')), 6)\n",
+         "stdout": "0.277778\n"
+        },
+        {
+         "name": "样本 (+a,+b,−c,−d) 的权重",
+         "stdin": "round(lw_weight(('+','+','-','-')), 6)\n",
+         "stdout": "0.025\n"
+        },
+        {
+         "name": "讨论课 7 第 2 题的 4 个样本的加权估计",
+         "stdin": "round(lw_estimate([('-','+','+','-'), ('+','+','+','-'), ('+','+','-','-'), ('-','+','-','-')]), 6)\n",
+         "stdout": "0.625\n"
+        }
+       ],
+       "solution": "P_A = {'+': 0.25, '-': 0.75}\nP_B_given_A = {('+', '+'): 0.2, ('+', '-'): 0.8, ('-', '+'): 1/3, ('-', '-'): 2/3}\nP_C_given_B = {('+', '+'): 0.5, ('+', '-'): 0.5, ('-', '+'): 0.75, ('-', '-'): 0.25}\nP_D_given_C = {('+', '+'): 1/6, ('+', '-'): 5/6, ('-', '+'): 0.875, ('-', '-'): 0.125}\n\ndef lw_weight(sample):\n    a, b, c, d = sample\n    return P_B_given_A[(a, b)] * P_D_given_C[(c, d)]\n\ndef lw_estimate(samples):\n    neg = sum(lw_weight(s) for s in samples if s[0] == '-')\n    total = sum(lw_weight(s) for s in samples)\n    return neg / total\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "权重只由证据变量贡献：w = P(B=b | A=a) × P(D=d | C=c)，非证据变量的概率不乘进去；估计时把 A 为 '-' 的样本权重加起来除以总权重。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "disc06",
+     "kind": "section",
+     "title": "讨论课 6：概率与贝叶斯网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc06",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg6UNR28A6dXAHrG7Swqlwtl"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 6 工作纸：概率与贝叶斯网络（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc06.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 6 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc06-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-9",
+   "title": "第 9 周：贝叶斯网络：推理",
+   "items": [
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：马尔可夫模型与隐马尔可夫模型",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-8-1",
+       "title": "8.1 马尔可夫模型"
+      },
+      {
+       "id": "tb-8-2",
+       "title": "8.2 隐马尔可夫模型"
+      },
+      {
+       "id": "tb-8-3",
+       "title": "8.3 维特比算法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC14 HMMs: Markov Chains, HMMs）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=eCZLhZu_U1I"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec17.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 8.1 Markov Models",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/markov.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 8.2 Hidden Markov Models",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/hmm.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 8.3 The Viterbi Algorithm",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/viterbi.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec17-forward-1",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 8 第 1 题（HMM）。隐马尔可夫模型：状态变量 Wt 取值 {0, 1}。初始分布 P(W1 = 0) = 0.3，P(W1 = 1) = 0.7；转移模型 P(Wt+1 = 0 | Wt = 0) = 0.4，P(Wt+1 = 1 | Wt = 0) = 0.6，P(Wt+1 = 0 | Wt = 1) = 0.8，P(Wt+1 = 1 | Wt = 1) = 0.2；观测模型 P(O = a | W = 0) = 0.9，P(O = b | W = 0) = 0.1，P(O = a | W = 1) = 0.5，P(O = b | W = 1) = 0.5。\n\n观察到 O1 = a。用前向算法先做观测更新算出 P(W1, O1 = a)，再做时间演化更新算出 P(W2, O1 = a)。P(W2 = 0, O1 = a) 等于：",
+       "options": [
+        "0.108",
+        "0.232",
+        "0.388",
+        "0.62"
+       ],
+       "answer": 2,
+       "explain": "观测更新：P(W1 = 0, O1 = a) = 0.3 × 0.9 = 0.27；P(W1 = 1, O1 = a) = 0.7 × 0.5 = 0.35。时间演化更新：P(W2 = 0, O1 = a) = 0.27 × 0.4 + 0.35 × 0.8 = 0.388（相应地 P(W2 = 1, O1 = a) = 0.27 × 0.6 + 0.35 × 0.2 = 0.232）。",
+       "origin": "official"
+      },
+      {
+       "id": "lec17-forward-2",
+       "type": "text",
+       "prompt": "改编自官方讨论课 8 第 1 题（HMM）。隐马尔可夫模型：状态变量 Wt 取值 {0, 1}。初始分布 P(W1 = 0) = 0.3，P(W1 = 1) = 0.7；转移模型 P(Wt+1 = 0 | Wt = 0) = 0.4，P(Wt+1 = 1 | Wt = 0) = 0.6，P(Wt+1 = 0 | Wt = 1) = 0.8，P(Wt+1 = 1 | Wt = 1) = 0.2；观测模型 P(O = a | W = 0) = 0.9，P(O = b | W = 0) = 0.1，P(O = a | W = 1) = 0.5，P(O = b | W = 1) = 0.5。\n\n接上一题：在 P(W2, O1 = a) 的基础上继续前向算法——先吸收第二个观测 O2 = b（乘上观测模型），再归一化。请给出 P(W2 = 1 | O1 = a, O2 = b)，结果四舍五入保留两位小数。",
+       "answer": [
+        "0.75",
+        "0.7494",
+        "0.749",
+        "3/4"
+       ],
+       "explain": "乘上第二个观测：P(W2 = 0, O1 = a, O2 = b) = 0.388 × 0.1 = 0.0388；P(W2 = 1, O1 = a, O2 = b) = 0.232 × 0.5 = 0.116。归一化：P(W2 = 1 | a, b) = 0.116 / (0.0388 + 0.116) ≈ 0.7494 ≈ 0.75。（精确值为 0.7494…，官方解答把它约写为 0.75。）",
+       "origin": "official"
+      },
+      {
+       "id": "lec17-forward-code",
+       "type": "code",
+       "lang": "python",
+       "title": "实现前向算法",
+       "prompt": "改编自官方讨论课 8 第 1 题（HMM）。starter 给出两状态隐马尔可夫模型的转移模型 TRANS 与观测模型 SENSOR（数值与上面两题相同）。\n\n请补全函数 forward(prior, observations)：\n- prior 是第 1 步状态的初始分布，形如 {0: 0.3, 1: 0.7}；\n- observations 是观测序列（'a' / 'b' 的列表），第 i 个观测由第 i 步的状态发出；\n- 处理第 1 个观测：对每个状态乘上 P(o1 | W1)（观测更新）；\n- 之后每个观测：先做一步时间演化更新 B'(Wt+1 = w') = Σw TRANS[w, w'] · B(Wt = w)，再乘上该步的观测概率；\n- 全部观测处理完后归一化，返回形如 {0: p, 1: p} 的字典。",
+       "starter": "TRANS = {(0, 0): 0.4, (0, 1): 0.6, (1, 0): 0.8, (1, 1): 0.2}\nSENSOR = {(0, 'a'): 0.9, (0, 'b'): 0.1, (1, 'a'): 0.5, (1, 'b'): 0.5}\n\ndef forward(prior, observations):\n    \"\"\"prior: {0: p, 1: p}；observations: 'a'/'b' 组成的列表。\n    返回处理完全部观测并归一化后的 {0: p, 1: p}。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "只观察 O1 = a 后 P(W1=0 | a)",
+         "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a'])[0], 4)\n",
+         "stdout": "0.4355\n"
+        },
+        {
+         "name": "只观察 O1 = a 后 P(W1=1 | a)",
+         "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a'])[1], 4)\n",
+         "stdout": "0.5645\n"
+        },
+        {
+         "name": "观察 O1=a、O2=b 后 P(W2=0 | a, b)",
+         "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a', 'b'])[0], 4)\n",
+         "stdout": "0.2506\n"
+        },
+        {
+         "name": "观察 O1=a、O2=b 后 P(W2=1 | a, b)",
+         "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a', 'b'])[1], 4)\n",
+         "stdout": "0.7494\n"
+        },
+        {
+         "name": "从确定状态出发的三个观测 a, a, b（检验通用性）",
+         "stdin": "round(forward({0: 1.0, 1: 0.0}, ['a', 'a', 'b'])[1], 4)\n",
+         "stdout": "0.7823\n"
+        }
+       ],
+       "solution": "TRANS = {(0, 0): 0.4, (0, 1): 0.6, (1, 0): 0.8, (1, 1): 0.2}\nSENSOR = {(0, 'a'): 0.9, (0, 'b'): 0.1, (1, 'a'): 0.5, (1, 'b'): 0.5}\n\ndef forward(prior, observations):\n    b = {w: prior[w] * SENSOR[(w, observations[0])] for w in (0, 1)}\n    for obs in observations[1:]:\n        b = {w2: sum(b[w1] * TRANS[(w1, w2)] for w1 in (0, 1)) for w2 in (0, 1)}\n        b = {w: b[w] * SENSOR[(w, obs)] for w in (0, 1)}\n    total = sum(b.values())\n    return {w: b[w] / total for w in (0, 1)}\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "先验只在第一步直接乘上第一个观测的概率；此后每一步「先转移、再乘观测」。由于归一化是线性操作，最后统一除以总和即可。",
+       "origin": "official"
+      },
+      {
+       "id": "lec17-stationary",
+       "type": "choice",
+       "prompt": "改编自官方教科书 8.1 的天气例子。马尔可夫模型的状态为 {sun, rain}，转移模型 P(sun | sun) = 0.6，P(rain | sun) = 0.4，P(sun | rain) = 0.1，P(rain | rain) = 0.9，各时间步相同。该模型的平稳分布（stationary distribution）中 P(W = sun) 等于：",
+       "options": [
+        "0.1",
+        "0.2",
+        "0.5",
+        "0.8"
+       ],
+       "answer": 1,
+       "explain": "平稳分布满足 P(Wt+1) = P(Wt)。设 x = P(sun)、y = P(rain)：x + y = 1，且 x = 0.6x + 0.1y。把 y = 1 − x 代入得 x = 0.6x + 0.1(1 − x)，解得 0.5x = 0.1，x = 0.2。即无论初始天气如何，时间趋于无穷时 P(sun) → 0.2、P(rain) → 0.8。",
+       "origin": "official"
+      },
+      {
+       "id": "lec17-viterbi",
+       "type": "choice",
+       "prompt": "（自编复习题）关于前向算法与维特比算法（Viterbi algorithm），下列说法正确的是：",
+       "options": [
+        "两者都对路径求和；维特比算法返回的是最可能隐状态序列的概率值本身",
+        "前向算法对到达每个状态的所有路径求和（Σ），维特比算法只取其中概率最大的一条（max），并借助回溯指针数组重建最可能的隐状态序列",
+        "维特比算法必须为每个状态保留所有指向它的完整路径，因此时间复杂度是指数级的",
+        "维特比算法只能给出最优路径的概率，无法知道具体经过了哪些隐状态"
+       ],
+       "answer": 1,
+       "explain": "两者的递推结构完全相同，只是把 Σ 换成 max：m_t[x_t] = P(et|xt) · max_{x_{t-1}} P(xt|x_{t-1}) m_{t-1}[x_{t-1}]。维特比另用数组 a_t[x_t] 记录最优前驱，前向 pass 结束后从概率最高的终止状态回溯，即可重建完整的最可能隐状态序列。每个 (状态, 时间) 只需保留一个最优值和指针，复杂度与格架边数成正比，是多项式级的。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：动态贝叶斯网络与粒子滤波",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-8-4",
+       "title": "8.4 粒子滤波"
+      },
+      {
+       "id": "tb-8-5",
+       "title": "8.5 本章小结"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC15 Forward & Viterbi, DBN, Particle Filtering）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=pNam9hbwg4g"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec18.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 8.4 Particle Filtering",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/particle-filtering.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "dbn-explaining-away",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 8 的「The Decaying Sensor」。机器人在一维网格上移动，真实位置为 $L_t$；距离传感器读数为 $S_t$，传感器由独立电池 $B_t$ 供电，电量越低读数越不可靠。动态贝叶斯网络结构为：$L_t$ 只依赖 $L_{t-1}$；$B_t$ 只依赖 $B_{t-1}$；$S_t$ 同时依赖 $L_t$ 和 $B_t$。在没有观测到任何读数时，$L_2$ 与 $B_2$ 是否独立？在观测到 $S_2$ 之后呢？",
+       "options": [
+        "两种情况下都独立",
+        "无观测时独立；观测到 $S_2$ 后不再独立",
+        "无观测时不独立；观测到 $S_2$ 后独立",
+        "两种情况下都不独立"
+       ],
+       "answer": 1,
+       "explain": "无观测时，把 $L_1$、$B_1$ 边缘化之后，$L_2$ 与 $B_2$ 的联合分布可以因式分解，两者独立；$S_2$ 是 $L_2$ 和 $B_2$ 的共同结果（common effect），一旦观测到读数，两者会通过「解释消除」（explaining away）效应相互影响，不再独立。",
+       "origin": "official"
+      },
+      {
+       "id": "particle-zero-weight",
+       "type": "text",
+       "prompt": "在粒子滤波的观测更新中，如果按传感器模型算出的所有粒子的权重之和为 0，算法接下来应该怎么做？（用一句短语回答）",
+       "answer": [
+        "重新初始化所有粒子",
+        "重新初始化全部粒子",
+        "重新初始化粒子",
+        "把所有粒子重新初始化"
+       ],
+       "explain": "权重之和为 0 意味着现有粒子与观测证据完全矛盾，权重分布无法归一化。教科书 8.4 节的观测更新算法规定：此时应把所有粒子重新初始化。",
+       "origin": "review"
+      },
+      {
+       "id": "particle-resample-prob",
+       "type": "choice",
+       "prompt": "粒子滤波中，10 个粒子处于状态 15、13、13、11、17、15、13、12、12、10。观测到证据后，按状态汇总的权重为：状态 10 为 0.02、状态 11 为 0.02、状态 12 为 0.04、状态 13 为 2.4、状态 15 为 0.04、状态 17 为 0.02。把权重归一化后，一个粒子被重采样到状态 13 的概率是多少？（数据改编自教科书 8.4 节）",
+       "options": [
+        "0.24",
+        "0.8",
+        "0.9449",
+        "0.0157"
+       ],
+       "answer": 2,
+       "explain": "所有状态的权重总和为 $0.02+0.02+0.04+2.4+0.04+0.02 = 2.54$，归一化后状态 13 的概率为 $2.4/2.54 \\approx 0.9449$。重采样时每个粒子都独立地按这个归一化分布抽取新状态。",
+       "origin": "review"
+      },
+      {
+       "id": "particle-resample-code",
+       "type": "code",
+       "lang": "python",
+       "title": "粒子重采样",
+       "prompt": "改编自教科书 8.4 节的重采样例子。某气温状态的转移模型把随机数区间划分如下：$r$ 满足 $0 \\le r < 0.1$ 时转移到 14 度，$0.1 \\le r < 0.9$ 时保持 15 度，$0.9 \\le r < 1$ 时转移到 16 度。实现函数 `resample(r)`：给定 $[0, 1)$ 内的随机数 r，返回更新后的温度状态（14、15 或 16）。",
+       "starter": "def resample(r):\n    \"\"\"Return the next temperature state given random number r in [0, 1).\n\n    >>> resample(0.05)\n    14\n    >>> resample(0.467)\n    15\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "区间内采样",
+         "stdin": "resample(0.05)\nresample(0.89)\nresample(0.0)\n",
+         "stdout": "14\n15\n14\n"
+        },
+        {
+         "name": "区间边界",
+         "stdin": "resample(0.1)\nresample(0.9)\n",
+         "stdout": "15\n16\n"
+        },
+        {
+         "name": "教科书中的随机数",
+         "stdin": "resample(0.467)\nresample(0.932)\n",
+         "stdout": "15\n16\n"
+        }
+       ],
+       "solution": "def resample(r):\n    if r < 0.1:\n        return 14\n    elif r < 0.9:\n        return 15\n    else:\n        return 16\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "先判断 r < 0.1 返回 14，再判断 r < 0.9 返回 15，剩下的情况返回 16。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc07",
+     "kind": "section",
+     "title": "讨论课 7：贝叶斯网络：推理与采样",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc07",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg4aHUl656RzNNp01xJWMOaX"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 7 工作纸：贝叶斯网络：推理与采样（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc07.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 7 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc07-sols.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "proj4-tracking",
+     "kind": "project",
+     "title": "项目 4：贝叶斯网络与隐马尔可夫模型（捉鬼）",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj4-tracking",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方项目页（英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj4/"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方起始代码 zip",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/projects/tracking.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-11",
+   "title": "第 11 周：理性决策、机器学习（一）",
+   "items": [
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：理性决策：效用、决策网络与信息价值",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-7-1",
+       "title": "7.1 效用"
+      },
+      {
+       "id": "tb-7-2",
+       "title": "7.2 决策网络"
+      },
+      {
+       "id": "tb-7-3",
+       "title": "7.3 完美信息的价值"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC16 Utility, Decision Networks, VPI）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=19sr7yKV56I"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec19.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 7.1 Utilities",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/vpis/utilities.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 7.2 Decision Networks",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/vpis/decision-networks.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 7.3 The Value of Perfect Information",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/vpis/vpi.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec19-eu",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n在做任何检测之前，「买车」这一动作的期望效用 EU(buy) 是多少？",
+       "options": [
+        "−60",
+        "240",
+        "290",
+        "350"
+       ],
+       "answer": 2,
+       "explain": "EU(buy) = P(+q) · U(+q, buy) + P(−q) · U(−q, buy) = 0.7 × 500 + 0.3 × (−200) = 350 − 60 = 290。「不买」的效用为 0 < 290，因此不做检测时的最大期望效用 MEU(∅) = 290，最优动作是买车。",
+       "origin": "official"
+      },
+      {
+       "id": "lec19-test-prob",
+       "type": "text",
+       "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n花 50 美元可以做一次检测 T（结果 pass 或 fail），已知 P(T = pass | Q = +q) = 0.9，P(T = pass | Q = −q) = 0.2。请用全概率公式计算边缘概率 P(T = pass)。",
+       "answer": [
+        "0.69",
+        "0.690",
+        "69%",
+        "69/100"
+       ],
+       "explain": "P(T = pass) = P(pass | +q) P(+q) + P(pass | −q) P(−q) = 0.9 × 0.7 + 0.2 × 0.3 = 0.63 + 0.06 = 0.69；相应地 P(T = fail) = 1 − 0.69 = 0.31。",
+       "origin": "official"
+      },
+      {
+       "id": "lec19-meu-pass",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n由贝叶斯法则：P(Q = +q | T = pass) = 0.63 / 0.69 = 21/23，P(Q = +q | T = fail) = 0.07 / 0.31 = 7/31。若观察到 T = pass，买家应在「买」与「不买」之间如何选择？相应的最大期望效用 MEU(T = pass) 是多少？",
+       "options": [
+        "买；MEU = (21/23) × 500 + (2/23) × (−200) = 10100/23 ≈ 439",
+        "买；MEU = 0.9 × 500 + 0.1 × (−200) = 430",
+        "不买；MEU = 0",
+        "买；MEU = 500 − 50 = 450（应从效用中扣除检测费）"
+       ],
+       "answer": 0,
+       "explain": "EU(buy | pass) = (21/23) × 500 + (2/23) × (−200) = (10500 − 400) / 23 = 10100/23 ≈ 439.13 > 0，故应选择买，MEU(T = pass) ≈ 439。（若观察到 fail：EU(buy | fail) = (7/31) × 500 + (24/31) × (−200) ≈ −41.9 < 0，应不买，MEU(T = fail) = 0。）检测费不计入 MEU，它与 VPI 单独比较。",
+       "origin": "official"
+      },
+      {
+       "id": "lec19-vpi",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。买家考虑是否以 1,500 美元买下二手车 c：车况好（Q = +q，先验概率 0.7）时市场价值 2,000 美元，净赚 500 美元；车况坏（Q = −q，先验概率 0.3）时还要花 700 美元维修，净亏 200 美元；不买车则收支为 0。\n\n综合前几问：MEU(∅) = 290；P(T = pass) = 0.69，MEU(T = pass) = 10100/23；P(T = fail) = 0.31，MEU(T = fail) = 0。该检测的完美信息价值 VPI(T) 是多少？50 美元的检测费该不该花？",
+       "options": [
+        "VPI = 0.69 × (10100/23) + 0.31 × 0 − 290 = 13，小于 50 美元，不该花",
+        "VPI = 0.69 × (10100/23) + 0.31 × 0 − 290 = 13，只要大于 0 就该花",
+        "VPI = MEU(T = pass) − MEU(∅) ≈ 149，大于 50 美元，该花",
+        "VPI = 50 − 13 = 37，为正，该花"
+       ],
+       "answer": 0,
+       "explain": "VPI(T) = Σt P(t) · MEU(t) − MEU(∅) = 0.69 × (10100/23) + 0.31 × 0 − 290 = 303 − 290 = 13（美元）。信息价值 13 美元 < 检测成本 50 美元，不该买这个检测结果。（官方解答用舍入后的 MEU(pass) ≈ 437 计算，得 ≈ 11.5，结论相同。）",
+       "origin": "official"
+      },
+      {
+       "id": "lec19-vpi-code",
+       "type": "code",
+       "lang": "python",
+       "title": "计算 VPI 的通用函数",
+       "prompt": "改编自官方讨论课 9 第 1 题（二手车买家）。把前几问的场景推广成通用函数：买家在「买」与「不买」之间选择，不买的效用恒为 0。\n\n请补全 vpi(p_good, p_pass_good, p_pass_bad, u_good, u_bad)，返回该场景下检测 T 的完美信息价值 VPI = Σt P(t) · MEU(t) − MEU(∅)，结果四舍五入保留两位小数。其中：\n- p_good：车况好的先验概率（坏的概率为 1 − p_good）；\n- p_pass_good / p_pass_bad：P(pass | 好) 与 P(pass | 坏)；\n- u_good / u_bad：车况好 / 坏时「买」的效用。\nMEU(∅) 与各 MEU(t) 都要在「买」与「不买」之间取最大值。",
+       "starter": "def vpi(p_good, p_pass_good, p_pass_bad, u_good, u_bad):\n    \"\"\"返回 VPI(T)，保留两位小数。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "讨论课 9 的原始参数（应为 13.0）",
+         "stdin": "vpi(0.7, 0.9, 0.2, 500, -200)\n",
+         "stdout": "13.0\n"
+        },
+        {
+         "name": "另一组参数（应为 40.0）",
+         "stdin": "vpi(0.5, 0.8, 0.1, 500, -200)\n",
+         "stdout": "40.0\n"
+        },
+        {
+         "name": "没有信息量的检测（好/坏通过的先验相同，应为 0.0）",
+         "stdin": "vpi(0.9, 0.5, 0.5, 100, 0)\n",
+         "stdout": "0.0\n"
+        }
+       ],
+       "solution": "def vpi(p_good, p_pass_good, p_pass_bad, u_good, u_bad):\n    \"\"\"返回 VPI(T)，保留两位小数。\"\"\"\n    p_bad = 1 - p_good\n    meu_none = max(p_good * u_good + p_bad * u_bad, 0.0)\n    p_pass = p_good * p_pass_good + p_bad * p_pass_bad\n    p_fail = 1 - p_pass\n    meu_pass = meu_none\n    if p_pass > 0:\n        p_good_pass = p_good * p_pass_good / p_pass\n        meu_pass = max(p_good_pass * u_good + (1 - p_good_pass) * u_bad, 0.0)\n    meu_fail = meu_none\n    if p_fail > 0:\n        p_good_fail = p_good * (1 - p_pass_good) / p_fail\n        meu_fail = max(p_good_fail * u_good + (1 - p_good_fail) * u_bad, 0.0)\n    return round(p_pass * meu_pass + p_fail * meu_fail - meu_none, 2)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "MEU(∅) = max(P(好)·u_good + P(坏)·u_bad, 0)；对每个结果 t：P(t) 用全概率公式，后验 P(好|t) 用贝叶斯法则，MEU(t) = max(后验下的期望效用, 0)；最后 VPI = Σt P(t)·MEU(t) − MEU(∅)。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：机器学习（一）：决策树与线性回归",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-9-1",
+       "title": "9.1 机器学习"
+      },
+      {
+       "id": "tb-9-5",
+       "title": "9.5 线性回归"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC19 ML: Machine Learning I）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/pJlRSx9INkI"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec20.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.1 Machine Learning",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/machine-learning.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.5 Linear Regression",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/linear-regression.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "supervised-vs-unsupervised",
+       "type": "choice",
+       "prompt": "下列哪一项任务属于无监督学习（unsupervised learning）？",
+       "options": [
+        "用带垃圾/正常标签的历史邮件训练垃圾邮件分类器",
+        "把一批没有标签的新闻文章自动聚成若干主题分组",
+        "根据历史上带房价的成交数据预测新房子的价格",
+        "用人工标注好的手写数字图片训练数字识别器"
+       ],
+       "answer": 1,
+       "explain": "聚类没有任何对应的输出标签，要识别的是数据点自身的内在结构，属于无监督学习。垃圾邮件分类、房价预测、数字识别的训练数据都是「输入 + 已知输出」，属于监督学习。",
+       "origin": "review"
+      },
+      {
+       "id": "validation-set-role",
+       "type": "choice",
+       "prompt": "机器学习流程通常把数据集切成训练集、验证集、测试集三个互不重叠的子集。如果想为模型挑选一组最好的超参数，应该依据哪个数据集上的表现来选？",
+       "options": [
+        "训练集",
+        "验证集",
+        "测试集",
+        "三个子集拼在一起的全部数据"
+       ],
+       "answer": 1,
+       "explain": "超参数依据验证集上的表现来挑选；训练集只用来拟合模型自身的参数。测试集相当于「期末考试」，必须留到开发最后阶段才能碰——一旦用它参与调参，就会高估模型在真实数据上的表现。",
+       "origin": "review"
+      },
+      {
+       "id": "linear-regression-closed-form",
+       "type": "text",
+       "prompt": "线性回归采用 $L_2$ 损失（平方误差）时，最优权重向量 $\\hat{\\mathbf{w}}$ 的闭式解是什么？设特征矩阵为 $X$（每行一个样本、已含偏置特征）、输出向量为 $y$，可假设 $X^T X$ 可逆。请写出公式。",
+       "answer": [
+        "(X^T X)^{-1} X^T y",
+        "(X^T X)^(-1) X^T y",
+        "(X^TX)^{-1}X^Ty",
+        "(XᵀX)⁻¹Xᵀy",
+        "ŵ = (X^T X)^{-1} X^T y"
+       ],
+       "explain": "对损失 $\\frac{1}{2}\\|\\mathbf{y} - \\mathbf{X}\\mathbf{w}\\|_2^2$ 求梯度并令其为零：$-X^T y + X^T X \\mathbf{w} = 0$，解得 $\\hat{\\mathbf{w}} = (X^T X)^{-1} X^T y$（教科书 9.5 节）。",
+       "origin": "review"
+      },
+      {
+       "id": "squared-loss-code",
+       "type": "code",
+       "lang": "python",
+       "title": "线性回归的平方误差",
+       "prompt": "实现线性回归的 $L_2$ 损失函数 `loss(w, X, y)`：X 是样本列表，每个样本是一个已含偏置特征的特征向量；y 是对应的真实输出列表；w 是权重向量。函数返回 $\\frac{1}{2}\\sum_j (y^{(j)} - \\mathbf{w} \\cdot \\mathbf{x}^{(j)})^2$（定义见教科书 9.5 节）。",
+       "starter": "def loss(w, X, y):\n    \"\"\"Return 0.5 * sum over j of (y[j] - w dot X[j]) ** 2.\n\n    >>> loss([0, 2], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n    1.0\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "基本计算",
+         "stdin": "loss([0, 2], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n",
+         "stdout": "1.0\n"
+        },
+        {
+         "name": "全零权重",
+         "stdin": "loss([0, 0], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n",
+         "stdout": "31.0\n"
+        },
+        {
+         "name": "另一组权重",
+         "stdin": "loss([1, 2], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n",
+         "stdout": "2.5\n"
+        }
+       ],
+       "solution": "def loss(w, X, y):\n    total = 0\n    for xj, yj in zip(X, y):\n        pred = sum(wi * xi for wi, xi in zip(w, xj))\n        total += (yj - pred) ** 2\n    return 0.5 * total\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "先算每个样本的预测值（w 与 x 的点积），把每个误差的平方累加起来，最后乘 1/2。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc08",
+     "kind": "section",
+     "title": "讨论课 8：HMM、动态贝叶斯网络与粒子滤波",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc08",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg5k-qfJ2yJllVvOkvynnh3A"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 8 工作纸：HMM、动态贝叶斯网络与粒子滤波（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc08.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 8 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc08-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-12",
+   "title": "第 12 周：机器学习（二）",
+   "items": [
+    {
+     "id": "lec21-22",
+     "kind": "lecture",
+     "title": "第 21–22 讲：机器学习（二）：朴素贝叶斯与贝叶斯学习",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "tb-9-2",
+       "title": "9.2 朴素贝叶斯"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC20 ML: Machine Learning II）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=1nOb0vwWkAE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec21.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.2 Naive Bayes",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/naive-bayes.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "nb-mle-table",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 10 第 1 题。用朴素贝叶斯预测标签 $Y$（取 0 或 1），特征为 $A$、$B$（各取 0 或 1）。10 个训练点依次为：\nA: 1 1 1 1 0 1 0 1 1 1\nB: 1 0 0 1 1 1 1 0 1 1\nY: 1 1 0 0 0 1 1 0 0 0\n问 $P(A=1 \\mid Y=1)$ 的最大似然估计是多少？",
+       "options": [
+        "3/4",
+        "5/6",
+        "1/2",
+        "2/5"
+       ],
+       "answer": 0,
+       "explain": "标签 $Y=1$ 的训练点有 4 个（第 1、2、6、7 个），其中 $A=1$ 的有 3 个，所以最大似然估计为 $3/4$。注意 $5/6$ 是 $P(A=1 \\mid Y=0)$，$2/5$ 是 $P(Y=1)$，都是相邻表格里的值。",
+       "origin": "official"
+      },
+      {
+       "id": "nb-predict-new-point",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 10 第 2 题（训练数据同上一题）。由训练集估得：$P(Y=0)=3/5$、$P(Y=1)=2/5$、$P(A=1 \\mid Y=0)=5/6$、$P(B=1 \\mid Y=0)=2/3$、$P(A=1 \\mid Y=1)=3/4$、$P(B=1 \\mid Y=1)=3/4$。新样本 $(A=1, B=1)$ 会被朴素贝叶斯分类器判为哪个标签？",
+       "options": [
+        "Y=0",
+        "Y=1",
+        "无法判断，必须先把两个联合概率归一化",
+        "两个标签的概率相等"
+       ],
+       "answer": 0,
+       "explain": "朴素贝叶斯比较的是未归一化的联合概率：$P(Y=0)\\prod_i P(F_i \\mid Y=0) = (3/5)(5/6)(2/3) = 1/3 \\approx 0.333$，$P(Y=1)\\prod_i P(F_i \\mid Y=1) = (2/5)(3/4)(3/4) = 9/40 = 0.225$。前者更大，判为 $Y=0$。归一化只会同时乘同一个因子，不改变大小关系，所以不必先归一化。",
+       "origin": "official"
+      },
+      {
+       "id": "nb-laplace-k2",
+       "type": "text",
+       "prompt": "改编自官方讨论课 10 第 3 题（训练数据同上）。用强度 $k=2$ 的拉普拉斯平滑重新估计 $P(A=1 \\mid Y=0)$，结果是分数或小数？请写出数值。",
+       "answer": [
+        "7/10",
+        "0.7",
+        "0.70"
+       ],
+       "explain": "$P_{LAP,2}(A=1 \\mid Y=0) = \\frac{count(A=1, Y=0) + k}{count(Y=0) + k \\cdot |A|} = \\frac{5+2}{6+2 \\times 2} = \\frac{7}{10} = 0.7$。其中 $Y=0$ 的样本有 6 个、其中 $A=1$ 的有 5 个，特征 $A$ 有 $|A|=2$ 种取值。",
+       "origin": "official"
+      },
+      {
+       "id": "nb-laplace-code",
+       "type": "code",
+       "lang": "python",
+       "title": "拉普拉斯平滑",
+       "prompt": "改编自官方讨论课 10 第 3 题。实现函数 `laplace(count_xy, count_y, k, n_values)`，返回拉普拉斯平滑概率 $\\frac{count(x,y) + k}{count(y) + k \\cdot |X|}$。参数 count_xy 是联合计数 $count(x,y)$，count_y 是 $count(y)$，k 是平滑强度，n_values 是该特征取值个数 $|X|$。",
+       "starter": "def laplace(count_xy, count_y, k, n_values):\n    \"\"\"Return the Laplace-smoothed probability.\n\n    >>> laplace(5, 6, 2, 2)\n    0.7\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "讨论课数据",
+         "stdin": "laplace(5, 6, 2, 2)\n",
+         "stdout": "0.7\n"
+        },
+        {
+         "name": "零计数不再为零",
+         "stdin": "laplace(0, 6, 2, 2)\n",
+         "stdout": "0.2\n"
+        },
+        {
+         "name": "k 为 0 时退化为最大似然",
+         "stdin": "laplace(3, 5, 0, 2)\n",
+         "stdout": "0.6\n"
+        }
+       ],
+       "solution": "def laplace(count_xy, count_y, k, n_values):\n    return (count_xy + k) / (count_y + k * n_values)\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "分子在原计数上加 k，分母在原计数上加 k 乘以取值个数。",
+       "origin": "official"
+      },
+      {
+       "id": "nb-zero-probability-fix",
+       "type": "text",
+       "prompt": "朴素贝叶斯垃圾邮件分类器中，训练集里含有单词 minute 的邮件恰好全部是垃圾邮件，于是最大似然估出 $P(F_{minute}=1 \\mid Y=ham) = 0$，导致任何含该单词的新邮件都永远得不到正常邮件标签。这是过拟合的典型表现。实践中常用的解决办法是什么？（用一句短语回答）",
+       "answer": [
+        "拉普拉斯平滑",
+        "Laplace 平滑",
+        "拉普拉斯平滑（Laplace smoothing）",
+        "平滑"
+       ],
+       "explain": "拉普拉斯平滑假设每种结果额外出现了 $k$ 次，把估计修正为 $\\frac{count(x,y)+k}{count(y)+k|X|}$，从而避免任何概率被估计成 0（教科书 9.2.3 节）。$k$ 是超参数，通常在验证集上挑选。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc09",
+     "kind": "section",
+     "title": "讨论课 9：信息价值",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc09",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg5Oa65tmgsXLbeMI3Bgc-JW"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 9 工作纸：信息价值（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc09.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 9 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc09-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-13",
+   "title": "第 13 周：深度学习",
+   "items": [
+    {
+     "id": "lec23",
+     "kind": "lecture",
+     "title": "第 23 讲：深度学习：感知机与神经网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tb-9-3",
+       "title": "9.3 感知机"
+      },
+      {
+       "id": "tb-9-4",
+       "title": "9.4 二分类感知机"
+      },
+      {
+       "id": "tb-9-6",
+       "title": "9.6 优化"
+      },
+      {
+       "id": "tb-9-7",
+       "title": "9.7 逻辑回归"
+      },
+      {
+       "id": "tb-9-8",
+       "title": "9.8 多分类逻辑回归"
+      },
+      {
+       "id": "tb-9-9",
+       "title": "9.9 神经网络：动机"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC22 ML: Neural Networks）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=22"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=UNr9gHyOnWA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec23.pdf"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.3 Perceptron",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/perceptrons.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.4 Binary Perceptron",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/binary.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.6 Optimization",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/optimization.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.7 Logistic Regression",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/logistic.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.8 Multi-Class Logistic Regression",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/multi-class-logistic.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教科书 9.9 Neural Networks: Motivation",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/ml/motivation.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "perceptron-linear-separability",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 11 第 1 题。两位影评人各自给剧本打 1–4 分，感知机使用的特征为 $f_0=1$（偏置）、$f_1$（影评人 A 的分数）、$f_2$（影评人 B 的分数）。以下哪种「是否盈利」的规则，一定能被这个线性感知机完美分类？",
+       "options": [
+        "两位影评人的总分超过 8 分则盈利，否则不盈利",
+        "两位影评人的分数都恰好是 2 分或 3 分时盈利",
+        "两位影评人的分数相同（意见一致）时盈利",
+        "以上三种都无法做到"
+       ],
+       "answer": 0,
+       "explain": "「总分超过 8」是线性条件，取权重 $[-8, 1, 1]$ 即可让激活值 $A + B - 8 > 0$ 对应盈利，因此可分。后两条规则的边界都不是直线（(b) 只在 4×4 网格中 4 个离散点上盈利、(c) 要求 $A = B$，都无法用单一线性判别边界把两类分开），官方解答同样判定它们不能被分类。",
+       "origin": "official"
+      },
+      {
+       "id": "perceptron-one-pass",
+       "type": "text",
+       "prompt": "改编自官方讨论课 11 第 1 题的更新表（与教科书 9.4 节的例子相同）。训练集按顺序为：#1 $(f_1, f_2) = (1, 1)$ 标签 $-$；#2 $(3, 2)$ 标签 $+$；#3 $(2, 4)$ 标签 $+$；#4 $(3, 4)$ 标签 $+$；#5 $(2, 3)$ 标签 $-$。特征含偏置 $f_0 = 1$，激活值为 0 时按正类处理。从权重向量 $\\mathbf{w} = [-1, 0, 0]$ 出发，按顺序对 5 个样本做一轮感知机更新，最后得到的权重向量是什么？",
+       "answer": [
+        "[-1, 1, -1]",
+        "-1, 1, -1",
+        "[-1,1,-1]",
+        "(-1, 1, -1)"
+       ],
+       "explain": "#1 激活 $-1$，判为 $-$，正确；#2 激活 $-1$，判为 $-$，错误，$\\mathbf{w} \\leftarrow \\mathbf{w} + [1,3,2]$ 得 $[0,3,2]$；#3 激活 $14$、#4 激活 $17$，均正确；#5 激活 $12$，判为 $+$，错误，$\\mathbf{w} \\leftarrow \\mathbf{w} - [1,2,3]$ 得 $[-1, 1, -1]$。",
+       "origin": "official"
+      },
+      {
+       "id": "backprop-dyda",
+       "type": "choice",
+       "prompt": "改编自官方讨论课 11 第 2 题。某神经网络的一支为：$r_1 = \\max(c x_1 + e x_2, 0)$，$s_1 = \\frac{1}{1 + e^{-a r_1}}$，输出 $y = s_1 + s_2$（$s_2$ 支路的梯度不经过权重 $a$）。前向传播已算得 $r_1 = 2$、$s_1 = 0.9$。利用 $g'(z) = g(z)(1 - g(z))$，求偏导数 $\\partial y / \\partial a$。",
+       "options": [
+        "0.18",
+        "0.09",
+        "0.9",
+        "1.8"
+       ],
+       "answer": 0,
+       "explain": "按链式法则 $\\partial y/\\partial a = \\partial y/\\partial s_1 \\cdot \\partial s_1/\\partial a = 1 \\cdot r_1 \\cdot s_1 (1 - s_1) = 2 \\times 0.9 \\times 0.1 = 0.18$，与官方解答一致。若误把 $r_1$ 漏掉会得到 0.09。",
+       "origin": "official"
+      },
+      {
+       "id": "perceptron-update-code",
+       "type": "code",
+       "lang": "python",
+       "title": "感知机更新一步",
+       "prompt": "改编自官方讨论课 11 第 1 题与教科书 9.4 节。实现二分类感知机的单步更新函数 `update(w, f, y)`：w 是当前权重向量，f 是样本特征向量（含偏置特征），y 是真实标签（+1 或 −1）。若当前分类正确，返回原权重向量；否则按感知机更新规则 $\\mathbf{w} \\leftarrow \\mathbf{w} + y \\cdot \\mathbf{f}$ 返回更新后的权重向量。约定激活值 $\\mathbf{w} \\cdot \\mathbf{f} \\ge 0$ 时预测正类。",
+       "starter": "def update(w, f, y):\n    \"\"\"Return the weight vector after one perceptron step.\n\n    >>> update([-1, 0, 0], [1, 3, 2], 1)\n    [0, 3, 2]\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "tests": [
+        {
+         "name": "正类样本被误判为负",
+         "stdin": "update([-1, 0, 0], [1, 3, 2], 1)\n",
+         "stdout": "[0, 3, 2]\n"
+        },
+        {
+         "name": "分类正确时不更新",
+         "stdin": "update([0, 3, 2], [1, 2, 4], 1)\n",
+         "stdout": "[0, 3, 2]\n"
+        },
+        {
+         "name": "负类样本被误判为正",
+         "stdin": "update([0, 3, 2], [1, 2, 3], -1)\n",
+         "stdout": "[-1, 1, -1]\n"
+        },
+        {
+         "name": "激活值为零按正类处理",
+         "stdin": "update([1, -1, 0], [1, 1, 0], -1)\n",
+         "stdout": "[0, -2, 0]\n"
+        }
+       ],
+       "solution": "def update(w, f, y):\n    activation = sum(wi * fi for wi, fi in zip(w, f))\n    predicted = 1 if activation >= 0 else -1\n    if predicted == y:\n        return list(w)\n    return [wi + y * fi for wi, fi in zip(w, f)]\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+       "hint": "激活值是 w 与 f 的点积；激活值大于等于 0 时预测 +1，否则预测 −1。预测与真实标签不一致时，才把 w 加上 y 乘 f。",
+       "origin": "official"
+      },
+      {
+       "id": "nn-linearity",
+       "type": "choice",
+       "prompt": "多层前馈神经网络中，如果去掉每个节点后的非线性激活函数，只保留线性的权重变换，整个网络的表达能力会怎样？",
+       "options": [
+        "退化为线性模型——多层线性函数的复合仍然是线性函数",
+        "成为通用函数逼近器，能以任意精度逼近任何连续函数",
+        "表达能力更强，因为层数和参数都更多",
+        "完全无法训练，因为损失对所有参数的梯度恒为 0"
+       ],
+       "answer": 0,
+       "explain": "线性函数的复合仍是线性函数（教科书 9.9.4 节）：去掉非线性后，多层感知机等价于一个单层线性模型。通用函数逼近能力正是来自这些非线性激活；参数变多并不自动带来更强的表达力；「梯度恒为 0」是对阶跃函数（而非线性模型）的描述。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "disc10",
+     "kind": "section",
+     "title": "讨论课 10：朴素贝叶斯",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc10",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg6nK60vejxWpFQNW8fIx2j_"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 10 工作纸：朴素贝叶斯（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc10.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 10 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc10-sols.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "proj5",
+     "kind": "project",
+     "title": "项目 5：机器学习（选做，本地完成）",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj5",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方项目页（英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj5/"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "week-14",
+   "title": "第 14 周：大语言模型",
+   "items": [
+    {
+     "id": "lec24",
+     "kind": "lecture",
+     "title": "第 24 讲：大语言模型（一）：语言模型",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec24",
+       "title": "讲义导读（协会编写）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC27 Large Language Models）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=27"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方视频（2026 春季）",
+       "url": "https://www.youtube.com/watch?v=svW3I0cqfpw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec24.pdf"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    },
+    {
+     "id": "lec25",
+     "kind": "lecture",
+     "title": "第 25 讲：大语言模型（二）：微调与对齐",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec25",
+       "title": "讲义导读（协会编写）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC27 Large Language Models）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=27"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/BCYCSftZL94"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec25.pdf"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    },
+    {
+     "id": "disc11",
+     "kind": "section",
+     "title": "讨论课 11：深度学习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "disc11",
+       "title": "要做什么"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方讨论课视频（YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLp8QV47qJEg55tVExgnBNPYEUoUeEUGlV"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讨论课 11 工作纸：深度学习（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc11.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方讨论课 11 参考答案（PDF，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/discussions/cs188-sp26-disc11-sols.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-15",
+   "title": "第 15 周：AI 应用与安全",
+   "items": [
+    {
+     "id": "lec26",
+     "kind": "lecture",
+     "title": "第 26 讲：应用：全球核监测中的 AI",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec26",
+       "title": "讲义导读（协会编写）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/H5AQ5s-n0ck"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec26.pdf"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    },
+    {
+     "id": "lec27",
+     "kind": "lecture",
+     "title": "第 27 讲：AI 安全",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec27",
+       "title": "讲义导读（协会编写）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中英字幕（2024 春季，LEC26 AI Existential Safety）",
+       "url": "https://www.bilibili.com/video/BV1F1qpYwEgy/?p=26"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/rsVdDcN9peQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec27.pdf"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    },
+    {
+     "id": "lec28",
+     "kind": "lecture",
+     "title": "第 28 讲：结语",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec28",
+       "title": "讲义导读（协会编写）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2026 春季）",
+       "url": "https://youtu.be/8MfpGWBe2tU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "幻灯片（官方，英文）",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/assets/lectures/cs188-sp26-lec28.pdf"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "week-17",
+   "title": "第 17 周：结课测验",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课测验（改编自 2026 春季期末考试）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "other",
+       "label": "官方往年期末考试与解答存档",
+       "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/resources/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

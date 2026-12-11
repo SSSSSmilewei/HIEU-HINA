@@ -1,0 +1,41 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "15445",
+  "id": "proj1-bpm",
+  "title": "项目 1：LRU-K 帧替换器（LRUKReplacer）",
+  "semester": "fa24",
+  "language": "zh",
+  "source": "https://15445.courses.cs.cmu.edu/fall2024/project1/",
+  "license": "接口与语义改编自 CMU 15-445 Fall 2024 官方 Project 1（BusTub LRUKReplacer，15445.courses.cs.cmu.edu，© CMU 数据库组，公开课程材料）；站内骨架、测试与中文题面由海纳协会编写。仅供协会内部非商业学习交流使用。",
+  "item": "proj1",
+  "repoDir": "project/project1",
+  "intro": "这是 CMU 15-445 的第一个项目（官方 Project 1 的核心部分）：实现缓冲池的**LRU-K 帧替换器**。缓冲池（讲义第 3 讲）把磁盘页缓存在固定数目的内存帧里；帧不够用时，替换器决定牺牲哪一页。LRU-K 不像普通 LRU 只看「最近一次」，而是看**第 K 次之前的访问**，避免一次偶发的全表扫描把真正的热数据挤出去。\n\n**与官方 BusTub 项目的关系**：接口与官方 `LRUKReplacer` 一致（`RecordAccess` / `SetEvictable` / `Evict` / `Remove` / `Size`，构造参数同为 `num_frames` 和 `k`），语义按官方文档逐条实现；官方项目里的缓冲池管理器（`BufferPoolManager`、页守护 `PageGuard`）和多线程部分站内不判，到[官方文档](https://15445.courses.cs.cmu.edu/fall2024/project1/)阅读，讲义第 3 讲也覆盖了原理。\n\n**判题说明**：提交后编译你的 `lru_k_replacer.cc` 跑 11 个用例（含一个 3000 步随机操作、逐步对照官方规则模拟器的压力测试）；出现 `COMPILE_ERROR` 先修编译错误。",
+  "problems": [
+    {
+      "id": "lru-k-replacer",
+      "title": "LRU-K 替换器 LRUKReplacer",
+      "titleEn": "The LRU-K Replacer",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "hard",
+      "statement": "实现 `lru_k_replacer.h` 中的 `LRUKReplacer`（代码写在 `lru_k_replacer.cc`，成员自己设计加在头文件的 private 区）：\n\n```cpp\nexplicit LRUKReplacer( size_t num_frames, size_t k );\nauto Evict() -> std::optional<frame_id_t>;\nvoid RecordAccess( frame_id_t frame_id );\nvoid SetEvictable( frame_id_t frame_id, bool set_evictable );\nvoid Remove( frame_id_t frame_id );\nauto Size() -> size_t;\n```\n\n**要实现的语义**（与官方 Project 1 文档一致）：\n\n1. **时间戳**：每次 `RecordAccess` 都发生在下一个逻辑时间戳（从 1 起递增）。每个帧只保留**最近 K 次**访问的时间戳（更早的丢弃）。\n2. **Evict 的选择规则**：在所有「可驱逐」的帧里选牺牲者——\n   - 访问次数不足 K 次的帧，其「向后 K 距离（backward k-distance）」视为 $+\\infty$；有 $+\\infty$ 候选时，只在 $+\\infty$ 组里按**经典 LRU**（最近一次访问最早者优先）选；\n   - 否则比较各帧的向后 K 距离 = 当前时间戳 − 第 K 次前访问的时间戳，**距离最大者**被驱逐（第 K 次前访问越久远越先走）。\n   - 没有任何可驱逐帧时返回 `nullopt`。驱逐成功后**清空**该帧的访问历史（下次访问像新帧一样从零开始），并把它从替换器里移除。\n3. **SetEvictable**：钉住（`false`）的帧绝不参与驱逐；`Size()` 返回当前可驱逐的帧数，随钉/拔精确增减。本简化版对从未访问过的帧调用 `SetEvictable` / `Remove` 是无操作（官方会抛异常，测试不会这么调）。\n4. **Remove**：把帧连同历史整个移除（无论是否可驱逐）。\n\n**测试**：`lru_k_replacer_test.cc` 有 11 个用例：空替换器、K=1 退化为经典 LRU、重新访问推迟驱逐、K=2 时 $+\\infty$ 优先于有完整历史的帧、满历史帧之间比第 K 次访问、$+\\infty$ 组内经典 LRU、钉住的帧不被驱逐、驱逐后历史重新开始、Remove 移除、可驱逐数只跟着 SetEvictable 走、3000 步随机操作对照官方规则模拟器。",
+      "statementEn": "Implement the `LRUKReplacer` declared in `lru_k_replacer.h` (write the code in `lru_k_replacer.cc`; design your own members in the header's private section):\n\n```cpp\nexplicit LRUKReplacer( size_t num_frames, size_t k );\nauto Evict() -> std::optional<frame_id_t>;\nvoid RecordAccess( frame_id_t frame_id );\nvoid SetEvictable( frame_id_t frame_id, bool set_evictable );\nvoid Remove( frame_id_t frame_id );\nauto Size() -> size_t;\n```\n\n**Required semantics** (matching the official Project 1 document):\n\n1. **Timestamps**: each `RecordAccess` happens at the next logical timestamp (starting at 1). A frame keeps only the last K access timestamps (older ones are dropped).\n2. **Evict's choice**: among all evictable frames pick the victim as follows —\n   - a frame with fewer than K historical accesses has backward k-distance $+\\infty$; while any $+\\infty$ candidates exist, choose among them by **classic LRU** (earliest most-recent access wins);\n   - otherwise compare backward k-distances = current timestamp − the kth-previous access; the **largest** distance is evicted.\n   - return `nullopt` when nothing is evictable. A successful eviction **clears** the frame's history (the next access starts fresh) and removes it from the replacer.\n3. **SetEvictable**: pinned frames never get evicted; `Size()` returns the count of evictable frames and tracks pin/unpin exactly. In this simplified version, calling `SetEvictable` / `Remove` on a never-seen frame is a no-op (the official throws; the tests never do it).\n4. **Remove**: delete the frame with its history, evictable or not.\n\n**Tests**: `lru_k_replacer_test.cc` has 11 cases: empty replacer, K=1 as classic LRU, re-access delaying eviction, +inf beating full-history frames at K=2, comparing kth accesses among full histories, classic LRU within the +inf group, pinned frames untouched, history restarting after eviction, Remove, Size tracking, and 3000 randomized operations checked step by step against a simulator of the official rule.",
+      "editable": ["lru_k_replacer.h", "lru_k_replacer.cc"],
+      "focus": { "file": "lru_k_replacer.cc", "symbol": "Evict" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 11 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [{ "label": "第 3 讲：缓冲池管理", "href": "/courses/15445/learn/lec03" }],
+      "hints": [
+        "每个帧存一个定长队列（最多 K 个时间戳，旧的在前）加一个 evictable 标志；全局维护「下一个时间戳」和「当前可驱逐数」。",
+        "Evict 的两段式：先扫一遍找 inf 组（history 不足 K 的）——组内谁的「最近一次访问」（队尾）最早就驱逐谁；没有 inf 组，再在满 K 的帧里找「队头（第 K 次前访问）距今最远」的。驱逐后别忘了移除该帧并清历史。",
+        "SetEvictable 里只改标志和计数（从未见过的帧直接返回）；Remove 记得先按标志扣计数再删节点。K=1 的用例是最好的起点：它退化为纯 LRU，通过后 K=2 的行为就好查了。"
+      ],
+      "tags": ["15445", "缓冲池", "LRU-K"]
+    }
+  ]
+}

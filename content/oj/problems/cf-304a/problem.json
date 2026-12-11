@@ -1,0 +1,234 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-304a",
+  "title": "Pythagorean Theorem II",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/304/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在数学中，毕达哥拉斯定理是欧几里得几何中关于直角三角形三条边之间关系的一个定理。用面积的角度表述为：\n\n在任意一个直角三角形中，斜边（直角的对边）所构成的正方形面积等于两条直角边所构成的正方形面积之和。\n\n该定理可以用一条关于边长 $a$、$b$、$c$ 的公式（通常称为毕达哥拉斯方程）表示：\n\n$a^2 + b^2 = c^2$，其中 $c$ 表示斜边的长度，$a$ 和 $b$ 表示另外两条边的长度。\n\n![](/oj/assets/cf-304a/19363df8d180.png)\n\n给定 $n$，你的任务是统计有多少组满足 $1 \\leq a \\leq b \\leq c \\leq n$ 的直角三角形边长 $a$、$b$、$c$。\n\n### 输入格式\n\n输入仅一行，包含一个整数 $n$，满足 $1 \\leq n \\leq 10^4$。\n\n### 输出格式\n\n输出一个整数，表示满足条件的直角三角形的组数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n74\n\n输出：\n35\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "74",
+        "output": "35",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 3000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "statementEn": "In mathematics, the Pythagorean theorem — is a relation in Euclidean geometry among the three sides of a right-angled triangle. In terms of areas, it states:\n\nIn any right-angled triangle, the area of the square whose side is the hypotenuse (the side opposite the right angle) is equal to the sum of the areas of the squares whose sides are the two legs (the two sides that meet at a right angle).\n\nThe theorem can be written as an equation relating the lengths of the sides a, b and c, often called the Pythagorean equation:\n\na2 + b2 = c2\n\nwhere c represents the length of the hypotenuse, and a and b represent the lengths of the other two sides.\n\nGiven n, your task is to count how many right-angled triangles with side-lengths a, b and c that satisfied an inequality 1 ≤ a ≤ b ≤ c ≤ n.\n\n### Input\n\nThe only line contains one integer n (1 ≤ n ≤ 104) as we mentioned above.\n\n### Output\n\nPrint a single integer — the answer to the problem.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n74\n\nOutput:\n35\n```\n\n### Note\n"
+}

@@ -1,0 +1,82 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "games101",
+ "id": "hw4-bezier",
+ "title": "作业 4：贝塞尔曲线（对应官方作业 4）",
+ "semester": "sp20",
+ "language": "zh",
+ "source": "http://games-cn.org/forums/topic/allhw/",
+ "license": "题目改编自闫令琪 GAMES101 官方作业 4（games-cn.org，课程 © 闫令琪与 GAMES 课程组）；站内判题改造（去图形界面、纯数学化） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "hw4",
+ "repoDir": "hw/hw4",
+ "intro": "对应官方作业 4：用 **de Casteljau 算法**递归求贝塞尔曲线上的点。官方作业画出曲线并支持调控制点；站内直接判曲线上点的坐标，C++ 真机判题，不需要任何图形库。判题按 $10^{-4}$ 容差比较浮点数。官方完整作业见[官方作业总帖](http://games-cn.org/forums/topic/allhw/)。",
+ "problems": [
+  {
+   "id": "de-casteljau",
+   "title": "de Casteljau 递归求贝塞尔曲线上的点",
+   "titleEn": "Evaluating Bézier Curves with de Casteljau",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "easy",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "给定 $n$ 个控制点 $b_0, b_1, \\dots, b_{n-1}$（$2 \\le n \\le 8$）与参数 $t \\in [0, 1]$，用 **de Casteljau 算法**求贝塞尔曲线上参数为 $t$ 的点（讲义第 11 讲；官方作业 4 的 `recursive_bezier`）：\n\n1. 第 0 层是 $n$ 个控制点；\n2. 每层把相邻两点按 $t$ 线性插值：$b_i^{(k)} = (1 - t)\\, b_i^{(k-1)} + t\\, b_{i+1}^{(k-1)}$，得到少一个点的新一层；\n3. 重复到只剩一个点，就是曲线在 $t$ 处的点。\n\n**输入**：第 1 行 `n m`（控制点数、查询数）；接下来 `n` 行每行 $x\\ y$（控制点）；接下来 `m` 行每行一个 $t$。\n\n**输出**：`m` 行，每行 `x y`（曲线上的点，4 位小数）。",
+   "statementEn": "Given $n$ control points $b_0, b_1, \\dots, b_{n-1}$ ($2 \\le n \\le 8$) and a parameter $t \\in [0, 1]$, evaluate the Bézier curve at $t$ with the **de Casteljau algorithm** (Lecture 11; the `recursive_bezier` of the official Assignment 4):\n\n1. Level 0 holds the $n$ control points;\n2. each level linearly interpolates adjacent points by $t$: $b_i^{(k)} = (1 - t)\\, b_i^{(k-1)} + t\\, b_{i+1}^{(k-1)}$, producing one point fewer;\n3. repeat until a single point remains — the curve point at $t$.\n\n**Input**: line 1 `n m` (control-point count, query count); then `n` lines of $x\\ y$ each; then `m` lines of one $t$ each.\n\n**Output**: `m` lines, each `x y` (the curve point, 4 decimals).",
+   "editable": [
+    "de-casteljau.cpp"
+   ],
+   "focus": {
+    "file": "de-casteljau.cpp",
+    "symbol": "bezier_point"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4 5\n0.00 0.00\n2.00 4.00\n4.00 0.00\n6.00 4.00\n0.000\n0.250\n0.500\n0.750\n1.000\n",
+      "output": "0.0000 0.0000\n1.5000 1.7500\n3.0000 2.0000\n4.5000 2.2500\n6.0000 4.0000\n",
+      "hidden": false
+     },
+     {
+      "input": "2 2\n0.00 0.00\n3.00 3.00\n0.300\n0.900\n",
+      "output": "0.9000 0.9000\n2.7000 2.7000\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "一层一层收缩：拷贝一份当前点集，长度从 n 减到 1，每层新点数比上层少一。",
+    "每个新点就是 (1-t)*左 + t*右，x、y 坐标分开算，循环写两遍也行。",
+    "自查：t=0 应返回第一个控制点，t=1 返回最后一个；n=2 时是普通线性插值。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 11 讲：几何：曲线与曲面（讲义）",
+     "href": "/courses/games101/learn/lec11"
+    }
+   ],
+   "tags": [
+    "贝塞尔曲线",
+    "de Casteljau",
+    "几何"
+   ]
+  }
+ ]
+}

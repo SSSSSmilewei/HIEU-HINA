@@ -1,5 +1,7 @@
 # 人工智能
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 在计算机科学和编程圈子里，<em>橡皮鸭调试</em>（<em>rubber ducking</em> 或 <em>rubber duck debugging</em>）指的是对着一个无生命的物体说话，把一个棘手的问题（比如代码里的 bug）<em>讲一遍</em>。
@@ -25,20 +27,20 @@
   
   ```
   # Adds to system prompt.
-  
+
   from openai import OpenAI
-  
+
   client = OpenAI()
-  
+
   user_prompt = input("Prompt: ")
   system_prompt = "Limit your answer to one sentence. Pretend you're a cat."
-  
+
   response = client.responses.create(
       input=user_prompt,
       instructions=system_prompt,
       model="gpt-5"
   )
-  
+
   print(response.output_text)
   ```
   
@@ -81,7 +83,7 @@
     For each possible move:
       Calculate score for board
     Choose move with highest score
-  
+
   Else if player is O:
       For each possible move:
           Calculate score for board
@@ -102,7 +104,7 @@
   
   ```
   epsilon = 0.10
-  
+
   If random() < epsilon:
       Make a random move
   Else: 

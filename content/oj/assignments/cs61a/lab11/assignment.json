@@ -4,22 +4,22 @@
  "id": "lab11",
  "title": "实验 11：SQL",
  "semester": "sp26",
- "language": "en",
+ "language": "zh",
  "source": "https://cs61a.org/lab/lab11/",
- "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
  "item": "lab11",
  "repoDir": "lab/lab11",
- "intro": "",
+ "intro": "这次实验练习 SQL 查询：从表里选取行和列、连接多张表、用 GROUP BY 和聚合函数做汇总，数据集是 IMDb 1000 电影库。四道题都是在作业台写 SQL 建表语句（`CREATE TABLE … AS SELECT …`），提交后由官方测试判对错。",
  "problems": [
   {
    "id": "newest",
-   "title": "Newest Movies",
+   "title": "最新的电影",
    "titleEn": "Newest Movies",
    "kind": "function",
    "languages": [
     "sql"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nCreate a table `newest` that contains the 10 newest movies in the dataset, and that has two columns:\n\n- `title`: The name of a movie\n- `year`: The year the movie was made\n\nIf you'd like, see if you can guess which movies will be in the results.\n",
+   "statement": "创建一个 `newest` 表，包含数据集里最新的 10 部电影，它有两列：\n\n- `title`：电影的名字\n- `year`：电影出品的年份\n\n如果有兴趣，可以先猜猜结果里会有哪些电影。\n",
    "statementEn": "Create a table `newest` that contains the 10 newest movies in the dataset, and that has two columns:\n\n- `title`: The name of a movie\n- `year`: The year the movie was made\n\nIf you'd like, see if you can guess which movies will be in the results.\n",
    "editable": [
     "lab11.sql"
@@ -31,13 +31,13 @@
   },
   {
    "id": "dog_movies",
-   "title": "Movies with Dogs",
+   "title": "有狗的电影",
    "titleEn": "Movies with Dogs",
    "kind": "function",
    "languages": [
     "sql"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nCreate a `dog_movies` table that includes one row for each movie character that includes the word \"dog\", and that has two columns:\n\n- `title` (text): The name of a movie\n- `character` (text): The name of the dog character\n\nA single movie may appear multiple times if it has multiple dog characters.\n",
+   "statement": "创建一个 `dog_movies` 表，为每个名字里含有 \"dog\" 这个词的电影角色各留一行，它有两列：\n\n- `title`（文本）：电影的名字\n- `character`（文本）：这个狗角色的名字\n\n如果一部电影里有多个狗角色，它可以出现多次。\n",
    "statementEn": "Create a `dog_movies` table that includes one row for each movie character that includes the word \"dog\", and that has two columns:\n\n- `title` (text): The name of a movie\n- `character` (text): The name of the dog character\n\nA single movie may appear multiple times if it has multiple dog characters.\n",
    "editable": [
     "lab11.sql"
@@ -49,13 +49,13 @@
   },
   {
    "id": "leads",
-   "title": "Leads of Leads",
+   "title": "领衔主演",
    "titleEn": "Leads of Leads",
    "kind": "function",
    "languages": [
     "sql"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nCreate a `leads` table that has two columns:\n\n- `name` (text): The name of an actor\n- `lead_roles` (integer): The number of movies that the actor has been the lead in\n\nYou can find lead roles by looking in the `principals` table for rows with `ordering` set to 1. Only select actors who have been the lead in **more than 10** movies.\n",
+   "statement": "创建一个 `leads` 表，它有两列：\n\n- `name`（文本）：演员的名字\n- `lead_roles`（整数）：这位演员担任过主演的影片数量\n\n要找主演角色，可以在 `principals` 表里查找 `ordering` 为 1 的行。只选出担任过**超过 10 部**影片主演的演员。\n",
    "statementEn": "Create a `leads` table that has two columns:\n\n- `name` (text): The name of an actor\n- `lead_roles` (integer): The number of movies that the actor has been the lead in\n\nYou can find lead roles by looking in the `principals` table for rows with `ordering` set to 1. Only select actors who have been the lead in **more than 10** movies.\n",
    "editable": [
     "lab11.sql"
@@ -67,13 +67,13 @@
   },
   {
    "id": "long_movies",
-   "title": "Long Movies",
+   "title": "超长电影",
    "titleEn": "Long Movies",
    "kind": "function",
    "languages": [
     "sql"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nCreate a `long_movies` table that contains the number of movies in each decade that are over 3 hours long. `long_movies` has two columns:\n\n- `decade` (strings): The decade, e.g., `1920s`\n- `count` (numbers): The number of movies in that decade that are over 3 hours (180 minutes) long\n\nFor the IMDB 1000 dataset, the result will be:\n\n```\n+--------+-------+\n| decade | count |\n+--------+-------+\n| 1930s  | 1     |\n| 1950s  | 2     |\n| 1960s  | 2     |\n| 1970s  | 3     |\n| 1980s  | 2     |\n| 1990s  | 7     |\n| 2000s  | 4     |\n| 2010s  | 3     |\n| 2020s  | 4     |\n+--------+-------+\n```\n",
+   "statement": "创建一个 `long_movies` 表，统计每个年代里时长超过 3 小时的电影各有多少部。`long_movies` 有两列：\n\n- `decade`（字符串）：年代，例如 `1920s`\n- `count`（数字）：该年代里时长超过 3 小时（180 分钟）的电影数量\n\n对于 IMDB 1000 数据集，结果将是：\n\n```\n+--------+-------+\n| decade | count |\n+--------+-------+\n| 1930s  | 1     |\n| 1950s  | 2     |\n| 1960s  | 2     |\n| 1970s  | 3     |\n| 1980s  | 2     |\n| 1990s  | 7     |\n| 2000s  | 4     |\n| 2010s  | 3     |\n| 2020s  | 4     |\n+--------+-------+\n```\n",
    "statementEn": "Create a `long_movies` table that contains the number of movies in each decade that are over 3 hours long. `long_movies` has two columns:\n\n- `decade` (strings): The decade, e.g., `1920s`\n- `count` (numbers): The number of movies in that decade that are over 3 hours (180 minutes) long\n\nFor the IMDB 1000 dataset, the result will be:\n\n```\n+--------+-------+\n| decade | count |\n+--------+-------+\n| 1930s  | 1     |\n| 1950s  | 2     |\n| 1960s  | 2     |\n| 1970s  | 3     |\n| 1980s  | 2     |\n| 1990s  | 7     |\n| 2000s  | 4     |\n| 2010s  | 3     |\n| 2020s  | 4     |\n+--------+-------+\n```\n",
    "editable": [
     "lab11.sql"

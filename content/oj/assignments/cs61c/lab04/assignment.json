@@ -1,0 +1,132 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61c",
+ "id": "lab04",
+ "title": "实验 4：RISC-V 调用约定",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://cs61c.org/fa26/labs/lab04/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61C 课程组（2026 秋季，github.com/61c-teach/fa26-lab-starter）；判题用官方 Venus 模拟器（github.com/kvakil/venus，GPL-3.0）。仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "lab04",
+ "repoDir": "lab/lab04",
+ "intro": "这次实验练**调用约定**（calling convention）：谁保存寄存器、栈怎么开怎么还。站内判题用官方判法：`java -jar venus.jar -cc <文件>`——官方调用约定检查器必须 **0 违规**，且程序自带的测试要跑通过，两个条件都满足才算 AC。检查器只查 `.globl` 导出的函数，所以题面里要求修的地方要全部修掉。\n\n3 道题（`ex1.s` / `ex2.s` / `ex3.s`），官方规定**只能加行，不能改、不能删已有的行**（每个文件里 `# Note:` 注释写了加在哪一侧）。\n\n起始代码里 `ex2` / `ex3` 会死循环（官方原文就是这么说的：程序停不下来），修好调用约定它就能停下来。`example_c_to_riscv.s` 是官方的翻译演示，不是题。\n\n调用约定的完整规则见第 12 讲和官方的 Calling Convention 附录；讨论课 5 也练这个。",
+ "problems": [
+  {
+   "id": "cc-pow-inc-arr",
+   "title": "练习 1：修三个函数的调用约定",
+   "titleEn": "Exercise 1: Calling Convention Checker",
+   "statement": "`ex1.s` 里的 `pow`、`inc_arr`、`helper_fn` 都违反调用约定：\n\n- `pow` 用了被调用者保存的 `s0`，没保存；\n- `inc_arr` 保存了 `ra` 但没保存它要用的 `s0`、`s1`，而且跨 `helper_fn` 调用依赖 `t0`；\n- `helper_fn` 写了 `s0`，也没保存。\n\n把所有 `BEGIN/END PROLOGUE/EPILOGUE` 里的 `FIXME` 补上，跨调用把 `t0` 存到栈上再取回，让程序自测打印 `Tests passed.` 且官方检查器 0 违规。\n\n官方原文：*You should fix the bug anyway by filling in the prologue and epilogue as appropriate.*",
+   "statementEn": "Fix the calling convention violations in ex1.s (pow, inc_arr, helper_fn): fill in every FIXME prologue/epilogue and preserve t0 across the helper_fn call.",
+   "editable": [
+    "ex1.s"
+   ],
+   "focus": {
+    "file": "ex1.s",
+    "symbol": "pow"
+   },
+   "tests": {
+    "kind": "venus",
+    "entry": "ex1.s",
+    "cc": true,
+    "output": "Tests passed.\n"
+   },
+   "hints": [
+    "被调用者保存的寄存器（`s0`、`s1`、`ra`）在**写它之前**必须存到栈上，返回前按相反顺序恢复；栈往低地址长：进函数先把 `sp` 减去帧大小，出函数加回来。",
+    "`inc_arr` 调用 `helper_fn` 时要保住 `t0`：`t0` 是调用者保存的，跨调用要用就先 `addi sp, sp, -4`、`sw t0, 0(sp)`，调用回来再 `lw t0, 0(sp)`、`addi sp, sp, 4`。",
+    "帧大小按要存的寄存器算：`inc_arr` 要存 `ra`、`s0`、`s1`，共 12 字节；`pow` 和 `helper_fn` 各存一个 `s0`，4 字节。每处的减和加要对称。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "讨论课 5：RISC-V 调用约定",
+     "href": "/courses/cs61c/learn/disc05"
+    }
+   ],
+   "kind": "fixbug",
+   "languages": [
+    "riscv"
+   ]
+  },
+  {
+   "id": "cc-recursive-s0",
+   "title": "练习 2：递归幂（s 版）",
+   "titleEn": "Exercise 2: Fixing CC Errors: s Edition",
+   "statement": "`ex2.s` 是一个用 `s0` 保存 `a0` 的递归幂函数，起始代码**停不下来**（跑不完，官方就是这么说的）。找出调用约定错误并修好，让程序打印 `2^10 = 1024` 且官方检查器 0 违规。\n\n只能**加行**，不能改已有的行。官方原文：*Think about why the program has an infinite loop, and look for calling convention violations.*",
+   "statementEn": "Fix the calling convention errors in ex2.s (recursive pow using s0) so the program terminates and prints the correct result.",
+   "editable": [
+    "ex2.s"
+   ],
+   "focus": {
+    "file": "ex2.s",
+    "symbol": "ex2"
+   },
+   "tests": {
+    "kind": "venus",
+    "entry": "ex2.s",
+    "cc": true,
+    "output": "1024\nExited with error code 0\n"
+   },
+   "hints": [
+    "注意 `sw s0 0(sp)` 存完 `sp` 没有动——这行是固定行，栈帧要靠你**加的行**开出来；还要想想：`ex2` 里有 `jal`，`jal` 每次会覆盖哪个寄存器？递归函数不保存它会怎么样？",
+    "被 `jal` 覆盖的 `ra` 也必须保存：把帧开到装得下 `s0` 和 `ra`（固定行存的 `s0` 在旧栈顶，新帧里放 `ra`），返回前先恢复 `ra`、还栈，再执行固定行 `lw s0 0(sp)`。",
+    "对称检查：进函数 `sp` 减多少、出函数加多少；每层递归的帧不能互相覆盖——固定行 `sw` 的位置在你减 `sp` 之前，安排好帧大小让它不会撞到上一层的帧。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "讨论课 5：RISC-V 调用约定",
+     "href": "/courses/cs61c/learn/disc05"
+    }
+   ],
+   "kind": "fixbug",
+   "languages": [
+    "riscv"
+   ]
+  },
+  {
+   "id": "cc-recursive-t",
+   "title": "练习 3：递归幂（t 版）",
+   "titleEn": "Exercise 3: Fixing CC Errors: t Edition",
+   "statement": "`ex3.s` 是另一版递归幂：这版把 `a0` 存进 **`t0`**（调用者保存的寄存器）。起始代码同样停不下来。\n\n对比练习 2 想清楚两个问题：这版少了什么保存动作（程序为什么停不下来）？依赖 `t0` 跨调用跟依赖 `s0` 有什么不同（`t0` 是调用者保存——被调函数随时可以拿它用，调用者想跨调用用它就得自己存）？修到程序打印 `2^10 = 1024` 且官方检查器 0 违规。只能加行。",
+   "statementEn": "Fix ex3.s (recursive pow using t0): same ra problem, plus the caller-saved subtlety. Terminate, print 1024, and pass the official CC checker.",
+   "editable": [
+    "ex3.s"
+   ],
+   "focus": {
+    "file": "ex3.s",
+    "symbol": "ex3"
+   },
+   "tests": {
+    "kind": "venus",
+    "entry": "ex3.s",
+    "cc": true,
+    "output": "1024\nExited with error code 0\n"
+   },
+   "hints": [
+    "先解决停不下来：跟练习 2 一样，递归函数里 `jal` 会覆盖 `ra`——给它开一个栈帧保存。",
+    "这份代码每层的 `a0` 都是 2，所以就算 `t0` 被 deeper 层覆盖，结果也「碰巧对」；调用约定的角度看，依赖调用者保存寄存器跨调用就是错的——想想怎么把 `t0` 也保住（加行存栈）。",
+    "两个修法都能过站内判题（程序对了 + 检查器干净）；把 `t0` 一起保存的写法在任何调用约定下都站得住。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "讨论课 5：RISC-V 调用约定",
+     "href": "/courses/cs61c/learn/disc05"
+    }
+   ],
+   "kind": "fixbug",
+   "languages": [
+    "riscv"
+   ]
+  }
+ ]
+}

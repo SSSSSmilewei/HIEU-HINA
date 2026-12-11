@@ -1,0 +1,41 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "15445",
+  "id": "proj0-trie",
+  "title": "项目 0：写时复制字典树（Copy-on-Write Trie）",
+  "semester": "fa24",
+  "language": "zh",
+  "source": "https://15445.courses.cs.cmu.edu/fall2023/project0/",
+  "license": "接口与语义改编自 CMU 15-445 官方 Project 0（BusTub Copy-On-Write Trie，15445.courses.cs.cmu.edu，© CMU 数据库组，公开课程材料）；站内骨架、测试与中文题面由海纳协会编写。仅供协会内部非商业学习交流使用。",
+  "item": "proj0",
+  "repoDir": "project/project0",
+  "intro": "这是 CMU 15-445 的第 0 个项目（官方 Project 0 的核心部分）：实现**写时复制（Copy-on-Write, COW）的字典树**。BusTub 的 MVCC（多版本并发控制）在内存里维护键值的历史快照，靠的就是这棵树：**每次 Put/Remove 都返回一棵新树、旧树一个字节都不改**，两个版本共享所有没动的节点——既省内存，又天然线程安全（官方项目的并发部分在讲义第 10 讲，站内判题只做树本体）。\n\n**与官方 BusTub 项目的关系**：类与接口（`TrieNode` / `TrieNodeWithValue<T>` / `Trie<T>` 的 `Get` / `Put` / `Remove`）按官方骨架保留；官方要求的 C++ 基础练习（`reverse_string` 等）与 `TrieStore` 并发层站内不判。\n\n**判题说明**：提交后编译你的 `trie.cc` 跑 12 个用例（含 600 键随机插入/删半再全量核对的压力测试）；出现 `COMPILE_ERROR` 先修编译错误。`trie.h` 里预置了 `template <typename T> friend class Trie`，你的实现可以直接访问节点成员。",
+  "problems": [
+    {
+      "id": "trie",
+      "title": "写时复制字典树 Trie",
+      "titleEn": "Copy-on-Write Trie",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "medium",
+      "statement": "实现 `trie.h` 中的 `TrieNode`、`TrieNodeWithValue<T>` 与 `Trie<T>`（代码写在 `trie.cc`；成员已在头文件声明好，接口不能改）：\n\n```cpp\nconst T* Get( std::string_view key ) const;\nTrie<T> Put( std::string_view key, T value ) const;\nTrie<T> Remove( std::string_view key ) const;\n```\n\n**要实现的语义**（与官方 Project 0 一致）：\n\n1. **整棵树不可变**：`Put` 和 `Remove` 都返回**新的** `Trie` 对象，原树必须原样保留（写时复制：从根到被改节点路径上的节点克隆一份，路径之外的子树通过 `shared_ptr` 与旧树共享）。\n2. **Get**：沿 `key` 的字符下行；走不到、或终点节点不是值节点（`is_value_node_` 为假）都算没有，返回 `nullptr`；有值则返回指向值的指针（值存在 `TrieNodeWithValue<T>` 里）。\n3. **Put**：把 `key` 对应的终点节点替换成带值的 `TrieNodeWithValue<T>`（保留它原有的子节点）；键已存在就覆盖旧值。空树 `Put` 要能建出根。\n4. **Remove**：把值节点退化成普通节点；若它没有孩子就整段删掉，并**向上清理**——只要祖先既没有值也没有别的孩子就一并删除。删除不存在的键是无操作。**旧树必须完全不受影响**。\n5. **克隆**：`TrieNode::Clone()` 与 `TrieNodeWithValue<T>::Clone()`（虚函数）返回同类型的浅拷贝（孩子指针共享）。\n\n**测试**：`trie_test.cc` 有 12 个用例：空树查询、单键、嵌套前缀（\"a\"/\"ab\"/\"abc\" 共存）、覆盖旧值、COW 旧树不含新键、多版本链（v0→v1→v2→v3 各自完整）、删叶子旧树保真、删中间值键保留子孙、删不存在键无操作、`std::string` 值、空字符串键、600 键随机压测。",
+      "statementEn": "Implement `TrieNode`, `TrieNodeWithValue<T>`, and `Trie<T>` from `trie.h` (write the code in `trie.cc`; the members are declared in the header and the interface must not change):\n\n```cpp\nconst T* Get( std::string_view key ) const;\nTrie<T> Put( std::string_view key, T value ) const;\nTrie<T> Remove( std::string_view key ) const;\n```\n\n**Required semantics** (matching the official Project 0):\n\n1. **The tree is immutable**: `Put` and `Remove` return a NEW `Trie` and must leave the original untouched (copy-on-write: clone the nodes along the modified path; share every other subtree via `shared_ptr`).\n2. **Get**: descend along the characters of `key`; a dead end or a non-value terminal node (`is_value_node_` false) means \"absent\" — return `nullptr`; otherwise return a pointer to the value stored in the `TrieNodeWithValue<T>`.\n3. **Put**: replace the terminal node with a `TrieNodeWithValue<T>` carrying the value (keeping its children); an existing key is overwritten. Putting into an empty tree must build the root.\n4. **Remove**: demote the value node to a plain node; if it has no children, remove it and **prune upward** while ancestors have neither a value nor other children. Removing a missing key is a no-op. **The old tree must stay perfectly intact**.\n5. **Cloning**: `TrieNode::Clone()` and `TrieNodeWithValue<T>::Clone()` (virtual) return same-type shallow copies (children shared).\n\n**Tests**: `trie_test.cc` has 12 cases: empty-tree queries, single key, nested prefixes (\"a\"/\"ab\"/\"abc\"), overwriting values, COW keeping new keys out of the old tree, version chains (v0→v1→v2→v3 all intact), removing leaves with the old tree preserved, removing a middle value key while keeping descendants, no-op removals, `std::string` values, the empty-string key, and a 600-key randomized stress.",
+      "editable": ["trie.h", "trie.cc"],
+      "focus": { "file": "trie.cc", "symbol": "Put" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 12 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [{ "label": "第 10 讲：事务与并发控制", "href": "/courses/15445/learn/lec10" }],
+      "hints": [
+        "Put 的骨架：克隆根（没有根就新建一个）；沿 key 逐字符走——存在的孩子克隆一份再接上，不存在的就地新建；走完后把终点节点换成保留子节点的 `TrieNodeWithValue<T>`。整个过程只碰路径，其他分支指针原样共享。",
+        "Get 只读，直接沿 `GetChildren()` 下行即可；终点要用 `dynamic_cast<const TrieNodeWithValue<T>*>` 确认真的有值。",
+        "Remove 分两步：先把值节点退化成普通节点（保留孩子）；若退化后无孩子，则删掉它并向上检查——父节点既无值又无孩子就连着删。向上清理时从叶子往根回溯，遇到有值或有其他孩子的节点就停。"
+      ],
+      "tags": ["15445", "Trie", "COW", "MVCC"]
+    }
+  ]
+}

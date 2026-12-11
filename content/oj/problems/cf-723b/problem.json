@@ -1,0 +1,290 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-723b",
+  "title": "Text Document Analysis",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/723/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n现代文本编辑器通常会显示一些有关正在编辑文档的信息。例如：单词数、页数或字符数。\n\n在本题中，你需要实现类似的功能。\n\n你将获得一个只包含如下字符的字符串：\n\n- 大写和小写英文字母，\n- 下划线符号（作为分隔符使用），\n- 括号（包括左括号和右括号）。\n\n确保所有左括号都有对应的右括号。类似地，每个右括号都与左括号配对。对于每一对匹配的括号，括号之间没有其他括号。换言之，字符串中的括号都是成对出现，且这些括号对不能嵌套。\n\n例如，以下字符串是合法的：“\\_Hello\\_Vasya(and\\_Petya)\\_\\_bye\\_(and\\_OK)”。\n\n“单词”定义为一段最大长度的连续字母序列，即，该序列左右两边第一个字符应为下划线、括号或不存在于字符串中。例如，上面的字符串包含七个单词：“Hello”、“Vasya”、“and”、“Petya”、“bye”、“and” 和 “OK”。请编写程序，找出：\n\n- 所有不在括号内的单词中，最长单词的长度（如果括号外不存在单词，则输出 $0$）；\n- 括号内的单词总数（如果括号内没有单词，则输出 $0$）。\n\n### 输入格式\n\n输入的第一行为一个整数 $n$（$1 \\leq n \\leq 255$），表示所给字符串的长度。第二行为由大小写英文字母、括号和下划线符号组成的字符串。\n\n### 输出格式\n\n输出两个以空格分隔的整数：\n\n- 括号外最长单词的长度（如果没有，输出 $0$）；\n- 括号内的单词总数（如果没有，输出 $0$）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n37\n_Hello_Vasya(and_Petya)__bye_(and_OK)\n\n输出：\n5 4\n```\n\n**样例 2**\n\n```text\n输入：\n37\n_a_(_b___c)__de_f(g_)__h__i(j_k_l)m__\n\n输出：\n2 6\n```\n\n**样例 3**\n\n```text\n输入：\n27\n(LoooonG)__shOrt__(LoooonG)\n\n输出：\n5 2\n```\n\n**样例 4**\n\n```text\n输入：\n5\n(___)\n\n输出：\n0 0\n```\n\n### 说明/提示\n\n在第一个样例中，单词 \"Hello\"、\"Vasya\" 和 \"bye\" 位于括号外，单词 \"and\"、\"Petya\"、\"and\" 和 \"OK\" 位于括号内。注意，单词 \"and\" 出现了两次，答案中应当计数两次。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "37\n_Hello_Vasya(and_Petya)__bye_(and_OK)",
+        "output": "5 4",
+        "hidden": false
+      },
+      {
+        "input": "37\n_a_(_b___c)__de_f(g_)__h__i(j_k_l)m__",
+        "output": "2 6",
+        "hidden": false
+      },
+      {
+        "input": "27\n(LoooonG)__shOrt__(LoooonG)",
+        "output": "5 2",
+        "hidden": false
+      },
+      {
+        "input": "5\n(___)",
+        "output": "0 0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "expression parsing",
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "Modern text editors usually show some information regarding the document being edited. For example, the number of words, the number of pages, or the number of characters.\n\nIn this problem you should implement the similar functionality.\n\nYou are given a string which only consists of:\n\n- uppercase and lowercase English letters,\n- underscore symbols (they are used as separators),\n- parentheses (both opening and closing).\n\nIt is guaranteed that each opening parenthesis has a succeeding closing parenthesis. Similarly, each closing parentheses has a preceding opening parentheses matching it. For each pair of matching parentheses there are no other parenthesis between them. In other words, each parenthesis in the string belongs to a matching \"opening-closing\" pair, and such pairs can't be nested.\n\nFor example, the following string is valid: \"_Hello_Vasya(and_Petya)__bye_(and_OK)\".\n\nWord is a maximal sequence of consecutive letters, i.e. such sequence that the first character to the left and the first character to the right of it is an underscore, a parenthesis, or it just does not exist. For example, the string above consists of seven words: \"Hello\", \"Vasya\", \"and\", \"Petya\", \"bye\", \"and\" and \"OK\". Write a program that finds:\n\n- the length of the longest word outside the parentheses (print 0, if there is no word outside the parentheses),\n- the number of words inside the parentheses (print 0, if there is no word inside the parentheses).\n\n### Input\n\nThe first line of the input contains a single integer n (1 ≤ n ≤ 255) — the length of the given string. The second line contains the string consisting of only lowercase and uppercase English letters, parentheses and underscore symbols.\n\n### Output\n\nPrint two space-separated integers:\n\n- the length of the longest word outside the parentheses (print 0, if there is no word outside the parentheses),\n- the number of words inside the parentheses (print 0, if there is no word inside the parentheses).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n37\n_Hello_Vasya(and_Petya)__bye_(and_OK)\n\nOutput:\n5 4\n```\n\n**Example 2**\n\n```text\nInput:\n37\n_a_(_b___c)__de_f(g_)__h__i(j_k_l)m__\n\nOutput:\n2 6\n```\n\n**Example 3**\n\n```text\nInput:\n27\n(LoooonG)__shOrt__(LoooonG)\n\nOutput:\n5 2\n```\n\n**Example 4**\n\n```text\nInput:\n5\n(___)\n\nOutput:\n0 0\n```\n\n### Note\n\nIn the first sample, the words \"Hello\", \"Vasya\" and \"bye\" are outside any of the parentheses, and the words \"and\", \"Petya\", \"and\" and \"OK\" are inside. Note, that the word \"and\" is given twice and you should count it twice in the answer.\n"
+}

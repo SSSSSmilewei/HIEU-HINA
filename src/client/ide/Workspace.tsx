@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, relativeTime } from "../api";
+import { renderBilingualHtml, useContentLang } from "../bilingual";
 import { useAssignments, versionLabel } from "../ojIndex";
-import { navigate } from "../router";
+import { navigate, useLocation } from "../router";
 import { loginHref, useMe } from "../session";
-import { type JudgeResult, VERDICT_TEXT, type Verdict } from "../../shared/judge";
-import { LANGUAGE_LABEL, type Language } from "../../shared/problem";
+import type { JudgeResult } from "../../shared/judge";
+import { LANGUAGE_LABEL, VERDICT_TEXT, type Language, type Verdict } from "../../shared/ojMeta";
 import { MorphLoader } from "../components/MorphLoader";
 import { readPrefs } from "../prefs";
 import { ideClass, useIdeTheme, useMonacoFont, useMonacoTheme } from "./ideTheme";
@@ -198,6 +199,32 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
     [busy, me.role, isIo, useStdin, problem, files, initialFiles, source, lang, stdin, refreshSolved, isWwpd, isEnv, answers],
   );
   const [submissionsKey, setSubmissionsKey] = useState(0);
+  /** 探险模式（故事 10.4）：URL 带 ?module= 时，AC 后找到模块里的下一题，引导过去（修「AC 死胡同」） */
+  const { search } = useLocation();
+  const moduleId = new URLSearchParams(search).get("module") ?? "";
+  const [moduleNext, setModuleNext] = useState<{ id: string; title: string } | null>(null);
+  useEffect(() => {
+    if (!moduleId || result?.result.verdict !== "AC" || result.mode !== "submit") {
+      setModuleNext(null);
+      return;
+    }
+    let alive = true;
+    fetch("/oj/index.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("404"))))
+      .then((d: { problems: { id: string; title: string }[]; modules: { id: string; problems: string[] }[] }) => {
+        if (!alive) return;
+        const m = (d.modules ?? []).find((x) => x.id === moduleId);
+        if (!m) return setModuleNext(null);
+        const i = m.problems.indexOf(problem.id);
+        const nextId = i >= 0 ? m.problems[i + 1] : undefined;
+        const next = nextId ? d.problems.find((p) => p.id === nextId) : undefined;
+        setModuleNext(next ? { id: next.id, title: next.title } : null);
+      })
+      .catch(() => alive && setModuleNext(null));
+    return () => {
+      alive = false;
+    };
+  }, [moduleId, result, problem.id]);
 
   // 快捷键：Ctrl+Enter 运行，Ctrl+Shift+Enter 提交（编辑器里也注册了同样的快捷键）
   const judgeRef = useRef(judge);
@@ -460,7 +487,14 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
               ) : bottomTab === "output" ? (
                 <Output result={result.result} />
               ) : (
-                <ResultView result={result.result} mode={result.mode} />
+                <>
+                  {moduleNext && (
+                    <div className="ide-next">
+                      已通过这一关，下一题建议做：<a href={`/oj/p/${moduleNext.id}?module=${moduleId}`}>{moduleNext.title}</a>
+                    </div>
+                  )}
+                  <ResultView result={result.result} mode={result.mode} />
+                </>
               )}
             </div>
           </div>
@@ -637,14 +671,24 @@ function Editor(props: {
 }
 
 function Statement({ problem, index, solved, intro }: { problem: PublicProblem; index: number | null; solved: boolean; intro: string }) {
-  const [html, setHtml] = useState<{ body: string; intro: string; explain: string } | null>(null);
+  const [html, setHtml] = useState<{ body: string; intro: string; explain: string; bodyEn: string; bodyBoth: string } | null>(null);
   const [hint, setHint] = useState(0);
+  /** 题面语言（全局三档：中文 / 英文 / 上英下中逐段对照）；没有英文版（statementEn）的题不显示切换 */
+  const [stmtLang, setStmtLang] = useContentLang();
   useEffect(() => {
     let alive = true;
     setHint(0);
     Promise.all([import("../markdown"), import("./math")]).then(([{ renderMarkdown }, { renderWithMath }]) => {
       const md = (text: string) => renderWithMath(text, renderMarkdown);
-      if (alive) setHtml({ body: md(problem.statement), intro: intro ? md(intro) : "", explain: problem.explain ? md(problem.explain) : "" });
+      if (alive) {
+        setHtml({
+          body: md(problem.statement),
+          intro: intro ? md(intro) : "",
+          explain: problem.explain ? md(problem.explain) : "",
+          bodyEn: problem.statementEn ? md(problem.statementEn) : "",
+          bodyBoth: problem.statementEn ? renderBilingualHtml(problem.statementEn, problem.statement, md) : "",
+        });
+      }
     });
     return () => {
       alive = false;
@@ -665,9 +709,32 @@ function Statement({ problem, index, solved, intro }: { problem: PublicProblem; 
         <span>内存限制 {problem.memoryMb} MB</span>
         {cases !== null && <span>{cases} 个用例</span>}
         {problem.titleEn && <span className="ide-en">{problem.titleEn}</span>}
+        {problem.source && (
+          <a href={problem.source} target="_blank" rel="noopener noreferrer" title={problem.license ?? "原题出处"}>
+            原题链接
+          </a>
+        )}
+        {problem.statementEn && (
+          <span className="ide-stmt-lang" role="group" aria-label="题面语言">
+            {([["zh", "中文"], ["en", "英文"], ["both", "对照"]] as const).map(([v, label]) => (
+              <button key={v} className={`ide-chip${stmtLang === v ? " on" : ""}`} onClick={() => setStmtLang(v)} aria-pressed={stmtLang === v}>
+                {label}
+              </button>
+            ))}
+          </span>
+        )}
       </div>
       {html?.intro && <div className="ide-md ide-intro" dangerouslySetInnerHTML={{ __html: html.intro }} />}
-      {html ? <div className="ide-md" dangerouslySetInnerHTML={{ __html: html.body }} /> : <div className="ide-muted">加载中…</div>}
+      {html ? (
+        <div
+          className="ide-md"
+          dangerouslySetInnerHTML={{
+            __html: stmtLang === "en" && html.bodyEn ? html.bodyEn : stmtLang === "both" && html.bodyBoth ? html.bodyBoth : html.body,
+          }}
+        />
+      ) : (
+        <div className="ide-muted">加载中…</div>
+      )}
       {problem.knowledge.length > 0 && (
         <section className="ide-block">
           <h2 className="ide-h2">需要的知识</h2>

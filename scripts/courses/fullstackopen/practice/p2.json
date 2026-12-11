@@ -1,0 +1,49 @@
+{
+  "fso-2a": [
+    {
+      "id": "fso-p2a-1",
+      "type": "code",
+      "lang": "javascript",
+      "title": "过滤偶数",
+      "prompt": "输入一行空格分隔的整数（用 input 变量可以拿到整行），把其中的偶数按原顺序输出，用单个空格分隔。这一章学的 map、filter 正好派上用场。",
+      "starter": "const numbers = input.split(\" \").map(Number);\n// filter 出偶数，join(\" \") 后输出\n",
+      "tests": [
+        { "name": "六个数", "stdin": "1 2 3 4 5 6", "stdout": "2 4 6" },
+        { "name": "含重复偶数", "stdin": "2 4 4 5", "stdout": "2 4 4" }
+      ],
+      "solution": "const numbers = input.split(\" \").map(Number);\nconsole.log(numbers.filter(n => n % 2 === 0).join(\" \"));\n",
+      "hint": "n % 2 === 0 判断偶数；数组用 join(\" \") 拼成一行。",
+      "origin": "review"
+    },
+    {
+      "id": "fso-p2a-2",
+      "type": "choice",
+      "prompt": "官方正文有一节标题就是「禁止事项：使用数组索引作为键」。用数组下标当 key 会怎样？",
+      "options": [
+        "完全没问题，官方推荐这么写",
+        "列表插入、删除或重排时可能导致界面渲染错乱",
+        "会直接抛出 JavaScript 运行时错误",
+        "只影响样式，不影响功能"
+      ],
+      "answer": 1,
+      "explain": "索引做 key 时，React 按位置对应元素，一旦列表重排或中间插入/删除，位置和元素的对应关系就乱了，可能复用错 DOM 和状态。",
+      "origin": "official"
+    }
+  ],
+  "fso-2d": [
+    {
+      "id": "fso-p2d-1",
+      "type": "choice",
+      "prompt": "官方正文「Effect Hook」一节：useEffect 的第二个参数是依赖数组。当依赖数组是空数组 [] 时，effect 什么时候执行？",
+      "options": [
+        "每次组件渲染之后都执行",
+        "只在组件第一次渲染完成后执行一次",
+        "在组件第一次渲染之前执行",
+        "state 变化时执行，渲染时不执行"
+      ],
+      "answer": 1,
+      "explain": "空依赖数组意思是 effect 不依赖任何值，所以只在首次渲染后执行一次，常用于从服务器拉初始数据。",
+      "origin": "official"
+    }
+  ]
+}

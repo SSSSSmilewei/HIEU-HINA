@@ -1,0 +1,246 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs224n",
+ "id": "a1-word-vectors",
+ "title": "作业 1：词向量（共现 SVD、类比与 Skip-Gram 梯度）",
+ "semester": "sp23",
+ "language": "zh",
+ "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a1.zip",
+ "license": "题目改编自 Stanford CS224n wi23 Assignment 1/2（词向量与 word2vec，© 课程组、官方声明欢迎使用并致谢；官方学期为 2023 冬季）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "a1",
+ "repoDir": "assignment/a1",
+ "intro": "对应官方 wi23 的 Assignment 1（词向量入门）与 Assignment 2（word2vec 求导与实现）。站内抽取三个不依赖大语料与 GPU 的核心计算：**共现矩阵 + 截断 SVD**（计数路线的算法内核）、**词向量的余弦相似度 / 最近邻 / 类比运算**（内在评估）、**Skip-Gram 负采样损失与解析梯度**（word2vec 训练一步的数学）。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（无 NumPy、无 PyTorch）。官方 notebook 里一行 NumPy 的矩阵运算，这里要用**原生列表与循环**实现同样的数学——这正是把 word2vec 每一步吃透的机会。浮点按 $10^{-4}$ 容差判题（输出 4 位小数即可）。官方完整作业（Gensim 实战、真实词向量探索）见[官方作业页](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/)。",
+ "problems": [
+  {
+   "id": "cooccurrence-svd",
+   "title": "第 1 题：共现矩阵与截断 SVD 词向量",
+   "titleEn": "Task 1: Co-occurrence Matrix and Truncated SVD Word Vectors",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现「计数 + SVD」路线词向量的最小可运行版本（官方 Assignment 1 词向量实验的算法内核，讲义《词向量与 word2vec》）：给定小语料，构造**窗口共现矩阵** $X$，对 $M = X X^{\\\\top}$ 做**幂迭代**取前两个主成分，输出每个词的 2 维词向量。具体规则（输出依赖每一步细节，请严格按定义实现）：\n\n1. **词表**：语料中出现的全部词，按字典序（Python `sorted`）排列，记词数为 $m$。\n2. **共现计数**：对语料每个位置 $t$、每个偏移 $j$（$-W \\\\le j \\\\le W$、$j \\\\ne 0$、$t+j$ 在语料范围内），$X[\\text{词}_t][\\text{词}_{t+j}]$ 加 1。\n3. 令 $M = X X^{\\\\top}$。**幂迭代**：$v$ 初始化为全 $1/\\\\sqrt{m}$ 向量；重复 200 次「$w = Mv$，$v = w/\\\\lVert w \\\\rVert_2$」；迭代后 $\\\\lambda_1 = v^{\\\\top} M v$。得到 $v_1, \\\\lambda_1$。\n4. **去投影**：$M' = M - \\\\lambda_1 v_1 v_1^{\\\\top}$，再做一次同样的幂迭代得到 $v_2, \\\\lambda_2$。\n5. **符号规范化**：每个 $v$ 找绝对值最大的分量（并列取下标最小），若该分量为负，整个向量取反。\n6. 词 $i$ 的向量 = $(v_1[i] \\\\cdot \\\\sqrt{\\\\lambda_1},\\\\; v_2[i] \\\\cdot \\\\sqrt{\\\\lambda_2})$，保留 4 位小数。\n\n**输入**：第 1 行 `N W`（词数、窗口半径，$1 \\\\le W \\\\le 3$）；第 2 行 `N` 个以空格分隔的词（全小写、无标点）。\n\n**输出**：$m$ 行，按词表顺序每行 2 个浮点数（4 位小数，空格分隔）。",
+   "statementEn": "Implement the minimal runnable version of the counting + SVD route to word vectors (the algorithmic core of the official Assignment 1 word-vector lab; see the lecture note on word vectors): build the **windowed co-occurrence matrix** $X$ for a small corpus, run **power iteration** on $M = X X^{\\\\top}$ for the top two principal components, and output a 2-dimensional vector per word. The exact rules (the output depends on every detail; implement them literally):\n\n1. **Vocabulary**: all words in the corpus, sorted lexicographically (Python `sorted`); let $m$ be its size.\n2. **Co-occurrence**: for every corpus position $t$ and every offset $j$ ($-W \\\\le j \\\\le W$, $j \\\\ne 0$, $t+j$ within the corpus), increment $X[\\text{word}_t][\\text{word}_{t+j}]$ by 1.\n3. Let $M = X X^{\\\\top}$. **Power iteration**: initialize $v$ to the all-$1/\\\\sqrt{m}$ vector; repeat 200 times \"$w = Mv$, then $v = w/\\\\lVert w \\\\rVert_2$\"; afterwards $\\\\lambda_1 = v^{\\\\top} M v$. This yields $v_1, \\\\lambda_1$.\n4. **Deflation**: set $M' = M - \\\\lambda_1 v_1 v_1^{\\\\top}$ and repeat the same power iteration to get $v_2, \\\\lambda_2$.\n5. **Sign canonicalization**: for each $v$, find the component of largest absolute value (smallest index on ties); if it is negative, negate the whole vector.\n6. The vector of word $i$ is $(v_1[i] \\\\cdot \\\\sqrt{\\\\lambda_1},\\\\; v_2[i] \\\\cdot \\\\sqrt{\\\\lambda_2})$, printed to 4 decimal places.\n\n**Input**: line 1 `N W` (number of tokens, window radius, $1 \\\\le W \\\\le 3$); line 2, `N` space-separated lowercase words (no punctuation).\n\n**Output**: $m$ lines in vocabulary order, each with 2 floats (4 decimals, space-separated).",
+   "editable": [
+    "cooccurrence-svd.py"
+   ],
+   "focus": {
+    "file": "cooccurrence-svd.py",
+    "symbol": "word_vectors_svd"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "10 1\ni like deep learning i like nlp i enjoy flying\n",
+      "output": "0.8308 0.8992\n0.6698 -0.7188\n0.2067 0.2586\n1.9635 1.7399\n0.8624 -0.9492\n1.8297 -1.5506\n1.1707 -0.0681\n",
+      "hidden": false
+     },
+     {
+      "input": "40 1\npiston a piston wheel a axle wheel axle of brake a peach banana melon grape peach peach peach apple apple grape banana a apple a brake a piston wheel engine piston axle the piston a wheel and piston wheel wheel\n",
+      "output": "4.4873 3.8503\n0.9928 0.5135\n1.7095 -1.0212\n2.1607 -0.3863\n0.7994 -0.7115\n1.6327 -2.1332\n0.9928 0.5135\n0.5075 0.3418\n0.1534 0.0657\n0.4453 0.4479\n1.6608 -0.2555\n4.1856 -3.0423\n0.7451 0.6095\n4.2710 0.1537\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先老老实实三层：建 X（字典 idx 到下标）、乘出 M、写一个 power(M) 子过程（初始全 1/√m，循环 200 次，每步归一化）。λ = vᵀMv 在迭代结束后算一次。",
+    "去投影后再跑同一个 power：M'[i][j] = M[i][j] − λ1·v1[i]·v1[j]。第二成分是「词频方向」之外最强的对比方向（比如主题差异）。",
+    "符号规范化别忘：绝对值最大分量（并列取下标最小）为负就整向量取反；输出时乘 sqrt(λ)。自查：把输出按第一列排序，高频词应该排在最前。"
+   ],
+   "knowledge": [
+    {
+     "label": "词向量与 word2vec（讲义）",
+     "href": "/courses/cs224n/learn/word-vectors"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cs224n/learn/guide"
+    }
+   ],
+   "tags": [
+    "词向量",
+    "共现矩阵",
+    "SVD",
+    "幂迭代"
+   ]
+  },
+  {
+   "id": "word-analogy",
+   "title": "第 2 题：词向量的最近邻与类比运算",
+   "titleEn": "Task 2: Nearest Neighbors and Word Analogies",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现词向量内在评估的两个经典查询（官方 Assignment 1 探索实验的计算内核，讲义《词向量与 word2vec》）：给定一组词向量，回答**最近邻**与**类比**两类查询。\n\n相似度采用余弦相似度 $\\\\cos(x, y) = \\\\frac{x \\\\cdot y}{\\\\|x\\\\|_2 \\\\, \\\\|y\\\\|_2}$（所有向量保证非零）：\n\n1. **最近邻查询 `nn w k`**：以词 $w$ 的向量为目标，在词表**其余**词（不含 $w$ 自己）里按余弦相似度从大到小取前 $k$ 个。\n2. **类比查询 `analogy a b c k`**：回答「$a$ 之于 $b$，如同 $c$ 之于？」。目标向量 $t = v_b - v_a + v_c$；候选词排除 $a$、$b$、$c$，按 $\\\\cos(v_x, t)$ 从大到小取前 $k$ 个。\n\n**并列规则**：相似度**完全相等**时，按词表顺序（即输入中出现的先后顺序）先者在前。\n\n**输入**：第 1 行 `m d`（词数、维度；$2 \\\\le m \\\\le 200$，$1 \\\\le d \\\\le 32$）；接下来 `m` 行每行一个词与 `d` 个浮点数（词表按字典序给出，词全小写互不相同）；随后一行 `Q`（查询数，$1 \\\\le Q \\\\le 30$）；接下来 `Q` 行每行一个查询，格式为 `nn w k` 或 `analogy a b c k`（$1 \\\\le k \\\\le 10$，且 $k$ 不超过该查询的候选数）。\n\n**输出**：每个查询输出 `k` 行，每行「词 相似度」（相似度保留 4 位小数）；查询依次输出，之间不留空行。",
+   "statementEn": "Implement the two classic intrinsic-evaluation queries for word vectors (the computational core of the official Assignment 1 exploration lab; see the lecture note on word vectors): given a set of word vectors, answer **nearest-neighbor** and **analogy** queries.\n\nThe similarity is the cosine similarity $\\\\cos(x, y) = \\\\frac{x \\\\cdot y}{\\\\|x\\\\|_2 \\\\, \\\\|y\\\\|_2}$ (all vectors are guaranteed non-zero):\n\n1. **Nearest-neighbor query `nn w k`**: rank all words **except** $w$ itself by cosine similarity to the vector of $w$, and output the top $k$.\n2. **Analogy query `analogy a b c k`**: answer \"$a$ is to $b$ as $c$ is to ?\". The target vector is $t = v_b - v_a + v_c$; exclude $a$, $b$, $c$ from the candidates and rank the rest by $\\\\cos(v_x, t)$, output the top $k$.\n\n**Tie rule**: on an **exact** similarity tie, the word earlier in the vocabulary list (the order they appear in the input) comes first.\n\n**Input**: line 1 `m d` (vocabulary size and dimension; $2 \\\\le m \\\\le 200$, $1 \\\\le d \\\\le 32$); then `m` lines, each a word followed by `d` floats (words are given in lexicographic order, all lowercase and distinct); then a line `Q` (number of queries, $1 \\\\le Q \\\\le 30$); then `Q` query lines, each of the form `nn w k` or `analogy a b c k` ($1 \\\\le k \\\\le 10$, and $k$ never exceeds the number of candidates of that query).\n\n**Output**: for each query, `k` lines, each \"word similarity\" (similarity to 4 decimal places); queries are printed one after another with no blank lines in between.",
+   "editable": [
+    "word-analogy.py"
+   ],
+   "focus": {
+    "file": "word-analogy.py",
+    "symbol": "run_queries"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "9 2\napple -1.0 0.0\nbanana -0.8 0.1\ncat 0.0 1.0\ndog 0.1 0.9\nfish 0.2 0.8\nking 5.0 1.0\nman 4.0 1.0\nqueen 5.0 2.0\nwoman 4.0 2.0\n2\nnn king 3\nanalogy man woman king 2\n",
+      "output": "man 0.9989\nqueen 0.9833\nwoman 0.9648\nqueen 1.0000\nfish 0.5855\n",
+      "hidden": false
+     },
+     {
+      "input": "5 2\naa 1.0 0.0\nab 1.0 0.0\ncc 0.0 1.0\ndd 0.5 0.5\nee 0.5 0.5\n2\nnn aa 4\nanalogy aa cc dd 2\n",
+      "output": "ab 1.0000\ndd 0.7071\nee 0.7071\ncc 0.0000\nee 0.4472\nab -0.3162\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先给每个向量把模长缓存一次；两类查询只差「目标向量」和「排除集合」——最近邻的目标是查询词自身、排除它自己；类比的目标是 v_b − v_a + v_c，且 a、b、c 三个词都要从候选里剔除。",
+    "排序键写成 (−相似度, 词表下标)：Python 元组排序一步实现「从大到小 + 并列按词表序」，不用自己写比较器。",
+    "伪代码：for i not in exclude: cand.append((cos(vecs[i], target), i))；cand.sort() 后取前 k 个，输出 (words[i], 相似度)。自查：类比查询里先用一个已知满足 v_b − v_a + v_c = v_x 的词组（比如 man/woman/king/queen），看它是不是排第一。"
+   ],
+   "knowledge": [
+    {
+     "label": "词向量与 word2vec（讲义）",
+     "href": "/courses/cs224n/learn/word-vectors"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cs224n/learn/guide"
+    }
+   ],
+   "tags": [
+    "词向量",
+    "余弦相似度",
+    "类比",
+    "最近邻"
+   ]
+  },
+  {
+   "id": "skipgram-neg",
+   "title": "第 3 题：Skip-Gram 负采样损失与解析梯度",
+   "titleEn": "Task 3: Skip-Gram Negative-Sampling Loss and Analytic Gradients",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现 word2vec 训练一步的核心数学（官方 Assignment 2 手推公式的数值版，讲义《词向量与 word2vec》）：给定中心词向量 $v_c$、真实外词向量 $u_o$ 与 $K$ 个负例向量 $u_{w_1}, \\\\ldots, u_{w_K}$，计算负采样损失及其梯度。\n\n损失定义（与官方 handout 的负采样损失一致）：\n$$J = -\\\\log \\\\sigma(u_o^{\\\\top} v_c) - \\\\sum_{s=1}^{K} \\\\log \\\\sigma(-u_{w_s}^{\\\\top} v_c)$$\n其中 $\\\\sigma(x) = \\\\frac{1}{1 + e^{-x}}$ 是 sigmoid 函数。三个解析梯度为：\n$$\\\\frac{\\\\partial J}{\\\\partial v_c} = (\\\\sigma(u_o^{\\\\top} v_c) - 1)\\\\, u_o + \\\\sum_{s=1}^{K} \\\\sigma(u_{w_s}^{\\\\top} v_c)\\\\, u_{w_s}$$\n$$\\\\frac{\\\\partial J}{\\\\partial u_o} = (\\\\sigma(u_o^{\\\\top} v_c) - 1)\\\\, v_c \\\\qquad \\\\frac{\\\\partial J}{\\\\partial u_{w_s}} = \\\\sigma(u_{w_s}^{\\\\top} v_c)\\\\, v_c$$\n\n**输入**：第 1 行 `d K`（维度、负例数；$1 \\\\le d \\\\le 16$，$1 \\\\le K \\\\le 10$）；第 2 行 $v_c$（`d` 个浮点数）；第 3 行 $u_o$；接下来 `K` 行每行一个负例向量 $u_{w_s}$。所有分量绝对值不超过 3。\n\n**输出**：第 1 行损失 $J$；第 2 行 $\\\\frac{\\\\partial J}{\\\\partial v_c}$（`d` 个数）；第 3 行 $\\\\frac{\\\\partial J}{\\\\partial u_o}$；接下来 `K` 行，第 $s$ 行是 $\\\\frac{\\\\partial J}{\\\\partial u_{w_s}}$。全部保留 4 位小数。",
+   "statementEn": "Implement the core mathematics of one word2vec training step (the numerical version of the official Assignment 2 derivation; see the lecture note on word vectors): given the center vector $v_c$, the true outside vector $u_o$ and $K$ negative-sample vectors $u_{w_1}, \\\\ldots, u_{w_K}$, compute the negative-sampling loss and its gradients.\n\nThe loss (same as the official handout's negative sampling loss):\n$$J = -\\\\log \\\\sigma(u_o^{\\\\top} v_c) - \\\\sum_{s=1}^{K} \\\\log \\\\sigma(-u_{w_s}^{\\\\top} v_c)$$\nwhere $\\\\sigma(x) = \\\\frac{1}{1 + e^{-x}}$ is the sigmoid function. The three analytic gradients are:\n$$\\\\frac{\\\\partial J}{\\\\partial v_c} = (\\\\sigma(u_o^{\\\\top} v_c) - 1)\\\\, u_o + \\\\sum_{s=1}^{K} \\\\sigma(u_{w_s}^{\\\\top} v_c)\\\\, u_{w_s}$$\n$$\\\\frac{\\\\partial J}{\\\\partial u_o} = (\\\\sigma(u_o^{\\\\top} v_c) - 1)\\\\, v_c \\\\qquad \\\\frac{\\\\partial J}{\\\\partial u_{w_s}} = \\\\sigma(u_{w_s}^{\\\\top} v_c)\\\\, v_c$$\n\n**Input**: line 1 `d K` (dimension and number of negatives; $1 \\\\le d \\\\le 16$, $1 \\\\le K \\\\le 10$); line 2 is $v_c$ (`d` floats); line 3 is $u_o$; then `K` lines, one negative vector $u_{w_s}$ per line. All components have absolute value at most 3.\n\n**Output**: line 1 is the loss $J$; line 2 is $\\\\frac{\\\\partial J}{\\\\partial v_c}$ (`d` numbers); line 3 is $\\\\frac{\\\\partial J}{\\\\partial u_o}$; then `K` lines, line $s$ being $\\\\frac{\\\\partial J}{\\\\partial u_{w_s}}$. All to 4 decimal places.",
+   "editable": [
+    "skipgram-neg.py"
+   ],
+   "focus": {
+    "file": "skipgram-neg.py",
+    "symbol": "neg_sampling"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4 2\n-0.143 0.179 1.273 -0.103\n0.024 0.262 -0.946 0.036\n0.390 0.879 -1.218 -0.590\n-1.228 0.929 0.580 -1.374\n",
+      "output": "3.1389\n-0.8889 0.6934 0.9257 -1.2065\n0.1090 -0.1364 -0.9702 0.0785\n-0.0286 0.0357 0.2542 -0.0206\n-0.1104 0.1383 0.9832 -0.0796\n",
+      "hidden": false
+     },
+     {
+      "input": "8 4\n-0.076 0.472 0.499 -1.072 -1.467 -0.376 -0.678 0.931\n0.572 0.304 0.175 0.484 -1.064 -0.180 -1.013 1.218\n-1.324 0.956 -1.276 0.561 -0.489 -0.286 1.027 -1.444\n-1.318 1.245 0.027 -1.227 1.461 1.340 -1.162 -0.230\n-1.095 -0.562 0.364 -1.009 0.591 -1.346 -0.986 0.947\n-0.298 -0.243 0.288 -0.070 -0.346 -1.409 0.679 1.402\n",
+      "output": "5.3512\n-2.0918 -0.0076 0.4238 -1.5200 0.9219 -1.8409 -0.6832 1.7437\n0.0032 -0.0200 -0.0211 0.0454 0.0622 0.0159 0.0287 -0.0395\n-0.0099 0.0613 0.0648 -0.1392 -0.1905 -0.0488 -0.0881 0.1209\n-0.0369 0.2293 0.2424 -0.5208 -0.7127 -0.1827 -0.3294 0.4523\n-0.0689 0.4278 0.4523 -0.9717 -1.3297 -0.3408 -0.6145 0.8439\n-0.0670 0.4162 0.4400 -0.9452 -1.2935 -0.3315 -0.5978 0.8209\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "方向：前向先算三个标量——x_o = u_o·v_c 与每个负例的 x_s = u_s·v_c；J 和三个梯度全部由 σ(x_o)、σ(x_s) 组装，别对每个分量重复算 sigmoid。",
+    "关键一步：σ(−x) = 1 − σ(x)，于是 ∂J/∂u_o = −σ(−x_o)·v_c = (σ(x_o) − 1)·v_c；负例对 v_c 的贡献逐个累加：dv += σ(x_s)·u_s。",
+    "伪代码：coef_o = σ(x_o) − 1；du_o = [coef_o·v_c[j]]；du_s = [σ(x_s)·v_c[j]]；dv[j] = coef_o·u_o[j] + Σ_s σ(x_s)·u_s[j]。自查：对某分量做中心差分 (J(x+h) − J(x−h))/(2h)，与解析梯度的差应在 1e-6 内。"
+   ],
+   "knowledge": [
+    {
+     "label": "词向量与 word2vec（讲义）",
+     "href": "/courses/cs224n/learn/word-vectors"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cs224n/learn/guide"
+    }
+   ],
+   "tags": [
+    "word2vec",
+    "负采样",
+    "sigmoid",
+    "梯度"
+   ]
+  }
+ ]
+}

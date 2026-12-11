@@ -1,17 +1,21 @@
 {
  "format": "hiana-course@1",
  "slug": "cs161",
- "title": "UCB CS161: Computer Security",
+ "title": "UCB CS161：计算机安全（Computer Security）",
  "category": "计算机系统安全",
  "provider": "UC Berkeley",
- "instructors": [],
+ "instructors": [
+  "David Wagner",
+  "Nicholas Weaver",
+  "Peyrin Kao"
+ ],
  "language": "C, Go",
  "prerequisites": "CS61A, CS61B, CS61C",
  "difficulty": 5,
  "hours": "150 小时",
- "summary": "伯克利的计算机系统安全课程，课程内容分为5个部分：",
+ "summary": "伯克利计算机安全课程：安全原则、内存安全（x86 栈布局、缓冲区溢出与缓解）、现代密码学（对称/公钥、哈希、MAC、签名与 PKI）、Web 安全（SQL 注入、XSS、CSRF、同源策略）、网络安全（TCP/IP、DNS/BGP、TLS、防火墙与 DoS）五大单元。",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "介绍文字 © csdiy.wiki，MIT 许可；讲义为官方教材原文（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0），中文翻译 海纳协会（非官方机器翻译，仅供本校学习）；视频：B 站中英字幕转载与官方 YouTube 录像",
  "intro": {
   "community": "## 课程简介\n\n伯克利的计算机系统安全课程，课程内容分为5个部分：\n\n- Security principles: how to design a secure system\n- Memory safety: buffer overflow attack\n- Cryptography: symmetric encryption, asymmetric encryption, MAC, digital signature .........\n- Web: SQL-injection, XSS, XSRF .......\n- Networking: attacks for each layer\n\n这门课让我印象最为深刻的部分是 Project2，让你用 Go 语言设计和实现一个安全的文件分享系统。我花了整整三天才完成了这个非常虐的 Project，总代码量超过 3k 行。这样密集型的开发过程，能极大地锻炼你设计和实现一个安全系统的能力。\n\n2020 年夏季学期的版本开源了课程录影，大家可以在下面的课程网站链接里找到。\n\n## 课程资源\n\n- 课程网站：<https://su20.cs161.org/>\n- 课程视频：参见课程网站\n- 课程教材：<https://textbook.cs161.org/>\n- 课程作业：7 个在线 HW + 3 个 Lab + 3 个 Project\n\n## 资源汇总\n\n@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/UCB-CS161 - GitHub](https://github.com/PKUFlyingPig/UCB-CS161) 中。\n",
   "communitySource": {
@@ -22,21 +26,2058 @@
  },
  "links": [
   {
-   "kind": "website",
-   "label": "课程网站",
-   "url": "https://cs161.org/"
-  },
-  {
-   "kind": "website",
-   "label": "网站",
-   "url": "https://su20.cs161.org/"
-  },
-  {
    "kind": "textbook",
-   "label": "教材",
+   "label": "官方教材",
    "url": "https://textbook.cs161.org/"
+  },
+  {
+   "kind": "website",
+   "label": "课程网站（2026 秋）",
+   "url": "https://fa26.cs161.org/"
+  },
+  {
+   "kind": "repo",
+   "label": "教材源仓库",
+   "url": "https://github.com/cs161-staff/textbook"
   }
  ],
- "modules": [],
- "titleEn": "Computer Security"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "官方教材（英文）",
+       "url": "https://textbook.cs161.org/"
+      },
+      {
+       "kind": "website",
+       "label": "课程网站（2026 秋）",
+       "url": "https://fa26.cs161.org/"
+      },
+      {
+       "kind": "repo",
+       "label": "教材源仓库",
+       "url": "https://github.com/cs161-staff/textbook"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "principles",
+   "title": "第一单元：安全原则",
+   "items": [
+    {
+     "id": "sec-principles",
+     "kind": "lecture",
+     "title": "安全原则",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-principles",
+       "title": "安全原则"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 1 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=9gzmFcPmpbY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/principles/principles.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-sec-econ",
+       "type": "choice",
+       "origin": "official",
+       "title": "安全经济学",
+       "prompt": "教材说「没有系统对一切攻击都 100% 安全」，部署防御时应遵循什么原则？",
+       "options": [
+        "防御的预期收益应与攻击的预期成本相称（1 美元的东西不必配 100 美元的锁）",
+        "一律用最贵最安全的方案",
+        "只防脚本小子，不防有资源的攻击者",
+        "安全是产品的事，与应用开发者无关"
+       ],
+       "answer": 0,
+       "explain": "安全是经济学：防御要花成本，防住的损失应与攻击者花 60 美元撬 1 美元锁的权衡相称（教材 1.1 节）。"
+      },
+      {
+       "id": "q-sec-tcb",
+       "type": "choice",
+       "origin": "official",
+       "title": "最小权限与可信计算基",
+       "prompt": "关于可信计算基（TCB），下列说法哪个是对的？",
+       "options": [
+        "TCB 越大越安全，代码越多越可靠",
+        "应把尽可能多的代码移出 TCB，保持 TCB 小而简单",
+        "TCB 只包括硬件，不包括软件",
+        "最小权限原则要求 TCB 拥有全部权限"
+       ],
+       "answer": 1,
+       "explain": "行业平均缺陷率约每千行 1—5 个，TCB 越小缺陷越少；最小权限（least privilege）也要求每个模块只保留必需的权限（教材 1.7 节）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "title": "第二单元：内存安全",
+   "items": [
+    {
+     "id": "sec-x86",
+     "kind": "lecture",
+     "title": "x86 汇编与调用栈",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-x86",
+       "title": "x86 汇编与调用栈"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 2 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=Nk_nKhXT-vQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/memory-safety/x86.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-x86-hex",
+       "type": "text",
+       "origin": "official",
+       "title": "二进制转十六进制（官方理解检查）",
+       "prompt": "把二进制串 `0b1100000101100001` 转换成十六进制（带 `0x` 前缀）。",
+       "answer": [
+        "0xC161"
+       ],
+       "explain": "每 4 位查一次表：1100→C，0001→1，0110→6，0001→1，得 `0xC161`（教材 2.1 节官方答案）。"
+      },
+      {
+       "id": "q-x86-64bit",
+       "type": "text",
+       "origin": "official",
+       "title": "64 位地址空间（官方理解检查）",
+       "prompt": "64 位系统的地址空间有多少字节？（写成 2 的幂，如 `2^32`）",
+       "answer": [
+        "2^64",
+        "2**64",
+        "2 ^ 64"
+       ],
+       "explain": "地址 64 位，共 $$2^{64}$$ 字节（教材 2.3 节官方答案）。"
+      },
+      {
+       "id": "q-x86-regs",
+       "type": "choice",
+       "origin": "official",
+       "title": "寄存器指向哪一段内存",
+       "prompt": "x86 的 `_eip`、`_ebp`、`_esp` 分别指向 C 内存布局的哪一段？",
+       "options": [
+        "都在栈上",
+        "eip 指向代码段（存指令）；ebp 和 esp 指向栈",
+        "eip 在堆上，ebp 和 esp 在静态区",
+        "eip 指向静态区，ebp 和 esp 指向堆"
+       ],
+       "answer": 1,
+       "explain": "eip 是指令指针，指向代码段里的下一条指令；ebp 是帧指针、esp 是栈指针，都指向栈（教材 2.3、2.5 节官方答案）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-vulns",
+     "kind": "lecture",
+     "title": "内存安全漏洞",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "sec-vulns",
+       "title": "内存安全漏洞"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 3 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=M_pKOL8GG_E"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/memory-safety/vulnerabilities.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-vuln-ra",
+       "type": "choice",
+       "origin": "official",
+       "title": "缓冲区溢出的目标",
+       "prompt": "栈缓冲区溢出攻击最经典的目标是什么？",
+       "options": [
+        "覆盖代码段的指令",
+        "覆盖栈上保存的返回地址，让程序跳到攻击者的代码",
+        "覆盖堆上的全局变量",
+        "把 esp 改成 0"
+       ],
+       "answer": 1,
+       "explain": "调用者的返回地址存在栈帧里、位于局部缓冲区之后，越界写能覆盖它，函数返回时 eip 就跳到攻击者指定的地址（教材 3.6 节）。"
+      },
+      {
+       "id": "q-vuln-fmtstr",
+       "type": "choice",
+       "origin": "review",
+       "title": "格式化字符串漏洞",
+       "prompt": "`printf(user_input)` 为什么危险？",
+       "options": [
+        "printf 有内存泄漏 bug",
+        "用户输入里的 %s、%n 会按栈上的随机数据解释，可用于读内存和写内存",
+        "字符串太长会段错误，仅此而已",
+        "只有中文输入才有问题"
+       ],
+       "answer": 1,
+       "explain": "格式化字符串漏洞让攻击者控制格式串：`%x` 泄露栈数据，`%n` 向参数指向的地址写入——直接变成任意写原语（教材 3.10 节）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-mitigations",
+     "kind": "lecture",
+     "title": "内存安全漏洞的缓解措施",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "sec-mitigations",
+       "title": "内存安全漏洞的缓解措施"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 5 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=xzsESLGJBc4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/memory-safety/mitigations.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-mit-stack",
+       "type": "choice",
+       "origin": "official",
+       "title": "三类缓解措施",
+       "prompt": "栈金丝雀（canary）、DEP/NX、ASLR 分别防住攻击的哪一步？",
+       "options": [
+        "都能阻止溢出本身发生",
+        "canary 察觉返回地址被改写；DEP 让注入的 shellcode 不可执行；ASLR 让攻击者猜不到代码和栈的地址",
+        "canary 让栈不可执行，DEP 随机化地址，ASLR 察觉溢出",
+        "三者只是名字不同，是一回事"
+       ],
+       "answer": 1,
+       "explain": "现代系统把三种防御叠加使用（纵深防御）：没有任何一层单独能挡住所有攻击，教材 4 章还讲了绕过手段（泄露 canary、ROP、暴力猜地址）。"
+      },
+      {
+       "id": "q-mit-rop",
+       "type": "choice",
+       "origin": "official",
+       "title": "绕过 DEP",
+       "prompt": "DEP 生效（栈不可执行）后，攻击者最经典的绕过手法是什么？",
+       "options": [
+        "放弃攻击",
+        "ROP：把返回地址串成一段段已存在代码（如 libc 里的 gadget）拼出想要的逻辑",
+        "把 shellcode 加密",
+        "改用堆溢出就不受 DEP 限制"
+       ],
+       "answer": 1,
+       "explain": "返回导向编程（ROP）不注入新代码，只复用已有代码段里的指令片段；教材 4.7—4.8 节讲了 return-into-libc 与 ROP 链。"
+      }
+     ]
+    },
+    {
+     "id": "lab1-memory",
+     "kind": "lab",
+     "title": "实验 1：内存安全编程（C）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lab1-memory",
+       "title": "实验 1：内存安全编程（C）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "crypto",
+   "title": "第三单元：现代密码学",
+   "items": [
+    {
+     "id": "sec-crypto-intro",
+     "kind": "lecture",
+     "title": "密码学概述",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-crypto-intro",
+       "title": "密码学概述"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=6"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/intro.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-crypto-cia",
+       "type": "choice",
+       "origin": "official",
+       "title": "C-I-A 三性",
+       "prompt": "密码学里机密性、完整性、认证性之外的第三种基本防御目标「可用性」对应什么攻击？",
+       "options": [
+        "窃听",
+        "篡改",
+        "拒绝服务（DoS）",
+        "伪装"
+       ],
+       "answer": 2,
+       "explain": "可用性（availability）被拒绝服务攻击破坏；密码学本身防不了 DoS，需要别的防御（教材 5.1—5.2 节）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-symmetric",
+     "kind": "lecture",
+     "title": "对称加密",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "sec-symmetric",
+       "title": "对称加密"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 12 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=TPdKPuhAzW4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/symmetric.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-sym-otp",
+       "type": "choice",
+       "origin": "official",
+       "title": "一次一密",
+       "prompt": "一次一密（one-time pad）为什么在实践中几乎不可用？",
+       "options": [
+        "它不安全",
+        "密钥和消息等长且只能用一次，安全地分发 n 位密钥的信道本可直接用来传 n 位消息",
+        "加解密太慢",
+        "只能加密英文"
+       ],
+       "answer": 1,
+       "explain": "教材 6 章的原始论证：若有安全信道能传与消息等长的一次性密钥，不如直接用它传消息；这正是引出流密码与分组密码的动机。"
+      },
+      {
+       "id": "q-sym-ctr-flip",
+       "type": "choice",
+       "origin": "official",
+       "title": "CTR 模式的字节翻转",
+       "prompt": "CTR 模式加密后，攻击者把密文第 i 字节翻转，解密出的明文会怎样？",
+       "options": [
+        "整块损坏，攻击者无法控制",
+        "恰好第 i 个明文字节被翻转成可控的差值",
+        "解密直接失败报警",
+        "所有后续字节全部错位"
+       ],
+       "answer": 1,
+       "explain": "CTR 是流式异或：C_i = P_i xor KS_i，翻转 C_i 就是翻转 P_i。所以 CTR 必须配合 MAC 认证（教材 6.5 节）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-hashes",
+     "kind": "lecture",
+     "title": "密码学哈希",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-hashes",
+       "title": "密码学哈希"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 7 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=PZAXOZySk8I"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/hashes.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-hash-props",
+       "type": "choice",
+       "origin": "official",
+       "title": "密码学哈希的三个性质",
+       "prompt": "密码学哈希函数要求满足哪三条性质？",
+       "options": [
+        "压缩、可逆、快速",
+        "抗原像、抗第二原像、抗碰撞",
+        "抗碰撞、加密、签名",
+        "确定性、可逆、雪崩效应"
+       ],
+       "answer": 1,
+       "explain": "抗原像（给 h 找不到 x）、抗第二原像（给 x1 找不到 x2 同哈希）、抗碰撞（找不到任意一对碰撞）；教材 7 章还强调哈希本身没有密钥、不提供认证。"
+      }
+     ]
+    },
+    {
+     "id": "sec-macs",
+     "kind": "lecture",
+     "title": "消息认证码",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-macs",
+       "title": "消息认证码"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 8 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=XuB2JzQTjak"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/macs.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-mac-why",
+       "type": "choice",
+       "origin": "official",
+       "title": "MAC 防的是什么",
+       "prompt": "对称加密已经保证机密性，为什么还需要消息认证码（MAC）？",
+       "options": [
+        "MAC 让加密更快",
+        "加密不保证完整性和认证性：攻击者可以翻转密文字节篡改消息，MAC 让收发双方能检测篡改",
+        "MAC 用来交换密钥",
+        "MAC 代替加密即可"
+       ],
+       "answer": 1,
+       "explain": "没有认证的加密面对主动攻击者不安全（教材 8 章：Mallory 篡改、重放、伪造都要靠 MAC 挡）；带认证的加密合称 AEAD。"
+      }
+     ]
+    },
+    {
+     "id": "sec-prng",
+     "kind": "lecture",
+     "title": "伪随机数生成器",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-prng",
+       "title": "伪随机数生成器"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=10"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/prng.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-prng-props",
+       "type": "choice",
+       "origin": "review",
+       "title": "伪随机数生成器",
+       "prompt": "安全用途的伪随机数生成器（CSPRNG）的核心要求是什么？",
+       "options": [
+        "输出必须真随机",
+        "确定性的算法从短种子生成统计上不可预测的输出，且攻击者拿到部分输出推不出后续",
+        "速度必须比密码学哈希快",
+        "种子可以公开"
+       ],
+       "answer": 1,
+       "explain": "PRNG 确定性但不可预测（下一个比特不可预测）；密钥、nonce、canary 都靠它。种子必须来自高熵源（教材 9 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-keyexchange",
+     "kind": "lecture",
+     "title": "Diffie-Hellman 密钥交换",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-keyexchange",
+       "title": "Diffie-Hellman 密钥交换"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 15 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=ByK63-M7KJs"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/key-exchange.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-pubkey",
+     "kind": "lecture",
+     "title": "公钥加密",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "sec-pubkey",
+       "title": "公钥加密"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 15 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=ByK63-M7KJs"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/public-key.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-rsa-trap",
+       "type": "choice",
+       "origin": "official",
+       "title": "陷门函数",
+       "prompt": "RSA 依赖的「陷门单向函数」指什么？",
+       "options": [
+        "一个方向容易计算，没有额外信息时反方向不可行，但有陷门（私钥）就容易",
+        "两个方向都容易",
+        "两个方向都不可行",
+        "量子计算机算得特别快的函数"
+       ],
+       "answer": 0,
+       "explain": "公钥密码的基石：正方向（加密/验证）人人可算，反方向（解密/伪造）没有私钥不可行（教材 11 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-signatures",
+     "kind": "lecture",
+     "title": "数字签名",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-signatures",
+       "title": "数字签名"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 9 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=NqPES5fFafM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/signatures.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-sig-vs-mac",
+       "type": "choice",
+       "origin": "official",
+       "title": "签名与 MAC 的区别",
+       "prompt": "数字签名比 MAC 多出来的关键能力是什么？",
+       "options": [
+        "更快",
+        "不可抵赖性（non-repudiation）：第三方能验证签名者身份，MAC 只有共享密钥的双方能验",
+        "签名不用哈希",
+        "签名只能用于文件"
+       ],
+       "answer": 1,
+       "explain": "MAC 的验证能力随密钥共享扩散，任何持有密钥的人都能伪造，无法向第三方证明来源；签名用私钥签、公钥验（教材 12 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-certificates",
+     "kind": "lecture",
+     "title": "证书与公钥基础设施",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "sec-certificates",
+       "title": "证书与公钥基础设施"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 10 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=sCpAPMTBR6o"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/certificates.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-cert-ca",
+       "type": "choice",
+       "origin": "official",
+       "title": "证书解决什么问题",
+       "prompt": "TLS 里证书（certificate）与证书颁发机构（CA）解决的核心问题是什么？",
+       "options": [
+        "加密数据",
+        "把公钥和域名绑定，并给这个绑定做签名背书，防止中间人替换公钥",
+        "压缩传输内容",
+        "防止 DoS"
+       ],
+       "answer": 1,
+       "explain": "没有证书，攻击者可在 Diffie-Hellman 时插入自己的公钥做中间人；CA 的签名链让浏览器能验证「这个公钥确实属于该网站」（教材 13 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-passwords",
+     "kind": "lecture",
+     "title": "口令安全",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-passwords",
+       "title": "口令安全"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=12"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/passwords.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-pw-salt",
+       "type": "choice",
+       "origin": "official",
+       "title": "口令存储",
+       "prompt": "服务器存用户口令的正确做法是什么？",
+       "options": [
+        "明文存数据库方便找回",
+        "用慢哈希（bcrypt 等）加盐后存哈希值",
+        "可逆加密存口令",
+        "MD5 哈希就足够"
+       ],
+       "answer": 1,
+       "explain": "加盐挡住彩虹表预计算，慢哈希让离线暴力破解每个口令都代价高昂（教材 14 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-casestudies",
+     "kind": "lecture",
+     "title": "案例研究",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-casestudies",
+       "title": "案例研究"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=12"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/case-studies.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-bitcoin",
+     "kind": "lecture",
+     "title": "比特币：去中心化",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sec-bitcoin",
+       "title": "比特币：去中心化"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=27"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/crypto/bitcoin.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lab2-crypto",
+     "kind": "lab",
+     "title": "实验 2：现代密码学编程（Python）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lab2-crypto",
+       "title": "实验 2：现代密码学编程（Python）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "title": "第四单元：Web 安全",
+   "items": [
+    {
+     "id": "sec-web-intro",
+     "kind": "lecture",
+     "title": "Web 安全概述",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-web-intro",
+       "title": "Web 安全概述"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 23 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=Uox_lSq0jxM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/intro.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-sqli",
+     "kind": "lecture",
+     "title": "SQL 注入",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-sqli",
+       "title": "SQL 注入"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 24 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=6riZN8EOdLU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/sqli.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-sqli-def",
+       "type": "choice",
+       "origin": "official",
+       "title": "SQL 注入的防法",
+       "prompt": "防御 SQL 注入的根本手段是什么？",
+       "options": [
+        "过滤单引号",
+        "参数化查询（prepared statement）：代码与数据彻底分离",
+        "数据库改名",
+        "把 SQL 拼接隐藏在前端"
+       ],
+       "answer": 1,
+       "explain": "任何基于黑名单过滤的方案都能被绕过；参数化查询让用户输入永远只当数据、不当 SQL 代码解释（教材 17 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-xss",
+     "kind": "lecture",
+     "title": "跨站脚本攻击（XSS）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-xss",
+       "title": "跨站脚本攻击（XSS）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 25 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=dg8a95IQ9vI"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/xss.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-xss-def",
+       "type": "choice",
+       "origin": "official",
+       "title": "XSS 的防法",
+       "prompt": "防御 XSS 的根本原则是什么？",
+       "options": [
+        "禁止用户输入任何字符",
+        "输出编码（escaping）：把不可信数据放进 HTML 前按上下文转义",
+        "只用 POST 不用 GET",
+        "把输入长度限制到 10"
+       ],
+       "answer": 1,
+       "explain": "XSS 是「不可信数据被浏览器当代码执行」；按输出上下文（HTML 体、属性、JS、URL）转义是根本，CSP 是第二层（教材 22 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-csrf",
+     "kind": "lecture",
+     "title": "跨站请求伪造（CSRF）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-csrf",
+       "title": "跨站请求伪造（CSRF）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 26 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=JEuOpwtr2bk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/csrf.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-csrf-def",
+       "type": "choice",
+       "origin": "official",
+       "title": "CSRF 的原理",
+       "prompt": "CSRF 攻击能成立的前提是什么？",
+       "options": [
+        "服务器被入侵",
+        "浏览器会自动带上 Cookie：受害者已登录的网站上，恶意页面能让请求自动携带受害者凭证发出",
+        "密码太弱",
+        "网络被窃听"
+       ],
+       "answer": 1,
+       "explain": "防法包括 CSRF token（攻击者跨站拿不到）、SameSite Cookie；教材 21 章从「浏览器自动附带凭证」讲起。"
+      }
+     ]
+    },
+    {
+     "id": "sec-cookies",
+     "kind": "lecture",
+     "title": "Cookie 与会话",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-cookies",
+       "title": "Cookie 与会话"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 26 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=JEuOpwtr2bk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/cookies.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-sop",
+     "kind": "lecture",
+     "title": "同源策略",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "sec-sop",
+       "title": "同源策略"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 23 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=Uox_lSq0jxM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/sop.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-captchas",
+     "kind": "lecture",
+     "title": "验证码",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "sec-captchas",
+       "title": "验证码"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=16"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/captchas.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-ui-attacks",
+     "kind": "lecture",
+     "title": "用户界面攻击",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "sec-ui-attacks",
+       "title": "用户界面攻击"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 27 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=NAJ1k84YydQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/web/ui-attacks.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lab3-web",
+     "kind": "lab",
+     "title": "实验 3：Web 与协议安全编程（Python）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab3-web",
+       "title": "实验 3：Web 与协议安全编程（Python）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "title": "第五单元：网络安全",
+   "items": [
+    {
+     "id": "sec-net-intro",
+     "kind": "lecture",
+     "title": "网络与威胁模型概述",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-net-intro",
+       "title": "网络与威胁模型概述"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 16 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=tH4nfPz7XKc"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/intro.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-net-adv",
+       "type": "choice",
+       "origin": "official",
+       "title": "攻击者模型",
+       "prompt": "按教材分类，「能观察但一般不能修改」网络流量的攻击者叫什么？",
+       "options": [
+        "off-path（离路）",
+        "on-path（在路上）",
+        "man-in-the-middle（中间人）",
+        "insider（内部人员）"
+       ],
+       "answer": 1,
+       "explain": "off-path 连流量都看不到；on-path 能看到并可注入/篡改（如 ARP 欺骗后升级为 MITM）；MITM 能完整重写双向流量（教材 25 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-transport",
+     "kind": "lecture",
+     "title": "传输层：TCP 与 UDP",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-transport",
+       "title": "传输层：TCP 与 UDP"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 17 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=JHAhJOIqAj4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/transport.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-arp",
+     "kind": "lecture",
+     "title": "ARP 欺骗",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-arp",
+       "title": "ARP 欺骗"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 17 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=JHAhJOIqAj4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/arp.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-arp-mitm",
+       "type": "choice",
+       "origin": "official",
+       "title": "ARP 欺骗的效果（官方理解检查）",
+       "prompt": "Mallory 对同一局域网内的受害者发起 ARP 欺骗后，她成为哪类攻击者？",
+       "options": [
+        "off-path",
+        "on-path",
+        "中间人（man-in-the-middle）：可收发双方消息、篡改后再转发",
+        "她拿不到任何流量"
+       ],
+       "answer": 2,
+       "explain": "教材官方答案：ARP 欺骗让 Mallory 冒充网关与受害者通信，升级为 MITM。"
+      }
+     ]
+    },
+    {
+     "id": "sec-dhcp",
+     "kind": "lecture",
+     "title": "DHCP 与 NAT",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-dhcp",
+       "title": "DHCP 与 NAT"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=18"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/dhcp.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dhcp-bcast",
+       "type": "choice",
+       "origin": "official",
+       "title": "DHCP discover 为什么广播（官方理解检查）",
+       "prompt": "DHCP 的 client discover 报文为什么必须广播发出？",
+       "options": [
+        "广播省带宽",
+        "客户端此时根本不知道服务器在哪里（甚至还没有 IP）",
+        "协议规定的仪式，没有理由",
+        "单播会被防火墙拦"
+       ],
+       "answer": 1,
+       "explain": "教材官方答案：DHCP 之前客户端不知道服务器位置，也没有 IP，只能广播找服务器。"
+      }
+     ]
+    },
+    {
+     "id": "sec-dns",
+     "kind": "lecture",
+     "title": "域名系统（DNS）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-dns",
+       "title": "域名系统（DNS）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=21"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/dns.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dns-sport",
+       "type": "choice",
+       "origin": "official",
+       "title": "源端口随机化（官方理解检查）",
+       "prompt": "DNS 查询把源端口随机化，对「在路上」的攻击者额外增加了多少安全？",
+       "options": [
+        "大幅增加：要猜 16 位端口",
+        "没有任何增加：在路上攻击者看得见源端口",
+        "把查询加密了",
+        "防住了离路攻击者的缓存投毒"
+       ],
+       "answer": 1,
+       "explain": "教材官方答案：源端口随机化只增加离路攻击者的猜测空间（对在路上攻击者无增益）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-dnssec",
+     "kind": "lecture",
+     "title": "DNSSEC",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-dnssec",
+       "title": "DNSSEC"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=22"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/dnssec.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dnssec-conf",
+       "type": "choice",
+       "origin": "official",
+       "title": "DNSSEC 不提供什么（官方理解检查）",
+       "prompt": "DNSSEC 为什么不关心机密性？",
+       "options": [
+        "疏忽，后来补上了",
+        "DNS 响应不含敏感数据，任何人本来就能查询；DNSSEC 只补完整性与认证性",
+        "机密性太贵",
+        "机密性会破坏 DNS 缓存"
+       ],
+       "answer": 1,
+       "explain": "教材官方答案：DNS 数据公开可查，DNSSEC 用数字签名补上完整性与认证性，不做加密。"
+      }
+     ]
+    },
+    {
+     "id": "sec-bgp",
+     "kind": "lecture",
+     "title": "BGP 与路由安全",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-bgp",
+       "title": "BGP 与路由安全"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 17 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=JHAhJOIqAj4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/bgp.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-bgp-count",
+       "type": "text",
+       "origin": "official",
+       "title": "子网大小（官方理解检查）",
+       "prompt": "`128.32.131/24` 子网里有多少个地址？（写成 2 的幂，如 `2^8`）",
+       "answer": [
+        "2^8",
+        "2**8",
+        "256",
+        "2 ^ 8"
+       ],
+       "explain": "教材官方答案：前缀 24 位，剩 32−24=8 位主机部分，共 $$2^8$$ 个地址。"
+      }
+     ]
+    },
+    {
+     "id": "sec-tls",
+     "kind": "lecture",
+     "title": "传输层安全（TLS）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-tls",
+       "title": "传输层安全（TLS）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 18 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=0Tu3Oun9S1Y"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/tls.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-tls-what",
+       "type": "choice",
+       "origin": "review",
+       "title": "TLS 靠什么防中间人",
+       "prompt": "TLS 握手中防中间人替换公钥的关键机制是什么？",
+       "options": [
+        "对称加密",
+        "证书：服务器公钥由 CA 签名背书，浏览器内置的根证书可验证",
+        "IP 白名单",
+        "HTTP 头里的口令"
+       ],
+       "answer": 1,
+       "explain": "Diffie-Hellman 本身不认证对端；证书把公钥与域名绑定并由 CA 链签名，浏览器用预置根证书验证（教材 31 章）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-firewalls",
+     "kind": "lecture",
+     "title": "防火墙",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sec-firewalls",
+       "title": "防火墙"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 22 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=FqE9skvXAf0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/firewalls.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-ids",
+     "kind": "lecture",
+     "title": "入侵检测系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-ids",
+       "title": "入侵检测系统"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=24"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 22 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=FqE9skvXAf0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/intrusion-detection.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-ids-abusing",
+     "kind": "lecture",
+     "title": "逃避与滥用入侵检测",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sec-ids-abusing",
+       "title": "逃避与滥用入侵检测"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=24"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/abusing-intrusion-detection.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-dos",
+     "kind": "lecture",
+     "title": "拒绝服务攻击（DoS）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-dos",
+       "title": "拒绝服务攻击（DoS）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 19 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=KnBQVH2KfDE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/dos.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dos-amp",
+       "type": "choice",
+       "origin": "official",
+       "title": "放大攻击",
+       "prompt": "DoS 放大攻击（amplification）为什么用 UDP 协议（如 DNS）效果好？",
+       "options": [
+        "UDP 更快",
+        "UDP 无握手、源地址可伪造：小请求伪装成受害者 IP 发出，长响应涌向受害者",
+        "UDP 加密了",
+        "DNS 响应必须很大"
+       ],
+       "answer": 1,
+       "explain": "IP 源地址伪造 + 请求小响应大 = 放大；教材 34 章用 DNS/NTP 放大举例，防御靠入口过滤（BCP 38）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-malware",
+     "kind": "lecture",
+     "title": "恶意软件",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sec-malware",
+       "title": "恶意软件"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=25"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/malware.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-mal-worm",
+       "type": "choice",
+       "origin": "official",
+       "title": "病毒与蠕虫",
+       "prompt": "病毒（virus）和蠕虫（worm）的关键区别是什么？",
+       "options": [
+        "病毒更危险",
+        "蠕虫能自主传播，病毒需要宿主文件/用户动作帮助传播",
+        "蠕虫只感染 Linux",
+        "没有区别"
+       ],
+       "answer": 1,
+       "explain": "教材 38 章：蠕虫无需人类动作即可利用漏洞自我复制（如 Morris worm、WannaCry 借 SMB 漏洞）。"
+      }
+     ]
+    },
+    {
+     "id": "sec-tor",
+     "kind": "lecture",
+     "title": "Tor 与匿名性",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sec-tor",
+       "title": "Tor 与匿名性"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=26"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · CS161 2026 秋 第 19 讲（YouTube）",
+       "url": "https://www.youtube.com/watch?v=KnBQVH2KfDE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/tor.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "sec-wpa",
+     "kind": "lecture",
+     "title": "WPA 与无线安全",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sec-wpa",
+       "title": "WPA 与无线安全"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · CS161 2023 秋（B 站，中英字幕，27 讲全集）",
+       "url": "https://www.bilibili.com/video/BV1YGbceREDs/?p=18"
+      }
+     ],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/network/wpa.html"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（按讲）",
+       "url": "https://cs161.org/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录",
+   "items": [
+    {
+     "id": "sec-glossary",
+     "kind": "reading",
+     "title": "术语表",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sec-glossary",
+       "title": "术语表"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "textbook",
+       "label": "教材原文（英文）",
+       "url": "https://textbook.cs161.org/glossary.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核（改编自官方真题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方考试复习工作纸（fa26）",
+       "url": "https://fa26.cs161.org/"
+      },
+      {
+       "kind": "textbook",
+       "label": "官方教材",
+       "url": "https://textbook.cs161.org/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

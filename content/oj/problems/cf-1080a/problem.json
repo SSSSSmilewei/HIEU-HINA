@@ -1,0 +1,243 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1080a",
+  "title": "Petya and Origami",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1080/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPetya 将要举行一场派对，她要发送大量的邀请函给朋友们。\n\n每一张邀请函需要耗费 2 张红色纸，5 张绿色纸和 8 张蓝色纸。\n\n然而，商店里卖纸是一堆一堆卖的，每一堆有 $k$ 张且只含有红，绿，蓝三种颜色之一的纸，Petya 可以选择买哪种颜色的一堆纸。\n\n现在 Petya 要给 $n$ 名朋友发送邀请函，请问她至少要到商店买几堆纸。\n\n### 输入格式\n\n第一行包含两个整数 $n$ , $k$，意义如上文所述。\n\n### 输出格式\n\n一行一个整数，表示 Petya 至少要买几堆纸。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 5\n\n输出：\n10\n```\n\n**样例 2**\n\n```text\n输入：\n15 6\n\n输出：\n38\n```\n\n### 说明/提示\n\n$1 \\leq n,k \\leq 10^8$",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 5",
+        "output": "10",
+        "hidden": false
+      },
+      {
+        "input": "15 6",
+        "output": "38",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Petya is having a party soon, and he has decided to invite his $n$ friends.\n\nHe wants to make invitations in the form of origami. For each invitation, he needs two red sheets, five green sheets, and eight blue sheets. The store sells an infinite number of notebooks of each color, but each notebook consists of only one color with $k$ sheets. That is, each notebook contains $k$ sheets of either red, green, or blue.\n\nFind the minimum number of notebooks that Petya needs to buy to invite all $n$ of his friends.\n\n### Input\n\nThe first line contains two integers $n$ and $k$ ($1\\leq n, k\\leq 10^8$) — the number of Petya's friends and the number of sheets in each notebook respectively.\n\n### Output\n\nPrint one number — the minimum number of notebooks that Petya needs to buy.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 5\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n15 6\n\nOutput:\n38\n```\n\n### Note\n\nIn the first example, we need $2$ red notebooks, $3$ green notebooks, and $5$ blue notebooks.\n\nIn the second example, we need $5$ red notebooks, $13$ green notebooks, and $20$ blue notebooks.\n"
+}

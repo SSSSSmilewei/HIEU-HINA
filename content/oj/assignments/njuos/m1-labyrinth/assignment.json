@@ -1,0 +1,323 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuos",
+ "id": "m1-labyrinth",
+ "title": "M1 labyrinth：命令行迷宫游戏（显示、版本与错误处理）",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/OS/2026/labs/M1.md",
+ "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+ "item": "lab-m1",
+ "repoDir": "minilab/m1-labyrinth",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "labyrinth",
+   "title": "labyrinth：地图显示、版本信息与全部错误码",
+   "titleEn": "labyrinth: map display, version info and every exit code",
+   "kind": "io",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "easy",
+   "source": "https://jyywiki.cn/OS/2026/labs/M1.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nRogue-like 游戏可以追溯到 1980 年的《Rogue》：在图形界面尚未普及的年代，程序员们用 ASCII 字符在终端上创造了一个充满想象力的世界。命令行终端（Terminal）是用户与 UNIX 系统交互的基本界面，而命令行工具都遵守一组「基本约定」——长短选项、参数别名、退出码。本实验（改编自南京大学《操作系统》课程 2026 春季 MiniLab M1）带你实现一个真正的命令行迷宫游戏后端，练习命令行参数解析与错误处理这两件 UNIX 工具的看家本领。\n\n## 实验要求\n\n实现 `labyrinth_entry` 函数（驱动 `test_labyrinth_hiana.c` 已替你写好 `main`，会把命令行参数原样传给你）。程序的完整命令行接口为：\n\n```text\nlabyrinth [-m|--map FILE] [-p|--player ID] [--move DIRECTION] [--version]\n```\n\n站内判定口径（与官方实验一致，个别含糊处在此明确）：\n\n- `--version` 或 `-V`：输出恰好一行 `Labyrinth Game (hiana-1.0)`，返回 0。若与任何其他参数同时出现，返回 1。\n- 显示命令（带 `--map` 与 `--player`、不带 `--move`）：加载地图并原样打印，返回 0。`--map` 与 `--player` 缺一不可，顺序可交换，长短选项等价（`-m`/`--map`、`-p`/`--player`）。\n- 移动命令（带 `--move DIRECTION`，方向为 `up`/`down`/`left`/`right`）：把指定玩家移动一格，成功返回 0 并把**更新后的地图写回地图文件**；移动目标越界或是墙、其他玩家所在格，返回 1（文件不变）；方向不合法返回 1。\n- 玩家 ID 必须是单个字符 `0`–`9`，否则返回 1。\n- 地图文件不存在、无法打开、含非法字符、行长不一、超过 100 行或 100 列，均返回 1。\n- 地图中所有空地（含玩家所占格）必须四连通（上下左右相邻），否则返回 1。\n- 移动时若地图中没有该玩家的记录：先把玩家放置到**第一个空地**（从上到下、从左到右找第一个 `.`），再执行本次移动。\n- 出现未知选项、缺少必要参数等一切不符合规约的输入，返回 1。\n\n## 输入格式\n\n本题为 C 官方测试题（ctest）。判题驱动把每条用例的命令行参数传给你的 `labyrinth_entry`；标准输入为空，不使用。起始文件 `files/` 里已提供若干地图文件（`map-ok.txt` 等）供用例引用。\n\n## 输出格式\n\n驱动先转发你打印的全部标准输出，随后打印一行 `==exit <rc>==`（`rc` 是 `labyrinth_entry` 的返回值）。若命令行带 `--move`，驱动还会把 `--map` 指定文件在调用**之后**的内容原样打印（用来检查持久化）。期望输出由参考解在判题环境实跑生成，逐字节比对。\n\n## 样例\n\n以 `map-ok.txt`（内容为 `#######`、`#..1..#`、`#...2.#`、`#.....#`、`#######`）为例：\n\n- 用例参数 `--map map-ok.txt --player 1`：先原样打印五-七列地图，然后输出 `==exit 0==`。\n- 用例参数 `--map map-ok.txt --player 3 --move up`：输出 `==exit 1==`（玩家 3 不在地图上，被放置到第一个空地 (1,1)，向上越界，移动失败），随后打印的地图文件内容不变。\n- 用例参数 `--version`：输出 `Labyrinth Game (hiana-1.0)` 与 `==exit 0==`。\n\n## 说明与提示\n\n- 地图文件格式：每行字符数相同；`#` 是墙、`.` 是空地、数字字符是玩家。\n- 官方实验用 `getopt_long` 处理长短选项（`<getopt.h>`）；错误处理是本实验的核心考察点——请对每种异常路径都返回正确的退出码。\n- 真正的官方实验是独立的命令行可执行文件；站内版把 `main` 换成了驱动提供的入口函数，接口语义完全一致。\n\n## 数据范围与约束\n\n- 地图不超过 100 行、100 列；用例最多引用起始目录里已有的地图文件。\n- 时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nRogue-like games date back to the 1980 game *Rogue*: in an era before graphical interfaces, programmers built entire worlds out of ASCII characters on the terminal. The command-line terminal is the basic interface to UNIX, and command-line tools all follow a set of \"basic conventions\" — long/short options, option aliases, and exit codes. This problem (adapted from MiniLab M1 of Nanjing University's Operating Systems course, Spring 2026) asks you to build the backend of a real command-line maze game, practicing the two signature skills of UNIX tools: command-line parsing and error handling.\n\n## Task\n\nImplement the function `labyrinth_entry` (the driver `test_labyrinth_hiana.c` provides `main` for you and passes the command line through unchanged). The full command-line interface is:\n\n```text\nlabyrinth [-m|--map FILE] [-p|--player ID] [--move DIRECTION] [--version]\n```\n\nThe in-house judging conventions (consistent with the official lab; ambiguous points of the original are pinned down here):\n\n- `--version` or `-V`: print exactly one line `Labyrinth Game (hiana-1.0)` and return 0. If it appears together with any other argument, return 1.\n- Display command (`--map` and `--player` given, no `--move`): load the map and print it verbatim, return 0. Both `--map` and `--player` are required (in either order); short and long forms are equivalent (`-m`/`--map`, `-p`/`--player`).\n- Move command (`--move DIRECTION` with direction one of `up`/`down`/`left`/`right`): move the given player one cell; on success return 0 and **write the updated map back to the map file**. If the target is out of bounds, a wall, or another player's cell, return 1 (the file stays unchanged). An invalid direction returns 1.\n- The player ID must be a single character `0`-`9`; otherwise return 1.\n- Return 1 if the map file does not exist, cannot be opened, contains an illegal character, has rows of unequal length, or exceeds 100 rows or 100 columns.\n- All free cells of the map (including cells occupied by players) must be 4-connected (adjacent up/down/left/right); otherwise return 1.\n- When moving a player that has no record on the map: first place the player on the **first free cell** (scanning top to bottom, left to right for the first `.`), then perform this move.\n- Any input that does not follow the specification — unknown options, missing required arguments — returns 1.\n\n## Input\n\nThis is a C official-test problem (ctest). The driver passes each case's command-line arguments to your `labyrinth_entry`; standard input is unused. Several map files (`map-ok.txt`, ...) are provided in the starter `files/` and referenced by the cases.\n\n## Output\n\nThe driver first forwards everything you print to stdout, then prints one line `==exit <rc>==` where `rc` is the return value of `labyrinth_entry`. If the command line contains `--move`, the driver additionally prints the content of the `--map` file **after** the call (to check persistence). Expected outputs were produced by running the reference solution in the judging environment and are compared byte for byte.\n\n## Examples\n\nTake `map-ok.txt` (rows `#######`, `#..1..#`, `#...2.#`, `#.....#`, `#######`):\n\n- Case arguments `--map map-ok.txt --player 1`: the five-by-seven map is printed verbatim, followed by `==exit 0==`.\n- Case arguments `--map map-ok.txt --player 3 --move up`: prints `==exit 1==` (player 3 is not on the map, so it is placed on the first free cell (1,1); moving up goes out of bounds, the move fails) — and the map file printed afterwards is unchanged.\n- Case arguments `--version`: prints `Labyrinth Game (hiana-1.0)` and `==exit 0==`.\n\n## Notes\n\n- Map file format: every row has the same number of characters; `#` is a wall, `.` is a free cell, and a digit character is a player.\n- The official lab uses `getopt_long` for long/short options (`<getopt.h>`); error handling is the heart of this lab — return the correct exit code on every failure path.\n- The official lab builds a standalone executable; the in-house version replaces `main` with a driver-provided entry function with identical semantics.\n\n## Constraints\n\n- Maps are at most 100 rows by 100 columns; cases only reference map files already present in the starter directory.\n- Time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "labyrinth.c"
+   ],
+   "focus": {
+    "file": "labyrinth.c",
+    "symbol": "labyrinth_entry"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_labyrinth_hiana.c"
+    ],
+    "cflags": [],
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "",
+      "output": "Labyrinth Game (hiana-1.0)\n==exit 0==\n",
+      "args": [
+       "--version"
+      ]
+     },
+     {
+      "input": "",
+      "output": "Labyrinth Game (hiana-1.0)\n==exit 0==\n",
+      "args": [
+       "-V"
+      ]
+     },
+     {
+      "input": "",
+      "output": "#######\n#..1..#\n#...2.#\n#.....#\n#######\n==exit 0==\n",
+      "args": [
+       "--map",
+       "map-ok.txt",
+       "--player",
+       "1"
+      ]
+     },
+     {
+      "input": "",
+      "output": "#######\n#..1..#\n#...2.#\n#.....#\n#######\n==exit 0==\n",
+      "args": [
+       "-m",
+       "map-ok.txt",
+       "-p",
+       "2"
+      ]
+     },
+     {
+      "input": "",
+      "output": "#######\n#..1..#\n#...2.#\n#.....#\n#######\n==exit 0==\n",
+      "args": [
+       "-p",
+       "1",
+       "-m",
+       "map-ok.txt"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 1==\n",
+      "args": [
+       "--map",
+       "map-disc.txt",
+       "--player",
+       "1"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 1==\n",
+      "args": [
+       "--map",
+       "map-bad.txt",
+       "--player",
+       "1"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 1==\n",
+      "args": [
+       "--map",
+       "map-ok.txt"
+      ]
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 5 讲：程序和进程（站内讲义）",
+     "href": "/courses/njuos/learn/lec05"
+    }
+   ],
+   "hints": [
+    "驱动把命令行原样传给你，你只要专注实现 labyrinth_entry；getopt_long 一次循环就能处理全部长短选项。",
+    "先写一个「读文件到二维数组」的 load_map，把行长不一、非法字符、行列超限、文件不存在全都拦下来返回 1。",
+    "连通性检查从第一个非 # 格子做一次 BFS/DFS，所有非 # 格子都访问到才算合法；打印就是逐行 fwrite。"
+   ],
+   "tags": [
+    "命令行",
+    "getopt",
+    "错误处理"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "labyrinth-move",
+   "title": "labyrinth：玩家移动、放置与地图持久化",
+   "titleEn": "labyrinth: player movement, placement and map persistence",
+   "kind": "io",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/OS/2026/labs/M1.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nRogue-like 游戏可以追溯到 1980 年的《Rogue》：在图形界面尚未普及的年代，程序员们用 ASCII 字符在终端上创造了一个充满想象力的世界。命令行终端（Terminal）是用户与 UNIX 系统交互的基本界面，而命令行工具都遵守一组「基本约定」——长短选项、参数别名、退出码。本实验（改编自南京大学《操作系统》课程 2026 春季 MiniLab M1）带你实现一个真正的命令行迷宫游戏后端，练习命令行参数解析与错误处理这两件 UNIX 工具的看家本领。\n\n## 实验要求\n\n实现 `labyrinth_entry` 函数（驱动 `test_labyrinth_hiana.c` 已替你写好 `main`，会把命令行参数原样传给你）。程序的完整命令行接口为：\n\n```text\nlabyrinth [-m|--map FILE] [-p|--player ID] [--move DIRECTION] [--version]\n```\n\n站内判定口径（与官方实验一致，个别含糊处在此明确）：\n\n- `--version` 或 `-V`：输出恰好一行 `Labyrinth Game (hiana-1.0)`，返回 0。若与任何其他参数同时出现，返回 1。\n- 显示命令（带 `--map` 与 `--player`、不带 `--move`）：加载地图并原样打印，返回 0。`--map` 与 `--player` 缺一不可，顺序可交换，长短选项等价（`-m`/`--map`、`-p`/`--player`）。\n- 移动命令（带 `--move DIRECTION`，方向为 `up`/`down`/`left`/`right`）：把指定玩家移动一格，成功返回 0 并把**更新后的地图写回地图文件**；移动目标越界或是墙、其他玩家所在格，返回 1（文件不变）；方向不合法返回 1。\n- 玩家 ID 必须是单个字符 `0`–`9`，否则返回 1。\n- 地图文件不存在、无法打开、含非法字符、行长不一、超过 100 行或 100 列，均返回 1。\n- 地图中所有空地（含玩家所占格）必须四连通（上下左右相邻），否则返回 1。\n- 移动时若地图中没有该玩家的记录：先把玩家放置到**第一个空地**（从上到下、从左到右找第一个 `.`），再执行本次移动。\n- 出现未知选项、缺少必要参数等一切不符合规约的输入，返回 1。\n\n## 输入格式\n\n本题为 C 官方测试题（ctest）。判题驱动把每条用例的命令行参数传给你的 `labyrinth_entry`；标准输入为空，不使用。起始文件 `files/` 里已提供若干地图文件（`map-ok.txt` 等）供用例引用。\n\n## 输出格式\n\n驱动先转发你打印的全部标准输出，随后打印一行 `==exit <rc>==`（`rc` 是 `labyrinth_entry` 的返回值）。若命令行带 `--move`，驱动还会把 `--map` 指定文件在调用**之后**的内容原样打印（用来检查持久化）。期望输出由参考解在判题环境实跑生成，逐字节比对。\n\n## 样例\n\n以 `map-ok.txt`（内容为 `#######`、`#..1..#`、`#...2.#`、`#.....#`、`#######`）为例：\n\n- 用例参数 `--map map-ok.txt --player 1`：先原样打印五-七列地图，然后输出 `==exit 0==`。\n- 用例参数 `--map map-ok.txt --player 3 --move up`：输出 `==exit 1==`（玩家 3 不在地图上，被放置到第一个空地 (1,1)，向上越界，移动失败），随后打印的地图文件内容不变。\n- 用例参数 `--version`：输出 `Labyrinth Game (hiana-1.0)` 与 `==exit 0==`。\n\n## 说明与提示\n\n- 地图文件格式：每行字符数相同；`#` 是墙、`.` 是空地、数字字符是玩家。\n- 官方实验用 `getopt_long` 处理长短选项（`<getopt.h>`）；错误处理是本实验的核心考察点——请对每种异常路径都返回正确的退出码。\n- 真正的官方实验是独立的命令行可执行文件；站内版把 `main` 换成了驱动提供的入口函数，接口语义完全一致。\n\n## 数据范围与约束\n\n- 地图不超过 100 行、100 列；用例最多引用起始目录里已有的地图文件。\n- 时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nRogue-like games date back to the 1980 game *Rogue*: in an era before graphical interfaces, programmers built entire worlds out of ASCII characters on the terminal. The command-line terminal is the basic interface to UNIX, and command-line tools all follow a set of \"basic conventions\" — long/short options, option aliases, and exit codes. This problem (adapted from MiniLab M1 of Nanjing University's Operating Systems course, Spring 2026) asks you to build the backend of a real command-line maze game, practicing the two signature skills of UNIX tools: command-line parsing and error handling.\n\n## Task\n\nImplement the function `labyrinth_entry` (the driver `test_labyrinth_hiana.c` provides `main` for you and passes the command line through unchanged). The full command-line interface is:\n\n```text\nlabyrinth [-m|--map FILE] [-p|--player ID] [--move DIRECTION] [--version]\n```\n\nThe in-house judging conventions (consistent with the official lab; ambiguous points of the original are pinned down here):\n\n- `--version` or `-V`: print exactly one line `Labyrinth Game (hiana-1.0)` and return 0. If it appears together with any other argument, return 1.\n- Display command (`--map` and `--player` given, no `--move`): load the map and print it verbatim, return 0. Both `--map` and `--player` are required (in either order); short and long forms are equivalent (`-m`/`--map`, `-p`/`--player`).\n- Move command (`--move DIRECTION` with direction one of `up`/`down`/`left`/`right`): move the given player one cell; on success return 0 and **write the updated map back to the map file**. If the target is out of bounds, a wall, or another player's cell, return 1 (the file stays unchanged). An invalid direction returns 1.\n- The player ID must be a single character `0`-`9`; otherwise return 1.\n- Return 1 if the map file does not exist, cannot be opened, contains an illegal character, has rows of unequal length, or exceeds 100 rows or 100 columns.\n- All free cells of the map (including cells occupied by players) must be 4-connected (adjacent up/down/left/right); otherwise return 1.\n- When moving a player that has no record on the map: first place the player on the **first free cell** (scanning top to bottom, left to right for the first `.`), then perform this move.\n- Any input that does not follow the specification — unknown options, missing required arguments — returns 1.\n\n## Input\n\nThis is a C official-test problem (ctest). The driver passes each case's command-line arguments to your `labyrinth_entry`; standard input is unused. Several map files (`map-ok.txt`, ...) are provided in the starter `files/` and referenced by the cases.\n\n## Output\n\nThe driver first forwards everything you print to stdout, then prints one line `==exit <rc>==` where `rc` is the return value of `labyrinth_entry`. If the command line contains `--move`, the driver additionally prints the content of the `--map` file **after** the call (to check persistence). Expected outputs were produced by running the reference solution in the judging environment and are compared byte for byte.\n\n## Examples\n\nTake `map-ok.txt` (rows `#######`, `#..1..#`, `#...2.#`, `#.....#`, `#######`):\n\n- Case arguments `--map map-ok.txt --player 1`: the five-by-seven map is printed verbatim, followed by `==exit 0==`.\n- Case arguments `--map map-ok.txt --player 3 --move up`: prints `==exit 1==` (player 3 is not on the map, so it is placed on the first free cell (1,1); moving up goes out of bounds, the move fails) — and the map file printed afterwards is unchanged.\n- Case arguments `--version`: prints `Labyrinth Game (hiana-1.0)` and `==exit 0==`.\n\n## Notes\n\n- Map file format: every row has the same number of characters; `#` is a wall, `.` is a free cell, and a digit character is a player.\n- The official lab uses `getopt_long` for long/short options (`<getopt.h>`); error handling is the heart of this lab — return the correct exit code on every failure path.\n- The official lab builds a standalone executable; the in-house version replaces `main` with a driver-provided entry function with identical semantics.\n\n## Constraints\n\n- Maps are at most 100 rows by 100 columns; cases only reference map files already present in the starter directory.\n- Time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "labyrinth.c"
+   ],
+   "focus": {
+    "file": "labyrinth.c",
+    "symbol": "labyrinth_entry"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_labyrinth_hiana.c"
+    ],
+    "cflags": [],
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "",
+      "output": "==exit 0==\n#######\n#.3...#\n#.....#\n#.....#\n#######\n",
+      "args": [
+       "--map",
+       "map-move1.txt",
+       "--player",
+       "3",
+       "--move",
+       "left"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 0==\n#######\n#...3.#\n#.....#\n#.....#\n#######\n",
+      "args": [
+       "--map",
+       "map-move1.txt",
+       "--player",
+       "3",
+       "--move",
+       "right"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 1==\n#######\n#..3..#\n#.....#\n#.....#\n#######\n",
+      "args": [
+       "--map",
+       "map-move1.txt",
+       "--player",
+       "3",
+       "--move",
+       "up"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 1==\n#######\n#..1..#\n#..2..#\n#.....#\n#######\n",
+      "args": [
+       "--map",
+       "map-move2.txt",
+       "--player",
+       "1",
+       "--move",
+       "down"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 1==\n#######\n#..3..#\n#.....#\n#.....#\n#######\n",
+      "args": [
+       "--map",
+       "map-move1.txt",
+       "--player",
+       "3",
+       "--move",
+       "diag"
+      ]
+     },
+     {
+      "input": "",
+      "output": "==exit 0==\n#######\n#.7...#\n#.....#\n#..2..#\n#######\n",
+      "args": [
+       "--map",
+       "map-nop.txt",
+       "--player",
+       "7",
+       "--move",
+       "right"
+      ]
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 5 讲：程序和进程（站内讲义）",
+     "href": "/courses/njuos/learn/lec05"
+    }
+   ],
+   "hints": [
+    "移动前先在地图里找玩家数字；找不到就按行优先找第一个 '.' 放置，然后再执行移动。",
+    "移动只改内存里的二维数组：旧格子写 '.'、新格子写玩家数字，成功才把整张地图重写回文件。",
+    "驱动会在调用后把地图文件原样打印出来——忘了写文件、或失败时也写了文件，都会在对拍里现形。"
+   ],
+   "tags": [
+    "文件读写",
+    "状态机"
+   ]
+  }
+ ]
+}

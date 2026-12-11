@@ -1,0 +1,524 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1236b",
+  "title": "Alice and the List of Presents",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/1236/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1500,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nAlice 最近收到了许多礼物。于是她决定将这些礼物打包进盒子里，送给她的朋友们。\n\n现在有 $n$ 种礼物。每种礼物都是完全相同的（即无法区分同一种礼物中的两个），不同种类的礼物是不同的（即可以区分不同种类的礼物）。每种礼物的数量都非常多，可以认为 Alice 拥有每种礼物的无限多个。\n\n另外，有 $m$ 个盒子。每个盒子都要送给不同的人，因此盒子两两不同（可以认为每个盒子上都写着 $m$ 个朋友的名字）。例如，把第一种礼物放进第一个盒子但不放进第二个盒子，与把第一种礼物放进第二个盒子但不放进第一个盒子是不同的方案。\n\nAlice 打包礼物时需要遵守以下规则：\n\n- 每个盒子中，每种礼物最多只能放一个，因此每个盒子只能包含不同种类的礼物（即每个盒子包含 $n$ 种礼物的一个子集，允许盒子为空）；\n- 每种礼物至少要放进某个盒子里。\n\n现在 Alice 想知道，有多少种不同的打包方式。由于答案可能非常大，请你帮她计算方案数，并对 $10^9+7$ 取模。\n\n具体样例和说明见下方。\n\n### 输入格式\n\n第一行包含两个用空格分隔的整数 $n$ 和 $m$，表示礼物的种类数和盒子的数量（$1 \\leq n, m \\leq 10^9$）。\n\n### 输出格式\n\n输出一个整数，表示满足 Alice 规则的打包方案数，对 $10^9+7$ 取模。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 3\n\n输出：\n7\n```\n\n**样例 2**\n\n```text\n输入：\n2 2\n\n输出：\n9\n```\n\n### 说明/提示\n\n在第一个样例中，共有七种打包方式：\n\n$\\{1\\}\\{\\}\\{\\}$\n\n$\\{\\}\\{1\\}\\{\\}$\n\n$\\{\\}\\{\\}\\{1\\}$\n\n$\\{1\\}\\{1\\}\\{\\}$\n\n$\\{\\}\\{1\\}\\{1\\}$\n\n$\\{1\\}\\{\\}\\{1\\}$\n\n$\\{1\\}\\{1\\}\\{1\\}$\n\n在第二个样例中，共有九种打包方式：\n\n$\\{\\}\\{1,2\\}$\n\n$\\{1\\}\\{2\\}$\n\n$\\{1\\}\\{1,2\\}$\n\n$\\{2\\}\\{1\\}$\n\n$\\{2\\}\\{1,2\\}$\n\n$\\{1,2\\}\\{\\}$\n\n$\\{1,2\\}\\{1\\}$\n\n$\\{1,2\\}\\{2\\}$\n\n$\\{1,2\\}\\{1,2\\}$\n\n例如，方案 $\\{2\\}\\{2\\}$ 是不合法的，因为第一种礼物必须至少放进一个盒子。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 3",
+        "output": "7",
+        "hidden": false
+      },
+      {
+        "input": "2 2",
+        "output": "9",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "combinatorics",
+    "math"
+  ],
+  "statementEn": "Alice got many presents these days. So she decided to pack them into boxes and send them to her friends.\n\nThere are $n$ kinds of presents. Presents of one kind are identical (i.e. there is no way to distinguish two gifts of the same kind). Presents of different kinds are different (i.e. that is, two gifts of different kinds are distinguishable). The number of presents of each kind, that Alice has is very big, so we can consider Alice has an infinite number of gifts of each kind.\n\nAlso, there are $m$ boxes. All of them are for different people, so they are pairwise distinct (consider that the names of $m$ friends are written on the boxes). For example, putting the first kind of present into the first box but not into the second box, is different from putting the first kind of present into the second box but not into the first box.\n\nAlice wants to pack presents with the following rules:\n\n- She won't pack more than one present of each kind into the same box, so each box should contain presents of different kinds (i.e. each box contains a subset of $n$ kinds, empty boxes are allowed);\n- For each kind at least one present should be packed into some box.\n\nNow Alice wants to know how many different ways to pack the presents exists. Please, help her and calculate this number. Since the answer can be huge, output it by modulo $10^9+7$.\n\nSee examples and their notes for clarification.\n\n### Input\n\nThe first line contains two integers $n$ and $m$, separated by spaces ($1 \\leq n,m \\leq 10^9$) — the number of kinds of presents and the number of boxes that Alice has.\n\n### Output\n\nPrint one integer  — the number of ways to pack the presents with Alice's rules, calculated by modulo $10^9+7$\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n2 2\n\nOutput:\n9\n```\n\n### Note\n\nIn the first example, there are seven ways to pack presents:\n\n$\\{1\\}\\{\\}\\{\\}$\n\n$\\{\\}\\{1\\}\\{\\}$\n\n$\\{\\}\\{\\}\\{1\\}$\n\n$\\{1\\}\\{1\\}\\{\\}$\n\n$\\{\\}\\{1\\}\\{1\\}$\n\n$\\{1\\}\\{\\}\\{1\\}$\n\n$\\{1\\}\\{1\\}\\{1\\}$\n\nIn the second example there are nine ways to pack presents:\n\n$\\{\\}\\{1,2\\}$\n\n$\\{1\\}\\{2\\}$\n\n$\\{1\\}\\{1,2\\}$\n\n$\\{2\\}\\{1\\}$\n\n$\\{2\\}\\{1,2\\}$\n\n$\\{1,2\\}\\{\\}$\n\n$\\{1,2\\}\\{1\\}$\n\n$\\{1,2\\}\\{2\\}$\n\n$\\{1,2\\}\\{1,2\\}$\n\nFor example, the way $\\{2\\}\\{2\\}$ is wrong, because presents of the first kind should be used in the least one box.\n"
+}

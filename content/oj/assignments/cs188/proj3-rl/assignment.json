@@ -1,0 +1,392 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs188",
+ "id": "proj3-rl",
+ "title": "项目 3：强化学习",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj3/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS188（2026 春季），仅供协会内部学习交流；中文翻译 海纳协会",
+ "item": "proj3-rl",
+ "repoDir": "reinforcement",
+ "intro": "官方项目 3（Project 3: Reinforcement Learning，UC Berkeley CS188 2026 春季）：实现值迭代和 Q-learning，先在网格世界（Gridworld）上测试，再把 Q-learner 用到吃豆人上。站内收全部 9 道官方判题题（q1–q9）；官方第 10 题「AI Usage Reflection」只在 Gradescope 填表，站内不收。\n\n**改哪三个文件**：`valueIterationAgents.py`（第 1、4 题值迭代）、`qlearningAgents.py`（第 5–9 题 Q-learning）、`analysis.py`（第 2、3、7 题参数分析，只填返回的数字）。其余文件一律只读。所有空都是 `*** YOUR CODE HERE ***`。\n\n**判题**：站内用官方 autograder 无头判题（`--no-graphics`，判题机没有图形界面），该题官方用例全部通过才算 AC。本地可以先自己跑：`python3 autograder.py -q qN --no-graphics`。想看图形界面在本地去掉 `--no-graphics` 即可；`crawler.py` 是官方的图形爬虫演示，判题用不到它。\n\n**两点提醒**：第 4 题（优先扫描）官方标注 Extra Credit 1 分，站内照常计分；第 8 题判题一次要打 2100 局吃豆人，明显比其他题慢，请耐心等待判题结果。",
+ "problems": [
+  {
+   "id": "q1",
+   "title": "问题 1：值迭代",
+   "titleEn": "Question 1: Value Iteration",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "在 `valueIterationAgents.py` 的 `ValueIterationAgent` 里实现值迭代。值迭代智能体在构造时拿到一个 MDP（接口见 `mdp.py`）和迭代次数，构造函数返回前就要跑完规划——它是**离线规划器**，不是边玩边学的强化学习智能体；`-i` 控制规划阶段的迭代轮数。\n\n值迭代逐轮计算最优值的 k 步估计 `V_k`，状态更新公式：\n\n```\nV_{k+1}(s) <- max_a sum_{s'} T(s,a,s') * [ R(s,a,s') + gamma * V_k(s') ]\n```\n\n除了 `runValueIteration`，还要基于 `self.values` 实现：\n\n- `computeActionFromValues(state)`：按值函数取该状态的最优动作；\n- `computeQValueFromValues(state, action)`：按值函数算该 (state, action) 的 Q 值。\n\n**必须用批量（batch）版本**：第 k 轮的每个新值都从**固定不变**的第 k−1 轮值向量算出，不是把单个向量就地滚动更新的在线版本——即使本轮里某些后继状态已经更新过，也必须用它们第 k−1 轮的旧值（Sutton & Barto 第 4.1 章、第 91 页讨论了这个差别）。\n\n注意：由深度 k 的值合成的策略实际反映的是接下来 k+1 步的回报（你返回的是 `pi_{k+1}`）；Q 值同样比值多看一步（返回 `Q_{k+1}`）。\n\n提示与坑：\n\n- 可以用 `util.Counter`（默认值为 0 的字典），但小心它的 `argMax`：你要的 argmax 可能是一个**不在**表里的键！\n- 某个状态没有可用动作时（想清楚这对未来回报意味着什么），要正确处理，返回 `None`。\n\n官方在一张新网格上判题：检查固定迭代轮数与收敛后（如 100 轮）的值、Q 值和策略。站内判题自动运行，本地可先跑 `python3 autograder.py -q q1 --no-graphics`。",
+   "statementEn": "Implement `ValueIterationAgent` in `valueIterationAgents.py`, which has been partially specified for you. Your value iteration agent is an offline planner, not a reinforcement learning agent, so the relevant training option is the number of iterations of value iteration it should run (option `-i`) in its initial planning phase. Value iteration computes k-step estimates of the optimal values, V_k:\n\n    V_{k+1}(s) <- max_a sum_{s'} T(s,a,s') [R(s,a,s') + gamma * V_k(s')]\n\nIn addition to `runValueIteration`, implement the following methods for `ValueIterationAgent` using V_k:\n\n- `computeActionFromValues(state)` computes the best action according to the value function given by `self.values`.\n- `computeQValueFromValues(state, action)` returns the Q-value of the (state, action) pair given by the value function given by `self.values`.\n\n**Important**: use the \"batch\" version of value iteration where each vector V_k is computed from a fixed vector V_{k-1} (like in lecture), not the \"online\" version where one single weight vector is updated in place. This means that when a state's value is updated in iteration k, the successor state values used in the value update computation should be those from iteration k-1 (even if some of the successor states had already been updated in iteration k). The difference is discussed in Sutton & Barto, Chapter 4.1, page 91.\n\nNote: A policy synthesized from values of depth k (which reflect the next k rewards) will actually reflect the next k+1 rewards (i.e. you return pi_{k+1}). Similarly, the Q-values will also reflect one more reward than the values (i.e. you return Q_{k+1}).\n\nHint: You may optionally use the `util.Counter` class in util.py, which is a dictionary with a default value of zero. However, be careful with argMax: the actual argmax you want may be a key not in the counter!\n\nNote: Make sure to handle the case when a state has no available actions in an MDP (think about what this means for future rewards).\n\nGrading: Your value iteration agent will be graded on a new grid. We will check your values, Q-values, and policies after fixed numbers of iterations and at convergence (e.g. after 100 iterations).",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "valueIterationAgents.py",
+    "symbol": "ValueIterationAgent"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q1"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "先把 V_0 全部置 0。每一轮新建一个空 Counter，把所有状态的新值都算进它，最后整体替换 self.values——这就是官方要求的批量版本。",
+    "Q 值 = Σ T(s,a,s')·(R + γ·V_{k-1}(s'))；computeActionFromValues 对每个合法动作算 Q 再取最大，一个动作都没有（终端状态）就返回 None。",
+    "终端状态（mdp.isTerminal 或 getPossibleActions 为空）不更新、值保持 0；别用 Counter.argMax 挑动作，自己 max 一遍。"
+   ],
+   "knowledge": [
+    {
+     "label": "4.1 马尔可夫决策过程",
+     "href": "/courses/cs188/learn/tb-4-1"
+    },
+    {
+     "label": "4.3 值迭代",
+     "href": "/courses/cs188/learn/tb-4-3"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "问题 2：过桥分析",
+   "titleEn": "Question 2: Bridge Crossing Analysis",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "桥网格（BridgeGrid）两端各有一个终点：低分终点 +1（离起点近）和高分终点 +10，中间隔着一座窄「桥」，桥两侧是 −100 的深渊。默认参数（折扣 0.9、噪声 0.2）下，最优策略**不**过桥：\n\n```\npython gridworld.py -a value -i 100 -g BridgeGrid --discount 0.9 --noise 0.2\n```\n\n**题目**：只改变折扣、噪声**两个参数中的一个**，使最优策略改为尝试过桥；把答案填进 `analysis.py` 的 `question2()`，返回二元组 `(answerDiscount, answerNoise)`。（噪声指执行动作时落进非预期格子的概率。）\n\n官方检查两点：你只改了两个参数之一；在这个改动下，正确的值迭代智能体会过桥。本地验证：`python3 autograder.py -q q2 --no-graphics`。",
+   "statementEn": "BridgeGrid is a grid world map with a low-reward terminal state and a high-reward terminal state separated by a narrow \"bridge\", on either side of which is a chasm of high negative reward. The agent starts near the low-reward state. With the default discount of 0.9 and the default noise of 0.2, the optimal policy does not cross the bridge. Change only ONE of the discount and noise parameters so that the optimal policy causes the agent to attempt to cross the bridge. Put your answer in `question2()` of `analysis.py` (return the tuple `(answerDiscount, answerNoise)`). (Noise refers to how often an agent ends up in an unintended successor state when they perform an action.) The default corresponds to:\n\n    python gridworld.py -a value -i 100 -g BridgeGrid --discount 0.9 --noise 0.2\n\nGrading: We will check that you only changed one of the given parameters, and that with this change, a correct value iteration agent should cross the bridge.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "analysis.py",
+    "symbol": "question2"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q2"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "默认参数下为什么不敢过桥？给走桥的每个动作算期望：有噪声时可能掉进 −100 的深渊，期望立刻变负。",
+    "想让策略过桥，只需把噪声改成 0（走路不再有掉入深渊的风险）；注意调低折扣只会让远处 +10 更不值钱、反而更不想过桥。先在本地改参数看箭头：python3 gridworld.py -g BridgeGrid -a value -i 100 --noise 0。",
+    "只改一个参数，另一个保持默认（0.9 / 0.2）；question2() 返回 (answerDiscount, answerNoise)。"
+   ],
+   "knowledge": [
+    {
+     "label": "4.3 值迭代",
+     "href": "/courses/cs188/learn/tb-4-3"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "问题 3：策略",
+   "titleEn": "Question 3: Policies",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "看 DiscountGrid 布局：中间一行有两个正分终点——近处 +1 和远处 +10；最底一行全是 −10 的「悬崖」终点；黄色格子是起点。路径分两种：紧贴悬崖的短路径（冒险，红色）和绕上边的长路径（避崖，绿色）。\n\n**题目**：为这个 MDP 选（折扣、噪声、存活奖励）参数，让最优策略呈现以下五种行为。某个行为无论怎么调参都做不到时，返回字符串 `'NOT POSSIBLE'`。答案填进 `analysis.py` 的 `question3a()` 到 `question3e()`，每个返回三元组 `(discount, noise, livingReward)`。\n\n1. **3a**：要近处 +1，冒险走悬崖；\n2. **3b**：要近处 +1，避开悬崖；\n3. **3c**：要远处 +10，冒险走悬崖；\n4. **3d**：要远处 +10，避开悬崖；\n5. **3e**：既不进任何终点也不掉悬崖（回合永不结束）。\n\n官方要求：若智能体完全按你的最优策略走（不受噪声干扰），要表现出给定行为。看一组参数对应的策略：\n\n```\npython gridworld.py -g DiscountGrid -a value --discount D --noise N --livingReward L\n```\n\n判题：`python3 autograder.py -q q3 --no-graphics`。官方共 6 个用例：3a 的策略检查两遍（含一次「最可能路径」检查），3e 检查最可能路径永远到不了终端状态。答案不唯一，任何使官方用例通过的参数组合都行。",
+   "statementEn": "Consider the DiscountGrid layout. This grid has two terminal states with positive payoff (in the middle row), a close exit with payoff +1 and a distant exit with payoff +10. The bottom row of the grid consists of terminal states with negative payoff (shown in red); each state in this \"cliff\" region has payoff -10. The starting state is the yellow square. We distinguish between two types of paths: (1) paths that \"risk the cliff\" and travel near the bottom row of the grid; these paths are shorter but risk earning a large negative payoff, and (2) paths that \"avoid the cliff\" and travel along the top edge of the grid. These paths are longer but are less likely to incur huge negative payoffs.\n\nIn this question, you will choose settings of the discount, noise, and living reward parameters for this MDP to produce optimal policies of several different types. Your setting of the parameter values for each part should have the property that, if your agent followed its optimal policy without being subject to any noise, it would exhibit the given behavior. If a particular behavior is not achieved for any setting of the parameters, assert that the policy is impossible by returning the string 'NOT POSSIBLE'.\n\nThe optimal policy types you should attempt to produce:\n\n1. Prefer the close exit (+1), risking the cliff (-10)\n2. Prefer the close exit (+1), but avoiding the cliff (-10)\n3. Prefer the distant exit (+10), risking the cliff (-10)\n4. Prefer the distant exit (+10), avoiding the cliff (-10)\n5. Avoid both exits and the cliff (so an episode should never terminate)\n\n`question3a()` through `question3e()` should each return a 3-item tuple of (discount, noise, living reward) in `analysis.py`.\n\nTo see what behavior a set of numbers ends up in:\n\n    python gridworld.py -g DiscountGrid -a value --discount [YOUR_DISCOUNT] --noise [YOUR_NOISE] --livingReward [YOUR_LIVING_REWARD]\n\nGrading: We will check that the desired policy is returned in each case (6 test cases, including most-likely-path checks for 3a and 3e).",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "analysis.py",
+    "symbol": "question3a"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q3"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "两个旋钮各管什么：折扣管「多在乎以后的回报」——近视就冲近处 +1，远视才等 +10；噪声管「怕不怕悬崖」——有噪声才会绕开悬崖边。",
+    "3e 想让回合永不结束：把每步的存活奖励调得比任何终点收益都诱人，最优策略就是一直活着。",
+    "question3a()–question3e() 各返回 (discount, noise, livingReward) 或字符串 'NOT POSSIBLE'；参数只要能让官方用例通过就行，不唯一。"
+   ],
+   "knowledge": [
+    {
+     "label": "4.1 马尔可夫决策过程",
+     "href": "/courses/cs188/learn/tb-4-1"
+    },
+    {
+     "label": "4.3 值迭代",
+     "href": "/courses/cs188/learn/tb-4-3"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "问题 4：优先扫描值迭代（Extra Credit）",
+   "titleEn": "Question 4: Prioritized Sweeping Value Iteration [Extra Credit]",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "statement": "实现 `valueIterationAgents.py` 的 `PrioritizedSweepingValueIterationAgent`（优先扫描值迭代）。优先扫描把值更新的火力集中在**最可能改变策略**的状态上。**这道题官方标注 Extra Credit（1 分），站内照常判分。**\n\n定义：状态 s 的**前驱**是所有「以非零概率经某动作一步到 s」的状态；参数 `theta` 是判断误差是否值得更新的阈值。按以下算法实现：\n\n1. 计算所有状态的前驱集合。\n2. 初始化空优先队列。\n3. 对每个非终端状态 s（注意：为了让判题工作，必须按 `self.mdp.getStates()` 返回的顺序遍历）：\n   - 求 `diff = | self.values[s] − max_a Q(s,a) |`（maxQ 就是「这个状态的值本该是多少」）；**这一步不要更新** `self.values[s]`；\n   - 把 s 以优先级 `-diff` 入队（用负号是因为优先队列是小根堆，我们想让误差最大的先被处理）。\n4. 对 iteration = 0, 1, …, self.iterations − 1 循环：\n   - 队列空则结束；\n   - 弹出状态 s，更新 `self.values[s]`（若非终端）；\n   - 对 s 的每个前驱 p：求 `diff = | self.values[p] − max_a Q(p,a) |`（同样不要就地更新），若 `diff > theta`，且 p 不在队列中或现有优先级更低，则以 `-diff` 入队。\n\n实现要点：\n\n- 前驱要存进**集合**（set）而不是列表，避免重复；\n- 请用 `util.PriorityQueue`，它的 `update` 方法大概率用得上（看它的文档）。\n\n官方说这题跑起来约 1 秒；如果慢得多，先优化再继续后面的题。本地验证：`python3 autograder.py -q q4 --no-graphics`。",
+   "statementEn": "This question is extra credit (1 point on the official site). You will now implement `PrioritizedSweepingValueIterationAgent`, which has been partially specified for you in `valueIterationAgents.py`. Prioritized sweeping attempts to focus updates of state values in ways that are likely to change the policy.\n\nFor this project, you will implement a simplified version of the standard prioritized sweeping algorithm. First, we define the predecessors of a state s as all states that have a nonzero probability of reaching s by taking some action a. Also, theta, which is passed in as a parameter, will represent our tolerance for error when deciding whether to update the value of a state. Here's the algorithm you should follow in your implementation:\n\n1. Compute predecessors of all states.\n2. Initialize an empty priority queue.\n3. For each non-terminal state s, do: (note: to make the autograder work for this question, you must iterate over states in the order returned by `self.mdp.getStates()`)\n   - Find the absolute value of the difference between the current value of s in `self.values` and the highest Q-value across all possible actions from s (this represents what the value should be); call this number diff. Do NOT update `self.values[s]` in this step.\n   - Push s into the priority queue with priority -diff (note that this is negative). We use a negative because the priority queue is a min heap, but we want to prioritize updating states that have a higher error.\n4. For iteration in 0, 1, 2, ..., self.iterations - 1, do:\n   - If the priority queue is empty, then terminate.\n   - Pop a state s off the priority queue.\n   - Update the value of s (if it is not a terminal state) in `self.values`.\n   - For each predecessor p of s, do: find the absolute value of the difference between the current value of p in `self.values` and the highest Q-value across all possible actions from p; call this number diff. Do NOT update `self.values[p]` in this step. If diff > theta, push p into the priority queue with priority -diff, as long as it does not already exist in the priority queue with equal or lower priority.\n\nA couple of important notes on implementation:\n\n- When you compute predecessors of a state, make sure to store them in a set, not a list, to avoid duplicates.\n- Please use `util.PriorityQueue` in your implementation. The `update` method in this class will likely be useful; look at its documentation.\n\nTo test your implementation, run the autograder. It should take about 1 second to run. If it takes much longer, you may run into issues later in the project, so make your implementation more efficient now.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "valueIterationAgents.py",
+    "symbol": "PrioritizedSweepingValueIterationAgent"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q4"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "前驱：对每个状态 s 的每个动作 a，看转移对 (t, p)，p>0 就把 s 加进 t 的前驱集合；用 set 去重。",
+    "util.PriorityQueue 是小根堆：入队用 -diff，误差最大的先出队；pq.update(p, -diff) 只在新优先级更小时生效，正好实现「不降优先级重复入队」。",
+    "循环体：弹出 s → 若非终端，self.values[s] = max_a Q(s,a) → 对每个前驱 p 重算 diff = |V(p) − maxQ(p)|，diff > theta 才考虑入队；队列空提前结束。初始入队必须按 self.mdp.getStates() 的顺序。"
+   ],
+   "knowledge": [
+    {
+     "label": "4.3 值迭代",
+     "href": "/courses/cs188/learn/tb-4-3"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "问题 5：Q-Learning",
+   "titleEn": "Question 5: Q-Learning",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "值迭代智能体其实不从经验中学习：它对着已知的 MDP 模型冥想出完整策略，动起来只是照抄。现在写一个真正的 Q-learning 智体：`qlearningAgents.py` 的 `QLearningAgent`。它在构造时几乎什么都不做，靠环境喂给它的 `update(state, action, nextState, reward)` 一次次试错学习。本题实现 `getQValue`、`computeValueFromQValues`、`computeActionFromQValues`、`update` 四个方法。\n\nQ-learning 更新：\n\n```\nQ(s,a) <- (1 - alpha) * Q(s,a) + alpha * [ r + gamma * max_{a'} Q(s',a') ]\n```\n\n要求与坑：\n\n- `computeActionFromQValues` 要**随机打破平局**（`random.choice`）；在某个状态里，没见过的动作 Q 值是 0——如果见过的动作全是负分，没见过的动作可能反而是最优的；\n- **重要**：`computeValueFromQValues` 和 `computeActionFromQValues` 只能通过 `getQValue` 读 Q 值。第 9 题会覆盖 `getQValue` 改成按特征计算，保持这个抽象才能让整套方法自动跟着切换。\n\n判题：官方让参考实现和你面对同一批样本，检查学到的 Q 值和策略是否一致。本地验证：`python3 autograder.py -q q5 --no-graphics`。",
+   "statementEn": "Note that your value iteration agent does not actually learn from experience. Rather, it ponders its MDP model to arrive at a complete policy before ever interacting with a real environment. You will now write a Q-learning agent, which does very little on construction, but instead learns by trial and error from interactions with the environment through its `update(state, action, nextState, reward)` method. A stub of a Q-learner is specified in `QLearningAgent` in `qlearningAgents.py`, and you can select it with the option `-a q`. For this question, you must implement the `update`, `computeValueFromQValues`, `getQValue`, and `computeActionFromQValues` methods.\n\nNote: For `computeActionFromQValues`, you should break ties randomly for better behavior. The `random.choice()` function will help. In a particular state, actions that your agent hasn't seen before still have a Q-value, specifically a Q-value of zero, and if all of the actions that your agent has seen before have a negative Q-value, an unseen action may be optimal.\n\n**Important**: Make sure that in your `computeValueFromQValues` and `computeActionFromQValues` functions, you only access Q values by calling `getQValue`. This abstraction will be useful in question 9 when you override `getQValue` to use features of state-action pairs rather than state-action pairs directly.\n\nGrading: We will run your Q-learning agent and check that it learns the same Q-values and policy as our reference implementation when each is presented with the same set of examples.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "qlearningAgents.py",
+    "symbol": "QLearningAgent"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q5"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "Q 表用 dict，键 (state, action)，没见过的键 Q 值 0.0。更新公式：Q(s,a) ← (1−α)·Q(s,a) + α·[r + γ·max_{a'} Q(s',a')]。",
+    "computeValueFromQValues 在合法动作上取 max（没有合法动作返回 0.0）；computeActionFromQValues 把打平的最佳动作收集起来 random.choice。",
+    "所有读 Q 值的地方只调 getQValue——第 9 题覆盖它换成特征版后，整套贪心/更新逻辑自动跟着换。"
+   ],
+   "knowledge": [
+    {
+     "label": "5.3 无模型学习",
+     "href": "/courses/cs188/learn/tb-5-3"
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "title": "问题 6：Epsilon Greedy",
+   "titleEn": "Question 6: Epsilon Greedy",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "给 Q-learning 智体补上 epsilon-greedy 动作选择：实现 `QLearningAgent.getAction`——以概率 `self.epsilon` 从**全部合法动作**里均匀随机选一个，否则按当前 Q 值贪心。注意随机动作**可以是**最佳动作：是「任意随机选一个合法动作」，不是「随机选一个次优动作」。没有合法动作（终端状态）时返回 `None`。\n\n工具：`util.flipCoin(p)` 以概率 p 返回 True；`random.choice(list)` 从列表均匀取一个元素。\n\n观察（本地）：`python gridworld.py -a q -k 100`（epsilon=0.3），最终 Q 值应接近值迭代的结果，尤其常走的路上；平均回报会低于 Q 值预测，因为有随机动作和初期没学好。\n\n写完这题后，官方的 Q-learning 爬虫机器人 `python crawler.py` 应该直接能跑（站内无头判题用不到它，本地有图形环境可以玩）。\n\n判题：`python3 autograder.py -q q6 --no-graphics`。",
+   "statementEn": "Complete your Q-learning agent by implementing epsilon-greedy action selection in `getAction`, meaning it chooses random actions an epsilon fraction of the time, and follows its current best Q-values otherwise. Note that choosing a random action may result in choosing the best action - that is, you should not choose a random sub-optimal action, but rather any random legal action.\n\nYou can choose an element from a list uniformly at random by calling the `random.choice` function. You can simulate a binary variable with probability p of success by using `util.flipCoin(p)`, which returns True with probability p and False with probability 1-p.\n\nAfter implementing the `getAction` method, your final Q-values should resemble those of your value iteration agent, especially along well-traveled paths. With no additional code, you should now be able to run a Q-learning crawler robot via `python crawler.py` (not used by the headless autograder on this site).\n\nTo test your implementation, run the autograder with `-q q6`.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "qlearningAgents.py",
+    "symbol": "getAction"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q6"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "util.flipCoin(self.epsilon) 为真：从全部合法动作里 random.choice（随机挑中最佳动作也是对的）；为假：按 Q 值贪心。",
+    "没有合法动作（终端）返回 None。别把「随机动作」实现成「随机一个非最优动作」。",
+    "官方用固定随机种子对比你和参考实现的整条动作序列，探索概率务必用 self.epsilon。"
+   ],
+   "knowledge": [
+    {
+     "label": "5.3 无模型学习",
+     "href": "/courses/cs188/learn/tb-5-3"
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "title": "问题 7：过桥再探",
+   "titleEn": "Question 7: Bridge Crossing Revisited",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "先看两个实验（本地）：完全随机的 Q-learner 在**无噪声** BridgeGrid 上训 50 局，能否学出最优策略？\n\n```\npython gridworld.py -a q -k 50 -n 0 -g BridgeGrid -e 1\n```\n\n再试 epsilon 为 0 的版本。**问题**：存在某个 (epsilon, 学习率) 组合，使 50 局后学到最优策略的概率**大于 99%** 吗？\n\n把答案填进 `analysis.py` 的 `question7()`（注意：官方页面文字写的是 `question8()`，以起始代码里的函数名 `question7()` 为准）：返回二元组 `(epsilon, learningRate)`，或字符串 `'NOT POSSIBLE'`。epsilon 由 `-e` 控制，学习率由 `-l` 控制。\n\n官方要求：你的答案**不能依赖平局怎么破**——即使把整个桥网格旋转 90 度，答案也必须成立。\n\n判题：`python3 autograder.py -q q7 --no-graphics`（官方按答案字符串的哈希判分）。",
+   "statementEn": "First, train a completely random Q-learner with the default learning rate on the noiseless BridgeGrid for 50 episodes and observe whether it finds the optimal policy:\n\n    python gridworld.py -a q -k 50 -n 0 -g BridgeGrid -e 1\n\nNow try the same experiment with an epsilon of 0. Is there an epsilon and a learning rate for which it is highly likely (greater than 99%) that the optimal policy will be learned after 50 iterations? `question7()` in `analysis.py` should return EITHER a 2-item tuple of (epsilon, learning rate) OR the string 'NOT POSSIBLE' if there is none. (The official page text calls this function `question8()`; the starter code names it `question7()` — the starter code is authoritative.) Epsilon is controlled by `-e`, learning rate by `-l`.\n\nNote: Your response should not depend on the exact tie-breaking mechanism used to choose actions. This means your answer should be correct even if, for instance, we rotated the entire bridge grid world 90 degrees.\n\nTo grade your answer, run the autograder with `-q q7`.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "analysis.py",
+    "symbol": "question7"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q7"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "epsilon=0：从不探索，大部分 Q 值还是 0，走到哪全看平局怎么破——学不出稳定策略。",
+    "epsilon>0：50 局里能不能以 99% 的把握把过桥需要的每个状态-动作对都试够？算一算过桥要经历几个关键格子。",
+    "结论：无论 (epsilon, 学习率) 取什么都到不了 99%——在 question7() 里 return 'NOT POSSIBLE'。"
+   ],
+   "knowledge": [
+    {
+     "label": "5.3 无模型学习",
+     "href": "/courses/cs188/learn/tb-5-3"
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "title": "问题 8：Q-Learning 与吃豆人",
+   "titleEn": "Question 8: Q-Learning and Pacman",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "让 Q-learning 上吃豆人。`PacmanQAgent`（`qlearningAgents.py`）已经替你从 `QLearningAgent` 派生好，只是默认参数更适合吃豆人（epsilon=0.05、alpha=0.2、gamma=0.8）。比赛分两阶段：**训练阶段**安静地打很多局学 Q 值；**测试阶段**把 `epsilon`、`alpha` 置 0，停止学习、关闭探索，只按学到的策略打。训练局数会通过 `numTraining` 传给你的智能体。\n\n官方判题命令（站内同款）：\n\n```\npython pacman.py -p PacmanQAgent -x 2000 -n 2100 -l smallGrid -q -f --fixRandomSeed\n```\n\n前 2000 局训练不出声，再打 100 个测试局，**至少赢 70 局**才算通过。\n\n提示与坑：\n\n- 如果你的 Q-learner 在 gridworld 和 crawler 上都对、在 smallGrid 上就是学不好，检查 `getAction` / `computeActionFromQValues` 是否漏了没见过的动作：没见过的动作 Q 值是 0，其他动作全是负分时它就是最优。小心 `util.Counter` 的 `argMax`！\n- 训练中后期每 100 局打印一次统计；epsilon>0 时训练成绩差是正常的（随机撞鬼）。测试局应当稳赢（90% 以上）。\n- mediumGrid 训练效果差是**预期现象**：每个棋面都是一个独立状态、Q 值无法泛化，这正是下一题要解决的问题。\n\n判题说明：这题一次要打 2100 局，是本项目里判题最慢的一道（本地数秒到几十秒），请耐心等结果。本地验证：`python3 autograder.py -q q8 --no-graphics`。",
+   "statementEn": "Time to play some Pacman! Pacman will play games in two phases. In the first phase, training, Pacman will begin to learn about the values of positions and actions. Because it takes a very long time to learn accurate Q-values even for tiny grids, Pacman's training games run in quiet mode by default, with no GUI (or console) display. Once Pacman's training is complete, he will enter testing mode. When testing, Pacman's `self.epsilon` and `self.alpha` will be set to 0.0, effectively stopping Q-learning and disabling exploration, in order to allow Pacman to exploit his learned policy. The number of training games is also passed to your agent as the option `numTraining`.\n\n`PacmanQAgent` is already defined for you in terms of the `QLearningAgent` you've already written; it only differs in having default learning parameters that are more effective for the Pacman problem (epsilon=0.05, alpha=0.2, gamma=0.8). You will receive full credit for this question if the command below works without exceptions and your agent wins at least 80% of the time; the autograder will run 100 test games after the 2000 training games and requires at least 70 wins:\n\n    python pacman.py -p PacmanQAgent -x 2000 -n 2100 -l smallGrid\n\nHint: If your `QLearningAgent` works for gridworld.py and crawler.py but does not seem to be learning a good policy for Pacman on smallGrid, it may be because your `getAction` and/or `computeActionFromQValues` methods do not in some cases properly consider unseen actions. In particular, because unseen actions have by definition a Q-value of zero, if all of the actions that have been seen have negative Q-values, an unseen action may be optimal. Beware of the argMax function from `util.Counter`!\n\nNote: If you want to experiment with learning parameters, you can use the option `-a`, for example `-a epsilon=0.1,alpha=0.3,gamma=0.7`. While a total of 2100 games will be played, the first 2000 will not be displayed because of the option `-x 2000`. On this site this question takes a couple of minutes to judge.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "qlearningAgents.py",
+    "symbol": "PacmanQAgent"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q8"
+    ]
+   },
+   "timeMs": 20000,
+   "hints": [
+    "这题不用写新代码：PacmanQAgent 直接复用你第 5、6 题的 QLearningAgent；判题跑 2000 训练局 + 100 测试局，至少赢 70 局。",
+    "训练局成绩差是正常的（epsilon=0.05 会随机撞鬼）；关键是测试局（epsilon、alpha 已置 0）能稳定赢。",
+    "如果测试局还乱走：检查 computeActionFromQValues 是否考虑了没见过的动作（Q=0，其余动作全负分时它最优），以及 computeValueFromQValues 终端返回 0.0。"
+   ],
+   "knowledge": [
+    {
+     "label": "5.3 无模型学习",
+     "href": "/courses/cs188/learn/tb-5-3"
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "title": "问题 9：近似 Q-Learning",
+   "titleEn": "Question 9: Approximate Q-Learning",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "statement": "实现近似 Q-learning：`ApproximateQAgent`（`qlearningAgents.py`，`PacmanQAgent` 的子类）。它不给每个 (state, action) 存一个数，而是给**特征**学权重——许多状态因此共享同一组特征。\n\n特征函数 `f(s,a)` 返回一个 `util.Counter`（`featureExtractors.py` 已提供，键是特征名、值是特征值，没出现的特征值为 0）。近似 Q 函数与权重更新：\n\n```\nQ(s,a) = sum_i f_i(s,a) * w_i\n\ndifference = ( r + gamma * max_{a'} Q(s',a') ) - Q(s,a)\nw_i <- w_i + alpha * difference * f_i(s,a)\n```\n\n`difference` 与普通 Q-learning 里的完全一样；`w_i` 存在 `self.weights`（`util.Counter`）里。你只需覆盖 `getQValue` 和 `update`，`QLearningAgent` 的其余方法照常工作——前提是你第 5 题所有读 Q 值的地方都走了 `getQValue`。\n\n自测：默认 `IdentityExtractor`（每个 (state,action) 一个恒等特征）下行为应与 `PacmanQAgent` 完全一致；换 `-a extractor=SimpleExtractor` 后 50 局训练即可在 mediumGrid、mediumClassic 上稳定赢棋。\n\n判题：官方对比你和参考实现面对同样样本时学到的 Q 值与权重。本地验证：`python3 autograder.py -q q9 --no-graphics`。",
+   "statementEn": "Implement an approximate Q-learning agent that learns weights for features of states, where many states might share the same features. Write your implementation in the `ApproximateQAgent` class in `qlearningAgents.py`, which is a subclass of `PacmanQAgent`.\n\nApproximate Q-learning assumes the existence of a feature function f(s,a) over state and action pairs, which yields a vector [f_1(s,a), ..., f_n(s,a)] of feature values. We provide feature functions for you in `featureExtractors.py`. Feature vectors are `util.Counter` (like a dictionary) objects containing the non-zero pairs of features and values; all omitted features have value zero.\n\nThe approximate Q-function takes the following form:\n\n    Q(s,a) = sum_i f_i(s,a) * w_i\n\nwhere each weight w_i is associated with a particular feature f_i(s,a). In your code, you should implement the weight vector as a dictionary mapping features (which the feature extractors will return) to weight values. You will update your weight vectors similarly to how you updated Q-values:\n\n    w_i <- w_i + alpha * difference * f_i(s,a)\n    difference = ( r + gamma * max_{a'} Q(s',a') ) - Q(s,a)\n\nNote that the difference term is the same as in normal Q-learning, and r is the experienced reward.\n\nBy default, `ApproximateQAgent` uses the `IdentityExtractor`, which assigns a single feature to every (state,action) pair. With this feature extractor, your approximate Q-learning agent should work identically to `PacmanQAgent`. Once you're confident that your approximate learner works correctly with the identity features, run it with the custom feature extractor `-a extractor=SimpleExtractor`, which can learn to win with ease even on much larger layouts.\n\n**Important**: `ApproximateQAgent` is a subclass of `QLearningAgent`, and it therefore shares several methods like `getAction`. Make sure that your methods in `QLearningAgent` call `getQValue` instead of accessing Q-values directly, so that when you override `getQValue` in your approximate agent, the new approximate q-values are used to compute actions.\n\nGrading: We will run your approximate Q-learning agent and check that it learns the same Q-values and feature weights as our reference implementation when each is presented with the same set of examples.",
+   "editable": [
+    "analysis.py",
+    "qlearningAgents.py",
+    "valueIterationAgents.py"
+   ],
+   "focus": {
+    "file": "qlearningAgents.py",
+    "symbol": "ApproximateQAgent"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q9"
+    ]
+   },
+   "timeMs": 10000,
+   "hints": [
+    "Q(s,a) = Σ f_i(s,a)·w_i：self.weights 是 Counter，features = self.featExtractor.getFeatures(state, action)，逐特征相乘求和。",
+    "difference = (r + γ·max_{a'} Q(s',a')) − Q(s,a)；对每个特征 w_i += α·difference·f_i(s,a)。取 max 用的也必须是特征版 Q 值。",
+    "先用默认 IdentityExtractor 跑通（行为应与 PacmanQAgent 一致），再换 SimpleExtractor；官方用例直接对比学到的权重。"
+   ],
+   "knowledge": [
+    {
+     "label": "5.3 无模型学习",
+     "href": "/courses/cs188/learn/tb-5-3"
+    }
+   ]
+  }
+ ]
+}

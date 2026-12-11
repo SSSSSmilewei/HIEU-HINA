@@ -1,4 +1,6 @@
-<!-- video: ccBGsPedE9Q -->
+# 第 2 讲：命令行环境
+
+> 原文出自 MIT CSAIL [The Missing Semester of Your CS Education（2026 版）](https://missing.csail.mit.edu/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
 
 正如上一讲所讨论的，大多数 Shell 不只是个程序启动器。
 实际上它们提供了一套完整的编程语言，包含各种常见模式和抽象。
@@ -7,7 +9,7 @@
 具体来说，Shell 脚本深受各种<em>约定（conventions）</em>的影响。CLI 程序要想在 Shell 环境中良好协作，就必须遵循一些通用模式。
 接下来介绍理解命令行程序运作方式所需的核心概念，以及使用、配置这些程序的常见约定。
 
-# 命令行界面
+## 命令行界面
 
 在大多数编程语言中，写个函数大概长这样：
 
@@ -43,7 +45,7 @@ fi
 - 返回码（Return codes）
 - 信号（Signals）
 
-## 参数
+### 参数
 
 Shell 程序在执行时会接收一个参数列表。
 在 Shell 中，参数本质上就是纯字符串，由程序决定怎么解析这些字符串。
@@ -72,7 +74,7 @@ CLI 程序中还有一个常见惯例：支持传入不定数量的同类型参�
 ```shell
 mkdir src
 mkdir docs
-# 等价于
+# is equivalent to
 mkdir src docs
 ```
 
@@ -100,25 +102,25 @@ done
 
 ```shell
 touch folder/{a,b,c}.py
-# 会被扩展为
+# Will expand to
 touch folder/a.py folder/b.py folder/c.py
 
 convert image.{png,jpg}
-# 会被扩展为
+# Will expand to
 convert image.png image.jpg
 
 cp /path/to/project/{setup,build,deploy}.sh /newpath
-# 会被扩展为
+# Will expand to
 cp /path/to/project/setup.sh /path/to/project/build.sh /path/to/project/deploy.sh /newpath
 
-# 通配符技巧也可以被结合
+# Globbing techniques can also be combined
 mv *{.py,.sh} folder
-# 会移动所有 *.py 和 *.sh 文件
+# Will move all *.py and *.sh files
 ```
 
 > 有些 Shell（例如 zsh）还支持更高级的通配形式，比如 `**`，它会展开为递归路径。因此 `rm **/*.py` 会递归删除所有 `.py` 文件。
 
-## 流
+### 流
 
 每当我们执行下面这种程序管道时：
 
@@ -151,7 +153,7 @@ $ ps | grep -P '(sleep|cat|grep|sort|uniq)'
 每个程序都有一个输入流，叫 stdin（standard input，标准输入）。使用管道时，stdin 会自动连接。在脚本中，很多程序还接受 `-` 作为文件名，表示从 stdin 读取：
 
 ```shell
-# 当数据从管道传输时，以下是等价的
+# These are equivalent when data comes from a pipe
 echo "hello" | grep "hello"
 echo "hello" | grep "hello" -
 ```
@@ -173,22 +175,22 @@ $ ls /nonexistent 2>/dev/null
 Shell 提供了专门的语法来重定向这些流：
 
 ```shell
-# 将标准输出（stdout）重定向到文件（覆盖）
+# Redirect stdout to a file (overwrite)
 echo "hello" > output.txt
 
-# 将标准输出（stdout）重定向到文件（追加）
+# Redirect stdout to a file (append)
 echo "world" >> output.txt
 
-# 将标准错误（stderr）重定向到文件
+# Redirect stderr to a file
 ls foobar 2> errors.txt
 
-# 将标准输出和标准错误同时重定向到同一个文件
+# Redirect both stdout and stderr to the same file
 ls foobar &> all_output.txt
 
-# 从文件中重定向标准输入（stdin）
+# Redirect stdin from a file
 grep "pattern" < input.txt
 
-# 通过重定向到 /dev/null 来丢弃输出
+# Discard output by redirecting to /dev/null
 cmd > /dev/null 2>&1
 ```
 另一个体现 Unix 哲学的强力工具是模糊查找器 [`fzf`](https://github.com/junegunn/fzf)。它从 stdin 逐行读取输入，提供交互式界面让你筛选和选择：
@@ -200,7 +202,7 @@ $ cat ~/.bash_history | fzf
 
 `fzf` 可以和很多 Shell 操作整合起来。等讲到 Shell 定制时，我们还会看到它更多的用法。
 
-## 环境变量
+### 环境变量
 
 在 bash 里，给变量赋值写成 `foo=bar`，读取变量值用 `$foo`。
 注意 `foo = bar` 是非法语法，因为 Shell 会把它解析成调用程序 `foo`，并传入参数 `['=', 'bar']`。
@@ -214,9 +216,9 @@ Shell 变量没有类型，本质上全都是字符串。
 ```shell
 foo=bar
 echo "$foo"
-# 打印 bar
+# prints bar
 echo '$foo'
-# 打印 $foo
+# prints $foo
 ```
 
 要把一个命令的输出保存到变量里，我们会用 <em>命令替换（command substitution）</em>。
@@ -241,24 +243,24 @@ echo "$files" | grep ".py"
 > 按约定，环境变量一般写成全大写（如 `HOME`、`PATH`、`DEBUG`）。这不是硬性要求，但遵循约定能让环境变量与通常小写的本地 Shell 变量区分开来。
 
 ```shell
-TZ=Asia/Tokyo date  # 打印东京的当前时间
-echo $TZ  # 这将为空，因为 TZ 仅为子命令设置
+TZ=Asia/Tokyo date  # prints the current time in Tokyo
+echo $TZ  # this will be empty, since TZ was only set for the child command
 ```
 
 另一种方式是用内建命令 `export`，它会修改当前 Shell 的环境，之后启动的所有子进程都会继承这个变量：
 
 ```shell
 export DEBUG=1
-# 从此时起，所有程序的环境中都将具有 DEBUG=1
+# All programs from this point onwards will have DEBUG=1 in their environment
 bash -c 'echo $DEBUG'
-# 打印 1
+# prints 1
 ```
 
 要删除一个变量，可以使用内建命令 `unset`，例如 `unset DEBUG`。
 
 > 环境变量也是 Shell 约定的一部分。它们可以隐式地修改很多程序的行为，不必显式传参。比如，Shell 把当前用户的家目录路径放进 `$HOME`，程序直接读这个变量即可，不用额外传 `--home /home/alice`。另一个常见例子是 `$TZ`，很多程序会根据它指定的时区来格式化日期和时间。
 
-## 返回码
+### 返回码
 
 前面我们已经看到，Shell 程序的主要输出通常通过 stdout/stderr 流和对文件系统的操作来体现。
 
@@ -273,34 +275,34 @@ Shell 里有布尔运算符 `&&` 和 `||`，分别表示 AND 和 OR。
 也就是说，你可以根据前一个命令是否成功来条件性地执行后续命令，「成功」的判断标准就是返回码是否为 0。看几个例子：
 
 ```shell
-# echo 仅当 grep 成功时才会运行（找到匹配项）
+# echo will only run if grep succeeds (finds a match)
 grep -q "pattern" file.txt && echo "Pattern found"
 
-# echo 仅在 grep 失败（不匹配）时运行
+# echo will only run if grep fails (no match)
 grep -q "pattern" file.txt || echo "Pattern not found"
 
-# true 是一个总是成功的 shell 程序
+# true is a shell program that always succeeds
 true && echo "This will always print"
 
-# false 是一个总是失败的 shell 程序
+# and false is a shell program that always fails
 false || echo "This will always print"
 ```
 
 同样的原则也适用于 `if` 和 `while` 语句，它们也是根据返回码来做判断的：
 
 ```shell
-# if 使用条件命令的返回码（0 = true，非零 = false）
+# if uses the return code of the condition command (0 = true, nonzero = false)
 if grep -q "pattern" file.txt; then
     echo "Found"
 fi
 
-# 只要命令返回 0，while 循环就会继续
+# while loops continue as long as the command returns 0
 while read line; do
     echo "$line"
 done < file.txt
 ```
 
-## 信号
+### 信号
 
 有时你需要在程序执行到一半时打断它，比如某条命令跑太久了。
 最简单的做法是按 `Ctrl-C`，命令通常就会停下来。
@@ -373,7 +375,7 @@ I got a SIGINT, but I am not stopping
 
 下面是一段示例会话，用来演示其中的一些概念。
 
-```shell
+```
 $ sleep 1000
 ^Z
 [1]  + 18653 suspended  sleep 1000
@@ -389,7 +391,7 @@ $ jobs
 $ kill -SIGHUP %1
 [1]  + 18653 hangup     sleep 1000
 
-$ kill -SIGHUP %2   # nohup 防止 SIGHUP
+$ kill -SIGHUP %2   # nohup protects from SIGHUP
 
 $ jobs
 [2]  + running    nohup sleep 2000
@@ -410,11 +412,11 @@ cleanup() {
     echo "Cleaning up temporary files..."
     rm -f /tmp/mytemp.*
 }
-trap cleanup EXIT  # 当脚本退出时执行清理
-trap cleanup SIGINT SIGTERM  # 也可以按 Ctrl-C 或 Kill
+trap cleanup EXIT  # Run cleanup when script exits
+trap cleanup SIGINT SIGTERM  # Also on Ctrl-C or kill
 ```
 
-# 远程机器
+## 远程机器
 
 现在程序员在日常工作中接触远程服务器已经越来越常见。最常用的工具是 SSH（Secure Shell），它可以帮我们连接到远程服务器，并提供一个你已经很熟悉的 Shell 界面。连接命令通常像这样：
 
@@ -427,10 +429,10 @@ ssh alice@server.mit.edu
 `ssh` 有一个经常被忽略的能力：可以非交互式地执行命令。`ssh` 会正确处理 stdin 发送给远程命令以及接收 stdout，因此可以和其他命令组合使用。
 
 ```shell
-# 这里 ls 在远程执行，wc 在本地执行
+# here ls runs in the remote, and wc runs locally
 ssh alice@server ls | wc -l
 
-# 这里 ls 和 wc 都在远程服务器上执行
+# here both ls and wc run in the server
 ssh alice@server 'ls | wc -l'
 
 ```
@@ -456,7 +458,7 @@ ssh-keygen -a 100 -t ed25519 -f ~/.ssh/id_ed25519
 ```bash
 cat .ssh/id_ed25519.pub | ssh alice@remote 'cat >> ~/.ssh/authorized_keys'
 
-# 或者更简单一点（如果系统提供了 ssh-copy-id）
+# or more simply (if ssh-copy-id is available)
 
 ssh-copy-id -i .ssh/id_ed25519 alice@remote
 ```
@@ -472,12 +474,12 @@ Host vm
     Port 2222
     IdentityFile ~/.ssh/id_ed25519
 
-# 配置也可以使用通配符
+# Configs can also take wildcards
 Host *.mit.edu
     User alice
 ```
 
-# 终端复用器
+## 终端复用器
 
 在命令行里工作时，你经常想同时做不止一件事。
 比如把编辑器和正在运行的程序并排放在一起。
@@ -518,7 +520,7 @@ Host *.mit.edu
 
 当你的工具箱里有了 tmux 和 SSH，大概也希望无论在哪台机器上都能把环境调成自己熟悉的样子。这时就该开始做 Shell 自定义了。
 
-# 定制 Shell
+## 定制 Shell
 
 很多命令行程序通过纯文本配置文件来配置，这类文件通常被称为 _dotfiles_。
 之所以叫这个名字，是因为文件名通常以 `.` 开头（如 `~/.vimrc`），默认在 `ls` 列表里是隐藏的。
@@ -552,10 +554,10 @@ export PATH="$PATH:path/to/append"
 下面是在 macOS 上使用 Homebrew 安装两个实用工具的示例：
 
 ```shell
-# ripgrep：更快、默认行为也更合理的 grep
+# ripgrep: a faster grep with better defaults
 brew install ripgrep
 
-# fd：更快、也更易用的 find
+# fd: a faster, user-friendly find
 brew install fd
 ```
 
@@ -603,33 +605,33 @@ alias alias_name="command_to_alias arg1 arg2"
 alias 有不少很方便的用法：
 
 ```bash
-# 为常用选项制作简写
+# Make shorthands for common flags
 alias ll="ls -lh"
 
-# 节省大量输入常用命令的时间
+# Save a lot of typing for common commands
 alias gs="git status"
 alias gc="git commit"
 
-# 避免输入错误
+# Save you from mistyping
 alias sl=ls
 
-# 覆盖现有命令以获得更好的默认值
-alias mv="mv -i"           # -i 覆盖前提示
-alias mkdir="mkdir -p"     # -p 根据需要创建父目录
-alias df="df -h"           # -h 打印人类可读的格式
+# Overwrite existing commands for better defaults
+alias mv="mv -i"           # -i prompts before overwrite
+alias mkdir="mkdir -p"     # -p make parent dirs as needed
+alias df="df -h"           # -h prints human readable format
 
-# 可以组成别名
+# Alias can be composed
 alias la="ls -A"
 alias lla="la -l"
 
-# 要忽略别名，请运行它并在其前面加上 \
+# To ignore an alias run it prepended with \
 \ls
-# 或者使用 unalias 完全禁用别名
+# Or disable an alias altogether with unalias
 unalias la
 
-# 要获取别名定义，只需使用 alias 调用它
+# To get an alias definition just call it with alias
 alias ll
-# 将打印 ll='ls -lh'
+# Will print ll='ls -lh'
 ```
 
 不过 alias 也有局限：不能在命令中间接收参数。行为稍微复杂一点，就应该改用 Shell function。
@@ -663,7 +665,7 @@ dotfiles 应该怎么组织？推荐的做法是：放在一个单独的目录�
 
 > 想要这些功能，不一定非得用 oh-my-zsh 这种大而全的框架。单独安装需要的插件通常更快，也更容易掌控。大型框架可能明显拖慢 Shell 启动速度，所以最好只装真正会用到的部分。
 
-# Shell 中的 AI
+## Shell 中的 AI
 
 把 AI 工具集成进 shell 的方式有很多，下面给几个不同集成层次的例子：
 
@@ -698,7 +700,7 @@ sarah.connor
 
 <strong>AI shell</strong>：像 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 这样的工具，可以看作是一层“元 shell（meta-shell）”，它接收英文指令，再把它们转换成 shell 操作、文件编辑和更复杂的多步骤任务。
 
-# 终端模拟器
+## 终端模拟器
 
 除了自定义 shell 本身，你也值得花点时间认真挑选一下 <strong>终端模拟器（terminal emulator）</strong> 以及它的配置。
 终端模拟器是一个图形界面程序，它提供了你运行 shell 时看到的那层文本界面。
@@ -713,9 +715,9 @@ sarah.connor
 - 回滚缓冲区配置
 - 性能（一些较新的终端，比如 [Alacritty](https://github.com/alacritty/alacritty) 或 [Ghostty](https://ghostty.org/)，支持 GPU 加速）。
 
-# 练习
+## 练习
 
-## 参数与 Globs
+### 参数与 Globs
 
 1. 你可能见过像 `cmd --flag -- --notaflag` 这样的命令。这里的 `--` 是一个特殊参数，它告诉程序后面不要再继续解析选项（flag）了。也就是说，`--` 后面的所有内容都会被当作位置参数（positional argument）。这有什么用？试着运行 `touch -- -myfile`，然后在不使用 `--` 的情况下把它删掉。
 
@@ -737,11 +739,11 @@ sarah.connor
 
 1. 进程替换 `<(command)` 可以让你把一个命令的输出当成文件来用。试着配合 `diff` 和进程替换，比较 `printenv` 与 `export` 的输出。它们为什么不一样？（提示：可以试试 `diff <(printenv | sort) <(export | sort)`）
 
-## 环境变量
+### 环境变量
 
 1. 写两个 bash 函数 `marco` 和 `polo`，行为如下：每次执行 `marco` 时，都要以某种方式保存当前工作目录；之后无论你切到哪个目录，只要执行 `polo`，它都应该把你 `cd` 回执行 `marco` 时所在的目录。为了方便调试，你可以把代码写进 `marco.sh`，然后通过执行 `source marco.sh` 把这些定义重新加载到当前 shell。
 
-## 返回码
+### 返回码
 
 1. 假设你有一个很少失败的命令。为了调试它，你需要把它的输出保存下来，但等到一次失败运行可能会很耗时。写一个 bash 脚本，不断运行下面这个脚本直到它失败为止，并把标准输出和标准错误分别保存到文件里，最后把结果打印出来。如果你还能顺便报告它运行了多少次才失败，就加分。
 
@@ -759,7 +761,7 @@ sarah.connor
     echo "Everything went according to plan"
     ```
 
-## 信号与任务控制
+### 信号与任务控制
 
 1. 在终端里启动一个 `sleep 10000` 任务，用 `Ctrl-Z` 把它挂起，再用 `bg` 让它继续在后台运行。然后使用 [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) 找到它的 pid，再用 [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) 把它杀掉，整个过程都不要手动输入这个 pid。（提示：试试 `-af` 参数）
 
@@ -767,15 +769,15 @@ sarah.connor
 
     不过，如果我们是在另一个 bash 会话里启动的，这个策略就失效了，因为 `wait` 只对当前 shell 的子进程有效。讲义里还没提到的一点是：`kill` 命令成功时退出状态为 0，失败时则非 0。`kill -0` 不会真的发送信号，但如果进程不存在，它会返回非 0。写一个叫 `pidwait` 的 bash 函数，接收一个 pid，并一直等待到该进程结束。你应该用 `sleep` 来避免空转浪费 CPU。
 
-## 文件与权限
+### 文件与权限
 
 1. （进阶）写一个命令或脚本，递归找出某个目录中最近修改过的文件。更一般一点，你能不能按“最近修改时间”列出所有文件？
 
-## 终端复用器
+### 终端复用器
 
 1. 跟着这篇 `tmux` [教程](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) 先上手，然后再按照 [这些步骤](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/) 学习一些基础定制。
 
-## Aliases 与 Dotfiles
+### Aliases 与 Dotfiles
 
 1. 创建一个 alias `dc`，让你把 `cd` 打错时也能正常工作。
 
@@ -793,7 +795,7 @@ sarah.connor
 
 1. 把你的 dotfiles 发布到 GitHub。
 
-## 远程机器（SSH）
+### 远程机器（SSH）
 
 为了完成下面这些练习，请安装一台 Linux 虚拟机（或者直接使用一台现成的）。如果你不熟悉虚拟机，可以先看看[这篇](https://hibbard.eu/install-ubuntu-virtual-box/)安装教程。
 

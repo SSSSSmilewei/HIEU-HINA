@@ -1,0 +1,44 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs144",
+  "id": "lab0-bytestream",
+  "title": "实验 0：网络热身与可靠字节流（ByteStream）",
+  "semester": "fa26",
+  "language": "zh",
+  "source": "https://cs144.github.io/assignments/check0.pdf",
+  "license": "实验说明与接口设计 © Stanford CS144 课程组（cs144.github.io，Checkpoint 0，Fall 2026 版文档）；站内骨架、测试与中文题面由海纳协会依据官方实验改编。仅供协会内部非商业学习交流使用。",
+  "item": "lab0",
+  "repoDir": "lab/lab0",
+  "intro": "这是 CS144 的第一个实验（官方 Checkpoint 0 的核心部分）：在内存里实现一个**可靠字节流（reliable byte stream）**——写入端按顺序推入字节、读取端按同样的顺序读出，用容量（capacity）限制内存占用，并处理结束（close）与出错（set_error）两种信号。这个抽象贯穿整门课：后面的 TCP 实验就是要在不可靠的网络上提供同样的接口。\n\n**站内没收录的官方部分**：官方 Checkpoint 0 还包括安装虚拟机、用 `telnet` / `netcat` 手工体验网络、以及用系统套接字写网络爬虫 `webget`（`webget` 需要真实网络，站内沙箱判不了）。请到[官方原文](https://cs144.github.io/assignments/check0.pdf)完成这两部分；讲义第 2 讲讲了 `webget` 用到的套接字 API。\n\n**与官方 Minnow 实验的关系**：官方仓库（GitHub 搜 CS144 minnow 镜像）的 Checkpoint 0 是 8 个连贯实验的开头，用 CMake 构建并自带基准测试；站内把它拆成独立可判题的作业：接口与官方完全一致（`byte_stream.hh`），测试覆盖官方要求的全部行为语义。想在本地跑官方完整版的，clone 官方仓库即可，你的 `byte_stream.cc` 可以直接复用。\n\n**判题说明**：提交后在沙箱里用 g++（C++20）编译你的 `byte_stream.cc`、提供的 `byte_stream_helpers.cc` 和测试文件 `byte_stream_test.cc`，运行全部 14 个用例，全部通过才算通过；若输出里出现 `COMPILE_ERROR` 和编译报错，请先修编译错误。",
+  "problems": [
+    {
+      "id": "bytestream",
+      "title": "可靠字节流 ByteStream",
+      "titleEn": "An In-Memory Reliable Byte Stream",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "easy",
+      "statement": "实现 `byte_stream.hh` 中声明的 `Writer` 与 `Reader` 接口（代码写在 `byte_stream.cc`，需要的成员变量加在 `byte_stream.hh` 的 `ByteStream` 类里）。\n\n**要实现的语义**（与官方 Checkpoint 0 一致）：\n\n1. 字节流在写入端和读取端之间按先进先出传递字节；对象构造时给定容量 `capacity`：任一时刻**已写入但尚未读出**的字节不得超过这个数；容量只限制内存占用，不限制流的总长度。\n2. `Writer::push(data)`：把 `data` 推入流，但只接收当前剩余容量装得下的部分，多出来的字节直接丢弃；已关闭或已出错的流再 push 没有任何效果。空字符串是空操作。\n3. `Writer::close()`：宣布写入端结束，此后不得再写入任何字节。\n4. `Writer::set_error()`：标记流出错。`Reader::has_error()` 能查到。\n5. `Reader::peek()`：返回缓冲区中等待读出的全部字节（一个 `string_view`，不要拷贝）；缓冲为空时返回空视图。\n6. `Reader::pop(len)`：从缓冲区头部移除 `len` 个字节；`len` 超过现有字节数时把缓冲区清空即可（不得下溢）。\n7. `Reader::is_finished()`：流结束且缓冲区已全部读出时为真。\n8. 计数器：`bytes_pushed`（累计写入）、`bytes_popped`（累计读出）、`bytes_buffered`（写入未读出）、`available_capacity`（`capacity - bytes_buffered`）在任何操作序列后都必须准确。\n\n**测试**：`byte_stream_test.cc` 有 14 个用例：初始状态、容量内写入、超容量截断、空写入、peek/pop 配合、越界 pop、关闭与结束、关闭后再写入、错误标记、容量为 1 的 1000 字节长流、交错读写、`read()` 辅助函数、计数器一致性。",
+      "statementEn": "Implement the `Writer` and `Reader` interfaces declared in `byte_stream.hh` (write the code in `byte_stream.cc`; add any member variables you need to the `ByteStream` class in `byte_stream.hh`).\n\n**Required semantics** (same as the official Checkpoint 0):\n\n1. The stream carries bytes from a writer to a reader in FIFO order. The object is constructed with a capacity: the number of bytes **written but not yet read** may never exceed it. Capacity bounds memory use, not the total length of the stream.\n2. `Writer::push(data)`: append `data` to the stream, accepting only what fits in the remaining capacity and discarding the rest; pushing into a closed or errored stream does nothing. An empty string is a no-op.\n3. `Writer::close()`: signal that the writer is done; no more bytes may ever be written.\n4. `Writer::set_error()`: mark the stream as errored, observable via `Reader::has_error()`.\n5. `Reader::peek()`: return all buffered bytes awaiting read (a `string_view`, no copying); an empty view when the buffer is empty.\n6. `Reader::pop(len)`: remove `len` bytes from the front of the buffer; if `len` exceeds the number of buffered bytes, clear the buffer (never underflow).\n7. `Reader::is_finished()`: true once the stream is closed and fully drained.\n8. Counters: `bytes_pushed`, `bytes_popped`, `bytes_buffered`, and `available_capacity` (= `capacity - bytes_buffered`) must stay exact after any sequence of operations.\n\n**Tests**: `byte_stream_test.cc` contains 14 cases: initial state, push within capacity, trimming beyond capacity, empty push, peek/pop interplay, overlong pop, close and finish, push after close, error marking, a 1000-byte stream with capacity 1, interleaved pushes and pops, the `read()` helper, and counter consistency.",
+      "editable": ["byte_stream.hh", "byte_stream.cc"],
+      "focus": { "file": "byte_stream.cc", "symbol": "push" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 14 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [
+        { "label": "第 2 讲：应用层与套接字编程", "href": "/courses/cs144/learn/lec02" },
+        { "label": "第 3 讲：可靠传输与滑动窗口", "href": "/courses/cs144/learn/lec03" }
+      ],
+      "hints": [
+        "在 `ByteStream` 的 protected 区加成员：一个 `std::string` 当缓冲区，加计数器（累计写入、累计读出）和两个 bool（是否关闭、是否出错）。`available_capacity` 不必单独存——它是容量减去缓冲区长度。",
+        "push 的顺序：先检查「已关闭或已出错」就直接返回；要写入的字节数取 `std::min(data.size(), available_capacity())`，只把这么多字节追加进缓冲区、计数。pop 同理：`len` 和缓冲区长度取 min 再从头部删除。",
+        "参考伪代码：push：`if (closed或error) return; n = min(size, capacity - buf.size()); buf += data 前 n 字节; pushed += n;`；pop：`n = min(len, buf.size()); buf.erase(0, n); popped += n;`；is_finished：`closed && buf.empty()`。"
+      ],
+      "tags": ["CS144", "字节流", "状态机"]
+    }
+  ]
+}

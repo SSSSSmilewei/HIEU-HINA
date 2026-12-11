@@ -1,0 +1,230 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1011a",
+  "title": "Stages",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1011/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nNatasha 即将飞往火星。她需要组装一枚火箭，火箭由若干级按某种顺序组成。每一级由一个小写拉丁字母表示。因此，火箭可以用一个字符串描述——即这些字母的拼接，代表各级。\n\n现有 $n$ 个可用的级。火箭必须恰好包含 $k$ 级。火箭中的各级应按其重量顺序排列。因此，在某个字母后面只能接字母表中至少相隔两个位置的字母（即中间至少跳过一个字母，或更多）。例如，在字母 'c' 后面不能接 'a'、'b'、'c' 和 'd'，但可以接 'e'、'f'、……、'z'。\n\n为了让火箭飞得尽可能远，其总重量应最小。火箭的重量等于各级重量之和。每一级的重量等于其字母在字母表中的序号。例如，'a' 的重量为 1 吨，'b' 的重量为 2 吨，'z' 的重量为 26 吨。\n\n请构造一枚总重量最小的火箭，或判断无法组装出符合要求的火箭。每个级最多只能使用一次。\n\n### 输入格式\n\n输入的第一行包含两个整数 $n$ 和 $k$（$1 \\le k \\le n \\le 50$），分别表示可用级的数量和火箭需用的级数。\n\n第二行包含一个长度为 $n$ 的字符串 $s$，由小写拉丁字母组成。每个字母代表一种可用的级。每个级最多只能使用一次。\n\n### 输出格式\n\n输出一个整数，表示火箭的最小总重量。如果无法组装出符合要求的火箭，则输出 $-1$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 3\nxyabd\n\n输出：\n29\n```\n\n**样例 2**\n\n```text\n输入：\n7 4\nproblem\n\n输出：\n34\n```\n\n**样例 3**\n\n```text\n输入：\n2 2\nab\n\n输出：\n-1\n```\n\n**样例 4**\n\n```text\n输入：\n12 1\nabaabbaaabbb\n\n输出：\n1\n```\n\n### 说明/提示\n\n在第一个样例中，以下火箭满足条件：\n\n- \"adx\"（重量为 $1+4+24=29$）；\n- \"ady\"（重量为 $1+4+25=30$）；\n- \"bdx\"（重量为 $2+4+24=30$）；\n- \"bdy\"（重量为 $2+4+25=31$）。\n\n\"adx\" 火箭的重量最小，因此答案为 $29$。\n\n在第二个样例中，目标火箭为 \"belo\"，其重量为 $2+5+12+15=34$。\n\n在第三个样例中，$n=k=2$，因此火箭必须包含 'a' 和 'b' 两级。但这两级在字母表中相邻，不满足条件。答案为 $-1$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 3\nxyabd",
+        "output": "29",
+        "hidden": false
+      },
+      {
+        "input": "7 4\nproblem",
+        "output": "34",
+        "hidden": false
+      },
+      {
+        "input": "2 2\nab",
+        "output": "-1",
+        "hidden": false
+      },
+      {
+        "input": "12 1\nabaabbaaabbb",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "implementation",
+    "sortings"
+  ],
+  "statementEn": "Natasha is going to fly to Mars. She needs to build a rocket, which consists of several stages in some order. Each of the stages is defined by a lowercase Latin letter. This way, the rocket can be described by the string — concatenation of letters, which correspond to the stages.\n\nThere are $n$ stages available. The rocket must contain exactly $k$ of them. Stages in the rocket should be ordered by their weight. So, after the stage with some letter can go only stage with a letter, which is at least two positions after in the alphabet (skipping one letter in between, or even more). For example, after letter 'c' can't go letters 'a', 'b', 'c' and 'd', but can go letters 'e', 'f', ..., 'z'.\n\nFor the rocket to fly as far as possible, its weight should be minimal. The weight of the rocket is equal to the sum of the weights of its stages. The weight of the stage is the number of its letter in the alphabet. For example, the stage 'a 'weighs one ton,' b 'weighs two tons, and' z' — $26$ tons.\n\nBuild the rocket with the minimal weight or determine, that it is impossible to build a rocket at all. Each stage can be used at most once.\n\n### Input\n\nThe first line of input contains two integers — $n$ and $k$ ($1 \\le k \\le n \\le 50$) – the number of available stages and the number of stages to use in the rocket.\n\nThe second line contains string $s$, which consists of exactly $n$ lowercase Latin letters. Each letter defines a new stage, which can be used to build the rocket. Each stage can be used at most once.\n\n### Output\n\nPrint a single integer — the minimal total weight of the rocket or -1, if it is impossible to build the rocket at all.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3\nxyabd\n\nOutput:\n29\n```\n\n**Example 2**\n\n```text\nInput:\n7 4\nproblem\n\nOutput:\n34\n```\n\n**Example 3**\n\n```text\nInput:\n2 2\nab\n\nOutput:\n-1\n```\n\n**Example 4**\n\n```text\nInput:\n12 1\nabaabbaaabbb\n\nOutput:\n1\n```\n\n### Note\n\nIn the first example, the following rockets satisfy the condition:\n\n- \"adx\" (weight is $1+4+24=29$);\n- \"ady\" (weight is $1+4+25=30$);\n- \"bdx\" (weight is $2+4+24=30$);\n- \"bdy\" (weight is $2+4+25=31$).\n\nRocket \"adx\" has the minimal weight, so the answer is $29$.\n\nIn the second example, target rocket is \"belo\". Its weight is $2+5+12+15=34$.\n\nIn the third example, $n=k=2$, so the rocket must have both stages: 'a' and 'b'. This rocket doesn't satisfy the condition, because these letters are adjacent in the alphabet. Answer is -1.\n"
+}

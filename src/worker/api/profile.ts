@@ -56,7 +56,7 @@ export interface ProfileRepo {
   language: string | null;
 }
 
-/** 贡献：站内学习记录（学讲义、做对练习、通过关卡、提问回答）+ 每一次判题提交，按天数 */
+/** 贡献的退路（仓库服务不可用时）：站内学习记录（学讲义、做对练习、通过关卡、提问回答）+ 每一次判题提交，按天数 */
 async function contributions(db: D1Database, userId: string, today: string): Promise<Record<string, number>> {
   const from = addDays(today, -371);
   const fromMs = Date.parse(`${from}T00:00:00+08:00`);
@@ -73,6 +73,28 @@ async function contributions(db: D1Database, userId: string, today: string): Pro
   const out: Record<string, number> = {};
   for (const r of [...act.results, ...subs.results]) out[r.day] = (out[r.day] ?? 0) + r.n;
   return out;
+}
+
+/**
+ * 贡献图以往协会仓库的提交为准（负责人 2026-12-06 定，docs/workspace.md）：读仓库服务的热力图，按北京时间归到天。
+ * 仓库服务没开、连不上或这个人还没有仓库账号时返回 null，由调用方退回站内学习记录。
+ */
+async function forgejoContributions(env: Env, owner: string | null, today: string): Promise<Record<string, number> | null> {
+  if (!owner || !forgejoEnabled(env)) return null;
+  try {
+    const res = await call<{ timestamp: number; contributions: number }[]>(env, "GET", `/users/${owner}/heatmap`, undefined, [404]);
+    if (res.status !== 200 || !Array.isArray(res.data)) return null;
+    const from = addDays(today, -371);
+    const out: Record<string, number> = {};
+    for (const r of res.data) {
+      const day = cnDate(r.timestamp * 1000);
+      if (day >= from && r.contributions > 0) out[day] = (out[day] ?? 0) + r.contributions;
+    }
+    return out;
+  } catch (err) {
+    console.error("主页读仓库热力图失败", owner, err);
+    return null;
+  }
 }
 
 /** 仓库服务里的数据：仓库列表、README、最近动态。仓库服务没开或连不上时都是空的，主页照常显示 */
@@ -139,7 +161,8 @@ export function profileRoutes(api: Router) {
     const insider = isMe || seesNames(c);
     const today = cnDate(Date.now());
     const owner = (await c.env.DB.prepare("SELECT username FROM forgejo_users WHERE user_id = ?").bind(row.id).first<{ username: string }>())?.username ?? null;
-    const [days, git, solved] = await Promise.all([
+    const [gitDays, siteDays, git, solved] = await Promise.all([
+      forgejoContributions(c.env, owner, today),
       contributions(c.env.DB, row.id, today),
       forgejoPart(c.env, owner, isMe),
       c.env.DB.prepare("SELECT COUNT(*) AS n FROM oj_solved WHERE user_id = ?").bind(row.id).first<{ n: number }>(),
@@ -169,7 +192,8 @@ export function profileRoutes(api: Router) {
       pinnedCustom: pinnedNames.length > 0,
       feed: git.feed,
       today,
-      contributions: days,
+      contributions: gitDays ?? siteDays,
+      contributionSource: gitDays ? "git" : "site",
       solved: solved?.n ?? 0,
     });
   });

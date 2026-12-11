@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, invalidate, useApi } from "../../api";
 import { compressImage } from "../../components/NoticeBody";
+import { MarkdownEditor } from "../../components/MarkdownEditor";
 import { Icon } from "../../icons";
 import type { Notice } from "../../types";
 import { Dialog, Empty, ErrorBox, Seg, Skeleton, Spinner, useConfirm, useDialogClose, useTitle, useToast } from "../../ui";
@@ -85,23 +86,41 @@ function NoticeForm({ initial }: { initial: Notice | null }) {
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const bodyRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const onPickImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const filePick = useRef<((f: File | null) => void) | null>(null);
+  const onPickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
     e.target.value = "";
-    if (!file) return;
+    filePick.current?.(file);
+    filePick.current = null;
+  };
+  useEffect(() => {
+    const el = fileRef.current;
+    if (!el) return;
+    const onCancel = () => {
+      filePick.current?.(null);
+      filePick.current = null;
+    };
+    el.addEventListener("cancel", onCancel);
+    return () => el.removeEventListener("cancel", onCancel);
+  }, []);
+  /** 编辑器的「图片」按钮调用：弹文件选择，传给现有上传接口，返回图片地址。 */
+  const uploadNoticeImage = async (): Promise<string> => {
+    filePick.current?.(null);
+    filePick.current = null;
+    fileRef.current?.click();
+    const file = await new Promise<File | null>((resolve) => {
+      filePick.current = resolve;
+    });
+    if (!file) throw new Error("没有选择图片");
     setUploading(true);
     setError(null);
     try {
       const { url } = await api<{ url: string }>("/api/admin/notices/image", { body: { data: await compressImage(file) } });
-      const at = bodyRef.current?.selectionStart ?? body.length;
-      const before = body.slice(0, at);
-      const after = body.slice(at);
-      const md = `${before && !before.endsWith("\n") ? "\n" : ""}![](${url})\n`;
-      setBody(before + md + after);
+      return url;
     } catch (err) {
-      setError((err as Error).message);
+      toast((err as Error).message, "error");
+      throw err;
     } finally {
       setUploading(false);
     }
@@ -152,18 +171,12 @@ function NoticeForm({ initial }: { initial: Notice | null }) {
         标题
         <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} required />
       </label>
-      <label className="field">
-        正文
-        <textarea ref={bodyRef} className="input" rows={6} value={body} onChange={(e) => setBody(e.target.value)} maxLength={4000} />
-        <span className="row wrap" style={{ gap: 10 }}>
-          <button type="button" className="btn btn-ghost btn-sm" disabled={uploading} onClick={() => fileRef.current?.click()}>
-            {uploading ? <Spinner /> : <Icon name="plus" size={14} stroke={2} />}
-            插入图片
-          </button>
-          <span className="hint xsmall">图片以 ![](地址) 单独成行的形式写入正文。</span>
-        </span>
-        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onPickImage} />
-      </label>
+      <div className="field">
+        <span>正文</span>
+        <MarkdownEditor value={body} onChange={setBody} maxLength={4000} ariaLabel="正文" upload={uploadNoticeImage} />
+        <span className="hint xsmall">{uploading ? "图片正在上传…" : "正文按 Markdown 渲染；图片以 ![](地址) 单独成行的形式写入。"}</span>
+      </div>
+      <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onPickImage} />
       {kind === "competition" && (
         <>
           <div className="row wrap">

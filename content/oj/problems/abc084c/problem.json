@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc084c",
+  "title": "Special Trains",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://atcoder.jp/contests/abc084/tasks/abc084_c",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n在 Atcoder 国，一条东西方向的铁路线已经建成。\n\n这条铁路线共有 $N$ 个车站，从西到东依次编号为 $1, 2, \\ldots, N$。\n\n明天将举行铁路线的开通仪式。\n\n在这条铁路线中，对于所有满足 $1 \\leq i \\leq N-1$ 的整数 $i$，有列车从车站 $i$ 开往车站 $i+1$，每趟列车行驶时间为 $C_i$ 秒。除此之外，没有其他列车运行。\n\n从车站 $i$ 到车站 $i+1$ 的第一班列车将在开通仪式开始后 $S_i$ 秒从车站 $i$ 发车，之后每隔 $F_i$ 秒会有一班列车从车站 $i$ 发车。\n\n此外，保证 $S_i$ 能被 $F_i$ 整除。\n\n也就是说，设 $A \\% B$ 表示 $A$ 除以 $B$ 的余数，则只有当 $S_i \\leq t$ 且 $t \\% F_i = 0$ 时，才会有列车在开通仪式开始后 $t$ 秒从车站 $i$ 出发，并在开通仪式开始后 $t + C_i$ 秒到达车站 $i+1$。\n\n不考虑上下车所需的时间，对于每个车站 $i$，请你求出如果在开通仪式开始时位于车站 $i$，最早能在开通仪式开始后多少秒到达车站 $N$。\n\n### 输入格式\n\n输入以如下格式从标准输入读入。\n\n> $N$  \n> $C_1$ $S_1$ $F_1$  \n> $C_2$ $S_2$ $F_2$  \n> $\\vdots$  \n> $C_{N-1}$ $S_{N-1}$ $F_{N-1}$\n\n### 输出格式\n\n对于每个 $i$（$1 \\leq i \\leq N$），在第 $i$ 行输出如果在开通仪式开始时位于车站 $i$，最早能在开通仪式开始后多少秒到达车站 $N$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n6 5 1\n1 10 1\n\n输出：\n12\n11\n0\n```\n\n**样例 2**\n\n```text\n输入：\n4\n12 24 6\n52 16 4\n99 2 2\n\n输出：\n187\n167\n101\n0\n```\n\n**样例 3**\n\n```text\n输入：\n4\n12 13 1\n44 17 17\n66 4096 64\n\n输出：\n4162\n4162\n4162\n0\n```\n\n### 说明/提示\n\n### 数据范围\n\n- $1 \\leq N \\leq 500$\n- $1 \\leq C_i \\leq 100$\n- $1 \\leq S_i \\leq 10^5$\n- $1 \\leq F_i \\leq 100$\n- $S_i \\% F_i = 0$\n- 所有输入均为整数\n\n### 样例解释 1\n\n从车站 $1$ 出发，移动过程如下：\n- 在开通仪式开始后 $5$ 秒，乘坐前往车站 $2$ 的列车。\n- 在开通仪式开始后 $11$ 秒，到达车站 $2$。\n- 在开通仪式开始后 $11$ 秒，乘坐前往车站 $3$ 的列车。\n- 在开通仪式开始后 $12$ 秒，到达车站 $3$。\n\n从车站 $2$ 出发，移动过程如下：\n- 在开通仪式开始后 $10$ 秒，乘坐前往车站 $3$ 的列车。\n- 在开通仪式开始后 $11$ 秒，到达车站 $3$。\n\n需要注意的是，对于车站 $3$，也必须输出 $0$。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n6 5 1\n1 10 1",
+        "output": "12\n11\n0",
+        "hidden": false
+      },
+      {
+        "input": "4\n12 13 1\n44 17 17\n66 4096 64",
+        "output": "4162\n4162\n4162\n0",
+        "hidden": false
+      },
+      {
+        "input": "4\n12 24 6\n52 16 4\n99 2 2",
+        "output": "187\n167\n101\n0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 3000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "A railroad running from west to east in Atcoder Kingdom is now complete.\n\nThere are N stations on the railroad, numbered 1 through N from west to east.\n\nTomorrow, the opening ceremony of the railroad will take place.\n\nOn this railroad, for each integer i such that 1≤i≤$N-1$, there will be trains that run from Station i to Station $i+1$ in C_i seconds. No other trains will be operated.\n\nThe first train from Station i to Station $i+1$ will depart Station i S_i seconds after the ceremony begins. Thereafter, there will be a train that departs Station i every F_i seconds.\n\nHere, it is guaranteed that F_i divides S_i.\n\nThat is, for each Time t satisfying S_i≤t and t％$F_i=0$, there will be a train that departs Station i t seconds after the ceremony begins and arrives at Station $i+1$ $t+C_i$ seconds after the ceremony begins, where A％B denotes A modulo B, and there will be no other trains.\n\nFor each i, find the earliest possible time we can reach Station N if we are at Station i when the ceremony begins, ignoring the time needed to change trains.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nC_1 S_1 F_1\n:\n$C_{N-1}$ $S_{N-1}$ $F_{N-1}$\n\n### Output\n\nPrint N lines. Assuming that we are at Station $i (1$≤i≤$N) when$ the ceremony begins, if the earliest possible time we can reach Station N is x seconds after the ceremony begins, the $i-th$ line should contain x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n6 5 1\n1 10 1\n\nOutput:\n12\n11\n0\n```\n\n**Example 2**\n\n```text\nInput:\n4\n12 24 6\n52 16 4\n99 2 2\n\nOutput:\n187\n167\n101\n0\n```\n\n**Example 3**\n\n```text\nInput:\n4\n12 13 1\n44 17 17\n66 4096 64\n\nOutput:\n4162\n4162\n4162\n0\n```\n\n### Note\n\n### Constraints\n\n* 1≤N≤500\n* 1≤C_i≤100\n* 1≤S_i≤10^5\n* 1≤F_i≤10\n* S_i％$F_i=0$\n* All input values are integers.\n"
+}

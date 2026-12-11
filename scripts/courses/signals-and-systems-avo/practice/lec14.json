@@ -1,0 +1,28 @@
+[
+  {
+    "id": "lec14-q1",
+    "type": "choice",
+    "prompt": "改编自官方习题 P14.1。$y(t)=[A+x(t)]\\cos\\omega_c t$，$x(t)=\\cos\\omega_m t$。示波器上观察到已调信号的包络最大值为 3 V、最小值为 1 V。调制指数 $K/A$ 是多少？",
+    "options": ["0.5", "1", "1.5", "2"],
+    "answer": 0,
+    "explain": "包络为 $A+x(t)$：最大 $A+K=3$、最小 $A-K=1$，解得 $A=2$、$K=1$，$m=K/A=0.5$，即 50% 调制（终端实算）。此时包络恒正、无失真，可以用包络检波恢复 $x(t)$；若最小值跌破零（过调制），包络检波就会失真。",
+    "origin": "official"
+  },
+  {
+    "id": "lec14-q2",
+    "type": "choice",
+    "prompt": "改编自官方习题 P14.4。演示中的频谱分析仪以间隔 $T$ 截取 $N=5$ 个样本 $x[n]=x_c(nT)$ 并计算 $X[k]=\\sum_{n=0}^{N-1}x[n]e^{-j2\\pi kn/N}$。设 $x_c(t)=\\cos\\omega_0 t$ 且 $\\omega_0 T=\\frac{4\\pi}{5}$。哪些 $k$ 的 $X[k]$ 非零、幅值是多少？",
+    "options": ["k=2 与 k=3，幅值各 2.5", "k=0 与 k=1，幅值各 2.5", "k=1 与 k=4，幅值各 2.5", "只有 k=2，幅值 5"],
+    "answer": 0,
+    "explain": "$x[n]=\\cos(4\\pi n/5)$ 的数字频率恰好落在 DFT 第 2 个频点上：正频率分量贡献 $k=2$，负频率分量 $-4\\pi/5\\equiv 2\\pi-4\\pi/5$ 贡献 $k=3$，各得 $N/2=2.5$，其余 $k$ 为零（终端 DFT 实算：$X[2]=X[3]=2.5$）。若 $\\omega_0 T$ 不正落在频点上，能量会泄漏到所有频点。",
+    "origin": "official"
+  },
+  {
+    "id": "lec14-q3",
+    "type": "text",
+    "prompt": "改编自官方习题 P14.2。系统 $y(t)=x(2t)$。若 $X(j\\omega)$ 带限于 $|\\omega|\\le\\omega_M$，写出 $Y(j\\omega)$ 与 $X$ 的关系，并指出输出的带宽。",
+    "answer": ["Y(jω) = (1/2)X(jω/2)，带宽 2ωM", "Y(jω)=½X(jω/2)，带宽 2ωM", "(1/2)X(jω/2)"],
+    "explain": "作变量代换 $\\tau=2t$：$Y(j\\omega)=\\int x(2t)e^{-j\\omega t}dt=\\frac{1}{2}\\int x(\\tau)e^{-j(\\omega/2)\\tau}d\\tau=\\frac{1}{2}X(j\\omega/2)$（用高斯脉冲做数值傅里叶变换逐点验证一致）。时间压缩一倍，频谱扩展一倍且幅度减半，输出带宽为 $2\\omega_M$。",
+    "origin": "official"
+  }
+]

@@ -1,35 +1,20 @@
-import { Fragment } from "react";
+import { Prose } from "./Prose";
 
-/** 正文里单独占一行的 ![说明](https://…) 显示成图片，其余按纯文本。 */
-const IMG_LINE = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/;
-
+/**
+ * 公告正文：按 Markdown 渲染（和讲义同一条管线：代码高亮、KaTeX、DOMPurify 净化），
+ * 单独一行的 ![说明](地址) 由渲染器原生处理。
+ */
 export function NoticeBody({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
-  const parts: { img?: { alt: string; src: string }; text?: string }[] = [];
-  let buf: string[] = [];
-  const flush = () => {
-    if (buf.length) parts.push({ text: buf.join("\n") });
-    buf = [];
-  };
-  for (const line of text.split("\n")) {
-    const m = IMG_LINE.exec(line.trim());
-    if (m) {
-      flush();
-      parts.push({ img: { alt: m[1], src: m[2] } });
-    } else buf.push(line);
-  }
-  flush();
   return (
-    <div className={className} style={{ whiteSpace: "pre-wrap", ...style }}>
-      {parts.map((p, i) => (
-        <Fragment key={i}>
-          {p.img ? <img className="notice-img" src={p.img.src} alt={p.img.alt} loading="lazy" /> : p.text}
-        </Fragment>
-      ))}
+    <div style={style}>
+      <Prose className={`prose md-inline${className ? ` ${className}` : ""}`} source={text} />
     </div>
   );
 }
 
 /** 不含图片的纯文字摘要，用于折叠预览。 */
+const IMG_LINE = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/;
+
 export function plainBody(text: string) {
   return text
     .split("\n")

@@ -102,6 +102,15 @@ export function readPrefs(): Prefs {
 
 const mq = typeof window !== "undefined" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
+/**
+ * 探险模式把皮肤临时换成 pixel 时打开：期间系统深浅变化、别处改外观都先不要应用，
+ * 免得把探险页面的像素皮肤盖掉；出来时会重新应用一遍。
+ */
+let prefsHold = false;
+export function holdPrefs(hold: boolean): void {
+  prefsHold = hold;
+}
+
 export function resolvedMode(p: Prefs): "light" | "dark" {
   if (p.theme === "system") return mq?.matches ? "dark" : "light";
   return p.theme;
@@ -120,6 +129,7 @@ function styleTag(id: string, css: string) {
 }
 
 export function applyPrefs(p: Prefs) {
+  if (prefsHold) return;
   const root = document.documentElement;
   const mode = resolvedMode(p);
   styleTag("hiana-custom", p.custom ? paletteCss(p.custom) : "");

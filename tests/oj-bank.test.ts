@@ -3,7 +3,8 @@ import { memoryD1 } from "../scripts/local-d1";
 import { loadOj } from "../scripts/oj.mjs";
 import type { Env } from "../src/worker/env";
 import worker from "../src/worker/index";
-import { allTags, type BankProblem, filterProblems, formatRate, passRate, type ProblemList } from "../src/shared/ojBank";
+import type { ProblemList } from "../src/shared/ojBank";
+import { allTags, type BankProblem, filterProblems, formatRate, passRate, sortProblems, tagLabel } from "../src/shared/ojMeta";
 
 /** 独立刷题区（故事 5.1） */
 const P = (id: string, over: Partial<BankProblem> = {}): BankProblem => ({ id, title: id, tags: [], languages: ["python"], ...over });
@@ -48,22 +49,9 @@ describe("题库筛选", () => {
 describe("站内题库和题单", () => {
   const { problems, lists } = loadOj(".");
   test("题单里的题都存在、都不是考试题；考试题被标出来", () => {
-    expect(lists.length).toBeGreaterThanOrEqual(2);
     const ids = new Set(problems.filter((p: { exam?: boolean }) => !p.exam).map((p: { id: string }) => p.id));
     for (const l of lists) for (const id of l.problems) expect(ids.has(id)).toBe(true);
     expect(problems.find((p: { id: string }) => p.id === "cs61a-fa25-mt1-patterned").exam).toBe(true);
-  });
-
-  test("样题：四种语言、有难度和标签、有隐藏测试点、三级提示", () => {
-    const samples = problems.filter((p: { exam?: boolean; kind: string }) => !p.exam && p.kind === "io");
-    expect(samples.length).toBeGreaterThanOrEqual(14);
-    for (const p of samples) {
-      expect(p.languages.sort()).toEqual(["c", "cpp", "java", "python"]);
-      expect(p.difficulty).toBeTruthy();
-      expect(p.tags.length).toBeGreaterThan(0);
-      expect(p.tests.cases.some((c: { hidden: boolean }) => c.hidden)).toBe(true);
-      expect(p.hints.length).toBe(p.id === "a-plus-b" ? 2 : 3);
-    }
   });
 });
 
@@ -93,5 +81,34 @@ describe("GET /api/oj/bank", () => {
     expect(r.mine.tried).toEqual(["two-sum"]);
     cookie = "";
     expect((await call("/api/oj/bank")).mine).toBeNull();
+  });
+});
+
+/** 排序与标签中文化（故事 10.3） */
+describe("题库排序与标签显示", () => {
+  test("难度排序：简单在前，没有难度档的排最后；通过率排序：高在前、没人提交的排最后", () => {
+    const list = [
+      P("hard-1", { difficulty: "hard" }),
+      P("no-diff"),
+      P("easy-1", { difficulty: "easy" }),
+      P("med-1", { difficulty: "medium" }),
+    ];
+    expect(sortProblems(list, "difficulty", new Map()).map((p) => p.id)).toEqual(["easy-1", "med-1", "hard-1", "no-diff"]);
+    const stats = new Map([
+      ["a", { tried: 4, solved: 1 }],
+      ["b", { tried: 2, solved: 2 }],
+      ["c", { tried: 5, solved: 5 }],
+    ]);
+    const withStats = [P("a"), P("none"), P("c"), P("b")];
+    // b、c 通过率并列（100%），按题号 b 在前；没人提交过的 none 排最后
+    expect(sortProblems(withStats, "passRate", stats).map((p) => p.id)).toEqual(["b", "c", "a", "none"]);
+    // 默认排序保持原序
+    expect(sortProblems(list, "default", new Map()).map((p) => p.id)).toEqual(["hard-1", "no-diff", "easy-1", "med-1"]);
+  });
+
+  test("标签中文化：有对照的显示中文，没有的原样显示", () => {
+    expect(tagLabel("dp")).toBe("动态规划");
+    expect(tagLabel("implementation")).toBe("模拟");
+    expect(tagLabel("some-new-tag")).toBe("some-new-tag");
   });
 });

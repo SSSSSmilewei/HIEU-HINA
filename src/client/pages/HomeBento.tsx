@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { pickProblem, streakDays } from "../../shared/homeStats";
+import { pickFeaturedCourses, pickProblem } from "../../shared/homeStats";
+import type { ExploreModuleBrief } from "../../shared/homeStats";
 import type { BankProblem, Difficulty } from "../../shared/ojBank";
-import { itemHref } from "../library";
-import { longDay, useApi } from "../api";
+import { useApi } from "../api";
 import type { TitledPin } from "../components/PinRows";
-import { Welcome } from "../greeting/Welcome";
 import { Icon } from "../icons";
 import { Link } from "../router";
-import { SHAPES } from "../shapes";
-import type { HeatmapPayload, NextItem } from "../types";
+import type { CourseSummary } from "../types";
+import { ErrorBox, Skeleton, SkeletonCards } from "../ui";
 
 /**
- * 首页上半部分（Material You 第 6 步，两套皮肤共用）：问候横幅 + 刷题推荐、排行、最近的问题三张卡片。
- * 原来的签到卡、热力图、接下来、知识块、公告都还在下面，一个不少。
+ * 首页重构（主页路线不明确 → 双线独立、分阶段展示）的可复用小件：
+ * 波浪进度条、精选站内课程、今日一题、最近的问题，以及 /oj/index.json 的一次性读取。
+ * 性能约定：绝不从这里 import shared/ojBank 的运行时值（那个文件带 zod，不能进首页首屏包），只允许 import type。
  */
 
 /** 波浪进度条：做完的部分是波浪线，没做完的是直线（Material 3 Expressive） */
@@ -29,197 +29,179 @@ export function WaveProgress({ ratio, label, width = 240 }: { ratio: number; lab
   );
 }
 
-export function HomeBanner({ today, week, next, heat, campus }: { today?: string; week?: number | null; next?: NextItem; heat?: HeatmapPayload; campus: boolean }) {
-  const streak = useMemo(() => (heat ? streakDays(heat.series, heat.today) : null), [heat]);
-  const u = next?.next;
+/* ---------- 刷题区的数据（/oj/index.json 一次读全站共用） ---------- */
+
+/** /api/oj/bank 的形态：每道题的统计；登录了再带上我通过、交过的题（游客 mine 为 null） */
+export interface Bank {
+  stats: Record<string, { tried: number; solved: number }>;
+  mine: { solved: string[]; tried: string[] } | null;
+}
+
+/** /oj/index.json 的形态：题目列表（考试题带 exam 标记）+ 探险模块 */
+export interface OjIndex {
+  problems: BankProblem[];
+  modules: ExploreModuleBrief[];
+}
+
+let indexPromise: Promise<OjIndex | null> | null = null;
+function loadOjIndex(): Promise<OjIndex | null> {
+  if (!indexPromise) {
+    indexPromise = fetch("/oj/index.json")
+      .then((r) => (r.ok ? (r.json() as Promise<OjIndex>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .catch(() => null);
+  }
+  return indexPromise;
+}
+
+/** 读一次 /oj/index.json（首页里几张卡片共用）；失败时 index 为 null、failed 为 true，界面各自给兜底 */
+export function useOjIndex(): { index: OjIndex | null; failed: boolean } {
+  const [state, setState] = useState<{ index: OjIndex | null; failed: boolean }>({ index: null, failed: false });
+  useEffect(() => {
+    let alive = true;
+    void loadOjIndex().then((index) => {
+      if (alive) setState({ index, failed: index === null });
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return state;
+}
+
+/** 和 shared/ojBank 的 DIFFICULTY_TEXT 一样；那个文件带着 zod，首屏不加载它 */
+const DIFFICULTY_TEXT: Record<Difficulty, string> = { easy: "简单", medium: "中等", hard: "困难" };
+
+/** 今日一题：没通过的题里按日期轮换挑一道简单的，一行直达做题页 */
+export function OjDailyRow({ today }: { today?: string }) {
+  const { index } = useOjIndex();
+  const bank = useApi<Bank>("/api/oj/bank");
+  const pick = useMemo(() => {
+    if (!index || !bank.data || !today) return undefined;
+    return pickProblem(index.problems, new Set(bank.data.mine?.solved ?? []), new Set(bank.data.mine?.tried ?? []), today);
+  }, [index, bank.data, today]);
+  if (pick === undefined) return null;
+  if (pick === null)
+    return (
+      <Link to="/oj" className="hm-oj-daily">
+        题库里的题已全部通过，去题库按标签继续练习
+      </Link>
+    );
+  const stat = bank.data?.stats[pick.id];
+  const meta = [
+    pick.difficulty ? DIFFICULTY_TEXT[pick.difficulty] : null,
+    stat && stat.tried > 0 ? `通过率 ${Math.round((stat.solved / stat.tried) * 100)}%` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
-    <section className="bento-banner" aria-label="今天">
-      <svg className="bento-deco bento-deco-a" aria-hidden="true" viewBox="0 0 100 100">
-        <path d={SHAPES.cookie9} />
-      </svg>
-      <div className="bento-banner-main">
-        <span className="eyebrow">{today ? [week ? `第 ${week} 周` : null, longDay(today)].filter(Boolean).join(" · ") : " "}</span>
-        <Welcome />
-        {next && next.progress.items > 0 && (
-          <div className="bento-progress">
-            <WaveProgress ratio={next.progress.ratio} label={`${next.title} 进度`} />
-            <span className="small">
-              {next.title} · <span className="num">{next.progress.doneItems} / {next.progress.items}</span>
-            </span>
-          </div>
-        )}
-        <div className="row wrap" style={{ gap: 10 }}>
-          {next && u ? (
-            <Link to={itemHref(next.slug, u)} className="btn btn-primary btn-lg">
-              继续学习：{u.title.length > 14 ? `${u.title.slice(0, 14)}…` : u.title}
-            </Link>
-          ) : (
-            <Link to="/courses" className="btn btn-primary btn-lg">
-              去选课
-            </Link>
-          )}
-          {campus && (
-            <Link to="/checkin" className="btn btn-soft btn-lg">
-              <Icon name="camera" size={18} />
-              签到
-            </Link>
-          )}
-        </div>
+    <Link to={`/oj/p/${pick.id}`} ct="oj:home" className="hm-oj-daily">
+      <span className="xsmall sub">今日一题</span>
+      <span className="grow ellipsis">{pick.title}</span>
+      {meta && <span className="small sub num">{meta}</span>}
+    </Link>
+  );
+}
+
+/* ---------- 精选站内课程（游客与新手阶段共用） ---------- */
+
+/** 精选站内课程：五门主力课（阶段标 + 徽章）+ 数学课一行；清单与文案来自 shared/homeStats */
+export function FeaturedCourses() {
+  const { data, error, reload } = useApi<CourseSummary[]>("/api/courses");
+  const picked = useMemo(() => (data ? pickFeaturedCourses(data) : null), [data]);
+  const total = data?.length ?? 0;
+  if (error && !data) return <ErrorBox error={error} onRetry={reload} />;
+  if (!picked) return <SkeletonCards n={5} h={150} />;
+  if (!picked.main.length && !picked.math.length) return null;
+  return (
+    <section className="section hm-featured" aria-labelledby="featured-h">
+      <div className="section-head">
+        <h2 id="featured-h" className="h2">
+          精选站内课程
+        </h2>
+        <Link to="/courses" className="more-link">
+          全部课程
+          <Icon name="arrowRight" size={16} stroke={2} />
+        </Link>
       </div>
-      {streak !== null && (
-        <div className="bento-streak" aria-label={`连续学习 ${streak} 天`}>
-          <span className="bento-streak-num num">{streak}</span>
-          <span className="small">天连续学习</span>
+      <div className="hm-featured-grid">
+        {picked.main.map((c) => (
+          <article key={c.slug} className="hm-course-card" data-ct-host>
+            <div className="hm-course-top">
+              <span className="hm-stage-tag">{c.stage}</span>
+              <span className="course-code ellipsis">{c.provider}</span>
+            </div>
+            <Link to={`/courses/${c.slug}`} ct={`course:${c.slug}`} className="course-title">
+              <span>{c.title}</span>
+            </Link>
+            <p className="small sub pretty clamp-2">{c.summary}</p>
+            <div className="hm-course-foot small sub">
+              <span className="tag">{c.badge}</span>
+              <span className="num">{c.itemCount} 项</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      {picked.math.length > 0 && (
+        <div className="hm-math-strip">
+          <span className="small sub">数学基础：</span>
+          {picked.math.map((c) => (
+            <Link key={c.slug} to={`/courses/${c.slug}`} ct={`course:${c.slug}`} className="hm-math-item">
+              <span className="ellipsis">{c.title}</span>
+              <span className="xsmall sub num">{c.itemCount} 项</span>
+            </Link>
+          ))}
+          {total > 0 && (
+            <Link to="/courses" className="more-link" style={{ minHeight: 0, marginLeft: "auto" }}>
+              全部 {total} 门课程
+              <Icon name="arrowRight" size={16} stroke={2} />
+            </Link>
+          )}
         </div>
       )}
     </section>
   );
 }
 
-/** 和 shared/ojBank 的 DIFFICULTY_TEXT 一样；那个文件带着 zod，首屏不加载它 */
-const DIFFICULTY_TEXT: Record<Difficulty, string> = { easy: "简单", medium: "中等", hard: "困难" };
+/* ---------- 最近的问题（讲义上的蓝色钉子） ---------- */
 
-interface Bank {
-  stats: Record<string, { tried: number; solved: number }>;
-  mine: { solved: string[]; tried: string[] } | null;
-}
-
-/** 刷题推荐：没通过的题里挑一道简单的；按钮长成做题界面（oj-hero） */
-function OjPickCard({ today }: { today?: string }) {
-  const [problems, setProblems] = useState<BankProblem[] | null>(null);
-  const bank = useApi<Bank>("/api/oj/bank");
-  useEffect(() => {
-    fetch("/oj/index.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d: { problems: BankProblem[] }) => setProblems(d.problems), () => setProblems([]));
-  }, []);
-  const pick = useMemo(() => {
-    if (!problems || !bank.data || !today) return undefined;
-    return pickProblem(problems, new Set(bank.data.mine?.solved ?? []), new Set(bank.data.mine?.tried ?? []), today);
-  }, [problems, bank.data, today]);
-  const stat = pick ? bank.data?.stats[pick.id] : undefined;
-  return (
-    <article className="bento-card bento-oj" data-ct-host>
-      <span className="bento-label">刷题 · 今日推荐</span>
-      {pick === undefined ? (
-        <strong className="bento-title">正在挑选题目…</strong>
-      ) : pick === null ? (
-        <strong className="bento-title">题库里的题全部通过了</strong>
-      ) : (
-        <>
-          <strong className="bento-title">{pick.title}</strong>
-          <div className="row wrap" style={{ gap: 6 }}>
-            {pick.difficulty && <span className="bento-chip">{DIFFICULTY_TEXT[pick.difficulty]}</span>}
-            {pick.tags.slice(0, 2).map((t) => (
-              <span key={t} className="bento-chip">
-                {t}
-              </span>
-            ))}
-            {stat && stat.tried > 0 && <span className="bento-chip num">通过率 {Math.round((stat.solved / stat.tried) * 100)}%</span>}
-          </div>
-        </>
-      )}
-      <span className="grow" />
-      <div className="bento-split">
-        <Link to={pick ? `/oj/p/${pick.id}` : "/oj"} ct="oj:home" className="btn bento-split-main">
-          {pick ? "开始做题" : "打开题库"}
-        </Link>
-        <Link to="/oj" className="btn bento-split-more" aria-label="打开题库，选择其他题目">
-          <Icon name="arrowRight" size={18} stroke={2.2} />
-        </Link>
-      </div>
-    </article>
-  );
-}
-
-interface RankRow {
-  rank: number;
-  name: string;
-  total: number;
-  me: boolean;
-}
-interface Ranking {
-  rows: RankRow[];
-  mine: { rank: number | null; total: number } | null;
-}
-
-function RankCard() {
-  const r = useApi<Ranking>("/api/ranking");
-  const top = r.data?.rows.slice(0, 3) ?? [];
-  const mine = r.data?.mine;
-  return (
-    <article className="bento-card bento-rank">
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <span className="bento-label">本学期综合排行</span>
-        <Link to="/rank" className="more-link">
-          全部
-          <Icon name="arrowRight" size={16} stroke={2} />
-        </Link>
-      </div>
-      {mine && (
-        <div className="bento-rank-mine">
-          <span className="bento-rank-num num">{mine.rank ?? "—"}</span>
-          <span className="small sub">
-            我的名次 · <span className="num">{mine.total}</span> 分
-          </span>
-        </div>
-      )}
-      <ol className="bento-rank-list">
-        {top.map((x) => (
-          <li key={`${x.rank}-${x.name}`} className={x.me ? "is-me" : undefined}>
-            <span className="bento-rank-badge num">{x.rank}</span>
-            <span className="grow ellipsis">{x.name}</span>
-            <span className="num small sub">{x.total}</span>
-          </li>
-        ))}
-        {r.data && !top.length && <li className="small sub">本学期还没有人上榜</li>}
-      </ol>
-    </article>
-  );
-}
-
-function QuestionsCard() {
+/** 社区动态里的「最近的问题」：最新的三条，点一条跳到讲义上那颗钉子 */
+export function QuestionsCompactCard() {
   const q = useApi<TitledPin[]>("/api/pins/recent");
   const list = q.data?.slice(0, 3) ?? [];
   return (
-    <article className="bento-card bento-questions">
+    <article className="card hm-q-card" aria-label="最近的问题">
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <span className="bento-label">最近的问题</span>
-        <Link to="/courses?tab=questions" className="more-link">
+        <h2 className="h3">最近的问题</h2>
+        <Link to="/courses?tab=questions" className="more-link" style={{ minHeight: 0 }}>
           全部
           <Icon name="arrowRight" size={16} stroke={2} />
         </Link>
       </div>
-      <ul className="bento-q-list">
-        {list.map((p) => (
-          <li key={p.id}>
-            <Link to={`/courses/${p.course}/learn/${p.page}?pin=${p.id}`} className="bento-q">
-              <span className={`bento-q-mark ${p.status === "resolved" ? "resolved" : p.answered ? "answered" : "open"}`} aria-hidden="true">
-                <svg viewBox="0 0 100 100">
-                  <path d={p.status === "resolved" ? SHAPES.cookie4 : SHAPES.cookie9} />
-                </svg>
-              </span>
-              <span className="grow stack" style={{ gap: 0, minWidth: 0 }}>
-                <span className="ellipsis">{p.messages[0]?.body}</span>
-                <span className="xsmall sub ellipsis">
-                  {p.courseTitle} · {p.status === "resolved" ? "已解决" : p.answered ? `${p.messages.length - 1} 条回答` : "等待回答"}
+      {q.error && !q.data ? (
+        <ErrorBox error={q.error} onRetry={q.reload} />
+      ) : !q.data ? (
+        <div className="stack" aria-busy="true" aria-label="正在加载">
+          <Skeleton h={18} w="70%" />
+          <Skeleton h={18} w="55%" />
+        </div>
+      ) : (
+        <ul className="hm-q-list">
+          {list.map((p) => (
+            <li key={p.id}>
+              <Link to={`/courses/${p.course}/learn/${p.page}?pin=${p.id}`} className="hm-q-item">
+                <span className={`hm-q-dot ${p.status === "resolved" ? "resolved" : p.answered ? "answered" : "open"}`} aria-hidden="true" />
+                <span className="grow stack" style={{ gap: 2, minWidth: 0 }}>
+                  <span className="ellipsis">{p.messages[0]?.body}</span>
+                  <span className="xsmall sub ellipsis">
+                    {p.courseTitle} · {p.status === "resolved" ? "已解决" : p.answered ? `${p.messages.length - 1} 条回答` : "等待回答"}
+                  </span>
                 </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-        {q.data && !list.length && <li className="small sub">还没有人提问。读讲义时遇到不懂的地方，可以在段落上钉一个问题。</li>}
-      </ul>
+              </Link>
+            </li>
+          ))}
+          {!list.length && <li className="small sub">还没有人提问。读讲义遇到不懂的地方，可以在段落上钉一个问题。</li>}
+        </ul>
+      )}
     </article>
-  );
-}
-
-export function HomeBento({ today }: { today?: string }) {
-  return (
-    <div className="bento-row">
-      <OjPickCard today={today} />
-      <RankCard />
-      <QuestionsCard />
-    </div>
   );
 }

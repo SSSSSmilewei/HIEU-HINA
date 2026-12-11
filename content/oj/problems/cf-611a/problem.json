@@ -1,0 +1,263 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-611a",
+  "title": "New Year and Days",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/611/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n今天是星期三，一周的第三天。更有趣的是，明天就是 2015 年的最后一天。\n\nLimak 是一只小北极熊。他非常喜欢这一年。现在，他对即将到来的 2016 年感到非常期待。\n\nLimak 想要证明自己是一只负责任的熊。他打算全年定期储存糖果！他考虑了各种储蓄计划。他可以选择每周的某一天，或者每月的某一天来储存一颗糖果。\n\nLimak 选择了一个具体的计划。但他不确定按照自己的计划，在 2016 年能储存多少颗糖果。请你帮他计算一下，并告诉他吧。\n\n### 输入格式\n\n输入只有一行，格式如下两种之一：\n\n- “$x$ of week”，其中 $x$（$1 \\leq x \\leq 7$）表示一周中的第 $x$ 天。第 1 天是星期一，第 7 天是星期日。\n- “$x$ of month”，其中 $x$（$1 \\leq x \\leq 31$）表示每月的第 $x$ 天。\n\n### 输出格式\n\n输出一个整数，即 Limak 在 2016 年能储存的糖果数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 of week\n\n输出：\n52\n```\n\n**样例 2**\n\n```text\n输入：\n30 of month\n\n输出：\n11\n```\n\n### 说明/提示\n\n北极熊使用的是格里历（公历）。这是最常用的日历，你也可能在用。如果你想了解更多，可以在维基百科上阅读相关内容：https://en.wikipedia.org/wiki/Gregorian_calendar。每周的第一天为星期一。\n\n在第一个样例中，Limak 想在每个星期四（即一周的第 4 天）储存一颗糖果。2016 年共有 $52$ 个星期四，因此他总共能存 $52$ 颗糖果。\n\n在第二个样例中，Limak 想在每个月的第 30 天储存一颗糖果。2016 年只有 11 个月有第 30 天，除了 2 月。因此 Limak 总共能存 $11$ 颗糖果。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 of week",
+        "output": "52",
+        "hidden": false
+      },
+      {
+        "input": "30 of month",
+        "output": "11",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Today is Wednesday, the third day of the week. What's more interesting is that tomorrow is the last day of the year 2015.\n\nLimak is a little polar bear. He enjoyed this year a lot. Now, he is so eager to the coming year 2016.\n\nLimak wants to prove how responsible a bear he is. He is going to regularly save candies for the entire year 2016! He considers various saving plans. He can save one candy either on some fixed day of the week or on some fixed day of the month.\n\nLimak chose one particular plan. He isn't sure how many candies he will save in the 2016 with his plan. Please, calculate it and tell him.\n\n### Input\n\nThe only line of the input is in one of the following two formats:\n\n- \"x of week\" where x (1 ≤ x ≤ 7) denotes the day of the week. The 1-st day is Monday and the 7-th one is Sunday.\n- \"x of month\" where x (1 ≤ x ≤ 31) denotes the day of the month.\n\n### Output\n\nPrint one integer — the number of candies Limak will save in the year 2016.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 of week\n\nOutput:\n52\n```\n\n**Example 2**\n\n```text\nInput:\n30 of month\n\nOutput:\n11\n```\n\n### Note\n\nPolar bears use the Gregorian calendar. It is the most common calendar and you likely use it too. You can read about it on Wikipedia if you want to – https://en.wikipedia.org/wiki/Gregorian_calendar. The week starts with Monday.\n\nIn the first sample Limak wants to save one candy on each Thursday (the 4-th day of the week). There are 52 Thursdays in the 2016. Thus, he will save 52 candies in total.\n\nIn the second sample Limak wants to save one candy on the 30-th day of each month. There is the 30-th day in exactly 11 months in the 2016 — all months but February. It means that Limak will save 11 candies in total.\n"
+}

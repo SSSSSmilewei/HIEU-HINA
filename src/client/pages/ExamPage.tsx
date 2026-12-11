@@ -9,7 +9,7 @@ import { ideClass, useIdeTheme } from "../ide/ideTheme";
 /**
  * 限时测验（故事 3.5）：/courses/:slug/exam/:id。和作业台同一套深色外观。
  * 开考前只有说明；开考后按服务器给的截止时间倒计时，作答停手两秒自动保存，到时自动交卷；
- * 交卷后显示每题得分、标准答案和讲解。考试进行中，作业台的 AI 助教会停用（服务器端拦）。
+ * 交卷后显示每题得分、标准答案和讲解。考试进行中，作业台的 AI 助教和钉子的「请 AI 回答」都会停用（服务器端按进行中的测验拦截）。
  */
 
 interface Meta {
@@ -325,7 +325,7 @@ function Question({ q, value, onChange, readOnly, result }: { q: AnyQuestion; va
                     }
                   }}
                 />
-                <code>{c}</code>
+                {/\$|\\\(|`|\\\[/.test(c) ? <div className="ide-exam-choice-md"><Md text={c} /></div> : <code>{c}</code>}
               </label>
             );
           })}

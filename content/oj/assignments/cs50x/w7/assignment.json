@@ -1,0 +1,150 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w7",
+  "title": "习题集 7：SQL",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/7//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w7-pset",
+  "repoDir": "pset/7",
+  "intro": "CS50x 的 SQL 作业。每道题写 SQL 查询，**站内直接判题**：打开作业台编辑对应的 `N.sql` 文件，提交后在判题沙箱里对官方数据执行你的查询、逐行核对结果（期望结果已加密，看不到答案）。\n\n- `sqlite_shell.py` 是判题用的 SQLite 命令行模拟器（只读）；`songs.sql`、`movies.sql`、`fiftyville.sql` 是从官方数据库导出的数据文本。\n- **movies 数据库为官方数据的确定性子集**（官方全库 135MB，站内保留约 900 部电影与全量关键人物，见 `movies.sql` 头部注释），各题答案以站内数据为准。\n- 查询要以分号结尾；想自己探索数据，可以在查询文件里先写探索性 SELECT 用「运行」查看结果，最后把答案查询留在文件里再「提交」。\n\n官方原文：[习题集 7](https://cs50.harvard.edu/x/psets/7//)。",
+  "problems": [
+    {
+      "id": "songs",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "title": "Songs",
+      "titleEn": "Songs",
+      "kind": "sql",
+      "languages": [
+        "sql"
+      ],
+      "difficulty": "medium",
+      "statement": "数据库是 Spotify 2018 年 100 首最热歌曲（`songs` 表：歌名、artist_id、可舞性、能量等；`artists` 表：艺术家 id 和姓名）。对下面每个问题编写一条 SQL 查询；你的答案必须是**单独一条查询**（内部可以嵌套子查询），不要对任何歌曲或艺术家的 `id` 做假设，每条查询只返回回答问题所需的列，以分号结尾。\n\n1. 在 `songs/1.sql` 中，编写一条 SQL 查询：列出数据库中所有歌曲的名称。\n2. 在 `songs/2.sql` 中，编写一条 SQL 查询：按速度（tempo）从低到高列出所有歌曲的名称。\n3. 在 `songs/3.sql` 中，编写一条 SQL 查询：按时长从长到短列出最长的 5 首歌曲的名称。\n4. 在 `songs/4.sql` 中，编写一条 SQL 查询：列出可舞性（danceability）、能量（energy）和愉悦度（valence）都大于 0.75 的歌曲的名称。\n5. 在 `songs/5.sql` 中，编写一条 SQL 查询：返回所有歌曲的平均能量。\n6. 在 `songs/6.sql` 中，编写一条 SQL 查询：列出 Post Malone 演唱的歌曲的名称（不要假设他的 artist_id）。\n7. 在 `songs/7.sql` 中，编写一条 SQL 查询：返回 Drake 演唱的歌曲的平均能量（不要假设他的 artist_id）。\n8. 在 `songs/8.sql` 中，编写一条 SQL 查询：列出有其他艺术家参与（歌名中含 “feat.”）的歌曲的名称。\n\n站内判题：编辑 `songs/1.sql` 到 `songs/8.sql`，提交后逐行核对查询结果（期望结果已加密）。\n\n官方原文：[Songs](https://cs50.harvard.edu/x/psets/7/songs//)。",
+      "statementEn": "The database holds the 100 most-streamed songs on Spotify in 2018 (tables `songs` and `artists`). For each question below, write a single SQL query (subqueries allowed); assume nothing about ids, return only the columns asked for, and end with a semicolon.\n\n1. In `songs/1.sql`, write a SQL query that List the names of all songs in the database.\n2. In `songs/2.sql`, write a SQL query that List the names of all songs in increasing order of tempo.\n3. In `songs/3.sql`, write a SQL query that List the names of the top 5 longest songs in decreasing order of duration.\n4. In `songs/4.sql`, write a SQL query that List the names of songs with danceability, energy, and valence greater than 0.75.\n5. In `songs/5.sql`, write a SQL query that Return the average energy of all songs.\n6. In `songs/6.sql`, write a SQL query that List the names of songs performed by Post Malone (assume nothing about his artist_id).\n7. In `songs/7.sql`, write a SQL query that Return the average energy of songs performed by Drake (assume nothing about his artist_id).\n8. In `songs/8.sql`, write a SQL query that List the names of songs that feature other artists (the name contains \"feat.\").\n\nGrading: edit `songs/1.sql` through `songs/8.sql`; results are compared row by row on submit (expected rows are locked).\n\nOfficial spec: https://cs50.harvard.edu/x/psets/7/songs/",
+      "editable": [
+        "songs/1.sql",
+        "songs/2.sql",
+        "songs/3.sql",
+        "songs/4.sql",
+        "songs/5.sql",
+        "songs/6.sql",
+        "songs/7.sql",
+        "songs/8.sql"
+      ],
+      "focus": {
+        "file": "songs/1.sql",
+        "symbol": ""
+      },
+      "tests": {
+        "kind": "ok",
+        "question": "songs-1 songs-2 songs-3 songs-4 songs-5 songs-6 songs-7 songs-8"
+      },
+      "hints": [
+        "只查一列：SELECT name FROM songs；ORDER BY tempo 升序。",
+        "LIMIT 5 配 ORDER BY duration_ms DESC。",
+        "先过滤三列都 > 0.75（AND 连接），AVG(energy) 用聚合函数。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 7 讲：SQL",
+          "href": "/courses/cs50x/learn/notes-7"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/7/songs/"
+    },
+    {
+      "id": "movies",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "title": "Movies",
+      "titleEn": "Movies",
+      "kind": "sql",
+      "languages": [
+        "sql"
+      ],
+      "difficulty": "medium",
+      "statement": "数据库是 IMDb 数据（`movies`、`people`、`ratings`、`stars`、`directors` 五张表；movies.db 的站内子集）。对下面每个问题编写一条 SQL 查询；答案必须是**单独一条查询**，不要对 id 做假设，只返回要求的列，以分号结尾。\n\n1. 在 `movies/1.sql` 中，编写一条 SQL 查询：列出 2008 年上映的所有电影的标题。\n2. 在 `movies/2.sql` 中，编写一条 SQL 查询：求出 Emma Stone 的出生年份。\n3. 在 `movies/3.sql` 中，编写一条 SQL 查询：按字母顺序列出上映日期在 2018 年或之后的所有电影的标题。\n4. 在 `movies/4.sql` 中，编写一条 SQL 查询：求出 IMDb 评分为 10.0 的电影数量。\n5. 在 `movies/5.sql` 中，编写一条 SQL 查询：按时间顺序列出所有 Harry Potter 电影的标题和上映年份。\n6. 在 `movies/6.sql` 中，编写一条 SQL 查询：求出 2012 年上映的所有电影的平均评分。\n7. 在 `movies/7.sql` 中，编写一条 SQL 查询：列出 2010 年上映的所有电影及其评分，按评分降序排列；评分相同的按标题字母顺序排列。\n8. 在 `movies/8.sql` 中，编写一条 SQL 查询：列出所有主演 Toy Story 的人的姓名。\n9. 在 `movies/9.sql` 中，编写一条 SQL 查询：列出所有主演过 2004 年上映的电影的人的 ID 和姓名，按出生年份排序。\n10. 在 `movies/10.sql` 中，编写一条 SQL 查询：列出所有执导过评分至少为 9.0 的电影的人的姓名。\n11. 在 `movies/11.sql` 中，编写一条 SQL 查询：列出 Chadwick Boseman 主演的评分最高的五部电影的标题，从评分最高的开始。\n12. 在 `movies/12.sql` 中，编写一条 SQL 查询：列出 Bradley Cooper 和 Jennifer Lawrence 同时主演的所有电影的标题。\n13. 在 `movies/13.sql` 中，编写一条 SQL 查询：列出所有与 1958 年出生的 Kevin Bacon 共同主演过同一部电影的人的姓名。\n\n站内判题：编辑 `movies/1.sql` 到 `movies/13.sql`，提交后逐行核对查询结果（期望结果已加密）。**站内 movies 数据是官方全库的确定性子集**（约 900 部电影、全量关键人物，见 `movies.sql` 头部注释），各题答案以站内数据为准。\n\n官方原文：[Movies](https://cs50.harvard.edu/x/psets/7/movies//)。",
+      "statementEn": "The database holds IMDb data (tables `movies`, `people`, `ratings`, `stars`, `directors`; an on-site subset of movies.db). For each question below, write a single SQL query; assume nothing about ids, return only the columns asked for, and end with a semicolon.\n\n1. In `movies/1.sql`, write a SQL query that List the titles of all movies released in 2008.\n2. In `movies/2.sql`, write a SQL query that Determine the birth year of Emma Stone.\n3. In `movies/3.sql`, write a SQL query that List the titles of all movies released in 2018 or later, in alphabetical order.\n4. In `movies/4.sql`, write a SQL query that Determine the number of movies with an IMDb rating of 10.0.\n5. In `movies/5.sql`, write a SQL query that List the titles and years of all Harry Potter movies, in chronological order.\n6. In `movies/6.sql`, write a SQL query that Determine the average rating of all movies released in 2012.\n7. In `movies/7.sql`, write a SQL query that List the titles and ratings of all movies released in 2010 in descending order by rating, with ties broken alphabetically by title.\n8. In `movies/8.sql`, write a SQL query that List the names of all people who starred in Toy Story.\n9. In `movies/9.sql`, write a SQL query that List the names and IDs of all people who starred in a movie released in 2004, ordered by birth year.\n10. In `movies/10.sql`, write a SQL query that List the names of all people who directed a movie rated at least 9.0.\n11. In `movies/11.sql`, write a SQL query that List the titles of the five highest-rated movies that Chadwick Boseman starred in, starting with the highest rated.\n12. In `movies/12.sql`, write a SQL query that List the titles of all movies in which both Bradley Cooper and Jennifer Lawrence starred.\n13. In `movies/13.sql`, write a SQL query that List the names of all people who starred in a movie with Kevin Bacon, born in 1958 (Kevin Bacon himself excluded).\n\nGrading: edit `movies/1.sql` through `movies/13.sql`; results are compared row by row on submit (expected rows are locked). **The on-site movies data is a deterministic subset of the official database** (about 900 movies with complete filmographies for key people; see the header of `movies.sql`); answers are defined by the on-site data.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/7/movies/",
+      "editable": [
+        "movies/1.sql",
+        "movies/2.sql",
+        "movies/3.sql",
+        "movies/4.sql",
+        "movies/5.sql",
+        "movies/6.sql",
+        "movies/7.sql",
+        "movies/8.sql",
+        "movies/9.sql",
+        "movies/10.sql",
+        "movies/11.sql",
+        "movies/12.sql",
+        "movies/13.sql"
+      ],
+      "focus": {
+        "file": "movies/1.sql",
+        "symbol": ""
+      },
+      "tests": {
+        "kind": "ok",
+        "question": "movies-1 movies-2 movies-3 movies-4 movies-5 movies-6 movies-7 movies-8 movies-9 movies-10 movies-11 movies-12 movies-13"
+      },
+      "hints": [
+        "每题只输出题目要求的列；不要对 id 做任何假设。",
+        "JOIN stars/people/movies 的公共键：stars.movie_id = movies.id、stars.person_id = people.id。",
+        "去重用 DISTINCT；排序用 ORDER BY；平均值/计数用 AVG / COUNT。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 7 讲：SQL",
+          "href": "/courses/cs50x/learn/notes-7"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/7/movies/"
+    },
+    {
+      "id": "fiftyville",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "title": "Fiftyville",
+      "titleEn": "Fiftyville",
+      "kind": "sql",
+      "languages": [
+        "sql"
+      ],
+      "difficulty": "hard",
+      "statement": "CS50 小鸭被偷了！盗窃案**发生在 2025 年 7 月 28 日**、**地点在 Humphrey Street**。你的目标是凭 `fiftyville.sql`（官方 fiftyville.db 的完整导出）里的数据查出：**窃贼是谁**、**逃到了哪座城市**、**帮他逃走的同伙是谁**。\n\n- 把你的侦查过程写进 `log.sql`：每条查询上面用 `--` 注释说明你为什么查它（判题会检查其中确有 SELECT 查询）。\n- 把结论填进 `answers.txt`（模板三行已给：`The THIEF is:`、`The city the thief ESCAPED TO:`、`The ACCOMPLICE is:`，在冒号后面填答案，别改动已有文字）。\n- 站内可以用「运行」执行 `log.sql` 里的探索查询（结果会显示出来）；提交时校验 answers.txt 与 log.sql。\n\n官方原文：[Fiftyville](https://cs50.harvard.edu/x/psets/7/fiftyville//)。",
+      "statementEn": "The CS50 duck has been stolen! The theft **took place on July 28, 2025** on **Humphrey Street**. Using only the data in `fiftyville.sql` (the full export of the official fiftyville.db), determine **who stole the duck**, **which city the thief escaped to**, and **who the accomplice was**.\n\n- Record your detective work in `log.sql`: above each query, a `--` comment explaining why you ran it (grading checks that SELECT queries are present).\n- Put your conclusions in `answers.txt` (the three-line template is given; fill in after each colon and change nothing else).\n- Use Run to execute exploratory queries in `log.sql`; Submit checks answers.txt and log.sql.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/7/fiftyville/",
+      "editable": [
+        "answers.txt",
+        "log.sql"
+      ],
+      "focus": {
+        "file": "log.sql",
+        "symbol": ""
+      },
+      "tests": {
+        "kind": "otest",
+        "command": [
+          "python3",
+          "__check.py"
+        ],
+        "output": "PASS"
+      },
+      "hints": [
+        "从 crime_scene_reports 开始：按日期 2025-07-28 和 street Humphrey Street 找案发现场报告。",
+        "证词（interviews）、面包店门禁（bakery_security_logs）、ATM 与航班（flights、passengers）逐层缩小嫌疑人范围。",
+        "窃贼逃走的线索：他乘出租车去机场、电话记录里打给同伙；最后一关是把航班、乘客与目击者证词对上。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 7 讲：SQL",
+          "href": "/courses/cs50x/learn/notes-7"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/7/fiftyville/"
+    }
+  ]
+}

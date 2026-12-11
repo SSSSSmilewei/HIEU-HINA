@@ -1,5 +1,7 @@
 # 第 6 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 在前几周，你已经了解了编程的基本构件。
@@ -19,9 +21,9 @@
   
   ```
   // A program that says hello to the world
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("hello, world\n");
@@ -36,7 +38,7 @@
   
   ```
   # A program that says hello to the world
-  
+
   print("hello, world")
   ```
   
@@ -53,25 +55,21 @@
   ```
   # Words in dictionary
   words = set()
-  
-  
+
   def check(word):
       """Return true if word is in dictionary else false"""
       return word.lower() in words
-  
-  
+
   def load(dictionary):
       """Load dictionary into memory, returning true if successful else false"""
       with open(dictionary) as file:
           words.update(file.read().splitlines())
       return True
-  
-  
+
   def size():
       """Returns number of words in dictionary if loaded else 0 if not yet loaded"""
       return len(words)
-  
-  
+
   def unload():
       """Unloads dictionary from memory, returning true if successful else false"""
       return True
@@ -90,9 +88,9 @@
   
   ```
   # Blurs an image
-  
+
   from PIL import Image, ImageFilter
-  
+
   # Blur image
   before = Image.open("bridge.bmp")
   after = before.filter(ImageFilter.BoxBlur(1))
@@ -106,9 +104,9 @@
   
   ```
   # Blurs an image
-  
+
   from PIL import Image, ImageFilter
-  
+
   # Find edges
   before = Image.open("bridge.bmp")
   after = before.filter(ImageFilter.FIND_EDGES)
@@ -161,10 +159,10 @@
   
   ```
   // get_string and printf with %s
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string answer = get_string("What's your name? ");
@@ -179,9 +177,9 @@
   
   ```
   # get_string and print, with concatenation
-  
+
   from cs50 import get_string
-  
+
   answer = get_string("What's your name? ")
   print("hello, " + answer)
   ```
@@ -191,9 +189,9 @@
   
   ```
   # get_string and print, without concatenation
-  
+
   from cs50 import get_string
-  
+
   answer = get_string("What's your name? ")
   print("hello,", answer)
   ```
@@ -205,9 +203,9 @@
   
   ```
   # get_string and print, with format strings
-  
+
   from cs50 import get_string
-  
+
   answer  = get_string("What's your name? ")
   print(f"hello, {answer}")
   ```
@@ -264,18 +262,18 @@
   
   ```
   // Addition with int
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       int x = get_int("x: ");
-  
+
       // Prompt user for y
       int y = get_int("y: ");
-  
+
       // Perform addition
       printf("%i\n", x + y);
   }
@@ -288,15 +286,15 @@
   
   ```
   # Addition with int [using get_int]
-  
+
   from cs50 import get_int
-  
+
   # Prompt user for x
   x = get_int("x: ")
-  
+
   # Prompt user for y
   y = get_int("y: ")
-  
+
   # Perform addition
   print(x + y)
   ```
@@ -306,13 +304,13 @@
   
   ```
   # Addition with int [using input]
-  
+
   # Prompt user for x
   x = input("x: ")
-  
+
   # Prompt user for y
   y = input("y: ")
-  
+
   # Perform addition
   print(x + y)
   ```
@@ -324,13 +322,13 @@
   
   ```
   # Addition with int [using input]
-  
+
   # Prompt user for x
   x = int(input("x: "))
-  
+
   # Prompt user for y
   y = int(input("y: "))
-  
+
   # Perform addition
   print(x + y)
   ```
@@ -345,16 +343,16 @@
   
   ```
   // Conditionals, Boolean expressions, relational operators
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for integers
       int x = get_int("What's x? ");
       int y = get_int("What's y? ");
-  
+
       // Compare integers
       if (x < y)
       {
@@ -378,13 +376,13 @@
   
   ```
   # Conditionals, Boolean expressions, relational operators
-  
+
   from cs50 import get_int
-  
+
   # Prompt user for integers
   x = get_int("What's x? ")
   y = get_int("What's y? ")
-  
+
   # Compare integers
   if x < y:
       print("x is less than y")
@@ -401,15 +399,15 @@
   
   ```
   // Logical operators
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user to agree
       char c = get_char("Do you agree? ");
-  
+
       // Check whether agreed
       if (c == 'Y' || c == 'y')
       {
@@ -429,12 +427,12 @@
   
   ```
   # Logical operators
-  
+
   from cs50 import get_string
-  
+
   # Prompt user to agree
   s = get_string("Do you agree? ")
-  
+
   # Check whether agreed
   if s == "Y" or s == "y":
       print("Agreed.")
@@ -449,12 +447,12 @@
   
   ```
   # Logical operators, using lists
-  
+
   from cs50 import get_string
-  
+
   # Prompt user to agree
   s = get_string("Do you agree? ")
-  
+
   # Check whether agreed
   if s in ["y", "yes"]:
       print("Agreed.")
@@ -474,10 +472,10 @@
   
   ```
   # Logical operators, using lists
-  
+
   # Prompt user to agree
   s = input("Do you agree? ").lower()
-  
+
   # Check whether agreed
   if s in ["y", "yes"]:
       print("Agreed.")
@@ -492,13 +490,13 @@
   
   ```
   // Capitalizes a copy of a string without memory errors
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <stdlib.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Get a string
@@ -507,27 +505,27 @@
       {
           return 1;
       }
-  
+
       // Allocate memory for another string
       char *t = malloc(strlen(s) + 1);
       if (t == NULL)
       {
           return 1;
       }
-  
+
       // Copy string into memory
       strcpy(t, s);
-  
+
       // Capitalize copy
       if (strlen(t) > 0)
       {
           t[0] = toupper(t[0]);
       }
-  
+
       // Print strings
       printf("s: %s\n", s);
       printf("t: %s\n", t);
-  
+
       // Free memory
       free(t);
       return 0;
@@ -541,13 +539,13 @@
   
   ```
   # Capitalizes a copy of a string
-  
+
   # Get a string
   s = input("s: ")
-  
+
   # Capitalize copy of string
   t = s.capitalize()
-  
+
   # Print strings
   print(f"s: {s}")
   print(f"t: {t}")
@@ -563,9 +561,9 @@
   
   ```
   // Demonstrates for loop
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i < 3; i++)
@@ -580,7 +578,7 @@
   
   ```
   # Better design
-  
+
   for i in range(3):
       print("meow")
   ```
@@ -592,7 +590,7 @@
   
   ```
   # Demonstrates while loop
-  
+
   i = 0
   while i < 3:
       print("meow")
@@ -606,7 +604,7 @@
   
   ```
   # Uppercases string one character at a time
-  
+
   before = input("Before: ")
   print("After:  ", end="")
   for c in before:
@@ -621,7 +619,7 @@
   
   ```
   # Uppercases string all at once
-  
+
   before = input("Before: ")
   after = before.upper()
   print(f"After:  {after}")
@@ -637,16 +635,15 @@
   
   ```
   # Abstraction
-  
+
   def main():
       for i in range(3):
           meow()
-  
+
   # Meow once
   def meow():
       print("meow")
-  
-  
+
   main()
   ```
   
@@ -657,17 +654,15 @@
   
   ```
   # Abstraction with parameterization
-  
+
   def main():
       meow(3)
-  
-  
+
   # Meow some number of times
   def meow(n):
       for i in range(n):
           print("meow")
-  
-  
+
   main()
   ```
   
@@ -683,13 +678,13 @@
   
   ```
   # Division with integers, demonstration lack of truncation
-  
+
   # Prompt user for x
   x = int(input("x: "))
-  
+
   # Prompt user for y
   y = int(input("y: "))
-  
+
   # Divide x by y
   z = x / y
   print(z)
@@ -702,13 +697,13 @@
   
   ```
   # Floating-point imprecision
-  
+
   # Prompt user for x
   x = int(input("x: "))
-  
+
   # Prompt user for y
   y = int(input("y: "))
-  
+
   # Divide x by y
   z = x / y
   print(f"{z:.50f}")
@@ -725,7 +720,7 @@
   
   ```
   # Doesn't handle exception
-  
+
   # Prompt user for an integer
   n = int(input("Input: "))
   print("Integer")
@@ -738,7 +733,7 @@
   
   ```
   # Handles exception
-  
+
   # Prompt user for an integer
   try:
       n = int(input("Input: "))
@@ -760,7 +755,7 @@
   
   ```
   # Prints a column of 3 bricks with a loop
-  
+
   for i in range(3):
       print("#")
   ```
@@ -772,14 +767,14 @@
   
   ```
   # Prints a column of n bricks with a loop
-  
+
   from cs50 import get_int
-  
+
   while True:
       n = get_int("Height: ")
       if n > 0:
           break
-  
+
   for i in range(n):
       print("#")
   ```
@@ -794,7 +789,7 @@
   
   ```
   # Prints a row of 4 question marks with a loop
-  
+
   for i in range(4):
       print("?", end="")
   print()
@@ -807,7 +802,7 @@
   
   ```
   # Prints a row of 4 question marks without a loop
-  
+
   print("?" * 4)
   ```
   
@@ -821,7 +816,7 @@
   
   ```
   # Prints a 3-by-3 grid of bricks with loops
-  
+
   for i in range(3):
       for j in range(3):
           print("#", end="")
@@ -841,10 +836,10 @@
   
   ```
   # Averages three numbers using a list
-  
+
   # Scores
   scores = [72, 73, 33]
-  
+
   # Print average
   average = sum(scores) / len(scores)
   print(f"Average: {average}")
@@ -857,15 +852,15 @@
   
   ```
   # Averages three numbers using a list and a loop
-  
+
   from cs50 import get_int
-  
+
   # Get scores
   scores = []
   for i in range(3):
       score = get_int("Score: ")
       scores.append(score)
-  
+
   # Print average
   average = sum(scores) / len(scores)
   print(f"Average: {average}")
@@ -884,13 +879,13 @@
   
   ```
   # Implements linear search for names using loop
-  
+
   # A list of names
   names = ["Kelly", "David", "John"]
-  
+
   # Ask for name
   name = input("Name: ")
-  
+
   # Search for name
   for n in names:
       if name == n:
@@ -907,13 +902,13 @@
   
   ```
   # Implements linear search for names using `in`
-  
+
   # A list of names
   names = ["Kelly", "David", "John"]
-  
+
   # Ask for name
   name = input("Name: ")
-  
+
   # Search for name
   if name in names:
       print("Found")
@@ -930,15 +925,15 @@
   
   ```
   # Implements a phone book as a list of dictionaries, without a variable
-  
+
   from cs50 import get_string
-  
+
   people = [
       {"name": "Kelly", "number": "+1-617-495-1000"},
       {"name": "David", "number": "+1-617-495-1000"},
       {"name": "John", "number": "+1-949-468-2750"},
   ]
-  
+
   # Search for name
   name = get_string("Name: ")
   for person in people:
@@ -956,15 +951,15 @@
   
   ```
   # Implements a phone book using a dictionary
-  
+
   from cs50 import get_string
-  
+
   people = {
       "Kelly": "+1-617-495-1000",
       "David": "+1-617-495-1000",
       "John": "+1-949-468-2750",
   }
-  
+
   # Search for name
   name = get_string("Name: ")
   if name in people:
@@ -980,13 +975,13 @@
   
   ```
   # Implements a phone book as a list of dictionaries
-  
+
   people = [
       {"name": "Kelly", "number": "+1-617-495-1000"},
       {"name": "David", "number": "+1-617-495-1000"},
       {"name": "John", "number": "+1-949-468-2750"},
   ]
-  
+
   # Search for name
   name = input("Name: ")
   for person in people:
@@ -1010,9 +1005,9 @@
   
   ```
   # Prints a command-line argument
-  
+
   from sys import argv
-  
+
   if len(argv) == 2:
       print(f"hello, {argv[1]}")
   else:
@@ -1030,13 +1025,13 @@
   
   ```
   # Exits with explicit value, importing sys
-  
+
   import sys
-  
+
   if len(sys.argv) != 2:
       print("Missing command-line argument")
       sys.exit(1)
-  
+
   print(f"hello, {sys.argv[1]}")
   sys.exit(0)
   ```
@@ -1052,15 +1047,15 @@
   
   ```
   import csv
-  
+
   file = open("phonebook.csv", "a")
-  
+
   name = input("Name: ")
   number = input("Number: ")
-  
+
   writer = csv.writer(file)
   writer.writerow([name,number])
-  
+
   file.close()
   ```
   
@@ -1071,16 +1066,16 @@
   
   ```
   # Uses `with`
-  
+
   import csv
-  
+
   # Get name and number
   name = input("Name: ")
   number = input("Number: ")
-  
+
   # Open CSV file
   with open("phonebook.csv", "a") as file:
-  
+
       # Print to file
       writer = csv.writer(file)
       writer.writerow([name, number])
@@ -1093,12 +1088,12 @@
   
   ```
   import csv
-  
+
   name = input("Name: ")
   number = input("Number: ")
-  
+
   with open("phonebook.csv", "a") as file:
-  
+
       writer = csv.DictWriter(file, fieldnames=["name", "number"])
       writer.writerow({"name": name, "number": number})
   ```

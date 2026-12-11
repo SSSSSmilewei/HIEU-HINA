@@ -1,0 +1,57 @@
+{
+ "title": "实验 5：迭代器、可变性",
+ "titleEn": "实验 5：迭代器、可变性",
+ "itemTitle": "",
+ "intro": "这次实验练习列表的可变性和迭代器：原地修改列表的各种方法，以及 `iter`、`next` 和会返回迭代器的 `map`、`filter`、`zip`。\n\n- 「预测输出」题（列表修改、迭代器）：先想清楚解释器会显示什么，再逐行填写，填对了才算通过；这两题各自的填空约定见题面说明。\n- 其余是写函数的题：代码都写在 `lab05.py` 里，在作业台提交，由官方测试判对错。\n\n官方把前六题列为必做，最后两题为选做；站内都可以做，建议全部完成。",
+ "introEn": "",
+ "problems": {
+  "list-mutation": {
+   "title": "预测输出：列表修改",
+   "titleEn": "WWPD: List-Mutation",
+   "statement": "**重要**：所有「预测输出」题里，认为答案是 `<function...>` 就填 `Function`，报错填 `Error`，什么都不显示填 `Nothing`。\n\n```\n>>> s = [6, 7, 8]\n>>> print(s.append(6))\n\n>>> s\n\n>>> s.insert(0, 9)\n>>> s\n\n>>> x = s.pop(1)\n>>> s\n\n>>> s.remove(x)\n>>> s\n\n>>> a, b = s, s[:]\n>>> a is s\n\n>>> b == s\n\n>>> b is s\n\n>>> a.pop()\n\n>>> a + b\n\n>>> s = [3]\n>>> s.extend([4, 5])\n>>> s\n\n>>> a\n\n>>> s.extend([s.append(9), s.append(10)])\n>>> s\n\n```\n",
+   "statementEn": "**Important:** For all WWPD questions, type `Function` if you believe the answer is `<function...>`, `Error` if it errors, and `Nothing` if nothing is displayed.\n\n```\n>>> s = [6, 7, 8]\n>>> print(s.append(6))\n\n>>> s\n\n>>> s.insert(0, 9)\n>>> s\n\n>>> x = s.pop(1)\n>>> s\n\n>>> s.remove(x)\n>>> s\n\n>>> a, b = s, s[:]\n>>> a is s\n\n>>> b == s\n\n>>> b is s\n\n>>> a.pop()\n\n>>> a + b\n\n>>> s = [3]\n>>> s.extend([4, 5])\n>>> s\n\n>>> a\n\n>>> s.extend([s.append(9), s.append(10)])\n>>> s\n\n```\n"
+  },
+  "insert_items": {
+   "title": "插入元素",
+   "titleEn": "Insert Items",
+   "statement": "编写一个函数，接收一个列表 `s`、一个值 `before` 和一个值 `after`。它原地修改 `s`：在 `s` 中每个等于 `before` 的值的后面紧接着插入 `after`，并返回 `s`。\n\n**重要**：不能创建新的列表。\n\n**注意**：如果传给 `before` 和 `after` 的值相等，要确保迭代时不会造出一个无限长的列表。如果你发现代码要跑好几秒还没结束，函数可能正陷入不断插入新值的死循环。\n",
+   "statementEn": "Write a function that takes in a list `s`, a value `before`, and a value `after`. It modifies `s` in place by inserting `after` just after each value equal to `before` in `s`. It returns `s`.\n\n**Important:** No new lists should be created.\n\n**Note:** If the values passed into `before` and `after` are equal, make sure you're not creating an infinitely long list while iterating through it. If you find that your code is taking more than a few seconds to run, the function may be in an infinite loop of inserting new values.\n"
+  },
+  "group_by": {
+   "title": "分组",
+   "titleEn": "Group By",
+   "statement": "编写一个函数，接收一个列表 `s` 和一个函数 `fn`，返回一个字典，按把 `fn` 应用到各元素上的结果对 `s` 的元素分组。\n\n- 字典中，`fn` 作用于 `s` 的元素所得到的每种结果各对应一个键。\n- 每个键对应的值是一个列表，装着 `s` 中所有传给 `fn` 后得到该键（即求值结果为该键）的元素。\n\n换句话说，对 `s` 中的每个元素 `e`，求出 `fn(e)`，再把 `e` 加进字典里键为 `fn(e)` 的那个列表。\n",
+   "statementEn": "Write a function that takes in a list `s` and a function `fn`, and returns a dictionary that groups the elements of `s` based on the result of applying `fn`.\n\n- The dictionary should have one key for each unique result of applying `fn` to elements of `s`.\n- The value for each key should be a list of all elements in `s` that, when passed to `fn`, produce that key (what it evaluates to).\n\nIn other words, for each element `e` in `s`, determine `fn(e)` and add `e` to the list corresponding to `fn(e)` in the dictionary.\n"
+  },
+  "sprout_leaves": {
+   "title": "长出新叶子",
+   "titleEn": "Sprout Leaves",
+   "statement": "定义函数 `sprout_leaves`，它接收一棵树 `t` 和一个叶子标签列表 `leaves`。它返回一棵与 `t` 完全相同的新树，只是其中每个原来的叶子节点都长出了新分支：`leaves` 中的每个叶子标签各对应一条。\n\n例如，假设有树 `t = tree(1, [tree(2), tree(3, [tree(4)])])`：\n\n```\n  1\n / \\\n2   3\n    |\n    4\n```\n\n如果调用 `sprout_leaves(t, [5, 6])`，得到的是下面这棵树：\n\n```\n       1\n     /   \\\n    2     3\n   / \\    |\n  5   6   4\n         / \\\n        5   6\n```\n",
+   "statementEn": "Define a function `sprout_leaves` that takes in a tree `t` and a list of leaf labels `leaves`. It returns a new tree that is identical to `t`, but in which each old leaf node has new branches, one for each leaf label in `leaves`.\n\nFor example, say we have the tree `t = tree(1, [tree(2), tree(3, [tree(4)])])`:\n\n```\n  1\n / \\\n2   3\n    |\n    4\n```\n\nIf we call `sprout_leaves(t, [5, 6])`, the result is the following tree:\n\n```\n       1\n     /   \\\n    2     3\n   / \\    |\n  5   6   4\n         / \\\n        5   6\n```\n"
+  },
+  "iterators-wwpd": {
+   "title": "预测输出：迭代器",
+   "titleEn": "WWPD: Iterators",
+   "statement": "**重要**：如果发生 `StopIteration` 异常，填 `StopIteration`；如果认为发生的是其他错误，填 `Error`；如果输出是一个迭代器对象，填 `Iterator`。\n\n**重要**：Python 的内置函数 `map`、`filter` 和 `zip` 返回的是*迭代器*，不是列表。\n\n```\n>>> s = [1, 2, 3, 4]\n>>> t = iter(s)\n>>> next(s)\n\n>>> next(t)\n\n>>> next(t)\n\n>>> next(iter(s))\n\n>>> next(iter(s))\n\n>>> u = t\n>>> next(u)\n\n>>> next(t)\n\n```\n\n```\n>>> r = range(6)\n>>> r_iter = iter(r)\n>>> next(r_iter)\n\n>>> [x + 1 for x in r]\n\n>>> [x + 1 for x in r_iter]\n\n>>> next(r_iter)\n\n```\n\n```\n>>> map_iter = map(lambda x : x + 10, range(5))\n>>> next(map_iter)\n\n>>> next(map_iter)\n\n>>> list(map_iter)\n\n>>> for e in filter(lambda x : x % 4 == 0, range(1000, 1008)):\n...     print(e)\n\n>>> [x + y for x, y in zip([1, 2, 3], [4, 5, 6])]\n\n```\n",
+   "statementEn": "**Important:** Enter `StopIteration` if a `StopIteration` exception occurs, `Error` if you believe a different error occurs, and `Iterator` if the output is an iterator object.\n\n**Important:** Python's built-in function `map`, `filter`, and `zip` return *iterators*, not lists.\n\n```\n>>> s = [1, 2, 3, 4]\n>>> t = iter(s)\n>>> next(s)\n\n>>> next(t)\n\n>>> next(t)\n\n>>> next(iter(s))\n\n>>> next(iter(s))\n\n>>> u = t\n>>> next(u)\n\n>>> next(t)\n\n```\n\n```\n>>> r = range(6)\n>>> r_iter = iter(r)\n>>> next(r_iter)\n\n>>> [x + 1 for x in r]\n\n>>> [x + 1 for x in r_iter]\n\n>>> next(r_iter)\n\n```\n\n```\n>>> map_iter = map(lambda x : x + 10, range(5))\n>>> next(map_iter)\n\n>>> next(map_iter)\n\n>>> list(map_iter)\n\n>>> for e in filter(lambda x : x % 4 == 0, range(1000, 1008)):\n...     print(e)\n\n>>> [x + y for x, y in zip([1, 2, 3], [4, 5, 6])]\n\n```\n"
+  },
+  "count_occurrences": {
+   "title": "统计出现次数",
+   "titleEn": "Count Occurrences",
+   "statement": "实现 `count_occurrences`：它接收一个迭代器 `t`、一个整数 `n` 和一个值 `x`，返回 `t` 的前 `n` 个元素中等于 `x` 的元素个数。\n\n可以假设 `t` 至少有 `n` 个元素。\n\n**重要**：对 `t` 调用 `next` 的次数应恰好为 `n`。如果你需要遍历多于 `n` 个元素，想一想怎样优化你的解法。\n",
+   "statementEn": "Implement `count_occurrences`, which takes an iterator `t`, an integer `n`, and a value `x`. It returns the number of elements in the first `n` elements of `t` that are equal to `x`.\n\nYou can assume that `t` has at least `n` elements.\n\n**Important**: You should call `next` on `t` exactly `n` times. If you need to iterate through more than `n` elements, think about how you can optimize your solution.\n"
+  },
+  "pathsum": {
+   "title": "路径和",
+   "titleEn": "Path Sum",
+   "statement": "定义函数 `pathsum`，它接收一棵由数构成的树 `t` 和一个数 `n`。如果存在一条从根到叶子的路径，其沿途各数之和等于 `n`，就返回 `True`，否则返回 `False`。\n",
+   "statementEn": "Define a function `pathsum`, which takes in a tree of numbers `t` and a number `n`. It returns `True` if there is a path from the root to a leaf such that the sum of the numbers along that path is `n` and `False` otherwise.\n"
+  },
+  "sum_tree": {
+   "title": "完全平衡",
+   "titleEn": "Perfectly Balanced",
+   "statement": "实现 `sum_tree`，它返回树 `t` 中所有标签的和。\n\n然后实现 `balanced`，它判断 `t` 的每个分支是否都有相同的总和，并且这些分支本身是否也是平衡的。\n\n- 例如，上面那棵树是平衡的：每个分支的总和都相同，而且每个分支本身也是平衡的。\n\n**挑战**：这两问各用一行代码解决。\n",
+   "statementEn": "Implement `sum_tree`, which returns the sum of all the labels in tree `t`.\n\nThen, implement `balanced`, which returns whether every branch of `t` has the same total sum and that the branches themselves are also balanced.\n\n- For example, the tree above is balanced because each branch has the same total sum, and each branch is also itself balanced.\n\n**Challenge:** Solve both of these parts with just 1 line of code each.\n"
+  }
+ }
+}

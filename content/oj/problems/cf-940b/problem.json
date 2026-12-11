@@ -1,0 +1,369 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-940b",
+  "title": "Our Tanya is Crying Out Loud",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/940/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n现在她实际上并没有生气。但如果你不解决这个问题，她就会生气。\n\n给定整数 $n$、$k$、$A$ 和 $B$。有一个数 $x$，初始时 $x=n$。你可以进行两种操作：\n\n1. 使 $x$ 减 $1$。每次操作需要花费 $A$ 个硬币。\n2. 将 $x$ 除以 $k$。仅当 $x$ 能被 $k$ 整除时才能进行此操作。每次操作需要花费 $B$ 个硬币。\n\n你需要支付的最少硬币数是多少，才能使 $x$ 变为 $1$？\n\n### 输入格式\n\n第一行包含一个整数 $n$（$1 \\leq n \\leq 2 \\cdot 10^{9}$）。\n\n第二行包含一个整数 $k$（$1 \\leq k \\leq 2 \\cdot 10^{9}$）。\n\n第三行包含一个整数 $A$（$1 \\leq A \\leq 2 \\cdot 10^{9}$）。\n\n第四行包含一个整数 $B$（$1 \\leq B \\leq 2 \\cdot 10^{9}$）。\n\n### 输出格式\n\n输出一个整数，表示将 $x$ 变为 $1$ 所需支付的最少硬币数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n9\n2\n3\n1\n\n输出：\n6\n```\n\n**样例 2**\n\n```text\n输入：\n5\n5\n2\n20\n\n输出：\n8\n```\n\n**样例 3**\n\n```text\n输入：\n19\n3\n4\n2\n\n输出：\n12\n```\n\n### 说明/提示\n\n在第一个测试样例中，最优策略如下：\n\n- 使 $x$ 减 $1$（$9 \\to 8$），花费 $3$ 个硬币。\n- 将 $x$ 除以 $2$（$8 \\to 4$），花费 $1$ 个硬币。\n- 将 $x$ 除以 $2$（$4 \\to 2$），花费 $1$ 个硬币。\n- 将 $x$ 除以 $2$（$2 \\to 1$），花费 $1$ 个硬币。\n\n总共花费 $6$ 个硬币。\n\n在第二个测试样例中，最优策略是将 $x$ 连续减 $1$ 共 $4$ 次，总共花费 $8$ 个硬币。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "9\n2\n3\n1",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "5\n5\n2\n20",
+        "output": "8",
+        "hidden": false
+      },
+      {
+        "input": "19\n3\n4\n2",
+        "output": "12",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "dp",
+    "greedy"
+  ],
+  "statementEn": "Right now she actually isn't. But she will be, if you don't solve this problem.\n\nYou are given integers n, k, A and B. There is a number x, which is initially equal to n. You are allowed to perform two types of operations:\n\n1. Subtract 1 from x. This operation costs you A coins.\n2. Divide x by k. Can be performed only if x is divisible by k. This operation costs you B coins.\n\n### Input\n\nThe first line contains a single integer n (1 ≤ n ≤ 2·109).\n\nThe second line contains a single integer k (1 ≤ k ≤ 2·109).\n\nThe third line contains a single integer A (1 ≤ A ≤ 2·109).\n\nThe fourth line contains a single integer B (1 ≤ B ≤ 2·109).\n\n### Output\n\nOutput a single integer — the minimum amount of coins you have to pay to make x equal to 1.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n9\n2\n3\n1\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n5\n5\n2\n20\n\nOutput:\n8\n```\n\n**Example 3**\n\n```text\nInput:\n19\n3\n4\n2\n\nOutput:\n12\n```\n\n### Note\n\nIn the first testcase, the optimal strategy is as follows:\n\n- Subtract 1 from x (9 → 8) paying 3 coins.\n- Divide x by 2 (8 → 4) paying 1 coin.\n- Divide x by 2 (4 → 2) paying 1 coin.\n- Divide x by 2 (2 → 1) paying 1 coin.\n\nThe total cost is 6 coins.\n\nIn the second test case the optimal strategy is to subtract 1 from x 4 times paying 8 coins in total.\n"
+}

@@ -1,5 +1,7 @@
 # 第 7 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 前几周，我们向你介绍了 Python，这是一门高级编程语言，使用的构件和我们在 C 中学到的相同。不过，我们引入这门新语言，并不是为了学习“又一门语言”，而是因为有些工具适合做某些工作，而不太适合做另一些！
@@ -22,18 +24,18 @@
   
   ```
   # Prints all favorites in CSV using csv.reader
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create reader
       reader = csv.reader(file)
-  
+
       # Skip header row
       next(reader)
-  
+
       # Iterate over CSV file, printing each favorite
       for row in reader:
           print(row[1])
@@ -46,18 +48,18 @@
   
   ```
   # Stores favorite in a variable
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create reader
       reader = csv.reader(file)
-  
+
       # Skip header row
       next(reader)
-  
+
       # Iterate over CSV file, printing each favorite
       for row in reader:
           favorite = row[1]
@@ -72,15 +74,15 @@
   
   ```
   # Prints all favorites in CSV using csv.DictReader
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Iterate over CSV file, printing each favorite
       for row in reader:
           favorite = row["language"]
@@ -94,15 +96,15 @@
   
   ```
   # Prints all favorites in CSV using csv.DictReader
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Iterate over CSV file, printing each favorite
       for row in reader:
           print(row["language"])
@@ -115,18 +117,18 @@
   
   ```
   # Counts favorites using variables
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Counts
       scratch, c, python = 0, 0, 0
-  
+
       # Iterate over CSV file, counting favorites
       for row in reader:
           favorite = row["language"]
@@ -136,7 +138,7 @@
               c += 1
           elif favorite == "Python":
               python += 1
-  
+
   # Print counts
   print(f"Scratch: {scratch}")
   print(f"C: {c}")
@@ -150,18 +152,18 @@
   
   ```
   # Counts favorites using dictionary
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Counts
       counts = {}
-  
+
       # Iterate over CSV file, counting favorites
       for row in reader:
           favorite = row["language"]
@@ -169,7 +171,7 @@
               counts[favorite] += 1
           else:
               counts[favorite] = 1
-  
+
   # Print counts
   for favorite in counts:
       print(f"{favorite}: {counts[favorite]}")
@@ -182,18 +184,18 @@
   
   ```
   # Uses try/except instead
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Counts
       counts = {}
-  
+
       # Iterate over CSV file, counting favorites
       for row in reader:
           favorite = row["language"]
@@ -201,7 +203,7 @@
               counts[favorite] += 1
           except KeyError:
               counts[favorite] = 1
-  
+
   # Print counts
   for favorite in counts:
       print(f"{favorite}: {counts[favorite]}")
@@ -214,18 +216,18 @@
   
   ```
   # Sorts favorites by key
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Counts
       counts = {}
-  
+
       # Iterate over CSV file, counting favorites
       for row in reader:
           favorite = row["language"]
@@ -233,7 +235,7 @@
               counts[favorite] += 1
           else:
               counts[favorite] = 1
-  
+
   # Print counts
   for favorite in sorted(counts):
       print(f"{favorite}: {counts[favorite]}")
@@ -246,18 +248,18 @@
   
   ```
   # Sorts favorites by value using .get
-  
+
   import csv
-  
+
   # Open CSV file
   with open("favorites.csv", "r") as file:
-  
+
       # Create DictReader
       reader = csv.DictReader(file)
-  
+
       # Counts
       counts = {}
-  
+
       # Iterate over CSV file, counting favorites
       for row in reader:
           favorite = row["language"]
@@ -265,7 +267,7 @@
               counts[favorite] += 1
           else:
               counts[favorite] = 1
-  
+
   # Print counts
   for favorite in sorted(counts, key=counts.get, reverse=True):
       print(f"{favorite}: {counts[favorite]}")
@@ -298,7 +300,7 @@
 - 你可以用命令 `SELECT language FROM favorites;` 获取数据的一个子集。
 - SQL 支持许多用于访问数据的命令，包括：
   
-  ```SQL
+  ```
     AVG
     COUNT
     DISTINCT
@@ -522,21 +524,21 @@
   
   ```
   # Searches database for popularity of a problem
-  
+
   from cs50 import SQL
-  
+
   # Open database
   db = SQL("sqlite:///favorites.db")
-  
+
   # Prompt user for favorite
   favorite = input("Favorite: ")
-  
+
   # Search for title
   rows = db.execute("SELECT COUNT(*) AS n FROM favorites WHERE problem = ?", favorite)
-  
+
   # Get first (and only) row
   row = rows[0]
-  
+
   # Print popularity
   print(row["n"])
   ```

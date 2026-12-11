@@ -3,8 +3,8 @@
  * 和本地 python3 scheme.py -i 一样一行一行求值。只展示，不判题。
  * 环境（全局帧）在两次输入之间保留；代码改了或点「重新开始」就重新加载。
  */
+import { PYODIDE_URL as PYODIDE } from "../runtimes";
 
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 const TIMEOUT_MS = 8_000;
 const FIRST_TIMEOUT_MS = 60_000;
 

@@ -188,7 +188,7 @@ export function judgeId(t: Target, problemId: string): string {
   return t.kind === "assignment" ? `${t.course}/${t.assignment}/${problemId}` : t.problem;
 }
 
-const EXT_LANG: Record<string, string> = { py: "python", c: "c", cpp: "cpp", cc: "cpp", java: "java", sql: "sql", scm: "scheme" };
+const EXT_LANG: Record<string, string> = { py: "python", c: "c", cpp: "cpp", cc: "cpp", cxx: "cpp", h: "c", hpp: "cpp", java: "java", sql: "sql", scm: "scheme", rs: "rust", go: "go", ts: "typescript", lua: "lua", rb: "ruby", php: "php", pas: "pascal", f90: "fortran", f95: "fortran", hs: "haskell", asm: "nasm", s: "nasm", ml: "ocaml", pl: "perl", sh: "bash", bash: "bash" };
 
 /** 按正在编辑的文件选语言，选不出就用题目的第一种语言 */
 export function languageFor(p: ProblemFile, file: string): string {
@@ -241,7 +241,7 @@ export function repoNameFromUrl(url: string): string | null {
 }
 
 export interface ExecBody {
-  language: "python" | "c" | "cpp" | "java";
+  language: "python" | "c" | "cpp" | "java" | "rust" | "go" | "typescript" | "lua" | "ruby" | "php" | "pascal" | "fortran" | "haskell" | "nasm" | "ocaml" | "perl" | "bash";
   main: string;
   files: Record<string, string>;
   stdin: string;
@@ -256,10 +256,16 @@ export interface ExecResult {
   compileOutput?: string;
 }
 
-/** 在服务器上运行时，按扩展名定语言；不支持的返回 null */
+/** 按扩展名挑「运行」接口的语言（判题沙箱支持的全家桶，见 judge/src/languages.ts）。
+ *  无后缀文件、C/C++ 头文件（.h/.hpp）及 scheme/sql 不在「运行」接口白名单里，排除。 */
 export function execLanguage(file: string): ExecBody["language"] | null {
-  const ext = file.slice(file.lastIndexOf(".") + 1).toLowerCase();
-  return ext === "py" ? "python" : ext === "c" ? "c" : ext === "cpp" || ext === "cc" || ext === "cxx" ? "cpp" : ext === "java" ? "java" : null;
+  const base = file.split(/[\\/]/).pop() ?? "";
+  const dot = base.lastIndexOf(".");
+  if (dot <= 0) return null;
+  const ext = base.slice(dot + 1).toLowerCase();
+  if (ext === "h" || ext === "hpp") return null;
+  const lang = EXT_LANG[ext];
+  return lang && lang !== "scheme" && lang !== "sql" ? (lang as ExecBody["language"]) : null;
 }
 
 /** 和主文件一起带上服务器的文件：同一个目录里同一种语言的源文件（Python 的模块、C/C++ 的头文件） */

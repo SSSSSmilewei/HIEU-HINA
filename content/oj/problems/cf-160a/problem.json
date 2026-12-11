@@ -1,0 +1,219 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-160a",
+  "title": "Twins",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/160/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n```\n \t想象一下你是双胞胎。另一个人看起来和你完全一样。不知道有另一个你到底是好的还是坏的。如果你真的是双胞胎，那么你就知道了...\n    现在假设你是一对双胞胎中的一人。\n    一个平凡的早上，你又赖床了，妈妈为了工作早走了，以至于她忘了带你们去自助餐厅吃早餐，但她在钱包里发现了一些硬币，或者是说n个任意值的硬币a[1],a[2],a[3]...,a[n];\n    但妈妈急着去上班，没有给你们分硬币，于是她潦草的写下一句话\n    “你们要平分钱哟(╯3╰)”\n    当你醒来时，你发现了妈妈的硬币，读了她的笔记。但为什么要平分钱呢？你想，毕竟，另一个你正在睡觉，他什么都不知道。所以你决定这样做：选一些硬币，使你的硬币的价值总和就比你的兄弟所拥有的剩余硬币的价值总和大得多。然而，作为一名好哥哥，你认为，如果你拿太多硬币，你的兄弟会怀疑。所以，你决定采用以下方法以避免破坏兄弟情谊：\n    你取尽可能少的的硬币，但使它们的值总和大于剩余硬币的值之和（没有等于）。用这种方法，确定你可以拿的最小硬币数\n```\n\n### 输入格式\n\n第一行是硬币的数量n( 1<=n<=100 )，第二行是各个硬币的值a1,a2,a3,...,an。数字与数字之间有空格\n\n### 输出格式\n\n输出你可以拿的最小的硬币数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n3 3\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n3\n2 1 2\n\n输出：\n2\n```\n\n### 说明/提示\n\n在第一个样例中，你必须取2个硬币（你和你的孪生兄弟的取的价值相当于（6，0）。如果你拿1个硬币，你得到（3,3）。如果你拿0个硬币，你得到（0，6）。这些结果并不满足你，因为你可是要拿更多的钱！！。\n    在第二个样例中，一枚硬币对你来说还不够。你可以选择一组（1,2）或（2,2）的组合。无论如何，你都要拿2枚硬币。\n\n由 @该起什么名字 提供翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2\n3 3",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "3\n2 1 2",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "sortings"
+  ],
+  "statementEn": "Imagine that you have a twin brother or sister. Having another person that looks exactly like you seems very unusual. It's hard to say if having something of an alter ego is good or bad. And if you do have a twin, then you very well know what it's like.\n\nNow let's imagine a typical morning in your family. You haven't woken up yet, and Mom is already going to work. She has been so hasty that she has nearly forgotten to leave the two of her darling children some money to buy lunches in the school cafeteria. She fished in the purse and found some number of coins, or to be exact, n coins of arbitrary values a1, a2, ..., an. But as Mom was running out of time, she didn't split the coins for you two. So she scribbled a note asking you to split the money equally.\n\nAs you woke up, you found Mom's coins and read her note. \"But why split the money equally?\" — you thought. After all, your twin is sleeping and he won't know anything. So you decided to act like that: pick for yourself some subset of coins so that the sum of values of your coins is strictly larger than the sum of values of the remaining coins that your twin will have. However, you correctly thought that if you take too many coins, the twin will suspect the deception. So, you've decided to stick to the following strategy to avoid suspicions: you take the minimum number of coins, whose sum of values is strictly more than the sum of values of the remaining coins. On this basis, determine what minimum number of coins you need to take to divide them in the described manner.\n\n### Input\n\nThe first line contains integer n (1 ≤ n ≤ 100) — the number of coins. The second line contains a sequence of n integers a1, a2, ..., an (1 ≤ ai ≤ 100) — the coins' values. All numbers are separated with spaces.\n\n### Output\n\nIn the single line print the single number — the minimum needed number of coins.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n3 3\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n3\n2 1 2\n\nOutput:\n2\n```\n\n### Note\n\nIn the first sample you will have to take 2 coins (you and your twin have sums equal to 6, 0 correspondingly). If you take 1 coin, you get sums 3, 3. If you take 0 coins, you get sums 0, 6. Those variants do not satisfy you as your sum should be strictly more that your twins' sum.\n\nIn the second sample one coin isn't enough for us, too. You can pick coins with values 1, 2 or 2, 2. In any case, the minimum number of coins equals 2.\n"
+}

@@ -13,6 +13,7 @@ declare module "node:fs/promises" {
   export function stat(path: string): Promise<unknown>;
   export function writeFile(path: string, data: string, options?: { mode?: number }): Promise<void>;
   export function chmod(path: string, mode: number): Promise<void>;
+  export function unlink(path: string): Promise<void>;
 }
 declare module "node:os" {
   export function homedir(): string;

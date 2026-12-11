@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { type CourseMeta, type MetaItem, nextItem, periodsToHours, planCards, progress, weeksToFinish } from "../../shared/courses";
+import { type CourseMeta, type MetaItem, nextItem, planCards } from "../../shared/courses";
 import { ITEM_KIND_LABEL, LINK_KINDS, LINK_KIND_LABEL } from "../../shared/light";
 import type { Link as PkgLink } from "../../shared/package";
 import { Prose } from "../components/Prose";
@@ -7,42 +7,26 @@ import { type CourseState, useCourse } from "../courseData";
 import { Icon } from "../icons";
 import { TabSlide } from "../components/TabSlide";
 import { downloadJson, exportPackage, forgetPackage, itemHref, removeLocal } from "../library";
-import { loadOjIndex } from "../ojIndex";
 import { Link, navigate, useQuery } from "../router";
 import { useMe } from "../session";
 import { api, useApi } from "../api";
-import { hasLevels } from "../../shared/levels";
 import { refreshLearning } from "../courseMeta";
-import { Dialog, Empty, ErrorBox, Ring, Seg, Skeleton, useConfirm, useTitle, useToast } from "../ui";
+import { pixelSwitch, preloadAdventure } from "../pixel/skin";
+import { useCourseIslands } from "../adventure/useCourseIslands";
+import type { AdvIsland } from "../adventure/model";
+import { PxIcon } from "../pixel/Px";
+import { Dialog, Empty, ErrorBox, Skeleton, useConfirm, useTitle, useToast } from "../ui";
 import { Stars } from "./Courses";
 import { BackLink } from "../components/BackLink";
-
-const PACE_KEY = "hiana-pace";
-function readPace(slug: string): number {
-  try {
-    const v = Number(JSON.parse(localStorage.getItem(PACE_KEY) ?? "{}")[slug]);
-    return [4, 6, 8, 10].includes(v) ? v : 6;
-  } catch {
-    return 6;
-  }
-}
-function savePace(slug: string, v: number) {
-  try {
-    const all = JSON.parse(localStorage.getItem(PACE_KEY) ?? "{}");
-    all[slug] = v;
-    localStorage.setItem(PACE_KEY, JSON.stringify(all));
-  } catch {
-    /* 存不了也没关系 */
-  }
-}
 
 type Tab = "intro" | "content";
 
 export function CoursePage({ slug }: { slug: string }) {
   const { local, meta, pkg, state, error, reload, toggle, setStatus } = useCourse(slug);
   const q = useQuery("tab");
-  const [pace, setPace] = useState(() => readPace(slug));
   useTitle(meta?.title ?? "课程");
+  // 章节进度和探险世界同一份数据（已完成标记 + 作业的 OJ 通过 + 测验成绩），两边数字对得上
+  const { islands } = useCourseIslands(slug, pkg, state?.done);
 
   if (error && !meta)
     return (
@@ -67,9 +51,7 @@ export function CoursePage({ slug }: { slug: string }) {
   const setTab = (t: Tab) => navigate(`/courses/${slug}?tab=${t}`, { replace: true });
 
   const doneSet = new Set(Object.keys(state.done));
-  const p = progress(meta, doneSet);
   const next = nextItem(meta, doneSet);
-  const weeks = weeksToFinish(p.totalPeriods - p.donePeriods, pace);
 
   return (
     <div className="page">
@@ -86,17 +68,11 @@ export function CoursePage({ slug }: { slug: string }) {
           </h1>
           {meta.titleEn && meta.titleEn !== meta.title && <p className="course-en">{meta.titleEn}</p>}
           {meta.summary && <p className="lead pretty">{meta.summary}</p>}
-          <Facts c={meta} totalPeriods={p.totalPeriods} />
-          <SeaEntry slug={slug} />
-          {hasLevels(slug) && (
-            <Link to={`/courses/${slug}/map`} className="btn btn-primary btn-lg level-entry">
-              开始闯关：在自己的仓库里写出官方项目
-            </Link>
-          )}
+          <Facts c={meta} />
         </header>
 
         <section className="split-side card stack" aria-label="我的进度" style={{ gap: 16 }}>
-          <ProgressPanel slug={slug} meta={meta} state={state} local={local} pace={pace} setPace={(v) => { setPace(v); savePace(slug, v); }} weeks={weeks} next={next} setStatus={setStatus} />
+          <ProgressPanel slug={slug} meta={meta} state={state} local={local} islands={islands} setStatus={setStatus} />
         </section>
       </div>
 
@@ -120,12 +96,10 @@ export function CoursePage({ slug }: { slug: string }) {
   );
 }
 
-function Facts({ c, totalPeriods }: { c: CourseMeta; totalPeriods: number }) {
+function Facts({ c }: { c: CourseMeta }) {
   const rows: [string, React.ReactNode][] = [];
   if (c.prerequisites) rows.push(["先修", c.prerequisites]);
   if (c.language) rows.push(["语言", c.language]);
-  if (totalPeriods) rows.push(["学时", `${totalPeriods} 课时，约 ${periodsToHours(totalPeriods)} 小时`]);
-  else if (c.hours) rows.push(["学时", c.hours]);
   if (c.difficulty > 0) rows.push(["难度", <Stars key="s" n={c.difficulty} />]);
   if (!rows.length) return null;
   return (
@@ -145,57 +119,39 @@ function ProgressPanel({
   meta,
   state,
   local,
-  pace,
-  setPace,
-  weeks,
-  next,
+  islands,
   setStatus,
 }: {
   slug: string;
   meta: CourseMeta;
   state: CourseState;
   local: boolean;
-  pace: number;
-  setPace: (v: number) => void;
-  weeks: number | null;
-  next: MetaItem | null;
+  islands: AdvIsland[] | null;
   setStatus: ReturnType<typeof useCourse>["setStatus"];
 }) {
   const hosted = meta.modules.some((m) => m.items.length);
-  const p = progress(meta, new Set(Object.keys(state.done)));
+  // 章节进度：直接用探险世界算好的岛（一章 = 一座岛），数字对得上；不展示课时大数字
+  const chapters = islands ?? [];
+  const chapterDone = chapters.map((c) => c.doneAll);
+  const doneCh = chapterDone.filter(Boolean).length;
   const st = state.enrollment?.status;
   const enrolled = st === "active" || st === "paused" || st === "done";
   return (
     <>
       {hosted ? (
         <>
-          <div className="row" style={{ gap: 16 }}>
-            <Ring ratio={p.ratio} size={80} stroke={8} label={`已完成 ${Math.round(p.ratio * 100)}%`}>
-              <text x="40" y="46" textAnchor="middle" className="ring-text">
-                {Math.round(p.ratio * 100)}%
-              </text>
-            </Ring>
-            <span className="stack" style={{ gap: 2 }}>
-              <span className="stat-big num">
-                {p.doneItems} / {p.items}
-              </span>
-              <span className="small sub num">
-                已学 {p.donePeriods} / {p.totalPeriods} 课时
-              </span>
+          <StartEntry slug={slug} st={local ? "active" : st} setStatus={setStatus} />
+          {islands && (
+          <div className="stack" style={{ gap: 6 }} aria-label={`共 ${chapters.length} 章，已学完 ${doneCh} 章`}>
+            <span className="small sub">
+              已学完 {doneCh} / {chapters.length} 章
+            </span>
+            <span className="chapter-segs">
+              {chapterDone.map((ok, i) => (
+                <i key={i} className={ok ? "ok" : i === chapterDone.findIndex((x) => !x) ? "now" : ""} aria-hidden="true" />
+              ))}
             </span>
           </div>
-          {next && (
-            <Link to={itemHref(slug, next)} className="btn btn-primary btn-lg next-btn" title={next.title}>
-              <span>{p.doneItems ? "继续学" : "开始学"}</span>
-              <span className="ellipsis next-btn-title">{next.title}</span>
-            </Link>
-          )}
-          {st !== "done" && p.totalPeriods > 0 && (
-            <div className="stack" style={{ gap: 8 }}>
-              <span className="small sub">每周课时</span>
-              <Seg label="每周课时" flat value={pace} onChange={setPace} options={[4, 6, 8, 10].map((v) => ({ value: v, label: <span className="num">{v}</span> }))} />
-              {weeks !== null && <span className="small num">按这个节奏还要 {weeks} 周</span>}
-            </div>
           )}
         </>
       ) : (
@@ -215,13 +171,18 @@ function ProgressPanel({
       ) : (
         <div className="row wrap" style={{ gap: 8 }}>
           {!enrolled ? (
-            <button type="button" className={`btn ${hosted ? "btn-ghost" : "btn-primary"}`} onClick={() => setStatus("active")}>
-              加入我的课程
-            </button>
+            // 站内授课的课由「开始学习」一并加入，这里只给在原网站学的课
+            !hosted && (
+              <button type="button" className="btn btn-primary" onClick={() => setStatus("active")}>
+                加入我的课程
+              </button>
+            )
           ) : st === "paused" ? (
+            !hosted && (
             <button type="button" className="btn btn-primary" onClick={() => setStatus("active", st)}>
               继续学
             </button>
+            )
           ) : (
             <>
               {!hosted && st === "active" && (
@@ -540,20 +501,31 @@ function Peers({ names }: { names: string[] }) {
   );
 }
 
-/** 有作业台（OJ 作业）的课，显示深海地图入口（故事 3.7） */
-function SeaEntry({ slug }: { slug: string }) {
-  const [has, setHas] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    void loadOjIndex().then((ix) => alive && setHas(ix.assignments.some((a) => a.course === slug)));
-    return () => {
-      alive = false;
-    };
-  }, [slug]);
-  if (!has) return null;
+/**
+ * 学习入口「开始学习」：站内授课的课从这里进像素世界（一章一座岛）学。
+ * 还没加入时先加入「我的课程」（暂停过的恢复），成功后再带换场动画进去；
+ * 游客和本机导入的课不用加入，直接进。
+ */
+function StartEntry({ slug, st, setStatus }: { slug: string; st: string | undefined; setStatus: ReturnType<typeof useCourse>["setStatus"] }) {
+  const { me } = useMe();
+  useEffect(() => preloadAdventure(() => import("./CourseWorld")), []);
+  const joined = st === "active" || st === "done";
+  const [busy, setBusy] = useState(false);
+  const go = async (el: HTMLButtonElement) => {
+    if (me.role && !joined) {
+      setBusy(true);
+      const ok = await setStatus("active", st === "paused" ? "paused" : undefined);
+      setBusy(false);
+      if (!ok) return;
+    }
+    pixelSwitch(true, el, () => navigate(`/courses/${slug}/world`));
+  };
   return (
-    <Link to={`/courses/${slug}/sea`} className="btn btn-primary btn-lg level-entry">
-      打开深海地图：按周下潜，过关点亮
-    </Link>
+    <button type="button" className="btn btn-primary btn-lg level-entry adventure-entry" disabled={busy} onClick={(e) => void go(e.currentTarget)}>
+      <span className="adventure-entry-icon" aria-hidden="true">
+        <PxIcon name="compass" k={2} />
+      </span>
+      {joined || st === "paused" ? "继续学习" : "开始学习"}
+    </button>
   );
 }

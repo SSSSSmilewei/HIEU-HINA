@@ -1,5 +1,5 @@
 import { lazy, useEffect, useMemo, useState } from "react";
-import { api } from "./api";
+import { api, clearCache, onUnauthorized } from "./api";
 import { playHandoff } from "./handoff";
 import { IdeFrame, rememberOj } from "./components/NavRail";
 import { BrandMark, Shell } from "./components/Shell";
@@ -37,7 +37,8 @@ const AdminRankingPage = lazy(() => import("./pages/admin/Ranking").then((m) => 
 const AdminOjBoardPage = lazy(() => import("./pages/admin/OjBoard").then((m) => ({ default: m.AdminOjBoardPage })));
 const AdminLeavesPage = lazy(() => import("./pages/admin/Leaves").then((m) => ({ default: m.AdminLeavesPage })));
 const OjBankPage = lazy(() => import("./pages/OjBank").then((m) => ({ default: m.OjBankPage })));
-const SeaMapPage = lazy(() => import("./pages/SeaMap").then((m) => ({ default: m.SeaMapPage })));
+const OjExplorePage = lazy(() => import("./pages/OjExplore").then((m) => ({ default: m.OjExplorePage })));
+const CourseWorldPage = lazy(() => import("./pages/CourseWorld").then((m) => ({ default: m.CourseWorldPage })));
 const ExamPage = lazy(() => import("./pages/ExamPage").then((m) => ({ default: m.ExamPage })));
 const NoticesPage = lazy(() => import("./pages/Notices").then((m) => ({ default: m.NoticesPage })));
 const UserPage = lazy(() => import("./pages/UserPage").then((m) => ({ default: m.UserPage })));
@@ -55,6 +56,7 @@ const PREFETCH: [string, () => Promise<unknown>][] = [
   ["/blocks/:slug", () => import("./pages/BlockDetail")],
   ["/oj", () => import("./pages/OjBank")],
   ["/oj/p/:id", () => import("./pages/OjWorkspace")],
+  ["/oj/explore/:id?", () => import("./pages/OjExplore")],
   ["/notices", () => import("./pages/Notices")],
   ["/rank", () => import("./pages/Ranking")],
   ["/u/:username", () => import("./pages/UserPage")],
@@ -96,6 +98,22 @@ export function App() {
       .then(setMe)
       .catch(() => setMe({ role: null }));
   }, []);
+
+  // 登录过期：只在本来是登录状态时处理（游客点到要登录的功能回 401 是正常的），单次登录周期只处理一次，清缓存并带原地址去登录页
+  const loggedIn = !!me?.role;
+  useEffect(() => {
+    if (!loggedIn) return;
+    let handled = false;
+    return onUnauthorized(() => {
+      if (handled) return;
+      handled = true;
+      clearCache();
+      setMe({ role: null });
+      const here = location.pathname + location.search;
+      const href = loginHref(here);
+      navigate(`${href}${href.includes("?") ? "&" : "?"}expired=1`, { replace: true });
+    });
+  }, [loggedIn]);
 
   const onboarding = !onboardingDone && needsOnboarding(me?.member?.id);
 
@@ -163,7 +181,8 @@ export function App() {
   else if (path === "/blocks") page = <SiteGraphPage />;
   else if (block) page = <BlockPage key={block.slug} slug={block.slug} />;
   else if (levelMap) page = <LevelMapPage key={levelMap.slug} slug={levelMap.slug} />;
-  else if (seaMap) page = <SeaMapPage key={seaMap.slug} slug={seaMap.slug} />;
+  // 深海地图已并入探险世界（12-10 负责人定）：旧地址重定向过去
+  else if (seaMap) page = <Redirect to={`/courses/${seaMap.slug}/world`} />;
   else if (levelPage) page = <LevelPage key={`${levelPage.chapter}/${levelPage.level}`} slug={levelPage.slug} chapter={levelPage.chapter} level={levelPage.level} />;
   else if (course) page = <CoursePage key={course.slug} slug={course.slug} />;
   else if (lesson) page = <LessonPage key={lesson.slug} slug={lesson.slug} page={lesson.page} />;
@@ -200,7 +219,7 @@ export function App() {
       </MeContext.Provider>
     );
   }
-  // 刷题区题库（故事 5.1）：游客也能看，全屏 IDE 风格
+  // 算法试炼题库（故事 5.1）：游客也能看，全屏 IDE 风格
   if (path === "/oj") {
     return (
       <MeContext.Provider value={ctx}>
@@ -208,6 +227,17 @@ export function App() {
           <IdeFrame>
             <OjBankPage />
           </IdeFrame>
+        </PageContent>
+      </MeContext.Provider>
+    );
+  }
+  // 算法试炼 · 探险模式：群岛总览（/oj/explore）和单岛闯关路线（/oj/explore/:id）都是整屏像素页
+  const explore = matchPath("/oj/explore", path) ?? matchPath("/oj/explore/:id", path);
+  if (explore) {
+    return (
+      <MeContext.Provider value={ctx}>
+        <PageContent key={path} fallback={<Boot />}>
+          <OjExplorePage id={explore.id} />
         </PageContent>
       </MeContext.Provider>
     );
@@ -229,6 +259,18 @@ export function App() {
       <MeContext.Provider value={ctx}>
         <PageContent key={path} fallback={<Boot />}>
           <AboutPage />
+        </PageContent>
+      </MeContext.Provider>
+    );
+  }
+
+  // 学习线的探险世界：整屏像素页，不套侧边栏
+  const courseWorld = matchPath("/courses/:slug/world", path);
+  if (courseWorld) {
+    return (
+      <MeContext.Provider value={ctx}>
+        <PageContent key={path} fallback={<Boot />}>
+          <CourseWorldPage slug={courseWorld.slug} />
         </PageContent>
       </MeContext.Provider>
     );

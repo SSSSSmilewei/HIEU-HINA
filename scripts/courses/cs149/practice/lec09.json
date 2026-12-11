@@ -1,0 +1,29 @@
+[
+  {
+    "id": "lec09-q1",
+    "type": "choice",
+    "prompt": "下列 Spark 算子中，哪个产生宽依赖、必须 shuffle？",
+    "options": ["map", "filter", "reduceByKey", "flatMap"],
+    "answer": 2,
+    "explain": "map/filter/flatMap 的每个输出分区只依赖一个输入分区，属窄依赖、可流水线融合；reduceByKey 要把同 key 的数据物理聚到一处，输出分区依赖多个输入分区——宽依赖，stage 在这里切开。",
+    "origin": "review"
+  },
+  {
+    "id": "lec09-q2",
+    "type": "choice",
+    "prompt": "1 TB（$10^{12}$ 字节）输入日志摊在 100 台机器上，每台磁盘顺序读 100 MB/s。忽略网络与计算，仅把输入扫一遍大约需要多久？",
+    "options": ["100 秒", "10 秒", "1,000 秒", "10,000 秒"],
+    "answer": 0,
+    "explain": "聚合带宽 $100 \\times 100\\ \\text{MB/s} = 10^{10}\\ \\text{B/s}$，$10^{12} / 10^{10} = 100$ 秒；同一块盘单机扫则要 10,000 秒。并行读取是分布式系统买给你的第一份性能。",
+    "origin": "review"
+  },
+  {
+    "id": "lec09-q3",
+    "type": "choice",
+    "prompt": "某 executor 崩溃，丢失了它为 rddC = rddA.map(f).reduceByKey(g) 持有的 rddC 分区（rddA 直接来自 HDFS）。框架如何恢复？",
+    "options": ["整个作业从头重跑，所有 stage 全部重算", "必须从 checkpoint 恢复；没有 checkpoint，数据就永久丢失", "从副本机器拉回该分区（Spark 默认对 RDD 数据做双副本存储）", "沿 lineage 只重算丢失的分区：优先重读还活着的 shuffle 输出，不行再从 rddA 的对应分区重放窄链"],
+    "answer": 3,
+    "explain": "RDD 不可变且每步都是确定性函数，重算只需覆盖丢失的那一份：reduceByKey 的 map 端 shuffle 输出若还在，直接重读；连 shuffle 输出也丢了，才退回 HDFS 上 rddA 的对应分区、重放 map(f)。Spark 的容错靠重算，不靠 RDD 数据双副本（那是存储层的事）。",
+    "origin": "review"
+  }
+]

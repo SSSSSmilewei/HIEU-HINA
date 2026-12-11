@@ -1,0 +1,216 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "ml",
+  "id": "a1-regression",
+  "title": "作业 1：线性回归与多项式回归（梯度下降）",
+  "semester": "sp22",
+  "language": "zh",
+  "source": "https://www.coursera.org/learn/machine-learning",
+  "license": "题目改编自 Andrew Ng《Machine Learning Specialization》官方编程练习（DeepLearning.AI & Stanford Online，Coursera）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "c1-a1",
+  "repoDir": "assignment/a1",
+  "intro": "对应官方子课 1《监督学习之回归与分类》第二周的编程练习（`compute_cost`、`compute_gradient`、`gradient_descent`、`zscore_normalize_features` 与多项式特征），见[讲义 2：线性回归](/courses/ml/learn/linear-regression)。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（没有 NumPy）。官方 lab 用 NumPy 向量化一行搞定；站内题把数据规模缩小，要求你用**原生列表与循环**实现同样的数学。浮点结果按 $10^{-6}$ 容差判题（输出 6 位小数）。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "linear-regression-gd",
+      "title": "第 1 题：单变量线性回归与梯度下降",
+      "titleEn": "Task 1: Univariate Linear Regression and Gradient Descent",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "statement": "实现单变量线性回归的代价函数与梯度下降（官方子课 1 第二周 lab 的 `compute_cost` / `compute_gradient`，见[讲义 2](/courses/ml/learn/linear-regression)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m` —— 训练样本数；\n- 第 2 行：`m` 个浮点数，特征 $x$；第 3 行：`m` 个浮点数，标签 $y$；\n- 第 4 行：`w b alpha iters` —— 初始参数、学习率与迭代次数（$\\text{iters} \\le 10$）。\n\n**输出**（保留 6 位小数）：\n\n- 前 `iters` 行：第 $t$ 步更新**之前**的代价 $J$（$t$ 从 0 计）；\n- 最后一行：`iters` 步之后的 $w$ 与 $b$（空格分隔）。\n\n**公式**：$J = \\dfrac{1}{2m}\\sum (wx_i + b - y_i)^2$；梯度 $\\dfrac{\\partial J}{\\partial w} = \\dfrac{1}{m}\\sum (wx_i + b - y_i)x_i$、$\\dfrac{\\partial J}{\\partial b} = \\dfrac{1}{m}\\sum (wx_i + b - y_i)$；更新 $w \\leftarrow w - \\alpha \\dfrac{\\partial J}{\\partial w}$、$b$ 同理。",
+      "statementEn": "Implement the cost function and gradient descent for univariate linear regression (the `compute_cost` / `compute_gradient` lab of Course 1, Week 2; see [Lecture 2](/courses/ml/learn/linear-regression)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m` — number of training samples;\n- Line 2: `m` floats, the feature $x$; line 3: `m` floats, the targets $y$;\n- Line 4: `w b alpha iters` — initial parameters, learning rate, and iteration count ($\\text{iters} \\le 10$).\n\n**Output** (6 decimal places):\n\n- First `iters` lines: the cost $J$ **before** each update (counting $t$ from 0);\n- Last line: $w$ and $b$ after `iters` steps (space-separated).\n\n**Formulas**: $J = \\dfrac{1}{2m}\\sum (wx_i + b - y_i)^2$; gradients $\\dfrac{\\partial J}{\\partial w} = \\dfrac{1}{m}\\sum (wx_i + b - y_i)x_i$ and $\\dfrac{\\partial J}{\\partial b} = \\dfrac{1}{m}\\sum (wx_i + b - y_i)$; updates $w \\leftarrow w - \\alpha \\dfrac{\\partial J}{\\partial w}$, same for $b$.",
+      "editable": [
+        "linreg.py"
+      ],
+      "focus": {
+        "file": "linreg.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4\n1.0 2.0 3.0 4.0\n2.0 4.1 5.9 8.1\n0.0 0.0 0.01 5\n",
+            "output": "15.153750\n12.734109\n10.701676\n8.994486\n7.560488\n0.638184 0.211959\n",
+            "hidden": false
+          },
+          {
+            "input": "3\n1.0 2.0 3.0\n3.0 5.0 7.0\n0.5 0.0 0.1 6\n",
+            "output": "8.750000\n1.740000\n0.349533\n0.073643\n0.018821\n0.007846\n2.103915 0.729370\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 2：线性回归与梯度下降",
+          "href": "/courses/ml/learn/linear-regression"
+        }
+      ],
+      "hints": [
+        "两个函数都是先算误差 e_i = w*x_i + b - y_i，再分别乘 x_i 求均值（dw）或直接求均值（db）。",
+        "代价里的 1/2 与梯度里的 1/m 求导后正好对上，别把 1/2 漏掉或多乘。",
+        "先算代价再更新——输出的第 t 行是更新前的 J。"
+      ],
+      "tags": [
+        "线性回归",
+        "梯度下降",
+        "代价函数"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "multivariate-regression",
+      "title": "第 2 题：多元线性回归（特征缩放 + 梯度下降）",
+      "titleEn": "Task 2: Multivariate Linear Regression (Feature Scaling + Gradient Descent)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现多元线性回归：先 z-score 特征缩放，再梯度下降（官方子课 1 第二周 `zscore_normalize_features` lab，见[讲义 2](/courses/ml/learn/linear-regression)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n` —— 样本数与特征数；\n- `m` 行：每行 `n` 个浮点数（特征）；再 `m` 个浮点数：标签 $y$；\n- 最后一行：`w_1 … w_n b alpha iters` —— 初始参数、学习率、迭代次数（$\\text{iters} \\le 200$）。\n\n**输出**（保留 6 位小数）：\n\n- 第 1 行：在**缩放后特征**上学到的 $w$（`n` 个数，空格分隔）；\n- 第 2 行：$b$；\n- 第 3 行：最终代价 $J$。\n\n**流程**：先对 $X$ 的每一列做 z-score（减均值、除总体标准差；标准差为 0 的列按 1 处理），再在缩放后的数据上跑梯度下降（公式与第 1 题相同，只是 $w$ 变成向量、点积代替乘标量）。学习率由题目数据保证收敛。",
+      "statementEn": "Implement multivariate linear regression: z-score feature scaling first, then gradient descent (the `zscore_normalize_features` lab of Course 1, Week 2; see [Lecture 2](/courses/ml/learn/linear-regression)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n` — samples and features;\n- `m` rows of `n` floats (features); then `m` floats: targets $y$;\n- Last line: `w_1 … w_n b alpha iters` — initial parameters, learning rate, iteration count ($\\text{iters} \\le 200$).\n\n**Output** (6 decimal places):\n\n- Line 1: the learned $w$ on the **scaled features** (`n` numbers, space-separated);\n- Line 2: $b$;\n- Line 3: the final cost $J$.\n\n**Procedure**: z-score each column of $X$ first (subtract the mean, divide by the population standard deviation; treat a zero standard deviation as 1), then run gradient descent on the scaled data (same formulas as Task 1, but $w$ is a vector and products become dot products). The data guarantees convergence at the given learning rate.",
+      "editable": [
+        "multivar.py"
+      ],
+      "focus": {
+        "file": "multivar.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 2\n2104 3\n1416 2\n1534 3\n852 2\n400 232 315 178\n0.0 0.0 0.0 0.01 100\n",
+            "output": "39.039926 34.861543\n178.303404\n5440.610202\n",
+            "hidden": false
+          },
+          {
+            "input": "3 1\n1.0 2.0 3.0\n2.0 4.1 5.9\n0.0 0.0 0.05 50\n",
+            "output": "1.469659\n3.692220\n0.057369\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 2：线性回归与梯度下降",
+          "href": "/courses/ml/learn/linear-regression"
+        }
+      ],
+      "hints": [
+        "z-score 的 sigma 是「方差的平方根」，方差分母是 m（总体），不是 m−1。",
+        "缩放只对 X 做，y 不缩放。",
+        "梯度对每个参数分别更新：gw_j 是误差乘上第 j 个特征再取均值。"
+      ],
+      "tags": [
+        "多元回归",
+        "特征缩放",
+        "梯度下降"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "polynomial-features",
+      "title": "第 3 题：多项式回归（特征工程）",
+      "titleEn": "Task 3: Polynomial Regression (Feature Engineering)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现多项式回归：先把 $x$ 扩成 $[x, x^2, \\dots, x^k]$，再缩放、梯度下降（官方「特征工程与多项式回归」小节，见[讲义 2](/courses/ml/learn/linear-regression)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m k` —— 样本数与多项式次数；\n- `m` 个浮点数：$x$；再 `m` 个浮点数：$y$；\n- 最后：`alpha iters` —— 学习率与迭代数（$\\text{iters} \\le 500$）。\n\n**输出**（保留 6 位小数）：第 1 行 $w$（`k` 个数），第 2 行 $b$，第 3 行最终代价 $J$（在缩放特征上）。\n\n**流程**：$X = \\mathrm{zscore}([x, x^2, \\dots, x^k])$，$w$、$b$ 从 0 开始做普通批量梯度下降（与第 2 题同样的公式）。",
+      "statementEn": "Implement polynomial regression: expand $x$ into $[x, x^2, \\dots, x^k]$, then scale and run gradient descent (the feature-engineering section of the official course; see [Lecture 2](/courses/ml/learn/linear-regression)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m k` — samples and polynomial degree;\n- `m` floats: $x$; then `m` floats: $y$;\n- Finally: `alpha iters` — learning rate and iterations ($\\text{iters} \\le 500$).\n\n**Output** (6 decimal places): line 1 $w$ (`k` numbers), line 2 $b$, line 3 the final cost $J$ (on the scaled features).\n\n**Procedure**: $X = \\mathrm{zscore}([x, x^2, \\dots, x^k])$; start $w$, $b$ at zero and run plain batch gradient descent (same formulas as Task 2).",
+      "editable": [
+        "poly.py"
+      ],
+      "focus": {
+        "file": "poly.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6 2\n1.0 2.0 3.0 4.0 5.0 6.0\n2.1 4.3 9.4 16.2 24.9 37.1\n0.03 400\n",
+            "output": "4.313118 7.869433\n15.666587\n0.833139\n",
+            "hidden": false
+          },
+          {
+            "input": "5 3\n0.5 1.0 1.5 2.0 2.5\n0.3 1.1 3.2 7.8 14.9\n0.01 500\n",
+            "output": "1.097471 1.866930 2.402162\n5.424125\n0.224083\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 2：线性回归与梯度下降",
+          "href": "/courses/ml/learn/linear-regression"
+        }
+      ],
+      "hints": [
+        "多项式特征是 x 的一次到 k 次幂——注意从 1 开始不是 0。",
+        "x 的量级差异巨大（x 与 x³），不缩放根本收敛不了，所以必须先 z-score。",
+        "梯度下降的公式和上一题完全一样，只是特征矩阵换成了多项式。"
+      ],
+      "tags": [
+        "多项式回归",
+        "特征工程",
+        "梯度下降"
+      ]
+    }
+  ]
+}

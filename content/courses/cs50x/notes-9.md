@@ -1,5 +1,7 @@
 # 第 9 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 前几周，你学了许多种编程语言、技巧和策略。
@@ -41,12 +43,11 @@
   
   ```
   # Says hello to world by returning a string of text
-  
+
   from flask import Flask
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/")
   def index():
       return "hello, world"
@@ -59,12 +60,11 @@
   
   ```
   # Says hello to world by returning a string of HTML
-  
+
   from flask import Flask
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/")
   def index():
       return '<!DOCTYPE html><html lang="en"><head><title>hello</title></head><body>hello, world</body></html>'
@@ -77,19 +77,19 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <title>hello</title>
       </head>
-  
+
       <body>
           hello, world
       </body>
-  
+
   </html>
-    
+
   ```
 - 然后，在 `templates` 文件夹所在的同一个文件夹里，创建一个名为 `app.py` 的文件，加入下面的代码：
   
@@ -97,12 +97,11 @@
   
   ```
   # Uses request.args.get
-  
+
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/")
   def index():
       name = request.args.get("name", "world")
@@ -128,20 +127,20 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <title>hello</title>
       </head>
-  
+
       <body>
           <form action="/greet" method="get">
               <input autocomplete="off" autofocus name="name" placeholder="Name" type="text">
               <button type="submit">Greet</button>
           </form>
       </body>
-  
+
   </html>
   ```
   
@@ -152,17 +151,15 @@
   
   ```
   # Adds a form, second route
-  
+
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html")
-  
-  
+
   @app.route("/greet")
   def greet():
       return render_template("greet.html", name=request.args.get("name", "world"))
@@ -175,18 +172,18 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <meta name="viewport" content="initial-scale=1, width=device-width">
           <title>hello</title>
       </head>
-  
+
       <body>
           hello, {{ name }}
       </body>
-  
+
   </html>
   ```
   
@@ -201,17 +198,17 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <title>hello</title>
       </head>
-  
+
       <body>
           {% block body %}{% endblock %}
       </body>
-  
+
   </html>
   ```
   
@@ -222,14 +219,14 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       <form action="/greet" method="get">
           <input autocomplete="off" autofocus name="name" placeholder="Name" type="text">
           <button type="submit">Greet</button>
       </form>
-  
+
   {% endblock %}
   ```
   
@@ -240,7 +237,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       hello, {{ name }}
   {% endblock %}
@@ -257,17 +254,15 @@
   
   ```
   # Switches to POST
-  
+
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html")
-  
-  
+
   @app.route("/greet", methods=["POST"])
   def greet():
       return render_template("greet.html", name=request.form.get("name", "world"))
@@ -281,12 +276,11 @@
   
   ```
   # Uses a single route
-  
+
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/", methods=["GET", "POST"])
   def index():
       if request.method == "POST":
@@ -301,14 +295,14 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       <form action="/" method="post">
           <input autocomplete="off" autofocus name="name" placeholder="Name" type="text">
           <button type="submit">Greet</button>
       </form>
-  
+
   {% endblock %}
   ```
   
@@ -319,12 +313,11 @@
   
   ```
   # Moves default value to template
-  
+
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
-  
+
   @app.route("/", methods=["GET", "POST"])
   def index():
       if request.method == "POST":
@@ -339,16 +332,16 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       hello,
       {% if name %}
           {{ name }}
       {% else %}
           world
       {% endif %}
-  
+
   {% endblock %}
   ```
   
@@ -372,30 +365,28 @@
   
   ```
   # Implements a registration form using a select menu, validating sport server-side
-  
+
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
+
   SPORTS = [
       "Basketball",
       "Soccer",
       "Ultimate Frisbee"
   ]
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html", sports=SPORTS)
-  
-  
+
   @app.route("/register", methods=["POST"])
   def register():
-  
+
       # Validate submission
       if not request.form.get("name") or request.form.get("sport") not in SPORTS:
           return render_template("failure.html")
-  
+
       # Confirm registration
       return render_template("success.html")
   ```
@@ -407,7 +398,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Register</h1>
       <form action="/register" method="post">
@@ -421,7 +412,7 @@
           <button type="submit">Register</button>
       </form>
   {% endblock %}
-    
+
   ```
 - 接着，输入 `code templates/layout.html`，创建一个名为 `layout.html` 的文件，写下如下代码：
   
@@ -429,18 +420,18 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <meta name="viewport" content="initial-scale=1, width=device-width">
           <title>froshims</title>
       </head>
-  
+
       <body>
           {% block body %}{% endblock %}
       </body>
-  
+
   </html>
   ```
 - 第四，在 templates 中创建一个名为 `success.html` 的文件，内容如下：
@@ -449,7 +440,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       You are registered!
   {% endblock %}
@@ -460,7 +451,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       You are not registered!
   {% endblock %}
@@ -472,7 +463,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Register</h1>
       <form action="/register" method="post">
@@ -493,47 +484,44 @@
   
   ```
   # Implements a registration form, storing registrants in a dictionary, with error messages
-  
+
   from flask import Flask, redirect, render_template, request
-  
+
   app = Flask(__name__)
-  
+
   REGISTRANTS = {}
-  
+
   SPORTS = [
       "Basketball",
       "Soccer",
       "Ultimate Frisbee"
   ]
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html", sports=SPORTS)
-  
-  
+
   @app.route("/register", methods=["POST"])
   def register():
-  
+
       # Validate name
       name = request.form.get("name")
       if not name:
           return render_template("error.html", message="Missing name")
-  
+
       # Validate sport
       sport = request.form.get("sport")
       if not sport:
           return render_template("error.html", message="Missing sport")
       if sport not in SPORTS:
           return render_template("error.html", message="Invalid sport")
-  
+
       # Remember registrant
       REGISTRANTS[name] = sport
-  
+
       # Confirm registration
       return redirect("/registrants")
-  
-  
+
   @app.route("/registrants")
   def registrants():
       return render_template("registrants.html", registrants=REGISTRANTS)
@@ -546,7 +534,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Error</h1>
       <p>{{ message }}</p>
@@ -559,7 +547,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Registrants</h1>
       <table>
@@ -604,7 +592,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Register</h1>
       <form action="/register" method="post">
@@ -622,18 +610,18 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <meta name="viewport" content="initial-scale=1, width=device-width">
           <title>froshims</title>
       </head>
-  
+
       <body>
           {% block body %}{% endblock %}
       </body>
-  
+
   </html>
   ```
 - 确保 `error.html` 如下所示：
@@ -642,7 +630,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Error</h1>
       <p>{{ message }}</p>
@@ -655,7 +643,7 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
       <h1>Registrants</h1>
       <table>
@@ -691,44 +679,41 @@
   
   ```
   # Implements a registration form, storing registrants in a SQLite database, with support for multiple sports and deregistration
-  
+
   from cs50 import SQL
   from flask import Flask, redirect, render_template, request
-  
+
   app = Flask(__name__)
-  
+
   db = SQL("sqlite:///froshims.db")
-  
+
   SPORTS = [
       "Basketball",
       "Soccer",
       "Ultimate Frisbee"
   ]
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html", sports=SPORTS)
-  
-  
+
   @app.route("/deregister", methods=["POST"])
   def deregister():
-  
+
       # Forget registrant
       id = request.form.get("id")
       if id:
           db.execute("DELETE FROM registrants WHERE id = ?", id)
       return redirect("/registrants")
-  
-  
+
   @app.route("/register", methods=["POST"])
   def register():
-  
+
       # Validate name
       name = request.form.get("name")
       if not name:
           return render_template("error.html", message="Missing name")
-  
+
       # Validate sports
       sports = request.form.getlist("sport")
       if not sports:
@@ -736,15 +721,14 @@
       for sport in sports:
           if sport not in SPORTS:
               return render_template("error.html", message="Invalid sport")
-  
+
       # Remember registrant
       for sport in sports:
           db.execute("INSERT INTO registrants (name, sport) VALUES(?, ?)", name, sport)
-  
+
       # Confirm registration
       return redirect("/registrants")
-  
-  
+
   @app.route("/registrants")
   def registrants():
       registrants = db.execute("SELECT * FROM registrants")
@@ -787,18 +771,18 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <meta name="viewport" content="initial-scale=1, width=device-width">
           <title>login</title>
       </head>
-  
+
       <body>
           {% block body %}{% endblock %}
       </body>
-  
+
   </html>
   ```
   
@@ -809,15 +793,15 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       {% if name %}
           You are logged in as {{ name }}. <a href="/logout">Log out</a>.
       {% else %}
           You are not logged in. <a href="/login">Log in</a>.
       {% endif %}
-  
+
   {% endblock %}
   ```
   
@@ -828,14 +812,14 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       <form action="/login" method="post">
           <input autocomplete="off" autofocus name="name" placeholder="Name" type="text">
           <button type="submit">Log In</button>
       </form>
-  
+
   {% endblock %}
   ```
   
@@ -847,29 +831,26 @@
   ```
   from flask import Flask, redirect, render_template, request, session
   from flask_session import Session
-  
+
   # Configure app
   app = Flask(__name__)
-  
+
   # Configure session
   app.config["SESSION_PERMANENT"] = False
   app.config["SESSION_TYPE"] = "filesystem"
   Session(app)
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html", name=session.get("name"))
-  
-  
+
   @app.route("/login", methods=["GET", "POST"])
   def login():
       if request.method == "POST":
           session["name"] = request.form.get("name")
           return redirect("/")
       return render_template("login.html")
-  
-  
+
   @app.route("/logout")
   def logout():
       session.clear()
@@ -892,39 +873,37 @@
   from cs50 import SQL
   from flask import Flask, redirect, render_template, request, session
   from flask_session import Session
-  
+
   # Configure app
   app = Flask(__name__)
-  
+
   # Connect to database
   db = SQL("sqlite:///store.db")
-  
+
   # Configure session
   app.config["SESSION_PERMANENT"] = False
   app.config["SESSION_TYPE"] = "filesystem"
   Session(app)
-  
-  
+
   @app.route("/")
   def index():
       books = db.execute("SELECT * FROM books")
       return render_template("books.html", books=books)
-  
-  
+
   @app.route("/cart", methods=["GET", "POST"])
   def cart():
-  
+
       # Ensure cart exists
       if "cart" not in session:
           session["cart"] = []
-  
+
       # POST
       if request.method == "POST":
           book_id = request.form.get("id")
           if book_id:
               session["cart"].append(book_id)
           return redirect("/cart")
-  
+
       # GET
       books = db.execute("SELECT * FROM books WHERE id IN (?)", session["cart"])
       return render_template("cart.html", books=books)
@@ -937,9 +916,9 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       <h1>Books</h1>
       {% for book in books %}
           <h2>{{ book["title"] }}</h2>
@@ -948,7 +927,7 @@
               <button type="submit">Add to Cart</button>
           </form>
       {% endfor %}
-  
+
   {% endblock %}
   ```
   
@@ -963,20 +942,18 @@
   
   ```
   # Searches for shows using LIKE
-  
+
   from cs50 import SQL
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
+
   db = SQL("sqlite:///shows.db")
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html")
-  
-  
+
   @app.route("/search")
   def search():
       shows = db.execute("SELECT * FROM shows WHERE title LIKE ?", "%" + request.args.get("q") + "%")
@@ -990,16 +967,16 @@
   
   ```
   {% extends "layout.html" %}
-  
+
   {% block body %}
-  
+
       <form action="/search" method="get">
           <input autocomplete="off" autofocus name="q" placeholder="Query" type="search">
           <button type="submit">Search</button>
       </form>
-  
+
   {% endblock %}
-    
+
   ```
 - 你可以在[源代码](https://cdn.cs50.net/2025/fall/lectures/9/src9/shows1/)中看到这个实现的其余文件。
 
@@ -1012,20 +989,18 @@
   
   ```
   # Searches for shows using Ajax
-  
+
   from cs50 import SQL
   from flask import Flask, render_template, request
-  
+
   app = Flask(__name__)
-  
+
   db = SQL("sqlite:///shows.db")
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html")
-  
-  
+
   @app.route("/search")
   def search():
       q = request.args.get("q")
@@ -1054,20 +1029,20 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <meta name="viewport" content="initial-scale=1, width=device-width">
           <title>shows</title>
       </head>
-  
+
       <body>
-  
+
           <input autocomplete="off" autofocus placeholder="Query" type="search">
-  
+
           <ul></ul>
-  
+
           <script>
               let input = document.querySelector('input');
               input.addEventListener('input', async function() {
@@ -1076,9 +1051,9 @@
                   document.querySelector('ul').innerHTML = shows;
               });
           </script>
-  
+
       </body>
-  
+
   </html>
   ```
   
@@ -1095,20 +1070,20 @@
   
   ```
   <!DOCTYPE html>
-  
+
   <html lang="en">
-  
+
       <head>
           <meta name="viewport" content="initial-scale=1, width=device-width">
           <title>shows</title>
       </head>
-  
+
       <body>
-  
+
           <input autocomplete="off" autofocus placeholder="Query" type="text">
-  
+
           <ul></ul>
-  
+
           <script>
               let input = document.querySelector('input');
               input.addEventListener('input', async function() {
@@ -1122,9 +1097,9 @@
                   document.querySelector('ul').innerHTML = html;
               });
           </script>
-  
+
       </body>
-  
+
   </html>
   ```
   
@@ -1135,20 +1110,18 @@
   
   ```
   # Searches for shows using Ajax with JSON
-  
+
   from cs50 import SQL
   from flask import Flask, jsonify, render_template, request
-  
+
   app = Flask(__name__)
-  
+
   db = SQL("sqlite:///shows.db")
-  
-  
+
   @app.route("/")
   def index():
       return render_template("index.html")
-  
-  
+
   @app.route("/search")
   def search():
       q = request.args.get("q")

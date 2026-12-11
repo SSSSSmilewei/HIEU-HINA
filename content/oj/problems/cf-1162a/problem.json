@@ -1,0 +1,218 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1162a",
+  "title": "Zoning Restrictions Again",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1162/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n你现在打算在一条街上面建个房子。\n在这条街上有$n$个点可以让你建房子。这些点从左到右分别是$1$到$n$。\n在每个点上，你可以建一个高为$0$到$h$（**整数**）的房子。\n\n如果这个点的高度是$a$，那么你就要获利$a^2$美元。\n\n这个城市有$m$个限制，第$i$个限制里从$l_i$到$r_i$（包含$l_i$和$r_i$）中最高的房子的高度不得超过$x_i$。\n\n你希望建造的房子利润**最大**，输出最大利润。\n\n## 输入输出描述\n\n### 输入格式\n\n第一行有三个整数$n$, $h$, $m$  (1 $\\leq$ $n$, $h$, $m$ $\\leq$ 50) ——点的数量，最大高度，限制数量。\n\n接下来$m$行包含三个整数$l_i$, $r_i$, $x_i$  (1 $\\leq$ $l_i$ $\\leq$ $r_i$ $\\leq$ $n$, $0$ $\\leq$ $x_i$ $\\leq$ $h$)——第$i$限制左边界和右边界，在范围里的房子的最大高度\n\n### 输出格式\n\n输出一个整数——你能获得的最大利润\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 3 3\n1 1 1\n2 2 3\n3 3 2\n\n输出：\n14\n```\n\n**样例 2**\n\n```text\n输入：\n4 10 2\n2 3 8\n3 4 7\n\n输出：\n262\n```\n\n### 说明/提示\n\n##### 第一个数据：\n有$3$栋房子，房子的最大高度是$3$，还有$3$个限制。\n\n第一个限制是说从$1$到$1$的最高的房子的高度最多为$1$。\n\n第二个限制是说从$2$到$2$的最高的房子的高度最多为$3$。\n\n第三个限制是说从$3$到$3$的最高的房子的高度最多为$2$。\n\n在这种情况下，建造高度较高的房屋是最佳选择是`[1, 2, 3]`。这符合所有限制。这种情况下的总利润是$1^2+3^2+2^2=14$\n\n##### 第二个数据\n有$4$栋房子，房子的最大高度是$10$，还有$2$个限制。\n\n第一个限制是说从$2$到$3$的最高的房子的高度最多为$8$。\n\n第二个限制是说从$3$到$4$的最高的房子的高度最多为$7$。\n\n在这种情况下，建造高度较高的房屋是最佳选择是`[10, 8, 7, 7]`。这符合所有限制。这种情况下的总利润是$10^2+8^2+7^2+7^2=262$。\n\n**注意：第$3$个房子有两个限制，必须满足这两个限制；第$1$个房子没有任何限制，但是我们仍然要将高度限制设为$10$ ($h=10$)。**",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 3 3\n1 1 1\n2 2 3\n3 3 2",
+        "output": "14",
+        "hidden": false
+      },
+      {
+        "input": "4 10 2\n2 3 8\n3 4 7",
+        "output": "262",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "You are planning to build housing on a street. There are $n$ spots available on the street on which you can build a house. The spots are labeled from $1$ to $n$ from left to right. In each spot, you can build a house with an integer height between $0$ and $h$.\n\nIn each spot, if a house has height $a$, you will gain $a^2$ dollars from it.\n\nThe city has $m$ zoning restrictions. The $i$-th restriction says that the tallest house from spots $l_i$ to $r_i$ (inclusive) must be at most $x_i$.\n\nYou would like to build houses to maximize your profit. Determine the maximum profit possible.\n\n### Input\n\nThe first line contains three integers $n$, $h$, and $m$ ($1 \\leq n,h,m \\leq 50$) — the number of spots, the maximum height, and the number of restrictions.\n\nEach of the next $m$ lines contains three integers $l_i$, $r_i$, and $x_i$ ($1 \\leq l_i \\leq r_i \\leq n$, $0 \\leq x_i \\leq h$) — left and right limits (inclusive) of the $i$-th restriction and the maximum possible height in that range.\n\n### Output\n\nPrint a single integer, the maximum profit you can make.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 3 3\n1 1 1\n2 2 3\n3 3 2\n\nOutput:\n14\n```\n\n**Example 2**\n\n```text\nInput:\n4 10 2\n2 3 8\n3 4 7\n\nOutput:\n262\n```\n\n### Note\n\nIn the first example, there are $3$ houses, the maximum height of a house is $3$, and there are $3$ restrictions. The first restriction says the tallest house between $1$ and $1$ must be at most $1$. The second restriction says the tallest house between $2$ and $2$ must be at most $3$. The third restriction says the tallest house between $3$ and $3$ must be at most $2$.\n\nIn this case, it is optimal to build houses with heights $[1, 3, 2]$. This fits within all the restrictions. The total profit in this case is $1^2 + 3^2 + 2^2 = 14$.\n\nIn the second example, there are $4$ houses, the maximum height of a house is $10$, and there are $2$ restrictions. The first restriction says the tallest house from $2$ to $3$ must be at most $8$. The second restriction says the tallest house from $3$ to $4$ must be at most $7$.\n\nIn this case, it's optimal to build houses with heights $[10, 8, 7, 7]$. We get a profit of $10^2+8^2+7^2+7^2 = 262$. Note that there are two restrictions on house $3$ and both of them must be satisfied. Also, note that even though there isn't any explicit restrictions on house $1$, we must still limit its height to be at most $10$ ($h=10$).\n"
+}

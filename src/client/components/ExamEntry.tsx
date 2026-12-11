@@ -5,6 +5,7 @@ import { Link } from "../router";
 /** 课程条目页上的「限时测验」入口（故事 3.5）：这个条目有对应的测验时显示 */
 interface ExamBrief {
   id: string;
+  course: string;
   item?: string;
   title: string;
   minutes: number;
@@ -21,11 +22,11 @@ export function ExamEntry({ course, item }: { course: string; item: string }) {
   const [list, setList] = useState<ExamBrief[]>([]);
   useEffect(() => {
     let alive = true;
-    void loadExams().then((all) => alive && setList(all.filter((e) => e.item === item)));
+    void loadExams().then((all) => alive && setList(all.filter((e) => e.course === course && e.item === item)));
     return () => {
       alive = false;
     };
-  }, [item]);
+  }, [course, item]);
   if (!list.length) return null;
   return (
     <>

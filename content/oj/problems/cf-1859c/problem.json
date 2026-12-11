@@ -1,0 +1,146 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1859c",
+  "title": "Another Permutation Problem",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/1859/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nAndrey 刚开始出题，这对他来说很难。因此他想出了一个关于排列的奇怪问题，并请你来解决。你能做到吗？\n\n我们定义一个长度为 $n$ 的排列 $p$ 的代价为以下表达式的值：\n\n$ (\\sum_{i = 1}^{n} p_i \\cdot i) - (\\max_{j = 1}^{n} p_j \\cdot j) $。请你求出所有长度为 $n$ 的排列中代价的最大值。\n\n$ ^{\\dagger} $ 长度为 $n$ 的排列是一个由 $1$ 到 $n$ 的 $n$ 个互不相同的整数按任意顺序组成的数组。例如，$[2,3,1,5,4]$ 是一个排列，但 $[1,2,2]$ 不是排列（$2$ 在数组中出现了两次），$[1,3,4]$ 也不是排列（$n=3$，但数组中有 $4$）。\n\n### 输入格式\n\n每个测试点包含多组测试数据。第一行包含一个整数 $t$（$1 \\le t \\le 30$）——表示测试数据的组数。接下来每组测试数据包含一行，一个整数 $n$（$2 \\le n \\le 250$）——表示排列的长度。\n\n保证所有测试数据中 $n$ 的总和不超过 $500$。\n\n### 输出格式\n\n对于每组测试数据，输出一个整数，表示所有长度为 $n$ 的排列中代价的最大值。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n2\n4\n3\n10\n20\n\n输出：\n2\n17\n7\n303\n2529\n```\n\n### 说明/提示\n\n在第一个测试点中，最大代价的排列是 $[2, 1]$。其代价为 $2 \\cdot 1 + 1 \\cdot 2 - \\max(2 \\cdot 1, 1 \\cdot 2) = 2 + 2 - 2 = 2$。\n\n在第二个测试点中，最大代价的排列是 $[1, 2, 4, 3]$。其代价为 $1 \\cdot 1 + 2 \\cdot 2 + 4 \\cdot 3 + 3 \\cdot 4 - 4 \\cdot 3 = 17$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\n2\n4\n3\n10\n20",
+        "output": "2\n17\n7\n303\n2529",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 3000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "dp",
+    "greedy",
+    "math"
+  ],
+  "statementEn": "Andrey is just starting to come up with problems, and it's difficult for him. That's why he came up with a strange problem about permutations$^{\\dagger}$ and asks you to solve it. Can you do it?\n\nLet's call the cost of a permutation $p$ of length $n$ the value of the expression:\n\n$(\\sum_{i = 1}^{n} p_i \\cdot i) - (\\max_{j = 1}^{n} p_j \\cdot j)$.\n\nFind the maximum cost among all permutations of length $n$.\n\n$^{\\dagger}$A permutation of length $n$ is an array consisting of $n$ distinct integers from $1$ to $n$ in arbitrary order. For example, $[2,3,1,5,4]$ is a permutation, but $[1,2,2]$ is not a permutation ($2$ appears twice in the array), and $[1,3,4]$ is also not a permutation ($n=3$ but there is $4$ in the array).\n\n### Input\n\nEach test consists of multiple test cases. The first line contains a single integer $t$ ($1 \\le t \\le 30$) — the number of test cases. The description of the test cases follows.\n\nThe only line of each test case contains a single integer $n$ ($2 \\le n \\le 250$) — the length of the permutation.\n\nIt is guaranteed that the sum of $n$ over all test cases does not exceed $500$.\n\n### Output\n\nFor each test case, output a single integer — the maximum cost among all permutations of length $n$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n2\n4\n3\n10\n20\n\nOutput:\n2\n17\n7\n303\n2529\n```\n\n### Note\n\nIn the first test case, the permutation with the maximum cost is $[2, 1]$. The cost is equal to $2 \\cdot 1 + 1 \\cdot 2 - \\max (2 \\cdot 1, 1 \\cdot 2)= 2 + 2 - 2 = 2$.\n\nIn the second test case, the permutation with the maximum cost is $[1, 2, 4, 3]$. The cost is equal to $1 \\cdot 1 + 2 \\cdot 2 + 4 \\cdot 3 + 3 \\cdot 4 - 4 \\cdot 3 = 17$.\n"
+}

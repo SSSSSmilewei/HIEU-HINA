@@ -1,0 +1,344 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61c",
+ "id": "proj2",
+ "title": "项目 2：CS61Classify（RISC-V 手写数字分类器）",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://cs61c.org/fa26/projects/proj2/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61C 课程组（2026 秋季，github.com/61c-teach/fa26-lab-starter）；判题用官方 Venus 模拟器（github.com/kvakil/venus，GPL-3.0）。仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "proj2",
+ "repoDir": "proj/proj2",
+ "intro": "官方项目 2（Project 2: CS61Classify，UC Berkeley CS61C 2026 秋季）用 RISC-V 汇编实现一个小型手写数字分类器：Part A（[原文](https://cs61c.org/fa26/projects/proj2/part-a/)）写 abs、ReLU、argmax、dot 这些数学函数；Part B（[原文](https://cs61c.org/fa26/projects/proj2/part-b/)）写矩阵乘法与二进制矩阵文件的读写，最后串成 classify 完成推理。函数参数一律走寄存器 a0–a6、返回值放 a0；错误情形不返回，而是把错误码放进 a0 后 `j exit` 退出。\n\n站内按官方函数任务收八道题（abs、relu、argmax、dot、matmul、read_matrix、write_matrix、classify），判题用官方的 Python 单元测试框架（unittests.py 编译成 RISC-V 跑，与官方 `bash test.sh test_函数名` 同一套用例；错误注入用例沿用官方 test.sh 的判法；classify 额外跑官方 test_chain 连续调用两遍验调用约定）。\n\n**站内没收录的部分**：\n\n- Task 1 的调试教学环节（VDB 断点、memcheck 的用法）：站内没有交互式调试器，但保留这道 walkthrough 题本身；\n- Task 5 Testing：官方要求你给已实现的三个损失函数和 initialize_zero 写**覆盖测试**（studenttests.py）并达到 100% 覆盖率——学员自写测试站内不判；\n- 官方的 hive 机器 / Gradar / Venus 网页挂载那套环境流程：站内跳过。\n\n两条官方纪律：Part A 官方建议先**不用 s 系列寄存器**（调用约定 Part B 才教，官方原文 *try not to use s type registers... for part A only*）；Part B 起必须遵守调用约定。提交时官方不许加 `.import`、不许用 `ecall`，站内同样禁止。Gradescope 上还有官方明说的隐藏边界用例（*the local tests don’t check…*），站内以官方本地测试为准。\n\n矩阵文件格式（.bin）：一串 4 字节整数，前两个是行数、列数，其余按行主序存元素。",
+ "problems": [
+  {
+   "id": "abs",
+   "title": "Task 1：abs（官方教学走查）",
+   "titleEn": "Task 1: Absolute Value (Walkthrough)",
+   "statement": "这是官方的入门教学题：`src/abs.s` 里 a0 传入一个 int 的**地址**，函数把该地址上的值换成绝对值存回原处。官方页面直接给了一份带两个 bug 的实现，任务是把 bug 修掉、跑通全部测试：\n\n```asm\nabs:\n    lw t0 0(a0)\n    blt t0, zero, done\n    sub t0, x0, t0\n    sw t0 4(a0)\ndone:\n    jr ra\n```\n\n两个 bug（官方引导你自己找）：分支方向反了——官方原文 *we actually want to skip the negation if the number is greater than and equal to 0, and perform the negation if the number is less than 0*；写回偏移错了——官方 memcheck 报错 *Invalid memory access of size 4... sw t0 4(a0)*。\n\n站内判题跑官方 test_abs（test_abs_zero、test_abs_one、test_abs_minus_one 三个用例）。",
+   "statementEn": "Walkthrough task: fix the two bugs in the official abs implementation (the branch condition and the store offset) so abs(int *a0) replaces the value in place with its absolute value. Judged by the official test_abs_zero / test_abs_one / test_abs_minus_one.",
+   "hints": [
+    "第一个 bug 在 `blt t0, zero, done`：数值已小于 0 时反而跳过了取负——想要的是「≥ 0 才跳过」，把比较条件调过来（比如换成 bge）。",
+    "第二个 bug 在 `sw t0 4(a0)`：int 就存在 a0 指向的偏移 0 处（取出来用的是 `lw t0 0(a0)`），写回去也必须是同一个偏移。",
+    "取负那句 `sub t0, x0, t0`（0 − x）保持不变；两个 bug 修完后 0、1、−1 三个用例都应通过。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 9 讲：RISC-V 入门",
+     "href": "/courses/cs61c/learn/lec09"
+    },
+    {
+     "label": "项目 2：CS61Classify",
+     "href": "/courses/cs61c/learn/proj2"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 5000,
+   "editable": [
+    "src/abs.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestAbs"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "relu",
+   "title": "Task 2：relu",
+   "titleEn": "Task 2: ReLU",
+   "statement": "实现 `src/relu.s` 的 `relu(int *a0, int a1)`：长度为 a1 的整数数组，把每个**负数原地**改成 0，非负数不动；无返回值。参数非法（a1 < 1）时把错误码 36 放进 a0 后 `j exit`。\n\n官方原文：*The ReLU function takes in an integer array and sets every negative value in the array to 0. Positive values in the array are unchanged... ReLU should modify the array in place.*\n\n站内判题跑官方 test_relu（standard、length_1、invalid_n 三个用例）。",
+   "statementEn": "Implement relu in src/relu.s: set every negative element of the array in place to 0; error code 36 if the length is less than 1. Judged by the official test_relu_standard / test_relu_length_1 / test_relu_invalid_n.",
+   "hints": [
+    "先判 a1 < 1 走错误分支，再进循环：`lw t0 0(a0)`，小于 0 就 `sw x0 0(a0)`。",
+    "指针每轮 `addi a0, a0, 4`，计数器从 a1 递减到 0 作为循环条件（或下标从 0 加到 a1）。",
+    "0 不是负数、保持原样；length_1 用例卡「单个元素也要处理」，invalid_n 用例卡错误码分支是否走到 `li a0 36` + `j exit`。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 10 讲：RISC-V 数据传送",
+     "href": "/courses/cs61c/learn/lec10"
+    },
+    {
+     "label": "项目 2：CS61Classify",
+     "href": "/courses/cs61c/learn/proj2"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 5000,
+   "editable": [
+    "src/relu.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestRelu"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "argmax",
+   "title": "Task 3：argmax",
+   "titleEn": "Task 3: Argmax",
+   "statement": "实现 `src/argmax.s` 的 `argmax(int *a0, int a1)`：返回数组中**最大元素的下标**；最大值重复出现时返回**最小**的下标；a1 < 1 时错误码 36 后 `j exit`。\n\n官方原文：*The argmax function takes in an integer array and returns the index of the largest element in the array. If multiple elements are tied as the largest element, return the smallest index.*（官方页面示例：[−6, −1, 6, 1] → 2；[6, 1, 6, 1] → 0。）\n\n站内判题跑官方 test_argmax（standard、length_1、invalid_n；官方还提醒 Gradescope 隐藏用例会测「最大值在最后一个」和「最大值重复」两种本地没测的情形）。",
+   "statementEn": "Implement argmax in src/argmax.s: return the index of the largest element (smallest index on ties); error code 36 if the length is less than 1. Judged by the official test_argmax_* cases.",
+   "hints": [
+    "两个寄存器分别记「当前最大值」和「它的下标」，初值取第 0 个元素；从下标 1 循环到 a1 − 1。",
+    "更新条件用严格大于（`bgt`）：相等时不更新，平手才会留下最小下标。",
+    "循环里下标和指针各 `addi` 推进（指针 +4）；返回值放 a0；先处理 a1 < 1 的错误分支再进循环。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 11 讲：RISC-V 条件判断",
+     "href": "/courses/cs61c/learn/lec11"
+    },
+    {
+     "label": "项目 2：CS61Classify",
+     "href": "/courses/cs61c/learn/proj2"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 5000,
+   "editable": [
+    "src/argmax.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestArgmax"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "dot",
+   "title": "Task 4：dot（带步长的点积）",
+   "titleEn": "Task 4: Dot Product",
+   "statement": "实现 `src/dot.s` 的 `dot(a0, a1, a2, a3, a4)`：两个整数数组各取前 a2 个元素做点积求和，结果放 a0 返回。a3、a4 分别是两个数组的**步长**（stride）——步长按元素个数计（步长 1 = 逐个元素；步长 2 = 隔一个取一个），寻址时记得换成字节要乘 4。非法输入：a2 < 1 → 错误码 36；任一步长 < 1 → 错误码 37，然后 `j exit`。\n\n官方原文：*Note that the stride is given in number of elements, not number of bytes.* 页面示例：第一数组步长 2、第二数组步长 3、取 3 对元素时 *the function would return (1*6) + (3*1) + (5*6) = 39*。\n\n本题可以假定 a2 不会造成越界读（官方原文：*The dot function may assume that the a2 argument for the number of elements to use in the calculation will not cause an out-of-bounds array access*——但后面 matmul 调用它时要由你保证）。站内判题跑官方 test_dot（standard、stride、length_1 与两类非法输入共七个用例）。",
+   "statementEn": "Implement dot in src/dot.s: sum of products of a2 elements from two arrays with element strides a3 and a4; error codes 36 (count < 1) and 37 (stride < 1). Judged by the official test_dot_* cases.",
+   "hints": [
+    "三个循环状态：计数器（从 a2 减到 0）、两个游标指针；每轮 `lw` 两个数、`mul` 后累加进结果寄存器。",
+    "游标每轮推进的字节数是「步长 × 4」：`slli t?, a3, 2` 得到字节步长，再 `add` 到游标上。",
+    "循环前先把 a3 / a4 挪进 t 寄存器再改用它们，别把原始参数弄丢；错误检查（36、37）放在函数最前面。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 10 讲：RISC-V 数据传送",
+     "href": "/courses/cs61c/learn/lec10"
+    },
+    {
+     "label": "项目 2：CS61Classify",
+     "href": "/courses/cs61c/learn/proj2"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 5000,
+   "editable": [
+    "src/dot.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestDot"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "matmul",
+   "title": "Task 6：matmul（矩阵乘法）",
+   "titleEn": "Task 6: Matrix Multiplication",
+   "statement": "实现 `src/matmul.s` 的 `matmul(a0, a1, a2, a3, a4, a5, a6)`：行主序整数矩阵 A（a1 行 × a2 列）乘 B（a4 行 × a5 列），结果写进已分配好的 a6。C 的第 (i, j) 项 = A 的第 i 行与 B 的第 j 列的点积——官方原文明确建议复用你的 dot：*Note that this can be done by calling the dot function with the proper strides.*（A 的第 i 行：起点 a0 + i×a2×4、步长 1；B 的第 j 列：起点 a3 + j×4、步长 a5。）\n\n非法输入（都返回 38）：任一矩阵的高或宽 < 1；A 的宽 ≠ B 的高。从这道题起**必须遵守调用约定**：dot 被调后 t 系列与 a1–a7 都视为已毁，调用前把还要用的参数存进 s 寄存器（序言压栈保存、尾声恢复）。\n\n站内判题跑官方 test_matmul（方阵、非方阵、单元素、零 / 负维、维数不配等用例）。",
+   "statementEn": "Implement matmul in src/matmul.s: C = A × B in row-major order, reusing your dot function with proper strides (row of A: stride 1; column of B: stride a5); error code 38 for bad or mismatched dimensions. Calling convention must be followed. Judged by the official test_matmul_* cases.",
+   "hints": [
+    "三层循环：外两层 i、j 定位 C 的写入项，最内层一次 dot 调用算出 C[i][j]。",
+    "每次调 dot 的参数现算：A 行首 = a0 + (i × a2) × 4，B 列首 = a3 + j × 4，元素个数 = a2，步长 1 和 a5；先把 a0–a6 搬进 s 寄存器（序言压栈），dot 返回后从 s 里取回再用。",
+    "C[i][j] 写到 a6 + (i × a5 + j) × 4；两个 38 的错误检查放函数最前面，出错 `li a0 38` + `j exit`。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "讨论课 5：RISC-V 调用约定",
+     "href": "/courses/cs61c/learn/disc05"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 10000,
+   "editable": [
+    "src/matmul.s",
+    "src/dot.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestMatmul"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "read-matrix",
+   "title": "Task 7：read_matrix（读矩阵文件）",
+   "titleEn": "Task 7: Read Matrix",
+   "statement": "实现 `src/read_matrix.s` 的 `read_matrix(char *a0, int *a1, int *a2)`：打开文件名 a0 的 .bin 文件（前两个 4 字节整数是行数、列数，其后是行主序的元素），把行数、列数写进 a1、a2 指向的内存，在堆上 malloc 出恰好大小的数组、把矩阵读进来，返回数组指针。文件操作一律调官方提供的 `fopen`（a1 = 0 只读）/ `fread` / `fclose`（定义见官方附录 Function Definitions）。\n\n错误码：malloc 失败 26；fopen 失败 27；fread 实读字节数与请求不符 29；fclose 失败 28——都是把码放进 a0 后 `j exit`。\n\n官方原文：*Read the number of rows and columns from the file (remember: these are the first two integers in the file). Store these integers in memory at the provided pointers (a1 for rows and a2 for columns).*\n\n站内判题跑官方 test_read_matrix（test_read_1–3 三个正常用例，加 malloc / fopen / fread / fclose 四个失败注入用例——错误注入只在官方 test.sh 跑法下触发，站内沿用官方判法）。",
+   "statementEn": "Implement read_matrix in src/read_matrix.s: fopen (read), read rows/cols into *a1 / *a2, malloc the matrix, fread it in, fclose, return the pointer. Error codes 26 / 27 / 29 / 28. Judged by the official test_read_* cases.",
+   "hints": [
+    "先 `fopen(a0, 0)` 拿文件描述符（返回 −1 → 27）；`fread(fd, 小数组指针, 8)` 读头两个整数，再 `sw` 到 a1、a2 指向的位置。",
+    "元素字节数 = 行 × 列 × 4（`mul`）；`malloc` 返回 0 → `li a0 26` + `j exit`。",
+    "再 `fread(fd, 数组指针, 字节数)` 并核对返回值（不等 → 29），`fclose` 核对返回值（非 0 → 28）；全过就把数组指针放 a0 返回。别忘了调用约定：a1 / a2 在两次 fread 之间要保住。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "实验 4：RISC-V 调用约定",
+     "href": "/courses/cs61c/learn/lab04"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 10000,
+   "editable": [
+    "src/read_matrix.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestReadMatrix"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "write-matrix",
+   "title": "Task 8：write_matrix（写矩阵文件）",
+   "titleEn": "Task 8: Write Matrix",
+   "statement": "实现 `src/write_matrix.s` 的 `write_matrix(char *a0, int *a1, int a2, int a3)`：把内存中行主序的矩阵（a1、a2 行、a3 列）写成 .bin 文件——先写行数、列数两个整数，再写全部元素，最后关文件。\n\n官方原文提示：*The fwrite function expects a pointer to data in memory, so you should first store the data to memory, and then pass a pointer to the data to fwrite.*（行数、列数不能直接当值塞给 fwrite，要先存进内存、传地址。）\n\n错误码：fopen 失败 27；fwrite 实写不符 30；fclose 失败 28。站内判题跑官方 test_write_matrix（test_write_1 加 fopen / fwrite / fclose 三个失败注入用例）。",
+   "statementEn": "Implement write_matrix in src/write_matrix.s: fopen (write, else 27), fwrite rows/cols (stored to memory first, then a pointer, else 30), fwrite the elements, fclose (else 28). Judged by the official test_write_* cases.",
+   "hints": [
+    "`fopen(a0, 1)` 只写打开；行数、列数先 `sw` 到内存里腾出的两个字（栈上开 8 字节即可），把地址传给 fwrite。",
+    "元素块一次写完：`fwrite(fd, a1, a2 × a3, 4)`——fwrite 的参数是（描述符、缓冲指针、元素个数、元素大小），核对返回值是否等于元素个数。",
+    "在栈上存过行数列数的话，函数尾声记得把 sp 还回去；fclose 返回非 0 → 28；本函数无返回值要求。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "项目 2：CS61Classify",
+     "href": "/courses/cs61c/learn/proj2"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 10000,
+   "editable": [
+    "src/write_matrix.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestWriteMatrix"
+    ],
+    "venus": "tools/venus.jar"
+   }
+  },
+  {
+   "id": "classify",
+   "title": "Task 9：classify（串起整个分类器）",
+   "titleEn": "Task 9: Classify",
+   "statement": "实现 `src/classify.s` 的 `classify(a0 = argc, a1 = argv, a2 = print)`，把整个推理流程串起来：\n\n1. 命令行参数应为 5 个（程序名 + m0、m1、input、output 四个路径），否则错误码 31——官方原文：*Note that there are 5 arguments to the program, because a1[0] is reserved for the name of the program.*（argv 是 `char **`：a1[1] 在 lw 偏移 4 处，a1[2] 在 8 处……）；\n2. read_matrix 读入 m0、m1、input 三个矩阵（行、列数指针参数要自己 malloc 空间传进去；malloc 失败 26）；\n3. h = matmul(m0, input)（给 h malloc 空间），再 relu(h) 原地激活；\n4. o = matmul(m1, h)，用 write_matrix 写到 output 路径；\n5. 返回 argmax(o)；a2 为 0 时还要用 `print_int` 打印结果、`print_char` 打一个换行；\n6. 把所有 malloc 的内存 free 干净（含 read_matrix 申请的三个矩阵）。\n\n站内判题跑官方 test_classify（三个正常用例 + malloc 失败、参数不足两个失败注入用例），再跑官方 `test_chain`——同一流程连跑两遍，专查调用约定是否过关。",
+   "statementEn": "Implement classify in src/classify.s: check argc == 5 (else 31), read the three matrices, h = relu(matmul(m0, input)), o = matmul(m1, h), write o out, return argmax(o) (print it when a2 == 0), and free everything. Judged by the official test_classify_* cases plus test_chain.",
+   "hints": [
+    "argv 取路径：`lw t?, 4(a1)` 是 m0，8(a1) 是 m1，12(a1) 是 input，16(a1) 是 output；先数 a0（argc）不是 5 就 li a0 31 + j exit。",
+    "read_matrix 的行、列指针参数要指向已分配内存：每读一个矩阵先 malloc 8 字节；h 的大小按 m0 的行数 × input 的列数 × 4 算。",
+    "每步调用前把后面还要用的值（a1、a2、各矩阵指针）按调用约定存进 s 寄存器并在尾声恢复；test_chain 连跑两遍，任何没恢复的寄存器第二遍就会现形。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 12 讲：RISC-V 过程调用",
+     "href": "/courses/cs61c/learn/lec12"
+    },
+    {
+     "label": "讨论课 5：RISC-V 调用约定",
+     "href": "/courses/cs61c/learn/disc05"
+    }
+   ],
+   "kind": "project",
+   "languages": [
+    "riscv"
+   ],
+   "timeMs": 10000,
+   "editable": [
+    "src/classify.s",
+    "src/matmul.s",
+    "src/dot.s",
+    "src/relu.s",
+    "src/argmax.s",
+    "src/read_matrix.s",
+    "src/write_matrix.s"
+   ],
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "python3",
+     "-m",
+     "unittest",
+     "unittests.TestClassify",
+     "unittests.TestChain"
+    ],
+    "venus": "tools/venus.jar"
+   },
+   "memoryMb": 1024
+  }
+ ]
+}

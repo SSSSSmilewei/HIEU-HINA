@@ -1,0 +1,33 @@
+{
+ "title": "作业 8：Scheme 列表",
+ "titleEn": "作业 8：Scheme 列表",
+ "itemTitle": "",
+ "intro": "这次作业练习处理 Scheme 列表的递归过程：判断是否非降序的 `ascending?`、按谓词筛选的 `my-filter`、交错合并两个列表的 `interleave`，以及去掉重复元素的 `no-repeats`。写代码题都在作业台完成：把代码填进对应过程后提交，官方测试会自动判对错。",
+ "introEn": "",
+ "problems": {
+  "ascending": {
+   "title": "升序",
+   "titleEn": "Ascending",
+   "statement": "实现过程 `ascending?`：它接收一个由数字组成的列表 `s`，如果这些数字按非降序排列就返回 `True`，否则返回 `False`。\n\n如果一个数字列表从第二个元素起，每个元素都大于等于它前一个元素，这个列表就是非降序的。例如……\n\n- `(1 2 3 3 4)` 是非降序的。\n- `(1 2 3 3 2)` 不是。\n\n**提示**：内置过程 `null?` 返回它的参数是否为 `nil`。\n\n**说明**：`ascending?` 里的问号只是过程名的一部分，就 Scheme 语法而言没有任何特殊含义。在 Scheme 里，如果过程返回布尔值，常见的做法是在过程名末尾加一个问号。\n\n```\n(define (ascending? s)\n  'YOUR-CODE-HERE\n)\n```\n\n用 Ok 解锁并测试你的代码：\n\n```\npython3 ok -q ascending -u\npython3 ok -q ascending\n```",
+   "statementEn": "Implement a procedure called `ascending?`, which takes a list of numbers `s` and returns `True` if the numbers are in non-descending order, and `False` otherwise.\n\nA list of numbers is non-descending if each element after the first is greater than or equal to the previous element. For example...\n\n- `(1 2 3 3 4)` is non-descending.\n- `(1 2 3 3 2)` is not.\n\n**Hint**: The built-in `null?` procedure returns whether its argument is `nil`.\n\n**Note**: The question mark in `ascending?` is just part of the procedure name and has no special meaning in terms of Scheme syntax. It is a common practice in Scheme to name procedures with a question mark at the end if it returns a boolean value.\n\n```\n(define (ascending? s)\n  'YOUR-CODE-HERE\n)\n```\n\nUse Ok to unlock and test your code:\n\n```\npython3 ok -q ascending -u\npython3 ok -q ascending\n```\n"
+  },
+  "filter": {
+   "title": "自制筛选",
+   "titleEn": "My Filter",
+   "statement": "编写过程 `my-filter`：它接收一个单参数的谓词函数 `pred`（返回 True 或 False 的函数）和一个列表 `s`。`my-filter` 返回一个新列表，其中只包含列表 `s` 里满足该谓词的元素。返回列表中元素的顺序应当与它们在原列表 `s` 中出现的顺序相同。\n\n例如，`(my-filter even? '(1 2 3 4 5))` 应当返回 `(2 4)`，因为只有 `2` 和 `4` 是偶数。\n\n**注意：**这道题**不允许**使用 Scheme 内置的 `filter` 函数——我们就是要你自己重新实现它！\n\n用 Ok 解锁并测试你的代码：\n\n```\npython3 ok -q filter -u\npython3 ok -q filter\n```",
+   "statementEn": "Write a procedure `my-filter`, which takes in a one-argument predicate function `pred` (a function that returns True or False) and a list `s`. `my-filter` returns a new list containing only elements in list `s` that satisfy the predicate. The returned list should contain the elements in the same order that they appeared in the original list `s`.\n\nFor example, `(my-filter even? '(1 2 3 4 5))` should return `(2 4)` because only `2` and `4` are even.\n\n**Note:** You are **not allowed** to use the Scheme built-in `filter` function in this question - we are asking you to re-implement this!\n\nUse Ok to unlock and test your code:\n\n```\npython3 ok -q filter -u\npython3 ok -q filter\n```\n"
+  },
+  "interleave": {
+   "title": "交错合并",
+   "titleEn": "Interleave",
+   "statement": "实现函数 `interleave`：它接收两个列表 `lst1` 和 `lst2` 作为参数，返回一个交替取自两个列表的元素的新列表，从 `lst1` 开始。\n\n如果两个输入列表中一个比另一个短，`interleave` 应当先从两个列表交替取元素，直到较短的列表取完，再把较长列表剩下的元素接到末尾。如果 `lst1` 或 `lst2` 为空，函数应当返回另一个非空的列表。\n\n例如：\n\n- `(interleave '(1 2 3) '(4 5 6))` 应当返回 `(1 4 2 5 3 6)`。\n- `(interleave '(7 8 9 10) '(11 12))` 应当返回 `(7 11 8 12 9 10)`。\n\n用 Ok 解锁并测试你的代码：\n\n```\npython3 ok -q interleave -u\npython3 ok -q interleave\n```",
+   "statementEn": "Implement the function `interleave`, which takes two lists `lst1` and `lst2` as arguments, and returns a new list that alternates elements from both lists, starting with `lst1`.\n\nIf one of the input lists is shorter than the other, `interleave` should include elements from both lists until the shorter list is exhausted, and then append the remaining elements of the longer list to the end. If either `lst1` or `lst2` is empty, the function should return the other non-empty list.\n\nFor example:\n\n- `(interleave '(1 2 3) '(4 5 6))` should return `(1 4 2 5 3 6)`.\n- `(interleave '(7 8 9 10) '(11 12))` should return `(7 11 8 12 9 10)`.\n\nUse Ok to unlock and test your code:\n\n```\npython3 ok -q interleave -u\npython3 ok -q interleave\n```\n"
+  },
+  "no_repeats": {
+   "title": "去掉重复",
+   "titleEn": "No Repeats",
+   "statement": "实现 `no-repeats`：它接收一个由数字组成的列表 `s`，返回一个列表，其中包含 `s` 中所有互不相同的元素，按它们首次出现的顺序排列，且没有重复。换句话说，返回一个去掉所有重复元素、保留原有顺序的新列表。\n\n例如，`(no-repeats (list 5 4 5 4 2 2))` 的求值结果是 `(5 4 2)`。\n\n**提示：**配合 `lambda` 过程使用 `filter` 来滤掉重复元素可能有帮助。要判断两个数 `a` 和 `b` 是否不相等，可以用 `(not (= a b))`。",
+   "statementEn": "Implement `no-repeats`, which takes a list of numbers `s`. It returns a list that has all of the unique elements of `s` in the order that they first appear, but no repeats. In other words, return a new list with all duplicates removed and order preserved.\n\nFor example, `(no-repeats (list 5 4 5 4 2 2))` evaluates to `(5 4 2)`.\n\n**Hint:** You may find it helpful to use `filter` with a `lambda` procedure to filter out repeats. To test if two numbers `a` and `b` are not equal, use `(not (= a b))`.\n"
+  }
+ }
+}

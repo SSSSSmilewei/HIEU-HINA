@@ -1,0 +1,153 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61c",
+ "id": "lab02",
+ "title": "实验 2：C 语言调试",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://cs61c.org/fa26/labs/lab02/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61C 课程组（2026 秋季，github.com/61c-teach/fa26-lab-starter）；判题用官方 Venus 模拟器（github.com/kvakil/venus，GPL-3.0）。仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "lab02",
+ "repoDir": "lab/lab02",
+ "intro": "官方实验 2 教两件事：看懂编译器警告，用 GDB / valgrind 找 bug。站内没有交互式调试器，收了 3 道能自动判对的题：\n\n- **练习 1**：修掉 3 处编译器警告（站内编译带 `-Werror`，警告即错误）；\n- **练习 4**：修好 `check_password` 的 bug，官方测试 `test_pwd_checker.c` 判；\n- **练习 7**：实现可变长数组 `vector`，官方测试 `ex7_test_vector.c` 判。\n\n**站内没收录的官方练习**（要在 GDB / valgrind 里做，站内做不了，请到[官方原文](https://cs61c.org/fa26/labs/lab02/)）：\n\n- 练习 2、3：GDB 命令入门（要记录 `commands.txt`）；\n- 练习 5：用 GDB 定位段错误（答案填 `ex5_answers.txt`）；\n- 练习 6：用 valgrind 找段错误；练习 8：用 valgrind 找内存泄漏（官方判的是 valgrind 报告，站内跑不了 valgrind）。\n\n`bork.c` 是官方的 GDB 演示程序，不是题。",
+ "problems": [
+  {
+   "id": "compiler-warnings",
+   "title": "练习 1：编译器警告",
+   "titleEn": "Exercise 1: Compiler Warnings",
+   "statement": "官方骨架 `ex1_compiler_warnings.c` 的 `make_course` 里有 3 处会让 gcc 报警告的代码。把它们全部修掉，让程序正确打印 `Welcome to CS161: Computer Security!`。\n\n站内判题编译时带 `-Werror`：**警告当错误**，代码里残留任何警告都过不了编译。\n\n官方原文：*Read the first line of the first warning. The line begins with 文件名:行号:列号 … Fix this compiler warning.*（官方用 hive 机器上的 gcc，能看到 3 条警告；站内沙箱的 gcc 同样报。）",
+   "statementEn": "Fix all compiler warnings in ex1_compiler_warnings.c so the program prints Welcome to CS161: Computer Security!",
+   "editable": [
+    "ex1_compiler_warnings.c"
+   ],
+   "focus": {
+    "file": "ex1_compiler_warnings.c",
+    "symbol": "make_course"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [],
+    "cflags": [
+     "-Werror"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "Welcome to CS161: Computer Security!\n"
+     }
+    ]
+   },
+   "hints": [
+    "先看第一条警告指向的 13 行：把一个 `char`（`*name` 解引用出来的单个字符）赋给了 `char *`。`name` 本来就是 `char *`，整个赋过去就行，不要解引用。",
+    "15 行的 `return &new_course;` 返回的是「指向指针的指针」；`malloc` 给的 `new_course` 本身就是你要的地址。",
+    "修完再看一遍完整输出（`Hello 61C` 那道不需要——这里是 `Welcome to CS161: Computer Security!`）；提交时任何警告都会被 `-Werror` 拦下，报错信息里有行号和列号。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：C 语言入门：基础",
+     "href": "/courses/cs61c/learn/lec03"
+    },
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    }
+   ],
+   "kind": "fixbug",
+   "languages": [
+    "c"
+   ]
+  },
+  {
+   "id": "pwd-checker",
+   "title": "练习 4：修好密码检查器",
+   "titleEn": "Exercise 4: Debug (pwd_checker)",
+   "statement": "`check_password` 的规格（见 `pwd_checker.c` 顶上的注释）：密码至少 10 个字符，至少一个大写字母、一个小写字母、一个数字，且不能包含这个人的名或姓（区分大小写）。\n\n现在的实现有 bug：`check_upper` 明明有大写字母也返回 false。官方提示：**bug 不一定在 `check_upper` 本身**——它在调用的 `check_range` 里。把整条检查链修对，让官方测试 `test_pwd_checker.c`（7 组用例，只读）全部通过。\n\n官方原文：*Debug check_upper on your own using the commands you just learned. Hint: the bug itself may not be in check_upper itself.*",
+   "statementEn": "Fix the bugs in pwd_checker.c so that all 7 test cases in the official test_pwd_checker.c pass.",
+   "editable": [
+    "pwd_checker.c"
+   ],
+   "focus": {
+    "file": "pwd_checker.c",
+    "symbol": "check_password"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_pwd_checker.c"
+    ],
+    "cflags": [],
+    "cases": [
+     {
+      "input": "",
+      "output": "Running tests...\n\nCongrats! You have passed all of the test cases!\n"
+     }
+    ]
+   },
+   "hints": [
+    "逐个函数对照规格：`check_length` 说「至少 10」，比较符号是哪个方向？",
+    "`check_range` 用了严格不等号，边界字符（`'A'`、`'Z'`）会落在区间外——区间该是闭的。",
+    "`check_number` 检查的是字符 `'0'` 到 `'9'`，它们的编码不是 0 到 9；传给 `check_range` 的应该是字符字面量。`check_name` 用 `strstr`（子串查找），不用改。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    },
+    {
+     "label": "第 3 讲：C 语言入门：基础",
+     "href": "/courses/cs61c/learn/lec03"
+    }
+   ],
+   "kind": "fixbug",
+   "languages": [
+    "c"
+   ]
+  },
+  {
+   "id": "vector",
+   "title": "练习 7：可变长数组",
+   "titleEn": "Exercise 7: Memory Management (vector)",
+   "statement": "实现 `ex7_vector.c` 里的 `vector_new()` 和 `vector_delete()`（`vector_get` / `vector_set` 官方已给）：一个用堆内存实现的可变长数组。填掉所有 `/* YOUR CODE HERE */`，让官方测试 `ex7_test_vector.c`（只读）完整跑通并打印 `Test complete.`。\n\n官方原文：*Fill in the functions vector_new() and vector_delete() so that our test code runs without any memory management errors.*\n\n（这道是官方的选做练习，但对项目 1 很重要。）",
+   "statementEn": "Implement vector_new() and vector_delete() in ex7_vector.c so the official ex7_test_vector.c passes.",
+   "editable": [
+    "ex7_vector.c"
+   ],
+   "focus": {
+    "file": "ex7_vector.c",
+    "symbol": "vector_new"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "ex7_test_vector.c"
+    ],
+    "cflags": [],
+    "cases": [
+     {
+      "input": "",
+      "output": "Calling vector_new()\nCalling vector_delete()\nvector_new() again\nThese should all return 0 (vector_get()): 0 0 0\nDoing a bunch of vector_set()s\nThese should be equal:\n98 = 98\n15 = 15\n65 = 65\n-123 = -123\n21 = 21\n43 = 43\n0 = 0\n0 = 0\n0 = 0\n3 = 3\nTest complete.\n"
+     }
+    ]
+   },
+   "hints": [
+    "`vector_new`：先 `malloc` 结构体，判空；再初始化 `size = 1`、`data = malloc(sizeof(int))`，再判空（失败要先 `free(retval)` 再报错）；最后把第一个元素置 0、`return retval`。",
+    "`vector_delete`：把申请的内存全还回去——先 `free(v->data)`，再 `free(v)`。",
+    "对照 `bad_vector_new` 想：它错在把结构体放在栈上（函数返回就没了）；你的实现必须每个东西都在堆上。官方测试最后会取到下标 501，`vector_get` 越界返回 0，不用改它。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：C 的内存管理",
+     "href": "/courses/cs61c/learn/lec05"
+    },
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  }
+ ]
+}

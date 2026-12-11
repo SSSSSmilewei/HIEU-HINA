@@ -1,0 +1,379 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs188",
+ "id": "proj1-search",
+ "title": "项目 1：搜索",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj1/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS188（2026 春季），仅供协会内部学习交流；中文翻译 海纳协会",
+ "item": "proj1-search",
+ "repoDir": "search",
+ "intro": "这个项目里，你的吃豆人要在迷宫世界里找路：既要走到指定位置，也要高效地收集豆子。你将实现一组**通用搜索算法**（DFS、BFS、UCS、A*），把它们接到吃豆人的各种场景上，再亲手设计两个新的搜索问题（四角问题、吃豆问题）和配套的启发函数。\n\n**站内怎么提交判题**\n\n- 左侧题目按官方题号 q1–q8 排列，你在编辑器里改 `search.py` 和 `searchAgents.py`（其余文件只读），改完点「提交」。\n- 判题就是官方命令 `python autograder.py -q <题号> --no-graphics`：站内的 `hiana_runner.py` 在判题沙箱里运行官方 autograder，把官方完整输出（含每个测试的 FAIL 详情）带回给你；官方总分满分才算 AC。\n- **官方 autograder 有依赖机制**：提交 q5 会先判 q2，提交 q6、q7 会先判 q4，依赖题的分数计入 Total。所以请按 q1→q8 顺序做，前序题没 AC，后面的题也 AC 不了（这是官方设计的，不是 bug）。\n\n**官方命令对照**（想在本机跑官方代码时用；站内判题不需要）：\n\n```bash\npython autograder.py -q q1                # 只判某一题\npython autograder.py -q q1 --no-graphics  # 无图形界面（站内判题同款）\npython pacman.py -l mediumMaze -p SearchAgent  # 本地图形界面看吃豆人跑\n```\n\n**建议**：一题一提交。q1–q4 是四种搜索算法，写法非常相似，先把 DFS 写对再照葫芦画瓢；q5 起要自己设计状态表示，q6、q7 的启发函数有扩展节点数分级计分，拿满分要动点脑筋。官方 q9（AI 使用反思）是 Gradescope 上的表单，站内不收。",
+ "problems": [
+  {
+   "id": "q1",
+   "title": "Q1：用深度优先搜索找固定的豆子",
+   "titleEn": "Q1 (3 pts): Finding a Fixed Food Dot using Depth First Search",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "在 `searchAgents.py` 里有一个已经写好的 `SearchAgent`：它先规划一条穿过吃豆人世界的路径，再一步步执行。真正用来规划的搜索算法还没实现——这就是你的任务。\n\n先跑下面这条命令，确认 `SearchAgent` 本身工作正常：\n\n```bash\npython pacman.py -l tinyMaze -p SearchAgent -a fn=tinyMazeSearch\n```\n\n它让 `SearchAgent` 用 `search.py` 里已经实现的 `tinyMazeSearch` 当搜索算法，吃豆人应该能顺利走出迷宫。\n\n接下来写真正的通用搜索函数，帮吃豆人规划路线！算法伪代码在课程幻灯片里。记住：一个搜索节点除了状态之外，还要带上能重建整条路径（规划）的全部信息。\n\n**注意**：所有搜索函数都要返回一个**动作列表**，能从起点一步步走到目标；每个动作都必须合法（方向有效、不穿墙）。\n\n**注意**：一定要用 `util.py` 提供的 `Stack`、`Queue` 和 `PriorityQueue`！这些数据结构的特定性质是 autograder 兼容性要求的。\n\n**提示**：四个算法非常相似——DFS、BFS、UCS、A* 的区别只在边缘（fringe）的管理细节上。先把 DFS 写对，其余应水到渠成。一种写法是只写一个通用搜索方法、配不同算法的排队策略（不这样写也能拿满分）。\n\n在 `search.py` 的 `depthFirstSearch` 里实现深度优先搜索（DFS）。为了让算法**完备**，请写**图搜索**版本：不扩展任何已访问过的状态。\n\n你的代码应该能很快解决下面三个迷宫：\n\n```bash\npython pacman.py -l tinyMaze -p SearchAgent\npython pacman.py -l mediumMaze -p SearchAgent\npython pacman.py -l bigMaze -z .5 -p SearchAgent\n```\n\n（本地图形界面）棋盘上会叠加显示探索过的格子及顺序（越红越早）。探索顺序和你预想的一样吗？吃豆人走到目标时真会经过所有探索过的格子吗？\n\n**提示**：如果你用 `Stack`，DFS 在 `mediumMaze` 上找到的解长度应为 130（前提是按 `getSuccessors` 给出的顺序压栈；反着压可能得到 246）。这是代价最小的解吗？如果不是，想想 DFS 哪里做得不对。\n\n**判题**：`python autograder.py -q q1`（站内提交即自动运行）。",
+   "statementEn": "In `searchAgents.py`, you'll find a fully implemented `SearchAgent`, which plans out a path through Pacman's world and then executes that path step-by-step. The search algorithms for formulating a plan are not implemented – that's your job.\n\nFirst, test that the `SearchAgent` is working correctly by running:\n\n```bash\npython pacman.py -l tinyMaze -p SearchAgent -a fn=tinyMazeSearch\n```\n\nThe command above tells the `SearchAgent` to use `tinyMazeSearch` as its search algorithm, which is implemented in `search.py`. Pacman should navigate the maze successfully.\n\nNow it's time to write full-fledged generic search functions to help Pacman plan routes! Pseudocode for the search algorithms you'll write can be found in the lecture slides. Remember that a search node must contain not only a state but also the information necessary to reconstruct the path (plan) which gets to that state.\n\n**Important note:** All of your search functions need to return a list of actions that will lead the agent from the start to the goal. These actions all have to be legal moves (valid directions, no moving through walls).\n\n**Important note:** Make sure to use the `Stack`, `Queue` and `PriorityQueue` data structures provided to you in `util.py`! These data structure implementations have particular properties which are required for compatibility with the autograder.\n\n**Hint:** Each algorithm is very similar. Algorithms for DFS, BFS, UCS, and A* differ only in the details of how the fringe is managed. So, concentrate on getting DFS right and the rest should be relatively straightforward. Indeed, one possible implementation requires only a single generic search method which is configured with an algorithm-specific queuing strategy. (Your implementation need not be of this form to receive full credit.)\n\nImplement the depth-first search (DFS) algorithm in the `depthFirstSearch` function in `search.py`. To make your algorithm complete, write the graph search version of DFS, which avoids expanding any already visited states.\n\nYour code should quickly find a solution for:\n\n```bash\npython pacman.py -l tinyMaze -p SearchAgent\npython pacman.py -l mediumMaze -p SearchAgent\npython pacman.py -l bigMaze -z .5 -p SearchAgent\n```\n\nThe Pacman board will show an overlay of the states explored, and the order in which they were explored (brighter red means earlier exploration). Is the exploration order what you would have expected? Does Pacman actually go to all the explored squares on his way to the goal?\n\n**Hint:** If you use a `Stack` as your data structure, the solution found by your DFS algorithm for `mediumMaze` should have a length of 130 (provided you push successors onto the fringe in the order provided by getSuccessors; you might get 246 if you push them in the reverse order). Is this a least cost solution? If not, think about what depth-first search is doing wrong.\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q1\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "search.py",
+    "symbol": "depthFirstSearch"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q1"
+    ]
+   },
+   "timeMs": 2000,
+   "hints": [
+    "搜索节点 = 状态 + 从起点到它的动作序列；栈里放 (状态, 路径)，弹出目标状态时直接返回路径。",
+    "图搜索：弹出一个状态后先查 visited 集合，没见过才扩展，避免绕圈死循环。",
+    "把后继按 getSuccessors 给出的顺序压进 util.Stack；扩展后继时把动作接到当前路径末尾，路径用 元组/列表 存都行。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.3 无信息搜索",
+     "href": "/courses/cs188/learn/tb-1-3"
+    }
+   ],
+   "tags": [
+    "搜索",
+    "DFS",
+    "图搜索"
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Q2：广度优先搜索",
+   "titleEn": "Q2 (3 pts): Breadth First Search",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "在 `search.py` 的 `breadthFirstSearch` 里实现广度优先搜索（BFS）。同样要写避免扩展已访问状态的**图搜索**版本，测试方法和上一题一样。\n\n```bash\npython pacman.py -l mediumMaze -p SearchAgent -a fn=bfs\npython pacman.py -l bigMaze -p SearchAgent -a fn=bfs -z .5\n```\n\nBFS 找到的是代价最小的解吗？如果不是，检查你的实现。\n\n**提示**：嫌吃豆人走得慢可以加 `--frameTime 0`。\n\n**注意**：如果你的搜索代码写得足够通用，它应该不加修改就能直接解决八数码问题。\n\n```bash\npython eightpuzzle.py\n```\n\n**判题**：`python autograder.py -q q2`（站内提交即自动运行）。",
+   "statementEn": "Implement the breadth-first search (BFS) algorithm in the `breadthFirstSearch` function in `search.py`. Again, write a graph search algorithm that avoids expanding any already visited states. Test your code the same way you did for depth-first search.\n\n```bash\npython pacman.py -l mediumMaze -p SearchAgent -a fn=bfs\npython pacman.py -l bigMaze -p SearchAgent -a fn=bfs -z .5\n```\n\nDoes BFS find a least cost solution? If not, check your implementation.\n\n**Hint:** If Pacman moves too slowly for you, try the option –frameTime 0.\n\n**Note:** If you've written your search code generically, your code should work equally well for the eight-puzzle search problem without any changes.\n\n```bash\npython eightpuzzle.py\n```\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q2\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "search.py",
+    "symbol": "breadthFirstSearch"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q2"
+    ]
+   },
+   "timeMs": 2000,
+   "hints": [
+    "和 DFS 只差数据结构：把 util.Stack 换成 util.Queue（先进先出），先扩展浅层节点。",
+    "同样做图搜索（visited 集合判重），路径仍然跟着节点一起走。",
+    "BFS 找到的解步数最少；在代价全为 1 的迷宫里它就是最优解——这是下一题 UCS 的伏笔。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.3 无信息搜索",
+     "href": "/courses/cs188/learn/tb-1-3"
+    }
+   ],
+   "tags": [
+    "搜索",
+    "BFS",
+    "图搜索"
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Q3：变化的代价函数（一致代价搜索）",
+   "titleEn": "Q3 (3 pts): Varying the Cost Function",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "BFS 找的是**步数最少**的路径，但「最好」还可以有别的标准。看看 `mediumDottedMaze` 和 `mediumScaryMaze` 这两张图。\n\n通过改变**代价函数**，可以让吃豆人偏好不同的路线：比如给鬼怪出没的格子定更高的代价、给食物丰富的格子定更低的代价，理性的吃豆人应该随之改变行为。\n\n在 `search.py` 的 `uniformCostSearch` 里实现**一致代价**图搜索算法。建议翻翻 `util.py`，里面可能有对实现有用的数据结构。下面三条命令都应该成功（三个都是 UCS 智能体，只是代价函数不同——智能体和代价函数都替你写好了）：\n\n```bash\npython pacman.py -l mediumMaze -p SearchAgent -a fn=ucs\npython pacman.py -l mediumDottedMaze -p StayEastSearchAgent\npython pacman.py -l mediumScaryMaze -p StayWestSearchAgent\n```\n\n**注意**：`StayEastSearchAgent` 和 `StayWestSearchAgent` 的代价函数是指数型的（细节见 `searchAgents.py`），前者的路径代价应该非常低、后者非常高。\n\n**判题**：`python autograder.py -q q3`（站内提交即自动运行）。",
+   "statementEn": "While BFS will find a fewest-actions path to the goal, we might want to find paths that are \"best\" in other senses. Consider `mediumDottedMaze` and `mediumScaryMaze`.\n\nBy changing the cost function, we can encourage Pacman to find different paths. For example, we can charge more for dangerous steps in ghost-ridden areas or less for steps in food-rich areas, and a rational Pacman agent should adjust its behavior in response.\n\nImplement the uniform-cost graph search algorithm in the `uniformCostSearch` function in `search.py`. We encourage you to look through `util.py` for some data structures that may be useful in your implementation. You should now observe successful behavior in all three of the following layouts, where the agents below are all UCS agents that differ only in the cost function they use (the agents and cost functions are written for you):\n\n```bash\npython pacman.py -l mediumMaze -p SearchAgent -a fn=ucs\npython pacman.py -l mediumDottedMaze -p StayEastSearchAgent\npython pacman.py -l mediumScaryMaze -p StayWestSearchAgent\n```\n\n**Note:** You should get very low and very high path costs for the `StayEastSearchAgent` and `StayWestSearchAgent` respectively, due to their exponential cost functions (see `searchAgents.py` for details).\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q3\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "search.py",
+    "symbol": "uniformCostSearch"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q3"
+    ]
+   },
+   "timeMs": 2000,
+   "hints": [
+    "用 util.PriorityQueue：push(节点, 优先级)，优先级是从起点到该节点的累计代价 g。",
+    "累计代价 = 父节点代价 + 这一步的 stepCost，别每步都从头重算 getCostOfActions。",
+    "弹出时同样判重（图搜索）；代价越小越先扩展，所以第一次弹出目标状态时的路径就是最优的。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.3 无信息搜索",
+     "href": "/courses/cs188/learn/tb-1-3"
+    }
+   ],
+   "tags": [
+    "搜索",
+    "UCS",
+    "优先队列"
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Q4：A* 搜索",
+   "titleEn": "Q4 (3 pts): A* search",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "在 `search.py` 的空函数 `aStarSearch` 里实现 A* 图搜索。A* 接受一个**启发函数**作为参数；启发函数接受两个参数：搜索问题的状态（主参数）和问题本身（供参考）。`search.py` 里的 `nullHeuristic` 是一个最简单的例子。\n\n先用已经替你写好的曼哈顿距离启发（`searchAgents.py` 的 `manhattanHeuristic`），在最初的「走迷宫到定点」问题上测试你的 A*：\n\n```bash\npython pacman.py -l bigMaze -z .5 -p SearchAgent -a fn=astar,heuristic=manhattanHeuristic\n```\n\n你应该能看到 A* 比一致代价搜索稍快地找到最优解（我们的实现大约扩展 549 个节点对 UCS 的 620 个，优先级并列可能让你的数字略有出入）。在 `openMaze` 上各种搜索策略的表现又如何？\n\n**判题**：`python autograder.py -q q4`（站内提交即自动运行）。",
+   "statementEn": "Implement A* graph search in the empty function `aStarSearch` in `search.py`. A* takes a heuristic function as an argument. Heuristics take two arguments: a state in the search problem (the main argument), and the problem itself (for reference information). The `nullHeuristic` heuristic function in `search.py` is a trivial example.\n\nYou can test your A* implementation on the original problem of finding a path through a maze to a fixed position using the Manhattan distance heuristic (implemented already as `manhattanHeuristic` in `searchAgents.py`).\n\n```bash\npython pacman.py -l bigMaze -z .5 -p SearchAgent -a fn=astar,heuristic=manhattanHeuristic\n```\n\nYou should see that A* finds the optimal solution slightly faster than uniform cost search (about 549 vs. 620 search nodes expanded in our implementation, but ties in priority may make your numbers differ slightly). What happens on `openMaze` for the various search strategies?\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q4\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "search.py",
+    "symbol": "aStarSearch"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q4"
+    ]
+   },
+   "timeMs": 2000,
+   "hints": [
+    "A* = UCS + 启发：优先级从 g 改成 g + h(状态)，h 是传入的 heuristic 参数。",
+    "初始节点的优先级别忘了加 h(起点)；启发函数的调用形式是 heuristic(state, problem)。",
+    "h 恒为 0 时 A* 退化为 UCS（先跑通这种情况）；启发可采纳且一致时，图搜索 A* 的第一个弹出目标就是最优解。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.4 有信息搜索",
+     "href": "/courses/cs188/learn/tb-1-4"
+    }
+   ],
+   "tags": [
+    "搜索",
+    "A*",
+    "启发函数"
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Q5：走遍四个角",
+   "titleEn": "Q5 (3 pts): Finding All the Corners",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "A* 的真正威力要靠更有挑战性的搜索问题才能显现。现在轮到你亲手**表述一个新的搜索问题**了。\n\n四角迷宫（corner maze）的四个角各有一个豆子。新问题是：找一条**触及全部四个角**的最短路径（不管那里是不是真有食物）。注意：有些图（比如 `tinyCorners`）的最短路径并不总是先去最近的食物！提示：`tinyCorners` 的最短路径要 28 步。\n\n**注意**：官方判题有依赖——做这题前先完成第 2 题（BFS），因为本题直接用到你的 BFS；站内提交 q5 时也会先判 q2。\n\n在 `searchAgents.py` 里实现 `CornersProblem` 搜索问题。你要选择一个**状态表示**，把「四个角是否都已到达」所必需的信息全部编码进去。写完后你的搜索智能体应该能解：\n\n```bash\npython pacman.py -l tinyCorners -p SearchAgent -a fn=bfs,prob=CornersProblem\npython pacman.py -l mediumCorners -p SearchAgent -a fn=bfs,prob=CornersProblem\n```\n\n想拿满分，状态表示必须是**抽象**的：不能包含无关信息（鬼怪位置、其他食物等）。特别地，**不要**拿吃豆人的 `GameState` 当搜索状态——那样写会非常非常慢（而且是错的）。\n\n`CornersProblem` 类的一个实例代表整个搜索问题，而不是某个具体状态。具体状态由你写的函数返回，返回的数据结构（元组、集合等）由你自己决定。\n\n另外，程序运行时搜索队列里同时存在**很多**状态，它们要彼此独立。换句话说：不能整个 `CornersProblem` 只有一个状态；你的类要能源源不断生成不同的状态交给搜索算法。\n\n**提示 1**：实现里只需要用到游戏状态的两样东西：吃豆人的起点位置、四个角的坐标（构造函数里已存好）。\n\n**提示 2**：写 `getSuccessors` 时，后继的步代价记得是 1。\n\n我们的 BFS 实现在 `mediumCorners` 上扩展略少于 2000 个节点；配上启发函数（A* 搜索）能大幅减少搜索量（下一题做这件事）。\n\n**判题**：`python autograder.py -q q5`（站内提交即自动运行，会先判依赖题 q2）。",
+   "statementEn": "The real power of A* will only be apparent with a more challenging search problem. Now, it's time to formulate a new problem and design a heuristic for it.\n\nIn corner mazes, there are four dots, one in each corner. Our new search problem is to find the shortest path through the maze that touches all four corners (whether the maze actually has food there or not). Note that for some mazes like `tinyCorners`, the shortest path does not always go to the closest food first! Hint: the shortest path through `tinyCorners` takes 28 steps.\n\n**Note:** Make sure to complete Question 2 before working on Question 5, because Question 5 builds upon your answer for Question 2.\n\nImplement the `CornersProblem` search problem in `searchAgents.py`. You will need to choose a state representation that encodes all the information necessary to detect whether all four corners have been reached. Now, your search agent should solve:\n\n```bash\npython pacman.py -l tinyCorners -p SearchAgent -a fn=bfs,prob=CornersProblem\npython pacman.py -l mediumCorners -p SearchAgent -a fn=bfs,prob=CornersProblem\n```\n\nTo receive full credit, you need to define an abstract state representation that does not encode irrelevant information (like the position of ghosts, where extra food is, etc.). In particular, do not use a Pacman `GameState` as a search state. Your code will be very, very slow if you do (and also wrong).\n\nAn instance of the `CornersProblem` class represents an entire search problem, not a particular state. Particular states are returned by the functions you write, and your functions return a data structure of your choosing (e.g. tuple, set, etc.) that represents a state.\n\nFurthermore, while a program is running, remember that many states simultaneously exist, all on the queue of the search algorithm, and they should be independent of each other. In other words, you should not have only one state for the entire `CornersProblem` object; your class should be able to generate many different states to provide to the search algorithm.\n\n**Hint 1:** The only parts of the game state you need to reference in your implementation are the starting Pacman position and the location of the four corners.\n\n**Hint 2:** When coding up `getSuccessors`, make sure to add children to your successors list with a cost of 1.\n\nOur implementation of `breadthFirstSearch` expands just under 2000 search nodes on `mediumCorners`. However, heuristics (used with A* search) can reduce the amount of searching required.\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q5\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "searchAgents.py",
+    "symbol": "CornersProblem"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q5"
+    ]
+   },
+   "timeMs": 3000,
+   "hints": [
+    "状态 = (位置, 四个角各到过没有)。第二维用长度 4 的布尔元组最省事，和 problem.corners 的顺序对齐。",
+    "getStartState 里别忘起点本身可能就是某个角；isGoalState 就是四格全 True。",
+    "getSuccessors 沿用题目注释给的套路：directionToVector 算下一格、查 walls，越界的角标记翻 True，代价 1。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.2 状态空间与搜索问题",
+     "href": "/courses/cs188/learn/tb-1-2"
+    },
+    {
+     "label": "1.3 无信息搜索",
+     "href": "/courses/cs188/learn/tb-1-3"
+    }
+   ],
+   "tags": [
+    "搜索",
+    "状态表示",
+    "吃豆人"
+   ]
+  },
+  {
+   "id": "q6",
+   "title": "Q6：四角问题的启发函数",
+   "titleEn": "Q6 (3 pts): Corners Problem: Heuristic",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "statement": "**注意**：官方判题有依赖——做这题前先完成第 4 题（A*），因为本题直接用你的 A*；站内提交 q6 时也会先判 q4。\n\n给 `CornersProblem` 实现一个**非平凡且一致（consistent）**的启发函数 `cornersHeuristic`。\n\n```bash\npython pacman.py -l mediumCorners -p AStarCornersAgent -z 0.5\n```\n\n其中 `AStarCornersAgent` 是下面这条命令的简写：\n\n```bash\n-p SearchAgent -a fn=aStarSearch,prob=CornersProblem,heuristic=cornersHeuristic\n```\n\n**可采纳 vs. 一致**：启发函数就是「吃进搜索状态、吐出到最近目标代价估计值」的函数，估计得越准越有效。**可采纳（admissible）**要求启发值是到最近目标真实最短路代价的下界（且非负）；**一致（consistent）**还额外要求：若一步动作代价为 c，走这步后启发值最多下降 c。\n\n记住：图搜索里光有可采纳不足以保证正确——需要更强的一致性。不过可采纳的启发通常也是一致的，尤其是从**问题松弛**里推导出来的那些。所以一般先头脑风暴出可采纳的启发，效果好再验证一致性。唯一能保证一致的途径是证明；不一致的常见症状是：你扩展的每个节点，其后继的 f 值有的反而更低；或者 UCS 和 A* 找出的路径长度不一样。这东西很微妙！\n\n**非平凡的启发**：平凡的有两种——处处返回 0（等价 UCS，省不了任何时间）和精确算出真实剩余代价（会让 autograder 超时）。你要的是能真正减少总计算量的启发；本题 autograder 只按**扩展节点数**计分（外加一个宽松的时限）。\n\n**计分**：启发必须非平凡、非负且一致才有分；保证在每个目标状态返回 0、永不返回负值。按扩展节点数分级：\n\n| 扩展节点数 | 得分 |\n| --- | --- |\n| 多于 2000 | 0/3 |\n| 至多 2000 | 1/3 |\n| 至多 1600 | 2/3 |\n| 至多 1200 | 3/3 |\n\n切记：启发不一致直接 0 分，务必小心！\n\n**判题**：`python autograder.py -q q6`（站内提交即自动运行，会先判依赖题 q4）。",
+   "statementEn": "**Note:** Make sure to complete Question 4 before working on Question 6, because Question 6 builds upon your answer for Question 4.\n\nImplement a non-trivial, consistent heuristic for the `CornersProblem` in `cornersHeuristic`.\n\n```bash\npython pacman.py -l mediumCorners -p AStarCornersAgent -z 0.5\n```\n\nNote: `AStarCornersAgent` is a shortcut for\n\n```bash\n-p SearchAgent -a fn=aStarSearch,prob=CornersProblem,heuristic=cornersHeuristic\n```\n\n**Admissibility vs. Consistency:** Remember, heuristics are just functions that take search states and return numbers that estimate the cost to a nearest goal. More effective heuristics will return values closer to the actual goal costs. To be admissible, the heuristic values must be lower bounds on the actual shortest path cost to the nearest goal (and non-negative). To be consistent, it must additionally hold that if an action has cost c, then taking that action can only cause a drop in heuristic of at most c.\n\nRemember that admissibility isn't enough to guarantee correctness in graph search – you need the stronger condition of consistency. However, admissible heuristics are usually also consistent, especially if they are derived from problem relaxations. Therefore it is usually easiest to start out by brainstorming admissible heuristics. Once you have an admissible heuristic that works well, you can check whether it is indeed consistent, too. The only way to guarantee consistency is with a proof. However, inconsistency can often be detected by verifying that for each node you expand, its successor nodes are equal or higher in f-value. Moreover, if UCS and A* ever return paths of different lengths, your heuristic is inconsistent. This stuff is tricky!\n\n**Non-Trivial Heuristics:** The trivial heuristics are the ones that return zero everywhere (UCS) and the heuristic which computes the true completion cost. The former won't save you any time, while the latter will timeout the autograder. You want a heuristic which reduces total compute time, though for this assignment the autograder will only check node counts (aside from enforcing a reasonable time limit).\n\n**Grading:** Your heuristic must be a non-trivial non-negative consistent heuristic to receive any points. Make sure that your heuristic returns 0 at every goal state and never returns a negative value. Depending on how few nodes your heuristic expands, you'll be graded:\n\n| Number of nodes expanded | Grade |\n| --- | --- |\n| more than 2000 | 0/3 |\n| at most 2000 | 1/3 |\n| at most 1600 | 2/3 |\n| at most 1200 | 3/3 |\n\nRemember: If your heuristic is inconsistent, you will receive no credit, so be careful!\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q6\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "searchAgents.py",
+    "symbol": "cornersHeuristic"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q6"
+    ]
+   },
+   "timeMs": 3000,
+   "hints": [
+    "先把「去掉墙」的松弛版想清楚：只剩曼哈顿距离时，剩余代价的下界是什么？",
+    "对剩余的角枚举访问顺序（至多 4 个角，全排列很小），取「从当前位置出发、依次走遍的曼哈顿总长」的最小值——这既是下界又容易证一致。",
+    "剩余角为 0 个时必须返回 0；只想拿 1/3 分的话，「到最远未访问角的曼哈顿距离」也可以，但要过 1200 节点这道坎需要上面更强的版本。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.4 有信息搜索",
+     "href": "/courses/cs188/learn/tb-1-4"
+    }
+   ],
+   "tags": [
+    "A*",
+    "启发函数",
+    "可采纳性"
+   ]
+  },
+  {
+   "id": "q7",
+   "title": "Q7：吃掉所有豆子",
+   "titleEn": "Q7 (4 pts): Eating All The Dots",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "statement": "现在来解一个困难的搜索问题：**用尽可能少的步数吃掉所有豆子**。为此要用新的搜索问题定义——`searchAgents.py` 里的 `FoodSearchProblem`（已替你实现）。解定义为一条**收集全部豆子**的路径。本项目里解不考虑鬼怪和能量豆，只取决于墙、普通豆子和吃豆人的位置。（当然鬼怪会搅黄解的执行！那是下一个项目的事。）如果你的通用搜索方法写得没问题，那么 A* 配零启发（等价 UCS）不用改一行代码就能很快找到 `testSearch` 的最优解（总代价 7）。\n\n```bash\npython pacman.py -l testSearch -p AStarFoodSearchAgent\n```\n\n其中 `AStarFoodSearchAgent` 是下面这条命令的简写：\n\n```bash\n-p SearchAgent -a fn=astar,prob=FoodSearchProblem,heuristic=foodHeuristic\n```\n\n你会发现 UCS 连表面上很简单的 `tinySearch` 都开始变慢。参考数字：我们的实现扩展 5057 个节点、用 2.5 秒找到长度 27 的路径。\n\n**注意**：官方判题有依赖——做这题前先完成第 4 题（A*），本题直接用你的 A*；站内提交 q7 时也会先判 q4。\n\n在 `searchAgents.py` 的 `foodHeuristic` 里为 `FoodSearchProblem` 填一个**一致**的启发函数。在 `trickySearch` 上试试你的智能体：\n\n```bash\npython pacman.py -l trickySearch -p AStarFoodSearchAgent\n```\n\n我们的 UCS 智能体大约 13 秒找到最优解，扩展超过 16000 个节点。\n\n任何非平凡、非负且一致的启发都能拿 1 分；保证在每个目标状态返回 0、永不返回负值。按扩展节点数追加得分：\n\n| 扩展节点数 | 得分 |\n| --- | --- |\n| 多于 15000 | 1/4 |\n| 至多 15000 | 2/4 |\n| 至多 12000 | 3/4 |\n| 至多 9000 | 4/4（满分；中等） |\n| 至多 7000 | 5/4（附加分；困难） |\n\n切记：启发不一致直接 0 分，务必小心！能在短时间内解出 `mediumSearch` 吗？能的话，我们要么非常非常佩服你，要么你的启发不一致。\n\n**判题**：`python autograder.py -q q7`（站内提交即自动运行，会先判依赖题 q4）。",
+   "statementEn": "Now we'll solve a hard search problem: eating all the Pacman food in as few steps as possible. For this, we'll need a new search problem definition which formalizes the food-clearing problem: `FoodSearchProblem` in `searchAgents.py` (implemented for you). A solution is defined to be a path that collects all of the food in the Pacman world. For the present project, solutions do not take into account any ghosts or power pellets; solutions only depend on the placement of walls, regular food and Pacman. (Of course ghosts can ruin the execution of a solution! We'll get to that in the next project.) If you have written your general search methods correctly, A* with a null heuristic (equivalent to uniform-cost search) should quickly find an optimal solution to `testSearch` with no code change on your part (total cost of 7).\n\n```bash\npython pacman.py -l testSearch -p AStarFoodSearchAgent\n```\n\nNote: `AStarFoodSearchAgent` is a shortcut for\n\n```bash\n-p SearchAgent -a fn=astar,prob=FoodSearchProblem,heuristic=foodHeuristic\n```\n\nYou should find that UCS starts to slow down even for the seemingly simple `tinySearch`. As a reference, our implementation takes 2.5 seconds to find a path of length 27 after expanding 5057 search nodes.\n\n**Note:** Make sure to complete Question 4 before working on Question 7, because Question 7 builds upon your answer for Question 4.\n\nFill in `foodHeuristic` in `searchAgents.py` with a consistent heuristic for the `FoodSearchProblem`. Try your agent on the `trickySearch` board:\n\n```bash\npython pacman.py -l trickySearch -p AStarFoodSearchAgent\n```\n\nOur UCS agent finds the optimal solution in about 13 seconds, exploring over 16,000 nodes.\n\nAny non-trivial non-negative consistent heuristic will receive 1 point. Make sure that your heuristic returns 0 at every goal state and never returns a negative value. Depending on how few nodes your heuristic expands, you'll get additional points:\n\n| Number of nodes expanded | Grade |\n| --- | --- |\n| more than 15000 | 1/4 |\n| at most 15000 | 2/4 |\n| at most 12000 | 3/4 |\n| at most 9000 | 4/4 (full credit; medium) |\n| at most 7000 | 5/4 (optional extra credit; hard) |\n\nRemember: If your heuristic is inconsistent, you will receive no credit, so be careful! Can you solve `mediumSearch` in a short time? If so, we're either very, very impressed, or your heuristic is inconsistent.\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q7\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "searchAgents.py",
+    "symbol": "foodHeuristic"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q7"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "状态里的食物是 Grid，foodGrid.asList() 给坐标列表；没有剩余食物必须返回 0。",
+    "迷宫距离（真实要走几步）比曼哈顿强得多：可以用 BFS 在墙上跑最短路，problem.heuristicInfo 字典可以缓存跨状态不变的东西（比如任意两颗豆子之间的迷宫距离）。",
+    "单点下界「到最远豆子的迷宫距离」不够强；把「两颗豆子」配对考虑：先到其中一颗、再走两颗间距，取最大配对值能把 trickySearch 的扩展数压到 9000 以内（7000 以内有附加分）。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.4 有信息搜索",
+     "href": "/courses/cs188/learn/tb-1-4"
+    }
+   ],
+   "tags": [
+    "A*",
+    "启发函数",
+    "迷宫距离"
+   ]
+  },
+  {
+   "id": "q8",
+   "title": "Q8：次优搜索",
+   "titleEn": "Q8 (3 pts): Suboptimal Search",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "有时候即使有 A* 和好启发，找穿过全部豆子的**最优**路径仍然很费劲。这类场景里我们希望快速找到一条**还不错**的路径。这一节你写一个永远贪心先吃**最近豆子**的智能体。`ClosestDotSearchAgent` 已经在 `searchAgents.py` 里替你实现，只缺一个关键函数：找到通往最近豆子的路径。\n\n实现 `searchAgents.py` 里的 `findPathToClosestDot`。我们的智能体解下面这张图（次优地！）用不到一秒、路径代价 350：\n\n```bash\npython pacman.py -l bigSearch -p ClosestDotSearchAgent -z .5\n```\n\n**提示**：最快的完成方式是补全 `AnyFoodSearchProblem` 缺失的**目标测试**（`isGoalState`），然后用合适的搜索函数解这个问题。解法应该非常短！\n\n`ClosestDotSearchAgent` 不总能找到全场最短路径。想明白为什么，并试着构造一个小例子：反复去最近的豆子，最终吃掉全部豆子的总路径并不是最短的。\n\n**判题**：`python autograder.py -q q8`（站内提交即自动运行）。",
+   "statementEn": "Sometimes, even with A* and a good heuristic, finding the optimal path through all the dots is hard. In these cases, we'd still like to find a reasonably good path, quickly. In this section, you'll write an agent that always greedily eats the closest dot. `ClosestDotSearchAgent` is implemented for you in `searchAgents.py`, but it's missing a key function that finds a path to the closest dot.\n\nImplement the function `findPathToClosestDot` in `searchAgents.py`. Our agent solves this maze (suboptimally!) in under a second with a path cost of 350:\n\n```bash\npython pacman.py -l bigSearch -p ClosestDotSearchAgent -z .5\n```\n\n**Hint:** The quickest way to complete `findPathToClosestDot` is to fill in the `AnyFoodSearchProblem`, which is missing its goal test. Then, solve that problem with an appropriate search function. The solution should be very short!\n\nYour `ClosestDotSearchAgent` won't always find the shortest possible path through the maze. Make sure you understand why and try to come up with a small example where repeatedly going to the closest dot does not result in finding the shortest path for eating all the dots.\n\n**Grading:** Please run the below command to see if your implementation passes all the autograder test cases.\n\n```bash\npython autograder.py -q q8\n```",
+   "editable": [
+    "search.py",
+    "searchAgents.py"
+   ],
+   "focus": {
+    "file": "searchAgents.py",
+    "symbol": "findPathToClosestDot"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q8"
+    ]
+   },
+   "timeMs": 3000,
+   "hints": [
+    "AnyFoodSearchProblem.isGoalState：位置上有豆子就是目标，self.food[x][y] 直接可查。",
+    "findPathToClosestDot 里 problem 已经建好了，直接用你在 q2 写的 search.bfs 解它——BFS 保证找到的就是最近豆子的最短路。",
+    "整个解法只有两三行；ClosestDotSearchAgent 外层循环会反复调用它，直到豆子吃光。"
+   ],
+   "knowledge": [
+    {
+     "label": "1.3 无信息搜索",
+     "href": "/courses/cs188/learn/tb-1-3"
+    }
+   ],
+   "tags": [
+    "搜索",
+    "BFS",
+    "贪心"
+   ]
+  }
+ ]
+}

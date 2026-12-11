@@ -102,12 +102,17 @@ export default {
     const url = new URL(req.url);
     // 本地开发保留 HTTP；线上在读取数据库、处理登录或返回静态资源前先跳转。
     const local = url.hostname === "localhost" || url.hostname.endsWith(".localhost") || /^127\.\d+\.\d+\.\d+$/.test(url.hostname) || url.hostname === "[::1]";
-    if (url.protocol === "http:" && !local) {
+    // 反代（Caddy、cloudflared）后面 socket 一律是 HTTP，客户端是不是走 HTTPS 要看 X-Forwarded-Proto
+    //（多层代理逗号分隔，取最前面一个，即客户端真实协议）。进程只绑 127.0.0.1，没有绕过反代的
+    // 直达入口，可以信任该头；线上 Cloudflare 部署始终 HTTPS，不经过这段逻辑。
+    const forwardedProto = (req.headers.get("x-forwarded-proto") ?? "").split(",")[0].trim().toLowerCase();
+    const secure = url.protocol === "https:" || forwardedProto === "https";
+    if (url.protocol === "http:" && !local && !secure) {
       url.protocol = "https:";
       return Response.redirect(url.href, 308);
     }
     const res = await (url.pathname.startsWith("/api/") ? handleApi(req, env) : env.ASSETS.fetch(req));
-    if (url.protocol !== "https:" || local) return res;
+    if (!secure || local) return res;
     const headers = new Headers(res.headers);
     headers.set("strict-transport-security", "max-age=31536000");
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });

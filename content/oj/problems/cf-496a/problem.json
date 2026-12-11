@@ -1,0 +1,175 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-496a",
+  "title": "Minimum Difficulty",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/496/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n迈克正在尝试攀岩，但他对攀岩一窍不通。\n\n墙上有 $n$ 个攀爬点，第 $i$ 个攀爬点距离地面的高度为 $a_{i}$。此外，序列 $a_{i}$ 是递增的，也就是说，对于所有 $i = 1$ 到 $n-1$，都有 $a_{i} < a_{i+1}$；我们称这样的序列为一道“攀爬路线”。迈克认为，攀爬路线 $a_{1}, a_{2}, \\ldots, a_{n}$ 的难度等于相邻两个攀爬点之间高度差的最大值，即 $ \\max_{1 \\leq i \\leq n-1}(a_{i+1} - a_{i}) $。\n\n今天，迈克打算用高度为 $a_{1}, \\ldots, a_{n}$ 的攀爬点来布置路线。为了增加难度，他决定移除一个攀爬点，也就是从该序列中移除一个元素（例如，如果原序列为 $(1,2,3,4,5)$，去掉第 3 个元素后得到 $(1,2,4,5)$）。但由于迈克的攀岩能力很差，他希望无论移除哪个攀爬点，最终的难度（即移除后所有相邻攀爬点高度差的最大值）要尽可能小。同时，必须保留第一个和最后一个攀爬点。\n\n请你帮助迈克计算，移除一个攀爬点后，该路线最小的可能难度是多少。\n\n### 输入格式\n\n输入的第一行包含一个整数 $n$（$3 \\leq n \\leq 100$），表示攀爬点的数量。\n\n第二行为 $n$ 个递增的整数 $a_1, a_2, \\ldots, a_n$，表示每个攀爬点的高度（$1 \\leq a_i \\leq 1000$，$a_i < a_{i+1}$）。\n\n### 输出格式\n\n输出一个整数，表示移除一个攀爬点后，该路线最小的可能难度。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n1 4 6\n\n输出：\n5\n```\n\n**样例 2**\n\n```text\n输入：\n5\n1 2 3 4 5\n\n输出：\n2\n```\n\n**样例 3**\n\n```text\n输入：\n5\n1 2 3 7 8\n\n输出：\n4\n```\n\n### 说明/提示\n\n在第一个样例中，只能移除第二个攀爬点，此时序列变成 $(1,6)$，相邻元素最大高度差为 $5$。\n\n在第二个样例中，无论移除哪个攀爬点，难度都为 $2$。\n\n在第三个样例中，你可以得到序列 $(1,3,7,8)$、$(1,2,7,8)$、$(1,2,3,8)$，对应的难度分别为 $4$、$5$ 和 $5$。因此，移除第二个元素可以得到最优答案 $4$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n1 4 6",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "5\n1 2 3 4 5",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "5\n1 2 3 7 8",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Mike is trying rock climbing but he is awful at it.\n\nThere are n holds on the wall, i-th hold is at height ai off the ground. Besides, let the sequence ai increase, that is, ai < ai + 1 for all i from 1 to n - 1; we will call such sequence a track. Mike thinks that the track a1, ..., an has difficulty $$d = \\max_{1 \\leq i \\leq n-1} (a_{i+1} - a_i)$$. In other words, difficulty equals the maximum distance between two holds that are adjacent in height.\n\nToday Mike decided to cover the track with holds hanging on heights a1, ..., an. To make the problem harder, Mike decided to remove one hold, that is, remove one element of the sequence (for example, if we take the sequence (1, 2, 3, 4, 5) and remove the third element from it, we obtain the sequence (1, 2, 4, 5)). However, as Mike is awful at climbing, he wants the final difficulty (i.e. the maximum difference of heights between adjacent holds after removing the hold) to be as small as possible among all possible options of removing a hold. The first and last holds must stay at their positions.\n\nHelp Mike determine the minimum difficulty of the track after removing one hold.\n\n### Input\n\nThe first line contains a single integer n (3 ≤ n ≤ 100) — the number of holds.\n\nThe next line contains n space-separated integers ai (1 ≤ ai ≤ 1000), where ai is the height where the hold number i hangs. The sequence ai is increasing (i.e. each element except for the first one is strictly larger than the previous one).\n\n### Output\n\nPrint a single number — the minimum difficulty of the track after removing a single hold.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1 4 6\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n5\n1 2 3 4 5\n\nOutput:\n2\n```\n\n**Example 3**\n\n```text\nInput:\n5\n1 2 3 7 8\n\nOutput:\n4\n```\n\n### Note\n\nIn the first sample you can remove only the second hold, then the sequence looks like (1, 6), the maximum difference of the neighboring elements equals 5.\n\nIn the second test after removing every hold the difficulty equals 2.\n\nIn the third test you can obtain sequences (1, 3, 7, 8), (1, 2, 7, 8), (1, 2, 3, 8), for which the difficulty is 4, 5 and 5, respectively. Thus, after removing the second element we obtain the optimal answer — 4.\n"
+}

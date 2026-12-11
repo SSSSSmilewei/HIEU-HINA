@@ -1,0 +1,229 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "mit6-s081",
+  "id": "lab-util",
+  "title": "Lab util：Unix 工具（pingpong、primes、find、xargs，站内判题）",
+  "semester": "fa24",
+  "language": "zh",
+  "source": "https://pdos.csail.mit.edu/6.828/2024/labs/util.html",
+  "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+  "item": "lab-util",
+  "repoDir": "lab/lab-util",
+  "intro": "6.1810 第一个实验的站内改编：四道官方题（pingpong、primes、find、xargs）都能在网页里直接写、提交、判题。官方版要你在 xv6 用户态写（user/*.c），站内版按题目说明用标准 Linux 系统调用（fork/pipe/execvp/opendir 等）实现同样的程序——核心练的是同一套 Unix 进程模型。官方实验说明见本页链接；做完站内版想上真 xv6，跟着学习指南装 QEMU。",
+  "problems": [
+    {
+      "id": "pingpong",
+      "title": "pingpong：双管道进程通信",
+      "titleEn": "pingpong: communicate through two pipes",
+      "kind": "io",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "source": "https://pdos.csail.mit.edu/6.828/2024/labs/util.html",
+      "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "用 fork 建子进程、用两个 pipe 通信：父进程经管道一发 \"ping\"，子进程收到后打印 `received ping`，再经另一管道回 \"pong\"，父进程收到后打印 `received pong`。**输出必须是这两行（先 ping 后 pong）**。\n\n官方版每行还带进程号（如 `4: received ping`），站内没有进程号，输出不带数字。顺序天然由管道同步保证——先收到才能打印。别忘了关闭不用的管道端。",
+      "statementEn": "Fork a child; the parent sends \"ping\" through one pipe, the child prints `received ping` and sends \"pong\" back through the other; the parent prints `received pong`. Close unused pipe ends.",
+      "editable": [
+        "pingpong.c"
+      ],
+      "focus": {
+        "file": "pingpong.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "",
+            "output": "received ping\nreceived pong\n"
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 1 讲：导论（站内讲义）",
+          "href": "/courses/mit6-s081/learn/lec01"
+        }
+      ],
+      "hints": [
+        "两个管道：p1 父→子，p2 子→父；fork 之后各自关掉不用的那一端。",
+        "读 4 字节、打印、再写 4 字节；先关写端再读，才不会自己阻塞自己。",
+        "printf 之后 fflush(stdout)（或用 write），保证缓冲区在退出前刷出去。"
+      ],
+      "tags": [
+        "管道",
+        "fork"
+      ]
+    },
+    {
+      "id": "primes",
+      "title": "primes：并发素数筛",
+      "titleEn": "primes: the concurrent sieve",
+      "kind": "io",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "medium",
+      "source": "https://pdos.csail.mit.edu/6.828/2024/labs/util.html",
+      "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "输入一个 N（一行，2 <= N <= 280），输出所有小于 N 的素数，每行一个、从小到大。\n\n要求按官方的**并发筛法**实现（判题只看输出，但请别用单进程筛——这个实验练的就是递归 fork 的流水线）：第一个进程把 2..N-1 灌进管道；每级筛进程读到的第一个数 p 就是素数（打印），把余下不能整除 p 的数继续写进自己的下游管道；上游关写端后逐级退出。\n\nN 的上限为什么是 280：判题沙箱**同时最多 64 个进程**，而流水线每级筛就是一个进程——N <= 280 时素数不超过 59 个，加上第一个灌数进程正好留有余量；再大就会被沙箱掐断流水线，判题显示输出不完整。",
+      "statementEn": "Read N (2 <= N <= 280) from stdin; print every prime below N, one per line. Implement it as the classic concurrent sieve: a chain of processes connected by pipes, each level printing the first number it reads and forwarding the non-multiples. (The judge sandbox allows at most 64 concurrent processes, so the pipeline cannot exceed ~59 sieve levels — hence the bound on N.)",
+      "editable": [
+        "primes.c"
+      ],
+      "focus": {
+        "file": "primes.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "100\n",
+            "output": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71\n73\n79\n83\n89\n97\n"
+          },
+          {
+            "input": "2\n",
+            "output": ""
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 1 讲：导论（站内讲义）",
+          "href": "/courses/mit6-s081/learn/lec01"
+        }
+      ],
+      "hints": [
+        "先让「朴素打印 2..N-1」跑通判题的输出格式，再改成筛法。",
+        "每级进程：read 第一个数 p（阻塞到上游有数据）→ 打印 → fork 下游 → 循环读转发。",
+        "上游 close 写端后 read 返回 0（EOF），此时 close 自己的写端，下游也就逐级排空退出。"
+      ],
+      "tags": [
+        "管道",
+        "递归fork",
+        "筛法"
+      ]
+    },
+    {
+      "id": "find",
+      "title": "find：目录树里找文件",
+      "titleEn": "find: locate files by name under a directory",
+      "kind": "io",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "medium",
+      "source": "https://pdos.csail.mit.edu/6.828/2024/labs/util.html",
+      "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "输入两行：根目录、要找的文件名。输出所有名字精确匹配的文件路径（一行一个，顺序不限）。\n\n判题环境里有一棵现成的目录树（`a/…`，在文件面板里能看到）：根目录 `a`、找 `c.txt` 会命中 `a/b/c.txt`、`a/b/e/c.txt`、`a/d/c.txt`。用 open/fstat 判断目录还是文件、用 opendir/readdir 遍历、跳过 `.` 和 `..`、递归下钻、路径拼完整再打印。",
+      "statementEn": "Read a root directory and a file name from stdin; print the full path of every file whose name matches exactly (any order). A sample tree a/... is shipped read-only with the assignment.",
+      "editable": [
+        "find.c"
+      ],
+      "focus": {
+        "file": "find.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "a\nc.txt\n",
+            "output": "a/b/e/c.txt\na/b/c.txt\na/d/c.txt\n"
+          },
+          {
+            "input": "a\nbb.txt\n",
+            "output": "a/b/bb.txt\n"
+          },
+          {
+            "input": "a\na.txt\n",
+            "output": "a/a.txt\n"
+          }
+        ],
+        "compare": "unordered"
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 1 讲：导论（站内讲义）",
+          "href": "/courses/mit6-s081/learn/lec01"
+        }
+      ],
+      "hints": [
+        "递归函数：参数是当前路径；opendir 失败（不是目录）就返回。",
+        "拼接路径用 snprintf，别覆盖缓冲区；打印的路径不带开头的 ./。",
+        "readdir 的 d_name 与目标名 strcmp 精确比较；目录要再递归、文件才比较。"
+      ],
+      "tags": [
+        "文件系统",
+        "递归"
+      ]
+    },
+    {
+      "id": "xargs",
+      "title": "xargs：标准输入拼参数执行",
+      "titleEn": "xargs: run a command once per input line",
+      "kind": "io",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "medium",
+      "source": "https://pdos.csail.mit.edu/6.828/2024/labs/util.html",
+      "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "输入第一行是要执行的命令（可带参数），接下来每行都会作为命令的额外参数执行一次。\n\n例：第一行 `echo hello`，随后两行 `one`、`two three` → 执行 `echo hello one` 与 `echo hello two three`，输出两行。fork + execvp + wait；空行跳过；命令执行失败（不存在）打印一行错误继续，不要崩溃。",
+      "statementEn": "The first input line is the command (with its own args); every following line is executed once with the line appended as arguments, via fork+execvp+wait.",
+      "editable": [
+        "xargs.c"
+      ],
+      "focus": {
+        "file": "xargs.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "echo hello\none\ntwo three\n",
+            "output": "hello one\nhello two three\n"
+          },
+          {
+            "input": "echo x\n1 2\n\n3\n",
+            "output": "x 1 2\nx 3\n"
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 1 讲：导论（站内讲义）",
+          "href": "/courses/mit6-s081/learn/lec01"
+        }
+      ],
+      "hints": [
+        "读命令行拆成 argv 存着；每读一行，把它按空白拆开接到 argv 后面。",
+        "注意 execvp 的数组要 NULL 结尾；用完把追加的指针清掉再处理下一行。",
+        "exec 失败只影响子进程（子进程 _exit），父进程继续下一行。"
+      ],
+      "tags": [
+        "exec",
+        "参数处理"
+      ]
+    }
+  ]
+}

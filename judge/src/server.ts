@@ -11,6 +11,7 @@
  * 请求体是 JudgeRequest（src/shared/judge.ts），返回 JudgeResult。
  * 日志只记题目、语言、结果，不记学员代码。
  */
+import { createHash, timingSafeEqual } from "node:crypto";
 import { join } from "node:path";
 import { ExecRequest, JudgeRequest, MAX_SUBMIT_BYTES } from "../../src/shared/judge";
 import { exec } from "./exec";
@@ -22,8 +23,10 @@ const ROOT = join(import.meta.dir, "../..");
 const PORT = Number(process.env.PORT ?? 8790);
 const TOKEN = process.env.JUDGE_TOKEN ?? "";
 const SANDBOX_URL = process.env.SANDBOX_URL ?? "http://127.0.0.1:5050";
+const SANDBOX_TOKEN = process.env.SANDBOX_TOKEN ?? "";
 /** 同时判几份提交；多出来的排队 */
 const CONCURRENCY = Number(process.env.JUDGE_CONCURRENCY ?? 4);
+const MAX_QUEUE = Number(process.env.JUDGE_MAX_QUEUE ?? 64);
 
 if (TOKEN.length < 16) {
   console.error("要设置 JUDGE_TOKEN（至少 16 个字符）");
@@ -31,76 +34,153 @@ if (TOKEN.length < 16) {
 }
 
 const problems = loadProblems(ROOT);
-const sandbox = new GoJudge(SANDBOX_URL);
+const sandbox = new GoJudge(SANDBOX_URL, SANDBOX_TOKEN || undefined);
+
+class QueueFullError extends Error {}
+class AbortedError extends Error {}
+
+interface Waiter {
+  resolve: () => void;
+  reject: (e: Error) => void;
+  signal?: AbortSignal;
+  onAbort?: () => void;
+}
 
 let running = 0;
-const waiting: (() => void)[] = [];
-async function slot<T>(fn: () => Promise<T>): Promise<T> {
-  if (running >= CONCURRENCY) await new Promise<void>((r) => waiting.push(r));
-  running++;
+const highWaiting: Waiter[] = [];
+const normalWaiting: Waiter[] = [];
+const queueSize = () => highWaiting.length + normalWaiting.length;
+
+function dequeueNext(): void {
+  while (running < CONCURRENCY) {
+    const q = highWaiting.length ? highWaiting : normalWaiting;
+    const next = q.shift();
+    if (!next) return;
+    if (next.onAbort) next.signal?.removeEventListener("abort", next.onAbort);
+    if (next.signal?.aborted) {
+      next.reject(new AbortedError("请求已取消"));
+      continue;
+    }
+    running++;
+    next.resolve();
+    return;
+  }
+}
+
+async function slot<T>(fn: () => Promise<T>, opts: { priority?: "high" | "normal"; signal?: AbortSignal } = {}): Promise<T> {
+  if (opts.signal?.aborted) throw new AbortedError("请求已取消");
+  if (running >= CONCURRENCY) {
+    if (queueSize() >= MAX_QUEUE) throw new QueueFullError("判题队列已满，请稍后再试");
+    const q = opts.priority === "high" ? highWaiting : normalWaiting;
+    await new Promise<void>((resolve, reject) => {
+      const w: Waiter = { resolve, reject, signal: opts.signal };
+      if (opts.signal) {
+        w.onAbort = () => {
+          const i = q.indexOf(w);
+          if (i >= 0) q.splice(i, 1);
+          reject(new AbortedError("请求已取消"));
+        };
+        opts.signal.addEventListener("abort", w.onAbort, { once: true });
+      }
+      q.push(w);
+    });
+  } else {
+    running++;
+  }
   try {
     return await fn();
   } finally {
     running--;
-    waiting.shift()?.();
+    dequeueNext();
   }
 }
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 
+const EXPECTED_AUTH_DIGEST = createHash("sha256").update(`Bearer ${TOKEN}`).digest();
+
 function authorized(req: Request): boolean {
   const got = req.headers.get("authorization") ?? "";
-  const want = `Bearer ${TOKEN}`;
-  if (got.length !== want.length) return false;
-  let diff = 0;
-  for (let i = 0; i < got.length; i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
-  return diff === 0;
+  const gotDigest = createHash("sha256").update(got).digest();
+  return timingSafeEqual(gotDigest, EXPECTED_AUTH_DIGEST);
+}
+
+async function readBody(req: Request): Promise<{ text: string } | Response> {
+  const len = Number(req.headers.get("content-length") ?? "0");
+  if (Number.isFinite(len) && len > MAX_SUBMIT_BYTES) return json({ error: "提交的代码太大" }, 413);
+  const buf = await req.arrayBuffer();
+  if (buf.byteLength > MAX_SUBMIT_BYTES) return json({ error: "提交的代码太大" }, 413);
+  return { text: new TextDecoder().decode(buf) };
 }
 
 async function handleJudge(req: Request, mode: Mode): Promise<Response> {
-  const text = await req.text();
-  if (text.length > MAX_SUBMIT_BYTES) return json({ error: "提交的代码太大" }, 413);
+  const body = await readBody(req);
+  if (body instanceof Response) return body;
   let raw: unknown;
   try {
-    raw = JSON.parse(text);
+    raw = JSON.parse(body.text);
   } catch {
     return json({ error: "请求不是合法的 JSON" }, 400);
   }
   const parsed = JudgeRequest.safeParse(raw);
   if (!parsed.success) return json({ error: "请求格式不对", detail: parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".")}：${i.message}`) }, 400);
-  const lp = problems.get(parsed.data.problem);
+  let lp;
+  try {
+    lp = await problems.getWithTests(parsed.data.problem);
+  } catch (e) {
+    return json({ error: (e as Error).message }, 500);
+  }
   if (!lp) return json({ error: "没有这道题" }, 404);
   const started = Date.now();
-  const result = await slot(() => judge(sandbox, lp, parsed.data, mode));
-  console.log(`${new Date().toISOString()} ${mode} ${parsed.data.problem} ${parsed.data.language} ${result.verdict} ${result.passed}/${result.total} ${Date.now() - started}ms`);
-  return json(result);
+  try {
+    const result = await slot(() => judge(sandbox, lp, parsed.data, mode), {
+      priority: mode === "submit" ? "high" : "normal",
+      signal: req.signal,
+    });
+    console.log(`${new Date().toISOString()} ${mode} ${parsed.data.problem} ${parsed.data.language} ${result.verdict} ${result.passed}/${result.total} ${Date.now() - started}ms`);
+    return json(result);
+  } catch (e) {
+    if (e instanceof QueueFullError) return json({ error: e.message }, 503);
+    if (e instanceof AbortedError) return json({ error: e.message }, 499);
+    console.error("judge error:", e);
+    return json({ verdict: "SE", passed: 0, total: 0, timeMs: 0, memoryKb: 0, cases: [], message: "判题服务内部出错" }, 500);
+  }
 }
 
 async function handleExec(req: Request): Promise<Response> {
-  const text = await req.text();
-  if (text.length > MAX_SUBMIT_BYTES) return json({ error: "提交的代码太大" }, 413);
+  const body = await readBody(req);
+  if (body instanceof Response) return body;
   let raw: unknown;
   try {
-    raw = JSON.parse(text);
+    raw = JSON.parse(body.text);
   } catch {
     return json({ error: "请求不是合法的 JSON" }, 400);
   }
   const parsed = ExecRequest.safeParse(raw);
   if (!parsed.success) return json({ error: parsed.error.issues[0]?.message ?? "请求格式不对" }, 400);
   const started = Date.now();
-  const result = await slot(() => exec(sandbox, parsed.data));
-  console.log(`${new Date().toISOString()} exec ${parsed.data.language} ${result.status} ${Date.now() - started}ms`);
-  return json(result);
+  try {
+    const result = await slot(() => exec(sandbox, parsed.data), { priority: "normal", signal: req.signal });
+    console.log(`${new Date().toISOString()} exec ${parsed.data.language} ${result.status} ${Date.now() - started}ms`);
+    return json(result);
+  } catch (e) {
+    if (e instanceof QueueFullError) return json({ error: e.message }, 503);
+    if (e instanceof AbortedError) return json({ error: e.message }, 499);
+    console.error("exec error:", e);
+    return json({ status: "error", exitCode: -1, timeMs: 0, memoryKb: 0, stdout: "", stderr: "判题服务内部出错" }, 500);
+  }
 }
 
 Bun.serve({
   port: PORT,
   hostname: process.env.HOST ?? "127.0.0.1",
+  maxRequestBodySize: MAX_SUBMIT_BYTES + 4096,
   async fetch(req) {
     const { pathname } = new URL(req.url);
     if (pathname === "/v1/health") {
-      const ok = await fetch(`${SANDBOX_URL}/version`).then((r) => r.ok, () => false);
-      return json({ ok, problems: problems.size, queue: waiting.length, running }, ok ? 200 : 503);
+      const headers = SANDBOX_TOKEN ? { authorization: `Bearer ${SANDBOX_TOKEN}` } : undefined;
+      const ok = await fetch(`${SANDBOX_URL}/version`, { headers, signal: AbortSignal.timeout(3_000) }).then((r) => r.ok, () => false);
+      return json({ ok, problems: problems.size, queue: queueSize(), running }, ok ? 200 : 503);
     }
     if (!authorized(req)) return json({ error: "令牌不对" }, 401);
     if (req.method === "POST" && pathname === "/v1/run") return handleJudge(req, "run");

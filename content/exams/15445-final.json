@@ -1,0 +1,605 @@
+{
+ "format": "hiana-exam@1",
+ "id": "15445-final",
+ "course": "15445",
+ "item": "exam-final",
+ "title": "结课测验（改编自 CMU 15-445 官方作业与讲义）",
+ "source": "CMU 15-445 Fall 2024 官方 Homework 2–6（15445.courses.cs.cmu.edu）",
+ "license": "题目 © CMU 数据库组（15-445 Fall 2024 官方 Homework 与 Lecture Notes）；中文题面与站内改编 海纳协会，仅供协会内部学习交流，不得对外转载。",
+ "minutes": 120,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "这是 CMU 15-445 的结课测验，覆盖整门课：关系模型与 SQL、存储模型与压缩、缓冲池、哈希与 B+ 树索引、外部排序与 Join 成本、查询执行与优化、事务与两段锁、ARIES 恢复、分布式与两阶段提交。**成绩达到 70% 记入协会的 15-445 结课凭证。**\n\n- 限时 120 分钟，点「开始」后计时，到时自动交卷；作答自动保存，刷新页面不会丢。\n- 可以看站内讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 单选题只选一个选项；**多选题要选全所有正确项，多选、漏选、错选都不给分**。\n- 填空题只写数字本身，加不加千分位逗号都算对（如 `1350` 与 `1,350`）；判分时忽略首尾空格。\n- 改编说明：15-445 的期末考试卷是 CMU_ONLY（仅校内），拿不到；本卷以公开的官方 Homework 2–6（含官方解答）和 Lecture Notes 为母本逐题改编，题面译成中文、场景与数字保持原题，所有答案都按官方解答核定，计算题另用脚本重新验算过；原卷里要看图作答的题（B+ 树插入/删除的图）改成了文字能判分的等价题。\n\n共 12 道大题、36 小题、100 分。交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+ "sections": [
+  {
+   "title": "第 1 大题：关系模型与 SQL（6 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q1",
+     "type": "choice",
+     "points": 3,
+     "prompt": "关系代数表达式 $\\sigma_{bid=102}(R \\bowtie S)$（先连接再选择）与 $R \\bowtie (\\sigma_{bid=102}(S))$（先选择再连接）的结果相同吗？哪个性能更可取？",
+     "choices": [
+      "结果相同；当 S 很大而满足条件的元组很少时，先选择再连接明显更快",
+      "结果相同；两者的执行代价总是差不多",
+      "结果不同，二者不等价",
+      "结果相同；先连接再选择总是更快"
+     ],
+     "answer": 0,
+     "explain": "选择下推不改变结果，两式等价；但若 S 有 10 亿个元组而 bid=102 的只有一个，先做 $\\sigma$ 再 $\\bowtie$ 能省掉海量的无效配对。这正是 SQL 声明式的好处：只说要什么，让 DBMS 决定怎么算。（改编自 15-445 讲义第 1 讲「Observation」。）"
+    },
+    {
+     "id": "final-q2",
+     "type": "choice",
+     "points": 3,
+     "prompt": "表 `student(s.sid, s.name, s.gpa)` 和 `enrolled(e.sid, e.cid)`，按 `sid` 连接。要统计每门课的平均绩点，下列哪条 SQL 符合「SELECT 输出里的非聚合列必须出现在 GROUP BY 里」的规则？",
+     "choices": [
+      "`SELECT AVG(s.gpa), e.cid FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid`",
+      "`SELECT AVG(s.gpa), s.name FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid`",
+      "`SELECT AVG(s.gpa), e.cid, s.name FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid`",
+      "`SELECT e.cid, COUNT(*) FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY s.name`"
+     ],
+     "answer": 0,
+     "explain": "GROUP BY 按课程分组后，每个组只对应一个聚合值，SELECT 里出现的非聚合列必须都写进 GROUP BY：第一条里非聚合列只有 `e.cid`，正好在 GROUP BY 里。后三条都有不在 GROUP BY 里的非聚合列（`s.name`、`e.cid`），是非法查询。（改编自 15-445 讲义第 2 讲聚合一节。）"
+    }
+   ]
+  },
+  {
+   "title": "第 2 大题：存储模型与压缩（8 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q3",
+     "type": "multi",
+     "points": 3,
+     "prompt": "槽页（slotted page）存储结构会给数据库系统带来下列哪些问题？选出所有。",
+     "choices": [
+      "碎片化（fragmentation）：删除元组后页里留下无法利用的空洞",
+      "写放大（write amplification）：一次逻辑修改引发多次物理写",
+      "随机写（random writes）增多：元组可能分散在多个页里",
+      "随机读（random reads）增多：读一个元组可能触发多次随机 I/O",
+      "以上都不对"
+     ],
+     "answers": [
+      0,
+      2,
+      3
+     ],
+     "explain": "官方解答：删除元组留下空洞 → 碎片化；元组可能跨页分开存放，读写都要付更多随机 I/O。写放大是日志结构存储（靠压实回收空间）的问题，不是槽页的问题。（改编自 15-445 HW2 第 1(a) 题，官方答案：Fragmentation、Increased Random Writes、Increased Random Reads。）"
+    },
+    {
+     "id": "final-q4",
+     "type": "multi",
+     "points": 2,
+     "prompt": "同上，换成日志结构（log-structured）存储，会带来下列哪些问题？选出所有。",
+     "choices": [
+      "碎片化（fragmentation）",
+      "写放大（write amplification）：压实（compaction）时同一份数据被反复重写",
+      "随机写（random writes）增多",
+      "随机读（random reads）增多",
+      "以上都不对"
+     ],
+     "answers": [
+      1
+     ],
+     "explain": "日志结构存储对追加式（append-only）负载很友好，追加是顺序写；但后台压实要把还存活的数据反复搬家，造成写放大。找元组时可能要读多个页，但那都是顺序 I/O，不算随机读。（改编自 15-445 HW2 第 1(b) 题，官方答案：Write Amplification。）"
+    },
+    {
+     "id": "final-q5",
+     "type": "multi",
+     "points": 3,
+     "prompt": "一个 VARCHAR 列依次存着：`Museum of Art`、`Andy Warhol Museum`、`Museum of Natural History`、`Children's Museum`、`Solders & Sailors`。要做同时支持点查询和范围查询的字典压缩（dictionary compression），下列 uint32 编码哪些是合法的？选出所有。",
+     "choices": [
+      "`[3, 1, 4, 2, 5]`",
+      "`[10, 20, 30, 40, 50]`",
+      "`[31, 15, 92, 32, 196]`",
+      "`[32, 15, 92, 31, 196]`",
+      "`[30, 10, 40, 20, 50]`"
+     ],
+     "answers": [
+      0,
+      3,
+      4
+     ],
+     "explain": "要支持范围查询，字典编码必须保序（order-preserving）：编码的相对大小顺序必须与原字符串的字典序一致，具体数值无所谓。合法的三个都保持 `Andy Warhol Museum < Children's Museum < Museum of Art < Museum of Natural History < Solders & Sailors` 的顺序；`[10,20,30,40,50]` 和 `[31,15,92,32,196]` 的顺序与字典序矛盾。（改编自 15-445 HW2 第 3(a) 题，官方答案：这三个编码。）"
+    }
+   ]
+  },
+  {
+   "title": "第 3 大题：存储布局 DSM/NSM 与页数计算（9 分）",
+   "intro": "考虑一张表 $E(\\textit{event\\_id},\\ \\textit{event\\_name},\\ \\textit{host\\_id},\\ \\textit{duration},\\ \\textit{number\\_of\\_events})$：`event_id` 是主键，5 个属性都是等宽的固定长度。E 有 10,000 个元组，正好存满 100 页；忽略页头、元组头等一切额外开销。另外假设：\n\n- DBMS 没有任何别的元数据；E 没有任何索引（主键也没有）。\n- E 的页都不在内存，但内存无限大。\n- 数据内容总是让每个查询跑最久、读页最多（一律按最坏情况算）。\n- 元组在页里的顺序任意（算页数时要把所有排法都考虑到）。\n\n分解存储模型（DSM, decomposition storage model）用「隐式偏移」：每个属性单独存成 100 ÷ 5 = 20 页，同一元组的各属性靠位置对齐；N 元存储模型（NSM, N-ary storage model）把整个元组放一页。",
+   "questions": [
+    {
+     "id": "final-q6",
+     "type": "text",
+     "points": 3,
+     "prompt": "查询：`SELECT MAX(number_of_events) FROM E WHERE duration > 15445 AND host_id == 15645`。DBMS 用**带隐式偏移的 DSM**，最坏情况下要从磁盘读多少页？只写数字。",
+     "accept": [
+      "60"
+     ],
+     "explain": "DSM 下每个属性 20 页。最坏情况：`duration` 列要读 20 页（没有一个元组能提前排除）、`host_id` 列读 20 页，剩下的 `number_of_events` 也得每个元组都看一遍 → 再读 20 页。共 60 页。（改编自 15-445 HW2 第 2(a)i 题，官方答案 60。）"
+    },
+    {
+     "id": "final-q7",
+     "type": "text",
+     "points": 3,
+     "prompt": "同一查询改用 **NSM**，最坏情况下要从磁盘读多少页？只写数字。",
+     "accept": [
+      "100"
+     ],
+     "explain": "NSM 一页里放完整元组；要检查每个元组的 `duration` 和 `host_id`，只能把 100 页全读一遍。（改编自 15-445 HW2 第 2(a)ii 题，官方答案 100。）"
+    },
+    {
+     "id": "final-q8",
+     "type": "text",
+     "points": 3,
+     "prompt": "再查：`SELECT event_id FROM E WHERE duration = (SELECT MIN(duration) FROM E)`，仍用**带隐式偏移的 DSM**。最少要从磁盘读多少页？只写数字。",
+     "accept": [
+      "40"
+     ],
+     "explain": "内层找 `MIN(duration)` 要读 `duration` 列 20 页；外层再扫 `duration` 列比对时这些页已在缓冲池（不产生新的磁盘读），匹配的元组再读 `event_id` 列 20 页 → 20 + 20 = 40 页。（改编自 15-445 HW2 第 2(c)i 题，官方答案 40。）"
+    }
+   ]
+  },
+  {
+   "title": "第 4 大题：缓冲池（5 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q9",
+     "type": "choice",
+     "points": 3,
+     "prompt": "缓冲池（buffer pool）按「写回缓存（write-back cache）」管理页：某页被线程修改后，它的脏位（dirty bit）被置 1。当缓冲池满了、要逐出（evict）这一页时，必须先做什么？",
+     "choices": [
+      "什么都不用做，直接把帧腾给新页",
+      "必须先把该页写回磁盘",
+      "只要把脏位清零",
+      "把该页转交给操作系统的页面缓存"
+     ],
+     "answer": 1,
+     "explain": "脏位表示这页在内存里被改过、磁盘上还是旧值；逐出前必须先写回磁盘，否则修改就丢了。干净的页可以直接扔掉。（改编自 15-445 讲义第 6 讲 Buffer Pools。）"
+    },
+    {
+     "id": "final-q10",
+     "type": "multi",
+     "points": 2,
+     "prompt": "关于顺序污染（sequential flooding），下列说法选出所有正确的：",
+     "choices": [
+      "大表顺序扫描会把整个缓冲池灌满扫描页",
+      "LRU 容易受害：只读一次的扫描页带着「最新时间戳」，把真正的热数据挤出去",
+      "CLOCK 容易受害：引用位近似挡不住扫描页",
+      "LRU-K 也一样受害，没有办法缓解"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ],
+     "explain": "顺序扫描快速读大量页，LRU 按时间戳、CLOCK 按引用位都会把扫描页当成「最近使用」留下来，把别的查询的热页逐出。LRU-K 看最近 K 次访问的间隔，能识别只读一次的扫描页，是标准缓解手段。（改编自 15-445 讲义第 6 讲 Buffer Pools。）"
+    }
+   ]
+  },
+  {
+   "title": "第 5 大题：哈希表与哈希索引（9 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q11",
+     "type": "choice",
+     "points": 3,
+     "prompt": "线性探测（linear probing）哈希表有 4 个槽，哈希函数 $h(x) = x \\bmod 4$，冲突时找下一个空槽（到末尾回绕），删除用墓碑（tombstone）。从空表开始依次执行：插入 (1, A)、插入 (7, B)、删除 (1, A)、插入 (5, D)、插入 (9, C)。结束后 **2 号槽**（$x \\bmod 4 = 2$）里存的是什么？",
+     "choices": [
+      "空（Empty）",
+      "B",
+      "C",
+      "D"
+     ],
+     "answer": 2,
+     "explain": "(1,A)：1→1 号槽；(7,B)：7→3 号槽；删除 1 → 1 号槽变墓碑；(5,D)：$5 \\bmod 4 = 1$，1 号槽是墓碑 → D 放进 1 号槽；(9,C)：$9 \\bmod 4 = 1$，被 D 占 → 探测到 2 号空槽 → C。（改编自 15-445 HW3 第 1(b) 题，官方答案 Entry 2 = C。）"
+    },
+    {
+     "id": "final-q12",
+     "type": "text",
+     "points": 3,
+     "prompt": "可扩展哈希（extendible hashing）：每个桶最多放 2 条记录；哈希取最低 $g$ 位（$g$ 是全局深度 global depth）；新结构初始化为 $g = 0$、只有一个空桶；多个键从左到右依次插入。从空表开始依次插入 32、64、128、512，全部插完后**全局深度**是多少？只写数字。",
+     "accept": [
+      "7"
+     ],
+     "explain": "这四个键的低二进制位全是 0：插 128 时桶满，三个键每次分裂都还落在同一个桶，一路分裂到 $g = 6$ 才把 32（低 6 位 `100000`）分出去；再插 512 时 64、128 所在的桶又满，再分裂到 $g = 7$：64 单独一桶，128 与 512 同桶。（改编自 15-445 HW3 第 2(f) 题，官方答案 7。）"
+    },
+    {
+     "id": "final-q13",
+     "type": "choice",
+     "points": 3,
+     "prompt": "布谷鸟哈希（cuckoo hashing）：表 1、表 2 各 4 个槽；$h_1(x) = (x \\gg 2) \\& 0\\texttt{b}11$，$h_2(x) = x \\& 0\\texttt{b}11$；插入先试表 1，放不下再试表 2，再放不下就挤走表 2 里的元素并重新安插它。两个表最初全空，依次插入下列哪组键会陷入**无限循环**？",
+     "choices": [
+      "`0, 4, 17, 20`",
+      "`0, 4, 16, 20`",
+      "`1, 4, 16, 20`",
+      "`1, 5, 17, 22`"
+     ],
+     "answer": 1,
+     "explain": "`0, 4, 16, 20`：0 → 表1 槽 0；4 → 表1 槽 1；16 两张表的槽 0 都被占 → 进表2 槽 0；20 的槽（表1 槽 1、表2 槽 0）全被占 → 挤走 16，16 回表1 槽 0 又挤走 0，0 的两个槽（都是槽 0）永远被占 → 0、16、20 轮转，无限循环。对比 `1, 4, 16, 20`：被挤走的 1 有 $h_2(1) = 1$ 这个空槽可逃。（改编自 15-445 HW3 第 1(c) 题，官方答案 `[0, 4, 16, 20]`。）"
+    }
+   ]
+  },
+  {
+   "title": "第 6 大题：B+ 树与 Bloom 过滤器（9 分）",
+   "intro": "一个登记名字用的 Bloom 过滤器有 8 个位，用两个哈希函数 $h_1$、$h_2$；字符串落在哪一位 = 哈希值对 8 取模。各字符串的哈希值：\n\n| 字符串 | $h_1$ | $h_2$ |\n|---|---|---|\n| DataBootX | 1749 | 8327 |\n| QueryOptimizeR | 4123 | 9681 |\n| FilterStream | 5076 | 2310 |\n| ProtoBloom | 6598 | 9842 |",
+   "questions": [
+    {
+     "id": "final-q14",
+     "type": "multi",
+     "points": 3,
+     "prompt": "关于 B+ 树并发控制（latch crabbing / coupling），下列说法选出所有正确的：",
+     "choices": [
+      "乐观锁蟹行下，只读线程可以先释放当前页的锁存，再去拿下一页（子节点或兄弟页）的锁存",
+      "乐观锁蟹行下，写线程绝不会拿根页的写锁存，以免争用",
+      "线程可以按任意顺序释放自己持有的锁存",
+      "OLTP 型负载下，DBMS 不会从「内部节点页与叶页分开用两个缓冲池」中受益"
+     ],
+     "answers": [
+      2
+     ],
+     "explain": "只读遍历必须短暂同时持有父子两页（或叶内相邻两页）的锁存，确认下一页安全后才释放父页；乐观遍历的写线程如果发现要改结构、需要重启遍历，就必须拿根页的写锁存；释放顺序无所谓（任意序）；把内部节点页和叶页分开缓冲，能防止叶扫描把内部节点逐出，对同索引上的 OLTP 查询有好处。（改编自 15-445 HW3 第 3(d) 题 i–v，官方答案只有「释放顺序任意」为 True。）"
+    },
+    {
+     "id": "final-q15",
+     "type": "multi",
+     "points": 3,
+     "prompt": "8 位 Bloom 过滤器初始全 0。依次插入 `\"DataBootX\"` 和 `\"ProtoBloom\"` 后，哪些位会被置 1？选出所有。",
+     "choices": [
+      "bit 0",
+      "bit 1",
+      "bit 2",
+      "bit 3",
+      "bit 4",
+      "bit 5",
+      "bit 6",
+      "bit 7"
+     ],
+     "answers": [
+      2,
+      5,
+      6,
+      7
+     ],
+     "explain": "$1749 \\bmod 8 = 5$、$8327 \\bmod 8 = 7$、$6598 \\bmod 8 = 6$、$9842 \\bmod 8 = 2$ → 置位 2、5、6、7。（改编自 15-445 HW3 第 4(a) 题，官方答案 bit 2/5/6/7。）"
+    },
+    {
+     "id": "final-q16",
+     "type": "choice",
+     "points": 3,
+     "prompt": "还是这个 8 位 Bloom 过滤器，现在的位图是 `0 1 0 1 1 1 0 0`（bit 0 到 bit 7）。查询 `\"QueryOptimizeR\"`（$h_1$=4123，$h_2$=9681）会得到什么结论？",
+     "choices": [
+      "一定已插入过",
+      "一定没插入过",
+      "可能已插入过（不能排除假阳性）",
+      "无法用过滤器判断"
+     ],
+     "answer": 2,
+     "explain": "$4123 \\bmod 8 = 3$、$9681 \\bmod 8 = 1$，两位都是 1 → 过滤器回答「可能存在」。Bloom 过滤器没有假阴性（说没有就真没有）、有假阳性（位被别的键凑巧置 1），所以只能得出「可能已插入」。（改编自 15-445 HW3 第 4(b)ii 题，官方答案 may have been inserted。）"
+    }
+   ]
+  },
+  {
+   "title": "第 7 大题：外部排序（11 分）",
+   "intro": "一个 6,000,000 页（$N = 6{,}000{,}000$）的数据库文件要用外部归并排序（external merge sort）排序。DBMS 不用双重缓冲（double buffering）和块 I/O（blocked I/O），内存排序用快速排序；缓冲区数量记为 $B$。第一遍（Pass #0）用 $B$ 个缓冲页生成每段 $B$ 页的有序段，之后每一遍用 $B-1$ 路归并。",
+   "questions": [
+    {
+     "id": "final-q17",
+     "type": "text",
+     "points": 3,
+     "prompt": "$B = 80$ 时，从开始排序到结束，一共会生成多少个**有序段（sorted runs）**？（最终那份有序文件不计入段数。）只写数字。",
+     "accept": [
+      "75963",
+      "75,963"
+     ],
+     "explain": "Pass #0 生成 $\\lceil N/B \\rceil = 75{,}000$ 段；Pass #1 归并成 $\\lceil 75{,}000 / 79 \\rceil = 950$ 段；Pass #2 归并成 $\\lceil 950/79 \\rceil = 13$ 段；Pass #3 产出最终文件（不计）。合计 $75{,}000 + 950 + 13 = 75{,}963$。（改编自 15-445 HW4 第 1(a) 题，官方答案 75,963。）"
+    },
+    {
+     "id": "final-q18",
+     "type": "text",
+     "points": 2,
+     "prompt": "$B = 80$ 时，排完整个文件一共需要多少**遍（passes）**？只写数字。",
+     "accept": [
+      "4"
+     ],
+     "explain": "遍数 $= 1 + \\lceil \\log_{B-1} \\lceil N/B \\rceil \\rceil = 1 + \\lceil \\log_{79} 75{,}000 \\rceil$；$79^2 = 6{,}241 < 75{,}000 \\le 79^3 = 493{,}039$，所以对数取 3 → 共 4 遍。（改编自 15-445 HW4 第 1(b) 题，官方答案 4。）"
+    },
+    {
+     "id": "final-q19",
+     "type": "text",
+     "points": 3,
+     "prompt": "$B = 80$ 时，整个排序的**总 I/O 代价**是多少页？只写数字。",
+     "accept": [
+      "48000000",
+      "48,000,000"
+     ],
+     "explain": "每一遍每页一读一写：总代价 $= 2N \\times \\text{遍数} = 2 \\times 6{,}000{,}000 \\times 4 = 48{,}000{,}000$。（改编自 15-445 HW4 第 1(d) 题，官方答案 48,000,000。）"
+    },
+    {
+     "id": "final-q20",
+     "type": "text",
+     "points": 3,
+     "prompt": "要让这个文件**只用三遍**就排完，最少需要多少个缓冲页 $B$？只写数字。",
+     "accept": [
+      "183"
+     ],
+     "explain": "三遍的容量是 $B(B-1)^2$ 页：$B = 183$ 时 $183 \\times 182^2 = 6{,}061{,}692 \\ge 6{,}000{,}000$；$B = 182$ 时 $182 \\times 181^2 = 5{,}962{,}502 < 6{,}000{,}000$ 不够 → 最少 183。（改编自 15-445 HW4 第 1(e) 题，官方答案 183。）"
+    }
+   ]
+  },
+  {
+   "title": "第 8 大题：Join 算法与代价估算（12 分）",
+   "intro": "关系 $X(a, b)$、$Y(a, c, d)$、$Z(a, e, f)$ 都按公共属性 $a$ 连接，表上没有可用索引。参数：\n\n- 缓冲区 $B = 245$ 页；\n- $X$ 有 $M = 1{,}950$ 页、每页 300 个元组；\n- $Y$ 有 $N = 150$ 页、每页 600 个元组；\n- $Z$ 有 $O = 1{,}200$ 页、每页 180 个元组；\n- $Y \\bowtie Z$ 的结果占 $P = 90$ 页。\n\n代价模型按一次一页读写；留一块给不断增长的输出块、一块给内表当前输入块；忽略写最终结果的代价。",
+   "questions": [
+    {
+     "id": "final-q21",
+     "type": "text",
+     "points": 3,
+     "prompt": "**简单嵌套循环连接（simple nested loop join）**：$Y$ 作外表、$X$ 作内表，I/O 代价是多少页？只写数字。",
+     "accept": [
+      "175500150",
+      "175,500,150"
+     ],
+     "explain": "简单嵌套循环：外表每来**一个元组**就把内表整个扫一遍。代价 $= N + |Y\\text{ 的元组数}| \\times M = 150 + (150 \\times 600) \\times 1{,}950 = 150 + 90{,}000 \\times 1{,}950 = 175{,}500{,}150$。（改编自 15-445 HW4 第 2(a) 题，官方答案 175,500,150。）"
+    },
+    {
+     "id": "final-q22",
+     "type": "text",
+     "points": 3,
+     "prompt": "**块嵌套循环连接（block nested loop join）**：$Y$ 作外表、$Z$ 作内表，I/O 代价是多少页？只写数字。",
+     "accept": [
+      "1350",
+      "1,350"
+     ],
+     "explain": "外表按 $B - 2 = 243$ 页一块；$Y$ 只有 150 页，一块装下：代价 $= N + \\lceil N/(B-2) \\rceil \\times O = 150 + 1 \\times 1{,}200 = 1{,}350$。（改编自 15-445 HW4 第 2(b) 题，官方答案 1,350。）"
+    },
+    {
+     "id": "final-q23",
+     "type": "text",
+     "points": 3,
+     "prompt": "**哈希连接（partitioned hash join）**：$Y$ 作外表、$X$ 作内表，忽略递归分区和半满块，分区 + 探测两阶段合计的 I/O 代价是多少页？只写数字。",
+     "accept": [
+      "6300",
+      "6,300"
+     ],
+     "explain": "分区阶段把两表读入、写出（$2(M+N)$ 页），探测阶段再读一遍（$M+N$ 页），合计 $3(M+N) = 3 \\times (150 + 1{,}950) = 6{,}300$。（改编自 15-445 HW4 第 2(e) 题，官方答案 6,300。）"
+    },
+    {
+     "id": "final-q24",
+     "type": "text",
+     "points": 3,
+     "prompt": "**排序归并连接（sort-merge join）**：$Z$ 作外表、$X$ 作内表，两边已在属性 $a$ 上排好序（排序代价另算），**连接属性上没有重复值**。归并（merge）阶段的 I/O 代价是多少页？只写数字。",
+     "accept": [
+      "3150",
+      "3,150"
+     ],
+     "explain": "无重复值时归并阶段两边各顺序扫一遍：$O + M = 1{,}200 + 1{,}950 = 3{,}150$。（对比：大量重复时最坏会退化到 $O \\times M = 2{,}340{,}000$。）（改编自 15-445 HW4 第 2(d)iv 题，官方答案 3,150。）"
+    }
+   ]
+  },
+  {
+   "title": "第 9 大题：查询执行与优化（4 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q25",
+     "type": "choice",
+     "points": 2,
+     "prompt": "「查询优化器总能保证生成最优执行计划，因为它会穷举评估所有可能的计划。」这句话对吗？",
+     "choices": [
+      "对",
+      "不对"
+     ],
+     "answer": 1,
+     "explain": "穷举所有计划的枚举代价远超查询本身的执行时间。实际优化器先用启发式规则改写简化（谓词下推、投影裁剪等），再在缩小的空间里用代价模型挑计划，不保证全局最优。（改编自 15-445 HW4 第 3(f) 题，官方答案 False。）"
+    },
+    {
+     "id": "final-q26",
+     "type": "choice",
+     "points": 2,
+     "prompt": "「只要 zone map 保持最新，DBMS 有时可以只查 zone map（一个字都不读表堆 table heap 里的元组）就回答某些查询。」这句话对吗？",
+     "choices": [
+      "对",
+      "不对"
+     ],
+     "answer": 0,
+     "explain": "zone map 记着每个 zone 各属性的最值等摘要。比如求某属性的最小值，直接汇总各 zone 的摘要即可，不用读任何元组。（改编自 15-445 HW4 第 3(a) 题，官方答案 True。）"
+    }
+   ]
+  },
+  {
+   "title": "第 10 大题：事务与两段锁（11 分）",
+   "intro": "四个事务 T1–T4 并发执行，R(·) 是读、W(·) 是写，时间从左到右：\n\n| | t1 | t2 | t3 | t4 | t5 | t6 | t7 | t8 | t9 | t10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| T1 | | | | | R(A) | | R(B) | W(B) | | |\n| T2 | | R(E) | W(E) | | | R(D) | W(C) | | | W(A) |\n| T3 | R(B) | | W(C) | | | W(A) | | | | |\n| T4 | | | R(B) | R(D) | W(D) | | | | | |\n",
+   "questions": [
+    {
+     "id": "final-q27",
+     "type": "multi",
+     "points": 3,
+     "prompt": "关于两段锁与可串行化，下列说法选出所有正确的：",
+     "choices": [
+      "强严格两段锁（strong strict 2PL）下可能出现级联中止（cascading aborts）",
+      "使用两段锁（2PL）能保证调度是冲突可串行化的（conflict-serializable）",
+      "视图可串行化（view-serializable）的调度也一定是冲突可串行化的",
+      "冲突可串行化的调度中仍可能出现脏读（dirty reads）"
+     ],
+     "answers": [
+      1,
+      3
+     ],
+     "explain": "SS2PL 把锁一直持有到提交，别的事务看不到未提交数据 → 不会级联中止；2PL 保证依赖图无环 → 冲突可串行化；存在只视图可串行化、不冲突可串行化的调度（反之才成立）；冲突可串行化只保结果等价，不禁止读未提交数据——若对方中止，读到的就是脏数据。（改编自 15-445 HW5 第 1(a) 题，官方答案：第 ii、iv 条为 True。）"
+    },
+    {
+     "id": "final-q28",
+     "type": "multi",
+     "points": 3,
+     "prompt": "为上面大题引言里的调度画**冲突依赖图（conflict dependency graph）**。下列哪些边会出现在图里？选出全部。",
+     "choices": [
+      "T1 → T2",
+      "T2 → T1",
+      "T3 → T1",
+      "T4 → T1",
+      "T1 → T3",
+      "T2 → T3",
+      "T3 → T2",
+      "T4 → T2",
+      "T1 → T4",
+      "T2 → T4",
+      "T3 → T4",
+      "T4 → T3"
+     ],
+     "answers": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      7
+     ],
+     "explain": "逐数据项找冲突对（同数据、至少一个写、先来后到）：A 上 T1 R(t5) → T3 W(t6) → T2 W(t10)，得 T1→T3、T1→T2、T3→T2；B 上 T3 R(t1)、T4 R(t3) 都在 T1 W(t8) 之前，得 T3→T1、T4→T1；C 上 T3 W(t3) 在 T2 W(t7) 前 → T3→T2（重复）；D 上 T4 W(t5) 在 T2 R(t6) 前 → T4→T2。共 6 条边，其中 T1→T3→T1 成环。（改编自 15-445 HW5 第 1(b) 题，官方答案就是这 6 条边。）"
+    },
+    {
+     "id": "final-q29",
+     "type": "choice",
+     "points": 2,
+     "prompt": "数据库 D 里有表 R（1000 页、每页 100 条记录）和 A（50 页、每页 100 条）；系统在 D、表、页、记录四级支持 S/X/IS/IX/SIX 层级锁，记号如 `X(R17.12)` 表示 R 第 17 页第 12 条记录的排它锁。一个操作要**扫描 R 的第 1–10 页（只读），再修改 R17 页上第 12 条记录**。要在保证正确性的前提下让并发尽可能大，应请求哪组锁？",
+     "choices": [
+      "`IX(D), S(R), X(R17)`",
+      "`SIX(D), IX(R), IX(R17), X(R17.12)`",
+      "`IX(D), IX(R), IX(R1–R10), IX(R17), X(R17.12)`",
+      "`IX(D), SIX(R), IX(R17), X(R17.12)`"
+     ],
+     "answer": 3,
+     "explain": "既要读 R 的一部分页又要写 R 的记录：表级用 SIX(R)（共享 + 意向排它），上级 D 因为有写意图只加 IX，再对 R17 加 IX、对目标记录加 X。B 不需要 S；A、C 拿不到读第 1–10 页所需的共享权限。（改编自 15-445 HW5 第 2(e) 题，官方答案 `IX(D), SIX(R), IX(R17), X(R17.12)`。）"
+    },
+    {
+     "id": "final-q30",
+     "type": "choice",
+     "points": 3,
+     "prompt": "锁管理器用 **Wait-Die** 预防死锁：请求者比持锁者**老** → 等待；比持锁者**年轻** → 自己中止（die）。优先级 T1 > T2 > T3 > T4（越老越高），事务不释放已授予的锁。t1 时刻 T3 拿到 B 的 X 锁；t5 时刻 T3 又拿到另一页 A 的 X 锁；t6 时刻 **T4 请求 B 的 S 锁**。t6 会发生什么？",
+     "choices": [
+      "授予（grant）",
+      "T4 等待（wait）",
+      "T4 中止（die）",
+      "T3 中止"
+     ],
+     "answer": 2,
+     "explain": "B 被 T3 以 X 锁持有；请求者 T4 比 T3 年轻，按 Wait-Die 只能自己中止。（改编自 15-445 HW5 第 1(c)i 题，官方答案 t6 = abort；同表在 Wound-Wait 下 t6 则是授予。）"
+    }
+   ]
+  },
+  {
+   "title": "第 11 大题：恢复与 ARIES 日志（8 分）",
+   "intro": "RusTub 用带模糊检查点（fuzzy checkpoint）的 ARIES 恢复，后台线程随时可能把缓冲池里的脏页刷到磁盘。对象 A、B、C 分别存在三个不同的页里。WAL 记录如下：\n\n| LSN | WAL 记录 |\n|---|---|\n| 1 | `<T1, BEGIN>` |\n| 2 | `<T2, BEGIN>` |\n| 3 | `<T3, BEGIN>` |\n| 4 | `<T3, UPDATE, prev=3, C, 1000→2000>` |\n| 5 | `<T2, UPDATE, prev=2, A, 10→20>` |\n| 6 | `<T2, COMMIT, prev=5>` |\n| 7 | `<T1, UPDATE, prev=1, B, 100→200>` |\n| 8 | `<CHECKPOINT BEGIN>` |\n| 9 | `<T1, UPDATE, prev=7, A, 20→30>` |\n| 10 | `<CHECKPOINT END, ATT={T1,T2,T3}, DPT={C}>` |\n| 11 | `<T3, UPDATE, prev=4, C, 2000→3000>` |\n| 12 | `<T2, TXN-END>` |\n| 13 | `<CHECKPOINT BEGIN>` |\n| 14 | `<T1, COMMIT, prev=9>` |\n| 15 | `<T4, BEGIN>` |\n| 16 | `<CHECKPOINT END, ATT={T1,T3}, DPT={?}>` |\n| 17 | `<T3, COMMIT, prev=11>` |\n| 18 | `<T4, UPDATE, prev=15, B, 200→300>` |\n| 19 | `<T4, UPDATE, prev=18, A, 30→40>` |\n| 20 | `<T4, ABORT, prev=19>` |\n| 21 | `<T4, CLR, prev=20, A, 40→30, undoNext=18>` |",
+   "questions": [
+    {
+     "id": "final-q31",
+     "type": "multi",
+     "points": 3,
+     "prompt": "系统崩溃，重启时 WAL 只有**前 10 条**记录（到 `<CHECKPOINT END, ATT={T1,T2,T3}, DPT={C}>`）。恢复开始前，磁盘上可能存着下列哪些状态？选出全部。",
+     "choices": [
+      "A = 10",
+      "A = 20",
+      "A = 30",
+      "B = 100",
+      "B = 200",
+      "C = 1000",
+      "C = 2000",
+      "C = 3000"
+     ],
+     "answers": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ],
+     "explain": "A 不在检查点的 DPT（={C}）里 → LSN 5 的修改（10→20）已落盘，A=10 不可能；LSN 9（20→30）在检查点后才写，可能还没刷 → A=20 或 A=30。B：LSN 7 改成 200 且不在 DPT → 已落盘，之后没有别的更新 → 只能是 200。C 在 DPT 里 → 可能一次都没刷（1000），也可能刷到 LSN 4（2000）；3000 来自 LSN 11，不在 WAL 里，不可能。（改编自 15-445 HW6 第 1(a) 题，官方答案 A∈{20,30}、B=200、C∈{1000,2000}。）"
+    },
+    {
+     "id": "final-q32",
+     "type": "multi",
+     "points": 3,
+     "prompt": "换一次崩溃：重启时 WAL 完整到 LSN 21，且 LSN 16 的 DPT={C}。按 ARIES 分析阶段，哪些页会被选为需要**重做（redo）**？选出全部。",
+     "choices": [
+      "A",
+      "B",
+      "C",
+      "都不需要"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ],
+     "explain": "重做集合 = DPT 里的页 ∪ 检查点开始（LSN 13）之后被修改过的页。DPT={C} → C 要重做；LSN 18 改了 B、LSN 19（和 21 号 CLR）改了 A → A、B 也要重做。（改编自 15-445 HW6 第 1(c) 题，官方答案 A、B、C。）"
+    },
+    {
+     "id": "final-q33",
+     "type": "text",
+     "points": 2,
+     "prompt": "接上一小问：这次崩溃后需要撤销的只有 T4（T1、T3 已提交，T2 已 TXN-END）。数据库完全恢复后，WAL 里会**新追加**多少条 CLR 记录？只写数字。",
+     "accept": [
+      "1"
+     ],
+     "explain": "崩溃时 T4 的 21 号 CLR 已经撤销了 LSN 19（A 的修改），`undoNext=18` 表示接下来撤销 LSN 18（B 的 200→300）→ 恢复时再追加这 1 条 CLR 就够。（改编自 15-445 HW6 第 1(d)(e) 题，官方答案：撤销 T4，追加 1 条 CLR。）"
+    }
+   ]
+  },
+  {
+   "title": "第 12 大题：分布式与两阶段提交（8 分）",
+   "intro": "分布式事务 T 跑在两阶段提交（2PC）协议上，开了**提前应答（early acknowledgement）优化**。$N_0$ 是协调者，$N_1$、$N_2$、$N_3$ 是参与者，客户端 C 直接和 $N_0$ 通信。协调者对连续三次 `Phase1:PREPARE` 都没应答的节点按死亡处理。已发送的消息：\n\n| 时刻 | 消息 |\n|---|---|\n| 1 | C → N0：`REQUEST:COMMIT` |\n| 2 | N0 → N2：`Phase1:PREPARE` |\n| 3 | N0 → N3：`Phase1:PREPARE` |\n| 4 | N2 → N0：`OK` |\n| 5 | N0 → N1：`Phase1:PREPARE` |\n| 6 | N0 → N1：`Phase1:PREPARE` |\n| 7 | N3 → N0：`OK` |\n| 8 | N0 → N1：`Phase1:PREPARE` |",
+   "questions": [
+    {
+     "id": "final-q34",
+     "type": "multi",
+     "points": 3,
+     "prompt": "**时刻 9** 应该由谁发出下一条消息？选出所有可能的。",
+     "choices": [
+      "C",
+      "N0",
+      "N1",
+      "N2",
+      "N3",
+      "无法确定"
+     ],
+     "answers": [
+      1,
+      2
+     ],
+     "explain": "N1 已经连收三次 PREPARE：若 N1 还活着，下一条消息是 N1 给 N0 的 `OK`/`ABORT` 应答；若 N0 判定 N1 已死，则由 N0 发起并广播中止流程。（改编自 15-445 HW6 第 2(a) 题，官方答案 N0、N1。）"
+    },
+    {
+     "id": "final-q35",
+     "type": "choice",
+     "points": 3,
+     "prompt": "若 $N_0$ 在时刻 9 决定**中止**事务 T，按 2PC 协议应该发生什么？",
+     "choices": [
+      "N0 向所有参与者重发 `Phase1:PREPARE`",
+      "N0 向所有参与者发送 `Phase2:COMMIT`",
+      "N0 只向客户端 C 发送 `ABORT`",
+      "N0 向所有参与者和客户端 C 都发送 `ABORT`"
+     ],
+     "answer": 3,
+     "explain": "2PC 要求所有参与者都回 `OK` 才能提交；决定中止后，协调者必须通知**所有参与者**（N2、N3 已进入准备状态，必须解除），并按提前应答优化同时告知客户端。（改编自 15-445 HW6 第 2(c) 题，官方答案：向所有参与者和客户端发送 ABORT。）"
+    },
+    {
+     "id": "final-q36",
+     "type": "choice",
+     "points": 2,
+     "prompt": "第一阶段所有参与者都回了 `OK`，$N_0$ 随即向所有参与者发出 `Phase2:COMMIT`，但 N1、N3 在收到消息前就宕机了。N1 恢复上线时，事务 T 的状态是？",
+     "choices": [
+      "已提交（committed）",
+      "已中止（aborted）",
+      "无法确定"
+     ],
+     "answer": 0,
+     "explain": "收齐所有 `OK` 的那一刻，提交决定就已经作出；第二阶段消息丢失不改变结局——参与者恢复后会向协调者询问，拿到 `Phase2:COMMIT` 重放提交。（改编自 15-445 HW6 第 2(d) 题，官方答案 committed。）"
+    }
+   ]
+  }
+ ]
+}

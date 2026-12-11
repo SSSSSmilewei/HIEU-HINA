@@ -1,0 +1,84 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "pku-compilers",
+ "id": "lv8-regalloc",
+ "title": "线性扫描寄存器分配",
+ "semester": "fa23",
+ "source": "https://pku-minic.github.io/online-doc/#/",
+ "license": "题目与判题规则改编自官方在线文档（pku-minic/online-doc，文档 v2.0.0，© MaxXing，CC BY-NC-SA 4.0，semester 字段按文档 v2.0.0 对应的 2023 学年填写）；仅供协会内部学习交流，中文题面 海纳协会",
+ "item": "hw-lv8-regalloc",
+ "repoDir": "hw/lv8-regalloc",
+ "intro": "这是把课程里程碑浓缩成的一站内编程题（官方文档的对应章节见题目背景）。四种语言任选其一：编辑器里直接写对应语言的 `main.*`，提交后在沙箱里真实编译运行、逐字节比对输出。测试数据不含超出题面的非法输入。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "lv8-regalloc",
+   "title": "Lv8–9 里程碑：线性扫描寄存器分配",
+   "titleEn": "Lv8-9 Milestone: Linear-Scan Register Allocation",
+   "kind": "io",
+   "languages": [
+    "cpp",
+    "c",
+    "python",
+    "rust"
+   ],
+   "difficulty": "hard",
+   "source": "https://pku-minic.github.io/online-doc/#/",
+   "license": "题目改编自北京大学编译原理实践课程官方文档（pku-minic/online-doc，© MaxXing，CC BY-NC-SA 4.0）的对应章节，由海纳协会改编为输入输出题；测试数据由参考解实跑得出。",
+   "statement": "## 题目背景\n\n官方文档 Lv9+「寄存器分配」一节介绍了把虚拟寄存器映射到有限物理寄存器的经典算法：**线性扫描**（Linear Scan，Poletto & Sarkar 1999）。图着色更优但太慢，线性扫描一趟扫完活跃区间即可，是 JIT（如 LLVM 的贪心寄存器分配前身）与课程后半程优化的基础。\n\n## 题目描述\n\n给定 k 个物理寄存器（编号 `r0` 到 `r{k-1}`）和 n 条**活跃区间**（闭区间 `[start, end]`，按 start 递增给出），按线性扫描算法为每条区间分配寄存器或溢出（spill）。**算法每一步都必须照下面的规则执行，判题逐字节比对输出。**\n\n维护一个**活跃列表 active**（当前占用寄存器的区间，按结束时间升序；结束时并列的按输入 id 升序）。按顺序处理每条区间 i：\n\n1. **到期释放**：把 active 里所有 `end < i.start` 的区间移出 active，并释放它们占用的寄存器。\n2. **分配**：若存在空闲寄存器，把**编号最小**的空闲寄存器分给 i，i 进 active。\n3. **溢出**：若没有空闲寄存器，取 active 里**结束时间最晚**的区间 victim（active 末尾）：\n   - 若 `victim.end > i.end`：victim 被溢出（spill），i 继承 victim 的寄存器并进 active；\n   - 否则：i 自己被溢出（spill），不进 active，active 不变。\n\n## 输入格式\n\n第一行 `k n`（1 ≤ k ≤ 32，1 ≤ n ≤ 1000）；接下来 n 行每行 `id start end`（1 ≤ id ≤ n 互不相同，0 ≤ start ≤ end ≤ 10^9，区间按 start 递增给出，start 相同时按输入顺序）。\n\n## 输出格式\n\n按**输入顺序**输出 n 行：分配到寄存器的行输出 `id -> rX`（X 为寄存器编号）；被溢出的输出 `id -> spill`。\n\n## 样例 1\n\n输入：\n\n```text\n2 3\n1 1 10\n2 2 5\n3 3 8\n```\n\n输出：\n\n```text\n1 -> spill\n2 -> r1\n3 -> r0\n```\n\n样例解释：1 得 r0；2 得 r1；处理 3 时无空闲，victim 是结束最晚的 1（end 10 > 8），1 被溢出、3 继承 r0。\n\n## 提示\n\n区间按 start 有序是线性扫描的前提（输入已保证）；「到期释放」用 active 按 end 有序这一不变量一趟完成；被溢出的 victim 拿不到新寄存器（真实编译器会把它 spill 到栈上，本题只要求标 `spill`）。注意：先释放再分配——同一条新区间可能复用刚释放的低位寄存器。",
+   "statementEn": "## Background\n\nThe \"Register Allocation\" section of Lv9+ in the official documentation introduces the classic algorithm that maps virtual registers onto a finite set of physical registers: **linear scan** (Poletto & Sarkar, 1999). Graph coloring is better but slow; linear scan sweeps the live intervals once, and it underlies JITs (the ancestor of LLVM's greedy allocator) and the course's later optimizations.\n\n## Problem\n\nGiven k physical registers (numbered `r0` through `r{k-1}`) and n **live intervals** (closed intervals `[start, end]`, given in increasing start order), allocate a register to each interval or spill it, following the linear-scan algorithm. **Execute every step exactly as specified; judging is byte-exact.**\n\nMaintain an **active list** (intervals currently holding registers, ordered by increasing end time; ties by increasing input id). Process each interval i in order:\n\n1. **Expire**: remove every interval in active with `end < i.start` from active and free their registers.\n2. **Allocate**: if a register is free, give interval i the **lowest-numbered** free register and add i to active.\n3. **Spill**: if no register is free, let victim be the interval in active with the **latest end time** (the tail of active):\n   - if `victim.end > i.end`: victim is spilled, i inherits victim's register and joins active;\n   - otherwise i itself is spilled (no register) and active is unchanged.\n\n## Input\n\nLine 1: `k n` (1 ≤ k ≤ 32, 1 ≤ n ≤ 1000); then n lines `id start end` (1 ≤ id ≤ n, all distinct; 0 ≤ start ≤ end ≤ 10^9; intervals given in increasing start order, ties in input order).\n\n## Output\n\nn lines in **input order**: `id -> rX` for an allocated register, `id -> spill` for a spilled interval.\n\n## Sample 1\n\nInput:\n\n```text\n2 3\n1 1 10\n2 2 5\n3 3 8\n```\n\nOutput:\n\n```text\n1 -> spill\n2 -> r1\n3 -> r0\n```\n\nExplanation: 1 gets r0; 2 gets r1; when 3 arrives no register is free, victim is 1 (latest end, 10 > 8), so 1 is spilled and 3 inherits r0.\n\n## Hints\n\nIntervals sorted by start are the precondition of linear scan (the input guarantees it); the \"expire\" step is one sweep thanks to the invariant that active is sorted by end; a spilled victim never gets another register (a real compiler would spill it to the stack—here marking `spill` is enough). Remember: expire before allocate—a new interval may reuse a low-numbered register just freed.",
+   "editable": [
+    "main.cpp",
+    "main.c",
+    "main.py",
+    "main.rs"
+   ],
+   "focus": {
+    "file": "main.cpp"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "2 3\n1 1 10\n2 2 5\n3 3 8\n",
+      "output": "1 -> spill\n2 -> r1\n3 -> r0\n"
+     },
+     {
+      "input": "1 2\n1 1 10\n2 2 15\n",
+      "output": "1 -> r0\n2 -> spill\n"
+     },
+     {
+      "input": "4 3\n1 1 2\n2 3 4\n3 5 6\n",
+      "output": "1 -> r0\n2 -> r0\n3 -> r0\n"
+     },
+     {
+      "input": "2 3\n1 1 5\n2 2 8\n3 6 7\n",
+      "output": "1 -> r0\n2 -> r1\n3 -> r0\n"
+     },
+     {
+      "input": "2 3\n1 1 10\n2 2 10\n3 3 4\n",
+      "output": "1 -> r0\n2 -> spill\n3 -> r1\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "Lv9+ 寄存器分配",
+     "href": "/courses/pku-compilers/lesson/adv-reg-alloc"
+    }
+   ],
+   "hints": [
+    "区间已按 start 排好，一趟循环即可；关键是维护 active 的有序性（每次插入后按 (end, id) 重排）。",
+    "释放（expire）要在分配之前做：`end < i.start` 才释放——闭区间端点相等（end == start）说明还活跃，不能释放。空闲寄存器取最小编号。",
+    "溢出分支：比较 active 末尾（结束最晚者）和当前区间的 end；严格大于才踢它（`>`，等于时当前者自己 spill）。"
+   ],
+   "explain": "线性扫描的三个不变量：区间按 start 有序、active 按 end 有序、寄存器分配取最小编号空闲者。它与图着色的差别在溢出决策的局部性——只看当前区间和 active 的末端。真实实现（如官方文档推荐你阅读的 LLVM regalloc）还有溢出权重（spill weight）、活跃区间拆分等改进。",
+   "tags": [
+    "寄存器分配"
+   ]
+  }
+ ]
+}

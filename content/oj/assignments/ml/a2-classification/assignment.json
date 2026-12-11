@@ -1,0 +1,216 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "ml",
+  "id": "a2-classification",
+  "title": "作业 2：逻辑回归与正则化",
+  "semester": "sp22",
+  "language": "zh",
+  "source": "https://www.coursera.org/learn/machine-learning",
+  "license": "题目改编自 Andrew Ng《Machine Learning Specialization》官方编程练习（DeepLearning.AI & Stanford Online，Coursera）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "c1-a2",
+  "repoDir": "assignment/a2",
+  "intro": "对应官方子课 1 第三周编程练习：sigmoid 与决策边界、逻辑回归的交叉熵损失与梯度下降、L2 正则化逻辑回归（官方的微芯片合格率判定数据集），见[讲义 3：逻辑回归](/courses/ml/learn/logistic-regression)。浮点结果按 $10^{-6}$ 容差判题（第 1 题按 4 位小数、第 2–3 题按 6 位小数，由骨架 `main()` 统一格式化）。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "sigmoid-decision-boundary",
+      "title": "第 1 题：Sigmoid、决策边界与类别预测",
+      "titleEn": "Task 1: Sigmoid, Decision Boundary and Class Prediction",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "statement": "实现 sigmoid 与逻辑回归的预测规则（官方子课 1 第三周，见[讲义 3：逻辑回归](/courses/ml/learn/logistic-regression)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`n` —— 特征数；\n- 第 2 行：`n` 个浮点数（权重 $w$）+ 1 个浮点数（偏置 $b$）；\n- 第 3 行：`Q` —— 查询数；接下来 `Q` 行：每行 `n` 个浮点数（特征向量）。\n\n**输出**（每个查询一行，空格分隔三个数）：\n\n1. 线性得分 $z = w \\cdot x + b$（4 位小数）；\n2. $\\mathrm{sigmoid}(z)$（4 位小数）；\n3. 预测类别：$\\mathrm{sigmoid}(z) \\ge 0.5$ 输出 1，否则 0。\n\n**注意**：$\\mathrm{sigmoid}(z) \\ge 0.5 \\Leftrightarrow z \\ge 0$，所以决策边界就是 $w\\cdot x + b = 0$。",
+      "statementEn": "Implement the sigmoid and the logistic-regression prediction rule (Course 1, Week 3; see [Lecture 3: Logistic Regression](/courses/ml/learn/logistic-regression)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `n` — number of features;\n- Line 2: `n` floats (weights $w$) + one float (bias $b$);\n- Line 3: `Q` — number of queries; then `Q` rows of `n` floats each (feature vectors).\n\n**Output** (one line per query, three space-separated numbers):\n\n1. the linear score $z = w \\cdot x + b$ (4 decimal places);\n2. $\\mathrm{sigmoid}(z)$ (4 decimal places);\n3. the predicted class: 1 if $\\mathrm{sigmoid}(z) \\ge 0.5$, else 0.\n\n**Note**: $\\mathrm{sigmoid}(z) \\ge 0.5 \\Leftrightarrow z \\ge 0$, so the decision boundary is exactly $w\\cdot x + b = 0$.",
+      "editable": [
+        "sigmoid.py"
+      ],
+      "focus": {
+        "file": "sigmoid.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "2\n1.0 -1.0 0.0\n3\n1.0 1.0\n2.0 0.0\n0.5 0.5\n",
+            "output": "0.0000 0.5000 1\n2.0000 0.8808 1\n0.0000 0.5000 1\n",
+            "hidden": false
+          },
+          {
+            "input": "3\n0.5 0.5 0.5 -1.0\n4\n2.0 0.0 0.0\n0.0 2.0 0.0\n0.0 0.0 2.0\n1.0 1.0 1.0\n",
+            "output": "0.0000 0.5000 1\n0.0000 0.5000 1\n0.0000 0.5000 1\n0.5000 0.6225 1\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 3：逻辑回归与正则化",
+          "href": "/courses/ml/learn/logistic-regression"
+        }
+      ],
+      "hints": [
+        "math.exp(-z) 对正负 z 都安全，不用特殊处理。",
+        "预测规则是 p >= 0.5 取 1——边界上的点算正类。",
+        "三个输出用一行、空格分隔，顺序 z、p、类别。"
+      ],
+      "tags": [
+        "sigmoid",
+        "逻辑回归",
+        "决策边界"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "logistic-regression-gd",
+      "title": "第 2 题：逻辑回归的交叉熵与梯度下降",
+      "titleEn": "Task 2: Logistic Regression Cross-Entropy and Gradient Descent",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现逻辑回归：交叉熵损失与梯度下降（官方子课 1 第三周 `compute_cost` / `compute_gradient` lab，见[讲义 3](/courses/ml/learn/logistic-regression)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n`；`m` 行特征（`n` 个数）；再 `m` 个 0/1 标签 $y$；\n- 最后：`w_1 … w_n b alpha iters`（$\\text{iters} \\le 500$）。\n\n**输出**（保留 6 位小数）：第 1 行 $w$；第 2 行 $b$；第 3 行最终交叉熵 $J$。\n\n**公式**：$J = -\\dfrac{1}{m}\\sum \\left[y_i\\log f_i + (1-y_i)\\log(1-f_i)\\right]$，$f_i = \\mathrm{sigmoid}(w\\cdot x_i+b)$；梯度 $\\dfrac{\\partial J}{\\partial w_j} = \\dfrac{1}{m}\\sum (f_i-y_i)x_{ij}$、$\\dfrac{\\partial J}{\\partial b} = \\dfrac{1}{m}\\sum (f_i-y_i)$。",
+      "statementEn": "Implement logistic regression: cross-entropy loss and gradient descent (the `compute_cost` / `compute_gradient` lab of Course 1, Week 3; see [Lecture 3](/courses/ml/learn/logistic-regression)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n`; then `m` feature rows (`n` numbers); then `m` 0/1 labels $y$;\n- Finally: `w_1 … w_n b alpha iters` ($\\text{iters} \\le 500$).\n\n**Output** (6 decimal places): line 1 $w$; line 2 $b$; line 3 the final cross-entropy $J$.\n\n**Formulas**: $J = -\\dfrac{1}{m}\\sum \\left[y_i\\log f_i + (1-y_i)\\log(1-f_i)\\right]$ with $f_i = \\mathrm{sigmoid}(w\\cdot x_i+b)$; gradients $\\dfrac{\\partial J}{\\partial w_j} = \\dfrac{1}{m}\\sum (f_i-y_i)x_{ij}$ and $\\dfrac{\\partial J}{\\partial b} = \\dfrac{1}{m}\\sum (f_i-y_i)$.",
+      "editable": [
+        "logreg.py"
+      ],
+      "focus": {
+        "file": "logreg.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 2\n1.0 1.0\n2.0 1.0\n1.0 2.0\n2.0 2.0\n0 0 1 1\n0.0 0.0 0.0 0.5 100\n",
+            "output": "-1.509234 3.363631\n-2.498953\n0.214145\n",
+            "hidden": false
+          },
+          {
+            "input": "3 1\n1.0 2.0 3.0\n0 0 1\n0.0 0.0 0.3 200\n",
+            "output": "1.869845\n-4.513594\n0.245432\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 3：逻辑回归与正则化",
+          "href": "/courses/ml/learn/logistic-regression"
+        }
+      ],
+      "hints": [
+        "交叉熵的梯度形式和线性回归几乎一样，只是误差换成 (f − y)。",
+        "log 里的 f 是 sigmoid 输出（0 到 1），数据保证不会取到 0 或 1 的边界。",
+        "损失别忘了最前面的负号和 1/m。"
+      ],
+      "tags": [
+        "逻辑回归",
+        "交叉熵",
+        "梯度下降"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "regularized-logistic",
+      "title": "第 3 题：L2 正则化逻辑回归",
+      "titleEn": "Task 3: L2-Regularized Logistic Regression",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现带 L2 正则化的逻辑回归（官方第三周的正则化 lab——微芯片合格率数据集的正则化版本，见[讲义 3](/courses/ml/learn/logistic-regression)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n lam` —— 样本数、特征数、正则强度 $\\lambda$；\n- `m` 行特征；再 `m` 个 0/1 标签；\n- 最后：`w_1 … w_n b alpha iters`（$\\text{iters} \\le 500$）。\n\n**输出**（保留 6 位小数）：第 1 行 $w$；第 2 行 $b$；第 3 行最终正则化损失。\n\n**公式**：在上一题基础上加正则项——损失 $J = J_{\\text{CE}} + \\dfrac{\\lambda}{2m}\\sum w_j^2$；梯度 $\\dfrac{\\partial J}{\\partial w_j} = \\dfrac{1}{m}\\sum (f_i-y_i)x_{ij} + \\dfrac{\\lambda}{m}w_j$；**偏置 $b$ 不参与正则化**。",
+      "statementEn": "Implement L2-regularized logistic regression (the regularized lab of Course 1, Week 3 — the regularized version of the microchip-quality dataset; see [Lecture 3](/courses/ml/learn/logistic-regression)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n lam` — samples, features, regularization strength $\\lambda$;\n- `m` feature rows; then `m` 0/1 labels;\n- Finally: `w_1 … w_n b alpha iters` ($\\text{iters} \\le 500$).\n\n**Output** (6 decimal places): line 1 $w$; line 2 $b$; line 3 the final regularized loss.\n\n**Formulas**: on top of Task 2, add the regularization term — loss $J = J_{\\text{CE}} + \\dfrac{\\lambda}{2m}\\sum w_j^2$; gradient $\\dfrac{\\partial J}{\\partial w_j} = \\dfrac{1}{m}\\sum (f_i-y_i)x_{ij} + \\dfrac{\\lambda}{m}w_j$; **the bias $b$ is never regularized**.",
+      "editable": [
+        "reglog.py"
+      ],
+      "focus": {
+        "file": "reglog.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 2 1.0\n1.0 1.0\n2.0 1.0\n1.0 2.0\n2.0 2.0\n0 0 1 1\n0.0 0.0 0.0 0.5 100\n",
+            "output": "-0.030527 0.771616\n-1.089404\n0.593363\n",
+            "hidden": false
+          },
+          {
+            "input": "3 1 0.5\n1.0 2.0 3.0\n0 0 1\n0.5 0.0 0.3 150\n",
+            "output": "0.957479\n-2.624658\n0.459669\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 3：逻辑回归与正则化",
+          "href": "/courses/ml/learn/logistic-regression"
+        }
+      ],
+      "hints": [
+        "正则项只加在 w 上，b 的梯度与上一题完全一样。",
+        "损失里的正则项系数是 λ/(2m)，梯度里是 λ/m——求导后 2 和 1/2 约掉了。",
+        "λ=0 时应退化为上一题的答案（自检用）。"
+      ],
+      "tags": [
+        "正则化",
+        "逻辑回归",
+        "过拟合"
+      ]
+    }
+  ]
+}

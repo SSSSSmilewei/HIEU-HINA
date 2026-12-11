@@ -1,0 +1,353 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-592a",
+  "title": "PawnChess",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/592/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nGalois 是 Byteforces 中最强的国际象棋选手之一。他甚至发明了一种新的国际象棋变体，命名为「PawnChess」。\n\n这种新游戏在一个 $8$ 行 $8$ 列的棋盘上进行。每局开始时，会在棋盘上放置一些黑卒和白卒。黑卒和白卒的数量不一定相等。\n\n让我们用整数 $1$ 到 $8$ 给所有的行和列编号。行数从上到下计数，列数从左到右计数。我们用 $ (r,c) $ 表示第 $r$ 行第 $c$ 列的格子。\n\n游戏由两位选手 A 和 B 参与。A 方执白卒，B 方执黑卒。A 方的目标是让任意一个白卒到达第 $1$ 行，B 方的目标则是让任意一个黑卒到达第 $8$ 行。一旦有任意一方完成目标，游戏立即结束，该方获胜。\n\nA 方先手，然后两人轮流行动。每一回合，A 方必须选择恰好一个白卒向上移动一步，B 方则必须选择恰好一个黑卒向下移动一步。只有当目标格为空时才能进行移动。保证对于游戏的任意情况，任意一方至少总有一枚卒可以移动。\n\n向上移动表示将位于 $(r,c)$ 的卒移动到 $(r-1,c)$，向下移动则是将位于 $(r,c)$ 的卒移动到 $(r+1,c)$。目标格必须是空的，即没有任何颜色的卒占据。\n\n给定棋盘的初始状态，若双方都采用最优策略，判断谁将获胜。注意，因为保证了任意情况双方都能进行移动，一定会有一方获胜。\n\n### 输入格式\n\n输入包含 $8$ 行，每行包含 $8$ 个字符，描述棋盘状态。字符 'B' 表示黑卒，'W' 表示白卒，'.' 表示空格。\n\n保证第一行没有白卒，第八行没有黑卒。\n\n### 输出格式\n\n如果 A 方获胜，输出 'A'；如果 B 方获胜，输出 'B'。保证对于给定的棋盘总有一方能获胜。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n........\n........\n.B....B.\n....W...\n........\n..W.....\n........\n........\n\n输出：\nA\n```\n\n**样例 2**\n\n```text\n输入：\n..B.....\n..W.....\n......B.\n........\n.....W..\n......B.\n........\n........\n\n输出：\nB\n```\n\n### 说明/提示\n\n在第一个样例中，A 方只需 3 步即可让位于 $(4,5)$ 的卒到达第 $1$ 行。而 B 方的任意一枚卒至少需要 5 步才能到达第 $8$ 行，因此 A 方获胜。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "........\n........\n.B....B.\n....W...\n........\n..W.....\n........\n........",
+        "output": "A",
+        "hidden": false
+      },
+      {
+        "input": "..B.....\n..W.....\n......B.\n........\n.....W..\n......B.\n........\n........",
+        "output": "B",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Galois is one of the strongest chess players of Byteforces. He has even invented a new variant of chess, which he named «PawnChess».\n\nThis new game is played on a board consisting of 8 rows and 8 columns. At the beginning of every game some black and white pawns are placed on the board. The number of black pawns placed is not necessarily equal to the number of white pawns placed.\n\nLets enumerate rows and columns with integers from 1 to 8. Rows are numbered from top to bottom, while columns are numbered from left to right. Now we denote as (r, c) the cell located at the row r and at the column c.\n\nThere are always two players A and B playing the game. Player A plays with white pawns, while player B plays with black ones. The goal of player A is to put any of his pawns to the row 1, while player B tries to put any of his pawns to the row 8. As soon as any of the players completes his goal the game finishes immediately and the succeeded player is declared a winner.\n\nPlayer A moves first and then they alternate turns. On his move player A must choose exactly one white pawn and move it one step upward and player B (at his turn) must choose exactly one black pawn and move it one step down. Any move is possible only if the targeted cell is empty. It's guaranteed that for any scenario of the game there will always be at least one move available for any of the players.\n\nMoving upward means that the pawn located in (r, c) will go to the cell (r - 1, c), while moving down means the pawn located in (r, c) will go to the cell (r + 1, c). Again, the corresponding cell must be empty, i.e. not occupied by any other pawn of any color.\n\nGiven the initial disposition of the board, determine who wins the game if both players play optimally. Note that there will always be a winner due to the restriction that for any game scenario both players will have some moves available.\n\n### Input\n\nThe input consists of the board description given in eight lines, each line contains eight characters. Character 'B' is used to denote a black pawn, and character 'W' represents a white pawn. Empty cell is marked with '.'.\n\nIt's guaranteed that there will not be white pawns on the first row neither black pawns on the last row.\n\n### Output\n\nPrint 'A' if player A wins the game on the given board, and 'B' if player B will claim the victory. Again, it's guaranteed that there will always be a winner on the given board.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n........\n........\n.B....B.\n....W...\n........\n..W.....\n........\n........\n\nOutput:\nA\n```\n\n**Example 2**\n\n```text\nInput:\n..B.....\n..W.....\n......B.\n........\n.....W..\n......B.\n........\n........\n\nOutput:\nB\n```\n\n### Note\n\nIn the first sample player A is able to complete his goal in 3 steps by always moving a pawn initially located at (4, 5). Player B needs at least 5 steps for any of his pawns to reach the row 8. Hence, player A will be the winner.\n"
+}

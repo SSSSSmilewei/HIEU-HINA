@@ -1,0 +1,244 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-569a",
+  "title": "Music",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/569/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1500,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n小 Lesha 喜欢用智能手机听音乐。但他的手机内存不大，所以他会在著名的社交网络 InTalk 上听他最喜欢的歌曲。\n\n不幸的是，在叶卡捷琳诺扎沃茨克市，网速不是很快，歌曲下载需要很长时间。但 Lesha 很没有耐心。歌曲的总时长为 $T$ 秒。Lesha 会先下载并播放歌曲的前 $S$ 秒。当播放进度到达还未下载的位置时，Lesha 会立即从头开始播放（已下载的部分依然保留，下载也从当前位置继续），如此反复，直到整首歌下载完成并播放到最后。对于 $q$ 秒的现实时间，互联网能下载 $q-1$ 秒的音轨。\n\n请告诉 Lesha，在整个过程中，他总共会播放几次这首歌（包括第一次开始播放）。\n\n### 输入格式\n\n一行包含三个整数 $T,S,q$（$2 \\leq q \\leq 10^{4}$，$1 \\leq S < T \\leq 10^{5}$）。\n\n### 输出格式\n\n输出一个整数，表示 Lesha 总共会播放这首歌的次数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 2 2\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n5 4 7\n\n输出：\n1\n```\n\n**样例 3**\n\n```text\n输入：\n6 2 3\n\n输出：\n1\n```\n\n### 说明/提示\n\n在第一个样例中，歌曲播放速度比下载速度快，因此在前四秒内 Lesha 就会播放到未下载的地方并重新开始。再过两秒，歌曲就全部下载完成，因此 Lesha 总共播放了两次。\n\n在第二个样例中，歌曲几乎已经下载完成，Lesha 只会播放一次。\n\n在第三个样例中，下载刚好完成且播放到最后，歌曲不会被重新播放。请注意，这种情况下不会重新开始播放。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 2 2",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "5 4 7",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "6 2 3",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Little Lesha loves listening to music via his smartphone. But the smartphone doesn't have much memory, so Lesha listens to his favorite songs in a well-known social network InTalk.\n\nUnfortunately, internet is not that fast in the city of Ekaterinozavodsk and the song takes a lot of time to download. But Lesha is quite impatient. The song's duration is T seconds. Lesha downloads the first S seconds of the song and plays it. When the playback reaches the point that has not yet been downloaded, Lesha immediately plays the song from the start (the loaded part of the song stays in his phone, and the download is continued from the same place), and it happens until the song is downloaded completely and Lesha listens to it to the end. For q seconds of real time the Internet allows you to download q - 1 seconds of the track.\n\nTell Lesha, for how many times he will start the song, including the very first start.\n\n### Input\n\nThe single line contains three integers T, S, q (2 ≤ q ≤ 104, 1 ≤ S < T ≤ 105).\n\n### Output\n\nPrint a single integer — the number of times the song will be restarted.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 2 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5 4 7\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n6 2 3\n\nOutput:\n1\n```\n\n### Note\n\nIn the first test, the song is played twice faster than it is downloaded, which means that during four first seconds Lesha reaches the moment that has not been downloaded, and starts the song again. After another two seconds, the song is downloaded completely, and thus, Lesha starts the song twice.\n\nIn the second test, the song is almost downloaded, and Lesha will start it only once.\n\nIn the third sample test the download finishes and Lesha finishes listening at the same moment. Note that song isn't restarted in this case.\n"
+}

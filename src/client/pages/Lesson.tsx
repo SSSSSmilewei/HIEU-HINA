@@ -7,8 +7,9 @@ import type { Item } from "../../shared/package";
 import { PinBoard } from "../components/Pins";
 import { Prose, Toc, type TocItem } from "../components/Prose";
 import { useCourse } from "../courseData";
+import { useContentLang } from "../bilingual";
 import { Icon } from "../icons";
-import { isLocalSlug, loadPage, locate } from "../library";
+import { isLocalSlug, loadPage, loadPageEn, locate } from "../library";
 import { PracticeList } from "../practice/Practice";
 import { Link } from "../router";
 import { Empty, ErrorBox, Skeleton, useTitle } from "../ui";
@@ -18,7 +19,10 @@ export function LessonPage({ slug, page }: { slug: string; page: string }) {
   const { pkg, pkgError, state, toggle, solve, reload } = useCourse(slug);
   const at = pkg ? locate(pkg, page) : undefined;
   const item = at?.item;
-  const pageTitle = item?.pages.find((p) => p.id === at?.pageId)?.title;
+  const curPage = item?.pages.find((p) => p.id === at?.pageId);
+  const pageTitle = curPage?.title;
+  const hasEn = !!(curPage?.hasEn || curPage?.bodyEn !== undefined);
+  const [lang, setLang] = useContentLang();
   useTitle(item ? (pageTitle && pageTitle !== item.title ? `${item.title} · ${pageTitle}` : item.title) : "讲义");
   const [toc, setToc] = useState<TocItem[]>([]);
   const tabs = useRef<HTMLElement>(null);
@@ -30,6 +34,10 @@ export function LessonPage({ slug, page }: { slug: string; page: string }) {
   const [panelHost, setPanelHost] = useState<HTMLElement | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const source = useMemo(() => (pkg && at?.pageId ? () => loadPage(slug, pkg, at.pageId as string) : null), [pkg, slug, at?.pageId]);
+  const sourceEn = useMemo(
+    () => (pkg && at?.pageId && hasEn ? () => loadPageEn(slug, pkg, at.pageId as string) : null),
+    [pkg, slug, at?.pageId, hasEn],
+  );
   // 有作业台（OJ 作业）的条目，判题都走作业台，旧的浏览器练手题不再显示
   const oj = useHasAssignment(slug, item?.id ?? "");
   // 视频（故事 3.6）：课程包里的视频源加上管理员加的；可以和讲义并排看
@@ -88,7 +96,18 @@ export function LessonPage({ slug, page }: { slug: string; page: string }) {
         </span>
         <div className="lesson-title-row">
           <h1 className="h1">{item.title}</h1>
-          <span ref={setToolHost} />
+          <span className="lesson-tools">
+            {hasEn && (
+              <span className="lang-switch" role="group" aria-label="讲义语言">
+                {([["zh", "中文"], ["en", "英文"], ["both", "对照"]] as const).map(([v, label]) => (
+                  <button key={v} type="button" className={`lang-btn${lang === v ? " on" : ""}`} onClick={() => setLang(v)} aria-pressed={lang === v}>
+                    {label}
+                  </button>
+                ))}
+              </span>
+            )}
+            <span ref={setToolHost} />
+          </span>
         </div>
       </header>
 
@@ -111,7 +130,7 @@ export function LessonPage({ slug, page }: { slug: string; page: string }) {
           {!sideVideo && player}
           {source && (
             <article key={page}>
-              <Prose source={source} onToc={onToc} dropTitle />
+              <Prose source={source} sourceEn={sourceEn} lang={lang} onToc={onToc} dropTitle />
             </article>
           )}
           <Resources item={item} />

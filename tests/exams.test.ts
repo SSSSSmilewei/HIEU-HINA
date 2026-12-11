@@ -88,7 +88,8 @@ describe("测验格式", () => {
   });
 
   test("每场测验用自己的标准答案作答，不需要判题服务的题全部满分（防止答案录错）", () => {
-    expect([...EXAMS.keys()]).toEqual(["cs61a-fa25-mt1", "cs61a-fa25-mt2", "cs61a-fa25-final"]);
+    expect(EXAMS.size).toBe(42);
+    for (const id of ["cs61a-fa25-mt1", "cs61a-fa25-mt2", "cs61a-fa25-final"]) expect(EXAMS.has(id)).toBe(true);
     for (const e of EXAMS.values())
       for (const s of e.sections)
         for (const q of s.questions) {

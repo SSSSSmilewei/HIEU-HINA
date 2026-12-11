@@ -1,0 +1,43 @@
+[
+  {
+    "id": "lec19-q1",
+    "type": "choice",
+    "prompt": "序列 $x[n]$ 的频谱 $X(e^{j\\omega})$ 带限于 $|\\omega|\\le\\Omega_M=3\\pi/10$。用周期为 $N$ 的冲激串对它采样后，要以理想低通精确重建，最大可取的整数 $N$ 是多少？（改编自官方习题 P19.3）",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$10$"
+    ],
+    "answer": 1,
+    "explain": "无混叠要求 $\\pi/N>\\Omega_M=3\\pi/10$，即 $N<10/3$，最大整数 $N=3$（终端实算：$\\pi/3\\approx1.047>0.9425$，而 $\\pi/4\\approx0.785<0.9425$）。此时低通截止须取在 $3\\pi/10$ 与 $\\pi/3$ 之间、增益为 $N$。",
+    "origin": "official"
+  },
+  {
+    "id": "lec19-q2",
+    "type": "choice",
+    "prompt": "由 $x[n]$ 构造 $x_e[n]$：$n$ 为偶数时 $x_e[n]=x[n/2]$，$n$ 为奇数时 $x_e[n]=0$（即插零升采样）。用 $X(e^{j\\omega})$ 表示 $X_e(e^{j\\omega})$ 是什么？（改编自官方习题 P19.2）",
+    "options": [
+      "$X_e(e^{j\\omega})=X(e^{j2\\omega})$",
+      "$X_e(e^{j\\omega})=X(e^{j\\omega/2})$",
+      "$X_e(e^{j\\omega})=\\frac{1}{2}X(e^{j2\\omega})$",
+      "$X_e(e^{j\\omega})=X(e^{j\\omega})$"
+    ],
+    "answer": 0,
+    "explain": "按定义直接求和：$X_e(e^{j\\omega})=\\sum_n x_e[n]e^{-j\\omega n}=\\sum_k x[k]e^{-j\\omega 2k}=X(e^{j2\\omega})$——频谱被压缩一倍。终端数值验证：取 $x[n]=0.6^n u[n]$，在 $\\Omega=0.3,0.8,1.4$ 处直接计算的 $X_e$ 与 $X(e^{j2\\Omega})$ 之差为 $0$。",
+    "origin": "official"
+  },
+  {
+    "id": "lec19-q3",
+    "type": "text",
+    "prompt": "对连续时间信号 $x(t)$ 先以采样周期 $T=1$ ms 做 C/D 转换，再按 $y[n]=x[3n]$ 做 3:1 抽取。若把整个系统等效为一次单独的 C/D 转换，等效采样周期 $T_1$ 是多少毫秒？（只填数字，可带单位）（改编自官方习题 P19.4）",
+    "answer": [
+      "3 ms",
+      "3ms",
+      "3 毫秒",
+      "3"
+    ],
+    "explain": "抽取只保留每第 3 个样本，等效于当初直接按 $3T=3$ ms 的采样周期采样（终端实算：$3\\times1=3$）。一般地，抽取比 $M$ 与采样周期相乘：$T_1=MT$；反之若先经离散低通限带到 $\\pi/M$ 再抽取，就不会混叠。",
+    "origin": "official"
+  }
+]

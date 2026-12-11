@@ -1,7 +1,8 @@
 import { z } from "zod/v4";
+export type { Language } from "./ojMeta";
 
 /**
- * OJ 题目与作业包格式（PRD：docs/prd/hiana-oj-v2.md，故事 1.1）。
+ * OJ 题目与作业包格式（需求：docs/workspace.md、docs/practice.md）。
  *
  * - hiana-problem@1：一道题。课程作业里的题和独立刷题区的题用同一种格式。
  * - hiana-assignment@1：一份课程作业（如 CS61A lab01），带起始代码文件树和若干道题。
@@ -20,18 +21,7 @@ export const ASSIGNMENT_FORMAT = "hiana-assignment@1";
 export const PROBLEM_KINDS = ["function", "io", "project", "wwpd", "envdiagram", "scheme", "sql", "writetests", "fixbug"] as const;
 export type ProblemKind = (typeof PROBLEM_KINDS)[number];
 
-export const LANGUAGES = ["python", "c", "cpp", "java", "sql", "scheme"] as const;
-export type Language = (typeof LANGUAGES)[number];
-
-export const LANGUAGE_LABEL: Record<Language, string> = {
-  python: "Python 3",
-  c: "C (gcc, C17)",
-  cpp: "C++ (g++, C++17)",
-  java: "Java 17",
-  sql: "SQLite",
-  scheme: "Scheme",
-};
-
+export const LANGUAGES = ["python", "c", "cpp", "java", "sql", "scheme", "rust", "go", "typescript", "lua", "ruby", "php", "pascal", "fortran", "haskell", "nasm", "riscv", "ocaml", "perl", "bash"] as const;
 export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
 
 /** 判题默认限制 */
@@ -59,20 +49,93 @@ const Knowledge = z.object({
  * 一道题对应几个 ok 问题时用空格隔开，用例按顺序合在一起判。
  */
 const OkTests = z.object({ kind: z.literal("ok"), question: z.string().regex(/^[\w.-]+( [\w.-]+)*$/).max(200) });
-/** 输入输出用例：hidden 的用例只在「提交」时跑，结果只显示序号 */
-const IoCase = z.object({ input: z.string().max(1_000_000), output: z.string().max(1_000_000), hidden: z.boolean().default(false) });
+/** 输入输出用例：hidden 的用例只在「提交」时跑，结果只显示序号。
+ *  上限 1 MiB 与判题沙箱的输出收集上限对齐（故事 10.2：CF 官方用例按此筛选）。 */
+const IoCase = z.object({ input: z.string().max(1_048_576), output: z.string().max(1_048_576), hidden: z.boolean().default(false) });
+/** 特判（故事 10.2，PRD 决定 33）：不写就是普通比较（exact / unordered）。
+ *  float：输出的每个数字按容差比较（默认 1e-6，题目可覆盖）；token 完全相同的按普通比较。
+ *  testlib：把 input / expected / actual 三个文件交给题目自带的 testlib checker（files/ 里的 .cpp，
+ *  判题服务编译一次缓存复用），退出码 0 算 AC——结果分类仍是 AC/WA，协议不变（力刻式口径）。 */
+const IoChecker = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("float"), epsilon: z.number().positive().max(1).default(1e-6) }),
+  z.object({ kind: z.literal("testlib"), path: relPath, timeMs: z.number().int().min(100).max(20_000).default(10_000) }),
+]);
 const IoTests = z.object({
   kind: z.literal("io"),
   cases: z.array(IoCase).min(1).max(200),
-  /** exact：逐字节（忽略行尾空白和末尾空行）；unordered：行的顺序无关（SQL 常用） */
-  compare: z.enum(["exact", "unordered"]).default("exact"),
+  /** exact：逐字节（忽略行尾空白和末尾空行）；unordered：行的顺序无关（SQL 常用）；
+   *  ci：忽略大小写（题面写明「大小写任意」的题，2026-12-06 评审修复） */
+  compare: z.enum(["exact", "unordered", "ci"]).default("exact"),
+  /** 特判 */
+  checker: IoChecker.optional(),
 });
 /**
  * 环境图：判题服务在沙箱里实际运行 code，记下程序结束时的全部帧（帧名、父帧、绑定、返回值），
  * 和学员填的逐帧比对。每一帧一个用例，全局帧是第 1 个。
  */
 const EnvTests = z.object({ kind: z.literal("envdiagram"), code: z.string().min(1).max(20_000) });
-export const TestSpec = z.discriminatedUnion("kind", [OkTests, IoTests, EnvTests]);
+/**
+ * JUnit 测试（CS61B 的 Java 作业）：classes 是作业起始文件里官方自带的测试类名（不含包名），
+ * 按官方题拆开判时可以只挑测试类里的一个方法，写成 类名#方法名（一道官方题 = 一组测试方法）。
+ * 判题服务把学员代码和官方测试类一起编译、在沙箱里真跑，一个 @Test 方法算一个用例；
+ * 用例数量在判题时才知道，公开版和判题服务拿到的内容一样。
+ */
+const JUnitTests = z.object({
+  kind: z.literal("junit"),
+  classes: z.array(z.string().regex(/^[A-Za-z_][A-Za-z0-9_.]*(#[A-Za-z_][A-Za-z0-9_]*)?$/, "测试类名（带包名写全，如 hashmap.TestMyHashMap）；按方法筛写成 类名#方法名").max(100)).min(1).max(10),
+});
+/**
+ * CS61C 的 RISC-V 汇编题：在沙箱里用官方 Venus 模拟器（Java 程序，judge/jars/venus.jar，
+ *  61c.8d3e7f0）运行 entry 指定的 .s 文件。entry 是学员要改的文件，或官方测试文件
+ * （它 .import 学员的文件，如 lab03 的 ex4_discrete_fn_tester.s）。
+ * 通过 = 程序正常结束（退出码 0）且标准输出和期望一致；期望由参考解在沙箱里实跑得出。
+ * cc 开启官方调用约定检查器（venus -cc，CS61C lab04 的官方判法）：有调用约定违规时
+ * Venus 退出码非 0，官方违规报告进 stderr，判 WA 并把报告带给学员。
+ * maxSteps 是 Venus 的步数上限（-ms，官方防死循环的同一机制）：Venus 每步留约 15 KB 状态，
+ * 官方默认 50 万步要 3 GB 内存，沙箱会先内存超限；正常实验程序用不到 1000 步，默认 2 万步
+ * 余量 20 倍，死循环会以官方的「max allowed steps」报错终止。
+ */
+const VenusTests = z.object({
+  kind: z.literal("venus"),
+  entry: relPath,
+  cc: z.boolean().default(false),
+  output: z.string().max(1_048_576),
+  compare: z.enum(["exact", "ci"]).default("exact"),
+  maxSteps: z.number().int().min(1_000).max(100_000).default(20_000),
+});
+/**
+ * C 作业的官方测试（CS61C lab02：官方 test_*.c / ex*_test.c 带自己的 main）：
+ * 官方测试文件（只读）和学员可改的 .c 文件用 gcc 一起编译运行，cflags 是官方要求的编译选项
+ * （如 lab02 ex1 的 -Werror：警告算编译错误）。
+ * 通过 = 退出码 0 且每个用例的标准输出和期望一致（期望由参考解实跑得出）。
+ * args：程序要带的官方命令行参数（如 snek 官方支持的 --stdin 模式）。
+ * compare: "contains"：官方测试是累积式、逐步打印「某某 tests passed」时用——
+ * 期望写「通过行」，输出里包含它就算过；前面的测试没过，官方测试就停了，到不了这行。
+ */
+const CTestCase = IoCase.extend({ args: z.array(z.string().min(1).max(100)).max(10).default([]) });
+const CTestTests = z.object({
+  kind: z.literal("ctest"),
+  testFiles: z.array(relPath).max(10).default([]),
+  /** 从编译清单里去掉的文件（如 snek 官方单元测试二进制不含带 main 的 snake.c） */
+  exclude: z.array(relPath).max(10).default([]),
+  cflags: z.array(z.string().min(1).max(100)).max(20).default([]),
+  cases: z.array(CTestCase).min(1).max(200),
+  compare: z.enum(["exact", "unordered", "ci", "contains"]).default("exact"),
+});
+/**
+ * 官方测试脚本题（CS61C proj2 CS61Classify：官方 Python 单元测试在沙箱里跑学员的 RISC-V）：
+ * command 是官方测试命令（工作目录 /w），venus 填官方框架约定的 venus.jar 路径
+ * （如 tools/venus.jar，判题把缓存里的官方 jar 放到那里）。官方测试自己说了算：
+ * 退出码 0 算 AC，非 0 算 WA（把官方测试的输出带给学员）；output 可选，写上时还要求
+ * 标准输出包含它（官方 unittest 输出带耗时，只能做包含比较）。
+ */
+const OTestTests = z.object({
+  kind: z.literal("otest"),
+  command: z.array(z.string().min(1).max(200)).min(1).max(20),
+  venus: relPath.optional(),
+  output: z.string().max(1_048_576).optional(),
+});
+export const TestSpec = z.discriminatedUnion("kind", [OkTests, IoTests, EnvTests, JUnitTests, VenusTests, CTestTests, OTestTests]);
 
 /**
  * 预测输出题（wwpd）要学员填的东西，取自官方 ok 测试里加密的用例（ok 的「解锁」）。
@@ -99,6 +162,12 @@ const ProblemBase = z.object({
   /** 允许的语言，第一个是默认 */
   languages: z.array(z.enum(LANGUAGES)).min(1),
   difficulty: z.enum(DIFFICULTIES).optional(),
+  /** 原题出处链接（权威真题必写，如 Codeforces 的题目页） */
+  source: z.string().url().optional(),
+  /** 版权与转载口径（如 CF：非商用、被要求即下架） */
+  license: z.string().min(1).max(400).optional(),
+  /** 原站的难度值（如 CF rating 800–1600），与 difficulty 档位并存 */
+  rating: z.number().int().min(0).max(4000).optional(),
   /** 中文题面（Markdown） */
   statement: z.string().min(1).max(60_000),
   statementEn: z.string().max(60_000).optional(),
@@ -122,7 +191,9 @@ const ProblemBase = z.object({
 export const Problem = ProblemBase.refine((p) => p.kind !== "wwpd" || (p.unlock?.length ?? 0) > 0, { message: "预测输出题（wwpd）要有 unlock", path: ["unlock"] }).refine((p) => p.kind === "envdiagram" || p.editable.length > 0, { message: "要写明哪些文件可以改（环境图题除外）", path: ["editable"] }).refine(
   (p) => (p.kind === "envdiagram") === (p.tests.kind === "envdiagram"),
   { message: "环境图题（envdiagram）的 tests 要写成 { kind: \"envdiagram\", code }，反过来也一样", path: ["tests"] },
-);
+).refine((p) => p.tests.kind !== "junit" || p.languages.includes("java"), { message: "JUnit 测试的作业要用 Java", path: ["languages"] })
+  .refine((p) => p.tests.kind !== "venus" || p.languages.includes("riscv"), { message: "Venus 汇编题的语言要用 riscv", path: ["languages"] })
+  .refine((p) => p.tests.kind !== "ctest" || p.languages.includes("c"), { message: "C 官方测试的作业要用 C", path: ["languages"] });
 
 export const Assignment = z
   .object({
@@ -185,6 +256,14 @@ function missingFiles(p: Problem, files: readonly string[], prefix: string): str
   const have = new Set(files);
   const errors = p.editable.filter((f) => !have.has(f)).map((f) => `${prefix}editable：起始文件里没有 ${f}`);
   if (p.focus && !have.has(p.focus.file)) errors.push(`${prefix}focus.file：起始文件里没有 ${p.focus.file}`);
+  const t = p.tests;
+  if (t.kind === "venus" && !have.has(t.entry)) errors.push(`${prefix}tests.entry：起始文件里没有 ${t.entry}`);
+  if (t.kind === "ctest") {
+    for (const f of t.testFiles ?? []) if (!have.has(f)) errors.push(`${prefix}tests.testFiles：起始文件里没有 ${f}`);
+  }
+  if (t.kind === "io" && t.checker?.kind === "testlib" && !have.has(t.checker.path)) {
+    errors.push(`${prefix}tests.checker.path：起始文件里没有 ${t.checker.path}`);
+  }
   return errors;
 }
 

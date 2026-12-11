@@ -1,0 +1,211 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-34c",
+  "title": "Page Numbers",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/34/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n《Bersoft》公司正在致力于开发一款新的编译器，当然，开发一款编译器有很多步骤，公司命令你完成接下来的任务。\n\n用户会输入一串数字，用逗号分割，你的任务就是把这些数字统计出来（不考虑重复的数字），如果出现类似这样$a,a+1,a+2,a+3,\\cdots ,a+n$ 的一串数字，你需要把它表示成a - a+n这种形式，单独的数字就不必处理了。\n\n### 输入格式\n\n只有一行，用逗号分隔开的一串正整数序列。不会超过$100$ 个，每个数字大小不会超过$1000$\n\n### 输出格式\n\n也只有一行，输出经过统计的数列。\n\n感谢@2016wudi 提供的翻译\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1,2,3,1,1,2,6,6,2\n\n输出：\n1-3,6\n```\n\n**样例 2**\n\n```text\n输入：\n3,2,1\n\n输出：\n1-3\n```\n\n**样例 3**\n\n```text\n输入：\n30,20,10\n\n输出：\n10,20,30\n```",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1,2,3,1,1,2,6,6,2",
+        "output": "1-3,6",
+        "hidden": false
+      },
+      {
+        "input": "3,2,1",
+        "output": "1-3",
+        "hidden": false
+      },
+      {
+        "input": "30,20,10",
+        "output": "10,20,30",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "expression parsing",
+    "implementation",
+    "sortings",
+    "strings"
+  ],
+  "statementEn": "«Bersoft» company is working on a new version of its most popular text editor — Bord 2010. Bord, like many other text editors, should be able to print out multipage documents. A user keys a sequence of the document page numbers that he wants to print out (separates them with a comma, without spaces).\n\nYour task is to write a part of the program, responsible for «standardization» of this sequence. Your program gets the sequence, keyed by the user, as input. The program should output this sequence in format l1-r1,l2-r2,...,lk-rk, where ri + 1 < li + 1 for all i from 1 to k - 1, and li ≤ ri. The new sequence should contain all the page numbers, keyed by the user, and nothing else. If some page number appears in the input sequence several times, its appearances, starting from the second one, should be ignored. If for some element i from the new sequence li = ri, this element should be output as li, and not as «li - li».\n\nFor example, sequence 1,2,3,1,1,2,6,6,2 should be output as 1-3,6.\n\n### Input\n\nThe only line contains the sequence, keyed by the user. The sequence contains at least one and at most 100 positive integer numbers. It's guaranteed, that this sequence consists of positive integer numbers, not exceeding 1000, separated with a comma, doesn't contain any other characters, apart from digits and commas, can't end with a comma, and the numbers don't contain leading zeroes. Also it doesn't start with a comma or contain more than one comma in a row.\n\n### Output\n\nOutput the sequence in the required format.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1,2,3,1,1,2,6,6,2\n\nOutput:\n1-3,6\n```\n\n**Example 2**\n\n```text\nInput:\n3,2,1\n\nOutput:\n1-3\n```\n\n**Example 3**\n\n```text\nInput:\n30,20,10\n\nOutput:\n10,20,30\n```\n"
+}

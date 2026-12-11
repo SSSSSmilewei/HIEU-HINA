@@ -1,0 +1,220 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "ml",
+  "id": "a3-neural-networks",
+  "title": "作业 3：前向传播、反向传播与 Softmax",
+  "semester": "sp22",
+  "language": "zh",
+  "source": "https://www.coursera.org/learn/advanced-learning-algorithms",
+  "license": "题目改编自 Andrew Ng《Machine Learning Specialization》官方编程练习（DeepLearning.AI & Stanford Online，Coursera）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "c2-a3",
+  "repoDir": "assignment/a3",
+  "intro": "对应官方子课 2《高级学习算法》的神经网络编程练习：咖啡豆烘焙温度/时长的需求预测前向传播、两层网络的反向传播梯度、多分类 Softmax 与交叉熵（含数值稳定写法），见[讲义 4：神经网络](/courses/ml/learn/neural-networks)与[讲义 5：训练神经网络](/courses/ml/learn/nn-training)。浮点结果按 $10^{-6}$ 容差判题（输出 6 位小数）。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "forward-propagation",
+      "title": "第 1 题：两层网络的前向传播",
+      "titleEn": "Task 1: Forward Propagation Through Two Layers",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "statement": "实现两层全连接网络的前向传播（官方子课 2 第一周「需求预测」lab 的 `dense` / `sequential` 函数，见[讲义 4：神经网络](/courses/ml/learn/neural-networks)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`n0 n1 n2` —— 输入维、隐藏层单元数、输出单元数；\n- `W1`：`n0` 行、每行 `n1` 个数（注意是 $n_0\\times n_1$）；再 `n1` 个数：$b_1$；\n- `W2`：`n1` 行、每行 `n2` 个数；再 `n2` 个数：$b_2$；\n- 最后 `n0` 个数：输入向量 $x$。\n\n**输出**（保留 6 位小数）：第 1 行：隐藏层激活 $a^{[1]}$（`n1` 个数）；第 2 行：输出层激活 $a^{[2]}$（`n2` 个数）。\n\n**公式**：$a^{[1]} = \\mathrm{sigmoid}(W_1^{\\top} x + b_1)$，$a^{[2]} = \\mathrm{sigmoid}(W_2^{\\top} a^{[1]} + b_2)$，$\\mathrm{sigmoid}(z) = 1/(1+e^{-z})$。",
+      "statementEn": "Implement forward propagation through a two-layer fully-connected network (the `dense` / `sequential` functions of the demand-prediction lab, Course 2, Week 1; see [Lecture 4: Neural Networks](/courses/ml/learn/neural-networks)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `n0 n1 n2` — input dimension, hidden units, output units;\n- `W1`: `n0` rows of `n1` numbers each (note the $n_0\\times n_1$ shape); then `n1` numbers: $b_1$;\n- `W2`: `n1` rows of `n2` numbers; then `n2` numbers: $b_2$;\n- finally `n0` numbers: the input vector $x$.\n\n**Output** (6 decimal places): line 1 — hidden activations $a^{[1]}$ (`n1` numbers); line 2 — output activations $a^{[2]}$ (`n2` numbers).\n\n**Formulas**: $a^{[1]} = \\mathrm{sigmoid}(W_1^{\\top} x + b_1)$, $a^{[2]} = \\mathrm{sigmoid}(W_2^{\\top} a^{[1]} + b_2)$, $\\mathrm{sigmoid}(z) = 1/(1+e^{-z})$.",
+      "editable": [
+        "forward.py"
+      ],
+      "focus": {
+        "file": "forward.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "2 3 1\n-8.0 7.0 9.0\n0.7 -0.5 1.0\n0.1 0.2 -0.3\n0.5 0.1 0.2\n0.3\n200.0 17.0\n",
+            "output": "0.000000 1.000000 1.000000\n0.645656\n",
+            "hidden": false
+          },
+          {
+            "input": "3 2 2\n1.0 0.0\n0.5 0.5\n0.0 1.0\n0.1 -0.1\n1.0 0.0\n0.0 1.0\n0.5 -0.5\n1.0 2.0 3.0\n",
+            "output": "0.890903 0.980160\n0.800736 0.617786\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.000001
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 4：神经网络与前向传播",
+          "href": "/courses/ml/learn/neural-networks"
+        }
+      ],
+      "hints": [
+        "W 的形状是「输入维 × 本层单元数」：W[i][j] 是第 i 个输入到第 j 个单元的权重。",
+        "一层算完把 a1 当下一层的输入再喂一次同一个函数。",
+        "别忘了偏置 b[j] 加在求和之后、sigmoid 之前。"
+      ],
+      "tags": [
+        "前向传播",
+        "神经网络",
+        "sigmoid"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "backprop-gradients",
+      "title": "第 2 题：两层网络的反向传播梯度",
+      "titleEn": "Task 2: Backpropagation Gradients for a Two-Layer Network",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "手算反向传播：对两层 sigmoid 网络（单输出、二元交叉熵）求整批平均梯度（官方子课 2 的反向传播 lab，见[讲义 4](/courses/ml/learn/neural-networks)）。\n\n**网络**：$a^{[1]} = \\mathrm{sigmoid}(W_1^{\\top}x + b_1)$（$n_1$ 维），$a^{[2]} = \\mathrm{sigmoid}(w_2^{\\top}a^{[1]} + b_2)$（标量）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n0 n1`；\n- `W1`（`n0` 行 × `n1` 列）、`b1`（`n1` 个）、`W2`（`n1` 个，单输出）、`b2`（1 个）；\n- `m` 行输入（`n0` 个）；再 `m` 个 0/1 标签。\n\n**输出**（保留 6 位小数）：\n\n- `n0` 行：$\\partial J/\\partial W_1$（与 $W_1$ 同形，每行 `n1` 个数）；\n- 1 行：$\\partial J/\\partial b_1$（`n1` 个数）；\n- 1 行：$\\partial J/\\partial W_2$（`n1` 个数）；\n- 1 行：$\\partial J/\\partial b_2$。\n\n**推导**（$m$ 取平均）：$\\delta_2 = a^{[2]} - y$（交叉熵 + sigmoid 的简洁形式）；$\\partial J/\\partial W_2 = \\delta_2 a^{[1]}$；$\\partial J/\\partial b_2 = \\delta_2$；往回传给隐藏层：$\\delta_1^{(j)} = \\delta_2 w_2^{(j)} a_1^{(j)}(1-a_1^{(j)})$；$\\partial J/\\partial W_1^{(i,j)} = \\delta_1^{(j)} x_i$、$\\partial J/\\partial b_1^{(j)} = \\delta_1^{(j)}$。",
+      "statementEn": "Backpropagation by hand: compute batch-averaged gradients for a two-layer sigmoid network with a single output and binary cross-entropy (the backprop lab of Course 2; see [Lecture 4](/courses/ml/learn/neural-networks)).\n\n**Network**: $a^{[1]} = \\mathrm{sigmoid}(W_1^{\\top}x + b_1)$ ($n_1$ units), $a^{[2]} = \\mathrm{sigmoid}(w_2^{\\top}a^{[1]} + b_2)$ (scalar).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n0 n1`;\n- `W1` (`n0` rows × `n1` columns), `b1` (`n1` values), `W2` (`n1` values, single output), `b2` (one value);\n- `m` input rows (`n0` values); then `m` 0/1 labels.\n\n**Output** (6 decimal places):\n\n- `n0` rows: $\\partial J/\\partial W_1$ (same shape as $W_1$, `n1` values per row);\n- one row: $\\partial J/\\partial b_1$ (`n1` values);\n- one row: $\\partial J/\\partial W_2$ (`n1` values);\n- one row: $\\partial J/\\partial b_2$.\n\n**Derivation** (averaged over $m$ samples): $\\delta_2 = a^{[2]} - y$ (the compact form for cross-entropy + sigmoid); $\\partial J/\\partial W_2 = \\delta_2 a^{[1]}$; $\\partial J/\\partial b_2 = \\delta_2$; back to the hidden layer: $\\delta_1^{(j)} = \\delta_2 w_2^{(j)} a_1^{(j)}(1-a_1^{(j)})$; $\\partial J/\\partial W_1^{(i,j)} = \\delta_1^{(j)} x_i$, $\\partial J/\\partial b_1^{(j)} = \\delta_1^{(j)}$.",
+      "editable": [
+        "backprop.py"
+      ],
+      "focus": {
+        "file": "backprop.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "3 2 2\n1.0 0.5\n-0.5 0.3\n0.1 -0.2\n0.2 0.4\n-0.1\n1.0 2.0\n0.5 1.5\n2.5 0.5\n0 1 1\n",
+            "output": "0.000513 -0.015163\n0.007008 0.005873\n0.000077 -0.007692\n-0.090618 -0.059182\n-0.090597\n",
+            "hidden": false
+          },
+          {
+            "input": "2 2 1\n0.5\n0.5\n0.0\n0.5\n0.1\n1.0 1.0\n1.0 2.0\n0 1\n",
+            "output": "0.016196\n0.002195\n0.016196\n0.071063\n0.119424\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.000001
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 4：神经网络与前向传播",
+          "href": "/courses/ml/learn/neural-networks"
+        },
+        {
+          "label": "讲义 5：训练神经网络",
+          "href": "/courses/ml/learn/nn-training"
+        }
+      ],
+      "hints": [
+        "先老老实实做一遍前向（a1、a2 都要存下来），反向全靠它们。",
+        "sigmoid 的导数是 a(1−a)；交叉熵配 sigmoid 的输出层误差就是 a2 − y，没有多余项。",
+        "每个梯度最后都要除以 m；dW1 的形状与 W1 一样是 n0×n1。"
+      ],
+      "tags": [
+        "反向传播",
+        "梯度",
+        "神经网络"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "softmax-cross-entropy",
+      "title": "第 3 题：Softmax、交叉熵与对 logit 的梯度",
+      "titleEn": "Task 3: Softmax, Cross-Entropy and the Logit Gradient",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现多分类输出层的三件套：稳定 softmax、交叉熵、对 logit 的梯度（官方子课 2 第二周「Softmax 改进实现」，见[讲义 5：训练神经网络](/courses/ml/learn/nn-training)）。\n\n**输入**（空白分隔）：1 个整数 `C`——类别数；再 `C` 个浮点数——logits $z$；最后 1 个整数——真实类别 $y$。\n\n**输出**（保留 6 位小数，各一行）：\n\n1. 概率 $p = \\mathrm{softmax}(z)$（`C` 个数，和为 1）；\n2. 交叉熵损失 $-\\log p_y$；\n3. 损失对 logit 的梯度 $\\partial L/\\partial z_i = p_i - \\mathbb{1}[i = y]$（`C` 个数）。\n\n**要求**：softmax 必须用减最大值的稳定写法。",
+      "statementEn": "Implement the three pieces of a multi-class output layer: the numerically stable softmax, cross-entropy, and the gradient with respect to the logits (the improved Softmax implementation from Course 2, Week 2; see [Lecture 5: Training Neural Networks](/courses/ml/learn/nn-training)).\n\n**Input** (whitespace-separated): one integer `C` — the class count; then `C` floats — the logits $z$; then one integer — the true class $y$.\n\n**Output** (6 decimal places, one line each):\n\n1. the probabilities $p = \\mathrm{softmax}(z)$ (`C` numbers summing to 1);\n2. the cross-entropy loss $-\\log p_y$;\n3. the gradient of the loss w.r.t. the logits, $\\partial L/\\partial z_i = p_i - \\mathbb{1}[i = y]$ (`C` numbers).\n\n**Requirement**: the softmax must subtract the max for numerical stability.",
+      "editable": [
+        "softmax.py"
+      ],
+      "focus": {
+        "file": "softmax.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "3\n2.0 1.0 0.1\n0\n",
+            "output": "0.659001 0.242433 0.098566\n0.417030\n-0.340999 0.242433 0.098566\n",
+            "hidden": false
+          },
+          {
+            "input": "4\n0.5 -0.5 1.5 0.0\n2\n",
+            "output": "0.213097 0.078394 0.579259 0.129250\n0.546006\n0.213097 0.078394 -0.420741 0.129250\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.000001
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 5：训练神经网络",
+          "href": "/courses/ml/learn/nn-training"
+        }
+      ],
+      "hints": [
+        "减最大值不改变结果（分子分母同乘 e^{-max}），但防溢出。",
+        "梯度 p − onehot 只有真实类被减 1，其余就是 p 本身。",
+        "梯度所有分量之和恰好为 0——可以自查。"
+      ],
+      "tags": [
+        "softmax",
+        "交叉熵",
+        "多分类"
+      ]
+    }
+  ]
+}

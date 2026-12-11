@@ -1,0 +1,59 @@
+{
+  "fso-1a": [
+    {
+      "id": "fso-p1a-1",
+      "type": "choice",
+      "prompt": "官方正文「key 属性」一节。React 渲染数组时给每个元素加 key 属性，作用是什么？",
+      "options": [
+        "让 React 识别每个元素的身份，重新渲染时正确复用和更新 DOM",
+        "纯装饰属性，加不加都一样",
+        "决定列表项在页面上的显示顺序",
+        "把列表项的主键传给后端数据库"
+      ],
+      "answer": 0,
+      "explain": "key 帮 React 识别哪个元素变了：不加或用错 key，列表增删改时可能出现状态错乱和渲染异常。",
+      "origin": "official"
+    }
+  ],
+  "fso-1b": [
+    {
+      "id": "fso-p1b-1",
+      "type": "code",
+      "lang": "javascript",
+      "title": "读入整数求和",
+      "prompt": "从标准输入逐行读入整数，直到 `readLine()` 返回 `null` 表示输入结束；输出所有整数的和。\n\n例如输入三行 3、7、8，输出 18。",
+      "starter": "let sum = 0;\nlet line = readLine();\n// 循环：line 不为 null 就累加，再读下一行\n",
+      "tests": [
+        { "name": "三个数", "stdin": "3\n7\n8\n", "stdout": "18" },
+        { "name": "含负数", "stdin": "-5\n10\n2\n", "stdout": "7" }
+      ],
+      "solution": "let sum = 0;\nlet line = readLine();\nwhile (line !== null) {\n  sum += Number(line);\n  line = readLine();\n}\nconsole.log(sum);\n",
+      "hint": "while (line !== null) { ... } 里做累加；Number(line) 把字符串转成数字。",
+      "origin": "review"
+    }
+  ],
+  "fso-1c": [
+    {
+      "id": "fso-p1c-1",
+      "type": "choice",
+      "prompt": "官方正文反复强调组件状态的用法。关于 React 组件的 state，下列说法正确的是？",
+      "options": [
+        "直接改数组再 setState 之外什么都不用做，界面会立刻更新",
+        "不要直接修改 state，要用 setState（useState 返回的函数）传入新的对象或数组",
+        "state 只能存数字和字符串",
+        "每次渲染时 state 都会被重置为初始值"
+      ],
+      "answer": 1,
+      "explain": "直接修改 state（比如 state.push(...)）不会触发重新渲染；必须生成新的对象/数组再调用 setState，React 才会更新界面。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p1c-2",
+      "type": "text",
+      "prompt": "官方正文说组件的名称有一条硬性约定。React 组件的组件名必须以什么样的字母开头？",
+      "answer": ["大写字母", "大写", "大写英文字母"],
+      "explain": "React 组件（自定义组件标签）必须以大写字母开头，小写开头会被当成 HTML 原生标签。",
+      "origin": "official"
+    }
+  ]
+}

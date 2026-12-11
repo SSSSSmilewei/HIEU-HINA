@@ -1,0 +1,269 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1181a",
+  "title": "Chunga-Changa",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1181/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nChunga-Changa 岛被发现后，很快便开始出现了一些文明的迹象，甚至有了市场经济。一种新货币诞生了，被称为“chizhik”。现在，买一个椰子需要用 chizhik 支付。\n\nSasha 和 Masha 打算买一些椰子，每个椰子的价格为 $z$ chizhik。Sasha 有 $x$ 个 chizhik，Masha 有 $y$ 个 chizhik。每个人只能用自己的钱买尽可能多的椰子，每个人买的椰子数量必须是非负整数。\n\n她们讨论后发现，如果其中一人给另一人一些 chizhik，总共能买到的椰子数可能会增加（也可能减少）。chizhik 不能拆分，所以只能以整数个 chizhik 进行转账。\n\n举个例子，假设 Sasha 有 $5$ 个 chizhik，Masha 有 $4$ 个 chizhik，每个椰子的价格为 $3$ chizhik。如果不转账，她们能买 $1 + 1 = 2$ 个椰子。但如果 Masha 给 Sasha 一个 chizhik，那么 Sasha 有 $6$ 个，Masha 有 $3$ 个，她们就能买 $2 + 1 = 3$ 个椰子。\n\n现在在岛上生活并不容易，所以 Sasha 和 Masha 想通过转账 chizhik，使她们能买到最多的椰子。在所有能买到最多椰子的方案中，还要使得转账的 chizhik 数量最少（不关心是谁转给谁）。\n\n### 输入格式\n\n第一行包含三个整数 $x$、$y$ 和 $z$（$0 \\le x, y \\le 10^{18}$，$1 \\le z \\le 10^{18}$），分别表示 Sasha 拥有的 chizhik 数量、Masha 拥有的 chizhik 数量，以及一个椰子的价格。\n\n### 输出格式\n\n输出两个整数：她们最多能买到的椰子数，以及在此情况下最少需要转账的 chizhik 数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 4 3\n\n输出：\n3 1\n```\n\n**样例 2**\n\n```text\n输入：\n6 8 2\n\n输出：\n7 0\n```\n\n### 说明/提示\n\n第一个样例在题目描述中已经给出。第二个样例的最优方案是不进行任何转账，她们能买 $3 + 4 = 7$ 个椰子。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 4 3",
+        "output": "3 1",
+        "hidden": false
+      },
+      {
+        "input": "6 8 2",
+        "output": "7 0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 512,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "math"
+  ],
+  "statementEn": "Soon after the Chunga-Changa island was discovered, it started to acquire some forms of civilization and even market economy. A new currency arose, colloquially called \"chizhik\". One has to pay in chizhiks to buy a coconut now.\n\nSasha and Masha are about to buy some coconuts which are sold at price $z$ chizhiks per coconut. Sasha has $x$ chizhiks, Masha has $y$ chizhiks. Each girl will buy as many coconuts as she can using only her money. This way each girl will buy an integer non-negative number of coconuts.\n\nThe girls discussed their plans and found that the total number of coconuts they buy can increase (or decrease) if one of them gives several chizhiks to the other girl. The chizhiks can't be split in parts, so the girls can only exchange with integer number of chizhiks.\n\nConsider the following example. Suppose Sasha has $5$ chizhiks, Masha has $4$ chizhiks, and the price for one coconut be $3$ chizhiks. If the girls don't exchange with chizhiks, they will buy $1 + 1 = 2$ coconuts. However, if, for example, Masha gives Sasha one chizhik, then Sasha will have $6$ chizhiks, Masha will have $3$ chizhiks, and the girls will buy $2 + 1 = 3$ coconuts.\n\nIt is not that easy to live on the island now, so Sasha and Mash want to exchange with chizhiks in such a way that they will buy the maximum possible number of coconuts. Nobody wants to have a debt, so among all possible ways to buy the maximum possible number of coconuts find such a way that minimizes the number of chizhiks one girl gives to the other (it is not important who will be the person giving the chizhiks).\n\n### Input\n\nThe first line contains three integers $x$, $y$ and $z$ ($0 \\le x, y \\le 10^{18}$, $1 \\le z \\le 10^{18}$) — the number of chizhics Sasha has, the number of chizhics Masha has and the price of a coconut.\n\n### Output\n\nPrint two integers: the maximum possible number of coconuts the girls can buy and the minimum number of chizhiks one girl has to give to the other.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 4 3\n\nOutput:\n3 1\n```\n\n**Example 2**\n\n```text\nInput:\n6 8 2\n\nOutput:\n7 0\n```\n\n### Note\n\nThe first example is described in the statement. In the second example the optimal solution is to dot exchange any chizhiks. The girls will buy $3 + 4 = 7$ coconuts.\n"
+}

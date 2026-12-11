@@ -1,0 +1,44 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs144",
+  "id": "lab1-reassembler",
+  "title": "实验 1：乱序字节流重组器（Reassembler）",
+  "semester": "fa26",
+  "language": "zh",
+  "source": "https://cs144.github.io/assignments/check1.pdf",
+  "license": "实验说明与接口设计 © Stanford CS144 课程组（cs144.github.io，Checkpoint 1，Fall 2026 版文档）；站内骨架、测试与中文题面由海纳协会依据官方实验改编。仅供协会内部非商业学习交流使用。",
+  "item": "lab1",
+  "repoDir": "lab/lab1",
+  "intro": "这是 CS144 的第二个实验（官方 Checkpoint 1 的核心部分）：实现**乱序字节流重组器（Reassembler）**——接收带序号的子串（可能乱序、可能重叠、可能超出容量），把它们拼回原来的字节流并写进你在实验 0 实现的 `ByteStream`。它就是 TCP 接收端的核心数据结构：`ByteStream` 负责存取，`Reassembler` 负责把乱序到达的报文段重排成有序流。\n\n**与官方 Minnow 实验的关系**：官方 Checkpoint 1 中 `Reassembler` 与 `ByteStream` 配合构成接收端；站内拆成独立可判题（接口与官方完全一致，`reassembler.hh` 同官方）。本作业的可编辑文件包括 `byte_stream.hh/.cc`（把你实验 0 的实现带过来）和 `reassembler.hh/.cc`。\n\n**判题说明**：提交后编译你的 `byte_stream.cc`、`byte_stream_helpers.cc`、`reassembler.cc` 和测试 `reassembler_test.cc`，运行 12 个用例；全部通过才算通过；出现 `COMPILE_ERROR` 先修编译错误。",
+  "problems": [
+    {
+      "id": "reassembler",
+      "title": "乱序重组器 Reassembler",
+      "titleEn": "The Reassembler",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "medium",
+      "statement": "实现 `reassembler.hh` 中声明的 `Reassembler`（代码写在 `reassembler.cc`，需要的成员加在头文件里）：\n\n```cpp\nvoid insert( uint64_t first_index, std::string data, bool is_last_substring, Writer& output );\nuint64_t bytes_pending() const;\n```\n\n**要实现的语义**（与官方 Checkpoint 1 一致）：\n\n1. `insert` 收到一段从流的第 `first_index` 字节开始的子串 `data`。一旦重组器「凑齐了流的下一批连续字节」，就立刻把它们写进 `output`（`Writer&`）；下一段待写字节的序号就是 `output.bytes_pushed()`。\n2. 能装进流剩余容量（`output.available_capacity()`）、但因为前面有空洞还写不出去的字节，先在重组器内部存着，等空洞补上再写。\n3. 即使前面的空洞全补上也写不进流的字节（超出容量窗口的部分），一律丢弃。\n4. `is_last_substring` 为真表示这段是流的最后一段：等流写到这个子串的结尾之后，调用 `output.close()`。空的最后一段（`data` 为空、`is_last_substring` 为真）只起「宣布结尾位置」的作用。\n5. 完全落在已写出区域里的重复数据必须安全忽略（不得重复写入、不得崩溃）。\n6. `bytes_pending()` 返回当前存放在重组器内部、尚未写出的字节数，在任何操作序列后必须精确。\n\n**测试**：`reassembler_test.cc` 有 12 个用例：空子串、顺序直写、乱序缓存后补齐、重叠合并、完全包含去重、超容量丢弃、容量释放后再接收、结尾段顺序/乱序/空段/超容量共 4 组、100 段洗牌大重组、重复与重叠混杂。",
+      "statementEn": "Implement the `Reassembler` declared in `reassembler.hh` (write the code in `reassembler.cc`; add any members you need to the header):\n\n```cpp\nvoid insert( uint64_t first_index, std::string data, bool is_last_substring, Writer& output );\nuint64_t bytes_pending() const;\n```\n\n**Required semantics** (same as the official Checkpoint 1):\n\n1. `insert` receives a substring starting at byte `first_index` of the stream. As soon as the Reassembler knows the next bytes of the stream, write them immediately to `output` (`Writer&`); the index of the next needed byte equals `output.bytes_pushed()`.\n2. Bytes that fit within the stream's available capacity (`output.available_capacity()`) but cannot be written yet (earlier bytes unknown) must be stored internally until the gaps are filled.\n3. Bytes that could never be written even after the gaps are filled (beyond the capacity window) must be discarded.\n4. `is_last_substring` marks this substring as the last one: after the stream has been written up through its end, call `output.close()`. An empty last substring (`data` empty, `is_last_substring` true) only announces the ending position.\n5. Duplicates that fall entirely in already-written territory must be safely ignored (no double writes, no crashes).\n6. `bytes_pending()` returns the number of bytes currently buffered inside the Reassembler, and must stay exact after any sequence of operations.\n\n**Tests**: `reassembler_test.cc` has 12 cases: empty substring, in-order write-through, out-of-order buffering then release, overlapping merges, fully-contained dedup, beyond-capacity discard, receiving after capacity is freed, four EOF scenarios (in-order / out-of-order / empty / beyond-capacity), a shuffled 100-piece reassembly, and a duplicate-and-overlap mix.",
+      "editable": ["byte_stream.hh", "byte_stream.cc", "reassembler.hh", "reassembler.cc"],
+      "focus": { "file": "reassembler.cc", "symbol": "insert" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 12 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [
+        { "label": "第 3 讲：可靠传输与滑动窗口", "href": "/courses/cs144/learn/lec03" },
+        { "label": "第 4 讲：TCP 与拥塞控制", "href": "/courses/cs144/learn/lec04" }
+      ],
+      "hints": [
+        "把「重组器内部」想成一个从起始下标到字节的有序容器（`std::map<uint64_t, std::string>` 顺手），每次 insert 先按窗口裁剪数据，要么直接写入流、要么存进容器；写完（或补洞后）反复检查容器开头是否紧挨流的写入位置。",
+        "三个关键数：下一待写字节 = `output.bytes_pushed()`；窗口上界 = 它加上 `output.available_capacity()`；结尾位置（收到 is_last 时记下 `first_index + data.size()`）。裁剪规则：整段都在窗口左边或右边之外就按规则丢弃；跨窗口边界的只保留窗口内的部分。",
+        "参考伪代码：insert：`eof? 记 eof_pos; 截掉超出窗口的尾巴; if idx > next: 存 map 并合并相邻/重叠项; else push(跳过重叠前缀后的部分); 循环: 若 map 最小键 <= output.bytes_pushed()，写出可写部分并删除; 最后若 eof_pos 且 bytes_pushed() 到达 eof_pos，output.close()`。"
+      ],
+      "tags": ["CS144", "重组器", "TCP"]
+    }
+  ]
+}

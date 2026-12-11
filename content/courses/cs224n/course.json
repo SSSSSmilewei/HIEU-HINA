@@ -1,17 +1,27 @@
 {
  "format": "hiana-course@1",
  "slug": "cs224n",
- "title": "CS224n: Natural Language Processing",
+ "title": "Stanford CS224n：深度学习自然语言处理（Natural Language Processing with Deep Learning）",
+ "titleEn": "CS224n: Natural Language Processing with Deep Learning",
  "category": "深度学习",
  "provider": "Stanford",
- "instructors": [],
+ "instructors": [
+  "Christopher Manning",
+  "Percy Liang 等（wi23 客座）"
+ ],
  "language": "Python",
- "prerequisites": "深度学习基础 + Python",
+ "prerequisites": "Python 编程、线性代数与多元微积分、基础概率统计、机器学习基础（如 CS229 / CS231n）",
  "difficulty": 4,
  "hours": "80 小时",
  "summary": "Stanford 的 NLP 入门课程，由自然语言处理领域的巨佬 Chris Manning 领衔教授。内容覆盖了词向量、RNN、LSTM、Seq2Seq 模型、机器翻译、注意力机制、Transformer 等等 NLP 领域的核心知识点。",
- "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "tags": [
+  "自然语言处理",
+  "深度学习",
+  "Transformer",
+  "大语言模型"
+ ],
+ "license": "官方讲义、幻灯片与作业 © 斯坦福 CS224n 课程组（web.stanford.edu/class/cs224n，官方声明欢迎使用并致谢）；站内中文翻译 海纳协会（机器辅助翻译、非官方、仅供内部学习交流）；介绍文字 © csdiy.wiki（MIT 许可）",
+ "mapBiome": "night",
  "intro": {
   "community": "## 课程简介\n\nStanford 的 NLP 入门课程，由自然语言处理领域的巨佬 Chris Manning 领衔教授。内容覆盖了词向量、RNN、LSTM、Seq2Seq 模型、机器翻译、注意力机制、Transformer 等等 NLP 领域的核心知识点。\n\n5 个编程作业难度循序渐进，分别是词向量、word2vec 算法、Dependency parsing、机器翻译以及 Transformer 的 fine-tune。\n\n最终的大作业是在 Stanford 著名的 SQuAD 数据集上训练 QA 模型，有学生的大作业甚至直接发表了顶会论文。\n\n## 课程资源\n\n- 课程网站：<http://web.stanford.edu/class/cs224n/index.html>\n- 课程视频：B 站搜索 CS224n\n- 课程教材：无\n- 课程作业：<http://web.stanford.edu/class/cs224n/index.html>，5 个编程作业 + 1 个 Final Project\n\n## 资源汇总\n\n@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/CS224n - GitHub](https://github.com/PKUFlyingPig/CS224n) 中。\n",
   "communitySource": {
@@ -29,15 +39,1227 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "http://web.stanford.edu/class/cs224n/index.html"
+   "label": "课程网站",
+   "url": "https://web.stanford.edu/class/cs224n/"
+  },
+  {
+   "kind": "website",
+   "label": "Winter 2023 归档站（本站锚点学期）",
+   "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/"
+  },
+  {
+   "kind": "video",
+   "label": "视频 · B 站中英字幕合集（2023+2021 混编，23 分 P）",
+   "url": "https://www.bilibili.com/video/BV1d6421f7oW"
+  },
+  {
+   "kind": "video",
+   "label": "视频 · 官方 Winter 2023 YouTube 播放列表（英文）",
+   "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+  },
+  {
+   "kind": "video",
+   "label": "视频 · 2019 春 B 站双语字幕版（22 分 P，换源用）",
+   "url": "https://www.bilibili.com/video/BV1Eb411H7Pq"
   },
   {
    "kind": "assignments",
-   "label": "作业",
-   "url": "http://web.stanford.edu/class/cs224n/index.html"
+   "label": "作业（官方 wi23 A1–A5）",
+   "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a1.zip"
   }
  ],
- "modules": [],
- "titleEn": "Natural Language Processing with Deep Learning"
+ "modules": [
+  {
+   "id": "prep",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：课程怎么学、作业怎么交",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "课程导论与词向量 · 中英字幕（2021/2023 混编版第 1 分 P）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "website",
+       "label": "官方课程网站（当前学期，英文）",
+       "url": "https://web.stanford.edu/class/cs224n/"
+      },
+      {
+       "kind": "website",
+       "label": "官方 Winter 2023 归档站（本站锚点学期）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/"
+      },
+      {
+       "kind": "notes",
+       "label": "官方参考教材：Speech and Language Processing（Jurafsky & Martin，英文）",
+       "url": "https://web.stanford.edu/~jurafsky/slp3/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "python-review",
+     "kind": "reading",
+     "title": "阅读：Python 与 PyTorch 复习（选学）",
+     "periods": 1,
+     "pages": [],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "Python 复习讲座 · 2023（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "PyTorch 复习讲座 · 2023（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=20"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方 Python 复习幻灯片（2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-python-review-2023.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方 Python 复习 Colab（英文）",
+       "url": "https://colab.research.google.com/drive/1hxWtr98jXqRDs_rZLZcEmX_hUcpDLq6e?usp=sharing"
+      },
+      {
+       "kind": "other",
+       "label": "官方 PyTorch 复习 Colab（英文）",
+       "url": "https://colab.research.google.com/drive/13HGy3-uIIy1KD_WFhG4nVrxJC-3nUUkP?usp=sharing"
+      }
+     ],
+     "practice": [],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "word-nn",
+   "title": "模块一：词向量与神经网络基础",
+   "items": [
+    {
+     "id": "word-vectors",
+     "kind": "lecture",
+     "title": "讲义 1：词向量与 word2vec",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "word-vectors",
+       "title": "词向量：从共现计数到 word2vec（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 词向量与语言模型入门（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2019 词向量进阶（双语字幕）",
+       "url": "https://www.bilibili.com/video/BV1Eb411H7Pq?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture01-wordvecs1.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：词向量（2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n_winter2023_lecture1_notes_draft.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：word2vec（2019，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-2019-notes02-wordvecs2.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：word2vec 原始论文（Efficient Estimation of Word Representations in Vector Space）",
+       "url": "https://arxiv.org/pdf/1301.3781.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：GloVe: Global Vectors for Word Representation",
+       "url": "https://nlp.stanford.edu/pubs/glove.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "wv-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "word2vec 的两种训练方向：Skip-Gram 与 CBOW 分别是？",
+       "options": [
+        "都用上下文预测中心词",
+        "Skip-Gram 用中心词预测上下文；CBOW 用上下文（取平均）预测中心词",
+        "Skip-Gram 用上下文预测中心词；CBOW 用中心词预测上下文"
+       ],
+       "answer": 1,
+       "explain": "Skip-Gram 以每个词为中心去预测窗口内的邻居，低频词学得更好；CBOW 反向，把窗口词向量平均后预测中心词，对高频词更友好、训练稍快。这是官方第 1 讲幻灯片的对比。"
+      },
+      {
+       "id": "wv-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "负采样二分类里，中心向量 $v_c=(2,0)$、上下文向量 $u_o=(1,1)$。正例的 sigmoid 概率 $\\\\sigma(u_o^{\\\\top} v_c)$ 是多少？（保留 4 位小数）",
+       "answer": [
+        "0.8808",
+        "0.881"
+       ],
+       "explain": "点积 = 2×1+0×1 = 2；σ(2) = 1/(1+e^(−2)) ≈ 0.8808。负采样目标就是把正例对的这个概率推向 1。"
+      },
+      {
+       "id": "wv-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "负采样为什么能把 word2vec 每步训练的代价从 $O(|V|d)$ 降下来？",
+       "options": [
+        "删掉了 softmax",
+        "把多分类改写成 1 个正例加 K 个负例的二分类，每步只更新 K+1 组向量",
+        "把词表压缩到 1000 词"
+       ],
+       "answer": 1,
+       "explain": "softmax 分母要对全词表求和；负采样用 1 个正例对 + K 个按平滑词频抽的负例对做二分类，每步只碰 K+1 组向量（K 常取 5–20），质量几乎不受影响。"
+      }
+     ]
+    },
+    {
+     "id": "nn-classification",
+     "kind": "lecture",
+     "title": "讲义 2：神经网络分类与反向传播",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "nn-classification",
+       "title": "窗口分类、神经网络与反向传播（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 神经网络分类器（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 反向传播与神经网络（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture02-wordvecs2.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture03-neuralnets.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：神经网络（2019，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-2019-notes03-neuralnets.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方矩阵微积分补充笔记（英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/gradient-notes.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：注意力机制的先声（后文机器翻译部分再深入）",
+       "url": "https://arxiv.org/pdf/1409.0473.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "nn-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自官方 2023 第 3 讲幻灯片的计算图例题：f = (1 + 2) × max(2, 0)。反向传播从输出处的上游梯度 1 开始，最终到达叶子「max 的输入 2」的梯度是多少？",
+       "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
+       "answer": 3,
+       "explain": "乘法门收到上游梯度 1，本地梯度是两路输入 2 和 3，下游梯度 1×2=2（给加法输出）、1×3=3（给 max 输出）。max 门把上游 3 全部路由给较大的输入 2：3×1=3，较小的输入 0 得 3×0=0。加法门再把上游 2 分发给两个叶子（各 2×1=2）。四个叶子的最终梯度依次为 2、2、3、0（已用中心差分数值求导验证一致）。"
+      },
+      {
+       "id": "nn-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "一个 sigmoid 神经元：权重 w = (1, 2)ᵀ，偏置 b = −0.5，输入 x = (0.5, 0.5)ᵀ。它的激活值 a = σ(wᵀx + b) 是多少？（保留 4 位小数）",
+       "answer": [
+        "0.7311",
+        "0.731"
+       ],
+       "explain": "先算线性部分 z = wᵀx + b = 1×0.5 + 2×0.5 − 0.5 = 1.0，再过挤压函数 σ(1.0) = 1/(1+e^(−1)) ≈ 0.731058，保留 4 位小数为 0.7311。"
+      },
+      {
+       "id": "nn-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "官方讲义的维度算例：词向量 4 维、窗口 5 词，隐藏层 8 个 sigmoid 单元，W ∈ ℝ^(8×20)。按形状约定，梯度 ∂J/∂W 等于什么、形状是多少？",
+       "options": [
+        "δ xᵀ，形状 8×20：δ 是到达 z 的上游梯度（8 维），x 是输入（20 维）",
+        "x δᵀ，形状 20×8",
+        "δᵀx，一个标量"
+       ],
+       "answer": 0,
+       "explain": "形状约定要求梯度与参数同形：W 是 8×20，∂J/∂W 也是 8×20，等于上游误差 δ ∈ ℝ⁸ 与输入 x ∈ ℝ²⁰ 的外积 δ xᵀ——每个 W_ij 只影响 z_i，所以 ∂J/∂W_ij = δ_i x_j，恰是外积的 (i, j) 元。数值验证：对 J = uᵀ(Wx) 取 u=(0.5, −0.5)ᵀ、x=(1, 2)ᵀ，解析解 δxᵀ 与中心差分数值梯度逐位一致。"
+      }
+     ]
+    },
+    {
+     "id": "dependency-parsing",
+     "kind": "lecture",
+     "title": "讲义 3：依存句法分析",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "dependency-parsing",
+       "title": "依存句法分析与神经依存分析器（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 句法结构与依存分析（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture04-dep-parsing.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：依存句法分析（2019，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-2019-notes04-dependencyparsing.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：增量确定性依存分析（Arc-standard 分析器的经典出处）",
+       "url": "https://www.aclweb.org/anthology/W/W04/W04-0308.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：A Fast and Accurate Dependency Parser using Neural Networks（神经网络转移式分析器）",
+       "url": "https://www.emnlp2014.org/papers/pdf/EMNLP2014082.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "dp-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自官方幻灯片例题「I ate fish」：用 arc-standard 转移系统分析，某一步栈为 [ROOT, I, ate]、缓冲区还剩 [fish]。执行哪个转移能正确建立弧 nsubj(ate → I)？",
+       "options": [
+        "SHIFT",
+        "LEFT-ARC：栈顶 ate 作头、次栈顶 I 作依存，建立 nsubj(ate → I) 并弹出 I",
+        "RIGHT-ARC：次栈顶 I 作头、栈顶 ate 作依存，建立 nsubj(I → ate) 并弹出 ate"
+       ],
+       "answer": 1,
+       "explain": "LEFT-ARC_r 以栈顶为头、次栈顶为依存建弧 r(栈顶 → 次栈顶)，然后弹出次栈顶：这里得到 nsubj(ate → I)，栈变为 [ROOT, ate]。RIGHT-ARC 方向相反（次栈顶作头）；SHIFT 只是把 fish 压栈、不建任何弧。完整序列：SHIFT、SHIFT、LEFT-ARC nsubj、SHIFT、RIGHT-ARC obj、RIGHT-ARC root。"
+      },
+      {
+       "id": "dp-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "一个 15 个词的句子（ROOT 不计），分析器输出的 15 条弧中有 12 条的依存头与金标一致（其中 11 条的关系标签也正确）。UAS 是多少？（写成百分数或 0–1 之间的小数）",
+       "answer": [
+        "80%",
+        "0.8",
+        "80"
+       ],
+       "explain": "UAS 只看头：头正确的弧数 ÷ 总弧数 = 12/15 = 0.8 = 80%。顺带一提 LAS 要求头和标签都对：11/15 ≈ 73.3%。"
+      },
+      {
+       "id": "dp-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "arc-standard 转移系统能产出什么样的依存树？",
+       "options": [
+        "只能产出投影树：按词序排开、弧画在上方时没有交叉弧",
+        "能产出任意非投影树",
+        "能产出的树形与转移序列无关，只取决于训练数据"
+       ],
+       "answer": 0,
+       "explain": "SHIFT、LEFT-ARC、RIGHT-ARC 三种转移只在栈顶/次栈顶与缓冲区队头这些相邻位置之间建弧，产出的弧不会交叉，所以 arc-standard 只能产出投影树。要处理非投影结构（如「Who did Bill buy the coffee from yesterday?」里的交叉弧），需要加 SWAP 之类的额外转移、后处理重挂，或改用不依赖投影约束的图方法（MSTParser、Dozat & Manning 2017）。"
+      }
+     ]
+    },
+    {
+     "id": "a1",
+     "kind": "assignment",
+     "title": "作业 1：词向量（共现矩阵 SVD、类比与 Skip-Gram 负采样梯度）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 1：词向量入门（wi23 zip，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a1.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 2：word2vec 求导与实现（wi23 zip，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a2.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 2 handout（PDF，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a2.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "a2",
+     "kind": "assignment",
+     "title": "作业 2：依存句法分析（转移式分析器）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 3（wi23 zip，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a3.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 3 handout（PDF，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a3_handout.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "rnn-mt",
+   "title": "模块二：语言模型、RNN 与机器翻译",
+   "items": [
+    {
+     "id": "language-models-rnn",
+     "kind": "lecture",
+     "title": "讲义 4：语言模型与循环神经网络",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "language-models-rnn",
+       "title": "n-gram 语言模型与 RNN（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 循环神经网络与语言模型（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture05-rnnlm.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：语言模型与 RNN（2019，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-2019-notes05-LM_RNN.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "博客：The Unreasonable Effectiveness of Recurrent Neural Networks",
+       "url": "https://karpathy.github.io/2015/05/21/rnn-effectiveness/"
+      },
+      {
+       "kind": "other",
+       "label": "论文：On the difficulty of training Recurrent Neural Networks",
+       "url": "https://arxiv.org/pdf/1211.5063.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lm-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "相比 n-gram 语言模型，神经网络语言模型（RNN LM）的根本优势是？",
+       "options": [
+        "参数更少",
+        "能表示任意长度的历史（稀疏性与 O(n^|V|^3) 存储问题消失），且词向量让相似上下文共享统计强度",
+        "训练更快"
+       ],
+       "answer": 1,
+       "explain": "官方讲义 5 的对比：n-gram 要存 O(|V|^n) 个条件分布、随 n 指数稀疏；RNN 把历史压进隐状态，长度不限，且经词向量共享统计强度。"
+      },
+      {
+       "id": "lm-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "语言模型给三个词的条件概率依次是 $0.2$、$0.5$、$0.1$。这个序列的困惑度（PPL $= \\\\exp$（平均负对数似然））是多少？（保留 3 位小数）",
+       "answer": [
+        "4.642",
+        "4.6416",
+        "4.64"
+       ],
+       "explain": "平均 NLL = (−ln0.2 − ln0.5 − ln0.1)/3 ≈ 1.5350，PPL = e^1.5350 ≈ 4.642。直觉：模型平均在约 4.6 个词里「拿不准」。"
+      },
+      {
+       "id": "lm-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "梯度裁剪（gradient clipping）解决什么、不解决什么？",
+       "options": [
+        "同时解决梯度消失和爆炸",
+        "只防梯度爆炸（把范数超限的梯度缩回来），不解决梯度消失",
+        "只解决梯度消失"
+       ],
+       "answer": 1,
+       "explain": "官方讲义：裁剪按全局范数给梯度设上限，爆炸被压制；消失来自连乘衰减，裁剪帮不上——要靠 LSTM/GRU 的门控（下一讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lstm-seq2seq",
+     "kind": "lecture",
+     "title": "讲义 5：LSTM、GRU 与 Seq2Seq 机器翻译",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lstm-seq2seq",
+       "title": "LSTM/GRU 与序列到序列模型（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · LSTM 与 GRU（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2019 梯度消失与 RNN 变体（双语字幕）",
+       "url": "https://www.bilibili.com/video/BV1Eb411H7Pq?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture06-fancy-rnn.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：语言模型与 RNN（同上一讲，LSTM 部分英文原文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-2019-notes05-LM_RNN.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Sequence to Sequence Learning with Neural Networks",
+       "url": "https://arxiv.org/pdf/1409.3215.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "博客：Understanding LSTM Networks",
+       "url": "http://colah.github.io/posts/2015-08-Understanding-LSTMs/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ls-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "LSTM 缓解梯度消失的关键结构是？",
+       "options": [
+        "输出门",
+        "细胞状态上的加法更新通路（遗忘门控制历史信息的线性保留）",
+        "输入门和输出门同时关闭"
+       ],
+       "answer": 1,
+       "explain": "官方讲义：细胞状态 c_t = f⊙c_{t-1} + i⊙g 是加法通路，梯度可以近乎无衰减地沿时间回传（f≈1 时接近恒等映射）；这是对 RNN 连乘衰减的修正。"
+      },
+      {
+       "id": "ls-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "某一步 LSTM 的忘记门输入是 1.5，经 sigmoid 后 $f = \\\\sigma(1.5)$。$f$ 约等于多少？（保留 4 位小数）",
+       "answer": [
+        "0.8176",
+        "0.818"
+       ],
+       "explain": "σ(1.5) = 1/(1+e^(−1.5)) ≈ 0.8176：约 82% 的细胞历史被保留。门控都是 sigmoid 输出 0–1 之间的「阀门」。"
+      },
+      {
+       "id": "ls-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "子词模型（BPE）解决机器翻译词表的什么问题？",
+       "options": [
+        "词表太大导致无法存储",
+        "OOV 与罕见词：把词拆成高频子词片段，任意新词都能由子词拼出，词表大小可控",
+        "翻译速度太慢"
+       ],
+       "answer": 1,
+       "explain": "官方讲义 6：BPE 从字符开始迭代合并最高频相邻对，词表 = 字符 + 高频合并片段；新词可以拆成子词序列，OOV 消失而词表规模可控（如 3 万到 5 万级）。"
+      }
+     ]
+    },
+    {
+     "id": "attention-nmt",
+     "kind": "lecture",
+     "title": "讲义 6：注意力机制与神经机器翻译",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "attention-nmt",
+       "title": "Seq2Seq+Attention、Beam Search 与 BLEU（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 翻译、Seq2Seq 与注意力（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2019 机器翻译与注意力（双语字幕）",
+       "url": "https://www.bilibili.com/video/BV1Eb411H7Pq?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture06-fancy-rnn.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：NMT、Seq2Seq 与注意力（2019，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-2019-notes06-NMT_seq2seq_attention.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：注意力机制原始论文（Bahdanau et al., 2014）",
+       "url": "https://arxiv.org/pdf/1409.0473.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：BLEU 原始论文",
+       "url": "https://www.aclweb.org/anthology/P02-1040.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Massive Exploration of Neural Machine Translation Architectures",
+       "url": "https://arxiv.org/pdf/1703.03906.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "at-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于 NMT 的四种解码策略（官方讲义笔记 Part VI《NMT, Seq2seq and Attention》），下列哪个说法是正确的？",
+       "options": [
+        "贪心搜索每步保留 K 个候选，K 越大越精确",
+        "束搜索每步保留 K 个候选逐步扩展、逐步淘汰，K 增大精度提高，K→∞ 时渐近逼近穷举搜索",
+        "祖先采样每步取条件概率最大的词，是 NMT 最常用的解码方法"
+       ],
+       "answer": 1,
+       "explain": "官方笔记的对比：穷举搜索要算完整个指数级空间，解码本身是 NP 完全问题；祖先采样按条件概率逐步随机抽词，渐近精确但方差大；贪心搜索每步只取条件概率最大的那一个词，一步选错整句跟着偏；束搜索每步把 K 条候选各扩展出 |V| 个续词、只保留最好的 K 条，K 越大越准、K→∞ 渐近等于穷举，且可以选一个兼顾精度与算力的 K——它是 NMT 里用得最多的解码方法。"
+      },
+      {
+       "id": "at-q2",
+       "origin": "official",
+       "type": "text",
+       "prompt": "按官方讲义笔记 Part VI 的 BLEU 定义手算：参考译文「i love deep learning」，机翻译文「i like deep learning」。先用截断计数算 unigram 精确率 p1 与 bigram 精确率 p2，再算等权 BLEU-2 = (p1·p2) 的平方根（两串等长，简洁惩罚为 1）。BLEU-2 等于多少？",
+       "answer": [
+        "0.5",
+        "0.50",
+        "0.500"
+       ],
+       "explain": "unigram：候选共 4 个词，i、deep、learning 都在参考里匹配，like 不匹配，p1 = 3/4；bigram：候选 3 个二元组中只有 (deep, learning) 匹配，p2 = 1/3。BLEU-2 = sqrt(3/4 × 1/3) = sqrt(1/4) = 0.5。两串同为 4 词，β = e^min(0, 1−4/4) = 1。这个口径就是站内作业 3 评测部分的等权 BLEU（BLEU-4 时即 w_n = 1/4 的四项几何平均）。"
+      },
+      {
+       "id": "at-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "官方讲义笔记 Part VI 的例子：机翻译文里 unigram「a」出现了 2 次，而参考译文里「a」只出现 1 次。BLEU 统计匹配数时怎么算这一项？为什么？",
+       "options": [
+        "算 2 次匹配，匹配得越多分数越高",
+        "算 1 次匹配：参考译文里的一个 n-gram 最多被匹配一次（截断计数），防止重复堆词刷高精确率",
+        "算 0 次匹配，重复出现的词一律不算"
+       ],
+       "answer": 1,
+       "explain": "官方笔记规定：对每个 n-gram 长度，参考译文里的一个 gram 不能被匹配超过一次——候选里多出来的「a」没有对应的参考词可配，所以只记 1 次匹配。不做截断的话，把任意高频词重复堆满译文就能把精确率刷到接近 1。这是 BLEU 的第一条防作弊约束；第二条是简洁惩罚 β = e^min(0, 1−len_ref/len_MT)，专治「只译半句拿满分」。"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "kind": "assignment",
+     "title": "作业 3：机器翻译（Beam Search 解码与 BLEU-4 评测）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 4：NMT（wi23 zip，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a4.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 4 handout（PDF，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a4.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "transformer-llm",
+   "title": "模块三：Transformer、预训练与大模型",
+   "items": [
+    {
+     "id": "transformers",
+     "kind": "lecture",
+     "title": "讲义 7：自注意力与 Transformer",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "transformers",
+       "title": "自注意力、多头注意力与 Transformer（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2023 自注意力与 Transformer（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture08-transformers.pdf"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：自注意力与 Transformer（2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/readings/cs224n-self-attention-transformers-2023_draft.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Attention Is All You Need",
+       "url": "https://arxiv.org/pdf/1706.03762.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "博客：The Illustrated Transformer",
+       "url": "https://jalammar.github.io/illustrated-transformer/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "tf-q1",
+       "origin": "official",
+       "type": "text",
+       "prompt": "自注意力的缩放点积（官方讲义笔记 Note 10《Self-Attention & Transformers》§3.4）：设查询 q、键 k 的各分量独立、均值 0、方差 1，维度 d = 64。未缩放时点积 q·k 的标准差大约是多少？",
+       "answer": [
+        "8",
+        "8.0"
+       ],
+       "explain": "q·k = Σ q_a·k_a 共 d 项，每项独立、均值 0、方差 1（Var(q_a·k_a) = Var(q_a)·Var(k_a) = 1），故 Var(q·k) = d = 64，标准差 = √64 = 8。维度一大，随机点积也会变大，softmax 输入饱和成近似独热、梯度趋零；所以 Vaswani et al. 把打分除以 √d，把方差拉回 1。d = 512 时标准差约 22.6，实测未缩放的 softmax 头名概率平均高达约 0.96，缩放后降到约 0.32。"
+      },
+      {
+       "id": "tf-q2",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "多头注意力（官方讲义笔记 Note 10 §3.1 的 sequence-tensor 形式）：k 个头、每头在 d/k 维上做注意力，为什么总计算量几乎不比单头贵？",
+       "options": [
+        "各个头共享同一套 Q、K、V 参数，不用重复算",
+        "把 XQ、XK、XV 各 reshape 成 (n, k, d/k)，头轴当批处理轴并行做低维注意力，矩阵总规模与单头 d 维同阶，最后只多一个拼接后的输出投影 O",
+        "每个头只负责一小段连续位置，各管各的所以省算力"
+       ],
+       "answer": 1,
+       "explain": "官方笔记的「sequence-tensor form」：每头的 K^(ℓ)、Q^(ℓ)、V^(ℓ) ∈ R^{d×(d/k)}，把投影结果按头切开、把头轴当批处理轴，k 个头并行做各自的 d/k 维注意力——除最后拼接过输出投影 O 外，总计算量与单头 d 维注意力同阶。这是低秩变换带来的「多头几乎免费」；每个头因此在各自的子空间里自由关注不同的模式。"
+      },
+      {
+       "id": "tf-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "《Attention Is All You Need》的对比表（课程链接论文，也见讲义页「复杂度」一节）：循环层每层 O(n·d²) 计算、需要 O(n) 个串行步；自注意力层呢？",
+       "options": [
+        "每层 O(n·d²)，串行步 O(n)",
+        "每层 O(n²·d)，串行步 O(1)——所有词对一步内直接交互，代价是计算量随序列长度平方增长",
+        "每层 O(n²·d²)，串行步 O(1)"
+       ],
+       "answer": 1,
+       "explain": "自注意力要算出全部 n² 个词对、每对做一次 d 维点积，每层 O(n²·d)；但整个 n×n 打分矩阵一次矩阵乘即可完成、没有串行依赖，串行步 O(1)，且任意两词只隔一层注意力（最大交互路径 O(1)）。这正是换掉循环的两个卖点：可并行、交互距离 O(1)；代价是长序列的平方计算量——n ≥ 50000 时每层 2.5×10^12，比循环层的 5×10^10 贵 50 倍，也是后续各种线性注意力工作的出发点。"
+      }
+     ]
+    },
+    {
+     "id": "pretraining",
+     "kind": "lecture",
+     "title": "讲义 8：预训练语言模型（BERT / GPT / T5）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "pretraining",
+       "title": "预训练范式：从 ELMo 到 BERT、GPT 与 T5（官方幻灯片）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2023 预训练（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture9-pretraining.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：BERT 原始论文（Devlin et al., 2018）",
+       "url": "https://arxiv.org/pdf/1810.04805.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Language Models are Few-Shot Learners（GPT-3）",
+       "url": "https://arxiv.org/pdf/2005.14165.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：T5 原始论文（Raffel et al., 2019）",
+       "url": "https://arxiv.org/pdf/1910.10683.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "pt-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "BERT 对被选中的 15% token 采用 80/10/10 的处理：80% 换成 [MASK] token、10% 换成随机词、10% 保留原词。这样设计的主要动机是什么？",
+       "options": [
+        "让预训练损失更容易收敛",
+        "微调输入里见不到 [MASK] token：若被掩位置永远显示同一特殊符号，模型会偷懒、不为非掩码词建立强表示；随机替换与保留原词迫使每个位置都被有效监督",
+        "扩大有效词表，缓解 UNK 问题",
+        "让下一句预测（NSP）任务更好训练"
+       ],
+       "answer": 1,
+       "explain": "出处：官方第 9 讲幻灯片（Devlin et al., 2018）。微调时输入中没有任何掩码符号；若预训练里被预测的位置一律显示同一符号，模型会「只在见到符号时才认真编码」，其余位置的表示退化。10% 随机替换与 10% 保留原词让模型无法只依赖掩码符号来判断哪里需要编码。"
+      },
+      {
+       "id": "pt-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "BERT 输入 200 个 token，按 15% 的比例选位置做掩码语言模型预测；被选中的位置里 80% 换成 [MASK] token、10% 换成随机词、10% 保留原词。期望有多少个 token 被换成[MASK]？",
+       "answer": [
+        "24",
+        "24.0"
+       ],
+       "explain": "实算：200 × 0.15 = 30 个位置被选中；30 × 0.8 = 24 个换成[MASK]（另有 3 个换随机词、3 个保留原词，30 × 0.1 = 3）。一行算式：200 × 0.15 × 0.8 = 24。"
+      },
+      {
+       "id": "pt-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "下列「架构 — 预训练目标」配对中，错误的是哪一个？（官方第 9 讲「三类架构、三种预训练目标」）",
+       "options": [
+        "编码器：掩码语言模型（BERT）",
+        "解码器：自回归语言建模（GPT 系列）",
+        "编码器-解码器：跨度损坏（T5）",
+        "解码器：下一句预测（NSP）"
+       ],
+       "answer": 3,
+       "explain": "NSP 是 BERT（编码器）的辅助预训练目标，不是解码器的；解码器的预训练目标是自回归语言建模，而且 RoBERTa 还证明 NSP 可以直接去掉。其余三条配对正是官方幻灯片给出的三类架构对应的三种目标。"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "kind": "assignment",
+     "title": "作业 4：Transformer（多头自注意力与因果掩码）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 5：Transformer 微调（wi23 zip，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a5.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Assignment 5 handout（PDF，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a5.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "prompting-rlhf",
+     "kind": "lecture",
+     "title": "讲义 9：提示学习、指令微调与 RLHF",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "prompting-rlhf",
+       "title": "提示工程、思维链、指令微调与人类反馈强化学习（官方幻灯片）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2023 提示学习与 RLHF（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture11-prompting-rlhf.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+       "url": "https://arxiv.org/abs/2201.11903"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Finetuned Language Models Are Zero-Shot Learners（指令微调）",
+       "url": "https://arxiv.org/abs/2109.01652"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Learning to summarize from human feedback（RLHF 代表作）",
+       "url": "https://arxiv.org/abs/2009.01325"
+      }
+     ],
+     "practice": [
+      {
+       "id": "pr-q1",
+       "origin": "official",
+       "type": "text",
+       "prompt": "官方幻灯片里零样本思维链的经典例题：一个杂技演员能抛 16 个球，一半是高尔夫球，高尔夫球里又有一半是蓝色的。蓝色高尔夫球有几个？",
+       "answer": [
+        "4",
+        "4 个",
+        "4个"
+       ],
+       "explain": "出处：官方第 11 讲幻灯片（Kojima et al., 2022）。一步步想：16 个球，一半是高尔夫球 → 8 个；高尔夫球里一半是蓝色 → 4 个。实算 16 ÷ 2 ÷ 2 = 4。「Let's think step by step」起的作用正是让模型把这两步中间推理写出来。"
+      },
+      {
+       "id": "pr-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "RLHF 奖励模型按 Bradley–Terry 目标训练。某对样本上，奖励模型给赢方 s_w 打 6.6 分、给输方 s_l 打 3.6 分。模型判定「s_w 胜过 s_l」的概率 σ(6.6 − 3.6) 是多少？（保留 4 位小数）",
+       "answer": [
+        "0.9526",
+        "0.95257",
+        "0.953"
+       ],
+       "explain": "σ 是 sigmoid：σ(3.0) = 1/(1 + e^(−3)) ≈ 0.9526（已实算）。Bradley–Terry 损失 −log σ(RM(s_w) − RM(s_l)) 的梯度会把赢方分数推高、输方压低，让模型裁决与人类一致的概率最大化。"
+      },
+      {
+       "id": "pr-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "RLHF 流水线的三个阶段，正确的顺序是哪一个？（官方第 11 讲「From Language Models to Assistants」）",
+       "options": [
+        "奖励模型训练 → 监督微调（SFT）→ PPO 强化学习",
+        "监督微调（SFT）→ 奖励模型训练 → PPO 强化学习（最大化「奖励模型打分 − KL 惩罚」）",
+        "PPO 强化学习 → 监督微调（SFT）→ 奖励模型训练",
+        "监督微调（SFT）→ PPO 强化学习 → 奖励模型训练"
+       ],
+       "answer": 1,
+       "explain": "出处：官方第 11 讲幻灯片（Stiennon et al., 2020；Ouyang et al., 2022）。第一阶段用标注员写的示范做 SFT；第二阶段用成对人类偏好按 Bradley–Terry 目标训练奖励模型；第三阶段复制 SFT 模型，用 PPO 最大化 RM(s) − β·log(p_RL(s)/p_PT(s))，KL 项防止策略偏离参考模型太远。奖励模型必须先于 PPO 训好，否则没有可优化的分数。"
+      }
+     ]
+    },
+    {
+     "id": "qa-rag",
+     "kind": "lecture",
+     "title": "讲义 10：问答与检索增强生成（RAG）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "qa-rag",
+       "title": "SQuAD、开放域问答、稠密检索与 RAG（官方幻灯片）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 问答系统（中英字幕，2021 版同名讲次）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture12-QA.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+       "url": "https://arxiv.org/pdf/1606.05250.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Dense Passage Retrieval for Open-Domain Question Answering",
+       "url": "https://arxiv.org/pdf/2004.04906.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks（RAG）",
+       "url": "https://arxiv.org/pdf/2005.11401.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "qr-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "（改编自官方 SQuAD 评测规则）预测答案是 December 1878，两个金标答案是 in 1878 与 in December 1878。按 SQuAD 规则：先规范化（小写、去冠词与标点），对每个金标各算一次 EM 与词级 F1，再取最大。该题的得分是？",
+       "options": [
+        "EM = 0，F1 = 0.8",
+        "EM = 0，F1 = 0.5",
+        "EM = 1，F1 = 0.8",
+        "EM = 0，F1 = 0.75"
+       ],
+       "answer": 0,
+       "explain": "规范化后预测为 {december, 1878}。EM：与两个金标都不完全相等，max{0, 0} = 0。F1：对金标 {in, 1878} 重合 1 个词，精确率 1/2、召回率 1/2，F1 = 0.5；对金标 {in, december, 1878} 重合 2 个词，精确率 2/2、召回率 2/3，F1 = 2×1×(2/3)/(1+2/3) = 0.8。取最大得 F1 = 0.8。SQuAD 正是这样对多金标取最大、用词级重合给部分分。"
+      },
+      {
+       "id": "qr-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "DPR 的对比学习目标下，一个训练批里只有三个段落：正例 p+ 与问题的点积为 2.0，两个负例的点积分别为 0.5 与 -1.0。正例的 softmax 概率 exp(2.0) / (exp(2.0) + exp(0.5) + exp(-1.0)) 是多少？（保留 3-4 位小数）",
+       "answer": [
+        "0.786",
+        "0.7856",
+        "0.785",
+        "0.79"
+       ],
+       "explain": "exp(2.0) = 7.389，exp(0.5) = 1.649，exp(-1.0) = 0.368，分母合计 9.406，概率 = 7.389 / 9.406 ≈ 0.786。DPR 的 in-batch negatives 就是把同批其他样本的段落当负例，训练把这个概率不断推向 1；本页讲义里还有一个同样的迷你算例。"
+      },
+      {
+       "id": "qr-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "（官方 RAG 公式）p(y|x) = Σ_{z ∈ top-K} p_η(z|x) · p_θ(y|x,z) 里，对候选文档 z 求和的边际化意味着什么？",
+       "options": [
+        "答案概率是「检索器选中该文档的概率」乘「生成器在该文档条件下生成该答案的概率」，对 top-K 个候选文档求和",
+        "生成器忽略文档内容，只靠参数里记住的知识生成答案",
+        "检索器对每个候选文档一视同仁，文档之间没有竞争"
+       ],
+       "answer": 0,
+       "explain": "RAG 把检索器 p_η(z|x)（DPR 式双编码器给出的文档分布）与生成器 p_θ(y|x,z) 组成一个联合模型：每个候选文档先按检索概率被选中，再作为生成条件，两项相乘后对 top-K 个 z 求和。知识显式放在文档里，可更新、可归因，这是 RAG 相对纯参数化闭卷模型的本质优势。"
+      }
+     ]
+    },
+    {
+     "id": "nlg-evaluation",
+     "kind": "lecture",
+     "title": "讲义 11：文本生成、评测指标与幻觉安全",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "nlg-evaluation",
+       "title": "解码策略、困惑度 / BLEU / ROUGE 与幻觉（官方幻灯片）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2023 自然语言生成（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1d6421f7oW?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2023 冬季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（Winter 2023，英文）",
+       "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/slides/cs224n-2023-lecture10-nlg.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：The Curious Case of Neural Text Degeneration（解码与困惑度评测）",
+       "url": "https://arxiv.org/pdf/1904.09751.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：How NOT To Evaluate Your Dialogue System",
+       "url": "https://arxiv.org/abs/1603.08023.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Holistic Evaluation of Language Models（幻觉与安全评测视角）",
+       "url": "https://arxiv.org/abs/2202.03629"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ne-q1",
+       "origin": "review",
+       "type": "text",
+       "prompt": "解码时模型在三个词上的分数是 S = (2.0, 1.0, 0.0)。τ = 1 时最高词的概率为 0.665；把温度降到 τ = 0.5 后，最高词的概率是多少？（保留 3-4 位小数）",
+       "answer": [
+        "0.8668",
+        "0.867",
+        "0.87",
+        "0.866"
+       ],
+       "explain": "τ = 0.5 时把分数除以 0.5 再 softmax：exp(4.0) = 54.598，exp(2.0) = 7.389，exp(0) = 1，分母 62.987，最高词概率 = 54.598 / 62.987 ≈ 0.8668。温度越低分布越尖、输出越保守；τ = 1 时是 exp(2.0) / (exp(2.0) + exp(1.0) + exp(0)) ≈ 0.665。"
+      },
+      {
+       "id": "ne-q2",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "（官方核采样定义）某一步模型在 5 个词上的概率为 0.45、0.30、0.15、0.07、0.03。取 top-p = 0.9 做核采样，核里包含哪些词？",
+       "options": [
+        "前 3 个（0.45 + 0.30 + 0.15 = 0.90）",
+        "前 2 个（累计 0.75）",
+        "前 4 个（累计 0.97）",
+        "全部 5 个"
+       ],
+       "answer": 0,
+       "explain": "核 = 累计概率达到 p 的最小前缀集合。按概率降序累加：0.45、0.75、0.90——到第 3 个词恰好达到 0.90 ≥ 0.9，所以核是前 3 个词，采样只在这 3 个词之间按重新归一化的概率进行。分布更尖时核自动更小、更平时更大，这正是 top-p 相对固定 k 的优势。"
+      },
+      {
+       "id": "ne-q3",
+       "origin": "review",
+       "type": "text",
+       "prompt": "按 BLEU-4 公式（修正 n-gram 精确率 + 短句惩罚）：参考句 the cat sat on the red mat，生成句 the cat sat on the mat。BLEU-4 是多少？（0-1 区间，保留 3-4 位小数）",
+       "answer": [
+        "0.673",
+        "0.6732",
+        "67.3",
+        "67.32"
+       ],
+       "explain": "逐阶修正精确率：p1 = 6/6、p2 = 4/5、p3 = 3/4、p4 = 2/3。生成长度 c = 6、参考长度 r = 7，短句惩罚 BP = exp(1 - 7/6) ≈ 0.8465。BLEU-4 = 0.8465 × (1 × 0.8 × 0.75 × 2/3) 的 1/4 次方 ≈ 0.673。对比讲义里的算例（7 词生成句 BLEU-4 ≈ 0.643）：这里短句惩罚在起作用。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "模块四：结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课考核（限时测验）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

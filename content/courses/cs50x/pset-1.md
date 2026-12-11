@@ -1,5 +1,7 @@
 # 习题集 1
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 要做什么
 
 1. 用你的 GitHub 账号登录 [submit.cs50.io](https://submit.cs50.io)，点击 <strong>Authorize cs50</strong>，然后关闭该标签页。

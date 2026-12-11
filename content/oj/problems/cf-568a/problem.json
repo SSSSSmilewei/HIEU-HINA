@@ -1,0 +1,216 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-568a",
+  "title": "Primes or Palindromes?",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/568/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nRikhail Mubinchik 认为，当前素数的定义已经过时，因为它们过于复杂且不可预测。而回文数则不同。回文数不仅美观，还具有不少显著的性质。请帮助 Rikhail 说服科学界接受这一观点！\n\n我们提醒你，一个数如果是大于 $1$ 的整数，且除了 $1$ 和它本身外不能被其他正整数整除，则称这个数为素数。\n\nRikhail 将一个正整数称为回文数，当且仅当它的十进制表示（不含前导零）是回文的，即从左向右和从右向左读相同。\n\n素数的一个问题在于它们太多了。我们给出如下记号：$π(n)$ 表示不超过 $n$ 的素数个数，$rub(n)$ 表示不超过 $n$ 的回文数个数。Rikhail 希望证明素数个数远多于回文数。\n\n他让你解决这样一个问题：给定系数 $A$，求最大的 $n$，使得 $π(n) \\leqslant A \\cdot rub(n)$。\n\n### 输入格式\n\n输入包含两个正整数 $p$ 和 $q$，分别是分数 $A$ 的分子和分母。\n\n### 输出格式\n\n如果存在这样的最大值 $n$，请输出它。否则输出“Palindromic tree is better than splay tree”。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1\n\n输出：\n40\n```\n\n**样例 2**\n\n```text\n输入：\n1 42\n\n输出：\n1\n```\n\n**样例 3**\n\n```text\n输入：\n6 4\n\n输出：\n172\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1",
+        "output": "40",
+        "hidden": false
+      },
+      {
+        "input": "1 42",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "6 4",
+        "output": "172",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 3000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation",
+    "math",
+    "number theory"
+  ],
+  "statementEn": "Rikhail Mubinchik believes that the current definition of prime numbers is obsolete as they are too complex and unpredictable. A palindromic number is another matter. It is aesthetically pleasing, and it has a number of remarkable properties. Help Rikhail to convince the scientific community in this!\n\nLet us remind you that a number is called prime if it is integer larger than one, and is not divisible by any positive integer other than itself and one.\n\nRikhail calls a number a palindromic if it is integer, positive, and its decimal representation without leading zeros is a palindrome, i.e. reads the same from left to right and right to left.\n\nOne problem with prime numbers is that there are too many of them. Let's introduce the following notation: π(n) — the number of primes no larger than n, rub(n) — the number of palindromic numbers no larger than n. Rikhail wants to prove that there are a lot more primes than palindromic ones.\n\nHe asked you to solve the following problem: for a given value of the coefficient A find the maximum n, such that π(n) ≤ A·rub(n).\n\n### Input\n\nThe input consists of two positive integers p, q, the numerator and denominator of the fraction that is the value of A ($$A = \\frac{p}{q}$$, $$p,q \\leq 10^4, \\frac{1}{42} \\leq \\frac{p}{q} \\leq 42$$).\n\n### Output\n\nIf such maximum number exists, then print it. Otherwise, print \"Palindromic tree is better than splay tree\" (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1\n\nOutput:\n40\n```\n\n**Example 2**\n\n```text\nInput:\n1 42\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n6 4\n\nOutput:\n172\n```\n\n### Note\n"
+}

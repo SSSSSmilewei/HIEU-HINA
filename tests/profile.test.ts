@@ -98,3 +98,34 @@ describe("个人主页", () => {
     expect(out.data.gitAvailable).toBe(false);
   });
 });
+
+describe("个人主页的贡献图（2026-12-06：以往协会仓库的提交为准）", () => {
+  test("仓库服务可用时读它的热力图；不可用时退回站内学习记录", async () => {
+    const { env, call } = await setup();
+    // 没开仓库服务：退回站内记录
+    const site = await call("lin", "GET", "/api/u/lin");
+    expect(site.data.contributionSource).toBe("site");
+
+    // 开了仓库服务、这个人有仓库账号：读 /users/<名>/heatmap，按北京时间归到天
+    const uid = (await env.DB.prepare("SELECT id FROM users WHERE username = 'lin'").first<{ id: string }>())!.id;
+    await env.DB.prepare("INSERT INTO forgejo_users (user_id, username, created_at) VALUES (?, 'lin', ?)").bind(uid, Date.now()).run();
+    const e = env as unknown as Record<string, unknown>;
+    e.FORGEJO_URL = "http://forgejo.test";
+    e.FORGEJO_TOKEN = "t";
+    const real = globalThis.fetch;
+    const today = new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
+    const noonToday = Date.parse(`${today}T12:00:00+08:00`) / 1000;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/users/lin/heatmap")) return Response.json([{ timestamp: noonToday, contributions: 3 }]);
+      return Response.json([]);
+    }) as typeof fetch;
+    try {
+      const git = await call("lin", "GET", "/api/u/lin");
+      expect(git.data.contributionSource).toBe("git");
+      expect(git.data.contributions).toEqual({ [today]: 3 });
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+});

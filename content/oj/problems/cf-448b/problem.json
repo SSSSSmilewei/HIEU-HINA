@@ -1,0 +1,264 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-448b",
+  "title": "Suffix Structures",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/448/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nBizon the Champion 不仅是一头普通的野牛，他还是“野牛队”的明星。\n\n在一次比赛中，“野牛队”遇到了一个问题：“给定两个不同的单词 $s$ 和 $t$，需要将单词 $s$ 转换成单词 $t$。” 队员们认为这道题很简单，因为他们对后缀数据结构非常熟悉。Bizon Senior 擅长使用后缀自动机，他可以通过这种工具每次删除字符串中的一个字符。Bizon Middle 则对后缀数组了如指掌，他可以在字符串中任意交换两个字符。他们虽然对后缀树并不了解，但后缀树能够实现更多的功能。\n\nBizon the Champion 想知道“野牛队”能否完成这个任务。也许答案并不需要同时使用这两种数据结构。请判断他们是否能完成任务，如果能，是如何实现的？是只需要使用后缀自动机，还是只需用后缀数组，或者是需要两者兼用呢？注意，任何一种结构都可以无限次使用，且使用顺序不受限制。\n\n### 输入格式\n\n第一行是一个非空单词 $s$。  \n第二行是一个非空单词 $t$。  \n注意，单词 $s$ 和 $t$ 互不相同。每个单词仅由小写英文字母组成，每个单词最多包含 100 个字母。\n\n### 输出格式\n\n请在一行中输出答案。如果即便使用后缀数组和后缀自动机也无法将单词 $s$ 转换为单词 $t$，请输出 `need tree`。如果仅需要使用后缀自动机便可解决问题，请输出 `automaton`。如果只需使用后缀数组即可完成转换，则输出 `array`。如果需要同时使用这两种数据结构才能解决问题，请输出 `both`。\n\n题目保证，如果问题可以只用后缀数组解决，那么只用后缀自动机是不能解决的。反之亦然。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nautomaton\ntomat\n\n输出：\nautomaton\n```\n\n**样例 2**\n\n```text\n输入：\narray\narary\n\n输出：\narray\n```\n\n**样例 3**\n\n```text\n输入：\nboth\nhot\n\n输出：\nboth\n```\n\n**样例 4**\n\n```text\n输入：\nneed\ntree\n\n输出：\nneed tree\n```\n\n### 说明/提示\n\n在第三个样例中，你可以先利用后缀自动机删除第一个字符，把“both”变成“oth”，然后利用后缀数组进行两次交换得到“hot”。\n\n **本翻译由 AI 自动生成**",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "automaton\ntomat",
+        "output": "automaton",
+        "hidden": false
+      },
+      {
+        "input": "array\narary",
+        "output": "array",
+        "hidden": false
+      },
+      {
+        "input": "both\nhot",
+        "output": "both",
+        "hidden": false
+      },
+      {
+        "input": "need\ntree",
+        "output": "need tree",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "Bizon the Champion isn't just a bison. He also is a favorite of the \"Bizons\" team.\n\nAt a competition the \"Bizons\" got the following problem: \"You are given two distinct words (strings of English letters), s and t. You need to transform word s into word t\". The task looked simple to the guys because they know the suffix data structures well. Bizon Senior loves suffix automaton. By applying it once to a string, he can remove from this string any single character. Bizon Middle knows suffix array well. By applying it once to a string, he can swap any two characters of this string. The guys do not know anything about the suffix tree, but it can help them do much more.\n\nBizon the Champion wonders whether the \"Bizons\" can solve the problem. Perhaps, the solution do not require both data structures. Find out whether the guys can solve the problem and if they can, how do they do it? Can they solve it either only with use of suffix automaton or only with use of suffix array or they need both structures? Note that any structure may be used an unlimited number of times, the structures may be used in any order.\n\n### Input\n\nThe first line contains a non-empty word s. The second line contains a non-empty word t. Words s and t are different. Each word consists only of lowercase English letters. Each word contains at most 100 letters.\n\n### Output\n\nIn the single line print the answer to the problem. Print \"need tree\" (without the quotes) if word s cannot be transformed into word t even with use of both suffix array and suffix automaton. Print \"automaton\" (without the quotes) if you need only the suffix automaton to solve the problem. Print \"array\" (without the quotes) if you need only the suffix array to solve the problem. Print \"both\" (without the quotes), if you need both data structures to solve the problem.\n\nIt's guaranteed that if you can solve the problem only with use of suffix array, then it is impossible to solve it only with use of suffix automaton. This is also true for suffix automaton.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nautomaton\ntomat\n\nOutput:\nautomaton\n```\n\n**Example 2**\n\n```text\nInput:\narray\narary\n\nOutput:\narray\n```\n\n**Example 3**\n\n```text\nInput:\nboth\nhot\n\nOutput:\nboth\n```\n\n**Example 4**\n\n```text\nInput:\nneed\ntree\n\nOutput:\nneed tree\n```\n\n### Note\n\nIn the third sample you can act like that: first transform \"both\" into \"oth\" by removing the first character using the suffix automaton and then make two swaps of the string using the suffix array and get \"hot\".\n"
+}

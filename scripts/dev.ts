@@ -74,20 +74,23 @@ function readVars(): Record<string, string> {
 const env = { DB: new LocalD1(sqlite), ASSETS, ...readVars() } as unknown as import("../src/worker/env").Env;
 
 /* ---------- 拦截推送 ---------- */
+// 默认拦截（开发时不真发推送）；LOCAL_INTERCEPT_PUSH=0 时放行真实推送（预备/接管用）
 export const sentNotifications: { url: string; body: string }[] = [];
 const realFetch = globalThis.fetch;
-globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-  if (/wxpusher\.zjiecode\.com|sctapi\.ftqq\.com/.test(url)) {
-    const body = typeof init?.body === "string" ? init.body : String(init?.body ?? "");
-    sentNotifications.push({ url, body });
-    console.log(`[通知] ${url}\n${body.slice(0, 500)}\n`);
-    return new Response(JSON.stringify({ code: 1000, success: true, msg: "ok(本地模拟)" }), {
-      headers: { "content-type": "application/json" },
-    });
-  }
-  return realFetch(input as RequestInfo, init);
-}) as typeof fetch;
+if (process.env.LOCAL_INTERCEPT_PUSH !== "0") {
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (/wxpusher\.zjiecode\.com|sctapi\.ftqq\.com/.test(url)) {
+      const body = typeof init?.body === "string" ? init.body : String(init?.body ?? "");
+      sentNotifications.push({ url, body });
+      console.log(`[通知] ${url}\n${body.slice(0, 500)}\n`);
+      return new Response(JSON.stringify({ code: 1000, success: true, msg: "ok(本地模拟)" }), {
+        headers: { "content-type": "application/json" },
+      });
+    }
+    return realFetch(input as RequestInfo, init);
+  }) as typeof fetch;
+}
 
 const pending = new Set<Promise<unknown>>();
 const ctx = {
@@ -98,13 +101,19 @@ const ctx = {
   passThroughOnException() {},
 };
 
+const host = process.env.HOST ?? "127.0.0.1";
 Bun.serve({
   port,
+  hostname: host,
   idleTimeout: 255,
   fetch(req) {
+    // 挂在 Caddy / Nginx 等 TLS 反向代理后面时，按 X-Forwarded-Proto 还原 https，避免 Worker 触发 308 死循环
+    if (req.headers.get("x-forwarded-proto") === "https" && req.url.startsWith("http://")) {
+      return worker.fetch(new Request(`https://${req.url.slice(7)}`, req), env, ctx);
+    }
     return worker.fetch(req, env, ctx);
   },
 });
 
 setInterval(() => worker.scheduled({ cron: "*/5 * * * *", scheduledTime: Date.now() }, env, ctx), 5 * 60_000);
-console.log(`本地服务已启动：http://localhost:${port}  （数据库 ${dbFile}）`);
+console.log(`本地服务已启动：http://${host}:${port}  （数据库 ${dbFile}）`);

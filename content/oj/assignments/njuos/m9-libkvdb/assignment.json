@@ -1,0 +1,85 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuos",
+ "id": "m9-libkvdb",
+ "title": "M9 libkvdb：带崩溃一致性的键值数据库",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/OS/2026/labs/M9.md",
+ "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+ "item": "lab-m9",
+ "repoDir": "minilab/m9-libkvdb",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "libkvdb",
+   "title": "libkvdb：put/get、线程安全、进程安全与崩溃一致性",
+   "titleEn": "libkvdb: put/get, thread safety, process safety and crash consistency",
+   "kind": "project",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "hard",
+   "source": "https://jyywiki.cn/OS/2026/labs/M9.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nKey-Value 数据库（KVDB）是现代系统里最常见的持久化组件之一。数据库提供 ACID 保证，其中**崩溃一致性**（crash consistency）是持久化存储系统设计的核心挑战：系统可能在任意时刻断电、panic 或被 `kill -9`，重启后必须能恢复到一致状态——不损坏、不丢失已提交的操作、不出现「写了一半」的不可恢复状态。本实验（改编自南京大学《操作系统》课程 2026 春季 MiniLab M9）实现带崩溃一致性的嵌入式 KV 数据库 `libkvdb`。\n\n## 实验要求\n\n在起始文件 `kvdb.c` 中实现 `kvdb.h` 声明的四个函数（接口与官方完全一致）：\n\n```c\nint kvdb_open(struct kvdb_t *db, const char *path);\nint kvdb_put(struct kvdb_t *db, const char *key, const char *value);\nint kvdb_get(struct kvdb_t *db, const char *key, char *buf, size_t length);\nint kvdb_close(struct kvdb_t *db);\n```\n\n- 数据库文件是当前目录下的一个 regular file（名字由驱动指定，为 `judge-db.kv`）；文件格式与 `struct kvdb_t` 内部状态**自由设计**（`kvdb.h` 已把状态藏在 `impl` 指针后面，`kvdb_open` 里分配即可）。\n- **进程安全、线程安全**：允许多个进程中的多个线程同时打开同一个数据库并发访问；一个进程（线程）写入的 key 能被另外的进程（线程）读到。\n- **崩溃一致性**：`write` 系统调用不保证原子性（数据可能只落盘一部分）。在文件**任意字节位置被截断**之后，`kvdb_open` 必须仍然成功，且每个键读到的值要么是「曾经写入的某个完整值」、要么是「不存在」，绝不能是损坏的垃圾值。\n- `kvdb_put` 返回 0 表示提交成功——已提交的操作不能丢（`fsync`/`fdatasync` 是你的朋友）。\n- `kvdb_get` 把值拷进 `buf`（最多 length−1 字节、以 `\\0` 结尾），返回实际拷贝字节数；键不存在返回 −1。\n\n判题驱动（只读 `test_kvdb_hiana.c`）从标准输入读一个词选阶段：`basic`（单线程最近写可见性、覆盖、重开）、`crash`（6 个键写入后依次截断到 6 个固定位置，每次截断后重开并逐键校验）、`threads`（2 线程各写 60 个键，汇合后全量校验）、`multiproc`（子进程写入、父进程读取）。性质检查在驱动内完成，打印 `xxx ok` / `xxx FAIL`；任何满足规约的实现输出完全一致。\n\n## 输入格式\n\n一行一个词：`basic`、`crash`、`threads` 或 `multiproc`。\n\n## 输出格式\n\n若干行 `检查名 ok`（或 `FAIL`），最后一行 `driver-exit ok`（或 `FAIL`）。单线程语义部分打印的值是唯一确定的（最近写可见性）；并发与崩溃部分是驱动按规约做的性质检查。\n\n## 样例\n\n输入 `basic` 时参考解的输出形如：\n\n```text\nopen ok\nput ok\nget ok\n...\ndriver-exit ok\n```\n\n## 说明与提示\n\n- 「追加日志 + 每条记录带校验和」是最容易写对的格式：`kvdb_open` 时顺序重放日志，校验和不匹配的尾部记录（正是崩溃撕裂的部分）直接丢弃；每条 `put` 先追加、`fdatasync`、再返回。\n- 多进程并发写同一个文件需要 `flock`（或 `fcntl` 记录锁）；多线程还需要进程内的互斥。官方口径「get 返回在全局顺序中最近一次 put 的值」在单线程用例里是确定的，并发用例由驱动的性质检查兜底。\n- 把 `kvdb_open` 写成「先重放日志建内存索引、之后 get 走内存」是最常见的架构；注意截断后的重放要在校验失败处**停下来**，而不是崩溃。\n\n## 数据范围与约束\n\n- 键、值均为不超过 100 字节的字符串；每阶段总写入量不超过 200 KB。\n- 时间限制 4000 毫秒（编译带 `-pthread`），内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nKey-value databases (KVDBs) are among the most common persistence components in modern systems. Databases provide ACID guarantees, and **crash consistency** is the heart of the persistence story: the system may lose power, panic, or get `kill -9`ed at any moment, and after a restart it must come back consistent — no corruption, no lost committed operations, no unrecoverable half-written state. This problem is adapted from MiniLab M9 of Nanjing University's Operating Systems course (Spring 2026): an embedded, crash-consistent KV database, `libkvdb`.\n\n## Task\n\nImplement the four functions declared in `kvdb.h` inside the starter file `kvdb.c` (the interface matches the official lab exactly):\n\n```c\nint kvdb_open(struct kvdb_t *db, const char *path);\nint kvdb_put(struct kvdb_t *db, const char *key, const char *value);\nint kvdb_get(struct kvdb_t *db, const char *key, char *buf, size_t length);\nint kvdb_close(struct kvdb_t *db);\n```\n\n- The database is a regular file in the current directory (named by the driver, `judge-db.kv`); the file format and the internal state behind `struct kvdb_t` are **yours to design** (`kvdb.h` hides the state behind an `impl` pointer; allocate it in `kvdb_open`).\n- **Process-safe and thread-safe**: multiple threads in multiple processes may open the same database concurrently; a key written by one process/thread is readable by the others.\n- **Crash consistency**: the `write` syscall gives no atomicity (a write may land only partially). After the file is **truncated at an arbitrary byte offset**, `kvdb_open` must still succeed, and every key must read back either \"some complete value ever written\" or \"not present\" — never corrupted garbage.\n- A `kvdb_put` returning 0 counts as committed — committed operations must not be lost (`fsync`/`fdatasync` is your friend).\n- `kvdb_get` copies the value into `buf` (at most length−1 bytes, `\\0`-terminated) and returns the number of bytes copied; it returns −1 for a missing key.\n\nThe driver (read-only `test_kvdb_hiana.c`) reads one word from standard input to pick a phase: `basic` (single-threaded most-recent-write visibility, overwrite, reopen), `crash` (write 6 keys, then truncate the file to 6 fixed offsets one by one, reopening and checking all keys after each cut), `threads` (2 threads write 60 keys each, verified after joining), `multiproc` (a child process writes, the parent reads). Property checks happen inside the driver and print `xxx ok` / `xxx FAIL`; any implementation satisfying the specification prints exactly the same output.\n\n## Input\n\nOne word per line: `basic`, `crash`, `threads`, or `multiproc`.\n\n## Output\n\nSeveral lines of `check ok` (or `FAIL`), ending with `driver-exit ok` (or `FAIL`). Values printed in the single-threaded part are uniquely determined (most-recent-write visibility); the concurrent and crash parts are property checks performed by the driver.\n\n## Examples\n\nWith input `basic` the reference solution prints:\n\n```text\nopen ok\nput ok\nget ok\n...\ndriver-exit ok\n```\n\n## Notes\n\n- \"Append-only log + per-record checksum\" is the easiest format to get right: `kvdb_open` replays the log in order and drops the trailing record whose checksum fails (exactly the part torn by a crash); each `put` appends, calls `fdatasync`, then returns.\n- Concurrent multi-process writers on one file need `flock` (or `fcntl` record locks); multiple threads additionally need an in-process mutex. The official \"get returns the value of the most recent put in a global order\" is deterministic in the single-threaded cases; the concurrent cases are covered by the driver's property checks.\n- The most common architecture is `kvdb_open` replaying the log into an in-memory index and `get` serving from memory; when replaying a truncated file, **stop** at the first checksum failure instead of crashing.\n\n## Constraints\n\n- Keys and values are strings of at most 100 bytes; each phase writes at most 200 KB in total.\n- Time limit 4000 ms (compiled with `-pthread`), memory limit 256 MB.\n",
+   "editable": [
+    "kvdb.c"
+   ],
+   "focus": {
+    "file": "kvdb.c",
+    "symbol": "kvdb_open"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_kvdb_hiana.c"
+    ],
+    "cflags": [
+     "-pthread"
+    ],
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "basic\n",
+      "output": "open ok\nput ok\nget ok\nput ok\nget ok\nput ok\nabsent ok\nclose ok\nreopen ok\nget ok\nget ok\nclose2 ok\ndriver-exit ok\n"
+     },
+     {
+      "input": "crash\n",
+      "output": "open ok\nput ok\nput ok\nput ok\nput ok\nput ok\nput ok\nclose ok\ncrash-reads ok\ncrash-reads ok\ncrash-reads ok\ncrash-reads ok\ncrash-reads ok\ncrash-reads ok\ndriver-exit ok\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 4000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 27 讲：数据库系统（站内讲义）",
+     "href": "/courses/njuos/learn/lec27"
+    }
+   ],
+   "hints": [
+    "追加日志 + 每条记录带校验和：[klen][vlen][key][val][checksum]，打开时顺序重放，校验失败的尾部直接丢弃。",
+    "put 的顺序：pwrite 完整记录 → fdatasync → 更新内存索引 → 返回 0；返回 0 就代表已提交、崩溃也不丢。",
+    "多进程靠 flock(LOCK_EX) 包住每次 put；多线程再加 pthread mutex。截断测试只要求「打开成功且值 ∈ 写过的完整值」。"
+   ],
+   "tags": [
+    "持久化",
+    "崩溃一致性",
+    "KV 数据库"
+   ]
+  }
+ ]
+}

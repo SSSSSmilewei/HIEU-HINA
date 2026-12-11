@@ -1,17 +1,28 @@
 {
  "format": "hiana-course@1",
  "slug": "cmu10-708",
- "title": "CMU 10-708: Probabilistic Graphical Models",
+ "title": "CMU 10-708：概率图模型（Probabilistic Graphical Models）",
+ "titleEn": "CMU 10-708: Probabilistic Graphical Models",
  "category": "机器学习进阶",
  "provider": "CMU",
- "instructors": [],
- "language": "",
- "prerequisites": "Machine Learning, Deep Learning, Reinforcement Learning",
+ "instructors": [
+  "Eric Xing",
+  "Maruan Pacheco",
+  "Matt Gormley"
+ ],
+ "language": "Python",
+ "prerequisites": "概率统计、线性代数、机器学习基础（如 10-601 / CS229），建议先修深度学习",
  "difficulty": 5,
- "hours": "",
+ "hours": "80 小时",
  "summary": "这门课程是 CMU 的图模型基础 + 进阶课，授课老师为 Eric P. Xing，涵盖了图模型基础，与神经网络的结合，在强化学习中的应用，以及非参数方法，相当硬核。",
- "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "tags": [
+  "概率图模型",
+  "机器学习",
+  "贝叶斯网络",
+  "变分推断"
+ ],
+ "license": "官方讲义笔记、幻灯片与作业 © CMU 10-708 课程组（sailinglab.github.io，仅供学习交流使用）；站内中文翻译 海纳协会（机器辅助翻译、非官方、仅供内部学习交流）；介绍文字 © csdiy.wiki（MIT 许可）",
+ "mapBiome": "autumn",
  "intro": {
   "community": "## 课程简介\n\n- 课程网站：<https://sailinglab.github.io/pgm-spring-2019/>\n- 课程网站包含了所有的资源：slides, notes, video, homework, and project\n\n这门课程是 CMU 的图模型基础 + 进阶课，授课老师为 Eric P. Xing，涵盖了图模型基础，与神经网络的结合，在强化学习中的应用，以及非参数方法，相当硬核。\n",
   "communitySource": {
@@ -29,10 +40,927 @@
  "links": [
   {
    "kind": "website",
-   "label": "课程网站",
+   "label": "课程网站（Spring 2019）",
    "url": "https://sailinglab.github.io/pgm-spring-2019/"
+  },
+  {
+   "kind": "video",
+   "label": "视频 · B 站 2020 春中英字幕合集（28 分 P）",
+   "url": "https://www.bilibili.com/video/BV1k84y1Y7w6"
+  },
+  {
+   "kind": "video",
+   "label": "视频 · 官方 Spring 2019 YouTube 播放列表（英文）",
+   "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+  },
+  {
+   "kind": "assignments",
+   "label": "作业（官方 HW1–HW4）",
+   "url": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw1/assignment.pdf"
   }
  ],
- "modules": [],
- "titleEn": "CMU 10-708: Probabilistic Graphical Models"
+ "modules": [
+  {
+   "id": "representation",
+   "title": "模块一：表示与精确推断",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：课程怎么学、作业怎么交",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "课程导论 · 中英字幕（2020 版第 1 讲）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "website",
+       "label": "官方课程网站（Spring 2019，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/"
+      },
+      {
+       "kind": "website",
+       "label": "官方课表与幻灯片入口（英文）",
+       "url": "https://cs.cmu.edu/~epxing/Class/10708-19/lectures"
+      },
+      {
+       "kind": "notes",
+       "label": "参考教材：Koller & Friedman《Probabilistic Graphical Models》相关章节（课程指定读物，英文）",
+       "url": "https://cs.cmu.edu/~epxing/Class/10708-19/lectures"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "intro-gm",
+     "kind": "lecture",
+     "title": "讲义 1：概率图模型导论",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "intro-gm",
+       "title": "图模型导论：联合分布的紧凑表示（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 图模型导论（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-01/"
+      },
+      {
+       "kind": "other",
+       "label": "Jordan：《Graphical Models》综述（英文）",
+       "url": "https://www.cs.cmu.edu/~epxing/Class/10708-17/reading/graphical_model_Jordan.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ig-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "图模型把建模统一成的三个基本问题是？",
+       "options": [
+        "生成、判别、对抗",
+        "表示、推断、学习",
+        "训练、验证、测试"
+       ],
+       "answer": 1,
+       "explain": "官方第 1 讲开篇：表示（联合分布怎么紧凑地写出来）、推断（概率查询怎么算）、学习（参数与结构怎么从数据定）。全课按这三问展开。"
+      },
+      {
+       "id": "ig-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "8 个二值随机变量排成一条链（$X_1 \\to X_2 \\to \\dots \\to X_8$）。按链式因子分解需要多少个参数？（对比：完整联合分布表需要 $2^8-1=255$ 个）",
+       "answer": [
+        "15",
+        "15 个",
+        "1+14"
+       ],
+       "explain": "P(X1) 一个参数；每个 P(Xi|Xi-1)（i=2..8）二值条件分布 2 个参数，共 7×2=14；合计 15。结构带来的节省随变量数指数增长——这正是图模型的第一大好处。"
+      },
+      {
+       "id": "ig-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "贝叶斯网络里一个节点的马尔可夫毯（Markov blanket）由哪些节点组成？",
+       "options": [
+        "父节点与子节点",
+        "父节点、子节点、以及子节点的其他父节点",
+        "全部祖先节点"
+       ],
+       "answer": 1,
+       "explain": "官方笔记的定义：parents + children + children's parents。给定马尔可夫毯后，节点与图中其余部分条件独立。"
+      }
+     ]
+    },
+    {
+     "id": "bayesian-nets",
+     "kind": "lecture",
+     "title": "讲义 2：贝叶斯网络与 d-分离",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "bayesian-nets",
+       "title": "有向图模型：贝叶斯网络、I-map 与 d-分离（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 有向图模型（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-02/"
+      },
+      {
+       "kind": "other",
+       "label": "Koller & Friedman 教材 Ch. 3（课程指定读物，英文）",
+       "url": "https://www.cs.cmu.edu/~epxing/Class/10708-17/readings/Ch%203.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "bn-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自官方讲义 Lecture 2 的 I(G) 课堂例题。设四变量有向图边集为 $\\{x_1 \\to x_3,\\ x_1 \\to x_4,\\ x_2 \\to x_3\\}$（$x_1$ 是 $x_3$、$x_4$ 的共同父节点，$x_2$ 与 $x_1$ 在 $x_3$ 处构成 V 结构）。下列哪条条件独立成立？",
+       "options": [
+        "$x_2 \\perp x_4 \\mid x_1$",
+        "$x_2 \\perp x_4 \\mid x_3$",
+        "$x_2 \\perp x_1 \\mid x_3$",
+        "$x_3 \\perp x_4$"
+       ],
+       "answer": 0,
+       "explain": "从 $x_2$ 到 $x_4$ 只有路径 $x_2 \\to x_3 \\leftarrow x_1 \\to x_4$。给定 $x_1$：非碰撞节点 $x_1$ 被观察，共同原因段被阻断，路径不活跃，所以 $x_2 \\perp x_4 \\mid x_1$ 成立（同样成立的有 $x_2 \\perp x_4$ 与 $x_2 \\perp x_4 \\mid \\{x_1, x_3\\}$）。给定 $x_3$ 时 V 结构被激活，$x_2$ 与 $x_4$、$x_2$ 与 $x_1$ 都变得相关；不加任何观察时 $x_3$、$x_4$ 经共同原因 $x_1$ 相关。因此 B、C、D 都不成立。"
+      },
+      {
+       "id": "bn-q2",
+       "origin": "official",
+       "type": "text",
+       "prompt": "用讲义《贝叶斯网络与 d-分离》学生网络一节的条件概率表计算推荐信为好的概率 $P(L=1)$。参数：$P(D=1)=0.4$，$P(I=1)=0.3$，$P(G \\mid D,I)$ 四行依次为 $(0.3, 0.4, 0.3)$、$(0.9, 0.08, 0.02)$、$(0.05, 0.25, 0.7)$、$(0.5, 0.4, 0.1)$（按 $(D,I)=(0,0),(0,1),(1,0),(1,1)$，列为 $g_1,g_2,g_3$），$P(L=1 \\mid G)=0.9/0.6/0.1$（按 $g_1,g_2,g_3$）。答案写小数（至少 3 位有效数字）。",
+       "answer": [
+        "0.5398",
+        "0.540",
+        "0.54"
+       ],
+       "explain": "先算成绩边缘：$P(G=g_1)=0.6\\times0.7\\times0.3+0.6\\times0.3\\times0.9+0.4\\times0.7\\times0.05+0.4\\times0.3\\times0.5=0.362$；同法 $P(G=g_2)=0.3004$、$P(G=g_3)=0.3376$（三者和为 1，可自查）。再全概率展开：$P(L=1)=0.9\\times0.362+0.6\\times0.3004+0.1\\times0.3376=0.3258+0.18024+0.03376=0.5398$。链式法则沿父节点把 47 个自由参数的联合表压缩成 14 个参数，这类边缘计算就是因子分解的直接回报。"
+      },
+      {
+       "id": "bn-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自官方讲义 Lecture 2 的课堂例子：闹钟慢了（$A$）与堵车（$B$）都可能使我迟到（$C$）。在 V 结构 $A \\to C \\leftarrow B$ 中，观察到 $C$ 之后 $A$ 与 $B$ 的关系是？",
+       "options": [
+        "变得条件相关：确认一个原因会「解释掉」另一个原因（explaining away）",
+        "变得条件独立：观察效果切断了两个原因之间的联系",
+        "保持边缘独立不变：观察 $C$ 对 $A$、$B$ 的关系没有影响",
+        "与链式结构 $A \\to B \\to C$ 在条件独立上行为完全相同"
+       ],
+       "answer": 0,
+       "explain": "V 结构里 $P(A,B)=P(A)P(B)$（原因们边缘独立），但 $P(A,B \\mid C)$ 一般不能分解。以讲义学生网络为例：只看到成绩差时 $P(I=1 \\mid G=g_3) \\approx 0.0462$，再知道考试难（$D=1$）则升到 $\\approx 0.0577$——「题难」分走了「成绩差」对智力弱的指控。观察效果变量反而激活原因间的相关，这是 d-分离四种两段径里唯一「观察才活跃」的形态。"
+      }
+     ]
+    },
+    {
+     "id": "markov-random-fields",
+     "kind": "lecture",
+     "title": "讲义 3：马尔可夫随机场与 Hammersley-Clifford",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "markov-random-fields",
+       "title": "无向图模型：马尔可夫随机场、团与 Hammersley-Clifford 定理（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 无向图模型（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-03/"
+      },
+      {
+       "kind": "other",
+       "label": "Koller & Friedman 教材 Ch. 4（课程指定读物，英文）",
+       "url": "http://www.cs.cmu.edu/~epxing/Class/10708-17/readings/Ch%204.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "mrf-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自官方讲义 Lecture 3 的无向 P-map 反例图：四节点环 $A - B - C - D - A$。按全局马尔可夫性质（无向分离），下列哪条独立成立？",
+       "options": [
+        "$A \\perp C \\mid \\{B, D\\}$",
+        "$A \\perp C \\mid B$",
+        "$A \\perp C$",
+        "$B \\perp D \\mid \\{A\\}$"
+       ],
+       "answer": 0,
+       "explain": "环上 $A$ 到 $C$ 有两条路径：$A - B - C$ 与 $A - D - C$。给定 $\\{B, D\\}$ 时两条路都被挡住（分离成立），所以 $A \\perp C \\mid \\{B, D\\}$ 成立；对称地 $B \\perp D \\mid \\{A, C\\}$ 也成立。只给 $B$ 时路径 $A - D - C$ 仍然畅通（B 错）；什么都不给时两条路都畅通（C 错）；只给 $\\{A\\}$ 时路径 $B - C - D$ 畅通（D 错）。恰好这两条独立是任何 DAG 都无法不多不少刻画的——这也是该分布没有有向 P-map 的原因。"
+      },
+      {
+       "id": "mrf-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "两个二值变量 $X_1, X_2$ 的无向图上只有一个团 $\\{X_1, X_2\\}$，势函数取值：$\\psi(0,0)=4$、$\\psi(0,1)=1$、$\\psi(1,0)=1$、$\\psi(1,1)=4$。求归一化后的联合概率 $P(X_1=0, X_2=0)$。答案写小数或分数。",
+       "answer": [
+        "0.4",
+        "0.40",
+        "2/5"
+       ],
+       "explain": "配分函数 $Z = 4+1+1+4 = 10$，是四个势值的总和（全状态求和）。归一化：$P(X_1=0, X_2=0) = \\psi(0,0)/Z = 4/10 = 0.4$。顺带可验算 $P(X_1 = X_2) = (4+4)/10 = 0.8$：势越大的构形越可能。势函数不是概率（这四个数不归一），乘积由 $Z$ 统一兜底。"
+      },
+      {
+       "id": "mrf-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自官方讲义 Lecture 3 的 Hammersley-Clifford 定理：为什么该定理要求分布为正（处处严格大于零）？",
+       "options": [
+        "存在非正分布满足全局马尔可夫独立却不能按图分解，正性排除了这类退化情形",
+        "正性只是为了简化证明，去掉后定理对一切分布依然成立",
+        "因为势函数本身必须是归一化的概率分布",
+        "因为无向图必须是无环的，而正性保证无环"
+       ],
+       "answer": 0,
+       "explain": "反例（讲义数值验证过）：三点链 $A - B - C$ 上「全等」分布 $P(0,0,0)=P(1,1,1)=1/2$。给定 $B$ 后 $A$、$C$ 退化为常数，$A \\perp C \\mid B$ 成立，即满足全局马尔可夫独立；但若写成 $\\psi(A,B)\\psi(B,C)/Z$，由 $P(0,0,0)P(1,1,1)=1/4>0$ 推出相关势值全正，从而 $P(0,0,1)P(1,1,0)>0$，与实际的 0 矛盾——不分解。势函数不必归一（Z 兜底，B 错）；MRF 的图可以有环，这正是它区别于 DAG 的地方（D 错）。"
+      }
+     ]
+    },
+    {
+     "id": "a1",
+     "kind": "assignment",
+     "title": "作业 1：贝叶斯网络（d-分离判定与联合分布推断）",
+     "periods": 4,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 HW1（assignment.pdf，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw1/assignment.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "exact-inference",
+     "kind": "lecture",
+     "title": "讲义 4：精确推断（变量消除与信念传播）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "exact-inference",
+       "title": "因子运算、变量消除、树上的 Sum-Product 与联结树（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 精确推断（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-04/"
+      },
+      {
+       "kind": "other",
+       "label": "Jordan 教材 Ch. 3–4（课程指定读物，英文）",
+       "url": "https://people.eecs.berkeley.edu/~jordan/prelims/chapter3.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "Minka：《Divergence measures and message passing》（课程指定读物，英文）",
+       "url": "https://www.seas.harvard.edu/courses/cs281/papers/minka-divergence.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ei-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "官方第 4 讲的反例分布：$p(y_1{=}0, y_2{=}0)=0.35$、$p(0,1)=0.05$、$p(1,0)=0.3$、$p(1,1)=0.3$。单独查询 $y_1$ 的最大概率赋值（MPA）与联合查询 $(y_1, y_2)$ 的 MPA 分别是什么？",
+       "options": [
+        "y1=1；(y1,y2)=(0,0)",
+        "y1=0；(y1,y2)=(0,0)",
+        "y1=1；(y1,y2)=(1,1)",
+        "y1=0；(y1,y2)=(1,0)"
+       ],
+       "answer": 0,
+       "explain": "单独查询先边缘化：p(y1=0)=0.35+0.05=0.4，p(y1=1)=0.3+0.3=0.6，故 MPA(y1)=1；联合查询直接取最大项 0.35，MPA=(0,0)。两个答案不同——MPA 依赖被联合查询的变量集合，「各自最优」不等于「联合最优」。"
+      },
+      {
+       "id": "ei-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "链 $A \\to B \\to C$：$P(a{=}1)=0.5$；$P(b{=}1 \\mid a{=}1)=0.9$、$P(b{=}1 \\mid a{=}0)=0.2$；$P(c{=}1 \\mid b{=}1)=0.7$、$P(c{=}1 \\mid b{=}0)=0.4$。按「先消 $A$、再消 $B$」的变量消除求 $P(c{=}1)$，结果是多少？",
+       "answer": [
+        "0.565",
+        "0.5650",
+        "56.5%",
+        "113/200",
+        "0.56500"
+       ],
+       "explain": "消 A：φ(b)=Σ_a P(a)P(b|a)，得 P(b=1)=0.5×0.9+0.5×0.2=0.55、P(b=0)=0.45。消 B：P(c=1)=Σ_b P(b)P(c=1|b)=0.55×0.7+0.45×0.4=0.565。与暴力枚举 8 行联合分布一致（Python 实算）。每步只产生单变量因子，代价 O(n·k²)。"
+      },
+      {
+       "id": "ei-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "官方讲义的例子：$N$ 个节点的星图（一个中心、$N-1$ 片叶子）。「先消除中心」与「把中心留到最后」两种消除顺序下，诱导图（重构图）的宽度分别约为多少？",
+       "options": [
+        "N-1 与 1",
+        "1 与 N-1",
+        "都是 1",
+        "都是 N-1"
+       ],
+       "answer": 0,
+       "explain": "先消中心：删除中心前要把 N-1 片叶子两两连边，产生大小 N 的团，宽度 N-1，中间因子指数大；先消叶子不引入任何新边，诱导图就是原星图，宽度 1。宽度 = 重构图最大团大小减一，直接决定 VE 的复杂度 O(n·v^N_max)；找最优消除顺序本身是 NP 难，但这类「显然的好顺序」要会找。"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "assignment",
+     "title": "作业 2：因子运算、变量消除与树信念传播",
+     "periods": 4,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 HW2（assignment.pdf，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw2/assignment.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "learning",
+   "title": "模块二：参数学习与隐变量",
+   "items": [
+    {
+     "id": "parameter-learning",
+     "kind": "lecture",
+     "title": "讲义 5：参数学习与 EM 算法",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "parameter-learning",
+       "title": "完全观测 MLE / MAP、部分观测与 EM、高斯混合（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 参数估计与 EM（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-05/"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记：EM、混合模型与 HMM（同 2019 第 6 讲，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-06/"
+      },
+      {
+       "kind": "other",
+       "label": "Borman：《The EM algorithm（短教程）》（英文）",
+       "url": "https://www.cs.utah.edu/~piyush/teaching/EM_algorithm.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "Neal & Hinton：《A view of the EM algorithm》（英文）",
+       "url": "http://www.cs.toronto.edu/~hinton/absps/emk.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "pl-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "官方第 5 讲的赌场例子：训练数据里没有任何「公平骰子状态下掷出 4」的样本，监督式 MLE 给出 $b_{F,4}=0$。这个零概率为什么是问题、标准补救是什么？",
+       "options": [
+        "测试数据命中该模式时似然为零（「无穷错误」）；加伪计数（狄利克雷先验）做平滑",
+        "零概率只影响训练集，测试不受影响；无需处理",
+        "会让训练似然变小；删掉这个参数",
+        "会让 MLE 数值溢出；改用结构学习"
+       ],
+       "answer": 0,
+       "explain": "完全观测 MLE 是归一化计数，没见过的模式拿到 0；一旦测试数据命中，交叉熵无穷大，是过拟合的极端形态。标准补救：给所有情形加伪计数（拉普拉斯平滑），等价于用狄利克雷先验做贝叶斯估计，取后验均值 (n_k+α_k)/(N+|α|)。"
+      },
+      {
+       "id": "pl-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "三分类问题观测了 12 个样本，类别计数 $\\mathbf{n}=(3,2,7)$，取对称狄利克雷先验 $\\alpha=(1,1,1)$。第 1 类参数的后验均值 $\\theta_1$ 是多少？",
+       "answer": [
+        "4/15",
+        "0.2667",
+        "0.267",
+        "0.266667",
+        "26.7%"
+       ],
+       "explain": "狄利克雷先验与多项似然共轭：后验为 Dir(α+n)，后验均值 θ_k=(n_k+α_k)/(N+|α|)。θ1=(3+1)/(12+3)=4/15≈0.2667（Python 实算 4/15=0.2666…）。对称先验下等价于给每类加 1 个伪计数。"
+      },
+      {
+       "id": "pl-q3",
+       "origin": "review",
+       "type": "text",
+       "prompt": "一维两分量 GMM，$N=3$ 个样本 $x=(0,1,2)$。E 步已算得第一分量的责任 $\\tau^{(1)}=(0.9, 0.8, 0.3)$。M 步更新后的均值 $\\mu_1$ 是多少？",
+       "answer": [
+        "0.7",
+        "0.70",
+        "7/10"
+       ],
+       "explain": "N1=Στ=0.9+0.8+0.3=2；μ1=(0×0.9+1×0.8+2×0.3)/2=1.4/2=0.7。同轮还有 π1=N1/N=2/3、μ2=(0×0.1+1×0.2+2×0.7)/1=1.6。M 步与完全观测 MLE 同构，只是把硬计数换成软责任（Python 实算）。"
+      }
+     ]
+    },
+    {
+     "id": "hmm",
+     "kind": "lecture",
+     "title": "讲义 6：隐马尔可夫模型（前向-后向与 Viterbi）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "hmm",
+       "title": "HMM 三问题：前向-后向、Viterbi 与 EM 视角（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · HMM 与 CRF 案例（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-10/"
+      },
+      {
+       "kind": "other",
+       "label": "Jordan 教材 Ch. 14–15（课程指定读物，英文）",
+       "url": "https://people.eecs.berkeley.edu/~jordan/prelims/chapter14.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "Wallach：《Conditional Random Fields – An Introduction》（英文）",
+       "url": "https://people.cs.umass.edu/~wallach/technical_reports/wallach04conditional.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "hm-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "前向算法与 Viterbi 算法的递推式只在一处运算上不同，其余结构完全同构。这一处是？（改编自官方讲义对 HMM 推断算法谱系的总结）",
+       "options": [
+        "前向对前一步的来路求和，Viterbi 对前一步取最大并记录回溯指针",
+        "前向算的是条件概率，Viterbi 算的是联合概率",
+        "前向每步要归一化，Viterbi 不需要"
+       ],
+       "answer": 0,
+       "explain": "对比递推式：α_t(j) = b_j(x_t) Σ_i α_{t-1}(i) a_ij 对 i 求和；δ_t(j) = b_j(x_t) max_i δ_{t-1}(i) a_ij 对 i 取最大，并记 ψ_t(j) 用于回溯。两者复杂度同为 O(TN²)。求和给出观测似然（全部路径权重之和，用于评估），取最大给出最大权路径（用于解码）。"
+      },
+      {
+       "id": "hm-q2",
+       "origin": "official",
+       "type": "text",
+       "prompt": "HMM 参数：初始分布 π = (0.5, 0.5)（雨, 晴）；转移 a(雨→雨) = 0.6、a(雨→晴) = 0.4、a(晴→雨) = 0.3、a(晴→晴) = 0.7；发射 P(伞|雨) = 0.8、P(伞|晴) = 0.1。观测序列为（伞, 无伞, 伞）。用前向算法算 P(伞, 无伞, 伞)，保留 3 位小数。（数字改编自官方讲义前向算例）",
+       "answer": [
+        "0.081",
+        "0.0809",
+        "0.080925",
+        "0.08093"
+       ],
+       "explain": "α_1 = (0.5×0.8, 0.5×0.1) = (0.4, 0.05)。α_2(雨) = 0.2×(0.4×0.6+0.05×0.3) = 0.051；α_2(晴) = 0.9×(0.4×0.4+0.05×0.7) = 0.1755。α_3(雨) = 0.8×(0.051×0.6+0.1755×0.3) = 0.0666；α_3(晴) = 0.1×(0.051×0.4+0.1755×0.7) = 0.014325。P = 0.0666+0.014325 = 0.080925 ≈ 0.081。"
+      },
+      {
+       "id": "hm-q3",
+       "origin": "official",
+       "type": "text",
+       "prompt": "沿用上一题的 HMM 与观测序列（伞, 无伞, 伞）。用 Viterbi 算法求最可能的隐状态序列，答案写成三个状态（雨/晴 或 R/S，可用连字符或逗号分隔）。",
+       "answer": [
+        "雨晴雨",
+        "雨,晴,雨",
+        "雨-晴-雨",
+        "雨 晴 雨",
+        "RSR",
+        "R,S,R",
+        "R-S-R",
+        "rsr"
+       ],
+       "explain": "δ_2 = (0.2×max(0.4×0.6, 0.05×0.3), 0.9×max(0.4×0.4, 0.05×0.7)) = (0.048, 0.144)，两个指针都指向雨。δ_3 = (0.8×max(0.048×0.6, 0.144×0.3), 0.1×max(0.048×0.4, 0.144×0.7)) = (0.03456, 0.01008)，指针都指向晴。末步最大在雨（0.03456），回溯 ψ_3(雨) = 晴、ψ_2(晴) = 雨，得路径 雨→晴→雨，联合概率 0.03456。"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "kind": "assignment",
+     "title": "作业 3：HMM 前向-后向、Viterbi 与高斯混合 EM",
+     "periods": 4,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 HW3（assignment.pdf，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw3/assignment.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "approximate",
+   "title": "模块三：近似推断",
+   "items": [
+    {
+     "id": "variational-inference",
+     "kind": "lecture",
+     "title": "讲义 7：变分推断（ELBO 与平均场）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "variational-inference",
+       "title": "ELBO、平均场变分推断与坐标上升（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 变分推断（一）（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 变分推断（二）（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-11/"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-12/"
+      },
+      {
+       "kind": "other",
+       "label": "Wainwright & Jordan：《Graphical Models…》Sec. 3–4（英文）",
+       "url": "http://www.eecs.berkeley.edu/~wainwrig/Papers/WaiJor08_FTML.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "vi-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于分解 log p(x) = ELBO(q) + KL(q‖p(z|x)) 与平均场变分推断，下列哪个说法不正确？（官方讲义的结论）",
+       "options": [
+        "KL 项非负，所以 ELBO 是 log p(x) 的下界；q 恰为真后验时界取紧",
+        "固定模型参数时，最大化 ELBO 等价于最小化 KL(q‖p(z|x))",
+        "平均场族里坐标更新有闭式解，且每轮更新 ELBO 单调不减",
+        "平均场族包含真后验，坐标上升因此收敛到全局最优"
+       ],
+       "answer": 3,
+       "explain": "真后验几乎从不在完全因子化的族内——这是「不可消除的近似误差」的来源；且平均场把可行集压成边际多面体的非凸子集（官方讲义：对有限状态空间，平均场优化总是非凸的），坐标上升只收敛到局部最优、对初值敏感。前三项均为讲义原文结论。"
+      },
+      {
+       "id": "vi-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "设 z ∈ {0, 1}，先验 P(z=0) = P(z=1) = 0.5，似然 P(x | z=0) = 0.2、P(x | z=1) = 0.9。取变分分布 q(0) = 0.4、q(1) = 0.6。在分解 log p(x) = ELBO + KL(q‖p(z|x)) 中，KL 项等于多少（保留 3 位小数）？",
+       "answer": [
+        "0.129",
+        "0.1293",
+        "0.12929",
+        "0.13"
+       ],
+       "explain": "p(x) = 0.5×0.2 + 0.5×0.9 = 0.55，log p(x) ≈ −0.5978。ELBO = Σ q(z) log[p(x,z)/q(z)] = 0.4×log(0.1/0.4) + 0.6×log(0.45/0.6) = 0.4×log 0.25 + 0.6×log 0.75 ≈ −0.7271。KL = log p(x) − ELBO ≈ 0.1293（直接按后验 0.1818/0.8182 展开 KL 验证同值）。"
+      },
+      {
+       "id": "vi-q3",
+       "origin": "review",
+       "type": "text",
+       "prompt": "2 节点 Ising 模型 p(z_1, z_2) ∝ exp(0.3 z_1 + 0.4 z_2 + 0.9 z_1 z_2)（z 取 0/1）。当前平均场因子 q_2(1) = 0.5 固定，按最优更新式 q_1(z_1) ∝ exp(E_{q_2}[log p]) 更新 q_1 后，q_1(1) 等于多少（保留 3 位小数）？",
+       "answer": [
+        "0.679",
+        "0.6792",
+        "0.67918",
+        "0.68"
+       ],
+       "explain": "E_{q_2}[log p | z_1] 中与 z_1 有关的项是 0.3 z_1 + 0.9×0.5×z_1 = 0.75 z_1（0.4×0.5 是与 z_1 无关的常数）。所以 q_1(1) ∝ exp(0.75)、q_1(0) ∝ 1，q_1(1) = exp(0.75)/(1+exp(0.75)) = σ(0.75) ≈ 0.6792——更新式把「邻居的当前信念」折算成 logistic 输入。"
+      }
+     ]
+    },
+    {
+     "id": "sampling",
+     "kind": "lecture",
+     "title": "讲义 8：采样与 MCMC",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sampling",
+       "title": "蒙特卡洛估计、重要性采样、Metropolis-Hastings 与 Gibbs（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 蒙特卡洛方法（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 高级 MCMC（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-13/"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-14/"
+      },
+      {
+       "kind": "other",
+       "label": "Neal：《MCMC using Hamiltonian dynamics》（英文）",
+       "url": "https://arxiv.org/pdf/1206.1901.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "MacKay 教材 Ch. 29（课程指定读物，英文）",
+       "url": "http://www.inference.phy.cam.ac.uk/itprnn/book.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "sp-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "Metropolis-Hastings 里，从状态 $x$ 提议到 $y$（提议密度 $q(y|x)$）的接受概率是？",
+       "options": [
+        "$\\\\min\\\\left(1, \\\\frac{p(y)\\\\,q(x|y)}{p(x)\\\\,q(y|x)}\\\\right)$",
+        "$\\\\min(1, p(y)-p(x))$",
+        "一律接受",
+        "$p(y)$ 本身"
+       ],
+       "answer": 0,
+       "explain": "MH 的接受率带提议分布的「来回校正」；对称提议（如高斯随机游走）时退化为 min(1, p(y)/p(x))。这个比值形式保证细节平衡，链的平稳分布才是 p。"
+      },
+      {
+       "id": "sp-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "重要性采样里，两个状态 $x_1, x_2$ 的未归一化目标 $\\\\tilde p$ 取值 $3$ 和 $9$，提议 $q(x_1)=q(x_2)=0.5$。自归一化重要性权重 $w_1$ 是多少？（可写分数或两位小数）",
+       "answer": [
+        "0.25",
+        "1/4",
+        "0.2500"
+       ],
+       "explain": "权重 ∝ p̃/q：两个权重比 = (3/0.5):(9/0.5) = 3:9，归一化后 w₁ = 3/12 = 0.25。自归一化权重把估计变成加权的加权平均，归一化常数不用知道。"
+      },
+      {
+       "id": "sp-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "Gibbs 采样更新一个变量时，采样分布是？",
+       "options": [
+        "该变量的先验分布",
+        "在**其余变量当前取值**固定下的完全条件分布",
+        "所有变量的联合分布"
+       ],
+       "answer": 1,
+       "explain": "Gibbs 逐变量扫：每次以「其余变量固定」的全条件 P(Xi | X_{-i}) 更新一个坐标。它是 MH 的特例（提议 = 条件翻转），接受率恒为 1。"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "kind": "assignment",
+     "title": "作业 4：近似推断（Gibbs 采样与平均场 ELBO）",
+     "periods": 4,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 HW4（assignment.pdf，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw4/assignment.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "dgm-final",
+   "title": "模块四：深度生成模型与结课考核",
+   "items": [
+    {
+     "id": "deep-generative-models",
+     "kind": "lecture",
+     "title": "讲义 9：深度生成模型与概率视角",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "deep-generative-models",
+       "title": "Wake-Sleep、VAE、GAN、流模型与 Score-Based 联系（官方讲义）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 深度生成模型（一）（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 深度生成模型（二）（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1k84y1Y7w6?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "官方 2019 春季录像（英文，YouTube 播放列表）",
+       "url": "https://www.youtube.com/playlist?list=PLoZgVqqHOumTY2CAQHL45tQp6kmDnDcqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-17/"
+      },
+      {
+       "kind": "notes",
+       "label": "官方讲义笔记（scribe notes，英文）",
+       "url": "https://sailinglab.github.io/pgm-spring-2019/notes/lecture-18/"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Auto-Encoding Variational Bayes（VAE，英文）",
+       "url": "https://arxiv.org/abs/1312.6114"
+      },
+      {
+       "kind": "other",
+       "label": "论文：Generative Adversarial Nets（英文）",
+       "url": "http://papers.nips.cc/paper/5423-generative-adversarial-nets"
+      }
+     ],
+     "practice": [
+      {
+       "id": "dg-q1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "VAE 重参数化技巧 $z = \\\\mu_\\\\theta(x) + \\\\sigma_\\\\theta(x)\\\\odot\\\\epsilon$（$\\\\epsilon\\\\sim\\\\mathcal{N}(0,I)$）解决什么问题？",
+       "options": [
+        "降低了计算量",
+        "把随机采样从参数路径里挪出去，让 ELBO 对 $\\\\mu, \\\\sigma$ 的梯度能反传",
+        "让 $z$ 的分布更接近后验"
+       ],
+       "answer": 1,
+       "explain": "直接从 N(μ,σ²) 采样，梯度没法穿过随机节点；重参数化把随机性外移到与参数无关的 ε 上，路径变成确定性可微函数。目标函数不变，只是求梯度的路径通了。"
+      },
+      {
+       "id": "dg-q2",
+       "origin": "review",
+       "type": "text",
+       "prompt": "一维流模型：$z\\\\sim\\\\mathcal{N}(0,1)$、$x=2z$。在 $x=2$ 处 $p_X(x)$ 是多少？（标准正态密度 $\\\\phi(1)\\\\approx 0.242$；保留 3 位小数）",
+       "answer": [
+        "0.121",
+        "0.1210",
+        "0.242/2"
+       ],
+       "explain": "换变量公式：p_X(x) = p_Z(x/2)·|dz/dx| = φ(1)×(1/2) ≈ 0.121。拉伸变换把密度摊薄一半。"
+      },
+      {
+       "id": "dg-q3",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "GAN 训练不稳、常出现模式塌缩，典型根源是？",
+       "options": [
+        "学习率太大",
+        "生成器与判别器的 min-max 博弈非凸，判别器太强时（JS 散度饱和）生成器梯度消失，几个「安全输出」被反复强化",
+        "数据量不够"
+       ],
+       "answer": 1,
+       "explain": "min-max 目标对两方都不凸；当判别器把真伪完全分开，JS 散度饱和、生成器拿不到梯度，只能收敛到少数能骗过判别器的样本（模式塌缩）。WGAN 换 Wasserstein 距离正是为了治这个。"
+      }
+     ]
+    },
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课考核（限时测验）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,85 @@
+{
+ "lec21-22": [
+  {
+   "id": "nb-mle-table",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 10 第 1 题。用朴素贝叶斯预测标签 $Y$（取 0 或 1），特征为 $A$、$B$（各取 0 或 1）。10 个训练点依次为：\nA: 1 1 1 1 0 1 0 1 1 1\nB: 1 0 0 1 1 1 1 0 1 1\nY: 1 1 0 0 0 1 1 0 0 0\n问 $P(A=1 \\mid Y=1)$ 的最大似然估计是多少？",
+   "options": [
+    "3/4",
+    "5/6",
+    "1/2",
+    "2/5"
+   ],
+   "answer": 0,
+   "explain": "标签 $Y=1$ 的训练点有 4 个（第 1、2、6、7 个），其中 $A=1$ 的有 3 个，所以最大似然估计为 $3/4$。注意 $5/6$ 是 $P(A=1 \\mid Y=0)$，$2/5$ 是 $P(Y=1)$，都是相邻表格里的值。",
+   "origin": "official"
+  },
+  {
+   "id": "nb-predict-new-point",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 10 第 2 题（训练数据同上一题）。由训练集估得：$P(Y=0)=3/5$、$P(Y=1)=2/5$、$P(A=1 \\mid Y=0)=5/6$、$P(B=1 \\mid Y=0)=2/3$、$P(A=1 \\mid Y=1)=3/4$、$P(B=1 \\mid Y=1)=3/4$。新样本 $(A=1, B=1)$ 会被朴素贝叶斯分类器判为哪个标签？",
+   "options": [
+    "Y=0",
+    "Y=1",
+    "无法判断，必须先把两个联合概率归一化",
+    "两个标签的概率相等"
+   ],
+   "answer": 0,
+   "explain": "朴素贝叶斯比较的是未归一化的联合概率：$P(Y=0)\\prod_i P(F_i \\mid Y=0) = (3/5)(5/6)(2/3) = 1/3 \\approx 0.333$，$P(Y=1)\\prod_i P(F_i \\mid Y=1) = (2/5)(3/4)(3/4) = 9/40 = 0.225$。前者更大，判为 $Y=0$。归一化只会同时乘同一个因子，不改变大小关系，所以不必先归一化。",
+   "origin": "official"
+  },
+  {
+   "id": "nb-laplace-k2",
+   "type": "text",
+   "prompt": "改编自官方讨论课 10 第 3 题（训练数据同上）。用强度 $k=2$ 的拉普拉斯平滑重新估计 $P(A=1 \\mid Y=0)$，结果是分数或小数？请写出数值。",
+   "answer": [
+    "7/10",
+    "0.7",
+    "0.70"
+   ],
+   "explain": "$P_{LAP,2}(A=1 \\mid Y=0) = \\frac{count(A=1, Y=0) + k}{count(Y=0) + k \\cdot |A|} = \\frac{5+2}{6+2 \\times 2} = \\frac{7}{10} = 0.7$。其中 $Y=0$ 的样本有 6 个、其中 $A=1$ 的有 5 个，特征 $A$ 有 $|A|=2$ 种取值。",
+   "origin": "official"
+  },
+  {
+   "id": "nb-laplace-code",
+   "type": "code",
+   "lang": "python",
+   "title": "拉普拉斯平滑",
+   "prompt": "改编自官方讨论课 10 第 3 题。实现函数 `laplace(count_xy, count_y, k, n_values)`，返回拉普拉斯平滑概率 $\\frac{count(x,y) + k}{count(y) + k \\cdot |X|}$。参数 count_xy 是联合计数 $count(x,y)$，count_y 是 $count(y)$，k 是平滑强度，n_values 是该特征取值个数 $|X|$。",
+   "starter": "def laplace(count_xy, count_y, k, n_values):\n    \"\"\"Return the Laplace-smoothed probability.\n\n    >>> laplace(5, 6, 2, 2)\n    0.7\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "讨论课数据",
+     "stdin": "laplace(5, 6, 2, 2)\n",
+     "stdout": "0.7\n"
+    },
+    {
+     "name": "零计数不再为零",
+     "stdin": "laplace(0, 6, 2, 2)\n",
+     "stdout": "0.2\n"
+    },
+    {
+     "name": "k 为 0 时退化为最大似然",
+     "stdin": "laplace(3, 5, 0, 2)\n",
+     "stdout": "0.6\n"
+    }
+   ],
+   "solution": "def laplace(count_xy, count_y, k, n_values):\n    return (count_xy + k) / (count_y + k * n_values)\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "分子在原计数上加 k，分母在原计数上加 k 乘以取值个数。",
+   "origin": "official"
+  },
+  {
+   "id": "nb-zero-probability-fix",
+   "type": "text",
+   "prompt": "朴素贝叶斯垃圾邮件分类器中，训练集里含有单词 minute 的邮件恰好全部是垃圾邮件，于是最大似然估出 $P(F_{minute}=1 \\mid Y=ham) = 0$，导致任何含该单词的新邮件都永远得不到正常邮件标签。这是过拟合的典型表现。实践中常用的解决办法是什么？（用一句短语回答）",
+   "answer": [
+    "拉普拉斯平滑",
+    "Laplace 平滑",
+    "拉普拉斯平滑（Laplace smoothing）",
+    "平滑"
+   ],
+   "explain": "拉普拉斯平滑假设每种结果额外出现了 $k$ 次，把估计修正为 $\\frac{count(x,y)+k}{count(y)+k|X|}$，从而避免任何概率被估计成 0（教科书 9.2.3 节）。$k$ 是超参数，通常在验证集上挑选。",
+   "origin": "review"
+  }
+ ]
+}

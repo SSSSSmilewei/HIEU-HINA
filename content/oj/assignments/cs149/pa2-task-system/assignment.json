@@ -1,0 +1,155 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs149",
+  "id": "pa2-task-system",
+  "title": "作业 2：任务系统与同步（对应官方 PA2）",
+  "semester": "fa21",
+  "language": "zh",
+  "source": "https://gfxcourses.stanford.edu/cs149/fall21",
+  "license": "站内编程作业由海纳协会依据 Stanford CS149 Parallel Computing（Kayvon Fatahalian、Kunle Olukotun，gfxcourses.stanford.edu/cs149）官方作业主题自编改编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "pa2-task-system",
+  "repoDir": "pa/pa2",
+  "intro": "对应官方[作业 2 Scheduling Task Graphs on a Multi-Core CPU](https://gfxcourses.stanford.edu/cs149/fall21)：站内改编为任务依赖图调度器与有界队列生产者-消费者两道题，覆盖线程池、原子入度计数、互斥锁、条件变量。官方作业的完整版（含 work-stealing 队列与 ISPC 接口）见官方仓库 stanford-cs149/asst2。",
+  "problems": [
+    {
+      "id": "task-graph-scheduler",
+      "title": "第 4 题：任务依赖图的多线程调度器",
+      "titleEn": "Task 4: A Multi-Threaded Task-Graph Scheduler",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "hard",
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "statement": "实现一个**线程池任务系统**执行带依赖的任务图（对应官方作业 2 与第 5 讲 work-stealing 的基础版）：\n\n$T$ 个任务编号 $0..T-1$，依赖边 $u \\to v$ 表示 $v$ 要等 $u$ 完成。任务 $j$ 的取值规则：\n\n$$\\mathit{val}[j] = \\Big(\\Big(\\textstyle\\sum_{u \\in \\mathrm{pred}(j)} \\mathit{val}[u]\\Big) \\times 31 + 17j + 5\\Big) \\bmod 9973$$\n\n（没有前驱时求和项为 0。保证输入是无环 DAG，且每条边 $u \\to v$ 满足 $u < v$，多线程执行的结果与调度顺序无关。）\n\n**要求**：固定起 $8$ 个工作线程；用**原子入度计数**（每个任务记录还差几个前驱）判断何时就绪，就绪任务放进互斥锁保护的队列，工作线程循环取任务执行，直到全部完成。若同步不当（读到了没算完的前驱、或丢任务），输出必然出错。\n\n**输入**：第 1 行两个整数 $T\\ D$；接下来 $D$ 行每行 $u\\ v$。\n\n**输出**：$T$ 行，第 $j$ 行 `task j val[j]`。",
+      "statementEn": "Build a **thread-pool task system** that executes a task graph with dependencies (official Assignment 2, and the basic cousin of Lecture 5's work stealing):\n\n$T$ tasks numbered $0..T-1$; a dependency edge $u \\to v$ means $v$ waits for $u$. Task $j$ computes:\n\n$$\\mathit{val}[j] = \\Big(\\Big(\\textstyle\\sum_{u \\in \\mathrm{pred}(j)} \\mathit{val}[u]\\Big) \\times 31 + 17j + 5\\Big) \\bmod 9973$$\n\n(the sum is 0 when a task has no predecessors). The input is guaranteed to be an acyclic DAG with every edge $u \\to v$ satisfying $u < v$; a correct multi-threaded run is scheduling-independent.\n\n**Requirements**: spawn a fixed pool of $8$ worker threads; track each task's remaining predecessor count with an **atomic in-degree counter** — when it drops to zero the task is ready and goes into a mutex-protected queue. Workers loop: take a task, run it, repeat until all tasks finish. Broken synchronization (reading an unfinished predecessor, losing tasks) corrupts the output.\n\n**Input**: line 1 has two integers $T\\ D$; then $D$ lines, each $u\\ v$.\n\n**Output**: $T$ lines; line $j$ is `task j val[j]`.",
+      "editable": [
+        "task-graph-scheduler.cpp"
+      ],
+      "focus": {
+        "file": "task-graph-scheduler.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6 6\n0 2\n1 2\n2 3\n2 4\n3 5\n4 5\n",
+            "output": "task 0 5\ntask 1 22\ntask 2 876\ntask 3 7266\ntask 4 7283\ntask 5 2324\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "入度计数：任务 j 完成后，对每个后继 w 做 rem[w].fetch_sub(1)，返回值变成 1（减完是 0）的那个线程负责把 w 入队。",
+        "队列用 std::mutex + std::queue；工作线程没任务时可以 std::this_thread::yield() 轮询，或用条件变量——注意别错过唤醒。",
+        "终局判断：用 std::atomic<int> 记录完成任务数，等于 T 后所有线程退出；val 的可见性由原子操作的 happens-before 链保证。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 5 讲：性能优化 I：工作分布与调度（讲义）",
+          "href": "/courses/cs149/learn/lec05"
+        },
+        {
+          "label": "第 4 讲：并行编程基础（讲义）",
+          "href": "/courses/cs149/learn/lec04"
+        }
+      ],
+      "tags": [
+        "任务图",
+        "线程池",
+        "依赖调度"
+      ]
+    },
+    {
+      "id": "bounded-queue-condvar",
+      "title": "第 5 题：有界队列的生产者-消费者",
+      "titleEn": "Task 5: Producers and Consumers on a Bounded Queue",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现经典**生产者-消费者**：$P$ 个生产者、$C$ 个消费者、容量 $\\mathit{CAP}$ 的有界队列（第 4 讲共享地址空间模型；官方作业 2 的前置练习）。\n\n生产者 $p$（$0 \\le p < P$）依次放入 $K$ 个值 $v = 100000p + i$（$i = 0..K-1$）；消费者不断取出并累加。队列满时生产者必须**阻塞等待**，空时消费者必须**阻塞等待**，全部生产者结束后消费者在取尽最后一件时退出。\n\n**要求**：用 `std::mutex` + 两个 `std::condition_variable`（not_full、not_empty）实现阻塞；总和、计数与每生产者件数都要原子或加锁地累加。\n\n**输入**：一行 4 个整数 $P\\ C\\ K\\ \\mathit{CAP}$。\n\n**输出**：第一行 `sum = S`（全部取出的值之和）；第二行 `count = N`（必为 $PK$）；随后 $P$ 行 `producer p C_p`（该生产者被消费的件数，必为 $K$）。",
+      "statementEn": "Implement the classic **producer-consumer** setup: $P$ producers, $C$ consumers, and a bounded queue of capacity $\\mathit{CAP}$ (Lecture 4, the shared-address-space model; a warm-up for official Assignment 2).\n\nProducer $p$ ($0 \\le p < P$) pushes $K$ values $v = 100000p + i$ ($i = 0..K-1$); consumers pop and accumulate. Producers must **block** when the queue is full, consumers when it is empty; after all producers finish, consumers exit once the queue is drained.\n\n**Requirements**: implement blocking with a `std::mutex` plus two `std::condition_variable`s (not_full, not_empty); accumulate the sum, the count, and the per-producer counts atomically or under a lock.\n\n**Input**: one line of 4 integers $P\\ C\\ K\\ \\mathit{CAP}$.\n\n**Output**: line 1 `sum = S` (sum of all popped values); line 2 `count = N` (must be $PK$); then $P$ lines `producer p C_p` (items of producer $p$ consumed, each exactly $K$).",
+      "editable": [
+        "bounded-queue-condvar.cpp"
+      ],
+      "focus": {
+        "file": "bounded-queue-condvar.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "3 2 5 2\n",
+            "output": "sum = 1500030\ncount = 15\nproducer 0 5\nproducer 1 5\nproducer 2 5\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "两个条件变量：not_full 等队列有空位（生产者 wait，消费者 pop 后 notify），not_empty 反之；wait 一律用带谓词的重载。",
+        "消费者退出条件：队列空 且 全部生产者已收工（用原子计数 active_producers，最后一个生产者要 notify_all）。",
+        "累加在锁外做就必须用 std::atomic<long long>；否则把统计挪进锁内。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 4 讲：并行编程基础（讲义）",
+          "href": "/courses/cs149/learn/lec04"
+        },
+        {
+          "label": "第 12 讲：锁、细粒度同步与无锁编程（讲义）",
+          "href": "/courses/cs149/learn/lec12"
+        }
+      ],
+      "tags": [
+        "生产者消费者",
+        "条件变量",
+        "有界队列"
+      ]
+    }
+  ]
+}

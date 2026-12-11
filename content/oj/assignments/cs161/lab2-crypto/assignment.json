@@ -1,0 +1,199 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs161",
+ "id": "lab2-crypto",
+ "title": "实验 2：现代密码学编程（Python）",
+ "semester": "fa26",
+ "source": "https://fa26.cs161.org/",
+ "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+ "language": "zh",
+ "item": "lab2-crypto",
+ "repoDir": "lab/lab2",
+ "intro": "三个纯 Python 标准库（hashlib/hmac）练习：Feistel 玩具分组密码上的 CBC/CTR 加解密与字节翻转分析、PKCS#7 填充与 Padding Oracle 攻击模拟、HMAC 与 Merkle 树完整性校验。教材第 6—8 章是背景阅读。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "modes",
+   "title": "练习 1：CBC/CTR 模式与字节翻转分析",
+   "titleEn": "Exercise 1: CBC/CTR Modes and Bit-Flip Analysis",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 6 章讲了一次一密为何不可用、分组密码与工作模式怎么接棒。本实验用一个**纯标准库可实现**的玩具分组密码，把 CBC、CTR 两种模式和它们的「字节翻转」性质亲手算一遍。玩具密码采用 4 轮 Feistel 结构（真分组密码 DES 的同款骨架），轮函数用 SHA-256：\n\n- 分组 **8 字节**，密钥任意长（只作哈希前缀）；\n- `E_k(x)`：`L = x[0:4]`，`R = x[4:8]`，第 r 轮（r = 1..4）执行 `(L, R) ← (R, L ⊕ F_k(r, R))`，其中 `F_k(r, R) = SHA256(key ‖ r 的 8 字节大端表示 ‖ R)` 的**前 4 字节**；输出 `L ‖ R`；\n- `D_k(y)`：第 r 轮（r = 4..1）执行 `(L, R) ← (R ⊕ F_k(r, L), L)`。\n\n## 题目描述\n\n对每行指令输出一行结果（hex 小写）：\n\n- `E-CTR key nonce pt` → CTR 加密：密钥流第 j 块（j 从 0 起）为 `E_k(nonce ‖ j 的 4 字节大端)`，nonce 固定 4 字节；密文 = 明文 ⊕ 密钥流（截到明文长）；\n- `D-CTR key nonce ct` → CTR 解密（同一运算）；\n- `E-CBC key iv pt` → CBC 加密：`C_i = E_k(P_i ⊕ C_{i-1})`，`C_0 = IV`（8 字节）；明文先做 **PKCS#7 填充**（补 `n` 个值为 `n` 的字节，n ∈ 1..8，使总长为 8 的倍数）；\n- `D-CBC key iv ct` → CBC 解密：`P_i = D_k(C_i) ⊕ C_{i-1}`，再做**严格** PKCS#7 去填充；填充或长度非法输出 `PADDING ERROR`；\n- `FLIP-CTR key nonce ct byte xor` → 把密文第 `byte` 字节（0 起）异或 `xor`（1 字节 hex）后做 `D-CTR`；\n- `FLIP-CBC key iv ct block byte xor` → 把密文第 `block` 组（0 起）第 `byte` 字节（0 起）异或 `xor` 后做 `D-CBC`。\n\n`FLIP` 两条指令就是教材反复考的**字节翻转分析**：CTR 模式翻转一个密文字节只翻转对应明文字节；CBC 模式翻转 `C_i` 的一个字节会**打乱整个 `P_i`**、并精确翻转 `P_{i+1}` 的同位字节。\n\n## 输入输出\n\n每行一条指令（参数均十六进制小写），输出对应的一行。",
+   "statementEn": "## Background\n\nChapter 6 of the textbook explains why the one-time pad is impractical and how block ciphers and modes of operation take over. This lab computes CBC and CTR—plus their bit-flip properties—by hand with a toy block cipher implementable in the pure standard library. The toy cipher uses a 4-round Feistel structure (the same skeleton as DES), with SHA-256 as the round function:\n\n- block size **8 bytes**; the key is arbitrary-length (used only as a hash prefix);\n- `E_k(x)`: with `L = x[0:4]`, `R = x[4:8]`, round r (r = 1..4) does `(L, R) ← (R, L ⊕ F_k(r, R))`, where `F_k(r, R)` is the **first 4 bytes** of `SHA256(key ‖ r as an 8-byte big-endian integer ‖ R)`; the output is `L ‖ R`;\n- `D_k(y)`: round r (r = 4..1) does `(L, R) ← (R ⊕ F_k(r, L), L)`.\n\n## Problem\n\nFor each command line print one line of output (lowercase hex):\n\n- `E-CTR key nonce pt` → CTR encryption: keystream block j (j from 0) is `E_k(nonce ‖ j as a 4-byte big-endian integer)`, nonce is 4 bytes; ciphertext = plaintext ⊕ keystream (truncated to the plaintext length);\n- `D-CTR key nonce ct` → CTR decryption (the same operation);\n- `E-CBC key iv pt` → CBC encryption: `C_i = E_k(P_i ⊕ C_{i-1})` with `C_0 = IV` (8 bytes); the plaintext is first **PKCS#7-padded** (append `n` bytes of value `n`, n ∈ 1..8, to a multiple of 8);\n- `D-CBC key iv ct` → CBC decryption: `P_i = D_k(C_i) ⊕ C_{i-1}`, then **strict** PKCS#7 unpadding; print `PADDING ERROR` if the padding or length is invalid;\n- `FLIP-CTR key nonce ct byte xor` → XOR byte number `byte` (0-based) of the ciphertext with `xor` (a 1-byte hex), then run `D-CTR`;\n- `FLIP-CBC key iv ct block byte xor` → XOR byte `byte` (0-based) of block `block` (0-based) of the ciphertext with `xor`, then run `D-CBC`.\n\nThe two `FLIP` commands are exactly the **bit-flip analysis** the textbook keeps testing: in CTR, flipping one ciphertext byte flips exactly the corresponding plaintext byte; in CBC, flipping a byte of `C_i` **scrambles all of `P_i`** and flips exactly the same byte of `P_{i+1}`.\n\n## Input/Output\n\nOne command per line (all arguments lowercase hex), one output line per command.",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "E-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 48656c6c6f2c20776f726c64\nD-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 3629db4d629e2c0721b5df08fe8622f6\n",
+      "output": "3629db4d629e2c0721b5df08fe8622f6\n48656c6c6f2c20776f726c64\n"
+     },
+     {
+      "input": "E-CTR 0102030405060708090a0b0c0d0e0f10 cafebabe 48656c6c6f2c20776f726c64\nD-CTR 0102030405060708090a0b0c0d0e0f10 cafebabe 9cf24a43f54726a6989b5e35\nFLIP-CTR 0102030405060708090a0b0c0d0e0f10 cafebabe 9cf24a43f54726a6989b5e35 0 ff\n",
+      "output": "9cf24a43f54726a6989b5e35\n48656c6c6f2c20776f726c64\nb7656c6c6f2c20776f726c64\n"
+     },
+     {
+      "input": "FLIP-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 3629db4d629e2c0721b5df08fe8622f6 0 1 01\nFLIP-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 3629db4d629e2c0721b5df08fe8622f6 1 3 01\nD-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 4d11eb6de18497186f736c64\n",
+      "output": "4d11eb6de18497186f736c64\nPADDING ERROR\nPADDING ERROR\n"
+     },
+     {
+      "input": "E-CBC 2b7e151628aed2a6abf7158809cf4f3c aabbccddeeff0011 00112233\nE-CTR 2b7e151628aed2a6abf7158809cf4f3c 00000001 00112233\nE-CBC 2b7e151628aed2a6abf7158809cf4f3c aabbccddeeff0011 00112233445566778899aabbccddeeff\n",
+      "output": "c81eaf343905b1a9\n05f742cb\n922e6e465d71f90dff2f126fe1e1c5f188c731bef1afaeb8\n"
+     },
+     {
+      "input": "E-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 \nD-CBC 0102030405060708090a0b0c0d0e0f10 0011223344556677 6f8ef4a156b9740dc070e250aad6a9c1\n",
+      "output": "5af1835aa80ad855\nPADDING ERROR\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 6 章：对称加密",
+     "href": "/courses/cs161/learn/sec-symmetric"
+    }
+   ],
+   "hints": [
+    "先把 Feistel 的 E/D 写对（E 和 D 是逆序轮），CBC/CTR 都是十几行的事；PKCS#7 记住「总长必须是 8 的倍数，空串也要补一整块 0x08」。",
+    "FLIP-CBC 翻的是密文第 block 组；按 CBC 公式，`C_i` 变 → `P_i` 整块乱、`P_{i+1}` 同位字节翻转。最后一组没有 P_{i+1}，大概率 PADDING ERROR——这正是练习要你观察的。",
+    "严格去填充的判据四条：空、长度非 8 倍数、末字节 n 越界（<1 或 >8）、末 n 字节不全是 n。四条都要查，缺一条就是教学版的「非严格 oracle」。"
+   ],
+   "explain": "判题输入覆盖该题面的全部边界：往返加解密、空明文、填充边界、字节翻转传播、oracle 与攻击（含 i=1 多解扰动）、HMAC 手搓与库一致、Merkle 奇数叶复制与审计路径正反例、转义顺序、注入判定与 CSP 六种来源。",
+   "tags": [
+    "密码学"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "padding-oracle",
+   "title": "练习 2：PKCS#7 与 Padding Oracle 攻击模拟",
+   "titleEn": "Exercise 2: PKCS#7 and a Simulated Padding-Oracle Attack",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "source": "https://textbook.cs161.org/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 8 章（认证加密）之前有一道经典思考：只保证密文能解密、不认证填充，会怎样？**Padding Oracle 攻击**：服务器对「填充非法」和「填充合法但内容错」返回不同反应，攻击者据此逐字节恢复明文——全程不碰密钥。本实验用与上一题同款的玩具密码（8 字节分组、4 轮 Feistel）完整复现这场攻击。\n\n## 题目描述\n\n对每行指令输出一行（hex 小写）：\n\n- `PAD pt` → PKCS#7 填充（块 8）；\n- `UNPAD b` → 严格去填充；非法输出 `PADDING ERROR`（判据：长度非 8 的倍数、末字节 n 不在 1..8、或末 n 字节不全等于 n）；\n- `ENCRYPT key iv pt` → CBC 加密（PKCS#7，同上一题）；\n- `ORACLE key iv ct` → 模拟 padding oracle：解密并严格校验填充，输出 `VALID` / `INVALID`；\n- `ATTACK key iv ct` → **只用上面的 oracle**，恢复最后一个明文块（含填充字节）：标准算法从最后一字节往前进，第 i 轮把「前一块」的对应字节区对齐成 `i` 再穷举 256 个值；i = 1 时有多个值可能通过校验，必须**扰动前一字节再确认**。输出恢复出的整块 hex。\n\n`ATTACK` 的输出与真明文块逐字节一致（判题保证）；你的实现不得直接用 key 解密——写出标准算法才对得上所有用例。\n\n## 输入输出\n\n每行一条指令，输出对应的一行。",
+   "statementEn": "## Background\n\nBefore authenticated encryption, Chapter 8 poses a classic thought experiment: what if a server only decrypts and reports padding errors without authenticating? The **padding-oracle attack**: the server reacts differently to \"invalid padding\" than to \"valid padding, wrong content\", and an attacker recovers the plaintext byte by byte—without ever touching the key. This lab reproduces the full attack using the same toy cipher as the previous exercise (8-byte blocks, 4-round Feistel).\n\n## Problem\n\nFor each command line print one line (lowercase hex):\n\n- `PAD pt` → PKCS#7 padding (block size 8);\n- `UNPAD b` → strict unpadding; print `PADDING ERROR` if invalid (criteria: length not a multiple of 8, last byte n outside 1..8, or the last n bytes not all equal to n);\n- `ENCRYPT key iv pt` → CBC encryption (PKCS#7, same as the previous exercise);\n- `ORACLE key iv ct` → a simulated padding oracle: decrypt and strictly validate the padding, print `VALID` / `INVALID`;\n- `ATTACK key iv ct` → recover the **last plaintext block (including padding bytes)** using *only* the oracle above: the standard algorithm works from the last byte forward; in round i it aligns the corresponding bytes of \"the previous block\" to `i` and tries all 256 values; at i = 1 several values may pass the check, so you must **perturb the preceding byte and re-confirm**. Print the recovered block as hex.\n\nThe `ATTACK` output matches the true plaintext block byte for byte (guaranteed by the test data); your implementation must not decrypt with the key directly—only the standard algorithm matches every case.\n\n## Input/Output\n\nOne command per line, one output line per command.",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "PAD 61\nUNPAD 6107070707070707\nUNPAD 6102020202020202\nUNPAD 61080808080808080808080808080808\n",
+      "output": "6107070707070707\n61\n610202020202\n6108080808080808\n"
+     },
+     {
+      "input": "ENCRYPT 0102030405060708090a0b0c0d0e0f10 0011223344556677 deadbeefcafebabe01020304\nORACLE 0102030405060708090a0b0c0d0e0f10 0011223344556677 c7fb1f17d0f332472331efe7dad70b55\nORACLE 0102030405060708090a0b0c0d0e0f10 0011223344556677 c7fb1f17d0f332472331efe7dad70b56\n",
+      "output": "c7fb1f17d0f332472331efe7dad70b55\nVALID\nINVALID\n"
+     },
+     {
+      "input": "ATTACK 0102030405060708090a0b0c0d0e0f10 0011223344556677 c7fb1f17d0f332472331efe7dad70b55\nUNPAD 0102030404040404\n",
+      "output": "0102030404040404\n01020304\n"
+     },
+     {
+      "input": "ATTACK 0102030405060708090a0b0c0d0e0f10 0011223344556677 3629db4d629e2c0721b5df08fe8622f6\nATTACK 2b7e151628aed2a6abf7158809cf4f3c aabbccddeeff0011 52c445209ae33f9e37e67940c70c88b477eca61fdc01e584e7b1eef67b5b3050\n",
+      "output": "6f726c6404040404\n7369780505050505\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 8 章：消息认证码",
+     "href": "/courses/cs161/learn/sec-macs"
+    }
+   ],
+   "hints": [
+    "ORACLE 就是「解密 + 严格 UNPAD + 返回布尔」；ATTACK 时把 iv（或前一块）当 `C_{n-1}`，对最后一组穷举。",
+    "第 i 轮：先把前一块的「后 i-1 个字节」按已知 I 值对齐成 `i`，再穷举第 `8-i` 字节的 g，找到一个 oracle 说 VALID 的；P 对应位 = I ^ 前一块对应位。",
+    "i = 1 的坑：真填充是 0x02 0x02 之类时，改出末字节 0x01 也会 VALID——对每个候选再扰动它前一个字节查一次 oracle，扰动后仍 VALID 的才是真候选。"
+   ],
+   "explain": "判题输入覆盖该题面的全部边界：往返加解密、空明文、填充边界、字节翻转传播、oracle 与攻击（含 i=1 多解扰动）、HMAC 手搓与库一致、Merkle 奇数叶复制与审计路径正反例、转义顺序、注入判定与 CSP 六种来源。",
+   "tags": [
+    "密码学"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "hmac-merkle",
+   "title": "练习 3：HMAC 与 Merkle 树完整性校验",
+   "titleEn": "Exercise 3: HMAC and Merkle-Tree Integrity",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 7、8 章：哈希本身不带密钥、不提供认证；带密钥的哈希是 **HMAC**（教材给出 ipad 0x36 / opad 0x5c 构造）。要保护的块很多时，逐块发 MAC 太浪费——**Merkle 树**用一个根哈希承诺所有块，单块验证只需 O(log n) 的审计路径。\n\n## 题目描述\n\n对每行指令输出一行（hex 小写）：\n\n- `HMAC key msg` → HMAC-SHA256 标签（可以用 `hmac` 模块，也可以手搓）；\n- `HMAC-HAND key msg` → 手搓版（教材公式：key 补零到 64 字节，`HMAC = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ msg))`，ipad = 0x36、opad = 0x5c；key 超过 64 字节先做一次 SHA-256）；\n- `VERIFY key msg tag` → 恒时比较（`hmac.compare_digest`），输出 `VALID` / `INVALID`；\n- `MERKLE-ROOT b1 b2 …` → RFC 6962 式 Merkle 根：叶 = `SHA256(0x00 ‖ 块)`，内部节点 = `SHA256(0x01 ‖ 左 ‖ 右)`，每层**奇数个节点时复制末节点**；无块时根 = `SHA256(\"\")`；\n- `MERKLE-PROOF i b1 b2 …` → 第 i 块的审计路径：从叶到根每一步的兄弟哈希，空格分隔；\n- `MERKLE-VERIFY i root COUNT p1 p2 … b1 b2 …` → 用 COUNT 条审计路径从第 i 块重算到根，与 root 比对，输出 `VALID` / `INVALID`。\n\n## 输入输出\n\n每行一条指令，输出对应的一行。",
+   "statementEn": "## Background\n\nChapters 7–8 of the textbook: a bare hash takes no key and provides no authentication; the keyed hash is **HMAC** (the textbook gives the ipad 0x36 / opad 0x5c construction). When there are many blocks to protect, sending a MAC per block is wasteful—a **Merkle tree** commits to all blocks with one root hash, and each block can be verified with an O(log n) audit path.\n\n## Problem\n\nFor each command line print one line (lowercase hex):\n\n- `HMAC key msg` → the HMAC-SHA256 tag (you may use the `hmac` module or hand-roll it);\n- `HMAC-HAND key msg` → the hand-rolled version (textbook formula: zero-pad the key to 64 bytes, `HMAC = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ msg))` with ipad = 0x36, opad = 0x5c; if the key exceeds 64 bytes, hash it first);\n- `VERIFY key msg tag` → constant-time comparison (`hmac.compare_digest`), print `VALID` / `INVALID`;\n- `MERKLE-ROOT b1 b2 …` → the RFC-6962-style Merkle root: leaf = `SHA256(0x00 ‖ block)`, internal node = `SHA256(0x01 ‖ left ‖ right)`, and each level **duplicates its last node when the count is odd**; with no blocks the root is `SHA256(\"\")`;\n- `MERKLE-PROOF i b1 b2 …` → the audit path of block i: the sibling hash at each step from leaf to root, space-separated;\n- `MERKLE-VERIFY i root COUNT p1 p2 … b1 b2 …` → recompute up from block i along the COUNT audit-path hashes and compare with root, print `VALID` / `INVALID`.\n\n## Input/Output\n\nOne command per line, one output line per command.",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "HMAC 2b7e151628aed2a6abf7158809cf4f3c 616263\nHMAC-HAND 2b7e151628aed2a6abf7158809cf4f3c 616263\nVERIFY 2b7e151628aed2a6abf7158809cf4f3c 616263 a8bb9c7b5472df8334fd3c58cd61b39f6cd2d7ef4637e30481847f2e04446de0\nVERIFY 2b7e151628aed2a6abf7158809cf4f3c 616263 dead\n",
+      "output": "a8bb9c7b5472df8334fd3c58cd61b39f6cd2d7ef4637e30481847f2e04446de0\na8bb9c7b5472df8334fd3c58cd61b39f6cd2d7ef4637e30481847f2e04446de0\nVALID\nINVALID\n"
+     },
+     {
+      "input": "MERKLE-ROOT 61 62 63\nMERKLE-ROOT 61 62 63 64\nMERKLE-ROOT 61 62 63 64 65\nMERKLE-ROOT 61\n",
+      "output": "e9636069c740c9ff51625b01a0b040396d265a9b920cc6febdfa5ecc9f58ecce\n33376a3bd63e9993708a84ddfe6c28ae58b83505dd1fed711bd924ec5a6239f0\n605c72ca9351dd39f38678f4c1326df06d8fb1a58272792acaf70e8c191fb823\n022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c\n"
+     },
+     {
+      "input": "MERKLE-PROOF 1 61 62 63\nMERKLE-VERIFY 1 e9636069c740c9ff51625b01a0b040396d265a9b920cc6febdfa5ecc9f58ecce 2 022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c f823659f40f78b119777f292c62ef577fab1c07ebc9df7115a726ee9fc94e7fb 61 62 63\nMERKLE-VERIFY 1 e9636069c740c9ff51625b01a0b040396d265a9b920cc6febdfa5ecc9f58ecce 2 022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c f823659f40f78b119777f292c62ef577fab1c07ebc9df7115a726ee9fc94e7fb 61 62 64\n",
+      "output": "022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c f823659f40f78b119777f292c62ef577fab1c07ebc9df7115a726ee9fc94e7fb\nVALID\nVALID\n"
+     },
+     {
+      "input": "MERKLE-PROOF 2 61 62 63 64 65\nMERKLE-ROOT 0a0b 0c0d\nHMAC 0102030405060708090a0b0c0d0e0f10 0011223344556677\n",
+      "output": "d070dc5b8da9aea7dc0f5ad4c29d89965200059c9a0ceca3abd5da2492dcb71d b137985ff484fb600db93107c77b0365c80d78f5b429ded0fd97361d077999eb 8d2f0c4a552b3cc7379ca4ae14a13a319771a2c73482143a4401a78be1fdd553\nd7bdbf5eb93f46536ccfe08e99fe6a3d3ba4068284be082734b4da5ee66d665e\nb278f982501656ae8324d2d20f89410bf13cf1ebc9b1db6875e16b5c192c765a\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 7 章：密码学哈希",
+     "href": "/courses/cs161/learn/sec-hashes"
+    }
+   ],
+   "hints": [
+    "HMAC 手搓版：key 超过 64 字节先 SHA-256 一次；不足补零到 64；ipad=0x36、opad=0x5c 逐字节异或。",
+    "Merkle 每层向上合并时，奇数个节点先复制末节点再配对——这一步错了整棵树的根和路径全错。",
+    "MERKLE-VERIFY 沿路径重算时，`k % 2` 决定本节点是左还是右：偶数下标节点拼在左边（hash ‖ 兄弟），奇数反之。"
+   ],
+   "explain": "判题输入覆盖该题面的全部边界：往返加解密、空明文、填充边界、字节翻转传播、oracle 与攻击（含 i=1 多解扰动）、HMAC 手搓与库一致、Merkle 奇数叶复制与审计路径正反例、转义顺序、注入判定与 CSP 六种来源。",
+   "tags": [
+    "密码学"
+   ]
+  }
+ ]
+}

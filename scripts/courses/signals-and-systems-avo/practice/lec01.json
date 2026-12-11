@@ -1,0 +1,41 @@
+[
+  {
+    "id": "lec01-q1",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "设 $z = \\sqrt{2}\\,e^{j\\pi/4}$，求 $\\mathrm{Re}\\{z\\}$。",
+    "options": [
+      "$1$",
+      "$\\sqrt{2}$",
+      "$0$",
+      "$2$"
+    ],
+    "answer": 0,
+    "explain": "欧拉公式展开：$z=\\sqrt{2}\\bigl(\\cos\\tfrac{\\pi}{4}+j\\sin\\tfrac{\\pi}{4}\\bigr)=\\sqrt{2}\\cdot\\tfrac{\\sqrt{2}}{2}(1+j)=1+j$，所以 $\\mathrm{Re}\\{z\\}=1$（改编自官方习题 P1.1；实算 `(math.sqrt(2)*cmath.exp(1j*math.pi/4)).real` 得 `1.0`）。"
+  },
+  {
+    "id": "lec01-q2",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "利用欧拉公式 $e^{j\\theta}=\\cos\\theta+j\\sin\\theta$，化简 $\\dfrac{e^{j\\theta}+e^{-j\\theta}}{2}$。",
+    "options": [
+      "$\\cos\\theta$",
+      "$\\sin\\theta$",
+      "$j\\sin\\theta$",
+      "$e^{j\\theta}-e^{-j\\theta}$"
+    ],
+    "answer": 0,
+    "explain": "两式相加时虚部相消：$e^{j\\theta}+e^{-j\\theta}=2\\cos\\theta$，故结果为 $\\cos\\theta$；类似地 $\\dfrac{e^{j\\theta}-e^{-j\\theta}}{2j}=\\sin\\theta$。这正是把正弦拆成复指数的基础关系（改编自官方习题 P1.3；实算 $\\theta=0.7$ 时两侧同为 $0.7648$…）。"
+  },
+  {
+    "id": "lec01-q3",
+    "type": "text",
+    "origin": "official",
+    "prompt": "计算定积分 $\\displaystyle\\int_{0}^{\\infty} e^{-2t}\\,dt$。",
+    "answer": [
+      "1/2",
+      "0.5"
+    ],
+    "explain": "$\\bigl[-\\tfrac{1}{2}e^{-2t}\\bigr]_{0}^{\\infty}=0-\\bigl(-\\tfrac{1}{2}\\bigr)=\\tfrac{1}{2}$。改编自官方习题 P1.7a；数值验证：$[0,10]$ 上黎曼和为 $0.50005$，解析值 $\\tfrac{1}{2}(1-e^{-20})=0.5$。"
+  }
+]

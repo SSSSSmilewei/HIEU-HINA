@@ -1,0 +1,264 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-388a",
+  "title": "Fox and Box Accumulation",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/388/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n狐狸 Ciel 的房间里有 $n$ 个盒子。这些盒子的大小和重量都相同，但它们的强度可能不同。第 $i$ 个盒子最多能承受 $x_{i}$ 个盒子叠在它上面（我们称 $x_{i}$ 为该盒子的强度）。\n\n由于所有盒子的大小相同，Ciel 不能在某个盒子上直接放置超过一个盒子。例如，假设 Ciel 有三个盒子：第一个的强度是 2，第二个的强度是 1，第三个的强度也是 1。她不能将第二和第三个盒子同时直接放在第一个盒子上。但她可以把第二个盒子直接放在第一个盒子上，然后把第三个盒子再直接放在第二个盒子上。我们称这样的盒子堆叠为一个“堆”。\n\nCiel 想把所有盒子都堆成若干个“堆”。每个堆从上到下包含若干个盒子，并且任意一个第 $i$ 个盒子上方最多只能有 $x_{i}$ 个盒子。她最少需要多少个堆才能把所有盒子都用完？\n\n### 输入格式\n\n第一行包含一个整数 $n$（$1 \\leq n \\leq 100$）。  \n第二行包含 $n$ 个整数 $x_1, x_2, \\ldots, x_n$（$0 \\leq x_i \\leq 100$）。\n\n### 输出格式\n\n输出一个整数，表示最少需要多少个堆。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n0 0 10\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n5\n0 1 2 3 4\n\n输出：\n1\n```\n\n**样例 3**\n\n```text\n输入：\n4\n0 0 0 0\n\n输出：\n4\n```\n\n**样例 4**\n\n```text\n输入：\n9\n0 1 0 2 0 1 1 2 10\n\n输出：\n3\n```\n\n### 说明/提示\n\n样例 1 中，一种最优的方式是建 2 个堆：第一个堆依次放第 1 号盒子和第 3 号盒子（从上到下），第二个堆只放第 2 号盒子。\n\n样例 2 中，可以只建 1 个堆，依次包含第 1、2、3、4、5 号盒子（从上到下）。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n0 0 10",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "5\n0 1 2 3 4",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "4\n0 0 0 0",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "9\n0 1 0 2 0 1 1 2 10",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "sortings"
+  ],
+  "statementEn": "Fox Ciel has n boxes in her room. They have the same size and weight, but they might have different strength. The i-th box can hold at most xi boxes on its top (we'll call xi the strength of the box).\n\nSince all the boxes have the same size, Ciel cannot put more than one box directly on the top of some box. For example, imagine Ciel has three boxes: the first has strength 2, the second has strength 1 and the third has strength 1. She cannot put the second and the third box simultaneously directly on the top of the first one. But she can put the second box directly on the top of the first one, and then the third box directly on the top of the second one. We will call such a construction of boxes a pile.\n\nFox Ciel wants to construct piles from all the boxes. Each pile will contain some boxes from top to bottom, and there cannot be more than xi boxes on the top of i-th box. What is the minimal number of piles she needs to construct?\n\n### Input\n\nThe first line contains an integer n (1 ≤ n ≤ 100). The next line contains n integers x1, x2, ..., xn (0 ≤ xi ≤ 100).\n\n### Output\n\nOutput a single integer — the minimal possible number of piles.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n0 0 10\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5\n0 1 2 3 4\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n4\n0 0 0 0\n\nOutput:\n4\n```\n\n**Example 4**\n\n```text\nInput:\n9\n0 1 0 2 0 1 1 2 10\n\nOutput:\n3\n```\n\n### Note\n\nIn example 1, one optimal way is to build 2 piles: the first pile contains boxes 1 and 3 (from top to bottom), the second pile contains only box 2.\n\nIn example 2, we can build only 1 pile that contains boxes 1, 2, 3, 4, 5 (from top to bottom).\n"
+}

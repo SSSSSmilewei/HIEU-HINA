@@ -1,0 +1,42 @@
+{
+  "fso-12a": [
+    {
+      "id": "fso-p12a-1",
+      "type": "choice",
+      "prompt": "官方正文讲容器与虚拟机的对比。容器和虚拟机相比的特点是？",
+      "options": [
+        "更重、启动更慢",
+        "与宿主机共享内核，体量小、启动快",
+        "只能运行在 Windows 上",
+        "不提供任何隔离"
+      ],
+      "answer": 1,
+      "explain": "容器是进程级的隔离，共用宿主机内核，所以比整台虚拟机轻得多、秒级启动；隔离靠 namespace/cgroup。",
+      "origin": "official"
+    }
+  ],
+  "fso-12b": [
+    {
+      "id": "fso-p12b-1",
+      "type": "text",
+      "prompt": "官方正文「Dockerfile」一节。根据 Dockerfile 构建镜像的 docker 命令是什么（两个单词）？",
+      "answer": ["docker build"],
+      "explain": "docker build -t <名字> . 读取当前目录的 Dockerfile 并打成镜像；docker run 再把镜像跑成容器。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p12b-2",
+      "type": "choice",
+      "prompt": "官方正文「Using docker-compose」一节。docker-compose 适合做什么？",
+      "options": [
+        "用一个 YAML 文件一次定义并启动多个容器（比如前端 + 后端 + 数据库）",
+        "替代 Git 管理源代码",
+        "只能给前端项目打包",
+        "在手机上运行 Docker"
+      ],
+      "answer": 0,
+      "explain": "compose 用一个配置文件描述一组容器（镜像、端口、网络、依赖），一条命令全部拉起，是本地开发和单机部署的常用方案。",
+      "origin": "official"
+    }
+  ]
+}

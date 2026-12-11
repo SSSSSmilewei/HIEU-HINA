@@ -1,5 +1,5 @@
 """把 v6 的几块拼成一个 HTML，并把字体切成子集内联进去。
-用法：python3 intro/build.py public/intro/index.html（详见 intro/README.md）
+用法：python3 intro/build.py public/intro/index.html（详见 docs/account.md 第 7 节）
   像素字 Fusion Pixel 12px：整套内联
   更纱黑体 / 等距更纱黑体（仓库 public/fonts/sarasa 里的分片）：只收标在 sarasa 记号之间的文字（终端、仿真的网站首页）
 """

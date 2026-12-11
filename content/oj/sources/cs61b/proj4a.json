@@ -1,0 +1,50 @@
+{
+ "title": "项目 4A：NGrams（TimeSeries 与 NGramMap）",
+ "intro": "官方项目 4A（Project 4A: NGrams，UC Berkeley CS61B 2026 春季）给浏览器版「英语词史工具」NGordnet 写后端：读 Google Ngrams 数据，查一个词在历史上的出现频率，用文字或图表回答。前端（HTML / JS）官方已给，学员写 TimeSeries、NGramMap 和两个 Handler。\n\n站内收两道题：TimeSeries、NGramMap，分别用官方测试 `TimeSeriesTest`、`NGramMapTest` 判（判题数据文件由站内提供）。\n\n**站内没收录的部分**：\n\n- Task 0（下载约 150 MB 数据文件）：站内判题直接配好小数据文件（word_history_size3.csv、year_history.csv 等），大数据文件的下载与格式说明见官方 Data 页；\n- Task 3 HistoryTextHandler / Task 4 HistoryHandler：官方的 `HistoryTextHandlerTest` 全是注释模板（0 个真用例），HistoryHandler 返回 base-64 编码的**图片**——站内没有官方判据，都判不了；做法请看官方原文；\n- 官方要求学员给 TimeSeries 的方法**自己写测试**（TimeSeriesTest 里的 testYourTestsHere 类模板）：自写测试不判分，站内也不判。\n\n两条官方设计纪律：TimeSeries 不许加实例变量（它 is-a TreeMap）；缺数据的年份**不许补 0**。NGramMap 不许继承任何类、不许加公有方法。",
+ "problems": [
+  {
+   "id": "time-series",
+   "title": "Task 1：TimeSeries",
+   "titleEn": "Task 1: TimeSeries",
+   "statement": "实现 `src/main/TimeSeries.java`：一个继承 `TreeMap<Integer, Double>`（年份 → 数值）的类，**不许加实例变量**。要实现的五个方法（官方 javadoc 摘要）：\n\n- 复制构造器 `TimeSeries(TimeSeries ts, int startYear, int endYear)`：拷贝 ts 在闭区间内的条目；\n- `years()`：所有年份的升序列表；\n- `data()`：与 years() 顺序对应的数据列表；\n- `plus(TimeSeries ts)`：逐年求和，返回**新** TimeSeries、不改自己；一方缺某年时，结果里取**存在那一方**的值；双方都空返回空；\n- `dividedBy(TimeSeries ts)`：自己每年除以 ts 同年的值；ts 缺年抛 `IllegalArgumentException`；ts 多出的年份忽略。\n\n官方原文：*If one TimeSeries contains a year that the other one doesn’t, the returned TimeSeries should store the value from the TimeSeries that contains that year.* 与 *You should not have any code which fills in a zero if a year or value is unavailable.*\n\n站内判题跑官方 `TimeSeriesTest`（testFromSpec、testEmptyBasic）。",
+   "statementEn": "Implement `src/main/TimeSeries.java`: a class extending `TreeMap<Integer, Double>` (year → value), **with no instance variables allowed**. The five methods to implement (summary of the official javadocs):\n\n- the copy constructor `TimeSeries(TimeSeries ts, int startYear, int endYear)`: copies the entries of ts within the closed interval;\n- `years()`: an ascending list of all years;\n- `data()`: the list of data values, in the order matching years();\n- `plus(TimeSeries ts)`: sums year by year; returns a **new** TimeSeries without modifying this one; when one side lacks a year, the result takes **the value of the side that has it**; if both are empty, the result is empty;\n- `dividedBy(TimeSeries ts)`: divides this series by ts's value of the same year, year by year; throws `IllegalArgumentException` if ts lacks a year; years present only in ts are ignored.\n\nOfficial text: *If one TimeSeries contains a year that the other one doesn’t, the returned TimeSeries should store the value from the TimeSeries that contains that year.* and *You should not have any code which fills in a zero if a year or value is unavailable.*\n\nThe station judges with the official `TimeSeriesTest` (testFromSpec, testEmptyBasic).",
+   "hints": [
+    "构造器和 years() / data() 都能靠 TreeMap 的现成能力：升序遍历直接用 `keySet()`（TreeMap 天然有序），区间过滤用 `subMap` 或自己按 MIN_YEAR / MAX_YEAR 判。",
+    "plus 以自己为主循环逐年取两边的值相加；缺的一边跳过加法、直接用另一边的值；循环完自己还要补上 ts 有而自己没有的年份——「不许补 0」指的是别把缺的年份丢掉或写成 0，该有还得有。",
+    "dividedBy 方向相反：自己的每个年份 ts 里都必须有，`get` 出 null 就抛 IllegalArgumentException；ts 多的年份无视；两个方法都 new 一个 TimeSeries 往里填，别动 this。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 17 讲：集合、extends 与二叉搜索树",
+     "href": "/courses/cs61b/learn/lec17"
+    },
+    {
+     "label": "设计项目 4A：TimeSeries 与 NGramMap",
+     "href": "/courses/cs61b/learn/proj4a"
+    }
+   ]
+  },
+  {
+   "id": "ngram-map",
+   "title": "Task 2：NGramMap",
+   "titleEn": "Task 2: NGramMap",
+   "statement": "实现 `src/main/NGramMap.java`：构造器解析两个数据文件（词史文件每行「词, 年份, 频次」；年史文件每行「年份, 当年总词数」）存进自选的数据结构；再实现四个查询（各带一个年份区间重载）：\n\n- `countHistory(word[, start, end])`：该词各年的频次；\n- `totalCountHistory()`：各年的总词数；\n- `weightHistory(word[, ...])`：该词各年频次 ÷ 当年总词数；\n- `summedWeightHistory(words[, ...])`：多个词的权重逐年求和，不在数据集的词忽略。\n\n官方原文示例：*countHistory(\"wandered\", 2006, 2007) should return {2006: 87688, 2007: 108634}*；*weightHistory(\"wandered\", 2006, 2007) should return {2006: 87688 / 27695491774, 2007: 108634 / 28307904288}*。\n\n要求：返回的 TimeSeries 必须是**防御性拷贝**（改它不影响 NGramMap 内部数据）；查不到数据返回空 TimeSeries（官方例子：`ngm.weightHistory(\"asdfasdf\")` 返回空）；类不许继承任何类、不许加公有方法。官方特别提醒：先看完所有方法再选实例变量——嵌套泛型（`Map<String, Map<...>>`）是设计坏味道，TimeSeries 正好能当值类型用。\n\n站内判题跑官方 `NGramMapTest`（testCountHistory、testOnShortFile、testOnLargeFile）。",
+   "statementEn": "Implement `src/main/NGramMap.java`: the constructor parses the two data files (each line of the words file is \"word, year, count\"; each line of the year-counts file is \"year, total word count of that year\") into data structures of your own choosing; then implement the four queries (each with a year-range overload):\n\n- `countHistory(word[, start, end])`: the counts of the word in each year;\n- `totalCountHistory()`: the total word count of each year;\n- `weightHistory(word[, ...])`: the word's per-year count ÷ that year's total count;\n- `summedWeightHistory(words[, ...])`: the weights of several words summed year by year; words absent from the data set are ignored.\n\nOfficial text, as examples: *countHistory(\"wandered\", 2006, 2007) should return {2006: 87688, 2007: 108634}*; *weightHistory(\"wandered\", 2006, 2007) should return {2006: 87688 / 27695491774, 2007: 108634 / 28307904288}*.\n\nRequirements: the returned TimeSeries must be a **defensive copy** (modifying it must not affect the data held inside NGramMap); when nothing is found, return an empty TimeSeries (official example: `ngm.weightHistory(\"asdfasdf\")` returns an empty one); the class must not extend any class and must not add public methods. The officials also give a special reminder: read through all the methods before choosing the instance variables — nested generics (`Map<String, Map<...>>`) are a design smell, and TimeSeries happens to serve well as the value type.\n\nThe station judges with the official `NGramMapTest` (testCountHistory, testOnShortFile, testOnLargeFile).",
+   "hints": [
+    "最顺手的实例变量：`TreeMap<String, TimeSeries>` 存每个词的年频次，另用一个 `TimeSeries` 存年总词数——TimeSeries 本来就是「年份 → Double」，正好复用。",
+    "读文件用 algs4 的 `In`（官方 demo FileReadDemo 演示了按块读，官方明说别用 readAllLines / readAllStrings——慢）；每行 split(\",\") 拆字段，注意去掉空白。",
+    "countHistory = 查词 + 用复制构造器裁区间；weightHistory = countHistory 逐年 dividedBy 总量表；summedWeightHistory = 各词的 countHistory 先 plus 起来再除；所有返回都 new 一个新 TimeSeries。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 17 讲：集合、extends 与二叉搜索树",
+     "href": "/courses/cs61b/learn/lec17"
+    },
+    {
+     "label": "设计项目 4A：TimeSeries 与 NGramMap",
+     "href": "/courses/cs61b/learn/proj4a"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,463 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-226a",
+  "title": "Flying Saucer Segments",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/226/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n一个探险队从 ACM-1 星球飞来地球，目的是研究两足生物（据说他们甚至头上都没有天线！）。\n\n勇敢的先驱们乘坐的飞碟由三个舱段组成，这些舱段通过一条链条连接：第 1 舱段只与第 2 舱段相邻，第 2 舱段与第 1、3 舱段相邻，第 3 舱段只与第 2 舱段相邻。只能在相邻的舱段之间移动。\n\n飞船上共有 $n$ 个外星人，每个外星人有一个等级，是 $1$ 到 $n$ 之间的整数。所有宇航员的等级互不相同。根据飞碟上的规定，外星人只可以在满足以下条件时从舱段 $a$ 移动到相邻的舱段 $b$：他必须比这两个舱段中所有外星人等级都高（当然，$a$ 和 $b$ 必须相邻）。每个外星人每次移动都需要正好 $1$ 分钟。此外，安全规定要求，每分钟至多只能有一个外星人在飞船上移动。\n\n现阶段，所有宇航员都聚集在第 3 舱段。他们都需要移动到第 1 舱段。队员中有一位编号为 CFR-140 的外星人想计算出，他们完成此任务所需的最少时间（以分钟计）。\n\n请帮助 CFR-140 计算，所有宇航员从第 3 舱段移动到第 1 舱段所需的最少时间（分钟数对 $m$ 取模）。因为答案可能很大，所以只需输出结果对 $m$ 取模的值。\n\n### 输入格式\n\n第一行包含两个用空格分隔的整数 $n$ 和 $m$，表示飞碟上的外星人数和需取模的数（$1 \\leq n, m \\leq 10^9$）。\n\n### 输出格式\n\n输出一个整数，即问题的答案对 $m$ 取模的结果。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 10\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n3 8\n\n输出：\n2\n```\n\n### 说明/提示\n\n在第一个样例中，唯一的船员从舱段 3 移到舱段 2，再从舱段 2 移到舱段 1，可以顺利完成。总共需要两分钟。\n\n在第二个样例中，简略地用 $move(i, j)$ 表示等级为 $i$ 的外星人从当前位置移到舱段 $j$。借助这个记法，移动过程如下：\n\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/c3532eb58d7e.png)\n![](/oj/assets/cf-226a/ab70eaa83a14.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/d3b23f62bced.png)\n![](/oj/assets/cf-226a/6c135c6fac90.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/c3532eb58d7e.png)\n![](/oj/assets/cf-226a/0d9ab8c87401.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/d3b23f62bced.png)\n![](/oj/assets/cf-226a/ab70eaa83a14.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/c3532eb58d7e.png)\n![](/oj/assets/cf-226a/332311a8f73f.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/d3b23f62bced.png)\n![](/oj/assets/cf-226a/1f00c6825a44.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/c3532eb58d7e.png)\n![](/oj/assets/cf-226a/ab70eaa83a14.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/d3b23f62bced.png)\n![](/oj/assets/cf-226a/6c135c6fac90.png)\n![](/oj/assets/cf-226a/3fa2f5192209.png)\n![](/oj/assets/cf-226a/c3532eb58d7e.png)\n\n总共需要 26 次移动。$26\\div 8$ 余数为 $2$，因此本例的答案为 $2$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 10",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "3 8",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "An expedition group flew from planet ACM-1 to Earth in order to study the bipedal species (its representatives don't even have antennas on their heads!).\n\nThe flying saucer, on which the brave pioneers set off, consists of three sections. These sections are connected by a chain: the 1-st section is adjacent only to the 2-nd one, the 2-nd one — to the 1-st and the 3-rd ones, the 3-rd one — only to the 2-nd one. The transitions are possible only between the adjacent sections.\n\nThe spacecraft team consists of n aliens. Each of them is given a rank — an integer from 1 to n. The ranks of all astronauts are distinct. The rules established on the Saucer, state that an alien may move from section a to section b only if it is senior in rank to all aliens who are in the segments a and b (besides, the segments a and b are of course required to be adjacent). Any alien requires exactly 1 minute to make a move. Besides, safety regulations require that no more than one alien moved at the same minute along the ship.\n\nAlien A is senior in rank to alien B, if the number indicating rank A, is more than the corresponding number for B.\n\nAt the moment the whole saucer team is in the 3-rd segment. They all need to move to the 1-st segment. One member of the crew, the alien with the identification number CFR-140, decided to calculate the minimum time (in minutes) they will need to perform this task.\n\nHelp CFR-140, figure out the minimum time (in minutes) that all the astronauts will need to move from the 3-rd segment to the 1-st one. Since this number can be rather large, count it modulo m.\n\n### Input\n\nThe first line contains two space-separated integers: n and m (1 ≤ n, m ≤ 109) — the number of aliens on the saucer and the number, modulo which you should print the answer, correspondingly.\n\n### Output\n\nPrint a single number — the answer to the problem modulo m.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 10\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n3 8\n\nOutput:\n2\n```\n\n### Note\n\nIn the first sample the only crew member moves from segment 3 to segment 2, and then from segment 2 to segment 1 without any problems. Thus, the whole moving will take two minutes.\n\nTo briefly describe the movements in the second sample we will use value $${\\vec{R}}_{i}\\to{\\vec{j}}$$, which would correspond to an alien with rank i moving from the segment in which it is at the moment, to the segment number j. Using these values, we will describe the movements between the segments in the second sample: $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 1$$, $$R_{2} \\rightarrow 2$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 3$$, $$R_{2} \\rightarrow 1$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 1$$, $$R_{1}\\rightarrow2$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 3$$, $$R_{2} \\rightarrow 2$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 1$$, $$R_{2}\\rightarrow3$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 3$$, $$R_{1}\\rightarrow 1$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 1$$, $$R_{2} \\rightarrow 2$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 3$$, $$R_{2} \\rightarrow 1$$, $$R_{3} \\rightarrow 2$$, $$R_{3} \\rightarrow 1$$; In total: the aliens need 26 moves. The remainder after dividing 26 by 8 equals 2, so the answer to this test is 2.\n"
+}

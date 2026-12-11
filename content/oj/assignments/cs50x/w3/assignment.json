@@ -1,0 +1,174 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w3",
+  "title": "习题集 3：算法",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/3//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w3-pset",
+  "repoDir": "pset/3",
+  "intro": "",
+  "problems": [
+    {
+      "id": "plurality",
+      "title": "Plurality",
+      "titleEn": "Plurality",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "简单多数制选举：得票最多的候选人获胜（可能并列）。起始代码 `plurality.c` 已给出 `main`，你要实现两个函数：`vote(string name)`（投票有效返回 true 并计票）和 `print_winner(void)`（打印所有得票最多的候选人，每人一行）。候选人是命令行参数，投票数和选票从标准输入读入。\n\n样例：\n\n```text\n$ ./plurality Alice Bob\nNumber of voters: 3\nVote: Alice\nVote: Bob\nVote: Alice\nAlice\n```\n\n官方原文：[Plurality](https://cs50.harvard.edu/x/psets/3/plurality//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "A plurality election: the candidate(s) with the most votes win. The starter code `plurality.c` provides `main`; implement `vote(string name)` (return true and record the vote if valid) and `print_winner(void)` (print every candidate with the most votes, one per line). Candidates are command-line arguments; the voter count and ballots are read from standard input.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/3/plurality/",
+      "editable": [
+        "plurality.c"
+      ],
+      "focus": {
+        "file": "plurality.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [
+              "Alice",
+              "Bob"
+            ],
+            "input": "3\nAlice\nBob\nAlice\n",
+            "output": "Number of voters: Vote: Vote: Vote: Alice\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "Alice",
+              "Bob",
+              "Charlie"
+            ],
+            "input": "5\nAlice\nBob\nCharlie\nAlice\nBob\n",
+            "output": "Number of voters: Vote: Vote: Vote: Vote: Vote: Alice\nBob\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "vote 里线性查找名字（strcmp），找到就把那一票加到 candidates[i].votes。",
+        "print_winner 先扫一遍找最大票数，再扫一遍打印所有等于最大值的候选人。",
+        "投票无效时 main 会打印 Invalid vote.，vote 返回 false 即可，不用自己打印。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 3 讲：算法",
+          "href": "/courses/cs50x/learn/notes-3"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/3/plurality/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "runoff",
+      "title": "Runoff",
+      "titleEn": "Runoff",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "排序复选制选举：选民给候选人排名；没有过半赢家时淘汰得票最少的候选人重新计票。起始代码 `runoff.c` 已给出 `main`，你要实现 `vote`、`tabulate`、`print_winner`、`find_min`、`is_tie`、`eliminate` 六个函数。候选人是命令行参数，选民数与排名从标准输入读入；程序最后打印获胜者。\n\n样例：\n\n```text\n$ ./runoff Alice Bob Charlie\nNumber of voters: 5\nRank 1: Alice\nRank 2: Bob\n...\nAlice\n```\n\n官方原文：[Runoff](https://cs50.harvard.edu/x/psets/3/runoff//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "A runoff election: voters rank candidates; if no candidate has a majority, the candidate(s) with the fewest votes are eliminated and the election is re-tabulated. The starter `runoff.c` provides `main`; implement `vote`, `tabulate`, `print_winner`, `find_min`, `is_tie`, and `eliminate`. Candidates are command-line arguments; the voter count and rankings come from standard input; the program ends by printing the winner.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/3/runoff/",
+      "editable": [
+        "runoff.c"
+      ],
+      "focus": {
+        "file": "runoff.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [
+              "Alice",
+              "Bob",
+              "Charlie"
+            ],
+            "input": "5\nAlice\nBob\nCharlie\nBob\nCharlie\nAlice\nCharlie\nAlice\nBob\nAlice\nBob\nCharlie\nBob\nCharlie\nAlice\n",
+            "output": "Number of voters: Rank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nAlice\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "Alice",
+              "Bob",
+              "Charlie"
+            ],
+            "input": "9\nAlice\nBob\nCharlie\nAlice\nBob\nCharlie\nAlice\nBob\nCharlie\nBob\nCharlie\nAlice\nBob\nCharlie\nAlice\nBob\nCharlie\nAlice\nCharlie\nAlice\nBob\nCharlie\nAlice\nBob\nCharlie\nAlice\nBob\n",
+            "output": "Number of voters: Rank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nRank 1: Rank 2: Rank 3: \nAlice\nBob\nCharlie\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "vote：把候选人的下标记进 preferences[voter][rank]。",
+        "tabulate：对每个选民，从排名第 1 开始找第一个还没被淘汰的候选人，把票计给他。",
+        "print_winner 判断是否有人得票严格过半；find_min 找未淘汰者中的最小票数；is_tie 判断所有未淘汰者票数是否都等于最小值；eliminate 把等于最小票数的未淘汰者淘汰。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 3 讲：算法",
+          "href": "/courses/cs50x/learn/notes-3"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/3/runoff/",
+      "timeMs": 4000,
+      "memoryMb": 256
+    }
+  ]
+}

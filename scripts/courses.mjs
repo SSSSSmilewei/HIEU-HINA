@@ -31,15 +31,33 @@ export function buildCourses(root, out, courses = readCourses(root)) {
     const dst = join(out, "learn", c.slug);
     mkdirSync(dst, { recursive: true });
     for (const f of readdirSync(src)) if (f.endsWith(".md")) cpSync(join(src, f), join(dst, f));
-    writeFileSync(join(dst, "course.json"), JSON.stringify(c));
+    const meta = structuredClone(c);
     const full = structuredClone(c);
-    for (const m of full.modules ?? [])
-      for (const it of m.items ?? [])
-        for (const p of it.pages ?? []) {
+    for (let mi = 0; mi < (full.modules?.length ?? 0); mi++) {
+      const m = full.modules[mi];
+      const mm = meta.modules[mi];
+      for (let ii = 0; ii < (m.items?.length ?? 0); ii++) {
+        const it = m.items[ii];
+        const mit = mm.items[ii];
+        for (let pi = 0; pi < (it.pages?.length ?? 0); pi++) {
+          const p = it.pages[pi];
+          const mp = mit.pages[pi];
           const f = join(src, `${p.id}.md`);
           if (existsSync(f)) p.body = readFileSync(f, "utf8");
+          const fEn = join(src, `${p.id}.en.md`);
+          if (existsSync(fEn)) {
+            p.bodyEn = readFileSync(fEn, "utf8");
+            p.hasEn = true;
+            mp.hasEn = true;
+          } else if (p.bodyEn) {
+            p.hasEn = true;
+            mp.hasEn = true;
+          }
           pages++;
         }
+      }
+    }
+    writeFileSync(join(dst, "course.json"), JSON.stringify(meta));
     mkdirSync(join(out, "packages"), { recursive: true });
     writeFileSync(join(out, "packages", `${c.slug}.json`), JSON.stringify(full, null, 1));
   }

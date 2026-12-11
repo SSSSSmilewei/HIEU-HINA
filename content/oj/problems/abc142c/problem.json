@@ -1,0 +1,195 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc142c",
+  "title": "Go to School",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://atcoder.jp/contests/abc142/tasks/abc142_c",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n高桥君是一个有 $N$ 名学生的班级的班主任。\n\n每个学生都被分配了一个从 $1$ 到 $N$ 的出席编号，且没有重复。\n\n今天，所有学生在不同的时间到校。\n\n高桥君记录了每个出席编号为 $i$ 的学生到校时，教室里有 $A_i$ 名学生（包括该学生本人）。\n\n请根据这些记录，复原学生们的到校顺序。\n\n### 输入格式\n\n输入以如下格式从标准输入读入。\n\n> $N$ $A_1$ $A_2$ $\\ldots$ $A_N$\n\n### 输出格式\n\n请按学生到校的顺序输出他们的出席编号。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n2 3 1\n\n输出：\n3 1 2\n```\n\n**样例 2**\n\n```text\n输入：\n5\n1 2 3 4 5\n\n输出：\n1 2 3 4 5\n```\n\n**样例 3**\n\n```text\n输入：\n8\n8 2 7 3 4 5 6 1\n\n输出：\n8 2 4 5 6 7 3 1\n```\n\n### 说明/提示\n\n### 限制条件\n\n- $1 \\leq N \\leq 10^5$\n- $1 \\leq A_i \\leq N$\n- $A_i \\neq A_j$（$i \\neq j$）\n- 输入均为整数\n\n### 样例解释 1\n\n首先，出席编号为 $3$ 的学生到校。接着，出席编号为 $1$ 的学生到校。最后，出席编号为 $2$ 的学生到校。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\n1 2 3 4 5",
+        "output": "1 2 3 4 5",
+        "hidden": false
+      },
+      {
+        "input": "3\n2 3 1",
+        "output": "3 1 2",
+        "hidden": false
+      },
+      {
+        "input": "8\n8 2 7 3 4 5 6 1",
+        "output": "8 2 4 5 6 7 3 1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Takahashi is a teacher responsible for a class of N students.\n\nThe students are given distinct student numbers from 1 to N.\n\nToday, all the students entered the classroom at different times.\n\nAccording to Takahashi's record, there were A_i students in the classroom when student number i entered the $classroom (including$ student number $i)$.\n\nFrom these records, reconstruct the order in which the students entered the classroom.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nA_1 $A_2 \\ldots A_N$\n\n### Output\n\nPrint the student numbers of the students in the order the students entered the classroom.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n2 3 1\n\nOutput:\n3 1 2\n```\n\n**Example 2**\n\n```text\nInput:\n5\n1 2 3 4 5\n\nOutput:\n1 2 3 4 5\n```\n\n**Example 3**\n\n```text\nInput:\n8\n8 2 7 3 4 5 6 1\n\nOutput:\n8 2 4 5 6 7 3 1\n```\n\n### Note\n\n### Constraints\n\n* $1 \\le N \\le 10^5$\n* $1 \\le A_i \\le N$\n* $A_i \\neq A_j  (i \\neq j)$\n* All values in input are integers.\n"
+}

@@ -1,0 +1,255 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-284a",
+  "title": "Cows and Primitive Roots",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/284/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n奶牛们刚刚学习了什么是原根！给定一个质数 $p$，那么模 $p$ 意义下的一个原根 $x$($1\\leq x<p$) 满足如下性质：$x-1,x^2-1,x^3-1,\\ldots, x^{p-2}-1$ 都不能被 $p$ 整除，但是 $x^{p-1}-1$ 却可以。\n\n不幸的是，计算原根可能会很耗时，所以奶牛们需要你的帮助。给定一个质数 $p$，求模 $p$ 意义下原根的个数。\n\n### 输入格式\n\n一个正整数 $p$($2\\leq p\\leq 2000$)，保证其为质数。\n\n### 输出格式\n\n输出仅一行，为模 $p$ 意义下原根个数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n5\n\n输出：\n2\n```\n\n### 说明/提示\n\n模 $3$ 意义下唯一的原根是 $2$。\n\n模 $5$ 意义下的原根是 $2$ 和 $3$。",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "5",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math",
+    "number theory"
+  ],
+  "statementEn": "The cows have just learned what a primitive root is! Given a prime p, a primitive root $$\\bmod p$$ is an integer x (1 ≤ x < p) such that none of integers x - 1, x2 - 1, ..., xp - 2 - 1 are divisible by p, but xp - 1 - 1 is.\n\nUnfortunately, computing primitive roots can be time consuming, so the cows need your help. Given a prime p, help the cows find the number of primitive roots $$\\bmod p$$.\n\n### Input\n\nThe input contains a single line containing an integer p (2 ≤ p < 2000). It is guaranteed that p is a prime.\n\n### Output\n\nOutput on a single line the number of primitive roots $$\\bmod p$$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n5\n\nOutput:\n2\n```\n\n### Note\n\nThe only primitive root $$\\bmod 3$$ is 2.\n\nThe primitive roots $$\\bmod 5$$ are 2 and 3.\n"
+}

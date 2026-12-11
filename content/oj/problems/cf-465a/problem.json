@@ -1,0 +1,238 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-465a",
+  "title": "inc ARG",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/465/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nSergey 正在测试下一代处理器。该处理器并不使用字节，而是操作包含 $n$ 位的存储单元。这些位从 $1$ 到 $n$ 编号。一个整数在存储单元中的存储方式如下：最低有效位存储在第一个存储位，次低有效位存储在第二个存储位，以此类推，最高有效位存储在第 $n$ 个存储位。\n\n现在 Sergey 想要测试如下指令：“将存储单元中的值加 $1$”。执行该操作后，存储单元内的整数应增加 $1$；如果结果中的最高位不能完全存入存储单元，则这些超出的高位应被舍弃。\n\nSergey 已经向存储单元写入了特定的位值，现在他准备将该值加 $1$。在这次操作后，存储单元中有多少个位的状态会发生改变？\n\n### 输入格式\n\n第一行包含一个整数 $n$（$1 \\leq n \\leq 100$），表示存储单元的位数。\n\n第二行包含一个由 $n$ 个字符组成的字符串，表示存储单元的初始状态。第一个字符表示第 $1$ 个（最低有效位）的状态，第二个字符表示第 $2$ 个次低有效位的状态，依此类推，最后一个字符表示最高有效位的状态。\n\n### 输出格式\n\n输出一个整数，表示加 $1$ 操作后状态发生变化的位数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\n1100\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n4\n1111\n\n输出：\n4\n```\n\n### 说明/提示\n\n在第一个样例中，存储单元最终变为 $0010$；在第二个样例中，最终变为 $0000$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4\n1100",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "4\n1111",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Sergey is testing a next-generation processor. Instead of bytes the processor works with memory cells consisting of n bits. These bits are numbered from 1 to n. An integer is stored in the cell in the following way: the least significant bit is stored in the first bit of the cell, the next significant bit is stored in the second bit, and so on; the most significant bit is stored in the n-th bit.\n\nNow Sergey wants to test the following instruction: \"add 1 to the value of the cell\". As a result of the instruction, the integer that is written in the cell must be increased by one; if some of the most significant bits of the resulting number do not fit into the cell, they must be discarded.\n\nSergey wrote certain values ​​of the bits in the cell and is going to add one to its value. How many bits of the cell will change after the operation?\n\n### Input\n\nThe first line contains a single integer n (1 ≤ n ≤ 100) — the number of bits in the cell.\n\nThe second line contains a string consisting of n characters — the initial state of the cell. The first character denotes the state of the first bit of the cell. The second character denotes the second least significant bit and so on. The last character denotes the state of the most significant bit.\n\n### Output\n\nPrint a single integer — the number of bits in the cell which change their state after we add 1 to the cell.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n1100\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n4\n1111\n\nOutput:\n4\n```\n\n### Note\n\nIn the first sample the cell ends up with value 0010, in the second sample — with 0000.\n"
+}

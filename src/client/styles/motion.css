@@ -1,5 +1,5 @@
 /*
- * 动效令牌和换页动画（Material 3，见 docs/prd/motion-nav-v2.md）。
+ * 动效令牌和换页动画（Material 3，见 docs/appearance.md）。
  * 时长和曲线只在这里定义，别处用变量；弹簧取自官方 Compose Material 3 的「标准」一套，写成 linear()。
  */
 :root {

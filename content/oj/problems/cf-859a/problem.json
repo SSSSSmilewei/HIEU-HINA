@@ -1,0 +1,204 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-859a",
+  "title": "Declined Finalists",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/859/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n今年，和往年一样，MemSQL 邀请了 Start\\[c\\]up 资格赛中排名前 $25$ 的选手现场参加决赛。但并不是所有符合资格的选手都能负担起去公司参赛的旅行费用。最初，排名前 $25$ 的选手将收到现场比赛的邀请。每位符合资格的选手必须选择接受或拒绝邀请。每当有选手拒绝邀请时，排名尚未被邀请的选手中排名最高者将被邀请顶替这一位置。这个过程会持续，直到有 $25$ 位选手接受邀请为止。\n\n在资格赛结束后，你知道其中 $K$ 位最终进入现场决赛的选手，并且知道他们的资格赛排名（排名从 $1$ 开始，没有并列排名）。请你计算最少有多少名选手拒绝了现场决赛的邀请。\n\n### 输入格式\n\n输入的第一行为一个整数 $K$，表示你已知的现场决赛选手数量，满足 $1 \\leq K \\leq 25$。\n第二行为 $r_1, r_2, ..., r_K$，表示你已知的现场决赛选手的资格赛排名，满足 $1 \\leq r_i \\leq 10^6$。所有排名均不相同。\n\n### 输出格式\n\n输出一个整数，表示最少有多少名选手拒绝了现场决赛的邀请。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n25\n2 3 4 5 6 7 8 9 10 11 12 14 15 16 17 18 19 20 21 22 23 24 25 26 28\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n5\n16 23 8 15 4\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n3\n14 15 92\n\n输出：\n67\n```\n\n### 说明/提示\n\n在第一个样例中，你知道全部 $25$ 位现场决赛选手。第 $1$、第 $13$、第 $27$ 名的选手必须有人拒绝了邀请，所以答案是 $3$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "25\n2 3 4 5 6 7 8 9 10 11 12 14 15 16 17 18 19 20 21 22 23 24 25 26 28",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "5\n16 23 8 15 4",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "3\n14 15 92",
+        "output": "67",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "implementation"
+  ],
+  "statementEn": "This year, as in previous years, MemSQL is inviting the top 25 competitors from the Start[c]up qualification round to compete onsite for the final round. Not everyone who is eligible to compete onsite can afford to travel to the office, though. Initially the top 25 contestants are invited to come onsite. Each eligible contestant must either accept or decline the invitation. Whenever a contestant declines, the highest ranked contestant not yet invited is invited to take the place of the one that declined. This continues until 25 contestants have accepted invitations.\n\nAfter the qualifying round completes, you know K of the onsite finalists, as well as their qualifying ranks (which start at 1, there are no ties). Determine the minimum possible number of contestants that declined the invitation to compete onsite in the final round.\n\n### Input\n\nThe first line of input contains K (1 ≤ K ≤ 25), the number of onsite finalists you know. The second line of input contains r1, r2, ..., rK (1 ≤ ri ≤ 106), the qualifying ranks of the finalists you know. All these ranks are distinct.\n\n### Output\n\nPrint the minimum possible number of contestants that declined the invitation to compete onsite.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n25\n2 3 4 5 6 7 8 9 10 11 12 14 15 16 17 18 19 20 21 22 23 24 25 26 28\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n5\n16 23 8 15 4\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n3\n14 15 92\n\nOutput:\n67\n```\n\n### Note\n\nIn the first example, you know all 25 onsite finalists. The contestants who ranked 1-st, 13-th, and 27-th must have declined, so the answer is 3.\n"
+}

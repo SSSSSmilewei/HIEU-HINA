@@ -1,0 +1,59 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "title": "优惠券收集的分解",
+  "origin": "official",
+  "prompt": "优惠券收集问题：麦片盒每盒等概率含 $n$ 种卡片之一。设 $S_n$ 为集齐全部 $n$ 种卡片所需盒数，分解 $S_n = X_1 + \\cdots + X_n$，其中 $X_i$ 为从拿到第 $i-1$ 种新卡片起、到拿到第 $i$ 种新卡片为止所买的盒数。下列说法正确的有哪些？（多选，改编自讲义第 1 节）",
+  "options": [
+   "$X_2$ 服从参数为 $\\frac{n-1}{n}$ 的几何分布，故 $\\mathbb{E}[X_2] = \\frac{n}{n-1}$",
+   "开局手里一张卡都没有，第一盒必然是新卡，故 $X_1 = 1$ 恒成立，$\\mathbb{E}[X_1] = 1$",
+   "由期望的线性性，$\\mathbb{E}[S_n] = \\sum_{i=1}^{n} \\mathbb{E}[X_i] = n\\big(1 + \\frac{1}{2} + \\cdots + \\frac{1}{n}\\big)$",
+   "$X_1$ 与 $X_2$ 同分布"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "正确的是 A、B、C。A：此时拿到新卡的概率为 $\\frac{n-1}{n}$（$n \\ge 2$），$X_2$ 即首次成功所需的试验次数，服从几何分布，期望 $\\frac{n}{n-1}$ ✓。B：第一盒必为新卡，$\\mathbb{P}[X_1 = 1] = 1$ ✓。C：$X_i$ 服从参数 $\\frac{n-i+1}{n}$ 的几何分布，$\\mathbb{E}[X_i] = \\frac{n}{n-i+1}$，逐项求和恰为 $n$ 倍调和和 ✓。D 错：$X_1$ 恒等于 1，而 $X_2$ 是非常数的几何随机变量，两者分布不同。出处：Note 21 官方讲义第 1 节。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "title": "集齐 6 种卡片要买几盒",
+  "origin": "official",
+  "prompt": "优惠券收集问题中取 $n = 6$：麦片盒每盒等概率含 6 种卡片之一。集齐全部 6 种卡片，平均需要买多少盒？（写成分数或小数；方法改编自讲义第 1 节）",
+  "answer": [
+   "147/10",
+   "14.7"
+  ],
+  "explain": "分解 $S_6 = X_1 + \\cdots + X_6$，其中 $X_i$ 服从参数 $\\frac{7-i}{6}$ 的几何分布，$\\mathbb{E}[X_i] = \\frac{6}{7-i}$。由期望的线性性，$\\mathbb{E}[S_6] = 6(\\frac{1}{1} + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6}) = 6 \\times \\frac{49}{20} = \\frac{147}{10} = 14.7$。出处：Note 21 第 1 节（原文对 $n = 100$ 给出约 518 盒：$100(\\ln 100 + 0.5772) \\approx 518$）。"
+ },
+ {
+  "id": "q3",
+  "type": "text",
+  "title": "骰子的方差",
+  "origin": "official",
+  "prompt": "掷一枚均匀骰子一次，点数记为 $X$。求 $\\operatorname{Var}(X)$，写成既约分数。（改编自 HW 11 第 3 题(a)）",
+  "answer": [
+   "35/12"
+  ],
+  "explain": "$\\mathbb{E}[X] = \\frac{1 + 2 + \\cdots + 6}{6} = \\frac{7}{2}$，$\\mathbb{E}[X^2] = \\frac{1^2 + 2^2 + \\cdots + 6^2}{6} = \\frac{91}{6}$。由 $\\operatorname{Var}(X) = \\mathbb{E}[X^2] - (\\mathbb{E}[X])^2 = \\frac{91}{6} - \\frac{49}{4} = \\frac{35}{12}$。出处：HW 11 第 3 题(a) 官方解答与 Note 21 例一。"
+ },
+ {
+  "id": "q4",
+  "type": "choice",
+  "title": "二项分布的方差",
+  "origin": "official",
+  "prompt": "独立掷一枚均匀硬币 $n$ 次，$X$ 为正面次数。下列哪一项是 $\\operatorname{Var}(X)$？（改编自 HW 11 第 2 题(d)）",
+  "options": [
+   "$\\frac{n}{4}$",
+   "$\\frac{n}{2}$",
+   "$\\frac{\\sqrt{n}}{2}$",
+   "$n^2$"
+  ],
+  "answer": 0,
+  "explain": "写 $X = I_1 + \\cdots + I_n$，$I_i$ 为第 $i$ 次掷出正面的指示变量：$\\operatorname{Var}(I_i) = p - p^2 = p(1-p) = \\frac{1}{4}$（$p = \\frac{1}{2}$）。各 $I_i$ 相互独立，方差相加：$\\operatorname{Var}(X) = n \\cdot \\frac{1}{4} = \\frac{n}{4}$。注意 $\\frac{\\sqrt{n}}{2}$ 是标准差 $\\sigma(X) = \\sqrt{n/4}$，不是方差；期望是 $\\frac{n}{2}$。出处：HW 11 第 2 题(d) 官方解答与 Note 21 例六。"
+ }
+]

@@ -1,0 +1,191 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs161",
+ "id": "lab3-web",
+ "title": "实验 3：Web 与协议安全编程（Python）",
+ "semester": "fa26",
+ "source": "https://fa26.cs161.org/",
+ "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+ "language": "zh",
+ "item": "lab3-web",
+ "repoDir": "lab/lab3",
+ "intro": "三个纯 Python 标准库练习：HTML 转义（XSS 的根本防御）、SQL 注入判定与参数化查询校验、同源策略与 CSP 判定器。教材第 17—19、22 章是背景阅读。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "escape-html",
+   "title": "练习 1：HTML 转义",
+   "titleEn": "Exercise 1: HTML Escaping",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "source": "https://textbook.cs161.org/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 22 章（XSS）：防御的第一原则是**输出编码（escaping）**——把不可信数据放进 HTML 前按上下文转义，让浏览器永远把它当数据、不当代码。本实验实现 HTML 文本上下文的标准转义器，并用攻击载荷检验。\n\n## 题目描述\n\n对每行指令 `ESC <原文>` 输出转义结果（原文可以含空格，取 `ESC ` 之后的全部内容）。替换规则（与 Python `html.escape(s, quote=True)` 完全一致）：\n\n| 字符 | 替换为 |\n| --- | --- |\n| `&` | `&amp;` |\n| `<` | `&lt;` |\n| `>` | `&gt;` |\n| `\"` | `&quot;` |\n| `'` | `&#x27;` |\n\n注意：`&` 必须最先替换——否则会把前一步产物里的 `&` 再转义一遍（**双重转义 bug**）。\n\n## 输入输出\n\n每行 `ESC <原文>`，输出一行转义结果。",
+   "statementEn": "## Background\n\nChapter 22 of the textbook (XSS): the first principle of defense is **output escaping**—encode untrusted data for its output context before it enters HTML, so the browser always treats it as data, never code. This lab implements the standard escaper for the HTML-text context and checks it with attack payloads.\n\n## Problem\n\nFor each input line `ESC <raw text>`, print the escaped result (the raw text may contain spaces; it is everything after `ESC `). Replacement rules (exactly Python's `html.escape(s, quote=True)`):\n\n| Character | Replaced by |\n| --- | --- |\n| `&` | `&amp;` |\n| `<` | `&lt;` |\n| `>` | `&gt;` |\n| `\"` | `&quot;` |\n| `'` | `&#x27;` |\n\nNote: `&` must be replaced first—otherwise the `&` introduced by an earlier replacement gets escaped again (the **double-escaping bug**).\n\n## Input/Output\n\nOne `ESC <raw text>` per line, one escaped line out.",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "ESC <script>alert('XSS')</script>\nESC Tom & Jerry\nESC a < b and c > d\n",
+      "output": "&lt;script&gt;alert(&#x27;XSS&#x27;)&lt;/script&gt;\nTom &amp; Jerry\na &lt; b and c &gt; d\n"
+     },
+     {
+      "input": "ESC <img src=x onerror=\"alert(1)\">\nESC It's a \"quote\"\n",
+      "output": "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;\nIt&#x27;s a &quot;quote&quot;\n"
+     },
+     {
+      "input": "ESC <b>bold</b> &amp; already-escaped input\nESC plain text no entities\n",
+      "output": "&lt;b&gt;bold&lt;/b&gt; &amp;amp; already-escaped input\nplain text no entities\n"
+     },
+     {
+      "input": "ESC ' OR 1=1 --\nESC \" onmouseover=\"alert(document.cookie)\n",
+      "output": "&#x27; OR 1=1 --\n&quot; onmouseover=&quot;alert(document.cookie)\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 22 章：跨站脚本攻击（XSS）",
+     "href": "/courses/cs161/learn/sec-xss"
+    }
+   ],
+   "hints": [
+    "五个替换一次扫过去；注意 `&` 必须最先做。",
+    "单引号的转义是 `&#x27;`（带 x 的十六进制实体），不是 `&apos;`——与 Python html.escape 的输出一致。",
+    "按字符映射表逐字符输出即可：`{'&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#x27;'}`。"
+   ],
+   "explain": "判题输入覆盖该题面的全部边界：往返加解密、空明文、填充边界、字节翻转传播、oracle 与攻击（含 i=1 多解扰动）、HMAC 手搓与库一致、Merkle 奇数叶复制与审计路径正反例、转义顺序、注入判定与 CSP 六种来源。",
+   "tags": [
+    "Web 安全"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "sql-injection",
+   "title": "练习 2：SQL 注入判定与参数化查询校验",
+   "titleEn": "Exercise 2: SQL-Injection Detection and Parameterized Queries",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 17 章（SQL 注入）：把用户输入直接拼进 SQL 语句，攻击者就能改写查询的语义（`' OR 1=1 --`）。根本防法只有一条——**参数化查询**：SQL 模板与数据彻底分离。\n\n## 题目描述\n\n实现一个静态判定器：对每行 `SQL <一条 cursor.execute 调用>`，输出 `SAFE` 或 `UNSAFE`。\n\n判定规则（按顺序检查，命中即输出）：\n\n1. `execute` 的**第一个参数**是完全由一对引号包住的字符串字面量（引号内不再出现同类引号）→ `SAFE`（占位符 `?` 由第二个参数的元组提供，数据与代码已分离）；\n2. 第一个参数里出现**任何一种拼接**：`+` 拼接、f-string（`f\"` / `f'` 开头）、`.format(`、`%` 格式化 → `UNSAFE`；\n3. 其他情形（不是字面量也没有拼接识别到，例如传入变量）→ `UNSAFE`。\n\n本题只考「能不能一眼看出拼接」，不做完整 SQL 语法分析；`db.cursor().execute(...)` 这类链式调用同样取 `execute(` 之后的第一个参数判定。\n\n## 输入输出\n\n每行 `SQL <代码>`，输出一行 `SAFE` / `UNSAFE`。",
+   "statementEn": "## Background\n\nChapter 17 of the textbook (SQL injection): concatenating user input into a SQL statement lets an attacker rewrite the query's meaning (`' OR 1=1 --`). The only fundamental defense is **parameterized queries**: a strict separation of SQL code from data.\n\n## Problem\n\nImplement a static checker: for each input line `SQL <one cursor.execute call>`, print `SAFE` or `UNSAFE`.\n\nRules (check in order; the first match decides):\n\n1. the **first argument** of `execute` is a string literal enclosed by a pair of quotes (no same-kind quote inside) → `SAFE` (the `?` placeholders are fed by the tuple in the second argument—code and data are separated);\n2. the first argument contains **any form of concatenation**: `+` concatenation, an f-string (starting with `f\"` / `f'`), `.format(`, or `%` formatting → `UNSAFE`;\n3. anything else (not a literal and no concatenation detected, e.g. a variable) → `UNSAFE`.\n\nThis exercise only tests \"can you spot concatenation at a glance\"; no full SQL parsing. For chained calls like `db.cursor().execute(...)`, take the first argument after `execute(` the same way.\n\n## Input/Output\n\nOne `SQL <code>` per line, one `SAFE` / `UNSAFE` out.",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "SQL cursor.execute(\"SELECT * FROM users WHERE name = ?\", (name,))\nSQL cursor.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")\nSQL cursor.execute(f\"SELECT * FROM t WHERE a={a}\")\nSQL cursor.execute(\"SELECT 1\")\n",
+      "output": "SAFE\nUNSAFE\nUNSAFE\nSAFE\n"
+     },
+     {
+      "input": "SQL cursor.execute(\"SELECT * FROM t WHERE id = %s\" % user_id)\nSQL cursor.execute(\"SELECT * FROM t WHERE id = ?\".format(user_id))\nSQL cursor.execute(\"INSERT INTO t VALUES (?, ?)\", (a, b))\nSQL cursor.execute(\"SELECT * FROM t WHERE x = '\" + x + \"' AND y = '\" + y + \"'\")\n",
+      "output": "UNSAFE\nUNSAFE\nSAFE\nUNSAFE\n"
+     },
+     {
+      "input": "SQL cursor.execute(\"DELETE FROM t WHERE id = ?\", (the_id,))\nSQL cursor.execute(\"SELECT * FROM t\")\nSQL cursor.execute(\"UPDATE t SET a = ? WHERE b = ?\", (val, key))\nSQL db.cursor().execute(\"SELECT * FROM t WHERE c = ?\", (c,))\n",
+      "output": "SAFE\nSAFE\nSAFE\nSAFE\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 17 章：SQL 注入",
+     "href": "/courses/cs161/learn/sec-sqli"
+    }
+   ],
+   "hints": [
+    "先找到 `execute(`，切出它的第一个参数（顶层逗号之前的部分；括号和引号里的逗号不算顶层）。",
+    "判断「纯字面量」：一对引号包住、引号内没有再出现同类引号。是 → SAFE。",
+    "f-string 看 `f\"` / `f'` 开头；第一个参数里出现 `.format(`、`%` 或 `+` → UNSAFE（纯字面量已在规则 1 先判 SAFE，所以这里见到这些就是拼接）。"
+   ],
+   "explain": "判题输入覆盖该题面的全部边界：往返加解密、空明文、填充边界、字节翻转传播、oracle 与攻击（含 i=1 多解扰动）、HMAC 手搓与库一致、Merkle 奇数叶复制与审计路径正反例、转义顺序、注入判定与 CSP 六种来源。",
+   "tags": [
+    "Web 安全"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "sop-csp",
+   "title": "练习 3：同源策略与 CSP 判定器",
+   "titleEn": "Exercise 3: Same-Origin Policy and CSP Verdicts",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 19 章（同源策略）与第 22 章（CSP）：浏览器用「三元组（协议、域名、端口）」定义源；内容安全策略（CSP）让页面自己声明「脚本可以从哪里加载」，是 XSS 的第二道防线。本实验实现这两个判定器。\n\n## 题目描述\n\n对每行指令输出一行：\n\n- `SOP <url-a> <url-b>` → 比较两个 URL 的源：三元组（scheme、host 小写、端口——未写明时 http 用 80、https 用 443）全部相同输出 `SAME`，否则 `DIFFERENT`（路径、查询、片段不参与）；\n- `CSP <page-origin> <policy> <url>` → 判断 `url` 能否被 `policy` 放行，输出 `ALLOW` / `BLOCK`。`policy` 是逗号分隔的来源表，任一来源放行即 `ALLOW`。来源的匹配规则：\n\n| 来源写法 | 放行条件 |\n| --- | --- |\n| `'self'` | 与 page-origin 同源（三元组） |\n| `'none'` | 什么都不放行 |\n| `https:` | scheme 为 https（任意主机） |\n| `*.example.com` | host 等于 example.com 或以 `.example.com` 结尾 |\n| `https://example.com` | scheme 与 host 都精确匹配 |\n| `example.com` | host 精确匹配（不管 scheme） |\n\n## 输入输出\n\n每行一条指令，输出一行判定。",
+   "statementEn": "## Background\n\nChapter 19 (same-origin policy) and Chapter 22 (CSP) of the textbook: the browser defines an origin as the triple (scheme, host, port); the Content-Security-Policy lets a page declare for itself \"where scripts may load from\", as a second line of defense against XSS. This lab implements both verdict tools.\n\n## Problem\n\nFor each input line print one line:\n\n- `SOP <url-a> <url-b>` → compare the origins of two URLs: if the triple (scheme, lowercased host, port—defaulting to 80 for http and 443 for https when absent) matches entirely, print `SAME`, otherwise `DIFFERENT` (path, query, and fragment do not matter);\n- `CSP <page-origin> <policy> <url>` → decide whether `policy` allows `url`; print `ALLOW` / `BLOCK`. The policy is a comma-separated list of sources; if any source allows, it is `ALLOW`. Matching rules:\n\n| Source form | Allowed when |\n| --- | --- |\n| `'self'` | same origin as page-origin (the triple) |\n| `'none'` | never |\n| `https:` | the scheme is https (any host) |\n| `*.example.com` | the host equals example.com or ends with `.example.com` |\n| `https://example.com` | scheme and host both match exactly |\n| `example.com` | host matches exactly (any scheme) |\n\n## Input/Output\n\nOne command per line, one verdict out.",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "SOP http://a.com/page http://a.com/other\nSOP http://a.com https://a.com\nSOP http://a.com:81/x http://a.com/y\nSOP http://www.a.com http://a.com\nSOP https://sub.a.com/x https://sub.a.com/y\n",
+      "output": "SAME\nDIFFERENT\nDIFFERENT\nDIFFERENT\nSAME\n"
+     },
+     {
+      "input": "CSP https://bank.com 'self',https://cdn.bank.com https://cdn.bank.com/app.js\nCSP https://bank.com 'self',https://cdn.bank.com https://evil.com/app.js\nCSP https://bank.com 'self',https://cdn.bank.com https://bank.com/page\n",
+      "output": "ALLOW\nALLOW\nALLOW\n"
+     },
+     {
+      "input": "CSP https://bank.com *.bank.com https://login.bank.com/x.js\nCSP https://bank.com *.bank.com https://bank.com/x.js\nCSP https://bank.com *.bank.com https://notbank.com/x.js\n",
+      "output": "ALLOW\nALLOW\nALLOW\n"
+     },
+     {
+      "input": "CSP http://a.com 'none' http://a.com/x.js\nCSP http://a.com https: https://anything.org/lib.js\nCSP http://a.com https: http://anything.org/lib.js\n",
+      "output": "BLOCK\nBLOCK\nBLOCK\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 19 章：同源策略",
+     "href": "/courses/cs161/learn/sec-sop"
+    }
+   ],
+   "hints": [
+    "SOP：用 urllib.parse 拿 scheme/hostname/port；hostname 统一转小写；端口缺省 http=80、https=443。",
+    "CSP 的 `'self'` 是「和页面同源」，不是「和 URL 同源」——页面源才是参照物。",
+    "`*.example.com` 放行 `example.com` 本身和任何子域；`https://example.com` 要 scheme+host 都配；裸 `example.com` 只看 host。"
+   ],
+   "explain": "判题输入覆盖该题面的全部边界：往返加解密、空明文、填充边界、字节翻转传播、oracle 与攻击（含 i=1 多解扰动）、HMAC 手搓与库一致、Merkle 奇数叶复制与审计路径正反例、转义顺序、注入判定与 CSP 六种来源。",
+   "tags": [
+    "Web 安全"
+   ]
+  }
+ ]
+}

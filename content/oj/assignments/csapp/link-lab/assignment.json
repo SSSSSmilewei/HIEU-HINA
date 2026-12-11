@@ -1,0 +1,72 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "csapp",
+ "id": "link-lab",
+ "title": "链接实验：迷你 readelf（站内判题）",
+ "semester": "fa15",
+ "language": "zh",
+ "source": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/13-linking.pdf",
+ "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+ "item": "link-lab",
+ "repoDir": "lab/link-lab",
+ "intro": "第 7 章「链接」的配套实验：不调 readelf、不调库，用 C 亲手把一个真实目标文件的 ELF 头、节表、节名表（.shstrtab）、符号表（.symtab）和符号名表（.strtab）完整走一遍。sample.elf、判题驱动和结构体定义都是只读的；你只写 symtab.c 里的六个指针运算函数。",
+ "problems": [
+  {
+   "id": "elf-dump",
+   "title": "迷你 readelf：解析 ELF 节表与符号表",
+   "titleEn": "A mini readelf: parse ELF sections and symbols",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/13-linking.pdf",
+   "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+   "statement": "`sample.elf` 是一个真实的可重定位目标文件（gcc -c 的产物；判题驱动内置它的字节，运行时现场写到工作目录）。实现 `symtab.c` 里的六个函数，让判题驱动（test_symtab_hiana.c，只读）能打印它的标准 dump：\n\n- `elf_num_sections`：节表项数（ELF 头的 e_shnum）；\n- `elf_section`：第 i 个节表项的地址（e_shoff + i × e_shentsize）；\n- `elf_section_name`：节名——第 i 项的 sh_name 是偏移，字符串表在 e_shstrndx 指的那节里；\n- `elf_num_symbols`：符号表条数——找 sh_type == 2（SHT_SYMTAB）的节，sh_size / sh_entsize；\n- `elf_symbol`：第 i 个符号的地址；\n- `elf_symbol_name`：符号名——符号表节的 sh_link 指向它的字符串表（.strtab），st_name 是偏移。\n\n结构体定义在只读的 `elf_hiana.h` 里；这就是第 7 章「链接」讲的 ELF 头 → 节表 → .shstrtab / .symtab / .strtab 的完整索引链条，全部指针运算自己写。",
+   "statementEn": "sample.elf is a real relocatable object file. Implement the six functions in symtab.c so the judge driver can dump its sections and symbols: ELF header -> section table -> .shstrtab for names, SHT_SYMTAB section -> symbols -> sh_link string table for symbol names. Struct definitions are in the read-only elf_hiana.h.",
+   "editable": [
+    "symtab.c"
+   ],
+   "focus": {
+    "file": "symtab.c",
+    "symbol": "elf_num_sections"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_symtab_hiana.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-Wall"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "sections 15\nsection 0 name= size=0 offset=0\nsection 1 name=.text size=52 offset=64\nsection 2 name=.rela.text size=24 offset=616\nsection 3 name=.data size=24 offset=120\nsection 4 name=.rela.data size=24 offset=640\nsection 5 name=.bss size=0 offset=144\nsection 6 name=.rodata size=15 offset=144\nsection 7 name=.comment size=47 offset=159\nsection 8 name=.note.GNU-stack size=0 offset=206\nsection 9 name=.note.gnu.property size=48 offset=208\nsection 10 name=.eh_frame size=88 offset=256\nsection 11 name=.rela.eh_frame size=48 offset=664\nsection 12 name=.symtab size=216 offset=344\nsection 13 name=.strtab size=55 offset=560\nsection 14 name=.shstrtab size=121 offset=712\nsymbols 9\nsymbol 0 name= value=0 size=0\nsymbol 1 name=sample_src.c value=0 size=0\nsymbol 2 name= value=0 size=0\nsymbol 3 name=helper value=0 size=21\nsymbol 4 name=ratio value=8 size=8\nsymbol 5 name= value=0 size=0\nsymbol 6 name=shared_counter value=0 size=4\nsymbol 7 name=compute value=21 size=31\nsymbol 8 name=name value=16 size=8\n",
+      "args": []
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 13 讲：链接（站内讲义）",
+     "href": "/courses/csapp/learn/lec13"
+    }
+   ],
+   "hints": [
+    "先把文件按 unsigned char* 看待：ELF 头就在偏移 0，强转成 Elf64_Ehdr*（小端 x86-64 上可以直接转）。",
+    "节表在 e_shoff；每项 e_shentsize 字节。节名字符串表本身也是一个节，下标就是 e_shstrndx。",
+    "找符号表不要比较字符串：sh_type == 2 就是 SHT_SYMTAB；它的 sh_link 是 .strtab 的节表下标。"
+   ],
+   "tags": [
+    "ELF",
+    "链接",
+    "CSAPP"
+   ]
+  }
+ ]
+}

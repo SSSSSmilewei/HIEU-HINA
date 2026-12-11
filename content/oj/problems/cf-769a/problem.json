@@ -1,0 +1,300 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-769a",
+  "title": "Year of University Entrance",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/769/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在 Berland 有一个计算机科学系。在社交网络 “TheContact!” 上，该系的每个年级课程都有一个专属小组，小组名称等于对应学生入学的年份。\n\n每位学生会加入自己年级的小组，并且还会加入所有与自己入学年份之差不超过 $x$ 的小组，其中 $x$ 为某个非负整数。$x$ 的值没有给出，但可以通过提供的信息唯一确定。注意，学生不会加入其它小组。\n\n你将获得 Igor 所加入的小组的年份列表。请根据这些信息判断 Igor 的入学年份。\n\n### 输入格式\n\n第一行包含一个正奇数 $n$（$1 \\leq n \\leq 5$），表示 Igor 加入的小组数量。\n\n第二行包含 $n$ 个不同的整数 $a_1, a_2, \\dots, a_n$（$2010 \\leq a_i \\leq 2100$），表示 Igor 加入的每个小组的入学年份。\n\n保证输入数据正确且答案一定存在。年份顺序为随机。\n\n### 输出格式\n\n输出 Igor 的入学年份。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n2014 2016 2015\n\n输出：\n2015\n```\n\n**样例 2**\n\n```text\n输入：\n1\n2050\n\n输出：\n2050\n```\n\n### 说明/提示\n\n在第一个测试用例中，$x = 1$。Igor 入学于 2015 年，因此他加入了 2014、2015 和 2016 这三年的小组。\n\n在第二个测试用例中，$x = 0$。Igor 只加入了与自己入学年份相对应的小组。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n2014 2016 2015",
+        "output": "2015",
+        "hidden": false
+      },
+      {
+        "input": "1\n2050",
+        "output": "2050",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "*special",
+    "implementation",
+    "sortings"
+  ],
+  "statementEn": "There is the faculty of Computer Science in Berland. In the social net \"TheContact!\" for each course of this faculty there is the special group whose name equals the year of university entrance of corresponding course of students at the university.\n\nEach of students joins the group of his course and joins all groups for which the year of student's university entrance differs by no more than x from the year of university entrance of this student, where x — some non-negative integer. A value x is not given, but it can be uniquely determined from the available data. Note that students don't join other groups.\n\nYou are given the list of groups which the student Igor joined. According to this information you need to determine the year of Igor's university entrance.\n\n### Input\n\nThe first line contains the positive odd integer n (1 ≤ n ≤ 5) — the number of groups which Igor joined.\n\nThe next line contains n distinct integers a1, a2, ..., an (2010 ≤ ai ≤ 2100) — years of student's university entrance for each group in which Igor is the member.\n\nIt is guaranteed that the input data is correct and the answer always exists. Groups are given randomly.\n\n### Output\n\nPrint the year of Igor's university entrance.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n2014 2016 2015\n\nOutput:\n2015\n```\n\n**Example 2**\n\n```text\nInput:\n1\n2050\n\nOutput:\n2050\n```\n\n### Note\n\nIn the first test the value x = 1. Igor entered the university in 2015. So he joined groups members of which are students who entered the university in 2014, 2015 and 2016.\n\nIn the second test the value x = 0. Igor entered only the group which corresponds to the year of his university entrance.\n"
+}

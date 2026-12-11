@@ -1,0 +1,15 @@
+[Unit]
+Description=HIANA 校内门：Caddy（hieu.hina.club:8443 终结 TLS → 127.0.0.1:8787，无需 sudo）
+# 高位端口 8443/8080：用户级进程绑不了 80/443，路由器把外部 80→8080、443→8443 DNAT 进来（已在计划中）。
+# Caddy 只终结 TLS 和反代；证书由 deploy/cf/issue-cert.sh 用 acme.sh 签发安装，先签证书再点本单元。
+# 平台认 X-Forwarded-Proto（src/worker/index.ts），Caddy 反代时自动带上，不会出现 308 死循环。
+
+[Service]
+Type=simple
+ExecStart=__CADDY__ run --config %h/.config/hiana-door/Caddyfile --adapter caddyfile
+ExecReload=__CADDY__ reload --config %h/.config/hiana-door/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,47 @@
+{
+ "lec07": [
+  {
+   "id": "disc03-minimax-root",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 3 第 1(a) 题。考虑下面这棵零和博弈树：根节点是极大化层；根节点的三个子节点都是极小化层；从左到右，三个极小化节点的叶子取值分别为 (10, 8, 3)、(2, 15, 7)、(6, 5, 4)。假设双方都采取最优行动，根节点的最小最大值（minimax value）是多少？",
+   "options": ["3", "4", "8", "15"],
+   "answer": 1,
+   "explain": "三个极小化节点的值分别为 min(10, 8, 3) = 3、min(2, 15, 7) = 2、min(6, 5, 4) = 4；根节点取三者中的最大值 max(3, 2, 4) = 4。",
+   "origin": "official"
+  },
+  {
+   "id": "disc03-alphabeta-prune",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 3 第 1(b) 题。对上题的博弈树运行带 α-β 剪枝的极大极小算法：搜索从左到右进行，每次总是先访问当前节点最左边尚未访问的子节点。哪些叶子会被剪枝（即完全不被访问）？",
+   "options": ["一个也剪不掉", "15 和 7", "5 和 4", "8 和 3"],
+   "answer": 1,
+   "explain": "看完左边的极小化节点得 3，根节点的 α 更新为 3。中间的极小化节点看到第一个叶子 2 后，其值至多为 2，已不可能超过根的 α = 3，因此后面的两片叶子 15 和 7 被剪掉。右边的极小化节点看完 6 后 β = 6 > 3，看完 5 后 β = 5 > 3，都不能剪枝，最后一片叶子 4 照常访问。",
+   "origin": "official"
+  },
+  {
+   "id": "alphabeta-complexity",
+   "type": "text",
+   "prompt": "设博弈树的分支因子为 b，终止节点大约出现在深度 m 处。在最理想的情况下，α-β 剪枝能把极大极小算法的最坏时间复杂度从 O(b^m) 降到多少？请用大 O 记号回答。",
+   "answer": ["O(b^(m/2))", "O(b**(m/2))", "O(b^{m/2})", "b^(m/2)", "O(b^(m / 2))"],
+   "explain": "最理想情况下，α-β 剪枝只需检查约 O(b^(m/2)) 个节点，相当于把可以求解的深度有效翻了一倍；实践中收益通常小一些，但一般仍能多搜一到两层（ply）。",
+   "origin": "review"
+  },
+  {
+   "id": "minimax-code",
+   "type": "code",
+   "lang": "python",
+   "title": "极大极小",
+   "prompt": "实现函数 minimax(node, maximizing)：博弈树中叶子节点是整数，内部节点是一个列表，列表元素是它的子节点；maximizing 为 True 表示当前层是极大化层（取子节点值的最大值），为 False 表示极小化层（取子节点值的最小值），根节点为极大化层。函数返回该节点的极大极小值。",
+   "starter": "def minimax(node, maximizing=True):\n    \"\"\"叶子节点是整数；内部节点是一个列表，元素为它的子节点。\n\n    maximizing 为 True 表示当前层取子节点值的最大值；\n    为 False 表示当前层取子节点值的最小值。根节点为极大化层。\n    \"\"\"\n    if isinstance(node, int):\n        return node\n    values = [minimax(______, ______) for child in node]\n    return ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {"name": "讨论课 3 的博弈树", "stdin": "minimax([[10, 8, 3], [2, 15, 7], [6, 5, 4]])\n", "stdout": "4\n"},
+    {"name": "两层小树", "stdin": "minimax([[1, 5], [2, 7], [3, 9]])\n", "stdout": "3\n"},
+    {"name": "叶子与内部节点混合", "stdin": "minimax([4, [1, 6], 2])\n", "stdout": "4\n"},
+    {"name": "单个叶子", "stdin": "minimax(7)\n", "stdout": "7\n"}
+   ],
+   "solution": "def minimax(node, maximizing=True):\n    if isinstance(node, int):\n        return node\n    values = [minimax(child, not maximizing) for child in node]\n    return max(values) if maximizing else min(values)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "递归时把 maximizing 取反传给子节点；叶子的值就是它本身。当前层的值 = 所有子节点值取 max（极大化层）或 min（极小化层）。",
+   "origin": "review"
+  }
+ ]
+}

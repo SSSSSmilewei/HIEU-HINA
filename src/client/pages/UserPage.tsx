@@ -3,6 +3,7 @@ import { buildGrid } from "../../shared/heatmap";
 import { api, useApi } from "../api";
 import { Avatar, squareImage } from "../components/Avatar";
 import { HeatGrid } from "../components/Heatmap";
+import { MarkdownEditor } from "../components/MarkdownEditor";
 import { Icon } from "../icons";
 import { Link, useLocation } from "../router";
 import { useMe } from "../session";
@@ -51,6 +52,8 @@ export interface UserProfile {
   feed: FeedItem[];
   today: string;
   contributions: Record<string, number>;
+  /** git：往协会仓库的提交；site：仓库服务不可用时退回站内学习记录 */
+  contributionSource?: "git" | "site";
   solved: number;
 }
 
@@ -321,7 +324,7 @@ function Overview({ p, onSaved }: { p: UserProfile; onSaved: () => void }) {
             ))}
           </ol>
         ) : (
-          <p className="small sub">{p.isMe ? "还没有仓库。交作业、刷题时会自动建好仓库。" : "还没有公开的仓库。"}</p>
+          <p className="small sub">{p.isMe ? "还没有仓库。交作业、做算法试炼时会自动建好仓库。" : "还没有公开的仓库。"}</p>
         )}
       </section>
 
@@ -388,7 +391,7 @@ function Contributions({ p }: { p: UserProfile }) {
         <HeatGrid grid={grid} today={p.today} selected={sel} onSelect={setSel} label="贡献" describe={(d, n) => `${d}：${n} 次贡献`} />
         <div className="row wrap gh-contrib-foot">
           <span className="xsmall sub">
-            {day}：{p.contributions[day] ?? 0} 次贡献（学讲义、做对练习、提问回答、每一次提交）
+            {day}：{p.contributions[day] ?? 0} 次贡献（{p.contributionSource === "git" ? "往协会仓库的提交" : "学讲义、做对练习、提问回答、每一次提交"}）
           </span>
           <span className="legend xsmall sub">
             少 <i className="l0" />
@@ -490,7 +493,7 @@ function ReadmeForm({ p, onSaved }: { p: UserProfile; onSaved: () => void }) {
   };
   return (
     <div className="stack" style={{ gap: 12 }}>
-      <textarea className="gh-input gh-mono" rows={16} value={text} onChange={(e) => setText(e.target.value)} aria-label="README 内容" spellCheck={false} />
+      <MarkdownEditor value={text} onChange={setText} rows={16} ariaLabel="README 内容" />
       <div className="row" style={{ gap: 8, justifyContent: "flex-end" }}>
         <button type="button" className="gh-btn" onClick={close}>
           取消

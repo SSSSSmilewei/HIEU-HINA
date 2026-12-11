@@ -1,0 +1,195 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "mit6-s081",
+ "id": "lab-os-core",
+ "title": "内核核心数据结构：walk、kalloc、bcache（站内判题）",
+ "semester": "fa24",
+ "language": "zh",
+ "source": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+ "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+ "item": "lab-os-core",
+ "repoDir": "lab/lab-os-core",
+ "intro": "把 xv6 里三个最有代表性的内核数据结构抽成能在网页里直接写的 C 练习：Sv39 页表遍历（kernel/vm.c 的 walk）、空闲页链表分配器（kernel/kalloc.c）、LRU 块缓存（kernel/bio.c）。判题驱动提供假物理内存与固定剧本，逐字节比对结果。需要 QEMU 的完整实验（syscall、traps、cow、lock、fs、net、mmap）请看站内各实验指南页。",
+ "problems": [
+  {
+   "id": "walk",
+   "title": "walk：Sv39 三级页表遍历",
+   "titleEn": "walk: traverse a Sv39 three-level page table",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "hard",
+   "source": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+   "statement": "把 xv6 kernel/vm.c 的 `walk()` 抽出来亲手写：判题驱动里有一块假物理内存 `pm[]`（每字 8 字节），实现 `uint64_t *walk_hiana(uint32_t root, uint64_t va, int alloc)`——root 是根页表在 pm 里的字下标，三级索引（VPN2/VPN1/VPN0）逐层往下走，返回叶级 PTE 槽的地址；中间层 PTE 无效时 alloc=0 返回 NULL、alloc=1 调 `hiana_alloc_page()`（驱动提供，返回全零页的字下标）补上新表再继续。PTE 的位编码（PTE_V、(pte>>10)<<12 的物理地址）与 RISC-V Sv39 一致，见 walk.c 顶部的说明。",
+   "statementEn": "Reimplement xv6's walk() over the fake physical memory pm[]: three levels of Sv39 indices, allocate intermediate page tables with hiana_alloc_page() when alloc=1, return the leaf PTE slot, or NULL when alloc=0 and an intermediate PTE is invalid.",
+   "editable": [
+    "walk.c"
+   ],
+   "focus": {
+    "file": "walk.c",
+    "symbol": "walk_hiana"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_walk_hiana.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-Wall"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "walk1 ret=1034 ok\nwalk2 NULL ok\nwalk3 ret=1537 alloc=1 zero ok\nwalk4 ret=2053 alloc=1 ok\nwalk5 ret=3584 alloc=2 ok\nwalk6 ret=5119 ok\nALL WALK OK\n",
+      "args": []
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 4 讲：页表（站内讲义）",
+     "href": "/courses/mit6-s081/learn/lec04"
+    },
+    {
+     "label": "xv6 教材第 3 章《页表》",
+     "href": "/courses/mit6-s081/learn/lec04"
+    }
+   ],
+   "hints": [
+    "循环三层：idx = (va >> (12 + 9*level)) & 0x1FF；pte = pm[cur + idx]。",
+    "pte & PTE_V 为真时 cur 换成 (pte >> 10) << 9（字节地址除以 8 得字下标）；为假时按 alloc 分支。",
+    "造新 PTE：pm[cur + idx] = ((页字下标 * 8) >> 12 << 10) | PTE_V —— 记住先乘 8 变字节地址。"
+   ],
+   "tags": [
+    "页表",
+    "Sv39",
+    "xv6"
+   ]
+  },
+  {
+   "id": "kalloc",
+   "title": "kalloc：空闲页链表分配器",
+   "titleEn": "kalloc: the free-list page allocator",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+   "statement": "把 xv6 kernel/kalloc.c 的 kinit/kalloc/kfree 抽出来写：`kinit_hiana(base, npages)` 把一整段 4096 字节对齐的内存全部释放进空闲链表；`kalloc_hiana()` 从链表头取一页、返回前把整页填成 0x05（官方行为），空了返回 NULL；`kfree_hiana(p)` 校验范围与对齐、整页填 0x01、压回链表头，非法指针返回 -1（xv6 这里 panic，站内改成返回值）。判题检查 LIFO 顺序、恰好取完每页一次、填充内容、越界拒绝。",
+   "statementEn": "Reimplement xv6's kalloc over a page-aligned region: kinit frees every page into a free list, kalloc pops the head and fills the page with 0x05, kfree validates alignment/range, fills with 0x01 and pushes onto the head. The driver verifies LIFO order, exact coverage, junk fills and rejection of bad pointers.",
+   "editable": [
+    "kalloc.c"
+   ],
+   "focus": {
+    "file": "kalloc.c",
+    "symbol": "kinit_hiana"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_kalloc_hiana.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-Wall"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "kalloc-all ok\nkalloc-empty ok\njunk ok\nlifo ok\nrange ok\nrefill ok\nALL KALLOC OK\n",
+      "args": []
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 3 讲：操作系统的组织（站内讲义）",
+     "href": "/courses/mit6-s081/learn/lec03"
+    }
+   ],
+   "hints": [
+    "struct run { struct run *next; } 嵌在页的开头——空闲页自己就是链表结点，不占额外内存。",
+    "kinit 从最后一页往前 free，链表头自然就是第一页。",
+    "kfree 里先 memset 再压栈（压栈会写掉开头 8 字节，判题只检查第 8 字节以后）。"
+   ],
+   "tags": [
+    "物理内存",
+    "空闲链表",
+    "xv6"
+   ]
+  },
+  {
+   "id": "bcache",
+   "title": "bcache：LRU 块缓存",
+   "titleEn": "bcache: the LRU block cache",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf",
+   "license": "实验题目 © MIT 6.1810/6.S081 课程组（pdos.csail.mit.edu/6.828/2024/labs/util.html）；站内判题驱动与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+   "statement": "把 xv6 kernel/bio.c 的 bget/brelse 抽出来写（站内单线程、去锁，替换语义不变）：`bcache_init_hiana(nbuf)`；`bcache_get_hiana(dev, blockno)` 命中（已有同 dev+blockno 的缓冲区，不管引用计数）就刷新时间戳返回下标，缺失则在**引用计数为 0** 的缓冲区里挑时间戳最小的（相同时取下标最小）；`bcache_relse_hiana(idx)` 清引用、刷新时间戳。时间用驱动提供的 `hiana_tick()` 取（extern 声明已写好）。判题按固定访问序列逐步比对你的选择。",
+   "statementEn": "Reimplement xv6's bcache (single-threaded): get() hits on any matching dev/blockno regardless of refcount, and on a miss picks the LRU buffer among those with zero refcount (ties by lowest index); relse() drops the refcount and stamps the time. The driver plays a fixed access script and compares your choices step by step.",
+   "editable": [
+    "bcache.c"
+   ],
+   "focus": {
+    "file": "bcache.c",
+    "symbol": "bcache_init_hiana"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_bcache_hiana.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-Wall"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "step 0 get(1,10) -> 0\nstep 0 relse(0)\nstep 1 get(1,20) -> 1\nstep 1 relse(1)\nstep 2 get(1,30) -> 2\nstep 2 relse(2)\nstep 3 get(1,40) -> 3\nstep 3 relse(3)\nstep 4 get(1,10) -> 0\nstep 4 relse(0)\nstep 5 get(1,50) -> 1\nstep 5 relse(1)\nstep 6 get(1,30) -> 2\nstep 6 relse(2)\nstep 7 get(1,20) -> 3\nstep 7 relse(3)\nstep 8 get(2,10) -> 0\nstep 8 relse(0)\nstep 9 get(1,10) -> 1\nstep 9 relse(1)\nstep 10 get(1,20) -> 3\nstep 11 get(1,30) -> 2\nstep 11 relse(2)\nstep 12 get(1,10) -> 1\nstep 12 relse(1)\nstep 13 get(1,20) -> 3\nstep 13 relse(3)\nstep 14 get(1,60) -> 0\nstep 14 relse(0)\nstep 15 get(1,50) -> 2\nstep 15 relse(2)\nstep 16 get(1,30) -> 1\nstep 16 relse(1)\nstep 17 get(1,60) -> 0\nstep 17 relse(0)\nALL BCACHE OK\n",
+      "args": []
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 13 讲：文件系统（站内讲义）",
+     "href": "/courses/mit6-s081/learn/lec13"
+    },
+    {
+     "label": "第 10 讲：锁（站内讲义）",
+     "href": "/courses/mit6-s081/learn/lec10"
+    }
+   ],
+   "hints": [
+    "每个缓冲区存：valid（缓存里有内容）/ busy（引用计数）/ dev / blockno / ts。",
+    "命中扫描不看 busy——释放过的块还在缓存里，再次 get 同块是命中不是缺失。",
+    "缺失挑 ts 最小的空闲缓冲区；释放和命中都要把 ts 刷成 hiana_tick()。"
+   ],
+   "tags": [
+    "块缓存",
+    "LRU",
+    "文件系统",
+    "xv6"
+   ]
+  }
+ ]
+}

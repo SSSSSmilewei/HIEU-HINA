@@ -132,13 +132,22 @@ describe("学员仓库", () => {
     expect(await ensureUser(e, { ...student, username: "taken" })).toBe("lin");
   });
 
-  test("第一次提交：建账号和仓库，先提交官方起始代码，再提交学员的代码", async () => {
+  test("没通过的提交不进仓库（2026-12-06 起只收 AC）", async () => {
     const f = fakeForgejo();
     const e = await env();
-    expect(await syncOrQueue(e, sub({ verdict: "WA", passed: 1 }))).toBe("done");
+    expect(await syncOrQueue(e, sub({ verdict: "WA", passed: 1 }))).toBe("skipped");
+    expect(f.users.size).toBe(0);
+    expect(f.commits).toHaveLength(0);
+  });
+
+  test("第一次通过：建账号和仓库，先提交官方起始代码，再提交学员的代码", async () => {
+    const f = fakeForgejo();
+    const e = await env();
+    expect(await syncOrQueue(e, sub({ verdict: "WA", passed: 1 }))).toBe("skipped");
+    expect(await syncOrQueue(e, sub())).toBe("done");
     expect([...f.users]).toEqual(["s250101001"]);
     expect([...f.repos]).toEqual(["s250101001/cs61a"]);
-    expect(f.commits.map((c) => c.message)).toEqual(["开始实验 1：函数：官方起始代码", "实验 1：函数 · 取出某一位数字：提交，答案错误（1/3）", "更新 README：学习进度"]);
+    expect(f.commits.map((c) => c.message)).toEqual(["开始实验 1：函数：官方起始代码", "实验 1：函数 · 取出某一位数字：提交，通过（3/3）", "更新 README：学习进度"]);
     expect(f.text("s250101001/cs61a/README.md")).toContain("| ⬜ | [实验 1：函数](lab/lab01/) | 0 / 1 |");
     expect(f.commits[0]!.files.map((x) => x.path)).toEqual(["lab/lab01/lab01.py", "lab/lab01/tests/q.py"]);
     expect(f.text("s250101001/cs61a/lab/lab01/lab01.py")).toContain("10 ** k");

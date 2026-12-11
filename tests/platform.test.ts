@@ -89,6 +89,16 @@ describe("签到签退", () => {
     await expect(signIn(db, { ...base, userId: "u1", kind: "evening" }, thu("20:35"))).rejects.toThrow("已经签到过了");
   });
 
+  test("同一晚并发签到两次（弱网重试、双击），只记一条", async () => {
+    const results = await Promise.allSettled([
+      signIn(db, { ...base, userId: "u1", kind: "evening" }, thu("19:02")),
+      signIn(db, { ...base, userId: "u1", kind: "evening" }, thu("19:02")),
+    ]);
+    expect(results.filter((r) => r.status === "fulfilled").length).toBe(1);
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM attendance WHERE user_id = 'u1'").first<{ n: number }>();
+    expect(n?.n).toBe(1);
+  });
+
   test("不是晚自习日或不在时段内，不能晚自习签到；场地签到已取消，不能再新建", async () => {
     await expect(signIn(db, { ...base, userId: "u1", kind: "evening" }, at("2026-10-21T19:30:00+08:00"))).rejects.toThrow("今天没有晚自习");
     await expect(signIn(db, { ...base, userId: "u1", kind: "evening" }, thu("15:00"))).rejects.toThrow("不在晚自习签到时间");
@@ -233,10 +243,10 @@ describe("绑定、同步、读取", () => {
     expect(series[3].error).toContain("找不到");
   });
 
-  test("需要令牌的平台不填令牌不能绑定；待实测的平台不能绑定", async () => {
+  test("需要令牌的平台不填令牌不能绑定；已删的平台不能绑定", async () => {
     const db = await freshDb();
     await expect(bindSource(db, SECRET, { userId: "u1", source: "maimemo", handle: "林" })).rejects.toThrow("需要令牌");
-    await expect(bindSource(db, SECRET, { userId: "u1", source: "wakatime", handle: "x" })).rejects.toThrow("暂不支持");
+    await expect(bindSource(db, SECRET, { userId: "u1", source: "wakatime", handle: "x" })).rejects.toThrow("不支持这个平台");
     await expect(bindSource(db, SECRET, { userId: "u1", source: "gitee", handle: "x" })).rejects.toThrow("不支持这个平台");
   });
 

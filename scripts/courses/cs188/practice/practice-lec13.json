@@ -1,0 +1,80 @@
+{
+ "lec13": [
+  {
+   "id": "disc6-joint-x1x2",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 6 的 Q1。设二元随机变量 X1、X2、X3 的联合分布如下表：\n\n| X1 | X2 | X3 | P(X1, X2, X3) |\n|----|----|----|--------------|\n| 0  | 0  | 0  | 0.05 |\n| 1  | 0  | 0  | 0.10 |\n| 0  | 1  | 0  | 0.40 |\n| 1  | 1  | 0  | 0.10 |\n| 0  | 0  | 1  | 0.10 |\n| 1  | 0  | 1  | 0.05 |\n| 0  | 1  | 1  | 0.20 |\n| 1  | 1  | 1  | 0.00 |\n\nP(X1 = 1, X2 = 0) 等于多少？",
+   "options": [
+    "0.15",
+    "0.10",
+    "0.05",
+    "0.65"
+   ],
+   "answer": 0,
+   "explain": "把满足 X1 = 1 且 X2 = 0 的行相加：(1, 0, 0) → 0.10，(1, 0, 1) → 0.05，合计 0.15。这一步相当于对 X3 求和消去（边缘化）。",
+   "origin": "official"
+  },
+  {
+   "id": "disc6-marginal-x3",
+   "type": "text",
+   "prompt": "同上表的联合分布。P(X3 = 0) 等于多少？",
+   "answer": [
+    "0.65"
+   ],
+   "explain": "把 X3 = 0 的四行相加：0.05 + 0.10 + 0.40 + 0.10 = 0.65。这就是对 X1、X2 做边缘化。",
+   "origin": "official"
+  },
+  {
+   "id": "disc6-cond-x2-given-x3",
+   "type": "choice",
+   "prompt": "同上表的联合分布。P(X2 = 1 | X3 = 1) 等于多少？",
+   "options": [
+    "4/7",
+    "2/7",
+    "4/5",
+    "1/2"
+   ],
+   "answer": 0,
+   "explain": "P(X2 = 1, X3 = 1) = 0.20（只有 (0, 1, 1) 这一行），P(X3 = 1) = 0.10 + 0.05 + 0.20 + 0.00 = 0.35。按条件概率定义相除：0.20/0.35 = 4/7 ≈ 0.571。",
+   "origin": "official"
+  },
+  {
+   "id": "disc6-cond-x1-given-x2x3",
+   "type": "text",
+   "prompt": "同上表的联合分布。P(X1 = 0 | X2 = 1, X3 = 1) 等于多少？",
+   "answer": [
+    "1"
+   ],
+   "explain": "同时满足 X2 = 1、X3 = 1 的行只有 (0, 1, 1)，概率 0.20，而且其中 X1 只能取 0，所以条件概率是 0.20/0.20 = 1。",
+   "origin": "official"
+  },
+  {
+   "id": "bayes-rule",
+   "type": "code",
+   "lang": "python",
+   "title": "贝叶斯法则",
+   "prompt": "用贝叶斯法则计算条件概率：给定 P(B|A)、P(A)、P(B)，返回 P(A|B) = P(B|A)·P(A)/P(B)。",
+   "starter": "def bayes(pb_given_a, pa, pb):\n    \"\"\"用贝叶斯法则（Bayes' rule）计算 P(A | B)。\n\n    参数：pb_given_a = P(B | A)，pa = P(A)，pb = P(B)。\n    返回 P(A | B) = P(B | A) * P(A) / P(B)。\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "P(A|B)，基础",
+     "stdin": "bayes(0.8, 0.5, 0.4)\n",
+     "stdout": "1.0\n"
+    },
+    {
+     "name": "P(A|B)，对称情形",
+     "stdin": "bayes(0.6, 0.5, 0.5)\n",
+     "stdout": "0.6\n"
+    },
+    {
+     "name": "P(A|B)，小概率",
+     "stdin": "bayes(0.5, 0.25, 0.25)\n",
+     "stdout": "0.5\n"
+    }
+   ],
+   "solution": "def bayes(pb_given_a, pa, pb):\n    \"\"\"用贝叶斯法则（Bayes' rule）计算 P(A | B)。\"\"\"\n    return pb_given_a * pa / pb\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "直接代入 P(A|B) = P(B|A)·P(A)/P(B) 即可。",
+   "origin": "review"
+  }
+ ]
+}

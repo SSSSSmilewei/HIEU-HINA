@@ -1,0 +1,50 @@
+{
+ "title": "项目 4C/4D：WordNet 下位词查询",
+ "intro": "官方项目 4C / 4D（Project 4C/4D: Wordnet，UC Berkeley CS61B 2026 春季）接着 4A 给 NGordnet 加「下位词查询」（Hyponyms）：输入一个或多个词，返回它们在 WordNet 语义网络里的全部下位词（含这些词本身），按字母序去重输出；4D 再支持 k ≠ 0——只返回指定年份区间里**出现次数最多**的 k 个下位词。官方原文见 [4C](https://sp26.datastructur.es/proj4/proj4c/) 与 [4D](https://sp26.datastructur.es/proj4/proj4d/)。\n\n这部分官方故意开放设计：图怎么建、类怎么分都由你自己决定，且**不许导入现成的图库**。骨架 `proj4cd` 里带两张 k = 0 的官方本地测试表（`TestOneWordK0Hyponyms`、`TestMultiWordK0Hyponyms`）。官方的 Task 1（先让按钮返回 \"Hello!\" 的 Dummy Handler）是接线练习；Task 6 / 4D Task 2 要求填 `AutograderBuddy.getHyponymsHandler` 给判分系统一个可调用的入口——站内判题同样通过 AutograderBuddy 调你的实现，务必填好。\n\n站内收两道题：k = 0 单词（4C Task 4）、k = 0 多词（4C Task 5）。\n\n**站内没收录（判不了）**：4D 的 k ≠ 0 查询——官方判分只在 Gradescope，骨架里没有它的本地测试，站内没有官方判据就不收。\n\n**站内没收录的部分**：4D 末尾可选的「Front End」（Hypohist 按钮与 JS 改造）；官方 Wordnet Visualizer 网页工具的可视化探索（站内链接外资源，不判）。",
+ "problems": [
+  {
+   "id": "hyponyms-k0-single",
+   "title": "4C Task 4：k = 0 的单词查询",
+   "titleEn": "Project 4C Task 4: Single Word (k = 0)",
+   "statement": "实现 Hyponyms 按钮的单词情形：用户输入一个词（忽略 startYear、endYear 和 k），返回该词在 WordNet 里的**所有下位词（含它自己）**，按字母序、去重、大小写敏感地输出成列表字符串，如 `[descent, jump, parachuting]`。\n\n数据格式：`synsets.txt` 每行「synset 编号 同义词集合（空格分隔）# 定义」，`hyponyms.txt` 每行「编号 下位 synset 编号…」。需要自己实现一个有向图（官方不许导入图库），把两张文件**只解析一次**存进内存，再做图遍历。\n\n官方原文：*Return a string representation of a list of the hyponyms of the single word, including the word itself. The list should be in alphabetical order, with no repeated words.*\n\n官方还特别提醒别想复杂了：*the output does not include: Synonyms of synonyms… Hyponyms of synonyms… Hyponyms of other definitions of hyponyms*——一个词出现在多个 synset 时，每个 synset 的下位词都要，但**不**沿同义词再展开。\n\n站内判题用官方 `TestOneWordK0Hyponyms`（小数据集 synsets11 / 16 和全量 82191 都有用例），通过 `AutograderBuddy.getHyponymsHandler` 调你的实现。",
+   "statementEn": "Implement the single-word case of the Hyponyms button: the user enters one word (startYear, endYear and k are ignored); return **all hyponyms of the word in WordNet, including the word itself**, output as a list string in alphabetical order, deduplicated and case-sensitive, e.g. `[descent, jump, parachuting]`.\n\nData format: each line of `synsets.txt` is \"synset id, the set of synonyms (separated by spaces) # definition\"; each line of `hyponyms.txt` is \"id, the ids of its hyponym synsets…\". You need to implement a directed graph yourself (the officials do not allow importing a graph library), parse the two files **exactly once** into memory, and then traverse the graph.\n\nOfficial text: *Return a string representation of a list of the hyponyms of the single word, including the word itself. The list should be in alphabetical order, with no repeated words.*\n\nThe officials also specifically warn against overcomplicating it: *the output does not include: Synonyms of synonyms… Hyponyms of synonyms… Hyponyms of other definitions of hyponyms* — when a word appears in several synsets, the hyponyms of every such synset are included, but you do **not** expand further through synonyms.\n\nThe in-station judging uses the official `TestOneWordK0Hyponyms` (it has cases both on the small data sets synsets11 / 16 and on the full data with 82191 synsets) and calls your implementation through `AutograderBuddy.getHyponymsHandler`.",
+   "hints": [
+    "实例变量的常见选法：`Map<String, List<Integer>>`（词 → 含它的 synset 编号）、`Map<Integer, List<String>>`（synset → 词表）、`Map<Integer, List<Integer>>`（邻接表）——官方 Design Tips 列的几种查询正好被这三张表覆盖。",
+    "查询 = 对每个含该词的 synset 做 BFS / DFS，收齐所有可达的 synset 编号，再把每个编号映射回词表；同一词出现多次没关系，交给下一层的集合处理。",
+    "收集用 TreeSet（天然去重 + 字母序），最后拼 `\"[\" + String.join(\", \", set) + \"]\"`；保持大小写敏感，别做任何大小写归一化。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 21 讲：树和图的遍历",
+     "href": "/courses/cs61b/learn/lec21"
+    },
+    {
+     "label": "设计项目 4C：WordNet（k = 0）",
+     "href": "/courses/cs61b/learn/proj4c"
+    }
+   ]
+  },
+  {
+   "id": "hyponyms-k0-multi",
+   "title": "4C Task 5：k = 0 的多词查询",
+   "titleEn": "Project 4C Task 5: Lists of Words (k = 0)",
+   "statement": "把 Hyponyms 扩展到多词：用户输入多个词时，只返回**同时是每个词的下位词**的那部分——对每个词各取其下位词集合，再取**词集合的交集**（不是节点编号的交集），同样含这些词本身、字母序、去重。\n\n官方原文：*we should only return common hyponyms of each word*，并给了一个关键例子：输入 `car, bug` 时应返回 `[beetle]` 而不是空表——*This example shows that we are getting the intersection of words, not nodes.*（两个词可以共享下位词而不共享任何 synset 节点。）\n\n官方全量数据示例：输入 `video, recording` → `[video, video_recording, videocassette, videotape]`；输入 `pastry, tart` → `[apple_tart, lobster_tart, quiche, quiche_Lorraine, tart, tartlet]`。\n\n站内判题用官方 `TestMultiWordK0Hyponyms`（testOccurrenceAndChangeK0 等用例）。",
+   "statementEn": "Extend Hyponyms to multiple words: when the user enters several words, return only the part that is **a hyponym of every word at the same time** — take each word's set of hyponyms, then take the **intersection of the word sets** (not the intersection of node ids); as before, the words themselves are included, in alphabetical order and deduplicated.\n\nOfficial text: *we should only return common hyponyms of each word*, together with a key example: entering `car, bug` must return `[beetle]` rather than an empty list — *This example shows that we are getting the intersection of words, not nodes.* (two words can share hyponyms without sharing any synset node.)\n\nExamples on the official full data: `video, recording` → `[video, video_recording, videocassette, videotape]`; `pastry, tart` → `[apple_tart, lobster_tart, quiche, quiche_Lorraine, tart, tartlet]`.\n\nThe in-station judging uses the official `TestMultiWordK0Hyponyms` (testOccurrenceAndChangeK0 and other cases).",
+   "hints": [
+    "复用单词版：对每个输入词各做一次遍历，各得一个下位词集合，再两两求交。",
+    "求交用 `retainAll`（先复制一份再交），或者遍历计数；注意交的是**词**的集合——car / bug 那个例子如果交节点编号会得到空。",
+    "输入的词本身也在各自的集合里，自然参与交集；某个词不在数据集时交集为空，输出 `[]`。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 22 讲：图的遍历与实现",
+     "href": "/courses/cs61b/learn/lec22"
+    },
+    {
+     "label": "设计项目 4C：WordNet（k = 0）",
+     "href": "/courses/cs61b/learn/proj4c"
+    }
+   ]
+  }
+ ]
+}

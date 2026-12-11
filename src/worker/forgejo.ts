@@ -145,9 +145,11 @@ const b64 = (s: string) => {
 export async function commitFiles(env: Env, owner: string, repo: string, files: Record<string, string>, message: string, author: { name: string; email: string }): Promise<boolean> {
   const ops: { operation: "create" | "update"; path: string; content: string; sha?: string }[] = [];
   for (const [path, content] of Object.entries(files)) {
+    // 二进制起始文件已带 base64: 前缀，直接透传 base64 字节避免二次编码损坏
+    const encoded = content.startsWith("base64:") ? content.slice(7) : b64(content);
     const cur = await call<{ sha: string; content?: string; encoding?: string }>(env, "GET", `/repos/${owner}/${repo}/contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=main`, undefined, [404]);
-    if (cur.status === 404 || !cur.data) ops.push({ operation: "create", path, content: b64(content) });
-    else if (cur.data.content?.replace(/\n/g, "") !== b64(content)) ops.push({ operation: "update", path, content: b64(content), sha: cur.data.sha });
+    if (cur.status === 404 || !cur.data) ops.push({ operation: "create", path, content: encoded });
+    else if (cur.data.content?.replace(/\n/g, "") !== encoded) ops.push({ operation: "update", path, content: encoded, sha: cur.data.sha });
   }
   if (!ops.length) return false;
   await call(env, "POST", `/repos/${owner}/${repo}/contents`, { branch: "main", message, author, committer: author, files: ops });
@@ -222,8 +224,12 @@ export interface SubmissionSync {
   total: number;
 }
 
-/** 把一次提交写进学员仓库 */
+/**
+ * 把一次提交写进学员仓库。只收通过（AC）的代码（负责人 2026-12-06 定，docs/workspace.md）：
+ * 没通过的提交只留在平台的提交记录里，不然随便错一次都往仓库里写，仓库很快就乱了。
+ */
 export async function syncSubmission(env: Env, s: SubmissionSync): Promise<void> {
+  if (s.verdict !== "AC") return;
   const owner = await ensureUser(env, s.user);
   // 提交作者写仓库用户名，不写真名（仓库可以公开）
   const author = { name: owner, email: emailOf(owner) };
@@ -248,8 +254,7 @@ export async function syncSubmission(env: Env, s: SubmissionSync): Promise<void>
     await updateReadme(env, s.user, owner, course, author);
     return;
   }
-  // 刷题：只把通过的代码放进仓库
-  if (s.verdict !== "AC") return;
+  // 刷题：每道通过的题一个目录
   await ensureRepo(env, owner, PRACTICE_REPO, "刷题记录：每道通过的题一个目录（海纳协会学习平台）");
   const title = await loadProblemTitle(env, s.problem);
   const mine = Object.fromEntries(Object.entries(s.files).map(([path, content]) => [`${s.problem}/${path}`, content]));
@@ -271,9 +276,10 @@ async function updateReadme(env: Env, user: Who, owner: string, course: string, 
   await commitFiles(env, owner, course, { "README.md": md }, "更新 README：学习进度", author);
 }
 
-/** 提交后调用：写不进去就排队，不影响判题结果 */
-export async function syncOrQueue(env: Env, s: SubmissionSync): Promise<"done" | "queued" | "off"> {
+/** 提交后调用：非 AC 不入库返回 skipped；写不进去就排队，不影响判题结果 */
+export async function syncOrQueue(env: Env, s: SubmissionSync): Promise<"done" | "queued" | "skipped" | "off"> {
   if (!forgejoEnabled(env)) return "off";
+  if (s.verdict !== "AC") return "skipped";
   try {
     await syncSubmission(env, s);
     return "done";

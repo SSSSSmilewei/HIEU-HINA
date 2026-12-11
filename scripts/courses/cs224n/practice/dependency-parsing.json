@@ -1,0 +1,40 @@
+[
+ {
+  "id": "dp-q1",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "改编自官方幻灯片例题「I ate fish」：用 arc-standard 转移系统分析，某一步栈为 [ROOT, I, ate]、缓冲区还剩 [fish]。执行哪个转移能正确建立弧 nsubj(ate → I)？",
+  "options": [
+   "SHIFT",
+   "LEFT-ARC：栈顶 ate 作头、次栈顶 I 作依存，建立 nsubj(ate → I) 并弹出 I",
+   "RIGHT-ARC：次栈顶 I 作头、栈顶 ate 作依存，建立 nsubj(I → ate) 并弹出 ate"
+  ],
+  "answer": 1,
+  "explain": "LEFT-ARC_r 以栈顶为头、次栈顶为依存建弧 r(栈顶 → 次栈顶)，然后弹出次栈顶：这里得到 nsubj(ate → I)，栈变为 [ROOT, ate]。RIGHT-ARC 方向相反（次栈顶作头）；SHIFT 只是把 fish 压栈、不建任何弧。完整序列：SHIFT、SHIFT、LEFT-ARC nsubj、SHIFT、RIGHT-ARC obj、RIGHT-ARC root。"
+ },
+ {
+  "id": "dp-q2",
+  "origin": "review",
+  "type": "text",
+  "prompt": "一个 15 个词的句子（ROOT 不计），分析器输出的 15 条弧中有 12 条的依存头与金标一致（其中 11 条的关系标签也正确）。UAS 是多少？（写成百分数或 0–1 之间的小数）",
+  "answer": [
+   "80%",
+   "0.8",
+   "80"
+  ],
+  "explain": "UAS 只看头：头正确的弧数 ÷ 总弧数 = 12/15 = 0.8 = 80%。顺带一提 LAS 要求头和标签都对：11/15 ≈ 73.3%。"
+ },
+ {
+  "id": "dp-q3",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "arc-standard 转移系统能产出什么样的依存树？",
+  "options": [
+   "只能产出投影树：按词序排开、弧画在上方时没有交叉弧",
+   "能产出任意非投影树",
+   "能产出的树形与转移序列无关，只取决于训练数据"
+  ],
+  "answer": 0,
+  "explain": "SHIFT、LEFT-ARC、RIGHT-ARC 三种转移只在栈顶/次栈顶与缓冲区队头这些相邻位置之间建弧，产出的弧不会交叉，所以 arc-standard 只能产出投影树。要处理非投影结构（如「Who did Bill buy the coffee from yesterday?」里的交叉弧），需要加 SWAP 之类的额外转移、后处理重挂，或改用不依赖投影约束的图方法（MSTParser、Dozat & Manning 2017）。"
+ }
+]

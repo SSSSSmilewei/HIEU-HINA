@@ -1,0 +1,271 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "data100",
+ "id": "hw04",
+ "title": "作业 4：逻辑回归与分类评估（纯 Python）",
+ "semester": "sp25",
+ "language": "zh",
+ "source": "https://ds100.org/sp25/",
+ "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+ "item": "hw04",
+ "repoDir": "hw/hw04",
+ "intro": "改编自官方 lab11（逻辑回归与分类评估）与第 22、23 讲：交叉熵、梯度下降训练、混淆矩阵、查准查全与 ROC/AUC 全部手写。判题环境没有 sklearn；数值题按浮点容差判题（`1e-6`），输出统一保留 6 位小数。第 22、23 讲笔记里有全部公式。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "sigmoid-crossentropy",
+   "title": "第 1 题：Sigmoid 与交叉熵",
+   "titleEn": "Task 1: Sigmoid and Cross-Entropy",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "给定向量 $\\theta$ 与样本，计算 $\\sigma(X\\theta)$ 与平均交叉熵损失。\n\n**输入**：第 1 行是 `n d`；第 2 行是 $d$ 个浮点数（$\\theta$）；随后 $n$ 行每行 $d+1$ 个数：$d$ 个特征与标签 $y \\in \\{0, 1\\}$。\n\n**输出**（保留 6 位小数）：\n\n1. 一行 $n$ 个数：每个样本的 $\\sigma(z_i)$，$z_i = \\sum_j \\theta_j x_{ij}$（空格分隔）；\n2. 一行：平均交叉熵 $-\\dfrac{1}{n}\\sum_i \\left[y_i \\ln p_i + (1-y_i)\\ln(1-p_i)\\right]$。\n\n**公式**：$\\sigma(z) = \\dfrac{1}{1+e^{-z}}$。测试数据保证 $|z| \\le 12$，`math.exp` 不会溢出、对数不会取到 0。\n",
+   "statementEn": "Given the vector $\\theta$ and samples, compute $\\sigma(X\\theta)$ and the average cross-entropy loss.\n\n**Input**: line 1 is `n d`; line 2 holds $d$ floats ($\\theta$); then $n$ lines of $d+1$ numbers: $d$ features and the label $y \\in \\{0, 1\\}$.\n\n**Output** (6 decimal places):\n\n1. one line of $n$ values: $\\sigma(z_i)$ per sample, $z_i = \\sum_j \\theta_j x_{ij}$ (space-separated);\n2. one line: the average cross-entropy $-\\dfrac{1}{n}\\sum_i \\left[y_i \\ln p_i + (1-y_i)\\ln(1-p_i)\\right]$.\n\n**Formula**: $\\sigma(z) = \\dfrac{1}{1+e^{-z}}$. Test data guarantees $|z| \\le 12$, so `math.exp` never overflows and the logarithm never sees zero.\n",
+   "editable": [
+    "sigmoid.py"
+   ],
+   "focus": {
+    "file": "sigmoid.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "20 2\n-0.769 0.007\n-1.352 1.285 1\n0.209 1.705 1\n1.871 0.926 0\n0.516 0.344 1\n1.987 -0.384 0\n1.41 -1.887 0\n-0.089 1.258 1\n0.463 -0.531 0\n1.706 1.048 1\n1.041 -0.247 0\n-0.12 1.627 0\n1.297 1.304 0\n0.369 -1.301 0\n-0.143 -1.935 1\n-0.34 -1.197 0\n-1.552 1.617 1\n-1.286 -0.567 1\n-1.53 1.052 1\n1.929 1.32 0\n1.988 1.728 0\n",
+      "output": "0.740522 0.462872 0.192738 0.402660 0.177893 0.250209 0.519302 0.411017 0.213396 0.309543 0.525894 0.271255 0.427302 0.524087 0.562935 0.769379 0.728092 0.765654 0.186311 0.179952\n0.506149\n",
+      "hidden": false
+     },
+     {
+      "input": "50 3\n1.435 -1.336 0.677\n-0.065 1.767 -0.373 0\n-1.363 1.979 -0.348 0\n-0.616 0.523 -1.863 0\n-1.956 -1.723 -1.319 0\n-0.903 1.113 -0.336 0\n1.594 1.581 1.791 1\n0.685 1.526 0.175 1\n0.082 0.12 -1.281 1\n-1.262 0.79 1.25 0\n-0.293 -1.886 -1.983 1\n0.118 -0.173 -1.314 1\n-1.28 -1.486 0.398 1\n0.219 -0.283 0.192 0\n1.122 -1.401 1.839 1\n1.28 -0.188 1.808 1\n-1.044 0.748 1.397 0\n1.599 0.116 0.685 1\n0.656 -1.415 0.897 1\n-0.514 -1.72 -1.827 1\n-1.376 0.956 0.439 0\n0.685 -1.397 -0.167 1\n0.19 1.174 -1.384 0\n1.976 -0.706 -1.167 1\n1.333 -1.678 1.104 1\n1.024 1.548 1.39 1\n0.192 -0.733 1.501 1\n-1.325 -0.376 -1.655 0\n0.812 -0.693 -1.261 0\n-0.956 1.182 0.736 0\n0.594 0.324 1.365 1\n-0.928 0.623 0.029 0\n-1.535 -0.192 1.867 1\n0.91 1.6 0.436 1\n1.105 -0.947 0.073 1\n-0.747 -1.024 -1.533 0\n-1.592 0.778 1.319 1\n0.11 1.169 1.112 1\n0.12 0.73 0.081 0\n1.642 1.863 -1.499 1\n0.359 0.315 -0.938 1\n1.145 1.185 -1.946 1\n0.878 -0.31 -1.384 0\n-0.682 -1.69 -0.353 1\n0.586 1.062 -1.673 0\n1.609 -0.055 1.551 1\n1.217 0.604 -1.559 0\n-0.795 -0.775 0.016 0\n1.083 0.158 1.685 1\n0.586 -0.901 0.546 1\n1.034 -0.902 1.171 1\n",
+      "output": "0.062590 0.007881 0.054995 0.198150 0.046965 0.800222 0.281449 0.287023 0.117102 0.680648 0.380101 0.602991 0.694732 0.991223 0.964838 0.174841 0.931076 0.968903 0.580165 0.049521 0.939135 0.096845 0.952062 0.992624 0.584759 0.906445 0.074504 0.775106 0.079238 0.793086 0.104858 0.335758 0.368984 0.947861 0.322628 0.080842 0.342739 0.321204 0.240942 0.368025 0.221400 0.676366 0.738886 0.153093 0.968703 0.471034 0.476369 0.922996 0.917910 0.970161\n0.472714\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 22 讲：逻辑回归（一）",
+     "href": "/courses/data100/learn/lec22"
+    }
+   ],
+   "hints": [
+    "z 是行向量点乘 θ；σ 用 math.exp 直接算（|z| ≤ 12 没有溢出问题）。",
+    "交叉熵按定义求和，y=1 只取 −ln p、y=0 只取 −ln(1−p)。",
+    "输出第 1 行 n 个数用 ' '.join 串起来，别打成 n 行。"
+   ],
+   "tags": [
+    "逻辑回归",
+    "交叉熵",
+    "Sigmoid"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "logreg-gd",
+   "title": "第 2 题：梯度下降训练逻辑回归",
+   "titleEn": "Task 2: Training Logistic Regression with Gradient Descent",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "用批量梯度下降训练逻辑回归，输出收敛后的参数与最终损失。\n\n**输入**：第 1 行是 `n d`；随后 $n$ 行每行 $d+1$ 个数（$d$ 个特征与标签 $y \\in \\{0,1\\}$）；最后一行是 `alpha iters`（$\\text{iters} \\le 1000$）。\n\n**输出**（保留 6 位小数）：\n\n1. 一行 $d$ 个数：最终的 $\\theta$（空格分隔）；\n2. 一行：最终的平均交叉熵损失。\n\n**公式**（初始 $\\theta = 0$）：每步梯度 $\\dfrac{\\partial}{\\partial \\theta} \\dfrac{1}{n}\\sum_i \\text{CE}_i = \\dfrac{1}{n} X^T(\\sigma(X\\theta) - y)$，更新 $\\theta \\leftarrow \\theta - \\alpha \\cdot \\text{grad}$；$\\text{CE}_i = -\\left[y_i \\ln p_i + (1-y_i)\\ln(1-p_i)\\right]$。模型不含截距项。\n",
+   "statementEn": "Train logistic regression with batch gradient descent; output the converged parameters and the final loss.\n\n**Input**: line 1 is `n d`; then $n$ lines of $d+1$ numbers ($d$ features and label $y \\in \\{0,1\\}$); the last line is `alpha iters` ($\\text{iters} \\le 1000$).\n\n**Output** (6 decimal places):\n\n1. one line of $d$ values: the final $\\theta$ (space-separated);\n2. one line: the final average cross-entropy loss.\n\n**Formulas** (start from $\\theta = 0$): per-step gradient $\\dfrac{1}{n} X^T(\\sigma(X\\theta) - y)$, update $\\theta \\leftarrow \\theta - \\alpha \\cdot \\text{grad}$; $\\text{CE}_i = -\\left[y_i \\ln p_i + (1-y_i)\\ln(1-p_i)\\right]$. No intercept term.\n",
+   "editable": [
+    "logreg.py"
+   ],
+   "focus": {
+    "file": "logreg.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "40 2\n-0.022 0.227 1\n-0.716 0.773 0\n-0.055 -0.563 0\n-1.33 0.527 0\n1.575 0.755 1\n-0.266 -1.423 0\n0.915 -0.814 0\n-0.639 1.915 1\n0.472 1.045 1\n0.852 -0.965 0\n-0.369 -1.478 0\n-1.944 -0.459 0\n1.401 1.994 1\n-0.615 -1.745 0\n-1.13 0.485 0\n-0.05 -0.31 0\n-0.409 -1.46 0\n0.745 0.598 1\n0.515 -0.37 1\n-1.185 -0.506 0\n1.651 -1.369 1\n1.408 -0.138 0\n-0.2 1.486 1\n-1.287 0.433 0\n0.953 -1.047 1\n0.273 -0.361 1\n-0.056 -0.971 0\n-0.392 -1.413 0\n1.587 1.824 1\n0.394 -1.378 0\n-0.514 -1.488 0\n-0.881 -1.066 0\n-0.135 1.722 1\n0.901 0.124 1\n-1.729 -1.767 0\n-0.642 1.722 1\n-1.202 -1.474 0\n-1.788 -0.623 0\n-0.223 1.291 1\n0.143 1.752 1\n0.5 300\n",
+      "output": "2.531267 2.495096\n0.249021\n",
+      "hidden": false
+     },
+     {
+      "input": "60 3\n1.712 -1.308 1.883 1\n1.591 -0.577 0.032 1\n-1.354 1.845 1.941 1\n-0.11 0.075 1.101 1\n-0.629 0.36 -1.359 0\n0.183 0.251 0.468 1\n1.743 -0.774 -0.629 0\n-0.77 -0.838 -0.293 0\n0.759 -0.881 -1.308 0\n0.317 -1.945 -1.003 0\n-1.593 -0.539 1.622 1\n-0.522 0.263 1.587 1\n-0.627 -0.404 0.856 0\n-0.552 1.293 0.074 1\n-1.609 -1.936 0.57 0\n-1.111 0.124 -0.627 0\n0.619 -1.469 -0.365 0\n1.965 1.965 1.872 1\n1.726 1.766 0.283 1\n-1.737 1.702 1.677 1\n-0.968 -0.498 -1.062 0\n1.254 -1.852 -0.387 0\n1.129 -0.056 -1.449 1\n-1.697 -0.873 0.409 0\n-0.764 -1.853 1.179 0\n-1.599 -0.061 1.857 0\n0.047 -0.982 1.747 1\n-1.344 1.448 0.732 1\n0.124 -0.026 -0.64 0\n-1.922 0.851 1.017 1\n-1.887 -1.458 0.851 0\n0.791 1.931 -0.585 1\n0.367 0.2 0.225 0\n1.447 1.551 0.754 1\n1.046 1.024 0.967 1\n-1.766 -1.323 0.604 0\n-0.307 -1.083 0.585 0\n-0.726 1.665 -0.738 1\n1.857 -0.689 1.13 1\n-0.571 1.448 0.85 1\n0.283 -1.546 0.092 0\n0.812 0.183 1.998 1\n1.371 -1.826 1.774 0\n-0.768 -0.127 0.779 0\n-0.979 -0.376 -0.654 0\n0.003 1.536 -1.014 1\n-1.035 -0.843 -1.983 0\n-1.624 0.071 -1.651 0\n1.179 1.769 0.433 1\n-1.753 -1.265 1.396 0\n1.06 1.445 -0.534 1\n0.639 0.589 -1.879 0\n1.983 0.311 -0.873 1\n1.701 -1.85 -1.14 1\n-1.8 0.584 0.418 0\n-0.333 1.518 -0.701 1\n-1.195 -1.152 1.199 0\n0.45 1.281 -1.755 1\n-0.799 1.83 -0.008 1\n-1.257 0.64 -0.716 0\n0.3 500\n",
+      "output": "1.749367 2.524612 1.441817\n0.265311\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 23 讲：逻辑回归（二）与决策边界",
+     "href": "/courses/data100/learn/lec23"
+    }
+   ],
+   "hints": [
+    "每轮先算全部 p_i = σ(x_i·θ)，再算 grad_j = (1/n)Σ(p_i − y_i)·x_ij。",
+    "θ 全部分量同步更新；用新 θ 重算 p 再算最终损失。",
+    "iters ≤ 1000、d ≤ 4，双重循环套三层就够，不用担心超时。"
+   ],
+   "tags": [
+    "逻辑回归",
+    "梯度下降",
+    "交叉熵"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "confusion-matrix",
+   "title": "第 3 题：混淆矩阵与查准查全",
+   "titleEn": "Task 3: Confusion Matrix, Precision and Recall",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "按判定阈值计算混淆矩阵与查准率、查全率、准确率、F1。\n\n**输入**：第 1 行是 $n$；第 2 行 $n$ 个浮点数是模型输出的概率；第 3 行 $n$ 个整数是真实标签（0/1）；第 4 行是阈值 $t$。\n\n**预测规则**：概率 $\\ge t$ 判为正类。\n\n**输出**：前 4 行依次是 `TP FP FN TN`（整数）；随后 4 行（保留 6 位小数）依次是：查准率 $\\dfrac{TP}{TP+FP}$、查全率 $\\dfrac{TP}{TP+FN}$、准确率 $\\dfrac{TP+TN}{n}$、F1 $= \\dfrac{2PR}{P+R}$。分母为 0 时该指标输出 `0.000000`（测试数据不触发这一分支）。\n",
+   "statementEn": "Compute the confusion matrix and precision, recall, accuracy, F1 at a decision threshold.\n\n**Input**: line 1 is $n$; line 2 holds $n$ floats (predicted probabilities); line 3 holds $n$ integer labels (0/1); line 4 is the threshold $t$.\n\n**Decision rule**: probability $\\ge t$ predicts positive.\n\n**Output**: the first 4 lines are `TP FP FN TN` (integers); then 4 lines (6 decimal places): precision $\\dfrac{TP}{TP+FP}$, recall $\\dfrac{TP}{TP+FN}$, accuracy $\\dfrac{TP+TN}{n}$, F1 $= \\dfrac{2PR}{P+R}$. If a denominator is 0, print `0.000000` for that metric (test data never triggers this).\n",
+   "editable": [
+    "confusion.py"
+   ],
+   "focus": {
+    "file": "confusion.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "30\n0.324 0.62 0.008 0.983 0.822 0.999 0.263 0.199 0.055 0.194 0.024 0.692 0.366 0.816 0.761 0.349 0.167 0.348 0.03 0.648 0.19 0.149 0.888 0.437 0.946 0.98 0.664 0.25 0.148 0.247\n0 1 0 1 1 1 1 0 0 0 0 1 0 1 1 1 0 0 0 1 1 0 1 0 1 1 1 1 0 0\n0.5\n",
+      "output": "12\n0\n4\n14\n1.000000\n0.750000\n0.866667\n0.857143\n",
+      "hidden": false
+     },
+     {
+      "input": "80\n0.073 0.594 0.989 0.344 0.544 0.374 0.74 0.685 0.599 0.976 0.703 0.343 0.38 0.634 0.692 0.222 0.809 0.447 0.772 0.091 0.318 0.018 0.417 0.254 0.347 0.221 0.852 0.635 0.35 0.497 0.185 0.942 0.905 0.571 0.153 0.953 0.217 0.055 0.418 0.377 0.85 0.147 0.061 0.442 0.041 0.663 0.488 0.874 0.935 0.234 0.787 0.499 0.95 0.079 0.456 0.98 0.056 0.304 0.31 0.362 0.993 0.191 0.824 0.267 0.875 0.147 0.1 0.986 0.013 0.642 0.204 0.579 0.318 0.624 0.678 0.75 0.122 0.829 0.239 0.593\n0 0 1 0 1 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 0 0 1 1 0 0 1 0 0 1 1 1 1 1 1 1 1 0 0 0 1 0 1 0 0 1 1 1 1 0 1 0 1 0 0 1 0 0 0 0 1 0 1 1 1 0 0 1 0 0 0 1 0 1 1 1 0 0 1 0\n0.47\n",
+      "output": "30\n9\n9\n32\n0.769231\n0.769231\n0.775000\n0.769231\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 23 讲：逻辑回归（二）与决策边界",
+     "href": "/courses/data100/learn/lec23"
+    }
+   ],
+   "hints": [
+    "一次遍历：真实为 1 且预测为 1 计 TP，以此类推四个桶。",
+    "precision 的分母是预测为正的个数（TP+FP），recall 的分母是真实为正的个数（TP+FN）。",
+    "F1 用求出的 P 与 R 代公式，别用 2TP/(2TP+FP+FN) 之外的变体。"
+   ],
+   "tags": [
+    "分类评估",
+    "混淆矩阵",
+    "查准率"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "roc-auc",
+   "title": "第 4 题：ROC 曲线与 AUC",
+   "titleEn": "Task 4: ROC Curve and AUC",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "扫阈值生成 ROC 曲线上的点，用梯形法则算 AUC。\n\n**输入**：第 1 行是 $n$；第 2 行 $n$ 个浮点数是模型分数；第 3 行 $n$ 个整数是真实标签（0/1）。\n\n**算法**：以每个**不同的**分数 $s$（从高到低）为阈值——分数 $\\ge s$ 判为正类——得到一列 (FPR, TPR) 点；曲线从 $(0, 0)$ 出发（阈值高于最大分数），最后一个阈值（最小分数）处恰好到达 $(1, 1)$。AUC 为相邻两点之间的梯形面积之和：\n$$\\text{AUC} = \\sum \\tfrac{1}{2}\\left(\\text{TPR}_{i+1} + \\text{TPR}_i\\right)\\left(\\text{FPR}_{i+1} - \\text{FPR}_i\\right)$$\n\n**输出**（保留 6 位小数）：第 1 行是 AUC；随后每行依次输出各 ROC 点 `FPR TPR`（从 $(0, 0)$ 开始、到 $(1, 1)$ 结束，含两端，共「不同分数数 + 1」个点）。\n",
+   "statementEn": "Sweep thresholds to generate ROC points and compute AUC with the trapezoidal rule.\n\n**Input**: line 1 is $n$; line 2 holds $n$ floats (model scores); line 3 holds $n$ integer labels (0/1).\n\n**Algorithm**: use each **distinct** score $s$ (from high to low) as the threshold — score $\\ge s$ predicts positive — producing a sequence of (FPR, TPR) points; the curve starts at $(0, 0)$ (threshold above the maximum score) and the last threshold (the minimum score) lands exactly at $(1, 1)$. AUC is the sum of trapezoid areas between adjacent points: $$\\text{AUC} = \\sum \\tfrac{1}{2}\\left(\\text{TPR}_{i+1} + \\text{TPR}_i\\right)\\left(\\text{FPR}_{i+1} - \\text{FPR}_i\\right)$$\n\n**Output** (6 decimal places): line 1 is the AUC; then one line per ROC point `FPR TPR` (from $(0, 0)$ to $(1, 1)$, both ends included, `#distinct scores + 1` points in total).\n",
+   "editable": [
+    "roc.py"
+   ],
+   "focus": {
+    "file": "roc.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "20\n0.075 0.132 0.159 0.289 0.298 0.305 0.358 0.384 0.45 0.453 0.506 0.514 0.558 0.58 0.606 0.763 0.835 0.906 0.961 0.995\n0 0 0 0 1 0 1 0 0 0 0 0 1 1 0 1 0 1 1 1\n",
+      "output": "0.791667\n0.000000 0.000000\n0.000000 0.125000\n0.000000 0.250000\n0.000000 0.375000\n0.083333 0.375000\n0.083333 0.500000\n0.166667 0.500000\n0.166667 0.625000\n0.166667 0.750000\n0.250000 0.750000\n0.333333 0.750000\n0.416667 0.750000\n0.500000 0.750000\n0.583333 0.750000\n0.583333 0.875000\n0.666667 0.875000\n0.666667 1.000000\n0.750000 1.000000\n0.833333 1.000000\n0.916667 1.000000\n1.000000 1.000000\n",
+      "hidden": false
+     },
+     {
+      "input": "60\n0.002 0.005 0.027 0.027 0.072 0.085 0.099 0.1 0.124 0.124 0.145 0.157 0.182 0.213 0.298 0.299 0.301 0.303 0.307 0.326 0.337 0.349 0.357 0.37 0.384 0.407 0.433 0.441 0.461 0.484 0.485 0.49 0.491 0.505 0.539 0.56 0.583 0.621 0.646 0.662 0.67 0.672 0.68 0.702 0.715 0.79 0.804 0.812 0.842 0.86 0.904 0.907 0.913 0.916 0.946 0.954 0.964 0.964 0.969 0.982\n0 1 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 1 1 0 1 0 0 1 0 0 0 0 1 1 0 1 0 0 1 1 1 1 0 1 1 0 1 1 1 1 0 0 1 1 0 0 1 1\n",
+      "output": "0.718326\n0.000000 0.000000\n0.000000 0.038462\n0.000000 0.076923\n0.058824 0.076923\n0.058824 0.115385\n0.058824 0.153846\n0.088235 0.153846\n0.117647 0.153846\n0.117647 0.192308\n0.117647 0.230769\n0.117647 0.269231\n0.117647 0.307692\n0.147059 0.307692\n0.147059 0.346154\n0.147059 0.384615\n0.176471 0.384615\n0.176471 0.423077\n0.176471 0.461538\n0.176471 0.500000\n0.176471 0.538462\n0.205882 0.538462\n0.235294 0.538462\n0.235294 0.576923\n0.264706 0.576923\n0.264706 0.615385\n0.264706 0.653846\n0.294118 0.653846\n0.323529 0.653846\n0.352941 0.653846\n0.382353 0.653846\n0.382353 0.692308\n0.411765 0.692308\n0.441176 0.692308\n0.441176 0.730769\n0.470588 0.730769\n0.470588 0.769231\n0.470588 0.807692\n0.470588 0.846154\n0.500000 0.846154\n0.529412 0.846154\n0.529412 0.884615\n0.558824 0.884615\n0.588235 0.884615\n0.588235 0.923077\n0.617647 0.923077\n0.647059 0.923077\n0.647059 0.961538\n0.676471 0.961538\n0.705882 0.961538\n0.735294 0.961538\n0.794118 0.961538\n0.823529 0.961538\n0.852941 0.961538\n0.882353 0.961538\n0.911765 0.961538\n0.970588 0.961538\n0.970588 1.000000\n1.000000 1.000000\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 23 讲：逻辑回归（二）与决策边界",
+     "href": "/courses/data100/learn/lec23"
+    }
+   ],
+   "hints": [
+    "阈值集合 = sorted(set(scores), reverse=True)；每个阈值下数 TP 与 FP。",
+    "FPR = FP / 负样本数，TPR = TP / 正样本数（先数出正负样本总数）。",
+    "点列从 (0,0) 开始；相邻 FPR 相同（同分并列已在同一阈值合并）时梯形退化、面积 0。"
+   ],
+   "tags": [
+    "ROC",
+    "AUC",
+    "分类评估"
+   ]
+  }
+ ]
+}

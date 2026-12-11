@@ -29,15 +29,36 @@ export interface SubmissionBrief {
   createdAt: number;
 }
 
-/** 文件扩展名 → Monaco 的语言名 */
+/** 文件扩展名 → Monaco 的语言名（.s 的 RISC-V 汇编先用最接近的 MIPS 高亮，Monaco 没有内置 RISC-V） */
 export function monacoLanguage(path: string): string {
   const ext = path.slice(path.lastIndexOf(".") + 1).toLowerCase();
-  const map: Record<string, string> = { py: "python", c: "c", h: "c", cpp: "cpp", cc: "cpp", hpp: "cpp", java: "java", sql: "sql", scm: "scheme", md: "markdown", ok: "json", json: "json" };
+  const map: Record<string, string> = { py: "python", c: "c", h: "c", cpp: "cpp", cc: "cpp", hpp: "cpp", java: "java", sql: "sql", scm: "scheme", md: "markdown", ok: "json", json: "json", rs: "rust", go: "go", ts: "typescript", lua: "lua", rb: "ruby", php: "php", pas: "pascal", f90: "fortran", hs: "haskell", asm: "asm", s: "mips", ml: "ocaml", pl: "perl", sh: "shell" };
   return map[ext] ?? "plaintext";
 }
 
-/** 输入输出题：每种语言对应题目里的哪个文件 */
-const EXT: Record<Language, string> = { python: ".py", c: ".c", cpp: ".cpp", java: ".java", sql: ".sql", scheme: ".scm" };
+/** 输入输出题：每种语言对应题目里的哪个文件（新增语言按扩展名对上即可） */
+const EXT: Record<Language, string> = {
+  python: ".py",
+  c: ".c",
+  cpp: ".cpp",
+  java: ".java",
+  sql: ".sql",
+  scheme: ".scm",
+  rust: ".rs",
+  go: ".go",
+  typescript: ".ts",
+  lua: ".lua",
+  ruby: ".rb",
+  php: ".php",
+  pascal: ".pas",
+  fortran: ".f90",
+  haskell: ".hs",
+  nasm: ".asm",
+  riscv: ".s",
+  ocaml: ".ml",
+  perl: ".pl",
+  bash: ".sh",
+};
 export function fileForLanguage(p: PublicProblem, lang: Language): string {
   return p.editable.find((f) => f.endsWith(EXT[lang])) ?? p.editable[0]!;
 }

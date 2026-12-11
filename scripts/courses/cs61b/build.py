@@ -72,7 +72,7 @@ LECTURES = {
 DISC = {
     1: "Python 复习，欢迎来到 Java", 2: "类、列表、映射、数组与引用", 3: "IntList 与 SLList",
     4: "DLList、默认方法与 AList", 5: "Comparable/Comparator、迭代器与可迭代对象", 6: "渐近分析与并查集",
-    7: "渐近分析（二）", 8: "二叉搜索树、B 树与左倾红黑树", 9: "树的遍历与图", 10: "最短路径与最小生成树",
+    7: "渐近分析 II", 8: "二叉搜索树、B 树与左倾红黑树", 9: "堆与图遍历", 10: "最短路与 MST",
     11: "哈希与字典树", 12: "再谈哈希与字典树", 13: "排序", 14: "排序（二）",
 }
 
@@ -141,11 +141,17 @@ def read(sub, key):
     return gitbook(open(f, encoding="utf8").read()) if os.path.exists(f) else None
 
 
+def read_en(sub, key):
+    """英文原文页（<key>.en.md），和中文页同一套 gitbook() 转换。"""
+    f = os.path.join(HERE, sub, key + ".en.md")
+    return gitbook(open(f, encoding="utf8").read()) if os.path.exists(f) else None
+
+
 def build():
     from practice import PRACTICE
 
     rows = parse()
-    mods, bodies, seen = {}, {}, set()
+    mods, bodies, bodies_en, seen = {}, {}, {}, set()
 
     def module(week):
         if week not in mods:
@@ -158,6 +164,21 @@ def build():
             if body:
                 it["pages"].append({"id": key, "title": title})
                 bodies[key] = body
+                en = read_en(sub, key)
+                if en:
+                    bodies_en[key] = en
+
+    # B 站国内视频源（BV1PkLQ68EPW = 2026 春季讲座搬运，中英字幕；39 个分 P 按课表日期对应各讲，
+    # 第 6 讲缺失，用 2024 春季合集的同讲题分 P 补 BV1itbHzyEA9?p=4）
+    BILI_SP26 = "https://www.bilibili.com/video/BV1PkLQ68EPW"
+    BILI_SP24 = "https://www.bilibili.com/video/BV1itbHzyEA9"
+
+    def bili_video(n):
+        if n <= 5:
+            return L("video", "讲座视频（B 站中英字幕，2026 春季）", f"{BILI_SP26}?p={n}")
+        if n == 6:
+            return L("video", "讲座视频（B 站中英字幕，2024 春季同讲题）", f"{BILI_SP24}?p=4")
+        return L("video", "讲座视频（B 站中英字幕，2026 春季）", f"{BILI_SP26}?p={n - 1}")
 
     for r in rows:
         w = r["week"]
@@ -174,11 +195,18 @@ def build():
                 if body:
                     it["pages"].append({"id": ch, "title": f"教材第 {num} 章" + ("（上）" if ch.endswith("a") else "（下）" if ch.endswith("b") else "")})
                     bodies[ch] = body
+                    en = read_en("book", ch)
+                    if en:
+                        bodies_en[ch] = en
             if not chs:
                 body = read("notes", f"lec{n:02d}")
                 if body:
                     it["pages"].append({"id": f"lec{n:02d}", "title": "讲义"})
                     bodies[f"lec{n:02d}"] = body
+                    en = read_en("notes", f"lec{n:02d}")
+                    if en:
+                        bodies_en[f"lec{n:02d}"] = en
+            it["videos"].append(bili_video(n))
             for url, t in lec["links"]:
                 if "youtu" in url:
                     it["videos"].append(L("video", f"{'附加视频' if t.startswith('Bonus') else '讲座视频'}（官方 YouTube，英文）", url))
@@ -229,25 +257,40 @@ def build():
                               "links": [L("exams", "往年试题汇总（官方）", SITE + "/resources/exam-archive/")], "practice": PRACTICE.get("final", [])})
             add_pages(module(w)[-1], "exams", [("final", "复习与往年试题")])
     out = [mods[k] for k in sorted(mods)]
+    # 期中考试条目：官方课表里 Midterm 1 在第 6 周（CBTF 上机考），Midterm 2 在第 12 周周三晚；
+    # 站内各挂一份「复习与考试指引」页，限时测验见各条目的「开始测验」入口（content/exams/cs61b-*.json）。
+    if 6 in mods:
+        mt1 = {"id": "mt1", "kind": "exam", "title": "期中考试 1", "periods": 3, "pages": [], "videos": [],
+               "links": [L("exams", "往年试题汇总（官方）", SITE + "/resources/exam-archive/")], "practice": PRACTICE.get("mt1", [])}
+        add_pages(mt1, "exams", [("mt1", "复习与考试指引")])
+        mods[6]["items"].insert(0, mt1)
+    if 12 in mods:
+        mt2 = {"id": "mt2", "kind": "exam", "title": "期中考试 2", "periods": 3, "pages": [], "videos": [],
+               "links": [L("exams", "往年试题汇总（官方）", SITE + "/resources/exam-archive/")], "practice": PRACTICE.get("mt2", [])}
+        add_pages(mt2, "exams", [("mt2", "复习与考试指引")])
+        items12 = mods[12]["items"]
+        pos = next((i + 1 for i, it in enumerate(items12) if it["id"] == "lec30"), len(items12))
+        items12.insert(pos, mt2)
     guide = {"id": "guide", "kind": "reading", "title": "开始之前：这门课怎么学", "periods": 1, "pages": [], "videos": [],
              "links": [L("website", "CS61B 2026 春季官网", SITE + "/"), L("repo", "作业起始代码 skeleton-sp26", "https://github.com/Berkeley-CS61B/skeleton-sp26")],
              "practice": []}
     add_pages(guide, ".", [("guide", "学习指南")])
     out.insert(0, {"id": "start", "title": "开始之前", "items": [guide]})
-    return out, bodies
+    return out, bodies, bodies_en
 
 
 def main():
-    mods, bodies = build()
+    mods, bodies, bodies_en = build()
     c = json.load(open(os.path.join(OUT, "course.json"), encoding="utf8"))
     c["title"] = "CS61B：数据结构与算法（Data Structures and Algorithms）"
     c["titleEn"] = "CS61B: Data Structures, Spring 2026"
     c["instructors"] = ["Josh Hug", "Kay Ousterhout"]
-    c["license"] = ("教材、作业与项目说明、讨论课题目 © UC Berkeley CS61B 课程组（Josh Hug、Kay Ousterhout 等），中文翻译 海纳协会，"
-                    "仅供非商业学习使用；课程介绍文字 © csdiy.wiki，MIT 许可")
+    c["license"] = ("教材、作业与项目说明、讨论课题目与解答 © UC Berkeley CS61B 课程组（Josh Hug、Kay Ousterhout 等），"
+                    "中文翻译 海纳协会（非官方翻译，仅供协会内部非商业学习使用，版权归原作者）；课程介绍文字 © csdiy.wiki，MIT 许可")
     c["links"] = [L("website", "网站 · 2026 春季（站内课程内容按这一学期整理）", SITE + "/"),
                   L("textbook", "官方教材 · 2026 春季版（GitHub）", "https://github.com/Berkeley-CS61B/sp26-gitbook"),
                   L("repo", "作业起始代码 · skeleton-sp26", "https://github.com/Berkeley-CS61B/skeleton-sp26"),
+                  L("video", "讲座录像 · B 站中英字幕合集（2026 春季）", "https://www.bilibili.com/video/BV1PkLQ68EPW"),
                   L("video", "讲座录像 · YouTube 播放列表", "https://www.youtube.com/playlist?list=PL8FaHk7qbOD44fDmItR1wrkor8XdfUXC6")] + \
                  [l for l in c["links"] if "datastructur.es" in l["url"] and "sp26" not in l["url"] and "fa26" not in l["url"]]
     c["modules"] = mods
@@ -260,12 +303,17 @@ def main():
                 assert re.fullmatch(r"[a-z0-9-]+", q["id"]), (it["id"], q["id"])
     used = [p["id"] for m in mods for it in m["items"] for p in it["pages"]]
     assert len(used) == len(set(used)) and set(used) == set(bodies), set(used) ^ set(bodies)
+    assert set(bodies_en) <= set(bodies), set(bodies_en) - set(bodies)
     for pid, body in bodies.items():
         open(os.path.join(OUT, pid + ".md"), "w", encoding="utf8").write(body)
+    for pid, body in bodies_en.items():
+        open(os.path.join(OUT, pid + ".en.md"), "w", encoding="utf8").write(body)
     open(os.path.join(OUT, "course.json"), "w", encoding="utf8").write(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
     items = [it for m in mods for it in m["items"]]
+    no_en = [p for p in used if p not in bodies_en]
     print("模块", len(mods), "条目", len(items), "页面", len(used), "练手题", sum(len(it["practice"]) for it in items),
           "无页面条目", [it["id"] for it in items if not it["pages"]])
+    print("英文页覆盖", len(bodies_en), "/", len(used), ("缺：" + ",".join(no_en)) if no_en else "")
 
 
 if __name__ == "__main__":

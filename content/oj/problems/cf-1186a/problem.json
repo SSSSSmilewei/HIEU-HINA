@@ -1,0 +1,203 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1186a",
+  "title": "Vus the Cossack and a Contest",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1186/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n## 题意简述\n\nVus the Cossack举办了一场比赛。这场比赛有$n$个人参加。Vus the Cossack为他们准备了奖品——$m$只笔和$k$个笔记本。问是否每一个人都可以获得至少一支笔和一个笔记本。\n\n### 输入格式\n\n$n,m,k(1≤n,m,k≤100)$。\n\n### 输出格式\n\n如果每个人都可以获得至少一支笔和一个笔记本，请输出Yes，反之输出No。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 8 6\n\n输出：\nYes\n```\n\n**样例 2**\n\n```text\n输入：\n3 9 3\n\n输出：\nYes\n```\n\n**样例 3**\n\n```text\n输入：\n8 5 20\n\n输出：\nNo\n```\n\n### 说明/提示\n\n在第一个样例中，共有 $5$ 名参赛者。哥萨克人有 $8$ 支笔和 $6$ 个笔记本，因此笔和笔记本都够了。\n\n在第二个样例中，共有 $3$ 名参赛者。哥萨克人有 $9$ 支笔和 $3$ 个笔记本。笔绰绰有余，但笔记本刚好只够最少的数量。\n\n在第三个样例中，有 $8$ 名参赛者但只有 $5$ 支笔。由于笔不够，答案是 \"No\"。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 8 6",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "3 9 3",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "8 5 20",
+        "output": "No",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "## Problem Statement\n\nVus the Cossack holds a programming competition, in which $n$ people participate. He decided to award them all with pens and notebooks. It is known that Vus has exactly $m$ pens and $k$ notebooks.\n\nDetermine whether the Cossack can reward all participants, giving each of them at least one pen and at least one notebook.\n\n### Input\n\nThe first line contains three integers $n$, $m$, and $k$ ($1 \\leq n, m, k \\leq 100$) — the number of participants, the number of pens, and the number of notebooks respectively.\n\n### Output\n\nPrint \"Yes\" if it possible to reward all the participants. Otherwise, print \"No\".\n\nYou can print each letter in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 8 6\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n3 9 3\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n8 5 20\n\nOutput:\nNo\n```\n\n### Note\n\nIn the first example, there are $5$ participants. The Cossack has $8$ pens and $6$ notebooks. Therefore, he has enough pens and notebooks.\n\nIn the second example, there are $3$ participants. The Cossack has $9$ pens and $3$ notebooks. He has more than enough pens but only the minimum needed number of notebooks.\n\nIn the third example, there are $8$ participants but only $5$ pens. Since the Cossack does not have enough pens, the answer is \"No\".\n"
+}

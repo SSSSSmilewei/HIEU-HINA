@@ -1,0 +1,85 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc148a",
+  "title": "Round One",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc148/tasks/abc148_a",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n高桥君正在解答一份纸质测验。他顺利地解答到了最后一道题。\n\n这道题是一个有三个选项的选择题，答案是 $1,2,3$ 中的一个。\n\n高桥君通过超能力得知，$A$ 和 $B$ 都不是正确答案。\n\n请输出这道题的正确答案。\n\n### 输入格式\n\n输入以如下格式从标准输入给出。\n\n> $A$ $B$\n\n### 输出格式\n\n请输出正确答案。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n1\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n1\n2\n\n输出：\n3\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $A,B$ 是 $1,2,3$ 中的一个。\n- $A$ 和 $B$ 互不相同。\n\n## 样例解释 1\n\n在 $1,2,3$ 中，既不是 $3$ 也不是 $1$ 的是 $2$。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1\n2",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "3\n1",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Takahashi is solving quizzes. He has easily solved all but the last one.\n\nThe last quiz has three choices: 1, 2, and 3.\n\nWith his supernatural power, Takahashi has found out that the choices A and B are both wrong.\n\nPrint the correct choice for this problem.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA\nB\n\n### Output\n\nPrint the correct choice.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n1\n2\n\nOutput:\n3\n```\n\n### Note\n\n## Constraints\n\n* Each of the numbers A and B is 1, 2, or 3.\n* A and B are different.\n"
+}

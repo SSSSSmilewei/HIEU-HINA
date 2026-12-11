@@ -1,0 +1,120 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61c",
+ "id": "lab07",
+ "title": "实验 7：并行编程（SIMD 与 OpenMP）",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://cs61c.org/fa26/labs/lab07/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61C 课程组（2026 秋季，github.com/61c-teach/fa26-lab-starter）；判题用官方 Venus 模拟器（github.com/kvakil/venus，GPL-3.0）。仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "lab07",
+ "repoDir": "lab/lab07",
+ "intro": "官方实验 7 讲数据级并行（SIMD）和线程级并行（OpenMP），收了 2 道能自动判对的题：\n\n- **练习 1**：在 `ex1.c` 里用 SSE 的 `__m128i` 内联函数实现 `sum_simd` 和 `sum_simd_unrolled`，官方测试 `ex1_test.c`（改编版）判三条求和是否和标量参考一致；\n- **练习 2**：在 `ex2.c` 里用 OpenMP 的 `critical`、`reduction` 和手动归约实现三个并行点积，官方测试 `ex2_test.c`（改编版）判正确性和对朴素版本的 2.5× 加速。\n\n**站内判题对官方测试的改编**（改动逐条写在测试文件顶部的注释里）：练习 1 去掉了官方的两条计时断言（在判题沙箱的 `gcc -O0` 下，标准的 SIMD 写法只有约 1.1× 加速，官方的 2× 门槛会误杀正确解；求和正确性检查全部保留，程序仍然自己打印各版本耗时，可以自己观察加速比）；练习 2 把重复次数从 60 降到 10、线程扫描封顶 16，并设置 `OMP_WAIT_POLICY=passive`（OpenMP 屏障默认自旋等待，会在短短的并行区间里烧光沙箱的 CPU 预算），官方的正确性检查和 2.5× 加速门全部保留。想在本地跑官方原版判分，见官方实验页面。\n\n`openmp_example.c` 是官方的 OpenMP「Hello World」演示，不是题。",
+ "problems": [
+  {
+   "id": "simd-sums",
+   "title": "练习 1：SIMD 条件求和",
+   "titleEn": "Exercise 1: SIMD sums",
+   "statement": "`ex1.c` 里有四个对 65546 个随机整数（0–255）求「大于 127 的元素之和」的函数：`sum` 和 `sum_unrolled` 是官方给好的标量参考（不要改），`sum_simd` 和 `sum_simd_unrolled` 是你要实现的。用 128 位 SSE 向量（`__m128i`，一次处理 4 个 `int`）改写：\n\n```c\n__m128i _127 = _mm_set1_epi32(127);  // 骨架里已备好：每 lane 一个 127\n// 你的循环体：装载 4 个数 → 和 127 比较 → 把符合条件的挑出来 → 累加进向量累加器\n```\n\n`sum_simd_unrolled` 在同一循环里处理 **8 个**元素（两条向量通路），两个函数都要留好**尾部处理**（65546 不是 4 和 8 的倍数）。`sum_simd_unrolled` 开头的 `_127` 只是个提示向量——比较指令是「大于」而不是「大于等于」，想想用它和 `vals[i] >= 128` 的条件怎么对上。\n\n站内判题（改编自官方 `ex1_test.c`）：把你的两个函数和标量参考各跑一遍，**三条和必须完全一致**。官方原版还要求 SIMD 至少比标量快 2×，这一条在站内沙箱上对标准写法不稳定，站内不判（详见上方「站内判题对官方测试的改编」）；程序自己会打印每个版本的耗时，做完可以看看自己的加速比。",
+   "statementEn": "Implement sum_simd and sum_simd_unrolled in ex1.c using 128-bit SSE vectors (__m128i, 4 ints per vector; 8 ints per iteration when unrolled), keeping a tail case for the 65546-element array. The in-site (adapted) official test checks that both SIMD sums exactly match the scalar reference.",
+   "editable": [
+    "ex1.c"
+   ],
+   "focus": {
+    "file": "ex1.c",
+    "symbol": "sum_simd"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "ex1_test.c"
+    ],
+    "cflags": [
+     "-std=c99",
+     "-Wall",
+     "-O0"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "All tests Passed! Correct values were produced."
+     }
+    ],
+    "compare": "contains"
+   },
+   "timeMs": 20000,
+   "memoryMb": 512,
+   "hints": [
+    "先用 `_mm_loadu_si128` 把 4 个 `int` 装进向量，再用 `_mm_cmpgt_epi32` 和 `_127` 比较——注意它是严格大于，刚好对应「大于 127」即「≥ 128」。",
+    "比较得到的是全 1 / 全 0 的掩码向量：用 `_mm_and_si128` 把不符合的元素清成 0，再 `_mm_add_epi32` 累加。循环结束后把累加器的 4 个 lane 存回普通 `int` 数组再求和。",
+    "尾部：`NUM_ELEMS = 65546 = 4×16386 + 2`，主循环 `i + 4 <= NUM_ELEMS` 走到 65544，最后 2 个元素用普通标量代码补上。展开版同理（8 个一组，两套向量累加器）。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 31 讲：数据级并行（SIMD）",
+     "href": "/courses/cs61c/learn/lec31"
+    },
+    {
+     "label": "第 30 讲：并行与性能",
+     "href": "/courses/cs61c/learn/lec30"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  },
+  {
+   "id": "openmp-dotp",
+   "title": "练习 2：OpenMP 并行点积",
+   "titleEn": "Exercise 2: OpenMP dot product",
+   "statement": "`ex2.c` 给了朴素串行点积 `dotp_naive`（不要改），要实现三个并行版本：\n\n1. `dotp_critical`：用 `#pragma omp critical` 保护累加；\n2. `dotp_reduction`：用 `#pragma omp parallel for reduction(+:...)`；\n3. `dotp_manual_reduction`：**不许**用 `reduction` 指令——每个线程先把各自的局部和算进 `local_sum`（`#pragma omp for` 分派工作），再用 `critical` 把局部和合并进全局和。\n\n站内判题（改编自官方 `ex2_test.c`）：三个版本都要和串行结果在 0.001 容差内一致，且最快的 `reduction`、`manual_reduction` 相对单线程朴素版要有官方要求的 2.5× 加速（沙箱有 32 个硬件线程，正确实现通常远超这个数）。`openmp_example.c` 是官方的 OpenMP 演示程序，编译运行看看就能理解线程是怎么启动的。",
+   "statementEn": "Implement dotp_critical, dotp_reduction (with the reduction clause) and dotp_manual_reduction (no reduction clause: per-thread local sums, merged under critical) in ex2.c. The adapted official test checks each against the serial dot product and requires the official 2.5x speedup over the naive single-threaded version.",
+   "editable": [
+    "ex2.c"
+   ],
+   "focus": {
+    "file": "ex2.c",
+    "symbol": "dotp_critical"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "ex2_test.c"
+    ],
+    "cflags": [
+     "-std=gnu99",
+     "-fopenmp"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "Congrats! All dotp tests passed"
+     }
+    ],
+    "compare": "contains"
+   },
+   "timeMs": 20000,
+   "memoryMb": 512,
+   "hints": [
+    "`critical` 版：循环本身放进 `#pragma omp parallel for`，累加那一行单独套 `#pragma omp critical`——注意锁的粒度越细越慢，这是官方测试只扫 1 个线程的原因。",
+    "`reduction` 版：`reduction(+:global_sum)` 会让每个线程拿一个私有初值（0），并行循环结束后 OpenMP 自动按合并规则加回全局变量。",
+    "手动归约：`#pragma omp parallel` 区块里先声明 `local_sum`，用 `#pragma omp for` 让线程瓜分循环，区块末尾用 `#pragma omp critical` 把 `local_sum` 加到 `global_sum`——变量声明在 parallel 区块里面是私有的，这是关键。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 32 讲：线程级并行（OpenMP）",
+     "href": "/courses/cs61c/learn/lec32"
+    },
+    {
+     "label": "第 33 讲：数据竞争与缓存一致性",
+     "href": "/courses/cs61c/learn/lec33"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  }
+ ]
+}

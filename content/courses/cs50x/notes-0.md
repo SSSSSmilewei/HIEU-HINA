@@ -1,5 +1,7 @@
 # 第 0 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 人工智能（AI）正在为计算机科学乃至整个世界带来新的进展和新的兴奋！
@@ -15,14 +17,14 @@
   
   ```
   from openai import OpenAI
-  
+
   client = OpenAI()
-  
+
   response = client.responses.create(
       input="In one sentence, what is CS50?",
       model="gpt-5"
   )
-  
+
   print(response.output_text)
   ```
   
@@ -31,16 +33,16 @@
   
   ```
   from openai import OpenAI
-  
+
   client = OpenAI()
-  
+
   prompt = input("Prompt: ")
-  
+
   response = client.responses.create(
       input=prompt,
       model="gpt-5"
   )
-  
+
   print(response.output_text)
   ```
   
@@ -49,18 +51,18 @@
   
   ```
   from openai import OpenAI
-  
+
   client = OpenAI()
-  
+
   user_prompt = input("Prompt: ")
   system_prompt = "Limit your answer to one sentence. Pretend you're a cat."
-  
+
   response = client.responses.create(
       input=user_prompt,
       instructions=system_prompt,
       model="gpt-5"
   )
-  
+
   print(response.output_text)
   ```
   
@@ -261,7 +263,7 @@
   
   ```
   #include <stdio.h>
-  
+
   int main(void)
   {
     printf("hello, world\n");
@@ -361,7 +363,7 @@
   define meow
   play sound (Meow v) until done
   wait (1) seconds
-  
+
   when green flag clicked
   repeat (3)
   meow

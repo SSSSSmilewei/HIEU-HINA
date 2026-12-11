@@ -1,0 +1,238 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-835a",
+  "title": "Key races",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/835/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n两个男孩决定在网站“Key races”上比拼打字。在比赛中，他们需要输入一段长度为 $s$ 个字符的文本。第一个参赛者输入一个字符需要 $v_1$ 毫秒，Ping 值为 $t_1$ 毫秒。第二个参赛者输入一个字符需要 $v_2$ 毫秒，Ping 值为 $t_2$ 毫秒。\n\n如果连接 Ping（延迟）为 $t$ 毫秒，则比赛过程如下：\n\n1. 比赛开始后恰好 $t$ 毫秒后，参赛者收到需要输入的文本。\n2. 紧接着他便开始输入。\n3. 输入完成全部文本后，恰好 $t$ 毫秒后，网站收到相关信息。\n\n获胜者为其成绩信息最先送达网站的参赛者。如果两位选手的信息同时到达，则判为平局。\n\n给定文本长度以及参赛者的相关信息，判断比赛结果。\n\n### 输入格式\n\n第一行包含五个整数 $s$、$v_1$、$v_2$、$t_1$、$t_2$（$1 \\leq s, v_1, v_2, t_1, t_2 \\leq 1000$），分别表示文本的字符数、第一个参赛者每输入一个字符所需时间、第二个参赛者每输入一个字符所需时间、第一个参赛者的 Ping 和第二个参赛者的 Ping。\n\n### 输出格式\n\n如果第一个参赛者获胜，输出 \"First\"；如果第二个参赛者获胜，输出 \"Second\"；如果平局，输出 \"Friendship\"。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 1 2 1 2\n\n输出：\nFirst\n```\n\n**样例 2**\n\n```text\n输入：\n3 3 1 1 1\n\n输出：\nSecond\n```\n\n**样例 3**\n\n```text\n输入：\n4 5 3 1 5\n\n输出：\nFriendship\n```\n\n### 说明/提示\n\n在第一个样例中，第一个参赛者的信息在 $7$ 毫秒送达，第二个参赛者的信息在 $14$ 毫秒送达，所以第一个参赛者获胜。\n\n在第二个样例中，第一个参赛者的信息在 $11$ 毫秒送达，第二个参赛者的信息在 $5$ 毫秒送达，所以第二个参赛者获胜。\n\n在第三个样例中，两位参赛者的信息均在 $22$ 毫秒送达，所以是平局。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 1 2 1 2",
+        "output": "First",
+        "hidden": false
+      },
+      {
+        "input": "3 3 1 1 1",
+        "output": "Second",
+        "hidden": false
+      },
+      {
+        "input": "4 5 3 1 5",
+        "output": "Friendship",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Two boys decided to compete in text typing on the site \"Key races\". During the competition, they have to type a text consisting of s characters. The first participant types one character in v1 milliseconds and has ping t1 milliseconds. The second participant types one character in v2 milliseconds and has ping t2 milliseconds.\n\nIf connection ping (delay) is t milliseconds, the competition passes for a participant as follows:\n\n1. Exactly after t milliseconds after the start of the competition the participant receives the text to be entered.\n2. Right after that he starts to type it.\n3. Exactly t milliseconds after he ends typing all the text, the site receives information about it.\n\nThe winner is the participant whose information on the success comes earlier. If the information comes from both participants at the same time, it is considered that there is a draw.\n\nGiven the length of the text and the information about participants, determine the result of the game.\n\n### Input\n\nThe first line contains five integers s, v1, v2, t1, t2 (1 ≤ s, v1, v2, t1, t2 ≤ 1000) — the number of characters in the text, the time of typing one character for the first participant, the time of typing one character for the the second participant, the ping of the first participant and the ping of the second participant.\n\n### Output\n\nIf the first participant wins, print \"First\". If the second participant wins, print \"Second\". In case of a draw print \"Friendship\".\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 1 2 1 2\n\nOutput:\nFirst\n```\n\n**Example 2**\n\n```text\nInput:\n3 3 1 1 1\n\nOutput:\nSecond\n```\n\n**Example 3**\n\n```text\nInput:\n4 5 3 1 5\n\nOutput:\nFriendship\n```\n\n### Note\n\nIn the first example, information on the success of the first participant comes in 7 milliseconds, of the second participant — in 14 milliseconds. So, the first wins.\n\nIn the second example, information on the success of the first participant comes in 11 milliseconds, of the second participant — in 5 milliseconds. So, the second wins.\n\nIn the third example, information on the success of the first participant comes in 22 milliseconds, of the second participant — in 22 milliseconds. So, it is be a draw.\n"
+}

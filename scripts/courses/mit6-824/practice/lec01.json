@@ -1,0 +1,47 @@
+[
+  {
+    "id": "q1",
+    "title": "Reduce 何时才能开始调用",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "MapReduce 论文 3.1 节描述了 Reduce 的执行流程：map 任务把缓冲的中间键值对按分区写回本地磁盘，把位置上报 master；master 再把位置转发给 reduce worker。官方思考题问：\n\n> How soon after it receives the first file of intermediate data can a reduce worker start calling the application's Reduce function? Explain your answer.\n\n即：reduce worker 在收到**第一份**中间数据文件之后，多快可以开始调用应用程序的 Reduce 函数？\n\n提示：每个 reduce 任务负责一个分区（partition）——中间键空间按 hash(key) mod R 切成 R 份。\n\n改编自官方思考题（q-mapreduce）。",
+    "options": [
+      "立刻就可以：Reduce 是流式处理，来一个键值对就能处理一个，等数据齐了再算反而浪费。",
+      "必须等它负责的分区的全部中间数据（所有 M 个 map 任务写给该分区的文件）都取齐之后，才能按键排序并对每个键调用 Reduce。",
+      "必须等整个作业的全部 R 个 Reduce 任务都被分配并启动之后，才可以开始调用。",
+      "必须等协调器先在 GFS 上为它创建好最终输出文件之后，才可以开始调用。"
+    ],
+    "answer": 1,
+    "explain": "论文 3.1 节：reduce worker 用 RPC 从各 map worker 的本地磁盘取回数据，等**读完了该分区的全部中间数据（has read all intermediate data）**，才按键排序，然后遍历排序后的数据、对每个唯一键调用一次 Reduce。为什么不能早调用：每个 map 任务都会为 R 个分区各写一份中间文件，所以任何一个键的值都可能散落在全部 M 个 map 任务的输出里；只要还有一份 map 输出没到，某个键的值集就可能不完整。提前调用会把同一个键的值拆成几批、对同一键多次调用 Reduce，结果就错了（比如词频统计会少计）。选项 1 把 Reduce 当成流式阶段，论文里没有这种设计；选项 2、3 提的都不是 Reduce 开始调用的条件。"
+  },
+  {
+    "id": "q2",
+    "title": "等待期间 reduce worker 能先做什么",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "接上一题。在还不能调用 Reduce 的等待期间（即部分 map 任务尚未完成时），reduce worker 已经可以先做什么有用的事？\n\n提示：master 对每个已完成的 map 任务都记录着 R 份中间文件的位置和大小，并且会把新位置**增量地**推送给正在执行的 reduce 任务。\n\n改编自官方思考题（q-mapreduce 的解释部分）。",
+    "options": [
+      "用 RPC 从已经完成的那些 map worker 那里，先把自己分区的中间文件一份份复制（fetch）过来。",
+      "先在 GFS 上把最终输出文件写成空文件占位，等数据到齐再覆盖。",
+      "先自己去读一遍 GFS 上的原始输入数据，做预处理。",
+      "什么都做不了：必须等到全部 M 个 map 任务结束后才有活干。"
+    ],
+    "answer": 0,
+    "explain": "论文 3.1 节第 4、5 步：map 任务周期性把缓冲的键值对按分区写到本地磁盘，位置回报 master；master 把位置转发给 reduce worker；reduce worker 用 RPC 读数据。3.2 节（Master Data Structures）说明 master 为每个已完成的 map 任务保存 R 份中间文件的位置与大小，并把这些信息**增量推送**给持有 reduce 任务的 worker。所以复制可以随 map 的完成逐步进行（流水线），不必等全部 map 结束。但注意**取数据**和**调 Reduce**是两回事：调用必须等数据取齐（见上一题）。其余选项：Reduce 根本不接触原始输入（输入是 map 读的）；输出文件由 Reduce 自己写，谈不上占位。"
+  },
+  {
+    "id": "q3",
+    "title": "worker 完成任务后崩溃怎么办",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "某个 MapReduce worker 完成了分配给它的全部 Map 任务之后崩溃了。协调器（master）如何处理这些**已完成**的 Map 任务？为什么对已完成 Reduce 任务的处理不同？\n\n改编自官方讲义思考题（l01.txt：What if a worker computer crashes?）与 MapReduce 论文 3.3 节。",
+    "options": [
+      "不必重跑：Map 的输出还在协调器的内存缓存里，可以直接恢复。",
+      "该机器上所有任务都要重跑，包括已完成的 Reduce 任务，以防输出已经损坏。",
+      "master 把这些已完成的 Map 任务重置为空闲、在其他机器上重新执行；已完成的 Reduce 任务不必重跑——Map 的输出存放在死掉机器的本地磁盘上、不可再访问，而 Reduce 的输出已经写入全局文件系统 GFS。",
+      "没有别的办法，整个作业只能从头再来一遍。"
+    ],
+    "answer": 2,
+    "explain": "论文 3.3 节 Worker Failure 的原文机制：master 周期性 ping 每个 worker，超时无响应就把该 worker 判为失效，把它**正在执行**的任务和**已完成的 map 任务**都重置为 idle、重新调度；而「已完成（completed）的 reduce 任务不需要重跑，因为它们的输出已经存进全局文件系统」。不对称的原因在于输出存放的位置：Map 输出在失效机器的本地磁盘（随机器一起没了），Reduce 输出在 GFS。Map 任务重跑后，master 还会通知各 reduce worker 改从新位置读取。这与讲义里「Map 输出写本地磁盘、Reduce 输出写 GFS」完全对应。选项 0：协调器不缓存 Map 输出；选项 1：Reduce 输出在 GFS 里好好的，重跑既无必要也不该做；选项 3：讲义明确说了不用从头重跑，只重跑失败的任务。"
+  }
+]

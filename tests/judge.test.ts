@@ -1,7 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { compareEnvFrame, judge, judgeWwpd, mergeFiles, normalizeEnvValue, okLock, sameOutput, type LoadedProblem } from "../judge/src/judge";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { compareEnvFrame, judge, judgeWwpd, mergeFiles, normalizeEnvValue, okLock, sameOutput, sameOutputFloat, type LoadedProblem } from "../judge/src/judge";
 import { loadProblems } from "../judge/src/problems";
 import { GoJudge } from "../judge/src/sandbox";
+import { ExecRequest } from "../src/shared/judge";
 import { Problem, type ProblemInput } from "../src/shared/problem";
 
 /**
@@ -108,8 +111,9 @@ describe.skipIf(!sandboxUp)("在沙箱里判题", () => {
     expect(r.verdict).toBe("AC");
   });
 
-  test("Java 正确解", async () => {
-    const java = "import java.util.*;\npublic class Main { public static void main(String[] x) { Scanner s = new Scanner(System.in); System.out.println(s.nextLong() + s.nextLong()); } }\n";
+  test("Java 正确解（含内部类）", async () => {
+    const java =
+      "import java.util.*;\npublic class Main { static class Adder { long add(long a, long b) { return a + b; } } public static void main(String[] x) { Scanner s = new Scanner(System.in); System.out.println(new Adder().add(s.nextLong(), s.nextLong())); } }\n";
     const r = await submit(aplusb, "java", { "Main.java": java });
     expect(r.verdict).toBe("AC");
   }, 30_000);
@@ -234,4 +238,266 @@ describe.skipIf(!sandboxUp)("在沙箱里判题", () => {
       expect(r.cases[3]!.actual).toBe("这一帧还没有画");
     }, 30_000);
   });
+});
+
+describe.skipIf(!sandboxUp)("JUnit 作业（CS61B 铺开，官方测试判题）", () => {
+  const submit = (p: LoadedProblem, files: Record<string, string>) =>
+    judge(sb, p, { problem: "t", language: "java", files }, "submit");
+
+  /** 用一道站内假想的小题测全链路（不拿真实作业，免得答案进公开仓库） */
+  const calc = lp(
+    { kind: "function", languages: ["java"], editable: ["src/Calc.java"], tests: { kind: "junit", classes: ["CalcTest"] } },
+    {
+      "src/Calc.java": "public class Calc {\n    public static int add(int a, int b) {\n        return a - b; // 故意写错\n    }\n}\n",
+      "tests/CalcTest.java":
+        'import org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport static com.google.common.truth.Truth.assertThat;\n\npublic class CalcTest {\n    @Test\n    @DisplayName("add works")\n    public void addWorks() {\n        assertThat(Calc.add(2, 3)).isEqualTo(5);\n        assertThat(Calc.add(-1, 1)).isEqualTo(0);\n    }\n\n    @Test\n    @DisplayName("add is not subtract")\n    public void addIsNotSubtract() {\n        assertThat(Calc.add(7, 4)).isEqualTo(11);\n    }\n}\n',
+    },
+  );
+
+  test("好解：官方测试逐方法全过", async () => {
+    const r = await submit(calc, { "src/Calc.java": "public class Calc {\n    public static int add(int a, int b) {\n        return a + b;\n    }\n}\n" });
+    expect(r.verdict).toBe("AC");
+    expect(r.total).toBe(2);
+    expect(r.cases.map((c) => c.input)).toEqual(["CalcTest.add works", "CalcTest.add is not subtract"]);
+  }, 60_000);
+
+  test("错解：没修的骨架判 WA，用例名带官方 @DisplayName", async () => {
+    const r = await submit(calc, {});
+    expect(r.verdict).toBe("WA");
+    expect(r.passed).toBe(0);
+    expect(r.cases[0]!.input).toBe("CalcTest.add works");
+    expect(r.cases[0]!.actual).toContain("expected");
+  }, 60_000);
+
+  test("语法错误：判 CE，报错信息来自 javac", async () => {
+    const r = await submit(calc, { "src/Calc.java": "public class Calc { oops" });
+    expect(r.verdict).toBe("CE");
+    expect(r.message).toContain("error");
+  }, 60_000);
+
+  test("按方法筛（类名#方法名）：只跑指定的一个 @Test，用例名带官方 @DisplayName", async () => {
+    const r = await judge(sb, calc, { problem: "t", language: "java", files: { "src/Calc.java": "public class Calc {\n    public static int add(int a, int b) {\n        return a + b;\n    }\n}\n" } }, "submit");
+    const one = await judge(
+      sb,
+      lp({ kind: "function", languages: ["java"], editable: ["src/Calc.java"], tests: { kind: "junit", classes: ["CalcTest#addIsNotSubtract"] } },
+         { "src/Calc.java": "public class Calc { public static int add(int a, int b) { return a + b; } }\n", "tests/CalcTest.java": calc.files["tests/CalcTest.java"]! }),
+      { problem: "t", language: "java", files: {} },
+      "submit",
+    );
+    expect(r.total).toBe(2);
+    expect(one).toMatchObject({ verdict: "AC", passed: 1, total: 1 });
+    expect(one.cases[0]!.input).toBe("CalcTest.add is not subtract");
+  }, 60_000);
+
+  test("站内 CS61B 作业包真的载入了 JUnit 题（拆开后的题号）", () => {
+    const problems = loadProblems(import.meta.dir + "/..");
+    const product = problems.get("cs61b/hw01/product");
+    expect(product?.problem.tests.kind).toBe("junit");
+    expect(product?.files["tests/ArithmeticTest.java"]).toContain("@Test");
+    expect(problems.get("cs61b/hw03/incr-recursive-destructive")?.problem.tests.kind).toBe("junit");
+    const mystery = problems.get("cs61b/hw03/mystery-first-five");
+    expect(mystery?.problem.tests).toMatchObject({ kind: "junit", classes: ["IntListRequiredTests#testFirstFiveNumbers"] });
+  });
+});
+
+/** CS61C 的 RISC-V 汇编题（官方 Venus 模拟器判题）与 C 官方测试题 */
+describe.skipIf(!sandboxUp)("Venus 汇编题（CS61C lab03/04 的判法）", () => {
+  const run = (p: LoadedProblem, files: Record<string, string>, mode: "run" | "submit" = "submit") =>
+    judge(sb, p, { problem: "t", language: "riscv", files }, mode);
+
+  const hello = (code: string) =>
+    lp({ kind: "function", languages: ["riscv"], editable: ["hello.s"], tests: { kind: "venus", entry: "hello.s", output: "42" } }, { "hello.s": code });
+
+  const print42 = ".text\nmain:\n    addi a1 x0 42\n    addi a0 x0 1\n    ecall\n    addi a0 x0 10\n    ecall\n";
+
+  test("正确解：输出一致算 AC；错解判 WA", async () => {
+    expect((await run(hello(print42), {})).verdict).toBe("AC");
+    expect((await run(hello(print42.replace("42", "24")), {})).verdict).toBe("WA");
+  }, 60_000);
+
+  test("「运行」不判对错，带回程序输出", async () => {
+    const r = await run(hello(print42), {}, "run");
+    expect(r.verdict).toBe("AC");
+    expect(r.stdout).toContain("42");
+  }, 60_000);
+
+  test("汇编不过算 CE（Venus 的 AssemblerError）", async () => {
+    expect((await run(hello(".text\nmain:\n    bogus_op x0, x0\n"), {})).verdict).toBe("CE");
+  }, 60_000);
+
+  test("官方调用约定检查器（-cc）：违规判 WA，报告来自 Venus", async () => {
+    const cc = lp(
+      { kind: "fixbug", languages: ["riscv"], editable: ["cc.s"], tests: { kind: "venus", entry: "cc.s", cc: true, output: "ok" } },
+      { "cc.s": ".globl bad\n.text\nmain:\n    jal ra bad\n    li a0 10\n    ecall\nbad:\n    li s0 5\n    jr ra\n" },
+    );
+    const bad = await run(cc, {});
+    expect(bad.verdict).toBe("WA");
+    expect(bad.cases[0]!.message).toContain("[CC Violation]");
+    const good = lp(
+      { kind: "fixbug", languages: ["riscv"], editable: ["cc.s"], tests: { kind: "venus", entry: "cc.s", cc: true, output: "ok" } },
+      { "cc.s": ".globl bad\n.data\nmsg: .asciiz \"ok\"\n.text\nmain:\n    jal ra bad\n    li a0 4\n    la a1 msg\n    ecall\n    li a0 10\n    ecall\nbad:\n    addi sp sp -4\n    sw s0 0(sp)\n    li s0 5\n    lw s0 0(sp)\n    addi sp sp 4\n    jr ra\n" },
+    );
+    expect((await run(good, {})).verdict).toBe("AC");
+  }, 60_000);
+});
+
+describe.skipIf(!sandboxUp)("C 官方测试题（CS61C lab02 的判法）", () => {
+  const submit = (p: LoadedProblem, files: Record<string, string>) =>
+    judge(sb, p, { problem: "t", language: "c", files }, "submit");
+
+  const maxTest = 'extern int max2(int a, int b);\n#include <stdio.h>\nint main() {\n    if (max2(1, 2) != 2 || max2(5, 3) != 5) {\n        printf("max wrong\\n");\n        return 1;\n    }\n    printf("max ok\\n");\n    return 0;\n}\n';
+  const maxProblem = (starter: string) =>
+    lp({ kind: "function", languages: ["c"], editable: ["max.c"], tests: { kind: "ctest", testFiles: ["test_max.c"], cflags: [], cases: [{ input: "", output: "max ok\n" }] } },
+       { "max.c": starter, "test_max.c": maxTest });
+
+  test("好解：官方测试通过；错解：退出码非 0 判 WA；语法错判 CE", async () => {
+    expect((await submit(maxProblem("int max2(int a, int b) { return a > b ? a : b; }\n"), {})).verdict).toBe("AC");
+    const bad = await submit(maxProblem("int max2(int a, int b) { return a; }\n"), {});
+    expect(bad.verdict).toBe("WA");
+    expect(bad.cases[0]!.actual).toBe("max wrong\n");
+    expect((await submit(maxProblem("int max2(int a, int b) { oops }\n"), {})).verdict).toBe("CE");
+  }, 60_000);
+
+  test("cflags 生效：-Werror 把警告拦成编译错误", async () => {
+    const p = lp({ kind: "fixbug", languages: ["c"], editable: ["warn.c"], tests: { kind: "ctest", testFiles: [], cflags: ["-Werror"], cases: [{ input: "", output: "hi\n" }] } },
+                 { "warn.c": "#include <stdio.h>\nint main() {\n    int *p = 3;\n    printf(\"hi\\n\");\n    return 0;\n}\n" });
+    expect((await submit(p, {})).verdict).toBe("CE");
+  }, 60_000);
+
+  test("args 生效：官方命令行参数传给程序（snek 的 --stdin 模式）", async () => {
+    const p = lp({ kind: "function", languages: ["c"], editable: ["echo.c"], tests: { kind: "ctest", testFiles: [], cflags: [], cases: [{ input: "board\n", output: "board\n", args: ["--stdin"] }] } },
+                 { "echo.c": "#include <stdio.h>\n#include <string.h>\nint main(int argc, char **argv) {\n    int use_stdin = 0;\n    for (int i = 1; i < argc; i++) if (strcmp(argv[i], \"--stdin\") == 0) use_stdin = 1;\n    if (!use_stdin) { fprintf(stderr, \"need --stdin\\n\"); return 1; }\n    char line[100];\n    while (fgets(line, sizeof line, stdin)) fputs(line, stdout);\n    return 0;\n}\n" });
+    expect((await submit(p, {})).verdict).toBe("AC");
+  }, 60_000);
+
+  test("contains：累积式官方测试的「通过行」比对", async () => {
+    // 官方测试先跑前面的组、失败就停：能打出这一行说明前面的组都过了
+    const harness = '#include <stdio.h>\n#include <string.h>\nint main(int argc, char **argv) {\n    printf("\\nTesting group one...\\n");\n    if (argc > 1 && strcmp(argv[1], "bad") == 0) { printf("Not all group one tests passed.\\n"); return 0; }\n    printf("All group one tests passed!\\n");\n    printf("\\nTesting group two...\\n");\n    printf("All group two tests passed!\\n");\n    return 0;\n}\n';
+    const p = (bad: string) => lp({ kind: "function", languages: ["c"], editable: ["h.c"], tests: { kind: "ctest", testFiles: [], cflags: [], compare: "contains", cases: [{ input: "", output: "All group two tests passed!", args: bad ? [bad] : [] }] } }, { "h.c": harness });
+    expect((await submit(p(""), {})).verdict).toBe("AC");
+    const r = await submit(p("bad"), {});
+    expect(r.verdict).toBe("WA");
+  }, 60_000);
+
+  test("otest：官方测试脚本，退出码就是判定", async () => {
+    const p = lp({ kind: "project", languages: ["c"], editable: ["run.sh"], tests: { kind: "otest", command: ["/bin/bash", "run.sh"], output: "ALL OK" } },
+                 { "run.sh": "echo ALL OK\n" });
+    expect((await submit(p, { "run.sh": "echo ALL OK\n" })).verdict).toBe("AC");
+    const bad = await submit(p, { "run.sh": "echo something else\nexit 1\n" });
+    expect(bad.verdict).toBe("WA");
+    expect(bad.cases[0]!.actual).toContain("something else");
+  }, 60_000);
+
+  test("站内 CS61C 作业包真的载入了 Venus / ctest 题", () => {
+    const problems = loadProblems(import.meta.dir + "/..") as ReturnType<typeof loadProblems>;
+    const discrete = problems.get("cs61c/lab03/discrete-fn");
+    expect(discrete?.problem.tests).toMatchObject({ kind: "venus", entry: "ex4_discrete_fn_tester.s" });
+    expect(discrete?.files["ex4_discrete_fn_tester.s"]).toContain("output");
+    const checker = problems.get("cs61c/lab04/cc-recursive-s0");
+    expect(checker?.problem.tests).toMatchObject({ kind: "venus", entry: "ex2.s", cc: true });
+    const vec = problems.get("cs61c/lab02/vector");
+    expect(vec?.problem.tests).toMatchObject({ kind: "ctest", testFiles: ["ex7_test_vector.c"] });
+    expect(vec?.files["ex7_test_vector.c"]).toContain("vector_new");
+  });
+
+  test("铺开后的新作业包载入正确（cs61b 全量 + cs61c 两个项目）", () => {
+    const problems = loadProblems(import.meta.dir + "/..") as ReturnType<typeof loadProblems>;
+    // JUnit 按方法筛 + 带包名的测试类
+    expect(problems.get("cs61b/proj0/flow")?.problem.tests).toMatchObject({ kind: "junit", classes: ["TestParticle#testFlow", "TestParticleSimulator#testTickWithFlow", "TestParticleSimulator#testFallingWaterDoesNotFlow"] });
+    expect(problems.get("cs61b/hw08/my-hash-map")?.problem.tests).toMatchObject({ kind: "junit", classes: ["hashmap.TestMyHashMap", "hashmap.TestMyHashMapBuckets"] });
+    expect(problems.get("cs61b/proj4a/ngram-map")?.problem.editable).toEqual(["src/main/NGramMap.java", "src/main/TimeSeries.java"]);
+    // snek：21 个官方集成测试 + 累积式单元测试的通过行 + 排除 snake.c
+    const main = problems.get("cs61c/proj1/main-snake");
+    expect(main?.problem.tests).toMatchObject({ kind: "ctest", testFiles: ["src/snake_utils.c"] });
+    expect((main?.problem.tests as { cases: unknown[] }).cases.length).toBe(21);
+    const unit = problems.get("cs61c/proj1/update-game");
+    expect(unit?.problem.tests).toMatchObject({ kind: "ctest", exclude: ["src/snake.c", "src/game.c"], compare: "contains" });
+    // CS61Classify：官方测试脚本 + 二进制测试数据无损到达判题端。
+    // .bin 若含非 UTF-8 字节则挂 base64: 标记；纯 ASCII 字节（小整数矩阵）往返无损，原样走字符串。
+    expect(problems.get("cs61c/proj2/matmul")?.problem.tests).toMatchObject({ kind: "otest", command: ["python3", "-m", "unittest", "unittests.TestMatmul"], venus: "tools/venus.jar" });
+    expect(problems.get("cs61c/proj2/matmul")?.problem.editable).toEqual(["src/matmul.s", "src/dot.s"]);
+    const rawBin = problems.get("cs61c/proj2/classify")?.files["tests/classify-1/input.bin"] ?? "";
+    const decoded = rawBin.startsWith("base64:") ? Buffer.from(rawBin.slice(7), "base64") : Buffer.from(rawBin, "utf8");
+    expect([...decoded.subarray(0, 12)]).toEqual([3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]);
+    expect(decoded.length).toBe(readFileSync(join(import.meta.dir, "../content/oj/assignments/cs61c/proj2/files/tests/classify-1/input.bin")).length);
+  });
+});
+
+/** 特判（故事 10.2，PRD 决定 33）：实数容差比较、题目自带 testlib checker */
+describe("实数特判的比较", () => {
+  test("数字按绝对/相对容差比较，完全相同的 token 按普通比较，数量不同直接错", () => {
+    expect(sameOutputFloat("1.4142135\n", "1.4142140\n", 1e-6)).toBe(true);
+    expect(sameOutputFloat("1.41\n", "1.42\n", 1e-6)).toBe(false);
+    expect(sameOutputFloat("yes 3.0\n", "yes 3.0000001\n", 1e-6)).toBe(true);
+    expect(sameOutputFloat("1000000000000.5\n", "1000000000000.0\n", 1e-6)).toBe(true);
+    expect(sameOutputFloat("a 1\n", "a 2\n", 1e-6)).toBe(false);
+    expect(sameOutputFloat("1 2\n", "1\n", 1e-6)).toBe(false);
+  });
+
+  test("ExecRequest 拒绝带 shell 元字符或前导 - 的文件名", () => {
+    expect(ExecRequest.safeParse({ language: "go", main: "main.go;id", files: { "main.go;id": "" } }).success).toBe(false);
+    expect(ExecRequest.safeParse({ language: "c", main: "-v", files: { "-v": "" } }).success).toBe(false);
+    expect(ExecRequest.safeParse({ language: "go", main: "main.go", files: { "main.go": "package main" } }).success).toBe(true);
+  });
+});
+
+describe.skipIf(!sandboxUp)("沙箱里跑特判", () => {
+  test("float checker：误差在容差内算 AC，超了算 WA", async () => {
+    const p = lp(
+      { tests: { kind: "io", cases: [{ input: "2\n", output: "1.414214\n" }], compare: "exact", checker: { kind: "float", epsilon: 1e-4 } } },
+      { "main.py": "" },
+    );
+    const ok = await judge(sb, p, { problem: "t", language: "python", files: { "main.py": "import math\nprint(math.sqrt(2))\n" } }, "submit");
+    expect(ok.verdict).toBe("AC");
+    const wrong = await judge(sb, p, { problem: "t", language: "python", files: { "main.py": "print(1.9)\n" } }, "submit");
+    expect(wrong.verdict).toBe("WA");
+  }, 60_000);
+
+  test("testlib checker：题目自带的 checker 特判（普通比较会判错的输出算 AC）", async () => {
+    // 注意：checker 要用 testlib 自己的流（ans / ouf）读文件——testlib 退出时会校验参赛者输出被完整读过，
+    // 直接 ifstream 绕过会被判 _pe（presentation error，退出码 2）。
+    const checker =
+      '#include "testlib.h"\n' +
+      "#include <algorithm>\n#include <cctype>\n#include <string>\n" +
+      "int main(int argc, char* argv[]) {\n" +
+      "    registerTestlibCmd(argc, argv);\n" +
+      "    while (true) {\n" +
+      "        bool ea = ans.seekEof(), eb = ouf.seekEof();\n" +
+      "        if (ea && eb) break;\n" +
+      '        if (ea != eb) quitf(_wa, "token count differs");\n' +
+      "        std::string a = ans.readWord(), b = ouf.readWord();\n" +
+      "        std::transform(a.begin(), a.end(), a.begin(), [](unsigned char c){ return std::tolower(c); });\n" +
+      "        std::transform(b.begin(), b.end(), b.begin(), [](unsigned char c){ return std::tolower(c); });\n" +
+      '        if (a != b) quitf(_wa, "token mismatch");\n' +
+      "    }\n" +
+      '    quitf(_ok, "ok");\n' +
+      "}\n";
+    const p = lp(
+      { tests: { kind: "io", cases: [{ input: "1\n", output: "YES\n" }], compare: "exact", checker: { kind: "testlib", path: "checker.cpp" } } },
+      { "main.py": "", "checker.cpp": checker },
+    );
+    const ok = await judge(sb, p, { problem: "t", language: "python", files: { "main.py": 'print("yEs")\n' } }, "submit");
+    expect(ok.verdict).toBe("AC");
+    const wrong = await judge(sb, p, { problem: "t", language: "python", files: { "main.py": 'print("no")\n' } }, "submit");
+    expect(wrong.verdict).toBe("WA");
+  }, 120_000);
+});
+
+/** 安全：隐藏用例的报错不外泄（2026-12-06 评审实测的泄露口，修后用测试锁死） */
+describe.skipIf(!sandboxUp)("隐藏用例不泄露报错", () => {
+  test("学员程序把隐藏输入打进 stderr 再崩溃，结果里不带回报错", async () => {
+    const p = lp({ tests: { kind: "io", cases: [{ input: "1 2\n", output: "3\n" }, { input: "40 2\n", output: "42\n", hidden: true }] } }, { "main.py": "" });
+    // 公开用例正常过；隐藏用例把输入打进 stderr 再崩溃——旧版会把整串隐藏输入带回给学员
+    const leak = { "main.py": "import sys\nline = sys.stdin.read()\nif line.startswith('40'):\n    print('LEAK:' + line, file=sys.stderr)\n    raise SystemExit(1)\nprint('3')\n" };
+    const r = await judge(sb, p, { problem: "t", language: "python", files: leak }, "submit");
+    expect(r.verdict).toBe("RE");
+    const hidden = r.cases.find((c) => c.hidden);
+    expect(hidden).toBeDefined();
+    expect(hidden!.message).toBeUndefined();
+    expect(JSON.stringify(r)).not.toContain("LEAK:");
+    // 公开用例照常带回输入和实际输出（裁剪只针对隐藏用例）
+    const pub = r.cases[0]!;
+    expect(pub.input).toBe("1 2\n");
+    expect(pub.actual).toBe("3\n");
+  }, 30_000);
 });

@@ -1,0 +1,214 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-151a",
+  "title": "Soft Drinking",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/151/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n这个冬天，Nvodsk 非常寒冷！有 $n$ 个朋友决定购买 $k$ 瓶名为 “Take-It-Light” 的软饮来暖和一下。每瓶饮料有 $l$ 毫升。他们还买了 $c$ 个柠檬，把每个柠檬切成 $d$ 片。之后他们找到了 $p$ 克盐。\n\n每位朋友每次举杯需要 $nl$ 毫升饮料、一片柠檬和 $np$ 克盐。朋友们希望尽可能多地举杯，而且每个人举杯的次数要相同。请问每位朋友最多能举杯多少次？\n\n### 输入格式\n\n第一行包含正整数 $n$、$k$、$l$、$c$、$d$、$p$、$nl$、$np$，数值范围为 $1$ 到 $1000$，各数之间用一个空格隔开。\n\n### 输出格式\n\n输出一个整数，表示每位朋友最多能够举杯的次数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 4 5 10 8 100 3 1\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n5 100 10 1 19 90 4 3\n\n输出：\n3\n```\n\n**样例 3**\n\n```text\n输入：\n10 1000 1000 25 23 1 50 1\n\n输出：\n0\n```\n\n### 说明/提示\n\n关于第一组样例的说明：\n\n朋友们一共有 $4 \\times 5 = 20$ 毫升饮料，能够制作 $20/3=6$ 次举杯。柠檬总共够 $10 \\times 8=80$ 次举杯，盐的话可以制作 $100/1=100$ 次。由于总共有 $3$ 位朋友，所以答案是 $\\min(6,80,100)/3=2$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 4 5 10 8 100 3 1",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "5 100 10 1 19 90 4 3",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "10 1000 1000 25 23 1 50 1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "This winter is so cold in Nvodsk! A group of n friends decided to buy k bottles of a soft drink called \"Take-It-Light\" to warm up a bit. Each bottle has l milliliters of the drink. Also they bought c limes and cut each of them into d slices. After that they found p grams of salt.\n\nTo make a toast, each friend needs nl milliliters of the drink, a slice of lime and np grams of salt. The friends want to make as many toasts as they can, provided they all drink the same amount. How many toasts can each friend make?\n\n### Input\n\nThe first and only line contains positive integers n, k, l, c, d, p, nl, np, not exceeding 1000 and no less than 1. The numbers are separated by exactly one space.\n\n### Output\n\nPrint a single integer — the number of toasts each friend can make.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 4 5 10 8 100 3 1\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5 100 10 1 19 90 4 3\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\n10 1000 1000 25 23 1 50 1\n\nOutput:\n0\n```\n\n### Note\n\nA comment to the first sample:\n\nOverall the friends have 4 * 5 = 20 milliliters of the drink, it is enough to make 20 / 3 = 6 toasts. The limes are enough for 10 * 8 = 80 toasts and the salt is enough for 100 / 1 = 100 toasts. However, there are 3 friends in the group, so the answer is min(6, 80, 100) / 3 = 2.\n"
+}

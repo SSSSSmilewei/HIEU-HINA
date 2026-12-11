@@ -1,0 +1,73 @@
+{
+ "lec18": [
+  {
+   "id": "dbn-explaining-away",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 8 的「The Decaying Sensor」。机器人在一维网格上移动，真实位置为 $L_t$；距离传感器读数为 $S_t$，传感器由独立电池 $B_t$ 供电，电量越低读数越不可靠。动态贝叶斯网络结构为：$L_t$ 只依赖 $L_{t-1}$；$B_t$ 只依赖 $B_{t-1}$；$S_t$ 同时依赖 $L_t$ 和 $B_t$。在没有观测到任何读数时，$L_2$ 与 $B_2$ 是否独立？在观测到 $S_2$ 之后呢？",
+   "options": [
+    "两种情况下都独立",
+    "无观测时独立；观测到 $S_2$ 后不再独立",
+    "无观测时不独立；观测到 $S_2$ 后独立",
+    "两种情况下都不独立"
+   ],
+   "answer": 1,
+   "explain": "无观测时，把 $L_1$、$B_1$ 边缘化之后，$L_2$ 与 $B_2$ 的联合分布可以因式分解，两者独立；$S_2$ 是 $L_2$ 和 $B_2$ 的共同结果（common effect），一旦观测到读数，两者会通过「解释消除」（explaining away）效应相互影响，不再独立。",
+   "origin": "official"
+  },
+  {
+   "id": "particle-zero-weight",
+   "type": "text",
+   "prompt": "在粒子滤波的观测更新中，如果按传感器模型算出的所有粒子的权重之和为 0，算法接下来应该怎么做？（用一句短语回答）",
+   "answer": [
+    "重新初始化所有粒子",
+    "重新初始化全部粒子",
+    "重新初始化粒子",
+    "把所有粒子重新初始化"
+   ],
+   "explain": "权重之和为 0 意味着现有粒子与观测证据完全矛盾，权重分布无法归一化。教科书 8.4 节的观测更新算法规定：此时应把所有粒子重新初始化。",
+   "origin": "review"
+  },
+  {
+   "id": "particle-resample-prob",
+   "type": "choice",
+   "prompt": "粒子滤波中，10 个粒子处于状态 15、13、13、11、17、15、13、12、12、10。观测到证据后，按状态汇总的权重为：状态 10 为 0.02、状态 11 为 0.02、状态 12 为 0.04、状态 13 为 2.4、状态 15 为 0.04、状态 17 为 0.02。把权重归一化后，一个粒子被重采样到状态 13 的概率是多少？（数据改编自教科书 8.4 节）",
+   "options": [
+    "0.24",
+    "0.8",
+    "0.9449",
+    "0.0157"
+   ],
+   "answer": 2,
+   "explain": "所有状态的权重总和为 $0.02+0.02+0.04+2.4+0.04+0.02 = 2.54$，归一化后状态 13 的概率为 $2.4/2.54 \\approx 0.9449$。重采样时每个粒子都独立地按这个归一化分布抽取新状态。",
+   "origin": "review"
+  },
+  {
+   "id": "particle-resample-code",
+   "type": "code",
+   "lang": "python",
+   "title": "粒子重采样",
+   "prompt": "改编自教科书 8.4 节的重采样例子。某气温状态的转移模型把随机数区间划分如下：$r$ 满足 $0 \\le r < 0.1$ 时转移到 14 度，$0.1 \\le r < 0.9$ 时保持 15 度，$0.9 \\le r < 1$ 时转移到 16 度。实现函数 `resample(r)`：给定 $[0, 1)$ 内的随机数 r，返回更新后的温度状态（14、15 或 16）。",
+   "starter": "def resample(r):\n    \"\"\"Return the next temperature state given random number r in [0, 1).\n\n    >>> resample(0.05)\n    14\n    >>> resample(0.467)\n    15\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "区间内采样",
+     "stdin": "resample(0.05)\nresample(0.89)\nresample(0.0)\n",
+     "stdout": "14\n15\n14\n"
+    },
+    {
+     "name": "区间边界",
+     "stdin": "resample(0.1)\nresample(0.9)\n",
+     "stdout": "15\n16\n"
+    },
+    {
+     "name": "教科书中的随机数",
+     "stdin": "resample(0.467)\nresample(0.932)\n",
+     "stdout": "15\n16\n"
+    }
+   ],
+   "solution": "def resample(r):\n    if r < 0.1:\n        return 14\n    elif r < 0.9:\n        return 15\n    else:\n        return 16\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "先判断 r < 0.1 返回 14，再判断 r < 0.9 返回 15，剩下的情况返回 16。",
+   "origin": "review"
+  }
+ ]
+}

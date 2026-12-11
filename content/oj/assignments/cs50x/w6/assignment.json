@@ -1,0 +1,275 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w6",
+  "title": "习题集 6：Python",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/6//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w6-pset",
+  "repoDir": "pset/6",
+  "intro": "",
+  "problems": [
+    {
+      "id": "mario-more",
+      "title": "Mario（Python 版）",
+      "titleEn": "Mario (Sentimental)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "把[习题集 1 的进阶版 Mario](/courses/cs50x/learn/pset-1-mario-more) 用 Python 重写：提示输入 1 到 8 之间的高度，打印两座相邻的金字塔（每行：空格 + `#` + 两个空格 + `#`）。提示语必须是 `Height: `。\n\n站内附带只读的 `cs50.py`（`from cs50 import get_int` 可用，行为与官方库一致），也欢迎直接用 `input()`。\n\n官方原文：[Sentimental Mario (More)](https://cs50.harvard.edu/x/psets/6/mario/more//)。",
+      "statementEn": "Re-implement the more-comfortable Mario pyramid from Problem Set 1 in Python: prompt for a height from 1 to 8 and print two adjacent pyramids (spaces, `#`s, two spaces, `#`s). The prompt must be `Height: `.\n\nA read-only `cs50.py` ships with this assignment (`from cs50 import get_int` works exactly like the official library); using plain `input()` is equally fine.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/6/mario/more/",
+      "editable": [
+        "mario.py"
+      ],
+      "focus": {
+        "file": "mario.py",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "args": [],
+            "input": "4\n",
+            "output": "Height:    #  #\n  ##  ##\n ###  ###\n####  ####\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "8\n",
+            "output": "Height:        #  #\n      ##  ##\n     ###  ###\n    ####  ####\n   #####  #####\n  ######  ######\n #######  #######\n########  ########\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "循环输入：while True 里 get_int，1 <= n <= 8 就 break。",
+        "第 i 行：\" \" * (n - i) + \"#\" * i + \"  \" + \"#\" * i。",
+        "打印用 print()，每行末尾自动换行。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 6 讲：Python",
+          "href": "/courses/cs50x/learn/notes-6"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/6/mario/more/"
+    },
+    {
+      "id": "cash",
+      "title": "Cash（Python 版）",
+      "titleEn": "Cash (Sentimental)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "把[习题集 1 的 Cash](/courses/cs50x/learn/pset-1-cash) 用 Python 重写。注意 Python 版输入的是**美元**（例如 0.50，不是 50 美分）：提示用户输入一个非负浮点数，把它换算成美分后用贪心算法算最少硬币数。提示语必须是 `Change owed: `。\n\n样例：\n\n```text\nChange owed: 0.41\n4\n```\n\n官方原文：[Sentimental Cash](https://cs50.harvard.edu/x/psets/6/cash//)。",
+      "statementEn": "Re-implement Problem Set 1's Cash in Python. Note the Python version takes **dollars** (e.g. 0.50, not 50 cents): prompt for a non-negative float, convert to cents, and compute the minimum number of coins greedily. The prompt must be `Change owed: `.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/6/cash/",
+      "editable": [
+        "cash.py"
+      ],
+      "focus": {
+        "file": "cash.py",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "args": [],
+            "input": "0.41\n",
+            "output": "Change owed: 4\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "0.50\n",
+            "output": "Change owed: 2\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "用 get_float 循环，cents = round(change * 100)，负数就重新提示。",
+        "// 是整除：quarters = cents // 25，再从 cents 里减掉。",
+        "最后把四种硬币数相加打印。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 6 讲：Python",
+          "href": "/courses/cs50x/learn/notes-6"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/6/cash/"
+    },
+    {
+      "id": "readability",
+      "title": "Readability（Python 版）",
+      "titleEn": "Readability (Sentimental)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "把[习题集 2 的 Readability](/courses/cs50x/learn/pset-2-readability) 用 Python 重写：提示输入一段文本，按 Coleman-Liau 公式打印年级（`Grade X` / `Before Grade 1` / `Grade 16+`）。提示语必须是 `Text: `。\n\n官方原文：[Sentimental Readability](https://cs50.harvard.edu/x/psets/6/readability//)。",
+      "statementEn": "Re-implement Problem Set 2's Readability in Python: prompt for text and print the Coleman-Liau grade (`Grade X` / `Before Grade 1` / `Grade 16+`). The prompt must be `Text: `.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/6/readability/",
+      "editable": [
+        "readability.py"
+      ],
+      "focus": {
+        "file": "readability.py",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "args": [],
+            "input": "One fish. Two fish. Red fish. Blue fish.\n",
+            "output": "Text: Before Grade 1\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "Harry Potter was a highly unusual boy in many ways. For one thing, he hated the summer holidays more than any other time of year. For another, he really wanted to do his homework, but was forced to do it in secret, in the dead of the night. And he also happened to be a a wizard.\n",
+            "output": "Text: Grade 4\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "Python 的 str 自带工具：c.isalpha()、text.split()、c in \".!?\"。",
+        "L 和 S 用浮点除法（Python 3 的 / 就是），index = round(0.0588 * L - 0.296 * S - 15.8)。",
+        "round 是银行家舍入，官方 Python 版同样如此，不用担心。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 6 讲：Python",
+          "href": "/courses/cs50x/learn/notes-6"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/6/readability/"
+    },
+    {
+      "id": "dna",
+      "title": "DNA",
+      "titleEn": "DNA",
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "DNA 指纹识别：给定一个 STR 序列文件和一个「姓名 → 各 STR 最长连续重复次数」的 CSV 数据库，找出序列属于谁。在 `dna.py` 中实现：命令行参数是数据库和序列两个文件；先算出序列里每个 STR 的最长连续重复数，再和数据库里每一行比对；找到就打印姓名，找不到打印 `No match`。\n\n起始代码 `dna.py` 已带 `longest_match` 函数和 `main` 的空壳；序列文件（`sequences/1.txt` 到 `20.txt`）和数据库（`databases/small.csv`、`large.csv`）都是官方数据。\n\n站内判题：`__dna_check.py` 是站内的测试脚本，会用全部 20 组官方数据运行你的程序并核对结果。\n\n官方原文：[DNA](https://cs50.harvard.edu/x/psets/6/dna//)。",
+      "statementEn": "DNA profiling: given a DNA sequence file and a CSV database of (name → longest run of each STR), identify to whom the sequence belongs. Implement `dna.py`: the command-line arguments are the database and the sequence; compute the longest run of each STR in the sequence, compare with each database row, print the name on a match or `No match`.\n\nThe starter `dna.py` includes `longest_match` and an empty `main`; the sequence files (`sequences/1.txt`–`20.txt`) and databases (`databases/small.csv`, `large.csv`) are the official data.\n\nGrading: `__dna_check.py` runs your program on all 20 official cases and checks the results.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/6/dna/",
+      "hints": [
+        "sys.argv 检查长度是否为 3；csv.DictReader 读数据库，open().read() 读序列。",
+        "数据库每行：把每个 STR 的 int(row[s]) 和 longest_match 的结果全部对上才算匹配。",
+        "注意 first row 的键：dict(row) 的键就是 STR 名（还有一个 name）。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 6 讲：Python",
+          "href": "/courses/cs50x/learn/notes-6"
+        }
+      ],
+      "editable": [
+        "dna.py"
+      ],
+      "focus": {
+        "file": "dna.py",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "otest",
+        "command": [
+          "python3",
+          "__dna_check.py"
+        ],
+        "output": "PASS (20/20)"
+      },
+      "source": "https://cs50.harvard.edu/x/psets/6/dna/"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=HIANA 预备：go-judge 沙箱（127.0.0.1:5050）
+PartOf=hiana-standby.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=__REPO__
+ExecStart=/usr/bin/docker compose -f judge/docker-compose.yml up -d
+ExecStop=/usr/bin/docker compose -f judge/docker-compose.yml down
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

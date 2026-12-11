@@ -1,0 +1,223 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-510a",
+  "title": "Fox And Snake",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/510/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nFox Ciel 开始学习编程。她的第一个任务是画一只狐狸！但这对初学者来说太难了，于是她决定画一条蛇。\n\n一条蛇是在 $n$ 行 $m$ 列的表格中画出的图案。将第 $r$ 行第 $c$ 列的格子记为 $(r, c)$。蛇的尾巴位于 $(1, 1)$，身体向右延伸到 $(1, m)$，然后向下两行到 $(3, m)$，再向左到 $(3, 1)$，如此反复。\n\n你的任务是帮 Fox Ciel 画出这条蛇：空白格用点号 '.' 表示，蛇的身体格用井号 '#' 填充。\n\n请参考样例测试来理解蛇的图案。\n\n### 输入格式\n\n一行输入两个整数 $n$ 和 $m$，满足 $3 \\leq n, m \\leq 50$。\n\n$n$ 是奇数。\n\n### 输出格式\n\n输出 $n$ 行，每行由 $m$ 个字符组成，不允许有空格。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 3\n\n输出：\n###\n..#\n###\n```\n\n**样例 2**\n\n```text\n输入：\n3 4\n\n输出：\n####\n...#\n####\n```\n\n**样例 3**\n\n```text\n输入：\n5 3\n\n输出：\n###\n..#\n###\n#..\n###\n```\n\n**样例 4**\n\n```text\n输入：\n9 9\n\n输出：\n#########\n........#\n#########\n#........\n#########\n........#\n#########\n#........\n#########\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 3",
+        "output": "###\n..#\n###",
+        "hidden": false
+      },
+      {
+        "input": "3 4",
+        "output": "####\n...#\n####",
+        "hidden": false
+      },
+      {
+        "input": "5 3",
+        "output": "###\n..#\n###\n#..\n###",
+        "hidden": false
+      },
+      {
+        "input": "9 9",
+        "output": "#########\n........#\n#########\n#........\n#########\n........#\n#########\n#........\n#########",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Fox Ciel starts to learn programming. The first task is drawing a fox! However, that turns out to be too hard for a beginner, so she decides to draw a snake instead.\n\nA snake is a pattern on a n by m table. Denote c-th cell of r-th row as (r, c). The tail of the snake is located at (1, 1), then it's body extends to (1, m), then goes down 2 rows to (3, m), then goes left to (3, 1) and so on.\n\nYour task is to draw this snake for Fox Ciel: the empty cells should be represented as dot characters ('.') and the snake cells should be filled with number signs ('#').\n\nConsider sample tests in order to understand the snake pattern.\n\n### Input\n\nThe only line contains two integers: n and m (3 ≤ n, m ≤ 50).\n\nn is an odd number.\n\n### Output\n\nOutput n lines. Each line should contain a string consisting of m characters. Do not output spaces.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 3\n\nOutput:\n###\n..#\n###\n```\n\n**Example 2**\n\n```text\nInput:\n3 4\n\nOutput:\n####\n...#\n####\n```\n\n**Example 3**\n\n```text\nInput:\n5 3\n\nOutput:\n###\n..#\n###\n#..\n###\n```\n\n**Example 4**\n\n```text\nInput:\n9 9\n\nOutput:\n#########\n........#\n#########\n#........\n#########\n........#\n#########\n#........\n#########\n```\n\n### Note\n"
+}

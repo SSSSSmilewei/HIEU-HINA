@@ -37,7 +37,7 @@ interface Ranking {
   mine: Mine | null;
 }
 
-const PART_TEXT = { h: "作业", p: "刷题", r: "项目" } as const;
+const PART_TEXT = { h: "作业", p: "试炼", r: "项目" } as const;
 /** 时间戳 → 北京时间的日期（YYYY-MM-DD） */
 const dayOf = (t: number) => new Date(t + 8 * 3600_000).toISOString().slice(0, 10);
 const BOARD_TEXT: Record<Board, string> = { week: "本周", semester: "本学期", all: "全部时间" };
@@ -54,7 +54,7 @@ export function RankingPage() {
       <header className="stack" style={{ gap: 6 }}>
         <h1 className="h1">综合排行</h1>
         <p className="small sub">
-          把课程作业、刷题和项目三项综合成一个分数。每一项先在同一届里换算到 0 到 100 分（同届中位数记 50 分，做得越多越接近 100），再按年级阶段加权求和：大一上偏重作业，大二起偏重项目。
+          把课程作业、算法试炼和项目三项综合成一个分数。每一项先在同一届里换算到 0 到 100 分（同届中位数记 50 分，做得越多越接近 100），再按年级阶段加权求和：大一上偏重作业，大二起偏重项目。
         </p>
       </header>
 
@@ -143,7 +143,7 @@ export function RankingPage() {
               )}
             </>
           ) : (
-            <p className="small sub">这段时间还没有得分。在作业台提交作业、在刷题区通过题目，或者让管理员登记项目里程碑，都会计入排行。</p>
+            <p className="small sub">这段时间还没有得分。在作业台提交作业、在算法试炼中通过题目，或者让管理员登记项目里程碑，都会计入排行。</p>
           )}
         </section>
       )}
@@ -168,7 +168,7 @@ export function RankingPage() {
                       作业
                     </th>
                     <th scope="col" className="rank-col">
-                      刷题
+                      试炼
                     </th>
                     <th scope="col" className="rank-col">
                       项目
@@ -199,7 +199,7 @@ export function RankingPage() {
         </section>
       )}
       <p className="xsmall sub">
-        计分方法：课程作业按通过的题目计分（实验 1 分、讨论课 0.5 分、作业 2 分，按通过比例；项目每关 3 分；测验按得分率，满分 10 分），作业和项目再按 AI 评判等级乘 1.1、1.0 或 0.9；刷题每道题第一次通过按难度计 1、2、4、8 分；项目分来自管理员登记的里程碑。系数由管理员在后台调整。
+        计分方法：课程作业按通过的题目计分（实验 1 分、讨论课 0.5 分、作业 2 分，按通过比例；项目每关 3 分；测验按得分率，满分 10 分），作业和项目再按 AI 评判等级乘 1.1、1.0 或 0.9；算法试炼每道题第一次通过按难度计 1、2、4、8 分；项目分来自管理员登记的里程碑。系数由管理员在后台调整。
       </p>
     </div>
   );

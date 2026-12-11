@@ -1,0 +1,22 @@
+{
+ "title": "小项目 1：LinkedListDeque61B",
+ "intro": "官方 sp26 的小项目 1 是实现泛型双向链表双端队列 `LinkedListDeque61B<T>`。\n\n**判题测试的来源（如实说明）**：sp26 官方骨架里自带的本地测试 `tests/LinkedListDeque61BTest.java` 是**全注释的模板**——官方的真判分在 Gradescope 自动判分系统上，测试不对外公开。按平台 2026-12-06 的决定，站内回退使用 **sp24 学期官方公开的 `PreconditionTest`**（Berkeley-CS61B/skeleton-sp24 的 proj1a）判题，它是 4 个官方结构检查用例：泛型与内部类结构、严格双向链接拓扑、除节点和基本类型外无其他字段、只有无参构造。功能行为（加、删、取对不对）官方公开测试覆盖不到，请配合 sp26 官方测试模板里注释掉的示例断言（文件在 `tests/` 里可读）自己补测试验证；站内另有三级提示和 AI 助教帮助把关。\n\n站内按官方要求提供最小桩 `src/LinkedListDeque61B.java`（标注「站内脚手架」）：官方要求学员从零创建这个文件，站内在桩上实现即可。",
+ "problems": [
+  {
+   "id": "linked-list-deque",
+   "title": "实现 LinkedListDeque61B",
+   "titleEn": "LinkedListDeque61B",
+   "statement": "按官方 sp26 项目说明实现 `src/LinkedListDeque61B.java`：一个泛型双向链表双端队列，实现 `Deque61B<T>` 接口（`src/Deque61B.java`，含 `getFirst`、`getLast` 在内共 12 个方法）。官方硬性要求：\n\n- 必须是**泛型**类，一个类型参数；\n- 必须有**恰好一个内部类**（节点类），内部类不能再有类型参数，节点存放数据的字段必须是外层类的泛型类型（不能是 `Object`）；\n- 必须是**严格双向链接**的拓扑：节点类里恰好两个指向本节点类型的字段（前驱和后继）、恰好一个存放数据的字段；\n- 除了节点和基本类型（如 `int size`）之外，**不允许有其他字段**；\n- 只能有一个**无参构造函数**。\n\n以上前五条就是 sp24 官方 `PreconditionTest` 的 4 个测试用例检查的内容（站内判题就跑它们）；功能正确性请对着官方测试模板里注释的示例断言（`addFirst`/`addLast`/`toList` 等）自查。推荐用**循环哨兵**（circular sentinel）结构。官方原文：*In this project, you will create a package and class implementing a double-ended queue… LinkedListDeque61B must be implemented with a circular sentinel…*\n\n官方说明里还要求：`get(int index)` 用迭代实现，`getRecursive(int index)` 用递归实现，两者都在越界时返回 `null`；加、删操作的运行时间不能和数组大小成比例（不能每次遍历全表）。",
+   "statementEn": "Following the official sp26 project spec, implement `src/LinkedListDeque61B.java`: a generic doubly-linked-list double-ended queue implementing the `Deque61B<T>` interface (`src/Deque61B.java`, 12 methods in total, including `getFirst` and `getLast`). Official hard requirements:\n\n- it must be a **generic** class with one type parameter;\n- it must have **exactly one inner class** (the node class); the inner class must not carry its own type parameters, and the node's data-holding field must be of the outer class's generic type (not `Object`);\n- it must have a **strictly doubly-linked** topology: the node class has exactly two fields pointing to the node type (predecessor and successor) and exactly one field holding data;\n- besides nodes and primitives (e.g. `int size`), **no other fields are allowed**;\n- there may only be a single **zero-argument constructor**.\n\nThe five requirements above are exactly what the 4 test cases of the official sp24 `PreconditionTest` check (the in-station judging runs exactly those); for functional correctness, self-check against the commented example assertions in the official test template (`addFirst`/`addLast`/`toList` and so on). A **circular sentinel** structure is recommended. Official text: *In this project, you will create a package and class implementing a double-ended queue… LinkedListDeque61B must be implemented with a circular sentinel…*\n\nThe official spec further requires: `get(int index)` iteratively and `getRecursive(int index)` recursively, both returning `null` on out-of-bounds indices; add and remove operations must not take time proportional to the size of the deque (no traversing the whole list on every operation).",
+   "hints": [
+    "先搭结构再写功能：内部类 Node 写成「非静态、不带类型参数」的嵌套类，字段是 `T item` 和两个 `Node`（prev、next）；外部类只留 `Node sentinel` 和 `int size`（都是允许的字段）。结构对了，官方 4 个结构测试就绿了。",
+    "循环哨兵：`sentinel.next` 是第一个元素，`sentinel.prev` 是最后一个元素，最后一个元素的 `next` 回到 `sentinel`。加在头：新建节点接到 `sentinel.next` 之前；删在头：把 `sentinel.next` 摘掉、把它的 next 接回哨兵，别忘了减 size 和返回值。",
+    "get/getRecursive：越界（index < 0 或 >= size）返回 null。迭代版沿 sentinel.next 走 index 步；递归版把「从哨兵走」包一层私有递归方法，每递归一层 index 减一、指针后移。getFirst/getLast 直接取 sentinel.next.item / sentinel.prev.item，空表返回 null。"
+   ],
+   "knowledge": [
+    {"label": "第 6 讲：SLList、嵌套类与哨兵节点", "href": "/courses/cs61b/learn/lec06"},
+    {"label": "第 7 讲：DLList 与基础 AList", "href": "/courses/cs61b/learn/lec07"}
+   ]
+  }
+ ]
+}

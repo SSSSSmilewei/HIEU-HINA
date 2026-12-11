@@ -1,0 +1,278 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-501a",
+  "title": "Contest",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/501/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nMisha 和 Vasya 参加了一场 Codeforces 比赛。不幸的是，他们各自只做出了一个题目，不过都在第一次提交时就成功通过了。Misha 做出的题目价值 $a$ 分，Vasya 做出的题目价值 $b$ 分。此外，Misha 在比赛开始 $c$ 分钟后提交了他做的题目，Vasya 在比赛开始 $d$ 分钟后提交了他做的题目。如你所知，在 Codeforces 上，题目的分值会随着比赛进行而减少。也就是说，如果你在比赛开始 $t$ 分钟后提交一个价值 $p$ 分的题目，那么你可以获得的分数是 $\\max\\left(0.3 \\times p, p - \\frac{p}{250} \\times t\\right)$。\n\nMisha 和 Vasya 正在争论究竟谁得分更高。请你帮助他们找出真相。\n\n### 输入格式\n\n第一行包含四个整数 $a$、$b$、$c$、$d$，其中 $250 \\leq a, b \\leq 3500$，$0 \\leq c, d \\leq 180$。\n\n保证 $a$ 和 $b$ 都能被 $250$ 整除（就像真实的 Codeforces 比赛一样）。\n\n### 输出格式\n\n输出一行：\n\n如果 Misha 得分比 Vasya 高，输出 \"Misha\"（不带引号）。\n\n如果 Vasya 得分比 Misha 高，输出 \"Vasya\"（不带引号）。\n\n如果两人得分相同，输出 \"Tie\"（不带引号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n500 1000 20 30\n\n输出：\nVasya\n```\n\n**样例 2**\n\n```text\n输入：\n1000 1000 1 1\n\n输出：\nTie\n```\n\n**样例 3**\n\n```text\n输入：\n1500 1000 176 177\n\n输出：\nMisha\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "500 1000 20 30",
+        "output": "Vasya",
+        "hidden": false
+      },
+      {
+        "input": "1000 1000 1 1",
+        "output": "Tie",
+        "hidden": false
+      },
+      {
+        "input": "1500 1000 176 177",
+        "output": "Misha",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Misha and Vasya participated in a Codeforces contest. Unfortunately, each of them solved only one problem, though successfully submitted it at the first attempt. Misha solved the problem that costs a points and Vasya solved the problem that costs b points. Besides, Misha submitted the problem c minutes after the contest started and Vasya submitted the problem d minutes after the contest started. As you know, on Codeforces the cost of a problem reduces as a round continues. That is, if you submit a problem that costs p points t minutes after the contest started, you get $$\\max \\left( \\frac{3p}{10}, p - \\frac{p}{250} \\times t \\right)$$ points.\n\nMisha and Vasya are having an argument trying to find out who got more points. Help them to find out the truth.\n\n### Input\n\nThe first line contains four integers a, b, c, d (250 ≤ a, b ≤ 3500, 0 ≤ c, d ≤ 180).\n\nIt is guaranteed that numbers a and b are divisible by 250 (just like on any real Codeforces round).\n\n### Output\n\nOutput on a single line:\n\n\"Misha\" (without the quotes), if Misha got more points than Vasya.\n\n\"Vasya\" (without the quotes), if Vasya got more points than Misha.\n\n\"Tie\" (without the quotes), if both of them got the same number of points.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n500 1000 20 30\n\nOutput:\nVasya\n```\n\n**Example 2**\n\n```text\nInput:\n1000 1000 1 1\n\nOutput:\nTie\n```\n\n**Example 3**\n\n```text\nInput:\n1500 1000 176 177\n\nOutput:\nMisha\n```\n\n### Note\n"
+}

@@ -1,0 +1,218 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-451a",
+  "title": "Game With Sticks",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/451/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在 IOI 2014 上获得金牌和银牌后，Akshat 与 Malvika 想要娱乐一下。现在他们正在一张由 $n$ 根水平木棍和 $m$ 根竖直木棍组成的网格上玩游戏。\n\n交点是指由一根水平木棍和一根竖直木棍交汇而成的点。\n\n在下图所示的网格中，$n=3$，$m=3$。总共有 $n + m = 6$ 根木棍（红色为水平木棍，绿色为竖直木棍）。共有 $n \\cdot m = 9$ 个交点，编号从 $1$ 到 $9$。\n\n![](/oj/assets/cf-451a/cbc5d0edc78b.png)\n\n游戏的规则非常简单。两名玩家轮流行动。Akshat 获得金牌，因此由他先手。在他的回合，玩家必须选择任意一个尚未被移除的交点，并从网格上移除所有经过该点的木棍。若在某名玩家的回合中，他无法选择任何交点（即网格上已无交点），则该玩家输掉游戏。\n\n假设两位玩家都采取最优策略。请你判断谁将会获胜。\n\n### 输入格式\n\n输入的第一行为两个用空格分隔的整数 $n$ 和 $m$（$1 \\leq n, m \\leq 100$）。\n\n### 输出格式\n\n输出一行，内容为 \"Akshat\" 或 \"Malvika\"（不含引号），表示该游戏的获胜者。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 2\n\n输出：\nMalvika\n```\n\n**样例 2**\n\n```text\n输入：\n2 3\n\n输出：\nMalvika\n```\n\n**样例 3**\n\n```text\n输入：\n3 3\n\n输出：\nAkshat\n```\n\n### 说明/提示\n\n样例一的解释：\n\n网格上有 $4$ 个交点，编号为 $1$ 至 $4$。\n\n![](/oj/assets/cf-451a/aa21e1fa07ce.png)\n\n如果 Akshat 选择交点 $1$，那么他会移除两根木棍（$1-2$ 和 $1-3$）。此时网格如下所示。\n\n![](/oj/assets/cf-451a/40dc4bc05ead.png)\n\n现在只剩下一个交点（即 $4$）。Malvika 必须选择该交点并移除仅剩的两根木棍。她走完后，网格将变为空。\n\n在空网格上，Akshat 无法继续行动，因此他输掉比赛。\n\n由于网格上的所有 $4$ 个交点完全等价，无论 Akshat 选择哪一个交点，他都会输掉比赛。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 2",
+        "output": "Malvika",
+        "hidden": false
+      },
+      {
+        "input": "2 3",
+        "output": "Malvika",
+        "hidden": false
+      },
+      {
+        "input": "3 3",
+        "output": "Akshat",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "After winning gold and silver in IOI 2014, Akshat and Malvika want to have some fun. Now they are playing a game on a grid made of n horizontal and m vertical sticks.\n\nAn intersection point is any point on the grid which is formed by the intersection of one horizontal stick and one vertical stick.\n\nIn the grid shown below, n = 3 and m = 3. There are n + m = 6 sticks in total (horizontal sticks are shown in red and vertical sticks are shown in green). There are n·m = 9 intersection points, numbered from 1 to 9.\n\nThe rules of the game are very simple. The players move in turns. Akshat won gold, so he makes the first move. During his/her move, a player must choose any remaining intersection point and remove from the grid all sticks which pass through this point. A player will lose the game if he/she cannot make a move (i.e. there are no intersection points remaining on the grid at his/her move).\n\nAssume that both players play optimally. Who will win the game?\n\n### Input\n\nThe first line of input contains two space-separated integers, n and m (1 ≤ n, m ≤ 100).\n\n### Output\n\nPrint a single line containing \"Akshat\" or \"Malvika\" (without the quotes), depending on the winner of the game.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2\n\nOutput:\nMalvika\n```\n\n**Example 2**\n\n```text\nInput:\n2 3\n\nOutput:\nMalvika\n```\n\n**Example 3**\n\n```text\nInput:\n3 3\n\nOutput:\nAkshat\n```\n\n### Note\n\nExplanation of the first sample:\n\nThe grid has four intersection points, numbered from 1 to 4.\n\nIf Akshat chooses intersection point 1, then he will remove two sticks (1 - 2 and 1 - 3). The resulting grid will look like this.\n\nNow there is only one remaining intersection point (i.e. 4). Malvika must choose it and remove both remaining sticks. After her move the grid will be empty.\n\nIn the empty grid, Akshat cannot make any move, hence he will lose.\n\nSince all 4 intersection points of the grid are equivalent, Akshat will lose no matter which one he picks.\n"
+}

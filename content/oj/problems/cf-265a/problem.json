@@ -1,0 +1,173 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-265a",
+  "title": "Colorful Stones (Simplified Edition)",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/265/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n有一串彩色石头，每块石头的颜色为红、绿或蓝中的一种。给定一个字符串 $s$，第 $i$ 个（从 1 开始）字符表示第 $i$ 块石头的颜色。如果字符为 \"R\"、\"G\" 或 \"B\"，则对应石头为红色、绿色或蓝色。\n\n一开始，松鼠 Liss 站在第一块石头上。你需要进行一系列操作，每次操作有三种类型，分别为 \"RED\"、\"GREEN\" 或 \"BLUE\"。每次执行指令 $c$ 时，如果 Liss 当前所站石头的颜色为 $c$，Liss 会向前移动一块石头，否则保持不动。\n\n给定一个字符串 $t$，其长度表示指令的数量，第 $i$ 个字符表示第 $i$ 条指令。\n\n请计算所有指令执行完毕后，Liss 所在石头的最终编号（从 1 开始），并输出该编号。保证 Liss 不会移出这串石头范围。\n\n### 输入格式\n\n输入包含两行：\n\n第一行：字符串 $s$（$1\\leq |s|\\leq 50$），表示石头序列。\n\n第二行：字符串 $t$（$1\\leq |t|\\leq 50$），表示指令序列。\n\n两个字符串的每个字符都是 \"R\"、\"G\" 或 \"B\" 中的一个。保证 Liss 不会移出石头序列的范围。\n\n### 输出格式\n\n输出 Liss 最终所在石头的编号（从 1 开始），占一行。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nRGB\nRRR\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\nRRRBGBRBBB\nBBBRR\n\n输出：\n3\n```\n\n**样例 3**\n\n```text\n输入：\nBRRBGBRGRBGRGRRGGBGBGBRGBRGRGGGRBRRRBRBBBGRRRGGBBB\nBBRBGGRGRGBBBRBGRBRBBBBRBRRRBGBBGBBRRBBGGRBRRBRGRB\n\n输出：\n15\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "RGB\nRRR",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "RRRBGBRBBB\nBBBRR",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "BRRBGBRGRBGRGRRGGBGBGBRGBRGRGGGRBRRRBRBBBGRRRGGBBB\nBBRBGGRGRGBBBRBGRBRBBBBRBRRRBGBBGBBRRBBGGRBRRBRGRB",
+        "output": "15",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "There is a sequence of colorful stones. The color of each stone is one of red, green, or blue. You are given a string s. The i-th (1-based) character of s represents the color of the i-th stone. If the character is \"R\", \"G\", or \"B\", the color of the corresponding stone is red, green, or blue, respectively.\n\nInitially Squirrel Liss is standing on the first stone. You perform instructions one or more times.\n\nEach instruction is one of the three types: \"RED\", \"GREEN\", or \"BLUE\". After an instruction c, if Liss is standing on a stone whose colors is c, Liss will move one stone forward, else she will not move.\n\nYou are given a string t. The number of instructions is equal to the length of t, and the i-th character of t represents the i-th instruction.\n\nCalculate the final position of Liss (the number of the stone she is going to stand on in the end) after performing all the instructions, and print its 1-based position. It is guaranteed that Liss don't move out of the sequence.\n\n### Input\n\nThe input contains two lines. The first line contains the string s (1 ≤ |s| ≤ 50). The second line contains the string t (1 ≤ |t| ≤ 50). The characters of each string will be one of \"R\", \"G\", or \"B\". It is guaranteed that Liss don't move out of the sequence.\n\n### Output\n\nPrint the final 1-based position of Liss in a single line.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nRGB\nRRR\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\nRRRBGBRBBB\nBBBRR\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\nBRRBGBRGRBGRGRRGGBGBGBRGBRGRGGGRBRRRBRBBBGRRRGGBBB\nBBRBGGRGRGBBBRBGRBRBBBBRBRRRBGBBGBBRRBBGGRBRRBRGRB\n\nOutput:\n15\n```\n\n### Note\n"
+}

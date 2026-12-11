@@ -1,0 +1,211 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs336",
+  "id": "a4-data",
+  "title": "作业 4：Data——去重与质量过滤",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://github.com/stanford-cs336/assignment4",
+  "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a4",
+  "repoDir": "assignment/a4",
+  "intro": "对应官方 Assignment 4「Data」的核心算法：精确去重、MinHash 近似去重与 Gopher 式质量过滤（官方用真实 Common Crawl 转储，站内改为小规模确定性语料，算法不变）。\n\n见[讲义 14：数据二](/courses/cs336/learn/data-2)。全部输出为**整数与索引**，按逐字节精确比较。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "exact-dedup",
+      "title": "第 1 题：精确去重（规范化后完全相同）",
+      "titleEn": "Task 1: Exact Deduplication (After Normalization)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "statement": "实现文档级精确去重（官方 Assignment 4 的 exact dedup 阶段，见[讲义 14：数据二](/courses/cs336/learn/data-2)）。\n\n**输入**：\n\n- 第 1 行：`M` —— 文档数；\n- 接下来 `M` 行：每行一个文档（可能含空格；行内不会再有换行）。\n\n**规则**：先归一化——转小写、把连续空白（空格/制表符）压成单个空格、去首尾空白；归一化后完全相同的文档算重复，**只保留最早出现的那篇**。\n\n**输出**：\n\n- 第 1 行：保留下来的文档序号（1 基，按输入顺序，空格分隔）；\n- 第 2 行：被去掉的文档数。",
+      "statementEn": "Implement document-level exact deduplication (the exact-dedup stage of the official Assignment 4; see [Lecture 14: Data II](/courses/cs336/learn/data-2)).\n\n**Input**:\n\n- Line 1: `M` — number of documents;\n- Next `M` lines: one document per line (may contain spaces; no embedded newlines).\n\n**Rule**: normalize first — lowercase, collapse consecutive whitespace (spaces/tabs) into single spaces, strip leading/trailing whitespace; documents with identical normalized text are duplicates and **only the earliest occurrence is kept**.\n\n**Output**:\n\n- Line 1: indices of kept documents (1-based, in input order, space-separated);\n- Line 2: number of removed documents.",
+      "editable": [
+        "dedup.py"
+      ],
+      "focus": {
+        "file": "dedup.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5\nThe quick brown fox\nthe quick   brown fox\nA second document\nTHE QUICK BROWN FOX\nanother one\n",
+            "output": "1 3 5\n2\n",
+            "hidden": false
+          },
+          {
+            "input": "3\nhello world\nhello\tworld\nHELLO  WORLD\n",
+            "output": "1\n2\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 14：数据二（过滤与去重）",
+          "href": "/courses/cs336/learn/data-2"
+        }
+      ],
+      "hints": [
+        "归一化一行搞定：\" \".join(text.lower().split()) 顺带把首尾空白也去了。",
+        "用字典存「归一化文本 → 首次出现的下标」，遍历一遍就能判定。",
+        "输出是 1 基序号；M 个全保留时第二行输出 0。"
+      ],
+      "tags": [
+        "去重",
+        "数据工程",
+        "预处理"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "minhash-dedup",
+      "title": "第 2 题：MinHash 近似去重",
+      "titleEn": "Task 2: MinHash Approximate Deduplication",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "实现 MinHash 签名 + 相似度去重（官方 Assignment 4 的 fuzzy dedup 核心，见[讲义 14：数据二](/courses/cs336/learn/data-2)）。\n\n**输入**：\n\n- 第 1 行：`M K` —— 文档数、哈希函数个数；第 2 行：`tau` —— 相似度阈值（保留 2 位小数的浮点数）；\n- 接下来 `M` 行：每行一个文档（空格分隔的词）；\n- 再 `K` 行：每行 `a b` 两个整数，定义哈希 $h(w) = (a \\cdot \\text{id}(w) + b) \\bmod 1000003$。\n\n**规则**：\n\n- 词表 = 全部文档出现过的词**排序去重**后的序列，词 `id` 是它的 0 基下标；\n- 每篇文档的签名：第 $i$ 个分量 $= \\min_{w \\in \\text{doc}} (a_i \\cdot \\text{id}(w) + b_i) \\bmod P$（$P = 1000003$，文档内词先去重）；\n- 两篇文档的相似度 = 签名中相等分量的比例；**从左到右**扫描，与任一已保留文档相似度 $\\ge \\tau$ 者判为重复（删除），否则保留。\n\n**输出**：第 1 行保留文档的 1 基序号（空格分隔）；第 2 行删除数。",
+      "statementEn": "Implement MinHash signatures and similarity-based deduplication (the core of fuzzy dedup in the official Assignment 4; see [Lecture 14: Data II](/courses/cs336/learn/data-2)).\n\n**Input**:\n\n- Line 1: `M K` — number of documents, number of hash functions; line 2: `tau` — similarity threshold (a float);\n- Next `M` lines: one document per line (space-separated words);\n- Then `K` lines: `a b` each, defining $h(w) = (a \\cdot \\text{id}(w) + b) \\bmod 1000003$.\n\n**Rules**:\n\n- The vocabulary is the sorted set of all words across documents; a word's `id` is its 0-based index;\n- A document's signature: component $i$ equals $\\min_{w \\in \\text{doc}} (a_i \\cdot \\text{id}(w) + b_i) \\bmod P$ ($P = 1000003$; deduplicate words within a document first);\n- Similarity of two documents = the fraction of equal signature components; scan **left to right**: a document whose similarity to any kept document is $\\ge \\tau$ is a duplicate (removed), otherwise it is kept.\n\n**Output**: line 1 holds the 1-based indices of kept documents (space-separated); line 2 the removal count.",
+      "editable": [
+        "minhash.py"
+      ],
+      "focus": {
+        "file": "minhash.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 3\n0.60\nthe cat sat on the mat\ncat dog bird fish\nthe cat sat on a mat\ncar bus train plane\n7 11\n3 5\n13 2\n",
+            "output": "1 2 3 4\n0\n",
+            "hidden": false
+          },
+          {
+            "input": "3 2\n0.50\napple banana cherry\napple banana durian\nkiwi lime mango\n5 1\n2 9\n",
+            "output": "1 3\n1\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 14：数据二（过滤与去重）",
+          "href": "/courses/cs336/learn/data-2"
+        },
+        {
+          "label": "MinHash / LSH 讲义（MMDS ch.3）"
+        }
+      ],
+      "hints": [
+        "词表必须排序去重后再编号，否则 id 不唯一。",
+        "签名是「每个哈希函数对整篇文档取最小」，先循环哈希、再循环词。",
+        "比较是与「所有已保留文档」比，只要撞上一个超过阈值就算重复——注意是贪心从左到右，不是传递闭包。"
+      ],
+      "tags": [
+        "minhash",
+        "近似去重",
+        "数据工程"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "quality-filter",
+      "title": "第 3 题：Gopher 式质量过滤",
+      "titleEn": "Task 3: Gopher-Style Quality Filtering",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现规则式质量过滤器（官方 Assignment 4 的 quality filtering，Gopher 规则的简化版，见[讲义 14：数据二](/courses/cs336/learn/data-2)）。\n\n**输入**：\n\n- 第 1 行：`M wmin wmax lmin lmax alpha` —— `M` 篇文档与四条阈值（`lmin`、`lmax`、`alpha` 是小数）；\n- 接下来 `M` 行：每行一篇文档（空格分隔的词）。\n\n**三条规则**（全部满足才保留；边界闭区间）：\n\n1. 词数在 $[w_{\\min}, w_{\\max}]$ 内；\n2. 平均词长（所有词的字符数均值）在 $[l_{\\min}, l_{\\max}]$ 内；\n3. 纯字母词（只含英文字母，`str.isalpha` 口径）的比例 $\\ge \\alpha$。\n\n**输出**：第 1 行保留文档的 1 基序号（空格分隔）；第 2 行过滤掉的文档数。",
+      "statementEn": "Implement rule-based quality filtering (the quality-filtering stage of the official Assignment 4 — a simplified Gopher ruleset; see [Lecture 14: Data II](/courses/cs336/learn/data-2)).\n\n**Input**:\n\n- Line 1: `M wmin wmax lmin lmax alpha` — `M` documents and four thresholds (`lmin`, `lmax`, `alpha` are decimals);\n- Next `M` lines: one document per line (space-separated words).\n\n**Three rules** (keep a document only if all hold; bounds are inclusive):\n\n1. word count within $[w_{\\min}, w_{\\max}]$;\n2. mean word length (average number of characters per word) within $[l_{\\min}, l_{\\max}]$;\n3. fraction of purely alphabetic words (English letters only, per `str.isalpha`) $\\ge \\alpha$.\n\n**Output**: line 1 holds the 1-based indices of kept documents (space-separated); line 2 the filtered count.",
+      "editable": [
+        "quality.py"
+      ],
+      "focus": {
+        "file": "quality.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 3 10 2.0 8.0 0.5\nthe cat sat on mat\nok 123 the a b\nword word word\nxy\n",
+            "output": "1 2 3\n1\n",
+            "hidden": false
+          },
+          {
+            "input": "3 2 6 1.5 5.0 0.8\nhello world\nhi there friend now\na1 b2 c3 d4\n",
+            "output": "1 2\n1\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 14：数据二（过滤与去重）",
+          "href": "/courses/cs336/learn/data-2"
+        },
+        {
+          "label": "讲义 13：数据一（来源与数据集）",
+          "href": "/courses/cs336/learn/data-1"
+        }
+      ],
+      "hints": [
+        "三个统计量一次循环里都算得出：词数、字符总数、纯字母词计数。",
+        "注意 isalpha 对带数字/标点的词为 False（如 web-scale）。",
+        "阈值判断都是闭的：恰好等于边界也算满足。"
+      ],
+      "tags": [
+        "质量过滤",
+        "数据工程",
+        "gopher"
+      ]
+    }
+  ]
+}

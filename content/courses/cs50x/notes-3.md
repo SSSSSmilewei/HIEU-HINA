@@ -1,5 +1,7 @@
 # 第 3 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 在第 0 周，我们介绍了<em>算法（algorithm）</em>的概念：一个黑盒子，可以接收输入并产生输出。
@@ -108,15 +110,15 @@
   
   ```
   // Implements linear search for integers
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // An array of integers
       int numbers[] = {20, 500, 10, 5, 100, 1, 50};
-  
+
       // Search for number
       int n = get_int("Number: ");
       for (int i = 0; i < 7; i++)
@@ -138,16 +140,16 @@
   
   ```
   // Implements linear search for strings
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // An array of strings
       string strings[] = {"battleship", "boot", "cannon", "iron", "thimble", "top hat"};
-  
+
       // Search for string
       string s = get_string("String: ");
       for (int i = 0; i < 6; i++)
@@ -173,17 +175,17 @@
   
   ```
   // Implements a phone book without structs
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Arrays of strings
       string names[] = {"Kelly", "David", "John"};
       string numbers[] = {"+1-617-495-1000", "+1-617-495-1000", "+1-949-468-2750"};
-  
+
       // Search for name
       string name = get_string("Name: ");
       for (int i = 0; i < 3; i++)
@@ -220,30 +222,30 @@
   
   ```
   // Implements a phone book with structs
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   typedef struct
   {
       string name;
       string number;
   } person;
-  
+
   int main(void)
   {
       person people[3];
-  
+
       people[0].name = "Kelly";
       people[0].number = "+1-617-495-1000";
-  
+
       people[1].name = "David";
       people[1].number = "+1-617-495-1000";
-  
+
       people[2].name = "John";
       people[2].number = "+1-949-468-2750";
-  
+
       // Search for name
       string name = get_string("Name: ");
       for (int i = 0; i < 3; i++)
@@ -374,21 +376,21 @@
   
   ```
   // Draws a pyramid using iteration
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   void draw(int n);
-  
+
   int main(void)
   {
       // Get height of pyramid
       int height = get_int("Height: ");
-  
+
       // Draw pyramid
       draw(height);
   }
-  
+
   void draw(int n)
   {
       // Draw pyramid of height n
@@ -408,21 +410,21 @@
   
   ```
   // Draws a pyramid using recursion
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   void draw(int n);
-  
+
   int main(void)
   {
       // Get height of pyramid
       int height = get_int("Height: ");
-  
+
       // Draw pyramid
       draw(height);
   }
-  
+
   void draw(int n)
   {
       // If nothing to draw
@@ -430,10 +432,10 @@
       {
           return;
       }
-  
+
       // Draw pyramid of height n - 1
       draw(n - 1);
-  
+
       // Draw one more row of width n
       for (int i = 0; i < n; i++)
       {

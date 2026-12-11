@@ -1,0 +1,258 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-49a",
+  "title": "Sleuth",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/49/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nVasya 和他的朋友们玩侦探游戏。游戏规则如下：首次扮演侦探的 Vasya 需要调查一宗“案件”，弄清发生了什么。他可以提出任何可以用“YES”或“NO”来回答的问题。所有其他人事先商定，如果问题的最后一个字母是元音字母，就回答“YES”，如果是辅音字母，则回答“NO”。当然，Vasya 对此一无所知，他的任务就是搞清楚答案规律。\n\n不幸的是，Vasya 并不聪明。经过 5 个小时无休止的愚蠢提问，除了 Vasya，其他人都感到无聊。因此，Vasya 的朋友们希望你写一个程序来代替他们给出回答。\n\n英语字母表中的元音有：A、E、I、O、U、Y。\n\n英语字母表中的辅音有：B、C、D、F、G、H、J、K、L、M、N、P、Q、R、S、T、V、W、X、Z。\n\n### 输入格式\n\n一行包含一个问题，由非空的大小写拉丁字母、空格和问号组成。该行长度不超过 100。保证问号只出现一次，且为末尾字符，并且该行中至少包含一个字母。\n\n### 输出格式\n\n对于该问题，在单独一行输出答案。如果答案应该是“YES”，则输出大写字母 YES；如果答案应该是“NO”，则输出大写字母 NO。\n\n请注意，判断时应以问题最后一个字母（而不是最后一个字符）为准。也就是说，空格和问号不计算在内。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nIs it a melon?\n\n输出：\nNO\n```\n\n**样例 2**\n\n```text\n输入：\nIs it an apple?\n\n输出：\nYES\n```\n\n**样例 3**\n\n```text\n输入：\nIs     it a banana ?\n\n输出：\nYES\n```\n\n**样例 4**\n\n```text\n输入：\nIs   it an apple  and a  banana   simultaneouSLY?\n\n输出：\nYES\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "Is it a melon?",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "Is it an apple?",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "Is     it a banana ?",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "Is   it an apple  and a  banana   simultaneouSLY?",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Vasya plays the sleuth with his friends. The rules of the game are as follows: those who play for the first time, that is Vasya is the sleuth, he should investigate a \"crime\" and find out what is happening. He can ask any questions whatsoever that can be answered with \"Yes\" or \"No\". All the rest agree beforehand to answer the questions like that: if the question’s last letter is a vowel, they answer \"Yes\" and if the last letter is a consonant, they answer \"No\". Of course, the sleuth knows nothing about it and his task is to understand that.\n\nUnfortunately, Vasya is not very smart. After 5 hours of endless stupid questions everybody except Vasya got bored. That’s why Vasya’s friends ask you to write a program that would give answers instead of them.\n\nThe English alphabet vowels are: A, E, I, O, U, Y\n\nThe English alphabet consonants are: B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Z\n\n### Input\n\nThe single line contains a question represented by a non-empty line consisting of large and small Latin letters, spaces and a question mark. The line length does not exceed 100. It is guaranteed that the question mark occurs exactly once in the line — as the last symbol and that the line contains at least one letter.\n\n### Output\n\nPrint answer for the question in a single line: YES if the answer is \"Yes\", NO if the answer is \"No\".\n\nRemember that in the reply to the question the last letter, not the last character counts. I. e. the spaces and the question mark do not count as letters.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nIs it a melon?\n\nOutput:\nNO\n```\n\n**Example 2**\n\n```text\nInput:\nIs it an apple?\n\nOutput:\nYES\n```\n\n**Example 3**\n\n```text\nInput:\nIs     it a banana ?\n\nOutput:\nYES\n```\n\n**Example 4**\n\n```text\nInput:\nIs   it an apple  and a  banana   simultaneouSLY?\n\nOutput:\nYES\n```\n\n### Note\n"
+}

@@ -1,0 +1,325 @@
+{
+ "format": "hiana-exam@1",
+ "id": "cs50x-final",
+ "course": "cs50x",
+ "item": "final-project",
+ "title": "CS50x 结课测验",
+ "source": "海纳协会自编（覆盖 CS50x 2026 第 0–9 周内容）",
+ "license": "题目 © 海纳协会，CC BY-NC-SA 4.0；课程内容 © Harvard CS50，同协议。仅供协会内部学习交流。",
+ "minutes": 60,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "这是 CS50x 的结课测验，覆盖全课九周的核心概念：C 语言、数组、算法、内存、数据结构、Python、SQL、Web 与安全。全部为选择、多选、填空题，交卷当场判分；60 分钟内完成，答对 70% 及格，及格后可领取协会的完成凭证。",
+ "sections": [
+  {
+   "title": "C 语言基础",
+   "intro": "",
+   "questions": [
+    {
+     "id": "c-types",
+     "type": "choice",
+     "prompt": "以下 C 代码的输出是什么？\n\n```c\nint x = 7;\nfloat y = x / 2;\nprintf(\"%f\\n\", y);\n```",
+     "points": 4,
+     "choices": [
+      "3.500000",
+      "3.000000",
+      "3",
+      "4.000000"
+     ],
+     "answer": 1,
+     "explain": "x 和 2 都是 int，整除得 3；把 3 赋给 float 才变成 3.000000。要得 3.500000，应写成 x / 2.0 或 (float) x / 2。"
+    },
+    {
+     "id": "c-compile",
+     "type": "choice",
+     "prompt": "把 C 源代码变成可执行程序的过程，正确的顺序是？",
+     "points": 4,
+     "choices": [
+      "链接 → 编译 → 汇编",
+      "编译 → 汇编 → 链接",
+      "汇编 → 编译 → 链接",
+      "编译 → 链接 → 汇编"
+     ],
+     "answer": 1,
+     "explain": "预处理之后先编译成汇编，再汇编成机器码的目标文件，最后把目标文件与库链接成可执行程序。"
+    },
+    {
+     "id": "c-string",
+     "type": "choice",
+     "prompt": "在 C 里，字符串在内存中实际上是什么？",
+     "points": 4,
+     "explain": "C 的字符串是 char 数组，末尾有一个值为 0 的空字符（\\0，即 NUL）标记字符串结束。",
+     "choices": [
+      "一串连续的 char，末尾跟一个值为 0 的空字符 `\\0`（NUL）标记结尾",
+      "一串连续的 char，开头一个字节记录字符串长度",
+      "一个对象，长度保存在对象内部的字段里",
+      "一串连续的 char，末尾跟一个换行符 `\\n` 标记结尾"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "数组与算法",
+   "intro": "",
+   "questions": [
+    {
+     "id": "array-bound",
+     "type": "choice",
+     "prompt": "`int a[5];` 合法的下标范围是？",
+     "points": 4,
+     "choices": [
+      "1 到 5",
+      "0 到 5",
+      "0 到 4",
+      "1 到 4"
+     ],
+     "answer": 2,
+     "explain": "长度为 5 的数组下标是 0、1、2、3、4；越界访问（如 a[5]）在 C 里不会报错，但属于未定义行为。"
+    },
+    {
+     "id": "algo-bigo",
+     "type": "choice",
+     "prompt": "在有序的电话簿（共 n 页）里用二分查找找一个名字，最多需要查多少页？用大 O 表示法，它的时间复杂度是？",
+     "points": 4,
+     "choices": [
+      "O(n)",
+      "O(n/2)",
+      "O(log n)",
+      "O(1)"
+     ],
+     "answer": 2,
+     "explain": "二分查找每一步把问题规模减半，最多查 log₂ n 页，复杂度 O(log n)。"
+    },
+    {
+     "id": "algo-linear",
+     "type": "choice",
+     "prompt": "线性查找（从头到尾逐个比对）在最坏情况下的时间复杂度是？",
+     "points": 4,
+     "choices": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "answer": 2,
+     "explain": "最坏时要把 n 个元素都比对一遍，所以是 O(n)。二分查找的 O(log n) 依赖「有序」这个前提。"
+    },
+    {
+     "id": "algo-greedy",
+     "type": "choice",
+     "prompt": "Cash 一题用贪心算法找零：每一步都先用面值最大的硬币。假如硬币面值换成 1、3、4 美分，要凑出 6 美分，贪心算法会用几枚硬币？最少其实需要几枚？",
+     "points": 5,
+     "choices": [
+      "贪心用 3 枚（4 + 1 + 1），最少只需 2 枚（3 + 3）",
+      "贪心用 2 枚（3 + 3），最少也是 2 枚",
+      "贪心用 3 枚（4 + 1 + 1），最少也是 3 枚",
+      "贪心用 2 枚（4 + 2），最少也是 2 枚"
+     ],
+     "answer": 0,
+     "explain": "贪心先拿最大的 4，剩下的 2 只能用两枚 1，共 3 枚；而 3 + 3 只要 2 枚，所以贪心在这套面值下不是最优。贪心并非对所有货币体系都最优；美国硬币（25、10、5、1 美分）恰好属于「规范硬币体系」（canonical coin system），在这类体系上贪心总能得到最少枚数。注意这与面值是否两两整除无关，例如 10 就不能整除 25。"
+    }
+   ]
+  },
+  {
+   "title": "内存与数据结构",
+   "intro": "",
+   "questions": [
+    {
+     "id": "mem-pointer",
+     "type": "choice",
+     "prompt": "```c\nint n = 50;\nint *p = &n;\nprintf(\"%i\\n\", *p);\n```\n\n这段代码打印什么？",
+     "points": 4,
+     "choices": [
+      "n 的地址",
+      "50",
+      "指针 p 自己的值",
+      "无法编译"
+     ],
+     "answer": 1,
+     "explain": "p 存的是 n 的地址；*p 解引用，取出该地址上的值 50。& 取地址，* 按地址取值。"
+    },
+    {
+     "id": "mem-malloc",
+     "type": "multi",
+     "prompt": "关于动态内存，下列说法正确的有哪些？（多选）",
+     "points": 5,
+     "choices": [
+      "malloc 的内存分配在堆（heap）上，用完要 free",
+      "忘记 free 会造成内存泄漏（memory leak）",
+      "局部变量分配在栈（stack）上，函数返回后自动回收",
+      "free 之后的指针还可以继续使用"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ],
+     "explain": "释放后再访问（use-after-free）是未定义行为；free 之后应把指针置 NULL 或不再使用。"
+    },
+    {
+     "id": "ds-hash",
+     "type": "choice",
+     "prompt": "Speller 用哈希表查词典。哈希表查找一个词的期望时间复杂度接近？为什么它比把所有词放进一个普通链表里快？",
+     "points": 5,
+     "choices": [
+      "O(1)，因为哈希函数直接把词映射到对应的桶，只需检查那一小撮词",
+      "O(n)，因为还是要遍历所有词",
+      "O(log n)，因为哈希表内部是二叉树",
+      "O(n²)，因为每个桶都要比较"
+     ],
+     "answer": 0,
+     "explain": "哈希函数把每个词映射到 0..N-1 的桶，查找时只遍历一个桶里的少量词，期望 O(1)；链表则是 O(n)。"
+    },
+    {
+     "id": "ds-recursion",
+     "type": "text",
+     "prompt": "Inheritance 一题里 `create_family` 递归建家族树。写出它最简单的情况（base case）下做了什么：第 ___ 代的人双亲指针都是 NULL、两个等位基因随机。填空：最简单情况是 generations 等于几？（填一个数字）",
+     "points": 4,
+     "accept": [
+      "1",
+      "一"
+     ],
+     "explain": "generations == 1 是基本情况：不再递归，双亲为 NULL，等位基因用 random_allele() 随机生成。"
+    }
+   ]
+  },
+  {
+   "title": "Python 与 SQL",
+   "intro": "",
+   "questions": [
+    {
+     "id": "py-diff",
+     "type": "choice",
+     "prompt": "相比 C，以下关于 Python 的说法哪个是对的？",
+     "points": 4,
+     "choices": [
+      "Python 是编译型语言，运行前要先编译成机器码",
+      "Python 是解释型语言，程序员不用手动管理内存，也不用声明变量类型",
+      "Python 的字符串必须以 \\0 结尾",
+      "Python 不能调用 C 写的库"
+     ],
+     "answer": 1,
+     "explain": "Python 是解释型语言，变量类型动态推断，内存由解释器自动管理；它的字符串自带长度，不需要 NUL 结尾。"
+    },
+    {
+     "id": "py-code",
+     "type": "text",
+     "prompt": "以下 Python 代码打印什么？\n\n```python\nfor i in range(3):\n    print(i, end=\"\")\n```\n\n写出输出（三个字符连写）。",
+     "points": 4,
+     "accept": [
+      "012"
+     ],
+     "explain": "range(3) 依次给出 0、1、2，end=\"\" 让 print 不换行，所以连着打印 012。"
+    },
+    {
+     "id": "sql-select",
+     "type": "choice",
+     "prompt": "Songs 数据库有一张 songs 表。哪条查询只返回能量（energy）大于 0.75 的歌名（一列）？",
+     "points": 4,
+     "choices": [
+      "SELECT * FROM songs WHERE energy > 0.75;",
+      "SELECT name FROM songs WHERE energy > 0.75;",
+      "SELECT energy FROM songs WHERE name > 0.75;",
+      "SELECT name FROM songs AND energy > 0.75;"
+     ],
+     "answer": 1,
+     "explain": "SELECT 后写要返回的列（name），WHERE 写过滤条件（energy > 0.75）。"
+    },
+    {
+     "id": "sql-join",
+     "type": "choice",
+     "prompt": "Movies 数据库里 stars 表把演员（person_id）和电影（movie_id）连起来，people 表有 id 和 name。查「主演过 Toy Story 的演员姓名」需要做什么？",
+     "points": 5,
+     "choices": [
+      "把 people 和 stars、movies 按 person_id / movie_id JOIN 起来，再 WHERE title = 'Toy Story'",
+      "只需要查 people 表",
+      "把两张表按行拼接（UNION）",
+      "把 stars 表复制一份"
+     ],
+     "answer": 0,
+     "explain": "跨越「人—出演—电影」的关系需要 JOIN：people.id = stars.person_id、stars.movie_id = movies.id，最后按电影标题过滤。"
+    },
+    {
+     "id": "sql-group",
+     "type": "choice",
+     "prompt": "「求出 2012 年上映的所有电影的平均评分」应使用哪个聚合函数？",
+     "points": 4,
+     "choices": [
+      "COUNT",
+      "SUM",
+      "AVG",
+      "MAX"
+     ],
+     "answer": 2,
+     "explain": "AVG 计算平均值；COUNT 数行数，SUM 求和，MAX 取最大。"
+    }
+   ]
+  },
+  {
+   "title": "Web 与安全",
+   "intro": "",
+   "questions": [
+    {
+     "id": "web-http",
+     "type": "choice",
+     "prompt": "浏览器访问一个网页时，最可能发生什么？",
+     "points": 4,
+     "choices": [
+      "浏览器通过 HTTP 向服务器发 GET 请求，服务器把 HTML（以及 CSS、JS）返回给浏览器渲染",
+      "浏览器把整个服务器复制到本地",
+      "服务器主动把网页推送到浏览器",
+      "网页只在服务器上显示"
+     ],
+     "answer": 0,
+     "explain": "HTTP 是请求—响应协议：浏览器请求（GET），服务器返回 HTML，浏览器渲染；CSS 管样式，JS 管交互。"
+    },
+    {
+     "id": "web-flask",
+     "type": "choice",
+     "prompt": "Flask 之类的 Web 框架与「把 HTML 文件放在 http-server 上」相比，最大的区别是什么？",
+     "points": 5,
+     "choices": [
+      "Flask 页面是动态的：服务器端代码可以读数据库、按用户输入生成不同的 HTML",
+      "Flask 的页面颜色更丰富",
+      "http-server 不能传输 HTML",
+      "Flask 只能在 Windows 上运行"
+     ],
+     "answer": 0,
+     "explain": "静态服务器对任何访问者返回同一份文件；Flask 在服务器端执行代码，按请求参数、数据库内容动态生成 HTML（如 Birthdays、Finance）。"
+    },
+    {
+     "id": "sec-hash",
+     "type": "choice",
+     "prompt": "网站数据库里保存用户密码的正确做法是？",
+     "points": 5,
+     "choices": [
+      "明文保存，方便找回密码",
+      "保存加密后的密码，登录时解密比对",
+      "保存密码的单向哈希值（如 bcrypt），登录时对输入同样哈希再比对",
+      "保存在浏览器的 cookie 里"
+     ],
+     "answer": 2,
+     "explain": "哈希是单向的：数据库泄露也拿不回原密码；bcrypt 等算法还自带盐和放慢因子，抵抗彩虹表与暴力破解。加密可逆，不适合存密码。"
+    },
+    {
+     "id": "sec-injection",
+     "type": "multi",
+     "prompt": "关于常见 Web 安全问题，正确的说法有哪些？（多选）",
+     "points": 5,
+     "choices": [
+      "把用户输入直接拼进 SQL 语句会造成 SQL 注入风险，应使用参数化查询",
+      "跨站脚本（XSS）指攻击者把恶意脚本注入页面，应转义输出",
+      "口令一旦设置了就永远不能改",
+      "哈希函数是可逆的加密"
+     ],
+     "answers": [
+      0,
+      1
+     ],
+     "explain": "SQL 注入靠参数化查询防，XSS 靠转义/净化输出防；哈希是单向的，不是加密。"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "fso-11a": [
+    {
+      "id": "fso-p11a-1",
+      "type": "choice",
+      "prompt": "官方正文「What is CI?」一节。持续集成（CI）的核心做法是？",
+      "options": [
+        "每次发布前手动打包上传",
+        "每次提交代码都自动构建并跑测试，问题尽早暴露、尽早修复",
+        "只在发布日统一构建一次",
+        "把审批流程打印在纸上签字"
+      ],
+      "answer": 1,
+      "explain": "CI 让「提交 → 构建 → 测试」自动化、高频化，坏了马上知道，而不是攒到上线前才发现。",
+      "origin": "official"
+    }
+  ],
+  "fso-11b": [
+    {
+      "id": "fso-p11b-1",
+      "type": "text",
+      "prompt": "官方正文「Getting started with workflows」：GitHub Actions 的工作流（workflow）文件必须放在仓库的哪个目录下（从仓库根目录写起）？",
+      "answer": [".github/workflows", ".github/workflows/", "github/workflows"],
+      "explain": "GitHub Actions 只认仓库根目录下的 .github/workflows/ 目录，里面的 .yml 文件每个就是一个工作流。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p11b-2",
+      "type": "choice",
+      "prompt": "官方正文「Keep the main branch protected」一节。给 main 分支加保护规则的目的是？",
+      "options": [
+        "让任何人都看不到仓库代码",
+        "防止没过检查（测试、评审）的提交直接进 main",
+        "加快构建速度",
+        "自动生成提交信息"
+      ],
+      "answer": 1,
+      "explain": "分支保护让 main 永远处于可发布状态：改动走 PR、CI 全绿才能合并，坏代码进不了主干。",
+      "origin": "official"
+    }
+  ]
+}

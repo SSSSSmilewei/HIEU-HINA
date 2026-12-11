@@ -1,0 +1,257 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "6-006",
+  "id": "hw01",
+  "title": "作业 1：序列与链表（官方 Problem Set 0 + 1）",
+  "semester": "sp20",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+  "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+  "item": "hw01",
+  "repoDir": "assignment/hw01",
+  "intro": "改编自官方 Problem Set 0 的 `count_long_subarray` 与 Problem Set 1 的 `Doubly_Linked_List_Seq` 模板题，对应[第 1 讲：算法与计算](/courses/6-006/learn/lec01)与[第 2 讲：数据结构与动态数组](/courses/6-006/learn/lec02)。官方模板代码与官方测试样例都在起始文件与用例里；隐藏用例更大更长（期望输出由参考解实跑得出）。官方书面题（渐近证明、接口设计）见条目链接中的题目与解答 PDF，建议至少读题。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "count-long-subarray",
+      "title": "第 1 题：最长递增子数组计数（PS0）",
+      "titleEn": "Task 1: Counting Longest Increasing Subarrays (PS0)",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "给定一个由正整数组成的数组 $A$。**递增子数组**指 $A$ 中一段连续的区间 $A[i..j]$，满足 $A[i] < A[i+1] < \\dots < A[j]$（单元素也算）。请数出 $A$ 中**最长**的递增子数组共有几个。\n\n改编自官方 Problem Set 0 的 `count_long_subarray`：隐藏用例 $n \\le 10^5$，线性扫描即可，$O(n^2)$ 会超时。\n\n**输入**：第 1 行一个整数 $n$（$1 \\le n \\le 10^5$）；第 2 行 $n$ 个正整数 $A$。\n\n**输出**：一个整数——最长递增子数组的个数。",
+      "statementEn": "Given an array $A$ of positive integers. An **increasing subarray** is a contiguous range $A[i..j]$ with $A[i] < A[i+1] < \\dots < A[j]$ (a single element counts). Count how many **longest** increasing subarrays $A$ contains.\n\nAdapted from `count_long_subarray` of official Problem Set 0: hidden cases have $n \\le 10^5$, a single linear scan suffices, and $O(n^2)$ will time out.\n\n**Input**: line 1, an integer $n$ ($1 \\le n \\le 10^5$); line 2, $n$ positive integers $A$.\n\n**Output**: one integer — the number of longest increasing subarrays.",
+      "editable": [
+        "count_long_subarray.py"
+      ],
+      "focus": {
+        "file": "count_long_subarray.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5\n2 2 4 1 4\n",
+            "output": "2\n",
+            "hidden": false
+          },
+          {
+            "input": "8\n7 8 5 7 7 3 2 8\n",
+            "output": "3\n",
+            "hidden": false
+          },
+          {
+            "input": "11\n7 7 9 1 2 11 9 6 2 8 9\n",
+            "output": "2\n",
+            "hidden": false
+          },
+          {
+            "input": "18\n4 18 10 8 13 16 18 1 9 6 11 13 12 5 7 17 13 3\n",
+            "output": "1\n",
+            "hidden": false
+          },
+          {
+            "input": "25\n11 16 10 19 20 18 3 19 2 1 8 17 7 13 1 11 1 18 19 9 7 19 24 2 12\n",
+            "output": "4\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 1 讲：算法与计算",
+          "href": "/courses/6-006/learn/lec01"
+        }
+      ],
+      "hints": [
+        "一次从左到右的扫描就能同时维护「当前递增段长度」与「历史最长段」——只看相邻两个元素的大小关系。",
+        "维护三个量：当前段长 $run$、历史最长 $best$、达到 $best$ 的段数 $count$；若 $A[i] > A[i-1]$ 则 $run$ 加一，否则 $run$ 重置为 $1$。",
+        "更新 $run$ 后：若 $run > best$ 则 $best \\leftarrow run$、$count \\leftarrow 1$；若 $run = best$ 则 $count$ 加一；输出 $count$。"
+      ],
+      "tags": [
+        "数组",
+        "线性扫描"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "doubly-linked-list-basic",
+      "title": "第 2 题：双向链表序列——端点操作（PS1 (a)）",
+      "titleEn": "Task 2: Doubly Linked-List Sequence — Endpoint Operations (PS1 (a))",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "在官方 `Doubly_Linked_List_Seq` 类中实现四个端点操作：`insert_first(x)`、`insert_last(x)`、`delete_first()`、`delete_last()`，每个都要 $O(1)$。节点带 `prev` 与 `next` 双指针，链表维护 `head` 与 `tail` 两个指针、不维护长度（官方约定）。\n\n判题按指令序列模拟：每条删除指令输出被删除的元素值，全部指令执行完后输出链表内容。\n\n改编自官方 Problem Set 1 第 1-4 题的第 (a) 部分；保证任何删除指令执行时链表非空。\n\n**输入**：第 1 行 $q$（$1 \\le q \\le 2\\times10^4$）；随后 $q$ 行指令，每行是 `insert_first x`、`insert_last x`、`delete_first`、`delete_last` 之一。\n\n**输出**：每条删除指令输出一行被删除的元素值；最后一行输出最终链表的全部元素，空格分隔（空链表输出空行）。",
+      "statementEn": "Implement the four endpoint operations of the official `Doubly_Linked_List_Seq` class: `insert_first(x)`, `insert_last(x)`, `delete_first()`, `delete_last()`, each in $O(1)$. Nodes carry both `prev` and `next` pointers; the list keeps `head` and `tail` but no length (per the official convention).\n\nThe judge simulates a command sequence: every delete command prints the removed item, and after all commands the list contents are printed.\n\nAdapted from part (a) of official Problem Set 1, Problem 1-4; the list is guaranteed non-empty whenever a delete command executes.\n\n**Input**: line 1, $q$ ($1 \\le q \\le 2\\times10^4$); then $q$ command lines, each one of `insert_first x`, `insert_last x`, `delete_first`, `delete_last`.\n\n**Output**: one line per delete command with the removed item; a final line with all items of the resulting list, space-separated (an empty list prints an empty line).",
+      "editable": [
+        "doubly_linked_basic.py"
+      ],
+      "focus": {
+        "file": "doubly_linked_basic.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "9\ninsert_last 3\ninsert_first 2\ninsert_last 8\ninsert_first 2\ninsert_last 9\ninsert_first 7\ndelete_last\ndelete_last\ndelete_first\n",
+            "output": "9\n8\n7\n2 2 3\n",
+            "hidden": false
+          },
+          {
+            "input": "15\ninsert_first 11\ninsert_first 7\ninsert_first 11\ninsert_last 10\ninsert_first 18\ninsert_first 9\ninsert_last 5\ninsert_first 25\ninsert_first 11\ninsert_first 12\ndelete_first\ndelete_first\ndelete_last\ndelete_last\ndelete_first\n",
+            "output": "12\n11\n5\n10\n25\n9 18 11 7 11\n",
+            "hidden": false
+          },
+          {
+            "input": "24\ninsert_first 39\ninsert_first 59\ninsert_last 59\ninsert_first 52\ninsert_first 21\ninsert_last 53\ninsert_first 61\ninsert_first 58\ninsert_last 49\ninsert_last 30\ninsert_last 19\ninsert_first 25\ninsert_first 59\ninsert_last 33\ninsert_first 33\ninsert_last 42\ndelete_last\ndelete_last\ndelete_first\ndelete_last\ndelete_first\ndelete_first\ndelete_last\ndelete_last\n",
+            "output": "42\n33\n33\n19\n59\n25\n30\n49\n58 61 21 52 59 39 59 53\n",
+            "hidden": false
+          },
+          {
+            "input": "30\ninsert_first 64\ninsert_last 45\ninsert_last 10\ninsert_first 70\ninsert_last 25\ninsert_first 48\ninsert_first 26\ninsert_last 27\ninsert_last 96\ninsert_last 90\ninsert_last 64\ninsert_last 8\ninsert_first 65\ninsert_first 34\ninsert_last 20\ninsert_last 31\ninsert_last 84\ninsert_last 76\ninsert_last 73\ninsert_last 39\ndelete_first\ndelete_last\ndelete_last\ndelete_first\ndelete_last\ndelete_first\ndelete_last\ndelete_first\ndelete_first\ndelete_last\n",
+            "output": "34\n39\n73\n65\n76\n26\n84\n48\n70\n31\n64 45 10 25 27 96 90 64 8 20\n",
+            "hidden": false
+          },
+          {
+            "input": "36\ninsert_last 105\ninsert_first 105\ninsert_first 142\ninsert_last 130\ninsert_last 83\ninsert_last 75\ninsert_last 78\ninsert_last 83\ninsert_last 82\ninsert_first 49\ninsert_first 117\ninsert_last 75\ninsert_last 122\ninsert_first 99\ninsert_first 14\ninsert_last 6\ninsert_first 17\ninsert_last 103\ninsert_last 101\ninsert_last 142\ninsert_last 62\ninsert_last 85\ninsert_first 47\ninsert_last 82\ndelete_first\ndelete_first\ndelete_last\ndelete_last\ndelete_first\ndelete_first\ndelete_last\ndelete_last\ndelete_first\ndelete_first\ndelete_last\ndelete_first\n",
+            "output": "47\n17\n82\n85\n14\n99\n62\n142\n117\n49\n101\n142\n105 105 130 83 75 78 83 82 75 122 6 103\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 2 讲：数据结构与动态数组",
+          "href": "/courses/6-006/learn/lec02"
+        }
+      ],
+      "hints": [
+        "四个操作都只碰 `head` 与 `tail` 两个指针；先画图分清空表、单元素、一般三种情形再动手。",
+        "插入时除了把新节点接到端点，还要更新旧端点的回指指针；单元素表插入后 `head` 与 `tail` 都要指向新节点。",
+        "删除时若删后变空表，要把 `head` 与 `tail` 同时置 `None`；`delete_last` 与 `delete_first` 完全对称。"
+      ],
+      "tags": [
+        "链表",
+        "数据结构"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "doubly-linked-list-splice",
+      "title": "第 3 题：双向链表序列——remove 与 splice（PS1 (b)(c)）",
+      "titleEn": "Task 3: Doubly Linked-List Sequence — remove and splice (PS1 (b)(c))",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "在第 2 题同一个类上继续实现两个 $O(1)$ 的整段操作（端点四个操作已在起始代码中给出）：\n\n- `remove(x1, x2)`：把链表 $L$ 中从节点 $x1$ 到 $x2$（含两端）的一整段摘下来，作为新的双向链表返回；\n- `splice(x, L2)`：把链表 $L2$ 整段接在 $L$ 的节点 $x$ 之后，操作后 $L2$ 变空。\n\n判题协议与官方 `tests.py` 完全一致：指令 `splice i n` 表示构造一条内容为 $0..n-1$ 的新链表 $L$，取当前链表从头数第 $i$ 个节点 $x1$，在其后拼接 $L$，然后按官方测试的方式反复摘除再拼回。删除指令照常输出被删除的元素，最后输出链表内容。\n\n改编自官方 Problem Set 1 第 1-4 题的第 (b)(c) 部分；保证 `splice` 指令执行时链表至少有两个元素且 $i$ 合法。\n\n**输入**：第 1 行 $q$；随后 $q$ 行指令：`insert_first x`、`insert_last x`、`delete_first`、`delete_last`、`splice i n`。\n\n**输出**：每条删除指令一行被删除的元素值；最后一行输出最终链表全部元素，空格分隔。",
+      "statementEn": "On the same class as Task 2, implement two further $O(1)$ block operations (the four endpoint operations are given in the starter code):\n\n- `remove(x1, x2)`: detach the whole segment of $L$ from node $x1$ through node $x2$ (inclusive) and return it as a new doubly linked list;\n- `splice(x, L2)`: insert the entire list $L2$ right after node $x$ of $L$; afterwards $L2$ is empty.\n\nThe judging protocol mirrors official `tests.py` exactly: the command `splice i n` builds a fresh list $L$ holding $0..n-1$, takes the $i$-th node $x1$ from the head of the current list, splices $L$ in after $x1$, then repeatedly removes and splices back exactly as the official tests do. Delete commands print removed items as before; the final list is printed at the end.\n\nAdapted from parts (b)(c) of official Problem Set 1, Problem 1-4; whenever a `splice` command runs, the list has at least two items and $i$ is valid.\n\n**Input**: line 1, $q$; then $q$ command lines: `insert_first x`, `insert_last x`, `delete_first`, `delete_last`, `splice i n`.\n\n**Output**: one line per delete command with the removed item; a final line with all items of the resulting list, space-separated.",
+      "editable": [
+        "doubly_linked_splice.py"
+      ],
+      "focus": {
+        "file": "doubly_linked_splice.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "14\ninsert_last 3\ninsert_first 2\ninsert_last 8\ninsert_first 2\ninsert_last 9\ninsert_first 7\ndelete_last\ndelete_last\ndelete_first\nsplice 1 2\nsplice 1 2\nsplice 1 2\nsplice 1 2\nsplice 1 2\n",
+            "output": "9\n8\n7\n2 2 0 1 0 1 0 1 0 1 0 1 3\n",
+            "hidden": false
+          },
+          {
+            "input": "20\ninsert_first 11\ninsert_first 7\ninsert_first 11\ninsert_last 10\ninsert_first 18\ninsert_first 9\ninsert_last 5\ninsert_first 25\ninsert_first 11\ninsert_first 12\ndelete_first\ndelete_first\ndelete_last\ndelete_last\ndelete_first\nsplice 2 2\nsplice 3 2\nsplice 1 2\nsplice 1 2\nsplice 1 2\n",
+            "output": "12\n11\n5\n10\n25\n9 18 0 1 0 1 0 1 11 0 0 1 1 7 11\n",
+            "hidden": false
+          },
+          {
+            "input": "29\ninsert_first 39\ninsert_first 59\ninsert_last 59\ninsert_first 52\ninsert_first 21\ninsert_last 53\ninsert_first 61\ninsert_first 58\ninsert_last 49\ninsert_last 30\ninsert_last 19\ninsert_first 25\ninsert_first 59\ninsert_last 33\ninsert_first 33\ninsert_last 42\ndelete_last\ndelete_last\ndelete_first\ndelete_last\ndelete_first\ndelete_first\ndelete_last\ndelete_last\nsplice 2 4\nsplice 5 4\nsplice 6 4\nsplice 1 4\nsplice 6 4\n",
+            "output": "42\n33\n33\n19\n59\n25\n30\n49\n58 61 0 1 2 3 21 0 1 2 3 0 1 2 0 0 1 2 3 1 2 3 3 52 59 39 59 53\n",
+            "hidden": false
+          },
+          {
+            "input": "35\ninsert_first 64\ninsert_last 45\ninsert_last 10\ninsert_first 70\ninsert_last 25\ninsert_first 48\ninsert_first 26\ninsert_last 27\ninsert_last 96\ninsert_last 90\ninsert_last 64\ninsert_last 8\ninsert_first 65\ninsert_first 34\ninsert_last 20\ninsert_last 31\ninsert_last 84\ninsert_last 76\ninsert_last 73\ninsert_last 39\ndelete_first\ndelete_last\ndelete_last\ndelete_first\ndelete_last\ndelete_first\ndelete_last\ndelete_first\ndelete_first\ndelete_last\nsplice 4 5\nsplice 2 5\nsplice 7 5\nsplice 7 5\nsplice 4 5\n",
+            "output": "34\n39\n73\n65\n76\n26\n84\n48\n70\n31\n64 45 10 0 1 0 1 2 3 4 2 3 4 0 1 2 3 4 0 1 2 3 4 25 27 0 1 2 3 4 96 90 64 8 20\n",
+            "hidden": false
+          },
+          {
+            "input": "41\ninsert_last 105\ninsert_first 105\ninsert_first 142\ninsert_last 130\ninsert_last 83\ninsert_last 75\ninsert_last 78\ninsert_last 83\ninsert_last 82\ninsert_first 49\ninsert_first 117\ninsert_last 75\ninsert_last 122\ninsert_first 99\ninsert_first 14\ninsert_last 6\ninsert_first 17\ninsert_last 103\ninsert_last 101\ninsert_last 142\ninsert_last 62\ninsert_last 85\ninsert_first 47\ninsert_last 82\ndelete_first\ndelete_first\ndelete_last\ndelete_last\ndelete_first\ndelete_first\ndelete_last\ndelete_last\ndelete_first\ndelete_first\ndelete_last\ndelete_first\nsplice 6 6\nsplice 9 6\nsplice 10 6\nsplice 8 6\nsplice 2 6\n",
+            "output": "47\n17\n82\n85\n14\n99\n62\n142\n117\n49\n101\n142\n105 105 130 0 1 2 3 4 5 83 75 78 83 0 1 0 1 2 3 4 5 2 0 0 1 2 3 4 5 1 2 3 4 5 3 4 5 82 75 122 6 103\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 2 讲：数据结构与动态数组",
+          "href": "/courses/6-006/learn/lec02"
+        }
+      ],
+      "hints": [
+        "两个操作都只改边界处的指针：先把要断开/接上的四条指针画清楚，再一次性赋值。",
+        "`remove` 的边界：$x1$ 可能是 `head`、$x2$ 可能是 `tail`，分四种情形处理；摘下的段要把两端指针置 `None`。",
+        "`splice` 空表直接返回；否则接好 `L2.head.prev` 与 `L2.tail.next`，再把 `x` 的后继与新表头、旧表尾与新表头连上，最后把 `L2` 的 `head`/`tail` 置 `None`。"
+      ],
+      "tags": [
+        "链表",
+        "数据结构"
+      ]
+    }
+  ]
+}

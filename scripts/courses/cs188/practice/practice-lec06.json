@@ -1,0 +1,107 @@
+{
+ "lec06": [
+  {
+   "id": "lec06-1",
+   "type": "choice",
+   "title": "MRV 先赋谁（官方）",
+   "prompt": "改编自官方讨论课 2 第 1(d) 题。前向检查后各变量的域为：X₁={P}，X₂={G,E}，X₃={G,E}，X₄={G,E}，X₅={P}，X₆={P,G,E}。按**最小剩余值（MRV）**该先给哪个变量赋值？",
+   "options": [
+    "只有 X₁",
+    "只有 X₅",
+    "X₁ 或 X₅（两者并列，取决于平局规则）",
+    "X₆"
+   ],
+   "answer": 2,
+   "explain": "MRV 挑域最小的变量：X₁ 和 X₅ 的域都只剩 1 个值，并列第一——官方答案正是「X₁ 或 X₅」。直觉：最受约束的变量最可能没值可赋而触发回溯，先处理它能尽早失败（fail early）。",
+   "origin": "official"
+  },
+  {
+   "id": "lec06-2",
+   "type": "choice",
+   "title": "LCV 选哪个值",
+   "prompt": "MRV 决定「先给哪个变量赋值」，**最少约束值（LCV）**决定「给这个变量赋哪个值」。LCV 选：",
+   "options": [
+    "从其余未赋值变量的域中**修剪掉最少值**的那个候选值，给后面留最大的余地",
+    "修剪掉最多值的那个候选值，让失败尽早暴露",
+    "字典序最小的那个候选值",
+    "随机挑一个候选值就行，顺序不影响效率"
+   ],
+   "answer": 0,
+   "explain": "讲义 2.4：LCV 选删得最少的值——它给后面的变量留的活路最多。B 是把 MRV 的「先失败」逻辑错搬到了选值上：变量赋错值不至于立刻失败，但会殃及后面的域。LCV 有代价：要对每个候选值重跑弧一致性/前向检查来比较。",
+   "origin": "review"
+  },
+  {
+   "id": "lec06-3",
+   "type": "choice",
+   "title": "树结构 CSP 的复杂度",
+   "prompt": "讲义 2.4.1：若 CSP 的约束图**没有环**（树结构），求解复杂度能从 O(dᴺ) 降到多少（d 为域大小，N 为变量数）？",
+   "options": [
+    "O(Nd²)",
+    "O(dᴺ)——降不下来",
+    "O(N²d)",
+    "O(N+d)"
+   ],
+   "answer": 0,
+   "explain": "树结构 CSP 算法：选根、边定向、线性化（拓扑排序），反向扫一遍弧一致性（每个弧 O(d²) 级别），再正向赋值一遍即可——总代价 O(Nd²)，对变量数是**线性**的。接近树结构的 CSP 还能用割集条件化：找出大小 c 的割集，代价 O(dᶜ·(N−c)·d²)。",
+   "origin": "review"
+  },
+  {
+   "id": "lec06-4",
+   "type": "code",
+   "lang": "python",
+   "title": "实现 MRV 排序",
+   "prompt": "把讲义 2.4 的 MRV 规则写成程序：实现 `mrv_order(domains)`——`domains` 是 `{变量名: [可选值, ...]}`，返回变量名列表，按「域从小到大、并列按名字字典序」排好。",
+   "starter": "def mrv_order(domains):\n    # domains: {变量名: [可选值, ...]}\n    # 返回变量名列表：域小的在前，并列时名字字典序小的在前\n    # 提示：一行 sorted + 合适的 key 就够\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "官方讨论课的例子",
+     "stdin": "mrv_order({'X1': ['P'], 'X2': ['G', 'E'], 'X3': ['G', 'E'], 'X4': ['G', 'E'], 'X5': ['P'], 'X6': ['P', 'G', 'E']})\n",
+     "stdout": "['X1', 'X5', 'X2', 'X3', 'X4', 'X6']\n"
+    },
+    {
+     "name": "并列看名字",
+     "stdin": "mrv_order({'Z': [1], 'A': [2]})\n",
+     "stdout": "['A', 'Z']\n"
+    },
+    {
+     "name": "三个变量",
+     "stdin": "mrv_order({'A': [1, 2, 3], 'B': [1], 'C': [1, 2]})\n",
+     "stdout": "['B', 'C', 'A']\n"
+    }
+   ],
+   "solution": "def mrv_order(domains):\n    return [v for v, _ in sorted(domains.items(), key=lambda kv: (len(kv[1]), kv[0]))]\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "排序 key 用元组 `(len(域), 变量名)`，Python 会先比长度再比名字。",
+   "explain": "第一个测试正是上一题的官方例子：X₁ 和 X₅ 并列最小，字典序把 X₁ 排在最前。",
+   "origin": "review"
+  },
+  {
+   "id": "lec06-5",
+   "type": "code",
+   "lang": "python",
+   "title": "最小冲突选值",
+   "prompt": "讲义 2.5 的最小冲突启发式：每轮选一个冲突变量，把它的值改成「违反约束最少」的值。给 n 皇后实现选值这一步：`best_column(cols, row)`——`cols[i]` 是第 i 行皇后所在的列（0 起），返回列号 c（0…n−1，可以等于当前列），使第 row 行的皇后放到 c 后与其余 n−1 个皇后的**冲突最少**；并列时返回列号最小的 c。冲突 ⇔ 同列，或列差绝对值 = 行差绝对值（同对角线）。",
+   "starter": "def best_column(cols, row):\n    # cols[i] 是第 i 行皇后所在的列；返回冲突最少的列号，并列取列号最小的\n    # 冲突定义：与其它皇后同列，或 |列差| == |行差|（同对角线）\n    # 提示：对每个候选列数一遍冲突，取最小\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "四皇后解：不用动",
+     "stdin": "best_column([2, 0, 3, 1], 0)\n",
+     "stdout": "2\n"
+    },
+    {
+     "name": "挤在同一列：挪开",
+     "stdin": "best_column([0, 0, 0, 0], 0)\n",
+     "stdout": "1\n"
+    },
+    {
+     "name": "换个位置清零",
+     "stdin": "best_column([0, 0, 1, 2], 1)\n",
+     "stdout": "3\n"
+    }
+   ],
+   "solution": "def best_column(cols, row):\n    n = len(cols)\n    def conflicts(c):\n        cnt = 0\n        for j in range(n):\n            if j == row:\n                continue\n            if cols[j] == c or abs(cols[j] - c) == abs(j - row):\n                cnt += 1\n        return cnt\n    best, best_c = None, None\n    for c in range(n):\n        k = conflicts(c)\n        if best is None or k < best:\n            best, best_c = k, c\n    return best_c\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "「并列取最小列号」靠「只在 k < best 时更新」实现——相等的不会覆盖先找到的小列号。",
+   "explain": "第二组测试里第 0 行皇后挪到第 1 列：避开同列冲突又躲开两条对角线。最小冲突局部搜索正是靠这样一步步「就地改值」求解的——它不建树、不记路径。",
+   "origin": "review"
+  }
+ ]
+}

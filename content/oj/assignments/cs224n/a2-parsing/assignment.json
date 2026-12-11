@@ -1,0 +1,165 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs224n",
+ "id": "a2-parsing",
+ "title": "作业 2：依存句法分析（转移式分析器）",
+ "semester": "sp23",
+ "language": "zh",
+ "source": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/assignments/a3.zip",
+ "license": "题目改编自 Stanford CS224n wi23 Assignment 3（神经依存分析，© 课程组、官方声明欢迎使用并致谢；官方学期为 2023 冬季）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "a2",
+ "repoDir": "assignment/a2",
+ "intro": "对应官方 wi23 的 Assignment 3（PyTorch 神经依存分析器）。站内抽取两个不依赖训练与 GPU 的核心计算：**arc-standard 转移系统的确定性 oracle**（官方 handout 第 2 题要求手工推演的转移序列，这里让程序替你推一遍）与**窗口分类神经网络的前向 / 反向传播**（官方 parser 网络背后一次完整的数值反向传播，讲义《神经网络分类与反向传播》的内核）。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（无 NumPy、无 PyTorch）。官方代码里一行 NumPy 的矩阵运算，这里要用**原生列表与循环**实现同样的数学——这正是把每一步吃透的机会。浮点按 $10^{-4}$ 容差判题（输出 4 位小数即可）。官方完整作业（用 Chen & Manning (2014) 的特征训练分析器）见[官方作业页](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1234/)。",
+ "problems": [
+  {
+   "id": "dependency-transitions",
+   "title": "第 1 题：Arc-Standard 依存分析器与 Oracle 转移序列",
+   "titleEn": "Task 1: Arc-Standard Dependency Parsing and Oracle Transition Sequences",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现官方 Assignment 3 转移式依存分析器的算法内核（讲义《依存句法分析》，转移系统与官方讲义笔记 notes04 的定义一致）：给定句子与每个词的 gold 依存树（每个词的中心词编号），按 **arc-standard** 系统的确定性 oracle 输出转移序列与最终弧集。\n\n配置为（栈 $\\\\sigma$、缓冲 $\\\\beta$、弧集 $A$），初始 $\\\\sigma = [0]$、$\\\\beta = [1, \\\\ldots, n]$、$A = \\\\emptyset$，其中 $0$ 表示 ROOT。记栈顶为 $t$（最后入栈者）、次顶为 $s$；$\\\\mathrm{head}(i)$ 是词 $i$ 的 gold 中心词（$\\\\mathrm{head}(0)$ 无定义）；$\\\\mathrm{ch}(i)$ 是以 $i$ 为中心词的词集合。每一步按以下优先级选一个转移：\n\n1. 若 $|\\\\sigma| \\\\ge 2$ 且 $s \\\\ne 0$ 且 $\\\\mathrm{head}(s) = t$：**LEFT-ARC**（输出 `LA`）——加入弧 $t \\\\to s$，把 $s$ 弹出栈；\n2. 否则若 $|\\\\sigma| \\\\ge 2$ 且 $\\\\mathrm{head}(t) = s$ 且 $\\\\mathrm{ch}(t)$ 中的词全部已在 $A$ 里：**RIGHT-ARC**（输出 `RA`）——加入弧 $s \\\\to t$，把 $t$ 弹出栈；\n3. 否则若 $\\\\beta$ 非空：**SHIFT**（输出 `S`）——$\\\\beta$ 的首词出队压入栈顶；\n4. 否则结束（结束时必有 $\\\\sigma = [0]$ 且 $\\\\beta$ 为空）。\n\n**输入**：第 1 行 `n`（词数，$1 \\\\le n \\\\le 20$）；第 2 行 `n` 个小写英文词（空格分隔）；第 3 行 `n` 个整数，第 $i$ 个是词 $i$ 的中心词编号 $\\\\mathrm{head}(i) \\\\in \\\\{0, 1, \\\\ldots, n\\\\} \\\\setminus \\\\{i\\\\}$（$0$ 表示 ROOT）。保证构成以 ROOT 为根的**投影**依存树。\n\n**输出**：第 1 行是转移序列（恰好 $2n$ 个转移，依次为 `S` / `LA` / `RA`，空格分隔）；接下来 `n` 行每行一条弧「中心词编号 依存词编号」，按依存词编号从小到大排列。",
+   "statementEn": "Implement the algorithmic core of the official Assignment 3 transition-based dependency parser (see the lecture note on dependency parsing; the transition system follows the official notes04 definition): given a sentence and its gold dependency tree (the head index of every word), output the transition sequence produced by the deterministic oracle of the **arc-standard** system, together with the final arc set.\n\nA configuration is (stack $\\\\sigma$, buffer $\\\\beta$, arc set $A$), initialized to $\\\\sigma = [0]$, $\\\\beta = [1, \\\\ldots, n]$, $A = \\\\emptyset$, where $0$ denotes ROOT. Let $t$ be the stack top (pushed last) and $s$ the second item; $\\\\mathrm{head}(i)$ is the gold head of word $i$ ($\\\\mathrm{head}(0)$ is undefined); $\\\\mathrm{ch}(i)$ is the set of words whose head is $i$. At every step pick a transition by this priority:\n\n1. If $|\\\\sigma| \\\\ge 2$ and $s \\\\ne 0$ and $\\\\mathrm{head}(s) = t$: **LEFT-ARC** (print `LA`) — add the arc $t \\\\to s$ and pop $s$;\n2. Else if $|\\\\sigma| \\\\ge 2$ and $\\\\mathrm{head}(t) = s$ and every word in $\\\\mathrm{ch}(t)$ is already in $A$: **RIGHT-ARC** (print `RA`) — add the arc $s \\\\to t$ and pop $t$;\n3. Else if $\\\\beta$ is non-empty: **SHIFT** (print `S`) — dequeue the front of $\\\\beta$ and push it onto the stack;\n4. Otherwise stop (at termination $\\\\sigma = [0]$ and $\\\\beta$ is empty).\n\n**Input**: line 1 `n` (number of words, $1 \\\\le n \\\\le 20$); line 2, `n` lowercase English words (space-separated); line 3, `n` integers where the $i$-th is the head index $\\\\mathrm{head}(i) \\\\in \\\\{0, 1, \\\\ldots, n\\\\} \\\\setminus \\\\{i\\\\}$ of word $i$ ($0$ means ROOT). The input is guaranteed to form a **projective** dependency tree rooted at ROOT.\n\n**Output**: line 1 is the transition sequence (exactly $2n$ transitions, each of `S` / `LA` / `RA`, space-separated); then `n` lines, one arc per line, \"head dependent\", sorted by dependent index ascending.",
+   "editable": [
+    "dependency-transitions.py"
+   ],
+   "focus": {
+    "file": "dependency-transitions.py",
+    "symbol": "arc_standard_oracle"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "7\ni attended lectures in the nlp class\n2 0 2 3 7 7 4\n",
+      "output": "S S LA S S S S S LA LA RA RA RA RA\n2 1\n0 2\n2 3\n3 4\n7 5\n7 6\n4 7\n",
+      "hidden": false
+     },
+     {
+      "input": "4\nthe cat sat down\n2 3 0 3\n",
+      "output": "S S LA S LA S RA RA\n2 1\n3 2\n0 3\n3 4\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact"
+   },
+   "hints": [
+    "方向：纯模拟题。先预处理 children[i]（gold 中心词是 i 的词列表）与「已连弧」布尔数组，然后循环到栈只剩 [0] 为止，每步按优先级 LA → RA → S 判断。",
+    "关键一步：LA 的条件只要 head(s)==t 且 s≠0（不需要检查 s 的孩子）；RA 的条件是 head(t)==s 且 t 的孩子全部已连弧——漏掉这个检查就会提前弹出还有孩子没挂上的词，后面就会卡死。",
+    "伪代码：每步 s=σ[-2]、t=σ[-1]；if s 且 head[s]==t：弹 s 记 LA；elif head[t]==s 且 ch(t) 全连弧：弹 t 记 RA；else：S。n 个词恰好 2n 步、n 条弧，可用来自查。"
+   ],
+   "knowledge": [
+    {
+     "label": "依存句法分析（讲义）",
+     "href": "/courses/cs224n/learn/dependency-parsing"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cs224n/learn/guide"
+    }
+   ],
+   "tags": [
+    "依存句法",
+    "arc-standard",
+    "转移系统",
+    "oracle"
+   ]
+  },
+  {
+   "id": "nn-window-classify",
+   "title": "第 2 题：窗口分类神经网络的前向与反向",
+   "titleEn": "Task 2: Forward and Backward Pass of a Window Classification Network",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "手推并实现讲义《神经网络分类与反向传播》里窗口分类器的完整数值内核（官方作业 parser 网络背后的一次完整前向 + 反向传播）：对一个样本做前向计算并求出全部参数梯度。\n\n网络结构（单样本）：窗口特征 $x \\\\in \\\\mathbb{R}^{d}$，隐藏层 $a = Wx + b$（$W \\\\in \\\\mathbb{R}^{m \\\\times d}$、$b \\\\in \\\\mathbb{R}^{m}$），激活 $h = \\\\mathrm{ReLU}(a)$（按分量取 $\\\\max(z, 0)$），得分 $s = Uh$（$U \\\\in \\\\mathbb{R}^{n \\\\times m}$），预测 $p = \\\\mathrm{softmax}(s)$，其中 $p_i = \\\\frac{e^{s_i}}{\\\\sum_{j=1}^{n} e^{s_j}}$。损失是交叉熵 $J = -\\\\log p_y$（$y$ 为正确类别下标）。\n\n需要输出的梯度（记 $\\\\delta_s = p - e_y$，$e_y$ 是单位向量）：\n$$\\\\frac{\\\\partial J}{\\\\partial U_{ri}} = \\\\delta_{s_r} h_i, \\\\qquad \\\\frac{\\\\partial J}{\\\\partial a_i} = \\\\left[ \\\\sum_{r} U_{ri} \\\\delta_{s_r} \\\\right] \\\\cdot \\\\mathbf{1}[a_i > 0]$$\n$$\\\\frac{\\\\partial J}{\\\\partial b_i} = \\\\frac{\\\\partial J}{\\\\partial a_i}, \\\\qquad \\\\frac{\\\\partial J}{\\\\partial W_{ij}} = \\\\frac{\\\\partial J}{\\\\partial a_i} \\\\, x_j$$\n（$\\\\mathbf{1}[a_i > 0]$ 是 ReLU 的指示导数：$a_i > 0$ 取 1，否则取 0。）\n\n**输入**：第 1 行 `d m n`（特征维、隐藏维、类别数；$1 \\\\le d, m \\\\le 12$，$2 \\\\le n \\\\le 6$）；第 2 行 $x$（`d` 个浮点数）；接下来 `m` 行每行 $W$ 的一行（`d` 个浮点数）；再 1 行 $b$（`m` 个浮点数）；接下来 `n` 行每行 $U$ 的一行（`m` 个浮点数）；最后 1 行是整数 $y$（$0 \\\\le y < n$）。所有浮点分量绝对值不超过 3，且保证每个 $a_i$ 与 0 的距离不小于 $10^{-3}$。\n\n**输出**：第 1 行损失 $J$；接下来 `m` 行每行 $\\\\frac{\\\\partial J}{\\\\partial W}$ 的一行（`d` 个数）；再 1 行 $\\\\frac{\\\\partial J}{\\\\partial b}$（`m` 个数）；接下来 `n` 行每行 $\\\\frac{\\\\partial J}{\\\\partial U}$ 的一行（`m` 个数）。全部保留 4 位小数。",
+   "statementEn": "Work out and implement the full numerical core of the window classifier from the lecture note on neural-network classification and backpropagation (one complete forward + backward pass of the network behind the official parser): run the forward pass on a single sample and compute all parameter gradients.\n\nNetwork (single sample): window features $x \\\\in \\\\mathbb{R}^{d}$; hidden layer $a = Wx + b$ ($W \\\\in \\\\mathbb{R}^{m \\\\times d}$, $b \\\\in \\\\mathbb{R}^{m}$); activation $h = \\\\mathrm{ReLU}(a)$ (componentwise $\\\\max(z, 0)$); scores $s = Uh$ ($U \\\\in \\\\mathbb{R}^{n \\\\times m}$); prediction $p = \\\\mathrm{softmax}(s)$ with $p_i = \\\\frac{e^{s_i}}{\\\\sum_{j=1}^{n} e^{s_j}}$. The loss is cross-entropy $J = -\\\\log p_y$ ($y$ is the gold class index).\n\nThe gradients to output (let $\\\\delta_s = p - e_y$, where $e_y$ is the one-hot vector):\n$$\\\\frac{\\\\partial J}{\\\\partial U_{ri}} = \\\\delta_{s_r} h_i, \\\\qquad \\\\frac{\\\\partial J}{\\\\partial a_i} = \\\\left[ \\\\sum_{r} U_{ri} \\\\delta_{s_r} \\\\right] \\\\cdot \\\\mathbf{1}[a_i > 0]$$\n$$\\\\frac{\\\\partial J}{\\\\partial b_i} = \\\\frac{\\\\partial J}{\\\\partial a_i}, \\\\qquad \\\\frac{\\\\partial J}{\\\\partial W_{ij}} = \\\\frac{\\\\partial J}{\\\\partial a_i} \\\\, x_j$$\n($\\\\mathbf{1}[a_i > 0]$ is the indicator derivative of ReLU: 1 if $a_i > 0$, else 0.)\n\n**Input**: line 1 `d m n` (feature dim, hidden dim, number of classes; $1 \\\\le d, m \\\\le 12$, $2 \\\\le n \\\\le 6$); line 2 is $x$ (`d` floats); then `m` lines, one row of $W$ per line (`d` floats); then 1 line $b$ (`m` floats); then `n` lines, one row of $U$ per line (`m` floats); the last line is the integer $y$ ($0 \\\\le y < n$). All float components have absolute value at most 3, and every $a_i$ is guaranteed to be at distance at least $10^{-3}$ from 0.\n\n**Output**: line 1 is the loss $J$; then `m` lines, one row of $\\\\frac{\\\\partial J}{\\\\partial W}$ per line (`d` numbers); then 1 line $\\\\frac{\\\\partial J}{\\\\partial b}$ (`m` numbers); then `n` lines, one row of $\\\\frac{\\\\partial J}{\\\\partial U}$ per line (`m` numbers). All to 4 decimal places.",
+   "editable": [
+    "nn-window-classify.py"
+   ],
+   "focus": {
+    "file": "nn-window-classify.py",
+    "symbol": "window_net"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4 4 3\n-0.005 0.247 -0.603 0.081\n1.386 0.480 -0.914 0.777\n1.087 -0.687 -0.233 0.209\n0.400 0.945 0.495 -1.423\n0.771 -0.104 0.421 1.037\n0.498 -0.771 -0.014 -1.076\n0.110 -0.160 -0.213 -0.706\n-0.890 -1.029 -1.334 -0.691\n0.805 -0.189 0.512 0.777\n2\n",
+      "output": "0.4401\n0.0016 -0.0811 0.1980 -0.0266\n0.0000 -0.0000 0.0000 -0.0000\n0.0000 -0.0000 0.0000 -0.0000\n0.0000 -0.0000 0.0000 -0.0000\n-0.3284 -0.0000 -0.0000 -0.0000\n0.3367 0.0000 0.0000 0.0000\n0.0990 0.0000 0.0000 0.0000\n-0.4357 -0.0000 -0.0000 -0.0000\n",
+      "hidden": false
+     },
+     {
+      "input": "6 6 4\n-0.383 1.024 -0.074 1.372 1.299 0.333\n1.188 0.848 -0.764 -1.341 -1.405 -0.247\n1.173 -1.470 -0.863 -0.317 0.934 0.121\n0.270 0.441 0.597 0.250 0.400 -1.277\n0.929 -1.374 0.677 1.421 0.916 -0.405\n-0.185 -1.044 -1.267 -1.332 1.300 1.139\n-0.958 -0.900 0.589 0.117 -0.057 0.870\n-0.697 1.413 -0.885 0.810 -1.426 1.239\n-1.248 -0.564 0.105 0.043 -0.271 0.926\n-0.230 0.902 0.187 0.678 -1.394 -0.109\n0.645 0.439 -0.844 -1.442 -1.302 0.679\n-1.417 0.688 0.340 -1.246 -0.407 0.124\n0\n",
+      "output": "1.1501\n-0.0000 0.0000 -0.0000 0.0000 0.0000 0.0000\n-0.3792 1.0139 -0.0733 1.3585 1.2862 0.3297\n-0.0000 0.0000 -0.0000 0.0000 0.0000 0.0000\n-0.1398 0.3738 -0.0270 0.5009 0.4742 0.1216\n0.0000 -0.0000 0.0000 -0.0000 -0.0000 -0.0000\n0.2641 -0.7061 0.0510 -0.9461 -0.8957 -0.2296\n0.0000 0.9902 0.0000 0.3651 -0.0000 -0.6896\n-0.0000 -0.2330 -0.0000 -1.3680 -0.0000 -0.6950\n0.0000 0.2214 0.0000 1.3000 0.0000 0.6604\n0.0000 0.0060 0.0000 0.0355 0.0000 0.0180\n0.0000 0.0055 0.0000 0.0325 0.0000 0.0165\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "方向：老老实实把前向的中间量（a、h、p）存下来，反向全部用它们组装；δs = p − onehot(y)，之后三步链式法则。",
+    "关键一步：δa = (Uᵀ δs) ⊙ 1[a>0]——ReLU 的指示导数作用在预激活上；∂J/∂b = δa，∂J/∂W = δa ⊗ x（外积），∂J/∂U = δs ⊗ h。",
+    "伪代码：ds = p[:]，ds[y] −= 1；dU[r][i] = ds[r]·h[i]；dh[i] = Σ_r U[r][i]·ds[r]；da[i] = dh[i]·(a[i]>0)；dW[i][j] = da[i]·x[j]；db = da。自查：对每个参数分量做中心差分 (J(x+h) − J(x−h))/(2h)，与解析梯度的差应在 1e-6 内。"
+   ],
+   "knowledge": [
+    {
+     "label": "神经网络分类与反向传播（讲义）",
+     "href": "/courses/cs224n/learn/nn-classification"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cs224n/learn/guide"
+    }
+   ],
+   "tags": [
+    "神经网络",
+    "反向传播",
+    "softmax",
+    "交叉熵"
+   ]
+  }
+ ]
+}

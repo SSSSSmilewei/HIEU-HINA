@@ -1,0 +1,204 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-626a",
+  "title": "Robot Sequence",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/626/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n机器人 Calvin 处在一个无限的矩形网格上。Calvin 的源代码包含一个长度为 $n$ 的指令序列，每条指令要么是 'U'、'R'、'D' 或 'L'，分别表示向上、向右、向下或向左移动一格。有多少种方法可以让 Calvin 执行一个非空的连续子串指令后，回到他开始的位置？如果两个子串的起始或结束下标不同，则视为不同的子串。\n\n### 输入格式\n\n输入的第一行包含一个正整数 $n$（$1 \\leq n \\leq 200$），表示指令的数量。\n\n第二行包含 $n$ 个字符，每个字符为 'U'、'R'、'D' 或 'L'，表示 Calvin 的源代码。\n\n### 输出格式\n\n输出一个整数，表示 Calvin 能够执行并回到起始位置的连续子串数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n6\nURLLDR\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n4\nDLUU\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n7\nRLRLRLR\n\n输出：\n12\n```\n\n### 说明/提示\n\n在第一个样例中，整个源代码就满足要求，同时第 2 和第 3 个字符组成的 \"RL\" 子串也满足条件。\n\n注意，在第三个样例中，子串 \"LR\" 出现了三次，因此总结果要计数三次。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "6\nURLLDR",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "4\nDLUU",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "7\nRLRLRLR",
+        "output": "12",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "Calvin the robot lies in an infinite rectangular grid. Calvin's source code contains a list of n commands, each either 'U', 'R', 'D', or 'L' — instructions to move a single square up, right, down, or left, respectively. How many ways can Calvin execute a non-empty contiguous substrings of commands and return to the same square he starts in? Two substrings are considered different if they have different starting or ending indices.\n\n### Input\n\nThe first line of the input contains a single positive integer, n (1 ≤ n ≤ 200) — the number of commands.\n\nThe next line contains n characters, each either 'U', 'R', 'D', or 'L' — Calvin's source code.\n\n### Output\n\nPrint a single integer — the number of contiguous substrings that Calvin can execute and return to his starting square.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6\nURLLDR\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4\nDLUU\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n7\nRLRLRLR\n\nOutput:\n12\n```\n\n### Note\n\nIn the first case, the entire source code works, as well as the \"RL\" substring in the second and third characters.\n\nNote that, in the third case, the substring \"LR\" appears three times, and is therefore counted three times to the total result.\n"
+}

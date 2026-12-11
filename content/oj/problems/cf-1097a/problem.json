@@ -1,0 +1,219 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1097a",
+  "title": "Gennady and a Card Game",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1097/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nGennady 拥有一家位于乡村的小旅馆，过着宁静的生活。他喜欢散步、看日落，还喜欢和住在旅馆的游客打牌。他最喜欢的游戏叫做 “Mau-Mau”。\n\n玩 Mau-Mau 需要一副 $52$ 张的扑克牌。每张牌有一个花色（方块 D、梅花 C、黑桃 S 或红桃 H），以及一个点数（2、3、4、5、6、7、8、9、T、J、Q、K 或 A）。\n\n游戏开始时，桌面上有一张牌，你手里有五张牌。你可以打出一张手牌，当且仅当它与桌面上的牌有相同的点数或相同的花色。\n\n为了检验你是否是一个合格的牌友，Gennady 给你出了一道题。给定桌面上的一张牌和你手中的五张牌，判断你是否可以打出至少一张牌。\n\n### 输入格式\n\n输入的第一行是一个字符串，表示桌面上的那张牌。第二行包含五个字符串，表示你手中的五张牌。\n\n每个字符串长度为两位。第一位表示点数，属于集合 $\\{{\\tt 2}, {\\tt 3}, {\\tt 4}, {\\tt 5}, {\\tt 6}, {\\tt 7}, {\\tt 8}, {\\tt 9}, {\\tt T}, {\\tt J}, {\\tt Q}, {\\tt K}, {\\tt A}\\}$。第二位表示花色，属于集合 $\\{{\\tt D}, {\\tt C}, {\\tt S}, {\\tt H}\\}$。\n\n输入中的所有牌都不相同。\n\n### 输出格式\n\n如果你可以打出至少一张手牌，输出一行 \"YES\"。否则，输出一行 \"NO\"。\n\n你可以用任意大小写字母输出答案。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nAS\n2H 4C TH JH AD\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n2H\n3D 4C AC KD AS\n\n输出：\nNO\n```\n\n**样例 3**\n\n```text\n输入：\n4D\nAS AC AD AH 5H\n\n输出：\nYES\n```\n\n### 说明/提示\n\n在第一个样例中，桌面上有一张黑桃 A（AS）。你可以打出方块 A（AD），因为它们的点数相同。\n\n在第二个样例中，你无法打出任何一张牌。\n\n在第三个样例中，你可以打出方块 A（AD），因为它与桌面上的方块 4（4D）花色相同。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "AS\n2H 4C TH JH AD",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "2H\n3D 4C AC KD AS",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "4D\nAS AC AD AH 5H",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "Gennady owns a small hotel in the countryside where he lives a peaceful life. He loves to take long walks, watch sunsets and play cards with tourists staying in his hotel. His favorite game is called \"Mau-Mau\".\n\nTo play Mau-Mau, you need a pack of $52$ cards. Each card has a suit (Diamonds — D, Clubs — C, Spades — S, or Hearts — H), and a rank (2, 3, 4, 5, 6, 7, 8, 9, T, J, Q, K, or A).\n\nAt the start of the game, there is one card on the table and you have five cards in your hand. You can play a card from your hand if and only if it has the same rank or the same suit as the card on the table.\n\nIn order to check if you'd be a good playing partner, Gennady has prepared a task for you. Given the card on the table and five cards in your hand, check if you can play at least one card.\n\n### Input\n\nThe first line of the input contains one string which describes the card on the table. The second line contains five strings which describe the cards in your hand.\n\nEach string is two characters long. The first character denotes the rank and belongs to the set $\\{{\\tt 2}, {\\tt 3}, {\\tt 4}, {\\tt 5}, {\\tt 6}, {\\tt 7}, {\\tt 8}, {\\tt 9}, {\\tt T}, {\\tt J}, {\\tt Q}, {\\tt K}, {\\tt A}\\}$. The second character denotes the suit and belongs to the set $\\{{\\tt D}, {\\tt C}, {\\tt S}, {\\tt H}\\}$.\n\nAll the cards in the input are different.\n\n### Output\n\nIf it is possible to play a card from your hand, print one word \"YES\". Otherwise, print \"NO\".\n\nYou can print each letter in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nAS\n2H 4C TH JH AD\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n2H\n3D 4C AC KD AS\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\n4D\nAS AC AD AH 5H\n\nOutput:\nYES\n```\n\n### Note\n\nIn the first example, there is an Ace of Spades (AS) on the table. You can play an Ace of Diamonds (AD) because both of them are Aces.\n\nIn the second example, you cannot play any card.\n\nIn the third example, you can play an Ace of Diamonds (AD) because it has the same suit as a Four of Diamonds (4D), which lies on the table.\n"
+}

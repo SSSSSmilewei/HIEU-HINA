@@ -579,3 +579,14 @@ PRACTICE = {
              [("官方示例", ["make_repeater(increment, 3)(5)", "make_repeater(triple, 5)(1)", "make_repeater(square, 2)(5)", "make_repeater(square, 3)(5)"])]),
     ],
 }
+
+# 「要做什么」页和练手题列表里显示的标题（lab00 的两道题）
+_TITLES = {
+    ("lab00", "twenty-twenty-six"): "用表达式拼出 2026",
+    ("lab00", "ok-unlock"): "认识 ok：`-q` 和 `-u` 是什么",
+}
+for _k, _qs in PRACTICE.items():
+    for _q in _qs:
+        _t = _TITLES.get((_k, _q["id"]))
+        if _t:
+            _q["title"] = _t

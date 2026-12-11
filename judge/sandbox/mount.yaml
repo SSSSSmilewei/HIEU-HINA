@@ -16,6 +16,11 @@ mount:
     source: /usr
     target: /usr
     readonly: true
+  # deno 装在 /usr/local/bin（TypeScript 直跑）
+  - type: bind
+    source: /usr/local
+    target: /usr/local
+    readonly: true
   - type: bind
     source: /etc/ld.so.cache
     target: /etc/ld.so.cache

@@ -6,6 +6,7 @@ import { getCourse, getPackageJson } from "../catalog";
 import { type Ctx, HttpError, type Router, json } from "../http";
 import { adminLink, enqueue, flush } from "../notify";
 import { isAdmin, requireAdmin, requireUser, shownName, viewerId } from "./common";
+import { activeExam } from "./exams";
 
 /**
  * 蓝色钉子：在讲义的某一段（或某道练手题）上钉一个问题，大家在下面讨论，Agent 的回答也留在里面。
@@ -206,6 +207,7 @@ export function pinRoutes(api: Router) {
     const pin = await pinRow(c, c.params.id);
     if (pin.kind === "note") throw new HttpError(400, "标记不能请 AI 回答；想问的话请改用「提问」");
     const db = c.env.DB;
+    if (await activeExam(db, u.id)) throw new HttpError(403, "测验进行中，不能请 AI 回答。交卷之后就可以使用");
     const dayStart = Date.parse(`${new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10)}T00:00:00+08:00`);
     const [mine, onPin] = await Promise.all([
       db.prepare("SELECT COUNT(*) AS n FROM pin_messages WHERE author_kind = 'agent' AND user_id = ? AND created_at >= ?").bind(u.id, dayStart).first<{ n: number }>(),

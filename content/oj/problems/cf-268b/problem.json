@@ -1,0 +1,194 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-268b",
+  "title": "Buttons",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/268/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nManao 正在尝试打开一个非常有挑战性的锁。这个锁上有 $n$ 个按钮，要打开它，你需要按照特定的顺序依次按下这些按钮。当你按下某个按钮时，要么该按钮一直保持按下的状态（表示你猜对了，下一个该按的就是这个按钮），要么所有已经按下的按钮会全部复位。当所有按钮都被同时按下时，锁就会被打开。\n\n以有三个按钮为例。假设正确的开启顺序是：{2, 3, 1}。如果你第一次按 1 或 3，则按钮会立即复位。如果你先按 2，则它会保持按下状态。如果在 2 之后按 1，全部按钮会复位。如果在 2 之后按 3，则 2 和 3 会都保持按下。当你已经有两个按钮保持按下时，只需按下按钮 1 就可以打开锁。\n\nManao 并不知道正确的开启顺序。但是他非常聪明，并且会用最优的策略行动。请计算在最坏情况下，他需要按下按钮的次数。\n\n### 输入格式\n\n一行一个整数 $n$（$1 \\leq n \\leq 2000$），表示锁上有多少个按钮。\n\n### 输出格式\n\n输出一行，在最坏情况下，Manao 需要按下按钮的次数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n3\n\n输出：\n7\n```\n\n### 说明/提示\n\n请考虑第一个样例测试。Manao 可能第一次按错按钮。如果出现这种情况，他第二次就能猜中正确的按钮。等到他知道第一个正确按钮后，他第三次按就能推测出第二个正确按钮。由此，在最坏情况下，他只需按下 3 次按钮。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "3",
+        "output": "7",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Manao is trying to open a rather challenging lock. The lock has n buttons on it and to open it, you should press the buttons in a certain order to open the lock. When you push some button, it either stays pressed into the lock (that means that you've guessed correctly and pushed the button that goes next in the sequence), or all pressed buttons return to the initial position. When all buttons are pressed into the lock at once, the lock opens.\n\nConsider an example with three buttons. Let's say that the opening sequence is: {2, 3, 1}. If you first press buttons 1 or 3, the buttons unpress immediately. If you first press button 2, it stays pressed. If you press 1 after 2, all buttons unpress. If you press 3 after 2, buttons 3 and 2 stay pressed. As soon as you've got two pressed buttons, you only need to press button 1 to open the lock.\n\nManao doesn't know the opening sequence. But he is really smart and he is going to act in the optimal way. Calculate the number of times he's got to push a button in order to open the lock in the worst-case scenario.\n\n### Input\n\nA single line contains integer n (1 ≤ n ≤ 2000) — the number of buttons the lock has.\n\n### Output\n\nIn a single line print the number of times Manao has to push a button in the worst-case scenario.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n3\n\nOutput:\n7\n```\n\n### Note\n\nConsider the first test sample. Manao can fail his first push and push the wrong button. In this case he will already be able to guess the right one with his second push. And his third push will push the second right button. Thus, in the worst-case scenario he will only need 3 pushes.\n"
+}

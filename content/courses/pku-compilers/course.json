@@ -1,7 +1,7 @@
 {
  "format": "hiana-course@1",
  "slug": "pku-compilers",
- "title": "PKU 编译原理实践",
+ "title": "北京大学编译原理实践（PKU Compilers Practice）",
  "category": "编译原理",
  "provider": "北京大学",
  "instructors": [],
@@ -11,7 +11,7 @@
  "hours": "60 小时",
  "summary": "北京大学的编译原理实践课程旨在实现一个从精简版的 C 语言 —— SysY 编译到 RISC-V 汇编的编译器。和其他提供了框架代码的课程不同，该课程给予了你极大的自由度，测试程序只会对你输出的汇编代码的正确性进行测试，而不会对你编译器的具体设计甚至使用的编程语言做任何限制……",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "介绍文字 © csdiy.wiki，MIT 许可；讲义与附录 © MaxXing（pku-minic/online-doc，文档 v2.0.0，CC BY-NC-SA 4.0），中文页为官方原文、站内仅作路径改写；英文对照为海纳协会的非官方机器翻译，仅供本校非商业学习交流",
  "intro": {
   "community": "## 课程简介\n\n北京大学的编译原理实践课程旨在实现一个从精简版的 C 语言 —— SysY 编译到 RISC-V 汇编的编译器。和其他提供了框架代码的课程不同，该课程给予了你极大的自由度，测试程序只会对你输出的汇编代码的正确性进行测试，而不会对你编译器的具体设计甚至使用的编程语言做任何限制。你需要从一个空文件夹开始一步步构建出独属于你自己的编译器。但平地起高楼即使对于北大的同学也是相当有难度的，因此课程助教 [@MaxXing](https://github.com/MaxXSoft) 在2022年对课程实验进行重大升级，为课程专门设计了一种中间表示 Koopa IR (intermediate representation)。Koopa IR 在设计上更为合理，在形式上类似于 LLVM IR，但简化了相当多的内容，只专注于实践需要的部分。与此同时，还为 Koopa IR 设计了配套的运行时库，你可以借助这套运行时库轻松地解析/生成/修改/输出 Koopa IR，完全不需要对其他无用的细节做过多考虑。另外，还有一份保姆级的文档将构建编译器这样一个大工程循序渐进地拆分成了9个小步骤，让任何愿意花时间的同学都可以更容易地实现自己的编译器。\n\n以下内容摘自 @MaxXing 在其 [Blog](https://blog.maxxsoft.net/index.php/archives/145/) 中对该课程实验的介绍：\n\n---\n\n你可能已经见过无数个教你写编译器的教程了，但它们也许或多或少存在各种问题，导致你看了它们之后，依然觉得无从下手：\n\n- 教程并非面向“零编译器基础”的人群，理解起来比较费劲。\n- 只教了怎么做一个编译器，但没教为什么这么做，读完之后还是觉得一头雾水。\n- 开始编码之前，需要复杂的环境配置，开局劝退。\n- 上来先做和“编译一个程序”这件事八竿子打不着的东西，跟着教程学一个月才能看到自己的编译器编出一个能跑的程序，反馈周期过长。\n- 最终写出来的只是个解释器，或者不能编译到真实的 ISA（例如输出了某种字节码），或者高度依赖其他框架（例如 LLVM），让人体会不到那种“我真的写出个编译器”的成就感，以及“所有事情都由自己实现”的酣畅感。\n- 实现的编译器只能编译一些过于简单的程序，比如排序算法等等，看起来非常无聊。谁会没事干排序玩啊？\n- 教程及其配套资源非中文，或需要付费，且不开源。\n\n研究生期间，我一直在担任本科编译原理课程的助教。为了让本科生更好地理解编译器工作的原理，在参考多个其他教程之后，我设计了一套全新的，教你从零开始写个编译器的教程：\n\n- 你可以使用 C/C++/Rust 开发你的编译器，教程只要求你具备使用这些语言编程的能力，不要求任何编译原理的基础和相关实践经验。\n- 教程除了告诉你要如何写一个编译器，还会告诉你为什么这么做，以及除此之外还能怎么做。\n- 教程采用增量式、迭代式的思路，引导你从一个只能处理 main 函数的编译器开始，逐步扩展实现一个能处理包括控制流、函数调用、数组在内的，类 C 语言的编译器。编译器可以输出 RISC-V 汇编。\n- 提供基于 Docker 的实验环境，一键配置。环境中还附带自动测试脚本，一键测试你写的编译器。\n- 教程介绍了相关工具，可以为你代劳一些枯燥的苦力活，比如生成 lexer/parser，解析和生成 IR 等等。剩下的事情，如构建 AST、语义分析、生成 IR 以及生成目标代码，完全由你自己编程实现。\n- 你最终实现的编译器足以编译很多复杂的程序，例如 Mandelbrot 集绘制程序，或者 Lisp 解释器（这个解释器甚至可以解释另一个 Lisp 解释器）。我们会提供这些程序，让你用你写的编译器体验到最真实的快乐。\n- 教程及其配套工具、实验环境等，全部开源，完全免费！\n- 你可以从 GitHub Pages 上访问到这个教程：[北京大学编译实践课程在线文档](https://pku-minic.github.io/online-doc/#/)。如果你之前从来没有尝试过自己写一个编译器，不如现在就来试一下吧！\n\n我的愿望是，让每个人都感受到写编译器的快乐。\n\n---\n\n最后，向 @MaxXing 致以我崇高的敬意。—— from PKUFlyingPig\n",
   "communitySource": {
@@ -24,9 +24,1447 @@
  "links": [
   {
    "kind": "website",
-   "label": "课程网站",
+   "label": "官方在线文档",
    "url": "https://pku-minic.github.io/online-doc"
+  },
+  {
+   "kind": "repo",
+   "label": "官方文档仓库",
+   "url": "https://github.com/pku-minic/online-doc"
+  },
+  {
+   "kind": "repo",
+   "label": "课程主页（北大）",
+   "url": "https://pku-compilers.github.io/course/public/"
   }
  ],
- "modules": []
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "官方在线文档",
+       "url": "https://pku-minic.github.io/online-doc"
+      },
+      {
+       "kind": "repo",
+       "label": "官方文档仓库",
+       "url": "https://github.com/pku-minic/online-doc"
+      },
+      {
+       "kind": "repo",
+       "label": "课程主页（北大）",
+       "url": "https://pku-compilers.github.io/course/public/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "preface",
+   "title": "写在前面",
+   "items": [
+    {
+     "id": "preface-lab",
+     "kind": "reading",
+     "title": "实验说明",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "preface-lab",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/preface/lab"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "preface-prereq",
+     "kind": "reading",
+     "title": "前置知识",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "preface-prereq",
+       "title": "前置知识"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/preface/prerequisites"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "preface-facing",
+     "kind": "reading",
+     "title": "如何面对问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "preface-facing",
+       "title": "如何面对问题"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/preface/facing-problems"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv0",
+   "title": "Lv0. 环境配置",
+   "items": [
+    {
+     "id": "lv0-docker",
+     "kind": "reading",
+     "title": "Lv0.1. 配置 Docker",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv0-docker",
+       "title": "Lv0.1. 配置 Docker"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv0-env-config/docker"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv0-koopa",
+     "kind": "reading",
+     "title": "Lv0.2. Koopa IR 简介",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv0-koopa",
+       "title": "Lv0.2. Koopa IR 简介"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv0-env-config/koopa"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv0-riscv",
+     "kind": "reading",
+     "title": "Lv0.3. RISC-V 简介",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv0-riscv",
+       "title": "Lv0.3. RISC-V 简介"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv0-env-config/riscv"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv0-language",
+     "kind": "reading",
+     "title": "Lv0.4 选择你的编程语言",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv0-language",
+       "title": "Lv0.4 选择你的编程语言"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv0-env-config/language"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv1",
+   "title": "Lv1. main 函数与词法/语法分析",
+   "items": [
+    {
+     "id": "lv1-structure",
+     "kind": "reading",
+     "title": "Lv1.1. 编译器的结构",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv1-structure",
+       "title": "Lv1.1. 编译器的结构"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv1-main/structure"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv1-lexer-parser",
+     "kind": "reading",
+     "title": "Lv1.2. 词法/语法分析初见",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lv1-lexer-parser",
+       "title": "Lv1.2. 词法/语法分析初见"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv1-main/lexer-parser"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-lexer-tokens",
+       "type": "choice",
+       "origin": "official",
+       "title": "词法分析的输出",
+       "prompt": "按官方文档的讲法，词法分析器（lexer）的输入和输出分别是什么？",
+       "options": [
+        "输入是正则表达式，输出是 ASCII 字符",
+        "输入是字符流，输出是 token 流（记号序列）",
+        "输入是 token 流，输出是抽象语法树",
+        "输入是字符流，输出是抽象语法树"
+       ],
+       "answer": 1,
+       "explain": "官方文档（Lv1.2）把编译器的第一步描述为：词法分析器读入字符流，输出 token 流；语法分析器再读入 token 流。"
+      }
+     ]
+    },
+    {
+     "id": "lv1-parsing-main",
+     "kind": "reading",
+     "title": "Lv1.3. 解析 `main` 函数",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lv1-parsing-main",
+       "title": "Lv1.3. 解析 `main` 函数"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv1-main/parsing-main"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv1-ir-gen",
+     "kind": "reading",
+     "title": "Lv1.4. IR 生成",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv1-ir-gen",
+       "title": "Lv1.4. IR 生成"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv1-main/ir-gen"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv1-testing",
+     "kind": "reading",
+     "title": "Lv1.5. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv1-testing",
+       "title": "Lv1.5. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv1-main/testing"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "hw-lv1-lexer",
+     "kind": "assignment",
+     "title": "站内作业：SysY 子集词法分析器",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "hw-lv1-lexer",
+       "title": "站内作业：SysY 子集词法分析器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv2",
+   "title": "Lv2. 初试目标代码生成",
+   "items": [
+    {
+     "id": "lv2-processing-ir",
+     "kind": "reading",
+     "title": "Lv2.1. 处理 Koopa IR",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv2-processing-ir",
+       "title": "Lv2.1. 处理 Koopa IR"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv2-code-gen/processing-ir"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv2-code-gen",
+     "kind": "reading",
+     "title": "Lv2.2. 目标代码生成",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lv2-code-gen",
+       "title": "Lv2.2. 目标代码生成"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv2-code-gen/code-gen"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv2-testing",
+     "kind": "reading",
+     "title": "Lv2.3. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv2-testing",
+       "title": "Lv2.3. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv2-code-gen/testing"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv3",
+   "title": "Lv3. 表达式",
+   "items": [
+    {
+     "id": "lv3-unary",
+     "kind": "reading",
+     "title": "Lv3.1. 一元表达式",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv3-unary",
+       "title": "Lv3.1. 一元表达式"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv3-expr/unary-exprs"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv3-arithmetic",
+     "kind": "reading",
+     "title": "Lv3.2. 算术表达式",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv3-arithmetic",
+       "title": "Lv3.2. 算术表达式"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv3-expr/arithmetic-exprs"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv3-comp-logical",
+     "kind": "reading",
+     "title": "Lv3.3. 比较和逻辑表达式",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv3-comp-logical",
+       "title": "Lv3.3. 比较和逻辑表达式"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv3-expr/comp-n-logical-exprs"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "hw-lv3-expr",
+     "kind": "assignment",
+     "title": "站内作业：表达式求值与三地址 IR 生成",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "hw-lv3-expr",
+       "title": "站内作业：表达式求值与三地址 IR 生成"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv4",
+   "title": "Lv4. 常量和变量",
+   "items": [
+    {
+     "id": "lv4-const",
+     "kind": "reading",
+     "title": "Lv4.1. 常量",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv4-const",
+       "title": "Lv4.1. 常量"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv4-const-n-var/const"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv4-var-assign",
+     "kind": "reading",
+     "title": "Lv4.2. 变量和赋值",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv4-var-assign",
+       "title": "Lv4.2. 变量和赋值"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv4-const-n-var/var-n-assign"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv4-testing",
+     "kind": "reading",
+     "title": "Lv4.3. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv4-testing",
+       "title": "Lv4.3. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv4-const-n-var/testing"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "hw-lv4-symtab",
+     "kind": "assignment",
+     "title": "站内作业：嵌套作用域符号表与常量传播",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "hw-lv4-symtab",
+       "title": "站内作业：嵌套作用域符号表与常量传播"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv5",
+   "title": "Lv5. 语句块和作用域",
+   "items": [
+    {
+     "id": "lv5-implementing",
+     "kind": "reading",
+     "title": "Lv5.1. 实现",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv5-implementing",
+       "title": "Lv5.1. 实现"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv5-block-n-scope/implementing"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-scope-shadow",
+       "type": "choice",
+       "origin": "official",
+       "title": "作用域遮蔽（官方示例）",
+       "prompt": "官方文档给出的示例程序：\n\n```c\nint main() {\n  int a = 1;\n  {\n    a = 2;\n    int a = 3;\n  }\n  return a;\n}\n```\n\n`main` 的返回值是多少？",
+       "options": [
+        "1",
+        "2",
+        "3",
+        "未定义行为"
+       ],
+       "answer": 1,
+       "explain": "内层块先执行 `a = 2;`，此时 `a` 还是外层的 `a`（外层 a 变为 2）；随后声明的 `int a = 3;` 遮蔽外层 `a`，只在块内有效；块结束后返回的是外层的 `a`，即 2。这是官方文档 Lv5.1 的原例。"
+      }
+     ]
+    },
+    {
+     "id": "lv5-testing",
+     "kind": "reading",
+     "title": "Lv5.2. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv5-testing",
+       "title": "Lv5.2. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv5-block-n-scope/testing"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv6",
+   "title": "Lv6. if 语句",
+   "items": [
+    {
+     "id": "lv6-if-else",
+     "kind": "reading",
+     "title": "Lv6.1. 处理 `if/else`",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv6-if-else",
+       "title": "Lv6.1. 处理 `if/else`"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv6-if/if-else"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv6-short-circuit",
+     "kind": "reading",
+     "title": "Lv6.2. 短路求值",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv6-short-circuit",
+       "title": "Lv6.2. 短路求值"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv6-if/short-circuit"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-short-circuit",
+       "type": "choice",
+       "origin": "official",
+       "title": "短路求值",
+       "prompt": "SysY 里表达式 `0 && (1 / 0 == 0)` 的求值结果是什么？",
+       "options": [
+        "程序会因除以零崩溃",
+        "结果是 0（false）：`&&` 左边为假时右边不再求值",
+        "结果是 1（true）",
+        "编译器报错，拒绝编译"
+       ],
+       "answer": 1,
+       "explain": "官方文档（Lv6.2）要求逻辑与 `&&`、逻辑或 `||` 按 C 语义短路求值：左边已经能决定结果时，右边不能被求值。所以除零根本不会发生，表达式值为 0。"
+      }
+     ]
+    },
+    {
+     "id": "lv6-testing",
+     "kind": "reading",
+     "title": "Lv6.3. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv6-testing",
+       "title": "Lv6.3. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv6-if/testing"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv7",
+   "title": "Lv7. while 语句",
+   "items": [
+    {
+     "id": "lv7-while",
+     "kind": "reading",
+     "title": "Lv7.1. 处理 `while`",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv7-while",
+       "title": "Lv7.1. 处理 `while`"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv7-while/while"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv7-break-continue",
+     "kind": "reading",
+     "title": "Lv7.2. `break` 和 `continue`",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv7-break-continue",
+       "title": "Lv7.2. `break` 和 `continue`"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv7-while/break-n-continue"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv7-testing",
+     "kind": "reading",
+     "title": "Lv7.3. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv7-testing",
+       "title": "Lv7.3. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv7-while/testing"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv8",
+   "title": "Lv8. 函数和全局变量",
+   "items": [
+    {
+     "id": "lv8-func-def-call",
+     "kind": "reading",
+     "title": "Lv8.1. 函数定义和调用",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "lv8-func-def-call",
+       "title": "Lv8.1. 函数定义和调用"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv8-func-n-global/func-def-n-call"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-args-reg",
+       "type": "choice",
+       "origin": "official",
+       "title": "函数参数寄存器",
+       "prompt": "按官方文档（Lv8.1，RISC-V 调用约定），调用函数时前几个整型参数放在哪几个寄存器里？",
+       "options": [
+        "t0–t3",
+        "a0–a7，共 8 个",
+        "s0–s7",
+        "全部压栈，不用寄存器"
+       ],
+       "answer": 1,
+       "explain": "RISC-V 调用约定：前 8 个整型参数依次放入 a0–a7，超过 8 个（或聚合类型）的参数通过栈传递。"
+      }
+     ]
+    },
+    {
+     "id": "lv8-lib-funcs",
+     "kind": "reading",
+     "title": "Lv8.2. SysY 库函数",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv8-lib-funcs",
+       "title": "Lv8.2. SysY 库函数"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv8-func-n-global/lib-funcs"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv8-globals",
+     "kind": "reading",
+     "title": "Lv8.3. 全局变量和常量",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lv8-globals",
+       "title": "Lv8.3. 全局变量和常量"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv8-func-n-global/globals"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv8-testing",
+     "kind": "reading",
+     "title": "Lv8.4. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv8-testing",
+       "title": "Lv8.4. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv8-func-n-global/testing"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "lv9",
+   "title": "Lv9. 数组",
+   "items": [
+    {
+     "id": "lv9-1d-array",
+     "kind": "reading",
+     "title": "Lv9.1. 一维数组",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lv9-1d-array",
+       "title": "Lv9.1. 一维数组"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9-array/1d-array"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-array-addr",
+       "type": "choice",
+       "origin": "official",
+       "title": "数组元素的地址",
+       "prompt": "`int a[10]` 的首地址存在 `t0` 里，要取 `a[3]` 的地址放到 `t1`，正确的指令序列是？",
+       "options": [
+        "`li t1 3` 后 `add t1 t0 t1`",
+        "`li t1 12` 后 `add t1 t0 t1`（每个 int 4 字节）",
+        "`li t1 3` 后 `mul t1 t1 t0`",
+        "`lw t1 3(t0)`"
+       ],
+       "answer": 1,
+       "explain": "`a[3]` 的地址 = 首地址 + 3 × 4 字节 = 首地址 + 12。`lw` 是「取该地址上的值」，不是取地址。"
+      }
+     ]
+    },
+    {
+     "id": "lv9-nd-array",
+     "kind": "reading",
+     "title": "Lv9.2. 多维数组",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "lv9-nd-array",
+       "title": "Lv9.2. 多维数组"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9-array/nd-array"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv9-array-param",
+     "kind": "reading",
+     "title": "Lv9.3. 数组参数",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lv9-array-param",
+       "title": "Lv9.3. 数组参数"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9-array/array-param"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lv9-testing",
+     "kind": "reading",
+     "title": "Lv9.4. 测试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lv9-testing",
+       "title": "Lv9.4. 测试"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9-array/testing"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "hw-lv8-regalloc",
+     "kind": "assignment",
+     "title": "站内作业：线性扫描寄存器分配",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "hw-lv8-regalloc",
+       "title": "站内作业：线性扫描寄存器分配"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录与参考手册",
+   "items": [
+    {
+     "id": "app-why",
+     "kind": "reading",
+     "title": "为什么学编译?",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-why",
+       "title": "为什么学编译?"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/why"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-environment",
+     "kind": "reading",
+     "title": "实验环境使用说明",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-environment",
+       "title": "实验环境使用说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/environment"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-sysy-spec",
+     "kind": "reading",
+     "title": "SysY 语言规范",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-sysy-spec",
+       "title": "SysY 语言规范"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/sysy-spec"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-sysy-runtime",
+     "kind": "reading",
+     "title": "SysY 运行时库",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-sysy-runtime",
+       "title": "SysY 运行时库"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/sysy-runtime"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-koopa",
+     "kind": "reading",
+     "title": "Koopa IR 规范",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-koopa",
+       "title": "Koopa IR 规范"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-koopa-alloc",
+       "type": "choice",
+       "origin": "official",
+       "title": "读懂 Koopa IR",
+       "prompt": "Koopa IR 语句 `%0 = alloc i32` 的含义是？",
+       "options": [
+        "在栈上分配一个 32 位整型变量的空间，`%0` 指向它",
+        "把整数 32 存进变量 `%0`",
+        "声明一个名为 i32 的标签",
+        "申请 32 字节的堆内存"
+       ],
+       "answer": 0,
+       "explain": "`alloc` 在栈上分配一个指定类型（这里 `i32`，32 位整型）的空间并返回指向它的指针；SysY 的局部变量编译到 Koopa IR 时就是这样分配的。"
+      }
+     ]
+    },
+    {
+     "id": "app-libkoopa",
+     "kind": "reading",
+     "title": "Koopa IR C 接口 (`libkoopa`)",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-libkoopa",
+       "title": "Koopa IR C 接口 (`libkoopa`)"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/libkoopa"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-riscv-insts",
+     "kind": "reading",
+     "title": "RISC-V 指令速查",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-riscv-insts",
+       "title": "RISC-V 指令速查"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/riscv-insts"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-oj",
+     "kind": "reading",
+     "title": "在线评测使用说明",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-oj",
+       "title": "在线评测使用说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/oj"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-references",
+     "kind": "reading",
+     "title": "参考文献",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-references",
+       "title": "参考文献"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/references"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "app-examples",
+     "kind": "reading",
+     "title": "示例编译器",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "app-examples",
+       "title": "示例编译器"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/misc-app-ref/examples"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "advanced",
+   "title": "进阶：新的开始（Lv9+）",
+   "items": [
+    {
+     "id": "adv-overview",
+     "kind": "reading",
+     "title": "Lv9+. 新的开始",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adv-overview",
+       "title": "Lv9+. 新的开始"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/README"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "adv-go-further",
+     "kind": "reading",
+     "title": "Lv9+.6. 向着更远处进发",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adv-go-further",
+       "title": "Lv9+.6. 向着更远处进发"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/go-further"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "adv-reg-alloc",
+     "kind": "reading",
+     "title": "Lv9+.2. 寄存器分配",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adv-reg-alloc",
+       "title": "Lv9+.2. 寄存器分配"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/reg-alloc"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "adv-ssa",
+     "kind": "reading",
+     "title": "Lv9+.4. SSA 形式",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adv-ssa",
+       "title": "Lv9+.4. SSA 形式"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/ssa-form"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "adv-opt",
+     "kind": "reading",
+     "title": "Lv9+.3. 优化",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adv-opt",
+       "title": "Lv9+.3. 优化"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/opt"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "adv-awesome",
+     "kind": "reading",
+     "title": "Lv9+.1. 你的编译器超强的",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adv-awesome",
+       "title": "Lv9+.1. 你的编译器超强的"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方原文",
+       "url": "https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/awesome-compiler"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核（词法 / 文法 / IR / RISC-V）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方文档目录（备考范围）",
+       "url": "https://pku-minic.github.io/online-doc/#/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,313 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-957a",
+  "title": "Tritonic Iridescence",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/957/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在欣赏着无数春日色彩交织的美景时，画家 Arkady 摆出了一块很长很长的画布。\n\nArkady 拥有足够多的三种颜色的颜料：青色、品红和黄色。在这条被分成 $n$ 个连续段的一维画布上，每一段都需要被涂上一种颜色。\n\nArkady 已经涂好了其中一些（可能没有，也可能全部）段，现在他把画笔交给你。你需要判断，是否存在至少两种不同的方法来为所有未涂色的段上色，使得没有两个相邻的段颜色相同。如果且仅有某一段在两种方案中被涂上了不同的颜色，这两种方案才被认为是不同的。\n\n### 输入格式\n\n第一行包含一个正整数 $n$（$1 \\leq n \\leq 100$），表示画布的长度。\n\n第二行包含一个长度为 $n$ 的字符串 $s$，第 $i$ 个字符为 'C'（表示该段已被涂为青色）、'M'（表示已被涂为品红）、'Y'（表示已被涂为黄色），或 '?'（表示该段尚未涂色）。\n\n### 输出格式\n\n如果存在至少两种不同的上色方法，输出 \"Yes\"；否则输出 \"No\"（不带引号）。\n\n你可以用任意大小写输出每个字符。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\nCY??Y\n\n输出：\nYes\n```\n\n**样例 2**\n\n```text\n输入：\n5\nC?C?Y\n\n输出：\nYes\n```\n\n**样例 3**\n\n```text\n输入：\n5\n?CYC?\n\n输出：\nYes\n```\n\n**样例 4**\n\n```text\n输入：\n5\nC??MM\n\n输出：\nNo\n```\n\n**样例 5**\n\n```text\n输入：\n3\nMMY\n\n输出：\nNo\n```\n\n### 说明/提示\n\n对于第一个样例，恰好有两种不同的上色方法：CYCMY 和 CYMCY。\n\n对于第二个样例，也恰好有两种不同的上色方法：CMCMY 和 CYCMY。\n\n对于第三个样例，有四种上色方法：MCYCM、MCYCY、YCYCM 和 YCYCY。\n\n对于第四个样例，无论如何为未涂色的段上色，已存在的品红段都会导致无法满足要求。第五个样例同理。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\nCY??Y",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "5\nC?C?Y",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "5\n?CYC?",
+        "output": "Yes",
+        "hidden": false
+      },
+      {
+        "input": "5\nC??MM",
+        "output": "No",
+        "hidden": false
+      },
+      {
+        "input": "3\nMMY",
+        "output": "No",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Overlooking the captivating blend of myriads of vernal hues, Arkady the painter lays out a long, long canvas.\n\nArkady has a sufficiently large amount of paint of three colours: cyan, magenta, and yellow. On the one-dimensional canvas split into n consecutive segments, each segment needs to be painted in one of the colours.\n\nArkady has already painted some (possibly none or all) segments and passes the paintbrush to you. You are to determine whether there are at least two ways of colouring all the unpainted segments so that no two adjacent segments are of the same colour. Two ways are considered different if and only if a segment is painted in different colours in them.\n\n### Input\n\nThe first line contains a single positive integer n (1 ≤ n ≤ 100) — the length of the canvas.\n\nThe second line contains a string s of n characters, the i-th of which is either 'C' (denoting a segment painted in cyan), 'M' (denoting one painted in magenta), 'Y' (one painted in yellow), or '?' (an unpainted one).\n\n### Output\n\nIf there are at least two different ways of painting, output \"Yes\"; otherwise output \"No\" (both without quotes).\n\nYou can print each character in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\nCY??Y\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n5\nC?C?Y\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n5\n?CYC?\n\nOutput:\nYes\n```\n\n**Example 4**\n\n```text\nInput:\n5\nC??MM\n\nOutput:\nNo\n```\n\n**Example 5**\n\n```text\nInput:\n3\nMMY\n\nOutput:\nNo\n```\n\n### Note\n\nFor the first example, there are exactly two different ways of colouring: CYCMY and CYMCY.\n\nFor the second example, there are also exactly two different ways of colouring: CMCMY and CYCMY.\n\nFor the third example, there are four ways of colouring: MCYCM, MCYCY, YCYCM, and YCYCY.\n\nFor the fourth example, no matter how the unpainted segments are coloured, the existing magenta segments will prevent the painting from satisfying the requirements. The similar is true for the fifth example.\n"
+}

@@ -1,0 +1,217 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs149",
+  "id": "pa1-parallel-perf",
+  "title": "作业 1：多线程并行与性能（对应官方 PA1）",
+  "semester": "fa21",
+  "language": "zh",
+  "source": "https://gfxcourses.stanford.edu/cs149/fall21",
+  "license": "站内编程作业由海纳协会依据 Stanford CS149 Parallel Computing（Kayvon Fatahalian、Kunle Olukotun，gfxcourses.stanford.edu/cs149）官方作业主题自编改编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "pa1-parallel-perf",
+  "repoDir": "pa/pa1",
+  "intro": "对应官方[作业 1 Analyzing Parallel Program Performance on a Quad-Core CPU](https://gfxcourses.stanford.edu/cs149/fall21)（多线程 Mandelbrot：静态划分、动态调度、自旋锁）。站内把官方图形界面作业改编成纯输入输出的判题题，用 `std::thread`、`std::atomic` 完成。**输出与线程调度顺序无关**是三道题共同的设计约束；判题沙箱实测 32 硬件线程可用。性能实验（加速比曲线、伪共享对照）请在本机按讲义第 2、5 讲自行完成。",
+  "problems": [
+    {
+      "id": "mandelbrot-static-threads",
+      "title": "第 1 题：多线程静态划分渲染 Mandelbrot",
+      "titleEn": "Task 1: Multi-Threaded Mandelbrot with Static Partitioning",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "用 $T$ 个**线程**把 Mandelbrot 集渲染按行带**静态划分**并行化（对应官方作业 1 与第 5 讲「工作分布」）。约定：\n\n像素 $(r, c)$（第 $r$ 行第 $c$ 列，从 0 开始）对应复数 $c_0 = -2.5 + 3.5c/W$、$c_1 = -1.0 + 2.0r/H$。从 $z = 0$ 起迭代 $z \\leftarrow z^2 + (c_0 + j c_1)$，迭代计数 $t$ 从 0 开始，只要 $t < \\mathit{max\\_iter}$ 且 $|z|^2 \\le 4$ 就再迭代一次；该像素的值就是最终的 $t$。\n\n**要求**：起 $T$ 个 `std::thread`，第 $t$ 号线程负责连续行带 $[tH/T,\\ (t+1)H/T)$，每个线程各自累加自己行带的迭代总数。输出与调度无关，判题只查正确性。\n\n**输入**：一行 4 个整数 $W\\ H\\ \\mathit{max\\_iter}\\ T$（$1 \\le T \\le 64$）。\n\n**输出**：先 $T$ 行，每行 `thread t P pixels`（$P$ 是该线程行带的像素数）；再 $H$ 行，每行 `row r S`（$S$ 为第 $r$ 行全部像素迭代数之和）。",
+      "statementEn": "Parallelize a Mandelbrot renderer across $T$ **threads** using **static partitioning** by row bands (official Assignment 1 and Lecture 5, work distribution). Conventions:\n\nPixel $(r, c)$ (row $r$, column $c$, both 0-based) maps to the complex number $c_0 = -2.5 + 3.5c/W$, $c_1 = -1.0 + 2.0r/H$. Starting from $z = 0$, iterate $z \\leftarrow z^2 + (c_0 + j c_1)$; the iteration count $t$ starts at 0 and increments as long as $t < \\mathit{max\\_iter}$ and $|z|^2 \\le 4$. The pixel's value is the final $t$.\n\n**Requirements**: spawn $T$ `std::thread`s; thread $t$ owns the contiguous band $[tH/T,\\ (t+1)H/T)$. Each thread accumulates the total iteration count of its own band. The output is scheduling-independent; correctness is what the judge checks.\n\n**Input**: one line of 4 integers $W\\ H\\ \\mathit{max\\_iter}\\ T$ ($1 \\le T \\le 64$).\n\n**Output**: first $T$ lines, each `thread t P pixels` ($P$ = pixels in that thread's band); then $H$ lines, each `row r S` ($S$ = sum of iteration counts over row $r$).",
+      "editable": [
+        "mandelbrot-static-threads.cpp"
+      ],
+      "focus": {
+        "file": "mandelbrot-static-threads.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "16 12 32 4\n",
+            "output": "thread 0 48 pixels\nthread 1 48 pixels\nthread 2 48 pixels\nthread 3 48 pixels\nrow 0 47\nrow 1 79\nrow 2 133\nrow 3 180\nrow 4 212\nrow 5 271\nrow 6 339\nrow 7 271\nrow 8 212\nrow 9 180\nrow 10 133\nrow 11 79\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "行带划分用整数公式 lo = (long long)t*H/T、hi = (long long)(t+1)*H/T，避免浮点误差。",
+        "每个线程写自己的行（row_sum[r] 互不相邻），不需要锁；join 之后再统一输出。",
+        "自查：T=1 的输出必须和 T=8 完全一致（本题输出与线程数无关的部分）。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 5 讲：性能优化 I：工作分布与调度（讲义）",
+          "href": "/courses/cs149/learn/lec05"
+        }
+      ],
+      "tags": [
+        "多线程",
+        "静态划分",
+        "Mandelbrot"
+      ]
+    },
+    {
+      "id": "mandelbrot-dynamic-atomic",
+      "title": "第 2 题：原子计数器动态取行与完成标志",
+      "titleEn": "Task 2: Dynamic Row Stealing with an Atomic Counter",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "把 Mandelbrot 渲染改成**动态负载均衡**（对应官方作业 1 的进阶部分与第 5 讲）：Mandelbrot 图各行的计算量差异很大（集合内部一行要跑满迭代上限，外部很快逃逸），静态划分会浪费。\n\n约定同第 1 题：\n\n像素 $(r, c)$（第 $r$ 行第 $c$ 列，从 0 开始）对应复数 $c_0 = -2.5 + 3.5c/W$、$c_1 = -1.0 + 2.0r/H$。从 $z = 0$ 起迭代 $z \\leftarrow z^2 + (c_0 + j c_1)$，迭代计数 $t$ 从 0 开始，只要 $t < \\mathit{max\\_iter}$ 且 $|z|^2 \\le 4$ 就再迭代一次；该像素的值就是最终的 $t$。\n\n**要求**：所有线程共享一个**原子行计数器**（`std::atomic<int>`，`fetch_add` 取下一行），谁取到谁渲染；渲染完一行后，用一次**原子比较交换（CAS）**把该行的完成标志从 0 置 1，只有成功者才把完成行数加一。\n\n**输入**：一行 4 个整数 $W\\ H\\ \\mathit{max\\_iter}\\ T$。\n\n**输出**：第一行 `count = C`（$C$ 是完成标志成功置 1 的行数，正确实现必等于 $H$）；随后 $H$ 行 `row r S`（同第 1 题）。",
+      "statementEn": "Turn the Mandelbrot renderer into a **dynamically load-balanced** one (the advanced part of official Assignment 1 and Lecture 5): rows of the Mandelbrot image vary hugely in cost (rows inside the set run to the iteration cap, rows outside escape quickly), so static partitioning wastes work.\n\nConventions as in Task 1:\n\nPixel $(r, c)$ (row $r$, column $c$, both 0-based) maps to the complex number $c_0 = -2.5 + 3.5c/W$, $c_1 = -1.0 + 2.0r/H$. Starting from $z = 0$, iterate $z \\leftarrow z^2 + (c_0 + j c_1)$; the iteration count $t$ starts at 0 and increments as long as $t < \\mathit{max\\_iter}$ and $|z|^2 \\le 4$. The pixel's value is the final $t$.\n\n**Requirements**: all threads share one **atomic row counter** (a `std::atomic<int>`; take the next row with `fetch_add`) — whoever takes a row renders it. After finishing a row, use an **atomic compare-and-swap (CAS)** to flip that row's done flag from 0 to 1; only the thread whose CAS succeeds increments the completed-row counter.\n\n**Input**: one line of 4 integers $W\\ H\\ \\mathit{max\\_iter}\\ T$.\n\n**Output**: the first line `count = C` ($C$ = the number of rows whose flag was successfully flipped, which must equal $H$ for a correct implementation); then $H$ lines `row r S` (as in Task 1).",
+      "editable": [
+        "mandelbrot-dynamic-atomic.cpp"
+      ],
+      "focus": {
+        "file": "mandelbrot-dynamic-atomic.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "16 12 32 4\n",
+            "output": "count = 12\nrow 0 47\nrow 1 79\nrow 2 133\nrow 3 180\nrow 4 212\nrow 5 271\nrow 6 339\nrow 7 271\nrow 8 212\nrow 9 180\nrow 10 133\nrow 11 79\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "取行：int r = next_row.fetch_add(1); r >= H 时线程收工——这就是 CS149 讲的「自调度」。",
+        "完成标志：std::atomic<int> done[H]（或加锁），用 compare_exchange_strong 把 0 换成 1；非原子地读写普通数组在这里就是数据竞争。",
+        "想清楚为什么 count < H 能抓住「两个线程渲染了同一行」：行计数器若不是原子，fetch 会撞车，某行就永远没人 CAS 成功。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 5 讲：性能优化 I：工作分布与调度（讲义）",
+          "href": "/courses/cs149/learn/lec05"
+        },
+        {
+          "label": "第 2 讲：现代多核处理器（讲义）",
+          "href": "/courses/cs149/learn/lec02"
+        }
+      ],
+      "tags": [
+        "动态调度",
+        "原子操作",
+        "负载均衡"
+      ]
+    },
+    {
+      "id": "spin-lock-ttas",
+      "title": "第 3 题：TTAS 自旋锁",
+      "titleEn": "Task 3: A TTAS Spin Lock",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现一个 **test-and-test-and-set（TTAS）自旋锁**并用它保护共享数据（第 12 讲锁的实现）：\n\n$N$ 个线程各自循环 $K$ 次，每次先 `lock()`、把自己的线程号 `push_back` 进一个共享的 `std::vector<int>`、再 `unlock()`。\n\n**锁的实现要求**（用 `std::atomic<bool>`）：\n\n- `lock()`：先自旋等待 `locked` 变为 false（普通 load，别打扰缓存行），再用 `exchange(true)` 抢锁；抢失败回到第一步。\n- `unlock()`：`store(false)`（release 语义）。\n\n**输入**：一行两个整数 $N\\ K$（$1 \\le N \\le 64$，$1 \\le K \\le 10^5$）。\n\n**输出**：第一行 `size = S`（$S$ 必须恰为 $N \\times K$）；随后 $N$ 行 `thread t C`（$C$ 是该线程号在向量中出现的次数，正确实现必为 $K$）。",
+      "statementEn": "Implement a **test-and-test-and-set (TTAS) spin lock** and use it to protect shared data (Lecture 12, implementing locks):\n\n$N$ threads each loop $K$ times: `lock()`, `push_back` their thread id onto a shared `std::vector<int>`, then `unlock()`.\n\n**Lock requirements** (using `std::atomic<bool>`):\n\n- `lock()`: first spin until `locked` reads false (a plain load — don't hammer the cache line), then attempt `exchange(true)`; on failure go back to the first step.\n- `unlock()`: `store(false)` with release semantics.\n\n**Input**: one line with two integers $N\\ K$ ($1 \\le N \\le 64$, $1 \\le K \\le 10^5$).\n\n**Output**: line 1 is `size = S` ($S$ must be exactly $N \\times K$); then $N$ lines `thread t C` ($C$ = occurrences of thread $t$ in the vector, which must be $K$).",
+      "editable": [
+        "spin-lock-ttas.cpp"
+      ],
+      "focus": {
+        "file": "spin-lock-ttas.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 100\n",
+            "output": "size = 400\nthread 0 100\nthread 1 100\nthread 2 100\nthread 3 100\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "TTAS 的两层：外层用 relaxed load 等（缓存一致性好），内层才用 exchange 写——这就是第 12 讲 TAS 与 TTAS 的对比。",
+        "vector 的 push_back 在锁内完成，读它的统计放在 join 之后单线程做。",
+        "不加锁直接 push_back 会发生什么？vector 扩容时两个线程同时写就是丢元素 + 可能越界——size < N×K 就是这么来的。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 12 讲：锁、细粒度同步与无锁编程（讲义）",
+          "href": "/courses/cs149/learn/lec12"
+        }
+      ],
+      "tags": [
+        "自旋锁",
+        "原子操作",
+        "互斥"
+      ]
+    }
+  ]
+}

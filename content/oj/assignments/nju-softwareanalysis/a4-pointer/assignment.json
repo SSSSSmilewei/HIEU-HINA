@@ -1,0 +1,159 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "nju-softwareanalysis",
+  "id": "a4-pointer",
+  "title": "作业 4：指针分析（Andersen 与指针流图）",
+  "semester": "sp20",
+  "language": "zh",
+  "source": "https://tai-e.pascal-lab.net/intro/overview.html",
+  "license": "题目改编自南京大学《软件分析》官方实验作业（李樾、谭添，tai-e.pascal-lab.net，仅供学习交流）；站内判题改造（文本化输入、Python 判题、数据规模裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a4-pointer",
+  "repoDir": "assignment/a4",
+  "intro": "对应官方实验作业 A5（非上下文敏感指针分析）与第 8–10 讲内容。站内拆成两题：第 1 题只含分配与拷贝（Andersen 包含式分析），第 2 题加上字段读写（store/load，字段敏感、指针流图传播），正是官方 A5 的两段式结构。\n对象按**分配点**抽象：第 $i$ 条语句（0 起）上的 `new` 对应抽象对象 $o_i$。",
+  "introEn": "Corresponds to official assignment A5 (context-insensitive pointer analysis) and Lectures 8-10. It is split into two tasks: Task 1 handles only allocation and copy (Andersen-style inclusion analysis); Task 2 adds field stores/loads (field-sensitive, propagated over the pointer flow graph) — exactly the two-part structure of official A5.\nObjects are abstracted per **allocation site**: a `new` on statement $i$ (0-indexed) yields the abstract object $o_i$.",
+  "problems": [
+    {
+      "id": "andersen-basic",
+      "title": "第 1 题：Andersen 包含式指针分析",
+      "titleEn": "Task 1: Andersen-Style Inclusion-Based Pointer Analysis",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "## 题目：Andersen 包含式指针分析\n实现只含**分配**与**拷贝**两种语句的指针分析：求每个变量的指向集 $\\mathrm{pt}(x)$（may 分析，流不敏感，输出最小不动点）。\n**两条规则**：$$x = \\texttt{new}\\ T \\ \\Rightarrow\\ o_i \\in \\mathrm{pt}(x), \\qquad x = y\\ \\Rightarrow\\ \\mathrm{pt}(y) \\subseteq \\mathrm{pt}(x)$$其中 $o_i$ 是该分配点对应的抽象对象。全部约束建好后，从空集出发迭代传播直到不动点（最小模型）。\n## 输入格式\n第 1 行两个整数 $N$、$Q$（语句数、查询数）。接下来 $N$ 行，每行是 `a = new T`（类型名 $T$ 任意）或 `a = b`（$a \\ne b$ 保证成立；变量名是小写字母开头的标识符）。最后 $Q$ 行每行 `query x`。\n## 输出格式\n输出 $Q$ 行：第 $i$ 行是第 $i$ 个查询变量的指向集，形如 `o<下标>`，按下标升序空格分隔；空集输出 `-`。\n## 样例\n```text\n输入\n5 3\na = new A\nb = a\nc = new B\nd = b\nb = c\nquery a\nquery b\nquery d\n输出\no0\no0 o2\no0 o2\n```\n解释：$o_0 \\in \\mathrm{pt}(a)$，$o_2 \\in \\mathrm{pt}(c)$；拷贝约束 $\\mathrm{pt}(a) \\subseteq \\mathrm{pt}(b)$、$\\mathrm{pt}(b) \\subseteq \\mathrm{pt}(d)$、$\\mathrm{pt}(c) \\subseteq \\mathrm{pt}(b)$ 传递到不动点。",
+      "statementEn": "## Problem: Andersen-Style Inclusion-Based Pointer Analysis\nImplement pointer analysis over programs with only **allocation** and **copy** statements: compute the points-to set $\\mathrm{pt}(x)$ of every variable (a may analysis, flow-insensitive, minimal fixed point).\n**Two rules**: $$x = \\texttt{new}\\ T \\ \\Rightarrow\\ o_i \\in \\mathrm{pt}(x), \\qquad x = y\\ \\Rightarrow\\ \\mathrm{pt}(y) \\subseteq \\mathrm{pt}(x)$$ where $o_i$ is the abstract object of that allocation site. After collecting all constraints, propagate from empty sets to a fixed point (the least model).\n## Input Format\nLine 1 holds two integers $N$ and $Q$ (numbers of statements and queries). Each of the next $N$ lines is `a = new T` (the type name $T$ is arbitrary) or `a = b` ($a \\ne b$ is guaranteed; variable names are lowercase identifiers). The last $Q$ lines are `query x`.\n## Output Format\nOutput $Q$ lines: line $i$ is the points-to set of the $i$-th queried variable, written as `o<index>` tokens in ascending index order, space-separated; print `-` for the empty set.\n## Example\n```text\nInput\n5 3\na = new A\nb = a\nc = new B\nd = b\nb = c\nquery a\nquery b\nquery d\nOutput\no0\no0 o2\no0 o2\n```\nExplanation: $o_0 \\in \\mathrm{pt}(a)$ and $o_2 \\in \\mathrm{pt}(c)$; the copy constraints $\\mathrm{pt}(a) \\subseteq \\mathrm{pt}(b)$, $\\mathrm{pt}(b) \\subseteq \\mathrm{pt}(d)$, $\\mathrm{pt}(c) \\subseteq \\mathrm{pt}(b)$ propagate to the fixed point.",
+      "editable": [
+        "andersen-basic.py"
+      ],
+      "focus": {
+        "file": "andersen-basic.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5 3\na = new A\nb = a\nc = new B\nd = b\nb = c\nquery a\nquery b\nquery d\n",
+            "output": "o0\no0 o2\no0 o2\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "指向集 pt(x) 用 set 存；new 直接把自己分配点的 o<i> 放进去。",
+        "拷贝约束 pt(y) ⊆ pt(x) 是单向包含，不是交换；把全部约束反复扫，直到一轮没有集合变大。",
+        "变量没被 new 过也可能非空（纯靠拷贝链）；查询不在任何语句里的变量输出 -。"
+      ],
+      "knowledge": [
+        {
+          "label": "指针分析导论（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l08-pointer-analysis"
+        },
+        {
+          "label": "指针分析基础：规则与 PFG（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l09-pointer-foundations-1"
+        }
+      ],
+      "tags": [
+        "指针分析",
+        "Andersen",
+        "包含约束"
+      ],
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "pointer-pfg",
+      "title": "第 2 题：字段敏感指针分析（store / load 与指针流图）",
+      "titleEn": "Task 2: Field-Sensitive Pointer Analysis (store/load and the PFG)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "## 题目：字段敏感指针分析与指针流图\n在第 1 题的语言里加入**字段写入（store）与字段读取（load）**，实现完整的字段敏感指针分析（官方 A5 的核心）：\n$$x.f = y\\ \\Rightarrow\\ \\forall o \\in \\mathrm{pt}(x): \\mathrm{pt}(y) \\subseteq \\mathrm{pt}(o.f), \\qquad y = x.f\\ \\Rightarrow\\ \\forall o \\in \\mathrm{pt}(x): \\mathrm{pt}(o.f) \\subseteq \\mathrm{pt}(y)$$\nstore/load 的规则是**带反馈**的：$\\mathrm{pt}(x)$ 长出新对象时，相关的 store/load 要用新对象再触发一遍（对应指针流图的动态加边）。迭代到没有任何指向集再增长为止。\n## 输入格式\n第 1 行两个整数 $N$、$Q$。接下来 $N$ 行语句是四类之一：`a = new T`、`a = b`、`a.f = b`、`b = a.f`（字段名单个小写字母或标识符）。最后 $Q$ 行查询：`query x`（查 $\\mathrm{pt}(x)$）或 `query x.f`（查 $\\bigcup_{o \\in \\mathrm{pt}(x)} \\mathrm{pt}(o.f)$）。\n## 输出格式\n输出 $Q$ 行：每行是对应查询的指向集，`o<下标>` 按下标升序空格分隔；空集输出 `-`。\n## 样例\n```text\n输入\n5 3\na = new A\nb = new B\na.f = b\nc = a\nd = c.f\nquery a.f\nquery d\nquery b\n输出\no1\no1\no1\n```\n解释：$\\mathrm{pt}(a)=\\{o_0\\}$，store 让 $o_1 \\in \\mathrm{pt}(o_0.f)$；$\\mathrm{pt}(c)=\\{o_0\\}$，load 把 $\\mathrm{pt}(o_0.f)$ 传给 $d$。查 `a.f` 即 $\\mathrm{pt}(o_0.f)=\\{o_1\\}$。",
+      "statementEn": "## Problem: Field-Sensitive Pointer Analysis and the PFG\nAdd **field stores and loads** to the language of Task 1 and implement full field-sensitive pointer analysis (the core of official A5):\n$$x.f = y\\ \\Rightarrow\\ \\forall o \\in \\mathrm{pt}(x): \\mathrm{pt}(y) \\subseteq \\mathrm{pt}(o.f), \\qquad y = x.f\\ \\Rightarrow\\ \\forall o \\in \\mathrm{pt}(x): \\mathrm{pt}(o.f) \\subseteq \\mathrm{pt}(y)$$\nThe store/load rules are **reactive**: when $\\mathrm{pt}(x)$ gains a new object, the related stores and loads must fire again with that object (the dynamic edge insertion of the pointer flow graph). Iterate until no points-to set grows.\n## Input Format\nLine 1 holds two integers $N$ and $Q$. Each of the next $N$ statements is one of: `a = new T`, `a = b`, `a.f = b`, `b = a.f` (field names are single lowercase letters or identifiers). The last $Q$ query lines are either `query x` (for $\\mathrm{pt}(x)$) or `query x.f` (for $\\bigcup_{o \\in \\mathrm{pt}(x)} \\mathrm{pt}(o.f)$).\n## Output Format\nOutput $Q$ lines: each line is the points-to set of the corresponding query, `o<index>` tokens in ascending index order, space-separated; print `-` for the empty set.\n## Example\n```text\nInput\n6 3\na = new A\nb = new B\na.f = b\nc = a\nd = c.f\nquery a.f\nquery d\nquery b\nOutput\no1\no1\no1\n```\nExplanation: $\\mathrm{pt}(a)=\\{o_0\\}$; the store puts $o_1$ into $\\mathrm{pt}(o_0.f)$; $\\mathrm{pt}(c)=\\{o_0\\}$ and the load moves $\\mathrm{pt}(o_0.f)$ into $d$. The query `a.f` asks for $\\mathrm{pt}(o_0.f)=\\{o_1\\}$.",
+      "editable": [
+        "pointer-pfg.py"
+      ],
+      "focus": {
+        "file": "pointer-pfg.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5 3\na = new A\nb = new B\na.f = b\nc = a\nd = c.f\nquery a.f\nquery d\nquery b\n",
+            "output": "o1\no1\no1\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "字段指向集按 (对象, 字段) 开键：fpt[(o, f)]；变量指向集 pt[x]。两类集合分开存。",
+        "store/load 都要「对 pt(x) 里的每个对象」执行；pt(x) 变化后要重新触发相关语句——最省事的写法是外层 while 扫全部语句直到没有集合变化。",
+        "query x.f 是 ∪_{o ∈ pt(x)} fpt[(o,f)]，不是查变量 x 的集合。"
+      ],
+      "knowledge": [
+        {
+          "label": "指针分析基础：字段敏感与算法（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l10-pointer-foundations-2"
+        },
+        {
+          "label": "指针分析基础：规则与 PFG（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l09-pointer-foundations-1"
+        }
+      ],
+      "tags": [
+        "指针分析",
+        "字段敏感",
+        "PFG",
+        "store/load"
+      ],
+      "timeMs": 3000,
+      "memoryMb": 256
+    }
+  ]
+}

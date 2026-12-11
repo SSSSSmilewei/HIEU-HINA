@@ -1,0 +1,189 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-84a",
+  "title": "Toy Army",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/84/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n我们的故事主人公 Valera 和她最好的朋友 Arcady 还在上学，因此他们把所有的空闲时间都用来玩回合制策略游戏“GAGA：Go And Go Again”。游戏玩法如下：\n\n在游戏场地上有两支军队，每支军队各有 $n$ 名士兵（$n$ 总是偶数）。当前玩家需要为她的每位士兵指定一个敌方士兵作为目标，然后她所有的士兵会同时开枪。这个游戏世界的设定是每个士兵都会精准命中，也就是说他总能成功打死指定的目标。如果一名敌军士兵被击中，则他必定死亡。如果有多名士兵指定了同一个目标，也不会有问题。已经阵亡的士兵将不再参与游戏。\n\n“GAGA”游戏共进行三回合：首先 Valera 先行动，然后轮到 Arcady，最后又轮到 Valera，之后游戏结束。\n\n你需要计算在这三回合中，最多可能会有多少士兵被击杀。\n\n### 输入格式\n\n输入数据包含一个整数 $n$（$2 \\leq n \\leq 10^{8}$，$n$ 是偶数）。注意游戏开始时场上共有 $2n$ 名士兵。\n\n### 输出格式\n\n输出一个整数，表示在三回合中最多可能被击杀的士兵总数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n4\n\n输出：\n6\n```\n\n### 说明/提示\n\n第一个样例说明：\n\n1）Valera 的第 1 和第 2 号士兵同时射击 Arcady 的第 1 号士兵。\n\n2）Arcady 的第 2 号士兵射击 Valera 的第 1 号士兵。\n\n3）Valera 的第 1 号士兵射击 Arcady 的第 2 号士兵。\n\n最终共有 3 名士兵阵亡：Valera 的第 1 号士兵和 Arcady 的第 1、2 号士兵。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "4",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math",
+    "number theory"
+  ],
+  "statementEn": "The hero of our story, Valera, and his best friend Arcady are still in school, and therefore they spend all the free time playing turn-based strategy \"GAGA: Go And Go Again\". The gameplay is as follows.\n\nThere are two armies on the playing field each of which consists of n men (n is always even). The current player specifies for each of her soldiers an enemy's soldier he will shoot (a target) and then all the player's soldiers shot simultaneously. This is a game world, and so each soldier shoots perfectly, that is he absolutely always hits the specified target. If an enemy soldier is hit, he will surely die. It may happen that several soldiers had been indicated the same target. Killed soldiers do not participate in the game anymore.\n\nThe game \"GAGA\" consists of three steps: first Valera makes a move, then Arcady, then Valera again and the game ends.\n\nYou are asked to calculate the maximum total number of soldiers that may be killed during the game.\n\n### Input\n\nThe input data consist of a single integer n (2 ≤ n ≤ 108, n is even). Please note that before the game starts there are 2n soldiers on the fields.\n\n### Output\n\nPrint a single number — a maximum total number of soldiers that could be killed in the course of the game in three turns.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n4\n\nOutput:\n6\n```\n\n### Note\n\nThe first sample test:\n\n1) Valera's soldiers 1 and 2 shoot at Arcady's soldier 1.\n\n2) Arcady's soldier 2 shoots at Valera's soldier 1.\n\n3) Valera's soldier 1 shoots at Arcady's soldier 2.\n\nThere are 3 soldiers killed in total: Valera's soldier 1 and Arcady's soldiers 1 and 2.\n"
+}

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { VERDICT_TEXT, type Verdict } from "../../../shared/judge";
-import { DIFFICULTY_TEXT, type Difficulty } from "../../../shared/ojBank";
+import { DIFFICULTY_TEXT, VERDICT_TEXT, type Difficulty, type Verdict } from "../../../shared/ojMeta";
 import type { FailCase, ProblemStats } from "../../../shared/ojBoard";
 import { useApi } from "../../api";
 import { Dialog, Empty, ErrorBox, Seg, Skeleton, useTitle } from "../../ui";
@@ -53,7 +52,7 @@ export function AdminOjBoardPage() {
 
   return (
     <div className="page">
-      <Head eyebrow="课程作业与刷题" title="卡点看板">
+      <Head eyebrow="课程作业与算法试炼" title="卡点看板">
         {data && data.classes.length > 0 && (
           <label className="row small" style={{ gap: 8 }}>
             班级
@@ -78,7 +77,7 @@ export function AdminOjBoardPage() {
           onChange={setScope}
           options={[
             { value: "course" as const, label: "课程作业" },
-            { value: "bank" as const, label: "刷题区" },
+            { value: "bank" as const, label: "算法试炼" },
           ]}
         />
         <label className="row small" style={{ gap: 6 }}>
@@ -131,7 +130,7 @@ export function AdminOjBoardPage() {
       {data && scope === "bank" && (
         <section className="card" style={{ padding: 8 }}>
           {bank.length === 0 ? (
-            <Empty title={cls ? `${cls} 还没有人在刷题区提交过` : "还没有人在刷题区提交过"} />
+            <Empty title={cls ? `${cls} 还没有人在算法试炼中提交过` : "还没有人在算法试炼中提交过"} />
           ) : (
             <ProblemTable rows={bank.map((p) => ({ id: p.id, title: p.title, extra: DIFFICULTY_TEXT[p.difficulty as Difficulty] }))} stats={data.stats} onPick={setDetail} />
           )}

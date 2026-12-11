@@ -1,0 +1,97 @@
+{
+ "lec17": [
+  {
+   "id": "lec17-forward-1",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 8 第 1 题（HMM）。隐马尔可夫模型：状态变量 Wt 取值 {0, 1}。初始分布 P(W1 = 0) = 0.3，P(W1 = 1) = 0.7；转移模型 P(Wt+1 = 0 | Wt = 0) = 0.4，P(Wt+1 = 1 | Wt = 0) = 0.6，P(Wt+1 = 0 | Wt = 1) = 0.8，P(Wt+1 = 1 | Wt = 1) = 0.2；观测模型 P(O = a | W = 0) = 0.9，P(O = b | W = 0) = 0.1，P(O = a | W = 1) = 0.5，P(O = b | W = 1) = 0.5。\n\n观察到 O1 = a。用前向算法先做观测更新算出 P(W1, O1 = a)，再做时间演化更新算出 P(W2, O1 = a)。P(W2 = 0, O1 = a) 等于：",
+   "options": [
+    "0.108",
+    "0.232",
+    "0.388",
+    "0.62"
+   ],
+   "answer": 2,
+   "explain": "观测更新：P(W1 = 0, O1 = a) = 0.3 × 0.9 = 0.27；P(W1 = 1, O1 = a) = 0.7 × 0.5 = 0.35。时间演化更新：P(W2 = 0, O1 = a) = 0.27 × 0.4 + 0.35 × 0.8 = 0.388（相应地 P(W2 = 1, O1 = a) = 0.27 × 0.6 + 0.35 × 0.2 = 0.232）。",
+   "origin": "official"
+  },
+  {
+   "id": "lec17-forward-2",
+   "type": "text",
+   "prompt": "改编自官方讨论课 8 第 1 题（HMM）。隐马尔可夫模型：状态变量 Wt 取值 {0, 1}。初始分布 P(W1 = 0) = 0.3，P(W1 = 1) = 0.7；转移模型 P(Wt+1 = 0 | Wt = 0) = 0.4，P(Wt+1 = 1 | Wt = 0) = 0.6，P(Wt+1 = 0 | Wt = 1) = 0.8，P(Wt+1 = 1 | Wt = 1) = 0.2；观测模型 P(O = a | W = 0) = 0.9，P(O = b | W = 0) = 0.1，P(O = a | W = 1) = 0.5，P(O = b | W = 1) = 0.5。\n\n接上一题：在 P(W2, O1 = a) 的基础上继续前向算法——先吸收第二个观测 O2 = b（乘上观测模型），再归一化。请给出 P(W2 = 1 | O1 = a, O2 = b)，结果四舍五入保留两位小数。",
+   "answer": [
+    "0.75",
+    "0.7494",
+    "0.749",
+    "3/4"
+   ],
+   "explain": "乘上第二个观测：P(W2 = 0, O1 = a, O2 = b) = 0.388 × 0.1 = 0.0388；P(W2 = 1, O1 = a, O2 = b) = 0.232 × 0.5 = 0.116。归一化：P(W2 = 1 | a, b) = 0.116 / (0.0388 + 0.116) ≈ 0.7494 ≈ 0.75。（精确值为 0.7494…，官方解答把它约写为 0.75。）",
+   "origin": "official"
+  },
+  {
+   "id": "lec17-forward-code",
+   "type": "code",
+   "lang": "python",
+   "title": "实现前向算法",
+   "prompt": "改编自官方讨论课 8 第 1 题（HMM）。starter 给出两状态隐马尔可夫模型的转移模型 TRANS 与观测模型 SENSOR（数值与上面两题相同）。\n\n请补全函数 forward(prior, observations)：\n- prior 是第 1 步状态的初始分布，形如 {0: 0.3, 1: 0.7}；\n- observations 是观测序列（'a' / 'b' 的列表），第 i 个观测由第 i 步的状态发出；\n- 处理第 1 个观测：对每个状态乘上 P(o1 | W1)（观测更新）；\n- 之后每个观测：先做一步时间演化更新 B'(Wt+1 = w') = Σw TRANS[w, w'] · B(Wt = w)，再乘上该步的观测概率；\n- 全部观测处理完后归一化，返回形如 {0: p, 1: p} 的字典。",
+   "starter": "TRANS = {(0, 0): 0.4, (0, 1): 0.6, (1, 0): 0.8, (1, 1): 0.2}\nSENSOR = {(0, 'a'): 0.9, (0, 'b'): 0.1, (1, 'a'): 0.5, (1, 'b'): 0.5}\n\ndef forward(prior, observations):\n    \"\"\"prior: {0: p, 1: p}；observations: 'a'/'b' 组成的列表。\n    返回处理完全部观测并归一化后的 {0: p, 1: p}。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "只观察 O1 = a 后 P(W1=0 | a)",
+     "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a'])[0], 4)\n",
+     "stdout": "0.4355\n"
+    },
+    {
+     "name": "只观察 O1 = a 后 P(W1=1 | a)",
+     "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a'])[1], 4)\n",
+     "stdout": "0.5645\n"
+    },
+    {
+     "name": "观察 O1=a、O2=b 后 P(W2=0 | a, b)",
+     "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a', 'b'])[0], 4)\n",
+     "stdout": "0.2506\n"
+    },
+    {
+     "name": "观察 O1=a、O2=b 后 P(W2=1 | a, b)",
+     "stdin": "round(forward({0: 0.3, 1: 0.7}, ['a', 'b'])[1], 4)\n",
+     "stdout": "0.7494\n"
+    },
+    {
+     "name": "从确定状态出发的三个观测 a, a, b（检验通用性）",
+     "stdin": "round(forward({0: 1.0, 1: 0.0}, ['a', 'a', 'b'])[1], 4)\n",
+     "stdout": "0.7823\n"
+    }
+   ],
+   "solution": "TRANS = {(0, 0): 0.4, (0, 1): 0.6, (1, 0): 0.8, (1, 1): 0.2}\nSENSOR = {(0, 'a'): 0.9, (0, 'b'): 0.1, (1, 'a'): 0.5, (1, 'b'): 0.5}\n\ndef forward(prior, observations):\n    b = {w: prior[w] * SENSOR[(w, observations[0])] for w in (0, 1)}\n    for obs in observations[1:]:\n        b = {w2: sum(b[w1] * TRANS[(w1, w2)] for w1 in (0, 1)) for w2 in (0, 1)}\n        b = {w: b[w] * SENSOR[(w, obs)] for w in (0, 1)}\n    total = sum(b.values())\n    return {w: b[w] / total for w in (0, 1)}\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "先验只在第一步直接乘上第一个观测的概率；此后每一步「先转移、再乘观测」。由于归一化是线性操作，最后统一除以总和即可。",
+   "origin": "official"
+  },
+  {
+   "id": "lec17-stationary",
+   "type": "choice",
+   "prompt": "改编自官方教科书 8.1 的天气例子。马尔可夫模型的状态为 {sun, rain}，转移模型 P(sun | sun) = 0.6，P(rain | sun) = 0.4，P(sun | rain) = 0.1，P(rain | rain) = 0.9，各时间步相同。该模型的平稳分布（stationary distribution）中 P(W = sun) 等于：",
+   "options": [
+    "0.1",
+    "0.2",
+    "0.5",
+    "0.8"
+   ],
+   "answer": 1,
+   "explain": "平稳分布满足 P(Wt+1) = P(Wt)。设 x = P(sun)、y = P(rain)：x + y = 1，且 x = 0.6x + 0.1y。把 y = 1 − x 代入得 x = 0.6x + 0.1(1 − x)，解得 0.5x = 0.1，x = 0.2。即无论初始天气如何，时间趋于无穷时 P(sun) → 0.2、P(rain) → 0.8。",
+   "origin": "official"
+  },
+  {
+   "id": "lec17-viterbi",
+   "type": "choice",
+   "prompt": "（自编复习题）关于前向算法与维特比算法（Viterbi algorithm），下列说法正确的是：",
+   "options": [
+    "两者都对路径求和；维特比算法返回的是最可能隐状态序列的概率值本身",
+    "前向算法对到达每个状态的所有路径求和（Σ），维特比算法只取其中概率最大的一条（max），并借助回溯指针数组重建最可能的隐状态序列",
+    "维特比算法必须为每个状态保留所有指向它的完整路径，因此时间复杂度是指数级的",
+    "维特比算法只能给出最优路径的概率，无法知道具体经过了哪些隐状态"
+   ],
+   "answer": 1,
+   "explain": "两者的递推结构完全相同，只是把 Σ 换成 max：m_t[x_t] = P(et|xt) · max_{x_{t-1}} P(xt|x_{t-1}) m_{t-1}[x_{t-1}]。维特比另用数组 a_t[x_t] 记录最优前驱，前向 pass 结束后从概率最高的终止状态回溯，即可重建完整的最可能隐状态序列。每个 (状态, 时间) 只需保留一个最优值和指针，复杂度与格架边数成正比，是多项式级的。",
+   "origin": "review"
+  }
+ ]
+}

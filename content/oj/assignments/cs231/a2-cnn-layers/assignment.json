@@ -1,0 +1,230 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs231",
+ "id": "a2-cnn-layers",
+ "title": "作业 2：卷积层、池化与 BatchNorm",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://cs231n.github.io/assignments2026/assignment2/",
+ "license": "题目改编自 Stanford CS231n Assignment 2（课程组，cs231n.github.io，MIT 许可）；站内判题改造（纯 Python 实现、单通道数据裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "a2",
+ "repoDir": "assignment/a2",
+ "intro": "对应官方 Assignment 2 的三个核心层实现：二维卷积层前向、最大池化前向、BatchNorm 前向与反向。官方 notebook 里这些层处理批量多通道图像并用 NumPy 向量化；站内题裁剪为**单通道、小尺寸、无批量维**的形式，用纯 Python 逐元素计算——把每层的数学真正算一遍。\n\n判题按 $10^{-4}$ 容差比较浮点数（输出 4 位小数即可）。官方完整作业（多通道批量化、SandboxLayer、GroupNorm 等）见[官方作业页](https://cs231n.github.io/assignments2026/assignment2/)。",
+ "problems": [
+  {
+   "id": "conv-forward",
+   "title": "第 1 题：二维卷积层前向传播",
+   "titleEn": "Task 1: 2D Convolution Layer, Forward",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现单通道二维卷积的前向传播（官方 Assignment 2 的 `conv_forward_naive` 的单通道版；输出尺寸公式见讲义「卷积神经网络」）。\n\n输入为 $H \\times W$ 的特征图，卷积核为 $F \\times F$，步长 $S$、零填充 $P$、偏置 $b$（一个数）。输出尺寸：\n\n$$H' = \\left\\lfloor \\frac{H + 2P - F}{S} \\right\\rfloor + 1, \\qquad W' = \\left\\lfloor \\frac{W + 2P - F}{S} \\right\\rfloor + 1$$\n\n按**互相关**（cross-correlation，深度学习约定：**不翻转卷积核**）计算：\n\n$$\\text{out}[i][j] = b + \\sum_{u=0}^{F-1} \\sum_{v=0}^{F-1} \\text{pad}(x)[iS+u][jS+v] \\cdot k[u][v]$$\n\n其中 $\\text{pad}(x)$ 是四周补 $P$ 圈零后的特征图；越界（padding 之外）取 0。\n\n**输入**：第 1 行 `H W F P S`；接下来 `H` 行为特征图（`W` 个浮点）；`F` 行为卷积核（`F` 个浮点）；最后 1 行 1 个浮点数（偏置）。\n\n**输出**：`H'` 行，每行 `W'` 个浮点数（4 位小数）。",
+   "statementEn": "Implement the forward pass of a single-channel 2D convolution (the single-channel edition of `conv_forward_naive` from the official Assignment 2; the output-size formulas are in the Convolutional Networks note).\n\nThe input is an $H \\times W$ feature map, the kernel is $F \\times F$, stride $S$, zero padding $P$, and a scalar bias $b$. Output shape:\n\n$$H' = \\left\\lfloor \\frac{H + 2P - F}{S} \\right\\rfloor + 1, \\qquad W' = \\left\\lfloor \\frac{W + 2P - F}{S} \\right\\rfloor + 1$$\n\nCompute a **cross-correlation** (the deep-learning convention: **do not flip the kernel**):\n\n$$\\text{out}[i][j] = b + \\sum_{u=0}^{F-1} \\sum_{v=0}^{F-1} \\text{pad}(x)[iS+u][jS+v] \\cdot k[u][v]$$\n\nwhere $\\text{pad}(x)$ is the feature map surrounded by $P$ rings of zeros; positions outside count as 0.\n\n**Input**: line 1 `H W F P S`; then `H` rows of the feature map (`W` floats); `F` rows of the kernel (`F` floats); one final line with the bias (1 float).\n\n**Output**: `H'` rows, `W'` floats each (4 decimals).",
+   "editable": [
+    "conv-forward.py"
+   ],
+   "focus": {
+    "file": "conv-forward.py",
+    "symbol": "conv_forward"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5 6 3 1 1\n-0.369 0.54 -0.825 -0.426 -0.219 0.791\n-0.304 0.188 -0.799 -0.656 0.398 0.106\n0.441 -0.117 -0.022 -0.599 -0.553 -0.898\n-0.664 -0.099 0.184 0.475 0.286 0.631\n0.474 -0.982 0.776 -0.006 -0.129 -0.825\n-0.347 -0.434 -0.408\n0.287 -0.127 0.279\n0.485 0.123 -0.295\n-0.136\n",
+      "output": "-0.0313 -0.4293 0.1913 -0.9654 -0.3102 -0.0932\n-0.0164 -0.0338 0.2981 0.4683 -0.5187 -0.6812\n-0.2219 -0.0393 0.0498 0.2423 -0.3972 -0.1485\n0.1250 -0.4757 -0.1398 0.8432 1.1789 0.2835\n-0.1416 0.5396 -0.7574 -0.3352 -0.8979 -0.4413\n",
+      "hidden": false
+     },
+     {
+      "input": "4 4 2 0 1\n-0.175 -0.185 0.796 0.796\n-0.386 0.697 0.916 0.672\n-0.95 0.96 -0.481 0.598\n-0.658 0.154 -0.198 0.379\n0.269 0.344\n0.331 0.374\n0.048\n",
+      "output": "0.0702 0.8454 1.0905\n0.2285 0.6885 0.5900\n-0.0375 0.1177 0.2005\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "最省事的写法：先把特征图扩成 (H+2P)×(W+2P) 的大矩阵（越界取 0），然后每个输出像素一个小窗口 F×F 与核逐元素相乘再求和。",
+    "输出像素 (i, j) 的窗口左上角在大矩阵里的坐标是 (i*S, j*S)——先把 H'、W' 用公式算出来再开循环。",
+    "别忘了每个输出都加偏置 b；4 位小数用 format(v, '.4f') 或 f-string。"
+   ],
+   "knowledge": [
+    {
+     "label": "卷积神经网络（讲义）",
+     "href": "/courses/cs231/learn/convolutional-networks"
+    }
+   ],
+   "tags": [
+    "卷积",
+    "CNN",
+    "前向传播"
+   ]
+  },
+  {
+   "id": "max-pool-forward",
+   "title": "第 2 题：最大池化前向传播",
+   "titleEn": "Task 2: Max Pooling, Forward",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现单通道最大池化的前向传播（官方 Assignment 2 的 `max_pool_forward_naive` 的单通道版）。\n\n窗口 $F \\times F$、步长 $S$、无填充。每个输出像素取对应窗口内的最大值；输出尺寸：\n\n$$H' = \\left\\lfloor \\frac{H - F}{S} \\right\\rfloor + 1, \\qquad W' = \\left\\lfloor \\frac{W - F}{S} \\right\\rfloor + 1$$\n\n**输入**：第 1 行 `H W F S`；接下来 `H` 行为特征图（`W` 个浮点）。\n\n**输出**：`H'` 行，每行 `W'` 个浮点数（4 位小数）。",
+   "statementEn": "Implement the forward pass of single-channel max pooling (the single-channel edition of `max_pool_forward_naive` from the official Assignment 2).\n\nWindow $F \\times F$, stride $S$, no padding. Each output cell takes the maximum over its window; output shape:\n\n$$H' = \\left\\lfloor \\frac{H - F}{S} \\right\\rfloor + 1, \\qquad W' = \\left\\lfloor \\frac{W - F}{S} \\right\\rfloor + 1$$\n\n**Input**: line 1 `H W F S`; then `H` rows of the feature map (`W` floats).\n\n**Output**: `H'` rows, `W'` floats each (4 decimals).",
+   "editable": [
+    "max-pool-forward.py"
+   ],
+   "focus": {
+    "file": "max-pool-forward.py",
+    "symbol": "max_pool_forward"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5 5 2 2\n0.035 -0.94 0.568 -0.645 0.396\n-0.997 -0.462 0.122 0.371 0.799\n-0.178 -0.463 -0.304 0.484 0.627\n-0.631 0.462 -0.281 -0.551 0.494\n-0.492 0.081 -0.477 -0.461 -0.67\n",
+      "output": "0.0350 0.5680\n0.4620 0.4840\n",
+      "hidden": false
+     },
+     {
+      "input": "4 6 3 1\n0.165 0.36 -0.026 -0.028 -0.309 0.667\n-0.476 -0.804 -0.657 0.115 0.737 0.074\n-0.922 -0.501 -0.801 -0.37 -0.342 0.812\n-0.033 0.637 0.61 -0.76 -0.731 0.884\n",
+      "output": "0.3600 0.3600 0.7370 0.8120\n0.6370 0.6370 0.7370 0.8840\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "输出像素 (i, j) 的窗口是从 (i*S, j*S) 开始的 F×F 区域，循环里逐元素打擂台找最大。",
+    "窗口不会越界（题目保证 H、W 都能被窗口按步长走完），不需要额外判断。",
+    "python 的 max() 配生成器一行就能取窗口最大值，但双重循环打擂台更能体会『池化 = 下采样 + 非线性』。"
+   ],
+   "knowledge": [
+    {
+     "label": "卷积神经网络（讲义）",
+     "href": "/courses/cs231/learn/convolutional-networks"
+    }
+   ],
+   "tags": [
+    "池化",
+    "CNN",
+    "前向传播"
+   ]
+  },
+  {
+   "id": "batchnorm",
+   "title": "第 3 题：BatchNorm 前向与反向传播",
+   "titleEn": "Task 3: Batch Normalization, Forward and Backward",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现 Batch Normalization 的前向与反向传播（官方 Assignment 2 的 `batchnorm_forward` / `batchnorm_backward`，训练模式、按特征维统计）。\n\n数据 $x$ 是 $N \\times D$ 的批。**前向**（对第 $j$ 列，$\\epsilon = 10^{-5}$）：\n\n$$\\mu_j = \\frac{1}{N}\\sum_i x_{ij}, \\quad \\sigma_j^2 = \\frac{1}{N}\\sum_i (x_{ij} - \\mu_j)^2, \\quad \\hat{x}_{ij} = \\frac{x_{ij} - \\mu_j}{\\sqrt{\\sigma_j^2 + \\epsilon}}, \\quad \\text{out}_{ij} = \\gamma_j \\hat{x}_{ij} + \\beta_j$$\n\n**反向**：给定上游梯度 $\\text{dout}_{ij}$，输出三个梯度（$\\hat{x}$ 同上）：\n\n$$\\frac{\\partial L}{\\partial \\gamma_j} = \\sum_i \\text{dout}_{ij}\\,\\hat{x}_{ij}, \\qquad \\frac{\\partial L}{\\partial \\beta_j} = \\sum_i \\text{dout}_{ij}$$\n\n$$\\frac{\\partial L}{\\partial x_{ij}} = \\frac{\\gamma_j}{N\\sqrt{\\sigma_j^2 + \\epsilon}} \\left( N \\cdot \\text{dout}_{ij} - \\frac{\\partial L}{\\partial \\beta_j} - \\hat{x}_{ij} \\frac{\\partial L}{\\partial \\gamma_j} \\right)$$\n\n**输入**：第 1 行 `N D`；接下来 `N` 行为 $x$（`D` 个浮点）；1 行为 $\\gamma$（`D` 个浮点）；1 行为 $\\beta$（`D` 个浮点）；`N` 行为 `dout`（`D` 个浮点）。\n\n**输出**：先 `N` 行前向输出 `out`（4 位小数）；1 行 $\\partial L/\\partial \\gamma$；1 行 $\\partial L/\\partial \\beta$；最后 `N` 行 $\\partial L/\\partial x$。",
+   "statementEn": "Implement Batch Normalization forward and backward (the official Assignment 2 `batchnorm_forward` / `batchnorm_backward`, training mode, per-feature statistics).\n\nThe data $x$ is an $N \\times D$ batch. **Forward** (for column $j$, $\\epsilon = 10^{-5}$):\n\n$$\\mu_j = \\frac{1}{N}\\sum_i x_{ij}, \\quad \\sigma_j^2 = \\frac{1}{N}\\sum_i (x_{ij} - \\mu_j)^2, \\quad \\hat{x}_{ij} = \\frac{x_{ij} - \\mu_j}{\\sqrt{\\sigma_j^2 + \\epsilon}}, \\quad \\text{out}_{ij} = \\gamma_j \\hat{x}_{ij} + \\beta_j$$\n\n**Backward**: given upstream gradients $\\text{dout}_{ij}$, produce three gradients (with $\\hat{x}$ as above):\n\n$$\\frac{\\partial L}{\\partial \\gamma_j} = \\sum_i \\text{dout}_{ij}\\,\\hat{x}_{ij}, \\qquad \\frac{\\partial L}{\\partial \\beta_j} = \\sum_i \\text{dout}_{ij}$$\n\n$$\\frac{\\partial L}{\\partial x_{ij}} = \\frac{\\gamma_j}{N\\sqrt{\\sigma_j^2 + \\epsilon}} \\left( N \\cdot \\text{dout}_{ij} - \\frac{\\partial L}{\\partial \\beta_j} - \\hat{x}_{ij} \\frac{\\partial L}{\\partial \\gamma_j} \\right)$$\n\n**Input**: line 1 `N D`; then `N` rows of $x$ (`D` floats); one row $\\gamma$ (`D` floats); one row $\\beta$ (`D` floats); `N` rows of `dout` (`D` floats).\n\n**Output**: first `N` rows of the forward output `out` (4 decimals); one row $\\partial L/\\partial \\gamma$; one row $\\partial L/\\partial \\beta$; last `N` rows of $\\partial L/\\partial x$.",
+   "editable": [
+    "batchnorm.py"
+   ],
+   "focus": {
+    "file": "batchnorm.py",
+    "symbol": "batchnorm_forward"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5 3\n0.826 1.384 1.803\n0.531 -1.182 1.893\n1.672 0.296 -0.155\n0.289 -0.169 1.227\n0.907 0.672 0.319\n1.059 0.633 0.805\n-0.648 0.737 -0.641\n-0.081 -0.161 -0.056\n-0.213 0.238 -0.33\n0.216 0.493 0.169\n-0.28 -0.396 0.275\n0.003 0.015 -0.104\n",
+      "output": "-0.6910 1.6105 0.1386\n-1.3583 -0.2828 0.2279\n1.2227 0.8077 -1.8045\n-1.9057 0.4646 -0.4330\n-0.5078 1.0851 -1.3341\n0.8606 -0.3719 -0.4941\n-0.3550 0.1890 -0.0460\n-0.0068 -0.0710 0.0485\n-0.0601 0.0593 -0.2125\n-0.0386 0.3420 0.0351\n-0.0104 -0.3437 0.3074\n0.1158 0.0134 -0.1785\n",
+      "hidden": false
+     },
+     {
+      "input": "4 2\n1.911 -0.434\n-1.415 1.886\n1.194 0.499\n1.614 0.505\n0.526 1.26\n0.206 0.724\n-0.254 0.477\n0.223 -0.205\n0.046 -0.467\n-0.197 0.252\n",
+      "output": "0.6388 -0.8710\n-0.6879 2.6600\n0.3528 0.5490\n0.5203 0.5581\n-0.6928 -0.8871\n-0.1820 0.0570\n-0.0263 0.2770\n-0.0103 0.1849\n0.0558 -0.7793\n-0.0191 0.3174\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "前向完全按公式逐列算：均值、方差（除 N，不是 N-1）、标准化、再乘 γ 加 β。把 xhat 存下来，反向要用。",
+    "dgamma、dbeta 就是 dout 与 xhat、1 逐元素乘再按行求和；先算这两个，dx 的公式里要用。",
+    "dx 的闭式解把『均值对方差的依赖』全部折进去了，照题面公式实现即可；也可以按计算图一步步推（sample mean → normalize → scale），结果一样。"
+   ],
+   "knowledge": [
+    {
+     "label": "神经网络 2：数据预处理与 BatchNorm（讲义）",
+     "href": "/courses/cs231/learn/neural-networks-2"
+    },
+    {
+     "label": "反向传播与计算图（讲义）",
+     "href": "/courses/cs231/learn/optimization-2"
+    }
+   ],
+   "tags": [
+    "BatchNorm",
+    "反向传播",
+    "归一化"
+   ]
+  }
+ ]
+}

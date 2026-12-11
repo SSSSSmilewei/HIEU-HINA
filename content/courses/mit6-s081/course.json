@@ -1,63 +1,1638 @@
 {
  "format": "hiana-course@1",
  "slug": "mit6-s081",
- "title": "MIT 6.1810 (原 6.S081): Operating System Engineering",
+ "title": "MIT 6.1810（原 6.S081）：操作系统工程（Operating System Engineering）",
+ "titleEn": "Operating System Engineering (MIT 6.1810, formerly 6.S081)",
  "category": "操作系统",
- "provider": "麻省理工学院",
- "instructors": [],
- "language": "C, RISC-V",
- "prerequisites": "体系结构 + 扎实的 C 语言功底 + RISC-V 汇编语言",
+ "provider": "Massachusetts Institute of Technology（麻省理工学院）",
+ "instructors": [
+  "Frans Kaashoek",
+  "Robert Morris"
+ ],
+ "language": "C、RISC-V 汇编",
+ "prerequisites": "扎实的 C 语言功底（指针、结构体、位运算），最好先修过计算机系统基础（如 CSAPP 或 CS61C）",
  "difficulty": 5,
- "hours": "150 小时",
- "summary": "这门课自 2022 年秋季学期起，课程编号由 6.S081 变更为 6.1810，课程内容保持不变。",
- "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "hours": "约 150 小时",
+ "mapBiome": "autumn",
+ "summary": "MIT PDOS 实验室的名课：跟着教学操作系统 xv6 逐周拆开操作系统——系统调用、页表、陷阱、中断、锁、调度、文件系统，一周一个 lab 在真内核上动刀。站内讲义是 xv6 官方教材（MIT 许可）的英文原文与中文翻译逐段对照，lab-util 与内核核心数据结构实验可以直接在网页里写、判题。",
+ "tags": [
+  "xv6",
+  "操作系统",
+  "RISC-V",
+  "系统编程"
+ ],
+ "license": "xv6 教材 © Russ Cox、Frans Kaashoek、Robert Morris（MIT），英文原文来自 mit-pdos/xv6-riscv-book（MIT 许可）；中文翻译优先采用 FrankZn/xv6-riscv-book-Chinese（社区非官方译本），缺口章节由海纳协会补译，均为非官方翻译、仅限本校非商业学习交流使用，版权归原作者所有。课程安排与实验说明 © MIT 6.1810 课程组（pdos.csail.mit.edu/6.828/2024/）；视频 © MIT（2020 年秋 6.S081 录像），B 站中文配音版为社区搬运。",
  "intro": {
-  "community": "## 课程简介\n\n这门课自 2022 年秋季学期起，课程编号由 6.S081 变更为 6.1810，课程内容保持不变。\n\n麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向MIT本科生的操作系统课程。开设这门课的教授之一 —— Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris 就是出自他之手。\n\n这门课的前身是 MIT 著名的课程 6.828，MIT 的几位教授为了这门课曾专门开发了一个基于 x86 的教学用操作系统 JOS，被众多名校作为自己的操统课程实验。但随着 RISC-V 的横空出世，这几位教授又基于 RISC-V 开发了一个新的教学用操作系统 xv6，并开设了 MIT6.S081 这门课。由于 RISC-V 轻便易学的特点，学生不需要像此前 JOS 一样纠结于众多 x86 “特有的”为了兼容而遗留下来的复杂机制，而可以专注于操作系统层面的开发。\n\n这几位教授还专门写了一本[教程](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf)，详细讲解了 xv6 的设计思想和实现细节。\n\n这门课的讲授也很有意思，老师会带着学生依照 xv6 的源代码去理解操作系统的众多机制和设计细节，而不是停留于理论知识。每周都会有一个 lab，让你在 xv6 上增加一些新的机制和特性，非常注重学生动手能力的培养。整个学期一共有 11 个 lab，让你全方位地深刻理解操作系统的每个部分，非常有成就感。而且所有的lab都有着非常完善的测试框架，有的测试代码甚至上千行，让人不得不佩服 MIT 的几位教授为了教好这门课所付出的心血。\n\n这门课的后半程会讲授操作系统领域的多篇经典论文，涉及文件系统、系统安全、网络、虚拟化等等多个主题，让你有机会接触到学界最前沿的研究方向。\n\n## 课程资源\n\n- 课程网站：<https://pdos.csail.mit.edu/6.828/2021/schedule.html>（2021 年秋季版本，与下方中文翻译文档对应；最新一届见 <https://pdos.csail.mit.edu/6.1810/>）\n- 课程视频：<https://www.youtube.com/watch?v=L6YqHxYHa7A>，每节课的链接详见课程网站\n- 课程视频翻译文档：<https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/>\n- 课程教材：<https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf>\n- 课程作业：<https://pdos.csail.mit.edu/6.828/2021/schedule.html>，11个lab，具体要求详见课程网站\n\n## xv6 补充资源\n\n- [xv6 操作系统的深入讲解](https://space.bilibili.com/1040264970/)\n- [xv6 中文文档](https://th0ar.gitbooks.io/xv6-chinese/content/index.html)\n- [xv6 关键源码逐行解读 + 整体架构分析](https://www.youtube.com/playlist?list=PLbtzT1TYeoMhTPzyTZboW_j7TPAnjv9XB)\n- [课程教材翻译 xv6-riscv-book-zh-cn](https://blog.betteryuan.top/archives/xv6-riscv-book-zh-cn)\n- [课程教材翻译源码 xv6-riscv-book-zh-cn](https://github.com/HelloYJohn/xv6-riscv-book-zh-cn.git)\n\n## 资源汇总\n\n@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/MIT6.S081-2020fall - GitHub][github_pkuflyingpig] 中。\n\n@[KuangjuX] 编写了 MIT 6.S081 的 lab 的[题解][solution_kuangjux]，里面有详细的解法和补充知识。另外，@[KuangjuX] 还使用 Rust 语言重新实现了 xv6-riscv 操作系统：[xv6-rust]，里面对于 xv6-riscv 有更为详细的思考和讨论，感兴趣的同学可以看一下哦。\n\n[github_pkuflyingpig]: https://github.com/PKUFlyingPig/MIT6.S081-2020fall\n[KuangjuX]: https://github.com/KuangjuX\n[solution_kuangjux]: https://github.com/KuangjuX/xv6-riscv-solution\n[xv6-rust]: https://github.com/Ko-oK-OS/xv6-rust\n\n### 一些可以参考的博客\n\n- [doraemonzzz](http://doraemonzzz.com/tags/6-S081/)\n- [Xiao Fan (樊潇)](https://fanxiao.tech/posts/2021-03-02-mit-6s081-notes/)\n- [Miigon's blog](https://blog.miigon.net/categories/mit6-s081/)\n- [Zhou Fang](https://walkerzf.github.io/categories/6-S081/index.html)\n- [Yichun's Blog](https://www.yichuny.page/tags/Operating%20System)\n- [解析Ta](https://blog.csdn.net/u013577996/article/details/108679997)\n- [PKUFlyingPig](https://github.com/PKUFlyingPig/MIT6.S081-2020fall)\n- [星遥见](https://www.cnblogs.com/weijunji/tag/XV6/)\n- [tzyt 的博客](https://ttzytt.com/tags/xv6/)\n",
+  "community": "这门课自 2022 年秋季学期起，课程编号由 6.S081 变更为 6.1810，课程内容保持不变。\n\n麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向 MIT 本科生的操作系统课程。开设这门课的教授之一——Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris 就是出自他之手。\n\n这门课的前身是 MIT 著名的课程 6.828，MIT 的几位教授为了这门课曾专门开发了一个基于 x86 的教学用操作系统 JOS。随着 RISC-V 的横空出世，几位教授又基于 RISC-V 开发了新的教学用操作系统 xv6，并开设了这门课。学生不需要纠结于众多 x86 为兼容而遗留下的复杂机制，而可以专注于操作系统层面的开发。\n\n几位教授还专门写了配套教材，详细讲解 xv6 的设计思想和实现细节。每周都会有一个 lab，让你在 xv6 上增加新的机制和特性，非常注重动手能力的培养。整个学期一共有 9 个 lab，而且所有 lab 都有完善的测试框架。课程后半程讲授操作系统领域的多篇经典论文，涉及文件系统、崩溃恢复、网络、虚拟化、安全等主题。",
   "communitySource": {
    "kind": "website",
    "label": "csdiy.wiki",
    "url": "https://csdiy.wiki/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/MIT6.S081/"
   },
-  "official": "操作系统工程课程，涵盖系统调用、页表、陷阱、中断和进程调度等核心OS概念。课程通过实际的xv6教学操作系统进行动手实验，同时涉及虚拟内存、文件系统、网络、多核系统和安全等高级主题。",
+  "official": "操作系统工程课程（Operating System Engineering，课程编号 6.1810，原 6.S081）。课程以 MIT 自研的教学操作系统 xv6 为核心，讲授操作系统的基本设计与实现：系统调用、进程与隔离、页表、陷阱与中断、锁与并行、调度、协调（睡眠/唤醒）、文件系统与崩溃恢复、网络与虚拟内存应用，后半学期研读操作系统领域的经典论文。每个实验都要求学生在真实的 xv6 内核上动手扩展机制，全程有自动测试评分。",
   "officialSource": {
    "kind": "website",
-   "label": "pdos.csail.mit.edu",
-   "url": "https://pdos.csail.mit.edu/6.828/2021/schedule.html"
+   "label": "pdos.csail.mit.edu/6.828/2024",
+   "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
   }
  },
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "https://pdos.csail.mit.edu/6.828/2021/schedule.html"
-  },
-  {
-   "kind": "website",
-   "label": "网站",
+   "label": "MIT 6.1810 官网（最新学期入口）",
    "url": "https://pdos.csail.mit.edu/6.1810/"
   },
   {
-   "kind": "video",
-   "label": "视频",
-   "url": "https://www.youtube.com/watch?v=L6YqHxYHa7A"
-  },
-  {
-   "kind": "video",
-   "label": "视频翻译文档",
-   "url": "https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/"
+   "kind": "website",
+   "label": "2024 秋课程表（站内课程按这学期整理）",
+   "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
   },
   {
    "kind": "textbook",
-   "label": "教材",
-   "url": "https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf"
+   "label": "xv6 教材 PDF（rev4，MIT 许可）",
+   "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+  },
+  {
+   "kind": "translation",
+   "label": "xv6 教材英文源码（GitHub，MIT 许可）",
+   "url": "https://github.com/mit-pdos/xv6-riscv-book"
+  },
+  {
+   "kind": "translation",
+   "label": "xv6 教材中文翻译（FrankZn，社区版）",
+   "url": "https://github.com/FrankZn/xv6-riscv-book-Chinese"
+  },
+  {
+   "kind": "repo",
+   "label": "xv6-riscv 源码（GitHub，MIT 许可）",
+   "url": "https://github.com/mit-pdos/xv6-riscv"
+  },
+  {
+   "kind": "video",
+   "label": "B 站：中文配音全套（2020 年秋录像，23 集）",
+   "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr"
+  },
+  {
+   "kind": "translation",
+   "label": "课程视频翻译文档（gitbook，社区版）",
+   "url": "https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/"
   },
   {
    "kind": "assignments",
-   "label": "作业",
-   "url": "https://pdos.csail.mit.edu/6.828/2021/schedule.html"
+   "label": "官方实验总览（util、syscall、pgtbl、traps、cow、net、lock、fs、mmap）",
+   "url": "https://pdos.csail.mit.edu/6.828/2024/labs/guidance.html"
   }
  ],
- "modules": [],
- "titleEn": "Operating System Engineering"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官网（最新学期）",
+       "url": "https://pdos.csail.mit.edu/6.1810/"
+      },
+      {
+       "kind": "website",
+       "label": "2024 秋课程表（站内课程按这学期整理）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "xv6 教材 PDF（rev4，MIT 许可）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      },
+      {
+       "kind": "translation",
+       "label": "xv6 教材中文翻译（FrankZn，社区版）",
+       "url": "https://github.com/FrankZn/xv6-riscv-book-Chinese"
+      },
+      {
+       "kind": "translation",
+       "label": "课程视频翻译文档（gitbook，社区版）",
+       "url": "https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w1",
+   "title": "第 1 周：进入 xv6",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：导论与示例",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "book-01",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/L6YqHxYHa7A"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 1 章《操作系统接口》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "fork-exec",
+       "type": "text",
+       "prompt": "改编自官方作业 1 与教材第 1 章。`fork()` 之后父进程和子进程各拿到几份代码与数据？`exec()` 又会替换哪一份？（用「N 份 + 替换当前进程」这类话简答）",
+       "answer": [
+        "各一份（父子各一份拷贝）；exec 替换当前进程（调用进程）的映像",
+        "各一份"
+       ],
+       "explain": "fork 把调用进程复制成两个；exec 丢弃当前进程的内存，载入新程序——shell 就靠 fork+exec 组合运行命令。",
+       "origin": "official"
+      },
+      {
+       "id": "syscall-why",
+       "type": "text",
+       "prompt": "为什么系统调用不能像普通函数调用那样直接 `call` 内核函数？（两个词以内，指缺少什么隔离机制）",
+       "answer": [
+        "权限",
+        "特权级",
+        "隔离"
+       ],
+       "explain": "用户态没有特权指令权限；必须靠 ecall 指令陷入内核，由内核代为检查并执行。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lab-util",
+     "kind": "lab",
+     "title": "实验 1：Unix 工具（站内判题）",
+     "periods": 6,
+     "pages": [
+      {
+       "id": "lab-util",
+       "title": "实验说明：pingpong、primes、find、xargs"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/util.html"
+      },
+      {
+       "kind": "labs",
+       "label": "官方实验指南：Git 与调试方法（guidance）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/guidance.html"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "util-primes",
+       "type": "text",
+       "prompt": "官方 primes 的管道筛法里，每个进程把「本进程的素数」打印后，把剩下不能整除的数继续往下游写。第一个写出素数 2 的进程退出前要做什么收尾？（两个字）",
+       "answer": [
+        "关写端",
+        "关闭写端"
+       ],
+       "explain": "父进程先关掉自己那端的写端（close(p[1])），下游 read 才能读到 EOF 结束退出——不关写端会永远阻塞。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "title": "第 2 周：xv6 里的 C 与系统调用",
+   "items": [
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：xv6 里的 C 语言",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "讲义"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：从 K&R 到 xv6 源码风格（指针、位运算、结构体）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "ptr-decl",
+       "type": "text",
+       "prompt": "按 K&R 5 章的读法，`int *p[4];` 声明的是什么？（选「数组」或「指针」，再说清元素类型）",
+       "answer": [
+        "p 是 4 个元素的数组，元素是 int*（指向 int 的指针）",
+        "指针数组"
+       ],
+       "explain": "`[]` 优先级高于 `*`：先看 p[4]（数组），再看 int*（元素类型）。",
+       "origin": "review"
+      },
+      {
+       "id": "bitwise",
+       "type": "text",
+       "prompt": "`x & (x - 1)` 把 x 最右边的 1 清零。想判断 x 是不是 2 的幂，这个表达式的结果应该等于几？",
+       "answer": [
+        "0"
+       ],
+       "explain": "2 的幂只有一个 1 位；清掉它就归零。xv6 里大量用位运算打包标志位。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：操作系统组织与系统调用",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "book-02",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/o44d---Dk4o"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 2 章《操作系统组织》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "modes",
+       "type": "text",
+       "prompt": "CPU 的用户态/管理态（user/supervisor）里，哪些指令只有管理态能执行？举一类（两个词）。",
+       "answer": [
+        "特权指令",
+        "特权指令（如关中断、访问页表基址寄存器 satp）"
+       ],
+       "explain": "用户态进程执行特权指令会触发异常——这就是内核保护的底线。",
+       "origin": "review"
+      },
+      {
+       "id": "trapinto",
+       "type": "text",
+       "prompt": "xv6 用什么指令主动陷入内核？指令名写英文。",
+       "answer": [
+        "ecall"
+       ],
+       "explain": "ecall（environment call）把 CPU 升到管理态并跳到内核设置的入口（stvec）。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lab-syscall",
+     "kind": "lab",
+     "title": "实验 2：系统调用（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "lab-syscall",
+       "title": "实验指南：trace 与 sysinfo"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/syscall.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/sysproc.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/sysproc.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "syscall-argraw",
+       "type": "text",
+       "prompt": "官方要求从 `argraw` 取系统调用参数而不是直接用寄存器。系统调用的参数是用户传来的，直接信会有什么问题？（两个字）",
+       "answer": [
+        "校验",
+        "没校验"
+       ],
+       "explain": "用户可传任意值（含坏指针），内核必须逐个校验——教材 1.9 节的教训。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "title": "第 3 周：页表与陷入",
+   "items": [
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：页表",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-03",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/f1Hpjty3TT8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 3 章《页表》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "sv39-levels",
+       "type": "text",
+       "prompt": "Sv39 有几级页表？每级用掉虚地址里的几位？",
+       "answer": [
+        "3 级，每级 9 位",
+        "3级9位"
+       ],
+       "explain": "39 位 VPN 分成 3 段 × 9 位，每级 512 项；剩余 12 位是页内偏移。",
+       "origin": "review"
+      },
+      {
+       "id": "satp",
+       "type": "text",
+       "prompt": "管理态切换页表的指令/寄存器是什么？（4 个字母）",
+       "answer": [
+        "satp"
+       ],
+       "explain": "satp 保存根页表物理页号；写它等于换地址空间——进程切换的核心动作。",
+       "origin": "review"
+      },
+      {
+       "id": "walk-why",
+       "type": "text",
+       "prompt": "站内 lab-os-core 的 `walk` 函数要你亲手走三级页表。内核为什么不直接用硬件翻译？",
+       "answer": [
+        "要创建/修改映射（分配页表页、填 PTE），硬件只做只读翻译",
+        "内核要建映射"
+       ],
+       "explain": "硬件翻译不存在的页会缺页异常；内核的 walk 要能「顺手把缺失的中间页表补出来」（alloc=1）。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：系统调用的进入与返回",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-04",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/T26UuauaxWA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 4 章《陷阱与系统调用》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "trampoline",
+       "type": "text",
+       "prompt": "内核把陷入入口的代码放在每个进程地址空间的哪个特殊页？页名两个词（英文）。",
+       "answer": [
+        "trampoline",
+        "trampoline page",
+        "蹦床页"
+       ],
+       "explain": "用户页表也要映射 trampoline：因为 ecall 时硬件还在用用户页表，得先有条指令能落到映射好的地方。",
+       "origin": "review"
+      },
+      {
+       "id": "trapyield",
+       "type": "text",
+       "prompt": "xv6 在陷入内核时把用户寄存器存到哪？（结构体名，4 个字母）",
+       "answer": [
+        "trapframe"
+       ],
+       "explain": "trapframe 保存在进程的 trampoline 旁，返回用户态时再逐个恢复。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lab-pgtbl",
+     "kind": "lab",
+     "title": "实验 3：页表（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "lab-pgtbl",
+       "title": "实验指南：读懂用户页表、USYSCALL 与 2MB 大页"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/pgtbl.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/vm.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/vm.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "pgtbl-pte",
+       "type": "text",
+       "prompt": "PTE 里 PTE_V 位没置的页表项代表什么？",
+       "answer": [
+        "该虚页未映射，访问会缺页",
+        "未映射"
+       ],
+       "explain": "walk 遇到 invalid 的 PTE 且 alloc=0 就返回 0；alloc=1 则新分配一页填上。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lab-os-core",
+     "kind": "lab",
+     "title": "实验：内核核心数据结构（站内判题：walk、kalloc、bcache）",
+     "periods": 6,
+     "pages": [
+      {
+       "id": "lab-os-core",
+       "title": "实验说明：把 xv6 的核心结构拆出来亲手写"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "title": "第 4 周：调用约定与缺页",
+   "items": [
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：调用约定与栈帧（RISC-V）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/s-Z5t_yTyTM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：RISC-V 调用约定（依据官方 Calling Convention 讲义）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "rv-args",
+       "type": "text",
+       "prompt": "RISC-V 调用约定里前几个参数放哪几个寄存器？写出 a0 的伙伴们（a 开头，逗号分隔，写 a0–a7 中的前几个）。",
+       "answer": [
+        "a0, a1, a2, a3, a4, a5, a6, a7",
+        "a0-a7"
+       ],
+       "explain": "a0–a7 放前 8 个参数，多出的进栈；返回值放 a0（必要时 a1）。",
+       "origin": "review"
+      },
+      {
+       "id": "rv-ra",
+       "type": "text",
+       "prompt": "函数返回地址放在哪个寄存器？（两个字母）",
+       "answer": [
+        "ra"
+       ],
+       "explain": "ra（return address）：call 指令写入、ret 跳回；叶子函数可以不动它。",
+       "origin": "review"
+      },
+      {
+       "id": "rv-callee",
+       "type": "text",
+       "prompt": "RISC-V 里哪些寄存器是被调方必须保存的？（类别名 + 一个例子，或直接写 s0–s11）",
+       "answer": [
+        "s0–s11（saved 寄存器）",
+        "s0-s11"
+       ],
+       "explain": "caller-saved：t 系列与 a 系列；callee-saved：s 系列（含 fp/s0）。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：缺页",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-05",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/KSYO-gTZo0A"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 5 章《缺页》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "cow-idea",
+       "type": "text",
+       "prompt": "写时复制（copy-on-write）fork 为什么省？用「谁真正写谁才…」补完。",
+       "answer": [
+        "谁真正写谁才复制（拷贝页）",
+        "写时才复制"
+       ],
+       "explain": "fork 只复制页表、页标 COW 只读；第一次写触发缺页，内核才复制那一页。",
+       "origin": "review"
+      },
+      {
+       "id": "lazy-why",
+       "type": "text",
+       "prompt": "Lazy allocation 为什么可行？分配的内存什么时候才真正给？",
+       "answer": [
+        "真正触碰（访问）时才分配页",
+        "访问时"
+       ],
+       "explain": "malloc 只记账不映射；访问到未映射页触发缺页，内核此时才 kalloc 并填表。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lab-traps",
+     "kind": "lab",
+     "title": "实验 4：陷阱（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "lab-traps",
+       "title": "实验指南：RISC-V 汇编、backtrace 与 alarm"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/traps.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/trap.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/trap.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "traps-sret",
+       "type": "text",
+       "prompt": "从内核返回用户态的核心指令是什么？它和 sret 语义有什么联系？",
+       "answer": [
+        "sret（userret 跳到 trampoline 用它回用户态，恢复 sepc）",
+        "sret"
+       ],
+       "explain": "sret 把 sepc 写回 pc 并降到用户态（sstatus 处理位）；trampoline 里一跳完就回用户了。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w5",
+   "title": "第 5 周：设备驱动与写时复制",
+   "items": [
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：实验答疑（选学）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/_WWjNIJAfVg"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：各实验常见卡点汇编",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：设备驱动",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "book-06",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/zRnGNndcVEA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 6 章《中断与设备驱动》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "uart-buffer",
+       "type": "text",
+       "prompt": "为什么 UART 驱动要维护一个带锁的缓冲区，而不是每次中断直接输出？（两个字）",
+       "answer": [
+        "中断",
+        "不能睡"
+       ],
+       "explain": "中断处理上下文不允许睡眠（没有进程上下文可挂起），输出慢设备面前必须缓冲、异步。",
+       "origin": "review"
+      },
+      {
+       "id": "plic",
+       "type": "text",
+       "prompt": "PLIC 的职责用一句话？（它替 CPU 做了哪件事）",
+       "answer": [
+        "告诉 CPU 哪个设备在等待、优先响应哪个中断",
+        "中断路由"
+       ],
+       "explain": "PLIC（Platform-Level Interrupt Controller）聚合各设备中断，向核报告「是谁在等」。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lab-cow",
+     "kind": "lab",
+     "title": "实验 5：写时复制（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "lab-cow",
+       "title": "实验指南：COW fork 的引用计数"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/cow.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/kalloc.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/kalloc.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "cow-refcount",
+       "type": "text",
+       "prompt": "官方提示：COW 页的引用计数什么时候增加？（两个字以内回答「fork 时」）",
+       "answer": [
+        "fork 时",
+        "映射时"
+       ],
+       "explain": "fork 复制页表时对每个映射页 ref++；缺页处理中复制后 ref--，归零才能 kfree。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "title": "第 6 周：锁与调度",
+   "items": [
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：锁",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-07",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/NGXu3vN7yAk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 7 章《锁》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "spin-why",
+       "type": "text",
+       "prompt": "自旋锁为什么不允许持锁睡眠？（说「睡眠会让谁等」）",
+       "answer": [
+        "睡眠后其他进程会自旋占着 CPU 等一个不运行的持有者",
+        "别的等锁者空转"
+       ],
+       "explain": "持锁者睡眠 → 等锁者死转 → 唤醒它的机会也没有——所以 xv6 规定持自旋锁不得睡眠。",
+       "origin": "review"
+      },
+      {
+       "id": "lock-order",
+       "type": "text",
+       "prompt": "避免死锁最实用的纪律是什么？（按什么加锁）",
+       "answer": [
+        "固定顺序加锁",
+        "按全局顺序"
+       ],
+       "explain": "给所有锁定一个顺序、任何代码按序获取，破坏「循环等待」条件。",
+       "origin": "official"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：调度",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-08",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/vsgrTHY5tkg"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 8 章《调度》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "swtch",
+       "type": "text",
+       "prompt": "xv6 线程切换的核心函数叫什么？它切的是哪些东西？（函数名 + 一句话）",
+       "answer": [
+        "swtch（切换保存/恢复被调用者保存的寄存器与栈指针）",
+        "swtch"
+       ],
+       "explain": "swtch 只换 callee-saved 寄存器和 sp——一换栈，世界就换了一个线程。",
+       "origin": "review"
+      },
+      {
+       "id": "yield-why",
+       "type": "text",
+       "prompt": "xv6 用时间片定时强制让出 CPU。哪个机制触发的 yield？（中文三个字）",
+       "answer": [
+        "时钟中断",
+        "定时器中断"
+       ],
+       "explain": "时钟中断 → usertrap/yield → 调度器挑下一个进程。",
+       "origin": "review"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "title": "第 7 周：协调",
+   "items": [
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：协调（睡眠与唤醒）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-09",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/gP67sJ4PTnc"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 9 章《睡眠与唤醒》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lostwakeup",
+       "type": "text",
+       "prompt": "「丢失唤醒」为什么发生？（谁在谁之前做了什么）",
+       "answer": [
+        "检查条件之后、睡眠之前，别的线程改了条件并发出了唤醒——睡下就再也等不到了",
+        "先检查后睡，中间被改"
+       ],
+       "explain": "所以 sleep 必须与「检查条件」在同一把锁内原子进行。",
+       "origin": "official"
+      },
+      {
+       "id": "condvar",
+       "type": "text",
+       "prompt": "sleep/wakeup 的核心不变式：睡眠者与唤醒者必须共享什么？（一个字）",
+       "answer": [
+        "锁"
+       ],
+       "explain": "同一把锁保证「检查 + 睡眠」原子；唤醒者在锁内改条件，睡眠者在锁释放后才真正睡。",
+       "origin": "review"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w8",
+   "title": "第 8 周：文件系统",
+   "items": [
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：文件系统",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-10",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/ADzLv1nRtR8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 10 章《文件系统》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "inode-vs-dinode",
+       "type": "text",
+       "prompt": "inode 与 dinode 的区别？一句话。",
+       "answer": [
+        "dinode 是磁盘上的静态结构，inode 是内存里的活动副本（带引用计数）",
+        "dinode 在磁盘"
+       ],
+       "explain": "内存 inode 每个对应一个磁盘 dinode，离开内存时同步写回。",
+       "origin": "review"
+      },
+      {
+       "id": "bcache-why",
+       "type": "text",
+       "prompt": "块缓存（bio.c）为什么逐块持有自己的睡眠锁而不是一把大锁？（两个字，说并发损失的原因也行）",
+       "answer": [
+        "并发",
+        "一把大锁串行化"
+       ],
+       "explain": "按块加锁让不同块的读写互不阻塞——lab-os-core 的 bcache 题就是把这个结构单独抽出来写。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lab-net",
+     "kind": "lab",
+     "title": "实验 6：网络栈（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "lab-net",
+       "title": "实验指南：E1000 网卡驱动与 UDP 接收"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/net.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/net.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/net.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w9",
+   "title": "第 9 周：崩溃恢复与性能",
+   "items": [
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：崩溃恢复",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "book-11",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/7Hk2dIorDkk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：xv6 教材第 11 章《日志》（官方原文 + 中文翻译）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "log-why",
+       "type": "text",
+       "prompt": "日志解决崩溃一致性的思路：磁盘上先写什么、再写什么？（「先写 N 再写 T」格式）",
+       "answer": [
+        "先写日志区，再写真正位置，最后标记完成",
+        "先写日志再写原位"
+       ],
+       "explain": "先 log write 再 commit 标记，最后 install；崩溃后重放完成的部分。",
+       "origin": "review"
+      },
+      {
+       "id": "log-absorb",
+       "type": "text",
+       "prompt": "xv6 的 log 写为什么要把多次改动「打包成一次事务」？（两个词：摊薄谁的开销）",
+       "answer": [
+        "摊薄磁盘往返开销",
+        "批量"
+       ],
+       "explain": "把多块的修改合成一次 begin_op/end_op 提交，既省旋转磁盘的查找，也保证多步改动的原子性。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：文件系统性能与快速崩溃恢复（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/CmDcf6rjFb4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：Journaling the Linux ext2fs Filesystem（1998）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "title": "第 10 周：并行实验周",
+   "items": [
+    {
+     "id": "lab-lock",
+     "kind": "lab",
+     "title": "实验 7：并行与锁（站内指南 + 本地实验）",
+     "periods": 6,
+     "pages": [
+      {
+       "id": "lab-lock",
+       "title": "实验指南：kalloc/bcache 的锁竞争"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/lock.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/bio.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/bio.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lock-kalloc",
+       "type": "text",
+       "prompt": "官方 kalloc 的锁竞争问题：全局一把锁在多核下为什么慢？（两个字）",
+       "answer": [
+        "争用",
+        "串行"
+       ],
+       "explain": "所有核抢一把锁互相自旋；改成每 CPU 一张空闲表（用 steals 逻辑跨表偷页）把竞争摊薄。",
+       "origin": "official"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w11",
+   "title": "第 11 周：应用视角的虚拟内存",
+   "items": [
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：应用程序视角的虚拟内存（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec16",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/YNQghIvk0jc"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：Virtual Memory Primitives for User Programs（1991）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lab-fs",
+     "kind": "lab",
+     "title": "实验 8：文件系统（站内指南 + 本地实验）",
+     "periods": 8,
+     "pages": [
+      {
+       "id": "lab-fs",
+       "title": "实验指南：大文件与符号链接"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/fs.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/fs.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/fs.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w12",
+   "title": "第 12 周：虚拟机研究前沿",
+   "items": [
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：操作系统组织：微内核研究（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec17",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/dM9PLdaTpnA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：The Performance of micro-Kernel-Based Systems（1997）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：虚拟机（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec18",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/R8obXHAIPY0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：Dune: Safe User-level Access to Privileged CPU Features（2012）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lab-mmap",
+     "kind": "lab",
+     "title": "实验 9：内存映射（站内指南 + 本地实验）",
+     "periods": 6,
+     "pages": [
+      {
+       "id": "lab-mmap",
+       "title": "实验指南：mmap 系统调用"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（2024，英文）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/labs/mmap.html"
+      },
+      {
+       "kind": "repo",
+       "label": "xv6 源码 kernel/sysfile.c（GitHub）",
+       "url": "https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/sysfile.c"
+      },
+      {
+       "kind": "website",
+       "label": "MIT 6.1810 官方实验总览（2024）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/schedule.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w13",
+   "title": "第 13 周：内核与高级语言",
+   "items": [
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：内核与高级语言（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec19",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/AAtXWGwxI9k"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：Biscuit / RedLeaf 论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w14",
+   "title": "第 14 周：网络",
+   "items": [
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：网络（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec20",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/Fcjychg4Tvk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：Receive Livelock（1996）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "w15",
+   "title": "第 15 周：前沿专题",
+   "items": [
+    {
+     "id": "lec21",
+     "kind": "lecture",
+     "title": "第 21 讲：Meltdown（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec21",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/WpKVr3p5rjE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：Meltdown（2018）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec22",
+     "kind": "lecture",
+     "title": "第 22 讲：多核可扩展性与 RCU（论文导读）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec22",
+       "title": "讲义"
+      },
+      {
+       "id": "book-12",
+       "title": "xv6 教材第 12 章：再探并发"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：中文配音（2020 年秋 6.S081 录像）",
+       "url": "https://www.bilibili.com/video/BV1Kcr9YMEFr?p=22"
+      },
+      {
+       "kind": "video",
+       "label": "YouTube：官方录像（2020 年秋）",
+       "url": "https://youtu.be/KUwyCGMTeq8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "讲义来源：站内自编：RCU（2013）论文导读",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/xv6/book-riscv-rev4.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "title": "考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "期末测验（改编自 MIT 6.1810/6.S081 往年 quiz）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "MIT 6.1810 往年 quiz（官方）",
+       "url": "https://pdos.csail.mit.edu/6.828/2024/quiz.html"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

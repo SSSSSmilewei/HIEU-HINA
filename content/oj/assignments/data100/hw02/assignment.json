@@ -1,0 +1,156 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "data100",
+ "id": "hw02",
+ "title": "作业 2：SQL 数据分析（SQLite）",
+ "semester": "sp25",
+ "language": "zh",
+ "source": "https://ds100.org/sp25/",
+ "license": "题目与数据库改编自 UC Berkeley Data 100 官方作业 hw07（DS-100/sp25-student，IMDb 数据子集），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；站内判题用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+ "item": "hw02",
+ "repoDir": "hw/hw02",
+ "intro": "改编自官方 hw07 的 SQL 部分：同一份 IMDb 迷你数据库（`Name`、`Role`、`Rating`、`Title` 四张表），把第 20、21 讲的子集选取、聚合、连接、子查询逐个用上。三道题各在自己的 `qN.sql` 里写**一条**查询，提交后判题沙箱在真库上执行你的查询、与加密锁定的参考结果逐行比对（期望行已加密，看不到答案）。数据库以 SQL 文本 `imdbmini.sql` 随题发放（官方 `imdbmini.db` 的确定性子集，见文件头注释）；`sqlite_shell.py` 是判题用的 SQLite 命令行模拟器。查询要以分号结尾；想自己探索数据，可以在查询文件里先写探索性 `SELECT` 用「运行」查看结果，最后把答案查询留在文件里再「提交」。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "q1",
+   "title": "第 1 题：年份分布",
+   "titleEn": "Task 1: Movies per Year",
+   "kind": "sql",
+   "languages": [
+    "sql"
+   ],
+   "difficulty": "medium",
+   "license": "题目与数据库改编自 UC Berkeley Data 100 官方作业 hw07（DS-100/sp25-student，IMDb 数据子集），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；站内判题用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "source": "https://ds100.org/sp25/",
+   "statement": "数据库 `imdbmini`（`Name`、`Role`、`Rating`、`Title` 四张表）是官方 hw07 IMDb 迷你库的站内确定性子集（全部 `titleType='movie'` 的影片、它们的演员/导演名单与评分）。在 `q1.sql` 里写**单独一条查询**：统计每个上映年份（`startYear`）的影片数量，输出两列 `startYear` 与 `total`，按 `startYear` **升序**排列。\n\n判题：提交后逐行核对查询结果（期望行已加密，看不到答案）。\n",
+   "statementEn": "The `imdbmini` database (tables `Name`, `Role`, `Rating`, `Title`) is an on-site deterministic subset of the official hw07 IMDb mini database (all `titleType='movie'` titles with their actor/actress/director credits and ratings). In `q1.sql` write a **single query**: count the movies released in each `startYear`, outputting columns `startYear` and `total`, ordered by `startYear` **ascending**.\n\nGrading: rows are compared line by line on submit (expected rows are locked).\n",
+   "editable": [
+    "q1.sql"
+   ],
+   "focus": {
+    "file": "q1.sql",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "ok",
+    "question": "q1"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 20 讲：SQL（一）",
+     "href": "/courses/data100/learn/lec20"
+    },
+    {
+     "label": "第 21 讲：SQL（二）",
+     "href": "/courses/data100/learn/lec21"
+    }
+   ],
+   "hints": [
+    "单表查询：FROM Title + WHERE titleType='movie'。",
+    "GROUP BY startYear；COUNT(*) 命名成 total。",
+    "别忘了 ORDER BY startYear ASC——判题按行序比对。"
+   ],
+   "tags": [
+    "SQL",
+    "SQLite"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "q2",
+   "title": "第 2 题：高分导演",
+   "titleEn": "Task 2: Best-Rated Directors",
+   "kind": "sql",
+   "languages": [
+    "sql"
+   ],
+   "difficulty": "medium",
+   "license": "题目与数据库改编自 UC Berkeley Data 100 官方作业 hw07（DS-100/sp25-student，IMDb 数据子集），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；站内判题用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "source": "https://ds100.org/sp25/",
+   "statement": "在 `q2.sql` 里写**单独一条查询**：找出平均评分最高的导演。导演 = 在 `movie` 影片上担任 `category='director'` 的人；平均评分取其全部**有评分**影片的 `averageRating` 平均值（提示：`averageRating` 是文本列，先 `CAST(… AS REAL)`）；**只统计至少 8 部**有评分影片的导演（`HAVING`）；输出两列 `director` 与 `avgRating`，按 `avgRating` **降序**、同名按 `director` 升序，取**前 10 行**（`LIMIT`）。不要对评分做四舍五入。\n\n判题：提交后逐行核对查询结果（期望行已加密，看不到答案）。\n",
+   "statementEn": "In `q2.sql` write a **single query**: find the directors with the highest average ratings. A director is anyone credited with `category='director'` on a `movie`; the average rating is the mean of `averageRating` over their rated movies (hint: `averageRating` is a text column — `CAST(… AS REAL)` first); keep only directors with **at least 8** rated movies (`HAVING`); output columns `director` and `avgRating`, ordered by `avgRating` **descending** then `director` ascending, taking the **top 10 rows** (`LIMIT`). Do not round the ratings.\n\nGrading: rows are compared line by line on submit (expected rows are locked).\n",
+   "editable": [
+    "q2.sql"
+   ],
+   "focus": {
+    "file": "q2.sql",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "ok",
+    "question": "q2"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 20 讲：SQL（一）",
+     "href": "/courses/data100/learn/lec20"
+    },
+    {
+     "label": "第 21 讲：SQL（二）",
+     "href": "/courses/data100/learn/lec21"
+    }
+   ],
+   "hints": [
+    "三表连接：Role（category='director'）JOIN Name JOIN Rating，影片类型过滤放在 JOIN Title 或 WHERE 里。",
+    "HAVING COUNT(*) >= 8 过掉影片太少的导演；AVG 的参数记得 CAST 成 REAL。",
+    "ORDER BY avgRating DESC, director ASC，LIMIT 10。"
+   ],
+   "tags": [
+    "SQL",
+    "SQLite"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "q3",
+   "title": "第 3 题：合作网络",
+   "titleEn": "Task 3: Collaboration Network",
+   "kind": "sql",
+   "languages": [
+    "sql"
+   ],
+   "difficulty": "medium",
+   "license": "题目与数据库改编自 UC Berkeley Data 100 官方作业 hw07（DS-100/sp25-student，IMDb 数据子集），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；站内判题用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "source": "https://ds100.org/sp25/",
+   "statement": "在 `q3.sql` 里写**单独一条查询**：统计与 **Brad Pitt** 合作次数最多的其他演员。「合作」= 两人以 `actor`/`actress` 身份出演了**同一部**影片（先在 `Name` 里用**子查询**按姓名找出这位演员的 `nconst`，再用 `Role` **自连接**配对）；输出两列 `collaborator` 与 `movies`（共同出演的影片数），按 `movies` **降序**、同名按 `collaborator` 升序，取**前 5 行**，不含本人。\n\n判题：提交后逐行核对查询结果（期望行已加密，看不到答案）。\n",
+   "statementEn": "In `q3.sql` write a **single query**: find the actors who collaborated most often with **Brad Pitt**. A collaboration means both appeared (as `actor`/`actress`) in the **same** movie (use a **subquery** on `Name` to look up the actor's `nconst` by name, then **self-join** `Role` to pair co-stars); output columns `collaborator` and `movies` (the number of shared movies), ordered by `movies` **descending** then `collaborator` ascending, taking the **top 5 rows**, excluding the actor themselves.\n\nGrading: rows are compared line by line on submit (expected rows are locked).\n",
+   "editable": [
+    "q3.sql"
+   ],
+   "focus": {
+    "file": "q3.sql",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "ok",
+    "question": "q3"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 20 讲：SQL（一）",
+     "href": "/courses/data100/learn/lec20"
+    },
+    {
+     "label": "第 21 讲：SQL（二）",
+     "href": "/courses/data100/learn/lec21"
+    }
+   ],
+   "hints": [
+    "先写子查询：SELECT nconst FROM Name WHERE primaryName='Brad Pitt'。",
+    "Role 自连接：R1（本人）JOIN R2 ON R2.tconst = R1.tconst AND R2.nconst <> R1.nconst。",
+    "COUNT(DISTINCT tconst) 去重同一部影片的重复参与；ORDER BY movies DESC, collaborator ASC LIMIT 5。"
+   ],
+   "tags": [
+    "SQL",
+    "SQLite"
+   ]
+  }
+ ]
+}

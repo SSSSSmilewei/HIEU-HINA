@@ -1,5 +1,7 @@
 # Movies
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 > <strong>2026 年的变化：</strong> `5.sql` 现在要求匹配以 “Harry Potter and the ” 开头的电影（而不只是 “Harry Potter”）。`9.sql` 现在要求输出<strong>两列</strong>（每个人的 ID 和姓名），而不只是姓名。如果你在 2026 年之前就开始做这道题，请务必相应地更新你的查询！
 
 ![IMDb Logo](https://cs50.harvard.edu/x/psets/7/movies/imdb.png)

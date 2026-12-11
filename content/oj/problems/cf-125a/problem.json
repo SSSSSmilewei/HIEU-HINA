@@ -1,0 +1,183 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-125a",
+  "title": "Measuring Lengths in Baden",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/125/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在巴登，长度单位以英寸和英尺计量。已知在巴登，$1$ 英寸等于 $3$ 厘米，$1$ 英尺等于 $12$ 英寸。\n\n给定一个长度 $n$ 厘米，请将其转换为英尺和英寸，使得英尺数最大。结果中的英寸数应为整数，并且四舍五入到最接近的整数英寸。\n\n注意，当进行四舍五入时，$1$ 厘米应向下取整为 $0$ 英寸，$2$ 厘米应向上取整为 $1$ 英寸。\n\n### 输入格式\n\n一行包含一个整数 $n$（$1 \\leq n \\leq 10000$）。\n\n### 输出格式\n\n输出两个非负整数 $a$ 和 $b$，用空格分隔，其中 $a$ 表示英尺数，$b$ 表示英寸数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n42\n\n输出：\n1 2\n```\n\n**样例 2**\n\n```text\n输入：\n5\n\n输出：\n0 2\n```\n\n### 说明/提示\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "42",
+        "output": "1 2",
+        "hidden": false
+      },
+      {
+        "input": "5",
+        "output": "0 2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Lengths are measures in Baden in inches and feet. To a length from centimeters it is enough to know that an inch equals three centimeters in Baden and one foot contains 12 inches.\n\nYou are given a length equal to n centimeters. Your task is to convert it to feet and inches so that the number of feet was maximum. The result should be an integer rounded to the closest value containing an integral number of inches.\n\nNote that when you round up, 1 cm rounds up to 0 inches and 2 cm round up to 1 inch.\n\n### Input\n\nThe only line contains an integer n (1 ≤ n ≤ 10000).\n\n### Output\n\nPrint two non-negative space-separated integers a and b, where a is the numbers of feet and b is the number of inches.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n42\n\nOutput:\n1 2\n```\n\n**Example 2**\n\n```text\nInput:\n5\n\nOutput:\n0 2\n```\n\n### Note\n"
+}

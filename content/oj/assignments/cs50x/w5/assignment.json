@@ -1,0 +1,133 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w5",
+  "title": "习题集 5：数据结构",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/5//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w5-pset",
+  "repoDir": "pset/5",
+  "intro": "",
+  "problems": [
+    {
+      "id": "inheritance",
+      "title": "Inheritance",
+      "titleEn": "Inheritance",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "模拟血型遗传：每个人有两个等位基因（A、B、O 之一），最老的一代随机，之后每代人从**双亲各随机取一个**等位基因。起始代码 `inheritance.c` 已给出 `main` 和打印函数，你要实现 `create_family(int generations)`（递归建家族树，返回新的人）和 `free_family(person *p)`（递归释放整棵树）。\n\n站内调整：起始代码把随机种子固定为 1（官方版用当前时间），这样同一份代码输出固定、可以自动判题；递归逻辑与官方完全一致。程序没有输入，输出是打印出的家族树。\n\n官方原文：[Inheritance](https://cs50.harvard.edu/x/psets/5/inheritance//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "Simulate blood-type inheritance: each person has two alleles (one of A, B, O); the oldest generation is random, and each later person inherits one allele at random from each parent. The starter `inheritance.c` provides `main` and the printing helpers; implement `create_family(int generations)` (build the tree recursively) and `free_family(person *p)` (free the whole tree recursively).\n\nOn-site adjustment: the starter seeds the random generator with 1 (the official uses the current time) so output is deterministic and auto-gradable; the recursive logic is identical. The program takes no input and prints the family tree.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/5/inheritance/",
+      "editable": [
+        "inheritance.c"
+      ],
+      "focus": {
+        "file": "inheritance.c",
+        "symbol": "create_family"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "",
+            "output": "Child (Generation 0): blood type BB\n    Parent (Generation 1): blood type BB\n        Grandparent (Generation 2): blood type BB\n        Grandparent (Generation 2): blood type AB\n    Parent (Generation 1): blood type BB\n        Grandparent (Generation 2): blood type BA\n        Grandparent (Generation 2): blood type AB\n",
+            "hidden": false
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "create_family(1) 是基本情况：malloc 一个人，双亲指针置 NULL，两个等位基因都用 random_allele()。",
+        "generations > 1 时先递归建两个双亲，再从每位双亲的等位基因里 random() % 2 取一个。",
+        "free_family 的基本情况是 p == NULL；先递归释放双亲，再 free(p)。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 5 讲：数据结构",
+          "href": "/courses/cs50x/learn/notes-5"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/5/inheritance/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "speller",
+      "title": "Speller",
+      "titleEn": "Speller",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "拼写检查器：起始代码 `speller.c` 是官方的主程序（读入词典和文本、逐词报错），`dictionary.c` 里是空壳，你要用**哈希表**实现五个函数：`load`（把词典装进哈希表）、`hash`（把词映射到桶编号）、`size`（词典词数）、`check`（大小写不敏感地查词）、`unload`（全部释放）。\n\n站内判题：`test_dictionary.c` 是站内自制的测试程序（带 main），装载 `dictionaries/large`（官方 14 万词大词典）与 `dictionaries/small`，报告词数、查一组词、卸载，逐行比对输出。注意：站内用 gcc 编译，哈希表数组的大小要用 `#define N 26` 这类常量表达式（写 `const unsigned int N` 会让 gcc 报错，起始代码已改好）。\n\n官方原文：[Speller](https://cs50.harvard.edu/x/psets/5/speller//)。",
+      "statementEn": "A spell-checker: the official starter `speller.c` is the main program; `dictionary.c` contains stubs for you to implement with a hash table: `load` (load the dictionary), `hash` (map a word to a bucket), `size` (word count), `check` (case-insensitive lookup), and `unload` (free everything).\n\nGrading: `test_dictionary.c` is an on-site harness (with its own main) that loads `dictionaries/large` (the official 143k-word dictionary) and `dictionaries/small`, reports the size, looks up several words, unloads, and compares output line by line. Note: grading compiles with gcc, so the bucket count must be a constant expression (`#define N 26`, as in the starter) rather than a `const` variable.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/5/speller/",
+      "editable": [
+        "dictionary.c"
+      ],
+      "focus": {
+        "file": "dictionary.c",
+        "symbol": "load"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "test_dictionary.c"
+        ],
+        "exclude": [
+          "speller.c"
+        ],
+        "cflags": [
+          "-O2",
+          "-std=gnu17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [
+              "dictionaries/large"
+            ],
+            "input": "",
+            "output": "size: 143091\ncheck a: 1\ncheck zoo: 1\ncheck pneumonoultramicroscopicsilicovolcanoconiosis: 1\ncheck zzz: 0\ncheck hellozzz: 0\ncheck C: 0\ncheck CS50: 0\ncheck cs50: 0\nunloaded\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "load 逐行 fscanf 词表，malloc 节点、strcpy 词，头插法放进 table[hash(word)]。",
+        "hash 越简单越可靠：首字母（26 个桶）也行，更好的做法乘一个质数取模。",
+        "check 一定把词转小写再比；unload 沿链表逐个 free，别丢 next。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 5 讲：数据结构",
+          "href": "/courses/cs50x/learn/notes-5"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/5/speller/",
+      "timeMs": 4000,
+      "memoryMb": 256
+    }
+  ]
+}

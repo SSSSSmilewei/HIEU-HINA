@@ -1,5 +1,7 @@
 # 第 1 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 上一讲我们学习了 Scratch，一种可视化编程语言。
@@ -36,9 +38,9 @@
   
   ```
   code hello.c
-  
+
   make hello
-  
+
   ./hello
   ```
   
@@ -47,9 +49,9 @@
   
   ```
   // A program that says hello to the world
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("hello, world\n");
@@ -75,9 +77,9 @@
   
   ```
   // \n is missing
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("hello, world");
@@ -100,9 +102,9 @@
   
   ```
   // A program that says hello to the world
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("hello, world\n");
@@ -136,10 +138,9 @@
   
   ```
   // get_string and printf with incorrect placeholder
-  
-  #include <cs50.h>
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       string answer = get_string("What's your name? ");
@@ -153,10 +154,10 @@
   
   ```
   // get_string and printf with %s
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string answer = get_string("What's your name? ");
@@ -192,7 +193,7 @@
   
   ```
   // Conditionals that are mutually exclusive
-  
+
   if (x < y)
   {
       printf("x is less than y\n");
@@ -208,7 +209,7 @@
   
   ```
   // Conditional that isn't necessary
-  
+
   if (x < y)
   {
       printf("x is less than y\n");
@@ -228,7 +229,7 @@
   
   ```
   // Compare integers
-  
+
   if (x < y)
   {
       printf("x is less than y\n");
@@ -318,16 +319,16 @@
   
   ```
   // Conditional, Boolean expression, relational operator
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for integers
       int x = get_int("What's x? ");
       int y = get_int("What's y? ");
-  
+
       // Compare integers
       if (x < y)
       {
@@ -342,16 +343,16 @@
   
   ```
   // Conditionals
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for integers
       int x = get_int("What's x? ");
       int y = get_int("What's y? ");
-  
+
       // Compare integers
       if (x < y)
       {
@@ -380,15 +381,15 @@
   
   ```
   // Comparing against lowercase char
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user to agree
       char c = get_char("Do you agree? ");
-  
+
       // Check whether agreed
       if (c == 'y')
       {
@@ -407,15 +408,15 @@
   
   ```
   // Comparing against lowercase and uppercase char
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user to agree
       char c = get_char("Do you agree? ");
-  
+
       // Check whether agreed
       if (c == 'y')
       {
@@ -437,15 +438,15 @@
   
   ```
   // Logical operators
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user to agree
       char c = get_char("Do you agree? ");
-  
+
       // Check whether agreed
       if (c == 'Y' || c == 'y')
       {
@@ -467,9 +468,9 @@
   
   ```
   // Opportunity for better design
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("meow\n");
@@ -483,9 +484,9 @@
   
   ```
   // Better design
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int i = 3;
@@ -502,9 +503,9 @@
   
   ```
   // Print values of i
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int i = 1;
@@ -521,9 +522,9 @@
   
   ```
   // Better design
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       int i = 0;
@@ -541,9 +542,9 @@
   
   ```
   // Better design
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i < 3; i++)
@@ -558,10 +559,10 @@
   
   ```
   // Infinite loop
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       while (true)
@@ -576,14 +577,14 @@
   
   ```
   // Prompts user for n.
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n = get_int("What's n? ");
-  
+
       for (int i = 0; i < n; i++)
       {
           printf("meow\n");
@@ -596,10 +597,10 @@
   
   ```
   // Prompts user again if need be. (Poor design.)
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n = get_int("What's n? ");
@@ -607,7 +608,7 @@
       {
           n = get_int("What's n? ");
       }
-  
+
       for (int i = 0; i < n; i++)
       {
           printf("meow\n");
@@ -620,10 +621,10 @@
   
   ```
   // Uses a loop with continue/break.
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n;
@@ -639,7 +640,7 @@
               break;
           }
       }
-  
+
       for (int i = 0; i < n; i++)
       {
           printf("meow\n");
@@ -652,10 +653,10 @@
   
   ```
   // Uses a loop with just break.
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n;
@@ -667,7 +668,7 @@
               break;
           }
       }
-  
+
       for (int i = 0; i < n; i++)
       {
           printf("meow\n");
@@ -680,10 +681,10 @@
   
   ```
   // Uses a do-while loop instead.
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       int n;
@@ -692,7 +693,7 @@
           n = get_int("What's n? ");
       }
       while (n < 0);
-  
+
       for (int i = 0; i < n; i++)
       {
           printf("meow\n");
@@ -719,11 +720,11 @@
   
   ```
   // Abstraction
-  
+
   #include <stdio.h>
-  
+
   void meow(void);
-  
+
   int main(void)
   {
       for (int i = 0; i < 3; i++)
@@ -731,7 +732,7 @@
           meow();
       }
   }
-  
+
   // Meow once
   void meow(void)
   {
@@ -744,16 +745,16 @@
   
   ```
   // Abstraction with parameterization
-  
+
   #include <stdio.h>
-  
+
   void meow(int n);
-  
+
   int main(void)
   {
       meow(3);
   }
-  
+
   // Meow some number of times
   void meow(int n)
   {
@@ -769,17 +770,17 @@
   
   ```
   // Demonstrates scope
-  
+
   #include <stdio.h>
-  
+
   void meow(int n);
-  
+
   int main(void)
   {
       int n = 3;
       meow(n);
   }
-  
+
   // Meow some number of times
   void meow(int n)
   {
@@ -795,12 +796,12 @@
   
   ```
   // User input
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   void meow(int n);
-  
+
   int main(void)
   {
       int n;
@@ -811,7 +812,7 @@
       while (n < 1);
       meow(n);
   }
-  
+
   // Meow some number of times
   void meow(int n)
   {
@@ -827,19 +828,19 @@
   
   ```
   // Return value
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int get_positive_int(void);
   void meow(int n);
-  
+
   int main(void)
   {
       int n = get_positive_int();
       meow(n);
   }
-  
+
   // Get number of meows
   int get_positive_int(void)
   {
@@ -851,7 +852,7 @@
       while (n < 1);
       return n;
   }
-  
+
   // Meow some number of times
   void meow(int n)
   {
@@ -882,9 +883,9 @@
   
   ```
   // Prints a row of 4 question marks
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("????\n");
@@ -896,9 +897,9 @@
   
   ```
   // Prints a row of 4 question marks with a loop
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i < 4; i++)
@@ -917,9 +918,9 @@
   
   ```
   // Prints a column of 3 bricks with a loop
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i < 3; i++)
@@ -937,9 +938,9 @@
   
   ```
   // Prints a 3-by-3 grid of bricks with nested loops
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i < 3; i++)
@@ -958,9 +959,9 @@
   
   ```
   // Prints a 3-by-3 grid of bricks with nested loops using a constant
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       const int n = 3;
@@ -980,11 +981,11 @@
   
   ```
   // Helper function
-  
+
   #include <stdio.h>
-  
+
   void print_row(int width);
-    
+
   int main(void)
   {
       const int n = 3;
@@ -993,7 +994,7 @@
           print_row(n);
       }
   }
-  
+
   void print_row(int width)
   {
       for (int i = 0; i < width; i++)
@@ -1020,21 +1021,21 @@
   
   ```
   // Addition with int
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       int x = get_int("What's x? ");
-  
+
       // Prompt user for y
       int y = get_int("What's y? ");
-  
+
       // Add numbers
       int z = x + y;
-  
+
       // Perform addition
       printf("%i\n", z);
   }
@@ -1045,18 +1046,18 @@
   
   ```
   // Addition with int, without third variable
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       int x = get_int("What's x? ");
-  
+
       // Prompt user for y
       int y = get_int("What's y? ");
-  
+
       // Perform addition
       printf("%i\n", x + y);
   }
@@ -1067,15 +1068,15 @@
   
   ```
   // Doubles a number
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       int x = get_int("What's x? ");
-  
+
       // Double it
       printf("%i\n", x * 2);
   }
@@ -1086,10 +1087,10 @@
   
   ```
   // Overflow 
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       int dollars = 1;
@@ -1120,10 +1121,10 @@
   
   ```
   // long
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       long dollars = 1;
@@ -1148,18 +1149,18 @@
   
   ```
   // Division with ints, demonstrating truncation
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       int x = get_int("What's x? ");
-  
+
       // Prompt user for y
       int y = get_int("What's y? ");
-  
+
       // Divide x by y
       printf("%i\n", x / y);
   }
@@ -1173,18 +1174,18 @@
   
   ```
   // Casting
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       int x = get_int("What's x? ");
-  
+
       // Prompt user for y
       int y = get_int("What's y? ");
-  
+
       // Divide x by y
       printf("%f\n", (float) x / y);
   }
@@ -1195,18 +1196,18 @@
   
   ```
   // Floats
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt user for x
       float x = get_float("What's x? ");
-  
+
       // Prompt user for y
       float y = get_float("What's y? ");
-  
+
       // Divide x by y
       printf("%.50f\n", x / y);
   }

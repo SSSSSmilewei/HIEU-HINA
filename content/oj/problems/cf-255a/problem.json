@@ -1,0 +1,383 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-255a",
+  "title": "Greg's Workout",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/255/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nGreg 是一名健美新手。今天，健身教练给了他一份训练计划。其中包含 $n$ 个整数 $a_{1}, a_{2}, ..., a_{n}$。这些数字表示 Greg 今天总共需要做 $n$ 个练习，并且第 $i$ 个顺序的练习需要做 $a_{i}$ 次。\n\nGreg 目前只做三种锻炼：胸部锻炼、肱二头肌锻炼和背部锻炼。并且，他的训练是循环进行的，也就是第一个练习做胸部锻炼，第二个做肱二头肌锻炼，第三个做背部锻炼，第四个又做胸部锻炼，第五个做肱二头肌锻炼，如此循环，直到第 $n$ 个练习。\n\n现在 Greg 想知道，经过这次训练，哪个部位的肌肉得到的锻炼最多。我们知道，Greg 重复次数最多的那一种锻炼，对应的肌肉得到的锻炼最多。请你帮 Greg 判断，哪个肌肉锻炼得最多。\n\n### 输入格式\n\n第一行为一个整数 $n$，满足 $1 \\leq n \\leq 20$。  \n第二行为 $n$ 个整数 $a_{1}, a_{2}, ..., a_{n}$，满足 $1 \\leq a_{i} \\leq 25$。\n\n### 输出格式\n\n如果胸部锻炼得最多，输出 \"chest\"（不带引号）；  \n如果肱二头肌锻炼得最多，输出 \"biceps\"（不带引号）；  \n如果背部锻炼得最多，输出 \"back\"（不带引号）。\n\n保证输入数据使得答案是唯一的。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n2 8\n\n输出：\nbiceps\n```\n\n**样例 2**\n\n```text\n输入：\n3\n5 1 10\n\n输出：\nback\n```\n\n**样例 3**\n\n```text\n输入：\n7\n3 3 2 7 9 6 8\n\n输出：\nchest\n```\n\n### 说明/提示\n\n在第一个样例中，Greg 做了 2 次胸部练习，8 次肱二头肌练习，0 次背部练习，所以肱二头肌锻炼得最多。\n\n在第二个样例中，Greg 做了 5 次胸部练习，1 次肱二头肌练习，10 次背部练习，所以背部锻炼得最多。\n\n在第三个样例中，Greg 做了 18 次胸部练习，12 次肱二头肌练习，8 次背部练习，所以胸部锻炼得最多。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2\n2 8",
+        "output": "biceps",
+        "hidden": false
+      },
+      {
+        "input": "3\n5 1 10",
+        "output": "back",
+        "hidden": false
+      },
+      {
+        "input": "7\n3 3 2 7 9 6 8",
+        "output": "chest",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Greg is a beginner bodybuilder. Today the gym coach gave him the training plan. All it had was n integers a1, a2, ..., an. These numbers mean that Greg needs to do exactly n exercises today. Besides, Greg should repeat the i-th in order exercise ai times.\n\nGreg now only does three types of exercises: \"chest\" exercises, \"biceps\" exercises and \"back\" exercises. Besides, his training is cyclic, that is, the first exercise he does is a \"chest\" one, the second one is \"biceps\", the third one is \"back\", the fourth one is \"chest\", the fifth one is \"biceps\", and so on to the n-th exercise.\n\nNow Greg wonders, which muscle will get the most exercise during his training. We know that the exercise Greg repeats the maximum number of times, trains the corresponding muscle the most. Help Greg, determine which muscle will get the most training.\n\n### Input\n\nThe first line contains integer n (1 ≤ n ≤ 20). The second line contains n integers a1, a2, ..., an (1 ≤ ai ≤ 25) — the number of times Greg repeats the exercises.\n\n### Output\n\nPrint word \"chest\" (without the quotes), if the chest gets the most exercise, \"biceps\" (without the quotes), if the biceps gets the most exercise and print \"back\" (without the quotes) if the back gets the most exercise.\n\nIt is guaranteed that the input is such that the answer to the problem is unambiguous.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n2 8\n\nOutput:\nbiceps\n```\n\n**Example 2**\n\n```text\nInput:\n3\n5 1 10\n\nOutput:\nback\n```\n\n**Example 3**\n\n```text\nInput:\n7\n3 3 2 7 9 6 8\n\nOutput:\nchest\n```\n\n### Note\n\nIn the first sample Greg does 2 chest, 8 biceps and zero back exercises, so the biceps gets the most exercises.\n\nIn the second sample Greg does 5 chest, 1 biceps and 10 back exercises, so the back gets the most exercises.\n\nIn the third sample Greg does 18 chest, 12 biceps and 8 back exercises, so the chest gets the most exercise.\n"
+}

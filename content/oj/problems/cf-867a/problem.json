@@ -1,0 +1,253 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-867a",
+  "title": "Between the Offices",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/867/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n正如你所知，MemSQL 在旧金山和西雅图都设有美国办事处。作为公司的经理，你经常在这两个城市之间出差，且总是乘坐飞机往返。\n\n你更喜欢从西雅图飞往旧金山，因为旧金山更暖和。你太忙了，以至于不记得自己在每个方向上各飞了多少次。但是，在过去 $n$ 天中，你每天都记得自己是在旧金山办公室还是在西雅图办公室。你总是在夜间飞行，因此在同一天里你不会同时出现在两个办公室。现在，给定这些信息，请你判断，在过去的 $n$ 天中，你从西雅图飞往旧金山的次数是否更多。\n\n### 输入格式\n\n第一行输入一个整数 $n$（$2 \\leq n \\leq 100$），表示天数。\n\n第二行输入一个长度为 $n$ 的仅包含大写字母 'S' 和 'F' 的字符串。如果第 $i$ 位是 'S'，表示这一天你在西雅图办公室；如果是 'F'，则表示你在旧金山办公室。天数按时间顺序给出，即序列最后一天为今天。\n\n### 输出格式\n\n如果你从西雅图飞往旧金山的次数比反方向多，输出 \"YES\"；否则，输出 \"NO\"。\n\n你可以用任意大小写输出字母。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\nFSSF\n\n输出：\nNO\n```\n\n**样例 2**\n\n```text\n输入：\n2\nSF\n\n输出：\nYES\n```\n\n**样例 3**\n\n```text\n输入：\n10\nFFFFFFFFFF\n\n输出：\nNO\n```\n\n**样例 4**\n\n```text\n输入：\n10\nSSFFSFFSFF\n\n输出：\nYES\n```\n\n### 说明/提示\n\n在第一个样例中，你最初在旧金山，然后飞往西雅图，在那里待了两天后再返回旧金山。每个方向各飞了一次，因此答案是 \"NO\"。\n\n在第二个样例中，你只从西雅图飞到了旧金山，因此答案是 \"YES\"。\n\n在第三个样例中，你全程都在旧金山，因此答案是 \"NO\"。\n\n在第四个样例中，如果你把 'S' 替换为 1，'F' 替换为 0，将获得 $π$ 的二进制前几位。虽然这是个有趣的信息，但对求解本题没有帮助。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4\nFSSF",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "2\nSF",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "10\nFFFFFFFFFF",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "10\nSSFFSFFSFF",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "As you may know, MemSQL has American offices in both San Francisco and Seattle. Being a manager in the company, you travel a lot between the two cities, always by plane.\n\nYou prefer flying from Seattle to San Francisco than in the other direction, because it's warmer in San Francisco. You are so busy that you don't remember the number of flights you have made in either direction. However, for each of the last n days you know whether you were in San Francisco office or in Seattle office. You always fly at nights, so you never were at both offices on the same day. Given this information, determine if you flew more times from Seattle to San Francisco during the last n days, or not.\n\n### Input\n\nThe first line of input contains single integer n (2 ≤ n ≤ 100) — the number of days.\n\nThe second line contains a string of length n consisting of only capital 'S' and 'F' letters. If the i-th letter is 'S', then you were in Seattle office on that day. Otherwise you were in San Francisco. The days are given in chronological order, i.e. today is the last day in this sequence.\n\n### Output\n\nPrint \"YES\" if you flew more times from Seattle to San Francisco, and \"NO\" otherwise.\n\nYou can print each letter in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\nFSSF\n\nOutput:\nNO\n```\n\n**Example 2**\n\n```text\nInput:\n2\nSF\n\nOutput:\nYES\n```\n\n**Example 3**\n\n```text\nInput:\n10\nFFFFFFFFFF\n\nOutput:\nNO\n```\n\n**Example 4**\n\n```text\nInput:\n10\nSSFFSFFSFF\n\nOutput:\nYES\n```\n\n### Note\n\nIn the first example you were initially at San Francisco, then flew to Seattle, were there for two days and returned to San Francisco. You made one flight in each direction, so the answer is \"NO\".\n\nIn the second example you just flew from Seattle to San Francisco, so the answer is \"YES\".\n\nIn the third example you stayed the whole period in San Francisco, so the answer is \"NO\".\n\nIn the fourth example if you replace 'S' with ones, and 'F' with zeros, you'll get the first few digits of π in binary representation. Not very useful information though.\n"
+}

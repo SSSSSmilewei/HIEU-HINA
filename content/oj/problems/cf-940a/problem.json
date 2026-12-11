@@ -1,0 +1,255 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-940a",
+  "title": "Points on the line",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/940/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n我们没有测试用例。一个大型奥林匹克竞赛即将到来。但出题人的首要任务应该是为比赛再添加一道题目。\n\n一组在数轴上的点的多重集的直径，定义为该集合中任意两点之间的最大距离。例如，多重集 $ \\{1,3,2,1\\} $ 的直径为 $2$。\n\n只包含一个点的多重集的直径为 $0$。\n\n给定 $n$ 个在数轴上的点。你需要移除最少数量的点，使得剩下点的多重集的直径不超过 $d$。\n\n### 输入格式\n\n第一行包含两个整数 $n$ 和 $d$（$1 \\leq n \\leq 100, 0 \\leq d \\leq 100$），分别表示点的数量和允许的最大直径。\n\n第二行包含 $n$ 个用空格分隔的整数（$1 \\leq x_{i} \\leq 100$），表示这些点的坐标。\n\n### 输出格式\n\n输出一个整数，表示你需要移除的最少点数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 1\n2 1 4\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n3 0\n7 7 7\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n6 3\n1 3 4 6 9 10\n\n输出：\n3\n```\n\n### 说明/提示\n\n在第一个测试用例中，最优策略是移除坐标为 $4$ 的点。剩下的点坐标为 $1$ 和 $2$，此时直径为 $2-1=1$。\n\n在第二个测试用例中，直径为 $0$，因此无需移除任何点。\n\n在第三个测试用例中，最优策略是移除坐标为 $1$、$9$ 和 $10$ 的点。剩下的点坐标为 $3$、$4$ 和 $6$，此时直径为 $6-3=3$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 1\n2 1 4",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "3 0\n7 7 7",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "6 3\n1 3 4 6 9 10",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "greedy",
+    "sortings"
+  ],
+  "statementEn": "We've got no test cases. A big olympiad is coming up. But the problemsetters' number one priority should be adding another problem to the round.\n\nThe diameter of a multiset of points on the line is the largest distance between two points from this set. For example, the diameter of the multiset {1, 3, 2, 1} is 2.\n\nDiameter of multiset consisting of one point is 0.\n\nYou are given n points on the line. What is the minimum number of points you have to remove, so that the diameter of the multiset of the remaining points will not exceed d?\n\n### Input\n\nThe first line contains two integers n and d (1 ≤ n ≤ 100, 0 ≤ d ≤ 100) — the amount of points and the maximum allowed diameter respectively.\n\nThe second line contains n space separated integers (1 ≤ xi ≤ 100) — the coordinates of the points.\n\n### Output\n\nOutput a single integer — the minimum number of points you have to remove.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 1\n2 1 4\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 0\n7 7 7\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n6 3\n1 3 4 6 9 10\n\nOutput:\n3\n```\n\n### Note\n\nIn the first test case the optimal strategy is to remove the point with coordinate 4. The remaining points will have coordinates 1 and 2, so the diameter will be equal to 2 - 1 = 1.\n\nIn the second test case the diameter is equal to 0, so its is unnecessary to remove any points.\n\nIn the third test case the optimal strategy is to remove points with coordinates 1, 9 and 10. The remaining points will have coordinates 3, 4 and 6, so the diameter will be equal to 6 - 3 = 3.\n"
+}

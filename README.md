@@ -1,154 +1,152 @@
-# 海纳协会 · 学习平台
+# 海纳协会学习平台
 
-海纳协会（智慧算法网络协会）的学习平台，网址是 <https://study.shanmoew-denied.win>。四件事：
+智慧算法网络协会（INAA，也叫海纳协会，湖南涉外经济学院）自主开发的学习与管理平台。网址 <https://study.shanmoew-denied.win>（将来迁到学校服务器，域名 `hina.club`）。
 
-- **学习**：知识块（一个方向的路线图，画成网状图谱）+ 选课一样挑课，课程介绍、资源、讲义都在站内；CS61A 整门课的作业在站内做题界面里写、运行、提交，代码进自己的仓库。
-- **刷题与仓库**：独立的 OJ 题库和综合排行；每人在 Forgejo 上有真的 Git 仓库，能在网页或 VSCode 插件里用。
-- **管理**：晚自习签到，拍照 + 手写签名，导出给学校的签到表。
-- **交流**：公告、比赛报名组队；讲义上的蓝色钉子（提问大家讨论、AI 回答；也可以做只给自己看的标记）。
-- **规划**：课表、里课表、早晚一分钟在独立的 [CourseTable](https://github.com/SSSSSmilewei/course-table) 里；课程页能把没学完的条目一键复制到里课表。
+定位是通用的高校协会平台，先在本协会做出来；做成「本地的 GitHub」，要工业化、不像玩具。
+一句话目标：**一个对编程完全没有基础的人，只用这个平台就能完整学完 CS61A；学员做的所有东西最后都在自己的仓库里。**
 
-网站跑在 Cloudflare Workers + D1 上，另有学员端手机 App（`app/`）。
+## 平台能做什么
 
-> 做到哪了、还差什么、接手要遵守的约定，见 [docs/guideline/overview.md](docs/guideline/overview.md)。需求在 `docs/prd/`，开发故事在 `docs/story/`。
+**给学员**
+- **学课程**：118 门公开课的目录（来自 csdiy.wiki），其中 CS50x、Missing Semester、CS61A、CS61B、CS61C、MIT 18.01、MIT 18.06 的讲义、视频、练手题都在站内；「知识块」把一个方向的课画成网状路线图。
+- **做作业**：CS61A / CS61B 的 lab、homework、讨论课、项目在站内的做题界面（像 VSCode 的编辑器 + 终端）里写、运行、提交，服务器判题，给出 OJ 式结果；也能用 VSCode 插件在自己电脑上写。
+- **刷题**：独立的刷题区，现有 516 道 Codeforces 真题，C 语言优先；以后按知识点做成探险式闯关。
+- **代码仓库**：每人在协会的 Forgejo（自建的 GitHub）上有真的 Git 仓库，作业和刷题通过的代码自动提交进去；个人主页 `/u/用户名` 照 GitHub 做，贡献图就是往仓库提交的热力图。
+- **求助**：讲义段落上钉「蓝色钉子」提问，同学和管理员回复，也能请 AI 回答；做题时有分级提示和 AI 助教（考试期间都停用）。
+- **协会事务**：晚自习拍照签到、请假、看公告、报名比赛；开场动画介绍协会，结尾是新生报名表。
+- **外观**：Material You 和液态玻璃两套皮肤、9 套配色、可换字体、深浅色。
 
-## 功能
+**给管理员**：后台管今日签到、给学校的签到表、请假审批、新生报名、成员与邀请码、钉子收件箱、公告、做题卡点看板、排行系数。
 
-### 知识块
-- 一个方向的路线图：新手、人工智能、嵌入式、考研、计算机系统。按阶段列出该学哪些课、哪几门里选一门、哪些是选学，自动算总时长、完成度和“下一步”。
-- 页面上方是网状图谱（可拖动、缩放，点节点看说明、出处和先修关系），下方是大纲。`/blocks` 是全站大图。
-- 除了课程，还有「概念」节点：讲清楚这个方向要研究明白什么，附权威出处。
-- 格式 `hiana-block@1`，源文件在 `content/blocks/`。
+## 系统架构
 
-### 课程
-- 118 门课，按分类浏览、搜索。目录和介绍来自 [csdiy.wiki](https://csdiy.wiki/)，大部分课补了官方介绍的中文翻译。
-- “CSDIY 的一切”：csdiy 的前言、使用指南、学习规划、必学工具、书单，合成一门课，适合入门前先读。
-- 站内全文：CS50x（0–10 周讲义、AI 专题、全部习题、期末项目）、Missing Semester 2026 / 2020，都是中文，每个条目都有练手题。
-- 站内重做的课：CS61A、MIT 18.01（单变量微积分）、MIT 18.06（线性代数）的讲义和习题翻译进站；网页能显示数学公式。
-- 讲义里的练手题在浏览器里判（选择、填空、Python / SQL / JavaScript 代码），只用来检查有没有看懂。CS61A 的 lab、homework、讨论课、项目和测验走站内的判题服务，其他课的作业仍按原课程要求提交。
-- **闯关**（试点：CS61A 的 Hog 项目，13 关）：每关是官方项目的一个问题，代码写在自己的仓库里，浏览器里跑官方测试判对错（只比对加密后的期望输出，站内没有官方答案）。
-- “加到里课表”：把没学完的条目复制成 CourseTable 里课表的卡片。
-- 进度按条目记，完成的条目和做对的题计入热力图。
-- **课程包**：每门课是一个 JSON 文件（格式 `hiana-course@1`）。
-  - 谁都能导入到自己设备上学，管理员可以发布给所有人，每门课都能导出。
-  - `/courses/format` 有格式说明、示例，以及给 AI 用的整理提示词：把一门公开课的资料交给 AI，整理成课程包就能学。
+平台分三条功能线，共用一个底座，外观贯穿全部页面。**功能树上每个分支在 `docs/` 有一份文档**，写这一块的定位、负责人的决定、已有功能、规划功能、待定事项和代码备忘。
 
-### 账号
-- 注册要邀请码（管理员在后台生成，一次性，可设有效期）。
-- **校内账号**：学号 + 真名，学号登录，能签到。
-- **校外账号**：用户名 + 昵称，邮箱、学校/单位选填，用户名或邮箱登录。不签到，看不到成员真名，能报名比赛，能被设为管理员。
-- 忘记密码：管理员生成重置码，在登录页设新密码。改密码后其他设备自动退出。
-- 不登录也能看首页、课程、公告。
-
-### 协会介绍与新生报名
-- 开场动画（`/intro/`）：小螃蟹沿着地图讲完 13 站。游客第一次打开首页时自动播一次；之后从协会页的「打开协会介绍」随时回到地图，点一站先看文字，再「▶ 播放动画」。源文件和打包方法见 [intro/README.md](intro/README.md)。
-- 结尾面板的「新生报名」：三步报名表（基本信息 → 五个问题 → 收到啦），可以收起成小胶囊过一会儿再填。同一学号再交一次会覆盖上一次。
-- 管理后台「新生报名」（`/admin/applications`）：只有管理员能看。按状态（新报名 / 已联系 / 待面试 / 已通过 / 未通过）筛选、搜索、写备注、导出 CSV；新报名会发微信通知（不带手机号和 QQ）。
-- **开关招新**：在「新生报名」页顶部点「关闭招新」，可以写关闭时的提示语（默认「本轮招新已结束」）。关闭后动画里不再显示「新生报名」，交上来的报名会被拒绝。
-
-### 签到与管理
-- 晚自习签到：默认周一、二、四 19:00–20:40，后台可改；可开“现场口令”防代签。签到、签退都要拍照，签到时手写签名。
-- 场地签到 2026-11 取消了（和晚自习是同一个场地），以前的记录照常显示、照常算时长。
-- 给学校的签到表（`/admin/report`）：按人汇总次数和时长，按日期列出每次签到的时间、照片和签名，再列出晚自习没签到的人；直接打印或存成 PDF，用作晚自习请假的凭据。也能导出 CSV。
-- 管理后台（`/admin`）：今日签到和照片、成员管理、邀请码、蓝色钉子收件箱、最近没动静的成员。
-
-### 蓝色钉子
-- 讲义上哪一段没看懂，点“提问或标记”（或按 Q）再点那一段，写一句话。钉子钉在那一段上，所有人都能看到、回复，点“我也想问”。
-- 也可以做「标记」：划重点、记心得，默认只给自己看，可以改成公开。
-- 有人回复后钉子变实心，提问的人可以标“已解决”。管理员通过微信收到新问题。
-- 接了 AI 后可以“请 AI 回答”，回答留在讨论里并标明是 AI（每人每天 20 次，每颗钉子最多 3 次）。
-- 游客能看，评论要登录。App 里长按讲义段落也能钉问题（标记还只能在网页上做）。
-
-### 公告与比赛
-- 比赛描述、官方文档、群聊信息、报名组队、重要公告的阅读确认。
-
-### 热力图
-在协会的学习时长（签到到签退的分钟数；晚自习忘了签退算到结束）、晨思夜思、站内学习（完成条目、做对练手题、闯关过关），加上绑定的外部平台（GitHub、Codeforces、力扣、AtCoder、墨墨背单词等），每晚自动同步。
-
-### 外观
-- 两套皮肤：Material You（默认）和液态玻璃；深浅色跟随系统，另有对比度设置和「做题时总用深色」。
-- 9 套配色（默认海纳橙），也能导入或在线搜索 Base16 配色。
-- 界面、阅读、标题、代码四个字体位置，默认更纱黑体，可以在线搜索字体库。
-- 规则见 `docs/prd/appearance.md`。
-
-## 手机 App
-
-`app/` 是 Flutter 写的学员端（HyperOS 风格），说明见 [app/README.md](app/README.md)。改动推到 `main` 后，GitHub Actions 自动打包 APK 并发布到 Releases。
-
-App 和网站共用接口，另外用到：
-
-- 请求头带 `X-Hiana-Client: app` 时，登录接口在返回体里给 `token`，之后用 `Authorization: Bearer <token>`。
-- `GET /learn/<课>/course.json`、`GET /learn/<课>/<页>.md`：课程包和讲义原文（发布的课程包走 `GET /api/packages/<课>`）。
-- `GET /api/association`：协会介绍和学生成就。
-- `GET /api/app/version`：检查更新。
-
-## 本地开发
-
-```bash
-npm install
-npm run dev:bun     # 构建前端，用 bun:sqlite 模拟 D1，http://localhost:8787
-npm test            # bun test
-npx tsc --noEmit -p .
-npm run build
+```
+海纳学习平台
+├── 学习线 ─────────── docs/learning.md    课程目录 · 知识块 · 钉子 · 讲义与学习间 · 三档语言 · 作业包
+│                                          CS61A/B/C · MIT 数学 · 闯关 · 考核 · 课程制作标准
+├── 刷题线 ─────────── docs/practice.md    权威真题题库 · 知识点模块 · 探险模式（和学习线内容互不引用）
+├── 底座
+│   ├── 账号与社区 ─── docs/account.md     账号 · 可见范围 · 签到请假 · 公告招新 · 开场动画 · 协会页 · 个人主页 · 后台
+│   ├── 做题与仓库 ─── docs/workspace.md   做题界面 · 判题服务 · Forgejo 仓库 · VSCode 插件 · 热力图 · 卡点看板
+│   ├── AI ─────────── docs/ai.md          钉子回答 · 作业台提示与辅导 · 评语（改为学生自填密钥）
+│   ├── 排行 ───────── docs/ranking.md     暂停，待专题讨论
+│   ├── 服务器 ─────── docs/server.md       学校服务器 · 蛟龙预备栈与接管 · 域名备案 · D1 迁移
+│   ├── 部署与工程 ─── docs/deploy.md      Cloudflare 部署 · Forgejo 运维 · 合并上线 · 代码健康
+│   └── App ────────── docs/app.md         安卓学员端，暂停
+└── 外观 ───────────── docs/appearance.md  皮肤 · 配色 · 字体 · 动效 · 导航栏 · 圆角
 ```
 
-App：
+| 分支 | 主要代码 |
+| --- | --- |
+| 学习线 | `content/courses/`、`content/blocks/`、`content/oj/assignments/`、`content/exams/`、`content/levels/`、`scripts/courses/`、`scripts/oj/cs61a.py`、`cs61b.py`、`src/client/practice/`、`src/client/levels/` |
+| 刷题线 | `content/oj/problems/`、`scripts/oj/codeforces.py`、`translate.py`、`src/shared/ojBank.ts`、`src/client/pages/OjBank.tsx` |
+| 账号与社区 | `src/worker/api/`（auth、attendance、leaves、applications、notices、profile、admin…）、`src/client/pages/`、`intro/` |
+| 做题与仓库 | `src/client/ide/`、`src/worker/api/oj.ts`、`judge/`、`src/worker/forgejo.ts`、`src/worker/heatmap/`、`vscode/` |
+| AI | `src/worker/ai.ts`、`src/worker/api/ojAi.ts`、`src/worker/api/pins.ts` |
+| 排行 | `src/shared/ranking.ts`、`src/worker/api/ranking.ts` |
+| 部署与工程 | `wrangler.jsonc`、`src/worker/db.ts`、`scripts/build.mjs`、`deploy/forgejo/`、`.github/workflows/` |
+| 服务器 | `deploy/standby/`、`scripts/dev.ts`（`LOCAL_INTERCEPT_PUSH` 开关） |
+| App | `app/` |
+| 外观 | `src/client/styles/`、`src/shared/palettes.ts`、`src/client/components/Shell.tsx`、`src/client/router.tsx` |
 
-```bash
-cd app
-flutter test
-flutter analyze
-bash tool/check_no_material.sh
-```
+## 技术组成
+
+| 部分 | 在哪 | 技术 | 现在部署在 |
+| --- | --- | --- | --- |
+| 网站 | `src/client/`（React 页面）、`src/worker/`（接口）、`src/shared/`（前后端共用） | Cloudflare Workers + D1 数据库 + R2 存储 | 推到 `main` 自动上线 |
+| 判题服务 | `judge/` | bun 服务 + go-judge 沙箱（Docker） | 只在本机 |
+| 代码仓库 | `deploy/forgejo/` | Forgejo | 只在本机 |
+| VSCode 插件 | `vscode/` | TypeScript，打包成 `.vsix` | 网站「我的仓库」页下载 |
+| App | `app/` | Flutter + flutter_miuix | 暂停 |
+| 开场动画 | `intro/`（源）→ `public/intro/index.html`（打包结果要提交） | 原生 JS 静态页 | 随网站 |
+| 内容 | `content/` | JSON + Markdown，构建时校验并打包 | 随网站 |
 
 ## 目录
 
 ```
-content/courses/<slug>/   课程源文件：course.json（正文留空）+ 每页一个 .md；顺序在 order.json
-content/blocks/           知识块：<slug>.json（hiana-block@1），顺序在 order.json
-content/levels/           闯关：<课>/index.json（hiana-levels@1）+ 官方起始代码和测试；ok_runner.py 是浏览器里的判题器
-content/schema/           课程包、知识块的 JSON Schema（由 scripts/schema.ts 生成）
-scripts/build.mjs         构建：前端打包、课程目录、课程包、讲义、知识块
-src/shared/               前后端共用：课程包格式（package.ts）、知识块（blocks.ts、blockSchema.ts）、课程目录（courses.ts、light.ts）、热力图
-src/worker/               接口：账号、签到、课程、公告、热力图；db.ts 是数据库结构（启动时自动迁移）
-src/client/               网页（React）；practice/ 是练手题判题，levels/ 是闯关判题和仓库，styles/ 是设计变量和皮肤
-judge/                    判题服务（go-judge 沙箱，部署在学校服务器）
-deploy/forgejo/           代码仓库服务 Forgejo 的部署
-vscode/                   VSCode 插件
-app/                      手机 App（Flutter）
-docs/                     总览与规矩（guideline/）、需求（prd/）、开发故事（story/）
-tests/                    bun test
+src/client/          网页（React）：pages/ 页面、ide/ 做题界面、practice/ 练手题判题、levels/ 闯关、styles/ 皮肤和动效
+src/worker/          接口（Cloudflare Worker）：api/ 各接口、db.ts 数据库结构（启动时自动迁移）、heatmap/ 热力图来源
+src/shared/          前后端共用：课程包、知识块、题目格式、判题结果、排行、配色等
+content/             内容源文件：courses/ 课程、blocks/ 知识块、oj/ 作业包和刷题题、exams/ 测验、levels/ 闯关、schema/ 格式定义
+scripts/             构建（build.mjs、oj.mjs、blocks.mjs、courses.mjs）、本机开发（dev.ts）、配色生成、插件打包；
+                     courses/ 各课的生成脚本和译文源稿；oj/ 作业包和题库导入、翻译脚本
+judge/               判题服务（src/）、沙箱镜像（sandbox/）、判题脚本（harness/）、JUnit 依赖（jars/）
+deploy/forgejo/      Forgejo 一键安装、判分运行器、示例作业
+vscode/              VSCode 插件
+app/                 安卓 App（Flutter）
+intro/               开场动画源文件；全部文案.md 是动画台词的定稿
+public/              原样发布的静态文件（字体、开场动画打包结果）
+tests/               测试（bun test，39 个文件）
+docs/                分支文档（见上面的功能树）
 ```
 
-## 部署
+`content/` 和 `scripts/courses/` 下的 `.md` 是课程内容，`intro/全部文案.md` 是动画台词，`vscode/README.md` 是插件详情页的文案，`deploy/forgejo/examples/hello-assignment/README.md` 是示例作业的题面，`app/.claude/skills/` 是给 AI 写 App 时查的组件说明——这些都是数据或工具资料，不是开发文档。
 
-`main` 分支连着 Cloudflare 自动构建（构建命令 `npm install && npm run build`，部署命令 `npx wrangler deploy`），**推到 `main` 就会上线**。
+## 本机运行
 
-Worker 的密钥（Cloudflare → Workers → 设置 → 变量和机密）：
+```bash
+npm install
+npm run dev:bun                    # 构建前端，用 bun:sqlite 模拟 D1，http://localhost:8787
+# 或者：DEV_DB=.local/oj-test.sqlite PORT=8788 npx -y bun@1.4.4 scripts/dev.ts
 
-| 名称 | 作用 |
-|---|---|
-| `FIRST_ADMIN_CODE` | 系统里还没有管理员时，学号 `254030411` 用它代替邀请码注册成管理员 |
-| `GITHUB_TOKEN` | 热力图读 GitHub 贡献日历 |
-| `AI_API_KEY` | 蓝色钉子的“请 AI 回答”。默认用智谱免费的 GLM-4-Flash（在 open.bigmodel.cn 注册拿 Key）；换别家改 `wrangler.jsonc` 里的 `AI_BASE_URL`、`AI_MODEL` |
-| `WXPUSHER_SPT` | 微信通知 |
+# 判题服务（要 Docker）
+docker compose -f judge/docker-compose.yml up -d
+JUDGE_TOKEN=至少16个字符 JUDGE_DATA_DIR=.local/judge-data npx -y bun@1.4.4 judge/src/server.ts
+# 网站的 .dev.vars 里写 JUDGE_URL=http://127.0.0.1:8790 和同一个 JUDGE_TOKEN
 
-`SESSION_SECRET` 不用填，第一次访问时自动生成。
+# Forgejo（第一次：cd deploy/forgejo && bash scripts/setup.sh）
+docker start hiana-forgejo-dev
 
-### 课程内容过滤与 HTTPS
+npx tsx scripts/schema.ts          # 改了课程包 / 知识块 / 题目格式后重新生成 JSON Schema
+```
 
-- 导入课程包时校验 JSON 格式、字段和链接，文件与粘贴内容均限制为 8MB。课程 Markdown 在显示前统一经过 DOMPurify 过滤，正文、介绍、练手题和行内选项均适用；脚本、事件属性、样式、嵌入页面及危险协议链接会被移除，正常排版、代码示例和课程链接保留。此规则也覆盖已导入的本机课程和管理员发布的课程。
-- 公网 HTTP 请求由 Worker 以 `308` 跳转至同一地址的 HTTPS，保留路径、查询参数和请求方法；HTTPS 响应附带一年有效的 HSTS。`localhost`、`.localhost` 和回环地址保留 HTTP 供本地开发。
-- `assets.run_worker_first` 必须保持 `true`，确保首页、课程页、介绍页、静态资源和 API 都经过跳转检查。所有资源请求都会执行 Worker，部署方应留意 Worker 的请求用量。
-- 合并并部署后，可用 `curl -I http://study.shanmoew-denied.win/courses` 检查 `308` 和 `Location: https://...`，再检查 HTTPS 响应中的 `Strict-Transport-Security`。HTTPS 与 HTTP 使用不同的浏览器存储；此前只保存在 HTTP 下的本机课程应先导出，再在 HTTPS 下重新导入；本机进度和偏好不会自动迁移，需另行备份处理，登录也需重新进行。
+发布前三道检查（全过才能提交）：
+
+```bash
+npx -y bun@1.4.4 test
+npx tsc --noEmit -p .
+npm run build
+```
+
+App：`cd app && flutter analyze && flutter test && bash tool/check_no_material.sh`。
+
+Worker 的密钥和变量、HTTPS 规则、Forgejo 运维见 `docs/deploy.md`；判题服务的接口和环境变量见 `docs/workspace.md` 第 7 节。
+
+## 现在到哪了（2026-12-06）
+
+- **线上**：还是 11-26 的版本。
+- **本机**：第 2 版在 `feat/motion` 分支（由 `feat/oj-cs61a` → `feat/material-you` → `feat/profile` → `feat/motion` 一条接一条，都没合并到 `main`），工作区还有大量没提交的内容（CS61C 重建、CS61B 作业包、JUnit 判题、刷题区重建、文档重整）。负责人定：做完后一次提交，本机合并后开一个大 PR。
+- **判题和仓库**：只在本机跑过；最终整站迁到学校服务器，不再依赖 Cloudflare。
+
+## 路线图
+
+每个阶段的细节在对应分支文档的「规划功能」一节。【低端】= 交给便宜模型批量做；【负责人】= 要负责人亲手办或点头；【讨论】= 先开专题讨论。
+
+| 阶段 | 内容 | 细节 |
+| --- | --- | --- |
+| A 第 2 版收尾 | 评审遗留第一批（已修 7 项，还剩隐藏用例报错、zod 拆包、插件令牌）；AI 改学生自填密钥；动效和配色收尾；CS61A 只留 2026 春季；用报名表补班级；查 Cloudflare 预览构建失败 | `workspace.md` 9、`ai.md` 4、`appearance.md` 7、`learning.md` 4、`account.md` 4、`deploy.md` 4 |
+| B 内容铺开 | 中文 / 英文 / 中英对照三档切换；翻译流水线【低端】；CS61A 隐藏测试和提示（先做 lab01 样板）；CS61B、CS61C 铺开；学习功能 | `learning.md` 4 |
+| C 刷题区 | AtCoder、CSES 导入；题面翻译【低端】；知识点标签；探险模式；判题扩语言 | `practice.md` 4 |
+| D 专题讨论【讨论】 | 闯关式学习；排行算法；协会介绍、新生路线、公众号、获奖口径、证书 | `learning.md` 6、`ranking.md` 5、`account.md` 5 |
+| E 服务器与迁移 | 预备栈（12-10 已建成，待补数据、密钥、HTTPS）→ 网站可移植改造 → 运行环境自托管 → 申请学校服务器、配 `hina.club`、备案 → 整站迁移 | `server.md` |
+| F 合并与大 PR【负责人】 | 一次提交 → 本机合并四条分支 → 开大 PR → 上线逐页检查 → 清理旧分支 | `deploy.md` 4 |
+
+建议顺序：A（和 C 并行）→ D 的闯关讨论尽早插入 → B → E 服务器线（预备栈补齐）→ F → E 其余随学校服务器进度推进。
+
+**等负责人定的事**：闯关学习的具体设计；排行算法；协会介绍等文案；哪些内容仅协会成员可见；过渡环境要不要先对学员开放；两个旧 stash 删不删。
 
 ## 许可
 
-代码使用 MIT 许可。课程内容：
+代码使用 MIT 许可。内容：
 
-- 课程目录与介绍：[csdiy.wiki](https://github.com/PKUFlyingPig/cs-self-learning)，MIT 许可。
+- 课程目录与介绍：[csdiy.wiki](https://github.com/PKUFlyingPig/cs-self-learning)，MIT。
 - CS50x 讲义与习题：© Harvard CS50，CC BY-NC-SA 4.0；中文翻译同协议。
-- Missing Semester：© MIT，CC BY-NC-SA 4.0；中文翻译与习题解答来自 [missing-semester-cn](https://github.com/missing-semester-cn)，同协议。
-- 更纱黑体 [Sarasa Gothic](https://github.com/be5invis/Sarasa-Gothic)：SIL OFL 1.1。
+- Missing Semester：© MIT，CC BY-NC-SA 4.0；中文翻译与解答来自 missing-semester-cn，同协议。
+- CS61A 讲义译文：csfive/composing-programs-zh，CC BY-NC-SA；CS61C 官方笔记 CC BY-NC-ND；MIT 18.01、18.06 来自 MIT OCW，CC BY-NC-SA。
+- 刷题题目：Codeforces 题目版权属出题人，经 HuggingFace `open-r1/codeforces` 数据集收录，每题标原题链接，非商用，被要求即下架（`docs/practice.md` 第 6 节）。
+- 字体：更纱黑体、Fusion Pixel、Roboto Flex，均为 SIL OFL 1.1。
+- 机器翻译的译文为非官方翻译，仅限本校非商业学习，版权归原作者。
 
 非商业使用，仅供协会学习。

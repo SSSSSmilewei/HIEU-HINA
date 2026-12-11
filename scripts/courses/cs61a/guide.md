@@ -30,6 +30,7 @@ CS61A 的全称是 Structure and Interpretation of Computer Programs（计算机
 - 安装 Python 3（3.10 或更新的版本）和一个编辑器，推荐 Visual Studio Code。实验 0 会带你一步步配置好。
 - 官方的实验、作业和项目用 `ok` 程序在本地运行测试。自学者没有伯克利的账号，命令后面要加上 `--local`，例如 `python3 ok -q hailstone --local`。
 - 讲义里的环境图可以点「在 Python Tutor 中逐步运行」查看每一步的变化。
+- 讲义、题面都支持三档语言：在设置里选「中文 / 英文 / 中英对照」，对照模式按「上一段英文原文、下一段中文译文」逐段显示。站内译文均非官方翻译，仅限本校非商业学习交流使用。
 
 ## 外链打不开怎么办
 

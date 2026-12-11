@@ -1,0 +1,75 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc178a",
+  "title": "Not",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc178/tasks/abc178_a",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n输入一个整数$x$。如$x$为$0$，输出$1$； 否则输出$0$。\n\n### 输入格式\n\n输入一个整数，为$1$或$0$。\n\n### 输出格式\n\n输出一个整数$x$，为$1$或$0$。\n### 输入输出样例\n输入 #1: 1\n\n输出 #1: 0\n\n\n输入 #2: 0\n\n输出 #2: 1\n\n### 说明/提示\n\n$0≤ x ≤ 1$ \n$x$为整数\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "0",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Given is an integer x that is greater than or equal to 0, and less than or equal to 1. Output 1 if x is equal to 0, or 0 if x is equal to 1.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx\n\n### Output\n\nPrint 1 if x is equal to 0, or 0 if x is equal to 1.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n\nOutput:\n0\n```\n\n**Example 2**\n\n```text\nInput:\n0\n\nOutput:\n1\n```\n\n### Note\n"
+}

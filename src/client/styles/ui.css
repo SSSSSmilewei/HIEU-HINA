@@ -2471,6 +2471,79 @@ a.unit-title:hover {
 }
 
 /* 讲义正文 */
+.lesson-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill, 999px);
+  background: var(--well);
+  gap: 2px;
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: var(--fs-xs, 12px);
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: var(--r-pill, 999px);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.lang-btn:hover {
+  color: var(--ink);
+}
+.lang-btn.on {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font-weight: 500;
+}
+.prose .bi-pair {
+  margin: 0 0 1.25em;
+}
+.prose .bi-pair.bi-heading {
+  margin: 1.8em 0 0.7em;
+}
+.prose .bi-pair.bi-heading .bi-en h1,
+.prose .bi-pair.bi-heading .bi-en h2,
+.prose .bi-pair.bi-heading .bi-en h3,
+.prose .bi-pair.bi-heading .bi-en h4 {
+  margin: 0 0 0.15em;
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: 0.92em;
+  color: var(--sub);
+  font-weight: 600;
+}
+.prose .bi-pair.bi-heading .bi-zh h1,
+.prose .bi-pair.bi-heading .bi-zh h2,
+.prose .bi-pair.bi-heading .bi-zh h3,
+.prose .bi-pair.bi-heading .bi-zh h4 {
+  margin: 0;
+}
+.prose .bi-en {
+  color: var(--sub);
+  font-size: 0.94em;
+  line-height: 1.65;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--line) 80%, var(--accent) 20%);
+  margin-bottom: 0.45em;
+}
+.prose .bi-en > :last-child,
+.prose .bi-zh > :last-child,
+.prose .bi-shared > :last-child {
+  margin-bottom: 0;
+}
+.prose .bi-shared {
+  margin: 0 0 1.15em;
+}
 .prose {
   font-size: var(--fs-body);
   line-height: 1.8;
@@ -2831,6 +2904,34 @@ pre.code code {
 .next-btn {
   justify-content: flex-start;
   gap: 10px;
+}
+/* 章节进度条：一章一格（课程页「我的进度」） */
+.chapter-segs {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.chapter-segs i {
+  width: 16px;
+  height: 10px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.chapter-segs i.ok {
+  background: var(--ok, #3E9A73);
+}
+.chapter-segs i.now {
+  background: var(--accent);
+}
+/* 探险入口按钮：像素罗盘图标 */
+.adventure-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.adventure-entry-icon svg {
+  display: block;
+  image-rendering: pixelated;
 }
 .next-btn-title {
   font-weight: 400;

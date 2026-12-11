@@ -4,8 +4,8 @@
  * 用学员的 play() 算出现在的分数；所以学员写的规则（Boar Brawl、Sus Fuss）就是游戏的规则。
  * 死循环或太慢就结束 Worker，下次再新建。Pyodide 和练手题同一个版本，浏览器缓存共用。
  */
+import { PYODIDE_URL as PYODIDE } from "../runtimes";
 
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 const TIMEOUT_MS = 8_000;
 /** 第一次要下载 Pyodide，多给一些时间 */
 const FIRST_TIMEOUT_MS = 60_000;

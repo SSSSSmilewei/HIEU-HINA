@@ -1,0 +1,233 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cmu10-708",
+ "id": "a3-hmm-em",
+ "title": "作业 3：HMM 与高斯混合 EM（前向-后向、Viterbi、GMM）",
+ "semester": "sp19",
+ "language": "zh",
+ "source": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw3/assignment.pdf",
+ "license": "题目改编自 CMU 10-708（Spring 2019）HW1–HW4（© CMU 10-708 课程组与 SAILING Lab，sailinglab.github.io，仅供学习交流使用）；站内判题改造（纯 Python、数据规模裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "a3",
+ "repoDir": "assignment/a3",
+ "intro": "对应官方 HW1 的 HMM 教程与讲义 5–6 的主题：隐马尔可夫模型的前向-后向、Viterbi 与高斯混合模型的 EM。三道题是「隐变量 + EM」一线的三块基石：**前向-后向**（概率评估与后验）、**Viterbi**（最优路径解码）、**GMM EM**（连续隐变量学习的经典）。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（无 NumPy）。浮点按 $10^{-4}$ 容差判题；迭代轮数固定、更新顺序在题面写死，保证判题可复现。官方完整作业（理论推导）见官方 HW1/HW3 PDF。",
+ "problems": [
+  {
+   "id": "hmm-forward-backward",
+   "title": "第 1 题：HMM 前向-后向",
+   "titleEn": "Task 1: HMM Forward-Backward",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现隐马尔可夫模型的**前向-后向算法**（官方 HW1 附加材料《A Brief Tutorial on HMMs》与讲义 6 的核心算法）。\n\nHMM 三元组：初始分布 $\\\\pi$、转移矩阵 $A[r][s] = P(z_t = s \\mid z_{t-1} = r)$、发射矩阵 $B[s][o] = P(x_t = o \\mid z_t = s)$；观测序列 $x_{1..T}$（符号 0-based）。\n\n递推定义：\n\n$$\\\\alpha_1(s) = \\\\pi_s B_s(x_1), \\qquad \\\\alpha_t(s) = B_s(x_t) \\sum_r \\\\alpha_{t-1}(r)\\, A[r][s]$$\n\n$$\\\\beta_T(s) = 1, \\qquad \\\\beta_t(s) = \\sum_r A[s][r]\\, B_r(x_{t+1})\\, \\\\beta_{t+1}(r)$$\n\n$$P(x) = \\sum_s \\\\alpha_T(s), \\qquad \\gamma_t(s) = \\frac{\\\\alpha_t(s)\\, \\beta_t(s)}{P(x)}$$\n\n**输入**：第 1 行 `S O T`（状态数、符号数、序列长度）；第 2 行 $S$ 个浮点数（$\\\\pi$）；$S$ 行每行 $S$ 个浮点数（$A$）；$S$ 行每行 $O$ 个浮点数（$B$）；最后 1 行 $T$ 个整数（观测，0-based）。\n\n**输出**：第 1 行 $\\\\ln P(x)$（自然对数，4 位小数）；随后 $T$ 行，每行 $S$ 个 4 位小数（$\\\\gamma_t$）。",
+   "statementEn": "Implement the **forward-backward algorithm** for hidden Markov models (the core algorithm of the official HW1 supplement, A Brief Tutorial on HMMs, and Lecture 6).\n\nAn HMM is the triple: initial distribution $\\\\pi$, transition matrix $A[r][s] = P(z_t = s \\mid z_{t-1} = r)$, emission matrix $B[s][o] = P(x_t = o \\mid z_t = s)$; observations $x_{1..T}$ (0-based symbols).\n\nRecurrences:\n\n$$\\\\alpha_1(s) = \\\\pi_s B_s(x_1), \\qquad \\\\alpha_t(s) = B_s(x_t) \\sum_r \\\\alpha_{t-1}(r)\\, A[r][s]$$\n\n$$\\\\beta_T(s) = 1, \\qquad \\\\beta_t(s) = \\sum_r A[s][r]\\, B_r(x_{t+1})\\, \\\\beta_{t+1}(r)$$\n\n$$P(x) = \\sum_s \\\\alpha_T(s), \\qquad \\gamma_t(s) = \\frac{\\\\alpha_t(s)\\, \\beta_t(s)}{P(x)}$$\n\n**Input**: line 1 `S O T`; line 2, $S$ floats ($\\\\pi$); $S$ lines of $S$ floats ($A$); $S$ lines of $O$ floats ($B$); last line, $T$ integers (observations, 0-based).\n\n**Output**: line 1, $\\\\ln P(x)$ (natural log, 4 decimals); then $T$ lines of $S$ values with 4 decimals ($\\\\gamma_t$).",
+   "editable": [
+    "hmm-forward-backward.py"
+   ],
+   "focus": {
+    "file": "hmm-forward-backward.py",
+    "symbol": "hmm_forward_backward"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "2 2 3\n0.6 0.4\n0.7 0.3\n0.4 0.6\n0.9 0.1\n0.2 0.8\n0 1 0\n",
+      "output": "-2.2170\n0.8105 0.1895\n0.2597 0.7403\n0.7923 0.2077\n",
+      "hidden": false
+     },
+     {
+      "input": "2 3 4\n0.3480 0.6520\n0.1971 0.8029\n0.3195 0.6805\n0.3997 0.1837 0.4166\n0.3795 0.2907 0.3298\n2 2 1 1\n",
+      "output": "-4.7572\n0.3940 0.6060\n0.3285 0.6715\n0.2057 0.7943\n0.2094 0.7906\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先算完全部 alpha 存表，再从 T 往前算 beta；gamma_t(s) = alpha·beta / P(x)。",
+    "P(x) 直接对 alpha_T 求和即可；对数输出用 math.log。",
+    "自查：每个 t 的 gamma 行和应为 1.0000；对 T=1 的退化情形（beta 全 1）先跑一遍。"
+   ],
+   "knowledge": [
+    {
+     "label": "隐马尔可夫模型（讲义）",
+     "href": "/courses/cmu10-708/learn/hmm"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cmu10-708/learn/guide"
+    }
+   ],
+   "tags": [
+    "HMM",
+    "前向-后向",
+    "动态规划"
+   ]
+  },
+  {
+   "id": "viterbi-decoding",
+   "title": "第 2 题：Viterbi 最优路径解码",
+   "titleEn": "Task 2: Viterbi Decoding",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现 HMM 的**Viterbi 解码**——最优隐状态路径（官方讲义 6；与上一题同一输入约定）。\n\n$$\\\\delta_1(s) = \\\\pi_s B_s(x_1), \\qquad \\\\delta_t(s) = B_s(x_t) \\max_r \\\\delta_{t-1}(r)\\, A[r][s]$$\n\n并列规则（保证输出唯一）：回溯指针取达到最大值的状态中**编号最小**者；终点取 $\\\\delta_T$ 最大的状态中编号最小者；路径由回溯指针唯一确定。输出该路径概率的**自然对数**。\n\n**输入**：与第 1 题完全相同的格式（`S O T`、$\\\\pi$、$A$、$B$、观测）。\n\n**输出**：第 1 行：$T$ 个 0-based 状态编号（空格分隔）；第 2 行：$\\\\ln$（该路径概率），4 位小数。",
+   "statementEn": "Implement **Viterbi decoding** for HMMs — the most probable hidden-state path (official Lecture 6; same input convention as Task 1).\n\n$$\\\\delta_1(s) = \\\\pi_s B_s(x_1), \\qquad \\\\delta_t(s) = B_s(x_t) \\max_r \\\\delta_{t-1}(r)\\, A[r][s]$$\n\nTie-breaking (to make the output unique): the backpointer takes the smallest state index achieving the max; the endpoint is the smallest-index argmax of $\\\\delta_T$; the path is then determined by the backpointers. Output the **natural log** of the path probability.\n\n**Input**: exactly the format of Task 1 (`S O T`, $\\\\pi$, $A$, $B$, observations).\n\n**Output**: line 1, the $T$ state indices (0-based, space-separated); line 2, $\\\\ln$ of the path probability, 4 decimals.",
+   "editable": [
+    "viterbi-decoding.py"
+   ],
+   "focus": {
+    "file": "viterbi-decoding.py",
+    "symbol": "viterbi_decode"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "2 2 3\n0.6 0.4\n0.7 0.3\n0.4 0.6\n0.9 0.1\n0.2 0.8\n0 1 0\n",
+      "output": "0 1 0\n-3.0650\n",
+      "hidden": false
+     },
+     {
+      "input": "2 3 4\n0.3480 0.6520\n0.1971 0.8029\n0.3195 0.6805\n0.3997 0.1837 0.4166\n0.3795 0.2907 0.3298\n2 2 1 1\n",
+      "output": "1 1 1 1\n-6.2720\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "delta 表 + 回溯表两件套；转移时先算乘积再取 max，回溯记录 argmax 的最小下标。",
+    "并列规则别漏：max 相等时取编号小的状态——用「严格大于才更新」的写法天然实现。",
+    "输出对数时直接把路径概率逐项相乘后取 log（T 很小不会下溢）。"
+   ],
+   "knowledge": [
+    {
+     "label": "隐马尔可夫模型（讲义）",
+     "href": "/courses/cmu10-708/learn/hmm"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cmu10-708/learn/guide"
+    }
+   ],
+   "tags": [
+    "Viterbi",
+    "HMM",
+    "最大后验路径"
+   ]
+  },
+  {
+   "id": "gmm-em",
+   "title": "第 3 题：一维高斯混合 EM",
+   "titleEn": "Task 3: 1-D Gaussian Mixture EM",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现**一维高斯混合模型**的 EM 算法（官方讲义 5 的 GMM 推导，站内化为精确复现的编程题）。\n\n给 $K$ 个分量、$N$ 个一维数据点、初始参数 $[\\\\pi_k, \\\\mu_k, \\\\mathrm{var}_k]$ 与固定迭代轮数 $R$。执行**恰好 $R$ 轮**：\n\n**E 步**：$r_{nk} = \\\\dfrac{\\\\pi_k\\, \\\\mathcal{N}(x_n; \\\\mu_k, \\\\mathrm{var}_k)}{\\\\sum_j \\\\pi_j\\, \\\\mathcal{N}(x_n; \\\\mu_j, \\\\mathrm{var}_j)}$，其中 $\\\\mathcal{N}(x; \\\\mu, \\\\mathrm{var}) = (2\\\\pi\\\\,\\\\mathrm{var})^{-1/2} \\\\exp\\\\!\\\\left(-\\\\frac{(x-\\\\mu)^2}{2\\\\,\\\\mathrm{var}}\\\\right)$。\n\n**M 步**（用同一批 $r$，按 $k = 1..K$ 依次更新）：$N_k = \\sum_n r_{nk}$；$\\\\pi_k = N_k / N$；$\\\\mu_k = \\sum_n r_{nk} x_n / N_k$；$\\\\mathrm{var}_k = \\sum_n r_{nk} (x_n - \\\\mu_k)^2 / N_k$ ——方差用**刚更新过的 $\\\\mu_k$**。\n\n**输入**：第 1 行 `K N R`；第 2 行 $N$ 个浮点数（数据）；随后 $K$ 行每行 `pi mu var`。\n\n**输出**：$K$ 行，每行 `pi mu var`（各 4 位小数），按分量顺序。",
+   "statementEn": "Implement the EM algorithm for a **one-dimensional Gaussian mixture model** (the GMM derivation of official Lecture 5, turned into an exactly-reproducible programming task).\n\nGiven $K$ components, $N$ one-dimensional data points, initial parameters $[\\\\pi_k, \\\\mu_k, \\\\mathrm{var}_k]$, and a fixed number of iterations $R$. Run **exactly $R$ rounds**:\n\n**E-step**: $r_{nk} = \\\\dfrac{\\\\pi_k\\, \\\\mathcal{N}(x_n; \\\\mu_k, \\\\mathrm{var}_k)}{\\\\sum_j \\\\pi_j\\, \\\\mathcal{N}(x_n; \\\\mu_j, \\\\mathrm{var}_j)}$, with $\\\\mathcal{N}(x; \\\\mu, \\\\mathrm{var}) = (2\\\\pi\\\\,\\\\mathrm{var})^{-1/2} \\\\exp\\\\!\\\\left(-\\\\frac{(x-\\\\mu)^2}{2\\\\,\\\\mathrm{var}}\\\\right)$.\n\n**M-step** (same batch of $r$, update for $k = 1..K$ in order): $N_k = \\sum_n r_{nk}$; $\\\\pi_k = N_k / N$; $\\\\mu_k = \\sum_n r_{nk} x_n / N_k$; $\\\\mathrm{var}_k = \\sum_n r_{nk} (x_n - \\\\mu_k)^2 / N_k$ — the variance uses the **freshly updated $\\\\mu_k$**.\n\n**Input**: line 1 `K N R`; line 2, $N$ floats (data); then $K$ lines of `pi mu var`.\n\n**Output**: $K$ lines of `pi mu var` (4 decimals each), in component order.",
+   "editable": [
+    "gmm-em.py"
+   ],
+   "focus": {
+    "file": "gmm-em.py",
+    "symbol": "gmm_em"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "2 6 5\n0 1 5 6 0.5 5.5\n0.5000 -1.0000 1.0000\n0.5000 6.0000 1.0000\n",
+      "output": "0.5000 0.5000 0.1667\n0.5000 5.5000 0.1667\n",
+      "hidden": false
+     },
+     {
+      "input": "3 12 8\n0.349 0.763 -0.796 1.664 -0.776 0.946 -4.069 4.116 4.623 -3.595 0.218 -0.589\n0.3333 -3.0000 2.0000\n0.3333 0.0000 2.0000\n0.3333 3.0000 2.0000\n",
+      "output": "0.1667 -3.8320 0.0562\n0.6655 0.2199 0.6981\n0.1678 4.3510 0.1138\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "E 步照公式实现，注意指数可能下溢——先减去最大指数再归一化（log-sum-exp 思想），或直接按题面公式算（数据已选好、不溢出）。",
+    "M 步顺序有讲究：mu_k 更新后立刻用于 var_k；每个 k 更新时 r 不变。",
+    "自查：R=0 时输出应等于输入参数；每轮后完整数据对数似然应单调不降。"
+   ],
+   "knowledge": [
+    {
+     "label": "参数学习与 EM 算法（讲义）",
+     "href": "/courses/cmu10-708/learn/parameter-learning"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cmu10-708/learn/guide"
+    }
+   ],
+   "tags": [
+    "EM 算法",
+    "高斯混合模型",
+    "隐变量"
+   ]
+  }
+ ]
+}

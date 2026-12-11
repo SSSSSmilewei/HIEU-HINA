@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q1",
+  "title": "谁来重新执行 D()",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "图 6(a) 里，任务 A 先调用 B() 得到 future x，再把 x 按引用传给 C()。设 C() 的实现如下：\n\n```python\ndef C(x):\n    z = D(X)\n    return get(z)   # return value of future z\n```\n\n假设运行 D 的 worker 在 D 完成之前失效。按照 Ray 的所有权（ownership）设计，哪个 worker 会发起对 D() 的重新执行？\n\n改编自官方思考题：Ownership: A Distributed Futures System for Fine-Grained Tasks — \"If C() in figure 6(a) is as follows: def C(x): z = D(X) return Get(z) # return value of future z. Suppose the node that runs D fails before finishing, which node would initiate the re-execution of D()?\"",
+  "options": [
+   "运行 C 的那个 worker：C 是 D 的调用方，因此拥有 D 返回的 future z；它手里有 z 的任务描述和位置信息，由它把 D 重新提交执行。",
+   "集中式协调者（master）：只有它记录着每个 future 被调度到了哪个 worker，失败后必须由它统一重发任务。",
+   "原先运行 D 的那个 worker 自己：worker 崩溃重启后，会把自己未完成的任务重新提交给别的 worker。",
+   "运行 A 的 worker：A 是整个程序的 driver，所有后代任务创建的 future 都归它所有，所以由它重发 D。"
+  ],
+  "answer": 0,
+  "explain": "所有权规则：**一个函数的调用方拥有被调用函数返回的 future**。D 是被 C 调用的，所以 future z 的所有者是 C 所在的 worker。运行 D 的 worker 失效后，所有者会得知失败，并沿血统（lineage）把 D 重新提交执行——正如讲义里的例子：worker 3 在 C 开始后、完成前失效，拥有 y 的 worker 1 要求 Ray 重新执行 C(x)。B 错：Ray 恰恰取消了集中式协调者，元数据分散在各所有者本地，这正是所有权设计要避免的往返；C 错：失效的 worker 不负责自愈，重发由仍然活着的所有者发起；D 错：A 只拥有自己直接调用产生的 future（x 和 y），z 的所有者是 C——这也是官方作业的答案（who owns z? the caller: C；who resubmits D? C）。"
+ },
+ {
+  "id": "q2",
+  "title": "为什么按所有权分片",
+  "origin": "review",
+  "type": "choice",
+  "prompt": "自编理解检查（依据讲义内容）：在假想的集中式协调者实现里，「调用一个 future」和「读取一个 future」都要和协调者往返一次；把元数据表**按对象 ID 哈希分片**也躲不开这个代价。Ray 改为**按所有权（ownership）分片**。这么做的关键好处是什么？",
+  "options": [
+   "每个任务都是自己提交的那些调用的所有者，相关元数据就在调用方本地：提交任务、传递引用、更新引用计数都在本地完成，不需要任何网络往返；垃圾回收也只需和一个所有者打交道。",
+   "所有权分片用一致性哈希把对象均匀散到所有节点上，避免任何一个所有者的表过大。",
+   "按所有权分片后，每个对象的元数据会复制到每一个持有引用的 worker 上，因此任何 worker 都能本地回答关于任何对象的查询。",
+   "所有权分片让所有者把每次更新同步写进一个全局复制的日志，从而在协调者失效时快速恢复。"
+  ],
+  "answer": 0,
+  "explain": "讲义指出：按对象 ID 分片时，一次任务调用仍要先联系持有该对象元数据的分片，至少多出一个往返（RTT）；而所有者——提交这次调用的那个任务——本来就是最常读写这批元数据的人（发起调用、把 future 传给别的函数），把元数据放在调用方本地，调用就零往返，引用计数也能本地更新，垃圾回收只涉及一个所有者而不是多个分片。B 说反了：所有权是「按应用结构」分的，论文明确说这不同于「一致性哈希这类与应用无关的方法」。C 错：借用者本地只保存「所有者是谁、值在哪」这样的少量信息（并做自己作用域内的引用计数），权威元数据仍在所有者手里。D 错：没有全局复制日志，恢复靠血统重建（lineage reconstruction），不是日志复制。"
+ },
+ {
+  "id": "q3",
+  "title": "命运共享",
+  "origin": "review",
+  "type": "choice",
+  "prompt": "自编理解检查（依据讲义内容）：图 6 的例子里，worker 1 运行 A（x 和 y 的所有者），worker 2 运行 B（x 的值存在它那里），worker 3 运行 C（借用了 x）。现在 worker 1 和 worker 2 都失效了，worker 3 还活着并持有对 x 的引用。按 Ray 的命运共享（fate sharing）设计，接下来会发生什么？",
+  "options": [
+   "worker 3 对 x 的引用永远无法解析成值（所有者没了，值也丢了），于是它「与所有者共享命运」：把自己当作也失效了一样自行终止；A 的调用方之后会重新提交 A，血统重建连带重跑 B 和 C。",
+   "worker 3 会从对象存储的副本里拿到 x 的值并继续运行，因为 Ray 默认把每个对象在两个节点上各存一份。",
+   "worker 3 自己重新执行 B() 来重建 x，因为任何持有引用的任务都有权重算它引用的对象。",
+   "worker 3 会永远阻塞在等待 x 的地方，占着资源，直到管理员手动重启它。"
+  ],
+  "answer": 0,
+  "explain": "这正是讲义的失败例子：worker 1、2 都失效时，worker 3 对 x 的引用成为悬空引用（dangling reference），永远解析不出值。Ray 的处理是命运共享：持有引用的任务与其所有者同生共死，worker 3 自行终止、装作崩溃，而 A 的调用方会重新提交 A（重新执行 A 会连带重新执行 B 和 C）。B 错：第二副本只在「x 很大、被 C 取用过」这类情况下才可能存在，而且它的用途是让*活着的所有者*避免重算（讲义：use secondary copy to avoid recomputing）；这里所有者已经没了，没有谁来协调重建。C 错：借用者没有 x 的血统和任务描述，也无权重算别人的对象——重建由所有者发起。D 错：Ray 宁可选择快速失败（命运共享），也不让任务无限期挂着等一个永远不会来的值。"
+ }
+]

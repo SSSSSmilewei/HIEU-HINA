@@ -1,0 +1,277 @@
+[
+ {
+  "id": "guide",
+  "extra": [
+   {
+    "kind": "video",
+    "label": "课程导览：15-445 第 0 讲「课程概述」（Fall 2024 中英字幕，B 站合集）",
+    "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=1"
+   }
+  ]
+ },
+ {
+  "id": "lec01",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 1 讲「关系模型与代数」（Fall 2024 中英字幕，p2）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=2"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 2 讲「现代 SQL」（Fall 2024 中英字幕，p2）",
+    "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=2"
+   },
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=2"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec02",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 3 讲「数据库存储」（Fall 2024 中英字幕，p4；第 4、5 讲在 p5、p6）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=4"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=4"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec03",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 6 讲「缓冲池」（Fall 2024 中英字幕，p7）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=7"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=7"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec04",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 7 讲「哈希表」（Fall 2024 中英字幕，p8）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=8"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=8"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec05",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 8 讲「树索引」（Fall 2024 中英字幕，p9；第 9、10 讲在 p10、p11）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=9"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=9"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec06",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 11 讲「排序与聚合」（Fall 2024 中英字幕，p12）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=12"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=12"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec07",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 12 讲「Join 算法」（Fall 2024 中英字幕，p13）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=13"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=13"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec08",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 13 讲「查询执行一」（Fall 2024 中英字幕，p14；第 14 讲在 p15）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=14"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=14"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec09",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 15 讲「查询优化」（Fall 2024 中英字幕，p16）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=16"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=16"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec10",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 16 讲「并发控制」（Fall 2024 中英字幕，p17；第 17 至 19 讲在 p18 至 p20）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=17"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=17"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec11",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 20 讲「日志」（Fall 2024 中英字幕，p21；第 21 讲「恢复」在 p22）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=21"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=21"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "lec12",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 22 讲「分布式数据库」（Fall 2024 中英字幕，p23；第 23、24 讲在 p24、p25）",
+   "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=23"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像（中文配音版，Fall 2024）",
+    "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=23"
+   },
+   {
+    "kind": "video",
+    "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+    "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+   }
+  ]
+ },
+ {
+  "id": "proj3",
+  "extra": [
+   {
+    "kind": "video",
+    "label": "项目 3 相关讲座：查询执行与优化（Fall 2024 中英字幕，p14 至 p16）",
+    "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=14"
+   }
+  ]
+ },
+ {
+  "id": "proj4",
+  "extra": [
+   {
+    "kind": "video",
+    "label": "项目 4 相关讲座：并发控制（Fall 2024 中英字幕，p17 至 p20）",
+    "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=17"
+   }
+  ]
+ }
+]

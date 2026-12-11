@@ -102,7 +102,7 @@ export function StylePickers() {
           <span id="ide-dark-l" style={{ fontSize: "var(--fs-md)", fontWeight: 600 }}>
             做题时总用深色
           </span>
-          <span className="xsmall sub">刷题、作业台、仓库和测验页面始终使用深色；关闭后与网站的深浅设置保持一致</span>
+          <span className="xsmall sub">算法试炼、作业台、仓库和测验页面始终使用深色；关闭后与网站的深浅设置保持一致</span>
         </span>
         <button type="button" role="switch" className="switch" aria-checked={prefs.ideDark} aria-labelledby="ide-dark-l" onClick={() => setPrefs({ ideDark: !prefs.ideDark })} />
       </div>

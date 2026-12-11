@@ -1,0 +1,12 @@
+[Unit]
+Description=HIANA 预备：Forgejo dev 容器（127.0.0.1:3310）
+PartOf=hiana-standby.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker start hiana-forgejo-dev
+ExecStop=/usr/bin/docker stop hiana-forgejo-dev
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

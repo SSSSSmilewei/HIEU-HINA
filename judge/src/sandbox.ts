@@ -34,10 +34,16 @@ export interface Sandbox {
   run(spec: RunSpec): Promise<RunOutput>;
   /** 删掉缓存的文件 */
   release(ids: string[]): Promise<void>;
+  /** 把一个文件传进判题服务的文件缓存，返回缓存编号（run 的 files 里用 { cached: 编号 } 引用） */
+  upload(name: string, content: Uint8Array): Promise<string>;
 }
 
-/** 标准输出、标准错误最多收这么多字节 */
-export const MAX_OUTPUT_BYTES = 64 * 1024;
+/**
+ * 标准输出、标准错误最多收这么多字节：1 MiB，与题库导入筛选的用例上限对齐
+ * （故事 10.2：CF 官方用例按「单用例输出 ≤ 1 MiB」筛，src/shared/problem.ts 的 IoCase 上限同值）。
+ * 原值 64 KB 放不下一部分真题的输出；1 MiB 是 go-judge 按次缓冲的开销上限，普通题不受影响。
+ */
+export const MAX_OUTPUT_BYTES = 1_048_576;
 /** 墙钟时间是 CPU 时间的几倍（防止 sleep 卡住） */
 const CLOCK_FACTOR = 3;
 const MAX_PROCS = 64;
@@ -64,7 +70,14 @@ interface GoJudgeResult {
 }
 
 export class GoJudge implements Sandbox {
-  constructor(private readonly url: string) {}
+  constructor(
+    private readonly url: string,
+    private readonly token?: string,
+  ) {}
+
+  private authHeaders(extra?: Record<string, string>): Record<string, string> {
+    return this.token ? { ...extra, authorization: `Bearer ${this.token}` } : { ...extra };
+  }
 
   async run(spec: RunSpec): Promise<RunOutput> {
     const copyIn: Record<string, { content: string } | { fileId: string }> = {};
@@ -86,8 +99,14 @@ export class GoJudge implements Sandbox {
       ],
     };
     let res: Response;
+    const timeoutMs = Math.max(30_000, spec.cpuMs * CLOCK_FACTOR + 15_000);
     try {
-      res = await fetch(`${this.url}/run`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      res = await fetch(`${this.url}/run`, {
+        method: "POST",
+        headers: this.authHeaders({ "content-type": "application/json" }),
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
     } catch (e) {
       return failed(`连不上沙箱：${(e as Error).message}`);
     }
@@ -108,7 +127,31 @@ export class GoJudge implements Sandbox {
   }
 
   async release(ids: string[]): Promise<void> {
-    await Promise.all(ids.map((id) => fetch(`${this.url}/file/${id}`, { method: "DELETE" }).catch(() => undefined)));
+    await Promise.all(
+      ids.map((id) =>
+        fetch(`${this.url}/file/${id}`, {
+          method: "DELETE",
+          headers: this.authHeaders(),
+          signal: AbortSignal.timeout(5_000),
+        }).catch(() => undefined),
+      ),
+    );
+  }
+
+  async upload(name: string, content: Uint8Array): Promise<string> {
+    // go-judge 的 /file 只收 multipart（raw 或 JSON 都回 400）
+    const form = new FormData();
+    form.append("file", new Blob([new Uint8Array(content)]), name);
+    const res = await fetch(`${this.url}/file`, {
+      method: "POST",
+      headers: this.authHeaders(),
+      body: form,
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) throw new Error(`上传 ${name} 到判题沙箱失败：${res.status}`);
+    const id = (await res.text()).replace(/"/g, "");
+    if (!id) throw new Error(`上传 ${name} 到判题沙箱失败：没有返回缓存编号`);
+    return id;
   }
 }
 

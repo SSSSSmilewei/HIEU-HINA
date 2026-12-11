@@ -1,0 +1,8 @@
+[Unit]
+Description=HIANA 校内门：证书续期检查（acme.sh，续上了会自动重启 Caddy）
+# 平时由 hiana-door-cert.timer 每天带着跑；也可以手动来一次：systemctl --user start hiana-door-cert.service
+
+[Service]
+Type=oneshot
+# acme.sh 只续 60 天内到期的证书，没到期就是空跑、正常退出，无害
+ExecStart=__REPO__/deploy/cf/issue-cert.sh --renew

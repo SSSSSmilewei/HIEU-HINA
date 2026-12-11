@@ -1,0 +1,399 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w1",
+  "title": "习题集 1：C",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/1//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w1-pset",
+  "repoDir": "pset/1",
+  "intro": "",
+  "problems": [
+    {
+      "id": "mario-less",
+      "title": "Mario（简单版）",
+      "titleEn": "Mario (Less Comfortable)",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "在《超级马力欧兄弟》第 1-1 关接近结尾处，马力欧必须爬上一座**右对齐**的砖块金字塔。在 `mario-less/mario.c` 中实现一个程序，用井号（`#`）当砖块重现这个金字塔：\n\n```\n       #\n      ##\n     ###\n    ####\n   #####\n  ######\n #######\n########\n```\n\n先提示用户输入一个介于 1 到 8（含）之间的 `int` 作为高度；如果输入不在这个范围、不是 `int`，就一次又一次地重新提示，直到输入合格为止。\n\n站内判题说明：\n\n- 程序没有命令行参数，从标准输入读高度。\n- 提示语必须是 `Height: `（用 `get_int(\"Height: \")` 与官方一致；`cs50.h` 已随作业附带，直接可用）。\n- 输出只包含提示和金字塔本身，每行末尾换行，不要多余空格。\n\n样例（输入 `8`）：\n\n```text\nHeight: 8\n       #\n      ##\n     ###\n    ####\n   #####\n  ######\n #######\n########\n```\n\n官方原文：[Mario (Less)](https://cs50.harvard.edu/x/psets/1/mario/less//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "Toward the end of World 1-1 in Nintendo's Super Mario Bros., Mario must ascend a right-aligned pyramid of bricks. In `mario-less/mario.c`, implement a program that recreates that pyramid, using hashes (`#`) for bricks:\n\n```\n       #\n      ##\n     ###\n    ####\n   #####\n  ######\n #######\n########\n```\n\nPrompt the user for an `int` between 1 and 8, inclusive, re-prompting as needed if the input is out of range or not an `int`.\n\nNotes on grading on this site:\n\n- The program takes no command-line arguments; the height is read from standard input.\n- The prompt must be `Height: ` (as with `get_int(\"Height: \")`; a compatible `cs50.h` ships with this assignment).\n- Output consists of the prompt and the pyramid only, one newline per row, no trailing spaces.\n\nExample (input `8`): as shown above.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/1/mario/less/",
+      "editable": [
+        "mario-less/mario.c"
+      ],
+      "focus": {
+        "file": "mario-less/mario.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "1\n",
+            "output": "Height: #\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "8\n",
+            "output": "Height:        #\n      ##\n     ###\n    ####\n   #####\n  ######\n #######\n########\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "循环输入可以用 do-while：先执行一次提示，再判断 1 到 8 的条件，不满足就回到提示。",
+        "第 i 行（从 1 数起）先打印 n - i 个空格，再打印 i 个 `#`，最后换行。",
+        "两个内层循环分别管空格和井号；printf(\" \") 与 printf(\"#\") 各自一个循环，行末 printf(\"\\n\")。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 1 讲：C",
+          "href": "/courses/cs50x/learn/notes-1"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/1/mario/less/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "mario-more",
+      "title": "Mario（进阶版）",
+      "titleEn": "Mario (More Comfortable)",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "在《超级马力欧兄弟》第 1-1 关的开头附近，马力欧必须跳过**相邻的两座**方块金字塔。在 `mario-more/mario.c` 中实现一个程序，用井号（`#`）当砖块重现这个金字塔：\n\n```\n   #  #\n  ##  ##\n ###  ###\n####  ####\n```\n\n先提示用户输入一个介于 1 到 8（含）之间的 `int` 作为高度，输入不合法就重新提示。\n\n站内判题说明：提示语必须是 `Height: `；第 i 行是 n - i 个空格、i 个 `#`、两个空格、再 i 个 `#`，行末换行。\n\n官方原文：[Mario (More)](https://cs50.harvard.edu/x/psets/1/mario/more//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "Near the beginning of World 1-1 in Nintendo's Super Mario Bros., Mario must hop over adjacent pyramids of blocks. In `mario-more/mario.c`, implement a program that recreates those pyramids using hashes (`#`), prompting the user for an `int` between 1 and 8, inclusive.\n\nNotes on grading: the prompt must be `Height: `; row i consists of n - i spaces, i `#`s, two spaces, and i more `#`s.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/1/mario/more/",
+      "editable": [
+        "mario-more/mario.c"
+      ],
+      "focus": {
+        "file": "mario-more/mario.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "4\n",
+            "output": "Height:    #  #\n  ##  ##\n ###  ###\n####  ####\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "8\n",
+            "output": "Height:        #  #\n      ##  ##\n     ###  ###\n    ####  ####\n   #####  #####\n  ######  ######\n #######  #######\n########  ########\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "结构同简单版，只是每行打印两组井号，中间隔两个空格。",
+        "第 i 行：n - i 个空格 + i 个 # + \"  \" + i 个 #。",
+        "仍然用 do-while 检查 1 到 8；printf(\"  \") 输出中间的两个空格。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 1 讲：C",
+          "href": "/courses/cs50x/learn/notes-1"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/1/mario/more/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "cash",
+      "title": "Cash",
+      "titleEn": "Cash",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "假设你在一家商店工作，一位顾客买了 0.50 美元的商品，付了 1.00 美元。找零时要尽量少用硬币。在 `cash.c` 中实现一个程序：先提示用户输入找零金额（**以美分为单位**的 `int`，比如 25 表示 0.25 美元），然后打印凑出这笔零钱所需的最少硬币数。\n\n```\nChange owed: 25\n1\n```\n\n如果输入是负数或不是 `int`，就一次又一次地重新提示。提示语必须是 `Change owed: `。\n\n样例：\n\n```text\nChange owed: 70\n4\n```\n\n官方原文：[Cash](https://cs50.harvard.edu/x/psets/1/cash//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "Suppose you work at a store and a customer pays for a $0.50 purchase with $1.00. Implement in `cash.c` a program that prompts the user for an `int` amount of change, in cents (e.g. 25 means $0.25), and prints the minimum number of coins needed to make that amount of change:\n\n```\nChange owed: 25\n1\n```\n\nRe-prompt the user, again and again as needed, if the input is negative or not an `int`. The prompt must be `Change owed: `.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/1/cash/",
+      "editable": [
+        "cash.c"
+      ],
+      "focus": {
+        "file": "cash.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "41\n",
+            "output": "Change owed: 4\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "25\n",
+            "output": "Change owed: 1\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "贪心算法：每次优先用面值最大的硬币（25 → 10 → 5 → 1）。",
+        "每一步只要求「最多能给几枚这种硬币」：整数除法 cents / 25 直接给出 25 美分硬币的枚数。",
+        "分别算出四种硬币的枚数再相加；输入循环用 do-while（cents < 0 时重新提示）。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 1 讲：C",
+          "href": "/courses/cs50x/learn/notes-1"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/1/cash/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "credit",
+      "title": "Credit",
+      "titleEn": "Credit",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "信用卡通过 Luhn 算法校验：从右往左，把偶数位（从 0 数起的第 2、4、…位）乘 2 后把各位数字相加，再加上其余各位；总和的个位是 0 才算合法。在 `credit.c` 中实现一个程序，提示用户输入卡号（`long`），判断它是 AMEX（15 位，开头 34 或 37）、MASTERCARD（16 位，开头 51–55）、VISA（13 或 16 位，开头 4）还是 `INVALID`。\n\n提示语必须是 `Number: `。样例：\n\n```text\nNumber: 4003600000000014\nVISA\n```\n\n官方原文：[Credit](https://cs50.harvard.edu/x/psets/1/credit//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "Credit cards use Luhn's algorithm: starting from the right, double every other digit, sum the digits of those products, add the remaining digits; the total's last digit must be 0. Implement in `credit.c` a program that prompts the user for a card number (`long`) and prints whether it is AMEX (15 digits, starts 34 or 37), MASTERCARD (16 digits, starts 51–55), VISA (13 or 16 digits, starts 4), or `INVALID`.\n\nThe prompt must be `Number: `.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/1/credit/",
+      "editable": [
+        "credit.c"
+      ],
+      "focus": {
+        "file": "credit.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "378282246310005\n",
+            "output": "Number: AMEX\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "4111111111111111\n",
+            "output": "Number: VISA\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "用两个计数器从右往左拆位：当前是第几位？这一位是否要乘 2？",
+        "乘 2 后可能得到两位数（例如 8 × 2 = 16），把十位和个位分别加进去（16 → 1 + 6）。",
+        "先校验 Luhn，再看长度和开头两位：开头两位可以在拆位过程中不断把卡号除以 10 保留下来。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 1 讲：C",
+          "href": "/courses/cs50x/learn/notes-1"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/1/credit/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    }
+  ]
+}

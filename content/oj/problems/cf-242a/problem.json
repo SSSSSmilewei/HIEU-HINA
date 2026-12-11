@@ -1,0 +1,189 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-242a",
+  "title": "Heads or Tails",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/242/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 本题中文题面由海纳协会使用 AI 翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\nPetya 和 Vasya 在掷硬币，他们的朋友 Valera 担任裁判。游戏规则很简单：先由 Vasya 掷 $x$ 次硬币，再由 Petya 掷 $y$ 次。掷出正面得一分，掷出反面不得分。游戏结束时得分最多的一方获胜；如果两人得分相同，则游戏平局。\n\n中途 Valera 数错了次数，说不清最终比分是多少。但有些事情他记得很清楚：整场比赛中 Vasya 至少掷出了 $a$ 次正面，Petya 至少掷出了 $b$ 次正面；而且他知道获胜者是 Vasya。Valera 想根据这些信息，列出所有与他的记忆不矛盾的可能比分。\n\n### 输入格式\n\n一行四个整数 $x, y, a, b$（$1 \\leq a \\leq x \\leq 100$，$1 \\leq b \\leq y \\leq 100$），数字之间用空格分隔。\n\n### 输出格式\n\n第一行输出整数 $n$——可能的比分数量。接下来 $n$ 行每行输出一对空格分隔的整数 $c_i, d_i$——第 $i$ 种比分中 Vasya 和 Petya 分别掷出正面的次数。请按 $(c_i, d_i)$ 严格递增的顺序输出。\n\n提醒：数对 $(p_1, q_1)$ 小于数对 $(p_2, q_2)$，当且仅当 $p_1 < p_2$，或 $p_1 = p_2$ 且 $q_1 < q_2$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 2 1 1\n\n输出：\n3\n2 1\n3 1\n3 2\n```\n\n**样例 2**\n\n```text\n输入：\n2 4 2 2\n\n输出：\n0\n```",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 2 1 1",
+        "output": "3\n2 1\n3 1\n3 2",
+        "hidden": false
+      },
+      {
+        "input": "2 4 2 2",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "Petya and Vasya are tossing a coin. Their friend Valera is appointed as a judge. The game is very simple. First Vasya tosses a coin x times, then Petya tosses a coin y times. If the tossing player gets head, he scores one point. If he gets tail, nobody gets any points. The winner is the player with most points by the end of the game. If boys have the same number of points, the game finishes with a draw.\n\nAt some point, Valera lost his count, and so he can not say exactly what the score is at the end of the game. But there are things he remembers for sure. He remembers that the entire game Vasya got heads at least a times, and Petya got heads at least b times. Moreover, he knows that the winner of the game was Vasya. Valera wants to use this information to know every possible outcome of the game, which do not contradict his memories.\n\n### Input\n\nThe single line contains four integers x, y, a, b (1 ≤ a ≤ x ≤ 100, 1 ≤ b ≤ y ≤ 100). The numbers on the line are separated by a space.\n\n### Output\n\nIn the first line print integer n — the number of possible outcomes of the game. Then on n lines print the outcomes. On the i-th line print a space-separated pair of integers ci, di — the number of heads Vasya and Petya got in the i-th outcome of the game, correspondingly. Print pairs of integers (ci, di) in the strictly increasing order.\n\nLet us remind you that the pair of numbers (p1, q1) is less than the pair of numbers (p2, q2), if p1 < p2, or p1 = p2 and also q1 < q2.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 2 1 1\n\nOutput:\n3\n2 1\n3 1\n3 2\n```\n\n**Example 2**\n\n```text\nInput:\n2 4 2 2\n\nOutput:\n0\n```\n"
+}

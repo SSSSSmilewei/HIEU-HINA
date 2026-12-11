@@ -1,0 +1,219 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuse",
+ "id": "lab1-git",
+ "title": "Git 内部机制（Lab1 版本管理主题）",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/GSE/2026/",
+ "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+ "item": "lec03",
+ "repoDir": "lab/lab1-git",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "hash-object",
+   "title": "hash-object：Git 对象哈希",
+   "titleEn": "hash-object: git object hashing",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nGit 的对象模型是版本管理的地基：所有内容（blob、tree、commit、tag）都以「类型 + 长度 + 内容」的头部拼上原始字节后做 SHA-1，得到 40 位十六进制的对象哈希。`git hash-object`、`git cat-file` 这两个底层命令暴露的正是这套机制。本实验（改编自南京大学《生成式软件工程》2026 秋 Lab1「版本管理与个人数字助手」的 Git 内部机制部分）请你亲手实现它——理解了对象模型，分支、合并、rebase 就不再是黑盒。\n\n## 实验要求\n\n从标准输入读取：第一行是对象类型（`blob`、`tree`、`commit`、`tag` 之一），其后直到文件结尾的全部字节是对象内容。计算并输出这个对象的哈希：\n\n```text\nsha1( b\"<类型> <字节数>\\0\" + 内容 )\n```\n\n- 头部格式与 git 完全一致：类型、一个空格、十进制字节数、一个 `\\0` 字节，然后是原始内容；\n- 内容 = 第一行换行符之后的**全部字节**（原样保留，包括其中的空行与末尾换行）；\n- 输出 40 位小写十六进制，一行。\n\n## 输入格式\n\n第一行一个词（对象类型），随后是任意字节的内容（可能为空、可能多行）。\n\n## 输出格式\n\n一行 40 位十六进制小写哈希。\n\n## 样例\n\n输入（`hello world` 后跟一个换行）：\n\n```text\nblob\nhello world\n```\n\n输出：\n\n```text\n3b18e512dba79e4c8300dd08aeb37f8e728b8dad\n```\n\n这是 git 官方文档里的经典示例——`git hash-object` 对同样输入给出同一结果。再举一例：`blob` + 空内容（输入只有第一行）得到 `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`（git 里空文件的对象号）。\n\n## 说明与提示\n\n- Python 的 `sys.stdin.buffer.read()` 一次读入全部字节；类型行之后的每个字节都算内容——**包括**行间与末尾的换行；\n- `hashlib.sha1(...)` 接收拼接好的字节串；长度是十进制 ASCII（`str(len(body)).encode()`）；\n- 想本地验证：`git hash-object --stdin` 与 `git cat-file -p <hash>`。\n\n## 数据范围与约束\n\n- 内容不超过 64 KB；四种类型都可能出现。\n- 时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nGit's object model is the foundation of version management: every piece of content (blob, tree, commit, tag) gets a 40-hex-digit SHA-1 hash computed over the header \"type + length\" concatenated with the raw bytes. The two plumbing commands `git hash-object` and `git cat-file` expose exactly this machinery. This problem (adapted from the Git-internals part of Lab 1, \"Version Management and the Personal Digital Assistant\", of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to implement it — once you understand the object model, branches, merges, and rebase stop being black boxes.\n\n## Task\n\nRead from standard input: the first line is the object type (one of `blob`, `tree`, `commit`, `tag`); every byte after it, up to end of input, is the object body. Compute and print the object hash:\n\n```text\nsha1( b\"<type> <byte count>\\0\" + body )\n```\n\n- The header matches git exactly: the type, one space, the byte count in decimal, one `\\0` byte, then the raw body;\n- The body is **every byte after the first line's newline** (preserved verbatim, including blank lines and the trailing newline);\n- Print the 40-character lowercase hex hash on one line.\n\n## Input\n\nOne word on the first line (the type), then arbitrary bytes (possibly empty, possibly multi-line).\n\n## Output\n\nOne line: the 40-character lowercase hex hash.\n\n## Examples\n\nInput (the words `hello world` followed by a newline):\n\n```text\nblob\nhello world\n```\n\nOutput:\n\n```text\n3b18e512dba79e4c8300dd08aeb37f8e728b8dad\n```\n\nThis is the classic example from the git documentation — `git hash-object` produces the same hash for the same input. One more: `blob` with an empty body (input contains only the first line) yields `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`, the object id of an empty file in git.\n\n## Notes\n\n- Read everything at once with `sys.stdin.buffer.read()`; every byte after the type line belongs to the body — line breaks in between and at the end **included**;\n- `hashlib.sha1(...)` takes the concatenated bytes; the length is decimal ASCII (`str(len(body)).encode()`);\n- To verify locally: `git hash-object --stdin` and `git cat-file -p <hash>`.\n\n## Constraints\n\n- Body at most 64 KB; any of the four types may appear.\n- Time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "blob\nhello world\n",
+      "output": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad\n"
+     },
+     {
+      "input": "blob\n",
+      "output": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\n"
+     },
+     {
+      "input": "commit\nfix the bug\n\nReviewed-by: Tester\n",
+      "output": "1ebade6aca86bdcfc8fde4d056d69649276d86d2\n"
+     },
+     {
+      "input": "tag\nv1.0\n",
+      "output": "700b47ae6490af0093638b41261b0fb8b7f24acc\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 3 讲：软件仓库管理（一）（站内讲义）",
+     "href": "/courses/njuse/learn/lec03"
+    }
+   ],
+   "hints": [
+    "读入用 sys.stdin.buffer.read()，一次拿全部字节，再找第一个换行切类型。",
+    "头部是 类型 + 空格 + 十进制长度 + \\0，长度是字节数不是字符数。",
+    "本地用 git hash-object --stdin 对拍是最直接的验证。"
+   ],
+   "tags": [
+    "Git",
+    "SHA-1"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "tree-parse",
+   "title": "tree-parse：解析 Git 树对象",
+   "titleEn": "tree-parse: parsing a git tree",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\nGit 的 tree 对象把「一个目录」存成字节串：若干条目首尾相接，每条目是 `模式 + 空格 + 名字 + \\0 + 20 字节二进制哈希`。模式是 ASCII（普通文件 `100644`、可执行文件 `100755`、目录 `40000` 等），名字不带尾斜杠。读懂 tree，就读懂了 git 快照的本质。本实验（改编自南京大学《生成式软件工程》2026 秋 Lab1 的 Git 内部机制部分）要求你解析 tree 对象体并回答它的内容与自身身份。\n\n## 实验要求\n\n从标准输入读取一段十六进制文本（大小写不限、可含换行与空格），它是一个 tree 对象**体**（不含 `tree <len>\\0` 头）的字节。解析全部条目后输出：\n\n- 第一行：这个 tree 对象的哈希（把 `hash-object` 的规则用于本对象：`sha1(b\"tree <字节数>\\0\" + 体)`）；\n- 随后每个条目一行：`<模式> <名字> <40 位十六进制小写哈希>`，按对象内的存储顺序。\n\n## 输入格式\n\n一段十六进制文本（可含任意空白）；总字节数 ≤ 64 KB，条目数 ≥ 1。\n\n## 输出格式\n\n第一行是 tree 自身哈希，随后每条目一行 `mode name sha`。\n\n## 样例\n\n一个两个条目的 tree（名字 `readme.txt` 的普通文件 + 名字 `src` 的目录）：\n\n```text\n31303036343420726561646d652e747874000000\n0000000000000000000000000000000000003430\n3030302073726300111111111111111111111111\n1111111111111111\n```\n\n（对应体：`100644 readme.txt\\0` + 20 个 `00` 字节 + `40000 src\\0` + 20 个 `11` 字节。）输出：\n\n```text\nf77c229266e4f005a63856e393963638c803a9ea\n100644 readme.txt 0000000000000000000000000000000000000000\n40000 src 1111111111111111111111111111111111111111\n```\n\n## 说明与提示\n\n- 先把十六进制串还原成字节（过滤全部空白后按两位一组 `int(s, 16)`），再从头扫描：读到 `\\0` 之前是 `模式 名字`；\n- 名字是 UTF-8 文本；条目长度不固定，靠 `\\0` 定位，别假设模式一定是 6 位（`40000` 只有 5 位）；\n- 20 字节的子对象哈希要转成 40 位小写十六进制输出；\n- 本地验证：`git cat-file -p <hash>`（需要先把对象写进仓库，或用 `git mktree < 对象行`）。\n\n## 数据范围与约束\n\n- 条目数 ≤ 256，名字 ≤ 200 字节；十六进制文本 ≤ 128 KB。\n- 时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nA git tree object stores \"one directory\" as a byte string: entries concatenated back to back, each being `mode + space + name + \\0 + 20 raw hash bytes`. The mode is ASCII (regular file `100644`, executable `100755`, directory `40000`, ...), and names carry no trailing slash. Read a tree and you have read the essence of a git snapshot. This problem (adapted from the Git-internals part of Lab 1 of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to parse a tree object body and report both its content and its identity.\n\n## Task\n\nRead a hexadecimal text from standard input (any case; line breaks and spaces allowed). It is the byte encoding of a tree object **body** (without the `tree <len>\\0` header). Parse all entries, then print:\n\n- First line: the hash of this tree object itself (apply the hash-object rule: `sha1(b\"tree <byte count>\\0\" + body)`);\n- Then one line per entry: `<mode> <name> <40-char lowercase hex hash>`, in stored order.\n\n## Input\n\nA hexadecimal text (arbitrary whitespace allowed); at most 64 KB of bytes, at least 1 entry.\n\n## Output\n\nThe tree's own hash on the first line, then one `mode name sha` line per entry.\n\n## Examples\n\nA tree with two entries (a regular file named `readme.txt` and a directory named `src`):\n\n```text\n31303036343420726561646d652e747874000000\n0000000000000000000000000000000000003430\n3030302073726300111111111111111111111111\n1111111111111111\n```\n\n(The body is `100644 readme.txt\\0` + 20 `00` bytes + `40000 src\\0` + 20 `11` bytes.) Output:\n\n```text\nf77c229266e4f005a63856e393963638c803a9ea\n100644 readme.txt 0000000000000000000000000000000000000000\n40000 src 1111111111111111111111111111111111111111\n```\n\n## Notes\n\n- First turn the hex text back into bytes (strip all whitespace, then decode two digits at a time with `int(s, 16)`), then scan from the start: everything up to a `\\0` is `mode name`;\n- Names are UTF-8 text; entry lengths vary — locate entries by `\\0`, and do not assume the mode is always six digits (`40000` has five);\n- The 20-byte child hashes are printed as 40-character lowercase hex;\n- Verify locally: `git cat-file -p <hash>` (after writing the object into a repository, or with `git mktree < entries`).\n\n## Constraints\n\n- At most 256 entries, names at most 200 bytes; the hex text is at most 128 KB.\n- Time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "31303036343420726561646d652e747874000000000000000000000000000000\n0000000000003430303030207372630011111111111111111111111111111111\n11111111",
+      "output": "f77c229266e4f005a63856e393963638c803a9ea\n100644 readme.txt 0000000000000000000000000000000000000000\n40000 src 1111111111111111111111111111111111111111\n"
+     },
+     {
+      "input": "3130303735352072756e2e736800abababababababababababababababababab\nabab",
+      "output": "6345c844debbcc7438d1ac7df2852a2d761bc440\n100755 run.sh abababababababababababababababababababab\n"
+     },
+     {
+      "input": "3130303634342066696c65312e74787400010101010101010101010101010101\n01010101013130303634342066696c65322e7478740002020202020202020202\n020202020202020202023130303634342066696c65332e747874000303030303\n0303030303030303030303030303033130303634342066696c65342e74787400\n04040404040404040404040404040404040404043130303634342066696c6535\n2e747874000505050505050505050505050505050505050505",
+      "output": "f8de4d311dfaf79e760ee65b20599df773f388b9\n100644 file1.txt 0101010101010101010101010101010101010101\n100644 file2.txt 0202020202020202020202020202020202020202\n100644 file3.txt 0303030303030303030303030303030303030303\n100644 file4.txt 0404040404040404040404040404040404040404\n100644 file5.txt 0505050505050505050505050505050505050505\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 3 讲：软件仓库管理（一）（站内讲义）",
+     "href": "/courses/njuse/learn/lec03"
+    }
+   ],
+   "hints": [
+    "先去空白、两位一组还原字节，再从头扫描。",
+    "每个条目到 \\0 为止是「模式 名字」，其后固定 20 字节子对象哈希。",
+    "模式宽度不定（40000 是 5 位）——靠空格和 \\0 定界，别按固定长度切。"
+   ],
+   "tags": [
+    "Git",
+    "解析"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "commit-graph",
+   "title": "commit-graph：提交图的可达性与公共祖先",
+   "titleEn": "commit-graph: reachability and merge-base",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\ncommit 之间靠父指针连成一张有向无环图：分支是一条链，merge 让图分叉再汇合。回答「谁是谁的祖先」「两条分支在哪里汇合」这类问题，是 rebase、bisect、cherry-pick 背后共同的图算法。本实验（改编自南京大学《生成式软件工程》2026 秋 Lab1 的版本管理部分）给你一张提交图，请你回答若干查询。\n\n## 实验要求\n\n从标准输入读取：\n\n- 第一行一个整数 N（提交数）；\n- 接下来 N 行，每行形如 `<oid> <父1> <父2> ...`：提交号是 40 位十六进制（不校验内容，当作标识符即可），后面跟着 0 到 2 个父提交号（普通提交 1 个、merge 提交 2 个、根提交 0 个），空格分隔；\n- 再接下来若干查询行，直到文件结束，每行是以下三种之一：\n  - `reachable A B`：B 是否从 A 沿父指针可达（A 可达它自己，答 yes）；\n  - `merge-base A B`：A、B 的最近公共祖先——同时从 A、B 可达、且没有任何它的子节点同时从 A、B 可达的提交；有多个时输出其中**输入顺序最靠前**的那个；不存在输出 `none`；\n  - `count A`：从 A 可达的提交数（含 A 自己）。\n\n输出：每个查询一行——reachable 答 `yes`/`no`，merge-base 答 oid 或 `none`，count 答整数。\n\n## 输入格式\n\n如上。N ≤ 500，查询数 ≤ 500；保证提交号互不相同、父指针都指向已声明的提交、图中无环。\n\n## 输出格式\n\n每查询一行，按输入顺序。\n\n## 样例\n\n输入：\n\n```text\n5\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncccccccccccccccccccccccccccccccccccccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ndddddddddddddddddddddddddddddddddddddddd bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee dddddddddddddddddddddddddddddddddddddddd\nreachable eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nreachable aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nmerge-base dddddddddddddddddddddddddddddddddddddddd cccccccccccccccccccccccccccccccccccccccc\ncount eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n```\n\n输出：\n\n```text\nyes\nno\ncccccccccccccccccccccccccccccccccccccccc\n5\n```\n\n## 说明与提示\n\n- reachable 用一次从 A 出发的 DFS/BFS 沿父指针访问；count 同理数集合大小；\n- merge-base 的朴素做法：分别求从 A、从 B 可达的两个集合，交集里挑「没有任何子节点也在交集中」的节点；数据规模 500 以内，朴素解足够；\n- 图中的边是「孩子 → 父」方向，别把方向搞反。\n\n## 数据范围与约束\n\n- N ≤ 500、查询 ≤ 500；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nCommits link into a directed acyclic graph through parent pointers: a branch is a chain, and a merge makes the graph fork and rejoin. Answering \"who is whose ancestor\" and \"where do these two branches meet\" is the graph algorithm behind rebase, bisect, and cherry-pick. This problem (adapted from the version-management part of Lab 1 of Nanjing University's Generative Software Engineering course, Fall 2026) gives you a commit graph and asks you to answer queries.\n\n## Task\n\nRead from standard input:\n\n- The first line holds an integer N (number of commits);\n- The next N lines each read `<oid> <parent1> <parent2> ...`: commit ids are 40-character hex strings (treat them as identifiers; no validation), followed by 0 to 2 parent ids (ordinary commits have 1, merges 2, roots 0), space-separated;\n- Then query lines until EOF, each being one of:\n  - `reachable A B`: is B reachable from A by following parent pointers (A reaches itself — answer yes);\n  - `merge-base A B`: the nearest common ancestor of A and B — a commit reachable from both A and B whose children are not all... specifically, a commit reachable from both A and B such that none of its children is reachable from both; if several qualify, print the one that appears **earliest in the input**; if none, print `none`;\n  - `count A`: the number of commits reachable from A (including A itself).\n\nOutput one line per query: reachable answers `yes`/`no`, merge-base answers an oid or `none`, count answers an integer.\n\n## Input\n\nAs above. N ≤ 500, at most 500 queries; commit ids are pairwise distinct, all parents refer to declared commits, and the graph has no cycles.\n\n## Output\n\nOne line per query, in input order.\n\n## Examples\n\nInput:\n\n```text\n5\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncccccccccccccccccccccccccccccccccccccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ndddddddddddddddddddddddddddddddddddddddd bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee dddddddddddddddddddddddddddddddddddddddd\nreachable eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nreachable aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nmerge-base dddddddddddddddddddddddddddddddddddddddd cccccccccccccccccccccccccccccccccccccccc\ncount eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n```\n\nOutput:\n\n```text\nyes\nno\ncccccccccccccccccccccccccccccccccccccccc\n5\n```\n\n## Notes\n\n- For reachable, run one DFS/BFS from A along parent pointers; count takes the size of the visited set;\n- A straightforward merge-base: compute the sets reachable from A and from B, then pick nodes in the intersection none of whose children lie in the intersection; at this scale (≤ 500) the straightforward solution suffices;\n- Edges point \"child → parent\" — do not reverse the direction.\n\n## Constraints\n\n- N ≤ 500, at most 500 queries; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "6\nffffffffffffffffffffffffffffffffffffffff eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee cccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddd\ndddddddddddddddddddddddddddddddddddddddd bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\ncccccccccccccccccccccccccccccccccccccccc bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nreachable ffffffffffffffffffffffffffffffffffffffff aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nreachable aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nmerge-base eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee dddddddddddddddddddddddddddddddddddddddd\nmerge-base ffffffffffffffffffffffffffffffffffffffff aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncount ffffffffffffffffffffffffffffffffffffffff\ncount aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+      "output": "yes\nno\ndddddddddddddddddddddddddddddddddddddddd\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n6\n1\n"
+     },
+     {
+      "input": "1\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncount aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nmerge-base aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nreachable aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+      "output": "1\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nyes\n"
+     },
+     {
+      "input": "10\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n0000000000000000000000000000000000000001 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n0000000000000000000000000000000000000002 0000000000000000000000000000000000000001\n0000000000000000000000000000000000000003 0000000000000000000000000000000000000002\n0000000000000000000000000000000000000004 0000000000000000000000000000000000000003\n0000000000000000000000000000000000000005 0000000000000000000000000000000000000004\n0000000000000000000000000000000000000006 0000000000000000000000000000000000000005\n0000000000000000000000000000000000000007 0000000000000000000000000000000000000006\n0000000000000000000000000000000000000008 0000000000000000000000000000000000000007\n0000000000000000000000000000000000000009 0000000000000000000000000000000000000008\nreachable 0000000000000000000000000000000000000009 0000000000000000000000000000000000000003\nreachable 0000000000000000000000000000000000000003 0000000000000000000000000000000000000009\ncount aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nmerge-base 0000000000000000000000000000000000000009 0000000000000000000000000000000000000004\n",
+      "output": "yes\nno\n1\n0000000000000000000000000000000000000004\n"
+     },
+     {
+      "input": "5\neeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee dddddddddddddddddddddddddddddddddddddddd\ndddddddddddddddddddddddddddddddddddddddd bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncccccccccccccccccccccccccccccccccccccccc aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nmerge-base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc\nreachable dddddddddddddddddddddddddddddddddddddddd aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncount dddddddddddddddddddddddddddddddddddddddd\n",
+      "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nyes\n4\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 4 讲：软件仓库管理（二）（站内讲义）",
+     "href": "/courses/njuse/learn/lec04"
+    }
+   ],
+   "hints": [
+    "边是「孩子 → 父」，reachable 就是一次 DFS。",
+    "merge-base：两个可达集合的交集里，挑没有孩子在交集里的节点；多个取输入序最前。",
+    "count 用 len(可达集合)；N ≤ 500，朴素 DFS 完全够。"
+   ],
+   "tags": [
+    "Git",
+    "图算法"
+   ]
+  }
+ ]
+}

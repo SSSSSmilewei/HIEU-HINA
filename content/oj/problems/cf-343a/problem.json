@@ -1,0 +1,344 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-343a",
+  "title": "Rational Resistance",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/343/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n疯狂科学家 Mike 正在业余时间制造一台时光机。要完成这项工作，他需要一个具有特定电阻值的电阻器。\n\n然而，Mike 手头上只有很多相同的单位电阻器，电阻值为 $R_0 = 1$。可以通过这些电阻器组合得到其他电阻值的元件。在本题中，下述情况都被视为“元件”：\n\n1. 一个电阻器；\n2. 一个元件和一个电阻器串联；\n3. 一个元件和一个电阻器并联。\n\n串联时，新元件的电阻为 $R = R_e + R_0$。并联时，新元件的电阻为 $R = \\frac{R_e \\cdot R_0}{R_e + R_0}$，其中 $R_e$ 为被连接元件的电阻。\n\nMike 需要组装出一个电阻恰好等于 $\\frac{a}{b}$ 的元件。请判断，至少需要多少个电阻器才能实现。\n\n### 输入格式\n\n输入包含一行，两个以空格分隔的整数 $a$ 和 $b$（$1 \\leq a, b \\leq 10^{18}$）。保证分数 $\\frac{a}{b}$ 是最简分数，且保证一定有解。\n\n### 输出格式\n\n输出一个整数，表示最少需要多少个电阻器。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n3 2\n\n输出：\n3\n```\n\n**样例 3**\n\n```text\n输入：\n199 200\n\n输出：\n200\n```\n\n### 说明/提示\n\n在第一个样例中，只需一个电阻器即可。\n\n在第二个样例中，可以先将两个电阻器并联，再把所得元件与第三个电阻器串联。这样可获得电阻 $\\frac{3}{2}$。用两个电阻器无法得到该电阻值。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "3 2",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "199 200",
+        "output": "200",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math",
+    "number theory"
+  ],
+  "statementEn": "Mad scientist Mike is building a time machine in his spare time. To finish the work, he needs a resistor with a certain resistance value.\n\nHowever, all Mike has is lots of identical resistors with unit resistance R0 = 1. Elements with other resistance can be constructed from these resistors. In this problem, we will consider the following as elements:\n\n1. one resistor;\n2. an element and one resistor plugged in sequence;\n3. an element and one resistor plugged in parallel.\n\nWith the consecutive connection the resistance of the new element equals R = Re + R0. With the parallel connection the resistance of the new element equals $$R = \\frac{1}{\\frac{1}{R_{e}} + \\frac{1}{R_{0}}}$$. In this case Re equals the resistance of the element being connected.\n\nMike needs to assemble an element with a resistance equal to the fraction $${ \\frac { a } { b } }$$. Determine the smallest possible number of resistors he needs to make such an element.\n\n### Input\n\nThe single input line contains two space-separated integers a and b (1 ≤ a, b ≤ 1018). It is guaranteed that the fraction $${ \\frac { a } { b } }$$ is irreducible. It is guaranteed that a solution always exists.\n\n### Output\n\nPrint a single number — the answer to the problem.\n\nPlease do not use the %lld specifier to read or write 64-bit integers in C++. It is recommended to use the cin, cout streams or the %I64d specifier.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 2\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\n199 200\n\nOutput:\n200\n```\n\n### Note\n\nIn the first sample, one resistor is enough.\n\nIn the second sample one can connect the resistors in parallel, take the resulting element and connect it to a third resistor consecutively. Then, we get an element with resistance $$\\frac{1}{\\frac{1}{1}+\\frac{1}{1}}+1=\\frac{3}{2}$$. We cannot make this element using two resistors.\n"
+}

@@ -1,5 +1,7 @@
 # Birthdays
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ![screenshot of birthdays website](https://cs50.harvard.edu/x/psets/9/birthdays/birthdays.png)
 
 ## 要解决的问题

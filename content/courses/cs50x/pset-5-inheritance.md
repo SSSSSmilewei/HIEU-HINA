@@ -1,5 +1,7 @@
 # Inheritance
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 <!-- video: xfZhb6lmxjk -->
 [▶ 视频](https://www.youtube.com/watch?v=xfZhb6lmxjk)
 

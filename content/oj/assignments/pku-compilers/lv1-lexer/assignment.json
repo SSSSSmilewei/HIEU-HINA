@@ -1,0 +1,84 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "pku-compilers",
+ "id": "lv1-lexer",
+ "title": "SysY 子集词法分析器",
+ "semester": "fa23",
+ "source": "https://pku-minic.github.io/online-doc/#/",
+ "license": "题目与判题规则改编自官方在线文档（pku-minic/online-doc，文档 v2.0.0，© MaxXing，CC BY-NC-SA 4.0，semester 字段按文档 v2.0.0 对应的 2023 学年填写）；仅供协会内部学习交流，中文题面 海纳协会",
+ "item": "hw-lv1-lexer",
+ "repoDir": "hw/lv1-lexer",
+ "intro": "这是把课程里程碑浓缩成的一站内编程题（官方文档的对应章节见题目背景）。四种语言任选其一：编辑器里直接写对应语言的 `main.*`，提交后在沙箱里真实编译运行、逐字节比对输出。测试数据不含超出题面的非法输入。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "lv1-lexer",
+   "title": "Lv1 里程碑：SysY 子集词法分析器",
+   "titleEn": "Lv1 Milestone: SysY-Subset Lexer",
+   "kind": "io",
+   "languages": [
+    "cpp",
+    "c",
+    "python",
+    "rust"
+   ],
+   "difficulty": "medium",
+   "source": "https://pku-minic.github.io/online-doc/#/",
+   "license": "题目改编自北京大学编译原理实践课程官方文档（pku-minic/online-doc，© MaxXing，CC BY-NC-SA 4.0）的对应章节，由海纳协会改编为输入输出题；测试数据由参考解实跑得出。",
+   "statement": "## 题目背景\n\n官方文档 Lv1.2 介绍了一个完整编译器的第一步：把源代码的**字符流**切分成**记号（token）流**，交给语法分析器。这一步叫词法分析，通常用正则规则描述。\n\n## 题目描述\n\n给定一段 SysY 语言子集的源代码，按从左到右、最长匹配的原则输出全部 token，**注释不算 token**。\n\ntoken 分三类，每行输出一个：`TYPE LEXEME`（类型、空格、原文或值）：\n\n- **`KW`**：关键字，词素为原文。共 9 个：`const`、`int`、`void`、`if`、`else`、`while`、`break`、`continue`、`return`。\n- **`IDENT`**：标识符 `[A-Za-z_][A-Za-z0-9_]*`，词素为原文。注意 `iffy`、`whilex` 是标识符，不是关键字。\n- **`INT`**：十进制整数（`0` 或非 0 开头的数字串）、八进制（`0` 后跟 `0-7`）、十六进制（`0x`/`0X` 后跟十六进制数字）。**词素输出其十进制数值**：`0x1F` 输出 `31`，`010` 输出 `8`，`0` 输出 `0`。\n- **`OP`**：运算符与界符，词素为原文。单字符：`+ - * / % = ! < > ( ) { } [ ] ; ,`；双字符按最长匹配优先：`== != <= >= && ||`。\n\n空白字符（空格、换行、制表符）跳过。`//` 到行尾为行注释；`/*` 到 `*/` 为块注释（可跨行），两者都整体跳过。测试数据保证不含未定义的字符、不含 `0x` 后无十六进制数字、八进制中不含 `8`/`9`。\n\n## 输入格式\n\n一段 SysY 子集源代码（多行，总长不超过 64 KB）。\n\n## 输出格式\n\n每个 token 一行 `TYPE LEXEME`，顺序与源代码出现顺序一致。\n\n## 样例 1\n\n输入：\n\n```text\nint x = 0x1F;\n```\n\n输出：\n\n```text\nKW int\nIDENT x\nOP =\nINT 31\nOP ;\n```\n\n## 提示\n\n逐字符扫描时，遇到字母/下划线就一口气读完整个单词，再判断是不是关键字；遇到数字先看是不是 `0x`/`0X` 前缀（十六进制），再看 `0` 开头（八进制），否则按十进制读最长数字串。`==`、`<=`、`&&` 这类双字符运算符一定要在单字符之前判断。",
+   "statementEn": "## Background\n\nOfficial documentation section Lv1.2 introduces the first step of a complete compiler: splitting the source **character stream** into a **token stream** for the parser. This step is called lexical analysis, usually described with regular rules.\n\n## Problem\n\nGiven the source code of a SysY subset, output all tokens left to right with maximal munch; **comments are not tokens**.\n\nTokens fall into three categories, one per output line: `TYPE LEXEME` (type, one space, text or value):\n\n- **`KW`**: keywords, lexeme verbatim. There are 9: `const`, `int`, `void`, `if`, `else`, `while`, `break`, `continue`, `return`.\n- **`IDENT`**: identifiers `[A-Za-z_][A-Za-z0-9_]*`, lexeme verbatim. Note that `iffy` and `whilex` are identifiers, not keywords.\n- **`INT`**: decimal integers (`0` or a digit string not starting with 0), octal (`0` followed by `0-7`), hexadecimal (`0x`/`0X` followed by hex digits). **The lexeme printed is the decimal value**: `0x1F` prints `31`, `010` prints `8`, `0` prints `0`.\n- **`OP`**: operators and delimiters, lexeme verbatim. Single characters: `+ - * / % = ! < > ( ) { } [ ] ; ,`; two-character ones match longest first: `== != <= >= && ||`.\n\nWhitespace (spaces, newlines, tabs) is skipped. `//` starts a line comment; `/*` starts a block comment ending at `*/` (may span lines); both are skipped entirely. The test data contains no undefined characters, no `0x` without a following hex digit, and no `8`/`9` inside octal literals.\n\n## Input\n\nSource code of the SysY subset (multiple lines, at most 64 KB total).\n\n## Output\n\nOne line `TYPE LEXEME` per token, in source order.\n\n## Sample 1\n\nInput:\n\n```text\nint x = 0x1F;\n```\n\nOutput:\n\n```text\nKW int\nIDENT x\nOP =\nINT 31\nOP ;\n```\n\n## Hints\n\nWhen scanning character by character, consume the whole word once you see a letter or underscore, then decide whether it is a keyword; for a digit, first check the `0x`/`0X` prefix (hexadecimal), then a leading `0` (octal), otherwise read the longest digit string as decimal. Two-character operators like `==`, `<=`, `&&` must be tested before single characters.",
+   "editable": [
+    "main.cpp",
+    "main.c",
+    "main.py",
+    "main.rs"
+   ],
+   "focus": {
+    "file": "main.cpp"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "int main() {\n  return 0;\n}\n",
+      "output": "KW int\nIDENT main\nOP (\nOP )\nOP {\nKW return\nINT 0\nOP ;\nOP }\n"
+     },
+     {
+      "input": "int x = 0x1F;\nint y = 010;\nint z = 0;\n",
+      "output": "KW int\nIDENT x\nOP =\nINT 31\nOP ;\nKW int\nIDENT y\nOP =\nINT 8\nOP ;\nKW int\nIDENT z\nOP =\nINT 0\nOP ;\n"
+     },
+     {
+      "input": "int a; // 行注释\n/* 跨行\n块注释 */ int b;\n",
+      "output": "KW int\nIDENT a\nOP ;\nKW int\nIDENT b\nOP ;\n"
+     },
+     {
+      "input": "a == b != c <= d >= e < f > g && h || i;\np = q + r - s * t / u % v;\n{ } [ ] ( ) ; , !x;\n",
+      "output": "IDENT a\nOP ==\nIDENT b\nOP !=\nIDENT c\nOP <=\nIDENT d\nOP >=\nIDENT e\nOP <\nIDENT f\nOP >\nIDENT g\nOP &&\nIDENT h\nOP ||\nIDENT i\nOP ;\nIDENT p\nOP =\nIDENT q\nOP +\nIDENT r\nOP -\nIDENT s\nOP *\nIDENT t\nOP /\nIDENT u\nOP %\nIDENT v\nOP ;\nOP {\nOP }\nOP [\nOP ]\nOP (\nOP )\nOP ;\nOP ,\nOP !\nIDENT x\nOP ;\n"
+     },
+     {
+      "input": "int _a1 = 1;\nint iffy = 2;\nwhile (x) { break; }\nconst void* p, q;\n",
+      "output": "KW int\nIDENT _a1\nOP =\nINT 1\nOP ;\nKW int\nIDENT iffy\nOP =\nINT 2\nOP ;\nKW while\nOP (\nIDENT x\nOP )\nOP {\nKW break\nOP ;\nOP }\nKW const\nKW void\nOP *\nIDENT p\nOP ,\nIDENT q\nOP ;\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "Lv1.2 词法/语法分析初见",
+     "href": "/courses/pku-compilers/lesson/lv1-lexer-parser"
+    }
+   ],
+   "hints": [
+    "先写一个「读一个 token」的函数：跳过空白和注释，看首字符决定类别（字母/下划线 → 单词；数字 → 数字；其他 → 运算符），主循环反复调用直到文件结束。",
+    "数字的三种进制：`0x`/`0X` 前缀按 16 进制累加；`0` 后跟 0-7 按 8 进制；其余按 10 进制。输出前算好十进制值。注释要单独处理：`//` 跳到换行，`/*` 找到下一个 `*/`（可能跨行）。",
+    "伪代码：`while 未到末尾: 跳空白; 若 '/' 且下一个是 '/' → 跳到行尾; 若 '/' 且下一个是 '*' → 找 '*/'; 若字母/下划线 → 读整个单词, 在 9 个关键字里查表定 KW/IDENT; 若数字 → 定进制读值输出 INT; 否则先试双字符运算符再试单字符。"
+   ],
+   "explain": "本题就是 Lv1.2 里 lexer 的可运行版。真实编译器里词法分析通常用工具生成（如 flex、 logos、logos（Swift）），但手写一遍扫描循环能让你彻底掌握「最长匹配 + 前缀分类」这两个核心概念；八进制/十六进制的处理也和 C 标准一致（`0x1F` 是 31、`010` 是 8）。",
+   "tags": [
+    "词法分析"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1169a",
+  "title": "Circle Metro",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1169/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nRoflanpolis 地铁的环线共有 $n$ 个车站。\n\n地铁有两条平行线路。第一条线路按照 $1 \\to 2 \\to \\ldots \\to n \\to 1 \\to 2 \\to \\ldots$ 的顺序依次经过各个车站（因此，如果当前在第 $x$ 站，下一站是 $x+1$，当 $x < n$ 时；如果 $x = n$，则下一站是 $1$）。第二条线路按照 $n \\to (n-1) \\to \\ldots \\to 1 \\to n \\to (n-1) \\to \\ldots$ 的顺序依次经过各个车站（因此，如果当前在第 $x$ 站，下一站是 $x-1$，当 $x > 1$ 时；如果 $x = 1$，则下一站是 $n$）。所有列车会同时从各自的车站出发，每到达下一个车站需要恰好 $1$ 分钟。\n\n有两只蟾蜍生活在这座城市，他们的名字分别是 Daniel 和 Vlad。\n\nDaniel 目前在第一条线路的第 $a$ 站，他将在列车到达第 $x$ 站时下车。\n\n巧合的是，Vlad 目前在第二条线路的第 $b$ 站，他将在列车到达第 $y$ 站时下车。\n\n令人惊讶的是，$a, x, b, y$ 这四个数字互不相同。\n\n蟾蜍 Ilya 想让你判断，Daniel 和 Vlad 在旅途中是否会有某一时刻同时出现在同一个车站。换句话说，是否存在某一时刻，他们的列车停在同一个车站。注意，这包括 Daniel 或 Vlad 上车或下车的时刻。\n\n### 输入格式\n\n第一行包含五个用空格分隔的整数 $n, a, x, b, y$（$4 \\leq n \\leq 100$，$1 \\leq a, x, b, y \\leq n$，$a, x, b, y$ 互不相同），分别表示 Roflanpolis 的车站数、Daniel 的起始站、Daniel 的终点站、Vlad 的起始站和 Vlad 的终点站。\n\n### 输出格式\n\n如果存在某一时刻 Daniel 和 Vlad 同时在同一个车站，输出 \"YES\"；否则输出 \"NO\"。你可以用任意大小写输出字母。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 1 4 3 2\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n10 2 1 9 10\n\n输出：\nNO\n```\n\n### 说明/提示\n\n在第一个样例中，Daniel 和 Vlad 分别从 $(1, 3)$ 号站出发。1 分钟后，他们分别到达 $(2, 2)$ 号站，此时他们在同一个车站。注意，Vlad 在此之后就下车了。\n\n考虑第二个样例，观察 Vlad 和 Daniel 所在的车站：\n\n- 初始时 $(2, 9)$，\n- 1 分钟后 $(3, 8)$，\n- 2 分钟后 $(4, 7)$，\n- 3 分钟后 $(5, 6)$，\n- 4 分钟后 $(6, 5)$，\n- 5 分钟后 $(7, 4)$，\n- 6 分钟后 $(8, 3)$，\n- 7 分钟后 $(9, 2)$，\n- 8 分钟后 $(10, 1)$，\n- 9 分钟后 $(1, 10)$。\n\n之后他们都到达了各自的终点站并下车，因此没有任何时刻他们同时在同一个车站。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 1 4 3 2",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "10 2 1 9 10",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "The circle line of the Roflanpolis subway has $n$ stations.\n\nThere are two parallel routes in the subway. The first one visits stations in order $1 \\to 2 \\to \\ldots \\to n \\to 1 \\to 2 \\to \\ldots$ (so the next stop after station $x$ is equal to $(x+1)$ if $x < n$ and $1$ otherwise). The second route visits stations in order $n \\to (n-1) \\to \\ldots \\to 1 \\to n \\to (n-1) \\to \\ldots$ (so the next stop after station $x$ is equal to $(x-1)$ if $x>1$ and $n$ otherwise). All trains depart their stations simultaneously, and it takes exactly $1$ minute to arrive at the next station.\n\nTwo toads live in this city, their names are Daniel and Vlad.\n\nDaniel is currently in a train of the first route at station $a$ and will exit the subway when his train reaches station $x$.\n\nCoincidentally, Vlad is currently in a train of the second route at station $b$ and he will exit the subway when his train reaches station $y$.\n\nSurprisingly, all numbers $a,x,b,y$ are distinct.\n\nToad Ilya asks you to check if Daniel and Vlad will ever be at the same station at the same time during their journey. In other words, check if there is a moment when their trains stop at the same station. Note that this includes the moments when Daniel or Vlad enter or leave the subway.\n\n### Input\n\nThe first line contains five space-separated integers $n$, $a$, $x$, $b$, $y$ ($4 \\leq n \\leq 100$, $1 \\leq a, x, b, y \\leq n$, all numbers among $a$, $x$, $b$, $y$ are distinct) — the number of stations in Roflanpolis, Daniel's start station, Daniel's finish station, Vlad's start station and Vlad's finish station, respectively.\n\n### Output\n\nOutput \"YES\" if there is a time moment when Vlad and Daniel are at the same station, and \"NO\" otherwise. You can print each letter in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 1 4 3 2\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n10 2 1 9 10\n\nOutput:\nNO\n```\n\n### Note\n\nIn the first example, Daniel and Vlad start at the stations $(1, 3)$. One minute later they are at stations $(2, 2)$. They are at the same station at this moment. Note that Vlad leaves the subway right after that.\n\nConsider the second example, let's look at the stations Vlad and Daniel are at. They are:\n\n- initially $(2, 9)$,\n- after $1$ minute $(3, 8)$,\n- after $2$ minutes $(4, 7)$,\n- after $3$ minutes $(5, 6)$,\n- after $4$ minutes $(6, 5)$,\n- after $5$ minutes $(7, 4)$,\n- after $6$ minutes $(8, 3)$,\n- after $7$ minutes $(9, 2)$,\n- after $8$ minutes $(10, 1)$,\n- after $9$ minutes $(1, 10)$.\n\nAfter that, they both leave the subway because they are at their finish stations, so there is no moment when they both are at the same station.\n"
+}

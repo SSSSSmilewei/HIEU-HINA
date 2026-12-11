@@ -175,10 +175,17 @@ export async function signIn(
     in_sign: input.signKey ?? null,
     status: "open",
   };
-  await db
-    .prepare("INSERT INTO attendance (id, user_id, kind, day, in_at, in_photo, in_sign, status, ip) VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?)")
-    .bind(row.id, row.user_id, row.kind, row.day, row.in_at, row.in_photo, row.in_sign, input.ip ?? null)
+  // 一条语句里「没有才插入」：弱网重试或双击同时到达时，只有一条能写进去（SQLite 的单条语句是原子的）。
+  // 不用唯一索引，是因为线上旧数据里可能已有重复行，建索引的迁移会失败。
+  const res = await db
+    .prepare(
+      `INSERT INTO attendance (id, user_id, kind, day, in_at, in_photo, in_sign, status, ip)
+       SELECT ?, ?, ?, ?, ?, ?, ?, 'open', ?
+       WHERE NOT EXISTS (SELECT 1 FROM attendance WHERE user_id = ? AND day = ? AND kind = ?)`,
+    )
+    .bind(row.id, row.user_id, row.kind, row.day, row.in_at, row.in_photo, row.in_sign, input.ip ?? null, row.user_id, row.day, row.kind)
     .run();
+  if (!res.meta.changes) throw new AttendanceError("already_in", "今晚已经签到过了");
   await recordActivity(db, input.userId, "attend_in", row.id, now);
   return row;
 }

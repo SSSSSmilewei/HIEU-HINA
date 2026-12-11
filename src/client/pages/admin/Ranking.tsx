@@ -180,10 +180,10 @@ const FIELDS: { group: Group; key: string; label: string }[] = [
   { group: "grade", key: "multA", label: "A 的倍数" },
   { group: "grade", key: "multB", label: "B 的倍数" },
   { group: "grade", key: "multC", label: "C 的倍数" },
-  { group: "practice", key: "intro", label: "刷题：入门" },
-  { group: "practice", key: "easy", label: "刷题：简单" },
-  { group: "practice", key: "medium", label: "刷题：中等" },
-  { group: "practice", key: "hard", label: "刷题：困难" },
+  { group: "practice", key: "intro", label: "试炼：入门" },
+  { group: "practice", key: "easy", label: "试炼：简单" },
+  { group: "practice", key: "medium", label: "试炼：中等" },
+  { group: "practice", key: "hard", label: "试炼：困难" },
   { group: "project", key: "start", label: "项目：立项" },
   { group: "project", key: "running", label: "项目：能运行的版本" },
   { group: "project", key: "showcase", label: "项目：公开展示" },
@@ -231,7 +231,7 @@ function ConfigForm({ initial, onSaved }: { initial: RankingConfig; onSaved: () 
             <tr>
               <th scope="col">阶段</th>
               <th scope="col">作业</th>
-              <th scope="col">刷题</th>
+              <th scope="col">试炼</th>
               <th scope="col">项目</th>
             </tr>
           </thead>

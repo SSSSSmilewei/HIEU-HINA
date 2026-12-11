@@ -1,0 +1,15 @@
+{
+ "title": "讨论课 7：面向对象编程、继承",
+ "titleEn": "讨论课 7：面向对象编程、继承",
+ "itemTitle": "",
+ "intro": "这次讨论课练面向对象编程和继承，只有一道选词填空题：从一组列表操作名称里选词补全 `draw` 函数。讨论课原本是小组在纸上做的练习；站内在作业台提交代码，由官方测试自动判对错。",
+ "introEn": "",
+ "problems": {
+  "draw": {
+   "title": "抽牌",
+   "titleEn": "Draw",
+   "statement": "`draw` 函数接收一个列表 `hand` 和一个由互不相同的非负整数组成的列表 `positions`，这些整数都小于 `hand` 的长度。它把每个 `p` 对应的 `hand[p]` 从 `hand` 中移除，并把这些元素按它们在 `hand` 中出现的顺序（而不是在 `positions` 中出现的顺序）组成的列表返回。\n\n用这些名称当中的一个去填每个空：`list`、`map`、`filter`、`reverse`、`reversed`、`sort`、`sorted`、`append`、`insert`、`index`、`remove`、`pop`、`zip` 或 `sum`。它们分别做什么，可以查阅[内置函数](https://docs.python.org/3/library/functions.html)和[列表方法](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)的文档。\n\n轻松*拿下*了？给自己*鼓个掌*吧！",
+   "statementEn": "The `draw` function takes a list `hand` and a list of unique non-negative integers `positions` that are all less than the length of `hand`. It removes `hand[p]` for each `p` in `positions` and returns a list of those elements in the order they appeared in `hand` (not the order they appeared in `positions`).\n\nFill in each blank with one of these names: `list`, `map`, `filter`, `reverse`, `reversed`, `sort`, `sorted`, `append`, `insert`, `index`, `remove`, `pop`, `zip`, or `sum`. See the [built-in functions](https://docs.python.org/3/library/functions.html) and [list methods](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) documentation for descriptions of what these do.\n\n*Aced* it? Give yourselves a *hand*!\n"
+  }
+ }
+}

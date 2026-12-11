@@ -4,22 +4,22 @@
  "id": "lab08",
  "title": "实验 8：Scheme",
  "semester": "sp26",
- "language": "en",
+ "language": "zh",
  "source": "https://cs61a.org/lab/lab08/",
- "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
  "item": "lab08",
  "repoDir": "lab/lab08",
- "intro": "",
+ "intro": "这次实验练习 Scheme 语言：原子表达式、调用表达式，`define`、`if`、`cond`、`lambda` 等特殊形式，以及 Scheme 列表的构造，还练尾递归的写法。所有题目在站内都用 Scheme 语言作答：在作业台编辑器里写好过程提交，由官方测试判对错。",
  "problems": [
   {
    "id": "over_or_under",
-   "title": "Over or Under",
+   "title": "超过还是不足",
    "titleEn": "Over or Under",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nDefine a procedure `over-or-under` which takes in a number `num1` and a number `num2` and returns the following:\n\n- -1 if `num1` is less than `num2`\n- 0 if `num1` is equal to `num2`\n- 1 if `num1` is greater than `num2`\n\n**Note:** Remember that every parenthesis in Scheme makes a function call. For example, just typing `0` in the Scheme interpeter will return `0`. However, typing `(0)` will cause an Error because `0` is not a function.\n\n*Challenge: Implement this in 2 different ways using `if` and `cond`!*\n",
+   "statement": "定义过程 `over-or-under`：它接收数 `num1` 和数 `num2`，按下面的规则返回：\n\n- `num1` 小于 `num2` 时返回 -1\n- `num1` 等于 `num2` 时返回 0\n- `num1` 大于 `num2` 时返回 1\n\n**注意**：请记住，Scheme 里的每一对括号都构成一次函数调用。例如，在 Scheme 解释器里直接输入 `0` 会返回 `0`；但输入 `(0)` 会报错，因为 `0` 不是函数。\n\n*挑战：分别用 `if` 和 `cond` 两种方式实现这道题！*\n",
    "statementEn": "Define a procedure `over-or-under` which takes in a number `num1` and a number `num2` and returns the following:\n\n- -1 if `num1` is less than `num2`\n- 0 if `num1` is equal to `num2`\n- 1 if `num1` is greater than `num2`\n\n**Note:** Remember that every parenthesis in Scheme makes a function call. For example, just typing `0` in the Scheme interpeter will return `0`. However, typing `(0)` will cause an Error because `0` is not a function.\n\n*Challenge: Implement this in 2 different ways using `if` and `cond`!*\n",
    "editable": [
     "lab08.scm"
@@ -31,13 +31,13 @@
   },
   {
    "id": "composed",
-   "title": "Compose",
+   "title": "函数复合",
    "titleEn": "Compose",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nWrite the procedure `composed`, which takes in procedures `f` and `g` and returns a new procedure. This new procedure takes in a number `x` and returns the result of calling `f` on `g` of `x`.\n\n**Note:** Remember to use *Scheme syntax* when calling functions. The form is `(func arg)`, not `func(arg)`.\n",
+   "statement": "编写过程 `composed`：它接收过程 `f` 和 `g`，返回一个新过程；这个新过程接收一个数 `x`，返回先对 `x` 调用 `g`、再对结果调用 `f` 所得的结果。\n\n**注意**：调用函数时记得使用 *Scheme 语法*：形式是 `(func arg)`，不是 `func(arg)`。\n",
    "statementEn": "Write the procedure `composed`, which takes in procedures `f` and `g` and returns a new procedure. This new procedure takes in a number `x` and returns the result of calling `f` on `g` of `x`.\n\n**Note:** Remember to use *Scheme syntax* when calling functions. The form is `(func arg)`, not `func(arg)`.\n",
    "editable": [
     "lab08.scm"
@@ -49,13 +49,13 @@
   },
   {
    "id": "repeat",
-   "title": "Repeat",
+   "title": "重复调用",
    "titleEn": "Repeat",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nWrite the procedure `repeat`, which takes in a procedure `f` and a number `n`, and outputs a new procedure. This new procedure takes in a number `x` and returns the result of calling `f` on `x` a total of `n` times. For example:\n\n```\nscm> (define (square x) (* x x))\nsquare\nscm> ((repeat square 2) 5) ; (square (square 5))\n625\nscm> ((repeat square 3) 3) ; (square (square (square 3)))\n6561\nscm> ((repeat square 1) 7) ; (square 7)\n49\n```\n\n**Hint:** The `composed` function you wrote in the previous problem might be useful.\n",
+   "statement": "编写过程 `repeat`：它接收过程 `f` 和数 `n`，输出一个新过程；这个新过程接收一个数 `x`，返回对 `x` 一共调用 `n` 次 `f` 后的结果。例如：\n\n```\nscm> (define (square x) (* x x))\nsquare\nscm> ((repeat square 2) 5) ; (square (square 5))\n625\nscm> ((repeat square 3) 3) ; (square (square (square 3)))\n6561\nscm> ((repeat square 1) 7) ; (square 7)\n49\n```\n\n**提示**：你在上一题写的 `composed` 函数也许用得上。\n",
    "statementEn": "Write the procedure `repeat`, which takes in a procedure `f` and a number `n`, and outputs a new procedure. This new procedure takes in a number `x` and returns the result of calling `f` on `x` a total of `n` times. For example:\n\n```\nscm> (define (square x) (* x x))\nsquare\nscm> ((repeat square 2) 5) ; (square (square 5))\n625\nscm> ((repeat square 3) 3) ; (square (square (square 3)))\n6561\nscm> ((repeat square 1) 7) ; (square 7)\n49\n```\n\n**Hint:** The `composed` function you wrote in the previous problem might be useful.\n",
    "editable": [
     "lab08.scm"
@@ -67,13 +67,13 @@
   },
   {
    "id": "gcd",
-   "title": "Greatest Common Divisor",
+   "title": "最大公约数",
    "titleEn": "Greatest Common Divisor",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nThe Greatest Common Divisor (GCD) is the largest integer that evenly divides two positive integers.\n\nWrite the procedure `gcd`, which computes the GCD of numbers `a` and `b` using Euclid's algorithm, which recursively uses the fact that the GCD of two values is either of the following:\n\n- the smaller value if it evenly divides the larger value, or\n- the greatest common divisor of the smaller value and the remainder of the larger value divided by the smaller value\n\nIn other words, if `a` is greater than `b` and `a` is not divisible by `b`, then\n\n```\ngcd(a, b) = gcd(b, a % b)  # please note that this is Python syntax\n```\n\nYou may find the provided procedures `min` and `max` helpful. You can also use the built-in `modulo` and `zero?` procedures.\n\n```\nscm> (modulo 10 4)\n2\nscm> (zero? (- 3 3))\n#t\nscm> (zero? 3)\n#f\n```\n",
+   "statement": "最大公约数（GCD）是能同时整除两个正整数的最大整数。\n\n编写过程 `gcd`，用欧几里得算法计算 `a` 和 `b` 的最大公约数。这个算法递归地利用了一个事实：两个数的最大公约数是下面两种情况之一：\n\n- 较小的数——如果它正好整除较大的数；\n- 「较小的数」与「较大的数除以较小的数所得的余数」两者的最大公约数\n\n换句话说，如果 `a` 大于 `b` 且 `a` 不能被 `b` 整除，那么\n\n```\ngcd(a, b) = gcd(b, a % b)  # please note that this is Python syntax\n```\n\n已提供的过程 `min` 和 `max` 可能对你有帮助。你也可以使用内置的 `modulo` 和 `zero?` 过程。\n\n```\nscm> (modulo 10 4)\n2\nscm> (zero? (- 3 3))\n#t\nscm> (zero? 3)\n#f\n```\n",
    "statementEn": "The Greatest Common Divisor (GCD) is the largest integer that evenly divides two positive integers.\n\nWrite the procedure `gcd`, which computes the GCD of numbers `a` and `b` using Euclid's algorithm, which recursively uses the fact that the GCD of two values is either of the following:\n\n- the smaller value if it evenly divides the larger value, or\n- the greatest common divisor of the smaller value and the remainder of the larger value divided by the smaller value\n\nIn other words, if `a` is greater than `b` and `a` is not divisible by `b`, then\n\n```\ngcd(a, b) = gcd(b, a % b)  # please note that this is Python syntax\n```\n\nYou may find the provided procedures `min` and `max` helpful. You can also use the built-in `modulo` and `zero?` procedures.\n\n```\nscm> (modulo 10 4)\n2\nscm> (zero? (- 3 3))\n#t\nscm> (zero? 3)\n#f\n```\n",
    "editable": [
     "lab08.scm"
@@ -85,13 +85,13 @@
   },
   {
    "id": "exp",
-   "title": "Exp",
+   "title": "求幂",
    "titleEn": "Exp",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nWe want to implement the `exp` procedure. So, we write the following recursive procedure:\n\n```\n(define (exp-recursive b n)\n  (if (= n 0)\n      1\n      (* b (exp-recursive b (- n 1)))))\n```\n\nTry to evaluate\n\n```\n(exp-recursive 2 (exp-recursive 2 10))\n```\n\nYou will notice that it will cause a maximum recursion depth error. To fix this, we need to use tail recursion! Implement the `exp` procedure using tail recursion:\n\n```\n(define (exp b n)\n  ;; Computes b^n.\n  ;; b is any number, n must be a non-negative integer.\n  (define (helper n so-far) ;; since b never changes, we can use the b from the outer function\n    ;; YOUR CODE HERE\n  (helper n 1)\n)\n```\n",
+   "statement": "我们想实现 `exp` 过程，于是先写出了下面这个递归过程：\n\n```\n(define (exp-recursive b n)\n  (if (= n 0)\n      1\n      (* b (exp-recursive b (- n 1)))))\n```\n\n试着求值\n\n```\n(exp-recursive 2 (exp-recursive 2 10))\n```\n\n你会发现它会导致最大递归深度错误。要解决这个问题，需要用尾递归！请用尾递归实现 `exp` 过程：\n\n```\n(define (exp b n)\n  ;; Computes b^n.\n  ;; b is any number, n must be a non-negative integer.\n  (define (helper n so-far) ;; since b never changes, we can use the b from the outer function\n    ;; YOUR CODE HERE\n  (helper n 1)\n)\n```\n",
    "statementEn": "We want to implement the `exp` procedure. So, we write the following recursive procedure:\n\n```\n(define (exp-recursive b n)\n  (if (= n 0)\n      1\n      (* b (exp-recursive b (- n 1)))))\n```\n\nTry to evaluate\n\n```\n(exp-recursive 2 (exp-recursive 2 10))\n```\n\nYou will notice that it will cause a maximum recursion depth error. To fix this, we need to use tail recursion! Implement the `exp` procedure using tail recursion:\n\n```\n(define (exp b n)\n  ;; Computes b^n.\n  ;; b is any number, n must be a non-negative integer.\n  (define (helper n so-far) ;; since b never changes, we can use the b from the outer function\n    ;; YOUR CODE HERE\n  (helper n 1)\n)\n```\n",
    "editable": [
     "lab08.scm"
@@ -103,13 +103,13 @@
   },
   {
    "id": "swap",
-   "title": "Swap",
+   "title": "两两交换",
    "titleEn": "Swap",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nWrite a tail-recursive function `swap`, which takes in a Scheme list `s` and returns a new Scheme list where every two elements in `s` are swapped.\n",
+   "statement": "编写一个尾递归函数 `swap`：它接收一个 Scheme 列表 `s`，返回一个新的 Scheme 列表，其中 `s` 里的元素每两个一组互相交换了位置。\n",
    "statementEn": "Write a tail-recursive function `swap`, which takes in a Scheme list `s` and returns a new Scheme list where every two elements in `s` are swapped.\n",
    "editable": [
     "lab08.scm"
@@ -121,13 +121,13 @@
   },
   {
    "id": "make_adder",
-   "title": "Make Adder",
+   "title": "构造加法器",
    "titleEn": "Make Adder",
    "kind": "function",
    "languages": [
     "scheme"
    ],
-   "statement": "> 中文翻译还没做好，下面是官方英文原文。\n\nWrite a procedure `make-adder` that takes a number `num` as input and returns a new procedure. This returned procedure should accept another number `inc` and return the sum of `num` and `inc`.\n\n**Hint**: To return a procedure, you can either return a `lambda` expression or `define` another nested procedure.\n\n**Note**: `define` does not return a function, but `lambda` does.\n\n**Hint**: Scheme will automatically return the last clause in your procedure.\n\nYou can find documentation on the syntax of `lambda` expressions in [the 61A scheme specification!](https://cs61a.org/articles/scheme-spec/index.html#lambda)\n",
+   "statement": "编写过程 `make-adder`：它接收一个数 `num` 作为输入，返回一个新过程；返回的这个过程应接受另一个数 `inc`，并返回 `num` 与 `inc` 的和。\n\n**提示**：要返回一个过程，可以返回一个 `lambda` 表达式，也可以用 `define` 定义一个嵌套过程。\n\n**注意**：`define` 不返回函数，`lambda` 才会返回函数。\n\n**提示**：Scheme 会自动返回过程里的最后一个子句。\n\n`lambda` 表达式的语法文档可以在 [61A Scheme 规范](https://cs61a.org/articles/scheme-spec/index.html#lambda) 里找到！\n",
    "statementEn": "Write a procedure `make-adder` that takes a number `num` as input and returns a new procedure. This returned procedure should accept another number `inc` and return the sum of `num` and `inc`.\n\n**Hint**: To return a procedure, you can either return a `lambda` expression or `define` another nested procedure.\n\n**Note**: `define` does not return a function, but `lambda` does.\n\n**Hint**: Scheme will automatically return the last clause in your procedure.\n\nYou can find documentation on the syntax of `lambda` expressions in [the 61A scheme specification!](https://cs61a.org/articles/scheme-spec/index.html#lambda)\n",
    "editable": [
     "lab08.scm"

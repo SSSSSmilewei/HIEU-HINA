@@ -1,0 +1,168 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-478a",
+  "title": "Initial Bet",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/478/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n有五个人正在玩一个名为“Generosity”的游戏。每个人作为初始下注，给出一些非零数量的硬币 $b$。所有玩家各自下注 $b$ 枚硬币后，会重复若干次如下操作：将一个硬币从某个玩家传递给另一个玩家。\n\n给定每个玩家在游戏结束时拥有的硬币数量，请你编写程序确定初始下注 $b$ 的大小，或者判断是否存在某个正整数 $b$ 使得游戏可以达到给定状态。如果不存在这样的 $b$，则输出“-1”。\n\n### 输入格式\n\n输入包含一行，五个整数，分别表示五个玩家在游戏结束时各自拥有的硬币数量。\n\n### 输出格式\n\n输出一行，包含一个正整数 $b$，表示每个玩家初始下注的硬币数。如果不存在这样的 $b$，输出“-1”。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 5 4 0 4\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n4 5 9 2 1\n\n输出：\n-1\n```\n\n### 说明/提示\n\n在第一个样例中，可以通过以下操作达到目标状态：\n\n1. 第四个玩家向第二个玩家传递一个硬币；\n2. 第四个玩家向第五个玩家传递一个硬币；\n3. 第一个玩家向第三个玩家传递一个硬币；\n4. 第四个玩家向第二个玩家传递一个硬币。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 5 4 0 4",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "4 5 9 2 1",
+        "output": "-1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "There are five people playing a game called \"Generosity\". Each person gives some non-zero number of coins b as an initial bet. After all players make their bets of b coins, the following operation is repeated for several times: a coin is passed from one player to some other player.\n\nYour task is to write a program that can, given the number of coins each player has at the end of the game, determine the size b of the initial bet or find out that such outcome of the game cannot be obtained for any positive number of coins b in the initial bet.\n\n### Input\n\nThe input consists of a single line containing five integers c1, c2, c3, c4 and c5 — the number of coins that the first, second, third, fourth and fifth players respectively have at the end of the game (0 ≤ c1, c2, c3, c4, c5 ≤ 100).\n\n### Output\n\nPrint the only line containing a single positive integer b — the number of coins in the initial bet of each player. If there is no such value of b, then print the only value \"-1\" (quotes for clarity).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 5 4 0 4\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n4 5 9 2 1\n\nOutput:\n-1\n```\n\n### Note\n\nIn the first sample the following sequence of operations is possible:\n\n1. One coin is passed from the fourth player to the second player;\n2. One coin is passed from the fourth player to the fifth player;\n3. One coin is passed from the first player to the third player;\n4. One coin is passed from the fourth player to the second player.\n"
+}

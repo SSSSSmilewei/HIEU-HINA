@@ -1,0 +1,239 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-935a",
+  "title": "Fafa and his Company",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/935/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nFafa 拥有一家从事大型项目的公司。Fafa 的公司有 $n$ 名员工。每当公司有新项目开始时，Fafa 都需要将该项目的任务分配给所有员工。\n\nFafa 觉得每次都这样做非常累。因此，他决定从公司中选出最优秀的 $l$ 名员工作为团队负责人。每当有新项目时，Fafa 只需将任务分配给这些团队负责人，每位团队负责人负责一定数量的员工，并将任务分配给他们。为了让团队负责人之间分工公平，每位负责人应负责相同数量的员工。此外，每位非团队负责人的员工必须且仅能被一位团队负责人负责，且任何团队负责人都不能负责其他团队负责人。\n\n给定员工总数 $n$，请计算 Fafa 可以选择多少种不同的团队负责人数量 $l$，使得员工能够被均匀地分配给负责人。\n\n### 输入格式\n\n输入包含一行，一个正整数 $n$（$2 \\leq n \\leq 10^{5}$），表示 Fafa 公司中的员工总数。\n\n### 输出格式\n\n输出一个整数，表示满足条件的团队负责人数量 $l$ 的方案数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n10\n\n输出：\n3\n```\n\n### 说明/提示\n\n在第二个样例中，Fafa 有 3 种选择方式：\n\n- 选择 $1$ 名员工作为团队负责人，剩下 $9$ 名员工由他负责。\n- 选择 $2$ 名员工作为团队负责人，每人负责 $4$ 名员工。\n- 选择 $5$ 名员工作为团队负责人，每人负责 $1$ 名员工。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "10",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "Fafa owns a company that works on huge projects. There are n employees in Fafa's company. Whenever the company has a new project to start working on, Fafa has to divide the tasks of this project among all the employees.\n\nFafa finds doing this every time is very tiring for him. So, he decided to choose the best l employees in his company as team leaders. Whenever there is a new project, Fafa will divide the tasks among only the team leaders and each team leader will be responsible of some positive number of employees to give them the tasks. To make this process fair for the team leaders, each one of them should be responsible for the same number of employees. Moreover, every employee, who is not a team leader, has to be under the responsibility of exactly one team leader, and no team leader is responsible for another team leader.\n\nGiven the number of employees n, find in how many ways Fafa could choose the number of team leaders l in such a way that it is possible to divide employees between them evenly.\n\n### Input\n\nThe input consists of a single line containing a positive integer n (2 ≤ n ≤ 105) — the number of employees in Fafa's company.\n\n### Output\n\nPrint a single integer representing the answer to the problem.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n10\n\nOutput:\n3\n```\n\n### Note\n\nIn the second sample Fafa has 3 ways:\n\n- choose only 1 employee as a team leader with 9 employees under his responsibility.\n- choose 2 employees as team leaders with 4 employees under the responsibility of each of them.\n- choose 5 employees as team leaders with 1 employee under the responsibility of each of them.\n"
+}

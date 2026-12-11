@@ -1,0 +1,180 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-327a",
+  "title": "Flipping Game",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/327/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nIahub 感到无聊，所以他发明了一个在纸上玩的游戏。\n\n他写下了 $n$ 个整数 $a_{1}, a_{2}, ..., a_{n}$。这些整数中的每一个都只能是 $0$ 或 $1$。他允许进行且只能进行一次操作：任选两个下标 $i$ 和 $j$（$1 \\leq i \\leq j \\leq n$），将区间 $[i, j]$ 内的所有 $a_{k}$ 的值翻转（即满足 $i \\leq k \\leq j$）。把 $x$ 的值翻转，就是执行 $x = 1 - x$ 操作。\n\n游戏的目标是在恰好进行一次操作后，使序列中 $1$ 的数量最大。请编程求出 Iahub 这个小游戏的最优答案。\n\n### 输入格式\n\n输入的第一行为一个整数 $n$（$1 \\leq n \\leq 100$）。输入的第二行为 $n$ 个整数 $a_{1}, a_{2}, ..., a_{n}$，保证每个值都是 $0$ 或 $1$。\n\n### 输出格式\n\n输出能够获得的最多 $1$ 的数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n1 0 0 1 0\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n4\n1 0 0 1\n\n输出：\n4\n```\n\n### 说明/提示\n\n在第一个样例中，可以翻转第 $2$ 到第 $5$ 个数（$i=2, j=5$）。翻转后，序列变为：\\[1 \\ 1 \\ 1 \\ 0 \\ 1\\]。所以，序列中有 $4$ 个 $1$。无法使整个序列都变为 $1$。\n\n在第二个样例中，只需要翻转第 $2$ 和第 $3$ 个数（$i=2, j=3$），就可以使所有数字都变成 $1$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\n1 0 0 1 0",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "4\n1 0 0 1",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "dp",
+    "implementation"
+  ],
+  "statementEn": "Iahub got bored, so he invented a game to be played on paper.\n\nHe writes n integers a1, a2, ..., an. Each of those integers can be either 0 or 1. He's allowed to do exactly one move: he chooses two indices i and j (1 ≤ i ≤ j ≤ n) and flips all values ak for which their positions are in range [i, j] (that is i ≤ k ≤ j). Flip the value of x means to apply operation x = 1 - x.\n\nThe goal of the game is that after exactly one move to obtain the maximum number of ones. Write a program to solve the little game of Iahub.\n\n### Input\n\nThe first line of the input contains an integer n (1 ≤ n ≤ 100). In the second line of the input there are n integers: a1, a2, ..., an. It is guaranteed that each of those n values is either 0 or 1.\n\n### Output\n\nPrint an integer — the maximal number of 1s that can be obtained after exactly one move.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n1 0 0 1 0\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n4\n1 0 0 1\n\nOutput:\n4\n```\n\n### Note\n\nIn the first case, flip the segment from 2 to 5 (i = 2, j = 5). That flip changes the sequence, it becomes: [1 1 1 0 1]. So, it contains four ones. There is no way to make the whole sequence equal to [1 1 1 1 1].\n\nIn the second case, flipping only the second and the third element (i = 2, j = 3) will turn all numbers into 1.\n"
+}

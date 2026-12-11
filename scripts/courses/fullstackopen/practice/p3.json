@@ -1,0 +1,44 @@
+{
+  "fso-3a": [
+    {
+      "id": "fso-p3a-1",
+      "type": "choice",
+      "prompt": "官方正文「REST」一节用 HTTP 动词对应资源操作。REST 风格里删除一个资源（比如删除一条笔记）应该用哪个 HTTP 方法？",
+      "options": ["GET", "POST", "PUT", "DELETE"],
+      "answer": 3,
+      "explain": "REST 的常见约定：GET 读、POST 建、PUT 改、DELETE 删。正文删除资源的实现用的就是 router.delete。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p3a-2",
+      "type": "code",
+      "lang": "javascript",
+      "title": "解析 JSON 联系人",
+      "prompt": "输入一行 JSON 对象，形如 {\"name\":\"Ada\",\"phone\":\"040-123456\"}。用 JSON.parse 解析后分两行输出：第一行姓名，第二行电话。",
+      "starter": "const person = JSON.parse(input);\n",
+      "tests": [
+        { "name": "Ada", "stdin": "{\"name\":\"Ada\",\"phone\":\"040-123456\"}", "stdout": "Ada\n040-123456" },
+        { "name": "Grace", "stdin": "{\"name\":\"Grace\",\"phone\":\"555\"}", "stdout": "Grace\n555" }
+      ],
+      "solution": "const person = JSON.parse(input);\nconsole.log(person.name);\nconsole.log(person.phone);\n",
+      "hint": "解析得到的对象用点号访问属性，console.log 每次输出一行。",
+      "origin": "review"
+    }
+  ],
+  "fso-3b": [
+    {
+      "id": "fso-p3b-1",
+      "type": "choice",
+      "prompt": "官方正文「同源策略和 CORS」一节。浏览器判断两个地址「同源」，要求哪些部分完全一致？",
+      "options": [
+        "IP 地址、协议、路径",
+        "协议、域名、端口",
+        "域名、路径、端口",
+        "协议、域名、路径"
+      ],
+      "answer": 1,
+      "explain": "同源 = 协议（如 https）+ 域名 + 端口三者都相同；路径不同不算跨域。跨源请求默认被浏览器拦截，要靠 CORS 头放行。",
+      "origin": "official"
+    }
+  ]
+}
