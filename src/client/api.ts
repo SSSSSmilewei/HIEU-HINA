@@ -10,6 +10,16 @@ export class ApiError extends Error {
   }
 }
 
+/*
+ * 登录过期（服务器回 401）统一处理：改密码被踢、会话到期以后，不让每张卡片各自报「请先登录」，
+ * 而是通知 App 清掉登录状态、带着原地址去登录页（评审 P1-9）。登录接口自己的 401（密码错）不算。
+ */
+const unauthorizedListeners = new Set<() => void>();
+export function onUnauthorized(fn: () => void): () => void {
+  unauthorizedListeners.add(fn);
+  return () => unauthorizedListeners.delete(fn);
+}
+
 export async function api<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   let res: Response;
   try {
@@ -30,6 +40,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     data = null;
   }
   if (!res.ok) {
+    if (res.status === 401 && !path.startsWith("/api/auth/")) for (const fn of unauthorizedListeners) fn();
     const d = (data ?? {}) as { error?: string; issues?: string[] };
     const msg = d.error ?? (res.status >= 500 ? "服务器出了点问题，稍后再试" : `请求失败（${res.status}）`);
     throw new ApiError(msg, res.status, data as Record<string, unknown>);

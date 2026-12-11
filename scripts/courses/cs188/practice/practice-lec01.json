@@ -1,0 +1,67 @@
+{
+ "lec01": [
+  {
+   "id": "lec01-1",
+   "type": "choice",
+   "title": "PEAS 四要素",
+   "prompt": "讲义用 **PEAS** 描述来定义任务环境。PEAS 四个字母分别代表什么？",
+   "options": [
+    "性能度量（Performance Measure）、环境（Environment）、执行器（Actuators）、传感器（Sensors）",
+    "偏好（Preferences）、目标（Goals）、动作（Actions）、状态（States）",
+    "规划（Planning）、评估（Evaluation）、学习（Learning）、推理（Reasoning）",
+    "概率（Probability）、期望（Expectation）、效用（Utility）、策略（Strategy）"
+   ],
+   "answer": 0,
+   "explain": "PEAS = **P**erformance Measure 性能度量、**E**nvironment 环境、**A**ctuators 执行器、**S**ensors 传感器。性能度量描述智能体试图提升的效用；环境概括它在哪里活动、什么会影响它；执行器与传感器是它作用于环境、并从环境接收信息的手段。其余选项看着像 AI 课的词，但不是 PEAS。",
+   "origin": "review"
+  },
+  {
+   "id": "lec01-2",
+   "type": "choice",
+   "title": "环境类型",
+   "prompt": "关于讲义对环境类型的划分，下列说法正确的是：",
+   "options": [
+    "在部分可观察环境中，智能体没有完整的状态信息，必须对世界的状态维持一个内部估计",
+    "在确定性环境中，同一状态执行同一动作可能以不同概率产生多个结果",
+    "静态环境会随着智能体与它的交互而不断变化",
+    "在多智能体环境中，智能体应尽量让自己的行动完全可预测"
+   ],
+   "answer": 0,
+   "explain": "部分可观察 ⇒ 需要内部估计，正确。B 描述的是随机（stochastic）环境；C 描述的是动态（dynamic）环境；D 恰恰说反了：多智能体环境里智能体可能需要**随机化**动作，以免被别的智能体「预测」到。",
+   "origin": "review"
+  },
+  {
+   "id": "lec01-3",
+   "type": "choice",
+   "title": "反射型 vs 规划型",
+   "prompt": "反射型智能体与规划型智能体的关键区别是：",
+   "options": [
+    "反射型只根据世界的当前状态选动作；规划型维护世界模型，能先模拟各种动作的后果再挑最好的",
+    "反射型总是能更快返回最优规划，所以通常表现更好",
+    "规划型智能体不使用传感器，只靠内部模型",
+    "反射型智能体会仔细掂量每个动作的长期后果"
+   ],
+   "answer": 0,
+   "explain": "讲义 1.1：反射型智能体不思考动作后果，只看当前状态；规划型智能体维护世界模型并据此模拟动作、推断假想后果，再选最好的一个——这正是人「向前想」的做法。B 错（反射型恰恰通常表现更差）；C、D 与定义相反。",
+   "origin": "review"
+  },
+  {
+   "id": "lec01-4",
+   "type": "text",
+   "title": "理性的含义",
+   "prompt": "按讲义的说法，智能体的**理性**（rationality）意味着它追求最大化什么？（填一个词，中英文均可）",
+   "answer": [
+    "期望效用",
+    "效用",
+    "期望的效用",
+    "最大化期望效用",
+    "expected utility",
+    "期望效用（expected utility）",
+    "期望效用(expected utility)",
+    "期望效用 (expected utility)"
+   ],
+   "explain": "理性的智能体寻求**最大化自己的期望效用**（expected utility）：在给定目标或偏好下，选期望结果最好的动作序列。",
+   "origin": "review"
+  }
+ ]
+}

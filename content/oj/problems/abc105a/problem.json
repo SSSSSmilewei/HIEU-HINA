@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc105a",
+  "title": "AtCoder Crackers",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc105/tasks/abc105_a",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n高桥君打算将 $N$ 枚 AtCoder 煎饼尽可能公平地分给 $K$ 位 AtCoder 参赛者。请你求出在分完所有煎饼的情况下，最多和最少获得煎饼的人之间所获得煎饼数量的差（绝对值）的最小值。\n\n### 输入格式\n\n输入从标准输入按以下格式给出。\n\n> $N$ $K$\n\n### 输出格式\n\n请输出最多和最少获得煎饼的人之间所获得煎饼数量的差（绝对值）的最小值。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n7 3\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n100 10\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n1 1\n\n输出：\n0\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $1 \\leq N, K \\leq 100$\n- 输入均为整数\n\n## 样例解释 1\n\n如果将 $3$ 枚煎饼分给 $3$ 个人，每人分别分到 $2,2,3$ 枚 AtCoder 煎饼时，最多和最少获得煎饼的人之间的差（绝对值）为 $1$。\n\n## 样例解释 2\n\n可以做到完全平均分配。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "100 10",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "1 1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "7 3",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Takahashi has decided to distribute N AtCoder Crackers to K users of as evenly as possible. When all the crackers are distributed, find the minimum $possible (absolute) difference$ between the largest number of crackers received by a user and the smallest number received by a user.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\n\n### Output\n\nPrint the minimum $possible (absolute) difference$ between the largest number of crackers received by a user and the smallest number received by a user.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n7 3\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n100 10\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n1 1\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N$,$K \\leq 100$\n* All values in input are integers.\n"
+}

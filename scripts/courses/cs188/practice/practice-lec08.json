@@ -1,0 +1,60 @@
+{
+ "lec08": [
+  {
+   "id": "disc03-expectimax-root",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 3 第 1(c) 题。把第 7 讲练手题里那棵博弈树的三个极小化节点换成机会节点：每个机会节点从自己的三片叶子中等概率（各 1/3）随机选一个，根节点仍是极大化层。叶子取值从左到右仍为 (10, 8, 3)、(2, 15, 7)、(6, 5, 4)。根节点的期望极大（expectimax）值是多少？",
+   "options": ["4", "7", "8", "60/9（约 6.67）"],
+   "answer": 2,
+   "explain": "三个机会节点的期望值分别为 (10+8+3)/3 = 7、(2+15+7)/3 = 8、(6+5+4)/3 = 5；根节点取最大值 max(7, 8, 5) = 8。注意期望极大不是把所有叶子一起平均。",
+   "origin": "official"
+  },
+  {
+   "id": "disc03-expectimax-noprune",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 3 第 1(d) 题。对上题的期望极大树，为什么一般不能像极大极小那样做 α-β 剪枝？",
+   "options": [
+    "机会节点计算的是所有子节点的加权平均，任何一片尚未访问的叶子都可能取到极大或极小的值，从而改变期望值",
+    "期望极大的时间复杂度已经是多项式的，没有必要剪枝",
+    "机会节点没有子节点，剪枝无从谈起",
+    "剪枝会破坏转移函数的马尔可夫性"
+   ],
+   "answer": 0,
+   "explain": "极小化节点算 min 时，看到一部分子节点就可能确定「继续算也不可能改变根的选择」，于是可以提前停止；而期望值依赖所有子节点的加权和，单独一个叶子就能把期望值拉高或拉低任意多。只有当我们对叶子取值有已知的有限上界时，才有可能对机会节点剪枝。",
+   "origin": "official"
+  },
+  {
+   "id": "multi-agent-tuple",
+   "type": "choice",
+   "prompt": "一般博弈（非零和）：三个智能体 A、B、C 分别控制相邻的三层（A 控制根）。叶子上的效用是元组 (A 的效用, B 的效用, C 的效用)，每个智能体在它控制的节点上只最大化自己那一维。树的结构与叶子从左到右为：A 的左分支下 B₁ 的两个 C 节点分别有叶子 (3, 1, 4)、(1, 3, 9) 和 (2, 4, 0)、(5, 2, 6)；A 的右分支下 B₂ 的两个 C 节点分别有叶子 (4, 2, 8)、(2, 5, 3) 和 (0, 7, 5)、(3, 0, 2)。根节点处选中的效用元组是什么？",
+   "options": ["(1, 3, 9)", "(4, 2, 8)", "(0, 7, 5)", "(5, 2, 6)"],
+   "answer": 0,
+   "explain": "自底向上：C 层只看第 3 维——四个 C 节点分别选中 (1, 3, 9)、(5, 2, 6)、(4, 2, 8)、(0, 7, 5)；B 层只看第 2 维——B₁ 在 (1,3,9) 与 (5,2,6) 中选 3，得 (1,3,9)，B₂ 在 (4,2,8) 与 (0,7,5) 中选 7，得 (0,7,5)；A 层只看第 1 维——1 > 0，选 (1, 3, 9)。",
+   "origin": "review"
+  },
+  {
+   "id": "uct-ucb-value",
+   "type": "text",
+   "prompt": "在蒙特卡洛树搜索（MCTS）中，某节点 n 已进行 N(n) = 4 次模拟（rollout），获胜次数 U(n) = 1；它的父节点共进行了 N(PARENT(n)) = 100 次模拟。取探索参数 C = 1。该节点的 UCB1 值是多少？（可以写表达式，也可以给小数，结果四舍五入保留两位小数。）",
+   "answer": ["1.32", "0.25 + sqrt(ln(100)/4)", "0.25+sqrt(ln(100)/4)", "0.25 + √(ln(100)/4)"],
+   "explain": "UCB1(n) = U(n)/N(n) + C×sqrt(ln N(PARENT(n)) / N(n)) = 1/4 + 1×sqrt(ln 100 / 4) = 0.25 + 1.073 ≈ 1.32。第一项是「有前景」的程度，第二项是不确定度（探索项）：模拟次数越少的节点，第二项越大。",
+   "origin": "review"
+  },
+  {
+   "id": "expectimax-code",
+   "type": "code",
+   "lang": "python",
+   "title": "期望极大",
+   "prompt": "实现函数 expectimax(node, maximizing)：叶子节点是整数，内部节点是一个列表，列表元素是它的子节点；maximizing 为 True 的层是极大化层（取子节点值的最大值），为 False 的层是机会节点（所有子节点等概率出现，取平均值），根节点为极大化层。函数返回该节点的期望极大值。",
+   "starter": "def expectimax(node, maximizing=True):\n    \"\"\"叶子节点是整数；内部节点是一个列表，元素为它的子节点。\n\n    maximizing 为 True 的层取子节点值的最大值；\n    为 False 的层是机会节点：所有子节点等概率出现，取平均值。\n    根节点为极大化层。\n    \"\"\"\n    if isinstance(node, int):\n        return node\n    values = [expectimax(______, ______) for child in node]\n    return ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {"name": "讨论课 3 的博弈树（机会节点等概率）", "stdin": "expectimax([[10, 8, 3], [2, 15, 7], [6, 5, 4]])\n", "stdout": "8.0\n"},
+    {"name": "两层小树", "stdin": "expectimax([[1, 5], [2, 7]])\n", "stdout": "4.5\n"},
+    {"name": "单个叶子", "stdin": "expectimax(9)\n", "stdout": "9\n"}
+   ],
+   "solution": "def expectimax(node, maximizing=True):\n    if isinstance(node, int):\n        return node\n    values = [expectimax(child, not maximizing) for child in node]\n    return max(values) if maximizing else sum(values) / len(values)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "机会节点这一层的值 = 所有子节点值的平均（等概率时就是算术平均）；极大化层照旧取 max。",
+   "origin": "review"
+  }
+ ]
+}

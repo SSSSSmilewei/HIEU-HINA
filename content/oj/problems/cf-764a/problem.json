@@ -1,0 +1,240 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-764a",
+  "title": "Taymyr is calling you",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/764/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n杜吉科夫同志正忙着为季莫费的生日挑选艺术家，并且不断接到来自泰梅尔的伊利亚-阿尔卑尼斯特的电话。\n\n伊利亚-阿尔卑尼斯特每隔 $n$ 分钟打一次电话，即在第 $n$、$2n$、$3n$ 分钟等。艺术家每隔 $m$ 分钟到来，即在第 $m$、$2m$、$3m$ 分钟等。一天共有 $z$ 分钟，即这一天包括第 $1,2, \\ldots, z$ 分钟。你需要杀死多少名艺术家，才能保证在伊利亚打电话时屋里没有艺术家？已知每次接电话和与艺术家交谈都恰好持续一分钟。\n\n### 输入格式\n\n一行包含三个整数 $n$、$m$ 和 $z$（$1 \\leq n, m, z \\leq 10^{4}$）。\n\n### 输出格式\n\n输出一个整数，表示至少需要杀死的艺术家人数，以避免在伊利亚打电话时房间里有艺术家。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1 10\n\n输出：\n10\n```\n\n**样例 2**\n\n```text\n输入：\n1 2 5\n\n输出：\n2\n```\n\n**样例 3**\n\n```text\n输入：\n2 3 9\n\n输出：\n1\n```\n\n### 说明/提示\n\n泰梅尔是俄罗斯北部的一个地方。\n\n在第一个样例中，艺术家和电话都是每分钟一次，所以我们需要全部杀掉。\n\n在第二个样例中，我们需要杀掉在第 2 分钟和第 4 分钟到来的艺术家。\n\n在第三个样例中，只需杀掉在第 6 分钟到来的那位艺术家。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1 10",
+        "output": "10",
+        "hidden": false
+      },
+      {
+        "input": "1 2 5",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "2 3 9",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 255,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Comrade Dujikov is busy choosing artists for Timofey's birthday and is recieving calls from Taymyr from Ilia-alpinist.\n\nIlia-alpinist calls every n minutes, i.e. in minutes n, 2n, 3n and so on. Artists come to the comrade every m minutes, i.e. in minutes m, 2m, 3m and so on. The day is z minutes long, i.e. the day consists of minutes 1, 2, ..., z. How many artists should be killed so that there are no artists in the room when Ilia calls? Consider that a call and a talk with an artist take exactly one minute.\n\n### Input\n\nThe only string contains three integers — n, m and z (1 ≤ n, m, z ≤ 104).\n\n### Output\n\nPrint single integer — the minimum number of artists that should be killed so that there are no artists in the room when Ilia calls.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1 10\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n1 2 5\n\nOutput:\n2\n```\n\n**Example 3**\n\n```text\nInput:\n2 3 9\n\nOutput:\n1\n```\n\n### Note\n\nTaymyr is a place in the north of Russia.\n\nIn the first test the artists come each minute, as well as the calls, so we need to kill all of them.\n\nIn the second test we need to kill artists which come on the second and the fourth minutes.\n\nIn the third test — only the artist which comes on the sixth minute.\n"
+}

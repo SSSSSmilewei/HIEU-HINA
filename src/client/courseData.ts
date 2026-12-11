@@ -124,16 +124,19 @@ export function useCourse(slug: string) {
   );
 
   const setStatus = useCallback(
-    async (status: EnrollStatus, current?: EnrollStatus) => {
-      if (needLogin()) return;
-      if (status === "paused" && !(await confirm({ title: "暂停这门课？", body: "进度会保留。", ok: "暂停" }))) return;
-      if (status === "dropped" && !(await confirm({ title: "移出我的课程？", ok: "移出" }))) return;
+    /** 成功返回 true（「开始学习」要等加入成功再进课程） */
+    async (status: EnrollStatus, current?: EnrollStatus): Promise<boolean> => {
+      if (needLogin()) return false;
+      if (status === "paused" && !(await confirm({ title: "暂停这门课？", body: "进度会保留。", ok: "暂停" }))) return false;
+      if (status === "dropped" && !(await confirm({ title: "移出我的课程？", ok: "移出" }))) return false;
       try {
         await api(`${key}/enrollment`, { method: "PUT", body: { status } });
-        toast(status === "active" ? (current === "paused" ? "继续学" : "已加入") : status === "done" ? "已标记学完" : status === "paused" ? "已暂停" : "已移出");
+        toast(status === "active" ? (current === "paused" ? "继续学" : "已加入我的课程") : status === "done" ? "已标记学完" : status === "paused" ? "已暂停" : "已移出");
         refreshLearning();
+        return true;
       } catch (e) {
         toast((e as Error).message, "error");
+        return false;
       }
     },
     [key, needLogin, confirm, toast],

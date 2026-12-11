@@ -1,0 +1,228 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-994a",
+  "title": "Fingerprints",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/994/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n## 题目背景\n\n你被关了起来，为了逃脱，你必须要有正确的密码。\n\n\n给出  $1$  个长度为  $n$  的密码序列和  $1$  个长度为  $m$  的指纹序列。求出密码序列中最长的子序列，满足子序列中的数都在指纹序列中出现。\n\n### 输入格式\n\n第  $1$  行，有  $2$  个整数，分别为密码序列的长度  $n$  和指纹序列的长度  $m$ 。\n\n（数据范围： $1 \\leqslant n,\\ m \\leqslant 10$ ）\n\n第  $2$  行，有  $n$  个整数，表示密码序列的元素  $x_i$ 。\n\n第  $3$  行，有  $m$  个整数，表示指纹序列的元素  $y_i$ 。\n\n（数据范围： $0 \\leqslant x_i,\\ y_i \\leqslant 9$ ）\n\n### 输出格式\n\n仅  $1$  行，有若干个整数，表示满足条件的最长子序列，每两个数间以单个空格隔开。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n7 3\n3 5 7 1 6 2 8\n1 2 7\n\n输出：\n7 1 2\n```\n\n**样例 2**\n\n```text\n输入：\n4 4\n3 4 1 0\n0 1 7 9\n\n输出：\n1 0\n```\n\n### 说明/提示\n\n- 第  $1$  组样例的解释：\n\n因为指纹序列是  $\\{1,\\ 2,\\ 7\\}$ ，所以密码序列中只有  $7$ ， $2$ ， $1$  是满足条件的，其余的元素都没用。因此输出最长的子序列  $\\{7,\\ 2,\\ 1\\}$ 。\n\n- 第  $2$  组样例的解释：\n\n因为指纹序列是  $\\{0,\\ 1,\\ 7,\\ 9\\}$ ，所以密码序列中  $3$  和  $4$  是没用的，只有  $1$  和  $0$  满足条件。因此输出最长的子序列  $\\{1,\\ 0\\}$ 。\n\n感谢@Sooke 提供翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "7 3\n3 5 7 1 6 2 8\n1 2 7",
+        "output": "7 1 2",
+        "hidden": false
+      },
+      {
+        "input": "4 4\n3 4 1 0\n0 1 7 9",
+        "output": "1 0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "## Problem Statement\n\nYou are locked in a room with a door that has a keypad with 10 keys corresponding to digits from 0 to 9. To escape from the room, you need to enter a correct code. You also have a sequence of digits.\n\nSome keys on the keypad have fingerprints. You believe the correct code is the longest not necessarily contiguous subsequence of the sequence you have that only contains digits with fingerprints on the corresponding keys. Find such code.\n\n### Input\n\nThe first line contains two integers $n$ and $m$ ($1 \\le n, m \\le 10$) representing the number of digits in the sequence you have and the number of keys on the keypad that have fingerprints.\n\nThe next line contains $n$ distinct space-separated integers $x_1, x_2, \\ldots, x_n$ ($0 \\le x_i \\le 9$) representing the sequence.\n\nThe next line contains $m$ distinct space-separated integers $y_1, y_2, \\ldots, y_m$ ($0 \\le y_i \\le 9$) — the keys with fingerprints.\n\n### Output\n\nIn a single line print a space-separated sequence of integers representing the code. If the resulting sequence is empty, both printing nothing and printing a single line break is acceptable.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n7 3\n3 5 7 1 6 2 8\n1 2 7\n\nOutput:\n7 1 2\n```\n\n**Example 2**\n\n```text\nInput:\n4 4\n3 4 1 0\n0 1 7 9\n\nOutput:\n1 0\n```\n\n### Note\n\nIn the first example, the only digits with fingerprints are $1$, $2$ and $7$. All three of them appear in the sequence you know, $7$ first, then $1$ and then $2$. Therefore the output is 7 1 2. Note that the order is important, and shall be the same as the order in the original sequence.\n\nIn the second example digits $0$, $1$, $7$ and $9$ have fingerprints, however only $0$ and $1$ appear in the original sequence. $1$ appears earlier, so the output is 1 0. Again, the order is important.\n"
+}

@@ -1,0 +1,70 @@
+{
+ "lec10": [
+  {
+   "id": "disc04-value-iteration",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 4 第 1(b) 题。微型二十一点（规则见第 9 讲练手题：状态 0、2、3、4、5 和 Done；抽牌等概率加 2、3、4；停牌得当前总点数；总点数达到 6 或以上效用为 0；γ = 1）。从 V₀ 全为 0 出发做值迭代。V₁ 在状态 0、2、3、4、5 上分别为 0、2、3、4、5。V₂(0) 是多少？",
+   "options": ["0", "2", "3", "10/3"],
+   "answer": 2,
+   "explain": "V₂(0) = max(停牌得 0，抽牌的期望 (V₁(2) + V₁(3) + V₁(4))/3 = (2+3+4)/3 = 3) = 3。顺带一提，V₂ 在五个状态上依次为 3、3、3、4、5，V₃ 之后 V(0) 才变成 10/3。",
+   "origin": "official"
+  },
+  {
+   "id": "disc04-optimal-policy",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 4 第 1(c) 题。接上题：值迭代在 V₄ 已经收敛。微型二十一点的最优策略 π*（按状态 0、2、3、4、5 依次写）是什么？",
+   "options": [
+    "Draw, Draw, Stop, Stop, Stop",
+    "Stop, Stop, Stop, Stop, Stop",
+    "Draw, Draw, Draw, Stop, Stop",
+    "Draw, Stop, Draw, Stop, Draw"
+   ],
+   "answer": 0,
+   "explain": "逐个状态比较停牌与抽牌：状态 0 停牌得 0、抽牌期望 10/3，选抽牌；状态 2 停牌得 2、抽牌期望 (4+5+0)/3 = 3，选抽牌；状态 3 停牌得 3、抽牌期望 (5×1/3 + 0×2/3) = 5/3，选停牌；状态 4、5 抽牌必然爆掉（效用 0），停牌得 4、5，选停牌。",
+   "origin": "official"
+  },
+  {
+   "id": "disc04-policy-evaluation",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 4 第 1(d) 题。接上题的微型二十一点（γ = 1）。从固定策略 π_i 出发做策略评估，π_i 按状态 0、2、3、4、5 依次为 Draw, Stop, Draw, Stop, Draw。解出 V^{π_i} 后，V^{π_i}(5) = 0。这是为什么？",
+   "options": [
+    "π_i 在状态 5 规定抽牌，而总点数已是 5，再抽任何一张牌（2、3、4）都会到 6 分以上直接进入 Done，奖励为 0，之后也没有任何奖励",
+    "状态 5 本身是终止状态，任何策略都无法给它赋值",
+    "策略评估把所有状态的值都初始化为 0 并且从不更新",
+    "γ = 1 的折扣把状态 5 的奖励全部折扣成了 0"
+   ],
+   "answer": 0,
+   "explain": "从 5 抽牌：抽到 2、3、4 都使总点数 ≥ 6，游戏以效用 0 结束，即 V^{π_i}(5) = 1×(0 + V^{π_i}(Done)) = 0。若在 5 停牌本可拿 5 分，但 π_i 偏偏规定抽牌，这正是它在策略改进一步会被改成 Stop 的原因之一。",
+   "origin": "official"
+  },
+  {
+   "id": "disc04-policy-improvement",
+   "type": "text",
+   "prompt": "改编自官方讨论课 4 第 1(d) 题。接上题：对策略 π_i（按状态 0、2、3、4、5 依次为 Draw, Stop, Draw, Stop, Draw）完成策略评估后，再做一步策略改进。π_{i+1} 是什么？（按状态 0、2、3、4、5 依次写出行动，行动名用 Draw / Stop，用逗号或空格分隔。）",
+   "answer": [
+    "Draw, Stop, Stop, Stop, Stop",
+    "Draw Stop Stop Stop Stop",
+    "Draw、Stop、Stop、Stop、Stop"
+   ],
+   "explain": "策略评估得 V^{π_i} 按状态 0、2、3、4、5 依次为 2、2、0、4、0。逐状态比较：状态 0 停牌得 0、抽牌期望 (2+0+4)/3 = 2，选 Draw；状态 2 停牌得 2、抽牌期望 (4+0+0)/3 = 4/3，选 Stop；状态 3 停牌得 3、抽牌期望 0，选 Stop；状态 4 停牌得 4，选 Stop；状态 5 停牌得 5、抽牌期望 0，选 Stop。",
+   "origin": "official"
+  },
+  {
+   "id": "racecar-value-iteration-code",
+   "type": "code",
+   "lang": "python",
+   "title": "赛车 MDP 值迭代",
+   "prompt": "教科书 4.1 节的赛车 MDP：S = {cool, warm, overheated}，动作 slow / fast，折扣因子 γ = 0.8；overheated 是终止状态，没有出边。转移与奖励：cool 上 slow 以概率 1 到 cool、奖励 1；cool 上 fast 各以 0.5 到 cool / warm、奖励 2；warm 上 slow 各以 0.5 到 cool / warm、奖励 1；warm 上 fast 以概率 1 到 overheated、奖励 −10。实现函数 racecar_values(k)：跑 k 轮值迭代（V₀ 全为 0），返回元组 (V_k(cool), V_k(warm), V_k(overheated))，每个值用 round(x, 2) 保留两位小数。转移表已在代码里给出，你只需要补上每轮的更新规则。",
+   "starter": "# 赛车 MDP（教科书 4.1 节）：S = ['cool', 'warm', 'overheated']，动作 slow / fast，gamma = 0.8\n# TRANSITIONS[(s, a)] = [(转移概率, 后继状态, 奖励), ...]；终止状态 overheated 没有出边\nTRANSITIONS = {\n    ('cool', 'slow'): [(1.0, 'cool', 1)],\n    ('warm', 'slow'): [(0.5, 'cool', 1), (0.5, 'warm', 1)],\n    ('cool', 'fast'): [(0.5, 'cool', 2), (0.5, 'warm', 2)],\n    ('warm', 'fast'): [(1.0, 'overheated', -10)],\n    ('overheated', 'slow'): [],\n    ('overheated', 'fast'): [],\n}\nSTATES = ['cool', 'warm', 'overheated']\nACTIONS = ['slow', 'fast']\nGAMMA = 0.8\n\ndef racecar_values(k):\n    \"\"\"跑 k 轮值迭代，返回 (V_k(cool), V_k(warm), V_k(overheated))，每个值 round(x, 2)。\"\"\"\n    V = {s: 0 for s in STATES}\n    for _ in range(k):\n        new_V = {}\n        for s in STATES:\n            q_values = []\n            for a in ACTIONS:\n                q = sum(p * (r + GAMMA * V[s2]) for p, s2, r in TRANSITIONS[(s, a)])\n                q_values.append(q)\n            new_V[s] = ______\n        V = new_V\n    return tuple(round(V[s], 2) for s in STATES)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {"name": "第 0 轮", "stdin": "racecar_values(0)\n", "stdout": "(0, 0, 0)\n"},
+    {"name": "第 1 轮", "stdin": "racecar_values(1)\n", "stdout": "(2.0, 1.0, 0)\n"},
+    {"name": "第 2 轮（教科书 4.3 节的表）", "stdin": "racecar_values(2)\n", "stdout": "(3.2, 2.2, 0)\n"},
+    {"name": "第 3 轮", "stdin": "racecar_values(3)\n", "stdout": "(4.16, 3.16, 0)\n"}
+   ],
+   "solution": "# 赛车 MDP（教科书 4.1 节）：S = ['cool', 'warm', 'overheated']，动作 slow / fast，gamma = 0.8\nTRANSITIONS = {\n    ('cool', 'slow'): [(1.0, 'cool', 1)],\n    ('warm', 'slow'): [(0.5, 'cool', 1), (0.5, 'warm', 1)],\n    ('cool', 'fast'): [(0.5, 'cool', 2), (0.5, 'warm', 2)],\n    ('warm', 'fast'): [(1.0, 'overheated', -10)],\n    ('overheated', 'slow'): [],\n    ('overheated', 'fast'): [],\n}\nSTATES = ['cool', 'warm', 'overheated']\nACTIONS = ['slow', 'fast']\nGAMMA = 0.8\n\ndef racecar_values(k):\n    V = {s: 0 for s in STATES}\n    for _ in range(k):\n        new_V = {}\n        for s in STATES:\n            q_values = []\n            for a in ACTIONS:\n                q = sum(p * (r + GAMMA * V[s2]) for p, s2, r in TRANSITIONS[(s, a)])\n                q_values.append(q)\n            new_V[s] = max(q_values)\n        V = new_V\n    return tuple(round(V[s], 2) for s in STATES)\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "值迭代的更新规则是 V_{k+1}(s) = max_a Σ T(s,a,s')[R + γ·V_k(s')]：每个行动先算期望 Q 值，再在所有行动中取最大。终止状态 overheated 的两个行动转移表都是空的，sum() 得 0，因此它的值每轮都保持 0。",
+   "origin": "review"
+  }
+ ]
+}

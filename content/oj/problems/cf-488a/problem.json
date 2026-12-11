@@ -1,0 +1,253 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-488a",
+  "title": "Giga Tower",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/488/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nGiga Tower 是 Cyberland 最高、最深的大楼。大楼共有 $17777777777$ 层，楼层编号从 $-8888888888$ 到 $8888888888$。特别地，$-1$ 楼和 $1$ 楼之间是 $0$ 楼。每天有成千上万的游客来这里欣赏美景。\n\n在 Cyberland，人们认为数字“8”是幸运数字（因此大楼有 $8888888888$ 个地上楼层）。一个整数是“幸运数”，当且仅当它的十进制表示中包含至少一个数字“8”。例如，$8$、$-180$、$808$ 都是幸运数，而 $42$、$-10$ 不是幸运数。在 Giga Tower，如果你在编号为幸运数的楼层写代码，幸运总会伴随你。\n\n游客 Henry 来到大楼，希望获得好运。现在他位于编号为 $a$ 的楼层。他想找出最小的正整数 $b$，使得当他向上走 $b$ 层后，到达的楼层编号是幸运数。\n\n### 输入格式\n\n输入仅一行，包含一个整数 $a$（$-10^{9} \\leq a \\leq 10^{9}$）。\n\n### 输出格式\n\n输出一行一个整数 $b$，表示满足条件的最小正整数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n179\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n-1\n\n输出：\n9\n```\n\n**样例 3**\n\n```text\n输入：\n18\n\n输出：\n10\n```\n\n### 说明/提示\n\n对于第一个样例，他需要到达 $180$ 层。\n\n对于第二个样例，他将到达 $8$ 层。\n\n注意 $b$ 必须为正数，因此对于第三个样例答案是 $10$，而不是 $0$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "179",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "-1",
+        "output": "9",
+        "hidden": false
+      },
+      {
+        "input": "18",
+        "output": "10",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force"
+  ],
+  "statementEn": "Giga Tower is the tallest and deepest building in Cyberland. There are 17 777 777 777 floors, numbered from  - 8 888 888 888 to 8 888 888 888. In particular, there is floor 0 between floor  - 1 and floor 1. Every day, thousands of tourists come to this place to enjoy the wonderful view.\n\nIn Cyberland, it is believed that the number \"8\" is a lucky number (that's why Giga Tower has 8 888 888 888 floors above the ground), and, an integer is lucky, if and only if its decimal notation contains at least one digit \"8\". For example, 8,  - 180, 808 are all lucky while 42,  - 10 are not. In the Giga Tower, if you write code at a floor with lucky floor number, good luck will always be with you (Well, this round is #278, also lucky, huh?).\n\nTourist Henry goes to the tower to seek good luck. Now he is at the floor numbered a. He wants to find the minimum positive integer b, such that, if he walks b floors higher, he will arrive at a floor with a lucky number.\n\n### Input\n\nThe only line of input contains an integer a ( - 109 ≤ a ≤ 109).\n\n### Output\n\nPrint the minimum b in a line.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n179\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n-1\n\nOutput:\n9\n```\n\n**Example 3**\n\n```text\nInput:\n18\n\nOutput:\n10\n```\n\n### Note\n\nFor the first sample, he has to arrive at the floor numbered 180.\n\nFor the second sample, he will arrive at 8.\n\nNote that b should be positive, so the answer for the third sample is 10, not 0.\n"
+}

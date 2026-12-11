@@ -174,44 +174,6 @@
   --p-cta-ink: #1e1e2e;
 }
 
-:root[data-palette="tokyo-night"] {
-  --p-bg: #e6e7ed;
-  --p-surface: #ffffff;
-  --p-ink: #343b58;
-  --p-accent: #2e7de9;
-  --p-text: #2563c9;
-  --p-cta: #2e7de9;
-  --p-cta-ink: #ffffff;
-}
-:root[data-palette="tokyo-night"][data-mode="dark"] {
-  --p-bg: #1a1b26;
-  --p-surface: #24283b;
-  --p-ink: #c0caf5;
-  --p-accent: #7aa2f7;
-  --p-text: #7aa2f7;
-  --p-cta: #7aa2f7;
-  --p-cta-ink: #1a1b26;
-}
-
-:root[data-palette="dracula"] {
-  --p-bg: #fffbeb;
-  --p-surface: #ffffff;
-  --p-ink: #1f1f1f;
-  --p-accent: #644ac9;
-  --p-text: #644ac9;
-  --p-cta: #644ac9;
-  --p-cta-ink: #ffffff;
-}
-:root[data-palette="dracula"][data-mode="dark"] {
-  --p-bg: #282a36;
-  --p-surface: #343746;
-  --p-ink: #f8f8f2;
-  --p-accent: #bd93f9;
-  --p-text: #bd93f9;
-  --p-cta: #bd93f9;
-  --p-cta-ink: #282a36;
-}
-
 :root[data-palette="gruvbox"] {
   --p-bg: #fbf1c7;
   --p-surface: #f9f5d7;
@@ -231,97 +193,82 @@
   --p-cta-ink: #282828;
 }
 
-:root[data-palette="one"] {
-  --p-bg: #fafafa;
+/* 深海：取自协会海报的深海蓝（2026-11-30 加） */
+:root[data-palette="deep-sea"] {
+  --p-bg: #eef5fc;
   --p-surface: #ffffff;
-  --p-ink: #383a42;
-  --p-accent: #4078f2;
-  --p-text: #3366d6;
-  --p-cta: #4078f2;
+  --p-ink: #061a33;
+  --p-accent: #1f5fa8;
+  --p-text: #1a5596;
+  --p-cta: #1f5fa8;
   --p-cta-ink: #ffffff;
 }
-:root[data-palette="one"][data-mode="dark"] {
-  --p-bg: #282c34;
-  --p-surface: #2f343e;
-  --p-ink: #abb2bf;
-  --p-accent: #61afef;
-  --p-text: #61afef;
-  --p-cta: #61afef;
-  --p-cta-ink: #282c34;
+:root[data-palette="deep-sea"][data-mode="dark"] {
+  --p-bg: #061a33;
+  --p-surface: #0c2c52;
+  --p-ink: #ddf0ff;
+  --p-accent: #49b2ff;
+  --p-text: #6cc1ff;
+  --p-cta: #49b2ff;
+  --p-cta-ink: #061a33;
 }
 
-:root[data-palette="solarized"] {
-  --p-bg: #fdf6e3;
-  --p-surface: #eee8d5;
-  --p-ink: #073642;
-  --p-accent: #268bd2;
-  --p-text: #1a6fae;
-  --p-cta: #268bd2;
-  --p-cta-ink: #fdf6e3;
-}
-:root[data-palette="solarized"][data-mode="dark"] {
-  --p-bg: #002b36;
-  --p-surface: #073642;
-  --p-ink: #93a1a1;
-  --p-accent: #268bd2;
-  --p-text: #4aa3e0;
-  --p-cta: #268bd2;
-  --p-cta-ink: #fdf6e3;
-}
-
-:root[data-palette="kanagawa"] {
-  --p-bg: #f2ecbc;
-  --p-surface: #f9f4d2;
-  --p-ink: #545464;
-  --p-accent: #4d699b;
-  --p-text: #43598a;
-  --p-cta: #4d699b;
-  --p-cta-ink: #f9f4d2;
-}
-:root[data-palette="kanagawa"][data-mode="dark"] {
-  --p-bg: #1f1f28;
-  --p-surface: #2a2a37;
-  --p-ink: #dcd7ba;
-  --p-accent: #7e9cd8;
-  --p-text: #7e9cd8;
-  --p-cta: #7e9cd8;
-  --p-cta-ink: #1f1f28;
-}
-
-:root[data-palette="rose-pine"] {
-  --p-bg: #faf4ed;
-  --p-surface: #fffaf3;
-  --p-ink: #575279;
-  --p-accent: #907aa9;
-  --p-text: #7a6592;
-  --p-cta: #7a6592;
-  --p-cta-ink: #fffaf3;
-}
-:root[data-palette="rose-pine"][data-mode="dark"] {
-  --p-bg: #191724;
-  --p-surface: #1f1d2e;
-  --p-ink: #e0def4;
-  --p-accent: #c4a7e7;
-  --p-text: #c4a7e7;
-  --p-cta: #c4a7e7;
-  --p-cta-ink: #191724;
-}
-
-:root[data-palette="vesper"] {
-  --p-bg: #f6f1ea;
+/* 朱砂（2026-11-30 加） */
+:root[data-palette="cinnabar"] {
+  --p-bg: #faf5f2;
   --p-surface: #ffffff;
-  --p-ink: #1c1c1c;
-  --p-accent: #c2662a;
-  --p-text: #a4521d;
-  --p-cta: #a4521d;
+  --p-ink: #2a1714;
+  --p-accent: #c23a2b;
+  --p-text: #a8321f;
+  --p-cta: #b8321f;
   --p-cta-ink: #ffffff;
 }
-:root[data-palette="vesper"][data-mode="dark"] {
-  --p-bg: #101010;
-  --p-surface: #1a1a1a;
-  --p-ink: #e6e6e6;
-  --p-accent: #ffc799;
-  --p-text: #ffc799;
-  --p-cta: #ffc799;
-  --p-cta-ink: #101010;
+:root[data-palette="cinnabar"][data-mode="dark"] {
+  --p-bg: #1a0f0d;
+  --p-surface: #261714;
+  --p-ink: #f3e3df;
+  --p-accent: #ff7b6b;
+  --p-text: #ff8f80;
+  --p-cta: #ff7b6b;
+  --p-cta-ink: #1a0f0d;
+}
+
+/* 竹青（2026-11-30 加） */
+:root[data-palette="bamboo"] {
+  --p-bg: #f1f5ef;
+  --p-surface: #ffffff;
+  --p-ink: #1d2a20;
+  --p-accent: #3a7d44;
+  --p-text: #2f6b38;
+  --p-cta: #2f6b38;
+  --p-cta-ink: #ffffff;
+}
+:root[data-palette="bamboo"][data-mode="dark"] {
+  --p-bg: #101a13;
+  --p-surface: #18261b;
+  --p-ink: #dfeadf;
+  --p-accent: #7fc48a;
+  --p-text: #8fd19a;
+  --p-cta: #7fc48a;
+  --p-cta-ink: #0f1a12;
+}
+
+/* 樱（2026-11-30 加） */
+:root[data-palette="sakura"] {
+  --p-bg: #fdf5f7;
+  --p-surface: #ffffff;
+  --p-ink: #2d1a22;
+  --p-accent: #d6457a;
+  --p-text: #b3365f;
+  --p-cta: #c23d6c;
+  --p-cta-ink: #ffffff;
+}
+:root[data-palette="sakura"][data-mode="dark"] {
+  --p-bg: #1c1216;
+  --p-surface: #2a1a21;
+  --p-ink: #f6e4ea;
+  --p-accent: #ff8fb3;
+  --p-text: #ffa3c1;
+  --p-cta: #ff8fb3;
+  --p-cta-ink: #1c1216;
 }

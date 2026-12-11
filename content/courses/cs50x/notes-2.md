@@ -1,5 +1,7 @@
 # 第 2 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 上一讲我们学习了 C，一种基于文本的编程语言。
@@ -24,7 +26,7 @@
   
   ```
   // Missing #include for stdio.h
-  
+
   int main(void)
   {
       printf("hello, world\n");
@@ -36,9 +38,9 @@
   
   ```
   // Misspelled stdio.h
-  
+
   #include <studio.h>
-  
+
   int main(void)
   {
       printf("hello, world\n");
@@ -50,9 +52,9 @@
   
   ```
   // Missing cs50.h, variable's type, semicolon, %s, and second printf argument.
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       name = get_string("What's your name? ")
@@ -70,9 +72,9 @@
   
   ```
   // Buggy example for printf
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i <= 3; i++)
@@ -89,9 +91,9 @@
   
   ```
   // Buggy example for printf
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i <= 3; i++)
@@ -107,7 +109,7 @@
   
   ```
   #include <stdio.h>
-  
+
   int main(void)
   {
       for (int i = 0; i < 3; i++)
@@ -122,18 +124,18 @@
   
   ```
   // Buggy example for debug50
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   void print_column(int height);
-  
+
   int main(void)
   {
       int h = get_int("Height: ");
       print_column(h);
   }
-  
+
   void print_column(int height)
   {
       for (int i = 0; i <= height; i++)
@@ -169,7 +171,7 @@
   
   ```
   #include <stdio.h>
-  
+
   int main(void)
   {
       printf("hello, world\n");
@@ -193,7 +195,7 @@
   ```
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string name = get_string("What's your name? ");
@@ -210,7 +212,7 @@
   ```
     string get_string(string prompt);
     int printf(string format, ...);
-  
+
     int main(void)
     {
         string name = get_string("What's your name? ");
@@ -219,7 +221,7 @@
   ```
 - 第二步，<em>编译</em>（compiling）：你的程序被转换成汇编代码。这一步可以如下图示：
   
-  ```asm
+  ```
   ...
   main:
       .cfi_startproc
@@ -314,16 +316,16 @@
   
   ```
   // Averages three (hardcoded) numbers
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Scores
       int score1 = 72;
       int score2 = 73;
       int score3 = 33;
-  
+
       // Print average
       printf("Average: %f\n", (score1 + score2 + score3) / 3.0);
   }
@@ -339,10 +341,10 @@
   
   ```
   // Averages three (hardcoded) numbers using an array
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Scores
@@ -350,7 +352,7 @@
       scores[0] = 72;
       scores[1] = 73;
       scores[2] = 33;
-  
+
       // Print average
       printf("Average: %f\n", (scores[0] + scores[1] + scores[2]) / 3.0);
   }
@@ -361,10 +363,10 @@
   
   ```
   // Averages three numbers using an array and a loop
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Get scores
@@ -373,7 +375,7 @@
       {
           scores[i] = get_int("Score: ");
       }
-  
+
       // Print average
       printf("Average: %f\n", (scores[0] + scores[1] + scores[2]) / 3.0);
   }
@@ -384,16 +386,16 @@
   
   ```
   // Averages three numbers using an array, a constant, and a helper function
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   // Constant
   const int N = 3;
-  
+
   // Prototype
   float average(int length, int array[]);
-  
+
   int main(void)
   {
       // Get scores
@@ -402,11 +404,11 @@
       {
           scores[i] = get_int("Score: ");
       }
-  
+
       // Print average
       printf("Average: %f\n", average(N, scores));
   }
-  
+
   float average(int length, int array[])
   {
       // Calculate average
@@ -429,15 +431,15 @@
   
   ```
   // Prints chars
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char c1 = 'H';
       char c2 = 'I';
       char c3 = '!';
-  
+
       printf("%c%c%c\n", c1, c2, c3);
   }
   ```
@@ -447,15 +449,15 @@
   
   ```
   // Prints chars' ASCII codes
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       char c1 = 'H';
       char c2 = 'I';
       char c3 = '!';
-  
+
       printf("%i %i %i\n", c1, c2, c3);
   }
   ```
@@ -471,10 +473,10 @@
   
   ```
   // Prints string
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
@@ -487,10 +489,10 @@
   
   ```
   // Treats string as array
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
@@ -503,10 +505,10 @@
   
   ```
   // Prints string's ASCII codes, including NUL
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
@@ -519,15 +521,15 @@
   
   ```
   // Multiple strings
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string s = "HI!";
       string t = "BYE!";
-  
+
       printf("%s\n", s);
       printf("%s\n", t);
   }
@@ -541,17 +543,17 @@
   
   ```
   // Array of strings
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string words[2];
-  
+
       words[0] = "HI!";
       words[1] = "BYE!";
-  
+
       printf("%s\n", words[0]);
       printf("%s\n", words[1]);
   }
@@ -563,14 +565,14 @@
   ```
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string words[2];
-  
+
       words[0] = "HI!";
       words[1] = "BYE!";
-  
+
       printf("%c%c%c\n", words[0][0], words[0][1], words[0][2]);
       printf("%c%c%c%c\n", words[1][0], words[1][1], words[1][2], words[1][3]);
   }
@@ -584,15 +586,15 @@
   
   ```
   // Determines the length of a string
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       // Prompt for user's name
       string name = get_string("Name: ");
-  
+
       // Count number of characters up until '\0' (aka NUL)
       int n = 0;
       while (name[n] != '\0')
@@ -608,12 +610,12 @@
   
   ```
   // Determines the length of a string using a function
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int string_length(string s);
-  
+
   int main(void)
   {
       // Prompt for user's name
@@ -621,7 +623,7 @@
       int length = string_length(name);
       printf("%i\n", length);
   }
-  
+
   int string_length(string s)
   {
       // Count number of characters up until '\0' (aka NUL)
@@ -639,11 +641,11 @@
   
   ```
   // Determines the length of a string using a function
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       // Prompt for user's name
@@ -659,11 +661,11 @@
   
   ```
   // Uppercases a string
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       string s = get_string("Before: ");
@@ -708,12 +710,12 @@
   
   ```
   // Uppercases string using ctype library (and an unnecessary condition)
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       string s = get_string("Before: ");
@@ -738,12 +740,12 @@
   
   ```
   // Uppercases string using ctype library
-  
+
   #include <cs50.h>
   #include <ctype.h>
   #include <stdio.h>
   #include <string.h>
-  
+
   int main(void)
   {
       string s = get_string("Before: ");
@@ -766,10 +768,10 @@
   
   ```
   // Uses get_string
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(void)
   {
       string answer = get_string("What's your name? ");
@@ -782,10 +784,10 @@
   
   ```
   // Prints a command-line argument
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(int argc, string argv[])
   {
       if (argc == 2)
@@ -805,10 +807,10 @@
   
   ```
   // Prints command-line arguments
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(int argc, string argv[])
   {
       for (int i = 0; i < argc; i++)
@@ -828,10 +830,10 @@
   
   ```
   // Returns explicit value from main
-  
+
   #include <cs50.h>
   #include <stdio.h>
-  
+
   int main(int argc, string argv[])
   {
       if (argc != 2)

@@ -26,6 +26,8 @@ export { FORMAT, ITEM_KINDS, ITEM_KIND_LABEL, LINK_KINDS, LINK_KIND_LABEL } from
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{1,47}$/, "只能用小写字母、数字和连字符，2–48 个字符");
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,47}$/, "只能用小写字母、数字和连字符");
+// 探险世界地图的地貌（沙丘留给刷题线；不填按课程默认：61A 热带、61B 冰原、61C 熔岩，其余轮换秋枫 / 樱花 / 月夜）
+const mapBiome = z.enum(["tropic", "ice", "lava", "dune", "autumn", "sakura", "night", "sand"]);
 // 站内路径不能以 // 或 /\ 开头；禁用反斜杠和控制字符，避免浏览器把它当成外部地址。
 const url = z.string().regex(/^(https?:\/\/[^\s\\\u0000-\u001f\u007f]+|\/(?![\/\\])[^\s\\\u0000-\u001f\u007f]*)$/, "请填写 http://、https:// 开头的网址或以单个 / 开头的站内路径");
 const md = z.string().max(400_000);
@@ -39,8 +41,12 @@ export const Link = z.object({
 export const Page = z.object({
   id,
   title: z.string().min(1).max(80),
-  /** 导出 / 导入时的正文；仓库里的课正文在 .md 文件里 */
+  /** 导出 / 导入时的中文正文；仓库里的课正文在 <id>.md */
   body: md.optional(),
+  /** 导出 / 导入时的英文正文；仓库里的课正文在 <id>.en.md */
+  bodyEn: md.optional(),
+  /** 是否有英文原文（构建时由 <id>.en.md 或 bodyEn 自动标出） */
+  hasEn: z.boolean().optional(),
 });
 
 const practiceBase = {
@@ -137,6 +143,8 @@ export const CoursePackage = z
     summary: z.string().max(300).default(""),
     tags: z.array(z.string().max(30)).default([]),
     license: z.string().max(300).default(""),
+    /** 探险世界地图的地貌（可选；不填按课程默认） */
+    mapBiome: mapBiome.optional(),
     intro: Intro.default({}),
     links: z.array(Link).default([]),
     modules: z.array(Module).default([]),

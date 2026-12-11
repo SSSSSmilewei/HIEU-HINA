@@ -1,0 +1,187 @@
+[
+ {
+  "id": "guide",
+  "extra": [
+   {
+    "kind": "video",
+    "label": "课程导览：CS144 2023 版第 1 讲（中英字幕，B 站合集）",
+    "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=1"
+   }
+  ]
+ },
+ {
+  "id": "lec01",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 1 单元「互联网与 IP」全 21 集（中英字幕），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=1"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 1 单元「互联网与 IP」全 21 集（另一中英字幕镜像（143P，分集相同））",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=1"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ },
+ {
+  "id": "lec02",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 5 单元「应用与 NAT」（中英字幕，本讲从 p67 开始），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=67"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 5 单元「应用与 NAT」（另一中英字幕镜像（143P，分集相同），本讲从 p67 开始）",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=67"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ },
+ {
+  "id": "lec03",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 2 单元「传输」全 16 集（中英字幕，本讲从 p22 开始），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=22"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 2 单元「传输」全 16 集（另一中英字幕镜像（143P，分集相同），本讲从 p22 开始）",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=22"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ },
+ {
+  "id": "lec04",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 4 单元「拥塞控制」（中英字幕，本讲从 p52 开始），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=52"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 4 单元「拥塞控制」（另一中英字幕镜像（143P，分集相同），本讲从 p52 开始）",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=52"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ },
+ {
+  "id": "lec05",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 6 单元「路由」（中英字幕，本讲从 p84 开始），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=84"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 6 单元「路由」（另一中英字幕镜像（143P，分集相同），本讲从 p84 开始）",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=84"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ },
+ {
+  "id": "lec06",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 7 单元「底层」（中英字幕，本讲从 p94 开始），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=94"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 7 单元「底层」（另一中英字幕镜像（143P，分集相同），本讲从 p94 开始）",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=94"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ },
+ {
+  "id": "lec07",
+  "bilibili": {
+   "kind": "video",
+   "label": "讲座录像：第 8 单元「安全」（中英字幕，本讲从 p109 开始），151P 完整合集",
+   "url": "https://www.bilibili.com/video/BV1CEsM6bEUy/?p=109"
+  },
+  "extra": [
+   {
+    "kind": "video",
+    "label": "讲座录像：第 8 单元「安全」（另一中英字幕镜像（143P，分集相同），本讲从 p109 开始）",
+    "url": "https://www.bilibili.com/video/BV1qotgeXE8D/?p=109"
+   },
+   {
+    "kind": "video",
+    "label": "官方 StanfordOnline 频道合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2dr0XO_Nwa5OcdEcaaELSG"
+   },
+   {
+    "kind": "video",
+    "label": "YouTube 完整 145 段镜像合集（英文）",
+    "url": "https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN"
+   }
+  ]
+ }
+]

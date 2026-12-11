@@ -1,0 +1,324 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-71b",
+  "title": "Progress Bar",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/71/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n进度条是图形界面中的一个元素，用于在任务完成前，实时显示进度。让我们来看这样一种进度条的表示方式。\n\n一个进度条由 $n$ 个连续排列的方格组成。为了方便起见，我们用正整数 $1$ 到 $n$ 从左到右对这些方格编号。每个方格有一个“饱和度”（第 $i$ 个方格记为 $a_{i}$），其值为 $0$ 到 $k$ 之间的整数。当显示第 $i$ 个进度时（$1 \\leq i \\leq n$），第 $1,2,\\ldots,i-1$ 个方格的饱和度为 $k$，第 $i+1,i+2,\\ldots,n$ 个方格的饱和度为 $0$，而第 $i$ 个方格的饱和度可以在 $0$ 到 $k$ 任意取值。\n\n因此，进度条最前面的几个方格总是饱和度为 $k$，最后面的几个方格总是饱和度为 $0$，最多只有一个方格的饱和度既不是 $0$ 也不是 $k$。\n\n过程完成度用百分比表示。假设过程已完成 $t$%，则需满足以下不等式：\n\n$$\n\\frac{a_{1} + a_{2} + \\cdots + a_{n}}{n \\times k} \\leq \\frac{t}{100} \\leq \\frac{a_{1} + a_{2} + \\cdots + a_{n}}{n \\times k}\n$$\n\n进度条示意图如下：\n\n![](/oj/assets/cf-71b/36fc6b74d1b8.png)\n\n给定 $n$、$k$、$t$，请确定进度条所有方格的饱和度 $a_{i}$。\n\n### 输入格式\n\n输入 3 个以空格分隔的整数 $n$、$k$、$t$（$1 \\leq n, k \\leq 100$，$0 \\leq t \\leq 100$）。\n\n### 输出格式\n\n输出 $n$ 个数。第 $i$ 个数表示 $a_{i}$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n10 10 54\n\n输出：\n10 10 10 10 10 4 0 0 0 0\n```\n\n**样例 2**\n\n```text\n输入：\n11 13 37\n\n输出：\n13 13 13 13 0 0 0 0 0 0 0\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "10 10 54",
+        "output": "10 10 10 10 10 4 0 0 0 0",
+        "hidden": false
+      },
+      {
+        "input": "11 13 37",
+        "output": "13 13 13 13 0 0 0 0 0 0 0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "A progress bar is an element of graphical interface that displays the progress of a process for this very moment before it is completed. Let's take a look at the following form of such a bar.\n\nA bar is represented as n squares, located in line. To add clarity, let's number them with positive integers from 1 to n from the left to the right. Each square has saturation (ai for the i-th square), which is measured by an integer from 0 to k. When the bar for some i (1 ≤ i ≤ n) is displayed, squares 1, 2, ... , i - 1 has the saturation k, squares i + 1, i + 2, ... , n has the saturation 0, and the saturation of the square i can have any value from 0 to k.\n\nSo some first squares of the progress bar always have the saturation k. Some last squares always have the saturation 0. And there is no more than one square that has the saturation different from 0 and k.\n\nThe degree of the process's completion is measured in percents. Let the process be t% completed. Then the following inequation is fulfilled:\n\n$$\\frac{\\sum_{i=1}^{n} a_i}{nk} \\leq \\frac{t}{100} < \\frac{(\\sum_{i=1}^{n} a_i) + 1}{nk}$$\n\nAn example of such a bar can be seen on the picture.\n\nFor the given n, k, t determine the measures of saturation for all the squares ai of the progress bar.\n\n### Input\n\nWe are given 3 space-separated integers n, k, t (1 ≤ n, k ≤ 100, 0 ≤ t ≤ 100).\n\n### Output\n\nPrint n numbers. The i-th of them should be equal to ai.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10 10 54\n\nOutput:\n10 10 10 10 10 4 0 0 0 0\n```\n\n**Example 2**\n\n```text\nInput:\n11 13 37\n\nOutput:\n13 13 13 13 0 0 0 0 0 0 0\n```\n\n### Note\n"
+}

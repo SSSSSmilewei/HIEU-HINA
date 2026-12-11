@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc047b",
+  "title": "Snuke's Coloring 2 (ABC Edit)",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc047/tasks/abc047_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n在 $xy$ 平面上，有一个左下角坐标为 $(0, 0)$，右上角坐标为 $(W, H)$，且各边平行于 $x$ 轴或 $y$ 轴的长方形。最初，长方形的内部被涂成白色。\n\nすぬけ君在这个长方形内打了 $N$ 个点。第 $i$ 个点（$1 \\leq i \\leq N$）的坐标为 $(x_i, y_i)$。\n\n此外，すぬけ君还确定了一个长度为 $N$ 的数列 $a$，对于每个 $1 \\leq i \\leq N$：\n\n- 当 $a_i = 1$ 时，将长方形内满足 $x < x_i$ 的区域涂黑；\n- 当 $a_i = 2$ 时，将长方形内满足 $x > x_i$ 的区域涂黑；\n- 当 $a_i = 3$ 时，将长方形内满足 $y < y_i$ 的区域涂黑；\n- 当 $a_i = 4$ 时，将长方形内满足 $y > y_i$ 的区域涂黑。\n\n请你求出涂色结束后，长方形内剩余白色部分的面积。\n\n### 输入格式\n\n输入以如下格式从标准输入读入：\n\n> $W$ $H$ $N$ $x_1$ $y_1$ $a_1$ $x_2$ $y_2$ $a_2$ $\\ldots$ $x_N$ $y_N$ $a_N$\n\n### 输出格式\n\n输出涂色结束后长方形内剩余白色部分的面积。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 4 2\n2 1 1\n3 3 4\n\n输出：\n9\n```\n\n**样例 2**\n\n```text\n输入：\n5 4 3\n2 1 1\n3 3 4\n1 4 2\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n10 10 5\n1 6 1\n4 1 3\n6 9 4\n9 4 2\n3 1 3\n\n输出：\n64\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $1 \\leq W, H \\leq 100$\n- $1 \\leq N \\leq 100$\n- $0 \\leq x_i \\leq W$（$1 \\leq i \\leq N$）\n- $0 \\leq y_i \\leq H$（$1 \\leq i \\leq N$）\n- $W$、$H$（21:32 补充）、$x_i$、$y_i$ 均为整数\n- $a_i$（$1 \\leq i \\leq N$）为 $1, 2, 3, 4$ 之一\n\n## 样例解释 1\n\nすぬけ君开始涂色前的长方形如下图所示。  \n![](/oj/assets/abc047b/e19e673abcd0882783f635cce9d2f94d.png)  \n$(x_1, y_1) = (2, 1)$，$a_1 = 1$，所以首先すぬけ君将 $x$ 坐标小于 $2$ 的区域涂黑，长方形变为如下所示。  \n![](/oj/assets/abc047b/f25cd04bbac23c4e5426d70511a9762f.png)  \n$(x_2, y_2) = (3, 3)$，$a_2 = 4$，接着すぬけ君将 $y$ 坐标大于 $3$ 的区域涂黑，长方形最终如下所示。  \n![](/oj/assets/abc047b/46b0c06fd9eee4f148e1f441f7abca53.png)  \n最终白色部分的面积为 $9$，因此输出为 $9$。\n\n## 样例解释 2\n\n涂色结果也有可能没有剩余白色部分。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 4 3\n2 1 1\n3 3 4\n1 4 2",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "5 4 2\n2 1 1\n3 3 4",
+        "output": "9",
+        "hidden": false
+      },
+      {
+        "input": "10 10 5\n1 6 1\n4 1 3\n6 9 4\n9 4 2\n3 1 3",
+        "output": "64",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "There is a rectangle in the $xy-plane$, with its lower left corner $at (0$, $0) and$ its upper right corner $at (W$, $H)$. Each of its sides is parallel to the $x-axis$ or $y-axis$. Initially, the whole region within the rectangle is painted white.\n\nSnuke plotted N points into the rectangle. The coordinate of the $i-th (1$ ≦ i ≦ $N) point$ $was (x_i$, $y_i)$.\n\nThen, he created an integer sequence a of length N, and for each 1 ≦ i ≦ N, he painted some region within the rectangle black, as follows:\n\n* If $a_i = 1$, he painted the region satisfying $x < x_i$ within the rectangle.\n* If $a_i = 2$, he painted the region satisfying $x > x_i$ within the rectangle.\n* If $a_i = 3$, he painted the region satisfying $y < y_i$ within the rectangle.\n* If $a_i = 4$, he painted the region satisfying $y > y_i$ within the rectangle.\n\nFind the area of the white region within the rectangle after he finished painting.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nW H N\nx_1 y_1 a_1\nx_2 y_2 a_2\n:\nx_N y_N a_N\n\n### Output\n\nPrint the area of the white region within the rectangle after Snuke finished painting.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 4 2\n2 1 1\n3 3 4\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n5 4 3\n2 1 1\n3 3 4\n1 4 2\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n10 10 5\n1 6 1\n4 1 3\n6 9 4\n9 4 2\n3 1 3\n\nOutput:\n64\n```\n\n### Note\n\n## Constraints\n\n* 1 ≦ W, H ≦ 100\n* 1 ≦ N ≦ 100\n* 0 ≦ x_i ≦ $W (1$ ≦ i ≦ $N)$\n* 0 ≦ y_i ≦ $H (1$ ≦ i ≦ $N)$\n* W, $H (21$:32, $added)$, x_i and y_i are integers.\n* $a_i (1$ ≦ i ≦ $N) is$ 1, 2, 3 or 4.\n"
+}

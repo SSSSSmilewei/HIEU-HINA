@@ -6,7 +6,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildBlocks } from "./blocks.mjs";
 import { buildCourses, writeCatalog } from "./courses.mjs";
+import { buildOj } from "./oj.mjs";
+import { buildVsix } from "./vsix.mjs";
 import { light } from "../src/shared/light.ts";
+import { PALETTE_MIGRATION } from "../src/shared/palettes.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist/client");
@@ -38,9 +41,36 @@ const result = await build({
   logLevel: "warning",
 });
 
+// 做题界面的 Monaco 编辑器单独打包：编辑器本体（含样式、图标字体）和它的 worker，打开做题界面时才加载
+const monacoBuild = await build({
+  entryPoints: { monaco: join(root, "src/client/ide/monaco-entry.ts"), "monaco-worker": join(root, "node_modules/monaco-editor/esm/vs/editor/editor.worker.js") },
+  bundle: true,
+  format: "esm",
+  minify: true,
+  target: ["es2022", "safari16"],
+  outdir: join(out, "assets/monaco"),
+  entryNames: "[name]-[hash]",
+  assetNames: "[name]-[hash]",
+  loader: { ".ttf": "file" },
+  metafile: true,
+  logLevel: "warning",
+});
+const monacoOut = Object.keys(monacoBuild.metafile.outputs).map((p) => p.replace(/\\/g, "/"));
+const monacoFile = (re) => {
+  const p = monacoOut.find((x) => re.test(x));
+  if (!p) throw new Error(`Monaco 打包结果里找不到 ${re}`);
+  return `/${p.slice(p.indexOf("assets/"))}`;
+};
+const monacoManifest = { js: monacoFile(/monaco\/monaco-[^/]+\.js$/), css: monacoFile(/monaco\/monaco-[^/]+\.css$/), worker: monacoFile(/monaco-worker-[^/]+\.js$/) };
+
 if (existsSync(join(root, "public"))) cpSync(join(root, "public"), out, { recursive: true });
+// 闯关（content/levels/）：起始代码、官方测试、关卡说明、判题器，原样放到 /levels/，浏览器里的 Pyodide 直接读
+if (existsSync(join(root, "content/levels")))
+  cpSync(join(root, "content/levels"), join(out, "levels"), { recursive: true, filter: (src) => !src.includes("__pycache__") });
 const pageCount = buildCourses(root, out, courses);
 const blockCount = buildBlocks(root, out, courses.map(light));
+const oj = buildOj(root, out);
+const vsix = await buildVsix(root, out);
 
 const outputs = Object.keys(result.metafile.outputs).map((p) => p.replace(/\\/g, "/"));
 const js = outputs.find((p) => /assets\/app-[^/]+\.js$/.test(p));
@@ -68,7 +98,7 @@ writeFileSync(
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f3">
 <meta name="color-scheme" content="light dark">
-<script>(function(){var r=document.documentElement,a="hiana",d=false,css=[];try{var p=JSON.parse(localStorage.getItem("hiana-prefs")||"{}");if(/^[a-z-]+$/.test(p.palette||""))a=p.palette;d=p.theme==="dark"||(p.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);if(p.customCss)css.push(["hiana-custom",p.customCss]);if(p.fontCss){if(p.fontCss.sans)css.push(["hiana-font-sans",p.fontCss.sans]);if(p.fontCss.mono)css.push(["hiana-font-mono",p.fontCss.mono])}}catch(e){}for(var i=0;i<css.length;i++){var t=document.createElement("style");t.id=css[i][0];t.textContent=css[i][1];document.head.appendChild(t)}r.setAttribute("data-palette",a);r.setAttribute("data-mode",d?"dark":"light");var c=getComputedStyle(r).getPropertyValue("--bg").trim()||(d?"#0e0d0c":"#f6f5f3");document.querySelector('meta[name="theme-color"]').setAttribute("content",c)})()</script>
+<script>(function(){var r=document.documentElement,a="hiana",k="material",d=false,css=[];try{var p=JSON.parse(localStorage.getItem("hiana-prefs")||"{}");if(/^[a-z-]+$/.test(p.palette||""))a=${JSON.stringify(PALETTE_MIGRATION)}[p.palette]||p.palette;k=p.skin==="glass"?"glass":"material";if(p.contrast===1||p.contrast===2)r.setAttribute("data-contrast",p.contrast);d=p.theme==="dark"||(p.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);if(p.customCss)css.push(["hiana-custom",p.customCss]);if(p.fontCss)for(var f in p.fontCss)if(/^[a-z]+$/.test(f)&&p.fontCss[f])css.push(["hiana-font-"+f,p.fontCss[f]]);if(p.ligatures===true)r.setAttribute("data-liga","on");}catch(e){}for(var i=0;i<css.length;i++){var t=document.createElement("style");t.id=css[i][0];t.textContent=css[i][1];document.head.appendChild(t)}r.setAttribute("data-palette",a);r.setAttribute("data-skin",k);r.setAttribute("data-mode",d?"dark":"light");var c=getComputedStyle(r).getPropertyValue("--bg").trim()||(d?"#0e0d0c":"#f6f5f3");document.querySelector('meta[name="theme-color"]').setAttribute("content",c)})()</script>
 <script>(function(){try{var k="hiana.intro.handoff",t=+sessionStorage.getItem(k);sessionStorage.removeItem(k);if(t&&Date.now()-t<15000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.setAttribute("data-handoff","hold");setTimeout(function(){r.removeAttribute("data-handoff")},6000)}}catch(e){}})()</script>
 <style>html[data-handoff]::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#fff;pointer-events:none}</style>
 <meta name="robots" content="noindex">
@@ -78,6 +108,7 @@ writeFileSync(
 <link rel="preload" href="/fonts/sarasa/gothic-400.1.woff2" as="font" type="font/woff2" crossorigin>
 ${css ? `<link rel="stylesheet" href="${rel(css)}">` : ""}
 ${[...initialChunks].map((p) => `<link rel="modulepreload" href="${rel(p)}">`).join("\n")}
+<script>window.__HIANA_MONACO__=${JSON.stringify(monacoManifest)}</script>
 <script type="module" src="${rel(js)}"></script>
 </head>
 <body>
@@ -90,4 +121,4 @@ ${[...initialChunks].map((p) => `<link rel="modulepreload" href="${rel(p)}">`).j
 
 const size = (p) => (result.metafile.outputs[p]?.bytes / 1024).toFixed(0);
 const initialSize = ([js, ...initialChunks].reduce((sum, p) => sum + result.metafile.outputs[p].bytes, 0) / 1024).toFixed(0);
-console.log(`前端已打包：${rel(js)} (${size(js)} KB)，首屏 JS 合计 ${initialSize} KB${css ? `，${rel(css)} (${size(css)} KB)` : ""}，${courses.length} 门课、${pageCount} 页讲义、${blockCount} 个知识块`);
+console.log(`前端已打包：${rel(js)} (${size(js)} KB)，首屏 JS 合计 ${initialSize} KB${css ? `，${rel(css)} (${size(css)} KB)` : ""}，${courses.length} 门课、${pageCount} 页讲义、${blockCount} 个知识块、${oj.assignments} 份作业、${oj.problems} 道 OJ 题，VSCode 插件 ${vsix.version}（${Math.round(vsix.bytes / 1024)} KB）`);

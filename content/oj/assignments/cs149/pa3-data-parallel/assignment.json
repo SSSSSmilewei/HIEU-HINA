@@ -1,0 +1,147 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs149",
+  "id": "pa3-data-parallel",
+  "title": "作业 3：数据并行算法（对应官方 PA3 主题）",
+  "semester": "fa21",
+  "language": "zh",
+  "source": "https://gfxcourses.stanford.edu/cs149/fall21",
+  "license": "站内编程作业由海纳协会依据 Stanford CS149 Parallel Computing（Kayvon Fatahalian、Kunle Olukotun，gfxcourses.stanford.edu/cs149）官方作业主题自编改编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "pa3-data-parallel",
+  "repoDir": "pa/pa3",
+  "intro": "对应官方[作业 3 A Simple Renderer in CUDA](https://gfxcourses.stanford.edu/cs149/fall21)背后的数据并行思维（第 8 讲）：Blelloch 排他扫描与流压缩。判题环境没有 GPU，站内用 `std::thread` 复刻 GPU 块内扫描的算法结构（层级并行 + 层间同步），把「扫描」这个 GPU 上最重要的原语真正写一遍。",
+  "problems": [
+    {
+      "id": "parallel-scan",
+      "title": "第 6 题：Blelloch 上下坡并行扫描",
+      "titleEn": "Task 6: Blelloch's Up-Sweep/Down-Sweep Scan",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现**排他（exclusive）前缀和**的 Blelloch 上下坡算法（第 8 讲数据并行思维；$N$ 保证是 2 的幂）：\n\n**上坡**：对 $d = 1, 2, 4, \\dots, N/2$，把 $a[i \\cdot 2d + 2d - 1] \\mathrel{+}= a[i \\cdot 2d + d - 1]$；结束时 $a[N-1]$ 是全体和。\n\n**下坡**：置 $a[N-1] = 0$；对 $d = N/2, \\dots, 2, 1$：记 $t = a[i \\cdot 2d + d - 1]$，令 $a[i \\cdot 2d + d - 1] = a[i \\cdot 2d + 2d - 1]$、$a[i \\cdot 2d + 2d - 1] \\mathrel{+}= t$。\n\n**要求**：上坡与下坡的每一层用多线程并行执行该层的所有蝶形（层与层之间 join 同步）；数值用 64 位整数，结果与串行前缀和逐项一致。\n\n**输入**：第 1 行一个整数 $N$；第 2 行 $N$ 个整数（绝对值 $\\le 10^6$）。\n\n**输出**：一行 $N$ 个整数，为排他扫描结果（$y[0]=0$，$y[n] = y[n-1] + x[n-1]$）。",
+      "statementEn": "Implement Blelloch's up-sweep/down-sweep **exclusive scan** (Lecture 8, data-parallel thinking; $N$ is guaranteed to be a power of two):\n\n**Up-sweep**: for $d = 1, 2, 4, \\dots, N/2$, do $a[i \\cdot 2d + 2d - 1] \\mathrel{+}= a[i \\cdot 2d + d - 1]$; afterwards $a[N-1]$ holds the total sum.\n\n**Down-sweep**: set $a[N-1] = 0$; for $d = N/2, \\dots, 2, 1$: with $t = a[i \\cdot 2d + d - 1]$, assign $a[i \\cdot 2d + d - 1] = a[i \\cdot 2d + 2d - 1]$ and $a[i \\cdot 2d + 2d - 1] \\mathrel{+}= t$.\n\n**Requirements**: within each sweep level, execute that level's butterflies with multiple threads (join between levels as the barrier); use 64-bit integers. The result must match the serial prefix sum element-wise.\n\n**Input**: line 1 is one integer $N$; line 2 has $N$ integers (absolute value $\\le 10^6$).\n\n**Output**: one line of $N$ integers — the exclusive scan ($y[0]=0$, $y[n] = y[n-1] + x[n-1]$).",
+      "editable": [
+        "parallel-scan.cpp"
+      ],
+      "focus": {
+        "file": "parallel-scan.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "8\n3 1 4 1 5 9 2 6\n",
+            "output": "0 3 4 8 9 14 23 25\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "先把串行排他扫描写对（三行），作为对拍基准；再套上下坡。",
+        "下坡三行赋值的顺序不能乱：先记左孩子旧值 t，再改左、后改右。",
+        "层内并行：把该层 i 的区间切成 T 段各开一个 std::thread，join 后进下一层——这正是 GPU 块内扫描的 CPU 复刻。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 8 讲：数据并行思维（讲义）",
+          "href": "/courses/cs149/learn/lec08"
+        }
+      ],
+      "tags": [
+        "并行扫描",
+        "Blelloch",
+        "前缀和"
+      ]
+    },
+    {
+      "id": "stream-compaction",
+      "title": "第 7 题：并行流压缩",
+      "titleEn": "Task 7: Parallel Stream Compaction",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现**流压缩**（第 8 讲）：把序列里的非零元素保序地压缩到前部。数据并行的标准三步：\n\n1. **标志**：$f[i] = 1$ 当 $x[i] \\ne 0$，否则 0（多线程生成）；\n2. **扫描**：对 $f$ 做排他前缀和得到目标下标 $\\mathit{idx}[i]$（用第 6 题的多线程扫描）；\n3. **散射**：若 $f[i]=1$，写 $\\mathit{out}[\\mathit{idx}[i]] = x[i]$（多线程，各写各的槽位）。\n\n**输入**：第 1 行一个整数 $N$；第 2 行 $N$ 个整数。\n\n**输出**：第一行一个整数 $C$（非零元素个数）；第二行 $C$ 个整数（压缩后的序列；$C = 0$ 时第二行为空行）。",
+      "statementEn": "Implement **stream compaction** (Lecture 8): squeeze the non-zero elements of a sequence to the front, preserving order. The standard data-parallel three steps:\n\n1. **Flags**: $f[i] = 1$ if $x[i] \\ne 0$, else 0 (generate with threads);\n2. **Scan**: an exclusive prefix sum of $f$ gives the target index $\\mathit{idx}[i]$ (use your multi-threaded scan from Task 6);\n3. **Scatter**: if $f[i]=1$, write $\\mathit{out}[\\mathit{idx}[i]] = x[i]$ (with threads; each write goes to its own slot).\n\n**Input**: line 1 is one integer $N$; line 2 has $N$ integers.\n\n**Output**: line 1 is one integer $C$ (the number of non-zero elements); line 2 has $C$ integers (the compacted sequence; an empty line when $C = 0$).",
+      "editable": [
+        "stream-compaction.cpp"
+      ],
+      "focus": {
+        "file": "stream-compaction.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "10\n0 7 0 3 0 0 5 2 0 9\n",
+            "output": "5\n7 3 5 2 9\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "三步里每一步都可以完全并行：标志是逐元素的、扫描见第 6 题、散射时不同线程写不同下标不冲突。",
+        "全零序列是边界：C=0，注意别解引用空数组。",
+        "这就是 GPU 上 sparse 数据处理（稀疏化、去重、vocabulary 构建）的核心原语。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 8 讲：数据并行思维（讲义）",
+          "href": "/courses/cs149/learn/lec08"
+        }
+      ],
+      "tags": [
+        "流压缩",
+        "扫描",
+        "散射"
+      ]
+    }
+  ]
+}

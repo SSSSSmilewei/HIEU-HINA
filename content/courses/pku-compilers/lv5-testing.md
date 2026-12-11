@@ -1,0 +1,27 @@
+> 本页是北京大学编译原理实践课程官方在线文档（pku-minic/online-doc，文档 v2.0.0）的中文原文，由生成脚本自官方仓库原样搬运，仅将图片与站内链接改为绝对地址，未改写内容。官方文档由 MaxXing 撰写，采用 CC BY-NC-SA 4.0 许可（署名—非商业性使用—相同方式共享），原文见 pku-minic.github.io/online-doc。本页英文对照由海纳协会借助机器翻译批量生成、经抽查修订，是非官方译文，如有出入以中文原文为准；两者都仅供本校师生内部非商业学习交流使用，不得对外转载。
+
+# Lv5.2. 测试
+
+目前你的编译器已经可以处理块语句了. 同时, 你的编译器在语义分析阶段还可以处理作用域. 非常棒!
+
+在完成本章之前, 先进行一些测试吧.
+
+## 本地测试
+
+测试 Koopa IR:
+
+```
+docker run -it --rm -v 项目目录:/root/compiler maxxing/compiler-dev \
+  autotest -koopa -s lv5 /root/compiler
+```
+
+测试 RISC-V 汇编:
+
+```
+docker run -it --rm -v 项目目录:/root/compiler maxxing/compiler-dev \
+  autotest -riscv -s lv5 /root/compiler
+```
+
+## 在线评测
+
+?> **TODO:** 待补充.

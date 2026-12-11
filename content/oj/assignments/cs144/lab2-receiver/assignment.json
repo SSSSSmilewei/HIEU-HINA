@@ -1,0 +1,72 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs144",
+  "id": "lab2-receiver",
+  "title": "实验 2：序列号回绕与 TCP 接收端（Wrap32 & TCPReceiver）",
+  "semester": "fa26",
+  "language": "zh",
+  "source": "https://cs144.github.io/assignments/check2.pdf",
+  "license": "实验说明与接口设计 © Stanford CS144 课程组（cs144.github.io，Checkpoint 2，Fall 2026 版文档）；站内骨架、测试与中文题面由海纳协会依据官方实验改编。仅供协会内部非商业学习交流使用。",
+  "item": "lab2",
+  "repoDir": "lab/lab2",
+  "intro": "这是 CS144 的第三个实验（官方 Checkpoint 2 的核心部分），两道题：先实现 **32 位序列号的回绕转换 `Wrap32`**（TCP 用 32 位表示序列号，而流的位置要用 64 位绝对序列号表示，两者要按「零点」换算）；再实现 **TCP 接收端 `TCPReceiver`**——接收对端发来的报文段，把载荷交给实验 1 的重组器，并回告对方「确认号」和「接收窗口」。\n\n**与官方 Minnow 实验的关系**：接口与官方一致（`wrapping_integers.hh`、`tcp_receiver.hh`），消息结构体简化掉了序列化部分（`tcp_sender_message.hh` / `tcp_receiver_message.hh` 为纯结构体）。第二题依赖你前两个实验的 `ByteStream` 与 `Reassembler`，可编辑文件包括它们的 `.hh/.cc`。\n\n**判题说明**：第 1 题只编译 `wrapping_integers.cc` 跑 `wrapping_test.cc`（7 个用例）；第 2 题额外编译 `tcp_receiver.cc` 等全部文件，跑 `wrapping_test.cc` 和 `tcp_receiver_test.cc`（共 17 个用例）；出现 `COMPILE_ERROR` 先修编译错误。",
+  "problems": [
+    {
+      "id": "wrap32",
+      "title": "序列号回绕转换 Wrap32",
+      "titleEn": "Converting between 64-bit indices and 32-bit sequence numbers",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "medium",
+      "statement": "实现 `wrapping_integers.hh` 中的两个静态/成员函数（代码写在 `wrapping_integers.cc`）：\n\n```cpp\nstatic Wrap32 wrap( uint64_t n, Wrap32 zero_point );\nuint64_t unwrap( Wrap32 zero_point, uint64_t checkpoint ) const;\n```\n\n**背景**：TCP 首部里的序列号只有 32 位，会在流超过 4 GiB 后回绕；而「这条流的第 N 个字节」需要用 64 位数表示。`Wrap32` 就是「以某个初始序列号（ISN，零点）为起点的 32 位序列号」。\n\n**要实现的语义**（与官方 Checkpoint 2 一致）：\n\n1. `wrap(n, zero_point)`：绝对序列号 `n`（64 位）换算成以 `zero_point` 为零点的 32 位序列号。数学上就是加法再取模 $2^{32}$。\n2. `unwrap(zero_point, checkpoint)`：把这个 32 位序列号换回绝对序列号。能与同一个 32 位值对应的绝对序列号有无穷多个（相差 $2^{32}$ 的倍数）；返回**离 `checkpoint` 最近**的那个（`checkpoint` 由调用方给出，用来消除歧义；平局时返回较小的一个，测试不考平局）。\n\n**测试**：`wrapping_test.cc` 有 7 组共 30 余个断言：零点为 0 和非 0 的基本换算、模 $2^{32}$ 回绕、以自身为 checkpoint 的恒等往返、跨圈取最近（例如 raw=0、checkpoint=$2^{32}-1$ 时应返回 $2^{32}$）、大 checkpoint（$2^{62}$ 量级）下的往返、以及零点前后一格的边界值。",
+      "statementEn": "Implement the two functions declared in `wrapping_integers.hh` (write the code in `wrapping_integers.cc`):\n\n```cpp\nstatic Wrap32 wrap( uint64_t n, Wrap32 zero_point );\nuint64_t unwrap( Wrap32 zero_point, uint64_t checkpoint ) const;\n```\n\n**Background**: TCP header sequence numbers are only 32 bits wide and wrap around after the stream exceeds 4 GiB, while \"byte N of this stream\" needs 64 bits. A `Wrap32` is a 32-bit sequence number relative to some initial sequence number (the ISN, i.e., the zero point).\n\n**Required semantics** (same as the official Checkpoint 2):\n\n1. `wrap(n, zero_point)`: convert an absolute sequence number `n` into a Wrap32 relative to `zero_point`. Mathematically it is addition followed by reduction modulo $2^{32}$.\n2. `unwrap(zero_point, checkpoint)`: convert this Wrap32 back to an absolute sequence number. Infinitely many absolute numbers map to the same 32-bit value (differing by multiples of $2^{32}$); return the one **closest to the checkpoint** (the caller supplies `checkpoint` to disambiguate; on a tie return the smaller one — the tests do not probe ties).\n\n**Tests**: `wrapping_test.cc` has 7 groups with 30+ assertions: basic conversion with zero points 0 and nonzero, wraparound modulo $2^{32}$, identity round-trips using the value itself as checkpoint, picking the nearest across a wrap (e.g., raw=0 with checkpoint=$2^{32}-1$ must return $2^{32}$), round-trips under huge checkpoints (on the order of $2^{62}$), and boundary values one step around the zero point.",
+      "editable": ["wrapping_integers.hh", "wrapping_integers.cc"],
+      "focus": { "file": "wrapping_integers.cc", "symbol": "unwrap" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_wrap.sh"],
+        "output": "ALL 7 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [
+        { "label": "第 4 讲：TCP 与拥塞控制", "href": "/courses/cs144/learn/lec04" }
+      ],
+      "hints": [
+        "wrap 是一句加法：`zero_point.raw_value_ + static_cast<uint32_t>( n )`（32 位加法自动回绕）。",
+        "unwrap 的候选值成对出现：比 checkpoint 小的最近候选是 `checkpoint - ((checkpoint - base) & 0xFFFFFFFF)`，比它大 $2^{32}$ 的那个是另一个候选；`base` 是 `raw_value_ - zero_point.raw_value_`（64 位减法自然回绕，低 32 位就是绝对序号模 $2^{32}$）。",
+        "比较两个候选到 checkpoint 的距离选近的；若减法回绕（说明 checkpoint 下方没有合法候选），直接取上面那个候选。伪代码：`delta = (ckpt - base) & 0xFFFFFFFF; prev = ckpt - delta; next = prev + 2^32; return prev > ckpt ? next : (ckpt - prev <= next - ckpt ? prev : next);`"
+      ],
+      "tags": ["CS144", "TCP", "模运算"]
+    },
+    {
+      "id": "tcp-receiver",
+      "title": "TCP 接收端 TCPReceiver",
+      "titleEn": "The TCP Receiver",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "medium",
+      "statement": "实现 `tcp_receiver.hh` 中的 `TCPReceiver`（代码写在 `tcp_receiver.cc`，成员加在头文件里）：\n\n```cpp\nvoid receive( TCPSenderMessage message, Reassembler& reassembler, Writer& inbound_stream );\nTCPReceiverMessage send( const Writer& inbound_stream ) const;\n```\n\n**要实现的语义**（与官方 Checkpoint 2 一致）：\n\n1. `receive`：收到对端发来的报文段（`TCPSenderMessage`：32 位序列号、SYN 标志、载荷、FIN 标志、RST）。带 SYN 的段确立初始序列号（ISN，即 `Wrap32` 的零点）；没收到 SYN 前一切载荷都无法定位。载荷第一个字节的绝对序号 = `seqno.unwrap(ISN, checkpoint)`，加上（若本段带 SYN）1；流索引 = 绝对序号 − 1（SYN 自己占一个序号）。把载荷连同 FIN 标志交给 `Reassembler::insert`。RST 段调用 `set_error()`。\n2. `send`：回给对端 `TCPReceiverMessage`——确认号 `ackno`：还没收到 SYN 时为空（`nullopt`）；收到后是「下一个还没收到的字节的绝对序号」的 32 位形式 = `wrap(bytes_pushed + 1, ISN)`（+1 是 SYN 占的那一位；若 FIN 也已收齐，再 +1）。窗口大小 `window_size`：`ByteStream` 的剩余容量，截断到 16 位。RST：流是否已出错。\n3. 重传的 SYN 段只登记一次 ISN，但其中载荷照常入流。\n\n**测试**：`tcp_receiver_test.cc` 有 10 个用例：SYN 前无确认号、纯 SYN、SYN 携带载荷、乱序段被重组器扣住、空洞补齐后确认号前进、FIN 收齐后确认号越过 FIN、FIN 乱序、窗口大小截断到 65535、重复 SYN 段去重、RST 置错、完整的乱序重组流程。",
+      "statementEn": "Implement the `TCPReceiver` declared in `tcp_receiver.hh` (write the code in `tcp_receiver.cc`; add members to the header):\n\n```cpp\nvoid receive( TCPSenderMessage message, Reassembler& reassembler, Writer& inbound_stream );\nTCPReceiverMessage send( const Writer& inbound_stream ) const;\n```\n\n**Required semantics** (same as the official Checkpoint 2):\n\n1. `receive`: accept a segment from the peer (`TCPSenderMessage`: 32-bit seqno, SYN flag, payload, FIN flag, RST). A segment with SYN establishes the initial sequence number (ISN, the Wrap32 zero point); before a SYN arrives, no payload can be placed. The absolute seqno of the payload's first byte is `seqno.unwrap(ISN, checkpoint)` plus 1 if this segment carries SYN; the stream index is that minus 1 (SYN occupies one seqno). Hand the payload and the FIN flag to `Reassembler::insert`. An RST segment calls `set_error()`.\n2. `send`: produce the `TCPReceiverMessage` to return — `ackno`: nullopt before any SYN; afterwards the 32-bit form of \"the absolute seqno of the next byte we haven't received\" = `wrap(bytes_pushed + 1, ISN)` (+1 for SYN; another +1 once FIN is fully received). `window_size`: the ByteStream's available capacity, truncated to 16 bits. `RST`: whether the stream is in error.\n3. A retransmitted SYN registers the ISN only once, but its payload still enters the stream.\n\n**Tests**: `tcp_receiver_test.cc` has 10 cases: no ackno before SYN, bare SYN, SYN with payload, out-of-order segments held by the Reassembler, ackno advancing once a gap fills, ackno passing FIN once complete, FIN out of order, window size capping at 65535, duplicate SYN dedup, RST marking error, and a full out-of-order reassembly flow.",
+      "editable": ["byte_stream.hh", "byte_stream.cc", "reassembler.hh", "reassembler.cc", "wrapping_integers.hh", "wrapping_integers.cc", "tcp_receiver.hh", "tcp_receiver.cc"],
+      "focus": { "file": "tcp_receiver.cc", "symbol": "receive" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_recv.sh"],
+        "output": "ALL 10 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [
+        { "label": "第 4 讲：TCP 与拥塞控制", "href": "/courses/cs144/learn/lec04" },
+        { "label": "第 3 讲：可靠传输与滑动窗口", "href": "/courses/cs144/learn/lec03" }
+      ],
+      "hints": [
+        "两个成员就够了：`std::optional<Wrap32>` 记 ISN、一个 bool 记是否收到过 SYN。每次 receive 先处理 RST 和 SYN，再把 `seqno.unwrap(ISN, bytes_pushed()+1)` 换算成流索引进 Reassembler。",
+        "checkpoint 用 `inbound_stream.bytes_pushed() + 1`（下一个期望字节的绝对序号附近），unwrap 永远不会跑偏。SYN 段的 payload 从绝对序号 +1 开始；非 SYN 段直接就是 payload 首字节序号。",
+        "ackno 三个组成部分：`bytes_pushed() + 1`（SYN）`+ (writer 已 close ? 1 : 0)`（FIN），再 `Wrap32::wrap(..., ISN)`。window 直接 `available_capacity()`，记得 16 位截断。伪代码见提示 2 的换算顺序。"
+      ],
+      "tags": ["CS144", "TCP", "接收端"]
+    }
+  ]
+}

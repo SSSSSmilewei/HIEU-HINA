@@ -1,0 +1,143 @@
+{
+ "format": "hiana-exam@1",
+ "id": "cs61c-final",
+ "course": "cs61c",
+ "item": "exam-final",
+ "title": "期末模拟考核（改编自 2026 暑期期末考试）",
+ "source": "UC Berkeley CS 61C Summer 2026 Final（期末考试）",
+ "license": "题目 © UC Berkeley CS 61C 课程组（Summer 2026，官方 Past Exams 归档），仅供协会内部学习交流；中文改编 海纳协会",
+ "minutes": 110,
+ "pass": 0.7,
+ "certificate": false,
+ "intro": "范围：全课程——数的表示、C 与指针、RISC-V、流水线、缓存、并行、虚拟内存，重心在期中之后的部分。\n\n- 限时 110 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 填空题写数或一条指令即可；十六进制带 `0x` 前缀、字母大写。\n- 改编说明：原卷 9 大题里，要写 C 代码、看图和查表的题站内暂不收，其余逐题改编。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+ "sections": [
+  {
+   "title": "第 1 大题：数的表示与 RISC-V（7 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q1",
+     "type": "text",
+     "points": 3,
+     "prompt": "把 −67 写成 16 位补码的十六进制表示。带 `0x` 前缀、字母大写、不要省略前导零。",
+     "accept": [
+      "0xFFBD"
+     ],
+     "explain": "67 = `0x0043`；2^16 − 67 = 65469 = `0xFFBD`。（原卷第 1 题，官方答案 0xFFBD。）"
+    },
+    {
+     "id": "final-q2",
+     "type": "text",
+     "points": 4,
+     "prompt": "把机器码 `0x00A42423` 翻译成 RISC-V 汇编。立即数用十进制、寄存器用名字（如 `s0`、`a0`），格式如 `lw t0 4(sp)`。",
+     "accept": [
+      "sw a0 8(s0)",
+      "sw a0, 8(s0)"
+     ],
+     "explain": "低 7 位 0100011 = store word；rs1 = 01000 = x8 = s0，rs2 = 01010 = x10 = a0；立即数 imm[11:5]=0000000、imm[4:0]=01000 → 8。即 `sw a0, 8(s0)`。（原卷第 1 题，官方答案 sw a0 8(s0)。）"
+    }
+   ]
+  },
+  {
+   "title": "第 2 大题：缓存（8 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q3",
+     "type": "text",
+     "points": 4,
+     "prompt": "64 MiB 内存的系统上有一个 32 KiB、4 路组相联、块大小 128 B 的缓存。Tag、Index、Offset 各多少位？按这个顺序回答三个数（如 `20 4 8`）。",
+     "accept": [
+      "13 6 7",
+      "13, 6, 7",
+      "13,6,7"
+     ],
+     "explain": "地址 26 位；Offset = log2(128) = 7；块数 = 32 KiB / 128 B = 256，组数 = 256 / 4 = 64 → Index = 6；Tag = 26 − 7 − 6 = 13。（原卷第 6 题，官方答案 13/6/7。）"
+    },
+    {
+     "id": "final-q4",
+     "type": "text",
+     "points": 4,
+     "prompt": "两级缓存：L1 命中率 95%、命中时间 2 周期；L2 命中率 80%、命中时间 15 周期；主存缺失代价 125 周期。求 AMAT（平均访存时间，单位周期，写一个数）。",
+     "accept": [
+      "4",
+      "4 cycles",
+      "4 周期"
+     ],
+     "explain": "AMAT = 2 + 0.05 × (15 + 0.2 × 125) = 2 + 0.05 × 40 = 4。第二级括号里是「L2 命中时间 + L2 再缺失的代价」。（原卷第 6 题，官方答案 4。）"
+    }
+   ]
+  },
+  {
+   "title": "第 3 大题：流水线冒险（3 分）",
+   "intro": "五级流水线（IF/ID/EX/MEM/WB），带完整转发，看这段循环体：\n\n```asm\nloop:\n    beq t0 a1 done     # 第 1 行\n    lw  t1 0(t2)       # 第 2 行\n    slli t1 t1 1       # 第 3 行\n    sw  t1 0(t2)       # 第 4 行\n    addi t0 t0 1       # 第 5 行\n    addi t2 t2 4       # 第 6 行\n    j loop             # 第 7 行\n```",
+   "questions": [
+    {
+     "id": "final-q5",
+     "type": "choice",
+     "points": 3,
+     "prompt": "关于第 2–4 行之间的数据冒险，哪个说法对？",
+     "choices": [
+      "第 2→3 行的 load-use 冒险必须停顿 1 周期；第 3→4 行可以靠转发解决，不用停顿",
+      "第 2→3 和第 3→4 行都能靠转发解决，不用停顿",
+      "第 2→3 和第 3→4 行都必须各停顿 1 周期",
+      "这三行之间没有数据冒险"
+     ],
+     "answer": 0,
+     "explain": "`lw` 的数据到 MEM 段末才有，紧跟的 `slli` 在 EX 段就要用 → 转发也接不上，停顿 1 周期（load-use 冒险）。`slli` 在 EX 算出 t1，第 4 行 `sw` 要的数据在 MEM 段才写 → EX/MEM 转发正好接上，不用停顿。（原卷第 5 题同型考点改编。）"
+    }
+   ]
+  },
+  {
+   "title": "第 4 大题：并行与数据竞争（3 分）",
+   "intro": "Stanford 队提交了这段 OpenMP 代码：\n\n```c\nuint32_t checksum = 0;\n#pragma omp parallel for\nfor (int i = 0; i < N; i++) {\n    uint32_t new_val = input[i] ^ 0xB0BACAFE;\n    output[i] = new_val;\n    checksum += new_val;\n}\n```",
+   "questions": [
+    {
+     "id": "final-q6",
+     "type": "multi",
+     "points": 3,
+     "prompt": "和串行版本（去掉 `#pragma omp`）相比，哪些结果是**有保证一致**的？选出全部。",
+     "choices": [
+      "output 数组的内容",
+      "checksum 的最终值"
+     ],
+     "answers": [
+      0
+     ],
+     "explain": "每个 i 的 `output[i]` 只由一个线程写，互不干扰，和串行一致。`checksum += new_val` 是读-改-写，多线程并发执行时互相覆盖，是数据竞争，最终值没有保证。（原卷第 7 题，官方答案：output 是、checksum 否。）"
+    }
+   ]
+  },
+  {
+   "title": "第 5 大题：虚拟内存（6 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "final-q7",
+     "type": "text",
+     "points": 4,
+     "prompt": "某系统：虚拟地址空间 32 MiB、物理地址空间 2 MiB、页大小 1 KiB。VPN、PPN、Offset 各多少位？按这个顺序回答三个数（如 `12 9 6`）。",
+     "accept": [
+      "15 11 10",
+      "15, 11, 10",
+      "15,11,10"
+     ],
+     "explain": "虚拟地址 25 位、物理地址 21 位；页内偏移 = log2(1 KiB) = 10 → VPN = 15、PPN = 11。（原卷第 9 题，官方答案 15/11/10。）"
+    },
+    {
+     "id": "final-q8",
+     "type": "choice",
+     "points": 2,
+     "prompt": "一次访存的 TLB 未命中、页表命中。接下来硬件做什么？",
+     "choices": [
+      "访问内存里的页表取出物理帧号，把翻译结果填进 TLB，再完成这次访存",
+      "直接用虚拟地址访存，同时后台更新 TLB",
+      "触发缺页异常，从磁盘把页面调入内存"
+     ],
+     "answer": 0,
+     "explain": "TLB 未命中 → 走页表（这次多花一次访存的时间），页表命中说明页面在内存里，取到 PPN 顺便填 TLB；缺页异常只在页表也查不到（页不在内存）时发生。（原卷第 9 题同型考点改编。）"
+    }
+   ]
+  }
+ ]
+}

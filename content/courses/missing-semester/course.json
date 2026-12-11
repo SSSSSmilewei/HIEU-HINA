@@ -47,6 +47,27 @@
    "title": "讲座",
    "items": [
     {
+     "id": "guide",
+     "kind": "reading",
+     "title": "开始之前：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "MIT Missing Semester 2026 官网",
+       "url": "https://missing.csail.mit.edu/"
+      }
+     ],
+     "practice": []
+    },
+    {
      "id": "course-shell",
      "kind": "lecture",
      "title": "第 1 讲：课程概览 + Shell 入门",
@@ -823,7 +844,7 @@
       {
        "id": "ship-lock",
        "type": "text",
-       "prompt": "记录依赖解析后的精确版本、以实现可复现的文件叫 ___ file（两个英文词，中间空格）。",
+       "prompt": "记录依赖解析后的精确版本、以实现可复现的文件叫 ___（两个英文词，中间空格）。",
        "answer": [
         "lock file",
         "lockfile"

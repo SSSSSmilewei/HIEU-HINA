@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "title": "由各阶矩算相关系数",
+  "origin": "official",
+  "prompt": "设随机变量 $X, Y$ 满足 $\\mathbb{E}[X] = 1$，$\\mathbb{E}[Y] = 2$，$\\mathbb{E}[X^2] = 2$，$\\mathbb{E}[Y^2] = 8$，$\\mathbb{E}[XY] = 3$。求 $\\operatorname{Corr}(X, Y)$，写成分数。（改编自 HW 11 第 1 题(c)）",
+  "answer": [
+   "1/2",
+   "0.5"
+  ],
+  "explain": "$\\operatorname{Var}(X) = 2 - 1^2 = 1$，$\\operatorname{Var}(Y) = 8 - 2^2 = 4$，$\\operatorname{cov}(X, Y) = 3 - 1 \\times 2 = 1$，故 $\\operatorname{Corr}(X, Y) = \\frac{\\operatorname{cov}(X,Y)}{\\sigma(X)\\sigma(Y)} = \\frac{1}{1 \\times 2} = \\frac{1}{2}$。顺带一提，$\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y) - 2\\operatorname{cov}(X,Y) = 1 + 4 - 2 = 3$。出处：HW 11 第 1 题(c) 官方解答。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "title": "这些矩可能来自独立的 X、Y 吗",
+  "origin": "official",
+  "prompt": "沿用上题数据：$\\mathbb{E}[X] = 1$，$\\mathbb{E}[Y] = 2$，$\\mathbb{E}[XY] = 3$。$X$ 与 $Y$ 有可能相互独立吗？（改编自 HW 11 第 1 题(d)）",
+  "options": [
+   "不可能：若独立则 $\\mathbb{E}[XY] = \\mathbb{E}[X]\\mathbb{E}[Y] = 2$，但实际 $\\mathbb{E}[XY] = 3 \\ne 2$",
+   "可能：因为 $\\operatorname{Var}(X)$ 与 $\\operatorname{Var}(Y)$ 都大于零",
+   "可能：因为 $\\operatorname{Corr}(X, Y) = \\frac{1}{2}$ 没有越出 $[-1, 1]$ 的范围",
+   "无法判断：题目没有给出 $X$ 与 $Y$ 的联合分布"
+  ],
+  "answer": 0,
+  "explain": "独立蕴含 $\\mathbb{E}[XY] = \\mathbb{E}[X]\\mathbb{E}[Y]$（Note 21 定理 21.4 / Note 22 性质 2），这里 $3 \\ne 1 \\times 2 = 2$，矛盾，故不可能独立。B 错（方差为正与独立性无关）；C 错（相关系数落在 $[-1, 1]$ 内是恒成立的，不构成独立的证据）；D 错（给出的各阶矩已足以排除独立性）。出处：HW 11 第 1 题(d) 官方解答。"
+ },
+ {
+  "id": "q3",
+  "type": "text",
+  "title": "不放回抽球的协方差",
+  "origin": "official",
+  "prompt": "袋中有 5 个红球和 5 个蓝球，不放回地随机取出两个球。$X_1$、$X_2$ 分别为「第一个球是红球」「第二个球是红球」的指示变量。求 $\\operatorname{cov}(X_1, X_2)$，写成分数。（改编自 HW 11 第 4 题(a)）",
+  "answer": [
+   "-1/36",
+   "−1/36"
+  ],
+  "explain": "$\\mathbb{E}[X_1] = \\mathbb{E}[X_2] = \\frac{5}{10} = \\frac{1}{2}$（由对称性），$\\mathbb{E}[X_1 X_2] = \\mathbb{P}[\\text{两球皆红}] = \\frac{5}{10} \\times \\frac{4}{9} = \\frac{2}{9}$。故 $\\operatorname{cov}(X_1, X_2) = \\frac{2}{9} - \\frac{1}{2} \\times \\frac{1}{2} = -\\frac{1}{36}$。取走一个红球后袋中红球变少，第二球更难再取到红色，故协方差为负。出处：HW 11 第 4 题(a) 官方解答。"
+ },
+ {
+  "id": "q4",
+  "type": "choice",
+  "title": "协方差与相关系数的性质",
+  "origin": "official",
+  "prompt": "关于协方差与相关系数，下列说法正确的有哪些？（多选，改编自 Note 22 性质清单与定理 22.1）",
+  "options": [
+   "$\\operatorname{cov}(X, X) = \\operatorname{Var}(X)$，即方差是协方差的特例",
+   "若 $X, Y$ 相互独立，则 $\\operatorname{cov}(X, Y) = 0$",
+   "$\\operatorname{cov}(X, Y) = 0$ 蕴含 $X, Y$ 相互独立",
+   "对任意满足 $\\sigma(X) > 0$、$\\sigma(Y) > 0$ 的随机变量，$-1 \\le \\operatorname{Corr}(X, Y) \\le 1$"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explain": "A、B、D 正确，分别对应 Note 22 的性质 3、性质 2 与定理 22.1。C 错：协方差为零只排除线性关联，不保证独立——逆命题不成立是讲义明确强调的常见误区（例：$X$ 等概率取 $-1, 0, 1$，$Y = X^2$，则 $\\operatorname{cov}(X, Y) = 0$ 但 $Y$ 完全由 $X$ 决定）。出处：Note 22 第 2 节性质清单与定理 22.1。"
+ }
+]

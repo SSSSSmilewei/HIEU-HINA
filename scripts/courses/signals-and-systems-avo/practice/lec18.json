@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lec18-q1",
+    "type": "choice",
+    "prompt": "想用「采样 + 离散时间滤波 + 重建」实现一个截止频率为 $500\\pi$ rad/s 的连续时间理想低通。采样周期 $T$ 最大可取多少？（改编自官方习题 P18.2）",
+    "options": [
+      "$1$ ms",
+      "$2$ ms",
+      "$4$ ms",
+      "$5$ ms"
+    ],
+    "answer": 1,
+    "explain": "连续域最高有效频率 $\\omega=500\\pi$ 最多映射到离散域折叠点 $\\Omega=\\pi$。由 $\\Omega=\\omega T$ 得 $T\\le\\pi/(500\\pi)=1/500$ s $=2$ ms（终端实算）。此时离散滤波器 $G(\\Omega)$ 是截止为 $\\pi$ 的理想低通；若 $T$ 更小，则 $G(\\Omega)$ 的截止相应小于 $\\pi$。",
+    "origin": "official"
+  },
+  {
+    "id": "lec18-q2",
+    "type": "choice",
+    "prompt": "采样频率为 $20$ kHz 的「采样 + 离散时间处理」系统没有抗混叠滤波器。输入 $x_c(t)=\\cos(2\\pi\\cdot27000\\,t)$ 时，输出重建信号的频率是多少 Hz？（改编自官方习题 P18.3）",
+    "options": [
+      "$27000$ Hz",
+      "$13000$ Hz",
+      "$7000$ Hz",
+      "$3000$ Hz"
+    ],
+    "answer": 2,
+    "explain": "$27000>20000/2$，混叠发生：采样序列的频率折叠为 $27000-20000=7000$ Hz（终端实算验证；同法 $17000$ Hz 折叠为 $3000$ Hz，而 $5000$ Hz 不混叠）。重建出的正弦频率由混叠后的序列频率决定，与原输入频率无关。",
+    "origin": "official"
+  },
+  {
+    "id": "lec18-q3",
+    "type": "choice",
+    "prompt": "可调带宽滤波器结构中，离散时间滤波器的截止为 $\\pi/2$，要求它对应连续时间截止 $\\omega_c$；输入端抗混叠滤波器截止为 $\\omega_a$。用 $\\omega_c$ 表示，采样周期 $T_0$ 与 $\\omega_a$ 分别应取多少？（改编自官方习题 P18.4）",
+    "options": [
+      "$T_0=\\pi/(2\\omega_c)$，$\\omega_a=2\\omega_c$",
+      "$T_0=\\pi/\\omega_c$，$\\omega_a=\\omega_c$",
+      "$T_0=\\pi/(2\\omega_c)$，$\\omega_a=\\omega_c/2$",
+      "$T_0=2\\pi/\\omega_c$，$\\omega_a=2\\omega_c$"
+    ],
+    "answer": 0,
+    "explain": "映射关系 $\\Omega=\\omega T_0$：要求 $\\pi/2$ 对应 $\\omega_c$，即 $\\pi/2=\\omega_c T_0$，故 $T_0=\\pi/(2\\omega_c)$。抗混叠截止须在半采样频率处：$\\omega_a=\\pi/T_0=2\\omega_c$（终端实算验证：$\\omega_c=100\\pi$ 时 $\\omega_c T_0=\\pi/2$、$\\omega_a=200\\pi$）。",
+    "origin": "official"
+  }
+]

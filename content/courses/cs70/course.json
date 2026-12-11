@@ -1,17 +1,20 @@
 {
  "format": "hiana-course@1",
  "slug": "cs70",
- "title": "UCB CS70 : discrete Math and probability theory",
+ "title": "UCB CS70：离散数学与概率论（Discrete Mathematics and Probability Theory）",
  "category": "数学进阶",
  "provider": "UC Berkeley",
- "instructors": [],
- "language": "无",
- "prerequisites": "无",
+ "instructors": [
+  "Josh Hug",
+  "Manuel Sabin"
+ ],
+ "language": "无（数学证明为主）",
+ "prerequisites": "无；建议先学过一门编程入门课（CS50x 或 CS61A）",
  "difficulty": 3,
- "hours": "60 小时",
+ "hours": "120 小时",
  "summary": "伯克利的离散数学入门课程，个人觉得这门课最大的亮点在于并不是单纯的理论知识的讲授，而是在每个模块都会介绍理论知识在实际算法中的运用，让计算机系的学生在夯实理论基础的同时，跳脱出冰冷形式化的数学符号，在实际应用中感受和体会理论的本质。",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "讲义与习题 © UC Berkeley CS70 课程组（eecs70.org，内部学习交流使用）；讲座录像 © UC Berkeley（2015 春季，哔哩哔哩中英字幕搬运版）；中文翻译与改编 海纳协会，非官方、仅限本校非商业学习",
  "intro": {
   "community": "## 课程简介\n\n伯克利的离散数学入门课程，个人觉得这门课最大的亮点在于并不是单纯的理论知识的讲授，而是在每个模块都会介绍理论知识在实际算法中的运用，让计算机系的学生在夯实理论基础的同时，跳脱出冰冷形式化的数学符号，在实际应用中感受和体会理论的本质。\n\n具体的理论与算法的对应关系列举如下：\n\n- 逻辑证明：稳定匹配算法\n- 图论：网络拓扑设计\n- 基础数论：RSA 算法\n- 多项式环：纠错码设计\n- 概率论：哈希表设计、负载均衡等等\n\n课程 notes 也写得非常深入浅出，公式推导与实际例子星罗棋布，阅读体验很好。\n\n## 课程资源\n\n- 课程网站：<http://www.eecs70.org/>\n- 课程教材：参见课程 notes\n- 课程作业：参见课程 Schedule\n\n## 资源汇总\n\n@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/UCB-CS70 - GitHub](https://github.com/PKUFlyingPig/UCB-CS70) 中。\n",
   "communitySource": {
@@ -29,10 +32,2934 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "http://www.eecs70.org/"
+   "label": "CS70 官方主页（站内讲义按 2026 秋季整理）",
+   "url": "https://eecs70.org/"
+  },
+  {
+   "kind": "video",
+   "label": "哔哩哔哩：2015 春录像（中英字幕，28 集）",
+   "url": "https://www.bilibili.com/video/BV1e1421r74V/"
+  },
+  {
+   "kind": "exams",
+   "label": "官方往年试卷与解答",
+   "url": "https://eecs70.org/resources/previous-exams"
+  },
+  {
+   "kind": "website",
+   "label": "官方作业与讨论课存档（GitHub：Kettenkrado/UCB-CS70，2024 春）",
+   "url": "https://github.com/Kettenkrado/UCB-CS70"
+  },
+  {
+   "kind": "video",
+   "label": "哔哩哔哩：2015 春录像（中英字幕，28 集）",
+   "url": "https://www.bilibili.com/video/BV1e1421r74V/"
+  },
+  {
+   "kind": "website",
+   "label": "官方作业与讨论课存档（GitHub：Kettenkrado/UCB-CS70，2024 春）",
+   "url": "https://github.com/Kettenkrado/UCB-CS70"
+  },
+  {
+   "kind": "video",
+   "label": "哔哩哔哩：2015 春录像（中英字幕，28 集）",
+   "url": "https://www.bilibili.com/video/BV1e1421r74V/"
+  },
+  {
+   "kind": "website",
+   "label": "官方作业与讨论课存档（GitHub：Kettenkrado/UCB-CS70，2024 春）",
+   "url": "https://github.com/Kettenkrado/UCB-CS70"
   }
  ],
- "modules": [],
- "titleEn": "Discrete Mathematics and Probability Theory"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "开始之前：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "CS70 官方主页（2026 秋季，站内讲义按这一版整理）",
+       "url": "https://eecs70.org/"
+      },
+      {
+       "kind": "video",
+       "label": "哔哩哔哩：2015 春录像（中英字幕，28 集）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/"
+      },
+      {
+       "kind": "exams",
+       "label": "官方往年试卷与解答",
+       "url": "https://eecs70.org/resources/previous-exams"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-0",
+   "title": "第 0 周：证明入门",
+   "items": [
+    {
+     "id": "note-0",
+     "kind": "lecture",
+     "title": "讲次 0：集合与数学记号",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "note-0",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：命题与量词（2015-01-20）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n0.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n0.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 0 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw00.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "幂集的基数",
+       "origin": "review",
+       "type": "choice",
+       "prompt": "设 $S = \\{1, 2, 3\\}$，则 $S$ 的幂集 $\\mathcal{P}(S)$（即 $S$ 的全部子集组成的集合）一共有多少个元素？",
+       "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+       ],
+       "answer": 1,
+       "explain": "依据 Note 0「笛卡尔积与幂集」一节：若 $|S| = k$，则 $|\\mathcal{P}(S)| = 2^k$。这里 $k = 3$，故 $|\\mathcal{P}(S)| = 2^3 = 8$。直观理由：$S$ 的每个子集都要对每个元素独立地决定「收不收」，3 个元素各 2 种选择，共 $2 \\times 2 \\times 2 = 8$ 个。也可以逐个列出：空集、3 个单元素集、3 个二元子集、全集 $S$，合计 8 个。Python 验证：itertools 生成 $S$ 的全部子集恰为 8 个。"
+      },
+      {
+       "id": "q2",
+       "title": "交、并、差",
+       "origin": "review",
+       "type": "choice",
+       "prompt": "设 $A = \\{1, 2, 3, 4\\}$，$B = \\{3, 4, 5\\}$。下列哪些说法是正确的？（多选：全部选对才得分）",
+       "options": [
+        "$A \\cap B = \\{3, 4\\}$",
+        "$A \\cup B = \\{1, 2, 3, 4, 5\\}$",
+        "$A \\setminus B = \\{1, 2\\}$",
+        "$B \\subseteq A$"
+       ],
+       "explain": "交集是同时属于两个集合的元素：$A \\cap B = \\{3, 4\\}$；并集把两边元素合并、不重复：$A \\cup B = \\{1, 2, 3, 4, 5\\}$；差集 $A \\setminus B$ 取在 $A$ 中但不在 $B$ 中的元素：$\\{1, 2\\}$；而 $5 \\in B$ 但 $5 \\notin A$，所以 $B$ 不是 $A$ 的子集。以上均按 Note 0「交集与并集」「相对补」两节的定义直接验证。",
+       "answer": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "id": "q3",
+       "title": "全称命题的反例",
+       "origin": "review",
+       "type": "choice",
+       "prompt": "命题「对所有自然数 $n$，$n^2 + n + 41$ 都是素数」是假命题——Note 0 用它说明：验证再多具体情形，也代替不了证明。下列哪个 $n$ 可以作为反例，即使得 $n^2 + n + 41$ 不是素数？",
+       "options": [
+        "$n = 1$",
+        "$n = 39$",
+        "$n = 40$",
+        "$n = 2$"
+       ],
+       "answer": 2,
+       "explain": "$n = 1$ 时得 $43$、$n = 2$ 时得 $47$，都是素数；$n = 39$ 时得 $39^2 + 39 + 41 = 1601$，仍是素数（试除所有不超过 $\\sqrt{1601} \\approx 40.01$ 的素数都不整除，SymPy isprime(1601) = True）；$n = 40$ 时得 $40^2 + 40 + 41 = 1681 = 41^2$，是合数。因此反例取 $n = 40$。事实上对 $0 \\le n \\le 39$ 该式都是素数，$n = 40$ 恰是最小反例（SymPy 逐个验证）。"
+      },
+      {
+       "id": "q4",
+       "title": "笛卡尔积有多少有序对",
+       "origin": "review",
+       "type": "text",
+       "prompt": "设 $A = \\{1, 2, 3\\}$，$B = \\{u, v\\}$（Note 0「笛卡尔积与幂集」一节的例子）。笛卡尔积 $A \\times B$ 由所有有序对 $(a, b)$ 组成，其中 $a \\in A$、$b \\in B$。$A \\times B$ 中一共有多少个有序对？",
+       "answer": [
+        "6"
+       ],
+       "explain": "按定义 $A \\times B = \\{(1, u), (1, v), (2, u), (2, v), (3, u), (3, v)\\}$，共 $3 \\times 2 = 6$ 个有序对。一般地有 $|A \\times B| = |A| \\cdot |B|$：第一个分量有 $|A|$ 种选法，第二个分量有 $|B|$ 种选法，互相独立。"
+      }
+     ]
+    },
+    {
+     "id": "note-1",
+     "kind": "lecture",
+     "title": "讲次 1：证明",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-1",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：证明（2015-01-22）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n1.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n1.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 0 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw00.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "作业解答（hw00-sol.pdf）",
+       "url": "https://eecs70.org/assets/pdf/hw00-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "偶数加奇数",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 0 第 4 题。命题：「一个偶数与一个奇数之和是奇数。」设 $e$ 为偶数、$o$ 为奇数，即存在整数 $k, m$ 使 $e = 2k$、$o = 2m + 1$。要完成这个命题的直接证明，应把 $e + o$ 整理成什么形式？",
+       "options": [
+        "$e + o = 2(k + m) + 1$",
+        "$e + o = 2(k + m)$",
+        "$e + o = 2km + 1$",
+        "$e + o = 2(km + 1)$"
+       ],
+       "answer": 0,
+       "explain": "$e + o = 2k + (2m + 1) = 2(k + m) + 1$。由整数集对加法封闭，$k + m \\in \\mathbb{Z}$，故 $e + o$ 具有「$2 \\times$ 整数 $+ 1$」的形式，是奇数（即官方解答 HW 0 第 4 题 (d) 的写法）。其余选项均不成立：$2(k + m)$ 是偶数；$2km + 1$ 与 $2(km + 1)$ 都不能由 $2k + 2m + 1$ 恒等变形得到，例如取 $k = 0$、$m = 3$ 时 $e + o = 7$，而 $2km + 1 = 1$、$2(km + 1) = 2$。"
+      },
+      {
+       "id": "q2",
+       "title": "除以 3 余 1",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 0 第 5 题 (b)。设整数 $m$ 除以 $3$ 余 $1$，即存在整数 $k$ 使 $m = 3k + 1$。下列哪些数除以 $3$ 也恰好余 $1$？（多选：全部选对才得分）",
+       "options": [
+        "$m^2$",
+        "$m^3$",
+        "$m + 1$",
+        "$2m$"
+       ],
+       "explain": "$m^2 = (3k + 1)^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$，余 $1$；$m^3 = (3k + 1)^3 = 27k^3 + 27k^2 + 9k + 1 = 3(9k^3 + 9k^2 + 3k) + 1$，余 $1$，这正是官方解答 HW 0 第 5 题 (b) 所证的结论（注意：官方解答印刷的展开式系数有笔误，正确展开如上，SymPy 验证 $(3k+1)^3 = 27k^3 + 27k^2 + 9k + 1$）。而 $m + 1 = 3k + 2$，余 $2$；$2m = 6k + 2$，也余 $2$。数值验证：$m = 4$ 时 $16 \\bmod 3 = 1$、$64 \\bmod 3 = 1$、$5 \\bmod 3 = 2$、$8 \\bmod 3 = 2$；$m = 7, 10, 13$ 同样成立。",
+       "answer": [
+        0,
+        1
+       ]
+      },
+      {
+       "id": "q3",
+       "title": "11 的整除判别",
+       "origin": "official",
+       "type": "text",
+       "prompt": "改编自 HW 0 第 6 题（stretch 题）。四位数 $5291$ 的「交替和」$5 - 2 + 9 - 1 = 11$ 能被 $11$ 整除；仿照 Note 1 定理 1.2 的证法可以证明：交替和能被 $11$ 整除的四位数，其本身也能被 $11$ 整除。请算出 $5291 \\div 11$ 的商。",
+       "answer": [
+        "481"
+       ],
+       "explain": "按官方解答的分解：$N = 1000a + 100b + 10c + d = 11(91a + 9b + c) + (-a + b - c + d)$。对 $a=5, b=2, c=9, d=1$：$-5 + 2 - 9 + 1 = -11$ 也是 $11$ 的倍数，故 $N = 11 \\times (91 \\cdot 5 + 9 \\cdot 2 + 9 - 1) = 11 \\times 481 = 5291$，商为 $481$。Python 验证：$5291 // 11 = 481$，$481 \\times 11 = 5291$。"
+      },
+      {
+       "id": "q4",
+       "title": "奇数的平方",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 Disc 0 第 2 题。设 $n$ 为奇自然数，即存在整数 $m$ 使 $n = 2m + 1$。注意 $m$ 与 $m + 1$ 是连续整数，其中必有一个是偶数。据此可以证明：$n^2$ 除以 $8$ 的余数是多少？",
+       "options": [
+        "余 $1$",
+        "余 $3$",
+        "余 $5$",
+        "余 $7$"
+       ],
+       "answer": 0,
+       "explain": "$n^2 = (2m + 1)^2 = 4m^2 + 4m + 1 = 4m(m + 1) + 1$。$m$ 与 $m + 1$ 中必有一个偶数，故 $m(m + 1) = 2j$，于是 $n^2 = 8j + 1$，除以 $8$ 余 $1$（官方解答 Disc 0 第 2 题的结论）。Python 验证：对 $n = 1, 3, 5, \\ldots, 99$，$n^2 \\bmod 8$ 恒为 $1$。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-1",
+   "title": "第 1 周：命题逻辑与证明技巧",
+   "items": [
+    {
+     "id": "note-2",
+     "kind": "lecture",
+     "title": "讲次 2：命题逻辑",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-2",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：命题与量词（2015-01-20）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n2.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n2.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 1 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw01-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 0 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis00-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "命题真值速算",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "设 $P$：「3 是奇数」，$Q$：「4 是奇数」，$R$：「$4 + 5 = 49$」。下列命题中真值为真的有哪些？（多选：全部选对方可得分。改编自 Note 2 的概念检查与蕴含一节的例子）",
+       "options": [
+        "$P \\land R$",
+        "$P \\lor R$",
+        "$\\lnot Q$",
+        "$Q \\implies P$"
+       ],
+       "answer": [
+        1,
+        2,
+        3
+       ],
+       "explain": "$P$ 为真（3 是奇数），$Q$、$R$ 为假。逐个计算：$P \\land R = T \\land F = F$；$P \\lor R = T \\lor F = T$；$\\lnot Q = T$；$Q \\implies P$ 因前提 $Q$ 为假而空真，取值为真。故第 2、3、4 项为真，第 1 项为假。出处：Note 2「命题与命题形式」概念检查及「蕴含」一节的例子。"
+      },
+      {
+       "id": "q2",
+       "title": "哪个是逆否命题",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "已知命题「如果你通过了课程，你就会收到证书」（即 $P \\implies Q$）。下列命题中与它逻辑等价的是哪一个？（改编自 Note 2「蕴含」一节）",
+       "options": [
+        "如果你没有通过课程，你就不会收到证书",
+        "如果你没有收到证书，你就没有通过课程",
+        "如果你收到了证书，你就通过了课程",
+        "如果你通过了课程，你就不会收到证书"
+       ],
+       "answer": 1,
+       "explain": "$P \\implies Q$ 与其逆否命题 $\\lnot Q \\implies \\lnot P$ 逻辑等价（两者真值表逐行相同）。「没有收到证书」即 $\\lnot Q$，「没有通过课程」即 $\\lnot P$，故选第 2 项。第 1 项是否命题 $\\lnot P \\implies \\lnot Q$：反例——通过了课程（$P$ 真）却没发证书（$Q$ 假）时，原命题为假而否命题为真；第 3 项是逆命题 $Q \\implies P$，同样不等价；第 4 项与原命题方向相反，不等价。出处：Note 2「蕴含」一节的证书例子与逆否/逆命题的讨论。"
+      },
+      {
+       "id": "q3",
+       "title": "量词的顺序",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于整数集 $\\mathbb{Z}$，下列说法正确的是哪一个？（改编自 Note 2「量词」一节的数学例子）",
+       "options": [
+        "$(\\forall x \\in \\mathbb{Z})(\\exists y \\in \\mathbb{Z})\\,(x < y)$ 为真：任给一个整数，都存在比它更大的整数",
+        "$(\\exists y \\in \\mathbb{Z})(\\forall x \\in \\mathbb{Z})\\,(x < y)$ 为真：存在最大的整数",
+        "两条陈述都为真",
+        "两条陈述都为假"
+       ],
+       "answer": 0,
+       "explain": "第一条为真：对任何整数 $x$，取 $y = x + 1$ 即有 $x < y$。第二条说的是「存在一个比所有整数都大的整数 $y$」，即存在最大的整数，为假——对任何 $y$，取 $x = y$ 便使 $x < y$ 不成立。两条陈述仅仅交换了量词顺序，真值却不同，说明量词不能随意交换。出处：Note 2「量词」一节的例子。"
+      },
+      {
+       "id": "q4",
+       "title": "素数多项式的最小反例",
+       "origin": "official",
+       "type": "text",
+       "prompt": "命题「对所有自然数 $n$，$n^2 + n + 41$ 都是素数」为假。求使它不成立的最小自然数 $n$。（填阿拉伯数字。改编自 Note 2「量词」一节的谓词例子）",
+       "answer": [
+        "40"
+       ],
+       "explain": "逐个检验：$n = 0, 1, 2, \\ldots, 39$ 时，$n^2 + n + 41$ 的值 $41, 43, 47, \\ldots, 1601$ 都是素数；到 $n = 40$ 时，$40^2 + 40 + 41 = 1681 = 41 \\times 41$，不再是素数。因此最小反例是 $n = 40$。（Note 2 正文用的是另一个反例 $n = 41$：$41^2 + 41 + 41 = 1763 = 41 \\times 43$。）出处：Note 2「量词」一节。"
+      }
+     ]
+    },
+    {
+     "id": "note-3",
+     "kind": "lecture",
+     "title": "讲次 3：证明技巧（二）：逆否与反证",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-3",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：证明（2015-01-22）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n3.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n3.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 1 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw01-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "整除与奇偶的逆否",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "定理 3.1：设 $n$ 为正整数，$d$ 整除 $n$。若 $n$ 是奇数，则 $d$ 是奇数。下列哪个是它的逆否命题（与原命题逻辑等价）？（改编自 Note 3 定理 3.1）",
+       "options": [
+        "若 $d$ 是奇数，则 $n$ 是奇数",
+        "若 $d$ 是偶数，则 $n$ 是偶数",
+        "若 $n$ 是偶数，则 $d$ 是偶数",
+        "若 $d$ 不整除 $n$，则 $n$ 不是奇数"
+       ],
+       "answer": 1,
+       "explain": "记 $P$ 为「$n$ 是奇数」、$Q$ 为「$d$ 是奇数」，原命题即 $P \\implies Q$，其逆否命题 $\\lnot Q \\implies \\lnot P$ 读作「若 $d$ 是偶数，则 $n$ 是偶数」，故选第 2 项。第 1 项是逆命题 $Q \\implies P$：反例 $n = 6$、$d = 3$，$d$ 是奇数而 $n$ 是偶数；第 3 项是否命题 $\\lnot P \\implies \\lnot Q$：反例 $n = 2$、$d = 1$。它们都不与原命题等价；第 4 项改变了整除关系，无从谈起。出处：Note 3 定理 3.1 及其概念检查。"
+      },
+      {
+       "id": "q2",
+       "title": "改证逆否（HW 1）",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "要证明「对所有实数 $a$、$b$：若 $a + b \\le 15$，则 $a \\le 11$ 或 $b \\le 4$」，直接证明不便。按逆否证明的思路，应当改证哪一个命题？（改编自 HW 1 第 4(a) 题）",
+       "options": [
+        "若 $a > 11$ 且 $b > 4$，则 $a + b > 15$",
+        "若 $a > 11$ 或 $b > 4$，则 $a + b > 15$",
+        "若 $a + b > 15$，则 $a > 11$ 且 $b > 4$",
+        "若 $a + b \\le 15$，则 $a \\le 11$ 且 $b \\le 4$"
+       ],
+       "answer": 0,
+       "explain": "记 $P$ 为「$a + b \\le 15$」、$Q$ 为「$a \\le 11 \\lor b \\le 4$」。逆否命题是 $\\lnot Q \\implies \\lnot P$：由德摩根律 $\\lnot Q$ 即 $a > 11$ 且 $b > 4$，$\\lnot P$ 即 $a + b > 15$，故应改证第 1 项——它确实好证：$a + b > 11 + 4 = 15$。其余选项都不对：第 2 项把「且」错成「或」，反例 $a = 12$、$b = 0$，此时 $a + b = 12 \\le 15$；第 3 项是逆否之外的否命题 $\\lnot P \\implies \\lnot Q$，反例 $a = 16$、$b = 0$；第 4 项把结论的「或」错成「且」，反例 $a = 0$、$b = 15$（$a + b = 15 \\le 15$，但 $b > 4$）。出处：HW 1 第 4(a) 题（Note 3「逆否证明」）。"
+      },
+      {
+       "id": "q3",
+       "title": "欧几里得反证的要点",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "在「素数有无穷多个」的反证法中：假设素数只有 $k$ 个，记作 $p_1, p_2, \\ldots, p_k$；令 $q = p_1 p_2 \\cdots p_k + 1$，$r = p_1 p_2 \\cdots p_k$。下列说法正确的有哪些？（多选：全部选对方可得分。改编自 Note 3 定理 3.3 与 HW 1 第 5 题）",
+       "options": [
+        "$q$ 比全部 $k$ 个素数都大，因此 $q$ 不可能是 $p_1, \\ldots, p_k$ 中的任何一个",
+        "由构造可知 $q$ 一定是素数",
+        "设 $p$ 是 $q$ 的一个素因子，则 $p$ 同时整除 $q$ 和 $r$，于是 $p$ 整除 $q - r = 1$，得 $p = 1$，与 $p$ 是素数矛盾",
+        "矛盾说明「素数只有有限多个」这一假设不成立，从而素数有无穷多个"
+       ],
+       "answer": [
+        0,
+        2,
+        3
+       ],
+       "explain": "第 1 项对：$q$ 等于全部素数之积再加一，严格大于每个 $p_i$，故不在列表之中。第 2 项错：$q$ 未必是素数——反例：取全部素数为 $2, 3, 5, 7, 11, 13$ 时，$q = 30031 = 59 \\times 509$；欧几里得的证明也从不声称 $q$ 是素数，只用引理 3.1 得出 $q$ 有素因子 $p$。第 3 项对：$p \\mid q$ 且 $p \\mid r$ 蕴含 $p \\mid (q - r)$，而 $q - r = 1$，只有 $1$ 整除 $1$，故 $p = 1$ 不是素数，矛盾。第 4 项对：假设导出矛盾，由反证法假设不成立。出处：Note 3 定理 3.3 的证明；HW 1 第 5 题要求完整写出该证明。"
+      },
+      {
+       "id": "q4",
+       "title": "鸽笼原理数头发",
+       "origin": "official",
+       "type": "text",
+       "prompt": "已知每个人头上的头发数在 $0$ 到 $500000$ 之间（共 $500001$ 种可能取值）。至少要有多少人，才能保证其中必有两人头发数恰好相同？（填阿拉伯数字。改编自 Note 3 鸽笼原理的旧金山例子）",
+       "answer": [
+        "500002"
+       ],
+       "explain": "把「头发数」看作盒子（共 $500001$ 个），人看作物品。要保证两人头发数相同，人数必须超过盒子数：$500001 + 1 = 500002$。人数恰为 $500001$ 时，理论上仍可能人人头发数互不相同（恰好占满全部 $500001$ 种取值）；再加一人，由鸽笼原理（$n > k$ 时至少一盒装多个物品），必有两人头发数相同。旧金山人口超过 $800000 > 500001$，因此必有两人头发数恰好相同。出处：Note 3 定理 3.2（鸽笼原理）及其后的旧金山例子。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-2",
+   "title": "第 2 周：归纳法与模算术",
+   "items": [
+    {
+     "id": "note-4",
+     "kind": "lecture",
+     "title": "讲次 4：数学归纳法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-4",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：归纳法（2015-01-27）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n4.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n4.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 2 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw02-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 1 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis01-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "归纳基例取几？",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 2 第 1 题（Induction Starter）。记 $P(n)$ 为不等式 $2^n < n!$。我们想用归纳法证明「存在 $n_0$，使 $P(n)$ 对一切 $n \\ge n_0$ 成立」。归纳证明的基例应取 $n_0$ 为多少？",
+       "options": [
+        "$n_0 = 1$",
+        "$n_0 = 2$",
+        "$n_0 = 3$",
+        "$n_0 = 4$"
+       ],
+       "answer": 3,
+       "explain": "逐一检查前几个值：$2^1 = 2 > 1! = 1$，$2^2 = 4 > 2! = 2$，$2^3 = 8 > 3! = 6$，而 $2^4 = 16 < 4! = 24$，故命题自 $n = 4$ 起成立，基例取 $n_0 = 4$。归纳步：$2^{k+1} = 2 \\cdot 2^k < 2 \\cdot k! < (k+1) \\cdot k! = (k+1)!$（$k \\ge 4$ 时 $2 < k+1$）。出处：HW 2 第 1 题官方解答。"
+      },
+      {
+       "id": "q2",
+       "title": "平方和公式",
+       "origin": "official",
+       "type": "text",
+       "prompt": "改编自 Note 4 官方练习题 1。可用归纳法证明平方和公式 $1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n+1)(2n+1)}{6}$。请用该公式计算 $1^2 + 2^2 + \\cdots + 12^2$。",
+       "answer": [
+        "650"
+       ],
+       "explain": "代入 $n = 12$：$\\frac{12 \\times 13 \\times 25}{6} = \\frac{3900}{6} = 650$；直接求和 $1 + 4 + 9 + \\cdots + 144$ 同样得 650（Python 复核一致）。出处：Note 4 官方练习题 1。"
+      },
+      {
+       "id": "q3",
+       "title": "邮票问题的算法",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 Note 4 定理 4.6 与官方练习题 5（Postage Stamp Problem）。按定理 4.6 的证明思路设计算法：基例 12、13、14、15 美分分别给出拆法；对不少于 16 美分的邮资 $n$，先拆出一张 4 美分邮票，再按 $n-4$ 递归。这个算法在拆任何不少于 12 美分的邮资时，最多会用到几张 5 美分邮票？",
+       "options": [
+        "1 张",
+        "2 张",
+        "3 张",
+        "4 张"
+       ],
+       "answer": 2,
+       "explain": "四个基例所用 5 美分邮票张数分别为 0、1、2、3，至多 3 张；递归步只增加 4 美分邮票（$x = x' + 1$，而 $y = y'$ 不变），故任何邮资所用的 5 美分邮票都不超过 3 张（如 15、19、23 美分恰好都用 3 张；已用 Python 对 12–399 美分逐一复核）。出处：Note 4 定理 4.6 与官方练习题 5。"
+      },
+      {
+       "id": "q4",
+       "title": "归纳法的是非",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 DIS 2（Induction Intro、Invalid Induction 与 Weak is Strong）。下列关于归纳法的说法，哪些是正确的？（多选）",
+       "options": [
+        "强归纳与弱归纳的证明能力等价：对 $P$ 的强归纳等价于对 $Q(n) = P(0) \\wedge P(1) \\wedge \\cdots \\wedge P(n)$ 的弱归纳。",
+        "归纳假设可以写成「假设命题对一切自然数 $n$ 都成立」。",
+        "「$k+1$ 匹马同色」的归纳论证在 $k+1 = 2$ 时露馅：去掉 A 或 B 各剩 1 匹马，两个子群没有重叠，推不出 A、B 同色。",
+        "有时证明一个更强的命题反而更容易成功，因为更强的归纳假设提供了更多可用的结构。"
+       ],
+       "answer": [
+        0,
+        2,
+        3
+       ],
+       "explain": "说法一对：DIS 2「Weak is Strong」与 Note 4 第 3 节末尾的 $Q(n)$ 论证。说法二错：归纳假设中的 $k$ 是任意但固定的，若假设「对一切 $n$ 成立」就成了循环论证。说法三对：官方解答指出 $k+1=2$ 时两个子群不重叠，归纳步对 $k=1$ 并不成立。说法四对：Note 4 第 2 节「强化归纳假设」（前 $n$ 个奇数之和恰为 $n^2$ 的例子）。出处：DIS 2 官方解答与 Note 4。"
+      }
+     ]
+    },
+    {
+     "id": "note-5",
+     "kind": "lecture",
+     "title": "讲次 5：模算术",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-5",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：模算术（2015-02-12）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n5.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n5.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 3 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw03-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 2 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis02-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "抢答赛的同余方程",
+       "origin": "official",
+       "type": "text",
+       "prompt": "改编自 DIS 2 第 1 题（Buzzer Tournament）。A、B 两人搭档参加抢答赛，每轮 20 题，每题恰有一人抢答。设 A 已抢答 $x$ 题、B 已抢答 $y$ 题；两人刚答完当前一轮的第 7 题，故 $x + y \\equiv 7 \\pmod{20}$。若 B 抢答的题数恰为 A 的两倍（$y = 2x$），求 $x$ 模 20 的值。",
+       "answer": [
+        "9"
+       ],
+       "explain": "代入得 $3x \\equiv 7 \\pmod{20}$。$\\gcd(3, 20) = 1$，3 模 20 的逆元是 7（$3 \\times 7 = 21 \\equiv 1 \\pmod{20}$），故 $x \\equiv 7 \\times 7 = 49 \\equiv 9 \\pmod{20}$。验证：$x = 9$、$y = 18$，$9 + 18 = 27 \\equiv 7 \\pmod{20}$（Python 复核一致）。出处：DIS 2 第 1 题官方解答。"
+      },
+      {
+       "id": "q2",
+       "title": "乘法逆元的是非",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 DIS 2 第 2 题（Modular Inverses）。关于乘法逆元，下列说法哪些是正确的？（多选）",
+       "options": [
+        "3 是 5 模 14 的逆元，因为 $3 \\times 5 = 15 \\equiv 1 \\pmod{14}$。",
+        "5 模 10 存在乘法逆元。",
+        "若 $x$ 与 $x'$ 都是 $a$ 模 $m$ 的逆元，则必有 $x \\equiv x' \\pmod{m}$。",
+        "只要 $a \\not\\equiv 0 \\pmod{m}$，$a$ 模 $m$ 就一定存在乘法逆元。"
+       ],
+       "answer": [
+        0,
+        2
+       ],
+       "explain": "说法一对：$15 = 14 + 1$。说法二错：$\\gcd(5, 10) = 5 \\ne 1$，5 模 10 无逆元（官方解答用序列 5, 0, 5, 0, … 说明 1 永不出现）。说法三对：由 $xa \\equiv x'a \\equiv 1 \\pmod{m}$ 得 $a(x - x') \\equiv 0 \\pmod{m}$，两边乘 $x$ 得 $x - x' \\equiv 0 \\pmod{m}$。说法四错：反例 12 模 15（Note 5 正文）——非零但 $\\gcd(12, 15) = 3 \\ne 1$，故无逆元；逆元存在当且仅当与模数互素。出处：DIS 2 第 2 题官方解答与 Note 5 定理 5.2。"
+      },
+      {
+       "id": "q3",
+       "title": "末位数字",
+       "origin": "official",
+       "type": "text",
+       "prompt": "改编自 HW 2 第 2 题（A Number Theoretic Warm-Up (e)）。$15^{2023}$ 的十进制表示的最后一位数字是多少？",
+       "answer": [
+        "5"
+       ],
+       "explain": "末位数字即该数模 10 的余数。$15 \\equiv 5 \\pmod{10}$，而 $5^2 = 25 \\equiv 5 \\pmod{10}$，故由归纳法对一切 $k \\ge 1$ 有 $5^k \\equiv 5 \\pmod{10}$，$15^{2023} \\equiv 5 \\pmod{10}$，末位为 5（Python 复核 pow(15, 2023, 10) = 5）。出处：HW 2 第 2 题官方解答。"
+      },
+      {
+       "id": "q4",
+       "title": "反复平方法算模幂",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 2 第 2 题（A Number Theoretic Warm-Up (d)）。用反复平方法计算 $7^{181} \\bmod 101$。已知（均为模 101）：$7^2 \\equiv 49$、$7^4 \\equiv 78$、$7^8 \\equiv 24$、$7^{16} \\equiv 71$、$7^{32} \\equiv 92$、$7^{64} \\equiv 81$、$7^{128} \\equiv 97$，且 $181 = 128 + 32 + 16 + 4 + 1$。",
+       "options": [
+        "29",
+        "59",
+        "81",
+        "97"
+       ],
+       "answer": 1,
+       "explain": "$7^{181} = 7^{128} \\times 7^{32} \\times 7^{16} \\times 7^4 \\times 7 \\equiv 97 \\times 92 \\times 71 \\times 78 \\times 7 \\equiv 59 \\pmod{101}$（Python 复核 pow(7, 181, 101) = 59）。出处：HW 2 第 2 题官方解答。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-3",
+   "title": "第 3 周：欧几里得、费马与中国剩余定理",
+   "items": [
+    {
+     "id": "note-6",
+     "kind": "lecture",
+     "title": "讲次 6：求逆元：欧几里得算法、费马小定理与中国剩余定理",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-6",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：双射与 RSA（2015-02-19）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n6.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n6.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 3 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw03-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "用扩展欧几里得算法求逆元",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "用扩展欧几里得算法求 $17^{-1} \\pmod{23}$，即找出满足 $17b \\equiv 1 \\pmod{23}$ 的 $b$。（改编自 HW 3）",
+       "options": [
+        "3",
+        "12",
+        "19",
+        "22"
+       ],
+       "answer": 2,
+       "explain": "对 23 与 17 依次作带余除法并回代：23 = 1·23 + 0·17；17 = 0·23 + 1·17；6 = 1·23 − 1·17；5 = −2·23 + 3·17；1 = 3·23 − 4·17。于是 17·(−4) ≡ 1 (mod 23)，而 −4 ≡ 19 (mod 23)，故 17⁻¹ ≡ 19 (mod 23)。验证：17·19 = 323 = 14·23 + 1。（出处：HW 3 第 2(b) 题，官方答案 19）"
+      },
+      {
+       "id": "q2",
+       "title": "中国剩余定理解同余方程组",
+       "origin": "official",
+       "type": "text",
+       "prompt": "求同时满足 $x \\equiv 5 \\pmod{11}$ 与 $x \\equiv 9 \\pmod{13}$ 的最小正整数 $x$。（改编自 HW 3）",
+       "answer": [
+        "126"
+       ],
+       "explain": "按中国剩余定理取基向量：b₁ = 13·(13⁻¹ mod 11)。13 ≡ 2 (mod 11)，2⁻¹ ≡ 6 (mod 11)，故 b₁ = 13·6 = 78，满足 b₁ ≡ 1 (mod 11)、b₁ ≡ 0 (mod 13)。同理 b₂ = 11·(11⁻¹ mod 13)：11⁻¹ ≡ 6 (mod 13)，b₂ = 66，满足 b₂ ≡ 0 (mod 11)、b₂ ≡ 1 (mod 13)。于是 x = 5·78 + 9·66 = 390 + 594 = 984 ≡ 126 (mod 11·13 = 143)。最小正整数解为 126：126 = 11·11 + 5，且 126 = 13·9 + 9。（出处：HW 3 第 1 题，官方答案 x ∈ {126 + 143k | k ∈ Z}）"
+      },
+      {
+       "id": "q3",
+       "title": "费马小定理算幂",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "利用费马小定理计算 $123^{66} \\bmod 67$。（改编自 HW 3）",
+       "options": [
+        "0",
+        "1",
+        "56",
+        "66"
+       ],
+       "answer": 1,
+       "explain": "67 是素数，且 123 ≡ 56 ≢ 0 (mod 67)，故 gcd(123, 67) = 1。由费马小定理（讲次 6 定理 6.3）：a^(p−1) ≡ 1 (mod p)，取 p = 67、a = 123，指数 66 = 67 − 1，得 123⁶⁶ ≡ 1 (mod 67)。（出处：HW 3 第 4(a) 题，官方答案 1）"
+      },
+      {
+       "id": "q4",
+       "title": "逆元与欧几里得算法辨析",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "下列关于乘法逆元与欧几里得算法的说法中，正确的有哪些？（改编自 HW 3 与讲次 6 原文）",
+       "options": [
+        "$\\gcd(6, 15) = 3 \\ne 1$，因此 $6$ 在模 $15$ 下没有乘法逆元。",
+        "扩展欧几里得算法与普通欧几里得算法的递归结构完全相同，在 $n$ 位输入上的运行时间同为 $O(n)$ 次算术操作。",
+        "$10$ 在模 $16$ 下有乘法逆元。",
+        "$12$ 在模 $35$ 下的乘法逆元是 $3$。"
+       ],
+       "explain": "①正确：gcd(6, 15) = 3 ≠ 1，x 与模数不互素时逆元不存在（HW 3 第 2(c) 题）。②正确：讲次 6 指出扩展 gcd 与普通 gcd 递归结构相同，运行时间除常数因子外一致，为 O(n) 次算术操作。③错误：gcd(16, 10) = 2 ≠ 1，讲次 6 原文明确说明 10 模 16 没有逆元。④正确：1 = (−1)·35 + 3·12，故 3·12 ≡ 1 (mod 35)，即 12⁻¹ ≡ 3 (mod 35)（讲次 6 例，亦为 HW 3 第 1(b)、(c) 题所用事实）。",
+       "answer": [
+        0,
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "note-7",
+     "kind": "lecture",
+     "title": "讲次 7：RSA 公钥加密",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-7",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：费马小定理、RSA 与多项式（2015-02-24）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n7.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n7.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 4 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw04-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 3 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis03-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "求 RSA 私钥",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "Xander 用 RSA 把做好的音乐视频发给导师：取素数 $p = 11$、$q = 17$，公钥为 $(N, e) = (187, 7)$。私钥 $d$（即 $7^{-1} \\pmod{(p-1)(q-1)}$）是多少？（改编自讨论课 3）",
+       "options": [
+        "13",
+        "23",
+        "153",
+        "161"
+       ],
+       "answer": 1,
+       "explain": "(p−1)(q−1) = 10·16 = 160。私钥 d 满足 7d ≡ 1 (mod 160)。因为 7·23 = 161 = 160 + 1 ≡ 1 (mod 160)，所以 d = 23。（出处：讨论课 3 第 1(b) 题，官方答案 d = 23）"
+      },
+      {
+       "id": "q2",
+       "title": "RSA 加密一条消息",
+       "origin": "official",
+       "type": "text",
+       "prompt": "RSA 参数取 $p = 5$、$q = 11$、$e = 3$（即讲次 7 的例子，$N = 55$）。Alice 要发送消息 $x = 13$，密文 $y = E(x) = x^3 \\bmod 55$ 是多少？（改编自讲次 7 示例 / HW 3）",
+       "answer": [
+        "52"
+       ],
+       "explain": "y = 13³ mod 55。13² = 169 ≡ 4 (mod 55)，故 13³ ≡ 4·13 = 52 (mod 55)，即 y = 52。Bob 用私钥 d = 27 解密：52²⁷ mod 55 = 13，确能还原原消息。（出处：讲次 7 示例；HW 3 第 4(b)–(d) 题同一组参数：公钥 (55, 3)、私钥 d = 27）"
+      },
+      {
+       "id": "q3",
+       "title": "RSA 概念辨析",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于 RSA，下列说法正确的有哪些？（改编自讲次 7 与讨论课 3）",
+       "options": [
+        "私钥 $d$ 满足 $ed \\equiv 1 \\pmod{(p-1)(q-1)}$，可用扩展欧几里得算法高效求出。",
+        "RSA 的安全性已被严格证明：破译 RSA 在数学上等价于分解大整数 $N$。",
+        "选取加密指数 $e$ 时必须保证 $\\gcd(e, (p-1)(q-1)) = 1$，否则 $e$ 模 $(p-1)(q-1)$ 的逆元（即私钥 $d$）不存在。",
+        "若消息空间很小（如 0 到 100 的整数），Eve 可以用公钥把每个可能的消息都加密一遍，再与截获的密文比对，无须攻破 RSA 本身即可得到明文。"
+       ],
+       "explain": "①正确：d 定义为 e 模 (p−1)(q−1) 的逆元，扩展欧几里得算法可高效求出（讲次 7）。②错误：讲次 7 明确指出 RSA 的安全性「没有被严格证明」，只是建立在「破译 RSA 本质上等价于分解 N」与「分解大整数困难」这两条假设之上。③正确：e 与 (p−1)(q−1) 互素是逆元 d 存在的前提（讲次 7）。④正确：消息空间只有 101 个可能值时，逐个用公钥加密并与密文比对即可还原明文（讨论课 3 第 5(a) 题）。",
+       "answer": [
+        0,
+        2,
+        3
+       ]
+      },
+      {
+       "id": "q4",
+       "title": "同一消息发给多个接收者",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "秘密社团成员用同一个词 $x$、同一指数 $e = 3$，在三个两两互素的模数 $N_1, N_2, N_3$ 下分别用 RSA 加密传输，Eve 截获了全部三段密文。设对每个 $i$ 都有 $x < N_i$，且 Eve 无法高效分解大整数。Eve 应如何恢复 $x$？（改编自讨论课 3）",
+       "options": [
+        "对每段密文分别试遍所有可能的 $x$，取三组候选的交集。",
+        "用中国剩余定理把三段密文合并为 $x^3 \\pmod{N_1 N_2 N_3}$；由 $x^3 < N_1 N_2 N_3$，合并结果就是 $x^3$ 本身，直接开立方根即得 $x$。",
+        "分解三个模数 $N_1, N_2, N_3$，各自求出私钥后逐一解密。",
+        "无能为力：RSA 在每个模数下都是安全的。"
+       ],
+       "answer": 1,
+       "explain": "Eve 知道 x³ mod N₁、x³ mod N₂、x³ mod N₃。三个模数两两互素，由中国剩余定理可唯一确定 x³ mod N₁N₂N₃。又因 x < N₁、x < N₂、x < N₃，有 x³ < N₁N₂N₃，故合并出的数就是 x³ 本身，开立方根即得 x。逐个试 x 需要约 min(Nᵢ) 次操作（对大模数不可行），分解模数则被题目假设排除。（出处：讨论课 3 第 6(c) 题）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-4",
+   "title": "第 4 周：多项式与纠错码",
+   "items": [
+    {
+     "id": "note-8",
+     "kind": "lecture",
+     "title": "讲次 8：多项式",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-8",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：多项式与秘密共享（2015-02-26）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n8.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n8.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 4 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw04-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "和与积的次数",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "设 $f(x)$ 是恰好 $k$ 次的多项式，$g(x)$ 是恰好 $j$ 次的多项式，且 $j < k$，系数都取自实数。记 $p(x) = f(x) + g(x)$，$q(x) = f(x)g(x)$。$p(x)$ 与 $q(x)$ 的次数分别是多少？（改编自 HW 4）",
+       "options": [
+        "$p(x)$ 为 $k$ 次，$q(x)$ 为 $k+j$ 次",
+        "$p(x)$ 为 $k+j$ 次，$q(x)$ 为 $k$ 次",
+        "$p(x)$ 为 $j$ 次，$q(x)$ 为 $kj$ 次",
+        "$p(x)$ 与 $q(x)$ 的次数都无法唯一确定"
+       ],
+       "answer": 0,
+       "explain": "$f$ 的首项 $a_k x^k$ 在 $g$ 中没有同类项可以抵消（$g$ 的次数 $j < k$），它保留下来成为 $p$ 的首项，故 $p$ 的次数为 $k$；$q$ 的首项是两个首项之积 $a_k b_j x^{k+j}$，两个非零系数相乘仍非零，故 $q$ 的次数为 $k+j$。与官方解答（HW 4 第 2(a) 题）一致。"
+      },
+      {
+       "id": "q2",
+       "title": "过点的多项式有多少个",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "在 $GF(p)$（素数 $p \\ge 3$）上，给定三个横坐标互不相同的点，经过这三点的次数至多为 $2$ 的多项式有多少个？若只给定两个横坐标不同的点，经过这两点的次数至多为 $2$ 的多项式又有多少个？（改编自 HW 4）",
+       "options": [
+        "过三点 $1$ 个；过两点 $p^2$ 个",
+        "过三点 $p$ 个；过两点 $p$ 个",
+        "过三点 $1$ 个；过两点 $p$ 个",
+        "过三点 $1$ 个；过两点 $1$ 个"
+       ],
+       "answer": 2,
+       "explain": "三个横坐标不同的点唯一确定一个次数至多为 $2$ 的多项式（讲义性质 2）。只给两个点时还剩一个自由度：第三个点的纵坐标可在 $GF(p)$ 中任取，共 $p$ 种取法，每种取法唯一确定一个多项式，故恰有 $p$ 个。见官方解答 HW 4 第 2(c) 题。"
+      },
+      {
+       "id": "q3",
+       "title": "拉格朗日插值求值",
+       "origin": "official",
+       "type": "text",
+       "prompt": "用拉格朗日插值求 $GF(7)$ 上经过 $(1, 2)$、$(2, 4)$、$(3, 1)$ 的次数至多为 $2$ 的多项式 $p(x)$。$p(0) \\bmod 7$ 等于多少？答案写成 $0$ 到 $6$ 之间的整数。（改编自 HW 4）",
+       "answer": [
+        "2"
+       ],
+       "explain": "按官方解答（HW 4 第 3 题）：$\\Delta_1(x) = 4(x-2)(x-3)$、$\\Delta_2(x) = 6(x-1)(x-3)$、$\\Delta_3(x) = 4(x-1)(x-2)$（均模 7），于是 $p(x) = 2\\Delta_1 + 4\\Delta_2 + \\Delta_3 \\equiv x^2 + 6x + 2 \\pmod 7$。验证 $p(2) = 4 + 12 + 2 = 18 \\equiv 4 \\pmod 7$，且 $p(0) = 2$。"
+      },
+      {
+       "id": "q4",
+       "title": "秘密共享的性质（多选）",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "讲义的秘密共享例子中：秘密 $s = 1$，共 $n = 5$ 名官员，门槛 $k = 3$，在 $GF(7)$ 上取 $P(x) = 3x^2 + 5x + 1$，把 $P(1), \\ldots, P(5)$ 分发给 5 位官员。下列说法中哪些是对的？（改编自 Note 8 讲义例题与 HW 4）",
+       "options": [
+        "任意 3 名官员把份额合起来，就能用拉格朗日插值恢复 $P(x)$，从而算出 $P(0) = s$",
+        "任意 2 名官员即使联手，也得不到关于 $s$ 的任何信息——$s$ 仍可能是 $GF(7)$ 中 7 个值里的任何一个，连奇偶性都推不出来",
+        "2 名官员联手后可以把 $s$ 的可能取值从 7 个缩小到 3 个",
+        "该方案使用的多项式是 $k - 1 = 2$ 次的"
+       ],
+       "answer": [
+        0,
+        1,
+        3
+       ],
+       "explain": "讲义 Note 8 第 5 节：任意 $k$ 人合起来握有多项式在 $k$ 个点上的取值，插值即得 $P$ 与 $P(0) = s$，A 对；任意 $k-1$ 人只有 $k-1$ 个点，对每个候选值 $P(0) = b$ 都唯一存在一个 $k-1$ 次多项式同时经过他们的点和 $(0, b)$，所以 7 种取值个个可能、毫无信息（包括奇偶性），B 对、C 错；方案用的多项式次数是 $k-1 = 2$，D 对。"
+      }
+     ]
+    },
+    {
+     "id": "note-9",
+     "kind": "lecture",
+     "title": "讲次 9：秘密共享与纠错码",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-9",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：纠错码（2015-03-03）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n9.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n9.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 5 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw05-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 4 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis04-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "要发送多少个分组",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "Alice 要经不可靠信道发送一条 $n = 4$ 个分组的报文。若要容忍至多 $k = 2$ 个擦除错误（分组丢失，但接收方知道丢的是哪几个），她需要发送多少个分组？若要容忍至多 $k = 2$ 个一般错误（分组被篡改，接收方不知道哪几个被改），又需要发送多少个？（改编自 Disc 4）",
+       "options": [
+        "擦除错误：$n + k = 6$ 个；一般错误：$n + 2k = 8$ 个",
+        "擦除错误：$n + 2k = 8$ 个；一般错误：$n + k = 6$ 个",
+        "两种情形都只需 $6$ 个",
+        "两种情形都只需 $8$ 个"
+       ],
+       "answer": 0,
+       "explain": "擦除错误：把报文插值成 $n-1$ 次多项式并发送 $n+k$ 个分组，收到任意 $n$ 个即可恢复（Note 9 擦除错误一节）。一般错误：错误位置也未知，必须发送 $n+2k$ 个分组，才能保证至少 $n+k$ 个未被篡改、可用 Berlekamp–Welch 解码（Note 9 一般错误一节）。故分别为 $6$ 个与 $8$ 个，与官方解答（Disc 4 第 4(b) 题）一致。"
+      },
+      {
+       "id": "q2",
+       "title": "Berlekamp–Welch 细节（多选）",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于 Berlekamp–Welch 算法（报文 $n$ 个分组、至多 $k$ 个一般错误、素域 $GF(q)$ 且 $q > n + 2k$）：设 $P(x)$ 是编码报文的多项式，$E(x)$ 是错误定位多项式，$Q(x) = P(x)E(x)$，接收方收到 $r_1, \\ldots, r_{n+2k}$。下列说法中哪些是对的？（改编自 Disc 4）",
+       "options": [
+        "$E(x)$ 的根就是出错分组的下标 $e_1, \\ldots, e_k$；接收方事先并不知道这些根，要靠解方程组求出来",
+        "$Q(x)$ 的次数至多是 $n + k - 1$",
+        "未知数共 $n + 2k$ 个（$Q$ 的 $n+k$ 个系数加 $E$ 的 $k$ 个系数，$E$ 的首项系数恒为 1 不算未知数），方程 $Q(i) = r_i E(i)$ 也恰好有 $n + 2k$ 个",
+        "接收方必须先知道出错位置，否则方程组解不出来"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "见官方解答 Disc 4 第 4(c)–(g) 题：$E$ 的根正是被篡改分组的位置，而接收方并不知道；$\\deg Q \\le (n-1) + k = n + k - 1$；未知数共 $n + k + k = n + 2k$ 个（$E$ 的首项系数恒为 1 不算），方程也恰有 $n + 2k$ 个。D 错：算法的要点正是不需要预先知道错误位置，而是把位置作为 $E(x)$ 的根一起解出来。"
+      },
+      {
+       "id": "q3",
+       "title": "解出被篡改的多项式",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "Alice 把 2 个分组编码为 $GF(5)$ 上次数至多为 $1$ 的多项式 $P(x)$；为防 $k = 1$ 个一般错误，她发送 $P(1), P(2), P(3), P(4)$。Bob 收到 $r_1 = 2, r_2 = 3, r_3 = 1, r_4 = 0$，其中至多一个 $r_i$ 与 $P(i)$ 不同。他解 Berlekamp–Welch 方程组得 $Q(x) = x^2 + 3x + 2$、$E(x) = x - 3$。那么 $P(x)$ 与被篡改分组的位置是？（改编自 HW 4）",
+       "options": [
+        "$P(x) = x + 1$，被篡改的位置是 $3$",
+        "$P(x) = x + 2$，被篡改的位置是 $4$",
+        "$P(x) = 2x + 1$，被篡改的位置是 $1$",
+        "$P(x) = x - 1$，被篡改的位置是 $2$"
+       ],
+       "answer": 0,
+       "explain": "官方解答（HW 4 第 4(c) 题）：$Q(x) = x^2 + 3x + 2 = (x+1)(x+2)$，而 $E(x) = x - 3 \\equiv x + 2 \\pmod 5$，故 $P(x) = Q(x)/E(x) = x + 1$；$E$ 的根 $3$ 就是被篡改分组的位置。验证：$P(1) = 2 = r_1$、$P(2) = 3 = r_2$、$P(4) = 0 = r_4$，只有 $P(3) = 4 \\ne 1 = r_3$。"
+      },
+      {
+       "id": "q4",
+       "title": "找出被改的分组",
+       "origin": "official",
+       "type": "text",
+       "prompt": "Alice 把报文 $[m_1, m_2, m_3]$ 直接作为系数编码成 $GF(7)$ 上的二次多项式 $P(x) = m_1 x^2 + m_2 x + m_3$，并把 $(0, P(0)), (1, P(1)), (2, P(2)), (3, P(3)), (4, P(4))$ 五个分组发给 Bob。Eve 恰好篡改了其中一个分组的纵坐标。Bob 收到 $(0, 1), (1, 3), (2, 0), (3, 1), (4, 0)$，他用 Berlekamp–Welch 解出 $P(x) = x^2 + x + 1$。被篡改分组的横坐标 $x$ 是多少？（改编自 HW 4）",
+       "answer": [
+        "3"
+       ],
+       "explain": "官方解答（HW 4 第 6(a) 题）：$P(x) = x^2 + x + 1$ 在模 7 下满足 $P(0) = 1$、$P(1) = 3$、$P(2) = 0$、$P(4) = 0$，恰与收到的分组在 $x = 0, 1, 2, 4$ 处相合；只有 $x = 3$ 处 $P(3) = 13 \\equiv 6 \\pmod 7 \\ne 1$。故被篡改的是 $x = 3$ 的分组，原报文为 $m_1 = m_2 = m_3 = 1$。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-5",
+   "title": "第 5 周：图论",
+   "items": [
+    {
+     "id": "note-10",
+     "kind": "lecture",
+     "title": "讲次 10：图论",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "note-10",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：图与欧拉路径（2015-02-05）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n10.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n10.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 5 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw05-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "title": "欧拉公式的应用",
+       "origin": "official",
+       "prompt": "一个连通简单平面图有 $v$ 个顶点，并且边数恰好比顶点数多 $5$（即 $e = v + 5$）。根据欧拉公式 $v + f = e + 2$，这个图有多少个面？（填数字，改编自 HW 5 第 3 题(a)）",
+       "answer": [
+        "7",
+        "七"
+       ],
+       "explain": "欧拉公式给出 $v + f = e + 2$。把 $e = v + 5$ 代入：$v + f = (v + 5) + 2$，两边消去 $v$ 得 $f = 7$，与顶点数无关。出处：HW 5 第 3 题(a) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "从 K6 删边成树",
+       "origin": "official",
+       "prompt": "从完全图 $K_6$（$6$ 个顶点、两两连边）中至少要删去多少条边，才能得到一棵树？（改编自 HW 5 第 3 题(b)）",
+       "options": [
+        "5",
+        "9",
+        "10",
+        "15"
+       ],
+       "answer": 2,
+       "explain": "$K_6$ 有 $\\binom{6}{2} = 6 \\times 5 / 2 = 15$ 条边；$6$ 个顶点的树恰有 $n - 1 = 5$ 条边（树的等价定义第二条）。所以要删去 $15 - 5 = 10$ 条。出处：HW 5 第 3 题(b) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "超立方体的欧拉回路",
+       "origin": "official",
+       "prompt": "$n$ 维超立方体图的每个顶点度数恰为 $n$，且超立方体连通。根据欧拉定理（定理 10.1），$n$ 维超立方体存在欧拉回路的条件是什么？（改编自 HW 5 第 7 题(a)）",
+       "options": [
+        "$n$ 为偶数",
+        "$n$ 为奇数",
+        "所有 $n \\ge 1$",
+        "$n$ 为 $3$ 的倍数"
+       ],
+       "answer": 0,
+       "explain": "欧拉定理：无向图存在欧拉回路当且仅当所有顶点度数为偶数且连通（孤立顶点除外）。超立方体每个顶点度数恰为 $n$，连通性总成立，因此存在欧拉回路当且仅当 $n$ 为偶数。$n$ 为奇数时每个顶点度数都是奇数，连偶图都不是。出处：HW 5 第 7 题(a) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "K5 与 K3,3 的非平面性",
+       "origin": "official",
+       "prompt": "关于平面图的边数不等式与 $K_5$、$K_{3,3}$ 的非平面性，下列说法正确的有哪些？（多选；$K_{3,3}$ 是「三房子三口井图」：$6$ 个顶点分成两组各 $3$ 个，两组之间 $9$ 条边全在。改编自讲义正文与 HW 5）",
+       "options": [
+        "$K_5$ 有 $5$ 个顶点、$10$ 条边，而 $10 > 3 \\times 5 - 6 = 9$，违反 $e \\le 3v - 6$，故非平面",
+        "$K_{3,3}$ 有 $6$ 个顶点、$9$ 条边，而 $9 > 3 \\times 6 - 6 = 12$，违反 $e \\le 3v - 6$，故非平面",
+        "$K_{3,3}$ 是二部图、不含三角形，每个面至少 $4$ 条边，由 $4f \\le 2e$ 得 $e \\le 2v - 4$；而 $9 > 2 \\times 6 - 4 = 8$，故非平面",
+        "库拉托夫斯基定理：图非平面当且仅当它「包含」$K_5$ 或 $K_{3,3}$"
+       ],
+       "answer": [
+        0,
+        2,
+        3
+       ],
+       "explain": "正确的是 A、C、D。A：$10 > 9$ 违反 $e \\le 3v-6$ ✓。B 错：$9 \\le 12$，$K_{3,3}$ 恰恰通过了这个检验，单靠 $3f \\le 2e$ 证不出它非平面。C：二部图无三角形，$s_i \\ge 4$，加强到 $4f \\le 2e$ 推出 $e \\le 2v-4 = 8 < 9$ ✓。D 即定理 10.4 ✓。出处：讲义正文第 4 节（公式 (1)、$e \\le 3v-6$、$e \\le 2v-4$、库拉托夫斯基定理）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-6",
+   "title": "第 6 周：稳定匹配与可数性",
+   "items": [
+    {
+     "id": "note-11",
+     "kind": "lecture",
+     "title": "讲次 11：稳定匹配问题",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-11",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：稳定匹配（2015-02-03）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n11.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n11.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 6 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw06-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 5 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis05-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "跑一遍求婚-拒绝算法",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 6 第 1 题。三名候选人 A、B、C 与三个职位 1、2、3 的偏好表如下（各表从最偏好排到最不偏好）：\n\n候选人对职位的偏好：A：2 ≻ 1 ≻ 3；B：1 ≻ 2 ≻ 3；C：1 ≻ 2 ≻ 3。\n职位对候选人的偏好：1：A ≻ B ≻ C；2：B ≻ A ≻ C；3：A ≻ B ≻ C。\n\n以**职位为求婚方**运行求婚-拒绝（Gale-Shapley）算法，最终得到的匹配是：",
+       "options": [
+        "{(A, 1), (B, 3), (C, 2)}",
+        "{(A, 2), (B, 1), (C, 3)}",
+        "{(A, 1), (B, 2), (C, 3)}",
+        "{(A, 3), (B, 1), (C, 2)}"
+       ],
+       "answer": 2,
+       "explain": "按天模拟（官方解答见 HW 6 第 1 题 (c)）：第 1 天，职位 1 向 A 提议、职位 2 向 B 提议、职位 3 向 A 提议；A 在 1 与 3 之间更喜欢 1，于是拒绝职位 3。第 2 天，职位 3 转而向 B 提议；B 在 2 与 3 之间更喜欢 2，拒绝职位 3。第 3 天，职位 3 向 C 提议，此时每名候选人手上恰好各有一份提议，没有提议被拒，算法终止，输出 {(A, 1), (B, 2), (C, 3)}。由讲义定理 11.1，它一定是稳定匹配。用 Python 实现求婚-拒绝算法验证，结果与之一致。"
+      },
+      {
+       "id": "q2",
+       "title": "找捣乱配对",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "沿用第 1 题的偏好表。考虑匹配 $M_1 = \\{(A, 1), (B, 3), (C, 2)\\}$。关于 $M_1$ 的捣乱配对（rogue couple），下列说法正确的是：",
+       "options": [
+        "$M_1$ 是稳定匹配，不存在捣乱配对",
+        "(A, 2) 和 (B, 2) 都是 $M_1$ 的捣乱配对",
+        "只有 (C, 1) 是 $M_1$ 的捣乱配对",
+        "只有 (A, 3) 是 $M_1$ 的捣乱配对"
+       ],
+       "answer": 1,
+       "explain": "逐对检查（官方解答见 HW 6 第 1 题 (a)，(A, 2) 与 (B, 2) 都是合法的捣乱配对）：\n(A, 2)：A 当前配 1，而 A 的偏好是 2 ≻ 1 ≻ 3，更喜欢 2；职位 2 当前配 C，而职位 2 的偏好是 B ≻ A ≻ C，更喜欢 A。双方都更愿意和对方配——捣乱配对。\n(B, 2)：B 当前配 3，B：1 ≻ 2 ≻ 3，更喜欢 2；职位 2 更喜欢 B（B ≻ A ≻ C）——捣乱配对。\n至于干扰项：(C, 1) 中 C 确实更喜欢 1，但职位 1 当前配 A 且偏好 A ≻ C，不成立；(A, 3) 中 A 当前配 1 而 1 ≻ 3，A 根本不想换。故 M_1 不稳定。Python 穷举全部 9 对候选检查，恰得 {(A, 2), (B, 2)}。"
+      },
+      {
+       "id": "q3",
+       "title": "换候选人求婚",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "仍用第 1 题的偏好表。改为以**候选人为求婚方**运行求婚-拒绝算法，最终得到的匹配是：",
+       "options": [
+        "{(A, 1), (B, 2), (C, 3)}",
+        "{(A, 3), (B, 2), (C, 1)}",
+        "{(A, 2), (B, 1), (C, 3)}",
+        "{(A, 1), (B, 3), (C, 2)}"
+       ],
+       "answer": 2,
+       "explain": "按天模拟（官方解答见 HW 6 第 1 题 (d)）：第 1 天，A 向 2 提议、B 向 1 提议、C 向 1 提议；职位 1 在 B 与 C 之间更喜欢 B，拒绝 C。第 2 天，C 向 2 提议；职位 2 在 A 与 C 之间更喜欢 A，拒绝 C。第 3 天，C 向 3 提议，每个职位手上恰有一份提议，算法终止，输出 {(A, 2), (B, 1), (C, 3)}（即官方解答中的 $M_2$）。它是稳定的，且由定理 11.2 的对偶形式（求婚方为候选人时），它是**候选人最优**匹配。Python 实算验证与之一致。"
+      },
+      {
+       "id": "q4",
+       "title": "谁占便宜",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "以职位为求婚方运行求婚-拒绝算法。关于算法输出的匹配，依据讲义引理 11.1–11.3 与定理 11.1–11.3，下列说法正确的是：",
+       "options": [
+        "输出一定是稳定匹配，但没有理由认为它是职位最优的",
+        "输出对职位最优，但未必是稳定匹配",
+        "输出既是职位最优、也是候选人最优的稳定匹配",
+        "输出是稳定匹配，且是职位最优（job-optimal）、候选人最差（candidate-pessimal）的"
+       ],
+       "answer": 3,
+       "explain": "三件套：引理 11.1 说算法至多 $n^2$ 天终止；引理 11.3 + 定理 11.1 说输出是完整且稳定的匹配；定理 11.2 说输出是**职位最优**的；定理 11.3 说职位最优匹配同时是**候选人最差**的——因为若某候选人 C 在稳定匹配 $M'$ 中被迫配到比职位最优匹配中更差的职位 $J^*$，则 (C, M 中搭档) 在 $M'$ 中构成捣乱配对。所以提议方占尽便宜、被提议方拿到最差结果。这正是 N.R.M.P. 在 20 世纪 90 年代把求婚方从医院换成学生的原因。在第 1、3 题的实例上可以穷举验证：全部稳定匹配恰有两个，职位求婚输出的 {(A,1),(B,2),(C,3)} 给每个职位其最优候选人、给每个候选人其最差职位。"
+      }
+     ]
+    },
+    {
+     "id": "note-12",
+     "kind": "lecture",
+     "title": "讲次 12：可数性与对角线法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-12",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：无穷与不可数（2015-03-05）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n12.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n12.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 7 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw07-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "哪个集合不可数",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 7 第 4 题。下列四个集合中，哪一个与实数集一样是**不可数**无穷集？",
+       "options": [
+        "8 的全部整数倍组成的集合",
+        "从 $\\mathbb{N}$ 到 $\\mathbb{N}$ 的全体函数",
+        "英文字母表（有限字母集）上全体有限长字符串",
+        "可数无穷字母表上全体有限长字符串"
+       ],
+       "answer": 1,
+       "explain": "改编自 HW 7 第 4 题 (b)(c)(d)(e)，官方解答：\n8 的整数倍可数无穷：$n \\mapsto 8n$ 是双射。\n有限字母表上的有限长串可数无穷：按长度从小到大、同长度内按字典序列举，每个串恰好出现一次。\n可数无穷字母表上的有限长串也可数无穷：官方给出两种办法——限制「只允许用前 k 个字母且长度不超过 k」分层枚举；或仿照讲义把多项式编码成三进制串的办法，把每个字符的下标写成二进制、用「2」作分隔符编成三进制串。\n只有 $\\mathbb{N} \\to \\mathbb{N}$ 的函数全体不可数：反设可枚举为 $f_0, f_1, f_2, \\dots$，构造 $g(i) = f_i(i) + 1$，则 $g$ 与每个 $f_n$ 在第 $n$ 处取值不同，故 $g$ 不在列表中——对角线法，与讲义定理 12.1 同构。"
+      },
+      {
+       "id": "q2",
+       "title": "对角线数",
+       "origin": "official",
+       "type": "text",
+       "prompt": "讲义定理 12.1 的证明中，反设存在双射 $f : \\mathbb{N} \\to \\mathbb{R}_{[0,1]}$，且\n$f(0) = 0.52149356…$，$f(1) = 0.14162985…$，$f(2) = 0.94782712…$，$f(3) = 0.53098175…$。\n对角线数字构成 $r = 0.5479…$。把 $r$ 的每个数字 $d$ 替换为 $d + 2 \\pmod{10}$ 得到新数 $s$。请写出 $s$ 的前四位小数（形如 0.xxxx）。",
+       "answer": [
+        "0.7691",
+        "7691",
+        "0.7691…",
+        "0.7691...",
+        ".7691"
+       ],
+       "explain": "对角线数字依次取自 $f(0)$ 的第 1 位（5）、$f(1)$ 的第 2 位（4）、$f(2)$ 的第 3 位（7）、$f(3)$ 的第 4 位（9），故 $r = 0.5479…$。逐位加 2（模 10）：5→7、4→6、7→9、9→1，得 $s = 0.7691…$（讲义证明原文即 0.7691…）。按构造，$s$ 与列表中第 $n$ 个数 $f(n)$ 在第 $n+1$ 位小数上不同，因此 $s$ 不在 $f$ 的值域中，与 $f$ 是双射矛盾——这正是康托尔对角线法。每位加 2 而不是加 1，是为了避开 $0.999… = 1.000…$ 这类同一实数的两种表示。Python 验证：(5+2)%10=7，(4+2)%10=6，(7+2)%10=9，(9+2)%10=1。"
+      },
+      {
+       "id": "q3",
+       "title": "8 的因数",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "改编自 HW 7 第 4 题。由 8 的全部因数（含正、负因数）组成的集合是：",
+       "options": [
+        "可数无穷集",
+        "不可数无穷集",
+        "有限集，恰有 8 个元素",
+        "有限集，恰有 16 个元素"
+       ],
+       "answer": 2,
+       "explain": "8 的因数为 $\\pm 1, \\pm 2, \\pm 4, \\pm 8$，恰 8 个（HW 7 第 4 题 (a) 官方解答：{-8, -4, -2, -1, 1, 2, 4, 8}），是有限集。注意区分：HW 7 第 4 题 (b) 里「8 整除的整数」才是可数无穷集。Python 验证：[d for d in range(-8, 9) if d != 0 and 8 % d == 0] 恰为 8 个元素。"
+      },
+      {
+       "id": "q4",
+       "title": "康托尔集",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于讲义第 4 节的康托尔集 $C$（从 $[0,1]$ 出发，反复挖去每条线段的中间三分之一，无穷次之后剩下的点集），下列说法正确的是：",
+       "options": [
+        "$C$ 是空集",
+        "$C$ 的测度为 0，并且 $C$ 是不可数集",
+        "$C$ 是可数无穷集，恰由构造中全部区间的端点组成",
+        "$C$ 包含某个长度大于 0 的区间"
+       ],
+       "answer": 1,
+       "explain": "剩余总长按轮数构成 $1 \\to 2/3 \\to (2/3)^2 \\to \\dots \\to \\lim_{n \\to \\infty} (2/3)^n = 0$，挖去的总长为 $1/3 + 2/9 + 4/27 + \\dots = 1$，故 $C$ 的勒贝格测度为 0，不含任何非平凡区间；但 $C$ 不可数：它的点恰是三进制表示只含 0 和 2 的数，把每位除以 2 便得到从 $C$ 到 $[0,1]$ 的满射，而 $[0,1]$ 不可数。$C$ 也绝不止「全部端点」：端点只有可数多个，而 $C$ 还含有 $1/4$（三进制 $0.\\overline{02}$）、$3/10$（三进制 $0.\\overline{0220}$）等点。Python（fractions）验证：(2/3)^50 ≈ 1.57e-9 趋于 0；且 1/4 与 3/10 的三进制展开确实只含 0 和 2。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-7",
+   "title": "第 7 周：可计算性与期中测验",
+   "items": [
+    {
+     "id": "note-13",
+     "kind": "lecture",
+     "title": "讲次 13：自指与可计算性",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-13",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：自指、哥德尔与停机问题（2015-03-10）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n13.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n13.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 7 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw07-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 6 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis06-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "停机问题与对角线化",
+       "origin": "official",
+       "prompt": "关于停机问题不可计算的对角线化证明，下列说法正确的有哪些？（多选，改编自 HW 7 第 3 题与讲义正文）",
+       "options": [
+        "程序是有限字母表上的有限长字符串，而有限长字符串全体可数，所以全体程序构成的集合是可数的",
+        "若 TestHalt 存在，把「程序 $P_i$ 在输入 $P_j$ 上是否停机」的表格沿对角线逐项取反，就能构造出与每个 $P_i$ 行为都不同的程序 Turing",
+        "停机问题的证明与上一讲证明实数不可数用的是同一招：对角线化",
+        "对角线论证证明了全体程序构成的集合是不可数的"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：程序即机器码/有限比特串，可数 ✓（HW 7 第 3 题(a)）。B：Turing 恰在对角线位置 $\\langle P_n, P_n \\rangle$ 上与 $P_n$ 相反，故不在表中 ✓。C：两处都是 Cantor 式对角线化 ✓。D 错：程序集仍然可数——对角线化导出的不是「程序不可数」，而是矛盾：TestHalt 不存在。出处：讲义正文第 3 节与 HW 7 第 3 题(c)(d)。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "ReturnsTrue 归约",
+       "origin": "official",
+       "prompt": "ReturnsTrue 问题是：给定一个以集合 $X$ 中元素为输入的函数 $F$，判断是否存在某个 $x \\in X$ 使 $F(x)$ 返回 TRUE。假设存在程序 ReturnsTrue(F) 能解决它。固定程序 $P$ 与输入 $x$，构造函数 $F(y)$：先执行 $P(x)$，然后 return TRUE。下列说法正确的有哪些？（多选，改编自 HW 7 第 2 题）",
+       "options": [
+        "若 $P(x)$ 停机，则 $F$ 在每个输入上都返回 TRUE",
+        "若 $P(x)$ 死循环，则 $F$ 在任何输入上都不返回 TRUE",
+        "ReturnsTrue($F$) 的答案恰好等于「$P(x)$ 是否停机」，因此 ReturnsTrue 若存在就能解决停机问题",
+        "以上论证说明 ReturnsTrue 是可计算的"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。$F(y)$ 的第一行是 $P(x)$：若 $P(x)$ 停机，则 $F$ 对任何 $y$ 都会走到第二行返回 TRUE ✓；若 $P(x)$ 死循环，$F$ 永远卡在第一行，任何输入都不返回 TRUE ✓。于是 ReturnsTrue($F$) 为 TRUE 当且仅当 $P(x)$ 停机——ReturnsTrue 若存在即给出程序 TestHalt，与定理 13.1 矛盾 ✓。D 错：归约推出的是 ReturnsTrue **不可计算**。出处：HW 7 第 2 题(c)(d) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "简单停机问题的归约",
+       "origin": "official",
+       "prompt": "把「程序 $P$ 在输入 $x$ 上是否停机」归约到简单停机问题（「程序在输入 $0$ 上是否停机」）时，构造的新程序是 $P'(y)\\colon$ return $P(x)$，即 $P'$ 忽略自己的输入、把 $P$ 与 $x$ 都硬编码进去。这个归约为什么成立？（改编自讲义正文「简单停机问题」一节）",
+       "options": [
+        "$P'(0)$ 停机当且仅当 $P(x)$ 停机；若 TestEasyHalt 存在，就能由它构造出解决停机问题的程序 Halt，与停机问题不可计算矛盾",
+        "因为 $P'(0)$ 与 $P(x)$ 都必然在有限步内停机",
+        "因为输入 $0$ 比输入 $x$ 小，所以可以穷举验证",
+        "因为 $P'$ 忽略输入，所以 $P'$ 在任何输入上都死循环"
+       ],
+       "answer": 0,
+       "explain": "$P'$ 忽略输入 $y$ 恒返回 $P(x)$，所以 $P'(0)$ 停机 $\\Leftrightarrow$ $P(x)$ 停机。于是程序 Halt($P, x$) = 构造 $P'$ 后调用 TestEasyHalt($P'$) 就解决了停机问题；停机问题不可计算，故 TestEasyHalt 不存在——这正是归约（reduction）：第二个问题与第一个问题一样难。B 错（$P(x)$ 可能死循环，这正是问题的难点）；C、D 与 $P'$ 的定义矛盾。出处：讲义正文「The Easy Halting Problem」一节。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "Search 程序为何停机",
+       "origin": "official",
+       "prompt": "在「用停机问题证明算术不可能既一致又完全」的论证中，程序 Search 逐一枚举所有可能的证明，寻找命题 $S_{P,x}$（「$P$ 在输入 $x$ 上停机」）或其否定 $\\neg S_{P,x}$ 的证明。Search 必在有限时间内停机并给出正确答案，这依赖于哪个假设？（改编自讲义正文「Proof via the Halting Problem」一节）",
+       "options": [
+        "算术既一致又完全：$S_{P,x}$ 与 $\\neg S_{P,x}$ 中恰有一个存在证明，逐条枚举证明终会命中那一个",
+        "所有证明都是无穷长的字符串，所以枚举很快就会结束",
+        "停机问题本身是可计算的，Search 只是调用它",
+        "每个程序在输入 $0$ 上都停机"
+       ],
+       "answer": 0,
+       "explain": "反设算术既一致又完全，则每个命题 $S_{P,x}$ 或其否定恰有一个证明存在；证明只是有限长比特串、只有可数个，逐条枚举必在有限步命中，于是 Search 正确解决停机问题——与停机问题不可计算矛盾，故假设不成立。B 与「证明是有限串」相反；C 与定理 13.1 相反；D 无关。出处：讲义正文第 4 节「Proof via the Halting Problem」。"
+      }
+     ]
+    },
+    {
+     "id": "exam-mt1",
+     "kind": "exam",
+     "title": "期中测验（离散数学部分）",
+     "periods": 2,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方往年试卷与解答（期中）",
+       "url": "https://eecs70.org/resources/previous-exams"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "week-8",
+   "title": "第 8 周：计数与离散概率",
+   "items": [
+    {
+     "id": "note-15",
+     "kind": "lecture",
+     "title": "讲次 14：计数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-15",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：计数与概率（2015-03-12）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n15.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n15.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 8 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw08-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 7 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis07-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "四种抽样模式的公式",
+       "origin": "official",
+       "prompt": "把下列场景与其结果数的正确表达式配对，哪些配对是正确的？（多选，改编自 HW 8 第 1 题）\n\nAndy 从 c 道候选题中为下周作业选 q 道题（c ≥ q，顺序有关、不重复）；Randy 把一枚 d 面骰子掷 m 次并按顺序记录点数；Sandy 远远看见一排共 p 个人，其中恰有 r 人穿红衬衫（同色衬衫的人无法区分）；Mandy 用 t 种水果共凑 f 块做奶昔（顺序无关，每种水果要多少有多少）。",
+       "options": [
+        "Andy：$c \\cdot (c-1) \\cdot (c-2) \\cdots (c-q+1) = \\dfrac{c!}{(c-q)!}$",
+        "Randy：$d^m$",
+        "Sandy：$\\binom{p}{r}$",
+        "Mandy：可以先算有序的 $t^f$ 种，再统一除以 $f!$，得 $t^f/f!$"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：有序、不放回（yOnR），逐次少一个选项，乘积 $c!/(c-q)!$ ✓。B：有序、有放回（yOyR），每次 $d$ 种，共 $d^m$ ✓。C：无序、不放回（nOnR），同色不可区分，只需从 $p$ 个位置中选出 $r$ 个红衬衫位置，$\\binom{p}{r}$ ✓。D 错：第二计数规则要求每个无序对象对应同样多个有序对象，而奶昔中「f 根全同水果」只有 1 个有序结果，「f−1 根同种水果加另 1 种水果」有 f 个有序结果，不能统一除以 $f!$；正确做法是隔板法 $\\binom{f+t-1}{f}$。出处：HW 8 第 1 题官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "title": "HALLOWEEN 的重排字符串",
+       "origin": "official",
+       "prompt": "把单词 HALLOWEEN 的 9 个字母任意重排（不必是英文单词），得到的所有字符串中，有多少个互不相同的字符串？（字母 L、E 各重复出现两次，其余字母各出现一次。改编自 HW 8 第 3 题(e)）答案请写出整数。",
+       "answer": [
+        "90720"
+       ],
+       "explain": "9 个字母的全排列有 $9! = 362880$ 个，但两个 L 互换位置、两个 E 互换位置都不产生新的字符串，各重复计数 $2!$ 倍，故不同字符串数为 $9!/(2!\\cdot 2!) = 362880/4 = 90720$。Python 实算验证：math.factorial(9)//(math.factorial(2)**2) = 90720。出处：HW 8 第 3 题(e) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "分糖果与隔板法",
+       "origin": "official",
+       "prompt": "把 8 颗完全相同的糖果分给 3 个小朋友，每人至少分到一颗，共有多少种分法？（改编自 HW 8 第 3 题(c)）",
+       "options": [
+        "$\\binom{7}{2} = 21$",
+        "$\\binom{10}{2} = 45$",
+        "$\\binom{8}{3} = 56$",
+        "$3^8$"
+       ],
+       "answer": 0,
+       "explain": "先每人发一颗，剩下 5 颗随意分：$\\binom{5+3-1}{3-1} = \\binom{7}{2} = 21$ ✓（等价地：$x_1+x_2+x_3=8$、$x_i\\ge 1$ 的正整数解个数）。B 的 $\\binom{10}{2}=45$ 是漏掉「每人至少一颗」限制的结果；C 把「8 颗相同的糖」当成「从 8 个里选 3 个」，对象搞错；D 把相同的糖当成互不相同且有序。Python 实算：math.comb(7,2) = 21。出处：HW 8 第 3 题(c) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "用递推算错排数",
+       "origin": "official",
+       "prompt": "已知 $D_1 = 0$、$D_2 = 1$，且对 $n \\ge 3$ 有递推 $D_n = (n-1)(D_{n-1} + D_{n-2})$（$D_n$ 为 $\\{1, \\ldots, n\\}$ 的错排个数）。由此递推依次算出 $D_3$、$D_4$、$D_5$，$D_5$ 等于多少？（讲义 Note 15 定理 15.2）",
+       "options": [
+        "44",
+        "36",
+        "24",
+        "120"
+       ],
+       "answer": 0,
+       "explain": "$D_3 = 2\\times(1+0) = 2$，$D_4 = 3\\times(2+1) = 9$，$D_5 = 4\\times(9+2) = 44$ ✓。也可用显式公式 $D_n = n!\\sum_{k=0}^{n}(-1)^k/k!$ 验证：$D_5 = 120\\times(1-1+1/2-1/6+1/24-1/120) = 44$。Python 实算（枚举全部 $5! = 120$ 个排列、统计无不动点者）：恰为 44。B 的 36 是只算了 $4\\times D_4$、漏加 $D_3$；C 的 24 与 D 的 120 分别是 $4!$ 与 $5!$（全部排列数，即忘了排除有不动点的排列）。出处：Note 15 定理 15.2 与公式 (4)。"
+      }
+     ]
+    },
+    {
+     "id": "note-16",
+     "kind": "lecture",
+     "title": "讲次 15：离散概率入门",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-16",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：概率空间（2015-03-17）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n16.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n16.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 8 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw08-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "判断题试验的样本空间",
+       "origin": "official",
+       "prompt": "Harrison 连续猜 3 道判断题（T/F），用 $\\{T, F\\}$ 上长为 3 的字符串表示结果，例如 TFT 表示第 1、3 题答 True、第 2 题答 False。令 $E$ 为「前两题都答 True」的事件。下列说法正确的有哪些？（多选，改编自 HW 8 第 2 题）",
+       "options": [
+        "样本空间 $\\Omega = \\{TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF\\}$，$|\\Omega| = 8$",
+        "$E = \\{TTT, TTF\\}$",
+        "若 $\\Omega$ 均匀，则每个样本点的概率为 $1/8$，且 $\\mathbb{P}[E] = 1/4$",
+        "若 $\\mathbb{P}[TTT] = 3/10$ 而其余每个结果的概率相同（记为 $p$），则 $p = 1/10$，且此时 $\\Omega$ 仍是均匀样本空间"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：3 道判断题共 $2^3 = 8$ 个结果 ✓。B：前两题都答 True 的只有 TTT、TTF ✓。C：均匀时每个样本点 $1/8$，$|E| = 2$，故 $\\mathbb{P}[E] = 2/8 = 1/4$ ✓。D 前半句对、后半句错：$p = (1 - 3/10)/7 = 1/10$，但 $\\mathbb{P}[TTT] = 3/10 \\ne p$，样本空间不再均匀，此时 $\\mathbb{P}[E] = 3/10 + 1/10 = 2/5$。出处：HW 8 第 2 题官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "title": "15 次抛掷恰好 4 个正面",
+       "origin": "official",
+       "prompt": "一枚均匀硬币独立抛 15 次，每个长度为 15 的正反面序列等可能。恰好出现 4 个正面的概率是多少？答案写成既约分数 $p/q$。（改编自 HW 8 第 3 题(d)）",
+       "answer": [
+        "1365/32768",
+        "0.0417"
+       ],
+       "explain": "总序列数 $2^{15} = 32768$；恰好 4 个正面等价于从 15 个位置中选 4 个放正面（无序、不放回），有 $\\binom{15}{4} = 1365$ 个样本点，故概率为 $1365/32768 \\approx 0.0417$。分子 $1365 = 3\\cdot 5\\cdot 7\\cdot 13$ 与 $2^{15}$ 互素，分数已既约。Python 实算：math.comb(15,4) = 1365；Fraction(1365, 2**15) = 1365/32768 ≈ 0.041656。出处：HW 8 第 3 题(d) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "生日悖论需要多少人",
+       "origin": "official",
+       "prompt": "一年按 365 天算，$n$ 个人的生日相互独立且等可能。要让「至少有两人生日相同」的概率超过 50%，最少需要多少人？（讲义 Note 16「生日悖论」一节）",
+       "options": [
+        "23",
+        "42",
+        "100",
+        "183"
+       ],
+       "answer": 0,
+       "explain": "$\\mathbb{P}[\\text{至少两人同生日}] = 1 - \\dfrac{365\\times 364\\times\\cdots\\times(365-n+1)}{365^n}$。Python 逐个 $n$ 实算：$n = 22$ 时约 $0.4757$，$n = 23$ 时约 $0.5073$，首次超过 50%，故最少 23 人 ✓（$n = 60$ 时已超过 99%）。直觉常误导人以为需要 183（365 的一半），这正是「悖论」之名的由来。出处：Note 16 第 3.6 节。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "扫雷第一下踩雷概率",
+       "origin": "official",
+       "prompt": "8×8 扫雷棋盘上随机等可能地布 10 颗雷，第一步点一个既非角落也非边缘的格子。这个格子是雷的概率是多少？（改编自 HW 8 第 4 题(a)(i)）",
+       "options": [
+        "$\\dfrac{10}{64} = \\dfrac{5}{32}$",
+        "$\\dfrac{1}{8}$",
+        "$\\dfrac{10}{55}$",
+        "$\\dfrac{1}{64}$"
+       ],
+       "answer": 0,
+       "explain": "10 颗雷等可能分布在 64 个格子里：该格含雷的布局数 $\\binom{63}{9}$ 除以总布局数 $\\binom{64}{10}$，得 $10/64 = 5/32 = 0.15625$ ✓。B 的 $1/8 = 0.125$ 是粗心约分；C 错在把雷限制到「与其不相邻的 55 格」；D 是单颗雷时的答案。Python 实算：Fraction(10, 64) = 5/32。出处：HW 8 第 4 题(a)(i) 官方解答。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-9",
+   "title": "第 9 周：条件概率",
+   "items": [
+    {
+     "id": "note-17",
+     "kind": "lecture",
+     "title": "讲次 16：条件概率与贝叶斯法则",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-17",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：条件概率（2015-03-19）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n17.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n17.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 9 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw09-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 8 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis08-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "万圣节条件概率",
+       "origin": "official",
+       "prompt": "班级共 30 名学生：12 人穿幽灵服装（G），18 人分享糖果（C），其中既是幽灵又分享糖果的有 8 人。从班里均匀随机选一名学生，已知该学生正在分享糖果，那么TA穿着幽灵服装的概率是多少？（改编自 HW 9 第 2 题(a)）",
+       "options": [
+        "$\\mathbb{P}[G \\mid C] = \\dfrac{8/30}{18/30} = \\dfrac{4}{9}$",
+        "$\\mathbb{P}[C \\mid G] = \\dfrac{8/30}{12/30} = \\dfrac{2}{3}$，条件概率两个方向是一样的",
+        "$\\dfrac{12}{30} = \\dfrac{2}{5}$，条件对概率没有影响",
+        "$\\dfrac{12+18-8}{30} = \\dfrac{11}{15}$，用容斥原理算并集"
+       ],
+       "answer": 0,
+       "explain": "按条件概率定义 $\\mathbb{P}[G \\mid C] = \\mathbb{P}[G \\cap C]/\\mathbb{P}[C] = \\dfrac{8/30}{18/30} = \\dfrac{4}{9}$。B 是经典错误：把条件方向弄反，$\\mathbb{P}[C \\mid G] = \\dfrac{8}{12} = \\dfrac{2}{3}$ 是「已知幽灵问分享糖果」；C 无视条件直接用先验 $\\mathbb{P}[G]$；D 算的是并集 $\\mathbb{P}[G \\cup C]$，答非所问。Python 复核：(8/30)/(18/30) = 4/9。出处：HW 9 第 2 题(a) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "title": "两个盒子里抽蓝球",
+       "origin": "official",
+       "prompt": "两个盒子：1 号盒装 900 个红球和 100 个蓝球，2 号盒装 500 个红球和 500 个蓝球。先等概率随机选一个盒子，再从选中的盒子里均匀随机抽一个球，发现抽到的是蓝球。问：这个球来自 1 号盒的概率是多少？（结果写成分数 p/q；先由全概率法则算出抽到蓝球的概率，再用贝叶斯法则。改编自 HW 9 第 3 题(a)(b)）",
+       "answer": [
+        "1/6",
+        "0.1667",
+        "1/6≈0.17"
+       ],
+       "explain": "令 $B$ 为「抽到蓝球」，$A_1$、$A_2$ 为选中 1、2 号盒。全概率法则：$\\mathbb{P}[B] = \\mathbb{P}[B \\mid A_1]\\mathbb{P}[A_1] + \\mathbb{P}[B \\mid A_2]\\mathbb{P}[A_2] = 0.1 \\times 0.5 + 0.5 \\times 0.5 = 0.3$。贝叶斯法则：$\\mathbb{P}[A_1 \\mid B] = \\dfrac{\\mathbb{P}[B \\mid A_1]\\mathbb{P}[A_1]}{\\mathbb{P}[B]} = \\dfrac{0.05}{0.3} = \\dfrac{1}{6}$。直觉提示：蓝球大多在 2 号盒，所以「已知蓝球」时 1 号盒的嫌疑反而低于先验 1/2。Python 复核：(1/10 × 1/2)/(1/10 × 1/2 + 1/2 × 1/2) = 1/6。出处：HW 9 第 3 题(a)(b) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "医学检测的贝叶斯更新",
+       "origin": "official",
+       "prompt": "某种疾病的患病率为 5%。某检测试剂：患病者 90% 检测阳性，健康人 20% 检测阳性（假阳性）。令 $A$ 为「随机一人患病」、$B$ 为「检测阳性」。下列说法正确的有哪些？（多选，改编自讲义「贝叶斯推断」一节与 HW 9 第 2 题(d)(e)）",
+       "options": [
+        "全概率法则：$\\mathbb{P}[B] = \\mathbb{P}[B \\mid A]\\mathbb{P}[A] + \\mathbb{P}[B \\mid \\overline{A}](1 - \\mathbb{P}[A])$",
+        "贝叶斯法则的用处是「把条件翻过来」：由已知的 $\\mathbb{P}[B \\mid A]$ 算出想要的 $\\mathbb{P}[A \\mid B]$",
+        "检测呈阳性后，此人患病的概率仍是 5%，因为检测不会改变人群的患病率",
+        "代入数值得 $\\mathbb{P}[A \\mid B] = \\dfrac{9}{47} \\approx 0.19$"
+       ],
+       "answer": [
+        0,
+        1,
+        3
+       ],
+       "explain": "正确的是 A、B、D。A 即讲义式 (2)（健康人阳性 $\\mathbb{P}[B \\mid \\overline{A}]$ 与患者阳性分开算再相加）；B 是贝叶斯法则的定位；D：$\\mathbb{P}[A \\mid B] = \\dfrac{0.9 \\times 0.05}{0.9 \\times 0.05 + 0.2 \\times 0.95} = \\dfrac{0.045}{0.235} = \\dfrac{9}{47} \\approx 0.19$。C 错：检测为「观测」，观测后知识应从先验 5% 更新为后验 $\\mathbb{P}[A \\mid B] \\approx 19%$——后验高于先验是因为阳性结果更常见于患者，但仍远低于直觉，因为健康人基数太大、假阳性很多。Python 复核：9/47 ≈ 0.1915。出处：讲义第 3 节与 HW 9 第 2 题(d)(e)。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "蒙提霍尔：换门胜率",
+       "origin": "official",
+       "prompt": "蒙提霍尔节目里，奖品等可能地在三扇门后，选手先随机选一扇，知道内情的助手卡罗尔再打开另一扇有山羊的门。若选手采用「换门」策略，获胜概率是多少？若采用「坚持」策略呢？（改编自讲义「蒙提霍尔问题」一节）",
+       "options": [
+        "换门 $\\dfrac{2}{3}$；坚持 $\\dfrac{1}{3}$",
+        "两种策略都是 $\\dfrac{1}{2}$，因为最后只剩两扇门",
+        "换门 $\\dfrac{1}{2}$；坚持 $\\dfrac{1}{2}$",
+        "换门 $\\dfrac{3}{4}$；坚持 $\\dfrac{1}{4}$"
+       ],
+       "answer": 0,
+       "explain": "初始选中轿车的概率是 $\\dfrac{1}{3}$，另外两扇门合计 $\\dfrac{2}{3}$。卡罗尔开一扇有山羊的门后：原选的门仍是 $\\dfrac{1}{3}$，被开的门为 0，剩下的门独占 $\\dfrac{2}{3}$，因此换门胜率 $\\dfrac{2}{3}$；坚持策略等于随机锁定一扇门，胜率 $\\dfrac{1}{3}$。用样本点 $(i, j, k)$ 数：换门获胜对应 6 个 $i \\neq j$ 型样本点，各 $\\dfrac{1}{9}$，合计 $\\dfrac{6}{9} = \\dfrac{2}{3}$。「剩两扇门所以各 $\\dfrac{1}{2}$」忽略了「卡罗尔永远不开你选的门和奖品门」这一信息不对称。Python 复核：6 × 1/9 = 2/3。出处：讲义第 2 节。"
+      }
+     ]
+    },
+    {
+     "id": "note-18",
+     "kind": "lecture",
+     "title": "讲次 17：容斥原理与事件组合",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-18",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：计数与概率（2015-03-12）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n18.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n18.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 9 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw09-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "赌场三骰子的真实胜率",
+       "origin": "official",
+       "prompt": "赌局规则：你在 1 到 6 之间选一个数，掷三颗骰子，只要你的数出现在至少一颗骰子上就获胜。赌场宣称胜率是 50%（理由：三颗骰子各有 $\\dfrac{1}{6}$ 的机会，加起来 $3 \\times \\dfrac{1}{6} = \\dfrac{1}{2}$）。你的真实胜率是多少？（改编自讲义「事件的并」一节）",
+       "options": [
+        "$\\dfrac{1}{2}$，赌场的算法没错",
+        "$\\dfrac{91}{216} \\approx 0.42$",
+        "$\\dfrac{125}{216} \\approx 0.58$",
+        "$\\dfrac{1}{3}$"
+       ],
+       "answer": 1,
+       "explain": "「你的数出现在第 $i$ 颗骰子上」记为 $A_i$，各事件不互斥，直接相加会重复计数。由容斥原理并注意三事件相互独立：$\\mathbb{P}[A_1 \\cup A_2 \\cup A_3] = 3 \\times \\dfrac{1}{6} - 3 \\times \\dfrac{1}{36} + \\dfrac{1}{216} = \\dfrac{1}{2} - \\dfrac{1}{12} + \\dfrac{1}{216} = \\dfrac{91}{216} \\approx 0.42$。C 是把「至少一次」错算成互补事件「一次都不出现」的概率 $(5/6)^3 = 125/216$。赌场算法若正确，掷六颗骰子会算出胜率 1，显然荒谬。Python 复核：3×(1/6) − 3×(1/36) + 1/216 = 91/216。出处：讲义第 2.3 节。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "独立事件的补事件",
+       "origin": "official",
+       "prompt": "设 $A$、$B$ 是相互独立的事件。下列说法正确的有哪些？（多选，改编自 HW 9 第 4 题）",
+       "options": [
+        "$\\overline{A}$ 与 $\\overline{B}$ 必然独立",
+        "$\\overline{A}$ 与 $B$ 必然独立",
+        "$A$ 与 $\\overline{A}$ 必然独立",
+        "有可能 $A = B$（例如 $\\mathbb{P}[A] = \\mathbb{P}[B] = 0$ 时）"
+       ],
+       "answer": [
+        0,
+        1,
+        3
+       ],
+       "explain": "正确的是 A、B、D。A：$\\mathbb{P}[\\overline{A} \\cap \\overline{B}] = 1 - \\mathbb{P}[A \\cup B] = 1 - \\mathbb{P}[A] - \\mathbb{P}[B] + \\mathbb{P}[A]\\mathbb{P}[B] = (1 - \\mathbb{P}[A])(1 - \\mathbb{P}[B])$。B：$\\mathbb{P}[\\overline{A} \\cap B] = \\mathbb{P}[B] - \\mathbb{P}[A]\\mathbb{P}[B] = (1 - \\mathbb{P}[A])\\mathbb{P}[B]$。D：$\\mathbb{P}[A] = \\mathbb{P}[B] = 0$ 时 $\\mathbb{P}[A \\cap B] = 0 = \\mathbb{P}[A]\\mathbb{P}[B]$，独立成立（$\\mathbb{P}[A] = 1$ 同理）。C 错：$0 < \\mathbb{P}[A] < 1$ 时 $\\mathbb{P}[A \\cap \\overline{A}] = \\mathbb{P}[\\emptyset] = 0 \\ne \\mathbb{P}[A]\\mathbb{P}[\\overline{A}] > 0$。sympy 符号复核：$\\mathbb{P}[\\overline{A} \\cap \\overline{B}] - (1-\\mathbb{P}[A])(1-\\mathbb{P}[B]) = 0$、$\\mathbb{P}[\\overline{A} \\cap B] - (1-\\mathbb{P}[A])\\mathbb{P}[B] = 0$。出处：HW 9 第 4 题(a)(b)(c)(d) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "text",
+       "title": "蒙提霍尔的三事件交",
+       "origin": "official",
+       "prompt": "蒙提霍尔问题：奖品等可能地在三扇门后；选手随机选门；若选手选的门与奖品门之间恰有两扇门可开（两扇门后都是山羊），主持人等可能地任开其一，否则只能开剩下那扇非奖品门。求「选手选 1 号门、奖品在 1 号门、主持人开 3 号门」的概率，即 $\\mathbb{P}[C_1 \\cap P_1 \\cap H_3]$。（结果写成分数 p/q，改编自 HW 9 相关内容与讲义习题 3）",
+       "answer": [
+        "1/18",
+        "0.0556"
+       ],
+       "explain": "由乘法法则 $\\mathbb{P}[C_1 \\cap P_1 \\cap H_3] = \\mathbb{P}[C_1] \\times \\mathbb{P}[P_1 \\mid C_1] \\times \\mathbb{P}[H_3 \\mid C_1 \\cap P_1]$。前两项：选手随机选门 $\\dfrac{1}{3}$，奖品位置与选择独立，仍 $\\dfrac{1}{3}$。第三项：此时 2 号、3 号门后都是山羊，主持人等可能开其一，故 $\\dfrac{1}{2}$。合计 $\\dfrac{1}{3} \\times \\dfrac{1}{3} \\times \\dfrac{1}{2} = \\dfrac{1}{18}$。对比讲义正文：若奖品在 2 号门（$C_1 \\cap P_2 \\cap H_3$），主持人别无选择，概率为 $\\dfrac{1}{9}$。Python 复核：1/3 × 1/3 × 1/2 = 1/18。出处：讲义「事件的交」一节与 Note 18 习题 3。"
+      },
+      {
+       "id": "q4",
+       "type": "text",
+       "title": "幽灵与糖果的并集",
+       "origin": "official",
+       "prompt": "班级共 30 名学生：12 人穿幽灵服装（事件 $G$），18 人分享糖果（事件 $C$），其中同时满足两者的有 8 人。随机选一名学生，TA 穿幽灵服装或分享糖果（或两者都满足）的概率是多少？（结果写成分数 p/q，用容斥原理，改编自 HW 9 第 2 题(b)）",
+       "answer": [
+        "11/15",
+        "22/30",
+        "0.7333"
+       ],
+       "explain": "由容斥原理（两事件版本）$\\mathbb{P}[G \\cup C] = \\mathbb{P}[G] + \\mathbb{P}[C] - \\mathbb{P}[G \\cap C] = \\dfrac{12}{30} + \\dfrac{18}{30} - \\dfrac{8}{30} = \\dfrac{22}{30} = \\dfrac{11}{15}$。减去交是因为同时满足两者的 8 人被前两项各数了一次、共数了两次。Python 复核：12/30 + 18/30 − 8/30 = 11/15。出处：HW 9 第 2 题(b) 官方解答。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-10",
+   "title": "第 10 周：随机变量与期望",
+   "items": [
+    {
+     "id": "note-19",
+     "kind": "lecture",
+     "title": "讲次 18：随机变量与期望",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-19",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：随机变量与期望（2015-04-07）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n19.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n19.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 10 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw10-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 9 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis09-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "随机变量的记号",
+       "origin": "official",
+       "prompt": "把一枚硬币抛 5 次，$X$ 表示正面次数，$\\omega$ 是样本空间中的一个结果，$k$ 是实数。关于下列记号的用法，说法正确的有哪些？（多选，改编自 HW 10 第 1 题(a)）",
+       "options": [
+        "$X$ 是随机变量：一个从样本空间映射到实数的函数",
+        "$X = k$ 表示所有被 $X$ 映到 $k$ 的样本点组成的集合，是一个事件",
+        "$\\mathbb{P}[X(\\omega)]$ 是一个合法的概率表达式",
+        "$\\mathbb{P}[X = k]$ 是介于 0 和 1 之间的数"
+       ],
+       "answer": [
+        0,
+        1,
+        3
+       ],
+       "explain": "正确的是 A、B、D。$X$ 是把结果映成实数的函数 ✓；$X(\\omega)$ 是 $X$ 赋给结果 $\\omega$ 的实数；$X = k$ 是被映到 $k$ 的结果的全体，因此是事件 ✓；$\\mathbb{P}[X(\\omega)]$ 没有意义——$X(\\omega)$ 是实数而不是事件，故 C 错（不选）；$\\mathbb{P}[X = k]$ 是事件 $X=k$ 的概率，必在 $[0,1]$ 内 ✓。出处：HW 10 第 1 题(a) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "title": "不规则骰子的期望",
+       "origin": "official",
+       "prompt": "掷一枚六面骰子，六个面标号为 $\\{1, 2, 3, 1, 1, 1\\}$（四个面是 1，其余各一个）。$X$ 为掷出的数字。用期望的定义计算 $\\mathbb{E}[X]$（答案写成分数 $p/q$）。改编自 HW 10 第 2 题。",
+       "answer": [
+        "3/2",
+        "1.5"
+       ],
+       "explain": "$\\mathbb{P}[X{=}1] = 4/6 = 2/3$，$\\mathbb{P}[X{=}2] = 1/6$，$\\mathbb{P}[X{=}3] = 1/6$。按定义 $\\mathbb{E}[X] = 1\\cdot\\frac{2}{3} + 2\\cdot\\frac{1}{6} + 3\\cdot\\frac{1}{6} = \\frac{4+2+3}{6} = \\frac{9}{6} = \\frac{3}{2}$。注意 $\\mathbb{E}[X]$ 是数而不是随机变量，且不必是 $X$ 的可能取值。出处：HW 10 第 2 题(a)–(c) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "几何分布的无记忆性",
+       "origin": "official",
+       "prompt": "反复抛一枚以概率 $p$ 出现正面的硬币，$N$ 为首次出现正面所需的抛掷次数（含出现正面那一次），则 $N \\sim \\mathrm{Geometric}(p)$，且 $\\mathbb{P}[N > k] = (1-p)^k$。已知已经抛了 2 次还没有出现正面，求「总共所需次数超过 5」的概率 $\\mathbb{P}[N > 5 \\mid N > 2]$。（改编自 HW 10 第 4 题(c)(iii)）",
+       "options": [
+        "$(1-p)^3$，恰好等于 $\\mathbb{P}[N > 3]$",
+        "$(1-p)^5$",
+        "$(1-p)^2$",
+        "$p^3$"
+       ],
+       "answer": 0,
+       "explain": "$\\mathbb{P}[N>5 \\mid N>2] = \\frac{\\mathbb{P}[N>5]}{\\mathbb{P}[N>2]} = \\frac{(1-p)^5}{(1-p)^2} = (1-p)^3 = \\mathbb{P}[N>3]$。前 2 次白抛了并不影响「还要再抛超过 3 次」的概率——过程相当于从头重来，这正是几何分布的无记忆性。出处：HW 10 第 4 题(c)(iii) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "试飞模型飞机",
+       "origin": "official",
+       "prompt": "Amin 有 $n$ 架模型飞机，每架每天飞行时相互独立地以概率 $p$ 成功。每天他飞完所有剩余的飞机，把成功的留下、失败的丢弃。$X_i$ 表示 $i$ 天后剩余的飞机数（$X_0 = n$）。下列说法正确的有哪些？（多选，改编自 HW 10 第 7 题）",
+       "options": [
+        "$X_1 \\sim \\mathrm{Binomial}(n, p)$",
+        "$X_2 \\sim \\mathrm{Binomial}(n, p^2)$",
+        "对任意 $t \\ge 1$，$X_t \\sim \\mathrm{Binomial}(n, p^t)$",
+        "$X_i$ 与 $X_j$（$i < j$）相互独立"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "每架飞机独立地每天以 $p$ 存活：1 天存活概率为 $p$，$t$ 天存活概率为 $p^t$，且各架飞机之间独立，故 $X_t \\sim \\mathrm{Binomial}(n, p^t)$，A、B、C ✓。D 错：取 $k_1 = 0, k_2 = 1$，则 $\\mathbb{P}[X_i=0, X_j=1] = 0$（一架不剩后不可能又剩回 1 架），而 $\\mathbb{P}[X_i=0]\\,\\mathbb{P}[X_j=1] > 0$，不满足独立的定义。出处：HW 10 第 7 题(a)–(e) 官方解答。"
+      }
+     ]
+    },
+    {
+     "id": "note-20",
+     "kind": "lecture",
+     "title": "讲次 19：随机变量（二）：期望的线性性与重要分布",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-20",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：期望的线性性与马尔可夫不等式（2015-04-09）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n20.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n20.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 10 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw10-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "两天出航的船数",
+       "origin": "official",
+       "prompt": "Laguna Beach 平均每天有 5.7 艘船出航，每天出航的船数相互独立、均可按泊松分布建模。设 $Z$ 为接下来两天里出航的船总数，求 $\\mathbb{P}[Z \\ge 3]$ 的近似值。（改编自 HW 10 第 5 题(b)）",
+       "options": [
+        "约 0.999",
+        "约 0.95",
+        "约 0.80",
+        "约 0.50"
+       ],
+       "answer": 0,
+       "explain": "两个独立的 $\\mathrm{Poisson}(5.7)$ 之和仍服从泊松分布：$Z \\sim \\mathrm{Poisson}(5.7+5.7=11.4)$（定理 20.3）。于是 $\\mathbb{P}[Z \\ge 3] = 1 - e^{-11.4}\\left(1 + 11.4 + \\frac{11.4^2}{2}\\right) \\approx 1 - 8.6\\times 10^{-4} \\approx 0.999$。出处：HW 10 第 5 题(b) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "title": "两个几何随机变量的最小值",
+       "origin": "official",
+       "prompt": "设 $X$ 与 $Y$ 相互独立同分布，均服从 $\\mathrm{Geometric}(1/2)$。先算出 $\\mathbb{P}[\\min(X,Y) \\ge t]$，再用尾和公式 $\\mathbb{E}[X] = \\sum_{i \\ge 1} \\mathbb{P}[X \\ge i]$ 计算 $\\mathbb{E}[\\min(X,Y)]$（答案写成分数 $p/q$）。改编自 HW 10 第 8 题(a)。",
+       "answer": [
+        "4/3"
+       ],
+       "explain": "由独立性，$\\mathbb{P}[\\min(X,Y) \\ge t] = \\mathbb{P}[X \\ge t]\\,\\mathbb{P}[Y \\ge t] = \\left(\\frac{1}{2}\\right)^{t-1}\\left(\\frac{1}{2}\\right)^{t-1} = \\left(\\frac{1}{4}\\right)^{t-1}$。由尾和公式，$\\mathbb{E}[\\min(X,Y)] = \\sum_{t=1}^{\\infty}\\left(\\frac{1}{4}\\right)^{t-1} = \\frac{1}{1-1/4} = \\frac{4}{3}$。出处：HW 10 第 8 题(a) 官方解答（也可证 $\\min(X,Y) \\sim \\mathrm{Geometric}(1-(1-p)^2)$ 再用 $\\mathbb{E} = 1/p$）。"
+      },
+      {
+       "id": "q3",
+       "type": "choice",
+       "title": "巧克力归位的期望",
+       "origin": "official",
+       "prompt": "礼盒有 $n$ 个位置，第 $i$ 个位置应放价格 $i$ 美元的巧克力；打开前 Andy 把巧克力随机打乱。令 $M$ 为放对位置的总数，$I_i$ 为第 $i$ 个位置放对的指示随机变量，$M = I_1 + \\cdots + I_n$。下列说法正确的有哪些？（多选，改编自 HW 10 第 6 题(d)）",
+       "options": [
+        "$\\mathbb{E}[I_i] = 1/n$",
+        "$\\mathbb{E}[M] = 1$，且与 $n$ 无关",
+        "$I_1, \\ldots, I_n$ 之间不独立，因此期望的线性性在这里不适用",
+        "若 $n = 4$，则 $\\mathbb{E}[M] = 1/4$"
+       ],
+       "answer": [
+        0,
+        1
+       ],
+       "explain": "第 $i$ 个位置等可能地放着任意一块巧克力，故 $\\mathbb{E}[I_i] = \\mathbb{P}[I_i=1] = 1/n$ ✓；线性性不需要独立性（这正是它威力所在），$\\mathbb{E}[M] = n\\cdot\\frac{1}{n} = 1$ 对一切 $n$ 成立 ✓。C 错：不独立恰恰是这道题的考点，线性性依然成立；D 错：$n=4$ 时 $\\mathbb{E}[M] = 4\\times\\frac{1}{4} = 1$。出处：HW 10 第 6 题(d) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "text",
+       "title": "随机置换的期望交换数",
+       "origin": "official",
+       "prompt": "从 $1, \\ldots, n$（$n \\ge 2$）的所有 $n!$ 个置换中等可能地随机取一个 $\\pi$。若 $\\pi(i) = j$ 且 $\\pi(j) = i$（$i \\ne j$），则称无序对 $\\{i,j\\}$ 为一个交换（swap）。用指示随机变量与期望的线性性计算交换个数的期望（答案写成分数 $p/q$）。改编自 HW 10 第 9 题(a)。",
+       "answer": [
+        "1/2",
+        "0.5"
+       ],
+       "explain": "对每个无序对 $\\{i,j\\}$ 定义指示随机变量 $I_{\\{i,j\\}}$。固定 $\\pi(i)=j$、$\\pi(j)=i$ 后其余 $n-2$ 个元素可任意排列，故 $\\mathbb{E}[I_{\\{i,j\\}}] = \\mathbb{P}[I_{\\{i,j\\}}=1] = \\frac{(n-2)!}{n!} = \\frac{1}{n(n-1)}$。由线性性，交换个数的期望 $= \\binom{n}{2}\\cdot\\frac{1}{n(n-1)} = \\frac{1}{2}$，尽管各指示变量并不独立。出处：HW 10 第 9 题(a) 官方解答。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-11",
+   "title": "第 11 周：方差与协方差",
+   "items": [
+    {
+     "id": "note-21",
+     "kind": "lecture",
+     "title": "讲次 20：方差与优惠券收集",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-21",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：方差与切比雪夫不等式（2015-04-14）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n21.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n21.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 11 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw11-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 10 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis10-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "优惠券收集的分解",
+       "origin": "official",
+       "prompt": "优惠券收集问题：麦片盒每盒等概率含 $n$ 种卡片之一。设 $S_n$ 为集齐全部 $n$ 种卡片所需盒数，分解 $S_n = X_1 + \\cdots + X_n$，其中 $X_i$ 为从拿到第 $i-1$ 种新卡片起、到拿到第 $i$ 种新卡片为止所买的盒数。下列说法正确的有哪些？（多选，改编自讲义第 1 节）",
+       "options": [
+        "$X_2$ 服从参数为 $\\frac{n-1}{n}$ 的几何分布，故 $\\mathbb{E}[X_2] = \\frac{n}{n-1}$",
+        "开局手里一张卡都没有，第一盒必然是新卡，故 $X_1 = 1$ 恒成立，$\\mathbb{E}[X_1] = 1$",
+        "由期望的线性性，$\\mathbb{E}[S_n] = \\sum_{i=1}^{n} \\mathbb{E}[X_i] = n\\big(1 + \\frac{1}{2} + \\cdots + \\frac{1}{n}\\big)$",
+        "$X_1$ 与 $X_2$ 同分布"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：此时拿到新卡的概率为 $\\frac{n-1}{n}$（$n \\ge 2$），$X_2$ 即首次成功所需的试验次数，服从几何分布，期望 $\\frac{n}{n-1}$ ✓。B：第一盒必为新卡，$\\mathbb{P}[X_1 = 1] = 1$ ✓。C：$X_i$ 服从参数 $\\frac{n-i+1}{n}$ 的几何分布，$\\mathbb{E}[X_i] = \\frac{n}{n-i+1}$，逐项求和恰为 $n$ 倍调和和 ✓。D 错：$X_1$ 恒等于 1，而 $X_2$ 是非常数的几何随机变量，两者分布不同。出处：Note 21 官方讲义第 1 节。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "title": "集齐 6 种卡片要买几盒",
+       "origin": "official",
+       "prompt": "优惠券收集问题中取 $n = 6$：麦片盒每盒等概率含 6 种卡片之一。集齐全部 6 种卡片，平均需要买多少盒？（写成分数或小数；方法改编自讲义第 1 节）",
+       "answer": [
+        "147/10",
+        "14.7"
+       ],
+       "explain": "分解 $S_6 = X_1 + \\cdots + X_6$，其中 $X_i$ 服从参数 $\\frac{7-i}{6}$ 的几何分布，$\\mathbb{E}[X_i] = \\frac{6}{7-i}$。由期望的线性性，$\\mathbb{E}[S_6] = 6(\\frac{1}{1} + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6}) = 6 \\times \\frac{49}{20} = \\frac{147}{10} = 14.7$。出处：Note 21 第 1 节（原文对 $n = 100$ 给出约 518 盒：$100(\\ln 100 + 0.5772) \\approx 518$）。"
+      },
+      {
+       "id": "q3",
+       "type": "text",
+       "title": "骰子的方差",
+       "origin": "official",
+       "prompt": "掷一枚均匀骰子一次，点数记为 $X$。求 $\\operatorname{Var}(X)$，写成既约分数。（改编自 HW 11 第 3 题(a)）",
+       "answer": [
+        "35/12"
+       ],
+       "explain": "$\\mathbb{E}[X] = \\frac{1 + 2 + \\cdots + 6}{6} = \\frac{7}{2}$，$\\mathbb{E}[X^2] = \\frac{1^2 + 2^2 + \\cdots + 6^2}{6} = \\frac{91}{6}$。由 $\\operatorname{Var}(X) = \\mathbb{E}[X^2] - (\\mathbb{E}[X])^2 = \\frac{91}{6} - \\frac{49}{4} = \\frac{35}{12}$。出处：HW 11 第 3 题(a) 官方解答与 Note 21 例一。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "二项分布的方差",
+       "origin": "official",
+       "prompt": "独立掷一枚均匀硬币 $n$ 次，$X$ 为正面次数。下列哪一项是 $\\operatorname{Var}(X)$？（改编自 HW 11 第 2 题(d)）",
+       "options": [
+        "$\\frac{n}{4}$",
+        "$\\frac{n}{2}$",
+        "$\\frac{\\sqrt{n}}{2}$",
+        "$n^2$"
+       ],
+       "answer": 0,
+       "explain": "写 $X = I_1 + \\cdots + I_n$，$I_i$ 为第 $i$ 次掷出正面的指示变量：$\\operatorname{Var}(I_i) = p - p^2 = p(1-p) = \\frac{1}{4}$（$p = \\frac{1}{2}$）。各 $I_i$ 相互独立，方差相加：$\\operatorname{Var}(X) = n \\cdot \\frac{1}{4} = \\frac{n}{4}$。注意 $\\frac{\\sqrt{n}}{2}$ 是标准差 $\\sigma(X) = \\sqrt{n/4}$，不是方差；期望是 $\\frac{n}{2}$。出处：HW 11 第 2 题(d) 官方解答与 Note 21 例六。"
+      }
+     ]
+    },
+    {
+     "id": "note-22",
+     "kind": "lecture",
+     "title": "讲次 21：方差与协方差（标准化随机变量）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-22",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：方差与切比雪夫不等式（2015-04-14）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n22.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n22.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 11 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw11-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "title": "由各阶矩算相关系数",
+       "origin": "official",
+       "prompt": "设随机变量 $X, Y$ 满足 $\\mathbb{E}[X] = 1$，$\\mathbb{E}[Y] = 2$，$\\mathbb{E}[X^2] = 2$，$\\mathbb{E}[Y^2] = 8$，$\\mathbb{E}[XY] = 3$。求 $\\operatorname{Corr}(X, Y)$，写成分数。（改编自 HW 11 第 1 题(c)）",
+       "answer": [
+        "1/2",
+        "0.5"
+       ],
+       "explain": "$\\operatorname{Var}(X) = 2 - 1^2 = 1$，$\\operatorname{Var}(Y) = 8 - 2^2 = 4$，$\\operatorname{cov}(X, Y) = 3 - 1 \\times 2 = 1$，故 $\\operatorname{Corr}(X, Y) = \\frac{\\operatorname{cov}(X,Y)}{\\sigma(X)\\sigma(Y)} = \\frac{1}{1 \\times 2} = \\frac{1}{2}$。顺带一提，$\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y) - 2\\operatorname{cov}(X,Y) = 1 + 4 - 2 = 3$。出处：HW 11 第 1 题(c) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "这些矩可能来自独立的 X、Y 吗",
+       "origin": "official",
+       "prompt": "沿用上题数据：$\\mathbb{E}[X] = 1$，$\\mathbb{E}[Y] = 2$，$\\mathbb{E}[XY] = 3$。$X$ 与 $Y$ 有可能相互独立吗？（改编自 HW 11 第 1 题(d)）",
+       "options": [
+        "不可能：若独立则 $\\mathbb{E}[XY] = \\mathbb{E}[X]\\mathbb{E}[Y] = 2$，但实际 $\\mathbb{E}[XY] = 3 \\ne 2$",
+        "可能：因为 $\\operatorname{Var}(X)$ 与 $\\operatorname{Var}(Y)$ 都大于零",
+        "可能：因为 $\\operatorname{Corr}(X, Y) = \\frac{1}{2}$ 没有越出 $[-1, 1]$ 的范围",
+        "无法判断：题目没有给出 $X$ 与 $Y$ 的联合分布"
+       ],
+       "answer": 0,
+       "explain": "独立蕴含 $\\mathbb{E}[XY] = \\mathbb{E}[X]\\mathbb{E}[Y]$（Note 21 定理 21.4 / Note 22 性质 2），这里 $3 \\ne 1 \\times 2 = 2$，矛盾，故不可能独立。B 错（方差为正与独立性无关）；C 错（相关系数落在 $[-1, 1]$ 内是恒成立的，不构成独立的证据）；D 错（给出的各阶矩已足以排除独立性）。出处：HW 11 第 1 题(d) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "text",
+       "title": "不放回抽球的协方差",
+       "origin": "official",
+       "prompt": "袋中有 5 个红球和 5 个蓝球，不放回地随机取出两个球。$X_1$、$X_2$ 分别为「第一个球是红球」「第二个球是红球」的指示变量。求 $\\operatorname{cov}(X_1, X_2)$，写成分数。（改编自 HW 11 第 4 题(a)）",
+       "answer": [
+        "-1/36",
+        "−1/36"
+       ],
+       "explain": "$\\mathbb{E}[X_1] = \\mathbb{E}[X_2] = \\frac{5}{10} = \\frac{1}{2}$（由对称性），$\\mathbb{E}[X_1 X_2] = \\mathbb{P}[\\text{两球皆红}] = \\frac{5}{10} \\times \\frac{4}{9} = \\frac{2}{9}$。故 $\\operatorname{cov}(X_1, X_2) = \\frac{2}{9} - \\frac{1}{2} \\times \\frac{1}{2} = -\\frac{1}{36}$。取走一个红球后袋中红球变少，第二球更难再取到红色，故协方差为负。出处：HW 11 第 4 题(a) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "协方差与相关系数的性质",
+       "origin": "official",
+       "prompt": "关于协方差与相关系数，下列说法正确的有哪些？（多选，改编自 Note 22 性质清单与定理 22.1）",
+       "options": [
+        "$\\operatorname{cov}(X, X) = \\operatorname{Var}(X)$，即方差是协方差的特例",
+        "若 $X, Y$ 相互独立，则 $\\operatorname{cov}(X, Y) = 0$",
+        "$\\operatorname{cov}(X, Y) = 0$ 蕴含 $X, Y$ 相互独立",
+        "对任意满足 $\\sigma(X) > 0$、$\\sigma(Y) > 0$ 的随机变量，$-1 \\le \\operatorname{Corr}(X, Y) \\le 1$"
+       ],
+       "answer": [
+        0,
+        1,
+        3
+       ],
+       "explain": "A、B、D 正确，分别对应 Note 22 的性质 3、性质 2 与定理 22.1。C 错：协方差为零只排除线性关联，不保证独立——逆命题不成立是讲义明确强调的常见误区（例：$X$ 等概率取 $-1, 0, 1$，$Y = X^2$，则 $\\operatorname{cov}(X, Y) = 0$ 但 $Y$ 完全由 $X$ 决定）。出处：Note 22 第 2 节性质清单与定理 22.1。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-12",
+   "title": "第 12 周：集中不等式与连续概率",
+   "items": [
+    {
+     "id": "note-23",
+     "kind": "lecture",
+     "title": "讲次 22：集中不等式与大数定律",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-23",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：方差与切比雪夫不等式（2015-04-14）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n23.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n23.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 12 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw12-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 11 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis11-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "马尔可夫与切比雪夫速算",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "关于马尔可夫不等式与切比雪夫不等式，下列说法正确的有哪些？（多选，全部选对方可得分。改编自 HW 12 第 1 题）",
+       "options": [
+        "设 $X$ 非负且 $\\mathbb{E}[X] = 6$，则 $\\mathbb{P}[X \\ge 18] \\le \\frac{1}{3}$",
+        "设 $\\mathbb{E}[Y] = 10$、$\\mathrm{Var}(Y) = 4$，则 $\\mathbb{P}[|Y - 10| \\ge 4] \\le \\frac{1}{4}$",
+        "同一个 $Y$ 满足 $\\mathbb{P}[6 < Y < 14] \\ge \\frac{3}{4}$",
+        "设 $X$ 非负且 $\\mathbb{E}[X] = 6$，则 $\\mathbb{P}[X \\ge 12] \\le \\frac{1}{3}$"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：$\\mathbb{P}[X \\ge 18] \\le \\mathbb{E}[X]/18 = 6/18 = 1/3$（马尔可夫）。B：$\\mathbb{P}[|Y-10| \\ge 4] \\le \\mathrm{Var}(Y)/4^2 = 4/16 = 1/4$（切比雪夫）。C：取补事件，$\\mathbb{P}[6 < Y < 14] = \\mathbb{P}[|Y-10| < 4] \\ge 1 - 1/4 = 3/4$。D 错：马尔可夫给出的是 $\\mathbb{P}[X \\ge 12] \\le \\mathbb{E}[X]/12 = 1/2$，$1/3$ 并无保证。出处：HW 12 第 1 题(a)(b) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "title": "样本均值的方差",
+       "origin": "official",
+       "type": "text",
+       "prompt": "设 $X_1, X_2, \\ldots$ 独立同分布，均值 $\\mu$ 未知、方差为 $4$，记样本均值 $A_n = \\frac{1}{n}\\sum_{i=1}^{n} X_i$。求 $\\mathrm{Var}(A_{100})$（用最简分数 $p/q$ 作答）。（改编自 HW 12 第 1 题(c)(d)）",
+       "options": [],
+       "answer": [
+        "1/25",
+        "0.04",
+        "4/100"
+       ],
+       "explain": "由期望线性性 $\\mathbb{E}[A_n] = \\mu$，$A_n$ 无偏；由独立性，$\\mathrm{Var}(A_n) = \\frac{1}{n^2}\\sum_{i=1}^{n}\\mathrm{Var}(X_i) = \\frac{4}{n}$。故 $\\mathrm{Var}(A_{100}) = 4/100 = 1/25 = 0.04$，切比雪夫给出 $\\mathbb{P}[|A_{100} - \\mu| \\ge 1] \\le 0.04$，即 $[A_{100}-1, A_{100}+1]$ 以至少 96% 的概率包含 $\\mu$。出处：HW 12 第 1 题(c)(d) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "title": "用派估计 π",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "Cadence 把一个半径 4 英寸的圆形南瓜派放进 8×8 英寸的方形烤盘，往上均匀随机地撒肉桂芯片（每片等可能落在方形烤盘内任何位置）。设 $p$ 为一片芯片落在派上的概率，$\\hat{p}$ 为落在派上的芯片比例。下列说法正确的有哪些？（多选。改编自 HW 12 第 3 题）",
+       "options": [
+        "$p = \\frac{16\\pi}{64} = \\frac{\\pi}{4}$",
+        "$X = 4\\hat{p}$ 是 $\\pi$ 的无偏估计量，即 $\\mathbb{E}[X] = \\pi$",
+        "要使 $X$ 以至少 $1-\\delta$ 的置信度与 $\\pi$ 的误差不超过 $\\varepsilon$，撒 $n \\ge \\frac{4}{\\delta\\varepsilon^2}$ 片就够了",
+        "撒的芯片越多，超过 90% 的芯片落在派上的可能性越大"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：面积比 $16\\pi/64 = \\pi/4$。B：$\\mathbb{E}[\\hat{p}] = p = \\pi/4$，故 $\\mathbb{E}[4\\hat{p}] = \\pi$。C：切比雪夫 $\\mathbb{P}[|X-\\pi| \\ge \\varepsilon] \\le \\frac{16\\,p(1-p)}{n\\varepsilon^2} \\le \\frac{4}{n\\varepsilon^2}$（用 $p(1-p) \\le 1/4$，且此上界不含 $\\pi$），令其 $\\le \\delta$ 得 $n \\ge 4/(\\delta\\varepsilon^2)$。D 错：由大数定律，$\\hat{p}$ 随 $n$ 增大越来越集中在 $p = \\pi/4 < 0.9$ 附近，比例超过 0.9 的概率反而越来越小。出处：HW 12 第 3 题官方解答。"
+      },
+      {
+       "id": "q4",
+       "title": "马尔可夫不等式何时取等",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "要使马尔可夫不等式 $\\mathbb{P}[X \\ge k] \\le \\frac{\\mathbb{E}[X]}{k}$ 取等（两边相等），可以取怎样的非负离散随机变量 $X$？（改编自 HW 12 第 4 题(a)）",
+       "options": [
+        "$X$ 以概率 $1-p$ 取 $0$、以概率 $p$ 取 $k$（$0 < p \\le 1$），此时 $\\mathbb{P}[X \\ge k] = p = \\frac{\\mathbb{E}[X]}{k}$，不等式是紧的",
+        "$X$ 服从泊松分布",
+        "$X$ 在 $[0, k]$ 上均匀分布",
+        "任何非负随机变量 $X$ 都能使马尔可夫不等式取等"
+       ],
+       "answer": 0,
+       "explain": "在证明 $\\mathbb{E}[X] = \\sum a\\,\\mathbb{P}[X=a] \\ge \\sum_{a \\ge k} a\\,\\mathbb{P}[X=a] \\ge k\\,\\mathbb{P}[X \\ge k]$ 中，两处放缩要取等，分别要求 $X$ 在 $(0, k)$ 内不落概率、在 $(k, \\infty)$ 内不落概率，即 $X$ 只能取 $0$ 和 $k$ 两个值。取 $\\mathbb{P}[X = k] = p$，则 $\\mathbb{E}[X] = kp$，马尔可夫给出 $\\mathbb{P}[X \\ge k] \\le kp/k = p$，恰为精确值。B、C、D 均不满足这一条件。出处：HW 12 第 4 题(a) 官方解答。"
+      }
+     ]
+    },
+    {
+     "id": "note-24",
+     "kind": "lecture",
+     "title": "讲次 23：连续概率分布",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-24",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：连续概率（2015-04-21）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n24.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n24.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 12 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw12-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "title": "联合密度与边际密度",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "设 $X$、$Y$ 的联合密度为 $f_{X,Y}(x,y) = Cx$（$0 \\le x \\le 1$、$0 \\le y \\le 2$），其余处为 $0$。下列说法正确的有哪些？（多选。改编自 HW 12 第 2 题）",
+       "options": [
+        "$C = 1$",
+        "边际密度 $f_X(x) = 2x$（$0 \\le x \\le 1$）、$f_Y(y) = \\frac{1}{2}$（$0 \\le y \\le 2$）",
+        "$X$ 与 $Y$ 相互独立",
+        "$\\mathbb{P}[Y \\le X] = \\frac{1}{2}$"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "正确的是 A、B、C。A：$\\int_0^1\\!\\int_0^2 Cx\\,\\mathrm{d}y\\,\\mathrm{d}x = C \\cdot 2 \\cdot \\frac{1}{2} = C = 1$。B：$f_X(x) = \\int_0^2 x\\,\\mathrm{d}y = 2x$，$f_Y(y) = \\int_0^1 x\\,\\mathrm{d}x = 1/2$。C：在矩形上 $f_X(x)f_Y(y) = 2x \\cdot \\frac{1}{2} = x = f_{X,Y}(x,y)$，矩形外两边同为 $0$，故独立。D 错：$\\mathbb{P}[Y \\le X] = \\int_0^1\\!\\int_0^x x\\,\\mathrm{d}y\\,\\mathrm{d}x = \\int_0^1 x^2\\,\\mathrm{d}x = \\frac{1}{3}$。出处：HW 12 第 2 题(a)–(c) 官方解答。"
+      },
+      {
+       "id": "q2",
+       "title": "均匀变量的二次变换",
+       "origin": "official",
+       "type": "text",
+       "prompt": "设 $X$ 服从 $[0, 2]$ 上的均匀分布，定义 $Y = 4X^2 + 1$。求 $\\mathbb{E}[Y]$（用最简分数 $p/q$ 作答）。（改编自 HW 12 第 5 题(a)）",
+       "options": [],
+       "answer": [
+        "19/3"
+       ],
+       "explain": "由线性性 $\\mathbb{E}[Y] = 4\\mathbb{E}[X^2] + 1$。对 $[0,2]$ 上的均匀分布，$\\mathbb{E}[X^2] = \\int_0^2 x^2 \\cdot \\frac{1}{2}\\,\\mathrm{d}x = \\frac{1}{2}\\left.\\frac{x^3}{3}\\right|_0^2 = \\frac{4}{3}$（也可用 $\\mathbb{E}[X^2] = \\mathrm{Var}(X) + \\mathbb{E}[X]^2 = \\frac{1}{3} + 1$）。故 $\\mathbb{E}[Y] = 4 \\cdot \\frac{4}{3} + 1 = \\frac{19}{3}$。（同法可算 $\\mathbb{E}[X^4] = \\frac{16}{5}$，$\\mathrm{Var}(Y) = 16(\\mathbb{E}[X^4] - \\mathbb{E}[X^2]^2) = \\frac{1024}{45}$。）出处：HW 12 第 5 题(a) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "title": "指数分布与无记忆性",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "设 $T \\sim \\mathrm{Exp}(2)$，即密度 $f(t) = 2e^{-2t}$（$t \\ge 0$）。求条件概率 $\\mathbb{P}[T > 3 \\mid T > 2]$。（改编自 HW 12 第 2 题(f) 与第 5 题(f)）",
+       "options": [
+        "$e^{-2}$",
+        "$e^{-4}$",
+        "$e^{-6}$",
+        "$1$"
+       ],
+       "answer": 0,
+       "explain": "指数分布的尾概率为 $\\mathbb{P}[T > t] = e^{-2t}$，故 $\\mathbb{P}[T > 3 \\mid T > 2] = \\frac{\\mathbb{P}[T > 3]}{\\mathbb{P}[T > 2]} = \\frac{e^{-6}}{e^{-4}} = e^{-2}$。这正是指数分布的无记忆性：$\\mathbb{P}[T > s + t \\mid T > s] = \\mathbb{P}[T > t]$；注意 $\\mathbb{P}[T > 1] = e^{-2}$ 与它相等并非巧合。B 是把条件当乘积、C 是忽略条件、D 忽略了仍需再等 1 单位时间。出处：HW 12 第 2 题(f)、第 5 题(f) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "title": "独立指数变量的最小值",
+       "origin": "official",
+       "type": "choice",
+       "prompt": "设 $X_i \\sim \\mathrm{Exp}(\\lambda_i)$（$i = 1, \\ldots, n$）相互独立。已知 $\\min(X_1, \\ldots, X_n) \\sim \\mathrm{Exp}(\\mu)$，求 $\\mu$。（改编自 HW 12 第 5 题(d)）",
+       "options": [
+        "$\\mu = \\lambda_1 + \\lambda_2 + \\cdots + \\lambda_n$",
+        "$\\mu = \\min_i \\lambda_i$",
+        "$\\mu = \\frac{1}{n}(\\lambda_1 + \\cdots + \\lambda_n)$",
+        "$\\mu = \\lambda_1\\lambda_2\\cdots\\lambda_n$"
+       ],
+       "answer": 0,
+       "explain": "由独立性，$\\mathbb{P}[\\min > t] = \\prod_{i=1}^{n}\\mathbb{P}[X_i > t] = \\prod_{i=1}^{n} e^{-\\lambda_i t} = e^{-(\\lambda_1 + \\cdots + \\lambda_n)t}$，这正是 $\\mathrm{Exp}(\\lambda_1 + \\cdots + \\lambda_n)$ 的尾概率，故 $\\mu = \\lambda_1 + \\cdots + \\lambda_n$。直觉：$n$ 个独立「风险源」同时待命时，总失效率是各失效率之和。出处：HW 12 第 5 题(d) 官方解答。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-13",
+   "title": "第 13 周：高斯分布与中心极限定理",
+   "items": [
+    {
+     "id": "note-25",
+     "kind": "lecture",
+     "title": "讲次 24：正态分布与中心极限定理",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-25",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 2015 春（中英字幕）：连续概率（2015-04-21）",
+       "url": "https://www.bilibili.com/video/BV1e1421r74V/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n25.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n25.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 13 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw13-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 12 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis12-sol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "正态分布的基本事实",
+       "origin": "official",
+       "prompt": "关于正态分布，下列说法正确的有哪些？（多选；改编自 HW 13 第 1 题(a)与讲义正文）",
+       "options": [
+        "正态分布 $N(\\mu, \\sigma^2)$ 只由两个参数——均值 $\\mu$ 与方差 $\\sigma^2$——完全刻画，不存在「取值范围」这类参数",
+        "若 $X \\sim N(\\mu, \\sigma^2)$，则 $\\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$，因此任何正态分布的计算都可以归结为标准正态",
+        "正态密度是以 $x = \\mu$ 为中心的对称钟形曲线，其「宽度」由 $\\sigma$ 决定",
+        "中心极限定理只对本身就服从正态分布的随机变量成立"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "A 对：HW 13 第 1 题(a) 官方解答明确指出正态分布仅由均值 $\\mu$ 与方差 $\\sigma^2$ 两个参数刻画，正态随机变量可取任何实数值，没有「范围」参数。B 对：引理 25.1；正因为如此，教材只需给出标准正态的数值表。C 对：讲义正文第 1 节。D 错：定理 25.3 只要求 i.i.d. 且均值、方差有限，对任意分布形状都成立——「所有分布被平均之后看起来都像正态分布」。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "用 Φ 表示尾部概率",
+       "origin": "official",
+       "prompt": "设 $X \\sim N(3, 4)$，$\\Phi$ 为标准正态分布的累积分布函数。用 $\\Phi$ 表示 $\\mathbb{P}[X > 7]$。（改编自 HW 13 第 2 题(a)）",
+       "options": [
+        "$1 - \\Phi(2)$",
+        "$\\Phi(2)$",
+        "$1 - \\Phi(1)$",
+        "$1 - \\Phi(4)$"
+       ],
+       "answer": 0,
+       "explain": "这里 $\\mu = 3$、$\\sigma = 2$（注意第二参数 4 是方差，标准差是 2 而不是 4）。标准化：$\\mathbb{P}[X > 7] = \\mathbb{P}\\!\\left[\\frac{X-3}{2} > \\frac{7-3}{2}\\right] = \\mathbb{P}\\!\\left[\\frac{X-3}{2} > 2\\right] = 1 - \\Phi(2)$。选 C 的错误在于把方差当作标准差使用（除以 4 得 1）。数值上 $1 - \\Phi(2) \\approx 0.0228$（Python 验证 $0.5(1 - \\mathrm{erf}(2/\\sqrt{2})) = 0.02275$）。出处：HW 13 第 2 题(a) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "text",
+       "title": "最优加权系数",
+       "origin": "official",
+       "prompt": "实验室用两台独立传感器测量未知量 $\\mu$：$X \\sim N(\\mu, 4)$、$Y \\sim N(\\mu, 9)$（第二参数是方差）。把测量合并为 $Z = aX + (1-a)Y$，其中 $a \\in [0, 1]$。求使 $\\operatorname{Var}(Z)$ 最小的 $a$（写成最简分数）。（改编自 HW 13 第 5 题(a)(b)）",
+       "answer": [
+        "9/13",
+        "0.692"
+       ],
+       "explain": "$\\operatorname{Var}(Z) = a^2 \\operatorname{Var}(X) + (1-a)^2 \\operatorname{Var}(Y) = 4a^2 + 9(1-a)^2 = 13a^2 - 18a + 9$。对 $a$ 求导并令其为零：$26a - 18 = 0$，得 $a = \\frac{18}{26} = \\frac{9}{13} \\in [0,1]$（SymPy 验证 argmin 为 9/13）。配方得 $13\\left(a - \\frac{9}{13}\\right)^2 + \\frac{36}{13}$，故最小方差为 $\\frac{36}{13}$。直觉：方差更小（更精确）的传感器 $X$ 分到更大的权重。出处：HW 13 第 5 题(a)(b) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "正态之和与 CLT 的适用范围",
+       "origin": "official",
+       "prompt": "咖啡机给每杯咖啡的量相互独立。老机器：每杯精确服从 $N(250, 100)$（单位 mL）；新机器：分布未知，但均值仍为 250、标准差仍为 10，各杯独立同分布。下列说法正确的有哪些？（多选；改编自 DIS 13 第 2 题）",
+       "options": [
+        "老机器四杯的总量 $S_4 \\sim N(1000, 400)$，$\\mathbb{P}[S_4 > 1020] = 1 - \\Phi(1) \\approx 0.1587$ 是精确值，不需要 CLT，与杯数只有 4 无关",
+        "对新机器，仅凭「均值 250、方差 100」就能精确算出四杯总量超过 1020 mL 的概率",
+        "新机器出 100 杯独立同分布的咖啡时，CLT 给出近似 $\\mathbb{P}[24800 \\le S_{100} \\le 25200] \\approx \\Phi(2) - \\Phi(-2) \\approx 0.9545$",
+        "CLT 近似误差的大小只由均值和方差决定，与单杯分布的具体形状无关"
+       ],
+       "answer": [
+        0,
+        2
+       ],
+       "explain": "A 对：独立正态之和仍服从正态（推论 25.1），$\\mathbb{E}[S_4] = 4 \\times 250 = 1000$、$\\operatorname{Var}(S_4) = 4 \\times 100 = 400$，标准化 $\\frac{1020 - 1000}{20} = 1$，故 $1 - \\Phi(1) \\approx 0.1587$ 为精确值（Python 验证 $0.5(1-\\mathrm{erf}(1/\\sqrt{2})) = 0.15866$）。B 错：均值与方差不能唯一决定分布——官方反例：每杯独立地以 $\\frac{1}{2}$ 概率为 240 或 260 mL，均值 250、方差 100 与正态情形完全相同，但 $\\mathbb{P}[S_4 > 1020] = \\mathbb{P}[\\text{四杯全是 260 mL}] = (1/2)^4 = 1/16 = 0.0625 \\ne 0.1587$。C 对：100 个独立同分布项之和可用 CLT 近似，$\\mathbb{E}[S_{100}] = 25000$、$\\operatorname{Var}(S_{100}) = 10000$，两端标准化得 $\\pm 2$，$\\Phi(2) - \\Phi(-2) \\approx 0.9545$（Python 验证 0.95450）。D 错：官方解答指出 $n = 100$ 时近似的精度仍取决于底层分布的形状，均值方差相同并不能保证误差小。出处：DIS 13 第 2 题(a)–(c) 官方解答。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week-14",
+   "title": "第 14 周：马尔可夫链",
+   "items": [
+    {
+     "id": "note-26",
+     "kind": "lecture",
+     "title": "讲次 25：有限马尔可夫链",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-26",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n26.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n26.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方作业 HW 13 与解答",
+       "url": "https://eecs70.org/assets/pdf/hw13-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方推荐可视化：马尔可夫链交互演示（英文）",
+       "url": "https://setosa.io/ev/markov-chains/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "咖啡店第 2 天营业的概率",
+       "origin": "official",
+       "prompt": "一家咖啡店每天要么营业（O）要么歇业（C）。如果今天营业，明天仍营业的概率为 3/4；如果今天歇业，明天营业的概率为 1/2。已知第 0 天营业，问第 2 天营业的概率是多少？（改编自 HW 13 第 3 题）",
+       "options": [
+        "11/16",
+        "3/4",
+        "9/16",
+        "5/8"
+       ],
+       "answer": 0,
+       "explain": "按状态顺序 (O, C) 写出转移矩阵 P = [[3/4, 1/4], [1/2, 1/2]]。从 π0 = (1, 0) 出发，π2 = π0·P²，其中 P²(O,O) = 3/4·3/4 + 1/4·1/2 = 9/16 + 2/16 = 11/16（也可以分两步算：π1 = (3/4, 1/4)，再乘一次 P）。官方答案：11/16（HW 13 第 3(a) 题）。附：平衡方程 π(O) = 3/4·π(O) + 1/2·π(C) 给出不变分布 π = (2/3, 1/3)，即长期来看约 2/3 的天数营业（第 3(b) 题）。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "两个吸收边界之间的随机游走",
+       "origin": "official",
+       "prompt": "令牌在位置 0、1、2、3 之间移动，从位置 1 出发。从位置 1 或 2 出发时，下一步以概率 2/3 右移一格、以概率 1/3 左移一格；位置 0 与 3 是吸收态（一旦到达就永远留下）。设 α(i) 为从位置 i 出发先到达 3 的概率，β(i) 为从位置 i 出发首次被吸收的平均步数。下列说法正确的有哪些？（多选，改编自 HW 13 第 6 题）",
+       "options": [
+        "α(1) = 4/7",
+        "α(2) = 6/7",
+        "β(1) = 15/7",
+        "β(2) > β(1)：从更靠近右边界的位置 2 出发，平均吸收时间必然更长"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "α 的首步方程：α(1) = 1/3·α(0) + 2/3·α(2) = 2/3·α(2)；α(2) = 1/3·α(1) + 2/3·α(3) = 1/3·α(1) + 2/3。联立解得 α(1) = 4/7 ✓、α(2) = 6/7 ✓。β 的首步方程：β(1) = 1 + 1/3·β(0) + 2/3·β(2) = 1 + 2/3·β(2)；β(2) = 1 + 1/3·β(1) + 2/3·β(3) = 1 + 1/3·β(1)。联立解得 β(1) = 15/7 ✓，而 β(2) = 12/7 < 15/7，故 D 错：游走整体向右偏，从位置 2 出发一步就有 2/3 的概率直接进入吸收态 3，平均吸收时间反而更短（HW 13 第 6(b)(c)(d) 题官方结论）。"
+      },
+      {
+       "id": "q3",
+       "type": "text",
+       "title": "掷骰子到分出胜负",
+       "origin": "official",
+       "prompt": "反复掷一颗均匀骰子：掷出 6 即获胜并结束，掷出 1 或 2 即落败并结束，掷出 3、4、5 则继续掷。设 β 为游戏结束所需的平均掷骰次数：每掷一次都先消耗 1 步，随后以概率 1/2 结束、以概率 1/2 回到原状态，故 β = 1 + (1/2)·β。解此方程，β = ?（用最简分数或小数作答，改编自 HW 13 第 4 题）",
+       "answer": [
+        "2"
+       ],
+       "explain": "每掷一次，以概率 3/6 = 1/2 结束游戏（掷出 1、2 或 6），否则（掷出 3、4、5）回到原状态继续。连同刚掷的这一步，首步方程为 β = 1 + (1/2)β，解得 β = 2。官方答案：2（HW 13 第 4(a) 题）。附：获胜概率 α 满足 α = 1/6·1 + 2/6·0 + 1/2·α，解得 α = 1/3（第 4(b) 题）。"
+      },
+      {
+       "id": "q4",
+       "type": "text",
+       "title": "连续两个正面平均要抛几次",
+       "origin": "official",
+       "prompt": "反复抛一枚均匀硬币，直到首次出现连续两个正面。以 S（开始）、T（最近一次是反面）、H（最近一次是正面）、E（连续两个正面，吸收态）为状态列首步方程：β(S) = 1 + ½β(T) + ½β(H)，β(T) = 1 + ½β(T) + ½β(H)，β(H) = 1 + ½β(T) + ½β(E)，β(E) = 0。求解后，从开始状态 S 出发平均需要抛多少次？（用整数作答，改编自官方讲义第 6 节与附录）",
+       "answer": [
+        "6"
+       ],
+       "explain": "后两个方程给出 β(H) = 1 + ½β(T)；代入第二个方程得 β(T) = 1 + ½β(T) + ½(1 + ½β(T)) = 3/2 + ¾β(T)，故 β(T) = 6，进而 β(H) = 1 + ½×6 = 4，β(S) = 1 + ½×6 + ½×4 = 6。官方答案：β(S) = 6（Note 26 第 6 节与附录计算，即引言中的第一个问题）。"
+      }
+     ]
+    },
+    {
+     "id": "note-27",
+     "kind": "lecture",
+     "title": "讲次 26：马尔可夫链的收敛与文本生成",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "note-27",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像合集（官方 2015 春，YouTube）",
+       "url": "https://www.youtube.com/playlist?list=PLzAv_uHZw7dTI2e0F8-lxxOWV9zXMzwNE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（n27.pdf）",
+       "url": "https://eecs70.org/assets/pdf/notes/n27.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "讨论课 13 原文与解答",
+       "url": "https://eecs70.org/assets/pdf/dis13-sol.pdf"
+      },
+      {
+       "kind": "other",
+       "label": "官方推荐可视化：马尔可夫链交互演示（英文）",
+       "url": "http://markov.yoriz.co.uk/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "title": "不可约与非周期辨析",
+       "origin": "official",
+       "prompt": "关于有限马尔可夫链的不可约性与周期性，下列说法正确的有哪些？（多选；改编自 HW 13 第 1 题(b)(c)与讲义正文）",
+       "options": [
+        "若不可约马尔可夫链从状态 $i$ 出发，则对每个状态 $j$，链都以正概率访问 $j$",
+        "非周期的马尔可夫链必须含有自环（即存在状态 $i$ 使 $P(i, i) > 0$）",
+        "不可约马尔可夫链只要在某个状态上带自环，整条链就是非周期的",
+        "周期大于 1 的不可约链从固定的初始状态出发，其分布仍收敛到不变分布"
+       ],
+       "answer": [
+        0,
+        2
+       ],
+       "explain": "A 对：不可约的定义即每对状态之间都存在正概率路径，故从 $i$ 出发访问任何 $j$ 的概率为正（HW 13 第 1 题(b)）。B 错：自环足以保证非周期，但并不必要（HW 13 第 1 题(c)）：三状态链 $P(1,2) = 1$、$P(2,1) = P(2,3) = \\frac{1}{2}$、$P(3,1) = 1$ 没有任何自环，但从 1 回到自身有长度 2 的路径（$1 \\to 2 \\to 1$）与长度 3 的路径（$1 \\to 2 \\to 3 \\to 1$），$\\gcd(2, 3) = 1$，故非周期。C 对：自环使该状态的周期为 1，再由命题 27.1（不可约链所有状态周期相同）得整链非周期。D 错：周期链处于某状态的概率在 0 与非 0 之间震荡，不收敛——讲义图 1 取 $a = 1$（链在两个状态间来回弹跳）即是反例。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "title": "咖啡店两状态链",
+       "origin": "official",
+       "prompt": "一家咖啡店每天要么开门（O）要么关门（C）：今天开门则明天仍开门的概率为 $3/4$；今天关门则明天开门的概率为 $1/2$。已知第 0 天开门，求第 2 天开门的概率 $\\mathbb{P}[X_2 = O]$。（改编自 HW 13 第 3 题(a)）",
+       "options": [
+        "$\\frac{11}{16}$",
+        "$\\frac{5}{8}$",
+        "$\\frac{3}{4}$",
+        "$\\frac{9}{16}$"
+       ],
+       "answer": 0,
+       "explain": "转移矩阵（行序 O、C）为 $P = \\begin{pmatrix} 3/4 & 1/4 \\\\ 1/2 & 1/2 \\end{pmatrix}$。从 $\\pi_0 = (1, 0)$ 出发：$\\pi_1 = \\pi_0 P = (3/4, 1/4)$，再走一步 $\\mathbb{P}[X_2 = O] = \\frac{3}{4} \\cdot \\frac{3}{4} + \\frac{1}{4} \\cdot \\frac{1}{2} = \\frac{9}{16} + \\frac{2}{16} = \\frac{11}{16}$（等价于 $\\pi_0 P^2$ 的第一分量）。Python 分数矩阵验证 $\\pi_0 P^2 = (11/16, 5/16)$。出处：HW 13 第 3 题(a) 官方解答。"
+      },
+      {
+       "id": "q3",
+       "type": "text",
+       "title": "平稳分布",
+       "origin": "official",
+       "prompt": "同上一题的咖啡店链（$P(O,O) = 3/4$，$P(C,O) = 1/2$，两个状态互通）。求其平稳分布中 $\\pi(O)$ 的值，写成最简分数。（改编自 HW 13 第 3 题(b)(c)）",
+       "answer": [
+        "2/3",
+        "0.667"
+       ],
+       "explain": "平衡方程（对 O）：$\\pi(O) = \\frac{3}{4}\\pi(O) + \\frac{1}{2}\\pi(C)$，故 $\\frac{1}{4}\\pi(O) = \\frac{1}{2}\\pi(C)$，即 $\\pi(O) = 2\\pi(C)$；加上归一化 $\\pi(O) + \\pi(C) = 1$ 解得 $\\pi = \\left(\\frac{2}{3}, \\frac{1}{3}\\right)$。链不可约（两态互通）且每个状态都有自环，故非周期；由马尔可夫链基本定理（定理 27.1），从任何初始状态出发都有 $\\mathbb{P}[X_n = O] \\to \\frac{2}{3}$。Python 验证 $\\pi P = \\pi$：$\\left(\\frac{2}{3} \\cdot \\frac{3}{4} + \\frac{1}{3} \\cdot \\frac{1}{2}, \\ldots\\right) = \\left(\\frac{2}{3}, \\frac{1}{3}\\right)$。出处：HW 13 第 3 题(b)(c) 官方解答。"
+      },
+      {
+       "id": "q4",
+       "type": "choice",
+       "title": "图上随机游走",
+       "origin": "official",
+       "prompt": "关于连通无向图 $G = (V, E)$ 上的随机游走（每步从当前顶点均匀地走向其一个邻居），下列说法正确的有哪些？（多选；改编自讲义正文「附加内容：无向图上的随机游走」一节）",
+       "options": [
+        "随机游走不可约当且仅当 $G$ 连通",
+        "随机游走非周期当且仅当 $G$ 不是二部图",
+        "若 $G$ 连通且非二部，则随机游走收敛到唯一的不变分布 $\\pi(v) = \\deg(v)/D$，其中 $D = \\sum_{v \\in V} \\deg(v) = 2|E|$",
+        "对任何连通图，随机游走的不变分布都是均匀分布 $\\pi(v) = 1/|V|$"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "A、B、C 都是讲义正文「附加内容」一节的结论（B 的「当」方向用到非二部图必含奇数长度的环；C 的验证：$[\\pi P](v) = \\sum_{u \\sim v} \\frac{\\deg(u)}{D} \\cdot \\frac{1}{\\deg(u)} = \\frac{\\deg(v)}{D} = \\pi(v)$）。D 错：不变分布一般与顶点度数成正比，均匀分布只在正则图（所有顶点度数相同）时出现。例：六顶点图（边 $\\{A,B\\}, \\{A,D\\}, \\{A,E\\}, \\{B,C\\}, \\{B,E\\}, \\{C,E\\}, \\{D,E\\}, \\{E,F\\}$）中 $\\deg(E) = 5$、$D = 16$，故 $\\pi(E) = \\frac{5}{16} \\ne \\frac{1}{6}$（Python 分数矩阵验证 $\\pi P = \\pi$）。"
+      }
+     ]
+    },
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课测验（全课程综合）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方往年试卷与解答（期末）",
+       "url": "https://eecs70.org/resources/previous-exams"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ],
+ "titleEn": "CS 70: Discrete Mathematics and Probability Theory"
 }

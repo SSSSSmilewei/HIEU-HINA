@@ -1,0 +1,240 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-554a",
+  "title": "Kyoya and Photobooks",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/554/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n桐矢京也正在销售《樱兰高校男公关部》的写真集。他拥有 26 张照片，标号为 \"a\" 到 \"z\"，并将它们按照某种顺序编入了一本照片册（有些照片可能会重复）。照片册可以用一个仅包含小写字母的字符串来描述，字符串中的每个字母代表一本照片的顺序。现在，他想要售卖一些“特别版”写真集，每本特别版都将在原有基础上任意位置插入一张额外的照片。他希望能够制作出尽可能多不同的写真集，以赚更多的钱。他请春日帮忙计算，通过在现有写真集中插入一张额外照片，可以制作出多少本不同的照片册？\n\n请帮助春日解决这个问题。\n\n### 输入格式\n\n输入的第一行是一个字符串 $s$，满足 $1 \\leq |s| \\leq 20$。字符串 $s$ 只包含小写英文字母。\n\n### 输出格式\n\n输出一个整数，表示京也可以制作出的不同的照片册数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\na\n\n输出：\n51\n```\n\n**样例 2**\n\n```text\n输入：\nhi\n\n输出：\n76\n```\n\n### 说明/提示\n\n在第一个样例中，我们可以制作 'ab'、'ac'、$\\ldots$、'az'、'ba'、'ca'、$\\ldots$、'za' 和 'aa'，总共可以制作 51 本不同的照片册。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "a",
+        "output": "51",
+        "hidden": false
+      },
+      {
+        "input": "hi",
+        "output": "76",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "math",
+    "strings"
+  ],
+  "statementEn": "Kyoya Ootori is selling photobooks of the Ouran High School Host Club. He has 26 photos, labeled \"a\" to \"z\", and he has compiled them into a photo booklet with some photos in some order (possibly with some photos being duplicated). A photo booklet can be described as a string of lowercase letters, consisting of the photos in the booklet in order. He now wants to sell some \"special edition\" photobooks, each with one extra photo inserted anywhere in the book. He wants to make as many distinct photobooks as possible, so he can make more money. He asks Haruhi, how many distinct photobooks can he make by inserting one extra photo into the photobook he already has?\n\nPlease help Haruhi solve this problem.\n\n### Input\n\nThe first line of input will be a single string s (1 ≤ |s| ≤ 20). String s consists only of lowercase English letters.\n\n### Output\n\nOutput a single integer equal to the number of distinct photobooks Kyoya Ootori can make.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\na\n\nOutput:\n51\n```\n\n**Example 2**\n\n```text\nInput:\nhi\n\nOutput:\n76\n```\n\n### Note\n\nIn the first case, we can make 'ab','ac',...,'az','ba','ca',...,'za', and 'aa', producing a total of 51 distinct photo booklets.\n"
+}

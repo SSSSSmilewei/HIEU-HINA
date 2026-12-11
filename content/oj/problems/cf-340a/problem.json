@@ -1,0 +1,243 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-340a",
+  "title": "The Wall",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/340/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nIahub 和他的朋友 Floyd 开始粉刷一面墙。Iahub 正在把墙粉刷成红色，而 Floyd 在把墙粉刷成粉色。你可以将这面墙看作由许多块砖组成，这些砖依次编号为 $1$、$2$、$3$，依此类推。\n\nIahub 的粉刷方案如下：他每次跳过 $x-1$ 块连续的砖，然后粉刷第 $x$ 块。也就是说，他会粉刷编号为 $x$、$2x$、$3x$，以此类推的砖块为红色。同样，Floyd 每次跳过 $y-1$ 块连续的砖，然后粉刷第 $y$ 块。因此，他会把编号为 $y$、$2y$、$3y$，以此类推的砖块粉刷成粉色。\n\n在忙碌了一整天后，两个人发现有些砖块既被刷成红色，也被刷成粉色。Iahub 有一个幸运数字 $a$，Floyd 有一个幸运数字 $b$。他们想知道，编号不小于 $a$ 且不大于 $b$，同时被刷成红色和粉色的砖块有多少块。这正是你的任务：计算并输出这个答案。\n\n### 输入格式\n\n输入包含一行，四个整数，依次为 $x$、$y$、$a$、$b$。($1 \\le x, y \\le 1000$，$1 \\le a, b \\le 2 \\cdot 10^{9}$，$a \\le b$)。\n\n### 输出格式\n\n输出一个整数——编号不小于 $a$ 且不大于 $b$，同时被刷成红色和粉色的砖块的数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 3 6 18\n\n输出：\n3\n```\n\n### 说明/提示\n\n我们来看一下从 $a$ 到 $b$ 的砖块 $(a=6, b=18)$。被刷成红色的砖分别是：6、8、10、12、14、16、18。被刷成粉色的砖分别是：6、9、12、15、18。被刷成两种颜色的砖编号为 6、12 和 18。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 3 6 18",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Iahub and his friend Floyd have started painting a wall. Iahub is painting the wall red and Floyd is painting it pink. You can consider the wall being made of a very large number of bricks, numbered 1, 2, 3 and so on.\n\nIahub has the following scheme of painting: he skips x - 1 consecutive bricks, then he paints the x-th one. That is, he'll paint bricks x, 2·x, 3·x and so on red. Similarly, Floyd skips y - 1 consecutive bricks, then he paints the y-th one. Hence he'll paint bricks y, 2·y, 3·y and so on pink.\n\nAfter painting the wall all day, the boys observed that some bricks are painted both red and pink. Iahub has a lucky number a and Floyd has a lucky number b. Boys wonder how many bricks numbered no less than a and no greater than b are painted both red and pink. This is exactly your task: compute and print the answer to the question.\n\n### Input\n\nThe input will have a single line containing four integers in this order: x, y, a, b. (1 ≤ x, y ≤ 1000, 1 ≤ a, b ≤ 2·109, a ≤ b).\n\n### Output\n\nOutput a single integer — the number of bricks numbered no less than a and no greater than b that are painted both red and pink.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 3 6 18\n\nOutput:\n3\n```\n\n### Note\n\nLet's look at the bricks from a to b (a = 6, b = 18). The bricks colored in red are numbered 6, 8, 10, 12, 14, 16, 18. The bricks colored in pink are numbered 6, 9, 12, 15, 18. The bricks colored in both red and pink are numbered with 6, 12 and 18.\n"
+}

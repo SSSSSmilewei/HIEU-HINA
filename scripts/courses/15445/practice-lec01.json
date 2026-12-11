@@ -1,0 +1,58 @@
+[
+ {
+  "id": "lec01-ra-to-sql",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "改编自官方讲义关系代数一节的例子。设关系 $R(a\\_id, b\\_id)$，关系代数表达式 $\\pi_{b\\_id-100,\\;a\\_id}\\bigl(\\sigma_{a\\_id=\\text{'a2'}}(R)\\bigr)$ 与下面哪条 SQL 查询等价？",
+  "options": [
+   "SELECT b_id-100, a_id FROM R WHERE a_id = 'a2';",
+   "SELECT a_id, b_id-100 FROM R WHERE a_id = 'a2';",
+   "SELECT b_id-100, a_id FROM R;",
+   "SELECT * FROM R WHERE a_id = 'a2';"
+  ],
+  "answer": 0,
+  "explain": "σ 对应 WHERE 谓词 a_id = 'a2'（先过滤），π 对应 SELECT 输出列表：只保留 b_id-100 与 a_id 两列，且列的顺序保持表达式的书写顺序。选项 B 颠倒了输出列顺序，选项 C 丢掉了过滤，选项 D 没有做投影。"
+ },
+ {
+  "id": "lec01-groupby-rule",
+  "origin": "review",
+  "type": "choice",
+  "prompt": "基于本讲的示例数据库（student、enrolled、course）。下面哪条查询违反了「SELECT 输出列表中不落在聚合函数里的列，必须出现在 GROUP BY 子句中」这条规则？",
+  "options": [
+   "SELECT AVG(s.gpa), e.cid FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid;",
+   "SELECT AVG(s.gpa), s.name FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid;",
+   "SELECT e.cid, COUNT(*) FROM enrolled GROUP BY e.cid;",
+   "SELECT MAX(s.gpa) FROM student;"
+  ],
+  "answer": 1,
+  "explain": "选项 B 里的 s.name 既不在聚合函数里，也不在 GROUP BY 里：按课程分组后，一个组里有多个学生、姓名各不相同，DBMS 无法决定该显示哪一个，取值无定义，因此该查询非法。其余选项的非聚合列都出现在 GROUP BY 里，或根本没有非聚合列。"
+ },
+ {
+  "id": "lec01-rank-rownumber",
+  "origin": "review",
+  "type": "choice",
+  "prompt": "某门课的成绩列排序（降序）后依次为 100、100、90。对这一列计算窗口函数（OVER (ORDER BY grade DESC)）：第二行（第二个 100 分）的 ROW_NUMBER() 与 RANK() 分别是多少？",
+  "options": [
+   "2 和 1",
+   "1 和 1",
+   "2 和 2",
+   "1 和 2"
+  ],
+  "answer": 0,
+  "explain": "ROW_NUMBER() 在窗口排序之前编号，永远连续：三行依次是 1、2、3，所以第二行是 2。RANK() 在窗口排序之后计算：前两行同分，同名次都是 1；下一个不同分的行名次跳到 3。所以第二行 ROW_NUMBER() = 2、RANK() = 1。"
+ },
+ {
+  "id": "lec01-recursive-cte",
+  "origin": "official",
+  "type": "text",
+  "prompt": "改编自官方讲义的递归 CTE 例子：\n\n```sql\nWITH RECURSIVE cteSource (counter) AS (\n    ( SELECT 1 )\n    UNION\n    ( SELECT counter + 1 FROM cteSource\n       WHERE counter < 10 )\n)\nSELECT * FROM cteSource;\n```\n\n这条查询返回多少行？",
+  "answer": [
+   "10",
+   "10 行",
+   "十行",
+   "10行",
+   "十"
+  ],
+  "explain": "初始行是 1；递归部分每轮把 counter 加 1，经 UNION 并入结果，直到 WHERE counter < 10 不再满足。最终 counter 依次取 1、2、……、10，共 10 行。注意 UNION 会去掉重复行，而计数器产生的值各不相同，所以行数正好是 10。"
+ }
+]

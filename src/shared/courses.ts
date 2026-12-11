@@ -33,6 +33,11 @@ export function pagePath(slug: string, page: string): string {
   return `/learn/${slug}/${page}.md`;
 }
 
+/** 讲义页英文原文（Markdown）的静态地址 */
+export function pageEnPath(slug: string, page: string): string {
+  return `/learn/${slug}/${page}.en.md`;
+}
+
 /** 某一页属于哪个条目 */
 export function itemOfPage(c: Pick<CourseMeta, "modules">, page: string): MetaItem | undefined {
   return itemsOf(c).find((it) => it.pages.some((p) => p.id === page));

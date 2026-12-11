@@ -15,3 +15,5 @@ app/ios/
 app/.metadata
 app/.idea/
 app/*.iml
+__pycache__/
+.env

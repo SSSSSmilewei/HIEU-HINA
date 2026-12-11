@@ -1,0 +1,87 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuos",
+ "id": "concurrency",
+ "title": "并发模型检验：枚举指令交织的微型模型检验器",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/OS/2026/lect17.md",
+ "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+ "item": "lec17",
+ "repoDir": "minilab/concurrency",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "interleave",
+   "title": "interleave：枚举全部交织，报告状态数、终值、死锁与断言",
+   "titleEn": "interleave: enumerate interleavings; report states, finals, deadlock",
+   "kind": "io",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "hard",
+   "source": "https://jyywiki.cn/OS/2026/lect17.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n并发程序是「万恶之源」：多个线程共享内存、逐条语句交替执行，程序的正确性不再能靠「读代码」来推理，只能靠**枚举所有可能的指令交织**来穷举验证——把并发程序看成状态机，每个调度选择是一条迁移边，这就是**有界模型检验**的思路，也是《操作系统》讲义第 17 讲「并发 Bugs 和应对」里现场演示的工具做的事。本实验（改编自南京大学《操作系统》课程 2026 春季并发主题）实现一个微型并发程序模型检验器。\n\n## 实验要求\n\n实现独立的 `interleave` 程序：读入一段微型并发程序，枚举全部可能的指令交织，输出可达状态数、每个共享变量可能的最终取值、死锁可达性，以及断言是否可被违反。\n\n**输入语言**（每行一条语句，空行可有可无）：\n\n```text\nthreads N\nshared <变量> = <整数>\nt<k>:            ← 第 k 个线程（k = 0..N-1，依次给出）\n<语句>           ← 线程体：每行一条，直到下一个线程头或 assert 或文件结束\nassert <变量> == <整数>\n```\n\n线程体内的语句只有三种（`<变量>` 是上面声明过的共享变量）：\n\n- `<变量> = <变量> + 1`\n- `<变量> = <变量> - 1`\n- `lock` / `unlock`（全局只有一把锁）\n\n**微操作语义**（模型检验的粒度，与讲义一致）：\n\n- 赋值语句拆成**两条微操作**：先把共享变量的当前值读进该线程的寄存器（load），再把寄存器的值 ±1 写回（store）。两条微操作之间可以任意穿插其他线程——这就是 `x = x + 1` 不原子的确切含义。\n- `lock`：锁空闲（无主）则获得并前进；被其他线程持有则该线程阻塞（此调度分支不前进）。`unlock`：仅当持锁者是本线程时释放并前进。同一时刻只有一个线程持锁。\n- 程序计数器按微操作推进；**状态** =（各线程微步计数、各线程寄存器、各共享变量、锁的持有者）。从初始状态起做广度优先搜索，访问过的状态不重复展开。\n\n**输出**（按行）：\n\n1. `states <可达状态总数>`（含初始、中间、终态、死锁态）。\n2. 每个共享变量一行（按声明顺序）：`<变量> final:` 后接所有**终态**（全部线程走完）中该变量取值的升序去重列表。\n3. `deadlock yes` 或 `deadlock no`：是否存在「非终态且没有任何线程能前进」的可达状态。\n4. 若有 `assert`：`assert violable`（存在违反它的终态）或 `assert safe`。\n\n## 输入格式\n\n如上微型语言。约束：1 ≤ N ≤ 3；每个线程不超过 6 条语句；共享变量不超过 2 个，取值范围 |v| ≤ 20。\n\n## 输出格式\n\n见「实验要求」的输出列表，逐行输出。\n\n## 样例\n\n输入：\n\n```text\nthreads 2\nshared x = 0\nt0:\nx = x + 1\nx = x + 1\nt1:\nx = x + 1\nassert x == 2\n```\n\n输出：\n\n```text\nstates 30\nx final: 1 2 3\ndeadlock no\nassert violable\n```\n\n两个线程对 `x` 做非原子的 `+1`，最终 `x` 可能是 1、2 或 3——断言 `x == 2` 可被违反。若把两个线程体都包上 `lock`/`unlock`，`x final` 只剩一个值。\n\n## 说明与提示\n\n- 状态数不大：用（pc 向量、寄存器向量、变量向量、锁主）打包成结构体，开一张开放寻址哈希表去重即可。\n- 死锁判定别忘了一种边角情况：一个线程拿着锁跑完了（`lock` 之后没有 `unlock`），另一个线程永远阻塞——这也是死锁。\n- 讲义里的现实对照：Peterson 互斥、生产者消费者都可以用这个模型检验器验证——把算法写成这种微型语言，让机器替你穷举。\n\n## 数据范围与约束\n\n- 输入不超过 60 行；可达状态数不超过 10^7。\n- 时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nConcurrent programs are \"the root of all evil\": multiple threads share memory and their statements interleave, so correctness can no longer be reasoned out by reading the code — it can only be established by **enumerating every possible interleaving of instructions**. Treat the concurrent program as a state machine where each scheduling choice is a transition edge: that is bounded model checking, the idea behind the tool demonstrated live in Lecture 17 (\"Concurrency Bugs\") of the Operating Systems course. This problem (adapted from the Spring 2026 concurrency theme of Nanjing University's OS course) asks you to build a miniature concurrent-program model checker.\n\n## Task\n\nImplement a standalone `interleave` program: read a tiny concurrent program, enumerate all possible instruction interleavings, and report the number of reachable states, the set of possible final values of each shared variable, whether a deadlock is reachable, and whether an assertion can be violated.\n\n**Input language** (one statement per line; blank lines allowed):\n\n```text\nthreads N\nshared <var> = <int>\nt<k>:            <- thread k (k = 0..N-1, given in order)\n<statement>      <- thread body: one per line, until the next thread header, an assert, or EOF\nassert <var> == <int>\n```\n\nThread bodies allow exactly three statement forms (`<var>` is a declared shared variable):\n\n- `<var> = <var> + 1`\n- `<var> = <var> - 1`\n- `lock` / `unlock` (a single global lock)\n\n**Micro-operation semantics** (the granularity of the model, matching the lecture):\n\n- An assignment splits into **two micro-ops**: load the shared variable's current value into the thread's register, then store the register ± 1 back. Other threads may interleave between the two — the precise meaning of `x = x + 1` not being atomic.\n- `lock`: acquire and advance if the lock is free; block (this scheduling branch does not advance) if another thread holds it. `unlock`: release and advance only when the caller holds the lock. At most one thread holds the lock at a time.\n- Program counters advance per micro-op; a **state** is (per-thread micro-step counters, per-thread registers, shared variables, lock owner). Run a breadth-first search from the initial state and never expand a state twice.\n\n**Output** (line by line):\n\n1. `states <total reachable states>` (including initial, intermediate, terminal, and deadlock states).\n2. One line per shared variable (in declaration order): `<var> final:` followed by the ascending, deduplicated list of its values across **terminal** states (all threads finished).\n3. `deadlock yes` or `deadlock no`: whether a reachable state exists that is non-terminal yet no thread can advance.\n4. If an `assert` is present: `assert violable` (some terminal state violates it) or `assert safe`.\n\n## Input\n\nThe tiny language above. Constraints: 1 ≤ N ≤ 3; at most 6 statements per thread; at most 2 shared variables with |v| ≤ 20.\n\n## Output\n\nThe line list described above.\n\n## Examples\n\nInput:\n\n```text\nthreads 2\nshared x = 0\nt0:\nx = x + 1\nx = x + 1\nt1:\nx = x + 1\nassert x == 2\n```\n\nOutput:\n\n```text\nstates 30\nx final: 1 2 3\ndeadlock no\nassert violable\n```\n\nTwo threads perform non-atomic `+1` on `x`; the final value can be 1, 2, or 3 — the assertion `x == 2` is violable. Wrap both bodies in `lock`/`unlock` and `x final` collapses to a single value.\n\n## Notes\n\n- The state space is small: pack (pc vector, register vector, variable vector, lock owner) into a struct and deduplicate with an open-addressing hash table.\n- Don't miss one edge case of deadlock detection: a thread finishes while still holding the lock (a `lock` with no matching `unlock`), leaving another thread blocked forever — that too is a deadlock.\n- Real-world parallels from the lecture: Peterson's mutual exclusion and producer-consumer can both be verified with this checker — encode the algorithm in the tiny language and let the machine exhaust the interleavings for you.\n\n## Constraints\n\n- Input at most 60 lines; at most 10^7 reachable states.\n- Time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "interleave.c"
+   ],
+   "focus": {
+    "file": "interleave.c",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "threads 2\nshared x = 0\nt0:\nx = x + 1\nx = x + 1\nt1:\nx = x + 1\nassert x == 2\n",
+      "output": "states 30\nx final: 1 2 3\ndeadlock no\nassert violable\n"
+     },
+     {
+      "input": "threads 2\nshared x = 0\nt0:\nlock\nx = x + 1\nunlock\nt1:\nlock\nx = x + 1\nunlock\n",
+      "output": "states 17\nx final: 2\ndeadlock no\n"
+     },
+     {
+      "input": "threads 2\nshared x = 0\nt0:\nlock\nx = x + 1\nt1:\nlock\nx = x + 1\nunlock\n",
+      "output": "states 11\nx final: 2\ndeadlock yes\n"
+     },
+     {
+      "input": "threads 3\nshared x = 0\nt0:\nx = x + 1\nt1:\nx = x + 1\nt2:\nx = x - 1\n",
+      "output": "states 93\nx final: -1 0 1 2\ndeadlock no\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 17 讲：并发 Bugs 和应对（站内讲义）",
+     "href": "/courses/njuos/learn/lec17"
+    }
+   ],
+   "hints": [
+    "状态打包成结构体（pc 数组 + 寄存器数组 + 变量数组 + 锁主），开放寻址哈希表去重，BFS 队列展开。",
+    "赋值是两条微操作：load 读进该线程寄存器、store 写回 ±1；lock 拿不到就阻塞该分支、unlock 校验持有者。",
+    "终态 = 全部线程 pc 到底；死锁 = 非终态且无人能动；别忘了「线程持锁跑完、别人永远等锁」也是死锁。"
+   ],
+   "tags": [
+    "模型检验",
+    "并发",
+    "状态机"
+   ]
+  }
+ ]
+}

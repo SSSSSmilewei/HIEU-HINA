@@ -1,0 +1,103 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61a",
+ "id": "hw05",
+ "title": "作业 5：迭代器、生成器",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://cs61a.org/hw/hw05/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
+ "item": "hw05",
+ "repoDir": "hw/hw05",
+ "intro": "这次作业练习迭代器和生成器：编写带 `yield` 的生成器函数，把序列和递归问题改造成按需产出值的过程。四道题都是写代码题：在作业台选中题目、在编辑器里补全函数后提交，官方测试自动判对错。",
+ "problems": [
+  {
+   "id": "hailstone",
+   "title": "无限冰雹序列",
+   "titleEn": "Infinite Hailstone",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "写一个生成器函数，从数 `n` 开始，依次产出冰雹序列的各个元素。到达冰雹序列的末尾之后，这个生成器应当无限地持续产出数字 1。\n\n这里快速回顾一下冰雹序列的定义：\n\n1. 任取一个正整数 `n` 作为起点。\n2. 如果 `n` 是偶数，就把它除以 2。\n3. 如果 `n` 是奇数，就把它乘 3 再加 1。\n4. 重复上述过程，直到 `n` 变成 1。\n\n试着用递归来写这个生成器函数。如果卡住了，可以先用迭代的方式写出来，再想办法把那个实现改写成递归的版本。\n\n**提示**：既然 `hailstone` 返回的是一个生成器，你就可以对一次 `hailstone` 调用使用 `yield from`！\n",
+   "statementEn": "Write a generator function that yields the elements of the hailstone sequence starting at number `n`. After reaching the end of the hailstone sequence, the generator should yield the number 1 indefinitely.\n\nHere is a quick reminder of how the hailstone sequence is defined:\n\n1. Pick a positive integer `n` as the start.\n2. If `n` is even, divide it by 2.\n3. If `n` is odd, multiply it by 3 and add 1.\n4. Continue this process until `n` is 1.\n\nTry to write this generator function recursively. If you are stuck, you can first try writing it iteratively and then seeing how you can turn that implementation into a recursive one.\n\n**Hint:** Since `hailstone` returns a generator, you can `yield from` a call to `hailstone`!\n",
+   "editable": [
+    "hw05.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "hailstone"
+   },
+   "focus": {
+    "file": "hw05.py",
+    "symbol": "hailstone"
+   }
+  },
+  {
+   "id": "merge",
+   "title": "归并",
+   "titleEn": "Merge",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "**定义**：*无限迭代器*是指每次调用 `next` 都能一直给出新值的迭代器。例如，`ones()` 的值就是一个无限迭代器：\n\n```\ndef ones():\n    while True:\n        yield 1\n```\n\n写一个生成器函数 `merge(a, b)`，接收两个无限迭代器 `a` 和 `b` 作为输入。两个迭代器都按严格递增的顺序产出元素，且各自没有重复。你的生成器应当按递增顺序产出两个输入迭代器中所有互不重复的元素。\n\n**注意**：每个输入迭代器内部都没有重复元素，但两个迭代器之间可能有共同的元素。\n",
+   "statementEn": "**Definition:** An *infinite iterator* is an iterator that never stops providing values when `next` is called. For example, `ones()` evaluates to an infinite iterator:\n\n```\ndef ones():\n    while True:\n        yield 1\n```\n\nWrite a generator function `merge(a, b)` that takes two infinite iterators, `a` and `b`, as inputs. Both iterators yield elements in strictly increasing order with no duplicates. Your generator should produce all unique elements from both input iterators in increasing order, without any duplicates.\n\n**Note:** The input iterators do not contain duplicates within themselves, but they may have common elements between them.\n",
+   "editable": [
+    "hw05.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "merge"
+   },
+   "focus": {
+    "file": "hw05.py",
+    "symbol": "merge"
+   }
+  },
+  {
+   "id": "stair_ways",
+   "title": "爬楼梯",
+   "titleEn": "Stair Ways",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "想象你要上一段有 `n` 级台阶的楼梯，`n` 是正整数。你每移动一次，可以走**一级**或**两级**台阶。\n\n写一个生成器函数 `stair_ways`，产出爬完这段楼梯的所有不同方式。\n\n爬楼梯的每种「方式」都可以用一个由 1 和 2 组成的列表表示，其中每个数表示那一次移动走的是一级还是两级。\n\n例如，对一段 3 级的楼梯，共有三种爬法：\n\n- 每次都走一级：`[1, 1, 1]`；\n- 先走两级再走一级：`[2, 1]`；\n- 先走一级再走两级：`[1, 2].`。\n\n因此，`stair_ways(3)` 应当产出 `[1, 1, 1]`、`[2, 1]` 和 `[1, 2]`，产出的顺序不限。\n\n**提示**：递归地思考这个问题。如果你此刻正站在某级台阶 n 上，你刚才可能站在哪几级？\n",
+   "statementEn": "Imagine that you want to go up a staircase that has `n` steps, where `n` is a positive integer. You can take either **one** or **two steps** each time you move.\n\nWrite a generator function `stair_ways` that yields all the different ways you can climb the staircase.\n\nEach \"way\" of climbing a staircase can be represented by a list of 1s and 2s, where each number indicates whether you take one step or two steps at a time.\n\nFor example, for a staircase with 3 steps, there are three ways to climb it:\n\n- You can take one step each time: `[1, 1, 1]`.\n- You can take two steps then one step: `[2, 1]`.\n- You can take one step then two steps: `[1, 2].`.\n\nTherefore, `stair_ways(3)` should yield `[1, 1, 1]`, `[2, 1]`, and `[1, 2]`. These can be yielded in any order.\n\n**Hint:** Think about the problem recursively. If you're on some step n, which steps could you have just been on?\n",
+   "editable": [
+    "hw05.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "stair_ways"
+   },
+   "focus": {
+    "file": "hw05.py",
+    "symbol": "stair_ways"
+   }
+  },
+  {
+   "id": "yield_paths",
+   "title": "产出路径",
+   "titleEn": "Yield Paths",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "写一个生成器函数 `yield_paths`，接收一棵树 `t` 和一个目标值 `target`。它产出从 `t` 的根到每个标签等于 `target` 的节点的路径。\n\n每条路径都表示为一个从根到匹配节点的标签列表。这些路径可以按任何顺序产出。\n\n**提示**：如果不知道从哪里下手，先想想这题若不是生成器函数你会怎么做，递归的每一步会是什么样子？\n\n**提示**：记住，生成器对象是可以迭代的，因为它是一种迭代器！\n",
+   "statementEn": "Write a generator function `yield_paths` that takes a tree `t` and a target `target`. It yields each path from the root of `t` to any node with the label `target`.\n\nEach path should be returned as a list of labels from the root to the matching node. The paths can be yielded in any order.\n\n**Hint:** If you are having trouble getting started, think about how you would approach this problem if it was not a generator function. What would the recursive steps look like?\n\n**Hint:** Remember, you can iterate over generator objects because they are a type of iterator!\n",
+   "editable": [
+    "hw05.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "yield_paths"
+   },
+   "focus": {
+    "file": "hw05.py",
+    "symbol": "yield_paths"
+   }
+  }
+ ]
+}

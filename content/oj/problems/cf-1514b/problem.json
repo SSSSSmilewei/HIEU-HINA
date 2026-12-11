@@ -1,0 +1,135 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1514b",
+  "title": "AND 0, Sum Big",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/1514/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n#### 题目大意：\n\n给定两个正整数 $n$ 和 $k$ ，求有多少个序列满足下列条件：\n\n1. 序列中的所有元素都在 $[0,2^k-1]$ 之间。\n2. 它的所有元素的与运算之和为 $0$ 。\n3. 它的元素之和是尽可能大的。\n\n答案对 $10^9+7$ 取模。\n\n### 输入格式\n\n第一行一个整数 $t$ ($1 \\le t \\le 10$) 表示数据组数。\n\n每组测试数据包含两个整数 $n$ 和 $k$ ，意义如题面所述。\n\n### 输出格式\n\n对于每组数据，输出符合条件的序列对 $10^9+7$ 取模的结果。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n2 2\n100000 20\n\n输出：\n4\n226732710\n```\n\n### 说明/提示\n\n【数据范围】\n\n对于所有数据，满足 $1 \\le n \\le 10^5$，$1 \\le k \\le 20$。",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2\n2 2\n100000 20",
+        "output": "4\n226732710",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "bitmasks",
+    "combinatorics",
+    "math"
+  ],
+  "statementEn": "#### Problem Statement\n\nBaby Badawy's first words were \"AND 0 SUM BIG\", so he decided to solve the following problem. Given two integers $n$ and $k$, count the number of arrays of length $n$ such that:\n\n- all its elements are integers between $0$ and $2^k-1$ (inclusive);\n- the bitwise AND of all its elements is $0$;\n- the sum of its elements is as large as possible.\n\nSince the answer can be very large, print its remainder when divided by $10^9+7$.\n\n### Input\n\nThe first line contains an integer $t$ ($1 \\le t \\le 10$) — the number of test cases you need to solve.\n\nEach test case consists of a line containing two integers $n$ and $k$ ($1 \\le n \\le 10^{5}$, $1 \\le k \\le 20$).\n\n### Output\n\nFor each test case, print the number of arrays satisfying the conditions. Since the answer can be very large, print its remainder when divided by $10^9+7$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n2 2\n100000 20\n\nOutput:\n4\n226732710\n```\n\n### Note\n\nIn the first example, the $4$ arrays are:\n\n- $[3,0]$,\n- $[0,3]$,\n- $[1,2]$,\n- $[2,1]$.\n"
+}

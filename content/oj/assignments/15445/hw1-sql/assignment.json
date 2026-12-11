@@ -1,0 +1,125 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "15445",
+  "id": "hw1-sql",
+  "title": "作业 1：SQL 查询（多表连接、聚合、窗口函数与公用表表达式）",
+  "semester": "fa24",
+  "language": "zh",
+  "source": "https://15445.courses.cs.cmu.edu/fall2024/homework1/",
+  "license": "题目风格改编自 CMU 15-445 Fall 2024 官方 Homework 1（SQL，15445.courses.cs.cmu.edu，© CMU 数据库组，公开课程材料）；示例数据库、测试驱动与中文题面由海纳协会编写。仅供协会内部非商业学习交流使用。",
+  "item": "hw1",
+  "repoDir": "hw/hw1",
+  "intro": "这是 CMU 15-445 的第一个作业（官方 Homework 1 风格）：在一个流媒体音乐库上练习**现代 SQL**——多表连接、聚合与 HAVING、窗口函数、公用表表达式（CTE）。讲义第 1 讲「关系模型与现代 SQL」覆盖了用到的全部语法。\n\n**数据库**：`setup.sql` 建了四张表——`artists`（艺人：12 行）、`albums`（专辑：18 行）、`tracks`（曲目：47 行）、`listens`（收听记录：200 行）。数据是站内虚构的教学数据。\n\n**判题说明**：每道题只改自己的 `<题号>.sql` 文件（如 `q1.sql`），提交后在沙箱的内存 SQLite 里执行你的查询，与期望结果**逐行**比对（浮点列按 $10^{-9}$ 容差）。顺序敏感的题面都写明了 ORDER BY 规则，请严格照做。五道题各自独立提交、独立判。",
+  "problems": [
+    {
+      "id": "q1",
+      "title": "第 1 题：连接与过滤",
+      "titleEn": "Q1: Join and Filter",
+      "kind": "sql",
+      "languages": ["sql"],
+      "difficulty": "easy",
+      "statement": "在 `q1.sql` 写一条查询：找出 **2020 年及以后**发行、且流派**不是「民谣」**的专辑，输出三列：专辑标题（`title`）、艺人姓名（`name`）、发行年份（`release_year`）。\n\n按发行年份**降序**、专辑标题**升序**排序。",
+      "statementEn": "Write a query in `q1.sql`: find the albums released **in or after 2020** whose genre is **not Folk (民谣)**, returning three columns: the album title (`title`), the artist name (`name`), and the release year (`release_year`).\n\nOrder by release year **descending**, then album title **ascending**.",
+      "editable": ["q1.sql"],
+      "focus": { "file": "q1.sql" },
+      "tests": { "kind": "otest", "command": ["python3", "check.py", "q1"], "output": "q1: 答案正确" },
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "knowledge": [{ "label": "第 1 讲：关系模型与现代 SQL", "href": "/courses/15445/learn/lec01" }],
+      "hints": [
+        "专辑在 `albums` 表、艺人在 `artists` 表，用 `artist_id` 连接（`JOIN ... ON`）。",
+        "年份条件用 `release_year >= 2020`；流派不等于写 `genre <> '民谣'`。",
+        "排序键两个：`ORDER BY release_year DESC, title ASC`。"
+      ],
+      "tags": ["SQL", "JOIN"]
+    },
+    {
+      "id": "q2",
+      "title": "第 2 题：分组聚合与 HAVING",
+      "titleEn": "Q2: Group By and Having",
+      "kind": "sql",
+      "languages": ["sql"],
+      "difficulty": "easy",
+      "statement": "在 `q2.sql` 写一条查询：按**国家**统计艺人——输出三列：国家（`country`）、该国的艺人**数量**（列名 `artist_count`）、该国**最早**的成军年份（列名 `earliest`）。\n\n只保留**至少有 2 位艺人**的国家；按国家名升序排序。",
+      "statementEn": "Write a query in `q2.sql`: group artists by **country** and return three columns: the `country`, the number of artists in it (named `artist_count`), and the earliest `formed_year` in it (named `earliest`).\n\nKeep only countries with **at least 2 artists**; order by country ascending.",
+      "editable": ["q2.sql"],
+      "focus": { "file": "q2.sql" },
+      "tests": { "kind": "otest", "command": ["python3", "check.py", "q2"], "output": "q2: 答案正确" },
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "knowledge": [{ "label": "第 1 讲：关系模型与现代 SQL", "href": "/courses/15445/learn/lec01" }],
+      "hints": [
+        "`GROUP BY country` 配合 `COUNT(*)` 与 `MIN(formed_year)`。",
+        "过滤分组后的结果要用 `HAVING`，不能写在 `WHERE` 里。",
+        "别名不影响判题（判题比对你的查询返回的值，不看列名），但写清楚有助于自己调试。"
+      ],
+      "tags": ["SQL", "GROUP BY"]
+    },
+    {
+      "id": "q3",
+      "title": "第 3 题：窗口函数 RANK",
+      "titleEn": "Q3: Window Function RANK",
+      "kind": "sql",
+      "languages": ["sql"],
+      "difficulty": "medium",
+      "statement": "在 `q3.sql` 写一条查询：给**每张专辑内部**的曲目按时长排名。输出四列：专辑标题（列名 `album`）、曲目标题（列名 `track`）、时长（`duration_seconds`）、名次（列名 `rk`，时长最长的排第 1，相同时并列）。\n\n用 `RANK() OVER (...)` 窗口函数实现；最终结果按**专辑 id 升序**、名次升序、曲目标题升序排序。（提示：按 `PARTITION BY` 专辑分组、按时长降序求名次；排序时可以借用 `albums` 表里的 `id`。）",
+      "statementEn": "Write a query in `q3.sql`: rank the tracks **within each album** by duration. Return four columns: the album title (as `album`), the track title (as `track`), the `duration_seconds`, and the rank (as `rk`; the longest is 1, ties share a rank).\n\nUse the `RANK() OVER (...)` window function; the final result is ordered by album id ascending, then rank, then track title. (Hint: `PARTITION BY` album, order by duration descending; you may join `albums` for the final ordering by its `id`.)",
+      "editable": ["q3.sql"],
+      "focus": { "file": "q3.sql" },
+      "tests": { "kind": "otest", "command": ["python3", "check.py", "q3"], "output": "q3: 答案正确" },
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "knowledge": [{ "label": "第 1 讲：关系模型与现代 SQL", "href": "/courses/15445/learn/lec01" }],
+      "hints": [
+        "窗口函数语法：`RANK() OVER (PARTITION BY <分组列> ORDER BY <排序列>)`。",
+        "`PARTITION BY tr.album_id` 让每张专辑独立排名；`ORDER BY tr.duration_seconds DESC` 让最长的第 1。",
+        "最终输出排序和窗口排序是两回事：`ORDER BY al.id, rk, tr.title`（`rk` 是你给窗口函数起的别名，SQLite 支持在最后的 ORDER BY 里引用 SELECT 别名；也可以把窗口整体包一层子查询再排）。"
+      ],
+      "tags": ["SQL", "窗口函数"]
+    },
+    {
+      "id": "q4",
+      "title": "第 4 题：多表连接与收听榜",
+      "titleEn": "Q4: Multi-Way Join and Top-K",
+      "kind": "sql",
+      "languages": ["sql"],
+      "difficulty": "medium",
+      "statement": "在 `q4.sql` 写一条查询：收听次数**最多的前 10 首曲目**。输出三列：曲目标题（`title`）、艺人姓名（`name`）、收听次数（列名 `listen_count`）。\n\n收听次数相同时曲目 id 较小者靠前；按收听次数**降序**、曲目 id 升序，取前 10 行。",
+      "statementEn": "Write a query in `q4.sql`: the **top 10 most-listened tracks**. Return three columns: the track `title`, the artist `name`, and the listen count (as `listen_count`).\n\nTies are broken by smaller track id first; order by listen count **descending**, then track id ascending, and keep the first 10 rows.",
+      "editable": ["q4.sql"],
+      "focus": { "file": "q4.sql" },
+      "tests": { "kind": "otest", "command": ["python3", "check.py", "q4"], "output": "q4: 答案正确" },
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "knowledge": [{ "label": "第 1 讲：关系模型与现代 SQL", "href": "/courses/15445/learn/lec01" }],
+      "hints": [
+        "收听记录在 `listens`（一行一次），曲目名在 `tracks`，艺人名要经 `albums` 找到 `artists`——四表连接。",
+        "计数用 `COUNT(*)`，分组到曲目粒度（`GROUP BY tr.id` 就够稳定）。",
+        "并列规则必须落进 SQL：`ORDER BY listen_count DESC, tr.id ASC LIMIT 10`——只写 `LIMIT 10` 会在并列时结果不稳定。"
+      ],
+      "tags": ["SQL", "聚合", "LIMIT"]
+    },
+    {
+      "id": "q5",
+      "title": "第 5 题：公用表表达式与人均收听",
+      "titleEn": "Q5: CTE and Per-User Average",
+      "kind": "sql",
+      "languages": ["sql"],
+      "difficulty": "hard",
+      "statement": "在 `q5.sql` 写一条查询：对每首曲目计算**人均收听次数** = 总收听次数 ÷ 收听过它的**不同用户数**。输出三列：曲目标题（`title`）、艺人姓名（`name`）、人均收听次数（列名 `avg_per_user`，浮点数）。\n\n只保留**至少 5 个不同用户**听过、且至少被收听过 6 次的曲目？——不，本题为单一条件：只保留**不同用户数 ≥ 5** 的曲目。按人均收听次数降序、曲目标题升序排序。\n\n要求用 **CTE**（`WITH ... AS ...`）把「每曲目的收听统计」先算成一张中间表，再在外层过滤和计算除法。",
+      "statementEn": "Write a query in `q5.sql`: for each track compute the **per-user average** = total listens ÷ the number of **distinct users** who listened. Return three columns: the track `title`, the artist `name`, and the average (as `avg_per_user`, a float).\n\nKeep only tracks listened to by **at least 5 distinct users**. Order by the average descending, then track title ascending.\n\nYou must use a **CTE** (`WITH ... AS ...`) to first compute the per-track listen statistics, then filter and divide in the outer query.",
+      "editable": ["q5.sql"],
+      "focus": { "file": "q5.sql" },
+      "tests": { "kind": "otest", "command": ["python3", "check.py", "q5"], "output": "q5: 答案正确" },
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "knowledge": [{ "label": "第 1 讲：关系模型与现代 SQL", "href": "/courses/15445/learn/lec01" }],
+      "hints": [
+        "CTE 形如 `WITH per_track AS (SELECT ... FROM listens l JOIN tracks tr ... GROUP BY tr.id) SELECT ... FROM per_track WHERE ...`。",
+        "「不同用户数」要 `COUNT(DISTINCT l.user_id)`，直接 `COUNT(*)` 会把同一人多次收听重复计。",
+        "整数除法会得到 0 或整数：写 `play_count * 1.0 / user_count` 让 SQLite 按浮点除；浮点结果按 $10^{-9}$ 容差判题。"
+      ],
+      "tags": ["SQL", "CTE", "DISTINCT"]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-854a",
+  "title": "Fraction",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/854/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPetya 是一个数学爱好者，尤其喜欢分数。最近他了解到，一个分数 $\\frac{a}{b}$ 被称为真分数，当且仅当它的分子小于分母（$a < b$）；而若该分数的分子和分母互质（除了 $1$ 外没有公因子），则称其为最简分数。\n\n闲暇时，Petya 经常思考真最简分数，并且用计算器把它们转换成小数。有一天，他误按了加号（$+$）而不是除号（$÷$），结果得到了分子加分母等于 $n$ 的和，而不是期望的小数。\n\nPetya 想要还原原来的分数，但很快发现这可能不是唯一的。于是他决定找出所有满足条件分子与分母之和为 $n$ 的真最简分数中最大的一个。请你帮助 Petya 解决这个问题。\n\n### 输入格式\n\n输入仅包含一个整数 $n$（$3 \\leq n \\leq 1000$），表示分子与分母之和。\n\n### 输出格式\n\n输出两个用空格分隔的正整数 $a$ 和 $b$，即分子和分母，使得 $\\frac{a}{b}$ 为最大且满足分子加分母等于 $n$ 的真最简分数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n\n输出：\n1 2\n```\n\n**样例 2**\n\n```text\n输入：\n4\n\n输出：\n1 3\n```\n\n**样例 3**\n\n```text\n输入：\n12\n\n输出：\n5 7\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3",
+        "output": "1 2",
+        "hidden": false
+      },
+      {
+        "input": "4",
+        "output": "1 3",
+        "hidden": false
+      },
+      {
+        "input": "12",
+        "output": "5 7",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 512,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "statementEn": "Petya is a big fan of mathematics, especially its part related to fractions. Recently he learned that a fraction $$\\frac{a}{b}$$ is called proper iff its numerator is smaller than its denominator (a < b) and that the fraction is called irreducible if its numerator and its denominator are coprime (they do not have positive common divisors except 1).\n\nDuring his free time, Petya thinks about proper irreducible fractions and converts them to decimals using the calculator. One day he mistakenly pressed addition button ( + ) instead of division button (÷) and got sum of numerator and denominator that was equal to n instead of the expected decimal notation.\n\nPetya wanted to restore the original fraction, but soon he realized that it might not be done uniquely. That's why he decided to determine maximum possible proper irreducible fraction $$\\frac{a}{b}$$ such that sum of its numerator and denominator equals n. Help Petya deal with this problem.\n\n### Input\n\nIn the only line of input there is an integer n (3 ≤ n ≤ 1000), the sum of numerator and denominator of the fraction.\n\n### Output\n\nOutput two space-separated positive integers a and b, numerator and denominator of the maximum possible proper irreducible fraction satisfying the given sum.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n1 2\n```\n\n**Example 2**\n\n```text\nInput:\n4\n\nOutput:\n1 3\n```\n\n**Example 3**\n\n```text\nInput:\n12\n\nOutput:\n5 7\n```\n\n### Note\n"
+}

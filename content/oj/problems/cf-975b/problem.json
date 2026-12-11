@@ -1,0 +1,204 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-975b",
+  "title": "Mancala",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/975/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在外国有一种棋，这种棋在一个有 $14$ 个孔的棋盘上玩。一开始，每个洞有 $a_i$ 个石头。当玩家操作的时候，他会选择一个石头个数为正整数的孔并把所有石头都放到这个孔里，然后逆时针把这些石头一个一个地重新分配到下一个洞里方向。逆时针方向的意思是：玩家将在第 $(i+1)$ 、第 $(i+2) \\dots$ 个孔依次放入一块石头。如果玩家将一块石头放入第 $14$ 个孔，则下一个要放在第 $1$ 个孔里面。在操作之后，玩家将从包含偶数个石头的洞里收集所有的石头，收集的石头数就是得分。请问一次移动后得到的最高分数是多少？\n\n### 输入格式\n\n一行并且仅有 $14$ 个整数 $a_1,a_2,a_3, \\dots,a_{14}$ 表示每个孔里面石头的初始数量。\r\n\r\n保证对于任意的 $i$ ( $1 \\leq i \\leq 14$ ) ，满足 $a_i$ 不是 $0$ 就是奇数，且棋盘上至少有一块石头。\n\n### 输出格式\n\n输出一个整数，一次移动后的最大可能分数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n0 1 1 0 0 0 0 0 0 7 0 0 0 0\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n5 1 1 1 1 0 0 0 0 0 0 0 0 0\n\n输出：\n8\n```\n\n### 说明/提示\n\n在第一组数据中，从有 $7$ 颗石子的坑走一步之后，棋盘变成 1 2 2 0 0 0 0 0 0 0 1 1 1 1。然后玩家收集偶数，得到 $4$ 分。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "0 1 1 0 0 0 0 0 0 7 0 0 0 0",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "5 1 1 1 1 0 0 0 0 0 0 0 0 0",
+        "output": "8",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "Mancala is a game famous in the Middle East. It is played on a board that consists of 14 holes.\n\nInitially, each hole has $a_i$ stones. When a player makes a move, he chooses a hole which contains a positive number of stones. He takes all the stones inside it and then redistributes these stones one by one in the next holes in a counter-clockwise direction.\n\nNote that the counter-clockwise order means if the player takes the stones from hole $i$, he will put one stone in the $(i+1)$-th hole, then in the $(i+2)$-th, etc. If he puts a stone in the $14$-th hole, the next one will be put in the first hole.\n\nAfter the move, the player collects all the stones from holes that contain even number of stones. The number of stones collected by player is the score, according to Resli.\n\nResli is a famous Mancala player. He wants to know the maximum score he can obtain after one move.\n\n### Input\n\nThe only line contains 14 integers $a_1, a_2, \\ldots, a_{14}$ ($0 \\leq a_i \\leq 10^9$) — the number of stones in each hole.\n\nIt is guaranteed that for any $i$ ($1\\leq i \\leq 14$) $a_i$ is either zero or odd, and there is at least one stone in the board.\n\n### Output\n\nOutput one integer, the maximum possible score after one move.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0 1 1 0 0 0 0 0 0 7 0 0 0 0\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n5 1 1 1 1 0 0 0 0 0 0 0 0 0\n\nOutput:\n8\n```\n\n### Note\n\nIn the first test case the board after the move from the hole with $7$ stones will look like 1 2 2 0 0 0 0 0 0 0 1 1 1 1. Then the player collects the even numbers and ends up with a score equal to $4$.\n"
+}

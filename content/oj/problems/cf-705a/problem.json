@@ -1,0 +1,183 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-705a",
+  "title": "Hulk",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/705/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n布鲁斯·班纳博士非常讨厌他的敌人（就像其他人一样）。众所周知，当他变身为不可思议的浩克时，他几乎无法说话。因此，他请你帮忙表达他的感受。\n\n浩克非常喜欢电影《盗梦空间》（Inception），他的感情也如同电影中的梦境一样复杂。一共有 $n$ 层。第一层是 hate，第二层是 love，第三层又是 hate，依此类推……\n\n例如如果 $n=1$，那么他的感受是“I hate it”；如果 $n=2$，则是“I hate that I love it”；如果 $n=3$，则是“I hate that I love that I hate it”，以此类推。\n\n请你帮助班纳博士。\n\n### 输入格式\n\n输入仅一行，包含一个整数 $n$（$1 \\le n \\le 100$），表示爱与恨的层数。\n\n### 输出格式\n\n输出班纳博士的感受字符串，占一行。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1\n\n输出：\nI hate it\n```\n\n**样例 2**\n\n```text\n输入：\n2\n\n输出：\nI hate that I love it\n```\n\n**样例 3**\n\n```text\n输入：\n3\n\n输出：\nI hate that I love that I hate it\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1",
+        "output": "I hate it",
+        "hidden": false
+      },
+      {
+        "input": "2",
+        "output": "I hate that I love it",
+        "hidden": false
+      },
+      {
+        "input": "3",
+        "output": "I hate that I love that I hate it",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Dr. Bruce Banner hates his enemies (like others don't). As we all know, he can barely talk when he turns into the incredible Hulk. That's why he asked you to help him to express his feelings.\n\nHulk likes the Inception so much, and like that his feelings are complicated. They have n layers. The first layer is hate, second one is love, third one is hate and so on...\n\nFor example if n = 1, then his feeling is \"I hate it\" or if n = 2 it's \"I hate that I love it\", and if n = 3 it's \"I hate that I love that I hate it\" and so on.\n\nPlease help Dr. Banner.\n\n### Input\n\nThe only line of the input contains a single integer n (1 ≤ n ≤ 100) — the number of layers of love and hate.\n\n### Output\n\nPrint Dr.Banner's feeling in one line.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n\nOutput:\nI hate it\n```\n\n**Example 2**\n\n```text\nInput:\n2\n\nOutput:\nI hate that I love it\n```\n\n**Example 3**\n\n```text\nInput:\n3\n\nOutput:\nI hate that I love that I hate it\n```\n\n### Note\n"
+}

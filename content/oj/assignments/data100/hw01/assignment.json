@@ -1,0 +1,216 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "data100",
+ "id": "hw01",
+ "title": "作业 1：数据清洗与正则表达式（纯 Python）",
+ "semester": "sp25",
+ "language": "zh",
+ "source": "https://ds100.org/sp25/",
+ "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+ "item": "hw01",
+ "repoDir": "hw/hw01",
+ "intro": "改编自官方 lab02（婴儿姓名数据）与 hw03（《纽约时报》文本分析）里的数据清洗与正则部分（DS-100/sp25-student）。判题环境只有 Python 标准库：解析字段用 `csv` 与 `str` 方法，日期与词元用 `re`。每题从标准输入读数据、往标准输出写结果；浮点/整型口径以题面为准。第 6 讲（文本清洗与正则表达式）的笔记是这组题的全部背景。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "baby-names",
+   "title": "第 1 题：清洗婴儿姓名记录",
+   "titleEn": "Task 1: Cleaning Baby-Name Records",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "逐行解析逗号分隔的婴儿姓名记录，清洗后按州聚合计数（改编自官方 lab02 的姓名数据）。\n\n**输入**：第 1 行是记录数 $n$；随后 $n$ 行每行 4 个字段：姓名、性别（`M`/`F`）、计数、州。\n\n字段的脏法（全部要处理）：\n\n- 字段可能带引号，且引号内可能含逗号（如 `\"Liam, Jr.\"`）；不带引号的字段可能有前后空白；\n- 计数可能带千分位分隔符（如 `\"1,234\"`）或为空；\n- 州可能是标准缩写（`CA`）、小写缩写（`ca`）、带点脏写法（`Ca.`）或英文全名（`California`）；只有 8 个州会出现：CA、TX、NY、FL、WA、OR、IL、PA。\n\n**清洗规则**：去掉姓名的前后空白；空姓名、空计数、空州或无法识别的州的记录整行丢弃；计数去掉千分位分隔符后按整数累加；州规范化为两位大写缩写。\n\n**输出**：按州字母序，每行输出 `州 该州总计数 该州去重姓名数`（空格分隔，总计数是清洗后记录的计数之和，去重姓名数是不同姓名字符串的个数、不区分性别）。\n\n**示例**：输入 `\"Liam, Jr.\",M,250,ca` 与 `Liam,F,120,California` 清洗后都归入 `CA`，`CA` 的总计数为 370、去重姓名数为 2（`Liam, Jr.` 与 `Liam`）。\n",
+   "statementEn": "Parse comma-separated baby-name records line by line, clean them, and aggregate counts by state (adapted from the baby-names data of official lab02).\n\n**Input**: line 1 is the number of records $n$; then $n$ lines, each with 4 fields: name, sex (`M`/`F`), count, state.\n\nHow the fields get dirty (handle all of these):\n\n- Fields may be quoted, and quoted fields may contain commas (e.g. `\"Liam, Jr.\"`); unquoted fields may have leading/trailing spaces;\n- Counts may carry thousands separators (e.g. `\"1,234\"`) or be empty;\n- States may appear as standard abbreviations (`CA`), lowercase (`ca`), dotted (`Ca.`), or full English names (`California`); only 8 states occur: CA, TX, NY, FL, WA, OR, IL, PA.\n\n**Cleaning rules**: trim whitespace around names; drop whole records with empty name, empty count, empty state, or an unrecognized state; strip thousands separators from counts and accumulate as integers; normalize states to two-letter uppercase abbreviations.\n\n**Output**: for each state in alphabetical order, one line `state total distinct_names` (space-separated; total is the sum of cleaned counts, distinct_names counts distinct name strings regardless of sex).\n\n**Example**: `\"Liam, Jr.\",M,250,ca` and `Liam,F,120,California` both clean into `CA`; `CA` gets total 370 and 2 distinct names.\n",
+   "editable": [
+    "names.py"
+   ],
+   "focus": {
+    "file": "names.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "24\nLiam,M,194,illinois\nCharlotte,M,\"3,200\",florida\n Daniel ,M,209,Tx.\nEvelyn,F,\"2,300\",CA\n\"Evelyn, II\",M,397,pennsylvania\n\"James, Jr.\",M,271,california\n Evelyn ,F,\"900\",PA\nIsabella,M,60,or\n Harper ,F,462,pennsylvania\nElijah,M,65,tx\nIsabella,F,\"800\",texas\nOlivia,M,108,california\nOlivia,F,306,WA\nOlivia,F,211,\nAva,M,451,oregon\nHarper,M,78,WA\nEmma,F,309,TX\nHarper,M,305,CA\nCharlotte,M,492,IL\nAmelia,F,,pennsylvania\nNoah,M,181,NY\nDaniel,F,17,Ny.\nLucas,M,346,washington\nCharlotte,M,70,texas\n",
+      "output": "CA 2984 4\nFL 3200 1\nIL 686 2\nNY 198 2\nOR 511 2\nPA 1759 3\nTX 1453 5\nWA 730 3\n",
+      "hidden": false
+     },
+     {
+      "input": "40\nMia,F,125,TX\nSophia,M,417,il\nHarper,M,228,washington\nIsabella,F,181,CA\nAmelia,F,\"3,700\",pa\nAva,F,278,PA\nEvelyn,F,253,IL\nBenjamin,F,301,florida\nHarper,M,244,tx\nLucas,M,\"900\",WA\nMia,M,\"1,700\",pa\nAmelia,F,73,fl\nLogan,M,420,Fl.\nElijah,F,281,IL\nEmma,M,7,Pa.\nCharlotte,M,\"1,100\",tx\nEthan,M,175,wa\nOlivia,M,111,pa\nEvelyn,M,299,pennsylvania\nLiam,M,46,WA\nHarper,M,244,IL\nEthan,F,456,WA\nMason,F,428,\nDaniel,F,214,florida\nLiam,F,166,new york\nLucas,M,241,Wa.\nLucas,M,441,NY\nJames,F,365,california\nMia,F,466,IL\nBenjamin,F,492,Il.\n\"Elijah, Jr.\",M,417,CA\nOlivia,F,431,\nLogan,M,66,florida\nAmelia,F,87,illinois\nCharlotte,F,376,Or.\nLucas,M,285,IL\nBenjamin,M,265,pennsylvania\n\"Ethan, Jr.\",M,48,wa\nDaniel,M,186,Pa.\nEthan,F,12,NY\n",
+      "output": "CA 963 3\nFL 1074 4\nIL 2525 8\nNY 619 3\nOR 376 1\nPA 6546 8\nTX 1469 3\nWA 2094 5\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 5 讲：数据清洗与探索性数据分析",
+     "href": "/courses/data100/learn/lec05"
+    },
+    {
+     "label": "第 6 讲：文本清洗与正则表达式",
+     "href": "/courses/data100/learn/lec06"
+    }
+   ],
+   "hints": [
+    "Python 标准库的 csv 模块天然处理带引号与引号内逗号的字段；也可以手写状态机逐字符解析。",
+    "州名规范化先 strip + 去掉末尾的点 + 转小写，再查全名映射表与两位缩写集合。",
+    "丢弃规则在聚合之前应用；去重姓名用 set 统计即可。"
+   ],
+   "tags": [
+    "数据清洗",
+    "正则表达式",
+    "聚合"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "date-normalize",
+   "title": "第 2 题：日期规范化",
+   "titleEn": "Task 2: Date Normalization",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "用正则表达式把多种写法的日期统一成 ISO 8601（`YYYY-MM-DD`）。\n\n**输入**：第 1 行是条数 $n$；随后 $n$ 行每行一个日期字符串，可能是下列四种写法之一（月名大小写任意、允许首尾空白）：\n\n1. `YYYY-MM-DD`；\n2. `M/D/YYYY`（美式，如 `3/15/2023`）；\n3. `Month D, YYYY`（完整月名，如 `March 15, 2023`）；\n4. `D Mon YYYY`（三位缩写月名，如 `15 Mar 2023`）。\n\n**输出**：每行输出规范化结果 `YYYY-MM-DD`（月、日补零）；不是合法日历日期（如 `2/30/2021`、`February 29, 2021`）或四种写法都不匹配的行输出 `INVALID`。合法性要按真实日历校验（闰年规则：能被 4 整除且不被 100 整除，或能被 400 整除）。\n",
+   "statementEn": "Use regular expressions to normalize dates written in several formats into ISO 8601 (`YYYY-MM-DD`).\n\n**Input**: line 1 is the count $n$; then $n$ lines, each a date string in one of the four formats below (month names case-insensitive; leading/trailing whitespace allowed):\n\n1. `YYYY-MM-DD`;\n2. `M/D/YYYY` (US style, e.g. `3/15/2023`);\n3. `Month D, YYYY` (full month name, e.g. `March 15, 2023`);\n4. `D Mon YYYY` (three-letter month abbreviation, e.g. `15 Mar 2023`).\n\n**Output**: one normalized `YYYY-MM-DD` per line (zero-padded month and day); print `INVALID` for lines that are not valid calendar dates (e.g. `2/30/2021`, `February 29, 2021`) or match none of the four formats. Validate against the real calendar (leap years: divisible by 4 but not 100, or by 400).\n",
+   "editable": [
+    "dates.py"
+   ],
+   "focus": {
+    "file": "dates.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "20\n10/8/1966\nMAY 21 1916\n1911-12-17\n2 Apr 1930\n  OCTOBER 5, 1903 \naugust 26, 1939\n21 Sep 1910\n1979-05-03\n3 Dec 1954\n20 Oct 1940\n  AUGUST 26, 1908 \n3 Jan 2002\n1908-08-09\n1907-04-25\n2004-10-03\n2005-04-26\n21 Aug 1929\n7 Mar 1960\n1968-01-05\nmay 24, 1911\n2/30/2021\nFebruary 29, 2021\n2023-13-01\n31 Apr 2020\n",
+      "output": "1966-10-08\nINVALID\n1911-12-17\n1930-04-02\n1903-10-05\n1939-08-26\n1910-09-21\n1979-05-03\n1954-12-03\n1940-10-20\n1908-08-26\n2002-01-03\n1908-08-09\n1907-04-25\n2004-10-03\n2005-04-26\n1929-08-21\n1960-03-07\n1968-01-05\n1911-05-24\n",
+      "hidden": false
+     },
+     {
+      "input": "50\n1953-01-11\n1914-06-14\n 3-4-1954\n13 Jan 1911\nmay 31, 2023\n25 Nov 1990\napril 26, 1994\nmarch 13, 2007\nnovember 21, 1910\n22 Sep 2004\njanuary 27, 1979\n1928-08-18\n3/4/1929\n7/26/1944\n23 Oct 1903\n1915-11-07\n1/24/1967\n9 Jul 1940\n1931-10-15\n  NOVEMBER 8, 1943 \n8/20/2019\n3 Oct 1970\n7 Jul 2001\n1958-03-23\n 6-6-1971\n 1-5-1928\n6/15/1959\nfebruary 14, 2002\n1932-02-09\nseptember 14, 1965\n1910-11-10\n  AUGUST 8, 1949 \n9/5/2013\n10/20/1968\n2/20/1934\n1910-02-09\n11/17/1997\n9/29/1920\n1978-05-19\n1978-02-02\n1944-08-07\n1994-03-04\n8/27/1907\n6/24/2021\n  JULY 4, 2008 \n1/23/2009\nMAY 16 1983\nJUL 18 1915\nmay 10, 2005\n9/26/2004\n2/30/2021\nFebruary 29, 2021\n2023-13-01\n31 Apr 2020\n",
+      "output": "1953-01-11\n1914-06-14\nINVALID\n1911-01-13\n2023-05-31\n1990-11-25\n1994-04-26\n2007-03-13\n1910-11-21\n2004-09-22\n1979-01-27\n1928-08-18\n1929-03-04\n1944-07-26\n1903-10-23\n1915-11-07\n1967-01-24\n1940-07-09\n1931-10-15\n1943-11-08\n2019-08-20\n1970-10-03\n2001-07-07\n1958-03-23\nINVALID\nINVALID\n1959-06-15\n2002-02-14\n1932-02-09\n1965-09-14\n1910-11-10\n1949-08-08\n2013-09-05\n1968-10-20\n1934-02-20\n1910-02-09\n1997-11-17\n1920-09-29\n1978-05-19\n1978-02-02\n1944-08-07\n1994-03-04\n1907-08-27\n2021-06-24\n2008-07-04\n2009-01-23\nINVALID\nINVALID\n2005-05-10\n2004-09-26\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 6 讲：文本清洗与正则表达式",
+     "href": "/courses/data100/learn/lec06"
+    }
+   ],
+   "hints": [
+    "四种格式各写一条正则，用捕获组取出年、月、日；月名先 lower() 再查表。",
+    "先用 datetime.date(y, m, d) 试构造，抛 ValueError 就是非法日期（闰年不用手写）。",
+    "注意 `2023-13-01` 这类格式对但数值越界的输入：正则匹配成功不等于日期合法。"
+   ],
+   "tags": [
+    "正则表达式",
+    "日期解析",
+    "数据清洗"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "word-frequency",
+   "title": "第 3 题：文本词频统计",
+   "titleEn": "Task 3: Word Frequency",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "小写化、去标点、压空白后统计文本词频，输出频次最高的前 $k$ 个词（改编自官方 hw03 的《纽约时报》文本分析）。\n\n**输入**：第 1 行是 $k$；其余行是待统计文本（读到文件末尾）。\n\n**词元定义**：全部转小写后，用正则 `[a-z0-9']+` 抽取词元——标点与空白全部丢弃（`state-of-the-art` 拆成三个词，`it's` 是一个词，`\"Data\"` 与 `data` 同词）。\n\n**输出**：$k$ 行，每行 `词 频次`；按频次从高到低排，频次相同的按字典序升序排。\n",
+   "statementEn": "Lowercase, strip punctuation, squeeze whitespace, and count word frequencies in a text; print the top $k$ (adapted from the New York Times text analysis of official hw03).\n\n**Input**: line 1 is $k$; the remaining lines are the text (read until EOF).\n\n**Token definition**: after lowercasing, extract tokens with the regex `[a-z0-9']+` — punctuation and whitespace are dropped (`state-of-the-art` splits into three words, `it's` is one token, `\"Data\"` equals `data`).\n\n**Output**: $k$ lines of `word count`; sorted by count descending, ties in lexicographic ascending order.\n",
+   "editable": [
+    "words.py"
+   ],
+   "focus": {
+    "file": "words.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5\nscience model data and variance sqlite cluster Isn't. variance of join data sqlite mean don't probability Regression. data science \"PANDAS\" a median \"MEDIAN\" (and), pandas a probability It's. (loss), (cluster), error distribution feature mean (error), it's Science. \"DATA\" probability Model. loss \"MEDIAN\" Query. The. mean don't it's median of numpy regression a loss a \"ISN'T\" \"SQLITE\" it's sample isn't median model Error. don't (cluster), Query. of median the \"FEATURE\" \"STATE-OF-THE-ART\" Science. (join), mean join Join. \"FEATURE\" Regression. \"JOIN\" Sqlite. probability median loss Mean. \"CLUSTER\" probability science sample error distribution numpy \"A\" a sqlite the query science Sample. Don't. model isn't sqlite Don't. state-of-the-art a cluster of Probability. sample A. \"QUERY\" \"OF\" numpy variance Loss. don't join loss gradient gradient and\n",
+      "output": "a 8\nmedian 7\nof 7\ndon't 6\njoin 6\n",
+      "hidden": false
+     },
+     {
+      "input": "10\nmodel join feature join Error. \"SQLITE\" \"OF\" the Error. error feature numpy the gradient loss don't Pandas. sample probability probability a (a), data science isn't Probability. (of), and mean (a), error state-of-the-art gradient query state-of-the-art a State-of-the-art. gradient \"GRADIENT\" loss regression Probability. data loss the (join), variance of sqlite sample gradient sample Regression. (a), pandas \"DON'T\" loss of isn't it's \"VARIANCE\" cluster \"MEAN\" data pandas Isn't. \"NUMPY\" mean a join (of), query \"AND\" it's join cluster \"ISN'T\" Mean. cluster state-of-the-art distribution numpy mean numpy don't sqlite median median science sample (pandas), \"SCIENCE\" cluster don't of numpy Sample. of regression (and), (gradient), model variance data state-of-the-art (median), (variance), cluster the cluster (data), a query Variance. science isn't \"MEAN\" isn't gradient A. it's don't (query), sqlite Of. sqlite variance Isn't. mean (gradient), Don't. Sample. State-of-the-art. of and Of. probability \"QUERY\" Probability. Pandas. gradient a probability error median \"REGRESSION\" variance state-of-the-art state-of-the-art numpy Isn't. mean mean a isn't distribution variance The. regression regression a variance (probability), feature median Cluster. it's probability feature join query A. Sqlite. feature Probability. data model the and probability State-of-the-art. pandas \"NUMPY\" don't state-of-the-art Mean. query sqlite sample gradient Median. \"PROBABILITY\" Median. model \"SCIENCE\" \"DATA\" state-of-the-art and sample gradient science \"ERROR\" cluster it's Sqlite. variance join error (don't), of (state-of-the-art), data don't variance and probability isn't loss pandas a probability And. Query. sample regression median And. loss join the model (probability), \"FEATURE\" gradient (the), feature Data. of median the median cluster distribution median science \"SAMPLE\" A. gradient feature \"GRADIENT\" Numpy. It's. feature query (numpy), gradient variance numpy data query Numpy. error state-of-the-art data and of Median. \"THE\" and science a don't regression it's model cluster \"IT'S\" median mean model join \"PROBABILITY\" model (sample), Data. it's state-of-the-art Pandas. Mean. A. variance distribution of data sqlite (the), (science), (and), \"MEDIAN\" \"VARIANCE\"\n",
+      "output": "of 28\nthe 25\na 16\nprobability 16\ngradient 15\nart 14\nmedian 14\nstate 14\nvariance 14\ndata 13\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 6 讲：文本清洗与正则表达式",
+     "href": "/courses/data100/learn/lec06"
+    }
+   ],
+   "hints": [
+    "re.findall(r\"[a-z0-9']+\", text.lower()) 一行完成分词。",
+    "collections.Counter 统计；不足 k 个词时输出全部。",
+    "排序键：sorted(items, key=lambda x: (-x[1], x[0]))。"
+   ],
+   "tags": [
+    "正则表达式",
+    "文本清洗",
+    "排序"
+   ]
+  }
+ ]
+}

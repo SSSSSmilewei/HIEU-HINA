@@ -1,0 +1,285 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1091a",
+  "title": "New Year and the Christmas Ornament",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1091/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nAlice和Bob正在装饰一棵圣诞树。\n\nAlice希望黄、蓝、红3种颜色的装饰被用在圣诞树上。他们有$y$个黄色装饰，$b$个蓝色装饰和$r$个红色装饰。\n\nBob认为满足以下条件的圣诞树是美丽的：\n\n+ 所用蓝色装饰的数目比黄色装饰的数目多1\n+ 所用红色装饰的数目比蓝色装饰的数目多1\n\nAlice希望选择尽可能多的装饰，但她也希望按照Bob的标准圣诞树是美丽的。\n\n由于Alice和Bob忙着准备圣诞晚餐，他们希望你能帮忙找到，在保持圣诞树美丽的前提下，装饰的最大使用数量。\n\n### 输入格式\n\n一行3个整数$y$, $b$, $r$表示黄色、蓝色、红色装饰的数量($1\\leq y\\leq100$, $2\\leq b\\leq100$, $3\\leq r\\leq100$)。\n保证至少可以选6($1+2+3=6$)个装饰。\n\n### 输出格式\n\n一个整数，表示最大的可选装饰数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n8 13 9\n\n输出：\n24\n```\n\n**样例 2**\n\n```text\n输入：\n13 3 6\n\n输出：\n9\n```\n\n### 说明/提示\n\n在第一个样例中，答案是 $7+8+9=24$。\n\n在第二个样例中，答案是 $2+3+4=9$。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "8 13 9",
+        "output": "24",
+        "hidden": false
+      },
+      {
+        "input": "13 3 6",
+        "output": "9",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Alice and Bob are decorating a Christmas Tree.\n\nAlice wants only $3$ types of ornaments to be used on the Christmas Tree: yellow, blue and red. They have $y$ yellow ornaments, $b$ blue ornaments and $r$ red ornaments.\n\nIn Bob's opinion, a Christmas Tree will be beautiful if:\n\n- the number of blue ornaments used is greater by exactly $1$ than the number of yellow ornaments, and\n- the number of red ornaments used is greater by exactly $1$ than the number of blue ornaments.\n\nThat is, if they have $8$ yellow ornaments, $13$ blue ornaments and $9$ red ornaments, we can choose $4$ yellow, $5$ blue and $6$ red ornaments ($5=4+1$ and $6=5+1$).\n\nAlice wants to choose as many ornaments as possible, but she also wants the Christmas Tree to be beautiful according to Bob's opinion.\n\nIn the example two paragraphs above, we would choose $7$ yellow, $8$ blue and $9$ red ornaments. If we do it, we will use $7+8+9=24$ ornaments. That is the maximum number.\n\nSince Alice and Bob are busy with preparing food to the New Year's Eve, they are asking you to find out the maximum number of ornaments that can be used in their beautiful Christmas Tree!\n\nIt is guaranteed that it is possible to choose at least $6$ ($1+2+3=6$) ornaments.\n\n### Input\n\nThe only line contains three integers $y$, $b$, $r$ ($1 \\leq y \\leq 100$, $2 \\leq b \\leq 100$, $3 \\leq r \\leq 100$) — the number of yellow, blue and red ornaments.\n\nIt is guaranteed that it is possible to choose at least $6$ ($1+2+3=6$) ornaments.\n\n### Output\n\nPrint one number — the maximum number of ornaments that can be used.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n8 13 9\n\nOutput:\n24\n```\n\n**Example 2**\n\n```text\nInput:\n13 3 6\n\nOutput:\n9\n```\n\n### Note\n\nIn the first example, the answer is $7+8+9=24$.\n\nIn the second example, the answer is $2+3+4=9$.\n"
+}

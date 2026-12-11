@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc123c",
+  "title": "Five Transportations",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://atcoder.jp/contests/abc123/tasks/abc123_c",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n[problemUrl]: https://atcoder.jp/contests/abc123/tasks/abc123_c\n\nAtCoder 社不断发展壮大，到了 2028 年，终于建立了由 $6$ 个城市（城市 $1, 2, 3, 4, 5, 6$）组成的 AtCoder 帝国！\n\n在 AtCoder 帝国中，有 $5$ 种交通工具。\n\n- 电车：从城市 $1$ 到城市 $2$，需要 $1$ 分钟。每辆电车最多可搭载 $A$ 人。\n- 巴士：从城市 $2$ 到城市 $3$，需要 $1$ 分钟。每辆巴士最多可搭载 $B$ 人。\n- 出租车：从城市 $3$ 到城市 $4$，需要 $1$ 分钟。每辆出租车最多可搭载 $C$ 人。\n- 飞机：从城市 $4$ 到城市 $5$，需要 $1$ 分钟。每架飞机最多可搭载 $D$ 人。\n- 轮船：从城市 $5$ 到城市 $6$，需要 $1$ 分钟。每艘轮船最多可搭载 $E$ 人。\n\n每种交通工具都会在每个整数时刻（$0, 1, 2, 3, \\ldots$）从城市出发。  \n现在，有 $N$ 人的一组团队在城市 $1$，他们都想前往城市 $6$。请问，所有人最少需要多少分钟才能全部到达城市 $6$？  \n注意，换乘时不需要考虑额外的时间。\n\n### 输入格式\n\n输入以如下格式从标准输入读入。\n\n> $N$ $A$ $B$ $C$ $D$ $E$\n\n### 输出格式\n\n输出所有人到达城市 $6$ 所需的最短时间（以分钟为单位）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n3\n2\n4\n3\n5\n\n输出：\n7\n```\n\n**样例 2**\n\n```text\n输入：\n10\n123\n123\n123\n123\n123\n\n输出：\n5\n```\n\n**样例 3**\n\n```text\n输入：\n10000000007\n2\n3\n5\n7\n11\n\n输出：\n5000000008\n```\n\n### 说明/提示\n\n### 限制条件\n\n- $1 \\leq N, A, B, C, D, E \\leq 10^{15}$\n- 输入中的所有值均为整数。\n\n### 样例解释 1\n\n例如，可以采用如下的移动方式。最初，如下图所示，$N = 5$ 个人在城市 $1$。  \n![](/oj/assets/abc123c/9c306138eddc8a2e08acfa5da19bdfe8.png)  \n1 分钟后，有 $3$ 个人乘电车从城市 $1$ 到城市 $2$。注意，每辆电车一次最多只能运送 $3$ 个人。  \n![](/oj/assets/abc123c/bd30b5ab37fc06951f5256bb974e4f.png)  \n2 分钟后，剩下的 $2$ 个人乘电车从城市 $1$ 到城市 $2$，而在城市 $2$ 的 $3$ 个人中有 $2$ 个人乘巴士前往城市 $3$。注意，每辆巴士一次最多只能运送 $2$ 个人。  \n![](/oj/assets/abc123c/50f2e49a770a30193fc53588ec8475b3.png)  \n3 分钟后，$2$ 个人乘巴士从城市 $2$ 到城市 $3$，$2$ 个人乘出租车从城市 $3$ 到城市 $4$。  \n![](/oj/assets/abc123c/d6d80dc50abe58190905c8c5ea6ba345.png)  \n之后，尚未到达城市 $6$ 的人继续不停地移动，最终所有人将在 $7$ 分钟内到达城市 $6$。  \n另外，没有办法在 $6$ 分钟或更短时间内让所有人到达城市 $6$。\n\n### 样例解释 2\n\n每种交通工具都能一次性运送 $N = 10$ 个人。因此，只要不停地移动，所有人将在 $5$ 分钟内到达城市 $6$。\n\n### 样例解释 3\n\n请注意，输入和输出的值可能超出 $32$ 位整数的范围。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\n3\n2\n4\n3\n5",
+        "output": "7",
+        "hidden": false
+      },
+      {
+        "input": "10\n123\n123\n123\n123\n123",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "10000000007\n2\n3\n5\n7\n11",
+        "output": "5000000008",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "In 2028 and after a continuous growth, AtCoder Inc. finally built an empire with six $cities (City$ 1, 2, 3, 4, 5, $6)$!\n\nThere are five means of transport in this empire:\n\n* Train: travels from City 1 to 2 in one minute. A train can occupy at most A people.\n* Bus: travels from City 2 to 3 in one minute. A bus can occupy at most B people.\n* Taxi: travels from City 3 to 4 in one minute. A taxi can occupy at most C people.\n* Airplane: travels from City 4 to 5 in one minute. An airplane can occupy at most D people.\n* Ship: travels from City 5 to 6 in one minute. A ship can occupy at most E people.\n\nFor each of them, one vehicle leaves the city at each integer $time (time$ 0, 1, 2, ...).\n\nThere is a group of N people at City 1, and they all want to go to City 6.\nAt least how long does it take for all of them to reach there? You can ignore the time needed to transfer.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nA\nB\nC\nD\nE\n\n### Output\n\nPrint the minimum time required for all of the people to reach City 6, in minutes.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n3\n2\n4\n3\n5\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n10\n123\n123\n123\n123\n123\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\n10000000007\n2\n3\n5\n7\n11\n\nOutput:\n5000000008\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N$, A, B, C, D, $E \\leq 10^{15}$\n* All values in input are integers.\n"
+}

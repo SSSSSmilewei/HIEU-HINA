@@ -1,0 +1,239 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-112b",
+  "title": "Petya and Square",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/112/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n小 Petya 喜欢玩正方形。妈妈给他买了一个边长为 $2n$ 的正方形。Petya 在正方形内标记了一个格子，现在他正在解决如下问题。\n\n任务是画一条沿着网格线的折线，将正方形分成两部分。这条切割线不能经过被标记的格子，并且切割后得到的两部分在旋转意义下是相等的。\n\nPetya 想知道，给定正方形的边长和被标记格子的坐标，是否有可能按照要求切割正方形。请你帮助他。\n\n### 输入格式\n\n第一行包含三个用空格分隔的整数 $2n$、$x$ 和 $y$（$2 \\leq 2n \\leq 100, 1 \\leq x, y \\leq 2n$），分别表示正方形的边长和被标记格子的坐标。保证 $2n$ 是偶数。\n\n被标记格子的坐标由一对数字 $x$ $y$ 表示，其中 $x$ 表示行号，$y$ 表示列号。行号从上到下为 $1$ 到 $2n$，列号从左到右为 $1$ 到 $2n$。\n\n### 输出格式\n\n如果可以按照要求切割正方形，输出 \"YES\"；否则输出 \"NO\"（不带引号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 1 1\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n2 2 2\n\n输出：\nNO\n```\n\n### 说明/提示\n\n题目描述中的样例测试和一种可能的切割方式如图所示：\n\n![](/oj/assets/cf-112b/08f8873bfd65.png)\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 1 1",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "2 2 2",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Little Petya loves playing with squares. Mum bought him a square 2n × 2n in size. Petya marked a cell inside the square and now he is solving the following task.\n\nThe task is to draw a broken line that would go along the grid lines and that would cut the square into two equal parts. The cutting line should not have any common points with the marked cell and the resulting two parts should be equal up to rotation.\n\nPetya wants to determine whether it is possible to cut the square in the required manner given the sizes of the square side and the coordinates of the marked cell. Help him.\n\n### Input\n\nThe first line contains three space-separated integers 2n, x and y (2 ≤ 2n ≤ 100, 1 ≤ x, y ≤ 2n), representing the length of a square's side and the coordinates of the marked cell. It is guaranteed that 2n is even.\n\nThe coordinates of the marked cell are represented by a pair of numbers x y, where x represents the number of the row and y represents the number of the column. The rows and columns are numbered by consecutive integers from 1 to 2n. The rows are numbered from top to bottom and the columns are numbered from the left to the right.\n\n### Output\n\nIf the square is possible to cut, print \"YES\", otherwise print \"NO\" (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 1 1\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n2 2 2\n\nOutput:\nNO\n```\n\n### Note\n\nA sample test from the statement and one of the possible ways of cutting the square are shown in the picture:\n"
+}

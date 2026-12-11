@@ -1,0 +1,368 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-476c",
+  "title": "Dreamoon and Sums",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/476/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nDreamoon 喜欢无缘无故地计算一些和。一天，他偶然得到两个整数 $a$ 和 $b$。他想要计算所有“好数”之和。正整数 $x$ 被称为好数，当且仅当：  \n![](/oj/assets/cf-476c/b662146af524.png) 且  \n![](/oj/assets/cf-476c/60421aebad59.png)，其中 $k$ 是区间 $[1,a]$ 内的某个整数。\n\n其中，![](/oj/assets/cf-476c/e23b625220bd.png) 表示整数 $x$ 除以 $y$ 的商，![](/oj/assets/cf-476c/7f0864cb0377.png) 表示 $x$ 除以 $y$ 的余数。你可以在这里了解更多关于这些操作的信息：http://goo.gl/AcsXhT。\n\n答案可能很大，请输出它对 $1000000007$ （$10^9+7$）取模的结果。你能比 Dreamoon 算得更快吗？\n\n### 输入格式\n\n输入包含一行，包含两个整数 $a$ 和 $b$，满足 $1 \\leq a, b \\leq 10^7$。\n\n### 输出格式\n\n输出一个整数，表示所有好数的和对 $1000000007$ 取模后的结果。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1\n\n输出：\n0\n```\n\n**样例 2**\n\n```text\n输入：\n2 2\n\n输出：\n8\n```\n\n### 说明/提示\n\n对于第一个样例，没有好数，因为  \n![](/oj/assets/cf-476c/6c976c324568.png)  \n总是为 $0$。\n\n对于第二个样例，好数集合为 $\\{3, 5\\}$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "2 2",
+        "output": "8",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1500,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Dreamoon loves summing up something for no reason. One day he obtains two integers a and b occasionally. He wants to calculate the sum of all nice integers. Positive integer x is called nice if $${ \\bmod ( x, b ) } \\neq 0$$ and $$\\frac{\\operatorname{div}(x,b)}{\\operatorname{mod}(x,b)} = k$$, where k is some integer number in range [1, a].\n\nBy $$\\operatorname{div}(x,y)$$ we denote the quotient of integer division of x and y. By $$\\operatorname{mod}(x,y)$$ we denote the remainder of integer division of x and y. You can read more about these operations here: http://goo.gl/AcsXhT.\n\nThe answer may be large, so please print its remainder modulo 1 000 000 007 (109 + 7). Can you compute it faster than Dreamoon?\n\n### Input\n\nThe single line of the input contains two integers a, b (1 ≤ a, b ≤ 107).\n\n### Output\n\nPrint a single integer representing the answer modulo 1 000 000 007 (109 + 7).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1\n\nOutput:\n0\n```\n\n**Example 2**\n\n```text\nInput:\n2 2\n\nOutput:\n8\n```\n\n### Note\n\nFor the first sample, there are no nice integers because $$\\operatorname{mod}(x,1)$$ is always zero.\n\nFor the second sample, the set of nice integers is {3, 5}.\n"
+}

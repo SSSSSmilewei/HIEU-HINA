@@ -1,0 +1,123 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61b",
+ "id": "hw03",
+ "title": "作业 3：IntList",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://sp26.datastructur.es/homeworks/hw03",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61B 课程组（2026 春季，Berkeley-CS61B/skeleton-sp26），仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "hw03",
+ "repoDir": "hw/hw03",
+ "intro": "官方作业 3 的三个 Task 各对应站内一道题，每道题只判它自己的官方测试方法：\n\n- **Task 1**：写递归方法 `IntList.incrRecursiveDestructive`（`src/IntList.java`）；\n- **Task 2、3**：用调试器（站内用「自己跑一遍、打印观察」代替 IntelliJ 调试器）找出`IntListMystery` 链表里**最先加入的五个数**和**第 500 个加入的数**，把观察到的值填进返回值（`src/IntListMystery.java`）。\n\n官方没有给测试的部分：`IntList` 的三个选做方法（官方标注 optional，`tests/IntListOptionalTests.java` 是空模板）站内不判，可以自己练手。\n\n官方作业里的调试器练习（断点、条件断点）在本机 IntelliJ 里做最有感觉，站内做不了交互式调试，可以照官方原文在本地配好环境再练。",
+ "problems": [
+  {
+   "id": "incr-recursive-destructive",
+   "title": "Task 1：incrRecursiveDestructive",
+   "titleEn": "Task 1: incrRecursiveDestructive",
+   "statement": "实现 `IntList.incrRecursiveDestructive(IntList L, int x)`（`src/IntList.java`）：\n\n- 返回一条「每个元素都加了 x」的链表；\n- **就地修改**原来的链表（不许用 `new`）；\n- 用**递归**实现（官方测试会同时检查返回值和原链表都变对了）。\n\n官方原文：*Returns an IntList identical to L, but with each element incremented by x. Modifies the original list. You are not allowed to use \\\"new\\\" in this method.*",
+   "statementEn": "Implement `IntList.incrRecursiveDestructive(IntList L, int x)` in `src/IntList.java`:\n\n- return a list in which every element has had x added to it;\n- **modify the original list in place** (you are not allowed to use `new`);\n- implement it **recursively** (the official test checks both the returned list and the original list).\n\nOfficial text: *Returns an IntList identical to L, but with each element incremented by x. Modifies the original list. You are not allowed to use \"new\" in this method.*",
+   "editable": [
+    "src/IntList.java"
+   ],
+   "focus": {
+    "file": "src/IntList.java",
+    "symbol": "incrRecursiveDestructive"
+   },
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "IntListRequiredTests#testIncrRecursiveDestructive"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "基本情况：`L == null` 时返回 `null`。否则先把 `L.first` 加上 x（这就是「就地修改」）。",
+    "递归处理 `L.rest`，把返回的链表接回 `L.rest`，然后返回 `L` 本身——从头到尾没有 new。",
+    "两行核心：`L.first += x; L.rest = incrRecursiveDestructive(L.rest, x); return L;`（空表判断在前）。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：包、递归与 IntList",
+     "href": "/courses/cs61b/learn/lec05"
+    }
+   ],
+   "languages": [
+    "java"
+   ],
+   "kind": "function"
+  },
+  {
+   "id": "mystery-first-five",
+   "title": "Task 2：最先加入的五个数",
+   "titleEn": "Task 2: First Five Numbers",
+   "statement": "官方的 `IntListMystery.mystery()` 用固定随机种子（829）生成一条 1000 个数的链表。补上 `firstFiveNumbers()`：返回这条链表**最先加入的五个数**（一个 `int[5]`，按加入顺序）。\n\n官方的做法是用调试器在生成过程里观察；站内没有交互式调试器，做法一样，只是换成「自己生成、打印观察」：\n\n- 照抄 `mystery()` 的生成代码（同样的 `Random(829)`、同样的 `nextInt(0, 800)`、同样往前拼接），在 `main` 里生成同一条链表；\n- 打印出最先加入的五个数（提示：链表是**往前拼接**的，最先加入的数在链表**尾部**）；\n- 把观察到的值填进 `firstFiveNumbers()` 的返回值，这个方法里不要再调用 `mystery()`。\n\n官方测试只校验这五个数的和与乘积，不看你的过程；官方自动判分系统才校验每个数，站内跟官方测试同一口径。",
+   "statementEn": "The official `IntListMystery.mystery()` generates a list of 1000 numbers with a fixed random seed (829). Complete `firstFiveNumbers()`: return the **first five numbers added** to this list (an `int[5]`, in insertion order).\n\nThe official approach is to observe the generation with a debugger; the station has no interactive debugger, so the approach is the same except that it becomes \"generate the list yourself and observe with prints\":\n\n- copy the generation code of `mystery()` (the same `Random(829)`, the same `nextInt(0, 800)`, the same front-insertion) and generate the same list in `main`;\n- print out the first five numbers added (hint: the list is built by **prepending**, so the numbers added first end up at the **tail**);\n- fill the values you observed into the return value of `firstFiveNumbers()`; do not call `mystery()` again inside this method.\n\nThe official test only checks the sum and the product of these five numbers, not your process; the official autograder is what checks each number, and the station follows the same scope as the official test.",
+   "editable": [
+    "src/IntListMystery.java"
+   ],
+   "focus": {
+    "file": "src/IntListMystery.java",
+    "symbol": "firstFiveNumbers"
+   },
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "IntListRequiredTests#testFirstFiveNumbers"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "别手算 1000 个随机数：照抄 mystery() 的循环（new Random(829)，nextInt(0, 800)，循环 1000 次），在 main 里生成同一条链表。",
+    "往前拼接（L = new IntList(nextInt, L)）意味着第 1 个加入的数最后在链表尾部；沿 rest 走到底，最后五个元素就是最先加入的五个数（顺序要倒回来：最先加入的在前）。",
+    "打印链表最后五个元素，按加入顺序填进 return new int[]{a, b, c, d, e};——填完把打印用的 main 还原或留着都行，测试不跑 main。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：包、递归与 IntList",
+     "href": "/courses/cs61b/learn/lec05"
+    }
+   ],
+   "languages": [
+    "java"
+   ],
+   "kind": "function"
+  },
+  {
+   "id": "mystery-middle",
+   "title": "Task 3：第 500 个加入的数",
+   "titleEn": "Task 3: Middle Number",
+   "statement": "同一条 mystery 链表（固定种子 829，1000 个数）。补上 `middleNumber()`：返回**第 500 个加入**的数（一个 `int`）。\n\n做法跟 Task 2 一样：自己生成同一条链表，想清楚「第 500 个加入的数」落在链表的哪个位置（往前拼接 ⇒ 第 k 个加入的数在从头数第 1000−k 个），把它打印出来，把观察到的值填进返回值。这个方法里不要再调用 `mystery()`。\n\n官方测试只校验这个数对 7、11、13、31、37 的余数；官方自动判分系统才校验数值本身，站内跟官方测试同一口径。",
+   "statementEn": "The same mystery list (fixed seed 829, 1000 numbers). Complete `middleNumber()`: return the **500th number added** (an `int`).\n\nThe approach is the same as in Task 2: generate the same list yourself, work out where the \"500th number added\" sits in the list (with prepending, the k-th number added is the (1000−k)-th counted from the head), print it out, and fill the observed value into the return value. Do not call `mystery()` again inside this method.\n\nThe official test only checks this number's remainders modulo 7, 11, 13, 31 and 37; the official autograder is what checks the value itself, and the station follows the same scope as the official test.",
+   "editable": [
+    "src/IntListMystery.java"
+   ],
+   "focus": {
+    "file": "src/IntListMystery.java",
+    "symbol": "middleNumber"
+   },
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "IntListRequiredTests#testMiddleNumber"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "第 k 个加入的数 = 从链表头数第 (1000 − k) 个元素（下标从 0 开始）；第 500 个加入的数就是下标 500 的元素。",
+    "在 main 里生成链表后，沿 rest 走 500 步（或写成循环数下标），打印那个元素。",
+    "把观察到的值填进 return 语句；两个 Mystery 方法都填好后，整份作业的官方测试就都过了。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：包、递归与 IntList",
+     "href": "/courses/cs61b/learn/lec05"
+    }
+   ],
+   "languages": [
+    "java"
+   ],
+   "kind": "function"
+  }
+ ]
+}

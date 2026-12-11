@@ -1,0 +1,378 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w2",
+  "title": "习题集 2：数组",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/2//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w2-pset",
+  "repoDir": "pset/2",
+  "intro": "",
+  "problems": [
+    {
+      "id": "scrabble",
+      "title": "Scrabble",
+      "titleEn": "Scrabble",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "在 Scrabble 拼字游戏中，玩家拼出单词得分，得分是每个字母分值之和（A=1、B=3、C=3、D=2……见官方题面表格）。在 `scrabble.c` 中实现一个程序：依次提示两位玩家输入各自的单词，比较总分，打印 `Player 1 wins!`、`Player 2 wins!` 或 `Tie!`。\n\n提示语必须是 `Player 1: ` 和 `Player 2: `；非字母的字符（标点、空格）不计分，大小写同分。\n\n官方原文：[Scrabble](https://cs50.harvard.edu/x/psets/2/scrabble//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "In the game of Scrabble, players form words and score points: each letter is worth 1–10 points (A=1, B=3, C=3, D=2, …). Implement in `scrabble.c` a program that prompts the two players for words, computes each word's score, and prints `Player 1 wins!`, `Player 2 wins!`, or `Tie!`.\n\nThe prompts must be `Player 1: ` and `Player 2: `; non-letter characters score nothing; case does not matter.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/2/scrabble/",
+      "editable": [
+        "scrabble.c"
+      ],
+      "focus": {
+        "file": "scrabble.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "pig\ndog\n",
+            "output": "Player 1: Player 2: Player 1 wins!\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "Oh,\nhai!\n",
+            "output": "Player 1: Player 2: Player 2 wins!\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "把 26 个分值放进一个数组 POINTS[26]，字母的分数就是 POINTS[toupper(c) - 'A']。",
+        "写一个 compute_score 函数：遍历字符串，只对 isalpha 的字符累加。",
+        "最后 if/else if/else 比较两个分数，注意感叹号和换行。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 2 讲：数组",
+          "href": "/courses/cs50x/learn/notes-2"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/2/scrabble/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "readability",
+      "title": "Readability",
+      "titleEn": "Readability",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "Coleman-Liau 指数：`index = 0.0588 × L − 0.296 × S − 15.8`，其中 L 是每 100 个字母的平均字母数、S 是每 100 个单词的平均句子数。在 `readability.c` 中实现一个程序：提示用户输入一段文本，打印它的年级水平 `Grade X`（小于 1 打印 `Before Grade 1`；大于等于 16 打印 `Grade 16+`）。\n\n字母 = isalpha 的字符；单词 = 空格分隔，句子 = `.`、`!`、`?` 结尾。提示语必须是 `Text: `。\n\n样例：\n\n```text\nText: Congratulations! Today is your day. You're off to Great Places! You're off and away!\nGrade 3\n```\n\n官方原文：[Readability](https://cs50.harvard.edu/x/psets/2/readability//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "The Coleman-Liau index is `index = 0.0588 × L − 0.296 × S − 15.8`, where L is the average number of letters per 100 words and S the average number of sentences per 100 words. Implement in `readability.c` a program that prompts the user for text and prints its grade level as `Grade X` (below 1: `Before Grade 1`; 16 and above: `Grade 16+`).\n\nLetters are alphabetic characters, words are space-separated, sentences end with `.`, `!`, or `?`. The prompt must be `Text: `.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/2/readability/",
+      "editable": [
+        "readability.c"
+      ],
+      "focus": {
+        "file": "readability.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c",
+          "math_shim.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [],
+            "input": "One fish. Two fish. Red fish. Blue fish.\n",
+            "output": "Text: Before Grade 1\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "Harry Potter was a highly unusual boy in many ways. For one thing, he hated the summer holidays more than any other time of year. For another, he really wanted to do his homework, but was forced to do it in secret, in the dead of the night. And he also happened to be a wizard.\n",
+            "output": "Text: Grade 5\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "三个计数函数分别统计字母、单词、句子；单词数可以按空格个数 + 1 估。",
+        "L = letters / words × 100；S = sentences / words × 100，注意用浮点除法。",
+        "index 用 round(…) 四舍五入（math.h），再按三段区间打印。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 2 讲：数组",
+          "href": "/courses/cs50x/learn/notes-2"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/2/readability/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "caesar",
+      "title": "Caesar",
+      "titleEn": "Caesar",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "凯撒密码把明文中每个字母在字母表里往后移 k 位（Z 绕回 A）。在 `caesar.c` 中实现一个程序：命令行第一个参数是**非负整数密钥**；不合法（缺少参数、不是数字）时打印 `Usage: ./caesar key` 并返回 1；合法时提示输入明文（`plaintext: `），打印 `ciphertext: ` 加密结果。非字母字符原样保留，大小写保持。\n\n样例：\n\n```text\n$ ./caesar 1\nplaintext: a\nciphertext: b\n```\n\n官方原文：[Caesar](https://cs50.harvard.edu/x/psets/2/caesar//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "Caesar's cipher shifts each letter in the plaintext k positions later in the alphabet, wrapping from Z back to A. Implement in `caesar.c` a program that takes a non-negative integer key as a command-line argument; if missing or non-numeric, print `Usage: ./caesar key` and return 1. Otherwise prompt for plaintext (`plaintext: `) and print `ciphertext: ` followed by the ciphertext, preserving case and non-letters.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/2/caesar/",
+      "editable": [
+        "caesar.c"
+      ],
+      "focus": {
+        "file": "caesar.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [
+              "1"
+            ],
+            "input": "a\n",
+            "output": "plaintext: ciphertext: b\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "12"
+            ],
+            "input": "world, say hello!\n",
+            "output": "plaintext: ciphertext: iadxp, emk tqxxa!\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "先校验参数：argc == 2 且每个字符都是 isdigit，否则打印用法并 return 1。",
+        "字母移位公式：c - 'a' + k) % 26 + 'a'（大写用 'A'）。",
+        "密钥可能大于 26，取模后结果不变；提示语 plaintext: 后面打印 ciphertext: 时注意格式。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 2 讲：数组",
+          "href": "/courses/cs50x/learn/notes-2"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/2/caesar/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "substitution",
+      "title": "Substitution",
+      "titleEn": "Substitution",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "替换密码用一个 26 个字母的「密钥」决定每个字母映射到哪个字母。在 `substitution.c` 中实现一个程序：命令行参数是 26 个字母的密钥；长度不是 26、含非字母或有重复时打印 `Key must contain 26 characters.` 并返回 1。合法时提示输入明文（`plaintext: `），打印 `ciphertext: ` 密文（大小写按明文保持，非字母原样）。\n\n样例：\n\n```text\n$ ./substitution YTNSHKVEFXRBAUQZCLWDMIPGJO\nplaintext: Hello, world!\nciphertext: Ehbbq, tphvj!\n```\n\n官方原文：[Substitution](https://cs50.harvard.edu/x/psets/2/substitution//)。站内附带只读的 cs50.h/cs50.c 为海纳协会按官方文档行为实现的兼容库（官方 libcs50 为 GPL-3.0，未直接收录）。",
+      "statementEn": "A substitution cipher maps each letter to another letter given by a 26-letter key. Implement in `substitution.c` a program whose command-line argument is a 26-letter key; if the key is not 26 characters, contains non-letters, or repeats a letter, print `Key must contain 26 characters.` and return 1. Otherwise prompt for plaintext (`plaintext: `) and print `ciphertext: ` followed by the ciphertext, preserving case and non-letters.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/2/substitution/",
+      "editable": [
+        "substitution.c"
+      ],
+      "focus": {
+        "file": "substitution.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "cs50.c"
+        ],
+        "exclude": [],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [
+              "ZYXWVUTSRQPONMLKJIHGFEDCBA"
+            ],
+            "input": "a\n",
+            "output": "plaintext: ciphertext: z\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "YUKFRNLBAVMWZTEOGXHCIPJSQD"
+            ],
+            "input": "This is CS50\n",
+            "output": "plaintext: ciphertext: Cbah ah KH50\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "校验三件事：长度 26、每个字符 isalpha、没有重复（两两比较 toupper 后的字母）。",
+        "明文字母 c 映射到 key[c - 'a']（大写对应大写：转换 key 的大小写）。",
+        "输出时保持其它字符不动；ciphertext: 后没有空格。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 2 讲：数组",
+          "href": "/courses/cs50x/learn/notes-2"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/2/substitution/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    }
+  ]
+}

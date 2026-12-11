@@ -1,0 +1,58 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "title": "两天出航的船数",
+  "origin": "official",
+  "prompt": "Laguna Beach 平均每天有 5.7 艘船出航，每天出航的船数相互独立、均可按泊松分布建模。设 $Z$ 为接下来两天里出航的船总数，求 $\\mathbb{P}[Z \\ge 3]$ 的近似值。（改编自 HW 10 第 5 题(b)）",
+  "options": [
+   "约 0.999",
+   "约 0.95",
+   "约 0.80",
+   "约 0.50"
+  ],
+  "answer": 0,
+  "explain": "两个独立的 $\\mathrm{Poisson}(5.7)$ 之和仍服从泊松分布：$Z \\sim \\mathrm{Poisson}(5.7+5.7=11.4)$（定理 20.3）。于是 $\\mathbb{P}[Z \\ge 3] = 1 - e^{-11.4}\\left(1 + 11.4 + \\frac{11.4^2}{2}\\right) \\approx 1 - 8.6\\times 10^{-4} \\approx 0.999$。出处：HW 10 第 5 题(b) 官方解答。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "title": "两个几何随机变量的最小值",
+  "origin": "official",
+  "prompt": "设 $X$ 与 $Y$ 相互独立同分布，均服从 $\\mathrm{Geometric}(1/2)$。先算出 $\\mathbb{P}[\\min(X,Y) \\ge t]$，再用尾和公式 $\\mathbb{E}[X] = \\sum_{i \\ge 1} \\mathbb{P}[X \\ge i]$ 计算 $\\mathbb{E}[\\min(X,Y)]$（答案写成分数 $p/q$）。改编自 HW 10 第 8 题(a)。",
+  "answer": [
+   "4/3"
+  ],
+  "explain": "由独立性，$\\mathbb{P}[\\min(X,Y) \\ge t] = \\mathbb{P}[X \\ge t]\\,\\mathbb{P}[Y \\ge t] = \\left(\\frac{1}{2}\\right)^{t-1}\\left(\\frac{1}{2}\\right)^{t-1} = \\left(\\frac{1}{4}\\right)^{t-1}$。由尾和公式，$\\mathbb{E}[\\min(X,Y)] = \\sum_{t=1}^{\\infty}\\left(\\frac{1}{4}\\right)^{t-1} = \\frac{1}{1-1/4} = \\frac{4}{3}$。出处：HW 10 第 8 题(a) 官方解答（也可证 $\\min(X,Y) \\sim \\mathrm{Geometric}(1-(1-p)^2)$ 再用 $\\mathbb{E} = 1/p$）。"
+ },
+ {
+  "id": "q3",
+  "type": "choice",
+  "title": "巧克力归位的期望",
+  "origin": "official",
+  "prompt": "礼盒有 $n$ 个位置，第 $i$ 个位置应放价格 $i$ 美元的巧克力；打开前 Andy 把巧克力随机打乱。令 $M$ 为放对位置的总数，$I_i$ 为第 $i$ 个位置放对的指示随机变量，$M = I_1 + \\cdots + I_n$。下列说法正确的有哪些？（多选，改编自 HW 10 第 6 题(d)）",
+  "options": [
+   "$\\mathbb{E}[I_i] = 1/n$",
+   "$\\mathbb{E}[M] = 1$，且与 $n$ 无关",
+   "$I_1, \\ldots, I_n$ 之间不独立，因此期望的线性性在这里不适用",
+   "若 $n = 4$，则 $\\mathbb{E}[M] = 1/4$"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "第 $i$ 个位置等可能地放着任意一块巧克力，故 $\\mathbb{E}[I_i] = \\mathbb{P}[I_i=1] = 1/n$ ✓；线性性不需要独立性（这正是它威力所在），$\\mathbb{E}[M] = n\\cdot\\frac{1}{n} = 1$ 对一切 $n$ 成立 ✓。C 错：不独立恰恰是这道题的考点，线性性依然成立；D 错：$n=4$ 时 $\\mathbb{E}[M] = 4\\times\\frac{1}{4} = 1$。出处：HW 10 第 6 题(d) 官方解答。"
+ },
+ {
+  "id": "q4",
+  "type": "text",
+  "title": "随机置换的期望交换数",
+  "origin": "official",
+  "prompt": "从 $1, \\ldots, n$（$n \\ge 2$）的所有 $n!$ 个置换中等可能地随机取一个 $\\pi$。若 $\\pi(i) = j$ 且 $\\pi(j) = i$（$i \\ne j$），则称无序对 $\\{i,j\\}$ 为一个交换（swap）。用指示随机变量与期望的线性性计算交换个数的期望（答案写成分数 $p/q$）。改编自 HW 10 第 9 题(a)。",
+  "answer": [
+   "1/2",
+   "0.5"
+  ],
+  "explain": "对每个无序对 $\\{i,j\\}$ 定义指示随机变量 $I_{\\{i,j\\}}$。固定 $\\pi(i)=j$、$\\pi(j)=i$ 后其余 $n-2$ 个元素可任意排列，故 $\\mathbb{E}[I_{\\{i,j\\}}] = \\mathbb{P}[I_{\\{i,j\\}}=1] = \\frac{(n-2)!}{n!} = \\frac{1}{n(n-1)}$。由线性性，交换个数的期望 $= \\binom{n}{2}\\cdot\\frac{1}{n(n-1)} = \\frac{1}{2}$，尽管各指示变量并不独立。出处：HW 10 第 9 题(a) 官方解答。"
+ }
+]

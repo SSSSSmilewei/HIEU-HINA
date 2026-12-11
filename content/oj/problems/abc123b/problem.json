@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc123b",
+  "title": "Five Dishes",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc123/tasks/abc123_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n在 AtCoder 餐厅中，提供以下 $5$ 种料理。这里，“烹饪时间”指的是从点餐到菜品送达顾客所需的时间。\n\n- ABC 丼：烹饪时间 $A$ 分钟\n- ARC 咖喱：烹饪时间 $B$ 分钟\n- AGC 意面：烹饪时间 $C$ 分钟\n- APC 拉面：烹饪时间 $D$ 分钟\n- ATC 汉堡排：烹饪时间 $E$ 分钟\n\n此外，这家餐厅有如下“点餐规则”：\n\n- 只能在 $10$ 的倍数的时刻（即时刻 $0,\\,10,\\,20,\\,30,\\ldots$）进行点餐。\n- 每次点餐只能点一道菜。\n- 点完一道菜后，必须等这道菜送达后才能点下一道菜。不过，在菜品送达的那一刻可以立即点下一道菜。\n\nE869120 君在时刻 $0$ 到达餐厅。他要点齐全部 $5$ 道菜。请你求出最后一道菜送达的最早时刻是多少。\n点餐的顺序可以任意选择，并且可以在时刻 $0$ 就开始点餐。\n\n### 输入格式\n\n输入从标准输入读取，格式如下：\n\n> $A$ $B$ $C$ $D$ $E$\n\n### 输出格式\n\n请输出最后一道菜送达的最早时刻（整数）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n29\n20\n7\n35\n120\n\n输出：\n215\n```\n\n**样例 2**\n\n```text\n输入：\n101\n86\n119\n108\n57\n\n输出：\n481\n```\n\n**样例 3**\n\n```text\n输入：\n123\n123\n123\n123\n123\n\n输出：\n643\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $A,\\,B,\\,C,\\,D,\\,E$ 均为 $1$ 到 $123$ 之间的整数。\n\n## 样例解释 1\n\n如果按照 ABC 丼→ARC 咖喱→AGC 意面→ATC 汉堡排→APC 拉面的顺序点餐，各道菜最早的点餐时刻和送达时刻如下：\n\n- 时刻 $0$ 点 ABC 丼，时刻 $29$ 送达。\n- 时刻 $30$ 点 ARC 咖喱，时刻 $50$ 送达。\n- 时刻 $50$ 点 AGC 意面，时刻 $57$ 送达。\n- 时刻 $60$ 点 ATC 汉堡排，时刻 $180$ 送达。\n- 时刻 $180$ 点 APC 拉面，时刻 $215$ 送达。\n\n不存在比这更早送达最后一道菜的方法。\n\n## 样例解释 2\n\n如果按照 AGC 意面→ARC 咖喱→ATC 汉堡排→APC 拉面→ABC 丼的顺序点餐，各道菜最早的点餐时刻和送达时刻如下：\n\n- 时刻 $0$ 点 AGC 意面，时刻 $119$ 送达。\n- 时刻 $120$ 点 ARC 咖喱，时刻 $206$ 送达。\n- 时刻 $210$ 点 ATC 汉堡排，时刻 $267$ 送达。\n- 时刻 $270$ 点 APC 拉面，时刻 $378$ 送达。\n- 时刻 $380$ 点 ABC 丼，时刻 $481$ 送达。\n\n不存在比这更早送达最后一道菜的方法。\n\n## 样例解释 3\n\n这是输入数据的最大情况。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "123\n123\n123\n123\n123",
+        "output": "643",
+        "hidden": false
+      },
+      {
+        "input": "29\n20\n7\n35\n120",
+        "output": "215",
+        "hidden": false
+      },
+      {
+        "input": "101\n86\n119\n108\n57",
+        "output": "481",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "The restaurant AtCoder serves the following five dishes:\n\n* ABC $Don (rice$ $bowl)$: takes A minutes to serve.\n* ARC Curry: takes B minutes to serve.\n* AGC Pasta: takes C minutes to serve.\n* APC Ramen: takes D minutes to serve.\n* ATC $Hanbagu (hamburger$ $patty)$: takes E minutes to serve.\n\nHere, the time to serve a dish is the time between when an order is placed and when the dish is delivered.\n\nThis restaurant has the following rules on orders:\n\n* An order can only be placed at a time that is a multiple of $10 (time$ 0, 10, 20, ...).\n* Only one dish can be ordered at a time.\n* No new order can be placed when an order is already placed and the dish is still not delivered, but a new order can be placed at the exact time when the dish is delivered.\n\nE869120 arrives at this restaurant at time 0. He will order all five dishes. Find the earliest possible time for the last dish to be delivered.\nHere, he can order the dishes in any order he likes, and he can place an order already at time 0.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA\nB\nC\nD\nE\n\n### Output\n\nPrint the earliest possible time for the last dish to be delivered, as an integer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n29\n20\n7\n35\n120\n\nOutput:\n215\n```\n\n**Example 2**\n\n```text\nInput:\n101\n86\n119\n108\n57\n\nOutput:\n481\n```\n\n**Example 3**\n\n```text\nInput:\n123\n123\n123\n123\n123\n\nOutput:\n643\n```\n\n### Note\n\n## Constraints\n\n* A, B, C, D and E are integers between 1 and $123 (inclusive)$.\n"
+}

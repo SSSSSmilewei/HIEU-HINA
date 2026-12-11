@@ -1,0 +1,41 @@
+[
+  {
+    "id": "lec06-q1",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "齐次方程 $\\dfrac{d^{2}y}{dt^{2}}+3\\dfrac{dy}{dt}+2y=0$。代入 $y=e^{st}$，特征根为？",
+    "options": [
+      "$s=-1$ 与 $s=-2$",
+      "$s=1$ 与 $s=2$",
+      "$s=-2$ 与 $s=-3$",
+      "$s=0$ 与 $s=-5$"
+    ],
+    "answer": 0,
+    "explain": "代入得特征方程 $s^{2}+3s+2=(s+1)(s+2)=0$，特征根 $s=-1$、$s=-2$，齐次解族 $y_h(t)=K_1e^{-t}+K_2e^{-2t}$。改编自官方习题 P6.2；实算求根公式 $\\tfrac{-3\\pm\\sqrt{9-8}}{2}$ 得 $-1,-2$。"
+  },
+  {
+    "id": "lec06-q2",
+    "type": "text",
+    "origin": "official",
+    "prompt": "方程 $\\dfrac{dy}{dt}+\\tfrac{1}{2}y(t)=x(t)$，输入 $x(t)=e^{-t}$（$t>0$）。设特解 $y_1(t)=Ae^{-t}$，求系数 $A$。",
+    "answer": [
+      "-2",
+      "−2"
+    ],
+    "explain": "代入：$-Ae^{-t}+\\tfrac{A}{2}e^{-t}=e^{-t}$，约去 $e^{-t}$ 得 $-\\tfrac{A}{2}=1$，即 $A=-2$。改编自官方习题 P6.3b；实算 `1/(-1+0.5)` 得 `-2.0`。"
+  },
+  {
+    "id": "lec06-q3",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "初始静止的系统 $y[n]+\\tfrac{1}{2}\\,y[n-1]=x[n]$ 的单位冲激响应是？",
+    "options": [
+      "$h[n]=\\bigl(-\\tfrac{1}{2}\\bigr)^{n}u[n]$",
+      "$h[n]=\\bigl(\\tfrac{1}{2}\\bigr)^{n}u[n]$",
+      "$h[n]=(-1)^{n}u[n]$",
+      "$h[n]=\\delta[n]$"
+    ],
+    "answer": 0,
+    "explain": "初始静止加因果：$y[-1]=0$，递推 $y[n]=x[n]-\\tfrac{1}{2}y[n-1]$ 得 $y[0]=1,\\ y[1]=-\\tfrac{1}{2},\\ y[2]=\\tfrac{1}{4},\\ \\ldots$，归纳得 $h[n]=\\bigl(-\\tfrac{1}{2}\\bigr)^{n}u[n]$；代回验证 $h[n]+\\tfrac{1}{2}h[n-1]=\\delta[n]$ 逐点成立。改编自官方习题 P6.4c/d；实算递推与方程校验均通过。"
+  }
+]

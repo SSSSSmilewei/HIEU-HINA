@@ -1,0 +1,268 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-144a",
+  "title": "Arrival of the General",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/144/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n国防部派一位将军前来视察 Super Secret Military Squad，该部队由 Colonel SuperDuper 指挥。得知消息后，Colonel 命令所有 $n$ 名士兵在操场上集合。\n\n根据军事条令，士兵们应按照身高不递增顺序排列。但由于时间紧迫，士兵们只是随意排成了一行。然而，将军眼神不太好，他只要求队伍的第一个士兵身高最高，最后一个士兵身高最低。请注意，其他士兵的排列顺序无关紧要，包括存在多个身高最大或最小的士兵的情况。只有第一名和最后一名士兵的身高重要。\n\n例如，将军会认为身高序列 $(4, 3, 4, 2, 1, 1)$ 排列正确，但认为 $(4, 3, 1, 2, 2)$ 排列错误。\n\n每秒钟，Colonel 可以交换任意两个相邻的士兵。请你帮助他计算，至少需要多少秒才能让队伍排列成将军认为正确的样子。\n\n### 输入格式\n\n第一行输入一个整数 $n$（$2 \\leq n \\leq 100$），代表士兵的数量。第二行输入 $n$ 个整数 $a_1, a_2, \\ldots, a_n$（$1 \\leq a_i \\leq 100$），表示从队伍最前面到最后每位士兵的身高。这些数字用空格隔开。$a_1, a_2, \\ldots, a_n$ 不一定互不相同。\n\n### 输出格式\n\n输出一个整数，表示将队伍变为将军满意状态所需的最小秒数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\n33 44 11 22\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n7\n10 10 58 31 63 40 76\n\n输出：\n10\n```\n\n### 说明/提示\n\n在第一个样例中，Colonel 需要将第一名和第二名士兵交换，然后将第三名和第四名士兵交换。总共需要 2 秒。士兵队伍最终顺序为 $(4, 3, 2, 1)$。\n\n在第二个样例中，Colonel 可以按照以下顺序交换士兵：\n\n1. $(10,\\,10,\\,58,\\,31,\\,63,\\,40,\\,76)$  \n2. $(10,\\,58,\\,10,\\,31,\\,63,\\,40,\\,76)$  \n3. $(10,\\,58,\\,10,\\,31,\\,63,\\,76,\\,40)$  \n4. $(10,\\,58,\\,10,\\,31,\\,76,\\,63,\\,40)$  \n5. $(10,\\,58,\\,31,\\,10,\\,76,\\,63,\\,40)$  \n6. $(10,\\,58,\\,31,\\,76,\\,10,\\,63,\\,40)$  \n7. $(10,\\,58,\\,31,\\,76,\\,63,\\,10,\\,40)$  \n8. $(10,\\,58,\\,31,\\,76,\\,63,\\,10,\\,40)$  \n9. $(10,\\,76,\\,58,\\,31,\\,63,\\,10,\\,40)$  \n10. $(76,\\,10,\\,58,\\,31,\\,63,\\,10,\\,40)$  \n11. $(76,\\,10,\\,58,\\,31,\\,63,\\,40,\\,10)$\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4\n33 44 11 22",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "7\n10 10 58 31 63 40 76",
+        "output": "10",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "A Ministry for Defense sent a general to inspect the Super Secret Military Squad under the command of the Colonel SuperDuper. Having learned the news, the colonel ordered to all n squad soldiers to line up on the parade ground.\n\nBy the military charter the soldiers should stand in the order of non-increasing of their height. But as there's virtually no time to do that, the soldiers lined up in the arbitrary order. However, the general is rather short-sighted and he thinks that the soldiers lined up correctly if the first soldier in the line has the maximum height and the last soldier has the minimum height. Please note that the way other solders are positioned does not matter, including the case when there are several soldiers whose height is maximum or minimum. Only the heights of the first and the last soldier are important.\n\nFor example, the general considers the sequence of heights (4, 3, 4, 2, 1, 1) correct and the sequence (4, 3, 1, 2, 2) wrong.\n\nWithin one second the colonel can swap any two neighboring soldiers. Help him count the minimum time needed to form a line-up which the general will consider correct.\n\n### Input\n\nThe first input line contains the only integer n (2 ≤ n ≤ 100) which represents the number of soldiers in the line. The second line contains integers a1, a2, ..., an (1 ≤ ai ≤ 100) the values of the soldiers' heights in the order of soldiers' heights' increasing in the order from the beginning of the line to its end. The numbers are space-separated. Numbers a1, a2, ..., an are not necessarily different.\n\n### Output\n\nPrint the only integer — the minimum number of seconds the colonel will need to form a line-up the general will like.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n33 44 11 22\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n7\n10 10 58 31 63 40 76\n\nOutput:\n10\n```\n\n### Note\n\nIn the first sample the colonel will need to swap the first and second soldier and then the third and fourth soldier. That will take 2 seconds. The resulting position of the soldiers is (44, 33, 22, 11).\n\nIn the second sample the colonel may swap the soldiers in the following sequence:\n\n1. (10, 10, 58, 31, 63, 40, 76)\n2. (10, 58, 10, 31, 63, 40, 76)\n3. (10, 58, 10, 31, 63, 76, 40)\n4. (10, 58, 10, 31, 76, 63, 40)\n5. (10, 58, 31, 10, 76, 63, 40)\n6. (10, 58, 31, 76, 10, 63, 40)\n7. (10, 58, 31, 76, 63, 10, 40)\n8. (10, 58, 76, 31, 63, 10, 40)\n9. (10, 76, 58, 31, 63, 10, 40)\n10. (76, 10, 58, 31, 63, 10, 40)\n11. (76, 10, 58, 31, 63, 40, 10)\n"
+}

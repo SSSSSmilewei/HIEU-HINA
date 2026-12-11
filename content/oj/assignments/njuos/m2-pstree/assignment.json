@@ -1,0 +1,133 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuos",
+ "id": "m2-pstree",
+ "title": "M2 pstree：打印进程树（站内快照版）",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/OS/2026/labs/M2.md",
+ "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+ "item": "lab-m2",
+ "repoDir": "minilab/m2-pstree",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "pstree",
+   "title": "pstree：进程快照 → 缩进树 + -p/-n/-V",
+   "titleEn": "pstree: process snapshot → indented tree with -p/-n/-V",
+   "kind": "io",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/OS/2026/labs/M2.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n操作系统为应用程序提供了「一组对象」和访问它们的 API。任务管理器（如 Linux 的 `pstree`）能显示进程之间的父子关系，是理解「进程是状态机」的最直观入口。本实验（改编自南京大学《操作系统》课程 2026 春季 MiniLab M2）要求你打印进程树。\n\n官方实验读取 `/proc` 目录获得实时进程列表；站内判题版改为从**标准输入**读取一份进程快照——这正是讲义里设想过的「把操作系统的状态变成 `/system/processes.json` 文件」的思路：操作系统把状态放进文件系统，应用程序用熟悉的文件 API 就能读到。这样判题才能产生逐字节确定的期望输出；读完本题后，你应当能自己写出读取 `/proc` 的完整版。\n\n## 实验要求\n\n实现独立的 `pstree` 程序（写你自己的 `main`），命令行接口为：\n\n```text\npstree [-p|--show-pids] [-n|--numeric-sort] [-V|--version]\n```\n\n- `-p` 或 `--show-pids`：每个进程名后附加它的进程号。\n- `-n` 或 `--numeric-sort`：按 pid 数值从小到大输出每个进程的直接孩子（默认按进程名升序）。\n- `-V` 或 `--version`：输出一行 `pstree (hiana-1.0)` 并立即退出（忽略标准输入）。\n- 选项可任意组合；不需要支持单字母合并（如 `-np`）。\n\n## 输入格式\n\n第一行是一个整数 N（1 ≤ N ≤ 4096），接下来 N 行每行三个字段：`pid ppid comm`——进程号、父进程号、进程名。进程名是单个不含空白的词（≤ 15 字符）。`ppid = 0` 表示根进程；保证 pid 两两不同、ppid 要么是 0 要么是表中出现的 pid、无环，可能有多棵树（森林）。\n\n## 输出格式\n\n- 先按 pid 升序输出每棵树的根；每棵树递归打印。\n- 每个进程占一行：缩进 2 个空格 × 深度，然后是进程名；若带 `-p`，再附加 ` (<pid>)`。\n- 同一进程的孩子：默认按 `comm` 字节序升序（相同 `comm` 按 pid 升序），`-n` 时按 pid 升序。\n- 除换行外不输出任何多余空白。\n\n## 样例\n\n输入：\n\n```text\n4\n1 0 systemd\n3 1 accounts-daemon\n2 1 acpid\n4 3 gdbus\n```\n\n默认输出（按名字排序，`accounts-daemon` 的孩子 `gdbus` 跟着它缩进）：\n\n```text\nsystemd\n  accounts-daemon\n    gdbus\n  acpid\n```\n\n带 `-n` 时按 pid 排序，`acpid`（pid 2）排在 `accounts-daemon`（pid 3）之前；带 `-p` 时第一行是 `systemd (1)`。\n\n## 说明与提示\n\n- 官方版 `pstree` 用 `|`、`├` 画出漂亮的树形，还把同名线程合并成 `2*[iscsid]`；站内版按上面的缩进格式输出、**不做合并**，只要包含全部进程即可——这也符合官方实验的评分口径（允许自由选择展示树的方式）。\n- 讲义里给出的思考题值得想一想：Windows 用 WMI 这类类型安全 API 暴露进程列表，UNIX 用「一切皆文件」把状态放进 `/proc`——两种机制各有什么优劣？\n- 真正读取 `/proc` 时，每个进程目录下 `stat` 文件的第 4 个字段就是 ppid；用 `opendir`/`readdir` 枚举数字目录即可。\n\n## 数据范围与约束\n\n- 1 ≤ N ≤ 4096，进程名 ≤ 15 字符；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nThe operating system provides applications with \"a set of objects\" and the APIs to access them. Task managers (such as Linux `pstree`) display the parent-child relationships between processes — the most direct window into into \"a process is a state machine\". This problem is adapted from MiniLab M2 of Nanjing University's Operating Systems course (Spring 2026): print the process tree.\n\nThe official lab reads the live process list from `/proc`; the in-house judged version reads a **snapshot from standard input** instead — exactly the idea from the lecture of \"exposing OS state as a file like `/system/processes.json`\": the OS puts its state into the file system, and applications read it with the familiar file APIs. This is what makes byte-exact expected outputs possible; after finishing this problem you should be able to write the full `/proc`-reading version yourself.\n\n## Task\n\nImplement a standalone `pstree` program (write your own `main`) with the command-line interface:\n\n```text\npstree [-p|--show-pids] [-n|--numeric-sort] [-V|--version]\n```\n\n- `-p` or `--show-pids`: append each process's PID after its name.\n- `-n` or `--numeric-sort`: print each process's direct children sorted by pid ascending (default: by process name ascending).\n- `-V` or `--version`: print one line `pstree (hiana-1.0)` and exit immediately (ignore standard input).\n- Options may be freely combined; merged short options (e.g. `-np`) are not required.\n\n## Input\n\nThe first line holds an integer N (1 ≤ N ≤ 4096); the next N lines each hold three fields: `pid ppid comm` — the process ID, the parent process ID, and the process name. A name is a single whitespace-free token (≤ 15 characters). `ppid = 0` marks a root; the input guarantees distinct pids, ppid equal to 0 or an existing pid, no cycles, and possibly several trees (a forest).\n\n## Output\n\n- Print the roots of all trees in ascending pid order; print each tree recursively.\n- Each process occupies one line: 2 spaces per depth of indentation, then the process name; with `-p`, append ` (<pid>)`.\n- Children of the same process: ascending by `comm` bytes by default (ties by pid), or ascending by pid with `-n`.\n- No extra whitespace beyond the indentation and the single newlines.\n\n## Examples\n\nInput:\n\n```text\n4\n1 0 systemd\n3 1 accounts-daemon\n2 1 acpid\n4 3 gdbus\n```\n\nDefault output (sorted by name; `gdbus`, the child of `accounts-daemon`, is indented under it):\n\n```text\nsystemd\n  accounts-daemon\n    gdbus\n  acpid\n```\n\nWith `-n`, children are sorted by pid, so `acpid` (pid 2) comes before `accounts-daemon` (pid 3); with `-p` the first line is `systemd (1)`.\n\n## Notes\n\n- The official `pstree` draws pretty trees with `|` and `├` and merges identical names into `2*[iscsid]`; the in-house version uses the plain indentation format above and does **not** merge — the official lab likewise allows any tree layout as long as all processes appear.\n- The lecture asks a question worth pondering: Windows exposes the process list through type-safe APIs like WMI, while UNIX puts OS state into files under `/proc` — what are the trade-offs of each design?\n- When you do read `/proc`, the 4th field of each process's `stat` file is the ppid; enumerate the numeric directories with `opendir`/`readdir`.\n\n## Constraints\n\n- 1 ≤ N ≤ 4096, process names ≤ 15 characters; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "pstree.c"
+   ],
+   "focus": {
+    "file": "pstree.c",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [],
+    "cflags": [],
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "4\n1 0 systemd\n3 1 accounts-daemon\n2 1 acpid\n4 3 gdbus\n",
+      "output": "systemd\n  accounts-daemon\n    gdbus\n  acpid\n"
+     },
+     {
+      "input": "4\n1 0 systemd\n3 1 accounts-daemon\n2 1 acpid\n4 3 gdbus\n",
+      "output": "systemd (1)\n  accounts-daemon (3)\n    gdbus (4)\n  acpid (2)\n",
+      "args": [
+       "-p"
+      ]
+     },
+     {
+      "input": "4\n1 0 systemd\n3 1 accounts-daemon\n2 1 acpid\n4 3 gdbus\n",
+      "output": "systemd\n  acpid\n  accounts-daemon\n    gdbus\n",
+      "args": [
+       "-n"
+      ]
+     },
+     {
+      "input": "10\n1 0 systemd\n2 1 login\n3 2 bash\n4 3 vim\n5 3 grep\n6 1 sshd\n7 6 sshd\n8 6 sshd\n9 1 cron\n10 9 cron\n",
+      "output": "systemd\n  cron\n    cron\n  login\n    bash\n      grep\n      vim\n  sshd\n    sshd\n    sshd\n"
+     },
+     {
+      "input": "10\n1 0 systemd\n2 1 login\n3 2 bash\n4 3 vim\n5 3 grep\n6 1 sshd\n7 6 sshd\n8 6 sshd\n9 1 cron\n10 9 cron\n",
+      "output": "systemd (1)\n  login (2)\n    bash (3)\n      vim (4)\n      grep (5)\n  sshd (6)\n    sshd (7)\n    sshd (8)\n  cron (9)\n    cron (10)\n",
+      "args": [
+       "-p",
+       "-n"
+      ]
+     },
+     {
+      "input": "8\n100 0 earth\n101 0 mars\n200 100 a\n201 100 b\n202 100 c\n300 101 phobos\n301 101 deimos\n302 101 xenon\n",
+      "output": "earth\n  a\n  b\n  c\nmars\n  deimos\n  phobos\n  xenon\n"
+     },
+     {
+      "input": "8\n100 0 earth\n101 0 mars\n200 100 a\n201 100 b\n202 100 c\n300 101 phobos\n301 101 deimos\n302 101 xenon\n",
+      "output": "earth\n  a\n  b\n  c\nmars\n  phobos\n  deimos\n  xenon\n",
+      "args": [
+       "--numeric-sort"
+      ]
+     },
+     {
+      "input": "",
+      "output": "pstree (hiana-1.0)\n",
+      "args": [
+       "-V"
+      ]
+     },
+     {
+      "input": "3\n5 0 init\n6 5 worker\n7 5 worker\n",
+      "output": "init (5)\n  worker (6)\n  worker (7)\n",
+      "args": [
+       "--show-pids"
+      ]
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 7 讲：访问操作系统对象（站内讲义）",
+     "href": "/courses/njuos/learn/lec07"
+    }
+   ],
+   "hints": [
+    "数据结构：pid、ppid、comm 各一个数组；按 ppid 把孩子挂成邻接表，根是 ppid 为 0 的进程。",
+    "排序写在比较器里：默认 strcmp(comm) 升序、相等比 pid；-n 直接比 pid；-V 在读 stdin 之前就打印退出。",
+    "递归打印：进入下一层前输出 2 × 深度个空格；注意森林时根也要按 pid 升序。"
+   ],
+   "tags": [
+    "进程",
+    "树",
+    "排序"
+   ]
+  }
+ ]
+}

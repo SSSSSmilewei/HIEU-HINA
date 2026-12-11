@@ -1,0 +1,224 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-336a",
+  "title": "Vasily the Bear and Triangle",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/336/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n熊 Vasily 有一个最喜欢的矩形，这个矩形有一个顶点在点 $(0,0)$，对角顶点在点 $(x,y)$。当然，这个最喜欢的矩形的边都是平行于坐标轴的。\n\nVasya 也很喜欢三角形，尤其是那些有一个顶点在点 $B=(0,0)$ 的三角形。因此，今天他要求你找到两个点 $A=(x_{1},y_{1})$ 和 $C=(x_{2},y_{2})$，使得满足以下条件：\n\n- 两点的坐标 $x_{1}$、$x_{2}$、$y_{1}$、$y_{2}$ 均为整数，并且满足不等式 $x_{1}<x_{2}$；\n- 由 $A$、$B$、$C$ 形成的三角形是直角等腰三角形（![](/oj/assets/cf-336a/1e9e38f8d4e6.png) 示意图）；\n- 最喜欢的矩形的所有点都位于三角形 $ABC$ 内部或边界上；\n- 三角形 $ABC$ 的面积应尽可能小。\n\n请帮助熊找到符合条件的点。这些点的选择是唯一的，证明这一点并不困难。\n\n### 输入格式\n\n第一行包含两个整数 $x$ 和 $y$（$-10^{9} \\leq x, y \\leq 10^{9},\\ x \\neq 0,\\ y \\neq 0$）。\n\n### 输出格式\n\n在一行中输出四个整数 $x_{1}$、$y_{1}$、$x_{2}$、$y_{2}$，即所需点的坐标。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n10 5\n\n输出：\n0 15 15 0\n```\n\n**样例 2**\n\n```text\n输入：\n-10 5\n\n输出：\n-15 0 0 15\n```\n\n### 说明/提示\n\n![](/oj/assets/cf-336a/e363bd802940.png)\n\n上图是第一个样例的示意图。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "10 5",
+        "output": "0 15 15 0",
+        "hidden": false
+      },
+      {
+        "input": "-10 5",
+        "output": "-15 0 0 15",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Vasily the bear has a favorite rectangle, it has one vertex at point (0, 0), and the opposite vertex at point (x, y). Of course, the sides of Vasya's favorite rectangle are parallel to the coordinate axes.\n\nVasya also loves triangles, if the triangles have one vertex at point B = (0, 0). That's why today he asks you to find two points A = (x1, y1) and C = (x2, y2), such that the following conditions hold:\n\n- the coordinates of points: x1, x2, y1, y2 are integers. Besides, the following inequation holds: x1 < x2;\n- the triangle formed by point A, B and C is rectangular and isosceles ($$\\angle ABC$$ is right);\n- all points of the favorite rectangle are located inside or on the border of triangle ABC;\n- the area of triangle ABC is as small as possible.\n\nHelp the bear, find the required points. It is not so hard to proof that these points are unique.\n\n### Input\n\nThe first line contains two integers x, y ( - 109 ≤ x, y ≤ 109, x ≠ 0, y ≠ 0).\n\n### Output\n\nPrint in the single line four integers x1, y1, x2, y2 — the coordinates of the required points.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10 5\n\nOutput:\n0 15 15 0\n```\n\n**Example 2**\n\n```text\nInput:\n-10 5\n\nOutput:\n-15 0 0 15\n```\n\n### Note\n\nFigure to the first sample\n"
+}

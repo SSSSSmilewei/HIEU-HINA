@@ -1,17 +1,20 @@
 {
  "format": "hiana-course@1",
  "slug": "cs149",
- "title": "CMU 15-418/Stanford CS149: Parallel Computing",
+ "title": "Stanford CS149 / CMU 15-418：并行计算（Parallel Computing）",
  "category": "并行与分布式系统",
- "provider": "CMU 和 Stanford",
- "instructors": [],
- "language": "C++",
+ "provider": "Stanford / CMU",
+ "instructors": [
+  "Kayvon Fatahalian",
+  "Kunle Olukotun"
+ ],
+ "language": "C++，英文视频、中英双语讲义",
  "prerequisites": "计算机体系结构，熟悉 C++",
  "difficulty": 5,
  "hours": "150 小时",
  "summary": "Kayvon Fatahalian 教授此前在 CMU 开了 15-418 这门课，后来他成为 Stanford 的助理教授后又开了类似的课程 CS149。但总体来说，15-418 包含的课程内容更丰富，并且有课程回放，但 CS149 的编程作业更 fashion 一些……",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "课程内容 © Stanford University（CS149，Kayvon Fatahalian、Kunle Olukotun）与 Carnegie Mellon University（15-418）；站内讲义为海纳协会依据官方课表主题与幻灯片自编的整理稿（中英双语），OJ 作业与考核由海纳协会改编自官方作业主题；仅供本校师生内部非商业学习交流使用，不得对外转载；介绍文字 © csdiy.wiki（MIT 许可）",
  "intro": {
   "community": "## 课程简介\n\n[Kayvon Fatahalian](http://www.cs.cmu.edu/~kayvonf) 教授此前在 CMU 开了 15-418 这门课，后来他成为 Stanford 的助理教授后又开了类似的课程 CS149。但总体来说，15-418 包含的课程内容更丰富，并且有课程回放，但 CS149 的编程作业更 fashion 一些。我个人是观看的 15-418 的课程录影但完成的 CS149 的作业。\n\n这门课会带你深入理解现代并行计算架构的设计原则与必要权衡，并学会如何充分利用硬件资源以及软件编程框架（例如 CUDA，MPI，OpenMP 等）编写高性能的并行程序。由于并行计算架构的复杂性，这门课会涉及诸多高级体系结构与网络通信的内容，知识点相当底层且硬核。与此同时，5 个编程作业则是从软件的层面培养学生对上层抽象的理解与运用，具体会让你分析并行程序的瓶颈、编写多线程同步代码、学习 CUDA 编程、OpenMP 编程以及前段时间大热的 Spark 框架等等。真正意义上将理论与实践完美地结合在了一起。\n\n## 课程资源\n\n- 课程网站：[CMU15418](https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/index.html), [CS149](https://gfxcourses.stanford.edu/cs149/fall21)\n- 课程视频：[CMU15418](https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/schedule.html), [CS149](https://youtube.com/playlist?list=PLoROMvodv4rMp7MTFr4hQsDEcX7Bx6Odp&si=txtQiRDZ9ZZUzyRn)\n- 课程教材：无\n- 课程作业：<https://gfxcourses.stanford.edu/cs149/fall21>，5 个编程作业\n\n## 资源汇总\n\n@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/CS149-parallel-computing - GitHub](https://github.com/PKUFlyingPig/CS149-parallel-computing) 中。\n",
   "communitySource": {
@@ -29,30 +32,1375 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站 · CMU15418",
-   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/index.html"
+   "label": "课程网站 · Stanford CS149（站内讲次按 Fall 2021 课表整理）",
+   "url": "https://gfxcourses.stanford.edu/cs149/fall21"
   },
   {
    "kind": "website",
-   "label": "网站 · CS149",
-   "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+   "label": "课程网站 · CMU 15-418（课程前身，含全部幻灯片）",
+   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/index.html"
   },
   {
    "kind": "video",
-   "label": "视频 · CMU15418",
-   "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/schedule.html"
+   "label": "视频 · 哔哩哔哩 CS149 2023（中英字幕，19 集）",
+   "url": "https://www.bilibili.com/video/BV1du17YfE5G"
   },
   {
    "kind": "video",
-   "label": "视频 · CS149",
-   "url": "https://youtube.com/playlist?list=PLoROMvodv4rMp7MTFr4hQsDEcX7Bx6Odp&si=txtQiRDZ9ZZUzyRn"
+   "label": "视频 · 哔哩哔哩 CMU 15-418 2016（中英字幕，28 讲）",
+   "url": "https://www.bilibili.com/video/BV16k4y1z7z9"
   },
   {
    "kind": "assignments",
-   "label": "作业",
-   "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+   "label": "作业 · 官方编程作业与起始代码（GitHub stanford-cs149）",
+   "url": "https://github.com/stanford-cs149"
   }
  ],
- "modules": [],
- "titleEn": "Parallel Computing"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：这门课怎么学、作业怎么交",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "Stanford CS149 Fall 2021 课程网站",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      },
+      {
+       "kind": "website",
+       "label": "CMU 15-418 Spring 2018 课程网站（本课的前身）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/index.html"
+      },
+      {
+       "kind": "video",
+       "label": "CMU 15-418 官方 YouTube 播放列表（英文原版）",
+       "url": "https://youtube.com/playlist?list=PLoROMvodv4rMp7MTFr4hQsDEcX7Bx6Odp"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "title": "第一部分：并行基础",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：为什么并行，为什么效率",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "第 1 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 1 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 1 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=1"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/01_whyparallelism.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec01-q1",
+       "type": "choice",
+       "prompt": "2004 年前后，主流 CPU 的时钟频率停在 3–4 GHz 附近、不再快速增长。最直接的原因是什么？",
+       "options": [
+        "晶体管工艺停止进步，造不出更多晶体管了",
+        "功耗与散热到顶：提频率通常要提电压，动态功耗（约 C·V²·f）暴涨，Dennard 缩放失效，功耗密度失控",
+        "内存容量增长太慢，主频再高也没有意义",
+        "编译器无法利用更高的主频"
+       ],
+       "answer": 1,
+       "explain": "摩尔定律本身没有停，晶体管数仍在翻倍；停的是 Dennard 缩放——工艺缩小后供电电压不再等比例下降，泄漏电流和噪声容限卡住了电压下限。动态功耗约等于 α·C·V²·f，提频往往要提压，功耗近似按频率的三次方增长，2004 年前后撞上散热与供电上限，主频只好封顶。多出来的晶体管预算转投多核和 SIMD，性能增长从此依赖并行。",
+       "origin": "review"
+      },
+      {
+       "id": "lec01-q2",
+       "type": "text",
+       "prompt": "某程序 10% 的运行时间必须串行执行，其余 90% 可以用任意多个处理器完美并行。按 Amdahl 定律 S ≤ 1/(f + (1-f)/P)，当处理器数 P 趋于无穷时，加速比的上限是多少？",
+       "answer": [
+        "10",
+        "10.0",
+        "10x",
+        "10×",
+        "10倍"
+       ],
+       "explain": "f = 0.10，P 趋于无穷时分母只剩 f，于是 S → 1/f = 10。串行残留 10% 就把加速比永远封在 10 倍；同理 f = 25% 时上限是 4 倍（P = 100 时只到约 3.88，P = 4 时约 2.29）。压低串行比例是并行优化的第一优先级。",
+       "origin": "review"
+      },
+      {
+       "id": "lec01-q3",
+       "type": "choice",
+       "prompt": "关于延迟（latency）与吞吐（throughput），下列说法正确的是？",
+       "options": [
+        "多核机器提升吞吐的同时，单个任务的延迟也必然同步下降",
+        "两者是不同维度：运 1000 名乘客过洋，大型客机的吞吐远胜超音速战机，但单个乘客的延迟未必更短；并行系统常常优化的是吞吐而非单个任务的延迟",
+        "降低时钟频率必然同时改善延迟与吞吐",
+        "「快」和「高效」是一回事，性能好的机器能效一定高"
+       ],
+       "answer": 1,
+       "explain": "延迟 = 完成一个任务的时间，吞吐 = 单位时间完成的任务量。二者可以独立优化：并行系统靠同时处理多个任务提高总产量，排队与协调的开销甚至可能让单个任务的延迟变差。「快」也不同于「高效」——完成同样的工作还要看能量、面积与成本，低频多核跑并行反而更省能耗。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：现代多核处理器",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "第 2 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 2 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 2 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=2"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/02_basicarch.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec02-q1",
+       "type": "choice",
+       "prompt": "x86 AVX2 的向量寄存器宽 256 位。一条 vaddps 指令能同时完成多少对 32 位单精度浮点加法？",
+       "options": [
+        "4 对",
+        "8 对",
+        "16 对",
+        "2 对"
+       ],
+       "answer": 1,
+       "explain": "256 位 ÷ 32 位 = 8 路（程序实算）；AVX-512 把宽度翻到 512 位，一步到 16 路。SIMD 的收益取决于数据通路喂得满不满：访存跟不上或分支太密，向量宽度就浪费掉了。",
+       "origin": "review"
+      },
+      {
+       "id": "lec02-q2",
+       "type": "text",
+       "prompt": "某机器峰值算力 P_peak = 100 GFLOP/s，内存带宽 BW = 10 GB/s。一个程序的算术强度 AI = 5 FLOP/byte，按 roofline 模型 P = min(P_peak, AI × BW)，它的性能上限是多少（单位 GFLOP/s）？",
+       "answer": [
+        "50",
+        "50.0",
+        "50 gflop/s",
+        "50gflop/s"
+       ],
+       "explain": "min(100, 5 × 10) = 50 GFLOP/s（程序实算）。强度低于交叉点 AI* = 100/10 = 10 FLOP/byte，程序被带宽按住：加核涨不动，想提速先改访存模式、提高算术强度或减少搬运的字节数。",
+       "origin": "review"
+      },
+      {
+       "id": "lec02-q3",
+       "type": "choice",
+       "prompt": "一个硬件线程因 cache miss 停等几百个周期。SMT（同时多线程）如何利用这段时间？",
+       "options": [
+        "提高该线程的时钟频率，让等待变短",
+        "发射同一物理核上其他硬件线程的独立指令流，把空转的执行部件填满，从而隐藏访存延迟",
+        "把缺失的数据自动预取到 L1，下一个周期就能命中",
+        "什么都不做，同一物理核上的所有硬件线程必须一起等待"
+       ],
+       "answer": 1,
+       "explain": "SMT 为一个物理核维护多套线程上下文（寄存器、程序计数器等），一个线程停顿时切换发射另一个线程的指令，提高执行部件利用率。预取是缓存侧的机制，与 SMT 互补但不是一回事；SMT 不复制运算器，也不能替代缓存，线程多了对缓存与带宽的争抢反而更凶。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：并行编程抽象（ISPC）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "第 3 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 3 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 3 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=3"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/03_progmodels.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec03-q1",
+       "type": "choice",
+       "prompt": "在 ISPC 里，一个 gang 中有多少个 program instance，由谁决定？",
+       "options": [
+        "程序员必须在源代码里写死",
+        "由 launch 调用传入参数的个数决定",
+        "由编译器根据目标机器的 SIMD 宽度决定（如面向 8 宽 AVX2 就生成 8 个实例），程序员不写死",
+        "运行时按输入数据量动态增减"
+       ],
+       "answer": 2,
+       "explain": "SPMD 的写法是写一份程序、由编译器实例化出 gang；programCount 是编译期常量（由目标指令宽度决定），可用内建 programCount/programIndex 查询。正因为不写死，同一份源码才能重新映射到不同宽度的机器——这是「抽象与实现分离」的基础。",
+       "origin": "review"
+      },
+      {
+       "id": "lec03-q2",
+       "type": "text",
+       "prompt": "N = 16 个元素、gang 有 8 个 program instance。用 foreach 把迭代均分给各实例时，每个实例负责几个元素？",
+       "answer": [
+        "2",
+        "2.0",
+        "两个"
+       ],
+       "explain": "foreach 把迭代空间连续分块：16 ÷ 8 = 2，每个实例分到 2 个连续元素（程序实算）。连续分块对 SIMD 向量化友好；若手写交错分布 for (i = programIndex; i < N; i += programCount)，语义等价但抽象层次更低、可移植性更差。",
+       "origin": "review"
+      },
+      {
+       "id": "lec03-q3",
+       "type": "choice",
+       "prompt": "关于「抽象与实现分离」，同一份用 foreach 写的 ISPC 程序，下列说法正确的是？",
+       "options": [
+        "只能编译成 AVX 向量指令在单核上跑，想用多核必须重写程序",
+        "既可以编译成 SIMD 指令在单核执行，也可以用 ISPC 的任务抽象（launch 启动多个 gang、sync 等待完成）分布到多核；源码不变，实现可换",
+        "ISPC 程序在任何机器上都只有一种可能的执行方式",
+        "foreach 要求程序员手动指定每个实例拿到哪些元素"
+       ],
+       "answer": 1,
+       "explain": "launch[count] 启动多个任务（每个任务本身是一个 gang），运行时把它们分布到多核，sync 等全部完成。程序员面向 foreach 抽象写代码，把「映射到 SIMD 通路还是多核任务」留给编译器与运行时——同一份源码、可交换的实现，这正是抽象与实现分离的含义。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：并行编程基础",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "第 4 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 4 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 4 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/04_progbasics.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec04-q1",
+       "type": "choice",
+       "prompt": "「把循环的 8192 次迭代切成 64 个可以独立计算的块」——在并行化思考流程（分解→分配→编排→映射）里，这一步属于哪一步？",
+       "options": [
+        "分解（decompose）",
+        "分配（assign）",
+        "编排（orchestrate）",
+        "映射（map）"
+       ],
+       "answer": 0,
+       "explain": "流程是分解→分配→编排→映射：分解把工作切成任务（粒度取舍：太粗喂不满核，太细调度开销大）；「64 个块怎么分给 8 个线程」才是分配；编排管同步与数据访问的结构；映射把线程放到具体的核。",
+       "origin": "review"
+      },
+      {
+       "id": "lec04-q2",
+       "type": "text",
+       "prompt": "对 1000 个数求和，用 8 个线程：每个线程先算自己的局部和，最后由一个线程把 8 个局部和串行合并。合并阶段需要多少次加法？",
+       "answer": [
+        "7",
+        "7.0",
+        "7次",
+        "7 次"
+       ],
+       "explain": "合并 P 个部分和需要 P−1 = 8−1 = 7 次加法（程序实算）。「先局部后合并」让昂贵的大规模求和完全并行，只把少量串行留给合并段——这正是把 Amdahl 定律里的串行比例 f 压小的标准手段。",
+       "origin": "review"
+      },
+      {
+       "id": "lec04-q3",
+       "type": "choice",
+       "prompt": "两个线程同时执行 sum += local（sum 是共享变量），不加任何保护。最可能的后果是什么？",
+       "options": [
+        "一定死锁",
+        "「读—改—写」三步可能交错：两个线程都读到旧值、各自加上后先后写回，一个线程的更新被覆盖丢失，结果偏小",
+        "硬件会自动把两条语句串行化，结果永远正确",
+        "结果一定正确，只是变慢"
+       ],
+       "answer": 1,
+       "explain": "+= 不是原子操作：读、改、写三步之间可以插入其他线程的操作，丢失更新就是这么发生的——两个加法只落进去一个。解法是用互斥锁或原子操作把临界区变成原子的，保证同一时刻至多一个线程进入（互斥）。注意这不是死锁（没有循环等待），也不是自动串行化。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "pa1-parallel-perf",
+     "kind": "assignment",
+     "title": "作业 1：多线程并行与性能（站内 OJ）",
+     "periods": 6,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "Stanford CS149 官方作业（GFxCourses）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      },
+      {
+       "kind": "website",
+       "label": "官方作业起始代码仓库（GitHub stanford-cs149）",
+       "url": "https://github.com/stanford-cs149"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "第二部分：性能优化",
+   "items": [
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：性能优化 I：工作分布与调度",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "第 5 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 5 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 6 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=6"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/05_progperf1.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec05-q1",
+       "type": "choice",
+       "prompt": "两个线程各自更新自己的计数器 counter[0] 和 counter[1]，逻辑上毫无共享，但这两个变量落在同一条 64 字节缓存行里。会发生什么？",
+       "options": [
+        "没有问题：程序逻辑上不共享就不会互相干扰",
+        "伪共享（false sharing）：缓存行在两个核之间反复失效、来回传输，性能大幅下降",
+        "程序会死锁，因为一条缓存行只能有一个拥有者",
+        "编译器会自动把两个变量挪到不同的缓存行里"
+       ],
+       "answer": 1,
+       "explain": "缓存一致性协议以缓存行为单位：两个核各自要这条行的写权限（修改态），行就在核间弹跳。「逻辑不共享」不等于「机器层面不共享」。解法是填充对齐（padding），让每个线程的写入区域独占一条缓存行；有些编译器提供 alignas 之类的手段，但不能指望自动修复。",
+       "origin": "review"
+      },
+      {
+       "id": "lec05-q2",
+       "type": "text",
+       "prompt": "1000 行任务用原子计数器动态自调度，每次领取 chunk = 25 行。一共需要多少次「原子自增领取」？",
+       "answer": [
+        "40",
+        "40.0",
+        "40次",
+        "40 次"
+       ],
+       "explain": "⌈1000/25⌉ = 40 次（程序实算）。chunk = 1 则要 1000 次原子操作，同步开销大得多。chunk 越大同步越省，但尾段可能失衡；chunk 越小均衡越好，但每个工作项摊到的领取成本变大——chunk 是「均衡 vs 同步开销」的旋钮，按负载方差调。",
+       "origin": "review"
+      },
+      {
+       "id": "lec05-q3",
+       "type": "choice",
+       "prompt": "work stealing 中，空闲线程从别人队列的哪一端偷任务？主要原因是？",
+       "options": [
+        "从头部偷，因为头部任务最老、应该最先做",
+        "从尾部偷：主人从头部操作自己的队列，窃贼拿走尾部最近压入的（往往是递归分治生成的大子任务），一次偷窃换来一大块工作，把偷窃的固定开销摊薄，还减少与主人碰头",
+        "从正中间偷，保证公平",
+        "不偷任务，等中央调度器统一重新分配"
+       ],
+       "answer": 1,
+       "explain": "双端队列让主人从一端当栈用、窃贼从另一端（尾部）下手：偷到的多是刚分出的大子任务，偷一次顶很久（摊销）；两端相撞概率低，锁竞争小。偷尾部同时兼顾了均衡（主动找活）、局部性（偷来的任务数据常在附近）与低同步开销，这正是 Cilk、TBB 与本课作业 2 任务系统的做法。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：性能优化 II：局部性、通信与竞争",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "第 6 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 6 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 7 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=7"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/07_progperf2.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec06-q1",
+       "type": "choice",
+       "prompt": "一条链路测得：零字节 ping-pong 往返时延 $t_{pp} = 4\\,\\mu s$，大消息单向带宽 $B = 2\\ \\text{GB/s}$。按每消息成本模型 $t(L) = t_0 + L/B$（取 $t_0 \\approx t_{pp}/2$），发送一条 $L = 64\\ \\text{KB}$ 消息的单向耗时约是多少？",
+       "options": [
+        "约 32.8 微秒",
+        "约 34.8 微秒",
+        "约 4.0 微秒",
+        "约 16.4 微秒"
+       ],
+       "answer": 1,
+       "explain": "$t_0 = 4/2 = 2\\ \\mu s$；$L/B = 65536 / (2 \\times 10^9) = 32.768\\ \\mu s$；合计约 34.8 微秒——大消息以带宽项为主。",
+       "origin": "review"
+      },
+      {
+       "id": "lec06-q2",
+       "type": "choice",
+       "prompt": "单精度矩阵乘 $N = 1024$，矩阵远大于缓存，朴素三重循环从主存搬的字数约为 $2N^3$。改用 $T = 32$ 的分块后，总搬动字数约为多少？",
+       "options": [
+        "2,147,483,648（即 2N^3：分块只是重排循环，不省流量）",
+        "67,108,864（即 2N^3/32）",
+        "2,097,152（即 2N^2）",
+        "1,048,576（即 N^2）"
+       ],
+       "answer": 1,
+       "explain": "分块让每块数据搬一次、在缓存里被用 T 次：总流量 $2N^3/T = 2 \\times 1024^3 / 32 = 67{,}108{,}864$ 字，是朴素版的 1/32。",
+       "origin": "review"
+      },
+      {
+       "id": "lec06-q3",
+       "type": "choice",
+       "prompt": "64 个线程各对自己的计数器 hits[tid] 做 100 万次自增（tid 为线程号），多个核共享缓存。计数器数组是 int hits[64]，相邻线程的计数器常落在同一缓存行。程序明显偏慢，perf 显示大量一致性流量。最可能的原因与对策是？",
+       "options": [
+        "锁竞争太狠：给每个线程配一把独立互斥锁",
+        "计数器溢出：把 int 换成 long long",
+        "伪共享：相邻计数器挤在同一缓存行、行在核间乒乓；把数组按 64 字节对齐/填充",
+        "分支预测失败：把自增改成查表"
+       ],
+       "answer": 2,
+       "explain": "各线程逻辑上互不共享，但相邻 int 挤在同一 64B 缓存行，每次写都作废别的核手里的行，行在核间乒乓——这就是伪共享（第 10 讲细讲协议本身）；按缓存行对齐或填充即可消除。加锁、换类型、查表都治不了这个病。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "pa2-task-system",
+     "kind": "assignment",
+     "title": "作业 2：任务系统与同步（站内 OJ）",
+     "periods": 6,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "Stanford CS149 官方作业（GFxCourses）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      },
+      {
+       "kind": "website",
+       "label": "官方作业起始代码仓库（GitHub stanford-cs149）",
+       "url": "https://github.com/stanford-cs149"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "第三部分：GPU 与数据并行",
+   "items": [
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：GPU 架构与 CUDA 编程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "第 7 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 7 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 5 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=5"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/06_gpuarch.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec07-q1",
+       "type": "choice",
+       "prompt": "一个 CUDA block 有 384 个线程。它会被划分成多少个 warp？",
+       "options": [
+        "13",
+        "12",
+        "6",
+        "24"
+       ],
+       "answer": 1,
+       "explain": "每 warp 32 线程：$\\lceil 384 / 32 \\rceil = 12$。384 恰好整除；若不能整除则向上取整，例如 100 线程的 block 有 4 个 warp。",
+       "origin": "review"
+      },
+      {
+       "id": "lec07-q2",
+       "type": "choice",
+       "prompt": "某 GPU 有 100 个 SM，每个 SM 最多同时驻留 48 个 warp。全 GPU 同时驻留的线程总数是多少？",
+       "options": [
+        "4,800",
+        "1,536",
+        "153,600",
+        "4,800,000"
+       ],
+       "answer": 2,
+       "explain": "$100 \\times 48 \\times 32 = 153{,}600$：SM 数 × 每 SM warp 数 × 每 warp 32 线程。这个驻留线程池就是 GPU 用来藏访存时延的本钱。",
+       "origin": "review"
+      },
+      {
+       "id": "lec07-q3",
+       "type": "choice",
+       "prompt": "一个 warp 内 32 个线程执行 if/else：16 个线程走 A 分支（耗时 $T_A$）、16 个走 B 分支（耗时 $T_B$）。这个 warp 花在分支上的时间约为？",
+       "options": [
+        "$\\max(T_A, T_B)$：两支并行，取较慢的一支",
+        "$T_A + T_B$：两支串行执行，各有一半线程被掩蔽",
+        "$(T_A + T_B)/2$：每支只做一半工作",
+        "$T_A \\times T_B$：发散有乘法惩罚"
+       ],
+       "answer": 1,
+       "explain": "warp 是锁步调度的最小单位，两支不能分头执行：先跑 A 支（走 B 的 16 线程掩蔽），再跑 B 支，总时间 $T_A + T_B$。分支发散的代价是相加——把分支条件安排成整个 warp 同走一支，是写 kernel 的基本功。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：数据并行思维",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "第 8 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 8 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 8 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec08-q1",
+       "type": "choice",
+       "prompt": "对 $N = 1024$ 个元素做 Hillis–Steele 递推 scan（步长每轮翻倍，每轮至多 $N$ 次加法）。共需多少步？按这个上界计，总工作量是多少次加法？",
+       "options": [
+        "10 步、1,023 次",
+        "10 步、10,240 次",
+        "1,024 步、1,023 次",
+        "5 步、5,120 次"
+       ],
+       "answer": 1,
+       "explain": "$\\log_2 1024 = 10$ 步；工作量上界 $N \\log_2 N = 1024 \\times 10 = 10{,}240$——步数极优，但工作量是串行版本（1,023 次加法）的 $\\log N$ 倍，这正是「用工作量换步数」。",
+       "origin": "review"
+      },
+      {
+       "id": "lec08-q2",
+       "type": "choice",
+       "prompt": "同样 $N = 1024$，改用 Blelloch 两阶段 scan（up-sweep + down-sweep）。总工作量约是多少次运算？",
+       "options": [
+        "约 10,240（与 Hillis–Steele 相同）",
+        "约 1,023（只剩 up-sweep）",
+        "约 2,046（即 2(N-1)）",
+        "约 1,048,576（平方级）"
+       ],
+       "answer": 2,
+       "explain": "up-sweep 折半求和共 $N - 1 = 1023$ 次，down-sweep 再 $N - 1$ 次，合计 $2(N-1) = 2046$，与串行同阶；步数则为 $2\\log_2 N = 20$ 步。这就是 Blelloch 的卖点：工作量 O(N)、步数 O(log N)。",
+       "origin": "review"
+      },
+      {
+       "id": "lec08-q3",
+       "type": "choice",
+       "prompt": "要把数组里所有正数紧凑地挪到结果前部并保持原相对顺序（compact），标准三步是？",
+       "options": [
+        "先 reduce 求总和，再 map 重排，最后 gather 取回",
+        "先 map 出 0/1 标志，再对标志做排他 scan 得目标下标，最后 scatter 搬运",
+        "按值排序后截断尾部，再 map",
+        "scatter 直接写，冲突时用原子加合并"
+       ],
+       "answer": 1,
+       "explain": "标志数组回答「谁留下」；对标志的排他 scan 给每个留下的元素算出「前面有几个留下的」，即目标下标；一次 scatter 归位。这三件套就是 compact，也是过滤、稀疏化、直方图整理的基本套路。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "pa3-data-parallel",
+     "kind": "assignment",
+     "title": "作业 3：数据并行算法（站内 OJ）",
+     "periods": 5,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "Stanford CS149 官方作业（GFxCourses）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      },
+      {
+       "kind": "website",
+       "label": "官方作业起始代码仓库（GitHub stanford-cs149）",
+       "url": "https://github.com/stanford-cs149"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "第四部分：分布式与存储层次",
+   "items": [
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：分布式计算：Spark",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "第 9 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 9 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 22 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=22"
+      }
+     ],
+     "links": [
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec09-q1",
+       "type": "choice",
+       "prompt": "下列 Spark 算子中，哪个产生宽依赖、必须 shuffle？",
+       "options": [
+        "map",
+        "filter",
+        "reduceByKey",
+        "flatMap"
+       ],
+       "answer": 2,
+       "explain": "map/filter/flatMap 的每个输出分区只依赖一个输入分区，属窄依赖、可流水线融合；reduceByKey 要把同 key 的数据物理聚到一处，输出分区依赖多个输入分区——宽依赖，stage 在这里切开。",
+       "origin": "review"
+      },
+      {
+       "id": "lec09-q2",
+       "type": "choice",
+       "prompt": "1 TB（$10^{12}$ 字节）输入日志摊在 100 台机器上，每台磁盘顺序读 100 MB/s。忽略网络与计算，仅把输入扫一遍大约需要多久？",
+       "options": [
+        "100 秒",
+        "10 秒",
+        "1,000 秒",
+        "10,000 秒"
+       ],
+       "answer": 0,
+       "explain": "聚合带宽 $100 \\times 100\\ \\text{MB/s} = 10^{10}\\ \\text{B/s}$，$10^{12} / 10^{10} = 100$ 秒；同一块盘单机扫则要 10,000 秒。并行读取是分布式系统买给你的第一份性能。",
+       "origin": "review"
+      },
+      {
+       "id": "lec09-q3",
+       "type": "choice",
+       "prompt": "某 executor 崩溃，丢失了它为 rddC = rddA.map(f).reduceByKey(g) 持有的 rddC 分区（rddA 直接来自 HDFS）。框架如何恢复？",
+       "options": [
+        "整个作业从头重跑，所有 stage 全部重算",
+        "必须从 checkpoint 恢复；没有 checkpoint，数据就永久丢失",
+        "从副本机器拉回该分区（Spark 默认对 RDD 数据做双副本存储）",
+        "沿 lineage 只重算丢失的分区：优先重读还活着的 shuffle 输出，不行再从 rddA 的对应分区重放窄链"
+       ],
+       "answer": 3,
+       "explain": "RDD 不可变且每步都是确定性函数，重算只需覆盖丢失的那一份：reduceByKey 的 map 端 shuffle 输出若还在，直接重读；连 shuffle 输出也丢了，才退回 HDFS 上 rddA 的对应分区、重放 map(f)。Spark 的容错靠重算，不靠 RDD 数据双副本（那是存储层的事）。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：缓存一致性",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "第 10 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 11 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 10、11 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=10"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/10_cachecoherence1.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec10-q1",
+       "type": "choice",
+       "prompt": "初始时变量 x 只在内存，核 P0、P1 的缓存都没有它（均为 I）。依次发生：① P0 读 x；② P0 写 x；③ P1 读 x。按 MSI 协议，③ 之后 P0 缓存中该行的状态是？",
+       "options": [
+        "M：P0 写过就一直独占",
+        "S：P1 读缺失时 P0 必须供数并从 M 降级",
+        "I：P1 的读把 P0 的行挤掉了",
+        "不确定：取决于总线仲裁顺序"
+       ],
+       "answer": 1,
+       "explain": "① BusRd，P0 为 S；② P0 写：发 BusUpgr 作废别人，升为 M；③ P1 读缺失发 BusRd，独占者 P0 必须把最新值交给总线并降级为 S（P1 也为 S）。任何一次别人的读都会把 M 打回 S——读共享、写独占。",
+       "origin": "review"
+      },
+      {
+       "id": "lec10-q2",
+       "type": "choice",
+       "prompt": "两个 4 字节 int 计数器挤在同一 64 字节缓存行，两个核分别自增 100 万（$2^{20}$）次。假设行的所有权每次自增都换手，整场下来该行在核间往返搬运的总字节约是？",
+       "options": [
+        "约 4 MiB（2^20 次 × 4 B）",
+        "约 64 MiB（2^20 次 × 64 B）",
+        "约 128 MiB（2^21 次 × 64 B）",
+        "0：两核写的是不同变量，不搬数据"
+       ],
+       "answer": 2,
+       "explain": "两核共 $2 \\times 2^{20} = 2^{21}$ 次自增，若每次都换手，行迁移约 $2^{21}$ 次、每次 64 B：$2^{21} \\times 64 = 134{,}217{,}728$ 字节 ≈ 128 MiB——而计数器自己的数据只有 8 字节。把两个计数器各自对齐到独立缓存行，迁移几乎归零。",
+       "origin": "review"
+      },
+      {
+       "id": "lec10-q3",
+       "type": "choice",
+       "prompt": "MESI 在 MSI 之上增加 Exclusive 状态的主要动机是？",
+       "options": [
+        "让两个核同时以 E 状态持有同一行，缩短握手",
+        "读入无人缓存的行时直接进 E，随后写 E→M 静默升级，省掉一次总线事务",
+        "把缓存行从 64 字节缩到 32 字节，省芯片面积",
+        "让写直达（write-through）缓存也能延迟传播"
+       ],
+       "answer": 1,
+       "explain": "MSI 里「读进来再写」要付两次总线流量：一次 BusRd 拿到 S，一次 BusUpgr 升到 M。MESI 发现全机无人缓存时直接给 E（独占且干净），随后写 E→M 静默升级、不发消息。对「搬进来马上改」的访问模式（初始化、tile 写入）省一次广播。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：内存一致性",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "第 11 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 12 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 13 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=13"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/13_consistency.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec11-q1",
+       "type": "choice",
+       "prompt": "线程 A 执行 `data = 42; flag = 1;`，线程 B 执行 `while (flag == 0) { } print(data);`（data、flag 初始为 0，均在共享内存）。在顺序一致性（SC）下，下列说法正确的是：",
+       "options": [
+        "只要 B 的循环退出（读到了 flag == 1），print 必然输出 42",
+        "B 可能输出 0，因为 coherence 不保证不同地址之间的顺序",
+        "SC 下没有任何可见性保证，必须加 fence 才能保证输出 42",
+        "B 的循环可能永不退出，因为 SC 下写可能永远不可见"
+       ],
+       "answer": 0,
+       "explain": "SC = 存在一个保留所有程序序的全局总序。A 的程序序给 W(data) < W(flag)，B 的程序序给 R(flag) < R(data)，B 读到 1 说明总序里 W(flag) < R(flag)；串起来 W(data) < W(flag) < R(flag) < R(data)，所以 B 一定读到 42。选项 B 描述的是弱序硬件上的真实风险，不是 SC 的性质；SC 下写最终必然全局可见。",
+       "origin": "review"
+      },
+      {
+       "id": "lec11-q2",
+       "type": "text",
+       "prompt": "线程 A 依次执行 $W(x)=1$、$W(y)=1$；线程 B 依次执行 $R(y)$、$R(x)$（x、y 初始为 0）。在 SC 下枚举所有合法执行，$(R(y), R(x))$ 的取值组合共有几种？",
+       "answer": [
+        "3",
+        "3 种",
+        "3种",
+        "三种"
+       ],
+       "explain": "两个线程各 2 个操作，合法交错共 C(4,2)=6 种；结果为 (1,1)、(0,1)（4 种交错）、(0,0)，去重共 3 种。(1,0) 不可能出现：R(y)=1 要求 W(y) 已先行，而 W(x) 又在 W(y) 之前（程序序），R(x) 在 R(y) 之后，故读到 y=1 时必然已能读到 x=1。6 种交错可用程序枚举验证。",
+       "origin": "review"
+      },
+      {
+       "id": "lec11-q3",
+       "type": "choice",
+       "prompt": "关于用 `volatile` 做跨线程同步，正确的说法是：",
+       "options": [
+        "volatile 只阻止编译器省略或重排该访问，不提供原子性、不生成硬件屏障，不能替代 atomic + 内存序",
+        "volatile 提供原子性与 acquire/release 语义，等价于 memory_order_seq_cst",
+        "给 data 和 flag 都加 volatile，生产者-消费者例子在 ARM 上也一定打印 42",
+        "volatile 会在 x86 上生成 LOCK 前缀，因此足以同步"
+       ],
+       "answer": 0,
+       "explain": "volatile 是对编译器的约束：访问不省略、不合并、按程序次序发出；它不管硬件重排、不管原子性、也不约束其他变量。跨线程同步必须用 std::atomic 并显式选内存序（acquire/release 或 seq_cst）。",
+       "origin": "review"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "第五部分：同步与异构",
+   "items": [
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：锁、细粒度同步与无锁编程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "第 12 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 13 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 16、17 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=16"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/16_synchronization.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec12-q1",
+       "type": "choice",
+       "prompt": "TAS 自旋锁在锁被持有期间每次迭代都执行 exchange；TTAS 改为先用普通 load 自旋、看到锁空闲才发起一次 exchange。TTAS 的核心收益是：",
+       "options": [
+        "自旋读在各核缓存中以共享态命中，不产生一致性流量，只在锁看起来空闲时才发起一次写请求",
+        "TTAS 彻底消除了所有场景下的总线事务",
+        "TTAS 保证 FIFO 公平、杜绝饿死",
+        "TTAS 缩短了临界区本身"
+       ],
+       "answer": 0,
+       "explain": "exchange 是写，每次都会争抢锁缓存行的独占权，N 个等锁核每秒广播 N 次以上无效化。普通 load 只把行保持为共享态、读命中本地缓存，没有流量；看到 0 才做一次真正的 exchange。TTAS 不保证公平（要票锁），释放瞬间的惊群仍在。",
+       "origin": "review"
+      },
+      {
+       "id": "lec12-q2",
+       "type": "text",
+       "prompt": "哈希表分 16 段、每段一把锁。4 个线程同时各发起一次访问，键均匀随机地落在 16 段之一（各线程独立）。4 个线程恰好两两落在不同段（互不争锁）的概率是多少？保留 4 位小数。",
+       "answer": [
+        "0.6665",
+        "0.667",
+        "66.65%",
+        "约 0.6665"
+       ],
+       "explain": "P = 16×15×14×13/16^4 = 43680/65536 ≈ 0.6665，约 2/3；分子是「依次取段、每次取到未被占的段」的选法数。反过来，仍有约 1/3 的概率至少两个线程落入同段争锁——分段锁减少但不消除竞争。",
+       "origin": "review"
+      },
+      {
+       "id": "lec12-q3",
+       "type": "choice",
+       "prompt": "无锁栈的 pop 中，线程 T1 读到 head = A、A->next = B 后被抢占；期间其他线程弹出 A 与 B 并释放内存，又压入一个恰好复用 A 地址的新节点。T1 醒来后 CAS(head, A, B) 成功，栈被破坏。这个问题及其常见缓解是：",
+       "options": [
+        "ABA 问题；用带版本号的 tagged pointer 或 hazard pointer 推迟释放",
+        "死锁问题；用全局锁排序解决",
+        "缓存一致性问题；用 MESI 协议解决",
+        "优先级反转；用优先级继承解决"
+       ],
+       "answer": 0,
+       "explain": "CAS 只比较值，地址释放后复用（A→B→A）会让它误判「没变过」，而 B 可能早已不在栈上。tagged pointer 把版本号与指针打包、每次结构变动版本加一；hazard pointer 让每个线程公布正在使用的指针，回收方等 hazard 全部翻页后再释放。两者都把「值相同」升级为「没被动过」。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：事务内存",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec13",
+       "title": "第 13 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 16、17 集（中英字幕，两段）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 18 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=18"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/18_transactionalmem.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec13-q1",
+       "type": "choice",
+       "prompt": "Intel TSX（RTM）中，硬件靠什么追踪事务的读集与写集？",
+       "options": [
+        "L1 数据缓存的状态位：读入共享态的行记入读集，拿到独占态的行记入写集，提交时在片上验证",
+        "一组专用片上 SRAM，完整记录所有读写地址，容量不受限制",
+        "由操作系统在内存里的软件数据结构记录",
+        "靠 TLB 的页表项标记"
+       ],
+       "answer": 0,
+       "explain": "TSX 复用 L1 D-cache：事务性 load 把行带入共享态并标记，store 升级为独占态并标记；xend 时验证这些行没被别人动过，通过即原子发布。读写集超 L1 容量、嵌套超限、缺页或中断都会中止——HTM 是 best-effort，必须带锁回退。",
+       "origin": "review"
+      },
+      {
+       "id": "lec13-q2",
+       "type": "text",
+       "prompt": "两个并发事务各自更新 4 个不同的共享账户，账户独立、均匀、等概率地从 100 个账户中选取。两个事务写集相交（发生冲突）的概率是多少？保留 4 位小数。",
+       "answer": [
+        "0.1528",
+        "0.153",
+        "15.28%"
+       ],
+       "explain": "P(冲突) = 1 − C(96,4)/C(100,4) = 1 − 3321960/3921225 ≈ 0.1528：第一个事务占了 4 个账户后，第二个事务须避开它们才不冲突。写集越大、地址池越小，冲突越频繁——这正是 TM 适合「小事务 + 低冲突」负载的算术原因。",
+       "origin": "review"
+      },
+      {
+       "id": "lec13-q3",
+       "type": "choice",
+       "prompt": "相比锁，事务内存最突出的结构性优点是：",
+       "options": [
+        "组合性：把两个各自线程安全的操作放进同一个原子块，无需了解内部实现即可原子地组合",
+        "事务永远比锁快",
+        "事务里可以做任意 I/O，锁不行",
+        "事务让机器不再需要缓存一致性协议"
+       ],
+       "answer": 0,
+       "explain": "锁的组合必须穿透抽象（得知道对方拿哪把锁），否则死锁或竞态；事务天然可组合——放进同一 atomic 块即可。事务不是处处更快（高冲突下重试浪费能量），不可回滚的 I/O 必须留在事务外，缓存一致性照样需要。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：异构并行与领域专用语言",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec14",
+       "title": "第 14 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 15、18 集（中英字幕，两段）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 19、20 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=19"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/20_dsl.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec14-q1",
+       "type": "choice",
+       "prompt": "Halide 的核心设计是「算法（算什么）与调度（怎么算）分离」。最能体现这一思想的是：",
+       "options": [
+        "同一份纯函数式图像流水线，一行算法不改，仅换 schedule（分块、向量化、并行、融合）就能得到数倍的性能差，且结果逐位一致",
+        "调度写死在编译器里，程序员只能改算法",
+        "调度必须手写汇编，与算法语言无关",
+        "改调度必然改变每个像素的定义"
+       ],
+       "answer": 0,
+       "explain": "图像流水线是稠密网格上的纯函数，这给了编译器重排的合法性；schedule 只改局部性、并行度与中间数据存放，不改每个像素的定义——所以同算法不同调度性能差数倍而结果不变。",
+       "origin": "review"
+      },
+      {
+       "id": "lec14-q2",
+       "type": "text",
+       "prompt": "动态能耗近似 $E = \\alpha C V^2$（α 活动因子、C 电容、V 电压）。其余不变，工作电压从 1.0 V 降到 0.7 V，单次开关的动态能耗变为原来的多少（比例）？保留 2 位小数。",
+       "answer": [
+        "0.49",
+        "0.49 倍",
+        "49%"
+       ],
+       "explain": "E ∝ V²，(0.7/1.0)² = 0.49。降压是能效最强的杠杆（平方关系），代价是电路变慢；专用单元再靠更小的 C（不取指不译码、数据通路更窄）与更少的翻转，把每操作能耗压低 1–2 个数量级。",
+       "origin": "review"
+      },
+      {
+       "id": "lec14-q3",
+       "type": "choice",
+       "prompt": "「暗硅（dark silicon）」指的是：",
+       "options": [
+        "功耗预算封顶后，晶体管多到无法同时全部全速通电，只能让一部分不点亮，或把多出的面积换成低功耗专用单元",
+        "制造缺陷导致芯片部分区域永久损坏",
+        "移动设备为省电自动调暗屏幕的策略",
+        "库存积压未售出的芯片"
+       ],
+       "answer": 0,
+       "explain": "登纳德缩放终结后，单位面积功耗不再随工艺自动下降；功耗墙封顶时，面积越大、可点亮比例越低。对策不是闲置而是换效益：用省下的面积放大量低功耗专用引擎（GPU、NPU、固定功能块）——这正是异构 SoC 的驱动力。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "pa4-graphs-shared",
+     "kind": "assignment",
+     "title": "作业 4：图计算与共享内存（站内 OJ）",
+     "periods": 6,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "Stanford CS149 官方作业（GFxCourses）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      },
+      {
+       "kind": "website",
+       "label": "官方作业起始代码仓库（GitHub stanford-cs149）",
+       "url": "https://github.com/stanford-cs149"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "第六部分：图计算与结课",
+   "items": [
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：图处理、访存与课程总结",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "第 15 讲讲义（站内整理稿）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CS149 2023 第 19 集（中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1du17YfE5G?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像 · 哔哩哔哩 CMU 15-418 2016 第 21 讲（中英字幕，同一主题的另一版本）",
+       "url": "https://www.bilibili.com/video/BV16k4y1z7z9?p=21"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "CMU 15-418 官方幻灯片（PDF，英文）",
+       "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/lectures/21_graphdsl.pdf"
+      },
+      {
+       "kind": "website",
+       "label": "CS149 官方课程页（本讲主题）",
+       "url": "https://gfxcourses.stanford.edu/cs149/fall21"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec15-q1",
+       "type": "choice",
+       "prompt": "图计算常用的 BSP（bulk synchronous parallel）模型中，超步（superstep）的正确描述是：",
+       "options": [
+        "一轮本地计算，结尾有全局栅栏；本轮发出的消息要到下一超步才对邻居可见",
+        "超步之间没有同步，消息随到随用",
+        "每个超步只处理一个顶点",
+        "超步长度由最快的线程决定"
+       ],
+       "answer": 0,
+       "explain": "BSP 把执行切成超步：每轮顶点读上轮消息、本地计算、发新消息，然后全局栅栏同步；消息下一轮才可见——每轮结果确定、可推理（层次同步 BFS 就是原型）。代价是栅栏等最慢者，负载不均被一轮轮放大。",
+       "origin": "review"
+      },
+      {
+       "id": "lec15-q2",
+       "type": "text",
+       "prompt": "把 10 个顶点、15 条边的无向图存成 CSR：offsets 数组有 |V|+1 个元素，那么 edges（邻居）数组有多少个元素？",
+       "answer": [
+        "30",
+        "30 个",
+        "2|E|=30"
+       ],
+       "explain": "无向图每条边 (u,v) 在 u、v 两行各存一次，edges 长度 = 2|E| = 30；offsets 长度 = |V|+1 = 11（每顶点一个起点，末尾再放总数）。CSR 把指针换成两个平铺数组：内存减半、邻居连续、预取友好，代价是动态改图要重建。",
+       "origin": "review"
+      },
+      {
+       "id": "lec15-q3",
+       "type": "choice",
+       "prompt": "DDR 时序参数取 tRP = 14、tRCD = 15、tCL = 14 个周期（忽略突发长度）。行命中与行冲突的访问延迟大约各是多少个周期？",
+       "options": [
+        "约 14 与约 43",
+        "约 29 与约 43",
+        "约 14 与约 29",
+        "约 43 与约 14"
+       ],
+       "answer": 0,
+       "explain": "行命中只需列选通 tCL ≈ 14；行冲突要先预充电 tRP、再激活 tRCD、再列选通 tCL，14+15+14 = 43，约为命中的 3 倍。图遍历的指针追逐几乎全是随机访问、又受依赖链限制无法掩盖延迟，所以是访存延迟受限的典型。",
+       "origin": "review"
+      }
+     ]
+    },
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课考核（限时测验）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ],
+ "titleEn": "Stanford CS149 / CMU 15-418: Parallel Computer Architecture and Programming"
 }

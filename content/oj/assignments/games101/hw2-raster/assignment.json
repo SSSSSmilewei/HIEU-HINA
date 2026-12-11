@@ -1,0 +1,200 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "games101",
+ "id": "hw2-raster",
+ "title": "作业 2：光栅化、插值与着色（对应官方作业 2、3）",
+ "semester": "sp20",
+ "language": "zh",
+ "source": "http://games-cn.org/forums/topic/allhw/",
+ "license": "题目改编自闫令琪 GAMES101 官方作业 2、作业 3（games-cn.org，课程 © 闫令琪与 GAMES 课程组）；站内判题改造（去图形界面、纯数学化） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "hw2",
+ "repoDir": "hw/hw2",
+ "intro": "对应官方作业 2（三角形的光栅化与 Z-Buffer）与作业 3（着色）：三角形内外测试、重心坐标插值、深度缓冲、Blinn-Phong 着色模型。官方作业用 OpenGL 画三角形；站内把光栅化循环逐像素化，直接在缓冲区上判题，C++ 真机判题，不需要任何图形库。\n\n判题按 $10^{-4}$ 容差比较浮点数（整数颜色按精确值比较）。官方完整作业见[官方作业总帖](http://games-cn.org/forums/topic/allhw/)。",
+ "problems": [
+  {
+   "id": "triangle-inside",
+   "title": "第 1 题：三角形内外测试",
+   "titleEn": "Task 1: Triangle Inside Test",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "easy",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "光栅化的核心判断（讲义第 5 讲）：判断一个点在不在三角形**内部（含边界）**。用叉积同侧法：对三条边 $P_0 P_1$、$P_1 P_2$、$P_2 P_0$，计算\n\n$$c_i = (P_{i+1} - P_i) \\times (P - P_i)\\ \\text{的 z 分量} = (x_{i+1} - x_i)(y - y_i) - (y_{i+1} - y_i)(x - x_i)$$\n\n三个 $c_i$ **全部 $\\ge -10^{-9}$** 或**全部 $\\le 10^{-9}$** 时在内部（顶点顺时针、逆时针都能判，边界算内部）。\n\n**输入**：第 1 行一个整数 $M$（三角形数）；接下来每个三角形：1 行三个顶点共 6 个数 $x_0\\ y_0\\ x_1\\ y_1\\ x_2\\ y_2$，然后 1 行查询数 $Q$，再 $Q$ 行每行 $p_x\\ p_y$。\n\n**输出**：对每个查询输出一行：在内部输出 `1`，否则输出 `0`。",
+   "statementEn": "The core test of rasterization (Lecture 5): decide whether a point lies inside a triangle **including its boundary**. Use the cross-product side test: for the three edges $P_0 P_1$, $P_1 P_2$, $P_2 P_0$ compute\n\n$$c_i = (P_{i+1} - P_i) \\times (P - P_i)\\ \\text{z component} = (x_{i+1} - x_i)(y - y_i) - (y_{i+1} - y_i)(x - x_i)$$\n\nThe point is inside when all three $c_i$ are $\\ge -10^{-9}$ **or** all $\\le 10^{-9}$ (this covers both vertex orientations; boundary counts as inside).\n\n**Input**: line 1 an integer $M$ (number of triangles); then per triangle: one line with the three vertices $x_0\\ y_0\\ x_1\\ y_1\\ x_2\\ y_2$, one line with the query count $Q$, then $Q$ lines of $p_x\\ p_y$.\n\n**Output**: one line per query: `1` if inside, `0` otherwise.",
+   "editable": [
+    "triangle-inside.cpp"
+   ],
+   "focus": {
+    "file": "triangle-inside.cpp",
+    "symbol": "inside_triangle"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "3\n0.00 0.00 4.00 0.00 0.00 4.00\n6\n1.00 1.00\n2.00 2.00\n3.00 3.00\n-0.10 -0.10\n2.00 0.50\n4.00 4.00\n0.00 0.00 0.00 4.00 4.00 0.00\n5\n1.00 1.00\n3.50 0.50\n0.00 4.00\n2.00 2.00\n5.00 0.00\n1.00 1.00 5.00 2.00 2.00 6.00\n4\n3.00 3.00\n1.50 1.50\n4.90 2.10\n0.00 0.00\n",
+      "output": "1\n1\n0\n0\n1\n0\n1\n1\n1\n1\n0\n1\n1\n1\n0\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "三边的方向是 P0→P1、P1→P2、P2→P0（首尾相接），别把第二条边写错。",
+    "「同号」要允许一个 1e-9 的容差；三个都非负或三个都非正才算内部，一正一负直接判外。",
+    "顶点按顺时针给的时候三个叉积全是负的——这正是要用『或』两种情况的原因。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：光栅化：三角形（讲义）",
+     "href": "/courses/games101/learn/lec05"
+    }
+   ],
+   "tags": [
+    "光栅化",
+    "叉积",
+    "内外测试"
+   ]
+  },
+  {
+   "id": "raster-zbuffer",
+   "title": "第 2 题：光栅化、重心坐标插值与 Z-Buffer",
+   "titleEn": "Task 2: Rasterization with Barycentric Interpolation and Z-Buffer",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "把官方作业 2 的光栅化循环完整实现一遍：屏幕 $W \\times H$ 个像素、三角形按输入顺序光栅化、逐像素深度测试。\n\n**逐像素规则**（与官方 `rasterize_triangle` 一致，判题按此）：\n\n1. 像素 $(x, y)$ 的采样点是**中心** $(x + 0.5,\\ y + 0.5)$，$x \\in [0, W)$、$y \\in [0, H)$。\n2. 采样点在三角形内（含边界，容差 $10^{-9}$，同侧法）才处理。\n3. **重心坐标** $\\alpha, \\beta, \\gamma$（满足 $P = \\alpha A + \\beta B + \\gamma C$、和为 1）插值深度与颜色：$z = \\alpha z_A + \\beta z_B + \\gamma z_C$，颜色逐通道同样插值。\n4. **深度测试**：初始深度 $-10^{30}$；仅当 $z$ **严格大于**当前深度时更新颜色与深度（相等不更新，即先到的三角形赢）。\n5. 颜色插值按浮点算，输出时四舍五入到整数并截断到 $[0, 255]$。\n\n**输入**：第 1 行 `W H T`；接下来 $T$ 个三角形，每个 3 行，每行 6 个数：顶点屏幕坐标 $x\\ y$、深度 $z$、颜色 $r\\ g\\ b$（颜色为 0–255 的数，深度可正可负）。\n\n**输出**：先输出颜色缓冲 $H$ 行（每行 $W$ 组 `r g b`），再输出深度缓冲 $H$ 行（每行 $W$ 个数，4 位小数）。**从未被任何三角形覆盖的像素**：颜色 `0 0 0`、深度输出 `-9999`。",
+   "statementEn": "Re-implement the full rasterization loop of the official Assignment 2: a $W \\times H$ screen, triangles rasterized in input order, per-pixel depth test.\n\n**Per-pixel rules** (matching `rasterize_triangle`):\n\n1. Pixel $(x, y)$ is sampled at its **center** $(x + 0.5, y + 0.5)$, $x \\in [0, W)$, $y \\in [0, H)$.\n2. Only process the pixel if the sample lies inside the triangle (boundary included, tolerance $10^{-9}$, side test).\n3. **Barycentric coordinates** $\\alpha, \\beta, \\gamma$ (with $P = \\alpha A + \\beta B + \\gamma C$, summing to 1) interpolate depth and color: $z = \\alpha z_A + \\beta z_B + \\gamma z_C$, colors per channel likewise.\n4. **Depth test**: initial depth $-10^{30}$; update color and depth only when $z$ is **strictly greater** than the stored depth (ties keep the earlier triangle).\n5. Colors are interpolated in floating point, then rounded to integers and clamped to $[0, 255]$ for output.\n\n**Input**: line 1 `W H T`; then $T$ triangles, 3 lines each with 6 numbers: vertex screen position $x\\ y$, depth $z$, and color $r\\ g\\ b$ (colors 0–255; depth of any sign).\n\n**Output**: the color buffer first ($H$ lines of $W$ triples `r g b`), then the depth buffer ($H$ lines of $W$ numbers, 4 decimals). **Pixels never covered by any triangle**: color `0 0 0`, depth `-9999`.",
+   "editable": [
+    "raster-zbuffer.cpp"
+   ],
+   "focus": {
+    "file": "raster-zbuffer.cpp",
+    "symbol": "barycentric"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "6 5 3\n0.00 0.00 5.00 255 0 0\n6.00 0.00 5.00 255 0 0\n3.00 5.00 5.00 255 0 0\n0.00 5.00 3.00 0 255 0\n6.00 5.00 3.00 0 255 0\n3.00 0.00 3.00 0 255 0\n1.00 1.00 9.00 0 0 255\n5.00 1.00 1.00 0 0 255\n3.00 4.00 5.00 0 0 255\n",
+      "output": "255 0 0 255 0 0 255 0 0 255 0 0 255 0 0 255 0 0\n0 0 0 0 0 255 0 0 255 255 0 0 255 0 0 0 0 0\n0 0 0 255 0 0 0 0 255 255 0 0 255 0 0 0 0 0\n0 0 0 0 255 0 255 0 0 255 0 0 0 255 0 0 0 0\n0 255 0 0 255 0 0 255 0 0 255 0 0 255 0 0 255 0\n5.0000 5.0000 5.0000 5.0000 5.0000 5.0000\n-9999 8.0000 6.0000 5.0000 5.0000 -9999\n-9999 5.0000 6.0000 5.0000 5.0000 -9999\n-9999 3.0000 5.0000 5.0000 3.0000 -9999\n3.0000 3.0000 3.0000 3.0000 3.0000 3.0000\n",
+      "hidden": false
+     },
+     {
+      "input": "4 4 1\n0.00 0.00 1.00 255 255 0\n4.00 0.00 1.00 255 255 0\n0.00 4.00 1.00 255 255 0\n",
+      "output": "255 255 0 255 255 0 255 255 0 255 255 0\n255 255 0 255 255 0 255 255 0 0 0 0\n255 255 0 255 255 0 0 0 0 0 0 0\n255 255 0 0 0 0 0 0 0 0 0 0\n1.0000 1.0000 1.0000 1.0000\n1.0000 1.0000 1.0000 -9999\n1.0000 1.0000 -9999 -9999\n1.0000 -9999 -9999 -9999\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "骨架里 inside 和 barycentric 已经分开：先判内外，再解重心坐标（用面积比或克莱姆法则，注意分母行列式）。",
+    "深度、颜色全部用 alpha/beta/gamma 插值；比较时「严格大于」才覆盖——这是 Z-Buffer 的语义，直接照规则写。",
+    "输出两段缓冲区：颜色行与深度行都要 W 列、H 行；没碰过的像素深度打 -9999（颜色 0 0 0），别和真实深度混淆。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 6 讲：光栅化：抗锯齿与深度缓冲（讲义）",
+     "href": "/courses/games101/learn/lec06"
+    },
+    {
+     "label": "第 9 讲：着色：重心坐标与插值（讲义）",
+     "href": "/courses/games101/learn/lec09"
+    }
+   ],
+   "tags": [
+    "光栅化",
+    "重心坐标",
+    "z-buffer"
+   ]
+  },
+  {
+   "id": "blinn-phong",
+   "title": "第 3 题：Blinn-Phong 着色计算",
+   "titleEn": "Task 3: Blinn-Phong Shading",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现 Blinn-Phong 反射模型（讲义第 7 讲；官方作业 3 的 `phong_fragment_shader` 去掉纹理与衰减）。对每个颜色通道 $c \\in \\{r, g, b\\}$：\n\n$$L_c = k_{a,c}\\, I_a + k_{d,c}\\, I \\max(0, \\vec{n} \\cdot \\vec{l}) + k_{s,c}\\, I \\max(0, \\vec{n} \\cdot \\vec{h})^{p}$$\n\n其中 $\\vec{n}$（法线）、$\\vec{l}$（光照方向）、$\\vec{v}$（观察方向）都是**单位向量**（输入保证），$\\vec{h} = (\\vec{l} + \\vec{v}) / |\\vec{l} + \\vec{v}|$ 是半程向量，$p$ 是高光指数。**不考虑距离衰减**（$r$ 视为常数）。\n\n**输入**：第 1 行一个整数 $M$；接下来 $M$ 行，每行 21 个数：$n_x\\ n_y\\ n_z$、$l_x\\ l_y\\ l_z$、$v_x\\ v_y\\ v_z$、$p$、$I$、$I_a$、$kd_r\\ kd_g\\ kd_b$、$ks_r\\ ks_g\\ ks_b$、$ka_r\\ ka_g\\ ka_b$。\n\n**输出**：$M$ 行，每行 3 个浮点数（4 位小数）：$L_r\\ L_g\\ L_b$。",
+   "statementEn": "Implement the Blinn-Phong reflection model (Lecture 7; the official Assignment 3 `phong_fragment_shader` without texture and attenuation). For each color channel $c \\in \\{r, g, b\\}$:\n\n$$L_c = k_{a,c}\\, I_a + k_{d,c}\\, I \\max(0, \\vec{n} \\cdot \\vec{l}) + k_{s,c}\\, I \\max(0, \\vec{n} \\cdot \\vec{h})^{p}$$\n\nwhere $\\vec{n}$ (normal), $\\vec{l}$ (light direction), $\\vec{v}$ (view direction) are **unit vectors** (guaranteed by the input), $\\vec{h} = (\\vec{l} + \\vec{v}) / |\\vec{l} + \\vec{v}|$ is the half-way vector, and $p$ the shininess exponent. **No distance attenuation** ($r$ treated as constant).\n\n**Input**: line 1 an integer $M$; then $M$ lines of 21 numbers each: $n_x\\ n_y\\ n_z$, $l_x\\ l_y\\ l_z$, $v_x\\ v_y\\ v_z$, $p$, $I$, $I_a$, $kd_r\\ kd_g\\ kd_b$, $ks_r\\ ks_g\\ ks_b$, $ka_r\\ ka_g\\ ka_b$.\n\n**Output**: $M$ lines of 3 floats (4 decimals): $L_r\\ L_g\\ L_b$.",
+   "editable": [
+    "blinn-phong.cpp"
+   ],
+   "focus": {
+    "file": "blinn-phong.cpp",
+    "symbol": "blinn_phong"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "3\n0.00 0.00 1.00 0.00 0.00 1.00 0.00 0.00 1.00 150.0 1.00 1.00 0.80 0.20 0.10 0.90 0.90 0.90 0.10 0.10 0.10\n0.00 0.00 1.00 0.00 1.00 1.00 0.00 0.00 1.00 8.0 2.00 0.50 0.50 0.50 0.50 0.30 0.30 0.30 0.00 0.00 0.00\n0.60 0.00 0.80 0.00 0.00 -1.00 0.00 0.00 1.00 60.0 1.50 0.20 0.20 0.60 0.90 0.80 0.80 0.80 0.05 0.05 0.05\n",
+      "output": "1.8000 1.2000 1.1000\n1.2458 1.2458 1.2458\n0.0100 0.0100 0.0100\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先算两个点积：n·l 和 n·h（h 要先单位化 l+v），各套一层 max(0, ·)。",
+    "高光项的指数 p 用 pow(·, p)；环境光项与方向无关，直接 ka·ia。",
+    "三个通道共用同一套系数相乘，只是 ka/kd/ks 换成各自的分量。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 7 讲：着色：Blinn-Phong（讲义）",
+     "href": "/courses/games101/learn/lec07"
+    }
+   ],
+   "tags": [
+    "着色",
+    "Blinn-Phong",
+    "光照"
+   ]
+  }
+ ]
+}

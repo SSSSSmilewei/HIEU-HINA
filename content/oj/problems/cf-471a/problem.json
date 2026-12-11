@@ -1,0 +1,223 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-471a",
+  "title": "MUH and Sticks",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/471/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n圣彼得堡动物园的两只北极熊 Menshykov 和 Uslada 以及基辅动物园的大象 Horace 得到了六根棍子来玩耍，并考察这些动物的创造力。Menshykov、Uslada 和 Horace 决定用这些棍子拼出“大象”或“熊”。他们拼动物的方法如下：\n\n- 四根棍子代表动物的腿，这四根棍子的长度必须相等。\n- 剩下两根棍子分别代表动物的头和身体。对于熊来说，头部的棍子长度必须比身体的棍子短。而对于大象，头部的棍子长度必须和身体的棍子一样长，因为大象有长鼻子。注意，腿部棍子与头和身体棍子的长度关系没有限制。\n\n你的任务是判断用给定的六根棍子能拼成哪种动物。动物园管理员希望游戏结束后能收回这些棍子，所以它们绝不能被折断，连熊都明白这一点。\n\n### 输入格式\n\n输入为六根棍子的长度。\n\n### 输出格式\n\n如果可以拼成熊，输出 Bear（不带引号）；如果可以拼成大象，输出 Elephant（不带引号）；如果两者都拼不出来，输出 Alien（不带引号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 2 5 4 4 4\n\n输出：\nBear\n```\n\n**样例 2**\n\n```text\n输入：\n4 4 5 4 4 5\n\n输出：\nElephant\n```\n\n**样例 3**\n\n```text\n输入：\n1 2 3 4 5 6\n\n输出：\nAlien\n```\n\n### 说明/提示\n\n如果你缺乏创意，可以参考下图，它展示了前两个样例如何拼成熊和大象。长度为 $2$ 的棍子为红色，长度为 $4$ 的棍子为绿色，长度为 $5$ 的棍子为蓝色。\n\n![](/oj/assets/cf-471a/f434e6ea2945.png)\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 2 5 4 4 4",
+        "output": "Bear",
+        "hidden": false
+      },
+      {
+        "input": "4 4 5 4 4 5",
+        "output": "Elephant",
+        "hidden": false
+      },
+      {
+        "input": "1 2 3 4 5 6",
+        "output": "Alien",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Two polar bears Menshykov and Uslada from the St.Petersburg zoo and elephant Horace from the Kiev zoo got six sticks to play with and assess the animals' creativity. Menshykov, Uslada and Horace decided to make either an elephant or a bear from those sticks. They can make an animal from sticks in the following way:\n\n- Four sticks represent the animal's legs, these sticks should have the same length.\n- Two remaining sticks represent the animal's head and body. The bear's head stick must be shorter than the body stick. The elephant, however, has a long trunk, so his head stick must be as long as the body stick. Note that there are no limits on the relations between the leg sticks and the head and body sticks.\n\nYour task is to find out which animal can be made from the given stick set. The zoo keeper wants the sticks back after the game, so they must never be broken, even bears understand it.\n\n### Input\n\nThe single line contains six space-separated integers li (1 ≤ li ≤ 9) — the lengths of the six sticks. It is guaranteed that the input is such that you cannot make both animals from the sticks.\n\n### Output\n\nIf you can make a bear from the given set, print string \"Bear\" (without the quotes). If you can make an elephant, print string \"Elephant\" (wıthout the quotes). If you can make neither a bear nor an elephant, print string \"Alien\" (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 2 5 4 4 4\n\nOutput:\nBear\n```\n\n**Example 2**\n\n```text\nInput:\n4 4 5 4 4 5\n\nOutput:\nElephant\n```\n\n**Example 3**\n\n```text\nInput:\n1 2 3 4 5 6\n\nOutput:\nAlien\n```\n\n### Note\n\nIf you're out of creative ideas, see instructions below which show how to make a bear and an elephant in the first two samples. The stick of length 2 is in red, the sticks of length 4 are in green, the sticks of length 5 are in blue.\n"
+}

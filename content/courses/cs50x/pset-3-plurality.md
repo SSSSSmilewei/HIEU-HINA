@@ -1,5 +1,7 @@
 # Plurality
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 要解决的问题
 
 选举的形式五花八门。在英国，[首相](https://www.parliament.uk/education/about-your-parliament/general-elections/)由君主正式任命，君主通常会选择在下议院赢得最多席位的政党的领袖。美国则采用多步骤的[选举人团](https://www.archives.gov/federal-register/electoral-college/about.html)制度：公民投票决定各州如何分配选举人，再由选举人选出总统。

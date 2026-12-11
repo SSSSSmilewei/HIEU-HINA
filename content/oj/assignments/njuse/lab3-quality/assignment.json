@@ -1,0 +1,206 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuse",
+ "id": "lab3-quality",
+ "title": "软件质量保障（覆盖率、差分测试与评测指标）",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/GSE/2026/",
+ "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+ "item": "lab3",
+ "repoDir": "lab/lab3-quality",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "coverage",
+   "title": "coverage：语句与分支覆盖率统计",
+   "titleEn": "coverage: statement and branch coverage",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n「这个测试集覆盖了多少代码？」是软件质量保障的第一个可量化问题。语句覆盖回答「哪些行没被执行过」，分支覆盖进一步回答「每个 if 的两条路是否都走过」。覆盖率引导的测试与模糊测试都建立在这个度量上。本实验（改编自南京大学《生成式软件工程》2026 秋「软件质量保障」讲与 Lab3「蒸馏你自己」）要求你实现覆盖率统计的核心计算。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：\n\n```json\n{\"lines\": <总行数 N>,\n \"traces\": [[<执行过的行号>, ...], ...],\n \"branches\": [{\"id\": <分支号>, \"taken\": true/false}, ...]}\n```\n\n行号是 1..N 的整数；每条 trace 是一次测试执行经过的行号序列（可能重复）；branches 的 taken 表示该分支是否被走过。输出（每行一项）：\n\n- `line-coverage <pct>%`：所有 trace 的并集覆盖的**不同**行数 ÷ N，百分比向下取整；\n- `uncovered: <行号列表>`：未被任何 trace 覆盖的行号，升序、逗号+空格分隔；没有未覆盖行输出 `uncovered: none`；\n- `branch-coverage <pct>%`：taken 为 true 的分支数 ÷ 分支总数，同样向下取整；分支总数为 0 时输出 `branch-coverage none`；\n- `trace <i> <pct>%`：第 i 条 trace（从 1 计数）单独覆盖的不同行数 ÷ N。\n\n## 输入格式\n\n如上 JSON；N ≤ 10000，trace ≤ 100 条、每条 ≤ 5000 个行号，分支 ≤ 1000。\n\n## 输出格式\n\n按上面顺序输出各统计行。\n\n## 样例\n\n输入：\n\n```json\n{\"lines\": 10, \"traces\": [[1, 2, 3, 2], [1, 2, 5, 6]], \"branches\": [{\"id\": 1, \"taken\": true}, {\"id\": 2, \"taken\": false}, {\"id\": 3, \"taken\": true}]}\n```\n\n输出：\n\n```text\nline-coverage 50%\nuncovered: 4, 7, 8, 9, 10\nbranch-coverage 66%\ntrace 1 30%\ntrace 2 40%\n```\n\n（并集 {1, 2, 3, 5, 6} 共 5 行 → 50%；trace 1 覆盖 {1, 2, 3} → 30%，trace 2 覆盖 {1, 2, 5, 6} → 40%；分支 2/3 → 66%。）\n\n## 说明与提示\n\n- 用集合（set）算并集与差集最直接；注意「不同行」——trace 内的重复行只算一次；\n- 百分比一律向下取整（`//` 整数除法），别用 round；\n- 现实工具（gcov/coverage.py）按字节码/基本块统计，口径更细——本题把口径简化到行号与布尔分支，正好对应讲义里的理想化模型。\n\n## 数据范围与约束\n\n- 如输入格式；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\n\"How much of the code does this test suite cover?\" is the first quantifiable question of software quality assurance. Statement coverage answers \"which lines never executed\"; branch coverage goes further and asks \"did every if take both paths\". Coverage-guided testing and fuzzing are both built on this metric. This problem (adapted from the \"Software Quality Assurance\" lecture and Lab 3 \"Distill Yourself\" of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to implement the core computation of coverage statistics.\n\n## Task\n\nRead a JSON object from standard input:\n\n```json\n{\"lines\": <total number of lines N>,\n \"traces\": [[<executed line numbers>, ...], ...],\n \"branches\": [{\"id\": <branch id>, \"taken\": true/false}, ...]}\n```\n\nLine numbers are integers in 1..N; each trace is the sequence of lines a test execution passed through (repetitions allowed); a branch's `taken` marks whether that branch was exercised. Print (one item per line):\n\n- `line-coverage <pct>%`: the number of **distinct** lines covered by the union of all traces ÷ N, percentage floored;\n- `uncovered: <list>`: line numbers covered by no trace, ascending, comma+space separated; if none, print `uncovered: none`;\n- `branch-coverage <pct>%`: branches with taken = true ÷ total branches, likewise floored; with zero branches print `branch-coverage none`;\n- `trace <i> <pct>%`: the distinct lines covered by trace i alone (counting from 1) ÷ N.\n\n## Input\n\nThe JSON above; N ≤ 10000, at most 100 traces with at most 5000 line numbers each, at most 1000 branches.\n\n## Output\n\nThe statistic lines in the order above.\n\n## Examples\n\nInput:\n\n```json\n{\"lines\": 10, \"traces\": [[1, 2, 3, 2], [1, 2, 5, 6]], \"branches\": [{\"id\": 1, \"taken\": true}, {\"id\": 2, \"taken\": false}, {\"id\": 3, \"taken\": true}]}\n```\n\nOutput:\n\n```text\nline-coverage 50%\nuncovered: 4, 7, 8, 9, 10\nbranch-coverage 66%\ntrace 1 30%\ntrace 2 40%\n```\n\n(The union {1, 2, 3, 5, 6} has 5 lines → 50%; trace 1 covers {1, 2, 3} → 30%, trace 2 covers {1, 2, 5, 6} → 40%; branches 2/3 → 66%.)\n\n## Notes\n\n- Sets make union and difference direct; mind \"distinct lines\" — a repeated line inside one trace counts once;\n- Floor all percentages with integer division (`//`), never round;\n- Real tools (gcov/coverage.py) count bytecode or basic blocks with finer granularity — this problem simplifies the metric to lines and boolean branches, matching the idealized model in the lecture.\n\n## Constraints\n\n- As in the input format; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"lines\": 10, \"traces\": [[1, 2, 3, 2], [1, 2, 5, 6]], \"branches\": [{\"id\": 1, \"taken\": true}, {\"id\": 2, \"taken\": false}, {\"id\": 3, \"taken\": true}]}",
+      "output": "line-coverage 50%\nuncovered: 4, 7, 8, 9, 10\nbranch-coverage 66%\ntrace 1 30%\ntrace 2 40%\n"
+     },
+     {
+      "input": "{\"lines\": 5, \"traces\": [[1, 2, 3, 4, 5]], \"branches\": []}",
+      "output": "line-coverage 100%\nuncovered: none\nbranch-coverage none\ntrace 1 100%\n"
+     },
+     {
+      "input": "{\"lines\": 8, \"traces\": [], \"branches\": [{\"id\": 1, \"taken\": false}]}",
+      "output": "line-coverage 0%\nuncovered: 1, 2, 3, 4, 5, 6, 7, 8\nbranch-coverage 0%\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 11 讲：软件质量保障（一）（站内讲义）",
+     "href": "/courses/njuse/learn/lec11"
+    }
+   ],
+   "hints": [
+    "每条 trace 建一个 set；并集用 set().union。",
+    "百分比全部向下取整（//），输出顺序见题面。",
+    "branches 为空时 branch-coverage none；uncovered 无则 none。"
+   ],
+   "tags": [
+    "覆盖率",
+    "测试"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "diff-fuzz",
+   "title": "diff-fuzz：差分测试与语料库最小化",
+   "titleEn": "diff-fuzz: differential testing and corpus minimization",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n两个可靠的质量保障手段合在一起：**差分测试**（同一输入喂给两个实现，输出不一致就抓到 bug——编译器、数据库这类「正确性难判」的系统最依赖它）与**覆盖率引导的语料库最小化**（fuzzing 的语料库只保留能带来新覆盖的输入，去掉冗余，这正是 AFL 系工具的日常）。本实验（改编自南京大学《生成式软件工程》2026 秋「软件质量保障」与「软件分析工具」讲）把这两个计算浓缩成一道题。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：\n\n```json\n{\"differential\": {\"a\": [<输出串>, ...], \"b\": [<输出串>, ...]},\n \"minimize\": {\"corpus\": [{\"id\": <标识>, \"branches\": [<分支号>, ...]}, ...]}}\n```\n\n输出三行：\n\n1. `diff <i>`：a 与 b 逐位置比较，第一个不相等位置的下标（**从 1 计数**）；完全一致输出 `diff same`；两个数组长度不等时，较长者的多出部分视为与「空缺」不等——即在第一个越界位置报告差异，长度也相等且逐位相等才算 same；\n2. `kept <id1, id2, ...>`：对 corpus 按**输入顺序**做一遍贪心——每个输入若带来「已覆盖分支集合」的新增分支就保留，否则丢弃；输出被保留的 id，逗号+空格分隔；全被丢弃输出 `kept none`；\n3. `branches <n>`：贪心结束后已覆盖分支的总数（不同分支号计数）。\n\n## 输入格式\n\n如上 JSON；a、b 各 ≤ 10000 项、元素是字符串；corpus ≤ 1000 项、每项 ≤ 100 个分支号。\n\n## 输出格式\n\n三行，如上。\n\n## 样例\n\n输入：\n\n```json\n{\"differential\": {\"a\": [\"ok\", \"ok\", \"ok\"], \"b\": [\"ok\", \"FAIL\", \"ok\"]},\n \"minimize\": {\"corpus\": [{\"id\": 1, \"branches\": [1, 2]}, {\"id\": 2, \"branches\": [2, 3]}, {\"id\": 3, \"branches\": [3, 4]}, {\"id\": 4, \"branches\": [1, 2, 3, 4]}]}}\n```\n\n差分：位置 2 不等 → `diff 2`。贪心：id 1 带来 {1,2} 保留；id 2 新增 {3} 保留；id 3 新增 {4} 保留；id 4 无新增丢弃。输出：\n\n```text\ndiff 2\nkept 1, 2, 3\nbranches 4\n```\n\n## 说明与提示\n\n- 差分比较用 `zip` 小心越界——先比公共长度，再处理长短不齐的尾部；\n- 贪心的「新增」用集合差判断：`set(branches) - covered` 非空才保留；\n- 现实里的 fuzzer 还要变异、调度、去重种子——本题只保留「覆盖率反馈」这一最核心的环节，完整图景见讲义与 AFL 论文。\n\n## 数据范围与约束\n\n- 如输入格式；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nTwo dependable quality-assurance techniques combined: **differential testing** (feed the same input to two implementations; a mismatch is a caught bug — the mainstay for systems whose correctness is hard to judge, like compilers and databases) and **coverage-guided corpus minimization** (a fuzzing corpus keeps only the inputs that add new coverage — the daily routine of AFL-family tools). This problem (adapted from the \"Software Quality Assurance\" and \"Software Analysis Tools\" lectures of Nanjing University's Generative Software Engineering course, Fall 2026) distills both computations into one task.\n\n## Task\n\nRead a JSON object from standard input:\n\n```json\n{\"differential\": {\"a\": [<output strings>, ...], \"b\": [<output strings>, ...]},\n \"minimize\": {\"corpus\": [{\"id\": <identifier>, \"branches\": [<branch ids>, ...]}, ...]}}\n```\n\nPrint three lines:\n\n1. `diff <i>`: compare a and b position by position and report the 1-based index of the first mismatch; if they agree everywhere print `diff same`; when lengths differ, the longer one's extra tail counts as mismatching an \"absent\" value — report the first out-of-range position as the mismatch; only equal lengths with all positions equal count as same;\n2. `kept <id1, id2, ...>`: one greedy pass over the corpus **in input order** — keep an input if it adds branches not yet in the covered set, discard otherwise; print kept ids comma+space separated; if all are discarded print `kept none`;\n3. `branches <n>`: the total number of distinct covered branch ids after the greedy pass.\n\n## Input\n\nThe JSON above; a and b each ≤ 10000 string elements; corpus ≤ 1000 items with ≤ 100 branch ids each.\n\n## Output\n\nThree lines as above.\n\n## Examples\n\nInput:\n\n```json\n{\"differential\": {\"a\": [\"ok\", \"ok\", \"ok\"], \"b\": [\"ok\", \"FAIL\", \"ok\"]},\n \"minimize\": {\"corpus\": [{\"id\": 1, \"branches\": [1, 2]}, {\"id\": 2, \"branches\": [2, 3]}, {\"id\": 3, \"branches\": [3, 4]}, {\"id\": 4, \"branches\": [1, 2, 3, 4]}]}}\n```\n\nDifferential: position 2 mismatches → `diff 2`. Greedy: id 1 adds {1,2}, keep; id 2 adds {3}, keep; id 3 adds {4}, keep; id 4 adds nothing, discard. Output:\n\n```text\ndiff 2\nkept 1, 2, 3\nbranches 4\n```\n\n## Notes\n\n- Mind the boundary when comparing with `zip` — compare the common length first, then handle the uneven tail;\n- The greedy \"adds something\" test is a set difference: keep only when `set(branches) - covered` is non-empty;\n- Real fuzzers also mutate, schedule, and deduplicate seeds — this problem keeps only the \"coverage feedback\" core; the full picture is in the lecture and the AFL paper.\n\n## Constraints\n\n- As in the input format; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"differential\": {\"a\": [\"ok\", \"ok\", \"ok\"], \"b\": [\"ok\", \"FAIL\", \"ok\"]}, \"minimize\": {\"corpus\": [{\"id\": 1, \"branches\": [1, 2]}, {\"id\": 2, \"branches\": [2, 3]}, {\"id\": 3, \"branches\": [3, 4]}, {\"id\": 4, \"branches\": [1, 2, 3, 4]}]}}",
+      "output": "diff 2\nkept 1, 2, 3\nbranches 4\n"
+     },
+     {
+      "input": "{\"differential\": {\"a\": [\"x\"], \"b\": [\"x\", \"y\"]}, \"minimize\": {\"corpus\": []}}",
+      "output": "diff 2\nkept none\nbranches 0\n"
+     },
+     {
+      "input": "{\"differential\": {\"a\": [], \"b\": []}, \"minimize\": {\"corpus\": [{\"id\": 9, \"branches\": [7]}]}}",
+      "output": "diff same\nkept 9\nbranches 1\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 12 讲：软件质量保障（二）（站内讲义）",
+     "href": "/courses/njuse/learn/lec12"
+    }
+   ],
+   "hints": [
+    "差分先比公共长度，再看长尾——第一个越界位置就是差异位置。",
+    "贪心用集合差判断「新增」，按输入顺序一遍过。",
+    "kept 为空输出 none，别输出空行。"
+   ],
+   "tags": [
+    "差分测试",
+    "模糊测试"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "eval-metrics",
+   "title": "eval-metrics：混淆矩阵与精确率/召回率/F1",
+   "titleEn": "eval-metrics: confusion matrix, precision/recall/F1",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n评测任何「检测器」（bug 预测、垃圾邮件分类、AI 判卷）都要先算混淆矩阵，再由它导出精确率、召回率、F1。大模型时代的「评测框架」（eval harness）本质上是这套指标工程加上数据集管理。本实验（改编自南京大学《生成式软件工程》2026 秋「软件质量保障」讲与 Lab3「蒸馏你自己」）要求你从一份预测报告计算出全部核心指标。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：\n\n```json\n{\"positive\": \"<正类标签>\", \"items\": [{\"label\": \"<真实标签>\", \"pred\": \"<预测标签>\"}, ...]}\n```\n\n对每一项：真实标签 == 正类 且预测 == 正类 → TP；真实 != 正类 且预测 == 正类 → FP；真实 == 正类 且预测 != 正类 → FN；其余（真实 != 正类 且预测 != 正类）→ TN。输出：\n\n- `tp <n> fp <n> fn <n> tn <n>`：四个计数；\n- `precision <x>`：TP/(TP+FP)，保留 4 位小数（Python `f\"{v:.4f}\"`）；分母为 0 输出 `precision none`；\n- `recall <x>`：TP/(TP+FN)，同样规则；\n- `f1 <x>`：2PR/(P+R)；P 或 R 为 none、或 P+R 为 0 时输出 `f1 none`；\n- `accuracy <x>`：(TP+TN)/总数，4 位小数（总数 ≥ 1 保证分母非零）。\n\n## 输入格式\n\n如上 JSON；items ≤ 10000，标签是不含空白的字符串。\n\n## 输出格式\n\n五行，如上。\n\n## 样例\n\n输入：\n\n```json\n{\"positive\": \"spam\", \"items\": [{\"label\": \"spam\", \"pred\": \"spam\"}, {\"label\": \"spam\", \"pred\": \"ham\"}, {\"label\": \"ham\", \"pred\": \"spam\"}, {\"label\": \"ham\", \"pred\": \"ham\"}, {\"label\": \"spam\", \"pred\": \"spam\"}]}\n```\n\nTP=2（第 1、5 项）、FP=1（第 3 项）、FN=1（第 2 项）、TN=1（第 4 项）。precision = 2/3 = 0.6667，recall = 2/3 = 0.6667，f1 = 2×(2/3×2/3)/(4/3) = 0.6667，accuracy = 3/5 = 0.6000。输出：\n\n```text\ntp 2 fp 1 fn 1 tn 1\nprecision 0.6667\nrecall 0.6667\nf1 0.6667\naccuracy 0.6000\n```\n\n## 说明与提示\n\n- 「保留 4 位小数」用 Python 的 `f\"{v:.4f}\"`（四舍五入按 Python format 语义），判题逐字节比对——别自己实现舍入；\n- none 的判定顺序：先算四个计数，再依次判 precision、recall、f1、accuracy 的分母；\n- 想一想：为什么垃圾邮件过滤器更在意 precision 而癌症筛查更在意 recall？指标的选择本身是工程决策——这正是「蒸馏你自己」想让你内化的判断力。\n\n## 数据范围与约束\n\n- items ≤ 10000；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nEvaluating any \"detector\" (bug prediction, spam classification, AI grading) starts with the confusion matrix, from which precision, recall, and F1 derive. An \"eval harness\" in the LLM era is essentially this metrics engineering plus dataset management. This problem (adapted from the \"Software Quality Assurance\" lecture and Lab 3 \"Distill Yourself\" of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to compute all the core metrics from a prediction report.\n\n## Task\n\nRead a JSON object from standard input:\n\n```json\n{\"positive\": \"<positive class label>\", \"items\": [{\"label\": \"<true label>\", \"pred\": \"<predicted label>\"}, ...]}\n```\n\nFor each item: true == positive and pred == positive → TP; true != positive and pred == positive → FP; true == positive and pred != positive → FN; the rest (true != positive and pred != positive) → TN. Print:\n\n- `tp <n> fp <n> fn <n> tn <n>`: the four counts;\n- `precision <x>`: TP/(TP+FP) with 4 decimal places (Python `f\"{v:.4f}\"`); with zero denominator print `precision none`;\n- `recall <x>`: TP/(TP+FN), same rules;\n- `f1 <x>`: 2PR/(P+R); if P or R is none, or P+R is 0, print `f1 none`;\n- `accuracy <x>`: (TP+TN)/total with 4 decimals (the total is ≥ 1, so the denominator never vanishes).\n\n## Input\n\nThe JSON above; items ≤ 10000; labels are whitespace-free strings.\n\n## Output\n\nFive lines as above.\n\n## Examples\n\nInput:\n\n```json\n{\"positive\": \"spam\", \"items\": [{\"label\": \"spam\", \"pred\": \"spam\"}, {\"label\": \"spam\", \"pred\": \"ham\"}, {\"label\": \"ham\", \"pred\": \"spam\"}, {\"label\": \"ham\", \"pred\": \"ham\"}, {\"label\": \"spam\", \"pred\": \"spam\"}]}\n```\n\nTP=2 (items 1 and 5), FP=1 (item 3), FN=1 (item 2), TN=1 (item 4). precision = 2/3 = 0.6667, recall = 2/3 = 0.6667, f1 = 2×(2/3×2/3)/(4/3) = 0.6667, accuracy = 3/5 = 0.6000. Output:\n\n```text\ntp 2 fp 1 fn 1 tn 1\nprecision 0.6667\nrecall 0.6667\nf1 0.6667\naccuracy 0.6000\n```\n\n## Notes\n\n- \"4 decimal places\" means Python's `f\"{v:.4f}\"` (rounding per Python format semantics); judging is byte-for-byte — do not implement your own rounding;\n- Order of the none checks: compute the four counts first, then the denominators of precision, recall, f1, and accuracy in turn;\n- Worth pondering: why does a spam filter care more about precision while cancer screening cares more about recall? Choosing the metric is itself an engineering decision — exactly the judgment \"Distill Yourself\" wants you to internalize.\n\n## Constraints\n\n- items ≤ 10000; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"positive\": \"spam\", \"items\": [{\"label\": \"spam\", \"pred\": \"spam\"}, {\"label\": \"spam\", \"pred\": \"ham\"}, {\"label\": \"ham\", \"pred\": \"spam\"}, {\"label\": \"ham\", \"pred\": \"ham\"}, {\"label\": \"spam\", \"pred\": \"spam\"}]}",
+      "output": "tp 2 fp 1 fn 1 tn 1\nprecision 0.6667\nrecall 0.6667\nf1 0.6667\naccuracy 0.6000\n"
+     },
+     {
+      "input": "{\"positive\": \"bug\", \"items\": [{\"label\": \"bug\", \"pred\": \"bug\"}, {\"label\": \"clean\", \"pred\": \"clean\"}]}",
+      "output": "tp 1 fp 0 fn 0 tn 1\nprecision 1.0000\nrecall 1.0000\nf1 1.0000\naccuracy 1.0000\n"
+     },
+     {
+      "input": "{\"positive\": \"pos\", \"items\": [{\"label\": \"neg\", \"pred\": \"neg\"}, {\"label\": \"neg\", \"pred\": \"neg\"}]}",
+      "output": "tp 0 fp 0 fn 0 tn 2\nprecision none\nrecall none\nf1 none\naccuracy 1.0000\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 13 讲：软件分析工具（站内讲义）",
+     "href": "/courses/njuse/learn/lec13"
+    }
+   ],
+   "hints": [
+    "四个计数一次遍历；先判 TP 再判 FP/FN/TN。",
+    "分母为 0 输出 none；格式化一律 f\"{v:.4f}\"。",
+    "f1 只有 P、R 都有定义且 P+R>0 才有值。"
+   ],
+   "tags": [
+    "评测",
+    "指标"
+   ]
+  }
+ ]
+}

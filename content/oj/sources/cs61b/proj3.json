@@ -1,0 +1,28 @@
+{
+ "title": "小项目 3：渗流（Percolation）",
+ "intro": "官方小项目 3（Project 3: Percolation，UC Berkeley CS61B 2026 春季）用并查集建模「渗流」：N×N 网格上的格子依次打开，问系统何时从顶行连通到底行。这个作业源自普林斯顿 Sedgewick 与 Wayne 的经典题目。\n\n站内收一道题：Task 1 的 Percolation 本体，用骨架里的官方测试 `PercolationTest`（basicTest、oneByOneTest 两个真用例；第三个 yourFirstTestHere 是官方留给你自写测试的模板，站内不判）。\n\n**站内没收录的部分**：\n\n- Task 2「Backwash」（回渗）：官方 Gradescope 有判回渗的测试，但**骨架里没有**对应本地测试，站内拿不到判据，暂不单独成题（解法和坑写进了题面提示）；\n- Task 3（蒙特卡洛估计渗流阈值）、Task 4（运行时间实验）：官方标注 Ungraded，不收；\n- Gradescope 的 Randomized（40%）与 Timing（20%）测试：官方声明本地不提供全部测试（*not all tests will be provided locally*），这两套站内也没有，只判骨架自带的用例。\n\n两个官方硬性要求：必须用 `WeightedQuickUnionUF`（不许自己重写并查集）；越界与 N ≤ 0 要抛异常。官方还限制 24 小时内只能向 Gradescope 提交 4 次——站内没有这个限制。",
+ "problems": [
+  {
+   "id": "percolation",
+   "title": "Task 1：实现 Percolation",
+   "titleEn": "Task 1: Percolation",
+   "statement": "在 `src/Percolation.java` 里实现渗流系统的 API：\n\n- `Percolation(int N)`：建 N×N 全阻塞网格；N ≤ 0 抛 `IllegalArgumentException`；\n- `open(int row, int col)`：打开格子（已开则不重复计）；row / col 越界抛 `IndexOutOfBoundsException`（合法范围 0 到 N−1，(0, 0) 在左上角）；\n- `isOpen(row, col)`：格子是否已打开；\n- `isFull(row, col)`：是否「满」——该打开的格子通过上下左右的打开格子与顶行连通；\n- `numberOfOpenSites()`：已打开格子数，**必须 O(1)**；\n- `percolates()`：底行是否存在满格子。\n\n官方原文：*We model a percolation system using an N-by-N grid of sites. Each site is either open or blocked. A full site is an open site that can be connected to an open site in the top row via a chain of neighboring (left, right, up, down) open sites. We say the system percolates if there is a full open site in the bottom row.*\n\n硬性要求：*Your code must use the WeightedQuickUnionUF class! It has already been implemented for you, so do not reimplement the Union Find ADT.* 性能要求：构造器正比于 N²；其余方法都是常数时间加上常数次并查集调用。\n\n站内判题跑官方 `PercolationTest` 的 basicTest 与 oneByOneTest。",
+   "statementEn": "Implement the API of the percolation system in `src/Percolation.java`:\n\n- `Percolation(int N)`: create an N×N grid with all sites blocked; throw `IllegalArgumentException` if N ≤ 0;\n- `open(int row, int col)`: open the site (an already-open site is not counted again); throw `IndexOutOfBoundsException` if row / col is out of bounds (the valid range is 0 to N−1, with (0, 0) at the top-left corner);\n- `isOpen(row, col)`: whether the site is already open;\n- `isFull(row, col)`: whether the site is \"full\" — the site is open and connected to the top row through a chain of open sites above, below, left and right;\n- `numberOfOpenSites()`: the number of open sites, **must be O(1)**;\n- `percolates()`: whether there is a full site in the bottom row.\n\nOfficial text: *We model a percolation system using an N-by-N grid of sites. Each site is either open or blocked. A full site is an open site that can be connected to an open site in the top row via a chain of neighboring (left, right, up, down) open sites. We say the system percolates if there is a full open site in the bottom row.*\n\nHard requirement: *Your code must use the WeightedQuickUnionUF class! It has already been implemented for you, so do not reimplement the Union Find ADT.* Performance requirements: the constructor takes time proportional to N²; every other method takes constant time plus a constant number of union-find calls.\n\nThe station judges with the official `PercolationTest`'s basicTest and oneByOneTest.",
+   "hints": [
+    "经典技巧：给并查集加两个虚拟节点——顶一个（顶行每打开一格就 union 进去）、底一个（底行同理），`percolates()` 变成一次 connected 查询；格子 (row, col) 映射成一维下标 row * N + col。",
+    "open 里先判越界、判重；打开时把上下左右四个**已打开**的邻居逐个 union；同时维护一个打开计数器，让 numberOfOpenSites() 是 O(1)。",
+    "isFull 问「与顶虚拟节点连通」；只用一个并查集会有回渗（backwash）问题——站内两个官方用例不查它，但 Gradescope 的隐藏测试会查（官方明说本地测试不全）；彻底干净的做法是维护两个并查集，一个带底虚拟节点判 percolates，一个只带顶虚拟节点判 isFull。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 14 讲：并查集",
+     "href": "/courses/cs61b/learn/lec14"
+    },
+    {
+     "label": "小项目 3：渗流（Percolation）",
+     "href": "/courses/cs61b/learn/proj3"
+    }
+   ]
+  }
+ ]
+}

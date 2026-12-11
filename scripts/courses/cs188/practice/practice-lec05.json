@@ -1,0 +1,98 @@
+{
+ "lec05": [
+  {
+   "id": "lec05-1",
+   "type": "choice",
+   "title": "排课 CSP（官方）",
+   "prompt": "改编自官方讨论课 2 第 2 题。三门课与三位老师，每人同一时间只能教一门课，且只能教自己有资格教的课：\n\n- 课 1（8:00–9:00）、课 2（8:30–9:30）、课 3（9:00–10:00）、课 4（9:00–10:00）、课 5（10:30–11:30）\n- A 老师能教课 1、2、5；B 老师能教课 3、4、5；C 老师能教课 1、3、4\n\n下列赋值中，**可行解**是（Ck 表示把课 k 分给谁）：",
+   "options": [
+    "C1=A, C2=A, C3=B, C4=C, C5=B",
+    "C1=C, C2=A, C3=B, C4=C, C5=B",
+    "C1=C, C2=A, C3=B, C4=B, C5=A",
+    "C1=C, C2=A, C3=B, C4=C, C5=C"
+   ],
+   "answer": 1,
+   "explain": "各变量的域（资格当一元约束）：C1∈{A,C}，C2={A}，C3∈{B,C}，C4∈{B,C}，C5∈{A,B}；时间重叠的课不能同老师：C1≠C2、C2≠C3、C2≠C4、C3≠C4（课 5 与谁都不重叠）。A 违反 C1≠C2；C 违反 C3≠C4；D 让没资格的 C 老师教课 5。可行解共 4 组（C3、C4 互换 × C5 二选一），选项 B 是其中之一。",
+   "origin": "official"
+  },
+  {
+   "id": "lec05-2",
+   "type": "choice",
+   "title": "数一数 CSP 的解（官方）",
+   "prompt": "改编自官方讨论课 2 第 1 题「Trapped Pacman」（图改成明确的文字约束）。吃豆人被 6 条走廊围住，走廊 X₁…X₆ 首尾相接围成一圈（X₁ 与 X₆ 也相邻）。每条走廊通向陷阱（P）、幽灵（G）或出口（E）之一，变量域 {P, G, E}。风给出这些约束：\n\n- 一元：X₂≠P，X₃≠P，X₄≠P；\n- 二元（相邻两走廊）：X₁=P 或 X₂=P；X₂=E 或 X₃=E；X₃=E 或 X₄=E；X₄=P 或 X₅=P；X₅=P 或 X₆=P；X₁=P 或 X₆=P；\n- 相邻两条走廊不能**同时**是 E。\n\n若还知道 **X₆=G**，这个 CSP 一共有几组解？",
+   "options": [
+    "0 组（无解）",
+    "1 组",
+    "2 组",
+    "3 组"
+   ],
+   "answer": 2,
+   "explain": "两组解：**X=(P, E, G, E, P, G)** 和 **X=(P, G, E, G, P, G)**。推理链：由 X₅=P∨X₆=P 和 X₁=P∨X₆=P 得 X₅=X₁=P；由 X₂=E∨X₃=E 知 X₂、X₃ 中至少一个 E；再配上「相邻不同为 E」与一元约束，恰好剩这两组。（这两组正是官方答案；也可以直接枚举验证。）",
+   "origin": "official"
+  },
+  {
+   "id": "lec05-3",
+   "type": "choice",
+   "title": "前向检查抓死路（官方）",
+   "prompt": "改编自官方讨论课 2 第 1 题「Trapped Pacman」（图改成明确的文字约束）。吃豆人被 6 条走廊围住，走廊 X₁…X₆ 首尾相接围成一圈（X₁ 与 X₆ 也相邻）。每条走廊通向陷阱（P）、幽灵（G）或出口（E）之一，变量域 {P, G, E}。风给出这些约束：\n\n- 一元：X₂≠P，X₃≠P，X₄≠P；\n- 二元（相邻两走廊）：X₁=P 或 X₂=P；X₂=E 或 X₃=E；X₃=E 或 X₄=E；X₄=P 或 X₅=P；X₅=P 或 X₆=P；X₁=P 或 X₆=P；\n- 相邻两条走廊不能**同时**是 E。\n\n给 **X₁=E** 赋值后，执行一元约束并做**前向检查**。X₂ 的剩余域是？",
+   "options": [
+    "空集——说明 X₁=E 是死路，必须回溯",
+    "{P}",
+    "{G, E}",
+    "{P, G, E}（没有变化）"
+   ],
+   "answer": 0,
+   "explain": "二元约束 X₁=P∨X₂=P：既然 X₁=E，那 X₂ 必须 =P；可一元约束又禁止 X₂=P——矛盾，前向检查把 X₂ 的域剪成空集，立即回溯。事实上整个 CSP 没有任何解满足 X₁=E（对全部赋值枚举可验证：共 6 组解，全部 X₁=P）。",
+   "origin": "official"
+  },
+  {
+   "id": "lec05-4",
+   "type": "choice",
+   "title": "弧一致性剪 X5（官方）",
+   "prompt": "改编自官方讨论课 2 第 1 题「Trapped Pacman」（图改成明确的文字约束）。吃豆人被 6 条走廊围住，走廊 X₁…X₆ 首尾相接围成一圈（X₁ 与 X₆ 也相邻）。每条走廊通向陷阱（P）、幽灵（G）或出口（E）之一，变量域 {P, G, E}。风给出这些约束：\n\n- 一元：X₂≠P，X₃≠P，X₄≠P；\n- 二元（相邻两走廊）：X₁=P 或 X₂=P；X₂=E 或 X₃=E；X₃=E 或 X₄=E；X₄=P 或 X₅=P；X₅=P 或 X₆=P；X₁=P 或 X₆=P；\n- 相邻两条走廊不能**同时**是 E。\n\n赋 X₁=E 并前向检查后，各变量的域为：X₃={G,E}，X₄={G,E}，X₅={P,G,E}，X₆={P}。现在对 X₅ 施加**弧一致性**（检查弧 X₄→X₅ 上的约束 X₄=P∨X₅=P）。X₅ 的域变成？",
+   "options": [
+    "{P}",
+    "{G, E}",
+    "{P, G}",
+    "空集"
+   ],
+   "answer": 0,
+   "explain": "弧 X₄→X₅：约束要求 X₄=P 或 X₅=P。X₄ 的域 {G,E} 里已经没有 P（一元约束删掉的），所以 X₅ **必须**取 P——G、E 被删光。这正是讲义 2.3 说的：弧一致性比前向检查剪得更狠。",
+   "origin": "official"
+  },
+  {
+   "id": "lec05-5",
+   "type": "code",
+   "lang": "python",
+   "title": "数地图着色",
+   "prompt": "讲义 2.1.1 的地图着色：n 个区域、3 种颜色（编号 0/1/2），`edges` 是相邻的 `(u, v)` 列表，要求相邻区域不同色。实现 `map_colorings(n, edges)`，返回**合法着色的个数**——这是对小规模 CSP 解个数的暴力计数。\n\n判题脚手架会逐行读取输入里的函数调用、打印返回值（已附在起始代码末尾，不要改动）。",
+   "starter": "from itertools import product\n\ndef map_colorings(n, edges):\n    # n 个区域，3 种颜色 0/1/2；edges 是相邻 (u, v) 列表\n    # 返回相邻不同色的着色个数\n    # 提示：先用 product(range(3), repeat=n) 枚举所有着色，再逐条检查约束\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "两个相邻区域",
+     "stdin": "map_colorings(2, [(0, 1)])\n",
+     "stdout": "6\n"
+    },
+    {
+     "name": "三角形",
+     "stdin": "map_colorings(3, [(0, 1), (1, 2), (2, 0)])\n",
+     "stdout": "6\n"
+    },
+    {
+     "name": "四边形环",
+     "stdin": "map_colorings(4, [(0, 1), (1, 2), (2, 3), (3, 0)])\n",
+     "stdout": "18\n"
+    },
+    {
+     "name": "没有约束",
+     "stdin": "map_colorings(3, [])\n",
+     "stdout": "27\n"
+    }
+   ],
+   "solution": "from itertools import product\n\ndef map_colorings(n, edges):\n    cnt = 0\n    for colors in product(range(3), repeat=n):\n        if all(colors[u] != colors[v] for u, v in edges):\n            cnt += 1\n    return cnt\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "3ⁿ 种着色逐一检查每条边；四边形环 C₄ 的答案是 18（可以手算核对：3×2×1×3）。",
+   "explain": "三角形 3 色只有 3!=6 种；没有约束时就是 3ⁿ。着色数随约束图结构变化——这正是讲义 2.1.1 说的「约束图能暴露 CSP 的结构」。",
+   "origin": "review"
+  }
+ ]
+}

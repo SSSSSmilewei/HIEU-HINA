@@ -2,16 +2,21 @@
  "format": "hiana-course@1",
  "slug": "6-006",
  "title": "MIT 6.006: Introduction to Algorithms",
+ "titleEn": "Introduction to Algorithms",
  "category": "数据结构与算法",
  "provider": "MIT",
- "instructors": [],
+ "instructors": [
+  "Erik Demaine",
+  "Jason Ku",
+  "Justin Solomon"
+ ],
  "language": "Python",
  "prerequisites": "计算机导论(CS50/CS61A or equivalent)",
  "difficulty": 5,
  "hours": "100h+",
  "summary": "MIT-EECS 系的瑰宝。授课老师之一是算法届的奇才 Erik Demaine. 相比较于斯坦福的 CS106B/X（基于 C++ 的数据结构与算法课程），该课程更侧重于算法方面的详细讲解。课程也覆盖了一些经典的数据结构，如 AVL 树等……",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "介绍文字 © csdiy.wiki，MIT 许可；讲义为 MIT OCW 6.006 2020 春官方 Lecture Notes（© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享），中文翻译 海纳协会（非官方机器翻译，仅供本校学习）；作业改编自官方 Problem Set；视频：B 站中英字幕转载与官方 YouTube 录像",
  "intro": {
   "community": "## 课程简介\n\nMIT-EECS 系的瑰宝。授课老师之一是算法届的奇才 Erik Demaine. 相比较于斯坦福的 [CS106B/X](/courses/cs106b-cs106x)（基于 C++ 的数据结构与算法课程），该课程更侧重于算法方面的详细讲解。课程也覆盖了一些经典的数据结构，如 AVL 树等。个人感觉在讲解方面比 CS106B 更加详细，也弥补了 CS106B 在算法方面讲解的不足。适合在 CS106B 入门之后巩固算法知识。\n\n不过该课程也是出了名的难，大家需要做好一定的心理准备。\n\n## 课程资源\n\n- 课程网站：[Fall 2011](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/)\n- 课程视频：[Fall 2011](https://www.bilibili.com/video/BV1b7411e7ZP)\n- 课程教材：Introduction to Algorithms (CLRS)\n- 课程作业：[Fall 2011](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/assignments/)\n",
   "communitySource": {
@@ -29,20 +34,1741 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站 · Fall 2011",
-   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+   "label": "课程网站 · Spring 2020（OCW，站内内容按这一版整理）",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
   },
   {
    "kind": "video",
-   "label": "视频 · Fall 2011",
-   "url": "https://www.bilibili.com/video/BV1b7411e7ZP"
+   "label": "官方 YouTube 播放列表（32 个视频）",
+   "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY"
   },
   {
    "kind": "assignments",
-   "label": "作业 · Fall 2011",
-   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/assignments/"
+   "label": "官方 Problem Sets 页（OCW）",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/"
+  },
+  {
+   "kind": "textbook",
+   "label": "教材 CLRS（Introduction to Algorithms）",
+   "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
   }
  ],
- "modules": [],
- "titleEn": "Introduction to Algorithms"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-1",
+   "title": "第一单元：算法基础与数据结构",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：算法与计算",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "第 1 讲：算法与计算"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 1 讲（YouTube）",
+       "url": "https://youtu.be/ZA-tUyM_y7s"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-model-input",
+       "type": "choice",
+       "origin": "official",
+       "title": "计算模型与字长",
+       "prompt": "6.006 的机器字长模型（$w = \\Theta(\\log n)$）里，为什么认为一次整数运算是 $O(1)$ 的？",
+       "options": [
+        "因为 CPU 就是这么快",
+        "因为 $n$ 能装进一个字，操作 $n$ 大小整数的电路是常数规模的",
+        "因为整数运算不需要访问内存",
+        "因为 $w$ 通常等于 64"
+       ],
+       "answer": 1,
+       "explain": "机器字长按问题规模自适应（$w=\\Theta(\\log n)$，指针要能指到 $n$ 个对象），于是「常数时间整数运算」在这个模型里自洽（第 1 讲）。"
+      },
+      {
+       "id": "q-alg-vs-prob",
+       "type": "choice",
+       "origin": "review",
+       "title": "算法与问题的关系",
+       "prompt": "「问题」和「算法」在这门课的定义分别是什么？",
+       "options": [
+        "问题是输入到输出的二元关系；算法是把每个输入映射到一个输出的过程（解决问题 = 对每个输入都给出正确输出）",
+        "问题和算法是一回事",
+        "问题是程序，算法是代码",
+        "算法只处理小输入"
+       ],
+       "answer": 0,
+       "explain": "problem 是二值关系（输入→正确输出的集合），algorithm 是输入→单个输出的映射；算法「solves」问题当且仅当它对每个输入都输出一个正确答案（第 1 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：数据结构与动态数组",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "第 2 讲：数据结构与动态数组"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 2 讲（YouTube）",
+       "url": "https://youtu.be/CHhwJjR0mZA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-darray-amortize",
+       "type": "text",
+       "origin": "official",
+       "title": "动态数组的摊还分析",
+       "prompt": "动态数组按需倍增容量后，从空开始连续 append $n$ 个元素的总代价是 $O(?)$。（写 $n$ 的渐近量，如 `n` 或 `2n`）",
+       "answer": [
+        "n",
+        "O(n)",
+        "Θ(n)"
+       ],
+       "explain": "倍增让总拷贝代价是几何级数 $1+2+4+\\dots+n=O(n)$，摊还每次 append $O(1)$（第 2 讲）。"
+      },
+      {
+       "id": "q-seq-insert",
+       "type": "choice",
+       "origin": "review",
+       "title": "序列接口的代价",
+       "prompt": "数组实现的序列：尾部插入、开头插入的代价分别是？",
+       "options": [
+        "都是 $O(1)$",
+        "尾部 $O(1)$ 摊还、开头 $O(n)$（要把后面全部后移）",
+        "尾部 $O(n)$、开头 $O(1)$",
+        "都是 $O(\\log n)$"
+       ],
+       "answer": 1,
+       "explain": "这就是第 2 讲引出链表与各种序列实现的动机：不同实现在不同操作上各有优劣。"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：集合与排序",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "第 3 讲：集合与排序"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 3 讲（YouTube）",
+       "url": "https://youtu.be/oS9aPzUNG-s"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6d1ae5278d02bbecb5c4428928b24194_MIT6_006S20_lec3.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-merge-sort",
+       "type": "text",
+       "origin": "official",
+       "title": "归并排序的递推",
+       "prompt": "归并排序的运行时间递推 $T(n) = 2T(n/2) + \\Theta(n)$ 解出的 $T(n) = \\Theta(?)$。（写如 `n log n`）",
+       "answer": [
+        "n log n",
+        "nlogn",
+        "n*logn",
+        "O(n log n)"
+       ],
+       "explain": "递归树每层总共 $\\Theta(n)$、共 $\\Theta(\\log n)$ 层，$T(n)=\\Theta(n\\log n)$（第 3 讲）。"
+      },
+      {
+       "id": "q-permutation-sort",
+       "type": "choice",
+       "origin": "review",
+       "title": "排序下界的思路",
+       "prompt": "为什么基于比较的排序有 $\\Omega(n\\log n)$ 下界？",
+       "options": [
+        "因为 CPU 只会比较两个数",
+        "比较排序对应决策树：$n!$ 种排列至少要有 $n!$ 片叶子，树高 $\\ge \\log_2 n! = \\Omega(n\\log n)$",
+        "因为内存是线性的",
+        "因为归并排序已经最优，别的不会更快"
+       ],
+       "answer": 1,
+       "explain": "决策树论证：$n!\\le 2^h \\Rightarrow h\\ge\\log(n!)\\in\\Omega(n\\log n)$（第 3 讲，也预告了第 5 讲绕开比较的线性排序）。"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：哈希",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "第 4 讲：哈希"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 4 讲（YouTube）",
+       "url": "https://youtu.be/Nu8YGneFCWE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-hash-chaining",
+       "type": "text",
+       "origin": "official",
+       "title": "链地址法的期望",
+       "prompt": "简单均匀哈希下，链地址法（chaining）单次查找的期望时间是 $O(?)$（$n$ 个键、$m$ 个槽，写 `1` 或 `n/m` 或 `n`）",
+       "answer": [
+        "1",
+        "n/m",
+        "α",
+        "alpha"
+       ],
+       "explain": "期望链长 $\\alpha=n/m$；若 $m=\\Theta(n)$ 则 $\\alpha=O(1)$，期望 $O(1)$（第 4 讲）。"
+      },
+      {
+       "id": "q-hash-lower",
+       "type": "choice",
+       "origin": "review",
+       "title": "哈希的下界",
+       "prompt": "基于比较的集合操作有 $\\Omega(\\log n)$ 下界，哈希怎么做到期望 $O(1)$ 的？",
+       "options": [
+        "哈希其实不满足那个下界：它靠哈希函数的随机性绕开「比较」这个前提，代价是最坏情况退化",
+        "哈希也是 $\\log n$，教材写错了",
+        "哈希用了更快的 CPU 指令",
+        "哈希不存数据"
+       ],
+       "answer": 0,
+       "explain": "下界只约束「比较」模型；哈希把键映射到槽位，用随机化换期望性能（最坏仍可能 $\\Theta(n)$）（第 4 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：线性排序（计数排序、基数排序）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "第 5 讲：线性排序（计数排序、基数排序）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 5 讲（YouTube）",
+       "url": "https://youtu.be/yndgIDO0zQQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/78a3c3444de1ff837f81e52991c24a86_MIT6_006S20_lec5.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-counting-key",
+       "type": "choice",
+       "origin": "official",
+       "title": "计数排序的前提",
+       "prompt": "计数排序能在 $O(n+k)$ 内排序的关键前提是什么？",
+       "options": [
+        "键是不大的整数（$\\le k$，可当数组下标用）",
+        "数据必须随机",
+        "必须递归实现",
+        "键必须是字符串"
+       ],
+       "answer": 0,
+       "explain": "键空间小时直接数每个键出现次数再前缀和回填，绕开比较下界（第 5 讲）。"
+      },
+      {
+       "id": "q-radix-order",
+       "type": "text",
+       "origin": "official",
+       "title": "基数排序的数字顺序",
+       "prompt": "基数排序对 $d$ 位、每位基数 $k$ 的整数排序，应从**哪一位**开始按稳定排序排？（「最低」或「最高」）",
+       "answer": [
+        "最低",
+        "最低位",
+        "最右",
+        "LSD",
+        "最低有效位"
+       ],
+       "explain": "从最低位到最高位（LSD），每轮用稳定排序；$T=\\Theta(d(n+k))$，$d$ 为常数时线性（第 5 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：二叉树（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "第 6 讲：二叉树（一）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 6 讲（YouTube）",
+       "url": "https://youtu.be/76dhtgZt38A"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-bst-height",
+       "type": "text",
+       "origin": "official",
+       "title": "退化 BST",
+       "prompt": "按**递增顺序**把 $n$ 个互异键逐个插入一棵空二叉搜索树，得到的高度是多少？（用 $n$ 表示，渐近记号，如 `n`）",
+       "answer": [
+        "n",
+        "Θ(n)",
+        "O(n)",
+        "n-1"
+       ],
+       "explain": "每个新节点都成右孩子，树退化成链，高度 $n-1$——这是第 7 讲 AVL 要解决的问题（第 6 讲）。"
+      },
+      {
+       "id": "q-bst-ops",
+       "type": "choice",
+       "origin": "review",
+       "title": "BST 操作的代价",
+       "prompt": "高度 $h$ 的二叉搜索树上 find / insert / delete / find_next 的最坏时间都是？",
+       "options": [
+        "$O(1)$",
+        "$O(h)$（沿一条根到叶的路径）",
+        "$O(\\log n)$ 永远成立",
+        "$O(n\\log n)$"
+       ],
+       "answer": 1,
+       "explain": "每个操作沿树下行一条路径，代价 $O(h)$；$h$ 最坏 $n-1$、平衡时 $\\Theta(\\log n)$（第 6 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：二叉树（二）：AVL 树",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "第 7 讲：二叉树（二）：AVL 树"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 7 讲（YouTube）",
+       "url": "https://youtu.be/U1JYwHcFfso"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-avl-property",
+       "type": "text",
+       "origin": "official",
+       "title": "AVL 平衡条件",
+       "prompt": "AVL 树要求每个节点的左右子树高度差的绝对值不超过多少？（一个数字）",
+       "answer": [
+        "1",
+        "一",
+        "≤1"
+       ],
+       "explain": "「AVL 属性」：$|\\mathrm{skew}(x)|\\le 1$；破坏就沿路径旋转修复。由此高度 $h=O(\\log n)$（第 7 讲）。"
+      },
+      {
+       "id": "q-avl-rotations",
+       "type": "choice",
+       "origin": "official",
+       "title": "旋转的复杂度",
+       "prompt": "AVL 插入后重新平衡，一次插入最多做多少次旋转？删除呢？",
+       "options": [
+        "插入 O(1) 次（最多两次旋转），删除最坏 $O(\\log n)$ 次",
+        "都是 $O(\\log n)$ 次",
+        "都是 1 次",
+        "删除不需要旋转"
+       ],
+       "answer": 0,
+       "explain": "插入只在第一个失衡祖先处做单旋/双旋一次修复；删除可能一路上每处都要旋（第 7 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：二叉堆",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "第 8 讲：二叉堆"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 8 讲（YouTube）",
+       "url": "https://youtu.be/Xnpo1atN-Iw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-heap-insert",
+       "type": "choice",
+       "origin": "official",
+       "title": "二叉堆的操作",
+       "prompt": "二叉堆（优先队列）的 insert / delete_min / build_heap 复杂度分别是？",
+       "options": [
+        "$O(\\log n)$ / $O(\\log n)$ / $O(n)$（自底向下的 heapify 是线性的）",
+        "都是 $O(\\log n)$",
+        "$O(1)$ / $O(n)$ / $O(n\\log n)$",
+        "$O(n)$ / $O(1)$ / $O(n)$"
+       ],
+       "answer": 0,
+       "explain": "insert/delete_min 沿一条路径交换 $O(\\log n)$；build_heap 用「从最后一个父节点往前 sift-down」，级数和 $O(n)$（第 8 讲）。"
+      },
+      {
+       "id": "q-heap-array",
+       "type": "text",
+       "origin": "official",
+       "title": "堆的数组表示",
+       "prompt": "数组表示的二叉堆里，下标 $i$ 的左孩子、右孩子的下标分别是什么？（写如 `2i`, `2i+1`，逗号分隔，假设从 1 开始编号）",
+       "answer": [
+        "2i, 2i+1",
+        "2i,2i+1",
+        "2i 2i+1"
+       ],
+       "explain": "左孩子 $2i$、右孩子 $2i+1$（从 1 编号），父节点 $\\lfloor i/2 \\rfloor$——完全二叉树天然嵌进数组（第 8 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "hw01",
+     "kind": "assignment",
+     "title": "作业 1：序列与链表（官方 Problem Set 0 + 1）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "hw01",
+       "title": "作业 1：序列与链表（官方 Problem Set 0 + 1）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（YouTube）",
+       "url": "https://youtu.be/IPSaG9RRc-k"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 0 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/60f0a029ab154553cad51b54cc25605b_MIT6_006S20_ps0-questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 0 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/cfc7d2d5bc3b9f4df35b5bdc7aa49284_MIT6_006S20_ps0-solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 0 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a100caad66c721bdbec9365c4a9d51e3_MIT6_006S20_ps0-template.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 1 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/dc56bd1995baf20cfcdd3fbabdd2dbc9_MIT6_006S20_ps1-questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 1 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/10e4e3444c1bde4c662a47a8f14dadd3_MIT6_006S20_ps1-solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 1 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/97dc64778477b4f9522a77fa7df13ac6_MIT6_006S20_ps1-template.zip"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "hw02",
+     "kind": "assignment",
+     "title": "作业 2：区间调度与字符串匹配（官方 Problem Set 2 + 3）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "hw02",
+       "title": "作业 2：区间调度与字符串匹配（官方 Problem Set 2 + 3）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（YouTube）",
+       "url": "https://youtu.be/KlQiwkhLBg0"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（YouTube）",
+       "url": "https://youtu.be/g0bXSXuLVb0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 2 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/70d9c6b212c6dfce6723259ffb429521_MIT6_006S20_ps2-questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 2 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/b06b8a8baf9b15f98947e75bae55b8bf_MIT6_006S20_ps2-solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 2 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/50f2e779676fcca76901549a9d37a1ea_MIT6_006S20_ps2-template.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 3 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/03a34fcf3012a242ffcae5534e9fa511_MIT6_006S20_ps3-questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 3 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9aede1539e086a709a75d604a89f08b6_MIT6_006S20_ps3-solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 3 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/cbac55d8c2eccf892a6bde90e785393a_MIT6_006S20_ps3-template.zip"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "hw03",
+     "kind": "assignment",
+     "title": "作业 3：AVL 树与增广（官方 Problem Set 4）",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "hw03",
+       "title": "作业 3：AVL 树与增广（官方 Problem Set 4）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（YouTube）",
+       "url": "https://youtu.be/MAyraVVY64"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 4 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/bff0aaeeb571a77083f10fd8e31f71d4_MIT6_006S20_ps4-questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 4 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/0462839ce975fea99f6a7b8adc8e1477_MIT6_006S20_ps4-solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 4 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f17f5875e08b3c968496d54e79b229c3_MIT6_006S20_ps4-template.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-2",
+   "title": "第二单元：图算法",
+   "items": [
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：广度优先搜索",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "第 9 讲：广度优先搜索"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 9 讲（YouTube）",
+       "url": "https://youtu.be/oFVYVzlvk9c"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-bfs-vertex",
+       "type": "text",
+       "origin": "official",
+       "title": "BFS 与最短路",
+       "prompt": "无权图上 BFS 得到的生成树满足：每个节点到源点的**路径长**是什么？（两个字：最短）",
+       "answer": [
+        "最短",
+        "最短路径",
+        "shortest"
+       ],
+       "explain": "BFS 按层扩展，第一次到达 $v$ 时走的就是最短边数——线性的 $O(V+E)$（第 9 讲）。"
+      },
+      {
+       "id": "q-bfs-queue",
+       "type": "choice",
+       "origin": "review",
+       "title": "BFS 的数据结构",
+       "prompt": "BFS 用什么数据结构管理「已发现未处理」的边界？",
+       "options": [
+        "栈",
+        "队列（先进先出，保证按层扩展）",
+        "优先队列",
+        "哈希表"
+       ],
+       "answer": 1,
+       "explain": "FIFO 队列保证先处理离源近的节点，这正是「广度」的含义；换成栈就变成 DFS（第 9 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：深度优先搜索",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "第 10 讲：深度优先搜索"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 10 讲（YouTube）",
+       "url": "https://youtu.be/IBfWDYSffUU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dfs-edge",
+       "type": "choice",
+       "origin": "official",
+       "title": "DFS 的边分类",
+       "prompt": "无向图的 DFS 里，非树边一定是？",
+       "options": [
+        "前向边或交叉边",
+        "回边（连到祖先）——因为无向图的任何非树边都连到 DFS 树上的祖先",
+        "只能是交叉边",
+        "不存在非树边"
+       ],
+       "answer": 1,
+       "explain": "无向图中非树边 $=(u,v)$ 一定有一端是另一端的 DFS 祖先（前向/交叉边只出现在有向图）；据此能线性判环、拓扑排序（第 10 讲）。"
+      },
+      {
+       "id": "q-topo-dfs",
+       "type": "text",
+       "origin": "official",
+       "title": "拓扑排序",
+       "prompt": "用 DFS 做拓扑排序：按什么顺序输出节点就能得到拓扑序？（「完成时间」相关的顺序，如「递减」或「升序」）",
+       "answer": [
+        "完成时间递减",
+        "递减",
+        "完成时间从大到小",
+        "按finish time降序"
+       ],
+       "explain": "完成时刻（post-visit）递减序即拓扑序；有环时存在回边，排序失败即判环（第 10 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：加权最短路",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "第 11 讲：加权最短路"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 11 讲（YouTube）",
+       "url": "https://youtu.be/5cF5Bgv59Sc"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-relax",
+       "type": "text",
+       "origin": "official",
+       "title": "松弛操作",
+       "prompt": "加权最短路的核心操作：若 $\\delta(u)+w(u,v) < \\delta(v)$ 则更新 $\\delta(v)$。这个操作叫什么？（两个字）",
+       "answer": [
+        "松弛",
+        "relax",
+        "relaxation"
+       ],
+       "explain": "relax（松弛）沿边把上界收紧；后面 Bellman-Ford、Dijkstra 都是在用不同策略穷尽所有松弛（第 11 讲）。"
+      },
+      {
+       "id": "q-general-dijkstra",
+       "type": "choice",
+       "origin": "official",
+       "title": "负权边为什么麻烦",
+       "prompt": "Dijkstra 为什么要求边权非负？",
+       "options": [
+        "没有理由，只是习惯",
+        "Dijkstra 依赖「已确定节点的距离不会再变小」；负权边会让后处理的节点回头缩短前面已定距离，破坏正确性",
+        "负数无法比较",
+        "负权图没有最短路"
+       ],
+       "answer": 1,
+       "explain": "贪心的安全论证建立在非负权上；负权边要改用 Bellman-Ford（第 11—12 讲，Quiz 2 也考过这个坑）。"
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：Bellman-Ford 算法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "第 12 讲：Bellman-Ford 算法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 12 讲（YouTube）",
+       "url": "https://youtu.be/f9cVS_URPc0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-bf-rounds",
+       "type": "text",
+       "origin": "official",
+       "title": "Bellman-Ford 的轮数",
+       "prompt": "Bellman-Ford 最多松弛全部边多少轮就能收敛？（用 $|V|$ 表示，如 `V-1`）",
+       "answer": [
+        "V-1",
+        "|V|-1",
+        "n-1",
+        "v-1"
+       ],
+       "explain": "最短路最多 $|V|-1$ 条边，每轮至少把最短路边数多「推进一层」；$|V|$ 轮还在变短即有负环，返回 None（第 12 讲）。"
+      },
+      {
+       "id": "q-bf-detect",
+       "type": "choice",
+       "origin": "official",
+       "title": "负环检测",
+       "prompt": "Bellman-Ford 怎么判断图里存在从源点可达的负环？",
+       "options": [
+        "跑 $|V|$ 轮后还能松弛成功",
+        "看边数是否超过 $|E|$",
+        "看有没有环",
+        "无法判断"
+       ],
+       "answer": 0,
+       "explain": "$|V|-1$ 轮后仍有边可松弛 ⟺ 存在可达负环（此时最短路无定义，算法应报告）（第 12 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：Dijkstra 算法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec13",
+       "title": "第 13 讲：Dijkstra 算法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 13 讲（YouTube）",
+       "url": "https://youtu.be/NSHizBK9JD8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dijkstra-heap",
+       "type": "text",
+       "origin": "official",
+       "title": "Dijkstra 的实现",
+       "prompt": "Dijkstra 用什么数据结构每次取出「当前距离最小的未定点」？（中文：优先队列 / 最小堆，任写一个）",
+       "answer": [
+        "优先队列",
+        "最小堆",
+        "priority queue",
+        "堆",
+        "binary heap"
+       ],
+       "explain": "最小堆（优先队列）每次 extract-min $O(\\log n)$，总 $O((V+E)\\log V)$（第 13 讲；作业 4 的 solve_tilt 就用它）。"
+      },
+      {
+       "id": "q-dijkstra-greedy",
+       "type": "choice",
+       "origin": "review",
+       "title": "Dijkstra 的贪心性质",
+       "prompt": "Dijkstra 取出堆顶 $u$ 时，为什么 $\\delta(u)$ 已经是最终答案？",
+       "options": [
+        "因为堆总是对的",
+        "因为所有边权非负：任何绕道（经堆里其他点再到 $u$）都不会更短",
+        "因为图是连通的",
+        "因为先到的边少"
+       ],
+       "answer": 1,
+       "explain": "非负权 ⟹ 堆中候选都只能给出 ≥ 当前 $\\delta(u)$ 的路径，贪心安全（第 13 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：全源最短路与 Johnson 算法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec14",
+       "title": "第 14 讲：全源最短路与 Johnson 算法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=22"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 14 讲（YouTube）",
+       "url": "https://youtu.be/EmSmaW-ud6A"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-johnson-reweight",
+       "type": "text",
+       "origin": "official",
+       "title": "Johnson 的再赋权",
+       "prompt": "Johnson 算法加一个虚拟源点 $s$ 跑 Bellman-Ford 得 $h(v)$，再把每条边 $(u,v)$ 的权改成 $w'(u,v) = ?$（写如 `w(u,v)+h(u)-h(v)`）",
+       "answer": [
+        "w(u,v)+h(u)-h(v)",
+        "w(u,v) + h(u) - h(v)",
+        "w+h(u)-h(v)"
+       ],
+       "explain": "$w'=w+h(u)-h(v)$ 非负且保序（任意 $u\\to v$ 路径权恰好平移 $h(u)-h(v)$），于是每对顶点都能跑 Dijkstra（第 14 讲）。"
+      },
+      {
+       "id": "q-apsp-cost",
+       "type": "choice",
+       "origin": "official",
+       "title": "Johnson 的复杂度",
+       "prompt": "稀疏图上 Johnson 求全源最短路的复杂度是？",
+       "options": [
+        "$O(VE + V^2\\log V)$（一次 Bellman-Ford + $V$ 次 Dijkstra）",
+        "$O(V^3)$，与 Floyd-Warshall 相同",
+        "$O(VE)$",
+        "$O(E\\log V)$"
+       ],
+       "answer": 0,
+       "explain": "Johnson = 1 次 Bellman-Ford $O(VE)$ + $|V|$ 次 Dijkstra $O(V\\cdot E\\log V)$（二叉堆）；比 $O(V^3)$ 的 Floyd-Warshall 在稀疏图上更快（第 14 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "hw04",
+     "kind": "assignment",
+     "title": "作业 4：最短路实战（官方 Problem Set 5 + 6）",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "hw04",
+       "title": "作业 4：最短路实战（官方 Problem Set 5 + 6）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（YouTube）",
+       "url": "https://youtu.be/ZLdooNwP7Pw"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=19"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 5 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/8c155b28c87cc1fe3f506de2036bdf1b_MIT6_006S20_ps5_questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 5 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/23d4cf5421c77bb55b3735f7e8f70dfe_MIT6_006S20_ps5_solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 5 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/205af4c0fa89edb14def915ecd59a382_MIT6_006S20_ps5-template.zip"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 6 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/0cb5c705752261af9da744c22925a136_MIT6_006S20_ps6_questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 6 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9073af3b8151002c5f63d06dc7ac961e_MIT6_006S20_ps6_solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 6 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/347724142015b7f29d89ef586ef85654_MIT6_006S20_ps6-template.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-3",
+   "title": "第三单元：动态规划",
+   "items": [
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：动态规划（一）：SRTBOT、斐波那契、DAG、保龄球",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "第 15 讲：动态规划（一）：SRTBOT、斐波那契、DAG、保龄球"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=24"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 15 讲（YouTube）",
+       "url": "https://youtu.be/r4-cftqTcdI"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-srtbot",
+       "type": "text",
+       "origin": "official",
+       "title": "SRTBOT 是什么",
+       "prompt": "SRTBOT 里的 S、T 各代表什么单词？（两个词，空格分隔：Subproblem relation … 中前两个，首字母大写如 `Subproblem Topological`）",
+       "answer": [
+        "Subproblem Topological",
+        "subproblem topological"
+       ],
+       "explain": "S=Subproblem（子问题定义）、R=Relation（递推）、T=Topological order（子问题求解顺序）、B=Base case、O=Original problem、T=Time（复杂度分析）（第 15 讲）。"
+      },
+      {
+       "id": "q-dag-shortest",
+       "type": "choice",
+       "origin": "official",
+       "title": "DAG 上的最短路",
+       "prompt": "DAG 上单源最短路的最优解法是？",
+       "options": [
+        "Bellman-Ford，因为没有别的办法",
+        "拓扑序松弛一遍，$O(V+E)$",
+        "Dijkstra 就够了",
+        "不可能有多项式算法"
+       ],
+       "answer": 1,
+       "explain": "按拓扑序处理每个点、松弛其出边，每条边恰好松弛一次，线性时间（第 15 讲——DP 与最短路的桥梁）。"
+      }
+     ]
+    },
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：动态规划（二）：LCS、LIS、硬币",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec16",
+       "title": "第 16 讲：动态规划（二）：LCS、LIS、硬币"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=25"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 16 讲（YouTube）",
+       "url": "https://youtu.be/KLBCUx1is2c"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-lcs-rec",
+       "type": "text",
+       "origin": "official",
+       "title": "LCS 的递推",
+       "prompt": "最长公共子序列（LCS）：$x_i = y_j$ 时 $L(i,j) = ?$（写如 `L(i-1,j-1)+1`）",
+       "answer": [
+        "L(i-1,j-1)+1",
+        "L(i-1, j-1) + 1",
+        "1+L(i-1,j-1)"
+       ],
+       "explain": "$x_i=y_j$ 时直接延伸：$L(i,j)=1+L(i-1,j-1)$；不等时取 $\\max(L(i-1,j), L(i,j-1))$；$O(mn)$ 个子问题（第 16 讲）。"
+      },
+      {
+       "id": "q-lis-parent",
+       "type": "choice",
+       "origin": "review",
+       "title": "LIS 与 DAG",
+       "prompt": "最长递增子序列（LIS）怎么转化为图上的问题？",
+       "options": [
+        "把每个元素当节点、$i<j$ 且 $a_i<a_j$ 连边，LIS = 该 DAG 上的最长路径",
+        "连成完全图再最小生成树",
+        "变成二分图匹配",
+        "LIS 没有图解释"
+       ],
+       "answer": 0,
+       "explain": "偏序 $(i<j, a_i<a_j)$ 构成 DAG，LIS 即最长路径；直接 DP 也是 $O(n^2)$、二分优化 $O(n\\log n)$（第 16 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：动态规划（三）：APSP、括号、钢琴",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec17",
+       "title": "第 17 讲：动态规划（三）：APSP、括号、钢琴"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=27"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 17 讲（YouTube）",
+       "url": "https://youtu.be/TDo3r5M1LNo"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-paren-rec",
+       "type": "text",
+       "origin": "official",
+       "title": "括号化 DP",
+       "prompt": "矩阵链 / 括号化问题的子问题通常定义成 $M(i,j)$ = 「把第 $i$ 到 $j$ 个括起来的最优代价」。递推要枚举什么？（三个字：分割点 / 断点，任写一个词）",
+       "answer": [
+        "分割点",
+        "split",
+        "断点",
+        "k"
+       ],
+       "explain": "$M(i,j)=\\min_{i\\le k<j}(M(i,k)+M(k+1,j)+\\text{合并代价})$——区间 DP 枚举分割点（第 17 讲）。"
+      },
+      {
+       "id": "q-interval-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "区间 DP 的求解顺序",
+       "prompt": "区间 DP（子问题依赖所有更短的区间）应该按什么顺序算？",
+       "options": [
+        "按区间长度从小到大",
+        "按左端点排序",
+        "任意顺序",
+        "递归不记忆化"
+       ],
+       "answer": 0,
+       "explain": "先算长度 1 的区间、再长度 2……保证算 $M(i,j)$ 时它的子问题全部就绪（第 17 讲钢琴/括号例子）。"
+      }
+     ]
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：动态规划（四）：钢条、子集和、伪多项式",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec18",
+       "title": "第 18 讲：动态规划（四）：钢条、子集和、伪多项式"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=28"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 18 讲（YouTube）",
+       "url": "https://youtu.be/i9OAOk0CUQE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f62798df9d8020e1c92130bd76a26f20_MIT6_006S20_lec18.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-rod-rec",
+       "type": "text",
+       "origin": "official",
+       "title": "钢条切割",
+       "prompt": "钢条切割的朴素递归为什么慢？（填：`指数` 或 `2^n` 之类的词——因为重复求解重叠子问题，子问题调用数是关于 n 的什么增长？）",
+       "answer": [
+        "指数",
+        "exponential",
+        "2^n",
+        "2^n-1",
+        "指数级"
+       ],
+       "explain": "每次切分递归两支，不记忆化时调用数 $\\Theta(2^n)$；记忆化后子问题只有 $n$ 个，$O(n^2)$（第 18 讲）。"
+      },
+      {
+       "id": "q-pseudo-poly",
+       "type": "choice",
+       "origin": "official",
+       "title": "伪多项式",
+       "prompt": "子集和的 DP 是 $O(nk)$（$k$ 为目标值）。为什么说它是「伪多项式」而非多项式？",
+       "options": [
+        "因为 $k$ 可能大到与输入位数成指数关系：输入里 $k$ 只占 $\\log k$ 位，$n\\cdot k$ 相对输入长度是指数的",
+        "因为算法不是多项式时间的数学证明",
+        "因为它用了递归",
+        "因为 k 不是整数"
+       ],
+       "answer": 0,
+       "explain": "衡量标准是输入的**位数**；$k$ 写在输入里只要 $\\log k$ 位。$O(nk)$ 对位长是指数的——这引出第 19 讲的 NP 与「强弱多项式」讨论（第 18 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "hw05",
+     "kind": "assignment",
+     "title": "作业 5：SRTBOT 动态规划（官方 Problem Set 7）",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "hw05",
+       "title": "作业 5：SRTBOT 动态规划（官方 Problem Set 7）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方习题课录像（B 站分 P）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "官方习题课录像（YouTube）",
+       "url": "https://youtu.be/Md9QOXomxFs"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 7 题目 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/3dff7a1ecbc241e9b91b48e69a1588d4_MIT6_006S20_ps7_questions.pdf"
+      },
+      {
+       "kind": "assignments",
+       "label": "官方 Problem Set 7 解答 PDF",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ed996e1569867432dc1fbdeae53e309f_MIT6_006S20_ps7_solutions.pdf"
+      },
+      {
+       "kind": "repo",
+       "label": "官方 Problem Set 7 代码模板（zip）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d011a036b639af69793a3611d424163d_MIT6_006S20_ps7-template.zip"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-4",
+   "title": "第四单元：复杂度与收尾",
+   "items": [
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：计算复杂度",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec19",
+       "title": "第 19 讲：计算复杂度"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=29"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 19 讲（YouTube）",
+       "url": "https://youtu.be/JbafQJx1CIA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-p-np",
+       "type": "choice",
+       "origin": "official",
+       "title": "P 与 NP",
+       "prompt": "P、NP 的准确含义是？",
+       "options": [
+        "P = 多项式时间内**可判定**的问题类；NP = 多项式时间内**可验证**解的问题类（验证器多项式）",
+        "P = 实际能算的，NP = 算不了的",
+        "NP = 非多项式",
+        "P 与 NP 已证明相等"
+       ],
+       "answer": 0,
+       "explain": "NP 是 nondeterministic polynomial：多项式可验证 ⟺ 非确定性多项式可判定（第 19 讲）。"
+      },
+      {
+       "id": "q-reduction",
+       "type": "text",
+       "origin": "official",
+       "title": "归约的方向",
+       "prompt": "要证明问题 $X$ 至少和 $Y$ 一样难（$Y \\le_p X$），要把哪个问题归约到哪个问题？（写如 `Y 到 X`）",
+       "answer": [
+        "Y 到 X",
+        "Y to X",
+        "把 Y 归约到 X",
+        "Y≤X"
+       ],
+       "explain": "$Y \\le_p X$：多项式时间把 $Y$ 的实例变换成 $X$ 的实例，$X$ 有多项式解法 ⟹ $Y$ 也有；SAT 是 NP 完全的起点（第 19 讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：课程复习",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lec20",
+       "title": "第 20 讲：课程复习"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=31"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 20 讲（YouTube）",
+       "url": "https://youtu.be/2NMtS1ecb3o"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义 PDF（英文）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa4f264093faf990054cc4820553bb46_MIT6_006S20_lec20.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-review-interfaces",
+       "type": "choice",
+       "origin": "review",
+       "title": "两大接口",
+       "prompt": "全课反复出现的两大 ADT 是？",
+       "options": [
+        "序列（按位置读写）与集合（按键查找/排序）",
+        "数组和链表",
+        "栈和队列",
+        "图和树"
+       ],
+       "answer": 0,
+       "explain": "第 20 讲复习的主线：序列接口（数组/链表/树实现）与集合接口（哈希/平衡树实现），各实现按操作代价选型。"
+      }
+     ]
+    },
+    {
+     "id": "lec21",
+     "kind": "lecture",
+     "title": "第 21 讲：算法的下一步",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lec21",
+       "title": "第 21 讲：算法的下一步"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · MIT 6.006 2020 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1fu41127MN/?p=32"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · MIT OpenCourseWare 第 21 讲（YouTube）",
+       "url": "https://youtu.be/4nXw-f6NJ9s"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方讲义页（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-next-steps",
+       "type": "choice",
+       "origin": "review",
+       "title": "学完 6.006 之后",
+       "prompt": "第 21 讲给的方向包括哪些？",
+       "options": [
+        "6.046 高级算法、随机化/近似/在线算法、各应用领域的算法课",
+        "不用再学算法了",
+        "只学机器学习",
+        "转向硬件"
+       ],
+       "answer": 0,
+       "explain": "Next Steps 介绍进阶算法课（6.046 算法设计与分析等）与算法在其他课程里的角色（第 21 讲）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核（改编自官方 Quiz 1–3 与 Final 真题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方 Quiz 1（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/quizzes/"
+      },
+      {
+       "kind": "exams",
+       "label": "官方 Final（OCW）",
+       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/quizzes/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

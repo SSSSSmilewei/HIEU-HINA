@@ -1,0 +1,189 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1091c",
+  "title": "New Year and the Sphere Transmission",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/1091/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n有 $n$ 个人围成一圈坐着，按照座位顺序编号为 $1$ 到 $n$。也就是说，对于所有 $i$ 从 $1$ 到 $n-1$，编号为 $i$ 和 $i+1$ 的人是相邻的，编号为 $n$ 和 $1$ 的人也是相邻的。\n\n编号为 $1$ 的人一开始手里有一个球。他选择一个不超过 $n$ 的正整数 $k$，将球传给他顺时针方向的第 $k$ 个邻居，然后那个人再将球传给他顺时针方向的第 $k$ 个邻居，如此循环，直到编号为 $1$ 的人再次拿到球为止。当他再次拿到球时，球不再被传递。\n\n例如，如果 $n = 6$ 且 $k = 4$，球的传递顺序为 $[1, 5, 3, 1]$。\n\n考虑所有碰过球的人的编号集合。游戏的乐趣值（fun value）定义为所有碰过球的人的编号之和。在上面的例子中，乐趣值为 $1 + 5 + 3 = 9$。\n\n请你找出并输出所有可能的乐趣值的集合，遍历所有可能的正整数 $k$。可以证明，在本题的约束下，球总会在有限步内回到编号为 $1$ 的人手中，且对于给定的 $n$，可能的乐趣值不超过 $10^5$ 个。\n\n### 输入格式\n\n输入仅一行，包含一个整数 $n$（$2 \\leq n \\leq 10^9$），表示参与传球的人数。\n\n### 输出格式\n\n设所有可能的乐趣值为 $f_1, f_2, \\dots, f_m$。\n\n输出一行，包含 $m$ 个递增排列的整数 $f_1$ 到 $f_m$，用空格分隔。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n6\n\n输出：\n1 5 9 21\n```\n\n**样例 2**\n\n```text\n输入：\n16\n\n输出：\n1 10 28 64 136\n```\n\n### 说明/提示\n\n在第一个样例中，我们已经展示了选择 $k = 4$ 时乐趣值为 $9$，选择 $k = 2$ 时也是 $9$。选择 $k = 6$ 时乐趣值为 $1$。选择 $k = 3$ 时乐趣值为 $5$，而 $k = 1$ 或 $k = 5$ 时乐趣值为 $21$。\n\n![](/oj/assets/cf-1091c/df6e5e09d957.png)\n\n在第二个样例中，乐趣值 $1$、$10$、$28$、$64$ 和 $136$ 分别可以通过 $k = 16$、$8$、$4$、$10$ 和 $11$ 得到。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "6",
+        "output": "1 5 9 21",
+        "hidden": false
+      },
+      {
+        "input": "16",
+        "output": "1 10 28 64 136",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math",
+    "number theory"
+  ],
+  "statementEn": "There are $n$ people sitting in a circle, numbered from $1$ to $n$ in the order in which they are seated. That is, for all $i$ from $1$ to $n-1$, the people with id $i$ and $i+1$ are adjacent. People with id $n$ and $1$ are adjacent as well.\n\nThe person with id $1$ initially has a ball. He picks a positive integer $k$ at most $n$, and passes the ball to his $k$-th neighbour in the direction of increasing ids, that person passes the ball to his $k$-th neighbour in the same direction, and so on until the person with the id $1$ gets the ball back. When he gets it back, people do not pass the ball any more.\n\nFor instance, if $n = 6$ and $k = 4$, the ball is passed in order $[1, 5, 3, 1]$.\n\nConsider the set of all people that touched the ball. The fun value of the game is the sum of the ids of people that touched it. In the above example, the fun value would be $1 + 5 + 3 = 9$.\n\nFind and report the set of possible fun values for all choices of positive integer $k$. It can be shown that under the constraints of the problem, the ball always gets back to the $1$-st player after finitely many steps, and there are no more than $10^5$ possible fun values for given $n$.\n\n### Input\n\nThe only line consists of a single integer $n$ ($2 \\leq n \\leq 10^9$) — the number of people playing with the ball.\n\n### Output\n\nSuppose the set of all fun values is $f_1, f_2, \\dots, f_m$.\n\nOutput a single line containing $m$ space separated integers $f_1$ through $f_m$ in increasing order.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6\n\nOutput:\n1 5 9 21\n```\n\n**Example 2**\n\n```text\nInput:\n16\n\nOutput:\n1 10 28 64 136\n```\n\n### Note\n\nIn the first sample, we've already shown that picking $k = 4$ yields fun value $9$, as does $k = 2$. Picking $k = 6$ results in fun value of $1$. For $k = 3$ we get fun value $5$ and with $k = 1$ or $k = 5$ we get $21$.\n\nIn the second sample, the values $1$, $10$, $28$, $64$ and $136$ are achieved for instance for $k = 16$, $8$, $4$, $10$ and $11$, respectively.\n"
+}

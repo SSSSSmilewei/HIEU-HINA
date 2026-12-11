@@ -1,5 +1,7 @@
 # 再说 Hello
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 要解决的问题
 
 在名为 `sentimental-hello` 的文件夹中，创建名为 `hello.py` 的文件，实现一个程序：提示用户输入姓名，然后打印 `hello, so-and-so`，其中 `so-and-so` 是用户输入的姓名，就像你在[习题集 1](/courses/cs50x/learn/pset-1)中做的那样。不同的是，这次你的程序要用 Python 来写！

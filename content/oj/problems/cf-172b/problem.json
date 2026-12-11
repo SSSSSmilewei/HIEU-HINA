@@ -1,0 +1,360 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-172b",
+  "title": "Pseudorandom Sequence Period",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/172/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPolycarpus 最近对伪随机数序列产生了兴趣。他了解到，许多编程语言通过相似的方式生成这样的序列：\n$$\nr_{i} = (a \\cdot r_{i-1} + b) \\bmod m\n$$\n（其中 $i \\geq 1$）。这里 $a$、$b$、$m$ 是常数，由该伪随机数生成器的实现所确定，$r_0$ 是所谓的随机种子 randseed（可以通过如 RandSeed(r) 或 srand(n) 这样的函数设置），而 $\\bmod$ 符号表示取余运算。\n\n例如，如果 $a = 2, b = 6, m = 12, r_0 = 11$，那么生成的序列为：$4, 2, 10, 2, 10, 2, 10, 2, 10, 2, 10,...$。\n\nPolycarpus 发现任何这样的序列迟早都会形成一个循环，但循环部分可能不会一开始就出现，因此存在一个前置部分（preperiod）和周期部分。例如上述例子中，前置部分的长度为 1，周期为 2。\n\n你的任务是给定 $a,b,m$ 和 $r_0$ 的值，求出该序列的周期长度。形式化地说，你需要找到最小的正整数 $t$，使得存在某个正整数 $k$，对于所有 $i \\geq k$ 都有 $r_i = r_{i+t}$。\n\n### 输入格式\n\n输入仅一行，包含四个整数 $a$、$b$、$m$ 和 $r_0$（$1 \\leq m \\leq 10^5, 0 \\leq a, b \\leq 1000, 0 \\leq r_0 < m$），用空格隔开。\n\n### 输出格式\n\n输出一个整数，表示该序列的周期长度。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 6 12 11\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n2 3 5 1\n\n输出：\n4\n```\n\n**样例 3**\n\n```text\n输入：\n3 6 81 9\n\n输出：\n1\n```\n\n### 说明/提示\n\n第一个样例已在上文中描述。\n\n第二个样例得到的序列（从第一个元素开始）为：$0,3,4,1,0,3,4,1,0,...$。\n\n第三个样例得到的序列（从第一个元素开始）为：$33,24,78,78,78,78,...$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 6 12 11",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "2 3 5 1",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "3 6 81 9",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "*special",
+    "implementation",
+    "number theory"
+  ],
+  "statementEn": "Polycarpus has recently got interested in sequences of pseudorandom numbers. He learned that many programming languages generate such sequences in a similar way: $$r_{i} = (a \\cdot r_{i-1} + b) \\mod m$$ (for i ≥ 1). Here a, b, m are constants, fixed for the given realization of the pseudorandom numbers generator, r0 is the so-called randseed (this value can be set from the program using functions like RandSeed(r) or srand(n)), and $$\\bmod$$ denotes the operation of taking the remainder of division.\n\nFor example, if a = 2, b = 6, m = 12, r0 = 11, the generated sequence will be: 4, 2, 10, 2, 10, 2, 10, 2, 10, 2, 10, ....\n\nPolycarpus realized that any such sequence will sooner or later form a cycle, but the cycle may occur not in the beginning, so there exist a preperiod and a period. The example above shows a preperiod equal to 1 and a period equal to 2.\n\nYour task is to find the period of a sequence defined by the given values of a, b, m and r0. Formally, you have to find such minimum positive integer t, for which exists such positive integer k, that for any i ≥ k: ri = ri + t.\n\n### Input\n\nThe single line of the input contains four integers a, b, m and r0 (1 ≤ m ≤ 105, 0 ≤ a, b ≤ 1000, 0 ≤ r0 < m), separated by single spaces.\n\n### Output\n\nPrint a single integer — the period of the sequence.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 6 12 11\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n2 3 5 1\n\nOutput:\n4\n```\n\n**Example 3**\n\n```text\nInput:\n3 6 81 9\n\nOutput:\n1\n```\n\n### Note\n\nThe first sample is described above.\n\nIn the second sample the sequence is (starting from the first element): 0, 3, 4, 1, 0, 3, 4, 1, 0, ...\n\nIn the third sample the sequence is (starting from the first element): 33, 24, 78, 78, 78, 78, ...\n"
+}

@@ -10,7 +10,7 @@
  "language": "C, Python, SQL, HTML, CSS, JavaScript",
  "prerequisites": "无",
  "difficulty": 2,
- "hours": "20 小时",
+ "hours": "100 小时",
  "summary": "连续多年被哈佛大学学生评为最受欢迎的公选课程。Malan 教授上课非常有激情，撕黄页讲二分法的场面让人记忆犹新（笑）。但因为它的入门以及全校公选的属性，课程内容难度比较温和，但是课程作业质量非常高而且全部免费开源，非常适合小白入门，或者大佬休闲。",
  "tags": [],
  "license": "讲义与习题 © Harvard CS50，CC BY-NC-SA 4.0；中文翻译 HIANA，同协议",
@@ -54,6 +54,32 @@
    "id": "week-0",
    "title": "第 0 周：Scratch",
    "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "开始之前：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "CS50x 2026 官网",
+       "url": "https://cs50.harvard.edu/x/"
+      },
+      {
+       "kind": "website",
+       "label": "cs50.dev 在线环境",
+       "url": "https://cs50.dev/"
+      }
+     ],
+     "practice": []
+    },
     {
      "id": "w0-lecture",
      "kind": "lecture",

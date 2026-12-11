@@ -1,0 +1,70 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc173b",
+  "title": "Judge Status Summary",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc173/tasks/abc173_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n高桥君正在参加编程竞赛 AXC002，并且已经为问题 A 提交了代码。\n\n本题共有 $N$ 个测试用例。\n\n对于每个测试用例 $i$（$1 \\leq i \\leq N$），会给出一个表示评测结果的字符串 $S_i$，请分别统计评测结果为 `AC`、`WA`、`TLE`、`RE` 的个数。\n\n输出格式请参见输出栏。\n\n### 输入格式\n\n输入以以下格式从标准输入读入。\n\n> $N$  \n> $S_1$  \n> $\\vdots$  \n> $S_N$\n\n### 输出格式\n\n设评测结果为 `AC`、`WA`、`TLE`、`RE` 的测试用例个数分别为 $C_0$、$C_1$、$C_2$、$C_3$，请按如下格式输出：\n\n> AC x $C_0$  \n> WA x $C_1$  \n> TLE x $C_2$  \n> RE x $C_3$\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n6\nAC\nTLE\nAC\nAC\nWA\nTLE\n\n输出：\nAC x 3\nWA x 1\nTLE x 2\nRE x 0\n```\n\n**样例 2**\n\n```text\n输入：\n10\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\n\n输出：\nAC x 10\nWA x 0\nTLE x 0\nRE x 0\n```\n\n### 说明/提示\n\n### 限制条件\n\n- $1 \\leq N \\leq 10^5$\n- $S_i$ 只会是 `AC`、`WA`、`TLE`、`RE` 其中之一\n\n### 样例解释 1\n\n评测结果为 `AC` 的用例有 $3$ 个，`WA` 的用例有 $1$ 个，`TLE` 的用例有 $2$ 个，`RE` 的用例有 $0$ 个。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "6\nAC\nTLE\nAC\nAC\nWA\nTLE",
+        "output": "AC x 3\nWA x 1\nTLE x 2\nRE x 0",
+        "hidden": false
+      },
+      {
+        "input": "10\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC",
+        "output": "AC x 10\nWA x 0\nTLE x 0\nRE x 0",
+        "hidden": false
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Takahashi is participating in a programming contest called AXC002, and he has just submitted his code to Problem A.\n\nThe problem has N test cases.\n\nFor each test case $i (1\\leq$ $i \\leq N)$, you are given a string S_i representing the verdict for that test case. Find the numbers of test cases for which the verdict is `AC`, `WA`, `TLE`, and `RE`, respectively.\n\nSee the Output section for the output format.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nS_1\n\\vdots\nS_N\n\n### Output\n\nLet C_0, C_1, C_2, and C_3 be the numbers of test cases for which the verdict is `AC`, `WA`, `TLE`, and `RE`, respectively. Print the following:\n\nAC x C_0\nWA x C_1\nTLE x C_2\nRE x C_3\n\nOutput\n\nLet C_0, C_1, C_2, and C_3 be the numbers of test cases for which the verdict is `AC`, `WA`, `TLE`, and `RE`, respectively. Print the following:\n\nAC x C_0\nWA x C_1\nTLE x C_2\nRE x C_3\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6\nAC\nTLE\nAC\nAC\nWA\nTLE\n\nOutput:\nAC x 3\nWA x 1\nTLE x 2\nRE x 0\n```\n\n**Example 2**\n\n```text\nInput:\n10\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\nAC\n\nOutput:\nAC x 10\nWA x 0\nTLE x 0\nRE x 0\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N \\leq 10^5$\n* S_i is `AC`, `WA`, `TLE`, or `RE`.\n"
+}

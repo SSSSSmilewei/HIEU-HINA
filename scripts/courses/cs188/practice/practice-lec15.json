@@ -1,0 +1,75 @@
+{
+ "lec15": [
+  {
+   "id": "lec15-ve-join",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 7 第 1 题（变量消除）。\n\n改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。查询 P(Y | +z)，证据为 Z = +z。\n\n按消去顺序 X, T, U, V, W 做变量消除。消去 X 后得到新因子 f1(+z | T) = Σx P(x | T) P(+z | x)，剩余因子为 P(T)、P(U|T)、P(V|T)、P(W|T)、P(Y|V,W) 与 f1(+z|T)。接下来消去 T：把当前所有含 T 的因子连接（相乘）并对 T 求和消去，得到的新因子 f2 是：",
+   "options": [
+    "f2(U, V, W, +z) = Σt P(t) P(U|t) P(V|t) P(W|t) f1(+z|t)",
+    "f2(U, V, W, Y, +z) = Σt P(t) P(U|t) P(V|t) P(W|t) P(Y|V,W) f1(+z|t)",
+    "f2(V, W, +z) = Σt P(t) P(V|t) P(W|t) f1(+z|t)",
+    "f2(+z) = Σt P(t) f1(+z|t)"
+   ],
+   "answer": 0,
+   "explain": "消去 T 时，必须把所有包含 T 的因子——P(T)、P(U|T)、P(V|T)、P(W|T)、f1(+z|T)——全部连接后对 T 求和；P(Y|V,W) 不含 T，不参与连接。因此新因子以 U、V、W 为未取值变量（+z 已固定为证据）。注意 P(U|T) 不能漏掉：U 此时尚未消去。",
+   "origin": "official"
+  },
+  {
+   "id": "lec15-ve-size",
+   "type": "text",
+   "prompt": "改编自官方讨论课 7 第 1 题（变量消除）。\n\n改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。查询 P(Y | +z)，证据为 Z = +z。\n\n沿用消去顺序 X, T, U, V, W（所有变量均为二值，证据 Z = +z 已固定）。该过程中生成的最大因子 f2(U, V, W, +z) 的因子表共包含多少个概率条目（多少行）？",
+   "answer": [
+    "8",
+    "8 行",
+    "8行",
+    "2^3",
+    "2^3 = 8",
+    "2^3=8"
+   ],
+   "explain": "f2 有 3 个未取值的二值变量 U、V、W，每个变量 2 个取值，故因子表大小为 2^3 = 8 行（只需为每个 (u, v, w) 组合存一个 +z 的值）。相比之下，枚举推理要构造 2^7 = 128 行的完整联合表；变量消除的意义正在于把最大因子的规模压下来。",
+   "origin": "official"
+  },
+  {
+   "id": "lec15-ve-order",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 7 第 1 题（变量消除）。\n\n改编自官方讨论课 7 第 1 题所用的贝叶斯网络：T 为根节点，从 T 引出四条边分别指向 U、V、W、X；V 和 W 共同指向 Y；X 指向 Z。全部变量都是二值的。查询 P(Y | +z)，证据为 Z = +z。\n\n如果改用消去顺序 X, U, T, V, W，下列说法正确的是：",
+   "options": [
+    "最大因子仍是 8 行；消去顺序不影响因子大小",
+    "最大因子为 4 行：先消去的叶节点 U 可直接删掉（Σu P(u|T) = 1），随后消去 T 得到只含 V、W 两个未取值变量的因子",
+    "最大因子为 2 行；任何顺序都能把所有因子压到 2 行",
+    "该顺序更差：消去叶节点 U 时会生成关于 T 的巨大因子"
+   ],
+   "answer": 1,
+   "explain": "U 是叶节点（既非查询也非证据变量），消去它只需 Σu P(u|T) = 1，等于直接把该节点从图中删掉。之后消去 T 得 f(V, W, +z)（2 个未取值变量 → 4 行），消去 V 得 f(W, Y, +z)（同样 4 行），最后消去 W 得 f(Y, +z)（2 行）。全程最大因子 2^2 = 4 行，优于原顺序的 8 行——这说明消去顺序的选择直接影响计算量。",
+   "origin": "official"
+  },
+  {
+   "id": "lec15-posterior",
+   "type": "code",
+   "lang": "python",
+   "title": "用条件概率表算后验",
+   "prompt": "（自编复习题）变量消除思想的最小情形。给定「共同原因」贝叶斯网络：A 同时指向 B 和 C。starter 中已给出全部条件概率表 P(A)、P(B|A)、P(C|A)。\n\n请补全函数 posterior_a(pb, pc)：当观察到 B = pb、C = pc（取 '+' 或 '-'）时，返回 P(A = '+' | B = pb, C = pc)。请显式地用联合概率之比计算（归一化），不要硬编码答案。",
+   "starter": "P_A = {'+': 0.3, '-': 0.7}\n# P_B_given_A[(a, b)] = P(B=b | A=a)；P_C_given_A[(a, c)] = P(C=c | A=a)\nP_B_given_A = {('+', '+'): 0.9, ('+', '-'): 0.1, ('-', '+'): 0.2, ('-', '-'): 0.8}\nP_C_given_A = {('+', '+'): 0.7, ('+', '-'): 0.3, ('-', '+'): 0.4, ('-', '-'): 0.6}\n\ndef posterior_a(pb, pc):\n    \"\"\"返回 P(A='+' | B=pb, C=pc)。pb、pc 取 '+' 或 '-'。\"\"\"\n    ______\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "观察到 +b、+c 时的后验",
+     "stdin": "round(posterior_a('+', '+'), 6)\n",
+     "stdout": "0.771429\n"
+    },
+    {
+     "name": "观察到 +b、−c 时的后验",
+     "stdin": "round(posterior_a('+', '-'), 6)\n",
+     "stdout": "0.490909\n"
+    },
+    {
+     "name": "观察到 −b、−c 时的后验",
+     "stdin": "round(posterior_a('-', '-'), 6)\n",
+     "stdout": "0.026087\n"
+    }
+   ],
+   "solution": "P_A = {'+': 0.3, '-': 0.7}\nP_B_given_A = {('+', '+'): 0.9, ('+', '-'): 0.1, ('-', '+'): 0.2, ('-', '-'): 0.8}\nP_C_given_A = {('+', '+'): 0.7, ('+', '-'): 0.3, ('-', '+'): 0.4, ('-', '-'): 0.6}\n\ndef posterior_a(pb, pc):\n    \"\"\"返回 P(A='+' | B=pb, C=pc)。pb、pc 取 '+' 或 '-'。\"\"\"\n    num = P_A['+'] * P_B_given_A[('+', pb)] * P_C_given_A[('+', pc)]\n    den = num + P_A['-'] * P_B_given_A[('-', pb)] * P_C_given_A[('-', pc)]\n    return num / den\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "P(A='+', B=pb, C=pc) = P(A='+') · P(pb | A='+') · P(pc | A='+')；分母是把 A 换成 '-' 再算一遍并相加（全概率公式），最后两者相除即归一化。",
+   "origin": "review"
+  }
+ ]
+}

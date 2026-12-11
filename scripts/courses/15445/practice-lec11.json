@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lec11-wal-rule",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "根据预写日志（WAL）的规则，下面哪个顺序是 DBMS 必须遵守的？",
+    "options": [
+      "与某页修改对应的日志记录必须先于该页本身落盘",
+      "脏页必须先写回磁盘，日志记录随后补写",
+      "提交确认可以先返回，日志在后台慢慢刷盘",
+      "顺序无所谓，只要最终数据一致即可"
+    ],
+    "answer": 0,
+    "explain": "WAL 的核心规则是「先写日志，再改数据」：把一个数据库页刷到磁盘之前，必须先把它对应的日志记录写到稳定存储上；事务被认为提交之前，它的全部日志（包括 COMMIT 记录）也必须落盘。选项 B、C 违反这两条铁律：脏页先落盘而日志未落盘，崩溃后既无法重做也无法撤销；先返回提交确认再刷日志，崩溃时会出现「已向用户确认提交但修改丢失」，破坏持久性。"
+  },
+  {
+    "id": "lec11-policy-combo",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "采用 STEAL + NO-FORCE 缓冲池策略的 DBMS，崩溃恢复时需要做什么？",
+    "options": [
+      "既需要 UNDO，也需要 REDO",
+      "只需要 UNDO，不需要 REDO",
+      "只需要 REDO，不需要 UNDO",
+      "既不需要 UNDO，也不需要 REDO"
+    ],
+    "answer": 0,
+    "explain": "STEAL 允许未提交事务的脏页写回磁盘，所以崩溃后磁盘上可能残留未提交的修改，必须 UNDO 清除；NO-FORCE 意味着提交时不必把修改刷盘，所以磁盘上可能缺少已提交事务的修改，必须 REDO 补上。这也是几乎所有真实 DBMS 的选择：运行时性能最好，代价是恢复要做两种动作，ARIES 正是为此设计。"
+  },
+  {
+    "id": "lec11-clr",
+    "origin": "review",
+    "type": "text",
+    "prompt": "ARIES 撤销阶段每撤销一条更新，DBMS 都会为这次撤销动作追加写一条补偿日志记录。请写出这种记录的通用英文缩写。",
+    "answer": ["CLR"],
+    "explain": "补偿日志记录（Compensation Log Record，CLR）描述「撤销了哪条更新」，除更新记录的全部字段外还带 undoNextLSN 指针，指向下一个待撤销的记录。CLR 的关键性质是它永远不需要被撤销：恢复期间再次崩溃，已撤销的修改不会被撤销第二次，这让撤销阶段随时可中断、随时可续跑。"
+  },
+  {
+    "id": "lec11-aries-order",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "ARIES 崩溃恢复的三个阶段，按执行顺序排列是？",
+    "options": [
+      "分析 → 重做 → 撤销（Analysis → Redo → Undo）",
+      "撤销 → 重做 → 分析（Undo → Redo → Analysis）",
+      "分析 → 撤销 → 重做（Analysis → Undo → Redo）",
+      "重做 → 分析 → 撤销（Redo → Analysis → Undo）"
+    ],
+    "answer": 0,
+    "explain": "ARIES 重启后依次执行：分析（从最近一次检查点正向扫日志，重建活跃事务表 ATT 与脏页表 DPT）→ 重做（从 DPT 中最小的 recLSN 开始重复历史，重放全部更新，把数据库恢复到崩溃瞬间的状态）→ 撤销（按 LSN 逆序回滚未提交事务，每步写 CLR）。先重做后撤销是「重复历史」思想的体现：先精确回到崩溃瞬间，再回滚未提交的事务。"
+  }
+]

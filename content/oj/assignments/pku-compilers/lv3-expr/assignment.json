@@ -1,0 +1,88 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "pku-compilers",
+ "id": "lv3-expr",
+ "title": "表达式求值与线性三地址 IR 生成",
+ "semester": "fa23",
+ "source": "https://pku-minic.github.io/online-doc/#/",
+ "license": "题目与判题规则改编自官方在线文档（pku-minic/online-doc，文档 v2.0.0，© MaxXing，CC BY-NC-SA 4.0，semester 字段按文档 v2.0.0 对应的 2023 学年填写）；仅供协会内部学习交流，中文题面 海纳协会",
+ "item": "hw-lv3-expr",
+ "repoDir": "hw/lv3-expr",
+ "intro": "这是把课程里程碑浓缩成的一站内编程题（官方文档的对应章节见题目背景）。四种语言任选其一：编辑器里直接写对应语言的 `main.*`，提交后在沙箱里真实编译运行、逐字节比对输出。测试数据不含超出题面的非法输入。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "lv3-expr",
+   "title": "Lv3 里程碑：表达式求值与线性三地址 IR 生成",
+   "titleEn": "Lv3 Milestone: Expression Evaluation and Linear Three-Address IR",
+   "kind": "io",
+   "languages": [
+    "cpp",
+    "c",
+    "python",
+    "rust"
+   ],
+   "difficulty": "medium",
+   "source": "https://pku-minic.github.io/online-doc/#/",
+   "license": "题目改编自北京大学编译原理实践课程官方文档（pku-minic/online-doc，© MaxXing，CC BY-NC-SA 4.0）的对应章节，由海纳协会改编为输入输出题；测试数据由参考解实跑得出。",
+   "statement": "## 题目背景\n\n官方文档 Lv3 引入了表达式：一元、算术、比较和逻辑运算。你的编译器要能把表达式解析成 AST，再**遍历 AST 生成 Koopa IR**（或任何线性中间表示）。本题直接考这条流水线的两端：递归下降解析求值 + 线性三地址码生成。\n\n## 题目描述\n\n给定一行只含**整数常量**的 SysY 表达式，先输出求值结果，再输出等价的线性三地址 IR。\n\n**文法**（与官方 SysY 一致的优先级，从低到高）：\n\n```ebnf\nExp    ::= LOrExp\nLOrExp ::= LAndExp { \"||\" LAndExp }\nLAndExp ::= EqExp { \"&&\" EqExp }\nEqExp  ::= RelExp { (\"==\" | \"!=\") RelExp }\nRelExp ::= AddExp { (\"<\" | \">\" | \"<=\" | \">=\") AddExp }\nAddExp ::= MulExp { (\"+\" | \"-\") MulExp }\nMulExp ::= UnaryExp { (\"*\" | \"/\" | \"%\") UnaryExp }\nUnaryExp ::= (\"+\" | \"-\" | \"!\") UnaryExp | PrimaryExp\nPrimaryExp ::= \"(\" Exp \")\" | IntConst\n```\n\n**求值语义**：int32 补码回绕（加减乘溢出按 2^32 取模）；除法与取模向零截断（C 语义）；比较、相等、逻辑运算的结果为 `0` 或 `1`；逻辑运算按 C 语义短路求值（本题测试数据保证各子表达式可安全求值，不含除零）。\n\n**IR 规则**（务必逐条照做，判题按字节比对）：\n\n- 每个整数常量生成一行装载指令：`tK = 常量`。\n- 每个一元 `-x` / `!x` 生成一行：`tK = - x` 或 `tK = ! x`（`-`/`!` 与操作数之间**一个空格**）；一元 `+x` **不生成任何指令**，直接用 `x` 的结果。\n- 每个二元运算生成一行：`tK = a OP b`（`OP` 两侧各一个空格）。\n- `tK` 从 `t1` 起按**指令生成顺序**编号；操作数按求值顺序（左操作数先于右操作数）。\n- 最后一行固定为 `ret = tK`，`tK` 是整个表达式的结果所在的临时变量。\n\n## 输入格式\n\n第一行一个整数 T（1 ≤ T ≤ 20），表示表达式个数；接下来 T 行，每行一个表达式（长度不超过 1000）。\n\n## 输出格式\n\n每个表达式依次输出：第一行是 int32 十进制求值结果，接下来若干行 IR 指令，最后一行 `ret = tK`。表达式之间不留空行。\n\n## 样例 1\n\n输入：\n\n```text\n1\n1 + 2 * 3 - -4\n```\n\n输出：\n\n```text\n11\nt1 = 1\nt2 = 2\nt3 = 3\nt4 = t2 * t3\nt5 = t1 + t4\nt6 = 4\nt7 = - t6\nt8 = t5 - t7\nret = t8\n```\n\n## 提示\n\n递归下降照文法一层层写函数即可（`parse_lor` 调 `parse_land` 调……）；求值和生成 IR 可以在同一次遍历里同时做：每个解析函数返回「值 + 临时变量名」。注意 `-` 既可能是二元减又可能是一元负号，取决于解析位置。",
+   "statementEn": "## Background\n\nOfficial documentation Lv3 introduces expressions: unary, arithmetic, comparison, and logical operations. Your compiler must parse an expression into an AST and then **walk the AST to generate Koopa IR** (or any linear intermediate representation). This problem drills both ends of that pipeline: recursive-descent parsing/evaluation plus linear three-address-code generation.\n\n## Problem\n\nGiven one line of SysY expression containing only **integer constants**, first print its value, then print the equivalent linear three-address IR.\n\n**Grammar** (official SysY precedence, lowest to highest):\n\n```ebnf\nExp    ::= LOrExp\nLOrExp ::= LAndExp { \"||\" LAndExp }\nLAndExp ::= EqExp { \"&&\" EqExp }\nEqExp  ::= RelExp { (\"==\" | \"!=\") RelExp }\nRelExp ::= AddExp { (\"<\" | \">\" | \"<=\" | \">=\") AddExp }\nAddExp ::= MulExp { (\"+\" | \"-\") MulExp }\nMulExp ::= UnaryExp { (\"*\" | \"/\" | \"%\") UnaryExp }\nUnaryExp ::= (\"+\" | \"-\" | \"!\") UnaryExp | PrimaryExp\nPrimaryExp ::= \"(\" Exp \")\" | IntConst\n```\n\n**Evaluation semantics**: int32 two's-complement wraparound (+, -, * overflow mod 2^32); division and modulo truncate toward zero (C semantics); comparisons, equality, and logical operations yield `0` or `1`; logical operators short-circuit per C semantics (the test data guarantees every subexpression is safe to evaluate—no division by zero).\n\n**IR rules** (follow them literally; judging is byte-exact):\n\n- Each integer constant emits one load instruction: `tK = constant`.\n- Each unary `-x` / `!x` emits one line: `tK = - x` or `tK = ! x` (**one space** between the operator and its operand); unary `+x` emits **no instruction**—use the result of `x` directly.\n- Each binary operation emits one line: `tK = a OP b` (one space on each side of `OP`).\n- `tK` are numbered from `t1` in **instruction generation order**; operands in evaluation order (left before right).\n- The last line is always `ret = tK`, where `tK` holds the value of the whole expression.\n\n## Input\n\nLine 1: an integer T (1 ≤ T ≤ 20), the number of expressions; then T lines, each one expression (length at most 1000).\n\n## Output\n\nFor each expression in order: the int32 decimal value on the first line, then the IR instructions, then the final `ret = tK`. No blank lines between expressions.\n\n## Sample 1\n\nInput:\n\n```text\n1\n1 + 2 * 3 - -4\n```\n\nOutput:\n\n```text\n11\nt1 = 1\nt2 = 2\nt3 = 3\nt4 = t2 * t3\nt5 = t1 + t4\nt6 = 4\nt7 = - t6\nt8 = t5 - t7\nret = t8\n```\n\n## Hints\n\nWrite recursive descent with one function per grammar level (`parse_lor` calls `parse_land` which calls …); evaluation and IR generation can happen in the same pass—each parse function returns \"value + temp name\". Beware that `-` is a binary minus or a unary negation depending on parse position.",
+   "editable": [
+    "main.cpp",
+    "main.c",
+    "main.py",
+    "main.rs"
+   ],
+   "focus": {
+    "file": "main.cpp"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "1\n1 + 2 * 3 - -4\n",
+      "output": "11\nt1 = 1\nt2 = 2\nt3 = 3\nt4 = t2 * t3\nt5 = t1 + t4\nt6 = 4\nt7 = - t6\nt8 = t5 - t7\nret = t8\n"
+     },
+     {
+      "input": "1\n(1 + 2) * (3 - 4)\n",
+      "output": "-3\nt1 = 1\nt2 = 2\nt3 = t1 + t2\nt4 = 3\nt5 = 4\nt6 = t4 - t5\nt7 = t3 * t6\nret = t7\n"
+     },
+     {
+      "input": "2\n10 % 3 + 7 / 2\n2147483647 + 1\n",
+      "output": "4\nt1 = 10\nt2 = 3\nt3 = t1 % t2\nt4 = 7\nt5 = 2\nt6 = t4 / t5\nt7 = t3 + t6\nret = t7\n-2147483648\nt1 = 2147483647\nt2 = 1\nt3 = t1 + t2\nret = t3\n"
+     },
+     {
+      "input": "1\n1 < 2 && 3 >= 3 || 0\n",
+      "output": "1\nt1 = 1\nt2 = 2\nt3 = t1 < t2\nt4 = 3\nt5 = 3\nt6 = t4 >= t5\nt7 = t3 && t6\nt8 = 0\nt9 = t7 || t8\nret = t9\n"
+     },
+     {
+      "input": "3\n-(-5) + 10 == 5\n!0 + (4 >= 4)\n6 / 2 % 4 * 3\n",
+      "output": "0\nt1 = 5\nt2 = - t1\nt3 = - t2\nt4 = 10\nt5 = t3 + t4\nt6 = 5\nt7 = t5 == t6\nret = t7\n2\nt1 = 0\nt2 = ! t1\nt3 = 4\nt4 = 4\nt5 = t3 >= t4\nt6 = t2 + t5\nret = t6\n9\nt1 = 6\nt2 = 2\nt3 = t1 / t2\nt4 = 4\nt5 = t3 % t4\nt6 = 3\nt7 = t5 * t6\nret = t7\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "Lv3.1 一元表达式",
+     "href": "/courses/pku-compilers/lesson/lv3-unary"
+    },
+    {
+     "label": "Lv3.2 算术表达式",
+     "href": "/courses/pku-compilers/lesson/lv3-arithmetic"
+    }
+   ],
+   "hints": [
+    "把文法直接翻译成函数：每个非终结符一个函数，返回 (值, 临时变量名) 二元组；表达式函数里循环吃同优先级的运算符。",
+    "生成指令和求值同步做：叶子常量 `tK = 常量`；二元运算先递归左、再递归右，然后 `tK = 左 OP 右`。一元 `-`/`!` 也占一个新临时变量，一元 `+` 直接透传。",
+    "注意 `- -4`：第一个 `-` 是二元减号（在 AddExp 里），第二个才是一元负号（在 UnaryExp 里）；求值用 int32（`int32_t`），溢出自然回绕。"
+   ],
+   "explain": "IR 的临时变量编号顺序就是后序遍历（左 → 右 → 根）的顺序；官方文档 Lv3 各节给你的 Koopa IR 比这里的 TAC 更结构化（基本块、符号），但「左值先算、运算产生新值」的纪律是一样的。短路求值需要控制流（Lv6.2），本题用「不含除零」的测试数据绕开了这一点。",
+   "tags": [
+    "语法分析"
+   ]
+  }
+ ]
+}

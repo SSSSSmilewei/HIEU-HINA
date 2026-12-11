@@ -1,5 +1,7 @@
+import { avatarUrl } from "./profile";
 import { z } from "zod";
 import { getSetting } from "../db";
+import { ensureUser, forgejoEnabled } from "../forgejo";
 import { type Ctx, HttpError, type Router, json } from "../http";
 import {
   AccountError,
@@ -10,6 +12,7 @@ import {
   resetWithCode,
   setDisplayName,
   setOwnClass,
+  setOwnUsername,
   setOwnPassword,
   touchLastSeen,
 } from "../members";
@@ -27,7 +30,7 @@ export async function registrationOpen(db: D1Database): Promise<boolean> {
 }
 
 /** /api/auth/me 里的 member。校外账号的 studentNo 是空字符串（旧版 App 认这个字段）。 */
-export function memberJson(u: { id: string; kind: string; studentNo: string; username: string | null; email: string | null; org: string | null; name: string; displayName: string | null; className: string | null }) {
+export function memberJson(u: { id: string; kind: string; studentNo: string; username: string | null; email: string | null; org: string | null; name: string; displayName: string | null; className: string | null; avatarKey?: string | null }) {
   const external = u.kind === "external";
   return {
     id: u.id,
@@ -39,6 +42,7 @@ export function memberJson(u: { id: string; kind: string; studentNo: string; use
     name: u.name,
     displayName: u.displayName,
     className: u.className,
+    avatar: avatarUrl(u.id, u.avatarKey ?? null),
   };
 }
 
@@ -203,6 +207,23 @@ export function authRoutes(api: Router) {
     const { className } = z.object({ className: z.string().max(60) }).parse(await c.body());
     try {
       return json({ className: await setOwnClass(c.env.DB, uid, className) });
+    } catch (err) {
+      if (err instanceof AccountError) throw new HttpError(err.status, err.message);
+      throw err;
+    }
+  });
+
+  /** 本人设置 / 修改用户名（校内老账号补填，校外也能改）。返回 username。 */
+  api.put("/api/me/username", async (c) => {
+    const uid = memberId(c);
+    const { username } = z.object({ username: z.string().max(40) }).parse(await c.body());
+    try {
+      const u = requireUser(c);
+      const value = await setOwnUsername(c.env.DB, uid, username);
+      // 已经有仓库账号的，仓库账号跟着改名（失败不影响平台用户名，下次提交时会再试）
+      if (forgejoEnabled(c.env) && (await c.env.DB.prepare("SELECT 1 AS x FROM forgejo_users WHERE user_id = ?").bind(uid).first()))
+        await ensureUser(c.env, { id: uid, name: u.name, studentNo: u.studentNo, username: value, kind: u.kind }).catch((e) => console.error("仓库账号改名失败", e));
+      return json({ username: value });
     } catch (err) {
       if (err instanceof AccountError) throw new HttpError(err.status, err.message);
       throw err;

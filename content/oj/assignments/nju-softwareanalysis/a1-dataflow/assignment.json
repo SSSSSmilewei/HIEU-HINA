@@ -1,0 +1,168 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "nju-softwareanalysis",
+  "id": "a1-dataflow",
+  "title": "作业 1：数据流分析（活跃变量与可用表达式）",
+  "semester": "sp20",
+  "language": "zh",
+  "source": "https://tai-e.pascal-lab.net/intro/overview.html",
+  "license": "题目改编自南京大学《软件分析》官方实验作业（李樾、谭添，tai-e.pascal-lab.net，仅供学习交流）；站内判题改造（文本化输入、Python 判题、数据规模裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a1-dataflow",
+  "repoDir": "assignment/a1",
+  "intro": "对应官方实验作业 A1（活跃变量分析和迭代求解器）与第 3–4 讲内容。站内把官方在 Tai-e（Java）框架里实现的作业改编成语言无关的文本题：给定一段迷你三地址码程序与其控制流，实现课堂伪代码里的数据流分析算法，输出每个程序点的分析结果。\n两种输入输出语言都行？本作业只开 Python 判题；想用 Java 做官方原版作业，请到课程页链接的官方实验主页。",
+  "introEn": "Corresponds to official assignment A1 (live variable analysis and the iterative solver) and Lectures 3-4. The on-site version turns the official Tai-e (Java) assignment into language-neutral text problems: given a mini three-address-code program and its control flow, implement the data-flow algorithms from the lecture pseudocode and output the analysis result at each program point.\nOnly Python is accepted here; for the original Java/Tai-e version, follow the official assignment pages linked from the course page.",
+  "problems": [
+    {
+      "id": "live-variables",
+      "title": "第 1 题：活跃变量分析（后向 may 数据流）",
+      "titleEn": "Task 1: Live Variable Analysis (backward may dataflow)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "## 题目：活跃变量分析\n实现后向的**活跃变量分析（Live Variables Analysis）**：对每条语句 $s$，$\\mathrm{OUT}[s]$ 是「$s$ 执行完之后，其值在从 $s$ 出发的某条路径上、在 $s$ 之前不会被重新定值地被使用」的变量集合（may 分析，并集合并）。\n**数据流方程**（$\\mathrm{use}$ 是本条语句读的变量、$\\mathrm{def}$ 是写的变量）：$$\\mathrm{IN}[s] = \\mathrm{use}[s] \\cup (\\mathrm{OUT}[s] - \\mathrm{def}[s]), \\qquad \\mathrm{OUT}[s] = \\bigcup_{p \\in succ(s)} \\mathrm{IN}[p]$$没有后继的语句（`return`）$\\mathrm{OUT} = \\varnothing$。\n## 输入格式\n第 1 行一个整数 $N$（$1 \\le N \\le 200$）。接下来 $N$ 行是语句，第 $i$ 行（从 0 计）是下面之一：\n- `a = b OP c`：二元运算，`OP` 是 `+ - * /` 之一；\n- `a = b`：拷贝；\n- `a = 7`：常数装载（右侧是非负整数常量）；\n- `a = input`：读入未知值（不读任何变量、定义 `a`）；\n- `if a RELOP k goto t`：条件跳转，`RELOP` 是 `== != < <= > >=` 之一，`k` 是整数常量，`t`（$0 \\le t < N$）是目标语句下标；\n- `goto t`：无条件跳转；\n- `return a`：返回（没有后继）；\n- `print a`：使用 `a`，不定值。\n控制流：非跳转语句的后继是 $i+1$（若存在）；`goto t` 的后继只有 $t$；`if … goto t` 的后继是 $t$ 与 $i+1$ （若存在）；`return` 没有后继。保证 $N-1$ 行（最后一条）是 `return`。\n## 输出格式\n输出 $N$ 行：第 $i$ 行是语句 $i$ 的 $\\mathrm{OUT}[i]$，按变量名**字典序**空格分隔；空集输出 `-`。\n## 样例\n```text\n输入\n5\nx0 = 1\nx1 = x0\nx2 = x0 + x1\nprint x1\nreturn x2\n输出\nx0\nx0 x1\nx1 x2\nx2\n- \n```\n解释：后向走方程——末条 `return x2` 没有后继，OUT 为空；$\\mathrm{OUT}[3]=\\mathrm{IN}[4]=\\{x2\\}$；$\\mathrm{OUT}[2]=\\mathrm{IN}[3]=\\{x1,x2\\}$；$\\mathrm{OUT}[1]=\\mathrm{IN}[2]=\\{x0,x1\\}$（语句 2 还要读它们）；$\\mathrm{OUT}[0]=\\mathrm{IN}[1]=\\{x0\\}$。",
+      "statementEn": "## Problem: Live Variable Analysis\nImplement backward **live variable analysis**: for each statement $s$, $\\mathrm{OUT}[s]$ is the set of variables whose value may be used, before being overwritten, along some path starting after $s$ (a may analysis, merged by union).\n**Data-flow equations** ($\\mathrm{use}$ = variables read, $\\mathrm{def}$ = variable written): $$\\mathrm{IN}[s] = \\mathrm{use}[s] \\cup (\\mathrm{OUT}[s] - \\mathrm{def}[s]), \\qquad \\mathrm{OUT}[s] = \\bigcup_{p \\in succ(s)} \\mathrm{IN}[p]$$ A statement with no successor (`return`) has $\\mathrm{OUT} = \\varnothing$.\n## Input Format\nLine 1 holds one integer $N$ ($1 \\le N \\le 200$). The next $N$ lines are statements; line $i$ (0-indexed) is one of:\n- `a = b OP c`: binary operation, `OP` is one of `+ - * /`;\n- `a = b`: copy;\n- `a = 7`: constant load (right side is a non-negative integer constant);\n- `a = input`: unknown value (reads nothing, defines `a`);\n- `if a RELOP k goto t`: conditional jump, `RELOP` is one of `== != < <= > >=`, `k` an integer constant, `t` ($0 \\le t < N$) the target statement index;\n- `goto t`: unconditional jump;\n- `return a`: return (no successors);\n- `print a`: uses `a`, defines nothing.\nControl flow: a non-jump statement's successor is $i+1$ (if it exists); `goto t` has only $t$; `if ... goto t` has successors $t$ and $i+1$ (if it exists); `return` has none. The last statement (line $N-1$) is guaranteed to be `return`.\n## Output Format\nOutput $N$ lines: line $i$ is $\\mathrm{OUT}[i]$ of statement $i$, variables sorted in **lexicographic order** and space-separated; print `-` for the empty set.\n## Example\n```text\nInput\n5\nx0 = 1\nx1 = x0\nx2 = x0 + x1\nprint x1\nreturn x2\nOutput\nx0\nx0 x1\nx1 x2\nx2\n- \n```\nExplanation: walking the backward equations — the final `return x2` has no successors, so its OUT is empty; $\\mathrm{OUT}[3]=\\mathrm{IN}[4]=\\{x2\\}$; $\\mathrm{OUT}[2]=\\mathrm{IN}[3]=\\{x1,x2\\}$; $\\mathrm{OUT}[1]=\\mathrm{IN}[2]=\\{x0,x1\\}$ (statement 2 still reads them); $\\mathrm{OUT}[0]=\\mathrm{IN}[1]=\\{x0\\}$.",
+      "editable": [
+        "live-variables.py"
+      ],
+      "focus": {
+        "file": "live-variables.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "8\nif x3 <= 8 goto 5\nx1 = x3\nprint x1\nx0 = x4 + x5\ngoto 6\nx5 = x1\nprint x4\nreturn x0\n",
+            "output": "x0 x1 x3 x4 x5\nx1 x4 x5\nx4 x5\nx0 x4\nx0 x4\nx0 x4\nx0\n-\n",
+            "hidden": false
+          },
+          {
+            "input": "14\nif x4 >= 5 goto 11\nx2 = x3 / x2\nprint x4\nx4 = x1 * x3\nx0 = input\ngoto 7\nx2 = 6\nx0 = x5\nif x3 <= 1 goto 9\nprint x1\ngoto 11\nx0 = x4 + 7\nprint x5\nreturn x4\n",
+            "output": "x1 x2 x3 x4 x5\nx1 x3 x4 x5\nx1 x3 x5\nx1 x3 x4 x5\nx1 x3 x4 x5\nx1 x3 x4 x5\nx1 x3 x4 x5\nx1 x3 x4 x5\nx1 x4 x5\nx4 x5\nx4 x5\nx4 x5\nx4\n-\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "先把每条语句的 use/def 抽出来（if/print/return 只用不写，input 只写不用，二元运算读两个操作数），再按「goto/if/return/顺序」四类写出后继表。",
+        "后向分析要逆序扫描；汇合是并集：OUT[i] = 所有后继 IN 的并。迭代到一轮下来没有任何集合变化为止。",
+        "终止性由格保证（每轮每个集合只会变大、变量有限），放心写朴素迭代；输出前对每个集合 sorted()。"
+      ],
+      "knowledge": [
+        {
+          "label": "数据流分析应用（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l03-dfa-applications-1"
+        },
+        {
+          "label": "学习指南（怎么提交作业）",
+          "href": "/courses/nju-softwareanalysis/learn/guide"
+        }
+      ],
+      "tags": [
+        "活跃变量",
+        "数据流分析",
+        "后向分析"
+      ],
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "available-expressions",
+      "title": "第 2 题：可用表达式分析（前向 must 数据流）",
+      "titleEn": "Task 2: Available Expressions Analysis (forward must dataflow)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "## 题目：可用表达式分析\n实现前向的**可用表达式分析（Available Expressions Analysis）**（must 分析，交集合并）。表达式记法：语句 `a = b OP c` 生成表达式 `b OP c`（原样字符串，如 `x0 + x1`）；程序里出现过的所有表达式构成全集 $U$。\n**数据流方程**：$$\\mathrm{OUT}[s] = \\mathrm{gen}[s] \\cup (\\mathrm{IN}[s] - \\mathrm{kill}[s]), \\qquad \\mathrm{IN}[s] = \\bigcap_{p \\in pred(s)} \\mathrm{OUT}[p]$$其中 $\\mathrm{kill}[s] = \\{\\ e \\in U : \\mathrm{def}(s) \\text{ 出现在 } e \\text{ 里}\\ \\}$（凡含被写变量的表达式被杀死），$\\mathrm{gen}[s] = \\{\\ b\\ \\mathrm{OP}\\ c\\ \\}$（当 $s$ 是 `a = b OP c` 且 $a \\notin \\{b, c\\}$；否则为空）。\n**边界与初值（本讲最重要的坑）**：入口的 $\\mathrm{IN}$ 为空集；除入口外的所有结点 $\\mathrm{OUT}$ 初始化为全集 $U$；没有前驱且不是入口的语句，$\\mathrm{IN}$ 保持为 $U$（沿「还没走过」的路径什么都不能排除）；没有后继的语句照常计算。\n## 输入格式\n与第 1 题完全相同的迷你三地址码（同样的语句集合与控制流约定），保证至少有一条二元运算语句。\n## 输出格式\n输出 $N$ 行：第 $i$ 行是 $\\mathrm{IN}[i]$，按表达式字符串**字典序**空格分隔；空集输出 `-`。\n## 样例\n```text\n输入\n5\nx0 = 1\nx1 = x0 + 2\nx2 = x0 + 2\nprint x1\nreturn x2\n输出\n- \n- \nx0 + 2\nx0 + 2\nx0 + 2\n```\n解释：入口（第 0 条语句）的 IN 为空；`x1 = x0 + 2` 之前表达式还没算过，IN 也是空；从第 2 条语句起 `x0 + 2` 已在所有路径上算出且 `x0` 未被改写，一路可用到出口。",
+      "statementEn": "## Problem: Available Expressions Analysis\nImplement forward **available expression analysis** (a must analysis, merged by intersection). Expression notation: statement `a = b OP c` generates the expression `b OP c` (the literal string, e.g. `x0 + x1`); the universe $U$ is all expressions appearing in the program.\n**Data-flow equations**: $$\\mathrm{OUT}[s] = \\mathrm{gen}[s] \\cup (\\mathrm{IN}[s] - \\mathrm{kill}[s]), \\qquad \\mathrm{IN}[s] = \\bigcap_{p \\in pred(s)} \\mathrm{OUT}[p]$$ where $\\mathrm{kill}[s] = \\{\\ e \\in U : \\mathrm{def}(s) \\text{ occurs in } e\\ \\}$ (any expression containing the written variable is killed) and $\\mathrm{gen}[s] = \\{\\ b\\ \\mathrm{OP}\\ c\\ \\}$ when $s$ is `a = b OP c` with $a \\notin \\{b, c\\}$ (otherwise empty).\n**Boundary and initialization (the key pitfall)**: the entry's $\\mathrm{IN}$ is the empty set; every other node's $\\mathrm{OUT}$ starts at the full universe $U$; a node with no predecessors and not the entry keeps $\\mathrm{IN} = U$ (nothing can be excluded along a not-yet-taken path); nodes without successors are computed as usual.\n## Input Format\nThe same mini three-address code as Task 1 (same statement forms and control-flow conventions); the program is guaranteed to contain at least one binary-operation statement.\n## Output Format\nOutput $N$ lines: line $i$ is $\\mathrm{IN}[i]$, expressions sorted in **lexicographic order** and space-separated; print `-` for the empty set.\n## Example\n```text\nInput\n5\nx0 = 1\nx1 = x0 + 2\nx2 = x0 + 2\nprint x1\nreturn x2\nOutput\n- \n- \nx0 + 2\nx0 + 2\nx0 + 2\n```\nExplanation: the entry (statement 0) has empty IN; before `x1 = x0 + 2` the expression has not been computed yet, so that IN is also empty; from statement 2 onward `x0 + 2` has been computed on every path and `x0` is never rewritten, so it stays available to the exit.",
+      "editable": [
+        "available-expressions.py"
+      ],
+      "focus": {
+        "file": "available-expressions.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "8\nx5 = 4\nif x3 > 2 goto 3\nif x0 == 5 goto 4\nx3 = x0 - 4\nprint x3\nx5 = x0\nx4 = x5\nreturn x2\n",
+            "output": "-\n-\n-\n-\n-\n-\n-\n-\n",
+            "hidden": false
+          },
+          {
+            "input": "12\nx1 = x1 / 3\nprint x5\nprint x2\nx0 = x1 + 6\nx1 = x3\nprint x0\ngoto 7\ngoto 9\nif x0 > 8 goto 9\nx4 = x4\nprint x1\nreturn x3\n",
+            "output": "-\n-\n-\n-\nx1 + 6\n-\n-\n-\nx1 + 6 x1 / 3\n-\n-\n-\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "全集 U = 程序里所有「a = b OP c」右边的字符串。kill 的判定：表达式拆成 token 后含被写变量即死。",
+        "must 分析合并用交集；初始化用全集（入口除外）——想清楚为什么全空初始化会把结果算错（见讲义「边界与初值」）。",
+        "没有前驱且不是入口的语句 IN 保持全集；迭代顺序任意，收敛后结果唯一。"
+      ],
+      "knowledge": [
+        {
+          "label": "可用表达式（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l04-dfa-applications-2"
+        },
+        {
+          "label": "数据流分析基础：格与不动点（讲义）",
+          "href": "/courses/nju-softwareanalysis/learn/l05-dfa-foundations-1"
+        }
+      ],
+      "tags": [
+        "可用表达式",
+        "数据流分析",
+        "前向分析"
+      ],
+      "timeMs": 2000,
+      "memoryMb": 256
+    }
+  ]
+}

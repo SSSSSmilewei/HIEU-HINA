@@ -1,0 +1,255 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-166e",
+  "title": "Tetrahedron",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/166/problem/E",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1500,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n给定一个四面体，其顶点分别标记为 $A$、$B$、$C$、$D$。\n\n![](/oj/assets/cf-166e/66146b089956.png)\n\n一只蚂蚁站在四面体的顶点 $D$ 上。这只蚂蚁非常活跃，不能停留在原地。每次，它会沿着四面体的某条边，从一个顶点走到另一个顶点，绝不会在同一位置停留。\n\n你的任务很简单：计算蚂蚁在恰好经过 $n$ 步后，从初始顶点 $D$ 出发回到 $D$ 的路径数量。换句话说，就是求从顶点 $D$ 出发、长为 $n$ 的不同的回路数量。由于答案可能很大，请将结果对 $1000000007$（$10^9 + 7$）取模后输出。\n\n### 输入格式\n\n第一行包含唯一的正整数 $n$（$1 \\leq n \\leq 10^7$），表示所需回路的长度。\n\n### 输出格式\n\n输出一个整数，即所需的路径数量，结果对 $1000000007$ 取模。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n4\n\n输出：\n21\n```\n\n### 说明/提示\n\n第一个样例中的可行路径为：\n\n- $D-A-D$\n- $D-B-D$\n- $D-C-D$\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "4",
+        "output": "21",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "dp",
+    "math",
+    "matrices"
+  ],
+  "statementEn": "You are given a tetrahedron. Let's mark its vertices with letters A, B, C and D correspondingly.\n\nAn ant is standing in the vertex D of the tetrahedron. The ant is quite active and he wouldn't stay idle. At each moment of time he makes a step from one vertex to another one along some edge of the tetrahedron. The ant just can't stand on one place.\n\nYou do not have to do much to solve the problem: your task is to count the number of ways in which the ant can go from the initial vertex D to itself in exactly n steps. In other words, you are asked to find out the number of different cyclic paths with the length of n from vertex D to itself. As the number can be quite large, you should print it modulo 1000000007 (109 + 7).\n\n### Input\n\nThe first line contains the only integer n (1 ≤ n ≤ 107) — the required length of the cyclic path.\n\n### Output\n\nPrint the only integer — the required number of ways modulo 1000000007 (109 + 7).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n4\n\nOutput:\n21\n```\n\n### Note\n\nThe required paths in the first sample are:\n\n- D - A - D\n- D - B - D\n- D - C - D\n"
+}

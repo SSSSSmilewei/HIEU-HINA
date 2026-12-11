@@ -1,0 +1,248 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-110a",
+  "title": "Nearly Lucky Number",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/110/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n### 题目要求\n如果一个数仅包含4和7，那么它就是一个\"幸运数字\"。\n如果一个数**本身不是**幸运数，但是它所含有的数字4和7的个数之和为一个\"幸运数字\"，那么它就是一个\"类幸运数字\"。\n给您一个数，请编程判断它是不是\"类幸运数字\"。\n\n### 输入格式\n\n一行一个整数N(N在64位整数(long long / int64)范围内)。\n\n### 输出格式\n\n一行一个字符串，如果N是\"类幸运数字\"则输出\"YES\"，否则输出\"NO\"。\n\n感谢@PC_DOS 提供翻译\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n40047\n\n输出：\nNO\n```\n\n**样例 2**\n\n```text\n输入：\n7747774\n\n输出：\nYES\n```\n\n**样例 3**\n\n```text\n输入：\n1000000000000000000\n\n输出：\nNO\n```\n\n### 说明/提示\n\n在第一个样例中有 3 个幸运数字（第一个和最后两个），所以答案是 \"NO\"。\n\n在第二个样例中有 7 个幸运数字，7 是幸运数字，所以答案是 \"YES\"。\n\n在第三个样例中没有幸运数字，所以答案是 \"NO\"。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "40047",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "7747774",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "1000000000000000000",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "### Problem Statement\n\nPetya loves lucky numbers. We all know that lucky numbers are the positive integers whose decimal representations contain only the lucky digits 4 and 7. For example, numbers 47, 744, 4 are lucky and 5, 17, 467 are not.\n\nUnfortunately, not all numbers are lucky. Petya calls a number nearly lucky if the number of lucky digits in it is a lucky number. He wonders whether number n is a nearly lucky number.\n\n### Input\n\nThe only line contains an integer n (1 ≤ n ≤ 1018).\n\nPlease do not use the %lld specificator to read or write 64-bit numbers in C++. It is preferred to use the cin, cout streams or the %I64d specificator.\n\n### Output\n\nPrint on the single line \"YES\" if n is a nearly lucky number. Otherwise, print \"NO\" (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n40047\n\nOutput:\nNO\n```\n\n**Example 2**\n\n```text\nInput:\n7747774\n\nOutput:\nYES\n```\n\n**Example 3**\n\n```text\nInput:\n1000000000000000000\n\nOutput:\nNO\n```\n\n### Note\n\nIn the first sample there are 3 lucky digits (first one and last two), so the answer is \"NO\".\n\nIn the second sample there are 7 lucky digits, 7 is lucky number, so the answer is \"YES\".\n\nIn the third sample there are no lucky digits, so the answer is \"NO\".\n"
+}

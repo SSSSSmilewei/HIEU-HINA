@@ -1,0 +1,418 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-413a",
+  "title": "Data Recovery",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/413/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n不久前，R2 公司收购了 R1 公司，因此也继承了其多核处理器领域的所有成果。现在，R2 的实验室正在测试 R1 的一款处理器。\n\n测试过程共进行 $n$ 步，每一步处理器会接收一些指令，然后测量其温度。R2 的总工程师对处理器的工作进行了记录：他在笔记本上写下了测量得到的最小和最大温度。而他的助手原本应该记录下所有的温度测量值，但（出于某些原因）他只记录了 $m$ 个温度。\n\n第二天，工程师的助手提交了一份报告，里面包含了所有 $m$ 个温度。然而，总工程师对助手的记录是否完整产生了怀疑（而他自己记录的数据当然是可信的）。于是他请你帮忙。给定 $n$、$m$、$min$、$max$ 以及那 $m$ 个温度值，请你判断能否通过向助手的列表中添加 $n-m$ 个温度，使得最终的 $n$ 个温度的最小值为 $min$，最大值为 $max$。\n\n注意，记录下来的温度和你要补充的温度可以有重复。\n\n### 输入格式\n\n第一行包含四个整数 $n$、$m$、$min$、$max$（$1 \\leq m < n \\leq 100$，$1 \\leq min < max \\leq 100$）。  \n第二行包含 $m$ 个以空格分隔的整数 $t_{i}$（$1 \\leq t_{i} \\leq 100$），表示助手记录的温度。\n\n### 输出格式\n\n如果数据是自洽的，输出 \"Correct\"（不带引号）。否则，输出 \"Incorrect\"（不带引号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 1 1 2\n1\n\n输出：\nCorrect\n```\n\n**样例 2**\n\n```text\n输入：\n3 1 1 3\n2\n\n输出：\nCorrect\n```\n\n**样例 3**\n\n```text\n输入：\n2 1 1 3\n2\n\n输出：\nIncorrect\n```\n\n### 说明/提示\n\n在第一个测试样例中，其中一种可能的原始温度序列为 $[1, 2]$。\n\n在第二个测试样例中，其中一种可能的原始温度序列为 $[2, 1, 3]$。\n\n在第三个测试样例中，不可能通过添加一个温度使最小值为 $1$ 且最大值为 $3$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 1 1 2\n1",
+        "output": "Correct",
+        "hidden": false
+      },
+      {
+        "input": "3 1 1 3\n2",
+        "output": "Correct",
+        "hidden": false
+      },
+      {
+        "input": "2 1 1 3\n2",
+        "output": "Incorrect",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Not so long ago company R2 bought company R1 and consequently, all its developments in the field of multicore processors. Now the R2 laboratory is testing one of the R1 processors.\n\nThe testing goes in n steps, at each step the processor gets some instructions, and then its temperature is measured. The head engineer in R2 is keeping a report record on the work of the processor: he writes down the minimum and the maximum measured temperature in his notebook. His assistant had to write down all temperatures into his notebook, but (for unknown reasons) he recorded only m.\n\nThe next day, the engineer's assistant filed in a report with all the m temperatures. However, the chief engineer doubts that the assistant wrote down everything correctly (naturally, the chief engineer doesn't doubt his notes). So he asked you to help him. Given numbers n, m, min, max and the list of m temperatures determine whether you can upgrade the set of m temperatures to the set of n temperatures (that is add n - m temperatures), so that the minimum temperature was min and the maximum one was max.\n\n### Input\n\nThe first line contains four integers n, m, min, max (1 ≤ m < n ≤ 100; 1 ≤ min < max ≤ 100). The second line contains m space-separated integers ti (1 ≤ ti ≤ 100) — the temperatures reported by the assistant.\n\nNote, that the reported temperatures, and the temperatures you want to add can contain equal temperatures.\n\n### Output\n\nIf the data is consistent, print 'Correct' (without the quotes). Otherwise, print 'Incorrect' (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 1 1 2\n1\n\nOutput:\nCorrect\n```\n\n**Example 2**\n\n```text\nInput:\n3 1 1 3\n2\n\nOutput:\nCorrect\n```\n\n**Example 3**\n\n```text\nInput:\n2 1 1 3\n2\n\nOutput:\nIncorrect\n```\n\n### Note\n\nIn the first test sample one of the possible initial configurations of temperatures is [1, 2].\n\nIn the second test sample one of the possible initial configurations of temperatures is [2, 1, 3].\n\nIn the third test sample it is impossible to add one temperature to obtain the minimum equal to 1 and the maximum equal to 3.\n"
+}

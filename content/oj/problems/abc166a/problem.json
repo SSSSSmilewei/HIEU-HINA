@@ -1,0 +1,65 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc166a",
+  "title": "A?C",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc166/tasks/abc166_a",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\nAtCoder 社每周六都会举办一次比赛。\n\n比赛分为 ABC 和 ARC 两种类型，每周只会举办其中一种。\n\n如果上周举办的是 ABC，那么本周将举办 ARC；如果上周举办的是 ARC，那么本周将举办 ABC。\n\n给定一个字符串 $S$，表示上周举办的比赛类型，请输出本周将要举办的比赛类型。\n\n### 输入格式\n\n输入将以以下格式从标准输入中给出。\n\n> $S$\n\n### 输出格式\n\n请输出本周将要举办的比赛类型。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nABC\n\n输出：\nARC\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $S$ 为 `ABC` 或 `ARC`\n\n## 样例解释 1\n\n上周举办的比赛是 ABC，所以本周将举办 ARC。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "ABC",
+        "output": "ARC",
+        "hidden": false
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "AtCoder Inc. holds a contest every Saturday.\n\nThere are two types of contests called ABC and ARC, and just one of them is held at a time.\n\nThe company holds these two types of contests alternately: an ARC follows an ABC and vice versa.\n\nGiven a string S representing the type of the contest held last week, print the string representing the type of the contest held this week.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the string representing the type of the contest held this week.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nABC\n\nOutput:\nARC\n```\n\n### Note\n\n## Constraints\n\n* S is `ABC` or `ARC`.\n"
+}

@@ -1,0 +1,223 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-288b",
+  "title": "Polo the Penguin and Houses",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/288/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1500,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n小企鹅 Polo 非常热爱自己的家乡村庄。村庄里有 $n$ 座房屋，编号为 $1$ 到 $n$。每座房屋门牌上都有一个整数，第 $i$ 座房屋的门牌上写着整数 $p_{i}$，其中 $1 \\leq p_{i} \\leq n$。\n\n小企鹅 Polo 喜欢在村子里散步。散步方式如下：首先他站在编号为 $x$ 的房屋旁，然后他前往写在第 $x$ 号房屋门牌上的房屋（即前往 $p_{x}$ 号房屋），接着他去写在 $p_{x}$ 号房屋门牌上的房屋（即 $p_{p_{x}}$ 号房屋），如此往复。\n\n已知以下条件：\n\n1. 当小企鹅从编号为 $1$ 到 $k$ 的任意房屋开始散步时，他都能走到 $1$ 号房屋。\n2. 当小企鹅从编号 $k+1$ 到 $n$ 的任意房屋开始散步时，他一定无法走到 $1$ 号房屋。\n3. 当小企鹅从 $1$ 号房屋开始散步时，经过若干次非零步后，他可以回到 $1$ 号房屋。\n\n请你计算有多少种方法可以在所有房屋门牌上填写数字，使上述三个条件都成立。请输出该数量对 $1000000007$ 取模的结果。\n\n### 输入格式\n\n一行包含两个用空格分隔的整数 $n$ 和 $k$（$1 \\leq n \\leq 1000, 1 \\leq k \\leq \\min(8,n)$）——房屋总数和题目中的 $k$ 值。\n\n### 输出格式\n\n输出一个整数，表示满足条件的方法数，对 $1000000007$ 取模。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 2\n\n输出：\n54\n```\n\n**样例 2**\n\n```text\n输入：\n7 4\n\n输出：\n1728\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 2",
+        "output": "54",
+        "hidden": false
+      },
+      {
+        "input": "7 4",
+        "output": "1728",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "combinatorics"
+  ],
+  "statementEn": "Little penguin Polo loves his home village. The village has n houses, indexed by integers from 1 to n. Each house has a plaque containing an integer, the i-th house has a plaque containing integer pi (1 ≤ pi ≤ n).\n\nLittle penguin Polo loves walking around this village. The walk looks like that. First he stands by a house number x. Then he goes to the house whose number is written on the plaque of house x (that is, to house px), then he goes to the house whose number is written on the plaque of house px (that is, to house ppx), and so on.\n\nWe know that:\n\n1. When the penguin starts walking from any house indexed from 1 to k, inclusive, he can walk to house number 1.\n2. When the penguin starts walking from any house indexed from k + 1 to n, inclusive, he definitely cannot walk to house number 1.\n3. When the penguin starts walking from house number 1, he can get back to house number 1 after some non-zero number of walks from a house to a house.\n\nYou need to find the number of ways you may write the numbers on the houses' plaques so as to fulfill the three above described conditions. Print the remainder after dividing this number by 1000000007 (109 + 7).\n\n### Input\n\nThe single line contains two space-separated integers n and k (1 ≤ n ≤ 1000, 1 ≤ k ≤ min(8, n)) — the number of the houses and the number k from the statement.\n\n### Output\n\nIn a single line print a single integer — the answer to the problem modulo 1000000007 (109 + 7).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 2\n\nOutput:\n54\n```\n\n**Example 2**\n\n```text\nInput:\n7 4\n\nOutput:\n1728\n```\n\n### Note\n"
+}

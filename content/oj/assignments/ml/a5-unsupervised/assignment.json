@@ -1,0 +1,216 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "ml",
+  "id": "a5-unsupervised",
+  "title": "作业 5：K-Means、异常检测与协同过滤",
+  "semester": "sp22",
+  "language": "zh",
+  "source": "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning",
+  "license": "题目改编自 Andrew Ng《Machine Learning Specialization》官方编程练习（DeepLearning.AI & Stanford Online，Coursera）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "c3-a5",
+  "repoDir": "assignment/a5",
+  "intro": "对应官方子课 3《无监督学习、推荐系统与强化学习》三块编程练习：K-Means 聚类、高斯异常检测、协同过滤推荐（见[讲义 8：K-Means](/courses/ml/learn/kmeans)、[讲义 9：异常检测](/courses/ml/learn/anomaly-detection)与[讲义 10：推荐系统](/courses/ml/learn/recommender-systems)）。浮点按 $10^{-6}$ 容差判题（输出 6 位小数）。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "k-means",
+      "title": "第 1 题：K-Means（给定初始质心的 Lloyd 迭代）",
+      "titleEn": "Task 1: K-Means (Lloyd Iterations from Given Centroids)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现 K-Means 的「分配—更新」循环（官方子课 3 第一周 `find_closest_centroids` / `compute_centroids` lab，见[讲义 8：K-Means](/courses/ml/learn/kmeans)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`k d m iters` —— 簇数、维度、点数、迭代次数（$\\text{iters} \\le 30$）；\n- `m` 行：每行 `d` 个浮点数（点）；\n- `k` 行：每行 `d` 个浮点数（**初始质心，显式给出保证确定性**）。\n\n**输出**（保留 6 位小数）：\n\n- 前 `k` 行：最终质心（每行 `d` 个数）；\n- 1 行：每个点的簇下标（0 基，空格分隔）；\n- 1 行：inertia（各点到所属质心的**平方**距离之和）。\n\n**规则**：每次迭代先分配（欧氏距离**平方**比较即可，等距取下标最小的簇）、再更新（簇均值）；空簇的质心保持不动。",
+      "statementEn": "Implement the assignment-update loop of K-Means (the `find_closest_centroids` / `compute_centroids` lab of Course 3, Week 1; see [Lecture 8: K-Means](/courses/ml/learn/kmeans)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `k d m iters` — clusters, dimension, points, iterations ($\\text{iters} \\le 30$);\n- `m` rows of `d` floats (points);\n- `k` rows of `d` floats (**initial centroids, given explicitly for determinism**).\n\n**Output** (6 decimal places):\n\n- First `k` lines: final centroids (`d` numbers each);\n- One line: each point's cluster index (0-based, space-separated);\n- One line: the inertia (sum of **squared** distances to the assigned centroid).\n\n**Rules**: per iteration, assign first (compare squared Euclidean distances; ties to the smallest cluster index), then update (cluster means); an empty cluster keeps its centroid.",
+      "editable": [
+        "kmeans.py"
+      ],
+      "focus": {
+        "file": "kmeans.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "2 2 6 5\n1.0 1.0\n1.5 2.0\n3.0 4.0\n5.0 7.0\n3.5 5.0\n4.5 5.0\n1.0 1.0\n5.0 5.0\n",
+            "output": "1.250000 1.500000\n4.000000 5.250000\n0 0 1 1 1 1\n7.875000\n",
+            "hidden": false
+          },
+          {
+            "input": "3 1 7 4\n1.0\n2.0\n10.0\n11.0\n50.0\n51.0\n52.0\n1.0\n11.0\n50.0\n",
+            "output": "1.500000\n10.500000\n51.000000\n0 0 1 1 2 2 2\n3.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 3000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 8：K-Means 聚类",
+          "href": "/courses/ml/learn/kmeans"
+        }
+      ],
+      "hints": [
+        "比较距离用平方和就够了，不用开方。",
+        "空簇（没有任何点分到）质心保持原样——题目数据也可能构造出这种情形。",
+        "inertia 是平方距离和，别开方。"
+      ],
+      "tags": [
+        "k-means",
+        "聚类",
+        "无监督学习"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "gaussian-anomaly",
+      "title": "第 2 题：高斯异常检测",
+      "titleEn": "Task 2: Gaussian Anomaly Detection",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现高斯异常检测：在正常样本上按维拟合高斯，再算测试样本的概率密度（官方子课 3 第二周 `estimate_gaussian` / `multivariate_gaussian` lab，见[讲义 9：异常检测](/courses/ml/learn/anomaly-detection)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`m n` —— 正常样本数与维度；\n- `m` 行正常样本；\n- 下一行：`t`；再 `t` 行测试样本。\n\n**输出**：每个测试样本一行，概率密度 $p(x) = \\prod_j \\dfrac{1}{\\sqrt{2\\pi\\sigma_j^2}}\\exp\\!\\left(-\\dfrac{(x_j-\\mu_j)^2}{2\\sigma_j^2}\\right)$，用**科学计数法**输出（如 `%.6e`）。\n\n**估计**：$\\mu_j$、$\\sigma_j^2$ 用 MLE（方差分母是 $m$）。",
+      "statementEn": "Implement Gaussian anomaly detection: fit per-dimension Gaussians on normal samples, then evaluate test-sample densities (the `estimate_gaussian` / `multivariate_gaussian` lab of Course 3, Week 2; see [Lecture 9: Anomaly Detection](/courses/ml/learn/anomaly-detection)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `m n` — number of normal samples and dimension;\n- `m` rows of normal samples;\n- Next line: `t`; then `t` test rows.\n\n**Output**: one line per test sample — the density $p(x) = \\prod_j \\dfrac{1}{\\sqrt{2\\pi\\sigma_j^2}}\\exp\\!\\left(-\\dfrac{(x_j-\\mu_j)^2}{2\\sigma_j^2}\\right)$ in **scientific notation** (e.g. `%.6e`).\n\n**Estimation**: $\\mu_j$ and $\\sigma_j^2$ by MLE (variance denominator $m$).",
+      "editable": [
+        "anomaly.py"
+      ],
+      "focus": {
+        "file": "anomaly.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 2\n1.0 2.0\n1.1 2.1\n0.9 1.9\n1.0 2.0\n3\n1.0 2.0\n1.2 2.2\n5.0 5.0\n",
+            "output": "3.183099e+01\n1.067811e-02\n0.000000e+00\n",
+            "hidden": false
+          },
+          {
+            "input": "5 1\n10.0\n10.2\n9.8\n10.1\n9.9\n3\n10.0\n10.5\n15.0\n",
+            "output": "2.820948e+00\n5.445711e-03\n1.038350e-271\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 9：高斯异常检测",
+          "href": "/courses/ml/learn/anomaly-detection"
+        }
+      ],
+      "hints": [
+        "每维独立估计：均值是列均值，方差是列的均方偏差（除 m）。",
+        "概率密度是各维密度的连乘，别忘了 1/sqrt(2πσ²) 这一项。",
+        "输出用 %.6e——密度可能非常小（正常点 ≈1e-2、异常点 ≈1e-8）。"
+      ],
+      "tags": [
+        "异常检测",
+        "高斯分布",
+        "无监督学习"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "collaborative-filtering",
+      "title": "第 3 题：协同过滤推荐（隐向量梯度下降）",
+      "titleEn": "Task 3: Collaborative Filtering (Latent-Factor Gradient Descent)",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "实现协同过滤：物品隐向量 $x_i$ 与用户隐向量 $w_j$ 一起梯度下降，最小化评分矩阵上的平方误差 + L2 正则（官方子课 3 第三周 `cofi_cost_func` lab，见[讲义 10：推荐系统](/courses/ml/learn/recommender-systems)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`nm nu f` —— 物品（电影）数、用户数、隐向量维数；\n- `nm` 行：每行 `nu` 个数——评分矩阵 $Y$（未评分处填 0，但以 $R$ 为准）；\n- 再 `nm` 行：每行 `nu` 个 0/1——指示矩阵 $R$（1 = 已评分）；\n- 再 `nm` 行：物品隐向量初值 $X$（每行 `f` 个）；\n- 再 `nu` 行：用户隐向量初值 $W$；再 `nu` 个数：偏置 $b$；\n- 最后：`alpha lambda iters`（$\\text{iters} \\le 100$）、`Q`、`Q` 行 `u i`（0 基，预测 $Y_{u,i}$... 即用户 u 对物品 i 的评分）。\n\n**损失**：$J = \\dfrac{1}{2}\\sum_{r(i,j)=1}(w_j\\cdot x_i + b_j - y_{ij})^2 + \\dfrac{\\lambda}{2}\\left(\\sum_i\\|x_i\\|^2 + \\sum_j\\|w_j\\|^2\\right)$；$b$ 不正则化。梯度对每个已评分格子算误差，更新 $x_i \\leftarrow x_i - \\alpha(g_{x_i} + \\lambda x_i)$（$W$ 同理，同步更新用旧值）。\n\n**输出**（保留 6 位小数）：第 1 行：最终 $J$；接下来 `Q` 行：各查询的预测评分 $w_u\\cdot x_i + b_u$。",
+      "statementEn": "Implement collaborative filtering: jointly gradient-descend item vectors $x_i$ and user vectors $w_j$ to fit the rating matrix with L2 regularization (the `cofi_cost_func` lab of Course 3, Week 3; see [Lecture 10: Recommender Systems](/courses/ml/learn/recommender-systems)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `nm nu f` — items (movies), users, latent dimension;\n- `nm` rows of `nu` numbers — the rating matrix $Y$ (0 where unrated, but trust $R$);\n- then `nm` rows of `nu` 0/1 values — the indicator matrix $R$ (1 = rated);\n- then `nm` rows: initial item vectors $X$ (`f` numbers each);\n- then `nu` rows: initial user vectors $W$; then `nu` numbers: biases $b$;\n- finally: `alpha lambda iters` ($\\text{iters} \\le 100$), `Q`, and `Q` rows `u i` (0-based; predict user u's rating of item i).\n\n**Loss**: $J = \\dfrac{1}{2}\\sum_{r(i,j)=1}(w_j\\cdot x_i + b_j - y_{ij})^2 + \\dfrac{\\lambda}{2}\\left(\\sum_i\\|x_i\\|^2 + \\sum_j\\|w_j\\|^2\\right)$; $b$ is not regularized. Gradients use each rated cell's error; updates $x_i \\leftarrow x_i - \\alpha(g_{x_i} + \\lambda x_i)$ (likewise $W$; simultaneous updates use the old values).\n\n**Output** (6 decimal places): line 1 — the final $J$; then `Q` lines of predicted ratings $w_u\\cdot x_i + b_u$.",
+      "editable": [
+        "cofilter.py"
+      ],
+      "focus": {
+        "file": "cofilter.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 3 2\n5 3 0\n4 0 1\n0 5 4\n2 1 3\n1 1 0\n1 0 1\n0 1 1\n1 1 1\n0.5 0.2\n0.3 0.4\n0.1 0.6\n0.2 0.3\n0.4 0.5\n0.6 0.1\n0.2 0.3\n0.1 0.2 0.3\n0.01 0.1 40\n2\n0 0\n2 1\n",
+            "output": "3.680583\n4.502962\n2.331120\n",
+            "hidden": false
+          },
+          {
+            "input": "3 2 1\n4 0\n0 5\n1 2\n1 0\n0 1\n1 1\n0.5\n1.0\n0.5\n0.8\n0.3\n0.1 0.05\n0.05 0.5 30\n2\n1 0\n0 1\n",
+            "output": "2.621476\n4.407486\n3.718989\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 10：推荐系统",
+          "href": "/courses/ml/learn/recommender-systems"
+        }
+      ],
+      "hints": [
+        "误差只在 r(i,j)=1 的格子上累加——R 的作用就是挑出这些格子。",
+        "x_i 的梯度是 Σ_j err·w_j，w_j 的梯度是 Σ_i err·x_i，注意求和方向。",
+        "正则只乘在参数上（λx、λw），偏置 b 不动；每步更新用同一步的旧值。"
+      ],
+      "tags": [
+        "协同过滤",
+        "推荐系统",
+        "隐向量"
+      ]
+    }
+  ]
+}

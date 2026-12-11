@@ -1,0 +1,69 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61a",
+ "id": "disc06",
+ "title": "讨论课 6：迭代器、生成器",
+ "semester": "sp26",
+ "language": "en",
+ "source": "https://cs61a.org/disc/disc06/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
+ "item": "disc06",
+ "repoDir": "disc/disc06",
+ "intro": "讨论课的题目原本是小组在纸上一起做的。这里收了能自动判对错的两类题：写代码的题（用官方 doctest 判，做对之后题目下方显示官方解答），和画环境图的题（先在纸上画，再把每一帧填进来，判题服务实际运行程序后逐帧比对）。口头讨论的题请看讲义页的官方讲义。",
+ "problems": [
+  {
+   "id": "differences",
+   "title": "有所不同",
+   "titleEn": "Something Different",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `differences`：一个生成器函数，接收 `t`——一个由数字组成、非空的迭代器。它依次产出 `t` 中每一对相邻值的差。如果 `t` 迭代出的有限值有 `n` 个（`n` 为正），那么 `differences` 应当产出 `n-1` 次。\n\n**讨论时间**。大家一起解释：为什么对有 `n` 个值的迭代器 `t`，`differences` 总是恰好产出 `n-1` 次。卡住了就请助教帮忙。",
+   "statementEn": "Implement `differences`, a generator function that takes `t`, a non-empty iterator over numbers. It yields the differences between each pair of adjacent values from `t`. If `t` iterates over a positive finite number of values `n`, then `differences` should yield `n-1` times.\n\n**Discussion Time.** Work together to explain why `differences` will always yield `n-1` times for an iterator `t` over `n` values. If you get stuck, ask a TA for help.\n",
+   "editable": [
+    "differences.py"
+   ],
+   "focus": {
+    "file": "differences.py",
+    "symbol": "differences"
+   },
+   "tests": {
+    "kind": "ok",
+    "question": "differences"
+   },
+   "hints": [
+    "Add to the following implementation by initializing and updating `previous_x` so that it is always bound to the value of `t` that came before `x`.\n\n```\nfor x in t:\n    yield x - previous_x\n```",
+    "Because it was skilled at knowing when to \"return\" to the recipe and when to \"yield\" to improvisation!"
+   ],
+   "explain": "官方解答：\n\n```python\ndef differences(t):\n    \"\"\"Yield the differences between adjacent values from iterator t.\n\n    >>> list(differences(iter([5, 2, -100, 103])))\n    [-3, -102, 203]\n    >>> next(differences(iter([39, 100])))\n    61\n    \"\"\"\n    last_x = next(t)\n    for x in t:\n        yield x - last_x\n        last_x = x\n```\n"
+  },
+  {
+   "id": "partition_gen",
+   "title": "整数划分",
+   "titleEn": "Partitions",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "树形递归的生成器函数与普通的树形递归函数结构类似，适合用来遍历所有可能的情况。不必构建一个结果列表再返回，直接对每个结果 `yield` 即可。\n\n你需要找出*递归分解*：怎样把答案表示成若干更简单的递归调用。问问自己：一次递归调用会产出什么，再想想怎样使用这些结果。\n\n**定义**。对正整数 `n` 和 `m`：用不超过 `m` 的部分表示 `n` 的一个*划分*，是指一个加法表达式，它由不超过 `m` 的正整数按非降序排列组成，和为 `n`。\n\n实现 `partition_gen`：一个生成器函数，接收正整数 `n` 和 `m`。它把用不超过 `m` 的部分对 `n` 的所有划分以字符串的形式产出。\n\n**回顾**：对课上学的 `partitions` 函数（[视频](https://youtu.be/DvgT4dnSMVM)），递归分解是：先枚举所有至少用一个 `m` 来划分 `n` 的方式，再枚举所有完全不用 `m`（只用 `m-1` 和更小的数）的方式。\n\n**讨论时间**。大家一起解释：为什么这个 `partition_gen` 的实现不包含 `n < 0`、`n == 0` 或 `m == 0` 的基本情况，尽管课上原始的 `partitions` 实现（[视频](https://youtu.be/DvgT4dnSMVM?si=MEkqzloqIcbD1-09&t=515)）三个都有。\n\n  选做题\n\n生成器问题经常出现在考试里，而且常常和递归一起考。\n\n提示：语句 `yield from t` 与下面的写法完全等价：\n\n```\nfor x in t:\n    yield x\n```",
+   "statementEn": "Tree-recursive generator functions have a similar structure to regular tree-recursive functions. They are useful for iterating over all possibilities. Instead of building a list of results and returning it, just `yield` each result.\n\nYou'll need to identify a *recursive decomposition*: how to express the answer in terms of recursive calls that are simpler. Ask yourself what will be yielded by a recursive call, then how to use those results.\n\n**Definition.** For positive integers `n` and `m`, a *partition* of `n` using parts up to size `m` is an addition expression of positive integers up to `m` in non-decreasing order that sums to `n`.\n\nImplement `partition_gen`, a generator functon that takes positive `n` and `m`. It yields the partitions of `n` using parts up to size `m` as strings.\n\n**Reminder:** For the `partitions` function we studied in lecture ([video](https://youtu.be/DvgT4dnSMVM)), the recursive decomposition was to enumerate all ways of partitioning `n` using at least one `m` and then to enumerate all ways with no `m` (only `m-1` and lower).\n\n**Discussion Time.** Work together to explain why this implementation of `partition_gen` does not include base cases for `n < 0`, `n == 0`, or `m == 0` even though the original implementation of `partitions` from lecture ([video](https://youtu.be/DvgT4dnSMVM?si=MEkqzloqIcbD1-09&t=515)) had all three.\n\n  Optional Question\n\nGenerator problems often appear on exams and often include recursion.\n\nHint: the statement `yield from t` is identical to the following:\n\n```\nfor x in t:\n    yield x\n```\n",
+   "editable": [
+    "partition_gen.py"
+   ],
+   "focus": {
+    "file": "partition_gen.py",
+    "symbol": "partition_gen"
+   },
+   "tests": {
+    "kind": "ok",
+    "question": "partition_gen"
+   },
+   "hints": [
+    "Hint: For the base case, yield a partition with just one element, `n`. Make sure you yield a string.",
+    "Hint: The first recursive case uses at least one `m`, and so you will need to yield a string that starts with `p` but also includes `m`. The second recursive case only uses parts up to size `m-1`. (You can implement the second case in one line using `yield from`.)"
+   ],
+   "explain": "官方解答：\n\n```python\ndef partition_gen(n, m):\n    \"\"\"Yield the partitions of n using parts up to size m.\n    >>> for partition in sorted(partition_gen(6, 4)):\n    ...     print(partition)\n    1 + 1 + 1 + 1 + 1 + 1\n    1 + 1 + 1 + 1 + 2\n    1 + 1 + 1 + 3\n    1 + 1 + 2 + 2\n    1 + 1 + 4\n    1 + 2 + 3\n    2 + 2 + 2\n    2 + 4\n    3 + 3\n    \"\"\"\n    assert n > 0 and m > 0\n    if n == m:\n        yield str(n)\n    if n - m > 0:\n        for p in partition_gen(n - m, m):\n            yield p + ' + ' + str(m)\n\n\n\n    if m > 1:\n        yield from partition_gen(n, m-1)\n```\n"
+  }
+ ]
+}

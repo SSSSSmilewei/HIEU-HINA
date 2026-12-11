@@ -1,0 +1,41 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "15445",
+  "id": "proj2-bplustree",
+  "title": "项目 2：B+ 树索引的查找与插入分裂（BPlusTree）",
+  "semester": "fa24",
+  "language": "zh",
+  "source": "https://15445.courses.cs.cmu.edu/fall2023/project2/",
+  "license": "接口与语义改编自 CMU 15-445 官方 Project 2（BusTub B+Tree Index，15445.courses.cs.cmu.edu，© CMU 数据库组，公开课程材料；站内为键值均为 int64 的简化独立版）；站内骨架、测试与中文题面由海纳协会编写。仅供协会内部非商业学习交流使用。",
+  "item": "proj2",
+  "repoDir": "project/project2",
+  "intro": "这是 CMU 15-445 的第二个项目（官方 Project 2 的核心部分）：实现 **B+ 树**的查找与**插入分裂**。B+ 树是数据库里最重要的索引结构（讲义第 5 讲）：内部节点只放分隔键、叶子节点放数据并串成有序链表，让点查和范围扫描都只要 $O(\\log n)$ 页。\n\n**与官方 BusTub 项目的关系**：官方项目用模板、磁盘页号和并发蟹行协议，工程量很大；站内按任务要求裁剪成**键值都是 `int64_t` 的独立内存版**，保留核心算法——查找、插入、叶子/内部节点分裂、叶子链表。官方版本的删除与合并、并发控制（`page_guard`、latch crabbing）站内不判，到[官方文档](https://15445.courses.cs.cmu.edu/fall2023/project2/)阅读，讲义第 5 讲覆盖了原理。\n\n**判题说明**：提交后编译你的 `bplus_tree.cc` 跑 8 个用例（含 3000 步随机操作对照 `std::map` 的压力测试）；出现 `COMPILE_ERROR` 先修编译错误。",
+  "problems": [
+    {
+      "id": "bplustree",
+      "title": "B+ 树查找与插入分裂 BPlusTree",
+      "titleEn": "B+ Tree Search and Insertion with Splits",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "hard",
+      "statement": "实现 `bplus_tree.h` 中的 `BPlusTree`（代码写在 `bplus_tree.cc`，节点结构自己设计加在头文件里）：\n\n```cpp\nexplicit BPlusTree( size_t leaf_max_keys = 3, size_t internal_max_keys = 3 );\nbool Insert( int64_t key, int64_t value );\nbool Find( int64_t key, int64_t* out_value ) const;\nbool Contains( int64_t key ) const;\nstd::vector<std::pair<int64_t, int64_t>> ScanAll() const;\nsize_t Size() const;\n```\n\n**要实现的语义**：\n\n1. **B+ 树结构**：所有键值数据都在**叶子**；内部节点存分隔键和孩子指针（孩子数 = 键数 + 1），把查找引向正确的子树。叶子从左到右串成**链表**，`ScanAll()` 沿链表遍历输出全部键值对（键升序）。\n2. **Insert**：按键找到目标叶子，有序插入；键已存在返回 `false`（不更新）；叶子键数超过 `leaf_max_keys` 就**分裂**成两个叶子——右半搬到新节点、修正叶子链表，并把新叶子的首键上移给父节点作分隔键；内部节点超限同样分裂（中位键上移）。根分裂时长高一层、换新根。\n3. **Find/Contains**：沿内部节点下行到叶子再二分；键不存在返回 `false`。\n4. **Size**：维护键的总数。\n5. 单线程即可，不需要锁。内部实现完全自由（指针、`shared_ptr`、数组都可以），判题只看行为。\n\n**测试**：`bplus_tree_test.cc` 有 8 个用例：空树、单键插入查找、重复键拒绝且不更新、小阶数（2/2）下 60 个顺序插入逼出全部分裂路径、200 键逆序插入、负数与 $2^{62}$ 级大键、边插边查、3000 步随机插入/查找对照 `std::map`。",
+      "statementEn": "Implement the `BPlusTree` declared in `bplus_tree.h` (write the code in `bplus_tree.cc`; design your own node structures in the header):\n\n```cpp\nexplicit BPlusTree( size_t leaf_max_keys = 3, size_t internal_max_keys = 3 );\nbool Insert( int64_t key, int64_t value );\nbool Find( int64_t key, int64_t* out_value ) const;\nbool Contains( int64_t key ) const;\nstd::vector<std::pair<int64_t, int64_t>> ScanAll() const;\nsize_t Size() const;\n```\n\n**Required semantics**:\n\n1. **B+ tree shape**: all key-value data lives in the **leaves**; internal nodes hold separator keys and child pointers (children = keys + 1). Leaves are chained left-to-right; `ScanAll()` walks the chain and outputs every pair in ascending key order.\n2. **Insert**: descend to the target leaf and insert in order; return `false` without updating if the key exists; when a leaf exceeds `leaf_max_keys`, **split** it — the right half moves to a new node, the leaf chain is fixed, and the new leaf's first key ascends to the parent as the separator; internal nodes split the same way when they exceed their max (median key ascends). A root split grows the tree by one level with a new root.\n3. **Find/Contains**: descend through internals to a leaf, then binary-search; return `false` when the key is absent.\n4. **Size**: keep the total key count.\n5. Single-threaded; no latches needed. The internal representation is entirely up to you — only behavior is graded.\n\n**Tests**: `bplus_tree_test.cc` has 8 cases: empty tree, single key, duplicate rejection without update, 60 sequential inserts at tiny order (2/2) to force every split path, 200 reverse-order inserts, negative and $2^{62}$-scale keys, interleaved insert/find, and 3000 random operations cross-checked against `std::map`.",
+      "editable": ["bplus_tree.h", "bplus_tree.cc"],
+      "focus": { "file": "bplus_tree.cc", "symbol": "Insert" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 8 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [{ "label": "第 5 讲：B+ 树索引与并发索引", "href": "/courses/15445/learn/lec05" }],
+      "hints": [
+        "两种节点：叶子（keys、values、next 指针）和内部（keys、children）。用 `struct Node { bool leaf; vector<int64_t> keys; }` 加两个派生结构最顺手。下行查找用「第一个大于等于 key 的分隔键决定往哪个孩子走」。",
+        "分裂建议写成递归：`insert(node) → optional<Split{sep_key, right}>`。叶子分裂把右半搬走、链好 next、返回 `Split{右叶首键, 右叶}`；内部分裂把中位键上移。根分裂在 Insert 顶层处理：新根的 keys=[sep]，children=[旧根, 右半]。",
+        "先把「不分裂」的路径跑通（单叶子、顺序插到上限），再加分裂逻辑；逆序插入用例专抓叶子链表接反的 bug——分裂时 `right->next = leaf->next; leaf->next = right;` 这两行的顺序别颠倒。"
+      ],
+      "tags": ["15445", "B+树", "索引", "分裂"]
+    }
+  ]
+}

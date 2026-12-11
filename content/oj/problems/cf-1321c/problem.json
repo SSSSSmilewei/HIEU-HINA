@@ -1,0 +1,315 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1321c",
+  "title": "Remove Adjacent",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/1321/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n给定一个只包含小写拉丁字母的字符串 $s$，其长度为 $|s|$。你可以对该字符串进行若干次操作。\n\n每次操作时，你可以选择某个下标 $i$，并移除 $s$ 的第 $i$ 个字符（记为 $s_i$），前提是它的至少一个相邻字符是 $s_i$ 在拉丁字母表中的前一个字母。例如，字母 b 的前一个字母是 a，字母 s 的前一个字母是 r，字母 a 没有前一个字母。注意，每次移除后，字符串的长度会减少 1。因此，每次操作时下标 $i$ 都应满足 $1 \\le i \\le |s|$。\n\n对于字符 $s_i$，其相邻字符为 $s_{i-1}$ 和 $s_{i+1}$。字符串的第一个和最后一个字符只有一个相邻字符（除非 $|s|=1$）。\n\n举例如下，设 $s=$ bacabcab。\n\n1. 第一步，你可以移除第一个字符 $s_1=$ b，因为 $s_2=$ a。此时字符串变为 $s=$ acabcab。\n2. 第二步，你可以移除第五个字符 $s_5=$ c，因为 $s_4=$ b。此时字符串变为 $s=$ acabab。\n3. 第三步，你可以移除第六个字符 $s_6=$ b，因为 $s_5=$ a。此时字符串变为 $s=$ acaba。\n4. 第四步，你只能移除第四个字符 $s_4=$ b，因为 $s_3=$ a（或 $s_5=$ a）。此时字符串变为 $s=$ acaa，无法再进行操作。\n\n你的任务是，若每次操作都选择最优方案，求最多可以移除多少个字符。\n\n### 输入格式\n\n第一行输入一个整数 $|s|$（$1 \\le |s| \\le 100$），表示字符串 $s$ 的长度。\n\n第二行输入一个长度为 $|s|$ 的字符串 $s$，仅包含小写拉丁字母。\n\n### 输出格式\n\n输出一个整数，表示在最优操作方案下，最多可以移除的字符数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n8\nbacabcab\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n4\nbcda\n\n输出：\n3\n```\n\n**样例 3**\n\n```text\n输入：\n6\nabbbbb\n\n输出：\n5\n```\n\n### 说明/提示\n\n第一个样例已在题目描述中给出。注意，题目中给出的操作顺序不是唯一的，但可以证明该测试的最大答案为 $4$。\n\n在第二个样例中，你可以将 $s$ 的所有字符都移除，只剩下一个字符。具体操作如下：\n\n1. 第一步，移除第三个字符 $s_3=$ d，$s$ 变为 bca。\n2. 第二步，移除第二个字符 $s_2=$ c，$s$ 变为 ba。\n3. 第三步，移除第一个字符 $s_1=$ b，$s$ 变为 a。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "8\nbacabcab",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "4\nbcda",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "6\nabbbbb",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "greedy",
+    "strings"
+  ],
+  "statementEn": "You are given a string $s$ consisting of lowercase Latin letters. Let the length of $s$ be $|s|$. You may perform several operations on this string.\n\nIn one operation, you can choose some index $i$ and remove the $i$-th character of $s$ ($s_i$) if at least one of its adjacent characters is the previous letter in the Latin alphabet for $s_i$. For example, the previous letter for b is a, the previous letter for s is r, the letter a has no previous letters. Note that after each removal the length of the string decreases by one. So, the index $i$ should satisfy the condition $1 \\le i \\le |s|$ during each operation.\n\nFor the character $s_i$ adjacent characters are $s_{i-1}$ and $s_{i+1}$. The first and the last characters of $s$ both have only one adjacent character (unless $|s| = 1$).\n\nConsider the following example. Let $s=$ bacabcab.\n\n1. During the first move, you can remove the first character $s_1=$ b because $s_2=$ a. Then the string becomes $s=$ acabcab.\n2. During the second move, you can remove the fifth character $s_5=$ c because $s_4=$ b. Then the string becomes $s=$ acabab.\n3. During the third move, you can remove the sixth character $s_6=$'b' because $s_5=$ a. Then the string becomes $s=$ acaba.\n4. During the fourth move, the only character you can remove is $s_4=$ b, because $s_3=$ a (or $s_5=$ a). The string becomes $s=$ acaa and you cannot do anything with it.\n\nYour task is to find the maximum possible number of characters you can remove if you choose the sequence of operations optimally.\n\n### Input\n\nThe first line of the input contains one integer $|s|$ ($1 \\le |s| \\le 100$) — the length of $s$.\n\nThe second line of the input contains one string $s$ consisting of $|s|$ lowercase Latin letters.\n\n### Output\n\nPrint one integer — the maximum possible number of characters you can remove if you choose the sequence of moves optimally.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n8\nbacabcab\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n4\nbcda\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\n6\nabbbbb\n\nOutput:\n5\n```\n\n### Note\n\nThe first example is described in the problem statement. Note that the sequence of moves provided in the statement is not the only, but it can be shown that the maximum possible answer to this test is $4$.\n\nIn the second example, you can remove all but one character of $s$. The only possible answer follows.\n\n1. During the first move, remove the third character $s_3=$ d, $s$ becomes bca.\n2. During the second move, remove the second character $s_2=$ c, $s$ becomes ba.\n3. And during the third move, remove the first character $s_1=$ b, $s$ becomes a.\n"
+}

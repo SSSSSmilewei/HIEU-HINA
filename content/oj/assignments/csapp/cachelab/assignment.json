@@ -1,0 +1,193 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "csapp",
+  "id": "cachelab",
+  "title": "Cache Lab：缓存模拟器与分块转置（站内判题）",
+  "semester": "fa15",
+  "language": "zh",
+  "source": "https://csapp.cs.cmu.edu/3e/cachelab.pdf",
+  "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+  "item": "cachelab",
+  "repoDir": "lab/cachelab",
+  "intro": "CS:APP 第 6 章的两个经典实验：Part A 写一个 LRU 缓存模拟器（判题给 5 条 trace、多组缓存几何），Part B 写分块转置（判题校验正确性并用大矩阵计时，要求不超过朴素版的 75%）。两个文件互不影响，可以分别提交。官方讲义与 self-study 发放见本页链接；站内判题的改动都写在题面里。",
+  "problems": [
+    {
+      "id": "csim",
+      "title": "Part A：LRU 缓存模拟器 csim",
+      "titleEn": "Part A: the LRU cache simulator csim",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "medium",
+      "source": "https://csapp.cs.cmu.edu/3e/cachelab.pdf",
+      "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "实现命令行程序 `./csim -s <s> -E <E> -b <b> -t <trace>`：读入 valgrind 风格的 trace（` L/S/M 地址,大小`，行首有空格的才是数据访问；`M` 等于一次装载加一次存储），模拟「S=2^s 组、每组 E 行、每行 2^b 字节」的缓存，统计命中、缺失与 LRU 逐出，**只输出一行**：\n\n```\nhits:<命中数> misses:<缺失数> evictions:<逐出数>\n```\n\n要点：\n- 块号 = 地址 >> b；组号 = 块号 & (2^s-1)；标记 = 块号 >> s；\n- 组相联（E>1）时同组内按 LRU 逐出（最久未访问的行）；\n- 判题会跑多条 trace、多组 (s,E,b) 参数；trace 文件在判题环境里（`trace1.txt`…，只读）。\n\n站内改编：官方的 csim-ref 还要支持 -v/-h，站内判题不传这两个参数。",
+      "statementEn": "Implement `./csim -s <s> -E <E> -b <b> -t <trace>`: parse a valgrind-style trace (data accesses are lines starting with a space; `M` counts as one load plus one store), simulate a cache with 2^s sets of E lines of 2^b bytes each, and print exactly one line: `hits:<h> misses:<m> evictions:<e>`. Sets with E>1 evict the LRU line. The judge runs several traces with several (s,E,b) geometries; trace files are read-only in the working directory.",
+      "editable": [
+        "csim.c"
+      ],
+      "focus": {
+        "file": "csim.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [],
+        "cflags": [
+          "-O2",
+          "-Wall"
+        ],
+        "cases": [
+          {
+            "input": "",
+            "output": "hits:3 misses:5 evictions:3\n",
+            "args": [
+              "-s",
+              "1",
+              "-E",
+              "1",
+              "-b",
+              "1",
+              "-t",
+              "trace1.txt"
+            ]
+          },
+          {
+            "input": "",
+            "output": "hits:0 misses:64 evictions:62\n",
+            "args": [
+              "-s",
+              "2",
+              "-E",
+              "1",
+              "-b",
+              "2",
+              "-t",
+              "trace2.txt"
+            ]
+          },
+          {
+            "input": "",
+            "output": "hits:0 misses:40 evictions:38\n",
+            "args": [
+              "-s",
+              "3",
+              "-E",
+              "1",
+              "-b",
+              "2",
+              "-t",
+              "trace3.txt"
+            ]
+          },
+          {
+            "input": "",
+            "output": "hits:0 misses:18 evictions:14\n",
+            "args": [
+              "-s",
+              "1",
+              "-E",
+              "4",
+              "-b",
+              "3",
+              "-t",
+              "trace4.txt"
+            ]
+          },
+          {
+            "input": "",
+            "output": "",
+            "args": [],
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 12 讲：高速缓存（站内讲义）",
+          "href": "/courses/csapp/learn/lec12"
+        }
+      ],
+      "hints": [
+        "数据结构：每个组一个数组，行里存「有效位 + 标记 + 最后访问时间」；时间戳每次访问加一即可实现 LRU。",
+        "M 行要按两次访问处理：先 L 再 S；第二次几乎必然命中。",
+        "逐出条件：组满且新块不命中时才记一次 eviction；E>1 时挑时间戳最小的行。"
+      ],
+      "tags": [
+        "缓存",
+        "CSAPP"
+      ]
+    },
+    {
+      "id": "transpose",
+      "title": "Part B：分块矩阵转置 transpose_submit",
+      "titleEn": "Part B: blocked matrix transpose",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "hard",
+      "source": "https://csapp.cs.cmu.edu/3e/cachelab.pdf",
+      "license": "实验题目与讲义 © Randal E. Bryant、David R. O'Hallaron（CS:APP self-study labs，csapp.cs.cmu.edu/3e/labs.html）；站内判题与数据文件由海纳协会改编制作。仅供本校非商业学习交流使用。",
+      "statement": "实现 `transpose_submit(int M, int N, int A[N][M], int B[M][N])`：把 N 行 M 列的 A 转置进 B，并用分块降低缓存缺失。判题（test_transpose_hiana.c，只读）：\n\n1. 32×32、64×64、61×67 三种尺寸校验转置正确性（数据按种子生成，提交时另换一个种子）；\n2. 在 512×512（放不进 L2）上与内置朴素版计时：分块版耗时必须 **不超过朴素版的 75%**，通过打印 `speedup pass`。小尺寸全塞进 L1 看不出收益，所以计时用大矩阵。\n\n官方按缺失数评分（32×32 阈值 300 miss、64×64 阈值 1300、61×67 阈值 2000）；站内判题机没有 valgrind，改用「大矩阵加速比」这道代理指标——正确的分块写法（8×8 / 4×4 分块）通常只花朴素版的 25–45%，同一个实现既过官方阈值也过站内判题。",
+      "statementEn": "Implement transpose_submit(M, N, A, B) and use blocking to reduce cache misses. The judge driver checks correctness on 32x32, 64x64 and 61x67, then times your version against a naive transpose on 512x512 (too big for L2): your version must finish within 75% of the naive time.",
+      "editable": [
+        "trans.c"
+      ],
+      "focus": {
+        "file": "trans.c",
+        "symbol": "transpose_submit"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "test_transpose_hiana.c"
+        ],
+        "cflags": [
+          "-O2",
+          "-Wall"
+        ],
+        "cases": [
+          {
+            "input": "",
+            "output": "correct ok\nspeedup pass\n",
+            "args": []
+          },
+          {
+            "input": "",
+            "output": "",
+            "args": [],
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 20000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 12 讲：高速缓存（站内讲义）",
+          "href": "/courses/csapp/learn/lec12"
+        },
+        {
+          "label": "第 11 讲：存储器层次（站内讲义）",
+          "href": "/courses/csapp/learn/lec11"
+        }
+      ],
+      "hints": [
+        "先保证正确：朴素版转置分块改造不外乎把两层外循环按块走、块内两层循环处理小方块。",
+        "块大小从 8×8 或 4×4 试起；32×32 一行 128 字节占 4 个缓存块，8×8 正好整组。",
+        "61×67 不是缓存参数的倍数：块边界用「min(i+块大小, N)」夹紧，边缘碎块也要转置正确。"
+      ],
+      "tags": [
+        "缓存",
+        "分块",
+        "CSAPP"
+      ]
+    }
+  ]
+}

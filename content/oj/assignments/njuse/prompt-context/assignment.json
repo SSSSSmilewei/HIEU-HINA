@@ -1,0 +1,153 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuse",
+ "id": "prompt-context",
+ "title": "提示词与上下文工程（模板引擎与窗口裁剪）",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/GSE/2026/",
+ "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+ "item": "lec02",
+ "repoDir": "lab/prompt-context",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "template-render",
+   "title": "template-render：微型模板引擎",
+   "titleEn": "template-render: a miniature template engine",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n提示词工程的核心是「模板 + 上下文」：把变量填进固定骨架、按条件包含片段、对列表逐项展开。主流的提示词模板（Jinja、Mustache、各家 Agent 框架的 system prompt 渲染）语法各异，但抽象一致。本实验（改编自南京大学《生成式软件工程》2026 秋「提示词与上下文工程」讲）要求你实现一个微型模板引擎——它也是 Lab1「个人数字助手」里渲染提示词的核心部件。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：`{\"template\": <字符串>, \"context\": <对象>}`。渲染模板并输出结果。语法（标签紧贴，中间无空格）：\n\n- `{{name}}`：取 `context[name]` 并转成字符串——字符串原样；数字用十进制（`str()`）；`true` → `true`、`false` → `false`、`null` → 空串；列表/对象渲染成 JSON 紧凑文本（`json.dumps(..., separators=(\",\", \":\"))`）；context 里没有这个键 → 空串。\n- `{{#if name}}片段{{/if}}`：`context[name]` 为真（非空字符串、非零数字、`true`、非空列表；`null`/`undefined`/空串/零为假）时保留片段，否则删除。`{{#if}}` 内部可以再嵌套 `{{#if}}`，但不嵌套 `{{#each}}`。\n- `{{#each list}}片段{{/each}}`：`context[list]` 是列表时，对每个元素渲染一次片段并顺序拼接；片段内的 `{{this}}` 渲染为当前元素本身（按上面的字符串规则）；片段内引用其他变量时按作用域栈解析——当前元素是对象且含该键则取当前元素的值，否则回退到外层 context（与 Mustache 的查找规则一致）。列表为空输出空。`{{#each}}` 不嵌套。\n- 其他字符原样输出。模板保证语法合法（标签配对、无未闭合）。\n\n## 输入格式\n\n一行（或多行）JSON，含 `template` 与 `context` 两个键。\n\n## 输出格式\n\n渲染结果文本，末尾带一个换行（直接 `print` 渲染结果即可）。\n\n## 样例\n\n输入：\n\n```json\n{\"template\": \"你好，{{user}}！任务：{{#if urgent}}立即处理{{/if}}{{#each items}}- {{this}}；{{/each}}\", \"context\": {\"user\": \"小明\", \"urgent\": true, \"items\": [\"写代码\", \"写测试\"]}}\n```\n\n输出：\n\n```text\n你好，小明！任务：立即处理- 写代码；- 写测试；\n```\n\n## 说明与提示\n\n- 先写一个「扫描下一个 `{{`，切出标签名」的切分器，标签类型由 `#`、`/` 前缀区分；递归下降处理嵌套 if 最省心；\n- `{{this}}` 只在 each 循环体内有意义；each 体内引用普通变量时先查当前元素（若是对象）、再查外层 context；\n- 建议用正则定位标签边界、再手工配对开闭，比纯正则一步到位可靠。\n\n## 数据范围与约束\n\n- 模板 ≤ 8 KB，context ≤ 100 个键、列表 ≤ 100 项、字符串 ≤ 4 KB。\n- 时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nPrompt engineering centers on \"template + context\": fill variables into a fixed skeleton, include fragments conditionally, expand lists item by item. Mainstream template engines (Jinja, Mustache, the system-prompt renderers of agent frameworks) differ in syntax but share the abstraction. This problem (adapted from the \"Prompts and Context Engineering\" lecture of Nanjing University's Generative Software Engineering course, Fall 2026) asks you to implement a miniature template engine — the core component that renders prompts in Lab 1's \"personal digital assistant\".\n\n## Task\n\nRead a JSON object from standard input: `{\"template\": <string>, \"context\": <object>}`. Render the template and print the result. Syntax (tags hug the keyword, no inner spaces):\n\n- `{{name}}`: take `context[name]` and stringify it — strings as-is; numbers in decimal (`str()`); `true` → `true`, `false` → `false`, `null` → empty string; lists/objects render as compact JSON (`json.dumps(..., separators=(\",\", \":\"))`); a missing key renders as an empty string.\n- `{{#if name}}fragment{{/if}}`: keep the fragment when `context[name]` is truthy (non-empty string, non-zero number, `true`, non-empty list; `null`/absent/empty string/zero are falsy), otherwise delete it. `{{#if}}` may nest another `{{#if}}` inside, but not `{{#each}}`.\n- `{{#each list}}fragment{{/each}}`: when `context[list]` is a list, render the fragment once per element, concatenated in order; inside the fragment, `{{this}}` renders the current element itself (stringified by the rules above); other variables resolve through a scope stack — if the current element is an object holding the key, the element's value wins, otherwise lookup falls back to the outer context (Mustache's rule). An empty list renders empty. `{{#each}}` does not nest.\n- All other characters pass through. Templates are guaranteed well-formed (tags paired, none unclosed).\n\n## Input\n\nA (possibly multi-line) JSON object with the keys `template` and `context`.\n\n## Output\n\nThe rendered text followed by one trailing newline (a plain `print` of the result).\n\n## Examples\n\nInput:\n\n```json\n{\"template\": \"你好，{{user}}！任务：{{#if urgent}}立即处理{{/if}}{{#each items}}- {{this}}；{{/each}}\", \"context\": {\"user\": \"小明\", \"urgent\": true, \"items\": [\"写代码\", \"写测试\"]}}\n```\n\nOutput:\n\n```text\n你好，小明！任务：立即处理- 写代码；- 写测试；\n```\n\n## Notes\n\n- Start with a scanner that finds the next `{{` and extracts the tag name; the `#`/`/` prefixes distinguish block types — recursive descent handles nested ifs most comfortably;\n- `{{this}}` is meaningful only inside an each block; ordinary variables inside the block consult the current element first (when it is an object), then the outer context;\n- Locating tag boundaries with a regex and then pairing opens/closes by hand is more reliable than trying to do everything with one regex.\n\n## Constraints\n\n- Template ≤ 8 KB; context ≤ 100 keys, lists ≤ 100 items, strings ≤ 4 KB.\n- Time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"template\": \"你好，{{user}}！任务：{{#if urgent}}立即处理{{/if}}{{#each items}}- {{this}}；{{/each}}\", \"context\": {\"user\": \"小明\", \"urgent\": true, \"items\": [\"写代码\", \"写测试\"]}}",
+      "output": "你好，小明！任务：立即处理- 写代码；- 写测试；\n"
+     },
+     {
+      "input": "{\"template\": \"{{#if a}}{{name}}: {{#if b}}两真{{/if}}{{/if}}{{#if c}}假分支{{/if}}\", \"context\": {\"a\": true, \"b\": true, \"c\": false, \"name\": \"n\"}}",
+      "output": "n: 两真\n"
+     },
+     {
+      "input": "{\"template\": \"[{{missing}}][{{#each list}}({{this}}){{/each}}][{{#each empty}}不会出现{{/each}}]\", \"context\": {\"list\": [1, \"two\", true, null], \"empty\": []}}",
+      "output": "[][(1)(two)(true)()][]\n"
+     },
+     {
+      "input": "{\"template\": \"{{n}} {{b1}} {{b0}} {{f}} {{o}}\", \"context\": {\"n\": 42, \"b1\": true, \"b0\": false, \"f\": 3.14, \"o\": {\"k\": 1}}}",
+      "output": "42 true false 3.14 {\"k\":1}\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 2 讲：提示词工程（站内讲义）",
+     "href": "/courses/njuse/learn/lec02"
+    }
+   ],
+   "hints": [
+    "扫描器找下一个 {{，标签类型看前缀（#if/#each/普通变量/this）。",
+    "if 支持嵌套：块配对要数同层开闭标签，递归下降最省心。",
+    "each 里的 {{this}} 指当前元素；字符串化规则见题面（bool → true/false）。"
+   ],
+   "tags": [
+    "模板",
+    "字符串"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "context-budget",
+   "title": "context-budget：上下文窗口裁剪",
+   "titleEn": "context-budget: trimming the context window",
+   "kind": "io",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "source": "https://jyywiki.cn/GSE/2026/",
+   "license": "课程与实验题材 © 南京大学《生成式软件工程》课程组（jyywiki.cn，CC BY-NC 4.0）；站内题目为海纳协会依据课程主题改编设计，判题数据由海纳协会制作。仅供本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n大语言模型的上下文窗口是稀缺资源：system prompt 必须保留、历史消息越新越重要、预算超了就得裁。各家 Agent 框架的「上下文管理器」各有策略，但都要回答同一个问题：在固定预算下，保留哪些消息？本实验（改编自南京大学《生成式软件工程》2026 秋「提示词与上下文工程」讲）让你实现一个明确的裁剪策略。\n\n## 实验要求\n\n从标准输入读一个 JSON 对象：\n\n```json\n{\"system\": <整数 tokens>, \"budget\": <整数 B>, \"messages\": [{\"id\": <正整数>, \"tokens\": <非负整数>}, ...]}\n```\n\n按以下规则决定保留哪些消息（messages 按数组顺序，id 递增保证）：\n\n1. `system` 一定保留，计入总预算；\n2. 从**最后一条消息向前**逐条尝试：若当前累计 tokens + 这条的 tokens ≤ B，保留它并累加；若超预算，**跳过这条**（不保留），继续尝试前一条；\n3. 处理到第一条为止。\n\n输出一个 JSON 对象：`{\"kept\": [按 id 升序的保留消息 id], \"total\": <最终累计 tokens（含 system)>}`，紧凑格式（`json.dumps(..., separators=(\",\", \":\"))`，末尾换行）。\n\n## 输入格式\n\n如上 JSON；消息数 ≤ 1000，tokens 总和 ≤ 10^7。\n\n## 输出格式\n\n一行紧凑 JSON。\n\n## 样例\n\n输入：\n\n```json\n{\"system\": 100, \"budget\": 300, \"messages\": [{\"id\": 1, \"tokens\": 80}, {\"id\": 2, \"tokens\": 150}, {\"id\": 3, \"tokens\": 40}, {\"id\": 4, \"tokens\": 60}]}\n```\n\n从后向前：id 4（60，累计 160）→ id 3（40，累计 200）→ id 2（150，累计 350 > 300，跳过）→ id 1（80，累计 280 ≤ 300，保留）。输出：\n\n```text\n{\"kept\":[1,3,4],\"total\":280}\n```\n\n## 说明与提示\n\n- 「跳过超大消息、继续向前找能装下的」是本题定义的核心细节——不是「一旦装不下就全停」；\n- 若某条消息自身 tokens 就超过 B（连 system 都装不下），它必然被跳过；id 升序输出用 sorted；\n- 现实系统（如各家 Agent 框架）的策略各异：有的按轮次成对丢弃、有的摘要压缩——本题为判题确定性规定了唯一策略，讨论区可以聊聊你喜欢的策略。\n\n## 数据范围与约束\n\n- 消息 ≤ 1000 条；时间限制 2000 毫秒，内存限制 256 MB。\n",
+   "statementEn": "## Background\n\nThe context window of a large language model is a scarce resource: the system prompt must stay, recent messages matter most, and when the budget runs out something must go. Every agent framework's \"context manager\" answers the same question: under a fixed budget, which messages do we keep? This problem (adapted from the \"Prompts and Context Engineering\" lecture of Nanjing University's Generative Software Engineering course, Fall 2026) has you implement one precise trimming policy.\n\n## Task\n\nRead a JSON object from standard input:\n\n```json\n{\"system\": <integer tokens>, \"budget\": <integer B>, \"messages\": [{\"id\": <positive integer>, \"tokens\": <non-negative integer>}, ...]}\n```\n\nDecide which messages to keep (messages are in array order; ids are strictly increasing) by these rules:\n\n1. `system` is always kept and counts toward the budget;\n2. Walk **from the last message backwards**: if the running total plus this message's tokens is ≤ B, keep it and add; if it exceeds the budget, **skip this message** (do not keep it) and continue with the previous one;\n3. Continue until the first message.\n\nOutput a JSON object: `{\"kept\": [kept ids in ascending order], \"total\": <final total tokens including system>}`, compact (`json.dumps(..., separators=(\",\", \":\"))`, with a trailing newline).\n\n## Input\n\nThe JSON above; at most 1000 messages, total tokens ≤ 10^7.\n\n## Output\n\nOne line of compact JSON.\n\n## Examples\n\nInput:\n\n```json\n{\"system\": 100, \"budget\": 300, \"messages\": [{\"id\": 1, \"tokens\": 80}, {\"id\": 2, \"tokens\": 150}, {\"id\": 3, \"tokens\": 40}, {\"id\": 4, \"tokens\": 60}]}\n```\n\nWalking backwards: id 4 (60, total 160) → id 3 (40, total 200) → id 2 (150, total 350 > 300, skip) → id 1 (80, total 280 ≤ 300, keep). Output:\n\n```text\n{\"kept\":[1,3,4],\"total\":280}\n```\n\n## Notes\n\n- \"Skip an oversized message and keep looking earlier for ones that fit\" is the defining detail of this problem — not \"stop as soon as one does not fit\";\n- A message whose own tokens exceed B (system alone would not fit) is necessarily skipped; emit ids with sorted;\n- Real systems use varied strategies — dropping whole turns, summarizing older messages — this problem fixes one policy for deterministic judging; the forum is a good place to debate your favorite strategy.\n\n## Constraints\n\n- At most 1000 messages; time limit 2000 ms, memory limit 256 MB.\n",
+   "editable": [
+    "main.py"
+   ],
+   "focus": {
+    "file": "main.py",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "{\"system\": 100, \"budget\": 300, \"messages\": [{\"id\": 1, \"tokens\": 80}, {\"id\": 2, \"tokens\": 150}, {\"id\": 3, \"tokens\": 40}, {\"id\": 4, \"tokens\": 60}]}",
+      "output": "{\"kept\":[1,3,4],\"total\":280}\n"
+     },
+     {
+      "input": "{\"system\": 10, \"budget\": 100, \"messages\": [{\"id\": 1, \"tokens\": 10}, {\"id\": 2, \"tokens\": 20}, {\"id\": 3, \"tokens\": 30}, {\"id\": 4, \"tokens\": 30}]}",
+      "output": "{\"kept\":[1,2,3,4],\"total\":100}\n"
+     },
+     {
+      "input": "{\"system\": 10, \"budget\": 60, \"messages\": [{\"id\": 1, \"tokens\": 10}, {\"id\": 2, \"tokens\": 100}, {\"id\": 3, \"tokens\": 20}]}",
+      "output": "{\"kept\":[1,3],\"total\":40}\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 2 讲：提示词工程（站内讲义）",
+     "href": "/courses/njuse/learn/lec02"
+    }
+   ],
+   "hints": [
+    "从最后一条向前扫，装得下就累加保留。",
+    "装不下的那条跳过、继续看前一条——这是与「一停全停」的关键差别。",
+    "输出用 json.dumps(..., separators=(',', ':'))，kept 升序。"
+   ],
+   "tags": [
+    "上下文",
+    "贪心"
+   ]
+  }
+ ]
+}

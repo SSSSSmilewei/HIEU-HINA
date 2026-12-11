@@ -1,5 +1,7 @@
 # Credit
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 要解决的问题
 
 在名为 `sentimental-credit` 的文件夹中，创建名为 `credit.py` 的文件，编写一个程序：提示用户输入信用卡号，然后（通过 `print`）报告它是有效的 American Express、MasterCard 还是 Visa 卡号，就像你在[习题集 1](/courses/cs50x/learn/pset-1)中做的那样。这次你的程序要用 Python 来写！

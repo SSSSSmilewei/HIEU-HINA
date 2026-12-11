@@ -1,0 +1,40 @@
+[
+ {
+  "id": "pr-q1",
+  "origin": "official",
+  "type": "text",
+  "prompt": "官方幻灯片里零样本思维链的经典例题：一个杂技演员能抛 16 个球，一半是高尔夫球，高尔夫球里又有一半是蓝色的。蓝色高尔夫球有几个？",
+  "answer": [
+   "4",
+   "4 个",
+   "4个"
+  ],
+  "explain": "出处：官方第 11 讲幻灯片（Kojima et al., 2022）。一步步想：16 个球，一半是高尔夫球 → 8 个；高尔夫球里一半是蓝色 → 4 个。实算 16 ÷ 2 ÷ 2 = 4。「Let's think step by step」起的作用正是让模型把这两步中间推理写出来。"
+ },
+ {
+  "id": "pr-q2",
+  "origin": "review",
+  "type": "text",
+  "prompt": "RLHF 奖励模型按 Bradley–Terry 目标训练。某对样本上，奖励模型给赢方 s_w 打 6.6 分、给输方 s_l 打 3.6 分。模型判定「s_w 胜过 s_l」的概率 σ(6.6 − 3.6) 是多少？（保留 4 位小数）",
+  "answer": [
+   "0.9526",
+   "0.95257",
+   "0.953"
+  ],
+  "explain": "σ 是 sigmoid：σ(3.0) = 1/(1 + e^(−3)) ≈ 0.9526（已实算）。Bradley–Terry 损失 −log σ(RM(s_w) − RM(s_l)) 的梯度会把赢方分数推高、输方压低，让模型裁决与人类一致的概率最大化。"
+ },
+ {
+  "id": "pr-q3",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "RLHF 流水线的三个阶段，正确的顺序是哪一个？（官方第 11 讲「From Language Models to Assistants」）",
+  "options": [
+   "奖励模型训练 → 监督微调（SFT）→ PPO 强化学习",
+   "监督微调（SFT）→ 奖励模型训练 → PPO 强化学习（最大化「奖励模型打分 − KL 惩罚」）",
+   "PPO 强化学习 → 监督微调（SFT）→ 奖励模型训练",
+   "监督微调（SFT）→ PPO 强化学习 → 奖励模型训练"
+  ],
+  "answer": 1,
+  "explain": "出处：官方第 11 讲幻灯片（Stiennon et al., 2020；Ouyang et al., 2022）。第一阶段用标注员写的示范做 SFT；第二阶段用成对人类偏好按 Bradley–Terry 目标训练奖励模型；第三阶段复制 SFT 模型，用 PPO 最大化 RM(s) − β·log(p_RL(s)/p_PT(s))，KL 项防止策略偏离参考模型太远。奖励模型必须先于 PPO 训好，否则没有可优化的分数。"
+ }
+]

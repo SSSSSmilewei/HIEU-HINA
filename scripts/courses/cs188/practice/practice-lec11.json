@@ -1,0 +1,84 @@
+{
+ "lec11": [
+  {
+   "id": "disc5-tb-b-east-c",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 5 的 Q1(a)。\n\n一个未知环境有四个状态（A、B、C、X）和两个动作（←、→）。智能体在其中记录到如下一个回合：\n\n| s | a | s' | r |\n|---|---|----|---|\n| A | → | B | 0 |\n| B | → | C | 0 |\n| C | ← | B | 0 |\n| B | ← | A | 0 |\n| A | → | B | 0 |\n| B | → | A | 0 |\n| A | → | B | 0 |\n| B | → | C | 0 |\n| C | → | X | 1 |\n\n基于这个回合做基于模型的强化学习（model-based learning）：T̂(B, →, C) 等于多少？",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "3/4"
+   ],
+   "answer": 0,
+   "explain": "转移函数的估计是计数比例：#(B, →, C) = 2（第 2、8 行），#(B, →) = 3（第 2、6、8 行），所以 T̂(B, →, C) = 2/3。注意 B 出发选 → 的三次中有一次到了 A，不能只数到达 C 的次数。",
+   "origin": "official"
+  },
+  {
+   "id": "disc5-qlearn-no-model",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 5 的 Q1(c)。判断对错：在 Q 学习中，并不需要学习模型（转移函数和奖励函数）就能学出各状态的 Q 值。",
+   "options": [
+    "对",
+    "错"
+   ],
+   "answer": 0,
+   "explain": "对。Q 学习是无模型方法：它直接学习每个 Q 状态的 Q 值，再由 Q 值提取最优策略，全程不显式估计转移函数 T 和奖励函数 R（模型只是被隐式地吸收进 Q 值里）。",
+   "origin": "official"
+  },
+  {
+   "id": "disc5-qlearn-c-stop",
+   "type": "text",
+   "prompt": "改编自官方讨论课 5 的 Q2(a)。\n\n吃豆人处在一个未知 MDP 中，有状态 {A, B, C} 和动作 {Stop, Go}。取 γ = 1、α = 0.5，所有 Q 值初始化为 0，按顺序处理以下样本（s, a, s', r）：\n\n(A, Go, B, 2)\n(C, Stop, A, 0)\n(B, Stop, A, -2)\n(B, Go, C, -6)\n(C, Go, A, 2)\n(A, Go, A, -2)\n\n全部处理完后，Q(C, Stop) 等于多少？",
+   "answer": [
+    "0.5",
+    "1/2",
+    "0.50"
+   ],
+   "explain": "第 1 个样本使 Q(A, Go) = 0.5×0 + 0.5×(2 + max Q(B, ·)) = 1。第 2 个样本更新 Q(C, Stop)：sample = 0 + 1×max Q(A, ·) = 1，于是 Q(C, Stop) = 0.5×0 + 0.5×1 = 0.5。之后没有再出现 (C, Stop)，所以答案就是 0.5。",
+   "origin": "official"
+  },
+  {
+   "id": "disc5-qlearn-c-go",
+   "type": "choice",
+   "prompt": "同上一题的设定（γ = 1、α = 0.5、Q 值初始为 0，样本顺序相同）。全部样本处理完后，Q(C, Go) 等于多少？",
+   "options": [
+    "1.5",
+    "0.5",
+    "2.5",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "处理第 5 个样本 (C, Go, A, 2) 时，Q(A, Go) = 1（第 1 个样本更新的）、Q(A, Stop) = 0，所以 sample = 2 + 1×max{1, 0} = 3，Q(C, Go) = 0.5×0 + 0.5×3 = 1.5。之后 (C, Go) 不再被更新。",
+   "origin": "official"
+  },
+  {
+   "id": "qlearn-update",
+   "type": "code",
+   "lang": "python",
+   "title": "Q 学习更新",
+   "prompt": "实现一次 Q 学习（Q-learning）数值更新。给定 Q 值字典、一次转移 (s, a, s', r) 以及学习率 α 和折扣 γ，按 Q 学习的更新规则返回 Q(s, a) 的新值。约定见函数的文档字符串。",
+   "starter": "def q_learn(q, s, a, s2, r, alpha=0.5, gamma=1.0):\n    \"\"\"对 Q(s, a) 做一次 Q 学习更新，返回更新后的新 Q 值（不修改 q）。\n\n    q 是形如 {(状态, 动作): Q 值} 的字典；字典里查不到的 Q 状态一律按 0 处理。\n    更新规则：新值 = (1 - alpha) * 旧值 + alpha * sample，\n    其中 sample = r + gamma * max_{a'} Q(s2, a')；\n    对 s2 的各动作取最大值时，只考虑 q 中出现过的 (s2, 动作)，并且始终和 0 比较\n    （即 max 的候选里始终包含 0）。\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "空的 Q 表",
+     "stdin": "q_learn({}, 'A', 'Go', 'B', 2, 0.5, 1.0)\n",
+     "stdout": "1.0\n"
+    },
+    {
+     "name": "后继状态有已知 Q 值",
+     "stdin": "q_learn({('B', 'Go'): 4.0, ('B', 'Stop'): 1.0}, 'A', 'Go', 'B', 2, 0.5, 1.0)\n",
+     "stdout": "3.0\n"
+    },
+    {
+     "name": "被更新的 Q 状态已有值",
+     "stdin": "q_learn({('A', 'Go'): 2.0, ('B', 'Go'): 4.0}, 'A', 'Go', 'B', -1, 0.5, 1.0)\n",
+     "stdout": "2.5\n"
+    }
+   ],
+   "solution": "def q_learn(q, s, a, s2, r, alpha=0.5, gamma=1.0):\n    \"\"\"对 Q(s, a) 做一次 Q 学习更新，返回更新后的新 Q 值（不修改 q）。\"\"\"\n    old = q.get((s, a), 0.0)\n    best = max([v for (st, _at), v in q.items() if st == s2] + [0.0])\n    sample = r + gamma * best\n    return (1 - alpha) * old + alpha * sample\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "sample = r + gamma * max Q(s2, a')（候选里始终包含 0）；新值 = (1 - alpha) * 旧值 + alpha * sample。旧值查不到按 0 计。",
+   "origin": "review"
+  }
+ ]
+}

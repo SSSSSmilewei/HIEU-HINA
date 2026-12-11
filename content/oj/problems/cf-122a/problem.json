@@ -1,0 +1,259 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-122a",
+  "title": "Lucky Division",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/122/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPetya 喜欢幸运数。幸运数是十进制表示中，只包含数码 $4$ 和 $7$ 的正整数。比如，$47$，$744$ 和 $4$ 是幸运的，而 $5$，$17$ 和 $467$ 不是。\n\nPetya 称可以被幸运数整除的数为近似幸运数。你需要判断给定的数 $n$ 是否是近似幸运数。\n\n### 输入格式\n\n一行一个整数 $n$（$1\\le n\\le 1000$），表示需要被判断的数。\n\n### 输出格式\n\n输出一行一个字符串，如果 $n$ 是近似幸运数则输出 `YES`，否则输出 `NO`。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n47\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n16\n\n输出：\nYES\n```\n\n**样例 3**\n\n```text\n输入：\n78\n\n输出：\nNO\n```\n\n### 说明/提示\n\n注意所有幸运数都是近似幸运的，因为任何数都能被自己整除。\n\n在第一个样例中，$47$ 是幸运数。在第二个样例中，$16$ 可以被 $4$ 整除。",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "47",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "16",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "78",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "number theory"
+  ],
+  "statementEn": "Petya loves lucky numbers. Everybody knows that lucky numbers are positive integers whose decimal representation contains only the lucky digits 4 and 7. For example, numbers 47, 744, 4 are lucky and 5, 17, 467 are not.\n\nPetya calls a number almost lucky if it could be evenly divided by some lucky number. Help him find out if the given number n is almost lucky.\n\n### Input\n\nThe single line contains an integer n (1 ≤ n ≤ 1000) — the number that needs to be checked.\n\n### Output\n\nIn the only line print \"YES\" (without the quotes), if number n is almost lucky. Otherwise, print \"NO\" (without the quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n47\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n16\n\nOutput:\nYES\n```\n\n**Example 3**\n\n```text\nInput:\n78\n\nOutput:\nNO\n```\n\n### Note\n\nNote that all lucky numbers are almost lucky as any number is evenly divisible by itself.\n\nIn the first sample 47 is a lucky number. In the second sample 16 is divisible by 4.\n"
+}

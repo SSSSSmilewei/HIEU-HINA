@@ -1,0 +1,82 @@
+{
+ "title": "作业 2：Java 入门（四道编程练习）",
+ "intro": "官方作业 2（Homework 2: Java Intro，UC Berkeley CS61B 2026 春季）是纯 Java 语法入门：页面前半是 Python 与 Java 的语法对照表，后半是四道编程练习。站内把四道练习各收成一道题，共四道。\n\n官方没有提供本地测试，判分在 Gradescope 上比对你上传的四个文件；站内改用 io 判题——在沙箱里运行每个文件自带的 `main`，逐字符比对标准输出。因此题面里的「期望输出」就是判题标准，空格、换行都要完全一致。\n\n**站内没收录的部分**：\n\n- 官方的两个 setup 选项（IntelliJ 工作流 / 网页版 Java Visualizer）：站内编辑器是现成的，直接写代码；\n- Task 2 之后的 LLM Experiment（把题目喂给大模型、对比两版代码）：是讨论活动，没有标准答案，站内不收。\n\n题目用到的全部语法（while / for、条件、函数、字符串方法）都在[官方原文](https://sp26.datastructur.es/homeworks/hw02/)的对照表里；中文讲解见讲义页「第 1 讲」。",
+ "problems": [
+  {
+   "id": "star-triangle-5",
+   "title": "Task 1：starTriangle5（五行星号三角）",
+   "titleEn": "Task 1: Star Triangle 5",
+   "statement": "实现 `StarTriangle5.java` 里的 `starTriangle5()`：向标准输出打印一个**右对齐**的五行星号三角——第一行 1 个星、第二行 2 个、依此类推，星号左侧用空格补齐。for 循环或 while 循环都可以。\n\n官方原文：*This should print out a right aligned triangle of stars where the first row contains 1 star, the second row contains 2 stars, and so on.* 官方页面展示的期望输出是：\n\n```text\n    *\n   **\n  ***\n ****\n*****\n```\n\n官方没给本地测试，站内用 io 判题：直接运行文件里的 `main`，逐字符比对标准输出——注意每行**开头**的空格也在比对范围内，一行里多打一个空格就判错。",
+   "statementEn": "Implement `starTriangle5()` in `StarTriangle5.java`: print to standard output a **right-aligned** triangle of stars with five rows — the first row contains 1 star, the second row 2, and so on, with the left side of the stars padded with spaces. Either a for loop or a while loop is acceptable.\n\nOfficial text: *This should print out a right aligned triangle of stars where the first row contains 1 star, the second row contains 2 stars, and so on.* The expected output shown on the official page is:\n\n```text\n    *\n   **\n  ***\n ****\n*****\n```\n\nThe officials provide no local test for this task; the station judges it by io: it runs the `main` inside your file and compares standard output character by character — note that the spaces at the **beginning** of each row are also part of the comparison, and a single extra space in one row fails the case.",
+   "hints": [
+    "两层循环就够了：外层管行号 i（1 到 5），内层先打印 (5 − i) 个空格、再打印 i 个星号，最后换行。",
+    "不换行的输出用 `System.out.print`，一行打完再用 `System.out.println()` 换行——`print` 和 `println` 的区别见官方页面 Sample Programs 一节的例子。",
+    "内层可以拆成「空格一个循环、星号一个循环」两个小 for；也可以每行先拼出一个字符串再一次 println，两种写法判题都认。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    },
+    {
+     "label": "编程作业 2：Java 入门",
+     "href": "/courses/cs61b/learn/hw02"
+    }
+   ]
+  },
+  {
+   "id": "star-triangle-n",
+   "title": "Task 2：starTriangle(N)（N 行星号三角）",
+   "titleEn": "Task 2: Star Triangle N",
+   "statement": "把上一题推广成带参数的：实现 `StarTriangleN.java` 里的 `starTriangle(int N)`——传入整数 N，打印一个 N 行的右对齐星号三角。官方页面以 N = 6 展示期望输出：\n\n```text\n     *\n    **\n   ***\n  ****\n *****\n******\n```\n\n官方原文：*write a function starTriangle(int N) that takes an integer N and prints a right-aligned triangle of stars with N lines.*\n\n注意：起始代码的 `main` 调用的是 `starTriangle(7)`，所以站内 io 判题比对的期望输出是**七行**版本（第一行 6 个空格加 1 个星）。自己验证时可以在 `main` 里临时改 N，提交前记得改回 7。",
+   "statementEn": "Generalize the previous problem into a parameterized one: implement `starTriangle(int N)` in `StarTriangleN.java` — given an integer N, print a right-aligned triangle of stars with N rows. The official page shows the expected output for N = 6:\n\n```text\n     *\n    **\n   ***\n  ****\n *****\n******\n```\n\nOfficial text: *write a function starTriangle(int N) that takes an integer N and prints a right-aligned triangle of stars with N lines.*\n\nNote: the `main` in the starter code calls `starTriangle(7)`, so the expected output compared by the in-station io judging is the **seven-row** version (the first row is 6 spaces plus 1 star). You may change N temporarily in `main` while verifying on your own; remember to change it back to 7 before submitting.",
+   "hints": [
+    "和上一题唯一的区别是 5 换成了 N：第 i 行有 (N − i) 个空格加 i 个星号，i 从 1 数到 N。",
+    "循环条件 `i <= N` 天然处理了 N ≤ 0（一次都不执行、什么都不打印），不需要特判。",
+    "把上一题里所有写死的 5 替换成 N 即可；提交前确认 `main` 还是 `starTriangle(7)`，判题期望第一行是 6 个空格加 1 个星。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    }
+   ]
+  },
+  {
+   "id": "print-indexed",
+   "title": "Task 3：printIndexed（字符接倒序下标）",
+   "titleEn": "Task 3: Print Indexed",
+   "statement": "实现 `PrintIndexed.java` 里的 `printIndexed(String s)`：把字符串的每个字符后面接上它的「倒序下标」打印出来——最后一个字符下标是 0，倒数第二个是 1，依此类推。\n\n官方 javadoc：*Prints each character of a given string followed by the reverse of its index. Example: printIndexed(\"hello\") -> h4e3l2l1o0*；官方正文解释：*By the “reverse of its index”, we mean that the last character of the string is indexed 0, the second to last character is indexed 1, and so on.*\n\n起始代码的 `main` 依次调用 `printIndexed(\"hello\")` 和 `printIndexed(\"cat\")`，站内 io 判题的期望输出是：\n\n```text\nh4e3l2l1o0\nc2a1t0\n```\n\n（每行末尾换行。）",
+   "statementEn": "Implement `printIndexed(String s)` in `PrintIndexed.java`: print each character of the string followed by its \"reverse index\" — the last character is indexed 0, the second-to-last 1, and so on.\n\nOfficial javadoc: *Prints each character of a given string followed by the reverse of its index. Example: printIndexed(\"hello\") -> h4e3l2l1o0*; the official page explains: *By the “reverse of its index”, we mean that the last character of the string is indexed 0, the second to last character is indexed 1, and so on.*\n\nThe `main` in the starter code calls `printIndexed(\"hello\")` and then `printIndexed(\"cat\")`; the expected output for the in-station io judging is:\n\n```text\nh4e3l2l1o0\nc2a1t0\n```\n\n(Each line ends with a newline.)",
+   "hints": [
+    "对下标 i 从 0 到 s.length() − 1 正着循环就行：字符是 `s.charAt(i)`，它对应的倒序下标是 `s.length() − 1 − i`，不用真的倒着遍历。",
+    "字符和数字分开两次 `print`（或 `print(c + \"\" + k)`）最稳：`char + int` 会先按整数加法算出一个数，要小心。",
+    "循环体打印「字符 + 倒序下标」，结束后 `println()` 换行；用 \"hello\" 手推一遍：h4、e3、l2、l1、o0。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    }
+   ]
+  },
+  {
+   "id": "double-up",
+   "title": "Task 4：doubleUp（字符翻倍）",
+   "titleEn": "Task 4: Double Up",
+   "statement": "实现 `DoubleUp.java` 里的 `doubleUp(String s)`：返回一个新字符串，把给定字符串的每个字符重复两遍。注意这个方法**返回值**、不打印（官方原文：*Keep in mind that doubleUp should return a value, not print.*）。\n\n官方 javadoc：*Returns a new string where each character of the given string is repeated twice. Example: doubleUp(\"hello\") -> \"hheelllloo\"*\n\n起始代码的 `main` 会打印 `doubleUp(\"hello\")` 和 `doubleUp(\"cat\")` 的结果，站内 io 判题的期望输出是：\n\n```text\nhheelllloo\nccaatt\n```\n\n起始代码里的 `return null;` 只是占位，换成你自己的返回语句即可。",
+   "statementEn": "Implement `doubleUp(String s)` in `DoubleUp.java`: return a new string in which each character of the given string is repeated twice. Note that this method **returns a value** and does not print (official text: *Keep in mind that doubleUp should return a value, not print.*).\n\nOfficial javadoc: *Returns a new string where each character of the given string is repeated twice. Example: doubleUp(\"hello\") -> \"hheelllloo\"*\n\nThe `main` in the starter code prints the results of `doubleUp(\"hello\")` and `doubleUp(\"cat\")`; the expected output for the in-station io judging is:\n\n```text\nhheelllloo\nccaatt\n```\n\nThe `return null;` in the starter code is only a placeholder; replace it with your own return statement.",
+   "hints": [
+    "声明一个空字符串 `String result = \"\";`，循环里每取到一个字符就把它拼接进结果两次。",
+    "字符用 `s.charAt(i)` 取；拼接时先转字符串（`\"\" + c` 或 `String.valueOf(c)`），避免 `char + char` 变成整数相加。",
+    "循环从 i = 0 到 s.length() − 1，每次同一个字符 `+=` 两遍，最后 `return result;`；用 \"cat\" 验证：c→cc、a→aa、t→tt。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    }
+   ]
+  }
+ ]
+}

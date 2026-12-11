@@ -1,0 +1,233 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-110b",
+  "title": "Lucky String",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/110/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPetya 喜欢幸运数字。众所周知，幸运数字是指其十进制表示中只包含幸运数字 $4$ 和 $7$ 的正整数。例如，$47$、$744$、$4$ 是幸运数字，而 $5$、$17$、$467$ 不是。\n\nPetya 最近学会了判断一个由小写拉丁字母组成的字符串是否幸运。对于每个字母，将其在字符串中的所有位置按递增顺序列出。这样会得到 $26$ 个数字列表，其中有些可能为空。只有当每个列表中任意两个相邻数字的绝对差是幸运数字时，这个字符串才被认为是幸运的。\n\n例如，考虑字符串 \"zbcdzefdzc\"。相同字母的位置列表如下：\n\n- b：$2$\n- c：$3,10$\n- d：$4,8$\n- e：$6$\n- f：$7$\n- z：$1,5,9$\n- 字母 a、g、h、...、y 的位置列表为空。\n\n该字符串是幸运的，因为所有差值都是幸运数字。对于字母 z：$5-1=4$，$9-5=4$；对于字母 c：$10-3=7$；对于字母 d：$8-4=4$。\n\n注意，如果某个字母在字符串中只出现一次，那么在构建相同字母位置列表后，它不会影响字符串的幸运性。所有字母都不相同的字符串也被认为是幸运的。\n\n请你找到长度为 $n$ 的字典序最小的幸运字符串。\n\n### 输入格式\n\n一行包含一个正整数 $n$（$1 \\leq n \\leq 10^{5}$），表示所求字符串的长度。\n\n### 输出格式\n\n输出一行，表示长度为 $n$ 的字典序最小的幸运字符串。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n\n输出：\nabcda\n```\n\n**样例 2**\n\n```text\n输入：\n3\n\n输出：\nabc\n```\n\n### 说明/提示\n\n字符串的字典序比较在现代编程语言中通过 < 运算符实现。字符串 $a$ 的字典序小于字符串 $b$，当且仅当存在某个 $i$（$1 \\leq i \\leq n$），使得 $a_i < b_i$，并且对于所有 $j$（$1 \\leq j < i$），都有 $a_j = b_j$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5",
+        "output": "abcda",
+        "hidden": false
+      },
+      {
+        "input": "3",
+        "output": "abc",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "strings"
+  ],
+  "statementEn": "Petya loves lucky numbers. We all know that lucky numbers are the positive integers whose decimal representations contain only the lucky digits 4 and 7. For example, numbers 47, 744, 4 are lucky and 5, 17, 467 are not.\n\nPetya recently learned to determine whether a string of lowercase Latin letters is lucky. For each individual letter all its positions in the string are written out in the increasing order. This results in 26 lists of numbers; some of them can be empty. A string is considered lucky if and only if in each list the absolute difference of any two adjacent numbers is a lucky number.\n\nFor example, let's consider string \"zbcdzefdzc\". The lists of positions of equal letters are:\n\n- b: 2\n- c: 3, 10\n- d: 4, 8\n- e: 6\n- f: 7\n- z: 1, 5, 9\n- Lists of positions of letters a, g, h, ..., y are empty.\n\nThis string is lucky as all differences are lucky numbers. For letters z: 5 - 1 = 4, 9 - 5 = 4, for letters c: 10 - 3 = 7, for letters d: 8 - 4 = 4.\n\nNote that if some letter occurs only once in a string, it doesn't influence the string's luckiness after building the lists of positions of equal letters. The string where all the letters are distinct is considered lucky.\n\nFind the lexicographically minimal lucky string whose length equals n.\n\n### Input\n\nThe single line contains a positive integer n (1 ≤ n ≤ 105) — the length of the sought string.\n\n### Output\n\nPrint on the single line the lexicographically minimal lucky string whose length equals n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n\nOutput:\nabcda\n```\n\n**Example 2**\n\n```text\nInput:\n3\n\nOutput:\nabc\n```\n\n### Note\n\nThe lexical comparison of strings is performed by the < operator in modern programming languages. String a is lexicographically less than string b if exists such i (1 ≤ i ≤ n), that ai < bi, and for any j (1 ≤ j < i) aj = bj.\n"
+}

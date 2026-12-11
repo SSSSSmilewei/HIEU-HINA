@@ -1,0 +1,16 @@
+# 本地 / 学校服务器上起判题沙箱：docker compose -f judge/docker-compose.yml up -d
+# 沙箱只监听 127.0.0.1，判题服务（judge/src/server.ts）在同一台机器上调用它。
+services:
+  sandbox:
+    build: ./sandbox
+    image: hiana-judge-sandbox
+    # go-judge 需要 Linux 命名空间和 cgroup 隔离每次运行；通过资源上限和可选 -auth-token 限制影响面
+    privileged: true
+    shm_size: 1g
+    mem_limit: 4g
+    cpus: "4"
+    pids_limit: 512
+    command: ["-auth-token", "${SANDBOX_TOKEN:-}"]
+    ports:
+      - "127.0.0.1:5050:5050"
+    restart: unless-stopped

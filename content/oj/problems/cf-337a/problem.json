@@ -1,0 +1,158 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-337a",
+  "title": "Puzzles",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/337/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n学年即将结束，老师 Ms. Manana 很快就要和她的班级告别了。她决定为她的 $n$ 名学生准备告别礼物，每人送一盒拼图（维基百科上说，拼图是一种拼板益智游戏，需要许多个小而形状各异且可相互拼接的拼块组装完成）。\n\n店员告诉老师，商店里有 $m$ 盒拼图，但是它们的难度和大小可能各不相同。具体来说，第 $1$ 盒拼图有 $f_1$ 块，第 $2$ 盒有 $f_2$ 块，以此类推。\n\nMs. Manana 不想让孩子们感到不快，因此她决定所赠拼图块数之间的差距要尽可能小。设 $A$ 为老师买到的拼图中块数最多的一盒，$B$ 为块数最少的一盒。她希望选择 $n$ 盒拼图，使得 $A-B$ 的值尽量小。请你帮老师找到 $A-B$ 的最小可能值。\n\n### 输入格式\n\n第一行包含用空格分隔的两个整数 $n$ 和 $m$（$2 \\leq n \\leq m \\leq 50$）。  \n第二行包含 $m$ 个用空格分隔的整数 $f_1, f_2, ..., f_m$（$4 \\leq f_i \\leq 1000$），表示商店中每盒拼图的块数。\n\n### 输出格式\n\n输出一个整数，表示老师能够得到的最小块数差 $A-B$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 6\n10 12 10 7 5 22\n\n输出：\n5\n```\n\n### 说明/提示\n\n样例 1：班级有 4 名学生，商店有 6 盒拼图。如果 Ms. Manana 选择前四盒拼图，它们的块数分别为 10、12、10 和 7，则最大与最小块数的差为 5，无法取得更小的差值。注意，老师还可以选择第 1、3、4、5 盒拼图，同样能得到差值 5。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 6\n10 12 10 7 5 22",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy"
+  ],
+  "statementEn": "The end of the school year is near and Ms. Manana, the teacher, will soon have to say goodbye to a yet another class. She decided to prepare a goodbye present for her n students and give each of them a jigsaw puzzle (which, as wikipedia states, is a tiling puzzle that requires the assembly of numerous small, often oddly shaped, interlocking and tessellating pieces).\n\nThe shop assistant told the teacher that there are m puzzles in the shop, but they might differ in difficulty and size. Specifically, the first jigsaw puzzle consists of f1 pieces, the second one consists of f2 pieces and so on.\n\nMs. Manana doesn't want to upset the children, so she decided that the difference between the numbers of pieces in her presents must be as small as possible. Let A be the number of pieces in the largest puzzle that the teacher buys and B be the number of pieces in the smallest such puzzle. She wants to choose such n puzzles that A - B is minimum possible. Help the teacher and find the least possible value of A - B.\n\n### Input\n\nThe first line contains space-separated integers n and m (2 ≤ n ≤ m ≤ 50). The second line contains m space-separated integers f1, f2, ..., fm (4 ≤ fi ≤ 1000) — the quantities of pieces in the puzzles sold in the shop.\n\n### Output\n\nPrint a single integer — the least possible difference the teacher can obtain.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 6\n10 12 10 7 5 22\n\nOutput:\n5\n```\n\n### Note\n\nSample 1. The class has 4 students. The shop sells 6 puzzles. If Ms. Manana buys the first four puzzles consisting of 10, 12, 10 and 7 pieces correspondingly, then the difference between the sizes of the largest and the smallest puzzle will be equal to 5. It is impossible to obtain a smaller difference. Note that the teacher can also buy puzzles 1, 3, 4 and 5 to obtain the difference 5.\n"
+}

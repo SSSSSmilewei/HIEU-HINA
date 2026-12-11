@@ -1,0 +1,460 @@
+{
+ "format": "hiana-exam@1",
+ "id": "cs61b-mt2",
+ "course": "cs61b",
+ "item": "mt2",
+ "title": "期中测验 2（改编自官方考试难度练习）",
+ "source": "UC Berkeley CS 61B 2026 春季官方考试难度练习 examprep06–11（渐近分析、并查集、BST/B 树/LLRB、堆与树遍历、图、最短路、MST、哈希、Trie）及配套讨论课 disc10（DAG 与拓扑排序），sp26.datastructur.es/assets/discussions/",
+ "license": "题目 © UC Berkeley CS 61B 课程组（2026 春季，sp26.datastructur.es/assets/discussions/），仅供协会内部学习交流；中文改编 海纳协会",
+ "minutes": 80,
+ "pass": 0.7,
+ "certificate": false,
+ "intro": "范围：渐近分析（最好/最坏情况、递归）、并查集、二叉搜索树、B 树（2-3 树）、左倾红黑树、堆与优先队列、树遍历、图与图遍历、最短路径、最小生成树、DAG 与拓扑排序、哈希表、Trie（第 13–28 讲）。\n\n- 限时 80 分钟，点「开始」后计时，到时自动交卷；作答自动保存。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论。\n- 全卷 14 大题、25 小题，满分 100 分。需要画图的题按题目给定的格式序列化作答（如层序遍历序列）。\n- 判分忽略行内多余空格，但分隔符和顺序要按题目要求来；「无法确定」类填空按题目提示的写法作答。\n- 改编说明：题目改编自官方考试难度练习 examprep06–11 与配套讨论课 disc10（第 12 大题），题面和答案与官方一致或等价；解析按官方解答写成。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+ "sections": [
+  {
+   "title": "第 1 大题：循环的渐近分析（6 分）",
+   "intro": "分析代码的运行时间，用大 Θ 表示（N 是输入规模，`System.out.println` 是常数时间）。改自官方 examprep06「xStep」。",
+   "questions": [
+    {
+     "id": "q1a",
+     "prompt": "下面代码的总运行时间是？\n\n```java\nfor (int x = 1; x < N; x *= 2) {\n    for (int y = 1; y < N; y++) {\n        System.out.println(\"flamewall\");\n    }\n}\n```",
+     "points": 3,
+     "explain": "官方解答：外层 x 每次翻倍，走 log₂N 轮；每轮内层都做 N 次常数操作，共 N·log₂N 次 → Θ(N log N)。",
+     "type": "choice",
+     "choices": [
+      "Θ(log N)",
+      "Θ(N)",
+      "Θ(N log N)",
+      "Θ(N²)"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "q1b",
+     "prompt": "下面代码的总运行时间是？\n\n```java\nfor (int x = 3; x < N * N * N; x *= 3) {\n    System.out.println(\"nullscapes\");\n}\n```",
+     "points": 3,
+     "explain": "官方解答：x 从 3 起每次乘 3，走到 N³ 需要 log₃(N³) = 3·log₃N 步，指数上的常数因子不影响大 Θ → Θ(log N)。",
+     "type": "choice",
+     "choices": [
+      "Θ(1)",
+      "Θ(log N)",
+      "Θ(N)",
+      "Θ(N³)"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第 2 大题：填空凑出指定运行时间（7 分）",
+   "intro": "循环的空里该填什么，才能让函数达到目标运行时间？`Math.pow(x, y)` 表示 x 的 y 次方；确实做不到的空官方约定写 impossible（本大题都做得到）。改自官方 examprep06「I am Speed」。",
+   "questions": [
+    {
+     "id": "q2a",
+     "prompt": "目标运行时间：Θ(1)。空里（循环的上界条件）应该填？\n\n```java\npublic static void f3(int N) {\n    for (int i = 1; ______; i += 1) {\n        System.out.println(\"hello Anniyat\");\n    }\n}\n```",
+     "points": 3,
+     "explain": "官方解答：上界填一个与 N 无关的常数 C（官方答案 i < 1000），循环最多跑常数次 → Θ(1)。填 i < N 是 Θ(N)，填 Math.pow(N, 0.5) 是 Θ(√N)，都不符合目标。",
+     "type": "choice",
+     "choices": [
+      "i < N",
+      "i < Math.pow(N, 0.5)",
+      "i < 1000",
+      "i < Math.log(N)"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "q2b",
+     "prompt": "目标运行时间：Θ(2^N)。提示：想想 1 + 2 + 4 + 8 + … + f(N) 里谁主导。空里应该填？\n\n```java\npublic static void f4(int N) {\n    for (int i = 1; ______; i *= 2) {\n        for (int j = 0; j < i; j += 1) {\n            System.out.println(\"what's up Alyssa\");\n        }\n    }\n}\n```",
+     "points": 4,
+     "explain": "官方解答：i 依次取 1, 2, 4, …, 2^N，内层第 k 轮做 2^k 次操作，总量 1+2+4+…+2^N ≈ 2^(N+1)；等比和由最大项主导 → Θ(2^N)。官方答案正是 i < Math.pow(2, N)。",
+     "type": "choice",
+     "choices": [
+      "i < Math.pow(N, 2)",
+      "i < Math.pow(2, 2)",
+      "i < N",
+      "i < Math.pow(2, N)"
+     ],
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "title": "第 3 大题：递归与最好最坏情况（9 分）",
+   "intro": "最好情况和最坏情况要分开算；有的函数整体给不出 Θ，只能给最紧的 Ω（下界）和 O（上界）。改自官方 examprep07「Algorithm Analysis」「The Re-Cursed Swamp」。",
+   "questions": [
+    {
+     "id": "q3a",
+     "prompt": "`noUniques` 在数组里**每个**数都有重复时返回 true，只要出现独一无二的数就返回 false。它的最好情况和最坏情况运行时间分别是？\n\n```java\npublic static boolean noUniques(int[] array) {\n    array = sort(array);  // Θ(N log N)，返回排好序的数组\n    int N = array.length;\n    for (int i = 0; i < N; i += 1) {\n        boolean hasDuplicate = false;\n        for (int j = 0; j < N; j += 1) {\n            if (i != j && array[i] == array[j]) {\n                hasDuplicate = true;\n            }\n        }\n        if (!hasDuplicate) return false;\n    }\n    return true;\n}\n```",
+     "points": 4,
+     "explain": "官方解答：先有排序的 Θ(N log N)。最好情况：第一轮内层就没找到重复（hasDuplicate 保持 false），直接 return false，总共 Θ(N log N + N) = Θ(N log N)。最坏情况：hasDuplicate 每轮都被设为 true、从不提前返回（比如数组全是同一个数），内外层都跑满，Θ(N log N + N²) = Θ(N²)。",
+     "type": "choice",
+     "choices": [
+      "最好 Θ(N)，最坏 Θ(N²)",
+      "最好 Θ(N log N)，最坏 Θ(N²)",
+      "最好 Θ(N log N)，最坏 Θ(N log N)",
+      "最好 Θ(N²)，最坏 Θ(N²)"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "q3b",
+     "prompt": "已知 `exponentialWork(N)` 的运行时间是 Θ(3^N)。`yellowWood` 每次随机决定递减步长（`Math.random()` 大于 0.9 的概率是 10%）。它**最紧**的下界和上界是？\n\n```java\npublic void yellowWood(int N) {\n    if (Math.random() > 0.9) {\n        twoPathsDiverge(N, 2);\n    } else {\n        twoPathsDiverge(N, 1);\n    }\n}\n\nprivate void twoPathsDiverge(int N, int j) {\n    if (N <= 1) {\n        return;\n    }\n    exponentialWork(N);\n    for (int i = 0; i < 3; i++) {\n        twoPathsDiverge(N - j, j);\n    }\n}\n```",
+     "points": 5,
+     "explain": "官方解答：最好情况是随机取到 j = 2：每层 N 递减 2，每层做的 exponentialWork 从 3^N 一路递减到约 3^(N/2)，等比级数由最大项主导，总和 Θ(3^N) → 下界 Ω(3^N)。最坏情况是 j = 1：约 N 层、每层都做 Θ(3^N)，加起来 → 上界 O(N·3^N)。这个函数整体给不出 Θ。",
+     "type": "choice",
+     "choices": [
+      "Θ(3^N)",
+      "Ω(N·3^N)，O(N·3^N)",
+      "Ω(3^N)，O(N·3^N)",
+      "Ω(2^N)，O(2^N)"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "第 4 大题：并查集数组合法性（5 分）",
+   "intro": "加权快速合并 + 路径压缩（WQU+PC）用数组存：第 i 格是负数 -k，表示 i 是根、树里有 k 个节点；第 i 格是非负数 j，表示 i 的父节点是 j。合并时小树并进大树，平局时选较小的整数当根。\n\n一个数组要能成为某次操作序列之后的合法状态，不能踩三条红线（官方）：父指针成环；某次合并的方向违反「小树并大树」；树高超过 log₂n（n 是元素个数）。改自官方 examprep06「Disjoint Sets」。",
+   "questions": [
+    {
+     "id": "q4",
+     "prompt": "下面六个数组（都是下标从 0 开始），哪些**可能**是某个 WQU+PC 经过若干次 connect 后的合法状态？",
+     "points": 5,
+     "explain": "官方解答逐个判断——甲：父链 0→1→2→3→0 成环，不可能。乙：1–5 与 0 合并时都应挂到根 0 上（0 的树更大），0 不可能反过来挂到 9，不可能。丙：9 连成一条链，树高 9 > log₂10，不可能。丁：可能，官方给出一种合并顺序：8-6、7-1、6-1、5-1、9-2、3-0、4-0、2-0、1-0。戊：以 0 为根的树高 4 > log₂10，不可能。己：以 0 为根的树高 3 > log₂7，不可能。",
+     "type": "multi",
+     "choices": [
+      "甲：[1, 2, 3, 0, 1, 1, 1, 4, 4, 5]",
+      "乙：[9, 0, 0, 0, 0, 9, 9, 9, -10]",
+      "丙：[1, 2, 3, 4, 5, 6, 7, 8, 9, -10]",
+      "丁：[-10, 0, 0, 0, 0, 1, 1, 1, 6, 2]",
+      "戊：[-10, 0, 0, 0, 0, 1, 1, 1, 6, 8]",
+      "己：[-7, 0, 0, 1, 1, 3, 3, -3, 7, 7]"
+     ],
+     "answers": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第 5 大题：这个 BST 检查器错在哪（4 分）",
+   "intro": "设 BST 节点有 int key 和 left、right 两个指针，key 严格介于 Integer.MIN_VALUE 和 Integer.MAX_VALUE 之间。改自官方 examprep08「Is this a BST?」。",
+   "questions": [
+    {
+     "id": "q5",
+     "prompt": "`brokenIsBST` 本想判断一棵二叉树是不是 BST，却会判错。对下面这棵树它返回什么？\n\n```java\npublic static boolean brokenIsBST(BST tree) {\n    if (tree == null) {\n        return true;\n    } else if (tree.left != null && tree.left.key >= tree.key) {\n        return false;\n    } else if (tree.right != null && tree.right.key <= tree.key) {\n        return false;\n    } else {\n        return brokenIsBST(tree.left) && brokenIsBST(tree.right);\n    }\n}\n```\n\n```text\n      10\n     /  \\\n    5    15\n   / \\\n  3   12\n```",
+     "points": 4,
+     "explain": "官方解答：12 藏在 10 的左子树里却比 10 大，这棵树不是 BST。但 brokenIsBST 只比较「每个节点 vs 它的直接孩子」：5 < 10、15 > 10、3 < 5、12 > 5 全部通过，返回 true——判错了。官方同时说明：对真正的 BST 它总是返回 true（不会冤枉好树），只是会放过这样的坏树。正确写法要像官方 isBSTHelper 那样把上下界（先用 Integer.MIN_VALUE、Integer.MAX_VALUE 起步）一路传下去。",
+     "type": "choice",
+     "choices": [
+      "false——程序正确识别出它不是 BST",
+      "true——程序判错了，这棵树其实不是 BST",
+      "true——这棵树确实是 BST",
+      "运行时错误"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第 6 大题：左倾红黑树插入（11 分）",
+   "intro": "初始 LLRB：5 是根；5 与左孩子 3 之间的链接是**红色**，其余链接全是黑色；3 的孩子是 1 和 4；9 是 5 的右孩子。现在依次插入 7、6、2、8、8.5。改自官方 examprep08「LLRB Insertions」。",
+   "questions": [
+    {
+     "id": "q6a",
+     "prompt": "先插入 7，再插入 6。插入 6 之后需要按顺序执行哪些平衡操作？（rotateRight(x)/rotateLeft(x) 是绕 x 旋转；colorFlip(x) 翻转 x 及其两个孩子的颜色）",
+     "points": 4,
+     "explain": "官方解答：7 落在 9 的左边成为红链接，不需要任何操作。插入 6 后，9 的左孩子 7 是红、7 的左孩子 6 也是红——「左左双红」：先 rotateRight(9) 把 7 提成子树根；此时 7 的两个孩子（6、9）全红，colorFlip(7)；7 变红后 5 的两个孩子（3、7）又全红，colorFlip(5)。（5 是根，最后保持黑色。）官方顺序：rotateRight(9)、colorFlip(7)、colorFlip(5)。",
+     "type": "choice",
+     "choices": [
+      "rotateLeft(9)、rotateLeft(7)、colorFlip(5)",
+      "colorFlip(9)、rotateRight(7)、rotateLeft(5)",
+      "rotateRight(9)、colorFlip(7)、colorFlip(5)",
+      "不需要任何平衡操作"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "q6b",
+     "prompt": "把 7、6、2、8、8.5 全部插完。写出最终 LLRB 的层序遍历序列：从根开始逐层从左到右写出各节点的 key。",
+     "points": 4,
+     "explain": "官方最终形态：根 5；第二层 3、8.5；第三层 2、4、7、9；第四层 1（2 的左孩子）、6 和 8（7 的孩子）。层序：5, 3, 8.5, 2, 4, 7, 9, 1, 6, 8。中途的平衡操作（官方）：插 2 → rotateLeft(1)；插 8 → 无操作；插 8.5 → rotateLeft(8)、rotateRight(9)、colorFlip(8.5)、rotateLeft(7)。",
+     "type": "text",
+     "accept": [
+      "5 3 8.5 2 4 7 9 1 6 8",
+      "5, 3, 8.5, 2, 4, 7, 9, 1, 6, 8",
+      "5,3,8.5,2,4,7,9,1,6,8",
+      "5\n3\n8.5\n2\n4\n7\n9\n1\n6\n8"
+     ]
+    },
+    {
+     "id": "q6c",
+     "prompt": "把最终的 LLRB 转换成对应的 2-3 树后，与 8.5 同在一个节点里的**另一个**键是？",
+     "points": 3,
+     "explain": "官方解答：红链接连着的节点在 2-3 树里合并成一个节点，最终形态里 7 与 8.5 之间是红链接，合成「7 | 8.5」节点。官方 2-3 树：根 5；孩子是 3 和「7 | 8.5」；3 的孩子是「1 | 2」和 4；「7 | 8.5」的孩子是 6、8、9。",
+     "type": "choice",
+     "choices": [
+      "9",
+      "7",
+      "5",
+      "没有——8.5 自己单独一个节点"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第 7 大题：最小堆之谜（9 分）",
+   "intro": "一个最小堆用数组存，1 号下标是根。初始 `[-, A, B, C, D, E, F, G]`。字母只是代号，**不代表**字母序大小。对这个堆做了 4 次操作（每次是 removeMin 或 insert），得到 `[-, A, E, B, D, X, F, G]`。改自官方 examprep09「Heap Mystery」。",
+   "questions": [
+    {
+     "id": "q7a",
+     "prompt": "这 4 次操作依次是什么？（官方已给出第一个操作是 removeMin()）",
+     "points": 5,
+     "explain": "官方解答：看谁消失了——A 没了（第一个 removeMin，题目已给）、C 也没了（所以还有一次 removeMin）；看谁是新面孔——X 是新来的（一次 insert(X)）、A 又回来了（一次 insert(A)）。再定 insert(X) 的位置：X 必须插在第二次 removeMin 之前，那次移走的才是 C（B 才能留下）；A 只能最后插回。顺序：removeMin() → insert(X) → removeMin() → insert(A)。",
+     "type": "choice",
+     "choices": [
+      "removeMin(); removeMin(); insert(X); insert(A)",
+      "removeMin(); insert(X); removeMin(); insert(A)",
+      "removeMin(); insert(X); insert(A); removeMin()",
+      "insert(X); removeMin(); removeMin(); insert(A)"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "q7b",
+     "prompt": "根据操作前后的两个堆，用 >、< 或 ?（信息不足、无法确定）补全下面四个比较，**每行一个**：\n\n```text\nX ? D\nX ? C\nB ? C\nG ? X\n```",
+     "points": 4,
+     "explain": "官方解答：1) X 和 D 从没被比较过 → ?。2) X 插入之后 removeMin 移走的是 C 不是 X，说明 X > C。3) 第二次 removeMin 移走的也是 C 不是 B，说明 B > C。4) C 被移走后 X 要能被顶到它最后的位置，必须压得过 G，说明 G < X。",
+     "type": "text",
+     "multiline": true,
+     "accept": [
+      "?\n>\n>\n<",
+      "? > > <",
+      "无法确定\n>\n>\n<",
+      "无法确定 > > <",
+      "？\n>\n>\n<",
+      "？ > > <"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第 8 大题：三叉搜索树的降序遍历（4 分）",
+   "intro": "三叉搜索树（TST）像 BST 一样用，但允许重复值：每个节点最多三个孩子 left、middle、right；左子树全小于根，右子树全大于根，中子树全等于根。改自官方 examprep08「Tri-nary Search Tree」。",
+   "questions": [
+    {
+     "id": "q8",
+     "prompt": "要按**降序**打印 TST 里的所有元素，递归遍历的顺序应该是？（提示：BST 的中序遍历按升序打印）",
+     "points": 4,
+     "explain": "官方解答：中序遍历（左、根、右）在 BST 上给出升序；把它整个反过来（先右后左），再补上中子树（都是与根相等的元素），就得到降序。官方伪代码：reverse(tst): reverse(tst.right); print(tst.value); reverse(tst.middle); reverse(tst.left)。「打印根」和「走中子树」两步可以互换，输出顺序不变。",
+     "type": "choice",
+     "choices": [
+      "先左子树，再打印根，再中子树，最后右子树",
+      "先打印根，再左子树、中子树、右子树",
+      "先右子树，再打印根，再中子树，最后左子树",
+      "先右子树，再左子树，再打印根，最后中子树"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "第 9 大题：图遍历概念（9 分）",
+   "intro": "关于图的遍历。DFS 用递归（或栈）尽可能往深走；BFS 用队列按「离起点的边数」一层层访问。改自官方 examprep09「Graph Conceptuals」「Graph Algorithm Design」。",
+   "questions": [
+    {
+     "id": "q9a",
+     "prompt": "判断下面三个命题，选出**为真**的：",
+     "points": 5,
+     "explain": "官方解答：命题一为假：n 个点、n-1 条边还必须是**连通**的才是树。命题二为真：边 (u, v) 在轮到 u 时被看一次、轮到 v 时又被看一次，恰好两次。命题三为真：反证——若 fringe 里同时有距起点 2 和 4 的点，则距离 4 的点入队时必有过距离 3 的点出队，而距离 2 的点一定排在距离 3 的点前面先出队，矛盾。",
+     "type": "multi",
+     "choices": [
+      "命题一：n 个顶点、n-1 条边的图一定是树。",
+      "命题二：在连通无向图上完整跑一遍 DFS，每条边恰好被查看两次。",
+      "命题三：BFS 用队列当 fringe；对 fringe 里任意两点 u、v（d(v) 是 v 到起点的最少边数），|d(u) - d(v)| 恒小于 2。"
+     ],
+     "answers": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "q9b",
+     "prompt": "下面这个用栈实现的 DFS 有一个关键错误。错在哪？\n\n```text\ncreate the fringe, which is an empty Stack\npush the start vertex onto the fringe and mark it\nwhile the fringe is not empty:\n    pop a vertex off the fringe and visit it\n    for each neighbor of the vertex:\n        if neighbor not marked:\n            push neighbor onto the fringe\n            mark neighbor\n```",
+     "points": 4,
+     "explain": "官方解答：错在把「入栈」当成了「访问」——邻居在压栈时就标记，而不是在真正访问（出栈）时才标记。一个点可能早早入栈占了位，实际访问顺序就不再是深度优先（官方给的反例图上会出现不是深度优先的访问顺序）。正确做法：访问时才标记。",
+     "type": "choice",
+     "choices": [
+      "fringe 应该用队列，不应用栈",
+      "邻居在入栈时就被标记，而不是在访问时才标记，访问顺序可能不是深度优先",
+      "出栈之后没有取消标记，图大时会漏访问",
+      "起点不该先标记"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第 10 大题：两条最短路问题（8 分）",
+   "intro": "Dijkstra 算法：按「当前已知总距离」从小到大出堆，松弛邻居。改自官方 examprep10「Sticky Flights」「Sticky Railroads」。",
+   "questions": [
+    {
+     "id": "q10a",
+     "prompt": "**运蜂蜜**：从 Honeysville 飞到 Goldenhive City，飞机中途必须在 n 个机场里至少停一个加油；加油花 1 小时；若停在 k 个有宵禁的机场，要停 6 小时（含加油）。两地之间的飞行时间相等。怎么求总时间最少的路线？",
+     "points": 4,
+     "explain": "官方解答：这是最短路问题。机场作节点、飞行小时作边权建无向图；把每个机场的中转代价折进边权（无向边看成两条有向边，把「进入该机场」的代价加到指向它的边上）。官方还给了两种等效做法：把代价挂到节点上、改 Dijkstra 顺带记节点权（形如 A*）；或把每个机场拆成两个点，中间连一条权为停留时间的有向边。然后从 Honeysville 跑 Dijkstra，Goldenhive City 出堆时它的 distTo 就是最少小时数。",
+     "type": "choice",
+     "choices": [
+      "把飞行时间都当成 1，建无权图跑 BFS，找经过机场最少的路线",
+      "跑 Kruskal 生成 MST，树上 Honeysville 到 Goldenhive 的路径就是答案",
+      "机场作节点、飞行小时作边权；把每个机场的中转代价（1 或 6 小时）加到指向它的边上，再从 Honeysville 跑 Dijkstra",
+      "把所有边权取相反数再跑 Dijkstra，路径越「负」越快"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "q10b",
+     "prompt": "**铁路网**是 V 个顶点、E 条边的带权有向图。芝加哥有若干城市（集合 C），伯克利也有若干城市（集合 B），途中可经过任何城市。要算「C 中任一城市到 B 中任一城市」的最短铁路距离，要求 O((V+E) log V)。怎么算？",
+     "points": 4,
+     "explain": "官方解答：新建一个虚拟源点 d，从 d 向 C 中每个城市连一条 0 权有向边，得到 G′；从 d 跑一次 Dijkstra，得到 d 到全网各点的最短距离（恰好等于「从 C 中任一城市出发」的最优）；最后遍历 B 中城市、取最小的 distTo。一次 Dijkstra 就够，满足 O((V+E) log V)。",
+     "type": "choice",
+     "choices": [
+      "从 C 的每个城市分别跑一遍 Dijkstra，再取到 B 的最小值",
+      "把 B 中城市两两之间连 0 权边后跑一次 BFS",
+      "新建一个虚拟源点，向 C 中每个城市连 0 权边，从它跑一次 Dijkstra，答案取 B 中最小的 distTo",
+      "用 Bellman–Ford 反复松弛 V 轮"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "第 11 大题：最小生成树的个数（8 分）",
+   "intro": "MST（最小生成树）：连通带权无向图的生成树里总权最小者；一个图可能有多个 MST。改自官方 examprep10「Multiple MSTs」。",
+   "questions": [
+    {
+     "id": "q11a",
+     "prompt": "「如果连通带权无向图 G 中**某些**边权相同，G 就会有多个最小生成树。」这句话——从不 / 有时 / 总是？",
+     "points": 4,
+     "explain": "官方解答：有时。官方给了两张三个节点（A、B、C）的图作对照：一张里虽然边权有重复，MST 却只有一棵（如 [AB, BC]）；另一张边权有重复、存在两棵 MST（[AB, BC] 和 [AC, BC]）。所以「有重复边权」既不保证多个 MST，也不排除多个 MST。",
+     "type": "choice",
+     "choices": [
+      "从不",
+      "有时",
+      "总是"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "q11b",
+     "prompt": "连通的简单无向图 G（无自环、无重边）有 N 个顶点（N ≥ 3）、N 条边，所有边权相同（此时 MST 就是一棵生成树）。G 的 MST 数量最少几个、最多几个？按「最少, 最多」格式作答（比如「2, 5」）。",
+     "points": 4,
+     "explain": "官方解答：先造一棵树（N-1 条边），此时生成树唯一。把剩下那 1 条边加回去，树上出现一个环；环最短 3、最长 N；从环上任意去掉一条边都得到一棵生成树。所以最少 3 个、最多 N 个 MST。",
+     "type": "text",
+     "accept": [
+      "3, N",
+      "3,N",
+      "3 N",
+      "3，N",
+      "3, n",
+      "3,n",
+      "最少 3，最多 N",
+      "最少3 最多N"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第 12 大题：修课顺序与拓扑排序（4 分）",
+   "intro": "拓扑排序的官方做法：从入度为 0（没有入边）的顶点跑 DFS，把每个顶点在**访问完所有邻居后**记进后序列表；顶点没记完就换个入度 0 的起点再来；最后把整个后序**反转**，就得到一个合法拓扑序。改自官方讨论课 disc10「Class Enrollments」（考试范围第 13–28 讲的 DAG 内容）。",
+   "questions": [
+    {
+     "id": "q12",
+     "prompt": "六门课的先修关系：61A 无先修；70 无先修；61B 要先修 61A；61C 要先修 61B；170 要先修 61B 和 70；161 要先修 61C 和 70。如果**新加**两条先修要求——「修 170 之前必须先修 161」「修 61C 之前必须先修 170」——还存在所有先修关系都满足的修课顺序吗？",
+     "points": 4,
+     "explain": "官方解答：不存在。新增要求后出现环 161 → 170 → 61C → 161（161 先于 170、170 先于 61C、61C 又先于 161），图必须是有向无环图（DAG）才能拓扑排序。不加那两条时图是合法 DAG：从入度 0 的 61A、70 出发做 DFS、记后序再反转即可，官方给出的合法顺序之一是 [61A, 61B, 61C, 70, 170, 161]。",
+     "type": "choice",
+     "choices": [
+      "存在：把 61C 排在第一个学期就行",
+      "不存在：61C → 161 → 170 → 61C 成了环，图不再是 DAG，拓扑排序无解",
+      "存在：一学期修多门课就能化解",
+      "存在：先修 161 再修 61A 即可"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第 13 大题：哈希表里的陷阱（8 分）",
+   "intro": "`TA` 类：`equals` 只比较名字首字母；`hashCode` 返回 `semester`。\n\n```java\npublic class TA {\n    int semester;\n    String name;\n    TA(String name, int semester) {\n        this.name = name;\n        this.semester = semester;\n    }\n    @Override\n    public boolean equals(Object o) {\n        TA other = (TA) o;\n        return other.name.charAt(0) == this.name.charAt(0);\n    }\n    @Override\n    public int hashCode() { return semester; }\n}\n```\n\n`ECHashMap` 是外部链表（separate chaining）实现，初始 4 个桶；某次插入使负载因子 N/M 达到 1 就把桶数翻倍。改自官方 examprep11「Hashing: Gone Crazy」「Buggy Hash」。",
+   "questions": [
+    {
+     "id": "q13a",
+     "prompt": "依次执行下面的语句。**最后一条执行完时**，2 号桶的链表里从表头到表尾依次是哪些条目？（按「键=值」写出，逗号分隔）\n\n```java\nECHashMap<TA, Integer> map = new ECHashMap<>();\nTA jasmine = new TA(\"Jasmine the GOAT\", 10);\nTA noah = new TA(\"Noah\", 20);\nmap.put(jasmine, 1);\nmap.put(noah, 2);\n\nnoah.semester += 2;\nmap.put(noah, 3);\n```",
+     "points": 4,
+     "explain": "官方解答：jasmine 的哈希 10 % 4 = 2 → 进 2 号桶 (jasmine, 1)；noah 的 20 % 4 = 0 → 进 0 号桶 (noah, 2)。**改 noah.semester 不会让 noah 换桶**（官方特别提醒：在哈希表里改对象很危险——改完哈希码就对不上它所在的桶了）。再 put(noah, 3)：此时 noah 的哈希是 22，22 % 4 = 2，程序去 2 号桶找 noah；2 号桶里有 jasmine，但 equals 比的是名字首字母，N ≠ J 不算相等，于是在链表尾部追加 (noah, 3)。所以 2 号桶是 jasmine=1、noah=3（0 号桶里旧的 (noah, 2) 从此按新哈希找不到了）。",
+     "type": "text",
+     "accept": [
+      "jasmine=1, noah=3",
+      "jasmine = 1, noah = 3",
+      "jasmine 1, noah 3",
+      "(jasmine, 1), (noah, 3)",
+      "(jasmine,1),(noah,3)",
+      "jasmine=1,noah=3",
+      "jasmine→1, noah→3",
+      "jasmine->1, noah->3"
+     ]
+    },
+    {
+     "id": "q13b",
+     "prompt": "下面这个 `Course` 类的 bug 是？\n\n```java\nclass Course {\n    int courseCode;\n    int yearOffered;\n    String[] staff;\n    public int hashCode() {\n        return yearOffered + courseCode;\n    }\n    public boolean equals(Object o) {\n        Course c = (Course) o;\n        return c.courseCode == courseCode;\n    }\n}\n```",
+     "points": 4,
+     "explain": "官方解答：问题在于**不是所有 equals 相等的对象都有相同 hashCode**。例如 61B（2024 开）和 61B（2025 开）的 courseCode 相同、equals 为真，但 yearOffered 不同 → 哈希码不同 → 可能落在不同的桶里。后果：多个「相等」的对象在 HashMap 里同时存在、containsKey 可能返回 false 等。官方强调：重写 equals 必须同时重写 hashCode，保证相等对象的哈希相同。",
+     "type": "choice",
+     "choices": [
+      "hashCode 不能用加法算，会溢出",
+      "equals 里应该用 instanceof 判断类型",
+      "equals 相等的两个对象可能有不相同的 hashCode——只重写 equals 没保证哈希一致，相等的对象会散落进不同的桶",
+      "没有 bug，这样写完全正确"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "第 14 大题：Trie 的最长前缀（8 分）",
+   "intro": "`TrieSet` 里每个节点存 `isKey` 和一个 `Map<Character, Node>`。要实现 `longestPrefixOf(String word)`：返回 word 的最长前缀，且这个前缀同时也是**某个键**的前缀。比如 t 含键 {\"cryst\", \"tries\", \"cr\"} 时，t.longestPrefixOf(\"crystal\") 返回 \"cryst\"。\n\n```java\npublic String longestPrefixOf(String word) {\n    int n = word.length();\n    StringBuilder prefix = new StringBuilder();\n    Node curr = ______(1)______;\n    for (______(2)______) {\n        ______(3)______\n        // ……\n    }\n    return ______(4)______;\n}\n```\n\n改自官方 examprep11「Wordsearch」。",
+   "questions": [
+    {
+     "id": "q14a",
+     "prompt": "循环体里每次先取 `char c = word.charAt(i)`。如果发现 `curr.map` 里**没有** c，应该怎么办？",
+     "points": 4,
+     "explain": "官方解答：curr 从 root 出发；i 从 0 到 n-1：c = word.charAt(i)；若 curr.map 不含 c，说明沿着 word 走不下去了，break 跳出循环（prefix 里收集到的部分就是答案）；否则 curr = curr.map.get(c) 并 prefix.append(c)；最后 return prefix.toString()。longestPrefixOf 要的是「word 的前缀、且是某个键的前缀」，不必把 word 走完。",
+     "type": "choice",
+     "choices": [
+      "return null——找不到任何前缀",
+      "continue 跳过这个字符继续下一轮",
+      "抛出运行时异常",
+      "break 跳出循环，prefix 里已收集的部分就是答案"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "q14b",
+     "prompt": "`TrieSet t` 含键 {\"cryst\", \"tries\", \"cr\"}。`t.longestPrefixOf(\"crystal\")` 和 `t.longestPrefixOf(\"crys\")` 各返回什么？**每行一个**。",
+     "points": 4,
+     "explain": "官方例子（题目原文即如此）：longestPrefixOf(\"crystal\") 返回 \"cryst\"——沿着 c、r、y、s、t 走完后 map 里没有 'a'，停下，收集到的 \"cryst\" 本身就是键。longestPrefixOf(\"crys\") 返回 \"crys\"——\"crys\" 虽然不是键，但它是键 \"cryst\" 的前缀，符合「是某个键的前缀」的要求。",
+     "type": "text",
+     "multiline": true,
+     "accept": [
+      "cryst\ncrys",
+      "cryst crys",
+      "cryst, crys"
+     ]
+    }
+   ]
+  }
+ ]
+}

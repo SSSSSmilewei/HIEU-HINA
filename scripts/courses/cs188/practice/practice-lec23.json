@@ -1,0 +1,92 @@
+{
+ "lec23": [
+  {
+   "id": "perceptron-linear-separability",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 11 第 1 题。两位影评人各自给剧本打 1–4 分，感知机使用的特征为 $f_0=1$（偏置）、$f_1$（影评人 A 的分数）、$f_2$（影评人 B 的分数）。以下哪种「是否盈利」的规则，一定能被这个线性感知机完美分类？",
+   "options": [
+    "两位影评人的总分超过 8 分则盈利，否则不盈利",
+    "两位影评人的分数都恰好是 2 分或 3 分时盈利",
+    "两位影评人的分数相同（意见一致）时盈利",
+    "以上三种都无法做到"
+   ],
+   "answer": 0,
+   "explain": "「总分超过 8」是线性条件，取权重 $[-8, 1, 1]$ 即可让激活值 $A + B - 8 > 0$ 对应盈利，因此可分。后两条规则的边界都不是直线（(b) 只在 4×4 网格中 4 个离散点上盈利、(c) 要求 $A = B$，都无法用单一线性判别边界把两类分开），官方解答同样判定它们不能被分类。",
+   "origin": "official"
+  },
+  {
+   "id": "perceptron-one-pass",
+   "type": "text",
+   "prompt": "改编自官方讨论课 11 第 1 题的更新表（与教科书 9.4 节的例子相同）。训练集按顺序为：#1 $(f_1, f_2) = (1, 1)$ 标签 $-$；#2 $(3, 2)$ 标签 $+$；#3 $(2, 4)$ 标签 $+$；#4 $(3, 4)$ 标签 $+$；#5 $(2, 3)$ 标签 $-$。特征含偏置 $f_0 = 1$，激活值为 0 时按正类处理。从权重向量 $\\mathbf{w} = [-1, 0, 0]$ 出发，按顺序对 5 个样本做一轮感知机更新，最后得到的权重向量是什么？",
+   "answer": [
+    "[-1, 1, -1]",
+    "-1, 1, -1",
+    "[-1,1,-1]",
+    "(-1, 1, -1)"
+   ],
+   "explain": "#1 激活 $-1$，判为 $-$，正确；#2 激活 $-1$，判为 $-$，错误，$\\mathbf{w} \\leftarrow \\mathbf{w} + [1,3,2]$ 得 $[0,3,2]$；#3 激活 $14$、#4 激活 $17$，均正确；#5 激活 $12$，判为 $+$，错误，$\\mathbf{w} \\leftarrow \\mathbf{w} - [1,2,3]$ 得 $[-1, 1, -1]$。",
+   "origin": "official"
+  },
+  {
+   "id": "backprop-dyda",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 11 第 2 题。某神经网络的一支为：$r_1 = \\max(c x_1 + e x_2, 0)$，$s_1 = \\frac{1}{1 + e^{-a r_1}}$，输出 $y = s_1 + s_2$（$s_2$ 支路的梯度不经过权重 $a$）。前向传播已算得 $r_1 = 2$、$s_1 = 0.9$。利用 $g'(z) = g(z)(1 - g(z))$，求偏导数 $\\partial y / \\partial a$。",
+   "options": [
+    "0.18",
+    "0.09",
+    "0.9",
+    "1.8"
+   ],
+   "answer": 0,
+   "explain": "按链式法则 $\\partial y/\\partial a = \\partial y/\\partial s_1 \\cdot \\partial s_1/\\partial a = 1 \\cdot r_1 \\cdot s_1 (1 - s_1) = 2 \\times 0.9 \\times 0.1 = 0.18$，与官方解答一致。若误把 $r_1$ 漏掉会得到 0.09。",
+   "origin": "official"
+  },
+  {
+   "id": "perceptron-update-code",
+   "type": "code",
+   "lang": "python",
+   "title": "感知机更新一步",
+   "prompt": "改编自官方讨论课 11 第 1 题与教科书 9.4 节。实现二分类感知机的单步更新函数 `update(w, f, y)`：w 是当前权重向量，f 是样本特征向量（含偏置特征），y 是真实标签（+1 或 −1）。若当前分类正确，返回原权重向量；否则按感知机更新规则 $\\mathbf{w} \\leftarrow \\mathbf{w} + y \\cdot \\mathbf{f}$ 返回更新后的权重向量。约定激活值 $\\mathbf{w} \\cdot \\mathbf{f} \\ge 0$ 时预测正类。",
+   "starter": "def update(w, f, y):\n    \"\"\"Return the weight vector after one perceptron step.\n\n    >>> update([-1, 0, 0], [1, 3, 2], 1)\n    [0, 3, 2]\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "正类样本被误判为负",
+     "stdin": "update([-1, 0, 0], [1, 3, 2], 1)\n",
+     "stdout": "[0, 3, 2]\n"
+    },
+    {
+     "name": "分类正确时不更新",
+     "stdin": "update([0, 3, 2], [1, 2, 4], 1)\n",
+     "stdout": "[0, 3, 2]\n"
+    },
+    {
+     "name": "负类样本被误判为正",
+     "stdin": "update([0, 3, 2], [1, 2, 3], -1)\n",
+     "stdout": "[-1, 1, -1]\n"
+    },
+    {
+     "name": "激活值为零按正类处理",
+     "stdin": "update([1, -1, 0], [1, 1, 0], -1)\n",
+     "stdout": "[0, -2, 0]\n"
+    }
+   ],
+   "solution": "def update(w, f, y):\n    activation = sum(wi * fi for wi, fi in zip(w, f))\n    predicted = 1 if activation >= 0 else -1\n    if predicted == y:\n        return list(w)\n    return [wi + y * fi for wi, fi in zip(w, f)]\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "激活值是 w 与 f 的点积；激活值大于等于 0 时预测 +1，否则预测 −1。预测与真实标签不一致时，才把 w 加上 y 乘 f。",
+   "origin": "official"
+  },
+  {
+   "id": "nn-linearity",
+   "type": "choice",
+   "prompt": "多层前馈神经网络中，如果去掉每个节点后的非线性激活函数，只保留线性的权重变换，整个网络的表达能力会怎样？",
+   "options": [
+    "退化为线性模型——多层线性函数的复合仍然是线性函数",
+    "成为通用函数逼近器，能以任意精度逼近任何连续函数",
+    "表达能力更强，因为层数和参数都更多",
+    "完全无法训练，因为损失对所有参数的梯度恒为 0"
+   ],
+   "answer": 0,
+   "explain": "线性函数的复合仍是线性函数（教科书 9.9.4 节）：去掉非线性后，多层感知机等价于一个单层线性模型。通用函数逼近能力正是来自这些非线性激活；参数变多并不自动带来更强的表达力；「梯度恒为 0」是对阶跃函数（而非线性模型）的描述。",
+   "origin": "review"
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-128a",
+  "title": "Statues",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/128/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1500,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在本题中，Anna 和 Maria 与一个非常难缠的对手进行游戏。Anna 和 Maria 分别位于国际象棋棋盘（$8 \\times 8$）的对角线上：Anna 在右上角，Maria 在左下角。棋盘上还有若干雕像，每个雕像恰好占据一个格子。一个有雕像的格子不能再有其他任何东西——既不能有其他雕像，也不能有 Anna 或 Maria。\n\nAnna 作为“道具”静止不动，Maria 则需要主动参与游戏。她的目标是走到 Anna 所在的格子。Maria 和雕像轮流移动，Maria 先走。每次移动时，Maria 可以走到与当前位置相邻的任意一个格子（包括斜向），前提是该格子没有雕像，或者她也可以选择留在原地不动。每次雕像移动时，所有雕像会同时向下移动一格，位于最底行的雕像会掉出棋盘并消失。\n\n如果某一时刻 Maria 所在的格子有雕像，则雕像获胜。如果 Maria 成功到达 Anna 所在的格子，则 Maria 获胜。\n\n显然，雕像的移动是固定的，因此胜负完全取决于 Maria 的策略。请判断，如果 Maria 不犯战略性错误，谁会获胜。\n\n### 输入格式\n\n输入包含 $8$ 行，每行 $8$ 个字符，描述棋盘的初始状态。第一行为棋盘的顶行，第二行为次顶行，依此类推，最后一行为底行。每个字符对应棋盘上的一个格子，字符含义如下：\n\n- “.” 表示空格；\n- “M” 表示 Maria 所在格子；\n- “A” 表示 Anna 所在格子；\n- “S” 表示雕像所在格子。\n\n保证第一行最后一个字符一定是 “A”，最后一行第一个字符一定是 “M”，其余字符为 “.” 或 “S”。\n\n### 输出格式\n\n如果 Maria 能获胜，输出字符串 “WIN”；否则输出 “LOSE”。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n.......A\n........\n........\n........\n........\n........\n........\nM.......\n\n输出：\nWIN\n```\n\n**样例 2**\n\n```text\n输入：\n.......A\n........\n........\n........\n........\n........\nSS......\nM.......\n\n输出：\nLOSE\n```\n\n**样例 3**\n\n```text\n输入：\n.......A\n........\n........\n........\n........\n.S......\nS.......\nMS......\n\n输出：\nLOSE\n```\n\n### 说明/提示\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": ".......A\n........\n........\n........\n........\n........\n........\nM.......",
+        "output": "WIN",
+        "hidden": false
+      },
+      {
+        "input": ".......A\n........\n........\n........\n........\n........\nSS......\nM.......",
+        "output": "LOSE",
+        "hidden": false
+      },
+      {
+        "input": ".......A\n........\n........\n........\n........\n.S......\nS.......\nMS......",
+        "output": "LOSE",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "dfs and similar"
+  ],
+  "statementEn": "In this task Anna and Maria play a game with a very unpleasant rival. Anna and Maria are in the opposite squares of a chessboard (8 × 8): Anna is in the upper right corner, and Maria is in the lower left one. Apart from them, the board has several statues. Each statue occupies exactly one square. A square that contains a statue cannot have anything or anyone — neither any other statues, nor Anna, nor Maria.\n\nAnna is present on the board as a figurant (she stands still and never moves), and Maria has been actively involved in the game. Her goal is — to come to Anna's square. Maria and statues move in turn, Maria moves first. During one move Maria can go to any adjacent on the side or diagonal cell in which there is no statue, or she can stay in the cell where she is. The statues during their move must go one square down simultaneously, and those statues that were in the bottom row fall from the board and are no longer appeared.\n\nAt that moment, when one of the statues is in the cell in which the Maria is, the statues are declared winners. At the moment when Maria comes into the cell where Anna has been waiting, Maria is declared the winner.\n\nObviously, nothing depends on the statues, so it all depends on Maria. Determine who will win, if Maria does not make a strategic error.\n\n### Input\n\nYou are given the 8 strings whose length equals 8, describing the initial position on the board. The first line represents the top row of the board, the next one — for the second from the top, and so on, the last line represents the bottom row. Each character string matches a single cell board in the appropriate row, and the characters are in the same manner as that of the corresponding cell. If the cell is empty, the corresponding character is \".\". If a cell has Maria, then it is represented by character \"M\". If a cell has Anna, it is represented by the character \"A\". If a cell has a statue, then the cell is represented by character \"S\".\n\nIt is guaranteed that the last character of the first row is always \"A\", the first character of the last line is always \"M\". The remaining characters are \".\" or \"S\".\n\n### Output\n\nIf Maria wins, print string \"WIN\". If the statues win, print string \"LOSE\".\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n.......A\n........\n........\n........\n........\n........\n........\nM.......\n\nOutput:\nWIN\n```\n\n**Example 2**\n\n```text\nInput:\n.......A\n........\n........\n........\n........\n........\nSS......\nM.......\n\nOutput:\nLOSE\n```\n\n**Example 3**\n\n```text\nInput:\n.......A\n........\n........\n........\n........\n.S......\nS.......\nMS......\n\nOutput:\nLOSE\n```\n\n### Note\n"
+}

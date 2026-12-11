@@ -1,0 +1,79 @@
+{
+  "assignment": {
+    "format": "hiana-assignment@1",
+    "course": "mit6-824",
+    "id": "lab1-mr",
+    "title": "实验 1：MapReduce（站内判题）",
+    "semester": "sp26",
+    "language": "zh",
+    "source": "https://pdos.csail.mit.edu/6.824/labs/lab-mr.html",
+    "license": "实验改编自 MIT 6.5840 Lab 1（© MIT，实验说明见官方主页，内部学习交流使用）；题目设计 海纳协会",
+    "item": "lab1-mr",
+    "repoDir": "lab/lab1-mr",
+    "intro": "这是 MIT 6.5840 实验 1（MapReduce）的站内改编版。官方实验要你写一个完整的多进程 MapReduce 框架（master、worker、RPC、崩溃恢复）；站内版把其中**最能检验你是否理解 MapReduce 的三段核心逻辑**抽出来做成两道可以自动判题的题：\n\n- **单词计数**（官方指定的测试任务 `mrtxt.so`）：Map 拆词、Shuffle 用 `ihash(word) % nReduce` 分区、Reduce 汇总——这三步的输出顺序必须和真实框架完全一致；\n- **倒排索引**（官方指定的第二个任务）：体会「Map 产出的中间值不一定是数字，Reduce 的聚合方式可以自定义」。\n\n两道题都是单文件 Go：读标准输入、写标准输出，站内提交后用 `go build` 编译运行判题。完整的多进程实验（worker 拿任务、写 mr-i-* 中间文件、master 等全部完成、崩溃重做）请按本条目页的指引到官方仓库做，站内讲义第 1 讲和官方实验说明里有完整步骤。\n\n**判题约定**：`ihash` 必须用题目里给定的那个哈希（和官方 `mr-common.go` 里的 `ihash` 同一构造）；输出顺序必须先按分区号、分区内按字典序——这正是把多个 `mr-out-*` 文件按 (分区, 键) 合并的结果。"
+  },
+  "problems": [
+    {
+      "id": "mr-wordcount",
+      "title": "单词计数：Map、Shuffle 与 Reduce",
+      "titleEn": "Word Count: Map, Shuffle, and Reduce",
+      "kind": "io",
+      "languages": ["go"],
+      "difficulty": "medium",
+      "tags": ["mapreduce", "哈希", "排序"],
+      "statement": "把官方 Lab 1 里 MapReduce 的三段核心逻辑写对：\n\n1. **Map**：每个输入文件的内容按空格拆成单词，单词每出现一次就产出一个中间键值对 `(word, \"1\")`；\n2. **Shuffle**：中间键值对按键分到 $R$ 个 reduce 任务，分区号 = `ihash(word) % R`。`ihash` 的定义（必须照抄，不能用别的哈希）：\n\n```text\nh = 0\n对单词的每个字节 b（从左到右）：h = (h*33 + b) mod 2^31\n```\n\n3. **Reduce**：对每个分区里的每个单词汇总出现次数。\n\n**输入**：第一行两个整数 $N$ 和 $R$（$1 \\le N \\le 8$，$1 \\le R \\le 6$，文件里单词总数 $\\le 2000$）。接下来 $N$ 行，第 $i$ 行是第 $i$ 个输入文件的内容：若干个用单个空格分隔的单词（小写字母和数字，长度 1–20，每行至少一个单词）。\n\n**输出**：按分区号 $0..R-1$ 依次输出；每个分区内单词按字典序（字节序），每行 `word 次数`。\n\n例如输入：\n\n```text\n3 2\nthe quick brown fox\nthe lazy dog\nthe fox and the dog\n```\n\n（`the` 出现 4 次、`fox` 2 次、`dog` 2 次……）合并后所有 `mr-out-*` 的内容按（分区, 单词）排序就是输出。\n\n**提示**：单词数不超过 2000，直接用 map 统计再排序即可；不需要模拟多进程。",
+      "statementEn": "Implement the three core stages of MapReduce from official Lab 1:\n\n1. **Map**: split each input file's content into words; each occurrence of a word emits an intermediate pair `(word, \"1\")`;\n2. **Shuffle**: pairs are assigned to one of $R$ reduce tasks by partition = `ihash(word) % R`. The hash is defined as (you must use exactly this one):\n\n```text\nh = 0\nfor each byte b of the word, left to right: h = (h*33 + b) mod 2^31\n```\n\n3. **Reduce**: sum the occurrences of every word within its partition.\n\n**Input**: the first line has two integers $N$ and $R$ ($1 \\le N \\le 8$, $1 \\le R \\le 6$, at most 2000 words in total). Then $N$ lines follow; the $i$-th line holds the contents of input file $i$: words separated by single spaces (lowercase letters and digits, length 1–20, at least one word per line).\n\n**Output**: print partitions $0..R-1$ in order; within each partition, words in byte order, one per line as `word count`.\n\nFor example, with `the` appearing 4 times, `fox` twice, `dog` twice, …, the output is the merge of all `mr-out-*` files sorted by (partition, word).",
+      "editable": ["mr-wordcount.go"],
+      "focus": { "file": "mr-wordcount.go", "symbol": "ihash" },
+      "tests": { "kind": "io", "cases": [
+        { "input": "3 2\nthe quick brown fox\nthe lazy dog\nthe fox and the dog\n", "output": null, "wantPy": "brown 1\ndog 2\nlazy 1\nand 1\nfox 2\nquick 1\nthe 4\n", "hidden": false },
+        { "input": "1 1\nalpha beta alpha\n", "output": null, "wantPy": "alpha 2\nbeta 1\n", "hidden": false },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-wordcount/in-0.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-wordcount/in-1.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-wordcount/in-2.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-wordcount/in-3.txt", "hidden": true }
+      ] },
+      "hints": [
+        "先用 map[string]int 统计所有单词的出现次数；分区到输出的关键只有一行：ihash(w)%R == p。",
+        "ihash 用字节（s[i]）而不是 rune 遍历：`for i := 0; i < len(s); i++ { h = (h*33 + int(s[i])) % (1 << 31) }`。注意是先乘 33 再加字节，再取模。",
+        "每个分区里，把属于它的单词收进一个 []string，sort.Strings 后逐行 `fmt.Fprintf(os.Stdout, \"%s %d\\n\", w, counts[w])`；分区循环外层从小到大。"
+      ],
+      "explain": "MapReduce 的输出位置由 `ihash(key) % nReduce` 唯一决定；master 把同一分区的中间文件交给同一个 reduce 任务，reduce 内部再按键排序。把这段逻辑写成纯函数，正好覆盖官方实验里 worker 的 map、shuffle（写 mr-i-r 中间文件前的路由）与 reduce 三步。官方实验里 ihash 在 mr-common.go 里给出，和本题的定义一致。",
+      "knowledge": [
+        { "label": "第 1 讲：课程导论与 MapReduce", "href": "/courses/mit6-824/learn/lec01" },
+        { "label": "实验 1 说明页", "href": "/courses/mit6-824/learn/lab1-mr" }
+      ]
+    },
+    {
+      "id": "mr-inverted",
+      "title": "倒排索引：MapReduce 的第二个任务",
+      "titleEn": "Inverted Index: A Second MapReduce Job",
+      "kind": "io",
+      "languages": ["go"],
+      "difficulty": "medium",
+      "tags": ["mapreduce", "倒排索引"],
+      "statement": "官方 Lab 1 让你用自己写的框架跑两个任务：单词计数和**倒排索引**。这道题做第二个：对每个单词，输出「包含它的文件列表」。\n\n1. **Map**：对文件 $f$ 里的每个单词 $w$，产出中间键值对 $(w, f)$；\n2. **Shuffle**：按 `ihash(w) % R` 分区（`ihash` 定义与上一题完全相同）；\n3. **Reduce**：对每个单词合并去重出文件列表。\n\n**输入**：第一行两个整数 $N$ 和 $R$（$2 \\le N \\le 8$，$1 \\le R \\le 6$）。接下来 $N$ 行，每行是「文件名 单词 单词 …」（文件名互不相同，小写字母和数字，长度 $\\le 20$；每行 1–30 个单词）。\n\n**输出**：按分区号 $0..R-1$ 依次输出；每个分区内单词按字典序，每行 `word f1,f2,f3`——文件列表按文件名字典序、去重、用逗号连接。\n\n例如输入：\n\n```text\n3 2\nf1 apple banana apple\nf2 banana cherry\nf3 apple date banana\n```\n\n`apple` 出现在 f1、f3；`banana` 出现在 f1、f2、f3。输出的每一行都是「这个单词 → 哪些文件提到它」。",
+      "statementEn": "Official Lab 1 runs two jobs on your framework: word count and an **inverted index**. This problem is the second one: for every word, output the list of files that contain it.\n\n1. **Map**: for every word $w$ in file $f$, emit the intermediate pair $(w, f)$;\n2. **Shuffle**: partition by `ihash(w) % R` (same hash as the previous problem);\n3. **Reduce**: merge and deduplicate the file list of every word.\n\n**Input**: the first line holds two integers $N$ and $R$ ($2 \\le N \\le 8$, $1 \\le R \\le 6$). Then $N$ lines, each `filename word word …` (distinct filenames, lowercase letters and digits, length $\\le 20$; 1–30 words per line).\n\n**Output**: partitions $0..R-1$ in order; within each partition, words in byte order, one per line as `word f1,f2,f3` — the file list sorted by filename, deduplicated, joined by commas.",
+      "editable": ["mr-inverted.go"],
+      "focus": { "file": "mr-inverted.go", "symbol": "ihash" },
+      "tests": { "kind": "io", "cases": [
+        { "input": "3 2\nf1 apple banana apple\nf2 banana cherry\nf3 apple date banana\n", "output": null, "wantPy": "apple f1,f3\ndate f3\nbanana f1,f2,f3\ncherry f2\n", "hidden": false },
+        { "input": "2 1\nfa x y\nfb y z\n", "output": null, "wantPy": "x fa\ny fa,fb\nz fb\n", "hidden": false },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-inverted/in-0.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-inverted/in-1.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-inverted/in-2.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab1-mr/mr-inverted/in-3.txt", "hidden": true }
+      ] },
+      "hints": [
+        "Reduce 的聚合单位不再是数字而是集合：map[string]map[string]bool（word → 文件集合）最省事，输出时把内层集合的键排序。",
+        "同一文件里同一个单词出现多次，Map 会产出多对 (w, f)，但集合去重后只算一次。",
+        "输出格式：`fmt.Fprintf(os.Stdout, \"%s %s\\n\", w, strings.Join(files, \",\"))`，files 已按文件名排序。"
+      ],
+      "explain": "倒排索引展示了 MapReduce 的本质：Map 决定中间键值对的 (key, value)，Reduce 决定怎么聚合。value 从计数变成了文件名，聚合从求和变成了集合并集——框架本身一行都不用改，这正是 MapReduce 抽象的价值。",
+      "knowledge": [
+        { "label": "第 1 讲：课程导论与 MapReduce", "href": "/courses/mit6-824/learn/lec01" },
+        { "label": "实验 1 说明页", "href": "/courses/mit6-824/learn/lab1-mr" }
+      ]
+    }
+  ]
+}

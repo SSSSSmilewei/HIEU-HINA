@@ -1,0 +1,59 @@
+[
+  {
+    "id": "q1",
+    "title": "为什么先 freeze 再 install",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "官方建议 ChangeConfigTo 按四步搬分片：先在源 shardgrp 冻结（freeze）分片，再把分片安装（install）到目标 shardgrp，然后删除（delete）源上的冻结分片，最后才把新配置发布到 kvsrv。把「冻结」放在第一步，主要是为了防什么问题？\n\n改编自官方实验说明（Lab 5：ChangeConfigTo 的建议做法）。",
+    "options": [
+      "防止两个 shardgrp 同时服务同一个分片：冻结后源组对正在搬的分片拒绝 Put，等新配置发布后客户端只会找到目标组，任何时刻至多一个组在服务该分片，线性一致性得以保住",
+      "防止目标组磁盘写满：冻结能让源组把分片压缩后再传输",
+      "防止 Raft 日志越界：冻结相当于通知 Raft 截断该分片的日志",
+      "只是为了让删除这一步更容易成功，冻结与否不影响正确性"
+    ],
+    "answer": 0,
+    "explain": "官方指出搬分片的风险：配置切换期间，有的客户端可能还按旧配置找源组、有的已按新配置找目标组，两组同时接受请求就会破坏线性一致性。官方的四步顺序让每组随时至多只服务一个分片：freeze 使源组对该分片的 Put 报错，install/delete 加上最后才发布新配置，保证新请求只去目标组；这套顺序还避免了组与组直接交互、并允许不受影响的分片继续服务。B、C 与官方机制无关，D 否认了正确性约束。"
+  },
+  {
+    "id": "q2",
+    "title": "RPC 回包里的 map 为什么必须拷贝",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "官方提示：如果某个 RPC handler 在回复里直接放了一张服务端状态里的 map（比如键值表），可能出竞态 bug。为什么要放一份拷贝？\n\n改编自官方实验提示（Lab 5：RPC 回复中含 map 时的竞态）。",
+    "options": [
+      "因为 RPC 系统发送回复时要读这张 map，但它不持有覆盖该 map 的锁；handler 返回后服务端可能继续改这张 map，RPC 系统却还在读它。回包里放拷贝就能避免这种并发读写",
+      "因为 map 无法被 Go 的网络层序列化，必须先拷贝成数组",
+      "因为直接返回 map 会把 Go 的内部指针泄露给客户端，不安全",
+      "因为不拷贝的话，客户端修改这张 map 会反向改到服务端的状态"
+    ],
+    "answer": 0,
+    "explain": "官方原文解释了这个竞态：RPC 系统为了发送回复要读这张 map，但它没有锁；与此同时你的服务端可能已经在修改同一张 map。竞态检测器会直接报 race，还会出现难查的数据错乱。解法就是 handler 在回复里放 map 的拷贝。B 不成立（map 可以整体序列化，官方还提示整个 map 可以直接放进 RPC 请求/回复传状态）；C、D 都不是真正的机制。"
+  },
+  {
+    "id": "q3",
+    "title": "拒绝旧 RPC 靠记住什么",
+    "origin": "official",
+    "type": "text",
+    "prompt": "网络会让 RPC 延迟、乱序到达 shardgrps。官方要求 FreezeShard、InstallShard、DeleteShard RPC 里都带上配置号 Num，而且 shardgrp 必须为每个分片记住一样东西，才能把迟到、过时的这类 RPC 拒之门外。要记住的是什么（大白话：见过的最大/最新的什么）？\n\n请用一句话或一个词组作答，例如「见过的最大 Num」。\n\n改编自官方实验说明（Lab 5 Part A：shardgrps must remember the largest Num they have seen for each shard）。",
+    "answer": [
+      "见过的最大 Num",
+      "见过的最大Num",
+      "最大的 Num",
+      "最大的Num",
+      "最大 Num",
+      "最大Num",
+      "见过的最大配置号",
+      "最大的配置号",
+      "该分片见过的最大 Num",
+      "该分片见过的最大配置号",
+      "为每个分片见过的最大 Num",
+      "the largest Num they have seen",
+      "largest Num",
+      "max Num",
+      "the largest Num",
+      "最新的 Num",
+      "见过的最大 Num（配置号）"
+    ],
+    "explain": "官方要求每个 FreezeShard/InstallShard/DeleteShard RPC 携带配置号 Num；shardgrp 对每个分片记录自己见过的最大 Num，收到更小 Num 的 RPC 一律当作过时请求拒绝。配置号越大越新（Num 逐次加一），因此「记住最大 Num」就是最简单的围栏；这也是 Part B 里接班的控制器可以放心重发 RPC 的原因——前任发过的重复请求都会被 Num 挡掉，不需要额外的去重协议。"
+  }
+]

@@ -1,0 +1,84 @@
+{
+ "lec12": [
+  {
+   "id": "disc5-approxq-w1-first",
+   "type": "choice",
+   "prompt": "改编自官方讨论课 5 的 Q2(b)。\n\n取 γ = 1、α = 0.5，用两个特征做近似 Q 学习：f1(s, a) = 1；f2(s, a) 在 a = Go 时为 +1、a = Stop 时为 −1。权重 w1、w2 从 0 开始。观察到样本 (A, Go, B, 4)。\n\n做完第一次更新后，w1 等于多少？",
+   "options": [
+    "2",
+    "4",
+    "0",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "更新前 Q(A, Go) = w1·f1 + w2·f2 = 0，Q(B, Go) = Q(B, Stop) = 0，所以 difference = [r + γ·max Q(B, ·)] − Q(A, Go) = 4 − 0 = 4。w1 ← w1 + α·difference·f1 = 0 + 0.5×4×1 = 2（同理 w2 也变成 2）。",
+   "origin": "official"
+  },
+  {
+   "id": "disc5-approxq-w2-second",
+   "type": "text",
+   "prompt": "接上一题：第一次更新后接着观察到样本 (B, Stop, A, 0)。做完第二次更新后，w2 等于多少？",
+   "answer": [
+    "0"
+   ],
+   "explain": "第一次更新后 w1 = w2 = 2。此时 Q(A, Go) = 2×1 + 2×1 = 4，Q(A, Stop) = 2×1 + 2×(−1) = 0，而 Q(B, Stop) = 2×1 + 2×(−1) = 0。第二次更新：difference = [0 + max Q(A, ·)] − Q(B, Stop) = 4 − 0 = 4，w2 ← 2 + 0.5×4×(−1) = 0。",
+   "origin": "official"
+  },
+  {
+   "id": "eps-greedy-prob",
+   "type": "choice",
+   "prompt": "某智能体遵循 ε-贪婪策略（epsilon-greedy），ε = 0.2，共有 4 个动作。约定：以概率 ε 从全部 4 个动作中等可能地随机选一个（随机时也可能恰好选中当前最优动作），以概率 1 − ε 执行当前策略下的最优动作。\n\n它最终执行「当前最优动作」的概率是多少？",
+   "options": [
+    "0.85",
+    "0.8",
+    "0.25",
+    "0.95"
+   ],
+   "answer": 0,
+   "explain": "P(最优动作) = (1 − ε) + ε/|A| = 0.8 + 0.2/4 = 0.85。ε-贪婪的两条路径都会落到最优动作上：按策略走的一定选它，随机走的有 1/4 的概率恰好选中它。",
+   "origin": "review"
+  },
+  {
+   "id": "regret-definition",
+   "type": "choice",
+   "prompt": "在强化学习中，用「后悔（regret）」来衡量学习算法的表现。后悔指的是什么？",
+   "options": [
+    "探索所花费的时间步数",
+    "从一开始就按最优策略行动的累计奖励，与实际运行学习算法的累计奖励之差",
+    "学到的策略与最优策略在动作选择上的不一致次数",
+    "每次更新中采样估计与当前模型值之差"
+   ],
+   "answer": 1,
+   "explain": "后悔 = 从头到尾都最优行动本可获得的累计奖励，减去实际运行学习算法真正获得的累计奖励。它把「学习期付的学费」量化成一个数，用来比较不同强化学习算法。",
+   "origin": "review"
+  },
+  {
+   "id": "qlearn-explore-fn",
+   "type": "code",
+   "lang": "python",
+   "title": "带探索函数的 Q 值更新",
+   "prompt": "实现带探索函数（exploration function）的 Q 值更新：f(s, a) = Q(s, a) + k / N(s, a)，更新式为 Q(s, a) ← (1 − α)·Q(s, a) + α·(r + γ·max_{a'} f(s', a'))。约定见函数的文档字符串。",
+   "starter": "def q_explore(q, visits, s, a, s2, r, alpha=0.5, gamma=1.0, k=1.0):\n    \"\"\"带探索函数的 Q 值更新，返回更新后的 Q(s, a) 新值（不修改 q、visits）。\n\n    探索函数 f(s, a) = Q(s, a) + k / N(s, a)，其中 N(s, a) 是 Q 状态 (s, a) 的\n    访问次数（存在 visits 字典里，查不到按 0 处理）。\n    更新规则：新值 = (1 - alpha) * 旧值 + alpha * (r + gamma * max_{a'} f(s2, a'))。\n    求 max 时只考虑 visits 里出现过的 (s2, 动作)；如果 visits 里没有 s2 的任何动作，\n    探索项 max f 按 0 处理。Q 值查不到的按 0 处理。\n    \"\"\"\n    return ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "基本更新",
+     "stdin": "q_explore({('B', 'Go'): 2.0, ('B', 'Stop'): 0.0}, {('B', 'Go'): 2, ('B', 'Stop'): 4}, 'A', 'Go', 'B', 1, 0.5, 1.0, 1.0)\n",
+     "stdout": "1.75\n"
+    },
+    {
+     "name": "已有旧值",
+     "stdin": "q_explore({('A', 'Go'): 1.0, ('B', 'Go'): 2.0, ('B', 'Stop'): 0.0}, {('B', 'Go'): 2, ('B', 'Stop'): 4}, 'A', 'Go', 'B', 1, 0.5, 1.0, 1.0)\n",
+     "stdout": "2.25\n"
+    },
+    {
+     "name": "后继状态没有访问记录",
+     "stdin": "q_explore({}, {}, 'A', 'Go', 'B', 4, 0.5, 1.0, 2.0)\n",
+     "stdout": "2.0\n"
+    }
+   ],
+   "solution": "def q_explore(q, visits, s, a, s2, r, alpha=0.5, gamma=1.0, k=1.0):\n    \"\"\"带探索函数的 Q 值更新，返回更新后的 Q(s, a) 新值（不修改 q、visits）。\"\"\"\n    old = q.get((s, a), 0.0)\n    fs = [q.get((s2, at), 0.0) + k / visits[(s2, at)]\n          for (st, at) in visits if st == s2]\n    best = max(fs) if fs else 0.0\n    return (1 - alpha) * old + alpha * (r + gamma * best)\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "对 visits 里出现过的 (s2, 动作) 逐个算 f = Q + k/N 再取最大；没有记录时探索项按 0。其余和普通 Q 学习更新一样。",
+   "origin": "review"
+  }
+ ]
+}

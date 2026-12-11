@@ -1,0 +1,240 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1011b",
+  "title": "Planning The Expedition",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/1011/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1200,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nNatasha 正在为 $n$ 人组织一次火星探险。其中一项重要任务是为每位参与者提供食物。\n\n仓库中有 $m$ 份每日食物包。每份食物包属于某种食物类型 $a_i$。\n\n每位参与者每天必须吃恰好一份食物包。由于极端的负荷，每位参与者在整个探险过程中必须始终吃同一种类型的食物。不同的参与者可以吃不同（或相同）类型的食物。\n\n具体来说，对于每位参与者 $j$，Natasha 需要为他选择一种食物类型 $b_j$，在探险期间，每天第 $j$ 位参与者都会吃一份类型为 $b_j$ 的食物包。不同参与者的 $b_j$ 可以不同。\n\n在满足上述要求的前提下，探险最多可以持续多少天？\n\n### 输入格式\n\n第一行包含两个整数 $n$ 和 $m$（$1 \\le n \\le 100$，$1 \\le m \\le 100$），分别表示探险参与者人数和可用的每日食物包数量。\n\n第二行包含 $m$ 个整数 $a_1, a_2, \\dots, a_m$（$1 \\le a_i \\le 100$），其中 $a_i$ 表示第 $i$ 份食物包的类型。\n\n### 输出格式\n\n输出一个整数，表示探险最多可以持续的天数。如果连一天都无法安排，输出 $0$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 10\n1 5 2 1 1 1 2 5 7 2\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n100 1\n1\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n2 5\n5 4 3 2 1\n\n输出：\n1\n```\n\n**样例 4**\n\n```text\n输入：\n3 9\n42 42 42 42 42 42 42 42 42\n\n输出：\n3\n```\n\n### 说明/提示\n\n在第一个样例中，Natasha 可以为第一位和第二位参与者分配类型 $1$ 的食物，为第三位分配类型 $5$，为第四位分配类型 $2$。这样，探险可以持续 $2$ 天，因为每位参与者都能获得两份自己类型的食物包（共用掉 $4$ 份类型 $1$，两份类型 $2$ 和两份类型 $5$）。\n\n在第二个样例中，有 $100$ 位参与者但只有 $1$ 份食物包，这种情况下探险无法持续哪怕一天。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4 10\n1 5 2 1 1 1 2 5 7 2",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "100 1\n1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "2 5\n5 4 3 2 1",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "3 9\n42 42 42 42 42 42 42 42 42",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "binary search",
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "Natasha is planning an expedition to Mars for $n$ people. One of the important tasks is to provide food for each participant.\n\nThe warehouse has $m$ daily food packages. Each package has some food type $a_i$.\n\nEach participant must eat exactly one food package each day. Due to extreme loads, each participant must eat the same food type throughout the expedition. Different participants may eat different (or the same) types of food.\n\nFormally, for each participant $j$ Natasha should select his food type $b_j$ and each day $j$-th participant will eat one food package of type $b_j$. The values $b_j$ for different participants may be different.\n\nWhat is the maximum possible number of days the expedition can last, following the requirements above?\n\n### Input\n\nThe first line contains two integers $n$ and $m$ ($1 \\le n \\le 100$, $1 \\le m \\le 100$) — the number of the expedition participants and the number of the daily food packages available.\n\nThe second line contains sequence of integers $a_1, a_2, \\dots, a_m$ ($1 \\le a_i \\le 100$), where $a_i$ is the type of $i$-th food package.\n\n### Output\n\nPrint the single integer — the number of days the expedition can last. If it is not possible to plan the expedition for even one day, print 0.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 10\n1 5 2 1 1 1 2 5 7 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n100 1\n1\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n2 5\n5 4 3 2 1\n\nOutput:\n1\n```\n\n**Example 4**\n\n```text\nInput:\n3 9\n42 42 42 42 42 42 42 42 42\n\nOutput:\n3\n```\n\n### Note\n\nIn the first example, Natasha can assign type $1$ food to the first participant, the same type $1$ to the second, type $5$ to the third and type $2$ to the fourth. In this case, the expedition can last for $2$ days, since each participant can get two food packages of his food type (there will be used $4$ packages of type $1$, two packages of type $2$ and two packages of type $5$).\n\nIn the second example, there are $100$ participants and only $1$ food package. In this case, the expedition can't last even $1$ day.\n"
+}

@@ -1,0 +1,383 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1054a",
+  "title": "Elevator or Stairs?",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1054/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nMasha 住在一栋多层楼房中，楼层用正整数编号。如果两个楼层的编号相差 $1$，则称这两个楼层是相邻的。Masha 决定去拜访 Egor。Masha 住在 $x$ 楼，Egor 住在 $y$ 楼（两人不在同一层）。\n\n这栋楼有楼梯和电梯。如果 Masha 走楼梯，每经过一层相邻的楼层需要 $t_1$ 秒（无论上楼还是下楼）。电梯每经过一层相邻的楼层需要 $t_2$ 秒（无论上楼还是下楼）。电梯在移动时门是关闭的。电梯每次开门或关门需要 $t_3$ 秒。可以假设除了在相邻楼层间移动和等待电梯开关门外，不需要花费其他时间。如果 Masha 选择电梯，电梯会立即直接前往她想去的楼层。\n\n当 Masha 走出她所在楼层的公寓时，她发现电梯现在停在 $z$ 楼，且门是关闭的。现在她需要选择是走楼梯还是乘电梯。\n\n如果 Masha 走楼梯到 Egor 楼层所需的时间严格小于乘电梯所需的时间，她会选择走楼梯，否则她会选择乘电梯。\n\n请帮助 Masha 判断她应该选择电梯还是楼梯。\n\n### 输入格式\n\n一行包含六个整数 $x$、$y$、$z$、$t_1$、$t_2$、$t_3$（$1 \\leq x, y, z, t_1, t_2, t_3 \\leq 1000$），分别表示 Masha 所在楼层、Masha 要去的楼层、电梯当前所在楼层、Masha 走楼梯经过一层所需时间、电梯经过一层所需时间、电梯每次开关门所需时间。\n\n保证 $x \\ne y$。\n\n### 输出格式\n\n如果乘电梯所需时间不大于走楼梯所需时间，输出「YES」；否则输出「NO」。不区分大小写。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 1 4 4 2 1\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n1 6 6 2 1 1\n\n输出：\nNO\n```\n\n**样例 3**\n\n```text\n输入：\n4 1 7 4 1 2\n\n输出：\nYES\n```\n\n### 说明/提示\n\n在第一个样例中：\n\n如果 Masha 走楼梯，她需要花费 $4 \\times 4 = 16$ 秒，因为她需要经过 $4$ 层相邻楼层，每次花费 $4$ 秒。\n\n如果她选择电梯，电梯需要 $2$ 秒从 $4$ 楼到 $5$ 楼。之后电梯开门需要 $1$ 秒。然后 Masha 进入电梯，电梯关门需要 $1$ 秒。接着电梯需要 $4 \\times 2 = 8$ 秒从 $5$ 楼到 $1$ 楼，因为电梯需要经过 $4$ 层相邻楼层，每次花费 $2$ 秒。最后，电梯开门需要 $1$ 秒，Masha 才能出来。\n\n因此，乘电梯总共需要 $2 + 1 + 1 + 8 + 1 = 13$ 秒，比走楼梯的 $16$ 秒少，所以 Masha 应该选择电梯。\n\n在第二个样例中，Masha 乘电梯需要 $13$ 秒，比走楼梯的 $10$ 秒多，因此更划算的是走楼梯。\n\n在第三个样例中，乘电梯和走楼梯所需时间相等，都是 $12$ 秒，因此 Masha 会选择电梯。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 1 4 4 2 1",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "1 6 6 2 1 1",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "4 1 7 4 1 2",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "ci"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Masha lives in a multi-storey building, where floors are numbered with positive integers. Two floors are called adjacent if their numbers differ by one. Masha decided to visit Egor. Masha lives on the floor $x$, Egor on the floor $y$ (not on the same floor with Masha).\n\nThe house has a staircase and an elevator. If Masha uses the stairs, it takes $t_1$ seconds for her to walk between adjacent floors (in each direction). The elevator passes between adjacent floors (in each way) in $t_2$ seconds. The elevator moves with doors closed. The elevator spends $t_3$ seconds to open or close the doors. We can assume that time is not spent on any action except moving between adjacent floors and waiting for the doors to open or close. If Masha uses the elevator, it immediately goes directly to the desired floor.\n\nComing out of the apartment on her floor, Masha noticed that the elevator is now on the floor $z$ and has closed doors. Now she has to choose whether to use the stairs or use the elevator.\n\nIf the time that Masha needs to get to the Egor's floor by the stairs is strictly less than the time it will take her using the elevator, then she will use the stairs, otherwise she will choose the elevator.\n\nHelp Mary to understand whether to use the elevator or the stairs.\n\n### Input\n\nThe only line contains six integers $x$, $y$, $z$, $t_1$, $t_2$, $t_3$ ($1 \\leq x, y, z, t_1, t_2, t_3 \\leq 1000$) — the floor Masha is at, the floor Masha wants to get to, the floor the elevator is located on, the time it takes Masha to pass between two floors by stairs, the time it takes the elevator to pass between two floors and the time it takes for the elevator to close or open the doors.\n\nIt is guaranteed that $x \\ne y$.\n\n### Output\n\nIf the time it will take to use the elevator is not greater than the time it will take to use the stairs, print «YES» (without quotes), otherwise print «NO> (without quotes).\n\nYou can print each letter in any case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 1 4 4 2 1\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n1 6 6 2 1 1\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\n4 1 7 4 1 2\n\nOutput:\nYES\n```\n\n### Note\n\nIn the first example:\n\nIf Masha goes by the stairs, the time she spends is $4 \\cdot 4 = 16$, because she has to go $4$ times between adjacent floors and each time she spends $4$ seconds.\n\nIf she chooses the elevator, she will have to wait $2$ seconds while the elevator leaves the $4$-th floor and goes to the $5$-th. After that the doors will be opening for another $1$ second. Then Masha will enter the elevator, and she will have to wait for $1$ second for the doors closing. Next, the elevator will spend $4 \\cdot 2 = 8$ seconds going from the $5$-th floor to the $1$-st, because the elevator has to pass $4$ times between adjacent floors and spends $2$ seconds each time. And finally, it will take another $1$ second before the doors are open and Masha can come out.\n\nThus, all the way by elevator will take $2 + 1 + 1 + 8 + 1 = 13$ seconds, which is less than $16$ seconds, so Masha has to choose the elevator.\n\nIn the second example, it is more profitable for Masha to use the stairs, because it will take $13$ seconds to use the elevator, that is more than the $10$ seconds it will takes to go by foot.\n\nIn the third example, the time it takes to use the elevator is equal to the time it takes to walk up by the stairs, and is equal to $12$ seconds. That means Masha will take the elevator.\n"
+}

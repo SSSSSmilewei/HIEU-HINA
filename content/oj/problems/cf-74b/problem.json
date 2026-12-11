@@ -1,0 +1,335 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-74b",
+  "title": "Train",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/74/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1500,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n一名逃票者和一名查票员正在进行如下游戏。\n\n这列火车由 $n$ 节车厢组成，编号为从 1 到 $n$ 的正整数，按从车头到车尾排列。逃票者和查票员最初分别在两个不同的车厢里。每一分钟，火车可以处于两种状态之一——行驶中或停靠中。每一分钟，参与者都会进行移动。\n\n查票员的移动规则如下：查票员有一个移动方向——向车头或向车尾。在一次移动中，查票员会按照他的移动方向进入相邻的车厢。如果移动结束时查票员进入了第 $1$ 节或第 $n$ 节车厢，他会将移动方向切换为相反方向。换句话说，查票员在整场游戏中会在车头与车尾之间循环行走，每次只移动一个车厢。注意，查票员每一步只有唯一一种移动方式。\n\n逃票者的移动取决于火车的状态。如果火车正在行驶中，逃票者可以移动到相邻的一个车厢，或者选择留在原地不动。如果火车停在站台且处于停靠状态，逃票者会下车（即，此时他不在任何一节车厢），然后，如果这不是终点站，他可以重新上车，进入任意一节车厢（可以不是刚刚下车的车厢，也可以不是相邻的车厢）。如果火车连续多分钟停靠，那么每次停靠时逃票者都可以下车并重新上车。\n\n玩家的行动顺序如下：如果在当前的分钟火车行驶中，则先是逃票者行动，然后是查票员行动。如果这一分钟火车停靠，则逃票者先下车，然后查票员移动，再由逃票者重新上车。\n\n如果在某一时刻逃票者和查票员位于同一节车厢，则查票员获胜：他罚逃票者款。如果过了一段时间后逃票者到达了终点站，则逃票者获胜：他在自己的行动中离开车站并永远不回来了。\n\n在任何时刻，玩家都清楚对方的位置。玩家都以最优方式进行游戏。特别地，如果查票员获胜，则逃票者会选择延迟被捉住的时间。由于查票员的所有移动都是唯一确定的，可以认为他总是最优行动。请你判断谁是获胜者。\n\n### 输入格式\n\n第一行包含三个整数 $n$、$m$ 和 $k$。它们分别代表火车的车厢数，逃票者和查票员的初始位置（$2 \\leq n \\leq 50$，$1 \\leq m, k \\leq n$，$m \\neq k$）。\n\n第二行包含查票员的移动方向。\"to head\" 表示查票员向车头移动，\"to tail\" 表示查票员向车尾移动。保证查票员的移动方向上至少还有一节车厢。第 1 号车厢是车头，第 $n$ 号车厢是车尾。\n\n第三行包含长度为 1 到 200 的字符串，由\"0\"和\"1\"组成。第 $i$ 个字符表示列车在第 $i$ 分钟的状态。\"0\" 表示此刻火车正在行驶，\"1\" 表示此刻火车停靠。第三行最后一个字符总是 \"1\"，即终点火车站。\n\n### 输出格式\n\n如果逃票者获胜，输出\"Stowaway\"（不带引号）。否则，请输出\"Controller\"，然后用空格分隔，输出逃票者被捉住的分钟序号。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 3 2\nto head\n0001001\n\n输出：\nStowaway\n```\n\n**样例 2**\n\n```text\n输入：\n3 2 1\nto tail\n0001\n\n输出：\nController 2\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 3 2\nto head\n0001001",
+        "output": "Stowaway",
+        "hidden": false
+      },
+      {
+        "input": "3 2 1\nto tail\n0001",
+        "output": "Controller 2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "dp",
+    "games",
+    "greedy"
+  ],
+  "statementEn": "A stowaway and a controller play the following game.\n\nThe train is represented by n wagons which are numbered with positive integers from 1 to n from the head to the tail. The stowaway and the controller are initially in some two different wagons. Every minute the train can be in one of two conditions — moving or idle. Every minute the players move.\n\nThe controller's move is as follows. The controller has the movement direction — to the train's head or to its tail. During a move the controller moves to the neighbouring wagon correspondingly to its movement direction. If at the end of his move the controller enters the 1-st or the n-th wagon, that he changes the direction of his movement into the other one. In other words, the controller cyclically goes from the train's head to its tail and back again during all the time of a game, shifting during each move by one wagon. Note, that the controller always have exactly one possible move.\n\nThe stowaway's move depends from the state of the train. If the train is moving, then the stowaway can shift to one of neighbouring wagons or he can stay where he is without moving. If the train is at a station and is idle, then the stowaway leaves the train (i.e. he is now not present in any train wagon) and then, if it is not the terminal train station, he enters the train again into any of n wagons (not necessarily into the one he's just left and not necessarily into the neighbouring one). If the train is idle for several minutes then each such minute the stowaway leaves the train and enters it back.\n\nLet's determine the order of the players' moves. If at the given minute the train is moving, then first the stowaway moves and then the controller does. If at this minute the train is idle, then first the stowaway leaves the train, then the controller moves and then the stowaway enters the train.\n\nIf at some point in time the stowaway and the controller happen to be in one wagon, then the controller wins: he makes the stowaway pay fine. If after a while the stowaway reaches the terminal train station, then the stowaway wins: he simply leaves the station during his move and never returns there again.\n\nAt any moment of time the players know each other's positions. The players play in the optimal way. Specifically, if the controller wins, then the stowaway plays so as to lose as late as possible. As all the possible moves for the controller are determined uniquely, then he is considered to play optimally always. Determine the winner.\n\n### Input\n\nThe first line contains three integers n, m and k. They represent the number of wagons in the train, the stowaway's and the controller's initial positions correspondingly (2 ≤ n ≤ 50, 1 ≤ m, k ≤ n, m ≠ k).\n\nThe second line contains the direction in which a controller moves. \"to head\" means that the controller moves to the train's head and \"to tail\" means that the controller moves to its tail. It is guaranteed that in the direction in which the controller is moving, there is at least one wagon. Wagon 1 is the head, and wagon n is the tail.\n\nThe third line has the length from 1 to 200 and consists of symbols \"0\" and \"1\". The i-th symbol contains information about the train's state at the i-th minute of time. \"0\" means that in this very minute the train moves and \"1\" means that the train in this very minute stands idle. The last symbol of the third line is always \"1\" — that's the terminal train station.\n\n### Output\n\nIf the stowaway wins, print \"Stowaway\" without quotes. Otherwise, print \"Controller\" again without quotes, then, separated by a space, print the number of a minute, at which the stowaway will be caught.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3 2\nto head\n0001001\n\nOutput:\nStowaway\n```\n\n**Example 2**\n\n```text\nInput:\n3 2 1\nto tail\n0001\n\nOutput:\nController 2\n```\n\n### Note\n"
+}

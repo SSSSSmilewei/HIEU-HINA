@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc074b",
+  "title": "Collecting Balls (Easy Version)",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc074/tasks/abc074_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n在 $xy$ 平面上有 $N$ 个球。第 $i$ 个球的位置为 $(x_i,\\ i)$。因此，在 $y=1$、$y=2$、…、$y=N$ 这 $N$ 条直线上，每条直线上各有一个球。\n\nSunuque 君为了回收这些球，准备了 $N$ 台 A 型机器人和 $N$ 台 B 型机器人。A 型机器人的第 $i$ 台被放置在 $(0,\\ i)$，B 型机器人的第 $i$ 台被放置在 $(K,\\ i)$。因此，在 $y=1$、$y=2$、…、$y=N$ 这 $N$ 条直线上，每条直线上各有一台 A 型机器人和一台 B 型机器人。\n\n每种类型的机器人启动后按如下方式工作：\n\n- A 型机器人在 $(0,\\ a)$ 启动后，会移动到 $y=a$ 直线上的球的位置，回收球后返回原位 $(0,\\ a)$ 并停止。如果该直线上没有球，则什么也不做直接停止。\n- B 型机器人在 $(K,\\ b)$ 启动后，会移动到 $y=b$ 直线上的球的位置，回收球后返回原位 $(K,\\ b)$ 并停止。如果该直线上没有球，则什么也不做直接停止。\n\n你可以选择启动这 $2N$ 台机器人中的任意一些，使得所有球都被回收。请你求出所有机器人移动距离总和的最小可能值。\n\n### 输入格式\n\n输入通过标准输入给出，格式如下：\n\n> $N$ $K$ $x_1$ $x_2$ $\\ldots$ $x_N$\n\n### 输出格式\n\n请输出机器人移动距离总和的最小可能值。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1\n10\n2\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n2\n9\n3 6\n\n输出：\n12\n```\n\n**样例 3**\n\n```text\n输入：\n5\n20\n11 12 9 17 12\n\n输出：\n74\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $1 \\leq N \\leq 100$\n- $1 \\leq K \\leq 100$\n- $0 < x_i < K$\n- 所有输入值均为整数。\n\n## 样例解释 1\n\n只有一个球，分别有一台 A 型和一台 B 型机器人。用 A 型机器人回收球时，移动到球的位置的距离为 $2$，返回原位的距离也是 $2$，所以总移动距离为 $4$。同理，用 B 型机器人回收时，总移动距离为 $16$。因此，用 A 型机器人回收时总移动距离最小，输出 $4$。\n\n## 样例解释 2\n\n第一个球用 A 型机器人回收，第二个球用 B 型机器人回收时，总移动距离最小。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1\n10\n2",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "2\n9\n3 6",
+        "output": "12",
+        "hidden": false
+      },
+      {
+        "input": "5\n20\n11 12 9 17 12",
+        "output": "74",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "There are N balls in the $xy-plane$. The coordinates of the $i-th$ of them $is (x_i$, $i)$. Thus, we have one ball on each of the N lines $y = 1$, $y = 2$, ..., $y = N$.\n\nIn order to collect these balls, Snuke prepared 2N robots, N of type A and N of type B. Then, he placed the $i-th$ $type-A$ robot at $coordinates (0$, $i)$, and the $i-th$ $type-B$ robot at $coordinates (K$, $i)$. Thus, now we have one $type-A$ robot and one $type-B$ robot on each of the N lines $y = 1$, $y = 2$, ..., $y = N$.\n\nWhen activated, each type of robot will operate as follows.\n\n* When a $type-A$ robot is activated at $coordinates (0$, $a)$, it will move to the position of the ball on the line $y = a$, collect the ball, move back to its original $position (0$, $a) and$ deactivate itself. If there is no such ball, it will just deactivate itself without doing anything.\n\n* When a $type-B$ robot is activated at $coordinates (K$, $b)$, it will move to the position of the ball on the line $y = b$, collect the ball, move back to its original $position (K$, $b) and$ deactivate itself. If there is no such ball, it will just deactivate itself without doing anything.\n\nSnuke will activate some of the 2N robots to collect all of the balls. Find the minimum possible total distance covered by robots.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nK\nx_1 x_2 ... x_N\n\n### Output\n\nPrint the minimum possible total distance covered by robots.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n10\n2\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n2\n9\n3 6\n\nOutput:\n12\n```\n\n**Example 3**\n\n```text\nInput:\n5\n20\n11 12 9 17 12\n\nOutput:\n74\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 100$\n* $1 \\leq K \\leq 100$\n* $0 < x_i < K$\n* All input values are integers.\n"
+}

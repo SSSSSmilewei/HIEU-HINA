@@ -3,13 +3,14 @@ import { categoriesOf } from "../../shared/courses";
 import type { CoursePackage } from "../../shared/package";
 import { useApi } from "../api";
 import { ImportCourse } from "../components/ImportCourse";
-import { LearnTabs, type LearnTab } from "../components/LearnTabs";
+import { LEARN_TAB_ORDER, LearnTabs, type LearnTab } from "../components/LearnTabs";
 import { PinGuideButton } from "../components/PinGuide";
 import { PinRows, type TitledPin } from "../components/PinRows";
 import { BlockCards } from "./Blocks";
 import { Icon } from "../icons";
 import { localMeta, localPackages, onLocalChange } from "../library";
 import { Link, navigate, useQuery } from "../router";
+import { TabSlide } from "../components/TabSlide";
 import type { CourseSummary } from "../types";
 import { Empty, ErrorBox, SkeletonCards, useTitle } from "../ui";
 
@@ -87,6 +88,7 @@ export function CoursesPage() {
 
       <LearnTabs current={query ? "all" : tab} />
 
+      <TabSlide index={query ? 1 : LEARN_TAB_ORDER.indexOf(tab)}>
       {tab === "all" && data && (
         <div className="chips-scroll" role="group" aria-label="分类">
           <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat(null)}>
@@ -200,6 +202,7 @@ export function CoursesPage() {
             ))}
         </>
       )}
+      </TabSlide>
       {importing && <ImportCourse onClose={() => setImporting(false)} />}
     </div>
   );
@@ -238,13 +241,13 @@ function Status({ c }: { c: CourseSummary }) {
 function CourseCard({ c }: { c: CourseSummary }) {
   const st = c.enrollment?.status;
   return (
-    <Link to={`/courses/${c.slug}`} className="card course-card" vt="course-title">
+    <Link to={`/courses/${c.slug}`} className="card course-card" ct={`course:${c.slug}`}>
       <span className="course-code">
         <span className="ellipsis">{c.provider || c.category}</span>
         <Status c={c} />
       </span>
       <span className="course-title">
-        <span data-vt>{c.title}</span>
+        <span>{c.title}</span>
       </span>
       <p className="small sub pretty clamp-2">{c.summary}</p>
       <span className="course-foot small sub">
@@ -264,7 +267,7 @@ function CourseCard({ c }: { c: CourseSummary }) {
 function CatalogRow({ c }: { c: CourseSummary }) {
   return (
     <li>
-      <Link to={`/courses/${c.slug}`} className="catalog-row">
+      <Link to={`/courses/${c.slug}`} className="catalog-row" ct={`course:${c.slug}`}>
         <span className="catalog-main">
           <span className="catalog-title">{c.title}</span>
           <span className="small sub pretty clamp-2">{c.summary}</span>

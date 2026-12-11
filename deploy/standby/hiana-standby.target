@@ -1,0 +1,9 @@
+[Unit]
+Description=HIANA 预备栈一键点火（沙箱+判题+Forgejo+平台）
+# 点火：systemctl --user start hiana-standby.target
+# 熄火：systemctl --user stop  hiana-standby.target
+# 体检：bash deploy/standby/status.sh
+Wants=hiana-sandbox.service hiana-forgejo.service hiana-judge.service hiana-platform.service
+
+[Install]
+WantedBy=default.target

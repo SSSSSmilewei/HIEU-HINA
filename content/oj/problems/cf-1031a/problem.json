@@ -1,0 +1,209 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1031a",
+  "title": "Golden Plate",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1031/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n你有一个盘子，想要在其上添加一些镀金装饰。这个盘子是一个被划分为 $w \\times h$ 个格子的矩形。你需要在盘子上添加 $k$ 个镀金环，第一个环沿着盘子的边缘，第二个环距离边缘 $2$ 个格子，以此类推。每个环的宽度为 $1$ 个格子。形式化地，第 $i$ 个环应由内部矩形尺寸为 $(w - 4(i - 1)) \\times (h - 4(i - 1))$ 的所有边界格子组成。\n\n![](/oj/assets/cf-1031a/7975f80b3c90.png)  \n上图对应第三个样例。你的任务是计算需要镀金的格子数。\n\n### 输入格式\n\n一行包含三个整数 $w$、$h$ 和 $k$（$3 \\leq w, h \\leq 100$，$1 \\leq k \\leq \\left\\lfloor \\frac{\\min(w, h) + 1}{4} \\right\\rfloor$，其中 $\\lfloor x \\rfloor$ 表示对 $x$ 向下取整）——分别表示行数、列数和环的数量。\n\n### 输出格式\n\n输出一个正整数，表示需要镀金的格子数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 3 1\n\n输出：\n8\n```\n\n**样例 2**\n\n```text\n输入：\n7 9 1\n\n输出：\n28\n```\n\n**样例 3**\n\n```text\n输入：\n7 9 2\n\n输出：\n40\n```\n\n### 说明/提示\n\n第一个样例如下面的图片所示。\n\n![](/oj/assets/cf-1031a/927dddc21f28.png)  \n第二个样例如下面的图片所示。\n\n![](/oj/assets/cf-1031a/c95b8a99e99d.png)  \n第三个样例见题目描述中的图片。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 3 1",
+        "output": "8",
+        "hidden": false
+      },
+      {
+        "input": "7 9 1",
+        "output": "28",
+        "hidden": false
+      },
+      {
+        "input": "7 9 2",
+        "output": "40",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\\times(h - 4(i - 1))$.\n\nThe picture corresponds to the third example.\n\nYour task is to compute the number of cells to be gilded.\n\n### Input\n\nThe only line contains three integers $w$, $h$ and $k$ ($3 \\le w, h \\le 100$, $1 \\le k \\le \\left\\lfloor \\frac{min(n, m) + 1}{4}\\right\\rfloor$, where $\\lfloor x \\rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.\n\n### Output\n\nPrint a single positive integer — the number of cells to be gilded.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 3 1\n\nOutput:\n8\n```\n\n**Example 2**\n\n```text\nInput:\n7 9 1\n\nOutput:\n28\n```\n\n**Example 3**\n\n```text\nInput:\n7 9 2\n\nOutput:\n40\n```\n\n### Note\n\nThe first example is shown on the picture below.\n\nThe second example is shown on the picture below.\n\nThe third example is shown in the problem description.\n"
+}

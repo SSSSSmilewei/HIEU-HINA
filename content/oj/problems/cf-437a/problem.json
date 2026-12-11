@@ -1,0 +1,253 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-437a",
+  "title": "The Child and Homework",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/437/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n从前有一个小孩，他的家庭作业是一份包含多项选择题的测试。每道多项选择题共有四个选项：A、B、C 和 D。每个选项都有一段描述，小孩需要找出唯一正确的那个选项。\n\n幸运的是，这个小孩懂得如何巧妙地应对这样的测试。他将遵循如下算法：\n\n- 如果存在某个选项，其描述长度至少比所有其它选项短一倍，或者至少比所有其它选项长一倍，那么小孩会认为这个选项是出色（great）的。\n- 如果恰好有一个出色的选项，则选择它。否则，选择 C（他认为它最幸运）。\n\n现在给你一个多项选择题，请你预测小孩会选择哪一个选项。\n\n### 输入格式\n\n第一行以 “A.”（不含引号）起始，后接选项 A 的描述。接下来的三行分别同样格式，给出选项 B、C、D 的描述，它们按照顺序给出。请注意，描述内容在前缀 “X.” 之后，不应计入描述长度。\n\n每个描述均非空且最大不超过 $100$ 个字符。每个字符可以是大写字母、小写字母或“\\_”。\n\n### 输出格式\n\n输出一行，表示小孩最终选择的选项：“A”、“B”、“C” 或 “D”（不含引号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nA.VFleaKing_is_the_author_of_this_problem\nB.Picks_is_the_author_of_this_problem\nC.Picking_is_the_author_of_this_problem\nD.Ftiasch_is_cute\n\n输出：\nD\n```\n\n**样例 2**\n\n```text\n输入：\nA.ab\nB.abcde\nC.ab\nD.abc\n\n输出：\nC\n```\n\n**样例 3**\n\n```text\n输入：\nA.c\nB.cc\nC.c\nD.c\n\n输出：\nB\n```\n\n### 说明/提示\n\n在第一个样例中，选项 A 的描述长度为 39，B 的为 35，C 的为 37，D 的为 15。选项 D（长度为 15）至少比所有其它选项短一倍，因此是出色的选项，且仅有这一个出色选项，所以小孩会选择 D。\n\n在第二个样例中，没有任一选项是出色的，所以小孩会选择最幸运的选项 C。\n\n在第三个样例中，选项 B（长度为 2）至少比所有其它选项长一倍，因此是出色的选项，且仅有这一个出色选项，所以小孩会选择 B。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "A.VFleaKing_is_the_author_of_this_problem\nB.Picks_is_the_author_of_this_problem\nC.Picking_is_the_author_of_this_problem\nD.Ftiasch_is_cute",
+        "output": "D",
+        "hidden": false
+      },
+      {
+        "input": "A.ab\nB.abcde\nC.ab\nD.abc",
+        "output": "C",
+        "hidden": false
+      },
+      {
+        "input": "A.c\nB.cc\nC.c\nD.c",
+        "output": "B",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Once upon a time a child got a test consisting of multiple-choice questions as homework. A multiple-choice question consists of four choices: A, B, C and D. Each choice has a description, and the child should find out the only one that is correct.\n\nFortunately the child knows how to solve such complicated test. The child will follow the algorithm:\n\n- If there is some choice whose description at least twice shorter than all other descriptions, or at least twice longer than all other descriptions, then the child thinks the choice is great.\n- If there is exactly one great choice then the child chooses it. Otherwise the child chooses C (the child think it is the luckiest choice).\n\nYou are given a multiple-choice questions, can you predict child's choose?\n\n### Input\n\nThe first line starts with \"A.\" (without quotes), then followed the description of choice A. The next three lines contains the descriptions of the other choices in the same format. They are given in order: B, C, D. Please note, that the description goes after prefix \"X.\", so the prefix mustn't be counted in description's length.\n\nEach description is non-empty and consists of at most 100 characters. Each character can be either uppercase English letter or lowercase English letter, or \"_\".\n\n### Output\n\nPrint a single line with the child's choice: \"A\", \"B\", \"C\" or \"D\" (without quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nA.VFleaKing_is_the_author_of_this_problem\nB.Picks_is_the_author_of_this_problem\nC.Picking_is_the_author_of_this_problem\nD.Ftiasch_is_cute\n\nOutput:\nD\n```\n\n**Example 2**\n\n```text\nInput:\nA.ab\nB.abcde\nC.ab\nD.abc\n\nOutput:\nC\n```\n\n**Example 3**\n\n```text\nInput:\nA.c\nB.cc\nC.c\nD.c\n\nOutput:\nB\n```\n\n### Note\n\nIn the first sample, the first choice has length 39, the second one has length 35, the third one has length 37, and the last one has length 15. The choice D (length 15) is twice shorter than all other choices', so it is great choice. There is no other great choices so the child will choose D.\n\nIn the second sample, no choice is great, so the child will choose the luckiest choice C.\n\nIn the third sample, the choice B (length 2) is twice longer than all other choices', so it is great choice. There is no other great choices so the child will choose B.\n"
+}

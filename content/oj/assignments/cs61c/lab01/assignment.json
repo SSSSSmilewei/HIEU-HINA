@@ -1,0 +1,137 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61c",
+ "id": "lab01",
+ "title": "实验 1：C 语言",
+ "semester": "fa26",
+ "language": "zh",
+ "source": "https://cs61c.org/fa26/labs/lab01/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61C 课程组（2026 秋季，github.com/61c-teach/fa26-lab-starter）；判题用官方 Venus 模拟器（github.com/kvakil/venus，GPL-3.0）。仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "lab01",
+ "repoDir": "lab/lab01",
+ "intro": "这是 CS61C 的第一个 C 语言实验，练习指针、数组、字符串和结构体。站内只收了能自动判对的 3 道题（官方练习 1、2、6），每道题改自己的文件、单独提交。\n\n**站内没收录的官方练习**（答案在官方判分平台，站内也自动判不了，请到[官方原文](https://cs61c.org/fa26/labs/lab01/)做）：\n\n- 练习 3（数组）、4（指针运算）、5（字符串）：官方要求打印变量的**内存地址**（`%p`），地址每次运行都不同，站内没法自动比对输出；\n- 练习 7（反馈表）、8（问卷）：不是编程题。\n\n实验的讲解部分（Review: Pointers / Arrays / Strings）在官方原文里，讲义页「第 3、4 讲」也覆盖了同样内容。",
+ "problems": [
+  {
+   "id": "hello",
+   "title": "练习 1：Hello 61C",
+   "titleEn": "Exercise 1: Hello!",
+   "statement": "起始代码 `ex1_hello.c` 编译运行后打印 `Hello World`。把它改成打印 `Hello 61C`。\n\n官方原文：*Edit ex1_hello.c with your editor of choice and make the program print out the string `\"Hello 61C\"` instead of `\"Hello World\"`.*\n\n站内提交后会在沙箱里用 gcc 编译运行你的程序，逐字节比对标准输出。",
+   "statementEn": "Edit ex1_hello.c so the program prints out \"Hello 61C\" instead of \"Hello World\".",
+   "editable": [
+    "ex1_hello.c"
+   ],
+   "focus": {
+    "file": "ex1_hello.c",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "",
+      "output": "Hello 61C\n"
+     }
+    ]
+   },
+   "hints": [
+    "看 `main` 里 `printf` 的第一个参数，要改的是那个字符串字面量。",
+    "只改 `Hello World` 这一个词，别动 `\\n`（末尾换行）和其余代码。",
+    "输出必须和 `Hello 61C` 完全一致：注意空格只有一个、`61C` 里的 C 是大写。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：C 语言入门：基础",
+     "href": "/courses/cs61c/learn/lec03"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  },
+  {
+   "id": "pointers-and-functions",
+   "title": "练习 2：指针与函数",
+   "titleEn": "Exercise 2: Pointers and Functions",
+   "statement": "补全 `ex2_pointers_and_functions.c` 里所有 `______` 空格，让程序依次打印：\n\n```text\nadd_one: 5\nadd_one_pointer: 6\nadd_one_double_ptr: 7\n```\n\n`add_one` 把参数加 1，却在 `main` 里看不出效果——因为 C 的参数是**按值传递**的，函数拿到的是副本。后面两个函数要用指针（和指向指针的指针）真正改掉 `main` 里的 `x`。\n\n官方原文：*TODO: create a pointer to input / add one to the integer that input points to。*",
+   "statementEn": "Fill in the blanks in ex2_pointers_and_functions.c so that add_one_pointer and add_one_double_ptr actually increment x.",
+   "editable": [
+    "ex2_pointers_and_functions.c"
+   ],
+   "focus": {
+    "file": "ex2_pointers_and_functions.c",
+    "symbol": "add_one_pointer"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "",
+      "output": "add_one: 5\nadd_one_pointer: 6\nadd_one_double_ptr: 7\n"
+     }
+    ]
+   },
+   "hints": [
+    "要在函数里改调用者的变量，必须传**变量的地址**：`add_one_pointer` 的参数类型是 `int *`，调用时传 `&x`。",
+    "拿到指针后，改它指向的内容要解引用：`*input += 1;`。",
+    "`add_one_double_ptr` 的参数是 `int **`（指向指针的指针）：先在 `main` 里存好 `int *y = &x;`，再传 `&y`；函数里 `**input += 1;`。对照文件里「这行应该打印 5/6/7」的注释逐空检查。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    },
+    {
+     "label": "第 3 讲：C 语言入门：基础",
+     "href": "/courses/cs61c/learn/lec03"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  },
+  {
+   "id": "structs",
+   "title": "练习 6：结构体",
+   "titleEn": "Exercise 6: Structs",
+   "statement": "补全 `ex6_structs.c` 里的空格：声明一个 `struct Student` 变量、打印结构体的大小、把 `id` 字段设成 5 再打印出来。程序应输出：\n\n```text\nSize of a struct Student: 16 bytes\nStudent's ID: 5\n```\n\n官方原文：*While this may seem out of place now, it will be useful in the future! Hint: there's an operator that can calculate this for you!*",
+   "statementEn": "Fill in the blanks in ex6_structs.c: declare a struct Student, print its size, set id to 5 and print it.",
+   "editable": [
+    "ex6_structs.c"
+   ],
+   "focus": {
+    "file": "ex6_structs.c",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "",
+      "output": "Size of a struct Student: 16 bytes\nStudent's ID: 5\n"
+     }
+    ]
+   },
+   "hints": [
+    "声明写全类型名：`struct Student student;`（本实验不用 typedef 简写）。",
+    "求大小用 `sizeof` 运算符，括号里可以写类型 `struct Student`，也可以写变量 `student`；`%lu` 对应它返回的无符号长整数。",
+    "字段用点号访问：`student.id = 5;`，打印同一个 `student.id`。64 位机器上 `int` 加对齐的指针一共 16 字节。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    },
+    {
+     "label": "第 3 讲：C 语言入门：基础",
+     "href": "/courses/cs61c/learn/lec03"
+    }
+   ],
+   "kind": "function",
+   "languages": [
+    "c"
+   ]
+  }
+ ]
+}

@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { api, invalidate, mutate, relativeTime, useApi } from "../api";
 import { Icon } from "../icons";
 import { PinGuideButton } from "./PinGuide";
+import { MarkdownEditor } from "./MarkdownEditor";
+import { Prose } from "./Prose";
 import { Link, useQuery } from "../router";
 import { loginHref, useMe, useRequireLogin } from "../session";
 import { Seg, useToast } from "../ui";
@@ -627,16 +629,15 @@ function DraftPanel({
             : "这个标记只有你自己能看到，可以用来划重点或记录心得；之后可以改成公开。备注可以不写。"}
       </p>
       <div className="pin-compose">
-        <textarea
-          rows={4}
+        <MarkdownEditor
+          variant="inline"
           autoFocus
+          ctrlEnterSubmit
+          disabled={busy}
           value={text}
-          aria-label={kind === "note" ? "备注" : "你的问题"}
+          ariaLabel={kind === "note" ? "备注" : "你的问题"}
           placeholder={kind === "note" ? "写一句备注（可以不写）" : "请写下哪一步没有看懂"}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) void submit(e);
-          }}
+          onChange={setText}
         />
         <div className="pin-compose-bar">
           <span className="small sub">Ctrl + Enter 发送</span>
@@ -721,7 +722,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
                     <b>{m.author}</b>
                     <span className="sub">{relativeTime(m.createdAt)}</span>
                   </span>
-                  <p className="pin-msg-body">{m.body}</p>
+                  <Prose className="prose md-inline pin-msg-body" source={m.body} />
                 </div>
               </li>
             ))}
@@ -743,15 +744,14 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
         )}
         {me.role ? (
           <form className="pin-compose" onSubmit={send}>
-            <textarea
-              rows={3}
+            <MarkdownEditor
+              variant="inline"
+              ctrlEnterSubmit
+              disabled={busy}
               value={text}
-              aria-label={pin.mine ? "添加备注" : "回复"}
+              ariaLabel={pin.mine ? "添加备注" : "回复"}
               placeholder={pin.mine ? "添加一句备注" : "写下你的看法"}
-              onChange={(e) => setText(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(e);
-              }}
+              onChange={setText}
             />
             <div className="pin-compose-bar">
               <span className="small sub">Ctrl + Enter 发送</span>
@@ -793,7 +793,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
                 {i === 0 && <span className="pin-tag">提问</span>}
                 <span className="sub">{relativeTime(m.createdAt)}</span>
               </span>
-              <p className="pin-msg-body">{m.body}</p>
+              <Prose className="prose md-inline pin-msg-body" source={m.body} />
             </div>
           </li>
         ))}
@@ -829,15 +829,14 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
       </div>
       {me.role ? (
         <form className="pin-compose" onSubmit={send}>
-          <textarea
-            rows={3}
+          <MarkdownEditor
+            variant="inline"
+            ctrlEnterSubmit
+            disabled={busy}
             value={text}
-            aria-label="回复"
+            ariaLabel="回复"
             placeholder={pin.mine ? "补充一句，或者接着问" : "你知道答案？写下来"}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(e);
-            }}
+            onChange={setText}
           />
           <div className="pin-compose-bar">
             <span className="small sub">Ctrl + Enter 发送</span>

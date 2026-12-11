@@ -1,0 +1,299 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-747a",
+  "title": "Display Size",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/747/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n一家大公司决定推出一系列新的矩形显示器，并要求每个显示器必须恰好有 $n$ 个像素。\n\n你的任务是确定矩形显示器的尺寸——像素的行数 $a$ 和列数 $b$，使得：\n\n- 显示器上恰好有 $n$ 个像素；\n- 行数不超过列数，即 $a \\leq b$；\n- $b - a$ 的差值尽可能小。\n\n### 输入格式\n\n第一行包含一个正整数 $n$（$1 \\leq n \\leq 10^{6}$），表示显示器应有的像素数。\n\n### 输出格式\n\n输出两个整数，分别表示显示器的行数和列数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n8\n\n输出：\n2 4\n```\n\n**样例 2**\n\n```text\n输入：\n64\n\n输出：\n8 8\n```\n\n**样例 3**\n\n```text\n输入：\n5\n\n输出：\n1 5\n```\n\n**样例 4**\n\n```text\n输入：\n999999\n\n输出：\n999 1001\n```\n\n### 说明/提示\n\n在第一个样例中，最小可能的差值为 2，因此显示器应为 $2$ 行 $4$ 列像素。\n\n在第二个样例中，最小可能的差值为 0，因此显示器应为 $8$ 行 $8$ 列像素。\n\n在第三个样例中，最小可能的差值为 4，因此显示器应为 $1$ 行 $5$ 列像素。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "8",
+        "output": "2 4",
+        "hidden": false
+      },
+      {
+        "input": "64",
+        "output": "8 8",
+        "hidden": false
+      },
+      {
+        "input": "5",
+        "output": "1 5",
+        "hidden": false
+      },
+      {
+        "input": "999999",
+        "output": "999 1001",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "statementEn": "A big company decided to launch a new series of rectangular displays, and decided that the display must have exactly n pixels.\n\nYour task is to determine the size of the rectangular display — the number of lines (rows) of pixels a and the number of columns of pixels b, so that:\n\n- there are exactly n pixels on the display;\n- the number of rows does not exceed the number of columns, it means a ≤ b;\n- the difference b - a is as small as possible.\n\n### Input\n\nThe first line contains the positive integer n (1 ≤ n ≤ 106) — the number of pixels display should have.\n\n### Output\n\nPrint two integers — the number of rows and columns on the display.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n8\n\nOutput:\n2 4\n```\n\n**Example 2**\n\n```text\nInput:\n64\n\nOutput:\n8 8\n```\n\n**Example 3**\n\n```text\nInput:\n5\n\nOutput:\n1 5\n```\n\n**Example 4**\n\n```text\nInput:\n999999\n\nOutput:\n999 1001\n```\n\n### Note\n\nIn the first example the minimum possible difference equals 2, so on the display should be 2 rows of 4 pixels.\n\nIn the second example the minimum possible difference equals 0, so on the display should be 8 rows of 8 pixels.\n\nIn the third example the minimum possible difference equals 4, so on the display should be 1 row of 5 pixels.\n"
+}

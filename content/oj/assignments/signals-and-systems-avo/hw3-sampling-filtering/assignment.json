@@ -1,0 +1,210 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "signals-and-systems-avo",
+  "id": "hw3-sampling-filtering",
+  "title": "作业 3：采样与滤波（第 12、16–19 讲）",
+  "semester": "sp11",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/",
+  "license": "站内编程作业由海纳协会依据 MIT RES.6.007 Signals and Systems（Alan V. Oppenheim，MIT OpenCourseWare，CC BY-NC-SA）课程内容自编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "hw3-sampling-filtering",
+  "repoDir": "hw/hw3",
+  "intro": "对应第 12、16–19 讲（滤波、采样定理、插值、连续信号的离散处理）：采样混叠的表观频率、FIR 滤波、频域理想低通。理想低通一题建议复用作业 2 的 FFT。",
+  "problems": [
+    {
+      "id": "alias-frequency",
+      "title": "第 7 题：采样混叠的表观频率",
+      "titleEn": "Task 7: Apparent Frequency under Aliasing",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "以采样率 $f_s$ 对连续时间信号采样时，频率为 $f$ 的正弦在采样序列里的**表观频率**被折叠进 $[0, f_s/2]$（第 16 讲采样定理与混叠）。计算方法：\n\n$$r = f \\bmod f_s \\quad (r \\in [0, f_s)), \\qquad f_a = \\begin{cases} r & r \\le f_s/2 \\\\ f_s - r & r > f_s/2 \\end{cases}$$\n\n**输入**：第 1 行一个浮点数 $f_s$；第 2 行一个整数 $M$；第 3 行 $M$ 个浮点数（各信号的频率，单位 Hz，可正可负）。\n\n**输出**：$M$ 行，每行一个表观频率（6 位小数）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "When a continuous-time sinusoid of frequency $f$ is sampled at rate $f_s$, its **apparent frequency** in the sampled sequence folds into $[0, f_s/2]$ (Lecture 16, the sampling theorem and aliasing). Compute it as:\n\n$$r = f \\bmod f_s \\quad (r \\in [0, f_s)), \\qquad f_a = \\begin{cases} r & r \\le f_s/2 \\\\ f_s - r & r > f_s/2 \\end{cases}$$\n\n**Input**: line 1 is one float $f_s$; line 2 is one integer $M$; line 3 has $M$ floats (signal frequencies in Hz, possibly negative).\n\n**Output**: $M$ lines, each one apparent frequency (6 decimals). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "alias-frequency.py"
+      ],
+      "focus": {
+        "file": "alias-frequency.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "100.0\n5\n30 60 90 130 -40\n",
+            "output": "30.000000\n40.000000\n10.000000\n30.000000\n40.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "Python 的 % 对负数也返回非负结果，f % fs 一步到位。",
+        "r 恰好等于 fs/2 时折叠到哪边结果一样，按公式 r ≤ fs/2 取 r。",
+        "第 16 讲的「表观频率」就是这个折叠：无论原频率多高，采样后都伪装成一个 ≤ fs/2 的低频。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 16 讲：采样（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec16"
+        }
+      ],
+      "tags": [
+        "采样定理",
+        "混叠"
+      ]
+    },
+    {
+      "id": "fir-filter",
+      "title": "第 8 题：FIR 滤波器",
+      "titleEn": "Task 8: FIR Filter",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现一个因果 **FIR（有限冲激响应）滤波器**（第 12 讲滤波；单位样值响应就是系数组）：\n\n$$y[n] = \\sum_{k=0}^{B-1} b_k\\, x[n-k]$$\n\n$n < 0$ 时 $x[n] = 0$（因果、初始松弛）。滑动平均（系数全 $1/B$）是它的特例。\n\n**输入**：第 1 行一个整数 $B$；第 2 行 $B$ 个浮点数（$b_0, \\dots, b_{B-1}$）；第 3 行一个整数 $L$；第 4 行 $L$ 个浮点数（输入采样）。\n\n**输出**：一行 $L$ 个浮点数（6 位小数），为 $y[0..L-1]$。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Implement a causal **FIR (finite impulse response) filter** (Lecture 12, filtering; the unit sample response is exactly the coefficient set):\n\n$$y[n] = \\sum_{k=0}^{B-1} b_k\\, x[n-k]$$\n\nwith $x[n] = 0$ for $n < 0$ (causal, initially at rest). The moving average (all coefficients $1/B$) is a special case.\n\n**Input**: line 1 is one integer $B$; line 2 has $B$ floats ($b_0, \\dots, b_{B-1}$); line 3 is one integer $L$; line 4 has $L$ floats (the input samples).\n\n**Output**: one line of $L$ floats (6 decimals): $y[0..L-1]$. Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "fir-filter.py"
+      ],
+      "focus": {
+        "file": "fir-filter.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "3\n0.25 0.50 0.25\n6\n1.00 2.00 3.00 4.00 5.00 6.00\n",
+            "output": "0.250000 1.000000 2.000000 3.000000 4.000000 5.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "对每个 n，k 只能取到 min(B-1, n)：更早的 x 还不存在。",
+        "滑动平均（b 全等）可以先算前缀和做 O(1) 滑窗；一般系数直接 O(L·B) 双重循环就够。",
+        "FIR 就是与系数组的离散卷积——你已经会卷积，就会这个。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 12 讲：滤波（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec12"
+        }
+      ],
+      "tags": [
+        "FIR",
+        "滤波器"
+      ]
+    },
+    {
+      "id": "lowpass-ideal",
+      "title": "第 9 题：频域理想低通滤波",
+      "titleEn": "Task 9: Ideal Low-Pass Filtering in the Frequency Domain",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "statement": "用 DFT 在频域实现**理想低通滤波**（第 12 讲；频域滤波 = 变换、置零、反变换）：\n\n$$X[k] = \\sum_{n=0}^{N-1} x[n] e^{-j 2\\pi nk/N}, \\quad \\hat{X}[k] = \\begin{cases} X[k] & |k|_N \\le C \\\\ 0 & \\text{否则} \\end{cases}, \\quad y = \\mathrm{IDFT}(\\hat{X})$$\n\n其中 $|k|_N$ 表示把下标 $k$（$0 \\le k < N$）折算成 $[-N/2, N/2]$ 内的频率单元（$k \\le N/2$ 时就是 $k$，否则是 $k - N$）。$N$ 保证是 2 的幂。\n\n**输入**：第 1 行两个整数 $N$ 和 $C$；第 2 行 $N$ 个浮点数（实信号采样）。\n\n**输出**：一行 $N$ 个浮点数（6 位小数），为 $y[0..N-1]$ 的实部。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Implement **ideal low-pass filtering** in the frequency domain using the DFT (Lecture 12; frequency-domain filtering = transform, zero out, inverse transform):\n\n$$X[k] = \\sum_{n=0}^{N-1} x[n] e^{-j 2\\pi nk/N}, \\quad \\hat{X}[k] = \\begin{cases} X[k] & |k|_N \\le C \\\\ 0 & \\text{otherwise} \\end{cases}, \\quad y = \\mathrm{IDFT}(\\hat{X})$$\n\nHere $|k|_N$ maps the index $k$ ($0 \\le k < N$) to a frequency bin in $[-N/2, N/2]$ ($k$ itself when $k \\le N/2$, and $k - N$ otherwise). $N$ is guaranteed to be a power of two.\n\n**Input**: line 1 has two integers $N$ and $C$; line 2 has $N$ floats (real signal samples).\n\n**Output**: one line of $N$ floats (6 decimals): the real parts of $y[0..N-1]$. Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "lowpass-ideal.py"
+      ],
+      "focus": {
+        "file": "lowpass-ideal.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "8 1\n1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00\n",
+            "output": "3.500000 2.085786 2.085786 3.500000 5.500000 6.914214 6.914214 5.500000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "三步：正变换、把高频单元置零（k 满足 C < k < N-C 之外的保留）、逆变换。",
+        "直接用第 5 题的 FFT/IFFT 即可；C=0 时只保留直流，输出是常数序列（等于均值）。",
+        "置零是对称的（k 与 N-k 一起处理），否则滤波后会出现复数残差。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 12 讲：滤波（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec12"
+        }
+      ],
+      "tags": [
+        "理想低通",
+        "频域滤波"
+      ]
+    }
+  ]
+}

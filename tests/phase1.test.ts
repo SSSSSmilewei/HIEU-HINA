@@ -137,7 +137,7 @@ describe("知识块", () => {
   const BLOCKS = readBlocks(".");
 
   test("每个知识块都通过 hiana-block@1 校验，引用的课和条目都存在", () => {
-    expect(BLOCKS.map((b: { slug: string }) => b.slug)).toEqual(["newbie", "ai", "embedded", "kaoyan"]);
+    expect(BLOCKS.map((b: { slug: string }) => b.slug)).toEqual(["newbie", "ai", "embedded", "kaoyan", "systems"]);
     for (const raw of BLOCKS) {
       const r = parseBlock(raw);
       expect({ slug: raw.slug, errors: r.ok ? [] : r.errors }).toEqual({ slug: raw.slug, errors: [] });
@@ -236,11 +236,11 @@ describe("选课接口", () => {
   test("只有链接的课：加入、手动标记学完", async () => {
     const { call, member } = setup();
     await member("lin", "250101001", "林同学");
-    expect((await call("lin", "PUT", "/api/courses/cs61a/enrollment", { status: "active" })).data.ok).toBe(true);
+    expect((await call("lin", "PUT", "/api/courses/15799/enrollment", { status: "active" })).data.ok).toBe(true);
     const next = await call("lin", "GET", "/api/learning/next");
-    expect(next.data.items[0]).toMatchObject({ slug: "cs61a", hosted: false, next: null });
-    expect((await call("lin", "PUT", "/api/courses/cs61a/enrollment", { status: "done" })).data.status).toBe("done");
-    expect((await call("lin", "GET", "/api/courses/cs61a")).data.enrollment.status).toBe("done");
+    expect(next.data.items[0]).toMatchObject({ slug: "15799", hosted: false, next: null });
+    expect((await call("lin", "PUT", "/api/courses/15799/enrollment", { status: "done" })).data.status).toBe("done");
+    expect((await call("lin", "GET", "/api/courses/15799")).data.enrollment.status).toBe("done");
     expect((await call("lin", "GET", "/api/learning/next")).data.items).toEqual([]);
   });
 });
@@ -315,6 +315,10 @@ describe("蓝色钉子", () => {
     expect(guest.data).toHaveLength(1);
     expect(guest.data[0].author).toBe("协会成员");
     expect(guest.data[0].messages[0].body).toBe(pin.body);
+    expect((await call("chen", "GET", "/api/pins?course=cs50x&page=notes-1")).data[0].author).toBe("林同学");
+    // 设了用户名以后，游客看到的是用户名（2026-11-28 起）
+    expect((await call("lin", "PUT", "/api/me/username", { username: "lin-x" })).data.username).toBe("lin-x");
+    expect((await call("guest", "GET", "/api/pins?course=cs50x&page=notes-1")).data[0].author).toBe("@lin-x");
     expect((await call("chen", "GET", "/api/pins?course=cs50x&page=notes-1")).data[0].author).toBe("林同学");
 
     // 别人回复后算“有人回了”，提问的人就不能撤回了

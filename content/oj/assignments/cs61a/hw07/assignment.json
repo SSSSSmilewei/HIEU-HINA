@@ -1,0 +1,69 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61a",
+ "id": "hw07",
+ "title": "作业 7：Scheme",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://cs61a.org/hw/hw07/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
+ "item": "hw07",
+ "repoDir": "hw/hw07",
+ "intro": "这次作业练习用 Scheme 写递归过程：对数次数求幂的 `pow`、反复立方的 `repeatedly-cube`，以及用 `car` 和 `cdr` 写出的 `cadr`、`caddr`。写代码题都在作业台完成：把代码填进对应过程后提交，官方测试会自动判对错。",
+ "problems": [
+  {
+   "id": "pow",
+   "title": "求幂",
+   "titleEn": "Pow",
+   "kind": "function",
+   "languages": [
+    "scheme"
+   ],
+   "statement": "实现过程 `pow`，它把数 `base` 的 `exp` 次幂求出来，`exp` 是非负整数。`pow` 递归调用的次数应当随 `exp` 按对数增长，而不是线性增长。例如，`(pow 2 32)` 应当只产生 5 次 `pow` 的递归调用，而不是 32 次。\n\n*提示：*\n\n1. x2y = (xy)2\n2. x2y+1 = x(xy)2\n\n例如，216 = (28)2，217 = 2 * (28)2。\n\n可以使用内置谓词 `even?` 和 `odd?`。另外，`square` 过程已经为你定义好。\n\nScheme 没有 `while` 或 `for` 语句，所以请用递归来解决这道题。",
+   "statementEn": "Implement a procedure `pow` that raises a number `base` to the power of a nonnegative integer `exp`. The number of recursive `pow` calls should grow logarithmically with respect to `exp`, rather than linearly. For example, `(pow 2 32)` should result in 5 recursive `pow` calls rather than 32 recursive `pow` calls.\n\n*Hint:*\n\n1. x2y = (xy)2\n2. x2y+1 = x(xy)2\n\nFor example, 216 = (28)2 and 217 = 2 * (28)2.\n\nYou may use the built-in predicates `even?` and `odd?`. Also, the `square` procedure is defined for you.\n\nScheme doesn't have `while` or `for` statements, so use recursion to solve this problem.\n",
+   "editable": [
+    "hw07.scm"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "pow"
+   }
+  },
+  {
+   "id": "repeatedly-cube",
+   "title": "反复立方",
+   "titleEn": "Repeatedly Cube",
+   "kind": "function",
+   "languages": [
+    "scheme"
+   ],
+   "statement": "实现 `repeatedly-cube`：它接收一个数 `x`，并把 `x` 连续立方 `n` 次。\n\n下面是 `repeatedly-cube` 应有行为的一些例子：\n\n```\nscm> (repeatedly-cube 100 1) ; 1 cubed 100 times is still 1\n1\nscm> (repeatedly-cube 2 2) ; (2^3)^3\n512\nscm> (repeatedly-cube 3 2) ; ((2^3)^3)^3\n134217728\n```",
+   "statementEn": "Implement `repeatedly-cube`, which receives a number `x` and cubes it `n` times.\n\nHere are some examples of how `repeatedly-cube` should behave:\n\n```\nscm> (repeatedly-cube 100 1) ; 1 cubed 100 times is still 1\n1\nscm> (repeatedly-cube 2 2) ; (2^3)^3\n512\nscm> (repeatedly-cube 3 2) ; ((2^3)^3)^3\n134217728\n```\n",
+   "editable": [
+    "hw07.scm"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "repeatedly-cube"
+   }
+  },
+  {
+   "id": "cadr-caddr",
+   "title": "Cadr 与 Caddr",
+   "titleEn": "Cadr and Caddr",
+   "kind": "function",
+   "languages": [
+    "scheme"
+   ],
+   "statement": "定义过程 `cadr`，它返回列表的第二个元素；再定义 `caddr`，它返回列表的第三个元素。试着用 `car` 和 `cdr` 来写出 `cadr` 和 `caddr`。",
+   "statementEn": "Define the procedure `cadr`, which returns the second element of a list. Also define `caddr`, which returns the third element of a list. Try writing `cadr` and `caddr` in terms of `car` and `cdr`.\n",
+   "editable": [
+    "hw07.scm"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "cadr-caddr"
+   }
+  }
+ ]
+}

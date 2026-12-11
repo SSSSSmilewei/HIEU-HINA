@@ -1,0 +1,44 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs144",
+  "id": "lab3-sender",
+  "title": "实验 3：TCP 发送端与重传计时器（TCPSender）",
+  "semester": "fa26",
+  "language": "zh",
+  "source": "https://cs144.github.io/assignments/check3.pdf",
+  "license": "实验说明与接口设计 © Stanford CS144 课程组（cs144.github.io，Checkpoint 3，Fall 2026 版文档）；站内骨架、测试与中文题面由海纳协会依据官方实验改编。仅供协会内部非商业学习交流使用。",
+  "item": "lab3",
+  "repoDir": "lab/lab3",
+  "intro": "这是 CS144 的第四个实验（官方 Checkpoint 3 的核心部分）：实现 **TCP 发送端 `TCPSender`**——从发送字节流里读数据、按接收窗口切成报文段发送，并用**重传计时器（retransmission timer）与指数退避（exponential backoff）**应对丢包。它是整门课里最像「写一个真的 TCP」的一步，也是官方实验里公认最难的一关。\n\n**与官方 Minnow 实验的关系**：接口与官方完全一致（`tcp_sender.hh`，`maybe_send` / `tick` / `receive` / `push`）。官方 Checkpoint 3 里的 `TCPConnection`（把发送端和接收端拼成完整 TCP、处理三次握手和挥手）站内判不了自动测试，到[官方原文](https://cs144.github.io/assignments/check3.pdf)的第 3 节阅读；讲义第 4 讲讲了三次握手的原理。\n\n**判题说明**：提交后编译你的全部实现文件和 `tcp_sender_test.cc`，运行 14 个用例；出现 `COMPILE_ERROR` 先修编译错误。",
+  "problems": [
+    {
+      "id": "tcp-sender",
+      "title": "TCP 发送端 TCPSender",
+      "titleEn": "The TCP Sender",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "hard",
+      "statement": "实现 `tcp_sender.hh` 中的 `TCPSender`（代码写在 `tcp_sender.cc`，成员加在头文件里）：\n\n```cpp\nTCPSender( uint64_t initial_RTO_ms, std::optional<Wrap32> fixed_isn );\nvoid push( Reader& outbound_stream );\nstd::optional<TCPSenderMessage> maybe_send();\nTCPSenderMessage send_empty_message() const;\nvoid receive( const TCPReceiverMessage& msg );\nvoid tick( uint64_t ms_since_last_tick );\nuint64_t sequence_numbers_in_flight() const;\nuint64_t consecutive_retransmissions() const;\n```\n\n**要实现的语义**（与官方 Checkpoint 3 一致）：\n\n1. **首次 push 必发 SYN**：构造时给了 `fixed_isn`（本作业测试都给），第一次 `push`（即使流出没有数据）要发出一个 `SYN=true`、载荷为空、占一个序列号的段。SYN 只发一次。\n2. **填窗口**：`push` 从发送流读字节、切成段（单段载荷至多 `MAX_PAYLOAD_SIZE = 1452` 字节），直到窗口装满或流读干。还没收到过对端窗口信息时，窗口按 1 处理；收到窗口为 0 时，`push` 内部按 1 处理（这是零窗口唯一特殊的地方，不得把假窗口记住）。SYN 和 FIN 各占一个序列号、也占窗口。\n3. **流结束时发 FIN**：发送流结束且全部读出、FIN 还没发过、且窗口还有空位时，FIN 附在下一段上（窗口没空位就等下次）。\n4. **待发与未确认**：`maybe_send` 每次弹出一段返回（没有则 `nullopt`）。占用序列号的段要记为「未确认（outstanding）」，空段不记。\n5. **receive**：收到确认号 `ackno`。确认号超过已发送最大序号的整条消息忽略；确认了新数据（比之前任何确认号都大）时：RTO 重置为初始值、连续重传计数清零、有未确认段就重启计时器、没有就停表。只有**整段**序列号都被确认的段才从未确认队列移除（部分确认的段保持整段未确认）。窗口大小按消息更新。\n6. **重传计时器**：发送任何占序列号的段（首次或重传）时若计时器没在跑就启动（当前 RTO 毫秒后到期）。全部确认后停表。`tick` 累计毫秒；到期时：重传**最早的**未确认段；若当前窗口非零，连续重传数 +1 且 RTO 翻倍（指数退避）；最后按（可能翻倍后的）RTO 重启计时器。\n7. `send_empty_message` 生成当前序号、零长度的段（不记未确认、永不重传）。\n8. 时间只来自 `tick` 参数，不许读系统时钟。\n\n**测试**：`tcp_sender_test.cc` 有 14 个用例：首次 push 发 SYN、连续短写、窗口约束、零窗口当 1、1452 字节切段、FIN 占位与确认、超时重传与指数退避、新确认重置 RTO、最早段优先重传、整段确认规则、非法确认忽略、空段不跟踪、FIN 重传、跨多次 tick 的时间累计。",
+      "statementEn": "Implement the `TCPSender` declared in `tcp_sender.hh` (write the code in `tcp_sender.cc`; add members to the header):\n\n```cpp\nTCPSender( uint64_t initial_RTO_ms, std::optional<Wrap32> fixed_isn );\nvoid push( Reader& outbound_stream );\nstd::optional<TCPSenderMessage> maybe_send();\nTCPSenderMessage send_empty_message() const;\nvoid receive( const TCPReceiverMessage& msg );\nvoid tick( uint64_t ms_since_last_tick );\nuint64_t sequence_numbers_in_flight() const;\nuint64_t consecutive_retransmissions() const;\n```\n\n**Required semantics** (same as the official Checkpoint 3):\n\n1. **The first push must send SYN**: given a `fixed_isn` at construction (all tests in this assignment do), the first `push` — even if the stream has no data — must emit a segment with `SYN=true`, empty payload, occupying one sequence number. SYN is sent exactly once.\n2. **Fill the window**: `push` reads from the stream into segments (payload per segment at most `MAX_PAYLOAD_SIZE = 1452` bytes) until the window is full or the stream is exhausted. Before any window is known, assume a window of 1; a zero window is treated as 1 within push only (never remember a fake window). SYN and FIN each occupy one sequence number and window space.\n3. **FIN at end of stream**: once the stream is finished and drained and FIN hasn't been sent and window space remains, set FIN on the next segment (otherwise wait).\n4. **Outstanding tracking**: `maybe_send` pops and returns one segment at a time (or nullopt). Segments occupying sequence numbers are tracked as outstanding; empty segments are not.\n5. **receive**: an ackno beyond the highest sent seqno makes the whole message ignored. When new data is acknowledged (ackno bigger than any previous): reset RTO to the initial value, zero the consecutive-retransmissions counter, restart the timer if anything is outstanding (stop it otherwise). Remove an outstanding segment only when all of its sequence numbers are acknowledged (partial acks leave it whole). Update the window size from the message.\n6. **Retransmission timer**: when sending any sequence-number-occupying segment (first or retransmission) and the timer isn't running, start it (expires after the current RTO). Stop when everything is acked. `tick` accumulates milliseconds; on expiry: retransmit the earliest outstanding segment; if the current window is nonzero, increment consecutive retransmissions and double the RTO (exponential backoff); then restart the timer with the (possibly doubled) RTO.\n7. `send_empty_message` produces a zero-length segment at the current seqno (never tracked, never retransmitted).\n8. Time passes only via `tick`'s argument; never read the system clock.\n\n**Tests**: `tcp_sender_test.cc` has 14 cases: SYN on first push, short writes in sequence, window respected, zero window as one, 1452-byte splitting, FIN occupying and acked, retransmission with exponential backoff, RTO reset on new ack, earliest segment retransmitted, whole-segment ack rule, impossible acks ignored, empty segments untracked, FIN retransmitted, and time accumulating across ticks.",
+      "editable": ["byte_stream.hh", "byte_stream.cc", "reassembler.hh", "reassembler.cc", "wrapping_integers.hh", "wrapping_integers.cc", "tcp_sender.hh", "tcp_sender.cc"],
+      "focus": { "file": "tcp_sender.cc", "symbol": "push" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 14 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [
+        { "label": "第 4 讲：TCP 与拥塞控制", "href": "/courses/cs144/learn/lec04" },
+        { "label": "第 3 讲：可靠传输与滑动窗口", "href": "/courses/cs144/learn/lec03" }
+      ],
+      "hints": [
+        "用两个队列：`segments_out`（maybe_send 待弹出的段）和 `outstanding`（std::deque，未确认段，重传取队头）。加这些成员：初始 RTO、当前 RTO、ISN（optional）、下一个绝对序号、最高确认、窗口、SYN/FIN 是否已发、计时器累计毫秒、是否在跑、连续重传数。",
+        "push 的循环：只要 in-flight < 有效窗口（0 记 1），就组装一段——先 SYN 再读载荷（长度 min(1452, 窗口剩余)），最后在流结束且未发 FIN 且还有空位时补 FIN；一段都组不出（seg_len==0）就停。每段同时进两个队列、推进下一个序号。",
+        "tick 到期的三步顺序：重传 outstanding 队头（塞回 segments_out）→ 窗口非零则 consecutive+1、RTO*=2 → timer 清零重启。receive 里 unwrap 的 checkpoint 用下一个绝对序号；确认号超过它就整条忽略。"
+      ],
+      "tags": ["CS144", "TCP", "发送端", "重传"]
+    }
+  ]
+}

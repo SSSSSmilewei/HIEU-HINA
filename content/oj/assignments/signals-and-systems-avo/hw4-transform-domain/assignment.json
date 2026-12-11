@@ -1,0 +1,222 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "signals-and-systems-avo",
+  "id": "hw4-transform-domain",
+  "title": "作业 4：变换域分析（第 20–24 讲）",
+  "semester": "sp11",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/pages/assignments/",
+  "license": "站内编程作业由海纳协会依据 MIT RES.6.007 Signals and Systems（Alan V. Oppenheim，MIT OpenCourseWare，CC BY-NC-SA）课程内容自编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "hw4-transform-domain",
+  "repoDir": "hw/hw4",
+  "intro": "对应第 20–24 讲（拉普拉斯变换、连续时间二阶系统、Z 变换、连续到离散的滤波器映射、巴特沃斯滤波器）：二阶系统的极点与稳定性、双线性变换的系数映射、二阶系统标准参数。",
+  "problems": [
+    {
+      "id": "pole-zero-roc",
+      "title": "第 10 题：二阶离散系统的极点与稳定性",
+      "titleEn": "Task 10: Poles and Stability of a Second-Order Discrete System",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "分析二阶离散系统的**极点与稳定性**（第 22 讲 Z 变换）：\n\n$$H(z) = \\frac{b_0 + b_1 z^{-1}}{1 + a_1 z^{-1} + a_2 z^{-2}}$$\n\n极点是 $z^2 + a_1 z + a_2 = 0$ 的根（用求根公式，判别式可能为负）。因果 LTI 系统稳定当且仅当全部极点都在单位圆内（模严格小于 1）。\n\n**输入**：一行 4 个数 $b_0\\ b_1\\ a_1\\ a_2$。\n\n**输出**：前两行是两个极点「实部 虚部 模」（6 位小数，按实部升序、实部相同按虚部升序），第三行 `STABLE` 或 `UNSTABLE`。判题按 $10^{-4}$ 容差比较数值。",
+      "statementEn": "Analyze the **poles and stability** of a second-order discrete system (Lecture 22, the z-transform):\n\n$$H(z) = \\frac{b_0 + b_1 z^{-1}}{1 + a_1 z^{-1} + a_2 z^{-2}}$$\n\nThe poles are the roots of $z^2 + a_1 z + a_2 = 0$ (use the quadratic formula; the discriminant may be negative). A causal LTI system is stable if and only if all poles lie strictly inside the unit circle (magnitude less than 1).\n\n**Input**: one line of 4 numbers $b_0\\ b_1\\ a_1\\ a_2$.\n\n**Output**: the first two lines are the poles as \"real imag magnitude\" (6 decimals, sorted by real part then imaginary part); the third line is `STABLE` or `UNSTABLE`. Numbers are compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "pole-zero-roc.py"
+      ],
+      "focus": {
+        "file": "pole-zero-roc.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "1.00 0.50 -1.20 0.45\n",
+            "output": "0.600000 -0.300000 0.670820\n0.600000 0.300000 0.670820\nSTABLE\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "判别式 = a1² - 4a2：非负时两实根，负时一对共轭复根（实部 -a1/2、虚部 ±sqrt(-D)/2）。",
+        "复数模用 abs(z)（Python 复数内置）；输出排序记得先实部后虚部。",
+        "第 22 讲的结论：极点在单位圆内 ↔ 因果系统稳定；实系数系统若有复极点必共轭成对。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 22 讲：Z 变换（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec22"
+        }
+      ],
+      "tags": [
+        "Z 变换",
+        "稳定性",
+        "极点"
+      ]
+    },
+    {
+      "id": "bilinear-transform",
+      "title": "第 11 题：双线性变换设计数字滤波器",
+      "titleEn": "Task 11: Digital Filter Design via the Bilinear Transform",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "用**双线性变换**把模拟低通原型映射成数字滤波器（第 23–24 讲）：对\n\n$$H(s) = \\frac{b_0}{s^2 + a_1 s + a_0}$$\n\n代入 $s = \\dfrac{2}{T} \\cdot \\dfrac{1 - z^{-1}}{1 + z^{-1}}$（记 $c = 2/T$），分子分母同乘 $(1 + z^{-1})^2$ 展开后得到 $H(z) = \\dfrac{n_0 + n_1 z^{-1} + n_2 z^{-2}}{d_0 + d_1 z^{-1} + d_2 z^{-2}}$，其中：\n\n$$n_0 = b_0, \\quad n_1 = 2 b_0, \\quad n_2 = b_0$$\n$$d_0 = c^2 + a_1 c + a_0, \\quad d_1 = -2c^2 + 2a_0, \\quad d_2 = c^2 - a_1 c + a_0$$\n\n**输入**：一行 4 个数 $b_0\\ a_1\\ a_0\\ T$（$T$ 为采样周期）。\n\n**输出**：两行，第 1 行 $d_0\\ d_1\\ d_2$，第 2 行 $n_0\\ n_1\\ n_2$（6 位小数）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Map an analog low-pass prototype to a digital filter with the **bilinear transform** (Lectures 23–24). For\n\n$$H(s) = \\frac{b_0}{s^2 + a_1 s + a_0}$$\n\nsubstitute $s = \\dfrac{2}{T} \\cdot \\dfrac{1 - z^{-1}}{1 + z^{-1}}$ (write $c = 2/T$) and multiply numerator and denominator by $(1 + z^{-1})^2$. The result $H(z) = \\dfrac{n_0 + n_1 z^{-1} + n_2 z^{-2}}{d_0 + d_1 z^{-1} + d_2 z^{-2}}$ has:\n\n$$n_0 = b_0, \\quad n_1 = 2 b_0, \\quad n_2 = b_0$$\n$$d_0 = c^2 + a_1 c + a_0, \\quad d_1 = -2c^2 + 2a_0, \\quad d_2 = c^2 - a_1 c + a_0$$\n\n**Input**: one line of 4 numbers $b_0\\ a_1\\ a_0\\ T$ ($T$ is the sampling period).\n\n**Output**: two lines — first $d_0\\ d_1\\ d_2$, then $n_0\\ n_1\\ n_2$ (6 decimals). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "bilinear-transform.py"
+      ],
+      "focus": {
+        "file": "bilinear-transform.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "1.0 1.4142 1.0 0.1\n",
+            "output": "429.284000 -798.000000 372.716000\n1.000000 2.000000 1.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "先算 c = 2/T，再按题面公式逐个算 d0、d1、d2；分子与 b0 成 1:2:1（(1+z⁻¹)² 展开）。",
+        "想清楚来源：分母 = (c(1-z⁻¹))² + a1·c(1-z⁻¹)(1+z⁻¹) + a0(1+z⁻¹)²，同次幂合并即得。",
+        "T 很小时 c 很大，数值不会溢出但注意除法精度；用 float 即可。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 23 讲：连续时间滤波器到离散时间滤波器的映射（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec23"
+        }
+      ],
+      "tags": [
+        "双线性变换",
+        "滤波器设计"
+      ]
+    },
+    {
+      "id": "second-order-metrics",
+      "title": "第 12 题：连续时间二阶系统的标准参数",
+      "titleEn": "Task 12: Standard Parameters of a Continuous-Time Second-Order System",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "把二阶系统写成标准形式并求参数（第 21 讲）：\n\n$$H(s) = \\frac{B}{s^2 + A_1 s + A_0} = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}$$\n\n由 $\\omega_n = \\sqrt{A_0}$、$\\zeta = A_1 / (2\\sqrt{A_0})$、$Q = 1/(2\\zeta)$，再求极点（$s^2 + A_1 s + A_0 = 0$）。\n\n**输入**：一行 3 个数 $B\\ A_1\\ A_0$。\n\n**输出**：第 1 行 $\\omega_n\\ \\zeta\\ Q$（6 位小数；$\\zeta = 0$ 时 $Q$ 按 `inf` 输出）；接下来两行是两个极点「实部 虚部」（6 位小数，按实部升序、实部相同按虚部升序）。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Put a second-order system into standard form and extract its parameters (Lecture 21):\n\n$$H(s) = \\frac{B}{s^2 + A_1 s + A_0} = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}$$\n\nwith $\\omega_n = \\sqrt{A_0}$, $\\zeta = A_1 / (2\\sqrt{A_0})$, $Q = 1/(2\\zeta)$; also find the poles (roots of $s^2 + A_1 s + A_0 = 0$).\n\n**Input**: one line of 3 numbers $B\\ A_1\\ A_0$.\n\n**Output**: line 1 is $\\omega_n\\ \\zeta\\ Q$ (6 decimals; if $\\zeta = 0$, print $Q$ as `inf`); the next two lines are the poles as \"real imag\" (6 decimals, sorted by real part then imaginary part). Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "second-order-metrics.py"
+      ],
+      "focus": {
+        "file": "second-order-metrics.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4.00 2.00 4.00\n",
+            "output": "2.000000 0.500000 1.000000\n-1.000000 -1.732051\n-1.000000 1.732051\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "wn = sqrt(A0)；zeta = A1/(2*wn)；Q = 1/(2*zeta)。",
+        "极点：判别式 A1²-4A0 为负时实部 -A1/2、虚部 ±sqrt(4A0-A1²)/2。",
+        "第 21 讲的图景：zeta<1 欠阻尼（共轭复极点）、=1 临界阻尼、>1 过阻尼（两实极点）。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 21 讲：连续时间二阶系统（讲义）",
+          "href": "/courses/signals-and-systems-avo/learn/lec21"
+        }
+      ],
+      "tags": [
+        "二阶系统",
+        "阻尼",
+        "极点"
+      ]
+    }
+  ]
+}

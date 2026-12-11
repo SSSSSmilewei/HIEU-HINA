@@ -1,0 +1,69 @@
+[
+ {
+  "id": "q1",
+  "title": "马尔可夫与切比雪夫速算",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "关于马尔可夫不等式与切比雪夫不等式，下列说法正确的有哪些？（多选，全部选对方可得分。改编自 HW 12 第 1 题）",
+  "options": [
+   "设 $X$ 非负且 $\\mathbb{E}[X] = 6$，则 $\\mathbb{P}[X \\ge 18] \\le \\frac{1}{3}$",
+   "设 $\\mathbb{E}[Y] = 10$、$\\mathrm{Var}(Y) = 4$，则 $\\mathbb{P}[|Y - 10| \\ge 4] \\le \\frac{1}{4}$",
+   "同一个 $Y$ 满足 $\\mathbb{P}[6 < Y < 14] \\ge \\frac{3}{4}$",
+   "设 $X$ 非负且 $\\mathbb{E}[X] = 6$，则 $\\mathbb{P}[X \\ge 12] \\le \\frac{1}{3}$"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "正确的是 A、B、C。A：$\\mathbb{P}[X \\ge 18] \\le \\mathbb{E}[X]/18 = 6/18 = 1/3$（马尔可夫）。B：$\\mathbb{P}[|Y-10| \\ge 4] \\le \\mathrm{Var}(Y)/4^2 = 4/16 = 1/4$（切比雪夫）。C：取补事件，$\\mathbb{P}[6 < Y < 14] = \\mathbb{P}[|Y-10| < 4] \\ge 1 - 1/4 = 3/4$。D 错：马尔可夫给出的是 $\\mathbb{P}[X \\ge 12] \\le \\mathbb{E}[X]/12 = 1/2$，$1/3$ 并无保证。出处：HW 12 第 1 题(a)(b) 官方解答。"
+ },
+ {
+  "id": "q2",
+  "title": "样本均值的方差",
+  "origin": "official",
+  "type": "text",
+  "prompt": "设 $X_1, X_2, \\ldots$ 独立同分布，均值 $\\mu$ 未知、方差为 $4$，记样本均值 $A_n = \\frac{1}{n}\\sum_{i=1}^{n} X_i$。求 $\\mathrm{Var}(A_{100})$（用最简分数 $p/q$ 作答）。（改编自 HW 12 第 1 题(c)(d)）",
+  "options": [],
+  "answer": [
+   "1/25",
+   "0.04",
+   "4/100"
+  ],
+  "explain": "由期望线性性 $\\mathbb{E}[A_n] = \\mu$，$A_n$ 无偏；由独立性，$\\mathrm{Var}(A_n) = \\frac{1}{n^2}\\sum_{i=1}^{n}\\mathrm{Var}(X_i) = \\frac{4}{n}$。故 $\\mathrm{Var}(A_{100}) = 4/100 = 1/25 = 0.04$，切比雪夫给出 $\\mathbb{P}[|A_{100} - \\mu| \\ge 1] \\le 0.04$，即 $[A_{100}-1, A_{100}+1]$ 以至少 96% 的概率包含 $\\mu$。出处：HW 12 第 1 题(c)(d) 官方解答。"
+ },
+ {
+  "id": "q3",
+  "title": "用派估计 π",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "Cadence 把一个半径 4 英寸的圆形南瓜派放进 8×8 英寸的方形烤盘，往上均匀随机地撒肉桂芯片（每片等可能落在方形烤盘内任何位置）。设 $p$ 为一片芯片落在派上的概率，$\\hat{p}$ 为落在派上的芯片比例。下列说法正确的有哪些？（多选。改编自 HW 12 第 3 题）",
+  "options": [
+   "$p = \\frac{16\\pi}{64} = \\frac{\\pi}{4}$",
+   "$X = 4\\hat{p}$ 是 $\\pi$ 的无偏估计量，即 $\\mathbb{E}[X] = \\pi$",
+   "要使 $X$ 以至少 $1-\\delta$ 的置信度与 $\\pi$ 的误差不超过 $\\varepsilon$，撒 $n \\ge \\frac{4}{\\delta\\varepsilon^2}$ 片就够了",
+   "撒的芯片越多，超过 90% 的芯片落在派上的可能性越大"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "正确的是 A、B、C。A：面积比 $16\\pi/64 = \\pi/4$。B：$\\mathbb{E}[\\hat{p}] = p = \\pi/4$，故 $\\mathbb{E}[4\\hat{p}] = \\pi$。C：切比雪夫 $\\mathbb{P}[|X-\\pi| \\ge \\varepsilon] \\le \\frac{16\\,p(1-p)}{n\\varepsilon^2} \\le \\frac{4}{n\\varepsilon^2}$（用 $p(1-p) \\le 1/4$，且此上界不含 $\\pi$），令其 $\\le \\delta$ 得 $n \\ge 4/(\\delta\\varepsilon^2)$。D 错：由大数定律，$\\hat{p}$ 随 $n$ 增大越来越集中在 $p = \\pi/4 < 0.9$ 附近，比例超过 0.9 的概率反而越来越小。出处：HW 12 第 3 题官方解答。"
+ },
+ {
+  "id": "q4",
+  "title": "马尔可夫不等式何时取等",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "要使马尔可夫不等式 $\\mathbb{P}[X \\ge k] \\le \\frac{\\mathbb{E}[X]}{k}$ 取等（两边相等），可以取怎样的非负离散随机变量 $X$？（改编自 HW 12 第 4 题(a)）",
+  "options": [
+   "$X$ 以概率 $1-p$ 取 $0$、以概率 $p$ 取 $k$（$0 < p \\le 1$），此时 $\\mathbb{P}[X \\ge k] = p = \\frac{\\mathbb{E}[X]}{k}$，不等式是紧的",
+   "$X$ 服从泊松分布",
+   "$X$ 在 $[0, k]$ 上均匀分布",
+   "任何非负随机变量 $X$ 都能使马尔可夫不等式取等"
+  ],
+  "answer": 0,
+  "explain": "在证明 $\\mathbb{E}[X] = \\sum a\\,\\mathbb{P}[X=a] \\ge \\sum_{a \\ge k} a\\,\\mathbb{P}[X=a] \\ge k\\,\\mathbb{P}[X \\ge k]$ 中，两处放缩要取等，分别要求 $X$ 在 $(0, k)$ 内不落概率、在 $(k, \\infty)$ 内不落概率，即 $X$ 只能取 $0$ 和 $k$ 两个值。取 $\\mathbb{P}[X = k] = p$，则 $\\mathbb{E}[X] = kp$，马尔可夫给出 $\\mathbb{P}[X \\ge k] \\le kp/k = p$，恰为精确值。B、C、D 均不满足这一条件。出处：HW 12 第 4 题(a) 官方解答。"
+ }
+]

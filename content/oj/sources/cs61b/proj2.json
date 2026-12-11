@@ -1,0 +1,37 @@
+{
+ "title": "小项目 2：ArrayDeque61B",
+ "intro": "官方 sp26 的小项目 2 是实现泛型循环数组双端队列 `ArrayDeque61B<T>`，并（按 sp24 的官方 spec）实现它的子类 `MaxArrayDeque61B<T>`。\n\n**判题测试的来源（如实说明）**：sp26 官方骨架里自带的本地测试 `tests/ArrayDeque61BTest.java` 是**全注释的空模板**——官方的真判分在 Gradescope，测试不公开。按平台 2026-12-06 的决定，站内回退使用 **sp24 学期官方公开的真测试**判题：\n\n- `ArrayDeque61BPreconditionTest`（sp24 proj1b）：官方结构检查，1 个用例——除基本类型和 `Object[]`（底层数组）外不允许有其他字段；\n- `MaxArrayDeque61BTest`（sp24 proj1c）：**官方功能测试**，1 个用例——实际调用 `addFirst` 再取 `max()`，功能写错会判错。\n\n功能覆盖面有限，请同时对照官方 sp26 模板里的说明自查 `addFirst`/`addLast`/`removeFirst`/`removeLast`/`toList`。站内按官方要求提供最小桩 `src/ArrayDeque61B.java` 和 `src/MaxArrayDeque61B.java`（标注「站内脚手架」）。",
+ "problems": [
+  {
+   "id": "array-deque",
+   "title": "实现 ArrayDeque61B",
+   "titleEn": "ArrayDeque61B",
+   "statement": "按官方 sp26 项目说明实现 `src/ArrayDeque61B.java`：一个泛型循环数组双端队列，实现 `Deque61B<T>` 接口（含 `getFirst`、`getLast`）。官方硬性要求：\n\n- 必须是**泛型**类，一个类型参数；\n- 底层用一个**循环数组**（官方建议 `Object[]` 存元素、取出时转型 `T`），加、删操作不能触发整个数组的逐个搬移（`System.arraycopy` 扩容除外）；\n- 除基本类型和 `Object[]` 之外**不允许有其他字段**（这条就是 sp24 官方 `ArrayDeque61BPreconditionTest` 检查的内容，站内判题会跑它）；\n- 数组从**容量 8** 起步，使用率低于 25% 时**减半**到不低于 16，保证内存紧凑（官方原文对这两条有具体规定：*starting size of your array should be 8… usage factor should always be at least 25%… shrink to half when… but not below 16*）；\n- 越界的 `get` 返回 `null`；空表的 `remove`/`getFirst`/`getLast` 返回 `null`。\n\n**站内判题覆盖的如实说明**：官方公开的这条结构测试**查不出「完全没实现」**——只要字段合法就能通过（连全空类都过）。功能正确性由**下一题 `max-array-deque` 的官方功能测试连带检验**（它真实调用 `addFirst` 再验 `max()`），请把两题一起做完再看成绩；其余操作（`addLast`、`remove`、`toList`）请对照官方 sp26 模板文件里注释的示例断言自查。官方原文：*In this project, you will create a package and class implementing a double-ended queue… ArrayDeque61B must be implemented with a resizable circular array.*",
+   "statementEn": "Following the official sp26 project spec, implement `src/ArrayDeque61B.java`: a generic circular-array double-ended queue implementing the `Deque61B<T>` interface (including `getFirst` and `getLast`). Official hard requirements:\n\n- it must be a **generic** class with one type parameter;\n- the underlying structure is a **circular array** (the officials suggest storing elements in an `Object[]` and casting to `T` on retrieval); add and remove operations must not shift the whole array element by element (`System.arraycopy` when resizing is excepted);\n- besides primitives and `Object[]`, **no other fields are allowed** (this is exactly what the official sp24 `ArrayDeque61BPreconditionTest` checks, and the in-station judging runs it);\n- the array starts at **capacity 8**; when the usage factor drops below 25% it is **halved**, never below 16, to keep memory usage compact (the official text spells out both rules: *starting size of your array should be 8… usage factor should always be at least 25%… shrink to half when… but not below 16*);\n- out-of-bounds `get` returns `null`; `remove`/`getFirst`/`getLast` on an empty deque return `null`.\n\n**What the in-station judging covers, stated honestly**: the official public structural test **cannot detect a completely unimplemented submission** — any legal set of fields passes it (even a wholly empty class passes). Functional correctness is checked **in passing by the official functional test of the next problem, `max-array-deque`** (it really calls `addFirst` and then verifies `max()`), so finish both problems before reading your result; for the remaining operations (`addLast`, `remove`, `toList`), self-check against the commented example assertions in the official sp26 template file. Official text: *In this project, you will create a package and class implementing a double-ended queue… ArrayDeque61B must be implemented with a resizable circular array.*",
+   "hints": [
+    "结构先行：字段只用 `T[] items`（或 `Object[] items`）、`int size`，再加两个 `int` 记下一个一个位置（nextFirst、nextLast）。这样官方结构测试直接通过。",
+    "循环下标：加在头是 `nextFirst = (nextFirst - 1 + capacity) % capacity` 再放元素；删在头对称地取 `nextFirst = (nextFirst + 1) % capacity`。空表初始化时让 nextFirst、nextFirst+1 夹着中间。",
+    "扩容：size == 容量时开两倍的新数组，从 nextFirst 开始把旧元素按顺序 System.arraycopy 过去（注意从中间绕回的顺序），再重置两个指针；缩容同理减半但容量不低于 16。"
+   ],
+   "knowledge": [
+    {"label": "第 8 讲：调整大小的数组与循环数组", "href": "/courses/cs61b/learn/lec08"},
+    {"label": "第 7 讲：DLList 与基础 AList", "href": "/courses/cs61b/learn/lec07"}
+   ]
+  },
+  {
+   "id": "max-array-deque",
+   "title": "实现 MaxArrayDeque61B",
+   "titleEn": "MaxArrayDeque61B",
+   "statement": "按 sp24 官方项目 1C 的说明（站内把它并入小项目 2），实现 `src/MaxArrayDeque61B.java`：`ArrayDeque61B<T>` 的子类，在双端队列之外支持「取当前最大元素」：\n\n- 构造函数 `MaxArrayDeque61B(Comparator<T> c)`：用给定的比较器创建；\n- `max()`：返回 deque 里**当前最大的元素**（用构造时的比较器），deque 为空返回 `null`；\n- `max(Comparator<T> c)`：用给定的比较器覆盖构造时的，其余同上。\n\n站内判题用的是 sp24 官方功能测试 `MaxArrayDeque61BTest`（真实调用 `addFirst` 后断言 `max()` 的结果），**这道题会实际检验你上一题 `ArrayDeque61B` 的 `addFirst` 是否正确**。官方原文（sp24 proj1c）：*MaxArrayDeque61B: a Deque with a max… implemented by adding a single max() method to your ArrayDeque61B.*",
+   "statementEn": "Following the sp24 official Project 1C spec (the station folds it into mini-project 2), implement `src/MaxArrayDeque61B.java`: a subclass of `ArrayDeque61B<T>` that, beyond the double-ended queue, supports \"get the current maximum element\":\n\n- the constructor `MaxArrayDeque61B(Comparator<T> c)`: creates the deque with the given comparator;\n- `max()`: returns the **current maximum element** of the deque (under the constructor's comparator), or `null` if the deque is empty;\n- `max(Comparator<T> c)`: uses the given comparator in place of the constructor's, otherwise the same.\n\nThe in-station judging uses the official sp24 functional test `MaxArrayDeque61BTest` (it really calls `addFirst` and then asserts the result of `max()`); **this problem also checks in practice whether the `addFirst` of your `ArrayDeque61B` from the previous problem is correct**. Official text (sp24 proj1c): *MaxArrayDeque61B: a Deque with a max… implemented by adding a single max() method to your ArrayDeque61B.*",
+   "hints": [
+    "子类只需要一个字段：`Comparator<T> cmp`（放在 MaxArrayDeque61B 里，不影响 ArrayDeque61B 的官方结构检查）。",
+    "max() 空表返回 null；否则从头到尾把元素过一遍，用 cmp.compare 保留最大者。遍历可以直接用你继承来的 toList()。",
+    "max(Comparator<T> c) 只是同一遍历换比较器；两个方法都用不到哨兵/指针细节——如果这里判错，先回去检查上一题 addFirst 有没有把元素放对位置。"
+   ],
+   "knowledge": [
+    {"label": "第 11 讲：子类型多态、Comparable 与 Comparator", "href": "/courses/cs61b/learn/lec11"}
+   ]
+  }
+ ]
+}

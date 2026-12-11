@@ -229,21 +229,6 @@ export const atcoder: Provider = {
   },
 };
 
-/* ---------- WakaTime：编辑器里写代码的时长（分钟） ---------- */
-export const wakatime: Provider = {
-  id: "wakatime",
-  label: "WakaTime",
-  unit: "分钟编程",
-  status: "pending",
-  category: "code",
-  coverage: "snapshot",
-  handleHint: "WakaTime 用户名（需公开统计）",
-  note: "官方 API 可以拿每日编程时长，但每个人要在编辑器装插件。先留位置，确定要用再接。",
-  async fetchDaily() {
-    throw new ProviderError("WakaTime 暂未接入");
-  },
-};
-
 /* ---------- 英语：墨墨背单词（官方开放 API，学员自己的令牌） ---------- */
 export const maimemo: Provider = {
   id: "maimemo",
@@ -343,7 +328,8 @@ export const duolingo: Provider = {
 };
 
 // Gitee、洛谷、扇贝没有可用的接口，2026-11 从列表里删掉了（以前也绑定不了，数据库里没有它们的记录）
-export const PROVIDERS: Provider[] = [github, leetcodeCn, leetcode, codeforces, atcoder, maimemo, bbdc, duolingo, wakatime];
+// WakaTime 2026-12-06 删掉（一直没接通；负责人定热力图以往协会仓库的提交为准，见 docs/workspace.md）
+export const PROVIDERS: Provider[] = [github, leetcodeCn, leetcode, codeforces, atcoder, maimemo, bbdc, duolingo];
 
 export function getProvider(id: string): Provider | undefined {
   return PROVIDERS.find((p) => p.id === id);

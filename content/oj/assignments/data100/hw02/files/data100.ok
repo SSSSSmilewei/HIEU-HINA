@@ -1,0 +1,8 @@
+{
+ "name": "Data 100 SQL sp25",
+ "src": [
+  "q1.sql",
+  "q2.sql",
+  "q3.sql"
+ ]
+}

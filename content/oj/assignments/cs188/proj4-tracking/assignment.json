@@ -1,0 +1,470 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs188",
+ "id": "proj4-tracking",
+ "title": "项目 4：贝叶斯网络与 HMM 捉鬼",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj4/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS188（2026 春季），仅供协会内部学习交流；中文翻译 海纳协会",
+ "item": "proj4-tracking",
+ "repoDir": "tracking",
+ "intro": "官方项目 4（Project 4: Ghostbusters，UC Berkeley CS188 2026 春季）：贝叶斯网络 + 隐马尔可夫模型。吃豆人这回反过来**捉鬼**：鬼看不见，只能靠声呐的带噪距离读数定位，从单只静止的鬼一路追到成群乱窜的鬼。站内收全部 11 道官方判题题（q1–q11）；官方第 12 题「AI Usage Reflection」只在 Gradescope 填表，站内不收。\n\n**改哪三个文件**：`factorOperations.py`（第 2–3 题因子运算）、`inference.py`（第 1、4–7、9–11 题网络与推断）、`bustersAgents.py`（第 8 题贪心捉鬼）。其余文件一律只读。所有空都是 `*** YOUR CODE HERE ***`。\n\n**判题**：站内用官方 autograder 无头判题（`--no-graphics`），该题官方用例全部通过才算 AC。本地可以先跑 `python3 autograder.py -q qN --no-graphics`；官方两种用例——`DoubleInferenceAgentTest` 逐步对比你和参考实现的信念分布（吃豆人的动作已由官方剧本定死），`GameScoreTest` 让你的贪心智能体真下场赢棋。\n\n**提醒**：官方页面把第 5 题拆成 5a（`DiscreteDistribution` 类，不计分）与 5b（观测概率，2 分），站内 q5 一题覆盖两者：判题直接查观测概率，`normalize`/`sample` 由后续题的粒子滤波间接检查。",
+ "problems": [
+  {
+   "id": "q1",
+   "title": "问题 1：贝叶斯网络结构",
+   "titleEn": "Question 1: Bayes Net Structure",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "在 `inference.py` 的 `constructBayesNet` 里构造一个**空**贝叶斯网络（只有变量、取值域和边，概率表由官方代码另行填入）。简化的捉鬼世界按官方图 1 的结构生成：\n\n- 变量：`Pacman`、`Ghost0`、`Ghost1`、`Observation0`、`Observation1`（常量已在函数里给出）；\n- 边（共 4 条有向边）：`Pacman → Observation0`、`Ghost0 → Observation0`、`Pacman → Observation1`、`Ghost1 → Observation1`（吃豆人和两只鬼各自决定对应的声呐观测）；\n- 取值域：吃豆人与鬼**忽略墙**、可以站在网格任何位置——把所有位置元组 `(x, y)`（0 起索引）都放进取值域；观测是非负的「到鬼曼哈顿距离加噪声」，噪声最多 `MAX_NOISE = 7`，所以观测取值域是 `0` 到 `最大可能距离 + 7` 的所有整数。\n\n判题把你的网络和官方网络比**图结构**与**每个变量的取值域**。本地验证：`python3 autograder.py -q q1 --no-graphics`。",
+   "statementEn": "Implement the `constructBayesNet` function in `inference.py`. It constructs an empty Bayes Net with the structure described in Figure 1 of the project description (variables: `Pacman`, `Ghost0`, `Ghost1`, `Observation0`, `Observation1`; 4 directed edges: `Pacman -> Observation0`, `Ghost0 -> Observation0`, `Pacman -> Observation1`, `Ghost1 -> Observation1`). A Bayes Net is incomplete without the actual probabilities, but factors are defined and assigned by staff code separately; you don't need to worry about it. The simplified ghost hunting world is generated according to the given Bayes net: add variables and edges based on the structure above; Pacman and the two ghosts can be anywhere in the grid (we ignore walls for this) — add all possible position tuples for these; observations here are non-negative, equal to Manhattan distances of Pacman to ghosts +/- noise (within MAX_NOISE). Reading `printStarterBayesNet` in `bayesNet.py` can be helpful for doing this question.\n\nGrading: run `python autograder.py -q q1`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "constructBayesNet"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q1"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "边只有 4 条：Pacman、Ghost0、Ghost1 都不依赖别的变量，两个 Observation 各自被「Pacman + 对应的鬼」指着。",
+    "位置取值域 = 所有 (x, y) 元组，x 取 0..X_RANGE-1、y 取 0..Y_RANGE-1（X_RANGE/Y_RANGE 是墙的宽高）；别管墙，每个格子都要。",
+    "观测取值域是 range(X_RANGE + Y_RANGE - 1 + MAX_NOISE) 的整数（最大曼哈顿距离 + 噪声上限）。变量名必须用函数里给的常量 PAC/GHOST0/…。"
+   ],
+   "knowledge": [
+    {
+     "label": "6.6 贝叶斯网络中的精确推理",
+     "href": "/courses/cs188/learn/tb-6-6"
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "问题 2：连接因子",
+   "titleEn": "Question 2: Join Factors",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "实现 `factorOperations.py` 的 `joinFactors`：输入一组因子（Factor），返回一个新因子，其概率表是各输入因子**对应行相乘**。\n\njoinFactors 就是乘法规则的推广：`join(P(X|Y), P(Y)) = P(X,Y)`。注意：\n\n- 不要假设输入是概率表——行和可以不是 1，照样乘；\n- 你的 `joinFactors` 必须**返回新因子**；\n- 因子带的 `variableDomainsDict` 来自同一个贝叶斯网络，可以假设所有输入因子的这张表相同；\n- 乘积里哪些变量是无条件的、哪些是条件的？想清楚再动手。\n\n几个官方例子：\n\n```\njoinFactors(P(X|Y), P(Y))                 = P(X,Y)\njoinFactors(P(V,W|X,Y,Z), P(X,Y|Z))       = P(V,W,X,Y|Z)\njoinFactors(P(X|Y,Z), P(Y))                = P(X,Y|Z)\njoinFactors(P(V|W), P(X|Y), P(Z))          = P(V,X,Z|W,Y)\n```\n\n本地验证：`python3 autograder.py -q q2 --no-graphics`（想只看第一个用例：`-t test_cases/q2/1-product-rule`）。",
+   "statementEn": "Implement the `joinFactors` function in `factorOperations.py`. It takes in a list of Factors and returns a new Factor whose probability entries are the product of the corresponding rows of the input Factors.\n\njoinFactors can be used as the product rule, for example, if we have a factor of the form P(X|Y) and another factor of the form P(Y), then joining these factors will yield P(X,Y). So, joinFactors allows us to incorporate probabilities for conditioned variables (in this case, Y). However, you should not assume that joinFactors is called on probability tables - it is possible to call joinFactors on Factors whose rows do not sum to 1.\n\nHints and observations: your joinFactors should return a new Factor. Examples:\n\n    joinFactors(P(X|Y), P(Y)) = P(X,Y)\n    joinFactors(P(V,W|X,Y,Z), P(X,Y|Z)) = P(V,W,X,Y|Z)\n    joinFactors(P(X|Y,Z), P(Y)) = P(X,Y|Z)\n    joinFactors(P(V|W), P(X|Y), P(Z)) = P(V,X,Z|W,Y)\n\nFor a general joinFactors operation, which variables are unconditioned in the returned Factor? Which variables are conditioned? Factors store a variableDomainsDict, which maps each variable to a list of values that it can take on (its domain). A Factor gets its variableDomainsDict from the BayesNet from which it was instantiated. For this problem, you may assume that all the input Factors have come from the same BayesNet, and so their variableDomainsDicts are all the same.\n\nGrading: run `python autograder.py -q q2`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "factorOperations.py",
+    "symbol": "joinFactors"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q2"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "新因子的无条件变量 = 所有输入因子的无条件变量之并；条件变量 = 其余涉及变量（某变量已在无条件集合里就不能再当条件变量）。",
+    "用 getAllPossibleAssignmentDicts 遍历新因子的每一行；每行概率 = 各输入因子在同一赋值下的 getProbability 连乘（getProbability 能接受多余变量的赋值字典）。",
+    "测试会拿 dict.values() 传进来，别用 factors[0] 这样的下标——先循环一遍取 variableDomainsDict。"
+   ],
+   "knowledge": [
+    {
+     "label": "6.6 贝叶斯网络中的精确推理",
+     "href": "/courses/cs188/learn/tb-6-6"
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "问题 3：消元（还不是捉鬼）",
+   "titleEn": "Question 3: Eliminate (not ghosts yet)",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "实现 `factorOperations.py` 的 `eliminate`：输入一个因子和要消去的变量，返回一个**不含该变量的新因子**——把输入表中「只有该变量取值不同」的行加总。\n\n`eliminate` 用来从概率表里边缘化掉一个变量：\n\n```\neliminate(P(X,Y|Z), Y) = P(X|Z)\neliminate(P(X,Y|Z), X) = P(Y|Z)\n```\n\n注意：\n\n- 必须返回**新因子**；\n- 想清楚消元后哪些变量是无条件、哪些是条件的；\n- 因子保存的是整个网络的 `variableDomainsDict`（不只是自己用到的变量）——返回的因子应当沿用输入因子的这张表。\n\n本地验证：`python3 autograder.py -q q3 --no-graphics`（单个用例：`-t test_cases/q3/1-simple-eliminate`）。",
+   "statementEn": "Implement the `eliminate` function in `factorOperations.py`. It takes a Factor and a variable to eliminate and returns a new Factor that does not contain that variable. This corresponds to summing all of the entries in the Factor which only differ in the value of the variable being eliminated.\n\nYour eliminate should return a new Factor. eliminate can be used to marginalize variables from probability tables:\n\n    eliminate(P(X,Y|Z), Y) = P(X|Z)\n    eliminate(P(X,Y|Z), X) = P(Y|Z)\n\nRemember that Factors store the variableDomainsDict of the original BayesNet, and not only the unconditioned and conditioned variables that they use. As a result, the returned Factor should have the same variableDomainsDict as the input Factor.\n\nGrading: run `python autograder.py -q q3`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "factorOperations.py",
+    "symbol": "eliminate"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q3"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "新因子的无条件变量 = 输入减去被消元变量；条件变量原样保留。",
+    "对每个新赋值字典，把被消元变量在其取值域里逐个代进去，从输入因子 getProbability 加总，setProbability 写进新因子。",
+    "写之前想清楚：新因子某行的和 = 所有「只在被消元变量上不同」的输入行之和。"
+   ],
+   "knowledge": [
+    {
+     "label": "6.6 贝叶斯网络中的精确推理",
+     "href": "/courses/cs188/learn/tb-6-6"
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "问题 4：变量消元",
+   "titleEn": "Question 4: Variable Elimination",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "statement": "实现 `inference.py` 的 `inferenceByVariableElimination`：给定贝叶斯网络、查询变量和证据，回答概率查询，返回 `P(查询变量 | 证据)`。\n\n按官方要求用**交替进行**的消元法：按 `eliminationOrder` 的顺序，对每个要消去的变量，先 join 所有含它的因子、再把它消去——而不是像 `inferenceByEnumeration`（同文件里有参考实现）那样先把所有变量全 join 完再统一消。为了让判题认出你做的是交替消元，**必须**用 `joinFactorsByVariable` 来做每次 join。\n\n两个关键点：\n\n- **特殊情形**：如果一次 join 出来的因子只有一个无条件变量，不要消去它，直接丢弃这个因子（消元结果恒为常数 1，不是合法因子）；\n- 输出因子的概率和应为 1（真正条件在证据上的条件概率），最后用 `normalize` 处理。\n\n本地验证：`python3 autograder.py -q q4 --no-graphics`（单个用例：`-t test_cases/q4/1-disconnected-eliminate`）。",
+   "statementEn": "Implement the `inferenceByVariableElimination` function in `inference.py`. It answers a probabilistic query, which is represented using a BayesNet, a list of query variables, and the evidence.\n\nThe algorithm should iterate over hidden variables in elimination order, performing joining over and eliminating that variable, until only the query and evidence variables remain. The sum of the probabilities in your output factor should sum to 1 (so that it is a true conditional probability, conditioned on the evidence). Look at the `inferenceByEnumeration` function in `inference.py` for an example of how to use the desired functions. (Reminder: Inference by enumeration first joins over all the variables and then eliminates all the hidden variables. In contrast, variable elimination interleaves join and eliminate by iterating over all the hidden variables and performing a join and eliminate on a single hidden variable before moving on to the next hidden variable.)\n\nYou need to use `joinFactorsByVariable` to join all of the factors that contain a variable in order for the autograder to recognize that you performed the correct interleaving of joins and eliminates. If a factor that you are about to eliminate a variable from has only one unconditioned variable, you should not eliminate it and instead just discard the factor. This is since the result of the eliminate would be 1 (you marginalize all of the unconditioned variables), but it is not a valid factor. Useful functions: `BayesNet.getAllCPTsWithEvidence`, `normalize`, `eliminate`, `joinFactorsByVariable`, `joinFactors`.\n\nGrading: run `python autograder.py -q q4`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "inferenceByVariableElimination"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q4"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "先把 getAllCPTsWithEvidence(evidenceDict) 拿到的因子列表作为起点，按 eliminationOrder 逐个变量处理。",
+    "每个变量：joinFactorsByVariable(list, v) 返回 (剩下的因子, join 出的因子)；join 出的因子若只有一个无条件变量就丢弃，否则 eliminate 后放回列表。",
+    "全部消完用 joinFactors 把剩余因子合并，再 normalize 返回（和为 1 才是条件概率）。"
+   ],
+   "knowledge": [
+    {
+     "label": "6.6 贝叶斯网络中的精确推理",
+     "href": "/courses/cs188/learn/tb-6-6"
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "问题 5：分布类与观测概率",
+   "titleEn": "Question 5: DiscreteDistribution & Observation Probability",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "这题填两个部分（对应官方 5a 与 5b）。\n\n**5a（官方不计分，但后面全靠它）：`DiscreteDistribution` 类**（`inference.py`）。它是 Python 字典的扩展：键是离散元素、值是（正比于）分配给该元素的信念或权重。补上两个方法：\n\n- `normalize()`：把分布归一化成和为 1，比例不变；空分布或全 0 分布**什么都不做**；原地修改、不返回新分布（用 `total()` 求和）。\n- `sample()`：按权重比例抽一个键返回。假设分布非空且不全为 0；不要求事先归一化。`random.random()` 会有用。\n\n时间步一多，图就大得没法再做变量消元——本题之后的部分改用 HMM 的前向算法（精确推理）和粒子滤波（近似推理），它们都要用这个分布类。\n\n**5b（2 分）：观测概率 `getObservationProb`**（`InferenceModule` 基类）。返回 `P(noisyDistance | pacmanPosition, ghostPosition)`：声呐读数是真实距离的带噪版本，`busters.getObservationProbability(noisyDistance, trueDistance)` 给出传感器模型 `P(noisyDistance | trueDistance)`，`manhattanDistance` 求两点距离。\n\n**监狱特殊情形**：抓住的鬼会被关进监狱位置，此时传感器**必然**读 `None`，也只读 `None`（observation = None 当且仅当鬼在监狱）。鬼在监狱时，读 None 的概率是 1、其他是 0；反过来，读数是 None 而鬼不在监狱，概率是 0。\n\n站内判题这题只直接查 `getObservationProb`（官方用 8 组调用对比数值）；`normalize`/`sample` 由后面的题间接检查。本地验证：`python3 autograder.py -q q5 --no-graphics`。",
+   "statementEn": "This problem fills in two parts of the project (official questions 5a and 5b).\n\nPart 5a — the `DiscreteDistribution` class in `inference.py` (worth no points officially, but crucial for later questions). This class is an extension of the built-in Python dictionary class, where the keys are the different discrete elements of our distribution, and the corresponding values are proportional to the belief or weight that the distribution assigns to that element. Fill in:\n\n- `normalize`: normalizes the values in the distribution to sum to one, but keeps the proportions of the values the same. Use the `total` method to find the sum of the values in the distribution. For an empty distribution or a distribution where all of the values are zero, do nothing. Note that this method modifies the distribution directly, rather than returning a new distribution.\n- `sample`: draws a sample from the distribution, where the probability that a key is sampled is proportional to its corresponding value. Assume that the distribution is not empty, and not all of the values are zero. Note that the distribution does not necessarily have to be normalized prior to calling this method. You may find Python's built-in `random.random()` function useful.\n\nUnfortunately, having timesteps will grow our graph far too much for variable elimination to be viable. Instead, we will use the Forward Algorithm for HMM's for exact inference, and Particle Filtering for even faster but approximate inference.\n\nPart 5b — `getObservationProb` in the `InferenceModule` base class in `inference.py` (2 points). This method takes in an observation (a noisy reading of the distance to the ghost), Pacman's position, the ghost's position, and the position of the ghost's jail, and returns the probability of the noisy distance reading given Pacman's position and the ghost's position, P(noisyDistance | pacmanPosition, ghostPosition). The distance sensor has a probability distribution over distance readings given the true distance from Pacman to the ghost, modeled by `busters.getObservationProbability(noisyDistance, trueDistance)`, which returns P(noisyDistance | trueDistance); use it together with the provided `manhattanDistance` function. Handle the special case of jail: when we capture a ghost and send it to the jail location, our distance sensor deterministically returns None, and nothing else (observation = None if and only if ghost is in jail). If the ghost's position is the jail position, then the observation is None with probability 1, and everything else with probability 0.\n\nThe site's autograder for this question checks `getObservationProb` directly (the official test compares 8 calls); `normalize`/`sample` are exercised by the later questions. Run `python autograder.py -q q5`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "getObservationProb"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q5"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "normalize：total()==0 就直接 return，否则每个键值除以总和；别建新字典，原地改。",
+    "sample：pick = random.random() * total；按插入顺序累加权重，落到哪段就返回哪个键。",
+    "getObservationProb 先处理监狱：观测 None 与鬼在监狱是「当且仅当」——四种组合想全（None+监狱=1、None+非监狱=0、非 None+监狱=0、其余走传感器模型）。"
+   ],
+   "knowledge": [
+    {
+     "label": "6.7 近似推理：采样",
+     "href": "/courses/cs188/learn/tb-6-7"
+    },
+    {
+     "label": "8.2 隐马尔可夫模型",
+     "href": "/courses/cs188/learn/tb-8-2"
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "title": "问题 6：精确推理——观测",
+   "titleEn": "Question 6: Exact Inference Observation",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "实现 `inference.py` 里 `ExactInference` 类的 `observeUpdate`：收到一次声呐读数后，正确更新对鬼位置的信念分布。你在实现**观测证据的在线信念更新**。\n\n- 信念存在 `self.beliefs`（`DiscreteDistribution`），表示鬼在各地的概率；\n- 更新要遍历 `self.allPositions`（所有合法位置 + 监狱位置）；\n- 用上一题的 `self.getObservationProb(noisyDistance, pacmanPosition, ghostPosition, jailPosition)`；吃豆人位置 `gameState.getPacmanPosition()`，监狱位置 `self.getJailPosition()`；\n- 每个跟踪一只鬼的推理模块是独立的——打印观测时只会看到一个数，即使场上有多只鬼。\n\n先在纸上写下你要解的推断公式再动手。骨架在代码块后自动调用 `self.beliefs.normalize()`，你只管按公式更新。显示时亮色代表高信念、暗色代表低信念；多看几步证据，那团信念云应当慢慢收拢。\n\n本地验证：`python3 autograder.py -q q6 --no-graphics`。",
+   "statementEn": "Implement the `observeUpdate` method in the `ExactInference` class of `inference.py` to correctly update the agent's belief distribution over ghost positions given an observation from Pacman's sensors. You are implementing the online belief update for observing new evidence. The `observeUpdate` method should update the belief at every position on the map after receiving a sensor reading. You should iterate your updates over the variable `self.allPositions` which includes all legal positions plus the special jail position. Beliefs represent the probability that the ghost is at a particular location, and are stored as a `DiscreteDistribution` object in a field called `self.beliefs`, which you should update.\n\nBefore typing any code, write down the equation of the inference problem you are trying to solve. You should use the function `self.getObservationProb` that you wrote in the last question, which returns the probability of an observation given Pacman's position, a potential ghost position, and the jail position. You can obtain Pacman's position using `gameState.getPacmanPosition()`, and the jail position using `self.getJailPosition()`. Note that your busters agents have a separate inference module for each ghost they are tracking - if you print an observation inside `observeUpdate`, you'll only see a single number even though there may be multiple ghosts on the board. The skeleton calls `self.beliefs.normalize()` after your code.\n\nTo run the autograder for this question: `python autograder.py -q q6`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "ExactInference.observeUpdate"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q6"
+    ]
+   },
+   "timeMs": 10000,
+   "hints": [
+    "公式：B'(pos) 正比于 B(pos) * P(obs | pos)。对 allPositions 里每个格子乘上观测概率即可。",
+    "吃豆人位置和监狱位置别忘了取；jail 也是一个位置，它的观测概率由第 5 题的监狱规则给出。",
+    "骨架会自动 normalize，你不用管归一化；显示上那团亮块会随证据增多越缩越紧。"
+   ],
+   "knowledge": [
+    {
+     "label": "8.2 隐马尔可夫模型",
+     "href": "/courses/cs188/learn/tb-8-2"
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "title": "问题 7：精确推理——时间流逝",
+   "titleEn": "Question 7: Exact Inference with Time Elapse",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "statement": "观测不是吃豆人唯一的情报：他还知道**鬼怎么动**——不穿墙、一步一格。如果连续多个读数都说鬼很近、突然来一个说很远的读数，多半是传感器抽风；对鬼运动方式的先验知识能压制这类坏读数的影响。\n\n实现 `inference.py` 里 `ExactInference` 的 `elapseTime`：时间过一步后更新对鬼位置的信念。对每个旧位置 `oldPos`，用\n\n```python\nnewPosDist = self.getPositionDistribution(gameState, oldPos)\n```\n\n拿到「上一步在 `oldPos` 的鬼这一步到每个新位置 `p` 的概率」（`self.allPositions` 里的每个 `p`）。这个调用**相当费时间**——如果超时，想想能不能减少调用次数。\n\n这题的用例**不会**用到你上一题的观测更新，两者分开测。测试里有时用随机走位的鬼，有时用偏爱往下走的 `GoSouthGhost`（哪个用例用哪种鬼，看 `.test` 文件）；无观测时，信念会随着时间聚到鬼更可能去的地方（比如棋盘下方）。\n\n先写下推断公式再写代码。本地验证：`python3 autograder.py -q q7 --no-graphics`。",
+   "statementEn": "In the previous question you implemented belief updates for Pacman based on his observations. Fortunately, Pacman's observations are not his only source of knowledge about where a ghost may be. Pacman also has knowledge about the ways that a ghost may move; namely, that the ghost can not move through a wall or more than one space in one time step. If Pacman receives many observations which indicate the ghost is very near, but then one which indicates the ghost is very far, the far reading is likely the result of a buggy sensor; Pacman's prior knowledge of how the ghost may move will decrease the impact of this reading.\n\nImplement the `elapseTime` method in `ExactInference`. The elapseTime step should update the belief at every position on the map after one time step elapsing. Your agent has access to the action distribution for the ghost through `self.getPositionDistribution`. In order to obtain the distribution over new positions for the ghost, given its previous position, use:\n\n    newPosDist = self.getPositionDistribution(gameState, oldPos)\n\nWhere oldPos refers to the previous ghost position. newPosDist is a `DiscreteDistribution` object, where for each position p in `self.allPositions`, newPosDist[p] is the probability that the ghost is at position p at time t+1, given that the ghost is at position oldPos at time t. Note that this call can be fairly expensive, so if your code is timing out, one thing to think about is whether or not you can reduce the number of calls to `self.getPositionDistribution`. Before typing any code, write down the equation of the inference problem you are trying to solve. In order to test your predict implementation separately from your update implementation, this question will not make use of your update implementation.\n\nSince Pacman is not observing the ghost's actions, these actions will not impact Pacman's beliefs. For the tests in this question we will sometimes use a ghost with random movements and other times we will use the GoSouthGhost. This ghost tends to move south, so over time, and without any observations, Pacman's belief distribution should begin to focus around the bottom of the board. To see which ghost is used for each test case you can look in the .test files.\n\nTo run the autograder for this question: `python autograder.py -q q7`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "ExactInference.elapseTime"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q7"
+    ]
+   },
+   "timeMs": 10000,
+   "hints": [
+    "公式：B'(newPos) = sum over oldPos of B(oldPos) * P(newPos | oldPos)。",
+    "self.beliefs[oldPos] 为 0 的格子可以跳过 getPositionDistribution——这是官方提示的省时点，不影响结果。",
+    "注意 P(newPos|oldPos) 是含吃豆人位置的（鬼可能撞上吃豆人被关监狱），直接用 getPositionDistribution 的返回值就好。"
+   ],
+   "knowledge": [
+    {
+     "label": "8.2 隐马尔可夫模型",
+     "href": "/courses/cs188/learn/tb-8-2"
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "title": "问题 8：精确推理完整测试",
+   "titleEn": "Question 8: Exact Inference Full Test",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "至此吃豆人既有先验运动知识又有观测能力，可以亲自下场抓鬼了：把 `observeUpdate`（第 6 题）和 `elapseTime`（第 7 题）合起来维护信念，再实现**贪心策略**选动作。实现 `bustersAgents.py` 里 `GreedyBustersAgent` 的 `chooseAction`：\n\n1. 对每个还没被抓的鬼，取其信念分布（`livingGhostPositionDistributions`）**最可能的位置**；\n2. 在合法动作里选一个，让**走完之后的位置**到「最近的那只鬼」的**迷宫距离**最小。\n\n工具：任意两点的迷宫距离用 `self.distancer.getDistance(pos1, pos2)`；动作的后继位置 `successorPosition = Actions.getSuccessor(position, action)`。写对了的话，`q8/3-gameScoreTest` 里你的吃豆人 10 局至少 8 局得分超过 700；判题也会直接检查你的推断是否正确，赢棋只是健全性检查。\n\n本地验证：`python3 autograder.py -q q8 --no-graphics`。",
+   "statementEn": "Now that Pacman knows how to use both his prior knowledge and his observations when figuring out where a ghost is, he is ready to hunt down ghosts on his own. We will use your `observeUpdate` and `elapseTime` implementations together to keep an updated belief distribution, and your simple greedy agent will choose an action based on the latest distributions at each time step. In the simple greedy strategy, Pacman assumes that each ghost is in its most likely position according to his beliefs, then moves toward the closest ghost.\n\nImplement the `chooseAction` method in `GreedyBustersAgent` in `bustersAgents.py`. Your agent should first find the most likely position of each remaining uncaptured ghost, then choose an action that minimizes the maze distance to the closest ghost. To find the maze distance between any two positions pos1 and pos2, use `self.distancer.getDistance(pos1, pos2)`. To find the successor position of a position after an action: `successorPosition = Actions.getSuccessor(position, action)`. You are provided `livingGhostPositionDistributions`, a list of `DiscreteDistribution` objects representing the position belief distributions for each of the ghosts that are still uncaptured.\n\nIf correctly implemented, your agent should win the game in q8/3-gameScoreTest with a score greater than 700 at least 8 out of 10 times. Note: the autograder will also check the correctness of your inference directly, but the outcome of games is a reasonable sanity check.\n\nTo run the autograder for this question: `python autograder.py -q q8`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "bustersAgents.py",
+    "symbol": "GreedyBustersAgent.chooseAction"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q8"
+    ]
+   },
+   "timeMs": 10000,
+   "hints": [
+    "livingGhostPositionDistributions 已经筛掉了被抓的鬼；对每个分布 argMax() 拿「最可能位置」。",
+    "对每个合法动作：Actions.getSuccessor 算后继位置，取它到各「最可能位置」的 min 迷宫距离。",
+    "选距离最小的动作返回；并列时任选。distancer.getDistance 是迷宫距离不是曼哈顿距离。"
+   ],
+   "knowledge": [
+    {
+     "label": "8.2 隐马尔可夫模型",
+     "href": "/courses/cs188/learn/tb-8-2"
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "title": "问题 9：近似推理——初始化与信念",
+   "titleEn": "Question 9: Approximate Inference Initialization and Beliefs",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "statement": "开始做近似推理：单只鬼的**粒子滤波**（`inference.py` 的 `ParticleFilter` 类）。一个粒子就是一个假想的鬼位置。实现两个方法：\n\n- `initializeUniformly(gameState)`：把 `self.numParticles` 个粒子**均匀**（不是随机）铺在合法位置 `self.legalPositions` 上，保证先验是均匀分布——想想模运算怎么用得上。**粒子必须存进列表** `self.particles`：存成字典之类的类型是错的，会报错。\n- `getBeliefDistribution()`：把粒子列表数一遍，转成归一化的 `DiscreteDistribution` 返回。\n\n判题（`1-ParticleInit`）检查初始信念是否均匀。本地验证：`python3 autograder.py -q q9 --no-graphics`。",
+   "statementEn": "Approximate inference is very trendy among ghost hunters this season. For the next few questions, you will implement a particle filtering algorithm for tracking a single ghost.\n\nFirst, implement the functions `initializeUniformly` and `getBeliefDistribution` in the `ParticleFilter` class in `inference.py`. A particle (sample) is a ghost position in this inference problem. Note that, for initialization, particles should be evenly (not randomly) distributed across legal positions in order to ensure a uniform prior. We recommend thinking about how the mod operator is useful for `initializeUniformly`. Note that the variable you store your particles in must be a list. A list is simply a collection of unweighted variables (positions in this case). Storing your particles as any other data type, such as a dictionary, is incorrect and will produce errors. The `getBeliefDistribution` method then takes the list of particles and converts it into a `DiscreteDistribution` object (this should be a normalized distribution).\n\nTo test your code and run the autograder for this question: `python autograder.py -q q9`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "ParticleFilter.initializeUniformly"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q9"
+    ]
+   },
+   "timeMs": 5000,
+   "hints": [
+    "均匀铺法：第 i 个粒子放 legalPositions[i % len(legalPositions)]，粒子数不整除位置数也没关系。",
+    "self.particles 必须是 list；getBeliefDistribution 数粒子出现次数成 DiscreteDistribution。",
+    "返回前 normalize；判题用例 checkUniform 检查初始信念是不是均匀的。"
+   ],
+   "knowledge": [
+    {
+     "label": "8.4 粒子滤波",
+     "href": "/courses/cs188/learn/tb-8-4"
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "title": "问题 10：近似推理——观测",
+   "titleEn": "Question 10: Approximate Inference Observation",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "实现 `ParticleFilter` 的 `observeUpdate`：收到声呐读数后更新粒子。做法：先给每个粒子算权重——粒子位置处的观测概率（用 `self.getObservationProb`，吃豆人位置 `gameState.getPacmanPosition()`、监狱位置 `self.getJailPosition()`）——构成一个权重分布；然后**从权重分布里重采样**出同样数量的新粒子（`DiscreteDistribution.sample()` 会有用）。\n\n**必须处理的特殊情形**：所有粒子权重全为 0 时，重新均匀初始化——直接调用 `initializeUniformly(gameState)`（`DiscreteDistribution.total()` 会有用）。\n\n判题包含 5 个逐步对比分布的用例、1 个专测「全零权重」的用例和 1 个真正下场赢棋的用例。本地验证：`python3 autograder.py -q q10 --no-graphics`。",
+   "statementEn": "Next, we will implement the `observeUpdate` method in the `ParticleFilter` class in `inference.py`. This method constructs a weight distribution over `self.particles` where the weight of a particle is the probability of the observation given Pacman's position and that particle location. Then, we resample from this weighted distribution to construct our new list of particles.\n\nYou should again use the function `self.getObservationProb` to find the probability of an observation given Pacman's position, a potential ghost position, and the jail position. The `sample` method of the `DiscreteDistribution` class will also be useful. As a reminder, you can obtain Pacman's position using `gameState.getPacmanPosition()`, and the jail position using `self.getJailPosition()`.\n\nThere is one special case that a correct implementation must handle. When all particles receive zero weight, the list of particles should be reinitialized by calling `initializeUniformly`. The `total` method of the `DiscreteDistribution` may be useful.\n\nTo run the autograder for this question: `python autograder.py -q q10`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "ParticleFilter.observeUpdate"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q10"
+    ]
+   },
+   "timeMs": 10000,
+   "hints": [
+    "权重分布：weights[particle] += getObservationProb(...)，同一位置的粒子权重累加。",
+    "全零检查：weights.total() == 0 时调用 self.initializeUniformly(gameState) 后 return。",
+    "否则按 numParticles 次 weights.sample() 生成新列表。官方用例 5-ParticleUpdate 专门卡全零重置这条路。"
+   ],
+   "knowledge": [
+    {
+     "label": "8.4 粒子滤波",
+     "href": "/courses/cs188/learn/tb-8-4"
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "title": "问题 11：近似推理——时间流逝",
+   "titleEn": "Question 11: Approximate Inference with Time Elapse",
+   "kind": "project",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "statement": "实现 `ParticleFilter` 的 `elapseTime`：给每个粒子按鬼的运动模型**采一步样**，得到新的粒子列表，存回 `self.particles`。对每个旧位置 `oldPos` 照旧用\n\n```python\nnewPosDist = self.getPositionDistribution(gameState, oldPos)\n```\n\n拿到后继分布，再用 `DiscreteDistribution.sample()` 采样。写好了应该能和精确推断几乎一样稳地跟踪鬼。\n\n判题既**单独**测 `elapseTime`，也测它和观测合起来的完整粒子滤波（5 个分布对比用例 + 1 个赢棋用例）。\n\n**性能提示**（官方也提醒这题最慢）：同一个位置往往有几百上千个粒子，`getPositionDistribution` 的结果可以按位置缓存，重复用——它本身不消耗随机数，缓存不会改变采样序列。官方说这题可能要跑几分钟；站内实测参考解在数秒内完成，但自己实现时仍建议一上来就做缓存。\n\n本地验证：`python3 autograder.py -q q11 --no-graphics`。",
+   "statementEn": "Implement the `elapseTime` function in the `ParticleFilter` class in `inference.py`. This function should construct a new list of particles that corresponds to each existing particle in `self.particles` advancing a time step, and then assign this new list back to `self.particles`. When complete, you should be able to track ghosts nearly as effectively as with exact inference.\n\nNote that in this question, we will test both the `elapseTime` function in isolation, as well as the full implementation of the particle filter combining `elapseTime` and `observe`. As in the `elapseTime` method of the `ExactInference` class, you should use:\n\n    newPosDist = self.getPositionDistribution(gameState, oldPos)\n\nThis line of code obtains the distribution over new positions for the ghost, given its previous position (oldPos). The `sample` method of the `DiscreteDistribution` class will also be useful.\n\nPerformance hint (the official notes warn this test may take several minutes): many particles usually share a position, so cache `getPositionDistribution` results per position — the call itself consumes no random numbers, so caching does not change the sampling sequence. The reference solution finishes in seconds, but caching is still recommended from the start.\n\nTo run the autograder for this question: `python autograder.py -q q11`.",
+   "editable": [
+    "bustersAgents.py",
+    "factorOperations.py",
+    "inference.py"
+   ],
+   "focus": {
+    "file": "inference.py",
+    "symbol": "ParticleFilter.elapseTime"
+   },
+   "tests": {
+    "kind": "otest",
+    "command": [
+     "/usr/bin/python3",
+     "hiana_runner.py",
+     "q11"
+    ]
+   },
+   "timeMs": 10000,
+   "hints": [
+    "每个粒子独立采样一步：newPosDist = getPositionDistribution(gameState, oldPos)，newPosDist.sample() 进新列表。",
+    "缓存：cache = {}，同一 oldPos 不重复调 getPositionDistribution——几百个粒子常常共享少数位置。",
+    "写完先单独测（判题把 elapseTime 和完整滤波分开测），再看赢棋用例：信念跟准了，GreedyBustersAgent 就能赢。"
+   ],
+   "knowledge": [
+    {
+     "label": "8.4 粒子滤波",
+     "href": "/courses/cs188/learn/tb-8-4"
+    }
+   ]
+  }
+ ]
+}

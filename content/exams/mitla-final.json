@@ -1,0 +1,399 @@
+{
+  "format": "hiana-exam@1",
+  "id": "mitla-final",
+  "course": "mitla",
+  "item": "final-ex",
+  "title": "结课测验（改编自 MIT 18.06SC 期末考试）",
+  "source": "MIT OpenCourseWare 18.06SC 期末考试（Final Exam，2011 秋季）",
+  "license": "题目 © MIT OpenCourseWare（Gilbert Strang），CC BY-NC-SA 4.0；中文改编 海纳协会，同协议",
+  "minutes": 180,
+  "pass": 0.7,
+  "certificate": true,
+  "intro": "范围：整门课程（消元、LU、四个基本子空间、正交与投影、最小二乘、行列式、特征值与对角化、对称与正定矩阵、SVD）。\n\n- 限时 180 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 达到 70% 及格线后，可获得协会的结课凭证。\n- 改编说明：原卷为 18.06SC 期末考试（9 道大题、3 小时、满分 100 分），本卷把每道大题改编成可直接判分的选择、多选与填空题，考点与原卷一致；原卷全文见课程页「期末考试」条目。",
+  "sections": [
+    {
+      "title": "第 1 大题：四个基本子空间（11 分）",
+      "intro": "设 $A$ 是 $3 \\times 4$ 矩阵，$Ax = 0$ 恰好有 2 个特解：\n\n$$x_1 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\qquad x_2 = \\begin{bmatrix} -2 \\\\ -1 \\\\ 0 \\\\ 1 \\end{bmatrix}.$$",
+      "questions": [
+        {
+          "id": "q1a",
+          "type": "choice",
+          "points": 5,
+          "prompt": "$A$ 的行最简形 $R = \\operatorname{rref}(A)$ 是下列哪一个？\n\n$$\\text{甲} = \\begin{bmatrix} 1 & 0 & -1 & 2 \\\\ 0 & 1 & -1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\quad \\text{乙} = \\begin{bmatrix} 1 & 0 & -1 & 2 \\\\ 0 & 1 & -1 & 1 \\\\ 0 & 0 & 1 & 0 \\end{bmatrix} \\quad \\text{丙} = \\begin{bmatrix} 1 & 1 & 0 & -2 \\\\ 0 & 0 & 1 & -1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\quad \\text{丁} = \\begin{bmatrix} 1 & 0 & 0 & -1 \\\\ 0 & 1 & 0 & -1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$",
+          "choices": [
+            "甲",
+            "乙",
+            "丙",
+            "丁"
+          ],
+          "answer": 0,
+          "explain": "两个特解说明有 2 个自由变量（第 3、4 个），秩 $r = 2$。令自由变量为 $(1, 0)$ 和 $(0, 1)$，特解里主变量的分量就是 $R$ 对应分量的相反数：$x_1$ 的主变量 $(1, 1)$ 给出第 3 列 $(-1, -1)$，$x_2$ 的主变量 $(-2, -1)$ 给出第 4 列 $(2, 1)$，所以 $R = \\begin{bmatrix} 1 & 0 & -1 & 2 \\\\ 0 & 1 & -1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$（可验证 $Rx_1 = Rx_2 = 0$）。乙、丁有 3 个主元，与 2 个特解矛盾；丙的自由变量在第 2、4 位，与特解形状不符。"
+        },
+        {
+          "id": "q1b",
+          "type": "multi",
+          "points": 6,
+          "prompt": "关于 $A$ 的四个基本子空间，下列说法**正确**的有哪些？",
+          "choices": [
+            "$\\dim N(A) = 2$，特解 $x_1$、$x_2$ 就是一组基",
+            "$\\dim C(A^T) = 2$，$R$ 的前两行就是一组基",
+            "$\\dim N(A^T) = m - r = 1$",
+            "$\\dim C(A) = 3$"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explain": "$\\dim N(A) = n - r = 2$，$\\dim C(A) = \\dim C(A^T) = r = 2$（不是 3），$\\dim N(A^T) = m - r = 1$。行空间与零空间互为正交补；$C(A^T) = C(R^T)$，所以 $R$ 的前两行（仅有的非零行）是一组基。"
+        }
+      ]
+    },
+    {
+      "title": "第 2 大题：上三角矩阵的逆（11 分）",
+      "intro": "设 $U = \\begin{bmatrix} a & b & c \\\\ 0 & d & e \\\\ 0 & 0 & f \\end{bmatrix}$，各元素都非零。",
+      "questions": [
+        {
+          "id": "q2a",
+          "type": "choice",
+          "points": 6,
+          "prompt": "$U^{-1}$ 的 $(1, 3)$ 元是？",
+          "choices": [
+            "$\\dfrac{be - cd}{adf}$",
+            "$-\\dfrac{b}{ad}$",
+            "$\\dfrac{c}{f}$",
+            "$-\\dfrac{be - cd}{adf}$"
+          ],
+          "answer": 0,
+          "explain": "用余子式：$U^{-1}$ 的 $(1,3)$ 元是 $C_{31}$（转置后的代数余子式）除以 $\\det U = adf$；划去第 3 行第 1 列的子式是 $\\begin{vmatrix} b & c \\\\ d & e \\end{vmatrix} = be - cd$，位置 $(3,1)$ 的棋盘符号是 $+$，所以是 $\\frac{be - cd}{adf}$。"
+        },
+        {
+          "id": "q2b",
+          "type": "multi",
+          "points": 5,
+          "prompt": "再设 $U$ 的各列是方阵 $A$ 的一组特征向量（$U$ 同上）。下列说法**正确**的有哪些？",
+          "choices": [
+            "$A = U\\Lambda U^{-1}$ 也是上三角矩阵（上三角 × 对角 × 上三角）",
+            "$U$ 的各列互相正交",
+            "$U$ 不可能是 SVD $A = U\\Sigma V^T$ 的第一个因子，因为它的各列不互相正交"
+          ],
+          "answers": [
+            0,
+            2
+          ],
+          "explain": "对角矩阵和上三角矩阵的乘积仍是上三角，而 (a) 已证 $U^{-1}$ 上三角，所以 $A$ 上三角。SVD 的第一个因子必须是标准正交列，但 $u_1^Tu_2 = ab \\ne 0$（元素全非零），所以 $U$ 不能当 SVD 的 $U$。"
+        }
+      ]
+    },
+    {
+      "title": "第 3 大题：秩与零空间（11 分）",
+      "intro": "$A$、$B$ 是行数相同的矩阵。",
+      "questions": [
+        {
+          "id": "q3a",
+          "type": "choice",
+          "points": 4,
+          "prompt": "比较 $\\operatorname{rank} A$ 与 $\\operatorname{rank}\\begin{bmatrix} A & B \\end{bmatrix}$（把 $B$ 拼在 $A$ 右边），能说的是？",
+          "choices": [
+            "$\\operatorname{rank} A \\le \\operatorname{rank}\\begin{bmatrix} A & B \\end{bmatrix}$",
+            "$\\operatorname{rank} A \\ge \\operatorname{rank}\\begin{bmatrix} A & B \\end{bmatrix}$",
+            "两者一定相等",
+            "两者不能比较"
+          ],
+          "answer": 0,
+          "explain": "$A$ 的主元列仍是 $\\begin{bmatrix} A & B \\end{bmatrix}$ 的主元列，但 $B$ 的列里可能还有新的主元列，所以分块矩阵的秩只增不减。"
+        },
+        {
+          "id": "q3b",
+          "type": "choice",
+          "points": 4,
+          "prompt": "若 $B = A^2$（$A$ 为方阵），则 $\\operatorname{rank}\\begin{bmatrix} A & A^2 \\end{bmatrix}$ 与 $\\operatorname{rank} A$ 的关系是？",
+          "choices": [
+            "相等：$A^2$ 的每一列都是 $A$ 的各列的线性组合，不会带来新的主元列",
+            "大于等于，且一般严格大于",
+            "小于等于",
+            "等于 $2\\operatorname{rank} A$"
+          ],
+          "answer": 0,
+          "explain": "$A^2$ 的第 $j$ 列是 $A\\cdot(A\\text{ 的第 } j \\text{列})$，是 $A$ 各列的线性组合，拼进来不会增加秩；反过来秩不会减小（前一问），所以相等。"
+        },
+        {
+          "id": "q3c",
+          "type": "choice",
+          "points": 3,
+          "prompt": "若 $A$ 是秩为 $r$ 的 $m \\times n$ 矩阵，则 $\\begin{bmatrix} A & A \\end{bmatrix}$（$m \\times 2n$）的零空间维数是？",
+          "choices": [
+            "$2n - r$",
+            "$n - r$",
+            "$2(n - r)$",
+            "$n + r$"
+          ],
+          "answer": 0,
+          "explain": "新加的 $n$ 列全是重复列，不产生新主元：秩仍为 $r$，而总列数变成 $2n$，所以零空间维数是 $2n - r$。"
+        }
+      ]
+    },
+    {
+      "title": "第 4 大题：列满秩与左逆（12 分）",
+      "intro": "设 $A$ 是 $5 \\times 3$ 矩阵，并且只要 $x \\ne 0$ 就有 $Ax \\ne 0$。",
+      "questions": [
+        {
+          "id": "q4a",
+          "type": "choice",
+          "points": 4,
+          "prompt": "关于 $A$ 的各列，能说的是？",
+          "choices": [
+            "3 列线性无关（$r = n = 3$，$N(A) = \\{0\\}$）",
+            "5 行线性无关",
+            "秩至多是 2",
+            "$\\dim N(A) \\ge 2$"
+          ],
+          "answer": 0,
+          "explain": "$Ax \\ne 0$（$x \\ne 0$）即 $N(A) = \\{0\\}$，零空间没有非零向量，所以 $n - r = 0$，$r = 3$：各列线性无关。行向量有 5 个但秩只有 3，谈不上「5 行线性无关」。"
+        },
+        {
+          "id": "q4b",
+          "type": "choice",
+          "points": 4,
+          "prompt": "证明 $A^TAx$ 也永远不为零（$x \\ne 0$）的关键步骤是？",
+          "choices": [
+            "$x^TA^TAx = (Ax)^T(Ax) = \\|Ax\\|^2$，长度为零只有 $Ax = 0$，而那只有 $x = 0$ 才会发生",
+            "因为 $A^TA$ 是对角矩阵",
+            "因为 $A$ 是对称矩阵",
+            "因为 $x^TA^TAx$ 恒等于 $x^Tx$"
+          ],
+          "answer": 0,
+          "explain": "若 $A^TAx = 0$，两边左乘 $x^T$ 得 $\\|Ax\\|^2 = 0$，于是 $Ax = 0$，于是 $x = 0$。这说明 $A^TA$（$3 \\times 3$）的零空间只有零向量，可逆。"
+        },
+        {
+          "id": "q4c",
+          "type": "multi",
+          "points": 4,
+          "prompt": "令 $B = (A^TA)^{-1}A^T$。下列说法**正确**的有哪些？",
+          "choices": [
+            "$B$ 是 $A$ 的左逆：$BA = I_3$",
+            "$AB = A(A^TA)^{-1}A^T$ 是投影到 $C(A)$ 上的投影矩阵",
+            "$B$ 也是 $A$ 的右逆：$AB = I_5$"
+          ],
+          "answers": [
+            0,
+            1
+          ],
+          "explain": "$BA = (A^TA)^{-1}(A^TA) = I_3$，所以是左逆。$AB$ 是 $5 \\times 5$、秩最多为 3，不可能等于 $I_5$；它正是投影到 $A$ 的 3 维列空间上的投影矩阵 $P$。"
+        }
+      ]
+    },
+    {
+      "title": "第 5 大题：瑞利商（10 分）",
+      "intro": "设 $A$ 是 $3 \\times 3$ 对称正定矩阵，$Aq_i = \\lambda_iq_i$，特征值全为正、特征向量标准正交，且 $\\lambda_1 < \\lambda_2 < \\lambda_3$。设 $x = c_1q_1 + c_2q_2 + c_3q_3$。",
+      "questions": [
+        {
+          "id": "q5a",
+          "type": "choice",
+          "points": 5,
+          "prompt": "$x^TAx$ 等于？",
+          "choices": [
+            "$c_1^2\\lambda_1 + c_2^2\\lambda_2 + c_3^2\\lambda_3$",
+            "$c_1\\lambda_1 + c_2\\lambda_2 + c_3\\lambda_3$",
+            "$(c_1 + c_2 + c_3)(\\lambda_1 + \\lambda_2 + \\lambda_3)$",
+            "$\\lambda_1\\lambda_2\\lambda_3\\, c_1c_2c_3$"
+          ],
+          "answer": 0,
+          "explain": "把 $A$ 换成 $A = Q\\Lambda Q^T$ 展开，正交性把交叉项全部消掉：$x^Tx = c_1^2 + c_2^2 + c_3^2$，$x^TAx = c_1^2\\lambda_1 + c_2^2\\lambda_2 + c_3^2\\lambda_3$。"
+        },
+        {
+          "id": "q5b",
+          "type": "choice",
+          "points": 5,
+          "prompt": "比值 $\\dfrac{x^TAx}{x^Tx}$（瑞利商）取**最大**值时，$x$ 应该是？",
+          "choices": [
+            "$q_3$ 的倍数（最大特征值 $\\lambda_3$ 的特征向量）",
+            "$q_1$ 的倍数",
+            "$c_1 = c_2 = c_3$ 时的 $x$",
+            "$(1, 1, 1)^T$"
+          ],
+          "answer": 0,
+          "explain": "比值是 $\\frac{c_1^2\\lambda_1 + c_2^2\\lambda_2 + c_3^2\\lambda_3}{c_1^2 + c_2^2 + c_3^2}$——分母上每个 $c_i^2$ 的「权重」都不超过 $\\lambda_3$，取等号当且仅当 $c_1 = c_2 = 0$。所以最大值就是 $\\lambda_3$ 本身，在 $x = c_3q_3$ 时取到。"
+        }
+      ]
+    },
+    {
+      "title": "第 6 大题：Gram-Schmidt 与 QR（12 分）",
+      "intro": "设 $u$、$v$ 是线性无关的向量。",
+      "questions": [
+        {
+          "id": "q6a",
+          "type": "choice",
+          "points": 4,
+          "prompt": "$v$ 和 $u$ 的一个与 $u$ 垂直的线性组合 $w$ 是？",
+          "choices": [
+            "$w = v - \\dfrac{v^Tu}{u^Tu}u$",
+            "$w = u - \\dfrac{u^Tv}{v^Tv}v$",
+            "$w = v - \\dfrac{v^Tu}{v^Tv}v$",
+            "$w = u - \\dfrac{v^Tu}{u^Tu}u$"
+          ],
+          "answer": 0,
+          "explain": "要求 $w^Tu = 0$：$v^Tu - c\\,u^Tu = 0$ 给出 $c = \\frac{v^Tu}{u^Tu}$，所以 $w = v - \\frac{v^Tu}{u^Tu}u$。这正是 Gram-Schmidt 的第一步。"
+        },
+        {
+          "id": "q6b",
+          "type": "multi",
+          "points": 4,
+          "prompt": "对 $A = \\begin{bmatrix} u & v \\end{bmatrix}$ 做 $A = QR$（$Q$ 各列标准正交、$R$ 上三角）。下列说法**正确**的有哪些？",
+          "choices": [
+            "$q_1 = \\dfrac{u}{\\|u\\|}$",
+            "$R$ 的 $(1,1)$ 元是 $\\|u\\|$",
+            "$R$ 的 $(2,2)$ 元是 $\\|w\\|$（$w$ 同上一问）",
+            "$R$ 是下三角矩阵"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explain": "$Q r_1 = u = \\|u\\|q_1$ 给出 $r_1 = (\\|u\\|, 0)^T$；$v = cu + w = c\\|u\\|q_1 + \\|w\\|q_2$ 给出 $r_2 = (c\\|u\\|, \\|w\\|)^T$。$R$ 是上三角（对角元全正）。"
+        },
+        {
+          "id": "q6c",
+          "type": "choice",
+          "points": 4,
+          "prompt": "只用 $Q$ 表示，投影到 $u$、$v$ 张成的平面上的投影矩阵 $P$ 是？",
+          "choices": [
+            "$QQ^T$",
+            "$Q^TQ$",
+            "$QR$",
+            "$R^{-1}R^{-T}$"
+          ],
+          "answer": 0,
+          "explain": "$P = A(A^TA)^{-1}A^T = (QR)(R^TQ^TQR)^{-1}(QR)^T = (QR)R^{-1}(R^T)^{-1}(R^TQ^T) = QQ^T$（用到 $Q^TQ = I$）。"
+        }
+      ]
+    },
+    {
+      "title": "第 7 大题：置换矩阵与特征值（11 分）",
+      "intro": "设\n\n$$C = \\begin{bmatrix} 0 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\end{bmatrix}.$$",
+      "questions": [
+        {
+          "id": "q7a",
+          "type": "choice",
+          "points": 5,
+          "prompt": "$C$ 的四个特征值是？",
+          "choices": [
+            "$1,\\ -1,\\ i,\\ -i$",
+            "$1,\\ 1,\\ -1,\\ -1$",
+            "$1,\\ -1,\\ 0,\\ 0$",
+            "$\\pm 1$ 各两个"
+          ],
+          "answer": 0,
+          "explain": "$C^4 = I$，特征值满足 $\\lambda^4 = 1$，即 $\\lambda \\in \\{1, -1, i, -i\\}$，四个特征值互不相同、恰好取遍（也可由特征方程 $\\lambda^4 - 1 = 0$ 直接看出）。$C^2$ 的特征值则是 $\\lambda^2 = \\pm 1$ 各两个。"
+        },
+        {
+          "id": "q7b",
+          "type": "choice",
+          "points": 3,
+          "prompt": "置换矩阵 $C$ 的逆 $C^{-1}$ 是？",
+          "choices": [
+            "$C^T$",
+            "$C$",
+            "$C^2$",
+            "$-C$"
+          ],
+          "answer": 0,
+          "explain": "置换矩阵是正交矩阵，$C^TC = I$，所以 $C^{-1} = C^T$。（于是 $(C^2)^{-1} = (C^2)^T = C^2$，因为 $C^2$ 是对称的置换矩阵。）"
+        },
+        {
+          "id": "q7c",
+          "type": "text",
+          "points": 3,
+          "prompt": "$\\det(C + 2I)$ 等于多少？（填一个数）",
+          "accept": [
+            "15"
+          ],
+          "explain": "$C + 2I$ 的特征值是每个 $\\lambda + 2$：$3,\\ 1,\\ 2+i,\\ 2-i$，乘积 $3 \\cdot 1 \\cdot (2+i)(2-i) = 3 \\cdot 5 = 15$。（也可以在特征多项式 $\\det(C - \\lambda I) = \\lambda^4 - 1$ 中令 $\\lambda = -2$：$\\det(C + 2I) = 16 - 1 = 15$。）"
+        }
+      ]
+    },
+    {
+      "title": "第 8 大题：最小二乘与投影矩阵（11 分）",
+      "intro": "设长方形矩阵 $A$ 的各列线性无关，$A = \\begin{bmatrix} 1 & 0 \\\\ 3 & 0 \\\\ 0 & -1 \\\\ 0 & -3 \\end{bmatrix}$。",
+      "questions": [
+        {
+          "id": "q8a",
+          "type": "multi",
+          "points": 5,
+          "prompt": "关于 $Ax = b$ 的最小二乘解 $\\hat{x}$、投影 $p = A\\hat{x}$ 和误差 $e = b - p$，下列说法**正确**的有哪些？",
+          "choices": [
+            "$\\hat{x} = (A^TA)^{-1}A^Tb$",
+            "$p = A\\hat{x}$ 在列空间 $C(A)$ 中",
+            "$e = b - p$ 在左零空间 $N(A^T)$ 中",
+            "$e$ 在零空间 $N(A)$ 中"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explain": "正则方程 $A^TA\\hat{x} = A^Tb$（列满秩时 $A^TA$ 可逆）给出 $\\hat{x} = (A^TA)^{-1}A^Tb$；$p$ 是 $A$ 各列的组合，在 $C(A)$ 中；$e$ 与 $A$ 的每一列垂直（$A^Te = 0$），在左零空间中。"
+        },
+        {
+          "id": "q8b",
+          "type": "choice",
+          "points": 6,
+          "prompt": "投影到这个 $A$ 的列空间上的投影矩阵 $P$ 是？\n\n$$\\text{甲} = \\frac{1}{10}\\begin{bmatrix} 1 & 3 & 0 & 0 \\\\ 3 & 9 & 0 & 0 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 3 & 9 \\end{bmatrix} \\quad \\text{乙} = \\begin{bmatrix} 1 & 3 & 0 & 0 \\\\ 3 & 9 & 0 & 0 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 3 & 9 \\end{bmatrix} \\quad \\text{丙} = \\begin{bmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix} \\quad \\text{丁} = \\frac{1}{10}\\begin{bmatrix} 1 & -3 & 0 & 0 \\\\ -3 & 9 & 0 & 0 \\\\ 0 & 0 & 1 & -3 \\\\ 0 & 0 & -3 & 9 \\end{bmatrix}$$",
+          "choices": [
+            "甲",
+            "乙",
+            "丙",
+            "丁"
+          ],
+          "answer": 0,
+          "explain": "$A^TA = \\begin{bmatrix} 10 & 0 \\\\ 0 & 10 \\end{bmatrix} = 10I$，所以 $P = A(A^TA)^{-1}A^T = \\frac{1}{10}AA^T = \\frac{1}{10}\\begin{bmatrix} 1 & 3 & 0 & 0 \\\\ 3 & 9 & 0 & 0 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 3 & 9 \\end{bmatrix}$。"
+        }
+      ]
+    },
+    {
+      "title": "第 9 大题：三对角矩阵的行列式（11 分）",
+      "intro": "设 $A_n$ 是主对角线全为 3、上方对角线全为 2、下方对角线全为 1 的 $n \\times n$ 矩阵：\n\n$$A_2 = \\begin{bmatrix} 3 & 2 \\\\ 1 & 3 \\end{bmatrix}, \\qquad A_3 = \\begin{bmatrix} 3 & 2 & 0 \\\\ 1 & 3 & 2 \\\\ 0 & 1 & 3 \\end{bmatrix}, \\qquad D_n = \\det A_n.$$",
+      "questions": [
+        {
+          "id": "q9a",
+          "type": "text",
+          "points": 4,
+          "prompt": "$\\det A_2$ 和 $\\det A_3$ 各是多少？（写成「a 和 b」，例如「3 和 8」）",
+          "accept": [
+            "7 和 15",
+            "7和15",
+            "7, 15",
+            "7、15",
+            "7 15"
+          ],
+          "explain": "$\\det A_2 = 3 \\cdot 3 - 2 \\cdot 1 = 7$；按第一行展开 $\\det A_3 = 3\\det A_2 - 2(1 \\cdot 3) = 21 - 6 = 15$。"
+        },
+        {
+          "id": "q9b",
+          "type": "choice",
+          "points": 4,
+          "prompt": "用第 1 行和第 1 列的余子式可得递推 $D_n = aD_{n-1} + bD_{n-2}$。$a$、$b$ 是？",
+          "choices": [
+            "$a = 3$，$b = -2$",
+            "$a = 3$，$b = 2$",
+            "$a = 2$，$b = -3$",
+            "$a = 3$，$b = -1$"
+          ],
+          "answer": 0,
+          "explain": "按第 1 行展开：第一项是 $3D_{n-1}$；第二项是 $-2$ 乘以划去第 1 行第 2 列的子式，该子式再按第 1 列展开等于 $1 \\cdot D_{n-2}$。所以 $D_n = 3D_{n-1} - 2D_{n-2}$，即 $a = 3$、$b = -2$。"
+        },
+        {
+          "id": "q9c",
+          "type": "text",
+          "points": 3,
+          "prompt": "$D_5$ 等于多少？（填一个数。递推矩阵 $\\begin{bmatrix} a & b \\\\ 1 & 0 \\end{bmatrix}$ 的特征值是 $1$ 和 $2$，$D_n$ 按 $2^n$ 的速度增长。）",
+          "accept": [
+            "63"
+          ],
+          "explain": "$D_4 = 3D_3 - 2D_2 = 45 - 14 = 31$，$D_5 = 3D_4 - 2D_3 = 93 - 30 = 63$。一般地 $D_n = 2^{n+1} - 1$。（官方解答原文把递推里的 $b = -2$ 误用作 $+2$，得出 $207$；站内讲义页已加译注更正。）"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # C$50 Finance
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 实现一个网站，用户可以在上面“买入”和“卖出”股票，大致如下图所示。
 
 ![C$50 Finance](https://cs50.harvard.edu/x/psets/9/finance/finance_2024.png)

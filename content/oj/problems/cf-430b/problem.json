@@ -1,0 +1,164 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-430b",
+  "title": "Balls Game",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/430/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1400,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nIahub 正在为 IOI 训练。还有什么比玩一款类似“Zuma”的游戏更好的训练方式呢？\n\n有 $n$ 个小球排成一行。每个小球被涂成 $k$ 种颜色之一。初始时，这一行中不会有三颗或以上连续同色的小球。Iahub 有一颗颜色为 $x$ 的小球。他可以将自己的小球插入到这一行的任意位置（可能是在两个球之间）。任何时候，只要有三颗或以上连续同色的小球，这些小球就会立刻被消除。这一规则会反复应用，直到没有三颗或以上连续同色的小球为止。\n\n例如，如果当前小球排列为 \\[black, black, white, white, black, black\\] ，Iahub 有一颗白色小球，他可以把小球插入到两个白球之间。那么三颗白球会被消除，接着有四颗黑球连续，四颗黑球也会被消除。最后一行中不再有小球，所以 Iahub 能消除全部 6 个球。\n\nIahub 想要消除尽可能多的小球。给出当前小球的排列以及 Iahub 手中小球的颜色，帮助 Iahub 找出他最多能消除多少个小球，为 IOI 做好训练。\n\n### 输入格式\n\n输入的第一行包含三个整数：$n$（$1 \\leq n \\leq 100$）、$k$（$1 \\leq k \\leq 100$）和 $x$（$1 \\leq x \\leq k$）。下一行包含 $n$ 个用空格分隔的整数 $c_1, c_2, \\ldots, c_n$（$1 \\leq c_i \\leq k$）。其中 $c_i$ 表示第 $i$ 个球的颜色为 $c_i$。\n\n保证初始小球排列中不会有三颗或以上连续同色的小球。\n\n### 输出格式\n\n输出一个整数，表示 Iahub 最多可以消除的小球数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n6 2 2\n1 1 2 2 1 1\n\n输出：\n6\n```\n\n**样例 2**\n\n```text\n输入：\n1 1 1\n1\n\n输出：\n0\n```\n\n### 说明/提示\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "6 2 2\n1 1 2 2 1 1",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "1 1 1\n1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "two pointers"
+  ],
+  "statementEn": "Iahub is training for the IOI. What is a better way to train than playing a Zuma-like game?\n\nThere are n balls put in a row. Each ball is colored in one of k colors. Initially the row doesn't contain three or more contiguous balls with the same color. Iahub has a single ball of color x. He can insert his ball at any position in the row (probably, between two other balls). If at any moment there are three or more contiguous balls of the same color in the row, they are destroyed immediately. This rule is applied multiple times, until there are no more sets of 3 or more contiguous balls of the same color.\n\nFor example, if Iahub has the row of balls [black, black, white, white, black, black] and a white ball, he can insert the ball between two white balls. Thus three white balls are destroyed, and then four black balls become contiguous, so all four balls are destroyed. The row will not contain any ball in the end, so Iahub can destroy all 6 balls.\n\nIahub wants to destroy as many balls as possible. You are given the description of the row of balls, and the color of Iahub's ball. Help Iahub train for the IOI by telling him the maximum number of balls from the row he can destroy.\n\n### Input\n\nThe first line of input contains three integers: n (1 ≤ n ≤ 100), k (1 ≤ k ≤ 100) and x (1 ≤ x ≤ k). The next line contains n space-separated integers c1, c2, ..., cn (1 ≤ ci ≤ k). Number ci means that the i-th ball in the row has color ci.\n\nIt is guaranteed that the initial row of balls will never contain three or more contiguous balls of the same color.\n\n### Output\n\nPrint a single integer — the maximum number of balls Iahub can destroy.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6 2 2\n1 1 2 2 1 1\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n1 1 1\n1\n\nOutput:\n0\n```\n\n### Note\n"
+}

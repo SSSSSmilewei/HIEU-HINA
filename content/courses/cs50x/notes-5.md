@@ -1,5 +1,7 @@
 # 第 5 讲
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 ## 欢迎！
 
 - 课程前几周向你介绍了编程的基本构件。
@@ -27,7 +29,7 @@
   
   ```
   const int CAPACITY = 50;
-  
+
   typedef struct
   {
       person people[CAPACITY];
@@ -46,7 +48,7 @@
   
   ```
   const int CAPACITY = 50;
-  
+
   typedef struct
   {
       person people[CAPACITY];
@@ -72,19 +74,19 @@
   
   ```
   // Implements a list of numbers with an array of fixed size
-  
+
   #include <stdio.h>
-  
+
   int main(void)
   {
       // List of size 3
       int list[3];
-  
+
       // Initialize list with numbers
       list[0] = 1;
       list[1] = 2;
       list[2] = 3;
-  
+
       // Print list
       for (int i = 0; i < 3; i++)
       {
@@ -114,10 +116,10 @@
   
   ```
   // Implements a list of numbers with an array of dynamic size
-  
+
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   int main(void)
   {
       // List of size 3
@@ -126,12 +128,12 @@
       {
           return 1;
       }
-  
+
       // Initialize list of size 3 with numbers
       list[0] = 1;
       list[1] = 2;
       list[2] = 3;
-  
+
       // List of size 4
       int *tmp = malloc(4 * sizeof(int));
       if (tmp == NULL)
@@ -139,28 +141,28 @@
           free(list);
           return 1;
       }
-  
+
       // Copy list of size 3 into list of size 4
       for (int i = 0; i < 3; i++)
       {
           tmp[i] = list[i];
       }
-  
+
       // Add number to list of size 4
       tmp[3] = 4;
-  
+
       // Free list of size 3
       free(list);
-  
+
       // Remember list of size 4
       list = tmp;
-  
+
       // Print list
       for (int i = 0; i < 4; i++)
       {
           printf("%i\n", list[i]);
       }
-  
+
       // Free list
       free(list);
       return 0;
@@ -175,10 +177,10 @@
   
   ```
   // Implements a list of numbers with an array of dynamic size using realloc
-  
+
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   int main(void)
   {
       // List of size 3
@@ -187,12 +189,12 @@
       {
           return 1;
       }
-  
+
       // Initialize list of size 3 with numbers
       list[0] = 1;
       list[1] = 2;
       list[2] = 3;
-  
+
       // Resize list to be of size 4
       int *tmp = realloc(list, 4 * sizeof(int));
       if (tmp == NULL)
@@ -201,16 +203,16 @@
           return 1;
       }
       list = tmp;
-  
+
       // Add number to list
       list[3] = 4;
-  
+
       // Print list
       for (int i = 0; i < 4; i++)
       {
           printf("%i\n", list[i]);
       }
-  
+
       // Free list
       free(list);
       return 0;
@@ -261,22 +263,22 @@
   
   ```
   // Start to build a linked list by prepending nodes
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   typedef struct node
   {
       int number;
       struct node *next;
   } node;
-  
+
   int main(void)
   {
       // Memory for numbers
       node *list = NULL;
-  
+
       // Build list
       for (int i = 0; i < 3; i++)
       {
@@ -288,7 +290,7 @@
           }
           n->number = get_int("Number: ");
           n->next = NULL;
-  
+
           // Prepend node to list
           n->next = list;
           list = n;
@@ -335,22 +337,22 @@
   
   ```
   // Print nodes in a linked list with a while loop
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   typedef struct node
   {
       int number;
       struct node *next;
   } node;
-  
+
   int main(void)
   {
       // Memory for numbers
       node *list = NULL;
-  
+
       // Build list
       for (int i = 0; i < 3; i++)
       {
@@ -362,12 +364,12 @@
           }
           n->number = get_int("Number: ");
           n->next = NULL;
-  
+
           // Prepend node to list
           n->next = list;
           list = n;
       }
-  
+
       // Print numbers
       node *ptr = list;
       while (ptr != NULL)
@@ -389,22 +391,22 @@
   
   ```
   // Appends numbers to a link list
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   typedef struct node
   {
       int number;
       struct node *next;
   } node;
-  
+
   int main(void)
   {
       // Memory for numbers
       node *list = NULL;
-  
+
       // Build list
       for (int i = 0; i < 3; i++)
       {
@@ -416,14 +418,14 @@
           }
           n->number = get_int("Number: ");
           n->next = NULL;
-  
+
           // If list is empty
           if (list == NULL)
           {
               // This node is the whole list
               list = n;
           }
-  
+
           // If list has numbers already
           else
           {
@@ -440,13 +442,13 @@
               }
           }
       }
-  
+
       // Print numbers
       for (node *ptr = list; ptr != NULL; ptr = ptr->next)
       {
           printf("%i\n", ptr->number);
       }
-  
+
       // Free memory
       node *ptr = list;
       while (ptr != NULL)
@@ -466,22 +468,22 @@
   
   ```
   // Implements a sorted linked list of numbers
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   typedef struct node
   {
       int number;
       struct node *next;
   } node;
-  
+
   int main(void)
   {
       // Memory for numbers
       node *list = NULL;
-  
+
       // Build list
       for (int i = 0; i < 3; i++)
       {
@@ -493,20 +495,20 @@
           }
           n->number = get_int("Number: ");
           n->next = NULL;
-  
+
           // If list is empty
           if (list == NULL)
           {
               list = n;
           }
-  
+
           // If number belongs at beginning of list
           else if (n->number < list->number)
           {
               n->next = list;
               list = n; 
           }
-  
+
           // If number belongs later in list
           else
           {
@@ -520,7 +522,7 @@
                       ptr->next = n;
                       break;
                   }
-  
+
                   // If in middle of list
                   if (n->number < ptr->next->number)
                   {
@@ -531,13 +533,13 @@
               }
           }
       }
-  
+
       // Print numbers
       for (node *ptr = list; ptr != NULL; ptr = ptr->next)
       {
           printf("%i\n", ptr->number);
       }
-  
+
       // Free memory
       node *ptr = list;
       while (ptr != NULL)
@@ -557,24 +559,24 @@
   
   ```
   // Frees memory in cases of error too
-  
+
   #include <cs50.h>
   #include <stdio.h>
   #include <stdlib.h>
-  
+
   typedef struct node
   {
       int number;
       struct node *next;
   } node;
-  
+
   void unload(node *list);
-  
+
   int main(void)
   {
       // Memory for numbers
       node *list = NULL;
-  
+
       // Build list
       for (int i = 0; i < 3; i++)
       {
@@ -587,20 +589,20 @@
           }
           n->number = get_int("Number: ");
           n->next = NULL;
-  
+
           // If list is empty
           if (list == NULL)
           {
               list = n;
           }
-  
+
           // If number belongs at beginning of list
           else if (n->number < list->number)
           {
               n->next = list;
               list = n; 
           }
-  
+
           // If number belongs later in list
           else
           {
@@ -614,7 +616,7 @@
                       ptr->next = n;
                       break;
                   }
-  
+
                   // If in middle of list
                   if (n->number < ptr->next->number)
                   {
@@ -625,18 +627,18 @@
               }
           }
       }
-  
+
       // Print numbers
       for (node *ptr = list; ptr != NULL; ptr = ptr->next)
       {
           printf("%i\n", ptr->number);
       }
-  
+
       // Free memory
       unload(list);
       return 0;
   }
-  
+
   void unload(node *list)
   {
       node *ptr = list;
@@ -724,7 +726,7 @@
   
   ```
   #include <ctype.h>
-  
+
   unsigned int hash(const char *word)
   {
       return toupper(word[0]) - 'A';

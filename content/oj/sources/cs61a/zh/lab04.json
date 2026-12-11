@@ -1,0 +1,45 @@
+{
+ "title": "实验 4：树形递归、数据抽象",
+ "titleEn": "实验 4：树形递归、数据抽象",
+ "itemTitle": "",
+ "intro": "这次实验的主题是树形递归和数据抽象：前半部分练习字典，后半部分围绕「城市」这个数据抽象，练习构造函数与选择函数的用法。\n\n- 「预测输出」题（字典）：先想清楚解释器会显示什么，再逐行填写，填对了才算通过；解释器显示函数时填 `Function`，报错填 `Error`，什么都不显示填 `Nothing`。\n- 其余是写函数的题：代码都写在 `lab04.py` 里，在作业台提交，由官方测试判对错。\n\n这次实验的题目官方全部列为必做。",
+ "introEn": "",
+ "problems": {
+  "pokemon": {
+   "title": "字典",
+   "titleEn": "Dictionaries",
+   "statement": "右边是一段在 Python 交互式解释器里依次输入的代码。对每一条 `>>>` 语句，写出解释器会显示的内容。\n\n```\n>>> pokemon = {'pikachu': 25, 'dragonair': 148, 'mew': 151}\n>>> pokemon['pikachu']\n\n>>> len(pokemon)\n\n>>> 'mewtwo' in pokemon\n\n>>> 'pikachu' in pokemon\n\n>>> 25 in pokemon\n\n>>> 148 in pokemon.values()\n\n>>> 151 in pokemon.keys()\n\n>>> 'mew' in pokemon.keys()\n\n```\n",
+   "statementEn": "```\n>>> pokemon = {'pikachu': 25, 'dragonair': 148, 'mew': 151}\n>>> pokemon['pikachu']\n\n>>> len(pokemon)\n\n>>> 'mewtwo' in pokemon\n\n>>> 'pikachu' in pokemon\n\n>>> 25 in pokemon\n\n>>> 148 in pokemon.values()\n\n>>> 151 in pokemon.keys()\n\n>>> 'mew' in pokemon.keys()\n\n```\n"
+  },
+  "divide": {
+   "title": "整除",
+   "titleEn": "Divide",
+   "statement": "实现 `divide`：它接收两个正整数列表 `quotients` 和 `divisors`，返回一个字典，字典的键是 `quotients` 中的元素；对每个键 `q`，对应的值是一个列表，装着 `divisors` 中所有能被 `q` 整除的元素。\n\n提示：每个键对应的值必须是一个列表，这里用列表推导式可能会有帮助。\n",
+   "statementEn": "Implement `divide`, which takes two lists of positive integers `quotients` and `divisors`. It returns a dictionary whose keys are the elements of `quotients`. For each key `q`, its corresponding value is a list of all of the elements of `divisors` that can be evenly divided by `q`.\n\nHint: The value for each key needs be a list, so a list comprehension might be useful here.\n"
+  },
+  "buy": {
+   "title": "买水果",
+   "titleEn": "Buying Fruit",
+   "statement": "实现 `buy` 函数，它有三个参数：\n\n1. `fruits_to_buy`：一个字符串列表，表示需要购买的水果。*每种水果至少要买一个。*\n2. `prices`：一个字典，键是水果名（字符串），值是表示每种水果价格的正整数。\n3. `total_amount`：一个整数，表示购买水果可用的总金额。输入结构的更多细节请看函数的 docstring。\n\n这个函数应打印出购买所需水果、使总花费恰好等于 `total_amount` 的**所有买法**。只能选择 `fruits_to_buy` 列表里列出的水果。\n\n**注意**：可以用 `display` 函数来格式化输出。对每种水果及对应的数量调用 `display(fruit, count)`，会生成一个表示所买水果的种类和数量的字符串。\n\n**提示**：怎样才能保证每种买法都包含 `fruits_to_buy` 里列出的每种水果至少一个？\n",
+   "statementEn": "Implement the `buy` function that takes three parameters:\n\n1. `fruits_to_buy`: A list of strings representing the fruits you need to buy. *At least one of each fruit must be bought.*\n2. `prices`: A dictionary where the keys are fruit names (strings) and the values are positive integers representing the cost of each fruit.\n3. `total_amount`: An integer representing the total money available for purchasing the fruits. Take a look at the docstring for more details on the input structure.\n\nThe function should print **all possible ways** to buy the required fruits so that the combined cost equals `total_amount`. You can only select fruits mentioned in `fruits_to_buy` list.\n\n**Note**: You can use the `display` function to format the output. Call `display(fruit, count)` for each fruit and its corresponding quantity to generate a string showing the type and amount of fruit bought.\n\n**Hint**: How can you ensure that every combination includes at least one of each fruit listed in `fruits_to_buy`?\n"
+  },
+  "distance": {
+   "title": "距离",
+   "titleEn": "Distance",
+   "statement": "现在来实现函数 `distance`，它计算两个城市对象之间的距离。回忆一下：两个坐标对 `(x1, y1)` 与 `(x2, y2)` 之间的距离，可以通过求 `(x1 - x2)**2 + (y1 - y2)**2` 的 `sqrt` 得到。为了方便，我们已经帮你导入了 `sqrt`。把城市的纬度和经度当作它的坐标；你需要使用选择函数来访问这些信息！\n",
+   "statementEn": "We will now implement the function `distance`, which computes the distance between two city objects. Recall that the distance between two coordinate pairs `(x1, y1)` and `(x2, y2)` can be found by calculating the `sqrt` of `(x1 - x2)**2 + (y1 - y2)**2`. We have already imported `sqrt` for your convenience. Use the latitude and longitude of a city as its coordinates; you'll need to use the selectors to access this info!\n"
+  },
+  "closer_city": {
+   "title": "更近的城市",
+   "titleEn": "Closer City",
+   "statement": "接下来实现 `closer_city`：这个函数接收一个纬度、一个经度和两个城市，返回距离给定纬度和经度更近的那个城市的*名字*。\n\n这道题只能使用选择函数 `get_name`、`get_lat`、`get_lon`，构造函数 `make_city`，以及你在上一题刚定义的 `distance` 函数。\n\n**提示**：怎样用你的 `distance` 函数求出给定位置与每个给定城市之间的距离？\n",
+   "statementEn": "Next, implement `closer_city`, a function that takes a latitude, longitude, and two cities, and returns the *name* of the city that is closer to the provided latitude and longitude.\n\nYou may only use the selectors `get_name` `get_lat` `get_lon`, constructors `make_city`, and the `distance` function you just defined for this question.\n\n**Hint**: How can you use your `distance` function to find the distance between the given location and each of the given cities?\n"
+  },
+  "check_city_abstraction": {
+   "title": "不要破坏抽象屏障！",
+   "titleEn": "Don't violate the abstraction barrier!",
+   "statement": "注意：这道题没有写代码的环节（前提是前两题实现正确）。\n\n编写使用某个数据抽象的函数时，应当尽可能使用它的构造函数和选择函数，而不是去假定这个数据抽象的实现方式。依赖数据抽象的底层实现，就叫做*破坏抽象屏障*。\n\n即使你破坏了抽象屏障，前两题的 doctest 也可能照样通过。要检查自己有没有破坏抽象屏障，可以运行下面的命令：\n\n`check_city_abstraction` 函数只为 doctest 而存在：它会把原数据抽象的实现换成另一种实现，运行前两题的测试，然后恢复原来的抽象。\n\n抽象屏障的本质保证了：只要构造函数和选择函数使用得当，更换数据抽象的实现不应影响任何使用该数据抽象的程序的功能。\n\n如果你前两题通过了 Ok 测试、这一题却没有通过，修改方法很简单！把任何破坏抽象屏障的代码换成相应的构造函数或选择函数即可。\n\n请确保你的函数在数据抽象的第一种实现和第二种实现下都能通过测试，并在继续之前弄明白它们为什么在两种实现下都成立。\n",
+   "statementEn": "Note: this question has no code-writing component (if you implemented the previous two questions correctly).\n\nWhen writing functions that use a data abstraction, we should use the constructor(s) and selector(s) whenever possible instead of assuming the data abstraction's implementation. Relying on a data abstraction's underlying implementation is known as *violating the abstraction barrier*.\n\nIt's possible that you passed the doctests for the previous questions even if you violated the abstraction barrier. To check whether or not you did so, run the following command:\n\nThe `check_city_abstraction` function exists only for the doctest, which swaps out the implementations of the original abstraction with something else, runs the tests from the previous two parts, then restores the original abstraction.\n\nThe nature of the abstraction barrier guarantees that changing the implementation of a data abstraction should not affect the functionality of any programs that use that data abstraction, as long as the constructors and selectors were used properly.\n\nIf you passed the Ok tests for the previous questions but not this one, the fix is simple! Just replace any code that violates the abstraction barrier with the appropriate constructor or selector.\n\nMake sure that your functions pass the tests with both the first and the second implementations of the data abstraction and that you understand why they should work for both before moving on.\n"
+  }
+ }
+}

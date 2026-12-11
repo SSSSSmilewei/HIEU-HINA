@@ -1,0 +1,213 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-333a",
+  "title": "Secrets",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/333/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nGerald 一直在偷偷出售国家机密。所有机密的售价均为 $n$ 马克。Gerald 所出售机密的那个国家没有纸币，只有硬币，并且只有面额为三的幂的所有正整数面值的硬币：1 马克、3 马克、9 马克、27 马克等。没有其他面额的硬币。当然，Gerald 希望买家都能正好付清，不用找零。而且所有买家都很尊重他，如果可能的话都会尝试正好付清。\n\n但并不总是都这么顺利。\n\n有一天，一位倒霉的买家来了。他无法凑出正好的金额。于是他拿出自己所有的硬币，尝试用尽量少的硬币给 Gerald 支付一个超过所需金额的数。那么 Gerald 最多可能收到多少枚硬币？\n\n上一段的正式表述：我们考虑所有无法用硬币正好支付 $n$ 马克的组合。对于每种情况，计算买家至少要用多少枚硬币才能支付不少于 $n$ 马克。在所有这些情况中，求出最小硬币数的最大值。这个值就是我们所要求的答案。\n\n### 输入格式\n\n一行一个整数 $n$（$1 \\leq n \\leq 10^{17}$）。\n\n请不要在 C++ 中使用 %lld 读写 64 位整数。建议使用 cin、cout 流或 %I64d。\n\n### 输出格式\n\n输出一行一个整数：倒霉买家支付时 Gerald 最多可能收到的硬币数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n4\n\n输出：\n2\n```\n\n### 说明/提示\n\n在第一个测试样例中，如果买家只有一枚面值不小于 3 马克的硬币，那么想要支付 1 马克时，他不得不用掉这枚硬币。在本样例中，买家不能有面值为 1 马克的硬币，否则他就可以正好付清。\n\n在第二个测试样例中，如果买家正好有三枚 3 马克的硬币，为了支付 4 马克，他必须用掉其中两枚硬币。买家不会给出三枚硬币，因为他希望支付的硬币数量尽量少。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "4",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy"
+  ],
+  "statementEn": "Gerald has been selling state secrets at leisure. All the secrets cost the same: n marks. The state which secrets Gerald is selling, has no paper money, only coins. But there are coins of all positive integer denominations that are powers of three: 1 mark, 3 marks, 9 marks, 27 marks and so on. There are no coins of other denominations. Of course, Gerald likes it when he gets money without the change. And all buyers respect him and try to give the desired sum without change, if possible. But this does not always happen.\n\nOne day an unlucky buyer came. He did not have the desired sum without change. Then he took out all his coins and tried to give Gerald a larger than necessary sum with as few coins as possible. What is the maximum number of coins he could get?\n\nThe formal explanation of the previous paragraph: we consider all the possible combinations of coins for which the buyer can not give Gerald the sum of n marks without change. For each such combination calculate the minimum number of coins that can bring the buyer at least n marks. Among all combinations choose the maximum of the minimum number of coins. This is the number we want.\n\n### Input\n\nThe single line contains a single integer n (1 ≤ n ≤ 1017).\n\nPlease, do not use the %lld specifier to read or write 64 bit integers in C++. It is preferred to use the cin, cout streams or the %I64d specifier.\n\n### Output\n\nIn a single line print an integer: the maximum number of coins the unlucky buyer could have paid with.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n4\n\nOutput:\n2\n```\n\n### Note\n\nIn the first test case, if a buyer has exactly one coin of at least 3 marks, then, to give Gerald one mark, he will have to give this coin. In this sample, the customer can not have a coin of one mark, as in this case, he will be able to give the money to Gerald without any change.\n\nIn the second test case, if the buyer had exactly three coins of 3 marks, then, to give Gerald 4 marks, he will have to give two of these coins. The buyer cannot give three coins as he wants to minimize the number of coins that he gives.\n"
+}

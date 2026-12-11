@@ -1,0 +1,309 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-626b",
+  "title": "Cards",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/626/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nCatherine 有 $n$ 张卡牌，每张都是红色、绿色或蓝色之一。只要还剩下至少两张卡牌，她就可以进行以下两种操作之一：\n\n- 选择任意两张（不一定相邻）颜色不同的卡牌，并将它们交换为第三种颜色的新卡牌；\n- 选择任意两张（不一定相邻）颜色相同的卡牌，并将它们交换为一张相同颜色的新卡牌。\n\n她重复这个过程，直到只剩下一张卡牌。请问最后可能剩下的卡牌颜色有哪些？\n\n### 输入格式\n\n输入的第一行包含一个整数 $n$（$1 \\leq n \\leq 200$），表示卡牌的总数。\n\n接下来一行包含一个长度为 $n$ 的字符串 $s$，表示每张卡牌的颜色。$s$ 仅包含字符 'B'、'G' 和 'R'，分别代表蓝色、绿色和红色。\n\n### 输出格式\n\n输出一个最多包含三个字符的字符串，按字母序给出可能作为最后一张卡牌颜色的集合（使用与输入相同的符号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\nRB\n\n输出：\nG\n```\n\n**样例 2**\n\n```text\n输入：\n3\nGRG\n\n输出：\nBR\n```\n\n**样例 3**\n\n```text\n输入：\n5\nBBBBB\n\n输出：\nB\n```\n\n### 说明/提示\n\n在第一个样例中，Catherine 有一张红卡和一张蓝卡，她必须将它们交换成一张绿卡。\n\n在第二个样例中，Catherine 有两张绿卡和一张红卡。她有两种选择：可以先用两张绿卡换成一张绿卡，然后用这张绿卡和红卡换成一张蓝卡。或者，先用一张绿卡和一张红卡换成一张蓝卡，再用蓝卡和剩下的绿卡换成一张红卡。\n\n在第三个样例中，Catherine 只有蓝卡，因此只能一直用蓝卡换蓝卡。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2\nRB",
+        "output": "G",
+        "hidden": false
+      },
+      {
+        "input": "3\nGRG",
+        "output": "BR",
+        "hidden": false
+      },
+      {
+        "input": "5\nBBBBB",
+        "output": "B",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "dp",
+    "math"
+  ],
+  "statementEn": "Catherine has a deck of n cards, each of which is either red, green, or blue. As long as there are at least two cards left, she can do one of two actions:\n\n- take any two (not necessarily adjacent) cards with different colors and exchange them for a new card of the third color;\n- take any two (not necessarily adjacent) cards with the same color and exchange them for a new card with that color.\n\nShe repeats this process until there is only one card left. What are the possible colors for the final card?\n\n### Input\n\nThe first line of the input contains a single integer n (1 ≤ n ≤ 200) — the total number of cards.\n\nThe next line contains a string s of length n — the colors of the cards. s contains only the characters 'B', 'G', and 'R', representing blue, green, and red, respectively.\n\n### Output\n\nPrint a single string of up to three characters — the possible colors of the final card (using the same symbols as the input) in alphabetical order.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\nRB\n\nOutput:\nG\n```\n\n**Example 2**\n\n```text\nInput:\n3\nGRG\n\nOutput:\nBR\n```\n\n**Example 3**\n\n```text\nInput:\n5\nBBBBB\n\nOutput:\nB\n```\n\n### Note\n\nIn the first sample, Catherine has one red card and one blue card, which she must exchange for a green card.\n\nIn the second sample, Catherine has two green cards and one red card. She has two options: she can exchange the two green cards for a green card, then exchange the new green card and the red card for a blue card. Alternatively, she can exchange a green and a red card for a blue card, then exchange the blue card and remaining green card for a red card.\n\nIn the third sample, Catherine only has blue cards, so she can only exchange them for more blue cards.\n"
+}

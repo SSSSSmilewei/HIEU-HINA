@@ -1,0 +1,575 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc057b",
+  "title": "Checkpoints",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc057/tasks/abc057_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n在 $xy$ 平面上，有 $N$ 名学生和 $M$ 个检查点。  \n第 $i$ 名学生的位置为 $(a_i, b_i)\\ (1 \\leq i \\leq N)$，编号为 $j$ 的检查点的位置为 $(c_j, d_j)\\ (1 \\leq j \\leq M)$。  \n现在发出集合信号，每位学生需要前往与自己曼哈顿距离最近的检查点集合。  \n两个点 $(x_1, y_1)$ 和 $(x_2, y_2)$ 之间的曼哈顿距离为 $|x_1 - x_2| + |y_1 - y_2|$。  \n这里，$|x|$ 表示 $x$ 的绝对值。  \n如果有多个距离最近的检查点，则选择编号最小的那个。  \n请在集合信号发出后，求出每位学生将前往哪个检查点。\n\n### 输入格式\n\n输入以如下格式从标准输入读入。\n\n> $N$ $M$  \n> $a_1$ $b_1$  \n> $\\vdots$  \n> $a_N$ $b_N$  \n> $c_1$ $d_1$  \n> $\\vdots$  \n> $c_M$ $d_M$\n\n### 输出格式\n\n输出 $N$ 行。  \n第 $i$ 行输出第 $i$ 名学生将前往的检查点的编号。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 2\n2 0\n0 0\n-1 0\n1 0\n\n输出：\n2\n1\n```\n\n**样例 2**\n\n```text\n输入：\n3 4\n10 10\n-$10 -10$\n3 3\n1 2\n2 3\n3 5\n3 5\n\n输出：\n3\n1\n2\n```\n\n**样例 3**\n\n```text\n输入：\n5 5\n-$100000000 -100000000$\n-100000000 100000000\n$100000000 -100000000$\n100000000 100000000\n0 0\n0 0\n100000000 100000000\n$100000000 -100000000$\n-100000000 100000000\n-$100000000 -100000000$\n\n输出：\n5\n4\n3\n2\n1\n```\n\n### 说明/提示\n\n## 限制条件\n\n- $1 \\leq N, M \\leq 50$\n- $-10^8 \\leq a_i, b_i, c_j, d_j \\leq 10^8$\n- 所有输入均为整数。\n\n## 样例解释 1\n\n第 $1$ 名学生与各检查点的曼哈顿距离如下：  \n- 到编号 $1$ 的检查点的距离为 $|2-(-1)|+|0-0|=3$  \n- 到编号 $2$ 的检查点的距离为 $|2-1|+|0-0|=1$  \n因此，最近的检查点编号为 $2$，所以第 $1$ 行输出 $2$。  \n第 $2$ 名学生与各检查点的曼哈顿距离如下：  \n- 到编号 $1$ 的检查点的距离为 $|0-(-1)|+|0-0|=1$  \n- 到编号 $2$ 的检查点的距离为 $|0-1|+|0-0|=1$  \n当有多个最近的检查点时，选择编号最小的那个，因此第 $2$ 行输出 $1$。\n\n## 样例解释 2\n\n也可能存在多个检查点位于同一坐标的情况。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 4\n10 10\n-10 -10\n3 3\n1 2\n2 3\n3 5\n3 5",
+        "output": "3\n1\n2",
+        "hidden": false
+      },
+      {
+        "input": "2 2\n2 0\n0 0\n-1 0\n1 0",
+        "output": "2\n1",
+        "hidden": false
+      },
+      {
+        "input": "5 5\n-100000000 -100000000\n-100000000 100000000\n100000000 -100000000\n100000000 100000000\n0 0\n0 0\n100000000 100000000\n100000000 -100000000\n-100000000 100000000\n-100000000 -100000000",
+        "output": "5\n4\n3\n2\n1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "There are N students and M checkpoints on the $xy-plane$.\nThe coordinates of the $i-th$ $student (1 \\leq i \\leq N) is (a_i$,$b_i)$, and the coordinates of the checkpoint numbered $j (1 \\leq j \\leq M) is (c_j$,$d_j)$.\nWhen the teacher gives a signal, each student has to go to the nearest checkpoint measured in Manhattan distance.\nThe Manhattan distance between two $points (x_1$,$y_1) and (x_2$,$y_2) is$ |$x_1-x_2$|+|$y_1-y_2$|.\nHere, |x| denotes the absolute value of x.\nIf there are multiple nearest checkpoints for a student, $he/she$ will select the checkpoint with the smallest index.\nWhich checkpoint will each student go to?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN M\na_1 b_1\n:\na_N b_N\nc_1 d_1\n:\nc_M d_M\n\n### Output\n\nPrint N lines.\nThe $i-th$ $line (1 \\leq i \\leq N) should$ contain the index of the checkpoint for the $i-th$ student to go.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2\n2 0\n0 0\n-1 0\n1 0\n\nOutput:\n2\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 4\n10 10\n-$10 -10$\n3 3\n1 2\n2 3\n3 5\n3 5\n\nOutput:\n3\n1\n2\n```\n\n**Example 3**\n\n```text\nInput:\n5 5\n-$100000000 -100000000$\n-100000000 100000000\n$100000000 -100000000$\n100000000 100000000\n0 0\n0 0\n100000000 100000000\n$100000000 -100000000$\n-100000000 100000000\n-$100000000 -100000000$\n\nOutput:\n5\n4\n3\n2\n1\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N$,$M \\leq 50$\n* -$10^8 \\leq a_i$,b_i,c_j,$d_j \\leq 10^8$\n* All input values are integers.\n"
+}

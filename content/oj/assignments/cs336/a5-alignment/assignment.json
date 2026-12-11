@@ -1,0 +1,222 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs336",
+  "id": "a5-alignment",
+  "title": "作业 5：Alignment——SFT 损失、DPO 与 GRPO",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://github.com/stanford-cs336/assignment5",
+  "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a5",
+  "repoDir": "assignment/a5",
+  "intro": "对应官方 Assignment 5「Alignment」的核心损失函数：带提示掩码的 SFT 交叉熵、DPO 的偏好损失、GRPO 的组内优势与策略梯度损失（官方作业在 GPU 上训练真实模型，站内题把「损失与梯度数学」拆成可精确验证的数值题）。\n\n见[讲义 15：SFT 与 RLHF](/courses/cs336/learn/alignment-sft-rlhf)与[讲义 16：RLVR 与 GRPO](/courses/cs336/learn/rlvr)。浮点结果按 $10^{-4}$ 容差判题（输出 6 位小数）。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "sft-loss",
+      "title": "第 1 题：SFT 的提示掩码交叉熵",
+      "titleEn": "Task 1: Prompt-Masked SFT Cross-Entropy",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现 SFT 损失（官方 Assignment 5 的 SFT loss，见[讲义 15：SFT 与 RLHF](/courses/cs336/learn/alignment-sft-rlhf)）。\n\n**输入**（全部空白分隔）：\n\n- `T P V` —— 序列长度、提示长度（损失只算 $t \\ge P$ 的位置）、词表大小；\n- `T` 行：每行 `V` 个浮点数，各位置的 logits；\n- 最后 `T` 个整数：每个位置的目标 token 序号（$0 \\le y_t < V$）。\n\n**输出**（保留 6 位小数）：对**回答部分**求平均的交叉熵\n\n$$\\mathcal{L} = \\frac{1}{T-P}\\sum_{t=P}^{T-1}\\left(\\log\\sum_v e^{z_{t,v}} - z_{t,y_t}\\right)$$\n\n**要求**：log-sum-exp 用数值稳定写法（先减最大值）。",
+      "statementEn": "Implement the SFT loss (the SFT loss of the official Assignment 5; see [Lecture 15: SFT and RLHF](/courses/cs336/learn/alignment-sft-rlhf)).\n\n**Input** (whitespace-separated):\n\n- `T P V` — sequence length, prompt length (loss only over $t \\ge P$), vocab size;\n- `T` rows: `V` floats each, the logits per position;\n- finally `T` integers: the target token id per position ($0 \\le y_t < V$).\n\n**Output** (6 decimal places): the average cross-entropy over the **response** tokens\n\n$$\\mathcal{L} = \\frac{1}{T-P}\\sum_{t=P}^{T-1}\\left(\\log\\sum_v e^{z_{t,v}} - z_{t,y_t}\\right)$$\n\n**Requirement**: compute the log-sum-exp in the numerically stable way (subtract the max first).",
+      "editable": [
+        "sft.py"
+      ],
+      "focus": {
+        "file": "sft.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 2 3\n0.2 0.5 0.1\n1.0 0.2 0.3\n0.1 0.2 0.9\n0.4 0.1 0.5\n0 1 2 1\n",
+            "output": "1.005821\n",
+            "hidden": false
+          },
+          {
+            "input": "3 0 2\n1.0 0.0\n0.0 1.0\n0.5 0.5\n0 1 1\n",
+            "output": "0.439890\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 15：SFT 与 RLHF",
+          "href": "/courses/cs336/learn/alignment-sft-rlhf"
+        }
+      ],
+      "hints": [
+        "log-sum-exp：lse(z) = max(z) + log(sum(exp(z - max(z)))，一行就能写完。",
+        "每个位置只算两个数：lse 与目标 logit 之差；从 P 到 T-1 累加再除 (T-P)。",
+        "别对提示位置求损失——那是这题的全部考点。"
+      ],
+      "tags": [
+        "sft",
+        "交叉熵",
+        "微调"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "dpo-loss",
+      "title": "第 2 题：DPO 偏好损失",
+      "titleEn": "Task 2: DPO Preference Loss",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现 DPO 损失（官方 Assignment 5 可选部分的安全对齐方法，见[讲义 15：SFT 与 RLHF](/courses/cs336/learn/alignment-sft-rlhf)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`N beta` —— 偏好对数与 $\\beta$；\n- 接下来 `N` 行：每行 4 个浮点数 `pol_c ref_c pol_r ref_r` —— 当前策略对选中回答的 log 概率、参考策略对选中回答的 log 概率、当前策略对被拒回答的 log 概率、参考策略对被拒回答的 log 概率。\n\n**输出**（保留 6 位小数）：\n\n- 前 `N` 行：每对的损失 $-\\log\\sigma\\!\\left(\\beta\\left[(\\text{pol}_c - \\text{ref}_c) - (\\text{pol}_r - \\text{ref}_r)\\right]\\right)$；\n- 最后一行：`N` 对的平均损失。",
+      "statementEn": "Implement the DPO loss (the optional safety-alignment method of the official Assignment 5; see [Lecture 15: SFT and RLHF](/courses/cs336/learn/alignment-sft-rlhf)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `N beta` — number of preference pairs and $\\beta$;\n- Next `N` lines: 4 floats each, `pol_c ref_c pol_r ref_r` — the policy log-probability of the chosen completion, the reference log-probability of the chosen completion, the policy log-probability of the rejected completion, the reference log-probability of the rejected completion.\n\n**Output** (6 decimal places):\n\n- First `N` lines: the loss per pair, $-\\log\\sigma\\!\\left(\\beta\\left[(\\text{pol}_c - \\text{ref}_c) - (\\text{pol}_r - \\text{ref}_r)\\right]\\right)$;\n- Last line: the mean loss over the `N` pairs.",
+      "editable": [
+        "dpo.py"
+      ],
+      "focus": {
+        "file": "dpo.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "3 0.1\n-1.2 -1.1 -2.0 -1.8\n-0.5 -0.6 -0.9 -0.7\n-1.0 -1.0 -1.0 -1.0\n",
+            "output": "0.688160\n0.678260\n0.693147\n0.686522\n",
+            "hidden": false
+          },
+          {
+            "input": "2 0.5\n-2.0 -2.5 -3.0 -2.0\n-1.0 -1.2 -0.8 -1.5\n",
+            "output": "0.386871\n0.825939\n0.606405\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 15：SFT 与 RLHF",
+          "href": "/courses/cs336/learn/alignment-sft-rlhf"
+        },
+        {
+          "label": "DPO 论文"
+        }
+      ],
+      "hints": [
+        "先把 (pol_c − ref_c) − (pol_r − ref_r) 算出来，再乘 beta、过 sigmoid、取负 log。",
+        "log σ(x) 有稳定等价式：−log(1+e^(−x))；x 很大时它趋近 0，不会溢出。",
+        "平均损失就是对 N 个损失求均值，最后一行输出。"
+      ],
+      "tags": [
+        "dpo",
+        "偏好优化",
+        "对齐"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "grpo-advantage",
+      "title": "第 3 题：GRPO 组内优势与策略梯度损失",
+      "titleEn": "Task 3: GRPO Group Advantages and Policy-Gradient Loss",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "实现 GRPO 的优势计算与最简单的策略梯度损失（官方 Assignment 5 的 RL 部分，见[讲义 16：RLVR 与 GRPO](/courses/cs336/learn/rlvr)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`G K` —— 组数与每组采样数；\n- `G` 行：每行 `K` 个浮点数——该组的奖励；\n- 再 `G` 行：每行 `K` 个浮点数——各采样的 log 概率。\n\n**输出**（保留 6 位小数）：\n\n- 前 `G` 行：每组的优势 $A = \\dfrac{r - \\bar r}{\\mathrm{std}(r)}$（总体标准差，除以 $K$；若 $\\mathrm{std} < 10^{-8}$，全组优势为 0）；\n- 最后一行：损失 $-\\dfrac{1}{GK}\\sum_i A_i \\cdot \\log p_i$。",
+      "statementEn": "Implement GRPO's advantage computation and the simplest policy-gradient loss (the RL part of the official Assignment 5; see [Lecture 16: RLVR and GRPO](/courses/cs336/learn/rlvr)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `G K` — number of groups and samples per group;\n- `G` rows: `K` floats each — the rewards of that group;\n- another `G` rows: `K` floats each — the log-probabilities of the samples.\n\n**Output** (6 decimal places):\n\n- First `G` lines: per-group advantages $A = \\dfrac{r - \\bar r}{\\mathrm{std}(r)}$ (population standard deviation, dividing by $K$; if $\\mathrm{std} < 10^{-8}$, all advantages of the group are 0);\n- Last line: the loss $-\\dfrac{1}{GK}\\sum_i A_i \\cdot \\log p_i$.",
+      "editable": [
+        "grpo.py"
+      ],
+      "focus": {
+        "file": "grpo.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "2 4\n1 1 0 0\n0 0 1 1\n-1.2 -1.1 -1.3 -1.0\n-0.5 -0.4 -0.6 -0.3\n",
+            "output": "1.000000 1.000000 -1.000000 -1.000000\n-1.000000 -1.000000 1.000000 1.000000\n-0.000000\n",
+            "hidden": false
+          },
+          {
+            "input": "1 8\n1 1 0 0 0 0 0 0\n-0.5 -0.6 -0.7 -0.8 -0.9 -1.0 -1.1 -1.2\n",
+            "output": "1.732051 1.732051 -0.577350 -0.577350 -0.577350 -0.577350 -0.577350 -0.577350\n-0.173205\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 16：RLVR 与 GRPO",
+          "href": "/courses/cs336/learn/rlvr"
+        },
+        {
+          "label": "DeepSeekMath（GRPO 出处）"
+        }
+      ],
+      "hints": [
+        "一组一组归一化：均值和标准差都在组内算（除以 K，不是 K-1）。",
+        "全 1 或全 0 的奖励组 std=0，优势全 0——这是刻意设计的除零保护。",
+        "损失把所有 (A, logp) 摊平后求均值，注意负号。"
+      ],
+      "tags": [
+        "grpo",
+        "强化学习",
+        "对齐"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "lec07-q1",
+    "type": "choice",
+    "prompt": "一个 CUDA block 有 384 个线程。它会被划分成多少个 warp？",
+    "options": ["13", "12", "6", "24"],
+    "answer": 1,
+    "explain": "每 warp 32 线程：$\\lceil 384 / 32 \\rceil = 12$。384 恰好整除；若不能整除则向上取整，例如 100 线程的 block 有 4 个 warp。",
+    "origin": "review"
+  },
+  {
+    "id": "lec07-q2",
+    "type": "choice",
+    "prompt": "某 GPU 有 100 个 SM，每个 SM 最多同时驻留 48 个 warp。全 GPU 同时驻留的线程总数是多少？",
+    "options": ["4,800", "1,536", "153,600", "4,800,000"],
+    "answer": 2,
+    "explain": "$100 \\times 48 \\times 32 = 153{,}600$：SM 数 × 每 SM warp 数 × 每 warp 32 线程。这个驻留线程池就是 GPU 用来藏访存时延的本钱。",
+    "origin": "review"
+  },
+  {
+    "id": "lec07-q3",
+    "type": "choice",
+    "prompt": "一个 warp 内 32 个线程执行 if/else：16 个线程走 A 分支（耗时 $T_A$）、16 个走 B 分支（耗时 $T_B$）。这个 warp 花在分支上的时间约为？",
+    "options": ["$\\max(T_A, T_B)$：两支并行，取较慢的一支", "$T_A + T_B$：两支串行执行，各有一半线程被掩蔽", "$(T_A + T_B)/2$：每支只做一半工作", "$T_A \\times T_B$：发散有乘法惩罚"],
+    "answer": 1,
+    "explain": "warp 是锁步调度的最小单位，两支不能分头执行：先跑 A 支（走 B 的 16 线程掩蔽），再跑 B 支，总时间 $T_A + T_B$。分支发散的代价是相加——把分支条件安排成整个 warp 同走一支，是写 kernel 的基本功。",
+    "origin": "review"
+  }
+]

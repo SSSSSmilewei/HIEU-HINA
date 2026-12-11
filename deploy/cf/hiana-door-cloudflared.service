@@ -1,0 +1,18 @@
+[Unit]
+Description=HIANA 隧道门：cloudflared（study.hina.club → 本机 8787，无需 sudo）
+# 公网入口是 Cloudflare 边缘，本机只发起出站连接：不用公网 IP、不用开放入站端口、不受备案影响。
+# 域名 study.hina.club 映射到哪个后端（http://localhost:8787）在 Cloudflare Zero Trust 控制台里配，
+# 本单元只负责带着令牌把隧道拉起来；8787 上得先有平台在跑（蛟龙上就是 hiana-standby.target）。
+
+[Service]
+Type=simple
+# 令牌文件（chmod 600）一行：TUNNEL_TOKEN=……
+# 令牌在 Zero Trust 控制台「Networks → Tunnels → 创建隧道」时给出，能重建整条隧道，别泄露。
+# 文件没放好之前本单元起不来，属预期：先放令牌再点火。
+EnvironmentFile=%h/.config/hiana-door/tunnel.env
+ExecStart=__CLOUDFLARED__ --no-autoupdate tunnel run
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

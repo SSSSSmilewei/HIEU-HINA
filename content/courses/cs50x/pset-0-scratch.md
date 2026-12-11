@@ -1,5 +1,7 @@
 # Starting from Scratch
 
+> 原文出自 Harvard [CS50x 2026](https://cs50.harvard.edu/x/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 该选择你自己的冒险了！你的任务很简单：在 [scratch.mit.edu](https://scratch.mit.edu) 上用 Scratch 实现任何你想做的项目，可以是互动故事、游戏、动画，或其他任何东西，只需满足以下要求：
 
 - 你的项目必须至少使用两个角色（sprite），其中至少一个不能是猫。

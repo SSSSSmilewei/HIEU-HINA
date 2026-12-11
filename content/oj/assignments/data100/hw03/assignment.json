@@ -1,0 +1,279 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "data100",
+ "id": "hw03",
+ "title": "作业 3：最小二乘、梯度下降与正则化（纯 Python）",
+ "semester": "sp25",
+ "language": "zh",
+ "source": "https://ds100.org/sp25/",
+ "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+ "item": "hw03",
+ "repoDir": "hw/hw03",
+ "intro": "改编自官方 lab05（小费数据的 MSE/MAE 建模）、lab08（模型选择）与第 12、13、16 讲：闭式解、正规方程、梯度下降与岭回归全部亲手实现。判题环境没有 numpy，矩阵运算就是嵌套循环。数值题按浮点容差判题（`1e-6`），输出统一保留 6 位小数。先读第 12 讲（普通最小二乘）与第 13 讲（梯度下降）的笔记再动手。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "simple-linear-regression",
+   "title": "第 1 题：简单线性回归",
+   "titleEn": "Task 1: Simple Linear Regression",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "从 $(x, y)$ 样本计算简单线性回归的斜率、截距与决定系数 $R^2$（闭式解）。\n\n**输入**：第 1 行是样本数 $n$（$3 \\le n \\le 300$）；随后 $n$ 行每行 `x y` 两个浮点数。\n\n**输出**（每行一个数，保留 6 位小数）：\n\n1. 斜率 $\\hat{\\theta}_1$；2. 截距 $\\hat{\\theta}_0$；3. $R^2$。\n\n**公式**：$\\hat{\\theta}_1 = \\dfrac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (x_i-\\bar{x})^2}$，$\\hat{\\theta}_0 = \\bar{y} - \\hat{\\theta}_1 \\bar{x}$，$R^2 = \\dfrac{\\left[\\sum (x_i-\\bar{x})(y_i-\\bar{y})\\right]^2}{\\sum (x_i-\\bar{x})^2 \\sum (y_i-\\bar{y})^2}$（即相关系数的平方）。测试数据保证分母非零。\n",
+   "statementEn": "Compute the slope, intercept, and coefficient of determination $R^2$ of a simple linear regression from $(x, y)$ samples (closed form).\n\n**Input**: line 1 is the sample count $n$ ($3 \\le n \\le 300$); then $n$ lines, each `x y` (two floats).\n\n**Output** (one number per line, 6 decimal places):\n\n1. slope $\\hat{\\theta}_1$; 2. intercept $\\hat{\\theta}_0$; 3. $R^2$.\n\n**Formulas**: $\\hat{\\theta}_1 = \\dfrac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum (x_i-\\bar{x})^2}$, $\\hat{\\theta}_0 = \\bar{y} - \\hat{\\theta}_1 \\bar{x}$, $R^2 = \\dfrac{\\left[\\sum (x_i-\\bar{x})(y_i-\\bar{y})\\right]^2}{\\sum (x_i-\\bar{x})^2 \\sum (y_i-\\bar{y})^2}$ (the squared correlation coefficient). Test data guarantees nonzero denominators.\n",
+   "editable": [
+    "slr.py"
+   ],
+   "focus": {
+    "file": "slr.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "30\n-0.952 -4.0172\n-0.687 -2.2072\n0.157 -0.2311\n0.238 0.1425\n2.598 5.3146\n-3.932 -8.2925\n-8.187 -15.8111\n-9.162 -19.755\n9.644 20.7092\n2.311 4.3021\n-6.85 -12.4794\n-8.809 -17.5026\n-6.196 -12.3795\n-0.721 -1.1952\n-1.189 -1.7141\n2.806 4.6003\n-0.005 -0.588\n-4.437 -9.8166\n9.953 21.8205\n4.156 8.2602\n-3.694 -7.2828\n-8.596 -16.3727\n5.326 9.0827\n-2.27 -3.4058\n9.161 18.341\n-5.806 -11.639\n8.205 13.6561\n-2.052 -3.5784\n-8.539 -18.2709\n-4.604 -10.4696\n",
+      "output": "2.003106\n-0.213790\n0.991675\n",
+      "hidden": false
+     },
+     {
+      "input": "80\n-0.509 -1.2709\n-7.148 7.6261\n-9.783 13.2619\n6.207 -7.8935\n3.812 -8.2859\n3.226 -6.7408\n-7.094 9.2576\n8.119 -11.6313\n-8.824 13.6486\n3.739 -6.5024\n-3.26 0.9217\n-9.628 17.1529\n-8.784 15.7426\n-8.18 10.7528\n9.743 -13.4608\n-1.536 1.9026\n-7.299 9.6142\n-6.73 13.314\n3.937 -4.4524\n6.314 -8.9852\n-1.99 0.0475\n-0.465 2.3404\n-2.308 7.413\n9.349 -13.2571\n9.526 -15.5014\n-2.737 2.0961\n3.802 -6.2694\n-5.301 6.8607\n-2.734 -0.4444\n0.0 -0.3247\n-9.437 15.323\n0.38 -2.9505\n-5.557 6.1115\n5.438 -7.063\n-7.948 10.433\n3.918 -6.3605\n-9.263 13.5132\n2.739 -1.844\n-8.959 11.7833\n-4.362 6.9762\n-0.475 3.4802\n9.118 -14.4109\n-6.649 12.0883\n-6.215 8.2324\n4.971 -7.2102\n-4.635 6.8006\n5.413 -9.1333\n-9.827 16.299\n-9.2 8.5379\n9.97 -19.8393\n0.072 2.0731\n5.748 -8.2919\n6.639 -11.1144\n0.545 -2.2043\n-0.452 -0.6846\n8.934 -14.7983\n7.886 -10.7411\n7.463 -9.4279\n-4.434 9.4743\n3.919 -6.917\n4.094 -5.6826\n-4.901 9.3474\n3.666 -5.9561\n7.729 -12.8412\n-1.594 2.5382\n9.59 -11.7165\n1.199 -5.7775\n9.24 -17.826\n5.209 -10.7088\n8.019 -10.3808\n5.785 -10.7007\n-2.631 2.8315\n4.717 -7.5037\n4.203 -6.4845\n8.076 -10.5376\n8.21 -17.4126\n0.699 -0.4543\n-8.034 9.6821\n-2.937 2.1878\n3.782 -0.282\n",
+      "output": "-1.496995\n-0.409040\n0.949420\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 12 讲：普通最小二乘法（多元回归）",
+     "href": "/courses/data100/learn/lec12"
+    }
+   ],
+   "hints": [
+    "先算 x̄ 与 ȳ，再累计 Sxx、Syy、Sxy 三个和。",
+    "截距用 θ̂0 = ȳ − θ̂1·x̄ 收尾，不要另起一套公式。",
+    "R² 就是相关系数 r 的平方，分子分母都别再除 n（会约掉）。"
+   ],
+   "tags": [
+    "最小二乘",
+    "相关系数"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "mae-ternary",
+   "title": "第 2 题：常数模型的 MAE（三段式搜索）",
+   "titleEn": "Task 2: MAE of the Constant Model (Ternary Search)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "常数模型 $\\hat{y} = c$ 在平均绝对误差（MAE）下的最优常数 $c^*$ 与最小 MAE（改编自官方 lab05；本题要求用**三段式搜索**数值求最小，不许直接套中位数公式——虽然答案确实是中位数）。\n\n**输入**：第 1 行是 $n$（保证为**奇数**）；第 2 行是 $n$ 个浮点数 $y_i$。\n\n**输出**（每行一个数，保留 6 位小数）：\n\n1. 最优常数 $c^*$；2. 最小平均绝对误差 $\\dfrac{1}{n}\\sum |y_i - c^*|$。\n\n**算法要求**：在区间 $[\\min y, \\max y]$ 上做三段式搜索：取三分点 $m_1 = l + (r-l)/3$、$m_2 = r - (r-l)/3$，若 $\\text{MAE}(m_1) < \\text{MAE}(m_2)$ 则舍去 $[m_2, r]$，否则舍去 $[l, m_1]$；重复到区间宽度小于 $10^{-7}$，取区间中点为 $c^*$。MAE 是关于 $c$ 的凸函数，三段式搜索必定收敛。\n",
+   "statementEn": "Find the optimal constant $c^*$ of the constant model $\\hat{y} = c$ under mean absolute error (MAE), and the minimal MAE (adapted from official lab05; you are asked to find the minimum with **ternary search** rather than the median formula — though the answer is indeed the median).\n\n**Input**: line 1 is $n$ (guaranteed **odd**); line 2 holds $n$ floats $y_i$.\n\n**Output** (one number per line, 6 decimal places):\n\n1. the optimal constant $c^*$; 2. the minimal $\\dfrac{1}{n}\\sum |y_i - c^*|$.\n\n**Algorithm**: ternary search on $[\\min y, \\max y]$: with $m_1 = l + (r-l)/3$ and $m_2 = r - (r-l)/3$, if $\\text{MAE}(m_1) < \\text{MAE}(m_2)$ drop $[m_2, r]$, otherwise drop $[l, m_1]$; repeat until the interval is narrower than $10^{-7}$ and take its midpoint as $c^*$. MAE is convex in $c$, so the search converges.\n",
+   "editable": [
+    "mae.py"
+   ],
+   "focus": {
+    "file": "mae.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "31\n16.49 68.98 63.5 47.91 21.6 79.26 80.79 51.25 50.51 23.61 0.32 37.1 58.54 6.93 79.38 23.23 23.27 4.23 99.76 73.87 87.5 61.59 3.41 32.89 49.76 11.58 95.2 36.84 15.48 81.75 12.49\n",
+      "output": "47.910000\n26.199032\n",
+      "hidden": false
+     },
+     {
+      "input": "101\n95.82 14.04 2.36 99.86 18.43 12.06 65.14 34.56 88.96 23.17 95.95 31.95 60.11 93.21 68.53 92.38 70.81 4.84 88.14 58.96 31.07 19.01 84.98 58.28 93.8 77.4 96.12 56.63 69.84 61.23 25.84 95.67 31.25 78.11 95.46 65.09 14.22 82.52 66.75 18.5 4.91 53.18 3.23 92.51 50.63 51.73 40.94 66.1 91.65 30.73 37.38 58.26 29.73 59.56 54.31 43.35 67.32 52.82 8.81 99.65 35.57 43.18 40.28 92.95 95.22 51.2 40.07 9.66 89.55 17.14 54.66 34.91 32.83 35.72 19.13 3.7 53.55 79.59 64.71 20.15 69.37 5.21 41.07 82.81 92.1 46.06 84.65 49.85 52.4 58.45 99.13 74.37 47.3 72.73 64.33 35.38 78.42 81.98 60.84 94.27 1.82\n",
+      "output": "56.630000\n24.353960\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 11 讲：常数模型、损失函数与变换",
+     "href": "/courses/data100/learn/lec11"
+    }
+   ],
+   "hints": [
+    "MAE(c) = sum(abs(y - c)) / n，一次 O(n)，每个候选点都要重算。",
+    "三分点写 m1 = l + (r - l) / 3、m2 = r - (r - l) / 3，别用 (2l+r)/3 浮点写法以免边界抖动。",
+    "迭代次数约 log(区间宽度/1e-7)/log(1.5) ≈ 40 次，固定跑 100 次也行。"
+   ],
+   "tags": [
+    "损失函数",
+    "数值优化",
+    "平均绝对误差"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "ols-ridge",
+   "title": "第 3 题：多元 OLS 与岭回归",
+   "titleEn": "Task 3: Multiple OLS and Ridge Regression",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "用正规方程 $\\hat{\\theta} = (X^TX + \\lambda I)^{-1} X^Ty$ 拟合多元线性回归（$\\lambda = 0$ 即普通 OLS，$\\lambda > 0$ 即岭回归；模型不含截距项，$X$ 就是输入的特征矩阵）。\n\n**输入**：第 1 行是 `n d lambda`（$n$ 样本数、$d$ 特征数 $\\le 6$、正则系数 $\\lambda \\ge 0$）；随后 $n$ 行每行 $d+1$ 个浮点数：$d$ 个特征与标签 $y$。\n\n**输出**（保留 6 位小数）：\n\n1. 一行 $d$ 个系数 $\\hat{\\theta}_1 \\dots \\hat{\\theta}_d$（空格分隔）；\n2. 一行训练集均方误差 $\\dfrac{1}{n}\\sum (X\\hat{\\theta} - y)^2$。\n\n线性方程组用**高斯消元**（带部分主元选取）解；$\\lambda > 0$ 保证 $X^TX+\\lambda I$ 可逆。建议把 $X^TX$、$X^Ty$ 的累加与消元分开写清楚。\n",
+   "statementEn": "Fit multiple linear regression via the normal equation $\\hat{\\theta} = (X^TX + \\lambda I)^{-1} X^Ty$ ($\\lambda = 0$ is plain OLS, $\\lambda > 0$ is ridge; the model has no intercept — $X$ is exactly the input feature matrix).\n\n**Input**: line 1 is `n d lambda` ($n$ samples, feature count $d \\le 6$, regularization $\\lambda \\ge 0$); then $n$ lines of $d+1$ floats: $d$ features and the target $y$.\n\n**Output** (6 decimal places):\n\n1. one line with $d$ coefficients $\\hat{\\theta}_1 \\dots \\hat{\\theta}_d$ (space-separated);\n2. one line with the training MSE $\\dfrac{1}{n}\\sum (X\\hat{\\theta} - y)^2$.\n\nSolve the linear system with **Gaussian elimination** (with partial pivoting); $\\lambda > 0$ keeps $X^TX+\\lambda I$ invertible. Keep the accumulation of $X^TX$ and $X^Ty$ separate from the elimination.\n",
+   "editable": [
+    "ols.py"
+   ],
+   "focus": {
+    "file": "ols.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "40 2 0\n0.487 0.038 0.2986\n0.946 0.314 0.9031\n0.192 1.673 -2.7618\n1.313 -0.284 2.3991\n-1.062 -0.242 -1.9661\n1.749 0.169 2.3191\n0.944 -0.375 2.2514\n0.849 -1.646 5.1265\n0.173 0.678 -1.4218\n-0.64 1.83 -4.7842\n-0.416 0.532 -1.2226\n-2.571 1.6 -6.9638\n0.982 -1.068 3.7147\n1.75 -0.083 2.5957\n-0.445 -0.544 0.6829\n0.233 -0.508 1.6255\n-1.149 -1.516 2.1057\n-0.659 1.765 -4.5401\n-0.216 0.584 -1.7606\n-0.881 -0.202 -1.0358\n0.793 2.109 -3.4003\n-0.917 0.833 -2.8703\n1.223 -0.775 3.5829\n-0.035 -1.724 3.5464\n-1.658 0.601 -3.8282\n-0.189 2.321 -4.4271\n0.481 0.448 -0.4165\n1.36 0.691 0.3874\n-1.762 0.021 -2.7357\n0.95 -1.08 3.3075\n0.474 0.116 0.7911\n1.225 -0.944 2.9699\n0.084 -0.762 1.7346\n-2.885 -0.087 -4.1169\n-0.577 0.576 -1.9767\n0.272 1.417 -2.0017\n1.312 0.426 1.1691\n0.631 0.362 -0.0057\n0.445 1.008 -1.4725\n-1.147 0.644 -3.243\n",
+      "output": "0.053398 0.010266\n2.424910\n",
+      "hidden": false
+     },
+     {
+      "input": "60 3 0.5\n0.613 0.324 -0.703 0.3879\n-1.596 0.038 0.964 -1.5845\n0.671 -1.014 1.943 4.1835\n-0.027 0.028 0.017 -0.2405\n1.617 0.096 1.048 2.4905\n0.643 -0.194 0.442 1.7365\n0.482 -0.068 0.108 0.9856\n0.266 0.085 -0.36 0.1199\n-0.842 2.139 0.909 -4.4265\n-0.095 -1.293 -1.525 1.1404\n-0.616 -0.376 -0.358 -0.2256\n-2.397 1.727 -0.34 -7.2369\n-1.811 0.266 -1.466 -4.118\n0.302 0.194 -0.166 -0.1314\n-0.316 0.933 0.095 -2.1969\n2.459 0.104 -0.925 2.1483\n-2.482 0.129 0.901 -3.6667\n-1.177 -0.188 0.149 -0.9972\n-0.112 -0.65 0.701 1.3328\n-1.474 -1.131 -0.33 -0.3098\n0.001 0.046 2.424 1.7327\n-2.196 -1.452 0.166 -0.5304\n2.214 -0.463 -0.401 4.0002\n-0.251 0.548 -0.276 -1.5726\n-0.638 -2.715 0.425 5.2768\n-0.99 -0.581 0.813 0.0855\n0.115 -0.24 0.62 1.0454\n2.064 0.049 -0.268 2.368\n0.097 -0.969 0.659 2.7177\n2.705 -0.811 0.135 6.0956\n-2.062 0.661 1.879 -3.0801\n-0.027 1.262 0.289 -2.271\n0.877 -0.793 1.969 4.1741\n0.006 -0.394 -2.639 -1.5479\n-0.369 -0.007 1.186 1.1086\n0.745 -0.109 -0.661 1.3048\n-0.64 -0.031 1.386 0.0315\n-0.14 0.158 -1.666 -1.7248\n0.187 0.384 -0.364 -1.4083\n-0.81 0.791 -0.793 -3.6269\n0.555 0.579 0.181 -0.0075\n0.847 0.524 0.372 1.0539\n-1.123 2.311 0.296 -6.3196\n0.738 1.074 -1.221 -1.8353\n0.88 0.86 0.063 -0.681\n-0.074 2.259 -0.934 -4.3417\n-0.026 -0.063 -0.538 -0.2343\n0.237 -1.018 2.117 4.252\n0.417 -1.303 -0.358 2.9323\n0.842 -0.093 -1.147 0.5939\n-0.189 0.033 0.912 0.0716\n-1.557 1.232 1.016 -4.4564\n0.775 -0.509 0.731 2.8619\n-1.412 -1.048 -0.138 -0.5394\n-1.193 -0.877 -0.156 -0.1685\n-0.769 -0.232 1.237 0.3576\n0.441 -0.686 -0.675 1.1924\n-0.847 -1.842 -0.136 2.2032\n-0.686 -0.621 -1.298 -0.4708\n0.648 1.246 0.369 -1.307\n",
+      "output": "-0.138568 -0.111243 -0.410881\n1.455117\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 12 讲：普通最小二乘法（多元回归）",
+     "href": "/courses/data100/learn/lec12"
+    },
+    {
+     "label": "第 16 讲：交叉验证与正则化",
+     "href": "/courses/data100/learn/lec16"
+    }
+   ],
+   "hints": [
+    "A = XᵀX + λI 是 d×d，b = Xᵀy 是 d 维；三重循环先算 A，两重循环算 b。",
+    "高斯消元每步选当前列绝对值最大的行做主元（部分主元），消完回代。",
+    "MSE 用求出的 θ 重新算预测值，不要拿消元过程的残差凑。"
+   ],
+   "tags": [
+    "正规方程",
+    "岭回归",
+    "高斯消元"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "gradient-descent",
+   "title": "第 4 题：一元线性回归的梯度下降",
+   "titleEn": "Task 4: Gradient Descent for Univariate Linear Regression",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "对一元线性回归 $\\hat{y} = \\theta_0 + \\theta_1 x$ 实现批量梯度下降，输出收敛后的参数。\n\n**输入**：第 1 行是 $n$（$\\le 200$）；第 2 行 $n$ 个浮点数是 $x$；第 3 行 $n$ 个浮点数是 $y$；第 4 行是 `alpha iters`（学习率与迭代次数，$\\text{iters} \\le 2000$）。\n\n**输出**：一行两个数（空格分隔，保留 6 位小数）：迭代 `iters` 步后的 $\\theta_0$ 与 $\\theta_1$。\n\n**公式**（初始 $\\theta_0 = \\theta_1 = 0$，损失 $J = \\dfrac{1}{2n}\\sum (\\theta_0 + \\theta_1 x_i - y_i)^2$）：\n$\\dfrac{\\partial J}{\\partial \\theta_0} = \\dfrac{1}{n}\\sum (\\theta_0 + \\theta_1 x_i - y_i)$，$\\dfrac{\\partial J}{\\partial \\theta_1} = \\dfrac{1}{n}\\sum (\\theta_0 + \\theta_1 x_i - y_i)x_i$，每步 $\\theta \\leftarrow \\theta - \\alpha \\nabla J$（两分量同步更新）。\n",
+   "statementEn": "Implement batch gradient descent for univariate linear regression $\\hat{y} = \\theta_0 + \\theta_1 x$ and output the converged parameters.\n\n**Input**: line 1 is $n$ ($\\le 200$); line 2 holds $n$ floats $x$; line 3 holds $n$ floats $y$; line 4 is `alpha iters` (learning rate and iteration count, $\\text{iters} \\le 2000$).\n\n**Output**: one line with two numbers (space-separated, 6 decimal places): $\\theta_0$ and $\\theta_1$ after `iters` steps.\n\n**Formulas** (start from $\\theta_0 = \\theta_1 = 0$, loss $J = \\dfrac{1}{2n}\\sum (\\theta_0 + \\theta_1 x_i - y_i)^2$): $\\dfrac{\\partial J}{\\partial \\theta_0} = \\dfrac{1}{n}\\sum (\\theta_0 + \\theta_1 x_i - y_i)$, $\\dfrac{\\partial J}{\\partial \\theta_1} = \\dfrac{1}{n}\\sum (\\theta_0 + \\theta_1 x_i - y_i)x_i$; each step does $\\theta \\leftarrow \\theta - \\alpha \\nabla J$ (both components updated together).\n",
+   "editable": [
+    "gd.py"
+   ],
+   "focus": {
+    "file": "gd.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "50\n3.81 2.307 1.66 9.138 5.779 6.901 5.531 3.835 7.316 5.764 7.812 6.616 8.393 4.394 1.55 1.498 7.232 1.675 6.547 6.208 0.595 7.843 0.33 8.669 8.41 2.159 7.262 7.323 1.25 6.7 1.238 9.132 6.889 9.8 0.535 3.178 6.199 6.082 1.821 8.878 8.465 3.014 1.459 6.677 4.072 6.633 4.933 3.948 0.217 1.349\n7.8403 5.8225 3.5825 19.6479 11.5597 14.5471 11.8146 8.3053 15.7506 12.6692 17.5893 14.4772 18.3744 9.1966 4.6683 4.4621 16.193 5.1037 13.6282 12.7265 1.787 16.3566 2.4002 17.2974 17.8478 5.8535 15.4455 14.8953 3.0372 14.6912 3.8695 19.1828 14.9602 21.3391 1.8901 8.4078 12.8771 14.1746 3.8846 19.4689 17.9357 6.2166 3.9846 14.646 9.4536 14.3271 10.7747 8.7381 1.4859 4.3429\n0.01 500\n",
+      "output": "0.804252 2.035264\n",
+      "hidden": false
+     },
+     {
+      "input": "80\n6.394 0.25 2.75 2.232 7.365 6.767 8.922 0.869 4.219 0.298 2.186 5.054 0.265 1.988 6.499 5.449 2.204 5.893 8.094 0.065 8.058 6.981 3.403 1.555 9.572 3.366 0.927 0.967 8.475 6.037 8.071 7.297 5.362 9.731 3.785 5.52 8.294 6.185 8.617 5.774 7.046 0.458 2.279 2.894 0.798 2.328 1.01 2.78 6.357 3.648 3.702 2.095 2.67 9.367 6.48 6.091 1.711 7.291 1.634 3.795 9.895 6.4 5.569 6.846 8.429 7.76 2.29 0.321 3.155 2.677 2.11 9.429 8.764 3.147 6.554 3.956 9.145 4.589 2.649 2.466\n0.4735 -2.1687 -2.4663 -1.9665 1.1148 1.7993 3.6545 -1.584 0.3709 -1.683 0.1777 1.4204 -1.5938 -2.0169 2.1529 1.1055 0.3289 0.9166 4.0001 -2.3264 3.6221 1.6056 -0.8148 -2.3509 2.635 1.1063 -0.7201 -0.8276 -0.1384 1.7295 2.5914 1.0986 0.0536 2.8632 1.6174 -0.2951 1.7192 2.4543 1.8623 0.5227 1.6208 -3.0123 -0.6406 -1.7626 -0.7158 -0.8328 0.7884 -0.3292 2.5442 -1.4793 -0.2711 -0.6294 1.0807 1.0026 2.2306 1.6369 0.389 2.3579 -1.1309 -0.6241 1.6993 1.3954 0.5928 3.4433 1.6035 2.2004 -2.424 -2.235 -0.1614 0.1625 0.5031 2.6704 1.2648 0.0314 1.794 0.4697 1.8722 1.4279 -0.5876 -0.0672\n0.005 1000\n",
+      "output": "-1.239781 0.395534\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 13 讲：梯度下降",
+     "href": "/courses/data100/learn/lec13"
+    }
+   ],
+   "hints": [
+    "每轮先算全部残差 e_i = θ0 + θ1·x_i − y_i，再算两个梯度。",
+    "θ0 与 θ1 必须同时更新（先算好两个梯度再赋值），别用新 θ0 去算 θ1 的梯度。",
+    "iters 可能到 2000：把每步的循环写进 for 里就行，数据规模很小。"
+   ],
+   "tags": [
+    "梯度下降",
+    "学习率",
+    "MSE"
+   ]
+  }
+ ]
+}

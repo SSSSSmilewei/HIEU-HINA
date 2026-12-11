@@ -1,0 +1,91 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs231",
+ "id": "a3-attention",
+ "title": "作业 3：缩放点积自注意力",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://cs231n.github.io/assignments2026/assignment3/",
+ "license": "题目改编自 Stanford CS231n 课程内容（Transformer 与注意力讲义，cs231n.github.io，MIT 许可）；站内判题改造 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "a3",
+ "repoDir": "assignment/a3",
+ "intro": "官方 Assignment 3 的主题是循环网络、注意力与生成模型；站内把其中最核心、也最有迁移价值的计算——**缩放点积自注意力（Scaled Dot-Product Self-Attention）的前向传播**——抽出来做成一道题。它是 Transformer 的心脏（讲义「注意力」与「Transformer 概览」），也是官方课堂上重点推导的公式。\n\n判题按 $10^{-4}$ 容差比较浮点数（输出 4 位小数即可）。官方完整作业（图像描述、Transformer 训练等）见[官方作业页](https://cs231n.github.io/assignments2026/assignment3/)。",
+ "problems": [
+  {
+   "id": "self-attention",
+   "title": "缩放点积自注意力的前向计算",
+   "titleEn": "Scaled Dot-Product Self-Attention, Forward",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "序列长度为 $T$、特征维度为 $d$。给定查询矩阵 $Q$、键矩阵 $K$、值矩阵 $V$（都是 $T \\times d$），计算自注意力的注意力权重与输出：\n\n$$A = \\mathrm{softmax}\\!\\left(\\frac{Q K^{\\top}}{\\sqrt{d}}\\right) \\quad (T \\times T, \\text{按行归一化}), \\qquad O = A V \\quad (T \\times d)$$\n\n其中 softmax 对每一**行**独立：先减去该行最大值再指数化（防溢出），再归一化为概率。缩放因子 $\\sqrt{d}$ 用来控制点积的方差（$QK^\\top$ 的每个元素是 $d$ 个乘积的和，方差随 $d$ 增长）。\n\n**输入**：第 1 行 `T D`；接下来 `T` 行为 $Q$（`D` 个浮点）；`T` 行为 $K$；`T` 行为 $V$。\n\n**输出**：先 `T` 行注意力矩阵 $A$（每行 `T` 个浮点，4 位小数）；再 `T` 行输出 $O$（每行 `D` 个浮点，4 位小数）。",
+   "statementEn": "A sequence of length $T$ with feature dimension $d$ is given as query, key, and value matrices $Q, K, V$ (each $T \\times d$). Compute the self-attention weights and output:\n\n$$A = \\mathrm{softmax}\\!\\left(\\frac{Q K^{\\top}}{\\sqrt{d}}\\right) \\quad (T \\times T, \\text{row-wise softmax}), \\qquad O = A V \\quad (T \\times d)$$\n\nThe softmax is applied to each **row** independently: subtract the row max before exponentiating (numerical stability), then normalize to probabilities. The scale factor $\\sqrt{d}$ controls the variance of the dot products (each element of $QK^{\\top}$ sums $d$ products).\n\n**Input**: line 1 `T D`; then `T` rows of $Q$ (`D` floats); `T` rows of $K$; `T` rows of $V$.\n\n**Output**: first `T` rows of the attention matrix $A` (`T` floats per row, 4 decimals); then `T` rows of the output $O$ (`D` floats per row, 4 decimals).",
+   "editable": [
+    "self-attention.py"
+   ],
+   "focus": {
+    "file": "self-attention.py",
+    "symbol": "self_attention"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4 4\n0.029 0.081 -0.433 0.639\n0.219 -0.032 0.407 0.322\n0.616 -0.02 -0.721 0.337\n-0.035 0.195 -0.68 -0.042\n0.464 0.626 0.529 0.449\n0.042 0.778 0.663 0.647\n-0.157 -0.465 -0.243 0.317\n0.053 -0.134 -0.094 0.502\n-0.536 -0.19 0.442 0.259\n-0.733 -0.374 0.697 0.158\n-0.447 0.142 0.543 0.728\n0.466 0.575 0.016 0.018\n",
+      "output": "0.2363 0.2446 0.2539 0.2652\n0.2728 0.2757 0.2170 0.2345\n0.2461 0.2126 0.2654 0.2759\n0.2319 0.2256 0.2748 0.2677\n-0.2959 0.0521 0.4171 0.2895\n-0.3360 0.0107 0.4343 0.2764\n-0.2778 0.0701 0.4055 0.2955\n-0.2877 0.0645 0.4132 0.3006\n",
+      "hidden": false
+     },
+     {
+      "input": "3 2\n-0.714 0.645\n-0.473 -0.476\n-0.001 0.178\n0.786 -0.328\n-0.065 -0.507\n-0.125 -0.291\n0.655 -0.699\n0.122 0.24\n0.432 -0.36\n",
+      "output": "0.2483 0.3517 0.4000\n0.2666 0.3764 0.3571\n0.3352 0.3279 0.3369\n0.3784 -0.2332\n0.3748 -0.2246\n0.4051 -0.2769\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先算未归一化的打分矩阵 G = Q 乘 K 的转置再除 sqrt(d)：G[i][j] = Σr Q[i][r]*K[j][r] / sqrt(d)。",
+    "对 G 的每一行：减去行最大值、逐元素 exp、除以行和——得到 A 的这一行。",
+    "O[i][r] = Σ_j A[i][j] * V[j][r]；A 每行和为 1，可以用它自查（每行加起来应等于 1.0000）。"
+   ],
+   "knowledge": [
+    {
+     "label": "注意力机制（讲义）",
+     "href": "/courses/cs231/learn/attention"
+    },
+    {
+     "label": "Transformer 概览（讲义）",
+     "href": "/courses/cs231/learn/transformers"
+    }
+   ],
+   "tags": [
+    "注意力",
+    "Transformer",
+    "softmax"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "lec05-q1-go-reflection",
+    "title": "你最喜欢 Go 的什么",
+    "origin": "official",
+    "type": "text",
+    "prompt": "改编自官方思考题（原题是本讲为 Russ Cox 客座讲座准备的讨论题）：「Russ Cox 是 Go 项目的负责人之一。你最喜欢 Go 的什么？为什么？如果可以，你想改变这门语言的什么地方？为什么？」\n\n请结合本讲内容与指定阅读（CACM 2022 文章 *The Go Programming Language and Environment*）写下你的看法：至少说出**一个你喜欢的具体方面**（并给出理由），和**一个你想改变的地方**（并给出理由）。例如可从 goroutine/channel 的并发模型、竞态检测器、编译与部署的速度、语言简单性、gofmt 与工具链、错误处理的样板代码、泛型的迟到（Go 1.18 才加入）等角度展开。",
+    "answer": [
+      "喜欢：goroutine + channel 的并发模型（并发是组合、阻塞调用易推理），或编译快、部署简单、工具链统一、语言简单易学等，并给出理由",
+      "想改变：错误处理 if err != nil 的样板代码，或历史上长期缺少泛型，或循环变量捕获的历史坑等，并给出理由",
+      "结合文章论点：Go 的成功在于整体软件工程环境（依赖、构建、测试、兼容性）而非语言新奇，并据此论证自己的取舍"
+    ],
+    "explain": "这是官方思考题的原样主旨——官方就没有标准答案，它想听**你**的观点，练的是把「喜欢什么/讨厌什么」说成有依据的设计判断。自我检查三点：①有没有点名具体方面，而不是空泛地说「简洁好用」；②每个判断有没有跟上**为什么**（比如：喜欢 channel 是因为本讲反复展示「靠通信共享内存」比「锁 + 共享变量」更好推理，竞态检测器还能在开发期抓住竞争）；③谈「想改变什么」时可以对照 CACM 文章：作者们自己承认泛型被搁置了十年（直到 Go 1.18）、错误处理的冗长是社区常年吐槽点，而他们的辩护是环境与一致性优先——你可以同意也可以反驳。"
+  },
+  {
+    "id": "lec05-q2-slow-subscriber",
+    "title": "慢订阅者会拖垮谁",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "自编理解检查（取材自本讲讲义「模式 1：发布/订阅服务器」）。发布/订阅服务器的第一种实现用互斥锁保护一张订阅者表：`Publish` 在**持有互斥锁**的情况下逐个向每个订阅者的 channel 发送事件，`Subscribe`/`Cancel` 也都要拿这把锁。\n\n如果其中一个订阅者因为自己的代码 bug 从不接收事件，会发生什么？",
+    "options": [
+      "整个服务器被拖住：Publish 卡在慢订阅者的发送上并一直持有锁，其他订阅者收不到后续事件，Subscribe 和 Cancel 也全部被阻塞",
+      "只有慢订阅者自己受影响：channel 在无人接收时会自动丢弃事件，其他订阅者照常收到每个事件",
+      "事件会在慢订阅者的 channel 里自动无限排队，其他订阅者不受任何影响，服务器一切正常",
+      "Go 运行时会检测到行为异常的订阅者，自动把它从订阅表里移除并关闭它的 channel"
+    ],
+    "answer": 0,
+    "explain": "讲义对这一版实现的批评正是 Russ Cox 的提示「Consider the effect of slow goroutines」：`c <- e` 在接收方就绪之前会一直阻塞，而此刻互斥锁还在 `Publish` 手里，于是发布者、其他所有订阅者、以及每个 `Subscribe`/`Cancel` 调用全部跟着停摆。B 错：channel 的发送不会自动丢弃——「丢弃事件」是一种需要显式设计的选择（讲义列举的第二个选项，标准库里 `os/signal`、`runtime/pprof` 就是这么做的）；C 错：第一种实现根本没有排队，「任意多事件排队」是后来引入 helper goroutine 才有的方案，而且讲义马上警告「引入无界排队之前要想清楚」；D 错：运行时没有这种魔法，卡住的 goroutine 要靠 Ctrl-\\ 转储全部栈、或访问 `/debug/pprof/goroutine` 来定位。"
+  },
+  {
+    "id": "lec05-q3-done-race",
+    "title": "done++ 的数据竞争",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "自编理解检查（取材自本讲讲义「模式 2：任务调度器」）。调度器的一个版本用普通变量计数：worker goroutine 里 `done++`，主 goroutine 用 `for done < len(servers) { runtime.Gosched() }` 忙等。用 `go run -race` 跑，race detector 报出 `WARNING: DATA RACE`。\n\n为什么会有竞争？讲座给出的正确修法是什么？",
+    "options": [
+      "done++ 是「读—改—写」三步，多个 worker 并发执行、主 goroutine 又在并发读，构成数据竞争；修法是改成 done channel：worker 发送 done <- true，主 goroutine 接收——不要靠共享内存来通信，而要靠通信来共享内存",
+      "竞争来自 runtime.Gosched() 已经被弃用；把忙等换成 time.Sleep 轮询，竞争就消失了",
+      "竞争是因为 work channel 没有缓冲；把 make(chan int) 改成 make(chan int, numTask)，竞争就消失了",
+      "普通整型变量的读写本来就是原子的，race detector 在这里是误报，可以忽略"
+    ],
+    "answer": 0,
+    "explain": "讲义展示的 race detector 输出里，既有 worker 对 `done` 的 write 对上主 goroutine 的 read（`Previous read ... by main goroutine`），也有 worker 之间的 write 对 write——`done++` 必须先读后加再写，两个 goroutine 交错执行就会丢更新。修法正是讲座的名句「Don't communicate by sharing memory. Share memory by communicating.」：`done := make(chan bool)`，worker 结束时 `done <- true`，主 goroutine `for range servers { <-done }`——channel 上的收发自带同步，共享的可竞争变量没有了。B 错：`runtime.Gosched()` 只是让出处理器，竞争的根源是共享计数器本身，换成 sleep 一样竞争；C 错：给 channel 加缓冲解决的是阻塞与死锁问题，跟共享变量的竞争无关；D 错：没有同步的整型读写在 Go 里就是数据竞争，race detector 基于 happens-before 关系判定，不会对这种模式误报——讲座明确说「使用竞态检测器，开发阶段用，甚至生产环境也用」。"
+  }
+]

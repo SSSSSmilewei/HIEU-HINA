@@ -1,0 +1,47 @@
+[
+  {
+    "id": "q1",
+    "title": "为什么用收敛加密",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "论文 5.1 节提到，解密会让取一个 chunk 的延迟变高。既然解密是有代价的，为什么一开始要对 chunk 做收敛加密（convergent encryption）？\n\n改编自官方思考题：The paper mentions that decryption increases latency for fetching a chunk in Section 5.1. Why encrypt chunks with convergent encryption in the first place?",
+    "options": [
+      "为了让相同内容的 chunk 加密后得到相同密文，从而可以跨客户去重和内容寻址，而各客户的密钥互不共享",
+      "为了让解密更快，从而缩短冷启动时间",
+      "因为 S3 要求所有上传对象必须加密",
+      "为了在传输中自动纠正被篡改或损坏的 chunk，密文自带纠错码"
+    ],
+    "answer": 0,
+    "explain": "收敛加密从 chunk 自身内容确定性地派生加密密钥（key = f(chunk data)），相同的明文永远产生相同的密文，于是可以用 SHA2(密文) 作为 chunk 名实现跨客户的去重和内容寻址，而不需要任何客户之间（或客户对 AWS 操作员）共享密钥——每个客户的 manifest 再用其专属的 KMS 密钥加密。若用普通加密，同样的内容在不同密钥下密文完全不同，去重就失效了。选项 B 与论文方向相反（解密是**额外**的延迟）；选项 C、D 在论文中均无依据。"
+  },
+  {
+    "id": "q2",
+    "title": "150 Pb/s 为什么不需要",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "给每个新容器完整搬运并解包一个 10GiB 镜像，按每秒 15,000 个容器计算需要 150 Pb/s 的网络带宽——显然不可行。论文指出哪三个性质让这个问题变得可解？\n\n改编自官方讲义与论文第 1 节（cacheability / commonality / sparsity）。",
+    "options": [
+      "可缓存性（扩容尖峰集中在少数镜像）、共性（流行镜像共享基础层）、稀疏性（平均只有 6.4% 的容器数据在启动时被用到）",
+      "强一致性、事务性、持久性",
+      "镜像压缩、流水线解包、专用解压硬件",
+      "用户能容忍慢启动、镜像被限制在 1GiB 以内、使用本地 NVMe 盘"
+    ],
+    "answer": 0,
+    "explain": "论文第 1 节给出三个简化问题的因素：**Cacheability**——大规模扩容尖峰往往由少数镜像驱动，工作负载高度可缓存；**Commonality**——流行镜像基于共同基础层（如 AWS 基础层、Alpine），缓存并去重这些层能减少所有容器的数据搬运；**Sparsity**——Harter 等人发现平均只有 6.4% 的容器数据在启动时被用到。这三点分别支撑了缓存、去重与按需（稀疏）加载的设计，三者合起来（caching + deduplication + sparse loading）才把 150 Pb/s 压到可行。其余选项均不是论文内容。"
+  },
+  {
+    "id": "q3",
+    "title": "缓存层的容错方案",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "讲义问「What about failures?」：AZ 级共享缓存若把每个 chunk 只存在单个节点上会有什么问题，Lambda 最终选了什么方案？\n\n改编自官方讲义（One Copy / Two Copies / Erasure Code）与论文 4.1 节。",
+    "options": [
+      "单副本经不起节点故障，双副本又让成本翻倍（等效缓存大小减半）；最终用纠删码（生产上为 4-of-5）兼得容错与低开销",
+      "单副本就够了，S3 会自动把丢失的缓存补满",
+      "把每个 chunk 复制三份，分存三个可用区",
+      "缓存节点故障时让 worker 全部直读 S3，不需要任何容错"
+    ],
+    "answer": 0,
+    "explain": "论文 4.1 节分析：单节点存储带来三个问题——尾延迟（一台慢节点拖垮一片）、命中率下跌（节点故障或下线部署时其上的 chunk 全部未命中）、单节点带宽上限；加一层双副本则成本翻倍且治不了尾延迟。Lambda 最终采用类似 EC-Cache 的纠删码：生产部署为 4-of-5 码，25% 存储开销、请求量 +25%，换取尾延迟显著下降；读时多请求几个条带、凑够即重构，成功与失败情形工作量相同（「常量工作」）。幻灯片上的示例是「any 4 of 6」。选项 B、C、D 均与论文方案不符。"
+  }
+]

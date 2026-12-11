@@ -1,0 +1,17 @@
+[Unit]
+Description=HIANA 预备：判题服务（127.0.0.1:8790）
+PartOf=hiana-standby.target
+Wants=hiana-sandbox.service
+After=hiana-sandbox.service
+
+[Service]
+Type=simple
+WorkingDirectory=__REPO__
+# 专用环境文件（chmod 600，只放 JUDGE_TOKEN / SANDBOX_TOKEN / JUDGE_DATA_DIR，不暴露平台其他密钥）
+EnvironmentFile=-%h/.config/hiana-standby/judge.env
+ExecStart=__BUN__ judge/src/server.ts
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,44 @@
+{
+  "fso-6a": [
+    {
+      "id": "fso-p6a-1",
+      "type": "choice",
+      "prompt": "官方正文讲 Redux 的 action。一个 action 对象必须携带什么字段，来说明「发生了什么」？",
+      "options": ["type", "payload", "dispatch", "store"],
+      "answer": 0,
+      "explain": "action 是描述事件的普通对象，必须带 type 字段（常写成 'notes/createNote' 这样的字符串），reducer 靠它决定怎么更新状态。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p6a-2",
+      "type": "code",
+      "lang": "javascript",
+      "title": "统计出现最多的单词",
+      "prompt": "从标准输入逐行读入单词，直到 `readLine()` 返回 `null`。输出出现次数最多的单词、一个空格、它的出现次数（题目保证没有并列）。对象计数是这一章反复用到的套路。",
+      "starter": "const counts = {};\nlet word = readLine();\n// 先统计每个单词出现次数，再找出最多的\n",
+      "tests": [
+        { "name": "苹果三连", "stdin": "apple\nbanana\napple\ncherry\nbanana\napple\n", "stdout": "apple 3" },
+        { "name": "两个单词", "stdin": "x\nx\ny\n", "stdout": "x 2" }
+      ],
+      "solution": "const counts = {};\nlet word = readLine();\nwhile (word !== null) {\n  counts[word] = (counts[word] || 0) + 1;\n  word = readLine();\n}\nlet best = null;\nfor (const k in counts) {\n  if (best === null || counts[k] > counts[best]) best = k;\n}\nconsole.log(best + \" \" + counts[best]);\n",
+      "hint": "counts[w] = (counts[w] || 0) + 1 做计数；for...in 遍历对象找最大值。",
+      "origin": "review"
+    }
+  ],
+  "fso-6b": [
+    {
+      "id": "fso-p6b-1",
+      "type": "choice",
+      "prompt": "官方正文强调 reducer 必须是纯函数。这对实现有什么要求？",
+      "options": [
+        "可以直接修改传入的 state 再返回它",
+        "不能有副作用、不能直接改动参数，必须返回新的状态对象",
+        "必须发起网络请求取最新数据",
+        "必须写进单独的文件"
+      ],
+      "answer": 1,
+      "explain": "纯函数 = 同样的输入必产生同样的输出，且没有副作用。reducer 里不能改参数、不能做 IO，要用展开语法等生成新对象/数组。",
+      "origin": "official"
+    }
+  ]
+}

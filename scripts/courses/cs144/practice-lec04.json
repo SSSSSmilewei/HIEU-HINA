@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lec04-aimd-arith",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "改编自本讲 AIMD 规则（AI = +1 段/RTT，MD = ÷2）。一个 TCP 发送方当前拥塞窗口 cwnd = 16 MSS；它通过三个重复确认检测到一次丢包，于是把 cwnd 减半；随后连续两个 RTT 都无丢包，每个 RTT 做一次加性增（+1 MSS）。现在 cwnd 是多少？",
+    "options": [
+      "10 MSS",
+      "8 MSS",
+      "12 MSS",
+      "16 MSS"
+    ],
+    "answer": 0,
+    "explain": "丢包触发乘性减：16 ÷ 2 = 8；随后两个 RTT 的加性增各加 1 段：8 + 1 + 1 = 10 MSS。加得慢（每 RTT 才 +1 段）、砍得狠（直接减半），画在时间轴上是一把锯齿；「砍得狠」是因为窗口过大的恶果会滚雪球，一旦越界要快逃。"
+  },
+  {
+    "id": "lec04-slow-start",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "按本讲的慢启动算法：cwnd 从 3 段起步；每确认 1 字节，cwnd 增加 1 字节（即每过一个 RTT 窗口翻倍）。若从启动起 3 个 RTT 内一直无丢包，第 3 个 RTT 结束时 cwnd 是多少段？",
+    "options": [
+      "24",
+      "6",
+      "9",
+      "12"
+    ],
+    "answer": 0,
+    "explain": "指数增长：3 → 6 → 12 → 24，三个 RTT 翻三倍。慢启动的「慢」是跟「一口气灌满整个接收窗口」的老 TCP 相比；它本身增长很快，首次丢包后就把 cwnd 减半、转入 AIMD 的线性增长（并把当时窗口的一半存为阈值 ssthresh）。"
+  },
+  {
+    "id": "lec04-cat-seqno",
+    "origin": "official",
+    "type": "text",
+    "prompt": "改编自 Lab 2（Checkpoint 2）。一条 TCP 字节流的内容是字符串 \"cat\"，其 SYN 的 seqno 恰为 2^32 − 2（即 ISN = 2^32 − 2）。请问字节 'a' 的 seqno 是多少？请回答回绕之后的那个 32 位数值（一个整数）。",
+    "answer": [
+      "0"
+    ],
+    "explain": "seqno 依次为：SYN = 2^32 − 2，'c' = 2^32 − 1，'a' 紧随其后——2^32 − 1 加 1 后回绕到 0，'t' = 1，FIN = 2。对应绝对序号（不回绕）：SYN=0，'c'=1，'a'=2，'t'=3，FIN=4；流索引（不含 SYN/FIN）则 'c'=0、'a'=1、't'=2。lab2 的 Wrap32 就负责在回绕的 seqno 与 64 位绝对序号之间换算。"
+  },
+  {
+    "id": "lec04-rto-backoff",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "改编自 Lab 3（Checkpoint 3）的重传计时器规则。初始 RTO = 100 ms。发送方发出一个占序号空间的段后启动计时器；此后没有任何确认新数据的 ackno 到达，计时器两次到期，发送方两次重传这个最早的未确认段。第二次重传发生后，RTO 的当前值是多少？",
+    "options": [
+      "400 ms",
+      "200 ms",
+      "300 ms",
+      "100 ms"
+    ],
+    "answer": 0,
+    "explain": "每次计时器到期：重传最早的未确认段、连续重传计数加一、RTO 翻倍（指数退避）、按新 RTO 重启计时器。第一次到期：100 → 200 ms；第二次到期：200 → 400 ms。只有当收到的 ackno 确认了新数据时，RTO 才恢复初始值 100 ms、连续重传计数清零。指数退避的道理：网络已经很糟时，猛发重传只会火上浇油。"
+  }
+]

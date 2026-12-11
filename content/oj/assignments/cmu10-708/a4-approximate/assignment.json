@@ -1,0 +1,157 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cmu10-708",
+ "id": "a4-approximate",
+ "title": "作业 4：近似推断（Gibbs 采样与平均场 ELBO）",
+ "semester": "sp19",
+ "language": "zh",
+ "source": "https://sailinglab.github.io/pgm-spring-2019/assets/assignments/hw4/assignment.pdf",
+ "license": "题目改编自 CMU 10-708（Spring 2019）HW1–HW4（© CMU 10-708 课程组与 SAILING Lab，sailinglab.github.io，仅供学习交流使用）；站内判题改造（纯 Python、数据规模裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "a4",
+ "repoDir": "assignment/a4",
+ "intro": "对应官方 HW4 的主题：近似推断。两道题把「采样」与「变分」两种近似推断的核心计算落到同一模型上——一个 Ising 式二值 MRF：**Gibbs 扫描**（完全条件 + 固定伪随机数的确定性判题）与**平均场坐标上升 + ELBO**（变分下界的完整数值实现）。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（无 NumPy）。浮点按 $10^{-4}$ 容差判题；涉及随机性的 Gibbs 题用输入给定的伪随机数表（逆 CDP 比较规则在题面写死），判题完全可复现。官方完整作业（理论推导）见官方 HW4 PDF。",
+ "problems": [
+  {
+   "id": "gibbs-sampling",
+   "title": "第 1 题：MRF 上的 Gibbs 扫描",
+   "titleEn": "Task 1: Gibbs Sweeps on an MRF",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "在 Ising 式二值马尔可夫随机场上执行**确定性化的 Gibbs 扫描**（官方 HW4 与讲义 8 的采样方法；随机数由输入提供，保证判题可复现）。\n\n模型：$n$ 个二值节点（0-based）、$m$ 条带权无向边 $(u, v, w)$、节点场 $b_i$。能量 $E(x) = \\sum_{(u,v,w)} w\\\\,[x_u = x_v] + \\sum_i b_i x_i$，$P(x) \\\\propto \\\\exp(E(x))$。\n\n共 $T$ 轮扫描，每轮按节点编号 $i = 0..n-1$ **依次**更新：在其余节点取当前值时，节点 $i$ 的完全条件\n\n$$s_i = b_i + \\sum_{j \\in N(i)} w_{ij}\\\\,(2 x_j - 1), \\qquad p_i = \\\\frac{1}{1 + e^{-s_i}}$$\n\n若 $u_{t,i} < p_i$ 则 $x_i = 1$，否则 $x_i = 0$（$u$ 是输入给定的伪随机数表）。**同轮内后更新的节点能看到先更新节点的新值。**\n\n输出每轮每个节点的 $p_i$（更新发生时刻的值）与终态配置。\n\n**输入**：第 1 行 `n m T`；`m` 行每行 `u v w`；一行 $n$ 个浮点数（$b$）；一行 $n$ 个 0/1（初始配置）；`T` 行每行 $n$ 个浮点数（伪随机数表）。\n\n**输出**：`T` 行每行 $n$ 个 4 位小数（$p$ 表），最后一行是终态配置（$n$ 个 0/1）。",
+   "statementEn": "Run a **deterministic Gibbs sweep** on an Ising-style binary Markov random field (the sampling methods of official HW4 and Lecture 8; the random numbers come from the input so judging is reproducible).\n\nModel: $n$ binary nodes (0-based), $m$ weighted undirected edges $(u, v, w)$, and node fields $b_i$. Energy $E(x) = \\sum_{(u,v,w)} w\\\\,[x_u = x_v] + \\sum_i b_i x_i$ with $P(x) \\\\propto \\\\exp(E(x))$.\n\nRun $T$ sweeps; within each sweep update nodes **in order** $i = 0..n-1$: holding the others at their current values, node $i$'s full conditional is\n\n$$s_i = b_i + \\sum_{j \\in N(i)} w_{ij}\\\\,(2 x_j - 1), \\qquad p_i = \\\\frac{1}{1 + e^{-s_i}}$$\n\nSet $x_i = 1$ if $u_{t,i} < p_i$, else $x_i = 0$ (the $u$ values are given in the input). **Within a sweep, later updates see the new values of earlier ones.**\n\nOutput each sweep's per-node $p_i$ (at update time) and the final configuration.\n\n**Input**: line 1 `n m T`; `m` lines `u v w`; one line of $n$ floats ($b$); one line of $n$ values 0/1 (initial configuration); then `T` lines of $n$ floats (the pseudo-random table).\n\n**Output**: `T` lines of $n$ values with 4 decimals (the $p$ table), then a final line with the final configuration ($n$ values 0/1).",
+   "editable": [
+    "gibbs-sampling.py"
+   ],
+   "focus": {
+    "file": "gibbs-sampling.py",
+    "symbol": "gibbs_scan"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "3 2 2\n2 3 -0.705\n3 1 -1.036\n0.513 -0.601 -0.827\n0 0 0\n0.8125 0.5267 0.9310\n0.4571 0.1301 0.6466\n",
+      "output": "0.8248 0.5260 0.2390\n0.8248 0.5260 0.0712\n1 1 0\n",
+      "hidden": false
+     },
+     {
+      "input": "4 3 3\n1 2 0.401\n3 2 0.576\n4 2 -0.834\n0.618 -0.106 0.545 -0.818\n1 0 1 1\n0.2694 0.3703 0.3737 0.4879\n0.2488 0.5935 0.6972 0.3001\n0.4081 0.8467 0.3356 0.4535\n",
+      "output": "0.5540 0.5092 0.7542 0.1608\n0.7348 0.8462 0.7542 0.1608\n0.7348 0.8462 0.4923 0.5040\n1 0 1 1\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "建邻接表（存 w 与邻居），每轮循环 n 个节点：算 s_i、算 p_i、按 u 比较后写回 x_i。",
+    "注意「同轮内可见」：p_i 用的是此刻邻居的值（有些可能本轮已更新）。",
+    "输出概率是「更新发生那一刻」的 p_i，不是重算的终态条件——按更新顺序边算边记。"
+   ],
+   "knowledge": [
+    {
+     "label": "采样与 MCMC（讲义）",
+     "href": "/courses/cmu10-708/learn/sampling"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cmu10-708/learn/guide"
+    }
+   ],
+   "tags": [
+    "Gibbs 采样",
+    "MCMC",
+    "马尔可夫随机场"
+   ]
+  },
+  {
+   "id": "mean-field-elbo",
+   "title": "第 2 题：平均场坐标上升与 ELBO",
+   "titleEn": "Task 2: Mean-Field Coordinate Ascent and the ELBO",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现**平均场变分推断**的坐标上升与 **ELBO** 计算（官方 HW4 与讲义 7 的核心推导）。\n\n模型与第 1 题相同：$E(x) = \\sum w\\\\,[x_u = x_v] + \\sum b_i x_i$、$P(x) \\\\propto \\\\exp(E(x))$。变分族取完全分解的 $q(x) = \\prod_i \\\\mathrm{Bernoulli}(x_i; \\\\mu_i)$。\n\n坐标上升共 $R$ 轮，每轮按 $i = 0..n-1$ **依次**更新（用当前最新值）：\n\n$$a_i = b_i + \\sum_{j \\in N(i)} w_{ij}\\\\,(2\\\\mu_j - 1), \\qquad \\\\mu_i = \\\\frac{1}{1 + e^{-a_i}}$$\n\n最终 ELBO（按题面公式）：\n\n$$\\mathbb{E}_q[E(x)] = \\sum_e w_e\\,\\\\big(\\\\mu_u \\\\mu_v + (1-\\\\mu_u)(1-\\\\mu_v)\\\\big) + \\sum_i b_i \\\\mu_i$$\n\n$$\\mathrm{ELBO} = \\mathbb{E}_q[E(x)] - \\sum_i \\\\big(\\\\mu_i \\\\ln \\\\mu_i + (1-\\\\mu_i)\\\\ln(1-\\\\mu_i)\\\\big)$$\n\n**输入**：第 1 行 `n m R`；`m` 行每行 `u v w`；一行 $n$ 个浮点数（$b$）；一行 $n$ 个浮点数（初始 $\\\\mu_0$）。\n\n**输出**：第 1 行：最终 $\\\\mu$（$n$ 个 4 位小数）；第 2 行：ELBO（4 位小数）。",
+   "statementEn": "Implement **mean-field variational inference** — coordinate ascent and the **ELBO** (the core derivation of official HW4 and Lecture 7).\n\nSame model as Task 1: $E(x) = \\sum w\\\\,[x_u = x_v] + \\sum b_i x_i$, $P(x) \\\\propto \\\\exp(E(x))$. The variational family is the fully factorized $q(x) = \\prod_i \\\\mathrm{Bernoulli}(x_i; \\\\mu_i)$.\n\nRun $R$ rounds of coordinate ascent; in each round update for $i = 0..n-1$ **in order** (using the freshest values):\n\n$$a_i = b_i + \\sum_{j \\in N(i)} w_{ij}\\\\,(2\\\\mu_j - 1), \\qquad \\\\mu_i = \\\\frac{1}{1 + e^{-a_i}}$$\n\nThe final ELBO (per the statement's formulas):\n\n$$\\mathbb{E}_q[E(x)] = \\sum_e w_e\\,\\\\big(\\\\mu_u \\\\mu_v + (1-\\\\mu_u)(1-\\\\mu_v)\\\\big) + \\sum_i b_i \\\\mu_i$$\n\n$$\\mathrm{ELBO} = \\mathbb{E}_q[E(x)] - \\sum_i \\\\big(\\\\mu_i \\\\ln \\\\mu_i + (1-\\\\mu_i)\\\\ln(1-\\\\mu_i)\\\\big)$$\n\n**Input**: line 1 `n m R`; `m` lines `u v w`; one line of $n$ floats ($b$); one line of $n$ floats (initial $\\\\mu_0$).\n\n**Output**: line 1, the final $\\\\mu$ ($n$ values, 4 decimals); line 2, the ELBO (4 decimals).",
+   "editable": [
+    "mean-field-elbo.py"
+   ],
+   "focus": {
+    "file": "mean-field-elbo.py",
+    "symbol": "mean_field_elbo"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "3 2 10\n2 1 -1.022\n3 2 -0.149\n0.526 0.212 0.812\n0.3732 0.4147 0.3828\n",
+      "output": "0.6455 0.4642 0.6948\n2.3853\n",
+      "hidden": false
+     },
+     {
+      "input": "4 4 12\n1 4 -1.244\n2 1 -0.523\n2 4 -0.452\n3 2 -0.026\n-0.031 -0.637 -0.997 -0.286\n0.3820 0.5233 0.5361 0.6293\n",
+      "output": "0.5877 0.3463 0.2711 0.4097\n0.8546\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "熵项里的 ln(0) 要防：mu 可能到 0/1——用 max(mu, 1e-12) 之类的钳制，或利用 x·ln x 在 0 处取 0 的约定。",
+    "坐标上升每轮内的顺序更新用的是「刚更新过的 mu_j」——与 Gibbs 题同一个坑。",
+    "自查：ELBO 应随轮数单调上升（取 R 递增几次自测）；w=0 时 mu 收敛到 sigmoid(b)。"
+   ],
+   "knowledge": [
+    {
+     "label": "变分推断：ELBO 与平均场（讲义）",
+     "href": "/courses/cmu10-708/learn/variational-inference"
+    },
+    {
+     "label": "学习指南（怎么提交作业）",
+     "href": "/courses/cmu10-708/learn/guide"
+    }
+   ],
+   "tags": [
+    "变分推断",
+    "平均场",
+    "ELBO"
+   ]
+  }
+ ]
+}

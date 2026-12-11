@@ -1,0 +1,77 @@
+{
+  "assignment": {
+    "format": "hiana-assignment@1",
+    "course": "mit6-824",
+    "id": "lab3-kv",
+    "title": "实验 3：线性一致键值服务（站内判题）",
+    "semester": "sp26",
+    "language": "zh",
+    "source": "https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html",
+    "license": "实验改编自 MIT 6.5840 Lab 4: KV on Raft（© MIT，实验说明见官方主页，内部学习交流使用）；题目设计 海纳协会",
+    "item": "lab3-kv",
+    "repoDir": "lab/lab3-kv",
+    "intro": "官方键值服务实验（2026 年课表的 Lab 4）= Raft + 一个 KV 状态机 + 客户端重试。把并发放一边，这个服务里有两个**必须想清楚才能写对**的协议核心，这道站内题分别做成两道确定性模拟：\n\n- **at-most-once 幂等去重**：网络超时后客户端会重发请求；服务端必须靠 (clerkId, seqId) 去重表保证同一个请求恰好执行一次——漏了这层，一个 Append 会拼两次；\n- **线性一致性判定**：官方用 linearizability 检查器（`go test -race` 里跑的客户端历史检查）判你的服务合不合格；这道题把检查器拆开——给你一段并发历史和一个候选顺序，你来判它是否线性一致。\n\n把这两块在零并发的环境里写对，再去做官方实验，就只剩并发问题要调试了。完整实验（基于 Raft 的分片 KV + 快照）按本条目页的指引做。"
+  },
+  "problems": [
+    {
+      "id": "kv-dedup",
+      "title": "键值服务：at-most-once 幂等去重",
+      "titleEn": "KV Service: At-Most-Once Deduplication",
+      "kind": "io",
+      "languages": ["go"],
+      "difficulty": "medium",
+      "tags": ["kv", "幂等", "去重"],
+      "statement": "这是官方键值服务实验里最难写对的部分：客户端等待应答超时后会**重发**同一个请求，服务端必须保证同一个 `(clerkId, seqId)` 的请求**至多执行一次**。你要实现这张去重表。\n\n**去重表**：为每个 clerk 记录「最近一次执行的 (seq, 应答)」。收到请求 `(clerk, seq)`：\n\n- 表里有这个 clerk 且 `seq ≤` 记录的 seq——这是重发或过期请求：**不执行**，直接把记录里的应答**原样**返回；\n- 否则：真正执行，把应答记进表里。\n\n**操作与应答**（与官方的 Put / Append / Get 对应；值都是小写字母和数字、不含空格）：\n\n```text\nP clerk seq key value   Put(key, value)：应答 = 执行前 key 的旧值\nA clerk seq key value   Append(key, value)：把 value 拼到 key 现有值末尾，应答同上\nG clerk seq key         Get(key)：应答 = key 的当前值\n```\n\nkey 不存在时旧值 / 当前值为空。**空应答输出为 `-`**。\n\n**输入**：第一行一个整数 $Q$（$1 \\le Q \\le 500$）。接下来 $Q$ 行，每行一条请求。\n\n**输出**：$Q$ 行，每行是对应请求的应答。\n\n样例（注意第 4 条：clerk 1 重发了 seq=1 的 Put，服务端不执行、原样回旧应答）：\n\n```text\nP 1 1 k1 hello     → -\nA 1 2 k1 world     → hello\nG 2 1 k1           → helloworld\nP 1 1 k1 again     → hello   （重发 seq=1：不执行，回上次应答）\nA 1 3 k1 !         → helloworld\nG 2 2 k1           → helloworld!\n```",
+      "statementEn": "The hardest part of the official kv service to get right: a client whose reply times out will **resend** the same request, and the service must guarantee each `(clerkId, seqId)` request executes **at most once**. Implement the dedup table.\n\n**Dedup table**: for each clerk, remember the most recent executed `(seq, reply)`. On request `(clerk, seq)`:\n\n- if the table has this clerk with recorded seq ≥ the request's seq — a retry or stale request: do **not** execute; return the recorded reply **verbatim**;\n- otherwise execute and record the reply.\n\n**Operations and replies** (matching the official Put / Append / Get; values are lowercase letters and digits, no spaces):\n\n```text\nP clerk seq key value   Put(key, value): reply = the key's value before the op\nA clerk seq key value   Append(key, value): concatenate value to the key; reply as above\nG clerk seq key         Get(key): reply = the key's current value\n```\n\nA missing key has empty old/current value. **Print an empty reply as `-`**.\n\n**Input**: the first line holds $Q$ ($1 \\le Q \\le 500$); then $Q$ request lines.\n\n**Output**: $Q$ lines, one reply per request.",
+      "editable": ["kv-dedup.go"],
+      "focus": { "file": "kv-dedup.go", "symbol": "main" },
+      "tests": { "kind": "io", "cases": [
+        { "input": "7\nP 1 1 k1 hello\nA 1 2 k1 world\nG 2 1 k1\nP 1 1 k1 again\nA 1 3 k1 !\nG 2 2 k1\nG 3 1 k2\n", "output": null, "wantPy": "-\nhello\nhelloworld\nhello\nhelloworld\nhelloworld!\n-\n", "hidden": false },
+        { "input": "5\nA 7 1 x aa\nA 7 1 x bb\nA 7 2 x cc\nG 8 1 x\nA 9 1 y zz\n", "output": null, "wantPy": "-\n-\naa\naacc\n-\n", "hidden": false },
+        { "inputFile": ".staging/mit6-824-refs/lab3-kv/kv-dedup/in-0.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab3-kv/kv-dedup/in-1.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab3-kv/kv-dedup/in-2.txt", "hidden": true }
+      ] },
+      "hints": [
+        "去重表 map[int]struct{seq int; reply string}；判断是 `if e, ok := dedup[clerk]; ok && seq <= e.seq`——注意是 ≤：重发（相等）和过期（更小）都不执行。",
+        "执行顺序：先取旧值 kv[key] 当应答，再改 kv；两个动作不能反。",
+        "空应答和「没改过的 key」统一输出 \"-\"：先算 reply，再 `if reply == \"\" { reply = \"-\" }`。"
+      ],
+      "explain": "去重表是 kvraft 实验的分水岭：没有它，超时重发的 Append 会把值拼两次，官方测试（随机客户端 + kill -9）立刻抓住。官方指导还指出表只需要记每个 clerk 最近一次的 (seq, 应答)——seq 单调递增，更旧的请求必然是重发；这正是本题的模型。",
+      "knowledge": [
+        { "label": "第 8 讲：一致性与线性一致性", "href": "/courses/mit6-824/learn/lec08" },
+        { "label": "官方本地实验：基于 Raft 的键值服务", "href": "/courses/mit6-824/learn/lab-kvraft" }
+      ]
+    },
+    {
+      "id": "kv-linearize",
+      "title": "键值服务：线性化顺序判定",
+      "titleEn": "KV Service: Linearizability Checking",
+      "kind": "io",
+      "languages": ["go"],
+      "difficulty": "hard",
+      "tags": ["线性一致性", "判定算法"],
+      "statement": "官方实验用 linearizability 检查器验证你的键值服务：它拿一段并发历史（每个操作有起止时刻）找出一个合法的线性化顺序。这道题把这个检查器拆开：给你一段历史和一个**候选**线性化顺序，判定它是否合法。\n\n合法 = 同时满足两组条件：\n\n1. **顺序语义**：按候选顺序模拟。每个 key 的初始值是 `0`；写（W）更新 key 的值；每个读（R）声明的返回值，必须等于顺序里它**前面最后一次写**写下的值（没写过就是 `0`）。\n2. **实时约束**：顺序里第 $i$ 个操作要能安排在它自己的 $[start, end]$ 区间里的某个时刻，且这些时刻沿顺序**单调不减**。判定的贪心做法：\n\n```text\nlast = -∞\n顺序里每个操作 o：at = max(last, o.start)；若 at > o.end 则不合法；否则 last = at\n```\n\n（实时约束对应线性一致性的定义：一个操作在另一个操作**开始之前就结束**，线性化顺序里就必须排在它前面。）\n\n**输入**：第一行一个整数 $T_0$（案例数）。每个案例：\n\n```text\nn\nid typ key val start end   （n 行，id 是 1..n 的编号、顺序打乱；typ 是 R 或 W）\nid1 id2 ... idn             （候选线性化顺序，n 个 id 的排列）\n```\n\n（$1 \\le n \\le 200$，$0 \\le start < end \\le 10^9$，key、val 是小写字母/数字串。）\n\n**输出**：每个案例一行 `VALID` 或 `INVALID`。\n\n样例：两个操作「W x=5 在时刻 [1,3]」和「R x=5 在时刻 [2,6]」——顺序 [W, R] 合法（写放在 1，读放在 2，值也对），`VALID`；若读声明的是 7，顺序语义就过不去，`INVALID`。",
+      "statementEn": "The official lab verifies your kv service with a linearizability checker: given a concurrent history (every operation has a start and end time), find a legal linearization. This problem splits the checker open: given a history and a **candidate** linearization, decide whether it is legal.\n\nLegal = both of these hold:\n\n1. **Sequential semantics**: simulate the candidate order. Every key starts at `0`; a write (W) updates the key; every read (R) must have declared exactly the value written by the **last write before it** in the order (`0` if none).\n2. **Real-time constraint**: the $i$-th operation in the order must be placeable at some instant within its own $[start, end]$ interval, and these instants are **monotonically non-decreasing** along the order. Greedy check:\n\n```text\nlast = -∞\nfor each op o in order: at = max(last, o.start); if at > o.end -> illegal; else last = at\n```\n\n(This encodes the definition: an operation that finished before another started must precede it in any linearization.)\n\n**Input**: the first line holds $T_0$ (cases). Each case:\n\n```text\nn\nid typ key val start end   (n lines; ids are 1..n in shuffled order; typ is R or W)\nid1 id2 ... idn             (the candidate linearization, a permutation)\n```\n\n**Output**: one line per case, `VALID` or `INVALID`.",
+      "editable": ["kv-linearize.go"],
+      "focus": { "file": "kv-linearize.go", "symbol": "main" },
+      "tests": { "kind": "io", "cases": [
+        { "input": "3\n3\n2 W x 5 1 3\n1 R x 5 2 6\n3 W x 7 5 8\n2 1 3\n3\n2 W x 5 1 3\n1 R x 7 2 6\n3 W x 7 5 8\n1 2 3\n2\n1 W x 3 1 2\n2 R x 3 4 5\n1 2\n", "output": null, "wantPy": "VALID\nINVALID\nVALID\n", "hidden": false },
+        { "input": "2\n2\n1 W a 1 5 6\n2 R a 1 1 4\n1 2\n2\n2 R a 1 1 4\n1 W a 1 5 6\n2 1\n", "output": null, "wantPy": "INVALID\nINVALID\n", "hidden": false },
+        { "inputFile": ".staging/mit6-824-refs/lab3-kv/kv-linearize/in-0.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab3-kv/kv-linearize/in-1.txt", "hidden": true },
+        { "inputFile": ".staging/mit6-824-refs/lab3-kv/kv-linearize/in-2.txt", "hidden": true }
+      ] },
+      "hints": [
+        "两组检查独立做，任何一组失败都是 INVALID；先用 map[string]string 模拟读写（初值 \"0\"）。",
+        "实时约束的贪心：at = max(上一时刻, start)，比较 at 是否超过 end；不要对区间排序——顺序是给定的。",
+        "注意读声明值可以是 \"0\"（和初值相同也合法）；写声明的值可以是任意串，两个操作同区间也能排成一前一后。"
+      ],
+      "explain": "线性一致 = 存在一个顺序，既符合顺序规格、又尊重实时偏序。给定了候选顺序后，两组条件都可以直接判定：值检查就是模拟，实时检查就是经典的区间贪心（Lowe 线性化检查器的核心子程序之一）。官方实验的检查器要在没有候选顺序的情况下搜索所有可能——那是下一层难度，但拆开之后每一块就是这道题。",
+      "knowledge": [
+        { "label": "第 8 讲：一致性与线性一致性", "href": "/courses/mit6-824/learn/lec08" },
+        { "label": "实验 3 说明页", "href": "/courses/mit6-824/learn/lab3-kv" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "fso-4a": [
+    {
+      "id": "fso-p4a-1",
+      "type": "choice",
+      "prompt": "官方正文这一部分给后端补测试。单元测试和集成测试的区别是？",
+      "options": [
+        "没有区别，只是两个叫法",
+        "单元测试只测一个最小单元（单个函数/模块），集成测试测多个模块协作的整体行为",
+        "集成测试不需要写断言",
+        "单元测试必须连接真实数据库"
+      ],
+      "answer": 1,
+      "explain": "单元测试隔离地测最小单元；集成测试把多个模块接在一起测（比如用 supertest 直接打 Express 路由），两者在后端测试里都要写。",
+      "origin": "review"
+    }
+  ],
+  "fso-4b": [
+    {
+      "id": "fso-p4b-1",
+      "type": "choice",
+      "prompt": "官方正文「async/await」一节。await 关键字只能用在哪种函数里？",
+      "options": ["任意普通函数", "箭头函数", "async 函数", "回调函数"],
+      "answer": 2,
+      "explain": "await 必须在 async 函数体里用（顶层 await 需要专门的 ESM 环境，课程代码里都是 async 函数）。",
+      "origin": "official"
+    }
+  ],
+  "fso-4d": [
+    {
+      "id": "fso-p4d-1",
+      "type": "choice",
+      "prompt": "官方正文「Problems of Token-based authentication」一节。基于令牌（JWT）认证有一个固有问题，是？",
+      "options": [
+        "令牌里不能带任何自定义数据",
+        "服务器签发的令牌在到期前很难作废，因为校验是无状态的、服务器端不存会话",
+        "令牌无法通过 HTTP 头发送",
+        "令牌必须存进数据库才能校验"
+      ],
+      "answer": 1,
+      "explain": "JWT 自带签名、服务器不查库就能验，代价是「发出去就收不回」：令牌到期或用户改密码前，旧令牌仍然有效。",
+      "origin": "official"
+    }
+  ]
+}

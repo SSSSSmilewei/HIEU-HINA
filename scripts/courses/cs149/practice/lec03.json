@@ -1,0 +1,38 @@
+[
+  {
+    "id": "lec03-q1",
+    "type": "choice",
+    "prompt": "在 ISPC 里，一个 gang 中有多少个 program instance，由谁决定？",
+    "options": [
+      "程序员必须在源代码里写死",
+      "由 launch 调用传入参数的个数决定",
+      "由编译器根据目标机器的 SIMD 宽度决定（如面向 8 宽 AVX2 就生成 8 个实例），程序员不写死",
+      "运行时按输入数据量动态增减"
+    ],
+    "answer": 2,
+    "explain": "SPMD 的写法是写一份程序、由编译器实例化出 gang；programCount 是编译期常量（由目标指令宽度决定），可用内建 programCount/programIndex 查询。正因为不写死，同一份源码才能重新映射到不同宽度的机器——这是「抽象与实现分离」的基础。",
+    "origin": "review"
+  },
+  {
+    "id": "lec03-q2",
+    "type": "text",
+    "prompt": "N = 16 个元素、gang 有 8 个 program instance。用 foreach 把迭代均分给各实例时，每个实例负责几个元素？",
+    "answer": ["2", "2.0", "两个"],
+    "explain": "foreach 把迭代空间连续分块：16 ÷ 8 = 2，每个实例分到 2 个连续元素（程序实算）。连续分块对 SIMD 向量化友好；若手写交错分布 for (i = programIndex; i < N; i += programCount)，语义等价但抽象层次更低、可移植性更差。",
+    "origin": "review"
+  },
+  {
+    "id": "lec03-q3",
+    "type": "choice",
+    "prompt": "关于「抽象与实现分离」，同一份用 foreach 写的 ISPC 程序，下列说法正确的是？",
+    "options": [
+      "只能编译成 AVX 向量指令在单核上跑，想用多核必须重写程序",
+      "既可以编译成 SIMD 指令在单核执行，也可以用 ISPC 的任务抽象（launch 启动多个 gang、sync 等待完成）分布到多核；源码不变，实现可换",
+      "ISPC 程序在任何机器上都只有一种可能的执行方式",
+      "foreach 要求程序员手动指定每个实例拿到哪些元素"
+    ],
+    "answer": 1,
+    "explain": "launch[count] 启动多个任务（每个任务本身是一个 gang），运行时把它们分布到多核，sync 等全部完成。程序员面向 foreach 抽象写代码，把「映射到 SIMD 通路还是多核任务」留给编译器与运行时——同一份源码、可交换的实现，这正是抽象与实现分离的含义。",
+    "origin": "review"
+  }
+]

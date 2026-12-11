@@ -1,0 +1,29 @@
+{
+  "fso-7a": [
+    {
+      "id": "fso-p7a-1",
+      "type": "choice",
+      "prompt": "官方正文「Parameterized route」一节：路由写成 /notes/:id。在组件里读取这个 id 参数用哪个 Hook？",
+      "options": ["useNavigate", "useParams", "useLocation", "useRoute"],
+      "answer": 1,
+      "explain": "useParams() 返回路径参数对象，比如 { id: '3' }；useNavigate 是跳转、useLocation 是当前地址信息。",
+      "origin": "official"
+    }
+  ],
+  "fso-7b": [
+    {
+      "id": "fso-p7b-1",
+      "type": "choice",
+      "prompt": "官方正文「Custom hooks」一节。自定义 Hook 的命名约定是什么？",
+      "options": [
+        "名字必须以 use 开头",
+        "名字必须以 hook 结尾",
+        "随便起名，没有约定",
+        "名字首字母必须大写（像组件那样）"
+      ],
+      "answer": 0,
+      "explain": "自定义 Hook 必须 use 开头（如 useNotes），靠这条约定让 React 的 Hook 规则和 lint 工具认出它。",
+      "origin": "official"
+    }
+  ]
+}

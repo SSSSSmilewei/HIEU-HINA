@@ -1,0 +1,180 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs161",
+ "id": "lab1-memory",
+ "title": "实验 1：内存安全编程（C 语言）",
+ "semester": "fa26",
+ "source": "https://fa26.cs161.org/",
+ "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+ "language": "zh",
+ "item": "lab1-memory",
+ "repoDir": "lab/lab1",
+ "intro": "三个 C 语言练习：安全复制（strlcpy 语义）、安全拼接（strlcat 语义）、防整数溢出的加法与乘法。每题一个文件，只改自己那一个；你的代码和只读的官方风格测试一起编译运行，断言全过即通过。教材第 2、3 章是背景阅读。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "bounded_copy",
+   "title": "练习 1：安全复制（bounded_copy）",
+   "titleEn": "Exercise 1: Bounded Copy",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/memory-safety/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 3 章反复强调：C 标准库的 `strcpy`、`strcat`、`sprintf` 不检查目标缓冲区大小，是缓冲区溢出的头号来源。现代系统用 `strlcpy`（BSD）、`strcpy_s`（C11 附录 K）这类「带边界」的替代品。本实验亲手实现一个。\n\n## 题目描述\n\n实现函数（原型不能改）：\n\n```c\nsize_t bounded_copy(char *dst, size_t dstsize, const char *src);\n```\n\n语义（strlcpy）：把 `src` 复制到 `dst`，最多写入 `dstsize - 1` 个字符，**总是写入 NUL 结尾**；返回 `strlen(src)`（源串的完整长度，不含 NUL）。要求：\n\n- `dstsize == 0` 时一个字节都不写（包括 NUL），仍返回 `strlen(src)`；\n- 不越界：只允许写 `dst[0 .. dstsize-1]`；\n- 不读过界：`src` 读到 NUL 即止。\n\n判定方式：你的 `.c` 文件和只读的官方风格测试 `test_bounded_copy.c` 一起用 gcc 编译运行，全部断言通过且输出与期望一致才算 AC。\n\n## 样例\n\n`bounded_copy(buf, 8, \"abcdefghij\")`：`buf` 变成 `\"abcdefg\"`（7 个字符 + NUL），返回 `10`。",
+   "statementEn": "## Background\n\nChapter 3 of the textbook hammers on one point: C's `strcpy`, `strcat`, and `sprintf` never check the size of the destination buffer, making them the top source of buffer overflows. Modern systems use bounded replacements such as `strlcpy` (BSD) or `strcpy_s` (C11 Annex K). In this lab you implement one yourself.\n\n## Problem\n\nImplement the function (the prototype must not change):\n\n```c\nsize_t bounded_copy(char *dst, size_t dstsize, const char *src);\n```\n\nstrlcpy semantics: copy `src` into `dst`, writing at most `dstsize - 1` characters, **always NUL-terminating**; return `strlen(src)` (the full source length, without the NUL). Requirements:\n\n- when `dstsize == 0`, write nothing at all (not even a NUL) and still return `strlen(src)`;\n- never write out of bounds: only `dst[0 .. dstsize-1]` may be written;\n- never read past the end of `src`: stop at its NUL.\n\nJudging: your `.c` file is compiled together with the read-only official-style test `test_bounded_copy.c` and run in the sandbox; all assertions must pass and the output must match exactly.\n\n## Sample\n\n`bounded_copy(buf, 8, \"abcdefghij\")`: `buf` becomes `\"abcdefg\"` (7 characters + NUL), and the return value is `10`.",
+   "editable": [
+    "bounded_copy.c"
+   ],
+   "focus": {
+    "file": "bounded_copy.c"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_bounded_copy.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-std=c17"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "bounded_copy: all 4 tests passed!\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 2 章：x86 汇编与调用栈",
+     "href": "/courses/cs161/learn/sec-x86"
+    }
+   ],
+   "hints": [
+    "循环条件把两个出口写在一起：`src[i] != '\\0' && i < dstsize - 1`；出循环后补 `dst[i] = '\\0'`。",
+    "返回值是「源串完整长度」，不是复制进去的长度——复制结束还得再数一遍 src 的长度（或边复制边数）。",
+    "伪代码：`size_t i = 0; for (; src[i] && i < dstsize-1; i++) dst[i] = src[i]; dst[i] = 0; return strlen(src);`。注意 dstsize==0 时直接返回 strlen(src)。"
+   ],
+   "explain": "判据全部来自函数契约（strlcpy/strlcat 语义、溢出判定的数学等价式）；测试文件里缓冲区后面的 'X' 是「不越界写」的 canary 探针。",
+   "tags": [
+    "内存安全"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "bounded_append",
+   "title": "练习 2：安全拼接（bounded_append）",
+   "titleEn": "Exercise 2: Bounded Append",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/memory-safety/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n`strcat` 同样不检查边界：目标缓冲区装不下就会越界写。`strlcat` 只允许写到 `dstsize - 1` 处，并告诉你「如果缓冲区够大，拼接后会有多长」。\n\n## 题目描述\n\n实现函数（原型不能改）：\n\n```c\nsize_t bounded_append(char *dst, size_t dstsize, const char *src);\n```\n\n语义（strlcat）：把 `src` 追加到 `dst` 里已有的字符串后面，最多把 `dst` 写到 `dstsize - 1` 个字符加 NUL；返回 `strlen(dst) + strlen(src)`（「拼接后的完整长度」，无论装没装得下）。要求：\n\n- 先安全地求出 `dst` 现有长度（扫描时**不能越过缓冲区**）；\n- 缓冲区已满或只剩 NUL 位时不追加任何字符；\n- 不越界、不读过界。\n\n判定方式：与只读测试 `test_bounded_append.c` 一起编译运行，断言全过即 AC。\n\n## 样例\n\n`char buf[8] = \"ab\"; bounded_append(buf, 8, \"cdefghij\")`：`buf` 变为 `\"abcdefg\"`，返回 `10`。",
+   "statementEn": "## Background\n\n`strcat` likewise never checks bounds: if the destination cannot hold the result it writes out of bounds. `strlcat` writes at most up to `dstsize - 1` and tells you how long the concatenation *would* be.\n\n## Problem\n\nImplement the function (the prototype must not change):\n\n```c\nsize_t bounded_append(char *dst, size_t dstsize, const char *src);\n```\n\nstrlcat semantics: append `src` after the string already in `dst`, writing at most `dstsize - 1` characters plus NUL; return `strlen(dst) + strlen(src)` (the full concatenated length, regardless of what fit). Requirements:\n\n- first compute the current length of `dst` safely (the scan **must not run past the buffer**);\n- when the buffer is full or only the NUL slot remains, append nothing;\n- never write out of bounds or read past the end of `src`.\n\nJudging: compiled together with the read-only test `test_bounded_append.c`; all assertions passing is AC.\n\n## Sample\n\n`char buf[8] = \"ab\"; bounded_append(buf, 8, \"cdefghij\")`: `buf` becomes `\"abcdefg\"`, return value `10`.",
+   "editable": [
+    "bounded_append.c"
+   ],
+   "focus": {
+    "file": "bounded_append.c"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_bounded_append.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-std=c17"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "bounded_append: all 5 tests passed!\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 3 章：内存安全漏洞",
+     "href": "/courses/cs161/learn/sec-vulns"
+    }
+   ],
+   "hints": [
+    "先安全地数 dst 现有长度：`while (dlen + 1 < dstsize && dst[dlen]) dlen++;`——既不会越过缓冲区，也不会在未 NUL 结尾时失控。",
+    "能拼的长度是 `dstsize - 1 - dlen`（放 NUL 之前的位置数）；实际拼 `min(strlen(src), 余量)`。",
+    "返回值是 `dlen + slen`（拼接后的理论长度）。缓冲区满时（dlen >= dstsize-1）什么都不写。"
+   ],
+   "explain": "判据全部来自函数契约（strlcpy/strlcat 语义、溢出判定的数学等价式）；测试文件里缓冲区后面的 'X' 是「不越界写」的 canary 探针。",
+   "tags": [
+    "内存安全"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "checked_arith",
+   "title": "练习 3：防溢出运算（checked_add / checked_mul）",
+   "titleEn": "Exercise 3: Overflow-Checked Arithmetic",
+   "kind": "function",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "medium",
+   "source": "https://textbook.cs161.org/memory-safety/",
+   "license": "题目与判题规则改编自 UC Berkeley CS161 官方教材（textbook.cs161.org，David Wagner 等，CC BY-SA 4.0）与官方课程实验风格（fa26 学期）；玩具密码、判定器与测试数据由海纳协会设计与实跑验证，仅供协会内部学习交流",
+   "statement": "## 题目背景\n\n教材第 3 章：无符号整数运算是**模 2^64 回绕**，有符号溢出是未定义行为。分配内存前算 `count * sizeof(T)` 时一旦回绕，malloc 了一个小缓冲区、再按 count 写——就是堆溢出。所以安全代码必须「先检查、后运算」。\n\n## 题目描述\n\n实现两个函数（原型不能改）：\n\n```c\nint checked_add(size_t a, size_t b, size_t *out);   /* a + b */\nint checked_mul(size_t a, size_t b, size_t *out);   /* a * b */\n```\n\n不溢出返回 `0` 并把结果写进 `*out`；会溢出返回 `-1`，**`*out` 保持不变**。判定规则（题面即判据，测试按此判）：\n\n- 加法：`a + b` 溢出当且仅当 `b > SIZE_MAX - a`；\n- 乘法：`a != 0` 且 `b > SIZE_MAX / a` 时溢出；`a == 0` 永不溢出。\n\n判定方式：与只读测试 `test_checked_arith.c` 一起编译运行，断言全过即 AC。\n\n## 样例\n\n`checked_add(SIZE_MAX, 1, &out)` 返回 `-1`；`checked_mul(0, SIZE_MAX, &out)` 返回 `0` 且 `out == 0`。",
+   "statementEn": "## Background\n\nChapter 3 of the textbook: unsigned arithmetic **wraps around mod 2^64**, and signed overflow is undefined behavior. If `count * sizeof(T)` wraps before a malloc, you get a tiny buffer written `count` times—a heap overflow. Safe code must \"check first, operate second\".\n\n## Problem\n\nImplement the two functions (prototypes must not change):\n\n```c\nint checked_add(size_t a, size_t b, size_t *out);   /* a + b */\nint checked_mul(size_t a, size_t b, size_t *out);   /* a * b */\n```\n\nReturn `0` on success and write the result into `*out`; return `-1` on overflow, leaving `*out` **unchanged**. The rules (the tests judge exactly by them):\n\n- addition: `a + b` overflows iff `b > SIZE_MAX - a`;\n- multiplication: overflows when `a != 0` and `b > SIZE_MAX / a`; `a == 0` never overflows.\n\nJudging: compiled together with the read-only test `test_checked_arith.c`; all assertions passing is AC.\n\n## Samples\n\n`checked_add(SIZE_MAX, 1, &out)` returns `-1`; `checked_mul(0, SIZE_MAX, &out)` returns `0` with `out == 0`.",
+   "editable": [
+    "checked_arith.c"
+   ],
+   "focus": {
+    "file": "checked_arith.c"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "test_checked_arith.c"
+    ],
+    "cflags": [
+     "-O2",
+     "-std=c17"
+    ],
+    "cases": [
+     {
+      "input": "",
+      "output": "checked_arith: all 5 tests passed!\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 3 章：内存安全漏洞",
+     "href": "/courses/cs161/learn/sec-vulns"
+    }
+   ],
+   "hints": [
+    "无符号加法没有「负数」，判定溢出只有一种安全写法：先算 `SIZE_MAX - a` 再比较 b（这个减法永不回绕）。",
+    "乘法用整除比较：`b > SIZE_MAX / a` 等价于 `a * b > SIZE_MAX`，且除法不会溢出。a == 0 单独短路。",
+    "有符号数别用 `a > 0 && b > 0 && a + b < 0` 这种写法（溢出是 UB，编译器可能优化掉）；同样先检查后运算。"
+   ],
+   "explain": "判据全部来自函数契约（strlcpy/strlcat 语义、溢出判定的数学等价式）；测试文件里缓冲区后面的 'X' 是「不越界写」的 canary 探针。",
+   "tags": [
+    "内存安全"
+   ]
+  }
+ ]
+}

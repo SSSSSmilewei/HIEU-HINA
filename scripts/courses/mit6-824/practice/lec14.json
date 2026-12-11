@@ -1,0 +1,47 @@
+[
+  {
+    "id": "q1",
+    "title": "FaRM 何时发现第二个自增事务必须中止",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "两个 FaRM 事务都对同一个对象执行 `x = x + 1`，同时开始、读到同一个初值。第一个事务完整走完提交流程（论文第 4 节 / Figure 4）后，第二个事务才开始提交；期间没有任何故障。FaRM 会依据什么证据发现第二个事务必须中止？它会在 Figure 4 协议的哪个环节发现？\n\n改编自官方思考题（No compromises: distributed transactions with consistency, availability, and performance）。",
+    "options": [
+      "LOCK 阶段：主副本发现对象当前版本号已高于 LOCK 记录里事务读到的版本号（第一个事务提交时把版本号加了 1），回复 no；TC 收到 no 后中止事务。",
+      "LOCK 阶段：主副本发现对象的锁标志仍被第一个事务占着没放，回复 no。",
+      "VALIDATE 阶段：TC 用单边 RDMA 读重新读 x 的版本号与锁标志，发现版本号变了，于是中止。",
+      "任何环节都不会中止：第二个事务照常提交，FaRM 用弱于可串行化的一致性容忍这次丢失更新。"
+    ],
+    "answer": 0,
+    "explain": "「第一个事务完整提交」意味着主副本已处理完它的 COMMIT-PRIMARY：写入新值、把对象版本号加一、清掉锁标志（Figure 4）。第二个事务在执行阶段读到的是旧版本号，并把它写进 LOCK 记录发给主副本；主副本处理 LOCK 时用原子 compare-and-swap 一次完成「查锁 + 查版本 + 置锁」，发现版本号不等于事务读到的版本号，立刻回复 no——这就是发现冲突的证据与时刻。B 错：第一个事务提交后锁已清，锁标志不再置位。C 错：x 是第二个事务的写对象，提交时对它走 LOCK，不走只读对象的 VALIDATE。D 错：FaRM 保证可串行化（serializability），LOCK 时的版本号检查正是防止丢失更新（lost update）的机制。"
+  },
+  {
+    "id": "q2",
+    "title": "可串行化禁止的最终状态",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "x、y 初值均为 0。事务 T1：`if x == 0: y = 1`；事务 T2：`if y == 0: x = 1`。两事务并发执行，且都可能中止。按可串行化（serializability）的要求，下面哪个最终状态是不允许出现的？\n\n改编自本讲讲义中的经典测试例（自编理解检查）。",
+    "options": [
+      "x = 1 且 y = 1",
+      "x = 0 且 y = 1",
+      "x = 1 且 y = 0",
+      "x = 0 且 y = 0"
+    ],
+    "answer": 0,
+    "explain": "一个一个地执行：先 T1 后 T2，T1 看到 x == 0 把 y 置 1，T2 看到 y == 1 什么都不做，得 x = 0、y = 1；先 T2 后 T1 得 x = 1、y = 0；两个都中止则停在 x = 0、y = 0。而 x = 1、y = 1 要求两个 if 条件都成立，任何串行顺序都做不到——它违反可串行化。FaRM 的协议防得住它：讲义论证「两个 V 不可能都在对方 L 之前」；若两事务同时到达，两个 VALIDATE 都会看到对方置起的锁标志而双双中止。"
+  },
+  {
+    "id": "q3",
+    "title": "为什么返回客户端前要等 COMMIT-PRIMARY",
+    "origin": "review",
+    "type": "choice",
+    "prompt": "FaRM 的 TC 在所有 COMMIT-BACKUP 写入备份的 NVRAM 日志后并不立刻向应用返回「提交成功」，而是至少等一个 COMMIT-PRIMARY 安全落在主副本日志（RDMA 硬件 ack）之后才返回。这样安排的最主要原因是什么？\n\n改编自本讲讲义容错部分的推理（自编理解检查）。",
+    "options": [
+      "若提前返回，随后 TC 与所有备份故障时，恢复只能依靠 LOCK 记录；而即使 LOCK 记录齐全，也无法区分「TC 决定提交」和「TC 因 VALIDATE 失败而中止」。有了 COMMIT-PRIMARY，提交决定在每个分片的 f+1 个副本上都有持久的提交记录，任何分片再坏 f 台仍有证据。",
+      "因为 RDMA 网卡只对 COMMIT-PRIMARY 消息产生硬件 ack，对 COMMIT-BACKUP 不产生。",
+      "因为主副本只有在收到 COMMIT-PRIMARY 之后才被允许修改对象数据，不等它落盘数据就还没写入。",
+      "因为 COMMIT-BACKUP 只发给备份，主副本必须再收到一条消息才能感知这次事务。"
+    ],
+    "answer": 0,
+    "explain": "提交点（commit point）是第一个 COMMIT-PRIMARY 写入的时刻——从这一刻起事务的结果就可能被其他事务读到，所以此前所有写必须已在全部 f+1 个副本上（LOCK 在主副本、COMMIT-BACKUP 在备份）。TC 等全部 LOCK 与 COMMIT-BACKUP 完成后才发 COMMIT-PRIMARY，并在其硬件 ack 后才答复客户端，于是提交证据经受得住任何分片的 f 个故障。反过来，若只等 COMMIT-BACKUP 就答复：TC 与全部备份随后故障（非停电的崩溃会丢内存），仅剩 LOCK 记录，而 LOCK 齐全不等于已提交——TC 可能因 VALIDATE 失败而中止过。B、C、D 都把消息机制当成了理由，没有回答「已确认的提交在故障后必须可证」这个核心。"
+  }
+]

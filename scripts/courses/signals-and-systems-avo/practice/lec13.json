@@ -1,0 +1,27 @@
+[
+  {
+    "id": "lec13-q1",
+    "type": "text",
+    "prompt": "改编自官方习题 P13.1。设 $x(t)=\\cos(20\\pi t)$，载波为 $\\cos(200\\pi t)$，幅度调制输出 $y(t)=x(t)\\cos(200\\pi t)$。写出 $y(t)$ 的显式表达式，并指出各分量的频率。",
+    "answer": ["y(t) = (1/2)cos(180πt) + (1/2)cos(220πt)", "0.5cos(180πt)+0.5cos(220πt)", "y(t) = 1/2·cos(180πt) + 1/2·cos(220πt)"],
+    "explain": "由积化和差 $\\cos A\\cos B=\\frac{1}{2}[\\cos(A-B)+\\cos(A+B)]$，得 $y(t)=\\frac{1}{2}\\cos(180\\pi t)+\\frac{1}{2}\\cos(220\\pi t)$，即 90 Hz 与 110 Hz 两个边带分量（终端逐点数值验证一致）。这正是频谱搬移：10 Hz 的信息被搬到 100 Hz 载频的两侧。",
+    "origin": "official"
+  },
+  {
+    "id": "lec13-q2",
+    "type": "choice",
+    "prompt": "改编自官方习题 P13.4。异步幅度调制 $y(t)=[A+x(t)]\\cos\\omega_c t$，单音调制 $x(t)=\\cos\\omega_m t$，调制指数 $m=K/A$（$K$ 为 $x(t)$ 的最大幅度）。传输效率定义为边带功率占总功率的比例。$m=1$ 时效率是多少？",
+    "options": ["1/3", "1/2", "2/3", "1/4"],
+    "answer": 0,
+    "explain": "$y(t)=A\\cos\\omega_c t+\\frac{K}{2}\\cos(\\omega_c-\\omega_m)t+\\frac{K}{2}\\cos(\\omega_c+\\omega_m)t$，总功率 $P_y=A^2/2+K^2/4$，边带功率 $K^2/4$，效率 $E=\\frac{K^2/4}{A^2/2+K^2/4}=\\frac{m^2}{2+m^2}$；$m=1$ 时 $E=1/3\\approx 33\\%$（终端数值积分与公式一致）。注入载波越多，发射功率的浪费越严重。",
+    "origin": "official"
+  },
+  {
+    "id": "lec13-q3",
+    "type": "text",
+    "prompt": "改编自官方习题 P13.3。同步解调系统中，解调载波与调制载波同频，但相位差 $\\Delta\\phi=\\pi/3$。经低通滤波后，解调器输出是多少（用 $x(t)$ 表示）？",
+    "answer": ["x(t)/4", "(1/4)x(t)", "0.25x(t)"],
+    "explain": "$w(t)=x(t)\\cos\\omega_c t\\cos(\\omega_c t+\\Delta\\phi)=\\frac{1}{2}x(t)\\cos\\Delta\\phi+\\frac{1}{2}x(t)\\cos(2\\omega_c t+\\Delta\\phi)$，低通滤波去掉 $2\\omega_c$ 项后输出 $\\frac{1}{2}x(t)\\cos\\Delta\\phi$；$\\cos(\\pi/3)=\\frac{1}{2}$，故输出为 $x(t)/4$（终端实算 0.25）。若相位差为 $\\pi/2$，输出将为零。",
+    "origin": "official"
+  }
+]

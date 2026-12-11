@@ -1,0 +1,44 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs144",
+  "id": "lab5-router",
+  "title": "实验 5：IP 路由器与最长前缀匹配（Router LPM）",
+  "semester": "fa26",
+  "language": "zh",
+  "source": "https://cs144.github.io/assignments/check6.pdf",
+  "license": "实验说明与接口设计 © Stanford CS144 课程组（cs144.github.io，Checkpoint 5–6，Fall 2026 版文档）；站内骨架、测试与中文题面由海纳协会依据官方实验改编。仅供协会内部非商业学习交流使用。",
+  "item": "lab5",
+  "repoDir": "lab/lab5",
+  "intro": "这是 CS144 在站内的最后一个实验（改编自官方 Checkpoint 5–6 的路由器部分）：实现 IP 路由器的**转发表（routing table）与最长前缀匹配（Longest-Prefix Match, LPM）**，并对每个收到的数据报做出转发决策——查表、按 TTL 规则决定丢弃、解析下一跳。这是互联网控制平面与数据平面分工最核心的一块。\n\n**与官方 Minnow 实验的关系**：官方 Checkpoint 5 先实现 `NetworkInterface`（ARP + 以太网帧，站内判不了链路层交互，请到[官方原文](https://cs144.github.io/assignments/check5.pdf)阅读，讲义第 6 讲覆盖了全部原理），Checkpoint 6 再实现 `Router::add_route` 与 `Router::route()`。站内把官方路由器裁剪成 `RouteMap`（转发表 + LPM 查找）与 `MiniRouter::route_one`（单个数据报的转发决策），语义与官方文档逐条对应；想体验多接口、真实帧收发的完整版，请在本地跑官方仓库。\n\n**判题说明**：提交后编译你的 `router.cc` 跑 `router_test.cc`，11 个用例全过才算通过；出现 `COMPILE_ERROR` 先修编译错误。",
+  "problems": [
+    {
+      "id": "router-lpm",
+      "title": "路由表与转发决策 Router",
+      "titleEn": "The Router: Longest-Prefix Match and Forwarding",
+      "kind": "function",
+      "languages": ["cpp"],
+      "difficulty": "hard",
+      "statement": "实现 `router.hh` 中的 `RouteMap` 与 `MiniRouter`（代码写在 `router.cc`，需要的成员加在头文件里）：\n\n```cpp\nclass RouteMap {\npublic:\n  void add_route( uint32_t route_prefix, uint8_t prefix_length, std::optional<uint32_t> next_hop, size_t interface_num );\n  std::optional<RouteRule> longest_prefix_match( uint32_t dst_addr ) const;\n};\nclass MiniRouter {\npublic:\n  void add_route( uint32_t route_prefix, uint8_t prefix_length, std::optional<uint32_t> next_hop, size_t interface_num );\n  std::optional<ForwardAction> route_one( const Datagram& d );\n};\n```\n\n**要实现的语义**（与官方 Checkpoint 6 文档逐条对应；IPv4 地址就是 `uint32_t` 大端数值）：\n\n1. **路由匹配**：一条路由由「前缀 `route_prefix` + 前缀长度 `prefix_length`（0–32）」组成。若目的地址的高 `prefix_length` 位与前缀的高 `prefix_length` 位相同，则匹配；长度为 0 的路由（`0.0.0.0/0`，默认路由）匹配一切。\n2. **最长前缀匹配**：所有匹配的路由中，选 `prefix_length` 最大的那条；一条都没有匹配就把数据报丢弃。重复添加同一条（相同前缀与长度）路由时，后添加的覆盖先添加的（`std::map` 语义）。\n3. **TTL 规则**：转发前把数据报的 TTL 减 1；到达时 TTL 已经是 0、或减 1 后变成 0 的，都要丢弃。\n4. **下一跳解析**：路由的 `next_hop` 为空（`nullopt`，对应官方的 `Address(\"0.0.0.0\")`）表示目的网络直连在本接口上，下一跳就是数据报的目的地址；否则用路由里给的下一跳。`ForwardAction` 报告出接口编号、解析出的下一跳和新 TTL。\n\n**测试**：`router_test.cc` 有 11 个用例：精确匹配、无默认路由时未命中丢弃、默认路由兜底、多级前缀取最长、32 位主机路由、路由器未命中丢弃、TTL 三档规则、直连路由下一跳用目的地址、间接路由用给定下一跳、官方测试网络（`cs144.github.io` 文档图 2 的路由表）端到端 6 项断言、400 条随机路由 × 2000 个随机查询对照暴力扫描。",
+      "statementEn": "Implement the `RouteMap` and `MiniRouter` declared in `router.hh` (write the code in `router.cc`; add members to the header):\n\n```cpp\nclass RouteMap {\npublic:\n  void add_route( uint32_t route_prefix, uint8_t prefix_length, std::optional<uint32_t> next_hop, size_t interface_num );\n  std::optional<RouteRule> longest_prefix_match( uint32_t dst_addr ) const;\n};\nclass MiniRouter {\npublic:\n  void add_route( uint32_t route_prefix, uint8_t prefix_length, std::optional<uint32_t> next_hop, size_t interface_num );\n  std::optional<ForwardAction> route_one( const Datagram& d );\n};\n```\n\n**Required semantics** (mapped line by line from the official Checkpoint 6 document; an IPv4 address is a big-endian `uint32_t`):\n\n1. **Route matching**: a route is a prefix plus a prefix length (0–32). It matches when the destination's high `prefix_length` bits equal the prefix's; a zero-length route (`0.0.0.0/0`, the default route) matches everything.\n2. **Longest-prefix match**: among all matching routes, pick the largest `prefix_length`; if none matches, drop the datagram. Re-adding an existing (prefix, length) route overwrites the earlier one (std::map semantics).\n3. **TTL rules**: decrement the TTL before forwarding; drop the datagram if the TTL was already zero on arrival, or if it hits zero after the decrement.\n4. **Next-hop resolution**: an empty `next_hop` (nullopt — the official `Address(\"0.0.0.0\")`) means the destination network is directly attached, so the next hop is the datagram's destination; otherwise use the route's next hop. The `ForwardAction` reports the outbound interface, resolved next hop, and the new TTL.\n\n**Tests**: `router_test.cc` has 11 cases: exact match, drop without a default route, default-route fallback, longest of several prefixes, a /32 host route, router drops unmatched datagrams, the three TTL tiers, direct routes using the destination as next hop, indirect routes using the given next hop, the official test network (the routing table of Figure 2 in the cs144.github.io document) end-to-end, and 400 random routes × 2000 random lookups checked against a brute-force scan.",
+      "editable": ["router.hh", "router.cc"],
+      "focus": { "file": "router.cc", "symbol": "longest_prefix_match" },
+      "tests": {
+        "kind": "otest",
+        "command": ["bash", "run_tests.sh"],
+        "output": "ALL 11 TESTS PASSED"
+      },
+      "timeMs": 20000,
+      "memoryMb": 512,
+      "knowledge": [
+        { "label": "第 5 讲：网络层：IP 与路由", "href": "/courses/cs144/learn/lec05" },
+        { "label": "第 6 讲：链路层：以太网、ARP 与交换机", "href": "/courses/cs144/learn/lec06" }
+      ],
+      "hints": [
+        "官方说 O(N) 线性扫完全可以：每条路由预存掩码 `mask = len==0 ? 0 : (len>=32 ? 0xFFFFFFFF : ((1u<<len)-1) << (32-len))`，匹配即 `(dst & mask) == (prefix & mask)`，扫一遍取 len 最大的。想练官方推荐的二进制前缀树（trie）也行：每个节点两个孩子（下一位是 0/1），沿目的地址的位走，路上最后一次见到的路由就是最长匹配。",
+        "route_one 的次序：先查表（没命中返回 nullopt），再查 TTL（0 或 1 丢弃），最后组装 ForwardAction：`next_hop = rule.next_hop ? rule.next_hop : d.dst; new_ttl = d.ttl - 1`。",
+        "trie 查找伪代码：`node=root; best=nullopt; for i in 31..0: { if node.rule: best=node.rule; bit=(dst>>i)&1; if !node.child[bit]: return best; node=node.child[bit]; } if node.rule: best=node.rule; return best`——先记后走：父辈的路由是较短前缀，孩子覆盖它。"
+      ],
+      "tags": ["CS144", "路由", "LPM", "IP"]
+    }
+  ]
+}

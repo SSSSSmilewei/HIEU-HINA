@@ -1,0 +1,42 @@
+{
+  "fso-9a": [
+    {
+      "id": "fso-p9a-1",
+      "type": "choice",
+      "prompt": "官方正文「Main principle」的第一句就讲了 TypeScript 和 JavaScript 的关系。下列说法正确的是？",
+      "options": [
+        "TypeScript 是和 JavaScript 完全无关的另一门语言",
+        "TypeScript 是 JavaScript 的类型化超集，最终编译成普通 JavaScript 运行",
+        "TypeScript 是 JavaScript 的一个旧版本",
+        "TypeScript 只能用在后端"
+      ],
+      "answer": 1,
+      "explain": "TS = JS + 类型系统（超集），浏览器不直接跑 TS，编译（transpile）成普通 JS 后运行，任何 JS 都是合法的 TS。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p9a-2",
+      "type": "choice",
+      "prompt": "官方正文有一节「What does TypeScript not fix?」。TypeScript 帮不上忙的典型场景是？",
+      "options": [
+        "调用函数时传错参数类型",
+        "读错对象上不存在的属性名",
+        "运行时才拿到的外部数据（用户输入、接口返回）实际类型和标注不符",
+        "重构时批量重命名出漏"
+      ],
+      "answer": 2,
+      "explain": "TS 只在编译期起作用；来自外部的数据运行时才到，类型标注管不住它们，需要额外的运行时校验。",
+      "origin": "official"
+    }
+  ],
+  "fso-9b": [
+    {
+      "id": "fso-p9b-1",
+      "type": "text",
+      "prompt": "官方正文用类型注解（type annotation）标注变量。把变量 x 声明为数字类型：`let x: ____`，冒号后面填什么？",
+      "answer": ["number"],
+      "explain": "写法是 let x: number。类型注解放冒号后面，这是 TS 最基础的语法。",
+      "origin": "official"
+    }
+  ]
+}

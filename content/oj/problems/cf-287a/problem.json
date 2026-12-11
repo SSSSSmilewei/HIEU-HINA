@@ -1,0 +1,224 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-287a",
+  "title": "IQ Test",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/287/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n在 Ultima Thule 市，求职者经常被要求进行智商测试。\n\n该测试内容如下：考生将获得一张带有 $4\\times 4$ 正方形图案的方格纸。该正方形的一些格子被涂成黑色，其他的则为白色。你的任务是，最多可以将其中一个格子的颜色反转，以使图中出现一个 $2\\times 2$ 的纯色小正方形。如果原图中已经存在这样的纯色 $2\\times 2$ 正方形，则直接说明即可，测试就完成了。\n\n请你编写程序，判断能否通过这项测试。如果无论如何操作（包括不操作和任意涂一次色），都无法得到纯色 $2\\times 2$ 正方形，则不能通过测试。\n\n### 输入格式\n\n输入共四行，每行包含四个字符：第 $i$ 行的第 $j$ 个字符为 “.” 时，表示第 $i$ 行第 $j$ 列的格子是白色；为 “\\#” 时，表示该格子是黑色。\n\n### 输出格式\n\n如果能够通过测试，输出 “YES”；否则输出 “NO”。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n####\n.#..\n####\n....\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n####\n....\n####\n....\n\n输出：\nNO\n```\n\n### 说明/提示\n\n在第一个样例中，只需将第二行第一个格子反转颜色即可。此时，在第 $1$ 行和第 $2$ 行与第 $1$ 列和第 $2$ 列的交汇处，会出现一个纯色的 $2\\times 2$ 小正方形。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "####\n.#..\n####\n....",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "####\n....\n####\n....",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "statementEn": "In the city of Ultima Thule job applicants are often offered an IQ test.\n\nThe test is as follows: the person gets a piece of squared paper with a 4 × 4 square painted on it. Some of the square's cells are painted black and others are painted white. Your task is to repaint at most one cell the other color so that the picture has a 2 × 2 square, completely consisting of cells of the same color. If the initial picture already has such a square, the person should just say so and the test will be completed.\n\nYour task is to write a program that determines whether it is possible to pass the test. You cannot pass the test if either repainting any cell or no action doesn't result in a 2 × 2 square, consisting of cells of the same color.\n\n### Input\n\nFour lines contain four characters each: the j-th character of the i-th line equals \".\" if the cell in the i-th row and the j-th column of the square is painted white, and \"#\", if the cell is black.\n\n### Output\n\nPrint \"YES\" (without the quotes), if the test can be passed and \"NO\" (without the quotes) otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n####\n.#..\n####\n....\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n####\n....\n####\n....\n\nOutput:\nNO\n```\n\n### Note\n\nIn the first test sample it is enough to repaint the first cell in the second row. After such repainting the required 2 × 2 square is on the intersection of the 1-st and 2-nd row with the 1-st and 2-nd column.\n"
+}

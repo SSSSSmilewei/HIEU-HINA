@@ -1,17 +1,22 @@
 {
  "format": "hiana-course@1",
  "slug": "15445",
- "title": "CMU 15-445: Database Systems",
+ "title": "CMU 15-445：数据库系统导论（Intro to Database Systems）",
+ "titleEn": "CMU 15-445: Intro to Database Systems",
  "category": "数据库系统",
  "provider": "CMU",
- "instructors": [],
+ "instructors": [
+  "Andy Pavlo",
+  "Dimitris Papadias",
+  "Jignesh Patel"
+ ],
  "language": "C++",
  "prerequisites": "C++，数据结构与算法，CMU 15-213 (A.K.A. CS:APP，这也是 CMU 内部对每年 Enroll 同学的先修要求)",
  "difficulty": 4,
  "hours": "100 小时",
  "summary": "作为 CMU 数据库的入门课，这门课由数据库领域的大牛 Andy Pavlo 讲授（“这个世界上我只在乎两件事，一是我的老婆，二就是数据库”）。",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "介绍文字 © csdiy.wiki，MIT 许可；官方 Lecture Notes、实验文档与接口设计 © CMU 数据库组（15445.courses.cs.cmu.edu，公开课程材料）；讲义由海纳协会依据官方 Lecture Notes 整理编写、中英对照，练手题改编自官方材料，站内作业包骨架与测试由海纳协会编写。所有译文为非官方翻译，仅限本校师生非商业学习交流使用，版权归原作者所有，不得对外转载。",
  "intro": {
   "community": "## 课程简介\n\n作为 CMU 数据库的入门课，这门课由数据库领域的大牛 Andy Pavlo 讲授（“这个世界上我只在乎两件事，一是我的老婆，二就是数据库”）。\n\n这是一门质量极高，资源极齐全的 Database 入门课，这门课的 Faculty 和背后的 CMU Database Group 将课程对应的基础设施 (Autograder, Discord) 和课程资料 (Lectures, Notes, Homework) 完全开源，让每一个愿意学习数据库的同学都可以享受到几乎等同于 CMU 本校学生的课程体验。\n\n这门课的亮点在于 CMU Database Group 专门为此课开发了一个教学用的关系型数据库 [bustub](https://github.com/cmu-db/bustub)，并要求你对这个数据库的组成部分进行修改，实现上述部件的功能。\n\n具体来说，在 15-445 中你需要在四个 Project 的推进中，实现一个面向磁盘的传统关系型数据库 Bustub 中的部分关键组件。\n\n包括 Buffer Pool Manager (内存管理), B Plus Tree (存储引擎), Query Executors & Query Optimizer (算子们 & 优化器), Concurrency Control (并发控制)，分别对应 `Project #1` 到 `Project #4`。\n\n值得一提的是，同学们在实现的过程中可以通过 `shell.cpp` 编译出 `bustub-shell` 来实时地观测自己实现部件的正确与否，正反馈非常足。\n\n此外 bustub 作为一个 C++ 编写的中小型项目涵盖了程序构建、代码规范、单元测试等众多要求，可以作为一个优秀的开源项目学习。\n\n## 课程资源\n\n- 课程网站：[Fall 2019](https://15445.courses.cs.cmu.edu/fall2019/schedule.html), [Fall 2020](https://15445.courses.cs.cmu.edu/fall2020/schedule.html), [Fall 2021](https://15445.courses.cs.cmu.edu/fall2021/schedule.html), [Fall 2022](https://15445.courses.cs.cmu.edu/fall2022/schedule.html), [Spring 2023](https://15445.courses.cs.cmu.edu/spring2023/schedule.html)\n- 课程视频：课程网站免费观看, Fall 2022 的 [Youtube 全开源 Lectures](https://www.youtube.com/playlist?list=PLSE8ODhjZXjaKScG3l0nuOiDTTqpfnWFf)\n- 课程教材：Database System Concepts\n- 课程作业：5 个 Project 和 5 个 Homework\n\n在 Fall 2019 中，`Project #2` 是做哈希索引，`Project #4` 是做日志与恢复。\n\n在 Fall 2020 中，`Project #2` 是做 B 树，`Project #4` 是做并发控制。\n\n在 Fall 2021 中，`Project #1` 是做缓存池管理，`Project #2` 是做哈希索引，`Project #4` 是做并发控制。\n\n在 Fall 2022 中，与 Fall 2021 相比只有哈希索引换成了 B+ 树索引，其余都一样。\n\n在 Spring 2023 中，大体内容和 Fall 2022 一样（缓存池，B+ 树索引，算子，并发控制），只不过 `Project #0` 换成了 `Copy-On-Write Trie`，同时增加了很好玩的注册大小写函数的 Task，可以直接在编译出的 `bustub-shell` 中看到自己写的函数的实际效果，非常有成就感。\n\n值得注意的是，现在 bustub 在 2020 年以前的 version 都已经停止维护。\n\nFall 2019 的最后一个 `Logging & Recovery` 的 Project 已经 broken 了（在19年的 `git head` 上也许还可以跑，但尽管如此 Gradescope 应该也没有提供公共的版本，所以并不推荐大家去做，只看看代码和 Handout 就可以了）。\n\n或许在 Fall 2023 的版本 Recovery 相关的功能会被修复，届时也可能有全新的 `Recovery Project`，让我们试目以待吧🤪\n\n如果大家有精力的话可以都去尝试一下，或者在对书中内容理解不是很透彻的时候，尝试做一做对应的 Project 会加深你的理解（个人建议还是要全部做完，相信一定对你有帮助）。\n\n## 资源汇总\n\n非官方的 [Discord](https://discord.com/invite/YF7dMCg) 是一个很好的交流平台，过往的聊天记录几乎记载了其他同学踩过的坑，你也可以提出你的问题，或者帮忙解答别人的问题，相信这是一份很好的参考。\n\n关于 Spring 2023 的通关指南，可以参考 [@xzhseh](https://github.com/xzhseh) 的这篇[CMU 15-445/645 (Spring 2023) Database Systems 通关指北](https://zhuanlan.zhihu.com/p/637960746)，里面涵盖了全部你需要的通关道具，和通关方式建议，以及最重要的，我自己在做 Project 的过程中遇到的，看到的，和自己亲自踩过的坑。\n\n@ysj1173886760 在学习这门课中用到的所有资源和作业实现都汇总在 [ysj1173886760/Learning: db - GitHub](https://github.com/ysj1173886760/Learning/tree/master/db) 中。\n\n由于 Andy 的要求，仓库中没有 Project 的实现，只有 Homework 的 Solution。特别的，对于 Homework1，@ysj1173886760 还写了一个 Shell 脚本来帮大家执行自动判分。\n\n另外在课程结束后，推荐阅读一篇论文 [Architecture Of a Database System](https://github.com/ysj1173886760/paper_notes/tree/master/db)，对应的中文版也在上述仓库中。论文里综述了数据库系统的整体架构，让大家可以对数据库有一个更加全面的视野。\n\n## 后续课程\n\n[CMU15-721](https://15721.courses.cs.cmu.edu/spring2020/) 主要讲主存数据库有关的内容，每节课都有对应的 paper 要读，推荐给希望进阶数据库的小伙伴。@ysj1173886760 目前也在跟进这门课，完成后会在这里提 PR 以提供进阶的指导。\n",
   "communitySource": {
@@ -26,43 +31,1384 @@
    "url": "https://15445.courses.cs.cmu.edu/fall2019/"
   }
  },
- "links": [
+ "links": [],
+ "modules": [
   {
-   "kind": "website",
-   "label": "课程网站",
-   "url": "https://15445.courses.cs.cmu.edu/fall2019/"
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "开始之前：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "课程导览：15-445 第 0 讲「课程概述」（Fall 2024 中英字幕，B 站合集）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=1"
+      }
+     ],
+     "links": [],
+     "practice": []
+    }
+   ]
   },
   {
-   "kind": "website",
-   "label": "网站 · Fall 2019",
-   "url": "https://15445.courses.cs.cmu.edu/fall2019/schedule.html"
+   "id": "unit1",
+   "title": "第 1 单元：SQL 与存储引擎",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：关系模型与现代 SQL",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "关系模型与现代 SQL"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 1 讲「关系模型与代数」（Fall 2024 中英字幕，p2）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像：第 2 讲「现代 SQL」（Fall 2024 中英字幕，p2）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，01）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/01-relationalmodel.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/01-relationalmodel.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec01-ra-to-sql",
+       "origin": "official",
+       "prompt": "改编自官方讲义关系代数一节的例子。设关系 $R(a\\_id, b\\_id)$，关系代数表达式 $\\pi_{b\\_id-100,\\;a\\_id}\\bigl(\\sigma_{a\\_id=\\text{'a2'}}(R)\\bigr)$ 与下面哪条 SQL 查询等价？",
+       "explain": "σ 对应 WHERE 谓词 a_id = 'a2'（先过滤），π 对应 SELECT 输出列表：只保留 b_id-100 与 a_id 两列，且列的顺序保持表达式的书写顺序。选项 B 颠倒了输出列顺序，选项 C 丢掉了过滤，选项 D 没有做投影。",
+       "type": "choice",
+       "options": [
+        "SELECT b_id-100, a_id FROM R WHERE a_id = 'a2';",
+        "SELECT a_id, b_id-100 FROM R WHERE a_id = 'a2';",
+        "SELECT b_id-100, a_id FROM R;",
+        "SELECT * FROM R WHERE a_id = 'a2';"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec01-groupby-rule",
+       "origin": "review",
+       "prompt": "基于本讲的示例数据库（student、enrolled、course）。下面哪条查询违反了「SELECT 输出列表中不落在聚合函数里的列，必须出现在 GROUP BY 子句中」这条规则？",
+       "explain": "选项 B 里的 s.name 既不在聚合函数里，也不在 GROUP BY 里：按课程分组后，一个组里有多个学生、姓名各不相同，DBMS 无法决定该显示哪一个，取值无定义，因此该查询非法。其余选项的非聚合列都出现在 GROUP BY 里，或根本没有非聚合列。",
+       "type": "choice",
+       "options": [
+        "SELECT AVG(s.gpa), e.cid FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid;",
+        "SELECT AVG(s.gpa), s.name FROM enrolled AS e JOIN student AS s ON e.sid = s.sid GROUP BY e.cid;",
+        "SELECT e.cid, COUNT(*) FROM enrolled GROUP BY e.cid;",
+        "SELECT MAX(s.gpa) FROM student;"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec01-rank-rownumber",
+       "origin": "review",
+       "prompt": "某门课的成绩列排序（降序）后依次为 100、100、90。对这一列计算窗口函数（OVER (ORDER BY grade DESC)）：第二行（第二个 100 分）的 ROW_NUMBER() 与 RANK() 分别是多少？",
+       "explain": "ROW_NUMBER() 在窗口排序之前编号，永远连续：三行依次是 1、2、3，所以第二行是 2。RANK() 在窗口排序之后计算：前两行同分，同名次都是 1；下一个不同分的行名次跳到 3。所以第二行 ROW_NUMBER() = 2、RANK() = 1。",
+       "type": "choice",
+       "options": [
+        "2 和 1",
+        "1 和 1",
+        "2 和 2",
+        "1 和 2"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec01-recursive-cte",
+       "origin": "official",
+       "prompt": "改编自官方讲义的递归 CTE 例子：\n\n```sql\nWITH RECURSIVE cteSource (counter) AS (\n    ( SELECT 1 )\n    UNION\n    ( SELECT counter + 1 FROM cteSource\n       WHERE counter < 10 )\n)\nSELECT * FROM cteSource;\n```\n\n这条查询返回多少行？",
+       "explain": "初始行是 1；递归部分每轮把 counter 加 1，经 UNION 并入结果，直到 WHERE counter < 10 不再满足。最终 counter 依次取 1、2、……、10，共 10 行。注意 UNION 会去掉重复行，而计数器产生的值各不相同，所以行数正好是 10。",
+       "type": "text",
+       "answer": [
+        "10",
+        "10 行",
+        "十行",
+        "10行",
+        "十"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：数据库存储",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "数据库存储"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 3 讲「数据库存储」（Fall 2024 中英字幕，p4；第 4、5 讲在 p5、p6）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，02）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/03-storage1.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/03-storage1.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec02-page-atomicity",
+       "origin": "review",
+       "prompt": "某系统的硬件页为 4KB，DBMS 的数据库页为 16KB。系统正在把一个 16KB 的数据库页写回磁盘时突然断电。关于这次写入的结果，下面哪个说法是对的？",
+       "explain": "存储设备的原子写保证只覆盖一个硬件页（这里 4KB）的大小：写 4KB 要么全写、要么不写。数据库页大于硬件页时，一次写要拆成多次硬件页写，中途崩溃就会留下「半个数据库页」，所以 DBMS 必须额外想办法保证安全。",
+       "type": "choice",
+       "options": [
+        "存储设备保证 16KB 要么全部写成功、要么全部没写，无需担心半页。",
+        "存储设备只保证以硬件页（4KB）为单位的原子写，16KB 的数据库页可能只写了一部分，DBMS 必须用额外机制（如日志、校验和）来检测和恢复。",
+        "断电时这次写入一定全部丢失，之前写成功的部分也会消失。",
+        "数据库页写入的原子性由操作系统保证，与硬件页大小无关。"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec02-slotted-capacity",
+       "origin": "review",
+       "prompt": "槽位页容量计算：页大小 8KB（8192 字节），页头占 32 字节，槽数组每项 4 字节，元组全部定长 124 字节。这一页最多能放下多少个元组？",
+       "explain": "可用空间为 8192−32=8160 字节。每个元组占 124 字节，它的槽数组项还要 4 字节，合计 128 字节；8160÷128=63.75，向下取整为 63。放满 63 个后还剩 96 字节，不够再放一组（元组加槽项共 128 字节）。",
+       "type": "text",
+       "answer": [
+        "63",
+        "63 个",
+        "六十三"
+       ]
+      },
+      {
+       "id": "lec02-lsm-update",
+       "origin": "review",
+       "prompt": "在一个日志结构（LSM）存储的 DBMS 中，应用发起一次 UPDATE，把某个键的值从 v1 改为 v2。DBMS 在磁盘上实际做了什么？",
+       "explain": "日志结构存储不在磁盘上就地修改元组：变更先作用于内存的 MemTable（内存里改快），再顺序刷到磁盘成为 SSTable 的一部分；磁盘上的页不可变，读取时按「最新记录为准」合并，旧版本在压实（compaction）时被回收。",
+       "type": "choice",
+       "options": [
+        "就地（in-place）覆写磁盘上该元组所在的页。",
+        "在内存 MemTable 中就地更新；磁盘上追加一条该键的 PUT 记录（值为 v2），既有的 SSTable 页不可变，旧值等压实时回收。",
+        "磁盘上什么也不写，只改内存里的数据。",
+        "先在磁盘上删掉 v1 的记录，再在原位置写入 v2。"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec02-rle-triplets",
+       "origin": "review",
+       "prompt": "某一列的值依次为 A、A、B、B、B、C。用游程编码（RLE）把它编码成若干（值、起始偏移、游程长度）三元组，正确的编码是哪个？",
+       "explain": "RLE 把「连续出现的相同值」压成一个三元组：A 从偏移 0 连续出现 2 次，B 从偏移 2 连续出现 3 次，C 在偏移 5 出现 1 次——6 个值变成 3 个三元组。若先对该列排序、让重复值聚在一起，压缩率还能更高。",
+       "type": "choice",
+       "options": [
+        "(A, 0, 2)、(B, 2, 3)、(C, 5, 1)",
+        "(A, 0, 1)、(B, 1, 3)、(C, 4, 1)",
+        "(A, 2)、(B, 3)、(C, 1)",
+        "(A, 0, 2)、(B, 3, 2)、(C, 5, 1)"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：缓冲池管理",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "缓冲池管理"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 6 讲「缓冲池」（Fall 2024 中英字幕，p7）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，03）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/06-bufferpool.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/06-bufferpool.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec03-pagedir-vs-pagetable",
+       "origin": "review",
+       "prompt": "关于页目录（page directory）与页表（page table），下列说法正确的是：",
+       "explain": "页目录（page directory）维护「页 ID → 数据库文件物理位置」的映射，是磁盘上的结构，每次变更都必须落盘，否则 DBMS 重启后找不到页；页表（page table）是内存中的哈希表，维护「页 ID → 缓冲池帧」的映射，还附带脏标志与钉住计数，无需写盘——重启后缓冲池本来就是空的，重新填即可。",
+       "type": "choice",
+       "options": [
+        "页目录是内存结构，记录页 ID 到缓冲池帧的映射，无需落盘；页表在磁盘上，记录页 ID 到文件物理位置的映射",
+        "页目录记录页 ID 到数据库文件物理位置的映射，所有变更必须写回磁盘；页表是内存中的哈希表，记录页 ID 到缓冲池帧的映射，无需存到磁盘",
+        "两者都只存在于内存中，重启后都能自动重建",
+        "两者都必须完整写入磁盘，否则查询无法执行"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec03-clock-evict",
+       "origin": "review",
+       "prompt": "CLOCK 替换策略：缓冲池有 4 个帧，编号 0–3，当前引用位依次为 `1, 0, 1, 0`，时钟指针停在帧 0。此刻请求逐出一个页，算法最终驱逐的是哪个帧？",
+       "explain": "指针从帧 0 扫起：帧 0 的引用位是 1，清成 0，指针前移；到帧 1，引用位是 0，立即驱逐并让新页入位。帧 2、3 根本轮不到。CLOCK 逐出的是扫描途中遇到的第一个引用位为 0 的帧，途中只把 1 清成 0、不清 0 位。",
+       "type": "choice",
+       "options": [
+        "帧 0",
+        "帧 1",
+        "帧 2",
+        "帧 3"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec03-lruk-distance",
+       "origin": "review",
+       "prompt": "LRU-K 取 K=2。当前时刻 t_now=10，页 P 最近三次访问发生在 t=1、t=2、t=10。页 P 的「向后第 2 次访问距离」是多少？（写一个数即可）",
+       "explain": "向后第 K 次访问距离 = 当前时刻 − 倒数第 K 次访问时刻。页 P 的访问序列是 1、2、10，倒数第 2 次访问发生在 t=2，因此距离 = 10 − 2 = 8。LRU-K 逐出该距离最大的页：距离越大，说明该页的访问节奏越稀疏，预测它下次被访问越遥远。若只看最近一次访问（LRU 的视角），页 P 在 t=10 刚被访问过，反而是最不该逐出的——这正是 LRU-K 与 LRU 的关键区别。",
+       "type": "text",
+       "answer": [
+        "8",
+        "8次",
+        "8 次",
+        "8 个",
+        "8个",
+        "距离为 8",
+        "距离是 8"
+       ]
+      },
+      {
+       "id": "lec03-dirty-evict",
+       "origin": "review",
+       "prompt": "缓冲池需要逐出一页腾出帧：候选页 A 干净、钉住计数为 0，候选页 B 是脏页、钉住计数也是 0。关于逐出两者的代价，下列说法正确的是：",
+       "explain": "干净页未被修改，内存里的副本与磁盘一致，逐出时直接扔掉即可（快路径）；脏页带着尚未落盘的修改，逐出前必须写回磁盘，否则修改就丢了（慢路径）。脏页绝不许直接丢弃——磁盘上的旧版本并不包含内存里的新改动。后台写可以提前把脏页刷盘、清掉脏标志，把慢路径的代价提前消化掉。",
+       "type": "choice",
+       "options": [
+        "逐出 A 和 B 的代价完全相同，都不需要磁盘 I/O",
+        "逐出 A 走快路径，直接丢弃、无须写盘；逐出 B 走慢路径，必须先把修改写回磁盘",
+        "逐出 B 更快，因为脏页反正要写回，不如顺手逐出",
+        "钉住计数为 0 的脏页可以直接丢弃，磁盘上有旧版本兜底"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "hw1",
+     "kind": "assignment",
+     "title": "作业 1：SQL 查询",
+     "periods": 4,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Homework 1（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/homework1/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "proj0",
+     "kind": "project",
+     "title": "项目 0：写时复制字典树（Trie）",
+     "periods": 6,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Project 0 文档（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/project0/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "proj1",
+     "kind": "project",
+     "title": "项目 1：LRU-K 帧替换器",
+     "periods": 8,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Project 1 文档（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/project1/"
+      }
+     ],
+     "practice": []
+    }
+   ]
   },
   {
-   "kind": "website",
-   "label": "网站 · Fall 2020",
-   "url": "https://15445.courses.cs.cmu.edu/fall2020/schedule.html"
+   "id": "unit2",
+   "title": "第 2 单元：索引与查询处理",
+   "items": [
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：哈希表",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "哈希表"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 7 讲「哈希表」（Fall 2024 中英字幕，p8）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，04）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/07-hashtables.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/07-hashtables.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec04-hash-function",
+       "origin": "review",
+       "prompt": "DBMS 内部的哈希表（如页表、连接用的临时哈希表）通常不使用 SHA-256 这类密码学哈希函数，主要原因是：",
+       "explain": "哈希函数的输出必须确定，而 SHA-256 这类密码学哈希同样是确定的，所以 A 不成立；C、D 也不对，密码学哈希本来就是确定长度的整数摘要。真正的原因是：DBMS 的哈希只在内部使用、信息不会外泄，没有防窥探的安全需求，而密码学哈希为安全牺牲了速度。DBMS 要的是「快 + 碰撞率低」，目前的代表是 Facebook 的 XXHash3。",
+       "type": "choice",
+       "options": [
+        "密码学哈希函数不是确定性的，同一个键每次会得到不同的哈希",
+        "DBMS 只在系统内部使用哈希值、不需要保护键的内容，因此只关心速度与碰撞率，而密码学哈希太慢",
+        "密码学哈希函数无法把任意长度的键映射成整数",
+        "密码学哈希的输出无法用来做数组下标"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec04-linear-probe-delete",
+       "origin": "review",
+       "prompt": "线性探测哈希表中，直接把被删键所在的槽清空会带来什么问题？最常用的补救做法是什么？",
+       "explain": "线性探测的查找以「碰到空槽」为停止条件。直接清空槽位，会让本应继续向后探测才能命中的键被误判为不存在。标准补救是墓碑：删除时放一个特殊标记，查找看到墓碑继续向后扫，插入时还能复用墓碑槽。另一种做法是把后面的条目前移补位，但只能移动当年被冲突挤过来的条目，键一多代价就爆炸，实践中极少使用。",
+       "type": "choice",
+       "options": [
+        "没有任何问题，清空即可，查找会自动绕过空槽",
+        "后续查找可能在中途撞上空槽而提前判定「不存在」，漏掉排在其后的键；常用补救是放墓碑（tombstone），告诉查找继续向后扫",
+        "会导致哈希函数的输出改变，必须换新种子重建整张表",
+        "会使表再也无法插入新键，必须立即翻倍扩容"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec04-extendible-depth",
+       "origin": "review",
+       "prompt": "可扩展哈希中，某哈希表的全局位深 G=3。它的目录（槽数组）里有多少个表项？（写一个数即可）",
+       "explain": "可扩展哈希用键哈希值最高的 G 位来定位目录槽，因此目录大小恒等于 2^G = 2^3 = 8。全局位深每加一，目录就翻一倍；当分裂桶的局部位深追平全局位深时，必须先翻倍目录、再把全局位深加一，然后才分裂桶。局部位深小于全局位深的桶可以由多个目录槽共同指向，不必翻倍目录。",
+       "type": "text",
+       "answer": [
+        "8",
+        "8个",
+        "8 个",
+        "八个",
+        "8项",
+        "2^3",
+        "2³"
+       ]
+      },
+      {
+       "id": "lec04-linear-hash-split",
+       "origin": "review",
+       "prompt": "线性哈希中，哈希表有 8 个桶，分裂指针当前指向桶 2。此刻桶 6 溢出了。DBMS 接下来会分裂哪个桶？",
+       "explain": "线性哈希不立即分裂溢出桶，而是维护一根分裂指针，始终分裂指针当前所指的桶——哪怕溢出发生在别处。这保证了按部就班地扩容：每次分裂新增一个槽位条目和一把新哈希函数，只对被分裂桶里的键重新散列。桶 6 的溢出要等指针轮到它时才被处理；至于什么算「溢出」、何时触发分裂，判据由实现自行决定。",
+       "type": "choice",
+       "options": [
+        "立即分裂溢出的桶 6",
+        "分裂分裂指针所指的桶 2，无论溢出发生在哪个桶",
+        "把整张哈希表重建为两倍大小",
+        "把桶 6 的键平均搬到相邻的桶 5 和桶 7"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：B+ 树索引与并发索引",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "B+ 树索引与并发索引"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 8 讲「树索引」（Fall 2024 中英字幕，p9；第 9、10 讲在 p10、p11）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，05）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/08-indexes1.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/08-indexes1.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec05-leaf-split",
+       "origin": "review",
+       "prompt": "B+ 树插入时目标叶子节点已满，需要分裂。关于「中间键」的去向，下列说法正确的是：",
+       "explain": "叶子是数据（记录 ID 或元组）的载体，分裂时中间键必须被「复制（copy up）」进父节点当路标，同时叶子里保留一份；内部节点分裂才是把中间键「上推（push up）」，即从原节点移走。只有分裂传播到根、根也分裂时才新建根、树长高。区分 copy up 与 push up 是 B+ 树操作最常考的细节。",
+       "type": "choice",
+       "options": [
+        "中间键上推到父节点，原叶子不再保留该键——和内部节点分裂的处理完全一样",
+        "中间键复制到父节点当路标，分裂出的叶子中仍保留该键及其数据",
+        "中间键直接丢弃，只在父节点存一个指向新叶子的指针",
+        "中间键移动到根节点，树高加一"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec05-crabbing-safe",
+       "origin": "review",
+       "prompt": "蟹行协议（latch crabbing）中，节点「安全（safe）」指本次更新不会引起它分裂、合并或重排。插入操作与删除操作下，安全节点的条件分别是：",
+       "explain": "插入只有落在未满节点上才不会分裂；删除只有落在超过半满的节点上才不会跌破下限、触发借位或合并。孩子节点安全时，线程才可以提前释放其所有祖先的闩；读操作（查找）不修改节点，不受安全条件约束。",
+       "type": "choice",
+       "options": [
+        "插入：节点未满；删除：节点超过半满",
+        "插入：节点超过半满；删除：节点未满",
+        "插入：节点至少有一个空槽；删除：节点恰好半满",
+        "两种操作条件相同：节点未满即可"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec05-optimistic-crabbing",
+       "origin": "review",
+       "prompt": "优化的（乐观）蟹行协议能显著提升 B+ 树并行度。它的正确流程与依据是：",
+       "explain": "基础协议每次写操作都从根取写闩，写闩互斥使所有写在根上排队。乐观协议利用「分裂/合并很少发生」这一点：一路读闩下到叶子（读闩彼此相容，大量操作可并行下树），只在叶子加写闩；叶子不安全才回退到写闩蟹行重做。代价是最坏情况走两遍，读写为主的负载下吞吐显著提升。",
+       "type": "choice",
+       "options": [
+        "写操作全部在根节点排队，按到达顺序串行执行，避免任何冲突",
+        "分裂/合并很少发生，故先按查找方式自顶向下加读闩，只在叶子上换写闩；发现叶子不安全才释放全部闩、改用写闩蟹行协议重做",
+        "完全不加闩，靠 CAS 无锁实现，冲突时无限重试",
+        "给整棵树加一把读写闩：读者共享、写者独占"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec05-fanout-calc",
+       "origin": "review",
+       "prompt": "设一棵 B+ 树的每个内部节点最多有 100 个孩子（扇出 100）。树高为 3（根在第 1 层，叶子在第 3 层），且所有内部节点都装满，这棵树最多能指向多少个叶子页？（只填数字，允许幂记号或千分位逗号）",
+       "explain": "每层孩子数相乘：100 × 100 × 100 = 100³ = 1,000,000。树高 3、扇出 100 就能覆盖一百万个叶子页——这正是 B+ 树「矮胖」的力量：只需 3 次页访问即可在百万叶子中定位；对比扇出 2 的二叉搜索树要约 20 层。",
+       "type": "text",
+       "answer": [
+        "1000000",
+        "1,000,000",
+        "100^3",
+        "10^6",
+        "10⁶"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "proj2",
+     "kind": "project",
+     "title": "项目 2：B+ 树查找与插入分裂",
+     "periods": 10,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Project 2 文档（英文，Fall 2023 版 B+ 树）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2023/project2/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：排序与聚合",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "排序与聚合"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 11 讲「排序与聚合」（Fall 2024 中英字幕，p12）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，06）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/11-sorting.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/11-sorting.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec06-two-way-io",
+       "origin": "review",
+       "prompt": "用两路外部归并排序排序 8 页数据：缓冲池给 3 页（2 个输入缓冲 + 1 个输出缓冲），排序阶段逐页排序成单页 run。总共需要多少趟（passes）、总页 I/O 次数是多少？",
+       "explain": "排序阶段 1 趟产生 8 个单页 run；归并阶段 run 数 8→4→2→1，共 ⌈log₂ 8⌉ = 3 趟；总趟数 1 + 3 = 4。每趟把全部数据读一遍再写一遍，每趟 2N = 16 次页 I/O，总 I/O = 2 × 8 × 4 = 64。",
+       "type": "choice",
+       "options": [
+        "4 趟，64 次页 I/O",
+        "3 趟，48 次页 I/O",
+        "8 趟，128 次页 I/O",
+        "4 趟，32 次页 I/O"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec06-kway-io",
+       "origin": "review",
+       "prompt": "外部归并排序：数据共 96 页，缓冲池给 3 页。排序阶段每次读 3 页、排好写回（生成 32 个长 3 页的 run）；归并阶段每趟用 2 个输入缓冲 + 1 个输出缓冲，每趟把 2 个 run 合成 1 个。问总共需要多少次页 I/O？（提示：总 I/O = 2N × 总趟数，趟数 = 排序 1 趟 + 归并 ⌈log₂ 32⌉ 趟。只填数字）",
+       "explain": "排序 1 趟生成 32 个 run；归并 32→16→8→4→2→1 共 ⌈log₂ 32⌉ = 5 趟；总趟数 6。每趟每页一读一写：2N = 2 × 96 = 192 次/趟；总 I/O = 192 × 6 = 1152 次。",
+       "type": "text",
+       "answer": [
+        "1152",
+        "1,152"
+       ]
+      },
+      {
+       "id": "lec06-clustered-sort",
+       "origin": "review",
+       "prompt": "查询带 `ORDER BY`，排序列上恰好有 B+ 树索引。什么时候走 B+ 树比做外部归并排序更划算？",
+       "explain": "聚簇索引下表本身就按索引键序存放，遍历叶子链表是纯顺序 I/O 且零计算，永远优于外部归并排序；非聚簇索引中相邻索引项可能散在任意页，逐条取记录近乎逐次随机 I/O，几乎总是更糟——唯一例外是 N 相对表元组总数很小的 Top-N 查询。",
+       "type": "choice",
+       "options": [
+        "任何索引都划算，因为索引天然有序",
+        "聚簇索引：顺着叶子链表顺序扫描即得有序数据，免排序、顺序 I/O；非聚簇索引几乎总是更糟，除非是 N 相对表很小的 Top-N 查询",
+        "非聚簇索引更划算，因为索引页数比表少",
+        "都不划算，外部归并排序永远最优"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec06-hash-partitions",
+       "origin": "review",
+       "prompt": "数据超出内存时，哈希聚合采用「分区—再哈希」两阶段方案。设缓冲池提供 B 个页，第一阶段（Partition，用哈希函数 h₁）会生成多少个分区？第二阶段如何避免同一分区内的哈希碰撞集中？",
+       "explain": "B 个缓冲页中 1 页读输入、B−1 页分别做各分区的输出缓冲，写满即溢写磁盘，故产出 B−1 个分区。再哈希（ReHash）阶段逐分区读回内存，用第二个哈希函数 h₂（h₁ ≠ h₂）重建哈希表，把同组元组归入同桶后再算聚合；前提是每个分区都放得进内存。",
+       "type": "choice",
+       "options": [
+        "B 个分区；第二阶段复用同一个 h₁",
+        "B−1 个分区（1 页读输入、B−1 页做分区输出缓冲）；第二阶段换第二个哈希函数 h₂ ≠ h₁ 在内存里重建哈希表",
+        "B+1 个分区；第二阶段把每个分区再排序",
+        "⌈N/B⌉ 个分区；第二阶段对每个分区做外部归并排序"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：Join 算法",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "Join 算法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 12 讲「Join 算法」（Fall 2024 中英字幕，p13）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，07）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/12-joins.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/12-joins.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec07-simple-cost",
+       "origin": "review",
+       "prompt": "设表 R 有 M = 100 页、共 m = 10000 个元组，表 S 有 N = 50 页。DBMS 用简单嵌套循环连接（Simple Nested Loop Join）执行 R ⋈ S，R 为外表。按本讲公式，总 I/O 成本是多少？",
+       "explain": "简单嵌套循环对外表的每个元组都把内表整扫一遍：读外表 M 页，再对 m 个外表元组各扫 N 页，共 M + m×N = 100 + 10000×50 = 500100 次 I/O。M + M×N 是块嵌套循环（外表每页算一块）的公式；3×(M+N) 是 Grace 哈希连接的成本；M + N 只是排序归并的归并阶段成本。",
+       "type": "choice",
+       "options": [
+        "M + N = 150",
+        "M + m×N = 100 + 500000 = 500100",
+        "M + M×N = 100 + 5000 = 5100",
+        "3×(M+N) = 450"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec07-hash-equi",
+       "origin": "review",
+       "prompt": "关于哈希连接（Hash Join）适用的连接条件，下列说法正确的是：",
+       "explain": "哈希连接依赖「键值相等 ⇒ 哈希到同一桶」这一性质，只能用于连接键上的等值连接；非等值条件会破坏这个前提。要求输入有序的是排序归并连接；哈希连接也从不涉及笛卡尔积。",
+       "type": "choice",
+       "options": [
+        "可以高效支持任意非等值条件，如 R.a < S.b",
+        "要求两张表必须已经按连接键排好序",
+        "只能用于连接键上的等值连接（equijoin）",
+        "必须先计算两表的笛卡尔积再筛选"
+       ],
+       "answer": 2
+      },
+      {
+       "id": "lec07-grace-cost",
+       "origin": "review",
+       "prompt": "用 Grace 哈希连接（Grace Hash Join）计算 R ⋈ S，其中表 R 占 M = 1200 页，表 S 占 N = 600 页。按本讲的成本公式，总 I/O 成本是多少？（只填数字）",
+       "explain": "Grace 哈希连接的分区阶段把两张表各读一遍、各写一遍，共 2×(M+N) 次 I/O；探测阶段把所有分区读回一遍，再花 M+N 次。合计 3×(M+N) = 3×(1200+600) = 3×1800 = 5400 次 I/O。",
+       "type": "text",
+       "answer": [
+        "5400",
+        "5400 次 I/O",
+        "5400次I/O",
+        "5400 IO"
+       ]
+      },
+      {
+       "id": "lec07-sortmerge-when",
+       "origin": "review",
+       "prompt": "下列哪种情形下，排序归并连接（Sort-Merge Join）通常比哈希连接（Hash Join）更合适？",
+       "explain": "排序归并的长处是复用顺序：输入已按连接键有序时省掉排序成本，查询结果本就要求按连接键排序时一步到位。反之，输入无序、键分布均匀、结果无序要求时，哈希连接几乎总是更快；「故意多写磁盘」从来不是选择算法的理由。",
+       "type": "choice",
+       "options": [
+        "两表完全无序，连接键分布均匀，结果不要求任何顺序",
+        "连接键分布均匀，但内存放不下任何哈希表",
+        "希望中间结果尽量多地溢写到磁盘上",
+        "输入已经按连接键有序（例如建有聚簇索引），且查询结果本来就要求按连接键排序"
+       ],
+       "answer": 3
+      }
+     ]
+    }
+   ]
   },
   {
-   "kind": "website",
-   "label": "网站 · Fall 2021",
-   "url": "https://15445.courses.cs.cmu.edu/fall2021/schedule.html"
+   "id": "unit3",
+   "title": "第 3 单元：查询执行与优化",
+   "items": [
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：查询执行模型",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "查询执行模型"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 13 讲「查询执行一」（Fall 2024 中英字幕，p14；第 14 讲在 p15）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，08）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/13-queryexecution1.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/13-queryexecution1.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec08-next-iface",
+       "origin": "review",
+       "prompt": "在迭代器模型（Iterator Model / Volcano 模型）中，父算子通过什么接口从子算子获取数据？",
+       "explain": "迭代器模型给每个算子实现 Next()：每次调用要么吐一条元组，要么在没有更多元组时返回空标记；父算子内部循环调用子算子的 Next()。Output() 一次返回全部元组是物化模型的接口；向量化模型也是 Next()，但每次返回一批元组。",
+       "type": "choice",
+       "options": [
+        "调用子算子的 Next()，每次返回一条元组或表示「没有了」的空标记",
+        "调用子算子的 Output()，一次拿回全部元组",
+        "子算子主动把整块输出推给父算子，父算子从不主动调用",
+        "父子算子通过磁盘上的共享中间表交换数据"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec08-vec-olap",
+       "origin": "review",
+       "prompt": "某分析型系统（OLAP）需要对上亿行数据做大范围扫描与聚合。三种处理模型中，最适合这种负载的是：",
+       "explain": "OLAP 大扫描的瓶颈是元组数量。向量化模型每次 Next() 传一批数据，函数调用次数大幅减少，内部循环还能用 SIMD 指令整批处理，正是为这种负载设计的。物化模型会把巨大的中间结果整块物化、甚至溢写磁盘；纯逐条的迭代器模型函数调用开销太大。",
+       "type": "choice",
+       "options": [
+        "物化模型：每个算子一次性算完所有输出，减少函数调用",
+        "迭代器模型逐条传递：元组一条条穿过流水线，函数调用最多",
+        "向量化模型：每次 Next() 传递一批元组，减少调用次数并便于使用 SIMD 指令",
+        "三种模型在这种负载下表现完全相同"
+       ],
+       "answer": 2
+      },
+      {
+       "id": "lec08-zonemap",
+       "origin": "review",
+       "prompt": "某列存表的顺序扫描使用 Zone Map 做无损数据跳过（Lossless Data Skipping）。已知某页的 Zone Map 记录该页 col_a 的最大值为 400，查询谓词是 WHERE col_a > 600。DBMS 应当如何处理这一页？",
+       "explain": "Zone Map 预存每页各属性的聚合信息（如最大值）。该页 col_a 最大只有 400，不可能存在满足 col_a > 600 的元组，整页可直接跳过——这正是「无损」的含义：跳过的页确实不可能包含答案，不会漏掉任何结果。",
+       "type": "choice",
+       "options": [
+        "读取该页并逐条检查谓词",
+        "不用读取该页内容，直接跳过",
+        "读取该页并为每条元组重新计算一遍聚合",
+        "报错：Zone Map 与查询谓词冲突"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec08-breaker",
+       "origin": "review",
+       "prompt": "在查询执行中，那些必须等子节点把元组全部吐完才能开始输出自身结果的算子（如连接的建表侧、子查询、ORDER BY），被称为什么？（中文名或英文名均可）",
+       "explain": "这类算子叫流水线断路器（pipeline breaker）：连接的建表侧、子查询、排序都必须看到子节点的全部输出才能继续，它们也是查询计划中中间结果必须物化落地的位置。",
+       "type": "text",
+       "answer": [
+        "流水线断路器",
+        "pipeline breaker",
+        "Pipeline breaker",
+        "Pipeline Breaker",
+        "断路器"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：查询优化",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "查询优化"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 15 讲「查询优化」（Fall 2024 中英字幕，p16）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，09）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/15-optimization.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/15-optimization.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec09-pushdown",
+       "origin": "review",
+       "prompt": "逻辑优化里的**谓词下推（Predicate Pushdown）**指的是哪种改写？",
+       "explain": "谓词下推把过滤尽早执行（尽量靠近扫描的位置），让更少的元组进入连接等昂贵算子——A 正确。B 方向反了；C 说反了，讲义讲的是**拆分**合取谓词再各自下推，不是合并；D 是投影下推，另一类优化。",
+       "type": "choice",
+       "options": [
+        "把只作用于部分输入的过滤条件尽量移到计划树底层、尽早执行，减少流入后续算子的元组数",
+        "把过滤条件移到计划树顶层，在返回结果前统一执行一次",
+        "把 AND 连接的谓词合并成更复杂的单个谓词，减少求值次数",
+        "把投影（列裁剪）提前到扫描或连接之前执行"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec09-selectivity",
+       "origin": "review",
+       "prompt": "`student` 表有 10000 行，`status` 列有 20 个不同取值且分布均匀。按讲义的选择率公式，估计 `WHERE status = 'A'` 会命中多少行？",
+       "explain": "等值谓词的选择率 sel(A=c) = SC(A,R)/N_R = 1/V(A,R) = 1/20 = 0.05。估计命中行数 = N_R × sel = 10000 × 0.05 = 500 行（也可以直接用选择基数 SC(A,R) = N_R/V(A,R) = 10000/20 = 500）。",
+       "type": "choice",
+       "options": [
+        "50",
+        "500",
+        "2000",
+        "5000"
+       ],
+       "answer": 1
+      },
+      {
+       "id": "lec09-joinorder",
+       "origin": "review",
+       "prompt": "关于 System R 风格的连接顺序搜索，下列说法正确的是？",
+       "explain": "System R 先做规则改写，再用动态规划枚举**左深树**连接顺序：以表的子集为子问题，每个子问题只求解一次、答案复用——A 正确。B 错，限制成左深树正是为了砍掉茂密树的庞大搜索空间；C 与讲义「目前还没有主流 DBMS 在生产中部署基于机器学习的优化器」矛盾；D 错，单表查询恰恰不需要连接顺序枚举，System R 的 DP 正是为多表连接设计的。",
+       "type": "choice",
+       "options": [
+        "用动态规划按「表的子集」划分子问题：先求所有两表连接的最优，再逐层扩展；子问题的最优解记录后直接复用，避免重复枚举",
+        "它必须枚举包括茂密树（bushy tree）在内的所有计划形状，才可能找到最优计划",
+        "它用机器学习模型直接预测最优连接顺序，不依赖任何统计信息",
+        "它只适用于单表查询；多表连接时退化为随机选择"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec09-cardinality",
+       "origin": "review",
+       "prompt": "关系 R 有 1000 行，连接属性上有 100 个不同取值；关系 S 有 500 行，同一连接属性上有 50 个不同取值。按讲义公式（包含原则假设）估计等值连接 R ⋈ S 的输出行数。（只填数字）",
+       "explain": "|R ⋈ S| = |R| × |S| / max(V(A,R), V(A,S)) = 1000 × 500 / max(100, 50) = 500000 / 100 = 5000 行。分母取两侧键值数中较大的一个，是更保守的估计。",
+       "type": "text",
+       "answer": [
+        "5000",
+        "5,000"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "proj3",
+     "kind": "project",
+     "title": "项目 3：查询执行器与优化器（本地构建）",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj3",
+       "title": "项目 3 架构指南与本地构建评测"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "项目 3 相关讲座：查询执行与优化（Fall 2024 中英字幕，p14 至 p16）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=14"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Project 3 文档（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/project3/"
+      }
+     ],
+     "practice": []
+    }
+   ]
   },
   {
-   "kind": "website",
-   "label": "网站 · Fall 2022",
-   "url": "https://15445.courses.cs.cmu.edu/fall2022/schedule.html"
+   "id": "unit4",
+   "title": "第 4 单元：事务、恢复与分布式",
+   "items": [
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：事务与并发控制",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "事务与并发控制"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 16 讲「并发控制」（Fall 2024 中英字幕，p17；第 17 至 19 讲在 p18 至 p20）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，10）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/16-concurrencycontrol.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/16-concurrencycontrol.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec10-conflicts",
+       "origin": "review",
+       "prompt": "讲义定义：两个操作构成**冲突**，当且仅当它们属于不同事务、作用于同一对象、且至少一个是写操作。设 A 为同一对象，下列哪个操作对**不**构成冲突？",
+       "explain": "两个操作都是读（R–R）时，谁也不修改数据，先后顺序可以任意交换，不构成冲突。其余三项分别是读–写（不可重复读）、写–写（丢失更新）、写–读（脏读），都属于讲义列出的冲突对。",
+       "type": "choice",
+       "options": [
+        "R1(A) 与 W2(A)",
+        "W1(A) 与 W2(A)",
+        "R1(A) 与 R2(A)",
+        "W1(A) 与 R2(A)"
+       ],
+       "answer": 2
+      },
+      {
+       "id": "lec10-2pl",
+       "origin": "review",
+       "prompt": "关于两阶段锁（2PL）及其变体，下列说法正确的是？",
+       "explain": "「两阶段」的含义就是：增长阶段只加锁，一旦释放第一把锁即进入收缩阶段、此后只能放锁——A 正确。B 错：2PL 可能死锁，需要检测（等待图找环）或预防（Wait-Die / Wound-Wait），也有用等待超时的；C 错：强严格 2PL 是到提交时才释放全部锁，更保守、并发度更低；D 错：普通 2PL 允许读到未提交数据（脏读与级联中止），严格 2PL 才堵住这条路。",
+       "type": "choice",
+       "options": [
+        "事务释放第一个锁后就进入收缩阶段，此后不能再申请新锁，只能继续释放",
+        "2PL 从设计上彻底避免了死锁，无需任何死锁处理机制",
+        "强严格 2PL（Strong Strict 2PL）在事务开始时立即释放所有锁，因此并发度最高",
+        "普通 2PL 不会出现脏读，因此不需要严格 2PL"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec10-waitdie",
+       "origin": "review",
+       "prompt": "时间戳预防死锁方案里，事务越老优先级越高。按 **Wait-Die**（「老的等新的」）方案，申请锁的事务比持有锁的事务更老（优先级更高）时会发生什么？",
+       "explain": "记忆窍门：X-Y 协议中，申请者优先级高就做 X，低就做 Y。Wait-Die 里申请者更老（优先级高）→ Wait，等待；若申请者更年轻（优先级低）→ Die，自行中止并以原时间戳重启。让持有者中止的是 Wound-Wait（「新的等老的」）里优先级高的申请者干的事。",
+       "type": "choice",
+       "options": [
+        "申请者等待持有者释放锁",
+        "申请者自行中止（die），稍后以原时间戳重启",
+        "持有者被打伤（wound）：持有者中止并放锁，申请者取得锁",
+        "两个事务都被 DBMS 强制中止"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec10-writeskew",
+       "origin": "review",
+       "prompt": "快照隔离下，两个并发事务各自修改**不同的**对象、都能提交，但合起来不对应任何串行执行。MVCC 讲义把这类异常叫什么？（填中文名或英文名）",
+       "explain": "写偏斜（Write Skew）：快照隔离只拦「写集相交」的并发更新（先写者获胜），写不相交对象的事务都能通过验证。讲义的弹珠例子：一个事务把白弹珠涂黑、另一个把黑弹珠涂白，两个都提交，结果黑白对调——而任何串行执行都会得到全黑或全白。这是快照隔离弱于可串行化的地方。",
+       "type": "text",
+       "answer": [
+        "写偏斜",
+        "写偏斜现象",
+        "写偏斜异常",
+        "写偏斜（write skew）",
+        "write skew",
+        "Write Skew"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "proj4",
+     "kind": "project",
+     "title": "项目 4：并发控制（本地构建）",
+     "periods": 10,
+     "pages": [
+      {
+       "id": "proj4",
+       "title": "项目 4 架构指南与本地构建评测"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "项目 4 相关讲座：并发控制（Fall 2024 中英字幕，p17 至 p20）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=17"
+      }
+     ],
+     "links": [
+      {
+       "kind": "assignments",
+       "label": "官方 Project 4 文档（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/project4/"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：日志与崩溃恢复",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "日志与崩溃恢复"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 20 讲「日志」（Fall 2024 中英字幕，p21；第 21 讲「恢复」在 p22）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，11）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/20-logging.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/20-logging.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec11-wal-rule",
+       "origin": "review",
+       "prompt": "根据预写日志（WAL）的规则，下面哪个顺序是 DBMS 必须遵守的？",
+       "explain": "WAL 的核心规则是「先写日志，再改数据」：把一个数据库页刷到磁盘之前，必须先把它对应的日志记录写到稳定存储上；事务被认为提交之前，它的全部日志（包括 COMMIT 记录）也必须落盘。选项 B、C 违反这两条铁律：脏页先落盘而日志未落盘，崩溃后既无法重做也无法撤销；先返回提交确认再刷日志，崩溃时会出现「已向用户确认提交但修改丢失」，破坏持久性。",
+       "type": "choice",
+       "options": [
+        "与某页修改对应的日志记录必须先于该页本身落盘",
+        "脏页必须先写回磁盘，日志记录随后补写",
+        "提交确认可以先返回，日志在后台慢慢刷盘",
+        "顺序无所谓，只要最终数据一致即可"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec11-policy-combo",
+       "origin": "review",
+       "prompt": "采用 STEAL + NO-FORCE 缓冲池策略的 DBMS，崩溃恢复时需要做什么？",
+       "explain": "STEAL 允许未提交事务的脏页写回磁盘，所以崩溃后磁盘上可能残留未提交的修改，必须 UNDO 清除；NO-FORCE 意味着提交时不必把修改刷盘，所以磁盘上可能缺少已提交事务的修改，必须 REDO 补上。这也是几乎所有真实 DBMS 的选择：运行时性能最好，代价是恢复要做两种动作，ARIES 正是为此设计。",
+       "type": "choice",
+       "options": [
+        "既需要 UNDO，也需要 REDO",
+        "只需要 UNDO，不需要 REDO",
+        "只需要 REDO，不需要 UNDO",
+        "既不需要 UNDO，也不需要 REDO"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec11-clr",
+       "origin": "review",
+       "prompt": "ARIES 撤销阶段每撤销一条更新，DBMS 都会为这次撤销动作追加写一条补偿日志记录。请写出这种记录的通用英文缩写。",
+       "explain": "补偿日志记录（Compensation Log Record，CLR）描述「撤销了哪条更新」，除更新记录的全部字段外还带 undoNextLSN 指针，指向下一个待撤销的记录。CLR 的关键性质是它永远不需要被撤销：恢复期间再次崩溃，已撤销的修改不会被撤销第二次，这让撤销阶段随时可中断、随时可续跑。",
+       "type": "text",
+       "answer": [
+        "CLR"
+       ]
+      },
+      {
+       "id": "lec11-aries-order",
+       "origin": "review",
+       "prompt": "ARIES 崩溃恢复的三个阶段，按执行顺序排列是？",
+       "explain": "ARIES 重启后依次执行：分析（从最近一次检查点正向扫日志，重建活跃事务表 ATT 与脏页表 DPT）→ 重做（从 DPT 中最小的 recLSN 开始重复历史，重放全部更新，把数据库恢复到崩溃瞬间的状态）→ 撤销（按 LSN 逆序回滚未提交事务，每步写 CLR）。先重做后撤销是「重复历史」思想的体现：先精确回到崩溃瞬间，再回滚未提交的事务。",
+       "type": "choice",
+       "options": [
+        "分析 → 重做 → 撤销（Analysis → Redo → Undo）",
+        "撤销 → 重做 → 分析（Undo → Redo → Analysis）",
+        "分析 → 撤销 → 重做（Analysis → Undo → Redo）",
+        "重做 → 分析 → 撤销（Redo → Analysis → Undo）"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：分布式数据库概述",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "分布式数据库概述"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像：第 22 讲「分布式数据库」（Fall 2024 中英字幕，p23；第 23、24 讲在 p24、p25）",
+       "url": "https://www.bilibili.com/video/BV169QhYZEhn/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "讲座录像（中文配音版，Fall 2024）",
+       "url": "https://www.bilibili.com/video/BV1ftZHYjERt/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 Fall 2024（YouTube 合集，英文）",
+       "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方 Lecture Note（英文，12）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/notes/22-distributed.pdf"
+      },
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2024/slides/22-distributed.pdf"
+      }
+     ],
+     "practice": [
+      {
+       "id": "lec12-2pc-block",
+       "origin": "review",
+       "prompt": "两阶段提交（2PC）中，协调者发出 PREPARE 消息之后、第二阶段结束之前崩溃了。已投出 OK 票的参与者正确的处境是什么？",
+       "explain": "参与者投出 OK 票后就被「锁住」了：它必须保持随时能提交、也随时能中止的状态，直到协调者的裁决到来——这正是 2PC 的阻塞弱点。已投票的参与者不能单方面提交或中止，也不能释放资源，否则会破坏「要么全提交、要么全中止」的原子性；它的出路只有等待协调者恢复，或与其他参与者互相商量能否安全提交。这也是 Paxos/Raft 这类多数派共识协议出现的原因：只要多数节点活着就能推进，不会被单点卡死。",
+       "type": "choice",
+       "options": [
+        "阻塞等待：不能单方面提交或中止，需等协调者恢复，或与其他参与者互相打听结局",
+        "立即自行提交，反正自己已经投了 OK 票",
+        "立即自行中止，任何情况下都最安全",
+        "释放全部锁资源，继续执行后续事务"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec12-cap",
+       "origin": "review",
+       "prompt": "根据 CAP 定理，网络分区发生时，分布式系统必须在哪两者之间取舍？",
+       "explain": "CAP 定理说一致性、可用性、分区容忍三者不可兼得。现实网络迟早会分区，分区容忍基本是必选项，所以真正发生在分区那一刻的取舍是一致性 vs 可用性：保一致性就拒绝更新、等多数节点恢复连通（传统/NewSQL 的常见选择）；保可用性就继续服务、接受数据暂时不一致（NoSQL 的常见选择）。没有分区时的取舍才是延迟 vs 一致性——那由 PACELC 定理补充描述，注意区分。",
+       "type": "choice",
+       "options": [
+        "一致性（C）与可用性（A）",
+        "可用性（A）与分区容忍性（P）",
+        "一致性（C）与分区容忍性（P）",
+        "一致性（C）与延迟（L）"
+       ],
+       "answer": 0
+      },
+      {
+       "id": "lec12-consistent-hash",
+       "origin": "review",
+       "prompt": "一致性哈希中，向由 n 个节点组成的哈希环新添一个节点时，平均需要迁移的键的比例是多少？（用含 n 的式子表示，例如 1/n）",
+       "explain": "一致性哈希把节点放在逻辑环上，键沿顺时针落到遇到的第一个节点。新增或摘除一个节点时，只有环上与它相邻的那一段区间的键需要迁移，平均只搬 1/n 的数据；相比之下朴素的哈希取模分区在节点数变化时几乎要重搬全部数据。",
+       "type": "text",
+       "answer": [
+        "1/n"
+       ]
+      },
+      {
+       "id": "lec12-replication",
+       "origin": "review",
+       "prompt": "主备复制里，同步传播（synchronous）与异步传播（asynchronous）的关键区别是？",
+       "explain": "同步传播：主节点把更新发给副本并等它们确认已记录变更后才向客户端确认，强一致、不丢数据，代价是提交延迟高，传统 DBMS 常用；异步传播：主节点立即向客户端确认、不等副本应用，可能出现读到旧数据（stale read），容忍少量数据丢失时的可选优化，NoSQL 系统常用。选项 D 说的是主备复制与多主复制的区别，与传播时机无关。",
+       "type": "choice",
+       "options": [
+        "主节点是否等所有副本确认应用了变更之后，才向客户端返回确认",
+        "副本之间是否互相转发变更",
+        "读请求是否只能发给主节点",
+        "是否每个节点都能直接接受写请求"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
   },
   {
-   "kind": "website",
-   "label": "网站 · Spring 2023",
-   "url": "https://15445.courses.cs.cmu.edu/spring2023/schedule.html"
-  },
-  {
-   "kind": "video",
-   "label": "视频 · Youtube 全开源 Lectures",
-   "url": "https://www.youtube.com/playlist?list=PLSE8ODhjZXjaKScG3l0nuOiDTTqpfnWFf"
+   "id": "exam",
+   "title": "结课",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课测验（改编自官方学习材料）",
+     "periods": 3,
+     "pages": [],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方往年试卷存档（英文）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2019/exams.html"
+      },
+      {
+       "kind": "other",
+       "label": "官方往年试卷（2019 秋期末，含答案）",
+       "url": "https://15445.courses.cs.cmu.edu/fall2019/files/final-solution.pdf"
+      }
+     ],
+     "practice": []
+    }
+   ]
   }
- ],
- "modules": [],
- "titleEn": "CMU 15-445: Database Systems"
+ ]
 }

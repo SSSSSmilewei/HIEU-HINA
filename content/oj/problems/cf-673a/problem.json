@@ -1,0 +1,248 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-673a",
+  "title": "Bear and Game",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/673/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n熊 Limak 喜欢在电视上看体育节目。他今天准备观看一场比赛。这场比赛总共持续 $90$ 分钟，没有任何中场休息。\n\n每一分钟可能是有趣的或无聊的。如果连续 $15$ 分钟都是无聊的，那么 Limak 会立刻关掉电视。\n\n你知道会有 $n$ 分钟是有趣的，分别是 $t_{1}, t_{2}, ..., t_{n}$。你的任务是计算 Limak 会看比赛多少分钟。\n\n### 输入格式\n\n输入的第一行包含一个整数 $n$（$1 \\leq n \\leq 90$），表示有趣的分钟数。\n\n第二行包含 $n$ 个递增的整数 $t_{1}, t_{2}, ..., t_{n}$（$1 \\leq t_{1} < t_{2} < \\ldots < t_{n} \\leq 90$），表示有趣分钟出现的具体时间。\n\n### 输出格式\n\n输出 Limak 会观看比赛的分钟数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n7 20 88\n\n输出：\n35\n```\n\n**样例 2**\n\n```text\n输入：\n9\n16 20 30 40 50 60 70 80 90\n\n输出：\n15\n```\n\n**样例 3**\n\n```text\n输入：\n9\n15 20 30 40 50 60 70 80 90\n\n输出：\n90\n```\n\n### 说明/提示\n\n在第一个样例中，第 $21$ 到第 $35$ 分钟都是无聊的，因此 Limak 会在第 $35$ 分钟后立刻关掉电视。所以他总共会观看 $35$ 分钟比赛。\n\n在第二个样例中，前 $15$ 分钟都是无聊的。\n\n在第三个样例中，没有连续 $15$ 分钟是无聊的。因此 Limak 会把整场比赛都看完。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n7 20 88",
+        "output": "35",
+        "hidden": false
+      },
+      {
+        "input": "9\n16 20 30 40 50 60 70 80 90",
+        "output": "15",
+        "hidden": false
+      },
+      {
+        "input": "9\n15 20 30 40 50 60 70 80 90",
+        "output": "90",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Bear Limak likes watching sports on TV. He is going to watch a game today. The game lasts 90 minutes and there are no breaks.\n\nEach minute can be either interesting or boring. If 15 consecutive minutes are boring then Limak immediately turns TV off.\n\nYou know that there will be n interesting minutes t1, t2, ..., tn. Your task is to calculate for how many minutes Limak will watch the game.\n\n### Input\n\nThe first line of the input contains one integer n (1 ≤ n ≤ 90) — the number of interesting minutes.\n\nThe second line contains n integers t1, t2, ..., tn (1 ≤ t1 < t2 < ... tn ≤ 90), given in the increasing order.\n\n### Output\n\nPrint the number of minutes Limak will watch the game.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n7 20 88\n\nOutput:\n35\n```\n\n**Example 2**\n\n```text\nInput:\n9\n16 20 30 40 50 60 70 80 90\n\nOutput:\n15\n```\n\n**Example 3**\n\n```text\nInput:\n9\n15 20 30 40 50 60 70 80 90\n\nOutput:\n90\n```\n\n### Note\n\nIn the first sample, minutes 21, 22, ..., 35 are all boring and thus Limak will turn TV off immediately after the 35-th minute. So, he would watch the game for 35 minutes.\n\nIn the second sample, the first 15 minutes are boring.\n\nIn the third sample, there are no consecutive 15 boring minutes. So, Limak will watch the whole game.\n"
+}

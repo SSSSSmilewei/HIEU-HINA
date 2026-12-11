@@ -1,0 +1,149 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-347a",
+  "title": "Difference Row",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/347/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n你需要将 $n$ 个整数 $a_{1},a_{2},...,a_{n}$ 以某种顺序排列成一行。我们将一个排列的值定义为所有相邻整数对之差的和。\n\n更正式地，设某个排列为整数序列 $x_{1},x_{2},...,x_{n}$，其中序列 $x$ 是序列 $a$ 的一个排列。则该排列的值为 $(x_{1}-x_{2})+(x_{2}-x_{3})+\\cdots+(x_{n-1}-x_{n})$。\n\n请你找出可能的最大排列值，并输出一个字典序最小的排列 $x$，使得该排列的值达到最大。\n\n### 输入格式\n\n输入的第一行为一个整数 $n$（$2 \\leq n \\leq 100$）。  \n第二行为 $n$ 个用空格分隔的整数 $a_{1}, a_{2}, ..., a_{n}$（$|a_{i}| \\leq 1000$）。\n\n### 输出格式\n\n输出一行所需的序列 $x_{1},x_{2},...,x_{n}$。序列 $x$ 应为能够取得最大排列值的、字典序最小的 $a$ 的一个排列。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n100 -100 50 0 -50\n\n输出：\n100 -50 0 50 -100\n```\n\n### 说明/提示\n\n在样例测试中，输出排列的值为 $(100-(-50))+((-50)-0)+(0-50)+(50-(-100))=200$。不存在值更大的排列，在所有值为 $200$ 的排列之中，输出的是字典序最小的一个。\n\n序列 $x_{1},x_{2},...,x_{p}$ 的字典序小于序列 $y_{1},y_{2},...,y_{p}$，如果存在某个整数 $r$（$0 \\leq r < p$），使得 $x_{1}=y_{1},x_{2}=y_{2},...,x_{r}=y_{r}$ 且 $x_{r+1}<y_{r+1}$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\n100 -100 50 0 -50",
+        "output": "100 -50 0 50 -100",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "sortings"
+  ],
+  "statementEn": "You want to arrange n integers a1, a2, ..., an in some order in a row. Let's define the value of an arrangement as the sum of differences between all pairs of adjacent integers.\n\nMore formally, let's denote some arrangement as a sequence of integers x1, x2, ..., xn, where sequence x is a permutation of sequence a. The value of such an arrangement is (x1 - x2) + (x2 - x3) + ... + (xn - 1 - xn).\n\nFind the largest possible value of an arrangement. Then, output the lexicographically smallest sequence x that corresponds to an arrangement of the largest possible value.\n\n### Input\n\nThe first line of the input contains integer n (2 ≤ n ≤ 100). The second line contains n space-separated integers a1, a2, ..., an (|ai| ≤ 1000).\n\n### Output\n\nPrint the required sequence x1, x2, ..., xn. Sequence x should be the lexicographically smallest permutation of a that corresponds to an arrangement of the largest possible value.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n100 -100 50 0 -50\n\nOutput:\n100 -50 0 50 -100\n```\n\n### Note\n\nIn the sample test case, the value of the output arrangement is (100 - ( - 50)) + (( - 50) - 0) + (0 - 50) + (50 - ( - 100)) = 200. No other arrangement has a larger value, and among all arrangements with the value of 200, the output arrangement is the lexicographically smallest one.\n\nSequence x1, x2, ... , xp is lexicographically smaller than sequence y1, y2, ... , yp if there exists an integer r (0 ≤ r < p) such that x1 = y1, x2 = y2, ... , xr = yr and xr + 1 < yr + 1.\n"
+}

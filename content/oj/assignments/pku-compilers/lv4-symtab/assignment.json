@@ -1,0 +1,92 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "pku-compilers",
+ "id": "lv4-symtab",
+ "title": "嵌套作用域符号表与常量传播",
+ "semester": "fa23",
+ "source": "https://pku-minic.github.io/online-doc/#/",
+ "license": "题目与判题规则改编自官方在线文档（pku-minic/online-doc，文档 v2.0.0，© MaxXing，CC BY-NC-SA 4.0，semester 字段按文档 v2.0.0 对应的 2023 学年填写）；仅供协会内部学习交流，中文题面 海纳协会",
+ "item": "hw-lv4-symtab",
+ "repoDir": "hw/lv4-symtab",
+ "intro": "这是把课程里程碑浓缩成的一站内编程题（官方文档的对应章节见题目背景）。四种语言任选其一：编辑器里直接写对应语言的 `main.*`，提交后在沙箱里真实编译运行、逐字节比对输出。测试数据不含超出题面的非法输入。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "lv4-symtab",
+   "title": "Lv4–5 里程碑：嵌套作用域符号表与常量传播",
+   "titleEn": "Lv4-5 Milestone: Nested-Scope Symbol Table and Constant Propagation",
+   "kind": "io",
+   "languages": [
+    "cpp",
+    "c",
+    "python",
+    "rust"
+   ],
+   "difficulty": "medium",
+   "source": "https://pku-minic.github.io/online-doc/#/",
+   "license": "题目改编自北京大学编译原理实践课程官方文档（pku-minic/online-doc，© MaxXing，CC BY-NC-SA 4.0）的对应章节，由海纳协会改编为输入输出题；测试数据由参考解实跑得出。",
+   "statement": "## 题目背景\n\n官方文档 Lv4 要求编译器维护一个符号表（常量与变量），Lv5.1 进一步要求**作用域嵌套**：进入代码块新建一层符号表、退出时删除、只在当前层插入、查询时从当前层向上找。本题把这两步合成一个可自动判题的求值器。\n\n## 题目描述\n\n实现一个迷你 SysY 程序的静态求值器：解析声明与赋值，维护嵌套作用域的符号表，对常量做传播，按 `write` 语句输出变量值。\n\n**语句集合**（每条语句独占一行，子语句不嵌套在行内）：\n\n- `const int <名字> = <表达式>;` —— 常量声明，初值必须是编译期可求值的常量表达式（可引用此前声明的常量）。常量不可再赋值。\n- `int <名字>;` —— 变量声明（初值 0）。\n- `int <名字> = <表达式>;` —— 变量声明并初始化。\n- `<名字> = <表达式>;` —— 赋值，名字按作用域解析。\n- `{` / `}` —— 进入 / 退出一个块作用域（可任意嵌套；最外层是全局作用域）。\n- `write <名字>;` —— 输出该名字在**当前作用域链**上的值，十进制、一行一个。\n\n**表达式**：非负整数常量、名字（常量或变量）、`+ - * / %`、括号、一元 `+`/`-`。语义为 int32 补码回绕；除法、取模向零截断。\n\n**作用域规则**：内层块可以声明与外层同名的新变量（遮蔽）；退出块后恢复外层绑定；同一层内不重名（测试数据保证）。未初始化的变量初值为 0；测试数据不会读未定义的名字。\n\n## 输入格式\n\n一个迷你 SysY 程序（行数 ≤ 2000，每行 ≤ 200 字符）。\n\n## 输出格式\n\n每个 `write` 一行：该名字当时的 int32 十进制值。\n\n## 样例 1\n\n输入：\n\n```text\nconst int c = 2 + 3;\nint a = c * 2;\n{\n  int a = 7;\n  write a;\n}\nwrite a;\nwrite c;\n```\n\n输出：\n\n```text\n7\n10\n5\n```\n\n样例解释：块内声明了新的 `a`（遮蔽外层，值为 7）；退出块后 `write a` 取外层的 `a`（`c * 2` = 10）；`c` 是常量 5。\n\n## 提示\n\n符号表用一个栈：每层一张名字 → 值的表；`{` 压栈、`}` 弹栈；插入永远在栈顶那层；查找从栈顶向下。常量传播不是「替换文本」，而是在求值时直接取常量表里的值。块内 `a = a * 3;`（块外声明过 `a`）改的是外层的 `a`——遮蔽只发生在「声明」时。",
+   "statementEn": "## Background\n\nOfficial documentation Lv4 asks your compiler to maintain a symbol table (constants and variables), and Lv5.1 further requires **nested scopes**: push a new table on block entry, pop on exit, insert only into the current level, and search from the current level upward. This problem combines the two steps into an auto-graded evaluator.\n\n## Problem\n\nImplement a static evaluator for a mini-SysY program: parse declarations and assignments, maintain a nested-scope symbol table, propagate constants, and print values on `write` statements.\n\n**Statement set** (one statement per line; no sub-statements inline):\n\n- `const int <name> = <expr>;` — constant declaration; the initializer must be a compile-time constant expression (may reference previously declared constants). Constants cannot be reassigned.\n- `int <name>;` — variable declaration (initial value 0).\n- `int <name> = <expr>;` — variable declaration with initializer.\n- `<name> = <expr>;` — assignment; the name is resolved through the scope chain.\n- `{` / `}` — enter / leave a block scope (arbitrarily nested; the outermost is the global scope).\n- `write <name>;` — print the value of the name on the **current scope chain**, decimal, one per line.\n\n**Expressions**: non-negative integer constants, names (constants or variables), `+ - * / %`, parentheses, unary `+`/`-`. Semantics: int32 two's-complement wraparound; division and modulo truncate toward zero.\n\n**Scoping rules**: an inner block may declare a new variable with the same name as an outer one (shadowing); leaving the block restores the outer binding; no duplicate names within one level (guaranteed by the test data). Uninitialized variables start at 0; the test data never reads an undefined name.\n\n## Input\n\nA mini-SysY program (≤ 2000 lines, each ≤ 200 characters).\n\n## Output\n\nOne line per `write`: the int32 decimal value of the name at that moment.\n\n## Sample 1\n\nInput:\n\n```text\nconst int c = 2 + 3;\nint a = c * 2;\n{\n  int a = 7;\n  write a;\n}\nwrite a;\nwrite c;\n```\n\nOutput:\n\n```text\n7\n10\n5\n```\n\nExplanation: the block declares a new `a` (shadowing the outer one, value 7); after the block, `write a` reads the outer `a` (`c * 2` = 10); `c` is the constant 5.\n\n## Hints\n\nUse a stack for the symbol table: one name → value map per level; push on `{`, pop on `}`; insert always into the top level; search from the top downward. Constant propagation is not \"text substitution\"—when evaluating, just fetch the value from the constant's entry. Inside a block, `a = a * 3;` (with `a` declared outside) modifies the *outer* `a`—shadowing happens only at declaration.",
+   "editable": [
+    "main.cpp",
+    "main.c",
+    "main.py",
+    "main.rs"
+   ],
+   "focus": {
+    "file": "main.cpp"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "const int c = 2 + 3;\nint a = c * 2;\n{\n  int a = 7;\n  write a;\n}\nwrite a;\nwrite c;\n",
+      "output": "7\n10\n5\n"
+     },
+     {
+      "input": "const int a = 3;\nconst int b = a * a + 1;\nint x = b - a;\nwrite b;\nwrite x;\n",
+      "output": "10\n7\n"
+     },
+     {
+      "input": "int v = 10;\n{\n  {\n    int v = 20;\n    write v;\n  }\n  write v;\n}\nwrite v;\n",
+      "output": "20\n10\n10\n"
+     },
+     {
+      "input": "int a = -7 / 2;\nint b = -7 % 2;\nwrite a;\nwrite b;\n",
+      "output": ""
+     },
+     {
+      "input": "int m = 2147483647;\nm = m + 1;\nwrite m;\n",
+      "output": "-2147483648\n"
+     },
+     {
+      "input": "int a = 5;\n{\n  a = a * 3;\n  int b = a + 1;\n  write b;\n}\nwrite a;\n",
+      "output": "16\n15\n"
+     }
+    ],
+    "compare": "exact"
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "Lv4.1 常量",
+     "href": "/courses/pku-compilers/lesson/lv4-const"
+    },
+    {
+     "label": "Lv5.1 实现（作用域嵌套）",
+     "href": "/courses/pku-compilers/lesson/lv5-implementing"
+    }
+   ],
+   "hints": [
+    "先做词法：把每行切成 token（`;`、`{`、`}` 单独成 token），再写一个表达式递归下降求值器（只需要 + - * / % 和括号、一元 ±）。",
+    "符号表 = 栈 of 字典；`{` 压入空字典，`}` 弹出；声明插栈顶，查找从栈顶向下；给每个符号记 is_const，赋值时校验。",
+    "常量传播：求值遇到名字时直接取表里的值（常量和变量都一样取值）；int32 回绕用 `int32_t` 强转或 `(int32_t)((uint32_t)a + (uint32_t)b)`。"
+   ],
+   "explain": "栈式符号表就是官方文档 Lv5.1 说的「作用域嵌套」的实现；常量传播（Lv4.1）在求值器里表现为「常量名字直接查值」。真实编译器还要求检测重定义、检查常量初始化表达式是否编译期可求值——本题的测试数据把这些都保证为合法。",
+   "tags": [
+    "语义分析"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "lec20": [
+  {
+   "id": "supervised-vs-unsupervised",
+   "type": "choice",
+   "prompt": "下列哪一项任务属于无监督学习（unsupervised learning）？",
+   "options": [
+    "用带垃圾/正常标签的历史邮件训练垃圾邮件分类器",
+    "把一批没有标签的新闻文章自动聚成若干主题分组",
+    "根据历史上带房价的成交数据预测新房子的价格",
+    "用人工标注好的手写数字图片训练数字识别器"
+   ],
+   "answer": 1,
+   "explain": "聚类没有任何对应的输出标签，要识别的是数据点自身的内在结构，属于无监督学习。垃圾邮件分类、房价预测、数字识别的训练数据都是「输入 + 已知输出」，属于监督学习。",
+   "origin": "review"
+  },
+  {
+   "id": "validation-set-role",
+   "type": "choice",
+   "prompt": "机器学习流程通常把数据集切成训练集、验证集、测试集三个互不重叠的子集。如果想为模型挑选一组最好的超参数，应该依据哪个数据集上的表现来选？",
+   "options": [
+    "训练集",
+    "验证集",
+    "测试集",
+    "三个子集拼在一起的全部数据"
+   ],
+   "answer": 1,
+   "explain": "超参数依据验证集上的表现来挑选；训练集只用来拟合模型自身的参数。测试集相当于「期末考试」，必须留到开发最后阶段才能碰——一旦用它参与调参，就会高估模型在真实数据上的表现。",
+   "origin": "review"
+  },
+  {
+   "id": "linear-regression-closed-form",
+   "type": "text",
+   "prompt": "线性回归采用 $L_2$ 损失（平方误差）时，最优权重向量 $\\hat{\\mathbf{w}}$ 的闭式解是什么？设特征矩阵为 $X$（每行一个样本、已含偏置特征）、输出向量为 $y$，可假设 $X^T X$ 可逆。请写出公式。",
+   "answer": [
+    "(X^T X)^{-1} X^T y",
+    "(X^T X)^(-1) X^T y",
+    "(X^TX)^{-1}X^Ty",
+    "(XᵀX)⁻¹Xᵀy",
+    "ŵ = (X^T X)^{-1} X^T y"
+   ],
+   "explain": "对损失 $\\frac{1}{2}\\|\\mathbf{y} - \\mathbf{X}\\mathbf{w}\\|_2^2$ 求梯度并令其为零：$-X^T y + X^T X \\mathbf{w} = 0$，解得 $\\hat{\\mathbf{w}} = (X^T X)^{-1} X^T y$（教科书 9.5 节）。",
+   "origin": "review"
+  },
+  {
+   "id": "squared-loss-code",
+   "type": "code",
+   "lang": "python",
+   "title": "线性回归的平方误差",
+   "prompt": "实现线性回归的 $L_2$ 损失函数 `loss(w, X, y)`：X 是样本列表，每个样本是一个已含偏置特征的特征向量；y 是对应的真实输出列表；w 是权重向量。函数返回 $\\frac{1}{2}\\sum_j (y^{(j)} - \\mathbf{w} \\cdot \\mathbf{x}^{(j)})^2$（定义见教科书 9.5 节）。",
+   "starter": "def loss(w, X, y):\n    \"\"\"Return 0.5 * sum over j of (y[j] - w dot X[j]) ** 2.\n\n    >>> loss([0, 2], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n    1.0\n    \"\"\"\n    ______\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "基本计算",
+     "stdin": "loss([0, 2], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n",
+     "stdout": "1.0\n"
+    },
+    {
+     "name": "全零权重",
+     "stdin": "loss([0, 0], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n",
+     "stdout": "31.0\n"
+    },
+    {
+     "name": "另一组权重",
+     "stdin": "loss([1, 2], [[1, 1], [1, 2], [1, 3]], [2, 3, 7])\n",
+     "stdout": "2.5\n"
+    }
+   ],
+   "solution": "def loss(w, X, y):\n    total = 0\n    for xj, yj in zip(X, y):\n        pred = sum(wi * xi for wi, xi in zip(w, xj))\n        total += (yj - pred) ** 2\n    return 0.5 * total\n\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "先算每个样本的预测值（w 与 x 的点积），把每个误差的平方累加起来，最后乘 1/2。",
+   "origin": "review"
+  }
+ ]
+}

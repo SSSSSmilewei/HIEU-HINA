@@ -1,0 +1,254 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-389a",
+  "title": "Fox and Number Game",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/389/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n狐狸 Ciel 现在正在玩一个数字游戏。\n\nCiel 有 $n$ 个正整数：$x_{1}$、$x_{2}$、...、$x_{n}$。她可以进行若干次如下操作：选择两个不同的下标 $i$ 和 $j$，使得 $x_{i} > x_{j}$，然后执行赋值操作 $x_{i} = x_{i} - x_{j}$。她的目标是使所有数字的总和尽可能小。\n\n请帮 Ciel 求出所有数字能达到的最小和。\n\n### 输入格式\n\n第一行包含一个整数 $n$，满足 $2 \\le n \\le 100$。  \n第二行包含 $n$ 个整数 $x_{1}$、$x_{2}$、...、$x_{n}$，其中 $1 \\le x_{i} \\le 100$。\n\n### 输出格式\n\n输出一个整数，表示所求的最小总和。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2\n1 2\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n3\n2 4 6\n\n输出：\n6\n```\n\n**样例 3**\n\n```text\n输入：\n2\n12 18\n\n输出：\n12\n```\n\n**样例 4**\n\n```text\n输入：\n5\n45 12 27 30 18\n\n输出：\n15\n```\n\n### 说明/提示\n\n在第一个样例中，最优的做法是执行赋值操作：$x_{2} = x_{2} - x_{1}$。\n\n在第二个样例中，最优的一系列操作是：$x_{3} = x_{3} - x_{2}$，然后 $x_{2} = x_{2} - x_{1}$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2\n1 2",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "3\n2 4 6",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "2\n12 18",
+        "output": "12",
+        "hidden": false
+      },
+      {
+        "input": "5\n45 12 27 30 18",
+        "output": "15",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "math"
+  ],
+  "statementEn": "Fox Ciel is playing a game with numbers now.\n\nCiel has n positive integers: x1, x2, ..., xn. She can do the following operation as many times as needed: select two different indexes i and j such that xi > xj hold, and then apply assignment xi = xi - xj. The goal is to make the sum of all numbers as small as possible.\n\nPlease help Ciel to find this minimal sum.\n\n### Input\n\nThe first line contains an integer n (2 ≤ n ≤ 100). Then the second line contains n integers: x1, x2, ..., xn (1 ≤ xi ≤ 100).\n\n### Output\n\nOutput a single integer — the required minimal sum.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n1 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n3\n2 4 6\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n2\n12 18\n\nOutput:\n12\n```\n\n**Example 4**\n\n```text\nInput:\n5\n45 12 27 30 18\n\nOutput:\n15\n```\n\n### Note\n\nIn the first example the optimal way is to do the assignment: x2 = x2 - x1.\n\nIn the second example the optimal sequence of operations is: x3 = x3 - x2, x2 = x2 - x1.\n"
+}

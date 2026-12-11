@@ -1,0 +1,174 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "mit6-824",
+ "id": "lab2-raft",
+ "title": "实验 2：Raft 核心状态机（站内判题）",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://pdos.csail.mit.edu/6.824/labs/lab-raft1.html",
+ "license": "实验改编自 MIT 6.5840 Lab 3: Raft（© MIT，实验说明见官方主页，内部学习交流使用）；题目设计 海纳协会",
+ "item": "lab2-raft",
+ "repoDir": "lab/lab2-raft",
+ "intro": "官方 Raft 实验（2026 年课表的 Lab 3）要你在一堆 goroutine、RPC、锁和随机超时里把共识协议写对——大部分时间花在调试并发上，而不是想清楚协议本身。这三道站内题把协议**最核心的三条规则**从并发环境里抽出来，做成确定性的「输入 → 输出」模拟：\n\n- **RequestVote 投票判定**：候选人来了，这一票给不给？（Figure 2 的选举限制 + 任期规则）\n- **AppendEntries 一致性检查**：Leader 的日志和我的对不上怎么办？（Figure 2 的日志匹配 + 冲突截断）\n- **commitIndex 推进**：哪些条目算提交了？（多数派 + Figure 8 的当前任期检查）\n\n把这三条规则在零并发的环境里先写对，再去做官方的多协程实验，调试面会小得多——这正是官方实验指南建议的做法（先把协议逻辑想清楚再动手）。三道题相互独立，可以按顺序做。\n\n做完后，请按本条目页的指引到官方仓库做完整实验（选举、日志复制、持久化、快照、`go test -race`）。",
+ "problems": [
+  {
+   "id": "raft-vote",
+   "title": "Raft 选举：RequestVote 投票判定",
+   "titleEn": "Raft Election: RequestVote Vote Decision",
+   "kind": "io",
+   "languages": [
+    "go"
+   ],
+   "difficulty": "medium",
+   "tags": [
+    "raft",
+    "选举",
+    "任期"
+   ],
+   "statement": "你是 Raft 集群里的一台服务器，收到一个 RequestVote RPC。按 Raft 论文 **Figure 2「RequestVote 的接收方实现」**判定这一票给不给，并给出处理完后你的当前任期。\n\n规则（按 Figure 2，注意顺序）：\n\n1. 候选人的任期 $ct <$ 我的当前任期 $mt$：**拒绝**，我的任期不变。\n2. $ct > mt$：先把我的当前任期抬到 $ct$（**旧任期里投过的票作废**，之后 $vf$ 不再起作用）。\n3. 同时满足下面两个条件才投票：\n   - **每任期至多一票**：我这个任期还没投过票（$vf = -1$），或已经投给这个候选人（$vf = 0$，他重发了一次请求）；$vf = 1$ 表示我这个任期已经投给了别的服务器，**不能再投**；\n   - **日志至少和我一样新**：比较双方最后一条日志 $(任期, 下标)$——候选人最后一条的任期更大，或任期相同且下标 $\\ge$ 我的下标。\n\n**输入**：第一行一个整数 $T$（案例数，$1 \\le T \\le 200$）。每个案例一行 7 个整数：\n\n```text\nct clt cli mt vf mlt mli\n```\n\n- $ct$：候选人的当前任期；$clt, cli$：候选人最后一条日志的任期、下标（空日志时为 $(0, 0)$，下标从 1 起）；\n- $mt$：我的当前任期；$vf$：我的投票状态（$-1$ 未投、$0$ 已投给该候选人、$1$ 已投给别人）；$mlt, mli$：我最后一条日志的任期、下标。\n\n**输出**：每个案例一行：`GRANT t` 或 `DENY t`，$t$ 是这次 RPC 处理完后我的当前任期（拒绝也可能抬高任期！规则 2）。\n\n样例：`3 2 5 3 1 2 5` 表示候选人任期 3、日志 (2, 5)；我任期 3、已投给别人、日志 (2, 5)——任期相同但票已投出，输出 `DENY 3`。而 `4 1 2 3 -1 2 5`：候选人任期 4 比我高，我的任期抬到 4，但他的日志 (1, 2) 比我的 (2, 5) 旧，输出 `DENY 4`。",
+   "statementEn": "You are one server in a Raft cluster receiving a RequestVote RPC. Decide whether to grant the vote following Figure 2 (RequestVote receiver implementation) of the Raft paper, and report your current term afterwards.\n\nRules (in Figure 2 order):\n\n1. If the candidate's term $ct <$ my current term $mt$: **deny**; my term stays.\n2. If $ct > mt$: first raise my current term to $ct$ (a vote cast in an **older term is void**, so $vf$ no longer matters).\n3. Grant the vote only if **both** hold:\n   - **at most one vote per term**: I have not voted this term ($vf = -1$), or I already voted for this very candidate ($vf = 0$, a repeated request); $vf = 1$ means I voted for someone else this term — **no second vote**;\n   - **the candidate's log is at least as up-to-date as mine**: compare the last log entries $(term, index)$ — the candidate's last term is greater, or equal with index $\\ge$ mine.\n\n**Input**: the first line holds $T$ ($1 \\le T \\le 200$). Each case is one line of 7 integers:\n\n```text\nct clt cli mt vf mlt mli\n```\n\n- $ct$: candidate's current term; $clt, cli$: term and index of the candidate's last log entry ($(0, 0)$ if empty; indexes start at 1);\n- $mt$: my current term; $vf$: my vote state ($-1$ none, $0$ already voted for this candidate, $1$ voted for someone else); $mlt, mli$: my last log entry.\n\n**Output**: for each case print `GRANT t` or `DENY t`, where $t$ is my current term after the RPC (a denial may still raise my term — rule 2!).",
+   "editable": [
+    "raft-vote.go"
+   ],
+   "focus": {
+    "file": "raft-vote.go",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "5\n3 2 5 3 -1 2 5\n3 2 5 3 1 2 5\n3 2 4 3 -1 2 5\n2 2 5 3 -1 2 5\n4 1 2 3 -1 2 5\n",
+      "output": "GRANT 3\nDENY 3\nDENY 3\nDENY 3\nDENY 4\n"
+     },
+     {
+      "input": "4\n1 0 0 1 -1 0 0\n1 1 1 1 0 0 0\n2 1 1 1 1 0 0\n2 1 1 2 1 1 1\n",
+      "output": "GRANT 1\nGRANT 1\nGRANT 2\nDENY 2\n"
+     }
+    ]
+   },
+   "hints": [
+    "先算新任期：newTerm = max(mt, ct)，它和投票与否无关——拒绝也可能抬任期。",
+    "ct > mt 时旧票作废：voteOK 直接置 true；ct == mt 时才看 vf（-1 或 0 可以投，1 不行）；ct < mt 直接拒绝。",
+    "日志新旧比较是「先比任期，再比下标」：clt > mlt，或 clt == mlt && cli >= mli。三个条件（任期、投票状态、日志新旧）同时成立才 GRANT。"
+   ],
+   "explain": "这题覆盖 Figure 2 RequestVote 接收方的全部三个 if：任期检查（含任期抬升带来的状态重置）、每任期一票、选举限制（不能把票投给日志更旧的候选人——这是保证已提交条目不丢的关键）。最容易错的两点：拒绝高任期请求时也要抬任期；任期抬升后旧任期里投过的票不再约束本次投票。",
+   "knowledge": [
+    {
+     "label": "第 6 讲：容错与 Raft（一）",
+     "href": "/courses/mit6-824/learn/lec06"
+    },
+    {
+     "label": "第 7 讲：容错与 Raft（二）",
+     "href": "/courses/mit6-824/learn/lec07"
+    }
+   ]
+  },
+  {
+   "id": "raft-logmatch",
+   "title": "Raft 日志：AppendEntries 一致性检查",
+   "titleEn": "Raft Log: AppendEntries Consistency Check",
+   "kind": "io",
+   "languages": [
+    "go"
+   ],
+   "difficulty": "hard",
+   "tags": [
+    "raft",
+    "日志复制",
+    "一致性"
+   ],
+   "statement": "你是 Follower，收到 Leader 的 AppendEntries RPC。按 Figure 2「AppendEntries 的接收方实现」加上官方实验指导里的「前缀匹配」写法处理它，输出接受/拒绝和处理完后的完整日志。\n\n处理规则（$P$ = prevLogIndex，$PT$ = prevLogTerm，Leader 本次携带 $E$ 个新条目）：\n\n1. 我的日志长度 $FL < P$：**拒绝**，日志不变（日志太短）；\n2. 我的日志第 $P$ 条的任期 $\\ne PT$：**拒绝**，日志不变（$P = 0$ 时跳过这一步：下标 0 是哨兵，任期恒为 0）；\n3. 否则**接受**：\n   - 设 $k$ 为「双方一致的最大下标」：从 $k = P$ 开始，只要我的第 $k+1$ 条和 Leader 发来的第 $k+1$ 条（即 entries 的第 $k-P+1$ 个）任期相同，就 $k{+}{+}$；$k$ 最多推进到 $\\min(FL, P+E)$；\n   - 我截断第 $k+1$ 条及之后的所有条目，接上 Leader 发来的第 $k+1 \\ldots P+E$ 条；\n   - 如果 $k = P+E$（Leader 发来的条目全部比对完且一致）而我还有更靠后的旧条目，这些尾部条目**保留**（心跳 $E = 0$ 时日志完全不动）。\n\n**输入**：第一行一个整数 $T$（案例数）。每个案例占三行：\n\n```text\nP PT E\nLeader 第 P+1..P+E 条的任期（E 个整数，E=0 时此行为空行）\nFL 及我的日志第 1..FL 条的任期\n```\n\n（$0 \\le P \\le 100$，$0 \\le E \\le 50$，$0 \\le FL \\le 100$，任期 $\\le 10^9$。）\n\n**输出**：每个案例两行：第一行 `ACCEPT` 或 `REJECT`；第二行处理完后我的整条日志的任期序列（空日志输出空行）。\n\n样例：`P=2 PT=2 E=3`，entries = `2 3 4`，我的日志 = `[1, 2, 2, 3, 4]`：第 2 条任期是 2 对得上，往后 2、3、4 也全对得上，$k$ 推到 5，输出 `ACCEPT` 和 `1 2 2 3 4`。若我的日志是 `[1, 2, 9, 3, 4]`：第 2 条对得上，但第 3 条 9 ≠ 2，截断后接上 Leader 的 2、3、4，最终日志是 `1 2 2 3 4`。",
+   "statementEn": "You are a Follower receiving an AppendEntries RPC from the leader. Apply Figure 2 (AppendEntries receiver implementation) together with the prefix-matching implementation the lab guidance suggests, and print the verdict plus your final log.\n\nRules ($P$ = prevLogIndex, $PT$ = prevLogTerm, the leader carries $E$ new entries):\n\n1. If my log length $FL < P$: **reject**, log unchanged (log too short);\n2. If the term of my entry at index $P$ differs from $PT$: **reject**, log unchanged (skip this when $P = 0$: index 0 is a sentinel whose term is always 0);\n3. Otherwise **accept**:\n   - let $k$ be the largest index where both logs agree: starting from $k = P$, advance while my entry $k+1$ equals the leader's entry $k+1$ (the ($k-P+1$)-th of entries); $k$ stops at $\\min(FL, P+E)$;\n   - truncate everything from index $k+1$ on, then append the leader's entries $k+1 \\ldots P+E$;\n   - if $k = P+E$ (all sent entries matched) and I still have older entries beyond index $P+E$, keep that tail (a heartbeat with $E = 0$ never changes the log).\n\n**Input**: the first line holds $T$. Each case takes three lines:\n\n```text\nP PT E\nthe terms of the leader's entries P+1..P+E (E integers; an empty line when E = 0)\nFL followed by the terms of my entries 1..FL\n```\n\n**Output**: per case, two lines: `ACCEPT` or `REJECT`, then the term sequence of my final log (an empty line for an empty log).",
+   "editable": [
+    "raft-logmatch.go"
+   ],
+   "focus": {
+    "file": "raft-logmatch.go",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4\n2 2 3\n2 3 4\n5 1 2 2 3 4\n0 0 3\n5 6 7\n3 5 6 7\n3 3 2\n3 4\n4 1 3 3 3\n1 1 2\n2 2\n2 2 1\n",
+      "output": "ACCEPT\n1 2 2 3 4\nACCEPT\n5 6 7\nACCEPT\n1 3 3 3 4\nREJECT\n2 1\n"
+     },
+     {
+      "input": "4\n0 0 0\n\n2 1 2\n2 2 2\n3 4\n2 1 2\n1 1 3\n2 2 5\n4 1 2 2 3\n3 2 1\n2\n2 1 2\n",
+      "output": "ACCEPT\n1 2\nACCEPT\n1 2 3 4\nACCEPT\n1 2 2 5\nREJECT\n1 2\n"
+     }
+    ]
+   },
+   "hints": [
+    "两条拒绝路径分开判：FL < P（太短）和 f[P] != PT（prevLogIndex 对不上）。P = 0 永远不做第二条检查。",
+    "k 的推进是一个 while 循环：k < FL && k < P+E && f[k+1] == entries[k-P]，注意 entries 的下标换算是 k-P。",
+    "最终日志 = f[1..k] ++ entries[k-P..E-1]；只有 k == P+E 时才把 f[P+E+1..FL] 的尾巴留下来。REJECT 时原样输出。"
+   ],
+   "explain": "AppendEntries 的一致性检查是 Raft 日志复制的地基：Log Matching 性质（两日志在同一 index 有同一 term，则此前完全一致）由 prevLogIndex/prevLogTerm 的归纳检查保证；截断冲突条目保证 Follower 最终与 Leader 一致。实验里 Leader 从 nextIndex-1 开始试探、被拒就回退，本题的 REJECT 正是那个回退信号；前缀匹配（k 推进）则是官方实验提示里推荐的实现技巧，能在一次 RPC 里多对齐几条。",
+   "knowledge": [
+    {
+     "label": "第 6 讲：容错与 Raft（一）",
+     "href": "/courses/mit6-824/learn/lec06"
+    },
+    {
+     "label": "第 7 讲：容错与 Raft（二）",
+     "href": "/courses/mit6-824/learn/lec07"
+    }
+   ]
+  },
+  {
+   "id": "raft-commit",
+   "title": "Raft 提交：多数派与 commitIndex",
+   "titleEn": "Raft Commit: Majority and commitIndex",
+   "kind": "io",
+   "languages": [
+    "go"
+   ],
+   "difficulty": "hard",
+   "tags": [
+    "raft",
+    "提交",
+    "多数派"
+   ],
+   "statement": "你是 Leader（当前任期 $T$），日志共 $L$ 条，commitIndex 目前是 $C$。每个 Follower 的 matchIndex（与 Leader 日志匹配到的最高下标）都记录在案。按 Figure 2 的 Leader 规则推进 commitIndex：\n\n> 对 $N$ 从 $L$ 往 $C+1$ 逐个检查：如果**多数派**的服务器（Leader 自己算一个）的日志都覆盖到第 $N$ 条，并且**我第 $N$ 条的任期 == 当前任期 $T$**，就把 commitIndex 推到 $N$，停止。\n\n找不到这样的 $N$ 时 commitIndex 不动。\n\n第二条检查是 Raft 论文 **Figure 8** 的核心：来自**旧任期**的条目即使已经复制到多数派，也不能直接提交——只能等一个**当前任期**的条目被多数派持有后，顺带提交它之前的所有条目。这条规则不加，就是实验 3B 里著名的「旧任期条目被错误提交、然后被覆盖」的灾难场景。\n\n**输入**：第一行一个整数 $T_0$（案例数）。每个案例三行：\n\n```text\nS T C\nL 及 Leader 日志第 1..L 条的任期\nS-1 个整数：每个 Follower 的 matchIndex\n```\n\n（$3 \\le S \\le 7$，$1 \\le L \\le 100$，$0 \\le C \\le L$，$0 \\le \\text{matchIndex} \\le L$。）\n\n**输出**：每个案例一行：新的 commitIndex。\n\n样例：$S=5$、$T=3$、$C=0$，日志 `[1, 2, 1, 3, 3]`，matchIndex `[3, 3, 0, 0]`：第 3 条虽有多数派（Leader + 2 台 = 3 台），但任期是 1 ≠ 3，不能提交；更高位没有多数派，输出 `0`。同样这行日志，matchIndex 变成 `[5, 5, 0, 0]`：第 5 条多数派且任期 3 == 3，commitIndex 推到 5——第 3 条被**顺带**提交，输出 `5`。",
+   "statementEn": "You are the leader (current term $T$) with a log of $L$ entries and commitIndex $C$. Every follower's matchIndex (the highest index where its log matches yours) is known. Advance commitIndex by the Figure 2 leader rule:\n\n> For $N$ from $L$ down to $C+1$: if a **majority** of servers (including yourself) have log entries up through index $N$, **and** the term of your entry $N$ equals the current term $T$, set commitIndex to $N$ and stop.\n\nIf no such $N$ exists, commitIndex stays.\n\nThe second check is the heart of Figure 8: an entry from an **old term** must not be committed merely because a majority holds it — it commits only when a **current-term** entry above it is committed and drags it along. Skip it and you get the classic 3B disaster of committing a doomed old-term entry that is later overwritten.\n\n**Input**: the first line holds the number of cases. Each case is three lines:\n\n```text\nS T C\nL followed by the terms of leader log entries 1..L\nS-1 integers: every follower's matchIndex\n```\n\n**Output**: per case, one line: the new commitIndex.",
+   "editable": [
+    "raft-commit.go"
+   ],
+   "focus": {
+    "file": "raft-commit.go",
+    "symbol": "main"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "3\n5 3 0\n5 1 2 3 3 3\n4 4 2 2\n5 3 0\n5 1 2 1 3 3\n3 3 0 0\n5 3 0\n5 1 2 1 3 3\n5 5 0 0\n",
+      "output": "4\n0\n5\n"
+     },
+     {
+      "input": "2\n3 2 0\n3 2 2 2\n2 2\n3 2 1\n3 1 2 2\n3 2\n",
+      "output": "2\n3\n"
+     }
+    ]
+   },
+   "hints": [
+    "从 N = L 往 C+1 倒着找，第一个满足条件的就是新 commitIndex——Raft 的提交是「跳到最高可提交位」，不是逐条推进。",
+    "数多数派时别忘了 Leader 自己：cnt 从 1 开始数，matchIndex ≥ N 的 Follower 各加一；cnt*2 > S 才算多数。",
+    "两项检查缺一不可：cnt*2 > S 且 log[N-1] == T。第二项不过就继续往小的 N 找（不是直接放弃）——这正是 Figure 8 的行为。"
+   ],
+   "explain": "Raft 只通过提交当前任期的条目来间接提交旧条目，避免了 Figure 8 里「复制到多数派的旧任期条目被新 Leader 覆盖」的自毁场景。实验里这条规则写在 Figure 2 的 Leader 规则第 3、4 条之间，是 3B 通过率的第一道坎：很多实现把它写成「多数派持有就提交」，测试立刻挂掉。",
+   "knowledge": [
+    {
+     "label": "第 6 讲：容错与 Raft（一）",
+     "href": "/courses/mit6-824/learn/lec06"
+    },
+    {
+     "label": "第 7 讲：容错与 Raft（二）",
+     "href": "/courses/mit6-824/learn/lec07"
+    }
+   ]
+  }
+ ]
+}

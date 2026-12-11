@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lec05-q1",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "积分器 $y(t)=\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau$ 的逆系统的输入输出关系是？",
+    "options": [
+      "微分器：$x(t)=\\dfrac{dy(t)}{dt}$",
+      "再积分一次：$x(t)=\\int_{-\\infty}^{t}y(\\tau)\\,d\\tau$",
+      "放大器：$x(t)=2y(t)$",
+      "延时器：$x(t)=y(t-1)$"
+    ],
+    "answer": 0,
+    "explain": "积分之后再求导恰好还原输入：$\\dfrac{d}{dt}\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau=x(t)$，所以逆系统是微分器 $x(t)=\\dfrac{dy(t)}{dt}$。改编自官方习题 P5.1；实算「累积分再差分」还原 $\\cos t$，最大误差 $10^{-12}$。"
+  },
+  {
+    "id": "lec05-q2",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "一阶递归系统 $y[n]-a\\,y[n-1]=x[n]$（初始静止，$0<a<1$）的冲激响应为 $h[n]=a^{n}u[n]$。下列判断正确的是？",
+    "options": [
+      "因果且稳定",
+      "因果但不稳定",
+      "非因果但稳定",
+      "无记忆"
+    ],
+    "answer": 0,
+    "explain": "$h[n]$ 在 $n<0$ 为零 → 因果；$|a|<1$ 时 $\\sum_{n=0}^{\\infty}|a|^{n}=\\dfrac{1}{1-|a|}$ 有限（$a=0.5$ 实算得 $2.0$）→ 稳定；$|a|\\ge 1$ 时级数发散（$a=2$ 时前 40 项和 $2.2\\times 10^{12}$）→ 不稳定。改编自官方习题 P5.2。"
+  },
+  {
+    "id": "lec05-q3",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "下列关于 LTI 系统的论断，正确的是？",
+    "options": [
+      "冲激响应有限长的离散 LTI 系统必稳定",
+      "因果的 LTI 系统必稳定",
+      "冲激响应有界（$|h[n]|\\le K$）的离散 LTI 系统必稳定",
+      "冲激响应周期且非零的连续 LTI 系统必稳定"
+    ],
+    "answer": 0,
+    "explain": "有限长（有限冲激响应 FIR）时 $\\sum|h[n]|$ 是有限项求和，必然有限 → 稳定。其余都有反例：$h(t)=u(t)$ 因果但 $\\int_{0}^{\\infty}1\\,dt=\\infty$；$h[n]=u[n]$ 有界但 $\\sum|u[n]|=\\infty$；周期非零冲激在无穷区间的绝对积分发散。改编自官方习题 P5.9（其中 (d) 真、(e)(c)(a) 假）。"
+  }
+]

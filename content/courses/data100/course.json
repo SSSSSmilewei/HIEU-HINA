@@ -2,6 +2,7 @@
  "format": "hiana-course@1",
  "slug": "data100",
  "title": "UCB Data100: Principles and Techniques of Data Science",
+ "titleEn": "UCB Data100: Principles and Techniques of Data Science",
  "category": "数据科学",
  "provider": "UC Berkeley",
  "instructors": [],
@@ -11,7 +12,7 @@
  "hours": "80 小时",
  "summary": "伯克利的数据科学入门课程，内容相对基础，覆盖了数据清洗、特征提取、数据可视化以及机器学习和推理的基础内容，也会讲授 Pandas, Numpy, Matplotlib 等数据科学常用工具。其丰富有趣的编程作业也是这门课的一大亮点。",
  "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "license": "介绍文字 © csdiy.wiki，MIT 许可；讲义为 UC Berkeley Data 100 官方课程笔记与教材原文（ds100.org/course-notes、learningds.org，© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0），中文翻译 海纳协会（非官方机器翻译，仅供本校学习）；视频：官方 YouTube 录像与 B 站中英字幕转载",
  "intro": {
   "community": "## 课程简介\n\n伯克利的数据科学入门课程，内容相对基础，覆盖了数据清洗、特征提取、数据可视化以及机器学习和推理的基础内容，也会讲授 Pandas, Numpy, Matplotlib 等数据科学常用工具。其丰富有趣的编程作业也是这门课的一大亮点。\n\n## 课程资源\n\n- 课程网站：<https://ds100.org/>\n- 课程视频：参见课程网站\n- 课程教材：<https://www.textbook.ds100.org/intro.html>\n- 课程作业：参见课程网站\n",
   "communitySource": {
@@ -29,15 +30,2273 @@
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "https://ds100.org/"
+   "label": "课程网站（2025 春存档）",
+   "url": "https://ds100.org/sp25/"
   },
   {
    "kind": "textbook",
-   "label": "教材",
-   "url": "https://www.textbook.ds100.org/intro.html"
+   "label": "官方教材 Learning Data Science",
+   "url": "https://learningds.org/"
+  },
+  {
+   "kind": "notes",
+   "label": "官方课程笔记",
+   "url": "https://ds100.org/course-notes/"
+  },
+  {
+   "kind": "repo",
+   "label": "课程资料仓库（GitHub）",
+   "url": "https://github.com/DS-100"
   }
  ],
- "modules": [],
- "titleEn": "UCB Data100: Principles and Techniques of Data Science"
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-1",
+   "title": "第一单元：数据科学生命周期",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：数据科学导论与生命周期",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "第 1 讲：数据科学导论与生命周期"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=1"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 1 讲（YouTube）",
+       "url": "https://youtu.be/-y9dkhWO4W4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1tvVX7vcmqnCE5c0zhnYcZisJT9rJGWCAZVc3dkDf8ao/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/intro_lec/introduction.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 1 章 生命周期",
+       "url": "https://learningds.org/ch/01/lifecycle_intro.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 1 章 生命周期环",
+       "url": "https://learningds.org/ch/01/lifecycle_cycle.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-lifecycle",
+       "type": "choice",
+       "origin": "official",
+       "title": "数据科学生命周期",
+       "prompt": "Data 100 用数据科学生命周期组织整门课。按官方笔记，生命周期环里「做完模型、得到结论」之后的下一步是什么？",
+       "options": [
+        "直接发布结论，流程结束",
+        "回到提出的问题：用分析结果回答它，再评估是否要重新收集数据、再走一轮",
+        "把数据删掉",
+        "换一个新题目，与原问题无关"
+       ],
+       "answer": 1,
+       "explain": "生命周期是环而不是直线：结论要回到最初的问题，很多时候据此再进入新一轮数据收集与分析（官方笔记 Introduction）。"
+      },
+      {
+       "id": "q-lifecycle-infer",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种分析目标",
+       "prompt": "官方笔记把生命周期里的分析分成几类。预测「明年房价」和回答「过去十年房价涨了多少、为什么」分别对应哪类？",
+       "options": [
+        "都是探索性数据分析",
+        "前者是推断/解释，后者是预测",
+        "前者是预测，后者是推断/解释",
+        "都是预测"
+       ],
+       "answer": 2,
+       "explain": "预测关心还没发生的量；推断/解释用已收集的数据回答关于世界的问题（教材第 1 章 1.3 节）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-2",
+   "title": "第二单元：Pandas 与数据整理",
+   "items": [
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：Pandas（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "第 2 讲：Pandas（一）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=2"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 2 讲（YouTube）",
+       "url": "https://youtu.be/oZDkd-Mww4A"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1q9X5hAa5G6GmQK-2JQ3X4HX8I6kENNnUba4KfYFz-HU/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/pandas_1/pandas_1.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 6 章 子集选取",
+       "url": "https://learningds.org/ch/06/pandas_subsetting.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-pd-loc",
+       "type": "text",
+       "origin": "official",
+       "title": "loc 与 iloc（官方笔记练习）",
+       "prompt": "pandas 里按**标签**选取行/列用哪个访问器？（写方法名，不带括号）",
+       "answer": [
+        ".loc",
+        "loc"
+       ],
+       "explain": "`.loc` 按标签选取，`.iloc` 按整数位置选取（官方笔记 Pandas I；写 `loc` / `.loc` 都算对）。"
+      },
+      {
+       "id": "q-pd-series-df",
+       "type": "choice",
+       "origin": "review",
+       "title": "Series 与 DataFrame",
+       "prompt": "关于 pandas 的 Series 和 DataFrame，哪个说法是对的？",
+       "options": [
+        "Series 是一维带标签数组，DataFrame 是二维表格（可看成共享索引的若干 Series 列）",
+        "Series 是二维的，DataFrame 是一维的",
+        "两者只是同一个类的两个名字",
+        "DataFrame 不能有列名"
+       ],
+       "answer": 0,
+       "explain": "Series = 一维带索引的数组；DataFrame = 行列都有标签的二维表，每一列是一个 Series（官方笔记 Pandas I）。"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：Pandas（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "第 3 讲：Pandas（二）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=3"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 3 讲（YouTube）",
+       "url": "https://youtu.be/aT-guSzynN0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1TgptasDE4pXxIsmzLNwnpAB5tko_sX3broKTfOyfM00/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/pandas_2/pandas_2.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 6 章 聚合",
+       "url": "https://learningds.org/ch/06/pandas_aggregating.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 6 章 连接",
+       "url": "https://learningds.org/ch/06/pandas_joining.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-groupby",
+       "type": "text",
+       "origin": "official",
+       "title": "分组聚合（官方笔记）",
+       "prompt": "pandas 里「按某列的值分组、对每组求每行的特征统计」的组合方法名是什么？（写方法名，不带括号）",
+       "answer": [
+        "groupby"
+       ],
+       "explain": "`df.groupby(col)` 返回分组对象，再接 `.agg`/`.mean` 等聚合（官方笔记 Pandas II）。"
+      },
+      {
+       "id": "q-pd-join",
+       "type": "choice",
+       "origin": "review",
+       "title": "pandas 合并",
+       "prompt": "两个 DataFrame 想按共同的键列拼在一起，pandas 的函数是？",
+       "options": [
+        "pd.merge(df1, df2, on=\"key\")",
+        "pd.glue(df1, df2)",
+        "df1 + df2",
+        "pd.stack(df1, df2)"
+       ],
+       "answer": 0,
+       "explain": "`pd.merge` 是 pandas 的连接操作，等价于 SQL 的 JOIN（官方笔记 Pandas II；SQL 一讲会对照讲）。"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：Pandas（三）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "第 4 讲：Pandas（三）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=4"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 4 讲（YouTube）",
+       "url": "https://youtu.be/9gZRYz6NgrM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1Kw81EaYkNvpGxg_VEXeJU6HpRqfH1riH9a3-H63IAHs/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/pandas_3/pandas_3.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 6 章 变换",
+       "url": "https://learningds.org/ch/06/pandas_transforming.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 6 章 其他表示",
+       "url": "https://learningds.org/ch/06/pandas_other_reps.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-pd-pivot",
+       "type": "choice",
+       "origin": "official",
+       "title": "透视表（官方笔记）",
+       "prompt": "官方笔记里把「分组 + 透视」讲成两个过程。`pivot_table` 做的事情是什么？",
+       "options": [
+        "把长表转成宽表：一个分组变量做行索引、另一个做列，单元格里放聚合值",
+        "把宽表转成长表",
+        "按行号排序",
+        "删除缺失值"
+       ],
+       "answer": 0,
+       "explain": "groupby 产生长表（分组变量成一列）；pivot_table 产生宽表（两组变量分别做行列，是 groupby 的另一种摆法）。"
+      },
+      {
+       "id": "q-time-series",
+       "type": "choice",
+       "origin": "review",
+       "title": "时间序列的分组",
+       "prompt": "对带时间戳的数据按「每星期」聚合，pandas 里最自然的做法是？",
+       "options": [
+        "手写循环逐行判断星期",
+        "用 resample / DatetimeIndex + Grouper 按时间频率分组",
+        "把日期列删掉",
+        "转成字符串再切前 10 个字符"
+       ],
+       "answer": 1,
+       "explain": "时间频率分组用 `df.resample(...)` 或 `Grouper(key=..., freq=...)`（官方笔记 Pandas III 时间序列一节）。"
+      }
+     ]
+    },
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：数据清洗与探索性数据分析",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "第 5 讲：数据清洗与探索性数据分析"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=5"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 5 讲（YouTube）",
+       "url": "https://youtu.be/rW3TzG_Sbs4"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1BmgAdSDshU0OkgQBuSjwsP9c-6l0uVEyMa7KPrkOx0Q/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/eda/eda.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 9 章 数据整理",
+       "url": "https://learningds.org/ch/09/wrangling_intro.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 10 章 探索性数据分析",
+       "url": "https://learningds.org/ch/10/eda_intro.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-eda-gran",
+       "type": "choice",
+       "origin": "official",
+       "title": "粒度（官方笔记 EDA）",
+       "prompt": "EDA 检查数据时问「每一行代表什么」，这是在检查数据的什么性质？",
+       "options": [
+        "粒度（granularity）",
+        "颜色",
+        "文件大小",
+        "主键的唯一性"
+       ],
+       "answer": 0,
+       "explain": "行代表一个人、一次就诊还是一天的汇总，直接决定能回答什么问题——粒度是 EDA 的第一问（官方笔记 EDA）。"
+      },
+      {
+       "id": "q-eda-faith",
+       "type": "choice",
+       "origin": "review",
+       "title": "数据保真度",
+       "prompt": "发现数据里「2000 年前的部分年份 HIV 发病人数是 0」其实表示「缺失」，这属于 EDA 哪一步的问题？",
+       "options": [
+        "范围（scope）",
+        "时间性（temporality）",
+        "保真度（faithfulness）：值看起来合法但语义错误",
+        "粒度"
+       ],
+       "answer": 2,
+       "explain": "保真度指数据能否如实反映世界：0 被当占位符、异常值、重复行、不一致编码都是保真度问题（官方笔记 EDA / 教材第 9 章）。"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：文本清洗与正则表达式",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "第 6 讲：文本清洗与正则表达式"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=6"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 6 讲（YouTube）",
+       "url": "https://youtu.be/qTDtY-K79Co"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1xuzlUUW02d5NyjdV98jVUxX3Y6bwTXqFkQabzd2b9sc/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/regex/regex.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 13 章 字符串",
+       "url": "https://learningds.org/ch/13/text_strings.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 13 章 正则表达式",
+       "url": "https://learningds.org/ch/13/text_regex.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-regex-caps",
+       "type": "choice",
+       "origin": "official",
+       "title": "正则基础（官方笔记）",
+       "prompt": "正则 `\\d{3}-\\d{4}` 匹配下列哪个字符串？",
+       "options": [
+        "555-1234",
+        "5551234",
+        "(555) 1234",
+        "555-12"
+       ],
+       "answer": 0,
+       "explain": "`\\d` 匹配一个数字，`{3}` 重复三次，中间一个字面 `-`，再 4 个数字（官方笔记 Regex）。"
+      },
+      {
+       "id": "q-regex-greedy",
+       "type": "choice",
+       "origin": "official",
+       "title": "贪婪与非贪婪",
+       "prompt": "正则 `<.+>` 应用在 `'<a><b>'` 上做 `re.search(...).group()`，贪婪版返回什么？",
+       "options": [
+        "<a>",
+        "<a><b>",
+        "a",
+        "整个字符串去掉尖括号"
+       ],
+       "answer": 1,
+       "explain": "`.+` 贪婪，尽量多吃，所以一路匹配到最后一个 `>`，得到 `<a><b>`；要只到第一个 `>` 用非贪婪 `.+?`（官方笔记 Regex）。"
+      }
+     ]
+    },
+    {
+     "id": "hw01",
+     "kind": "assignment",
+     "title": "作业 1：数据清洗与正则表达式（纯 Python）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "hw01",
+       "title": "作业 1：数据清洗与正则表达式（纯 Python）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-3",
+   "title": "第三单元：可视化与抽样",
+   "items": [
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：数据可视化（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "第 7 讲：数据可视化（一）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=7"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 7 讲（YouTube）",
+       "url": "https://youtu.be/ypecOkczrsI"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1R-zIj0QEhYYUPvpPZNvAZGQ4eqffUhLrBWETTA1kBLY/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/visualization_1/visualization_1.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 11 章 可视化导论",
+       "url": "https://learningds.org/ch/11/viz_intro.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 11 章 标度",
+       "url": "https://learningds.org/ch/11/viz_scale.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-viz-enc",
+       "type": "choice",
+       "origin": "official",
+       "title": "编码（官方笔记）",
+       "prompt": "把每个数据点画成 (x, y) 位置，这种编码通道属于哪一类？",
+       "options": [
+        "分位数",
+        "位置编码（最精确的通道）",
+        "排序",
+        "分布"
+       ],
+       "answer": 1,
+       "explain": "位置编码是人眼判读最精确的通道；长度次之；角度/面积更差（官方笔记 Visualization I 的编码排序）。"
+      },
+      {
+       "id": "q-viz-hist",
+       "type": "choice",
+       "origin": "review",
+       "title": "直方图的 bin",
+       "prompt": "直方图把连续数据切成区间计数。bin 宽度太大会发生什么？",
+       "options": [
+        "分布细节全被抹平，重要的峰谷看不见",
+        "图会报错",
+        "点太多",
+        "纵轴一定变成密度"
+       ],
+       "answer": 0,
+       "explain": "bin 太大欠平滑、太小过拟合，都要试几档（官方笔记 Visualization I / 教材第 11 章）。"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：数据可视化（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "第 8 讲：数据可视化（二）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=8"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 8 讲（YouTube）",
+       "url": "https://youtu.be/xlbrVYzfNwE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1XjzMFMcTKiVk6b84JhLo70jAkclAdVTuHnX6YEpXxdo/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/visualization_2/visualization_2.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 11 章 对比",
+       "url": "https://learningds.org/ch/11/viz_comparisons.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 11 章 语境",
+       "url": "https://learningds.org/ch/11/viz_context.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-viz-scale",
+       "type": "choice",
+       "origin": "review",
+       "title": "变换标度（官方案例）",
+       "prompt": "1970 年美国收入对数图上被问到「多少收入时曲线预测到患病率 0」，用的是什么变换？",
+       "options": [
+        "对数变换后反解（10 的幂）",
+        "线性外推",
+        "平方根",
+        "不用变换"
+       ],
+       "answer": 0,
+       "explain": "y 轴对数化后，把目标值在对数标度上读出、再 10^x 还原（官方笔记 Visualization II 的 1970 收入对数案例）。"
+      },
+      {
+       "id": "q-viz-smooth",
+       "type": "text",
+       "origin": "review",
+       "title": "平滑方法",
+       "prompt": "在散点图上估计趋势线（不开参数模型）的常见平滑器是什么？（英文缩写或全称）",
+       "answer": [
+        "LOESS",
+        "LOWESS",
+        "loess"
+       ],
+       "explain": "LOESS/LOWESS 局部加权回归：每个点用邻域内的点拟合低阶多项式，是官方可视化笔记里画平滑曲线用的方法。"
+      }
+     ]
+    },
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：抽样",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "第 9 讲：抽样"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=9"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 9 讲（YouTube）",
+       "url": "https://youtu.be/_qtVXawdx6g"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1x8XpBFZX9YkQcVIxN3zgxUdC5r2KWYxV-z1oKt-iBPA/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/sampling/sampling.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 2 章 数据范围",
+       "url": "https://learningds.org/ch/02/data_scope_intro.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 2 章 抽样方案",
+       "url": "https://learningds.org/ch/02/data_scope_protocols.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-srs",
+       "type": "text",
+       "origin": "official",
+       "title": "简单随机抽样（官方笔记）",
+       "prompt": "从 N 个个体里等概率、无放回地抽 n 个，这种抽样方案叫什么？（中文名）",
+       "answer": [
+        "简单随机抽样",
+        "SRS",
+        "简单随机样本"
+       ],
+       "explain": "SRS：每个大小为 n 的子集被抽中的概率相同（官方笔记 Sampling）。"
+      },
+      {
+       "id": "q-bias-ecdf",
+       "type": "choice",
+       "origin": "review",
+       "title": "样本量与偏差",
+       "prompt": "为什么大样本救不了有偏的抽样方案（官方用 1936 年《文学文摘》民调说明）？",
+       "options": [
+        "样本越大计算越慢",
+        "偏差是系统性错位：再多样本也只是更精确地估计错的目标",
+        "大样本一定更贵",
+        "样本大了方差会变大"
+       ],
+       "answer": 1,
+       "explain": "大样本降低方差，不消除偏差；《文学文摘》收到 240 万份回函仍大错，因为抽样框（订户、电话簿）根本偏向有钱人（官方笔记 Sampling / 教材第 2 章）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-4",
+   "title": "第四单元：建模与回归",
+   "items": [
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：建模入门与简单线性回归",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "第 10 讲：建模入门与简单线性回归"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=10"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 10 讲（YouTube）",
+       "url": "https://youtu.be/5w61aR3McHA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1S4xs92gU4FiZSEOM5-nc4OAwLykgsi-GpqeRSf2cNpk/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/modeling_slr/modeling_slr.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 4 章 建模",
+       "url": "https://learningds.org/ch/04/modeling_intro.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 4 章 简单模型",
+       "url": "https://learningds.org/ch/04/modeling_simple.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-model-def",
+       "type": "choice",
+       "origin": "official",
+       "title": "什么是模型",
+       "prompt": "官方笔记给模型的定义是什么？",
+       "options": [
+        "模型是现实的简化，用设定好的模式规则生成数据",
+        "模型等于机器学习库",
+        "模型必须用神经网络",
+        "模型是数据库的表"
+       ],
+       "answer": 0,
+       "explain": "model = 现实的简化 + 生成数据的规则模式；回归、分类都是给这个框架选损失、选假设（官方笔记 Modeling）。"
+      },
+      {
+       "id": "q-slr-slope",
+       "type": "text",
+       "origin": "review",
+       "title": "最小二乘斜率",
+       "prompt": "一元简单线性回归用最小化均方误差求参数，斜率的闭式解是 $\frac{\\text{Cov}(x, y)}{\\text{Var}(x)}$ 还是 $\frac{\\text{Var}(x)}{\\text{Cov}(x, y)}$？",
+       "answer": [
+        "Cov(x, y) / Var(x)",
+        "协方差除以方差",
+        "cov(x,y)/var(x)"
+       ],
+       "explain": "$\\hat{\\theta}_1 = \\frac{\\text{Cov}(x,y)}{\\text{Var}(x)}$，$\\hat{\\theta}_0 = \\bar{y} - \\hat{\\theta}_1\\bar{x}$（官方笔记 SLR）。"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：常数模型、损失函数与变换",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "第 11 讲：常数模型、损失函数与变换"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=11"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 11 讲（YouTube）",
+       "url": "https://youtu.be/pqVz1wghzRM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1Q4Z9LRmr3G4u5q-Qkoe5N8ROpoSvNeeygIyI3TuDtfs/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/constant_model_loss_transformations/loss_transformations.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 4 章 损失函数",
+       "url": "https://learningds.org/ch/04/modeling_loss_functions.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-loss-mae-med",
+       "type": "choice",
+       "origin": "official",
+       "title": "MAE 与中位数（官方笔记核心结论）",
+       "prompt": "常数模型 $\\hat{y} = c$ 下，最小化**平均绝对误差**（MAE）得到的最优常数 c 是什么？",
+       "options": [
+        "均值",
+        "中位数",
+        "众数",
+        "0"
+       ],
+       "answer": 1,
+       "explain": "MAE 在中位数处最小、MSE 在均值处最小——这是官方笔记的核心对比（也解释了为什么缩尾后 MSE 模型变了而 MAE 模型没变）。"
+      },
+      {
+       "id": "q-loss-robust",
+       "type": "choice",
+       "origin": "official",
+       "title": "MSE 对离群点",
+       "prompt": "官方笔记里把数据最大值换成 100 后重画损失曲线，结论是？",
+       "options": [
+        "MSE 的最优常数被拉向离群点，MAE 的几乎不动",
+        "MAE 的最优常数被拉向离群点，MSE 的不动",
+        "两者都被拉走同样的量",
+        "两者都不变"
+       ],
+       "answer": 0,
+       "explain": "平方损失对大误差罚得重，离群点把均值（MSE 最优）拉走；绝对损失对单点不敏感，中位数稳（官方笔记 Loss Functions）。"
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：普通最小二乘法（多元回归）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "第 12 讲：普通最小二乘法（多元回归）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=12"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 12 讲（YouTube）",
+       "url": "https://youtu.be/D0fSiNtu-kU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1BFoiNdzX3QPXpp9r3dvmq9_B2_52xwv_n6iEma65LyU/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/ols/ols.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 15 章 多元线性回归",
+       "url": "https://learningds.org/ch/15/linear_multi.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 15 章 多元最小二乘",
+       "url": "https://learningds.org/ch/15/linear_multi_fit.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-ols-design",
+       "type": "text",
+       "origin": "official",
+       "title": "设计矩阵",
+       "prompt": "多元线性回归 $\\hat{y} = X\\theta$ 里，$X$ 的每一行通常以什么开头（截距项）？",
+       "answer": [
+        "1",
+        "常数 1",
+        "one"
+       ],
+       "explain": "第一列全为 1 对应截距 $\\theta_0$（官方笔记 OLS / 教材第 15 章）。"
+      },
+      {
+       "id": "q-ols-normal",
+       "type": "text",
+       "origin": "official",
+       "title": "正则方程",
+       "prompt": "OLS 的闭式解是 $\\hat{\\theta} = (X^TX)^{-1}X^Ty$。当 $X^TX$ 不可逆（特征列共线）时会怎样？",
+       "answer": [
+        "无解或多解，矩阵不可逆，最小二乘解不唯一",
+        "不可逆，解不唯一",
+        "矩阵奇异，解不唯一"
+       ],
+       "explain": "列共线 → $X^TX$ 奇异 → 参数有无穷多组同样损失最小的解；实践中要去掉共线列或加正则化（官方笔记 OLS）。"
+      }
+     ]
+    },
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec13",
+       "title": "第 13 讲：梯度下降"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=13"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 13 讲（YouTube）",
+       "url": "https://youtu.be/7zv2KS1NAtA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/12lPvciIzytoMhdmD8EYYxUF-FZ6sxpTIYoCN3YPOOzI/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/gradient_descent/gradient_descent.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 20 章 梯度下降基础",
+       "url": "https://learningds.org/ch/20/gd_basics.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 20 章 凸性",
+       "url": "https://learningds.org/ch/20/gd_convex.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-gd-update",
+       "type": "text",
+       "origin": "official",
+       "title": "梯度下降更新式",
+       "prompt": "梯度下降的参数更新式是 $\\theta := \\theta - \\alpha\\nabla_\\theta L$。式中的 $\\alpha$ 叫什么？",
+       "answer": [
+        "学习率",
+        "步长",
+        "learning rate"
+       ],
+       "explain": "$\\alpha$ 是学习率（步长）：太小收敛慢，太大可能在谷底两侧来回震荡甚至发散（官方笔记 Gradient Descent）。"
+      },
+      {
+       "id": "q-gd-convex",
+       "type": "choice",
+       "origin": "official",
+       "title": "凸性（官方笔记）",
+       "prompt": "官方笔记说凸损失函数对梯度下降有什么好处？",
+       "options": [
+        "任何局部极小都是全局极小，沿着负梯度走一定能到全局最优",
+        "不需要学习率",
+        "一定一步收敛",
+        "凸性让梯度不存在"
+       ],
+       "answer": 0,
+       "explain": "凸函数没有「假谷」；合适步长下 GD 收敛到全局最优。MSE 关于线性模型参数是凸的（官方笔记 GD：凸性一节）。"
+      }
+     ]
+    },
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：Sklearn 与特征工程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec14",
+       "title": "第 14 讲：Sklearn 与特征工程"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=14"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 14 讲（YouTube）",
+       "url": "https://youtu.be/D0mVPSat4hQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1r43RA8foiOB-CaNRs_vLlW2CU4c8aFd-9acjBZX1MqA/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/feature_engineering/feature_engineering.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 15 章 特征工程",
+       "url": "https://learningds.org/ch/15/linear_feature_eng.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 15 章 分类特征",
+       "url": "https://learningds.org/ch/15/linear_categorical.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-fe-onehot",
+       "type": "choice",
+       "origin": "official",
+       "title": "独热编码",
+       "prompt": "把取值为 {红, 绿, 蓝} 的分类特征给线性回归用，官方讲的处理办法是？",
+       "options": [
+        "直接把颜色换成 1/2/3",
+        "独热编码：每个取值一列 0/1 指示列（去掉其中一列避免共线）",
+        "删掉这个特征",
+        "取哈希"
+       ],
+       "answer": 1,
+       "explain": "1/2/3 会强加假的顺序；独热编码让每类有自己的系数，通常留 k-1 列防完全共线（官方笔记 Feature Engineering）。"
+      },
+      {
+       "id": "q-fe-polynomial",
+       "type": "text",
+       "origin": "review",
+       "title": "特征工程",
+       "prompt": "线性模型怎么拟合弯曲的关系？给 x 升幂（加 $x^2$、$x^3$ 列）这个手法叫什么变换？",
+       "answer": [
+        "多项式变换",
+        "polynomial",
+        "多项式特征"
+       ],
+       "explain": "多项式特征变换：对 x 幂次升阶，模型对这些新特征仍是线性的（官方笔记 Feature Engineering / 教材第 15 章 15.7 节）。"
+      }
+     ]
+    },
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：案例研究：房屋估价与公平性",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "第 15 讲：案例研究：房屋估价与公平性"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=15"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 15 讲（YouTube）",
+       "url": "https://youtu.be/qk8eDD3vGLM"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1NnrAdMJJMcZweRpzYgGYUnDfkgfcE3wDzTK3s2yRPNE/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/case_study_HCE/case_study_HCE.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 15 章 回归案例",
+       "url": "https://learningds.org/ch/15/linear_case.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-hce-fair",
+       "type": "choice",
+       "origin": "review",
+       "title": "案例研究的教训",
+       "prompt": "CCAO 房屋估价案例（官方第 15 讲）指出直接拿历史成交价训练模型可能带来什么社会问题？",
+       "options": [
+        "模型太慢",
+        "历史数据里的系统性低估（如少数社区常年被低估）被模型延续甚至放大",
+        "代码无法部署",
+        "特征太多画不出图"
+       ],
+       "answer": 1,
+       "explain": "模型会复制数据里的历史偏见：估价低 → 税低 → 社区投入少 → 更被低估。案例研究讨论了审计与公平性度量（官方案例研究讲义）。"
+      }
+     ]
+    },
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：交叉验证与正则化",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec16",
+       "title": "第 16 讲：交叉验证与正则化"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=16"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 16 讲（YouTube）",
+       "url": "https://youtu.be/kJ8MUMnP6zU"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1EbAWqeipC7vHlEdRvDJGe2HqSjgCjPwIVH2bamv3ajY/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/cv_regularization/cv_reg.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 16 章 训练测试误差",
+       "url": "https://learningds.org/ch/16/ms_train_test.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 16 章 正则化",
+       "url": "https://learningds.org/ch/16/ms_regularization.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-cv-kfold",
+       "type": "choice",
+       "origin": "official",
+       "title": "K 折交叉验证（官方笔记）",
+       "prompt": "5 折交叉验证怎么做？",
+       "options": [
+        "把训练集分 5 份，轮流拿 1 份当验证集、其余 4 份训练，5 次误差取平均",
+        "把测试集分 5 份",
+        "训练 5 个不同模型不分工",
+        "随机抽 5 个点"
+       ],
+       "answer": 0,
+       "explain": "K 折 CV 让每个数据点都当过一次验证，超参数选择的方差更小（官方笔记 Cross-Validation and Regularization）。"
+      },
+      {
+       "id": "q-ridge-lambda",
+       "type": "choice",
+       "origin": "official",
+       "title": "岭回归与 Lasso（官方笔记）",
+       "prompt": "岭回归和 Lasso 加的惩罚项分别是？",
+       "options": [
+        "都是 $\\sum\\theta_i^2$",
+        "岭回归罚 $\\sum\\theta_i^2$（L2），Lasso 罚 $\\sum|\\theta_i|$（L1）",
+        "岭回归罚 L1，Lasso 罚 L2",
+        "都不罚系数"
+       ],
+       "answer": 1,
+       "explain": "L2 平滑地缩系数、不做特征选择；L1 的尖点能把小系数压成 0，自带稀疏选择（官方笔记 Regularization）。"
+      }
+     ]
+    },
+    {
+     "id": "hw03",
+     "kind": "assignment",
+     "title": "作业 3：最小二乘、梯度下降与正则化（纯 Python）",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "hw03",
+       "title": "作业 3：最小二乘、梯度下降与正则化（纯 Python）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-5",
+   "title": "第五单元：推断与 SQL",
+   "items": [
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：随机变量",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec17",
+       "title": "第 17 讲：随机变量"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=17"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 17 讲（YouTube）",
+       "url": "https://youtu.be/nWl305pGkz0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1omDDT3fr_syDR27AF09NCxtEMidsxIzPPfyNSkFbWXk/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/probability_1/probability_1.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材附录 A 概率论复习",
+       "url": "https://learningds.org/ch/a01/prob_review.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-rv-iid",
+       "type": "choice",
+       "origin": "official",
+       "title": "独立同分布（官方笔记）",
+       "prompt": "官方用「抽票放回抽奖」引出随机变量。「独立同分布（i.i.d.）」要求样本满足什么？",
+       "options": [
+        "每个样本来自同一个分布，且互相不影响（知道一个不改变其他的分布）",
+        "样本必须正态分布",
+        "样本必须互不相等",
+        "样本必须无穷多"
+       ],
+       "answer": 0,
+       "explain": "i.i.d. = 同分布 + 相互独立，是大数定律和 CLT 的前提（官方笔记 Random Variables / 概率复习）。"
+      },
+      {
+       "id": "q-clt",
+       "type": "text",
+       "origin": "official",
+       "title": "中心极限定理",
+       "prompt": "中心极限定理说：样本均值的分布随着 n 增大趋于什么分布？",
+       "answer": [
+        "正态分布",
+        "normal",
+        "高斯分布",
+        "normal distribution"
+       ],
+       "explain": "不管总体什么形状，$\\bar{X}_n$ 标准化后收敛到 $\\mathcal{N}(0,1)$——推断与置信区间都靠它（官方笔记 CLT 一节）。"
+      }
+     ]
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：估计量、偏差与方差",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec18",
+       "title": "第 18 讲：估计量、偏差与方差"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=18"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 18 讲（YouTube）",
+       "url": "https://youtu.be/W0KHAwpV9Cc"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1ipsK_NZXMDRpIGy71qPGR8EplrvCH37s_UgnfWPk5k0/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/probability_2/probability_2.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 3 章 urn 模型",
+       "url": "https://learningds.org/ch/03/theory_urn.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 3 章 选举",
+       "url": "https://learningds.org/ch/03/theory_election.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-est-mse",
+       "type": "text",
+       "origin": "official",
+       "title": "风险分解（官方笔记核心公式）",
+       "prompt": "估计量的风险（期望误差平方）可分解为「偏差² + ?」。第二项是什么？",
+       "answer": [
+        "方差",
+        "variance",
+        "Var"
+       ],
+       "explain": "$\\text{Risk}(\\hat{\\theta}) = \\text{Bias}^2 + \\text{Var}$：偏差是系统性偏离，方差是随样本波动的幅度（官方笔记 Estimators, Bias, and Variance）。"
+      },
+      {
+       "id": "q-est-tradeoff",
+       "type": "choice",
+       "origin": "official",
+       "title": "偏差—方差权衡",
+       "prompt": "模型越复杂（比如多项式次数越高），通常怎么变？",
+       "options": [
+        "偏差降、方差升：训练误差降、测试误差先降后升（过拟合）",
+        "偏差升、方差降",
+        "偏差和方差都降",
+        "偏差和方差都不变"
+       ],
+       "answer": 0,
+       "explain": "这就是 U 形测试误差曲线与模型选择的依据（官方笔记 / 教材第 16 章风险一节）。"
+      }
+     ]
+    },
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：参数推断与自助法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec19",
+       "title": "第 19 讲：参数推断与自助法"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=19"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 19 讲（YouTube）",
+       "url": "https://youtu.be/CGvPKSEzmLo"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1X1XUhFIqhyjDZs6NNAMdE0wsyHhNP8bTNg1CQkG1N9A/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/inference_causality/inference_causality.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 17 章 自助法",
+       "url": "https://learningds.org/ch/17/inf_pred_gen_boot.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-boot-percent",
+       "type": "choice",
+       "origin": "official",
+       "title": "自助法（Bootstrap）",
+       "prompt": "百分位自助法（percentile bootstrap）求参数 95% 置信区间的步骤是？",
+       "options": [
+        "从样本有放回重采样 B 次，每次算统计量，取 B 个值的 2.5% 与 97.5% 分位点",
+        "把样本复制 B 份",
+        "从正态总体重新抽样",
+        "把数据排序取中间 95%"
+       ],
+       "answer": 0,
+       "explain": "重采样分布代替真抽样分布；对没有闭式解的统计量也适用（官方笔记 Inference 一讲）。"
+      },
+      {
+       "id": "q-boot-ci-mean",
+       "type": "text",
+       "origin": "review",
+       "title": "自助法的条件",
+       "prompt": "自助法把样本当成什么来摸清统计量的波动？",
+       "answer": [
+        "总体",
+        "把样本当成总体",
+        "把样本视为总体"
+       ],
+       "explain": "「样本是总体的画像」：从样本里有放回再抽，模拟「从总体再抽一次样本」的变异性（官方笔记 / 教材第 17 章）。"
+      }
+     ]
+    },
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：SQL（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec20",
+       "title": "第 20 讲：SQL（一）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=20"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 20 讲（YouTube）",
+       "url": "https://youtu.be/uF8MKn2oTXI"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1tlAJ1rWidZa0VXbFOKaAyJmRK-Evcb_bc66MV8nf1dQ/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/sql_I/sql_I.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 7 章 SQL 子集选取",
+       "url": "https://learningds.org/ch/07/sql_subsetting.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-sql-select",
+       "type": "text",
+       "origin": "official",
+       "title": "SQL 查询结构（官方笔记）",
+       "prompt": "SQL 查询里各子句的书写顺序：`SELECT … FROM … WHERE … GROUP BY … HAVING … __ __`，最后两个子句是？（两个词，按顺序，空格分隔）",
+       "answer": [
+        "ORDER BY LIMIT",
+        "order by limit"
+       ],
+       "explain": "`ORDER BY` 排序、`LIMIT` 截取前若干行（官方笔记 SQL I 的子句顺序图）。"
+      },
+      {
+       "id": "q-sql-where-having",
+       "type": "choice",
+       "origin": "official",
+       "title": "WHERE 与 HAVING",
+       "prompt": "要过滤**聚合之后**的组（如「只看平均分 > 80 的班级」），该用哪个子句？",
+       "options": [
+        "WHERE",
+        "HAVING",
+        "GROUP BY",
+        "LIMIT"
+       ],
+       "answer": 1,
+       "explain": "WHERE 在分组前对行过滤；HAVING 对 GROUP BY 产生的组过滤（官方笔记 SQL I/II）。"
+      }
+     ]
+    },
+    {
+     "id": "lec21",
+     "kind": "lecture",
+     "title": "第 21 讲：SQL（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec21",
+       "title": "第 21 讲：SQL（二）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=21"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 21 讲（YouTube）",
+       "url": "https://youtu.be/IkRLBgp3Nq0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1SUXBTdy8Z9YJPJri6HKkd5F0QNTCgs8qQ_Uigcytj4w/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/sql_II/sql_II.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 7 章 SQL 聚合",
+       "url": "https://learningds.org/ch/07/sql_aggregating.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 7 章 SQL 连接",
+       "url": "https://learningds.org/ch/07/sql_joining.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-sql-join",
+       "type": "choice",
+       "origin": "official",
+       "title": "连接类型",
+       "prompt": "想保留左表全部行、右表没有匹配就填 NULL，用哪种连接？",
+       "options": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "CROSS JOIN",
+        "UNION"
+       ],
+       "answer": 1,
+       "explain": "LEFT (OUTER) JOIN 保左表全行；INNER 只留两边都匹配的（官方笔记 SQL II）。"
+      },
+      {
+       "id": "q-sql-null",
+       "type": "choice",
+       "origin": "review",
+       "title": "NULL 的比较",
+       "prompt": "`WHERE x <> 5` 会返回 x 为 NULL 的行吗？",
+       "options": [
+        "会",
+        "不会：NULL 与任何值比较都是未知（unknown），NULL 行要靠 IS NULL 筛",
+        "取决于数据库版本",
+        "只在 MySQL 里会"
+       ],
+       "answer": 1,
+       "explain": "三值逻辑：NULL 比较 = NULL；`WHERE` 只保留真（TRUE），所以要用 `IS NULL` / `IS NOT NULL`（官方笔记 SQL I 的 NULL 一节）。"
+      }
+     ]
+    },
+    {
+     "id": "hw02",
+     "kind": "assignment",
+     "title": "作业 2：SQL 数据分析（SQLite）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "hw02",
+       "title": "作业 2：SQL 数据分析（SQLite）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "unit-6",
+   "title": "第六单元：分类与无监督学习",
+   "items": [
+    {
+     "id": "lec22",
+     "kind": "lecture",
+     "title": "第 22 讲：逻辑回归（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec22",
+       "title": "第 22 讲：逻辑回归（一）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=22"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 22 讲（YouTube）",
+       "url": "https://youtu.be/qzb7rrhmus8"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1H_QmY5hg6fjJCwDGwiWHcwEMdBTy7Z9HHdASR_pX26M/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/logistic_regression_1/logistic_reg_1.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 19 章 分类",
+       "url": "https://learningds.org/ch/19/class_intro.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 19 章 逻辑模型",
+       "url": "https://learningds.org/ch/19/class_log_model.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-log-sigmoid",
+       "type": "text",
+       "origin": "official",
+       "title": "Sigmoid 函数",
+       "prompt": "逻辑回归把线性得分映射到 $(0,1)$ 概率的函数 $\\sigma(t) = \\frac{1}{1+e^{-t}}$ 叫什么函数？",
+       "answer": [
+        "sigmoid",
+        "S 形函数",
+        "逻辑函数",
+        "logistic"
+       ],
+       "explain": "sigmoid/logistic 函数把实数压进 (0,1)（官方笔记 Logistic Regression I）。"
+      },
+      {
+       "id": "q-log-why",
+       "type": "choice",
+       "origin": "official",
+       "title": "为什么用交叉熵",
+       "prompt": "逻辑回归用交叉熵损失而不是均方误差的原因是？",
+       "options": [
+        "MSE 对 0/1 标签不是凸的，交叉熵关于参数是凸的",
+        "MSE 算起来更慢",
+        "交叉熵不需要学习率",
+        "没有原因，纯偏好"
+       ],
+       "answer": 0,
+       "explain": "对 sigmoid 输出套 MSE 会得到非凸损失、优化难；负对数似然（交叉熵）凸且梯度形式简洁 $\\sigma(X\\theta)-y$（官方笔记 Logistic Regression）。"
+      }
+     ]
+    },
+    {
+     "id": "lec23",
+     "kind": "lecture",
+     "title": "第 23 讲：逻辑回归（二）与决策边界",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec23",
+       "title": "第 23 讲：逻辑回归（二）与决策边界"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=23"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 23 讲（YouTube）",
+       "url": "https://youtu.be/uNsxtzIulDw"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1sVQYJPH1E4OAgKCxyRzGkliyUXxQkZ_ajMwKRZp7p9M/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/logistic_regression_2/logistic_reg_2.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 19 章 交叉熵损失",
+       "url": "https://learningds.org/ch/19/class_loss.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材第 19 章 决策规则",
+       "url": "https://learningds.org/ch/19/class_dr.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-clf-threshold",
+       "type": "choice",
+       "origin": "official",
+       "title": "决策边界与阈值",
+       "prompt": "逻辑回归输出概率 0/1 时通常取 $\\sigma(X\\theta) \\ge 0.5$。把阈值从 0.5 调到 0.9 会怎样？",
+       "options": [
+        "判为正类的更谨慎：查准率一般升高、查全率下降",
+        "查全率升高",
+        "查准率和查全率都升",
+        "没有影响"
+       ],
+       "answer": 0,
+       "explain": "阈值控制查准/查全的折中：调高阈值砍掉边缘的正预测（官方笔记 Logistic Regression II 的决策规则一节）。"
+      },
+      {
+       "id": "q-clf-linear",
+       "type": "choice",
+       "origin": "review",
+       "title": "逻辑回归的边界",
+       "prompt": "逻辑回归在特征空间里的决策边界是什么形状？",
+       "options": [
+        "线性（超平面）",
+        "永远是曲线",
+        "与特征数无关",
+        "随机"
+       ],
+       "answer": 0,
+       "explain": "边界 $\\sigma(X\\theta)=0.5$ 即 $X\\theta=0$，是线性的；弯曲边界要靠特征工程（多项式项）。"
+      }
+     ]
+    },
+    {
+     "id": "lec24",
+     "kind": "lecture",
+     "title": "第 24 讲：主成分分析（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec24",
+       "title": "第 24 讲：主成分分析（一）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 24 讲（YouTube）",
+       "url": "https://youtu.be/tIO-7j-OYoY"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1NeNIM_UhQl96TCgMeN5g77yekeqBFyj9mb2lVab7VRw/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/pca_1/pca_1.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材附录 B 向量空间复习",
+       "url": "https://learningds.org/ch/a02/vector_space_review.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-pca-idea",
+       "type": "choice",
+       "origin": "official",
+       "title": "PCA 的目标",
+       "prompt": "主成分分析（PCA）找的第一主成分是什么？",
+       "options": [
+        "数据方差最大的方向（数据中心化后投影散布最大的单位向量）",
+        "均值最大的方向",
+        "把两列对调的变换",
+        "离群点最多的方向"
+       ],
+       "answer": 0,
+       "explain": "第一主成分 = 中心化后使投影方差最大的方向；第二主成分与之正交，依此类推（官方笔记 PCA I）。"
+      },
+      {
+       "id": "q-pca-matrix",
+       "type": "text",
+       "origin": "official",
+       "title": "PCA 的矩阵工具",
+       "prompt": "把中心化数据的协方差矩阵做特征分解，得到主成分。协方差矩阵$X^TX$（的比例项）的特征向量就是什么？（中文短语）",
+       "answer": [
+        "主成分方向",
+        "主成分",
+        "载荷向量",
+        "主轴"
+       ],
+       "explain": "协方差矩阵的特征向量给主方向、特征值给各方向方差；SVD 是等价算法（官方笔记 PCA I/II）。"
+      }
+     ]
+    },
+    {
+     "id": "lec25",
+     "kind": "lecture",
+     "title": "第 25 讲：主成分分析（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec25",
+       "title": "第 25 讲：主成分分析（二）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 25 讲（YouTube）",
+       "url": "https://youtu.be/nvtl3sFwz_0"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1SuB6wKpoR6j0xpiOcksRASbGUUgjf11_IgyrrOblqvw/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/pca_2/pca_2.html"
+      },
+      {
+       "kind": "textbook",
+       "label": "阅读：教材附录 B 向量空间复习",
+       "url": "https://learningds.org/ch/a02/vector_space_review.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-pca-svd",
+       "type": "choice",
+       "origin": "official",
+       "title": "用 SVD 做 PCA",
+       "prompt": "对中心化数据矩阵 X 做 SVD：$X = U\\Sigma V^T$。主成分加载（loading）在哪个矩阵里？",
+       "options": [
+        "$V$（右奇异向量）",
+        "$U$（左奇异向量）",
+        "$\\Sigma$ 的对角线",
+        "$V^T$ 的行号"
+       ],
+       "answer": 0,
+       "explain": "$V$ 的列是主方向；$\\Sigma$ 的奇异值平方给出各成分的方差（官方笔记 PCA II）。"
+      },
+      {
+       "id": "q-pca-std",
+       "type": "choice",
+       "origin": "review",
+       "title": "PCA 之前要做什么",
+       "prompt": "各列量纲差很多（美元、岁、平方米）时，直接做 PCA 会有什么问题？",
+       "options": [
+        "方差最大的方向被量纲大的列霸占，结果没有意义——要先标准化各列",
+        "没有问题",
+        "PCA 会自动标准化",
+        "只要行数够多就行"
+       ],
+       "answer": 0,
+       "explain": "PCA 看方差，方差随单位缩放；量纲不一的表要先 z-score 标准化再 PCA（官方笔记 PCA 实践部分）。"
+      }
+     ]
+    },
+    {
+     "id": "lec26",
+     "kind": "lecture",
+     "title": "第 26 讲：聚类",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec26",
+       "title": "第 26 讲：聚类"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=26"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 26 讲（YouTube）",
+       "url": "https://youtu.be/qofmgrLvtMk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/15ZBasrM6qk2lH6WrDcYl1bL88C4ygbSoaJk1PR8rLig/edit?usp=sharing"
+      },
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/clustering/clustering.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-kmeans-step",
+       "type": "choice",
+       "origin": "official",
+       "title": "K-means 交替步（官方笔记）",
+       "prompt": "K-means 每轮迭代做哪两步？",
+       "options": [
+        "① 把每个点分给最近的中心；② 把每个中心移到它成员的均值",
+        "① 随机重抽中心；② 排序",
+        "① 标准化；② 投影",
+        "① 删离群点；② 重算均值"
+       ],
+       "answer": 0,
+       "explain": "「分配—更新」两步交替直到不动点；每轮损失（到中心的平方距离和）单调不增（官方笔记 Clustering）。"
+      },
+      {
+       "id": "q-kmeans-init",
+       "type": "choice",
+       "origin": "official",
+       "title": "初始化与局部最优",
+       "prompt": "K-means 结果依赖初始中心，官方笔记缓解这个问题的做法是？",
+       "options": [
+        "多次随机初始化取损失最小的一次（如 k-means++ 的远点抽样）",
+        "不用缓解",
+        "永远用全零初始化",
+        "把 K 设成样本数"
+       ],
+       "answer": 0,
+       "explain": "K-means 只保证收敛到局部最优；多次重启 / k-means++ 初始化是标准做法（官方笔记 Clustering）。"
+      }
+     ]
+    },
+    {
+     "id": "lec27",
+     "kind": "lecture",
+     "title": "第 27 讲：大语言模型与课程总结（选学）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec27",
+       "title": "第 27 讲：大语言模型与课程总结（选学）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=27"
+      },
+      {
+       "kind": "video",
+       "label": "官方录像 · Data 100 2025 春 第 27 讲（YouTube）",
+       "url": "https://youtu.be/uC5TdsrhoiE"
+      }
+     ],
+     "links": [
+      {
+       "kind": "slides",
+       "label": "官方幻灯片（2025 春）",
+       "url": "https://docs.google.com/presentation/d/1h7MAaBQ-JQyoz_MklxIxj59VtZf8xPdo9JXSfpBWKFc/edit?usp=sharing"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-llm-token",
+       "type": "choice",
+       "origin": "review",
+       "title": "大语言模型的输入",
+       "prompt": "大语言模型（LLM）把文本先切成的单位叫什么？",
+       "options": [
+        "token（词元）",
+        "像素",
+        "字节",
+        "进程"
+       ],
+       "answer": 0,
+       "explain": "文本先分词（tokenization）成 token 序列，模型逐个预测下一个 token（讲座 27 概览）。"
+      }
+     ]
+    },
+    {
+     "id": "decision-tree",
+     "kind": "lecture",
+     "title": "选学：决策树（2024 春季第 24 讲）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "decision-tree",
+       "title": "选学：决策树（2024 春季第 24 讲）"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "讲座录像 · Data 100 2024 春（B 站，中英字幕）",
+       "url": "https://www.bilibili.com/video/BV1Ct421N7Ap/?p=24"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方课程笔记（英文原文）",
+       "url": "https://ds100.org/course-notes/_decision_tree/decision_tree.html"
+      }
+     ],
+     "practice": [
+      {
+       "id": "q-dt-entropy",
+       "type": "text",
+       "origin": "official",
+       "title": "决策树的分裂准则",
+       "prompt": "决策树选分裂变量时常最大化信息增益，其基础量度是什么？（名词）",
+       "answer": [
+        "熵",
+        "entropy",
+        "信息熵"
+       ],
+       "explain": "信息增益 = 分裂前的熵 − 分裂后子节点熵的加权平均；也可用基尼系数（官方决策树笔记）。"
+      },
+      {
+       "id": "q-dt-overfit",
+       "type": "choice",
+       "origin": "review",
+       "title": "决策树的过拟合",
+       "prompt": "不加限制的单棵决策树把训练集分到每片叶子一个点，会发生什么？训练误差是多少？",
+       "options": [
+        "0，但测试误差大：经典的过拟合",
+        "也是最大值",
+        "不变",
+        "树会停止生长"
+       ],
+       "answer": 0,
+       "explain": "树可以无限细分 memorize 训练集；要靠最大深度、最小叶样本数等超参数或随机森林来控制（官方决策树笔记）。"
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "hw04",
+     "kind": "assignment",
+     "title": "作业 4：逻辑回归与分类评估（纯 Python）",
+     "periods": 5,
+     "pages": [
+      {
+       "id": "hw04",
+       "title": "作业 4：逻辑回归与分类评估（纯 Python）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "hw05",
+     "kind": "assignment",
+     "title": "作业 5：主成分分析与聚类（纯 Python）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "hw05",
+       "title": "作业 5：主成分分析与聚类（纯 Python）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录（选学）",
+   "items": [
+    {
+     "id": "appendix-prob",
+     "kind": "lecture",
+     "title": "附录：概率论复习（教材）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "appendix-prob",
+       "title": "附录：概率论复习（教材）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-prob-bayes",
+       "type": "text",
+       "origin": "official",
+       "title": "贝叶斯公式（教材附录）",
+       "prompt": "$P(A\\mid B) = \\frac{P(B\\mid A)P(A)}{P(B)}$ 叫什么公式？",
+       "answer": [
+        "贝叶斯公式",
+        "贝叶斯定理",
+        "Bayes"
+       ],
+       "explain": "由条件概率定义直接推出；教材附录 A 用它做医疗检测等经典例题。"
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "appendix-vector",
+     "kind": "lecture",
+     "title": "附录：向量空间复习（教材）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "appendix-vector",
+       "title": "附录：向量空间复习（教材）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-vec-orth",
+       "type": "choice",
+       "origin": "official",
+       "title": "正交（教材附录 B）",
+       "prompt": "两个向量正交（垂直）的代数条件是什么？",
+       "options": [
+        "内积（点积）为 0",
+        "长度相等",
+        "至少一个为零向量",
+        "坐标逐项相等"
+       ],
+       "answer": 0,
+       "explain": "$u \\cdot v = 0$ 即正交；PCA 的各主成分正是两两正交的方向（教材附录 B）。"
+      }
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核（改编自官方复习材料）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

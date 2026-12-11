@@ -1,0 +1,223 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs336",
+  "id": "a2-systems",
+  "title": "作业 2：Systems——FlashAttention 与并行核算",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://github.com/stanford-cs336/assignment2",
+  "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a2",
+  "repoDir": "assignment/a2",
+  "intro": "对应官方 Assignment 2「Systems」里能在 CPU 上精确验证的部分：在线 softmax 的分块计算（FlashAttention 的核心）、训练显存的逐项核算、并行策略（DP / ZeRO / 流水线）的显存与通信计算。\n\n官方作业的重头戏（PyTorch 剖析、Triton 写 FlashAttention2、多机训练）需要 GPU，请到[官方作业页](https://github.com/stanford-cs336/assignment2-systems)完成；站内题把「在线 softmax」做成可精确对答案的数值题，把显存/并行的估算做成整数算术题。\n\n浮点题按 $10^{-4}$ 容差判题；整数题按逐字节精确比较。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "flash-attention",
+      "title": "第 1 题：FlashAttention 的在线 softmax",
+      "titleEn": "Task 1: FlashAttention Online Softmax",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "对单个查询向量实现 FlashAttention 的分块在线 softmax（官方 Assignment 2 的 FlashAttention2 内核里 CPU 上可复现的那部分数学，见[讲义 6：内核与 Triton](/courses/cs336/learn/kernels)）。\n\n**输入**（全部空白分隔）：\n\n- `d T B` —— 特征维、键值行数、块大小（保证 `B` 整除 `T`）；\n- `d` 个浮点数：查询向量 $q$；\n- `T` 行：键矩阵 $K$；再 `T` 行：值矩阵 $V$（每行 `d` 个数）。\n\n**输出**（保留 6 位小数）：\n\n- 前 `T/B` 行：每处理完第 $j$ 个块后的**运行统计** $m_j$ 与 $l_j$（$m$ 是到目前为止所有得分的最大值，$l$ 是按当前 $m$ 重缩放后的 $\\sum e^{s - m}$）；\n- 最后一行：最终输出向量 $o = a / l$。\n\n**算法**（对每个块）：先算本块得分 $s_i = q\\cdot k_i / \\sqrt{d}$；$m_\\text{new} = \\max(m, \\max_i s_i)$；旧的累加和与累加器按 $e^{m_\\text{old} - m_\\text{new}}$ 重缩放；再累加 $e^{s_i - m_\\text{new}}$ 与对应的值。初始 $m = -\\infty$、$l = 0$。数学上结果与普通 softmax 注意力完全一致——这正是 FlashAttention 的卖点：**不物化 $T\\times T$ 矩阵也不牺牲精度**。",
+      "statementEn": "Implement FlashAttention's chunked online softmax for a single query vector (the CPU-reproducible math inside the FlashAttention2 kernel of the official Assignment 2; see [Lecture 6: Kernels and Triton](/courses/cs336/learn/kernels)).\n\n**Input** (whitespace-separated):\n\n- `d T B` — feature dimension, number of key/value rows, block size (`B` always divides `T`);\n- `d` floats: the query vector $q$;\n- `T` rows: keys $K$; then `T` rows: values $V$ (`d` numbers per row).\n\n**Output** (6 decimal places):\n\n- First `T/B` lines: the **running statistics** $m_j$ and $l_j$ after processing block $j$ ($m$ is the max score so far, $l$ is $\\sum e^{s - m}$ rescaled to the current $m$);\n- Last line: the final output vector $o = a / l$.\n\n**Algorithm** (per block): compute block scores $s_i = q\\cdot k_i / \\sqrt{d}$; $m_\\text{new} = \\max(m, \\max_i s_i)$; rescale the old sum and accumulator by $e^{m_\\text{old} - m_\\text{new}}$; then accumulate $e^{s_i - m_\\text{new}}$ and the matching values. Initially $m = -\\infty$, $l = 0$. The math is exactly equivalent to plain softmax attention — FlashAttention's selling point: **no $T\\times T$ materialization, no loss of precision**.",
+      "editable": [
+        "flash.py"
+      ],
+      "focus": {
+        "file": "flash.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "2 4 2\n1.0 0.5\n1 0\n0 1\n1 1\n0 0\n1 0\n0 1\n0 0\n1 1\n",
+            "output": "0.707107 1.702189\n1.060660 2.541484\n0.412521 0.330238\n",
+            "hidden": false
+          },
+          {
+            "input": "3 6 3\n0.2 -0.1 0.4\n1 0 0\n0 1 0\n0 0 1\n1 1 0\n0 1 1\n1 0 1\n0.5 0 0\n0 0.5 0\n0 0 0.5\n1 0.5 0\n0.2 1 0.3\n0 0 1\n",
+            "output": "0.230940 2.640203\n0.346410 4.942502\n0.265926 0.313478 0.343503\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 6：内核与 Triton",
+          "href": "/courses/cs336/learn/kernels"
+        },
+        {
+          "label": "FlashAttention 论文"
+        }
+      ],
+      "hints": [
+        "第一块的 rescale 是 e^(-inf) = 0，直接把 l 和 acc 置零即可（注意 float(\"-inf\") 不能进 math.exp 之外的位置）。",
+        "每块两步：先用新 max 重缩放旧量，再无溢出地累加本块的 exp(s - m_new)。",
+        "最终输出是 acc/l——l 从头到尾都是正的（只要有过至少一个块）。"
+      ],
+      "tags": [
+        "flash-attention",
+        "在线 softmax",
+        "内核"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "memory-accounting",
+      "title": "第 2 题：训练显存核算器",
+      "titleEn": "Task 2: Training Memory Accounting",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "给定架构与训练配置，算出参数量与显存占用（官方 Assignment 2 的 memory 部分，见[讲义 2：资源核算](/courses/cs336/learn/resource-accounting)）。全部是**整数算术**，按逐字节精确比较。\n\n**架构**（题面统一定义，权重按字节 $p$ 存 bf16，输出层与嵌入共享权重）：嵌入 $V d$；每层注意力（Q、K、V、O 四个 $d\\times d$ 投影）$4d^2$、前馈（三个 $h \\times d$ 矩阵）$3hd$、两个 RMSNorm 各 $d$；最后还有 1 个输出 RMSNorm 的 $d$。即 $N = Vd + L(4d^2 + 3hd + 2d) + d$。\n\n**输入**（一行 11 个整数）：`L d V h b s p o k G mem_limit`\n\n- $L$ 层数、$d$ 模型维、$V$ 词表大小、$h$ 前馈隐藏维、$b$ 批大小、$s$ 序列长度；\n- $p$ 每参数权重字节数、$o$ 每参数优化器状态字节数、$k$ 激活系数（每层每 token 保留 $k$ 份 $d$ 维向量）；\n- $G$ GPU 数、`mem_limit` 每卡显存上限（GiB）。\n\n**输出**（4 行）：\n\n1. 总参数量 $N$；\n2. 权重+梯度+优化器状态字节数 $N(p+p+o)$；\n3. 激活字节数 $b \\cdot s \\cdot L \\cdot k \\cdot d \\cdot p$；\n4. ZeRO-3 下（前两项之和按 $G$ 卡**整除分片**、激活不分片）每卡占用是否不超过上限，输出 `yes` 或 `no`。",
+      "statementEn": "Given an architecture and training configuration, compute the parameter count and memory footprint (the memory part of the official Assignment 2; see [Lecture 2: Resource Accounting](/courses/cs336/learn/resource-accounting)). Everything is **integer arithmetic**, compared byte-exact.\n\n**Architecture** (fixed for this task; weights stored in bf16 of $p$ bytes; the output projection shares weights with the embedding): embedding $Vd$; per layer attention (Q, K, V, O, four $d\\times d$ projections) $4d^2$, feed-forward (three $h \\times d$ matrices) $3hd$, two RMSNorms of $d$ each; plus one final output RMSNorm of $d$. So $N = Vd + L(4d^2 + 3hd + 2d) + d$.\n\n**Input** (11 integers on one line): `L d V h b s p o k G mem_limit`\n\n- $L$ layers, $d$ model dimension, $V$ vocab size, $h$ FFN hidden size, $b$ batch size, $s$ sequence length;\n- $p$ weight bytes per param, $o$ optimizer-state bytes per param, $k$ activation factor ($k$ vectors of size $d$ kept per token per layer);\n- $G$ GPUs, `mem_limit` per-GPU memory budget in GiB.\n\n**Output** (4 lines):\n\n1. total parameters $N$;\n2. weight+gradient+optimizer bytes $N(p+p+o)$;\n3. activation bytes $b \\cdot s \\cdot L \\cdot k \\cdot d \\cdot p$;\n4. under ZeRO-3 (the first two terms sharded evenly — integer division — activations unsharded), whether per-GPU usage fits: `yes` or `no`.",
+      "editable": [
+        "memory.py"
+      ],
+      "focus": {
+        "file": "memory.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "32 1024 32000 2816 8 2048 2 12 10 8 75\n",
+            "output": "443876352\n7102021632\n10737418240\nyes\n",
+            "hidden": false
+          },
+          {
+            "input": "12 512 8000 2048 4 1024 2 12 8 2 40\n",
+            "output": "54440448\n871047168\n402653184\nyes\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 2：PyTorch 与资源核算",
+          "href": "/courses/cs336/learn/resource-accounting"
+        },
+        {
+          "label": "讲义 7：并行一（ZeRO）",
+          "href": "/courses/cs336/learn/parallelism-1"
+        }
+      ],
+      "hints": [
+        "参数量逐项加：嵌入 Vd、每层 4d²+3hd+2d、末尾的 d；别忘输出层与嵌入共享权重（只算一次）。",
+        "显存三件套按「每参数字节数」乘：权重 p、梯度 p、优化器状态 o。",
+        "ZeRO-3 用整除分片（//），激活不切分；比较时把 GiB 换成字节（* 1024^3）。"
+      ],
+      "tags": [
+        "显存",
+        "资源核算",
+        "zero"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "parallel-strategies",
+      "title": "第 3 题：并行策略的显存与空泡计算",
+      "titleEn": "Task 3: Parallelism Memory and Bubble Accounting",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "easy",
+      "statement": "把第 7、8 讲的三条公式写成程序（见[讲义 7：并行一](/courses/cs336/learn/parallelism-1)与[讲义 8：并行二](/courses/cs336/learn/parallelism-2)）。前两行按**整数**精确比较，第三行按 $10^{-4}$ 容差。\n\n**输入**（一行 6 个整数）：`P p o G stages microbatches`\n\n- $P$ 参数量、$p$ 每参数权重字节数（bf16 为 2）、$o$ 每参数优化器状态字节数（AdamW fp32 通常 12）；\n- $G$ GPU 数（数据并行的副本数、也是 ZeRO 的分片数）；`stages` 流水级数；`microbatches` 一个 batch 切成的 micro-batch 数。\n\n**输出**（3 行）：\n\n1. 纯数据并行下**每卡**的「权重+梯度+优化器」字节数（全量复制，$P(p+p+o)$）；\n2. ZeRO-3 下每卡的这三类显存（$P(p+p+o)$ 除以 $G$，**向下取整**）；\n3. 流水线空泡占比 $\\dfrac{\\text{stages}-1}{\\text{microbatches}+\\text{stages}-1} \\times 100$，保留 2 位小数。",
+      "statementEn": "Turn the three formulas from Lectures 7–8 into a program (see [Lecture 7: Parallelism I](/courses/cs336/learn/parallelism-1) and [Lecture 8: Parallelism II](/courses/cs336/learn/parallelism-2)). The first two lines are compared **byte-exact as integers**; the third uses a $10^{-4}$ tolerance.\n\n**Input** (6 integers on one line): `P p o G stages microbatches`\n\n- $P$ parameter count, $p$ weight bytes per param (2 for bf16), $o$ optimizer-state bytes per param (12 for fp32 AdamW);\n- $G$ number of GPUs (data-parallel replicas and ZeRO shards); `stages` pipeline stages; `microbatches` micro-batches per batch.\n\n**Output** (3 lines):\n\n1. per-GPU weight+gradient+optimizer bytes under pure data parallelism (full replication, $P(p+p+o)$);\n2. the same three terms per GPU under ZeRO-3 ($P(p+p+o)$ divided by $G$, **floor**);\n3. pipeline bubble fraction $\\dfrac{\\text{stages}-1}{\\text{microbatches}+\\text{stages}-1} \\times 100$, 2 decimal places.",
+      "editable": [
+        "parallel.py"
+      ],
+      "focus": {
+        "file": "parallel.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "7000000000 2 12 8 8 56\n",
+            "output": "112000000000\n14000000000\n11.11\n",
+            "hidden": false
+          },
+          {
+            "input": "1000000000 2 12 4 4 32\n",
+            "output": "16000000000\n4000000000\n8.57\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 7：并行一（数据并行与 ZeRO）",
+          "href": "/courses/cs336/learn/parallelism-1"
+        },
+        {
+          "label": "讲义 8：并行二（张量与流水线）",
+          "href": "/courses/cs336/learn/parallelism-2"
+        }
+      ],
+      "hints": [
+        "纯 DP 是全量复制：每卡都拿完整的一份 P(p+p+o)。",
+        "ZeRO-3 用整除（//）——输入保证不整除时也要按题面定义取下整。",
+        "空泡公式的分母是 m+p-1，不是 m。"
+      ],
+      "tags": [
+        "并行",
+        "流水线",
+        "zero"
+      ]
+    }
+  ]
+}

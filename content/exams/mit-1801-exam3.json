@@ -1,0 +1,216 @@
+{
+  "format": "hiana-exam@1",
+  "id": "mit-1801-exam3",
+  "course": "mit-1801",
+  "item": "exam3",
+  "title": "考试 3：定积分（改编自 MIT 18.01SC 单元 3 考试）",
+  "source": "MIT OpenCourseWare 18.01SC（2010 秋）单元 3 考试（Exam 3）",
+  "license": "试卷与解答 © MIT OpenCourseWare 18.01SC（David Jerison 等），CC BY-NC-SA 4.0；中文改编 海纳协会，同协议",
+  "minutes": 50,
+  "pass": 0.7,
+  "certificate": false,
+  "intro": "- 限时 50 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 填空题填一个数或一个简单的表达式；判分按原文精确匹配，等价写法尽量都算对（如 `1/2` 和 `0.5`）。\n- 改编说明：原卷第 2 题的两种积分表达式各成一问；第 4 题只取形心结论和帕普斯应用；第 5 题的恒等式证明改为选择正确的组合系数；其余各题答案不变、题型适配。\n\n交卷后能看到每题得分、标准答案和讲解，可以重考，成绩取最好的一次。",
+  "sections": [
+    {
+      "title": "第 1 题：两条曲线之间的面积（5 分）",
+      "intro": "求曲线 $x = y^2 - 4y$ 和 $x = 2y - y^2$ 之间的面积。",
+      "questions": [
+        {
+          "id": "q1a",
+          "type": "text",
+          "multiline": false,
+          "prompt": "两条曲线相交于 $y = 0$ 和另外一点。另一点的 $y$ 坐标是多少？",
+          "accept": [
+            "3"
+          ],
+          "points": 2,
+          "explain": "$y^2 - 4y = 2y - y^2 \\Rightarrow 2y(y - 3) = 0$。"
+        },
+        {
+          "id": "q1b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "两曲线之间的面积等于多少？",
+          "accept": [
+            "9"
+          ],
+          "points": 3,
+          "explain": "$\\displaystyle\\int_0^3 \\bigl[(2y - y^2) - (y^2 - 4y)\\bigr] dy = \\int_0^3 (6y - 2y^2)\\,dy = 27 - 18 = 9$。"
+        }
+      ]
+    },
+    {
+      "title": "第 2 题：旋转体的体积（4 分）",
+      "intro": "由曲线 $y = e^x$、$y = 2$ 和 $x = 0$ 围成的区域，绕直线 $y = -1$ 旋转。只列积分，不必算出。",
+      "questions": [
+        {
+          "id": "q2a",
+          "type": "choice",
+          "prompt": "**垫圈法**（对 $x$ 积分）的正确积分是？",
+          "choices": [
+            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl(3^2 - (1 + e^x)^2\\bigr)dx$",
+            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl((1 + e^x)^2 - 3^2\\bigr)dx$",
+            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl(2^2 - e^{2x}\\bigr)dx$",
+            "$\\displaystyle\\int_1^2 \\pi\\bigl(3^2 - (1 + e^x)^2\\bigr)dy$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "外半径 $2 - (-1) = 3$，内半径 $e^x - (-1) = 1 + e^x$，$x$ 从 0 到 $\\ln 2$。"
+        },
+        {
+          "id": "q2b",
+          "type": "choice",
+          "prompt": "**柱壳法**（对 $y$ 积分）的正确积分是？",
+          "choices": [
+            "$\\displaystyle\\int_1^2 2\\pi(y + 1)\\ln y\\,dy$",
+            "$\\displaystyle\\int_0^{\\ln 2} 2\\pi(y + 1)\\ln y\\,dx$",
+            "$\\displaystyle\\int_1^2 2\\pi y \\cdot e^y\\,dy$",
+            "$\\displaystyle\\int_0^2 2\\pi(y + 1)\\ln y\\,dy$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "柱壳周长 $2\\pi(y + 1)$（到 $y = -1$ 的距离），柱壳长 $x = \\ln y$，$y$ 从 1 到 2。"
+        }
+      ]
+    },
+    {
+      "title": "第 3 题：黎曼和与微积分基本定理（7 分）",
+      "intro": "",
+      "questions": [
+        {
+          "id": "q3a",
+          "type": "text",
+          "multiline": false,
+          "prompt": "$\\displaystyle\\lim_{n \\to \\infty}\\sum_{i=1}^n \\left(1 + i \\cdot \\frac3n\\right)^2\\frac3n$ 等于多少？",
+          "accept": [
+            "21"
+          ],
+          "points": 3,
+          "explain": "它是 $(1 + x)^2$ 在 $[0, 3]$ 上的右黎曼和：$\\displaystyle\\int_0^3 (1 + x)^2 dx = 21$。"
+        },
+        {
+          "id": "q3b",
+          "type": "text",
+          "multiline": false,
+          "prompt": "连续函数 $f$ 满足 $x\\sin\\pi x = \\displaystyle\\int_0^{x^2} f(t)\\,dt$。$f(4)$ 等于多少？",
+          "accept": [
+            "pi/2",
+            "π/2",
+            "1.57",
+            "1.571",
+            "1.5708",
+            "0.5pi",
+            "π/2。",
+            "pi/2."
+          ],
+          "points": 4,
+          "explain": "两边对 $x$ 求导（微积分第一基本定理 + 链式法则）：$\\sin\\pi x + \\pi x\\cos\\pi x = f(x^2)\\cdot 2x$。代 $x = 2$：$f(4) = \\dfrac{\\pi}{2}$。"
+        }
+      ]
+    },
+    {
+      "title": "第 4 题：形心与帕普斯定理（6 分）",
+      "intro": "(a) 高为 $h$、底为 $r$ 的直角三角形（直角在原点、底边在 $x$ 轴上），形心在哪？(b) 用帕普斯定理求底面半径为 $r$、高为 $h$ 的圆锥的体积。",
+      "questions": [
+        {
+          "id": "q4a",
+          "type": "choice",
+          "prompt": "这个直角三角形的形心坐标是？",
+          "choices": [
+            "$\\left(\\dfrac{r}{3}, \\dfrac{h}{3}\\right)$",
+            "$\\left(\\dfrac{h}{3}, \\dfrac{r}{3}\\right)$",
+            "$\\left(\\dfrac{r}{2}, \\dfrac{h}{2}\\right)$",
+            "$\\left(\\dfrac{r}{3}, \\dfrac{h}{2}\\right)$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "斜边为 $y = h - \\dfrac{h}{r}x$；加权平均 $\\bar x = \\dfrac{\\int_0^r x f(x)\\,dx}{\\frac12 rh} = \\dfrac{r}{3}$，同理 $\\bar y = \\dfrac{h}{3}$。"
+        },
+        {
+          "id": "q4b",
+          "type": "choice",
+          "prompt": "由帕普斯定理，圆锥的体积等于？",
+          "choices": [
+            "$\\dfrac{\\pi r^2 h}{3}$",
+            "$\\dfrac{\\pi r^2 h}{2}$",
+            "$\\pi r^2 h$",
+            "$\\dfrac{2\\pi r^2 h}{3}$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "三角形绕 $y$ 轴旋转：面积 $\\dfrac12 rh$ 乘以形心走过的路程 $2\\pi \\cdot \\dfrac{r}{3}$。"
+        }
+      ]
+    },
+    {
+      "title": "第 5 题：辛普森法则（3 分）",
+      "intro": "设 $T_n$ 是 $n$ 个区间的**梯形**近似，$M_n$ 是 $n$ 个区间的**中点**近似，$S_{2n}$ 是 $2n$ 个区间的**辛普森法则**近似。",
+      "questions": [
+        {
+          "id": "q5",
+          "type": "choice",
+          "prompt": "$S_{2n}$ 用 $T_n$ 和 $M_n$ 表示是？",
+          "choices": [
+            "$S_{2n} = \\dfrac13T_n + \\dfrac23M_n$",
+            "$S_{2n} = \\dfrac23T_n + \\dfrac13M_n$",
+            "$S_{2n} = \\dfrac12T_n + \\dfrac12M_n$",
+            "$S_{2n} = \\dfrac14T_n + \\dfrac34M_n$"
+          ],
+          "answer": 0,
+          "points": 3,
+          "explain": "把区间分成 $2n$ 份、把两种近似按系数展开比较即可（原卷第 5 题证明了这一恒等式）。"
+        }
+      ]
+    },
+    {
+      "title": "第 6 题：盐水箱（6 分）",
+      "intro": "水箱里有 1000 升盐水，溶有 15 千克盐。纯水以每分钟 10 升流入，溶液同时以同样速率流出，体积不变。设 $s(t)$ 是 $t$ 分钟时盐的量（千克）。",
+      "questions": [
+        {
+          "id": "q6a",
+          "type": "choice",
+          "prompt": "$s(t)$ 满足的微分方程是？",
+          "choices": [
+            "$\\dfrac{ds}{dt} = -\\dfrac{s(t)}{100}$（千克/分）",
+            "$\\dfrac{ds}{dt} = -\\dfrac{s(t)}{10}$",
+            "$\\dfrac{ds}{dt} = -10s(t)$",
+            "$\\dfrac{ds}{dt} = 15 - \\dfrac{s(t)}{100}$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "流出速率 $= 10$ 升/分 $\\times \\dfrac{s}{1000}$ 千克/升 $= \\dfrac{s}{100}$ 千克/分。"
+        },
+        {
+          "id": "q6b",
+          "type": "choice",
+          "prompt": "解出 $s(t)$（$s(0) = 15$）：",
+          "choices": [
+            "$s(t) = 15e^{-\\frac{1}{100}t}$",
+            "$s(t) = 15e^{-\\frac{1}{10}t}$",
+            "$s(t) = 15 - \\dfrac{t}{100}$",
+            "$s(t) = 15(1 - e^{-\\frac{1}{100}t})$"
+          ],
+          "answer": 0,
+          "points": 2,
+          "explain": "分离变量：$\\displaystyle\\int\\frac{ds}{s} = -\\frac{1}{100}\\int dt$，得 $s = ke^{-t/100}$，$k = s(0) = 15$。"
+        },
+        {
+          "id": "q6c",
+          "type": "text",
+          "multiline": false,
+          "prompt": "盐的总量减少到一半需要多少分钟？（$\\ln 2 \\approx 0.693$）",
+          "accept": [
+            "69.3",
+            "69",
+            "69.31",
+            "100ln2",
+            "100 ln 2",
+            "100*ln(2)"
+          ],
+          "points": 2,
+          "explain": "$e^{-t/100} = \\dfrac12 \\Rightarrow t = 100\\ln 2 \\approx 69.3$ 分钟。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { DEFAULT_PALETTE, PALETTES, resolvedMode, usePrefs } from "../prefs";
+import { DEFAULT_PALETTE, MONO_CJK, type MonoCjk, PALETTES, resolvedMode, usePrefs } from "../prefs";
 import { type CustomFont, type FontSlot, exportPalette, parsePalette, saveFontFile } from "../theme";
 import { Dialog, Seg, useDialogClose, useToast } from "../ui";
+import { FontSearchDialog, PaletteSearchDialog } from "./LibrarySearch";
 
 function Tile({ label, active, onClick, children }: { label: string; active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -33,7 +34,35 @@ function Tile({ label, active, onClick, children }: { label: string; active: boo
 
 const abs = (css: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...css });
 
-/** 深浅。 */
+/** 皮肤：Material You（默认）/ 液态玻璃。两套共用同一套页面，只换样式 */
+export function SkinPicker() {
+  const [prefs, setPrefs] = usePrefs();
+  const mode = resolvedMode(prefs);
+  const [bg, surface, ink, accent] = (PALETTES.find((x) => x.id === prefs.palette) ?? PALETTES[0])[mode];
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      <span className="small sub">皮肤</span>
+      <div role="group" aria-label="皮肤" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10 }}>
+        <Tile label="Material You" active={prefs.skin === "material"} onClick={() => setPrefs({ skin: "material" })}>
+          <span style={abs({ inset: 0, background: bg })} />
+          <span style={abs({ left: 0, top: 0, bottom: 0, width: 26, background: `color-mix(in srgb, ${ink} 7%, ${bg})` })} />
+          <span style={abs({ left: 6, top: 8, width: 14, height: 8, borderRadius: 4, background: `color-mix(in srgb, ${accent} 35%, ${bg})` })} />
+          <span style={abs({ left: 34, right: 8, top: 8, height: 22, borderRadius: 14, background: `color-mix(in srgb, ${accent} 28%, ${bg})` })} />
+          <span style={abs({ left: 34, width: 34, bottom: 8, height: 14, borderRadius: 7, background: accent })} />
+          <span style={abs({ right: 8, bottom: 6, width: 18, height: 18, borderRadius: "50% 50% 50% 0", background: `color-mix(in srgb, ${accent} 55%, ${surface})` })} />
+        </Tile>
+        <Tile label="液态玻璃" active={prefs.skin === "glass"} onClick={() => setPrefs({ skin: "glass" })}>
+          <span style={abs({ inset: 0, background: `radial-gradient(circle at 20% 10%, color-mix(in srgb, ${accent} 22%, ${bg}), ${bg} 70%)` })} />
+          <span style={abs({ left: 6, top: 6, bottom: 6, width: 22, borderRadius: 8, background: `color-mix(in srgb, ${surface} 70%, transparent)`, border: `1px solid color-mix(in srgb, ${ink} 10%, transparent)` })} />
+          <span style={abs({ left: 34, right: 8, top: 8, height: 22, borderRadius: 8, background: surface, border: `1px solid color-mix(in srgb, ${ink} 8%, transparent)` })} />
+          <span style={abs({ left: 34, width: 34, bottom: 8, height: 14, borderRadius: 5, background: accent })} />
+        </Tile>
+      </div>
+    </div>
+  );
+}
+
+/** 深浅、对比度（只对 Material You 生效）、做题时总用深色 */
 export function StylePickers() {
   const [prefs, setPrefs] = usePrefs();
   return (
@@ -52,6 +81,31 @@ export function StylePickers() {
           ]}
         />
       </div>
+      {prefs.skin === "material" && (
+        <div className="stack" style={{ gap: 8 }}>
+          <span className="small sub">对比度</span>
+          <Seg
+            label="对比度"
+            flat
+            value={prefs.contrast}
+            onChange={(c) => setPrefs({ contrast: c })}
+            options={[
+              { value: 0 as const, label: "标准" },
+              { value: 1 as const, label: "中" },
+              { value: 2 as const, label: "高" },
+            ]}
+          />
+        </div>
+      )}
+      <div className="row" style={{ gap: 12, justifyContent: "space-between" }}>
+        <span className="stack" style={{ gap: 2 }}>
+          <span id="ide-dark-l" style={{ fontSize: "var(--fs-md)", fontWeight: 600 }}>
+            做题时总用深色
+          </span>
+          <span className="xsmall sub">算法试炼、作业台、仓库和测验页面始终使用深色；关闭后与网站的深浅设置保持一致</span>
+        </span>
+        <button type="button" role="switch" className="switch" aria-checked={prefs.ideDark} aria-labelledby="ide-dark-l" onClick={() => setPrefs({ ideDark: !prefs.ideDark })} />
+      </div>
     </>
   );
 }
@@ -60,6 +114,7 @@ export function StylePickers() {
 export function PalettePicker() {
   const [prefs, setPrefs] = usePrefs();
   const [importing, setImporting] = useState(false);
+  const [searching, setSearching] = useState(false);
   const mode = resolvedMode(prefs);
   const custom = prefs.custom;
   return (
@@ -79,11 +134,15 @@ export function PalettePicker() {
             <Swatch bg={custom[mode].bg} surface={custom[mode].surface} ink={custom[mode].ink} accent={custom[mode].accent} />
           </Tile>
         )}
+        <button type="button" className="pick-tile pick-add" onClick={() => setSearching(true)}>
+          搜索配色库
+        </button>
         <button type="button" className="pick-tile pick-add" onClick={() => setImporting(true)}>
           + 导入配色
         </button>
       </div>
       {importing && <ImportPalette onClose={() => setImporting(false)} />}
+      {searching && <PaletteSearchDialog onClose={() => setSearching(false)} />}
     </div>
   );
 }
@@ -199,12 +258,34 @@ function ImportActions({ canDelete, onDelete, onApply }: { canDelete: boolean; o
   );
 }
 
-/** 字体：默认更纱黑体 / 系统字体 / 自定义（本机字体名、网址、上传文件） */
+/** 字体：界面、阅读、标题、代码四个位置；每个都能用默认、系统字体、字体库里搜到的或自定义 */
 export function FontPicker() {
+  const [prefs, setPrefs] = usePrefs();
   return (
     <div className="stack" style={{ gap: 14 }}>
-      <FontRow slot="sans" label="正文字体" def="更纱黑体" />
-      <FontRow slot="mono" label="代码字体" def="更纱等距" />
+      <FontRow slot="sans" label="界面字体" def="更纱黑体" />
+      <FontRow slot="reading" label="阅读字体（讲义和题面正文）" def="跟界面一样" />
+      <FontRow slot="display" label="标题字体" def="跟界面一样" />
+      <FontRow slot="mono" label="代码字体" def="更纱等宽" />
+      <div className="stack" style={{ gap: 8 }}>
+        <span className="small sub">代码里的中文（代码字体没有中文时用它，中文注释才对得齐）</span>
+        <Seg
+          label="代码里的中文"
+          flat
+          value={prefs.monoCjk}
+          onChange={(v) => setPrefs({ monoCjk: v })}
+          options={(Object.keys(MONO_CJK) as MonoCjk[]).map((k) => ({ value: k, label: MONO_CJK[k].label }))}
+        />
+      </div>
+      <div className="row" style={{ gap: 12, justifyContent: "space-between" }}>
+        <span className="stack" style={{ gap: 2 }}>
+          <span id="liga-l" style={{ fontSize: "var(--fs-md)", fontWeight: 600 }}>
+            代码连字
+          </span>
+          <span className="xsmall sub">打开后 JetBrains Mono、Fira Code 等字体会把 != 显示成 ≠、把 -&gt; 显示成箭头；刚学编程时建议关闭</span>
+        </span>
+        <button type="button" role="switch" className="switch" aria-checked={prefs.ligatures} aria-labelledby="liga-l" onClick={() => setPrefs({ ligatures: !prefs.ligatures })} />
+      </div>
     </div>
   );
 }
@@ -213,9 +294,10 @@ function FontRow({ slot, label, def }: { slot: FontSlot; label: string; def: str
   const [prefs, setPrefs] = usePrefs();
   const toast = useToast();
   const cur = prefs.fonts[slot] ?? null;
-  const system = slot === "sans" ? "system-ui" : "ui-monospace";
-  const kind = !cur ? "default" : cur.family === system && cur.source === "local" ? "system" : "custom";
+  const system = slot === "mono" ? "ui-monospace" : "system-ui";
+  const kind = !cur ? "default" : cur.family === system && cur.source === "local" ? "system" : cur.source === "library" ? "library" : "custom";
   const [editing, setEditing] = useState(false);
+  const [searching, setSearching] = useState(false);
   const set = (f: CustomFont | null) => setPrefs({ fonts: { ...prefs.fonts, [slot]: f } });
   return (
     <div className="stack" style={{ gap: 8 }}>
@@ -227,14 +309,22 @@ function FontRow({ slot, label, def }: { slot: FontSlot; label: string; def: str
         onChange={(v) => {
           if (v === "default") set(null);
           else if (v === "system") set({ family: system, source: "local" });
+          else if (v === "library") setSearching(true);
           else setEditing(true);
         }}
         options={[
           { value: "default" as const, label: def },
           { value: "system" as const, label: "系统" },
+          { value: "library" as const, label: kind === "library" && cur ? (cur.label ?? cur.family) : "字体库…" },
           { value: "custom" as const, label: kind === "custom" && cur ? cur.family : "自定义…" },
         ]}
       />
+      {kind === "library" && (
+        <button type="button" className="btn btn-quiet btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => setSearching(true)}>
+          在字体库里换一款
+        </button>
+      )}
+      {searching && <FontSearchDialog slot={slot} label={label} onClose={() => setSearching(false)} />}
       {editing && (
         <FontDialog
           label={label}
@@ -350,6 +440,7 @@ function FontForm({
 export function AppearancePickers() {
   return (
     <>
+      <SkinPicker />
       <PalettePicker />
       <StylePickers />
       <FontPicker />

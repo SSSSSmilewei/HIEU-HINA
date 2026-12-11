@@ -1,0 +1,160 @@
+{
+ "title": "项目 1：snek（贪吃蛇）",
+ "intro": "官方项目 1（Project 1: snek，UC Berkeley CS61C 2026 秋季）用 C 写一个可玩的贪吃蛇：非矩形棋盘、多条蛇、果实时空限制。学员只改 `game.c`、`snake.c` 和 `custom_tests.c`；结构体定义（game_t / snake_t，见 game.h）官方不许改。\n\n官方把编程部分分成 Task 1–7，站内按 Task 一一对应七道题：Task 1–6 用官方单元测试判（unit-tests 那套，站内在沙箱里编译运行同一套测试）；Task 7 是完整程序 `snake`，用官方 21 个集成测试（tests/ 目录的 `NN-名字-in.snk` 输入、`NN-名字-ref.snk` 参考输出，01-simple 到 21-bigL）逐一比对，含 `--stdin` 模式。\n\n**站内没收录的部分**：\n\n- 官方的 hive 机器、VS Code Remote-SSH、Gradar 组队和 Provenance 录制插件那套流程：站内环境是现成的，整体跳过；\n- Task 4.1 的六个字符辅助函数（is_tail 等）没有官方单元测试，官方要求你在 custom_tests.c 自写测试、判分系统还会拿 buggy 实现反测你的测试——学员自写测试站内不判，但站内判 Task 4 时要求这些辅助函数一并写对（update_game 依赖它们）；\n- `make valgrind-test-free-game`（Task 2 的 valgrind 查泄漏）与 cgdb 交互式调试：站内以官方单元测试为准，请仍按零泄漏标准写 free_game；\n- Task 8 反馈问卷、`make interactive-snake` 可玩版：不是判分内容。\n\n棋盘字符约定（官方原文）：`#` 墙、空格空地、`*` 果实；`wasd` 是蛇尾、`^<v>` 是蛇身、`WASD` 是蛇头、`x` 是死蛇的头；蛇的编号按**蛇尾**在文件中出现的顺序（先上后下、再从左到右）排定，且此后不变。",
+ "problems": [
+  {
+   "id": "create-default-game",
+   "title": "Task 1：create_default_game",
+   "titleEn": "Task 1: create_default_game",
+   "statement": "实现 `game.c` 里的 `create_default_game()`：在**堆**上创建默认棋局、返回 `game_t *`。默认棋局可以硬编码（官方原文展示的棋盘，18 行 × 20 列）：最外圈全是 `#`，第二行 (2, 2) 是蛇尾 `d`、(2, 3) 蛇身 `>`、(2, 4) 蛇头 `D`，(2, 9) 是果实 `*`，其余是空格：\n\n```text\n####################\n#                  #\n# d>D *            #\n#                  #\n        …（中间 13 行同上：# + 18 个空格 + #）\n#                  #\n####################\n```\n\n结构体字段（game.h）：`num_rows`、`board`（`char **`，每行一个以换行结尾的合法字符串）、`num_snakes`、`snakes`。官方单元测试还会检查蛇的结构：`num_snakes` 为 1，`snakes` 数组里那条蛇 live 为 true、尾在 (2, 2)、头在 (2, 4)。\n\n官方原文：*This function should create a default snake game in memory with the following starting game (which you can hardcode), and return a pointer to the newly created game_t struct.* 官方提示：棋盘要可写（测试会改一格再改回）、每行必须以换行结尾且是合法字符串、`strcpy` 可用。\n\n站内判题跑官方单元测试 `test_create_default_game`。",
+   "statementEn": "Implement create_default_game in game.c: heap-allocate the default 18x20 board shown on the spec, with the snake (tail d at (2,2), body >, head D at (2,4)), fruit * at (2,9), and a live snake_t entry (num_snakes = 1). Judged by the official test_create_default_game.",
+   "hints": [
+    "整局都在堆上：先 malloc game_t，再 malloc 一个 18 个元素的 `char *` 数组，每行 malloc 21 字节（20 列 + 换行 + 结尾符）——官方那句「该放哪块内存」的答案就是堆（heap）。",
+    "每行内容用 `strcpy(row, \"....\\n\")` 灌进去最省事：把官方棋盘逐行写成字符串字面量，strcpy 自动带 结尾符。",
+    "蛇也要建：`num_snakes = 1`，malloc 蛇数组，填 tail_row = 2、tail_col = 2、head_row = 2、head_col = 4、live = true；把 game 的各字段接好再返回。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：C 的内存管理",
+     "href": "/courses/cs61c/learn/lec05"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  },
+  {
+   "id": "free-game",
+   "title": "Task 2：free_game",
+   "titleEn": "Task 2: free_game",
+   "statement": "实现 `game.c` 里的 `free_game(game_t *game)`：释放这局游戏占用的**全部**内存——棋盘的每一行、棋盘数组本身、蛇数组和 game 结构体，全都要 free。\n\n官方原文：*This function should free all memory allocated for the given game, including all snake structs and all game->board contents.*\n\n站内判题跑官方单元测试 `test_free_game`，它只验证测试流程本身——真正的泄漏检查要靠 valgrind（官方 `make valgrind-test-free-game`），判题沙箱里没有 valgrind，所以站内这题判不出泄漏。请按零泄漏的标准写，并在本地用 valgrind 自查；这也是官方 Gradescope 的真实判分项。",
+   "statementEn": "Implement free_game in game.c: free every row of the board, the board array itself, the snakes array, and the game struct. Judged by the official test_free_game (plus a local valgrind check).",
+   "hints": [
+    "先把 `game->board[i]` 逐行 free，再 free `game->board`——释放顺序不影响正确性，漏一个就是泄漏。",
+    "接着 `free(game->snakes)`，最后 `free(game)`；game 里没有其他单独分配的字段就不用再 free。",
+    "函数无返回值；传进来的 game 假定是 create_default_game 或 load_board 造出来的合法结构。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：C 的内存管理",
+     "href": "/courses/cs61c/learn/lec05"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  },
+  {
+   "id": "print-board",
+   "title": "Task 3：print_board",
+   "titleEn": "Task 3: print_board",
+   "statement": "实现 `game.c` 里的 `print_board(game_t *game, FILE *fp)`：把棋盘原样写到文件指针 fp——逐行输出 board 里存的内容，不多不少（每行本来就自带换行）。\n\n官方原文：*This function should print out the given game board to the given file pointer.* 官方提示：*The fprintf function will help you print out characters and/or strings to a given file pointer.*\n\n站内判题跑官方单元测试 `test_print_board`（1、2 两道子用例把输出写进 unit-test-out.snk 与默认棋盘比对）。",
+   "statementEn": "Implement print_board in game.c: write the board to the given FILE * exactly as stored (each row already ends in a newline). Judged by the official test_print_board.",
+   "hints": [
+    "对 0 到 num_rows − 1 循环，`fprintf(fp, \"%s\", game->board[row])`——每行已是合法字符串且含换行。",
+    "格式串用 \"%s\"、把行当普通参数传；别把行内容直接当格式串用。",
+    "不要额外加换行或空格：board 存什么样就输出什么样；官方建议测试失败时 diff 一下 unit-test-out.snk 和期望棋盘找差异。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：C 语言入门：基础",
+     "href": "/courses/cs61c/learn/lec03"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  },
+  {
+   "id": "update-game",
+   "title": "Task 4：update_game（含辅助函数）",
+   "titleEn": "Task 4: update_game",
+   "statement": "实现 `game.c` 里 Task 4 的五个部分，让每条蛇按规则走一个时间步：\n\n- 六个字符辅助函数：`is_tail`（wasd）、`is_head`（WASDx）、`is_snake`（wasd^<v>WASDx）、`body_to_tail`（^<v> → wasd）、`head_to_body`（WASD → ^<v>）、`get_next_row` / `get_next_col`（按字符给出行 / 列的 ±1）——官方没给它们单元测试，但 update_game 依赖它们；\n- `next_square(game, snum)`：返回第 snum 条蛇的蛇头**即将进入**的那格的字符，不修改棋局（`get_board_at` / `set_board_at` 是官方给的现成辅助）；\n- `update_head(game, snum)`：把蛇头推进一格——棋盘上在目标格画新蛇头、旧蛇头 WASD 转成身体字符，并更新 snake_t 里的 head_row / head_col；\n- `update_tail(game, snum)`：把蛇尾收一格——旧尾清成空格、相邻的身体转成尾字符 wasd，更新 snake_t 的 tail_row / tail_col；\n- `update_game(game, add_food)`：对每条**活**蛇看 next_square——是墙或蛇身则蛇死（蛇头换成 `x`、live 置 false）；是果实则只 update_head **不** update_tail（长大一格）并调用一次函数指针 `add_food(game)`（直接 `add_food(game)` 这样调用）；是空格则 update_head 加 update_tail。\n\n官方原文（规则）：*Each snake moves one step in the direction of its head. If the head crashes into the body of a snake or a wall, the snake dies and stops moving. When a snake dies, the head is replaced with an x. If the head moves into a fruit, the snake eats the fruit and grows by 1 unit in length. (You can implement growing by 1 unit by updating the head without updating the tail.) Each time fruit is consumed, a new fruit is generated on the board.*\n\n站内判题跑官方单元测试 `test_next_square`、`test_update_head`、`test_update_tail`、`test_update_game`（各有数张棋盘子用例）。",
+   "statementEn": "Implement Task 4 in game.c: the six character helpers, next_square (peek at the cell the head moves into), update_head, update_tail, and update_game (die on wall/body with head replaced by x; grow on fruit by skipping the tail update and calling add_food once; otherwise move both). Judged by the official test_next_square / test_update_head / test_update_tail / test_update_game.",
+   "hints": [
+    "先把六个字符辅助函数逐一对照字符表写对（v、s、S 都表示向下即行号 +1，^、w、W 向上；>、d、D 向右，<、a、A 向左），后面的函数全都靠它们。",
+    "update_head：新头字符就是旧头的 WASD 原样画到目标格，旧头经 head_to_body 转成 ^<v>；snake_t 的头坐标用 get_next_row / get_next_col 算。官方提示：update_head 本身不管食物、墙和蛇身。",
+    "update_game 主循环：死蛇（!live）直接跳过；取 next_square 分三种情况走；死亡分支把蛇头那格写成 'x'、live = false，身体原地不动。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  },
+  {
+   "id": "load-board",
+   "title": "Task 5：read_line 与 load_board",
+   "titleEn": "Task 5: load_board",
+   "statement": "实现 `game.c` 里 Task 5 的两个函数：\n\n- `read_line(FILE *file)`：从文件读一行、把字符串存到**堆**上并返回指针；fgets 出错或已到文件末尾返回 NULL；\n- `load_board(FILE *file)`：用 read_line 把整个棋盘读进内存、返回建好的 `game_t *`（出错返回 NULL）。\n\n官方硬性要求：必须用 `fgets` 读（官方保留对用别的函数者重新判分的权利）；棋盘**每行列数可能不同**，内存要按行实际长度分配、不许一刀切开大缓冲（官方原文举例：一行 3 个字符就别开 100 字节）——`realloc` 官方提示可用；必须支持从 stdin 读，所以不许用 seek / rewind / reopen 这类操作；本函数把 `num_snakes` 置 0、`snakes` 置 NULL（Task 6 才填）。\n\n官方原文：*Your implementation must support reading in from stdin and any other streams, so please do not use anything that does not support stdin.* 与 *Your implementation should be memory-efficient and should not allocate significantly more memory than necessary to store the board.*\n\n站内判题跑官方单元测试 `test_read_line`、`test_load_board`。",
+   "statementEn": "Implement read_line (heap-allocate each line, NULL on fgets error or EOF) and load_board (read the whole board with fgets, per-row allocation via realloc, works from stdin) in game.c; set num_snakes = 0 and snakes = NULL here. Judged by the official test_read_line and test_load_board.",
+   "hints": [
+    "read_line 的经典套路：开一个小缓冲（比如 64 字节），循环 `fgets(buf, sizeof buf, file)`，把读到的部分 realloc 拼进堆字符串，直到发现换行符或 fgets 返回 NULL。",
+    "换行判断用 `strchr(buf, '\\n')`；一个字符都没读到且 fgets 返回 NULL → 返回 NULL；每次 realloc 后记得自己补上 '\\0'。",
+    "load_board：循环调 read_line 收行指针，把它们存进一个不断 realloc 的 `char **`；非 EOF 的 NULL 视为出错、返回 NULL；最后把行数组 realloc 到实际行数、填 num_rows，malloc 并填好 game_t 再返回。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 5 讲：C 的内存管理",
+     "href": "/courses/cs61c/learn/lec05"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  },
+  {
+   "id": "initialize-snakes",
+   "title": "Task 6：find_head 与 initialize_snakes",
+   "titleEn": "Task 6: initialize_snakes",
+   "statement": "实现 `game.c` 里 Task 6 的两个函数：\n\n- `find_head(game, snum)`：该蛇的 tail_row / tail_col 已填好，从蛇尾出发沿身体**追踪**到蛇头，把 head_row / head_col 填进结构体（蛇身不会交叉，追到 WASD 字符即蛇头）；\n- `initialize_snakes(game)`：扫整张棋盘找蛇，按**蛇尾（wasd 字符）在文件中出现的顺序**（先上后下、每行内从左到右）给蛇编号，malloc snakes 数组，逐条 find_head，live 全为 true，返回填好的 game。\n\n官方原文：*Each snake on the board is numbered depending on the position of its tail, in the order that the tails appear in the file (going from top-to-bottom, then left-to-right). Once the snakes are numbered from their initial positions, the numbering of the snakes does not change throughout the game.*\n\n站内判题跑官方单元测试 `test_find_head`、`test_initialize_snakes`。",
+   "statementEn": "Implement find_head (trace the snake from its tail to its head, filling head_row/head_col) and initialize_snakes (number snakes by tail position top-to-bottom then left-to-right, malloc the array, all live) in game.c. Judged by the official test_find_head and test_initialize_snakes.",
+   "hints": [
+    "find_head：从 (tail_row, tail_col) 出发，看当前格字符用 get_next_row / get_next_col 算下一格（`d` 尾指向右边、`s` 尾指向下面……），一路走到当前字符是 WASD（is_head）为止，那格就是头。",
+    "initialize_snakes 先扫一遍数 is_tail 的个数得 num_snakes、malloc 数组；再扫第二遍，每遇到一个蛇尾就按扫描顺序记下它——扫描顺序天然就是官方的编号顺序。",
+    "每条蛇填完 tail 坐标后调 find_head 补头坐标、live = true；开局没有死蛇（官方保证 all snakes start out alive），`x` 只会在游戏运行后出现。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 4 讲：C 语言入门：指针、数组、字符串",
+     "href": "/courses/cs61c/learn/lec04"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  },
+  {
+   "id": "main-snake",
+   "title": "Task 7：snake.c 的 main",
+   "titleEn": "Task 7: main",
+   "statement": "用前面所有函数把 `snake.c` 的空缺填完：完整程序用 `-i 输入文件` 读入棋盘，让所有蛇走**一个**时间步，把结果用 `-o 输出文件` 写出去；支持 `--stdin` 从标准输入读棋盘；输入文件不存在时以退出码 -1 结束。\n\n官方原文：*Each time the snake.c program is run, the board will be updated by one time step.* 与 *To test your full implementation, run make run-integration-tests.*\n\n站内判题跑官方 21 个集成测试（`tests/01-simple` 到 `tests/21-bigL`：把 `NN-…-in.snk` 喂给你的程序、逐字节比对输出与 `NN-…-ref.snk`），含 `--stdin` 模式和输入文件不存在的用例。",
+   "statementEn": "Fill in the blanks in snake.c: load the board (from -i or --stdin), run update_game once with the provided add_food, write the resulting board out with -o, and exit with code -1 when the input file does not exist. Judged by the 21 official integration tests.",
+   "hints": [
+    "snake.c 官方骨架已把参数解析和 TODO 标好：在对应位置接上 load_board、initialize_snakes、update_game、print_board；add_food 官方已在骨架提供。",
+    "输入文件打不开（fopen 返回 NULL）就以退出码 -1 结束——官方有专门的 nonexistent-input-file 测试。",
+    "`--stdin` 模式把 stdin 当 load_board 的入参，输出统一走 print_board(game, fp)；程序结尾记得 free_game 把内存还干净。"
+   ],
+   "knowledge": [
+    {
+     "label": "讨论课 2：C 语言与内存管理",
+     "href": "/courses/cs61c/learn/disc02"
+    },
+    {
+     "label": "项目 1：snek",
+     "href": "/courses/cs61c/learn/proj1"
+    }
+   ]
+  }
+ ]
+}

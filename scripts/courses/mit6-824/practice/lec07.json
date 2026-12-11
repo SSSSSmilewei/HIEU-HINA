@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q1",
+  "title": "InstallSnapshot 与状态机「倒退」",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "Raft 论文 Figure 13 的 InstallSnapshot RPC 处理器第 8 步会用收到的快照重置状态机。那么：收到一个 InstallSnapshot RPC，有没有可能让状态机「时光倒流」——也就是重置后的状态机反映的已执行操作反而比之前更少？\n\n改编自官方思考题：*Could a received InstallSnapshot RPC cause the state machine to go backwards in time? That is, could step 8 in Figure 13 cause the state machine to be reset so that it reflects fewer executed operations? If yes, explain how this could happen. If no, explain why it can't happen.*",
+  "options": [
+   "会。网络可能乱序：覆盖 index 100 的旧快照可能比覆盖 index 110 的新快照晚到，第 8 步会无条件把状态机重置回旧快照，已执行的操作就丢了。",
+   "不会。InstallSnapshot 是原子且幂等的，重发、重放多少次都安全，所以状态机不可能倒退。",
+   "不会。快照只覆盖已提交条目；若追随者日志在快照点之后还有条目，Figure 13 第 6 步只截断被快照覆盖的前缀、保留其余条目；对追随者已领先于快照的乱序旧快照，正确的处理是直接忽略。",
+   "会。第 6 步总是无条件丢弃追随者的全部日志再载入快照，所以只要快照落后于追随者已应用的状态，状态机就会倒退。"
+  ],
+  "answer": 2,
+  "explain": "官方思考题的答案是否定的，关键有三点。（1）领导人只在追随者日志落后于自己日志起点时才发快照，快照覆盖的条目都已提交（在多数派日志上），把它们装进状态机不会丢任何已提交的操作。（2）如果追随者的日志在 lastIncludedIndex 之后还有条目，Figure 13 第 6 步只删掉被快照覆盖的前缀、保留后面的条目，这些条目之后会被重新应用，状态会追回来。（3）官方 FAQ 指出网络与 RPC 可能乱序（先收到 index 110 的快照、后收到 index 100 的），所以接收方必须拒绝过期的旧快照——论文 Figure 13 没把这个检查写明，FAQ 明确说 Lab 3C 里必须加（例如 lastIncludedIndex 小于自己的 commitIndex 就直接返回；如果接收方已经领先于收到的快照，忽略它就是正确的）。选项 1 混淆了「原子/幂等」与「不丢已执行操作」：原子性只保证安装过程不出现半吊子状态，不回答快照是否可能过期。选项 0 和 3 各错一半：乱序场景确实存在，但正因如此才必须忽略过期快照；第 6 步也不是「总是无条件丢弃全部日志」。"
+ },
+ {
+  "id": "q2",
+  "title": "新任期的 no-op 条目",
+  "origin": "official",
+  "type": "choice",
+  "prompt": "Raft 论文第 8 节提到，领导人任期一开始应当先往日志里提交一条空白（no-op）条目。为什么需要这一步？\n\n改编自官方论文阅读 FAQ：*In Section 8, why does a new leader need to commit a no-op entry at the start of its term?*",
+  "options": [
+   "为了通知所有客户端领导人已经更换，让客户端改连新领导人。",
+   "因为按 Figure 8 的情形，新领导人无法判断自己日志里「上一任期」的末尾条目是否已提交；只有在**本任期**成功提交一条新条目后，才能断定它之前的所有条目都已提交，no-op 是代价最小的探测条目。",
+   "为了防止同一任期选出两个领导人，重申选举安全。",
+   "因为状态机必须先执行过至少一条命令才能开始服务。"
+  ],
+  "answer": 1,
+  "explain": "官方 FAQ 的解释：在 Figure 8 的情形里，S1 当选后无法知道自己日志末尾那条任期 2 的条目是否已提交——如果 S1 立刻崩溃、S5 接着当选，S5 会强制所有服务器（包括 S1）的日志与自己一致，而 S5 的日志里没有那条条目。但如果 S1 在自己的任期（任期 4）里提交了一条新条目，情况就变了：见过这条新条目的服务器会改写自己的日志来匹配；没见过的服务器按 Figure 2 的选举限制（Election Restriction）也赢不了下一场选举。于是一旦本任期有提交，领导人就能断定日志里位于它之前的所有条目都已提交。第 8 节末尾把这个结论用在只读操作上：新领导人不知道日志末尾的 put 是否已提交（该不该直接从键值表应答？），所以先提交一条 no-op；提交成功，就说明此前的条目全部安全。选项 0、2、3 与论文机制无关。"
+ },
+ {
+  "id": "q3",
+  "title": "哪些状态必须持久化",
+  "origin": "review",
+  "type": "choice",
+  "prompt": "自编理解检查：服务器崩溃重启后要想安全地重新入群，按论文 Figure 2 的划分，下面哪组是**必须**写进非易失存储的持久状态？为什么？",
+  "options": [
+   "commitIndex、lastApplied、nextIndex[]/matchIndex[]——这些记录「执行到哪儿了」，丢了状态机就乱了。",
+   "只有 log[]——currentTerm 和 votedFor 重启后都能从日志重新推导出来。",
+   "只有 currentTerm——只要任期号不乱，日志和选票都能靠同步追回来。",
+   "log[]、currentTerm、votedFor——日志保证已提交条目不丢；votedFor 防止同一任期投两票选出两个领导人；currentTerm 防止跟随被顶替的旧领导人、防止参加过时选举。"
+  ],
+  "answer": 3,
+  "explain": "Figure 2 把 Raft 状态分成持久（`log[]`、`currentTerm`、`votedFor`）与易失（`commitIndex`、`lastApplied`、`nextIndex[]`/`matchIndex[]`）两组，本讲讲义逐条解释了「为什么是 log[] / votedFor / currentTerm」：已提交条目在多数派日志上，重启丢了它，选举限制就保证不了新领导人拥有这些条目，等于丢已提交操作；votedFor 丢了，可能在同一任期先投 A 再投 B，选出双领导人；currentTerm 丢了，可能接受过期领导人的 AppendEntries、或参加过期选举。易失的那组丢了却能自愈：`lastApplied` 从 0 重新应用即可（应用是幂等的），`commitIndex` 会随日志匹配重新推进，`nextIndex[]`/`matchIndex[]` 是领导人重新初始化后就能收敛的进度估计。选项 1 说反了；选项 2、3 丢掉了防双投和防跟错人的关键状态。"
+ }
+]

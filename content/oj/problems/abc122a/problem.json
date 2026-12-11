@@ -1,0 +1,80 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc122a",
+  "title": "Double Helix",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc122/tasks/abc122_a",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\nAtCoder 星上存在四种碱基，分别为 `A`、`C`、`G`、`T`，其中 `A` 与 `T` 配对，`C` 与 `G` 配对。\n\n给定一个字符 $b$，其取值为 `A`、`C`、`G`、`T` 中的一个。请编写一个程序，输出与碱基 $b$ 配对的碱基所对应的字符。\n\n### 输入格式\n\n输入从标准输入中给出，格式如下：\n\n> $b$\n\n### 输出格式\n\n请输出与碱基 $b$ 配对的碱基所对应的字符。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nA\n\n输出：\nT\n```\n\n**样例 2**\n\n```text\n输入：\nG\n\n输出：\nC\n```\n\n### 说明/提示\n\n## 限制\n\n- $b$ 是 `A`、`C`、`G`、`T` 中的一个字符。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "G",
+        "output": "C",
+        "hidden": false
+      },
+      {
+        "input": "A",
+        "output": "T",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "On the Planet AtCoder, there are four types of bases: `A`, `C`, `G` and `T`. `A` bonds with `T`, and `C` bonds with `G`.\n\nYou are given a letter b as input, which is `A`, `C`, `G` or `T`. Write a program that prints the letter representing the base that bonds with the base b.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nb\n\n### Output\n\nPrint the letter representing the base that bonds with the base b.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nA\n\nOutput:\nT\n```\n\n**Example 2**\n\n```text\nInput:\nG\n\nOutput:\nC\n```\n\n### Note\n\n## Constraints\n\n* b is one of the letters `A`, `C`, `G` and `T`.\n"
+}

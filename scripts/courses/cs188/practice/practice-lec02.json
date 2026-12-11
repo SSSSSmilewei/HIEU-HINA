@@ -1,0 +1,100 @@
+{
+ "lec02": [
+  {
+   "id": "lec02-1",
+   "type": "choice",
+   "title": "最小状态空间（官方）",
+   "prompt": "改编自官方讨论课 1 第 3 题「Pacfriends Unite」。M×N 网格上有 **G 只不会动的**幽灵；只有一只吃豆人（P=1），每步向上下左右移动一格并踩死所在格的幽灵，每步代价 1，目标是踩光所有幽灵。最小的状态空间表示需要几个状态？",
+   "options": [
+    "MN",
+    "MN·G",
+    "MN·2^G",
+    "(MN)^(G+1)",
+    "2^(MN)"
+   ],
+   "answer": 2,
+   "explain": "要记录的是：吃豆人在哪个格子（MN 种）× 每只幽灵在与不在（2^G 种）。幽灵不会动，所以不用记它们的位置，这就把 (MN)^(G+1) 之类排除掉了。答案 MN·2^G。",
+   "origin": "official"
+  },
+  {
+   "id": "lec02-2",
+   "type": "choice",
+   "title": "开车智能体的状态空间（官方）",
+   "prompt": "改编自官方讨论课 1 第 2 题。M×N 网格上的汽车智能体：每个状态要记「位置、朝向（N/S/E/W 四种）、速度」，速度只能取 0 到最大速度 V_max 之间的整数。状态空间的大小是？",
+   "options": [
+    "4MN",
+    "4MN·V_max",
+    "4MN·(V_max+1)",
+    "2MN·(V_max+1)",
+    "4MN·(V_max−1)"
+   ],
+   "answer": 2,
+   "explain": "状态 =（位置，朝向，速度）：MN × 4 × (V_max+1)。速度的合法取值是 {0, 1, …, V_max}，共 V_max+1 个——别把 0 漏掉（停车也是一个速度）。",
+   "origin": "official"
+  },
+  {
+   "id": "lec02-3",
+   "type": "choice",
+   "title": "UCS 扩展顺序（官方改编）",
+   "prompt": "无向图（边上数字是代价），起点 **S**，目标 **G**：\n\n```\nS—A  2      S—B  3      S—D  5\nA—C  2      B—D  1      C—D  3\nC—G  5      D—G  2\n```\n\n按**图搜索**运行（每个状态只扩展一次）；出现平局时，按字母顺序靠前的状态先扩展。\n\n（图为自拟，题式改编自官方讨论课 1 第 1 题。）一致代价搜索的**节点扩展顺序**是？",
+   "options": [
+    "S → A → B → D → C → G",
+    "S → A → B → C → D → G",
+    "S → A → C → D → B → G",
+    "S → A → B → D → G"
+   ],
+   "answer": 1,
+   "explain": "UCS 按路径代价 g 出队：出队 S(0) 后压入 A(2)、B(3)、D(5)；出队 A(2) 压入 C(4)；出队 B(3) 压入 D(4)。C 与 D 的 g 都是 4，平局按字母序 **C 先扩展**，再 D，最后出队 G。顺序 S A B C D G，返回路径 S—B—D—G（代价 6）。对照：BFS 的顺序是 S A B D C G，DFS 的顺序是 S A C D B G——顺序不同正是因为「先扩展谁」的依据不同。",
+   "origin": "official"
+  },
+  {
+   "id": "lec02-4",
+   "type": "choice",
+   "title": "BFS 返回的路径（官方改编）",
+   "prompt": "无向图（边上数字是代价），起点 **S**，目标 **G**：\n\n```\nS—A  2      S—B  3      S—D  5\nA—C  2      B—D  1      C—D  3\nC—G  5      D—G  2\n```\n\n按**图搜索**运行（每个状态只扩展一次）；出现平局时，按字母顺序靠前的状态先扩展。\n\n（同为改编自官方讨论课 1 第 1 题的自拟图。）广度优先搜索**返回**的路径及其代价是？",
+   "options": [
+    "S—B—D—G，代价 6",
+    "S—D—G，代价 7",
+    "S—A—C—G，代价 9",
+    "S—A—C—D—G，代价 9"
+   ],
+   "answer": 1,
+   "explain": "BFS 完全不看代价，只按「最浅」找解：S 的邻居里 D 与 G 相邻，S—D—G 只有 2 条边，于是返回它，代价 7。可最优路径是 S—B—D—G（代价 6），UCS 才找得到。**只有当所有边代价相等时，BFS 才保证最优**——本图边代价不等，BFS 就翻车了。",
+   "origin": "official"
+  },
+  {
+   "id": "lec02-5",
+   "type": "code",
+   "lang": "python",
+   "title": "BFS 最短路",
+   "prompt": "把讲义 1.3.2 的 BFS 亲手写一遍。实现 `bfs_dist(n, edges, src, dst)`：`edges` 是无向边 `(u, v)` 的列表，返回从 `src` 到 `dst` 最少要经过**几条边**；走不到就返回 `-1`。\n\n判题脚手架会逐行读取输入里的函数调用、打印返回值（已附在起始代码末尾，不要改动）。",
+   "starter": "from collections import deque\n\ndef bfs_dist(n, edges, src, dst):\n    # edges 是无向边 (u, v) 的列表；返回 src 到 dst 最少经过几条边；走不到返回 -1\n    # 提示：用队列做广度优先，再维护一张「已到达」表——正是图搜索的 reached 集合\n    # 在这里写你的代码\n    pass\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {
+     "name": "绕一点的路",
+     "stdin": "bfs_dist(6, [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)], 0, 4)\n",
+     "stdout": "3\n"
+    },
+    {
+     "name": "走不到",
+     "stdin": "bfs_dist(6, [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)], 0, 5)\n",
+     "stdout": "-1\n"
+    },
+    {
+     "name": "一条链",
+     "stdin": "bfs_dist(4, [(0, 1), (1, 2), (2, 3)], 0, 3)\n",
+     "stdout": "3\n"
+    },
+    {
+     "name": "有环的图",
+     "stdin": "bfs_dist(3, [(0, 1), (1, 2), (2, 0)], 2, 0)\n",
+     "stdout": "1\n"
+    }
+   ],
+   "solution": "from collections import deque\n\ndef bfs_dist(n, edges, src, dst):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    dist = {src: 0}\n    q = deque([src])\n    while q:\n        u = q.popleft()\n        if u == dst:\n            return dist[u]\n        for v in adj[u]:\n            if v not in dist:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return -1\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "每个邻居**第一次**被访问时记 dist[v] = dist[u] + 1；同一节点别重复入队。",
+   "explain": "这就是 1.3.2 的 FIFO 队列版图搜索：先访问的一定不比后访问的深，所以第一次碰到 dst 时就是最短路。",
+   "origin": "review"
+  }
+ ]
+}

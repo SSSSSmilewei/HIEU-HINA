@@ -1,0 +1,208 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs149",
+  "id": "pa4-graphs-shared",
+  "title": "作业 4：图计算与共享内存（对应官方 PA4）",
+  "semester": "fa21",
+  "language": "zh",
+  "source": "https://gfxcourses.stanford.edu/cs149/fall21",
+  "license": "站内编程作业由海纳协会依据 Stanford CS149 Parallel Computing（Kayvon Fatahalian、Kunle Olukotun，gfxcourses.stanford.edu/cs149）官方作业主题自编改编；判题期望输出由站内参考解实跑得出。仅供本校师生内部非商业学习交流使用，不得对外转载。",
+  "item": "pa4-graphs-shared",
+  "repoDir": "pa/pa4",
+  "intro": "对应官方[作业 4 Big Graph Processing in OpenMP](https://gfxcourses.stanford.edu/cs149/fall21)：PageRank、并行 BFS，加一道 OpenMP ctest 题（判题沙箱实测 `-fopenmp` 可用）。图计算的关键是把「每轮一个同步屏障」做好：双缓冲、原子收集、层间 join。官方作业完整版（更大的图、性能门）见官方仓库 stanford-cs149/asst3。",
+  "problems": [
+    {
+      "id": "pagerank-parallel",
+      "title": "第 8 题：多线程 PageRank 迭代",
+      "titleEn": "Task 8: Multi-Threaded PageRank Iterations",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "medium",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "实现 $K$ 轮迭代的 **PageRank**（对应官方作业 4 的图计算主题；第 11 讲的图处理框架思想）：\n\n$$\\mathit{rank}^{(k+1)}[v] = \\frac{1-d}{V} + d \\sum_{u \\to v} \\frac{\\mathit{rank}^{(k)}[u]}{\\mathit{outdeg}[u]}$$\n\n初始 $\\mathit{rank}^{(0)}[v] = 1/V$；输入保证每个顶点出度至少为 1（无悬空点）。自环、重边都不影响公式（重边按出现次数计）。\n\n**要求**：每一轮把顶点区间划分给多个线程并行更新（读旧数组、写新数组，双缓冲），轮与轮之间 join 同步——顺序错、同步漏都会算出不同的数。\n\n**输入**：第 1 行 4 个整数/浮点 $V\\ E\\ K\\ d$；接下来 $E$ 行每行 $u\\ v$（有向边 $u \\to v$）。\n\n**输出**：一行 $V$ 个数（6 位小数），为最终排名。判题按 $10^{-4}$ 容差比较。",
+      "statementEn": "Implement $K$ iterations of **PageRank** (the graph-processing theme of official Assignment 4, with the mindset of Lecture 11's graph frameworks):\n\n$$\\mathit{rank}^{(k+1)}[v] = \\frac{1-d}{V} + d \\sum_{u \\to v} \\frac{\\mathit{rank}^{(k)}[u]}{\\mathit{outdeg}[u]}$$\n\nStart from $\\mathit{rank}^{(0)}[v] = 1/V$. The input guarantees every vertex has out-degree at least 1 (no dangling nodes). Self-loops and multi-edges are fine (multi-edges count each occurrence).\n\n**Requirements**: each iteration partitions the vertices across threads, which read the old array and write the new one (double buffering); join between iterations. Wrong ordering or missing barriers change the numbers.\n\n**Input**: line 1 has $V\\ E\\ K\\ d$; then $E$ lines, each $u\\ v$ (directed edge $u \\to v$).\n\n**Output**: one line of $V$ numbers (6 decimals), the final ranks. Compared with a tolerance of $10^{-4}$.",
+      "editable": [
+        "pagerank-parallel.cpp"
+      ],
+      "focus": {
+        "file": "pagerank-parallel.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5 6 3 0.85\n0 1\n0 2\n1 2\n2 3\n3 0\n4 0\n",
+            "output": "0.286913 0.125838 0.285000 0.272250 0.030000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "建图时存两条信息：每个顶点的入边列表 u（给 v 用）和每个顶点的出度。",
+        "双缓冲：new_rank 在一轮内只写、rank 只读；join 之后 swap，绝不能边读边写同一个数组。",
+        "d 的输入是浮点（如 0.85）；用 double 计算，输出 %.6f。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 11 讲：缓存一致性（讲义）",
+          "href": "/courses/cs149/learn/lec11"
+        }
+      ],
+      "tags": [
+        "PageRank",
+        "图计算",
+        "双缓冲"
+      ]
+    },
+    {
+      "id": "bfs-frontier",
+      "title": "第 9 题：并行分层 BFS",
+      "titleEn": "Task 9: Parallel Frontier-Based BFS",
+      "kind": "function",
+      "languages": [
+        "cpp"
+      ],
+      "difficulty": "hard",
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "statement": "实现**按层（frontier）并行扩张的 BFS**（第 11 讲图处理 + 第 4 讲同步）：无向图从源点 $S$ 出发分层。每轮把当前 frontier 的顶点分配给多个线程：对 frontier 里的每个 $u$，检查其全部邻居 $w$，用**原子比较交换**把 $\\mathit{level}[w]$ 从 $-1$ 改成当前层 $+1$，成功者把 $w$ 收进下一层（各线程先收集到本地缓冲，再合并）。层与层之间 join 同步。\n\n**输入**：第 1 行 3 个整数 $V\\ E\\ S$；接下来 $E$ 行每行 $u\\ v$（无向边，$u \\ne v$）。\n\n**输出**：第一行 $V$ 个整数（各顶点的层号，源点为 0，不可达为 $-1$）；随后每层一行 `level L C`（第 $L$ 层的顶点数，$L$ 从 0 起，到最深一层为止）。",
+      "statementEn": "Implement **frontier-based parallel BFS** (Lecture 11 graph processing + Lecture 4 synchronization): level-order BFS on an undirected graph from source $S$. Each round hands the current frontier's vertices to multiple threads: for every $u$ in the frontier, inspect all neighbors $w$ and use an **atomic compare-and-swap** to flip $\\mathit{level}[w]$ from $-1$ to the current level $+1$; the winner collects $w$ into the next frontier (threads gather into thread-local buffers, then merge). Join between levels.\n\n**Input**: line 1 has 3 integers $V\\ E\\ S$; then $E$ lines, each $u\\ v$ (undirected edge, $u \\ne v$).\n\n**Output**: line 1 has $V$ integers (each vertex's level; the source is 0, unreachable is $-1$); then one line per level `level L C` (the number of vertices at level $L$, from 0 up to the deepest level).",
+      "editable": [
+        "bfs-frontier.cpp"
+      ],
+      "focus": {
+        "file": "bfs-frontier.cpp"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6 6 0\n0 1\n0 2\n1 3\n2 3\n3 4\n5 5\n",
+            "output": "0 1 1 2 3 -1\nlevel 0 1\nlevel 1 2\nlevel 2 1\nlevel 3 1\nlevel 4 0\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 0.0001
+        }
+      },
+      "hints": [
+        "CAS 保证每层每个顶点只被收一次；不加原子就同层重复或漏收，下一层就错了。",
+        "线程本地 std::vector 收集再合并，避免对共享队列的锁竞争（这题的输出对层内顺序不敏感，判题排序后比较）。",
+        "输出第一行本身要求全部顶点的 level，即便不可达也要 -1；每层计数行到最深一层为止。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 4 讲：并行编程基础（讲义）",
+          "href": "/courses/cs149/learn/lec04"
+        },
+        {
+          "label": "第 11 讲：缓存一致性（讲义）",
+          "href": "/courses/cs149/learn/lec11"
+        }
+      ],
+      "tags": [
+        "BFS",
+        "frontier",
+        "原子操作"
+      ]
+    },
+    {
+      "id": "openmp-mandelbrot",
+      "title": "第 10 题：OpenMP 并行渲染 Mandelbrot（C 语言）",
+      "titleEn": "Task 10: OpenMP-Parallel Mandelbrot (in C)",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "statement": "用 **OpenMP** 把 Mandelbrot 渲染并行化（对应官方作业 4 的 OpenMP 主题；判题沙箱实测支持 `-fopenmp`）。本题为 C 语言：`openmp-mandelbrot.c` 里已有串行版 `render_serial`，你要实现 `render_parallel`——**必须**用 `#pragma omp parallel for` 组织并行（调度方式自选），并保证结果与串行版逐像素一致。\n\n约定（与第 1 题相同）：\n\n像素 $(r, c)$（第 $r$ 行第 $c$ 列，从 0 开始）对应复数 $c_0 = -2.5 + 3.5c/W$、$c_1 = -1.0 + 2.0r/H$。从 $z = 0$ 起迭代 $z \\leftarrow z^2 + (c_0 + j c_1)$，迭代计数 $t$ 从 0 开始，只要 $t < \\mathit{max\\_iter}$ 且 $|z|^2 \\le 4$ 就再迭代一次；该像素的值就是最终的 $t$。\n\n判题驱动（只读文件 `test_mandelbrot_omp.c`）自带几组尺寸/线程数，用串行输出对照你的并行输出，全部一致时打印 `ALL TESTS PASSED`。\n\n**输入**：无（驱动自含测试配置）。\n\n**输出**：`ALL TESTS PASSED`（驱动要求你的并行结果与串行完全一致）。",
+      "statementEn": "Parallelize the Mandelbrot renderer with **OpenMP** (the OpenMP theme of official Assignment 4; the judging sandbox is verified to support `-fopenmp`). This task is in C: `openmp-mandelbrot.c` already contains the serial `render_serial`; you implement `render_parallel` — you **must** structure the parallelism with `#pragma omp parallel for` (scheduling scheme up to you), and the result must match the serial version pixel-for-pixel.\n\nConventions (same as Task 1):\n\nPixel $(r, c)$ (row $r$, column $c$, both 0-based) maps to the complex number $c_0 = -2.5 + 3.5c/W$, $c_1 = -1.0 + 2.0r/H$. Starting from $z = 0$, iterate $z \\leftarrow z^2 + (c_0 + j c_1)$; the iteration count $t$ starts at 0 and increments as long as $t < \\mathit{max\\_iter}$ and $|z|^2 \\le 4$. The pixel's value is the final $t$.\n\nThe read-only driver `test_mandelbrot_omp.c` carries several size/thread configurations, checks your parallel output against its serial reference, and prints `ALL TESTS PASSED` when everything matches.\n\n**Input**: none (the driver is self-contained).\n\n**Output**: `ALL TESTS PASSED` (the driver demands exact agreement with the serial version).",
+      "editable": [
+        "openmp-mandelbrot.c"
+      ],
+      "focus": {
+        "file": "openmp-mandelbrot.c"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "test_mandelbrot_omp.c"
+        ],
+        "cflags": [
+          "-fopenmp",
+          "-std=c11"
+        ],
+        "cases": [
+          {
+            "input": "",
+            "output": "ALL TESTS PASSED\n",
+            "hidden": false,
+            "args": []
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true,
+            "args": []
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true,
+            "args": []
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "#pragma omp parallel for 放在最外层 for 上即可；行间无依赖，不需要任何原子操作。",
+        "omp_set_num_threads(n) 或 pragma 的 num_threads 子句控制线程数；schedule(dynamic) 在负载不均时更好。",
+        "别在并行区里做输出/计时；确保 out 数组的每个下标只被一个线程写。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 14 讲：异构并行与领域专用语言（讲义）",
+          "href": "/courses/cs149/learn/lec14"
+        }
+      ],
+      "tags": [
+        "OpenMP",
+        "Mandelbrot",
+        "SIMD"
+      ]
+    }
+  ]
+}

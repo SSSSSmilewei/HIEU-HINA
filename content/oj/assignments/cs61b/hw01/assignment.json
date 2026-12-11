@@ -1,0 +1,95 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61b",
+ "id": "hw01",
+ "title": "作业 1：算术练习",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://sp26.datastructur.es/homeworks/hw01",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61B 课程组（2026 春季，Berkeley-CS61B/skeleton-sp26），仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "hw01",
+ "repoDir": "hw/hw01",
+ "intro": "这是第一份 Java 作业，也是第一次用站内作业台：左边是题目，右边是编辑器，改完点「提交」，官方测试会一个方法一个方法地判给你看。\n\n官方 sp26 的作业 1 本来是环境配置（装 git、IntelliJ、Java），站内环境是现成的，这部分跳过；作业里的编程内容是修好 `Arithmetic.java` 的 `sum`。官方测试 `ArithmeticTest` 有两个测试方法，站内按官方题拆成两道：`product` 是官方写好的示范（读代码 + 第一次提交），`sum` 才是要动手改的。\n\n想在自己电脑上配本地环境（git、IntelliJ）再看官方原文。",
+ "problems": [
+  {
+   "id": "product",
+   "title": "product：官方示范",
+   "titleEn": "Arithmetic.product (worked example)",
+   "statement": "官方骨架 `src/Arithmetic.java` 里，`product` 已经**写对了**——它是这道作业的示范，不用改。\n\n这道题的任务是：\n\n1. 读一遍 `product` 的实现和官方测试 `ArithmeticTest.testProduct`（4 条断言，含负数和 0 的用例）；\n2. 什么都不改，直接点「提交」，看官方测试怎么一个用例一个用例地判。\n\n这也是第一次走通「打开作业台 → 提交 → 看结果」的流程。",
+   "statementEn": "In the official skeleton `src/Arithmetic.java`, `product` is **already written correctly** — it is the worked example for this assignment and needs no changes.\n\nYour task in this problem:\n\n1. Read the implementation of `product` and the official test `ArithmeticTest.testProduct` (4 assertions, including negative and zero cases);\n2. Without changing anything, click \"Submit\" and watch how the official test judges one case at a time.\n\nThis is also the first time you complete the flow of \"open the assignment workbench → submit → read the result\".",
+   "editable": [
+    "src/Arithmetic.java"
+   ],
+   "focus": {
+    "file": "src/Arithmetic.java",
+    "symbol": "product"
+   },
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "ArithmeticTest#testProduct"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "这道题不用写代码。点开右边的 tests/ArithmeticTest.java，看 testProduct 验证了哪些输入（正数、负数、0）。",
+    "提交后结果区会列出官方测试的每个用例；全过（AC）就完成了这道题。",
+    "唯一会判错的情况：把本来就对的 product 改坏了。改坏了就还原成 `return a * b;`。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    },
+    {
+     "label": "第 4 讲：测试",
+     "href": "/courses/cs61b/learn/lec04"
+    }
+   ],
+   "languages": [
+    "java"
+   ],
+   "kind": "function"
+  },
+  {
+   "id": "sum",
+   "title": "sum：修好故意的 bug",
+   "titleEn": "Arithmetic.sum (fix the bug)",
+   "statement": "官方骨架 `src/Arithmetic.java` 里，`sum` 是**故意写错的**（现在返回的是乘积）。把 `sum` 修对，让官方测试 `ArithmeticTest.testSum` 全部通过：\n\n- `sum(int a, int b)` 要返回两个整数的**和**，对零和负数都要成立（官方测试里有负数用例）。\n\n文件里官方自带的 `main`（从标准输入读两个数再打印）不用动；`product` 也不用改（它在上一道题里已经判过）。\n\n官方原文：*Edit the code in Arithmetic.java so that the tests pass.*",
+   "statementEn": "In the official skeleton `src/Arithmetic.java`, `sum` is **deliberately written wrong** (it currently returns the product). Fix `sum` so that the official test `ArithmeticTest.testSum` passes in full:\n\n- `sum(int a, int b)` must return the **sum** of the two integers, and it must hold for zero and negative numbers too (the official test has negative cases).\n\nThe official `main` in the file (which reads two numbers from standard input and prints them) needs no change; neither does `product` (it was already judged in the previous problem).\n\nOfficial text: *Edit the code in Arithmetic.java so that the tests pass.*",
+   "editable": [
+    "src/Arithmetic.java"
+   ],
+   "focus": {
+    "file": "src/Arithmetic.java",
+    "symbol": "sum"
+   },
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "ArithmeticTest#testSum"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "先读官方测试 testSum 的 5 条断言：5+6、5+(-6)、0+(-6)、6+(-6)、(-5)+(-5)——负数也要对。",
+    "现在 `return a * b;` 才错；加法用什么运算符？",
+    "改成 `return a + b;` 后提交，5 条断言全过。别动 product 和 main。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    },
+    {
+     "label": "第 4 讲：测试",
+     "href": "/courses/cs61b/learn/lec04"
+    }
+   ],
+   "languages": [
+    "java"
+   ],
+   "kind": "function"
+  }
+ ]
+}

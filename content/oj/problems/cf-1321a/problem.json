@@ -1,0 +1,228 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1321a",
+  "title": "Contest for Robots",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1321/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPolycarp 正在为机器人准备第一场编程竞赛。比赛共有 $n$ 道题目，许多机器人将参与比赛。每个机器人解决第 $i$ 道题目可以获得 $p_i$ 分，每个机器人的总分为它解决的所有题目的 $p_i$ 之和。对于每道题目，$p_i$ 是一个不小于 $1$ 的整数。\n\n有两家专门生产解题机器人的公司，“Robo-Coder Inc.” 和 “BionicSolver Industries”，也将各自派出一台机器人参赛。Polycarp 了解这两家公司生产的机器人各自的优缺点，因此他确切知道每台机器人在比赛中能否解决每道题目。基于这些信息，他可以预测比赛结果，甚至操控结果。\n\n出于某些原因（绝对不是因为贿赂），Polycarp 希望 “Robo-Coder Inc.” 的机器人在比赛中得分严格高于 “BionicSolver Industries” 的机器人。Polycarp 想要设置 $p_i$ 的值，使得 “Robo-Coder Inc.” 的机器人得分严格高于 “BionicSolver Industries” 的机器人。然而，如果 $p_i$ 的值过大，可能会引起怀疑，因此 Polycarp 希望最小化所有题目中 $p_i$ 的最大值。你能帮 Polycarp 求出最小可能的分值上界吗？\n\n### 输入格式\n\n第一行包含一个整数 $n$（$1 \\le n \\le 100$），表示题目数量。\n\n第二行包含 $n$ 个整数 $r_1, r_2, \\ldots, r_n$（$0 \\le r_i \\le 1$）。$r_i = 1$ 表示 “Robo-Coder Inc.” 的机器人能解决第 $i$ 道题目，$r_i = 0$ 表示不能。\n\n第三行包含 $n$ 个整数 $b_1, b_2, \\ldots, b_n$（$0 \\le b_i \\le 1$）。$b_i = 1$ 表示 “BionicSolver Industries” 的机器人能解决第 $i$ 道题目，$b_i = 0$ 表示不能。\n\n### 输出格式\n\n如果无论如何分配分值，“Robo-Coder Inc.” 的机器人都无法得分严格高于 “BionicSolver Industries” 的机器人，输出一个整数 $-1$。\n\n否则，输出所有题目分值 $p_i$ 的最小可能最大值 $\\max\\limits_{i=1}^{n} p_i$，使得 “Robo-Coder Inc.” 的机器人得分严格高于 “BionicSolver Industries” 的机器人。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\n1 1 1 0 0\n0 1 1 1 1\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n3\n0 0 0\n0 0 0\n\n输出：\n-1\n```\n\n**样例 3**\n\n```text\n输入：\n4\n1 1 1 1\n1 1 1 1\n\n输出：\n-1\n```\n\n**样例 4**\n\n```text\n输入：\n9\n1 0 0 0 0 0 0 0 1\n0 1 1 0 1 1 1 1 0\n\n输出：\n4\n```\n\n### 说明/提示\n\n在第一个样例中，一种可行的分值分配为 $p = [3, 1, 3, 1, 1]$。此时 “Robo-Coder” 得到 $7$ 分，“BionicSolver” 得到 $6$ 分。\n\n在第二个样例中，两台机器人都得 $0$ 分，分值分配无关紧要。\n\n在第三个样例中，两台机器人都能解决所有题目，因此得分总是相等。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\n1 1 1 0 0\n0 1 1 1 1",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "3\n0 0 0\n0 0 0",
+        "output": "-1",
+        "hidden": false
+      },
+      {
+        "input": "4\n1 1 1 1\n1 1 1 1",
+        "output": "-1",
+        "hidden": false
+      },
+      {
+        "input": "9\n1 0 0 0 0 0 0 0 1\n0 1 1 0 1 1 1 1 0",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy"
+  ],
+  "statementEn": "Polycarp is preparing the first programming contest for robots. There are $n$ problems in it, and a lot of robots are going to participate in it. Each robot solving the problem $i$ gets $p_i$ points, and the score of each robot in the competition is calculated as the sum of $p_i$ over all problems $i$ solved by it. For each problem, $p_i$ is an integer not less than $1$.\n\nTwo corporations specializing in problem-solving robot manufacturing, \"Robo-Coder Inc.\" and \"BionicSolver Industries\", are going to register two robots (one for each corporation) for participation as well. Polycarp knows the advantages and flaws of robots produced by these companies, so, for each problem, he knows precisely whether each robot will solve it during the competition. Knowing this, he can try predicting the results — or manipulating them.\n\nFor some reason (which absolutely cannot involve bribing), Polycarp wants the \"Robo-Coder Inc.\" robot to outperform the \"BionicSolver Industries\" robot in the competition. Polycarp wants to set the values of $p_i$ in such a way that the \"Robo-Coder Inc.\" robot gets strictly more points than the \"BionicSolver Industries\" robot. However, if the values of $p_i$ will be large, it may look very suspicious — so Polycarp wants to minimize the maximum value of $p_i$ over all problems. Can you help Polycarp to determine the minimum possible upper bound on the number of points given for solving the problems?\n\n### Input\n\nThe first line contains one integer $n$ ($1 \\le n \\le 100$) — the number of problems.\n\nThe second line contains $n$ integers $r_1$, $r_2$, ..., $r_n$ ($0 \\le r_i \\le 1$). $r_i = 1$ means that the \"Robo-Coder Inc.\" robot will solve the $i$-th problem, $r_i = 0$ means that it won't solve the $i$-th problem.\n\nThe third line contains $n$ integers $b_1$, $b_2$, ..., $b_n$ ($0 \\le b_i \\le 1$). $b_i = 1$ means that the \"BionicSolver Industries\" robot will solve the $i$-th problem, $b_i = 0$ means that it won't solve the $i$-th problem.\n\n### Output\n\nIf \"Robo-Coder Inc.\" robot cannot outperform the \"BionicSolver Industries\" robot by any means, print one integer $-1$.\n\nOtherwise, print the minimum possible value of $\\max \\limits_{i = 1}^{n} p_i$, if all values of $p_i$ are set in such a way that the \"Robo-Coder Inc.\" robot gets strictly more points than the \"BionicSolver Industries\" robot.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n1 1 1 0 0\n0 1 1 1 1\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n3\n0 0 0\n0 0 0\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n4\n1 1 1 1\n1 1 1 1\n\nOutput:\n-1\n```\n\n**Example 4**\n\n```text\nInput:\n9\n1 0 0 0 0 0 0 0 1\n0 1 1 0 1 1 1 1 0\n\nOutput:\n4\n```\n\n### Note\n\nIn the first example, one of the valid score assignments is $p = [3, 1, 3, 1, 1]$. Then the \"Robo-Coder\" gets $7$ points, the \"BionicSolver\" — $6$ points.\n\nIn the second example, both robots get $0$ points, and the score distribution does not matter.\n\nIn the third example, both robots solve all problems, so their points are equal.\n"
+}

@@ -1,0 +1,184 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "6-006",
+  "id": "hw04",
+  "title": "作业 4：最短路实战（官方 Problem Set 5 + 6）",
+  "semester": "sp20",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+  "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+  "item": "hw04",
+  "repoDir": "assignment/hw04",
+  "intro": "改编自官方 Problem Set 5 的 `solve_tilt`（6.006 Tilt 倾斜迷宫：格局图上广度优先搜索）与 Problem Set 6 的 `johnson`（Johnson 全源最短路：Bellman-Ford 再赋权 + Dijkstra），对应[第 9 讲：广度优先搜索](/courses/6-006/learn/lec09)、[第 11 讲：加权最短路](/courses/6-006/learn/lec11)、[第 12 讲：Bellman-Ford 算法](/courses/6-006/learn/lec12)与[第 14 讲：全源最短路与 Johnson 算法](/courses/6-006/learn/lec14)。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "solve-tilt",
+      "title": "第 8 题：6.006 Tilt 倾斜迷宫（PS5）",
+      "titleEn": "Task 8: 6.006 Tilt (PS5)",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "6.006 Tilt 是在 $n \\times n$ 棋盘上玩的解谜游戏：格子是 `#`（固定障碍）、`o`（可滑动滑块）或 `.`（空）。一次「倾斜」把棋盘朝上、下、左、右之一方向倾倒，所有滑块在该方向上滑到撞上棋盘边缘、障碍或另一个滑块为止。给定初始棋盘 $B$ 与目标格 $t$，求把一个滑块送进目标格的**最少**移动次数；无解时函数应返回 `None`。\n\n判题按官方口径重放：驱动对你返回的移动序列逐个执行官方 `move()`，验证目标格是否出现滑块，并输出移动次数（移动序列必须是最短的；无解输出 $-1$）。改编自官方 Problem Set 5 第 5-6 题的 (c)(d) 部分（6.006 Tilt）。\n\n**输入**：第 1 行 $n$（$2 \\le n \\le 7$）；随后 $n$ 行棋盘，每行 $n$ 个字符；最后一行两个整数 $x_t\\ y_t$（列、行，从 0 起）。\n\n**输出**：最少移动次数；无解输出 $-1$。",
+      "statementEn": "6.006 Tilt is a puzzle on an $n \\times n$ board whose cells are `#` (fixed obstacles), `o` (movable sliders) or `.` (empty). A tilt move tips the board in one of the four cardinal directions, sliding every slider maximally in that direction until it hits the board edge, an obstacle, or another slider. Given a starting board $B$ and a target square $t$, find the **fewest** moves that bring a slider onto $t$; if impossible, the function should return `None`.\n\nThe judge replays per the official checker: the driver applies your returned move sequence with the official `move()` one by one, checks whether a slider occupies the target square, and prints the number of moves (the sequence must be shortest; unsolvable prints $-1$). Adapted from parts (c)(d) of Problem 5-6, official Problem Set 5 (6.006 Tilt).\n\n**Input**: line 1, $n$ ($2 \\le n \\le 7$); then $n$ board lines of $n$ characters; a final line with two integers $x_t\\ y_t$ (column, row, 0-indexed).\n\n**Output**: the fewest number of moves; $-1$ if unsolvable.",
+      "editable": [
+        "solve_tilt.py"
+      ],
+      "focus": {
+        "file": "solve_tilt.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5\n##...\n.o#..\n..o..\n.....\n###..\n4 3\n",
+            "output": "2\n",
+            "hidden": false
+          },
+          {
+            "input": "5\n.....\n..o.o\n...##\n..##.\n..#.#\n1 3\n",
+            "output": "4\n",
+            "hidden": false
+          },
+          {
+            "input": "5\n.....\n.....\n.##..\n#...o\n##.#o\n1 0\n",
+            "output": "6\n",
+            "hidden": false
+          },
+          {
+            "input": "5\no#...\n.#...\n.....\n.....\no.#..\n2 2\n",
+            "output": "7\n",
+            "hidden": false
+          },
+          {
+            "input": "7\n......#\n.....#.\n.....##\n.....##\n.ooo...\n###....\n###o...\n3 3\n",
+            "output": "10\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 9 讲：广度优先搜索",
+          "href": "/courses/6-006/learn/lec09"
+        }
+      ],
+      "hints": [
+        "把「棋盘格局」整体当作搜索状态：从初始格局出发，每个状态至多 4 个后继（四方向各倾斜一次），边权都是 1。",
+        "用元组嵌元组（`tuple(tuple(row))`）做字典键，已访问集合即可去重；目标判定是格局中目标格为 `o`。最短路用广度优先搜索。",
+        "初始格局若已经有滑块在目标格，答案是 0；搜索完整个可达状态空间仍未命中则返回 `None`——滑块至多 $s$ 个、格子至多 49 个，状态数有限。"
+      ],
+      "tags": [
+        "广度优先搜索",
+        "状态空间搜索"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "johnson-apsp",
+      "title": "第 9 题：Johnson 全源最短路（PS6）",
+      "titleEn": "Task 9: Johnson's All-Pairs Shortest Paths (PS6)",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "给定 $n$ 个顶点（编号 $0..n-1$）与 $m$ 条**有向**带权边 $(u, v, w)$（权可负），求每一对顶点之间的最短路长度 $D[u][v]$；不可达记为 $\\text{INF} = 99999$；若图中存在负权环，整个函数应返回 `None`。\n\n起始代码附带官方 `bellman_ford`、`dijkstra` 与 `PriorityQueue`（只读，来自官方研习课 R12/R13），请实现 `johnson(n, S)`。改编自官方 Problem Set 6 的 `johnson`；隐藏用例 $n \\le 50$，需要 $O(VE + V^2\\log V)$ 量级（官方提供的优先队列实现够用）。\n\n**输入**：第 1 行两个整数 $n\\ m$；随后 $m$ 行，每行三个整数 $u\\ v\\ w$。\n\n**输出**：若存在负权环，输出一行 `None`；否则输出 $n$ 行，每行 $n$ 个数（空格分隔），第 $u$ 行第 $v$ 个数即 $D[u][v]$，对角线为 $0$。",
+      "statementEn": "Given $n$ vertices (numbered $0..n-1$) and $m$ **directed** weighted edges $(u, v, w)$ (weights may be negative), compute the all-pairs shortest path lengths $D[u][v]$; unreachable pairs read as $\\text{INF} = 99999$; if the graph contains a negative-weight cycle, the function should return `None`.\n\nThe starter code ships the official `bellman_ford`, `dijkstra` and `PriorityQueue` (read-only, from official recitations R12/R13); implement `johnson(n, S)`. Adapted from `johnson` of official Problem Set 6; hidden cases have $n \\le 50$ and need about $O(VE + V^2\\log V)$ (the provided priority queue is fast enough).\n\n**Input**: line 1, two integers $n\\ m$; then $m$ lines, each three integers $u\\ v\\ w$.\n\n**Output**: if a negative cycle exists, one line `None`; otherwise $n$ lines of $n$ numbers (space-separated) — entry $v$ of row $u$ is $D[u][v]$, with zeros on the diagonal.",
+      "editable": [
+        "johnson.py"
+      ],
+      "focus": {
+        "file": "johnson.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "4 5\n0 1 -1\n0 2 -2\n1 3 -5\n2 1 -3\n2 3 -4\n",
+            "output": "0 -5 -2 -10\n99999 0 99999 -5\n99999 -3 0 -8\n99999 99999 99999 0\n",
+            "hidden": false
+          },
+          {
+            "input": "4 5\n0 1 -6\n0 2 3\n1 3 1\n2 1 -5\n3 2 2\n",
+            "output": "None\n",
+            "hidden": false
+          },
+          {
+            "input": "5 11\n0 2 21\n0 3 18\n0 4 18\n2 0 22\n2 3 17\n3 0 6\n3 2 18\n4 0 23\n4 1 7\n4 2 24\n4 3 -4\n",
+            "output": "0 25 21 14 18\n99999 0 99999 99999 99999\n22 47 0 17 40\n6 31 18 0 24\n2 7 14 -4 0\n",
+            "hidden": false
+          },
+          {
+            "input": "5 16\n0 1 10\n0 2 17\n0 4 4\n1 0 -2\n1 2 14\n1 3 8\n1 4 8\n2 0 19\n2 1 21\n3 0 -5\n3 1 0\n3 2 23\n3 4 0\n4 1 7\n4 2 -8\n4 3 24\n",
+            "output": "0 10 -4 18 4\n-2 0 -6 8 2\n19 21 0 29 23\n-5 0 -9 0 -1\n5 7 -8 15 0\n",
+            "hidden": false
+          },
+          {
+            "input": "10 20\n0 5 20\n0 9 15\n1 3 30\n1 5 7\n1 7 97\n2 6 56\n2 7 28\n3 9 -1\n4 9 60\n5 4 41\n6 0 18\n6 2 -7\n6 5 79\n7 1 89\n7 5 86\n7 8 80\n8 0 -1\n8 2 26\n8 7 30\n9 2 81\n",
+            "output": "0 213 96 243 61 20 152 124 204 15\n176 0 110 30 48 7 166 97 177 29\n74 117 0 147 135 94 56 28 108 89\n154 197 80 0 215 174 136 108 188 -1\n215 258 141 288 0 235 197 169 249 60\n256 299 182 329 41 0 238 210 290 101\n18 110 -7 140 79 38 0 21 101 33\n79 89 106 119 127 86 162 0 80 94\n-1 119 26 149 60 19 82 30 0 14\n155 198 81 228 216 175 137 109 189 0\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 6000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 14 讲：全源最短路与 Johnson 算法",
+          "href": "/courses/6-006/learn/lec14"
+        }
+      ],
+      "hints": [
+        "加一个到所有点连 0 权边的虚拟源点，从它跑一次 Bellman-Ford 得到每个点的势 $h(v)$（有负环则返回 `None`）。",
+        "把每条边重赋权 $w'(u,v) = w(u,v) + h(u) - h(v)$，重赋权后所有边权非负且任意 $u \\to v$ 路径长度恰好平移 $h(u)-h(v)$。",
+        "对每个源点跑一次 Dijkstra，把得到的距离还原 $d(u,v) = d'(u,v) - h(u) + h(v)$；不可达保持 INF；注意虚拟点不进输出矩阵。"
+      ],
+      "tags": [
+        "最短路",
+        "Bellman-Ford",
+        "Dijkstra"
+      ]
+    }
+  ]
+}

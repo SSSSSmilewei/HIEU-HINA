@@ -1,0 +1,313 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-834a",
+  "title": "The Useless Toy",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/834/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n走在马什马洛市的街道上，斯拉斯蒂诺纳看到一些商人在卖一种现在很流行的无用玩具——焦糖纺纱机！她想加入热潮，于是便买了一个。\n\n斯威特兰的纺纱工有V形焦糖的形状。每个纺纱机都可以绕着一条看不见的魔法轴旋转。在特定的时间点，旋转器可以采取如下所示的4个位置（每个位置相对于前一个旋转90度，第四个位置后面跟着第一个位置）：\n![](/oj/assets/cf-834a/cd3e047d953a.png)\n在纺纱机被纺纱后，它开始旋转，这通过以下算法描述：纺纱机维持其位置一秒钟，然后以顺时针或逆时针的顺序庄严地切换到下一个位置，这取决于纺纱机的纺纱方向。\n\n斯拉斯蒂诺纳设法使旋转器旋转了n秒。被过程的优雅所吸引，她完全忘记了纺纱机旋转的方向！幸运的是，她成功地回忆起了开始的位置，并想根据她所知道的信息推断出方向。请你帮助她完成这件事。\n\n### 输入格式\n\n第一个字符串中有两个字符——旋转器的起始位置和结束位置。该位置用下列字符之一编码：v（ASCII代码118，小写字母v）、<（ASCII代码60）、^（ASCII代码94）或>（ASCII代码6262）（参见上面的图片以供参考）。字符由一个单独的空间分隔。\n\n在第二个字符串中，输入单个数n( 0<=n<=10^9)——旋转的持续时间。\n\n在假定给定起始位置的情况下，保证旋转器的结束位置是任意方向上n次旋转两次的结果。\n\n### 输出格式\n\n如果方向是顺时针，输出cw。如果逆时针，否则未定义。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n^ >\n1\n\n输出：\ncw\n```\n\n**样例 2**\n\n```text\n输入：\n< ^\n3\n\n输出：\nccw\n```\n\n**样例 3**\n\n```text\n输入：\n^ v\n6\n\n输出：\nundefined\n```",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "^ >\n1",
+        "output": "cw",
+        "hidden": false
+      },
+      {
+        "input": "< ^\n3",
+        "output": "ccw",
+        "hidden": false
+      },
+      {
+        "input": "^ v\n6",
+        "output": "undefined",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Walking through the streets of Marshmallow City, Slastyona have spotted some merchants selling a kind of useless toy which is very popular nowadays – caramel spinner! Wanting to join the craze, she has immediately bought the strange contraption.\n\nSpinners in Sweetland have the form of V-shaped pieces of caramel. Each spinner can, well, spin around an invisible magic axis. At a specific point in time, a spinner can take 4 positions shown below (each one rotated 90 degrees relative to the previous, with the fourth one followed by the first one):\n\nAfter the spinner was spun, it starts its rotation, which is described by a following algorithm: the spinner maintains its position for a second then majestically switches to the next position in clockwise or counter-clockwise order, depending on the direction the spinner was spun in.\n\nSlastyona managed to have spinner rotating for exactly n seconds. Being fascinated by elegance of the process, she completely forgot the direction the spinner was spun in! Lucky for her, she managed to recall the starting position, and wants to deduct the direction given the information she knows. Help her do this.\n\n### Input\n\nThere are two characters in the first string – the starting and the ending position of a spinner. The position is encoded with one of the following characters: v (ASCII code 118, lowercase v), < (ASCII code 60), ^ (ASCII code 94) or > (ASCII code 62) (see the picture above for reference). Characters are separated by a single space.\n\nIn the second strings, a single number n is given (0 ≤ n ≤ 109) – the duration of the rotation.\n\nIt is guaranteed that the ending position of a spinner is a result of a n second spin in any of the directions, assuming the given starting position.\n\n### Output\n\nOutput cw, if the direction is clockwise, ccw – if counter-clockwise, and undefined otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n^ >\n1\n\nOutput:\ncw\n```\n\n**Example 2**\n\n```text\nInput:\n< ^\n3\n\nOutput:\nccw\n```\n\n**Example 3**\n\n```text\nInput:\n^ v\n6\n\nOutput:\nundefined\n```\n"
+}

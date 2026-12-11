@@ -1,0 +1,204 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs50x",
+  "id": "w4",
+  "title": "习题集 4：内存",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://cs50.harvard.edu/x/psets/4//",
+  "license": "题目、起始代码与数据 © Harvard CS50（CS50x 2026），CC BY-NC-SA 4.0；题面中文翻译与判题改造 海纳协会，同协议。仅供协会内部学习交流。",
+  "item": "w4-pset",
+  "repoDir": "pset/4",
+  "intro": "",
+  "problems": [
+    {
+      "id": "volume",
+      "title": "Volume",
+      "titleEn": "Volume",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "WAV 文件 = 44 字节的头 + 一串 16 位（2 字节）采样值。在 `volume.c` 中实现一个程序：命令行参数是输入文件、输出文件、缩放系数，把输入文件按系数调整音量后写进输出文件（头原样复制；每个采样值乘以系数，注意 16 位有符号整数）。\n\n样例：\n\n```text\n$ ./volume input.wav output.wav 2.0\n```\n\n站内判题：作业自带的 `input.wav` 是官方发行包的样例音频；提交后会在判题沙箱里用 0.5、0.1、2.0 三个系数分别运行你的程序，输出文件与参考解的输出逐字节比对。`expected_*.wav` 是参考输出，仅用于比对，不能修改。\n\n官方原文：[Volume](https://cs50.harvard.edu/x/psets/4/volume//)。",
+      "statementEn": "A WAV file is a 44-byte header followed by a sequence of 16-bit (2-byte) samples. Implement in `volume.c` a program that takes an input file, an output file, and a scaling factor as command-line arguments, and writes a scaled copy of the input (header copied verbatim; each sample multiplied by the factor, as a signed 16-bit integer).\n\nGrading: `input.wav` is the sample audio from the official distro; your program is run with factors 0.5, 0.1, and 2.0, and each output file is compared byte-for-byte with the reference output (`expected_*.wav`, read-only).\n\nOfficial spec: https://cs50.harvard.edu/x/psets/4/volume/",
+      "editable": [
+        "volume.c"
+      ],
+      "focus": {
+        "file": "volume.c",
+        "symbol": "main"
+      },
+      "tests": {
+        "kind": "otest",
+        "command": [
+          "/bin/bash",
+          "__check.sh"
+        ],
+        "output": "PASS"
+      },
+      "hints": [
+        "头 44 字节：uint8_t header[44]，fread 一次读入、fwrite 一次写出。",
+        "采样用 int16_t buffer，fread/fwrite 每次一个（或一批）样本。",
+        "缩放 buffer *= factor; —— int16_t 会自动截断到 16 位。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 4 讲：内存",
+          "href": "/courses/cs50x/learn/notes-4"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/4/volume/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    },
+    {
+      "id": "filter-less",
+      "title": "Filter（简单版）",
+      "titleEn": "Filter (Less Comfortable)",
+      "kind": "function",
+      "languages": [
+        "c"
+      ],
+      "difficulty": "easy",
+      "statement": "起始代码 `helpers.c` 里是四个图像处理函数的空壳。你要实现它们：`grayscale`（灰度）、`sepia`（棕褐色调）、`reflect`（水平镜像）、`blur`（模糊）。图像用 `bmp.h` 里的 `RGBTRIPLE image[height][width]` 表示。\n\n灰度：三个通道取平均（四舍五入）；sepia：按官方公式计算并夹在 255 以内；reflect：左右互换；blur：每个像素取周围 3×3 邻域（越界忽略）的平均值。\n\n站内判题：`testing.c` 是官方的测试程序（站内随作业附带），提交后会对四个函数各跑几组小图，逐字节比对输出的像素值。\n\n官方原文：[Filter (Less)](https://cs50.harvard.edu/x/psets/4/filter/less//)。",
+      "statementEn": "The starter `helpers.c` contains empty stubs for four image filters: `grayscale`, `sepia`, `reflect`, and `blur`, operating on `RGBTRIPLE image[height][width]` (see `bmp.h`).\n\nGrayscale: average the three channels (rounded). Sepia: apply the official formula, capping at 255. Reflect: flip horizontally. Blur: average each pixel's (clipped) 3×3 neighborhood.\n\nGrading: `testing.c` is the official test harness (bundled read-only); several small images are run for each function and pixel outputs are compared exactly.\n\nOfficial spec: https://cs50.harvard.edu/x/psets/4/filter/less/",
+      "editable": [
+        "helpers.c"
+      ],
+      "focus": {
+        "file": "helpers.c",
+        "symbol": "grayscale"
+      },
+      "tests": {
+        "kind": "ctest",
+        "testFiles": [
+          "testing.c",
+          "cs50.c",
+          "math_shim.c"
+        ],
+        "exclude": [
+          "filter.c"
+        ],
+        "cflags": [
+          "-O2",
+          "-std=c17",
+          "-I/w"
+        ],
+        "cases": [
+          {
+            "args": [
+              "0",
+              "0"
+            ],
+            "input": "",
+            "output": "50 50 50\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "1",
+              "0"
+            ],
+            "input": "",
+            "output": "56 50 39\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "2",
+              "0"
+            ],
+            "input": "",
+            "output": "0 0 255\n255 0 0\n",
+            "hidden": false
+          },
+          {
+            "args": [
+              "3",
+              "0"
+            ],
+            "input": "",
+            "output": "127 140 149\n",
+            "hidden": false
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "args": [],
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "hints": [
+        "灰度用 round((r + g + b) / 3.0)，注意 / 3 是整除，要写成 3.0。",
+        "sepia 官方公式：red = .393r + .769g + .189b 等，结果用 fmin(255, …) 夹住，再 round。",
+        "blur 一定要先把原图拷贝一份，用拷贝算平均，再写回；邻域越界就跳过。"
+      ],
+      "knowledge": [
+        {
+          "label": "第 4 讲：内存",
+          "href": "/courses/cs50x/learn/notes-4"
+        }
+      ],
+      "source": "https://cs50.harvard.edu/x/psets/4/filter/less/",
+      "timeMs": 2000,
+      "memoryMb": 256
+    }
+  ]
+}

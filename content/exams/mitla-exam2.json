@@ -1,0 +1,156 @@
+{
+  "format": "hiana-exam@1",
+  "id": "mitla-exam2",
+  "course": "mitla",
+  "item": "ex2",
+  "title": "单元 2 测验（改编自 MIT 18.06SC Unit 2 考试）",
+  "source": "MIT OpenCourseWare 18.06SC 单元 2 考试（Unit 2 Exam，2011 秋季）",
+  "license": "题目 © MIT OpenCourseWare（Gilbert Strang），CC BY-NC-SA 4.0；中文改编 海纳协会，同协议",
+  "minutes": 60,
+  "pass": 0.7,
+  "certificate": false,
+  "intro": "范围：正交向量与正交子空间、投影、投影矩阵与最小二乘、Gram-Schmidt 正交化、行列式（单元 2）。\n\n- 限时 60 分钟，点「开始」后计时，到时自动交卷；作答每隔几秒自动保存，刷新页面不会丢。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中，作业台的 AI 助教会停用。\n- 改编说明：原卷为 18.06SC 单元 2 考试（4 道大题、50 分钟、满分 100 分），本卷把每道大题改编成可直接判分的选择、多选与填空题，考点与原卷一致；原卷全文见课程页「考试 2」条目。",
+  "sections": [
+    {
+      "title": "第 1 大题：正交矩阵与行列式（24 分）",
+      "intro": "设 $q_1, q_2, q_3$ 是 $\\mathbb{R}^3$ 中一组**标准正交**向量（各列单位长、两两正交）。",
+      "questions": [
+        {
+          "id": "q1a",
+          "type": "choice",
+          "points": 8,
+          "prompt": "$\\det\\begin{bmatrix} q_1 & q_2 & q_3 \\end{bmatrix}$ 的所有可能值是？",
+          "choices": ["$\\pm 1$", "只能 $+1$", "$0$", "$\\pm 1$ 或 $0$"],
+          "answer": 0,
+          "explain": "各列标准正交的方阵是正交矩阵，$Q^TQ = I$ 说明 $(\\det Q)^2 = 1$，所以行列式是 $\\pm 1$（右手系取 $+1$，左手系取 $-1$）。"
+        },
+        {
+          "id": "q1b",
+          "type": "choice",
+          "points": 8,
+          "prompt": "$\\det\\begin{bmatrix} q_1 + q_2 & q_2 + q_3 & q_3 + q_1 \\end{bmatrix}$ 的所有可能值是？",
+          "choices": ["$\\pm 1$", "$\\pm 2$", "$0$", "$\\pm 4$"],
+          "answer": 1,
+          "explain": "行列式对每一列都是线性的，展开后只剩两项：$\\det\\begin{bmatrix} q_1 & q_2 & q_3 \\end{bmatrix} + \\det\\begin{bmatrix} q_2 & q_3 & q_1 \\end{bmatrix}$；这两项相等（见第 (c) 问），所以结果总是 $\\det\\begin{bmatrix} q_1 & q_2 & q_3 \\end{bmatrix}$ 的两倍，即 $\\pm 2$。"
+        },
+        {
+          "id": "q1c",
+          "type": "choice",
+          "points": 8,
+          "prompt": "$\\det\\begin{bmatrix} q_1 & q_2 & q_3 \\end{bmatrix}$ 乘以 $\\det\\begin{bmatrix} q_2 & q_3 & q_1 \\end{bmatrix}$ 等于？",
+          "choices": ["$+1$", "$-1$", "$\\pm 1$（取决于 $q_i$ 的取向）", "$0$"],
+          "answer": 0,
+          "explain": "$\\begin{bmatrix} q_2 & q_3 & q_1 \\end{bmatrix}$ 的各列是 $\\begin{bmatrix} q_1 & q_2 & q_3 \\end{bmatrix}$ 各列的一个**偶**置换（两次列交换），行列式不变。所以乘积是 $(\\pm 1)^2 = +1$。"
+        }
+      ]
+    },
+    {
+      "title": "第 2 大题：最小二乘拟合（24 分）",
+      "intro": "设在 21 个等间隔的时刻 $t = -10, -9, \\ldots, 9, 10$ 做测量，除了中间时刻 $t = 0$ 的 $b_{11} = 1$ 以外，所有测量值都是 $b_i = 0$。用直线 $C + Dt$ 拟合这 21 个点。",
+      "questions": [
+        {
+          "id": "q2a",
+          "type": "choice",
+          "points": 10,
+          "prompt": "最小二乘意义下最好的 $\\widehat{C}$ 和 $\\widehat{D}$ 是？",
+          "choices": ["$\\widehat{C} = \\frac{1}{21}$，$\\widehat{D} = 0$", "$\\widehat{C} = 0$，$\\widehat{D} = \\frac{1}{21}$", "$\\widehat{C} = \\frac{1}{21}$，$\\widehat{D} = \\frac{1}{21}$", "$\\widehat{C} = 0$，$\\widehat{D} = 0$"],
+          "answer": 0,
+          "explain": "正则方程 $A^TA\\hat{x} = A^Tb$ 里，$A^TA = \\begin{bmatrix} 21 & 0 \\\\ 0 & 770 \\end{bmatrix}$（$\\sum t_i = 0$、$\\sum t_i^2 = 770$）、$A^Tb = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$，解得 $\\widehat{C} = \\frac{1}{21}$、$\\widehat{D} = 0$：最佳拟合直线是水平线。"
+        },
+        {
+          "id": "q2b",
+          "type": "multi",
+          "points": 8,
+          "prompt": "关于这一最小二乘问题，下列说法**正确**的有哪些？",
+          "choices": [
+            "向量 $b$ 被投影到 $A$ 的列空间上，该子空间的一组基是 $(1, 1, \\ldots, 1)^T$ 和 $(-10, -9, \\ldots, 10)^T$",
+            "误差向量 $e = b - \\widehat{p}$ 与 $A$ 的列空间垂直",
+            "该子空间的维数是 2",
+            "该子空间是整个 $\\mathbb{R}^{21}$"
+          ],
+          "answers": [0, 1, 2],
+          "explain": "最小二乘就是把 $b$ 投影到 $A$ 的列空间（由 21 维的「全 1 向量」和「时间向量」张成，维数 2）。误差向量 $e = b - A\\hat{x}$ 与列空间垂直（$A^Te = 0$）。它当然不是整个 $\\mathbb{R}^{21}$（那是 21 维）。"
+        },
+        {
+          "id": "q2c",
+          "type": "text",
+          "points": 6,
+          "prompt": "误差向量 $e = b - \\widehat{p}$ 在中间时刻 $t = 0$ 处（第 11 个分量）的值是多少？（提示：$\\widehat{p}$ 的每个分量都是 $\\frac{1}{21}$；答案写成分数）",
+          "accept": ["20/21", "20 / 21"],
+          "explain": "投影向量 $\\widehat{p} = \\widehat{C}(1, \\ldots, 1)^T + \\widehat{D}(-10, \\ldots, 10)^T$，每个分量都是 $\\frac{1}{21}$。中间分量：$e_{11} = b_{11} - \\frac{1}{21} = 1 - \\frac{1}{21} = \\frac{20}{21}$。官方解答里的误差向量是 $\\frac{1}{21}\\begin{bmatrix} -1 & \\cdots & -1 & 20 & -1 & \\cdots & -1 \\end{bmatrix}^T$，中间正是 $\\frac{20}{21}$。"
+        }
+      ]
+    },
+    {
+      "title": "第 3 大题：Gram-Schmidt 与投影矩阵（30 分）",
+      "intro": "Gram-Schmidt 方法由 $\\mathbb{R}^5$ 中线性无关的向量 $a_1, a_2, a_3$ 得到标准正交向量 $q_1, q_2, q_3$。把这些向量分别放进 $5 \\times 3$ 矩阵 $Q$ 和 $A$ 的各列。",
+      "questions": [
+        {
+          "id": "q3a",
+          "type": "choice",
+          "points": 10,
+          "prompt": "投影到 $Q$ 的列空间上的投影矩阵 $P_Q$ 是？",
+          "choices": ["$QQ^T$", "$(Q^TQ)^{-1}$", "$Q^TQ$", "$Q^T Q^T$"],
+          "answer": 0,
+          "explain": "$P_Q = Q(Q^TQ)^{-1}Q^T$，而 $Q$ 的各列标准正交，$Q^TQ = I$，所以 $P_Q = QQ^T$。它是一个 $5 \\times 5$ 矩阵。"
+        },
+        {
+          "id": "q3b",
+          "type": "multi",
+          "points": 10,
+          "prompt": "关于 $P_Q$ 与 $P_A$（投影到 $A$ 的列空间上的投影矩阵 $P_A = A(A^TA)^{-1}A^T$），下列说法**正确**的有哪些？",
+          "choices": [
+            "$P_Q = P_A$，因为两者投影到同一个子空间",
+            "$P_QQ = Q$",
+            "$\\det P_Q = 0$（$P_Q$ 是奇异矩阵）",
+            "$P_Q = I$（$5 \\times 5$ 单位矩阵）"
+          ],
+          "answers": [0, 1, 2],
+          "explain": "$Q$ 与 $A$ 的列空间相同，投影矩阵只取决于子空间，所以 $P_Q = P_A$。$Q$ 的各列本来就在自己的列空间里，投影不变：$P_QQ = Q$。$Q$ 是 $5 \\times 3$ 的，列空间维数 3 < 5，$P_Q$ 把整个正交补空间压成 0，是奇异的，行列式为 0。"
+        },
+        {
+          "id": "q3c",
+          "type": "choice",
+          "points": 10,
+          "prompt": "设 $a_4$ 是新向量，$a_1, a_2, a_3, a_4$ 线性无关。新的 Gram-Schmidt 向量 $q_4$ 是下列哪一个？\n\n$$\\text{甲}：\\ \\frac{P_Qa_4}{\\|P_Qa_4\\|} \\qquad \\text{乙}：\\ \\frac{a_4 - \\frac{a_1^Ta_4}{a_1^Ta_1}a_1 - \\frac{a_2^Ta_4}{a_2^Ta_2}a_2 - \\frac{a_3^Ta_4}{a_3^Ta_3}a_3}{\\|\\text{该向量}\\|} \\qquad \\text{丙}：\\ \\frac{a_4 - P_Aa_4}{\\|a_4 - P_Aa_4\\|}$$",
+          "choices": ["甲", "乙", "丙", "三个都不是"],
+          "answer": 2,
+          "explain": "Gram-Schmidt 要取 $a_4$ 减去它在已有正交向量上的投影：$a_4 - P_Aa_4$ 是 $a_4$ 垂直于 $\\{q_1, q_2, q_3\\}$ 的分量，再单位化，所以丙正确。甲是 $a_4$ **在**列空间里的分量，方向反了；乙看上去像投影公式，但分母应该用**互相正交**的 $q_i$——$a_1, a_2, a_3$ 一般不正交，减法会重复扣掉分量。"
+        }
+      ]
+    },
+    {
+      "title": "第 4 大题：行列式的次数与零点（22 分）",
+      "intro": "设 $4 \\times 4$ 矩阵的第一行和第一列的元素都是同一个数 $\\times$，其余 9 个元素任意：$$A = \\begin{bmatrix} \\times & \\times & \\times & \\times \\\\ \\times & & & \\\\ \\times & \\text{任意} & & \\\\ \\times & & & \\end{bmatrix}.$$",
+      "questions": [
+        {
+          "id": "q4a",
+          "type": "choice",
+          "points": 8,
+          "prompt": "把 $\\det A$ 看成 $\\times$ 的多项式，它的次数**最大**可能是多少？",
+          "choices": ["1", "2", "3", "4"],
+          "answer": 1,
+          "explain": "行列式大公式的每一项都从每行、每列各取一个元素。第一行取一个 $\\times$，第一列再取一个 $\\times$（左上角同一个元素不能取两次），所以每项至多含两个 $\\times$，次数是 2。"
+        },
+        {
+          "id": "q4b",
+          "type": "choice",
+          "points": 8,
+          "prompt": "如果那 9 个数恰好构成单位矩阵（$A = \\begin{bmatrix} \\times & \\times & \\times & \\times \\\\ \\times & 1 & 0 & 0 \\\\ \\times & 0 & 1 & 0 \\\\ \\times & 0 & 0 & 1 \\end{bmatrix}$），则 $\\det A = $？",
+          "choices": ["$\\times(1 - 3\\times)$", "$\\times(1 - \\times)$", "$1 - 3\\times$", "$\\times^2(1 - 3\\times)$"],
+          "answer": 0,
+          "explain": "从第一列提出因子 $\\times$，再用第一列减去后三列，矩阵化为 $\\begin{bmatrix} 1-3\\times & \\times & \\times & \\times \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}$，按第一列展开得 $\\det A = \\times(1 - 3\\times)$。"
+        },
+        {
+          "id": "q4c",
+          "type": "multi",
+          "points": 6,
+          "prompt": "在上题的矩阵中（那 9 个数构成单位矩阵），下列哪些 $\\times$ 的值使 $\\det A = 0$？",
+          "choices": ["$0$", "$\\frac{1}{3}$", "$1$", "$3$"],
+          "answers": [0, 1],
+          "explain": "$\\det A = \\times(1 - 3\\times) = 0$ 当且仅当 $\\times = 0$ 或 $\\times = \\frac{1}{3}$。"
+        }
+      ]
+    }
+  ]
+}

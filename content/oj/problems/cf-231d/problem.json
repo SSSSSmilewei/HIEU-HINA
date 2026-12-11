@@ -1,0 +1,249 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-231d",
+  "title": "Magic Box",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/231/problem/D",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n有一天，Vasya 回家时在路上看见了一个盒子。这个盒子可以表示为一个长方体。Vasya 很快意识到，这个盒子很特别，因为它的所有边都平行于坐标轴，其中一个顶点在点 $(0,0,0)$，另一个对角顶点在点 $(x_{1},y_{1},z_{1})$。盒子的六个面上各写有一个数字 $a_{1},a_{2},...,a_{6}$，每个数字位于每个面的正中心。\n\n![](/oj/assets/cf-231d/fd5b9bf4722f.png) \n这些数字在盒子上的分布如下：\n\n- 数字 $a_{1}$ 写在位于 $ZOX$ 平面上的面上；\n- $a_{2}$ 写在与上述平面平行的另一个面上；\n- $a_{3}$ 写在位于 $XOY$ 平面上的面上；\n- $a_{4}$ 写在与上述平面平行的另一个面上；\n- $a_{5}$ 写在位于 $YOZ$ 平面上的面上；\n- $a_{6}$ 写在与上述平面平行的另一个面上。\n\n此刻 Vasya 从点 $(x, y, z)$ 观察这个盒子。请你计算 Vasya 能看到的数字的和。注意，盒子的所有面都是不透明的，Vasya 不能透过盒子看到数字。图中将部分面画成透明，仅为方便理解。你可以认为，如果 Vasya 观察的位置正好在某个面的平面上，他是无法看到该面中心的数字的。对于 Vasya 来说，只要能看到某一面的中心，就能看到该面上的数字。此外，Vasya 总是能正确读出他所看的 $a_{i}$ 数字，不会因旋转、视角等产生混淆（例如，看到 $a_{i}=6$ 时，不会误认为是 $9$ 等）。\n\n### 输入格式\n\n第一行包含三个用空格分隔的整数 $x, y, z$（$|x|,|y|,|z| \\le 10^{6}$），表示 Vasya 在空间中的坐标。\n\n第二行包含三个用空格分隔的整数 $x_{1}, y_{1}, z_{1}$（$1 \\le x_{1}, y_{1}, z_{1} \\le 10^{6}$），表示盒子在 $(0,0,0)$ 的对角顶点的坐标。\n\n第三行包含六个用空格分隔的整数 $a_{1},a_{2},...,a_{6}$（$1 \\le a_{i} \\le 10^{6}$），表示盒子六个面上的数字。\n\n保证点 $(x,y,z)$ 严格在盒子外部。\n\n### 输出格式\n\n输出一个整数，表示 Vasya 能看到的所有盒子面上的数字之和。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 2 2\n1 1 1\n1 2 3 4 5 6\n\n输出：\n12\n```\n\n**样例 2**\n\n```text\n输入：\n0 0 10\n3 2 3\n1 2 3 4 5 6\n\n输出：\n4\n```\n\n### 说明/提示\n\n第一个样例对应图片所展示的视角。Vasya 能看到 $a_{2}$（最暗的顶面），$a_{6}$（最亮的右面）和 $a_{4}$（左侧可见的面）。\n\n在第二个样例中，Vasya 只能看到 $a_{4}$。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "2 2 2\n1 1 1\n1 2 3 4 5 6",
+        "output": "12",
+        "hidden": false
+      },
+      {
+        "input": "0 0 10\n3 2 3\n1 2 3 4 5 6",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "geometry"
+  ],
+  "statementEn": "One day Vasya was going home when he saw a box lying on the road. The box can be represented as a rectangular parallelepiped. Vasya needed no time to realize that the box is special, as all its edges are parallel to the coordinate axes, one of its vertices is at point (0, 0, 0), and the opposite one is at point (x1, y1, z1). The six faces of the box contain some numbers a1, a2, ..., a6, exactly one number right in the center of each face.\n\nThe numbers are located on the box like that:\n\n- number a1 is written on the face that lies on the ZOX plane;\n- a2 is written on the face, parallel to the plane from the previous point;\n- a3 is written on the face that lies on the XOY plane;\n- a4 is written on the face, parallel to the plane from the previous point;\n- a5 is written on the face that lies on the YOZ plane;\n- a6 is written on the face, parallel to the plane from the previous point.\n\nAt the moment Vasya is looking at the box from point (x, y, z). Find the sum of numbers that Vasya sees. Note that all faces of the box are not transparent and Vasya can't see the numbers through the box. The picture contains transparent faces just to make it easier to perceive. You can consider that if Vasya is looking from point, lying on the plane of some face, than he can not see the number that is written on this face. It is enough to see the center of a face to see the corresponding number for Vasya. Also note that Vasya always reads correctly the ai numbers that he sees, independently of their rotation, angle and other factors (that is, for example, if Vasya sees some ai = 6, then he can't mistake this number for 9 and so on).\n\n### Input\n\nThe fist input line contains three space-separated integers x, y and z (|x|, |y|, |z| ≤ 106) — the coordinates of Vasya's position in space. The second line contains three space-separated integers x1, y1, z1 (1 ≤ x1, y1, z1 ≤ 106) — the coordinates of the box's vertex that is opposite to the vertex at point (0, 0, 0). The third line contains six space-separated integers a1, a2, ..., a6 (1 ≤ ai ≤ 106) — the numbers that are written on the box faces.\n\nIt is guaranteed that point (x, y, z) is located strictly outside the box.\n\n### Output\n\nPrint a single integer — the sum of all numbers on the box faces that Vasya sees.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2 2\n1 1 1\n1 2 3 4 5 6\n\nOutput:\n12\n```\n\n**Example 2**\n\n```text\nInput:\n0 0 10\n3 2 3\n1 2 3 4 5 6\n\nOutput:\n4\n```\n\n### Note\n\nThe first sample corresponds to perspective, depicted on the picture. Vasya sees numbers a2 (on the top face that is the darkest), a6 (on the right face that is the lightest) and a4 (on the left visible face).\n\nIn the second sample Vasya can only see number a4.\n"
+}

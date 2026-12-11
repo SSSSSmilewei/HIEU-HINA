@@ -1,0 +1,29 @@
+[
+  {
+    "id": "lec08-q1",
+    "type": "choice",
+    "prompt": "对 $N = 1024$ 个元素做 Hillis–Steele 递推 scan（步长每轮翻倍，每轮至多 $N$ 次加法）。共需多少步？按这个上界计，总工作量是多少次加法？",
+    "options": ["10 步、1,023 次", "10 步、10,240 次", "1,024 步、1,023 次", "5 步、5,120 次"],
+    "answer": 1,
+    "explain": "$\\log_2 1024 = 10$ 步；工作量上界 $N \\log_2 N = 1024 \\times 10 = 10{,}240$——步数极优，但工作量是串行版本（1,023 次加法）的 $\\log N$ 倍，这正是「用工作量换步数」。",
+    "origin": "review"
+  },
+  {
+    "id": "lec08-q2",
+    "type": "choice",
+    "prompt": "同样 $N = 1024$，改用 Blelloch 两阶段 scan（up-sweep + down-sweep）。总工作量约是多少次运算？",
+    "options": ["约 10,240（与 Hillis–Steele 相同）", "约 1,023（只剩 up-sweep）", "约 2,046（即 2(N-1)）", "约 1,048,576（平方级）"],
+    "answer": 2,
+    "explain": "up-sweep 折半求和共 $N - 1 = 1023$ 次，down-sweep 再 $N - 1$ 次，合计 $2(N-1) = 2046$，与串行同阶；步数则为 $2\\log_2 N = 20$ 步。这就是 Blelloch 的卖点：工作量 O(N)、步数 O(log N)。",
+    "origin": "review"
+  },
+  {
+    "id": "lec08-q3",
+    "type": "choice",
+    "prompt": "要把数组里所有正数紧凑地挪到结果前部并保持原相对顺序（compact），标准三步是？",
+    "options": ["先 reduce 求总和，再 map 重排，最后 gather 取回", "先 map 出 0/1 标志，再对标志做排他 scan 得目标下标，最后 scatter 搬运", "按值排序后截断尾部，再 map", "scatter 直接写，冲突时用原子加合并"],
+    "answer": 1,
+    "explain": "标志数组回答「谁留下」；对标志的排他 scan 给每个留下的元素算出「前面有几个留下的」，即目标下标；一次 scatter 归位。这三件套就是 compact，也是过滤、稀疏化、直方图整理的基本套路。",
+    "origin": "review"
+  }
+]

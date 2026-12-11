@@ -1,0 +1,175 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "6-006",
+  "id": "hw03",
+  "title": "作业 3：AVL 树与增广（官方 Problem Set 4）",
+  "semester": "sp20",
+  "language": "zh",
+  "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+  "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+  "item": "hw03",
+  "repoDir": "assignment/hw03",
+  "intro": "改编自官方 Problem Set 4 的编程题「πz²a Optimization」：为集合 AVL 树（键值对版）增加前缀和增广（子问题和、最大前缀和与取得最大前缀和的键），再用它求最美披萨切片。起始文件里附有官方 `AVL_Tree.py` 与 `Set_AVL_Tree.py`（只读），对应[第 6 讲：二叉树（一）](/courses/6-006/learn/lec06)、[第 7 讲：二叉树（二）：AVL 树](/courses/6-006/learn/lec07)与[第 8 讲：二叉堆](/courses/6-006/learn/lec08)。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "avl-prefix-max",
+      "title": "第 6 题：集合 AVL 的前缀和增广——max_prefix（PS4 (b)）",
+      "titleEn": "Task 6: Prefix-Sum Augmentation on a Set AVL — max_prefix (PS4 (b))",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "起始代码附带官方 `avl_tree.py` 与 `set_avl_tree.py`（只读，提供完整的 AVL 树与集合 AVL 实现，支持键值对）。请按官方 PS4「πz²a Optimization」第 (b) 问增广这棵树：每个节点额外维护三个子树量——子树价值和 `sum`、子树最大前缀和 `max_prefix`、以及取得该最大前缀和的键 `max_prefix_key`，使树级操作 `max_prefix()` 在最坏 $O(1)$ 时间返回 $(k, s)$：$k$ 是树中某个使前缀和$\\text{prefix}(k) = \\sum_{x.key \\le k} x.val$ 最大的键，$s$ 即该最大前缀和。\n\n约定：插入的键互异（与官方设定一致）；判题指令驱动——`+ k v` 插入键值对 $(k, v)$，`?` 查询并输出当前树的最大前缀和 $s$。改编自官方 Problem Set 4 第 4-6 题的第 (b) 部分。\n\n**输入**：第 1 行 $q$（$2 \\le q \\le 3\\times10^4$）；随后 $q$ 行指令：`+ k v` 或 `?`；保证任何 `?` 之前至少插入过一个键值对。\n\n**输出**：每个 `?` 一行，输出当前最大前缀和 $s$。",
+      "statementEn": "The starter code ships the official `avl_tree.py` and `set_avl_tree.py` (read-only; the full AVL and set-AVL implementations supporting key-value items). Following part (b) of the πz²a Optimization problem from official PS4, augment the tree: every node additionally maintains three subtree quantities — the subtree value sum `sum`, the subtree maximum prefix sum `max_prefix`, and a key `max_prefix_key` attaining it — so that the tree-level operation `max_prefix()` returns, in worst-case $O(1)$, a pair $(k, s)$ where $k$ is a key of the tree maximizing the prefix sum $\\text{prefix}(k) = \\sum_{x.key \\le k} x.val$ and $s$ is that maximum.\n\nKeys are guaranteed distinct (matching the official assumption); the judge drives the tree with commands — `+ k v` inserts the key-value pair $(k, v)$, and `?` queries and prints the current maximum prefix sum $s$. Adapted from part (b) of Problem 4-6, official Problem Set 4.\n\n**Input**: line 1, $q$ ($2 \\le q \\le 3\\times10^4$); then $q$ command lines: `+ k v` or `?`; at least one pair is inserted before any `?`.\n\n**Output**: for each `?`, one line with the current maximum prefix sum $s$.",
+      "editable": [
+        "avl_prefix.py"
+      ],
+      "focus": {
+        "file": "avl_prefix.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "2\n+ 1 10\n?\n",
+            "output": "10\n",
+            "hidden": false
+          },
+          {
+            "input": "5\n+ 1 10\n+ 2 -3\n?\n+ 0 2\n?\n",
+            "output": "10\n12\n",
+            "hidden": false
+          },
+          {
+            "input": "3\n+ 5 -4\n+ 3 -2\n?\n",
+            "output": "-2\n",
+            "hidden": false
+          },
+          {
+            "input": "3\n+ 2 4\n+ 4 0\n?\n",
+            "output": "4\n",
+            "hidden": false
+          },
+          {
+            "input": "9\n+ 0 3\n+ 5 7\n?\n+ 2 -1\n?\n+ 9 -8\n?\n+ 7 6\n?\n",
+            "output": "10\n9\n9\n15\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 7 讲：二叉树（二）：AVL 树",
+          "href": "/courses/6-006/learn/lec07"
+        }
+      ],
+      "hints": [
+        "三个增广量都能由节点自身与左右孩子在 $O(1)$ 内算出——这正是它们能随 AVL 旋转维护的原因；把维护写在 `subtree_update` 里即可，旋转代码不用动。",
+        "$sum = left.sum + val + right.sum$；$max\\_prefix = \\max(left.max\\_prefix,\\ left.sum + val,\\ left.sum + val + right.max\\_prefix)$；按三个候选谁最大分别取 `max_prefix_key` 为左子树的键、自身键、右子树的键。",
+        "不存在的孩子按 $0$（对 $sum$）或 $-\\infty$（对 $max\\_prefix$）处理；`max_prefix()` 直接读根节点的两个增广字段。"
+      ],
+      "tags": [
+        "AVL 树",
+        "增广",
+        "前缀和"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "tastiest-slice",
+      "title": "第 7 题：最美披萨切片（PS4）",
+      "titleEn": "Task 7: The Tastiest Pizza Slice (PS4)",
+      "kind": "io",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "source": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "license": "题目与模板代码改编自 MIT 6.006 Introduction to Algorithms 2020 春季官方 Problem Set（MIT OpenCourseWare，© MIT，CC BY-NC-SA 4.0 署名—非商业性使用—相同方式共享）；判题驱动与隐藏用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+      "statement": "一张半径 $z$ 的圆形披萨上有 $n$ 个配料，配料 $i$ 位于整数坐标 $(x_i, y_i)$（坐标互异），美味值为整数 $t_i$（可负）。选一个点 $(X, Y)$，从它向正下方与正左方各切一刀，取两刀之间的那一角（满足 $x_i \\le X$ 且 $y_i \\le Y$ 的全部配料），其美味值为这些配料 $t_i$ 之和。官方保证存在美味值为正的切片，求最大美味值 $T$。\n\n按官方第 (c) 问的算法实现 `tastiest_slice(toppings)`（返回三元组 $(X, Y, T)$，判题只校验 $T$；驱动会按官方检查口径验证你返回的 $(X, Y)$ 与 $T$ 自洽后输出 $T$）。改编自官方 Problem Set 4 第 4-6 题的 (b)(c)(d) 部分；隐藏用例 $n \\le 6000$，需要 $O(n \\log n)$。\n\n**输入**：第 1 行 $n$；随后 $n$ 行，每行三个整数 $x\\ y\\ t$。\n\n**输出**：一个整数 $T$——最大切片美味值。",
+      "statementEn": "A round pizza of radius $z$ carries $n$ toppings; topping $i$ sits at integer coordinates $(x_i, y_i)$ (all distinct) with integer tastiness $t_i$ (possibly negative). Pick a point $(X, Y)$ and cut straight down and straight left from it, taking the slice containing exactly the toppings with $x_i \\le X$ and $y_i \\le Y$; its tastiness is the sum of their $t_i$. The input guarantees a slice of positive tastiness exists; find the maximum tastiness $T$.\n\nImplement `tastiest_slice(toppings)` with the official part-(c) algorithm (it returns a triple $(X, Y, T)$; only $T$ is judged — the driver validates your $(X, Y)$ against $T$ exactly as the official checker does, then prints $T$). Adapted from parts (b)(c)(d) of Problem 4-6, official Problem Set 4; hidden cases have $n \\le 6000$ and need $O(n \\log n)$.\n\n**Input**: line 1, $n$; then $n$ lines, each three integers $x\\ y\\ t$.\n\n**Output**: one integer $T$ — the maximum slice tastiness.",
+      "editable": [
+        "tastiest_slice.py"
+      ],
+      "focus": {
+        "file": "tastiest_slice.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5\n-7 8 5\n2 -4 3\n7 10 -1\n4 -3 9\n-5 1 9\n",
+            "output": "26\n",
+            "hidden": false
+          },
+          {
+            "input": "10\n15 -1 0\n7 11 -7\n20 -8 9\n-16 -4 13\n0 -11 18\n19 -13 -8\n16 1 -14\n-14 -3 10\n-7 13 1\n6 -10 17\n",
+            "output": "59\n",
+            "hidden": false
+          },
+          {
+            "input": "15\n3 11 30\n-25 -8 16\n-21 6 31\n-3 20 -3\n-9 -22 8\n-24 19 -23\n-7 -20 11\n7 27 29\n-14 22 -24\n24 21 11\n-17 12 -24\n16 -13 28\n-26 -27 -3\n-1 29 -4\n-16 -29 -19\n",
+            "output": "102\n",
+            "hidden": false
+          },
+          {
+            "input": "25\n-41 5 -4\n-43 50 -1\n-19 -42 -32\n-34 34 30\n28 -5 -10\n14 -29 21\n-31 -27 -8\n0 -48 -21\n44 -32 19\n-3 19 8\n8 -35 -23\n22 36 -21\n-49 -16 31\n49 15 6\n-40 -13 2\n2 -9 43\n47 3 35\n-44 45 21\n17 18 -10\n-50 -26 7\n-10 -47 -14\n-2 39 -27\n-36 -8 2\n-25 -7 -13\n-1 -6 -27\n",
+            "output": "89\n",
+            "hidden": false
+          },
+          {
+            "input": "50\n36 -81 -4\n24 -36 55\n-37 -19 -58\n23 -85 59\n46 92 -73\n-57 12 13\n9 -1 13\n-68 -94 -35\n-12 83 11\n62 -82 -17\n71 69 16\n-76 25 -76\n-67 11 -75\n95 75 -3\n-39 19 -77\n-3 -87 45\n-66 -31 31\n58 22 -26\n-38 -89 5\n-79 26 47\n-33 39 3\n-27 97 35\n72 -45 -11\n63 -30 36\n-21 -69 -64\n-73 28 -53\n-86 66 -24\n32 -34 33\n-17 -25 -60\n55 7 0\n47 -93 49\n3 -90 -76\n-41 78 53\n76 -61 81\n17 -70 36\n0 50 -61\n-51 33 100\n98 -75 -46\n54 81 88\n-52 35 91\n-23 53 49\n-96 -65 66\n-22 94 -42\n1 45 53\n18 -62 -12\n44 34 -8\n-16 -74 -74\n-92 2 -42\n-98 96 76\n10 -63 98\n",
+            "output": "301\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact"
+      },
+      "timeMs": 4000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "第 7 讲：二叉树（二）：AVL 树",
+          "href": "/courses/6-006/learn/lec07"
+        }
+      ],
+      "hints": [
+        "先按 $x$ 从小到大排序，逐个把配料 $(y_i, t_i)$ 插入「键为 $y$、值为 $t$」的集合 AVL——这样任一时刻树里恰好是 $x \\le X$ 的全部配料。",
+        "对每个 $X=x_i$，最优的 $Y$ 由 `max_prefix()` 给出：最大前缀和就是「该列之下」能取到的最大美味值；对每一列取最大即全局答案。",
+        "复杂度：排序 $O(n\\log n)$ + $n$ 次 $O(\\log n)$ 插入与 $O(1)$ 查询；第 6 题的增广直接复用。"
+      ],
+      "tags": [
+        "AVL 树",
+        "增广",
+        "最优化"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-991b",
+  "title": "Getting an A",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/991/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n译者注：在俄罗斯最常见的评分系统中，有四个等级：5、4、3、2，分数越高越好，大致对应于美国的 A、B、C 和 F。\n\n学期即将结束，学生们开始关注自己的成绩。今天，一位教授告诉他的学生们，本课程的成绩将自动生成——他会计算本学期所有实验作业的平均分（算术平均值），并四舍五入到最接近的整数。四舍五入时会偏向学生——$4.5$ 会被向上取整为 $5$（如样例 3），但 $4.4$ 会被向下取整为 $4$。\n\n这对 Vasya 来说不是好消息，因为他原本以为这些实验作业不会影响成绩，所以他可能得不到 $5$（甚至可能拿到可怕的 $2$）。不过，教授允许他选择性地重做一些实验作业，以提高自己的平均分。Vasya 想要用尽量少的重做次数，来获得课程的 $5$。当然，Vasya 重做的实验作业都会得到 $5$。\n\n请帮助 Vasya 计算，他至少需要重做多少次实验作业才能获得 $5$。\n\n### 输入格式\n\n第一行包含一个整数 $n$，表示 Vasya 的实验作业成绩数（$1 \\leq n \\leq 100$）。\n\n第二行包含 $n$ 个整数，每个整数在 $2$ 到 $5$ 之间，表示 Vasya 的实验作业成绩。\n\n### 输出格式\n\n输出一个整数，表示 Vasya 至少需要重做多少次实验作业。\n\n保证 Vasya 总能通过重做足够多的实验作业获得 $5$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n4 4 4\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n4\n5 4 5 5\n\n输出：\n0\n```\n\n**样例 3**\n\n```text\n输入：\n4\n5 3 3 5\n\n输出：\n1\n```\n\n### 说明/提示\n\n在第一个样例中，只需重做两次实验作业，将两个 $4$ 变为 $5$ 即可。\n\n在第二个样例中，Vasya 的平均分已经是 $4.75$，所以他无需重做任何实验作业就能获得 $5$。\n\n在第三个样例中，Vasya 需要重做一次实验作业，将一个 $3$ 变为 $5$，这样平均分正好是 $4.5$，最终成绩会是 $5$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n4 4 4",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "4\n5 4 5 5",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "4\n5 3 3 5",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy",
+    "sortings"
+  ],
+  "statementEn": "Translator's note: in Russia's most widespread grading system, there are four grades: 5, 4, 3, 2, the higher the better, roughly corresponding to A, B, C and F respectively in American grading system.\n\nThe term is coming to an end and students start thinking about their grades. Today, a professor told his students that the grades for his course would be given out automatically  — he would calculate the simple average (arithmetic mean) of all grades given out for lab works this term and round to the nearest integer. The rounding would be done in favour of the student — $4.5$ would be rounded up to $5$ (as in example 3), but $4.4$ would be rounded down to $4$.\n\nThis does not bode well for Vasya who didn't think those lab works would influence anything, so he may receive a grade worse than $5$ (maybe even the dreaded $2$). However, the professor allowed him to redo some of his works of Vasya's choosing to increase his average grade. Vasya wants to redo as as few lab works as possible in order to get $5$ for the course. Of course, Vasya will get $5$ for the lab works he chooses to redo.\n\nHelp Vasya — calculate the minimum amount of lab works Vasya has to redo.\n\n### Input\n\nThe first line contains a single integer $n$ — the number of Vasya's grades ($1 \\leq n \\leq 100$).\n\nThe second line contains $n$ integers from $2$ to $5$ — Vasya's grades for his lab works.\n\n### Output\n\nOutput a single integer — the minimum amount of lab works that Vasya has to redo. It can be shown that Vasya can always redo enough lab works to get a $5$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n4 4 4\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4\n5 4 5 5\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n4\n5 3 3 5\n\nOutput:\n1\n```\n\n### Note\n\nIn the first sample, it is enough to redo two lab works to make two $4$s into $5$s.\n\nIn the second sample, Vasya's average is already $4.75$ so he doesn't have to redo anything to get a $5$.\n\nIn the second sample Vasya has to redo one lab work to get rid of one of the $3$s, that will make the average exactly $4.5$ so the final grade would be $5$.\n"
+}

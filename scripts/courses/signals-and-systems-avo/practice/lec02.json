@@ -1,0 +1,43 @@
+[
+  {
+    "id": "lec02-q1",
+    "type": "text",
+    "origin": "official",
+    "prompt": "信号 $x(t)=\\cos\\bigl(\\tfrac{\\pi}{3}t+2\\pi\\bigr)$ 的基波周期是多少秒？（相位不影响周期）",
+    "answer": [
+      "6",
+      "6s",
+      "6 s",
+      "6秒"
+    ],
+    "explain": "$T=\\dfrac{2\\pi}{\\omega_0}=\\dfrac{2\\pi}{\\pi/3}=6$；延迟与相位都不改变周期。改编自官方习题 P2.1a（$\\omega_0=\\pi/3\\Rightarrow T=6$ s）；实算 `2*pi/(pi/3)` 得 `6.0`。"
+  },
+  {
+    "id": "lec02-q2",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "序列 $x[n]=\\cos\\bigl(\\tfrac{3\\pi}{4}n+\\tfrac{\\pi}{4}\\bigr)$ 的基波周期 $N$ 是多少？",
+    "options": [
+      "$N=8$",
+      "$N=6$",
+      "$N=4$",
+      "不是周期序列"
+    ],
+    "answer": 0,
+    "explain": "周期性条件 $\\Omega_0 N=2\\pi m$：$\\dfrac{\\Omega_0}{2\\pi}=\\dfrac{3}{8}$，最简分数的分母为 $8$，故 $N=8$（验证 $\\tfrac{3\\pi}{4}\\times 8=6\\pi=2\\pi\\times 3$）。改编自官方习题 P2.2a(ii)；实算穷举 $N\\le 2000$ 最小解为 $8$。"
+  },
+  {
+    "id": "lec02-q3",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "下列离散时间正弦序列中，哪一个**不是**周期序列？",
+    "options": [
+      "$\\cos\\bigl(\\tfrac{\\pi}{2}n\\bigr)$",
+      "$\\cos\\bigl(\\tfrac{3\\pi}{4}n\\bigr)$",
+      "$\\cos\\bigl(\\pi n\\bigr)$",
+      "$\\cos(3n)$"
+    ],
+    "answer": 3,
+    "explain": "前三个的 $\\Omega_0/2\\pi$ 分别是 $1/4$、$3/8$、$1/2$，都是有理数，周期分别为 $N=4,8,2$；$\\cos(3n)$ 的 $\\Omega_0/2\\pi=1/(2\\pi)\\cdot 3$ 是无理数，不存在整数 $N,m$ 使 $3N=2\\pi m$，故不周期。改编自官方习题 P2.2a(iii)；实算穷举 $N\\le 5000$ 无解。"
+  }
+]

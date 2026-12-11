@@ -1,0 +1,223 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-658a",
+  "title": "Bear and Reverse Radewoosh",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/658/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nLimak 和 Radewoosh 将要竞争参加一场算法比赛。他们实力相当，但不以同样的顺序答题。\n\n有 $n$ 个问题。第 $i$ 个问题有 $p_i$ 分，需要 $t_i$ 分钟解出。题目按难度排序，也就是说 $p_i<p_{i+1},t_i<t_{i+1}$。\n\n另给出常量 $c$ ，代表分数扣除的速度。在 $x$ 分钟时上传的题目 $i$ （$x$ 指比赛开始的时间），可以得到 $max(0,p_i-c\\times x)$ 分。\n\nLimak 按照难度升序解题（从易到难）。Radewoosh 按照难度降序解题（从难到易）。\n\n你的任务是输出赢家的名字，如果是平局则输出 `Tie`。\n\n你可以假设时间大于或等于 $t_i$ 的总和，也就是说他们有时间做完所有的题目。\n\n### 输入格式\n\n第一行包含两个整数 $n$ 和 $c$ ($1\\le n\\le 50,1\\le c\\le 1000$)，代表题目数量和扣分速度。\n\n第二行包含 $n$ 个整数$p_1,p_2,p_3,...,p_n$，代表题目分值\n\n第三行包含 $n$ 个整数$t_1,t_2,t_3,...,t_n$，代表题目解答时间\n\n### 输出格式\n\n如果 Limak 赢了，输出`Limak`；\n\n如果 Radewoosh 赢了，输出`Radewoosh`；\n\n如果平局，输出`Tie`。\n\nTranslated by TianLuen\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3 2\n50 85 250\n10 15 25\n\n输出：\nLimak\n```\n\n**样例 2**\n\n```text\n输入：\n3 6\n50 85 250\n10 15 25\n\n输出：\nRadewoosh\n```\n\n**样例 3**\n\n```text\n输入：\n8 1\n10 20 30 40 50 60 70 80\n8 10 58 63 71 72 75 76\n\n输出：\nTie\n```\n\n### 说明/提示\n\n在第一个样例中共有 3 道题。Limak 的做法如下：\n\n1. Limak 在第 1 道题上花 10 分钟，得到 50 - c·10 = 50 - 2·10 = 30 分。\n2. Limak 在第 2 道题上花 15 分钟，于开赛后 10 + 15 = 25 分钟提交。第 2 道题得到 85 - 2·25 = 35 分。\n3. 他在第 3 道题上花 25 分钟，于开赛后 10 + 15 + 25 = 50 分钟提交。这道题得到 250 - 2·50 = 150 分。\n\n所以 Limak 共得 30 + 35 + 150 = 215 分。\n\nRadewoosh 按相反的顺序解题：\n\n1. Radewoosh 用 25 分钟做出第 3 道题，得到 250 - 2·25 = 200 分。\n2. 他在第 2 道题上花 15 分钟，于开赛后 25 + 15 = 40 分钟提交。这道题得到 85 - 2·40 = 5 分。\n3. 他在第 1 道题上花 10 分钟，于开赛后 25 + 15 + 10 = 50 分钟提交。这道题得到 max(0, 50 - 2·50) = max(0, -50) = 0 分。\n\nRadewoosh 总共得 200 + 5 + 0 = 205 分。Limak 得 215 分，所以 Limak 获胜。\n\n在第二个样例中，Limak 每道题都得 0 分，而 Radewoosh 先解最难的题，得到 250 - 6·25 = 100 分。其余两道题 Radewoosh 得 0 分，但他仍然是胜者。\n\n在第三个样例中，Limak 在第 1、2 道题上各得 2 分，Radewoosh 在第 8 道题上得 4 分。其他题他们都不得分，由于 2 + 2 = 4，双方打平。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3 2\n50 85 250\n10 15 25",
+        "output": "Limak",
+        "hidden": false
+      },
+      {
+        "input": "3 6\n50 85 250\n10 15 25",
+        "output": "Radewoosh",
+        "hidden": false
+      },
+      {
+        "input": "8 1\n10 20 30 40 50 60 70 80\n8 10 58 63 71 72 75 76",
+        "output": "Tie",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Limak and Radewoosh are going to compete against each other in the upcoming algorithmic contest. They are equally skilled but they won't solve problems in the same order.\n\nThere will be n problems. The i-th problem has initial score pi and it takes exactly ti minutes to solve it. Problems are sorted by difficulty — it's guaranteed that pi < pi + 1 and ti < ti + 1.\n\nA constant c is given too, representing the speed of loosing points. Then, submitting the i-th problem at time x (x minutes after the start of the contest) gives max(0,  pi - c·x) points.\n\nLimak is going to solve problems in order 1, 2, ..., n (sorted increasingly by pi). Radewoosh is going to solve them in order n, n - 1, ..., 1 (sorted decreasingly by pi). Your task is to predict the outcome — print the name of the winner (person who gets more points at the end) or a word \"Tie\" in case of a tie.\n\nYou may assume that the duration of the competition is greater or equal than the sum of all ti. That means both Limak and Radewoosh will accept all n problems.\n\n### Input\n\nThe first line contains two integers n and c (1 ≤ n ≤ 50, 1 ≤ c ≤ 1000) — the number of problems and the constant representing the speed of loosing points.\n\nThe second line contains n integers p1, p2, ..., pn (1 ≤ pi ≤ 1000, pi < pi + 1) — initial scores.\n\nThe third line contains n integers t1, t2, ..., tn (1 ≤ ti ≤ 1000, ti < ti + 1) where ti denotes the number of minutes one needs to solve the i-th problem.\n\n### Output\n\nPrint \"Limak\" (without quotes) if Limak will get more points in total. Print \"Radewoosh\" (without quotes) if Radewoosh will get more points in total. Print \"Tie\" (without quotes) if Limak and Radewoosh will get the same total number of points.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 2\n50 85 250\n10 15 25\n\nOutput:\nLimak\n```\n\n**Example 2**\n\n```text\nInput:\n3 6\n50 85 250\n10 15 25\n\nOutput:\nRadewoosh\n```\n\n**Example 3**\n\n```text\nInput:\n8 1\n10 20 30 40 50 60 70 80\n8 10 58 63 71 72 75 76\n\nOutput:\nTie\n```\n\n### Note\n\nIn the first sample, there are 3 problems. Limak solves them as follows:\n\n1. Limak spends 10 minutes on the 1-st problem and he gets 50 - c·10 = 50 - 2·10 = 30 points.\n2. Limak spends 15 minutes on the 2-nd problem so he submits it 10 + 15 = 25 minutes after the start of the contest. For the 2-nd problem he gets 85 - 2·25 = 35 points.\n3. He spends 25 minutes on the 3-rd problem so he submits it 10 + 15 + 25 = 50 minutes after the start. For this problem he gets 250 - 2·50 = 150 points.\n\nSo, Limak got 30 + 35 + 150 = 215 points.\n\nRadewoosh solves problem in the reversed order:\n\n1. Radewoosh solves 3-rd problem after 25 minutes so he gets 250 - 2·25 = 200 points.\n2. He spends 15 minutes on the 2-nd problem so he submits it 25 + 15 = 40 minutes after the start. He gets 85 - 2·40 = 5 points for this problem.\n3. He spends 10 minutes on the 1-st problem so he submits it 25 + 15 + 10 = 50 minutes after the start. He gets max(0, 50 - 2·50) = max(0,  - 50) = 0 points.\n\nRadewoosh got 200 + 5 + 0 = 205 points in total. Limak has 215 points so Limak wins.\n\nIn the second sample, Limak will get 0 points for each problem and Radewoosh will first solve the hardest problem and he will get 250 - 6·25 = 100 points for that. Radewoosh will get 0 points for other two problems but he is the winner anyway.\n\nIn the third sample, Limak will get 2 points for the 1-st problem and 2 points for the 2-nd problem. Radewoosh will get 4 points for the 8-th problem. They won't get points for other problems and thus there is a tie because 2 + 2 = 4.\n"
+}

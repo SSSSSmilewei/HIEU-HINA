@@ -1,47 +1,1918 @@
 {
  "format": "hiana-course@1",
  "slug": "njuos",
- "title": "NJU OS: Operating System Design and Implementation",
+ "title": "南京大学《操作系统原理：设计与实现》（蒋炎岩，2026 春）",
+ "titleEn": "Operating Systems: Design and Implementation (Nanjing University, Spring 2026)",
  "category": "操作系统",
- "provider": "南京大学",
- "instructors": [],
- "language": "C 语言",
- "prerequisites": "体系结构 + 扎实的 C 语言功底",
- "difficulty": 4,
- "hours": "150 小时",
- "summary": "之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获良多。蒋老师作为非常年轻的老师，有着丰富的一线代码的经验，因此课程讲授有着满满的 Hacker 风格，课上经常“一言不合”就在命令行里开始写代码……",
- "tags": [],
- "license": "介绍文字 © csdiy.wiki，MIT 许可",
+ "provider": "南京大学（Nanjing University）",
+ "instructors": [
+  "蒋炎岩（jyy）"
+ ],
+ "language": "C 语言（少量 Python）",
+ "prerequisites": "扎实的 C 语言功底（指针、结构体、位运算）与计算机系统基础（CSAPP 或 CS61C 级别）",
+ "difficulty": 5,
+ "hours": "约 150 小时",
+ "mapBiome": "night",
+ "summary": "蒋炎岩（jyy）的操作系统课：程序是状态机——从应用、硬件、数学三个视角理解操作系统；虚拟化（进程/地址空间/系统调用/链接加载）、并发（互斥/同步/Bugs/并行）、持久化（设备/文件系统/数据库）三条主线贯穿 30 讲，9 个 MiniLab 中 6 个可在站内直接写、判题。",
+ "tags": [
+  "操作系统",
+  "南京大学",
+  "jyy",
+  "并发",
+  "文件系统"
+ ],
+ "license": "课程大纲、讲义与实验题目 © 蒋炎岩（南京大学《操作系统》课程组），jyywiki.cn，CC BY-NC 4.0。站内讲义依据官方幻灯片原文与课堂录像整理编纂（幻灯片为提纲，站内补全为成文讲义，非逐字翻译），实验说明页摘译自官方实验页面并注明改编；英文版为海纳协会翻译。视频为 B 站官方录播（南京大学蒋炎岩）。仅供本校非商业学习交流使用，版权归原作者所有。",
  "intro": {
-  "community": "## 课程简介\n\n之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获良多。蒋老师作为非常年轻的老师，有着丰富的一线代码的经验，因此课程讲授有着满满的 Hacker 风格，课上经常“一言不合”就在命令行里开始写代码，很多重要知识点也都配有生动直白的代码示例。让我印象最为深刻的就是老师为了让学生更好地理解动态链接库的设计思想，甚至专门实现了一个迷你的可执行文件与一系列的二进制工具，让很多困扰我多年的问题都得到了解答。\n\n这门课的讲授思路也非常有趣，蒋老师先从“程序就是状态机”这一视角入手，为“万恶之源”并发程序建立了状态机的转化模型，并在此基础上讲授了并发控制的常见手段以及并发 bug 的应对方法。接着蒋老师将操作系统看作一系列对象（进程/线程、地址空间、文件、设备等等）以及操作它们的 API （系统调用）并结合丰富的实际例子介绍了操作系统是如何利用这系列对象虚拟化硬件资源并给应用软件提供各类服务的。最后的可持久化部分，蒋老师从 1-bit 的存储介质讲起，一步步构建起各类存储设备，并通过设备驱动抽象出一组接口来方便地设计与实现文件系统。我之前虽然上过许多门操作系统的课程，但这种讲法确实独此一家，让我收获了很多独到的视角来看待系统软件。\n\n这门课除了在理论知识的讲授部分很有新意外，注重实践也是蒋老师的一大特点。在课堂和编程作业里，蒋老师会有意无意地培养大家阅读源码、查阅手册的能力，这也是计算机从业者必备的技能。在完成第五个 MiniLab 期间，我第一次仔仔细细阅读了微软的 FAT 文件系统手册，收获了一次非常有价值的经历。\n\n编程作业共由 5个 MiniLab 和 4个 OSLab 组成。美中不足的是作业的评测机是不对校外开放的，不过在邮件“骚扰”后蒋老师还是非常慷慨地让我成功蹭课。由于课余时间有限我只完成了 5个 MiniLab，总体体验非常棒。尤其是第二个协程实验让我印象最为深刻，在不到百行的小实验里深刻体验了上下文切换的美妙与“可怕”。另外其实几个 MiniLab 都能非常方便地进行本地测试，就算没有评测机也不影响自学，因此希望大家不要聚众“骚扰”老师以图蹭课。\n\n最后再次感谢蒋老师设计并开放了这样一门非常棒的操作系统课程，这也是本书收录的第一门国内高校自主开设的计算机课程。正是有蒋老师这些年轻的新生代教师在繁重的 Tenure 考核之余的用爱发电，才让无数学子收获了难忘的本科生涯。也期待国内能有更多这样的良心好课，我也会第一时间收录进本书中让更多人受益。\n\n## 课程资源\n\n- 课程网站：<https://jyywiki.cn/OS/2022/index.html>\n- 课程视频：<https://space.bilibili.com/202224425/channel/collectiondetail?sid=192498>\n- 课程教材：<http://pages.cs.wisc.edu/~remzi/OSTEP/>\n- 课程作业：<https://jyywiki.cn/OS/2022/index.html>\n\n## 资源汇总\n\n按蒋老师的要求，我的作业实现没有开源。\n",
+  "community": "之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获良多。蒋老师作为非常年轻的老师，有着丰富的一线代码的经验，因此课程讲授有着满满的 Hacker 风格，课上经常“一言不合”就在命令行里开始写代码，很多重要知识点也都配有生动直白的代码示例。让我印象最为深刻的就是老师为了让学生更好地理解动态链接库的设计思想，甚至专门实现了一个迷你的可执行文件与一系列的二进制工具，让很多困扰我多年的问题都得到了解答。\n\n这门课的讲授思路也非常有趣，蒋老师先从“程序就是状态机”这一视角入手，为“万恶之源”并发程序建立了状态机的转化模型，并在此基础上讲授了并发控制的常见手段以及并发 bug 的应对方法。接着蒋老师将操作系统看作一系列对象（进程/线程、地址空间、文件、设备等等）以及操作它们的 API（系统调用），并结合丰富的实际例子介绍了操作系统是如何利用这系列对象虚拟化硬件资源并给应用软件提供各类服务的。最后的可持久化部分，蒋老师从 1-bit 的存储介质讲起，一步步构建起各类存储设备，并通过设备驱动抽象出一组接口来方便地设计与实现文件系统。\n\n编程作业共由多个 MiniLab 组成。美中不足的是官方评测机不对校外开放，不过几个 MiniLab 都能非常方便地进行本地测试；海纳协会已把其中 6 个改造成站内判题版，直接在网页里写、提交、看结果。\n\n以上介绍摘编自 csdiy.wiki（MIT 许可）。",
   "communitySource": {
    "kind": "website",
    "label": "csdiy.wiki",
    "url": "https://csdiy.wiki/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/NJUOS/"
   },
-  "official": "南京大学的操作系统设计与实现课程涵盖并发、虚拟化和持久化三个主要模块，通过讲座、阅读材料和实验相结合的方式进行教学。主要内容包括多处理器编程、并发控制、进程管理、内存管理、系统调用、文件系统和设备驱动程序等核心概念。课程包含 5 个编程实验和 4 个系统实验项目，涉及从用户态工具到内核级功能的实现。"
+  "official": "《操作系统原理》（Operating Systems，2026 春季学期）是南京大学计算机学院本科生课程。课程从「程序是状态机」的核心视角出发，沿虚拟化、并发、持久化三条主线讲授操作系统的设计与实现：进程与地址空间、系统调用与 C 标准库、链接与加载；多处理器编程、互斥与同步、并发缺陷与应对、并行算法与异步编程；设备驱动、文件系统与崩溃一致性、数据库系统，以及计算机系统安全与虚拟机容器。成绩构成为期末考试（50%）、期中测验（10%）与实验（40%）；实验包括 9 个 MiniLab。",
+  "officialSource": {
+   "kind": "website",
+   "label": "jyywiki.cn/OS/2026",
+   "url": "https://jyywiki.cn/OS/2026/"
+  }
  },
  "links": [
   {
    "kind": "website",
-   "label": "网站",
-   "url": "https://jyywiki.cn/OS/2022/index.html"
+   "label": "课程网站（jyywiki.cn，站内课程按 2026 春整理）",
+   "url": "https://jyywiki.cn/OS/2026/"
   },
   {
    "kind": "video",
-   "label": "视频",
-   "url": "https://space.bilibili.com/202224425/channel/collectiondetail?sid=192498"
+   "label": "B 站：2026 春季学期官方录播合集（30 讲全）",
+   "url": "https://space.bilibili.com/202224425/lists/7587348"
+  },
+  {
+   "kind": "repo",
+   "label": "实验框架仓库（git.nju.edu.cn）",
+   "url": "https://git.nju.edu.cn/jyy/os2026.git"
   },
   {
    "kind": "textbook",
-   "label": "教材",
-   "url": "http://pages.cs.wisc.edu/~remzi/OSTEP/"
+   "label": "教材：Operating Systems: Three Easy Pieces（OSTEP）",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
   },
   {
-   "kind": "assignments",
-   "label": "作业",
-   "url": "https://jyywiki.cn/OS/2022/index.html"
+   "kind": "website",
+   "label": "上一学期课程存档（2025 春）",
+   "url": "https://jyywiki.cn/OS/2025/"
   }
  ],
- "modules": []
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：这门课怎么学",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "website",
+       "label": "课程网站（jyywiki.cn）",
+       "url": "https://jyywiki.cn/OS/2026/"
+      },
+      {
+       "kind": "video",
+       "label": "B 站官方录播合集（30 讲全）",
+       "url": "https://space.bilibili.com/202224425/lists/7587348"
+      },
+      {
+       "kind": "textbook",
+       "label": "OSTEP（免费英文教材）",
+       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "title": "第一部分：绪论",
+   "group": "主线课程",
+   "items": [
+    {
+     "id": "lec01",
+     "kind": "lecture",
+     "title": "第 1 讲：课程概述",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec01",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：01 绪论：Agentic AI 时代的操作系统课",
+       "url": "https://www.bilibili.com/video/BV1opAfzpEf9"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect1.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-takeaway",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "课程给出的「操作系统的定义」是什么？",
+       "options": [
+        "软件和硬件之间的桥梁（管理软硬件资源、为应用程序提供 API 的系统软件）",
+        "一个把源代码变成可执行文件的程序",
+        "计算机开机后运行的第一款游戏",
+        "只负责显示图形界面的程序"
+       ],
+       "answer": 0,
+       "explain": "讲义 Takeaways：操作系统是软件和硬件之间的桥梁——课程通过「找到」一些合适的软件、一些相对简单的硬件，让理解操作系统变得容易。"
+      },
+      {
+       "id": "os-grade",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "2026 春季学期这门课的成绩构成是？",
+       "options": [
+        "期末考试 50% + 期中测验 10% + 实验 40%",
+        "只看期末考试",
+        "作业 100%",
+        "出勤 50% + 期末 50%"
+       ],
+       "answer": 0,
+       "explain": "课程首页：期末考试（闭卷）50%、期中测验 10%、实验 [M] 40%。"
+      }
+     ]
+    },
+    {
+     "id": "lec02",
+     "kind": "lecture",
+     "title": "第 2 讲：应用视角的操作系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec02",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：02 应用视角的操作系统",
+       "url": "https://www.bilibili.com/video/BV1KNPHzPEra"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect2.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-app-view",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "「应用视角的操作系统」把操作系统看成什么？",
+       "options": [
+        "一组对象（进程、文件、设备……）和操作它们的 API（系统调用）",
+        "一堆硬件电路",
+        "一个数据库",
+        "一种编程语言"
+       ],
+       "answer": 0,
+       "explain": "应用视角：操作系统 = 一些对象 + 操作这些对象的 API；「程序是状态机」是全课的基石视角。"
+      },
+      {
+       "id": "os-state-machine",
+       "type": "text",
+       "origin": "official",
+       "prompt": "课程把程序抽象成什么样的数学对象？（四个字）",
+       "answer": [
+        "状态机"
+       ],
+       "explain": "程序 = 状态机：初始状态 + 一条一条的语句把状态迁移到下一个状态。"
+      }
+     ]
+    },
+    {
+     "id": "lec03",
+     "kind": "lecture",
+     "title": "第 3 讲：硬件视角的操作系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec03",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：03 硬件视角的操作系统",
+       "url": "https://www.bilibili.com/video/BV18fcozAEsy"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect3.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-hw-view",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "「硬件视角的操作系统」中，volatile 变量能解决什么问题？",
+       "options": [
+        "告诉编译器不要把它优化进寄存器，每次都从内存读取",
+        "让变量变成只读",
+        "自动加锁",
+        "让变量多线程安全"
+       ],
+       "answer": 0,
+       "explain": "volatile 只禁止编译器优化（缓存到寄存器），不提供任何原子性或内存序保证——它离「线程安全」还很远。"
+      },
+      {
+       "id": "os-isr",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "CPU 响应中断时，软硬件各做什么？",
+       "options": [
+        "设备把中断号放到数据线上，CPU 保存现场后跳到中断向量表对应入口",
+        "CPU 直接重启",
+        "操作系统轮询每个设备",
+        "应用程序自己处理"
+       ],
+       "answer": 0,
+       "explain": "硬件视角：中断是设备对 CPU 的「异步过程调用」，CPU 保存被中断的状态后按中断向量跳转。"
+      }
+     ]
+    },
+    {
+     "id": "lec04",
+     "kind": "lecture",
+     "title": "第 4 讲：Scaling Law 和 Agentic AI",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec04",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：04 (Aside) LLM、Agents 和 Scaling Law",
+       "url": "https://www.bilibili.com/video/BV1gEcmzzE4P"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect4.md"
+      }
+     ],
+     "optional": true,
+     "practice": [
+      {
+       "id": "os-scaling",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "讲义对 Scaling Law 的核心观点是什么？",
+       "options": [
+        "模型能力随参数量、数据量、算力按幂律提升，算力是新时代的「石油」",
+        "摩尔定律已经让 CPU 不再重要",
+        "模型大小与能力无关",
+        "AI 不需要操作系统"
+       ],
+       "answer": 0,
+       "explain": "Aside 讲座：Bitter Lesson 反复生效——能利用算力与数据的通用机制最终获胜；这也是本课引入 Agentic AI 主题的原因。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "virtualization",
+   "title": "第二部分：虚拟化",
+   "group": "主线课程",
+   "items": [
+    {
+     "id": "lec05",
+     "kind": "lecture",
+     "title": "第 5 讲：程序和进程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec05",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：05 程序和进程；fork、execve、exit",
+       "url": "https://www.bilibili.com/video/BV1N8w9zJENu"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect5.md"
+      },
+      {
+       "kind": "repo",
+       "label": "实验框架仓库（git.nju.edu.cn）",
+       "url": "https://git.nju.edu.cn/jyy/os2026.git"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-fork-exec",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "fork 之后立即 execve 的组合在做什么？",
+       "options": [
+        "复制出一份几乎相同的进程状态，然后把它的用户态地址空间整个换成新程序",
+        "把两个程序合并",
+        "创建一个线程",
+        "关闭所有文件"
+       ],
+       "answer": 0,
+       "explain": "fork + execve 是 UNIX 创建新程序的惯用法：先复制状态机，再整体替换地址空间；PID 等内核身份保留。"
+      },
+      {
+       "id": "os-exit-code",
+       "type": "text",
+       "origin": "official",
+       "prompt": "exit(0) 的返回码 0 在 POSIX 约定里表示什么？（两个字）",
+       "answer": [
+        "成功"
+       ],
+       "explain": "0 表示成功（EXIT_SUCCESS），非 0 表示失败——命令行工具靠它串成管道和脚本。"
+      },
+      {
+       "id": "os-exec-pid",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "execve 成功后，进程的 PID 会变化吗？",
+       "options": [
+        "不变",
+        "变成新程序的 PID",
+        "随机变化",
+        "归零"
+       ],
+       "answer": 0,
+       "explain": "execve 换掉的是用户态内容（代码、数据、栈），PID、打开的文件描述符等内核身份保持不变。"
+      }
+     ]
+    },
+    {
+     "id": "lec06",
+     "kind": "lecture",
+     "title": "第 6 讲：进程的地址空间",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec06",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：06 (入侵) 进程的地址空间；mmap、munmap、mprotect",
+       "url": "https://www.bilibili.com/video/BV18nAjz9EcW"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect6.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-mmap",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "mmap 的 MAP_FIXED 标志的用途是什么？",
+       "options": [
+        "要求内核把映射放在指定虚拟地址（不到位则失败）",
+        "让内存只读",
+        "立即释放内存",
+        "共享给其他进程"
+       ],
+       "answer": 0,
+       "explain": "进程地址空间是一段「可以读写的内存」；mmap/munmap/mprotect 就是应用程序向内核申请/归还/修改这段内存的 API。"
+      },
+      {
+       "id": "os-va-space",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "32 位进程的用户地址空间大约有多大？",
+       "options": [
+        "约 4 GB（地址是 32 位的）",
+        "256 MB",
+        "64 KB",
+        "无限"
+       ],
+       "answer": 0,
+       "explain": "虚拟地址空间大小由地址位宽决定；32 位 → 2^32 ≈ 4 GB，内核通常再切走高地址一段。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m1",
+     "kind": "lab",
+     "title": "[M1] 迷宫游戏 labyrinth（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m1",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M1.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "m1-getopt",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "getopt_long 处理 --player 42 这类「带参数的长选项」，返回什么、参数在哪？",
+       "options": [
+        "返回你在 longopts 里登记的 val（如 'p'），参数在全局变量 optarg 里",
+        "返回字符串 \"player\"",
+        "返回 42",
+        "什么都不返回"
+       ],
+       "answer": 0,
+       "explain": "getopt_long 按登记表解析长短选项：命中时返回 val，参数写在 optarg；解析结束返回 -1。"
+      },
+      {
+       "id": "m1-exit-code",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "POSIX 约定下命令行工具「参数不合法」应该怎么退出？",
+       "options": [
+        "返回非 0（通常 1）",
+        "返回 0",
+        "打印后死循环",
+        "直接 abort"
+       ],
+       "answer": 0,
+       "explain": "0 = 成功、非 0 = 失败；main 的返回值就是进程退出码——这是本实验反复练习的约定。"
+      }
+     ]
+    },
+    {
+     "id": "lec07",
+     "kind": "lecture",
+     "title": "第 7 讲：访问操作系统对象",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec07",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：07 访问操作系统对象；文件描述符",
+       "url": "https://www.bilibili.com/video/BV1QFQmB7EQD"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect7.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-fd",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "文件描述符与 FILE * 的关系是什么？",
+       "options": [
+        "int 的 fd 是内核对象（open/read/close 的句柄），FILE * 是 libc 在其上的缓冲封装",
+        "完全相同",
+        "FILE * 更底层",
+        "fd 只能用于终端"
+       ],
+       "answer": 0,
+       "explain": "Everything is a file：fd 是操作系统对象的整数句柄；stdio 的 FILE * 再包一层用户态缓冲。"
+      },
+      {
+       "id": "os-everything",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "「Everything is a file」设计的好处，讲义里提到的是？",
+       "options": [
+        "用统一的 open/read/write 接口与命令行工具就能操作一切对象（管道、设备、进程信息……）",
+        "文件存储更便宜",
+        "磁盘速度更快",
+        "编译更快"
+       ],
+       "answer": 0,
+       "explain": "统一的文件接口让 cat/grep 这类工具无需修改就能操作新对象；代价是大量「隐藏在角落里的特性」。"
+      }
+     ]
+    },
+    {
+     "id": "lec08",
+     "kind": "lecture",
+     "title": "第 8 讲：终端和 UNIX Shell",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec08",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：08 (Aside) 终端和 UNIX Shell",
+       "url": "https://www.bilibili.com/video/BV1nQXsBuEUz"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect8.md"
+      }
+     ],
+     "optional": true,
+     "practice": [
+      {
+       "id": "os-shell-job",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "Shell 里 Ctrl-C 发生在管道 ./a | ./b 时，SIGINT 会发给谁？",
+       "options": [
+        "前台进程组的所有进程（a 和 b 都收到）",
+        "只发给 a",
+        "只发给 shell",
+        "谁也不发"
+       ],
+       "answer": 0,
+       "explain": "终端把 Ctrl-C 转成 SIGINT 发给前台进程组——进程组、会话与终端作业控制是 Aside 讲座的主线。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m2",
+     "kind": "lab",
+     "title": "[M2] 打印进程树 pstree（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m2",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M2.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "m2-procfs",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "Linux 把进程列表暴露给应用程序的方式是什么？",
+       "options": [
+        "文件系统里的 /proc 目录（每个进程一个数字目录）",
+        "一个专用系统调用进程表 API",
+        "全局变量",
+        "环境变量"
+       ],
+       "answer": 0,
+       "explain": "Everything is a file 的实践：/proc/<pid>/ 下 stat、status 等文本文件就是进程对象的状态。"
+      },
+      {
+       "id": "m2-snapshot",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "站内判题版 pstree 与官方实验的差别是什么？",
+       "options": [
+        "把读取 /proc 改成读标准输入的进程快照（保证判题输出确定），树的打印格式也做了规定",
+        "不需要排序",
+        "不打印进程名",
+        "改成 Java"
+       ],
+       "answer": 0,
+       "explain": "站内版用快照对应讲义里「/system/processes.json」的设想；真实 /proc 版请在本机完成。"
+      }
+     ]
+    },
+    {
+     "id": "lec09",
+     "kind": "lecture",
+     "title": "第 9 讲：C 标准库和实现（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec09",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：09 C 标准库原理",
+       "url": "https://www.bilibili.com/video/BV1GHXCBkEZf"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect9.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-stdio-buffer",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "printf 之后 fprintf 前不 fflush，输出为什么可能「乱序」？",
+       "options": [
+        "stdio 是用户态缓冲：终端是行缓冲、重定向到文件变全缓冲，刷新时机不同",
+        "内核随机调度打印",
+        "磁盘坏道",
+        "缓冲区大小为 0"
+       ],
+       "answer": 0,
+       "explain": "同一个程序 ./a.out 与 ./a.out | wc -l 行为不同——这就是 M3 要求 fflush 的原因。"
+      }
+     ]
+    },
+    {
+     "id": "lec10",
+     "kind": "lecture",
+     "title": "第 10 讲：C 标准库和实现（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec10",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：10 调试 C 标准库",
+       "url": "https://www.bilibili.com/video/BV1yu9cBCEAb"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect10.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-assert",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "讲义对 assert 的建议用法是什么？",
+       "options": [
+        "在实验代码里大量使用 assert 表达「此刻必然成立」的不变量，失败即定位 bug",
+        "assert 可以替代错误处理",
+        "发布版也要保留 assert",
+        "永远不要用 assert"
+       ],
+       "answer": 0,
+       "explain": "把「我认为」写成 assert，让程序替你检查；发布前用 NDEBUG 关闭。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m3",
+     "kind": "lab",
+     "title": "[M3] 系统调用 Profiler sperf（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m3",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M3.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "m3-execonly",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "官方 sperf 为什么强制「只能使用 execve」？",
+       "options": [
+        "强迫你理解 exec 系列都是 execve 的包装（PATH 搜索、参数拼装都是库干的活）",
+        "execve 更快",
+        "其他函数已废弃",
+        "法律原因"
+       ],
+       "answer": 0,
+       "explain": "execl/execvp 等都是 libc 对 execve 的封装；禁用包装逼你手工做 PATH 解析。"
+      },
+      {
+       "id": "m3-strace-trap",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "解析 strace -T 日志时，为什么不能在整行里搜第一个 <...>？",
+       "options": [
+        "被跟踪程序输出的字符串里可能包含酷似耗时的 <99999.9> 文本，必须锚定行尾最后一个记号",
+        "第一个 <> 一定对",
+        "strace 版本不同",
+        "正则太慢"
+       ],
+       "answer": 0,
+       "explain": "数据与结构同形——这是所有日志解析工具都要面对的现实问题。"
+      }
+     ]
+    },
+    {
+     "id": "lec11",
+     "kind": "lecture",
+     "title": "第 11 讲：链接和加载",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec11",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：11 链接和加载",
+       "url": "https://www.bilibili.com/video/BV1CoDzB5Eey"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect11.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-reloc",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "链接器重定位的本质工作是什么？",
+       "options": [
+        "把符号引用绑定到最终地址（合并各目标文件的节、修改引用处）",
+        "压缩代码",
+        "删除注释",
+        "生成调试信息"
+       ],
+       "answer": 0,
+       "explain": "链接 = 空间分配 + 符号解析 + 重定位；加载器再把可执行文件映射进地址空间并交给动态链接器处理共享库。"
+      },
+      {
+       "id": "os-dlopen",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "crepl 实验的核心系统编程组合是什么？",
+       "options": [
+        "运行时调用 gcc 编译共享库 + dlopen/dlsym 加载并调用",
+        "手写汇编",
+        "修改内核",
+        "信号处理"
+       ],
+       "answer": 0,
+       "explain": "「编译和解释没有明确边界」：每行代码即时编译、动态加载，就是 JIT 的最小雏形。"
+      }
+     ]
+    },
+    {
+     "id": "lec12",
+     "kind": "lecture",
+     "title": "第 12 讲：从零构建 Linux 应用世界（应用程序生态）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec12",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：12 从零开始构建 Linux 应用世界",
+       "url": "https://www.bilibili.com/video/BV17JDWBsEMi"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect12.md"
+      }
+     ],
+     "optional": true,
+     "practice": [
+      {
+       "id": "os-fromzero",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "「从零构建 Linux 应用世界」讲座演示的结果是什么？",
+       "options": [
+        "不依赖系统发行版的库，从 syscalls 出发把一个最小应用世界（加载器、libc、工具链）拼出来",
+        "重写了内核",
+        "安装了新发行版",
+        "删光了 libc"
+       ],
+       "answer": 0,
+       "explain": "理解「应用程序生态」的每一层都建立在什么之上：链接、加载、库与工具链层层相依。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m4",
+     "kind": "lab",
+     "title": "[M4] C 语言 REPL crepl（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m4",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M4.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "m4-wrapper",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "crepl 求表达式用的「wrapper 函数」技巧是什么？",
+       "options": [
+        "生成 int __expr_wrapper_N() { return (表达式); } 再编译成共享库调用",
+        "直接解释表达式",
+        "调用 Python",
+        "修改 main"
+       ],
+       "answer": 0,
+       "explain": "把表达式包成一个函数，就能复用「编译成 .so + dlopen」这一条路——生成代码的代码。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concurrency",
+   "title": "第三部分：并发",
+   "group": "主线课程",
+   "items": [
+    {
+     "id": "lec13",
+     "kind": "lecture",
+     "title": "第 13 讲：多处理器编程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec13",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：13 多处理器编程：从入门到放弃",
+       "url": "https://www.bilibili.com/video/BV1vgQGBREyJ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect13.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-mp-atomic",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "多处理器上 x++（一条 C 语句）是原子的吗？",
+       "options": [
+        "不是：load、add、store 多条指令间其他处理器可以插入",
+        "是，编译器保证",
+        "是，单核才不是",
+        "取决于编译器优化"
+       ],
+       "answer": 0,
+       "explain": "x++ 展开为读-改-写三步；任何一步之间都可能发生线程切换或同时修改——这引出了互斥的需求。"
+      },
+      {
+       "id": "os-memory-model",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "宽松内存模型（如 TSO）对程序员意味着什么？",
+       "options": [
+        "不同处理器的写操作被别人观察到的顺序可能与程序序不同，需要内存屏障/原子指令",
+        "所有访问都是原子的",
+        "寄存器会丢失",
+        "不需要锁"
+       ],
+       "answer": 0,
+       "explain": "x86 的 TSO 只放宽 Store→Load；ARM 更宽。讲义用状态机与工具演示了这些「反直觉」行为。"
+      }
+     ]
+    },
+    {
+     "id": "lec14",
+     "kind": "lecture",
+     "title": "第 14 讲：并发控制：互斥",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec14",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：14 并发控制：互斥",
+       "url": "https://www.bilibili.com/video/BV1hNdhB1Efe"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect14.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-spinlock",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "自旋锁与互斥锁的适用场景差异是？",
+       "options": [
+        "自旋锁适合临界区极短（等待比切换便宜），阻塞锁适合长临界区",
+        "完全相同",
+        "自旋锁永远更好",
+        "阻塞锁已淘汰"
+       ],
+       "answer": 0,
+       "explain": "自旋浪费 CPU 但省下上下文切换；「先自旋几次再睡眠」是混合策略。"
+      },
+      {
+       "id": "os-cas",
+       "type": "text",
+       "origin": "official",
+       "prompt": "实现无锁互斥常用的原子指令叫什么？（中英文任一）",
+       "answer": [
+        "compare-and-swap",
+        "CAS",
+        "比较并交换",
+        "compare and swap"
+       ],
+       "explain": "CAS（比较并交换）是 spinlock 与无锁数据结构的基石。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m5",
+     "kind": "lab",
+     "title": "[M5] 并行内存分配器 mymalloc（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m5",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M5.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "m5-fastpath",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "现代内存分配器（tcmalloc/jemalloc）的核心思想是什么？",
+       "options": [
+        "fast path 在线程本地完成（无锁），slow path 才碰全局结构",
+        "每次都全局加锁",
+        "所有线程共享一个空闲链",
+        "不回收内存"
+       ],
+       "answer": 0,
+       "explain": "「system 的方法」胜过精巧数据结构：区分快慢路径，让常见情形无锁并行。"
+      },
+      {
+       "id": "m5-freestanding",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "freestanding 环境指什么？",
+       "options": [
+        "只有 vmalloc/vmfree 这类底层接口、没有完整 libc 的环境（如内核、嵌入式）",
+        "没有 CPU 的环境",
+        "无操作系统的裸机同义词，且本实验即裸机",
+        "云服务器"
+       ],
+       "answer": 0,
+       "explain": "本实验的分配器代码不依赖其他库函数，可以直接放进内核或 libc——这就是 freestanding 的意义。"
+      }
+     ]
+    },
+    {
+     "id": "lec15",
+     "kind": "lecture",
+     "title": "第 15 讲：并发控制：同步（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec15",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：15 并发控制：条件变量和万能同步方法",
+       "url": "https://www.bilibili.com/video/BV1t3dQBAEzd"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect15.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-condvar",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "条件变量正确的等待姿势是什么？",
+       "options": [
+        "while (条件不成立) pthread_cond_wait(&cv, &mu); ——用 while 防虚假唤醒",
+        "if 里调用一次即可",
+        "先 sleep 再判断",
+        "不需要锁"
+       ],
+       "answer": 0,
+       "explain": "万能同步方法：锁 + while + condition variable；虚假唤醒与竞争都靠 while 兜底。"
+      },
+      {
+       "id": "os-semaphore",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "信号量与条件变量的关系是什么？",
+       "options": [
+        "信号量 = 计数器 + 等待队列，条件变量必须配锁使用，信号量可独立完成计数同步",
+        "完全一样",
+        "信号量更慢",
+        "条件变量已淘汰"
+       ],
+       "answer": 0,
+       "explain": "两者可互相实现；信号量适合「计数资源」，条件变量适合「等待某条件成立」。"
+      }
+     ]
+    },
+    {
+     "id": "lec16",
+     "kind": "lecture",
+     "title": "第 16 讲：并发控制：同步（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec16",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：16 并发控制：信号量",
+       "url": "https://www.bilibili.com/video/BV1yQogB2Esf"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect16.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-prodcons",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "生产者-消费者问题需要哪几类同步原语？",
+       "options": [
+        "互斥锁保护共享缓冲 + 两个信号量/条件变量分别表达「有空位」「有产品」",
+        "只需要一把锁",
+        "只需要信号量",
+        "不需要同步"
+       ],
+       "answer": 0,
+       "explain": "两个方向的等待各需要一个条件；环形缓冲 + 计数是经典组合。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m6",
+     "kind": "lab",
+     "title": "[M6] GPT-2 并行推理 gpt.c（本机实验）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m6",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M6.md"
+      }
+     ]
+    },
+    {
+     "id": "lec17",
+     "kind": "lecture",
+     "title": "第 17 讲：并发 Bugs 和应对",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec17",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：17 并发 Bugs 和应对",
+       "url": "https://www.bilibili.com/video/BV1Jg96BjE68"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect17.md"
+      },
+      {
+       "kind": "assignments",
+       "label": "站内判题：并发模型检验 interleave",
+       "url": "/oj/njuos/concurrency/interleave"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-bug-kinds",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "讲义归纳的典型并发 Bug 有哪几类？",
+       "options": [
+        "数据竞争、原子性违反、顺序违反（以及死锁）",
+        "语法错误、拼写错误",
+        "内存泄漏、悬垂指针",
+        "缓存失效"
+       ],
+       "answer": 0,
+       "explain": "三类主要并发缺陷之外，死锁（循环等待）也单列——模型检验工具能自动找出它们。"
+      },
+      {
+       "id": "os-model-check",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "有界模型检验怎么验证并发程序？",
+       "options": [
+        "把程序建成状态机，穷举所有线程调度的交织路径，检查是否存在违反断言的可达状态",
+        "随机跑很多次",
+        "只看代码",
+        "凭直觉"
+       ],
+       "answer": 0,
+       "explain": "小状态空间可以穷举：interleave 判题题就是它的一次完整实现。"
+      }
+     ]
+    },
+    {
+     "id": "lec18",
+     "kind": "lecture",
+     "title": "第 18 讲：并行算法与数据结构",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec18",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：18 并行算法和数据结构",
+       "url": "https://www.bilibili.com/video/BV1WqdTBiEkN"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect18.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-parallel-ds",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "并行数据结构设计的核心权衡是什么？",
+       "options": [
+        "细粒度锁/无锁提升并行度 vs. 复杂度与可维护性",
+        "锁越多越好",
+        "单线程最快",
+        "数据结构与并发无关"
+       ],
+       "answer": 0,
+       "explain": "讲义展示了并行链表/队列从粗锁到细锁再到无锁的演进，也讨论了 fast/slow path。"
+      }
+     ]
+    },
+    {
+     "id": "lec19",
+     "kind": "lecture",
+     "title": "第 19 讲：异步编程模型",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec19",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：19 协程、Goroutine、异步编程",
+       "url": "https://www.bilibili.com/video/BV1dVRdBpEze"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect19.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-coroutine",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "协程与线程的本质区别是什么？",
+       "options": [
+        "协程的切换点由程序自己决定（yield），由用户态调度器完成，切换不进内核",
+        "协程是内核线程",
+        "协程不能用栈",
+        "没有区别"
+       ],
+       "answer": 0,
+       "explain": "协程 = 用户态的、协作式的状态机切换；M6 之前的「线程库」实验用 ucontext/汇编亲手实现它。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m7",
+     "kind": "lab",
+     "title": "[M7] HTTP 服务器 httpd（本机实验）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m7",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M7.md"
+      }
+     ]
+    },
+    {
+     "id": "lec20",
+     "kind": "lecture",
+     "title": "第 20 讲：CPU、GPU 和 SIMT 编程模型",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec20",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：20 CPU、SIMD 和 GPU",
+       "url": "https://www.bilibili.com/video/BV1df536aEMk"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect20.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-simd",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "SIMT（如 GPU）编程模型的特点是什么？",
+       "options": [
+        "一个线程束共享一个程序计数器，锁步执行，靠掩码处理分支；访存合并成宽事务",
+        "每个线程独立 CPU",
+        "只能做图形",
+        "不需要并行思维"
+       ],
+       "answer": 0,
+       "explain": "SIMD/SIMT 用硬件级并行掩盖延迟；讲义演示了 CPU 的 SIMD 内联函数与 GPU 的思想对照。"
+      }
+     ]
+    },
+    {
+     "id": "lec21",
+     "kind": "lecture",
+     "title": "第 21 讲：数据中心和并发编程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec21",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：21 一个 Token 的旅程",
+       "url": "https://www.bilibili.com/video/BV1zS5R6tEWZ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect21.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-token-journey",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "「一个 Token 的旅程」讲座的主线是什么？",
+       "options": [
+        "从网页提问到 GPU 生成 token 的全链路：网络、负载均衡、KV 缓存、显存与算力调度",
+        "自然语言的语法",
+        "区块链",
+        "操作系统历史"
+       ],
+       "answer": 0,
+       "explain": "把课程学的并发、缓存、设备与调度放到现代 AI 数据中心里对照——这是本课的新增视角。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "persistence",
+   "title": "第四部分：持久化",
+   "group": "主线课程",
+   "items": [
+    {
+     "id": "lec22",
+     "kind": "lecture",
+     "title": "第 22 讲：设备和驱动程序",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec22",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：22 输入输出设备和驱动",
+       "url": "https://www.bilibili.com/video/BV1dYLq6gE8W"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect22.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-device-driver",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "设备驱动在操作系统里的角色是什么？",
+       "options": [
+        "把「设备寄存器编程」封装成 read/write 等统一接口（如把键盘中断变成 read 的数据）",
+        "替代内核",
+        "只管显卡",
+        "用户态程序"
+       ],
+       "answer": 0,
+       "explain": "驱动 = 设备的「库」：中断/轮询/DMA 在这里被翻译成文件 API 的字节流。"
+      }
+     ]
+    },
+    {
+     "id": "lec23",
+     "kind": "lecture",
+     "title": "第 23 讲：持久数据的存储",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec23",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：23 存储设备原理",
+       "url": "https://www.bilibili.com/video/BV1RHLh6pEqn"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect23.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-storage-stack",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "一次 write() 到磁盘要经过哪些层次？",
+       "options": [
+        "系统调用 → 文件系统（页缓存）→ 块设备驱动 → 磁盘固件（缓存/介质）",
+        "直接到磁盘",
+        "只到内存",
+        "只到总线"
+       ],
+       "answer": 0,
+       "explain": "每一层都有缓存与异步——这既是性能的来源，也是崩溃一致性问题的来源。"
+      }
+     ]
+    },
+    {
+     "id": "lec24",
+     "kind": "lecture",
+     "title": "第 24 讲：文件系统 API（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec24",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：24 文件系统 API（一）",
+       "url": "https://www.bilibili.com/video/BV1hAGr6vEi9"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect24.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-fs-api",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "文件系统 API 的设计核心对象是什么？",
+       "options": [
+        "文件（字节序列 + 元数据）与目录（名字到文件的映射），fd + 目录项两层句柄",
+        "只有 int",
+        "字符串",
+        "数据库表"
+       ],
+       "answer": 0,
+       "explain": "UNIX 把「一切」抽象成文件字节流；目录树 + 链接 + fd 语义是后面实现部分的靶子。"
+      }
+     ]
+    },
+    {
+     "id": "lec25",
+     "kind": "lecture",
+     "title": "第 25 讲：文件系统 API（二）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec25",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：25 文件系统 API（二）",
+       "url": "https://www.bilibili.com/video/BV12gVs6SExQ"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect25.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-journal-fs",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "日志式文件系统（journaling）解决什么问题？",
+       "options": [
+        "崩溃时文件系统元数据的一致性：先把要做的修改写进日志再落盘，崩溃后按日志重放或回滚",
+        "磁盘速度",
+        "文件名太长",
+        "用户权限"
+       ],
+       "answer": 0,
+       "explain": "fsync + 顺序写日志 = 崩溃后可恢复；数据库的 WAL 与此同源（M9 实验的核心思想）。"
+      }
+     ]
+    },
+    {
+     "id": "lec26",
+     "kind": "lecture",
+     "title": "第 26 讲：文件系统实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec26",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：26 文件系统实现和崩溃一致性",
+       "url": "https://www.bilibili.com/video/BV12EV66bErd"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect26.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-fs-impl",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "FAT32 的目录项里存了什么？",
+       "options": [
+        "8.3 短名、属性字节、大小、首簇号（时间戳等元数据）",
+        "文件的完整内容",
+        "inode 的全部指针",
+        "磁盘序列号"
+       ],
+       "answer": 0,
+       "explain": "fsrecov 实验恢复的正是这些幸存的目录项：名字、大小、首簇——FAT 链没了就靠「连续簇 + BMP 头」验证。"
+      },
+      {
+       "id": "os-cluster",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "FAT32 中「簇」是什么？",
+       "options": [
+        "数据分配的基本单位：若干连续扇区（本实验镜像为 8 扇区 = 4096 字节）",
+        "CPU 缓存行",
+        "目录的同义词",
+        "网络分组"
+       ],
+       "answer": 0,
+       "explain": "mkfs.fat -S 512 -s 8：每簇 8×512 = 4096 字节——文件占用整数个簇，尾簇剩余空间浪费。"
+      }
+     ]
+    },
+    {
+     "id": "lec27",
+     "kind": "lecture",
+     "title": "第 27 讲：数据库系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec27",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：27 数据库系统",
+       "url": "https://www.bilibili.com/video/BV1eqEA6JEZA"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect27.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-db-acid",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "数据库 ACID 中的 D（持久性）靠什么机制保证？",
+       "options": [
+        "WAL + fsync：先写日志并强制落盘，再改数据页，崩溃后按日志恢复",
+        "内存大",
+        "RAID 硬盘",
+        "定时快照就够了"
+       ],
+       "answer": 0,
+       "explain": "libkvdb 实验把 WAL 的最小形态（追加日志 + 校验和 + fsync）亲手写了一遍。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m8",
+     "kind": "lab",
+     "title": "[M8] 文件系统恢复 fsrecov（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m8",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M8.md"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec28",
+     "kind": "lecture",
+     "title": "第 28 讲：计算机系统安全",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec28",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：28 计算机系统安全",
+       "url": "https://www.bilibili.com/video/BV1qkEX6FEb5"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect28.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-security",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "讲义里「最小权限原则」在操作系统里的体现是什么？",
+       "options": [
+        "每个进程/用户只拿到完成任务所需的最小能力（uid、capability、沙箱）",
+        "root 共享密码",
+        "所有人可写 /etc/passwd",
+        "关闭防火墙"
+       ],
+       "answer": 0,
+       "explain": "安全 = 隔离 + 权限边界；接下来的虚拟机与容器就是不同的隔离实现。"
+      }
+     ]
+    },
+    {
+     "id": "lec29",
+     "kind": "lecture",
+     "title": "第 29 讲：虚拟机和容器",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec29",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：29 虚拟机和容器",
+       "url": "https://www.bilibili.com/video/BV1uaEB66EAH"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect29.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-vm-container",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "虚拟机与容器的隔离边界差异是？",
+       "options": [
+        "虚拟机虚拟整套硬件（Hypervisor 层），容器共享内核、靠 namespace/cgroup 做轻量隔离",
+        "完全一样",
+        "容器更重",
+        "虚拟机不需要内核"
+       ],
+       "answer": 0,
+       "explain": "Docker = namespace（可见性隔离）+ cgroup（资源限额）+ 分层镜像；两者性能与安全边界不同。"
+      }
+     ]
+    },
+    {
+     "id": "lab-m9",
+     "kind": "lab",
+     "title": "[M9] 键值数据库 libkvdb（站内可判题）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lab-m9",
+       "title": "实验说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "labs",
+       "label": "官方实验说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/labs/M9.md"
+      }
+     ],
+     "practice": []
+    },
+    {
+     "id": "lec30",
+     "kind": "lecture",
+     "title": "第 30 讲：课程总结与 Agentic AI 的未来",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lec30",
+       "title": "讲义"
+      }
+     ],
+     "videos": [
+      {
+       "kind": "video",
+       "label": "B 站：30 Agentic AI 和我们的未来；课程总结",
+       "url": "https://www.bilibili.com/video/BV1q2jh6FEhX"
+      }
+     ],
+     "links": [
+      {
+       "kind": "notes",
+       "label": "官方讲义原文（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/lect30.md"
+      }
+     ],
+     "practice": [
+      {
+       "id": "os-agent-future",
+       "type": "choice",
+       "origin": "official",
+       "prompt": "课程结尾对未来操作系统的展望是什么？",
+       "options": [
+        "Agentic AI 大量进入开发与运维，操作系统的抽象（对象、API、状态机）依然是最可靠的思维工具",
+        "操作系统课将被取消",
+        "AI 不需要 API",
+        "硬件不再重要"
+       ],
+       "answer": 0,
+       "explain": "课程总结：机器能写代码，但「操作系统如何思考」依然是判断 AI 产出正确性的根基。"
+      }
+     ]
+    },
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "考核说明"
+      }
+     ],
+     "videos": [],
+     "links": [
+      {
+       "kind": "exams",
+       "label": "官方期末考试说明（jyywiki）",
+       "url": "https://jyywiki.cn/OS/2026/"
+      }
+     ],
+     "practice": []
+    }
+   ]
+  }
+ ]
 }

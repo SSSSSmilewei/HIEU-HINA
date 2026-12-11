@@ -1,0 +1,227 @@
+{
+  "format": "hiana-assignment@1",
+  "course": "cs336",
+  "id": "a3-scaling",
+  "title": "作业 3：Scaling——Chinchilla 配比、FLOPs 计算器与缩放律拟合",
+  "semester": "sp26",
+  "language": "zh",
+  "source": "https://github.com/stanford-cs336/assignment3",
+  "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
+  "item": "a3",
+  "repoDir": "assignment/a3",
+  "intro": "对应官方 Assignment 3「Scaling」的可离线部分：Chinchilla 最优配比、训练 FLOPs 与墙钟时间的计算、缩放定律的幂律拟合（官方作业用 API 拉真实训练数据拟合，站内改为给定的合成数据，数学完全一样）。\n\n见[讲义 9：缩放定律一](/courses/cs336/learn/scaling-laws)。浮点题按 $10^{-4}$ 容差判题；FLOPs 一题是**大整数**精确算术（Python 大整数无溢出），最后一行时间按容差。",
+  "problems": [
+    {
+      "format": "hiana-problem@1",
+      "id": "chinchilla-optimal",
+      "title": "第 1 题：Chinchilla 最优配比与训练时间",
+      "titleEn": "Task 1: Chinchilla-Optimal Allocation and Training Time",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "按 Chinchilla 的算力最优配比做规划（官方 Assignment 3 的 scaling 规划题，见[讲义 9：缩放定律一](/courses/cs336/learn/scaling-laws)）。\n\n**输入**（一行 5 个数，空白分隔）：`C r gpus flops mfu`\n\n- `C`：总算力预算（FLOPs，可能到 $10^{23}$ 量级，读成浮点数即可）；`r`：每个参数配多少 token（Chinchilla 约 20）；\n- `gpus`：GPU 数量；`flops`：单卡峰值 FLOPs/s；`mfu`：算力利用率（如 0.4）。\n\n**输出**（3 行，各保留 6 位小数）：\n\n1. 最优参数量 $N$：把 $C = 6ND$ 与 $D = rN$ 联立，解得 $N = \\sqrt{C/(6r)}$；\n2. 最优数据量 $D = rN$；\n3. 用满这笔算力需要的墙钟时间（小时）：$C / (\\text{gpus} \\cdot \\text{flops} \\cdot \\text{mfu}) / 3600$。",
+      "statementEn": "Plan a compute-optimal training run à la Chinchilla (the scaling-planning exercise of the official Assignment 3; see [Lecture 9: Scaling Laws](/courses/cs336/learn/scaling-laws)).\n\n**Input** (5 numbers on one line, whitespace-separated): `C r gpus flops mfu`\n\n- `C`: total compute budget in FLOPs (up to the $10^{23}$ scale; parse as float); `r`: tokens per parameter (about 20 for Chinchilla);\n- `gpus`: GPU count; `flops`: peak FLOPs/s per GPU; `mfu`: model FLOPs utilization (e.g. 0.4).\n\n**Output** (3 lines, 6 decimal places each):\n\n1. optimal parameter count $N$: combine $C = 6ND$ with $D = rN$, giving $N = \\sqrt{C/(6r)}$;\n2. optimal token count $D = rN$;\n3. wall-clock time to spend the budget, in hours: $C / (\\text{gpus} \\cdot \\text{flops} \\cdot \\text{mfu}) / 3600$.",
+      "editable": [
+        "chinchilla.py"
+      ],
+      "focus": {
+        "file": "chinchilla.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "6e20 20 1024 989e12 0.4\n",
+            "output": "2236067977.499790\n44721359549.995796\n0.411427\n",
+            "hidden": false
+          },
+          {
+            "input": "1.2e21 20 512 312e12 0.5\n",
+            "output": "3162277660.168379\n63245553203.367584\n4.173344\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 9：缩放定律一",
+          "href": "/courses/cs336/learn/scaling-laws"
+        },
+        {
+          "label": "Chinchilla 论文"
+        }
+      ],
+      "hints": [
+        "两条方程两个未知数：C = 6·N·D 且 D = r·N，代进去得 6r·N² = C。",
+        "单位别丢：flops 是每秒，除完要再除 3600 变小时。",
+        "C 很大但 Python 浮点够用（double 到 1e308）。"
+      ],
+      "tags": [
+        "chinchilla",
+        "缩放定律",
+        "算力"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "flops-calculator",
+      "title": "第 2 题：训练 FLOPs 与墙钟时间计算器",
+      "titleEn": "Task 2: Training FLOPs and Wall-Clock Calculator",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "medium",
+      "statement": "把「参数量 → 训练 FLOPs → 墙钟时间」整条链路算清楚（见[讲义 2：资源核算](/courses/cs336/learn/resource-accounting)与[讲义 9](/courses/cs336/learn/scaling-laws)）。前三行是**整数**精确比较，第四行按 $10^{-4}$ 容差。\n\n**架构**：与作业 2 第 2 题相同——$N = Vd + L(4d^2 + 3hd + 2d) + d$（嵌入与输出共享、每层 4 个注意力投影 + 3 个前馈矩阵 + 2 个 RMSNorm、末尾 1 个 RMSNorm）。\n\n**输入**（一行 10 个整数）：`L d V h b s steps gpus flops mfu_ppt`\n\n- 架构四元组 $L, d, V, h$；训练配置 $b$（批大小）、$s$（序列长度）、`steps`（优化器步数）；\n- 集群三要素：`gpus` 卡数、`flops` 单卡峰值 FLOPs/s、`mfu_ppt` 利用率（千分数，如 400 表示 40%）。\n\n**输出**（4 行）：\n\n1. 参数量 $N$；\n2. 训练 token 数 $D = b \\cdot s \\cdot \\text{steps}$；\n3. 训练总 FLOPs $6ND$（大整数）；\n4. 墙钟时间（小时）$= \\dfrac{6ND}{\\text{gpus} \\cdot \\text{flops} \\cdot \\text{mfu}} / 3600$，其中 mfu = `mfu_ppt`/1000。",
+      "statementEn": "Compute the full chain from parameters to training FLOPs to wall-clock time (see [Lecture 2: Resource Accounting](/courses/cs336/learn/resource-accounting) and [Lecture 9](/courses/cs336/learn/scaling-laws)). The first three lines compare **exactly as integers**; the fourth uses a $10^{-4}$ tolerance.\n\n**Architecture**: same as Task 2 of Assignment 2 — $N = Vd + L(4d^2 + 3hd + 2d) + d$ (tied embedding, 4 attention projections + 3 FFN matrices + 2 RMSNorms per layer, one final RMSNorm).\n\n**Input** (10 integers on one line): `L d V h b s steps gpus flops mfu_ppt`\n\n- architecture tuple $L, d, V, h$; training configuration $b$ (batch), $s$ (sequence length), `steps` (optimizer steps);\n- cluster triple: `gpus` GPU count, `flops` peak FLOPs/s per GPU, `mfu_ppt` utilization in per-mille (400 means 40%).\n\n**Output** (4 lines):\n\n1. parameter count $N$;\n2. training tokens $D = b \\cdot s \\cdot \\text{steps}$;\n3. total training FLOPs $6ND$ (big integer);\n4. wall-clock hours $= \\dfrac{6ND}{\\text{gpus} \\cdot \\text{flops} \\cdot \\text{mfu}} / 3600$ with mfu = `mfu_ppt`/1000.",
+      "editable": [
+        "flops.py"
+      ],
+      "focus": {
+        "file": "flops.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "32 1024 32000 2816 8 2048 20000 1024 989000000000000 400\n",
+            "output": "443876352\n327680000\n872696418140160000\n0.000001\n",
+            "hidden": false
+          },
+          {
+            "input": "12 512 8000 2048 4 1024 5000 8 312000000000000 350\n",
+            "output": "54440448\n20480000\n6689642250240000\n0.000002\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 2：PyTorch 与资源核算",
+          "href": "/courses/cs336/learn/resource-accounting"
+        },
+        {
+          "label": "讲义 9：缩放定律一",
+          "href": "/courses/cs336/learn/scaling-laws"
+        }
+      ],
+      "hints": [
+        "D 不是 s，是批量×序列×步数——一个 step 吃 b*s 个 token。",
+        "6ND 用 Python 整数乘，天然支持大数，别转浮点。",
+        "最后一行才转浮点：除法里 mfu_ppt 要除以 1000。"
+      ],
+      "tags": [
+        "flops",
+        "算力核算",
+        "训练"
+      ]
+    },
+    {
+      "format": "hiana-problem@1",
+      "id": "loss-fit",
+      "title": "第 3 题：缩放定律的幂律拟合",
+      "titleEn": "Task 3: Power-Law Fit for Scaling Laws",
+      "kind": "function",
+      "languages": [
+        "python"
+      ],
+      "difficulty": "hard",
+      "statement": "缩放定律 $L(N) \\approx a + b \\cdot N^{-\\alpha}$ 取对数后就是线性回归。官方 Assignment 3 用真实训练轨迹拟合；这里给变换后的点 $(x_i, y_i)$（即 $x = \\log N$），要求手写普通最小二乘（见[讲义 9](/courses/cs336/learn/scaling-laws)与[讲义 11](/courses/cs336/learn/scaling-laws-2)）。\n\n**输入**（全部空白分隔）：\n\n- 第 1 行：`M` —— 数据点个数；\n- `M` 行：每行 `x_i y_i` 两个浮点数；\n- 下一行：`K` —— 查询点个数；\n- `K` 行：每行一个浮点数 $x_q$。\n\n**输出**（保留 6 位小数）：\n\n- 第 1 行：拟合出的 $a$ 与 $b$（空格分隔）：$b = \\dfrac{\\sum (x_i - \\bar x)(y_i - \\bar y)}{\\sum (x_i - \\bar x)^2}$，$a = \\bar y - b\\bar x$；\n- 接下来 `K` 行：按拟合直线预测的 $\\hat y = a + b x_q$。",
+      "statementEn": "A scaling law $L(N) \\approx a + b \\cdot N^{-\\alpha}$ becomes linear regression after the log transform. The official Assignment 3 fits real training trajectories; here you implement ordinary least squares on transformed points $(x_i, y_i)$ (with $x = \\log N$) by hand (see [Lecture 9](/courses/cs336/learn/scaling-laws) and [Lecture 11](/courses/cs336/learn/scaling-laws-2)).\n\n**Input** (whitespace-separated):\n\n- Line 1: `M` — number of data points;\n- `M` lines: two floats `x_i y_i` each;\n- Next line: `K` — number of query points;\n- `K` lines: one float $x_q$ per line.\n\n**Output** (6 decimal places):\n\n- Line 1: the fitted $a$ and $b$ (space-separated): $b = \\dfrac{\\sum (x_i - \\bar x)(y_i - \\bar y)}{\\sum (x_i - \\bar x)^2}$, $a = \\bar y - b\\bar x$;\n- Then `K` lines: predictions $\\hat y = a + b x_q$ on the fitted line.",
+      "editable": [
+        "fit.py"
+      ],
+      "focus": {
+        "file": "fit.py"
+      },
+      "tests": {
+        "kind": "io",
+        "cases": [
+          {
+            "input": "5\n14.2 2.31\n15.1 2.25\n16.0 2.18\n16.9 2.12\n17.8 2.05\n2\n18.5\n20.0\n",
+            "output": "3.337556 -0.072222\n2.001444\n1.893111\n",
+            "hidden": false
+          },
+          {
+            "input": "4\n1.0 4.0\n2.0 3.5\n3.0 2.5\n4.0 1.0\n1\n5.0\n",
+            "output": "5.250000 -1.000000\n0.250000\n",
+            "hidden": false
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          },
+          {
+            "input": "",
+            "output": "",
+            "hidden": true
+          }
+        ],
+        "compare": "exact",
+        "checker": {
+          "kind": "float",
+          "epsilon": 1e-06
+        }
+      },
+      "timeMs": 2000,
+      "memoryMb": 256,
+      "knowledge": [
+        {
+          "label": "讲义 9：缩放定律一",
+          "href": "/courses/cs336/learn/scaling-laws"
+        },
+        {
+          "label": "讲义 11：缩放定律二",
+          "href": "/courses/cs336/learn/scaling-laws-2"
+        }
+      ],
+      "hints": [
+        "先算两个均值，再分别累加分子分母——一遍循环里各存一个累加器即可。",
+        "分母是 x 的离差平方和；数据保证至少两个不同的 x，不会除零。",
+        "预测就是 a + b*x，输出和拟合系数一样保留 6 位小数。"
+      ],
+      "tags": [
+        "最小二乘",
+        "缩放定律",
+        "回归"
+      ]
+    }
+  ]
+}

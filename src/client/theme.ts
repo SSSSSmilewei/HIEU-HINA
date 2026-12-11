@@ -174,7 +174,7 @@ const vars = (b: Base) =>
 export function paletteCss(p: CustomPalette): string {
   const safe = (s: string) => s.replace(/[;{}<>]/g, "");
   const clean = (b: Base) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, safe(v)])) as unknown as Base;
-  return `:root[data-palette="custom"]{${vars(clean(p.light))}}:root[data-palette="custom"][data-mode="dark"]{${vars(clean(p.dark))}}`;
+  return `:root[data-palette="custom"]{${vars(clean(p.light))}}:root[data-palette="custom"][data-mode="dark"],:root[data-palette="custom"] .md-force-dark{${vars(clean(p.dark))}}`;
 }
 
 /** 导出成 HIANA JSON，方便分享 */
@@ -184,13 +184,23 @@ export function exportPalette(p: CustomPalette): string {
 
 // ---------- 字体 ----------
 
-export type FontSlot = "sans" | "mono";
+/** 四个字体位置：界面、阅读（讲义和题面正文）、标题（大标题）、代码 */
+export type FontSlot = "sans" | "reading" | "display" | "mono";
+export const FONT_SLOTS: readonly FontSlot[] = ["sans", "reading", "display", "mono"];
 export interface CustomFont {
   family: string;
-  /** local：本机安装；url：字体文件或 CSS 的网址；file：上传的文件（存 IndexedDB） */
-  source: "local" | "url" | "file";
+  /** local：本机安装；url：字体文件或 CSS 的网址；file：上传的文件（存 IndexedDB）；library：字体库里搜到的（经本站转发） */
+  source: "local" | "url" | "file" | "library";
   url?: string;
+  /** library：本站转发的 CSS 地址（/api/lib/…，一般是 400 和 700 两个字重） */
+  css?: string[];
+  /** library：显示用的名字和许可 */
+  label?: string;
+  license?: string;
 }
+
+/** 本站转发的字体 CSS 地址（只认 /api/lib/ 下的） */
+export const LIB_CSS = /^\/api\/lib\/[^\s"'()\\]+\.css$/;
 
 const DB = "hiana-fonts";
 function idb(): Promise<IDBDatabase> {
@@ -230,7 +240,8 @@ export function fontCss(slot: FontSlot, f: CustomFont | null): string {
   if (!fam) return "";
   const url = f.url && /^https:\/\/[^\s"'()]+$/.test(f.url) ? f.url : null;
   let face = "";
-  if (f.source === "url" && url) face = /\.css(\?|$)/.test(url) || url.includes("fonts.googleapis.com") ? `@import url("${url}");` : `@font-face{font-family:"${fam}";src:url("${url}");font-display:swap}`;
+  if (f.source === "library") face = (f.css ?? []).filter((u) => LIB_CSS.test(u)).slice(0, 4).map((u) => `@import url("${u}");`).join("");
+  else if (f.source === "url" && url) face = /\.css(\?|$)/.test(url) || url.includes("fonts.googleapis.com") ? `@import url("${url}");` : `@font-face{font-family:"${fam}";src:url("${url}");font-display:swap}`;
   const value = GENERIC.has(fam) ? fam : `"${fam}"`;
   return `${face}:root{--font-${slot}-user:${value}}`;
 }

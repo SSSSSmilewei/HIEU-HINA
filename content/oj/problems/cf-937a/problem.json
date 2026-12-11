@@ -1,0 +1,184 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-937a",
+  "title": "Olympiad",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/937/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n题意：\n\n现在有n个人，每个人都有一些分数（0<=a[i]<=600）,你要做的是统计有多少种分数（0和重复的都不算）。\n\n### 输入格式\n\n第一行：一个n，接下来的一行里有n个数。\n\n### 输出格式\n\n输出分数的种类。\n\n感谢 @（T_T）   提供的翻译。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\n1 3 3 2\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n3\n1 1 1\n\n输出：\n1\n```\n\n**样例 3**\n\n```text\n输入：\n4\n42 0 0 42\n\n输出：\n1\n```\n\n### 说明/提示\n\n第一组样例有三种选择子集的方法。\n\n1. 只有得 3 分的参赛者能拿奖。\n2. 得 2 分或 3 分的参赛者能拿奖。\n3. 每个人都能拿奖！\n\n第二组样例唯一的选项是给所有人发奖。\n\n注意在第三组样例中，得 0 分的参赛者什么也拿不到。\n\n（本段说明/提示由海纳协会 AI 补译）\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4\n1 3 3 2",
+        "output": "3",
+        "hidden": false
+      },
+      {
+        "input": "3\n1 1 1",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "4\n42 0 0 42",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "sortings"
+  ],
+  "statementEn": "The recent All-Berland Olympiad in Informatics featured n participants with each scoring a certain amount of points.\n\nAs the head of the programming committee, you are to determine the set of participants to be awarded with diplomas with respect to the following criteria:\n\n- At least one participant should get a diploma.\n- None of those with score equal to zero should get awarded.\n- When someone is awarded, all participants with score not less than his score should also be awarded.\n\nDetermine the number of ways to choose a subset of participants that will receive the diplomas.\n\n### Input\n\nThe first line contains a single integer n (1 ≤ n ≤ 100) — the number of participants.\n\nThe next line contains a sequence of n integers a1, a2, ..., an (0 ≤ ai ≤ 600) — participants' scores.\n\nIt's guaranteed that at least one participant has non-zero score.\n\n### Output\n\nPrint a single integer — the desired number of ways.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n1 3 3 2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n3\n1 1 1\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n4\n42 0 0 42\n\nOutput:\n1\n```\n\n### Note\n\nThere are three ways to choose a subset in sample case one.\n\n1. Only participants with 3 points will get diplomas.\n2. Participants with 2 or 3 points will get diplomas.\n3. Everyone will get a diploma!\n\nThe only option in sample case two is to award everyone.\n\nNote that in sample case three participants with zero scores cannot get anything.\n"
+}

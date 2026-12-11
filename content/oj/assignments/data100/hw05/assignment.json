@@ -1,0 +1,275 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "data100",
+ "id": "hw05",
+ "title": "作业 5：主成分分析与聚类（纯 Python）",
+ "semester": "sp25",
+ "language": "zh",
+ "source": "https://ds100.org/sp25/",
+ "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+ "item": "hw05",
+ "repoDir": "hw/hw05",
+ "intro": "改编自官方 lab12（PCA）与第 24—26 讲：中心化、协方差、幂迭代、投影与 K-means 全部亲手实现。矩阵维数 $\\le 10$，嵌套循环就够。数值题按浮点容差判题（`1e-6`），输出统一保留 6 位小数；PCA 的符号歧义在题面里给了消歧规则。第 24、25 讲是完整推导。",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "center-covariance",
+   "title": "第 1 题：中心化与协方差矩阵",
+   "titleEn": "Task 1: Centering and the Covariance Matrix",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "easy",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "按列去均值，计算总体协方差矩阵（改编自官方 lab12 的矩阵中心化步骤）。\n\n**输入**：第 1 行是 `n d`（$n$ 行 $d$ 列，$d \\le 4$）；随后 $n$ 行每行 $d$ 个浮点数。\n\n**输出**（全部保留 6 位小数）：\n\n1. 一行 $d$ 个数：各列均值（空格分隔）；\n2. $d$ 行：协方差矩阵 $\\Sigma$ 的各行，$\\Sigma_{jk} = \\dfrac{1}{n}\\sum_i (x_{ij}-\\bar{x}_j)(x_{ik}-\\bar{x}_k)$（除以 $n$，不是 $n-1$）。\n",
+   "statementEn": "Center the columns and compute the population covariance matrix (adapted from the centering step of official lab12).\n\n**Input**: line 1 is `n d` ($n$ rows, $d \\le 4$ columns); then $n$ lines of $d$ floats.\n\n**Output** (all with 6 decimal places):\n\n1. one line of $d$ values: the column means (space-separated);\n2. $d$ lines: the rows of the covariance matrix $\\Sigma$, with $\\Sigma_{jk} = \\dfrac{1}{n}\\sum_i (x_{ij}-\\bar{x}_j)(x_{ik}-\\bar{x}_k)$ (divide by $n$, not $n-1$).\n",
+   "editable": [
+    "cov.py"
+   ],
+   "focus": {
+    "file": "cov.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "30 2\n0.5324 0.6164\n-0.2397 -1.0854\n1.8313 -1.2102\n-0.0537 -2.2359\n0.3477 -1.3232\n-0.7666 -1.1632\n-2.5732 0.3097\n0.3489 3.2798\n0.0439 -0.851\n1.0899 -0.1\n-0.8166 -0.4574\n-2.3756 -1.7868\n-0.9474 2.6409\n0.4302 -3.9358\n-0.3858 -1.9822\n-0.5228 1.6695\n-1.4622 2.9702\n0.3277 -1.2251\n-0.0285 0.5985\n0.3177 -0.292\n-0.4933 0.8064\n0.7793 4.4997\n-1.3038 1.1116\n0.5883 -2.1322\n0.7256 -3.1113\n-1.018 -1.5768\n1.1386 -1.9552\n-1.1743 3.5874\n1.0644 -4.4352\n-0.5433 -1.8769\n",
+      "output": "-0.171297 -0.354857\n1.006130 -0.587509\n-0.587509 4.700559\n",
+      "hidden": false
+     },
+     {
+      "input": "50 3\n-1.1346 1.2282 -3.7359\n-0.4763 1.6378 -7.4364\n-0.8501 -3.2164 -3.0631\n-0.4826 3.4981 -8.4632\n-1.2678 -1.2438 5.522\n0.7577 -1.7819 -3.306\n0.6721 2.2711 -1.3779\n-0.3606 -2.803 2.6111\n0.297 -3.1038 -3.3942\n-2.1809 0.1917 -1.0907\n-0.1736 0.4072 3.8428\n-0.8333 0.2388 1.8525\n0.1916 2.7108 -0.348\n0.0139 -0.9378 -2.0245\n-0.8342 7.028 5.0413\n-1.1613 1.9889 -2.5032\n0.9133 0.6685 -5.4062\n-1.4452 -0.3601 1.0328\n1.5239 -0.8944 1.8461\n-0.9832 -0.5098 2.5212\n0.6136 1.4669 -7.1308\n-0.9839 2.2453 -0.8006\n0.5647 4.9996 1.1689\n0.0213 -1.204 -3.6435\n1.5056 -0.3289 2.3438\n-1.9135 3.9798 -1.8208\n-1.4283 -0.1374 0.0806\n-0.2217 -2.0265 -0.4756\n0.1553 -1.2774 1.0981\n-0.6077 -2.455 0.9109\n-0.6105 2.9544 3.0244\n-2.9282 -3.8072 3.6891\n-1.466 -2.0607 1.4151\n0.991 0.22 -4.258\n0.5282 2.4507 0.6773\n-1.9306 0.8512 0.3108\n-0.0292 0.1576 3.7195\n-1.3393 0.5652 -3.7581\n-0.4569 2.0303 5.0404\n0.7768 0.9435 4.7835\n-0.3032 1.0033 -1.9234\n0.5808 0.5162 -0.3019\n-0.6332 1.6775 -0.4193\n-0.0087 0.5971 -2.7211\n-0.4704 -1.1297 -0.1381\n0.8197 -1.7701 5.6105\n0.0437 0.2241 1.9948\n-0.1657 2.7948 -1.6455\n0.7549 -1.5212 -5.1684\n0.382 -2.0598 1.2351\n",
+      "output": "-0.311472 0.338354 -0.299636\n0.909581 0.002299 -0.336838\n0.002299 4.722758 -0.512844\n-0.336838 -0.512844 11.549457\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 24 讲：主成分分析（一）",
+     "href": "/courses/data100/learn/lec24"
+    }
+   ],
+   "hints": [
+    "先把每列均值算出来，再整体平移；别在求和里重复减均值。",
+    "Σ 是对称矩阵，算上三角再镜像可省一半时间（直接双重循环也不会超时）。",
+    "除的是 n（总体协方差），与讲义口径一致。"
+   ],
+   "tags": [
+    "协方差",
+    "中心化",
+    "PCA"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "power-iteration",
+   "title": "第 2 题：幂迭代求最大特征对",
+   "titleEn": "Task 2: Power Iteration for the Dominant Eigenpair",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "对对称矩阵用幂迭代求最大特征值对应的单位特征向量（PCA 的引擎）。\n\n**输入**：第 1 行是 $d$（$\\le 4$）；随后 $d$ 行是 $d \\times d$ 对称矩阵；倒数第 2 行是迭代步数 $T$（$T = 100$）；最后一行是 $d$ 个浮点数：初始向量 $v^{(0)}$。\n\n**算法**：每步 $w = Av$，$v \\leftarrow w / \\lVert w \\rVert_2$；共 $T$ 步。之后特征值取瑞利商 $\\lambda = v^T A v$（$v$ 已单位化）。\n\n**符号消歧**：若最终 $v$ 的**第一个分量**为负，把 $v$ 整体取反（$\\lambda$ 不变）。\n\n**输出**（保留 6 位小数）：第 1 行 $\\lambda$；第 2 行 $d$ 个数：$v$（空格分隔）。测试矩阵的最大特征值严格大于其余特征值（瑞利商按题目口径用题目算出的 $v$）。\n",
+   "statementEn": "Use power iteration on a symmetric matrix to find the unit eigenvector of the largest eigenvalue (the engine of PCA).\n\n**Input**: line 1 is $d$ ($\\le 4$); then $d$ lines of the $d \\times d$ symmetric matrix; the second-to-last line is the iteration count $T$ ($T = 100$); the last line holds $d$ floats: the initial vector $v^{(0)}$.\n\n**Algorithm**: each step does $w = Av$, $v \\leftarrow w / \\lVert w \\rVert_2$, for $T$ steps total. The eigenvalue is then the Rayleigh quotient $\\lambda = v^T A v$ ($v$ is unit).\n\n**Sign convention**: if the **first component** of the final $v$ is negative, negate the whole vector ($\\lambda$ unchanged).\n\n**Output** (6 decimal places): line 1 is $\\lambda$; line 2 holds $d$ values: $v$ (space-separated). Test matrices have a strictly dominant eigenvalue (use the $v$ you computed for the Rayleigh quotient).\n",
+   "editable": [
+    "power.py"
+   ],
+   "focus": {
+    "file": "power.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "2\n9.602776509 0.913932287\n0.913932287 7.897223491\n100\n1.0 1.0\n",
+      "output": "10.000000\n0.917121 0.398609\n",
+      "hidden": false
+     },
+     {
+      "input": "3\n9.022087485 0.423610500 1.271493829\n0.423610500 6.660673427 1.646258380\n1.271493829 1.646258380 6.817239088\n100\n1.0 1.0 1.0\n",
+      "output": "10.000000\n0.795895 0.345921 0.496880\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 25 讲：主成分分析（二）",
+     "href": "/courses/data100/learn/lec25"
+    }
+   ],
+   "hints": [
+    "每步先算 w = A·v（双重循环），再除以 sqrt(Σw²)。",
+    "瑞利商 vᵀAv 用最终 v，别用上一步的。",
+    "符号规则：v[0] < 0 时整体取反，先取反再输出。"
+   ],
+   "tags": [
+    "特征值",
+    "幂迭代",
+    "PCA"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "pca-project",
+   "title": "第 3 题：PCA 降维与投影",
+   "titleEn": "Task 3: PCA Dimensionality Reduction and Projection",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "hard",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "完整实现 PCA：中心化 → 总体协方差 → 幂迭代取前 $k$ 个主成分 → 投影，输出方差占比与降维坐标。\n\n**输入**：第 1 行是 `n d k`（$d \\le 3$，$k \\le d$）；随后 $n$ 行每行 $d$ 个浮点数。\n\n**算法**（每一步都要按这个口径，保证与判题一致）：\n\n1. 各列去均值（总体协方差，除以 $n$）；\n2. 对协方差矩阵 $\\Sigma$ 求**前 $k$ 个**特征对：第 $i$ 个成分用幂迭代——初始向量取全 1 向量、迭代 200 步、每步归一化、瑞利商为特征值；求得 $(\\lambda_i, v_i)$ 后做通缩 $\\Sigma \\leftarrow \\Sigma - \\lambda_i v_i v_i^T$，再求下一个；\n3. 符号消歧：每个 $v_i$ 若**第一个分量**为负则整体取反；\n4. 方差占比 $r_i = \\lambda_i / \\text{tr}(\\Sigma)$（$\\text{tr}$ 是 $\\Sigma$ 对角线之和、即各列方差之和，用**通缩前**的原矩阵算）。\n\n**输出**（全部保留 6 位小数）：\n\n1. 一行 $k$ 个数：各方差占比 $r_1 \\dots r_k$（空格分隔）；\n2. $n$ 行：每个样本的降维坐标 $v_1^T(x-\\bar{x}) \\;\\dots\\; v_k^T(x-\\bar{x})$（空格分隔）。测试数据各列方差差距明显，幂迭代 200 步收敛裕度充足。\n",
+   "statementEn": "Implement PCA end to end: centering → population covariance → power iteration for the top $k$ components → projection; output variance ratios and reduced coordinates.\n\n**Input**: line 1 is `n d k` ($d \\le 3$, $k \\le d$); then $n$ lines of $d$ floats.\n\n**Algorithm** (follow exactly, to match the grader):\n\n1. center the columns (population covariance, divide by $n$);\n2. extract the **top $k$** eigenpairs of the covariance $\\Sigma$: component $i$ comes from power iteration — start vector all-ones, 200 steps, normalize each step, Rayleigh quotient for the eigenvalue; after obtaining $(\\lambda_i, v_i)$ deflate $\\Sigma \\leftarrow \\Sigma - \\lambda_i v_i v_i^T$ and continue;\n3. sign convention: negate any $v_i$ whose **first component** is negative;\n4. variance ratio $r_i = \\lambda_i / \\text{tr}(\\Sigma)$ ($\\text{tr}$ = sum of the diagonal of the **original, non-deflated** $\\Sigma$, i.e. the total column variance).\n\n**Output** (all with 6 decimal places):\n\n1. one line of $k$ values: the variance ratios $r_1 \\dots r_k$ (space-separated);\n2. $n$ lines: each sample's reduced coordinates $v_1^T(x-\\bar{x}) \\;\\dots\\; v_k^T(x-\\bar{x})$ (space-separated). Test data has well-separated column variances, so 200 power-iteration steps converge with a wide margin.\n",
+   "editable": [
+    "pca.py"
+   ],
+   "focus": {
+    "file": "pca.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "40 2 1\n0.3224 -1.5299\n1.0918 -1.031\n-1.1086 2.0786\n0.3174 1.4354\n-0.6367 0.8537\n-0.4974 -2.2764\n-0.6002 1.3476\n0.2897 3.9011\n0.7599 -1.3343\n0.2887 -2.0431\n0.0483 -1.8428\n-0.9292 -1.0702\n1.1658 -3.068\n0.3564 0.7165\n-0.6745 0.4325\n0.1869 6.1246\n0.1749 -0.1711\n1.3906 0.489\n1.9821 -1.6927\n-0.5752 -3.8401\n-1.1533 0.3122\n0.2968 -0.9335\n-0.6575 -3.6315\n0.9575 3.5586\n1.2853 5.72\n0.0969 -2.7477\n-2.3332 -3.3987\n-0.4533 1.2528\n-0.8015 -5.0167\n0.9465 3.5296\n-1.1676 2.4518\n-2.4268 0.8737\n-2.3156 -2.9975\n0.5106 -0.3039\n1.5597 -1.5978\n0.8144 2.5755\n-0.0423 0.7715\n0.8884 0.8391\n0.2732 -0.69\n-1.7442 -2.6063\n",
+      "output": "0.863720\n-1.359145\n-0.769568\n2.046397\n1.583114\n0.888691\n-2.200635\n1.383336\n4.026765\n-1.111318\n-1.872600\n-1.703326\n-1.056565\n-2.782078\n0.874439\n0.466036\n6.220828\n-0.028728\n0.775615\n-1.316973\n-3.762059\n0.287870\n-0.770398\n-3.565140\n3.768833\n5.954125\n-2.595416\n-3.539805\n1.307286\n-4.957540\n3.738702\n2.409532\n0.688791\n-3.139479\n-0.119314\n-1.274643\n2.775602\n0.880080\n1.061419\n-0.531637\n-2.681094\n",
+      "hidden": false
+     },
+     {
+      "input": "60 3 2\n-1.4709 0.4353 -4.5257\n-1.0602 3.4111 -3.848\n0.3689 1.5066 -3.8186\n0.2787 3.9294 -1.4899\n-0.9124 0.4593 0.7702\n1.3452 1.3431 -1.1143\n-0.8784 0.679 -2.3667\n-0.4864 3.4445 2.396\n-0.5057 3.3795 4.4118\n-0.7262 3.837 -3.7724\n0.6919 0.7259 -2.389\n-0.972 4.6391 0.2202\n-0.6284 -2.159 -2.4262\n-0.0822 -1.3162 -0.6848\n-1.2269 -5.113 0.6612\n0.7676 -4.5424 -3.7392\n0.485 2.1763 -1.8931\n-0.3682 3.7648 2.7927\n-0.9476 -2.2887 -1.7872\n-0.132 -2.8675 0.5635\n-0.5943 -0.1364 4.3844\n0.4998 -1.2385 -5.5956\n0.8888 -0.93 -2.776\n0.5663 -3.7179 -0.1896\n0.2894 -0.831 -6.0754\n-0.7791 -0.0068 -4.2468\n0.7951 0.957 -5.7116\n-0.9874 0.4464 3.4751\n-0.2201 0.6056 3.6702\n-0.1603 -6.1544 3.8072\n0.1592 -1.9638 6.9665\n-0.6768 -2.4795 -1.7133\n1.3128 -4.5834 -1.6811\n-0.7725 2.5443 -4.2266\n1.666 -1.9514 -3.0353\n-1.9872 -3.1852 1.9679\n-0.0149 -2.6903 5.1624\n1.3637 -2.6851 -1.0072\n-0.8101 -0.4431 1.818\n-0.6832 0.1061 5.6293\n-0.8651 0.1553 3.7584\n0.5349 -2.7023 2.6026\n-0.4876 -1.5897 1.2989\n0.144 -5.5716 -2.922\n-0.148 -5.7401 1.5722\n0.5567 -0.5617 -3.9993\n-1.6606 2.2595 8.3215\n1.1671 1.2637 4.9174\n-0.713 -2.6625 -0.9231\n-0.8218 0.4586 5.8301\n0.3404 -0.2997 9.468\n1.8363 1.2462 0.677\n-0.8817 -0.0565 -1.2694\n-1.0737 0.3509 -1.856\n0.1183 1.6077 4.8953\n-3.6083 -1.2743 1.9813\n0.5707 0.7027 9.7848\n-0.2548 1.4001 -1.1526\n2.8184 3.6101 -1.4247\n-2.0385 4.0103 -4.9456\n",
+      "output": "0.648351 0.305056\n4.748714 -0.663731\n4.139762 -3.636149\n4.119645 -1.687190\n1.834803 -4.152284\n-0.525736 -0.762919\n1.444662 -1.539827\n2.614239 -0.926112\n-2.081505 -3.760936\n-4.097782 -3.732114\n4.082604 -4.052277\n2.686563 -0.921745\n0.099901 -4.932120\n2.628655 1.919102\n0.921214 1.063884\n-0.530466 4.797332\n3.940090 4.369210\n2.211535 -2.386594\n-2.468274 -4.084179\n1.977669 2.027123\n-0.356717 2.590529\n-4.138675 -0.220989\n5.848423 1.091585\n3.048622 0.746222\n0.401904 3.476226\n6.328909 0.686001\n4.483423 -0.204445\n6.014494 -1.090819\n-3.231429 -0.800103\n-3.399410 -0.937788\n-3.660384 5.817141\n-6.729513 1.584082\n1.908742 2.225259\n1.899662 4.391581\n4.510970 -2.753954\n3.313055 1.796660\n-1.824189 2.823207\n-4.945596 2.336231\n1.263168 2.484348\n-1.586449 0.123723\n-5.381014 -0.488131\n-3.516135 -0.510232\n-2.370505 2.411115\n-1.078957 1.289130\n3.084734 5.363125\n-1.418764 5.442890\n4.267573 0.388968\n-8.061911 -2.719137\n-4.590089 -1.572496\n1.114524 2.393043\n-5.579453 -0.848417\n-9.192677 -0.117084\n-0.331878 -1.458646\n1.503862 -0.210548\n2.091651 -0.613555\n-4.594432 -1.949831\n-1.852736 0.860882\n-9.483382 -1.116927\n1.433903 -1.647918\n1.843215 -3.752120\n5.217166 -4.247283\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 24 讲：主成分分析（一）",
+     "href": "/courses/data100/learn/lec24"
+    },
+    {
+     "label": "第 25 讲：主成分分析（二）",
+     "href": "/courses/data100/learn/lec25"
+    }
+   ],
+   "hints": [
+    "先做第 1 题：中心化与协方差；通缩矩阵 = Σ − λ·v·vᵀ（外积逐元素减）。",
+    "每个成分都从全 1 向量重新开始迭代，不是接着上一个成分的向量。",
+    "投影坐标 = Σ_j v_i[j]·(x[j] − mean[j])，注意用消歧后的 v。"
+   ],
+   "tags": [
+    "PCA",
+    "幂迭代",
+    "方差解释量"
+   ]
+  },
+  {
+   "format": "hiana-problem@1",
+   "id": "k-means",
+   "title": "第 4 题：K-means 聚类",
+   "titleEn": "Task 4: K-means Clustering",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "difficulty": "medium",
+   "license": "题目改编自 UC Berkeley Data 100 官方作业与实验（DS-100/sp25-student），© UC Berkeley 数据科学课程组，CC BY-NC-ND 4.0；判题数据与用例由海纳协会设计并实跑验证，仅供本校师生内部非商业学习交流使用。",
+   "statement": "从给定初始中心出发，交替「分配—更新」直到不动点，输出最终中心与各簇样本数（改编自官方第 26 讲的 K-means）。\n\n**输入**：第 1 行是 `n d k`（$k \\le 5$）；随后 $k$ 行是初始中心（每行 $d$ 个浮点数）；再 $n$ 行是数据点。\n\n**算法**：每轮先把每个点分配给**欧氏距离平方**最小的中心（距离相同取下标小的中心）；再把每个中心更新为该簇全部点的均值；某簇为空时该中心保持不变；当所有点的分配不再变化时停止（最多 100 轮）。**簇的编号继承自初始中心的下标**。\n\n**输出**（保留 6 位小数）：前 $k$ 行依次是簇 $0 \\dots k-1$ 的最终中心（每行 $d$ 个数，空格分隔）；最后一行是 $k$ 个整数：各簇的样本数（空格分隔）。\n",
+   "statementEn": "Starting from the given initial centroids, alternate assign-update steps until a fixed point; output the final centroids and cluster sizes (adapted from the K-means of Lecture 26).\n\n**Input**: line 1 is `n d k` ($k \\le 5$); then $k$ lines of initial centroids ($d$ floats each); then $n$ lines of data points.\n\n**Algorithm**: each round assigns every point to the centroid with the smallest **squared Euclidean distance** (ties go to the smaller index), then updates each centroid to the mean of its points; a centroid with no points stays unchanged; stop when no assignment changes (at most 100 rounds). **Cluster numbering inherits the index of the initial centroid**.\n\n**Output** (6 decimal places): the first $k$ lines are the final centroids of clusters $0 \\dots k-1$ ($d$ values per line, space-separated); the last line holds $k$ integers: the cluster sizes (space-separated).\n",
+   "editable": [
+    "kmeans.py"
+   ],
+   "focus": {
+    "file": "kmeans.py",
+    "symbol": ""
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "30 2 3\n-4.13 0.84\n-1.02 4.15\n1.14 0.23\n-1.236 5.097\n-0.268 4.438\n0.899 0.34\n-1.913 4.58\n-1.364 4.259\n-0.663 4.951\n-0.354 3.871\n0.415 0.282\n-4.369 0.986\n-1.488 4.268\n1.196 0.193\n-3.516 0.158\n1.107 0.873\n2.066 1.519\n1.272 0.543\n-0.652 5.24\n0.616 -0.502\n-4.07 1.501\n1.505 1.033\n-1.377 4.504\n-3.577 0.185\n0.668 0.375\n-1.35 3.928\n-0.542 4.021\n-4.652 1.451\n1.802 -0.194\n-4.417 0.437\n-3.265 1.34\n-3.59 1.116\n-1.313 4.464\n",
+      "output": "-3.932000 0.896750\n-1.043333 4.468417\n1.154600 0.446200\n8 12 10\n",
+      "hidden": false
+     },
+     {
+      "input": "60 2 4\n0.1 0.97\n-1.98 4.3\n2.3 2.61\n-0.42 3.36\n-1.292 4.841\n-2.709 4.022\n-1.892 3.657\n0.878 4.012\n-0.769 0.852\n-1.644 0.711\n1.036 3.965\n-1.442 0.578\n-0.837 3.535\n1.647 3.204\n1.659 1.101\n-0.233 2.62\n-1.408 4.312\n1.411 2.83\n2.006 2.386\n-0.908 4.654\n0.433 -0.979\n0.056 0.363\n-1.492 3.654\n-1.628 5.494\n-1.018 4.041\n-4.062 5.825\n2.318 -0.605\n-1.094 0.958\n-0.744 2.993\n-0.402 1.014\n-2.363 4.256\n-0.191 1.351\n-0.891 2.372\n2.479 2.361\n-0.745 -0.483\n-0.528 1.174\n-3.636 3.582\n-0.05 -1.197\n1.33 1.042\n3.011 0.967\n-1.782 3.823\n2.991 2.847\n-0.582 2.836\n0.386 0.786\n1.56 0.278\n-2.265 4.874\n2.68 2.615\n1.724 3.106\n-1.34 1.893\n-2.977 6.613\n0.399 2.614\n2.4 3.352\n-2.652 5.593\n-0.666 3.98\n2.172 2.742\n-2.249 5.394\n-0.068 3.302\n0.141 1.785\n1.222 0.659\n0.152 0.178\n-0.831 2.131\n-0.324 3.304\n-1.023 3.069\n2.548 1.662\n",
+      "output": "0.040722 0.470278\n-2.273071 4.781429\n2.227333 2.431083\n-0.483500 3.145062\n18 14 12 16\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.000001
+    }
+   },
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 26 讲：聚类",
+     "href": "/courses/data100/learn/lec26"
+    }
+   ],
+   "hints": [
+    "分配比较 d² 距离：Σ(a−b)²，不用开方。",
+    "均值 = 簇内点的逐维平均；空簇保留旧中心是边界情况。",
+    "终止条件是「分配不变」而非「中心不变」，两者等价但按分配判更稳。"
+   ],
+   "tags": [
+    "K-means",
+    "聚类",
+    "无监督学习"
+   ]
+  }
+ ]
+}

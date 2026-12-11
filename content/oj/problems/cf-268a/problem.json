@@ -1,0 +1,233 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-268a",
+  "title": "Games",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/268/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nManao 在一家体育电视台工作。他花了很多时间观看某个国家的足球比赛。过了一段时间后，他开始注意到不同的规律。例如，每支球队有两套队服：主场队服和客场队服。当一支球队在自己的主场比赛时，球员们会穿上主场队服；而当球队作为客队在别人的球场比赛时，则会穿上客场队服。唯一的例外是：如果主队的主场队服颜色与客队的客场队服颜色相同，主队也需要穿上客场队服。对于每支队伍，他们的主场和客场队服颜色不同。\n\n有 $n$ 支队伍参加国家锦标赛。锦标赛有 $n \\cdot (n-1)$ 场比赛：每支队伍都会邀请其他每一支队伍到自己的主场比赛。这时 Manao 产生了一个疑问：在整个锦标赛期间，主队将有多少次不得不穿上客场队服？注意，比赛的顺序不会影响这一数字。\n\n现在你知道每支队伍主场和客场队服的颜色。为简单起见，所有颜色都被用整数编号，且不同的颜色编号不同。请帮助 Manao 回答他的问题。\n\n### 输入格式\n\n第一行为一个整数 $n$（$2 \\leq n \\leq 30$）。接下来的 $n$ 行中，每行包含一对不同的用空格分隔的整数 $h_i$，$a_i$（$1 \\leq h_i, a_i \\leq 100$），表示第 $i$ 支队伍的主场和客场队服的颜色。\n\n### 输出格式\n\n输出一个整数，表示在整个锦标赛期间，主队将不得不穿上客场队服的比赛场数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n3\n1 2\n2 4\n3 4\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n4\n100 42\n42 100\n5 42\n100 5\n\n输出：\n5\n```\n\n**样例 3**\n\n```text\n输入：\n2\n1 2\n1 2\n\n输出：\n0\n```\n\n### 说明/提示\n\n在第一个样例中，锦标赛一共进行 6 场比赛。唯一一次出现主队不得不穿客场队服的比赛是 2 号队伍在主场迎战 1 号队伍的比赛。\n\n在第二个样例中，主队需要穿客场队服的比赛有：1 号对 2 号，2 号对 1 号，2 号对 3 号，3 号对 4 号，4 号对 2 号（主队编号写在前）。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "3\n1 2\n2 4\n3 4",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "4\n100 42\n42 100\n5 42\n100 5",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "2\n1 2\n1 2",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force"
+  ],
+  "statementEn": "Manao works on a sports TV. He's spent much time watching the football games of some country. After a while he began to notice different patterns. For example, each team has two sets of uniforms: home uniform and guest uniform. When a team plays a game at home, the players put on the home uniform. When a team plays as a guest on somebody else's stadium, the players put on the guest uniform. The only exception to that rule is: when the home uniform color of the host team matches the guests' uniform, the host team puts on its guest uniform as well. For each team the color of the home and guest uniform is different.\n\nThere are n teams taking part in the national championship. The championship consists of n·(n - 1) games: each team invites each other team to its stadium. At this point Manao wondered: how many times during the championship is a host team going to put on the guest uniform? Note that the order of the games does not affect this number.\n\nYou know the colors of the home and guest uniform for each team. For simplicity, the colors are numbered by integers in such a way that no two distinct colors have the same number. Help Manao find the answer to his question.\n\n### Input\n\nThe first line contains an integer n (2 ≤ n ≤ 30). Each of the following n lines contains a pair of distinct space-separated integers hi, ai (1 ≤ hi, ai ≤ 100) — the colors of the i-th team's home and guest uniforms, respectively.\n\n### Output\n\nIn a single line print the number of games where the host team is going to play in the guest uniform.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1 2\n2 4\n3 4\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n4\n100 42\n42 100\n5 42\n100 5\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\n2\n1 2\n1 2\n\nOutput:\n0\n```\n\n### Note\n\nIn the first test case the championship consists of 6 games. The only game with the event in question is the game between teams 2 and 1 on the stadium of team 2.\n\nIn the second test sample the host team will have to wear guest uniform in the games between teams: 1 and 2, 2 and 1, 2 and 3, 3 and 4, 4 and 2 (the host team is written first).\n"
+}

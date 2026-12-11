@@ -1,0 +1,77 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "njuos",
+ "id": "m5-mymalloc",
+ "title": "M5 mymalloc：并行内存分配器",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://jyywiki.cn/OS/2026/labs/M5.md",
+ "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+ "item": "lab-m5",
+ "repoDir": "minilab/m5-mymalloc",
+ "intro": "",
+ "problems": [
+  {
+   "format": "hiana-problem@1",
+   "id": "mymalloc",
+   "title": "mymalloc/myfree：对齐、复用与并行压力",
+   "titleEn": "mymalloc/myfree: alignment, reuse and parallel stress",
+   "kind": "project",
+   "languages": [
+    "c"
+   ],
+   "difficulty": "hard",
+   "source": "https://jyywiki.cn/OS/2026/labs/M5.md",
+   "license": "实验题目 © 南京大学《操作系统》课程组（jyywiki.cn，CC BY-NC 4.0），站内判题驱动、测试数据与改编说明 © 海纳协会，仅限本校非商业学习交流使用。",
+   "statement": "## 题目背景\n\n`malloc`/`free` 是 libc 的核心组件：运行在多个处理器上的多个线程可能同时申请或释放内存，我们希望它们能**并行**执行，又必须保证正确（不重叠、对齐、可复用）。本实验（改编自南京大学《操作系统》课程 2026 春季 MiniLab M5）在接近 freestanding 的环境下实现多处理器安全的内存分配器。\n\n## 实验要求\n\n在起始文件 `mymalloc.c` 中实现两个函数（接口见 `mymalloc.h`）：\n\n```c\nvoid *mymalloc(size_t size); // 内存分配\nvoid  myfree(void *ptr);     // 内存释放\n```\n\n- 底层只能使用官方提供的 `vmalloc`/`vmfree`（实现在只读的 `harness.c`，语义与 mmap/munmap 封装一致：`length` 是 4096 的倍数，线程安全，分配的页永不复用）。你的代码不应调用其他库函数（判题不强制检查，但请遵守官方口径——这段代码将来可以进内核）。\n- **正确性**：多线程并发分配/释放时依然正确；`mymalloc` 返回的内存块互不重叠；返回地址 **8 字节对齐**；释放的内存必须支持复用；无法满足分配时返回 `NULL`；`myfree(NULL)` 不得崩溃。\n- **效率**：判题驱动统计 `vmalloc` **累计授予**的字节数（注意：把空闲页还给 `vmalloc` 再反复申请也会累计）。请合理复用已释放的内存——每个大小类维护线程本地的空闲链表是现代分配器（tcmalloc/jemalloc）的思想；「一把大锁 + 遍历链表」正确但过慢，官方 hard 测试会挂，站内判题用累计页数上限来刻画同样的要求。\n\n判题驱动（只读 `test_mymalloc_hiana.c`）从标准输入读一个整数选择阶段：`1` 为正确性（4 个常驻块 + 40 轮「整批分配 → 校验 → 整批释放」搅动 + 半量复用场景 + 大块测试 + 累计页数上限 + 超大请求返回 NULL）；`2` 为并行压力（4 线程 × 256 次分配/写入/释放，全量字节校验 + 页数上限）。每项检查通过打印 `xxx ok`，失败打印 `xxx FAIL` 且驱动以非零退出（判 WA）。\n\n## 输入格式\n\n一行一个整数：`1`（正确性）或 `2`（并行压力）。\n\n## 输出格式\n\n若干行 `检查名 ok`（或 `FAIL`），最后一行 `driver-exit ok`（或 `FAIL`）。不同正确实现打印的内容**完全一致**（与具体分配的地址、页数无关）。\n\n## 样例\n\n输入 `1` 时参考解的输出形如：\n\n```text\nchurn ok\npages ok\noom ok\nphase1 ok\ndriver-exit ok\n```\n\n## 说明与提示\n\n- 记录每个块的大小的最简单办法是给每块加一个 8 字节的块头（存放整块字节数）；`myfree` 读块头就知道该把它挂回哪个空闲链表。\n- 线程本地缓存（`__thread`）让 fast path 无锁完成；`vmalloc`/`vmfree` 本身线程安全，可以放心在多个线程里各自拿页。\n- 官方实验用内联汇编 `syscall` 实现 `gettid` 来做线程本地分桶；站内判题用 `__thread` 变量或 `pthread_self` 均可（判题不检查这一点）。\n\n## 数据范围与约束\n\n- 单次分配 1 B – 12 KB；并行阶段 4 线程各 256 次。\n- 时间限制 4000 毫秒（编译带 `-pthread`），内存限制 256 MB。\n",
+   "statementEn": "## Background\n\n`malloc`/`free` is a core component of libc: multiple threads on multiple processors may allocate or free memory at the same time. We want them to run **in parallel** while staying correct (no overlap, aligned, reusable). This problem is adapted from MiniLab M5 of Nanjing University's Operating Systems course (Spring 2026): a multiprocessor-safe memory allocator in a near-freestanding environment.\n\n## Task\n\nImplement these two functions in the starter file `mymalloc.c` (see `mymalloc.h` for the interface):\n\n```c\nvoid *mymalloc(size_t size); // allocation\nvoid  myfree(void *ptr);     // reclamation\n```\n\n- The only underlying calls allowed are the official `vmalloc`/`vmfree` (implemented in the read-only `harness.c`, semantics of an mmap/munmap wrapper: `length` is a multiple of 4096, thread-safe, granted pages are never reused by vmalloc itself). Your code should not call other library functions (the judge does not enforce this, but please follow the official spirit — this code could go into a kernel).\n- **Correctness**: correct under concurrent allocation/free; blocks returned by `mymalloc` never overlap; return addresses are **8-byte aligned**; freed memory must be reusable; return `NULL` when a request cannot be satisfied; `myfree(NULL)` must not crash.\n- **Efficiency**: the driver counts the **cumulative** bytes granted by `vmalloc` (note: returning a free page to `vmalloc` and asking for it again also accumulates). Reuse freed memory sensibly — per-size-class thread-local free lists are the idea behind modern allocators (tcmalloc/jemalloc); \"one big lock + walking a list\" is correct but slow and fails the official hard tests, which the in-house judge models as a cumulative-page bound.\n\nThe driver (read-only `test_mymalloc_hiana.c`) reads one integer from standard input: `1` = correctness (4 resident blocks + 40 rounds of \"allocate a batch, verify, free the batch\" churn + a half-reuse scenario + big-block test + page bound + a huge request returning NULL), `2` = parallel stress (4 threads × 256 alloc/write/free cycles with full byte verification and the page bound). Each check prints `xxx ok`, or `xxx FAIL`, and the driver exits nonzero on any failure (judged WA).\n\n## Input\n\nOne integer on a single line: `1` (correctness) or `2` (parallel stress).\n\n## Output\n\nSeveral lines of `check ok` (or `FAIL`), ending with `driver-exit ok` (or `FAIL`). Any correct implementation prints **exactly the same** content (independent of addresses and page counts).\n\n## Examples\n\nWith input `1` the reference solution prints:\n\n```text\nchurn ok\npages ok\noom ok\nphase1 ok\ndriver-exit ok\n```\n\n## Notes\n\n- The simplest way to remember a block's size is an 8-byte header holding the total block size; `myfree` reads the header to know which free list to push the block onto.\n- A thread-local cache (`__thread`) makes the fast path lock-free; `vmalloc`/`vmfree` are themselves thread-safe, so each thread can grab its own pages.\n- The official lab uses an inline-assembly `syscall` for `gettid` to bucket per-thread; the judged version accepts `__thread` variables or `pthread_self` alike (not checked).\n\n## Constraints\n\n- Single allocations of 1 B – 12 KB; the parallel phase runs 4 threads × 256 iterations.\n- Time limit 4000 ms (compiled with `-pthread`), memory limit 256 MB.\n",
+   "editable": [
+    "mymalloc.c"
+   ],
+   "focus": {
+    "file": "mymalloc.c",
+    "symbol": "mymalloc"
+   },
+   "tests": {
+    "kind": "ctest",
+    "testFiles": [
+     "harness.c",
+     "test_mymalloc_hiana.c"
+    ],
+    "cflags": [
+     "-pthread"
+    ],
+    "compare": "exact",
+    "cases": [
+     {
+      "input": "1\n",
+      "output": "churn ok\npages ok\noom ok\nphase1 ok\ndriver-exit ok\n"
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ]
+   },
+   "timeMs": 4000,
+   "memoryMb": 256,
+   "knowledge": [
+    {
+     "label": "第 14 讲：并发控制：互斥（站内讲义）",
+     "href": "/courses/njuos/learn/lec14"
+    }
+   ],
+   "hints": [
+    "给每块加 8 字节块头存「整块字节数」：小块头 < 4096 按大小类挂线程本地空闲链，大块头 ≥ 4096 是独立页段、直接 vmfree。",
+    "线程本地状态用 __thread 变量（当前正在切的页 + 各类空闲链），fast path 完全无锁；vmalloc/vmfree 本身线程安全。",
+    "驱动统计 vmalloc 累计授予字节——只把内存还给 vmfree 再要回来的实现会累计爆表，务必在线程内复用空闲块。"
+   ],
+   "tags": [
+    "内存分配",
+    "并发",
+    "线程本地"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1284c",
+  "title": "New Year and Permutation",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "hard",
+  "source": "https://codeforces.com/contest/1284/problem/C",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1600,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n我们称排列为一个由 $1$ 到 $n$ 的 $n$ 个互不相同的整数以任意顺序组成的数组。例如，$[2,3,1,5,4]$ 是一个排列，但 $[1,2,2]$ 不是排列（$2$ 在数组中出现了两次），$[1,3,4]$ 也不是排列（$n=3$，但数组中有 $4$）。\n\n如果序列 $a$ 可以通过从序列 $b$ 的开头删除若干（可能为零或全部）元素，并从结尾删除若干（可能为零或全部）元素得到，则称 $a$ 是 $b$ 的一个子段。我们用 $[l, r]$ 表示子段，其中 $l, r$ 是满足 $1 \\le l \\le r \\le n$ 的两个整数。这表示从序列开头删除 $l-1$ 个元素，从结尾删除 $n-r$ 个元素后得到的子段。\n\n对于一个排列 $p_1, p_2, \\ldots, p_n$，我们定义“框定段”（framed segment）为满足 $\\max\\{p_l, p_{l+1}, \\dots, p_r\\} - \\min\\{p_l, p_{l+1}, \\dots, p_r\\} = r - l$ 的子段 $[l, r]$。例如，对于排列 $(6, 7, 1, 8, 5, 3, 2, 4)$，它的一些框定段有：$[1, 2]$、$[5, 8]$、$[6, 7]$、$[3, 3]$、$[8, 8]$。特别地，任意 $i$ 满足 $1 \\le i \\le n$，子段 $[i,i]$ 总是框定段。\n\n我们定义排列 $p$ 的“幸福值”为满足 $1 \\le l \\le r \\le n$ 且 $[l, r]$ 是框定段的所有 $(l, r)$ 对数。例如，排列 $[3, 1, 2]$ 的幸福值为 $5$：除了 $[1, 2]$ 以外的所有子段都是框定段。\n\n给定整数 $n$ 和 $m$，Jongwon 想要计算所有长度为 $n$ 的排列的幸福值之和，并对质数 $m$ 取模。注意，长度为 $n$ 的排列共有 $n!$ 种。\n\n### 输入格式\n\n一行包含两个整数 $n$ 和 $m$（$1 \\le n \\le 250\\,000$，$10^8 \\le m \\le 10^9$，$m$ 为质数）。\n\n### 输出格式\n\n输出一个整数 $r$（$0 \\le r < m$），表示所有长度为 $n$ 的排列的幸福值之和，对质数 $m$ 取模后的结果。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 993244853\n\n输出：\n1\n```\n\n**样例 2**\n\n```text\n输入：\n2 993244853\n\n输出：\n6\n```\n\n**样例 3**\n\n```text\n输入：\n3 993244853\n\n输出：\n32\n```\n\n**样例 4**\n\n```text\n输入：\n2019 993244853\n\n输出：\n923958830\n```\n\n**样例 5**\n\n```text\n输入：\n2020 437122297\n\n输出：\n265955509\n```\n\n### 说明/提示\n\n对于样例输入 $n=3$，我们考虑所有长度为 $3$ 的排列：\n\n- $[1, 2, 3]$，所有子段都是框定段。幸福值为 $6$。\n- $[1, 3, 2]$，除了 $[1, 2]$ 以外的所有子段都是框定段。幸福值为 $5$。\n- $[2, 1, 3]$，除了 $[2, 3]$ 以外的所有子段都是框定段。幸福值为 $5$。\n- $[2, 3, 1]$，除了 $[2, 3]$ 以外的所有子段都是框定段。幸福值为 $5$。\n- $[3, 1, 2]$，除了 $[1, 2]$ 以外的所有子段都是框定段。幸福值为 $5$。\n- $[3, 2, 1]$，所有子段都是框定段。幸福值为 $6$。\n\n因此，幸福值之和为 $6+5+5+5+5+6=32$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 993244853",
+        "output": "1",
+        "hidden": false
+      },
+      {
+        "input": "2 993244853",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "3 993244853",
+        "output": "32",
+        "hidden": false
+      },
+      {
+        "input": "2019 993244853",
+        "output": "923958830",
+        "hidden": false
+      },
+      {
+        "input": "2020 437122297",
+        "output": "265955509",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "combinatorics",
+    "math"
+  ],
+  "statementEn": "Recall that the permutation is an array consisting of $n$ distinct integers from $1$ to $n$ in arbitrary order. For example, $[2,3,1,5,4]$ is a permutation, but $[1,2,2]$ is not a permutation ($2$ appears twice in the array) and $[1,3,4]$ is also not a permutation ($n=3$ but there is $4$ in the array).\n\nA sequence $a$ is a subsegment of a sequence $b$ if $a$ can be obtained from $b$ by deletion of several (possibly, zero or all) elements from the beginning and several (possibly, zero or all) elements from the end. We will denote the subsegments as $[l, r]$, where $l, r$ are two integers with $1 \\le l \\le r \\le n$. This indicates the subsegment where $l-1$ elements from the beginning and $n-r$ elements from the end are deleted from the sequence.\n\nFor a permutation $p_1, p_2, \\ldots, p_n$, we define a framed segment as a subsegment $[l,r]$ where $\\max\\{p_l, p_{l+1}, \\dots, p_r\\} - \\min\\{p_l, p_{l+1}, \\dots, p_r\\} = r - l$. For example, for the permutation $(6, 7, 1, 8, 5, 3, 2, 4)$ some of its framed segments are: $[1, 2], [5, 8], [6, 7], [3, 3], [8, 8]$. In particular, a subsegment $[i,i]$ is always a framed segments for any $i$ between $1$ and $n$, inclusive.\n\nWe define the happiness of a permutation $p$ as the number of pairs $(l, r)$ such that $1 \\le l \\le r \\le n$, and $[l, r]$ is a framed segment. For example, the permutation $[3, 1, 2]$ has happiness $5$: all segments except $[1, 2]$ are framed segments.\n\nGiven integers $n$ and $m$, Jongwon wants to compute the sum of happiness for all permutations of length $n$, modulo the prime number $m$. Note that there exist $n!$ (factorial of $n$) different permutations of length $n$.\n\n### Input\n\nThe only line contains two integers $n$ and $m$ ($1 \\le n \\le 250\\,000$, $10^8 \\le m \\le 10^9$, $m$ is prime).\n\n### Output\n\nPrint $r$ ($0 \\le r < m$), the sum of happiness for all permutations of length $n$, modulo a prime number $m$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 993244853\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n2 993244853\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n3 993244853\n\nOutput:\n32\n```\n\n**Example 4**\n\n```text\nInput:\n2019 993244853\n\nOutput:\n923958830\n```\n\n**Example 5**\n\n```text\nInput:\n2020 437122297\n\nOutput:\n265955509\n```\n\n### Note\n\nFor sample input $n=3$, let's consider all permutations of length $3$:\n\n- $[1, 2, 3]$, all subsegments are framed segment. Happiness is $6$.\n- $[1, 3, 2]$, all subsegments except $[1, 2]$ are framed segment. Happiness is $5$.\n- $[2, 1, 3]$, all subsegments except $[2, 3]$ are framed segment. Happiness is $5$.\n- $[2, 3, 1]$, all subsegments except $[2, 3]$ are framed segment. Happiness is $5$.\n- $[3, 1, 2]$, all subsegments except $[1, 2]$ are framed segment. Happiness is $5$.\n- $[3, 2, 1]$, all subsegments are framed segment. Happiness is $6$.\n\nThus, the sum of happiness is $6+5+5+5+5+6 = 32$.\n"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lec03-q1",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "单位冲激与单位阶跃的关系，正确的一组是？",
+    "options": [
+      "$\\delta[n]=u[n]-u[n-1]$，且 $u[n]=\\sum_{k=-\\infty}^{n}\\delta[k]$",
+      "$\\delta[n]=u[n]+u[n-1]$，且 $u[n]=\\delta[n]-\\delta[n-1]$",
+      "$u[n]=\\delta[n+1]-\\delta[n]$，且 $\\delta[n]=\\sum_{k=0}^{\\infty}u[n-k]$",
+      "$\\delta[n]=u[n]$，且 $u[n]=\\delta[n]$"
+    ],
+    "answer": 0,
+    "explain": "冲激是阶跃的一阶差分，阶跃是冲激的累加和；连续时间对应 $\\delta(t)=\\tfrac{du(t)}{dt}$、$u(t)=\\int_{-\\infty}^{t}\\delta(\\tau)\\,d\\tau$。改编自官方习题 P3.2；实算 $n=-5\\ldots5$ 上 $u[n]-u[n-1]$ 与 $\\delta[n]$ 逐点一致。"
+  },
+  {
+    "id": "lec03-q2",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "系统 $y(t)=(2+\\sin t)\\,x(t)$。下列判定正确的是？",
+    "options": [
+      "无记忆、线性、时变",
+      "无记忆、线性、时不变",
+      "有记忆、线性、时不变",
+      "无记忆、非线性、时变"
+    ],
+    "answer": 0,
+    "explain": "输出只依赖当前输入 → 无记忆；增益乘输入保持叠加 → 线性；但增益 $(2+\\sin t)$ 随 $t$ 显式变化：$T[x(t-T_0)]=(2+\\sin t)\\,x(t-T_0)\\neq(2+\\sin(t-T_0))\\,x(t-T_0)=y(t-T_0)$，故时变。改编自官方习题 P3.6a；实算（$x=\\cos t+0.3\\sin 3t$、$T_0=1$）最大偏差 $0.86\\neq 0$。"
+  },
+  {
+    "id": "lec03-q3",
+    "type": "choice",
+    "origin": "official",
+    "prompt": "累加器 $y[n]=\\sum_{k=-\\infty}^{n}x[k]$。下列判定正确的是？",
+    "options": [
+      "线性、时不变、因果，但不稳定",
+      "线性、时不变、稳定",
+      "线性、非因果、稳定",
+      "非线性、时不变、因果"
+    ],
+    "answer": 0,
+    "explain": "求和保持叠加 → 线性（实算叠加误差 $10^{-15}$）；输入平移输出平移 → 时不变；$y[n]$ 只用到 $k\\le n$ 的输入 → 因果；但输入 $u[n]$ 时 $y[n]=n+1$ 无界增长（实算 `y[100] = 101`）→ 不稳定。求和还不可逆。改编自官方习题 P3.6c/d。"
+  }
+]

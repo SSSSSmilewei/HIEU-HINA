@@ -1,0 +1,182 @@
+{
+ "title": "小项目 0：粒子模拟器",
+ "intro": "官方小项目 0（Project 0: Particle Simulator，UC Berkeley CS61B 2026 春季）是一个物理沙盒：往网格里放沙、水、火、植物、花等粒子，让它们按各自的规则下落、流动、生长、燃烧。官方给了大量框架代码，学员只改 `Particle.java` 和 `ParticleSimulator.java`。\n\n官方把项目拆成 Task 0–13，站内把**有官方测试的八个任务**各收成一道题（Task 1–3 合并成一道颜色题），判题就是跑骨架里的官方测试类 `TestParticle` 与 `TestParticleSimulator`——官方声明 sp26 这个项目没有隐藏测试，Gradescope 与本地完全相同：*For this project, all the tests on the autograder will be included in the skeleton... there are no hidden tests.*\n\n**站内没收录的部分**：\n\n- Task 0、Task 2（运行模拟器、在 StandardDraw 窗口里点粒子做视觉验证）：站内沙箱没有图形界面，跑不了窗口，请在本机配好环境体会；\n- Task 10（给 PLANT / FLOWER / FIRE 的颜色加寿命渐变）：官方原文直接给了全文、纯抄写，判据只是视觉效果，站内不判，想加就自己抄进 color()；\n- Task 12（自由创作）、Task 13（录视频参赛）：官方标注不拿分，不收。\n\n背景：粒子按行列存进 `particles`，`tick` 自下而上、从左到右扫一遍，对每个粒子调 `action`；各行为方法都在 `Particle` 里。判题用例大多用固定随机种子比对整块板子走一步后的状态。",
+ "problems": [
+  {
+   "id": "color",
+   "title": "Task 1–3：粒子的颜色",
+   "titleEn": "Tasks 1–3: Particle Color",
+   "statement": "改 `Particle.java` 里的 `public Color color()`，按粒子的种类（ParticleFlavor）返回正确的颜色：\n\n- EMPTY → `Color.BLACK`；SAND → `Color.YELLOW`；BARRIER → `Color.GRAY`；WATER → `Color.BLUE`；FOUNTAIN → `Color.CYAN`；\n- PLANT → `new Color(0, 255, 0)`；FIRE → 红 255、绿 0、蓝 0；FLOWER → 红 255、绿 141、蓝 161。\n\n官方原文：*If the flavor is PLANT, then return new Color(0, 255, 0). This is a color that has 0 red, 255 green, and 0 blue as its three components.*\n\n站内判题跑官方 `TestParticle#testColor`（官方声明这就是 Gradescope 自动判分用的同一份代码）。",
+   "statementEn": "Modify `public Color color()` in `Particle.java` to return the correct color for each kind of particle (ParticleFlavor):\n\n- EMPTY → `Color.BLACK`; SAND → `Color.YELLOW`; BARRIER → `Color.GRAY`; WATER → `Color.BLUE`; FOUNTAIN → `Color.CYAN`;\n- PLANT → `new Color(0, 255, 0)`; FIRE → red 255, green 0, blue 0; FLOWER → red 255, green 141, blue 161.\n\nOfficial text: *If the flavor is PLANT, then return new Color(0, 255, 0). This is a color that has 0 red, 255 green, and 0 blue as its three components.*\n\nThe station judges with the official `TestParticle#testColor` (the officials state that this is the same code the Gradescope autograder uses).",
+   "hints": [
+    "用 if 或 switch 按枚举字段 `flavor` 分支即可；前五种官方直接给了现成的 Color 常量。",
+    "PLANT / FIRE / FLOWER 用 `new Color(r, g, b)` 构造，三个分量照官方给的数字填（FIRE 就是 `new Color(255, 0, 0)`）。",
+    "最后一个分支可以直接 return；提交后看 testColor 的每个用例，全过即完成。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 1 讲：欢迎来到 61B，Java 入门",
+     "href": "/courses/cs61b/learn/lec01"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "move-into",
+   "title": "Task 4：moveInto（粒子搬运）",
+   "titleEn": "Task 4: MoveInto",
+   "statement": "实现 `Particle.java` 里的 `moveInto(Particle other)`：把当前粒子「搬进」目标粒子。执行完后：other 的 flavor 和 lifespan 变成当前粒子的值；当前粒子的 flavor 变成 EMPTY、lifespan 变成 -1（搬走后留下空位）。\n\n官方原文：*other.flavor should be equal to the current particle’s flavor, other.lifespan should be equal to the current particle’s lifespan, The current particle’s flavor should be set to EMPTY, The current particle’s lifespan should be set to -1 (because it moved, leaving emptiness behind).*\n\n站内判题跑官方 `TestParticle#testMoveInto`。",
+   "statementEn": "Implement `moveInto(Particle other)` in `Particle.java`: \"move\" the current particle into the target particle. Afterwards: other's flavor and lifespan take the current particle's values; the current particle's flavor becomes EMPTY and its lifespan becomes -1 (it moved away, leaving emptiness behind).\n\nOfficial text: *other.flavor should be equal to the current particle’s flavor, other.lifespan should be equal to the current particle’s lifespan, The current particle’s flavor should be set to EMPTY, The current particle’s lifespan should be set to -1 (because it moved, leaving emptiness behind).*\n\nThe station judges with the official `TestParticle#testMoveInto`.",
+   "hints": [
+    "字段都是 public 的，直接赋值；先搬（把 this 的 flavor、lifespan 写给 other），再清空 this。",
+    "四行赋值的次序不能反：先写 other 再清 this，反过来会把 EMPTY 搬过去。",
+    "`other.lifespan = this.lifespan;` 写完再 `lifespan = -1;`；方法没有返回值。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "title": "Task 5：fall（下落）",
+   "titleEn": "Task 5: Fall",
+   "statement": "实现 `Particle.java` 里的 `fall(Map<Direction, Particle> neighbors)`：查正下方（`neighbors.get(Direction.DOWN)`）的粒子，如果它的 flavor 是 EMPTY，就 `moveInto` 它。\n\n官方原文：*If that neighbor has a flavor equal to ParticleFlavor.EMPTY, then the current particle should moveInto that particle. You’ll want to use your moveInto function from earlier.*\n\n可以假设邻居不会是 null（越界位置骨架按 BARRIER 处理）。站内判题跑官方 `TestParticle#testFall`。",
+   "statementEn": "Implement `fall(Map<Direction, Particle> neighbors)` in `Particle.java`: look at the particle directly below (`neighbors.get(Direction.DOWN)`); if its flavor is EMPTY, `moveInto` it.\n\nOfficial text: *If that neighbor has a flavor equal to ParticleFlavor.EMPTY, then the current particle should moveInto that particle. You’ll want to use your moveInto function from earlier.*\n\nYou may assume the neighbor is never null (the skeleton treats out-of-bounds positions as BARRIER). The station judges with the official `TestParticle#testFall`.",
+   "hints": [
+    "先 `Particle below = neighbors.get(Direction.DOWN);` 取出下方粒子，再判它的 `flavor`。",
+    "是 EMPTY 才动：`if (below.flavor == ParticleFlavor.EMPTY) { moveInto(below); }`——枚举比较用 ==。",
+    "不是 EMPTY 就什么都不做；别在这里特判 BARRIER（那是 action 里的事，下一道题）。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "action-gravity",
+   "title": "Task 6：action（打开重力）",
+   "titleEn": "Task 6: Enabling Gravity",
+   "statement": "实现 `Particle.java` 里 `action` 的第一版：粒子是 EMPTY 就立刻 return；不是 BARRIER 就调用 `fall`。这样除屏障外的粒子都会下落，屏障悬在半空。\n\n官方原文：*If the flavor of the current particle is EMPTY, return immediately. If the flavor of the current particle is not BARRIER, call fall.*\n\n官方要求 action 写成一串平铺的 **if、不用 else**（后面两个 Task 会继续往里追加规则）。站内判题跑官方 `TestParticleSimulator` 的 `testFallVisual` 和 `testBarrierDoesntFall`。",
+   "statementEn": "Implement the first version of `action` in `Particle.java`: if the particle is EMPTY, return immediately; if it is not BARRIER, call `fall`. With this, every particle except the barriers falls, and the barriers hang in mid-air.\n\nOfficial text: *If the flavor of the current particle is EMPTY, return immediately. If the flavor of the current particle is not BARRIER, call fall.*\n\nThe officials require that action be written as a flat chain of **ifs without else** (the next two tasks keep appending rules to it). The station judges with the official `TestParticleSimulator`'s `testFallVisual` and `testBarrierDoesntFall`.",
+   "hints": [
+    "签名是 `action(Map<Direction, Particle> neighbors)`，骨架里已留了空方法。",
+    "两个 if：`if (flavor == ParticleFlavor.EMPTY) return;` 和 `if (flavor != ParticleFlavor.BARRIER) fall(neighbors);`。",
+    "不用 else 是为后面铺路（一个粒子可能先 fall 再 flow）；testBarrierDoesntFall 专门卡「把 BARRIER 也弄下落」的写法。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "title": "Task 7：flow（水的流动）",
+   "titleEn": "Task 7: Making Water Flow",
+   "statement": "实现 `Particle.java` 里的 `flow(Map<Direction, Particle> neighbors)`：一次调用只**掷一枚**随机数 `StdRandom.uniformInt(3)`，按结果三选一——什么都不做；左邻居是 EMPTY 就 moveInto；右邻居是 EMPTY 就 moveInto。水被挡住就当无事发生。\n\n官方原文：*For each call to flow, generate only one random number total, and use the result of the random number generation to select which of three options occurs.*\n\n然后把 action 追加一条：粒子是 WATER 就调 flow（仍是平铺 if，不用 else）。站内判题跑官方 `TestParticle#testFlow`、`TestParticleSimulator#testTickWithFlow` 和 `testFallingWaterDoesNotFlow`（官方还说明了一个细节：fall 已把水粒子变成 EMPTY 时，后面的 flow 判断自然不成立——测试也覆盖了它）。",
+   "statementEn": "Implement `flow(Map<Direction, Particle> neighbors)` in `Particle.java`: each call rolls **exactly one** random number, `StdRandom.uniformInt(3)`, and picks one of three options by the result — do nothing; if the left neighbor is EMPTY, moveInto it; if the right neighbor is EMPTY, moveInto it. If the water is blocked, nothing happens.\n\nOfficial text: *For each call to flow, generate only one random number total, and use the result of the random number generation to select which of three options occurs.*\n\nThen append one more rule to action: if the particle is WATER, call flow (still a flat if, no else). The station judges with the official `TestParticle#testFlow`, `TestParticleSimulator#testTickWithFlow` and `testFallingWaterDoesNotFlow` (the officials also explain one detail: when fall has already turned the water particle into EMPTY, the later flow check naturally no longer holds — and the tests cover this too).",
+   "hints": [
+    "`int r = StdRandom.uniformInt(3);` 之后用 if / switch 分三路；左右邻居取 `neighbors.get(Direction.LEFT / RIGHT)`，判 EMPTY 才 moveInto。",
+    "三选一互斥——一次调用最多动一次（或不动），别写成左右各掷一次。",
+    "action 在 fall 之后追加 `if (flavor == ParticleFlavor.WATER) flow(neighbors);`；testFallingWaterDoesNotFlow 验的正是 fall 之后 flavor 变 EMPTY、flow 不再触发的顺序效果。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "title": "Task 8：grow（植物生长）",
+   "titleEn": "Task 8: Making Plants Grow",
+   "statement": "实现 `Particle.java` 里的 `grow(Map<Direction, Particle> neighbors)`：一次调用掷一枚 `StdRandom.uniformInt(10)`，10% 向上、10% 向左、10% 向右——对应邻居是 EMPTY 时把**那个邻居自己**的 flavor 改成跟当前粒子相同、并按 `LIFESPANS` 表设置它的寿命；剩下 70% 什么都不做。\n\n官方原文：*You should not create any new Particle objects when growing. Instead, set the flavor of the existing particle to the same flavor as the current particle.* 以及 *Make sure to set the neighbor’s lifespan based on the flavor of the current particle, e.g. if a PLANT grows into the UP position, it should have a lifespan of 150 as given in LIFESPANS.*\n\n然后把 action 追加一条：PLANT 或 FLOWER 调 grow。站内判题跑官方 `TestParticleSimulator#testGrow`。",
+   "statementEn": "Implement `grow(Map<Direction, Particle> neighbors)` in `Particle.java`: each call rolls one `StdRandom.uniformInt(10)` — 10% up, 10% left, 10% right — and when the corresponding neighbor is EMPTY, change **that neighbor itself** to have the same flavor as the current particle and set its lifespan according to the `LIFESPANS` table; the remaining 70% does nothing.\n\nOfficial text: *You should not create any new Particle objects when growing. Instead, set the flavor of the existing particle to the same flavor as the current particle.* and *Make sure to set the neighbor’s lifespan based on the flavor of the current particle, e.g. if a PLANT grows into the UP position, it should have a lifespan of 150 as given in LIFESPANS.*\n\nThen append one more rule to action: if the particle is PLANT or FLOWER, call grow. The station judges with the official `TestParticleSimulator#testGrow`.",
+   "hints": [
+    "`int r = StdRandom.uniformInt(10);`：0 → UP、1 → LEFT、2 → RIGHT、其余不动（0–2 各占 10%；具体切法不唯一，概率对就行）。",
+    "生长不是 moveInto：邻居的 flavor 直接改成 `this.flavor`，寿命查 `LIFESPANS.get(flavor)`；三个方向的分支结构完全相同，只是 Direction 不同。",
+    "action 追加 `if (flavor == ParticleFlavor.PLANT || flavor == ParticleFlavor.FLOWER) grow(neighbors);`；长出来的新芽下一轮自己也会长 / 下落，这就是蔓延。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "lifespan",
+   "title": "Task 9：寿命（lifespan）",
+   "titleEn": "Task 9: Making Lifespan Count",
+   "statement": "让植物、花、火有寿命、到点枯死。三个改动：\n\n1. `Particle` 构造器：不再一律 lifespan = -1，PLANT、FLOWER、FIRE 按类顶上的常量设寿命（150 / 75 / 10，用 `LIFESPANS` 表查最干净），其余仍为 -1；\n2. 新方法 `public void decrementLifespan()`：寿命大于 0 就减一；寿命等于 0 就把 flavor 置 EMPTY、lifespan 置 -1；\n3. `ParticleSimulator.tick`：对每个粒子调完 `action` 后**紧接着**调 `decrementLifespan`。\n\n官方原文：*If the lifespan of the current particle is greater than 0, subtract 1 from the lifespan. If the lifespan of the current particle is zero, set its flavor to EMPTY and its lifespan to -1.*\n\n站内判题跑官方 `TestParticleSimulator#testLifeSpan`。",
+   "statementEn": "Give plants, flowers and fire a lifespan, so that they wither when it runs out. Three changes:\n\n1. the `Particle` constructor: no longer always lifespan = -1; PLANT, FLOWER and FIRE get the lifespans set by the constants at the top of the class (150 / 75 / 10; looking them up via the `LIFESPANS` table is the cleanest), and the rest remain -1;\n2. the new method `public void decrementLifespan()`: if the lifespan is greater than 0, subtract 1; if the lifespan equals 0, set flavor to EMPTY and lifespan to -1;\n3. `ParticleSimulator.tick`: for each particle, call `decrementLifespan` **immediately after** calling `action`.\n\nOfficial text: *If the lifespan of the current particle is greater than 0, subtract 1 from the lifespan. If the lifespan of the current particle is zero, set its flavor to EMPTY and its lifespan to -1.*\n\nThe station judges with the official `TestParticleSimulator#testLifeSpan`.",
+   "hints": [
+    "构造器一行搞定：`lifespan = LIFESPANS.getOrDefault(flavor, -1);`——LIFESPANS 已把三种有寿命的粒子映射好了，其余自动落到 -1。",
+    "decrementLifespan 用两个 if 顺序判断（> 0 减一；== 0 清空）；-1 的粒子（沙、水等）两个条件都不满足，正好不动。",
+    "tick 里在 `particles[x][y].action(neighbors);` 后面紧跟 `particles[x][y].decrementLifespan();`；顺序不能颠倒，否则刚出生的新芽会被提前折寿。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  },
+  {
+   "id": "burn",
+   "title": "Task 11：burn（火点燃植物）",
+   "titleEn": "Task 11: Making Fire Burn",
+   "statement": "实现 `Particle.java` 里的 `burn(Map<Direction, Particle> neighbors)`：对四个方向的每个邻居——如果它是 PLANT 或 FLOWER，就**各自独立地**以 40% 概率把它变成 FIRE，并把它的寿命设成 `FIRE_LIFESPAN`。然后把 action 追加一条：FIRE 调 burn。\n\n官方原文：*For each neighbor, if the neighbor is either PLANT or FLOWER, with 40% chance independently, give that flavor ParticleFlavor.FIRE and set its lifespan to FIRE_LIFESPAN.*\n\n站内判题跑官方 `TestParticleSimulator#testBurn`。过掉这道，官方记分部分的任务就全部完成。",
+   "statementEn": "Implement `burn(Map<Direction, Particle> neighbors)` in `Particle.java`: for each of the four neighbors — if it is PLANT or FLOWER, turn it into FIRE with 40% probability, **independently for each neighbor**, and set its lifespan to `FIRE_LIFESPAN`. Then append one more rule to action: if the particle is FIRE, call burn.\n\nOfficial text: *For each neighbor, if the neighbor is either PLANT or FLOWER, with 40% chance independently, give that flavor ParticleFlavor.FIRE and set its lifespan to FIRE_LIFESPAN.*\n\nThe station judges with the official `TestParticleSimulator#testBurn`. Passing this problem completes all the officially graded tasks.",
+   "hints": [
+    "遍历 `Direction.values()` 取四个邻居；每个邻居单独掷 `StdRandom.uniformInt(10)`，结果小于 4 就是 40%。",
+    "点着的写法：直接改邻居的字段 `p.flavor = ParticleFlavor.FIRE; p.lifespan = FIRE_LIFESPAN;`——不是 moveInto。",
+    "action 最后追加 `if (flavor == ParticleFlavor.FIRE) burn(neighbors);`；官方提到因为扫描有方向偏置，火烧起来右边比左边快——那是现象，不是 bug。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：列表、数组、映射与引用",
+     "href": "/courses/cs61b/learn/lec03"
+    },
+    {
+     "label": "小项目 0：粒子模拟器",
+     "href": "/courses/cs61b/learn/proj0"
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { type ContentLang, renderBilingualHtml } from "../bilingual";
 import { navigate } from "../router";
 import { Skeleton } from "../ui";
 
@@ -36,13 +37,23 @@ export interface TocItem {
 
 /**
  * source：正文，或者取正文的函数（讲义页按需取 .md）。dropTitle：去掉开头和页面标题重复的一级标题。
+ * sourceEn + lang：存在英文原文时支持「中文 / 英文 / 中英对照（上英下中逐段交替）」。
  */
 export function Prose({
   source,
+  sourceEn,
+  lang = "zh",
   onToc,
   dropTitle = false,
   className = "prose",
-}: { source: string | (() => Promise<string>); onToc?: (items: TocItem[]) => void; dropTitle?: boolean; className?: string }) {
+}: {
+  source: string | (() => Promise<string>);
+  sourceEn?: string | (() => Promise<string | null>) | null;
+  lang?: ContentLang;
+  onToc?: (items: TocItem[]) => void;
+  dropTitle?: boolean;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [html, setHtml] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -51,19 +62,30 @@ export function Prose({
     let live = true;
     setHtml(null);
     setError(null);
-    Promise.all([typeof source === "string" ? source : source(), markdown()]).then(
-      ([md, m]) => {
+    const needEn = lang !== "zh" && sourceEn != null;
+    const enPromise = needEn ? (typeof sourceEn === "string" ? Promise.resolve(sourceEn) : sourceEn()) : Promise.resolve(null);
+    Promise.all([typeof source === "string" ? source : source(), enPromise, markdown()]).then(
+      ([md, enMd, m]) => {
         if (!live) return;
-        const h = m.renderMarkdown(md);
-        // 改 HTML 字符串而不是事后删节点：React 重新渲染时会把删掉的节点放回来
-        setHtml(dropTitle ? h.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, "") : h);
+        let h: string;
+        if (lang === "en" && enMd) {
+          const raw = m.renderMarkdown(enMd);
+          h = dropTitle ? raw.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, "") : raw;
+        } else if (lang === "both" && enMd) {
+          h = renderBilingualHtml(enMd, md, m.renderMarkdown, { dropTitle });
+        } else {
+          const raw = m.renderMarkdown(md);
+          // 改 HTML 字符串而不是事后删节点：React 重新渲染时会把删掉的节点放回来
+          h = dropTitle ? raw.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, "") : raw;
+        }
+        setHtml(h);
       },
       (e: Error) => live && setError(e.message),
     );
     return () => {
       live = false;
     };
-  }, [source, dropTitle]);
+  }, [source, sourceEn, lang, dropTitle]);
 
   useEffect(() => {
     const el = ref.current;

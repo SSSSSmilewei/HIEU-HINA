@@ -1,0 +1,213 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-373a",
+  "title": "Collecting Beats is Fun",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/373/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 900,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n黄瓜少年是 Kyubeat（著名音乐游戏）的粉丝。\n\nKyubeat 一共有 $16$ 个面板，排列成 $4\\times 4$ 的方格。当某个面板亮起时，他必须按下该面板。\n\n每个面板都有一个按下的时机（即玩家应该按下它的首选时间），黄瓜少年单手一次最多能够按 $k$ 个面板。黄瓜少年想要在完美的时机按下所有面板，也就是说，他想要在每块面板指示的时间点恰好按下该面板。如果他无法用两只手在恰好时机按下所有面板，那么他在完美时机按下所有面板的挑战就会失败。\n\n现在给定一组 Kyubeat 音乐场景，告诉黄瓜少年他是否能够在完美的时机按下所有面板。\n\n### 输入格式\n\n第一行为一个整数 $k$（$1\\leq k\\leq 5$），表示黄瓜少年单手一次最多可以按下的面板数。\n\n接下来 4 行，每行包含 4 个字符（为数字 $1$ 到 $9$ 或英文句点“.”），表示面板的状态。如果某块面板上写有数字 $i$，说明他必须在第 $i$ 个时刻按下这块面板；如果为英文句点，说明这块面板无需按下。\n\n### 输出格式\n\n若他能在所有时机按下所有面板，输出 “YES”；否则输出 “NO”。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1\n.135\n1247\n3468\n5789\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\n5\n..1.\n1111\n..1.\n..1.\n\n输出：\nYES\n```\n\n**样例 3**\n\n```text\n输入：\n1\n....\n12.1\n.2..\n.2..\n\n输出：\nNO\n```\n\n### 说明/提示\n\n在第三个样例中，黄瓜少年无法在所有面板的指定时机全部按下。在时刻 1，他可以成功按下所有面板，但在时刻 2，他无法在同一时机用两只手按下所有面板。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1\n.135\n1247\n3468\n5789",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "5\n..1.\n1111\n..1.\n..1.",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "1\n....\n12.1\n.2..\n.2..",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Cucumber boy is fan of Kyubeat, a famous music game.\n\nKyubeat has 16 panels for playing arranged in 4 × 4 table. When a panel lights up, he has to press that panel.\n\nEach panel has a timing to press (the preffered time when a player should press it), and Cucumber boy is able to press at most k panels in a time with his one hand. Cucumber boy is trying to press all panels in perfect timing, that is he wants to press each panel exactly in its preffered time. If he cannot press the panels with his two hands in perfect timing, his challenge to press all the panels in perfect timing will fail.\n\nYou are given one scene of Kyubeat's panel from the music Cucumber boy is trying. Tell him is he able to press all the panels in perfect timing.\n\n### Input\n\nThe first line contains a single integer k (1 ≤ k ≤ 5) — the number of panels Cucumber boy can press with his one hand.\n\nNext 4 lines contain 4 characters each (digits from 1 to 9, or period) — table of panels. If a digit i was written on the panel, it means the boy has to press that panel in time i. If period was written on the panel, he doesn't have to press that panel.\n\n### Output\n\nOutput \"YES\" (without quotes), if he is able to press all the panels in perfect timing. If not, output \"NO\" (without quotes).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n.135\n1247\n3468\n5789\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n5\n..1.\n1111\n..1.\n..1.\n\nOutput:\nYES\n```\n\n**Example 3**\n\n```text\nInput:\n1\n....\n12.1\n.2..\n.2..\n\nOutput:\nNO\n```\n\n### Note\n\nIn the third sample boy cannot press all panels in perfect timing. He can press all the panels in timing in time 1, but he cannot press the panels in time 2 in timing with his two hands.\n"
+}

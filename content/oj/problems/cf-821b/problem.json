@@ -1,0 +1,264 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-821b",
+  "title": "Okabe and Banana Trees",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/821/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1300,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n冈部由于某种奇怪的原因需要香蕉来进行实验。因此他决定去森林里砍香蕉树。\n\n在二维平面上的点 $(x, y)$，其中 $x$ 和 $y$ 都是整数且 $0 \\leq x, y$ ，每个这样的点上都有一棵树，这棵树上有 $x + y$ 个香蕉。其他点上没有树，也没有香蕉。现在，冈部画出了一条方程为 $y = -\\frac{1}{m} x + b$ 的直线。冈部可以选择一个边平行于坐标轴的矩形，这个矩形的所有点都在该直线之下或在直线上，然后把这个矩形内边界上或内部的所有树砍下，把它们的香蕉全部带走。冈部选定的矩形可以退化，也就是说，可以是一个线段，甚至是一个点。\n\n请帮助冈部明智地选择矩形，使得他可以获得最多的香蕉。\n\n冈部确信答案不会超过 $10^{18}$。你可以相信他。\n\n### 输入格式\n\n输入的第一行包含两个用空格分隔的整数 $m$ 和 $b$，满足 $1 \\leq m \\leq 1000$，$1 \\leq b \\leq 10000$。\n\n### 输出格式\n\n输出冈部最多能够获得的香蕉总数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 5\n\n输出：\n30\n```\n\n**样例 2**\n\n```text\n输入：\n2 3\n\n输出：\n25\n```\n\n### 说明/提示\n\n下图是样例 1 的对应图像。最优的矩形用红色标出，共有 $30$ 个香蕉。\n\n![](/oj/assets/cf-821b/348f8f70e697.png)\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 5",
+        "output": "30",
+        "hidden": false
+      },
+      {
+        "input": "2 3",
+        "output": "25",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "statementEn": "Okabe needs bananas for one of his experiments for some strange reason. So he decides to go to the forest and cut banana trees.\n\nConsider the point (x, y) in the 2D plane such that x and y are integers and 0 ≤ x, y. There is a tree in such a point, and it has x + y bananas. There are no trees nor bananas in other points. Now, Okabe draws a line with equation $$y = - \\frac { x } { m } + b$$. Okabe can select a single rectangle with axis aligned sides with all points on or under the line and cut all the trees in all points that are inside or on the border of this rectangle and take their bananas. Okabe's rectangle can be degenerate; that is, it can be a line segment or even a point.\n\nHelp Okabe and find the maximum number of bananas he can get if he chooses the rectangle wisely.\n\nOkabe is sure that the answer does not exceed 1018. You can trust him.\n\n### Input\n\nThe first line of input contains two space-separated integers m and b (1 ≤ m ≤ 1000, 1 ≤ b ≤ 10000).\n\n### Output\n\nPrint the maximum number of bananas Okabe can get from the trees he cuts.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 5\n\nOutput:\n30\n```\n\n**Example 2**\n\n```text\nInput:\n2 3\n\nOutput:\n25\n```\n\n### Note\n\nThe graph above corresponds to sample test 1. The optimal rectangle is shown in red and has 30 bananas.\n"
+}

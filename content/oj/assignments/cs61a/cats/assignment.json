@@ -1,0 +1,205 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61a",
+ "id": "cats",
+ "title": "项目 2：Cats（打字测速与自动纠错）",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://cs61a.org/proj/cats/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS 61A（2026 春季，存档见 github.com/lr2933/cs61a-spring-2026），仅供协会内部学习交流；中文翻译 海纳协会（非官方翻译，仅限本校非商业学习，版权归原作者）",
+ "item": "proj-cats",
+ "repoDir": "proj/cats",
+ "intro": "Cats 是一个打字测速与自动纠错项目：照着给定段落打字，先量出打字速度，再一步步实现打错时的自动纠正。要实现的内容都写在 `cats.py` 中：挑选段落、统计正确率、计算每分钟字数，以及几个衡量两个单词差异程度的函数，它们将支撑起自动纠错和多人对战。在站内的作业台里逐题写代码，每道题单独提交，用官方 ok 测试判定对错。",
+ "problems": [
+  {
+   "id": "01",
+   "title": "问题 1（1 分）",
+   "titleEn": "Problem 1 (1 pt)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `pick`。这个函数为打字测试选出用户将要输入的段落。它接收三个参数：\n\n- `paragraphs`：候选段落的列表（字符串）\n- `select`：一个对段落求值的函数，段落满足某些条件时返回 `True`，否则返回 `False`\n- `k`：一个非负整数，表示想要的段落在满足条件的那些段落中的下标\n\n`pick` 函数返回 `paragraphs` 中第 `k` 个让 `select` 函数返回 `True` 的段落。如果这样的段落不存在（因为 `k` 大于或等于满足条件的段落数），`pick` 就返回空字符串。\n\n**提示**：不必在意 `select` 函数的具体实现，只需假定它接收一个段落作为输入，返回 `True` 或 `False`。**提醒**：下标从 0 开始。`k` 为 0 时，我们要选的是*第一条*满足条件的段落。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n",
+   "statementEn": "Implement `pick`. This function selects which paragraph the user will type for the typing test. It takes three parameters:\n\n- `paragraphs`: a list of potential paragraphs (strings)\n- `select`: a function that evaluates a paragraph and returns `True` if it meets certain criteria, and `False` otherwise\n- `k`: a non-negative integer representing the index of the desired paragraph among those that meet the criteria\n\nThe `pick` function returns the `k`th paragraph from `paragraphs` for which the `select` function returns `True`. If no such paragraph exists (because `k` is greater than or equal to the number of qualifying paragraphs), then `pick` returns an empty string.\n\n**Hint**: Don't worry about the specific implementation of the `select` function. Just assume it takes a paragraph as input and returns `True` or`False`. **Reminder**: Indexing starts at 0. If `k` is 0, we want to pick the *first* qualifying paragraph.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "01"
+   }
+  },
+  {
+   "id": "02",
+   "title": "问题 2（1 分）",
+   "titleEn": "Problem 2 (1 pt)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `about` 函数：它接收一个由单词组成的列表 `keywords`，返回一个函数；这个函数在给定一个段落时，会检查段落中是否含有 `keywords` 里的任何单词。只要关键词列表中的任何单词出现在段落里，返回的函数就返回 `True`，否则返回 `False`。\n\n`about` 实现之后，我们就可以把它返回的函数用作 `pick` 的 `select` 参数。这很有用：它让我们能够按「段落里是否含有传给 `about` 的关键词列表中的任何单词」来筛选段落。随着我们继续开发打字测试，这一功能会派上用场。\n\n为了确保比较准确，你需要做到：\n\n1. 忽略大小写（把大写和小写字母当作相同的字母）。\n2. 忽略段落中的标点符号。\n3. 只检查与 `keywords` 列表中单词完全一致的匹配，而不是子串。例如，`paragraph` 中出现的 \"dogs\" 不应匹配 `keywords` 中的 \"dog\"。\n\n**提示**：使用 `utils.py` 中的 `split`、`lower` 和 `remove_punctuation` 函数。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n",
+   "statementEn": "Implement the `about` function, which takes a list of words called `keywords`. It returns a function that, when given a paragraph, checks whether the paragraph contains any of the words in `keywords`. The returned function will return `True` if any of the words in the keywords list are found in the paragraph and `False` otherwise.\n\nOnce `about` is implemented, we can use the function it returns as the `select` argument in `pick`. This is useful because it allows us to filter paragraphs based on whether they contain any words from the keywords list provided to the `about` function. This functionality will be useful as we continue to develop our typing test.\n\nTo ensure accurate comparisons, you will need to:\n\n1. Ignore case (treat uppercase and lowercase letters as equivalent).\n2. Ignore punctuation in the paragraph.\n3. Only check for exact matches of the words in the `keywords` list, not substrings. For example, instances of \"dogs\" in `paragraph` should not match \"dog\" in `keywords`.\n\n**Hint**: Use the `split`, `lower`, and `remove_punctuation` functions in `utils.py`.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "02"
+   }
+  },
+  {
+   "id": "03",
+   "title": "问题 3（2 分）",
+   "titleEn": "Problem 3 (2 pts)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `accuracy`：它接收一个 `entered` 段落和一个 `source` 段落，返回 `entered` 中与 `source` 中对应单词完全一致的单词所占的百分比。大小写和标点也必须一致。「对应」的意思是：`entered` 中的每个单词必须出现在与 `source` 中与之匹配的单词相同的位置上。换句话说，`entered` 的第一个单词必须与 `source` 的第一个单词一致，`entered` 的第二个单词必须与 `source` 的第二个单词一致，依此类推。\n\n这里所说的*单词*，是指由空白字符与其他单词隔开的任意字符序列。因此，像 \"dog;\" 这样的序列要当作一个单词。\n\n在实际的打字测试中，`entered` 代表玩家输入的内容，`source` 是玩家想要照打的段落。\n\n- 如果 `entered` 比 `source` 长，那么 `entered` 中那些在 `source` 里没有对应单词的多余单词都算*错误*。\n- 如果 `entered` 比 `source` 短，并且 `entered` 中的单词到目前为止都与 `source` 对应一致，那么正确率为 100.0。\n- 如果 `entered` 为空且 `source` 为空，那么正确率为 100.0。\n- 如果 `entered` 为空而 `source` 不为空，那么正确率为 0.0。\n- 如果 `entered` 不为空而 `source` 为空，那么正确率为 0.0。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n",
+   "statementEn": "Implement `accuracy`, which takes both a `entered` paragraph and a `source` paragraph. It returns the percentage of words in `entered` that exactly match the corresponding words in `source`. Case and punctuation must match as well. \"Corresponding\" means that each word in `entered` must appear in the same position as the matching word in `source`. In other words, the first word in `entered` must match the first word in `source`, the second word in `entered` must match the second word in `source`, and so on.\n\nA *word* in this context is any sequence of characters separated from other words by whitespace. Therefore, treat sequences like \"dog;\" as a single word.\n\nIn the actual typing test, `entered` represents what the player has typed, and `source` is the paragraph they are attempting to replicate.\n\n- If `entered` is longer than `source`, then the extra words in `entered` that have no corresponding word in `source` are all *incorrect*.\n- If `entered` is shorter than `source` and all the words in `entered` correspond to `source` so far, then the accuracy is 100.0.\n- If `entered` is empty and `source` is empty, then the accuracy is 100.0.\n- If `entered` is empty but `source` is not empty, then the accuracy is 0.0.\n- If `entered` is not empty but `source` is empty, then the accuracy is 0.0.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "03"
+   }
+  },
+  {
+   "id": "04",
+   "title": "问题 4（1 分）",
+   "titleEn": "Problem 4 (1 pt)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `wpm`：给定字符串 `entered` 和以**秒**计的 `elapsed` 时间，计算*每分钟字数*——它是打字速度的一种度量。尽管名字如此，*每分钟字数*并不是按输入的单词个数来算，而是按每 5 个字符一组的组数来算，这样打字测试就不会因单词的长短而产生偏差。*每分钟字数*的计算方法是：把输入的字符总数（包括空格）除以 5（平均单词长度），再把结果除以用**分钟**表示的用时。\n\n例如，字符串 `\"I am glad!\"` 包含十个字符（不含引号）。计算每分钟字数时，输入的单词数按 2 计（因为 10 / 5 = 2）。如果有人用 30 秒（半分钟）打完这个字符串，他的速度就是每分钟 4 字。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n\n**测一测你的打字速度！**你可以在命令行里测试自己在某个特定主题的段落上的打字速度。例如，下面的命令会加载与猫或小猫有关的段落。如果你好奇，可以看看 `run_typing_test` 函数的实现（不过它已经替你定义好了）。\n\n```\npython3 cats.py -t cats kittens\n```\n\n你还可以用下面的命令试用基于网页的图形用户界面（GUI）。（关闭浏览器中的标签页后，你可能需要在终端里用 `Ctrl+C` 或 `Cmd+C` 来退出 GUI。）\n\n```\npython3 cats_gui.py\n```\n\n 阶段 2：自动纠错\n\n在网页版 GUI 里有一个「Enable Auto-Correct」（启用自动纠错）选项，但目前它还不起任何作用。下面我们来实现打错字时的自动纠正：每当用户按下空格键，如果刚输入的最后一个单词与词典里的任何单词都不一致、却与某个单词很接近，就用那个相近的单词替换他输入的词。\n",
+   "statementEn": "Implement `wpm`, which computes the *words per minute*, a measure of typing speed, given a string `entered` and the amount of `elapsed` time in **seconds**. Despite its name, *words per minute* is not based on the number of words typed, but instead the number of groups of 5 characters, so that a typing test is not biased by the length of words. The formula for *words per minute* is calculated by dividing the total number of characters typed (including spaces) by 5 (the average word length) and then dividing the result by the elapsed time in **minutes**.\n\nFor example, the string `\"I am glad!\"` contains ten characters (not including the quotation marks). The words per minute calculation uses 2 as the number of words entered (because 10 / 5 = 2). If someone typed this string in 30 seconds (half a minute), their speed would be 4 words per minute.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n\n**Time to test your typing speed!** You can use the command line to test your typing speed on paragraphs about a particular subject. For example, the command below will load paragraphs about cats or kittens. See the `run_typing_test` function for the implementation if you're curious (but it is defined for you).\n\n```\npython3 cats.py -t cats kittens\n```\n\nYou can also try out the web-based graphical user interface (GUI) using the following command. (You may have to use `Ctrl+C` or `Cmd+C` on your terminal to quit the GUI after you close the tab in your browser).\n\n```\npython3 cats_gui.py\n```\n\n Phase 2: Autocorrect\n\nIn the web-based GUI, there is an \"Enable Auto-Correct\" option, but right now it doesn't do anything. Let's implement automatic typo correction. Whenever the user presses the space bar, if the last word they typed doesn't match a word in the dictionary but is close to one, then that similar word will be substituted for what they typed.\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "04"
+   }
+  },
+  {
+   "id": "05",
+   "title": "问题 5（2 分）",
+   "titleEn": "Problem 5 (2 pts)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `autocorrect`：它接收 `entered_word`、`word_list`、`diff_function` 和 `limit`。`autocorrect` 的目标是返回 `word_list` 中与给定的 `entered_word` 最接近的那个单词，是否接近由 `diff_function` 判定。\n\n具体来说，`autocorrect` 做的是：\n\n- 如果 `entered_word` 本身就包含在 `word_list` 里，`autocorrect` 返回这个单词。\n- 否则，`autocorrect` 返回 `word_list` 中与给定的 `entered_word` 差异最小的单词；这个差异就是 `diff_function` 返回的数。\n- 但是，如果 `entered_word` 与 `word_list` 中任何单词的差异的最小值都大于 `limit`，就返回 `entered_word` 本身。换句话说，`limit` 为「一个拼写错误严重到什么程度还能被纠正」设定了上限。\n\n可以假定 `entered_word` 和 `word_list` 的所有元素都是小写、不含标点。\n\n**重要**：如果 `word_list` 中有多个字符串与 `entered_word` 的差异并列最小，`autocorrect` 应返回在 `word_list` 中出现最早（下标最小）的那个字符串。\n\n差异函数接收三个参数：第一个是 `entered_word`，第二个是源单词（在这里就是 `word_list` 中的一个单词），第三个是 `limit`。差异函数的输出是一个数，表示两个字符串之间差异的大小。\n\n下面是一个差异函数的例子，它计算 `1 + limit` 和两个输入字符串长度之差两者中的较小值：\n\n```\n>>> def length_diff(w1, w2, limit):\n...     return min(limit + 1, abs(len(w2) - len(w1)))\n>>> length_diff('mellow', 'cello', 10)\n1\n>>> length_diff('hippo', 'hippopotamus', 5)\n6\n```\n\n**说明**：为简洁起见，一些解锁测试在定义 lambda 函数时用到了三目运算符；三目运算符是 `if` 语句的单行版本。\n\n例如，在一个 ok 测试中，我们把差异函数定义为 `first_diff = lambda w1, w2, limit: 1 if w1[0] != w2[0] else 0`。这个 lambda 函数在 `w1` 和 `w2` 的第一个字符不同时返回 1，否则返回 0。\n\n下面是关于实现 `autocorrect` 的一个有用的提示：\n\n**说明**：如果想要一行写完的解法，可以尝试把 `max` 或 `min` 与可选的 `key` 参数（它接收一个单参数的函数）配合使用。例如，`max([-7, 2, -1], key=abs)` 会返回 `-7`，因为 `abs(-7)` 大于 `abs(2)` 和 `abs(-1)`。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n",
+   "statementEn": "Implement `autocorrect`, which takes a `entered_word`, a `word_list`, a `diff_function`, and a `limit`. The goal of `autocorrect` is to return the word in `word_list` that is closest to the provided `entered_word`, as determined by `diff_function`.\n\nSpecifically, `autocorrect` does the following:\n\n- If the `entered_word` is contained inside the `word_list`, `autocorrect` returns that word.\n- Otherwise, `autocorrect` returns the word from `word_list` that has the lowest difference from the provided `entered_word`. This difference is the number returned by the `diff_function`.\n- However, if the lowest difference between `entered_word` and any of the words in `word_list` is greater than `limit`, then `entered_word` is returned instead. In other words, `limit` sets a maximum threshold on how severe a typo can be for it to still be corrected.\n\nAssume that `entered_word` and all elements of `word_list` are lowercase and have no punctuation.\n\n**Important**: If multiple strings in `word_list` are tied for the lowest difference from `entered_word`, `autocorrect` should return the string that appears earliest (with the smallest index) in `word_list`.\n\nA diff function takes in three arguments. The first is the `entered_word`, the second is the source word (in this case, a word from `word_list`), and the third argument is the `limit`. The output of the diff function, which is a number, represents the amount of difference between the two strings.\n\nHere is an example of a diff function that computes the minimum of `1 + limit` and the difference in length between the two input strings:\n\n```\n>>> def length_diff(w1, w2, limit):\n...     return min(limit + 1, abs(len(w2) - len(w1)))\n>>> length_diff('mellow', 'cello', 10)\n1\n>>> length_diff('hippo', 'hippopotamus', 5)\n6\n```\n\n**Note**: For conciseness, some unlocking tests use a ternary operator when defining a lambda function. A ternary operator is the one-line version of an `if` statement.\n\nFor example, in one of the ok tests, we define a diff function as `first_diff = lambda w1, w2, limit: 1 if w1[0] != w2[0] else 0`. Here, lambda function returns 1 if the first characters of `w1` and `w2` are different, otherwise it returns 0.\n\nHere is a helpful hint for implementing `autocorrect`:\n\n**Note**: Optionally, for a one-line solution, try using `max` or `min` with the optional `key` argument (which takes in a one-argument function). For example, `max([-7, 2, -1], key=abs)` would return `-7` since `abs(-7)` is greater than `abs(2)` and `abs(-1)`.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "05"
+   }
+  },
+  {
+   "id": "06",
+   "title": "问题 6（3 分）",
+   "titleEn": "Problem 6 (3 pts)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `furry_fixes`：一个可以传入 `autocorrect` 的 `diff_function` 参数的差异函数。它接收两个字符串，返回要把 `entered` 单词变成 `source` 单词最少需要修改的字符个数。如果两个字符串长度不同，长度之差要计入总的修改次数。\n\n下面是一些例子：\n\n```\n>>> big_limit = 10\n>>> furry_fixes(\"nice\", \"rice\", big_limit)    # Substitute: n -> r\n1\n>>> furry_fixes(\"range\", \"rungs\", big_limit)  # Substitute: a -> u, e -> s\n2\n>>> furry_fixes(\"pill\", \"pillage\", big_limit) # Don't substitute anything, length difference of 3.\n3\n>>> furry_fixes(\"goodbye\", \"good\", big_limit) # Don't substitute anything, length difference of 3.\n3\n>>> furry_fixes(\"roses\", \"arose\", big_limit)  # Substitute: r -> a, o -> r, s -> o, e -> s, s -> e\n5\n>>> furry_fixes(\"rose\", \"hello\", big_limit)   # Substitute: r->h, o->e, s->l, e->l, length difference of 1.\n5\n```\n\n**重要**：你的实现中不得使用 `while`、`for` 或列表推导式，请使用递归。\n\n如果必须修改的字符个数大于 `limit`，`furry_fixes` 应返回任何一个大于 `limit` 的数，并让为此所需的计算量尽可能小。\n\n为什么要有 limit？由问题 5 可知，凡是与 `entered` 单词的差异大于 `limit` 的 `source` 单词，都会被 `autocorrect` 拒绝；差异超出 `limit` 是 1 还是 100 并不重要，反正都会被拒绝。因此，一旦知道差异超过了 `limit`，就应当停止递归调用来节省时间，哪怕返回的差异值并不精确也无妨。\n\n下面两次对 `furry_fixes` 的调用，求值耗时应当大致相同：\n\n```\n>>> limit = 4\n>>> furry_fixes(\"roses\", \"arose\", limit) > limit\nTrue\n>>> furry_fixes(\"rosesabcdefghijklm\", \"arosenopqrstuvwxyz\", limit) > limit\nTrue\n```\n\n为了确认你确实在达到 `limit` 之后停止递归、从而省下了时间，自动评分器中有一个测试，会根据你的解法发起的函数调用次数来衡量其性能。如果这个测试没通过，可以考虑增加一个与 `limit` 有关的基础情形。\n\n**提示**：解这道题需要不止一个基础情形。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n\n试着在 GUI 里启用自动纠错。它有没有帮你打得更快？纠正得准不准？\n",
+   "statementEn": "Implement `furry_fixes`, a diff function that could be passed into the `diff_function` parameter in `autocorrect`. This function takes in two strings and returns the minimum number of characters that must be changed in the `entered` word in order to transform it into the `source` word. If the strings are not of equal length, the difference in lengths is added to the total change count.\n\nHere are some examples:\n\n```\n>>> big_limit = 10\n>>> furry_fixes(\"nice\", \"rice\", big_limit)    # Substitute: n -> r\n1\n>>> furry_fixes(\"range\", \"rungs\", big_limit)  # Substitute: a -> u, e -> s\n2\n>>> furry_fixes(\"pill\", \"pillage\", big_limit) # Don't substitute anything, length difference of 3.\n3\n>>> furry_fixes(\"goodbye\", \"good\", big_limit) # Don't substitute anything, length difference of 3.\n3\n>>> furry_fixes(\"roses\", \"arose\", big_limit)  # Substitute: r -> a, o -> r, s -> o, e -> s, s -> e\n5\n>>> furry_fixes(\"rose\", \"hello\", big_limit)   # Substitute: r->h, o->e, s->l, e->l, length difference of 1.\n5\n```\n\n**Important**: You may not use `while`, `for`, or list comprehensions in your implementation. Use recursion.\n\nIf the number of characters that must change is greater than `limit`, then `furry_fixes` should return any number larger than `limit` and should minimize the amount of computation needed to do so.\n\nWhy is there a limit? From Problem 5, we know that `autocorrect` will reject any `source` word whose difference with the `entered` word is greater than `limit`. It doesn't matter if the difference is greater than `limit` by 1 or by 100; autocorrect will reject it just the same. Therefore, as soon as we know the difference is above `limit`, it makes sense to stop making recursive calls, saving time, even if the returned difference won't be exactly correct.\n\nThese two calls to `furry_fixes` should take about the same amount of time to evaluate:\n\n```\n>>> limit = 4\n>>> furry_fixes(\"roses\", \"arose\", limit) > limit\nTrue\n>>> furry_fixes(\"rosesabcdefghijklm\", \"arosenopqrstuvwxyz\", limit) > limit\nTrue\n```\n\nTo ensure that you are correctly saving time by stopping the recursion after `limit` is reached, there is an autograder test that measures the performance of your solution based on the number of function calls that it makes. If you fail this test, consider adding a base case related to the `limit`.\n\n**Hint**: you will need more than one base case to solve this problem.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n\nTry enabling auto-correct in the GUI. Does it help you type faster? Are the corrections accurate?\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "06"
+   }
+  },
+  {
+   "id": "07",
+   "title": "问题 7（3 分）",
+   "titleEn": "Problem 7 (3 pts)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `minimum_mewtations`：一个更进阶的差异函数，可用于 `autocorrect`；它返回把 `entered` 单词变成 `source` 单词所需的*最少*编辑操作次数。\n\n编辑操作有三种，各举一例：\n\n1.\n\n向 `entered` 中添加一个字母。\n\n  - 往 `\"itten\"` 中添加 `\"k\"`，得到 `\"kitten\"`。\n\n2.\n\n从 `entered` 中删掉一个字母。\n\n  - 从 `\"scat\"` 里删掉 `\"s\"`，得到 `\"cat\"`。\n\n3.\n\n把 `entered` 中的一个字母替换成另一个字母。\n\n  - 把 `\"zaguar\"` 中的 `\"z\"` 换成 `\"j\"`，得到 `\"jaguar\"`。\n\n每做一次编辑操作，两个单词之间的差异就增加 1。\n\n```\n>>> big_limit = 10\n>>> minimum_mewtations(\"cats\", \"scat\", big_limit)       # cats -> scats -> scat\n2\n>>> minimum_mewtations(\"purng\", \"purring\", big_limit)   # purng -> purrng -> purring\n2\n>>> minimum_mewtations(\"ckiteus\", \"kittens\", big_limit) # ckiteus -> kiteus -> kitteus -> kittens\n3\n```\n\n我们在 `cats.py` 中提供了一个实现模板；你可以随意修改这个模板，也可以把它整个删掉。\n\n**提示**：`minimum_mewtations` 中有一个递归调用会与 `furry_fixes` 类似。不过，由于 `minimum_mewtations` 考虑的是三种*具体*的编辑（添加、删除、替换），还需要额外的递归调用来分别处理这些情况。\n\n如果所需的编辑次数大于 `limit`，`minimum_mewtations` 应返回**任何一个**大于 `limit` 的数（例如 `limit + 1`），并且一旦达到 limit 就停止递归调用，以节省时间。\n\n下面两次对 `minimum_mewtations` 的调用，求值耗时应当大致相同：\n\n```\n>>> limit = 2\n>>> minimum_mewtations(\"ckiteus\", \"kittens\", limit) > limit\nTrue\n>>> minimum_mewtations(\"ckiteusabcdefghijklm\", \"kittensnopqrstuvwxyz\", limit) > limit\nTrue\n```\n\n为了确保你的代码在达到 `limit` 之后停止递归调用，自动评分器中有一个测试，会根据你的解法发起的函数调用次数来衡量其性能。\n\n**重要**：在实现 `minimum_mewtations` 时，你*不应*使用任何辅助函数，否则自动评分测试可能不通过。\n\n**重要**：当你准备测试自己的实现时，记得删掉下面这行代码：\n\n```\nassert False, 'Remove this line'\n```\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n\n再启用自动纠错打一遍试试，纠正是不是更准确了？\n\n```\npython3 cats_gui.py\n```\n",
+   "statementEn": "Implement `minimum_mewtations`, a more advanced diff function that can be used in `autocorrect`, which returns the *minimum* number of edit operations needed to transform the `entered` word into the `source` word.\n\nThere are three kinds of edit operations, with some examples:\n\n1.\n\nAdd a letter to `entered`.\n\n  - Adding `\"k\"` to `\"itten\"` gives us `\"kitten\"`.\n\n2.\n\nRemove a letter from `entered`.\n\n  - Removing `\"s\"` from `\"scat\"` gives us `\"cat\"`.\n\n3.\n\nSubstitute a letter in `entered` for another.\n\n  - Substituting `\"z\"` with `\"j\"` in `\"zaguar\"` gives us `\"jaguar\"`.\n\nEach edit operation increases the difference between two words by 1.\n\n```\n>>> big_limit = 10\n>>> minimum_mewtations(\"cats\", \"scat\", big_limit)       # cats -> scats -> scat\n2\n>>> minimum_mewtations(\"purng\", \"purring\", big_limit)   # purng -> purrng -> purring\n2\n>>> minimum_mewtations(\"ckiteus\", \"kittens\", big_limit) # ckiteus -> kiteus -> kitteus -> kittens\n3\n```\n\nWe have provided a template of an implementation in `cats.py`. You may modify the template however you want or delete it entirely.\n\n**Hint:** One of the recursive calls in `minimum_mewtations` will be similar to `furry_fixes`. However, because `minimum_mewtations` considers three *specific* types of edits (add, remove, substitute), there will need to be additional recursive calls to handle each of these cases.\n\nIf the number of edits required is greater than `limit`, then `minimum_mewtations` should return **any number** larger than `limit` (such as `limit + 1`) and should stop making recursive calls once the limit is reached to save time.\n\nThese two calls to `minimum_mewtations` should take about the same amount of time to evaluate:\n\n```\n>>> limit = 2\n>>> minimum_mewtations(\"ckiteus\", \"kittens\", limit) > limit\nTrue\n>>> minimum_mewtations(\"ckiteusabcdefghijklm\", \"kittensnopqrstuvwxyz\", limit) > limit\nTrue\n```\n\nTo ensure that your code stops making recursive calls after the `limit` is reached, there is an autograder test that measures the performance of your solution based on the number of function calls that it makes.\n\n**Important**: You *should not* use any helper functions in your implementation of `minimum_mewtations`. Otherwise the autograder test might fail.\n\n**Important**: Remember to remove the following line of code when you are ready to test your implementation:\n\n```\nassert False, 'Remove this line'\n```\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n\nTry enabling auto-correct and typing again. Are the corrections more accurate?\n\n```\npython3 cats_gui.py\n```\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "07"
+   }
+  },
+  {
+   "id": "08",
+   "title": "问题 8（2 分）",
+   "titleEn": "Problem 8 (2 pts)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `report_progress`：每当用户打完一个单词，这个函数都会被调用。它接收：到目前为止已输入的单词列表 `entered`、`source` 文本中的单词列表、用户的 `user_id`，以及一个用来向多人对战服务器上传进度报告的 `upload` 函数。`entered` 里的单词数永远不会超过 `source`。\n\n你的进度是一个比值：在 `source` 的单词中，从头数到第一个输错的单词为止、你输入正确的单词个数，除以 `source` 的单词总数。例如，下面这个例子的进度是 `0.25`：\n\n```\nreport_progress([\"Hello\", \"ths\", \"is\"], [\"Hello\", \"this\", \"is\", \"wrong\"], ...)\n```\n\n你的 `report_progress` 函数应当：\n\n1. 调用 `upload` 函数向多人对战服务器上传一条消息，参数是一个词典，包含两个键：`'id'` 和 `'progress'`。`'id'` 键应设为用户的 `user_id`，`'progress'` 键存放按上面的定义算出的该用户的进度。\n2. 返回为该用户算出的进度。\n\n**提示**：下面的词典是可能传给 `upload` 函数的输入的一个例子，表示一名 `user_id` 为 4、`progress` 为 0.6 的玩家。\n\n`{'id': 4, 'progress': 0.6}`\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n",
+   "statementEn": "Implement `report_progress`, which is called every time the user finishes typing a word. It takes a list of the words `entered` so far, a list of the words in the `source` text, the user's `user_id`, and an `upload` function that is used to upload a progress report to the multiplayer server. There will never be more words in `entered` than in `source`.\n\nYour progress is a ratio of the words in the `source` that you have entered correctly, up to the first incorrect word, divided by the number of `source` words. For instance, this example has a progress of `0.25`:\n\n```\nreport_progress([\"Hello\", \"ths\", \"is\"], [\"Hello\", \"this\", \"is\", \"wrong\"], ...)\n```\n\nYour `report_progress` function should:\n\n1. Upload a message to the multiplayer server by calling the `upload` function with a dictionary containing two keys: `'id'` and `'progress'`. The `'id'` key should be set to the user's `user_id`, and the `'progress'` key should store the computed progress for the user, as defined above.\n2. Return the user's computed progress.\n\n**Hint:** See the dictionary below for an example of a potential input to the `upload` function. This dictionary represents a player with `user_id` 4 and `progress` 0.6.\n\n`{'id': 4, 'progress': 0.6}`\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "08"
+   }
+  },
+  {
+   "id": "09",
+   "title": "问题 9（1 分）",
+   "titleEn": "Problem 9 (1 pt)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `time_per_word`：它接收两个参数：\n\n1. `words`：玩家们正在输入的单词组成的列表。\n2. `timestamps_per_player`：一个列表的列表，每个内层列表包含若干时间戳，标明对应玩家何时打完 `words` 中的每个单词。\n\n这个函数应返回一个结构如下的词典：\n\n- `'words'`：玩家们正在输入的单词组成的列表。\n- `'times'`：一个由列表组成的列表 `times`，存放每名玩家打每个单词所用的时长。具体地说，`times[i][j]` 的值应表示玩家 `i` 打 `words[j]` 这个单词用了多久：也就是该玩家打完 `words[j]` 的时刻与打完 `words[j-1]` 的时刻之差；对 `words[0]` 而言，则是打完 `words[0]` 的时刻与开始打字的时刻之差。\n\n参数 `timestamps_per_player` 中的时间戳是累加的、始终递增的，而 `times` 中的值是**每名玩家相邻两个时间戳之间的差**。\n\n举个例子：如果 `timestamps_per_player = [[1, 3, 5], [2, 5, 6]]`，那么 `times` 就是 `[[2, 2], [3, 1]]`。\n\n这是因为第一名玩家打完各个单词的时间戳分别是 `1`、`3` 和 `5`，而第二名玩家打完各个单词的时间戳分别是 `2`、`5` 和 `6`。于是时间戳之差，对第一名玩家是 `(3-1)`、`(5-3)`，对第二名玩家是 `(5-2)`、`(6-5)`。`timestamps_per_player` 中每个列表的第一个值表示每名玩家的初始起始时间。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n",
+   "statementEn": "Implement `time_per_word`, which takes in two arguments:\n\n1. `words`: a list of words that players are typing.\n2. `timestamps_per_player`: a list of lists where each inner list contains the timestamps indicating when each player finished typing each word in `words`.\n\nThe function should return a dictionary with the following structure:\n\n- `'words'`: The list of words that the players are typing.\n- `'times'`: A list of lists `times` that stores the durations it took each player to type each word. Specifically, the value at `times[i][j]`should indicate how long it took player `i` to type the word at `words[j]`. This would be the difference between when the player finished typing `words[j]` and when the player finished typing `words[j-1]`. For `words[0]`, this would be the difference between when the player finished typing `words[0]` and when the player started typing.\n\nTimestamps found in the parameter `timestamps_per_player` are cumulative and always increasing, while the values in `times` are **differences between consecutive timestamps for each player**.\n\nHere's an example: If `timestamps_per_player = [[1, 3, 5], [2, 5, 6]]`, then `times` would be `[[2, 2], [3, 1]]`.\n\nThis is because the first player finished typing each word at timestamps `1`, `3`, and `5`, while the second player finished typing each word at timestamps `2`, `5`, and `6`. So the differences in timestamps are `(3-1)`, `(5-3)` for the first player and `(5-2)`, `(6-5)` for the second player. The first value of each list within `timestamps_per_player` represents the initial starting time for each player.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "09"
+   }
+  },
+  {
+   "id": "10",
+   "title": "问题 10（3 分）",
+   "titleEn": "Problem 10 (3 pts)",
+   "kind": "function",
+   "languages": [
+    "python"
+   ],
+   "statement": "实现 `fastest_words`：它返回每位玩家输入得最快的那些单词。这个函数在所有玩家都打完字之后才被调用，接收 `time_per_word` 返回的词典。\n\n`fastest_words` 函数返回一个由单词列表组成的列表，每位玩家对应其中一个列表。内层列表的下标表示玩家。每位玩家的列表里装的是他输入得比其他所有玩家都快的那些单词。打成平手时，下标较小的玩家被视为输入得最快的那一位。\n\n例如，考虑两名玩家输入 `Just have fun` 的情形：玩家 0 输入 `'fun'` 用时最短（3 秒），玩家 1 输入 `'Just'` 用时最短（4 秒），而单词 `'have'` 两人打平（都用了 1 秒）。这时，`'have'` 被视为玩家 0 输入得最快，因为他的下标更小。\n\n```\n>>> player_0 = [5, 1, 3]\n>>> player_1 = [4, 1, 6]\n>>> fastest_words({'words': ['Just', 'have', 'fun'], 'times': [player_0, player_1]}) # player 0 -> ['have', 'fun'], player 1 -> ['Just']\n[['have', 'fun'], ['Just']]\n```\n\n请使用辅助函数 `get_time`（已提供）从 `times` 中取出单个时间。当你试图访问一个不存在的时间时，它会给出有用的报错信息。\n\n```\ndef get_time(times, player_num, word_index):\n    \"\"\"Return the time it took player_num to type the word at word_index,\n    given a list of lists of times returned by time_per_word.\"\"\"\n```\n\n**重要**：确保你的实现不会改动传入的玩家输入列表。在上面的例子中，对 `[player_0, player_1]` 调用 `fastest_words` **不应**修改 `player_0` 或 `player_1`。\n\n玩家的个数不一定总是两名，请将这个函数泛化，使它能够处理人数不定的情况。\n\n在动手写代码之前，先解锁测试，验证你对题目的理解：\n\n解锁完成后，就开始实现你的解法。你可以用下面的命令检查正确性：\n\n恭喜！现在你可以和课程里的其他同学对战了。把 `cats.py` 中靠近底部的 `enable_multiplayer` 设为 `True`，然后飞快地打字吧！\n\n```\npython3 cats_gui.py\n```\n\n 项目提交\n\n对所有题目运行 `ok`，确保所有测试都已解锁并通过：\n\n你也可以查看自己在项目各个部分上的得分：\n\n满意之后，把 `cats.py` 上传到 **Gradescope** 上的 **Cats** 作业，即完成本次提交。想回顾具体操作，可以参阅[实验 00](https://cs61a.org/lab/lab00.html#task-c-submitting-the-assignment)。\n\n你可以点击 **Edit Group** 并输入搭档的电子邮箱，把搭档加进你的 Gradescope 提交里。只需要一名搭档向 Gradescope 提交即可。\n\n 阶段 4：效率（附加挑战）\n",
+   "statementEn": "Implement `fastest_words`, which returns which words each player entered fastest. This function is called once all players have finished typing. It takes in a dictionary returned by `time_per_word`.\n\nThe `fastest_words` function returns a list of lists of words, one list for each player. The index of the nested list denotes the player. The list for each player contains the words they entered faster than all the other players. In the case of a tie, the player with the smallest index is considered to be the one who entered it the fastest.\n\nFor example, consider two players who typed `Just have fun`. Player 0 typed `'fun'` the fastest (3 seconds), Player 1 typed `'Just'` the fastest (4 seconds), and they tied on the word `'have'` (both took 1 second). In this case, Player 0 is considered the fastest for `'have'` because their index is smaller.\n\n```\n>>> player_0 = [5, 1, 3]\n>>> player_1 = [4, 1, 6]\n>>> fastest_words({'words': ['Just', 'have', 'fun'], 'times': [player_0, player_1]}) # player 0 -> ['have', 'fun'], player 1 -> ['Just']\n[['have', 'fun'], ['Just']]\n```\n\nUse the helper function `get_time` (provided) to get an individual time from `times`. It provides helpful error messages when you try to access a time that doesn't exist.\n\n```\ndef get_time(times, player_num, word_index):\n    \"\"\"Return the time it took player_num to type the word at word_index,\n    given a list of lists of times returned by time_per_word.\"\"\"\n```\n\n**Important**: Make sure your implementation does not mutate the given player input lists. For the example above, calling `fastest_words` on `[player_0, player_1]` should **not** mutate `player_0` or `player_1`.\n\nThere might not always be two players, so generalize this function in a way that will allow it to handle an indeterminate number of players.\n\nBefore writing any code, unlock the tests to verify your understanding of the question:\n\nOnce you are done unlocking, begin implementing your solution. You can check your correctness with:\n\nCongratulations! Now you can play against other students in the course. Set `enable_multiplayer` to `True` near the bottom of `cats.py` and type swiftly!\n\n```\npython3 cats_gui.py\n```\n\n Project Submission\n\nRun `ok` on all problems to make sure all tests are unlocked and pass:\n\nYou can also check your score on each part of the project:\n\nOnce you are satisfied, submit this assignment by uploading `cats.py` to the **Cats** assignment on **Gradescope.** For a refresher on how to do this, refer to [Lab 00](https://cs61a.org/lab/lab00.html#task-c-submitting-the-assignment).\n\nYou can add a partner to your Gradescope submission by clicking on **Edit Group** and entering their email address. Only one partner needs to submit to Gradescope.\n\n Phase 4: Efficiency (Extra Challenge)\n",
+   "editable": [
+    "cats.py",
+    "utils.py"
+   ],
+   "tests": {
+    "kind": "ok",
+    "question": "10"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=HIANA 校内门：证书每日续期检查
+# acme.sh 首次签发后会自装一个 cron；与本 timer 二选一，别两边都指望（详见 deploy/cf/issue-cert.sh 头注释）。
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+# 关机休眠错过的那一次，开机后补跑
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,57 @@
+{
+ "lec09": [
+  {
+   "id": "mdp-wrong-statement",
+   "type": "choice",
+   "prompt": "下列关于马尔可夫决策过程（MDP）的说法中，哪一项是错误的？",
+   "options": [
+    "转移函数 T(s, a, s') 表示从状态 s 采取行动 a 后到达状态 s' 的概率",
+    "马尔可夫性（无记忆性）是说：给定当前的状态和行动，未来与过去条件独立",
+    "折扣因子 γ 必须取负值，折扣效用才会是有限的",
+    "Q 状态 (s, a) 表示智能体已从状态 s 采取行动 a、但还没有落到具体后继状态"
+   ],
+   "answer": 2,
+   "explain": "只要 |γ| < 1，折扣效用就一定是有限的（可用公比为 γ 的几何级数证明）；实践中通常取 0 < γ < 1。γ 取负值反而会让同一状态的奖励在相邻时间步之间正负翻转，没有意义。",
+   "origin": "review"
+  },
+  {
+   "id": "disc04-blackjack-transition",
+   "type": "text",
+   "prompt": "改编自官方讨论课 4 第 1(a) 题。微型二十一点：你不断有放回地抽牌，每张牌等概率地为 2、3 或 4。当前总点数小于 6 时，你可以选择抽牌（Draw）或停牌（Stop）；总点数达到 6 或以上时游戏结束，效用为 0；选择停牌时，效用等于当前总点数（最多 5），游戏结束；抽牌本身没有即时奖励。折扣因子 γ = 1。状态取 0、2、3、4、5 和结束态 Done。从状态 3 选择抽牌（Draw），直接转移到 Done 的概率 T(3, Draw, Done) 是多少？",
+   "answer": ["2/3", "2 / 3", "0.667", "0.67", "0.6667"],
+   "explain": "在状态 3 抽牌：抽到 2（概率 1/3）到达状态 5；抽到 3 或 4（概率合计 2/3）总点数达到 6 或以上，游戏结束进入 Done。所以 T(3, Draw, 5) = 1/3，T(3, Draw, Done) = 2/3。",
+   "origin": "official"
+  },
+  {
+   "id": "bellman-term-meaning",
+   "type": "choice",
+   "prompt": "贝尔曼方程 V*(s) = max_a Σ_s' T(s, a, s')[R(s, a, s') + γV*(s')] 中，方括号里的项 [R(s, a, s') + γV*(s')] 表示什么？",
+   "options": [
+    "先从 s 采取行动 a 到达 s'、之后一直采取最优行动所获得的总效用",
+    "只走一步的即时奖励，不包含任何未来收益",
+    "所有后继状态效用的无权平均值",
+    "某个固定策略 π 的期望效用，与最优行动无关"
+   ],
+   "answer": 0,
+   "explain": "R(s, a, s') 是这一步行动的即时奖励；V*(s') 是从 s' 出发此后一直最优行动可得的最优折扣奖励总和，乘 γ 是因为采取行动 a 用掉了一个时间步。整个求和项是按转移概率加权的期望效用，再对行动取 max 就是 V*(s)。",
+   "origin": "review"
+  },
+  {
+   "id": "discounted-utility-code",
+   "type": "code",
+   "lang": "python",
+   "title": "折扣效用",
+   "prompt": "实现函数 discounted_utility(rewards, gamma)：rewards 是按时间顺序的即时奖励列表（第 t 个元素是第 t 个时间步的奖励），gamma 是折扣因子。返回折扣效用 R₀ + γ·R₁ + γ²·R₂ + …，即第 t 步的奖励要乘上 γ 的 t 次方。",
+   "starter": "def discounted_utility(rewards, gamma):\n    \"\"\"返回 R_0 + gamma*R_1 + gamma**2*R_2 + ...。\n\n    rewards[t] 是第 t 个时间步的即时奖励。\n    \"\"\"\n    total = 0\n    for t, r in enumerate(rewards):\n        total += ______\n    return total\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "tests": [
+    {"name": "每步奖励 1、γ=0.5", "stdin": "discounted_utility([1, 1, 1], 0.5)\n", "stdout": "1.75\n"},
+    {"name": "水滑梯两次 +2、γ=0.5", "stdin": "discounted_utility([2, 2], 0.5)\n", "stdout": "3.0\n"},
+    {"name": "只有一步奖励", "stdin": "discounted_utility([10], 0.1)\n", "stdout": "10.0\n"},
+    {"name": "空奖励列表", "stdin": "discounted_utility([], 0.9)\n", "stdout": "0\n"}
+   ],
+   "solution": "def discounted_utility(rewards, gamma):\n    total = 0\n    for t, r in enumerate(rewards):\n        total += (gamma ** t) * r\n    return total\n\n# ---- 以下是判题用的代码，请不要修改 ----\nimport sys\nfor _line in sys.stdin.read().split(\"\\n\"):\n    if not _line.strip():\n        continue\n    try:\n        _code = compile(_line, \"<测试>\", \"eval\")\n    except SyntaxError:\n        exec(_line)\n    else:\n        _value = eval(_code)\n        if _value is not None:\n            print(repr(_value))\n",
+   "hint": "enumerate(rewards) 同时给出下标 t 和奖励 r；第 t 步的奖励贡献是 (gamma ** t) * r。",
+   "origin": "review"
+  }
+ ]
+}

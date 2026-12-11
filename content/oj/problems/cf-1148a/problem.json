@@ -1,0 +1,373 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1148a",
+  "title": "Another One Bites The Dust",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1148/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n我们称一个字符串为“好字符串”，当且仅当它只包含两种字母——'a' 和 'b'，并且任意两个相邻的字母都不相同。例如，“baba”和“aba”是好字符串，而“abb”不是好字符串。\n\n现在你有 $a$ 个字符串 \"a\"，$b$ 个字符串 \"b\"，以及 $c$ 个字符串 \"ab\"。你可以从中选择任意一些字符串，并以任意顺序拼接它们。\n\n你能得到的最长好字符串的长度是多少？\n\n### 输入格式\n\n第一行包含三个正整数 $a$、$b$、$c$（$1 \\leq a, b, c \\leq 10^9$），分别表示字符串 \"a\"、\"b\" 和 \"ab\" 的数量。\n\n### 输出格式\n\n输出一个整数，表示你能得到的最长好字符串的长度。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n1 1 1\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n2 1 2\n\n输出：\n7\n```\n\n**样例 3**\n\n```text\n输入：\n3 5 2\n\n输出：\n11\n```\n\n**样例 4**\n\n```text\n输入：\n2 2 1\n\n输出：\n6\n```\n\n**样例 5**\n\n```text\n输入：\n1000000000 1000000000 1000000000\n\n输出：\n4000000000\n```\n\n### 说明/提示\n\n在第一个样例中，最优字符串是 \"baba\"。\n\n在第二个样例中，最优字符串是 \"abababa\"。\n\n在第三个样例中，最优字符串是 \"bababababab\"。\n\n在第四个样例中，最优字符串是 \"ababab\"。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "1 1 1",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "2 1 2",
+        "output": "7",
+        "hidden": false
+      },
+      {
+        "input": "3 5 2",
+        "output": "11",
+        "hidden": false
+      },
+      {
+        "input": "2 2 1",
+        "output": "6",
+        "hidden": false
+      },
+      {
+        "input": "1000000000 1000000000 1000000000",
+        "output": "4000000000",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "greedy"
+  ],
+  "statementEn": "Let's call a string good if and only if it consists of only two types of letters — 'a' and 'b' and every two consecutive letters are distinct. For example \"baba\" and \"aba\" are good strings and \"abb\" is a bad string.\n\nYou have $a$ strings \"a\", $b$ strings \"b\" and $c$ strings \"ab\". You want to choose some subset of these strings and concatenate them in any arbitrarily order.\n\nWhat is the length of the longest good string you can obtain this way?\n\n### Input\n\nThe first line contains three positive integers $a$, $b$, $c$ ($1 \\leq a, b, c \\leq 10^9$) — the number of strings \"a\", \"b\" and \"ab\" respectively.\n\n### Output\n\nPrint a single number — the maximum possible length of the good string you can obtain.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 1 1\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n2 1 2\n\nOutput:\n7\n```\n\n**Example 3**\n\n```text\nInput:\n3 5 2\n\nOutput:\n11\n```\n\n**Example 4**\n\n```text\nInput:\n2 2 1\n\nOutput:\n6\n```\n\n**Example 5**\n\n```text\nInput:\n1000000000 1000000000 1000000000\n\nOutput:\n4000000000\n```\n\n### Note\n\nIn the first example the optimal string is \"baba\".\n\nIn the second example the optimal string is \"abababa\".\n\nIn the third example the optimal string is \"bababababab\".\n\nIn the fourth example the optimal string is \"ababab\".\n"
+}

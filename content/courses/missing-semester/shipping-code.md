@@ -1,4 +1,6 @@
-<!-- video: KBMiB-8P4Ns -->
+# 第 6 讲：打包与发布代码
+
+> 原文出自 MIT CSAIL [The Missing Semester of Your CS Education（2026 版）](https://missing.csail.mit.edu/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
 
 让代码按预期工作已经不容易，而让同一份代码在另一台机器上也能运行，往往更难。
 
@@ -20,7 +22,7 @@
 
 我们会通过 Python 生态中的例子来讲解这些概念，因为具体的例子有助于理解。虽然其他编程语言生态使用的工具不同，但概念在很大程度上是相通的。
 
-# 依赖与环境
+## 依赖与环境
 
 在现代软件开发中，抽象层无处不在。
 程序自然而然地会把一部分逻辑交给其他库或服务来完成。
@@ -161,7 +163,7 @@ Python 3.11.10
 
 > 在某些编程语言中，每个项目会自动获得属于自己的依赖环境，而不需要你手动创建，但原理是一样的。如今大多数语言也都有在同一系统上管理多个语言版本的机制，并可以为各个项目指定使用哪个版本。
 
-# 构件与打包
+## 构件与打包
 
 在软件开发中，我们区分源代码和构件。开发者编写和阅读源代码，而构件是由源代码生成的、经过打包的、可分发的产物——随时可以安装或部署。
 构件可以简单到只是一个我们运行的代码文件，也可以复杂到包含某个应用所需全部零零碎碎东西的整台虚拟机。
@@ -170,13 +172,13 @@ Python 3.11.10
 ```console
 $ cat greet.py
 def greet(name):
-    return f"Hello, {name}!"
+    print(f"Hello, {name}!")
 
-$ python -c "from greet import greet; print(greet('World'))"
+$ python -c "from greet import greet; greet('World')"
 Hello, World!
 
 $ cd /tmp
-$ python -c "from greet import greet; print(greet('World'))"
+$ python -c "from greet import greet; greet('World')"
 ModuleNotFoundError: No module named 'greet'
 ```
 
@@ -198,7 +200,7 @@ description = "A simple greeting library"
 dependencies = ["typer>=0.9"]
 
 [project.scripts]
-greet = "greeting:main"
+greet = "greeting:cli"
 
 [build-system]
 requires = ["setuptools>=61.0"]
@@ -212,14 +214,14 @@ build-backend = "setuptools.build_meta"
 ```python
 import typer
 
-def greet(name: str) -> str:
-    return f"Hello, {name}!"
+def greet(name: str) -> None:
+    print(f"Hello, {name}!")
 
-def main(name: str):
-    print(greet(name))
+def cli() -> None:
+    typer.run(greet)
 
 if __name__ == "__main__":
-    typer.run(main)
+    cli()
 ```
 
 有了这些文件，我们现在就可以构建 wheel 了：
@@ -271,7 +273,7 @@ Hello, Alice!
 安装预编译的二进制文件则意味着下载一个由别人事先编译好的构件——更快也更简单，但二进制文件必须与你的平台和架构相匹配。
 例如，[ripgrep 的发布页面](https://github.com/BurntSushi/ripgrep/releases)提供了适用于 Linux（x86_64、ARM）、macOS（Intel、Apple Silicon）和 Windows 的预编译二进制文件。
 
-# 发布与版本管理
+## 发布与版本管理
 
 代码是在持续的过程中构建出来的，但是以离散的方式发布的。
 在软件开发中，开发环境和生产环境有着明确的区分。
@@ -313,7 +315,7 @@ dependencies = [
 
 并非所有软件都使用语义化版本。一种常见的替代方案是日历版本（Calendar Versioning，CalVer），其版本号基于发布日期而非语义含义。例如，Ubuntu 使用 `24.04`（2024 年 4 月）和 `24.10`（2024 年 10 月）这样的版本号。CalVer 让人很容易看出一个版本有多旧，但它并不传达任何关于兼容性的信息。最后，语义化版本也并非万无一失，有时维护者会在次版本或修订版本的发布中无意间引入破坏性变更。
 
-# 可复现性
+## 可复现性
 
 在现代软件开发中，你编写的代码位于大量抽象层之上。
 这包括编程语言运行时、第三方库、操作系统，甚至硬件本身。
@@ -354,12 +356,12 @@ wheels = [
 > 你甚至可以用 NixOS 来管理整台电脑的安装，这样你就能轻而易举地创建电脑配置的新副本，并通过受版本控制的配置文件来管理其完整配置。
 
 软件开发中有一个永无止境的矛盾：新的软件版本有意或无意地带来破坏，而另一方面，旧的软件版本会随着时间推移因安全漏洞而变得不再安全。
-我们可以通过持续集成（CI）流水线来应对这一问题（我们会在[代码质量与 CI](/2026/code-quality/)一讲中详细介绍），用它针对新的软件版本测试我们的应用，并配备自动化机制，在依赖发布新版本时及时发现，例如 [Dependabot](https://github.com/dependabot)。
+我们可以通过持续集成（CI）流水线来应对这一问题（我们会在[代码质量与 CI](/courses/missing-semester/learn/code-quality)一讲中详细介绍），用它针对新的软件版本测试我们的应用，并配备自动化机制，在依赖发布新版本时及时发现，例如 [Dependabot](https://github.com/dependabot)。
 
 即使有 CI 测试，升级软件版本时问题仍然会发生，这通常是因为开发环境和生产环境之间不可避免的不匹配。
 在这种情况下，最好的做法是准备一个<em>回滚（rollback）</em>方案：撤销版本升级，重新部署一个已知良好的版本。
 
-# 虚拟机与容器
+## 虚拟机与容器
 
 随着你开始依赖更复杂的依赖项，代码的依赖很可能会超出包管理器能够处理的范围。
 一个常见的原因是需要与特定的系统库或硬件驱动交互。
@@ -410,9 +412,12 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 RUN apt-get update && \
     apt-get install -y --no-install-recommends gcc libpq-dev && \
     rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+ENV PATH="/app/.venv/bin:$PATH"
 COPY pyproject.toml uv.lock ./
-RUN uv pip install --system -r uv.lock
-COPY . /app
+RUN uv sync --locked --no-dev --no-install-project
+COPY . .
+RUN uv sync --locked --no-dev
 ```
 
 在前面的例子中可以看到，我们没有从源码安装 `uv`，而是从 `ghcr.io/astral-sh/uv:latest` 镜像中复制预编译好的二进制文件。这被称为<em>构建器（builder）</em>模式。使用这种模式，我们不需要发布编译代码所需的全部工具，只需要运行应用所需的最终二进制文件（此处是 `uv`）。
@@ -421,9 +426,9 @@ Docker 有一些需要注意的重要局限。第一，容器镜像通常是与�
 
 > 如今，也有越来越多的项目借助 nix，按项目来管理甚至“系统级”的库和应用，例如通过 [nix flakes](https://serokell.io/blog/practical-nix-flakes)。
 
-# 配置
+## 配置
 
-软件天生是可配置的。在[命令行环境](/2026/command-line-environment/)一讲中，我们看到程序通过标志、环境变量甚至配置文件（即 dotfiles）来接收选项。即便对于更复杂的应用，这一点同样成立，而且已经有成熟的模式用于大规模管理配置。
+软件天生是可配置的。在[命令行环境](/courses/missing-semester/learn/command-line-environment)一讲中，我们看到程序通过标志、环境变量甚至配置文件（即 dotfiles）来接收选项。即便对于更复杂的应用，这一点同样成立，而且已经有成熟的模式用于大规模管理配置。
 软件配置不应该嵌入代码中，而应在运行时提供。
 常见的方式有环境变量和配置文件。
 
@@ -454,7 +459,7 @@ server:
 在众多配置项中，常常包含 API 密钥之类的敏感数据。
 密钥（secret）必须小心处理，以免意外泄露，而且绝不能纳入版本控制。
 
-# 服务与编排
+## 服务与编排
 
 现代应用很少孤立存在。一个典型的 Web 应用可能需要数据库来做持久化存储、缓存来提升性能、消息队列来处理后台任务，以及各种其他支撑服务。与其把所有东西打包进一个单体应用，现代架构通常会把功能拆分成独立的服务，这些服务可以各自独立地开发、部署和扩展。
 
@@ -524,7 +529,7 @@ $ curl https://api.anthropic.com/v1/messages \
          "messages": [{"role": "user", "content": "Explain containers vs VMs in one sentence."}]}'
 ```
 
-# 对外发布
+## 对外发布
 
 一旦你证明了代码可以正常工作，你可能希望把它分发出去，供他人下载和安装。
 分发有多种形式，并且与你所使用的编程语言和环境有着内在的联系。
@@ -590,7 +595,7 @@ $ uv pip install --index-url https://test.pypi.org/simple/ greeting
 将 Web 服务部署到互联网上还涉及额外的基础设施：域名注册、把域名指向你的服务器的 DNS 配置，以及通常需要一个像 nginx 这样的反向代理来处理 HTTPS 并路由流量。对于文档或静态网站等较简单的用例，[GitHub Pages](https://pages.github.com/) 直接从仓库提供免费托管。
 
 <!--
-## Documentation
+### Documentation
 
 So far we have emphasized the deliverable _artifact_ as the main output of packaging and shipping code.
 In addition to the artifact, we need to document for users the code's functionality, installation instructions, and usage examples.
@@ -598,7 +603,7 @@ In addition to the artifact, we need to document for users the code's functional
 Tools like [Sphinx](https://www.sphinx-doc.org/) (Python) and [MkDocs](https://www.mkdocs.org/) can automatically generate browsable documentation from docstrings and markdown files, often hosted on services like [Read the Docs](https://readthedocs.org/).
 For HTTP-based APIs, the [OpenAPI specification](https://www.openapis.org/) (formerly Swagger) provides a standard format for describing API endpoints, which tools can use to generate interactive documentation and client libraries automatically. -->
 
-# 课后练习
+## 课后练习
 
 1. 用 `printenv` 把你的环境保存到文件，创建一个 venv 并激活它，再用 `printenv` 保存到另一个文件，然后执行 `diff before.txt after.txt`。环境发生了什么变化？为什么 Shell 会优先使用 venv？（提示：对比激活前后的 `$PATH`。）运行 `which deactivate`，并思考 deactivate 这个 bash 函数做了什么。
 1. 创建一个带有 `pyproject.toml` 的 Python 包，并将其安装到虚拟环境中。创建一个锁文件并查看其内容。

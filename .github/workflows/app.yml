@@ -4,7 +4,9 @@ on:
   pull_request:
     paths: ["app/**"]
   push:
-    branches: ["app/**", "main"] # app/ 开头的分支出试用 APK；main 上出正式版并发布
+    # app/ 开头的分支出试用 APK。2026-12-06 起 App 暂停（docs/app.md）：
+    # 合并到 main 不再自动发版；要发正式版时打 app-v 开头的标签，或在 Actions 页面手动运行
+    branches: ["app/**"]
     tags: ["app-v*"]
     paths: ["app/**", ".github/workflows/app.yml"]
   workflow_dispatch: # 也可以在 Actions 页面手动点一次

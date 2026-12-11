@@ -1,0 +1,1389 @@
+/*
+ * 主页重构（pages/Home.tsx 新版）· 双皮肤样式。
+ * 结构约定：
+ *   基础块     = 布局 + 液态玻璃视觉（语义变量 --surface/--glass/--line/--ink/--sub/--accent/--tint/--well/--night*）；
+ *   Material 块 = :root[data-skin="material"] 下的覆盖（--md-* 表面容器与色调容器，无毛玻璃、无卡片阴影，深色也不阴影）。
+ * 规矩（docs/appearance.md）：
+ *   - 动效时长和曲线只用 motion.css 令牌，不出现手写毫秒与 cubic-bezier；「减少动态效果」时动画静止；
+ *   - 字号只用 tokens.css 阶梯，最小 --fs-xs（13px）；
+ *   - Material：普通卡片圆角 var(--md-shape-lg, 16px)、按钮与胶囊 var(--md-shape-full, 999px)、行悬停底角 var(--md-shape-md, 12px)；
+ *   - 断点：宽屏 >= 1200px、中屏 600–1199px、手机 < 600px；卡片双列转单列在 859px（<860）/ 899px（<900）。
+ * 备注：.hm- 前缀与 Heatmap 组件既有类（.hm-cell/.hm-grid 等）共用前缀但类名不重叠。
+ */
+
+/* ============================================================
+ * 1. 页面与头部
+ * ============================================================ */
+
+.hm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.hm-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.hm-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* 头部主标题：字号交给全局标题样式，这里只收掉外边距 */
+.hm-head-main > h1,
+.hm-head-main > h2 {
+  margin: 0;
+}
+
+.hm-sub {
+  margin: 0;
+  color: var(--sub);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.hm-head-aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 连续学习胶囊：默认中性柔和；.is-active 用主色容器突出数字 */
+.hm-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: var(--pill);
+  border: 1px solid var(--line);
+  box-shadow: var(--pill-shadow);
+  color: var(--sub);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    color var(--m-short) var(--m-std),
+    border-color var(--m-short) var(--m-std);
+}
+
+.hm-streak-pill.is-active {
+  background: var(--tint);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+/* 数字加重一档，主色容器里的数字一眼可见 */
+.hm-streak-pill.is-active .num {
+  font-weight: 700;
+}
+
+/* --- Material：连续学习胶囊 --- */
+:root[data-skin="material"] .hm-streak-pill {
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--md-shape-full, 999px);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+}
+
+:root[data-skin="material"] .hm-streak-pill.is-active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* ============================================================
+ * 2. 智能晚自习签到条
+ *    .is-urgent 需要操作（主色容器 + 脉动点）、.is-done 温和完成、
+ *    .is-idle 极简低存在感单行，不抢首屏视觉。
+ * ============================================================ */
+
+.hm-att {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: var(--r-sm);
+  background: var(--well);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--fs-md);
+  min-width: 0;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    border-color var(--m-short) var(--m-std),
+    color var(--m-short) var(--m-std);
+}
+
+/* 高亮态的脉动点：组件契约里没有给点元素的类名，用伪元素自带一枚，
+ * 集成时若组件自己画了点，删掉这段伪元素即可 */
+.hm-att.is-urgent::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: hm-pulse calc(var(--m-ct) * 4) var(--m-std) infinite;
+}
+
+@keyframes hm-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* 文字用深色保证对比（accent-text 在 tint 上不足 4.5），
+ * 高亮感来自橙容器、橙边框和脉动点 */
+.hm-att.is-urgent {
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.hm-att.is-done {
+  background: var(--ok-bg);
+  border-color: transparent;
+}
+
+.hm-att.is-idle {
+  padding: 8px 14px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--sub);
+  font-size: var(--fs-sm);
+}
+
+.hm-att.is-idle:hover {
+  background: var(--well);
+}
+
+.hm-att-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-att-meta {
+  color: var(--sub);
+  font-size: var(--fs-xs);
+}
+
+.hm-att-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* --- Material：签到条 --- */
+:root[data-skin="material"] .hm-att {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  box-shadow: none;
+  background: var(--md-surface-container-high);
+}
+
+:root[data-skin="material"] .hm-att.is-urgent {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+:root[data-skin="material"] .hm-att.is-urgent::before {
+  background: var(--md-primary);
+}
+
+:root[data-skin="material"] .hm-att.is-urgent .hm-att-meta {
+  color: var(--md-on-primary-container);
+}
+
+:root[data-skin="material"] .hm-att.is-done {
+  background: var(--md-success-container);
+  color: var(--md-on-success-container);
+}
+
+:root[data-skin="material"] .hm-att.is-idle {
+  background: transparent;
+  color: var(--md-on-surface-variant);
+}
+
+:root[data-skin="material"] .hm-att.is-idle:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+/* ============================================================
+ * 3. 游客 Hero
+ * ============================================================ */
+
+.hm-guest-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px 44px;
+  border-radius: var(--r-hero);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    0 20px 44px var(--glass-shadow);
+  min-width: 0;
+}
+
+/* 装饰在底层，内容浮在装饰之上 */
+.hm-guest-hero > *:not(.hm-deco) {
+  position: relative;
+  z-index: 1;
+}
+
+.hm-guest-hero > h1,
+.hm-guest-hero > h2 {
+  margin: 0;
+}
+
+/* 右上角装饰：只在 Material 显示（液态玻璃不显示） */
+.hm-deco {
+  display: none;
+}
+
+.hm-lead {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--fs-lg);
+  line-height: 1.65;
+  color: var(--sub);
+}
+
+.hm-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* --- Material：Hero 用主色容器，无毛玻璃 --- */
+:root[data-skin="material"] .hm-guest-hero {
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: var(--md-shape-xl, 28px);
+  padding: 36px 40px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+:root[data-skin="material"] .hm-guest-hero .hm-lead {
+  color: var(--md-on-primary-container);
+}
+
+:root[data-skin="material"] .hm-guest-hero .btn-soft {
+  background: color-mix(in srgb, var(--md-on-primary-container) 10%, transparent);
+  color: var(--md-on-primary-container);
+}
+
+:root[data-skin="material"] .hm-guest-hero .more-link {
+  color: var(--md-on-primary-container);
+}
+
+:root[data-skin="material"] .hm-deco {
+  display: block;
+  position: absolute;
+  right: -32px;
+  top: -32px;
+  width: 240px;
+  height: 240px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.14;
+}
+
+:root[data-skin="material"] .hm-deco path {
+  fill: var(--md-primary);
+}
+
+/* ============================================================
+ * 4. 双线行动台（学习线 / 刷题线）
+ * ============================================================ */
+
+.hm-tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.hm-track {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  color: var(--ink);
+}
+
+/* 学习线：白卡 + 柔和主色边框与眉标，克制的主色倾向 */
+.hm-track-learn {
+  border-color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* 刷题线：液态玻璃用「夜色卡」（--night 系，做题 = 深色的产品语义），
+ * 与学习线一眼可辨；Material 下换成第三色容器 */
+.hm-track-oj {
+  background: var(--night);
+  border-color: var(--line);
+  color: var(--night-ink);
+}
+
+.hm-track-oj .hm-kicker {
+  color: var(--night-accent);
+}
+
+.hm-track-oj .hm-track-title {
+  color: var(--night-ink);
+}
+
+.hm-track-oj .hm-track-desc {
+  color: var(--night-sub);
+}
+
+.hm-track-oj .hm-track-progress {
+  color: var(--night-sub);
+}
+
+/* 夜色卡上沿用全局 .btn 的组件要换深色版本（液态玻璃限定） */
+:root:not([data-skin="material"]) .hm-track-oj .btn-ghost {
+  background: var(--n0);
+  border-color: var(--n0);
+  color: var(--night-ink);
+}
+
+:root:not([data-skin="material"]) .hm-track-oj .btn-soft {
+  background: var(--night-tag);
+  color: var(--night-tag-ink);
+}
+
+:root:not([data-skin="material"]) .hm-track-oj .sub {
+  color: var(--night-sub);
+}
+
+:root:not([data-skin="material"]) .hm-track-oj .more-link {
+  color: var(--night-accent);
+}
+
+:root:not([data-skin="material"]) .hm-track-oj .bar {
+  background: color-mix(in srgb, var(--night-ink) 16%, transparent);
+}
+
+:root:not([data-skin="material"]) .hm-track-oj .bar > i {
+  background: var(--night-accent);
+}
+
+.hm-track-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hm-kicker {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-text);
+}
+
+.hm-track-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hm-track-desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+.hm-track-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: var(--fs-xs);
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 学习卡内「下一步」高亮行（圆角 12px） */
+.hm-next-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--next-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+  min-width: 0;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    border-color var(--m-short) var(--m-std);
+}
+
+.hm-next-row:hover {
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.hm-next-row > * {
+  min-width: 0;
+}
+
+/* 其余在学课程：紧凑行，悬停圆角底色 */
+.hm-course-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-course-mini-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  min-width: 0;
+  transition: background-color var(--m-short) var(--m-std);
+}
+
+.hm-course-mini-item:hover {
+  background: var(--well);
+  text-decoration: none;
+}
+
+/* 刷题卡内「今日一题」：夜色卡上的紧凑行，圆角 12px，不抢主按钮 */
+.hm-oj-daily {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--n0);
+  color: var(--night-ink);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  min-width: 0;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    color var(--m-short) var(--m-std);
+}
+
+.hm-oj-daily:hover {
+  background: color-mix(in srgb, var(--night-accent) 16%, transparent);
+  text-decoration: none;
+}
+
+.hm-oj-daily > * {
+  min-width: 0;
+}
+
+/* 按钮行贴底（卡片纵向 flex 的末端） */
+.hm-track-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* 「进入像素探险世界」特色按钮：清晰的轮廓胶囊，一眼是入口 */
+.hm-world-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: transparent;
+  color: var(--accent-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    border-color var(--m-short) var(--m-std);
+}
+
+.hm-world-btn:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+
+/* --- Material：行动台 --- */
+:root[data-skin="material"] .hm-track {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  background: var(--md-surface-container-low);
+  box-shadow: none;
+}
+
+/* 学习线：主色调染 */
+:root[data-skin="material"] .hm-track-learn {
+  background: color-mix(in srgb, var(--md-primary) 7%, var(--md-surface-container-low));
+}
+
+/* 刷题线：第三色容器（对齐旧版 bento-oj 的气质） */
+:root[data-skin="material"] .hm-track-oj {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+:root[data-skin="material"] .hm-track-oj .hm-kicker {
+  color: inherit;
+}
+
+:root[data-skin="material"] .hm-track-oj .hm-track-title {
+  color: inherit;
+}
+
+/* 深色容器（中/高对比档）上不用透明度分层，一律实色角色，保证对比 */
+:root[data-skin="material"] .hm-track-oj .hm-track-desc,
+:root[data-skin="material"] .hm-track-oj .hm-track-progress,
+:root[data-skin="material"] .hm-track-oj .sub {
+  color: var(--md-on-tertiary-container);
+}
+
+:root[data-skin="material"] .hm-track-oj .btn-primary {
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
+}
+
+:root[data-skin="material"] .hm-track-oj .btn-soft,
+:root[data-skin="material"] .hm-track-oj .hm-world-btn:not(.btn-primary) {
+  background: color-mix(in srgb, var(--md-on-tertiary-container) 12%, transparent);
+  color: var(--md-on-tertiary-container);
+}
+
+:root[data-skin="material"] .hm-track-oj .btn-soft:hover,
+:root[data-skin="material"] .hm-track-oj .hm-world-btn:not(.btn-primary):hover {
+  background: color-mix(in srgb, var(--md-on-tertiary-container) 18%, transparent);
+}
+
+:root[data-skin="material"] .hm-track-oj .bar {
+  background: color-mix(in srgb, var(--md-on-tertiary-container) 18%, transparent);
+}
+
+:root[data-skin="material"] .hm-track-oj .bar > i {
+  background: var(--md-tertiary);
+}
+
+/* 「下一步」行：浅一层表面浮起，色差做层次 */
+:root[data-skin="material"] .hm-next-row {
+  border: 0;
+  border-radius: var(--md-shape-md, 12px);
+  background: var(--md-surface-container-lowest);
+}
+
+:root[data-skin="material"] .hm-next-row:hover {
+  background: color-mix(in srgb, var(--md-primary) 10%, var(--md-surface-container-lowest));
+}
+
+:root[data-skin="material"] .hm-course-mini-item,
+:root[data-skin="material"] .hm-q-item,
+:root[data-skin="material"] .hm-quick-link {
+  border-radius: var(--md-shape-md, 12px);
+}
+
+:root[data-skin="material"] .hm-course-mini-item:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+/* 今日一题：静止无底色不抢主按钮，悬停用第三色调状态层；
+ * 文字用容器前景色（液态玻璃的 night-ink 在此不适用） */
+:root[data-skin="material"] .hm-oj-daily {
+  background: transparent;
+  color: var(--md-on-tertiary-container);
+}
+
+:root[data-skin="material"] .hm-oj-daily:hover {
+  background: color-mix(in srgb, var(--md-tertiary) 25%, transparent);
+}
+
+/* 深容器上的描边按钮：中性前景在第三色容器上对比不足，换成容器前景描边 */
+:root[data-skin="material"] .hm-track-oj .btn-ghost {
+  color: var(--md-on-tertiary-container);
+  border-color: color-mix(in srgb, var(--md-on-tertiary-container) 35%, transparent);
+}
+
+/* 探险世界按钮：非主按钮时用第二色容器实底胶囊（主按钮保留 btn-primary 强调） */
+:root[data-skin="material"] .hm-world-btn:not(.btn-primary) {
+  border: 0;
+  border-radius: var(--md-shape-full, 999px);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+:root[data-skin="material"] .hm-world-btn:not(.btn-primary):hover {
+  background: color-mix(in srgb, var(--md-on-secondary-container) var(--md-state-hover), var(--md-secondary-container));
+}
+
+/* ============================================================
+ * 5. 新成员上手向导
+ * ============================================================ */
+
+.hm-onboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.hm-onboard-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 宽屏 3 列，中屏 / 窄屏折成单列 */
+.hm-onboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 1200px) {
+  .hm-onboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hm-route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+/* 推荐路线：更清晰的主色描边 + 色调底 */
+.hm-route-card.is-primary {
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--tint) 55%, var(--surface));
+}
+
+.hm-route-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--pill);
+  box-shadow: var(--pill-shadow);
+  color: var(--accent-text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-route-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hm-route-desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+.hm-route-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hm-route-chips a {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  color: var(--sub);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    border-color var(--m-short) var(--m-std),
+    color var(--m-short) var(--m-std);
+}
+
+.hm-route-chips a:hover {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent-text);
+}
+
+.hm-route-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* --- Material：向导 --- */
+:root[data-skin="material"] .hm-route-card {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  background: var(--md-surface-container-low);
+  box-shadow: none;
+}
+
+:root[data-skin="material"] .hm-route-card.is-primary {
+  background: color-mix(in srgb, var(--md-primary) 8%, var(--md-surface-container-low));
+}
+
+:root[data-skin="material"] .hm-route-num {
+  box-shadow: none;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: var(--md-shape-full, 999px);
+}
+
+:root[data-skin="material"] .hm-route-chips a {
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-full, 999px);
+  color: var(--md-on-surface-variant);
+}
+
+:root[data-skin="material"] .hm-route-chips a:hover {
+  border-color: var(--md-outline);
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+  color: var(--md-on-surface);
+}
+
+/* ============================================================
+ * 6. 精选站内课程
+ * ============================================================ */
+
+.hm-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hm-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.hm-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  transition:
+    border-color var(--m-short) var(--m-std),
+    background-color var(--m-short) var(--m-std);
+}
+
+/* 悬停轻反馈：只提边框，不位移（卡片是换页放大的起点，不做 transform） */
+.hm-course-card:hover {
+  border-color: var(--line-strong);
+}
+
+.hm-course-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* 阶段小胶囊（如「第 1 步 · 入门首选」） */
+.hm-stage-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hm-course-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: var(--fs-xs);
+  color: var(--sub);
+}
+
+/* 数学基础课：紧凑横条（MIT 18.01 / 18.06 链接与「全部课程」） */
+.hm-math-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: var(--well);
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--sub);
+}
+
+.hm-math-strip a {
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hm-math-strip a:hover {
+  text-decoration: underline;
+}
+
+.hm-math-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hm-math-item .num {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- Material：精选课程 --- */
+:root[data-skin="material"] .hm-course-card {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  background: var(--md-surface-container-low);
+  box-shadow: none;
+}
+
+:root[data-skin="material"] .hm-course-card:hover {
+  background: var(--md-surface-container);
+}
+
+:root[data-skin="material"] .hm-stage-tag {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: var(--md-shape-full, 999px);
+}
+
+:root[data-skin="material"] .hm-math-strip {
+  border: 0;
+  border-radius: var(--md-shape-md, 12px);
+  background: var(--md-surface-container-high);
+}
+
+/* ============================================================
+ * 7. 游客工作流说明条
+ * ============================================================ */
+
+.hm-workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hm-workflow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.hm-workflow-num {
+  font-size: var(--fs-xl);
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--accent-text) 75%, var(--surface));
+}
+
+/* 深色模式下透明橙几乎隐形，改为混入卡片表面色的实橙 */
+:root[data-mode="dark"] .hm-workflow-num {
+  color: color-mix(in srgb, var(--accent) 70%, var(--surface));
+}
+
+.hm-workflow-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hm-workflow-desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* --- Material：工作流 --- */
+:root[data-skin="material"] .hm-workflow-step {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  background: var(--md-surface-container-low);
+  box-shadow: none;
+}
+
+:root[data-skin="material"] .hm-workflow-num {
+  color: color-mix(in srgb, var(--md-primary) 60%, transparent);
+}
+
+/* ============================================================
+ * 8. 沉淀区（热力图 + 我的仓库）
+ * ============================================================ */
+
+.hm-activity-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.hm-heat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+/* 热力图容器：内部横向滚动，防窄屏撑破 */
+.hm-heat-wrap {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+}
+
+.hm-heat-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hm-heat-wrap::-webkit-scrollbar-thumb {
+  background: var(--chevron);
+  border-radius: var(--r-pill);
+}
+
+.hm-repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.hm-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 快捷入口行：图标 + 标题 + 副标题 + 右箭头 */
+.hm-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-size: var(--fs-md);
+  text-decoration: none;
+  min-width: 0;
+  transition: background-color var(--m-short) var(--m-std);
+}
+
+.hm-quick-link:hover {
+  background: var(--well);
+  text-decoration: none;
+}
+
+.hm-quick-link > * {
+  min-width: 0;
+}
+
+.hm-quick-link > svg {
+  flex-shrink: 0;
+  color: var(--sub);
+}
+
+/* 末尾的右箭头推到最右 */
+.hm-quick-link > svg:last-child {
+  margin-left: auto;
+  color: var(--chevron);
+}
+
+/* --- Material：沉淀区 --- */
+:root[data-skin="material"] .hm-heat-card,
+:root[data-skin="material"] .hm-repo-card {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  background: var(--md-surface-container-low);
+  box-shadow: none;
+}
+
+:root[data-skin="material"] .hm-quick-link:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+:root[data-skin="material"] .hm-quick-link > svg {
+  color: var(--md-on-surface-variant);
+}
+
+:root[data-skin="material"] .hm-quick-link > svg:last-child {
+  color: var(--md-outline);
+}
+
+/* ============================================================
+ * 9. 社区区与底部知识块条
+ * ============================================================ */
+
+.hm-community-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* 只有公告或只有问题时自动铺满 */
+.hm-community-row > *:only-child {
+  grid-column: 1 / -1;
+}
+
+.hm-q-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.hm-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-q-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  min-width: 0;
+  transition: background-color var(--m-short) var(--m-std);
+}
+
+.hm-q-item:hover {
+  background: var(--well);
+  text-decoration: none;
+}
+
+.hm-q-item > * {
+  min-width: 0;
+}
+
+/* 状态小圆点：open / answered / resolved（配色对齐既有 .bento-q-mark 惯例） */
+.hm-q-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  background: var(--accent);
+}
+
+.hm-q-dot.answered {
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg));
+}
+
+.hm-q-dot.resolved {
+  background: var(--line-strong);
+}
+
+/* 底部「探索方向」紧凑条 */
+.hm-blocks-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 14px 18px;
+  border-radius: var(--r-sm);
+  background: var(--well);
+  border: 1px solid var(--line);
+}
+
+.hm-blocks-bar > h2,
+.hm-blocks-bar > h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hm-block-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hm-block-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  color: var(--sub);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--m-short) var(--m-std),
+    border-color var(--m-short) var(--m-std),
+    color var(--m-short) var(--m-std);
+}
+
+.hm-block-pill:hover {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+/* --- Material：社区区 --- */
+:root[data-skin="material"] .hm-q-card {
+  border: 0;
+  border-radius: var(--md-shape-lg, 16px);
+  background: var(--md-surface-container-low);
+  box-shadow: none;
+}
+
+:root[data-skin="material"] .hm-q-item:hover {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+/* 状态点：对齐 material.css 里 .bento-q-mark 的主色 / 第三色 / 第二色 */
+:root[data-skin="material"] .hm-q-dot {
+  background: var(--md-primary);
+}
+
+:root[data-skin="material"] .hm-q-dot.answered {
+  background: var(--md-tertiary);
+}
+
+:root[data-skin="material"] .hm-q-dot.resolved {
+  background: var(--md-secondary);
+}
+
+:root[data-skin="material"] .hm-blocks-bar {
+  border: 0;
+  border-radius: var(--md-shape-md, 12px);
+  background: var(--md-surface-container-high);
+}
+
+:root[data-skin="material"] .hm-block-pill {
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-full, 999px);
+  color: var(--md-on-surface-variant);
+}
+
+:root[data-skin="material"] .hm-block-pill:hover {
+  border-color: var(--md-outline);
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+  color: var(--md-on-surface);
+}
+
+/* ============================================================
+ * 10. 响应式折行（<860 双列转单列、<900 沉淀区转单列）
+ * ============================================================ */
+
+@media (max-width: 859px) {
+  .hm-tracks,
+  .hm-workflow,
+  .hm-community-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .hm-activity-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+ * 11. 手机（< 600px）：收紧留白、隐藏装饰、保证 390px 无横向溢出
+ * ============================================================ */
+
+@media (max-width: 599px) {
+  .hm-page {
+    gap: 16px;
+  }
+
+  .hm-head {
+    align-items: flex-start;
+  }
+
+  .hm-guest-hero {
+    padding: 28px 22px;
+    gap: 12px;
+  }
+
+  .hm-lead {
+    font-size: var(--fs-md);
+  }
+
+  .hm-att {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .hm-att-main {
+    flex-basis: 100%;
+  }
+
+  .hm-track {
+    padding: 18px;
+  }
+
+  .hm-next-row {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .hm-route-card {
+    padding: 18px;
+  }
+
+  .hm-course-card {
+    padding: 18px;
+  }
+
+  .hm-workflow-step {
+    padding: 16px;
+  }
+
+  .hm-heat-card,
+  .hm-repo-card,
+  .hm-q-card {
+    padding: 16px;
+  }
+
+  .hm-blocks-bar {
+    padding: 12px 14px;
+  }
+}
+
+/* Material 装饰在手机上隐藏，不与文案争位置 */
+@media (max-width: 599px) {
+  :root[data-skin="material"] .hm-deco {
+    display: none;
+  }
+}
+
+/* ============================================================
+ * 12. 减少动态效果：令牌时长已在 motion.css 归零，
+ *     这里只关掉带 keyframes 的自定义动画。
+ * ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-att.is-urgent::before {
+    animation: none;
+  }
+}

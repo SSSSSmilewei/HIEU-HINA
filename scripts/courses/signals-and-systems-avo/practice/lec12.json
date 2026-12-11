@@ -1,0 +1,28 @@
+[
+  {
+    "id": "lec12-q1",
+    "type": "choice",
+    "prompt": "改编自官方习题 P12.3。一阶 RC 低通滤波器的频率响应为 $H(j\\omega)=\\frac{1}{1+j\\omega RC}$，截止频率定义为 $|H|$ 降到最大值 $1/\\sqrt{2}$ 处的频率。取 $R=1\\,\\mathrm{k\\Omega}$、$C=1\\,\\mathrm{\\mu F}$，截止频率约为多少？",
+    "options": ["约 159 Hz", "约 1 kHz", "约 1.59 kHz", "约 100 Hz"],
+    "answer": 0,
+    "explain": "截止条件 $|H|=1/\\sqrt{2}$ 对应 $\\omega_c RC=1$，即 $\\omega_c=1/RC=10^3\\ \\mathrm{rad/s}$；换算成频率 $f_c=\\omega_c/(2\\pi)\\approx 159\\ \\mathrm{Hz}$（终端实算 159.15 Hz）。这也是波德图上两条渐近线的交点。",
+    "origin": "official"
+  },
+  {
+    "id": "lec12-q2",
+    "type": "text",
+    "prompt": "改编自官方习题 P12.4。离散时间微分器的频率响应为 $H(e^{j\\Omega})=j\\Omega$（$|\\Omega|\\le\\pi$）。输入 $x[n]=\\cos\\bigl(\\frac{\\pi}{4}n+\\frac{\\pi}{6}\\bigr)$，求输出 $y[n]$。",
+    "answer": ["y[n] = -(pi/4)sin(pi*n/4 + pi/6)", "y[n] = -(π/4)sin(πn/4 + π/6)", "-(π/4)sin(πn/4+π/6)"],
+    "explain": "把 $x[n]$ 分解成 $\\pm\\pi/4$ 两个复指数分量，分别乘以 $H(\\pm\\pi/4)=\\pm j\\pi/4$ 后叠加，得 $y[n]=-\\frac{\\pi}{4}\\sin\\bigl(\\frac{\\pi}{4}n+\\frac{\\pi}{6}\\bigr)$（终端数值验证一致）。微分器把余弦变成正弦、幅度乘上数字频率 $\\Omega_0$。",
+    "origin": "official"
+  },
+  {
+    "id": "lec12-q3",
+    "type": "choice",
+    "prompt": "改编自官方习题 P12.5。两个 LTI 系统：系统 1 为 $y_1[n]=\\frac{1}{2}\\bigl(x[n]+x[n-1]\\bigr)$，系统 2 为 $y_2[n]=\\frac{1}{2}\\bigl(x[n]-x[n-1]\\bigr)$。两者的滤波类型分别是？",
+    "options": ["系统 1 低通、系统 2 高通", "系统 1 高通、系统 2 低通", "两者都是低通", "两者都是高通"],
+    "answer": 0,
+    "explain": "$H_1(\\Omega)=\\frac{1}{2}(1+e^{-j\\Omega})=e^{-j\\Omega/2}\\cos(\\Omega/2)$：$|H_1(0)|=1$、$|H_1(\\pi)|=0$，是低通；$H_2(\\Omega)=\\frac{1}{2}(1-e^{-j\\Omega})=je^{-j\\Omega/2}\\sin(\\Omega/2)$：$|H_2(0)|=0$、$|H_2(\\pi)|=1$，是高通（终端实算验证）。求平均抑制快变化、作差抑制慢变化，直觉与公式一致。",
+    "origin": "official"
+  }
+]

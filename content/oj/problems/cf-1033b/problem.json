@@ -1,0 +1,364 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1033b",
+  "title": "Square Difference",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "medium",
+  "source": "https://codeforces.com/contest/1033/problem/B",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1100,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nAlice 有一块漂亮的布料。它的形状是一个边长为 $a$ 厘米的正方形。Bob 也想要这样一块布料，他更喜欢边长为 $b$ 厘米的正方形（其中 $b < a$）。Alice 想让 Bob 开心，于是她从自己布料的一个角落裁下了所需的正方形送给了 Bob。现在她剩下了一块丑陋的“L”形布料（见下图）。\n\nAlice 想知道，她剩下的布料面积（以平方厘米为单位）是否是一个质数。你能帮她判断吗？\n\n### 输入格式\n\n第一行包含一个整数 $t$（$1 \\leq t \\leq 5$），表示测试用例的数量。\n\n接下来的 $t$ 行，每行描述一个测试用例。每行包含两个整数 $a$ 和 $b$（$1 \\leq b < a \\leq 10^{11}$），分别表示 Alice 的正方形边长和 Bob 想要的正方形边长。\n\n### 输出格式\n\n输出 $t$ 行，每行对应一个测试用例的答案。如果剩余布料的面积是质数，输出 \"YES\"；否则输出 \"NO\"。\n\n你可以用任意大小写输出答案。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\n6 5\n16 13\n61690850361 24777622630\n34 33\n\n输出：\nYES\nNO\nNO\nYES\n```\n\n### 说明/提示\n\n下图展示了第一个测试用例。蓝色部分是 Bob 得到的布料，红色部分是 Alice 剩下的布料。红色部分的面积为 $6^2 - 5^2 = 36 - 25 = 11$，11 是质数，因此答案为 \"YES\"。\n\n![](/oj/assets/cf-1033b/b5d04dcad453.png)\n\n在第二个测试用例中，面积为 $16^2 - 13^2 = 87$，87 能被 3 整除。\n\n![](/oj/assets/cf-1033b/c2a21f71e9ca.png)\n\n在第三个测试用例中，剩余布料的面积为 $61690850361^2 - 24777622630^2 = 3191830435068605713421$。这个数不是质数，因为 $3191830435068605713421 = 36913227731 \\cdot 86468472991$。\n\n在最后一个测试用例中，面积为 $34^2 - 33^2 = 67$。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4\n6 5\n16 13\n61690850361 24777622630\n34 33",
+        "output": "YES\nNO\nNO\nYES",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math",
+    "number theory"
+  ],
+  "statementEn": "Alice has a lovely piece of cloth. It has the shape of a square with a side of length $a$ centimeters. Bob also wants such piece of cloth. He would prefer a square with a side of length $b$ centimeters (where $b < a$). Alice wanted to make Bob happy, so she cut the needed square out of the corner of her piece and gave it to Bob. Now she is left with an ugly L shaped cloth (see pictures below).\n\nAlice would like to know whether the area of her cloth expressed in square centimeters is prime. Could you help her to determine it?\n\n### Input\n\nThe first line contains a number $t$ ($1 \\leq t \\leq 5$) — the number of test cases.\n\nEach of the next $t$ lines describes the $i$-th test case. It contains two integers $a$ and $b~(1 \\leq b < a \\leq 10^{11})$ — the side length of Alice's square and the side length of the square that Bob wants.\n\n### Output\n\nPrint $t$ lines, where the $i$-th line is the answer to the $i$-th test case. Print \"YES\" (without quotes) if the area of the remaining piece of cloth is prime, otherwise print \"NO\".\n\nYou can print each letter in an arbitrary case (upper or lower).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n6 5\n16 13\n61690850361 24777622630\n34 33\n\nOutput:\nYES\nNO\nNO\nYES\n```\n\n### Note\n\nThe figure below depicts the first test case. The blue part corresponds to the piece which belongs to Bob, and the red part is the piece that Alice keeps for herself. The area of the red part is $6^2 - 5^2 = 36 - 25 = 11$, which is prime, so the answer is \"YES\".\n\nIn the second case, the area is $16^2 - 13^2 = 87$, which is divisible by $3$.\n\nIn the third case, the area of the remaining piece is $61690850361^2 - 24777622630^2 = 3191830435068605713421$. This number is not prime because $3191830435068605713421 = 36913227731 \\cdot 86468472991 $.\n\nIn the last case, the area is $34^2 - 33^2 = 67$.\n"
+}

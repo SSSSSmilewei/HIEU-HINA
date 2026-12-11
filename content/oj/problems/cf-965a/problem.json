@@ -1,0 +1,163 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-965a",
+  "title": "Paper Airplanes",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/965/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n要制作一架纸飞机，需要使用一张矩形纸。用一张标准尺寸的纸可以制作 $s$ 架飞机。\n\n有 $k$ 个人组成的小组决定每人制作 $n$ 架纸飞机。他们打算购买若干包纸，每包有 $p$ 张纸，然后将这些纸分发给每个人。每个人都必须有足够的纸张来制作 $n$ 架飞机。请问他们最少需要购买多少包纸？\n\n### 输入格式\n\n一行包含四个整数 $k$、$n$、$s$、$p$（$1 \\leq k, n, s, p \\leq 10^4$），分别表示人数、每人要制作的飞机数、每张纸能制作的飞机数以及每包纸的纸张数。\n\n### 输出格式\n\n输出一个整数，表示他们最少需要购买的纸包数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5 3 2 3\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n5 3 100 1\n\n输出：\n5\n```\n\n### 说明/提示\n\n在第一个样例中，他们需要购买 $4$ 包纸：总共有 $12$ 张纸，给每个人分 $2$ 张纸就足够满足所有人的需求。\n\n在第二个样例中，他们必须为每个人单独买一包纸，因为无法共享纸张。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5 3 2 3",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "5 3 100 1",
+        "output": "5",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "math"
+  ],
+  "statementEn": "To make a paper airplane, one has to use a rectangular piece of paper. From a sheet of standard size you can make $s$ airplanes.\n\nA group of $k$ people decided to make $n$ airplanes each. They are going to buy several packs of paper, each of them containing $p$ sheets, and then distribute the sheets between the people. Each person should have enough sheets to make $n$ airplanes. How many packs should they buy?\n\n### Input\n\nThe only line contains four integers $k$, $n$, $s$, $p$ ($1 \\le k, n, s, p \\le 10^4$) — the number of people, the number of airplanes each should make, the number of airplanes that can be made using one sheet and the number of sheets in one pack, respectively.\n\n### Output\n\nPrint a single integer — the minimum number of packs they should buy.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3 2 3\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n5 3 100 1\n\nOutput:\n5\n```\n\n### Note\n\nIn the first sample they have to buy $4$ packs of paper: there will be $12$ sheets in total, and giving $2$ sheets to each person is enough to suit everyone's needs.\n\nIn the second sample they have to buy a pack for each person as they can't share sheets.\n"
+}

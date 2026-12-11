@@ -78,6 +78,19 @@
    "type": "string",
    "maxLength": 300
   },
+  "mapBiome": {
+   "type": "string",
+   "enum": [
+    "tropic",
+    "ice",
+    "lava",
+    "dune",
+    "autumn",
+    "sakura",
+    "night",
+    "sand"
+   ]
+  },
   "intro": {
    "default": {},
    "type": "object",
@@ -283,6 +296,13 @@
            "body": {
             "type": "string",
             "maxLength": 400000
+           },
+           "bodyEn": {
+            "type": "string",
+            "maxLength": 400000
+           },
+           "hasEn": {
+            "type": "boolean"
            }
           },
           "required": [

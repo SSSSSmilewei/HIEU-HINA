@@ -1,0 +1,88 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "cs61b",
+ "id": "hw08",
+ "title": "作业 8：MyHashMap（哈希表映射）",
+ "semester": "sp26",
+ "language": "zh",
+ "source": "https://sp26.datastructur.es/homeworks/hw08/",
+ "license": "题目、起始代码与测试 © UC Berkeley CS61B 课程组（2026 春季，Berkeley-CS61B/skeleton-sp26），仅供协会内部学习交流；中文题面 海纳协会",
+ "item": "hw08",
+ "repoDir": "hw/hw08",
+ "intro": "官方作业 8（Homework 8: HashMap，UC Berkeley CS61B 2026 春季）实现哈希表版映射 MyHashMap：桶数组是 `Collection<Node>`，通过工厂方法 `createBucket` 可以把桶换成 LinkedList、ArrayList、HashSet 等不同结构。站内收两道题：必做的 MyHashMap 本体，和官方标注 Optional 的 remove / keySet / iterator（有官方测试 `TestMyHashMapExtra` 可判）。\n\n**站内没收录的部分**：Task 2「Speed Testing」——两个交互式测速程序（InsertRandomSpeedTest、InsertInOrderSpeedTest）加上不同桶结构的 BucketsSpeedTest，要求把观察写进 `src/results.txt`，没有对错答案，站内判不了；其后的讨论题（比如「HashSet 桶能不能渐进加速」）请到官方原文阅读、与同学讨论。\n\n两个官方点名的坑：`new Collection<Node>[size]` 会报「Generic array creation」错，要建裸数组；负载因子必须用 double 精度计算（Java 整数除法先截断）。官方 Gradescope 的测试与骨架里的相同。",
+ "problems": [
+  {
+   "id": "my-hash-map",
+   "title": "Task 1：实现 MyHashMap",
+   "titleEn": "Task 1: MyHashMap",
+   "kind": "function",
+   "languages": [
+    "java"
+   ],
+   "statement": "在 `src/hashmap/MyHashMap.java` 里实现哈希表版 Map61B。骨架给了嵌套类 Node（存一对键值）和实例变量 `private Collection<Node>[] buckets;`，你要补齐：\n\n- 三个构造器：`MyHashMap()`、`MyHashMap(int initialCapacity)`、`MyHashMap(int initialCapacity, double loadFactor)`；不指定时默认 initialCapacity = 16、loadFactor = 0.75（与 Java 内置 HashMap 相同）；\n- 工厂方法 `protected Collection<Node> createBucket()`：返回你选定的桶结构（比如 `new LinkedList<>()`），**所有建桶都必须走这个方法**、不许直接 new——子类靠覆写它来换桶结构；\n- Map61B 的必需方法 put / get / containsKey / size / clear（remove、keySet、iterator 本题不做，抛 `UnsupportedOperationException`）。\n\n官方要求（原文摘要）：\n\n- 负载因子 N/M 超过上限时**按倍数扩容**，并把所有元素重新哈希到新桶：*When resizing, make sure to multiplicatively (geometrically) resize, not additively (arithmetically) resize.*；\n- 用分离链接法处理冲突；桶内查找就是遍历 Collection、找 key `.equals()` 的节点；同一个键重复 put 只更新值；\n- 负载因子要用 double 计算：`int / int` 先截断再转 double 是错的；\n- `hashCode()` 可能是负数：官方建议用 `Math.floorMod()` 代替 `%`。\n\n官方原文：*You should increase the size of your MyHashMap when the load factor exceeds the maximum loadFactor threshold.*\n\n站内用官方测试 `TestMyHashMap`（含 resize 与边界用例）判；实现正确的话，`TestMyHashMapBuckets`（用不同桶结构的子类重复跑同一套测试）也会通过。",
+   "statementEn": "Implement a hash-table-backed Map61B in `src/hashmap/MyHashMap.java`. The skeleton provides the nested class Node (which holds one key-value pair) and the instance variable `private Collection<Node>[] buckets;`; what you need to complete:\n\n- the three constructors: `MyHashMap()`, `MyHashMap(int initialCapacity)` and `MyHashMap(int initialCapacity, double loadFactor)`; when unspecified, the defaults are initialCapacity = 16 and loadFactor = 0.75 (the same as Java's built-in HashMap);\n- the factory method `protected Collection<Node> createBucket()`: it returns the bucket structure you choose (for example `new LinkedList<>()`); **all bucket creation must go through this method** — no direct instantiation — because subclasses rely on overriding it to swap in a different bucket structure;\n- the required Map61B methods put / get / containsKey / size / clear (remove, keySet and iterator are not part of this problem; throw `UnsupportedOperationException`).\n\nOfficial requirements (summary of the original text):\n\n- when the load factor N/M exceeds the upper limit, **resize by a multiplicative factor** and rehash all elements into the new buckets: *When resizing, make sure to multiplicatively (geometrically) resize, not additively (arithmetically) resize.*;\n- handle collisions with separate chaining; looking up inside a bucket means traversing the Collection to find the node whose key `.equals()` matches; putting the same key repeatedly only updates the value;\n- compute the load factor in double precision: `int / int` is truncated before the conversion to double, which is wrong;\n- `hashCode()` may be negative: the officials suggest using `Math.floorMod()` instead of `%`.\n\nOfficial text: *You should increase the size of your MyHashMap when the load factor exceeds the maximum loadFactor threshold.*\n\nThe station judges with the official test `TestMyHashMap` (including resize and boundary cases); with a correct implementation, `TestMyHashMapBuckets` (which re-runs the same suite with subclasses using different bucket structures) also passes.",
+   "editable": [
+    "src/hashmap/MyHashMap.java"
+   ],
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "hashmap.TestMyHashMap",
+     "hashmap.TestMyHashMapBuckets"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "实例变量除了 buckets 再记 size 和 loadFactor；构造器里建桶数组必须用裸数组 `new Collection[initialCapacity]`（Java 不允许建参数化类型的数组），再把每个位置填上 createBucket() 的结果。",
+    "put 的骨架：`int i = Math.floorMod(key.hashCode(), buckets.length);`，在第 i 个桶里遍历找 key.equals 的节点——找到就更新值返回；没找到就 add 一个新 Node、size 加一，然后检查 (double) size / buckets.length 是否超过上限，超了就把桶数组翻倍、把旧元素重新 put 进新数组。",
+    "get / containsKey / clear 都复用「floorMod 定桶 + 遍历 equals」这一步；clear 直接重建整个桶数组最省事；testResize 会专门卡扩容时机（expected to be greater than 16 but was 16 那类报错通常是负载因子用了整数除法）。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 26 讲：哈希（一）",
+     "href": "/courses/cs61b/learn/lec26"
+    },
+    {
+     "label": "编程作业 8：HashMap",
+     "href": "/courses/cs61b/learn/hw08"
+    }
+   ]
+  },
+  {
+   "id": "my-hash-map-optional",
+   "title": "选做：remove、keySet 与 iterator",
+   "titleEn": "Task 3: Optional Exercises",
+   "kind": "function",
+   "languages": [
+    "java"
+   ],
+   "statement": "官方选做：在 MyHashMap 里实现 `remove(K key)` 与 `remove(K key, V value)`，以及进阶挑战 `keySet()` 和 `iterator()`——官方要求**不**用第二个实例变量来存键的集合。\n\n官方原文：*For remove, you should return null if the argument key does not exist in the MyHashMap. Otherwise, delete the key-value pair (key, value) and return the associated value.*\n\n站内用官方测试 `TestMyHashMapExtra`（只读）判。",
+   "statementEn": "Official optional exercises: implement in MyHashMap `remove(K key)` and `remove(K key, V value)`, plus the more advanced challenge `keySet()` and `iterator()` — the officials require that you **not** use a second instance variable to store the set of keys.\n\nOfficial text: *For remove, you should return null if the argument key does not exist in the MyHashMap. Otherwise, delete the key-value pair (key, value) and return the associated value.*\n\nThe station judges with the official test `TestMyHashMapExtra` (read-only).",
+   "editable": [
+    "src/hashmap/MyHashMap.java"
+   ],
+   "tests": {
+    "kind": "junit",
+    "classes": [
+     "hashmap.TestMyHashMapExtra"
+    ]
+   },
+   "timeMs": 4000,
+   "hints": [
+    "remove 第一步跟 put 一样：floorMod 定桶、遍历找键；找到后用 Collection 的 remove 方法删掉这个 Node、size 减一，返回它的值。",
+    "两参数的 remove 多一个条件：值也要 equals 才删，不匹配就返回 null。",
+    "keySet / iterator 不许另存集合：现场遍历所有桶，把每个 Node 的 key 收集出来（收进 TreeSet 的话还顺便有序），再返回；官方对顺序没有要求。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 10 讲：迭代器、可迭代对象与 equals",
+     "href": "/courses/cs61b/learn/lec10"
+    },
+    {
+     "label": "第 27 讲：哈希（二）",
+     "href": "/courses/cs61b/learn/lec27"
+    }
+   ]
+  }
+ ]
+}

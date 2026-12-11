@@ -1,0 +1,21 @@
+{
+ "title": "讨论课 5：树",
+ "titleEn": "讨论课 5：树",
+ "itemTitle": "",
+ "intro": "这次讨论课练树结构上的递归：判断从根出发是否存在给定标签路径的 `has_path`，以及找出从根到某个节点的路径的 `find_path`。讨论课原本是小组在纸上做的练习；站内每道题都可以直接提交，代码题提交后由官方测试自动判对错。",
+ "introEn": "",
+ "problems": {
+  "has_path": {
+   "title": "有无路径",
+   "titleEn": "Has Path",
+   "statement": "实现 `has_path`：它接收一棵树 `t` 和一个列表 `p`，返回从 `t` 的根出发是否存在一条标签依次为 `p` 的路径。例如，`t1` 从根出发有一条标签为 `[3, 5, 6]` 的路径，但没有标签为 `[3, 4, 6]` 或 `[5, 6]` 的路径。\n\n**重要**：在动手实现这个函数之前，先讨论课上学过的这几个关于树处理函数递归调用的问题：\n\n- 我可以先做出什么样的初始小选择（比如先探索哪个分支）？\n- 对每个选项应当做什么样的递归调用？\n-\n\n怎样把这些递归调用的结果组合起来？\n\n  - 它们返回的值是什么类型？\n  - 这些返回值代表什么含义？",
+   "statementEn": "Implement `has_path`, which takes a tree `t` and a list `p`. It returns whether there is a path from the root of `t` with labels `p`. For example, `t1` has a path from its root with labels `[3, 5, 6]` but not `[3, 4, 6]` or `[5, 6]`.\n\n**Important**: Before trying to implement this function, discuss these questions from lecture about the recursive call of a tree processing function:\n\n- What small initial choice can I make (such as which branch to explore)?\n- What recursive call should I make for each option?\n-\n\nHow can I combine the results of those recursive calls?\n\n  - What type of values do they return?\n  - What do those return values mean?\n"
+  },
+  "find_path": {
+   "title": "找出路径",
+   "titleEn": "Find Path",
+   "statement": "实现 `find_path`：它接收一棵标签互不相同的树 `t` 和一个值 `x`，返回一个列表，包含从 `t` 的根到标签为 `x` 的节点沿路径各节点的标签。\n\n如果 `x` 不是 `t` 中的标签，返回 `None`。假设 `t` 的标签互不相同。\n\n**描述时间**！小组完成这道题后，就该来讲讲为什么这个函数不需要用到 `is_leaf` 的基本情况了。想不明白就去找助教聊。\n\n   选做题",
+   "statementEn": "Implement `find_path`, which takes a tree `t` with unique labels and a value `x`. It returns a list containing the labels of the nodes along a path from the root of `t` to a node labeled `x`.\n\nIf `x` is not a label in `t`, return `None`. Assume that the labels of `t` are unique.\n\n**Description Time!** When your group has completed this question, it's time to describe why this function does not have a base case that uses `is_leaf`. If you can't figure it out, talk to a TA.\n\n   Optional Question\n"
+  }
+ }
+}

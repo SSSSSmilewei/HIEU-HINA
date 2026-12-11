@@ -1,0 +1,41 @@
+[
+  {
+    "id": "q1",
+    "title": "为什么不向 Gutter 发 delete",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "论文 3.3 节暗示：写数据的客户端会把对应 key 从普通 memcached 服务器上 delete() 掉（Figure 1 的写路径），但并不去 Gutter 服务器上 delete()。为什么让写客户端也向 Gutter 服务器发 delete 是个坏主意？\n\n改编自官方思考题：Memcache at Facebook（Section 3.3 implies that a client that writes data does not delete the corresponding key from the Gutter servers, even though the client does try to delete the key from the ordinary Memcached servers (Figure 1). Explain why it would be a bad idea for writing clients to delete keys from Gutter servers.）",
+    "options": [
+      "Gutter 服务器只能存放固定的一小撮 key，写客户端发的 delete 大多对不上号，白白浪费",
+      "Gutter 里可以存放任意 key，因此所有失效通知都得发给 Gutter：delete 流量至少翻倍，而且这股流量会集中压在寥寥几台 Gutter 服务器上",
+      "Gutter 服务器不参与缓存失效协议，本来就不接收 delete() 请求",
+      "向 Gutter 发 delete 会破坏租约（lease）机制，导致 Gutter 中出现永久陈旧的数据"
+    ],
+    "answer": 1,
+    "explain": "讲义给出的推测是：Gutter 能容纳**任何** key，所以任何 key 的失效请求理论上都可能落在 Gutter 里。要让失效可靠，就得把**所有**失效通知都发给 Gutter——delete 流量至少翻倍，而 Gutter 只是一小池服务器，这股负载会全压在它们身上，与其「少量备用」的设计初衷相悖。选项 A 错在 Gutter 的 key 集合并无限制；选项 C 错在「能不能收到」不是问题，代价和负载才是；选项 D 无中生有——租约针对的是 miss 后回填缓存的竞态，与 delete 发给谁无关。"
+  },
+  {
+    "id": "q2",
+    "title": "stale set 竞态与租约",
+    "origin": "official",
+    "type": "choice",
+    "prompt": "3.2.1 节的竞态：key k 不在缓存中，C1 get(k) 未命中，从数据库读回 v1；此时 C2 向数据库写入 k=v2 并 delete(k)；随后 C1 执行 put(k, v1)。启用租约（lease）机制后，memcached 会如何处理 C1 的这次 put？\n\n改编自官方讲义与论文阅读 FAQ（stale set 与 lease 机制）。",
+    "options": [
+      "正常接受并缓存 v1，因为 C1 在 miss 时已经拿到了写 k 的许可",
+      "忽略这次 put：C2 的 delete(k) 已把 C1 拿到的租约作废，k 仍不在缓存中，下一个读 k 的客户端会从数据库重新加载最新值",
+      "接受 v1 但把 k 标记为陈旧，等下次有人写 k 时再一并失效",
+      "同时缓存 v1 和 v2，让后续读请求自行选择"
+    ],
+    "answer": 1,
+    "explain": "租约机制的流程：C1 miss 时，memcached 发给它 k 的租约（写 k 的许可）并记住这个租约；C2 的 delete(k) 会把 C1 的租约从有效集合中移除；于是 memcached 无视 C1 之后带着失效租约的 put(k, v1)。k 仍然缺失，下一个读者自然从数据库刷新。没有租约时，delete 已经发生、旧值却随后被装进缓存，k 会**无限期**陈旧下去——这正是选项 A 描述的坏行为。选项 C、D 描述的机制在论文中并不存在。"
+  },
+  {
+    "id": "q3",
+    "title": "命中率与数据库负载",
+    "origin": "official",
+    "type": "text",
+    "prompt": "论文 Table 2 显示 memcache 的命中率约 99%，相当于把数据库的读负载降到约 1/100。讲义同时提醒：命中率只要再跌 1 个百分点，数据库读负载就会翻倍。据此计算：若命中率从 99% 降到 98%，数据库的读负载大约变为原来的多少倍？（填一个数字，如「2」或「2 倍」）\n\n改编自官方讲义（Table 2 与命中率的讨论）。",
+    "answer": ["2", "2 倍", "两倍", "约 2 倍"],
+    "explain": "落到数据库的读负载正比于**未命中率**。命中率 99% 时未命中率 1%；降到 98% 时未命中率 2%，数据库要服务的读请求从 1% 涨到 2%，正好是原来的 2 倍。这就是讲义那句「watch out: a 1% decrease in hit rate *doubles* DB load」的由来：命中率的小幅下滑对数据库是巨大的冲击，所以 Facebook 才需要租约、Gutter、冷集群预热这么多保护机制来守住命中率。"
+  }
+]

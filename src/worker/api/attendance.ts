@@ -7,6 +7,7 @@ import {
   attendanceMinutes,
   attendanceTotals,
   autoClose,
+  cnTime,
   dailyCode,
   eveningState,
   listAttendance,
@@ -18,11 +19,13 @@ import {
   signIn,
   signOut,
 } from "../attendance";
+import { splitAbsent } from "../../shared/leave";
 import { setSetting } from "../db";
 import { MAX_PHOTO_BYTES, decodeBase64, getFile, putFile, sniffImage } from "../files";
 import { HttpError, type Router, json } from "../http";
 import { clientIp, requireSecret } from "../session";
 import { DAY_RE, isAdmin, memberId, requireAdmin, requireCampus } from "./common";
+import { approvedLeaves } from "./leaves";
 
 const PhotoBody = z.object({ photo: z.string().min(100).max(1_000_000) });
 /** 手写签名：PNG 的 base64（新版网页和 App 会传；旧版 App 不传） */
@@ -138,14 +141,21 @@ export function attendanceRoutes(api: Router) {
     const now = Date.now();
     await autoClose(c.env.DB, rule, now);
     const ev = eveningState(rule, now);
-    const [rows, total] = await Promise.all([
+    const [rows, total, leaves] = await Promise.all([
       c.env.DB.prepare(
         `SELECT a.id, a.kind, a.in_at, a.out_at, a.status, a.in_photo, a.out_photo, u.name, u.student_no
          FROM attendance a JOIN users u ON u.id = a.user_id WHERE a.day = ? ORDER BY a.in_at`,
       )
         .bind(ev.day)
         .all<{ id: string; kind: string; in_at: number; out_at: number | null; status: string; in_photo: string | null; out_photo: string | null; name: string; student_no: string }>(),
-      c.env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active' AND role = 'member'").first<{ n: number }>(),
+      // 能签到的人：在用的校内账号（含校内的管理员；校外账号不签到）
+      c.env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active' AND kind = 'campus'").first<{ n: number }>(),
+      c.env.DB.prepare(
+        `SELECT u.name, u.student_no FROM leaves l JOIN users u ON u.id = l.user_id
+         WHERE l.status = 'approved' AND l.from_day <= ? AND l.to_day >= ? ORDER BY u.student_no`,
+      )
+        .bind(ev.day, ev.day)
+        .all<{ name: string; student_no: string }>(),
     ]);
     return json({
       today: ev.day,
@@ -153,6 +163,7 @@ export function attendanceRoutes(api: Router) {
       isEveningDay: ev.isDay,
       code: await dailyCode(requireSecret(c.env), ev.day),
       members: total?.n ?? 0,
+      onLeave: leaves.results.map((l) => ({ name: l.name, studentNo: l.student_no })),
       records: rows.results.map((r) => ({
         id: r.id,
         kind: r.kind,
@@ -193,19 +204,22 @@ export function attendanceRoutes(api: Router) {
     const rule = await loadRule(c.env.DB);
     const now = Date.now();
     await autoClose(c.env.DB, rule, now);
-    const [rows, members] = await Promise.all([
+    const [rows, members, leaves] = await Promise.all([
       listAttendance(c.env.DB, from, to, kind),
-      c.env.DB.prepare("SELECT student_no, name, class_name FROM users WHERE status = 'active' AND kind = 'campus' ORDER BY student_no").all<{
+      c.env.DB.prepare("SELECT student_no, name, class_name, created_at FROM users WHERE status = 'active' AND kind = 'campus' ORDER BY student_no").all<{
         student_no: string;
         name: string;
         class_name: string | null;
+        created_at: number;
       }>(),
+      approvedLeaves(c.env.DB, from, to),
     ]);
-    const people = new Map<string, { studentNo: string; name: string; className: string; evening: number; venue: number; minutes: number }>();
-    for (const m of members.results) people.set(m.student_no, { studentNo: m.student_no, name: m.name, className: m.class_name ?? "", evening: 0, venue: 0, minutes: 0 });
+    type Person = { studentNo: string; name: string; className: string; evening: number; venue: number; minutes: number; leave: number };
+    const people = new Map<string, Person>();
+    for (const m of members.results) people.set(m.student_no, { studentNo: m.student_no, name: m.name, className: m.class_name ?? "", evening: 0, venue: 0, minutes: 0, leave: 0 });
     const records = rows.map((r) => {
       const minutes = attendanceMinutes(r, now);
-      const p = people.get(r.student_no) ?? { studentNo: r.student_no, name: r.name, className: r.class_name ?? "", evening: 0, venue: 0, minutes: 0 };
+      const p = people.get(r.student_no) ?? { studentNo: r.student_no, name: r.name, className: r.class_name ?? "", evening: 0, venue: 0, minutes: 0, leave: 0 };
       p[r.kind] += 1;
       p.minutes += minutes;
       people.set(r.student_no, p);
@@ -224,8 +238,10 @@ export function attendanceRoutes(api: Router) {
         sign: r.in_sign,
       };
     });
-    // 晚自习日里没签到的人（只看校内成员）
-    const absent: { day: string; names: string[] }[] = [];
+    // 晚自习日里没签到的人（只看校内成员）。names 是缺勤的（旧字段，含义不变：真正没来的人），
+    // leave 是没来但请假已批准的（2026-11-30 起）
+    const absent: { day: string; names: string[]; leave: string[] }[] = [];
+    const label = (m: { name: string; student_no: string }) => `${m.name}（${m.student_no}）`;
     if (kind !== "venue") {
       for (let d = from; d <= to && d <= today; d = addDays(d, 1)) {
         const wd = ((new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7) + 1;
@@ -233,7 +249,15 @@ export function attendanceRoutes(api: Router) {
         // 今晚的晚自习还没结束，先不算缺勤
         if (d === today && now <= eveningState(rule, now).endsAt) continue;
         const came = new Set(rows.filter((r) => r.day === d && r.kind === "evening").map((r) => r.student_no));
-        absent.push({ day: d, names: members.results.filter((m) => !came.has(m.student_no)).map((m) => `${m.name}（${m.student_no}）`) });
+        // 那天晚自习结束时还没注册的人不算缺勤
+        const endsAt = eveningState(rule, cnTime(d, "12:00")).endsAt;
+        const missing = members.results.filter((m) => m.created_at <= endsAt && !came.has(m.student_no)).map((m) => ({ ...m, studentNo: m.student_no }));
+        const split = splitAbsent(d, missing, leaves);
+        for (const m of split.onLeave) {
+          const p = people.get(m.student_no);
+          if (p) p.leave += 1;
+        }
+        absent.push({ day: d, names: split.absent.map(label), leave: split.onLeave.map(label) });
       }
     }
     return json({ from, to, kind: kind ?? null, rule: { days: rule.days, window: rule.window }, records, people: [...people.values()], absent });

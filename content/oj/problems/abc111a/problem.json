@@ -1,0 +1,85 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc111a",
+  "title": "AtCoder Beginner Contest 999",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc111/tasks/abc111_a",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n某位OIer在练习写字，但是他不小心把1和9写反了，也就是说他把1写成了9,9写成了1。现在请你帮他改过来。\n\n### 输入格式\n\n输入他写的字$n$，只包含1和9。\n\n### 输出格式\n\n输出一行，是修正好的字。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n119\n\n输出：\n991\n```\n\n**样例 2**\n\n```text\n输入：\n999\n\n输出：\n111\n```\n\n### 说明/提示\n\n$111 \\le n \\le 999$\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "119",
+        "output": "991",
+        "hidden": false
+      },
+      {
+        "input": "999",
+        "output": "111",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 1024,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "Cat Snuke is learning to write characters. Today, he practiced writing digits `1` and `9`, but he did it the other way around.\n\nYou are given a $three-digit$ integer n written by Snuke. Print the integer obtained by replacing each digit `1` with `9` and each digit `9` with `1` in n.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nn\n\n### Output\n\nPrint the integer obtained by replacing each occurrence of `1` with `9` and each occurrence of `9` with `1` in n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n119\n\nOutput:\n991\n```\n\n**Example 2**\n\n```text\nInput:\n999\n\nOutput:\n111\n```\n\n### Note\n\n* $111 \\leq n \\leq 999$\n* n is an integer consisting of digits `1` and `9`.\n"
+}

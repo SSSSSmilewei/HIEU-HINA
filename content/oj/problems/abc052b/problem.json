@@ -1,0 +1,285 @@
+{
+  "format": "hiana-problem@1",
+  "id": "abc052b",
+  "title": "Increment Decrement",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://atcoder.jp/contests/abc052/tasks/abc052_b",
+  "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n你有一个整数 $x$。最初，$x=0$。\n\n你得到一个长度为 $N$ 的字符串 $S$，你需要用它进行 $N$ 次操作。在第 $i$ 次操作时，如果 $S_i=$`I`，则将 $x$ 的值加 $1$；如果 $S_i=$`D`，则将 $x$ 的值减 $1$。\n\n请输出在操作过程中（包括第 $1$ 次操作前和第 $N$ 次操作后）$x$ 可能取得的最大值。\n\n### 输入格式\n\n输入以以下格式从标准输入读入。\n\n> $N$ $S$\n\n### 输出格式\n\n请输出在操作过程中整数 $x$ 可能取得的最大值。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n5\nIIDID\n\n输出：\n2\n```\n\n**样例 2**\n\n```text\n输入：\n7\nDDIDDII\n\n输出：\n0\n```\n\n### 说明/提示\n\n### 限制条件\n\n- $1 \\leq N \\leq 100$\n- $|S| = N$\n- $S$ 只包含 `I` 和 `D` 两种字符\n\n### 样例解释 1\n\n每次操作后 $x$ 的值分别为 $1$、$2$、$1$、$2$、$1$，因此最大值为 $2$。\n\n### 样例解释 2\n\n在初始状态 $x=0$ 时，$x$ 就已经取得最大值，因此输出 $0$。\n\n由 ChatGPT 4.1 翻译\n",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "5\nIIDID",
+        "output": "2",
+        "hidden": false
+      },
+      {
+        "input": "7\nDDIDDII",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [],
+  "statementEn": "You have an integer variable x. Initially, $x=0$.\n\nSome person gave you a string S of length N, and using the string you performed the following operation N times. In the $i-th$ operation, you incremented the value of x by 1 if $S_i=$`I`, and decremented the value of x by 1 if $S_i=$`D`.\n\nFind the maximum value taken by x during the $operations (including$ before the first operation, and after the last $operation)$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\nS\n\n### Output\n\nPrint the maximum value taken by x during the operations.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\nIIDID\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n7\nDDIDDII\n\nOutput:\n0\n```\n\n### Note\n\n### Constraints\n\n* 1≤N≤100\n* |S|=N\n* No characters except `I` and `D` occur in S.\n"
+}

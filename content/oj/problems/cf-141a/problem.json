@@ -1,0 +1,350 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-141a",
+  "title": "Amusing Joke",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/141/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 800,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n新年假期结束了。圣诞老人和他的同事们终于可以休息一下并招待客人了。当两位“新年与圣诞老人”见面时，他们的助手会用纸板剪出客人名字和主人的名字的所有字母，以示纪念。然后，他们会把这些字母挂在正门上方。\n\n一天晚上，当所有人都上床睡觉后，有人把这些人的名字中的全部字母都拿走了。后来，他可能把这些字母打乱后堆在门口。\n\n第二天早晨，没有人能找出造成混乱的罪魁祸首。但每个人都想知道，能否通过门口堆放的字母，还原出主人和客人的名字？换句话说，我们需要验证是否所有字母都恰好可用，不多也不少，无需再剪新的字母。\n\n请帮助“新年与圣诞老人”及朋友们解决这个问题。给出了前一夜挂在门上的两串名字和第二天早上在门口发现的一堆字母。\n\n### 输入格式\n\n输入文件共三行：\n第一行是客人的名字，\n第二行是主人的名字，\n第三行是早上在门口发现的一堆字母。\n所有行均为非空，且只包含大写拉丁字母。每行长度不超过 $100$。\n\n### 输出格式\n\n如果这堆字母可以重排列成“新年与圣诞老人”们的名字，请输出\"YES\"（不含引号），否则输出\"NO\"（不含引号）。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nSANTACLAUS\nDEDMOROZ\nSANTAMOROZDEDCLAUS\n\n输出：\nYES\n```\n\n**样例 2**\n\n```text\n输入：\nPAPAINOEL\nJOULUPUKKI\nJOULNAPAOILELUPUKKI\n\n输出：\nNO\n```\n\n**样例 3**\n\n```text\n输入：\nBABBONATALE\nFATHERCHRISTMAS\nBABCHRISTMASBONATALLEFATHER\n\n输出：\nNO\n```\n\n### 说明/提示\n\n在第一个样例中，最后一行中的字母恰好可以拼出两个人的名字，且不会剩余多余的字母。\n\n在第二个样例中，字母堆中缺少了字母 \"P\"，同时多了一个 \"L\"。\n\n在第三个样例中，字母\"L\"是多余的。\n\n由 ChatGPT 5 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "SANTACLAUS\nDEDMOROZ\nSANTAMOROZDEDCLAUS",
+        "output": "YES",
+        "hidden": false
+      },
+      {
+        "input": "PAPAINOEL\nJOULUPUKKI\nJOULNAPAOILELUPUKKI",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "BABBONATALE\nFATHERCHRISTMAS\nBABCHRISTMASBONATALLEFATHER",
+        "output": "NO",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 2000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "implementation",
+    "sortings",
+    "strings"
+  ],
+  "statementEn": "So, the New Year holidays are over. Santa Claus and his colleagues can take a rest and have guests at last. When two \"New Year and Christmas Men\" meet, thear assistants cut out of cardboard the letters from the guest's name and the host's name in honor of this event. Then the hung the letters above the main entrance. One night, when everyone went to bed, someone took all the letters of our characters' names. Then he may have shuffled the letters and put them in one pile in front of the door.\n\nThe next morning it was impossible to find the culprit who had made the disorder. But everybody wondered whether it is possible to restore the names of the host and his guests from the letters lying at the door? That is, we need to verify that there are no extra letters, and that nobody will need to cut more letters.\n\nHelp the \"New Year and Christmas Men\" and their friends to cope with this problem. You are given both inscriptions that hung over the front door the previous night, and a pile of letters that were found at the front door next morning.\n\n### Input\n\nThe input file consists of three lines: the first line contains the guest's name, the second line contains the name of the residence host and the third line contains letters in a pile that were found at the door in the morning. All lines are not empty and contain only uppercase Latin letters. The length of each line does not exceed 100.\n\n### Output\n\nPrint \"YES\" without the quotes, if the letters in the pile could be permuted to make the names of the \"New Year and Christmas Men\". Otherwise, print \"NO\" without the quotes.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nSANTACLAUS\nDEDMOROZ\nSANTAMOROZDEDCLAUS\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\nPAPAINOEL\nJOULUPUKKI\nJOULNAPAOILELUPUKKI\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\nBABBONATALE\nFATHERCHRISTMAS\nBABCHRISTMASBONATALLEFATHER\n\nOutput:\nNO\n```\n\n### Note\n\nIn the first sample the letters written in the last line can be used to write the names and there won't be any extra letters left.\n\nIn the second sample letter \"P\" is missing from the pile and there's an extra letter \"L\".\n\nIn the third sample there's an extra letter \"L\".\n"
+}

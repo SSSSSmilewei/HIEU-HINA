@@ -1,0 +1,184 @@
+{
+  "format": "hiana-problem@1",
+  "id": "cf-1182a",
+  "title": "Filling Shapes",
+  "kind": "io",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python",
+    "rust",
+    "go",
+    "typescript",
+    "lua",
+    "ruby",
+    "php",
+    "pascal",
+    "fortran",
+    "haskell",
+    "nasm",
+    "ocaml",
+    "perl",
+    "bash"
+  ],
+  "difficulty": "easy",
+  "source": "https://codeforces.com/contest/1182/problem/A",
+  "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
+  "rating": 1000,
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\n给定一个整数 $n$，请你计算有多少种方式可以用下图所示的形状填满所有 $3 \\times n$ 的格子。填满后不允许有空格。形状之间不能重叠。\n\n![](/oj/assets/cf-1182a/8e4f9ee711b4.png)  \n上图描述了 $n = 4$ 时的情况。左侧是形状，右侧是 $3 \\times n$ 的格子。\n\n### 输入格式\n\n输入仅一行，包含一个整数 $n$（$1 \\le n \\le 60$），表示长度。\n\n### 输出格式\n\n输出填满的方案数。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4\n\n输出：\n4\n```\n\n**样例 2**\n\n```text\n输入：\n1\n\n输出：\n0\n```\n\n### 说明/提示\n\n在第一个样例中，有 $4$ 种填充方式。\n\n在第二个样例中，无法用该形状填满 $3 \\times 1$ 的格子。\n\n由 ChatGPT 4.1 翻译",
+  "editable": [
+    "Main.java",
+    "main.asm",
+    "main.c",
+    "main.cpp",
+    "main.f90",
+    "main.go",
+    "main.hs",
+    "main.lua",
+    "main.ml",
+    "main.pas",
+    "main.php",
+    "main.pl",
+    "main.py",
+    "main.rb",
+    "main.rs",
+    "main.sh",
+    "main.ts"
+  ],
+  "tests": {
+    "kind": "io",
+    "cases": [
+      {
+        "input": "4",
+        "output": "4",
+        "hidden": false
+      },
+      {
+        "input": "1",
+        "output": "0",
+        "hidden": false
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      },
+      {
+        "input": "",
+        "output": "",
+        "hidden": true
+      }
+    ],
+    "compare": "exact"
+  },
+  "timeMs": 1000,
+  "memoryMb": 256,
+  "knowledge": [],
+  "hints": [],
+  "tags": [
+    "dp",
+    "math"
+  ],
+  "statementEn": "You have a given integer $n$. Find the number of ways to fill all $3 \\times n$ tiles with the shape described in the picture below. Upon filling, no empty spaces are allowed. Shapes cannot overlap.\n\nThis picture describes when $n = 4$. The left one is the shape and the right one is $3 \\times n$ tiles.\n\n### Input\n\nThe only line contains one integer $n$ ($1 \\le n \\le 60$) — the length.\n\n### Output\n\nPrint the number of ways to fill.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n1\n\nOutput:\n0\n```\n\n### Note\n\nIn the first example, there are $4$ possible cases of filling.\n\nIn the second example, you cannot fill the shapes in $3 \\times 1$ tiles.\n"
+}

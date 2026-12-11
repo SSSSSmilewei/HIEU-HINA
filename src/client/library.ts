@@ -1,4 +1,4 @@
-import { type CourseMeta, pagePath } from "../shared/courses";
+import { type CourseMeta, pageEnPath, pagePath } from "../shared/courses";
 import { light } from "../shared/light";
 import type { CoursePackage, Item, Practice } from "../shared/package";
 
@@ -168,6 +168,33 @@ export function loadPage(slug: string, pkg: CoursePackage, pageId: string): Prom
     });
     p.catch(() => pageCache.delete(url));
     pageCache.set(url, p);
+  }
+  return p;
+}
+
+/** 一页英文原文（Markdown）：包里有 bodyEn 就用；hasEn 时取仓库里的 <pageId>.en.md，否则返回 null */
+const pageEnCache = new Map<string, Promise<string | null>>();
+
+export function loadPageEn(slug: string, pkg: CoursePackage, pageId: string): Promise<string | null> {
+  let hasEn = false;
+  for (const m of pkg.modules)
+    for (const it of m.items)
+      for (const p of it.pages) {
+        if (p.id === pageId) {
+          if (p.bodyEn !== undefined) return Promise.resolve(p.bodyEn);
+          hasEn = !!p.hasEn;
+        }
+      }
+  if (!hasEn) return Promise.resolve(null);
+  const url = pageEnPath(slug, pageId);
+  let p = pageEnCache.get(url);
+  if (!p) {
+    p = fetch(url).then((r) => {
+      if (!r.ok || (r.headers.get("content-type") ?? "").includes("html")) return null;
+      return r.text();
+    });
+    p.catch(() => pageEnCache.delete(url));
+    pageEnCache.set(url, p);
   }
   return p;
 }

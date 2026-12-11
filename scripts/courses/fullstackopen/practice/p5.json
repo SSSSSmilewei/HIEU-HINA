@@ -1,0 +1,42 @@
+{
+  "fso-5a": [
+    {
+      "id": "fso-p5a-1",
+      "type": "text",
+      "prompt": "官方正文「Saving the token to the browser's local storage」一节。浏览器里跨页面保存登录令牌（token）常用的这个 API 叫什么？",
+      "answer": ["localStorage", "local storage"],
+      "explain": "localStorage 以键值对形式把数据存在浏览器里，页面刷新甚至关掉浏览器后仍在，所以登录令牌常存在这里。",
+      "origin": "official"
+    }
+  ],
+  "fso-5c": [
+    {
+      "id": "fso-p5c-1",
+      "type": "choice",
+      "prompt": "官方正文讲 React Testing Library 的查询函数。找不到元素时，queryBy* 和 getBy* 的行为差别是？",
+      "options": [
+        "两个都抛异常",
+        "两个都返回 null",
+        "queryBy* 返回 null，getBy* 抛异常",
+        "getBy* 返回 null，queryBy* 抛异常"
+      ],
+      "answer": 2,
+      "explain": "getBy* 找不到就报错（适合断言「必须存在」），queryBy* 找不到返回 null（适合断言「不该出现」）。",
+      "origin": "official"
+    },
+    {
+      "id": "fso-p5c-2",
+      "type": "choice",
+      "prompt": "这一部分从组件测试讲到 Playwright。端到端（E2E）测试和单元测试最大的差别是？",
+      "options": [
+        "E2E 只能测一个函数",
+        "E2E 借助真实浏览器操作整个应用，从用户视角验证完整流程",
+        "E2E 只能跑在后端",
+        "E2E 不需要任何测试环境"
+      ],
+      "answer": 1,
+      "explain": "E2E 测试像真实用户一样点按钮、填表单、看结果，覆盖前端到后端到数据库的整条链路，代价是更慢、更脆。",
+      "origin": "review"
+    }
+  ]
+}

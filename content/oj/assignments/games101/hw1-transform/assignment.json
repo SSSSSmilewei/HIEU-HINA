@@ -1,0 +1,189 @@
+{
+ "format": "hiana-assignment@1",
+ "course": "games101",
+ "id": "hw1-transform",
+ "title": "作业 1：旋转矩阵与透视投影（对应官方作业 0、1）",
+ "semester": "sp20",
+ "language": "zh",
+ "source": "http://games-cn.org/forums/topic/allhw/",
+ "license": "题目改编自闫令琪 GAMES101 官方作业 0、作业 1（games-cn.org，课程 © 闫令琪与 GAMES 课程组）；站内判题改造（去图形界面、纯数学化） 海纳协会。仅供本校师生内部非商业学习交流使用。",
+ "item": "hw1",
+ "repoDir": "hw/hw1",
+ "intro": "对应官方作业 0（环境搭建）与作业 1（旋转与投影）：三维旋转矩阵、罗德里格斯旋转公式、视图变换与透视投影。官方作业要搭 OpenGL 环境渲染三角形；站内把 `get_model_matrix`、`get_rotation_matrix`、`get_view_matrix`、`get_projection_matrix` 的核心数学抽成三道纯数学题，C++ 真机判题，不需要任何图形库。\n\n官方完整作业（含光栅化显示、交互控制）见[官方作业总帖](http://games-cn.org/forums/topic/allhw/)与讲义条目里的官方幻灯片。判题按 $10^{-4}$ 容差比较浮点数。",
+ "problems": [
+  {
+   "id": "rotate-3d",
+   "title": "第 1 题：绕坐标轴的三维旋转矩阵",
+   "titleEn": "Task 1: 3D Rotation about the Coordinate Axes",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "easy",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现绕三根坐标轴的旋转矩阵（讲义第 3 讲；官方作业 1 的 `get_model_matrix`/`get_rotation_matrix`）。右手系，角度以**度**给出，绕轴**逆时针**（从轴正方向看向原点）。三个矩阵：\n\n$$R_x(\\alpha) = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & \\cos\\alpha & -\\sin\\alpha \\\\ 0 & \\sin\\alpha & \\cos\\alpha \\end{pmatrix}, \\quad R_y(\\alpha) = \\begin{pmatrix} \\cos\\alpha & 0 & \\sin\\alpha \\\\ 0 & 1 & 0 \\\\ -\\sin\\alpha & 0 & \\cos\\alpha \\end{pmatrix}, \\quad R_z(\\alpha) = \\begin{pmatrix} \\cos\\alpha & -\\sin\\alpha & 0 \\\\ \\sin\\alpha & \\cos\\alpha & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$$\n\n**输入**：第 1 行一个整数 $M$（查询数）；接下来 $M$ 行，每行：轴（`x`、`y` 或 `z`）、角度（度）、点的坐标 $p_x\\ p_y\\ p_z$。\n\n**输出**：$M$ 行，每行旋转后的点坐标（3 个浮点数，4 位小数）。",
+   "statementEn": "Implement rotations about the three coordinate axes (Lecture 3; the `get_model_matrix`/`get_rotation_matrix` of the official Assignment 1). Right-handed system, angles in **degrees**, counterclockwise when looking from the positive axis toward the origin. The three matrices:\n\n$$R_x(\\alpha) = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & \\cos\\alpha & -\\sin\\alpha \\\\ 0 & \\sin\\alpha & \\cos\\alpha \\end{pmatrix}, \\quad R_y(\\alpha) = \\begin{pmatrix} \\cos\\alpha & 0 & \\sin\\alpha \\\\ 0 & 1 & 0 \\\\ -\\sin\\alpha & 0 & \\cos\\alpha \\end{pmatrix}, \\quad R_z(\\alpha) = \\begin{pmatrix} \\cos\\alpha & -\\sin\\alpha & 0 \\\\ \\sin\\alpha & \\cos\\alpha & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$$\n\n**Input**: line 1 an integer $M$ (number of queries); then $M$ lines, each: the axis (`x`, `y`, or `z`), the angle in degrees, and the point $p_x\\ p_y\\ p_z$.\n\n**Output**: $M$ lines, each the rotated point (3 floats, 4 decimals).",
+   "editable": [
+    "rotate-3d.cpp"
+   ],
+   "focus": {
+    "file": "rotate-3d.cpp",
+    "symbol": "rotate_axis"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "6\nx 90.00 1.00 2.00 3.00\ny 90.00 1.00 2.00 3.00\nz 45.00 2.00 0.00 0.00\nx 30.00 0.00 1.00 0.00\ny 60.00 0.00 0.00 2.00\nz 180.00 1.50 -2.50 4.00\n",
+      "output": "1.0000 -3.0000 2.0000\n3.0000 2.0000 -1.0000\n1.4142 1.4142 0.0000\n0.0000 0.8660 0.5000\n1.7321 0.0000 1.0000\n-1.5000 2.5000 4.0000\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "把度换成弧度（× π / 180）再算 sin/cos；三个矩阵分别对应三个 if 分支。",
+    "注意 Ry 的 sin 符号和另外两个不同（右手系里 x×y = z、y×z = x、z×x = y 的循环在 y 轴断开）——这是最容易错的地方。",
+    "输出只有一行三个数：矩阵乘列向量 (px, py, pz)ᵀ，逐分量乘加即可。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：变换（讲义）",
+     "href": "/courses/games101/learn/lec03"
+    }
+   ],
+   "tags": [
+    "旋转矩阵",
+    "变换"
+   ]
+  },
+  {
+   "id": "rodrigues",
+   "title": "第 2 题：罗德里格斯旋转公式",
+   "titleEn": "Task 2: Rodrigues' Rotation Formula",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "medium",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现绕**任意轴**的旋转（讲义第 3 讲；官方作业 1 的选做 `get_rotation_matrix`）。轴是过原点、方向为向量 $\\vec{a}$（长度任意，先单位化为 $\\vec{n}$）的直线；点 $\\vec{p}$ 绕它旋转角 $\\alpha$（度）后的位置由**罗德里格斯旋转公式**给出：\n\n$$R(\\vec{n}, \\alpha)\\,\\vec{p} = \\vec{p}\\cos\\alpha + (\\vec{n} \\times \\vec{p})\\sin\\alpha + \\vec{n}\\,(\\vec{n} \\cdot \\vec{p})(1 - \\cos\\alpha)$$\n\n**输入**：第 1 行一个整数 $M$；接下来 $M$ 行，每行：轴向量 $a_x\\ a_y\\ a_z$、角度（度）、点 $p_x\\ p_y\\ p_z$。\n\n**输出**：$M$ 行，每行旋转后的点（3 个浮点数，4 位小数）。",
+   "statementEn": "Implement rotation about an **arbitrary axis** (Lecture 3; the optional `get_rotation_matrix` of the official Assignment 1). The axis passes through the origin with direction vector $\\vec{a}$ (any length; normalize it to $\\vec{n}$); rotating point $\\vec{p}$ about it by angle $\\alpha$ (degrees) follows **Rodrigues' rotation formula**:\n\n$$R(\\vec{n}, \\alpha)\\,\\vec{p} = \\vec{p}\\cos\\alpha + (\\vec{n} \\times \\vec{p})\\sin\\alpha + \\vec{n}\\,(\\vec{n} \\cdot \\vec{p})(1 - \\cos\\alpha)$$\n\n**Input**: line 1 an integer $M$; then $M$ lines, each: the axis vector $a_x\\ a_y\\ a_z$, the angle in degrees, and the point $p_x\\ p_y\\ p_z$.\n\n**Output**: $M$ lines, each the rotated point (3 floats, 4 decimals).",
+   "editable": [
+    "rodrigues.cpp"
+   ],
+   "focus": {
+    "file": "rodrigues.cpp",
+    "symbol": "rodrigues"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4\n0.00 0.00 1.00 90.00 1.00 0.00 0.00\n1.00 0.00 0.00 90.00 0.00 1.00 0.00\n1.00 1.00 0.00 120.00 1.00 0.00 0.00\n2.00 0.00 0.00 45.00 0.00 2.00 2.00\n",
+      "output": "0.0000 1.0000 0.0000\n0.0000 0.0000 1.0000\n0.2500 0.7500 -0.6124\n0.0000 0.0000 2.8284\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "先单位化轴向量：n = a / |a|；叉积、点积各写一个小函数。",
+    "公式三项各自算清楚：p·cos α、(n×p)·sin α、n·(n·p)·(1-cos α)，最后逐分量相加。",
+    "自查：轴取 (0,0,1) 时结果应与 Rz 完全一致；轴取 (1,0,0) 与 Rx 一致。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 3 讲：变换（讲义）",
+     "href": "/courses/games101/learn/lec03"
+    }
+   ],
+   "tags": [
+    "罗德里格斯",
+    "旋转矩阵"
+   ]
+  },
+  {
+   "id": "mvp-projection",
+   "title": "第 3 题：视图变换与透视投影",
+   "titleEn": "Task 3: View Transform and Perspective Projection",
+   "kind": "function",
+   "languages": [
+    "cpp"
+   ],
+   "difficulty": "hard",
+   "timeMs": 2000,
+   "memoryMb": 256,
+   "statement": "实现完整的 **模型-视图-投影** 链路（讲义第 4 讲；官方作业 1 的 `get_view_matrix` 与 `get_projection_matrix`）。给定相机与一点 $p$，输出投影到规范立方体（NDC）后的坐标（已除以 $w$）。\n\n**约定与公式**（与官方框架一致，全部按此判题）：\n\n1. **视图变换** $M_{\\text{view}}$：记 $\\hat{g} = g/|g|$（观察方向）、$\\hat{t}' = t/|t|$（up），$\\hat{r} = \\mathrm{normalize}(\\hat{g} \\times \\hat{t}')$（右向），再正交化 $\\hat{u} = \\hat{r} \\times \\hat{g}$（真正的 up）。相机放到 $e$、看向 $-z$ 后：\n\n$$M_{\\text{view}} = \\begin{pmatrix} \\hat{r}^\\top & -\\hat{r}\\cdot\\vec{e} \\\\ \\hat{u}^\\top & -\\hat{u}\\cdot\\vec{e} \\\\ -\\hat{g}^\\top & \\hat{g}\\cdot\\vec{e} \\\\ 0 & 1 \\end{pmatrix}$$\n\n2. **透视投影** $M_{\\text{persp}} = M_{\\text{ortho}} \\cdot M_{\\text{p2o}}$。记 $N = -z_{\\text{near}}$、$F = -z_{\\text{far}}$（近平面在相机空间的 $z = -z_{\\text{near}}$）：\n\n$$M_{\\text{p2o}} = \\begin{pmatrix} N & 0 & 0 & 0 \\\\ 0 & N & 0 & 0 \\\\ 0 & 0 & N+F & -NF \\\\ 0 & 0 & 1 & 0 \\end{pmatrix}$$\n\n视锥对称：$t_{\\text{top}} = \\tan(\\text{fovY}/2) \\cdot z_{\\text{near}}$、$r_{\\text{right}} = \\text{aspect} \\cdot t_{\\text{top}}$，压扁后的盒子是 $[-r, r] \\times [-t, t] \\times [F, N]$：\n\n$$M_{\\text{ortho}} = \\begin{pmatrix} 1/r_{\\text{right}} & 0 & 0 & 0 \\\\ 0 & 1/t_{\\text{top}} & 0 & 0 \\\\ 0 & 0 & \\dfrac{2}{N-F} & -\\dfrac{N+F}{N-F} \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$\n\n3. 变换点：$q = M_{\\text{persp}}\\, M_{\\text{view}}\\, (p_x, p_y, p_z, 1)^\\top$，输出 $(q_x/q_w,\\ q_y/q_w,\\ q_z/q_w)$。\n\n**自查**：近平面中心的点应映射到 $(0, 0, 1)$，远平面中心映射到 $(0, 0, -1)$。\n\n**输入**：第 1 行一个整数 $M$；接下来 $M$ 行，每行 13 个数：$e_x\\ e_y\\ e_z$（相机位置）、$g_x\\ g_y\\ g_z$（观察方向，长度任意）、$t_x\\ t_y\\ t_z$（up，长度任意）、`fovY`（度）、`aspect`、`zNear`、`zFar`（正数距离）、最后是点 $p_x\\ p_y\\ p_z$。\n\n**输出**：$M$ 行，每行 3 个浮点数（4 位小数）。",
+   "statementEn": "Implement the full **model-view-projection** chain (Lecture 4; `get_view_matrix` and `get_projection_matrix` of the official Assignment 1). Given a camera and a point $p$, output the projected NDC coordinates (after dividing by $w$).\n\n**Conventions and formulas** (matching the official framework exactly):\n\n1. **View transform** $M_{\\text{view}}$: with $\\hat{g} = g/|g|$ (gaze), $\\hat{t}' = t/|t|$ (up), $\\hat{r} = \\mathrm{normalize}(\\hat{g} \\times \\hat{t}')$ (right), and the re-orthogonalized $\\hat{u} = \\hat{r} \\times \\hat{g}$ (true up), the camera moves to $e$ looking down $-z$:\n\n$$M_{\\text{view}} = \\begin{pmatrix} \\hat{r}^\\top & -\\hat{r}\\cdot\\vec{e} \\\\ \\hat{u}^\\top & -\\hat{u}\\cdot\\vec{e} \\\\ -\\hat{g}^\\top & \\hat{g}\\cdot\\vec{e} \\\\ 0 & 1 \\end{pmatrix}$$\n\n2. **Perspective projection** $M_{\\text{persp}} = M_{\\text{ortho}} \\cdot M_{\\text{p2o}}$. With $N = -z_{\\text{near}}$ and $F = -z_{\\text{far}}$ (the near plane sits at camera-space $z = -z_{\\text{near}}$):\n\n$$M_{\\text{p2o}} = \\begin{pmatrix} N & 0 & 0 & 0 \\\\ 0 & N & 0 & 0 \\\\ 0 & 0 & N+F & -NF \\\\ 0 & 0 & 1 & 0 \\end{pmatrix}$$\n\nThe frustum is symmetric: $t_{\\text{top}} = \\tan(\\text{fovY}/2) \\cdot z_{\\text{near}}$, $r_{\\text{right}} = \\text{aspect} \\cdot t_{\\text{top}}$, and the squeezed box is $[-r, r] \\times [-t, t] \\times [F, N]$:\n\n$$M_{\\text{ortho}} = \\begin{pmatrix} 1/r_{\\text{right}} & 0 & 0 & 0 \\\\ 0 & 1/t_{\\text{top}} & 0 & 0 \\\\ 0 & 0 & \\dfrac{2}{N-F} & -\\dfrac{N+F}{N-F} \\\\ 0 & 0 & 0 & 1 \\end{pmatrix}$$\n\n3. Transform the point: $q = M_{\\text{persp}}\\, M_{\\text{view}}\\, (p_x, p_y, p_z, 1)^\\top$ and output $(q_x/q_w,\\ q_y/q_w,\\ q_z/q_w)$.\n\n**Sanity check**: a point at the center of the near plane should land at $(0, 0, 1)$, and the far-plane center at $(0, 0, -1)$.\n\n**Input**: line 1 an integer $M$; then $M$ lines of 13 numbers each: $e_x\\ e_y\\ e_z$ (eye), $g_x\\ g_y\\ g_z$ (gaze, any length), $t_x\\ t_y\\ t_z$ (up, any length), `fovY` (degrees), `aspect`, `zNear`, `zFar` (positive distances), and the point $p_x\\ p_y\\ p_z$.\n\n**Output**: $M$ lines of 3 floats (4 decimals).",
+   "editable": [
+    "mvp-projection.cpp"
+   ],
+   "focus": {
+    "file": "mvp-projection.cpp",
+    "symbol": "view_matrix"
+   },
+   "tests": {
+    "kind": "io",
+    "cases": [
+     {
+      "input": "4\n0.00 0.00 5.00 0.00 0.00 -1.00 0.00 1.00 0.00 90.00 1.00 0.10 50.00 0.00 0.00 -2.50\n0.00 0.00 5.00 0.00 0.00 -1.00 0.00 1.00 0.00 90.00 1.00 0.10 50.00 1.00 1.00 -0.20\n0.00 0.00 5.00 0.00 0.00 -1.00 0.00 1.00 0.00 90.00 1.00 0.10 50.00 0.00 0.00 -25.00\n1.00 2.00 3.00 -1.00 -2.00 -3.00 0.00 1.00 0.00 45.00 1.78 0.50 100.00 0.00 0.00 0.00\n",
+      "output": "-0.0000 -0.0000 -0.9773\n0.1923 0.1923 -0.9655\n-0.0000 -0.0000 -0.9973\n-0.0000 -0.0000 -0.7414\n",
+      "hidden": false
+     },
+     {
+      "input": "",
+      "output": "",
+      "hidden": true
+     }
+    ],
+    "compare": "exact",
+    "checker": {
+     "kind": "float",
+     "epsilon": 0.0001
+    }
+   },
+   "hints": [
+    "老老实实写 4×4 矩阵结构体 + 乘法函数；两个矩阵函数各自返回 M4，main 里乘起来。",
+    "视图矩阵的旋转块是正交矩阵的转置（r、u、-g 各占一行），平移块是 -r·e 等——对照题面抄进代码。",
+    "透视投影分两步：先写 M_p2o（注意第四行是 (0,0,1,0)，除以 w 的伏笔），再写 M_ortho；最后一定别忘了除以 q.w。"
+   ],
+   "knowledge": [
+    {
+     "label": "第 4 讲：变换：模型、视图与投影（讲义）",
+     "href": "/courses/games101/learn/lec04"
+    }
+   ],
+   "tags": [
+    "MVP",
+    "透视投影",
+    "视图变换"
+   ]
+  }
+ ]
+}

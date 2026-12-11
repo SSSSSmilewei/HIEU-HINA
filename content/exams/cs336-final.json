@@ -1,0 +1,360 @@
+{
+ "format": "hiana-exam@1",
+ "id": "cs336-final",
+ "course": "cs336",
+ "item": "exam-final",
+ "title": "结课考核（覆盖 CS336 第 1–17 讲核心考点）",
+ "source": "Stanford CS336 Language Modeling from Scratch（2026 春，官方讲座与作业改编）",
+ "license": "题目为海纳协会依据斯坦福 CS336 官方讲座内容改编（stanford-cs336，MIT 许可）；仅协会内部学习交流使用。",
+ "minutes": 75,
+ "pass": 0.7,
+ "certificate": false,
+ "intro": "范围：分词与算力核算、Transformer 架构与 MoE、GPU 与 FlashAttention、并行训练、缩放定律、推理与 KV 缓存、评估与数据工程、SFT/RLHF/RLVR 与 GRPO——对应讲义 1–17 与站内作业 1–5。\n\n- 限时 75 分钟，点「开始」后计时，到时自动交卷；作答自动保存。\n- 可以看讲义和自己的笔记，**不能**用 AI，也不要和别人讨论；测验进行中作业台的 AI 助教会停用。\n- 数值题算出准确值（按题目要求保留位数）；填空题忽略首尾空白。交卷后能看到每题得分、答案和讲解，可以重考，成绩取最好的一次。",
+ "sections": [
+  {
+   "title": "第 1 大题：分词与资源核算（20 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "text",
+     "points": 4,
+     "prompt": "官方作业 1 的字节级 BPE 初始词表有 256 个字节值。训练时再学 50 个合并，最终词表大小是多少？",
+     "accept": [
+      "306"
+     ],
+     "explain": "每个合并给词表加一个新符号：256 + 50 = 306（特殊符号另计）。这是官方作业 1 的直接考点。"
+    },
+    {
+     "id": "q2",
+     "type": "choice",
+     "points": 5,
+     "prompt": "参数量 $N = 1.5\\times 10^9$ 的模型训练 $D = 2\\times 10^9$ 个 token，总训练 FLOPs $\\approx 6ND$ 是多少？",
+     "choices": [
+      "$1.8\\times 10^{19}$",
+      "$9\\times 10^{18}$",
+      "$1.8\\times 10^{18}$",
+      "$3\\times 10^{19}$"
+     ],
+     "answer": 0,
+     "explain": "$6 \\times 1.5\\times 10^9 \\times 2\\times 10^9 = 1.8\\times 10^{19}$。6ND 是第 2 讲资源核算的出发点。"
+    },
+    {
+     "id": "q3",
+     "type": "text",
+     "points": 5,
+     "prompt": "一个 $13\\times 10^9$ 参数的模型，权重按 bf16（2 字节/参数）存放，仅权重就要多少 GiB 显存（保留 1 位小数）？",
+     "accept": [
+      "24.2",
+      "24.2 GiB"
+     ],
+     "explain": "$13\\times 10^9 \\times 2 / 2^{30} = 24.19$ GiB。经验速记：$10^9$ 参数 bf16 约 2 GiB。"
+    },
+    {
+     "id": "q4",
+     "type": "choice",
+     "points": 3,
+     "prompt": "反向传播的 FLOPs 大约是前向传播的几倍？",
+     "choices": [
+      "约 2 倍",
+      "约 1 倍",
+      "约 4 倍",
+      "取决于词表大小"
+     ],
+     "answer": 0,
+     "explain": "反向要算权重与输入两条链路，经验上约 2 倍前向，合计训练 $\\approx$ 前向 3 倍、即每 token 每参数 6 FLOPs。"
+    },
+    {
+     "id": "q5",
+     "type": "choice",
+     "points": 3,
+     "prompt": "「算术强度」的定义是？",
+     "choices": [
+      "每读写一字节显存所完成的 FLOPs 数",
+      "每秒浮点运算数",
+      "张量核心个数乘频率",
+      "显存带宽的倒数"
+     ],
+     "answer": 0,
+     "explain": "算术强度 = 计算量 / 访存量，决定算子在 roofline 上是计算受限还是带宽受限。"
+    }
+   ]
+  },
+  {
+   "title": "第 2 大题：架构与专家混合（20 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "q6",
+     "type": "choice",
+     "points": 4,
+     "prompt": "现代开源大模型（Llama、Qwen 等）的归一化层普遍采用什么组合？",
+     "choices": [
+      "Pre-Norm + RMSNorm",
+      "Post-Norm + LayerNorm",
+      "BatchNorm",
+      "不加归一化"
+     ],
+     "answer": 0,
+     "explain": "Pre-Norm 让残差主干梯度直通、深层训练稳定；RMSNorm 去掉均值与偏置项，更省算，效果不减。"
+    },
+    {
+     "id": "q7",
+     "type": "text",
+     "points": 4,
+     "prompt": "RMSNorm 公式 $\\mathrm{RMSNorm}(x) = x/\\sqrt{\\mathrm{mean}(x^2)+\\epsilon}$。向量 $x=(1,2,3)$（$g=1$）：分母里的 $\\sqrt{\\mathrm{mean}(x^2)}$ 等于多少（保留 4 位小数）？",
+     "accept": [
+      "2.1602",
+      "2.16"
+     ],
+     "explain": "$\\mathrm{mean}(x^2) = (1+4+9)/3 = 14/3 \\approx 4.6667$，开方 $\\approx 2.1602$。"
+    },
+    {
+     "id": "q8",
+     "type": "choice",
+     "points": 4,
+     "prompt": "RoPE 旋转位置编码最重要的性质是？",
+     "choices": [
+      "内积只依赖相对位置 $m-n$",
+      "把位置加进 embedding",
+      "让位置编码可训练",
+      "只对最后一层生效"
+     ],
+     "answer": 0,
+     "explain": "$\\langle R_m q, R_n k\\rangle$ 只含 $m-n$：注意力天然获得相对位置感知，且可对角度做插值外推。"
+    },
+    {
+     "id": "q9",
+     "type": "text",
+     "points": 4,
+     "prompt": "8 个等规模专家、Top-2 路由（忽略路由与共享参数）。总参数量 92B 的 MoE 模型推理一个 token 激活多少 B 参数？",
+     "accept": [
+      "23",
+      "23B"
+     ],
+     "explain": "每专家 $92/8 = 11.5$B，激活 2 个：$11.5\\times 2 = 23$B。总参数存知识、激活参数算算力。"
+    },
+    {
+     "id": "q10",
+     "type": "multi",
+     "points": 4,
+     "prompt": "关于 MoE（专家混合），下列说法正确的有哪些？",
+     "choices": [
+      "需要辅助负载均衡损失，否则路由会赢者通吃",
+      "每个 token 只激活一小部分专家，算力远小于总参数量",
+      "专家之间彼此串联、逐个处理同一个 token",
+      "推理一个 token 时所有专家都要各算一遍前向"
+     ],
+     "answers": [
+      0,
+      1
+     ],
+     "explain": "负载均衡损失防「赢者通吃」；稀疏激活正是 MoE 省算力的机制。后两个说法与 Top-k 稀疏路由矛盾。"
+    }
+   ]
+  },
+  {
+   "title": "第 3 大题：系统与并行（20 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "q11",
+     "type": "text",
+     "points": 4,
+     "prompt": "KV 缓存显存：batch=1，$L=24$ 层，每层 8 头、每头 $d_h=64$，序列长 1024，fp16 存 K、V。共多少 MiB？",
+     "accept": [
+      "48"
+     ],
+     "explain": "每 token 每层 $2\\times 8\\times 64$ 个元素 $\\times$ 2 字节 = 2048 B；全层 $\\times 24$ = 48 KB/token；$\\times 1024$ token = 48 MiB。"
+    },
+    {
+     "id": "q12",
+     "type": "multi",
+     "points": 4,
+     "prompt": "关于 FlashAttention，正确的说法有哪些？",
+     "choices": [
+      "把 softmax 分块在线计算，从不把 $T\\times T$ 注意力矩阵写回 HBM",
+      "计算结果是精确的，不是对注意力的近似",
+      "比标准注意力更省 FLOPs（渐近阶更低）",
+      "需要维护运行最大值与运行和两个统计量"
+     ],
+     "answers": [
+      0,
+      1,
+      3
+     ],
+     "explain": "FlashAttention 省的是显存与访存（IO），FLOPs 渐近阶不变；它靠 online softmax 的 $m$、$l$ 两个统计量保证精确。"
+    },
+    {
+     "id": "q13",
+     "type": "text",
+     "points": 4,
+     "prompt": "流水线并行：$p=4$ 个流水级、一个 batch 切成 $m=28$ 个 micro-batch。空泡占比 $\\dfrac{p-1}{m+p-1}$ 是百分之几（保留 2 位小数）？",
+     "accept": [
+      "9.68",
+      "9.68%",
+      "9.7"
+     ],
+     "explain": "$(4-1)/(28+4-1) = 3/31 = 9.68\\%$。加大 micro-batch 数能把空泡摊薄。"
+    },
+    {
+     "id": "q14",
+     "type": "choice",
+     "points": 4,
+     "prompt": "ZeRO 的三档里，把「优化器状态、梯度、参数」全都按卡分片的是哪一档？",
+     "choices": [
+      "ZeRO-3",
+      "ZeRO-1",
+      "ZeRO-2",
+      "ZeRO-0.5"
+     ],
+     "answer": 0,
+     "explain": "ZeRO-1 只分片优化器状态，ZeRO-2 加梯度，ZeRO-3 连参数一起分（FSDP 即这一档）。"
+    },
+    {
+     "id": "q15",
+     "type": "text",
+     "points": 4,
+     "prompt": "纯数据并行，8 卡，$10^9$ 参数、bf16（2 B/参数）。环形 all-reduce 一步要搬运的总字节数 $= \\dfrac{2(N-1)}{N}\\cdot P\\cdot p$，其中 $N=8$。合多少 GiB（保留 2 位小数）？",
+     "accept": [
+      "3.26",
+      "3.25"
+     ],
+     "explain": "$\\frac{2\\times 7}{8}\\times 2\\times 10^9 = 3.5\\times 10^9$ B $= 3.26$ GiB。all-reduce = reduce-scatter + all-gather 两趟。"
+    }
+   ]
+  },
+  {
+   "title": "第 4 大题：缩放定律与数据（20 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "q16",
+     "type": "text",
+     "points": 4,
+     "prompt": "按 Chinchilla 配比 $D = 20N$、$C = 6ND$。总算力 $C = 1.2\\times 10^{20}$ FLOPs 时的最优参数量 $N$ 是多少（写成 $a\\times 10^b$ 或纯数字）？",
+     "accept": [
+      "1e9",
+      "1×10^9",
+      "1*10^9",
+      "1000000000",
+      "1.0e9"
+     ],
+     "explain": "$C = 6rN^2 \\Rightarrow N = \\sqrt{C/(6r)} = \\sqrt{1.2\\times 10^{20}/120} = 10^9$。此时 $D = 2\\times 10^{10}$ token，恰好 20 token/参数。"
+    },
+    {
+     "id": "q17",
+     "type": "choice",
+     "points": 4,
+     "prompt": "Kaplan 2020 与 Chinchilla 2022 的关键分歧是？",
+     "choices": [
+      "Kaplan 主张优先扩模型（$N\\propto C^{0.73}$）；Chinchilla 证明参数与数据应同步扩（各 $\\propto C^{0.5}$）",
+      "两者结论一致",
+      "Kaplan 认为数据最重要",
+      "Chinchilla 推翻了幂律"
+     ],
+     "answer": 0,
+     "explain": "Kaplan 的学习率与数据配比没调到位，高估了「模型优先」；Chinchilla 拟合出 $\\approx$20 token/参数的算力最优配比。"
+    },
+    {
+     "id": "q18",
+     "type": "text",
+     "points": 4,
+     "prompt": "模型交叉熵损失为 3.2 nats/token，困惑度 $\\mathrm{PPL} = e^{L}$ 是多少（保留 2 位小数）？",
+     "accept": [
+      "24.53",
+      "24.5"
+     ],
+     "explain": "$e^{3.2} = 24.53$。困惑度把损失指数化成「每步等效候选词数」。"
+    },
+    {
+     "id": "q19",
+     "type": "choice",
+     "points": 4,
+     "prompt": "「逐字节相同的文档」与「改动过几个字的相似文档」分别用什么手段去重？",
+     "choices": [
+      "精确去重（哈希）；近似去重（MinHash + LSH）",
+      "都用精确去重",
+      "都用 MinHash",
+      "精确去重靠模型，近似去重靠人工"
+     ],
+     "answer": 0,
+     "explain": "哈希抓完全相同；MinHash 签名 + 局部敏感哈希按 Jaccard 相似度抓「近重复」。"
+    },
+    {
+     "id": "q20",
+     "type": "multi",
+     "points": 4,
+     "prompt": "下列哪些是 Gopher 式质量过滤的真实启发式规则？",
+     "choices": [
+      "文档词数落在合理区间",
+      "平均词长落在合理区间",
+      "重复行占比过高则剔除",
+      "按点赞数排序保留热门文档"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ],
+     "explain": "词数、平均词长、重复行占比都是经典规则；点赞数不在 Gopher 规则里（网页快照根本没有这个信号）。"
+    }
+   ]
+  },
+  {
+   "title": "第 5 大题：后训练与对齐（20 分）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "q21",
+     "type": "choice",
+     "points": 5,
+     "prompt": "SFT（监督微调）的损失只对哪些 token 求？",
+     "choices": [
+      "助手回答部分的 token（提示部分用损失掩码盖住）",
+      "全部 token",
+      "只对第一个 token",
+      "只对标点符号"
+     ],
+     "answer": 0,
+     "explain": "只教「怎么答」不教「背提示」，所以提示区 mask 掉、对 completion 求交叉熵。"
+    },
+    {
+     "id": "q22",
+     "type": "text",
+     "points": 5,
+     "prompt": "DPO 损失 $-\\log\\sigma\\left(\\beta\\left[(\\text{pol}_c-\\text{ref}_c)-(\\text{pol}_r-\\text{ref}_r)\\right]\\right)$。$\\beta=0.2$，四个 log 概率依次为 $-1.0,\\,-1.2,\\,-1.5,\\,-0.9$。损失是多少（保留 4 位小数）？",
+     "accept": [
+      "0.6163",
+      "0.616"
+     ],
+     "explain": "括号内 $= (0.2) - (-0.6) = 0.8$，乘 $\\beta$ 得 0.16；$-\\ln\\sigma(0.16) = 0.6163$。"
+    },
+    {
+     "id": "q23",
+     "type": "text",
+     "points": 5,
+     "prompt": "GRPO 组内 8 个采样的奖励 $[1,1,1,0,0,0,0,0]$。按「减组均值」计算第一个样本的优势是多少？",
+     "accept": [
+      "0.625"
+     ],
+     "explain": "组均值 $= 3/8 = 0.375$，首样本优势 $= 1 - 0.375 = 0.625$。组内归一化正是 GRPO 名字的由来。"
+    },
+    {
+     "id": "q24",
+     "type": "choice",
+     "points": 5,
+     "prompt": "GRPO 相对 PPO 的关键简化是？",
+     "choices": [
+      "去掉价值网络（critic），用同 prompt 一组采样的平均奖励当基线",
+      "去掉奖励信号",
+      "不需要策略网络",
+      "只用监督学习"
+     ],
+     "answer": 0,
+     "explain": "critic 又贵又难训；组内均值替代基线后省一半显存与计算，数学上仍是策略梯度。"
+    }
+   ]
+  }
+ ]
+}
