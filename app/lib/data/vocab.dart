@@ -201,3 +201,9 @@ void refreshVocab(WidgetRef ref) {
   ref.invalidate(vocabListProvider);
   ref.invalidate(vocabStatsProvider);
 }
+
+/// 同上，但不依赖界面：页面已经关掉（弹层收起、返回上一页）之后也能刷新
+void refreshVocabIn(ProviderContainer c) {
+  c.invalidate(vocabListProvider);
+  c.invalidate(vocabStatsProvider);
+}

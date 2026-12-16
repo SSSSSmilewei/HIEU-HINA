@@ -31,6 +31,7 @@ class HianaPage extends StatefulWidget {
     this.snackbar,
     this.overlays = const [],
     this.controller,
+    this.wrapList,
   });
 
   final String title;
@@ -49,6 +50,9 @@ class HianaPage extends StatefulWidget {
 
   /// 列表的滚动控制器（需要程序滚动时传，例如讲义定位到某一块）。
   final ScrollController? controller;
+
+  /// 给列表外面再包一层（讲义页用它套上整页的选择区，跨段选字）
+  final Widget Function(Widget list)? wrapList;
 
   @override
   State<HianaPage> createState() => _HianaPageState();
@@ -100,6 +104,7 @@ class _HianaPageState extends State<HianaPage> {
           physics: const AlwaysScrollableScrollPhysics(),
           children: widget.children,
         );
+        if (widget.wrapList != null) list = widget.wrapList!(list);
         if (widget.onRefresh != null) {
           list = MiuixPullToRefresh(
             isRefreshing: _refreshing,

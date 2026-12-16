@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_miuix/miuix.dart';
 
 import '../app/tokens.dart';
+import '../data/api_client.dart' show ApiException;
 import 'hx_icons.dart';
 
 /// 液态玻璃：背景模糊 + 半透明白 + 一圈亮边。只用在导航、标签栏和浮在内容上的控件。
@@ -161,10 +162,14 @@ class HxButton extends StatelessWidget {
     this.expand = false,
     this.enabled = true,
     this.busy = false,
+    this.hPad = 20,
   });
   final String text;
   final VoidCallback onTap;
   final HxButtonKind kind;
+
+  /// 左右内边距；几个按钮挤在一行（手机宽度）时调小
+  final double hPad;
   final HxIcon? icon;
   final double height;
   final bool expand;
@@ -200,12 +205,17 @@ class HxButton extends StatelessWidget {
             HxIconView(icon!, size: height >= 52 ? 22 : 19, color: fg),
             const SizedBox(width: 8),
           ],
-          Text(
-            text,
-            style: TextStyle(
-              color: fg,
-              fontSize: height >= 52 ? 17 : 15,
-              fontWeight: FontWeight.w600,
+          // 放不下时截断，别溢出
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: fg,
+                fontSize: height >= 52 ? 17 : 15,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -217,7 +227,7 @@ class HxButton extends StatelessWidget {
       semanticLabel: text,
       child: Container(
         height: height,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: hPad),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(height >= 52 ? 18 : 16),
@@ -617,6 +627,15 @@ class _SkeletonState extends State<Skeleton>
 }
 
 /// 出错了：说清楚原因，给一个重试。
+/// 给用户看的出错说明：接口错误直接是后端 / 网络层给的中文；其他（解析失败、没预料到的异常）用一句通用的，
+/// 不把「Exception: …」「DioException …」这类原文塞给用户。
+String friendlyError(Object e) {
+  if (e is ApiException) return e.message;
+  if (e is String) return e;
+  if (e is FormatException) return '服务器返回的内容看不懂，稍后再试';
+  return '出了点问题，稍后再试';
+}
+
 class ErrorCard extends StatelessWidget {
   const ErrorCard({super.key, required this.error, required this.onRetry});
   final Object error;
@@ -638,7 +657,7 @@ class ErrorCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text('$error', style: TextStyle(fontSize: 13, color: h.sub)),
+          Text(friendlyError(error), style: TextStyle(fontSize: 13, color: h.sub)),
           const SizedBox(height: 12),
           HxButton(
             '再试一次',

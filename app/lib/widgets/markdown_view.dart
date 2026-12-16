@@ -1,56 +1,16 @@
-import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:markdown/markdown.dart' as md;
 
 import '../app/tokens.dart';
-import '../data/dict.dart';
 import '../data/pins.dart';
 import '../features/pins/anchor.dart';
+import '../features/pins/reader_selection.dart';
 import '../features/pins/reader_ui.dart';
 
-/// 讲义里一个能钉问题的内容块（和网页 components/Pins.tsx 的 tagAnchors 用同一套规则）：
-/// 小标题用它的锚点 id，正文段落是“小标题/第几段”，列表按每一条算。
-class PinAnchor {
-  const PinAnchor({
-    required this.key,
-    required this.label,
-    required this.snippet,
-  });
-  final String key;
-  final String label;
-
-  /// 这一段开头的文字（讲义改版后网页按它重新找位置）
-  final String snippet;
-}
-
-/// 选中文字后能做的事
-enum ReaderAct { highlight, thought, discuss, lookup, copy }
-
-/// 一次选区：落在哪一块、选了什么
-class ReaderSelection {
-  const ReaderSelection({
-    required this.anchor,
-    required this.label,
-    required this.snippet,
-    required this.text,
-    required this.sentence,
-  });
-  final TextAnchor anchor;
-
-  /// 块的名字（“小标题 第 2 段”）
-  final String label;
-
-  /// 块开头的文字
-  final String snippet;
-
-  /// 选中的文字
-  final String text;
-
-  /// 选中文字所在的句子（加生词时当语境）
-  final String sentence;
-}
+export '../features/pins/reader_selection.dart'
+    show PinAnchor, ReaderAct, ReaderSelection, ReaderSelectionController, ReaderRegion;
 
 /// 讲义上的划线与讨论：选中文字弹工具条，已有的划线画在文字上，点一下弹菜单；
 /// 旧的点状钉子仍在段落右侧显示蓝点。
@@ -64,8 +24,12 @@ class PinLayer {
     this.focusKey,
     this.glow = false,
     this.onResolved,
+    this.selection,
   });
   final List<Pin> pins;
+
+  /// 整页共用的选区（跨段选择）：页面把它用 [ReaderRegion] 包在列表外面；不传就不能选字
+  final ReaderSelectionController? selection;
 
   /// 从「我的笔记」跳来时要定位的钉子 id：包含它的那一块挂上 [focusKey]（页面据此滚过去），
   /// [glow] 为真时这一块短暂高亮
@@ -380,6 +344,7 @@ class MarkdownView extends StatelessWidget {
       (byBlock[at] ??= []).add(p);
       if (p.id == layer.focusPin) focusBlock = at;
     }
+    layer.selection?.attach(page, [for (final x in specs) x.anchor], layer.onSelect);
     final report = layer.onResolved;
     if (report != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => report(unresolved));
@@ -389,6 +354,7 @@ class MarkdownView extends StatelessWidget {
       for (var i = 0; i < specs.length; i++)
         _PinBlock(
           key: i == focusBlock ? layer.focusKey : null,
+          index: i,
           focus: i == focusBlock,
           anchor: specs[i].anchor,
           text: specs[i].text,
@@ -920,11 +886,12 @@ class _Renderer {
       .replaceAll('&amp;', '&');
 }
 
-/// 一块内容的外壳：自己是一个可选文字的区域（块内拖选；跨段选择暂不支持），
-/// 选中后弹出划线工具条，旧的点状钉子在右侧显示蓝点。
+/// 一块内容的外壳：往整页的选择区里登记自己的选区（跨段选择由 [ReaderSelectionController] 合成），
+/// 旧的点状钉子在右侧显示蓝点。
 class _PinBlock extends StatefulWidget {
   const _PinBlock({
     super.key,
+    required this.index,
     required this.focus,
     required this.anchor,
     required this.text,
@@ -933,6 +900,9 @@ class _PinBlock extends StatefulWidget {
     required this.layer,
     required this.child,
   });
+
+  /// 这一块在整页里是第几块（和 PageText 的块下标一致）
+  final int index;
 
   /// 这一块是要定位的那一块（加一层可淡出的底色）
   final bool focus;
@@ -950,129 +920,27 @@ class _PinBlock extends StatefulWidget {
 class _PinBlockState extends State<_PinBlock> {
   static const _blue = Color(0xFF2563EB);
   final _notifier = SelectionListenerNotifier();
-  final _region = GlobalKey<SelectableRegionState>();
-  String _selected = '';
-  OverlayEntry? _bar;
 
-  static bool get _desktop =>
-      !kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.linux ||
-          defaultTargetPlatform == TargetPlatform.windows ||
-          defaultTargetPlatform == TargetPlatform.macOS);
+  @override
+  void initState() {
+    super.initState();
+    widget.layer.selection?.register(widget.index, _notifier);
+  }
+
+  @override
+  void didUpdateWidget(_PinBlock old) {
+    super.didUpdateWidget(old);
+    if (old.index != widget.index || old.layer.selection != widget.layer.selection) {
+      old.layer.selection?.unregister(old.index, _notifier);
+      widget.layer.selection?.register(widget.index, _notifier);
+    }
+  }
 
   @override
   void dispose() {
-    _removeBar();
+    widget.layer.selection?.unregister(widget.index, _notifier);
     _notifier.dispose();
     super.dispose();
-  }
-
-  void _removeBar() {
-    _bar?.remove();
-    _bar = null;
-  }
-
-  /// 现在的选区 → 块内定位。拿不到偏移时按选中的字在块里找。
-  ReaderSelection? _selection() {
-    final text = widget.text;
-    final picked = _selected.trim();
-    SelectedContentRange? range;
-    if (_notifier.registered) range = _notifier.selection.range;
-    TextAnchor? a;
-    if (range != null && widget.simple) {
-      final s = range.startOffset < range.endOffset ? range.startOffset : range.endOffset;
-      final e = range.startOffset < range.endOffset ? range.endOffset : range.startOffset;
-      a = anchorFromBlock(anchorKey: widget.anchor.key, blockText: text, start: s, end: e);
-      // 偏移对不上屏幕上选中的字（比如夹了公式占位）时，退回按文字找
-      if (a != null && picked.isNotEmpty && _norm(a.quote) != _norm(picked)) a = null;
-    }
-    if (a == null && picked.isNotEmpty) {
-      final hint = range == null
-          ? 0
-          : (range.startOffset < range.endOffset ? range.startOffset : range.endOffset);
-      a = anchorFromQuote(
-        anchorKey: widget.anchor.key,
-        blockText: text,
-        selected: picked,
-        hint: hint,
-      );
-      // 多段文字（表格、带插图的段落）选中后文字里有换行，块文字里找不到：直接用选中的字
-      a ??= TextAnchor(
-        anchorKey: widget.anchor.key,
-        startOff: 0,
-        endOff: picked.length,
-        quote: picked,
-      );
-    }
-    if (a == null) return null;
-    return ReaderSelection(
-      anchor: a,
-      label: widget.anchor.label,
-      snippet: widget.anchor.snippet,
-      text: a.quote,
-      sentence: sentenceAround(text, a.startOff, a.endOff),
-    );
-  }
-
-  void _act(ReaderSelection sel, ReaderAct act, {String? color, String? style}) {
-    _removeBar();
-    _region.currentState?.hideToolbar();
-    _region.currentState?.clearSelection();
-    widget.layer.onSelect(sel, act, color: color, style: style);
-  }
-
-  Widget _barFor(ReaderSelection sel) {
-    final h = Hx.of(context);
-    final lookup = isLookupable(sel.text) ? sel.text.trim() : null;
-    return ReaderBar(
-      h: h,
-      lookup: lookup,
-      onHighlight: (c, s) => _act(sel, ReaderAct.highlight, color: c, style: s),
-      onThought: () => _act(sel, ReaderAct.thought),
-      onDiscuss: () => _act(sel, ReaderAct.discuss),
-      onLookup: () => _act(sel, ReaderAct.lookup),
-      onCopy: () => _act(sel, ReaderAct.copy),
-    );
-  }
-
-  /// 桌面：鼠标拖选松手后直接弹工具条（SelectableRegion 自己只在右键时弹菜单）
-  void _afterMouse(PointerUpEvent e) {
-    if (!_desktop || e.kind != PointerDeviceKind.mouse) return;
-    Future<void>.delayed(const Duration(milliseconds: 60), () {
-      if (!mounted) return;
-      final region = _region.currentState;
-      if (region == null || !_notifier.registered) return;
-      if (_notifier.selection.status != SelectionStatus.uncollapsed) return;
-      final sel = _selection();
-      if (sel == null || sel.text.trim().isEmpty) return;
-      final overlay = Overlay.maybeOf(context);
-      if (overlay == null) return;
-      _removeBar();
-      late OverlayEntry entry;
-      entry = OverlayEntry(
-        builder: (context) => Stack(
-          children: [
-            Positioned.fill(
-              child: Listener(
-                behavior: HitTestBehavior.translucent,
-                onPointerDown: (_) {
-                  if (_bar == entry) _removeBar();
-                },
-                onPointerSignal: (_) {
-                  if (_bar == entry) _removeBar();
-                },
-              ),
-            ),
-            ReaderMenuHost(
-              anchors: () => region.contextMenuAnchors,
-              child: _barFor(sel),
-            ),
-          ],
-        ),
-      );
-      _bar = entry;
-      overlay.insert(entry);
-    });
   }
 
   @override
@@ -1080,36 +948,8 @@ class _PinBlockState extends State<_PinBlock> {
     final layer = widget.layer;
     final pins = widget.pins;
     Widget body = widget.child;
-    if (widget.text.isNotEmpty) {
-      final h = Hx.of(context);
-      body = DefaultSelectionStyle(
-        selectionColor: h.accent.withValues(alpha: h.dark ? 0.4 : 0.28),
-        cursorColor: h.accent,
-        child: Listener(
-          onPointerUp: _afterMouse,
-          child: SelectableRegion(
-            key: _region,
-            selectionControls: _controls,
-            onSelectionChanged: (c) {
-              _selected = c?.plainText ?? '';
-              if (_selected.isEmpty) _removeBar();
-            },
-            contextMenuBuilder: (ctx, region) {
-              _removeBar();
-              final sel = _selection();
-              if (sel == null) return const SizedBox.shrink();
-              return ReaderMenuHost(
-                anchors: () => region.contextMenuAnchors,
-                child: _barFor(sel),
-              );
-            },
-            child: SelectionListener(
-              selectionNotifier: _notifier,
-              child: widget.child,
-            ),
-          ),
-        ),
-      );
+    if (widget.text.isNotEmpty && layer.selection != null) {
+      body = SelectionListener(selectionNotifier: _notifier, child: body);
     }
     if (widget.focus) {
       final h = Hx.of(context);
@@ -1165,5 +1005,3 @@ class _PinBlockState extends State<_PinBlock> {
     );
   }
 }
-
-final _controls = HxSelectionControls();

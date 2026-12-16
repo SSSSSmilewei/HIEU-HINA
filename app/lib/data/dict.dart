@@ -3,13 +3,14 @@
 /// 查过的分片落在 App 支持目录的 dict/ 下，之后断网也能查。
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'api_client.dart' show kBaseUrl;
+import 'api_client.dart' show ApiException, kBaseUrl;
 
 /// 词条。字段含义见 src/shared/dict.ts 的 DictEntry。
 class DictEntry {
@@ -316,7 +317,15 @@ class WordList {
   );
 }
 
-/// 取分片和词表：内存缓存 + 磁盘缓存。词典文件很少变，磁盘上有就直接用。
+/// 内存里最多留几片分片（每片几十到五百 KB，解码后更大；词表页一屏 100 个词会碰到几十片）
+const kMaxShardsInMemory = 12;
+
+/// 同时最多几个联网取文件（词表页一次排出上百个词，不限制会把连接占满）
+const kMaxDictFetches = 4;
+
+/// 取分片和词表：内存缓存（有上限）+ 磁盘缓存。词典文件很少变，磁盘上有就直接用；
+/// 磁盘上的文件坏了（写到一半断电、被别的程序改过）就删掉重新联网取。
+/// 联网失败抛 [ApiException]（友好的中文），不当成「词典里没有」；服务器明确说没有（404）才是没有。
 class DictService {
   DictService({Dio? dio, Future<Directory?> Function()? cacheDir})
     : _dio = dio ?? Dio(BaseOptions(
@@ -330,11 +339,18 @@ class DictService {
 
   final Dio _dio;
   final Future<Directory?> Function() _cacheDir;
-  final _shards = <String, DictShard?>{};
+
+  /// 最近用过的分片（插入顺序 = 用的先后，最老的在最前）
+  final _shards = <String, DictShard>{};
+
+  /// 服务器上没有的分片（404 或内容不是词典）：这次运行里不再去问
+  final _absent = <String>{};
   final _inflight = <String, Future<DictShard?>>{};
   final _looked = <String, Lookup?>{};
   Future<List<WordList>>? _lists;
   final _listCache = <String, Future<List<String>>>{};
+  int _fetching = 0;
+  final _fetchQueue = <Completer<void>>[];
 
   static Future<Directory?> _defaultCacheDir() async {
     try {
@@ -353,47 +369,105 @@ class DictService {
     return File('${dir.path}${Platform.pathSeparator}$relative');
   }
 
-  /// 取原文：磁盘有就用磁盘；否则联网并写进磁盘。失败时返回 null（404 也是 null）。
-  Future<String?> _text(String path, String cacheName) async {
-    try {
-      final f = await _file(cacheName);
-      if (f != null && await f.exists()) return await f.readAsString();
-    } catch (_) {}
-    try {
-      final res = await _dio.get<String>(path);
-      if ((res.statusCode ?? 0) != 200 || res.data == null) return null;
-      final data = res.data!;
-      try {
-        final f = await _file(cacheName);
-        await f?.parent.create(recursive: true);
-        await f?.writeAsString(data, flush: true);
-      } catch (_) {}
-      return data;
-    } on DioException {
-      return null;
+  Future<void> _acquire() async {
+    if (_fetching < kMaxDictFetches) {
+      _fetching++;
+      return;
+    }
+    final c = Completer<void>();
+    _fetchQueue.add(c);
+    await c.future; // 释放的人把名额直接交给我们
+  }
+
+  void _release() {
+    if (_fetchQueue.isNotEmpty) {
+      _fetchQueue.removeAt(0).complete();
+    } else {
+      _fetching--;
     }
   }
 
+  /// 取原文并确认能解析：磁盘有就用磁盘（坏了删掉），否则联网并写进磁盘。
+  /// 返回 null 表示服务器上没有；联网失败抛 [ApiException]。
+  Future<T?> _json<T>(String path, String cacheName, T Function(Object? json) parse) async {
+    final f = await _file(cacheName);
+    try {
+      if (f != null && await f.exists()) {
+        return parse(jsonDecode(await f.readAsString()));
+      }
+    } catch (_) {
+      try {
+        await f?.delete(); // 缓存文件坏了：删掉，下面重新取
+      } catch (_) {}
+    }
+    await _acquire();
+    final String text;
+    try {
+      final res = await _dio.get<String>(path);
+      final status = res.statusCode ?? 0;
+      if (status == 404) return null;
+      if (status != 200 || res.data == null) {
+        throw const ApiException('词典服务暂时不可用，稍后再试');
+      }
+      text = res.data!;
+    } on DioException catch (e) {
+      throw ApiException(
+        e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout
+            ? '连接超时，检查一下网络后再试'
+            : '连不上服务器，检查一下网络后再试',
+      );
+    } finally {
+      _release();
+    }
+    final T value;
+    try {
+      value = parse(jsonDecode(text));
+    } catch (_) {
+      return null; // 内容不是词典（比如网站把不存在的文件回成了首页）：当作没有，也不写进磁盘
+    }
+    try {
+      // 先写临时文件再改名：写到一半断电不会留下半个文件
+      final tmp = f == null ? null : File('${f.path}.tmp');
+      if (f != null && tmp != null) {
+        await f.parent.create(recursive: true);
+        await tmp.writeAsString(text, flush: true);
+        await tmp.rename(f.path);
+      }
+    } catch (_) {}
+    return value;
+  }
+
   Future<DictShard?> getShard(String name) {
-    if (_shards.containsKey(name)) return Future.value(_shards[name]);
+    final hit = _shards.remove(name);
+    if (hit != null) {
+      _shards[name] = hit; // 移到最近使用
+      return Future.value(hit);
+    }
+    if (_absent.contains(name)) return Future.value(null);
     return _inflight[name] ??= _loadShard(name).whenComplete(() {
       _inflight.remove(name); // 注意不能把 remove 的返回值（Future 本身）交给 whenComplete，会自己等自己
     });
   }
 
   Future<DictShard?> _loadShard(String name) async {
-    final text = await _text('/dict/$name.json', '$name.json');
-    if (text == null) return null; // 联网失败不缓存，下次再试
-    try {
-      final data = (jsonDecode(text) as Map).cast<String, dynamic>();
-      _shards[name] = data;
-      return data;
-    } catch (_) {
+    // 联网失败会抛出，不缓存，下次再试
+    final data = await _json<DictShard>(
+      '/dict/$name.json',
+      '$name.json',
+      (j) => (j as Map).cast<String, dynamic>(),
+    );
+    if (data == null) {
+      _absent.add(name);
       return null;
     }
+    _shards[name] = data;
+    while (_shards.length > kMaxShardsInMemory) {
+      _shards.remove(_shards.keys.first);
+    }
+    return data;
   }
 
-  /// 查一个英文词（含变形还原）；查不到返回 null
+  /// 查一个英文词（含变形还原）；查不到返回 null，联网失败抛 [ApiException]
   Future<Lookup?> lookup(String word) => lookupWith(word, getShard);
 
   Lookup? lookupCached(String word) => _looked[normalizeWord(word)];
@@ -403,31 +477,40 @@ class DictService {
     final k = normalizeWord(word);
     if (_looked.containsKey(k)) return _looked[k];
     final r = await lookup(word);
-    if (r != null) _looked[k] = r;
+    if (r != null) {
+      if (_looked.length >= 3000) _looked.remove(_looked.keys.first);
+      _looked[k] = r;
+    }
     return r;
   }
 
-  Future<List<WordList>> lists() => _lists ??= _loadLists();
+  Future<List<WordList>> lists() => _lists ??= _loadLists().catchError((Object e) {
+    _lists = null; // 失败不缓存，下次再试
+    throw e;
+  });
 
   Future<List<WordList>> _loadLists() async {
-    final text = await _text('/dict/lists/index.json', 'lists/index.json');
-    if (text == null) {
-      _lists = null;
-      throw Exception('词表加载失败，检查网络后再试');
-    }
-    return [
-      for (final j in jsonDecode(text) as List) WordList.fromJson((j as Map).cast<String, dynamic>()),
-    ];
+    final r = await _json<List<WordList>>(
+      '/dict/lists/index.json',
+      'lists/index.json',
+      (j) => [for (final x in j as List) WordList.fromJson((x as Map).cast<String, dynamic>())],
+    );
+    if (r == null) throw const ApiException('词表没有找到', status: 404);
+    return r;
   }
 
   Future<List<String>> list(String id) {
-    return _listCache[id] ??= () async {
-      final text = await _text('/dict/lists/${Uri.encodeComponent(id)}.json', 'lists/$id.json');
-      if (text == null) {
-        _listCache.remove(id);
-        throw Exception('词表加载失败，检查网络后再试');
-      }
-      return (jsonDecode(text) as List).cast<String>();
-    }();
+    return _listCache[id] ??= (() async {
+      final r = await _json<List<String>>(
+        '/dict/lists/${Uri.encodeComponent(id)}.json',
+        'lists/${Uri.encodeComponent(id)}.json',
+        (j) => (j as List).cast<String>(),
+      );
+      if (r == null) throw const ApiException('词表没有找到', status: 404);
+      return r;
+    })().catchError((Object e) {
+      _listCache.remove(id);
+      throw e;
+    });
   }
 }

@@ -38,7 +38,7 @@ Future<String?> pickImageFileBase64({int maxBytes = 8 * 1024 * 1024}) async {
     type: FileType.image,
     withData: true,
   );
-  final bytes = r?.files.single.bytes;
+  final bytes = r?.files.firstOrNull?.bytes;
   if (bytes == null) return null;
   if (bytes.length > maxBytes) {
     throw const FormatException('图片超过 8 MB，换一张小一点的');

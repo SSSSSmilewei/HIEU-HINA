@@ -72,7 +72,12 @@ class _BrowserOpenPageState extends State<_BrowserOpenPage> {
   }
 
   Future<void> _launch() async {
-    await launchUrl(_url, mode: LaunchMode.externalApplication);
+    // 没有默认浏览器 / 没装 xdg-open 时 launchUrl 返回 false 或抛异常：提示一句，别变成未处理的错误
+    var ok = false;
+    try {
+      ok = await launchUrl(_url, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!ok && mounted) showHxToast(context, '没能打开浏览器，可以手动打开：$_url', error: true);
   }
 
   @override

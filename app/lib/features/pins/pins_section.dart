@@ -252,10 +252,11 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
   }
 
   Future<void> _act(Future<Pin> Function() fn) async {
+    final container = ProviderScope.containerOf(context);
     setState(() => _busy = true);
     try {
       await fn();
-      ref.invalidate(pinsProvider(widget.pinsKey));
+      container.invalidate(pinsProvider(widget.pinsKey));
     } on ApiException catch (e) {
       if (mounted) showHxToast(context, e.message, error: true);
     } finally {
@@ -269,6 +270,7 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
     final guest = ref.watch(isGuestProvider);
     final all = ref.watch(pinsProvider(widget.pinsKey)).valueOrNull;
     final pin = all?.where((p) => p.id == widget.id).firstOrNull;
+    final loadingPins = ref.watch(pinsProvider(widget.pinsKey)).isLoading;
     final api = ref.read(apiProvider);
     final ai = ref.watch(aiEnabledProvider).valueOrNull ?? false;
     final admin = ref.watch(
@@ -309,9 +311,10 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
           onCancel: () => setState(() => _withdrawing = false),
           onOk: () async {
             setState(() => _withdrawing = false);
+            final container = ProviderScope.containerOf(context);
             try {
               await api.deletePin(widget.id);
-              ref.invalidate(pinsProvider(widget.pinsKey));
+              container.invalidate(pinsProvider(widget.pinsKey));
               if (context.mounted) {
                 showHxToast(context, '已删除');
                 Navigator.of(context).maybePop();
@@ -327,9 +330,12 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
           .then((_) {}, onError: (_) {}),
       children: pin == null
           ? [
-              const Padding(
-                padding: EdgeInsets.all(12),
-                child: EmptyCard(title: '这条讨论不见了'),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                // 刚发起的讨论，列表还在刷新：先显示占位，别闪一下「不见了」
+                child: loadingPins
+                    ? const Skeleton(height: 160, radius: 22)
+                    : const EmptyCard(title: '这条讨论不见了'),
               ),
             ]
           : [
@@ -621,8 +627,9 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
     final key = '${widget.course}/${widget.page}';
     final r = widget.range;
     final pref = hlPref.value;
+    final container = ProviderScope.containerOf(context);
     try {
-      final pin = await ref.read(apiProvider).createPin(
+      final pin = await container.read(apiProvider).createPin(
         course: widget.course,
         page: widget.page,
         anchorKey: r?.anchorKey ?? widget.anchor.key,
@@ -640,7 +647,7 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
         color: r != null && !discuss ? pref.color : null,
         style: r != null && !discuss ? pref.style : null,
       );
-      ref.invalidate(pinsProvider(key));
+      container.invalidate(pinsProvider(key));
       if (!mounted) return;
       if (discuss) {
         showHxToast(context, '讨论已发起，管理员会收到通知');

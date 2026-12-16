@@ -149,6 +149,74 @@ TextAnchor? anchorFromQuote({
   );
 }
 
+/// 整页文字里的一个区间 [start, end)（可以跨好几块）→ 存储用的定位：
+/// 起点块取区间起点所在的块，`endOff` 相对起点块开头、可以超出本块；前后文跨块取。
+/// 两端空白去掉，去完是空返回 null。
+TextAnchor? anchorFromPageRange(PageText page, int start, int end) {
+  final text = page.text;
+  var s = (start < end ? start : end).clamp(0, text.length);
+  var e = (start < end ? end : start).clamp(0, text.length);
+  while (s < e && _ws.hasMatch(text[s])) {
+    s++;
+  }
+  while (e > s && _ws.hasMatch(text[e - 1])) {
+    e--;
+  }
+  if (e <= s || page.blockCount == 0) return null;
+  final key = page.keys[page.blockAt(s)];
+  final bs = page.blockStart(page.firstOf[key] ?? page.blockAt(s));
+  return TextAnchor(
+    anchorKey: key,
+    startOff: s - bs,
+    endOff: e - bs,
+    quote: text.substring(s, e),
+    prefix: text.substring(s - kAnchorContext < 0 ? 0 : s - kAnchorContext, s),
+    suffix: text.substring(e, e + kAnchorContext > text.length ? text.length : e + kAnchorContext),
+  );
+}
+
+/// 拿不到选区偏移（或偏移和选中的字对不上）时：在整页文字里搜选中的字，
+/// 多处命中取离 [hint]（全文偏移）最近的那处；空白不同时去掉空白再搜。找不到返回 null。
+TextAnchor? anchorFromPageQuote(PageText page, String selected, {int hint = 0}) {
+  final picked = selected.trim();
+  if (picked.isEmpty) return null;
+  final text = page.text;
+  var at = -1;
+  var bestDist = 1 << 30;
+  var n = 0;
+  for (var i = text.indexOf(picked); i >= 0 && n < 200; i = text.indexOf(picked, i + 1), n++) {
+    final d = (i - hint).abs();
+    if (d < bestDist) {
+      bestDist = d;
+      at = i;
+    }
+  }
+  if (at >= 0) return anchorFromPageRange(page, at, at + picked.length);
+  // 块与块之间、表格单元格之间选中的文字可能带换行：去掉所有空白再比
+  final strip = picked.replaceAll(RegExp(r'\s'), '');
+  if (strip.length < 2) return null;
+  final map = <int>[];
+  final flat = StringBuffer();
+  for (var i = 0; i < text.length; i++) {
+    if (_ws.hasMatch(text[i])) continue;
+    map.add(i);
+    flat.write(text[i]);
+  }
+  final f = flat.toString();
+  var best = -1;
+  bestDist = 1 << 30;
+  n = 0;
+  for (var i = f.indexOf(strip); i >= 0 && n < 200; i = f.indexOf(strip, i + 1), n++) {
+    final d = (map[i] - hint).abs();
+    if (d < bestDist) {
+      bestDist = d;
+      best = i;
+    }
+  }
+  if (best < 0) return null;
+  return anchorFromPageRange(page, map[best], map[best + strip.length - 1] + 1);
+}
+
 /// 两段文字从某一端开始有多少字相同
 int _common(String a, String b, {required bool fromEnd}) {
   var n = 0;

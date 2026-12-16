@@ -97,6 +97,9 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
       );
     } on ApiException catch (e) {
       if (mounted) showHxToast(context, e.message, error: true);
+    } on FormatException catch (e) {
+      // 桌面端选的图片超过 8 MB
+      if (mounted) showHxToast(context, e.message, error: true);
     } on PlatformException catch (_) {
       if (mounted) {
         showHxToast(context, '打不开相机。去系统设置里允许“海纳协会”使用相机', error: true);

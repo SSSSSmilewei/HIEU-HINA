@@ -46,9 +46,10 @@ class _MarkSheetState extends ConsumerState<MarkSheet> {
   void _close() => ref.read(markMenuProvider.notifier).state = const [];
 
   Future<void> _run(Future<void> Function() fn, {String? done}) async {
+    final container = ProviderScope.containerOf(context);
     try {
       await fn();
-      ref.invalidate(pinsProvider('${widget.course}/${widget.page}'));
+      container.invalidate(pinsProvider('${widget.course}/${widget.page}'));
       if (mounted && done != null) showHxToast(context, done);
     } on ApiException catch (e) {
       if (mounted) showHxToast(context, e.message, error: true);

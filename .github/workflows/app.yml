@@ -266,3 +266,33 @@ jobs:
           else
             gh release create "$tag" out/* --target "$GITHUB_SHA" --title "海纳协会 App v$ver" --notes "$notes" --latest
           fi
+
+  # 客户端集成测试：本地后端 + Xvfb 里的 Linux 桌面 App，跑划线、讨论、查词、词库、笔记（app/tool/integration.sh）
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: 系统依赖（Linux 桌面构建 + Xvfb）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev xvfb
+      - run: npm ci
+      - name: 生成平台工程目录
+        working-directory: app
+        run: |
+          flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+          bash tool/platform_setup.sh
+      - name: 集成测试
+        run: bash app/tool/integration.sh

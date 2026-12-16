@@ -72,12 +72,24 @@ class TokenStore {
     }
   }
 
-  Future<void> _writeAll(Map<String, dynamic> m) async {
-    final f = await _file();
-    await f.writeAsString(jsonEncode(m), flush: true);
-    try {
-      await Process.run('chmod', ['600', f.path]);
-    } catch (_) {}
+  /// 文件兜底的读改写排队做：令牌、外观、划线偏好几乎同时写时，不会互相覆盖
+  Future<void> _fileQueue = Future.value();
+
+  Future<void> _update(Map<String, dynamic> Function(Map<String, dynamic>) change) {
+    final next = _fileQueue.then((_) async {
+      final f = await _file();
+      final m = change(await _readAll());
+      // 先写临时文件（权限 600）再改名：写到一半断电不会把令牌文件写坏
+      final tmp = File('${f.path}.tmp');
+      if (!await tmp.exists()) await tmp.create();
+      try {
+        await Process.run('chmod', ['600', tmp.path]);
+      } catch (_) {}
+      await tmp.writeAsString(jsonEncode(m), flush: true);
+      await tmp.rename(f.path);
+    });
+    _fileQueue = next.catchError((Object _) {});
+    return next;
   }
 
   /// 读写走钥匙串；Linux 上没有钥匙串服务就走文件。
@@ -107,18 +119,23 @@ class TokenStore {
 
   Future<void> _put(String key, String value) => _guard(
     () => _storage.write(key: key, value: value),
-    () async => _writeAll({...await _readAll(), key: value}),
+    () => _update((m) => {...m, key: value}),
   );
 
   Future<void> _del(String key) => _guard(
     () => _storage.delete(key: key),
-    () async => _writeAll(({...await _readAll()})..remove(key)),
+    () => _update((m) => {...m}..remove(key)),
   );
 
   /// 内存里有就直接用，免得每个请求都读一次钥匙串。
   Future<String?> read() async {
     if (!_loaded) {
-      _token = await _get(_tokenKey);
+      try {
+        _token = await _get(_tokenKey);
+      } catch (_) {
+        // 钥匙串读不出来（系统升级、备份还原后密钥失效）：当作没登录，让用户重新登录，别让每个请求都失败
+        _token = null;
+      }
       _loaded = true;
     }
     return _token;

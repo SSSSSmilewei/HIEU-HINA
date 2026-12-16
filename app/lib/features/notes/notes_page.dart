@@ -14,6 +14,7 @@ import '../../widgets/kit.dart';
 import '../../widgets/ui.dart';
 import '../auth/guest.dart';
 import '../courses/lesson_page.dart';
+import '../pins/reader_ui.dart' show hlColor;
 
 class NotesPage extends ConsumerStatefulWidget {
   const NotesPage({super.key});
@@ -38,14 +39,6 @@ class _NotesPageState extends ConsumerState<NotesPage> {
     _search.dispose();
     super.dispose();
   }
-
-  static const _colors = {
-    'yellow': Color(0xFFE7B416),
-    'green': Color(0xFF3E9A73),
-    'blue': Color(0xFF3B82D6),
-    'pink': Color(0xFFE0568F),
-    'purple': Color(0xFF8B5CD6),
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -185,7 +178,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
   Widget _noteCard(MyNote p, Hx h) {
     final quote = p.shownQuote;
     final body = p.messages.isEmpty ? '' : p.messages.first.trim();
-    final color = _colors[p.color] ?? h.accent;
+    final color = p.color == null ? h.accent : hlColor(p.color, dark: h.dark);
     final tone = switch (p.type) {
       NoteKind.discussion => 'accent',
       NoteKind.thought => 'ok',

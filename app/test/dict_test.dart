@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hiana_app/data/api_client.dart' show ApiException;
 import 'package:hiana_app/data/dict.dart';
 
 /// 假的分片：够覆盖原形、变形跳转、去后缀。真实分片存在时再多测几个。
@@ -103,4 +105,89 @@ void main() {
     expect((await lookupWith('iterators', real))?.entry.w, 'iterator');
     expect(await lookupWith('qwzxv', real), isNull);
   });
+
+  group('DictService 磁盘缓存与联网', () {
+    late Directory dir;
+    var gets = <String>[];
+    var mode = 'ok';
+    late Dio dio;
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('dict_svc_');
+      gets = [];
+      mode = 'ok';
+      dio = Dio(BaseOptions(responseType: ResponseType.plain, validateStatus: (_) => true));
+      dio.httpClientAdapter = _FakeAdapter((path) {
+        gets.add(path);
+        return switch (mode) {
+          'down' => throw DioException.connectionError(requestOptions: RequestOptions(path: path), reason: 'down'),
+          '404' => (404, 'not found'),
+          'html' => (200, '<!doctype html><html></html>'),
+          _ => (200, jsonEncode({'ab': {'w': 'ab', 't': 'n. 甲'}})),
+        };
+      });
+    });
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    DictService svc() => DictService(dio: dio, cacheDir: () async => dir);
+
+    test('联网取到后写进磁盘，第二次不再联网', () async {
+      final a = svc();
+      expect((await a.getShard('ab'))!['ab'], isNotNull);
+      expect(File('${dir.path}/ab.json').existsSync(), isTrue);
+      final b = svc(); // 新实例，内存里没有
+      expect(await b.getShard('ab'), isNotNull);
+      expect(gets.length, 1);
+    });
+
+    test('磁盘上的缓存文件坏了：删掉重新联网，不会一直查不到', () async {
+      File('${dir.path}/ab.json').writeAsStringSync('{"ab": {"w": ');
+      final s = svc();
+      expect((await s.getShard('ab'))!['ab'], isNotNull);
+      expect(gets.length, 1);
+      expect(jsonDecode(File('${dir.path}/ab.json').readAsStringSync()), isA<Map>());
+    });
+
+    test('断网：抛出友好的中文提示，不说「词典里没有」，也不缓存失败', () async {
+      mode = 'down';
+      final s = svc();
+      await expectLater(s.getShard('ab'), throwsA(isA<ApiException>()));
+      mode = 'ok';
+      expect(await s.getShard('ab'), isNotNull); // 网络恢复后能查
+    });
+
+    test('服务器没有这片（404）或回成了网页：当作没有，且不写进磁盘', () async {
+      mode = '404';
+      final s = svc();
+      expect(await s.getShard('zz'), isNull);
+      mode = 'html';
+      expect(await svc().getShard('yy'), isNull);
+      expect(File('${dir.path}/yy.json').existsSync(), isFalse);
+    });
+
+    test('内存里的分片有上限', () async {
+      final s = svc();
+      for (var i = 0; i < kMaxShardsInMemory + 5; i++) {
+        await s.getShard('a${String.fromCharCode(97 + i)}');
+      }
+      // 最老的被挤出内存后再取：从磁盘读，不重新联网
+      final before = gets.length;
+      await s.getShard('aa');
+      expect(gets.length, before);
+    });
+  });
+}
+
+class _FakeAdapter implements HttpClientAdapter {
+  _FakeAdapter(this.handler);
+  final (int, String) Function(String path) handler;
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<List<int>>? requestStream, Future<void>? cancelFuture) async {
+    final (code, body) = handler(options.path);
+    return ResponseBody.fromString(body, code, headers: {Headers.contentTypeHeader: ['application/json']});
+  }
+
+  @override
+  void close({bool force = false}) {}
 }

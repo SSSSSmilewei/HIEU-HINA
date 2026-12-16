@@ -133,15 +133,17 @@ class _WordCardState extends ConsumerState<WordCard> {
 
   Future<void> _save(String key) async {
     if (requireLogin(context, ref) || _busy) return;
+    final api = ref.read(apiProvider);
+    final container = ProviderScope.containerOf(context); // 卡片可能在请求返回前就被关掉
     setState(() => _busy = true);
     try {
-      await ref.read(apiProvider).addVocab(
+      await api.addVocab(
         key,
         context: widget.sentence,
         course: widget.course,
         page: widget.page,
       );
-      refreshVocab(ref);
+      refreshVocabIn(container);
       if (mounted) showHxToast(context, '已加入生词本');
     } on ApiException catch (e) {
       if (mounted) showHxToast(context, e.message, error: true);
@@ -168,6 +170,7 @@ class _WordCardState extends ConsumerState<WordCard> {
             ],
           );
         }
+        if (snap.hasError) return _failed(snap.error!);
         final res = snap.data;
         if (res == null) return _notFound(saved);
         return _found(res, saved);
@@ -210,6 +213,31 @@ class _WordCardState extends ConsumerState<WordCard> {
       enabled: !has,
       busy: _busy,
       onTap: () => _save(key),
+    );
+  }
+
+  /// 取词典文件失败（断网等）：说清楚原因，给「再试一次」，不说成「词典里没有这个词」
+  Widget _failed(Object error) {
+    final h = Hx.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                normalizeWord(_word).isEmpty ? _word : normalizeWord(_word),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: h.ink),
+              ),
+            ),
+            _close(),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(friendlyError(error), style: TextStyle(fontSize: 14, color: h.sub)),
+        const SizedBox(height: 12),
+        HxButton('再试一次', kind: HxButtonKind.ghost, height: 40, onTap: () => setState(_load)),
+      ],
     );
   }
 

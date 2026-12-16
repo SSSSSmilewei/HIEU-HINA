@@ -40,7 +40,15 @@ void openHref(BuildContext context, String href) {
       (uri.scheme == 'https' ||
           uri.scheme == 'http' ||
           uri.scheme == 'mailto')) {
-    launchUrl(uri, mode: LaunchMode.externalApplication);
+    // Linux 没装 xdg-open 这类情况下 launchUrl 会抛异常；不让它变成未处理的错误
+    launchUrl(uri, mode: LaunchMode.externalApplication).then(
+      (ok) {
+        if (!ok && context.mounted) showHxToast(context, '没能打开链接，可以复制后到浏览器里打开', error: true);
+      },
+      onError: (Object _) {
+        if (context.mounted) showHxToast(context, '没能打开链接，可以复制后到浏览器里打开', error: true);
+      },
+    );
   }
 }
 
@@ -66,6 +74,7 @@ class LessonPage extends ConsumerStatefulWidget {
 class _LessonPageState extends ConsumerState<LessonPage> {
   final _scroll = ScrollController();
   final _focusKey = GlobalKey();
+  final _selection = ReaderSelectionController();
   bool _glow = false;
   bool _seeking = false;
   bool _sought = false;
@@ -182,10 +191,12 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       if (item == null) return;
       if (!isLocalSlug(slug) && requireLogin(context, ref)) return;
       HapticFeedback.lightImpact();
+      final container = ProviderScope.containerOf(context);
       try {
-        await ref.read(apiProvider).setItemDone(slug, item.id, !done);
+        await container.read(apiProvider).setItemDone(slug, item.id, !done);
+        if (!mounted) return;
         refreshLearning(ref);
-        ref.invalidate(courseProvider(slug));
+        container.invalidate(courseProvider(slug));
       } on ApiException catch (e) {
         if (context.mounted) showHxToast(context, e.message, error: true);
       }
@@ -221,24 +232,28 @@ class _LessonPageState extends ConsumerState<LessonPage> {
         case ReaderAct.highlight:
           if (requireLogin(context, ref)) return;
           HapticFeedback.selectionClick();
+          // 请求回来时页面可能已经退出：刷新用容器，不用页面的 ref
+          final container = ProviderScope.containerOf(context);
           try {
-            await ref.read(apiProvider).createPin(
-              course: slug,
-              page: page,
-              anchorKey: a.anchorKey,
-              anchorLabel: sel.label,
-              snippet: sel.snippet.isEmpty ? null : sel.snippet,
-              body: '',
-              kind: 'note',
-              startOff: a.startOff,
-              endOff: a.endOff,
-              quote: a.quote,
-              prefix: a.prefix,
-              suffix: a.suffix,
-              color: color,
-              style: style,
-            );
-            ref.invalidate(pinsProvider('$slug/$page'));
+            await container
+                .read(apiProvider)
+                .createPin(
+                  course: slug,
+                  page: page,
+                  anchorKey: a.anchorKey,
+                  anchorLabel: sel.label,
+                  snippet: sel.snippet.isEmpty ? null : sel.snippet,
+                  body: '',
+                  kind: 'note',
+                  startOff: a.startOff,
+                  endOff: a.endOff,
+                  quote: a.quote,
+                  prefix: a.prefix,
+                  suffix: a.suffix,
+                  color: color,
+                  style: style,
+                );
+            container.invalidate(pinsProvider('$slug/$page'));
           } on ApiException catch (e) {
             if (context.mounted) showHxToast(context, e.message, error: true);
           }
@@ -314,10 +329,19 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       );
     }
 
+    // 整页只有讲义正文是一个选择区；标题、按钮、练手题、讨论列表不参与选择
+    final bodyBlocks = <Widget>{};
+    List<Widget> bodyOnly(List<Widget> all) => [
+      for (final w in all)
+        bodyBlocks.contains(w) ? w : SelectionContainer.disabled(child: w),
+    ];
     return HianaPage(
       title: title,
       showBack: true,
       controller: _scroll,
+      wrapList: slug.startsWith('local-')
+          ? null
+          : (list) => ReaderRegion(controller: _selection, child: list),
       overlays: [
         if (!slug.startsWith('local-'))
           MarkSheet(course: slug, page: page, onAct: markAct),
@@ -326,7 +350,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
         ref.invalidate(packageProvider(slug));
         if (pg != null) ref.invalidate(lessonProvider('$slug/${pg.id}'));
       },
-      children: [
+      children: bodyOnly([
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child: Text.rich(
@@ -386,46 +410,51 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ),
             ],
             // 正文一块一块放进页面列表（只构建看得到的部分）；第一行标题和页面标题重复
-            data: (src) =>
-                MarkdownView(
-                  source: src.replaceFirst(RegExp(r'^\s*#\s+.*\n'), ''),
-                  onLink: (href) => openHref(context, href),
-                  // 导入到本机的课只有自己能看到，不能钉问题
-                  pins: slug.startsWith('local-')
-                      ? null
-                      : PinLayer(
-                          pins:
-                              ref
-                                  .watch(pinsProvider('$slug/$page'))
-                                  .valueOrNull ??
-                              const [],
-                          focusPin: widget.focusPin,
-                          focusKey: _focusKey,
-                          glow: _glow,
-                          onResolved: (ids) {
-                            final n = ref.read(
-                              unresolvedPinsProvider('$slug/$page').notifier,
-                            );
-                            final cur = n.state;
-                            if (cur == null ||
-                                cur.length != ids.length ||
-                                !cur.containsAll(ids)) {
-                              n.state = ids;
-                            }
-                          },
-                          onSelect: select,
-                          onMark: (ps) =>
-                              ref.read(markMenuProvider.notifier).state = [
-                                for (final p in ps) p.id,
-                              ],
-                          onOpen: (p) => context.pushPage(
-                            PinThreadPage(pinsKey: '$slug/$page', id: p.id),
+            data: (src) {
+              final blocks =
+                  MarkdownView(
+                    source: src.replaceFirst(RegExp(r'^\s*#\s+.*\n'), ''),
+                    onLink: (href) => openHref(context, href),
+                    // 导入到本机的课只有自己能看到，不能钉问题
+                    pins: slug.startsWith('local-')
+                        ? null
+                        : PinLayer(
+                            pins:
+                                ref
+                                    .watch(pinsProvider('$slug/$page'))
+                                    .valueOrNull ??
+                                const [],
+                            selection: _selection,
+                            focusPin: widget.focusPin,
+                            focusKey: _focusKey,
+                            glow: _glow,
+                            onResolved: (ids) {
+                              final n = ref.read(
+                                unresolvedPinsProvider('$slug/$page').notifier,
+                              );
+                              final cur = n.state;
+                              if (cur == null ||
+                                  cur.length != ids.length ||
+                                  !cur.containsAll(ids)) {
+                                n.state = ids;
+                              }
+                            },
+                            onSelect: select,
+                            onMark: (ps) =>
+                                ref.read(markMenuProvider.notifier).state = [
+                                  for (final p in ps) p.id,
+                                ],
+                            onOpen: (p) => context.pushPage(
+                              PinThreadPage(pinsKey: '$slug/$page', id: p.id),
+                            ),
                           ),
-                        ),
-                ).blocks(
-                  context,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                ),
+                  ).blocks(
+                    context,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                  );
+              bodyBlocks.addAll(blocks);
+              return blocks;
+            },
           ),
         if (item.videos.isNotEmpty ||
             item.links.isNotEmpty ||
@@ -540,7 +569,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               style: TextStyle(fontSize: 13, color: h.sub),
             ),
           ),
-      ],
+      ]),
     );
   }
 }

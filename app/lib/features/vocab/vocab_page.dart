@@ -63,9 +63,10 @@ class _VocabPageState extends ConsumerState<VocabPage> {
   }
 
   Future<void> _guard(Future<void> Function() fn) async {
+    final container = ProviderScope.containerOf(context);
     try {
       await fn();
-      refreshVocab(ref);
+      refreshVocabIn(container);
     } on ApiException catch (e) {
       if (mounted) showHxToast(context, e.message, error: true);
     }
@@ -484,14 +485,17 @@ class _LookupBuilderState extends ConsumerState<LookupBuilder> {
     _res = null;
     _loading = true;
     final w = widget.word;
-    dict.lookupMemo(w).then((r) {
+    void done(Lookup? r) {
       if (mounted && w == widget.word) {
         setState(() {
           _res = r;
           _loading = false;
         });
       }
-    });
+    }
+
+    // 断网时词典文件取不到：这一行显示「词典里没有这个词」之外的说明太啰嗦，按没查到处理，点开卡片会有完整提示
+    dict.lookupMemo(w).then(done, onError: (Object _) => done(null));
   }
 
   @override
@@ -586,10 +590,12 @@ class _ReviewTabState extends ConsumerState<ReviewTab> {
   Future<void> _grade(int g) async {
     final q = _queue;
     if (q == null || _i >= q.length || _busy) return;
+    final container = ProviderScope.containerOf(context);
+    final api = ref.read(apiProvider);
     setState(() => _busy = true);
     try {
-      await ref.read(apiProvider).reviewVocab(q[_i].word, g);
-      refreshVocab(ref);
+      await api.reviewVocab(q[_i].word, g);
+      refreshVocabIn(container);
       if (!mounted) return;
       setState(() {
         _counts[g]++;
@@ -605,6 +611,12 @@ class _ReviewTabState extends ConsumerState<ReviewTab> {
 
   KeyEventResult _onKey(FocusNode _, KeyEvent e) {
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
+    // 正在输入文字时（焦点在输入框里）空格和数字是字，不当快捷键
+    final focus = FocusManager.instance.primaryFocus;
+    final fc = focus?.context;
+    if (fc != null && (fc.widget is EditableText || fc.findAncestorWidgetOfExactType<EditableText>() != null)) {
+      return KeyEventResult.ignored;
+    }
     final q = _queue;
     if (q == null || _i >= q.length) return KeyEventResult.ignored;
     if (!_shown && e.logicalKey == LogicalKeyboardKey.space) {
@@ -769,6 +781,7 @@ class _ReviewTabState extends ConsumerState<ReviewTab> {
                           _ => HxButtonKind.ghost,
                         },
                         height: 46,
+                        hPad: 4,
                         enabled: !_busy,
                         onTap: () => _grade(g.$1),
                       ),
@@ -880,10 +893,12 @@ class _ListViewState extends ConsumerState<WordListView> {
 
   Future<void> _add(List<String> ws) async {
     if (requireLogin(context, ref) || _busy || ws.isEmpty) return;
+    final container = ProviderScope.containerOf(context);
+    final api = ref.read(apiProvider);
     setState(() => _busy = true);
     try {
-      final n = await ref.read(apiProvider).addVocabBulk(ws, source: widget.list.id);
-      refreshVocab(ref);
+      final n = await api.addVocabBulk(ws, source: widget.list.id);
+      refreshVocabIn(container);
       if (mounted) {
         setState(_sel.clear);
         showHxToast(context, '已加入 $n 个词');
