@@ -193,7 +193,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
     };
     return HxCard(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      onTap: () => context.pushPage(LessonPage(slug: p.course, page: p.page)),
+      onTap: () => context.pushPage(LessonPage(slug: p.course, page: p.page, focusPin: p.id)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

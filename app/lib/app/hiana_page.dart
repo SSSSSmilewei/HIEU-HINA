@@ -30,6 +30,7 @@ class HianaPage extends StatefulWidget {
     this.collapsible = true,
     this.snackbar,
     this.overlays = const [],
+    this.controller,
   });
 
   final String title;
@@ -45,6 +46,9 @@ class HianaPage extends StatefulWidget {
 
   /// 声明式弹层（MiuixOverlayDialog / MiuixOverlayBottomSheet），放在树里由 show 控制。
   final List<Widget> overlays;
+
+  /// 列表的滚动控制器（需要程序滚动时传，例如讲义定位到某一块）。
+  final ScrollController? controller;
 
   @override
   State<HianaPage> createState() => _HianaPageState();
@@ -91,6 +95,7 @@ class _HianaPageState extends State<HianaPage> {
         // 两侧留出刘海 / 挖孔的安全区，和 Nexio 的做法一致
         final listPadding = padding.copyWith(top: padding.top + 4, bottom: padding.bottom + 24);
         Widget list = ListView(
+          controller: widget.controller,
           padding: listPadding,
           physics: const AlwaysScrollableScrollPhysics(),
           children: widget.children,

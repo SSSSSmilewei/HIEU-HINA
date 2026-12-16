@@ -127,6 +127,8 @@
 | 12-16 夜 | Flutter 第一阶段完成：版本 0.6.0+9；平台工程仍本地生成，`app/tool/platform_setup.sh` 补权限和标题；桌面端内嵌网页改系统浏览器、签到改选图片、令牌存储 Linux 无钥匙串时退到文件；宽屏（≥900）用侧边导航栏；`flutter build linux --release` 通过并用 Xvfb 截图；工作流加 linux / windows / ios / macos 打包任务（安卓、iOS、Windows、macOS 只能等 CI 验证）。阅读器划线、查词、词库尚未做 |
 | 12-16 夜 | Flutter 阅读器完成：`app/lib/features/pins/anchor.dart`（移植 `anchor.ts` 的定位与找回，`test/anchor_test.dart`）、`reader_ui.dart`（五色三样式工具条、触屏手柄）、`mark_sheet.dart`（点划线弹底部抽屉）；`markdown_view.dart` 每块一个 `SelectableRegion`，划线切进 `TextSpan`（马克笔底色 / 波浪线 / 直线；讨论蓝色点线；别人的公开想法灰色虚线）；想法与讨论走 `NewPinPage`，查词调 `showWordSheet`；`/api/pins` 改带 `notes=1`，列表改名「本页的讨论」「划线与想法」。Linux 桌面实测：拖选弹工具条、划线、点划线弹抽屉、选英文单词查词、发起讨论 |
 | 12-16 夜 | Flutter 词库完成：`app/lib/data/dict.dart`（照抄 `dict.ts`，分片缓存在内存和 App 支持目录 `dict/`，断网可查已查过的分片；`test/dict_test.dart`）、`data/vocab.dart`（`/api/vocab` 全部接口、provider）、`data/notes.dart`（`/api/pins/mine`）、`features/vocab/word_sheet.dart`（`showWordSheet` 查词底部卡片，含变形跳转、标签、英文释义、加入生词本）、`vocab_page.dart`（生词本 / 复习 / 词表；复习支持键盘 1–4 与空格，`test/vocab_review_test.dart`）、`features/notes/notes_page.dart`（我的笔记）；入口在「我的 → 学习工具」。没有做发音（Linux 没有合适的 TTS 插件，暂时全平台不显示朗读按钮）；笔记点开只回到那一页，尚未定位到具体划线 |
+| 12-16 夜 | Flutter 收尾：笔记→讲义定位并高亮（`LessonPage.focusPin`）、划线颜色样式持久化（`hlPref`，`TokenStore`）、宽屏侧栏加词库与我的笔记、宽屏点划线弹居中对话框、找不到原文的钉子在页面列表里标出（同网页措辞）；`test/focus_and_prefs_test.dart` |
+
 
 ## 变更记录
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,13 +46,88 @@ void openHref(BuildContext context, String href) {
 
 /// 条目的一页：正文、这一项的其他页、视频和链接、练手题、标记完成、上一页下一页。
 /// [page] 是页面 id；没有页面的条目用条目 id。
-class LessonPage extends ConsumerWidget {
-  const LessonPage({super.key, required this.slug, required this.page});
+class LessonPage extends ConsumerStatefulWidget {
+  const LessonPage({
+    super.key,
+    required this.slug,
+    required this.page,
+    this.focusPin,
+  });
   final String slug;
   final String page;
 
+  /// 从「我的笔记」跳来时要定位的钉子 id：加载后滚到它所在的那一块并短暂高亮
+  final String? focusPin;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LessonPage> createState() => _LessonPageState();
+}
+
+class _LessonPageState extends ConsumerState<LessonPage> {
+  final _scroll = ScrollController();
+  final _focusKey = GlobalKey();
+  bool _glow = false;
+  bool _seeking = false;
+  bool _sought = false;
+  Timer? _glowTimer;
+
+  @override
+  void dispose() {
+    _glowTimer?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// 钉子所在的那一块还没排出来（列表只构建看得到的部分）：一屏一屏往下翻，直到找到再对齐过去
+  void _seek() {
+    if (_seeking || _sought) return;
+    _seeking = true;
+    var tries = 0;
+    void step() {
+      if (!mounted) return;
+      final ctx = _focusKey.currentContext;
+      if (ctx != null) {
+        _sought = true;
+        _seeking = false;
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.25,
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeOut,
+        );
+        setState(() => _glow = true);
+        _glowTimer = Timer(const Duration(milliseconds: 2400), () {
+          if (mounted) setState(() => _glow = false);
+        });
+        return;
+      }
+      if (_scroll.hasClients && tries++ < 400) {
+        final pos = _scroll.position;
+        if (pos.pixels < pos.maxScrollExtent - 1) {
+          _scroll.jumpTo(
+            (pos.pixels + pos.viewportDimension * 0.8).clamp(
+              0.0,
+              pos.maxScrollExtent,
+            ),
+          );
+        } else if (tries > 6) {
+          // 翻到底也没有：这段原文在当前讲义里找不到，不再找
+          _sought = true;
+          _seeking = false;
+          return;
+        }
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) => step());
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => step());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final slug = widget.slug;
+    final page = widget.page;
+    final ref = this.ref;
     final h = Hx.of(context);
     final pkgAsync = ref.watch(packageProvider(slug));
     final detail = ref.watch(courseProvider(slug)).valueOrNull;
@@ -64,6 +141,13 @@ class LessonPage extends ConsumerWidget {
         : (pg.body != null
               ? AsyncValue.data(pg.body!)
               : ref.watch(lessonProvider('$slug/${pg.id}')));
+    if (widget.focusPin != null &&
+        !_sought &&
+        !_seeking &&
+        (body?.hasValue ?? false) &&
+        ref.watch(pinsProvider('$slug/$page')).hasValue) {
+      _seek();
+    }
     final title = item == null
         ? '讲义'
         : (pg != null && item.pages.length > 1
@@ -233,6 +317,7 @@ class LessonPage extends ConsumerWidget {
     return HianaPage(
       title: title,
       showBack: true,
+      controller: _scroll,
       overlays: [
         if (!slug.startsWith('local-'))
           MarkSheet(course: slug, page: page, onAct: markAct),
@@ -314,6 +399,20 @@ class LessonPage extends ConsumerWidget {
                                   .watch(pinsProvider('$slug/$page'))
                                   .valueOrNull ??
                               const [],
+                          focusPin: widget.focusPin,
+                          focusKey: _focusKey,
+                          glow: _glow,
+                          onResolved: (ids) {
+                            final n = ref.read(
+                              unresolvedPinsProvider('$slug/$page').notifier,
+                            );
+                            final cur = n.state;
+                            if (cur == null ||
+                                cur.length != ids.length ||
+                                !cur.containsAll(ids)) {
+                              n.state = ids;
+                            }
+                          },
                           onSelect: select,
                           onMark: (ps) =>
                               ref.read(markMenuProvider.notifier).state = [

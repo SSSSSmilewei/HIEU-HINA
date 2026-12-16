@@ -1,4 +1,4 @@
-/// 点在讲义里已有的划线（或讨论、别人公开的想法）上弹出的菜单：底部抽屉，窄屏宽屏通用。
+/// 点在讲义里已有的划线（或讨论、别人公开的想法）上弹出的菜单：窄屏是底部抽屉，宽屏（≥900）是居中的对话框。
 /// 自己的划线可以换颜色样式、删除；都能写想法、发起讨论、查词、复制；下面列出这一处的所有钉子，点开看讨论。
 library;
 
@@ -16,6 +16,9 @@ import '../../widgets/markdown_view.dart';
 import '../../widgets/ui.dart';
 import 'pins_section.dart';
 import 'reader_ui.dart';
+
+/// 宽屏断点（同 home_shell 的 wideBreakpoint）：达到就把菜单弹成居中的对话框
+const kWideWidth = 900.0;
 
 /// 现在弹着菜单的那一处的钉子 id（空 = 没弹）
 final markMenuProvider = StateProvider<List<String>>((ref) => const []);
@@ -198,13 +201,28 @@ class _MarkSheetState extends ConsumerState<MarkSheet> {
         ),
       );
     }
+    final title = first == null
+        ? ''
+        : mineHl
+        ? '我的${first.kindLabel}'
+        : first.kindLabel;
+    // 宽屏（和主界面左侧导航栏同一个断点）：居中的对话框；窄屏：底部抽屉
+    if (MediaQuery.sizeOf(context).width >= kWideWidth) {
+      return MiuixOverlayDialog(
+        show: ids.isNotEmpty,
+        title: title,
+        onDismissRequest: _close,
+        content: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.6,
+          ),
+          child: SingleChildScrollView(child: content),
+        ),
+      );
+    }
     return MiuixOverlayBottomSheet(
       show: ids.isNotEmpty,
-      title: first == null
-          ? ''
-          : mineHl
-          ? '我的${first.kindLabel}'
-          : first.kindLabel,
+      title: title,
       onDismissRequest: _close,
       content: content,
     );

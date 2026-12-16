@@ -12,11 +12,14 @@ import '../features/auth/guest.dart';
 import '../features/checkin/checkin_page.dart';
 import '../features/courses/courses_page.dart';
 import '../features/home/home_page.dart';
+import '../features/notes/notes_page.dart';
 import '../features/profile/profile_page.dart';
+import '../features/vocab/vocab_page.dart';
 import '../widgets/hx_icons.dart';
 import '../widgets/ui.dart';
 import '../widgets/update_dialog.dart';
 import 'hiana_page.dart';
+import 'page_transition.dart';
 import 'tokens.dart';
 
 /// 切换到某个标签（首页的“去签到”“全部课程”用）。
@@ -171,6 +174,31 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                                 ? LiveDot(color: Hx.of(context).now)
                                 : null,
                           ),
+                        // 宽屏的快捷入口：不是标签页，点了推入二级页面（窄屏在“我的”里）
+                        MiuixNavigationRailItem(
+                          selected: false,
+                          onPressed: () => context.pushPage(const VocabPage()),
+                          icon: Builder(
+                            builder: (context) => HxIconView(
+                              HxIcon.star,
+                              size: 24,
+                              color: Hx.of(context).navIdle,
+                            ),
+                          ),
+                          label: '词库',
+                        ),
+                        MiuixNavigationRailItem(
+                          selected: false,
+                          onPressed: () => context.pushPage(const NotesPage()),
+                          icon: Builder(
+                            builder: (context) => HxIconView(
+                              HxIcon.pencil,
+                              size: 24,
+                              color: Hx.of(context).navIdle,
+                            ),
+                          ),
+                          label: '我的笔记',
+                        ),
                       ],
                     ),
                     Expanded(

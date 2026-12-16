@@ -2,9 +2,12 @@
 /// 颜色和网页 src/client/styles/reader.css 一致。
 library;
 
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 
 import '../../app/tokens.dart';
+import '../../data/token_store.dart';
 import '../../widgets/ui.dart';
 
 const kPinBlue = Color(0xFF2563EB);
@@ -42,11 +45,43 @@ Color hlColor(String? name, {required bool dark}) {
 /// 马克笔底色的透明度（同 --hl-alpha）
 double hlAlpha(bool dark) => dark ? 0.26 : 0.32;
 
-/// 上次选的划线颜色和样式（本次运行内记住）
+/// 上次选的划线颜色和样式（存在本机，下次启动还记得）
 final ValueNotifier<({String color, String style})> hlPref = ValueNotifier((
   color: 'yellow',
   style: 'marker',
 ));
+
+const _hlPrefKey = 'hiana_hl_pref';
+
+/// 把存下来的字符串还原成划线偏好；坏数据、不认识的颜色样式一律退回默认
+({String color, String style}) parseHlPref(String? raw) {
+  var color = 'yellow';
+  var style = 'marker';
+  try {
+    if (raw != null) {
+      final j = jsonDecode(raw);
+      if (j is Map) {
+        if (kHlColors.contains(j['color'])) color = j['color'] as String;
+        if (kHlStyles.contains(j['style'])) style = j['style'] as String;
+      }
+    }
+  } catch (_) {}
+  return (color: color, style: style);
+}
+
+/// 启动时读出上次的划线颜色和样式，并从此每次改动都存起来。出错不挡启动。
+Future<void> loadHlPref([TokenStore? store]) async {
+  final s = store ?? TokenStore();
+  try {
+    hlPref.value = parseHlPref(await s.readKey(_hlPrefKey));
+  } catch (_) {}
+  hlPref.addListener(() {
+    final v = hlPref.value;
+    s
+        .writeKey(_hlPrefKey, jsonEncode({'color': v.color, 'style': v.style}))
+        .catchError((_) {});
+  });
+}
 
 /// 触屏上拖动选区用的手柄：一个主色小圆点。菜单由 SelectableRegion 的 contextMenuBuilder 管，
 /// 所以混入 [TextSelectionHandleControls]（工具条交给 builder，不走 buildToolbar）。

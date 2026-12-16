@@ -60,8 +60,21 @@ class PinLayer {
     required this.onOpen,
     required this.onSelect,
     required this.onMark,
+    this.focusPin,
+    this.focusKey,
+    this.glow = false,
+    this.onResolved,
   });
   final List<Pin> pins;
+
+  /// 从「我的笔记」跳来时要定位的钉子 id：包含它的那一块挂上 [focusKey]（页面据此滚过去），
+  /// [glow] 为真时这一块短暂高亮
+  final String? focusPin;
+  final GlobalKey? focusKey;
+  final bool glow;
+
+  /// 排版后报告：当前讲义里找不到原文的区间钉子 id（页面底部的列表据此提示）
+  final void Function(Set<String> unresolved)? onResolved;
 
   /// 点旧的点状钉子的蓝点
   final void Function(Pin pin) onOpen;
@@ -320,6 +333,8 @@ class MarkdownView extends StatelessWidget {
 
     // 区间划线 → 每块里的小段；找不到原文的不画（还在页面底部的列表里）
     final segsByBlock = <int, List<_Seg>>{};
+    final unresolved = <String>{};
+    var focusBlock = -1;
     for (final p in layer.pins) {
       if (!p.isRange) continue;
       final hit = resolveAnchor(
@@ -330,8 +345,12 @@ class MarkdownView extends StatelessWidget {
         prefix: p.prefix,
         suffix: p.suffix,
       );
-      if (hit == null) continue;
+      if (hit == null) {
+        unresolved.add(p.id);
+        continue;
+      }
       for (final part in page.split(hit.start, hit.end)) {
+        if (p.id == layer.focusPin && focusBlock < 0) focusBlock = part.block;
         if (!specs[part.block].simple) continue;
         (segsByBlock[part.block] ??= []).add(_Seg(part.start, part.end, p));
       }
@@ -359,11 +378,18 @@ class MarkdownView extends StatelessWidget {
       }
       if (at < 0) continue; // 原文已变：只在页面底部的列表里
       (byBlock[at] ??= []).add(p);
+      if (p.id == layer.focusPin) focusBlock = at;
+    }
+    final report = layer.onResolved;
+    if (report != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => report(unresolved));
     }
 
     return [
       for (var i = 0; i < specs.length; i++)
         _PinBlock(
+          key: i == focusBlock ? layer.focusKey : null,
+          focus: i == focusBlock,
           anchor: specs[i].anchor,
           text: specs[i].text,
           simple: specs[i].simple,
@@ -898,6 +924,8 @@ class _Renderer {
 /// 选中后弹出划线工具条，旧的点状钉子在右侧显示蓝点。
 class _PinBlock extends StatefulWidget {
   const _PinBlock({
+    super.key,
+    required this.focus,
     required this.anchor,
     required this.text,
     required this.simple,
@@ -905,6 +933,9 @@ class _PinBlock extends StatefulWidget {
     required this.layer,
     required this.child,
   });
+
+  /// 这一块是要定位的那一块（加一层可淡出的底色）
+  final bool focus;
   final PinAnchor anchor;
   final String text;
   final bool simple;
@@ -1078,6 +1109,20 @@ class _PinBlockState extends State<_PinBlock> {
             ),
           ),
         ),
+      );
+    }
+    if (widget.focus) {
+      final h = Hx.of(context);
+      body = AnimatedContainer(
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(
+          color: layer.glow
+              ? h.accent.withValues(alpha: h.dark ? 0.22 : 0.14)
+              : const Color(0x00000000),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: body,
       );
     }
     if (pins.isEmpty) return body;

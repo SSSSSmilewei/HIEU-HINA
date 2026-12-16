@@ -18,6 +18,14 @@ import 'reader_ui.dart';
 
 export 'reader_ui.dart' show kPinBlue;
 
+/// 这一页里找不到原文的区间钉子 id（讲义排版后由讲义页写入；null = 还没排过版，不提示）
+final unresolvedPinsProvider = StateProvider.family<Set<String>?, String>(
+  (ref, key) => null,
+);
+
+/// 找不到原文时的提示（和网页同一句）
+const kPinMissingText = '当前语言的讲义里找不到这段原文';
+
 /// 讲义下面的两张列表：「本页的讨论」（大家的提问）和「划线与想法」（自己的划线、想法和别人公开的想法）。点开看讨论、回复。
 class PinsSection extends ConsumerWidget {
   const PinsSection({super.key, required this.course, required this.page});
@@ -29,6 +37,7 @@ class PinsSection extends ConsumerWidget {
     final h = Hx.of(context);
     final key = '$course/$page';
     final pins = ref.watch(pinsProvider(key)).valueOrNull ?? const [];
+    final missing = ref.watch(unresolvedPinsProvider(key)) ?? const <String>{};
     if (pins.isEmpty) return const SizedBox.shrink();
     final qs = pins.where((p) => !p.isNote).toList()
       ..sort((a, b) {
@@ -67,6 +76,11 @@ class PinsSection extends ConsumerWidget {
                         ),
                       ),
                       Text(meta, style: TextStyle(fontSize: 12, color: h.sub)),
+                      if (missing.contains(p.id))
+                        Text(
+                          kPinMissingText,
+                          style: TextStyle(fontSize: 12, color: h.badInk),
+                        ),
                     ],
                   ),
                 ),

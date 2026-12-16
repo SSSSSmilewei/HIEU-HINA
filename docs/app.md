@@ -39,7 +39,7 @@
 - 发布前：`flutter analyze`、`flutter test`、`bash tool/check_no_material.sh`。
 - 钉子位置标记和网页同一套规则（`app/lib/widgets/markdown_view.dart`）。
 - **划线与讨论阅读器**（2026-12-16，`markdown_view.dart` + `features/pins/`）：每个内容块自己是一个 `SelectableRegion`（纯 widgets，手柄用自写的 `HxSelectionControls`，菜单用 `contextMenuBuilder` / 桌面鼠标松手后弹的浮层，不用 Material 的 `SelectionArea`）；块内偏移取自 `SelectionListener` 的 `SelectedContentRange`，和块文字对不上时退回「在块文字里搜选中的字」；块文字 = 这块所有 `Text.rich` 的纯文字连起来（项目符号不算），和屏幕上看到的一致，所以偏移和网页对富文本块（公式、行内代码）可能差几个字，找回靠 `quote + prefix + suffix`（`anchor.dart` 移植自 `anchor.ts`，测试 `test/anchor_test.dart`、`test/reader_marks_test.dart`）。
-- **阅读器的限制**：① 只能在一个块内选择，跨段落、跨列表条的选择不支持（每块各是一个选择区，Flutter 的 `SelectableRegion` 不能跨列表项懒加载的兄弟节点共享，改成整页一个区要给整页所有文字都开选择，暂不做）；② 划线只画在「只含一段文字」的块上（段落、标题、列表条、代码、只有一个段落的引用），表格和夹插图的块里能选能存、但不画；③ 找不到原文的划线只在页面底部列表里，没有「原文已变」标记；④ 讨论的蓝色点线、别人想法的灰色虚线只在文字上，右侧没有编号边栏；⑤ 点划线弹的是底部抽屉（窄屏、宽屏都一样，没有浮窗）；⑥ 划线颜色样式只在本次运行里记住；⑦ 旧的段落长按钉问题取消了（和选择冲突），练手题长按仍可发起讨论；⑧ 手机上的触屏选择流程（长按拖手柄 → 工具条）只在桌面做了实测，安卓、iOS 待 CI 包验证。
+- **阅读器的限制**：① 只能在一个块内选择，跨段落、跨列表条的选择不支持（每块各是一个选择区，Flutter 的 `SelectableRegion` 不能跨列表项懒加载的兄弟节点共享，改成整页一个区要给整页所有文字都开选择，暂不做）；② 划线只画在「只含一段文字」的块上（段落、标题、列表条、代码、只有一个段落的引用），表格和夹插图的块里能选能存、但不画；③ 找不到原文的划线只在页面底部列表里（列表里标「当前语言的讲义里找不到这段原文」）；④ 讨论的蓝色点线、别人想法的灰色虚线只在文字上，右侧没有编号边栏；⑤ 点划线：窄屏弹底部抽屉，宽屏（≥900）弹居中对话框（`MiuixOverlayDialog`）；⑥ 划线颜色样式存在本机（`TokenStore` 键 `hiana_hl_pref`），下次启动还记得；⑦ 旧的段落长按钉问题取消了（和选择冲突），练手题长按仍可发起讨论；⑧ 手机上的触屏选择流程（长按拖手柄 → 工具条）只在桌面做了实测，安卓、iOS 待 CI 包验证。
 - 只有 `lib/app/miuix_root.dart` 可以 import `material.dart`（`MaterialApp` 和透明 `Material` 只作底座，flutter_miuix 的输入框依赖它们）；其他文件只 import `flutter/widgets.dart` 和 `flutter_miuix`。
 - 写组件参数前先查 `app/.claude/skills/flutter-miuix/references/`（flutter_miuix 官方附带的组件说明，Apache-2.0，给 Claude Code / Codex 读的工具资料，不是项目文档），不要凭记忆猜。
 
@@ -104,6 +104,7 @@ CI 里的平台配置由 `app/tool/platform_setup.sh` 完成：安卓 INTERNET �
 
 | 日期 | 改了什么 |
 | --- | --- |
+| 2026-12-16 | 阅读器收尾：「我的笔记」点卡片跳讲义时 `LessonPage(focusPin:)` 滚到那颗钉子所在块并短暂高亮（块级淡色底，约 2.4 秒；一屏一屏翻到该块再对齐，原文找不到则停在底部）；划线颜色样式持久化；宽屏左侧导航栏加「词库」「我的笔记」两项（推入二级页，非标签）；宽屏点划线改居中对话框；页面底部列表给找不到原文的钉子标「当前语言的讲义里找不到这段原文」（`unresolvedPinsProvider`）。`test/focus_and_prefs_test.dart`；analyze 无新增，`flutter test` 全过，`check_no_material.sh` 通过，`flutter build linux --release` 通过 |
 | 2026-12-16 | 讲义阅读器重做为「划线与讨论」：块内选中文字弹工具条（五色三样式划线 / 写想法 / 讨论 / 查词 / 复制），划线画进文字，点划线弹抽屉；`Pin` 加区间字段，`/api/pins` 带 `notes=1`，新增 `setPinStyle`、`setPinVisibility`；列表改名「本页的讨论」「划线与想法」；限制见第 5 节。analyze 无错误，`anchor_test`、`reader_marks_test` 通过，Linux 桌面 Xvfb 实测拖选、划线、点划线、查词、发起讨论 |
 | 2026-12-16 | 加词库与我的笔记：`lib/data/dict.dart`、`vocab.dart`、`notes.dart`，`lib/features/vocab/`（查词卡片 `showWordSheet`、词库页）、`lib/features/notes/`；入口在「我的 → 学习工具」；详见 `docs/annotations.md` 第 7 节 |
 | 2026-12-16 | 恢复开发，定位改为四平台：版本 0.6.0+9；加 Linux / Windows / macOS 平台；桌面端内嵌网页、拍照、令牌存储降级（第 8 节）；宽屏侧边导航；`tool/platform_setup.sh`；工作流加四个平台打包。本机验证：analyze 无错误、测试通过、`flutter build linux --release` 通过并 Xvfb 截图；安卓、iOS、Windows、macOS 构建只能等 CI |
