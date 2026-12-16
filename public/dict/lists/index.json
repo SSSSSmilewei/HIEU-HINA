@@ -1,0 +1,124 @@
+[
+ {
+  "id": "cet4",
+  "title": "大学英语四级",
+  "desc": "CET-4 考纲词汇",
+  "count": 3846,
+  "group": "exam"
+ },
+ {
+  "id": "cet6",
+  "title": "大学英语六级",
+  "desc": "CET-6 考纲词汇",
+  "count": 5406,
+  "group": "exam"
+ },
+ {
+  "id": "ky",
+  "title": "考研英语",
+  "desc": "全国硕士研究生招生考试英语词汇",
+  "count": 4801,
+  "group": "exam"
+ },
+ {
+  "id": "toefl",
+  "title": "托福",
+  "desc": "TOEFL 常考词汇",
+  "count": 6970,
+  "group": "exam"
+ },
+ {
+  "id": "ielts",
+  "title": "雅思",
+  "desc": "IELTS 常考词汇",
+  "count": 5038,
+  "group": "exam"
+ },
+ {
+  "id": "gre",
+  "title": "GRE",
+  "desc": "GRE 常考词汇",
+  "count": 7504,
+  "group": "exam"
+ },
+ {
+  "id": "course-cs61a",
+  "title": "CS61A 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 560,
+  "group": "course",
+  "course": "cs61a"
+ },
+ {
+  "id": "course-cs61b",
+  "title": "CS61B 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 600,
+  "group": "course",
+  "course": "cs61b"
+ },
+ {
+  "id": "course-cs61c",
+  "title": "CS61C 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 600,
+  "group": "course",
+  "course": "cs61c"
+ },
+ {
+  "id": "course-cs50x",
+  "title": "CS50x 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 584,
+  "group": "course",
+  "course": "cs50x"
+ },
+ {
+  "id": "course-cs188",
+  "title": "CS188 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 590,
+  "group": "course",
+  "course": "cs188"
+ },
+ {
+  "id": "course-csapp",
+  "title": "CSAPP 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 600,
+  "group": "course",
+  "course": "csapp"
+ },
+ {
+  "id": "course-15445",
+  "title": "CMU 15-445 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 567,
+  "group": "course",
+  "course": "15445"
+ },
+ {
+  "id": "course-cs161",
+  "title": "CS161 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 600,
+  "group": "course",
+  "course": "cs161"
+ },
+ {
+  "id": "course-mit6-s081",
+  "title": "MIT 6.S081 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 600,
+  "group": "course",
+  "course": "mit6-s081"
+ },
+ {
+  "id": "course-fullstackopen",
+  "title": "Full Stack Open 讲义词汇",
+  "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
+  "count": 600,
+  "group": "course",
+  "course": "fullstackopen"
+ }
+]
