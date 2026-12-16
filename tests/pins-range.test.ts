@@ -121,4 +121,104 @@ describe("划线（区间钉子）", () => {
     // 旧接口仍在
     expect((await call("guest", "GET", "/api/pins/recent")).status).toBe(200);
   });
+
+  test("校验补充：开始和结束要一起给、偏移上限、改样式至少给一项", async () => {
+    const { call, member } = setup();
+    await member("lin", "250101001", "林同学");
+    const mk = (extra: object) => call("lin", "POST", "/api/pins", { ...base, kind: "note", body: "", ...extra });
+    expect((await mk({ startOff: 3 })).status).toBe(400);
+    expect((await mk({ endOff: 3 })).status).toBe(400);
+    expect((await mk({ startOff: 0, endOff: 1_000_001 })).status).toBe(400);
+    expect((await mk({ startOff: 0, endOff: 1_000_000 })).status).toBe(200);
+    const hl = await mk(range);
+    expect((await call("lin", "POST", `/api/pins/${hl.data.id}/style`, {})).status).toBe(400);
+  });
+
+  test("只给自己的想法不会从任何接口泄露（别人、游客、管理员都看不到）", async () => {
+    const { call, member } = setup();
+    await member("lin", "250101001", "林同学");
+    await member("chen", "250101002", "陈同学");
+    const secret = await call("lin", "POST", "/api/pins", { ...base, kind: "note", body: "秘密想法ZZZ", ...range });
+    const id = secret.data.id;
+    for (const who of ["chen", "guest", "boot"]) {
+      const dump = JSON.stringify([
+        (await call(who, "GET", "/api/pins?course=cs50x&page=notes-1&notes=1")).data,
+        (await call(who, "GET", "/api/pins?course=cs50x&page=notes-1")).data,
+        (await call(who, "GET", "/api/pins/recent")).data,
+        (await call(who, "GET", "/api/pins/counts?course=cs50x")).data,
+        who === "boot" ? (await call(who, "GET", "/api/admin/pins")).data : "",
+        who === "guest" ? "" : (await call(who, "GET", "/api/pins/mine")).data,
+      ]);
+      expect(dump).not.toContain("秘密想法ZZZ");
+      expect(dump).not.toContain(id);
+    }
+    // 读写一律 404（游客先 401）
+    for (const [m, path, body] of [
+      ["POST", `/api/pins/${id}/messages`, { body: "插嘴" }],
+      ["POST", `/api/pins/${id}/style`, { color: "blue" }],
+      ["POST", `/api/pins/${id}/visibility`, { isPublic: true }],
+      ["POST", `/api/pins/${id}/vote`, {}],
+      ["POST", `/api/pins/${id}/resolve`, { resolved: true }],
+      ["DELETE", `/api/pins/${id}`, undefined],
+    ] as const)
+      for (const who of ["chen", "boot"]) expect((await call(who, m, path, body)).status).toBe(404);
+    expect((await call("lin", "GET", "/api/pins/mine")).data).toHaveLength(1);
+  });
+
+  test("AI 不回答标记（划线和想法）", async () => {
+    const { call, member, env } = setup();
+    (env as any).AI_API_KEY = "test-key";
+    await member("lin", "250101001", "林同学");
+    await member("chen", "250101002", "陈同学");
+    const note = await call("lin", "POST", "/api/pins", { ...base, kind: "note", body: "想法", isPublic: true, ...range });
+    expect((await call("lin", "POST", `/api/pins/${note.data.id}/ai`, {})).status).toBe(400);
+    expect((await call("chen", "POST", `/api/pins/${note.data.id}/ai`, {})).status).toBe(400);
+    const priv = await call("lin", "POST", "/api/pins", { ...base, kind: "note", body: "", ...range });
+    expect((await call("chen", "POST", `/api/pins/${priv.data.id}/ai`, {})).status).toBe(404);
+  });
+
+  test("删除带回复的划线：本人可删，回复和票一起清掉；管理员能删公开的、不能碰私密的", async () => {
+    const { call, member, env } = setup();
+    await member("lin", "250101001", "林同学");
+    await member("chen", "250101002", "陈同学");
+    const a = await call("lin", "POST", "/api/pins", { ...base, kind: "note", body: "想法", isPublic: true, ...range });
+    await call("chen", "POST", `/api/pins/${a.data.id}/messages`, { body: "同意" });
+    expect((await call("chen", "DELETE", `/api/pins/${a.data.id}`)).status).toBe(403);
+    expect((await call("lin", "DELETE", `/api/pins/${a.data.id}`)).data).toEqual({ ok: true });
+    for (const t of ["pins", "pin_messages"]) expect((await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first<{ n: number }>())?.n).toBe(0);
+    expect((await call("lin", "DELETE", `/api/pins/${a.data.id}`)).status).toBe(404);
+    const b = await call("chen", "POST", "/api/pins", { ...base, kind: "note", body: "陈的公开", isPublic: true, ...range });
+    await call("lin", "POST", `/api/pins/${b.data.id}/messages`, { body: "回复" });
+    expect((await call("boot", "DELETE", `/api/pins/${b.data.id}`)).data).toEqual({ ok: true });
+    // 带回复的讨论：本人不能撤回（409），管理员可以
+    const q = await call("lin", "POST", "/api/pins", { ...base, kind: "question", body: "为何？", ...range });
+    await call("chen", "POST", `/api/pins/${q.data.id}/messages`, { body: "因为" });
+    expect((await call("lin", "DELETE", `/api/pins/${q.data.id}`)).status).toBe(409);
+    expect((await call("boot", "DELETE", `/api/pins/${q.data.id}`)).data).toEqual({ ok: true });
+  });
+
+  test("一页钉子超过 100 个时不超出 D1 的 100 个绑定参数上限", async () => {
+    const { call, member, env } = setup();
+    await member("lin", "250101001", "林同学");
+    const real = env.DB;
+    (env as any).DB = {
+      prepare: (sql: string) =>
+        new Proxy(real.prepare(sql), {
+          get(t: any, k) {
+            if (k === "bind") return (...v: unknown[]) => (v.length > 100 ? (() => { throw new Error("D1_ERROR: too many SQL variables"); })() : t.bind(...v));
+            const f = t[k];
+            return typeof f === "function" ? f.bind(t) : f;
+          },
+        }),
+      batch: (s: unknown[]) => real.batch(s as any),
+    };
+    for (let i = 0; i < 130; i++) await call("lin", "POST", "/api/pins", { ...base, kind: "note", body: i % 2 ? "x" : "", isPublic: true, ...range, startOff: i, endOff: i + 5 });
+    const page = await call("lin", "GET", "/api/pins?course=cs50x&page=notes-1&notes=1");
+    expect(page.status).toBe(200);
+    expect(page.data).toHaveLength(130);
+    expect(page.data.filter((p: any) => p.messages.length).length).toBe(65);
+    const mine = await call("lin", "GET", "/api/pins/mine");
+    expect(mine.status).toBe(200);
+    expect(mine.data).toHaveLength(130);
+  });
 });

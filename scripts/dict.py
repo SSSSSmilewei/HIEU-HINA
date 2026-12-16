@@ -13,6 +13,10 @@
 分片：按小写词的前两个字符（a-z 以外的字符记 _，不足两个字符补 _），每片 {小写词: 条目}。
 条目字段：w 原词、p 音标、t 中文释义（\n 分行）、d 英文释义、g 考试标签、x 变形、r 词频排名（0 表示没有）。
 
+补充：scripts/dict-cs.json 是计算机术语表（ECDICT 里没有或译得不贴切的词，如 hashable、Python、closure），
+合并进词典：释义排在 ECDICT 原释义前面，ECDICT 没有的词直接新增，值以 "!" 开头则完全替换原释义。
+另外收入：站内讲义里出现 3 次以上的词组（look up、in place 之类），以及「常用动词 + 小品词」的短语动词。
+
 词表：考试标签各一张；课程词汇按讲义英文原文的词频排序，去掉最常见的 2000 词，取前 600。
 
 用法：python3 scripts/dict.py
@@ -30,6 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / ".staging" / "ecdict" / "ecdict.csv"
 OUT = ROOT / "public" / "dict"
 COURSES = ROOT / "content" / "courses"
+CS_GLOSSARY = ROOT / "scripts" / "dict-cs.json"
+PARTICLES = {"up", "down", "out", "off", "on", "in", "over", "away", "back", "through", "about", "around", "along", "into", "with", "for", "at", "apart"}
 
 RANK_LIMIT = 60000
 WORD_RE = re.compile(r"^[A-Za-z][A-Za-z'\-]*$")
@@ -118,6 +124,55 @@ def course_tokens(course: str | None = None) -> Counter:
     return c
 
 
+def course_phrases() -> Counter:
+    """讲义里连续出现的 2–3 个词（同一句内）的次数"""
+    c = Counter()
+    run_re = re.compile(r"[A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*)*")
+    for p in english_markdown_files():
+        text = strip_code(p.read_text(encoding="utf-8", errors="ignore"))
+        for run in run_re.findall(text):
+            ws = run.lower().split(" ")
+            for n in (2, 3):
+                for i in range(len(ws) - n + 1):
+                    c[" ".join(ws[i : i + n])] += 1
+    return c
+
+
+def apply_glossary(rows: dict, chosen: dict):
+    """把 dict-cs.json 合并进 rows / chosen（见文件头说明）"""
+    data = json.loads(CS_GLOSSARY.read_text(encoding="utf-8")) if CS_GLOSSARY.exists() else {}
+    n_new = n_merge = 0
+    for key, val in data.items():
+        if key.startswith("_"):
+            continue
+        item = {"t": val} if isinstance(val, str) else dict(val)
+        t = item["t"]
+        replace = t.startswith("!")
+        mine = [ln.strip() for ln in t.lstrip("!").replace(" / ", "\n").split("\n") if ln.strip()]
+        row = rows.get(key)
+        if row is None:
+            row = {c: "" for c in ("word", "phonetic", "definition", "translation", "tag", "exchange", "bnc", "frq", "collins", "oxford")}
+            row["word"] = item.get("w", key)
+            n_new += 1
+        else:
+            row = dict(row)
+            n_merge += 1
+            if "w" in item:
+                row["word"] = item["w"]
+        old = [] if replace else [ln.strip() for ln in row["translation"].replace("\\n", "\n").split("\n") if ln.strip()]
+        lines = mine + [ln for ln in old if ln not in mine]
+        row["translation"] = "\n".join(lines[:6])
+        if item.get("p"):
+            row["phonetic"] = item["p"]
+        if item.get("d"):
+            row["definition"] = item["d"]
+        if item.get("x"):
+            row["exchange"] = item["x"]
+        rows[key] = row
+        chosen[key] = row
+    print(f"计算机术语表：新增 {n_new}，合并 {n_merge}")
+
+
 def main():
     if not SRC.exists():
         sys.exit(f"缺少 {SRC}，先下载 ECDICT 的 ecdict.csv")
@@ -165,11 +220,27 @@ def main():
         if ok:
             chosen[key] = row
 
+    # 词组：讲义里出现 3 次以上的，以及「常用动词 + 小品词」的短语动词
+    phrases = course_phrases()
+    n_phrase = 0
+    for key, row in rows.items():
+        if " " not in key or key in chosen or not PHRASE_RE.match(row["word"].strip()):
+            continue
+        parts = key.split(" ")
+        verb = rows.get(parts[0])
+        phrasal = len(parts) == 2 and parts[1] in PARTICLES and verb is not None and 0 < rank_of(verb) <= 3000
+        if phrases.get(key, 0) >= 3 or phrasal:
+            chosen[key] = row
+            n_phrase += 1
+    print(f"补收词组 {n_phrase}")
+
     # 讲义里出现的变形词，要保证原形在
     for tok in list(seen):
         lem = lemma_of.get(tok)
         if lem and lem in rows and lem not in chosen:
             chosen[lem] = rows[lem]
+
+    apply_glossary(rows, chosen)
 
     shards: dict[str, dict] = {}
     for key, row in chosen.items():

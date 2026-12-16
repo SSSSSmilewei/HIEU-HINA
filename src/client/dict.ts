@@ -10,20 +10,28 @@ function getShard(name: string): Promise<DictShard | null> {
   if (shards.has(name)) return Promise.resolve(shards.get(name) ?? null);
   const running = inflight.get(name);
   if (running) return running;
+  // 没有这个分片（404、或站点回了网页）= 词典里没有这些词，记下来不再取；
+  // 断网、服务器出错则抛错（不缓存），让界面说「查词失败」而不是「词典里没有」
   const p = fetch(shardUrl(name))
     .then(async (res) => {
-      if (!res.ok) return null;
-      const data = (await res.json()) as DictShard;
+      if (res.status >= 500 || res.status === 429) throw new Error(`词典加载失败（${res.status}）`);
+      let data: DictShard | null = null;
+      if (res.ok) {
+        try {
+          data = (await res.json()) as DictShard;
+        } catch {
+          data = null;
+        }
+      }
       shards.set(name, data);
       return data;
     })
-    .catch(() => null)
     .finally(() => inflight.delete(name));
   inflight.set(name, p);
   return p;
 }
 
-/** 查一个英文词（含变形还原）；查不到返回 null */
+/** 查一个英文词（含变形还原）；查不到返回 null；网络出错时抛错 */
 export function lookup(word: string): Promise<Lookup | null> {
   return lookupWith(word, getShard);
 }
@@ -36,9 +44,13 @@ export function lookupCached(word: string): Lookup | null | undefined {
 export async function lookupMemo(word: string): Promise<Lookup | null> {
   const k = normalizeWord(word);
   if (looked.has(k)) return looked.get(k) ?? null;
-  const r = await lookup(word);
-  looked.set(k, r);
-  return r;
+  try {
+    const r = await lookup(word);
+    looked.set(k, r);
+    return r;
+  } catch {
+    return null; // 出错的结果不缓存，下次还会再试
+  }
 }
 
 /** 词条的第一行中文释义，列表里用 */

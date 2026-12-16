@@ -45,7 +45,7 @@
   "id": "course-cs61a",
   "title": "CS61A 讲义词汇",
   "desc": "按英文讲义里出现的次数排序，去掉了最常见的 2000 个词",
-  "count": 560,
+  "count": 569,
   "group": "course",
   "course": "cs61a"
  },

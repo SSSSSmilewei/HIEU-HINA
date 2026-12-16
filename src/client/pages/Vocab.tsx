@@ -6,7 +6,7 @@ import { Icon } from "../icons";
 import { Link, useQuery } from "../router";
 import { loginHref, useMe, useRequireLogin } from "../session";
 import { Bar, Empty, ErrorBox, Seg, Skeleton, useConfirm, useTitle, useToast } from "../ui";
-import { normalizeWord, type DictEntry, type WordList } from "../../shared/dict";
+import { csvCell, normalizeWord, type DictEntry, type WordList } from "../../shared/dict";
 import { useLocation } from "../router";
 import "../styles/vocab.css";
 
@@ -107,6 +107,7 @@ function Bolded({ text, word }: { text: string; word: string }) {
 
 const PAGE = 50;
 
+
 function Book() {
   const stats = useVocabStats();
   const list = useVocabList();
@@ -136,12 +137,11 @@ function Book() {
 
   const exportCsv = async () => {
     const items = list.data ?? [];
-    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-    const out = ["单词,音标,释义,语境,出处,状态"];
+    const out = ["单词,音标,释义,语境,备注,出处,状态"];
     for (const it of items) {
       const r = await lookupMemo(it.word);
       const src = it.course && it.page ? `${it.course}/${it.page}` : "";
-      out.push([it.word, r?.entry.p ? `/${r.entry.p}/` : "", (r?.entry.t ?? "").replace(/\n/g, "；"), it.context ?? "", src, STATUS_TEXT[it.status]].map(esc).join(","));
+      out.push([it.word, r?.entry.p ? `/${r.entry.p}/` : "", (r?.entry.t ?? "").replace(/\n/g, "；"), it.context ?? "", it.note ?? "", src, STATUS_TEXT[it.status]].map(csvCell).join(","));
     }
     const blob = new Blob([`﻿${out.join("\r\n")}`], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
@@ -303,13 +303,14 @@ function shuffle<T>(xs: T[]): T[] {
 }
 
 function Review({ onGoLists }: { onGoLists: () => void }) {
-  const stats = useVocabStats();
   const [queue, setQueue] = useState<VocabItem[] | null>(null);
   const [loadErr, setLoadErr] = useState<Error | null>(null);
   const [free, setFree] = useState(false);
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false);
   const [counts, setCounts] = useState([0, 0, 0, 0]);
+  /** 本轮里「忘了」而排到队尾重来的次数（不算新词，统计「复习了几个词」时要减掉） */
+  const [again, setAgain] = useState(0);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
 
@@ -323,6 +324,7 @@ function Review({ onGoLists }: { onGoLists: () => void }) {
       setI(0);
       setShown(false);
       setCounts([0, 0, 0, 0]);
+      setAgain(0);
     } catch (e) {
       setLoadErr(e as Error);
     }
@@ -336,8 +338,13 @@ function Review({ onGoLists }: { onGoLists: () => void }) {
       setBusy(true);
       try {
         // 随便复习（没到期的词）也记录，让间隔照常推进
-        await reviewWord(cur.word, g);
+        const next = await reviewWord(cur.word, g);
         setCounts((c) => c.map((n, k) => (k === g ? n + 1 : n)));
+        // 忘了的词排到队尾，本轮结束前再过一遍（服务器上它 10 分钟后才到期，不会自己回来）
+        if (g === 0) {
+          setQueue((q) => (q ? [...q, next] : q));
+          setAgain((n) => n + 1);
+        }
         setI((n) => n + 1);
         setShown(false);
       } catch (e) {
@@ -351,8 +358,9 @@ function Review({ onGoLists }: { onGoLists: () => void }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("input, textarea, select, [contenteditable]")) return;
+      const t = e.target instanceof Element ? e.target : null;
+      if (t?.closest("input, textarea, select, [contenteditable], [role=dialog]")) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       if (e.key === " " && cur && !shown) {
         e.preventDefault();
         setShown(true);
@@ -382,12 +390,12 @@ function Review({ onGoLists }: { onGoLists: () => void }) {
           </div>
         }
       >
-        {free ? "学习中的词会在你复习过之后出现在这里。" : `今天已经复习了 ${stats.data?.today ?? 0} 个词。到期的词会在这里排队，没有到期时也可以随便复习学习中的词。`}
+        {free ? "学习中的词会在你复习过之后出现在这里。" : "到期的词会在这里排队；没有到期时，也可以随便复习学习中的词。"}
       </Empty>
     );
 
   if (!cur) {
-    const total = counts.reduce((a, b) => a + b, 0);
+    const total = counts.reduce((a, b) => a + b, 0) - again;
     return (
       <div className="card vr-done">
         <span className="h2">复习完成</span>

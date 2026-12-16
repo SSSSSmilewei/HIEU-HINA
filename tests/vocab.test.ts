@@ -48,11 +48,23 @@ describe("间隔重复 srs", () => {
     expect(r).toMatchObject({ reps: 0, lapses: 2, intervalDays: 0, status: "learning", dueAt: now + 600_000 });
     expect(r.ease).toBe(1.3);
   });
-  test("模糊：间隔至少 1 天，×1.2", () => {
-    expect(schedule(base, 1, now)).toMatchObject({ intervalDays: 1, reps: 1, dueAt: now + DAY });
+  test("模糊：间隔至少 1 天，×1.2 取整，不算答对（reps 不增加）", () => {
+    expect(schedule(base, 1, now)).toMatchObject({ intervalDays: 1, reps: 0, dueAt: now + DAY, status: "learning" });
     const r = schedule({ ease: 2.5, intervalDays: 10, reps: 2, lapses: 0 }, 1, now);
-    expect(r.intervalDays).toBeCloseTo(12);
+    expect(r).toMatchObject({ intervalDays: 12, reps: 2 });
     expect(r.ease).toBeCloseTo(2.35);
+    expect(Number.isInteger(schedule({ ease: 2.5, intervalDays: 7, reps: 2, lapses: 0 }, 1, now).intervalDays)).toBe(true);
+    // 一直「模糊」永远不会变成已掌握
+    let s: any = { ease: 2.5, intervalDays: 30, reps: 2, lapses: 0 };
+    for (let i = 0; i < 5; i++) s = schedule(s, 1, now);
+    expect(s.status).toBe("learning");
+  });
+  test("上限：ease 不超过 3.5、间隔不超过 3650 天、ease 保留两位小数", () => {
+    let s: any = { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0 };
+    for (let i = 0; i < 30; i++) s = schedule(s, 3, now);
+    expect(s.ease).toBe(3.5);
+    expect(s.intervalDays).toBe(3650);
+    expect(schedule({ ease: 2.35, intervalDays: 5, reps: 3, lapses: 0 }, 0, now).ease).toBe(2.15);
   });
   test("认识：1 天、3 天，之后乘 ease 取整", () => {
     const a = schedule(base, 2, now);
@@ -154,6 +166,49 @@ describe("词库接口", () => {
     expect((await call("lin", "DELETE", "/api/vocab/run")).data).toEqual({ ok: true });
     expect((await call("lin", "DELETE", "/api/vocab/run")).status).toBe(404);
     expect((await call("lin", "GET", "/api/vocab/stats")).data.total).toBe(0);
+  });
+
+  test("弯引号规范成直撇号；叫 bulk 的词也能改备注和删除", async () => {
+    const { call, member } = setup();
+    await member("lin", "250101001", "林同学");
+    expect((await call("lin", "POST", "/api/vocab", { word: "Don’t" })).data.word).toBe("don't");
+    expect((await call("lin", "POST", "/api/vocab", { word: "well‐known" })).data.word).toBe("well-known");
+    expect((await call("lin", "POST", "/api/vocab/don%E2%80%99t", { note: "别" })).data).toMatchObject({ word: "don't", note: "别" });
+    await call("lin", "POST", "/api/vocab", { word: "bulk" });
+    const e = await call("lin", "POST", "/api/vocab/bulk", { note: "大批", status: "learning" });
+    expect(e.status).toBe(200);
+    expect(e.data).toMatchObject({ word: "bulk", note: "大批", status: "learning" });
+    expect((await call("lin", "POST", "/api/vocab/bulk", { words: ["x1y".replace(/\d/g, "")] })).data.added).toBe(1);
+    expect((await call("lin", "DELETE", "/api/vocab/bulk")).data).toEqual({ ok: true });
+    expect((await call("lin", "POST", "/api/vocab/stats", { note: "x" })).status).toBe(404);
+  });
+
+  test("到期列表：最久没复习的在前；标「已掌握」后 reps ≥ 3；标回新词清零", async () => {
+    const { call, member, env } = setup();
+    await member("lin", "250101001", "林同学");
+    for (const w of ["alpha", "beta", "gamma"]) await call("lin", "POST", "/api/vocab", { word: w });
+    const now = Date.now();
+    await env.DB.prepare("UPDATE vocab SET due_at = ? WHERE word = 'gamma'").bind(now - 3 * DAY).run();
+    await env.DB.prepare("UPDATE vocab SET due_at = ? WHERE word = 'alpha'").bind(now - DAY).run();
+    await env.DB.prepare("UPDATE vocab SET due_at = ? WHERE word = 'beta'").bind(now - 2 * DAY).run();
+    expect((await call("lin", "GET", "/api/vocab?due=1")).data.map((x: any) => x.word)).toEqual(["gamma", "beta", "alpha"]);
+    const k = await call("lin", "POST", "/api/vocab/alpha", { status: "known" });
+    expect(k.data).toMatchObject({ status: "known", reps: 3, intervalDays: 30 });
+    // 已掌握之后再复习「认识」不会把间隔缩回去
+    expect((await call("lin", "POST", "/api/vocab/alpha/review", { grade: 2 })).data.intervalDays).toBeGreaterThanOrEqual(30);
+    expect((await call("lin", "POST", "/api/vocab/alpha", { status: "new" })).data).toMatchObject({ status: "new", reps: 0, intervalDays: 0, ease: 2.5 });
+  });
+
+  test("stats.today 按北京时间零点算", async () => {
+    const { call, member, env } = setup();
+    await member("lin", "250101001", "林同学");
+    for (const w of ["early", "late", "mid"]) await call("lin", "POST", "/api/vocab", { word: w });
+    const dayStart = Date.parse(`${new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10)}T00:00:00+08:00`);
+    await env.DB.prepare("UPDATE vocab SET created_at = ? WHERE word = 'early'").bind(dayStart - 1).run();
+    await env.DB.prepare("UPDATE vocab SET created_at = ? WHERE word = 'late'").bind(dayStart).run();
+    const st = (await call("lin", "GET", "/api/vocab/stats")).data;
+    expect(st.total).toBe(3);
+    expect(st.today).toBe(2);
   });
 
   test("上限 20000：超出回 409", async () => {

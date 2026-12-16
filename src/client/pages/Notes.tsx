@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { relativeTime, useApi } from "../api";
-import { Link } from "../router";
+import { Link, useLocation } from "../router";
+import { loginHref, useMe } from "../session";
 import { Empty, ErrorBox, Seg, Skeleton, useTitle } from "../ui";
 import "../styles/vocab.css";
 
@@ -29,11 +30,15 @@ interface NotePin {
 type Type = "highlight" | "thought" | "question";
 const TYPE_TEXT: Record<Type, string> = { highlight: "划线", thought: "想法", question: "讨论" };
 
+const PAGE = 100;
 const typeOf = (p: NotePin): Type => (p.kind === "question" ? "question" : p.messages[0]?.body?.trim() ? "thought" : "highlight");
 
 export function NotesPage() {
   useTitle("我的笔记");
-  const { data, error, loading, reload } = useApi<NotePin[]>("/api/pins/mine");
+  const { me } = useMe();
+  const { path, search } = useLocation();
+  const { data, error, loading, reload } = useApi<NotePin[]>(me.role ? "/api/pins/mine" : null);
+  const [limit, setLimit] = useState(PAGE);
   const [type, setType] = useState<"" | Type>("");
   const [course, setCourse] = useState("");
   const [q, setQ] = useState("");
@@ -53,7 +58,7 @@ export function NotesPage() {
       return [p.quote, p.snippet, p.messages[0]?.body, p.itemTitle].some((s) => (s ?? "").toLowerCase().includes(t));
     });
     const byCourse = new Map<string, { title: string; items: Map<string, { title: string; pins: NotePin[] }> }>();
-    for (const p of rows) {
+    for (const p of rows.slice(0, limit)) {
       const c = byCourse.get(p.course) ?? { title: p.courseTitle, items: new Map() };
       byCourse.set(p.course, c);
       const it = c.items.get(p.item) ?? { title: p.itemTitle, pins: [] };
@@ -61,7 +66,8 @@ export function NotesPage() {
       it.pins.push(p);
     }
     return { rows, byCourse: [...byCourse] };
-  }, [data, type, course, q]);
+  }, [data, type, course, q, limit]);
+  useEffect(() => setLimit(PAGE), [type, course, q]);
 
   return (
     <div className="page notes">
@@ -69,7 +75,18 @@ export function NotesPage() {
         <h1 className="h1">我的笔记</h1>
         <p className="small sub pretty">汇总你在各门课程讲义里的划线、想法和讨论，点一条回到原文。</p>
       </header>
-      {error ? (
+      {!me.role ? (
+        <Empty
+          title="需要登录"
+          action={
+            <Link to={loginHref(path + search)} className="btn btn-primary">
+              登录
+            </Link>
+          }
+        >
+          登录后，你在讲义里的划线、想法和讨论会汇总在这里。
+        </Empty>
+      ) : error ? (
         <ErrorBox error={error} onRetry={() => void reload()} />
       ) : loading ? (
         <Skeleton h={260} r={22} />
@@ -117,6 +134,11 @@ export function NotesPage() {
                 ))}
               </section>
             ))
+          )}
+          {groups.rows.length > limit && (
+            <button type="button" className="btn btn-ghost" style={{ alignSelf: "center" }} onClick={() => setLimit(limit + PAGE)}>
+              显示更多（还有 {groups.rows.length - limit} 条）
+            </button>
           )}
         </>
       )}

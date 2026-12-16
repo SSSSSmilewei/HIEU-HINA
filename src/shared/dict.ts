@@ -167,7 +167,55 @@ export async function lookupWith(raw: string, get: (shard: string) => Promise<Di
     const hit = await find(guess);
     if (hit) return { query, entry: hit.entry, formNote: formNoteFor(query, hit.entry) ?? `${hit.entry.w} 的变形` };
   }
+  // 连字符复合词（higher-order、non-pure）：词典里没有就按各部分拼出释义
+  if (query.includes("-")) {
+    const parts = query.split("-").filter(Boolean);
+    if (parts.length >= 2 && parts.length <= 4) {
+      const lines: string[] = [];
+      for (const part of parts) {
+        const pre = PREFIX_MEANING[part];
+        if (pre) {
+          lines.push(`${part}-：${pre}`);
+          continue;
+        }
+        const hit = part.length > 1 ? await lookupWith(part, get) : null;
+        if (!hit) return null;
+        lines.push(`${part}：${shortMeaning(hit.entry.t)}`);
+      }
+      return { query, entry: { w: query, t: lines.join("\n") }, formNote: "复合词，按各部分拼出，仅供参考" };
+    }
+  }
   return null;
+}
+
+/** 复合词里常见的前缀（词典里的单字释义不合适，单独给） */
+const PREFIX_MEANING: Record<string, string> = {
+  pre: "预先，之前",
+  non: "非，不",
+  re: "重新，再",
+  sub: "子，次，下",
+  multi: "多",
+  self: "自己，自我",
+  co: "共同，协同",
+  un: "不，未",
+  anti: "反，抗",
+  semi: "半",
+  inter: "相互，之间",
+  over: "过度，超过",
+  under: "不足，在下",
+  out: "向外，超出",
+  mid: "中间",
+  post: "之后",
+  cross: "交叉，跨",
+  meta: "元，关于自身的",
+  de: "去除，相反",
+  mis: "错误地",
+};
+
+/** 释义的第一条的前几个义项，去掉词性和 [计] 之类的标记 */
+function shortMeaning(t: string): string {
+  const first = splitTranslation(t)[0]?.text ?? t;
+  return first.split(/[,，;；]/).slice(0, 2).join("，").replace(/\s+/g, " ").trim().slice(0, 24);
 }
 
 function formNoteFor(query: string, entry: DictEntry): string | undefined {
@@ -183,6 +231,10 @@ export function guesses(w: string): string[] {
   if (w.endsWith("'s")) add(w.slice(0, -2));
   if (w.endsWith("s'")) add(w.slice(0, -1));
   if (w.endsWith("ies")) add(`${w.slice(0, -3)}y`);
+  if (w.endsWith("ves")) {
+    add(`${w.slice(0, -3)}f`);
+    add(`${w.slice(0, -3)}fe`);
+  }
   if (w.endsWith("es")) add(w.slice(0, -2));
   if (w.endsWith("s")) add(w.slice(0, -1));
   if (w.endsWith("ied")) add(`${w.slice(0, -3)}y`);
@@ -216,6 +268,12 @@ export function sentenceAround(text: string, start: number, end: number): string
     s = `…${s.slice(from, from + 280)}…`;
   }
   return s;
+}
+
+/** CSV 单元格：加引号并转义；以 = + - @ 或制表符、回车开头的前面补一个单引号，防止表格软件当公式执行 */
+export function csvCell(v: string): string {
+  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  return `"${safe.replace(/"/g, '""')}"`;
 }
 
 /** 词表索引 */

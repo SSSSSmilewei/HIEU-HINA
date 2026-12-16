@@ -18,7 +18,8 @@ const WORD_RE = /^[a-z][a-z'\- ]{0,47}$/;
 /** 单词规范化：去首尾空白、转小写、中间连续空白并成一个；不合格返回 null */
 export function normalizeWord(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
-  const w = raw.trim().toLowerCase().replace(/\s+/g, " ");
+  // 讲义里是弯引号和各种连字符：规范成直撇号和普通连字符，和网页查词（shared/dict.ts）一致
+  const w = raw.trim().toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[‐-—]/g, "-").replace(/\s+/g, " ");
   return WORD_RE.test(w) ? w : null;
 }
 
@@ -37,7 +38,7 @@ const AddInput = z.object({
   note: optText(1000),
 });
 const BulkInput = z.object({ words: z.array(z.string()).max(BULK_LIMIT, `一次最多加 ${BULK_LIMIT} 个词`), source: optText(60) });
-const EditInput = z.object({ note: optText(1000), status: z.enum(["new", "learning", "known"]).optional() });
+export const EditInput = z.object({ note: optText(1000), status: z.enum(["new", "learning", "known"]).optional() });
 const ReviewInput = z.object({ grade: z.number().int().min(0).max(3) });
 
 interface VocabRow {
@@ -85,6 +86,33 @@ async function countOf(c: Ctx, userId: string): Promise<number> {
 
 const fullMessage = `生词本已满（最多 ${VOCAB_LIMIT} 个词），请先删掉一些再添加`;
 
+async function editWord(c: Ctx, userId: string, word: string, raw: unknown) {
+  const input = EditInput.parse(raw);
+  const row = await getRow(c, userId, word);
+  if (!row) throw new HttpError(404, "生词本里没有这个词");
+  const now = Date.now();
+  let { status, interval_days: interval, due_at: due, reps, lapses, ease } = row;
+  if (input.status && input.status !== row.status) {
+    status = input.status;
+    if (status === "known") {
+      interval = Math.max(interval, 30);
+      reps = Math.max(reps, 3);
+      due = now + interval * 86_400_000;
+    } else if (status === "new") {
+      interval = 0;
+      due = now;
+      reps = 0;
+      lapses = 0;
+      ease = 2.5;
+    } else due = Math.min(due, now);
+  }
+  const note = input.note === undefined ? row.note : input.note || null;
+  await c.env.DB.prepare("UPDATE vocab SET note = ?, status = ?, interval_days = ?, due_at = ?, reps = ?, lapses = ?, ease = ?, updated_at = ? WHERE user_id = ? AND word = ?")
+    .bind(note, status, interval, due, reps, lapses, ease, now, userId, word)
+    .run();
+  return json(view((await getRow(c, userId, word)) as VocabRow));
+}
+
 export function vocabRoutes(api: Router) {
   // 路由按注册顺序匹配：bulk、stats 这两条静态路径要写在 /:word 之前
 
@@ -109,7 +137,9 @@ export function vocabRoutes(api: Router) {
       const like = `%${q.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
       binds.push(like, like);
     }
-    const rows = await c.env.DB.prepare(`SELECT * FROM vocab WHERE ${where.join(" AND ")} ORDER BY updated_at DESC, word LIMIT ${VOCAB_LIMIT}`)
+    // 到期复习：最久没复习的（到期时间最早的）排前面；其余按最近改动
+    const order = c.url.searchParams.get("due") === "1" ? "due_at, word" : "updated_at DESC, word";
+    const rows = await c.env.DB.prepare(`SELECT * FROM vocab WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ${VOCAB_LIMIT}`)
       .bind(...binds)
       .all<VocabRow>();
     return json(rows.results.map(view));
@@ -140,7 +170,10 @@ export function vocabRoutes(api: Router) {
   /** 批量加（从词表加）：不合格的词跳过，已有的不覆盖；回 { added 新加了几个, total 现在一共几个 } */
   api.post("/api/vocab/bulk", async (c) => {
     const u = requireUser(c);
-    const { words, source } = BulkInput.parse(await c.body());
+    const raw = await c.body();
+    // "bulk" 本身也是个英文单词：没有 words 数组、带 note / status 的请求当作修改这个词
+    if (raw && typeof raw === "object" && !("words" in raw) && ("note" in raw || "status" in raw)) return editWord(c, u.id, "bulk", raw);
+    const { words, source } = BulkInput.parse(raw);
     const clean = [...new Set(words.map(normalizeWord).filter((w): w is string => !!w))];
     const db = c.env.DB;
     const before = await countOf(c, u.id);
@@ -193,33 +226,10 @@ export function vocabRoutes(api: Router) {
     return json({ total: r?.total ?? 0, new: r?.n_new ?? 0, learning: r?.learning ?? 0, known: r?.known ?? 0, due: r?.due ?? 0, today: r?.today ?? 0 });
   });
 
-  /** 改备注、手动标状态。标「已掌握」时间隔至少 30 天；标回「新词」就从头再来 */
+  /** 改备注、手动标状态。标「已掌握」时间隔至少 30 天（reps 至少算 3 次）；标回「新词」就从头再来 */
   api.post("/api/vocab/:word", async (c) => {
     const u = requireUser(c);
-    const word = wordOr400(c.params.word);
-    const input = EditInput.parse(await c.body());
-    const row = await getRow(c, u.id, word);
-    if (!row) throw new HttpError(404, "生词本里没有这个词");
-    const now = Date.now();
-    let { status, interval_days: interval, due_at: due, reps, lapses, ease } = row;
-    if (input.status && input.status !== row.status) {
-      status = input.status;
-      if (status === "known") {
-        interval = Math.max(interval, 30);
-        due = now + interval * 86_400_000;
-      } else if (status === "new") {
-        interval = 0;
-        due = now;
-        reps = 0;
-        lapses = 0;
-        ease = 2.5;
-      } else due = Math.min(due, now);
-    }
-    const note = input.note === undefined ? row.note : input.note || null;
-    await c.env.DB.prepare("UPDATE vocab SET note = ?, status = ?, interval_days = ?, due_at = ?, reps = ?, lapses = ?, ease = ?, updated_at = ? WHERE user_id = ? AND word = ?")
-      .bind(note, status, interval, due, reps, lapses, ease, now, u.id, word)
-      .run();
-    return json(view((await getRow(c, u.id, word)) as VocabRow));
+    return editWord(c, u.id, wordOr400(c.params.word), await c.body());
   });
 
   /** 复习打分：0 忘了、1 模糊、2 认识、3 太简单 */

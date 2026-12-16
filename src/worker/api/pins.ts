@@ -26,6 +26,9 @@ import { activeExam } from "./exams";
 const PinColor = z.enum(["yellow", "green", "blue", "pink", "purple"]);
 const PinStyle = z.enum(["marker", "wavy", "line"]);
 
+/** 偏移量上限：讲义的一个块不会有这么多字，防止乱填 */
+const MAX_OFFSET = 1_000_000;
+
 const PinInput = z.object({
   course: z.string().max(60),
   page: z.string().max(60),
@@ -43,8 +46,8 @@ const PinInput = z.object({
    * startOff / endOff 是相对 anchorKey 块文字开头的字符偏移（UTF-16 下标），endOff 可超出本块（跨段）；
    * quote 被划的原文，prefix / suffix 前后文，color 颜色，style 样式。
    */
-  startOff: z.number().int().min(0).nullable().optional(),
-  endOff: z.number().int().min(0).nullable().optional(),
+  startOff: z.number().int().min(0).max(MAX_OFFSET).nullable().optional(),
+  endOff: z.number().int().min(0).max(MAX_OFFSET).nullable().optional(),
   quote: z.string().max(1000).nullable().optional(),
   prefix: z.string().max(64).nullable().optional(),
   suffix: z.string().max(64).nullable().optional(),
@@ -52,8 +55,9 @@ const PinInput = z.object({
   style: PinStyle.nullable().optional(),
 })
   .refine((p) => p.kind === "note" || p.body.length > 0, { message: "写一句你的问题", path: ["body"] })
+  .refine((p) => (p.startOff == null) === (p.endOff == null), { message: "划线的开始和结束位置要一起给", path: ["endOff"] })
   .refine((p) => p.startOff == null || p.endOff == null || p.endOff > p.startOff, { message: "划线的结束位置要在开始位置之后", path: ["endOff"] });
-const StyleInput = z.object({ color: PinColor.optional(), style: PinStyle.optional() });
+const StyleInput = z.object({ color: PinColor.optional(), style: PinStyle.optional() }).refine((s) => s.color || s.style, { message: "要换颜色或样式" });
 const Body = z.object({ body: z.string().trim().min(1, "写点什么").max(2000) });
 
 interface PinRow {
@@ -99,31 +103,39 @@ function authorLabel(c: Ctx, a: Author | undefined, agent: boolean): string {
   return a.role === "admin" ? `${shown}（管理员）` : shown;
 }
 
+/** D1 一条语句最多 100 个绑定参数，IN (...) 里的列表要分批查（留出余量给别的参数） */
+async function inChunks<T>(items: string[], run: (part: string[]) => Promise<T[]>): Promise<T[]> {
+  const out: T[] = [];
+  for (let i = 0; i < items.length; i += 80) out.push(...(await run(items.slice(i, i + 80))));
+  return out;
+}
+
 async function loadPins(c: Ctx, where: string, ...binds: unknown[]) {
   const db = c.env.DB;
   const pins = await db.prepare(`SELECT * FROM pins WHERE ${where} ORDER BY created_at`).bind(...binds).all<PinRow>();
   if (!pins.results.length) return [];
   const ids = pins.results.map((p) => p.id);
-  const marks = ids.map(() => "?").join(",");
   const me = viewerId(c);
   const [msgs, votes] = await Promise.all([
-    db
-      .prepare(`SELECT id, pin_id, user_id, author_kind, body, created_at FROM pin_messages WHERE pin_id IN (${marks}) ORDER BY created_at, id`)
-      .bind(...ids)
-      .all<{ id: number; pin_id: string; user_id: string | null; author_kind: string; body: string; created_at: number }>(),
-    db.prepare(`SELECT pin_id, user_id FROM pin_votes WHERE pin_id IN (${marks})`).bind(...ids).all<{ pin_id: string; user_id: string }>(),
+    inChunks(ids, async (part) =>
+      (
+        await db
+          .prepare(`SELECT id, pin_id, user_id, author_kind, body, created_at FROM pin_messages WHERE pin_id IN (${part.map(() => "?").join(",")})`)
+          .bind(...part)
+          .all<{ id: number; pin_id: string; user_id: string | null; author_kind: string; body: string; created_at: number }>()
+      ).results,
+    ),
+    inChunks(ids, async (part) => (await db.prepare(`SELECT pin_id, user_id FROM pin_votes WHERE pin_id IN (${part.map(() => "?").join(",")})`).bind(...part).all<{ pin_id: string; user_id: string }>()).results),
   ]);
-  const userIds = [...new Set([...pins.results.map((p) => p.user_id), ...msgs.results.map((m) => m.user_id).filter((x): x is string => !!x)])];
-  const users = userIds.length
-    ? await db
-        .prepare(`SELECT id, name, display_name, username, kind, role FROM users WHERE id IN (${userIds.map(() => "?").join(",")})`)
-        .bind(...userIds)
-        .all<Author>()
-    : { results: [] as Author[] };
-  const byId = new Map(users.results.map((u) => [u.id, u]));
+  msgs.sort((a, b) => a.created_at - b.created_at || a.id - b.id);
+  const userIds = [...new Set([...pins.results.map((p) => p.user_id), ...msgs.map((m) => m.user_id).filter((x): x is string => !!x)])];
+  const users = await inChunks(userIds, async (part) =>
+    (await db.prepare(`SELECT id, name, display_name, username, kind, role FROM users WHERE id IN (${part.map(() => "?").join(",")})`).bind(...part).all<Author>()).results,
+  );
+  const byId = new Map(users.map((u) => [u.id, u]));
   return pins.results.map((p) => {
-    const messages = msgs.results.filter((m) => m.pin_id === p.id);
-    const voters = votes.results.filter((v) => v.pin_id === p.id);
+    const messages = msgs.filter((m) => m.pin_id === p.id);
+    const voters = votes.filter((v) => v.pin_id === p.id);
     return {
       id: p.id,
       course: p.course,
@@ -329,7 +341,7 @@ export function pinRoutes(api: Router) {
     await recordActivity(db, u.id, "ask", id, now);
     await enqueue(c.env, {
       kind: "pin",
-      title: `【蓝色钉子】${meta.title} · ${item.title}${input.anchorLabel ? ` · ${input.anchorLabel}` : ""}`,
+      title: `【讨论】${meta.title} · ${item.title}${input.anchorLabel ? ` · ${input.anchorLabel}` : ""}`,
       body: input.body.slice(0, 300),
       link: adminLink(c.env, `/courses/${input.course}/learn/${input.page}?pin=${id}`),
     });
@@ -351,7 +363,7 @@ export function pinRoutes(api: Router) {
       // 标记下的回复不通知
     } else if (pin.user_id !== u.id) await recordActivity(db, u.id, "answer", pin.id, now);
     else {
-      await enqueue(c.env, { kind: "followup", title: "【蓝色钉子】有人追问", body: body.slice(0, 300), link: adminLink(c.env, `/courses/${pin.course}/learn/${pin.page}?pin=${pin.id}`) });
+      await enqueue(c.env, { kind: "followup", title: "【讨论】有人追问", body: body.slice(0, 300), link: adminLink(c.env, `/courses/${pin.course}/learn/${pin.page}?pin=${pin.id}`) });
       await flush(c.env, { force: false }).catch(() => {});
     }
     return json(await onePin(c, pin.id));

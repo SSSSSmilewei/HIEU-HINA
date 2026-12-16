@@ -10,7 +10,8 @@ import "../styles/vocab.css";
 export function WordCard(props: { word: string; context?: string | null; course?: string; page?: string; compact?: boolean; onClose?: () => void }) {
   const { compact, onClose } = props;
   const [word, setWord] = useState(props.word);
-  const [res, setRes] = useState<Lookup | null | undefined>(undefined);
+  const [res, setRes] = useState<Lookup | null | undefined | "error">(undefined);
+  const [tries, setTries] = useState(0);
   const [showDef, setShowDef] = useState(false);
   const [busy, setBusy] = useState(false);
   const { me } = useMe();
@@ -23,13 +24,16 @@ export function WordCard(props: { word: string; context?: string | null; course?
     let live = true;
     setRes(undefined);
     setShowDef(false);
-    void lookup(word).then((r) => live && setRes(r));
+    lookup(word).then(
+      (r) => live && setRes(r),
+      () => live && setRes("error"),
+    );
     return () => {
       live = false;
     };
-  }, [word]);
+  }, [word, tries]);
 
-  const headword = res ? res.entry.w : normalizeWord(word) || word;
+  const headword = res && res !== "error" ? res.entry.w : normalizeWord(word) || word;
   const key = normalizeWord(headword);
   const saved = !!mine?.some((x) => x.word === key);
 
@@ -55,6 +59,20 @@ export function WordCard(props: { word: string; context?: string | null; course?
         <Skeleton h={28} w="45%" />
         <Skeleton h={16} w="30%" />
         <Skeleton h={60} />
+      </div>
+    );
+
+  if (res === "error")
+    return (
+      <div className={cls}>
+        <div className="wc-head">
+          <span className="wc-word">{normalizeWord(word) || word}</span>
+          {onClose && <CloseBtn onClose={onClose} />}
+        </div>
+        <p className="small sub" style={{ margin: 0 }} role="alert">词典没有加载出来，请检查网络后重试。</p>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTries((n) => n + 1)}>
+          重试
+        </button>
       </div>
     );
 
