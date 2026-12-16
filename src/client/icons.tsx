@@ -1,6 +1,11 @@
 /** 线条图标，24×24，跟随文字颜色。 */
 
 const PATHS: Record<string, React.ReactNode> = {
+  "chevron-right": <path d="m9.5 6 6 6-6 6" />,
+  trash: <path d="M5 7h14M10 7V5h4v2M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5" />,
+  copy: <path d="M9 9h10v11H9zM15 9V4H5v11h4" />,
+  chat: <path d="M5 5h14v10H10l-4 4v-4H5z" />,
+  highlighter: <path d="m14 4 6 6-8.5 8.5H7.5v-4zM5 20h14" />,
   home: <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />,
   book: <path d="M4 6.5c2.8-1 5.5-1 8 .8 2.5-1.8 5.2-1.8 8-.8v11c-2.8-1-5.5-1-8 .8-2.5-1.8-5.2-1.8-8-.8zM12 7.3v11" />,
   camera: (
@@ -56,6 +61,8 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M10.5 9.2v5l4-2.5z" fill="currentColor" stroke="none" />
     </>
   ),
+  vocab: <path d="M5 5h14v14H5zM8.5 15.5l2.2-6.5 2.2 6.5M9.2 13.5h3M15.5 9v6.5" />,
+  notes: <path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3" />,
   pin: <path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8" />,
   download: <path d="M12 4v11M7 10l5 5 5-5M5 19h14" />,
   flip: <path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3M18.5 2.5V6H15M5.5 21.5V18H9" />,

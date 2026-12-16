@@ -40,6 +40,8 @@ const OjBankPage = lazy(() => import("./pages/OjBank").then((m) => ({ default: m
 const OjExplorePage = lazy(() => import("./pages/OjExplore").then((m) => ({ default: m.OjExplorePage })));
 const CourseWorldPage = lazy(() => import("./pages/CourseWorld").then((m) => ({ default: m.CourseWorldPage })));
 const ExamPage = lazy(() => import("./pages/ExamPage").then((m) => ({ default: m.ExamPage })));
+const VocabPage = lazy(() => import("./pages/Vocab").then((m) => ({ default: m.VocabPage })));
+const NotesPage = lazy(() => import("./pages/Notes").then((m) => ({ default: m.NotesPage })));
 const NoticesPage = lazy(() => import("./pages/Notices").then((m) => ({ default: m.NoticesPage })));
 const UserPage = lazy(() => import("./pages/UserPage").then((m) => ({ default: m.UserPage })));
 const ProfilePage = lazy(() => import("./pages/Profile").then((m) => ({ default: m.ProfilePage })));
@@ -58,6 +60,8 @@ const PREFETCH: [string, () => Promise<unknown>][] = [
   ["/oj/p/:id", () => import("./pages/OjWorkspace")],
   ["/oj/explore/:id?", () => import("./pages/OjExplore")],
   ["/notices", () => import("./pages/Notices")],
+  ["/vocab", () => import("./pages/Vocab")],
+  ["/notes", () => import("./pages/Notes")],
   ["/rank", () => import("./pages/Ranking")],
   ["/u/:username", () => import("./pages/UserPage")],
   ["/settings", () => import("./pages/Profile")],
@@ -85,7 +89,7 @@ function Redirect({ to }: { to: string }) {
 
 /** 游客也能看的页面；其余页面要登录。 */
 function guestCanSee(path: string): boolean {
-  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank" || path.startsWith("/u/");
+  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank" || path === "/vocab" || path.startsWith("/u/");
 }
 
 export function App() {
@@ -189,6 +193,8 @@ export function App() {
   else if (path === "/checkin") page = me.member?.kind === "external" ? <Empty title="校外账号不用签到" /> : <AttendancePage />;
   else if (path === "/notices") page = <NoticesPage />;
   else if (path === "/rank") page = <RankingPage />;
+  else if (path === "/vocab") page = <VocabPage />;
+  else if (path === "/notes") page = <NotesPage />;
   // 「我的」就是自己的主页（GitHub 式，/u/用户名）；还没设用户名时先去设置页设一个
   else if (path === "/me") page = me.member?.username ? <Redirect to={`/u/${me.member.username}`} /> : <Redirect to="/settings#username-form" />;
   else if (path === "/settings") page = <ProfilePage me={me} onLogout={loggedOut} />;

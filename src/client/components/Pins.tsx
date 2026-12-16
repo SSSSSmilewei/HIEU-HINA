@@ -8,17 +8,23 @@ import { Prose } from "./Prose";
 import { Link, useQuery } from "../router";
 import { loginHref, useMe, useRequireLogin } from "../session";
 import { Seg, useToast } from "../ui";
+import { anchorFromRange, buildIndex, lineRects, rangeOf, resolveAnchor, type TextAnchor, type TextIndex } from "../reader/anchor";
+import { type HlColor, type HlStyle, loadHlPref, SelectionBar } from "../reader/SelectionBar";
+import { WordCard } from "./WordCard";
+import { sentenceAround } from "../../shared/dict";
 
 /**
- * 蓝色钉子：在讲义的某一段（或某道练手题）上钉一个问题，大家在下面讨论；
- * 也可以钉一个「标记」，划重点或记一句（可以不写字），本人选「只给自己」或「公开」。
+ * 划线与讨论（原「蓝色钉子」，2026-12-16 重做，照微信读书）：
+ * - 在讲义上用鼠标选中一段文字（手机长按），弹出浮动工具条：划线（五色、三种样式）、写想法、讨论、查词、复制；
+ * - 「划线」= 不写字的标记，只给自己；「想法」= 写了字的标记，默认只给自己，可改公开；「讨论」= 提问，公开，
+ *   大家回复、我也想问、请 AI 回答、标已解决。三种都还是 pins 表里的钉子，只是从“点”变成“一段文字”；
+ * - 划线不改讲义 DOM，按 Range 的行矩形画在覆盖层上；页面缩放、换行、讲义改版都能重新找回（reader/anchor.ts）；
+ * - 有想法或讨论的那一段，右侧边栏有钉子（编号是讨论，「想」是想法），悬停时把原文亮出来；
+ * - 点已有的划线弹出同一个工具条（改样式、删除、写想法、讨论、查看）；
+ * - 旧的点状钉子（没有原文区间）照旧画在边栏里，钉的是整段。
  *
- * 做法照负责人的 Math-Teach-Job（PinBoard）：
- * - 内容块有固定的位置标记 data-anchor（讲义按“所在小标题 + 第几段”自动生成，练手题用题号），
- *   图钉存成“在这个块里的百分比坐标”，页面缩放、换行都不会错位；
- * - 另存这一段开头的文字，讲义改版后按它重新找位置（Hypothesis 的办法），找不到就收进“原文已变”；
- * - 图钉画在正文右侧的窄边栏里（不盖住字），尖头指向那一段；悬停或点开时把那一段高亮；
- * - 宽屏时点开的钉子显示在右栏，手机上从底部弹出；正文末尾列出本页所有钉子。
+ * 内容块有固定的位置标记 data-anchor（讲义按“所在小标题 + 第几段”自动生成，练手题用题号），
+ * 规则和 App 一样（docs/annotations.md 3.1）。
  */
 
 export interface PinMessage {
@@ -40,9 +46,9 @@ export interface Pin {
   xPct: number;
   yPct: number;
   snippet: string | null;
-  /** question 提问（大家都能看）；note 标记（只有本人能看）。旧数据没有这个字段时当作提问 */
+  /** question 讨论（大家都能看）；note 划线或想法。旧数据没有这个字段时当作讨论 */
   kind?: "question" | "note";
-  /** 标记是否公开（提问一律 true） */
+  /** 标记是否公开（讨论一律 true） */
   isPublic?: boolean;
   status: "open" | "resolved";
   createdAt: number;
@@ -53,6 +59,14 @@ export interface Pin {
   votes: number;
   voted: boolean;
   messages: PinMessage[];
+  /** 划线区间（旧的点状钉子都是 null） */
+  startOff?: number | null;
+  endOff?: number | null;
+  quote?: string | null;
+  prefix?: string | null;
+  suffix?: string | null;
+  color?: HlColor | null;
+  style?: HlStyle | null;
 }
 
 interface Draft {
@@ -61,21 +75,37 @@ interface Draft {
   xPct: number;
   yPct: number;
   snippet: string | null;
+  kind: PinKind;
+  range?: TextAnchor & { color: HlColor; style: HlStyle };
 }
 
 interface Placed {
   key: string; // pin id 或 "draft"
   /** 图钉在右边栏里的高度（已避让重叠） */
   y: number;
-  /** 所在内容块的上沿和高度，用来高亮“钉的是哪一段” */
+  /** 所在内容块（或原文那几行）的上沿和高度，用来高亮“钉的是哪一段” */
   top: number;
   h: number;
+  range: boolean;
+}
+
+interface Mark {
+  key: string;
+  rects: { x: number; y: number; w: number; h: number }[];
+  cls: string;
 }
 
 type PinKind = "question" | "note";
 const isNote = (p: Pin | undefined) => p?.kind === "note";
+export const isRange = (p: Pick<Pin, "quote" | "startOff"> | undefined) => !!p?.quote && p.startOff != null;
+/** 这颗钉子叫什么：讨论 / 想法 / 划线 */
+export function pinKindLabel(p: Pin): "讨论" | "想法" | "划线" | "标记" {
+  if (!isNote(p)) return "讨论";
+  if (p.messages.length) return "想法";
+  return isRange(p) ? "划线" : "标记";
+}
 /** 第一次打开讲义时的提示，看过就记在这台设备上 */
-const TIP_KEY = "hiana.pins.tip";
+const TIP_KEY = "hiana.hl.tip";
 
 /** 两颗图钉至少隔这么高，避免叠在一起 */
 const PIN_GAP = 28;
@@ -138,6 +168,23 @@ function useWide() {
   return wide;
 }
 
+type Box = { left: number; top: number; right: number; bottom: number };
+interface Selected {
+  anchor: TextAnchor;
+  label: string | null;
+  snippet: string | null;
+  text: string;
+  context: string;
+  rect: Box;
+}
+
+/** 划线在覆盖层上的样式类 */
+function markClass(p: Pin): string {
+  if (p.mine && p.color) return `hl hl-${p.style ?? "marker"} hl-c-${p.color}`;
+  if (!isNote(p)) return "hl hl-discuss";
+  return "hl hl-other";
+}
+
 export function PinBoard({
   course,
   page,
@@ -149,15 +196,14 @@ export function PinBoard({
 }: {
   course: string;
   page: string;
-  /** 本机导入的课不能钉（别人看不到这门课） */
+  /** 本机导入的课不能划线（别人看不到这门课） */
   enabled: boolean;
   toolHost: HTMLElement | null;
   panelHost: HTMLElement | null;
-  /** 右栏有没有打开钉子面板（讲义页据此把右栏加宽） */
+  /** 右栏有没有打开讨论面板（讲义页据此把右栏加宽） */
   onPanel?: (open: boolean) => void;
   children: React.ReactNode;
 }) {
-  const { me } = useMe();
   // notes=1：带上公开的标记和自己的标记（旧版 App 不带，只看到提问）
   const key = enabled ? `/api/pins?course=${encodeURIComponent(course)}&page=${encodeURIComponent(page)}&notes=1` : null;
   const { data } = useApi<Pin[]>(key);
@@ -167,14 +213,16 @@ export function PinBoard({
   const wide = useWide();
   const focus = useQuery("pin");
   const board = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [placed, setPlaced] = useState<Placed[]>([]);
+  const [marks, setMarks] = useState<Mark[]>([]);
   const [orphans, setOrphans] = useState<string[]>([]);
   const [tick, setTick] = useState(0);
-  const [ghost, setGhost] = useState<{ el: HTMLElement; top: number } | null>(null);
+  const [sel, setSel] = useState<Selected | null>(null);
+  const [menu, setMenu] = useState<{ ids: string[]; rect: Box } | null>(null);
+  const [word, setWord] = useState<{ word: string; context: string; rect: Box } | null>(null);
   const [tip, setTip] = useState(() => {
     try {
       return !localStorage.getItem(TIP_KEY);
@@ -191,7 +239,7 @@ export function PinBoard({
     }
   };
 
-  // 只给提问编号（大家看到的编号一致）；标记不编号
+  // 只给讨论编号（大家看到的编号一致）；划线和想法不编号
   const questions = useMemo(() => pins.filter((p) => !isNote(p)), [pins]);
   const numbered = useMemo(() => new Map([...questions].sort((a, b) => a.createdAt - b.createdAt).map((p, i) => [p.id, i + 1])), [questions]);
   const setPins = useCallback((fn: (old: Pin[]) => Pin[]) => key && mutate<Pin[]>(key, (old) => fn(old ?? [])), [key]);
@@ -205,142 +253,274 @@ export function PinBoard({
     tagAnchors(root);
     const b = root.getBoundingClientRect();
     const out: Placed[] = [];
+    const lines: Mark[] = [];
     const lost: string[] = [];
+    let ix: TextIndex | null = null;
+    const index = () => (ix ??= buildIndex(root));
     const place = (k: string, anchor: string, snippet: string | null, y: number) => {
       const el = findBlock(root, anchor, snippet);
       if (!el) return lost.push(k);
       const r = el.getBoundingClientRect();
       const top = r.top - b.top;
       // 只取点击的高度（横向位置照存，边栏里用不上）；不超过这一段
-      out.push({ key: k, y: top + Math.min(r.height - 10, Math.max(12, y * r.height)), top, h: r.height });
+      out.push({ key: k, y: top + Math.min(r.height - 10, Math.max(12, y * r.height)), top, h: r.height, range: false });
     };
-    for (const p of pins) place(p.id, p.anchorKey, p.snippet, p.yPct);
-    if (draft) place("draft", draft.anchorKey, draft.snippet, draft.yPct);
+    const mark = (k: string, a: Partial<TextAnchor> & { anchorKey: string; quote?: string | null }, cls: string, dot: boolean) => {
+      const at = resolveAnchor(index(), a);
+      const range = at && rangeOf(index(), at.start, at.end);
+      const rects = range ? lineRects(range, b) : [];
+      if (!rects.length) return lost.push(k);
+      lines.push({ key: k, rects, cls });
+      if (!dot) return;
+      const first = rects[0];
+      const last = rects[rects.length - 1];
+      out.push({ key: k, y: last.y + last.h / 2, top: first.y, h: last.y + last.h - first.y, range: true });
+    };
+    for (const p of pins) {
+      if (isRange(p)) mark(p.id, p as TextAnchor, markClass(p), !isNote(p) || p.messages.length > 0);
+      else place(p.id, p.anchorKey, p.snippet, p.yPct);
+    }
+    if (draft?.range) mark("draft", draft.range, "hl hl-draft", true);
+    else if (draft) place("draft", draft.anchorKey, draft.snippet, draft.yPct);
     out.sort((p, q) => p.y - q.y);
     for (let i = 1; i < out.length; i++) out[i].y = Math.max(out[i].y, out[i - 1].y + PIN_GAP);
     setPlaced((prev) => (JSON.stringify(prev) === JSON.stringify(out) ? prev : out));
+    setMarks((prev) => (JSON.stringify(prev) === JSON.stringify(lines) ? prev : lines));
     setOrphans((prev) => (prev.join() === lost.join() ? prev : lost));
-  });
+  }, [pins, draft, tick]);
 
   useEffect(() => {
     const root = board.current;
     if (!root) return;
-    const bump = () => setTick((t) => t + 1);
+    let raf = 0;
+    const bump = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setTick((t) => t + 1));
+    };
     const ro = new ResizeObserver(bump);
     ro.observe(root);
-    const mo = new MutationObserver(bump);
-    mo.observe(root, { childList: true, subtree: true });
+    // 只看讲义本身的变化，覆盖层自己的变化不算（否则会一直重算）
+    const mo = new MutationObserver((list) => {
+      if (list.some((m) => !(m.target as Element).closest?.(".pin-layer, .hl-layer"))) bump();
+    });
+    mo.observe(root, { childList: true, subtree: true, characterData: true });
     window.addEventListener("resize", bump);
     document.fonts?.ready.then(bump).catch(() => {});
     return () => {
+      cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener("resize", bump);
     };
   }, []);
 
-  /* 快捷键 Q 进入钉钉子模式，Esc 退出 */
+  /* 选中文字：松开鼠标（或手指）后弹出工具条 */
   useEffect(() => {
     if (!enabled) return;
+    let down = false;
+    let timer = 0;
+    const check = () => {
+      const root = board.current;
+      const s = window.getSelection();
+      if (!root || !s || s.isCollapsed || !s.rangeCount) return setSel(null);
+      const r = s.getRangeAt(0);
+      const common = r.commonAncestorContainer;
+      const host = common.nodeType === Node.ELEMENT_NODE ? (common as Element) : common.parentElement;
+      if (!host || !root.contains(host) || host.closest("textarea, input, .pin-layer, .hl-layer, .reader-ui, .cm-editor, .monaco-editor")) return setSel(null);
+      const ix = buildIndex(root);
+      const a = anchorFromRange(ix, r);
+      if (!a) return setSel(null);
+      const box = r.getBoundingClientRect();
+      setMenu(null);
+      setSel({
+        anchor: { anchorKey: a.anchorKey, startOff: a.startOff, endOff: a.endOff, quote: a.quote, prefix: a.prefix, suffix: a.suffix },
+        label: a.block.dataset.anchorLabel ?? null,
+        snippet: norm(a.block.textContent).slice(0, 80) || null,
+        text: a.quote,
+        context: sentenceAround(ix.text, a.start, a.end),
+        rect: { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
+      });
+    };
+    const later = (ms = 160) => {
+      clearTimeout(timer);
+      timer = window.setTimeout(check, ms);
+    };
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element | null)?.closest?.(".reader-ui")) return;
+      down = true;
+    };
+    const onUp = () => {
+      down = false;
+      later(30);
+    };
+    const onChange = () => !down && later(window.matchMedia("(pointer: coarse)").matches ? 400 : 160);
+    const onScroll = () => setSel((s) => (s ? null : s));
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("pointerup", onUp, true);
+    document.addEventListener("pointercancel", onUp, true);
+    document.addEventListener("selectionchange", onChange);
+    document.addEventListener("keyup", onChange);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("pointerdown", onDown, true);
+      document.removeEventListener("pointerup", onUp, true);
+      document.removeEventListener("pointercancel", onUp, true);
+      document.removeEventListener("selectionchange", onChange);
+      document.removeEventListener("keyup", onChange);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [enabled]);
+
+  /* Esc 关掉面板和菜单 */
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.key === "Escape") {
-        setMode(false);
-        setActive(null);
-      }
-      if ((e.key === "q" || e.key === "Q") && !e.metaKey && !e.ctrlKey && !e.altKey && me.role) setMode((m) => !m);
+      if (e.key !== "Escape") return;
+      setMenu(null);
+      setWord(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [enabled, me.role]);
+  }, []);
   useEffect(() => {
-    document.body.classList.toggle("pin-mode", mode);
-    return () => document.body.classList.remove("pin-mode");
-  }, [mode]);
+    if (!menu && !word) return;
+    const close = () => {
+      setMenu(null);
+      setWord(null);
+    };
+    window.addEventListener("scroll", close, { passive: true });
+    return () => window.removeEventListener("scroll", close);
+  }, [menu, word]);
 
-  /* 从通知、后台列表跳过来：?pin=id */
+  /* 从通知、后台列表、我的笔记跳过来：?pin=id */
   const focused = useRef(false);
   useEffect(() => {
-    if (!focus || focused.current) return;
+    if (!focus || focused.current || !board.current) return;
     const p = placed.find((x) => x.key === focus);
-    if (!p || !board.current) return;
+    const m = marks.find((x) => x.key === focus);
+    const y = p ? p.y : m ? m.rects[0].y : null;
+    if (y === null) return;
     focused.current = true;
-    setActive(focus);
-    const y = board.current.getBoundingClientRect().top + window.scrollY + p.y - window.innerHeight / 3;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-  }, [focus, placed]);
+    if (p) setActive(focus);
+    else setHover(focus);
+    const top = board.current.getBoundingClientRect().top + window.scrollY + y - window.innerHeight / 3;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    if (!p) window.setTimeout(() => setHover(null), 2400);
+  }, [focus, placed, marks]);
 
   const panelOpen = !!active && (active === "draft" ? !!draft : pins.some((p) => p.id === active));
   useEffect(() => onPanel?.(panelOpen && wide), [panelOpen, wide, onPanel]);
 
-  const onClickCapture = (e: React.MouseEvent) => {
-    if (!mode) return;
-    const root = board.current;
-    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-anchor]");
-    if (!root || !el || !root.contains(el)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    pinAt(el, e.clientX, e.clientY);
+  const clearSelection = () => {
+    window.getSelection()?.removeAllRanges();
+    setSel(null);
   };
 
-  /** 在这一块的 (x, y) 处开一个新钉子的草稿 */
-  const pinAt = (el: HTMLElement, x: number, y: number) => {
-    const r = el.getBoundingClientRect();
-    setDraft({
-      anchorKey: el.dataset.anchor as string,
-      anchorLabel: el.dataset.anchorLabel ?? null,
-      xPct: Math.min(1, Math.max(0, (x - r.left) / Math.max(1, r.width))),
-      yPct: Math.min(1, Math.max(0, (y - r.top) / Math.max(1, r.height))),
-      snippet: norm(el.textContent).slice(0, 80) || null,
-    });
-    setMode(false);
-    setGhost(null);
+  /** 点在已有的划线上：弹出同一个工具条 */
+  const onBoardClick = (e: React.MouseEvent) => {
+    const root = board.current;
+    if (!root) return;
+    if ((e.target as HTMLElement).closest("a, button, input, textarea, select, label, summary, .reader-ui")) return;
+    const s = window.getSelection();
+    if (s && !s.isCollapsed) return;
+    const b = root.getBoundingClientRect();
+    const x = e.clientX - b.left;
+    const y = e.clientY - b.top;
+    const hits = marks.filter((m) => m.key !== "draft" && m.rects.some((r) => x >= r.x - 1 && x <= r.x + r.w + 1 && y >= r.y - 2 && y <= r.y + r.h + 3));
+    if (!hits.length) return setMenu(null);
+    // 自己的划线排前面，其次讨论，最后别人的想法
+    const rank = (id: string) => {
+      const p = pins.find((x) => x.id === id);
+      return p?.mine && isNote(p) ? 0 : isNote(p) ? 2 : 1;
+    };
+    const ids = hits.map((h) => h.key).sort((a, c) => rank(a) - rank(c));
+    const m = hits.find((h) => h.key === ids[0]) as Mark;
+    const first = m.rects[0];
+    const last = m.rects[m.rects.length - 1];
+    setSel(null);
+    setMenu({ ids, rect: { left: b.left + first.x, top: b.top + first.y, right: b.left + Math.max(first.x + first.w, last.x + last.w), bottom: b.top + last.y + last.h } });
+  };
+
+  const create = async (input: Record<string, unknown>) => api<Pin>("/api/pins", { body: { course, page, xPct: 0, yPct: 0, ...input } });
+
+  const highlight = async (s: Selected, p: { color: HlColor; style: HlStyle }) => {
+    if (needLogin()) return;
+    clearSelection();
+    closeTip();
+    try {
+      const pin = await create({ ...s.anchor, anchorLabel: s.label, snippet: s.snippet, kind: "note", isPublic: false, body: "", color: p.color, style: p.style });
+      upsert(pin);
+      invalidate("/api/pins/mine");
+    } catch (e) {
+      toast((e as Error).message, "error");
+    }
+  };
+
+  const startDraft = (s: Selected, kind: PinKind) => {
+    if (needLogin()) return;
+    const pref = loadHlPref();
+    setDraft({ anchorKey: s.anchor.anchorKey, anchorLabel: s.label, xPct: 0, yPct: 0, snippet: s.snippet, kind, range: { ...s.anchor, ...pref } });
+    clearSelection();
+    setMenu(null);
     setActive("draft");
     closeTip();
   };
 
-  /* 宽屏：鼠标停在哪一段，右侧边栏就出现一个「＋」，点它直接钉在这一段 */
-  const onMouseOver = (e: React.MouseEvent) => {
-    if (!wide || mode) return;
-    const root = board.current;
-    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-anchor]");
-    if (!root || !el || !root.contains(el) || el === ghost?.el) return;
-    setGhost({ el, top: el.getBoundingClientRect().top - root.getBoundingClientRect().top });
-  };
-
-  const startMode = () => {
-    if (needLogin()) return;
-    setMode((m) => !m);
-  };
+  /** 已有划线 → 同一段文字再开一个草稿（写想法或发起讨论） */
+  const fromPin = (p: Pin): Selected => ({
+    anchor: { anchorKey: p.anchorKey, startOff: p.startOff ?? 0, endOff: p.endOff ?? 0, quote: p.quote ?? "", prefix: p.prefix ?? "", suffix: p.suffix ?? "" },
+    label: p.anchorLabel,
+    snippet: p.snippet,
+    text: p.quote ?? "",
+    context: p.quote ?? "",
+    rect: menu?.rect ?? { left: 0, top: 0, right: 0, bottom: 0 },
+  });
 
   const submitDraft = async (body: string, kind: PinKind, isPublic: boolean) => {
     if (!draft) return;
-    const pin = await api<Pin>("/api/pins", { body: { course, page, ...draft, body, kind, isPublic } });
+    const { range, ...rest } = draft;
+    const pin = await create({ ...rest, ...(range ?? {}), body, kind, isPublic, ...(range && kind === "question" ? { color: null, style: null } : {}) });
     upsert(pin);
     setDraft(null);
     setActive(pin.id);
     invalidate("/api/pins/");
-    toast(kind === "question" ? "已经钉上了，管理员会收到通知" : isPublic ? "已经标记，所有人都能看到" : "已经标记，只有你自己能看到");
+    toast(kind === "question" ? "讨论已发起，管理员会收到通知" : isPublic ? "想法已保存，所有人都能看到" : "想法已保存，只有你自己能看到");
   };
 
   const jump = (id: string) => {
-    setActive(id);
     const p = placed.find((x) => x.key === id);
-    if (p && board.current) {
-      const y = board.current.getBoundingClientRect().top + window.scrollY + p.y - window.innerHeight / 3;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    const m = marks.find((x) => x.key === id);
+    const y = p ? p.y : m?.rects[0].y;
+    if (p) setActive(id);
+    else {
+      setHover(id);
+      window.setTimeout(() => setHover((h) => (h === id ? null : h)), 2000);
+    }
+    if (y != null && board.current) {
+      const top = board.current.getBoundingClientRect().top + window.scrollY + y - window.innerHeight / 3;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  };
+
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("已复制");
+    } catch {
+      toast("浏览器不允许复制，请用 Ctrl + C", "error");
     }
   };
 
   const activePin = pins.find((p) => p.id === active);
-  const lit = placed.find((p) => p.key === (hover ?? active));
+  const litKey = hover ?? active;
+  const lit = placed.find((p) => p.key === litKey && !p.range);
   const panel =
     active === "draft" && draft ? (
       <DraftPanel
         number={questions.length + 1}
         label={draft.anchorLabel}
-        snippet={draft.snippet}
+        snippet={draft.range?.quote ?? draft.snippet}
+        initialKind={draft.kind}
         onCancel={() => {
           setDraft(null);
           setActive(null);
@@ -362,25 +542,26 @@ export function PinBoard({
 
   if (!enabled) return <>{children}</>;
 
+  const menuPins = (menu?.ids ?? []).map((id) => pins.find((p) => p.id === id)).filter((p): p is Pin => !!p);
+  const menuMine = menuPins.find((p) => p.mine && isNote(p) && !p.messages.length) ?? menuPins.find((p) => p.mine && isNote(p));
+  const menuThreads = menuPins.filter((p) => !isNote(p) || p.messages.length > 0);
+  const menuFirst = menuPins[0];
+
   return (
     <div className="pin-wrap">
       {toolHost &&
         createPortal(
           <span className="row" style={{ gap: 6 }}>
             <PinGuideButton />
-            <button type="button" className="btn btn-sm btn-pin pin-mode-btn" aria-pressed={mode} onClick={startMode} title="快捷键 Q">
-              <Icon name="pin" size={16} />
-              {mode ? "请点击要钉的那一段" : "提问或标记"}
-            </button>
           </span>,
           toolHost,
         )}
       {tip && (
         <div className="pin-tip" role="note">
-          <Icon name="pin" size={18} />
+          <Icon name="highlighter" size={18} />
           <span className="grow">
-            <b>可以在讲义上提问或做标记。</b>
-            读到不懂的地方，点击上方的「提问或标记」，再点击那一段{wide ? "；也可以把鼠标移到那一段，点击右侧出现的「＋」" : ""}。提问所有人都能看到，同学、管理员和 AI 助手的回答都会留在这里；标记用来划重点或记录心得，可以只给自己，也可以公开。
+            <b>选中文字就能划线、写想法和讨论。</b>
+            用鼠标拖选讲义里的一段文字（手机上长按），会弹出工具条：划线只有你自己能看到；想法可以只给自己，也可以公开；讨论所有人都能看到，同学、管理员和 AI 助手的回答都留在这里。选中英文单词还能直接查词、加入生词本。
           </span>
           <span className="row" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
             <PinGuideButton label="查看使用说明" />
@@ -390,37 +571,32 @@ export function PinBoard({
           </span>
         </div>
       )}
-      <div className="pin-board" ref={board} onClickCapture={onClickCapture} onMouseOver={onMouseOver} onMouseLeave={() => setGhost(null)}>
+      <div className="pin-board" ref={board} onClick={onBoardClick}>
         {children}
-        <div className="pin-layer">
-          {ghost && !mode && (
-            <button
-              type="button"
-              className="pin-ghost"
-              style={{ top: ghost.top + 14 }}
-              aria-label="在这一段提问或标记"
-              title="在这一段提问或标记"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (needLogin()) return;
-                const r = ghost.el.getBoundingClientRect();
-                pinAt(ghost.el, r.right, r.top + 14);
-              }}
-            >
-              <Icon name="plus" size={14} stroke={2.2} />
-            </button>
+        <div className="hl-layer" aria-hidden="true">
+          {marks.map((m) =>
+            m.rects.map((r, i) => (
+              <i
+                // biome-ignore lint/suspicious/noArrayIndexKey: 同一条划线的第几行
+                key={`${m.key}-${i}`}
+                className={`${m.cls}${litKey === m.key || menu?.ids[0] === m.key ? " lit" : ""}`}
+                style={{ left: r.x, top: r.y, width: r.w, height: r.h }}
+              />
+            )),
           )}
+        </div>
+        <div className="pin-layer">
           {lit && <div className="pin-target" style={{ top: lit.top, height: lit.h }} />}
           {placed.map((p) => {
             const pin = pins.find((x) => x.id === p.key);
-            const n = p.key === "draft" ? "" : isNote(pin) ? "记" : numbered.get(p.key);
+            const n = p.key === "draft" ? "" : isNote(pin) ? (pin?.messages.length ? "想" : "记") : numbered.get(p.key);
             return (
               <button
                 key={p.key}
                 type="button"
                 className={`pin-dot ${p.key === "draft" ? "draft" : isNote(pin) ? "note" : pinState(pin)}${active === p.key ? " active" : ""}${(pin?.votes ?? 0) >= 2 ? " hot" : ""}`}
                 style={{ top: p.y }}
-                aria-label={isNote(pin) ? `标记${pin?.anchorLabel ? `：${pin.anchorLabel}` : ""}` : `钉子 ${n}${pin?.anchorLabel ? `：${pin.anchorLabel}` : ""}`}
+                aria-label={pin ? `${pinKindLabel(pin)}${isNote(pin) ? "" : ` ${n}`}${pin.anchorLabel ? `：${pin.anchorLabel}` : ""}` : "新的想法或讨论"}
                 onMouseEnter={() => setHover(p.key)}
                 onMouseLeave={() => setHover(null)}
                 onClick={(e) => {
@@ -437,22 +613,143 @@ export function PinBoard({
 
       <PinList pins={pins} numbered={numbered} orphans={orphans} active={active} onPick={jump} />
 
-      {mode && (
-        <div className="pin-hint">
-          <Icon name="pin" size={16} />
-          请点击要提问或标记的那一段 · Esc 取消
-        </div>
+      {sel && !menu && !word && (
+        <SelectionBar
+          key={`${sel.anchor.anchorKey}:${sel.anchor.startOff}:${sel.anchor.endOff}`}
+          rect={sel.rect}
+          text={sel.text}
+          mode="select"
+          onHighlight={(p) => highlight(sel, p)}
+          onThought={() => startDraft(sel, "note")}
+          onDiscuss={() => startDraft(sel, "question")}
+          onLookup={() => {
+            setWord({ word: sel.text, context: sel.context, rect: sel.rect });
+            setSel(null);
+          }}
+          onCopy={() => {
+            void copy(sel.text);
+            clearSelection();
+          }}
+          onClose={clearSelection}
+        />
       )}
+      {menu && menuFirst && !word && (
+        <SelectionBar
+          key={menu.ids.join()}
+          rect={menu.rect}
+          text={menuFirst.quote ?? ""}
+          mode="mark"
+          current={menuMine?.color ? { color: menuMine.color, style: menuMine.style ?? "marker" } : null}
+          threads={menuThreads.length}
+          onHighlight={
+            menuMine
+              ? async (p) => {
+                  try {
+                    upsert(await api<Pin>(`/api/pins/${menuMine.id}/style`, { body: p }));
+                  } catch (e) {
+                    toast((e as Error).message, "error");
+                  }
+                }
+              : (p) => highlight(fromPin(menuFirst), p)
+          }
+          onRemove={
+            menuMine && !menuMine.messages.length
+              ? async () => {
+                  setMenu(null);
+                  try {
+                    await api(`/api/pins/${menuMine.id}`, { method: "DELETE" });
+                    setPins((old) => old.filter((p) => p.id !== menuMine.id));
+                    invalidate("/api/pins/mine");
+                  } catch (e) {
+                    toast((e as Error).message, "error");
+                  }
+                }
+              : undefined
+          }
+          onThought={() => {
+            if (menuMine) {
+              setActive(menuMine.id);
+              setMenu(null);
+            } else startDraft(fromPin(menuFirst), "note");
+          }}
+          onDiscuss={() => startDraft(fromPin(menuFirst), "question")}
+          onOpen={() => {
+            setActive(menuThreads[0].id);
+            setMenu(null);
+          }}
+          onLookup={() => {
+            setWord({ word: menuFirst.quote ?? "", context: menuFirst.quote ?? "", rect: menu.rect });
+            setMenu(null);
+          }}
+          onCopy={() => {
+            void copy(menuFirst.quote ?? "");
+            setMenu(null);
+          }}
+          onClose={() => setMenu(null)}
+        />
+      )}
+      {word && (
+        <WordPop
+          word={word}
+          course={course}
+          page={page}
+          onClose={() => {
+            setWord(null);
+            clearSelection();
+          }}
+        />
+      )}
+
       {panel && wide && panelHost && createPortal(<div className="pin-panel">{panel}</div>, panelHost)}
       {panel && !wide && (
         <>
           <div className="pin-sheet-backdrop" onClick={() => setActive(null)} />
-          <div className="pin-sheet" role="dialog" aria-label="钉子">
+          <div className="pin-sheet" role="dialog" aria-label={active === "draft" ? "新的想法或讨论" : "讨论"}>
             {panel}
           </div>
         </>
       )}
     </div>
+  );
+}
+
+/** 查词卡片：电脑上贴着选中的词弹出，手机上从底部弹出 */
+function WordPop({ word, course, page, onClose }: { word: { word: string; context: string; rect: Box }; course: string; page: string; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const narrow = window.matchMedia("(max-width: 599px)").matches;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || narrow) return;
+    // 卡片内容是异步查出来的，高度会变：每次变了重新摆
+    const place = () => {
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const r = word.rect;
+      const left = Math.min(window.innerWidth - w - 12, Math.max(12, (r.left + r.right) / 2 - w / 2));
+      const roomBelow = window.innerHeight - r.bottom - 18;
+      const roomAbove = r.top - 18;
+      const top = h <= roomBelow || roomBelow >= roomAbove ? r.bottom + 10 : r.top - h - 10;
+      setPos({ left, top: Math.max(12, Math.min(top, window.innerHeight - h - 12)) });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [word, narrow]);
+  return (
+    <>
+      <div className="word-pop-backdrop" onClick={onClose} />
+      <div
+        ref={ref}
+        className={`reader-ui word-pop${narrow ? " sheet" : ""}`}
+        style={narrow ? undefined : pos ? { left: pos.left, top: pos.top } : { left: -9999, top: 0 }}
+        role="dialog"
+        aria-label={`查词：${word.word}`}
+      >
+        <WordCard word={word.word} context={word.context} course={course} page={page} compact onClose={onClose} />
+      </div>
+    </>
   );
 }
 
@@ -498,7 +795,7 @@ function PinList({ pins, numbered, orphans, active, onPick }: { pins: Pin[]; num
         <section className="pin-list" aria-labelledby="pins-h">
           <div className="section-head">
             <h2 id="pins-h" className="h3">
-              本页的问题
+              本页的讨论
             </h2>
             <span className="small sub num">{qs.length} 个</span>
           </div>
@@ -511,7 +808,7 @@ function PinList({ pins, numbered, orphans, active, onPick }: { pins: Pin[]; num
                     <span className="clamp-2">{p.messages[0]?.body}</span>
                     <span className="small sub">
                       {p.anchorLabel ?? "这一页"}
-                      {orphans.includes(p.id) && " · 原文已变"}
+                      {orphans.includes(p.id) && (isRange(p) ? " · 当前语言的讲义里找不到这段原文" : " · 原文已变")}
                       {p.messages.length > 1 && ` · ${p.messages.length - 1} 条回复`}
                       {p.votes > 0 && ` · ${p.votes} 人也想问`}
                     </span>
@@ -527,7 +824,7 @@ function PinList({ pins, numbered, orphans, active, onPick }: { pins: Pin[]; num
         <section className="pin-list" aria-labelledby="notes-h">
           <div className="section-head">
             <h2 id="notes-h" className="h3">
-              本页的标记
+              划线与想法
             </h2>
             <span className="small sub num">{notes.length} 个</span>
           </div>
@@ -535,13 +832,13 @@ function PinList({ pins, numbered, orphans, active, onPick }: { pins: Pin[]; num
             {notes.map((p) => (
               <li key={p.id}>
                 <button type="button" className={`pin-row${active === p.id ? " active" : ""}`} onClick={() => onPick(p.id)}>
-                  <PinBadge n="记" state="note" />
+                  <PinBadge n={p.messages.length ? "想" : "记"} state="note" />
                   <span className="pin-row-main">
-                    <span className="clamp-2">{p.messages[0]?.body ?? p.snippet ?? "（没有写备注）"}</span>
+                    <span className={`clamp-2${!p.messages.length && isRange(p) ? ` hl-quote hl-c-${p.color ?? "yellow"}` : ""}`}>{p.messages[0]?.body ?? p.quote ?? p.snippet ?? "（没有写备注）"}</span>
                     <span className="small sub">
                       {p.anchorLabel ?? "这一页"}
-                      {orphans.includes(p.id) && " · 原文已变"}
-                      {` · ${p.mine ? "我" : p.author} · ${relativeTime(p.createdAt)}`}
+                      {orphans.includes(p.id) && (isRange(p) ? " · 当前语言的讲义里找不到这段原文" : " · 原文已变")}
+                      {` · ${pinKindLabel(p)} · ${p.mine ? "我" : p.author} · ${relativeTime(p.createdAt)}`}
                     </span>
                   </span>
                   <span className="pin-state">{p.isPublic ? "公开" : "只给自己"}</span>
@@ -559,23 +856,25 @@ function DraftPanel({
   number,
   label,
   snippet,
+  initialKind = "question",
   onCancel,
   onSubmit,
 }: {
   number: number;
   label: string | null;
   snippet: string | null;
+  initialKind?: PinKind;
   onCancel: () => void;
   onSubmit: (body: string, kind: PinKind, isPublic: boolean) => Promise<void>;
 }) {
-  const [kind, setKind] = useState<PinKind>("question");
+  const [kind, setKind] = useState<PinKind>(initialKind);
   const [isPublic, setPublic] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (kind === "question" && !text.trim()) return setError("请写下你的问题");
+    if (kind === "question" && !text.trim()) return setError("请写下你想讨论的问题");
     setBusy(true);
     setError(null);
     try {
@@ -588,9 +887,9 @@ function DraftPanel({
   return (
     <form className="pin-thread" onSubmit={submit}>
       <header className="pin-thread-head">
-        <PinBadge n={kind === "note" ? "记" : number} state={kind === "note" ? "note" : "draft"} />
+        <PinBadge n={kind === "note" ? "想" : number} state={kind === "note" ? "note" : "draft"} />
         <span className="pin-thread-meta">
-          <span className="pin-eyebrow">{kind === "note" ? "新标记" : "新问题"}</span>
+          <span className="pin-eyebrow">{kind === "note" ? "写想法" : "发起讨论"}</span>
           <span className="pin-thread-title">{label ?? "这一页"}</span>
         </span>
         <button type="button" className="icon-btn" aria-label="取消" onClick={onCancel}>
@@ -599,20 +898,20 @@ function DraftPanel({
       </header>
       <Quote text={snippet} />
       <Seg
-        label="钉子的类型"
+        label="类型"
         value={kind}
         onChange={(k) => {
           setKind(k);
           setError(null);
         }}
         options={[
-          { value: "question" as const, label: "提问" },
-          { value: "note" as const, label: "标记" },
+          { value: "note" as const, label: "想法" },
+          { value: "question" as const, label: "讨论" },
         ]}
       />
       {kind === "note" && (
         <Seg
-          label="谁能看到这个标记"
+          label="谁能看到这个想法"
           value={isPublic ? "public" : "private"}
           onChange={(v) => setPublic(v === "public")}
           options={[
@@ -623,10 +922,10 @@ function DraftPanel({
       )}
       <p className="small sub">
         {kind === "question"
-          ? "问题所有人都能看到，同学、管理员和 AI 助手都可以回答，管理员会收到通知。"
+          ? "讨论所有人都能看到，同学、管理员和 AI 助手都可以回答，管理员会收到通知。"
           : isPublic
-            ? "公开的标记所有人都能看到，同学可以在下面回复；之后可以改成只给自己。备注可以不写。"
-            : "这个标记只有你自己能看到，可以用来划重点或记录心得；之后可以改成公开。备注可以不写。"}
+            ? "公开的想法所有人都能看到，同学可以在下面回复；之后可以改成只给自己。"
+            : "这个想法只有你自己能看到，可以用来记录心得；之后可以改成公开。"}
       </p>
       <div className="pin-compose">
         <MarkdownEditor
@@ -635,14 +934,14 @@ function DraftPanel({
           ctrlEnterSubmit
           disabled={busy}
           value={text}
-          ariaLabel={kind === "note" ? "备注" : "你的问题"}
-          placeholder={kind === "note" ? "写一句备注（可以不写）" : "请写下哪一步没有看懂"}
+          ariaLabel={kind === "note" ? "想法" : "讨论的问题"}
+          placeholder={kind === "note" ? "写下你的想法（可以不写，只划线）" : "请写下哪一步没有看懂，或者想和大家讨论什么"}
           onChange={setText}
         />
         <div className="pin-compose-bar">
           <span className="small sub">Ctrl + Enter 发送</span>
           <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>
-            {busy ? "正在保存…" : kind === "note" ? "标记这一段" : "发布问题"}
+            {busy ? "正在保存…" : kind === "note" ? "保存想法" : "发起讨论"}
           </button>
         </div>
       </div>
@@ -700,10 +999,10 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
     return (
       <div className="pin-thread">
         <header className="pin-thread-head">
-          <PinBadge n="记" state="note" />
+          <PinBadge n={pin.messages.length ? "想" : "记"} state="note" />
           <span className="pin-thread-meta">
             <span className="pin-eyebrow">
-              {pin.mine ? "我的标记" : `${pin.author} 的标记`} · {pin.isPublic ? "公开" : "只有你自己能看到"}
+              {pin.mine ? `我的${pinKindLabel(pin)}` : `${pin.author} 的${pinKindLabel(pin)}`} · {pin.isPublic ? "公开" : "只有你自己能看到"}
             </span>
             <span className="pin-thread-title">{pin.anchorLabel ?? "这一页"}</span>
           </span>
@@ -711,7 +1010,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
             <Icon name="close" size={14} stroke={2} />
           </button>
         </header>
-        <Quote text={pin.snippet} />
+        <Quote text={pin.quote ?? pin.snippet} />
         {pin.messages.length > 0 ? (
           <ol className="pin-msgs">
             {pin.messages.map((m) => (
@@ -728,7 +1027,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
             ))}
           </ol>
         ) : (
-          <p className="small sub">这一段已经标记，还没有写备注。</p>
+          <p className="small sub">{isRange(pin) ? "这段文字已经划线，还没有写想法。" : "这一段已经标记，还没有写备注。"}</p>
         )}
         {(pin.mine || isAdmin) && (
           <div className="pin-actions">
@@ -738,7 +1037,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
               </button>
             )}
             <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={remove}>
-              删除标记
+              {isRange(pin) ? (pin.messages.length ? "删除想法和划线" : "删除划线") : "删除标记"}
             </button>
           </div>
         )}
@@ -749,14 +1048,14 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
               ctrlEnterSubmit
               disabled={busy}
               value={text}
-              ariaLabel={pin.mine ? "添加备注" : "回复"}
-              placeholder={pin.mine ? "添加一句备注" : "写下你的看法"}
+              ariaLabel={pin.mine ? "写想法" : "回复"}
+              placeholder={pin.mine ? "写下你的想法" : "写下你的看法"}
               onChange={setText}
             />
             <div className="pin-compose-bar">
               <span className="small sub">Ctrl + Enter 发送</span>
               <button type="submit" className="btn btn-primary btn-sm" disabled={busy || !text.trim()}>
-                {pin.mine ? "添加备注" : "回复"}
+                {pin.mine ? "保存想法" : "回复"}
               </button>
             </div>
           </form>
@@ -774,7 +1073,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
         <PinBadge n={number} state={pinState(pin)} />
         <span className="pin-thread-meta">
           <span className="pin-eyebrow">
-            钉子 {number} · <StateChip state={pinState(pin)} />
+            讨论 {number} · <StateChip state={pinState(pin)} />
           </span>
           <span className="pin-thread-title">{pin.anchorLabel ?? "这一页"}</span>
         </span>
@@ -782,7 +1081,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
           <Icon name="close" size={14} stroke={2} />
         </button>
       </header>
-      <Quote text={pin.snippet} />
+      <Quote text={pin.quote ?? pin.snippet} />
       <ol className="pin-msgs">
         {pin.messages.map((m, i) => (
           <li key={m.id} className={`pin-msg${m.agent ? " agent" : ""}${i === 0 ? " first" : ""}`}>
@@ -790,7 +1089,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
             <div className="pin-msg-main">
               <span className="pin-msg-meta">
                 <b>{m.author}</b>
-                {i === 0 && <span className="pin-tag">提问</span>}
+                {i === 0 && <span className="pin-tag">发起</span>}
                 <span className="sub">{relativeTime(m.createdAt)}</span>
               </span>
               <Prose className="prose md-inline pin-msg-body" source={m.body} />
