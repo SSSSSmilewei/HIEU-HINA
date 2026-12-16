@@ -23,6 +23,9 @@ import { activeExam } from "./exams";
  * 没人回复前提问的人能撤回，管理员随时能删。
  */
 
+const PinColor = z.enum(["yellow", "green", "blue", "pink", "purple"]);
+const PinStyle = z.enum(["marker", "wavy", "line"]);
+
 const PinInput = z.object({
   course: z.string().max(60),
   page: z.string().max(60),
@@ -35,7 +38,22 @@ const PinInput = z.object({
   /** 只对标记有用：true 公开，false 只给自己 */
   isPublic: z.boolean().default(false),
   body: z.string().trim().max(2000),
-}).refine((p) => p.kind === "note" || p.body.length > 0, { message: "写一句你的问题", path: ["body"] });
+  /**
+   * 划线 / 想法 / 讨论的区间定位（都可不填；不填就是旧的点状钉子）：
+   * startOff / endOff 是相对 anchorKey 块文字开头的字符偏移（UTF-16 下标），endOff 可超出本块（跨段）；
+   * quote 被划的原文，prefix / suffix 前后文，color 颜色，style 样式。
+   */
+  startOff: z.number().int().min(0).nullable().optional(),
+  endOff: z.number().int().min(0).nullable().optional(),
+  quote: z.string().max(1000).nullable().optional(),
+  prefix: z.string().max(64).nullable().optional(),
+  suffix: z.string().max(64).nullable().optional(),
+  color: PinColor.nullable().optional(),
+  style: PinStyle.nullable().optional(),
+})
+  .refine((p) => p.kind === "note" || p.body.length > 0, { message: "写一句你的问题", path: ["body"] })
+  .refine((p) => p.startOff == null || p.endOff == null || p.endOff > p.startOff, { message: "划线的结束位置要在开始位置之后", path: ["endOff"] });
+const StyleInput = z.object({ color: PinColor.optional(), style: PinStyle.optional() });
 const Body = z.object({ body: z.string().trim().min(1, "写点什么").max(2000) });
 
 interface PinRow {
@@ -49,6 +67,13 @@ interface PinRow {
   x_pct: number;
   y_pct: number;
   snippet: string | null;
+  start_off: number | null;
+  end_off: number | null;
+  quote: string | null;
+  prefix: string | null;
+  suffix: string | null;
+  color: string | null;
+  style: string | null;
   kind: "question" | "note";
   is_public: number;
   status: "open" | "resolved";
@@ -109,6 +134,14 @@ async function loadPins(c: Ctx, where: string, ...binds: unknown[]) {
       xPct: p.x_pct,
       yPct: p.y_pct,
       snippet: p.snippet,
+      // 区间定位：旧的点状钉子这几项都是 null
+      startOff: p.start_off,
+      endOff: p.end_off,
+      quote: p.quote,
+      prefix: p.prefix,
+      suffix: p.suffix,
+      color: p.color,
+      style: p.style,
       kind: p.kind,
       // 提问一律公开
       isPublic: p.kind === "question" || !!p.is_public,
@@ -282,9 +315,12 @@ export function pinRoutes(api: Router) {
     await db.batch([
       db
         .prepare(
-          "INSERT INTO pins (id, user_id, course, item, page, anchor_key, anchor_label, x_pct, y_pct, snippet, kind, is_public, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)",
+          "INSERT INTO pins (id, user_id, course, item, page, anchor_key, anchor_label, x_pct, y_pct, snippet, kind, is_public, status, created_at, updated_at, start_off, end_off, quote, prefix, suffix, color, style) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
-        .bind(id, u.id, input.course, item.id, input.page, input.anchorKey, input.anchorLabel ?? null, input.xPct, input.yPct, input.snippet ?? null, input.kind, note && input.isPublic ? 1 : 0, now, now),
+        .bind(
+          id, u.id, input.course, item.id, input.page, input.anchorKey, input.anchorLabel ?? null, input.xPct, input.yPct, input.snippet ?? null, input.kind, note && input.isPublic ? 1 : 0, now, now,
+          input.startOff ?? null, input.endOff ?? null, input.quote ?? null, input.prefix ?? null, input.suffix ?? null, input.color ?? null, input.style ?? null,
+        ),
       // 标记可以不写字，那就没有第一条消息
       ...(input.body ? [db.prepare("INSERT INTO pin_messages (pin_id, user_id, author_kind, body, created_at) VALUES (?, ?, 'member', ?, ?)").bind(id, u.id, input.body, now)] : []),
     ]);
@@ -357,6 +393,31 @@ export function pinRoutes(api: Router) {
       .bind(isPublic ? 1 : 0, Date.now(), pin.id)
       .run();
     return json(await onePin(c, pin.id));
+  });
+
+  /** 换划线的颜色或样式：只有本人，只对标记（划线、想法）和讨论有意义 */
+  api.post("/api/pins/:id/style", async (c) => {
+    const u = requireUser(c);
+    const pin = await pinRow(c, c.params.id);
+    if (pin.user_id !== u.id) throw new HttpError(403, "只有划线的人能改样式");
+    const { color, style } = StyleInput.parse(await c.body());
+    await c.env.DB.prepare("UPDATE pins SET color = ?, style = ?, updated_at = ? WHERE id = ?")
+      .bind(color ?? pin.color, style ?? pin.style, Date.now(), pin.id)
+      .run();
+    return json(await onePin(c, pin.id));
+  });
+
+  /** 我的全部划线、想法、讨论（跨课程，最近改动的在前，最多 500 条），给「我的笔记」页。路由按注册顺序匹配，静态路径（mine、recent、counts）不能放在同方法的 /api/pins/:id 之后 */
+  api.get("/api/pins/mine", async (c) => {
+    const u = requireUser(c);
+    const course = c.url.searchParams.get("course") ?? "";
+    const rows = await loadPins(
+      c,
+      course ? "id IN (SELECT id FROM pins WHERE user_id = ? AND course = ? ORDER BY updated_at DESC LIMIT 500)" : "id IN (SELECT id FROM pins WHERE user_id = ? ORDER BY updated_at DESC LIMIT 500)",
+      ...(course ? [u.id, course] : [u.id]),
+    );
+    rows.sort((a, b) => b.updatedAt - a.updatedAt);
+    return json(await withTitles(c, rows));
   });
 
   /** 撤回：提问的人在别人回复之前；管理员随时 */

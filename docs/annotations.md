@@ -101,7 +101,7 @@
 - [ ] `src/shared/dict.ts` 查词逻辑 + 单元测试
 - [ ] 查词卡片：音标、发音（浏览器朗读）、中文释义、英文释义、考试标签、变形、加入生词本（自动带上下文句子和出处）
 - [ ] 词库页 `/vocab`：生词本（筛选、搜索、备注、删除、导出 CSV）、复习（卡片 + 四档打分）、词表（浏览、一键加入）
-- [ ] 后端：迁移 v26（pins 加列、vocab 表）、接口、测试
+- [x] 后端：迁移 v26（pins 加列、vocab 表）、接口、测试
 
 **客户端（Flutter，`app/`）**
 - [ ] 四平台能编译：安卓、iOS、Windows、Linux（桌面端替换内嵌网页、拍照、安装包更新）
@@ -121,6 +121,7 @@
 | 时间 | 进度 |
 | --- | --- |
 | 12-16 夜 | 读完现状，写本文档；Flutter 3.50.3 SDK 装在 `/opt/flutter`（容器重建后要重装：`storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz`）；ECDICT 下载到 `/opt/dict/` |
+| 12-16 夜 | 后端完成：迁移 v26（pins 加 7 列、vocab 表）；`/api/pins` 加区间字段、`POST /api/pins/:id/style`、`GET /api/pins/mine`；`src/worker/api/vocab.ts` 全部词库接口（每人上限 20000 词）；SM-2 纯函数 `src/shared/srs.ts`；测试 `tests/vocab.test.ts`、`tests/pins-range.test.ts` |
 
 ## 变更记录
 
