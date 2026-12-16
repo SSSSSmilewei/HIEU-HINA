@@ -1,0 +1,129 @@
+# 分支：划线与讨论 · 查词与词库 · 跨平台客户端
+
+> 架构位置：学习线的阅读功能（总图见根目录 `README.md`）；客户端部分属于 App 分支（`docs/app.md`）。
+> 最后整理：2026-12-16。改这份文档时在文末「变更记录」加一行，不另起新文件。
+
+## 0. 负责人的原话（2026-12-16 夜间任务）
+
+> 重新制作蓝色钉子的功能，叫「划线」和「讨论」，形式类似微信公众号、微信读书里的划线和评论，网页端用鼠标拉一下就能操作。
+> 再加英文划线查单词的功能，以及词库的功能。
+> 然后把新版本做一个 Flutter 客户端，安卓、苹果、Windows、Linux 跨平台。
+> 决策自己定，不需要问；一定要自动化，第二天早上要看到成品。
+
+执行方式：Opus 主代理负责设计、网页阅读器和验收；Sonnet 子代理做后端接口、词库页和 Flutter 客户端。额度用完时由定时任务接着干。**接手的会话先读本文件第 7 节「进度」。**
+
+## 1. 定位与边界
+
+- 讲义页上**选中一段文字**（鼠标拖、手机长按）就弹出浮动工具条：划线、写想法、讨论、查词、复制。
+- 「划线」「想法」「讨论」都还是原来的钉子（`pins` 表），只是从「点在段落上的点」升级为「一段文字区间」。旧的点状钉子照常显示（段落右侧小圆点），旧版 App 调的接口不变。
+- 查词只查英文；词典是打包进网站的静态分片（ECDICT 精简版，MIT 许可），网页和客户端都直接取，不走数据库。
+- 词库 = 我的生词本（云端，跟账号走）+ 预置词表（课程词汇、四六级、考研、托福、雅思、GRE）+ 复习（间隔重复）。
+
+## 2. 决定（AI 自定，待负责人复核）
+
+| 事项 | 决定 |
+| --- | --- |
+| 数据模型 | 复用 `pins`：`kind=note` 无正文 = **划线**；`kind=note` 有正文 = **想法**（默认只给自己，可改公开）；`kind=question` = **讨论**（公开，可回复、我也想问、请 AI 回答、标已解决）。迁移 v26 只加列 |
+| 区间定位 | 起点块 `anchor_key` + 块内字符偏移 `start_off` + 长度（`end_off - start_off`）+ 原文 `quote` + 前后各 32 字 `prefix/suffix`。重新定位顺序：偏移处文字等于原文 → 块内搜原文 → 全文搜原文（用前后文挑最像的）→ 都找不到收进「原文已变」 |
+| 画法 | 不改讲义 DOM，按 `Range.getClientRects()` 在覆盖层画下划线 / 马克笔底色（和原钉子层一样跟随缩放重算）。样式：马克笔、波浪线、直线；颜色：黄、绿、蓝、粉、紫 |
+| 他人内容 | 只显示公开的：讨论一律公开；别人的公开想法在原文下画虚线，行尾显示气泡和人数。只给自己的划线对别人完全不存在（沿用 11-11 的规则），所以「N 人划线」只数公开的 |
+| 查词触发 | 选中内容是 1–3 个英文单词时工具条出「查词」，单个单词选中后直接在工具条上方显示简明释义；双击英文单词直接查 |
+| 词形还原 | 分片里给变形词（running、went、studies）放一条指向原形的记录，客户端跟一次跳转 |
+| 词典分片 | `public/dict/<前两个字母>.json`（不足两个字母补 `_`，非字母记 `_`），每片是 `{ 小写词: 条目 }`；条目 `{w,p,t,d,g,x,r}` 或变形 `{l: 原形}`。约 6 万词 |
+| 词表 | `public/dict/lists/index.json` 列出词表；`lists/<id>.json` 是词数组。课程词汇按英文讲义词频生成（去掉最常见的 2000 词） |
+| 复习算法 | 简化 SM-2：四档「忘了 / 模糊 / 认识 / 太简单」，记 `ease`、`interval_days`、`due_at`、`reps`、`lapses`；连续答对 3 次且间隔 ≥ 21 天算「已掌握」 |
+| 游客 | 能查词、能看公开讨论；划线、想法、讨论、加生词要登录 |
+| 客户端 | 在 `app/` 原 Flutter 工程上升级（不另起炉灶）：加 iOS、Windows、Linux 平台；内嵌网页在桌面端改为用浏览器打开；拍照签到在桌面端改为选图片；安装包自更新只在安卓 |
+
+## 3. 接口约定（网页和客户端共用）
+
+### 3.1 划线、想法、讨论（`/api/pins`，在原接口上加字段）
+
+`POST /api/pins` 新增可选字段（旧客户端不传就是旧的点状钉子）：
+
+```jsonc
+{
+  "course": "cs61a", "page": "1-1", "anchorKey": "intro/2", "anchorLabel": "开头 第 2 段",
+  "xPct": 0, "yPct": 0,            // 区间钉子填 0
+  "snippet": "这一段开头的文字",
+  "kind": "note" | "question", "isPublic": false, "body": "",
+  "startOff": 12, "endOff": 40,    // 相对 anchorKey 块文字开头的字符偏移（UTF-16 下标，JS 字符串规则），endOff 可超出本块（跨段划线）
+  "quote": "被划的原文", "prefix": "前 32 字", "suffix": "后 32 字",
+  "color": "yellow|green|blue|pink|purple", "style": "marker|wavy|line"
+}
+```
+
+返回的钉子对象多出 `startOff endOff quote prefix suffix color style`（点状旧钉子这几项为 `null`）。
+
+- `POST /api/pins/:id/style` `{ color?, style? }`：本人改划线样式。
+- `GET /api/pins/mine?course=`：我的全部划线、想法、讨论（跨课程，按时间倒序，带 `courseTitle`、`itemTitle`），给「我的笔记」页。
+- 其余（回复、投票、已解决、公开 / 私密、删除、请 AI）不变。
+
+块的 `anchorKey` 规则和原来一样（`Pins.tsx` 的 `tagAnchors`；App 是 `markdown_view.dart`）：顶层段落、代码、表格按「所在小标题 id / 第几段」，列表按每一条算；块文字 = 该块 `textContent` 原样（不压空白）。
+
+### 3.2 词库（新，`/api/vocab`，都要登录）
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/vocab` | 我的生词，`?status=new|learning|known`、`?due=1`（到期要复习的） |
+| POST | `/api/vocab` | `{ word, context?, course?, page?, note? }` 加词（已有就更新语境），回这条 |
+| POST | `/api/vocab/bulk` | `{ words: string[], source? }` 批量加（从词表加，最多 500） |
+| POST | `/api/vocab/:word` | `{ note?, status? }` 改备注、手动标状态 |
+| POST | `/api/vocab/:word/review` | `{ grade: 0|1|2|3 }` 复习打分，回更新后的这条 |
+| DELETE | `/api/vocab/:word` | 删 |
+| GET | `/api/vocab/stats` | `{ total, new, learning, known, due, today }` |
+
+词条对象：`{ word, note, context, course, page, status, ease, intervalDays, dueAt, reps, lapses, createdAt, updatedAt }`。
+
+### 3.3 词典（静态文件）
+
+- `GET /dict/<分片>.json`：见第 2 节；`r` 是词频排名（越小越常见，0 表示没有），`g` 是空格分隔的标签（`zk gk cet4 cet6 ky toefl ielts gre`），`x` 是 ECDICT 的变形串（`p:过去式/d:过去分词/i:现在分词/3:三单/s:复数/r:比较级/t:最高级`）。
+- `GET /dict/lists/index.json`：`[{ id, title, desc, count }]`；`GET /dict/lists/<id>.json`：`string[]`。
+- 共用逻辑：`src/shared/dict.ts`（分片名、规范化、变形跳转、标签中文名）；Flutter 照抄同样规则。
+
+## 4. 已有功能
+
+（完成后从第 5 节挪过来）
+
+## 5. 规划功能（夜间任务清单）
+
+**网页 · 阅读器**
+- [ ] 选中文字弹浮动工具条（划线 5 色 3 样式 / 想法 / 讨论 / 查词 / 复制），手机长按同样可用
+- [ ] 划线覆盖层：马克笔、波浪线、直线；点已有划线弹出「删除 / 换样式 / 写想法 / 看讨论」
+- [ ] 讨论和想法：右栏（手机底部弹出）显示原文引用和讨论串，沿用原讨论面板（回复、AI、已解决）
+- [ ] 他人公开想法与讨论：虚线 + 行尾气泡人数
+- [ ] 本页笔记列表（我的划线 / 想法 / 讨论 / 大家的讨论），原文已变的收进最后
+- [ ] 旧点状钉子兼容显示
+- [ ] 「我的笔记」页（跨课程）
+
+**网页 · 查词与词库**
+- [ ] 词典分片生成脚本 `scripts/dict.py` 与 `public/dict/`
+- [ ] `src/shared/dict.ts` 查词逻辑 + 单元测试
+- [ ] 查词卡片：音标、发音（浏览器朗读）、中文释义、英文释义、考试标签、变形、加入生词本（自动带上下文句子和出处）
+- [ ] 词库页 `/vocab`：生词本（筛选、搜索、备注、删除、导出 CSV）、复习（卡片 + 四档打分）、词表（浏览、一键加入）
+- [ ] 后端：迁移 v26（pins 加列、vocab 表）、接口、测试
+
+**客户端（Flutter，`app/`）**
+- [ ] 四平台能编译：安卓、iOS、Windows、Linux（桌面端替换内嵌网页、拍照、安装包更新）
+- [ ] 讲义阅读器：选中文字菜单（划线 / 想法 / 讨论 / 查词 / 复制）、划线渲染、讨论面板
+- [ ] 查词卡片 + 生词本 + 复习 + 词表
+- [ ] CI：四平台打包工作流（`.github/workflows/app.yml`）
+- [ ] `flutter analyze`、`flutter test`、Linux 桌面实际构建通过
+
+## 6. 代码备忘
+
+- 网页：`src/client/components/Pins.tsx`（钉子板，升级为划线板）、`src/client/reader/`（新：选区、定位、覆盖层、工具条、查词卡片）、`src/client/pages/Vocab.tsx`、`src/client/pages/Notes.tsx`。
+- 后端：`src/worker/api/pins.ts`、`src/worker/api/vocab.ts`、`src/worker/db.ts`（v26）。
+- 词典：`scripts/dict.py`（读 `.staging/ecdict/ecdict.csv`，原始数据不进仓库），产物 `public/dict/`。
+
+## 7. 进度（夜间任务，接手先看这里）
+
+| 时间 | 进度 |
+| --- | --- |
+| 12-16 夜 | 读完现状，写本文档；Flutter 3.50.3 SDK 装在 `/opt/flutter`（容器重建后要重装：`storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz`）；ECDICT 下载到 `/opt/dict/` |
+
+## 变更记录
+
+| 日期 | 改了什么 |
+| --- | --- |
+| 2026-12-16 | 新建：负责人夜间任务（划线与讨论、查词与词库、跨平台客户端）的方案、接口约定与清单 |

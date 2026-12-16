@@ -26,6 +26,7 @@
 海纳学习平台
 ├── 学习线 ─────────── docs/learning.md    课程目录 · 知识块 · 钉子 · 讲义与学习间 · 三档语言 · 作业包
 │                                          CS61A/B/C · MIT 数学 · 闯关 · 考核 · 课程制作标准
+│   └ 阅读 ────────── docs/annotations.md 划线与讨论（原蓝色钉子） · 查词 · 词库 · 跨平台客户端
 ├── 刷题线 ─────────── docs/practice.md    权威真题题库 · 知识点模块 · 探险模式（和学习线内容互不引用）
 ├── 底座
 │   ├── 账号与社区 ─── docs/account.md     账号 · 可见范围 · 签到请假 · 公告招新 · 开场动画 · 协会页 · 个人主页 · 后台
@@ -41,6 +42,7 @@
 | 分支 | 主要代码 |
 | --- | --- |
 | 学习线 | `content/courses/`、`content/blocks/`、`content/oj/assignments/`、`content/exams/`、`content/levels/`、`scripts/courses/`、`scripts/oj/cs61a.py`、`cs61b.py`、`src/client/practice/`、`src/client/levels/` |
+| 阅读 | `src/client/reader/`、`src/client/components/Pins.tsx`、`src/client/pages/Vocab.tsx`、`src/worker/api/pins.ts`、`src/worker/api/vocab.ts`、`scripts/dict.py`、`public/dict/` |
 | 刷题线 | `content/oj/problems/`、`scripts/oj/codeforces.py`、`translate.py`、`src/shared/ojBank.ts`、`src/client/pages/OjBank.tsx` |
 | 账号与社区 | `src/worker/api/`（auth、attendance、leaves、applications、notices、profile、admin…）、`src/client/pages/`、`intro/` |
 | 做题与仓库 | `src/client/ide/`、`src/worker/api/oj.ts`、`judge/`、`src/worker/forgejo.ts`、`src/worker/heatmap/`、`vscode/` |
