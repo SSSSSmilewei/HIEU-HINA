@@ -176,6 +176,22 @@ void main() {
       expect(gets.length, before);
     });
   });
+  test('复合词按各部分拼出、-ves 还原', () async {
+    final shards = <String, Map<String, dynamic>>{
+      'or': {'order': {'w': 'order', 't': 'n. 顺序, 命令'}},
+      'hi': {'higher': {'w': 'higher', 't': 'a. 更高的'}},
+      'pu': {'pure': {'w': 'pure', 't': 'a. 纯的, 纯粹的'}},
+      'wo': {'wolf': {'w': 'wolf', 't': 'n. 狼'}},
+    };
+    Future<Map<String, dynamic>?> get(String s) async => shards[s];
+    final ho = await lookupWith('higher-order', get);
+    expect(ho?.entry.t, contains('higher：更高的'));
+    expect(ho?.formNote, contains('仅供参考'));
+    final np = await lookupWith('non-pure', get);
+    expect(np?.entry.t, contains('non-：非，不'));
+    expect(await lookupWith('foo-bar', get), isNull);
+    expect((await lookupWith('wolves', get))?.entry.w, 'wolf');
+  });
 }
 
 class _FakeAdapter implements HttpClientAdapter {

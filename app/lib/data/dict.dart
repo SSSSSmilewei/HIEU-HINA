@@ -228,7 +228,57 @@ Future<Lookup?> lookupWith(String raw, ShardGetter get) async {
       );
     }
   }
+  // 连字符复合词（higher-order、non-pure）：词典里没有就按各部分拼出释义（同 src/shared/dict.ts）
+  if (query.contains('-')) {
+    final parts = query.split('-').where((p) => p.isNotEmpty).toList();
+    if (parts.length >= 2 && parts.length <= 4) {
+      final lines = <String>[];
+      for (final part in parts) {
+        final pre = _prefixMeaning[part];
+        if (pre != null) {
+          lines.add('$part-：$pre');
+          continue;
+        }
+        final hit = part.length > 1 ? await lookupWith(part, get) : null;
+        if (hit == null) return null;
+        lines.add('$part：${_shortMeaning(hit.entry.t)}');
+      }
+      return Lookup(query: query, entry: DictEntry(w: query, t: lines.join('\n')), formNote: '复合词，按各部分拼出，仅供参考');
+    }
+  }
   return null;
+}
+
+/// 复合词里常见的前缀（词典里的单字释义不合适，单独给）
+const _prefixMeaning = <String, String>{
+  'pre': '预先，之前',
+  'non': '非，不',
+  're': '重新，再',
+  'sub': '子，次，下',
+  'multi': '多',
+  'self': '自己，自我',
+  'co': '共同，协同',
+  'un': '不，未',
+  'anti': '反，抗',
+  'semi': '半',
+  'inter': '相互，之间',
+  'over': '过度，超过',
+  'under': '不足，在下',
+  'out': '向外，超出',
+  'mid': '中间',
+  'post': '之后',
+  'cross': '交叉，跨',
+  'meta': '元，关于自身的',
+  'de': '去除，相反',
+  'mis': '错误地',
+};
+
+/// 释义第一条的前两个义项，去掉词性标记
+String _shortMeaning(String t) {
+  final tr = splitTranslation(t);
+  final first = tr.isNotEmpty ? tr.first.text : t;
+  final s = first.split(RegExp(r'[,，;；]')).take(2).join('，').replaceAll(RegExp(r'\s+'), ' ').trim();
+  return s.length > 24 ? s.substring(0, 24) : s;
 }
 
 String? _formNoteFor(String query, DictEntry entry) {
@@ -248,6 +298,10 @@ List<String> guesses(String w) {
   if (w.endsWith("'s")) add(cut(2));
   if (w.endsWith("s'")) add(cut(1));
   if (w.endsWith('ies')) add('${cut(3)}y');
+  if (w.endsWith('ves')) {
+    add('${cut(3)}f');
+    add('${cut(3)}fe');
+  }
   if (w.endsWith('es')) add(cut(2));
   if (w.endsWith('s')) add(cut(1));
   if (w.endsWith('ied')) add('${cut(3)}y');
