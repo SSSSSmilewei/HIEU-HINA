@@ -197,20 +197,20 @@ void main() {
       await openLesson(t);
       final a = _boxesOf(t, '计算机科学能有如此高的生产力').first;
       final b = _boxesOf(t, '这些基本思想').first;
-      // 从第 2 段开头附近拖到第 3 段开头附近（两段之间隔着段间距）
+      // 从第 2 段开头附近拖到第 3 段开头附近（两段之间隔着段间距）；CI 机器的中文字体宽度不同，起点可能差一两个字
       await _drag(t, Offset(a.left + 40, a.center.dy), Offset(b.left + 70, b.center.dy));
       await _until(t, () => find.byType(ReaderBar).evaluate().isNotEmpty, '工具条');
       await t.tap(_pressable('划线：蓝色'));
       final pin = await _waitPin(t, api, (p) => p.isRange && p.quote!.contains('这些'));
-      expect(pin.quote, contains('科学能有如此高的生产力')); // 起点块的字
-      expect(pin.quote, contains('这些基本')); // 下一块的字
+      expect(pin.quote, contains('如此高的生产力')); // 起点块的字（起点按像素落在哪个字随字体宽度变，只比较后面的字）
+      expect(pin.quote, contains('这些')); // 下一块的字
       expect(pin.endOff! - pin.startOff!, pin.quote!.length);
       // 起点块是「计算机科学能有如此高……」那一段，结束偏移超出它自己的长度
       expect(pin.endOff!, greaterThan(100));
       // 重新排版后，两块里都画上了底色
       await _until(
         t,
-        () => _markedTexts(t).any((s) => s.contains('生产力')) && _markedTexts(t).any((s) => s.contains('这些基本')),
+        () => _markedTexts(t).any((s) => s.contains('生产力')) && _markedTexts(t).any((s) => s.contains('这些')),
         '跨块划线在两块里都画出来',
       );
       await api.deletePin(pin.id);
