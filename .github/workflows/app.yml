@@ -9,7 +9,12 @@ on:
     branches: ["app/**", "claude/**"]
     tags: ["app-v*"]
     paths: ["app/**", ".github/workflows/app.yml"]
-  workflow_dispatch: # 也可以在 Actions 页面手动点一次
+  workflow_dispatch: # 也可以在 Actions 页面手动点一次；勾选 release 会在各平台都打完后发布 Release
+    inputs:
+      release:
+        description: 构建成功后发布 / 更新 GitHub Release（版本号取 pubspec.yaml）
+        type: boolean
+        default: false
 
 jobs:
   check:
@@ -97,6 +102,8 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk apk/
           flutter build apk --release --split-per-abi
           cp build/app/outputs/flutter-apk/app-*-release.apk apk/
+          # 稳定文件名：网站下载页和 Release 都用它（内容同通用包）
+          cp apk/app-release.apk apk/hiana-android.apk
           ls -la apk
       - uses: actions/upload-artifact@v4
         with:
@@ -142,11 +149,11 @@ jobs:
       - run: flutter pub get
       - run: flutter build linux --release
       - name: 打包
-        run: tar -C build/linux/x64/release/bundle -czf hiana-app-linux-x64.tar.gz .
+        run: tar -C build/linux/x64/release/bundle -czf hiana-linux-x64.tar.gz .
       - uses: actions/upload-artifact@v4
         with:
           name: hiana-app-linux
-          path: app/hiana-app-linux-x64.tar.gz
+          path: app/hiana-linux-x64.tar.gz
 
   windows:
     if: github.event_name != 'pull_request'
@@ -168,11 +175,11 @@ jobs:
       - run: flutter build windows --release
       - name: 打包
         shell: pwsh
-        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath hiana-app-windows-x64.zip
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath hiana-windows-x64.zip
       - uses: actions/upload-artifact@v4
         with:
           name: hiana-app-windows
-          path: app/hiana-app-windows-x64.zip
+          path: app/hiana-windows-x64.zip
 
   ios:
     if: github.event_name != 'pull_request'
@@ -196,11 +203,11 @@ jobs:
         run: |
           rm -rf Payload && mkdir Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qry hiana-app-ios-unsigned.ipa Payload
+          zip -qry hiana-ios-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: hiana-app-ios
-          path: app/hiana-app-ios-unsigned.ipa
+          path: app/hiana-ios-unsigned.ipa
 
   macos:
     if: github.event_name != 'pull_request'
@@ -220,8 +227,42 @@ jobs:
       - run: flutter pub get
       - run: flutter build macos --release
       - name: 打包
-        run: ditto -c -k --keepParent build/macos/Build/Products/Release/*.app hiana-app-macos.zip
+        run: ditto -c -k --keepParent build/macos/Build/Products/Release/*.app hiana-macos.zip
       - uses: actions/upload-artifact@v4
         with:
           name: hiana-app-macos
-          path: app/hiana-app-macos.zip
+          path: app/hiana-macos.zip
+
+  # 各平台都打完后，把五个安装包用稳定文件名发到同一个 GitHub Release。
+  # 触发：推 app-v* 标签；或手动运行并勾选 release（标签取 app-v + pubspec 版本号）。
+  # 网站下载页 /download 链接的是 releases/latest/download/<文件名>，文件名不能改。
+  release:
+    if: startsWith(github.ref, 'refs/tags/app-v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+    needs: [apk, linux, windows, ios, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: hiana-app-*
+          merge-multiple: true
+      - name: 整理发布文件
+        run: |
+          mkdir -p out
+          cp dist/hiana-android.apk dist/hiana-ios-unsigned.ipa dist/hiana-windows-x64.zip dist/hiana-linux-x64.tar.gz dist/hiana-macos.zip out/
+          ls -la out
+      - name: 创建或更新 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(grep -m1 '^version:' app/pubspec.yaml | sed 's/version: *//; s/+.*//')
+          if [[ "$GITHUB_REF" == refs/tags/app-v* ]]; then tag="$GITHUB_REF_NAME"; else tag="app-v$ver"; fi
+          notes="安卓 hiana-android.apk；iOS hiana-ios-unsigned.ipa 未签名，需自行签名安装（AltStore、Sideloadly 等）；Windows hiana-windows-x64.zip；Linux hiana-linux-x64.tar.gz；macOS hiana-macos.zip（未签名，首次打开需在系统设置里允许）。下载页：https://study.shanmoew-denied.win/download"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+          else
+            gh release create "$tag" out/* --target "$GITHUB_SHA" --title "海纳协会 App v$ver" --notes "$notes" --latest
+          fi

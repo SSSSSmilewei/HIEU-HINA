@@ -72,6 +72,9 @@ lib/widgets/      分组卡片、提示卡片、热力图；kit.dart 列表行�
 
 **发布**：工作流打 APK 发 Releases 后，在数据库 `settings` 表改三项：`app_latest_version`（最新版本号）、`app_min_version`（低于它强制更新）、`app_apk_url`（留空，默认走本站 `/api/app/apk`）。版本号内测期间 `0.x.x`，`pubspec.yaml` 的构建号只能往上加（1.3.1+5 之后是 0.4.0+6），否则不能覆盖安装；旧 1.x 版不带 `?scheme=0` 请求 `/api/app/version`，服务器告诉它最新是 `1.99.0`。
 
+**发布流程与各平台下载**（2026-12-16）：打 `app-v<版本>` 标签（或在 Actions 页手动运行并勾选 release），安卓、iOS、Windows、Linux、macOS 五个平台都构建成功后，`release` 任务用固定文件名发到同一个 GitHub Release：`hiana-android.apk`、`hiana-ios-unsigned.ipa`、`hiana-windows-x64.zip`、`hiana-linux-x64.tar.gz`、`hiana-macos.zip`（改名会让网站 `/download` 页的链接失效；`worker` 里的 `RELEASE_ASSETS` 要同步）。网站下载页 `/download` 的链接是 `https://github.com/SSSSSmilewei/HIEU-HINA/releases/latest/download/<文件名>`，iOS 包未签名，页面如实说明要用 AltStore、Sideloadly 自行签名。
+**检查更新的调用**：`GET /api/app/version?scheme=0&platform=<android|ios|windows|linux|macos>`（`platform` 可省，默认 `android`，未知值回 400）。原有字段 `latest`、`min`、`apkUrl` 不变；新增 `downloadUrl`（安卓同 `apkUrl`，其他平台是上面的 Release 文件直链）和 `downloadPage`（`<站点>/download`）。桌面端和 iOS 不能自更新，发现 `latest` 比本机新就提示并打开 `downloadPage`（或 `downloadUrl`）；低于 `min` 时强制提示。
+
 ## 7. 设计说明（原 `app/DESIGN.md`）
 
 - 以 miuix / HyperOS 规范为准：颜色、字号、圆角、动效都用 flutter_miuix 的主题角色，不自己写色值。

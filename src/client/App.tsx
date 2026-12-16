@@ -25,6 +25,7 @@ const AdminPinsPage = lazy(() => import("./pages/AdminPins").then((m) => ({ defa
 const AttendancePage = lazy(() => import("./pages/Attendance").then((m) => ({ default: m.AttendancePage })));
 const CoursePage = lazy(() => import("./pages/Course").then((m) => ({ default: m.CoursePage })));
 const CoursesPage = lazy(() => import("./pages/Courses").then((m) => ({ default: m.CoursesPage })));
+const DownloadPage = lazy(() => import("./pages/Download").then((m) => ({ default: m.DownloadPage })));
 const FormatPage = lazy(() => import("./pages/Format").then((m) => ({ default: m.FormatPage })));
 const BlockPage = lazy(() => import("./pages/BlockDetail").then((m) => ({ default: m.BlockPage })));
 const SiteGraphPage = lazy(() => import("./pages/BlockDetail").then((m) => ({ default: m.SiteGraphPage })));
@@ -89,7 +90,7 @@ function Redirect({ to }: { to: string }) {
 
 /** 游客也能看的页面；其余页面要登录。 */
 function guestCanSee(path: string): boolean {
-  return path === "/" || path === "/about" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank" || path === "/vocab" || path.startsWith("/u/");
+  return path === "/" || path === "/about" || path === "/download" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank" || path === "/vocab" || path.startsWith("/u/");
 }
 
 export function App() {
@@ -191,6 +192,7 @@ export function App() {
   else if (course) page = <CoursePage key={course.slug} slug={course.slug} />;
   else if (lesson) page = <LessonPage key={lesson.slug} slug={lesson.slug} page={lesson.page} />;
   else if (path === "/checkin") page = me.member?.kind === "external" ? <Empty title="校外账号不用签到" /> : <AttendancePage />;
+  else if (path === "/download") page = <DownloadPage />;
   else if (path === "/notices") page = <NoticesPage />;
   else if (path === "/rank") page = <RankingPage />;
   else if (path === "/vocab") page = <VocabPage />;

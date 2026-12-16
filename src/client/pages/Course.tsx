@@ -309,7 +309,7 @@ function Contents({
   const doneSet = new Set(Object.keys(state.done));
   const modules = meta.modules.map((m) => ({ ...m, items: m.items.filter((it) => kind === "all" || it.kind === kind) })).filter((m) => m.items.length);
   const single = meta.modules.length === 1;
-  // 每个条目有几个问题（蓝色钉子）；本机导入的课不能钉
+  // 每个条目有几个讨论；本机导入的课不能划线与讨论
   const pins = useApi<Record<string, { total: number; open: number }>>(slug.startsWith("local-") ? null : `/api/pins/counts?course=${encodeURIComponent(slug)}`).data;
 
   return (
@@ -372,7 +372,7 @@ function Contents({
                         )}
                         {!!pins?.[it.id] && (
                           <span className="unit-pins num">
-                            {pins[it.id].total} 个问题{pins[it.id].open ? ` · ${pins[it.id].open} 个未解决` : ""}
+                            {pins[it.id].total} 个讨论{pins[it.id].open ? ` · ${pins[it.id].open} 个未解决` : ""}
                           </span>
                         )}
                       </span>

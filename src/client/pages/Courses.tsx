@@ -208,22 +208,22 @@ export function CoursesPage() {
   );
 }
 
-/** 「问题」标签：最近钉在讲义上的问题，还没人回答的在前 */
+/** 「讨论」标签：最近在讲义上发起的讨论，还没人回答的在前 */
 function RecentPins() {
   const { data, error, reload } = useApi<TitledPin[]>("/api/pins/recent");
   if (error && !data) return <ErrorBox error={error} onRetry={reload} />;
   if (!data) return <SkeletonCards n={3} h={90} />;
   return (
-    <section className="section" aria-label="最近的问题">
+    <section className="section" aria-label="最近的讨论">
       <div className="row wrap" style={{ gap: 8, justifyContent: "space-between", alignItems: "center" }}>
-        <span className="small sub">同学们钉在讲义上的问题。还没有人回答的排在前面，点击一条可以跳到讲义的原处回答或继续讨论。</span>
+        <span className="small sub">同学们在讲义上发起的讨论。还没有人回答的排在前面，点击一条可以跳到讲义的原处回答或继续讨论。</span>
         <PinGuideButton />
       </div>
       {data.length ? (
         <PinRows pins={data} />
       ) : (
         <div className="card">
-          <Empty title="还没有人提问">读讲义时遇到不懂的地方，点击讲义上方的「提问或标记」，问题会出现在这里。</Empty>
+          <Empty title="还没有人发起讨论">读讲义时遇到不懂的地方，选中讲义上的文字，点「讨论」，讨论会出现在这里。</Empty>
         </div>
       )}
     </section>

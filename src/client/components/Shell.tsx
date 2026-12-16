@@ -31,8 +31,11 @@ export const MEMBER_NAV: NavItem[] = [
   { to: "/me", label: "我的", icon: "user", match: (p) => p.startsWith("/me") || p.startsWith("/u/") || p === "/settings" || p === "/password" },
 ];
 
-/** 协会介绍（含学生成就）：侧边栏单独一组 */
-const ASSOC_NAV: NavItem[] = [{ to: "/about", label: "协会介绍", short: "协会", icon: "flag", match: (p) => p === "/about" }];
+/** 协会介绍（含学生成就）、客户端下载：侧边栏单独一组 */
+const ASSOC_NAV: NavItem[] = [
+  { to: "/about", label: "协会介绍", short: "协会", icon: "flag", match: (p) => p === "/about" },
+  { to: "/download", label: "客户端下载", short: "下载", icon: "download", match: (p) => p === "/download" },
+];
 
 /** 学习工具：词库（游客也能查词表）、我的笔记（只给成员） */
 const TOOLS_NAV: NavItem[] = [
@@ -57,7 +60,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin", label: "今日签到", icon: "clipboard", match: (p) => p === "/admin" },
   { to: "/admin/report", label: "签到表", icon: "calendar", match: (p) => p === "/admin/report" },
   { to: "/admin/leaves", label: "请假审批", icon: "flag", match: (p) => p.startsWith("/admin/leaves") },
-  { to: "/admin/pins", label: "蓝色钉子", icon: "pin", match: (p) => p.startsWith("/admin/pins") },
+  { to: "/admin/pins", label: "讨论收件箱", icon: "pin", match: (p) => p.startsWith("/admin/pins") },
   { to: "/admin/notices", label: "发公告", icon: "edit", match: (p) => p.startsWith("/admin/notices") },
   { to: "/admin/applications", label: "新生报名", icon: "inbox", match: (p) => p.startsWith("/admin/applications") },
   { to: "/admin/members", label: "成员", icon: "users", match: (p) => p.startsWith("/admin/members") },
