@@ -55,6 +55,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   ];
   static const _barHeight = 64.0;
 
+  /// 窗口宽度达到这个值（逻辑像素）就用左侧导航栏，不用底部浮动标签栏（电脑、平板横屏）。
+  static const wideBreakpoint = 900.0;
+  final _rail = MiuixNavigationRailState();
+
   @override
   void initState() {
     super.initState();
@@ -64,6 +68,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   @override
   void dispose() {
     _pager.dispose();
+    _rail.dispose();
     super.dispose();
   }
 
@@ -98,6 +103,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Widget build(BuildContext context) {
     final update = _forceUpdate;
     final bottom = MediaQuery.paddingOf(context).bottom;
+    final wide = MediaQuery.sizeOf(context).width >= wideBreakpoint;
     final guest = ref.watch(isGuestProvider);
     final campus = ref.watch(isCampusProvider);
     // 签到状态只有校内账号能看；游客和校外账号不去请求
@@ -107,6 +113,30 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         att.evening.open &&
         att.evening.record == null &&
         !att.isIn;
+    final pager = PageView(
+      controller: _pager,
+      onPageChanged: (i) => setState(() => _index = i),
+      // 宽屏下鼠标拖动不切页（和选文字冲突），只能点导航栏
+      physics: wide ? const NeverScrollableScrollPhysics() : null,
+      // 四个标签页都保活：左右滑动时不销毁、不重建（重建会掉帧），
+      // 手指还按着时页面被销毁也会让下拉刷新组件收到已释放的事件而报错
+      children: [
+        const _KeepAlive(child: HomePage()),
+        const _KeepAlive(child: CoursesPage()),
+        _KeepAlive(
+          child: guest
+              ? const GuestPrompt(title: '签到', body: '需要先登录')
+              : campus
+              ? const CheckinPage()
+              : const GuestPrompt(
+                  title: '签到',
+                  body: '校外账号不用签到',
+                  showLogin: false,
+                ),
+        ),
+        const _KeepAlive(child: ProfilePage()),
+      ],
+    );
     return MiuixScaffold(
       // MiuixScaffold 给内容的是宽松约束（可以是 0×0）；Stack 里只有一个不定位的子组件（更新弹窗，平时不占地方），
       // 不撑满的话整个主界面会缩成 0×0，只剩白底。
@@ -115,45 +145,66 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Positioned.fill(
-              child: TabBottomInset(
-                bottom: bottom + _barHeight + 28,
-                child: PageView(
-                  controller: _pager,
-                  onPageChanged: (i) => setState(() => _index = i),
-                  // 四个标签页都保活：左右滑动时不销毁、不重建（重建会掉帧），
-                  // 手指还按着时页面被销毁也会让下拉刷新组件收到已释放的事件而报错
+            if (wide)
+              Positioned.fill(
+                child: Row(
                   children: [
-                    const _KeepAlive(child: HomePage()),
-                    const _KeepAlive(child: CoursesPage()),
-                    _KeepAlive(
-                      child: guest
-                          ? const GuestPrompt(title: '签到', body: '需要先登录')
-                          : campus
-                          ? const CheckinPage()
-                          : const GuestPrompt(
-                              title: '签到',
-                              body: '校外账号不用签到',
-                              showLogin: false,
+                    MiuixNavigationRail(
+                      state: _rail,
+                      children: [
+                        for (var i = 0; i < _tabs.length; i++)
+                          MiuixNavigationRailItem(
+                            selected: i == _index,
+                            onPressed: () => _go(i),
+                            icon: Builder(
+                              builder: (context) {
+                                final h = Hx.of(context);
+                                return HxIconView(
+                                  _tabs[i].$2,
+                                  size: 24,
+                                  color: i == _index ? h.accentText : h.navIdle,
+                                );
+                              },
                             ),
+                            label: _tabs[i].$1,
+                            badge: i == 2 && live
+                                ? LiveDot(color: Hx.of(context).now)
+                                : null,
+                          ),
+                      ],
                     ),
-                    const _KeepAlive(child: ProfilePage()),
+                    Expanded(
+                      child: Center(
+                        // 窗口很宽时内容不拉满，保持手机版的阅读宽度感
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 960),
+                          child: TabBottomInset(bottom: bottom, child: pager),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
+              )
+            else ...[
+              Positioned.fill(
+                child: TabBottomInset(
+                  bottom: bottom + _barHeight + 28,
+                  child: pager,
+                ),
               ),
-            ),
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: bottom + 14,
-              height: _barHeight,
-              child: _GlassTabBar(
-                index: _index,
-                tabs: _tabs,
-                onTap: _go,
-                dotOn: live ? 2 : -1,
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: bottom + 14,
+                height: _barHeight,
+                child: _GlassTabBar(
+                  index: _index,
+                  tabs: _tabs,
+                  onTap: _go,
+                  dotOn: live ? 2 : -1,
+                ),
               ),
-            ),
+            ],
             UpdateDialog(version: update, current: _current, force: true),
           ],
         ),

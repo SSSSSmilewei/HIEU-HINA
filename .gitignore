@@ -12,6 +12,11 @@ app/pubspec.lock
 # flutter create 在本地生成的平台工程（CI 里每次重新生成，不进仓库）
 app/android/
 app/ios/
+app/linux/
+app/windows/
+app/macos/
+app/README.md
+app/.gitignore
 app/.metadata
 app/.idea/
 app/*.iml

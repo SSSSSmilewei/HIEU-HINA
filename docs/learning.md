@@ -57,7 +57,7 @@
 | 数学公式 | KaTeX：行内 `$…$`、`\(…\)`，独立成段 `$$…$$`、`\[…\]`；`$15` 这类写法不当公式 | `src/client/markdown.ts` |
 | 知识块 | 格式 `hiana-block@1`；新手、人工智能、嵌入式、考研、计算机系统五个；上方 Obsidian 式网状图谱（网络 / 层次两种布局、拖动缩放、节点说明和先修），下方大纲；概念节点出处必须权威 | `src/shared/blocks.ts`、`blockGraph.ts`、`components/KnowledgeGraph.tsx`、`content/blocks/` |
 | 新生任务 | `/start`：阅读前言、完成 CS50x（本人点「我已完成」）、学习 Across the Deep Sea | `src/worker/api/start.ts`、`content/courses/across-the-deep-sea/` |
-| 蓝色钉子 | 钉在讲义段落或练手题上；「提问」公开、可回复、「我也想问」、微信通知；「标记」默认只给自己；「请 AI 回答」；提问和回复用 Markdown 编辑器（工具栏 + 预览，Ctrl+Enter 发送），讨论内容（含 AI 回答）按 Markdown 渲染（代码块、加粗、链接生效，走讲义同一条净化管线） | `src/worker/api/pins.ts`、`components/Pins.tsx`、`components/MarkdownEditor.tsx`、后台 `/admin/pins` |
+| 划线与讨论（原蓝色钉子，12-16 重做，详见 `docs/annotations.md`） | 选中文字即可划线（五色三样式）、写想法、发起讨论、查词；旧的段落钉子照旧显示。原有能力：「提问」公开、可回复、「我也想问」、微信通知；「标记」默认只给自己；「请 AI 回答」；提问和回复用 Markdown 编辑器（工具栏 + 预览，Ctrl+Enter 发送），讨论内容（含 AI 回答）按 Markdown 渲染（代码块、加粗、链接生效，走讲义同一条净化管线） | `src/worker/api/pins.ts`、`components/Pins.tsx`、`components/MarkdownEditor.tsx`、后台 `/admin/pins` |
 | 里课表 | 课程页「加到里课表」把没学完的条目复制成 CourseTable 卡片 | `planCards` |
 | 作业包 | 一份作业喂平台（题面、提示）、判题（测试、限制）、仓库（目录、提交说明）；公开测试原样保留 | `src/shared/problem.ts`、`content/oj/assignments/`、`content/schema/` |
 | CS61A 作业 | 2026 春季 Python lab / hw 14 份 81 题（官方解答全部 AC）；讨论课 8 份 21 题；Hog、Cats、Ants、Scheme 四个项目 + 站内试玩；预测输出、环境图、Scheme、SQL 题型；2020 秋季中文版 12 份 82 题（待下线）；三级提示 24 题 | `scripts/courses/cs61a/`、`content/oj/assignments/cs61a/` |
