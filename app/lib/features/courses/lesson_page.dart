@@ -8,12 +8,16 @@ import '../../app/page_transition.dart';
 import '../../app/tokens.dart';
 import '../../data/api_client.dart';
 import '../../data/models.dart';
+import '../../data/pins.dart';
 import '../../data/providers.dart';
 import '../../widgets/markdown_view.dart';
 import '../../widgets/ui.dart';
 import '../auth/guest.dart';
 import 'course_page.dart';
+import '../pins/anchor.dart';
+import '../pins/mark_sheet.dart';
 import '../pins/pins_section.dart';
+import '../vocab/word_sheet.dart';
 import 'practice_card.dart';
 import '../../data/local_library.dart';
 
@@ -103,11 +107,97 @@ class LessonPage extends ConsumerWidget {
       }
     }
 
-    /// 长按一段：登录后打开“钉一个问题”
+    /// 长按练手题：登录后打开“发起讨论”
     void pinAt(PinAnchor a) {
       if (slug.startsWith('local-') || requireLogin(context, ref)) return;
       HapticFeedback.mediumImpact();
       context.pushPage(NewPinPage(course: slug, page: page, anchor: a));
+    }
+
+    /// 选中文字后的动作：划线（不写字的标记）、写想法、讨论、查词、复制
+    Future<void> select(
+      ReaderSelection sel,
+      ReaderAct act, {
+      String? color,
+      String? style,
+    }) async {
+      final a = sel.anchor;
+      switch (act) {
+        case ReaderAct.copy:
+          await Clipboard.setData(ClipboardData(text: sel.text));
+          if (context.mounted) showHxToast(context, '已复制');
+        case ReaderAct.lookup:
+          showWordSheet(
+            context,
+            word: sel.text.trim(),
+            sentence: sel.sentence,
+            course: slug,
+            page: page,
+          );
+        case ReaderAct.highlight:
+          if (requireLogin(context, ref)) return;
+          HapticFeedback.selectionClick();
+          try {
+            await ref.read(apiProvider).createPin(
+              course: slug,
+              page: page,
+              anchorKey: a.anchorKey,
+              anchorLabel: sel.label,
+              snippet: sel.snippet.isEmpty ? null : sel.snippet,
+              body: '',
+              kind: 'note',
+              startOff: a.startOff,
+              endOff: a.endOff,
+              quote: a.quote,
+              prefix: a.prefix,
+              suffix: a.suffix,
+              color: color,
+              style: style,
+            );
+            ref.invalidate(pinsProvider('$slug/$page'));
+          } on ApiException catch (e) {
+            if (context.mounted) showHxToast(context, e.message, error: true);
+          }
+        case ReaderAct.thought || ReaderAct.discuss:
+          if (requireLogin(context, ref)) return;
+          context.pushPage(
+            NewPinPage(
+              course: slug,
+              page: page,
+              anchor: PinAnchor(
+                key: a.anchorKey,
+                label: sel.label,
+                snippet: sel.snippet,
+              ),
+              range: a,
+              mode: act == ReaderAct.thought
+                  ? NewPinMode.thought
+                  : NewPinMode.discuss,
+            ),
+          );
+      }
+    }
+
+    /// 点已有划线弹出的菜单里的动作：用这条钉子的原文当选区
+    void markAct(Pin p, ReaderAct act) {
+      final quote = p.quote ?? '';
+      select(
+        ReaderSelection(
+          anchor: TextAnchor(
+            anchorKey: p.anchorKey,
+            startOff: p.startOff ?? 0,
+            endOff: p.endOff ?? quote.length,
+            quote: quote,
+            prefix: p.prefix ?? '',
+            suffix: p.suffix ?? '',
+          ),
+          label: p.anchorLabel ?? '这一页',
+          snippet: p.snippet ?? '',
+          text: quote,
+          sentence: quote,
+        ),
+        act,
+      );
     }
 
     if (pkg == null) {
@@ -143,6 +233,10 @@ class LessonPage extends ConsumerWidget {
     return HianaPage(
       title: title,
       showBack: true,
+      overlays: [
+        if (!slug.startsWith('local-'))
+          MarkSheet(course: slug, page: page, onAct: markAct),
+      ],
       onRefresh: () async {
         ref.invalidate(packageProvider(slug));
         if (pg != null) ref.invalidate(lessonProvider('$slug/${pg.id}'));
@@ -220,7 +314,11 @@ class LessonPage extends ConsumerWidget {
                                   .watch(pinsProvider('$slug/$page'))
                                   .valueOrNull ??
                               const [],
-                          onLongPress: (a) => pinAt(a),
+                          onSelect: select,
+                          onMark: (ps) =>
+                              ref.read(markMenuProvider.notifier).state = [
+                                for (final p in ps) p.id,
+                              ],
                           onOpen: (p) => context.pushPage(
                             PinThreadPage(pinsKey: '$slug/$page', id: p.id),
                           ),

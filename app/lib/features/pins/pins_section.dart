@@ -13,10 +13,12 @@ import '../../widgets/kit.dart';
 import '../../widgets/markdown_view.dart';
 import '../auth/guest.dart';
 import '../courses/lesson_page.dart';
+import 'anchor.dart';
+import 'reader_ui.dart';
 
-const kPinBlue = Color(0xFF2563EB);
+export 'reader_ui.dart' show kPinBlue;
 
-/// 讲义下面的“本页的钉子”：同学钉在这一页上的问题。点开看讨论、回复。
+/// 讲义下面的两张列表：「本页的讨论」（大家的提问）和「划线与想法」（自己的划线、想法和别人公开的想法）。点开看讨论、回复。
 class PinsSection extends ConsumerWidget {
   const PinsSection({super.key, required this.course, required this.page});
   final String course;
@@ -28,89 +30,157 @@ class PinsSection extends ConsumerWidget {
     final key = '$course/$page';
     final pins = ref.watch(pinsProvider(key)).valueOrNull ?? const [];
     if (pins.isEmpty) return const SizedBox.shrink();
-    final sorted = [...pins]
+    final qs = pins.where((p) => !p.isNote).toList()
       ..sort((a, b) {
         final r = (a.resolved ? 1 : 0) - (b.resolved ? 1 : 0);
         return r != 0 ? r : b.votes - a.votes;
       });
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionHead(
-          '本页的钉子',
-          trailing: Text(
-            '${pins.length} 个',
-            style: TextStyle(fontSize: 13, color: h.sub),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: HxCard(
-            padding: const EdgeInsets.all(6),
-            child: Column(
+    final notes = pins.where((p) => p.isNote).toList()
+      ..sort((a, b) => a.createdAt - b.createdAt);
+    Widget row(Pin p, {required Widget lead, required String title, required String meta}) =>
+        Pressable(
+          scale: 0.99,
+          onTap: () => context.pushPage(PinThreadPage(pinsKey: key, id: p.id)),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final p in sorted)
-                  Pressable(
-                    scale: 0.99,
-                    onTap: () =>
-                        context.pushPage(PinThreadPage(pinsKey: key, id: p.id)),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          PinDot(pin: p),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  p.anchorLabel ?? '这一页',
-                                  style: TextStyle(fontSize: 12, color: h.sub),
-                                ),
-                                Text(
-                                  p.messages.isEmpty
-                                      ? ''
-                                      : p.messages.first.body,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    height: 1.45,
-                                    color: h.ink,
-                                  ),
-                                ),
-                                Text(
-                                  [
-                                    p.resolved
-                                        ? '已解决'
-                                        : p.answered
-                                        ? '${p.messages.length - 1} 条回复'
-                                        : '等回复',
-                                    if (p.votes > 0) '${p.votes} 人也想问',
-                                  ].join(' · '),
-                                  style: TextStyle(fontSize: 12, color: h.sub),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                lead,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        p.anchorLabel ?? '这一页',
+                        style: TextStyle(fontSize: 12, color: h.sub),
                       ),
-                    ),
+                      Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.45,
+                          color: h.ink,
+                        ),
+                      ),
+                      Text(meta, style: TextStyle(fontSize: 12, color: h.sub)),
+                    ],
                   ),
+                ),
               ],
             ),
           ),
-        ),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (qs.isNotEmpty) ...[
+          SectionHead(
+            '本页的讨论',
+            trailing: Text(
+              '${qs.length} 个',
+              style: TextStyle(fontSize: 13, color: h.sub),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: HxCard(
+              padding: const EdgeInsets.all(6),
+              child: Column(
+                children: [
+                  for (final p in qs)
+                    row(
+                      p,
+                      lead: PinDot(pin: p),
+                      title: p.messages.isEmpty ? '' : p.messages.first.body,
+                      meta: [
+                        p.resolved
+                            ? '已解决'
+                            : p.answered
+                            ? '${p.messages.length - 1} 条回复'
+                            : '等回复',
+                        if (p.votes > 0) '${p.votes} 人也想问',
+                      ].join(' · '),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+        if (notes.isNotEmpty) ...[
+          SectionHead(
+            '划线与想法',
+            trailing: Text(
+              '${notes.length} 个',
+              style: TextStyle(fontSize: 13, color: h.sub),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: HxCard(
+              padding: const EdgeInsets.all(6),
+              child: Column(
+                children: [
+                  for (final p in notes)
+                    row(
+                      p,
+                      lead: _NoteDot(pin: p),
+                      title: p.messages.isNotEmpty
+                          ? p.messages.first.body
+                          : (p.quote ?? p.snippet ?? '（没有写备注）'),
+                      meta: [
+                        p.kindLabel,
+                        p.mine ? '我' : p.author,
+                        p.isPublic ? '公开' : '只给自己',
+                      ].join(' · '),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
           child: Text(
-            '想在某一段上钉问题：长按那一段。段落右侧的蓝点是已有的钉子。',
+            '选中讲义里的文字，就能划线、写想法或发起讨论。蓝色点线是讨论，灰色虚线是别人公开的想法。',
             style: TextStyle(fontSize: 12, color: h.sub),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// 划线与想法的小圆点：自己的划线用划线的颜色，别人的想法用灰色
+class _NoteDot extends StatelessWidget {
+  const _NoteDot({required this.pin});
+  final Pin pin;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = Hx.of(context);
+    final c = pin.mine && pin.color != null
+        ? hlColor(pin.color, dark: h.dark)
+        : h.sub;
+    return Container(
+      width: 22,
+      height: 22,
+      margin: const EdgeInsets.only(top: 2),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: c.withValues(alpha: 0.32),
+        border: Border.all(color: c, width: 2),
+      ),
+      alignment: Alignment.center,
+      child: pin.messages.isEmpty
+          ? null
+          : Text(
+              '想',
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: h.ink),
+            ),
     );
   }
 }
@@ -193,10 +263,12 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
     // 提问的人在别人回复之前能撤回；管理员随时能删
     final replied =
         pin != null && pin.messages.skip(1).any((m) => m.agent || !m.mine);
-    final canWithdraw = pin != null && (admin || (pin.mine && !replied));
+    final note = pin?.isNote ?? false;
+    final canWithdraw =
+        pin != null && (admin || (pin.mine && (note || !replied)));
     final i = widget.pinsKey.indexOf('/');
     return HianaPage(
-      title: pin?.anchorLabel ?? '钉子',
+      title: pin?.anchorLabel ?? (note ? pin?.kindLabel : null) ?? '讨论',
       showBack: true,
       overlays: [
         ConfirmDialog(
@@ -213,9 +285,13 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
         ),
         ConfirmDialog(
           show: _withdrawing,
-          title: admin && !(pin?.mine ?? false) ? '删除这颗钉子？' : '撤回这个问题？',
-          summary: '问题和全部回复都会删除。',
-          okText: admin && !(pin?.mine ?? false) ? '删除' : '撤回',
+          title: note
+              ? '删除这条${pin?.kindLabel}？'
+              : admin && !(pin?.mine ?? false)
+              ? '删除这个讨论？'
+              : '撤回这个问题？',
+          summary: note ? '划线和写下的想法都会删除。' : '问题和全部回复都会删除。',
+          okText: note || (admin && !(pin?.mine ?? false)) ? '删除' : '撤回',
           onCancel: () => setState(() => _withdrawing = false),
           onOk: () async {
             setState(() => _withdrawing = false);
@@ -239,10 +315,39 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
           ? [
               const Padding(
                 padding: EdgeInsets.all(12),
-                child: EmptyCard(title: '这颗钉子不见了'),
+                child: EmptyCard(title: '这条讨论不见了'),
               ),
             ]
           : [
+              if ((pin.quote ?? pin.snippet ?? '').isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                  child: _QuoteCard(pin: pin),
+                ),
+              if (note)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                  child: Text(
+                    '${pin.mine ? '我的' : '${pin.author} 的'}${pin.kindLabel} · ${pin.isPublic ? '公开' : '只有你自己能看到'}',
+                    style: TextStyle(fontSize: 13, color: h.sub),
+                  ),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                  child: Text(
+                    '讨论 · ${pin.resolved ? '已解决' : pin.answered ? '已有回复' : '等回复'}',
+                    style: TextStyle(fontSize: 13, color: h.sub),
+                  ),
+                ),
+              if (note && pin.messages.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+                  child: Text(
+                    pin.isRange ? '这段文字已经划线，还没有写想法。' : '这一段已经标记，还没有写备注。',
+                    style: TextStyle(fontSize: 13, color: h.sub),
+                  ),
+                ),
               for (final m in pin.messages)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
@@ -284,6 +389,20 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
                   ),
                 ),
               if (!guest) ...[
+                if (note && pin.mine)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+                    child: HxButton(
+                      pin.isPublic ? '改为只给自己' : '改为公开',
+                      kind: HxButtonKind.ghost,
+                      expand: true,
+                      enabled: !_busy,
+                      onTap: () => _act(
+                        () => api.setPinVisibility(pin.id, !pin.isPublic),
+                      ),
+                    ),
+                  ),
+                if (!note)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
                   child: Row(
@@ -314,7 +433,7 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
                     ],
                   ),
                 ),
-                if (ai && !pin.resolved)
+                if (ai && !pin.resolved && !note)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
                     child: HxButton(
@@ -329,7 +448,11 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
                   child: MiuixTextField(
                     controller: _text,
-                    label: pin.mine ? '补充一句，或者接着问' : '你知道答案？写下来',
+                    label: note
+                        ? (pin.mine ? '写下你的想法' : '写下你的看法')
+                        : pin.mine
+                        ? '补充一句，或者接着问'
+                        : '你知道答案？写下来',
                     useLabelAsPlaceholder: true,
                     maxLines: 4,
                   ),
@@ -337,7 +460,7 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                   child: HxButton(
-                    '回复',
+                    note && pin.mine ? '保存想法' : '回复',
                     expand: true,
                     busy: _busy,
                     onTap: () {
@@ -374,7 +497,13 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
                         if (canWithdraw)
                           Expanded(
                             child: HxButton(
-                              pin.mine ? '撤回问题' : '删除钉子',
+                              note
+                                  ? (pin.isRange
+                                        ? (pin.messages.isEmpty ? '删除划线' : '删除想法和划线')
+                                        : '删除标记')
+                                  : pin.mine
+                                  ? '撤回问题'
+                                  : '删除讨论',
                               kind: HxButtonKind.quiet,
                               onTap: () => setState(() => _withdrawing = true),
                             ),
@@ -397,17 +526,55 @@ class _PinThreadPageState extends ConsumerState<PinThreadPage> {
   }
 }
 
-/// 钉一个问题：长按讲义的一段（或一道练手题）后打开。引用这一段的开头，写一句问题。
+/// 被划的那段原文（引用在讨论串上方）
+class _QuoteCard extends StatelessWidget {
+  const _QuoteCard({required this.pin});
+  final Pin pin;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = Hx.of(context);
+    final c = pin.isNote && pin.mine && pin.color != null
+        ? hlColor(pin.color, dark: h.dark)
+        : kPinBlue;
+    return HxCard(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      child: Container(
+        padding: const EdgeInsets.only(left: 10),
+        decoration: BoxDecoration(
+          border: Border(left: BorderSide(color: c, width: 3)),
+        ),
+        child: Text(
+          pin.quote ?? pin.snippet ?? '',
+          maxLines: 6,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 14, height: 1.55, color: h.ink),
+        ),
+      ),
+    );
+  }
+}
+
+enum NewPinMode { thought, discuss }
+
+/// 写想法 / 发起讨论：选中讲义里的文字后打开（练手题长按也走这里，只能发起讨论）。
+/// 引用被选中的原文；想法可以不写字（只划线），可以只给自己或公开；讨论所有人都能看到。
 class NewPinPage extends ConsumerStatefulWidget {
   const NewPinPage({
     super.key,
     required this.course,
     required this.page,
     required this.anchor,
+    this.range,
+    this.mode = NewPinMode.discuss,
   });
   final String course;
   final String page;
   final PinAnchor anchor;
+
+  /// 选中文字的定位；练手题（整题）没有
+  final TextAnchor? range;
+  final NewPinMode mode;
 
   @override
   ConsumerState<NewPinPage> createState() => _NewPinPageState();
@@ -415,6 +582,8 @@ class NewPinPage extends ConsumerStatefulWidget {
 
 class _NewPinPageState extends ConsumerState<NewPinPage> {
   final _text = TextEditingController();
+  late NewPinMode _mode = widget.range == null ? NewPinMode.discuss : widget.mode;
+  bool _public = false;
   bool _busy = false;
   String? _error;
 
@@ -426,8 +595,9 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
 
   Future<void> _submit() async {
     final body = _text.text.trim();
-    if (body.isEmpty) {
-      setState(() => _error = '写一句你的问题');
+    final discuss = _mode == NewPinMode.discuss;
+    if (discuss && body.isEmpty) {
+      setState(() => _error = '请写下你想讨论的问题');
       return;
     }
     setState(() {
@@ -435,23 +605,43 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
       _error = null;
     });
     final key = '${widget.course}/${widget.page}';
+    final r = widget.range;
+    final pref = hlPref.value;
     try {
       final pin = await ref.read(apiProvider).createPin(
         course: widget.course,
         page: widget.page,
-        anchorKey: widget.anchor.key,
+        anchorKey: r?.anchorKey ?? widget.anchor.key,
         anchorLabel: widget.anchor.label,
         snippet: widget.anchor.snippet.isEmpty ? null : widget.anchor.snippet,
         body: body,
+        kind: discuss ? 'question' : 'note',
+        isPublic: !discuss && _public,
+        startOff: r?.startOff,
+        endOff: r?.endOff,
+        quote: r?.quote,
+        prefix: r?.prefix,
+        suffix: r?.suffix,
+        // 想法垫一条划线（颜色样式用上次选的）；讨论不带颜色，画蓝色点线
+        color: r != null && !discuss ? pref.color : null,
+        style: r != null && !discuss ? pref.style : null,
       );
       ref.invalidate(pinsProvider(key));
       if (!mounted) return;
-      showHxToast(context, '问题已钉上，有人回复后钉子会变成实心');
-      Navigator.of(context).pushReplacement(
-        MiuixPageRoute<void>(
-          builder: (_) => PinThreadPage(pinsKey: key, id: pin.id),
-        ),
-      );
+      if (discuss) {
+        showHxToast(context, '讨论已发起，管理员会收到通知');
+        Navigator.of(context).pushReplacement(
+          MiuixPageRoute<void>(
+            builder: (_) => PinThreadPage(pinsKey: key, id: pin.id),
+          ),
+        );
+      } else {
+        showHxToast(
+          context,
+          _public ? '想法已保存，所有人都能看到' : '想法已保存，只有你自己能看到',
+        );
+        Navigator.of(context).maybePop();
+      }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -462,8 +652,10 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
   @override
   Widget build(BuildContext context) {
     final h = Hx.of(context);
+    final discuss = _mode == NewPinMode.discuss;
+    final quote = widget.range?.quote ?? widget.anchor.snippet;
     return HianaPage(
-      title: '钉一个问题',
+      title: discuss ? '发起讨论' : '写想法',
       showBack: true,
       collapsible: false,
       children: [
@@ -477,28 +669,56 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
                   widget.anchor.label,
                   style: TextStyle(fontSize: 13, color: h.sub),
                 ),
-                if (widget.anchor.snippet.isNotEmpty) ...[
+                if (quote.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
                     decoration: BoxDecoration(
                       color: h.well,
-                      border: const Border(
-                        left: BorderSide(color: kPinBlue, width: 3),
+                      border: Border(
+                        left: BorderSide(
+                          color: discuss
+                              ? kPinBlue
+                              : hlColor(hlPref.value.color, dark: h.dark),
+                          width: 3,
+                        ),
                       ),
                     ),
                     child: Text(
-                      widget.anchor.snippet,
-                      maxLines: 4,
+                      quote,
+                      maxLines: 6,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 14, height: 1.5, color: h.ink),
                     ),
                   ),
                 ],
+                if (widget.range != null) ...[
+                  const SizedBox(height: 14),
+                  HxSeg<NewPinMode>(
+                    flat: true,
+                    options: const [
+                      (NewPinMode.thought, '想法'),
+                      (NewPinMode.discuss, '讨论'),
+                    ],
+                    value: _mode,
+                    onChanged: (m) => setState(() => _mode = m),
+                  ),
+                ],
+                if (!discuss) ...[
+                  const SizedBox(height: 10),
+                  HxSeg<bool>(
+                    flat: true,
+                    options: const [(false, '只给自己'), (true, '公开')],
+                    value: _public,
+                    onChanged: (v) => setState(() => _public = v),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 MiuixTextField(
                   controller: _text,
-                  label: '哪里没看懂？写一句你的问题',
+                  label: discuss
+                      ? '哪里没看懂？写一句你的问题'
+                      : '写下你的想法（可以不写，只划线）',
                   useLabelAsPlaceholder: true,
                   minLines: 4,
                 ),
@@ -507,12 +727,23 @@ class _NewPinPageState extends ConsumerState<NewPinPage> {
                   Text(_error!, style: TextStyle(fontSize: 13, color: h.badInk)),
                 ],
                 const SizedBox(height: 14),
-                HxButton('钉上', busy: _busy, enabled: !_busy, onTap: _submit),
+                HxButton(
+                  discuss ? '发起讨论' : '保存想法',
+                  busy: _busy,
+                  enabled: !_busy,
+                  onTap: _submit,
+                ),
               ],
             ),
           ),
         ),
-        const FootNote('钉子所有人都能看到；同学和管理员会在讨论里回复，接入 AI 后也可以请 AI 回答。'),
+        FootNote(
+          discuss
+              ? '讨论所有人都能看到；同学和管理员会在下面回复，接入 AI 后也可以请 AI 回答。'
+              : _public
+              ? '公开的想法所有人都能看到，同学可以在下面回复；之后可以改成只给自己。'
+              : '这个想法只有你自己能看到，可以用来记录心得；之后可以改成公开。',
+        ),
       ],
     );
   }

@@ -105,8 +105,8 @@
 
 **客户端（Flutter，`app/`）**
 - [x] 四平台能编译：安卓、iOS、Windows、Linux（桌面端替换内嵌网页、拍照、安装包更新）
-- [ ] 讲义阅读器：选中文字菜单（划线 / 想法 / 讨论 / 查词 / 复制）、划线渲染、讨论面板
-- [ ] 查词卡片 + 生词本 + 复习 + 词表
+- [x] 讲义阅读器：选中文字菜单（划线 / 想法 / 讨论 / 查词 / 复制）、划线渲染、讨论面板（块内选择，跨段选择未做，见 `docs/app.md` 第 5 节）
+- [x] 查词卡片 + 生词本 + 复习 + 词表
 - [x] CI：四平台打包工作流（`.github/workflows/app.yml`）
 - [x] `flutter analyze`、`flutter test`、Linux 桌面实际构建通过
 
@@ -125,10 +125,13 @@
 | 12-16 夜 | 网页词库完成：`src/client/dict.ts`（查词、词表、生词本客户端）、`components/WordCard.tsx`（查词卡片，可浮窗用）、`pages/Vocab.tsx`（`/vocab` 生词本 / 复习 / 词表）、`pages/Notes.tsx`（`/notes`）、`styles/vocab.css`；侧边栏加「学习工具」组；游客可进 `/vocab` 看词表 |
 | 12-16 夜 | 网页阅读器完成：`src/client/reader/anchor.ts`（文字索引、选区↔定位、按原文和前后文找回）、`reader/SelectionBar.tsx`（浮动工具条）、`components/Pins.tsx` 重做为划线板（覆盖层画线、点划线弹菜单、查词浮窗、旧点状钉子照旧）、`styles/reader.css`、使用说明改写。去掉了原来的「提问或标记」按钮和 Q 快捷键（选中文字即可）。Playwright 实测：拖选→划线→刷新后仍在、换波浪线、发起讨论、双击/选中单词查词、点划线弹菜单，桌面 1400 与手机 390 宽都截图看过 |
 | 12-16 夜 | Flutter 第一阶段完成：版本 0.6.0+9；平台工程仍本地生成，`app/tool/platform_setup.sh` 补权限和标题；桌面端内嵌网页改系统浏览器、签到改选图片、令牌存储 Linux 无钥匙串时退到文件；宽屏（≥900）用侧边导航栏；`flutter build linux --release` 通过并用 Xvfb 截图；工作流加 linux / windows / ios / macos 打包任务（安卓、iOS、Windows、macOS 只能等 CI 验证）。阅读器划线、查词、词库尚未做 |
+| 12-16 夜 | Flutter 阅读器完成：`app/lib/features/pins/anchor.dart`（移植 `anchor.ts` 的定位与找回，`test/anchor_test.dart`）、`reader_ui.dart`（五色三样式工具条、触屏手柄）、`mark_sheet.dart`（点划线弹底部抽屉）；`markdown_view.dart` 每块一个 `SelectableRegion`，划线切进 `TextSpan`（马克笔底色 / 波浪线 / 直线；讨论蓝色点线；别人的公开想法灰色虚线）；想法与讨论走 `NewPinPage`，查词调 `showWordSheet`；`/api/pins` 改带 `notes=1`，列表改名「本页的讨论」「划线与想法」。Linux 桌面实测：拖选弹工具条、划线、点划线弹抽屉、选英文单词查词、发起讨论 |
+| 12-16 夜 | Flutter 词库完成：`app/lib/data/dict.dart`（照抄 `dict.ts`，分片缓存在内存和 App 支持目录 `dict/`，断网可查已查过的分片；`test/dict_test.dart`）、`data/vocab.dart`（`/api/vocab` 全部接口、provider）、`data/notes.dart`（`/api/pins/mine`）、`features/vocab/word_sheet.dart`（`showWordSheet` 查词底部卡片，含变形跳转、标签、英文释义、加入生词本）、`vocab_page.dart`（生词本 / 复习 / 词表；复习支持键盘 1–4 与空格，`test/vocab_review_test.dart`）、`features/notes/notes_page.dart`（我的笔记）；入口在「我的 → 学习工具」。没有做发音（Linux 没有合适的 TTS 插件，暂时全平台不显示朗读按钮）；笔记点开只回到那一页，尚未定位到具体划线 |
 
 ## 变更记录
 
 | 日期 | 改了什么 |
 | --- | --- |
+| 2026-12-16 | Flutter 端查词卡片、生词本、复习、词表、我的笔记完成（见第 7 节） |
 | 2026-12-16 | 网页端划线与讨论、查词、词库、我的笔记上线到分支 `claude/busy-galileo-v2k37t`（未合并 `main`） |
 | 2026-12-16 | 新建：负责人夜间任务（划线与讨论、查词与词库、跨平台客户端）的方案、接口约定与清单 |
