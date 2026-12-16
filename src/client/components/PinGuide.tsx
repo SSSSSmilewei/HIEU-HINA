@@ -56,7 +56,7 @@ const STEPS: { title: string; body: string; pic: "find" | "kinds" | "share" | "r
   },
 ];
 
-/** 蓝色钉子使用说明（弹窗） */
+/** 划线与讨论使用说明（弹窗） */
 export function PinGuide({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="划线与讨论使用说明" sub="像读书软件一样划线、写想法、和大家讨论" onClose={onClose}>
@@ -72,7 +72,7 @@ export function PinGuide({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ol>
-        <p className="small sub">按 Esc 关闭工具条。游客可以查看所有讨论和公开的想法、查词，登录后才能划线、写想法、讨论和使用生词本。</p>
+        <p className="small sub">用键盘选中文字后，按 Tab 可以直接进入工具条，按 Esc 关闭工具条。一次最多划 1000 个字。游客可以查看所有讨论和公开的想法、查词，登录后才能划线、写想法、讨论和使用生词本。</p>
         <div className="dialog-actions">
           <button type="button" className="btn btn-primary" onClick={onClose}>
             开始使用

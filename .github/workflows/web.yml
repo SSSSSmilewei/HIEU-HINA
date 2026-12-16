@@ -13,12 +13,27 @@ on:
       - "package*.json"
       - "tsconfig*.json"
       - "wrangler.jsonc"
+  push:
+    branches:
+      - "claude/**"
+      - "feat/**"
+    paths:
+      - ".github/workflows/web.yml"
+      - "content/**"
+      - "intro/**"
+      - "public/**"
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "package*.json"
+      - "tsconfig*.json"
+      - "wrangler.jsonc"
 
 permissions:
   contents: read
 
 concurrency:
-  group: web-pr-${{ github.event.pull_request.number }}
+  group: web-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -46,3 +61,35 @@ jobs:
         run: npm run typecheck
       - name: 构建 Web
         run: npm run build
+
+  e2e:
+    name: 网页端到端测试
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: 安装锁定依赖
+        run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=registry.npmmirror.com
+      # Playwright 只给端到端测试用，不进 package.json（锁文件走镜像地址，不想为它改）
+      - name: 安装 Playwright 和 Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 --registry=https://registry.npmjs.org/
+          npx playwright install --with-deps chromium
+      - name: 运行端到端测试
+        run: npm run e2e
+      - name: 上传截图
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: .staging/e2e/
+          if-no-files-found: ignore
+          retention-days: 7

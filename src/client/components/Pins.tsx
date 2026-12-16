@@ -8,7 +8,7 @@ import { Prose } from "./Prose";
 import { Link, useQuery } from "../router";
 import { loginHref, useMe, useRequireLogin } from "../session";
 import { Seg, useToast } from "../ui";
-import { anchorFromRange, buildIndex, lineRects, rangeOf, resolveAnchor, type TextAnchor, type TextIndex } from "../reader/anchor";
+import { anchorFromRange, buildIndex, perf, rectsOf, resolveAnchor, type TextAnchor, type TextIndex } from "../reader/anchor";
 import { type HlColor, type HlStyle, loadHlPref, SelectionBar } from "../reader/SelectionBar";
 import { WordCard } from "./WordCard";
 import { sentenceAround } from "../../shared/dict";
@@ -111,33 +111,41 @@ const TIP_KEY = "hiana.hl.tip";
 const PIN_GAP = 28;
 
 // 讲义的块：顶层段落、代码、表格……列表按每一条算（讲义大多是列表）；练手题每题一块
-const BLOCKS = "article > .prose > :not(ul):not(ol), article > .prose > ul > li, article > .prose > ol > li, li.practice";
+const SCOPE_BLOCKS = ":scope > :not(ul):not(ol), :scope > ul > li, :scope > ol > li";
+// 中英对照时每一对段落里有 .bi-zh 和 .bi-en 两栏：中文栏的标记和纯中文模式一样（这样在中文模式划的线，对照模式也能对上），英文栏另算
+const BI_SCOPES = "article > .prose > .bi-shared, article > .prose > .bi-pair > .bi-zh, article > .prose > .bi-pair > .bi-en";
 const norm = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
-/** 给内容块打上位置标记：小标题用它的 id，正文段落是“小标题/第几段”，练手题是“q:题号” */
+/** 给内容块打上位置标记：小标题用它的 id，正文段落是“小标题/第几段”，练手题是“q:题号”；英文栏加 en: 前缀 */
 function tagAnchors(root: HTMLElement) {
-  let heading = "top";
-  let headingText = "开头";
-  let n = 0;
+  const lane = () => ({ heading: "top", headingText: "开头", n: 0 });
+  const lanes = { zh: lane(), en: lane() };
+  const tag = (scope: Element, which: "zh" | "en") => {
+    const st = lanes[which];
+    const pre = which === "en" ? "en:" : "";
+    for (const el of scope.querySelectorAll<HTMLElement>(SCOPE_BLOCKS)) {
+      if (el.matches("li.practice")) continue;
+      if (/^H[1-4]$/.test(el.tagName) && el.id) {
+        st.heading = el.id;
+        st.headingText = norm(el.textContent).replace(/^#\s*/, "").slice(0, 20) || "小标题";
+        st.n = 0;
+        el.dataset.anchor = st.heading;
+        el.dataset.anchorLabel = st.headingText;
+        continue;
+      }
+      st.n++;
+      el.dataset.anchor = `${pre}${st.heading}/${st.n}`;
+      el.dataset.anchorLabel = `${st.headingText} 第 ${st.n} 段${which === "en" ? "（英文）" : ""}`;
+    }
+  };
+  const bi = root.querySelectorAll(BI_SCOPES);
+  if (bi.length) for (const scope of bi) tag(scope, scope.classList.contains("bi-en") ? "en" : "zh");
+  else for (const scope of root.querySelectorAll("article > .prose")) tag(scope, "zh");
   let q = 0;
-  for (const el of root.querySelectorAll<HTMLElement>(BLOCKS)) {
-    if (el.matches("li.practice")) {
-      q++;
-      el.dataset.anchor = `q:${el.id.replace(/^q-/, "")}`;
-      el.dataset.anchorLabel = `练手题 ${q}`;
-      continue;
-    }
-    if (/^H[1-4]$/.test(el.tagName) && el.id) {
-      heading = el.id;
-      headingText = norm(el.textContent).replace(/^#\s*/, "").slice(0, 20) || "小标题";
-      n = 0;
-      el.dataset.anchor = heading;
-      el.dataset.anchorLabel = headingText;
-      continue;
-    }
-    n++;
-    el.dataset.anchor = `${heading}/${n}`;
-    el.dataset.anchorLabel = `${headingText} 第 ${n} 段`;
+  for (const el of root.querySelectorAll<HTMLElement>("li.practice")) {
+    q++;
+    el.dataset.anchor = `q:${el.id.replace(/^q-/, "")}`;
+    el.dataset.anchorLabel = `练手题 ${q}`;
   }
 }
 
@@ -176,6 +184,8 @@ interface Selected {
   text: string;
   context: string;
   rect: Box;
+  /** 选得太长，只取了前 1000 字 */
+  truncated?: boolean;
 }
 
 /** 划线在覆盖层上的样式类 */
@@ -250,6 +260,9 @@ export function PinBoard({
     void tick;
     const root = board.current;
     if (!root) return;
+    perf("hl:layout", () => layout(root));
+  }, [pins, draft, tick]);
+  const layout = (root: HTMLElement) => {
     tagAnchors(root);
     const b = root.getBoundingClientRect();
     const out: Placed[] = [];
@@ -267,8 +280,7 @@ export function PinBoard({
     };
     const mark = (k: string, a: Partial<TextAnchor> & { anchorKey: string; quote?: string | null }, cls: string, dot: boolean) => {
       const at = resolveAnchor(index(), a);
-      const range = at && rangeOf(index(), at.start, at.end);
-      const rects = range ? lineRects(range, b) : [];
+      const rects = at ? rectsOf(index(), at.start, at.end, b) : [];
       if (!rects.length) return lost.push(k);
       lines.push({ key: k, rects, cls });
       if (!dot) return;
@@ -287,7 +299,7 @@ export function PinBoard({
     setPlaced((prev) => (JSON.stringify(prev) === JSON.stringify(out) ? prev : out));
     setMarks((prev) => (JSON.stringify(prev) === JSON.stringify(lines) ? prev : lines));
     setOrphans((prev) => (prev.join() === lost.join() ? prev : lost));
-  }, [pins, draft, tick]);
+  };
 
   useEffect(() => {
     const root = board.current;
@@ -299,18 +311,25 @@ export function PinBoard({
     };
     const ro = new ResizeObserver(bump);
     ro.observe(root);
-    // 只看讲义本身的变化，覆盖层自己的变化不算（否则会一直重算）
+    // 只看讲义本身的变化，覆盖层自己的变化、代码编辑器里敲字不算（否则会一直重算）
     const mo = new MutationObserver((list) => {
-      if (list.some((m) => !(m.target as Element).closest?.(".pin-layer, .hl-layer"))) bump();
+      const outside = (m: MutationRecord) => {
+        const el = m.target.nodeType === Node.ELEMENT_NODE ? (m.target as Element) : m.target.parentElement;
+        return !el?.closest(".pin-layer, .hl-layer, .monaco-editor, .cm-editor");
+      };
+      if (list.some(outside)) bump();
     });
     mo.observe(root, { childList: true, subtree: true, characterData: true });
     window.addEventListener("resize", bump);
+    // 讲义里的 <details> 展开 / 收起不算内容变化，但里面的划线要跟着显示 / 隐藏
+    root.addEventListener("toggle", bump, true);
     document.fonts?.ready.then(bump).catch(() => {});
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener("resize", bump);
+      root.removeEventListener("toggle", bump, true);
     };
   }, []);
 
@@ -326,11 +345,20 @@ export function PinBoard({
       const r = s.getRangeAt(0);
       const common = r.commonAncestorContainer;
       const host = common.nodeType === Node.ELEMENT_NODE ? (common as Element) : common.parentElement;
-      if (!host || !root.contains(host) || host.closest("textarea, input, .pin-layer, .hl-layer, .reader-ui, .cm-editor, .monaco-editor")) return setSel(null);
+      if (!host || host.closest("textarea, input, .pin-layer, .hl-layer, .reader-ui, .cm-editor, .monaco-editor")) return setSel(null);
+      // 选区拖出了讲义（拖进目录、侧栏、页头）：只要有一头还在讲义里，就按讲义里的那一段算；两头都在外面（全选）不弹
+      if (!root.contains(host)) {
+        const inside = root.contains(r.startContainer) || root.contains(r.endContainer);
+        if (!inside || !r.intersectsNode(root)) return setSel(null);
+      }
       const ix = buildIndex(root);
       const a = anchorFromRange(ix, r);
       if (!a) return setSel(null);
-      const box = r.getBoundingClientRect();
+      // viewport 里的外框：选区被截短（过长 / 拖出讲义）时，框住真正会被划的那段
+      const span = rectsOf(ix, a.start, a.end, new DOMRect(0, 0, 0, 0));
+      const box = span.length
+        ? { left: Math.min(...span.map((q) => q.x)), top: Math.min(...span.map((q) => q.y)), right: Math.max(...span.map((q) => q.x + q.w)), bottom: Math.max(...span.map((q) => q.y + q.h)) }
+        : r.getBoundingClientRect();
       setMenu(null);
       setSel({
         anchor: { anchorKey: a.anchorKey, startOff: a.startOff, endOff: a.endOff, quote: a.quote, prefix: a.prefix, suffix: a.suffix },
@@ -339,6 +367,7 @@ export function PinBoard({
         text: a.quote,
         context: sentenceAround(ix.text, a.start, a.end),
         rect: { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
+        truncated: a.truncated,
       });
     };
     const later = (ms = 160) => {
@@ -355,6 +384,20 @@ export function PinBoard({
     };
     const onChange = () => !down && later(window.matchMedia("(pointer: coarse)").matches ? 400 : 160);
     const onScroll = () => setSel((s) => (s ? null : s));
+    // 键盘：选中文字后按 Tab 直接跳进工具条（工具条在页面最后面，不接管的话要 Tab 很多下）
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.shiftKey || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+      const bar = document.querySelector<HTMLElement>(".sel-bar");
+      const at = document.activeElement;
+      if (!bar || bar.contains(at) || (at && at !== document.body && !board.current?.contains(at))) return;
+      const first = bar.querySelector<HTMLElement>("button");
+      if (!first) return;
+      e.preventDefault();
+      first.focus();
+    };
+    document.addEventListener("keydown", onTab);
+    // 鼠标在窗口外松开、窗口失焦时收不到 pointerup，别让“按着”的状态卡住
+    window.addEventListener("blur", onUp);
     document.addEventListener("pointerdown", onDown, true);
     document.addEventListener("pointerup", onUp, true);
     document.addEventListener("pointercancel", onUp, true);
@@ -368,6 +411,8 @@ export function PinBoard({
       document.removeEventListener("pointercancel", onUp, true);
       document.removeEventListener("selectionchange", onChange);
       document.removeEventListener("keyup", onChange);
+      document.removeEventListener("keydown", onTab);
+      window.removeEventListener("blur", onUp);
       window.removeEventListener("scroll", onScroll);
     };
   }, [enabled]);
@@ -388,8 +433,18 @@ export function PinBoard({
       setMenu(null);
       setWord(null);
     };
+    // 点在讲义和工具条之外的地方也收起（点在讲义里的由 onBoardClick 处理）
+    const away = (e: PointerEvent) => {
+      const t = e.target as Element | null;
+      if (t?.closest?.(".reader-ui, .pin-board")) return;
+      if (menu) setMenu(null);
+    };
     window.addEventListener("scroll", close, { passive: true });
-    return () => window.removeEventListener("scroll", close);
+    document.addEventListener("pointerdown", away, true);
+    return () => {
+      window.removeEventListener("scroll", close);
+      document.removeEventListener("pointerdown", away, true);
+    };
   }, [menu, word]);
 
   /* 从通知、后台列表、我的笔记跳过来：?pin=id */
@@ -443,21 +498,37 @@ export function PinBoard({
 
   const create = async (input: Record<string, unknown>) => api<Pin>("/api/pins", { body: { course, page, xPct: 0, yPct: 0, ...input } });
 
+  // 正在保存的划线（同一段文字连点两下只发一次请求）
+  const inflight = useRef(new Set<string>());
   const highlight = async (s: Selected, p: { color: HlColor; style: HlStyle }) => {
     if (needLogin()) return;
+    const a = s.anchor;
+    const id = `${a.anchorKey}:${a.startOff}:${a.endOff}`;
+    if (inflight.current.has(id)) return;
+    inflight.current.add(id);
     clearSelection();
+    setMenu(null);
     closeTip();
+    if (s.truncated) toast("选得太长，只划了前 1000 个字", "info");
     try {
-      const pin = await create({ ...s.anchor, anchorLabel: s.label, snippet: s.snippet, kind: "note", isPublic: false, body: "", color: p.color, style: p.style });
-      upsert(pin);
+      // 这段文字我已经划过（没写想法）：改样式，不重复新建
+      const same = pins.find((x) => x.mine && isNote(x) && !x.messages.length && x.anchorKey === a.anchorKey && x.startOff === a.startOff && x.endOff === a.endOff && x.quote === a.quote);
+      if (same) upsert(await api<Pin>(`/api/pins/${same.id}/style`, { body: p }));
+      else {
+        const pin = await create({ ...a, anchorLabel: s.label, snippet: s.snippet, kind: "note", isPublic: false, body: "", color: p.color, style: p.style });
+        upsert(pin);
+      }
       invalidate("/api/pins/mine");
     } catch (e) {
       toast((e as Error).message, "error");
+    } finally {
+      inflight.current.delete(id);
     }
   };
 
   const startDraft = (s: Selected, kind: PinKind) => {
     if (needLogin()) return;
+    if (s.truncated) toast("选得太长，只取了前 1000 个字", "info");
     const pref = loadHlPref();
     setDraft({ anchorKey: s.anchor.anchorKey, anchorLabel: s.label, xPct: 0, yPct: 0, snippet: s.snippet, kind, range: { ...s.anchor, ...pref } });
     clearSelection();
@@ -872,9 +943,12 @@ function DraftPanel({
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const sending = useRef(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending.current) return;
     if (kind === "question" && !text.trim()) return setError("请写下你想讨论的问题");
+    sending.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -882,6 +956,8 @@ function DraftPanel({
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
+    } finally {
+      sending.current = false;
     }
   };
   return (
@@ -963,7 +1039,10 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
   const ai = useApi<{ enabled: boolean }>("/api/ai/status");
   const isAdmin = !!me.isAdmin;
   const note = isNote(pin);
+  const acting = useRef(false);
   const act = async (fn: () => Promise<Pin | void>) => {
+    if (acting.current) return;
+    acting.current = true;
     setBusy(true);
     try {
       const p = await fn();
@@ -971,6 +1050,7 @@ function ThreadPanel({ pin, number, onClose, onChange, onRemove }: { pin: Pin; n
     } catch (e) {
       toast((e as Error).message, "error");
     } finally {
+      acting.current = false;
       setBusy(false);
     }
   };

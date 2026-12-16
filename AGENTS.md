@@ -52,6 +52,7 @@
 npx -y bun@1.4.4 test
 npx tsc --noEmit -p .
 npm run build
+npm run e2e        # 网页端到端测试（Playwright：起本地服务，跑划线、讨论、查词、词库、我的笔记）
 cd app && flutter analyze && flutter test && bash tool/check_no_material.sh   # 动了 App 时
 ```
 
