@@ -7,7 +7,7 @@ const TABS: { key: LearnTab; to: string; label: string }[] = [
   { key: "mine", to: "/courses?tab=mine", label: "我的学习" },
   { key: "all", to: "/courses?tab=all", label: "课程目录" },
   { key: "blocks", to: "/courses?tab=blocks", label: "知识块" },
-  { key: "questions", to: "/courses?tab=questions", label: "问题" },
+  { key: "questions", to: "/courses?tab=questions", label: "讨论" },
 ];
 
 /** 标签的顺序（换标签时内容从哪边滑进来） */

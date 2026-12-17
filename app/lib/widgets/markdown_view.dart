@@ -1,35 +1,59 @@
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:markdown/markdown.dart' as md;
 
 import '../app/tokens.dart';
 import '../data/pins.dart';
+import '../features/pins/anchor.dart';
+import '../features/pins/reader_selection.dart';
+import '../features/pins/reader_ui.dart';
 
-/// 讲义里一个能钉问题的内容块（和网页 components/Pins.tsx 的 tagAnchors 用同一套规则）：
-/// 小标题用它的锚点 id，正文段落是“小标题/第几段”，列表按每一条算。
-class PinAnchor {
-  const PinAnchor({
-    required this.key,
-    required this.label,
-    required this.snippet,
-  });
-  final String key;
-  final String label;
+export '../features/pins/reader_selection.dart'
+    show PinAnchor, ReaderAct, ReaderSelection, ReaderSelectionController, ReaderRegion;
 
-  /// 这一段开头的文字（讲义改版后网页按它重新找位置）
-  final String snippet;
-}
-
-/// 讲义上的蓝色钉子：长按一段钉问题，已有的钉子在段落右侧显示蓝点。
+/// 讲义上的划线与讨论：选中文字弹工具条，已有的划线画在文字上，点一下弹菜单；
+/// 旧的点状钉子仍在段落右侧显示蓝点。
 class PinLayer {
   const PinLayer({
     required this.pins,
-    required this.onLongPress,
     required this.onOpen,
+    required this.onSelect,
+    required this.onMark,
+    this.focusPin,
+    this.focusKey,
+    this.glow = false,
+    this.onResolved,
+    this.selection,
   });
   final List<Pin> pins;
-  final void Function(PinAnchor anchor) onLongPress;
+
+  /// 整页共用的选区（跨段选择）：页面把它用 [ReaderRegion] 包在列表外面；不传就不能选字
+  final ReaderSelectionController? selection;
+
+  /// 从「我的笔记」跳来时要定位的钉子 id：包含它的那一块挂上 [focusKey]（页面据此滚过去），
+  /// [glow] 为真时这一块短暂高亮
+  final String? focusPin;
+  final GlobalKey? focusKey;
+  final bool glow;
+
+  /// 排版后报告：当前讲义里找不到原文的区间钉子 id（页面底部的列表据此提示）
+  final void Function(Set<String> unresolved)? onResolved;
+
+  /// 点旧的点状钉子的蓝点
   final void Function(Pin pin) onOpen;
+
+  /// 工具条上的动作；划线时带颜色和样式
+  final void Function(
+    ReaderSelection sel,
+    ReaderAct act, {
+    String? color,
+    String? style,
+  })
+  onSelect;
+
+  /// 点在已有的划线（或讨论、别人的想法）上：这一处的钉子，按先后排好
+  final void Function(List<Pin> pins) onMark;
 }
 
 /// 标题锚点：保留中文，去掉标点（与 src/client/markdown.ts 的 headingId 一致）
@@ -180,8 +204,8 @@ class MarkdownView extends StatelessWidget {
     EdgeInsets padding = EdgeInsets.zero,
   }) {
     final nodes = _parse(source);
-    final r = _Renderer(Hx.of(context), onLink);
     final layer = pins;
+    final r = _Renderer(Hx.of(context), onLink, onMark: layer?.onMark);
     final list = layer == null
         ? r.blocks(nodes)
         : _pinnable(context, r, nodes, layer);
@@ -194,19 +218,18 @@ class MarkdownView extends StatelessWidget {
     children: blocks(context),
   );
 
-  /// 按网页的规则给顶层内容块编位置，每块包一层长按和钉子标记
+  /// 按网页的规则给顶层内容块编位置，每块包一层选择区和钉子标记
   List<Widget> _pinnable(
     BuildContext context,
     _Renderer r,
     List<md.Node> nodes,
     PinLayer layer,
   ) {
-    final out = <Widget>[];
     final ids = <String, int>{};
     var heading = 'top';
     var headingText = '开头';
     var n = 0;
-    final blocks = <(PinAnchor, Widget)>[];
+    final specs = <_Spec>[];
 
     PinAnchor para(String text) {
       n++;
@@ -219,6 +242,12 @@ class MarkdownView extends StatelessWidget {
       );
     }
 
+    void add(PinAnchor a, Widget? Function() make) {
+      final w = r.measure(make);
+      if (w == null) return;
+      specs.add(_Spec(a, w, r.lastText, r.lastSimple, make));
+    }
+
     for (final node in nodes) {
       if (node is md.Element && RegExp(r'^h[1-6]$').hasMatch(node.tag)) {
         final text = node.textContent;
@@ -226,7 +255,6 @@ class MarkdownView extends StatelessWidget {
         final k = ids[id] ?? 0;
         ids[id] = k + 1;
         if (k > 0) id = '$id-$k';
-        final w = r.block(node);
         if (int.parse(node.tag.substring(1)) <= 4) {
           heading = id;
           final t = _norm(text);
@@ -234,11 +262,9 @@ class MarkdownView extends StatelessWidget {
               ? '小标题'
               : (t.length > 20 ? t.substring(0, 20) : t);
           n = 0;
-          if (w != null) {
-            blocks.add((PinAnchor(key: id, label: headingText, snippet: t), w));
-          }
-        } else if (w != null) {
-          blocks.add((para(text), w));
+          add(PinAnchor(key: id, label: headingText, snippet: t), () => r.block(node));
+        } else {
+          add(para(text), () => r.block(node));
         }
         continue;
       }
@@ -252,58 +278,232 @@ class MarkdownView extends StatelessWidget {
         for (var i = 0; i < items.length; i++) {
           final one = md.Element(node.tag, [items[i]]);
           if (node.tag == 'ol') one.attributes['start'] = '${start + i}';
-          final w = r.list(one, ordered: node.tag == 'ol', depth: 0);
-          blocks.add((
+          final last = i == items.length - 1;
+          add(
             para(items[i].textContent),
-            Padding(
-              padding: EdgeInsets.only(bottom: i == items.length - 1 ? 12 : 0),
-              child: w,
+            () => Padding(
+              padding: EdgeInsets.only(bottom: last ? 12 : 0),
+              child: r.list(one, ordered: node.tag == 'ol', depth: 0),
             ),
-          ));
+          );
         }
         continue;
       }
-      final w = r.block(node);
-      if (w == null) continue;
-      blocks.add((para(node.textContent), w));
+      add(para(node.textContent), () => r.block(node));
     }
 
-    // 钉子归到块上：先按位置标记，开头文字对不上时按文字重新找
+    // 整页文字：划线按它重新找位置（和网页一样，块与块直接连起来）
+    final page = PageText([for (final s in specs) (key: s.anchor.key, text: s.text)]);
+
+    // 区间划线 → 每块里的小段；找不到原文的不画（还在页面底部的列表里）
+    final segsByBlock = <int, List<_Seg>>{};
+    final unresolved = <String>{};
+    var focusBlock = -1;
+    for (final p in layer.pins) {
+      if (!p.isRange) continue;
+      final hit = resolveAnchor(
+        page,
+        anchorKey: p.anchorKey,
+        startOff: p.startOff,
+        quote: p.quote,
+        prefix: p.prefix,
+        suffix: p.suffix,
+      );
+      if (hit == null) {
+        unresolved.add(p.id);
+        continue;
+      }
+      for (final part in page.split(hit.start, hit.end)) {
+        if (p.id == layer.focusPin && focusBlock < 0) focusBlock = part.block;
+        if (!specs[part.block].simple) continue;
+        (segsByBlock[part.block] ??= []).add(_Seg(part.start, part.end, p));
+      }
+    }
+    for (final e in segsByBlock.entries) {
+      final spec = specs[e.key];
+      spec.widget = r.measure(spec.make, segs: e.value) ?? spec.widget;
+    }
+
+    // 旧的点状钉子归到块上：先按位置标记，开头文字对不上时按文字重新找
     final byBlock = <int, List<Pin>>{};
     for (final p in layer.pins) {
-      var at = blocks.indexWhere((b) => b.$1.key == p.anchorKey);
+      if (p.isRange) continue;
+      var at = specs.indexWhere((b) => b.anchor.key == p.anchorKey);
       final head = _norm(p.snippet ?? '');
       final h24 = head.length > 24 ? head.substring(0, 24) : head;
       if (at >= 0 && h24.isNotEmpty) {
-        final t = blocks[at].$1.snippet;
-        if (!t.startsWith(h24.length > 16 ? h24.substring(0, 16) : h24))
+        final t = specs[at].anchor.snippet;
+        if (!t.startsWith(h24.length > 16 ? h24.substring(0, 16) : h24)) {
           at = -1;
+        }
       }
       if (at < 0 && h24.isNotEmpty) {
-        at = blocks.indexWhere((b) => b.$1.snippet.contains(h24));
+        at = specs.indexWhere((b) => b.anchor.snippet.contains(h24));
       }
       if (at < 0) continue; // 原文已变：只在页面底部的列表里
       (byBlock[at] ??= []).add(p);
+      if (p.id == layer.focusPin) focusBlock = at;
+    }
+    layer.selection?.attach(page, [for (final x in specs) x.anchor], layer.onSelect);
+    final report = layer.onResolved;
+    if (report != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => report(unresolved));
     }
 
-    for (var i = 0; i < blocks.length; i++) {
-      out.add(
+    return [
+      for (var i = 0; i < specs.length; i++)
         _PinBlock(
-          anchor: blocks[i].$1,
+          key: i == focusBlock ? layer.focusKey : null,
+          index: i,
+          focus: i == focusBlock,
+          anchor: specs[i].anchor,
+          text: specs[i].text,
+          simple: specs[i].simple,
           pins: byBlock[i] ?? const [],
           layer: layer,
-          child: blocks[i].$2,
+          child: specs[i].widget,
         ),
-      );
-    }
-    return out;
+    ];
   }
 }
 
+/// 一块内容：位置标记、画出来的 widget、纯文字（和屏幕上看到的一致）
+class _Spec {
+  _Spec(this.anchor, this.widget, this.text, this.simple, this.make);
+  final PinAnchor anchor;
+  Widget widget;
+  final String text;
+
+  /// 块里只有一段文字：划线能画上去
+  final bool simple;
+  final Widget? Function() make;
+}
+
+/// 块内的一小段划线
+class _Seg {
+  const _Seg(this.start, this.end, this.pin);
+  final int start;
+  final int end;
+  final Pin pin;
+}
+
 class _Renderer {
-  _Renderer(this.h, this.onLink);
+  _Renderer(this.h, this.onLink, {this.onMark});
   final Hx h;
   final void Function(String) onLink;
+  final void Function(List<Pin>)? onMark;
+
+  // ---- 一块内容的文字记录（给划线用）----
+  // 每画一段文字就记下它的纯文字；整块只有一段文字时，划线可以直接画在这段上。
+  final List<String> _plains = [];
+  List<_Seg> _segs = const [];
+
+  /// 刚画完的那一块的文字（所有文字段连起来，和选区偏移用同一套下标）
+  String lastText = '';
+  bool lastSimple = false;
+
+  /// 画一块，顺便记下它的文字；[segs] 是要画上去的划线（块里只有一段文字时才生效）
+  Widget? measure(Widget? Function() make, {List<_Seg> segs = const []}) {
+    _plains.clear();
+    _segs = segs;
+    final w = make();
+    _segs = const [];
+    lastText = _plains.join();
+    lastSimple = _plains.length == 1;
+    return w;
+  }
+
+  /// 一段富文本。记下纯文字；是这一块的第一段、又有划线时，把划线切进去。
+  Widget rich(List<InlineSpan> spans) {
+    final plain = TextSpan(children: spans).toPlainText(includePlaceholders: false);
+    _plains.add(plain);
+    final out = _segs.isNotEmpty && _plains.length == 1 ? _applySegs(spans, _segs) : spans;
+    return Text.rich(TextSpan(children: out));
+  }
+
+  /// 把划线切进文字：每个交界处断开，覆盖到的小段换上划线样式、点一下弹菜单
+  List<InlineSpan> _applySegs(List<InlineSpan> spans, List<_Seg> segs) {
+    final cuts = <int>{for (final g in segs) ...[g.start, g.end]}.toList()..sort();
+    final out = <InlineSpan>[];
+    var at = 0;
+    for (final sp in spans) {
+      if (sp is! TextSpan || sp.text == null || sp.text!.isEmpty) {
+        out.add(sp);
+        continue;
+      }
+      final text = sp.text!;
+      final from = at;
+      final to = at + text.length;
+      at = to;
+      final points = [from, ...cuts.where((c) => c > from && c < to), to];
+      for (var i = 0; i + 1 < points.length; i++) {
+        final a = points[i];
+        final b = points[i + 1];
+        final over = segs.where((g) => g.start <= a && g.end >= b).map((g) => g.pin).toList();
+        final piece = text.substring(a - from, b - from);
+        if (over.isEmpty) {
+          out.add(TextSpan(text: piece, style: sp.style, recognizer: sp.recognizer));
+          continue;
+        }
+        out.add(
+          TextSpan(
+            text: piece,
+            style: (sp.style ?? const TextStyle()).merge(_markStyle(over)),
+            recognizer: sp.recognizer ?? (TapGestureRecognizer()..onTap = () => onMark?.call(_ranked(over))),
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
+  /// 同一处有好几颗钉子时的先后：自己的划线和想法、讨论、别人的想法
+  static List<Pin> _ranked(List<Pin> pins) {
+    int rank(Pin p) => p.mine && p.isNote ? 0 : (!p.isNote ? 1 : 2);
+    return [...pins]..sort((a, b) => rank(a) - rank(b));
+  }
+
+  /// 划线的样子：自己的划线按颜色和样式；讨论是蓝色点线；别人公开的想法是灰色虚线
+  TextStyle _markStyle(List<Pin> over) {
+    final mine = over.where((p) => p.mine && p.color != null).firstOrNull;
+    final talk = over.where((p) => !p.isNote).firstOrNull;
+    final other = over.where((p) => p.isNote && !(p.mine && p.color != null)).firstOrNull;
+    Color? bg;
+    TextDecoration? deco;
+    TextDecorationStyle? decoStyle;
+    Color? decoColor;
+    double? thick;
+    final style = mine?.style ?? 'marker';
+    if (mine != null) {
+      final c = hlColor(mine.color, dark: h.dark);
+      if (style == 'marker') {
+        bg = c.withValues(alpha: hlAlpha(h.dark));
+      } else {
+        deco = TextDecoration.underline;
+        decoStyle = style == 'wavy' ? TextDecorationStyle.wavy : TextDecorationStyle.solid;
+        decoColor = c;
+        thick = 1.8;
+      }
+    }
+    if (deco == null && talk != null) {
+      deco = TextDecoration.underline;
+      decoStyle = TextDecorationStyle.dotted;
+      decoColor = kPinBlue;
+      thick = 2;
+    } else if (deco == null && other != null) {
+      deco = TextDecoration.underline;
+      decoStyle = TextDecorationStyle.dashed;
+      decoColor = h.sub;
+      thick = 1.4;
+    }
+    return TextStyle(
+      backgroundColor: bg,
+      decoration: deco,
+      decorationStyle: decoStyle,
+      decorationColor: decoColor,
+      decorationThickness: thick,
+    );
+  }
 
   TextStyle get _body => TextStyle(fontSize: 15.5, height: 1.75, color: h.ink);
   static const _mono = ['Sarasa Mono SC', 'monospace']; // 导入的代码字体缺字时的后备
@@ -321,7 +521,7 @@ class _Renderer {
     if (n is md.Text) {
       final t = n.text.trim();
       if (t.isEmpty) return null;
-      return _gap(Text(t, style: _body));
+      return _gap(rich([TextSpan(text: t, style: _body)]));
     }
     if (n is! md.Element) return null;
     switch (n.tag) {
@@ -344,16 +544,14 @@ class _Renderer {
             top: n.tag == 'h1' || n.tag == 'h2' ? 22 : 16,
             bottom: 8,
           ),
-          child: Text.rich(
-            TextSpan(
-              children: inline(
-                n.children ?? const [],
-                TextStyle(
-                  fontSize: size,
-                  height: 1.4,
-                  fontWeight: FontWeight.w700,
-                  color: h.ink,
-                ),
+          child: rich(
+            inline(
+              n.children ?? const [],
+              TextStyle(
+                fontSize: size,
+                height: 1.4,
+                fontWeight: FontWeight.w700,
+                color: h.ink,
               ),
             ),
           ),
@@ -378,16 +576,18 @@ class _Renderer {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.all(12),
-              child: Text(
-                code.replaceAll(RegExp(r'\n$'), ''),
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.55,
-                  color: h.ink,
-                  fontFamily: h.mono,
-                  fontFamilyFallback: _mono,
+              child: rich([
+                TextSpan(
+                  text: code.replaceAll(RegExp(r'\n$'), ''),
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.55,
+                    color: h.ink,
+                    fontFamily: h.mono,
+                    fontFamilyFallback: _mono,
+                  ),
                 ),
-              ),
+              ]),
             ),
           ),
         );
@@ -434,7 +634,7 @@ class _Renderer {
     void flush() {
       if (run.isEmpty) return;
       final spans = inline(run, _body);
-      if (spans.isNotEmpty) parts.add(Text.rich(TextSpan(children: spans)));
+      if (spans.isNotEmpty) parts.add(rich(spans));
       run = [];
     }
 
@@ -491,9 +691,12 @@ class _Renderer {
               children: [
                 SizedBox(
                   width: ordered ? 26 : 18,
-                  child: Text(
-                    ordered ? '${start + i}.' : (depth.isEven ? '•' : '◦'),
-                    style: _body.copyWith(color: h.sub),
+                  // 项目符号不算正文：选不中，也不进划线的文字
+                  child: SelectionContainer.disabled(
+                    child: Text(
+                      ordered ? '${start + i}.' : (depth.isEven ? '•' : '◦'),
+                      style: _body.copyWith(color: h.sub),
+                    ),
                   ),
                 ),
                 Expanded(child: listItem(items[i], depth)),
@@ -511,13 +714,11 @@ class _Renderer {
           k is md.Element &&
           const {'p', 'ul', 'ol', 'pre', 'blockquote', 'table'}.contains(k.tag),
     );
-    if (!hasBlock) return Text.rich(TextSpan(children: inline(kids, _body)));
+    if (!hasBlock) return rich(inline(kids, _body));
     final out = <Widget>[];
     var run = <md.Node>[];
     void flush() {
-      if (run.isNotEmpty) {
-        out.add(Text.rich(TextSpan(children: inline(run, _body))));
-      }
+      if (run.isNotEmpty) out.add(rich(inline(run, _body)));
       run = [];
     }
 
@@ -582,18 +783,16 @@ class _Renderer {
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 260),
                       child: j < rows[i].length
-                          ? Text.rich(
-                              TextSpan(
-                                children: inline(
-                                  rows[i][j].children ?? const [],
-                                  TextStyle(
-                                    fontSize: 13.5,
-                                    height: 1.5,
-                                    color: h.ink,
-                                    fontWeight: i == 0
-                                        ? FontWeight.w600
-                                        : FontWeight.w400,
-                                  ),
+                          ? rich(
+                              inline(
+                                rows[i][j].children ?? const [],
+                                TextStyle(
+                                  fontSize: 13.5,
+                                  height: 1.5,
+                                  color: h.ink,
+                                  fontWeight: i == 0
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
                                 ),
                               ),
                             )
@@ -687,27 +886,85 @@ class _Renderer {
       .replaceAll('&amp;', '&');
 }
 
-class _PinBlock extends StatelessWidget {
+/// 一块内容的外壳：往整页的选择区里登记自己的选区（跨段选择由 [ReaderSelectionController] 合成），
+/// 旧的点状钉子在右侧显示蓝点。
+class _PinBlock extends StatefulWidget {
   const _PinBlock({
+    super.key,
+    required this.index,
+    required this.focus,
     required this.anchor,
+    required this.text,
+    required this.simple,
     required this.pins,
     required this.layer,
     required this.child,
   });
+
+  /// 这一块在整页里是第几块（和 PageText 的块下标一致）
+  final int index;
+
+  /// 这一块是要定位的那一块（加一层可淡出的底色）
+  final bool focus;
   final PinAnchor anchor;
+  final String text;
+  final bool simple;
   final List<Pin> pins;
   final PinLayer layer;
   final Widget child;
 
+  @override
+  State<_PinBlock> createState() => _PinBlockState();
+}
+
+class _PinBlockState extends State<_PinBlock> {
   static const _blue = Color(0xFF2563EB);
+  final _notifier = SelectionListenerNotifier();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.layer.selection?.register(widget.index, _notifier);
+  }
+
+  @override
+  void didUpdateWidget(_PinBlock old) {
+    super.didUpdateWidget(old);
+    if (old.index != widget.index || old.layer.selection != widget.layer.selection) {
+      old.layer.selection?.unregister(old.index, _notifier);
+      widget.layer.selection?.register(widget.index, _notifier);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.layer.selection?.unregister(widget.index, _notifier);
+    _notifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final body = GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onLongPress: () => layer.onLongPress(anchor),
-      child: child,
-    );
+    final layer = widget.layer;
+    final pins = widget.pins;
+    Widget body = widget.child;
+    if (widget.text.isNotEmpty && layer.selection != null) {
+      body = SelectionListener(selectionNotifier: _notifier, child: body);
+    }
+    if (widget.focus) {
+      final h = Hx.of(context);
+      body = AnimatedContainer(
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(
+          color: layer.glow
+              ? h.accent.withValues(alpha: h.dark ? 0.22 : 0.14)
+              : const Color(0x00000000),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: body,
+      );
+    }
     if (pins.isEmpty) return body;
     final open = pins.where((p) => !p.resolved).length;
     return Stack(

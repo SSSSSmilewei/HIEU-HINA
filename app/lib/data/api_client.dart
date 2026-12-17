@@ -416,7 +416,7 @@ class ApiClient {
     if (isLocalSlug(course)) return const []; // 本机的课不能钉问题
     final d = await _sendList(
       'GET',
-      '/api/pins?course=${Uri.encodeQueryComponent(course)}&page=${Uri.encodeQueryComponent(page)}',
+      '/api/pins?course=${Uri.encodeQueryComponent(course)}&page=${Uri.encodeQueryComponent(page)}&notes=1',
     );
     return d.map((e) => Pin.fromJson(e as Map<String, dynamic>)).toList();
   }
@@ -430,22 +430,61 @@ class ApiClient {
     String? anchorLabel,
     String? snippet,
     required String body,
-  }) async => Pin.fromJson(
-    await _send(
-      'POST',
-      '/api/pins',
-      body: {
-        'course': course,
-        'page': page,
-        'anchorKey': anchorKey,
-        'anchorLabel': anchorLabel,
-        // 手机上没有点击坐标：图钉放在这一段的右侧中间
-        'xPct': 0.96,
-        'yPct': 0.5,
-        'snippet': snippet,
-        'body': body,
-      },
-    ),
+    // 划线 / 想法 / 讨论：note 不写字就是划线；带上 startOff 等就是区间钉子
+    String kind = 'question',
+    bool isPublic = false,
+    int? startOff,
+    int? endOff,
+    String? quote,
+    String? prefix,
+    String? suffix,
+    String? color,
+    String? style,
+  }) async {
+    final range = startOff != null && quote != null;
+    return Pin.fromJson(
+      await _send(
+        'POST',
+        '/api/pins',
+        body: {
+          'course': course,
+          'page': page,
+          'anchorKey': anchorKey,
+          'anchorLabel': anchorLabel,
+          // 区间钉子不用坐标；旧的点状钉子手机上没有点击坐标，放在这一段的右侧中间
+          'xPct': range ? 0 : 0.96,
+          'yPct': range ? 0 : 0.5,
+          'snippet': snippet,
+          'body': body,
+          'kind': kind,
+          'isPublic': isPublic,
+          if (range) ...{
+            'startOff': startOff,
+            'endOff': endOff,
+            'quote': quote,
+            'prefix': prefix,
+            'suffix': suffix,
+          },
+          'color': ?color,
+          'style': ?style,
+        },
+      ),
+    );
+  }
+
+  /// 换自己划线的颜色 / 样式
+  Future<Pin> setPinStyle(String id, {String? color, String? style}) async =>
+      Pin.fromJson(
+        await _send(
+          'POST',
+          '/api/pins/$id/style',
+          body: {'color': ?color, 'style': ?style},
+        ),
+      );
+
+  /// 想法改成公开或只给自己
+  Future<Pin> setPinVisibility(String id, bool isPublic) async => Pin.fromJson(
+    await _send('POST', '/api/pins/$id/visibility', body: {'isPublic': isPublic}),
   );
 
   /// 撤回整颗钉子：提问的人在别人回复之前；管理员随时

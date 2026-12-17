@@ -10,7 +10,7 @@ function Pic({ kind }: { kind: "find" | "kinds" | "share" | "read" }) {
       <i className="pg-line" style={{ top: 50 }} />
       {kind === "find" && (
         <>
-          <i className="pg-btn">提问或标记</i>
+          <i className="pg-btn">划线 · 想法 · 讨论</i>
           <i className="pg-plus" style={{ top: 34 }}>
             ＋
           </i>
@@ -35,31 +35,31 @@ function Pic({ kind }: { kind: "find" | "kinds" | "share" | "read" }) {
 
 const STEPS: { title: string; body: string; pic: "find" | "kinds" | "share" | "read" }[] = [
   {
-    title: "找到要钉的那一段",
-    body: "点击讲义上方的「提问或标记」，再点击那一段。在电脑上也可以把鼠标移到那一段，点击右侧出现的「＋」。练手题也可以钉。",
+    title: "选中一段文字",
+    body: "用鼠标拖选讲义里的文字（手机上长按后拖动选择范围），松开后会弹出工具条。练手题的题面也可以选。点已经划过的文字，会弹出同一个工具条。",
     pic: "find",
   },
   {
-    title: "选择「提问」或「标记」",
-    body: "提问（蓝色）所有人都能看到，同学、管理员和 AI 助手都可以回答，管理员会收到通知。标记（琥珀色）用来划重点或记录心得，备注可以不写。",
+    title: "划线、写想法或发起讨论",
+    body: "点颜色圆点直接划线，可以选马克笔、波浪线、直线三种样式；「写想法」记下自己的理解；「讨论」向大家提问，同学、管理员和 AI 助手都可以回答，管理员会收到通知。",
     pic: "kinds",
   },
   {
-    title: "决定标记给谁看",
-    body: "选「只给自己」时只有你能看到；选「公开」时其他同学也能看到，并可以在下面回复。点开标记后可以随时更改。",
+    title: "决定想法给谁看",
+    body: "划线只有你自己能看到。想法默认只给自己，也可以选「公开」让同学看到并回复，之后随时能改。讨论所有人都能看到。",
     pic: "share",
   },
   {
-    title: "查看和回复",
-    body: "讲义右侧的钉子都可以点开；讲义末尾列出本页所有的问题和标记。看到别人的问题时，可以直接回答，也可以点「我也想问」。提问的人弄明白后可以标成「已解决」。所有问题汇总在「学习 → 问题」。",
+    title: "查词、查看和回复",
+    body: "选中英文单词时可以直接查词，加入生词本后在「词库」里复习。讲义右侧的钉子是想法和讨论，点开即可回复或点「我也想问」；讲义末尾列出本页所有内容。你的全部划线和想法汇总在「我的笔记」。",
     pic: "read",
   },
 ];
 
-/** 蓝色钉子使用说明（弹窗） */
+/** 划线与讨论使用说明（弹窗） */
 export function PinGuide({ onClose }: { onClose: () => void }) {
   return (
-    <Dialog title="蓝色钉子使用说明" sub="在讲义上提问，或者给自己做标记" onClose={onClose}>
+    <Dialog title="划线与讨论使用说明" sub="像读书软件一样划线、写想法、和大家讨论" onClose={onClose}>
       <div className="stack" style={{ gap: 20 }}>
         <ol className="pin-guide">
           {STEPS.map((s) => (
@@ -72,7 +72,7 @@ export function PinGuide({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ol>
-        <p className="small sub">快捷键：在讲义页按 Q 开始钉，按 Esc 取消。游客可以查看所有问题和公开的标记，登录后才能提问、标记和回复。</p>
+        <p className="small sub">用键盘选中文字后，按 Tab 可以直接进入工具条，按 Esc 关闭工具条。一次最多划 1000 个字。游客可以查看所有讨论和公开的想法、查词，登录后才能划线、写想法、讨论和使用生词本。</p>
         <div className="dialog-actions">
           <button type="button" className="btn btn-primary" onClick={onClose}>
             开始使用

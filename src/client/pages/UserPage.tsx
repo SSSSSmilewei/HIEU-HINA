@@ -391,7 +391,7 @@ function Contributions({ p }: { p: UserProfile }) {
         <HeatGrid grid={grid} today={p.today} selected={sel} onSelect={setSel} label="贡献" describe={(d, n) => `${d}：${n} 次贡献`} />
         <div className="row wrap gh-contrib-foot">
           <span className="xsmall sub">
-            {day}：{p.contributions[day] ?? 0} 次贡献（{p.contributionSource === "git" ? "往协会仓库的提交" : "学讲义、做对练习、提问回答、每一次提交"}）
+            {day}：{p.contributions[day] ?? 0} 次贡献（{p.contributionSource === "git" ? "往协会仓库的提交" : "学讲义、做对练习、参与讨论、每一次提交"}）
           </span>
           <span className="legend xsmall sub">
             少 <i className="l0" />

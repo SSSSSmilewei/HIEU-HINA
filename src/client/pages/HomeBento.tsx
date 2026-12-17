@@ -162,16 +162,16 @@ export function FeaturedCourses() {
   );
 }
 
-/* ---------- 最近的问题（讲义上的蓝色钉子） ---------- */
+/* ---------- 最近的讨论（讲义上的划线与讨论） ---------- */
 
-/** 社区动态里的「最近的问题」：最新的三条，点一条跳到讲义上那颗钉子 */
+/** 社区动态里的「最近的讨论」：最新的三条，点一条跳到讲义上的原处 */
 export function QuestionsCompactCard() {
   const q = useApi<TitledPin[]>("/api/pins/recent");
   const list = q.data?.slice(0, 3) ?? [];
   return (
-    <article className="card hm-q-card" aria-label="最近的问题">
+    <article className="card hm-q-card" aria-label="最近的讨论">
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <h2 className="h3">最近的问题</h2>
+        <h2 className="h3">最近的讨论</h2>
         <Link to="/courses?tab=questions" className="more-link" style={{ minHeight: 0 }}>
           全部
           <Icon name="arrowRight" size={16} stroke={2} />
@@ -199,7 +199,7 @@ export function QuestionsCompactCard() {
               </Link>
             </li>
           ))}
-          {!list.length && <li className="small sub">还没有人提问。读讲义遇到不懂的地方，可以在段落上钉一个问题。</li>}
+          {!list.length && <li className="small sub">还没有人发起讨论。读讲义遇到不懂的地方，可以选中文字发起讨论。</li>}
         </ul>
       )}
     </article>

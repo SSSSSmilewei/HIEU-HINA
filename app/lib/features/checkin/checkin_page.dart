@@ -1,17 +1,16 @@
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_miuix/miuix.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../app/hiana_page.dart';
 import '../../app/page_transition.dart';
 import '../../app/tokens.dart';
 import '../../data/api_client.dart';
 import '../../data/models.dart';
+import '../../data/photo.dart';
 import '../../data/providers.dart';
 import '../../widgets/hx_icons.dart';
 import '../../widgets/ui.dart';
@@ -53,17 +52,7 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
   }
 
   /// 打开系统相机拍一张，压到最长边 1280、质量 70，大概一两百 KB。
-  Future<String?> _shoot() async {
-    final x = await ImagePicker().pickImage(
-      source: ImageSource.camera,
-      preferredCameraDevice: CameraDevice.rear,
-      maxWidth: 1280,
-      maxHeight: 1280,
-      imageQuality: 70,
-    );
-    if (x == null) return null;
-    return base64Encode(await x.readAsBytes());
-  }
+  Future<String?> _shoot() => capturePhotoBase64();
 
   Future<void> _run(AttendanceState s, {required bool out}) async {
     if (_busy) return;
@@ -107,6 +96,9 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
         ),
       );
     } on ApiException catch (e) {
+      if (mounted) showHxToast(context, e.message, error: true);
+    } on FormatException catch (e) {
+      // 桌面端选的图片超过 8 MB
       if (mounted) showHxToast(context, e.message, error: true);
     } on PlatformException catch (_) {
       if (mounted) {

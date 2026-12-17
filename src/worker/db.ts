@@ -566,6 +566,36 @@ export const MIGRATIONS: string[][] = [
     `ALTER TABLE users ADD COLUMN avatar_key TEXT`,
     `ALTER TABLE users ADD COLUMN pinned_repos TEXT`,
   ],
+  // v26：划线 / 想法 / 讨论（2026-12-16）。pins 加区间定位：start_off / end_off 是相对 anchor_key 块文字开头的字符偏移，
+  // quote 被划的原文，prefix / suffix 前后文（重新定位用），color 颜色，style 样式（都可空，旧的点状钉子全是空）。
+  // 新表 vocab 是每个人的生词本：word 小写英文，status 是 new / learning / known，ease / interval_days / due_at / reps / lapses 是间隔重复（SM-2）的状态
+  [
+    `ALTER TABLE pins ADD COLUMN start_off INTEGER`,
+    `ALTER TABLE pins ADD COLUMN end_off INTEGER`,
+    `ALTER TABLE pins ADD COLUMN quote TEXT`,
+    `ALTER TABLE pins ADD COLUMN prefix TEXT`,
+    `ALTER TABLE pins ADD COLUMN suffix TEXT`,
+    `ALTER TABLE pins ADD COLUMN color TEXT`,
+    `ALTER TABLE pins ADD COLUMN style TEXT`,
+    `CREATE TABLE IF NOT EXISTS vocab (
+      user_id TEXT NOT NULL,
+      word TEXT NOT NULL,
+      note TEXT,
+      context TEXT,
+      course TEXT,
+      page TEXT,
+      status TEXT NOT NULL DEFAULT 'new',
+      ease REAL NOT NULL DEFAULT 2.5,
+      interval_days REAL NOT NULL DEFAULT 0,
+      due_at INTEGER NOT NULL,
+      reps INTEGER NOT NULL DEFAULT 0,
+      lapses INTEGER NOT NULL DEFAULT 0,
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, word)
+    )`,
+    `CREATE INDEX IF NOT EXISTS vocab_by_due ON vocab(user_id, due_at)`,
+  ],
 ];
 
 // 每个数据库连接只迁移一次（Worker 里通常只有一个；测试里每个用例一个内存库）

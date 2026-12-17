@@ -143,7 +143,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       HapticFeedback.lightImpact();
       if (mounted) Navigator.of(context).maybePop();
     } on ApiException catch (e) {
-      setState(() => _error = e.message);
+      if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

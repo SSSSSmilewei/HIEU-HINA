@@ -1,0 +1,340 @@
+/*
+ * 划线与讨论、查词（src/client/components/Pins.tsx、src/client/reader/）。
+ * 划线画在 .hl-layer 覆盖层上，不改讲义本身；颜色在深浅两色下各给一套。
+ */
+
+:root {
+  --hl-yellow: #f5c518;
+  --hl-green: #34b36b;
+  --hl-blue: #3d8bfd;
+  --hl-pink: #f0609e;
+  --hl-purple: #9b6bf2;
+  --hl-alpha: 32%;
+}
+:root[data-mode="dark"] {
+  --hl-yellow: #e6c14a;
+  --hl-green: #4cc884;
+  --hl-blue: #6aa6ff;
+  --hl-pink: #ff7fb4;
+  --hl-purple: #b592ff;
+  --hl-alpha: 26%;
+}
+.hl-c-yellow { --hl: var(--hl-yellow); }
+.hl-c-green { --hl: var(--hl-green); }
+.hl-c-blue { --hl: var(--hl-blue); }
+.hl-c-pink { --hl: var(--hl-pink); }
+.hl-c-purple { --hl: var(--hl-purple); }
+
+/* 讲义里的文字可以选（有些皮肤给卡片关了选择） */
+.pin-board article {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.pin-board ::selection {
+  background: color-mix(in srgb, var(--hl-blue) 30%, transparent);
+}
+
+.hl-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hl {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+  transition: background-color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
+}
+/* 马克笔：盖一层半透明底色，下半截更浓一点，像荧光笔 */
+.hl-marker {
+  background: linear-gradient(to bottom, transparent 35%, color-mix(in srgb, var(--hl) var(--hl-alpha), transparent) 35%);
+  mix-blend-mode: multiply;
+}
+:root[data-mode="dark"] .hl-marker {
+  mix-blend-mode: normal;
+}
+.hl-marker.lit {
+  background: color-mix(in srgb, var(--hl) calc(var(--hl-alpha) + 14%), transparent);
+}
+/* 直线和波浪线：画在字的下沿 */
+.hl-line::after,
+.hl-wavy::after,
+.hl-discuss::after,
+.hl-other::after,
+.hl-draft::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--hl);
+}
+.hl-wavy::after {
+  height: 5px;
+  bottom: -4px;
+  background: var(--hl);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 3.5 Q2 0.5 4 2.5 T8 1.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x left center / 8px 5px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 3.5 Q2 0.5 4 2.5 T8 1.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x left center / 8px 5px;
+}
+.hl-line.lit,
+.hl-wavy.lit {
+  background: color-mix(in srgb, var(--hl) 14%, transparent);
+}
+/* 讨论：钉子的蓝色点线；别人的公开想法：灰色虚线 */
+.hl-discuss {
+  --hl: var(--pin);
+}
+.hl-discuss::after {
+  height: 0;
+  background: none;
+  border-bottom: 2px dotted var(--pin);
+}
+.hl-other::after {
+  height: 0;
+  background: none;
+  border-bottom: 1.5px dashed var(--sub);
+}
+.hl-discuss.lit,
+.hl-other.lit {
+  background: color-mix(in srgb, var(--pin) 12%, transparent);
+}
+.hl-draft {
+  background: color-mix(in srgb, var(--pin) 16%, transparent);
+  --hl: var(--pin);
+}
+.hl-draft::after {
+  animation: hl-pulse 1.6s var(--ease) infinite;
+}
+@keyframes hl-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* 列表里的划线原文 */
+.hl-quote {
+  background: linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--hl) var(--hl-alpha), transparent) 55%);
+}
+
+/* 浮动工具条 */
+.sel-bar {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(440px, calc(100vw - 16px));
+  padding: 8px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+  animation: sel-in 140ms var(--ease);
+  user-select: none;
+  -webkit-user-select: none;
+}
+@keyframes sel-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.sel-bar.below {
+  animation-name: sel-in-below;
+}
+@keyframes sel-in-below {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+.sel-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.sel-row:empty {
+  display: none;
+}
+.sel-colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+}
+.sel-color {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--hl);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  cursor: pointer;
+  transition: scale var(--t-fast) var(--ease);
+}
+.sel-color:hover {
+  scale: 1.12;
+}
+.sel-color.on {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.sel-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--line-strong);
+}
+.sel-style {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sub);
+  cursor: pointer;
+}
+.sel-style.on {
+  background: var(--well);
+  color: var(--ink);
+}
+.sel-style > span {
+  position: relative;
+  width: 16px;
+  height: 12px;
+}
+.sel-style-marker > span {
+  background: linear-gradient(to bottom, transparent 40%, currentColor 40%);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+.sel-style-line > span::after,
+.sel-style-wavy > span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  background: currentColor;
+}
+.sel-style-wavy > span::after {
+  height: 5px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 3.5 Q2 0.5 4 2.5 T8 1.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 8px 5px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 3.5 Q2 0.5 4 2.5 T8 1.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 8px 5px;
+}
+.sel-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.sel-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 var(--fs-sm) / 1 var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sel-act:hover {
+  background: var(--well);
+}
+.sel-act:focus-visible,
+.sel-color:focus-visible,
+.sel-style:focus-visible,
+.sel-mini:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sel-mini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--well);
+  color: var(--ink);
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  white-space: pre;
+}
+.sel-mini > .ellipsis {
+  min-width: 0;
+  flex: 1;
+}
+
+/* 查词卡片的外壳（卡片内容是 WordCard） */
+.word-pop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+}
+.word-pop {
+  position: fixed;
+  z-index: 61;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  padding: 14px 16px;
+  animation: sel-in 160ms var(--ease);
+}
+.word-pop.sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 75vh;
+  border-radius: 18px 18px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation-name: sheet-up;
+}
+@keyframes sheet-up {
+  from {
+    translate: 0 40px;
+    opacity: 0;
+  }
+}
+
+/* 手机：工具条更紧凑，按钮更大 */
+@media (pointer: coarse) {
+  .sel-act {
+    min-height: 40px;
+  }
+  .sel-color {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sel-bar,
+  .word-pop,
+  .hl,
+  .hl-draft::after {
+    animation: none;
+    transition: none;
+  }
+}
+@media print {
+  .sel-bar,
+  .word-pop {
+    display: none;
+  }
+}

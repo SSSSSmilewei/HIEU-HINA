@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../about/about_page.dart';
+import '../notes/notes_page.dart';
+import '../vocab/vocab_page.dart';
 import '../../app/hiana_page.dart';
 import '../../app/page_transition.dart';
 import '../../app/tokens.dart';
@@ -321,6 +323,49 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
             ),
           ],
           data: (p) => _heatBlocks(h, p),
+        ),
+        const SectionHead('学习工具'),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: HxCard(
+            onTap: () => context.pushPage(const VocabPage()),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '词库（生词本、复习、词表）',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: h.ink,
+                    ),
+                  ),
+                ),
+                HxIconView(HxIcon.arrowRight, size: 16, color: h.sub),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+          child: HxCard(
+            onTap: () => context.pushPage(const NotesPage()),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '我的笔记',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: h.ink,
+                    ),
+                  ),
+                ),
+                HxIconView(HxIcon.arrowRight, size: 16, color: h.sub),
+              ],
+            ),
+          ),
         ),
         const SectionHead('协会'),
         Padding(

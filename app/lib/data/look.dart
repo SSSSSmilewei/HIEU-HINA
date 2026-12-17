@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../app/palettes.dart';
+import 'token_store.dart';
 
 /// 外观：配色主题（内置 + 导入的）、正文字体、代码字体、字号。
 /// 只存在这台手机上（网页的外观设置存在浏览器里，两边互不影响；导出 / 导入配色可以在两边之间搬）。
@@ -111,12 +111,12 @@ class Look {
   }
 
   static const _key = 'hiana_look';
-  static const _storage = FlutterSecureStorage();
+  static final _storage = TokenStore(); // 走统一的存储（Linux 没有钥匙串时退到文件）
 
   /// 读出保存的外观，并注册导入的字体。出任何错都退回默认外观，不挡启动
   static Future<Look> load() async {
     try {
-      final raw = await _storage.read(key: _key);
+      final raw = await _storage.readKey(_key);
       if (raw == null) return const Look();
       var look = Look.fromJson(
         (jsonDecode(raw) as Map).cast<String, Object?>(),
@@ -135,7 +135,7 @@ class Look {
     }
   }
 
-  Future<void> save() => _storage.write(key: _key, value: jsonEncode(toJson()));
+  Future<void> save() => _storage.writeKey(_key, jsonEncode(toJson()));
 }
 
 /// 注册一个导入的字体；文件不在了或读不出来返回 false
