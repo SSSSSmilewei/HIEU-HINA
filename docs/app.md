@@ -16,7 +16,7 @@
 | 12-06 | **关掉 App 随 `main` 自动发版**（至今有效：只有 `app/`、`claude/` 开头的分支、`app-v` 标签或手动运行才打包） |
 | 12-16 | 要做 Flutter 客户端，安卓、苹果、Windows、Linux 跨平台；App 恢复开发 |
 
-## 3. 已有功能（0.6.0）
+## 3. 已有功能（0.99.0）
 
 - 课程分类、课程页（介绍与资源 / 课程内容）、条目页（选择和填空原生作答，代码题跳网页）、知识块卡片和大纲、长按段落钉问题、校内 / 校外账号、协会介绍、签到。
 - 版本号 0.x.x（内测），构建号只能往上加；服务器 `/api/app/version` 对旧版 1.x 回 `latest: 1.99.0`。
@@ -26,7 +26,7 @@
 
 ## 4. 待处理
 
-- 删掉 GitHub 上坏的 `app-v` 发布，CI 加检查（`pubspec.yaml` 的 `version:` 已恢复，现为 `0.6.0+9`）。
+- 删掉 GitHub 上坏的 `app-v` 发布，CI 加检查（`pubspec.yaml` 的 `version:` 已恢复，现为 `0.99.0+10`）。
 - 删场地签到和 CS50x 证书界面，补「我已完成」。
 - 用户名注册和补填、请假入口、显示公式、做标记、选文件导入课程包（平板 / 桌面侧边导航已做）。
 - 和网站同步的约 42 处旧文案。
@@ -107,6 +107,7 @@ CI 里的平台配置由 `app/tool/platform_setup.sh` 完成：安卓 INTERNET �
 
 | 日期 | 改了什么 |
 | --- | --- |
+| 2026-12-17 | 版本号改为 0.99.0+10，与网站版本对齐（负责人定）；构建号从 9 往上加到 10 |
 | 2026-12-16 | 跨段选择；客户端审查修复（异步后 `ref` 失效、词典缓存损坏与断网提示、手机宽度溢出、令牌文件并发写等，详见 `docs/annotations.md` 第 7 节 C 行）；`integration_test/app_test.dart` + `tool/integration.sh`（本地后端 + Xvfb，13 个场景），CI 任务 `integration`；`flutter test` 60 个通过 |
 | 2026-12-16 | 阅读器收尾：「我的笔记」点卡片跳讲义时 `LessonPage(focusPin:)` 滚到那颗钉子所在块并短暂高亮（块级淡色底，约 2.4 秒；一屏一屏翻到该块再对齐，原文找不到则停在底部）；划线颜色样式持久化；宽屏左侧导航栏加「词库」「我的笔记」两项（推入二级页，非标签）；宽屏点划线改居中对话框；页面底部列表给找不到原文的钉子标「当前语言的讲义里找不到这段原文」（`unresolvedPinsProvider`）。`test/focus_and_prefs_test.dart`；analyze 无新增，`flutter test` 全过，`check_no_material.sh` 通过，`flutter build linux --release` 通过 |
 | 2026-12-16 | 讲义阅读器重做为「划线与讨论」：块内选中文字弹工具条（五色三样式划线 / 写想法 / 讨论 / 查词 / 复制），划线画进文字，点划线弹抽屉；`Pin` 加区间字段，`/api/pins` 带 `notes=1`，新增 `setPinStyle`、`setPinVisibility`；列表改名「本页的讨论」「划线与想法」；限制见第 5 节。analyze 无错误，`anchor_test`、`reader_marks_test` 通过，Linux 桌面 Xvfb 实测拖选、划线、点划线、查词、发起讨论 |
