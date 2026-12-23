@@ -1,15 +1,13 @@
-import 'dart:convert';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_miuix/miuix.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../app/hiana_page.dart';
 import '../../app/page_transition.dart';
 import '../../app/tokens.dart';
 import '../../data/api_client.dart';
 import '../../data/models.dart';
+import '../../data/photo.dart';
 import '../../data/providers.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/ui.dart';
@@ -174,18 +172,17 @@ class _NoticeEditorPageState extends ConsumerState<NoticeEditorPage> {
   }
 
   Future<void> _addImage() async {
-    final x = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
-      maxWidth: 1600,
-      imageQuality: 85,
-    );
-    if (x == null) return;
+    String? b64;
+    try {
+      b64 = await pickImageFileBase64();
+    } on FormatException catch (e) {
+      if (mounted) showHxToast(context, e.message, error: true);
+      return;
+    }
+    if (b64 == null) return;
     setState(() => _uploading = true);
     try {
-      final bytes = await x.readAsBytes();
-      final url = await ref
-          .read(adminApiProvider)
-          .uploadNoticeImage(base64Encode(bytes));
+      final url = await ref.read(adminApiProvider).uploadNoticeImage(b64);
       final t = _body.text;
       _body.text = '${t.isEmpty || t.endsWith('\n') ? t : '$t\n'}\n![]($url)\n';
       if (mounted) showHxToast(context, '图片已插入正文末尾');

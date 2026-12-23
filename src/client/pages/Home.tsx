@@ -255,12 +255,12 @@ function GuestHome() {
   );
 }
 
-/** 三步工作流：选路线 → 写代码判题 → 沉淀与提问 */
+/** 三步工作流：选路线 → 写代码判题 → 沉淀与讨论 */
 function WorkflowStrip() {
   const steps = [
     { num: "01", title: "选择一条路线", text: "学习线系统学讲义，算法试炼按九大算法专题自由闯关，两条线相互独立、随时并行。" },
     { num: "02", title: "写代码，即时判题", text: "在站内 IDE 直接编写、运行与提交代码，也可以使用 VSCode 插件在本地开发。" },
-    { num: "03", title: "沉淀到仓库并交流", text: "全部通过的代码自动写入你的 Forgejo 仓库；遇到不懂的地方，在讲义段落钉蓝色钉子提问。" },
+    { num: "03", title: "沉淀到仓库并交流", text: "全部通过的代码自动写入你的 Forgejo 仓库；遇到不懂的地方，选中讲义文字发起讨论；也可以划线、写想法。" },
   ] as const;
   return (
     <section className="hm-workflow" aria-label="平台使用流程">

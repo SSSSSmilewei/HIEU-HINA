@@ -19,6 +19,18 @@ const APK_FILES: Record<string, string> = {
   x86_64: "app-x86_64-release.apk",
 };
 
+/**
+ * 各平台安装包在 GitHub Release 里的稳定文件名（和 .github/workflows/app.yml 的 release 任务、网站 /download 页一致）。
+ * 链接形如 https://github.com/<仓库>/releases/latest/download/<文件名>。
+ */
+export const RELEASE_ASSETS: Record<string, string> = {
+  android: "hiana-android.apk",
+  ios: "hiana-ios-unsigned.ipa",
+  windows: "hiana-windows-x64.zip",
+  linux: "hiana-linux-x64.tar.gz",
+  macos: "hiana-macos.zip",
+};
+
 /** 教学周：会长在后台设置开学日（第 1 周的周一），没设时不显示周次。 */
 export function teachingWeek(semesterStart: string | null, today: string): number | null {
   if (!semesterStart || !DAY_RE.test(semesterStart)) return null;
@@ -56,7 +68,14 @@ export function siteRoutes(api: Router) {
     ]);
     // 没单独填下载地址时，用本站转发的通用安装包（国内打不开 GitHub 也能下）
     const apkUrl = apk || (latest ? `${c.url.origin}/api/app/apk?v=${latest}` : null);
-    const v = { latest: latest ?? "0.0.0", min: min ?? "0.0.0", apkUrl };
+    const v: Record<string, unknown> & { latest: string; min: string } = { latest: latest ?? "0.0.0", min: min ?? "0.0.0", apkUrl };
+    // 可选 ?platform=android|ios|windows|linux|macos：多给一个 downloadUrl（安卓同 apkUrl，其余是该平台安装包）和 downloadPage（网站下载页）。
+    // 不带时按安卓，原有字段不变。
+    const platform = (c.url.searchParams.get("platform") || "android").toLowerCase();
+    if (!RELEASE_ASSETS[platform]) throw new HttpError(400, "没有这个平台");
+    const repo = c.env.APP_RELEASE_REPO || "SSSSSmilewei/HIEU-HINA";
+    v.downloadPage = `${c.url.origin}/download`;
+    v.downloadUrl = platform === "android" ? apkUrl : `https://github.com/${repo}/releases/latest/download/${RELEASE_ASSETS[platform]}`;
     if (latest && c.url.searchParams.get("scheme") !== "0" && latest.startsWith("0.")) {
       return json({ ...v, latest: LEGACY_LATEST, min: v.min.startsWith("0.") ? "1.0.0" : v.min });
     }

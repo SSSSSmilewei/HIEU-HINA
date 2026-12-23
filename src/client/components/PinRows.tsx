@@ -4,7 +4,7 @@ import type { Pin } from "./Pins";
 
 export type TitledPin = Pin & { courseTitle: string; itemTitle: string };
 
-/** 钉子列表（后台「蓝色钉子」和「学习 → 问题」共用）：点一条跳到讲义上那颗钉子 */
+/** 讨论列表（后台「讨论收件箱」和「学习 → 讨论」共用）：点一条跳到讲义上的原处 */
 export function PinRows({ pins }: { pins: TitledPin[] }) {
   return (
     <ul className="card card-flush pin-list">

@@ -12,7 +12,7 @@
 - **做作业**：CS61A / CS61B 的 lab、homework、讨论课、项目在站内的做题界面（像 VSCode 的编辑器 + 终端）里写、运行、提交，服务器判题，给出 OJ 式结果；也能用 VSCode 插件在自己电脑上写。
 - **刷题**：独立的刷题区，现有 516 道 Codeforces 真题，C 语言优先；以后按知识点做成探险式闯关。
 - **代码仓库**：每人在协会的 Forgejo（自建的 GitHub）上有真的 Git 仓库，作业和刷题通过的代码自动提交进去；个人主页 `/u/用户名` 照 GitHub 做，贡献图就是往仓库提交的热力图。
-- **求助**：讲义段落上钉「蓝色钉子」提问，同学和管理员回复，也能请 AI 回答；做题时有分级提示和 AI 助教（考试期间都停用）。
+- **划线与讨论**：像读书软件一样在讲义上选中文字划线、写想法、发起讨论，同学和管理员回复，也能请 AI 回答；选中英文单词查词，生词本按间隔重复复习（`docs/annotations.md`）；做题时有分级提示和 AI 助教（考试期间都停用）。
 - **协会事务**：晚自习拍照签到、请假、看公告、报名比赛；开场动画介绍协会，结尾是新生报名表。
 - **外观**：Material You 和液态玻璃两套皮肤、9 套配色、可换字体、深浅色。
 
@@ -26,6 +26,7 @@
 海纳学习平台
 ├── 学习线 ─────────── docs/learning.md    课程目录 · 知识块 · 钉子 · 讲义与学习间 · 三档语言 · 作业包
 │                                          CS61A/B/C · MIT 数学 · 闯关 · 考核 · 课程制作标准
+│   └ 阅读 ────────── docs/annotations.md 划线与讨论（原蓝色钉子） · 查词 · 词库 · 跨平台客户端
 ├── 刷题线 ─────────── docs/practice.md    权威真题题库 · 知识点模块 · 探险模式（和学习线内容互不引用）
 ├── 底座
 │   ├── 账号与社区 ─── docs/account.md     账号 · 可见范围 · 签到请假 · 公告招新 · 开场动画 · 协会页 · 个人主页 · 后台
@@ -34,13 +35,14 @@
 │   ├── 排行 ───────── docs/ranking.md     暂停，待专题讨论
 │   ├── 服务器 ─────── docs/server.md       学校服务器 · 蛟龙预备栈与接管 · 域名备案 · D1 迁移
 │   ├── 部署与工程 ─── docs/deploy.md      Cloudflare 部署 · Forgejo 运维 · 合并上线 · 代码健康
-│   └── App ────────── docs/app.md         安卓学员端，暂停
+│   └── App ────────── docs/app.md         跨平台客户端（安卓、iOS、Windows、Linux、macOS）
 └── 外观 ───────────── docs/appearance.md  皮肤 · 配色 · 字体 · 动效 · 导航栏 · 圆角
 ```
 
 | 分支 | 主要代码 |
 | --- | --- |
 | 学习线 | `content/courses/`、`content/blocks/`、`content/oj/assignments/`、`content/exams/`、`content/levels/`、`scripts/courses/`、`scripts/oj/cs61a.py`、`cs61b.py`、`src/client/practice/`、`src/client/levels/` |
+| 阅读 | `src/client/reader/`、`src/client/components/Pins.tsx`、`src/client/pages/Vocab.tsx`、`src/worker/api/pins.ts`、`src/worker/api/vocab.ts`、`scripts/dict.py`、`public/dict/` |
 | 刷题线 | `content/oj/problems/`、`scripts/oj/codeforces.py`、`translate.py`、`src/shared/ojBank.ts`、`src/client/pages/OjBank.tsx` |
 | 账号与社区 | `src/worker/api/`（auth、attendance、leaves、applications、notices、profile、admin…）、`src/client/pages/`、`intro/` |
 | 做题与仓库 | `src/client/ide/`、`src/worker/api/oj.ts`、`judge/`、`src/worker/forgejo.ts`、`src/worker/heatmap/`、`vscode/` |
@@ -59,7 +61,7 @@
 | 判题服务 | `judge/` | bun 服务 + go-judge 沙箱（Docker） | 只在本机 |
 | 代码仓库 | `deploy/forgejo/` | Forgejo | 只在本机 |
 | VSCode 插件 | `vscode/` | TypeScript，打包成 `.vsix` | 网站「我的仓库」页下载 |
-| App | `app/` | Flutter + flutter_miuix | 暂停 |
+| App | `app/` | Flutter + flutter_miuix | GitHub Actions 打包五个平台（推 `app/**`、`claude/**` 分支或 `app-v` 标签） |
 | 开场动画 | `intro/`（源）→ `public/intro/index.html`（打包结果要提交） | 原生 JS 静态页 | 随网站 |
 | 内容 | `content/` | JSON + Markdown，构建时校验并打包 | 随网站 |
 
@@ -75,7 +77,7 @@ scripts/             构建（build.mjs、oj.mjs、blocks.mjs、courses.mjs）�
 judge/               判题服务（src/）、沙箱镜像（sandbox/）、判题脚本（harness/）、JUnit 依赖（jars/）
 deploy/forgejo/      Forgejo 一键安装、判分运行器、示例作业
 vscode/              VSCode 插件
-app/                 安卓 App（Flutter）
+app/                 跨平台客户端（Flutter）
 intro/               开场动画源文件；全部文案.md 是动画台词的定稿
 public/              原样发布的静态文件（字体、开场动画打包结果）
 tests/               测试（bun test，39 个文件）

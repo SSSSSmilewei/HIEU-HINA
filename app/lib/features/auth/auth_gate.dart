@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/home_shell.dart';
 import '../../data/providers.dart';
 import '../../widgets/common.dart';
+import '../../widgets/ui.dart' show friendlyError;
 
 /// 启动时等登录状态确认好，然后进主界面。没登录也进主界面（游客模式），
 /// 登录、注册在需要的地方打开 LoginPage。
@@ -25,7 +26,7 @@ class AuthGate extends ConsumerWidget {
         color: bg,
         child: Center(
           child: NoticeCard(
-            message: '$e',
+            message: friendlyError(e),
             actionLabel: '重试',
             onAction: () => ref.read(sessionProvider.notifier).retry(),
           ),

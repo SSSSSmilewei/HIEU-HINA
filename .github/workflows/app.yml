@@ -4,12 +4,17 @@ on:
   pull_request:
     paths: ["app/**"]
   push:
-    # app/ 开头的分支出试用 APK。2026-12-06 起 App 暂停（docs/app.md）：
+    # app/ 和 claude/ 开头的分支出各平台试用包（安卓 APK、Linux、Windows、iOS 未签名包）。
     # 合并到 main 不再自动发版；要发正式版时打 app-v 开头的标签，或在 Actions 页面手动运行
-    branches: ["app/**"]
+    branches: ["app/**", "claude/**"]
     tags: ["app-v*"]
     paths: ["app/**", ".github/workflows/app.yml"]
-  workflow_dispatch: # 也可以在 Actions 页面手动点一次
+  workflow_dispatch: # 也可以在 Actions 页面手动点一次；勾选 release 会在各平台都打完后发布 Release
+    inputs:
+      release:
+        description: 构建成功后发布 / 更新 GitHub Release（版本号取 pubspec.yaml）
+        type: boolean
+        default: false
 
 jobs:
   check:
@@ -27,7 +32,8 @@ jobs:
           channel: stable
           cache: true
       - name: 生成平台工程目录
-        run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android
+        run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+      - run: bash tool/platform_setup.sh
       - run: flutter pub get
       - name: 不允许 Material 控件
         run: ./tool/check_no_material.sh
@@ -83,14 +89,9 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android
-      - name: 补上联网、安装更新的权限和应用名
-        run: |
-          m=android/app/src/main/AndroidManifest.xml
-          grep -q 'android.permission.INTERNET' $m || sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $m
-          # 本地升级：App 里下好安装包后交给系统安装器（lib/data/updater.dart）
-          grep -q 'REQUEST_INSTALL_PACKAGES' $m || sed -i 's|<application|<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n    <application|' $m
-          sed -i 's|android:label="hiana_app"|android:label="海纳协会"|' $m
+      - run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+      # 联网、安装更新的权限和应用名等平台配置（tool/platform_setup.sh）
+      - run: bash tool/platform_setup.sh
       - run: flutter pub get
       # 先打通用包（所有手机都能装，App 内升级和 /api/app/apk 默认用它），再打按芯片分的小包；
       # 每打完一次就复制到 apk/，免得第二次构建清掉第一次的产物
@@ -101,6 +102,8 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk apk/
           flutter build apk --release --split-per-abi
           cp build/app/outputs/flutter-apk/app-*-release.apk apk/
+          # 稳定文件名：网站下载页和 Release 都用它（内容同通用包）
+          cp apk/app-release.apk apk/hiana-android.apk
           ls -la apk
       - uses: actions/upload-artifact@v4
         with:
@@ -123,3 +126,173 @@ jobs:
           name: 海纳协会 App ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.ver.outputs.v) }}
           body: 安卓安装包。不知道选哪个就下 app-release.apk（通用包，所有手机都能装）；arm64-v8a 那个更小，大多数手机能装。国内下不动 GitHub 的话，用 https://study.shanmoew-denied.win/api/app/apk 下载。
           files: app/apk/*.apk
+
+  linux:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: 安装 Linux 桌面构建依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libjsoncpp-dev liblzma-dev
+      - run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+      - run: bash tool/platform_setup.sh
+      - run: flutter pub get
+      - run: flutter build linux --release
+      - name: 打包
+        run: tar -C build/linux/x64/release/bundle -czf hiana-linux-x64.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hiana-app-linux
+          path: app/hiana-linux-x64.tar.gz
+
+  windows:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+      - run: bash tool/platform_setup.sh
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - name: 打包
+        shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath hiana-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hiana-app-windows
+          path: app/hiana-windows-x64.zip
+
+  ios:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+      - run: bash tool/platform_setup.sh
+      - run: flutter pub get
+      # 不签名：产物是未签名的 ipa（Payload/Runner.app），要装到真机需用户自己重签（AltStore、Sideloadly 等）
+      - run: flutter build ios --release --no-codesign
+      - name: 打包未签名 ipa
+        run: |
+          rm -rf Payload && mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry hiana-ios-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hiana-app-ios
+          path: app/hiana-ios-unsigned.ipa
+
+  macos:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+      - run: bash tool/platform_setup.sh
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - name: 打包
+        run: ditto -c -k --keepParent build/macos/Build/Products/Release/*.app hiana-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hiana-app-macos
+          path: app/hiana-macos.zip
+
+  # 各平台都打完后，把五个安装包用稳定文件名发到同一个 GitHub Release。
+  # 触发：推 app-v* 标签；或手动运行并勾选 release（标签取 app-v + pubspec 版本号）。
+  # 网站下载页 /download 链接的是 releases/latest/download/<文件名>，文件名不能改。
+  release:
+    if: startsWith(github.ref, 'refs/tags/app-v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+    needs: [apk, linux, windows, ios, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: hiana-app-*
+          merge-multiple: true
+      - name: 整理发布文件
+        run: |
+          mkdir -p out
+          cp dist/hiana-android.apk dist/hiana-ios-unsigned.ipa dist/hiana-windows-x64.zip dist/hiana-linux-x64.tar.gz dist/hiana-macos.zip out/
+          ls -la out
+      - name: 创建或更新 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(grep -m1 '^version:' app/pubspec.yaml | sed 's/version: *//; s/+.*//')
+          if [[ "$GITHUB_REF" == refs/tags/app-v* ]]; then tag="$GITHUB_REF_NAME"; else tag="app-v$ver"; fi
+          notes="安卓 hiana-android.apk；iOS hiana-ios-unsigned.ipa 未签名，需自行签名安装（AltStore、Sideloadly 等）；Windows hiana-windows-x64.zip；Linux hiana-linux-x64.tar.gz；macOS hiana-macos.zip（未签名，首次打开需在系统设置里允许）。下载页：https://study.shanmoew-denied.win/download"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+          else
+            gh release create "$tag" out/* --target "$GITHUB_SHA" --title "海纳协会 App v$ver" --notes "$notes" --latest
+          fi
+
+  # 客户端集成测试：本地后端 + Xvfb 里的 Linux 桌面 App，跑划线、讨论、查词、词库、笔记（app/tool/integration.sh）
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: 系统依赖（Linux 桌面构建 + Xvfb）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev xvfb
+      - run: npm ci
+      - name: 生成平台工程目录
+        working-directory: app
+        run: |
+          flutter create . --org win.shanmoew --project-name hiana_app --platforms=android,ios,linux,windows,macos
+          bash tool/platform_setup.sh
+      - name: 集成测试
+        run: bash app/tool/integration.sh

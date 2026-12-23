@@ -10,6 +10,7 @@ import "./styles/home.css";
 import "./styles/pixel.css";
 import "./styles/handoff.css";
 import "./styles/motion.css";
+import "./styles/reader.css";
 import "katex/dist/katex.min.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

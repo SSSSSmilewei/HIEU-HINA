@@ -1,6 +1,6 @@
 # AGENTS.md · 给接手的人和 AI 的入口
 
-海纳协会（智慧算法网络协会，INAA）的学习平台：网站（Cloudflare Workers + D1 + React）、判题服务（`judge/`）、代码仓库服务（Forgejo，`deploy/forgejo/`）、VSCode 插件（`vscode/`）、安卓 App（`app/`，暂停）。
+海纳协会（智慧算法网络协会，INAA）的学习平台：网站（Cloudflare Workers + D1 + React）、判题服务（`judge/`）、代码仓库服务（Forgejo，`deploy/forgejo/`）、VSCode 插件（`vscode/`）、跨平台客户端（`app/`，Flutter）。
 
 ## 开工前
 
@@ -41,10 +41,10 @@
 
 **工程**
 - 一次只做一类事：搬代码时不改行为，改行为时不搬代码。
-- 数据库迁移只做加法（`src/worker/db.ts`，现在 v25）；对外接口路径不改（旧版 App 还在调）。
+- 数据库迁移只做加法（`src/worker/db.ts`，现在 v26）；对外接口路径不改（旧版 App 还在调）。
 - 课程内容改 `content/`，不改构建产物；改了课程包 / 知识块 / 题目格式后跑 `npx tsx scripts/schema.ts`。
 - 取色库 `@material/material-color-utilities` 不进 `package.json`，前端用时按需加载。
-- App 暂停；动 App 时禁止 Material 控件（`app/tool/check_no_material.sh`），不要对整个 `app/lib` 跑 `dart format`，构建号只能往上加。
+- 动 App 时禁止 Material 控件（`app/tool/check_no_material.sh`），不要对整个 `app/lib` 跑 `dart format`，构建号只能往上加。
 
 ## 检查
 
@@ -52,6 +52,7 @@
 npx -y bun@1.4.4 test
 npx tsc --noEmit -p .
 npm run build
+npm run e2e        # 网页端到端测试（Playwright：起本地服务，跑划线、讨论、查词、词库、我的笔记）
 cd app && flutter analyze && flutter test && bash tool/check_no_material.sh   # 动了 App 时
 ```
 

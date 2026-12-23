@@ -31,8 +31,17 @@ export const MEMBER_NAV: NavItem[] = [
   { to: "/me", label: "我的", icon: "user", match: (p) => p.startsWith("/me") || p.startsWith("/u/") || p === "/settings" || p === "/password" },
 ];
 
-/** 协会介绍（含学生成就）：侧边栏单独一组 */
-const ASSOC_NAV: NavItem[] = [{ to: "/about", label: "协会介绍", short: "协会", icon: "flag", match: (p) => p === "/about" }];
+/** 协会介绍（含学生成就）、客户端下载：侧边栏单独一组 */
+const ASSOC_NAV: NavItem[] = [
+  { to: "/about", label: "协会介绍", short: "协会", icon: "flag", match: (p) => p === "/about" },
+  { to: "/download", label: "客户端下载", short: "下载", icon: "download", match: (p) => p === "/download" },
+];
+
+/** 学习工具：词库（游客也能查词表）、我的笔记（只给成员） */
+const TOOLS_NAV: NavItem[] = [
+  { to: "/vocab", label: "词库", icon: "vocab", match: (p) => p === "/vocab" },
+  { to: "/notes", label: "我的笔记", short: "笔记", icon: "notes", match: (p) => p === "/notes" },
+];
 
 /** 游客：只有能看的几页，最后一项是登录 */
 export const GUEST_NAV: NavItem[] = [
@@ -51,7 +60,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin", label: "今日签到", icon: "clipboard", match: (p) => p === "/admin" },
   { to: "/admin/report", label: "签到表", icon: "calendar", match: (p) => p === "/admin/report" },
   { to: "/admin/leaves", label: "请假审批", icon: "flag", match: (p) => p.startsWith("/admin/leaves") },
-  { to: "/admin/pins", label: "蓝色钉子", icon: "pin", match: (p) => p.startsWith("/admin/pins") },
+  { to: "/admin/pins", label: "讨论收件箱", icon: "pin", match: (p) => p.startsWith("/admin/pins") },
   { to: "/admin/notices", label: "发公告", icon: "edit", match: (p) => p.startsWith("/admin/notices") },
   { to: "/admin/applications", label: "新生报名", icon: "inbox", match: (p) => p.startsWith("/admin/applications") },
   { to: "/admin/members", label: "成员", icon: "users", match: (p) => p.startsWith("/admin/members") },
@@ -199,6 +208,7 @@ export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
             <span className="nav-text">继续做题</span>
           </Link>
           <NavList items={isMember ? member : guest} path={path} label="主导航" />
+          <NavList items={isMember ? TOOLS_NAV : TOOLS_NAV.slice(0, 1)} path={path} label="学习工具" small />
           <NavList items={ASSOC_NAV} path={path} label="协会" small />
           {isAdmin &&
             (inAdmin ? (
@@ -255,7 +265,7 @@ export function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
   const isAdmin = !!me.isAdmin;
   const isMember = me.role === "member";
   const campus = isMember && me.member?.kind !== "external";
-  const all = [...(isMember ? MEMBER_NAV.filter((n) => campus || n.to !== "/checkin") : GUEST_NAV), ...ASSOC_NAV, ...(isAdmin ? ADMIN_NAV : [])];
+  const all = [...(isMember ? MEMBER_NAV.filter((n) => campus || n.to !== "/checkin") : GUEST_NAV), ...TOOLS_NAV, ...ASSOC_NAV, ...(isAdmin ? ADMIN_NAV : [])];
   const title = all.find((n) => n.match(path))?.label ?? "海纳协会";
   // 手机顶栏上给管理员看的待处理数（新报名 + 请假），和导航栏里的是同一份数据
   const apps = useApi<{ new: number }>(isAdmin ? "/api/admin/applications/count" : null, { refreshMs: 300_000 });
