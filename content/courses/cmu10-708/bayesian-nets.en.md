@@ -80,7 +80,7 @@ Any graphical model's specification has two components: the qualitative topology
 - learning from data;
 - simply liking a certain architecture (e.g. a layered graph).
 
-The quantitative side: discrete variables use conditional probability tables (CPTs); continuous variables use conditional probability densities (CPDs), e.g. a Gaussian $P(X \mid \mathbf{u}) = \mathcal{N}(X;\, \mu(\mathbf{u}), \sigma^2)$. Structure decides parameter count: a node with at most $k$ parents taking $r$ values needs at most $2^k$ CPT rows of $r - 1$ free parameters each — exponential in $k$, independent of the total number of variables. The eight-node pathway needs 18 parameters against the full joint table's $2^8 - 1 = 255$; the gap grows exponentially as variables are added.
+The quantitative side: discrete variables use conditional probability tables (CPTs); continuous variables use conditional probability densities (CPDs), e.g. a Gaussian $P(X \mid \mathbf{u}) = \mathcal{N}(X;\, \mu(\mathbf{u}), \sigma^2)$. Structure decides parameter count: a node with at most $k$ parents where every variable takes at most $r$ values needs at most $r^k$ CPT rows of $r - 1$ free parameters each — exponential in $k$, independent of the total number of variables. The eight-node pathway needs 18 parameters against the full joint table's $2^8 - 1 = 255$; the gap grows exponentially as variables are added.
 
 ## Three Local Structures: The Atoms of Conditional Independence
 
@@ -188,7 +188,7 @@ The textbook's classic (Koller & Friedman, Ch. 3, the "student network"; the num
 | $P(L=1 \mid g_2)$ | 0.6 |
 | $P(L=1 \mid g_3)$ | 0.1 |
 
-Parameter count: $P(D)$ and $P(I)$ take 1 each; $P(G \mid D, I)$ has four rows of 2 free parameters, 8 in all; $P(S \mid I)$ and $P(L \mid G)$ take 2 each — 14 parameters in total, against the full joint table over $2 \times 2 \times 3 \times 2 \times 2 = 48$ states with 47 free parameters.
+Parameter count: $P(D)$ and $P(I)$ take 1 each; $P(G \mid D, I)$ has four rows of 2 free parameters, 8 in all; $P(S \mid I)$ takes 2; and $P(L \mid G)$ takes 3 (since $G$ takes 3 values) — 15 parameters in total, against the full joint table over $2 \times 2 \times 3 \times 2 \times 2 = 48$ states with 47 free parameters.
 Marginals and conditionals (each number below was computed and cross-checked in exact rational arithmetic in Python): $P(G = g_1) = 0.362$, $P(G = g_2) = 0.3004$, $P(G = g_3) = 0.3376$; the letter is good with probability $P(L=1) = 0.5398$; after seeing a good letter, the posterior that the student is smart is $P(I=1 \mid L=1) = 0.4424$, a clear update from the prior of $0.3$.
 Explaining away, numerically: on seeing only a low grade, $P(I=1 \mid G=g_3) = 0.0462$; upon further learning that the exam was hard ($D=1$), $P(I=1 \mid G=g_3, D=1) = 0.0577$ — "the exam was hard" absorbs part of the accusation that a low grade reflects weak intelligence. Symmetrically, $P(D=1 \mid G=g_3) = 0.6161$: a low grade also lifts the "hard exam" posterior well above its 0.4 prior. At the collider $D \rightarrow G \leftarrow I$, conditioning on $G$ couples the two causes.
 The graph-reading criteria verify on the same network (every assertion checked twice: once by a d-separation program, once by exact numeric conditional-independence tests): $D \perp I$, $D \perp S$, $D \perp L \mid G$, $S \perp L \mid G$, $L \perp I \mid G$ all hold; given $G$, $D$ and $S$ become dependent (collider activation); observing only the letter $L$ — a descendant of $G$ — also activates the $D$–$S$ dependence; $S$ and $L$ are marginally dependent but independent given $G$. The reading intuition: the v-structure at $G$ is the network's master switch — touch it alone and the global correlation structure moves.
@@ -203,7 +203,7 @@ The takeaways of this lecture:
 - I-map requires $I(\mathcal{G}) \subseteq I(P)$ (the graph asserts no false independencies); D-map is the dual (the graph omits no true independence); P-map is equality, unique up to I-equivalence; a minimal I-map depends on the node ordering and still does not capture the full structure;
 - d-separation = separation in the moralized ancestral graph = no active trail = unreachable by Bayes-ball; $I(\mathcal{G})$ is exactly the set of d-separation assertions;
 - Equivalence Theorem: the family of distributions satisfying $I(\mathcal{G})$ equals the family factorizing according to $\mathcal{G}$; soundness always holds, completeness holds for almost all distributions;
-- The student network: 14 parameters against the full table's 47; $P(L=1) = 0.5398$; explaining away lifts $P(I=1 \mid G=g_3)$ from 0.0462 to 0.0577 once the exam is known to be hard.
+- The student network: 15 parameters against the full table's 47; $P(L=1) = 0.5398$; explaining away lifts $P(I=1 \mid G=g_3)$ from 0.0462 to 0.0577 once the exam is known to be hard.
 
 ## Further Reading
 

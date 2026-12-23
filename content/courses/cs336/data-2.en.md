@@ -8,25 +8,17 @@ Lecture 13 answered "where do we get the data"; this one asks "how do we make it
 
 The classic Gopher and C4 recipes are a bundle of heuristics that score how much a document looks like real writing: the word count must fall in a sane band (Gopher requires 50 to 100,000 words — too short means fragments, too long means machine-generated spam); the average word length must sit between 3 and 10 characters (too short is stop-word stuffing, too long is keyword stuffing); the symbol ratio must be low and the duplicate-line fraction small; C4 additionally requires a stop word and that sentences not end in an ellipsis. These rules are cheap, interpretable, and replayable offline — the standard starting point of a data pipeline.
 
-```python
-# Gopher-style heuristic quality filter (illustrative thresholds)
-def passes_quality(doc: str) -> bool:
-    words = doc.split()
-    if not 50 <= len(words) <= 100_000:      # word count in a sane band
-        return False
-    mean_len = sum(len(w) for w in words) / len(words)
-    if not 3 <= mean_len <= 10:              # average word length
-        return False
-    lines = [l for l in doc.split("\n") if l.strip()]
-    if len(set(lines)) / max(len(lines), 1) < 0.7:   # at most 30% duplicate lines
-        return False
-    return True
-
-doc_ok = " ".join("the quick brown fox jumps over the lazy dog" for _ in range(8))
-print(passes_quality(doc_ok), passes_quality("lo rem lo rem lo rem " * 50))
+```text
+# conceptual rule table for Gopher-style quality filtering
+check_document(doc):
+    words <- split(doc)
+    require  w_min <= len(words) <= w_max          # e.g. 50 .. 100,000 words
+    require  l_min <= mean_char_len(words) <= l_max # e.g. 3 .. 10 chars/word
+    require  alphabetic_word_ratio(words) >= alpha
+    require  unique_line_ratio(doc)       >= 0.70   # cap duplicate boilerplate lines
 ```
 
-This scaffold prints True for a normal sentence and False for a syllable soup, and both judgments cost a few counters. The other route is perplexity filtering: train a cheap 5-gram language model on Wikipedia (KenLM), score every document, and keep only those whose perplexity falls in a sane band — too high looks like gibberish, too low looks like a boilerplate template. RefinedWeb and CCNet both use such scores; they catch pages where every word is fine but it is not a sentence, at the cost of training one small model.
+This rule set passes normal prose and rejects repeated syllables or keyword stuffing with just a few linear counters. The other route is perplexity filtering: train a cheap 5-gram language model on Wikipedia (KenLM), score every document, and keep only those whose perplexity falls in a sane band — too high looks like gibberish, too low looks like a boilerplate template. RefinedWeb and CCNet both use such scores; they catch pages where every word is fine but it is not a sentence, at the cost of training one small model.
 
 ### Deduplication: exact first, then near
 
@@ -34,23 +26,20 @@ Exact deduplication catches byte-identical copies: normalize the document (lower
 
 Near deduplication stars MinHash. Chop the document into overlapping k-word shingles, so a document becomes a set, and measure similarity between two documents by the Jaccard coefficient: intersection size over union size. All-pairs comparison is quadratic, so MinHash computes a signature instead: take a few random hash functions, and under each one record the minimum hash over all of the document's shingles. The fraction of signature components where two documents agree is an unbiased estimate of their Jaccard similarity — the probability that "the minimum lands in the intersection" is exactly the intersection share.
 
-```python
-# MinHash in miniature: estimate Jaccard similarity from 3 hash functions
-d1 = set(zip(s := "the quick brown fox jumps over the lazy dog".split(), s[1:]))
-d2 = set(zip(t := "the quick brown fox leaps over the lazy dog".split(), t[1:]))
+```text
+# conceptual steps for MinHash signature and Jaccard estimation
+doc_A = {2-word shingles of "the quick brown fox jumps over the lazy dog"}   # 8 shingles
+doc_B = {2-word shingles of "the quick brown fox leaps over the lazy dog"}   # 8 shingles
+# |doc_A & doc_B| = 6, |doc_A | doc_B| = 10  ->  true Jaccard = 6 / 10 = 0.60
 
-def h(shingle, a):
-    x = sum((a ** i) * ord(c) for i, c in enumerate(" ".join(shingle)))
-    return x % 10007                                   # deterministic "hash"
+for each hash function h_i (i = 1..k):
+    sig_A[i] <- min_{s in doc_A} h_i(s)
+    sig_B[i] <- min_{s in doc_B} h_i(s)
 
-sig = lambda d: [min(h(s, a) for s in d) for a in (1, 2, 3)]   # 3-component signature
-s1, s2 = sig(d1), sig(d2)
-match = sum(x == y for x, y in zip(s1, s2))
-print("signatures:", s1, s2)
-print("estimate =", match / 3, " true Jaccard =", len(d1 & d2) / len(d1 | d2))
+jaccard_est <- fraction of indices i where sig_A[i] == sig_B[i]
 ```
 
-Run it: the two sentences differ in one verb (jumps → leaps), the 8 word-pair shingles intersect in 6 and union in 10, so the true Jaccard is 0.6; the 3-hash signatures are [794, 891, 293] and [794, 813, 293], agreeing in 2 of 3 components — an estimate of 0.67. The agreement fraction really does hover around the similarity; three hashes are just coarse, and production pipelines use hundreds or thousands.
+Take those two sentences differing in one verb (`jumps` vs. `leaps`): their 8 word-pair shingles intersect in 6 and union in 10, so the true Jaccard similarity is `0.60`; taking $k$ independent hash functions to build the MinHash signatures, the matching fraction is an unbiased estimator of Jaccard similarity — production pipelines typically use hundreds of hash functions to keep variance low.
 
 $$
 \Pr[\text{candidate} \mid \text{similarity } s] = 1 - \left(1 - s^{r}\right)^{b}

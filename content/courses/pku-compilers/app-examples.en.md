@@ -9,4 +9,4 @@ We have implemented two example compilers based on Koopa IR that can compile Sys
 
 !> Observe academic integrity; do not directly plagiarize/copy the implementation of the example compilers!
 <br><br>
-If we find that students' code is identical, we will handle it seriously. See the description in the [Academic Integrity](https://pku-minic.github.io/online-doc/#/preface/lab?id=学术诚信) section.
+If we find that students' code is identical, we will handle it seriously. See the description in the [Academic Integrity](https://pku-minic.github.io/online-doc/#/preface/lab?id=%E5%AD%A6%E6%9C%AF%E8%AF%9A%E4%BF%A1) section.

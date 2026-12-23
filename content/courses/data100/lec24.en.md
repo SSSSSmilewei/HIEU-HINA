@@ -4,7 +4,6 @@
 IMPORTANT: alt text must be added to images before this page can be published.
 
 > **note — ## Learning Outcomes**
-> :class: dropdown
 > - Discuss the dimensionality of a dataset and strategies for dimensionality reduction
 > - Derive and carry out the procedure of PCA
 
@@ -24,13 +23,15 @@ import plotly.express as px
 import seaborn as sns
 ```
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 mpg = sns.load_dataset("mpg").dropna()
 mpg.head()
 ```
 
-````
+</details>
 
 ```python
 mpg = sns.load_dataset("mpg").dropna()
@@ -55,12 +56,14 @@ mpg.head()
 
 We can plot one feature as a histogram to see it's distribution. Since we only plot one feature, we consider this a 1-dimensional plot. 
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 px.histogram(mpg, x="displacement")
 ```
 
-````
+</details>
 
 ```python
 px.histogram(mpg, x="displacement")
@@ -68,11 +71,14 @@ px.histogram(mpg, x="displacement")
 
 We can also visualize two features (2-dimensional scatter plot): 
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 px.scatter(mpg, x="displacement", y="horsepower")
 ```
-````
+
+</details>
 
 ```python
 px.scatter(mpg, x="displacement", y="horsepower")
@@ -80,13 +86,16 @@ px.scatter(mpg, x="displacement", y="horsepower")
 
 Three features (3-dimensional scatter plot):
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 fig = px.scatter_3d(mpg, x="displacement", y="horsepower", z="weight",
                     width=800, height=800)
 fig.update_traces(marker=dict(size=3))
 ```
-````
+
+</details>
 
 ```python
 fig = px.scatter_3d(mpg, x="displacement", y="horsepower", z="weight",
@@ -96,8 +105,10 @@ fig.update_traces(marker=dict(size=3))
 
 We can even push to 4 features using a 3D scatter plot and a colorbar: 
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 fig = px.scatter_3d(mpg, x="displacement", 
                     y="horsepower", 
                     z="weight", 
@@ -106,7 +117,8 @@ fig = px.scatter_3d(mpg, x="displacement",
                     opacity=.7)
 fig.update_traces(marker=dict(size=5))
 ```
-````
+
+</details>
 
 ```python
 fig = px.scatter_3d(mpg, x="displacement", 
@@ -120,8 +132,10 @@ fig.update_traces(marker=dict(size=5))
 
 Visualizing 5 features is also possible if we make the scatter dots unique to the datapoint's origin.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 fig = px.scatter_3d(mpg, x="displacement", 
                     y="horsepower", 
                     z="weight", 
@@ -133,7 +147,8 @@ fig = px.scatter_3d(mpg, x="displacement",
 # hide color scale legend on the plotly fig
 fig.update_layout(coloraxis_showscale=False)
 ```
-````
+
+</details>
 
 ```python
 fig = px.scatter_3d(mpg, x="displacement", 
@@ -165,33 +180,25 @@ The **intrinsic dimension** of a dataset is the *minimal set of dimensions* need
 
 In the examples below, Dataset 1 has 2 dimensions because it has 2 linearly independent columns. Similarly, Dataset 2 has 3 dimensions because it has 3 linearly independent columns.
 
-> **image — images/dataset_dims.png**
-> :alt: Dataset dimensions.
-> :width: 600
-
+![Dataset dimensions.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/dataset_dims.png)
 
 What about Dataset 4 below? 
 
-> **image — images/dataset4.png**
-> :width: 400
+![dataset4.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/dataset4.png)
 
 It may be tempting to say that it has 4 dimensions, but the `Weight (lbs)` column is actually just a linear transformation of the `Weight (kg)` column. Thus, no new information is captured, and the matrix of our dataset has a (column) rank of 3! Therefore, despite having 4 columns, we still say that this data is 3-dimensional. 
 
 Plotting the weight columns together reveals the key visual intuition. While the two columns visually span a 2D space as a line, the data does not deviate at all from that singular line. This means that one of the weight columns is redundant! Even given the option to cover the whole 2D space, the data below does not. It might as well not have this dimension, which is why we still do not consider the data below to span more than 1 dimension.
 
-> **image — images/dataset3.png**
-> :width: 400
-
+![dataset3.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/dataset3.png)
 
 What happens when there are outliers? Below, we've added one outlier point to the dataset above, and just that one point is enough to change the rank of the matrix from 1 to 2 dimensions. However, the data is still *approximately* 1-dimensional. 
 
-> **image — images/dataset3_outlier.png**
-> :width: 400
+![dataset3_outlier.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/dataset3_outlier.png)
 
 **Dimensionality reduction** is generally an **approximation of the original data** that's achieved through **matrix decomposition** by **projecting** the data onto a desired dimension. In the example below, our original datapoints (blue dots) are 2-dimensional. We have a few choices if we want to project them down to 1-dimension: project them onto the $x$-axis (left), project them onto the $y$-axis (middle), or project them to a line $mx + b$ (right). The resulting datapoints after the projection is shown in red. Which projection do you think is better? How can we calculate that? 
 
-> **image — images/diff_reductions.png**
-> :width: 800
+![diff_reductions.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/diff_reductions.png)
 
 In general, we want the projection which is the best approximation for the original data (the graph on the right). In other words, we want the projection that *captures the most variance* of the original data. In the next section, we'll see how this is calculated. 
 
@@ -199,13 +206,11 @@ In general, we want the projection which is the best approximation for the origi
 
 One linear technique for dimensionality reduction is **matrix decomposition**, which is closely tied to **matrix multiplication**. In this section, we will decompose our data matrix $X$ into a lower-dimensional matrix $Z$ that *approximately recovers* the original data when multiplied by $W$.
 
-> **image — images/factorization.png**
-> :width: 800
+![factorization.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/factorization.png)
 
 First, consider the matrix multiplication example below:
 
-> **image — images/matmul.png**
-> :width: 700
+![matmul.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/matmul.png)
 
 * For Table 1, each row of the fruits matrix represents one bowl of fruit; for example, the first bowl/row has 2 apples, 2 lemons, and 2 melons.
 * For Table 2, each column of the dollars matrix represents the cost of fruit at a store; for example, the first store/column charges 2 dollars for an apple, 1 dollar for a lemon, and 4 dollars for a melon.
@@ -215,28 +220,26 @@ First, consider the matrix multiplication example below:
 > In general, there are two ways to interpret matrix multiplication:
 >
 > 1. Each *datapoint* in our output is a *dot product* between a row in the data matrix and a column in the operations matrix. In this view, we perform multiple linear operations on the data
-> > **image — images/matmul2.png**
-> > :width: 550
+>
+> ![matmul2.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/matmul2.png)
+>
 > 2. Each *column* in our output is a *linear transformation* of the original columns based on a column in the transformation matrix
-> > **image — images/matmul3.png**
-> > :width: 550
+>
+> ![matmul3.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/matmul3.png)
 >
 > We will use the second interpretation to link matrix multiplication with matrix decomposition, where we receive a lower dimensional representation of data along with a transformation matrix.
 
 **Matrix decomposition** (a.k.a **matrix factorization**) is the opposite of matrix multiplication. Instead of multiplying two matrices, we want to *decompose* a single matrix into 2 separate matrices. Just like with real numbers, there are infinite ways to decompose a matrix into a product of two matrices. For example, $9.9$ can be decomposed as $1.1 * 9$, $3.3 * 3$, $1 * 9.9$, etc. Additionally, the sizes of the 2 decomposed matrices can vary drastically. In the example below, the first factorization (top) multiplies a $3\times2$ matrix by a $2\times3$ matrix while the second factorization (bottom) multiplies a $3\times3$ matrix by a $3\times3$ matrix; both result in the original matrix on the right.
 
-> **image — images/matrix_decomp.png**
-> :width: 550
+![matrix_decomp.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/matrix_decomp.png)
 
 We can even expand the $3\times3$ matrices to $3\times4$ and $4\times3$ (shown below as the factorization on top), but this defeats the point of dimensionality reduction since we're adding more "useless" dimensions.
 
-> **image — images/factorization_constraints_1.png**
-> :width: 550
+![factorization_constraints_1.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/factorization_constraints_1.png)
 
 On the flip side, we also can't reduce the dimension to $3\times1$ and $1\times3$ (shown below as the factorization on the bottom); since the rank of the original matrix is greater than 1, this decomposition will not result in the original matrix. 
 
-> **image — images/factorization_constraints_2.png**
-> :width: 550
+![factorization_constraints_2.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/factorization_constraints_2.png)
 
 In practice, we often work with datasets containing many features, so we usually want to **construct decompositions where the dimensionality is below the rank of the original matrix**. While this does not recover the data exactly, we can still provide **approximate reconstructions** of the matrix.
 
@@ -245,15 +248,13 @@ In the next section, we will discuss a method to automatically and approximately
 ## Principal Component Analysis (PCA) 
 
 > **tip — Clarification**
->
 > In supervised learning, we often say that **minimizing variance** is a goal. This is shorthand for minimizing the **variance of our predictions $\hat{\mathbb{Y}}$**. We want similar predictions across models trained on different random samples of the same population.
 >
 > In this section, we talk about **maximizing variance** captured from the original data. We want to retain **variance of the features ($\mathbb{X}$)**. Variance in the features is **information**. For example, if the features have no variance, we cannot use them to make predictions.
 
 In PCA, our goal is to transform observations from high-dimensional data down to **low dimensions** (often 2, as most visualizations are 2D) through linear transformations. In other words, we want to find a linear transformation that creates a low-dimension representation that captures as much of the original data’s **variability** as possible.
 
-> **image — images/PCA_1.png**
-> :width: 600
+![PCA_1.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/PCA_1.png)
 
 Each column of the transformation matrix is a **prinicipal component** that describes the basic directions of the data when represented in lower-dimensional space. The columns of the new lower-dimension representation are called the **latent factors**, and we often work with these to represent and visualize the data. We'll discuss more about these two terms in a bit.
 
@@ -263,8 +264,7 @@ We often perform PCA during the Exploratory Data Analysis (EDA) stage of our dat
 * Removing irrelevant dimensions if we suspect that the **dataset is inherently low rank**. For example, if the columns are collinear, there are many attributes, but only a few mostly determine the rest through linear associations.
 * Creating a transformed dataset of **decorrelated features**.
 
-> **image — images/pca_example.png**
-> :width: 550
+![pca_example.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/pca_example.png)
 
 There are two equivalent ways of framing PCA:
 
@@ -273,13 +273,11 @@ There are two equivalent ways of framing PCA:
 
 To execute the first approach of **variance maximization** framing (more common), we can find the variances of each attribute with `np.var` and then keep the $k$ attributes with the highest variance. For example, if we are working with data that has the features width, length, area, and perimeter, we can compute the total variance as the sum of the variance in each column. The total variance would be 402.56, and we want to find a representation which captures as much of the original data’s **total variance** as possible. Here, we choose area and perimeter which captures 389.52 of the original 402.56.
 
-> **image — images/total_variance_1.png**
-> :width: 550
+![total_variance_1.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/total_variance_1.png)
 
 However, this approach limits us to work with attributes individually; it cannot resolve collinearity, and we cannot combine features. The second approach uses PCA to construct **latent factors** with the most variance in the data (even higher than the first approach) using **linear combinations of features**.
 
-> **image — images/total_variance_2.png**
-> :width: 500
+![total_variance_2.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/total_variance_2.png)
 
 We'll describe the procedure for this second approach in the next section. 
 
@@ -296,23 +294,20 @@ To perform PCA on a matrix:
 
 The $k$ principal components capture the **most variance** of any $k$-dimensional reduction of the data matrix. In the example below from [Stack Exchange](https://stats.stackexchange.com/questions/2691/making-sense-of-principal-component-analysis-eigenvectors-eigenvalues/140579#140579), maximizing variance means **spreading out the red dots**, and minimizing error (the projections) means **making red lines short**.
 
-> **image — images/pc_rotation.gif**
-> :width: 750
+![pc_rotation.gif](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/pc_rotation.gif)
 
 ### Deriving PCA as Error Minimization
 
 In this section, we will derive PCA keeping the following goal in mind: minimize the **reconstruction loss** for our **matrix factorization model**. You are not expected to be able to be able to redo this derivation, but understanding the derivation may help with future assignments. 
 
-Given a matrix $X$ with $n$ rows and $d$ columns, our goal is to find its best decomposition such that $$X \approx Z W$$
+Given a matrix $X$ with $n$ rows and $d$ columns, our goal is to find its best decomposition such that $X \approx Z W$
 Z has $n$ rows and $k$ columns; W has $k$ rows and $d$ columns. To measure the accuracy of our reconstruction, we define the **reconstruction loss** below, where $X_i$ is the row vector of $X$, and $Z_i$ is the row vector of $Z$:
 
-> **image — images/factorization.png**
-> :width: 550
+![factorization.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/factorization.png)
 
 We can then rewrite the norm squared as the matrix product of a row vector and a column vector.
 
-> **image — images/reconstruction_loss.png**
-> :width: 400
+![reconstruction_loss.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/reconstruction_loss.png)
 
 There are many solutions to the above, so let's constrain our model such that **$W$ is a row-orthonormal matrix** (i.e. $WW^T=I$) where the rows of $W$ are our principal components.
 
@@ -337,7 +332,8 @@ $$
 
 This tells us that we can compute $z$ by projecting onto $w$. We can now substitute our solution for $z_i$ in our loss function:
 
-$$\begin{aligned}
+$$
+\begin{aligned}
 L(z,w) &= \frac{1}{n}\sum_{i=1}^{n}(-2z_{i}X_{i}w^T + z_{i}^{2}) \\
 L(z=Xw^T,w) &= \frac{1}{n}\sum_{i=1}^{n}(-2X_iw^TX_{i}w^T + (X_iw^T)^{2}) \\
 &= \frac{1}{n}\sum_{i=1}^{n}(-X_iw^TX_{i}w^T) \\
@@ -354,6 +350,7 @@ L(w,\lambda) = -w\Sigma w^T + \lambda(ww^T-1)
 $$
 
 Taking the derivative with respect to $w$ and setting equal to zero, 
+
 $$
 \begin{aligned}
 \frac{\partial{L(w,\lambda)}}{\partial{w}} &= -2\Sigma w^T + 2\lambda w^T \\
@@ -371,5 +368,5 @@ This derivation can inductively be used for the next (second) principal componen
 
 The final takeaway from this derivation is that the **principal components** are the **eigenvectors** with the **largest eigenvalues** of the **covariance matrix**. These are the **directions** of the **maximum variance** of the data. We can construct the **latent factors (the Z matrix)** by **projecting** the centered data X onto the principal component vectors:
 
-> **image — images/optimization_takeaways.png**
-> :width: 450
+![optimization_takeaways.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_1/images/optimization_takeaways.png)
+

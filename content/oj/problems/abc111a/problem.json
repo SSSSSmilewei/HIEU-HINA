@@ -80,6 +80,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Cat Snuke is learning to write characters. Today, he practiced writing digits `1` and `9`, but he did it the other way around.\n\nYou are given a $three-digit$ integer n written by Snuke. Print the integer obtained by replacing each digit `1` with `9` and each digit `9` with `1` in n.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nn\n\n### Output\n\nPrint the integer obtained by replacing each occurrence of `1` with `9` and each occurrence of `9` with `1` in n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n119\n\nOutput:\n991\n```\n\n**Example 2**\n\n```text\nInput:\n999\n\nOutput:\n111\n```\n\n### Note\n\n* $111 \\leq n \\leq 999$\n* n is an integer consisting of digits `1` and `9`.\n"
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "Cat Snuke is learning to write characters. Today, he practiced writing digits `1` and `9`, but he did it the other way around.\n\nYou are given a $three-digit$ integer n written by Snuke. Print the integer obtained by replacing each digit `1` with `9` and each digit `9` with `1` in n.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nn\n\n### Output\n\nPrint the integer obtained by replacing each occurrence of `1` with `9` and each occurrence of `9` with `1` in n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n119\n\nOutput:\n991\n```\n\n**Example 2**\n\n```text\nInput:\n999\n\nOutput:\n111\n```\n\n### Note\n\n* $111 \\leq n \\leq 999$\n* n is an integer consisting of digits `1` and `9`.\n",
+  "rating": 500
 }

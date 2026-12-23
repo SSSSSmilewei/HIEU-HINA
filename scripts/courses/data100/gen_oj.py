@@ -6,15 +6,13 @@
   .local/judge-data/data100__hwXX__<题号>.json（完整用例；公开包里隐藏用例留空占位）
 
 期望输出由 fill_outputs.ts 在判题沙箱里实跑参考解回填（本脚本只写输入）。
-用例数据全部固定种子合成，确定性可复现。
+测试生成器与固定种子存放于本机私有目录 .staging/data100-refs/hidden_gen.py，不进公开仓库。
 
 用法（仓库根）：python3 scripts/courses/data100/gen_oj.py
 """
 
 import json
 import os
-import random
-import statistics
 import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,380 +29,28 @@ LICENSE = (
 )
 SOURCE = "https://ds100.org/sp25/"
 
-STATE_NAMES = {
-    "california": "CA", "texas": "TX", "new york": "NY", "florida": "FL",
-    "washington": "WA", "oregon": "OR", "illinois": "IL", "pennsylvania": "PA",
-}
-MONTHS = ["january", "february", "march", "april", "may", "june", "july",
-          "august", "september", "october", "november", "december"]
-MON_ABBR = [m[:3] for m in MONTHS]
-
-
 def w(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf8") as f:
         f.write(text)
 
 
-def rnd(rng, a, b, nd=3):
-    return round(rng.uniform(a, b), nd)
+def _load_hidden_gen():
+    """测试生成器与固定种子属于出题材料，只放本机 .staging/data100-refs/hidden_gen.py，不进公开仓库。"""
+    import importlib.util
+    path = os.path.join(REFS, "hidden_gen.py")
+    if not os.path.isfile(path):
+        raise SystemExit(f"私有测试生成器缺失：{path}（出题材料只放本机 .staging，不进公开仓库）")
+    spec = importlib.util.spec_from_file_location("data100_hidden_gen", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def fmt(x, nd=6):
-    return f"{x:.{nd}f}"
-
-
-# ================================================================ 数据合成
-
-def baby_names_cases():
-    """带引号字段、全半角州名、千分位计数、缺失值的婴儿姓名记录。"""
-    rng = random.Random(1001)
-    states = list(STATE_NAMES.values())
-
-    def make(n):
-        names = ["Emma", "Liam", "Olivia", "Noah", "Ava", "Ethan", "Sophia", "Mason",
-                 "Isabella", "Logan", "Mia", "Lucas", "Charlotte", "James", "Amelia",
-                 "Benjamin", "Harper", "Elijah", "Evelyn", "Daniel"]
-        lines = [str(n)]
-        for _ in range(n):
-            name = rng.choice(names)
-            if rng.random() < 0.06:
-                name = f'"{rng.choice(names)}, {rng.choice(["Jr.", "II"])}"'  # 引号内含逗号
-            elif rng.random() < 0.08:
-                name = f" {name} "  # 前后空白
-            sex = rng.choice(["M", "F"])
-            if rng.random() < 0.10:  # 千分位
-                count = f'"{rng.randint(1, 40) * 100:,}"'
-            else:
-                count = str(rng.randint(1, 500))
-            r = rng.random()
-            if r < 0.30:
-                state = rng.choice(states)  # 标准缩写
-            elif r < 0.55:
-                state = rng.choice(states).lower()  # 小写缩写
-            elif r < 0.70:
-                state = rng.choice(states).title() + "."  # Ca. 这种脏写法
-            else:
-                state = rng.choice(list(STATE_NAMES))  # 州全名
-            if rng.random() < 0.05:
-                state = ""  # 缺失州
-            if rng.random() < 0.04:
-                count = ""  # 缺失计数
-            lines.append(f"{name},{sex},{count},{state}")
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(24), "hidden": False},
-        {"input": make(40), "hidden": False},
-        {"input": make(500), "hidden": True},
-        {"input": make(1500), "hidden": True},
-    ]
-
-
-def date_cases():
-    rng = random.Random(1002)
-
-    def valid_date(y, m, d):
-        try:
-            import datetime
-            datetime.date(y, m, d)
-            return True
-        except ValueError:
-            return False
-
-    def make(n):
-        lines = [str(n)]
-        for _ in range(n):
-            y = rng.randint(1900, 2025)
-            m = rng.randint(1, 12)
-            d = rng.randint(1, 28) if rng.random() < 0.7 else rng.randint(1, 31)
-            style = rng.randint(0, 4)
-            if style == 0:
-                s = f"{y:04d}-{m:02d}-{d:02d}"
-            elif style == 1:
-                s = f"{m}/{d}/{y}"
-            elif style == 2:
-                s = f"{MONTHS[m - 1]} {d}, {y}"
-            elif style == 3:
-                s = f"{d} {MON_ABBR[m - 1].title()} {y}"
-            else:  # 脏输入：大小写 / 空白
-                s = rng.choice([
-                    f"  {MONTHS[m - 1].upper()} {d}, {y} ",
-                    f" {m}-{d}-{y}",
-                    f"{MON_ABBR[m - 1].upper()} {d} {y}",
-                ])
-            lines.append(s)
-        # 一定掺几条非法日期
-        lines += ["2/30/2021", "February 29, 2021", "2023-13-01", "31 Apr 2020"]
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(20), "hidden": False},
-        {"input": make(50), "hidden": False},
-        {"input": make(400), "hidden": True},
-    ]
-
-
-def word_freq_cases():
-    rng = random.Random(1003)
-    words = ("data science model feature the a of and regression loss gradient "
-             "cluster variance error sample mean median distribution probability "
-             "don't isn't it's state-of-the-art pandas numpy sqlite query join").split()
-
-    def make(n, k):
-        rng2 = random.Random(n * 31 + k)
-        toks = [rng2.choice(words) for _ in range(n)]
-        # 掺标点与大小写
-        dirty = []
-        for t in toks:
-            r = rng2.random()
-            if r < 0.15:
-                dirty.append(t.capitalize() + ".")
-            elif r < 0.25:
-                dirty.append('"' + t.upper() + '"')
-            elif r < 0.32:
-                dirty.append("(" + t + "),")
-            else:
-                dirty.append(t)
-        text = " ".join(dirty)
-        return f"{k}\n{text}\n"
-
-    return [
-        {"input": make(120, 5), "hidden": False},
-        {"input": make(300, 10), "hidden": False},
-        {"input": make(4000, 15), "hidden": True},
-    ]
-
-
-def slr_cases():
-    rng = random.Random(1004)
-
-    def make(n, beta, noise, seed):
-        r = random.Random(seed)
-        lines = [str(n)]
-        for _ in range(n):
-            x = round(r.uniform(-10, 10), 3)
-            y = round(beta * x + noise * r.gauss(0, 1), 4)
-            lines.append(f"{x} {y}")
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(30, 2.0, 1.0, 11), "hidden": False},
-        {"input": make(80, -1.5, 2.5, 12), "hidden": False},
-        {"input": make(300, 0.8, 0.5, 13), "hidden": True},
-    ]
-
-
-def mae_cases():
-    rng = random.Random(1005)
-
-    def make(n, seed):
-        r = random.Random(seed)
-        vals = [round(r.uniform(0, 100), 2) for _ in range(n)]
-        return f"{n}\n" + " ".join(map(str, vals)) + "\n"
-
-    return [
-        {"input": make(31, 21), "hidden": False},
-        {"input": make(101, 22), "hidden": False},
-        {"input": make(2001, 23), "hidden": True},
-    ]
-
-
-def ols_cases():
-    rng = random.Random(1006)
-
-    def make(n, d, lam, seed):
-        r = random.Random(seed)
-        lines = [f"{n} {d} {lam}"]
-        for _ in range(n):
-            xs = [round(r.gauss(0, 1), 3) for _ in range(d)]
-            y = round(sum(x * w for x, w in zip(xs, [1.5, -2.0, 0.7, 1.1, -0.4, 2.2][:d])) + r.gauss(0, 0.3), 4)
-            lines.append(" ".join(map(str, xs)) + " " + str(y))
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(40, 2, 0, 31), "hidden": False},
-        {"input": make(60, 3, 0.5, 32), "hidden": False},
-        {"input": make(150, 4, 0, 33), "hidden": True},
-        {"input": make(200, 6, 2.5, 34), "hidden": True},
-    ]
-
-
-def gd_cases():
-    def make(n, theta0, theta1, noise, alpha, iters, seed):
-        r = random.Random(seed)
-        xs = [round(r.uniform(0, 10), 3) for _ in range(n)]
-        ys = [round(theta0 + theta1 * x + noise * r.gauss(0, 1), 4) for x in xs]
-        return (f"{n}\n" + " ".join(map(str, xs)) + "\n" + " ".join(map(str, ys))
-                + f"\n{alpha} {iters}\n")
-
-    return [
-        {"input": make(50, 1.0, 2.0, 0.5, 0.01, 500, 41), "hidden": False},
-        {"input": make(80, -2.0, 0.5, 1.0, 0.005, 1000, 42), "hidden": False},
-        {"input": make(150, 3.0, -1.2, 0.8, 0.002, 2000, 43), "hidden": True},
-    ]
-
-
-def sigmoid_cases():
-    rng = random.Random(1007)
-
-    def make(n, d, seed):
-        r = random.Random(seed)
-        theta = [round(r.uniform(-1.5, 1.5), 3) for _ in range(d)]
-        lines = [f"{n} {d}", " ".join(map(str, theta))]
-        for _ in range(n):
-            xs = [round(r.uniform(-2, 2), 3) for _ in range(d)]
-            z = sum(a * b for a, b in zip(theta, xs))
-            p = 1 / (1 + pow(2.718281828459045, -z)) if -500 < z < 500 else (1.0 if z > 0 else 0.0)
-            y = 1 if r.random() < p else 0
-            lines.append(" ".join(map(str, xs)) + " " + str(y))
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(20, 2, 51), "hidden": False},
-        {"input": make(50, 3, 52), "hidden": False},
-        {"input": make(200, 4, 53), "hidden": True},
-    ]
-
-
-def logreg_gd_cases():
-    rng = random.Random(1008)
-
-    def make(n, d, alpha, iters, seed):
-        r = random.Random(seed)
-        lines = [f"{n} {d}"]
-        for _ in range(n):
-            xs = [round(r.uniform(-2, 2), 3) for _ in range(d)]
-            y = 1 if (sum(xs) / d + r.gauss(0, 0.3)) > 0 else 0
-            lines.append(" ".join(map(str, xs)) + " " + str(y))
-        lines.append(f"{alpha} {iters}")
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(40, 2, 0.5, 300, 61), "hidden": False},
-        {"input": make(60, 3, 0.3, 500, 62), "hidden": False},
-        {"input": make(120, 4, 0.2, 1000, 63), "hidden": True},
-    ]
-
-
-def confusion_cases():
-    rng = random.Random(1009)
-
-    def make(n, seed):
-        r = random.Random(seed)
-        probs = [round(r.random(), 3) for _ in range(n)]
-        labels = [1 if r.random() < p else 0 for p in probs]
-        t = round(r.uniform(0.3, 0.7), 2)
-        return f"{n}\n" + " ".join(map(str, probs)) + "\n" + " ".join(map(str, labels)) + f"\n{t}\n"
-
-    return [
-        {"input": make(30, 71), "hidden": False},
-        {"input": make(80, 72), "hidden": False},
-        {"input": make(500, 73), "hidden": True},
-    ]
-
-
-def roc_cases():
-    rng = random.Random(1010)
-
-    def make(n, seed):
-        r = random.Random(seed)
-        scores = sorted(round(r.random(), 3) for _ in range(n))
-        labels = [1 if r.random() < 0.2 + 0.6 * s else 0 for s in scores]
-        return f"{n}\n" + " ".join(map(str, scores)) + "\n" + " ".join(map(str, labels)) + "\n"
-
-    return [
-        {"input": make(20, 81), "hidden": False},
-        {"input": make(60, 82), "hidden": False},
-        {"input": make(300, 83), "hidden": True},
-    ]
-
-
-def cov_cases():
-    rng = random.Random(1011)
-
-    def make(n, d, seed):
-        r = random.Random(seed)
-        lines = [f"{n} {d}"]
-        for _ in range(n):
-            lines.append(" ".join(str(round(r.gauss(0, 1 + i), 4)) for i in range(d)))
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(30, 2, 91), "hidden": False},
-        {"input": make(50, 3, 92), "hidden": False},
-        {"input": make(200, 4, 93), "hidden": True},
-    ]
-
-
-def power_cases():
-    def make(d, seed, iters=100):
-        import math
-        r = random.Random(seed)
-        evals = [10 - 2.5 * i for i in range(d)]  # 10, 7.5, 5, ... 谱间距明显
-        # 确定性正交矩阵：Givens 旋转链，保证可复现
-        Q = [[1.0 if i == j else 0.0 for j in range(d)] for i in range(d)]
-        for a in range(d - 1):
-            for b in range(a + 1, d):
-                th = 0.3 + 0.11 * b + 0.07 * a
-                c, s = math.cos(th), math.sin(th)
-                Qa, Qb = Q[a][:], Q[b][:]
-                Q[a] = [Qa[j] * c + Qb[j] * s for j in range(d)]
-                Q[b] = [Qb[j] * c - Qa[j] * s for j in range(d)]
-        A = [[sum(Q[k][i] * evals[k] * Q[k][j] for k in range(d)) for j in range(d)] for i in range(d)]
-        A = [[round(x, 9) for x in row] for row in A]
-        lines = [str(d)]
-        for row in A:
-            lines.append(" ".join(f"{x:.9f}" for x in row))
-        lines.append(str(iters))
-        lines.append(" ".join("1.0" for _ in range(d)))
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(2, 101), "hidden": False},
-        {"input": make(3, 102), "hidden": False},
-        {"input": make(4, 103), "hidden": True},
-    ]
-
-
-def pca_cases():
-    rng = random.Random(1013)
-
-    def make(n, d, k, seed):
-        r = random.Random(seed)
-        lines = [f"{n} {d} {k}"]
-        # 每列方差递增明显（列 i 的尺度 = 1+i*1.5），保证主成分方向即坐标轴方向附近、谱间距大
-        for _ in range(n):
-            xs = [round(r.gauss(0, 1 + 1.5 * i), 4) for i in range(d)]
-            lines.append(" ".join(map(str, xs)))
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(40, 2, 1, 111), "hidden": False},
-        {"input": make(60, 3, 2, 112), "hidden": False},
-        {"input": make(150, 3, 2, 113), "hidden": True},
-    ]
-
-
-def kmeans_cases():
-    rng = random.Random(1014)
-
-    def make(n, d, k, seed, spread=1.0):
-        r = random.Random(seed)
-        centers = [[round(r.uniform(-5, 5), 2) for _ in range(d)] for _ in range(k)]
-        lines = [f"{n} {d} {k}"]
-        for c in centers:
-            lines.append(" ".join(map(str, c)))
-        for _ in range(n):
-            c = r.choice(centers)
-            lines.append(" ".join(str(round(x + r.gauss(0, spread), 3)) for x in c))
-        return "\n".join(lines) + "\n"
-
-    return [
-        {"input": make(30, 2, 3, 121, 0.5), "hidden": False},
-        {"input": make(60, 2, 4, 122, 0.8), "hidden": False},
-        {"input": make(200, 3, 5, 123, 1.0), "hidden": True},
-    ]
+_HG = _load_hidden_gen()
+for _name in dir(_HG):
+    if _name.endswith("_cases"):
+        globals()[_name] = getattr(_HG, _name)
 
 
 # ================================================================ 题目声明
@@ -1007,7 +653,7 @@ HW05 = {
 
 # ================================================================ 装配与落盘
 
-SKELETON_HEAD = "# 作业 {hw} · 第 {idx} 题：{title}\n# 在这里写你的代码：从标准输入读数据，往标准输出写结果。\n# 判题环境是 Python 3.11 标准库（无 numpy/pandas）。\n\n"
+SKELETON_HEAD = "# 作业 {hw} · {title}\n# 在这里写你的代码：从标准输入读数据，往标准输出写结果。\n# 判题环境是 Python 3.11 标准库（无 numpy/pandas）。\n\n"
 
 
 def require_ref(hw, file):
@@ -1039,8 +685,10 @@ def build_pack(spec):
             "statementEn": p["statementEn"],
             "editable": [p["file"]],
             "focus": {"file": p["file"], "symbol": ""},
-            "tests": {"kind": "io", "cases": public + hidden, "compare": "exact",
-                      "checker": {"kind": "float", "epsilon": 1e-6}},
+            "tests": ({"kind": "io", "cases": public + hidden, "compare": "exact"}
+                      if hw == "hw01" else
+                      {"kind": "io", "cases": public + hidden, "compare": "exact",
+                       "checker": {"kind": "float", "epsilon": 1e-6}}),
             "timeMs": 2000,
             "memoryMb": 256,
             "knowledge": p["knowledge"],
@@ -1055,8 +703,10 @@ def build_pack(spec):
         all_cases = [{"input": c["input"], "output": "", "hidden": bool(c["hidden"])} for c in cases]
         w(os.path.join(JUDGE, f"data100__{hw}__{p['id']}.json"),
           json.dumps({"id": f"data100/{hw}/{p['id']}",
-                      "tests": {"kind": "io", "cases": all_cases, "compare": "exact",
-                                "checker": {"kind": "float", "epsilon": 1e-6}}},
+                      "tests": ({"kind": "io", "cases": all_cases, "compare": "exact"}
+                                if hw == "hw01" else
+                                {"kind": "io", "cases": all_cases, "compare": "exact",
+                                 "checker": {"kind": "float", "epsilon": 1e-6}})},
                      ensure_ascii=False, indent=1))
     assignment = {
         "format": "hiana-assignment@1",

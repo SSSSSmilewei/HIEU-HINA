@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There are N apple trees in a row. People say that one of them will bear golden apples.\n\nWe want to deploy some number of inspectors so that each of these trees will be inspected.\n\nEach inspector will be deployed under one of the trees. For convenience, we will assign numbers from 1 through N to the trees. An inspector deployed under the $i-th$ $tree (1 \\leq i \\leq N) will$ inspect the trees with numbers between $i-D$ and $i+D (inclusive)$.\n\nFind the minimum number of inspectors that we need to deploy to achieve the objective.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN D\n\n### Output\n\nPrint the minimum number of inspectors that we need to deploy to achieve the objective.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n14 3\n\nOutput:\n2\n```\n\n**Example 3**\n\n```text\nInput:\n20 4\n\nOutput:\n3\n```\n"
+  "tags": [
+    "greedy",
+    "math"
+  ],
+  "statementEn": "There are N apple trees in a row. People say that one of them will bear golden apples.\n\nWe want to deploy some number of inspectors so that each of these trees will be inspected.\n\nEach inspector will be deployed under one of the trees. For convenience, we will assign numbers from 1 through N to the trees. An inspector deployed under the $i-th$ $tree (1 \\leq i \\leq N) will$ inspect the trees with numbers between $i-D$ and $i+D (inclusive)$.\n\nFind the minimum number of inspectors that we need to deploy to achieve the objective.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN D\n\n### Output\n\nPrint the minimum number of inspectors that we need to deploy to achieve the objective.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n14 3\n\nOutput:\n2\n```\n\n**Example 3**\n\n```text\nInput:\n20 4\n\nOutput:\n3\n```\n",
+  "rating": 600
 }

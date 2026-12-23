@@ -5,11 +5,11 @@
   "title": "作业 1：Basics——分词器与 Transformer 组件",
   "semester": "sp26",
   "language": "zh",
-  "source": "https://github.com/stanford-cs336/assignment1",
+  "source": "https://github.com/stanford-cs336/assignment1-basics",
   "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
   "item": "a1",
   "repoDir": "assignment/a1",
-  "intro": "对应官方 Assignment 1「Basics」的核心组件：字节对编码（BPE）分词器、RMSNorm 与 SwiGLU、RoPE 旋转位置编码、带因果掩码的缩放点积注意力、AdamW 优化器。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（没有 NumPy / PyTorch）。官方作业用 PyTorch 在 GPU 上训练；站内题把数据规模缩小，要求你用**原生列表与循环**实现同样的数学，这正是「从零构建」的本意——公式错一点，数值就跑不掉。浮点结果按 $10^{-4}$ 容差判题（输出 4 位小数），除非题面另有说明。\n\n官方完整作业（TinyStories 训练、LLaMA 架构拼装）请到[官方作业页](https://github.com/stanford-cs336/assignment1-basics)配合 GPU 环境完成；本站作业通过后再去看官方测试会非常眼熟。",
+  "intro": "对应官方 Assignment 1「Basics」的核心组件：字节对编码（BPE）分词器、RMSNorm 与 SwiGLU、RoPE 旋转位置编码、带因果掩码的缩放点积注意力、AdamW 优化器。\n\n**判题环境说明**：站内沙箱是纯 Python 3.11（没有 NumPy / PyTorch）。官方作业用 PyTorch 在 GPU 上训练；站内题把数据规模缩小，要求你用**原生列表与循环**实现同样的数学，这正是「从零构建」的本意——公式错一点，数值就跑不掉。浮点结果按 $10^{-6}$ 容差判题（输出 4 位或 6 位小数，由骨架 `main()` 统一格式化），除非题面另有说明。\n\n官方完整作业（TinyStories 训练、LLaMA 架构拼装）请到[官方作业页](https://github.com/stanford-cs336/assignment1-basics)配合 GPU 环境完成；本站作业通过后再去看官方测试会非常眼熟。",
   "problems": [
     {
       "format": "hiana-problem@1",

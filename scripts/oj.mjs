@@ -158,7 +158,15 @@ export function buildOj(root, out) {
   }
   const index = {
     assignments: assignments.map((a) => ({ course: a.course, id: a.id, title: a.title, item: a.item, semester: a.semester, language: a.language, repoDir: a.repoDir, problems: a.problems.map((p) => ({ id: p.id, title: p.title, kind: p.kind })) })),
-    problems: problems.map((p) => ({ id: p.id, title: p.title, difficulty: p.difficulty, tags: p.tags, languages: p.languages, ...(p.exam ? { exam: true } : {}) })),
+    problems: problems.map((p) => ({
+      id: p.id,
+      title: p.title,
+      difficulty: p.difficulty,
+      ...(p.rating !== undefined ? { rating: p.rating } : {}),
+      tags: p.tags,
+      languages: p.languages,
+      ...(p.exam ? { exam: true } : {}),
+    })),
     lists,
     modules,
   };

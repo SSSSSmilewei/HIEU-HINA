@@ -37,19 +37,19 @@ $$
 ```python
 # Chinchilla-optimal (N, D) for budget C with ratio r = 20 tokens/parameter
 import math
-for C in (6e20, 24e20):                # the second budget is 4x the first
+for C in (6e20, 6e22):                 # the second budget is 100x the first
     N = math.sqrt(C / (6 * 20))        # C = 6ND with D = 20N  ->  N = sqrt(C/120)
     D = 20 * N
     print(f"C = {C:.0e}: N = {N/1e9:.3f}B params, D = {D/1e9:.1f}B tokens, 6ND = {6*N*D:.0e}")
 ```
 
-实跑输出：$C = 6\times 10^{20}$ 时最优 $N \approx 2.24\times 10^{9}$（约 22 亿参数）、$D \approx 4.47\times 10^{10}$（约 447 亿 token），$6ND$ 恰好回代等于 $C$；预算翻 4 倍，$N$、$D$ 各翻一番——练手题 sl1-q1 的答案就在这行输出里。同样的预算放到 Kaplan 口径下，会训一个大好几倍、数据少好几倍的模型。两代结论的分歧，全浓缩在 0.73 与 0.5 这两个指数的差别里。
+实跑输出：$C = 6\times 10^{20}$ 时最优 $N \approx 2.24\times 10^{9}$（约 22 亿参数）、$D \approx 4.47\times 10^{10}$（约 447 亿 token），$6ND$ 恰好回代等于 $C$；预算扩到 100 倍时，$N$ 与 $D$ 各自同步增长 10 倍。同样的预算放到 Kaplan 口径下，会训一个大好几倍、数据少好几倍的模型。两代结论的分歧，全浓缩在 0.73 与 0.5 这两个指数的差别里。
 
 ### 算力最优不等于推理最优
 
 「算力最优」只优化一件事：固定 $C$ 时训练损失最低。它完全不管推理：按 Chinchilla 配比训出的 70B，此后每次生成 token 都要搬动 70B 参数。生产上更常见的是故意**过训**（overtrain）：用远超 20 token/参数的数据训一个小得多的模型，训练损失略差，但每个 token 的推理成本低好几倍。Llama 系列是标准案例：Llama-3 8B 用了约 15T token，折合每参数约 1875 个 token，是 Chinchilla 配比的 90 多倍；同样的算力按 Chinchilla 口径本该训约 77B 的模型。选 8B，省的是此后每一次推理的钱。一句话：算力最优是「训练一次」的成本最优，推理最优是「服务到退役」的成本最优，平衡点取决于训一次、推理多少次。
 
-最后预告一句：最优超参数本身会随模型宽度变——怎么把小模型上扫出来的超参搬到大模型，是下一讲 μP 的主题。
+最后预告一句：下一讲先讨论推理系统与 KV 缓存，随后的[第 11 讲（缩放定律二与 μP）](/courses/cs336/learn/scaling-laws-2)将进一步回答最优超参数如何随模型宽度迁移。
 
 ### 常见坑
 
@@ -61,4 +61,4 @@ for C in (6e20, 24e20):                # the second budget is 4x the first
 
 ### 动手与自查
 
-到作业台完成[作业 3 第 1 题「Chinchilla 最优配比与训练时间」](/workspace/cs336/a3-scaling)：把 $N=\sqrt{C/(6r)}$ 与墙钟时间写成代码，四组用例（含隐藏）全过即可；第 3 题「缩放定律的幂律拟合」把本页的对数变换与最小二乘落成代码。条目页（[缩放定律：Kaplan、Chinchilla 与算力最优配比](/courses/cs336/learn/scaling-laws)）的练手题检查你是否读懂了本页：预算翻四倍时 $N$、$D$ 各长几倍、Kaplan 与 Chinchilla 的分歧在哪、算力最优模型部署时的缺点。
+到作业台完成[作业 3 第 1 题「Chinchilla 最优配比与训练时间」](/workspace/cs336/a3-scaling)：把 $N=\sqrt{C/(6r)}$ 与墙钟时间写成代码，四组用例（含隐藏）全过即可；第 3 题「缩放定律的幂律拟合」则在已对数变换的坐标上实现普通最小二乘拟合。条目页（[缩放定律：Kaplan、Chinchilla 与算力最优配比](/courses/cs336/learn/scaling-laws)）的练手题检查你是否读懂了本页：预算翻四倍时 $N$、$D$ 各长几倍、Kaplan 与 Chinchilla 的分歧在哪、算力最优模型部署时的缺点。

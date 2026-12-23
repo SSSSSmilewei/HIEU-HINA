@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Understand the difference between regression and classification
 > * Derive the logistic regression model for classifying data
@@ -45,20 +46,15 @@ There are two key differences: First, as we'll soon see, we need to incorporate 
 
 **Regression:**
 
-> **image — images/reg.png**
-> :alt: Overview of regression: You start with an input of numeric features, apply a model (linear combination), and then get a numeric prediction as output.
-> :width: 750
+![Overview of regression: You start with an input of numeric features, apply a model (linear combination), and then get a numeric prediction as output.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/reg.png)
 
 **Classification:**
 
-> **image — images/class.png**
-> :alt: Overview of classification: You start with an input of numeric features; apply a model (linear combination of the features, transformed by a non-linear sigmoid to obtain probabilities); apply a decision rule by comparing the probabilities with a threshold value; and then get a class as output.
-> :width:750
+![Overview of classification: You start with an input of numeric features; apply a model (linear combination of the features, transformed by a non-linear sigmoid to obtain probabilities); apply a decision rule by comparing the probabilities with a threshold value; and then get a class as output.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/class.png)
 
 This was a very high-level overview. Let's walk through the process in detail to clarify what we mean.
 
 > **tip — Terminology**
->
 > An important note: despite its name, logistic regression is used for *classification* tasks, not regression tasks. In Data 100, we always apply logistic regression with the goal of classifying data.
 
 ## The Logistic Regression Model
@@ -67,18 +63,22 @@ Throughout this lecture, we will work with the `games` dataset, which contains i
 
 For those who are curious, `"GOAL_DIFF"` represents the difference in successful field goal percentages between the two competing teams. 
 
-`> **dropdown — Click to see the code**
-> ```python
-> import warnings
-> warnings.filterwarnings("ignore")
->
-> import polars as pl
-> import numpy as np
-> np.seterr(divide='ignore')
->
-> games = pl.read_csv("data/games").drop_nulls()
-> games.head()
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import warnings
+warnings.filterwarnings("ignore")
+
+import polars as pl
+import numpy as np
+np.seterr(divide='ignore')
+
+games = pl.read_csv("data/games").drop_nulls()
+games.head()
+```
+
+</details>
 
 ```python
 import warnings
@@ -109,16 +109,19 @@ shape: (5, 6)
 
 Let's visualize the relationship between `"GOAL_DIFF"` and `"WON"` using the seaborn function `sns.stripplot`. A strip plot automatically introduces a small amount of random noise to **jitter** the data. Recall that all values in the `"WON"` column are either 1 (won) or 0 (lost) – if we were to directly plot them without jittering, we would see severe overplotting.
 
-`> **dropdown — Click to see the code**
-> ```python
-> #| fig-alt: In the plot, the blob of blue datapoints is centered to the left of the blob of orange datapoints. There is a significant amount of overlap in x values between the two blobs.
-> import seaborn as sns
-> import matplotlib.pyplot as plt
->
-> sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
-> # By default, sns.stripplot plots 0, then 1. We invert the y axis to reverse this behavior
-> plt.gca().invert_yaxis();
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
+# By default, sns.stripplot plots 0, then 1. We invert the y axis to reverse this behavior
+plt.gca().invert_yaxis();
+```
+
+</details>
 
 ```python
 import seaborn as sns
@@ -133,19 +136,22 @@ This dataset is unlike anything we've seen before – our target variable contai
 
 The regression models we have worked with always assumed that we were attempting to predict a continuous target. If we apply a linear regression model to this dataset, something strange happens.
 
-`> **dropdown — Click to see the code**
-> ```python
-> #| fig-alt: Now a linear regression has been overlaid on the plot.
-> import sklearn.linear_model as lm
->
-> X, Y = games[["GOAL_DIFF"]], games["WON"]
-> regression_model = lm.LinearRegression()
-> regression_model.fit(X, Y);
->
-> plt.plot(X.squeeze(), regression_model.predict(X), "k")
-> sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
-> plt.gca().invert_yaxis();
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import sklearn.linear_model as lm
+
+X, Y = games[["GOAL_DIFF"]], games["WON"]
+regression_model = lm.LinearRegression()
+regression_model.fit(X, Y);
+
+plt.plot(X.squeeze(), regression_model.predict(X), "k")
+sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
+plt.gca().invert_yaxis();
+```
+
+</details>
 
 ```python
 import sklearn.linear_model as lm
@@ -214,9 +220,7 @@ Let's start by identifying an S-shaped function that maps ($-\infty$, $\infty$) 
 
 $$\sigma(x) = \frac{1}{1+e^{-x}}$$
 
-> **image — images/sigmoid.png**
-> :alt: The signmoid curve
-> :width:400
+![The signmoid curve](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/sigmoid.png)
 
 As it turns out, the logistic regression model fits a sigmoid function to the data. We can also shift and scale the sigmoid function just as if we were transforming any other function to fit our data:
 $$\sigma(\theta_0+\theta x) = \frac{1}{1+e^{-(\theta_0+\theta_1x)}}$$
@@ -224,42 +228,46 @@ $$\sigma(\theta_0+\theta x) = \frac{1}{1+e^{-(\theta_0+\theta_1x)}}$$
 Note that our input to the sigmoid function here looks exactly like simple linear regression! And just like in ordinary least squares, we're not limited to one input:
 $$P(Y=1 \mid x) = \sigma(\theta_0 + \theta_1 x_1 + \theta_2 x_2 ) = \frac{1}{1+e^{-(\theta_0 + \theta_1 x_1 + \theta_2 x_2)}}$$
 
-`> **dropdown — Click to see the code**
-> ```python
-> import plotly.graph_objects as go
->
-> # Plot a 3D sigmoid surface
-> x1 = np.linspace(-10, 10, 100)
-> x2 = np.linspace(-10, 10, 100)
-> X1, X2 = np.meshgrid(x1, x2)
-> y_values = 1/(1 + np.exp(-(X1 + X2)))
->
-> # Create a 3D surface plot for the sigmoid function
-> fig = go.Figure(data=[go.Surface(z=y_values, x=X1[0], y=X2[:, 0])])
->
-> # Update layout for better visualization
-> fig.update_layout(
->   title="Sigmoid with two inputs",
->   scene=dict(
->     xaxis_title="X1",
->     yaxis_title="X2",
->     zaxis_title="\u03C3(X1, X2)"
->   ),
->   width=800,
->   height=600
-> )
->
-> # Reduce tick label size
-> fig.update_layout(
->     scene=dict(
->         xaxis=dict(tickfont=dict(size=14)),
->         yaxis=dict(tickfont=dict(size=14)),
->         zaxis=dict(tickfont=dict(size=14))
->     )
-> )
->
-> fig.show()
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import plotly.graph_objects as go
+
+# Plot a 3D sigmoid surface
+x1 = np.linspace(-10, 10, 100)
+x2 = np.linspace(-10, 10, 100)
+X1, X2 = np.meshgrid(x1, x2)
+y_values = 1/(1 + np.exp(-(X1 + X2)))
+
+# Create a 3D surface plot for the sigmoid function
+fig = go.Figure(data=[go.Surface(z=y_values, x=X1[0], y=X2[:, 0])])
+
+# Update layout for better visualization
+fig.update_layout(
+  title="Sigmoid with two inputs",
+  scene=dict(
+    xaxis_title="X1",
+    yaxis_title="X2",
+    zaxis_title="\u03C3(X1, X2)"
+  ),
+  width=800,
+  height=600
+)
+
+# Reduce tick label size
+fig.update_layout(
+    scene=dict(
+        xaxis=dict(tickfont=dict(size=14)),
+        yaxis=dict(tickfont=dict(size=14)),
+        zaxis=dict(tickfont=dict(size=14))
+    )
+)
+
+fig.show()
+```
+
+</details>
 
 ```python
 import plotly.graph_objects as go
@@ -299,22 +307,25 @@ fig.show()
 
 Below, we fit a logistic regression model to our data. You do not need to worry about what's going on "under the hood" for now. Just notice how similar the logistic regression model is to our graph of averages.
 
-`> **dropdown — Click to see the code**
-> ```python
-> #| fig-alt: The graph of averages curve is extremely similar to the logistic regression model.
-> # We'll discuss the `LogisticRegression` class next time
-> xs = np.linspace(-0.3, 0.3)
->
-> logistic_model = lm.LogisticRegression(C=20)
-> logistic_model.fit(X, Y);
-> predicted_prob = logistic_model.predict_proba(xs[:, np.newaxis])[:, 1]
->
-> sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", alpha=0.5, hue="WON", legend=False)
-> plt.plot(xs, predicted_prob, c="k", lw=3, label="Logistic regression model")
-> plt.plot(win_rates_by_bin.index, win_rates_by_bin, lw=2, c="tab:red", label="Graph of averages")
-> plt.legend(loc="upper left")
-> plt.gca().invert_yaxis();
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+# We'll discuss the `LogisticRegression` class next time
+xs = np.linspace(-0.3, 0.3)
+
+logistic_model = lm.LogisticRegression(C=20)
+logistic_model.fit(X, Y);
+predicted_prob = logistic_model.predict_proba(xs[:, np.newaxis])[:, 1]
+
+sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", alpha=0.5, hue="WON", legend=False)
+plt.plot(xs, predicted_prob, c="k", lw=3, label="Logistic regression model")
+plt.plot(win_rates_by_bin.index, win_rates_by_bin, lw=2, c="tab:red", label="Graph of averages")
+plt.legend(loc="upper left")
+plt.gca().invert_yaxis();
+```
+
+</details>
 
 ```python
 # We'll discuss the `LogisticRegression` class next time
@@ -349,37 +360,46 @@ Our main takeaway from this section is that we can:
 
 Indeed, the estimated probability that the response is 1 given the features $x$, is equal to the logistic function $\sigma()$ at the value $x^{\top}\theta$:
 
-\begin{align}
+$$
+\begin{aligned}
 \hat{P}_{\theta}(Y = 1 | x) = \frac{1}{1 + e^{-x^{\top}\theta}}
-\end{align}
+\end{aligned}
+$$
 
 More commonly, the logistic regression model is written as:
 
-\begin{align}
+$$
+\begin{aligned}
 \hat{P}_{\theta}(Y = 1 | x) = \sigma(x^{\top}\theta)
-\end{align}
-
+\end{aligned}
+$$
 
 > **tip — Example Calculation**
 > Suppose we want to predict the probability that a team wins a game, given `"GOAL_DIFF"` (first feature) and the **number of free throws** (second feature). Let's say we fit a logistic regression model (with no intercept) using the training data and estimate the optimal parameters. Now we want to predict the probability that a new team with a `"GOAL_DIFF"` of 15 and 1 free throw per game will win their game.
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \hat{\theta}^{\top} &= \begin{matrix}[0.1 & -0.5]\end{matrix}
 > \\x^{\top} &= \begin{matrix}[15 & 1]\end{matrix}
-> \end{align}
+> \end{aligned}
+> $$
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \hat{P}_{\hat{\theta}}(Y = 1 | x) = \sigma(x^{\top}\hat{\theta}) = \sigma(0.1 \cdot 15 + (-0.5) \cdot 1) = \sigma(1) = \frac{1}{1+e^{-1}} \approx 0.7311
-> \end{align}
+> \end{aligned}
+> $$
 >
 > We see that the response is more likely to be 1 than 0, indicating that a reasonable prediction is $\hat{y} = 1$. We'll dive deeper into this later.
 
 > **tip — Properties of the Logistic Model**
 > Consider a logistic regression model with one feature and an intercept term:
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > p = P(Y = 1 | x) = \frac{1}{1+e^{-(\theta_0 + \theta_1 x)}}
-> \end{align}
+> \end{aligned}
+> $$
 >
 > Properties:
 >
@@ -408,7 +428,7 @@ Recall that in simple linear regression ($y = \theta_0 + \theta_1 x$), we interp
 However, in logistic regression, the change in the predicted outcome is not constant for every one-unit increase in $x$ since the sigmoid function is non-linear (not a straight line). To make interpretation a little easier, we can isolate the linear combination $\theta_0 + \theta_1$ using some algebra:
 
 $$
-\begin{align*}
+\begin{aligned}
 P(Y=1 \mid x) \quad &= \quad \frac{1}{1+e^{-(\theta_0 + \theta_1 x)}} \\
 \\
 1+e^{-(\theta_0 + \theta_1 x)} \quad &= \quad \frac{1}{P(Y=1 \mid x)} \\
@@ -420,7 +440,7 @@ e^{-(\theta_0 + \theta_1 x)} \quad &= \quad \frac{1 - P(Y=1 \mid x)}{P(Y=1 \mid 
 e^{\theta_0 + \theta_1 x} \quad &= \quad \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \\
 \\
 \theta_0 + \theta_1 x \quad &= \quad \log \left( \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \right) 
-\end{align*}
+\end{aligned}
 $$
 
 We have just derived that as $x$ increases by one, $\log \left( \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \right)$ increases by $\theta_1$. Does this really have a meaningful interpretation?
@@ -442,12 +462,9 @@ To summarize, probability is a **non-linear** function of the features because $
 ## Decision Boundaries
 In logistic regression, we model the *probability* that a datapoint belongs to Class 1. 
 
-> **image — images/log_reg_summary.png**
-> :alt: Overview of classification which takes in numeric features and ultimately outputs a class.
-> :width: 800
+![Overview of classification which takes in numeric features and ultimately outputs a class.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/log_reg_summary.png)
 
 In this lecture, we developed the logistic regression model to predict that probability, but the model itself does not classify whether a prediction is Class 0 or Class 1.
-
 
 $$
 p = \hat{P}_\theta(Y=1 | x) = \frac{1}{1 + e^{-x^{\top}\theta}}
@@ -482,26 +499,20 @@ is our **linear decision boundary** for classification given a threshold of 0.5.
 
 For a model with 2 features, the decision boundary is a line in terms of its features. To make it easier to visualize, we've included an example of a 1-dimensional and a 2-dimensional decision boundary below. Notice how the decision boundary predicted by our logistic regression model perfectly separates the points into two classes. Here the color is the *predicted* class, rather than the true class.
 
-> **image — images/decision_boundary.png**
-> :alt: Illustration of how to use the decision boundary in 1D and 2D.
-> :width: 800
+![Illustration of how to use the decision boundary in 1D and 2D.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/decision_boundary.png)
 
 In real life, however, that is often not the case, and we often see some overlap between points of different classes across the decision boundary. The *true* classes of the 2D data are shown below: 
 
-> **image — images/decision_boundary_true.png**
-> :alt: A decision boundary is shown in addition to all the true values of the datapoints. Some datapoints are not correctly classified by the decision boundary.
-> :width: 400
+![A decision boundary is shown in addition to all the true values of the datapoints. Some datapoints are not correctly classified by the decision boundary.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/decision_boundary_true.png)
 
 As you can see, the decision boundary predicted by our logistic regression does not perfectly separate the two classes. There's a “muddled” region near the decision boundary where our classifier predicts the wrong class. What would the data have to look like for the classifier to make perfect predictions?
-
 
 ## Summary: Making Predictions With Logistic Regression
 
 Now, we can put this all together into a prediction pipeline for logistic regression:
 
-> **image — images/log_reg_pipeline.png**
-> :alt: Pipeline diagram for Logistic Regression. You start with a feature vector and a coefficient vector; then, you take their inner product, which corresponds to log-odds; then, you apply the sigmoid function to the inner product, in order to obtain a predicted probability; and finally, you apply your decision rule. Full explanation below.
-> :width: 800
+![Pipeline diagram for Logistic Regression. You start with a feature vector and a coefficient vector; then, you take their inner product, which corresponds to log-odds; then, you apply the sigmoid function to the inner product, in order to obtain a predicted probability; and finally, you apply your decision rule. Full explanation below.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/log_reg_pipeline.png)
+
  
 1. We start with a vector $x$ containing our features $x_1, \cdots, x_p$ and a vector $\theta$ containing our coefficients $\theta_0, \theta_1, \cdots, \theta_p$
  

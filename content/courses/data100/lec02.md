@@ -6,7 +6,7 @@
 
 我们继续学习表格数据抽象，讨论 `DataFrame` 和 `Index` 对象。
 
-## `DataFrame`s and Indices
+## `DataFrame` 与索引
 
 ### `DataFrame`
 
@@ -48,7 +48,7 @@ elections
 
 上面的代码将我们的 `DataFrame` 对象存储在变量 ````elections```` 中。经检查，我们的 ````elections```` `DataFrame` 有 182 行和 6 列（`Year`、`Candidate`、`Party`、`Popular Vote`、`Result`、 `%`）。每一行代表一个单一记录——在我们的示例中，是来自某一年份的总统候选人。每一列代表该记录的单一属性或特征。
 
-#### Using a List and Column Name(s)
+#### 使用列表与列名
 
 我们现在来探索创建包含我们自己数据的 `DataFrame`。
 
@@ -79,7 +79,7 @@ df_list
 1       2         two
 ```
 
-#### From a Dictionary
+#### 从字典创建
 
 创建 `DataFrame` 的第三种（也更常见）方式是使用字典。字典的键表示列名，字典的值表示列值。
 
@@ -115,7 +115,7 @@ df_dict
 1      Orange   3.99
 ```
 
-#### From a `Series`
+#### 从 `Series` 创建
 
 之前，我们解释了 `Series` 如何与 `DataFrame` 中的一列同义。因此，`DataFrame` 等同于一组 `Series`，它们共享相同的 `Index`。
 
@@ -168,7 +168,7 @@ r2       a2       b2
 r3       a3       b3
 ```
 
-### Indices
+### 索引
 
 在更技术化的笔记中，索引不必是整数，也不必是唯一的。例如，我们可以将 `elections` `DataFrame` 的索引设置为总统候选人的姓名。
 
@@ -238,17 +238,13 @@ RangeIndex(start=0, stop=187, step=1)
 
 在这里我们看到的是唯一的数值索引值。
 
-> **image — images/uniqueindex.png**
-> :alt: A table is shown. The index is highlighted counting up from 0 to 5.
-> :width: 400
+![A table is shown. The index is highlighted counting up from 0 to 5.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_1/images/uniqueindex.png)
 
 然而，这里索引值是不唯一的。
 
-> **image — images/non-uniqueindex.png**
-> :alt: Another table is shown. This time the index is labeled 'Year' and has values 2008, 2008, 2012, 2012, 2016, 2016.
-> :width: 400
+![Another table is shown. This time the index is labeled 'Year' and has values 2008, 2008, 2012, 2012, 2016, 2016.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_1/images/non-uniqueindex.png)
 
-## `DataFrame` Attributes: Index, Columns, and Shape
+## `DataFrame` 属性：Index、Columns 与 Shape
 
 另一方面，`DataFrame` 中的列名称几乎总是唯一的。回顾 `elections` 数据集，将两个名为 `"Candidate"` 的列放在一起是不合理的。有时，你需要提取这些不同的值，特别是行和列标签的列表。
 
@@ -290,7 +286,7 @@ elections.shape
 (187, 6)
 ```
 
-## Slicing in `DataFrame`s
+## `DataFrame` 中的切片
 
 现在我们已经更深入地了解了 `DataFrame`，让我们进一步探讨其功能。
 
@@ -306,12 +302,12 @@ elections.shape
 
 我们将使用 `DataFrame` 类 的四种主要方法来实现这一点：
 
-1. `.head` and `.tail`
+1. `.head` 与 `.tail`
 2. `.loc`
 3. `.iloc`
 4. `[]`
 
-### Extracting data with `.head` and `.tail`
+### 使用 `.head` 与 `.tail` 提取数据
 
 我们想要提取数据的最简单场景是我们只想选择 `DataFrame` 的前几行或后几行。
 
@@ -358,13 +354,11 @@ elections.tail(5)
 186  2024    Chase Oliver  Libertarian Party        650130   loss   0.418895
 ```
 
-### Label-based Extraction: Indexing with `.loc`
+### 基于标签的提取：使用 `.loc` 进行索引
 
 对于提取带有特定列或索引标签的数据的更复杂任务，我们可以使用 `.loc`。`.loc` 访问器允许我们指定我们希望提取的行和列的***标签***。**标签**（通常称为**索引**）是 `DataFrame` 最左侧的粗体文本，而**列标签**是 `DataFrame` 最顶端的列名。
 
-> **image — images/locgraphic.png**
-> :alt: A dataframe is shown with the column labels and row labels annotated.
-> :width: 800
+![A dataframe is shown with the column labels and row labels annotated.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_1/images/locgraphic.png)
 
 要使用 `.loc` 抓取数据，我们必须指定数据所在的位置行和列的标签。行标签是 `.loc` 函数的第一个参数；列标签是第二个参数。
 
@@ -503,7 +497,7 @@ elections.loc[[0, 1, 2, 3], :]
 3  43.796073  
 ```
 
-### Integer-based Extraction: Indexing with `.iloc`
+### 基于整数位置的提取：使用 `.iloc` 进行索引
 
 使用 `.iloc` 的切片与 `.loc` 类似。然而，`.iloc` 使用行和列的 *索引位置* 而不是标签（想想：**l**oc 使用标签；**i**loc 使用索引）。`.iloc` 函数的参数也类似——允许单个值、列表、索引以及它们的任何组合。
 
@@ -591,7 +585,7 @@ elections.iloc[:, 0:3]
 - `.loc` 执行基于**标签**的提取。
 - `.iloc` 执行基于整数的提取。
 
-### Context-dependent Extraction: Indexing with `[]`
+### 依赖上下文的提取：使用 `[]` 进行索引
 
 `[]` 选择运算符是最令人困惑的，但也是最常用的。它只接受一个参数，可以是以下之一：
 
@@ -601,7 +595,7 @@ elections.iloc[:, 0:3]
 
 也就是说，`[]` 是*上下文相关的*。让我们看一些例子。
 
-#### A slice of row numbers
+#### 行号切片
 
 假设我们想要 `elections` `DataFrame` 的前四行。
 
@@ -623,7 +617,7 @@ elections[0:4]
 3  43.796073  
 ```
 
-#### A list of column labels
+#### 列标签列表
 
 现在我们想要前四个列。
 
@@ -648,7 +642,7 @@ elections[["Year", "Candidate", "Party", "Popular vote"]]
 [187 rows x 4 columns]
 ```
 
-#### A single-column label
+#### 单个列标签
 
 最后，`[]` 允许我们只提取 `"Candidate"` 列。
 
@@ -673,7 +667,7 @@ Name: Candidate, Length: 187, dtype: object
 
 输出是一个 `Series`！在这一课程中，我们将非常熟悉 `[]`，特别是用于选择列。在实践中，`[]` 远比 `.loc` 更常用，尤其是因为它简洁得多。
 
-## Parting Note
+## 结语
 
 `pandas` 库非常庞大，包含许多有用的函数。这是一个指向其[文档](https://pandas.pydata.org/docs/)的链接。我们当然不期望你记住库的每一个方法，我们会为考试提供一个参考表。
 

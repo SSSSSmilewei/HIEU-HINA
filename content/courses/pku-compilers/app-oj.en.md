@@ -60,15 +60,15 @@ After filling it out, click the “Submit” button to submit the code to the sy
 
 The online judging platform's requirements for the compiler project, as well as the input and output formats, are exactly the same as those for local testing, namely:
 
-* Your compiler needs to support command-line arguments of the form `compiler 模式 输入文件 -o 输出文件`.
-* Different judging entry points will invoke your compiler with different `模式`:
+* Your compiler needs to support command-line arguments of the form `compiler <mode> <input-file> -o <output-file>`.
+* Different judging entry points will invoke your compiler with different `<mode>`:
   * **Generate Koopa IR from SysY**: `-koopa`.
   * **Generate RISC-V assembly from SysY**: `-riscv`.
   * **Performance testing**: `-perf`.
 
 **We strongly recommend that you submit to the online judge only after you are familiar with local testing**.
 
-For specific requirements on the project and input format, please refer to the [Preparing Your Compiler](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment?id=准备你的编译器) section in the documentation.
+For specific requirements on the project and input format, please refer to the [Preparing Your Compiler](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment?id=%E5%87%86%E5%A4%87%E4%BD%A0%E7%9A%84%E7%BC%96%E8%AF%91%E5%99%A8) section in the documentation.
 
 The toolchain versions on the judge machine and in the latest `compiler-dev` Docker image are kept consistent.
 
@@ -102,4 +102,4 @@ If your compiler is implemented very rigorously, you should be able to pass all 
 If you encounter this situation, we recommend that you:
 
 * Based on the test point names, test case names, and error details provided by the platform, infer where your compiler has gone wrong.
-* Refer to [Instructions for Using the Lab Environment](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment?id=使用其他测试用例), and use more test cases to ~torture~ debug your compiler.
+* Refer to [Instructions for Using the Lab Environment](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment?id=%E4%BD%BF%E7%94%A8%E5%85%B6%E4%BB%96%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B), and use more test cases to ~torture~ debug your compiler.

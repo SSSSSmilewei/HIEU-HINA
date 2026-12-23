@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Introduction to clustering
 > * Assessing the taxonomy of clustering approaches
@@ -24,7 +25,7 @@ In supervised learning, our goal is to create a function that maps inputs to out
 
 In **regression**, our output value is quantitative, and in **classification**, our output value is categorical.
 
-![ML taxonomy](https://ds100.org/course-notes/clustering/images/ml_taxonomy.png)
+![ML taxonomy](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/ml_taxonomy.png)
 
 ### Unsupervised Learning
 
@@ -44,7 +45,7 @@ Clustering can be used for image compression. Why? Digital images consume signif
 
 In the example below, notice that using more clusters will make the compressed image look more similar to the original image, while using fewer clusters will look more like a silhouette of the image. Finding a good balance can help resemble the original image while storing less information.
 
-![pishi compression gif where you can see as the number of clusters increases, the picture becomes clearer.](https://ds100.org/course-notes/clustering/images/pishi_compression.gif)
+![pishi compression gif where you can see as the number of clusters increases, the picture becomes clearer.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/pishi_compression.gif)
 
 Image compression can also be done using other techniques including transform-based, prediction-based, and deep learning-based methods.
 
@@ -56,7 +57,7 @@ In social network clustering, we identify groups (clusters or communities) of in
 * Understanding collaboration in organizations.
 * Optimizing targeted marketing strategies.
 
-![social network](https://ds100.org/course-notes/clustering/images/social_network.png) 
+![social network](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/social_network.png) 
 
 Shown above is a synthetic graph representing interactions in a karate club, where each Node represents a member of the club and each Edge is an interaction between members (or Nodes). Members can be clustered based on the people they interact the most with.
 
@@ -70,11 +71,11 @@ Clustering in climate science helps to *identify patterns* in large, complex dat
 
 In this example, we grouped regions based on average temperatures to understand climate zones.
 
-![A map of the world titled Global Average Temperature Clusters (Yearly)](https://ds100.org/course-notes/clustering/images/climate_clusters.png)
+![A map of the world titled Global Average Temperature Clusters (Yearly)](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/climate_clusters.png)
 
 ## Taxonomy of Clustering Approaches
 
-![In the taxonomy of clustering approaches, there are two main groups: one where you group data into nested clusters, and another where you identify a set of distinct clusters.](https://ds100.org/course-notes/clustering/images/taxonomy_new.png)
+![In the taxonomy of clustering approaches, there are two main groups: one where you group data into nested clusters, and another where you identify a set of distinct clusters.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/taxonomy_new.png)
 
 There are many types of clustering algorithms, and they all have strengths, inherent weaknesses, and different use cases. There are two main groups of clustering algorithms we will focus on: Hierarchical approaches to clustering, and Partitional approaches to clustering.
 
@@ -93,24 +94,23 @@ The most popular clustering approach is K-Means. The algorithm itself entails th
     
 Consider the following data with an arbitrary $k = 2$ and **randomly** placed "centers" denoted by the different colors (blue, orange):
 
-![Scatterplot showing two main clusters, one in the lower left corner and one towards the upper right. A yellow star is placed towards the right and in the middle of the y-axis. A blue star is placed towards the left and the top of the y-axis.](https://ds100.org/course-notes/clustering/images/init_cluster.png)
+![Scatterplot showing two main clusters, one in the lower left corner and one towards the upper right. A yellow star is placed towards the right and in the middle of the y-axis. A blue star is placed towards the left and the top of the y-axis.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/init_cluster.png)
 
 Now, we will follow the rest of the algorithm. First, let us color each point according to the **closest** center:
 
-![Now the datapoints are colored according to the closest center.](https://ds100.org/course-notes/clustering/images/cluster_class.png)
+![Now the datapoints are colored according to the closest center.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/cluster_class.png)
 
 Next, we will move the center for each color to the center of points with that color. Notice how the centers are generally well-centered amongst the data that shares its color.
 
-![The orange star has moved to the center of the upper right cluster. The blue star has moved towards the lower left cluster.](https://ds100.org/course-notes/clustering/images/cluster_iter1.png)
+![The orange star has moved to the center of the upper right cluster. The blue star has moved towards the lower left cluster.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/cluster_iter1.png)
 
 Assume this process (re-color and re-set centers) repeats for a few more iterations. We eventually reach this state.
 
-![Now the two stars are both in the center of the two different clusters.](https://ds100.org/course-notes/clustering/images/cluster_iter5.png)
+![Now the two stars are both in the center of the two different clusters.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/cluster_iter5.png)
 
 After this iteration, the center stays still and does not move at all. Thus, we have **converged**, and the clustering is complete!
 
 > **note**
->
 > **K-Means** is a completely different algorithm than **K-Nearest Neighbors**. K-means is used for *clustering*, where each point is assigned to one of $K$ clusters. On the other hand, K-Nearest Neighbors is used for *classification* (or, less often, regression), and the predicted value is typically the most common class among the $K$-nearest data points in the training set.
 >
 > One major difference between these two is that K-Nearest Neighbors is used for **supervised** learning, where we have labeled input and output pairs, and K-means is used for **unsupervised** learning, where we only have features, and no label that we're trying to predict.
@@ -121,11 +121,11 @@ After this iteration, the center stays still and does not move at all. Thus, we 
 
 Consider the following example where $K = 4$:
 
-![Illustration of four clusters. The red cluster is in the bottom left corner. The green cluster is in the center of the graph. Right next to the green cluster is the blue cluster, just to its right and up a little. To the up and right of the blue cluster is the orange cluster.](https://ds100.org/course-notes/clustering/images/four_cluster.png)
+![Illustration of four clusters. The red cluster is in the bottom left corner. The green cluster is in the center of the graph. Right next to the green cluster is the blue cluster, just to its right and up a little. To the up and right of the blue cluster is the orange cluster.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/four_cluster.png)
 
 Due to the randomness of where the $K$ centers initialize/start, you will get a different output/clustering every time you run K-Means. Consider three possible K-Means outputs; the algorithm has converged, and the colors denote the final cluster they are clustered as.
 
-![In the left two clusters, the ordering of the colors is different, but the clusters are roughly similar. On the right, one of the clusters is split between the lower left cluster and the upper right larger clustering.](https://ds100.org/course-notes/clustering/images/random_outputs.png)
+![In the left two clusters, the ordering of the colors is different, but the clusters are roughly similar. On the right, one of the clusters is split between the lower left cluster and the upper right larger clustering.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/random_outputs.png)
 
 Which clustering output is the best? To evaluate different clustering results, we need a loss function.
 
@@ -134,7 +134,7 @@ The two common loss functions are:
 * **Inertia**: Sum of squared distances from each data point to its center.
 * **Distortion**: Weighted sum of squared distances from each data point to its center.
 
-![Graph showing inertia and distortion.](https://ds100.org/course-notes/clustering/images/inertia_distortion.png)
+![Graph showing inertia and distortion.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/inertia_distortion.png)
 
 In the example above: 
 
@@ -146,8 +146,6 @@ Switching back to the four-cluster example at the beginning of this section, `ra
 ### Overfitting in K-Means
 
 > **note — As an exercise, consider, what is the inertia of K-Means when k = the # of data points?**
-> :class:dropdown
->
 > Zero! In this case, each of the k centers would be placed exactly on top of one of the data points. Then, we would reach convergence on the first iteration.
 >
 > Notice then that choosing k = n will always minimize inertia, but a clustering where each point is its own cluster is not very useful. This is the unsupervised analog of fitting a very high degree polynomial to our data in OLS. We are overfitting! Later on in this lecture note we will discuss how to choose K to avoid this problem. For now, we will focus on a more constrained problem: For a **fixed** value of K, how can we find **globally** optimal clusters?
@@ -173,7 +171,7 @@ No better algorithm has been found for solving the problem of minimizing inertia
 
 Consider the following results of two K-Means clustering outputs:
 
-![Two clustering results are shown. On the left, each blob is completely separated by color. On the right, one datapoint in the otherwise orange blob is colored blue.](https://ds100.org/course-notes/clustering/images/clustering_comparison.png)
+![Two clustering results are shown. On the left, each blob is completely separated by color. On the right, one datapoint in the otherwise orange blob is colored blue.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/clustering_comparison.png)
 
 Which clustering result do you like better? K-Means likes the one on the right better because it has lower inertia (the sum of squared distances from each data point to its center), but this raises some questions:
 
@@ -184,7 +182,7 @@ Which clustering result do you like better? K-Means likes the one on the right b
 
 Now, let us consider hierarchical agglomerative clustering.
 
-![Taxonomy of clustering.](https://ds100.org/course-notes/clustering/images/hierarchical_approach.png)
+![Taxonomy of clustering.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/hierarchical_approach.png)
 
 Now, let us introduce Hierarchical Agglomerative Clustering! We start with every data point in a separate cluster, and we'll keep merging the most similar pairs of data points/clusters until we have one big cluster left. This is called a **bottom-up** or **agglomerative method**.
 
@@ -196,37 +194,37 @@ There are various ways to decide the order of combining clusters called **Linkag
 
 The linkage criterion decides how we measure the "distance" between two clusters. Regardless of the criterion we choose, the aim is to combine the two clusters that have the minimum "distance" between them, with the distance computed as per that criterion. In the case of complete linkage, for example, that means picking the two clusters that minimize the maximum distance between a point in the first cluster and a point in the second.
 
-![Two illustrations. On the left is a single link example and on the right is a complete link example.](https://ds100.org/course-notes/clustering/images/linkage.png)
+![Two illustrations. On the left is a single link example and on the right is a complete link example.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/linkage.png)
 
 When the algorithm starts, every data point is in its own cluster. In the plot below, there are 12 data points, so the algorithm starts with 12 clusters. As the clustering begins, it assesses which clusters are the closest together. 
 
-![Each datapoint is labeled as its own cluster.](https://ds100.org/course-notes/clustering/images/agg1.png)
+![Each datapoint is labeled as its own cluster.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/agg1.png)
 
 The closest clusters are 10 and 11, so they are merged together.
 
-![The distance between the three sets of two datapoints that are clearly the closest together are measured and annotated. Points 10 and 11 are closest together.](https://ds100.org/course-notes/clustering/images/hier_cluster1.png)
+![The distance between the three sets of two datapoints that are clearly the closest together are measured and annotated. Points 10 and 11 are closest together.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/hier_cluster1.png)
 
 Next, points 0 and 4 are merged together because they are closest.
 
-![Again, the distance bteween the three sets of two datapoints that are clearly the closest together are measured and annotated. This time, 0 and 4 are closest together and merged.](https://ds100.org/course-notes/clustering/images/hier_cluster2.png)
+![Again, the distance bteween the three sets of two datapoints that are clearly the closest together are measured and annotated. This time, 0 and 4 are closest together and merged.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/hier_cluster2.png)
 
 At this point, we have 10 clusters: 8 with a single point (clusters 1, 2, 3, 4, 5, 6, 7, 8, and 9) and 2 with 2 points (clusters 0 and 10). The next two closest points are 1 and 5, so we merge them.
 
-![At iteration 3, points 1 and 5 are merged.](https://ds100.org/course-notes/clustering/images/hier_cluster3.png)
+![At iteration 3, points 1 and 5 are merged.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/hier_cluster3.png)
 
 Although clusters 0 and 3 are not the closest, let us consider if we were trying to merge them. A tricky question arises: what is the "distance" between clusters 0 and 3? We can use the **Complete-Link** approach that uses the **max** distance among all pairs of points between groups to decide which group has smaller "distance". In this case, the distance between clusters 0 and 3 would be the distance from the bottom 0 point to the 3 point.
 
-![Hierarchical clustering shown at iteration 4.](https://ds100.org/course-notes/clustering/images/hier_cluster4.png)
+![Hierarchical clustering shown at iteration 4.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/hier_cluster4.png)
 
 Let us assume the algorithm runs a little longer, and we have reached the following state. Clusters 0 and 7 are up next, but why? The **max line between any member of 0 and 6** is longer than the **max line between any member of 0 and 7**.
 
-![Hierarchical clustering shown at iteration 8.](https://ds100.org/course-notes/clustering/images/hier_cluster8.png)
+![Hierarchical clustering shown at iteration 8.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/hier_cluster8.png)
 
 Thus, 0 and 7 are merged into 0 as they are closer under the complete linkage criterion.
 
 After more iterations, we finally converge to the plot on the left. There are two clusters (0, 1), and the agglomerative algorithm has converged.
 
-![Result of hierarchical aggregation.](https://ds100.org/course-notes/clustering/images/agg6.png) 
+![Result of hierarchical aggregation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/agg6.png) 
 
 Notice that on the full dataset, our agglomerative clustering algorithm achieves the more “correct” output.
 
@@ -234,9 +232,9 @@ Notice that on the full dataset, our agglomerative clustering algorithm achieves
 
 Agglomerative clustering is one form of "hierarchical clustering." It is interpretable because we can keep track of when two clusters got merged (each cluster is a tree), and we can visualize the merging hierarchy, resulting in a "dendrogram." Won't discuss this in detail for this course, but you might see these in the wild. Here are some examples:
 
-![Hierarchical clustering dendrogram example 1.](https://ds100.org/course-notes/clustering/images/dendro_1.png)
+![Hierarchical clustering dendrogram example 1.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/dendro_1.png)
 
-![Hierarchical clustering dendrogram example 2](https://ds100.org/course-notes/clustering/images/dendro_2.png)
+![Hierarchical clustering dendrogram example 2](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/dendro_2.png)
 
 ## Choosing a Clustering Algorithm
 
@@ -248,19 +246,19 @@ On the other hand, hierarchical clustering can reveal more complex and potential
 
 Examples of different clustering algorithms on various datasets, along with their runtimes, are shown below.
 
-![A grid comparing five clustering algorithms (K-means, three agglomerative methods, and DBSCAN) on six datasets. Each panel shows colored points for clusters, with a small label indicating runtime in seconds. K-means is fastest but struggles with curved shapes. Agglomerative methods are slower and vary in performance. DBSCAN is fast, handles curved shapes well, and marks some points as noise.](https://ds100.org/course-notes/clustering/images/Clustering_Algorithm_Comparison.png)
+![A grid comparing five clustering algorithms (K-means, three agglomerative methods, and DBSCAN) on six datasets. Each panel shows colored points for clusters, with a small label indicating runtime in seconds. K-means is fastest but struggles with curved shapes. Agglomerative methods are slower and vary in performance. DBSCAN is fast, handles curved shapes well, and marks some points as noise.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/Clustering_Algorithm_Comparison.png)
 
 ## Picking K
 
 The algorithms we’ve discussed require us to pick a $K$ before we start. But how do we pick $K$? Often, the best $K$ is subjective. For example, consider the state plot below. 
 
-![Scatterplot of the states with pc1 on the x-axis and pc2 on the y-axis](https://ds100.org/course-notes/clustering/images/states.png)
+![Scatterplot of the states with pc1 on the x-axis and pc2 on the y-axis](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/states.png)
 
 ### Elbow Method
 
 How many clusters are there here? For K-Means, one approach to determine this is to plot inertia versus many different $K$ values. We'd pick the $K$ in the **elbow**, where we get diminishing returns afterward. Note that data often lacks an elbow, so this method is not foolproof. Here, we would likely select $K = 2$ or $K = 3$.
 
-![Plot titled the Elbow Method using Inertia with values of K on the x-axis and the inertia on the y-axis. A line graph is shown quickly decreasing and plateauing around x = 3 or 4.](https://ds100.org/course-notes/clustering/images/elbow.png)
+![Plot titled the Elbow Method using Inertia with values of K on the x-axis and the inertia on the y-axis. A line graph is shown quickly decreasing and plateauing around x = 3 or 4.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/elbow.png)
 
 ### Using a Dendrogram to Pick K
 
@@ -268,7 +266,7 @@ For agglomerative clustering, one approach to pick K is to use a dendrogram.
 
 The agglomerative clustering algorithm starts with the individual data points at the bottom. When two clusters are merged, they are bridged in the dendrogram. The y-axis reports the distance (according to our chosen linkage criterion) between points/clusters when they are merged.
 
-![This dendrogram shows diminishing returns beyond four clusters.](https://ds100.org/course-notes/clustering/images/dendrogram_picking_k.png)
+![This dendrogram shows diminishing returns beyond four clusters.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/dendrogram_picking_k.png)
 
 In order to choose K, we can cut the dendrogram just before the first "big" gap between the horizontal lines. This gap indicates a *significant jump in distance* and suggests that merging clusters beyond this point combines dissimilar groups.
 
@@ -281,7 +279,7 @@ In this example, the horizontal line crosses four vertical lines, so the optimal
 To evaluate how “well-clustered” a specific data point is, we can use the **silhouette score**, also termed the **silhouette width**.
 A high silhouette score indicates that a point is *near* the other points in its cluster and *far* from points not in its cluster; a low score means that it's *far* from the other points in its cluster and *near* points in other clusters.
 
-![The samme clustering scatterplot is shown again with a high score point and a low score point annotated.](https://ds100.org/course-notes/clustering/images/high_low.png) 
+![The samme clustering scatterplot is shown again with a high score point and a low score point annotated.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/high_low.png) 
 
 For a data point $X$, score $S$ is:
 $$S =\frac{B - A}{\max(A, B)}$$
@@ -315,17 +313,17 @@ We discussed using the elbow method to pick a k with inertia, but let's also dis
 
 We can plot the **silhouette scores** for all of our datapoints. The x-axis represents the silhouette coefficient value or silhouette score. The y-axis tells us which cluster label the points belong to, as well as the number of points within a particular cluster. Points with large silhouette scores are deeply embedded in their cluster; the red dotted line shows the average. Below, we plot the silhouette score for our plot with $K=2$. 
 
-![The same clustering scatterplot with two clusters is shown again with a high score point and a low score point annotated.](https://ds100.org/course-notes/clustering/images/high_low.png)
+![The same clustering scatterplot with two clusters is shown again with a high score point and a low score point annotated.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/high_low.png)
 
-![The silhouette plot for the two clusters.](https://ds100.org/course-notes/clustering/images/silhouette_1.png)
+![The silhouette plot for the two clusters.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/silhouette_1.png)
 
 Similarly, we can plot the silhouette score for the same dataset but with $K=3$:
 
 <p float="left">
 
-![The same scatterplot is shown with three clusters colored in.](https://ds100.org/course-notes/clustering/images/cluster_3.png)
+![The same scatterplot is shown with three clusters colored in.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/cluster_3.png)
 
-![The silhouette plot for the three clusters.](https://ds100.org/course-notes/clustering/images/silhouette_2.png)
+![The silhouette plot for the three clusters.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/clustering/images/silhouette_2.png)
 
 The average silhouette score is lower with 3 clusters, so $K=2$ is a better choice. This aligns with our visual intuition as well.
 

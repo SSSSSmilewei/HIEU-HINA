@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Perform advanced aggregation using `.groupby()`
 > * Use the `pd.pivot_table` method to construct a pivot table
@@ -10,8 +11,10 @@ We will introduce the concept of aggregating data – we will familiarize oursel
 
 First, let's load `babynames` dataset.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 # This code pulls census data and loads it into a DataFrame
 # We won't cover it explicitly in this class, but you are welcome to explore it on your own
 import pandas as pd
@@ -35,7 +38,8 @@ with zf.open(ca_name) as fh:
 
 babynames.head()
 ```
-````
+
+</details>
 
 ```python
 # This code pulls census data and loads it into a DataFrame
@@ -89,9 +93,7 @@ What does this strange output mean? Calling `.groupby` [(documentation)](https:/
 
 The diagram below shows a simplified view of `babynames` to help illustrate this idea.
 
-> **image — images/gb.png**
-> :alt: Example of how a dataframe is conceptually transformed by group by.
-> :width: 600
+![Example of how a dataframe is conceptually transformed by group by.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/gb.png)
 
 We can't work with a `GroupBy` object directly – that is why you saw that strange output earlier rather than a standard view of a `DataFrame`. To actually manipulate values within these groups/sub-`DataFrame`s, we'll need to call an *aggregation method*. This is a method that tells `pandas` how to aggregate the values within the `GroupBy` object. Once the aggregation is applied, `pandas` will return a normal (now grouped) `DataFrame`.
 
@@ -113,9 +115,7 @@ Year
 
 We can relate this back to the diagram we used above. Remember that the diagram uses a simplified version of `babynames`, which is why we see smaller values for the summed counts.
 
-> **image — images/agg.png**
-> :alt: Example of how a dataframe is conceptually transformed by group by and an aggregation.
-> :width: 600
+![Example of how a dataframe is conceptually transformed by group by and an aggregation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/agg.png)
 
 Calling `.agg` has condensed each subframe (i.e. group/sub-`DataFrame`) back into a single row. This gives us our final output: a `DataFrame` that is now indexed by `"Year"`, with a single row for each unique year in the original `babynames` DataFrame.
 
@@ -168,7 +168,6 @@ There are many different aggregations that can be applied to the grouped data. T
 
 * Take in a `Series` of data (a single column of the grouped subframe).
 * Return a single value that aggregates this `Series`.
-
 
 ### Aggregation Functions
 
@@ -258,9 +257,7 @@ If we form groups for each name in the dataset, `"First Letter"` will be the sam
 
 We can use a dictionary to apply different aggregation functions to each column during grouping.
 
-> **image — images/first.png**
-> :alt: Example of how a dataframe is conceptually transformed by group by and the function first().
-> :width: 500
+![Example of how a dataframe is conceptually transformed by group by and the function first().](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/first.png)
 
 ```python
 babynames_new.groupby("Name").agg({"First Letter":"first", "Year":"max"}).head()
@@ -280,15 +277,18 @@ Aadhini            A  2022
 
 Let's use `.agg` to find the total number of babies born in each year. Recall that using `.agg` with `.groupby()` follows the format: `df.groupby(column_name).agg(aggregation_function)`. The line of code below gives us the total number of babies born in each year.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 babynames.groupby("Year")[["Count"]].agg(sum).head(5)
 # Alternative 1
 # babynames.groupby("Year")[["Count"]].sum()
 # Alternative 2
 # babynames.groupby("Year").sum(numeric_only=True)
 ```
-````
+
+</details>
 
 ```python
 babynames.groupby("Year")[["Count"]].agg("sum").head(5)
@@ -310,19 +310,20 @@ Year
 
 Here's an illustration of the process: 
 
-> **image — images/aggregation.png**
-> :alt: Conceptual illustration of how a dataframe is transformed by groupby and aggregation.
-> :width: 600
+![Conceptual illustration of how a dataframe is transformed by groupby and aggregation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/aggregation.png)
 
 Plotting the `DataFrame` we obtain tells an interesting story.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 import plotly.express as px
 puzzle2 = babynames.groupby("Year")[["Count"]].agg("sum")
 px.line(puzzle2, y = "Count")
 ```
-````
+
+</details>
 
 ```python
 import plotly.express as px
@@ -342,9 +343,7 @@ For some arbitrary `DataFrame` `df` below, the code `df.groupby("year").agg(sum)
 - **Applies** the `sum` function to each column of each sub-`DataFrame`.
 - **Combines** the results of `sum` into a single `DataFrame`, indexed by `year`.
 
-> **image — images/groupby_demo.png**
-> :alt: Demonstration of what happens when groupby and aggregation is applied to a dataframe.
-> :width: 600
+![Demonstration of what happens when groupby and aggregation is applied to a dataframe.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/groupby_demo.png)
 
 ### Revisiting the `.agg()` Function
 
@@ -405,9 +404,7 @@ This is the "**`pandas`**-ification" of logic you saw in Data 8. Much of the log
 
 Note that you must be careful with which columns you apply the `.agg()` function to. If we were to apply our function to the table as a whole by doing `f_babynames.groupby("Name").agg(ratio_to_peak)`, executing our `.agg()` call would result in a `TypeError`.
 
-> **image — images/error.png**
-> :alt: Screenshot of what a TypeError message looks like.
-> :width: 600
+![Screenshot of what a TypeError message looks like.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/error.png)
 
 We can avoid this issue (and prevent unintentional loss of data) by explicitly selecting column(s) we want to apply our aggregation function to **BEFORE** calling `.agg()`, 
 
@@ -459,12 +456,15 @@ Susan    1.0   0.003305
 
 To visualize the above `DataFrame`, let's look at the line plot below:
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 import plotly.express as px
 px.line(f_babynames[f_babynames["Name"] == "Debra"], x = "Year", y = "Count")
 ```
-````
+
+</details>
 
 ```python
 import plotly.express as px
@@ -485,13 +485,16 @@ px.line(
 
 As a quick exercise, consider what code would compute the total number of babies with each name. 
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 babynames.groupby("Name")[["Count"]].agg("sum").head()
 # alternative solution: 
 # babynames.groupby("Name")[["Count"]].sum()
 ```
-````
+
+</details>
 
 ```python
 babynames.groupby("Name")[["Count"]].agg("sum").head()
@@ -511,18 +514,20 @@ Aadhini      6
 
 ## `.groupby()`, Continued
 
-
 We'll work with the `elections` `DataFrame` again.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 import pandas as pd
 import numpy as np
 
 elections = pd.read_csv("data/elections.csv")
 elections.head(5)
 ```
-````
+
+</details>
 
 ```python
 import pandas as pd
@@ -686,9 +691,7 @@ Another common use for `GroupBy` objects is to filter data by group.
 
 In other words, sub-`DataFrame`s that correspond to `True` are returned in the final result, whereas those with a `False` value are not. Importantly, `groupby.filter` is different from `groupby.agg` in that an *entire* sub-`DataFrame` is returned in the final `DataFrame`, not just a single row. As a result, `groupby.filter` preserves the original indices and the column we grouped on does **NOT** become the index!
 
-> **image — images/filter_demo.png**
-> :alt: Groupby demonstration that shows the original indices are preserved.
-> :width: 600
+![Groupby demonstration that shows the original indices are preserved.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/filter_demo.png)
 
 `sf` refers to subframe or sub-`DataFrame` which are the "mini", grouped sub-`DataFrame`s.
 
@@ -828,14 +831,11 @@ Democratic-Republican  1824     Andrew Jackson        151271   loss  57.210122
 
 Here's an illustration of the process:
 
-> **image — images/puzzle_demo.png**
-> :alt: In this demo, a dataframe first is sorted, then grouped, and the first item of each group is chosen (ultimately yielding the largest values per group).
-> :width: 600
+![In this demo, a dataframe first is sorted, then grouped, and the first item of each group is chosen (ultimately yielding the largest values per group).](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/puzzle_demo.png)
 
 Notice how our code correctly determines that Lyndon Johnson from the Democratic Party has the highest voter `%`.
 
 More generally, `lambda` functions are used to design custom aggregation functions that aren't pre-defined by Python. The input parameter `x` to the `lambda` function is a `GroupBy` object. Therefore, it should make sense why `lambda x : x.iloc[0]` selects the first row in each groupby object.
-
 
 In fact, there's a few different ways to approach this problem. Each approach has different tradeoffs in terms of readability, performance, memory consumption, complexity, etc. We've given a few examples below. 
 
@@ -922,9 +922,7 @@ Another strategy to aggregate across two columns is to create a pivot table. You
 
 Here's an illustration of the process: 
 
-> **image — images/pivot.png**
-> :alt: Another illustration of how group by works.
-> :width:600
+![Another illustration of how group by works.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/pivot.png)
 
 The best way to understand pivot tables is to see one in action. Let's return to our original goal of summing the total number of names associated with each combination of year and sex. We'll call the `pandas` `.pivot_table` [documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.pivot_table.html) method to create a new table.
 
@@ -1086,7 +1084,6 @@ Let's take a closer look at the parameters:
 
 * `left` and `right` parameters are used to specify the `DataFrame`s to be joined.
 * `left_on` and `right_on` parameters are assigned to the string names of the columns to be used when performing the join. These two `on` parameters tell `pandas` what values should act as pairing keys to determine which rows to merge across the `DataFrame`s. We'll talk more about this idea of a pairing key next lecture.
-
 
 ## Parting Note
 

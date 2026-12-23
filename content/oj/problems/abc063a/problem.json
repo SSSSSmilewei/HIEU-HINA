@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given two integers A and B as the input. Output the value of $A + B$.\n\nHowever, if $A + B$ is 10 or greater, output `error` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nIf $A + B$ is 10 or greater, print the string `error` ($case-sensitive)$; otherwise, print the value of $A + B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6 3\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n6 4\n\nOutput:\nerror\n```\n\n### Note\n\n### Constraints\n\n* A and B are integers.\n* 1 ≤ A, B ≤ 9\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "You are given two integers A and B as the input. Output the value of $A + B$.\n\nHowever, if $A + B$ is 10 or greater, output `error` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nIf $A + B$ is 10 or greater, print the string `error` ($case-sensitive)$; otherwise, print the value of $A + B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6 3\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n6 4\n\nOutput:\nerror\n```\n\n### Note\n\n### Constraints\n\n* A and B are integers.\n* 1 ≤ A, B ≤ 9\n",
+  "rating": 500
 }

@@ -575,6 +575,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given three strings A, B and C. Check whether they form a word chain.\n\nMore formally, determine whether both of the following are true:\n\n* The last character in A and the initial character in B are the same.\n* The last character in B and the initial character in C are the same.\n\nIf both are true, print `YES`. Otherwise, print `NO`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nPrint `YES` or `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nrng gorilla apple\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\nyakiniku unagi sushi\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\na a a\n\nOutput:\nYES\n```\n\n**Example 4**\n\n```text\nInput:\naaaaaaaaab aaaaaaaaaa aaaaaaaaab\n\nOutput:\nNO\n```\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "You are given three strings A, B and C. Check whether they form a word chain.\n\nMore formally, determine whether both of the following are true:\n\n* The last character in A and the initial character in B are the same.\n* The last character in B and the initial character in C are the same.\n\nIf both are true, print `YES`. Otherwise, print `NO`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nPrint `YES` or `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nrng gorilla apple\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\nyakiniku unagi sushi\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\na a a\n\nOutput:\nYES\n```\n\n**Example 4**\n\n```text\nInput:\naaaaaaaaab aaaaaaaaaa aaaaaaaaab\n\nOutput:\nNO\n```\n",
+  "rating": 600
 }

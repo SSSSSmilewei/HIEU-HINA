@@ -129,6 +129,8 @@ export interface BankProblem {
   id: string;
   title: string;
   difficulty?: Difficulty;
+  /** 难度分（CF 官方 rating 或 AtCoder 换算等效分），用于同档精细排序 */
+  rating?: number;
   tags: string[];
   languages: string[];
   /** 考试题：不在题库列表里显示 */
@@ -151,13 +153,19 @@ export function formatRate(r: number | null): string {
   return r === null ? "—" : `${Math.round(r * 100)}%`;
 }
 
-/** 排序：默认保持原序（题库按题号、题单按题单顺序）；难度从简单到困难、没有难度档的排最后；
+/** 排序：默认保持原序（题库按题号、题单按题单顺序）；难度从简单到困难、同档内按 rating 升序（无 rating 排同档后）、没有难度档的排最后；
  *  通过率从高到低、没人提交过的排最后（两组都保持原有相对顺序，即稳定排序）。 */
 export function sortProblems(list: readonly BankProblem[], sort: BankSort, stats: ReadonlyMap<string, ProblemStat>): BankProblem[] {
   if (sort === "default") return [...list];
   const rank = { easy: 0, medium: 1, hard: 2 } as const;
   const out = [...list];
-  if (sort === "difficulty") out.sort((a, b) => (a.difficulty ? rank[a.difficulty] : 9) - (b.difficulty ? rank[b.difficulty] : 9) || a.id.localeCompare(b.id));
+  if (sort === "difficulty")
+    out.sort(
+      (a, b) =>
+        (a.difficulty ? rank[a.difficulty] : 9) - (b.difficulty ? rank[b.difficulty] : 9) ||
+        (a.rating ?? 9999) - (b.rating ?? 9999) ||
+        a.id.localeCompare(b.id),
+    );
   else {
     const noStat = (p: BankProblem) => (stats.get(p.id)?.tried ? 0 : 1);
     out.sort((a, b) => noStat(a) - noStat(b) || (passRate(stats.get(b.id)) ?? -1) - (passRate(stats.get(a.id)) ?? -1) || a.id.localeCompare(b.id));

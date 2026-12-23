@@ -9,7 +9,7 @@
 - Three main threads: **virtualization** (processes, address spaces, system calls, linking and loading), **concurrency** (mutual exclusion, synchronization, concurrency bugs, parallel algorithms), and **persistence** (device drivers, file systems, databases, and crash consistency).
 - Nine MiniLabs run through the semester; the Spring 2026 edition adds perspectives on Agentic AI and data centers (the journey of one token).
 
-This course site follows the **Spring 2026 semester**: 30 official recorded lectures (Bilibili, one video per lecture), the jyywiki lecture notes, and 9 MiniLabs. Six of the MiniLabs have been adapted by the HIANA Association into **in-site judged versions** — write C directly in the browser, submit, and see per-case verdicts.
+This course site follows the **Spring 2026 semester**: 30 official recorded lectures (Bilibili, one video per lecture), the jyywiki lecture notes, and 9 MiniLabs. Seven of the MiniLabs (M1/M2/M3/M4/M5/M8/M9) have been adapted by the HIANA Association into **in-site judged versions** (together with the Lecture 17 concurrency model-checker bonus problem, 8 OJ packages and 9 problems in total) — write C directly in the browser, submit, and see per-case verdicts.
 
 ## Study Order and Pace
 
@@ -24,7 +24,7 @@ For each lecture: watch the Bilibili video first (the primary source), then read
 
 ## In-Site Assignments and Judging
 
-Six of the nine MiniLabs have in-site judged packages (8 packages, 9 problems) — open a lab item in the course to reach the workbench:
+Seven of the nine MiniLabs (M1/M2/M3/M4/M5/M8/M9) have in-site judged packages — together with the Lecture 17 bonus problem, 8 OJ packages and 9 problems in total; open a lab item in the course to reach the workbench:
 
 | Lab | In-site judging | Notes |
 | --- | --- | --- |
@@ -44,12 +44,12 @@ One extra problem, the concurrency model checker `interleave`, is attached to Le
 
 ## Assessment
 
-- **Timed final exam**: the "结课限时考核" item at the end of the course is a 90-minute, 20+ question exam covering all three threads; 70% passes. Questions are adapted from in-class quizzes and lecture exercises.
+- **Timed final exam**: the "Timed Final Exam" item at the end of the course is a 90-minute, 20+ question exam covering all three threads; 70% passes. Questions are adapted from in-class quizzes and lecture exercises.
 - The per-lecture comprehension checks are ungraded — they only tell you whether you understood the lecture.
 
 ## Three Language Modes
 
-Every lecture page has a Chinese and an English version; switch between 中文 / English / 中英对照 at the top. In the side-by-side mode, titles, code blocks, and formulas are shown once — code and formulas are byte-identical between the two sides. The judged problem statements are bilingual as well.
+Every lecture page has a Chinese and an English version; switch between Chinese / English / Bilingual at the top. In the side-by-side mode, titles, code blocks, and formulas are shown once — code and formulas are byte-identical between the two sides. The judged problem statements are bilingual as well.
 
 ## If External Links Break
 

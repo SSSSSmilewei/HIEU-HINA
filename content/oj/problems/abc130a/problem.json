@@ -570,6 +570,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "X and A are integers between 0 and $9 (inclusive)$.\n\nIf X is less than A, print 0; if X is not less than A, print 10.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX A\n\n### Output\n\nIf X is less than A, print 0; if X is not less than A, print 10.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 5\n\nOutput:\n0\n```\n\n**Example 2**\n\n```text\nInput:\n7 5\n\nOutput:\n10\n```\n\n**Example 3**\n\n```text\nInput:\n6 6\n\nOutput:\n10\n```\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "X and A are integers between 0 and $9 (inclusive)$.\n\nIf X is less than A, print 0; if X is not less than A, print 10.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX A\n\n### Output\n\nIf X is less than A, print 0; if X is not less than A, print 10.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 5\n\nOutput:\n0\n```\n\n**Example 2**\n\n```text\nInput:\n7 5\n\nOutput:\n10\n```\n\n**Example 3**\n\n```text\nInput:\n6 6\n\nOutput:\n10\n```\n",
+  "rating": 500
 }

@@ -95,6 +95,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "In AtCoder City, there are three stations numbered 1, 2, and 3.\n\nEach of these stations is operated by one of the two railway companies, A and B. A string S of length 3 represents which company operates each station. If S_i is `A`, Company A operates Station i; if S_i is `B`, Company B operates Station i.\n\nTo improve the transportation condition, for each pair of a station operated by Company A and one operated by Company B, there will be a bus service connecting them.\n\nDetermine if there is a pair of stations that will be connected by a bus service.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf there is a pair of stations that will be connected by a bus service, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nABA\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nBBA\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\nBBB\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* Each character of S is `A` or `B`.\n* |S| = 3\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "In AtCoder City, there are three stations numbered 1, 2, and 3.\n\nEach of these stations is operated by one of the two railway companies, A and B. A string S of length 3 represents which company operates each station. If S_i is `A`, Company A operates Station i; if S_i is `B`, Company B operates Station i.\n\nTo improve the transportation condition, for each pair of a station operated by Company A and one operated by Company B, there will be a bus service connecting them.\n\nDetermine if there is a pair of stations that will be connected by a bus service.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf there is a pair of stations that will be connected by a bus service, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nABA\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nBBA\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\nBBB\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* Each character of S is `A` or `B`.\n* |S| = 3\n",
+  "rating": 500
 }

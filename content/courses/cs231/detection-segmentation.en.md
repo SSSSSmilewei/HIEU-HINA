@@ -36,7 +36,7 @@ Naive approach: take a surrounding window for each pixel and classify it—slidi
 
 ## Non-Maximum Suppression
 
-The same object is often hit by multiple boxes. **Non-Maximum Suppression** (NMS): sort by confidence, take the highest-scoring box, **suppress** the remaining boxes that overlap with it (IoU above threshold), and repeat until all are processed. Intersection over Union **IoU** measures the overlap of two boxes: $\text{IoU} = \dfrac{\text{交集面积}}{\text{并集面积}}$.
+The same object is often hit by multiple boxes. **Non-Maximum Suppression** (NMS): sort by confidence, take the highest-scoring box, **suppress** the remaining boxes that overlap with it (IoU above threshold), and repeat until all are processed. Intersection over Union **IoU** measures the overlap of two boxes: $\text{IoU} = \dfrac{\text{Area of Overlap}}{\text{Area of Union}}$.
 
 ## Instance Segmentation: Mask R-CNN
 

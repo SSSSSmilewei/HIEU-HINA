@@ -3,7 +3,7 @@
   "course": "15445",
   "id": "proj0-trie",
   "title": "项目 0：写时复制字典树（Copy-on-Write Trie）",
-  "semester": "fa24",
+  "semester": "fa23",
   "language": "zh",
   "source": "https://15445.courses.cs.cmu.edu/fall2023/project0/",
   "license": "接口与语义改编自 CMU 15-445 官方 Project 0（BusTub Copy-On-Write Trie，15445.courses.cs.cmu.edu，© CMU 数据库组，公开课程材料）；站内骨架、测试与中文题面由海纳协会编写。仅供协会内部非商业学习交流使用。",

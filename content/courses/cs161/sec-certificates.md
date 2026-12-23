@@ -53,7 +53,7 @@ $$\text{Encryption under a public key: } \{\text{David Wagner's public key is }\
 
 $$\text{Signing with private key: } \{\text{David Wagner's public key is }\texttt{0x092...3F}\}_{SK_\text{Jerry}^{-1}}$$
 
-其中，这里的 $$\{M\}_{SK^{-1}}$$ 表示使用私钥 $$SK^{-1}$$ 对消息 $$M$$ 的数字签名。在这种情况下，$$SK^{-1}_\text{Jerry}$$ 是 Jerry Brown 的私钥。这个证书只是一些数字数据：一个比特序列。该证书可以被发布，并与任何希望与 David 安全通信的人共享。
+其中，这里的 $\{M\}_{SK^{-1}}$ 表示使用私钥 $SK^{-1}$ 对消息 $M$ 的数字签名。在这种情况下，$SK^{-1}_\text{Jerry}$ 是 Jerry Brown 的私钥。这个证书只是一些数字数据：一个比特序列。该证书可以被发布，并与任何希望与 David 安全通信的人共享。
 
 如果 Alice 想与 David 安全通信，她可以获取这份证书的副本。如果 Alice 知道 Jerry 的公钥，她就能验证 David 的数字证书上的签名。这使她高度确信，Jerry 确实同意了这个关于 David 公钥比特模式的陈述，因为有效签名要求 Jerry 决定同意将他的私钥应用于该陈述。
 
@@ -98,7 +98,7 @@ $$\{\text{David Wagner's public key is $PK_\text{daw}$}\}_{SK_\text{Napolitano}^
 
 如果 CA 错误地签发了一张证书，随后又想使该证书失效，我们该怎么办？按照上文描述的基本方法，对此无能为力：证书一旦签发，就永远有效。
 
-这个问题在实践中已经出现过。多年前，Verisign 向 $$\ldots$$ 某个并非 Microsoft 的人签发了“Microsoft Corporation”的伪造证书。结果发现，Verisign 无法撤销这些伪造证书。这是一次严重的安全破坏，因为它使收到这些证书的人能够以本应授予真正的 Microsoft 的所有权限来运行软件。这个问题最终是如何解决的？最终，Microsoft 为 Windows 操作系统发布了一个特殊补丁，撤销了那些特定的伪造证书。该补丁包含这些伪造证书的硬编码副本，并在证书检查代码中插入了一项额外检查：如果证书与其中一张伪造证书匹配，就将其视为无效。这解决了这个特定问题，但之所以可行，只是因为 Microsoft 处于特殊位置，能够推送软件来解决该问题。如果某个受信任的 CA 签发的是针对 Amazon.com、Paypal.com 或 BankofAmerica.com 的伪造证书，而不是针对 Microsoft.com 的伪造证书，我们又能怎么办呢？
+这个问题在实践中已经出现过。多年前，Verisign 向 $\ldots$ 某个并非 Microsoft 的人签发了“Microsoft Corporation”的伪造证书。结果发现，Verisign 无法撤销这些伪造证书。这是一次严重的安全破坏，因为它使收到这些证书的人能够以本应授予真正的 Microsoft 的所有权限来运行软件。这个问题最终是如何解决的？最终，Microsoft 为 Windows 操作系统发布了一个特殊补丁，撤销了那些特定的伪造证书。该补丁包含这些伪造证书的硬编码副本，并在证书检查代码中插入了一项额外检查：如果证书与其中一张伪造证书匹配，就将其视为无效。这解决了这个特定问题，但之所以可行，只是因为 Microsoft 处于特殊位置，能够推送软件来解决该问题。如果某个受信任的 CA 签发的是针对 Amazon.com、Paypal.com 或 BankofAmerica.com 的伪造证书，而不是针对 Microsoft.com 的伪造证书，我们又能怎么办呢？
 
 这个例子说明了在设计 PKI 系统时需要考虑撤销问题。有两种标准的撤销方法：
 

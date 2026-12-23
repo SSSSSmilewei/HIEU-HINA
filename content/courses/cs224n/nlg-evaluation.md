@@ -123,7 +123,7 @@ $$\mathcal{L}_{\text{TF}} = -\log P(y_t^{*} \mid y_{<t}^{*}) \qquad \text{vs.} \
 
 奖励函数最现成的来源就是评测指标：机器翻译用 BLEU（Ranzato et al., 2016；Wu et al., 2016）、摘要用 ROUGE（Paulus et al., 2018；Celikyilmaz et al., 2018）、看图说话用 CIDEr（Rennie et al., 2017）与 SPIDEr（Liu et al., 2017）。但要当心「刷分」：指标只是生成质量的代理。Wu et al.（2016）的教训值得背下来：「即便 RL 精调能拿到更高的 BLEU，人工对翻译质量的印象几乎没变好。」
 
-奖励还可以绑定更具体的行为：图文一致性（Ren et al., 2017）、句子简洁度（Zhang & Lapata, 2017）、时序一致性（Bosselut et al., 2018）、话语礼貌（Tan et al., 2018）、正式度（Gong et al., 2019）。最重的砝码是人类偏好：RLHF——人类对生成文本做偏好排序，从排序学出奖励函数，再强化学习；这是 ChatGPT 背后的技术（Ziegler et al., 2019；Stiennon et al., 2020），下一讲展开。
+奖励还可以绑定更具体的行为：图文一致性（Ren et al., 2017）、句子简洁度（Zhang & Lapata, 2017）、时序一致性（Bosselut et al., 2018）、话语礼貌（Tan et al., 2018）、正式度（Gong et al., 2019）。最重的砝码是人类偏好：RLHF——人类对生成文本做偏好排序，从排序学出奖励函数，再强化学习；这是 ChatGPT 背后的技术（Ziegler et al., 2019；Stiennon et al., 2020），详见[讲义 10：提示、指令微调与 RLHF](/courses/cs224n/learn/prompting-rlhf)。
 
 训练侧要点：教师强制至今仍是训练文本生成模型的主力算法；暴露偏差让模型容易失去连贯——要么教会它从自己的坏样本里恢复（计划采样、DAgger），要么干脆不让它生成烂文本（检索 + 编辑）；RL 能让模型学会被人类偏好或指标奖励的行为。
 

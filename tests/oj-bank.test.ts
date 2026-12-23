@@ -94,6 +94,14 @@ describe("题库排序与标签显示", () => {
       P("med-1", { difficulty: "medium" }),
     ];
     expect(sortProblems(list, "difficulty", new Map()).map((p) => p.id)).toEqual(["easy-1", "med-1", "hard-1", "no-diff"]);
+    // 同难度档内按 rating 升序，无 rating 排在同档末尾
+    const sameTier = [
+      P("cf-1000a", { difficulty: "easy", rating: 1000 }),
+      P("no-rate", { difficulty: "easy" }),
+      P("cf-800a", { difficulty: "easy", rating: 800 }),
+      P("abc100a", { difficulty: "easy", rating: 500 }),
+    ];
+    expect(sortProblems(sameTier, "difficulty", new Map()).map((p) => p.id)).toEqual(["abc100a", "cf-800a", "cf-1000a", "no-rate"]);
     const stats = new Map([
       ["a", { tried: 4, solved: 1 }],
       ["b", { tried: 2, solved: 2 }],

@@ -17,17 +17,17 @@ docker run -it --rm -v 项目目录:/root/compiler maxxing/compiler-dev \
   autotest -koopa -s lv1 /root/compiler
 ```
 
-You need to replace `项目目录` with the path of your compiler project on the host machine. Also, before running the tests, you need to ensure that your compiler (assuming its name is `compiler`) can handle the following command-line arguments:
+You need to replace `<project-dir>` with the path of your compiler project on the host machine. Also, before running the tests, you need to ensure that your compiler (assuming its name is `compiler`) can handle the following command-line arguments:
 
 ```
 compiler -koopa 输入文件 -o 输出文件
 ```
 
-Here, `-koopa` represents the Koopa IR file that your compiler should output, `输入文件` represents the path of the input SysY source file, and `输出文件` represents the output file path of the Koopa IR. Your compiler should parse `输入文件` and output the generated Koopa IR to `输出文件`.
+Here, `-koopa` represents the Koopa IR file that your compiler should output, `<input-file>` represents the path of the input SysY source file, and `<output-file>` represents the output file path of the Koopa IR. Your compiler should parse `<input-file>` and output the generated Koopa IR to `<output-file>`.
 
 The test program will use your compiler to compile the input into Koopa IR, and then use LLVM to further compile the Koopa IR into an executable file. Finally, the test program executes the executable file and checks whether the program's return value (that is, the return value of `main`) meets expectations. The test program **will not** check the form of the Koopa IR you output; the IR you output **will pass the test as long as it is functionally correct.**
 
-For detailed usage of the lab environment/test scripts, please refer to [Lab Environment Usage Instructions](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment). For ideas on debugging the compiler, please refer to [Debugging Your Compiler](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment?id=调试你的编译器). For the working principle of the test scripts, please [RTFSC](https://github.com/pku-minic/compiler-dev/blob/master/autotest/autotest).
+For detailed usage of the lab environment/test scripts, please refer to [Lab Environment Usage Instructions](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment). For ideas on debugging the compiler, please refer to [Debugging Your Compiler](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment?id=%E8%B0%83%E8%AF%95%E4%BD%A0%E7%9A%84%E7%BC%96%E8%AF%91%E5%99%A8). For the working principle of the test scripts, please [RTFSC](https://github.com/pku-minic/compiler-dev/blob/master/autotest/autotest).
 
 ## Upload Code to the Evaluation Platform
 
@@ -41,6 +41,6 @@ In addition, the platform's GitLab **does not support SSH login**. When cloning 
 
 ## Online Evaluation
 
-?> **TODO:** To be added.
+PKU's internal OJ is restricted to enrolled students; for self-study on this site, run the `autotest` command above in the local Docker environment and complete the matching on-site OJ assignments and final quiz.
 
 For detailed instructions on using the online judge system, please refer to [Online Judge Usage Instructions](https://pku-minic.github.io/online-doc/#/misc-app-ref/oj).

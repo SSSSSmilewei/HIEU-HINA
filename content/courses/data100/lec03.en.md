@@ -1,8 +1,8 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
-> :class: dropdown
 > * Continue building familiarity with `pandas` syntax.
 > * Extract data from a `DataFrame` using conditional selection.
 > * Recognize situations where aggregation is useful and identify the correct technique for performing an aggregation.
@@ -13,8 +13,10 @@ In this lecture, we'll start to dive into some advanced `pandas` syntax. You may
 
 We'll start by loading the `babynames` dataset.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 # This code pulls census data and loads it into a DataFrame
 # We won't cover it explicitly in this class, but you are welcome to explore it on your own
 import pandas as pd
@@ -38,7 +40,8 @@ with zf.open(ca_name) as fh:
 
 babynames.head()
 ```
-````
+
+</details>
 
 ```python
 # This code pulls census data and loads it into a DataFrame
@@ -139,11 +142,14 @@ Recall from the previous lecture that `.head()` will return only the first few r
 
 Here, `logical_operator` evaluates to a `Series` of boolean values with length 407428.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 print("There are a total of {} values in 'logical_operator'".format(len(logical_operator)))
 ```
-````
+
+</details>
 
 ```python
 print("There are a total of {} values in 'logical_operator'".format(len(logical_operator)))
@@ -155,8 +161,10 @@ There are a total of 407428 values in 'logical_operator'
 
 Rows starting at row 0 and ending at row 239536 evaluate to `True` and are thus returned in the `DataFrame`. Rows from 239537 onwards evaluate to `False` and are omitted from the output.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 print("The 0th item in this 'logical_operator' is: {}".format(logical_operator.iloc[0]))
 print("The 239536th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239536]))
 print("The 239537th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239537]))```
@@ -635,8 +643,10 @@ Now, let's try to solve a sorting problem using different approaches. Assume we 
 
 We'll start by loading the `babynames` dataset. Note that this dataset is filtered to only contain data from California.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 # This code pulls census data and loads it into a DataFrame
 # We won't cover it explicitly in this class, but you are welcome to explore it on your own
 import warnings
@@ -663,7 +673,8 @@ with zf.open(ca_name) as fh:
 
 babynames.tail(10)
 ```
-````
+
+</details>
 
 ```python
 # This code pulls census data and loads it into a DataFrame
@@ -828,3 +839,6 @@ babynames.head(5)
 Manipulating `DataFrames` is not a skill that is mastered in just one day. Due to the flexibility of `pandas`, there are many different ways to get from point A to point B. We recommend trying multiple different ways to solve the same problem to gain even more practice and reach that point of mastery sooner.  
 
 Next, we will start digging deeper into the mechanics behind grouping data.
+
+</details>
+

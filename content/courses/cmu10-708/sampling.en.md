@@ -188,7 +188,7 @@ $$
 
 $A$ reads as a ratio of importance weights: the candidate weight $P(x')/Q(x' \mid x)$ divided by the current-state weight $P(x)/Q(x \mid x')$. The formula needs only the density ratio $P(x')/P(x)$, so the normalization constant can stay unknown — the fundamental reason MCMC is friendly to MRFs. The guarantee (per the notes): after sufficiently many draws, the samples come from the true $P(x)$.
 
-Why it works: the candidate is drawn by $Q$ and accepted with probability $A$, so the actual probability of moving to $x'$ is $T(x' \mid x) = Q(x' \mid x)\,A(x' \mid x)$ (rejection leaves the chain in place). For detailed balance, first observe: if $A(x' \mid x) < 1$ then $\frac{P(x')\,Q(x \mid x')}{P(x)\,Q(x' \mid x)} > 1$, so the reverse acceptance rate must be $A(x \mid x') = 1$; assume this case and expand the definition:
+Why it works: the candidate is drawn by $Q$ and accepted with probability $A$, so the actual probability of moving to $x'$ is $T(x' \mid x) = Q(x' \mid x)\,A(x' \mid x)$ (rejection leaves the chain in place). For detailed balance, first observe: if $A(x' \mid x) < 1$ then $\frac{P(x')\,Q(x \mid x')}{P(x)\,Q(x' \mid x)} < 1$, so its reciprocal $\frac{P(x)\,Q(x' \mid x)}{P(x')\,Q(x \mid x')} > 1$ and the reverse acceptance rate must be $A(x \mid x') = 1$; assume this case and expand the definition:
 
 $$
 P(x)\,Q(x' \mid x)\,A(x' \mid x) = P(x')\,Q(x \mid x') = P(x')\,Q(x \mid x')\,A(x \mid x')

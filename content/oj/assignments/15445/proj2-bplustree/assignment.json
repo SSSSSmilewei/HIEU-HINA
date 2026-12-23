@@ -5,11 +5,11 @@
   "title": "项目 2：B+ 树索引的查找与插入分裂（BPlusTree）",
   "semester": "fa24",
   "language": "zh",
-  "source": "https://15445.courses.cs.cmu.edu/fall2023/project2/",
+  "source": "https://15445.courses.cs.cmu.edu/fall2024/project2/",
   "license": "接口与语义改编自 CMU 15-445 官方 Project 2（BusTub B+Tree Index，15445.courses.cs.cmu.edu，© CMU 数据库组，公开课程材料；站内为键值均为 int64 的简化独立版）；站内骨架、测试与中文题面由海纳协会编写。仅供协会内部非商业学习交流使用。",
   "item": "proj2",
   "repoDir": "project/project2",
-  "intro": "这是 CMU 15-445 的第二个项目（官方 Project 2 的核心部分）：实现 **B+ 树**的查找与**插入分裂**。B+ 树是数据库里最重要的索引结构（讲义第 5 讲）：内部节点只放分隔键、叶子节点放数据并串成有序链表，让点查和范围扫描都只要 $O(\\log n)$ 页。\n\n**与官方 BusTub 项目的关系**：官方项目用模板、磁盘页号和并发蟹行协议，工程量很大；站内按任务要求裁剪成**键值都是 `int64_t` 的独立内存版**，保留核心算法——查找、插入、叶子/内部节点分裂、叶子链表。官方版本的删除与合并、并发控制（`page_guard`、latch crabbing）站内不判，到[官方文档](https://15445.courses.cs.cmu.edu/fall2023/project2/)阅读，讲义第 5 讲覆盖了原理。\n\n**判题说明**：提交后编译你的 `bplus_tree.cc` 跑 8 个用例（含 3000 步随机操作对照 `std::map` 的压力测试）；出现 `COMPILE_ERROR` 先修编译错误。",
+  "intro": "这是 CMU 15-445 的第二个项目（官方 Project 2 的核心部分）：实现 **B+ 树**的查找与**插入分裂**。B+ 树是数据库里最重要的索引结构（讲义第 5 讲）：内部节点只放分隔键、叶子节点放数据并串成有序链表，让点查和范围扫描都只要 $O(\\log n)$ 页。\n\n**与官方 BusTub 项目的关系**：官方项目用模板、磁盘页号和并发蟹行协议，工程量很大；站内按任务要求裁剪成**键值都是 `int64_t` 的独立内存版**，保留核心算法——查找、插入、叶子/内部节点分裂、叶子链表。官方版本的删除与合并、并发控制（`page_guard`、latch crabbing）站内不判，到[官方文档](https://15445.courses.cs.cmu.edu/fall2024/project2/)阅读，讲义第 5 讲覆盖了原理。\n\n**判题说明**：提交后编译你的 `bplus_tree.cc` 跑 8 个用例（含 3000 步随机操作对照 `std::map` 的压力测试）；出现 `COMPILE_ERROR` 先修编译错误。",
   "problems": [
     {
       "id": "bplustree",

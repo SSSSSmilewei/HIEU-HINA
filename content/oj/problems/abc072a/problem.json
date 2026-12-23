@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "We have a sandglass that runs for X seconds. The sand drops from the upper bulb at a rate of 1 gram per second. That is, the upper bulb initially contains X grams of sand.\n\nHow many grams of sand will the upper bulb contains after t seconds?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nX t\n\n### Output\n\nPrint the number of sand in the upper bulb after t second.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n100 17\n\nOutput:\n83\n```\n\n**Example 2**\n\n```text\nInput:\n48 58\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n1000000000 1000000000\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* 1≤X≤10^9\n* 1≤t≤10^9\n* X and t are integers.\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "We have a sandglass that runs for X seconds. The sand drops from the upper bulb at a rate of 1 gram per second. That is, the upper bulb initially contains X grams of sand.\n\nHow many grams of sand will the upper bulb contains after t seconds?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nX t\n\n### Output\n\nPrint the number of sand in the upper bulb after t second.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n100 17\n\nOutput:\n83\n```\n\n**Example 2**\n\n```text\nInput:\n48 58\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n1000000000 1000000000\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* 1≤X≤10^9\n* 1≤t≤10^9\n* X and t are integers.\n",
+  "rating": 500
 }

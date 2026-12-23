@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > - Learn more key data structures: `DataFrame` and `Index`.
 > - Understand methods for extracting data: `.loc`, `.iloc`, and `[]`.
@@ -239,15 +240,11 @@ It is also important to note that the row labels that constitute an index don't 
 
 Here we see unique and numeric index values.
 
-> **image — images/uniqueindex.png**
-> :alt: A table is shown. The index is highlighted counting up from 0 to 5.
-> :width: 400
+![A table is shown. The index is highlighted counting up from 0 to 5.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_1/images/uniqueindex.png)
 
 However, here the index values are not unique. 
 
-> **image — images/non-uniqueindex.png**
-> :alt: Another table is shown. This time the index is labeled 'Year' and has values 2008, 2008, 2012, 2012, 2016, 2016.
-> :width: 400
+![Another table is shown. This time the index is labeled 'Year' and has values 2008, 2008, 2012, 2012, 2016, 2016.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_1/images/non-uniqueindex.png)
 
 ## `DataFrame` Attributes: Index, Columns, and Shape
 
@@ -363,9 +360,7 @@ elections.tail(5)
 
 For the more complex task of extracting data with specific column or index labels, we can use `.loc`. The `.loc` accessor allows us to specify the ***labels*** of rows and columns we wish to extract. The **labels** (commonly referred to as the **indices**) are the bold text on the far *left* of a `DataFrame`, while the **column labels** are the column names found at the *top* of a `DataFrame`.
 
-> **image — images/locgraphic.png**
-> :alt: A dataframe is shown with the column labels and row labels annotated.
-> :width: 800
+![A dataframe is shown with the column labels and row labels annotated.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_1/images/locgraphic.png)
 
 To grab data with `.loc`, we must specify the row and column label(s) where the data exists. The row labels are the first argument to the `.loc` function; the column labels are the second.
 

@@ -450,6 +450,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Given is a lowercase English letter C that is not `z`. Print the letter that follows C in alphabetical order.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nC\n\n### Output\n\nPrint the letter that follows C in alphabetical order.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\na\n\nOutput:\nb\n```\n\n**Example 2**\n\n```text\nInput:\ny\n\nOutput:\nz\n```\n\n### Note\n\n#### Constraints\n\n* C is a lowercase English letter that is not `z`.\n#### Constraints\n#### Constraints\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Given is a lowercase English letter C that is not `z`. Print the letter that follows C in alphabetical order.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nC\n\n### Output\n\nPrint the letter that follows C in alphabetical order.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\na\n\nOutput:\nb\n```\n\n**Example 2**\n\n```text\nInput:\ny\n\nOutput:\nz\n```\n\n### Note\n\n#### Constraints\n\n* C is a lowercase English letter that is not `z`.\n#### Constraints\n#### Constraints\n",
+  "rating": 500
 }

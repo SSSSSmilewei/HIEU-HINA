@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given a string S consisting of lowercase English letters. Another string T is initially empty. Determine whether it is possible to obtain $S = T$ by performing the following operation an arbitrary number of times:\n\n* Append one of the following at the end of T: `dream`, `dreamer`, `erase` and `eraser`.\n\nConstraints\n\n* 1≦|S|≦10^5\n* S consists of lowercase English letters.\n\nInput\n\nThe input is given from Standard Input in the following format:\n\n\nS\n\n\nOutput\n\nIf it is possible to obtain $S = T$, print `YES`. Otherwise, print `NO`.\n\nExamples\n\nInput\n\nerasedream\n\n\nOutput\n\nYES\n\n\nInput\n\ndreameraser\n\n\nOutput\n\nYES\n\n\nInput\n\ndreamerer\n\n\nOutput\n\nNO"
+  "tags": [
+    "greedy",
+    "strings"
+  ],
+  "statementEn": "You are given a string S consisting of lowercase English letters. Another string T is initially empty. Determine whether it is possible to obtain $S = T$ by performing the following operation an arbitrary number of times:\n\n* Append one of the following at the end of T: `dream`, `dreamer`, `erase` and `eraser`.\n\nConstraints\n\n* 1≦|S|≦10^5\n* S consists of lowercase English letters.\n\nInput\n\nThe input is given from Standard Input in the following format:\n\n\nS\n\n\nOutput\n\nIf it is possible to obtain $S = T$, print `YES`. Otherwise, print `NO`.\n\nExamples\n\nInput\n\nerasedream\n\n\nOutput\n\nYES\n\n\nInput\n\ndreameraser\n\n\nOutput\n\nYES\n\n\nInput\n\ndreamerer\n\n\nOutput\n\nNO",
+  "rating": 1200
 }

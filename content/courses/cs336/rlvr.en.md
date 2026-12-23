@@ -26,27 +26,25 @@ $$
 J_{\mathrm{PPO}}(\theta) = \mathbb{E}_{t}\!\left[\min\!\left(\rho_t \hat{A}_t,\ \mathrm{clip}(\rho_t,\, 1-\epsilon,\, 1+\epsilon)\, \hat{A}_t\right)\right], \quad \rho_t = \frac{\pi_\theta(y_t \mid y_{<t})}{\pi_{\mathrm{old}}(y_t \mid y_{<t})}
 $$
 
-The critic is not cheap: it is as large as the policy, doubles the memory, and is as hard to train. GRPO (Group Relative Policy Optimization) simply drops the value network: sample $G$ responses for the same prompt and use the **group** statistics as the baseline — the advantage is no longer "critic estimate minus reward" but the group-normalized reward:
+The critic is not cheap: it is as large as the policy, doubles the memory, and is as hard to train. GRPO (Group Relative Policy Optimization) simply drops the value network: sample $G$ responses for the same prompt and use the **group** statistics as the baseline — the advantage is no longer "reward minus critic estimate ($R - V$)" but the group-normalized reward:
 
 $$
 \hat{A}_i = \frac{r_i - \mathrm{mean}(\{r_1, \dots, r_G\})}{\mathrm{std}(\{r_1, \dots, r_G\})}
 $$
 
-The on-site quiz rlvr-q3 and Assignment 5's grpo-advantage both revolve around this group: the rewards of 8 samples are $[1,1,0,0,0,0,0,0]$ (two correct, six wrong). Run both conventions:
+Take a group of $G=5$ samples with rewards $[1, 1, 1, 0, 0]$ (three correct, two wrong); the group-advantage computation proceeds as follows:
 
-```python
-# GRPO advantage on one group: G=8 samples, reward 1 if the answer is correct
-rewards = [1, 1, 0, 0, 0, 0, 0, 0]
-G = len(rewards)
-mean = sum(rewards) / G                          # group mean = 0.25
-var = sum((r - mean) ** 2 for r in rewards) / G  # population variance
-std = var ** 0.5                                 # = 0.4330
+```text
+# conceptual trace for GRPO group advantage (G=5, rewards = [1, 1, 1, 0, 0])
+mean <- (1 + 1 + 1 + 0 + 0) / 5 = 0.6
+var  <- mean( (r_i - 0.6)^2 ) = (3 * 0.16 + 2 * 0.36) / 5 = 0.24
+std  <- sqrt(0.24) = 0.4899
 
-print("centered  :", rewards[0] - mean)                     # minus-mean variant
-print("normalized:", round((rewards[0] - mean) / std, 4))   # full (r - mean) / std
+centered advantages   :  r_i - mean         ->  +0.4000 (correct), -0.6000 (wrong)
+normalized advantages : (r_i - mean) / std  ->  +0.8165 (correct), -1.2247 (wrong)
 ```
 
-The group mean is 0.25: under the "minus group mean" convention the correct samples get advantage 0.75 and the wrong ones $-0.25$ (exactly the quiz answer); dividing further by the population standard deviation 0.4330, the correct sample's full GRPO advantage is about 1.7321. Dropping the critic saves roughly half the memory and compute; the price is that an all-correct or all-wrong group yields all-zero advantages and no gradient — implementations usually skip such groups and spend compute only on prompts that discriminate.
+The group mean is 0.6: under the "minus group mean" convention the correct samples get advantage $+0.4$ and the wrong ones $-0.6$; dividing further by the population standard deviation $0.4899$, the correct sample's full GRPO advantage is about $+0.8165$. Dropping the critic saves roughly half the memory and compute; the price is that an all-correct or all-wrong group yields all-zero advantages and no gradient — implementations usually skip such groups and spend compute only on prompts that discriminate.
 
 ### Emergent behavior in DeepSeek-R1
 
@@ -62,4 +60,4 @@ DeepSeek-R1-Zero ran a clean experiment: skip SFT and run RLVR directly on the b
 
 ### Practice and self-check
 
-Finish the grpo-advantage task of [Assignment 5: Alignment](/workspace/cs336/a5-alignment) in the workspace: group advantages plus the simplest policy-gradient loss. The practice questions on the [Lecture 16 page](/courses/cs336/learn/rlvr) check whether you really read this page: where RLVR rewards come from, the key difference between GRPO and PPO, and how the 0.75 advantage is computed.
+Finish the grpo-advantage task of [Assignment 5: Alignment](/workspace/cs336/a5-alignment) in the workspace: group advantages plus the simplest policy-gradient loss. The practice questions on the [Lecture 16 page](/courses/cs336/learn/rlvr) check whether you really read this page: where RLVR rewards come from, the key difference between GRPO and PPO, and how group advantages are computed.

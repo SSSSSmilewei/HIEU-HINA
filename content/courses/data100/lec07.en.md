@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > - Understand the theories behind effective visualizations and start to generate plots of our own with `matplotlib` and `seaborn`.
 > - Analyze histograms and identify the skewness, potential outliers, and the mode.
@@ -15,19 +16,16 @@ These next two lectures will introduce you to various examples of data visualiza
 You've likely encountered several forms of data visualizations in your studies. You may remember some examples from Data 8: line plots, scatter plots, and histograms. Each of these served a unique purpose. For example, line plots displayed how numerical quantities changed over time, while histograms were useful in understanding a variable's distribution. 
 
 **Line Chart:**
-> **image — images/line_chart_viz.png**
-> :alt: Example of a line chart
-> :width: 300
+
+![Example of a line chart](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/line_chart_viz.png)
 
 **Scatterplot:**
-> **image — images/scatter.png**
-> :alt: Example of a scatterplot
-> :width: 300
+
+![Example of a scatterplot](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/scatter.png)
 
 **Histogram:** 
-> **image — images/histogram_viz.png**
-> :alt: Example of a histogram
-> :width: 400
+
+![Example of a histogram](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/histogram_viz.png)
 
 ## Goals of Visualization
 
@@ -48,17 +46,14 @@ A distribution describes both the set of values that a single variable can take 
    2. Total count should sum to the total number of datapoints if we're using raw counts.
    
 **Not a Valid Distribution:**
-> **image — images/example_on_an_invalid_distribution.png**
-> :alt: Example of a non-valid distribution
-> :width: 350
+
+![Example of a non-valid distribution](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/example_on_an_invalid_distribution.png)
 
 This is not a valid distribution since individuals can be associated with more than one category.
 
-
 **Valid Distribution:**
-> **image — images/good_distro.png**
-> :alt: Example of a good distribution where the sum of categories totals 100.
-> :width: 350
+
+![Example of a good distribution where the sum of categories totals 100.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/good_distro.png)
 
 This example satisfies the two properties of distributions, so it is a valid distribution. 
 
@@ -66,9 +61,7 @@ This example satisfies the two properties of distributions, so it is a valid dis
 
 Different plots are more or less suited for displaying particular types of variables, laid out in the diagram below:
 
-> **image — images/variables.png**
-> :alt: Variables can either be qualitative or quantitative. If a variable is qualitative, it can be either ordinal or nominal
-> :width: 500
+![Variables can either be qualitative or quantitative. If a variable is qualitative, it can be either ordinal or nominal](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/variables.png)
 
 The first step of any visualization is to identify the type(s) of variables we're working with. From here, we can select an appropriate plot type: 
 
@@ -156,11 +149,14 @@ By now, you'll have noticed that each of these plotting libraries have a very di
 
 Revisiting our example with the `wb` DataFrame, let's plot the distribution of `Gross national income per capita`.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 wb.head(5)
 ```
-````
+
+</details>
 
 ```python
 wb.head(5)
@@ -350,8 +346,10 @@ The interval **[Q1, Q3]** contains the "middle 50% of the data."
 
 This concept is illustrated in the histogram below, where the three quartiles are marked with red vertical bars.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 gdp = wb['Gross domestic product: % growth : 2016'].drop_nulls()
 
 q1, q2, q3 = np.percentile(gdp, [25, 50, 75])
@@ -366,7 +364,8 @@ wb_quartiles = wb.with_columns(
 sns.histplot(wb_quartiles, x="Gross domestic product: % growth : 2016", hue="category")
 sns.rugplot([q1, q2, q3], c="firebrick", lw=6, height=0.1);
 ```
-````
+
+</details>
 
 ```python
 gdp = wb['Gross domestic product: % growth : 2016'].drop_nulls()
@@ -403,13 +402,11 @@ In a box plot, the lower extent of the box lies at Q1, while the upper extent of
 sns.boxplot(data=wb, y='Gross domestic product: % growth : 2016');
 ```
 
-The \[$1^{st}$ Quartile $-$ ($1.5\times$ IQR)\] and \[$3^{rd}$ Quartile $+$ ($1.5\times$ IQR)\] are the **fences**. The **whiskers** are drawn to the most extreme data point that still falls inside them, so they land *on observed values* rather than on the fences themselves — for the plot above, at $-3.1$ and $8.5$ rather than at $-3.125$ and $9.075$. They are the lower and upper ranges of "normal" data (the points excluding outliers). 
+The [$1^{st}$ Quartile $-$ ($1.5\times$ IQR)] and [$3^{rd}$ Quartile $+$ ($1.5\times$ IQR)] are the **fences**. The **whiskers** are drawn to the most extreme data point that still falls inside them, so they land *on observed values* rather than on the fences themselves — for the plot above, at $-3.1$ and $8.5$ rather than at $-3.125$ and $9.075$. They are the lower and upper ranges of "normal" data (the points excluding outliers). 
 
 The different forms of information contained in a box plot can be summarized as follows:
 
-> **image — images/box_plot_diagram_updated_2.png**
-> :alt: An annotated box plot showing outliers, whiskers, and quartiles.
-> :width: 600
+![An annotated box plot showing outliers, whiskers, and quartiles.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/box_plot_diagram_updated_2.png)
 
 ### Side-by-Side Box plots
 
@@ -434,17 +431,13 @@ sns.violinplot(data=wb, y="Gross national income per capita, Atlas method: $: 20
 Look closely at the center vertical bar of the violin plot above; the three quartiles and "whiskers" are still present!
 
 > **note — Can violin plots or box plots display modality?**
->
 > Violin plots **can** display modality, and box plots **cannot**! The distribution in the violin plot above is (arguably) multimodal. We see one peak/mode around the median, and two others at higher values.You cannot tell this from a box plot of the same information alone (We plotted this same distribution as a box plot earlier in these notes).
 >
-> > **image — images/box_vs_violin_width.png**
-> > :alt: The same data is plotted twice, on the left with a box plot and on the right with a violin plot.
-> > :width: 600
+> ![The same data is plotted twice, on the left with a box plot and on the right with a violin plot.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/box_vs_violin_width.png)
 >
 > Observe that the width of a box in a box plot has no meaning, but the width in a violin plot is meaningful, and gives us information about the density of data points at a given range of values!
 >
 > Since a violin plot contains all the information that a box plot does, as well as information about modality/density of points, you may wonder why we still use box plots. The choice between a box plot and a violin plot will depend on if the density of points is useful information about the distribution you're trying to visualize. If the density of points is not useful information, it can distract from information you are trying to highlight about the distribution.
->
 
 ## Kernel Density Estimation (Optional for Fall 2026)
 Often, we want to identify general trends across a distribution, rather than focus on detail. Smoothing a distribution helps generalize the structure of the data and eliminate noise.
@@ -457,8 +450,10 @@ More formally, a KDE attempts to approximate the underlying **probability distri
 
 A KDE curve estimates the probability density function of a random variable. Consider the example below, where we have used `sns.displot` to plot both a histogram (containing the data points we actually collected) and a KDE curve (representing the *approximated* probability distribution from which this data was drawn) using data from the World Bank dataset (`wb`).
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 import polars as pl
 import numpy as np
 import matplotlib.pyplot as plt
@@ -470,7 +465,8 @@ wb = wb.rename({'Antiretroviral therapy coverage: % of people living with HIV: 2
                 'Gross national income per capita, Atlas method: $: 2016':'gni'})
 wb.head()
 ```
-````
+
+</details>
 
 ```python
 import polars as pl
@@ -516,9 +512,7 @@ plt.title("Distribution of HIV rates");
 
 Notice that the smooth KDE curve is higher when the histogram bins are taller. You can think of the height of the KDE curve as representing how "probable" it is that we randomly sample a datapoint with the corresponding value. This intuitively makes sense – if we have already collected more datapoints with a particular value (resulting in a tall histogram bin), it is more likely that, if we randomly sample another datapoint, we will sample one with a similar value (resulting in a high KDE curve).
 
-> **image — images/example_dataset_with_increasing_sample_size.png**
-> :alt: Stacked histograms of the same dataset with increasing sample sizes (10 to 50,000), showing that larger samples produce a smoother and more clearly bimodal distribution.
-> :width: 600
+![Stacked histograms of the same dataset with increasing sample sizes (10 to 50,000), showing that larger samples produce a smoother and more clearly bimodal distribution.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/example_dataset_with_increasing_sample_size.png)
 
 The visualization above can also provide another way to understand KDE. With very few samples (N=10), the histogram looks irregular and does not clearly reveal the underlying distribution. As the sample size increases (N=100, N=500, N=50,000), the overall shape becomes more stable and smoother, making the true distribution easier to see. KDE aims to capture this underlying shape even when we do not have a very large sample.
 
@@ -536,8 +530,10 @@ We'll explain what a "kernel" is momentarily.
 
 To make things simpler, let's construct a KDE for a small, artificially generated dataset of 5 datapoints: $[2.2, 2.8, 3.7, 5.3, 5.7]$. In the plot below, each vertical bar represents one data point.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 data = [2.2, 2.8, 3.7, 5.3, 5.7]
 
 sns.rugplot(data, height=0.3)
@@ -547,7 +543,8 @@ plt.ylabel("Density")
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5);
 ```
-````
+
+</details>
 
 ```python
 data = [2.2, 2.8, 3.7, 5.3, 5.7]
@@ -562,8 +559,10 @@ plt.ylim(0, 0.5);
 
 Our goal is to create the following KDE curve, which was generated automatically by `sns.kdeplot`.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 
 plt.xlabel("Data")
 plt.xlim(-3, 10)
@@ -572,7 +571,8 @@ plt.ylim(0, 0.5)
 sns.kdeplot(data, bw_method=0.65) 
 sns.histplot(data, stat='density', bins=2);
 ```
-````
+
+</details>
 
 ```python
 
@@ -586,8 +586,10 @@ sns.histplot(data, stat='density', bins=2);
 
 Alternatively, we can use `sns.histplot`. You can also get a very similar result in a single call by requesting the KDE be added to the histogram, with `kde=True` and some extra keywords:
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 
 plt.xlabel("Data")
 plt.xlim(-3, 10)
@@ -595,7 +597,8 @@ plt.ylim(0, 0.5)
 
 sns.histplot(data, bins=2, kde=True, stat="density", kde_kws=dict(cut=3, bw_method=0.65));
 ```
-````
+
+</details>
 
 ```python
 
@@ -616,8 +619,10 @@ A **bandwidth value**, usually denoted by $\alpha$, represents the width of the 
 
 Below, we place a **Gaussian kernel**, plotted in orange, over the datapoint $2.2$. A Gaussian kernel is simply the normal distribution, which you may have called a bell curve in Data 8.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 
 def gaussian_kernel(x, z, a):
     # We'll discuss where this mathematical formulation came from later
@@ -635,7 +640,8 @@ plt.ylabel("Density")
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5);
 ```
-````
+
+</details>
 
 ```python
 
@@ -658,8 +664,10 @@ plt.ylim(0, 0.5);
 
 To begin creating our KDE, we place a kernel on *each* datapoint in our dataset. For our dataset of 5 points, we will have 5 kernels.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 
 # You will work with the functions below in Lab 4
 def create_kde(kernel, pts, a):
@@ -697,7 +705,8 @@ plt.ylabel("Density")
 
 plot_separate_kernels(gaussian_kernel, data, a = 1)
 ```
-````
+
+</details>
 
 ```python
 
@@ -744,8 +753,10 @@ Above, we said that *each* kernel has an area of 1. Earlier, we also said that o
 
 In the cell below, we multiply each of our 5 kernels by $\frac{1}{5}$ to apply normalization.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5)
 plt.xlabel("Data")
@@ -754,7 +765,8 @@ plt.ylabel("Density")
 # The `norm` argument specifies whether or not to normalize the kernels
 plot_separate_kernels(gaussian_kernel, data, a = 1, norm = True)
 ```
-````
+
+</details>
 
 ```python
 plt.xlim(-3, 10)
@@ -770,8 +782,10 @@ plot_separate_kernels(gaussian_kernel, data, a = 1, norm = True)
 
 Our KDE curve is the sum of the normalized kernels. Notice that the final curve is identical to the plot generated by `sns.kdeplot` we saw earlier!
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5)
 plt.xlabel("Data")
@@ -779,7 +793,8 @@ plt.ylabel("Density")
 
 plot_kde(gaussian_kernel, data, a=1)
 ```
-````
+
+</details>
 
 ```python
 plt.xlim(-3, 10)
@@ -794,9 +809,7 @@ Note that it would be equivalent to sum the kernels and then normalize the resul
 
 ### Mathematical Notation of KDE
 
-> **image — images/kde_function.png**
-> :alt: KDE formula
-> :width: 345
+![KDE formula](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/kde_function.png)
 
 A general “KDE formula” function is given above.
 
@@ -836,41 +849,37 @@ The details of this (admittedly intimidating) formula are less important than un
 
 **Gaussian Kernel, $\alpha$ = 0.1:** 
 
-> **image — images/gaussian_0.1.png**
-> :alt: Gaussian kernel with alpha=0.1
-> :width: 345
+![Gaussian kernel with alpha=0.1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_0.1.png)
 
 **Gaussian Kernel, $\alpha$ = 1:**
 
-> **image — images/gaussian_1.png**
-> :alt: Gaussian kernel with alpha=1
-> :width: 345
+![Gaussian kernel with alpha=1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_1.png)
 
 **Gaussian Kernel, $\alpha$ = 2:** 
-> **image — images/gaussian_2.png**
-> :alt: Gaussian kernel with alpha=2
-> :width: 345
+
+![Gaussian kernel with alpha=2](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_2.png)
 
 **Gaussian Kernel, $\alpha$ = 5:** 
 
-> **image — images/gaussian_5.png**
-> :alt: Gaussian kernel with alpha=5
-> :width: 345
-
+![Gaussian kernel with alpha=5](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_5.png)
 
 #### Boxcar Kernel
 
 Another example of a kernel is the **Boxcar kernel**. The boxcar kernel assigns a uniform density to points within a "window" of the observation, and a density of 0 elsewhere. The equation below is a boxcar kernel with the center at $x_i$ and the bandwidth of $\alpha$.
 
-$$K_a(x, x_i) = \begin{cases}
+$$
+K_a(x, x_i) = \begin{cases}
         \frac{1}{\alpha}, & |x - x_i| \le \frac{\alpha}{2}\\
         0, & \text{else }
-    \end{cases}$$
+    \end{cases}
+$$
     
 The boxcar kernel is seldom used in practice – we include it here to demonstrate that a kernel function can take whatever form you would like, provided it integrates to 1 and does not output negative values.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 
 def boxcar_kernel(alpha, x, z):
     return (((x-z)>=-alpha/2)&((x-z)<=alpha/2))/alpha
@@ -880,7 +889,8 @@ alpha=1
 kde_curve = [boxcar_kernel(alpha, x, 0) for x in xs]
 plt.plot(xs, kde_curve);
 ```
-````
+
+</details>
 
 ```python
 
@@ -897,15 +907,11 @@ The diagram on the right is how the density curve for our 5 point dataset would 
 
 **KDE:**
 
-> **image — images/gaussian_kernel.png**
-> :alt: KDE of toy data with Gaussian kernel and alpha=1.
-> :width: 350
+![KDE of toy data with Gaussian kernel and alpha=1.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_kernel.png)
 
 **Boxcar:**
 
-> **image — images/boxcar_kernel.png**
-> :alt: KDE of toy data with Boxcar kernel and alpha=1.
-> :width: 350
+![KDE of toy data with Boxcar kernel and alpha=1.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/boxcar_kernel.png)
 
 Before we finish this section on KDE, it is important to note some of its downsides when used to visualize distributions:
 - They make up information: a KDE plot can make a distribution look wider, taller, or shorter than it really is.

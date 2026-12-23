@@ -54,7 +54,7 @@ for (const assign of ["lab1-memory", "lab2-crypto", "lab3-web"]) {
     const ref = readFileSync(join(REFS, refName), "utf8");
     const sub: Record<string, string> = {};
     if (lang === "c") sub[`${problem.id}.c`] = ref;
-    else sub["main.py"] = ref;
+    else sub[problem.editable[0] ?? "main.py"] = ref;
 
     const r1 = await judge(sb, lp, { problem: `cs161/${assign}/${problem.id}`, language: lang, files: sub }, "submit");
     const okRef = r1.verdict === "AC" && r1.passed === r1.total;

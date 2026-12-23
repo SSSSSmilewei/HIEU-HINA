@@ -268,7 +268,6 @@ $$
 ### Linear Algebra Approach
 
 > **tip — Linear Algebra Review: Linearity**
->
 > An expression is **linear in $\theta$** (a set of parameters) if it is a linear combination of the elements of the set. Checking if an expression can separate into a matrix product of two terms -- a **vector of $\theta$** s, and a matrix/vector **not involving $\theta$** -- is a good indicator of linearity.
 >
 > For example, consider the vector $\theta = [\theta_0, \theta_1, \theta_2]$
@@ -288,29 +287,31 @@ $$
 >
 > For example, let
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \vec{u} = \begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}, \vec{v} = \begin{bmatrix}1 \\ 1 \\ 1\end{bmatrix}
-> \end{align}
+> \end{aligned}
+> $$
 >
 > The dot product between $\vec{u}$ and $\vec{v}$ is
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \vec{u} \cdot \vec{v} &= \vec{u}^T \vec{v} = \vec{v}^T \vec{u} \\
 >   &= 1 \cdot 1 + 2 \cdot 1 + 3 \cdot 1 \\ 
 >   &= 6
-> \end{align}
+> \end{aligned}
+> $$
 >
 > While not in scope, note that we can also interpret the dot product geometrically:
 >
-> * It is the product of three things: the **magnitude** of both vectors, and the **cosine** of the angles between them: $$\vec{u} \cdot \vec{v} = ||\vec{u}|| \cdot ||\vec{v}|| \cdot {cos \theta}$$
+> * It is the product of three things: the **magnitude** of both vectors, and the **cosine** of the angles between them: $\vec{u} \cdot \vec{v} = ||\vec{u}|| \cdot ||\vec{v}|| \cdot {cos \theta}$
 
 We now know how to generate a single prediction from multiple observed features. Data scientists usually work at scale – that is, they want to build models that can produce many predictions, all at once. The vector notation we introduced above gives us a hint on how we can expedite multiple linear regression. We want to use the tools of linear algebra.
 
 Let's think about how we can apply what we did above. To accommodate for the fact that we're considering several feature variables, we'll adjust our notation slightly. Each observation can now be thought of as a row vector with an entry for each of $p$ features.
 
-> **image — images/observation.png**
-> :alt: Explanation for notation: x_i_j is the ith observation with the jth feature.
-> :width: 550
+![Explanation for notation: x_i_j is the ith observation with the jth feature.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/observation.png)
 
 To make a prediction from the *first* observation in the data, we take the dot product of the parameter vector and *first* observation vector. To make a prediction from the *second* observation, we would repeat this process to find the dot product of the parameter vector and the *second* observation vector. If we wanted to find the model predictions for each observation in the dataset, we'd repeat this process for all $n$ observations in the data. 
 
@@ -448,7 +449,6 @@ The matrix $\mathbb{X}$ is known as the **design matrix**. It contains all obser
 Our **true output** can also be represented as a vector, which we will call $\mathbb{R}^{p + 1}$. As an example, our true output in the basketball example was the actual recorded PTS (5.1, 1.7, etc.). This is distinct from the predictions our model would make for $PTS$ based on our features (FG, AST, 3PA)
 
 > **admonition — Dimension Check**
->
 > It is important to keep in mind the dimension for each of the vectors and matrices we are discussing here.
 >
 > * Any given observation $x_i$ has dimension $\mathbb{R}^{p + 1}$, or $x_i \in \mathbb{R}^{p + 1}$.
@@ -459,9 +459,7 @@ Our **true output** can also be represented as a vector, which we will call $\ma
 
 To review what is happening in the design matrix: each row represents a single observation. For example, a student in Data 100. Each column represents a feature. For example, the ages of students in Data 100. This convention allows us to easily transfer our previous work in DataFrames over to this new linear algebra perspective.
 
-> **image — images/row_col.png**
-> :alt: Illustration of how to view a DataFrame within the linear algebra framework.
-> :width: 600
+![Illustration of how to view a DataFrame within the linear algebra framework.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/row_col.png)
 
 To summarize where we have ended up, our model now takes the form $\mathbb{\hat{Y}} = \mathbb{X} \theta$. $\mathbb{\hat{Y}}$ is the **prediction vector** with $n$ elements ($\mathbb{\hat{Y}} \in \mathbb{R}^{n}$); it contains the prediction made by the model for each of the $n$ input observations. $\mathbb{X}$ is the **design matrix** with dimensions $\mathbb{X} \in \mathbb{R}^{n \times (p + 1)}$, and $\theta$ is the **parameter vector** with dimensions $\theta \in \mathbb{R}^{(p + 1)}$. Our **true output** $\mathbb{Y}$ contains $n$ elements ($\mathbb{Y} \in \mathbb{R}^{n}$).
 
@@ -470,6 +468,7 @@ To summarize where we have ended up, our model now takes the form $\mathbb{\hat{
 We now have a new approach to understanding models in terms of vectors and matrices. To accompany this new convention, we should update our understanding of risk functions and model fitting.
 
 Recall our definition of MSE:
+
 $$
 R(\theta) = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2
 $$
@@ -486,13 +485,13 @@ At its heart, the MSE is a measure of *distance* – it gives an indication of h
 >
 > The two norms we need to know for Data 100 are the L1 and L2 norms (sound familiar?). In this note, we'll focus on L2 norm. We'll dive into L1 norm in future lectures. 
 >
-> For the n-dimensional vector $$\vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}$$ its **L2 vector norm** is
+> For the n-dimensional vector $\vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}$ its **L2 vector norm** is
 >
 > $$
 > ||\vec{x}||_2 = \sqrt{(x_1)^2 + (x_2)^2 + \ldots + (x_n)^2} = \sqrt{\sum_{i=1}^n (x_i)^2}
 > $$
 >
-> The L2 vector norm is a generalization of the Pythagorean theorem in $n$ dimensions. Thus, it can be used as a measure of the **length** of a vector or even as a measure of the **distance** between two vectors. 
+> The L2 vector norm is a generalization of the Pythagorean theorem in $n$ dimensions. Thus, it can be used as a measure of the **length** of a vector or even as a measure of the **distance** between two vectors.
 
 We can express the MSE as a squared L2 norm if we rewrite it in terms of the prediction vector, $\hat{\mathbb{Y}}$, and true target vector, $\mathbb{Y}$:
 
@@ -506,13 +505,14 @@ $$
 R(\theta) = \frac{1}{n} (||\mathbb{Y} - \mathbb{X} \theta||_2)^2
 $$
 
-Under the linear algebra perspective, our new task is to fit the optimal parameter vector $\theta$ such that the cost function is minimized. Equivalently, we wish to minimize the norm $$||\mathbb{Y} - \mathbb{X} \theta||_2 = ||\mathbb{Y} - \hat{\mathbb{Y}}||_2.$$ 
+Under the linear algebra perspective, our new task is to fit the optimal parameter vector $\theta$ such that the cost function is minimized. Equivalently, we wish to minimize the norm $||\mathbb{Y} - \mathbb{X} \theta||_2 = ||\mathbb{Y} - \hat{\mathbb{Y}}||_2.$ 
 
 We can restate this goal in three ways:
 
 * Minimize the mean squared error for the linear model $\mathbb{\hat{Y}} = \mathbb{X} \theta$
 * Minimize the **distance** between the vector of true values, $\mathbb{Y}$, and the vector of predicted values, $\mathbb{\hat{Y}}$
 * Minimize the **length** of the **residual vector**, defined as:
+
 $$
 e = \mathbb{Y} - \mathbb{\hat{Y}} = \begin{bmatrix}
            y_1 - \hat{y}_1 \\
@@ -553,6 +553,7 @@ There are several equivalent terms in the context of regression. The ones we use
 * A datapoint $(x, y)$ is also called an observation.
 
 ## Geometric Derivation
+
 > **tip — Linear Algebra: Span**
 > Recall that the **span** or **column space** of a matrix $\mathbb{X}$ (denoted $span(\mathbb{X})$) is the set of all possible linear combinations of the matrix's columns. In other words, the span represents every point in space that could possibly be reached by adding and scaling some combination of the matrix columns. Additionally, if each column of $\mathbb{X}$ has length $n$, $span(\mathbb{X})$ is a subspace of $\mathbb{R}^{n}$.
 
@@ -561,9 +562,8 @@ There are 2 ways we can think about matrix-vector multiplication
 
 1. So far, we’ve thought of our model as horizontally stacked predictions per datapoint:
 
-> **image — images/matmul1.png**
-> :alt: The prediction column vector Y_hat equals the product of X, made up of vertically stacked row vectors representing observations, and theta.
-> :width: 300
+![The prediction column vector Y_hat equals the product of X, made up of vertically stacked row vectors representing observations, and theta.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/matmul1.png)
+
 2. Notice that we can express our predictions $\mathbb{\hat{Y}}$ in the following way:
 
 $$
@@ -707,15 +707,12 @@ x_{np}
 $$
 
 3. It is sometimes very helpful to think of matrix-vector multiplication as performed by columns. We can also think of $\mathbb{Y}$ as a *linear combination of feature vectors*, scaled by *parameters*.
-> **image — images/matmul2.png**
-> :alt: The prediction column vector Y_hat is the product of X and theta. This can be rewritten as the columns of X multiplied by the parameters within theta.
-> :width: 500
+
+![The prediction column vector Y_hat is the product of X and theta. This can be rewritten as the columns of X multiplied by the parameters within theta.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/matmul2.png)
 
 Up until now, we've mostly thought of our model as a scalar product between horizontally stacked observations and the parameter vector. We can also think of $\hat{\mathbb{Y}}$ as a **linear combination of feature vectors**, scaled by the **parameters**. We use the notation $\mathbb{X}_{:, i}$ to denote the $i$th column of the design matrix. 
 
-> **image — images/columns.png**
-> :alt: The prediction column vector Y_hat is the product of X and theta.
-> :width: 500
+![The prediction column vector Y_hat is the product of X and theta.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/columns.png)
 
 $$
 \hat{\mathbb{Y}} = 
@@ -742,22 +739,17 @@ This new approach is useful because it allows us to take advantage of the proper
 
 Because the prediction vector, $\hat{\mathbb{Y}} = \mathbb{X} \theta$, is a **linear combination** of the columns of $\mathbb{X}$, we know that the **predictions are contained in the span of $\mathbb{X}$**. That is, we know that $\mathbb{\hat{Y}} \in \text{Span}(\mathbb{X})$.
 
-
 ### Column Space And The Normal Equation
 
 The diagram below is a simplified view of $\text{Span}(\mathbb{X})$, assuming that each column of $\mathbb{X}$ has length $n$. Notice that the columns of $\mathbb{X}$ define a subspace of $\mathbb{R}^n$, where each point in the subspace can be reached by a linear combination of $\mathbb{X}$'s columns. The prediction vector $\mathbb{\hat{Y}}$ lies somewhere in this subspace.
 
-> **image — images/span.png**
-> :alt: Illustration of the span of X
-> :width: 600
+![Illustration of the span of X](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/span.png)
 
 Examining this diagram, we find a problem. The vector of true values, $\mathbb{Y}$, could theoretically lie *anywhere* in $\mathbb{R}^n$ space – its exact location depends on the data we collect out in the real world. However, our multiple linear regression model can only make predictions in the subspace of $\mathbb{R}^n$ spanned by $\mathbb{X}$. Remember the model fitting goal we established in the previous section: we want to generate predictions such that the distance between the vector of true values, $\mathbb{Y}$, and the vector of predicted values, $\mathbb{\hat{Y}}$, is minimized. This means that **we want $\mathbb{\hat{Y}}$ to be the vector in $\text{Span}(\mathbb{X})$ that is closest to $\mathbb{Y}$**. 
 
 Another way of rephrasing this goal is to say that we wish to minimize the length of the residual vector $e$, as measured by its $L_2$ norm. 
 
-> **image — images/residual.png**
-> :alt: The residual is now drawn on the previous graph.
-> :width: 600
+![The residual is now drawn on the previous graph.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/residual.png)
 
 The vector in $\text{Span}(\mathbb{X})$ that is closest to $\mathbb{Y}$ is always the **orthogonal projection** of $\mathbb{Y}$ onto $\text{Span}(\mathbb{X}).$ Thus, we should choose the parameter vector $\theta$ that makes the **residual vector orthogonal to any vector in $\text{Span}(\mathbb{X})$**. You can visualize this as the vector created by dropping a perpendicular line from $\mathbb{Y}$ onto the span of $\mathbb{X}$. 
 
@@ -773,16 +765,19 @@ The vector in $\text{Span}(\mathbb{X})$ that is closest to $\mathbb{Y}$ is alway
 Remember our goal is to find $\hat{\theta}$ such that we minimize the objective function $R(\theta)$. Equivalently, this is the $\hat{\theta}$ such that the residual vector $e = \mathbb{Y} - \mathbb{X} \hat{\theta}$ is orthogonal to $\text{Span}(\mathbb{X})$. 
 
 Looking at the definition of orthogonality of $\mathbb{Y} - \mathbb{X}\hat{\theta}$ to $span(\mathbb{X})$, we can write: 
+
 $$
 \mathbb{X}^T (\mathbb{Y} - \mathbb{X}\hat{\theta}) = \vec{0}
 $$
 
 Let's then rearrange the terms: 
+
 $$
 \mathbb{X}^T \mathbb{Y} - \mathbb{X}^T \mathbb{X} \hat{\theta} = \vec{0}
 $$
 
 And finally, we end up with the **normal equation**:
+
 $$
 \mathbb{X}^T \mathbb{X} \hat{\theta} = \mathbb{X}^T \mathbb{Y}
 $$
@@ -790,6 +785,7 @@ $$
 Any vector $\theta$ that minimizes MSE on a dataset must satisfy this equation.
 
 If $\mathbb{X}^T \mathbb{X}$ is invertible, we can conclude:
+
 $$
 \hat{\theta} = (\mathbb{X}^T \mathbb{X})^{-1} \mathbb{X}^T \mathbb{Y}
 $$
@@ -806,7 +802,6 @@ When using the optimal parameter vector, our residuals $e = \mathbb{Y} - \hat{\m
 $$\mathbb{X}^Te = 0 $$
 
 > **hint — Proof**
->
 > * The optimal parameter vector, $\hat{\theta}$, solves the normal equations $\implies \hat{\theta} = (\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y}$
 >
 > $$\mathbb{X}^Te = \mathbb{X}^T (\mathbb{Y} - \mathbb{\hat{Y}}) $$
@@ -844,20 +839,15 @@ To summarize:
 
 In most settings, the number of observations (n) is much greater than the number of features (p).
 
-> **image — images/solution_matrices.png**
-> :alt: Conceptual illustration of the normal equation with matrices.
-> :width: 500
+![Conceptual illustration of the normal equation with matrices.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/solution_matrices.png)
 
 In practice, instead of directly inverting matrices, we can use more efficient numerical solvers to directly solve a system of linear equations using the normal equation shown below. Note that at least one solution always exists because intuitively, we can always draw a line of best fit for a given set of data, but there may be multiple lines that are “equally good”. (Formal proof is beyond this course.)
 
-> **image — images/normal_equation.png**
-> :alt: Conceptual illustration of the normal equation with matrices.
-> :width: 400
+![Conceptual illustration of the normal equation with matrices.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/normal_equation.png)
 
 The Least Squares estimate $\hat{\theta}$ is **unique** if and only if $\mathbb{X}$ is **full column rank**.
 
 > **hint — Proof**
->
 > * We know the solution to the normal equation $\mathbb{X}^T\mathbb{X}\hat{\theta} = \mathbb{X}^T\mathbb{Y}$ is the least square estimate that minimizes the squared loss.
 > * $\hat{\theta}$ has a **unique** solution $\iff$ the square matrix $\mathbb{X}^T\mathbb{X}$ is **invertible** $\iff$ $\mathbb{X}^T\mathbb{X}$ is full rank.
 >   * The **column rank** of a square matrix is the max number of linearly independent columns it contains.
@@ -894,9 +884,7 @@ One measure of model performance is the **Root Mean Squared Error**, or RMSE. Th
 $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2}$$
 
 > **note**
->
 > Note that RMSE is more interpretable as it is in the same units as the original data. On the other hand, MSE is differentiable everywhere making it useful for running optimization algorithms like gradient descent.
-
 
 ### Multiple $R^2$
 For SLR, we used the correlation coefficient to capture the association between the target variable and a single feature variable. In a multiple linear model setting, we will need a performance metric that can account for multiple features at once. **Multiple $R^2$**, also called the **coefficient of determination**, is the **proportion of variance** of our **fitted values** (predictions) $\hat{y}_i$ to our true values $y_i$. It ranges from 0 to 1 and is effectively the *proportion* of variance in the observations that the **model explains**.
@@ -912,7 +900,6 @@ Returning to our basketball example:
 * The AST & 3PA model explains **60.9%** of the variance in the true $y$.
 
 Adding more features doesn't always mean our model is better, though! We'll see why later in the course.
-
 
 ## Demo: Predicting Penguin Bill Depth
 
@@ -956,9 +943,7 @@ shape: (146, 7)
 Suppose we could measure flippers and weight easily, but not bill dimensions.
 How can we predict **bill depth** from flipper length and/or body mass?
 
-> **image — images/penguin.png**
-> :alt: Profile illustration of a penguin. The vertical depth of the penguin's bill, measured at its base, is labeled as bill depth.
-> :width: 400
+![Profile illustration of a penguin. The vertical depth of the penguin's bill, measured at its base, is labeled as bill depth.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/penguin.png)
 
 For demo purposes, we'll drop all columns except the variables whose relationships we're interested in modeling.
 
@@ -1167,12 +1152,9 @@ We then used geometry to minimize average loss by **fitting** our model with opt
 
 In research and industry, it is common to use libraries for creating and training models. In Data 100, we will use `scikit-learn`, commonly called `sklearn`.
 
-> **image — images/sklearn.png**
-> :alt: Home page for the scikit-learn website. Three sections are featured: Classification, Regression, and Clustering.
-> :width: 500
+![Home page for the scikit-learn website. Three sections are featured: Classification, Regression, and Clustering.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/sklearn.png)
 
 > **tip — Other ML Libraries**
->
 > `scikit-learn` has many great tutorials and is the standard for simple ML tasks.
 >
 > Some other machine learning libraries include:
@@ -1404,9 +1386,7 @@ It can be easy to assume that a closed-form solution is always the fastest appro
 
 We know that the solution to the normal equation is $\hat{\theta} = (\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y}$. Let's break this down and determine the computational complexity for this solution.
 
-> **image — images/complexity_normal_solution.png**
-> :alt: Illustration of the normal equation with matrices.
-> :width: 600
+![Illustration of the normal equation with matrices.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/complexity_normal_solution.png)
 
  Let $n$ be the number of samples (rows) and $d$ be the number of features (columns). 
 

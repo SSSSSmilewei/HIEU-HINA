@@ -4,14 +4,27 @@
 # auto_https 必须关：证书由 acme.sh 管，而且开着的话 Caddy 会去绑 :80 做自动跳转（用户级绑不了，直接起不来）。
 {
 	auto_https off
+
+	# HTTP/3 的 alt-svc 会通告 UDP 8443，但路由器只转发了 TCP：浏览器探测不到白白超时，关掉
+	servers {
+		protocols h1 h2
+	}
 }
 
 https://hieu.hina.club:8443 {
 	tls __HOME__/.config/hiana-door/cert/hieu.hina.club.fullchain.cer __HOME__/.config/hiana-door/cert/hieu.hina.club.key
-	reverse_proxy 127.0.0.1:8787
+	reverse_proxy 127.0.0.1:8787 {
+		# 校内门没有 CF 在前面，客户端自带的 Cf-Connecting-Ip 不可信：一律用真实来源地址覆盖
+		header_up Cf-Connecting-Ip {remote_host}
+	}
 }
 
 # 外部 80 经路由器 DNAT 到本机 8080；跳回标准 443（路由器再 DNAT 到 8443）
 http://hieu.hina.club:8080 {
 	redir https://hieu.hina.club{uri} 308
+}
+
+# Git 仓库门面：校内 80→8080 进来，按主机名把请求分给只绑回环的 Forgejo（3310）
+http://git.hina.club:8080 {
+	reverse_proxy 127.0.0.1:3310
 }

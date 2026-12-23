@@ -30,7 +30,7 @@ int main() {
 
 This section adds three new operators: `+`, `-` and `!`. For C/C++ implementations, you can make slight modifications to the Flex part so that it specially handles these operators. But you should still remember that in Lv1, we added a rule that can match any single character. Because the three newly added operators each happen to consist of only one character, this rule can also be used to match these new contents, so it is also fine if you do not modify the Flex part.
 
-In the parsing part, you need to design some new ASTs according to the grammar rules. You may need to review the [relevant part](https://pku-minic.github.io/online-doc/#/lv1-main/parsing-main?id=设计-ast) in Lv1 about how to design an AST. Then modify your parser so that it supports generating the corresponding AST according to the newly added grammar rules.
+In the parsing part, you need to design some new ASTs according to the grammar rules. You may need to review the [relevant part](https://pku-minic.github.io/online-doc/#/lv1-main/parsing-main?id=%E8%AE%BE%E8%AE%A1-ast) in Lv1 about how to design an AST. Then modify your parser so that it supports generating the corresponding AST according to the newly added grammar rules.
 
 Note that some rules containing `|` currently appear in the EBNF, for example:
 

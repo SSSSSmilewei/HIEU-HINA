@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Define a random variable in terms of its distribution
 > * Compute the expectation and variance of a random variable
@@ -53,10 +54,13 @@ To motivate what this (rather abstract) definition means, let's consider the fol
 
 ### Example: Tossing a Coin
 Let's formally define a fair coin toss. A fair coin can land on heads ($H$) or tails ($T$), each with a probability of 0.5. With these possible outcomes, we can define a random variable $X$ as: 
-$$X = \begin{cases} 
+
+$$
+X = \begin{cases}
       1, \text{if the coin lands heads} \\
       0, \text{if the coin lands tails} 
-   \end{cases}$$
+   \end{cases}
+$$
 
 $X$ is a function with a domain (or input) of $\{H, T\}$ and a range (or output) of $\{1, 0\}$. In practice, while we don't use the following function notation, you could write the above as 
 $$X = \begin{cases}  X(H) = 1 \\ X(T) = 0 \end{cases}$$
@@ -67,9 +71,7 @@ Suppose we draw a random sample $s$ of size 3 from all students enrolled in Data
 
 We can define the random variable $Y$ as the number of data science students in our sample. Its domain is all possible samples of size 3, and its range is $\{0, 1, 2, 3\}$.
 
-> **image — images/rv.png**
-> :alt: Illustration of the population (all Data 100 students) with data science students in blue. Different random samples can be taken where the number of data science students in the sample differs.
-> :width: 600
+![Illustration of the population (all Data 100 students) with data science students in blue. Different random samples can be taken where the number of data science students in the sample differs.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/rv.png)
 
 Note that we can use random variables in mathematical expressions to create new random variables. 
 
@@ -115,26 +117,24 @@ The distribution of a random variable $X$ fully defines an RV (i.e. describes ho
 
 The *theoretical* distribution of a **discrete** random variable can also be represented using a histogram, since there are a finite number of possible outcomes. If a variable is **continuous**, meaning it can take on infinitely many values, we can illustrate its distribution using a density curve. 
 
-> **image — images/discrete_continuous.png**
-> :alt: Two plots are shown, one histogram and one a density curve.
-> :width: 700
+![Two plots are shown, one histogram and one a density curve.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/discrete_continuous.png)
 
 We often don’t know the (true) distribution and instead compute an empirical distribution. If you flip a coin 3 times and get {H, H, T}, you may ask — what is the probability that the coin will land heads? We can come up with an **empirical estimate** of $\frac{2}{3}$, though the true probability might be $\frac{1}{2}$.
 
 Probabilities are areas. For discrete random variables, the *area of the red bars* represents the probability that a discrete random variable $X$ falls within those values. For continuous random variables, the *area under the curve* represents the probability that a continuous random variable $Y$ falls within those values.
 
-> **image — images/probability_areas.png**
-> :alt: Two plots are shown. On the left, the plot is titled Distribution of discrete random variable X and shows a histogram. On the right is the plot titled Distribution of continuous random variable Y and shows a density curve.
-> :width: 600
+![Two plots are shown. On the left, the plot is titled Distribution of discrete random variable X and shows a histogram. On the right is the plot titled Distribution of continuous random variable Y and shows a density curve.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/probability_areas.png)
 
 If we sum up the **total area** of the bars/under the density curve, we should get 100%, or 1. Continuous random variables are more complex (requiring a probability density function), so take a probability class like Data 140 to learn more.
 
 One common probability distribution is the **Bernoulli** distribution which is a **binary variable** that takes on **two values**: 0 or 1. For example, 
 
-$$X = \begin{cases} 
+$$
+X = \begin{cases}
       1, \text{if the coin lands heads} \\
       0, \text{if the coin lands tails} 
-   \end{cases}$$
+   \end{cases}
+$$
 
 The Bernoulli distribution is **parameterized by p**, the probability P(X=1), and the outcomes can be seen in the **probability table** below. Note that we use the notation **X ~ Bernoulli(p)** to denote that the **random variable X** has a Bernoulli distribution with parameter p.
 
@@ -165,8 +165,8 @@ There are several ways to describe a random variable. The methods shown above �
 ### Expectation
 The **expectation** of a *discrete* random variable $X$ is the **weighted average** of the values of $X$, where the weights are the probabilities of each value occurring. There are two equivalent ways to compute the expectation: 
 
-1. Apply the weights one *sample* at a time: $$\mathbb{E}[X] = \sum_{\text{all possible } s} X(s) P(s)$$.
-2. Apply the weights one possible *value* at a time: $$\mathbb{E}[X] = \sum_{x \in X} x \cdot P(X = x)$$
+1. Apply the weights one *sample* at a time: $\mathbb{E}[X] = \sum_{\text{all possible } s} X(s) P(s)$.
+2. Apply the weights one possible *value* at a time: $\mathbb{E}[X] = \sum_{x \in X} x \cdot P(X = x)$
 
 The latter is more commonly used as we are usually just given the distribution, not all possible samples.
 
@@ -178,17 +178,23 @@ We want to emphasize that the **expectation is a *number*, not a random variable
 
 #### Example 1: Coin Toss
 Going back to our coin toss example, we define a random variable $X$ as: 
-$$X = \begin{cases} 
+
+$$
+X = \begin{cases}
       1, \text{if the coin lands heads} \\
       0, \text{if the coin lands tails} 
-   \end{cases}$$
+   \end{cases}
+$$
    
 We can calculate its expectation $\mathbb{E}[X]$ using the second method of applying the weights one possible value at a time: 
-$$\begin{align}
+
+$$
+\begin{aligned}
  \mathbb{E}[X] &= \sum_{x} x P(X=x) \\
  &= 1 * 0.5 + 0 * 0.5 \\
  &= 0.5
-\end{align}$$
+\end{aligned}
+$$
 
 Note that $\mathbb{E}[X] = 0.5$ is not a possible value of $X$; it's an average. **The expectation of X does not need to be a possible value of X**.
 
@@ -203,12 +209,15 @@ Consider the random variable $X$:
 | 8 | 0.3 |
 
 To calculate its expectation, 
-$$\begin{align}
+
+$$
+\begin{aligned}
  \mathbb{E}[X] &= \sum_{x} x P(X=x) \\
  &= 3 * 0.1 + 4 * 0.2 + 6 * 0.4 + 8 * 0.3 \\
  &= 0.3 + 0.8 + 2.4 + 2.4 \\
  &= 5.9
-\end{align}$$
+\end{aligned}
+$$
 
 Again, note that $\mathbb{E}[X] = 5.9$ is not a possible value of $X$; it's an average. **The expectation of X does not need to be a possible value of X**.
 
@@ -217,7 +226,7 @@ The **variance** of a random variable is a measure of its chance error. It is de
 
 $$\text{Var}(X) = \mathbb{E}[(X-\mathbb{E}[X])^2]$$
 
-The units of variance are the square of the units of $X$. To get it back to the right scale, use the standard deviation of $X$: $$\text{SD}(X) = \sqrt{\text{Var}(X)}$$
+The units of variance are the square of the units of $X$. To get it back to the right scale, use the standard deviation of $X$: $\text{SD}(X) = \sqrt{\text{Var}(X)}$
 
 Like with expectation, **variance and standard deviation are numbers, not random variables**! Variance helps us describe the **variability** of a random variable. It is the **expected squared error** between the **random variable** and its **expected value**. As you will see shortly, we can use variance to help us quantify the **chance error** that arises when using a sample $X$ to estimate the **population mean**.
 
@@ -230,12 +239,14 @@ $$\text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$$
 This form is often more convenient to use when computing the variance of a variable by hand, and it is also useful in Mean Squared Error calculations, as $\mathbb{E}[X^2] = \text{Var}(X)$ if $X$ is centered and $E(X)=0$.
 
 > **tip — Proof**
-> $$\begin{align}
+> $$
+> \begin{aligned}
 >    \text{Var}(X) &= \mathbb{E}[(X-\mathbb{E}[X])^2] \\
 >    &= \mathbb{E}[X^2 - 2\mathbb{E}[X]X + \mathbb{E}[X]^2] \\
 >    &= \mathbb{E}[X^2] - 2 \mathbb{E}[X]\mathbb{E}[X] + \mathbb{E}(X)^2\\
 >    &= \mathbb{E}[X^2] - (\mathbb{E}[X])^2
-> \end{align}$$
+> \end{aligned}
+> $$
 
 How do we compute $\mathbb{E}[X^2]$? Any function of a random variable is *also* a random variable. That means that by squaring $X$, we've created a new random variable. To compute $\mathbb{E}[X^2]$, we can simply apply our definition of expectation to the random variable $X^2$.
 
@@ -243,26 +254,31 @@ $$\mathbb{E}[X^2] = \sum_{x} x^2 P(X = x)$$
 
 ### Example: Die
 Let $X$ be the outcome of a single fair die roll. $X$ is a random variable defined as 
-$$X = \begin{cases} 
+
+$$
+X = \begin{cases}
       \frac{1}{6}, \text{if } x \in \{1,2,3,4,5,6\} \\
       0, \text{otherwise} 
-   \end{cases}$$
+   \end{cases}
+$$
 
-> **caution — [X]?$**
-> :class: dropdown
-> $$ \begin{align} 
+> **caution — What's the expectation, $\mathbb{E}[X]?$**
+> $$
+> \begin{aligned}
 >          \mathbb{E}[X] &= 1\big(\frac{1}{6}\big) + 2\big(\frac{1}{6}\big) + 3\big(\frac{1}{6}\big) + 4\big(\frac{1}{6}\big) + 5\big(\frac{1}{6}\big) + 6\big(\frac{1}{6}\big) \\
 >          &= \big(\frac{1}{6}\big)( 1 + 2 + 3 + 4 + 5 + 6) \\
 >          &= \frac{7}{2}
->       \end{align}$$
+>       \end{aligned}
+>       $$
 
-> **caution — (X)?$**
-> :class: dropdown
+> **caution — What's the variance, $\text{Var}(X)?$**
 > Using Approach 1 (definition): 
->    $$\begin{align} 
+>    $$
+>    \begin{aligned}
 >       \text{Var}(X) &= \big(\frac{1}{6}\big)((1 - \frac{7}{2})^2 + (2 - \frac{7}{2})^2 + (3 - \frac{7}{2})^2 + (4 - \frac{7}{2})^2 + (5 - \frac{7}{2})^2 + (6 - \frac{7}{2})^2) \\
 >       &= \frac{35}{12}
->    \end{align}$$
+>    \end{aligned}
+>    $$
 >
 > Using Approach 2 (property): 
 > $$\mathbb{E}[X^2] = \sum_{x} x^2 P(X = x) = \frac{91}{6}$$
@@ -270,9 +286,7 @@ $$X = \begin{cases}
 
 We can summarize our discussion so far in the following diagram. Below are different ways to describe a random variable.
 
-> **image — images/exp_var_new2.png**
-> :alt: A variable can be summarized by descriptions like a probability distribution or a histogram of sampled samples. It can also be summarized by properities like expectation, variance, skewness, kurtosis, and more.
-> :width: 800
+![A variable can be summarized by descriptions like a probability distribution or a histogram of sampled samples. It can also be summarized by properities like expectation, variance, skewness, kurtosis, and more.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/exp_var_new2.png)
 
 ## Sums of Random Variables
 Often, we will work with multiple random variables at the same time. **A function of a random variable is also a random variable.** If you create multiple random variables based on your sample, then functions of those random variables are also random variables.
@@ -288,7 +302,7 @@ For example, if $X_1, X_2, ..., X_n$ are random variables, then so are all of th
 Many functions of random variables that we are interested in (e.g., counts, means) involve sums of random variables, so let's dive deeper into the properties of sums of random variables.
 
 ### Properties of Expectation 
-Instead of simulating full distributions, we often just compute expectation and variance directly. Recall the definition of expectation: $$\mathbb{E}[X] = \sum_{\text{all possible}\ x} x P(X=x)$$
+Instead of simulating full distributions, we often just compute expectation and variance directly. Recall the definition of expectation: $\mathbb{E}[X] = \sum_{\text{all possible}\ x} x P(X=x)$
 
 From it, we can derive some useful properties: 
 
@@ -297,26 +311,28 @@ From it, we can derive some useful properties:
 $$\mathbb{E}[aX+b] = aE[\mathbb{X}] + b$$
 
 > **tip — Proof**
->
-> \begin{align}
+> $$
+> \begin{aligned}
 >         \mathbb{E}[aX+b] &= \sum_{x} (ax + b) P(X=x) \\
 >         &= \sum_{x} (ax P(X=x) + bP(X=x)) \\
 >         &= a\sum_{x}xP(X=x) + b\sum_{x}P(X=x)\\
 >         &= a\mathbb{E}(X) + b * 1
-> \end{align}
+> \end{aligned}
+> $$
 
 2. Expectation is also linear in *sums* of random variables. 
 
 $$\mathbb{E}[X+Y] = \mathbb{E}[X] + \mathbb{E}[Y]$$
 
 > **tip — Proof**
->
-> \begin{align}
+> $$
+> \begin{aligned}
 >     \mathbb{E}[X+Y] &= \sum_{s} (X+Y)(s) P(s) \\
 >     &= \sum_{s} (X(s)P(s) + Y(s)P(s)) \\
 >     &= \sum_{s} X(s)P(s) + \sum_{s} Y(s)P(s)\\
 >     &= \mathbb{E}[X] + \mathbb{E}[Y]
-> \end{align}
+> \end{aligned}
+> $$
 
 3. If $g$ is a non-linear function, then in general, 
 $$\mathbb{E}[g(X)] \neq g(\mathbb{E}[X])$$ 
@@ -326,80 +342,80 @@ For example, if $X$ is -1 or 1 with equal probability, then $\mathbb{E}[X] = 0$,
 Using these properties, we can again better understand how we got from the original definition of variance to the computational definition.
 
 > **tip — Proof**
->
-> \begin{align}
+> $$
+> \begin{aligned}
 >    \text{Var}(X) &= \mathbb{E}[(X-\textcolor{blue}{\mathbb{E}[X]})^2] \hspace{2em} \text{Constants inside expectations are colored \textcolor{blue}{blue}} \\
 >    &= \mathbb{E}[X^2 - \textcolor{blue}{2\mathbb{E}[X]}X + \textcolor{blue}{\mathbb{E}[X]}^2] \hspace{2em} \text{Expanding the square}\\
 >    &= \mathbb{E}[X^2] - \mathbb{E}[\textcolor{blue}{2\mathbb{E}[X]}X] +\mathbb{E}[\textcolor{blue}{\mathbb{E}[X]}^2] \hspace{2em} \text{by Property 2}\\
 >    &= \mathbb{E}[X^2] - 2 \mathbb{E}[X]\mathbb{E}[X] +\mathbb{E}[X]^2 \hspace{2em} \text{by Property 1}\\
 >    &= \mathbb{E}[X^2] - 2 \mathbb{E}[X]^2 +\mathbb{E}[X]^2 \hspace{2em} \text{Algebra}\\
 >    &= \mathbb{E}[X^2] - (\mathbb{E}[X])^2
-> \end{align}
+> \end{aligned}
+> $$
 
 ### Properties of Variance
-Let's now get into the properties of variance. Recall the definition of variance: $$\text{Var}(X) = \mathbb{E}[(X-\mathbb{E}[X])^2]$$
+Let's now get into the properties of variance. Recall the definition of variance: $\text{Var}(X) = \mathbb{E}[(X-\mathbb{E}[X])^2]$
 
 Combining it with the properties of expectation, we can derive some useful properties: 
 
 1. Unlike expectation, variance is *non-linear*. The variance of the linear transformation $aX+b$ is:
 $$\text{Var}(aX+b) = a^2 \text{Var}(X)$$
 
-* Subsequently, $$\text{SD}(aX+b) = |a| \text{SD}(X)$$
+* Subsequently, $\text{SD}(aX+b) = |a| \text{SD}(X)$
 * The full proof of this fact can be found using the definition of variance. As general intuition, consider that $aX+b$ scales the variable $X$ by a factor of $a$, then shifts the distribution of $X$ by $b$ units. 
 
 > **tip — Proof**
-> We know that $$\mathbb{E}[aX+b] = aE[\mathbb{X}] + b$$
+> We know that $\mathbb{E}[aX+b] = aE[\mathbb{X}] + b$
 >
 > In order to compute $\text{Var}(aX+b)$, consider that a shift by $b$ units does not affect spread, so $\text{Var}(aX+b) = \text{Var}(aX)$.
 >
 > Then, 
-> $$\begin{align}
+> $$
+> \begin{aligned}
 >     \text{Var}(aX+b) &= \text{Var}(aX) \\
 >     &= \mathbb{E}[(aX)^2] - (\mathbb{E}[aX])^2 \\
 >     &= \mathbb{E}[a^2 X^2] - (a\mathbb{E}[X])^2\\
 >     &= a^2 (\mathbb{E}[X^2] - (\mathbb{E}[X])^2) \\
 >     &= a^2 \text{Var}(X)
-> \end{align}$$
+> \end{aligned}
+> $$
 
 * Shifting the distribution by $b$ *does not* impact the *spread* of the distribution. Thus, $\text{Var}(aX+b) = \text{Var}(aX)$.
 * Scaling the distribution by $a$ *does* impact the spread of the distribution.
 
-> **image — images/transformation.png**
-> :alt: Three illustrations. First, the distribution of X. Then the distribution of 3X that is 3 times wider than the first. And then the distribution of 3X+5 that is now shifted to the right of the other two distributions.
-> :width: 600
+![Three illustrations. First, the distribution of X. Then the distribution of 3X that is 3 times wider than the first. And then the distribution of 3X+5 that is now shifted to the right of the other two distributions.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/transformation.png)
 
 2. Variance of sums of random variables is affected by the (in)dependence of the random variables.
 $$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\text{Cov}(X,Y)$$
 $$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) \qquad \text{if } X, Y \text{ independent}$$
-
 
 > **tip — Proof**
 > The variance of a sum is affected by the dependence between the two random variables that are being added. Let’s expand the definition of $\text{Var}(X + Y)$ to see what’s going on.
 >
 > To simplify the math, let $\mu_x = \mathbb{E}[X]$ and $\mu_y = \mathbb{E}[Y]$.
 >
-> $$ \begin{align}
+> $$
+> \begin{aligned}
 > \text{Var}(X + Y) &= \mathbb{E}[(X+Y- \mathbb{E}(X+Y))^2] \\
 > &= \mathbb{E}[((X - \mu_x) + (Y - \mu_y))^2] \\
 > &= \mathbb{E}[(X - \mu_x)^2 + 2(X - \mu_x)(Y - \mu_y) + (Y - \mu_y)^2] \\
 > &= \mathbb{E}[(X - \mu_x)^2] + \mathbb{E}[(Y - \mu_y)^2] + 2\mathbb{E}[(X - \mu_x)(Y - \mu_y)] \\
 > &= \text{Var}(X) + \text{Var}(Y) + 2\mathbb{E}[(X - \mu_x)(Y - \mu_y)] \\
 > &= \text{Var}(X) + \text{Var}(Y) + 2\text{Cov}(X,Y)
-> \end{align}$$
+> \end{aligned}
+> $$
 
 ### Example: Two Dice
 
 Let $X_1$ and $X_2$ be numbers on two dice rolls. Assume $X_1, X_2$ are i.i.d.
 
 > **note — Is the expectation of $2X_1$ and $X_1 + X_2$ the same?**
-> :class: dropdown
 > Yes.
 > $$\mathbb{E}(2X_1) = 2\mathbb{E}(X_1) = 2*3.5 = 7$$
 >
 > $$\mathbb{E}(X_1 + X_2) = \mathbb{E}(X_1) + \mathbb{E}(X_2) = 3.5 + 3.5 = 7$$
 
 > **note — Is the variance of $2X_1$ and $X_1 + X_2$ the same?**
-> :class: dropdown
 > No. Note that $2X_1$ is twice the value of the first die, which is *different* from summing the values of two dice.
 >
 > $$ \text{Var}(2X_1) = 2^2\text{Var}(X) = 4\text{Var}(X_1)$$
@@ -412,16 +428,19 @@ Let $X_1$ and $X_2$ be numbers on two dice rolls. Assume $X_1, X_2$ are i.i.d.
 Let $X \sim \mathrm{Bernoulli}(p)$, where $X$ takes the value $1$ with probability $p$ and $0$ with probability $1-p$.
 
 The expectation of $X$ is
+
 $$
 \mathbb{E}[X] = 1 \cdot p + 0 \cdot (1-p) = p.
 $$
 This means that over many repeated trials, the average value of a Bernoulli random variable approaches $p$.
 
 To find the variance, first note that
+
 $$
 \mathbb{E}[X^2] = 1^2 \cdot p + 0^2 \cdot (1-p) = p.
 $$
 Therefore,
+
 $$
 \mathrm{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = p - p^2 = p(1-p).
 $$
@@ -430,12 +449,14 @@ Thus, a Bernoulli random variable has expectation $p$ and variance $p(1-p)$. The
 
 ### Example: Binomial Distribution
 Let $Y \sim \mathrm{Binomial}(n,p)$. A binomial random variable can be expressed as the sum of $n$ independent Bernoulli random variables:
+
 $$
 Y=\sum_{i=1}^n X_i,
 $$
 where each $X_i \sim \mathrm{Bernoulli}(p)$.
 
 Using the linearity of expectation and the fact that $\mathbb{E}[X_i]=p$, we obtain
+
 $$
 \mathbb{E}[Y]
 =\mathbb{E}\!\left[\sum_{i=1}^n X_i\right]
@@ -444,6 +465,7 @@ $$
 $$
 
 Since the $X_i$ are independent, their variances add, and because $\mathrm{Var}(X_i)=p(1-p)$, it follows that
+
 $$
 \mathrm{Var}(Y)
 =\mathrm{Var}\!\left(\sum_{i=1}^n X_i\right)
@@ -485,15 +507,11 @@ Note that in Data 100, you'll never be expected to prove that random variables a
 
 Now let's walk through an example. Say $X_1$ and $X_2$ be numbers on rolls of two fair dice. $X_1$ and $X_2$ are i.i.d, so  $X_1$ and $X_2$ have the same distribution. However, the sums $Y = X_1 + X_1 = 2X_1$ and $Z=X_1+X_2$ have different distributions but the same expectation (7).
 
-> **image — images/yz_distribution.png**
-> :alt: Distributions of Y and Z.
-> :width: 500
+![Distributions of Y and Z.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/yz_distribution.png)
 
 However, looking at the graphs and running this through simulation, we can see that the left distribution ($Y = 2X_1$) has a larger variance.
 
-> **image — images/yz.png**
-> :alt: Y and Z have the same expectation, but Y has a greater variance and standard deviation.
-> :width: 200
+![Y and Z have the same expectation, but Y has a greater variance and standard deviation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/probability_1/images/yz.png)
 
 ### Summary 
 * Let $X$ be a random variable with distribution $P(X=x)$. 

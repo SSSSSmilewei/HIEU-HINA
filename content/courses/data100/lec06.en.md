@@ -1,5 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
+
+
 > **note — Learning Outcomes**
 > - Understand Python string manipulation, `polars` `.str` methods
 > - Parse and create regex, with a reference table
@@ -31,14 +33,15 @@ First, we'll introduce a few methods useful for string manipulation. The followi
 | Length | `len(s)` | `ser.str.len_chars()` |
 | Strip | `s.strip()` | `ser.str.strip_chars()` |
 
-
 We'll discuss the differences between Python string functions and Polars `.str` methods in the following section on canonicalization.
 
 ### Canonicalization
 Assume we want to merge the given tables.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 import polars as pl
 
 with open('data/county_and_state.csv') as f:
@@ -47,7 +50,8 @@ with open('data/county_and_state.csv') as f:
 with open('data/county_and_population.csv') as f:
     county_and_pop = pl.read_csv(f)
 ```
-````
+
+</details>
 
 ```python
 import polars as pl
@@ -249,7 +253,6 @@ There are four basic operations with regular expressions.
 | `Closure`: `*`<br />(zero or more) | 2 | `AB*A` | `AA`<br />`ABBBBBBA` | `AB`<br />`ABABA` |
 | `Group`: `()` <br />(parenthesis) | 1 | `A(A\|B)AAB`<br /><br />`(AB)*A` | `AAAAB`<br />`ABAAB`<br />`A`<br />`ABABABABA` | Every other string<br /><br />`AA`<br />`ABBA` |
 
-
 Notice how these metacharacter operations are ordered. Rather than being literal characters, these **metacharacters** manipulate adjacent characters. `()` takes precedence, followed by `*`, and finally `|`. This allows us to differentiate between very different regex commands like `AB*` and `(AB)*`. The former reads "`A` then zero or more copies of `B`", while the latter specifies "zero or more copies of `AB`".
 
 #### Examples
@@ -257,7 +260,6 @@ Notice how these metacharacter operations are ordered. Rather than being literal
 **Question 1**: Give a regular expression that matches `moon`, `moooon`, etc. Your expression should match any even number of `o`s except zero (i.e. don’t match `mn`).
 
 > **note — Answer 1**
-> :class: dropdown
 > `moo(oo)*n`
 >
 > - Hardcoding `oo` before the capture group ensures that `mn` is not matched.
@@ -266,8 +268,6 @@ Notice how these metacharacter operations are ordered. Rather than being literal
 **Question 2**: Using only basic operations, formulate a regex that matches `muun`, `muuuun`, `moon`, `moooon`, etc. Your expression should match any even number of `u`s or `o`s except zero (i.e. don’t match `mn`).
 
 > **note — Answer 2**
-> :class: dropdown
->
 > `m(uu(uu)*|oo(oo)*)n`
 >
 > - The leading `m` and trailing `n` ensures that only strings beginning with `m` and ending with `n` are matched.
@@ -306,7 +306,6 @@ Let's analyze a few examples of complex regular expressions.
 | **1.** `.*SPB.*` | `RASPBERRY` <br /> `SPBOO` | `SUBSPACE` <br /> `SUBSPECIES` |
 | **2.** `[0-9]{3}-[0-9]{2}-[0-9]{4}` | `231-41-5121` <br /> `573-57-1821` | `231415121` <br /> `57-3571821` |
 | **3.** `[a-z]+@([a-z]+\.)+(edu\|com)` | `horse@pizza.com` <br /> `horse@pizza.food.com` | `frank_99@yahoo.com` <br /> `hug@cs` |
-
 
 **Explanations**
 
@@ -366,8 +365,6 @@ log_lines[0]
 **Question**: Give a regular expression that matches everything contained within and including the brackets - the day, month, year, hour, minutes, seconds, and time zone.
 
 > **note — Answer**
-> :class: dropdown
->
 > `\[.*\]`
 >
 > - Notice how matching the literal `[` and `]` is necessary. Therefore, an escape character `\` is required before both `[` and `]` — otherwise these metacharacters will match character classes. 
@@ -624,7 +621,6 @@ print(day, month, year, hour, minute, second, time_zone)
 | `'ab' in s` | `re.search(...)` | `ser.str.contains(...)` |
 | `len(s)` | | `ser.str.len_chars()` |
 | `s.strip()` | | `ser.str.strip_chars()` |
-
 
 ## Limitations of Regular Expressions
 

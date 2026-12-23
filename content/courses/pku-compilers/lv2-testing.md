@@ -27,6 +27,6 @@ compiler -riscv 输入文件 -o 输出文件
 
 ## 在线评测
 
-?> **TODO:** 待补充.
+北大校内 OJ 仅面向选课同学开放；站内自学请先在本地 Docker 环境跑通上述 `autotest` 命令，同时完成对应阶段的站内判题作业与结课测验。
 
 关于在线评测系统的详细使用方法, 请参考[在线评测使用说明](https://pku-minic.github.io/online-doc/#/misc-app-ref/oj).

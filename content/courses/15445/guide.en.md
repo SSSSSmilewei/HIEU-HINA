@@ -2,7 +2,7 @@
 
 > This study guide was compiled by the HINA Association from the official CMU 15-445 lecture notes (by Andy Pavlo et al.); the English and Chinese versions are aligned paragraph by paragraph. Official notes © the CMU Database Group; compilation and translation © the HINA Association. Unofficial study aid for on-campus, non-commercial learning only; do not redistribute.
 
-This course is Carnegie Mellon University's introduction to database systems (15-445/645 Database Systems), taught by the database star Andy Pavlo. It covers the design and implementation of a database management system: storage and buffer pools, hash tables and B+ tree indexes, query execution and optimization, concurrency control, logging and crash recovery, and distributed databases. The course ships with a purpose-built teaching database, BusTub, in which students implement these core components by hand. The content on this site follows the official Lecture Notes and the official BusTub project of the **Fall 2024** semester.
+This course is Carnegie Mellon University's introduction to database systems (15-445/645 Database Systems), taught by the database star Andy Pavlo. It covers the design and implementation of a database management system: storage and buffer pools, hash tables and B+ tree indexes, query execution and optimization, concurrency control, logging and crash recovery, and distributed databases. The course ships with a purpose-built teaching database, BusTub, in which students implement these core components by hand. The lecture notes and Projects P1–P4 on this site follow the **Fall 2024** official Lecture Notes and BusTub release, while P0 uses the classic **Fall 2023** Copy-On-Write Trie project.
 
 ## How the Content on This Site Is Organized
 

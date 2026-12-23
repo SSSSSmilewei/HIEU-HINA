@@ -114,7 +114,7 @@ reshape back to $3 \times 3$ to obtain the convolution output:
 
 $$y = \begin{pmatrix} 44 & 54 & 64 \\ 84 & 94 & 104 \\ 124 & 134 & 144 \end{pmatrix}$$
 
-The 1st output $y_{11} = 1 \times 1 + 2 \times 2 + 3 \times 5 + 4 \times 6 = 44$ is exactly consistent with computing directly according to the sliding-window definition; the 9 numbers can be checked all together with a few lines of NumPy. The multi-channel case is completely isomorphic: $X_{col}$ becomes $(k \cdot k \cdot C_{in}) \times (\text{位置数})$, and the flattened kernels are stacked into a matrix $W_{2d}$ of $C_{out} \times (k \cdot k \cdot C_{in})$, and one multiplication yields the output $C_{out} \times \text{位置数}$.
+The 1st output $y_{11} = 1 \times 1 + 2 \times 2 + 3 \times 5 + 4 \times 6 = 44$ is exactly consistent with computing directly according to the sliding-window definition; the 9 numbers can be checked all together with a few lines of NumPy. The multi-channel case is completely isomorphic: $X_{col}$ becomes $(k \cdot k \cdot C_{in}) \times (\text{positions})$, and the flattened kernels are stacked into a matrix $W_{2d}$ of $C_{out} \times (k \cdot k \cdot C_{in})$, and one multiplication yields the output $C_{out} \times \text{positions}$.
 
 ### Code snippet
 
@@ -128,7 +128,7 @@ def im2col(x, k, stride=1):
     cols = []
     for i in range(out_h):
         for j in range(out_w):
-            patch = x[i:i + k, j:j + k]        # 取出 k x k 的局部窗口
+            patch = x[i * stride:i * stride + k, j * stride:j * stride + k]  # 取出 k x k 的局部窗口
             cols.append(patch.reshape(-1))     # 按行展平，作为一列
     return np.stack(cols, axis=1)
 
@@ -148,7 +148,7 @@ Why it is still worth it: matrix multiplication is the most heavily optimized op
 
 ## Convolution operators in Needle
 
-Official homework HW4 requires implementing the `Conv` operator in Needle. The storage order follows the official implementation notebook's NHWC: input $Z$ has shape $(N, H, W, C_{in})$, weight shape $(K, K, C_{in}, C_{out})$, bias $(C_{out},)$. The forward pass is just the batched version of the im2col process above:
+Official homework HW4 requires implementing the `Conv` operator in Needle. The storage order follows the official implementation notebook's NHWC: input $Z$ has shape $(N, H, W, C_{in})$, weight shape $(K, K, C_{in}, C_{out})$, bias $(C_{out},)$. Note that compared to the classic textbook "one window per column" layout above, Needle and on-site Homework 4 store the transpose — **one receptive field per row** with shape $(N \cdot o_h o_w,\, K^2 C_{in})$ (e.g. $9 \times 4$ for a $4\times 4$ input with a $2\times 2$ kernel) — so that batch and spatial axes stay on the leading row axis for right-multiplying by $W_{2d}$:
 
 ```python
 def conv_forward(X, W, stride=1, pad=0):

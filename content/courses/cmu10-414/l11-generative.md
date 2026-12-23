@@ -66,11 +66,11 @@ $$D^*(x) = \sigma\big({-x\,(1+\mu) + (\mu^2 - 1)/2}\big).$$
 
 **饱和与非饱和损失。**原极小极大目标里，生成器要最小化 $\mathbb{E}_z[\log(1 - D(G(z)))]$，称**饱和损失**。问题出在训练初期：$G$ 很差、$D$ 轻松分出真假，$D(G(z)) \approx 0$，此时这个目标对判别器得分 $t$（$D = \sigma(t)$）的导数是
 
-$$\frac{\partial}{\partial t}\log\big(1 - \sigma(t)\big) = -\sigma(t) \;\to\; 0 \quad (t \text{ 很负时}),$$
+$$\frac{\partial}{\partial t}\log\big(1 - \sigma(t)\big) = -\sigma(t) \;\to\; 0 \quad (t \ll 0),$$
 
 **梯度消失**——生成器站在一个极平的坡上，无路可下。Goodfellow 的修正：把生成器损失换成**非饱和（non-saturating）**版本 $\mathbb{E}_z[-\log D(G(z))]$。在最优判别器下两者有相同的最优解与下降方向，但梯度行为天壤之别：
 
-$$\frac{\partial}{\partial t}\big({-\log\sigma(t)}\big) = -\big(1 - \sigma(t)\big) \;\to\; -1 \quad (t \text{ 很负时}),$$
+$$\frac{\partial}{\partial t}\big({-\log\sigma(t)}\big) = -\big(1 - \sigma(t)\big) \;\to\; -1 \quad (t \ll 0),$$
 
 判别器越自信"这是假的"，反传给生成器的梯度反而越大、越健康。今天几乎所有实现用的都是非饱和形式。
 

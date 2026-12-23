@@ -39,14 +39,14 @@ To ensure that the tests run properly, your compiler must meet the following req
 You can use C/C++/Rust to implement your compiler. Also, to make it convenient for the test program to compile your compiler project during testing, one of the following three types of files must exist in the project root directory:
 
 * **`Makefile` or `makefile` file:**
-  * Compilation command line: `make BUILD_DIR="build目录" LIB_DIR="libkoopa目录" INC_DIR="libkoopa头文件目录" -C "项目目录"`.
+  * Compilation command line: `make BUILD_DIR="<build-dir>" LIB_DIR="<libkoopa-dir>" INC_DIR="<libkoopa-include-dir>" -C "<project-dir>"`.
   * Requirements: Your `Makefile` must, based on the value of the `BUILD_DIR` parameter, output the generated executable file into that directory and name it `compiler`. If your compiler depends on `libkoopa`, you can use the `LIB_DIR` and `INC_DIR` parameters when linking to obtain the directory containing `libkoopa` and its header files.
 * **`CMakeLists.txt` file:**
-  * Generate compilation script: `cmake -S "项目目录" -B "build目录" -DLIB_DIR="libkoopa目录" -DINC_DIR="libkoopa头文件目录"`.
-  * Compilation command line: `cmake --build "build目录"`.
+  * Generate compilation script: `cmake -S "<project-dir>" -B "<build-dir>" -DLIB_DIR="<libkoopa-dir>" -DINC_DIR="<libkoopa-include-dir>"`.
+  * Compilation command line: `cmake --build "<build-dir>"`.
   * Requirements: Your `CMakeLists.txt` must output the executable file directly to the root directory of the specified `build` directory, and name it `compiler`. If your compiler depends on `libkoopa`, you can use the `LIB_DIR` and `INC_DIR` parameters when linking to obtain the directory containing `libkoopa` and its header files.
 * **`Cargo.toml` file:**
-  * Compilation command line: `cargo build --manifest-path "Cargo.toml的路径" --release`.
+  * Compilation command line: `cargo build --manifest-path "<path-to-Cargo.toml>" --release`.
   * Requirements: You do not need to worry about anything else.
 
 ### Input Format
@@ -57,7 +57,7 @@ The compiler must be able to read command-line arguments in the following format
 compiler 阶段 输入文件 -o 输出文件
 ```
 
-where `输入文件` is the path of the SysY file, `输出文件` is the compiler's output file path, and the `阶段` option can be:
+where `<input-file>` is the path of the SysY file, `<output-file>` is the compiler's output file path, and the `<stage>` option can be:
 
 * `-koopa`: Functional test for the SysY to Koopa IR stage; in this case, your compiler must output the compiled Koopa IR of the input SysY program to the output file.
 * `-riscv`: Functional test for the SysY to RISC-V stage; in this case, your compiler must output the compiled RISC-V assembly of the input SysY program to the output file.
@@ -124,7 +124,7 @@ The lab environment includes an automatic test script named `autotest`. After en
 autotest 阶段 编译器项目目录
 ```
 
-Here, the `阶段` option has the same meaning as the `阶段` option in the compiler command line.
+Here, the `<stage>` option has the same meaning as the `<stage>` option in the compiler command line.
 
 For example, your compiler project (you only need to keep the project itself; there is no need to compile it in advance) is located at `/root/compiler`, and you want to test the correctness of the Koopa IR output by your compiler; you can run:
 
@@ -250,7 +250,7 @@ GDB will stop at the entry of the `main` function, and you can see that the disa
 
 During debugging, if the program exits, or you operate GDB to actively kill the program, `qemu-riscv32-static` will also exit accordingly. At this point, you can no longer execute `r` or any other command in the debugger to restart the program and perform a second round of debugging. Unless you exit the debugger, return to the shell, and execute the previous QEMU command again.
 
-This seems quite troublesome. You might lament: why does Docker open only one terminal window for you? If it could start multiple terminals, you could run QEMU in one terminal and debug in another. It is great that you have realized this problem! Installing programs such as `screen` and `tmux` in the container might solve this problem, or you can use the `docker exec -it 容器ID bash` command to start another shell in the container. You can STFW for the specific solution yourself; we will not elaborate here.
+This seems quite troublesome. You might lament: why does Docker open only one terminal window for you? If it could start multiple terminals, you could run QEMU in one terminal and debug in another. It is great that you have realized this problem! Installing programs such as `screen` and `tmux` in the container might solve this problem, or you can use the `docker exec -it <container-id> bash` command to start another shell in the container. You can STFW for the specific solution yourself; we will not elaborate here.
 
 ## Using Other Test Cases
 

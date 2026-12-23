@@ -77,7 +77,7 @@
 
 ## Example
 
-（图示见官方 PDF 第 3 页）
+(Figure: see the official PDF, page 3.)
 
 $\delta(a_0, v_k)$:
 

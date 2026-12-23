@@ -2,6 +2,8 @@
 // 用法：npx -y bun@1.4.4 scripts/courses/cs231n/verify.ts
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { Marked } from "marked";
+import katex from "katex";
 import { parsePackage } from "../../../src/shared/package.ts";
 import { parseAssignment } from "../../../src/shared/problem.ts";
 import { Exam } from "../../../src/shared/exam.ts";
@@ -74,6 +76,55 @@ if (!r.ok) {
         if (a.some((x) => x >= q.options.length)) fail(`${it.id}/${q.id}：答案下标超出选项`);
         if (!q.options.length) fail(`${it.id}/${q.id}：没有选项`);
       }
+  // 6. KaTeX 零报错与 Kramdown 裸露门禁
+  const formulas: { file: string; tex: string; display: boolean }[] = [];
+  for (const f of readdirSync(DIR).filter((x) => x.endsWith(".md")).sort()) {
+    const md = readFileSync(join(DIR, f), "utf8");
+    const m = new Marked({ gfm: true });
+    m.use({
+      extensions: [
+        {
+          name: "blockMath",
+          level: "block" as const,
+          start: (s: string) => s.match(/^ {0,3}(\$\$|\\\[)/m)?.index,
+          tokenizer(s: string) {
+            const r = /^ {0,3}(?:\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])[ \t]*(?:\n|$)/.exec(s);
+            if (r) return { type: "blockMath", raw: r[0], text: (r[1] ?? r[2]).trim() };
+          },
+          renderer(t: { text: string }) {
+            formulas.push({ file: f, tex: t.text, display: true });
+            return "";
+          },
+        },
+        {
+          name: "inlineMath",
+          level: "inline" as const,
+          start: (s: string) => s.match(/\$|\\[(\[]/)?.index,
+          tokenizer(s: string) {
+            const r = /^\$\$([^$]+?)\$\$/.exec(s) ?? /^\\\[([\s\S]+?)\\\]/.exec(s);
+            if (r) return { type: "inlineMath", raw: r[0], text: r[1].trim(), display: true };
+            const p = /^\\\(([\s\S]+?)\\\)/.exec(s) ?? /^\$(?=\S)([^$\n]*?\S)\$(?!\d)/.exec(s);
+            if (p) return { type: "inlineMath", raw: p[0], text: p[1].trim(), display: false };
+          },
+          renderer(t: { text: string; display?: boolean }) {
+            formulas.push({ file: f, tex: t.text, display: !!t.display });
+            return "";
+          },
+        },
+      ],
+    });
+    m.parse(md, { async: false });
+  }
+  let katexErr = 0;
+  for (const item of formulas) {
+    try {
+      katex.renderToString(item.tex, { displayMode: item.display, throwOnError: true, strict: "ignore" });
+    } catch (e: any) {
+      katexErr++;
+      fail(`KaTeX(${item.file}): ${e?.message ?? e}`);
+    }
+  }
+  if (!katexErr) console.log(`✓ KaTeX 渲染：全部 ${formulas.length} 条公式零报错`);
 }
 
 console.log(bad ? `\n${bad} 个问题` : "\n全部通过");

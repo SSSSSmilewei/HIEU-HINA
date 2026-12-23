@@ -1,8 +1,8 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
-> :class: dropdown
 > - Understand how to generate a decision tree
 > - Implement decision tree using `sklearn`
 > - Understand ways to improve decision trees, including random forests
@@ -79,24 +79,27 @@ array(['setosa'], dtype=object)
 
 We can also visualize the decision boundary of this classifier. As we can see, each of three classifiers still has linear decision boundaries, but there are now three lines instead of 1.
 
-`> **dropdown — Click to see the code**
-> ```python
-> from matplotlib.colors import ListedColormap
-> sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
->
-> xx, yy = np.meshgrid(np.arange(0, 7, 0.02),
->                      np.arange(0, 2.8, 0.02))
->
-> Z_string = logistic_regression_model.predict(np.c_[xx.ravel(), yy.ravel()])
-> categories, Z_int = np.unique(Z_string, return_inverse=True)
-> Z_int = Z_int 
-> Z_int = Z_int.reshape(xx.shape)
-> cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
-> sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="species")
-> plt.xlim(0, 7);
-> plt.ylim(0, 2.8);
+<details>
+<summary>Click to see the code</summary>
 
-````
+```python
+from matplotlib.colors import ListedColormap
+sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
+
+xx, yy = np.meshgrid(np.arange(0, 7, 0.02),
+                     np.arange(0, 2.8, 0.02))
+
+Z_string = logistic_regression_model.predict(np.c_[xx.ravel(), yy.ravel()])
+categories, Z_int = np.unique(Z_string, return_inverse=True)
+Z_int = Z_int 
+Z_int = Z_int.reshape(xx.shape)
+cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
+sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="species")
+plt.xlim(0, 7);
+plt.ylim(0, 2.8);
+```
+
+</details>
 
 ```python
 from matplotlib.colors import ListedColormap
@@ -125,15 +128,11 @@ Today, we are going into the territory of non-linear models. There are many non-
 
 A decision tree is simply a tree of questions that must be answered in a sequence to yield a predicted classification. For example, below is a classifier for animals. It starts by asking how many legs the animal has. If the answer is no, we immediately say snake. If the answer is four, the model is not quite sure, so we must ask an additional question: does it purr?  If the answer is yes, the animal is a cat; and if the answer is no, the animal is a dog. The other possibility is that the number of legs was two, in that case we have up to two additional questions we may need to ask before eventually deciding if it is a kangaroo, human, or parrot. Obviously this decision tree does not cover all animals. In principle, with the right sequence of questions, we could build a giant decision tree that could differentiate a vast number of animals.
 
-> **image — images/animal_tree.png**
-> :alt: Example of a decision tree
-> :width: 600
+![Example of a decision tree](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/animal_tree.png)
 
 For our iris dataset, we can come up with a decision tree just by looking at the points. It's important to note in the following decision tree we use multiple features in a single node to make the tree simpler, but in reality decision tree will only make a split based on one feature at a time. We will see an example of an actual decision tree in the next section.
 
-> **image — images/manual_tree.png**
-> :alt: Example of a decision tree on the iris data
-> :width: 600
+![Example of a decision tree on the iris data](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/manual_tree.png)
 
 Just by looking at the tree, it seems we reached 100% accuracy on this dataset. However, this should call for some concerns about potential overfitting.
 
@@ -196,8 +195,10 @@ This visualization allows us to see exactly how the decision tree classifies eac
 
 Like with the logistic regression model earlier, we can visualize the decision boundary of this tree.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
 
 xx, yy = np.meshgrid(np.arange(0, 7, 0.02),
@@ -211,7 +212,7 @@ cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
 sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="species");
 ```
 
-````
+</details>
 
 ```python
 from matplotlib.colors import ListedColormap
@@ -248,12 +249,7 @@ Hmm, it looks like we didn't get a perfect accuracy on the dataset. What happene
 
 To understand why, let's look back at the decision tree from earlier. In particular, let's look at one particular node, zoomed in on the right.
 
-> **figure — images/problematic_node.png**
-> ---
-> width: 300px
-> name: problematic-node
-> alt: A node where decision tree failed
-> ---
+![A node where decision tree failed](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/problematic_node.png)
 
 It looks like this node has three samples yet to be classified, with 1 versicolor and 2 virginicas, but the decision tree stopped here without splitting any further. This results in us classifying the one versicolor wrong.
 
@@ -288,8 +284,10 @@ sns.scatterplot(data = iris_data, x = "sepal_length", y="sepal_width", hue="spec
 
 The decision tree fitted with these two features is very complex, as visualized below. We can see that the tree makes some extremely specific decision rules trying to perfectly capture the details in the dataset.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 sepal_decision_tree_model = tree.DecisionTreeClassifier(criterion="entropy")
 sepal_decision_tree_model = decision_tree_model.fit(iris_data[["sepal_length", "sepal_width"]], iris_data["species"])
 sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
@@ -305,7 +303,7 @@ cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
 sns.scatterplot(data = iris_data, x = "sepal_length", y="sepal_width", hue="species", legend=False);
 ```
 
-````
+</details>
 
 ```python
 sepal_decision_tree_model = tree.DecisionTreeClassifier(criterion="entropy")
@@ -325,8 +323,10 @@ sns.scatterplot(data = iris_data, x = "sepal_length", y="sepal_width", hue="spec
 
 We can see the actual tree looks very complicated.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 dot_data = tree.export_graphviz(sepal_decision_tree_model, out_file=None, 
                       feature_names=["sepal_length", "sepal_width"],  
                       class_names=["setosa", "versicolor", "virginica"],  
@@ -335,7 +335,7 @@ graph2 = graphviz.Source(dot_data)
 graph2
 ```
 
-````
+</details>
 
 ```python
 dot_data = tree.export_graphviz(sepal_decision_tree_model, out_file=None, 
@@ -364,11 +364,11 @@ To see how decision tree works, we first need to define some new metrics.
 Let $p_C$ be the proportion of data points in a node belonging to class $C$. For example, for the node at the top of the decision tree we saw earlier, there are 38 setosas, 37 versicolors, and 35 virginicas. So 
 
 $$
-\begin{align*}
+\begin{aligned}
 &p_0 = 38/110 \approx 0.35\\
 &p_1 = 37/110 \approx 0.34\\
 &p_2 = 35/110 \approx 0.32.
-\end{align*}
+\end{aligned}
 $$
 
 With this, the **entropy** $S$ of a node is defined as
@@ -378,20 +378,18 @@ $$
 S = -\sum_{C}p_C \log_{2}(p_C).
 $$
 
-
 Notice we are using $\log$ of base 2 here. This is the only place in the class we are using this particular $\log$; everywhere else $\log$ has base $e$.
 
 The term "entropy" comes from information theory and it measure how "unpredictable" or "chaotic" a system is. The bigger the entropy, the more unpredictable a node is. In particular, 
 
 - A node where all data are part of the same class has zero entropy. 
-    - $−1 \log_2⁡ 1 = 0$ bits.
+    - $−1 \log_2 1 = 0$ bits.
 - A node where data are evenly split between two classes has entropy 1. 
-    - $−0.5 \log_2⁡ 0.5 − 0.5 \log_2⁡ 0.5 = 1$ bit.
+    - $−0.5 \log_2 0.5 − 0.5 \log_2 0.5 = 1$ bit.
 - A node where data are evenly split between 3 classes has entropy 1.58. 
-    - $3 × (−0.33 \log_2⁡ 0.33) = 1.58$ bits.
+    - $3 × (−0.33 \log_2 0.33) = 1.58$ bits.
 - A node where data are evenly split into C classes has entropy $\log_2 C$.
-    - $C × (−1/C \log_2⁡ 1/C) = −\log_2⁡ 1/C = \log_2⁡ C$ bits.
-
+    - $C × (−1/C \log_2 1/C) = −\log_2 1/C = \log_2 C$ bits.
 
 ### Generating Trees with Entropy
 
@@ -413,12 +411,10 @@ Intuitively, the weighted entropy of a split measures how unpredictable the resu
 Now we have everything we need to state the decision tree generation algorithm.
 
 > **warning — Decision Tree Generation Algorithm**
->
 > - All of the data starts in the root node
 > - Repeat the following until every node is either *pure* or *unsplittable*:
 >     - Pick the *best feature* $x$ and *best split value* $\beta$ such that the **weighted entropy** of the resulting split is minimized, e.g. $x$ = `petal_width`, $\beta = 0.8$ has a loss of $0.66$
 >     - Split data into two nodes, one where $x \leq \beta$, and one where $x > \beta$.
->
 
 What do we mean by "pure" or "unsplittable"?
 
@@ -458,9 +454,7 @@ Recall that when a node has multiple samples in it from different classes, the `
 
 As we've seen earlier, a fully-grown decision tree will almost always overfit the data. It has low model bias, but high model variance. In other words, small changes in the dataset will result in very a different decision tree. As an example, the two models below are trained on different subsets of the same data. We can see they come out very differently.
 
-> **image — images/two_trees.png**
-> :alt: Two trees fitted on different subset of the same dataset
-> :width: 400
+![Two trees fitted on different subset of the same dataset](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/two_trees.png)
 
 The idea of random forest is to harness this variance: build many decision trees and take the majority vote.
 
@@ -479,7 +473,6 @@ The algorithm will create individual trees, each overfit in a different way. The
 Let's summarize the above by stating the random forest algorithm:
 
 > **warning — Random Forest Algorithm**
->
 > - Bootstrap the training data $T$ times. For each resample, fit a decision tree by doing the following:
 >     - Start with data in one node. Repeat the following until all nodes are *pure* or *unsplittable*:
 >         - Pick an impure node
@@ -488,7 +481,6 @@ Let's summarize the above by stating the random forest algorithm:
 > - To predict, ask the $T$ decision trees for their predictions and take the majority vote.
 
 Notice there are two hyperparameters in the algorithm: $T$ and $m$. To pick the best value, we can use validation or cross-validation.
-
 
 In this section, we talked about three approaches to address the overfitting issue with decision trees: preventing growth, pruning, and random forest. These ideas are generally “heuristic,” meaning they are not provably the best or mathematically optimal. Instead, they are ideas that somebody thought sounded good, implemented, then found to work in practice acceptably well.
 

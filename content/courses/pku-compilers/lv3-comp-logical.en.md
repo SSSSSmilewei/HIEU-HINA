@@ -70,4 +70,4 @@ It is known that the `slt t0, t1, t2` instruction means to determine whether the
 * What is the principle of determining less than or equal to in the above assembly?
 * How can RISC-V assembly be used to determine greater than or equal to?
 
-You can use [the method mentioned in Lv2](https://pku-minic.github.io/online-doc/#/lv2-code-gen/code-gen?id=生成汇编) to see how Clang translates these operations into RISC-V assembly, for example [this example](https://godbolt.org/z/59bxe767c).
+You can use [the method mentioned in Lv2](https://pku-minic.github.io/online-doc/#/lv2-code-gen/code-gen?id=%E7%94%9F%E6%88%90%E6%B1%87%E7%BC%96) to see how Clang translates these operations into RISC-V assembly, for example [this example](https://godbolt.org/z/59bxe767c).

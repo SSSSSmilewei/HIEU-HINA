@@ -14,9 +14,7 @@ To answer this question, we will need to address two things: first, we need to u
 ## Cross-validation
 ### Training, Test, and Validation Sets
 
-> **image — images/simple_under_overfit.png**
-> :alt: Conceptual illustration of underfitting and overfitting
-> :width: 400
+![Conceptual illustration of underfitting and overfitting](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/simple_under_overfit.png)
 
 From the previous lecture, we learned that *increasing* model complexity *decreased* our model's training error but *increased* its variance. This makes intuitive sense: adding more features causes our model to fit more closely to data it encountered during training, but it generalizes worse to new data that hasn't been seen before. For this reason, a low training error is not always representative of our model's underlying performance -- we need to also assess how well it performs on unseen data to ensure that it is not overfitting.
 
@@ -35,31 +33,33 @@ Please note that the optimal model parameters were found by *only* considering t
 
 The process of subdividing our dataset into training and test sets is known as a **train-test split**. Typically, between 10% and 20% of the data is allocated to the test set.
 
-> **image — images/train-test-split.png**
-> :alt: Illustration of how a full dataset is transformed by a train/test split.
-> :width: 500
+![Illustration of how a full dataset is transformed by a train/test split.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/train-test-split.png)
 
 In `sklearn`, the `train_test_split` function ([documentation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)) of the `model_selection` module allows us to automatically generate train-test splits. 
 
 We will work with the `vehicles` dataset from previous lectures. As before, we will attempt to predict the `mpg` of a vehicle from transformations of its `hp`. In the cell below, we allocate 20% of the full dataset to testing, and the remaining 80% to training.
 
-`> **dropdown — Click to show the code**
-> ```python
-> import pandas as pd
-> import numpy as np
-> import seaborn as sns
-> import warnings
-> warnings.filterwarnings('ignore')
->
-> # Load the dataset and construct the design matrix
-> vehicles = sns.load_dataset("mpg").rename(columns={"horsepower":"hp"}).dropna()
-> X = vehicles[["hp"]]
-> X["hp^2"] = vehicles["hp"]**2
-> X["hp^3"] = vehicles["hp"]**3
-> X["hp^4"] = vehicles["hp"]**4
->
-> Y = vehicles["mpg"]
-````
+<details>
+<summary>Click to show the code</summary>
+
+```python
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import warnings
+warnings.filterwarnings('ignore')
+
+# Load the dataset and construct the design matrix
+vehicles = sns.load_dataset("mpg").rename(columns={"horsepower":"hp"}).dropna()
+X = vehicles[["hp"]]
+X["hp^2"] = vehicles["hp"]**2
+X["hp^3"] = vehicles["hp"]**3
+X["hp^4"] = vehicles["hp"]**4
+
+Y = vehicles["mpg"]
+```
+
+</details>
 
 ```python
 import pandas as pd
@@ -140,17 +140,13 @@ Our solution is to introduce a **validation set**. A validation set is a random 
 
 The process of creating a validation set is called a **validation split**.
 
-> **image — images/validation-split.png**
-> :alt: Illustration of how after a train/test split, a validation split further splits the training set into a training set and a validation set.
-> :width: 600
+![Illustration of how after a train/test split, a validation split further splits the training set into a training set and a validation set.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/validation-split.png)
 
 Note that the validation error behaves quite differently from the training error explored previously. As the model becomes more complex, it makes better predictions on the training data; the variance of the model typically increases as model complexity increases. Validation error, on the other hand, decreases *then increases* as we increase model complexity. This reflects the transition from underfitting to overfitting: at low model complexity, the model underfits because it is not complex enough to capture the main trends in the data; at high model complexity, the model overfits because it "memorizes" the training data too closely. 
 
 We can update our understanding of the relationships between error, complexity, and model variance:
 
-> **image — images/training_validation_curve.png**
-> :alt: Illustration of the relationships between error, complexity, and model variance
-> :width: 500
+![Illustration of the relationships between error, complexity, and model variance](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/training_validation_curve.png)
 
 Our goal is to train a model with complexity near the orange dotted line – this is where our model minimizes the validation error. Note that this relationship is a simplification of the real-world, but it's a good enough approximation for the purposes of Data 100.
 
@@ -162,15 +158,11 @@ But what if, by random chance, our validation set just happened to contain many 
 
 Let's think back to our validation framework. Earlier, we set aside $x$% of our training data (say, 20%) to use for validation. 
 
-> **image — images/validation_set.png**
-> :alt: Basic illustration of how the training data can be split into training and validation
-> :width: 220
+![Basic illustration of how the training data can be split into training and validation](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/validation_set.png)
 
 In the example above, we set aside the first 20% of training datapoints for the validation set. This was an arbitrary choice. We could have set aside *any* 20% portion of the training data for validation. In fact, there are 5 non-overlapping "chunks" of training points that we could have designated as the validation set.
 
-> **image — images/possible_validation_sets.png**
-> :alt: Four different basic illustrations of how the training data can be split into training and validation; validation data can be taken from any section of the training data.
-> :width: 750
+![Four different basic illustrations of how the training data can be split into training and validation; validation data can be taken from any section of the training data.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/possible_validation_sets.png)
 
 The common term for one of these chunks is a **fold**. In the example above, we had 5 folds, each containing 20% of the training data. This gives us a new perspective: we really have *5* validation sets "hidden" in our training set. 
 
@@ -183,16 +175,12 @@ In **cross-validation**, we perform validation splits for each fold in the train
 
 The **cross-validation error** is then the *average* error across all $K$ validation folds. In the example below, the cross-validation error is the mean of validation errors #1 to #5.
 
-> **image — images/cross_validation.png**
-> :alt: Illustration of cross validation
-> :width: 800
+![Illustration of cross validation](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/cross_validation.png)
 
 ### Model Selection Workflow
 At this stage, we have refined our model selection workflow. We begin by performing a train-test split to set aside a test set for the final evaluation of model performance. Then, we alternate between adjusting our design matrix and computing the cross-validation error to finetune the model's design. In the example below, we illustrate the use of 4-fold cross-validation to help inform model design.
 
-> **image — images/model_selection.png**
-> :alt: Illustration of cross validation with model selection.
-> :width: 800
+![Illustration of cross validation with model selection.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/model_selection.png)
 
 ### Hyperparameters
 An important use of cross-validation is for **hyperparameter** selection. A hyperparameter is some value in a model that is chosen *before* the model is fit to any data. This means that it is distinct from the *model parameters*, $\theta_i$, because its value is selected *before* the training process begins. We cannot use our usual techniques – calculus, ordinary least squares, or gradient descent – to choose its value. Instead, we must decide it ourselves. 
@@ -207,9 +195,7 @@ To select a hyperparameter value via cross-validation, we first list out several
 
 For example, we may wish to use cross-validation to decide what value we should use for $\alpha$, which controls the step size of each gradient descent update. To do so, we list out some possible guesses for the best $\alpha$, like 0.1, 1, and 10. For each possible value, we decide to apply 3-fold cross-validation to see what error the model has when we use that value of $\alpha$ to train it.
 
-> **image — images/hyperparameter_tuning.png**
-> :alt: Illustration of hyperparameter tuning. Annotation says Choose the hyperparameter with lowest CV error. Select alpha = 0.1
-> :width: 600
+![Illustration of hyperparameter tuning. Annotation says Choose the hyperparameter with lowest CV error. Select alpha = 0.1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/hyperparameter_tuning.png)
 
 ### Some Cross-Validation Pitfalls
 If the dataset is sorted, a simple split can produce a validation set that is not representative of the overall data. For example, it might only contain values from one specific range or pattern. To avoid this, the data should be shuffled before splitting so that both training and validation sets reflect the full distribution.
@@ -232,9 +218,7 @@ In most machine learning problems, complexity is defined differently from what w
 
 Think back to our work using gradient descent to descend down a loss surface. You may find it helpful to refer back to the Gradient Descent note to refresh your memory. Our aim was to find the combination of model parameters that yields the minimum loss. We visualized this using a contour map by plotting possible parameter values on the horizontal and vertical axes, which allows us to take a bird's eye view above the loss surface. In the image below, we are looking at a 3D parabolic surface from above. Notice that the contour map has $p=2$ parameters for ease of visualization. We want to find the model parameters corresponding to the lowest point on the loss surface.
 
-> **image — images/unconstrained.png**
-> :alt: Loss surface.
-> :width: 450
+![Loss surface.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/unconstrained.png)
 
 Let's review our current modeling framework.
 
@@ -263,23 +247,17 @@ where $p$ is the total number of parameters in the model. You can think of this 
 
 Now, let's think back to gradient descent and visualize the loss surface as a contour map. As a refresher, a loss surface means that each point represents the model's loss for a particular combination of $\theta_1$, $\theta_2$. Let's say our goal is to find the combination of parameters that gives us the lowest loss. 
 
-> **image — images/constrained_gd.png**
-> :alt: Loss surface
-> :width: 450
+![Loss surface](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/constrained_gd.png)
 
 With no constraint, the optimal $\hat{\theta}$ is in the center. We denote this as $\hat{\theta}_\text{No Reg}$.
 
 Applying this constraint limits what combinations of model parameters are valid. We can now only consider parameter combinations with a total absolute sum less than or equal to our number $Q$. For our 2D example, the constraint $\sum_{i=1}^p |\theta_i| \leq Q$ can be rewritten as $|\theta_1| + |\theta_2| \leq Q$. This means that we can only assign our *regularized* parameter vector $\hat{\theta}_{\text{Reg}}$ to positions in the green diamond below.
 
-> **image — images/diamondreg.png**
-> :alt: Loss surface with a green diamond overlaid.
-> :width: 450
+![Loss surface with a green diamond overlaid.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/diamondreg.png)
 
 We can no longer select the parameter vector that *truly* minimizes the loss surface, $\hat{\theta}_{\text{No Reg}}$, because this combination of parameters does not lie within our allowed region. Instead, we select whatever allowable combination brings us *closest* to the true minimum loss, which is depicted by the red point below.
 
-> **image — images/diamond.png**
-> :alt: Loss surface with a green diamond overlaid and a red point chosen within the green diamond.
-> :width: 450
+![Loss surface with a green diamond overlaid and a red point chosen within the green diamond.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/diamond.png)
 
 Notice that, under regularization, our optimized $\theta_1$ and $\theta_2$ values are much smaller than they were without regularization (indeed, $\theta_1$ has decreased to 0). The model has *decreased in complexity* because we have limited how much our features contribute to the model. In fact, by setting its parameter to 0, we have effectively removed the influence of feature $x_1$ from the model altogether. 
 
@@ -287,21 +265,15 @@ If we change the value of $Q$, we change the region of allowed parameter combina
 
 When $Q$ is small, we severely restrict the size of our parameters. $\theta_i$s are small in value, and features $x_i$ only contribute a little to the model. The allowed region of model parameters contracts, and the model becomes much simpler:
 
-> **image — images/diamondpoint.png**
-> :alt: Loss surface with a green diamond overlaid and a red point chosen within the green diamond.
-> :width: 450
+![Loss surface with a green diamond overlaid and a red point chosen within the green diamond.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/diamondpoint.png)
 
 When $Q$ is large, we do not restrict our parameter sizes by much. $\theta_i$s are large in value, and features $x_i$ contribute more to the model. The allowed region of model parameters expands, and the model becomes more complex:
 
-> **image — images/largerq.png**
-> :alt: Loss surface with a larger green diamond overlaid and a red point chosen within the green diamond. The point is now closer to the global minimum.
-> :width: 450
+![Loss surface with a larger green diamond overlaid and a red point chosen within the green diamond. The point is now closer to the global minimum.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/largerq.png)
 
 Consider the extreme case of when $Q$ is extremely large. In this situation, our restriction has essentially no effect, and the allowed region includes the OLS solution!
 
-> **image — images/verylarge.png**
-> :alt: Loss surface with a very large green diamond overlaid.
-> :width: 450
+![Loss surface with a very large green diamond overlaid.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/verylarge.png)
 
 Now what if $Q$ was extremely small? Most parameters are then set to (essentially) 0. 
 
@@ -310,9 +282,7 @@ Now what if $Q$ was extremely small? Most parameters are then set to (essentiall
 
 Let's summarize what we have seen. 
 
-> **image — images/summary.png**
-> :alt: Conceptual understanding of model complexity, variance, training error, validation error, and under/overfitting.
-> :width: 700
+![Conceptual understanding of model complexity, variance, training error, validation error, and under/overfitting.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/summary.png)
 
 ### L1 (LASSO) Regularization
 
@@ -337,8 +307,11 @@ $$
 $$
 
 $$
-= \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda \sum_{i=1}^p |\theta_i|$$
-$$ = \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_1
+= \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda \sum_{i=1}^p |\theta_i|
+$$
+
+$$
+= \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_1
 $$
 
 The last two expressions include the MSE expressed using vector notation, and the last expression writes $\sum_{i=1}^p |\theta_i|$ as its **L1 norm** equivalent form, $|| \theta ||_1$.
@@ -433,9 +406,7 @@ As before, **we typically do not regularize the intercept term**.
 
 In our 2D example, the constraint becomes $\theta_1^2 + \theta_2^2 \leq Q$. Can you see how this is similar to the equation for a circle, $x^2 + y^2 = r^2$? The allowed region of parameters for a given value of $Q$ is now shaped like a ball.
 
-> **image — images/green_constrained_gd_sol.png**
-> :alt: Loss surface
-> :width: 400
+![Loss surface](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/green_constrained_gd_sol.png)
 
 If we modify our objective function like before, we find that our new goal is to minimize the function:
 
@@ -458,7 +429,6 @@ $$
 $$
 = \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_2^2
 $$
-
 
 The last two expressions include the MSE expressed using vector notation, and the last expression writes $\sum_{i=1}^p \theta_i^2$ as its **L2 norm** equivalent form, $|| \theta ||_2^2$.
 

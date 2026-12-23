@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Given are strings S and T. Consider changing S to T by repeating the operation below. Find the minimum number of operations required to do so.\n\nOperation: Choose one character of S and replace it with a different character.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\ncupofcoffee\ncupofhottea\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\nabcde\nbcdea\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\napple\napple\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* S and T have lengths between 1 and $2\\times 10^5 (inclusive)$.\n* S and T consists of lowercase English letters.\n* S and T have equal lengths.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "Given are strings S and T. Consider changing S to T by repeating the operation below. Find the minimum number of operations required to do so.\n\nOperation: Choose one character of S and replace it with a different character.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\ncupofcoffee\ncupofhottea\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\nabcde\nbcdea\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\napple\napple\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* S and T have lengths between 1 and $2\\times 10^5 (inclusive)$.\n* S and T consists of lowercase English letters.\n* S and T have equal lengths.\n",
+  "rating": 500
 }

@@ -64,7 +64,7 @@ fun @main(): i32 {
 
 ## 在线体验 Koopa IR
 
-?> **TODO:** 待补充
+可以在安装完官方 Docker 实验环境后，在终端直接运行 `koopac`（Koopa IR 编译器）与 `autotest` 对手写的 `.koopa` 文本进行解析、类型检查并转为 RISC-V 汇编运行，快速建立对 Koopa IR 语法与语义的直觉。
 
 ## 本地运行 Koopa IR
 

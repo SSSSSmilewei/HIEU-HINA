@@ -135,6 +135,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There is always an integer in Takahashi's mind.\n\nInitially, the integer in Takahashi's mind is 0. Takahashi is now going to eat four symbols, each of which is `+` or `-`. When he eats `+`, the integer in his mind increases by 1; when he eats `-`, the integer in his mind decreases by 1.\n\nThe symbols Takahashi is going to eat are given to you as a string S. The $i-th$ character in S is the $i-th$ symbol for him to eat.\n\nFind the integer in Takahashi's mind after he eats all the symbols.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the integer in Takahashi's mind after he eats all the symbols.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n+-++\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n-+--\n\nOutput:\n-2\n```\n\n**Example 3**\n\n```text\nInput:\n----\n\nOutput:\n-4\n```\n\n### Note\n\n#### Constraints\n\n* The length of S is 4.\n* Each character in S is `+` or `-`.\n"
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "There is always an integer in Takahashi's mind.\n\nInitially, the integer in Takahashi's mind is 0. Takahashi is now going to eat four symbols, each of which is `+` or `-`. When he eats `+`, the integer in his mind increases by 1; when he eats `-`, the integer in his mind decreases by 1.\n\nThe symbols Takahashi is going to eat are given to you as a string S. The $i-th$ character in S is the $i-th$ symbol for him to eat.\n\nFind the integer in Takahashi's mind after he eats all the symbols.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the integer in Takahashi's mind after he eats all the symbols.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n+-++\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n-+--\n\nOutput:\n-2\n```\n\n**Example 3**\n\n```text\nInput:\n----\n\nOutput:\n-4\n```\n\n### Note\n\n#### Constraints\n\n* The length of S is 4.\n* Each character in S is `+` or `-`.\n",
+  "rating": 500
 }

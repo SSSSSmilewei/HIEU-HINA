@@ -565,6 +565,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "In some other world, today is December $D-th$.\n\nWrite a program that prints `Christmas` if $D = 25$, `Christmas Eve` if $D = 24$, `Christmas Eve Eve` if $D = 23$ and `Christmas Eve Eve Eve` if $D = 22$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nD\n\n### Output\n\nPrint the specified $string (case-sensitive)$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n25\n\nOutput:\nChristmas\n```\n\n**Example 2**\n\n```text\nInput:\n22\n\nOutput:\nChristmas Eve Eve Eve\n```\n\n### Note\n\n### Constraints\n\n* $22 \\leq D \\leq 25$\n* D is an integer.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "In some other world, today is December $D-th$.\n\nWrite a program that prints `Christmas` if $D = 25$, `Christmas Eve` if $D = 24$, `Christmas Eve Eve` if $D = 23$ and `Christmas Eve Eve Eve` if $D = 22$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nD\n\n### Output\n\nPrint the specified $string (case-sensitive)$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n25\n\nOutput:\nChristmas\n```\n\n**Example 2**\n\n```text\nInput:\n22\n\nOutput:\nChristmas Eve Eve Eve\n```\n\n### Note\n\n### Constraints\n\n* $22 \\leq D \\leq 25$\n* D is an integer.\n",
+  "rating": 500
 }

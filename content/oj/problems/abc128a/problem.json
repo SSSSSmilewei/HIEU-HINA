@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "We have A apples and P pieces of apple.\n\nWe can cut an apple into three pieces of apple, and make one apple pie by simmering two pieces of apple in a pan.\n\nFind the maximum number of apple pies we can make with what we have now.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA P\n\n### Output\n\nPrint the maximum number of apple pies we can make with what we have.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n0 1\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n32 21\n\nOutput:\n58\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $0 \\leq A$, $P \\leq 100$\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "We have A apples and P pieces of apple.\n\nWe can cut an apple into three pieces of apple, and make one apple pie by simmering two pieces of apple in a pan.\n\nFind the maximum number of apple pies we can make with what we have now.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA P\n\n### Output\n\nPrint the maximum number of apple pies we can make with what we have.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n0 1\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n32 21\n\nOutput:\n58\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $0 \\leq A$, $P \\leq 100$\n",
+  "rating": 500
 }

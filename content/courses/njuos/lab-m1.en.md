@@ -60,7 +60,7 @@ Mind the POSIX convention on return values: main's return value is the command's
 
 ### 1.3 The In-Site Judged Version: Doing the Lab in the Workbench
 
-M1 ships with an in-site judging package: open the "[M1] 迷宫游戏 labyrinth（站内可判题）" item in the course catalog to reach the assignment workbench. There are two problems — labyrinth (map display, version info, and every exit code) and labyrinth-move (player movement, placement, and map persistence); both edit the same labyrinth.c.
+M1 ships with an in-site judging package: open the "[M1] Labyrinth Maze Game (In-Site Judge)" item in the course catalog to reach the assignment workbench. There are two problems — labyrinth (map display, version info, and every exit code) and labyrinth-move (player movement, placement, and map persistence); both edit the same labyrinth.c.
 
 The only formal difference from the official lab: the official one is a standalone executable (you write main); for byte-exact checking of exit codes and map persistence, the read-only driver test_labyrinth_hiana.c provides main and passes the command line unchanged to your entry function:
 

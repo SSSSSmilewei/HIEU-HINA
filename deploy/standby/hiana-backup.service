@@ -1,0 +1,7 @@
+[Unit]
+Description=HIANA 预备：每日备份数据库（在线快照，保留 7 份）
+PartOf=hiana-standby.target
+
+[Service]
+Type=oneshot
+ExecStart=__REPO__/deploy/standby/backup.sh

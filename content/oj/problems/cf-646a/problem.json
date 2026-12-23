@@ -91,7 +91,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
+  "tags": [
+    "implementation",
+    "math"
+  ],
   "statementEn": "Three brothers agreed to meet. Let's number the brothers as follows: the eldest brother has number 1, the middle brother has number 2, and the youngest brother has number 3.\n\nWhen the time of the meeting came, one of the brothers was late. Given the numbers of the two brothers who arrived on time, determine the number of the brother who was late.\n\n### Input\n\nThe first line of the input contains two distinct integers a and b (1 ≤ a, b ≤ 3, a ≠ b) — the numbers of the brothers who arrived at the meeting on time. The numbers are given in arbitrary order.\n\n### Output\n\nPrint a single integer — the number of the brother who was late for the meeting.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 1\n\nOutput:\n2\n```\n",
   "titleEn": "Three Brothers"
 }

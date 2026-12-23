@@ -25,7 +25,7 @@
 
 ## Examples
 
-（图示见官方 PDF 第 1 页）
+(Figure: see the official PDF, page 1.)
 
 ## Weighted Paths
 

@@ -570,6 +570,9 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given three integers A, B and C. Determine whether C is not less than A and not greater than B.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nIf the condition is satisfied, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3 2\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n6 5 4\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n2 2 2\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* -100≤A,B,C≤100\n* A, B and C are all integers.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "You are given three integers A, B and C. Determine whether C is not less than A and not greater than B.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nIf the condition is satisfied, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3 2\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n6 5 4\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n2 2 2\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* -100≤A,B,C≤100\n* A, B and C are all integers.\n",
+  "rating": 600
 }

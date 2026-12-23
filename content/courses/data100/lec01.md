@@ -19,39 +19,34 @@
 - 了解世界（科学）。
 - 解决问题（工程）。
 
-> **image — images/venn.png**
-> :alt: Venn Diagram illustrating that Data Science is the combination of hacking skills, math and statistics knowledgw, and substantive expertise.
-> :width: 450
+![Venn Diagram illustrating that Data Science is the combination of hacking skills, math and statistics knowledgw, and substantive expertise.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/venn.png)
 
 掌握数据科学需要对理论有深入的理解，并牢固掌握领域专业知识。这门课程将帮助你建立前者——具体来说，是你技术知识的基础，让你能够将数据转化为对世界上最具挑战性和模糊性问题的有用见解。
 
-> **note — Course Goals**
-> :class: dropdown
-> - 帮助你为伯克利高级数据管理、机器学习和统计课程做好准备。
-> - 通过与**真实世界数据、工具和技术**的实际工作经验，帮助你开启数据科学家职业生涯。
-> - 赋予你应用计算和推理思维解决**真实世界问题**的能力。
+> **note — 课程目标**
+> - 为你修读伯克利高阶课程（**数据管理、机器学习和统计学**）打下基础。
+> - 通过处理**真实世界的数据、工具与技术**的实践经验，助力你开启数据科学家职业生涯。
+> - 赋予你运用计算思维和推断思维解决**真实世界问题**的能力。
 
-> **note — Some Topics We'll Cover**
-> :class: dropdown
-> - `pandas` 和 `NumPy`
-> - 探索性数据分析
+> **note — 我们将涵盖的部分主题**
+> - `pandas` 与 `NumPy`
+> - 探索性数据分析（Exploratory Data Analysis）
 > - 正则表达式
-> - 可视化
+> - 数据可视化
 > - 抽样
-> - 模型设计和损失函数
+> - 模型设计与损失函数构建
 > - 线性回归
 > - 梯度下降
 > - 逻辑回归
-> - 聚类 
-> - 主成分分析
+> - 聚类
+> - 主成分分析（PCA）
 
-> **note — Prerequisites**
-> :class: dropdown
-> 为了确保你能充分吸收课程内容，请确保你熟悉：
+> **note — 先修要求**
+> 为了确保你能充分掌握课程内容，请确保你已经熟悉以下内容：
 >
 > - 使用 Python。
-> - 使用 Jupyter 笔记本。
-> - 数据 8 的推理。
+> - 使用 Jupyter Notebook。
+> - Data 8 中的统计推断内容。
 > - 线性代数
 
 为了让你成功，我们围绕**数据科学生命周期**组织了 Data 100 中的概念：一个包含数据科学各种统计和计算构建模块的*迭代*过程。
@@ -62,9 +57,7 @@
 
 数据科学生命周期有许多变体，但核心思想都是一样的。在 Data 100 中，我们使用流程图可视化了生命周期的阶段。请注意有两个入口。
 
-> **image — images/data_life_cycle.PNG**
-> :alt: Data Science Lifecycle
-> :width: 500
+![Data Science Lifecycle](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/data_life_cycle.PNG)
 
 ### 提出问题
 
@@ -79,9 +72,7 @@
 - 我们成功的指标是什么？
     - 这确立了一个明确的终点，以知道何时结束项目。
 
-> **image — images/ask_question.PNG**
-> :alt: Data Science Lifecycle: ask a question
-> :width: 500
+![Data Science Lifecycle: ask a question](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/ask_question.PNG)
 
 ### 获取数据
 
@@ -96,9 +87,7 @@
 
 关键步骤：*数据获取*、*数据清洗*
 
-> **image — images/data_acquisition.PNG**
-> :alt: Data science lifecycle: obtain data
-> :width: 500
+![Data science lifecycle: obtain data](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/data_acquisition.PNG)
 
 ### 理解数据
 
@@ -111,17 +100,15 @@
 - 数据存在哪些偏差、异常或其他问题？
     - 如果忽略这些问题，它们可能会导致许多错误结论，所以数据科学家必须始终意识到这些问题。
 - 我们如何转换数据以便进行有效分析？
-    - 初看之下数据并不总是容易解读，因此数据科学家应努力揭示隐藏的洞察。 
+    - 初看之下数据并不总是容易解读，因此数据科学家应努力揭示隐藏的洞察。
 
 关键步骤：*探索性数据分析*、*数据可视化*。
 
-> **image — images/understand_data.PNG**
-> :alt: Data science lifecycle: understand the data
-> :width: 500
+![Data science lifecycle: understand the data](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/understand_data.PNG)
 
-### 了解世界
+### 理解世界
 
-在观察了数据的模式后，我们可以开始回答我们的问题。这可能需要我们预测一个数量（机器学习）或测量某种处理的效应（推理）。 
+在观察了数据的模式后，我们可以开始回答我们的问题。这可能需要我们预测一个数量（机器学习）或测量某种处理的效应（推理）。
 
 在此之后，我们可以选择报告我们的结果，或者可能进行更多分析。我们可能对我们的发现不满意，或者我们初始的探索可能引发了新的问题，这些问题需要新的数据。
 
@@ -134,9 +121,7 @@
 
 关键程序：*模型创建*、*预测*、*推理*。
 
-> **image — images/understand_world.PNG**
-> :alt: Data science lifecycle: understand the world
-> :width: 500
+![Data science lifecycle: understand the world](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/understand_world.PNG)
 
 数据科学生命周期被设计为一系列通用指导方针，而不是硬性的要求集。在我们探索生命周期的旅程中，我们将涵盖数据科学中使用的底层理论和技术。在课程结束时，我们希望你开始将自己视为一名数据科学家。
 
@@ -146,7 +131,7 @@
 
 在本系列讲座中，我们将直接深入研究，通过让您探索和操作真实世界的数据。我们首先介绍`pandas`，一个流行的Python库，用于与**表格数据**交互。
 
-## 表格数据和`pandas`
+## 表格数据与 `pandas`
 
 数据科学家处理存储在多种格式中的数据。本课程主要关注*表格数据*——存储在表格中的数据。
 
@@ -156,9 +141,7 @@
 
 在`elections`数据集的每一行（蓝色框）代表在特定年份竞选总统的一个候选人实例。例如，第一行代表安德鲁·杰克逊在1824年竞选总统。每一列（黄色框）代表有关每个总统候选人的一个特征信息。例如，名为“Result”的列存储候选人是否赢得选举。
 
-> **image — images/row_col.png**
-> :alt: Dataframe with a row and a column highlighted
-> :width: 500
+![Dataframe with a row and a column highlighted](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/row_col.png)
 
 您的 Data 8 学习帮助您非常熟悉使用和解释以表格格式存储的数据。那时，您使用了 `datascience` 库的 `Table` 类，这是专门为 Data 8 学生创建的特殊编程库。
 
@@ -187,9 +170,7 @@ import pandas as pd
 
 `DataFrame`s、`Series` 和索引可以在下图中直观地表示，这幅图考虑了 `elections` 数据集的前几行。
 
-> **image — images/df_elections.png**
-> :alt: Illustration of how a series can be extracted from a dataframe. The index remains the same.
-> :width: 600
+![Illustration of how a series can be extracted from a dataframe. The index remains the same.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/df_elections.png)
 
 请注意 **DataFrame** 是一个二维对象——它包含行和列。上面这个 **Series** 是此 `DataFrame` 中的单个列，即 `Result` 列。两者都包含一个 **Index**，即共享的行标签列表（整数 0 到 4，包括 4）。
 
@@ -278,7 +259,7 @@ s.index
 Index(['first', 'second', 'third'], dtype='object')
 ```
 
-#### `Series` 中的选择
+#### `Series` 中的数据选择
 
 就像处理 `NumPy` 数组时，我们可以从 `Series` 中选择单个值或一组值。为此，有三种主要方法：
 
@@ -312,7 +293,7 @@ s["a"]
 4
 ```
 
-##### 一个标签列表
+##### 标签列表
 
 ```python
 # We return a Series of the values stored at the index labels "a" and "c"
@@ -325,7 +306,7 @@ c    0
 dtype: int64
 ```
 
-##### 一个过滤条件
+##### 过滤条件
 
 从 `Series` 中选择数据的或许是最有趣（也是最有用）的方法是通过使用一个过滤条件。
 

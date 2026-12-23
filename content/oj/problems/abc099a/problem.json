@@ -570,6 +570,9 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Decades have passed since the beginning of AtCoder Beginner Contest.\n\nThe contests are labeled as `ABC001`, `ABC002`, ... from the first round, but after the $999-th$ round `ABC999`, a problem occurred: how the future rounds should be labeled?\n\nIn the end, the labels for the rounds from the $1000-th$ to the $1998-th$ are decided: `ABD001`, `ABD002`, ..., `ABD999`.\n\nYou are given an integer N between 1 and $1998 (inclusive)$. Print the first three characters of the label of the $N-th$ round of AtCoder Beginner Contest.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the first three characters of the label of the $N-th$ round of AtCoder Beginner Contest.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n999\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\n1000\n\nOutput:\nABD\n```\n\n**Example 3**\n\n```text\nInput:\n1481\n\nOutput:\nABD\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 1998$\n* N is an integer.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Decades have passed since the beginning of AtCoder Beginner Contest.\n\nThe contests are labeled as `ABC001`, `ABC002`, ... from the first round, but after the $999-th$ round `ABC999`, a problem occurred: how the future rounds should be labeled?\n\nIn the end, the labels for the rounds from the $1000-th$ to the $1998-th$ are decided: `ABD001`, `ABD002`, ..., `ABD999`.\n\nYou are given an integer N between 1 and $1998 (inclusive)$. Print the first three characters of the label of the $N-th$ round of AtCoder Beginner Contest.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the first three characters of the label of the $N-th$ round of AtCoder Beginner Contest.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n999\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\n1000\n\nOutput:\nABD\n```\n\n**Example 3**\n\n```text\nInput:\n1481\n\nOutput:\nABD\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 1998$\n* N is an integer.\n",
+  "rating": 500
 }

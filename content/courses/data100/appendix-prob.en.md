@@ -15,7 +15,7 @@ In this course, we will typically deal with outcome spaces where each outcome is
 $$
 \begin{aligned}
 P(\text{event})
-&= \frac{\text{# of outcomes in event}}{\text{# of all possible outcomes}} \\
+&= \frac{\text{\# of outcomes in event}}{\text{\# of all possible outcomes}} \\
 &= \text{proportion of outcomes in event} \\
 \end{aligned}
 $$

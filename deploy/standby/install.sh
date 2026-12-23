@@ -11,7 +11,8 @@ if [ -z "$BUN" ]; then
 fi
 DEST="$HOME/.config/systemd/user"
 mkdir -p "$DEST"
-for f in hiana-sandbox.service hiana-judge.service hiana-forgejo.service hiana-platform.service hiana-standby.target; do
+chmod +x "$DIR/backup.sh" 2>/dev/null || true
+for f in hiana-sandbox.service hiana-judge.service hiana-forgejo.service hiana-platform.service hiana-backup.service hiana-backup.timer hiana-standby.target; do
   sed -e "s|__REPO__|$REPO|g" -e "s|__BUN__|$BUN|g" "$DIR/$f" > "$DEST/$f"
 done
 systemctl --user daemon-reload

@@ -54,7 +54,7 @@ The official page hands you the solution sketch: the FAT header survives (the tw
 
 ### 1.3 The In-Site Judged Version: Doing the Lab in the Workbench
 
-M8 ships with an in-site judging package: open the "[M8] 文件系统恢复 fsrecov（站内可判题）" item in the course catalog to reach the workbench — one problem, fsrecov, editing fsrecov.c.
+M8 ships with an in-site judging package: open the "[M8] File System Recovery fsrecov (In-Site Judge)" item in the course catalog to reach the workbench — one problem, fsrecov, editing fsrecov.c.
 
 The only difference from the official lab is the data channel: **the official one reads an image file; the in-site one reads a sparse hexadecimal dump from standard input**. The judging text channel cannot carry a binary image, so the in-site version presents the boot sector and a number of complete data clusters (4096 bytes each) as `offset: bytes` hex lines; bytes absent from the dump are unknown. Volume parameters, directory-entry structure, and recovery conventions are all identical to the official — 8.3 short-name entries (attribute byte 0x20, extension BMP), BMP header validation (first two bytes `BM`, size field matching the entry), contiguous-cluster concatenation, computing checksums via sha1sum, everything.
 

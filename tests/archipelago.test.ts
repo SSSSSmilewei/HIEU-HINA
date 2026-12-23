@@ -18,18 +18,18 @@ import { LANDMARKS } from "../src/client/pixel/landmarks";
 import { NODE_FACE, node } from "../src/client/pixel/gen";
 import { dotRoute, rose, routeLand, seaPatch, smoothMarked, trail } from "../src/client/pixel/terrain";
 
-/** 九个模块的真实骨架（content/oj/modules/*.json：id、题数，按 order 排） */
+/** 九个模块的真实骨架（content/oj/modules/*.json：id、题数，按 2026-12-18 三阶新 order 排） */
 const MODULES = (
   [
-    ["enum-simulate", 30],
-    ["greedy", 30],
-    ["sorting", 20],
-    ["binary-search", 11],
-    ["graph-search", 7],
-    ["dp-intro", 22],
-    ["math", 30],
-    ["strings", 24],
-    ["combinatorics", 18],
+    ["enum-simulate", 22],
+    ["strings", 21],
+    ["sorting", 19],
+    ["greedy", 22],
+    ["binary-search", 15],
+    ["math", 22],
+    ["graph-search", 16],
+    ["dp-intro", 20],
+    ["combinatorics", 17],
   ] as const
 ).map(([id, n]) => ({ id, problems: Array.from({ length: n }, (_, i) => `${id}-p${i + 1}`) }));
 
@@ -49,11 +49,29 @@ describe("算法群岛：九座岛的主题", () => {
     expect(names.size).toBe(9);
   });
 
-  test("模块 id 和 content/oj/modules 对得上（改名时这里会提醒补主题）", () => {
-    for (const m of MODULES) {
-      const j = JSON.parse(readFileSync(`content/oj/modules/${m.id}.json`, "utf8")) as { id: string };
+  test("模块 id 和 content/oj/modules 对得上，顺序 0..8 连续，无跨岛重复且评分非降", () => {
+    const seen = new Set<string>();
+    MODULES.forEach((m, idx) => {
+      const j = JSON.parse(readFileSync(`content/oj/modules/${m.id}.json`, "utf8")) as {
+        id: string;
+        order: number;
+        problems: string[];
+        examples: string[];
+      };
       expect(j.id).toBe(m.id);
-    }
+      expect(j.order).toBe(idx);
+      expect(j.problems).toHaveLength(m.problems.length);
+      expect(j.examples.length).toBeGreaterThanOrEqual(1);
+      expect(j.problems[0]).toBe(j.examples[0]);
+      let prev = 0;
+      for (const pid of j.problems) {
+        expect(seen.has(pid)).toBe(false);
+        seen.add(pid);
+        const p = JSON.parse(readFileSync(`content/oj/problems/${pid}/problem.json`, "utf8")) as { rating?: number };
+        expect(p.rating ?? 0).toBeGreaterThanOrEqual(prev);
+        prev = p.rating ?? 0;
+      }
+    });
   });
 
   test("没登记主题的新模块：轮换已有地貌，不崩", () => {
@@ -64,7 +82,7 @@ describe("算法群岛：九座岛的主题", () => {
 });
 
 describe("算法群岛：进度只用真实通过记录", () => {
-  const m = MODULES[4]!; // 图论与搜索 7 题
+  const m = { id: "demo", problems: Array.from({ length: 7 }, (_, i) => `demo-p${i + 1}`) };
   test("星星：三分之一、三分之二、全部；全部通过加冕；建议从第一道没通过的题开始", () => {
     expect(islandProgress(m, new Set())).toEqual({ done: 0, total: 7, stars: 0, crowned: false, nextId: m.problems[0]! });
     expect(islandProgress(m, new Set(m.problems.slice(0, 3))).stars).toBe(1);
@@ -90,6 +108,7 @@ describe("算法群岛：大世界海图", () => {
     const L = archipelagoLayout(
       MODULES.map((m) => m.problems.length),
       portrait,
+      MODULES.map((m) => m.id),
     );
     // 岛的外框 + 下面的名牌（约 70px）
     return { L, rects: L.spots.map((s) => ({ x: s.x - ((s.cw + 6) * WORLD_K) / 2, y: s.y - ((s.ch + 7) * WORLD_K) / 2, w: (s.cw + 6) * WORLD_K, h: (s.ch + 7) * WORLD_K + 70 })) };
@@ -120,11 +139,15 @@ describe("算法群岛：大世界海图", () => {
     });
   }
 
-  test("横屏的航路是网而不是一条链：每座岛至少连着两条航路（没有先后锁）", () => {
+  test("横屏按 module.id 绑定地理气候：冰原在北、沙丘在南；航路每岛至少两条", () => {
+    const ids = MODULES.map((m) => m.id);
     const L = archipelagoLayout(
       MODULES.map((m) => m.problems.length),
       false,
+      ids,
     );
+    expect(L.spots[ids.indexOf("binary-search")]!.y).toBeLessThan(250);
+    expect(L.spots[ids.indexOf("greedy")]!.y).toBeGreaterThan(750);
     const deg = new Array(9).fill(0);
     for (const [a, b] of L.routes) (deg[a]++, deg[b]++);
     expect(Math.min(...deg)).toBeGreaterThanOrEqual(2);
@@ -148,7 +171,7 @@ describe("算法群岛：大世界海图", () => {
 });
 
 describe("单岛闯关路线", () => {
-  const ids = MODULES[0]!.problems; // 30 题
+  const ids = Array.from({ length: 30 }, (_, i) => `enum-simulate-p${i + 1}`); // 30 题
 
   test("关卡状态：通过的亮、第一道没通过的是下一关、其余可点（没有 locked）", () => {
     const s = questStates(ids, new Set([ids[0]!, ids[1]!, ids[5]!]));

@@ -9,29 +9,23 @@
 
 接下来的两节课将向你介绍数据可视化的各种示例及其背后的理论。通过这样做，我们将使用绘图库在真实世界示例中激发它们的重要性。
 
-## Visualizations in Data 8 and Data 100 (so far)
+## Data 8 与 Data 100 中的可视化（截至目前）
 
 你很可能在学习过程中已经遇到过几种形式的数据可视化。你可能还记得来自 Data 8 的某些示例：折线图、散点图和直方图。每种都服务于独特的目的。例如，折线图显示了数值数量随时间的变化，而直方图则在理解变量的分布方面很有用。
 
-**Line Chart:**
+**折线图：**
 
-> **image — images/line_chart_viz.png**
-> :alt: Example of a line chart
-> :width: 300
+![Example of a line chart](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/line_chart_viz.png)
 
-**Scatterplot:**
+**散点图：**
 
-> **image — images/scatter.png**
-> :alt: Example of a scatterplot
-> :width: 300
+![Example of a scatterplot](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/scatter.png)
 
-**Histogram:** 
+**直方图：**
 
-> **image — images/histogram_viz.png**
-> :alt: Example of a histogram
-> :width: 400
+![Example of a histogram](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/histogram_viz.png)
 
-## Goals of Visualization
+## 可视化的目标
 
 可视化在多个方面很有用。在 Data 100 中，我们特别考虑两个方面：
 
@@ -42,42 +36,36 @@
 
 本课程笔记将重点关注 Data 100 中可视化主题的前半部分。这里的目标是了解如何根据不同的变量类型选择“正确”的图表，以及其次如何使用代码生成这些图表。
 
-## An Overview of Distributions
+## 分布概览
 
 分布描述了一个变量可取的值集以及一个变量中唯一值的频率。例如，如果我们对 Data 100 讨论班学生分布感兴趣， 可能值的集合是讨论班列表（10-11am，11-12pm 等），以及每个值出现的频率是每个班级的学生人数。换句话说，我们感兴趣的是变量如何在其可能值中分布。因此，分布必须满足两个属性：
 
-   1. 所有类别的总频率必须总和为 100%
+1. 所有类别的总频率必须总和为 100%
    2. 如果使用原始计数，总计数应总和为数据点的总数。
 
 **无效分布：**
 
-> **image — images/example_on_an_invalid_distribution.png**
-> :alt: Example of a non-valid distribution
-> :width: 350
+![Example of a non-valid distribution](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/example_on_an_invalid_distribution.png)
 
 这不是有效的分布，因为个人可以与多个类别相关联。
 
 **有效分布：**
 
-> **image — images/good_distro.png**
-> :alt: Example of a good distribution where the sum of categories totals 100.
-> :width: 350
+![Example of a good distribution where the sum of categories totals 100.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/good_distro.png)
 
-这个示例满足分布的两个性质，因此它是一个有效的分布。 
+这个示例满足分布的两个性质，因此它是一个有效的分布。
 
-## Variable Types Should Inform Plot Choice
+## 应根据变量类型选择图表
 
 不同的绘图或多或少适合显示特定类型的变量，如下图所示：
 
-> **image — images/variables.png**
-> :alt: Variables can either be qualitative or quantitative. If a variable is qualitative, it can be either ordinal or nominal
-> :width: 500
+![Variables can either be qualitative or quantitative. If a variable is qualitative, it can be either ordinal or nominal](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/variables.png)
 
-任何可视化的第一步是识别我们正在处理的不同类型的变量。从这里开始，我们可以选择合适的绘图类型： 
+任何可视化的第一步是识别我们正在处理的不同类型的变量。从这里开始，我们可以选择合适的绘图类型：
 
-## Qualitative Variables: Bar Plots
+## 定性变量：柱状图
 
-**条形图** 是显示**分布**的**定性**（分类）变量的一种最常见方式。条形图的长度编码类别频率；宽度不编码任何有用的信息。颜色*可以*表示子类别，但这不一定是情况。 
+**条形图** 是显示**分布**的**定性**（分类）变量的一种最常见方式。条形图的长度编码类别频率；宽度不编码任何有用的信息。颜色*可以*表示子类别，但这不一定是情况。
 
 开始之前，查看条形图的一些最佳实践是有帮助的。
 
@@ -117,7 +105,7 @@ shape: (5, 47)
 
 我们可以使用柱状图来可视化`Continent`列的分布。我们将构建它两次：一次使用`matplotlib`，它要求我们自己进行计数和标记，另一次使用`seaborn`，它直接从原始`DataFrame`中完成两者。
 
-### Plotting in Matplotlib
+### 使用 Matplotlib 绘图
 
 ```python
 import matplotlib.pyplot as plt # matplotlib is typically given the alias plt
@@ -138,7 +126,7 @@ plt.ylabel('Count');
 
 `matplotlib` 让我们控制每个图表元素，这正是它在不久后讨论的更复杂可视化中成为正确工具的原因。代价是冗长：每个标签都是独立的调用。为了克服这些不便，我们可以使用更有效的绘图库：`seaborn`。
 
-### Plotting in `Seaborn`
+### 使用 `Seaborn` 绘图
 
 ```python
 import seaborn as sns # seaborn is typically given the alias sns
@@ -156,17 +144,18 @@ sns.countplot(data = wb, x = 'Continent', hue='Continent');
 1. [Matplotlib 文档](https://matplotlib.org/stable/index.html)
 2. [Seaborn 文档](https://seaborn.pydata.org/)
 
-## Distributions of Quantitative Variables
+## 定量变量的分布
 
 重新审视我们的 `wb` DataFrame 示例，让我们绘制 `Gross national income per capita` 的分布。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 wb.head(5)
-
 ```
-````
+
+</details>
 
 ```python
 wb.head(5)
@@ -209,11 +198,11 @@ sns.countplot(data = wb, x = 'Gross national income per capita, Atlas method: $:
 - 箱线图
 - 小提琴图
 
-### Histograms
+### 直方图
 
 你在 Data 8 里应该已经见过直方图。直方图把定量数据收集到各个区间（箱）里，再把这些分箱数据画出来。每个箱反映的是取值落在该箱左右端点之间的数据点的密度；换句话说，每个箱的**面积**（不是高度！）正比于它所包含数据点的**百分比**。
 
-#### Plotting Histograms
+#### 绘制直方图
 
 下面，我们使用 matplotlib 和 seaborn 绘制直方图。你更喜欢哪个图？
 
@@ -233,7 +222,7 @@ sns.histplot(data=wb, x="Gross national income per capita, Atlas method: $: 2016
 plt.title("Distribution of gross national income per capita");
 ```
 
-#### Overlaid Histograms
+#### 叠加直方图
 
 我们可以叠加直方图（或密度曲线）来比较**定量**分布在**定性**类别中的情况。
 
@@ -273,7 +262,7 @@ First bin has width 16410.0 and height 4.7741589911386953e-05
 This corresponds to 16410.0 * 4.7741589911386953e-05 = 78.343949044586% of the data
 ```
 
-#### Interpreting Histograms
+#### 解读直方图
 
 直方图允许我们通过其形状来评估分布。我们可以分析直方图的几个性质：
 
@@ -285,7 +274,7 @@ This corresponds to 16410.0 * 4.7741589911386953e-05 = 78.343949044586% of the d
 3. 异常值
     - 使用四分位数/百分位数
 
-##### Skewness and Tails
+##### 偏度与尾部
 
 直方图的偏度描述了其“尾部”延伸的方向。
 
@@ -306,7 +295,7 @@ plt.title('Distribution with a long left tail');
 
 在分布的左右尾部大小相等的情况下，它是**对称的**。均值近似**等于**中位数。考虑均值是分布的平衡点。
 
-##### Modes
+##### 模态（峰）
 
 **众数**是分布中**出现频率最高的**值。在 Data 100 中，我们将直方图的“众数”描述为分布中的峰值。由于分布中可能存在多个“峰值”，我们可以谈论多个众数。然而，通常很难确定什么才算它自己的“峰值”。例如，在不同国家HIV率分布中，峰值的数量取决于我们绘制的直方图箱的个数。
 
@@ -338,11 +327,11 @@ plt.title("20 histogram bins");
 
 部分地讲，正是这些歧义促使我们考虑使用核密度估计（KDE），我们将在本笔记后面更多地探索这一点。
 
-##### Outliers
+##### 异常值
 
 在宽松的意义上，**异常值**是一个数据点，它与其它值相距异常大距离。然而，为了使这更具体，我们使用四分位数来定义异常值。
 
-###### Quartiles
+###### 四分位数
 
 四分位数是将数据点划分为四个大致相等大小的四分之一的方法。四个四分位数中的每一个都由其百分位数来定义。
 
@@ -356,9 +345,10 @@ plt.title("20 histogram bins");
 
 下方的直方图展示了这一概念，其中三个四分位数用红色竖线标记。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 gdp = wb['Gross domestic product: % growth : 2016'].drop_nulls()
 
 q1, q2, q3 = np.percentile(gdp, [25, 50, 75])
@@ -372,9 +362,9 @@ wb_quartiles = wb.with_columns(
 
 sns.histplot(wb_quartiles, x="Gross domestic product: % growth : 2016", hue="category")
 sns.rugplot([q1, q2, q3], c="firebrick", lw=6, height=0.1);
-
 ```
-````
+
+</details>
 
 ```python
 gdp = wb['Gross domestic product: % growth : 2016'].drop_nulls()
@@ -394,14 +384,14 @@ sns.rugplot([q1, q2, q3], c="firebrick", lw=6, height=0.1);
 
 **四分位距（IQR）** 是分布散布程度的度量。您可以使用下面的公式计算分布的 IQR。
 
-- IQR = Q3 - Q1
+- 四分位距（IQR）= Q3 - Q1
 
 我们通过以下公式定义 **离群点**：
 
 - 大于 Q3 $+$（1.5 × IQR）的值
 - 小于 Q1 $-$（1.5 × IQR）的值
 
-### Box Plots
+### 箱线图
 
 箱线图使用四分位数的信息展示变量的分布。
 
@@ -411,15 +401,13 @@ sns.rugplot([q1, q2, q3], c="firebrick", lw=6, height=0.1);
 sns.boxplot(data=wb, y='Gross domestic product: % growth : 2016');
 ```
 
-\[第 1 四分位数 $-$ ($1.5\times$ IQR)\] 与 \[第 3 四分位数 $+$ ($1.5\times$ IQR)\] 构成**围栏（fences）**。**须线（whiskers）**画到仍落在围栏之内最极端的数据点处，因此它们落在*实际观测值上*而不是围栏本身——对上图来说，落在 $-3.1$ 与 $8.5$，而不是 $-3.125$ 与 $9.075$。它们是「正常」数据（即剔除离群点后的数据）的下限与上限范围。
+[第 $1^{st}$ 四分位数 $-$（$1.5\times$ IQR）] 与 [第 $3^{rd}$ 四分位数 $+$（$1.5\times$ IQR）] 称为**围栏（fences）**。**须线（whiskers）**会延伸到仍落在围栏内部的最极端数据点，因此它们落*在实际观测值上*，而不是落在围栏本身的位置——对于上面的图来说，须线末端位于 $-3.1$ 和 $8.5$，而不是 $-3.125$ 和 $9.075$。它们代表“正常”数据（即排除异常值后的数据点）的上下范围。
 
 箱形图包含的各种信息形式可以总结如下：
 
-> **image — images/box_plot_diagram_updated_2.png**
-> :alt: An annotated box plot showing outliers, whiskers, and quartiles.
-> :width: 600
+![An annotated box plot showing outliers, whiskers, and quartiles.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/box_plot_diagram_updated_2.png)
 
-### Side-by-Side Box plots
+### 并排箱线图
 
 并排绘制箱形图可以让我们比较不同类别中的分布。换句话说，它们使我们能够在一次可视化中同时绘制一个定性变量和一个定量变量。
 
@@ -431,7 +419,7 @@ sns.boxplot(data=wb, y='Gross domestic product: % growth : 2016');
 sns.boxplot(data=wb, x="Continent", y='Gross domestic product: % growth : 2016');
 ```
 
-### Violin Plots
+### 小提琴图
 
 小提琴图只是带有平滑密度曲线的箱型图。宽度表示点的密度。Q1、中位数、Q3 和须线仍然存在，只是最初难以看到。
 
@@ -441,24 +429,20 @@ sns.violinplot(data=wb, y="Gross national income per capita, Atlas method: $: 20
 
 仔细观察上面小提琴图的中心垂直条；三个四分位数和“须线”仍然存在！
 
-> **注意——小提琴图或箱型图可以显示多模态性吗？**
+> **note — 小提琴图或箱线图能展示模态吗？**
+> 小提琴图**可以**展示模态（modality），而箱线图**不能**！上方小提琴图中的分布（可以说）是多峰的。我们在中位数附近看到一个峰值/模态，在更高数值处还有另外两个。仅凭同一数据的箱线图你是无法看出这一点的（我们在前面的笔记中也曾将同一分布绘制成箱线图）。
 >
-> 小提琴图**可以**显示多模态性，而箱型图**不能**！上面小提琴图中的分布（可以说是）多模态。我们在围绕中位数处看到一个峰值/模式，在更高值处看到两个其他模式。你无法仅从相同信息的箱型图中看出这一点（我们在这些笔记中较早将同一分布绘制为箱型图）。
+> ![同一组数据被绘制了两次，左侧为箱线图，右侧为小提琴图。](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/box_vs_violin_width.png)
 >
-> > **图像——images/box_vs_violin_width.png**
-> > :alt: 相同数据分别绘制两次，左侧为箱型图，右侧为小提琴图。
-> > :width: 600
+> 注意，箱线图中箱体的宽度没有任何含义，但小提琴图的宽度是有意义的，它能告诉我们数据点在特定取值范围内的密度！
 >
-> 请注意，箱型图中箱的宽度没有意义，但小提琴图中的宽度有意义，并为我们提供了给定数值范围内的数据点密度的信息！
->
-> 由于小提琴图包含与箱型图相同的所有信息，以及关于点多模态性/密度的信息，因此你可能想知道为什么我们仍然使用箱型图。箱型图与小提琴图的选择将取决于你试图可视化的分布中点的密度是否为有用的信息。如果点的密度不是有用的信息，它可能会分散你试图突出关于分布的信息。
->
+> 既然小提琴图包含了箱线图的全部信息，还额外提供了关于模态/数据点密度的信息，你可能会好奇为什么我们仍然使用箱线图。选择箱线图还是小提琴图，取决于数据点密度对你想要可视化的分布而言是否为有用信息。如果数据点密度并不重要，它反而可能分散读者对你想要突出的分布特征的注意力。
 
-## Kernel Density Estimation (Optional for Fall 2026)
+## 核密度估计（2026 年秋季学期选修）
 
 通常，我们希望识别分布中的总体趋势，而不是专注于细节。平滑分布有助于概括数据的结构并消除噪声。
 
-### KDE Theory
+### KDE 理论
 
 一种**核密度估计（KDE）**是一种光滑的、连续的函数，用于逼近一条曲线。它允许我们表示分布中的一般趋势，而不专注于细节，这对于分析数据集的整体结构非常有用。
 
@@ -466,23 +450,23 @@ sns.violinplot(data=wb, y="Gross national income per capita, Atlas method: $: 20
 
 KDE 曲线估计随机变量的概率密度函数。考虑下面的例子，我们使用 `sns.displot` 同时绘制了一个直方图（包含我们实际收集的数据点）和一个 KDE 曲线（表示从中抽取数据的*近似*概率分布），使用世界银行数据集 (`wb`) 中的数据。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 import polars as pl
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 # The file's first column is an unnamed row label, which we drop
-
 wb = pl.read_csv("data/world_bank.csv").drop("")
 wb = wb.rename({'Antiretroviral therapy coverage: % of people living with HIV: 2015':"HIV rate",
                 'Gross national income per capita, Atlas method: $: 2016':'gni'})
 wb.head()
-
 ```
-````
+
+</details>
 
 ```python
 import polars as pl
@@ -528,15 +512,13 @@ plt.title("Distribution of HIV rates");
 
 请注意，当直方图的箱子较高时，平滑的核密度估计曲线也较高。你可以认为核密度估计曲线的条高度代表了我们随机抽取对应值的数据点的“概率”。这直觉上很合理——如果我们已经收集了更多具有特定值的数据点（导致高直方图箱），那么如果我们随机抽取另一个数据点，我们更有可能抽取一个具有类似值的数据点（导致高核密度估计曲线）。
 
-> **image — images/example_dataset_with_increasing_sample_size.png**
-> :alt: Stacked histograms of the same dataset with increasing sample sizes (10 to 50,000), showing that larger samples produce a smoother and more clearly bimodal distribution.
-> :width: 600
+![Stacked histograms of the same dataset with increasing sample sizes (10 to 50,000), showing that larger samples produce a smoother and more clearly bimodal distribution.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/example_dataset_with_increasing_sample_size.png)
 
 上面的可视化还可以提供另一种理解核密度估计的方式。当样本量非常少（N=10）时，直方图看起来不规则，无法清晰揭示底层分布。随着样本量增加（N=100、N=500、N=50,000），整体形状变得更加稳定和平滑，使得真实分布更容易被看到。核密度估计旨在在样本量不大时仍捕捉这种底层形状。
 
 概率密度函数下的面积应始终积分等于1，代表分布的总概率始终应总和为100%。因此，核密度估计曲线下的面积始终为1。
 
-### Constructing a KDE
+### 构建 KDE
 
 我们使用三个步骤进行核密度估计。
 
@@ -548,9 +530,10 @@ plt.title("Distribution of HIV rates");
 
 为了简化操作，让我们为一个小的人工生成的数据集构造核密度估计，包含5个数据点：$[2.2, 2.8, 3.7, 5.3, 5.7]$。在下面的图中，每个竖直的条表示一个数据点。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 data = [2.2, 2.8, 3.7, 5.3, 5.7]
 
 sns.rugplot(data, height=0.3)
@@ -559,9 +542,9 @@ plt.xlabel("Data")
 plt.ylabel("Density")
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5);
-
 ```
-````
+
+</details>
 
 ```python
 data = [2.2, 2.8, 3.7, 5.3, 5.7]
@@ -576,9 +559,10 @@ plt.ylim(0, 0.5);
 
 我们的目标是创建以下KDE曲线，它是由`sns.kdeplot`自动生成的。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 
 plt.xlabel("Data")
 plt.xlim(-3, 10)
@@ -586,9 +570,9 @@ plt.ylim(0, 0.5)
 
 sns.kdeplot(data, bw_method=0.65) 
 sns.histplot(data, stat='density', bins=2);
-
 ```
-````
+
+</details>
 
 ```python
 
@@ -602,18 +586,8 @@ sns.histplot(data, stat='density', bins=2);
 
 或者，我们也可以使用 `sns.histplot`。通过请求在直方图上添加 KDE，只需一次调用并使用 `kde=True` 以及一些额外的关键词，即可得到非常相似的结果：
 
-`> **dropdown — Click to see the code**
-
-> :open: falsepython
-
-plt.xlabel("Data")
-plt.xlim(-3, 10)
-plt.ylim(0, 0.5)
-
-sns.histplot(data, bins=2, kde=True, stat="density", kde_kws=dict(cut=3, bw_method=0.65));
-
-```
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 
@@ -624,7 +598,18 @@ plt.ylim(0, 0.5)
 sns.histplot(data, bins=2, kde=True, stat="density", kde_kws=dict(cut=3, bw_method=0.65));
 ```
 
-#### Step 1: Place a Kernel at Each Data Point
+</details>
+
+```python
+
+plt.xlabel("Data")
+plt.xlim(-3, 10)
+plt.ylim(0, 0.5)
+
+sns.histplot(data, bins=2, kde=True, stat="density", kde_kws=dict(cut=3, bw_method=0.65));
+```
+
+#### 第 1 步：在每个数据点处放置一个核函数
 
 为了开始生成密度曲线，我们需要选择一个 **内核** 和 **带宽值 ($\alpha$)**。这两种是什么确切的意思？
 
@@ -634,20 +619,19 @@ sns.histplot(data, bins=2, kde=True, stat="density", kde_kws=dict(cut=3, bw_meth
 
 下面，我们在数据点 2.2 上放置一个 **高斯内核**，用橙色绘制。高斯内核只是正态分布，你在 Data 8 中可能称之为钟形曲线。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 
 def gaussian_kernel(x, z, a):
     # We'll discuss where this mathematical formulation came from later
     return (1/np.sqrt(2*np.pi*a**2)) * np.exp((-(x - z)**2 / (2 * a**2)))
 
 # Plot our datapoint
-
 sns.rugplot([2.2], height=0.3)
 
 # Plot the kernel
-
 x = np.linspace(-3, 10, 1000)
 plt.plot(x, gaussian_kernel(x, 2.2, 1))
 
@@ -655,9 +639,9 @@ plt.xlabel("Data")
 plt.ylabel("Density")
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5);
-
 ```
-````
+
+</details>
 
 ```python
 
@@ -680,49 +664,8 @@ plt.ylim(0, 0.5);
 
 为了开始创建我们的核密度估计，我们在数据集中的*每个*数据点上放置一个核。对于包含5个数据点的我们的数据集，我们将有5个核。
 
-`> **dropdown — Click to see the code**
-
-> :open: falsepython
-
-# You will work with the functions below in Lab 4
-
-def create_kde(kernel, pts, a):
-    # Takes in a kernel, set of points, and alpha
-    # Returns the KDE as a function
-    def f(x):
-        output = 0
-        for pt in pts:
-            output += kernel(x, pt, a)
-        return output / len(pts) # Normalization factor
-    return f
-
-def plot_kde(kernel, pts, a):
-    # Calls create_kde and plots the corresponding KDE
-    f = create_kde(kernel, pts, a)
-    x = np.linspace(min(pts) - 5, max(pts) + 5, 1000)
-    y = [f(xi) for xi in x]
-    plt.plot(x, y);
-
-def plot_separate_kernels(kernel, pts, a, norm=False):
-    # Plots individual kernels, which are then summed to create the KDE
-    x = np.linspace(min(pts) - 5, max(pts) + 5, 1000)
-    for pt in pts:
-        y = kernel(x, pt, a)
-        if norm:
-            y /= len(pts)
-        plt.plot(x, y)
-
-    plt.show();
-
-plt.xlim(-3, 10)
-plt.ylim(0, 0.5)
-plt.xlabel("Data")
-plt.ylabel("Density")
-
-plot_separate_kernels(gaussian_kernel, data, a = 1)
-
-```
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 
@@ -763,26 +706,55 @@ plt.ylabel("Density")
 plot_separate_kernels(gaussian_kernel, data, a = 1)
 ```
 
-#### Step 2: Normalize Kernels to Have a Total Area of 1
+</details>
+
+```python
+
+# You will work with the functions below in Lab 4
+def create_kde(kernel, pts, a):
+    # Takes in a kernel, set of points, and alpha
+    # Returns the KDE as a function
+    def f(x):
+        output = 0
+        for pt in pts:
+            output += kernel(x, pt, a)
+        return output / len(pts) # Normalization factor
+    return f
+
+def plot_kde(kernel, pts, a):
+    # Calls create_kde and plots the corresponding KDE
+    f = create_kde(kernel, pts, a)
+    x = np.linspace(min(pts) - 5, max(pts) + 5, 1000)
+    y = [f(xi) for xi in x]
+    plt.plot(x, y);
+    
+def plot_separate_kernels(kernel, pts, a, norm=False):
+    # Plots individual kernels, which are then summed to create the KDE
+    x = np.linspace(min(pts) - 5, max(pts) + 5, 1000)
+    for pt in pts:
+        y = kernel(x, pt, a)
+        if norm:
+            y /= len(pts)
+        plt.plot(x, y)
+    
+    plt.show();
+    
+plt.xlim(-3, 10)
+plt.ylim(0, 0.5)
+plt.xlabel("Data")
+plt.ylabel("Density")
+
+plot_separate_kernels(gaussian_kernel, data, a = 1)
+```
+
+#### 第 2 步：将核函数归一化，使总面积为 1
 
 在前面，我们说过 *每个* 核的面积为1。在此之前，我们也说过我们的目标是使用这些核构造一条KDE曲线，其*总*面积为1。如果我们直接按原样对这些核求和，我们将生成一条KDE曲线，其积分面积为(5个核) $\times$ （每个核的面积为1）= 5。为了避免这种情况，我们将对每个核进行**归一化**。这涉及将每个核乘以 $\frac{1}{\#\:\text{datapoints}}$。
 
 在下面的单元格中，我们将我们的5个核中的每一个乘以 $\frac{1}{5}$ 来应用归一化。
 
-`> **dropdown — Click to see the code**
-
-> :open: falsepython
-plt.xlim(-3, 10)
-plt.ylim(0, 0.5)
-plt.xlabel("Data")
-plt.ylabel("Density")
-
-# The `norm` argument specifies whether or not to normalize the kernels
-
-plot_separate_kernels(gaussian_kernel, data, a = 1, norm = True)
-
-```
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 plt.xlim(-3, 10)
@@ -794,22 +766,35 @@ plt.ylabel("Density")
 plot_separate_kernels(gaussian_kernel, data, a = 1, norm = True)
 ```
 
-#### Step 3: Sum the Normalized Kernels
+</details>
+
+```python
+plt.xlim(-3, 10)
+plt.ylim(0, 0.5)
+plt.xlabel("Data")
+plt.ylabel("Density")
+
+# The `norm` argument specifies whether or not to normalize the kernels
+plot_separate_kernels(gaussian_kernel, data, a = 1, norm = True)
+```
+
+#### 第 3 步：对归一化后的核函数求和
 
 我们的 KDE 曲线是归一化核的总和。注意到最终曲线与我们之前看到的 `sns.kdeplot` 生成的图完全相同！
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 plt.xlim(-3, 10)
 plt.ylim(0, 0.5)
 plt.xlabel("Data")
 plt.ylabel("Density")
 
 plot_kde(gaussian_kernel, data, a=1)
-
 ```
-````
+
+</details>
 
 ```python
 plt.xlim(-3, 10)
@@ -822,11 +807,9 @@ plot_kde(gaussian_kernel, data, a=1)
 
 请注意，将核函数相加然后进行归一化等价于此操作。
 
-### Mathematical Notation of KDE
+### KDE 的数学记号
 
-> **image — images/kde_function.png**
-> :alt: KDE formula
-> :width: 345
+![KDE formula](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/kde_function.png)
 
 上述给出了一个通用的“核密度估计公式”函数。
 
@@ -847,7 +830,7 @@ plot_kde(gaussian_kernel, data, a=1)
 - 对所有输入必须是非负的。
 - 必须积分等于1。
 
-#### Gaussian Kernel
+#### 高斯核
 
 最常见的核函数是**高斯核函数**。高斯核函数等同于高斯概率密度函数（正态分布），以观测到的值为中心，标准差为 $\alpha$（这被称为**带宽**超参数）。
 
@@ -866,42 +849,37 @@ $$K_a(x, x_i) = \frac{1}{\sqrt{2\pi\alpha^{2}}}e^{-\frac{(x-x_i)^{2}}{2\alpha^{2
 
 **高斯核，$\alpha$ = 0.1:**
 
-> **image — images/gaussian_0.1.png**
-> :alt: Gaussian kernel with alpha=0.1
-> :width: 345
+![Gaussian kernel with alpha=0.1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_0.1.png)
 
 **高斯核，$\alpha$ = 1：**
 
-> **image — images/gaussian_1.png**
-> :alt: Gaussian kernel with alpha=1
-> :width: 345
+![Gaussian kernel with alpha=1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_1.png)
 
 **高斯核，$\alpha$ = 2：**
 
-> **image — images/gaussian_2.png**
-> :alt: Gaussian kernel with alpha=2
-> :width: 345
+![Gaussian kernel with alpha=2](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_2.png)
 
 **高斯核， $\alpha$ = 5:**
 
-> **image — images/gaussian_5.png**
-> :alt: Gaussian kernel with alpha=5
-> :width: 345
+![Gaussian kernel with alpha=5](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_5.png)
 
-#### Boxcar Kernel
+#### 矩形核（Boxcar Kernel）
 
 内核的另一个例子是 **Boxcar 核**。Boxcar 核对观测窗口内的点赋予均匀密度，而其他地方的密度为 0。下面是中心在 $x_i$、带宽为 $\alpha$的 Boxcar 核的方程。
 
-$$K_a(x, x_i) = \begin{cases}
+$$
+K_a(x, x_i) = \begin{cases}
         \frac{1}{\alpha}, & |x - x_i| \le \frac{\alpha}{2}\\
         0, & \text{else }
-    \end{cases}$$
+    \end{cases}
+$$
 
 Boxcar 核在实践中很少使用——我们在这里包括它是为了演示核函数可以采用你想要的任何形式，前提是它积分等于 1 且不会输出负值。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 
 def boxcar_kernel(alpha, x, z):
     return (((x-z)>=-alpha/2)&((x-z)<=alpha/2))/alpha
@@ -910,9 +888,9 @@ xs = np.linspace(-5, 5, 200)
 alpha=1
 kde_curve = [boxcar_kernel(alpha, x, 0) for x in xs]
 plt.plot(xs, kde_curve);
-
 ```
-````
+
+</details>
 
 ```python
 
@@ -927,17 +905,13 @@ plt.plot(xs, kde_curve);
 
 右边的图表展示了如果我们使用带有带宽 $\alpha$ = 1 的 Boxcar 核，5 点数据集的密度曲线原本会是什么样子。
 
-**KDE:**
+**KDE：**
 
-> **image — images/gaussian_kernel.png**
-> :alt: KDE of toy data with Gaussian kernel and alpha=1.
-> :width: 350
+![KDE of toy data with Gaussian kernel and alpha=1.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/gaussian_kernel.png)
 
-**Boxcar:**
+**矩形核：**
 
-> **image — images/boxcar_kernel.png**
-> :alt: KDE of toy data with Boxcar kernel and alpha=1.
-> :width: 350
+![KDE of toy data with Boxcar kernel and alpha=1.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_1/images/boxcar_kernel.png)
 
 在完成本节关于 KDE 的内容之前，有必要注意其用于可视化分布的一些缺点：
 

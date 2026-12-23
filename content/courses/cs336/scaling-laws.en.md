@@ -37,19 +37,19 @@ Parameters and data now grow together, with an optimal ratio of about 20 tokens 
 ```python
 # Chinchilla-optimal (N, D) for budget C with ratio r = 20 tokens/parameter
 import math
-for C in (6e20, 24e20):                # the second budget is 4x the first
+for C in (6e20, 6e22):                 # the second budget is 100x the first
     N = math.sqrt(C / (6 * 20))        # C = 6ND with D = 20N  ->  N = sqrt(C/120)
     D = 20 * N
     print(f"C = {C:.0e}: N = {N/1e9:.3f}B params, D = {D/1e9:.1f}B tokens, 6ND = {6*N*D:.0e}")
 ```
 
-Running it: at $C = 6\times 10^{20}$ the optimum is $N \approx 2.24\times 10^{9}$ (about 2.24B parameters) and $D \approx 4.47\times 10^{10}$ (about 44.7B tokens), with $6ND$ reproducing $C$ exactly; quadrupling the budget doubles both — the answer to comprehension question sl1-q1 is sitting in that output. Under Kaplan's calibration, the same budget would go to a several-times-larger model trained on several-times-less data. The disagreement between the two papers is packed into the difference between the exponents 0.73 and 0.5.
+Running it: at $C = 6\times 10^{20}$ the optimum is $N \approx 2.24\times 10^{9}$ (about 2.24B parameters) and $D \approx 4.47\times 10^{10}$ (about 44.7B tokens), with $6ND$ reproducing $C$ exactly; multiplying the budget by 100 scales both $N$ and $D$ by 10. Under Kaplan's calibration, the same budget would go to a several-times-larger model trained on several-times-less data. The disagreement between the two papers is packed into the difference between the exponents 0.73 and 0.5.
 
 ### Compute-optimal is not inference-optimal
 
 "Compute-optimal" optimizes exactly one thing: the lowest training loss at fixed $C$. It says nothing about inference: a 70B trained at the Chinchilla ratio pays the cost of moving 70B parameters on every token it ever generates. Production teams more often deliberately **overtrain**: a much smaller model fed far more than 20 tokens per parameter gives up a little training loss but serves each token several times cheaper. The Llama family is the standard case: Llama-3 8B trained on roughly 15T tokens — about 1875 tokens per parameter, over 90 times the Chinchilla ratio — where the same compute spent Chinchilla-optimally would have trained a model of about 77B parameters. Choosing the 8B saves money on every request for the rest of the model's life. In one sentence: compute-optimal is optimal for training once; inference-optimal is optimal for serving until retirement; the balance point is set by how many times the model will answer.
 
-One-line preview: the optimal hyperparameters themselves shift with model width — how to transplant hyperparameters swept on a small model onto a large one is the subject of the next lecture, μP.
+One-line preview: the next lecture covers inference and KV caching, after which [Lecture 11 (Scaling Laws II and μP)](/courses/cs336/learn/scaling-laws-2) shows how optimal hyperparameters transfer across model widths.
 
 ### Common pitfalls
 
@@ -61,4 +61,4 @@ One-line preview: the optimal hyperparameters themselves shift with model width 
 
 ### Practice and self-check
 
-Finish [Assignment 3, Task 1 "Chinchilla-Optimal Allocation and Training Time"](/workspace/cs336/a3-scaling) in the workspace: code up $N=\sqrt{C/(6r)}$ and the wall-clock time and pass all four (including hidden) cases; Task 3 turns this page's log transform and least squares into code as well. The comprehension questions on the item page ([Scaling Laws: Kaplan, Chinchilla, and the Compute-Optimal Recipe](/courses/cs336/learn/scaling-laws)) check whether you really read this page: how much $N$ and $D$ grow when the budget quadruples, where Kaplan and Chinchilla disagree, and the deployment weakness of a compute-optimal model.
+Finish [Assignment 3, Task 1 "Chinchilla-Optimal Allocation and Training Time"](/workspace/cs336/a3-scaling) in the workspace: code up $N=\sqrt{C/(6r)}$ and the wall-clock time and pass all four (including hidden) cases; Task 3 implements ordinary least squares on already log-transformed scaling-law points. The comprehension questions on the item page ([Scaling Laws: Kaplan, Chinchilla, and the Compute-Optimal Recipe](/courses/cs336/learn/scaling-laws)) check whether you really read this page: how much $N$ and $D$ grow when the budget quadruples, where Kaplan and Chinchilla disagree, and the deployment weakness of a compute-optimal model.

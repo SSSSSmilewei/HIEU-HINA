@@ -1,13 +1,13 @@
-# 实验 9：解释器
+# Lab 9: Interpreters
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official 实验 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official lab materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
 The problems of this lab have been adapted into the 2 practice problems shown below, which you can answer directly in the browser (the practice problems themselves are in Chinese):
 
-1. Using Link：计算器表达式的 Link 表示
-2. Saving Values：给计算器加上 `define`
+1. Using Link: Representing calculator expressions with `Link`
+2. Saving Values: Adding `define` to the calculator
 
 
 

@@ -1,8 +1,10 @@
+> This page is the closing guide prepared by the Haina Association for the University of Helsinki's Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), for internal non-commercial study and exchange only.
+
 # Closing Notes
 
 ## Checking your completion
 
-The official grading and certificates are based on exercise counts, so check your progress with the numbers in the official submission system:
+This course **does not have an in-site timed final exam**; mastery is tracked through the 42 in-site comprehension checks and your completed exercise counts in the official submission system:
 
 - Core Parts 0–5: 72 non-starred exercises for a passing grade (1 credit), 116 for full marks (5 credits); starred exercises count towards the grade.
 - Part 6 onwards: each part grants its own credits, following that part's official exercise requirements.
@@ -18,6 +20,6 @@ For official University of Helsinki ECTS credits (5–14), three more steps: reg
 
 ## After this course
 
-Continue with the extension parts on the official platform — React Native, CI/CD, containers and relational databases make up the full fourteen parts. Afterwards you can take the official Full Stack project (1–10 credits), or polish your course project into a portfolio and apply for interviews with partner companies.
+All fourteen parts — including React Native (Part 10), CI/CD (Part 11), containers (Part 12), and relational databases (Part 13) — are already included on this site. After finishing the core and optional parts, you can take the official Full Stack project (1–10 credits), or polish your course projects into a portfolio for interviews.
 
 Where to go next: deepen the frontend by building a production-grade React + TypeScript project of your own; deepen the backend with databases and distributed systems; if engineering practice is your weak spot, apply the CI/CD and container parts to your own projects. With this course done, courses on our site such as CS50x and MIT 6.824 are good next challenges.

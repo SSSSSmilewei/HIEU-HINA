@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given a string S consisting of uppercase English letters. Find the length of the longest ACGT string that is a $substring (see$ $Notes) of$ S.\n\nHere, a ACGT string is a string that contains no characters other than `A`, `C`, `G` and `T`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the length of the longest ACGT string that is a substring of S.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nATCODER\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\nHATAGAYA\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\nSHINJUKU\n\nOutput:\n0\n```\n\n### Note\n\n## Note\n\n## Constraints\n\n* S is a string of length between 1 and $10 (inclusive)$.\n* Each character in S is an uppercase English letter.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "You are given a string S consisting of uppercase English letters. Find the length of the longest ACGT string that is a $substring (see$ $Notes) of$ S.\n\nHere, a ACGT string is a string that contains no characters other than `A`, `C`, `G` and `T`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the length of the longest ACGT string that is a substring of S.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nATCODER\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\nHATAGAYA\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\nSHINJUKU\n\nOutput:\n0\n```\n\n### Note\n\n## Note\n\n## Constraints\n\n* S is a string of length between 1 and $10 (inclusive)$.\n* Each character in S is an uppercase English letter.\n",
+  "rating": 600
 }

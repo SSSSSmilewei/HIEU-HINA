@@ -1,5 +1,7 @@
 # 开始之前：这门课怎么学
 
+> 本页是海纳协会编写的学习指南（本站补充）。课程材料整理自 MIT OpenCourseWare [18.06SC Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)（CC BY-NC-SA 4.0），中文由海纳协会翻译整理（非官方翻译，仅供协会内部非商业学习使用）。
+
 MIT 18.06SC 的全称是 MIT 18.06SC Linear Algebra（线性代数，MIT 开放式课程 18.06SC 学者版），由 Gilbert Strang 教授讲授。站内版本整理自 MIT 开放式课程（MIT OpenCourseWare，OCW）2011 年秋季为自学者发布的「Scholar」版，讲座录像来自 2005 年春季的课堂。
 
 ## 站内讲义的三档语言

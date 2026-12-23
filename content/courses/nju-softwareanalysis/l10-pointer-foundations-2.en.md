@@ -84,7 +84,7 @@ Class hierarchy: `B extends A`, `B` overrides `foo`. Allocation sites name objec
 |---|---|---|
 | 1 | $\langle a, \{o_3\} \rangle$ | $pt(a) = \{o_3\}$. $a$ is not the receiver of any call, so nothing happens |
 | 2 | $\langle b, \{o_4\} \rangle$ | $pt(b) = \{o_4\}$. $b$ is the receiver of the call on line 5; see the expansion below |
-| 3 | $\langle B.foo/this, \{o_4\} \rangle$ | $pt(B.foo\text{ 的 }this) = \{o_4\}$ (receiver in place) |
+| 3 | $\langle B.foo/this, \{o_4\} \rangle$ | $pt(B.foo\text{'s }this) = \{o_4\}$ (receiver in place) |
 | 4 | $\langle r, \{o_{11}\} \rangle$ | $pt(r) = \{o_{11}\}$; along the new edge $r \to c$, enqueue $\langle c, \{o_{11}\} \rangle$ |
 | 5 | $\langle y, \{o_3\} \rangle$ | $pt(y) = \{o_3\}$ (the object of actual argument `a` reaches the formal parameter) |
 | 6 | $\langle c, \{o_{11}\} \rangle$ | $pt(c) = \{o_{11}\}$. WL is empty; terminate |

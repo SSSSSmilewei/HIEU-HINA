@@ -1,12 +1,14 @@
 # Before You Begin: How to Take This Course
 
+> This page is a study guide written by the HIANA team (a platform supplement). Course materials are adapted from MIT OpenCourseWare [18.06SC Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) (CC BY-NC-SA 4.0); Chinese translation by HIANA (unofficial translation for non-commercial study).
+
 MIT 18.06SC is formally titled MIT 18.06SC Linear Algebra, taught by Professor Gilbert Strang. This site's edition follows the "Scholar" version of the course that MIT OpenCourseWare (OCW) prepared for independent learners in Fall 2011; the lecture videos were recorded in Spring 2005.
 
 ## Three Language Modes
 
 Every lecture note and problem set page can be displayed in three modes — Chinese, English, or side-by-side bilingual — switchable in the site settings and remembered per person:
 
-- **Chinese**: translations of the official materials; where the original text contains slips, translator's notes (译注) point them out and correct them.
+- **Chinese**: translations of the official materials; where the original text contains slips, translator's notes point them out and correct them.
 - **English**: the original English text from MIT OpenCourseWare.
 - **Bilingual**: within each section, the English original sits above and the Chinese translation below; code and formulas are shared between the two.
 
@@ -42,7 +44,7 @@ The course has 35 lectures in all; at three lectures per week it takes about 12 
 
 ## Textbook
 
-The textbook, Introduction to Linear Algebra, must be purchased separately (the Chinese edition is titled 《线性代数导论》). You can complete the course without it: the lecture videos and summaries already cover all the content.
+The textbook, Introduction to Linear Algebra, must be purchased separately (a Chinese translation edition is also available). You can complete the course without it: the lecture videos and summaries already cover all the content.
 
 ## If an External Link Does Not Work
 

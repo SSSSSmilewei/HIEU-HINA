@@ -1,3 +1,5 @@
+## 贪心
+
 ### 这是什么
 
 你去食堂打饭，队再长也是看哪个窗口队短就排哪个——每一步都选「眼前最好」的选项。**贪心算法（greedy algorithm）**模拟的正是这样的人：每一步都按某个指标选取当前最优的操作，并且选了就不回头，一路走到底。
@@ -27,31 +29,61 @@ OI Wiki 对适用场景的概括是：贪心在有**最优子结构**的问题�
 
 贪心策略：**按右端点从小到大排序，能选就选**。直觉是右端点越早结束，给后面留的空间越多。用交换论证检验：设贪心解第一个选中的区间是 $G$，某个最优解第一个选中的是 $A$；排序保证 $G$ 的右端点不大于 $A$ 的。把最优解里的 $A$ 换成 $G$：其余区间都从 $A$ 的右端点之后才开始，自然也从 $G$ 的右端点之后开始，方案依然合法且数量不变。对后面每一步重复同样的论证，最优解就被改造成了贪心解，所以贪心解也是最优的。注意论证的关键是替换后方案「依然合法且数量不变」；如果一次替换会破坏可行性，交换就不成立，策略也就不可靠。
 
-```cpp
-#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
+**C 语言（C17）写法：**
 
-int main() {
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int l, r;
+} Seg;
+
+// 按右端点从小到大排序
+int cmp_seg(const void *pa, const void *pb) {
+    const Seg *x = (const Seg *)pa;
+    const Seg *y = (const Seg *)pb;
+    return (x->r > y->r) - (x->r < y->r);
+}
+
+#define MAXN 100005
+Seg seg[MAXN];
+
+int main(void) {
     int n;
-    cin >> n;
-    vector<pair<int, int>> seg(n);          // (左端点, 右端点)
-    for (auto& [l, r] : seg) cin >> l >> r;
+    if (scanf("%d", &n) != 1) return 0;
+    for (int i = 0; i < n; ++i) scanf("%d %d", &seg[i].l, &seg[i].r);
 
-    // 按右端点从小到大排序
-    sort(seg.begin(), seg.end(),
-         [](const auto& x, const auto& y) { return x.second < y.second; });
+    qsort(seg, (size_t)n, sizeof(Seg), cmp_seg);
 
     int cnt = 0, end = -1000000000;         // end：上一个选中区间的右端点
-    for (auto& [l, r] : seg)
-        if (l >= end) {                     // 与已选区间不重叠才能选
+    for (int i = 0; i < n; ++i) {
+        if (seg[i].l >= end) {              // 与已选区间不重叠才能选
             ++cnt;
-            end = r;
+            end = seg[i].r;
         }
-    cout << cnt << '\n';
+    }
+    printf("%d\n", cnt);
     return 0;
 }
+```
+
+**Python 3 写法：**
+
+```python
+n = int(input())
+segs = [tuple(map(int, input().split())) for _ in range(n)]
+
+# 按右端点从小到大排序
+segs.sort(key=lambda s: s[1])
+
+cnt = 0
+end = -10**9                                # end：上一个选中区间的右端点
+for l, r in segs:
+    if l >= end:                            # 与已选区间不重叠才能选
+        cnt += 1
+        end = r
+print(cnt)
 ```
 
 再强调一遍实现里最要紧的配套关系：「按右端点排序」和「$l \ge end$ 才选」是一对，排序键换了，判断条件也得跟着换，二者对不上，代码就全错了。拿三个区间 $(1,3)$、$(2,4)$、$(3,5)$ 跑一遍：排序后依次检查，$(1,3)$ 被选中，$end=3$；$(2,4)$ 左端点 $2 < 3$，放弃；$(3,5)$ 左端点 $3 \ge 3$，选中。答案 $2$，符合直觉。

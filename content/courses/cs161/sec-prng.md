@@ -18,7 +18,7 @@
 
 A _伪随机数生成器（pRNG）_是一种算法，它接收少量真随机比特作为输入，并输出一长串伪随机比特。初始的真随机输入称为_种子_。
 
-pRNG 算法是确定性的，因此任何使用相同种子运行 pRNG 的人都会看到相同的伪随机输出。然而，对于不知道种子的攻击者来说，安全 pRNG 的输出在计算上无法与真随机比特区分。pRNG 并非完全无法与真随机比特区分——给定无限的计算时间和算力，攻击者可以区分 pRNG 输出与真随机输出。如果 pRNG 接收一个 $$n$$ 比特的种子作为输入，攻击者只需输入所有 $$2^n$$ 个可能的种子，并查看 $$2^n$$ 个输出中是否有任何一个与他们收到的比特串匹配。然而，在限制于任何实际计算极限时，攻击者无法区分 pRNG 输出与真随机输出。
+pRNG 算法是确定性的，因此任何使用相同种子运行 pRNG 的人都会看到相同的伪随机输出。然而，对于不知道种子的攻击者来说，安全 pRNG 的输出在计算上无法与真随机比特区分。pRNG 并非完全无法与真随机比特区分——给定无限的计算时间和算力，攻击者可以区分 pRNG 输出与真随机输出。如果 pRNG 接收一个 $n$ 比特的种子作为输入，攻击者只需输入所有 $2^n$ 个可能的种子，并查看 $2^n$ 个输出中是否有任何一个与他们收到的比特串匹配。然而，在限制于任何实际计算极限时，攻击者无法区分 pRNG 输出与真随机输出。
 
 如果 pRNG 对每个真随机输入只输出固定数量的伪随机比特，那将非常低效。如果是这种情况，那么每当 pRNG 的输出全部用完时，我们就必须生成更多真随机性。理想情况下，我们希望 pRNG 接收一个初始种子，然后能够按需生成任意所需数量的伪随机比特。为实现这一点，pRNG 维护一些内部状态，并在 pRNG 生成新比特或接收种子作为输入时更新该状态。
 
@@ -28,7 +28,7 @@ pRNG 算法是确定性的，因此任何使用相同种子运行 pRNG 的人都
 
 - _Reseed(entropy)_：接收一些额外的真随机熵，并按需更新 pRNG 的内部状态。
 
-- _Generate(n)_：生成 $$n$$ 个伪随机比特，并按需更新内部状态。一些 pRNG 还支持在此步骤中直接添加额外熵。
+- _Generate(n)_：生成 $n$ 个伪随机比特，并按需更新内部状态。一些 pRNG 还支持在此步骤中直接添加额外熵。
 
 ## 9.3. 抗回滚性
 
@@ -42,53 +42,53 @@ pRNG 算法是确定性的，因此任何使用相同种子运行 pRNG 的人都
 
 有许多 pRNG 的实现，但实践中一种常用的 pRNG 是 HMAC-DRBG[^1]，它利用 HMAC 的安全属性来构建 pRNG。
 
-HMAC-DRBG 在其内部状态中维护两个值：$$K$$ 和 $$V$$。$$K$$ 用作 HMAC 的秘密密钥，而 $$V$$ 用作 HMAC 的“message”输入。
+HMAC-DRBG 在其内部状态中维护两个值：$K$ 和 $V$。$K$ 用作 HMAC 的秘密密钥，而 $V$ 用作 HMAC 的“message”输入。
 
-为了生成一块伪随机比特，HMAC-DRBG 对上一块 pRNG 输出计算 HMAC。可以重复此过程以生成所需数量的伪随机比特。回想一下，对于不知道密钥的攻击者来说，HMAC 的输出看起来是随机的。只要我们保持内部状态（其中包括 $$K$$）秘密，攻击者就无法将 HMAC 的输出与随机比特区分开来，因此该 pRNG 是安全的。
+为了生成一块伪随机比特，HMAC-DRBG 对上一块 pRNG 输出计算 HMAC。可以重复此过程以生成所需数量的伪随机比特。回想一下，对于不知道密钥的攻击者来说，HMAC 的输出看起来是随机的。只要我们保持内部状态（其中包括 $K$）秘密，攻击者就无法将 HMAC 的输出与随机比特区分开来，因此该 pRNG 是安全的。
 
-我们每次还使用 HMAC 更新内部状态 $$K$$ 和 $$V$$。如果提供了额外的真随机性，我们会将其添加到 HMAC 的“message”输入中。
+我们每次还使用 HMAC 更新内部状态 $K$ 和 $V$。如果提供了额外的真随机性，我们会将其添加到 HMAC 的“message”输入中。
 
 ---
 
-**算法 1** $$\text{Generate}(n)$$：生成 $$n$$ 个伪随机比特，不提供额外的真随机输入
+**算法 1** $\text{Generate}(n)$：生成 $n$ 个伪随机比特，不提供额外的真随机输入
 
-&nbsp; $$\text{output} = \texttt{`'}$$
+&nbsp; $\text{output} = \texttt{`'}$
 
-&nbsp; **while** $$\text{len}(\text{output}) < n$$ **do**
+&nbsp; **while** $\text{len}(\text{output}) < n$ **do**
 
-&nbsp; &nbsp; &nbsp; &nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; &nbsp; &nbsp; &nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; &nbsp; &nbsp; &nbsp; $$\text{output} = \text{output} \Vert V$$
+&nbsp; &nbsp; &nbsp; &nbsp; $\text{output} = \text{output} \Vert V$
 
 &nbsp; **end while**
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert \texttt{0x00})$$
+&nbsp; $K = \text{HMAC}(K, V \Vert \texttt{0x00})$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; **return** $$\text{output}[0:n]$$
-
----
-
-在第 3 行，我们对前一个输出块反复调用 HMAC。while 循环重复此过程，直到我们至少有 $$n$$ 位输出。一旦输出足够，我们用两次额外的 HMAC 调用更新内部状态，然后返回伪随机输出的前 $$n$$ 位。
-
-接下来，我们看看如何为 pRNG 播种。seed 和 reseed 算法使用真随机性作为 HMAC 的输入，并使用对 HMAC 输入稍作变化后的输出更新 $$K$$ 和 $$V$$。
+&nbsp; **return** $\text{output}[0:n]$
 
 ---
 
-**算法 2** $$\text{Seed}(s)$$：取一些真随机位 $$s$$ 并初始化内部状态。
+在第 3 行，我们对前一个输出块反复调用 HMAC。while 循环重复此过程，直到我们至少有 $n$ 位输出。一旦输出足够，我们用两次额外的 HMAC 调用更新内部状态，然后返回伪随机输出的前 $n$ 位。
 
-&nbsp; $$K = 0$$
+接下来，我们看看如何为 pRNG 播种。seed 和 reseed 算法使用真随机性作为 HMAC 的输入，并使用对 HMAC 输入稍作变化后的输出更新 $K$ 和 $V$。
 
-&nbsp; $$V = 0$$
+---
 
-&nbsp; $$H = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$$
+**算法 2** $\text{Seed}(s)$：取一些真随机位 $s$ 并初始化内部状态。
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $K = 0$
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$$
+&nbsp; $V = 0$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $H = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$
+
+&nbsp; $V = \text{HMAC}(K, V)$
+
+&nbsp; $K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$
+
+&nbsp; $V = \text{HMAC}(K, V)$
 
 ---
 
@@ -98,33 +98,33 @@ HMAC-DRBG 在其内部状态中维护两个值：$$K$$ 和 $$V$$。$$K$$ 用作 
 
 ---
 
-**算法 3** $$\text{Generate}(n)$$：生成 $$n$$ 个伪随机比特，并带有额外的真随机输入 $$s$$。
+**算法 3** $\text{Generate}(n)$：生成 $n$ 个伪随机比特，并带有额外的真随机输入 $s$。
 
-&nbsp; $$\text{output} = \texttt{`'}$$
+&nbsp; $\text{output} = \texttt{`'}$
 
-&nbsp;  **while** $$\text{len}(\text{output}) < n$$ **do**
+&nbsp;  **while** $\text{len}(\text{output}) < n$ **do**
 
-&nbsp; &nbsp; &nbsp; &nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; &nbsp; &nbsp; &nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; &nbsp; &nbsp; &nbsp;  $$\text{output} = \text{output} \Vert V$$
+&nbsp; &nbsp; &nbsp; &nbsp;  $\text{output} = \text{output} \Vert V$
 
 &nbsp; **end while**
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$$
+&nbsp; $K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$$
+&nbsp; $K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; **return** $$\text{output}[0:n]$$
+&nbsp; **return** $\text{output}[0:n]$
 
 ---
 
 HMAC-DRBG 的具体设计决策，例如它为什么使用 `0x00` 和 `0x01`，并不那么重要。主要结论是：由于 HMAC 的输出与随机不可区分，HMAC-DRBG 的输出（本质上就是大量 HMAC 输出）也与随机不可区分。
 
-在播种和重新播种算法中都使用密码学哈希函数，意味着 HMAC-DRBG 可以接受任意长的初始种子。例如，如果输入种子的每一位实际上只有 0.1 比特的熵（例如因为它是一枚高度偏置的硬币），使用 2560 比特的种子材料将使 HMAC-DRBG 在其内部操作中拥有 256b 的实际熵。此外，加入包含_任何_熵的额外字符串（例如一串 0 比特或数字 $$\pi$$）不会使内部状态变差。
+在播种和重新播种算法中都使用密码学哈希函数，意味着 HMAC-DRBG 可以接受任意长的初始种子。例如，如果输入种子的每一位实际上只有 0.1 比特的熵（例如因为它是一枚高度偏置的硬币），使用 2560 比特的种子材料将使 HMAC-DRBG 在其内部操作中拥有 256b 的实际熵。此外，加入包含_任何_熵的额外字符串（例如一串 0 比特或数字 $\pi$）不会使内部状态变差。
 
 此外，HMAC-DRBG 具有抗回滚性：如果你能从当前状态计算出先前状态，你就成功逆转了底层哈希函数！
 
@@ -136,18 +136,18 @@ HMAC-DRBG 的具体设计决策，例如它为什么使用 `0x00` 和 `0x01`，�
 
 一类常见的流密码算法会输出不可预测的比特流，然后将该流用作一次一密的密钥。换句话说，明文消息的每一位都与密钥流中的对应位进行 XOR。
 
-安全 pRNG 的输出可用作该一次一密方案的密钥。形式上，在基于 pRNG 的流密码中，秘密密钥是用于为 pRNG 播种的初始种子。要加密一条 $$n$$ 位消息，Alice 运行 pRNG，直到它生成 $$n$$ 个伪随机位。然后她将这些伪随机位与明文消息进行 XOR。由于 pRNG 可以生成所需数量的位，该算法可以加密任意长度的消息。
+安全 pRNG 的输出可用作该一次一密方案的密钥。形式上，在基于 pRNG 的流密码中，秘密密钥是用于为 pRNG 播种的初始种子。要加密一条 $n$ 位消息，Alice 运行 pRNG，直到它生成 $n$ 个伪随机位。然后她将这些伪随机位与明文消息进行 XOR。由于 pRNG 可以生成所需数量的位，该算法可以加密任意长度的消息。
 
 要解密消息，Bob 使用相同的秘密密钥为 pRNG 播种。由于 pRNG 在相同种子下是确定性的，Bob 运行 pRNG 时会生成相同的伪随机位。然后 Bob 将这些伪随机位与密文进行 XOR，以得到原始明文。
 
 为避免密钥重用，Alice 和 Bob 都可以在秘密密钥之外再用随机 IV（初始化向量）为 pRNG 播种，从而使每次的 pRNG 输出都不同且不可预测。简而言之，pRNG 算法是：
 
-- 加密：$$Enc(K, M) = \langle IV, PRNG(K, IV) \oplus M \rangle$$
+- 加密：$Enc(K, M) = \langle IV, PRNG(K, IV) \oplus M \rangle$
 
-- 解密：$$Dec(K, IV, C_2) = PRNG(K, IV) \oplus C_2$$
+- 解密：$Dec(K, IV, C_2) = PRNG(K, IV) \oplus C_2$
 
 
-AES-CTR 实际上是一种流密码。尽管从技术上讲，AES 看起来是伪随机置换而不是伪随机生成器，但在实践中结果相似。只要用给定密钥加密的密文总量保持在合理水平（$$2^{64}$$b），AES-CTR 的一次一密输出就应与 pRNG 输出实际上不可区分。超过此阈值后，CTR 模式下出现两个具有相同密文的分组的概率会很大，这会泄露底层明文分组不同这一信息。
+AES-CTR 实际上是一种流密码。尽管从技术上讲，AES 看起来是伪随机置换而不是伪随机生成器，但在实践中结果相似。只要用给定密钥加密的密文总量保持在合理水平（$2^{64}$b），AES-CTR 的一次一密输出就应与 pRNG 输出实际上不可区分。超过此阈值后，CTR 模式下出现两个具有相同密文的分组的概率会很大，这会泄露底层明文分组不同这一信息。
 
 尽管理论上我们可以使用任何密码学安全的 pRNG（如 HMAC-DRBG）作为流密码，但专用流密码（例如 ChaCha20 密码）具有一些在安全 pRNG 中会被我们视为缺点、但对流密码而言实际上是优点的性质。特别地，AES-CTR 模式加密和 ChaCha20 都在流的计算中包含一个计数器值。
 

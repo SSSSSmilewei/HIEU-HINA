@@ -53,8 +53,8 @@ RNN is basically a blackbox (Left of Figure 2), where it has an “internal stat
 RNN will show different behaviors in terms of how its state evolves as it receives these inputs. 
 We are also interested in producing an output based on the RNN state, so we can produce these output vectors on top of the RNN (as depicted in Figure 2).
 
-If we unroll an RNN model (Right of Figure 2), then there are inputs (e.g. video frame) at different timesteps shown as $$x_1, x_2, x_3$$ ... $$x_t$$. 
-RNN at each timestep takes in two inputs -- an input frame ($$x_i$$) and previous representation of what it seems so far (i.e. history) -- to generate an output $$y_i$$ and update its history, which will get forward propagated over time. All the RNN blocks in Figure 2 (Right) are the same block that share the same parameter, but have different inputs and history at each timestep.
+If we unroll an RNN model (Right of Figure 2), then there are inputs (e.g. video frame) at different timesteps shown as $x_1, x_2, x_3$ ... $x_t$. 
+RNN at each timestep takes in two inputs -- an input frame ($x_i$) and previous representation of what it seems so far (i.e. history) -- to generate an output $y_i$ and update its history, which will get forward propagated over time. All the RNN blocks in Figure 2 (Right) are the same block that share the same parameter, but have different inputs and history at each timestep.
 
 <div class="fig figcenter fighighlight">
   <img src="https://cs231n.github.io/assets/rnn/rnn_blackbox.png" width="16%" >
@@ -62,26 +62,26 @@ RNN at each timestep takes in two inputs -- an input frame ($$x_i$$) and previou
   <div class="figcaption"><b>Figure 2. </b>Simplified RNN box (Left) and Unrolled RNN (Right).</div>
 </div>
 
-More precisely, RNN can be represented as a recurrence formula of some function $$f_W$$ with
-parameters $$W$$:
+More precisely, RNN can be represented as a recurrence formula of some function $f_W$ with
+parameters $W$:
 
 $$
 h_t = f_W(h_{t-1}, x_t)
 $$
 
-where at every timestep it receives some previous state as a vector $$h_{t-1}$$ of previous
-iteration timestep $$t-1$$ and current input vector $$x_t$$ to produce the current state as a vector $$h_t$$. A fixed function $$f_W$$ with weights $$W$$ is applied at every single timestep and that allows us to use
+where at every timestep it receives some previous state as a vector $h_{t-1}$ of previous
+iteration timestep $t-1$ and current input vector $x_t$ to produce the current state as a vector $h_t$. A fixed function $f_W$ with weights $W$ is applied at every single timestep and that allows us to use
 the Recurrent Neural Network on sequences without having to commit to the size of the sequence because
 we apply the exact same function at every single timestep, no matter how long the input or output
 sequences are.
 
 In the most simplest form of RNN, which we call a Vanilla RNN, the network is just a single hidden
-state $$h$$ where we use a recurrence formula that basically tells us how we should update our hidden
-state $$h$$ as a function of previous hidden state $$h_{t-1}$$ and the current input $$x_t$$. In particular, we're
-going to have weight matrices $$W_{hh}$$ and $$W_{xh}$$, where they will project both the hidden
-state $$h_{t-1}$$ from the previous timestep and the current input $$x_t$$, and then those are going to be summed
-and squished with $$tanh$$ function to update the hidden state $$h_t$$ at timestep $$t$$. This recurrence
-is telling us how $$h$$ will change as a function of its history and also the current input at this
+state $h$ where we use a recurrence formula that basically tells us how we should update our hidden
+state $h$ as a function of previous hidden state $h_{t-1}$ and the current input $x_t$. In particular, we're
+going to have weight matrices $W_{hh}$ and $W_{xh}$, where they will project both the hidden
+state $h_{t-1}$ from the previous timestep and the current input $x_t$, and then those are going to be summed
+and squished with $tanh$ function to update the hidden state $h_t$ at timestep $t$. This recurrence
+is telling us how $h$ will change as a function of its history and also the current input at this
 timestep:
 
 $$
@@ -92,7 +92,7 @@ $$
   <img src="https://cs231n.github.io/assets/rnn/vanilla_rnn_mformula_1.png" width="80%" >
 </div>
 
-We can base predictions on top of $$h_t$$ by using just another matrix projection on top
+We can base predictions on top of $h_t$ by using just another matrix projection on top
 of the hidden state. This is the simplest complete case in which you can wire up a neural network:
 
 $$
@@ -103,7 +103,7 @@ $$
   <img src="https://cs231n.github.io/assets/rnn/vanilla_rnn_mformula_2.png" width="40%" >
 </div>
 
-So far we have showed RNN in terms of abstract vectors $$x, h, y$$, however we can endow these vectors
+So far we have showed RNN in terms of abstract vectors $x, h, y$, however we can endow these vectors
 with semantics in the following section.
 
 
@@ -119,7 +119,7 @@ into the RNN and at every single timestep, we will ask the RNN to predict the ne
 sequence. The prediction of RNN will be in the form of score distribution of the characters in the vocabulary
 for what RNN thinks should come next in the sequence that it has seen so far.
 
-So suppose, in a very simple example (Figure 3), we have the training sequence of just one string $$\text{"hello"}$$, and we have a vocabulary $$V \in \{\text{"h"}, \text{"e"}, \text{"l"}, \text{"o"}\}$$ of 4 characters in the entire dataset. We are going to try to get an RNN to
+So suppose, in a very simple example (Figure 3), we have the training sequence of just one string $\text{"hello"}$, and we have a vocabulary $V \in \{\text{"h"}, \text{"e"}, \text{"l"}, \text{"o"}\}$ of 4 characters in the entire dataset. We are going to try to get an RNN to
 learn to predict the next character in the sequence on this training data.
 
 <div class="fig figcenter fighighlight">
@@ -127,7 +127,7 @@ learn to predict the next character in the sequence on this training data.
   <div class="figcaption">Figure 3. Simplified Character-level Language Model RNN.</div>
 </div>
 
-As shown in Figure 3, we'll feed in one character at a time into an RNN, first $$\text{"h"}$$, then $$\text{"e"}$$, then $$\text{"l"}$$, and finally $$\text{"l"}$$. All characters are encoded in the representation
+As shown in Figure 3, we'll feed in one character at a time into an RNN, first $\text{"h"}$, then $\text{"e"}$, then $\text{"l"}$, and finally $\text{"l"}$. All characters are encoded in the representation
 of what's called a one-hot vector, where only one unique bit of the vector is turned on for each unique
 character in the vocabulary. For example:
 
@@ -139,8 +139,8 @@ $$
 $$
 
 Then we're going to use the recurrence formula from the previous section at every single timestep.
-Suppose we start off with $$h$$ as a vector of size 3 with all zeros. By using this fixed recurrence
-formula, we're going to end up with a 3-dimensional representation of the next hidden state $$h$$
+Suppose we start off with $h$ as a vector of size 3 with all zeros. By using this fixed recurrence
+formula, we're going to end up with a 3-dimensional representation of the next hidden state $h$
 that basically at any point in time summarizes all the characters that have come until then:
 
 $$
@@ -153,20 +153,20 @@ $$
 $$
 
 As we apply this recurrence at every timestep, we're going to predict what should be the next character
-in the sequence at every timestep. Since we have four characters in vocabulary $$V$$, we're going to
+in the sequence at every timestep. Since we have four characters in vocabulary $V$, we're going to
 predict 4-dimensional vector of logits at every single timestep.
 
-As shown in Figure 3, in the very first timestep we fed in $$\text{"h"}$$, and the RNN with its current
+As shown in Figure 3, in the very first timestep we fed in $\text{"h"}$, and the RNN with its current
 setting of weights computed a vector of logits:
 
 $$
 \begin{bmatrix}1.0 \\ 2.2 \\ -3.0 \\ 4.1 \end{bmatrix} \rightarrow \begin{bmatrix}\text{"h"} \\ \text{"e"} \\ \text{"l"}\\ \text{"o"} \end{bmatrix}
 $$
 
-where RNN thinks that the next character $$\text{"h"}$$ is $$1.0$$ likely to come next, $$\text{"e"}$$ is $$2.2$$ likely, $$\text{"e"}$$ is $$-3.0$$ likely, and $$\text{"o"}$$ is $$4.1$$ likely to come next. In this case,
-RNN incorrectly suggests that $$\text{"o"}$$ should come next, as the score of $$4.1$$ is the highest.
-However, of course, we know that in this training sequence $$\text{"e"}$$ should follow $$\text{"h"}$$,
-so in fact the score of $$2.2$$ is the correct answer as it's highlighted in green in Figure 3, and we want that to be high and all other scores
+where RNN thinks that the next character $\text{"h"}$ is $1.0$ likely to come next, $\text{"e"}$ is $2.2$ likely, $\text{"e"}$ is $-3.0$ likely, and $\text{"o"}$ is $4.1$ likely to come next. In this case,
+RNN incorrectly suggests that $\text{"o"}$ should come next, as the score of $4.1$ is the highest.
+However, of course, we know that in this training sequence $\text{"e"}$ should follow $\text{"h"}$,
+so in fact the score of $2.2$ is the correct answer as it's highlighted in green in Figure 3, and we want that to be high and all other scores
 to be low. At every single timestep we have a target for what next character should come in the sequence,
 therefore the error signal is backpropagated as a gradient of the loss function through the connections.
 As a loss function we could choose to have a softmax classifier, for example, so we just get all those losses
@@ -207,15 +207,15 @@ rarely ever use Vanilla RNN formula. Instead, we will use what we call a Long-Sh
 RNN.
 
 ### Vanilla RNN Gradient Flow & Vanishing Gradient Problem
-An RNN block takes in input $$x_t$$ and previous hidden representation $$h_{t-1}$$ and learn a transformation, which is then passed through tanh to produce the hidden representation $$h_{t}$$ for the next time step and output $$y_{t}$$ as shown in the equation below.
+An RNN block takes in input $x_t$ and previous hidden representation $h_{t-1}$ and learn a transformation, which is then passed through tanh to produce the hidden representation $h_{t}$ for the next time step and output $y_{t}$ as shown in the equation below.
 
 $$ h_t = tanh(W_{hh}h_{t-1} + W_{xh}x_t) $$
 
 For the back propagation, Let's examine how the output at the very last timestep affects the weights at the very first time step.
-The partial derivative of $$h_t$$ with respect to $$h_{t-1}$$ is written as: 
+The partial derivative of $h_t$ with respect to $h_{t-1}$ is written as: 
 $$ \frac{\partial h_t}{\partial h_{t-1}} =  tanh^{'}(W_{hh}h_{t-1} + W_{xh}x_t)W_{hh} $$
 
-We update the weights $$W_{hh}$$ by getting the derivative of the loss at the very last time step $$L_{t}$$ with respect to $$W_{hh}$$. 
+We update the weights $W_{hh}$ by getting the derivative of the loss at the very last time step $L_{t}$ with respect to $W_{hh}$. 
 
 $$
 \begin{aligned}
@@ -225,7 +225,7 @@ $$
 \end{aligned}
 $$
 
-* **Vanishing gradient:** We see that $$tanh^{'}(W_{hh}h_{t-1} + W_{xh}x_t)$$ will almost always be less than 1 because tanh is always between negative one and one. Thus, as $$t$$ gets larger (i.e. longer timesteps),  the gradient ($$\frac{\partial L_{t}}{\partial W} $$) will descrease in value and get close to zero. 
+* **Vanishing gradient:** We see that $tanh^{'}(W_{hh}h_{t-1} + W_{xh}x_t)$ will almost always be less than 1 because tanh is always between negative one and one. Thus, as $t$ gets larger (i.e. longer timesteps),  the gradient ($\frac{\partial L_{t}}{\partial W}$) will descrease in value and get close to zero. 
 This will lead to vanishing gradient problem, where gradients at future time steps rarely impact gradients at the very first time step. This is problematic when we model long sequence of inputs because the updates will be extremely slow. 
 
 * **Removing non-linearity (tanh):** If we remove non-linearity (tanh) to solve the vanishing gradient problem, then we will be left with  
@@ -242,15 +242,15 @@ In practice, we can treat the exploding gradient problem through gradient clippi
 
 ### LSTM Formulation
 
-The following is the precise formulation for LSTM. On step $$t$$, there is a hidden state $$h_t$$ and
-a cell state $$c_t$$. Both $$h_t$$ and $$c_t$$ are vectors of size $$n$$. One distinction of LSTM from
-Vanilla RNN is that LSTM has this additional $$c_t$$ cell state, and intuitively it can be thought of as $$c_t$$ stores long-term information. LSTM can read, erase, and write information to and from this $$c_t$$ cell.
-The way LSTM alters $$c_t$$ cell is through three special gates: $$i, f, o$$ which correspond to “input”,
-“forget”, and “output” gates. The values of these gates vary from closed (0) to open (1). All $$i, f, o$$
-gates are vectors of size $$n$$.
+The following is the precise formulation for LSTM. On step $t$, there is a hidden state $h_t$ and
+a cell state $c_t$. Both $h_t$ and $c_t$ are vectors of size $n$. One distinction of LSTM from
+Vanilla RNN is that LSTM has this additional $c_t$ cell state, and intuitively it can be thought of as $c_t$ stores long-term information. LSTM can read, erase, and write information to and from this $c_t$ cell.
+The way LSTM alters $c_t$ cell is through three special gates: $i, f, o$ which correspond to “input”,
+“forget”, and “output” gates. The values of these gates vary from closed (0) to open (1). All $i, f, o$
+gates are vectors of size $n$.
 
-At every timestep we have an input vector $$x_t$$, previous hidden state $$h_{t-1}$$, previous cell state $$c_{t-1}$$,
-and LSTM computes the next hidden state $$h_t$$, and next cell state $$c_t$$ at timestep $$t$$ as follows:
+At every timestep we have an input vector $x_t$, previous hidden state $h_{t-1}$, previous cell state $c_{t-1}$,
+and LSTM computes the next hidden state $h_t$, and next cell state $c_t$ at timestep $t$ as follows:
 
 $$
 \begin{aligned}
@@ -276,23 +276,23 @@ $$
   <img src="https://cs231n.github.io/assets/rnn/lstm_mformula_2.png" width="40%" >
 </div>
 
-where $$\odot$$ is an element-wise Hadamard product. $$g_t$$ in the above formulas is an intermediary
-calculation cache that's later used with $$o$$ gate in the above formulas.
+where $\odot$ is an element-wise Hadamard product. $g_t$ in the above formulas is an intermediary
+calculation cache that's later used with $o$ gate in the above formulas.
 
-Since all $$f, i, o$$ gate vector values range from 0 to 1, because they were squashed by sigmoid function $$\sigma$$, when multiplied element-wise, we can see that:
+Since all $f, i, o$ gate vector values range from 0 to 1, because they were squashed by sigmoid function $\sigma$, when multiplied element-wise, we can see that:
 
-  * **Forget Gate:** Forget gate $$f_t$$ at time step $$t$$ controls how much information needs to be "removed" from the previous cell state $$c_{t-1}$$. 
+  * **Forget Gate:** Forget gate $f_t$ at time step $t$ controls how much information needs to be "removed" from the previous cell state $c_{t-1}$. 
 This forget gate learns to erase hidden representations from the previous time steps, which is why LSTM will have two 
-hidden represtnations $$h_t$$ and cell state $$c_t$$. This $$c_t$$ will get propagated over time and learn whether to forget
+hidden represtnations $h_t$ and cell state $c_t$. This $c_t$ will get propagated over time and learn whether to forget
 the previous cell state or not.
-  * **Input Gate:** Input gate $$i_t$$ at time step $$t$$ controls how much information needs to be "added" to the next cell state $$c_t$$ from previous hidden state $$h_{t-1}$$ and input $$x_t$$. Instead of tanh, the "input" gate $$i$$ has a sigmoid function, which converts inputs to values between zero and one.
-This serves as a switch, where values are either almost always zero or almost always one. This "input" gate decides whether to take the RNN output that is produced by the "gate" gate $$g$$ and multiplies the output with input gate $$i$$.
-  * **Output Gate:** Output gate $$o_t$$ at time step $$t$$ controls how much information needs to be "shown" as output in the current hidden state $$h_t$$. 
+  * **Input Gate:** Input gate $i_t$ at time step $t$ controls how much information needs to be "added" to the next cell state $c_t$ from previous hidden state $h_{t-1}$ and input $x_t$. Instead of tanh, the "input" gate $i$ has a sigmoid function, which converts inputs to values between zero and one.
+This serves as a switch, where values are either almost always zero or almost always one. This "input" gate decides whether to take the RNN output that is produced by the "gate" gate $g$ and multiplies the output with input gate $i$.
+  * **Output Gate:** Output gate $o_t$ at time step $t$ controls how much information needs to be "shown" as output in the current hidden state $h_t$. 
 
 The key idea of LSTM is the cell state, the horizontal line running through between recurrent timesteps. You can imagine the cell
 state to be some kind of highway of information passing through straight down the entire chain, with
 only some minor linear interactions. With the formulation above, it's easy for information to just flow
-along this highway (Figure 5). Thus, even when there is a bunch of LSTMs stacked together, we can get an uninterrupted gradient flow where the gradients flow back through cell states instead of hidden states $$h$$ without vanishing in every time step.
+along this highway (Figure 5). Thus, even when there is a bunch of LSTMs stacked together, we can get an uninterrupted gradient flow where the gradients flow back through cell states instead of hidden states $h$ without vanishing in every time step.
 
 This greatly fixes the gradient vanishing/exploding problem we have outlined above. Figure 5 also shows that gradient contains a vector of activations of the "forget" gate. This allows better control of gradients values by using suitable parameter updates of the "forget" gate.
 

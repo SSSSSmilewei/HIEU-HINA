@@ -8,22 +8,22 @@ This section introduces some prerequisite knowledge required for the compiler pr
 
 Some basic things you need to know:
 
-* **Run a program in the current directory:** `./程序名`. For example, if you have compiled your compiler in the current directory and the file name is `compiler`, you can execute `./compiler`.
-* **View the return value of the previous command:** `echo $?`. For example, you can execute `命令; echo $?` in the Shell to run a command and output its return value at the same time.
-* **Redirect output:** If you want to redirect the content that a command outputs to standard output (`stdout`) to a file, you can execute `命令 > 输出文件`. For example: `ls > output.txt`.
-* **Redirect input:** If you want to use the content of a file as the input content (`stdin`) of a command, you can execute `命令 < 输入文件`. For example: `wc -l < input.txt`.
-* **Pipe:** If you want to run multiple commands and use the standard output of the previous command as the standard input of the next command, you can execute `命令1 | 命令2 | ... | 命令n`. For example: `cat hello.txt | grep "hello" | wc -l`.
+* **Run a program in the current directory:** `./<program>`. For example, if you have compiled your compiler in the current directory and the file name is `compiler`, you can execute `./compiler`.
+* **View the return value of the previous command:** `echo $?`. For example, you can execute `<command>; echo $?` in the Shell to run a command and output its return value at the same time.
+* **Redirect output:** If you want to redirect the content that a command outputs to standard output (`stdout`) to a file, you can execute `<command> > <output-file>`. For example: `ls > output.txt`.
+* **Redirect input:** If you want to use the content of a file as the input content (`stdin`) of a command, you can execute `<command> < <input-file>`. For example: `wc -l < input.txt`.
+* **Pipe:** If you want to run multiple commands and use the standard output of the previous command as the standard input of the next command, you can execute `<cmd1> | <cmd2> | ... | <cmdN>`. For example: `cat hello.txt | grep "hello" | wc -l`.
 
 Some commonly used commands:
 
-* `cd 目录`: Switch to a directory.
+* `cd <dir>`: Switch to a directory.
 * `pwd`: Output the current directory.
 * `ls`: Output all files in the current directory.
-* `mkdir 目录`: Create a new directory.
-* `cp 源文件 目标`: Copy the source file to the destination.
-* `mv 源文件 目标`: Move the source file to the destination.
-* `rm 文件`: Delete a file.
-* `man 命令`: Display the usage of a command.
+* `mkdir <dir>`: Create a new directory.
+* `cp <src> <dst>`: Copy the source file to the destination.
+* `mv <src> <dst>`: Move the source file to the destination.
+* `rm <file>`: Delete a file.
+* `man <command>`: Display the usage of a command.
 
 Recommended [Linux Tutorial for Beginners](https://nju-projectn.github.io/ics-pa-gitbook/ics2021/linux.html).
 
@@ -48,15 +48,15 @@ Some basic things you need to know:
 * **Initialize Git repository:** In the repository directory, `git init`.
 * **Ignore changes to some files:** Place a `.gitignore` file in the corresponding directory, and add rules for the files to be ignored in that file.
 * **View repository status:** `git status`.
-* **Stage changes:** `git add 文件名`, or `git add -A` to stage all changes.
-* **Commit changes:** `git commit`; the default editor will pop up and ask you to enter a commit message. You can also directly run `git commit -m "提交信息"`.
-* **Add a remote repository:** `git remote add 名称 仓库URL`.
+* **Stage changes:** `git add <file>`, or `git add -A` to stage all changes.
+* **Commit changes:** `git commit`; the default editor will pop up and ask you to enter a commit message. You can also directly run `git commit -m "<message>"`.
+* **Add a remote repository:** `git remote add <name> <repo-url>`.
 * **Push local commits to the remote:** `git push`.
 * **View all commit records:** `git log`, from which you can see the hash value of a commit.
-* **Reset the repository to the state of a certain commit:** `git reset 提交的哈希值`.
-* **Create a new branch from the current commit and switch to it:** `git checkout -b 分支名`.
-* **Switch to a branch:** `git checkout 分支名`.
-* **Delete a branch:** `git branch -D 分支名`.
+* **Reset the repository to the state of a certain commit:** `git reset <commit-hash>`.
+* **Create a new branch from the current commit and switch to it:** `git checkout -b <branch>`.
+* **Switch to a branch:** `git checkout <branch>`.
+* **Delete a branch:** `git branch -D <branch>`.
 
 The above mentioned that `.gitignore` can make Git ignore certain files in a directory and prevent them from appearing in the Git repository. What is this useful for?
 
@@ -73,7 +73,7 @@ In this case, you should **keep only the input files fed to the generator in Git
 Recommended:
 
 * [Learn Git Branching](https://learngitbranching.js.org).
-* [Git 快速入门](https://nju-projectn.github.io/ics-pa-gitbook/ics2021/git.html).
+* [Git Quickstart](https://nju-projectn.github.io/ics-pa-gitbook/ics2021/git.html).
 
 ## How to use GDB/LLDB
 
@@ -87,17 +87,17 @@ There are several ways to debug a program:
 Some basic things you need to know:
 
 * **Compile a C/C++ program with debug information:** `gcc/g++ -g -O0 ...`.
-* **Load a program with the debugger:** `gdb/lldb 程序名`.
-* **Load a program with the debugger and specify startup arguments:** `gdb --args 程序名 参数 ...`, `lldb 程序名 -- 参数 ...`; at this point you will enter the debugger's command line. All subsequent commands need to be executed in the debugger's command line.
-* **Add a breakpoint:** `b 函数名`, `b 文件名:行号`.
-* **Delete a breakpoint:** GDB: `d 断点编号`, LLDB: `br del 断点编号`.
+* **Load a program with the debugger:** `gdb/lldb <program>`.
+* **Load a program with the debugger and specify startup arguments:** `gdb --args <program> <args> ...`, `lldb <program> -- <args> ...`; at this point you will enter the debugger's command line. All subsequent commands need to be executed in the debugger's command line.
+* **Add a breakpoint:** `b <function>`, `b <file>:<line>`.
+* **Delete a breakpoint:** GDB: `d <breakpoint-id>`, LLDB: `br del <breakpoint-id>`.
 * **View all breakpoints:** GDB: `info b`, LLDB: `br list`.
 * **Run the program:** `r`.
 * **Step execution, skipping over functions:** `n`.
 * **Step execution, stepping into functions:** `s`.
 * **Continue execution until a breakpoint/error:** `c`.
 * **View the call stack:** `bt`.
-* **Switch call stack:** GDB: `frame 编号`, LLDB: `frame select 编号`.
+* **Switch call stack:** GDB: `frame <index>`, LLDB: `frame select <index>`.
 * **Pause execution:** `Ctrl + C`.
 * **Quit:** `q` or `Ctrl + D`.
 

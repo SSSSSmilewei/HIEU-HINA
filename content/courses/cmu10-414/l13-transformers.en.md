@@ -142,7 +142,7 @@ Subsequent models such as BERT and GPT switched to learnable positional embeddin
 
 After each token has "gathered information" through attention, it must also independently "process information". This step is performed by the position-wise feed-forward network (FFN): two linear transformations with a nonlinearity in between, where the intermediate dimension is expanded to $4d$ and then compressed back:
 
-$$\mathrm{FFN}(x) = W_2\,\sigma(W_1 x + b_1) + b_2,\qquad W_1 \in \mathbb{R}^{d \times 4d},\quad W_2 \in \mathbb{R}^{4d \times d}$$
+$$\mathrm{FFN}(x) = W_2\,\sigma(W_1 x + b_1) + b_2,\qquad W_1 \in \mathbb{R}^{4d \times d},\quad W_2 \in \mathbb{R}^{d \times 4d}$$
 
 The FFN is applied independently at each time step with weights shared throughout, and does not mix information between tokens — mixing is attention's job, processing is the FFN's job. The parameter count is $2 \times 4d^2 = 8d^2$, twice that of the attention projections (see the earlier accounting). The original paper used ReLU as the nonlinearity; the GPT family switched to the smoother GELU.
 

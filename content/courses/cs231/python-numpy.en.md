@@ -69,10 +69,10 @@ and benefits from free access to hardware accelerators like GPUs and TPUs (with 
 
 **Run Tutorial in Colab (recommended)**. If you wish to run this tutorial entirely in Colab, click the `Open in Colab` badge at the very top of this page.
 
-**Run Tutorial in Jupyter Notebook**. If you wish to run the notebook locally with Jupyter, make sure your virtual environment is installed correctly (as per the [setup instructions]({{site.baseurl}}/setup-instructions/)), activate it, then run `pip install notebook` to install Jupyter notebook. Next, [open the notebook](https://raw.githubusercontent.com/cs231n/cs231n.github.io/master/jupyter-notebook-tutorial.ipynb) and download it to a directory of your choice by right-clicking on the page and selecting `Save Page As`. Then `cd` to that directory and run `jupyter notebook`.
+**Run Tutorial in Jupyter Notebook**. If you wish to run the notebook locally with Jupyter, make sure your virtual environment is installed correctly (as per the [setup instructions](https://cs231n.github.io/setup-instructions/)), activate it, then run `pip install notebook` to install Jupyter notebook. Next, [open the notebook](https://raw.githubusercontent.com/cs231n/cs231n.github.io/master/jupyter-notebook-tutorial.ipynb) and download it to a directory of your choice by right-clicking on the page and selecting `Save Page As`. Then `cd` to that directory and run `jupyter notebook`.
 
 <div class='fig figcenter'>
-  <img src='/assets/ipython-tutorial/file-browser.png'>
+  <img src='https://cs231n.github.io/assets/ipython-tutorial/file-browser.png'>
 </div>
 
 This should automatically launch a notebook server at `http://localhost:8888`.
@@ -107,7 +107,7 @@ print(quicksort([3,6,8,10,1,2,1]))
 
 ### Python versions
 As of Janurary 1, 2020, Python has [officially dropped support](https://www.python.org/doc/sunset-python-2/) for `python2`.
-**For this class all code will use Python 3.7**. Ensure you have gone through the [setup instructions](setup.md)
+**For this class all code will use Python 3.7**. Ensure you have gone through the [setup instructions](https://cs231n.github.io/setup-instructions/)
 and correctly installed a `python3` virtual environment before proceeding with this tutorial.
 You can double-check your Python version at the command line after activating your environment
 by running `python --version`.
@@ -992,8 +992,8 @@ imsave('assets/cat_tinted.jpg', img_tinted)
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/cat.jpg'>
-  <img src='/assets/cat_tinted.jpg'>
+  <img src='https://cs231n.github.io/assets/cat.jpg'>
+  <img src='https://cs231n.github.io/assets/cat_tinted.jpg'>
   <div class='figcaption'>
     Left: The original image.
     Right: The tinted and resized image.
@@ -1071,7 +1071,7 @@ plt.show()  # You must call plt.show() to make graphics appear.
 Running this code produces the following plot:
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/sine.png'>
+  <img src='https://cs231n.github.io/assets/sine.png'>
 </div>
 
 With just a little bit of extra work we can easily plot multiple lines
@@ -1096,7 +1096,7 @@ plt.legend(['Sine', 'Cosine'])
 plt.show()
 ```
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/sine_cosine.png'>
+  <img src='https://cs231n.github.io/assets/sine_cosine.png'>
 </div>
 
 You can read much more about the `plot` function
@@ -1135,7 +1135,7 @@ plt.show()
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/sine_cosine_subplot.png'>
+  <img src='https://cs231n.github.io/assets/sine_cosine_subplot.png'>
 </div>
 
 You can read much more about the `subplot` function
@@ -1169,5 +1169,5 @@ plt.show()
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/cat_tinted_imshow.png'>
+  <img src='https://cs231n.github.io/assets/cat_tinted_imshow.png'>
 </div>

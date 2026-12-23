@@ -1,4 +1,4 @@
-# Lab 2: Raft Core State Machine (In-Site Judge)
+# On-Site Judge 2 (OJ-2): Raft Core State Machine
 
 > This page follows the official MIT 6.5840 materials (© MIT), lightly edited. For internal study use only.
 
@@ -147,9 +147,9 @@ Sample output:
 
 ## Submitting and Judging
 
-Submitting works as in Lab 1: on this item's page click "打开作业台" (open the assignment workbench) — statement on the left, code editor on the right, one editable Go file per problem; after you submit, the judge compiles and runs it, comparing standard input/output case by case, with per-case results.
+Submitting works as in OJ-1: open the assignment workbench on this item's page — statement on the left, code editor on the right, one editable Go file per problem; after you submit, the judge compiles and runs it, comparing standard input/output case by case, with per-case results.
 
-All public samples (inputs and expected outputs) are visible on the problem page; a set of hidden cases also counts toward the final verdict. Self-test each problem locally with `go run` before submitting; the three problems are independent, so you can move on and come back.
+All public test cases (2 per problem, with inputs and expected outputs) are visible on the problem page. Self-test each problem locally with `go run` on both samples and your own edge cases before submitting; the three problems are independent, so you can move on and come back.
 
 ## Relation to the Official Lab
 

@@ -85,7 +85,15 @@ export function ArchipelagoMap({ modules, solved, loggedIn, onExit, onEnter }: A
     return () => ro.disconnect();
   }, []);
 
-  const layout = useMemo(() => archipelagoLayout(modules.map((m) => m.problems.length), portrait), [modules, portrait]);
+  const layout = useMemo(
+    () =>
+      archipelagoLayout(
+        modules.map((m) => m.problems.length),
+        portrait,
+        modules.map((m) => m.id),
+      ),
+    [modules, portrait],
+  );
   const isles: Isle[] = useMemo(
     () =>
       modules.map((m, i) => {

@@ -70,6 +70,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Given is an integer x that is greater than or equal to 0, and less than or equal to 1. Output 1 if x is equal to 0, or 0 if x is equal to 1.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx\n\n### Output\n\nPrint 1 if x is equal to 0, or 0 if x is equal to 1.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n\nOutput:\n0\n```\n\n**Example 2**\n\n```text\nInput:\n0\n\nOutput:\n1\n```\n\n### Note\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Given is an integer x that is greater than or equal to 0, and less than or equal to 1. Output 1 if x is equal to 0, or 0 if x is equal to 1.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx\n\n### Output\n\nPrint 1 if x is equal to 0, or 0 if x is equal to 1.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n\nOutput:\n0\n```\n\n**Example 2**\n\n```text\nInput:\n0\n\nOutput:\n1\n```\n\n### Note\n",
+  "rating": 500
 }

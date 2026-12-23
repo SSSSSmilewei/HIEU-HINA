@@ -43,7 +43,7 @@ Based on the previous strategy, we can extend it into many other register alloca
 
 This method confines the lifetime of registers to within a basic block, and is a local register allocation strategy. In the context of compiler technology, we usually call those basic-block-level algorithms “local” algorithms, function-level algorithms “global” algorithms, and program-level algorithms “interprocedural” algorithms. This is still quite different from what everyone understands as “global” and “local” from the perspective of programming languages.
 
-For more on-the-fly register allocation strategies, you can refer to this Zhihu answer by R 大 (RednaxelaFX): [Register allocation problem?](https://www.zhihu.com/question/29355187/answer/51935409). R 大 once answered a large number of questions on Zhihu in the areas of compiler technology, programming languages, and high-level language virtual machines, but unfortunately he no longer uses Zhihu now. If you are interested in the above topics, I highly recommend that you look through R 大's answers and article list.
+For more on-the-fly register allocation strategies, you can refer to this Zhihu answer by RednaxelaFX (R-da): [Register allocation problem?](https://www.zhihu.com/question/29355187/answer/51935409). RednaxelaFX once answered a large number of questions on Zhihu in the areas of compiler technology, programming languages, and high-level language virtual machines, but unfortunately he no longer uses Zhihu now. If you are interested in the above topics, I highly recommend that you look through RednaxelaFX's answers and article list.
 
 ## Live variable analysis
 

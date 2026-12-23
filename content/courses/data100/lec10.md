@@ -48,7 +48,7 @@
 
 请注意，这三个原因可能会重叠！区别并不总是那么明显。
 
-### [不在范围内] 常见模型类型 
+### [非考试范围] 常见模型类型
 
 一般来说，模型可以分为两大类：
 
@@ -74,32 +74,12 @@
 - $r = \text{\textbf{correlation}} \text{ between }x \text{ and } y$
 
 - $\text{slope} = r \cdot \frac{\text{Standard Deviation of } y}{\text{Standard Deviation of }x}$
-
 - $y\text{-intercept} = \text{average of }y - \text{slope}\cdot\text{average of }x$
-
 - $\text{regression estimate} = y\text{-intercept} + \text{slope}\cdot\text{}x$
-
 - $\text{residual} =\text{observed }y - \text{regression estimate}$
 
-> **下拉框 — 点击查看代码**
-
-> ```python
-> import polars as pl
-> import numpy as np
-> import matplotlib.pyplot as plt
-> import seaborn as sns
-> # 设置随机种子以保持一致性 
-> np.random.seed(43)
-> plt.style.use('default') 
->
-> # 生成绘图用的随机噪声
-> x = np.linspace(-3, 3, 100)
-> y = x * 0.5 - 1 + np.random.randn(100) * 0.3
->
-> # 绘制回归线
-> sns.regplot(x=x,y=y);```
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 import polars as pl
@@ -118,40 +98,62 @@ y = x * 0.5 - 1 + np.random.randn(100) * 0.3
 sns.regplot(x=x,y=y);
 ```
 
-### Notations and Definitions
+</details>
 
-For a pair of variables $x$ and $y$ representing our data $\mathcal{D} = \{(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\}$, we denote their means/averages as $\bar x$ and $\bar y$ and standard deviations as $\sigma_x$ and $\sigma_y$.
+```python
+import polars as pl
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Set random seed for consistency 
+np.random.seed(43)
+plt.style.use('default') 
 
-#### Standard Units
-A variable is represented in standard units if the following are true:
+# Generate random noise for plotting
+x = np.linspace(-3, 3, 100)
+y = x * 0.5 - 1 + np.random.randn(100) * 0.3
 
-1. 0 in standard units is equal to the mean ($\bar{x}$) in the original variable's units.
-2. An increase of 1 standard unit is an increase of 1 standard deviation ($\sigma_x$) in the original variable's units.
+# Plot regression line
+sns.regplot(x=x,y=y);
+```
 
-To convert a variable $x_i$ into standard units, we subtract its mean from it and divide it by its standard deviation. For example, $x_i$ in standard units is $\frac{x_i - \bar x}{\sigma_x}$.
+### 记号与定义
 
-#### Correlation
+对于表示我们数据 $\mathcal{D} = \{(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\}$ 的一对变量 $x$ 和 $y$，我们将其均值记为 $\bar x$ 和 $\bar y$，标准差记为 $\sigma_x$ 和 $\sigma_y$。
 
-The correlation ($r$) is the average of the product of $x$ and $y$, both measured in *standard units*.
+#### 标准单位
 
-In general,
+如果一个变量满足以下条件，则称其以标准单位表示：
+
+1. 标准单位中的 0 对应原变量单位下的均值（$\bar{x}$）。
+2. 增加 1 个标准单位对应原变量单位下增加 1 个标准差（$\sigma_x$）。
+
+要将变量 $x_i$ 转换为标准单位，我们需要先减去它的均值，再除以它的标准差。例如，$x_i$ 的标准单位表示为 $\frac{x_i - \bar x}{\sigma_x}$。
+
+#### 相关系数
+
+相关系数（$r$）是均以*标准单位*度量的 $x$ 和 $y$ 乘积的平均值。
+
+一般而言，
 
 $$r = \frac{1}{n} \sum_{i=1}^n (\frac{x_i - \bar{x}}{\sigma_x})(\frac{y_i - \bar{y}}{\sigma_y})$$
 
-However, when $\bar{x} = 0$, $\bar{y} = 0$, $\sigma_x = 1$ **and** $\sigma_y = 1$ — that is, when $x$ and $y$ are both in standard units, which is when all four hold together —
+然而，当 $\bar{x} = 0$、$\bar{y} = 0$、$\sigma_x = 1$ **且** $\sigma_y = 1$ ——也就是说，当 $x$ 和 $y$ 都处于标准单位（即上述四个条件同时成立）时——
 
 $$r = \frac{1}{n} \sum_{i=1}^{n} x_i y_i$$
 
-This simpler formula is convenient to work with when possible.
+在条件允许时，这个更简洁的公式用起来非常方便。
 
-1. Correlation measures the strength of a **linear association** between two variables.
-2. Correlations range between -1 and 1: $|r| \leq 1$, with $r=1$ indicating perfect positive linear association, and $r=-1$ indicating perfect negative association. The closer $r$ is to $0$, the weaker the linear association is.
-3. Correlation says nothing about causation and non-linear association. Correlation does **not** imply causation. When $r = 0$, the two variables are uncorrelated. However, they could still be related through some non-linear relationship.
+1. 相关系数衡量两个变量之间**线性关联**的强度。
+2. 相关系数的取值范围在 -1 到 1 之间：$|r| \leq 1$，其中 $r=1$ 表示完全正线性相关，$r=-1$ 表示完全负线性相关。$r$ 越接近 $0$，线性关联就越弱。
+3. 相关系数既不说明因果关系，也不反映非线性关联。相关性**并不**意味着因果性。当 $r = 0$ 时，两个变量不相关，但它们仍可能通过某种非线性关系相互关联。
 
-For an intuitive understanding of correlation, when $x_i$ and $y_i$ have the same sign (in standard units), the ($x_i$, $y_i$) pair contributes <ins>positively</ins> to correlation. *Opposite* signs contribute <ins>negatively</ins>.
+为了直观理解相关系数：当（以标准单位表示的）$x_i$ 和 $y_i$ 同号时，数据对 ($x_i$, $y_i$) 对相关系数产生<ins>正向</ins>贡献；当两者*异号*时，则产生<ins>负向</ins>贡献。
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>点击查看代码</summary>
+
+```
 def plot_and_get_corr(ax, x, y, title):
     ax.set_xlim(-3, 3)
     ax.set_ylim(-3, 3)
@@ -186,7 +188,8 @@ corr4 = plot_and_get_corr(axs[1, 1], x4, y4, title = "strong non-linear")
 
 plt.show()
 ```
-````
+
+</details>
 
 ```python
 def plot_and_get_corr(ax, x, y, title):
@@ -224,7 +227,7 @@ corr4 = plot_and_get_corr(axs[1, 1], x4, y4, title = "strong non-linear")
 plt.show()
 ```
 
-### 替代形式
+### 等价形式
 
 当变量$y$和$x$用*标准单位*衡量时，用于基于$x$预测$y$的回归线斜率为$r$，并经过原点。
 
@@ -232,15 +235,15 @@ plt.show()
 
 请注意，当r = 1时，我们可以获得完美的预测！
 
-![标准单位下的回归线](https://ds100.org/course-notes/modeling_slr/images/reg_line_1.png)
+![Regression line in standard units](https://raw.githubusercontent.com/DS-100/course-notes/main/content/modeling_slr/images/reg_line_1.png)
 
 - 在原始单位中，这将变为
 
 $$\frac{\hat{y} - \bar{y}}{\sigma_y} = r \cdot \frac{x - \bar{x}}{\sigma_x}$$
 
-![原始单位下的回归线](https://ds100.org/course-notes/modeling_slr/images/reg_line_2.png)
+![Regression line in original units](https://raw.githubusercontent.com/DS-100/course-notes/main/content/modeling_slr/images/reg_line_2.png)
 
-### 推导过程
+### 推导
 
 从上往下，我们有回归线的声明形式，我们想要证明它等价于最优线性回归线： $\hat{y} = \hat{a} + \hat{b}x$。
 
@@ -249,26 +252,25 @@ $$\frac{\hat{y} - \bar{y}}{\sigma_y} = r \cdot \frac{x - \bar{x}}{\sigma_x}$$
 - $\hat{b} = r \cdot \frac{\text{Standard Deviation of }y}{\text{Standard Deviation of }x}$
 - $\hat{a} = \text{average of }y - \text{slope}\cdot\text{average of }x$
 
-> **提示 —— 证明**
->
+> **hint — 证明**
 > $$\frac{\hat{y} - \bar{y}}{\sigma_y} = r \cdot \frac{x - \bar{x}}{\sigma_x}$$
 >
-> 乘以 $\sigma_y$，并在两边加上 $\bar{y}$。
+> 两边同时乘以 $\sigma_y$ 并加上 $\bar{y}$：
 >
 > $$\hat{y} = \sigma_y \cdot r \cdot \frac{x - \bar{x}}{\sigma_x} + \bar{y}$$
 >
-> 将系数 $\sigma_{y}\cdot r$ 分发到 $\frac{x - \bar{x}}{\sigma_x}$ 项
+> 将系数 $\sigma_{y}\cdot r$ 分配乘入 $\frac{x - \bar{x}}{\sigma_x}$ 项中：
 >
 > $$\hat{y} = (\frac{r\sigma_y}{\sigma_x} ) \cdot x + (\bar{y} - (\frac{r\sigma_y}{\sigma_x} ) \bar{x})$$
 >
-> 我们现在看到我们有一条与声明匹配的线：
+> 现在可以看到，我们得到了一条与前述结论一致的直线：
 >
-> - 斜率： $r\cdot\frac{\text{SD of y}}{\text{SD of x}} = r\cdot\frac{\sigma_y}{\sigma_x}$
-> - 截距： $\bar{y} - \text{slope}\cdot \bar{x}$
+> - 斜率：$r\cdot\frac{\text{SD of y}}{\text{SD of x}} = r\cdot\frac{\sigma_y}{\sigma_x}$
+> - 截距：$\bar{y} - \text{slope}\cdot \bar{x}$
 >
-> 注意第 i 个数据点的误差是： $e_i = y_i - \hat{y_i}$
+> 注意，第 i 个数据点的误差为：$e_i = y_i - \hat{y_i}$
 
-## 建模过程
+## 建模流程
 
 在高层次上，模型是对系统的一种表示。在 Data 100 中，我们将模型视为描述变量之间关系的某种数学规则。
 
@@ -331,13 +333,13 @@ $$\hat{\theta}_0 = \bar{y} - \hat{\theta}_1\bar{x} \qquad \qquad \hat{\theta}_1 
 
 我们已经讨论了创建“最佳”可能预测的想法。这就提出了一个问题：我们如何判断模型的预测是“好”还是“坏”？
 
-**损失函数**描述了特定模型或模型参数选择所产生的成本、误差或拟合程度。这个函数 $L(y, \hat{y})$量化了我们模型对收集数据中的真实观察值的一个单独预测有多“差”或“偏离”。 
+**损失函数**描述了特定模型或模型参数选择所产生的成本、误差或拟合程度。这个函数 $L(y, \hat{y})$量化了我们模型对收集数据中的真实观察值的一个单独预测有多“差”或“偏离”。
 
 特定模型的损失函数选择将影响估计的准确性和计算成本，它还取决于手头的估计任务。例如，
 
 * 输出是定量还是定性？
 * 异常值重要吗？
-* 所有误差是否代价相同？（例如，癌症检测的假阴性可能比假阳性更危险） 
+* 所有误差是否代价相同？（例如，癌症检测的假阴性可能比假阳性更危险）
 
 无论使用哪种特定函数，损失函数应遵循两个基本原则：
 
@@ -459,7 +461,8 @@ $$\frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)(x_i - \bar{x}) = 0 $$
 
 $$\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y} - \hat{\theta}_1(x_i - \bar{x}))(x_i - \bar{x}) = 0 $$
 
-$$\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x}) = \hat{\theta}_1 \times \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2
+$$
+\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x}) = \hat{\theta}_1 \times \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2
 $$
 
 通过使用相关性 $\left(r = \frac{1}{n} \sum_{i=1}^n (\frac{x_i-\bar{x}}{\sigma_x})(\frac{y_i-\bar{y}}{\sigma_y}) \right)$ 的定义和标准差 $\left(\sigma_x = \sqrt{\frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2} \right)$，我们可以得出以下结论：
@@ -472,7 +475,7 @@ $$\hat{\theta}_1 = r \frac{\sigma_y}{\sigma_x}$$
 
 记住，这个推导使用MSE成本函数找到了SLR的最佳模型参数。如果我们使用了不同的模型或不同的损失函数，我们很可能找到最佳模型参数的不同值。但是，无论使用什么模型和损失函数，我们都可以*总是*遵循这三个步骤来拟合模型。
 
-## 评估SLR模型
+## 评估简单线性回归模型
 
 现在我们已经探索了（1）选择模型、（2）选择损失函数和（3）拟合模型背后的数学，我们还有一个最后的问题——这个“最佳”拟合模型的预测有多“好”？要确定这一点，我们可以：
 
@@ -494,7 +497,7 @@ $$\hat{\theta}_1 = r \frac{\sigma_y}{\sigma_x}$$
 
 为了说明这个过程，让我们看看**安斯库姆四重奏**。
 
-### 四个神秘数据集（安斯库姆的四重奏）
+### 四个神秘的数据集（安斯库姆四重奏，Anscombe’s quartet）
 
 让我们看看四个不同的数据集。
 
@@ -508,59 +511,51 @@ import itertools
 from mpl_toolkits.mplot3d import Axes3D
 ```
 
-> **下拉菜单 — 点击查看代码**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: false
-> # 字体大小辅助
-> def adjust_fontsize(size=None):
->     SMALL_SIZE = 8
->     MEDIUM_SIZE = 10
->     BIGGER_SIZE = 12
->     if size != None:
->         SMALL_SIZE = MEDIUM_SIZE = BIGGER_SIZE = size
->
->     plt.rc("font", size=SMALL_SIZE)  # 控制默认文本大小
->     plt.rc("axes", titlesize=SMALL_SIZE)  # 坐标轴标题的字体大小
->     plt.rc("axes", labelsize=MEDIUM_SIZE)  # x 和 y 标签的字体大小
->     plt.rc("xtick", labelsize=SMALL_SIZE)  # 刻度标签的字体大小
->     plt.rc("ytick", labelsize=SMALL_SIZE)  # 刻度标签的字体大小
->     plt.rc("legend", fontsize=SMALL_SIZE)  # 图例字体大小
->     plt.rc("figure", titlesize=BIGGER_SIZE)  # 图标题的字体大小
->
->
-> # 辅助函数
-> def standard_units(x):
->     return (x - np.mean(x)) / np.std(x)
->
->
-> def correlation(x, y):
->     return np.mean(standard_units(x) * standard_units(y))
->
->
-> def slope(x, y):
->     return correlation(x, y) * np.std(y) / np.std(x)
->
->
-> def intercept(x, y):
->     return np.mean(y) - slope(x, y) * np.mean(x)
->
->
-> def fit_least_squares(x, y):
->     theta_0 = intercept(x, y)
->     theta_1 = slope(x, y)
->     return theta_0, theta_1
->
->
-> def predict(x, theta_0, theta_1):
->     return theta_0 + theta_1 * x
->
->
-> def compute_mse(y, yhat):
->     return np.mean((y - yhat) ** 2)
->
->
-> plt.style.use("default")  # 恢复默认 matplotlib 样式
+# Big font helper
+def adjust_fontsize(size=None):
+    SMALL_SIZE = 8
+    MEDIUM_SIZE = 10
+    BIGGER_SIZE = 12
+    if size != None:
+        SMALL_SIZE = MEDIUM_SIZE = BIGGER_SIZE = size
 
+    plt.rc("font", size=SMALL_SIZE)  # controls default text sizes
+    plt.rc("axes", titlesize=SMALL_SIZE)  # fontsize of the axes title
+    plt.rc("axes", labelsize=MEDIUM_SIZE)  # fontsize of the x and y labels
+    plt.rc("xtick", labelsize=SMALL_SIZE)  # fontsize of the tick labels
+    plt.rc("ytick", labelsize=SMALL_SIZE)  # fontsize of the tick labels
+    plt.rc("legend", fontsize=SMALL_SIZE)  # legend fontsize
+    plt.rc("figure", titlesize=BIGGER_SIZE)  # fontsize of the figure title
+
+# Helper functions
+def standard_units(x):
+    return (x - np.mean(x)) / np.std(x)
+
+def correlation(x, y):
+    return np.mean(standard_units(x) * standard_units(y))
+
+def slope(x, y):
+    return correlation(x, y) * np.std(y) / np.std(x)
+
+def intercept(x, y):
+    return np.mean(y) - slope(x, y) * np.mean(x)
+
+def fit_least_squares(x, y):
+    theta_0 = intercept(x, y)
+    theta_1 = slope(x, y)
+    return theta_0, theta_1
+
+def predict(x, theta_0, theta_1):
+    return theta_0 + theta_1 * x
+
+def compute_mse(y, yhat):
+    return np.mean((y - yhat) ** 2)
+
+plt.style.use("default")  # Revert style to default mpl
+```
 ````
 
 ```python
@@ -580,83 +575,39 @@ def adjust_fontsize(size=None):
     plt.rc("legend", fontsize=SMALL_SIZE)  # legend fontsize
     plt.rc("figure", titlesize=BIGGER_SIZE)  # fontsize of the figure title
 
-
 # Helper functions
 def standard_units(x):
     return (x - np.mean(x)) / np.std(x)
 
-
 def correlation(x, y):
     return np.mean(standard_units(x) * standard_units(y))
-
 
 def slope(x, y):
     return correlation(x, y) * np.std(y) / np.std(x)
 
-
 def intercept(x, y):
     return np.mean(y) - slope(x, y) * np.mean(x)
-
 
 def fit_least_squares(x, y):
     theta_0 = intercept(x, y)
     theta_1 = slope(x, y)
     return theta_0, theta_1
 
-
 def predict(x, theta_0, theta_1):
     return theta_0 + theta_1 * x
-
 
 def compute_mse(y, yhat):
     return np.mean((y - yhat) ** 2)
 
-
 plt.style.use("default")  # Revert style to default mpl
 ```
 
-`> **dropdown — Click to see the code**
-> ```
-> plt.style.use("default")  # Revert style to default mpl
-> NO_VIZ, RESID, RESID_SCATTER = range(3)
->
->
-> def least_squares_evaluation(x, y, visualize=NO_VIZ):
->     # statistics
->     print(f"x_mean : {np.mean(x):.2f}, y_mean : {np.mean(y):.2f}")
->     print(f"x_stdev: {np.std(x):.2f}, y_stdev: {np.std(y):.2f}")
->     print(f"r = Correlation(x, y): {correlation(x, y):.3f}")
->
->     # Performance metrics
->     ahat, bhat = fit_least_squares(x, y)
->     yhat = predict(x, ahat, bhat)
->     print(f"theta_0: {ahat:.2f}, theta_1: {bhat:.2f}")
->     print(f"RMSE: {np.sqrt(compute_mse(y, yhat)):.3f}")
->
->     # visualization
->     fig, ax_resid = None, None
->     if visualize == RESID_SCATTER:
->         fig, axs = plt.subplots(1, 2, figsize=(8, 3))
->         axs[0].scatter(x, y)
->         axs[0].plot(x, yhat)
->         axs[0].set_title("LS fit")
->         ax_resid = axs[1]
->     elif visualize == RESID:
->         fig = plt.figure(figsize=(4, 3))
->         ax_resid = plt.gca()
->
->     if ax_resid is not None:
->         ax_resid.scatter(x, y - yhat, color="red")
->         ax_resid.plot([4, 14], [0, 0], color="black")
->         ax_resid.set_title("Residuals")
->
->     return fig
-````
+<details>
+<summary>点击查看代码</summary>
 
-```python
+```
 plt.style.use("default")  # Revert style to default mpl
 NO_VIZ, RESID, RESID_SCATTER = range(3)
-
 
 def least_squares_evaluation(x, y, visualize=NO_VIZ):
     # statistics
@@ -690,42 +641,81 @@ def least_squares_evaluation(x, y, visualize=NO_VIZ):
     return fig
 ```
 
-> **下拉菜单 — 点击查看代码**
+</details>
 
-> ```
-> # 加载四个不同的数据集：I、II、III、IV
-> x = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5]
-> y1 = [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]
-> y2 = [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]
-> y3 = [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]
-> x4 = [8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8]
-> y4 = [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89]
->
-> anscombe = {
->     "I": pl.DataFrame({"x": x, "y": y1}),
->     "II": pl.DataFrame({"x": x, "y": y2}),
->     "III": pl.DataFrame({"x": x, "y": y3}),
->     "IV": pl.DataFrame({"x": x4, "y": y4}),
-> }
->
-> # 绘制散点图和最佳拟合线
-> fig, axs = plt.subplots(2, 2, figsize=(10, 10))
->
-> for i, dataset in enumerate(["I", "II", "III", "IV"]):
->     ans = anscombe[dataset]
->     x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
->     ahat, bhat = fit_least_squares(x, y)
->     yhat = predict(x, ahat, bhat)
->     axs[i // 2, i % 2].scatter(x, y, alpha=0.6, color="red")  # 绘制x、y点
->     axs[i // 2, i % 2].plot(x, yhat)  # 绘制最佳拟合线
->     axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
->     axs[i // 2, i % 2].set_ylabel(f"$y_{i+1}$")
->     axs[i // 2, i % 2].set_title(f"Dataset {dataset}")
->
-> plt.show()
-> ```
+```python
+plt.style.use("default")  # Revert style to default mpl
+NO_VIZ, RESID, RESID_SCATTER = range(3)
 
-````
+def least_squares_evaluation(x, y, visualize=NO_VIZ):
+    # statistics
+    print(f"x_mean : {np.mean(x):.2f}, y_mean : {np.mean(y):.2f}")
+    print(f"x_stdev: {np.std(x):.2f}, y_stdev: {np.std(y):.2f}")
+    print(f"r = Correlation(x, y): {correlation(x, y):.3f}")
+
+    # Performance metrics
+    ahat, bhat = fit_least_squares(x, y)
+    yhat = predict(x, ahat, bhat)
+    print(f"theta_0: {ahat:.2f}, theta_1: {bhat:.2f}")
+    print(f"RMSE: {np.sqrt(compute_mse(y, yhat)):.3f}")
+
+    # visualization
+    fig, ax_resid = None, None
+    if visualize == RESID_SCATTER:
+        fig, axs = plt.subplots(1, 2, figsize=(8, 3))
+        axs[0].scatter(x, y)
+        axs[0].plot(x, yhat)
+        axs[0].set_title("LS fit")
+        ax_resid = axs[1]
+    elif visualize == RESID:
+        fig = plt.figure(figsize=(4, 3))
+        ax_resid = plt.gca()
+
+    if ax_resid is not None:
+        ax_resid.scatter(x, y - yhat, color="red")
+        ax_resid.plot([4, 14], [0, 0], color="black")
+        ax_resid.set_title("Residuals")
+
+    return fig
+```
+
+<details>
+<summary>点击查看代码</summary>
+
+```
+# Load in four different datasets: I, II, III, IV
+x = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5]
+y1 = [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]
+y2 = [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]
+y3 = [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]
+x4 = [8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8]
+y4 = [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89]
+
+anscombe = {
+    "I": pl.DataFrame({"x": x, "y": y1}),
+    "II": pl.DataFrame({"x": x, "y": y2}),
+    "III": pl.DataFrame({"x": x, "y": y3}),
+    "IV": pl.DataFrame({"x": x4, "y": y4}),
+}
+
+# Plot the scatter plot and line of best fit
+fig, axs = plt.subplots(2, 2, figsize=(10, 10))
+
+for i, dataset in enumerate(["I", "II", "III", "IV"]):
+    ans = anscombe[dataset]
+    x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
+    ahat, bhat = fit_least_squares(x, y)
+    yhat = predict(x, ahat, bhat)
+    axs[i // 2, i % 2].scatter(x, y, alpha=0.6, color="red")  # plot the x, y points
+    axs[i // 2, i % 2].plot(x, yhat)  # plot the line of best fit
+    axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
+    axs[i // 2, i % 2].set_ylabel(f"$y_{i+1}$")
+    axs[i // 2, i % 2].set_title(f"Dataset {dataset}")
+
+plt.show()
+```
+
+</details>
 
 ```python
 # Load in four different datasets: I, II, III, IV
@@ -760,7 +750,7 @@ for i, dataset in enumerate(["I", "II", "III", "IV"]):
 plt.show()
 ```
 
-While these four sets of datapoints look very different, they have the *same* mean $\bar x$ and standard deviation $\sigma_x$ exactly, and they agree so closely on $\bar y$, $\sigma_y$, correlation $r$ and RMSE that no summary statistic tells them apart. Watch the printout below carefully: $r$ reads 0.816 for three of them and 0.817 for the fourth, which is as much difference as four wildly different datasets manage to show. If we only look at these statistics, we would probably be inclined to say that these datasets are similar.
+尽管这四组数据点看起来截然不同，但它们具有完全*相同*的均值 $\bar x$ 和标准差 $\sigma_x$，并且在 $\bar y$、$\sigma_y$、相关系数 $r$ 以及 RMSE 上也高度一致，以至于没有任何汇总统计量能够将它们区分开来。仔细观察下方的打印输出：其中三组数据的 $r$ 为 0.816，第四组为 0.817——这就是四个截然不同的数据集所展现出的全部差异。如果我们只看这些统计量，很可能会倾向于认为这几组数据集是相似的。
 
 ```python
 for dataset in ["I", "II", "III", "IV"]:
@@ -779,14 +769,12 @@ r = Correlation(x, y): 0.816
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.119
 
-
 >>> Dataset II:
 x_mean : 9.00, y_mean : 7.50
 x_stdev: 3.16, y_stdev: 1.94
 r = Correlation(x, y): 0.816
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.119
-
 
 >>> Dataset III:
 x_mean : 9.00, y_mean : 7.50
@@ -795,7 +783,6 @@ r = Correlation(x, y): 0.816
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.118
 
-
 >>> Dataset IV:
 x_mean : 9.00, y_mean : 7.50
 x_stdev: 3.16, y_stdev: 1.94
@@ -803,33 +790,36 @@ r = Correlation(x, y): 0.817
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.118
 
-
 ```
 
-We may also wish to visualize the model's **residuals**, defined as the difference between the observed and predicted $y_i$ value ($e_i = y_i - \hat{y}_i$). This gives a high-level view of how "off" each prediction is from the true observed value. Recall that you explored this concept in [Data 8](https://inferentialthinking.com/chapters/15/5/Visual_Diagnostics.html?highlight=heteroscedasticity#detecting-heteroscedasticity): a good regression fit should display no clear pattern in its plot of residuals. The residual plots for Anscombe's quartet are displayed below. Note how only the first plot shows no clear pattern to the magnitude of residuals. This is an indication that SLR is not the best choice of model for the remaining three sets of points.
+我们通常还希望将模型的**残差（residuals）**可视化，残差定义为观测值与预测值 $y_i$ 之差（$e_i = y_i - \hat{y}_i$）。这能让我们宏观地看出每个预测值偏离真实观测值的程度。回想一下你在 [Data 8](https://inferentialthinking.com/chapters/15/5/Visual_Diagnostics.html?highlight=heteroscedasticity#detecting-heteroscedasticity) 中学过的概念：一个良好的回归拟合在其残差图中不应呈现出明显的规律。下方展示了安斯库姆四重奏（Anscombe's quartet）的残差图。注意，只有第一幅图的残差大小没有表现出明显规律，这表明对于其余三组数据点，简单线性回归（SLR）并非最佳模型选择。
 
-`> **dropdown — Click to see the code**
-> ```
-> # Residual visualization
-> fig, axs = plt.subplots(2, 2, figsize=(10, 10))
->
-> for i, dataset in enumerate(["I", "II", "III", "IV"]):
->     ans = anscombe[dataset]
->     x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
->     ahat, bhat = fit_least_squares(x, y)
->     yhat = predict(x, ahat, bhat)
->     axs[i // 2, i % 2].scatter(
->         x, y - yhat, alpha=0.6, color="red"
->     )  # plot the x, y points
->     axs[i // 2, i % 2].plot(
->         x, np.zeros_like(x), color="black"
->     )  # plot the residual line
->     axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
->     axs[i // 2, i % 2].set_ylabel(f"$e_{i+1}$")
->     axs[i // 2, i % 2].set_title(f"Dataset {dataset} Residuals")
->
-> plt.show()
-````
+<details>
+<summary>点击查看代码</summary>
+
+```
+# Residual visualization
+fig, axs = plt.subplots(2, 2, figsize=(10, 10))
+
+for i, dataset in enumerate(["I", "II", "III", "IV"]):
+    ans = anscombe[dataset]
+    x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
+    ahat, bhat = fit_least_squares(x, y)
+    yhat = predict(x, ahat, bhat)
+    axs[i // 2, i % 2].scatter(
+        x, y - yhat, alpha=0.6, color="red"
+    )  # plot the x, y points
+    axs[i // 2, i % 2].plot(
+        x, np.zeros_like(x), color="black"
+    )  # plot the residual line
+    axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
+    axs[i // 2, i % 2].set_ylabel(f"$e_{i+1}$")
+    axs[i // 2, i % 2].set_title(f"Dataset {dataset} Residuals")
+
+plt.show()
+```
+
+</details>
 
 ```python
 # Residual visualization
@@ -852,3 +842,5 @@ for i, dataset in enumerate(["I", "II", "III", "IV"]):
 
 plt.show()
 ```
+
+</details>

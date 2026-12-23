@@ -11,9 +11,9 @@
 
 在此过程中，我们考虑了单特征（$\hat{y}_i = \theta_0 + \theta_1 x_i$）或零特征（$\hat{y}_i = \theta_0$）的模型。作为数据科学家，我们通常能够访问包含*很多*特征的数据集。为了构建尽可能最佳的模型，将我们所有的变量都作为模型的输入会很有帮助，而不仅仅是一个。在今天的讲座中，我们将引入**多元线性回归**作为将多个特征纳入模型的框架。我们还将学习如何加速建模过程——具体来说，我们将看到线性代数如何为我们提供一组强大的工具来理解模型性能。
 
-## OLS Problem Formulation
+## OLS 问题的形式化表述
 
-### Multiple Linear Regression
+### 多元线性回归
 
 多元线性回归是简单线性回归的扩展，它为模型添加了额外特征。多元线性回归模型的形式为：
 
@@ -127,7 +127,7 @@ $$\hat{y} = \theta_0\:+\:\theta_1x_{1}\:+\:\theta_2 x_{2}\:+\:\theta_3 x_{3}$$
 
 在统计学中，这个模型+损失被称为**普通最小二乘（OLS）**。OLS的解是参数$\hat{\theta}$的最小化损失，也称为**最小二乘估计量**。
 
-### From One Feature To Many Features
+### 从单个特征到多个特征
 
 在前一章节中，我们处理了简单线性回归（SLR）模型$\hat{y} = \theta_0 + \theta_1x$和实际观测$y$。我们可以将对应这个模型的数据集表示如下：
 
@@ -264,54 +264,55 @@ $$
 \end{cases}
 $$
 
-### Linear Algebra Approach
+### 线性代数方法
 
-> **提示 — 线性代数复习：线性性**
+> **tip — 线性代数回顾：线性性**
+> 如果一个表达式是参数集合 $\theta$ 中各元素的线性组合，则称该表达式**关于 $\theta$ 呈线性（linear in $\theta$）**。检验线性性的一个好方法，是看表达式能否拆分为两项的矩阵乘积——一项是**包含 $\theta$ 的向量**，另一项是**不涉及 $\theta$ 的矩阵或向量**。
 >
-> 一个表达式对$\theta$（一组参数）是**线性**的，如果它是该集合元素的线性组合。检查表达式是否可以分解为两个项的矩阵乘积 —— 一组$\theta$的**向量**，和一个不涉及$\theta$的矩阵/向量 —— 是判断线性性的一个好指标。
+> 例如，考虑向量 $\theta = [\theta_0, \theta_1, \theta_2]$
 >
-> 例如，考虑向量$\theta = [\theta_0, \theta_1, \theta_2]$
->
-> * $\hat{y} = \theta_0 + 2\theta_1 + 3\theta_2$对theta是线性的，我们可以将其分解为两个项的矩阵乘积：
+> * $\hat{y} = \theta_0 + 2\theta_1 + 3\theta_2$ 关于 $\theta$ 呈线性，我们可以将其拆分为两项的矩阵乘积：
 >
 > $$\hat{y} = \begin{bmatrix} 1 \space 2 \space 3 \end{bmatrix} \begin{bmatrix} \theta_0 \\ \theta_1 \\ \theta_2 \end{bmatrix}$$
 >
-> * $\hat{y} = \theta_0\theta_1 + 2\theta_1^2 + 3log(\theta_2)$对theta**不是**线性的，因为$\theta_1$项被平方了，$\theta_2$项被取了对数。我们无法将其分解为两个项的矩阵乘积。
+> * $\hat{y} = \theta_0\theta_1 + 2\theta_1^2 + 3log(\theta_2)$ 关于 $\theta$ *不是*线性的，因为 $\theta_1$ 项带有平方，且 $\theta_2$ 项取了对数。我们无法将其拆分为两项的矩阵乘积。
 
-> **提示 — 线性代数复习：向量点积**
-> **点积（或内积）** 是一个向量操作，它：
+> **tip — 线性代数回顾：向量点积**
+> **点积（dot product，又称内积）**是一种向量运算，它：
 >
-> * 只能对**相同长度**的两个向量进行
-> * 求两个向量对应条目乘积的和
-> * 返回一个单一的数字
+> * 只能对两个**长度相同**的向量执行
+> * 将两个向量对应位置元素的乘积相加
+> * 返回单个数值
 >
 > 例如，设
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \vec{u} = \begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}, \vec{v} = \begin{bmatrix}1 \\ 1 \\ 1\end{bmatrix}
-> \end{align}
+> \end{aligned}
+> $$
 >
-> $\vec{u}$和$\vec{v}$之间的点积是
+> $\vec{u}$ 与 $\vec{v}$ 之间的点积为
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \vec{u} \cdot \vec{v} &= \vec{u}^T \vec{v} = \vec{v}^T \vec{u} \\
 >   &= 1 \cdot 1 + 2 \cdot 1 + 3 \cdot 1 \\ 
 >   &= 6
-> \end{align}
+> \end{aligned}
+> $$
 >
-> 虽然不在范围内，但要注意我们还可以从几何角度解释点积：
+> 虽然不在本课程考核范围内，但请注意我们也可以从几何角度理解点积：
 >
-> * 它是三个量的乘积：两个向量的**模**，以及它们之间夹角的**余弦**：$$\vec{u} \cdot \vec{v} = ||\vec{u}|| \cdot ||\vec{v}|| \cdot {cos \theta}$$
+> * 它是三个量的乘积：两个向量各自的**模长（大小）**，以及它们之间夹角的**余弦值**：$\vec{u} \cdot \vec{v} = ||\vec{u}|| \cdot ||\vec{v}|| \cdot {cos \theta}$
 
 我们现在知道如何从多个观测特征生成单个预测。数据科学家通常要处理大规模问题 —— 也就是说，他们希望构建能够一次性生成许多预测的模型。我们之前引入的向量符号给了我们一个提示，说明如何用线性代数的工具来加快多元线性回归的速度。
 
 让我们想想如何应用我们上面所做的事情。为了适应我们考虑多个特征变量，我们的符号将略有调整。每个观测现在可以被视为一个带有每个$p$特征条目的行向量。
 
-> **image — images/observation.png**
-> :alt: Explanation for notation: x_i_j is the ith observation with the jth feature.
-> :width: 550
+![Explanation for notation: x_i_j is the ith observation with the jth feature.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/observation.png)
 
-为了从数据中的*第一个*观测预测，我们取参数向量与*第一个*观测向量的点积。为了从*第二个*观测预测，我们会重复这个过程来找到参数向量与*第二个*观测向量的点积。如果我们想要为数据集中的每个观测找到模型预测，我们会为数据中的所有 $n$ 观测重复这个过程。 
+为了从数据中的*第一个*观测预测，我们取参数向量与*第一个*观测向量的点积。为了从*第二个*观测预测，我们会重复这个过程来找到参数向量与*第二个*观测向量的点积。如果我们想要为数据集中的每个观测找到模型预测，我们会为数据中的所有 $n$ 观测重复这个过程。
 
 $$
 \begin{cases}
@@ -446,25 +447,22 @@ $$
 
 我们的**真实输出**也可以表示为一个向量，我们称之为$\mathbb{R}^{p + 1}$。例如，在篮球示例中，我们的真实输出是实际记录的PTS（5.1，1.7等）。这与我们根据特征（FG，AST，3PA）为$PTS$所做的模型预测不同。
 
-> **注意事项 — 维度检查**
+> **admonition — 维度检查**
+> 牢记我们在这里讨论的各个向量和矩阵的维度非常重要。
 >
-> 重要的是要记住我们在此讨论的每个向量和矩阵的维度。
->
-> * 任何给定的观测 $x_i$ 具有维度 $\mathbb{R}^{p + 1}$，或 $x_i \in \mathbb{R}^{p + 1}$。
-> * 我们的参数向量 $\theta$ 也具有维度 $\mathbb{R}^{p + 1}$，或 $\theta \in \mathbb{R}^{p + 1}$。
-> * 我们的设计矩阵 $\mathbb{X}$ 具有维度 $\mathbb{R}^{n \times (p + 1)}$，或 $\mathbb{X} \in \mathbb{R}^{n \times (p + 1)}$。
-> * 我们的预测向量 $\hat{\mathbb{Y}}$ 具有维度 $\mathbb{R}^n$，或 $\hat{\mathbb{Y}} \in \mathbb{R}^n$。
-> * 我们的真实输出向量 $\mathbb{Y}$ 也具有维度 $\mathbb{R}^n$，或 $\mathbb{Y} \in \mathbb{R}^n$。
+> * 任意给定观测样本 $x_i$ 的维度为 $\mathbb{R}^{p + 1}$，即 $x_i \in \mathbb{R}^{p + 1}$。
+> * 参数向量 $\theta$ 的维度同样为 $\mathbb{R}^{p + 1}$，即 $\theta \in \mathbb{R}^{p + 1}$。
+> * 设计矩阵 $\mathbb{X}$ 的维度为 $\mathbb{R}^{n \times (p + 1)}$，即 $\mathbb{X} \in \mathbb{R}^{n \times (p + 1)}$。
+> * 预测向量 $\hat{\mathbb{Y}}$ 的维度为 $\mathbb{R}^n$，即 $\hat{\mathbb{Y}} \in \mathbb{R}^n$。
+> * 真实输出向量 $\mathbb{Y}$ 的维度同样为 $\mathbb{R}^n$，即 $\mathbb{Y} \in \mathbb{R}^n$。
 
 回顾设计矩阵中正在发生的事情：每一行代表一个单一观测。例如，Data 100 中的一个学生。每列代表一个特征。例如，Data 100 中学生的年龄。这种约定允许我们轻松将我们在 DataFrame 中的先前工作转移到这个新的线性代数视角。
 
-> **image — images/row_col.png**
-> :alt: Illustration of how to view a DataFrame within the linear algebra framework.
-> :width: 600
+![Illustration of how to view a DataFrame within the linear algebra framework.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/row_col.png)
 
 为了总结我们目前的进展，我们的模型现在采用以下形式 $\mathbb{\hat{Y}} = \mathbb{X} \theta$。 $\mathbb{\hat{Y}}$ 是 **预测向量**，包含 $n$ 个元素（$\mathbb{\hat{Y}} \in \mathbb{R}^{n}$）；它包含模型为每个 $n$ 个输入观测做出的预测。 $\mathbb{X}$ 是 **设计矩阵**，具有维度 $\mathbb{X} \in \mathbb{R}^{n \times (p + 1)}$，而 $\theta$ 是 **参数向量**，具有维度 $\theta \in \mathbb{R}^{(p + 1)}$。我们的 **真实输出** $\mathbb{Y}$ 包含 $n$ 个元素（$\mathbb{Y} \in \mathbb{R}^{n}$）。
 
-### Mean Squared Error
+### 均方误差（MSE）
 
 我们现在有了一种通过向量和矩阵理解模型的新方法。为了适应这种新约定，我们应该更新对风险函数和模型拟合的理解。
 
@@ -476,23 +474,23 @@ $$
 
 在MSE的核心，MSE是一种距离的衡量——它平均地表明预测值与真实值之间有多远。
 
-> **提示 — 线性代数：L2范数**
-> 当处理向量时，这种“距离”或向量的**大小/长度**由**范数**表示。更精确地说，两个向量 $\vec{a}$ 和 $\vec{b}$ 之间的距离可以表示为：
+> **tip — 线性代数：L2 范数**
+> 在处理向量时，“距离”或向量的**大小/长度**这一概念由**范数（norm）**来表示。更确切地说，两个向量 $\vec{a}$ 和 $\vec{b}$ 之间的距离可以表示为：
 > $$
 > ||\vec{a} - \vec{b}||_2 = \sqrt{(a_1 - b_1)^2 + (a_2 - b_2)^2 + \ldots + (a_n - b_n)^2} = \sqrt{\sum_{i=1}^n (a_i - b_i)^2}
 > $$
 >
-> 双竖线是范数的数学记法。下标2表示我们在计算L2，即平方范数。
+> 双竖线是范数的数学记号。下标 2 表示我们计算的是 L2 范数（平方范数）。
 >
-> 我们需要知道的两个范数是L1范数和L2范数（听起来熟悉吗？）。在本笔记中，我们将重点关注L2范数。我们将在未来的讲座中深入探讨L1范数。
+> 在 Data 100 中我们需要掌握的两种范数是 L1 范数和 L2 范数（听起来很熟悉吧？）。在本节笔记中，我们将重点介绍 L2 范数，而将在后续课程中深入探讨 L1 范数。
 >
-> 对于n维向量 $$\vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}$$ 其**L2向量范数**是
+> 对于 $n$ 维向量 $\vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}$，其 **L2 向量范数**为
 >
 > $$
 > ||\vec{x}||_2 = \sqrt{(x_1)^2 + (x_2)^2 + \ldots + (x_n)^2} = \sqrt{\sum_{i=1}^n (x_i)^2}
 > $$
 >
-> L2向量范数是$n$维中的毕达哥拉斯定理的推广。因此，它可以作为向量长度的度量，甚至作为两个向量之间距离的度量。
+> L2 向量范数是勾股定理在 $n$ 维空间中的推广。因此，它可以用来度量向量的**长度**，甚至用来度量两个向量之间的**距离**。
 
 我们可以将MSE表示为预测向量 $\hat{\mathbb{Y}}$ 和真实目标向量 $\mathbb{Y}$ 的平方L2范数，如果我们用向量形式重写它：
 
@@ -506,13 +504,14 @@ $$
 R(\theta) = \frac{1}{n} (||\mathbb{Y} - \mathbb{X} \theta||_2)^2
 $$
 
-从线性代数视角来看，我们的新任务是找到最优参数向量 $\theta$，使得成本函数被最小化。等价地，我们希望最小化范数 $$||\mathbb{Y} - \mathbb{X} \theta||_2 = ||\mathbb{Y} - \hat{\mathbb{Y}}||_2.$$
+从线性代数的视角来看，我们的新任务是拟合出最优的参数向量 $\theta$，使代价函数最小化。等价地，我们希望最小化范数 $||\mathbb{Y} - \mathbb{X} \theta||_2 = ||\mathbb{Y} - \hat{\mathbb{Y}}||_2.$
 
 我们可以将这个目标用三种方式重述：
 
-* 最小化线性模型的均方误差 $\mathbb{\hat{Y}} = \mathbb{X} \theta$
+* 最小化线性模型 $\mathbb{\hat{Y}} = \mathbb{X} \theta$ 的均方误差
 * 最小化真实值向量 $\mathbb{Y}$ 与预测值向量 $\mathbb{\hat{Y}}$ 之间的**距离**
-* 最小化**残差向量**的**长度**，定义为：
+* 最小化**残差向量（residual vector）**的**长度**，残差向量定义为：
+
 $$
 e = \mathbb{Y} - \mathbb{\hat{Y}} = \begin{bmatrix}
            y_1 - \hat{y}_1 \\
@@ -522,7 +521,7 @@ e = \mathbb{Y} - \mathbb{\hat{Y}} = \begin{bmatrix}
          \end{bmatrix}
 $$
 
-### A Note on Terminology for Multiple Linear Regression
+### 关于多元线性回归术语的说明
 
 回归的上下文中有几个等效术语。我们在此课程中最常使用的就是加粗的那些。
 
@@ -552,20 +551,19 @@ $$
   - **最优参数**
 * 数据点 $(x, y)$ 也称为观测值。
 
-## Geometric Derivation
+## 几何推导
 
 > **提示 — 线性代数：张成**
 > 回想一下，矩阵 $\mathbb{X}$ 的**张成**或**列空间**（表示为 $span(\mathbb{X})$）是矩阵列的所有可能线性组合的集合。换句话说，张成代表空间中所有可能通过添加和缩放矩阵列的某种组合而到达的点。此外，如果 $\mathbb{X}$ 的每一列的长度为 $n$，则 $span(\mathbb{X})$ 是 $\mathbb{R}^{n}$ 的子空间。
 
-### Rethinking Matrix-Vector Multiplication
+### 重新理解矩阵-向量乘法
 
 我们对矩阵-向量乘法有两种思考方式
 
 1. 迄今为止，我们已经将模型视为每个数据点的水平堆叠预测：
 
-> **image — images/matmul1.png**
-> :alt: 预测列向量Y_hat等于由垂直堆叠的行向量表示的观测值X与theta的乘积。
-> :width: 300
+![The prediction column vector Y_hat equals the product of X, made up of vertically stacked row vectors representing observations, and theta.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/matmul1.png)
+
 2. 请注意，我们可以以下列方式表示我们的预测 $\mathbb{\hat{Y}}$：
 
 $$
@@ -709,15 +707,12 @@ x_{np}
 $$
 
 3. 有时将矩阵-向量乘法视为由列执行是非常有帮助的。我们也可以将$\mathbb{Y}$视为*特征向量的线性组合*，由*参数*缩放。
-> **image — images/matmul2.png**
-> :alt: The prediction column vector Y_hat is the product of X and theta. This can be rewritten as the columns of X multiplied by the parameters within theta.
-> :width: 500
+
+![The prediction column vector Y_hat is the product of X and theta. This can be rewritten as the columns of X multiplied by the parameters within theta.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/matmul2.png)
 
 到目前为止，我们主要将我们的模型视为水平堆叠的观测值与参数向量之间的标量积。我们还可以将 $\hat{\mathbb{Y}}$ 视为特征向量的 **线性组合**，由 **参数** 缩放。我们使用 $\mathbb{X}_{:, i}$ 表示设计矩阵的第 $i$ 列。
 
-> **image — images/columns.png**
-> :alt: The prediction column vector Y_hat is the product of X and theta.
-> :width: 500
+![The prediction column vector Y_hat is the product of X and theta.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/columns.png)
 
 $$
 \hat{\mathbb{Y}} = 
@@ -744,21 +739,17 @@ $$
 
 因为预测向量 $\hat{\mathbb{Y}} = \mathbb{X} \theta$ 是 $\mathbb{X}$ 列的 **线性组合**，我们知道 **预测包含在 $\mathbb{X}$ 的张成中**。也就是说，我们知道 $\mathbb{\hat{Y}} \in \text{Span}(\mathbb{X})$。
 
-### Column Space And The Normal Equation
+### 列空间与正规方程
 
 下面的示意图是 $\text{Span}(\mathbb{X})$ 的简化视图，假设 $\mathbb{X}$ 的每一列的长度为 $n$。请注意，$\mathbb{X}$ 的列定义了 $\mathbb{R}^n$ 的一个子空间，其中子空间中的每个点都可以通过 $\mathbb{X}$ 的列的线性组合到达。预测向量 $\mathbb{\hat{Y}}$ 位于该子空间中的某个位置。
 
-> **image — images/span.png**
-> :alt: Illustration of the span of X
-> :width: 600
+![Illustration of the span of X](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/span.png)
 
 通过查看这个图表，我们发现了一个问题。真实值的向量$\mathbb{Y}$理论上可以位于$\mathbb{R}^n$空间的任何位置——它的确切位置取决于我们在现实世界中收集的数据。然而，我们的多元线性回归模型只能在$\mathbb{R}^n$由$\mathbb{X}$张成的子空间中进行预测。回想我们在上一节建立的模型拟合目标：我们希望生成这样的预测，使得真实值向量$\mathbb{Y}$与预测值向量$\mathbb{\hat{Y}}$之间的距离最小。这意味着**我们希望$\mathbb{\hat{Y}}$是$\text{Span}(\mathbb{X})$中距离$\mathbb{Y}$最近的向量**。
 
 另一种重新表述这个目标的方式是，我们希望通过$L_2$范数来最小化残差向量$e$的长度。
 
-> **image — images/residual.png**
-> :alt: The residual is now drawn on the previous graph.
-> :width: 600
+![The residual is now drawn on the previous graph.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/residual.png)
 
 始终距离$\text{Span}(\mathbb{X})$最近的$\mathbb{Y}$向量是$\mathbb{Y}$在$\text{Span}(\mathbb{X}).$上的**正交投影**。因此，我们应该选择参数向量$\theta$，使得**残差向量垂直于$\text{Span}(\mathbb{X})$中的任何向量**。你可以用从$\mathbb{Y}$垂直下垂到$\mathbb{X}$的跨度上的一条垂线的方式来可视化这一点。
 
@@ -803,27 +794,26 @@ $$
 
 请注意，最小二乘估计量是在假设$\mathbb{X}^T \mathbb{X}$可逆的条件下推导得到的。此条件在$\mathbb{X}^T \mathbb{X}$列满秩时成立，而这又发生在$\mathbb{X}$列满秩时。我们将在OLS性质部分说明为什么$\mathbb{X}$需要列满秩的证明。
 
-## OLS Properties
+## OLS 的性质
 
-### Residuals
+### 残差
 
 当使用最优参数向量时，我们的残差$e = \mathbb{Y} - \hat{\mathbb{Y}}$与$span(\mathbb{X})$正交。
 
 $$\mathbb{X}^Te = 0 $$
 
-> **提示 — 证明**
->
-> * 最优参数向量$\hat{\theta}$解的法方程是$\implies \hat{\theta} = (\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y}$
+> **hint — 证明**
+> * 最优参数向量 $\hat{\theta}$ 是正规方程的解 $\implies \hat{\theta} = (\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y}$
 >
 > $$\mathbb{X}^Te = \mathbb{X}^T (\mathbb{Y} - \mathbb{\hat{Y}}) $$
 >
 > $$\mathbb{X}^T (\mathbb{Y} - \mathbb{X}\hat{\theta}) = \mathbb{X}^T\mathbb{Y} - \mathbb{X}^T\mathbb{X}\hat{\theta}$$
 >
-> * 任何矩阵与其自身逆矩阵相乘都是单位矩阵$\mathbb{I}$
+> * 任何矩阵与其自身的逆矩阵相乘都等于单位矩阵 $\mathbb{I}$
 >
 > $$\mathbb{X}^T\mathbb{Y} - (\mathbb{X}^T\mathbb{X})(\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y} = \mathbb{X}^T\mathbb{Y} - \mathbb{X}^T\mathbb{Y} = 0$$
 
-### The Bias/Intercept Term
+### 偏置项/截距项
 
 对于所有带有**截距项**的线性模型，**残差之和为零**。
 
@@ -837,7 +827,7 @@ $$\sum_i^n e_i = 0$$
 > * 每个相应和是和的平均值的倍数。
 > $$\sum_i^n e_i = n\bar{y} - n\bar{y} = n(\bar{y} - \bar{y}) = 0$$
 
-### Existence of a Unique Solution
+### 唯一解的存在性
 
 总结：
 
@@ -848,31 +838,26 @@ $$\sum_i^n e_i = 0$$
 | 简单线性回归 + 均方误差 | $\hat{y} = \theta_0 + \theta_1x$| $\hat{\theta}_0 = \bar{y} - \hat{\theta}_1\bar{x}$ $\hat{\theta}_1 = r\frac{\sigma_y}{\sigma_x}$| **是**。任何一组非常数值的均值、标准差和相关系数都有唯一值。
 | **OLS**（线性模型 + 均方误差） | $\mathbb{\hat{Y}} = \mathbb{X}\mathbb{\theta}$| $\hat{\theta} = (\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y}$  | **是**，如果 $\mathbb{X}$ 是满列秩（所有列线性无关，数据点数量远大于特征数量）。
 
-### Uniqueness of the OLS Solution
+### OLS 解的唯一性
 
 在大多数设置中，观测值数 (n) 远大于特征数 (p)。
 
-> **image — images/solution_matrices.png**
-> :alt: Conceptual illustration of the normal equation with matrices.
-> :width: 500
+![Conceptual illustration of the normal equation with matrices.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/solution_matrices.png)
 
 在实践中，我们不直接对矩阵进行求逆操作，而是可以使用更高效的数值求解器，直接使用下面的正态方程来求解线性方程组。请注意，至少总有一个解存在，因为直观上，对于给定的一组数据，我们总是能画出一条最佳拟合线，但可能有多条线是“同样好”的。（正式证明超出本课程范围。）
 
-> **image — images/normal_equation.png**
-> :alt: Conceptual illustration of the normal equation with matrices.
-> :width: 400
+![Conceptual illustration of the normal equation with matrices.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/normal_equation.png)
 
 当且仅当$\mathbb{X}$是**满列秩**时，最小二乘估计量$\hat{\theta}$是**唯一**的。
 
-> **提示 — 证明**
->
-> * 我们知道正态方程$\mathbb{X}^T\mathbb{X}\hat{\theta} = \mathbb{X}^T\mathbb{Y}$的解是使平方损失最小的最小二乘估计量。
-> * $\hat{\theta}$有一个**唯一**解$\iff$，当方阵$\mathbb{X}^T\mathbb{X}$是**可逆的**$\iff$$\mathbb{X}^T\mathbb{X}$时是满秩。
->   * 方阵的列秩是其包含的最大数量的线性无关列。
->   * 当其所有列线性无关时，$n$ x $n$的方阵被视为满列秩。即，其秩等于$n$。
->   * $\mathbb{X}^T\mathbb{X}$的形状为$(p + 1) \times (p + 1)$，因此具有最大秩$p + 1$。
->   * $rank(\mathbb{X}^T\mathbb{X})$ = $rank(\mathbb{X})$（证明超出范围）。
->   * 因此，$\mathbb{X}^T\mathbb{X}$的秩为$p + 1$$\iff$$\mathbb{X}$的秩为$p + 1$$\iff \mathbb{X}$是满列秩。
+> **hint — 证明**
+> * 我们知道，正规方程 $\mathbb{X}^T\mathbb{X}\hat{\theta} = \mathbb{X}^T\mathbb{Y}$ 的解就是使平方损失最小化的最小二乘估计。
+> * $\hat{\theta}$ 存在**唯一**解 $\iff$ 方阵 $\mathbb{X}^T\mathbb{X}$ **可逆** $\iff$ $\mathbb{X}^T\mathbb{X}$ 满秩。
+>   * 方阵的**列秩（column rank）**是其所包含的线性无关列向量的最大数目。
+>   * 当一个 $n$ × $n$ 方阵的所有列都线性无关时，就称其为满列秩（full column rank）。也就是说，它的秩等于 $n$。
+>   * $\mathbb{X}^T\mathbb{X}$ 的形状为 $(p + 1) \times (p + 1)$，因此其最大秩为 $p + 1$。
+> * $rank(\mathbb{X}^T\mathbb{X})$ = $rank(\mathbb{X})$（证明超出本课程范围）。
+> * 因此，$\mathbb{X}^T\mathbb{X}$ 的秩为 $p + 1$ $\iff$ $\mathbb{X}$ 的秩为 $p + 1$ $\iff \mathbb{X}$ 为满列秩。
 
 因此，如果$\mathbb{X}$不是满列秩，我们将不会有唯一的估计量。这可能出于两个主要原因。
 
@@ -889,24 +874,23 @@ $$\sum_i^n e_i = 0$$
 2. 如果我们的设计矩阵$\mathbb{X}$具有线性组合的其他特征：
     * 根据定义，$\mathbb{X}$的秩是$\mathbb{X}$中线性无关列的数量。
     * 例如：如果“宽度”、“高度”和“周长”都是列，
-      * 周长 = 2 * 宽度 + 2 * 高度 $\rightarrow$$\mathbb{X}$不是满秩。
+      * 周长 = 2 * 宽度 + 2 * 高度 $\rightarrow$ $\mathbb{X}$不是满秩。
     * 具有一个热编码时很重要（稍后讨论）。
 
-## Evaluating Model Performance
+## 评估模型性能
 
 我们对多元线性回归的几何视图已经带我们走得很远了！我们已经确定了使多特征模型中的均方误差（MSE）最小化的最优参数值集。现在，我们想要了解拟合模型的表现如何。
 
-### RMSE
+### 均方根误差（RMSE）
 
 衡量模型性能的一个指标是**均方根误差**，即RMSE。RMSE只是MSE的平方根。开方会将值转换回原始的非平方单位$y_i$，这有助于理解模型的表现。低RMSE表示更“准确”的预测——数据集上的平均损失较低。
 
 $$\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2}$$
 
-> **注意**
->
-> 请注意，RMSE更易于解释，因为它与原始数据的单位相同。另一方面，MSE在任何地方都可微分，这使其在运行梯度下降等优化算法时很有用。
+> **note**
+> 请注意，RMSE 具有更好的可解释性，因为它与原始数据的单位相同。另一方面，MSE 处处可微，因此非常适合用于运行梯度下降等优化算法。
 
-### Multiple $R^2$
+### 多元 $R^2$
 
 对于 SLR，我们使用相关系数来捕捉目标变量与单个特征变量之间的关联。在多元线性模型设置中，我们需要一个性能度量指标来同时考虑多个特征。**Multiple $R^2$**，也称为**决定系数**，是我们的**拟合值**（预测）$\hat{y}_i$ 与**真实值**$y_i$ 的**方差比例**。它范围从 0 到 1，有效地是**模型所解释**的观测值方差的*比例*。
 
@@ -923,7 +907,7 @@ $$R^2 = \frac{\text{variance of } \hat{y}_i}{\text{variance of } y_i} = \frac{\s
 
 不过，添加更多特征并不总是意味着我们的模型更好！我们将在课程后面了解原因。
 
-## Demo: Predicting Penguin Bill Depth
+## 演示：预测企鹅喙深
 
 我们可以根据翻趾长度和身体质量预测喙深度吗？我们现在可以应用关于多元线性回归模型和普通最小二乘的所学内容来实现这一点。我们将通过介绍 `scikit-learn` 库来完成简单的机器学习任务，并使用它来重新创建相同的喙深度预测。
 
@@ -965,9 +949,7 @@ shape: (146, 7)
 假设我们可以轻松测量脚蹼和体重，但无法轻易测量喙的尺寸。
 我们如何根据脚蹼长度和/或身体质量预测**喙深**？
 
-> **image — images/penguin.png**
-> :alt: Profile illustration of a penguin. The vertical depth of the penguin's bill, measured at its base, is labeled as bill depth.
-> :width: 400
+![Profile illustration of a penguin. The vertical depth of the penguin's bill, measured at its base, is labeled as bill depth.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/penguin.png)
 
 为了演示目的，我们会删除除我们感兴趣建模变量关系以外的所有列。
 
@@ -1010,7 +992,7 @@ $$
 \widehat{\texttt{bill\_depth\_mm}} = \theta_0 + \theta_1 * \texttt{flipper\_length\_mm} + \theta_2 * \texttt{body\_mass\_g}
 $$
 
-### Using The Solution To The Normal Equation
+### 使用正规方程的解
 
 我们在上节课中看到，我们可以使用矩阵乘法来建模上述多元线性回归方程：
 
@@ -1114,7 +1096,7 @@ theta_using_normal_equation
 array([1.10029953e+01, 9.82848689e-03, 1.47749591e-03])
 ```
 
-因此，我们的拟合模型如下：
+因此，我们的拟合模型如下所示：
 
 $$ \widehat{\texttt{bill\_depth\_mm}} = 11 + 0.0098 * \texttt{flipper\_length\_mm} + 0.0015 * \texttt{body\_mass\_g} $$
 
@@ -1129,7 +1111,7 @@ np.linalg.solve(X_mat.T @ X_mat, X_mat.T @ y_vec)
 array([1.10029953e+01, 9.82848689e-03, 1.47749591e-03])
 ```
 
-#### Make Predictions
+#### 进行预测
 
 我们将在一个列中保存预测值，以便在下一节中将其与`sklearn`的预测进行比较。
 
@@ -1165,7 +1147,7 @@ shape: (146, 4)
 └───────────────┴───────────────────┴─────────────┴────────────────────┘
 ```
 
-### Machine Learning Frameworks
+### 机器学习框架
 
 我们已经介绍了多元线性回归模型 $\hat{\mathbb{Y}} = \mathbb{X}\theta$。我们已用向量表示法表达了均方误差损失函数：
 
@@ -1177,22 +1159,19 @@ $$
 
 在研究和行业中，创建和训练模型时通常会使用库。在 Data 100 中，我们将使用 `scikit-learn`，通常称为 `sklearn`。
 
-> **image — images/sklearn.png**
-> :alt: Home page for the scikit-learn website. Three sections are featured: Classification, Regression, and Clustering.
-> :width: 500
+![Home page for the scikit-learn website. Three sections are featured: Classification, Regression, and Clustering.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/sklearn.png)
 
-> **提示 — 其他机器学习库**
+> **tip — 其他机器学习库**
+> `scikit-learn` 提供了许多优秀的教程，是完成简单机器学习任务的标准库。
 >
-> `scikit-learn` 有许多优秀的教程，并且是简单机器学习任务的标准。
->
-> 一些其他机器学习库包括：
+> 其他一些机器学习库包括：
 >
 > * XGBoost
 > * PyTorch
 > * TensorFlow
 > * Hugging Face
 
-#### The `sklearn` Workflow
+#### `sklearn` 工作流
 
 在高层次上，创建 `sklearn` 模型有三个步骤：
 
@@ -1220,7 +1199,7 @@ my_model.predict(X_new)
 
 让我们试试这个。
 
-### Using `sklearn` to fit our Multiple Linear Regression Model
+### 使用 `sklearn` 拟合我们的多元线性回归模型
 
 我们是否会得到使用 `sklearn` 的普通最小二乘法提供的相同拟合 OLS 参数？我们可以利用我们刚刚描述的 `sklearn` 工作流来验证这一点。
 
@@ -1240,11 +1219,11 @@ from sklearn.linear_model import LinearRegression
 model = LinearRegression()
 ```
 
-2. **`fit` the object to data.**
+2. **用数据对模型对象进行 `fit`（拟合）。**
 
-然后，我们“拟合”该模型，这意味着计算最小化损失函数的参数。 
+然后，我们“拟合”该模型，这意味着计算最小化损失函数的参数。
 
-`.fit` 方法的第一个参数应为矩阵或 `DataFrame`，维度为 $n \times p$，包含您的特征数据（维度不是 $n \times p + 1$，因为 `LinearRegression` 对象默认添加截距）。第二个参数应为维度为 $n$ 的向量或 `Series`，包含我们试图预测的观测值。 
+`.fit` 方法的第一个参数应为矩阵或 `DataFrame`，维度为 $n \times p$，包含您的特征数据（维度不是 $n \times p + 1$，因为 `LinearRegression` 对象默认添加截距）。第二个参数应为维度为 $n$ 的向量或 `Series`，包含我们试图预测的观测值。
 
 注意：`LinearRegression` 类硬编码使用 **MSE** 作为其损失函数。
 
@@ -1393,7 +1372,7 @@ array([1.10029953e+01, 9.82848689e-03, 1.47749591e-03])
 
 它们看起来是一样的！
 
-## Fitting General Models
+## 拟合一般模型
 
 我们为正态方程找到的解只能帮助我们 *拟合* 我们的模型，或者在将多元线性回归作为我们的模型并将均方误差作为损失函数时找到最优参数 $\hat{\theta}$。如何这些软件包，例如 `scikit-learn`，拟合一般模型？
 
@@ -1408,19 +1387,17 @@ array([1.10029953e+01, 9.82848689e-03, 1.47749591e-03])
 
 在下一章中，我们将使用这个**迭代算法**来数值计算参数 $\hat{\theta}$ 以**最小化损失**。
 
-## [Bonus] Time Complexity of the Normal Equation
+## [拓展] 正规方程的时间复杂度
 
 假设封闭形式的解总是最快的方法可能很容易，但对大型数据集评估正规方程在计算上可能极其繁重，并可能需要大量资源来计算。这里我们将探讨这是为什么。
 
 我们知道正规方程的解是 $\hat{\theta} = (\mathbb{X}^T\mathbb{X})^{-1}\mathbb{X}^T\mathbb{Y}$。让我们将其分解并确定此解的计算复杂度。
 
-> **image — images/complexity_normal_solution.png**
-> :alt: Illustration of the normal equation with matrices.
-> :width: 600
+![Illustration of the normal equation with matrices.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/ols/images/complexity_normal_solution.png)
 
 令 $n$ 为样本数（行数）， $d$ 为特征数（列数）。
 
- * 计算 $(\mathbb{X}^{\top}\mathbb{X})$ 需要 $O(nd^2)$ 时间，反转它再需要 $O(d^3)$ 时间来计算；总体而言， $(\mathbb{X}^{\top}\mathbb{X})^{-1}$ 需要 $O(nd^2) + O(d^3)$ 时间。
+* 计算 $(\mathbb{X}^{\top}\mathbb{X})$ 需要 $O(nd^2)$ 时间，反转它再需要 $O(d^3)$ 时间来计算；总体而言， $(\mathbb{X}^{\top}\mathbb{X})^{-1}$ 需要 $O(nd^2) + O(d^3)$ 时间。
  * $\mathbb{X}^{\top}\mathbb{Y}$ 需要 $O(nd)$ 时间。
  * 乘以 $(\mathbb{X}^{\top}\mathbb{X})^{-1}$ 和 $\mathbb{X}^{\top}\mathbb{Y}$ 需要 $O(d^2)$ 时间。
 

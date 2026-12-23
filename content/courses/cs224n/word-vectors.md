@@ -21,7 +21,7 @@ $$\frac{\partial}{\partial v_c} \log P(o \mid c) = u_o - \frac{\sum_{w \in V} \e
 识别出右边的分式正是 $\sum_w P(w \mid c) u_w$——按当前模型概率对所有上下文向量取的期望——就得到最终的紧凑形式：
 $$\frac{\partial}{\partial v_c} \log P(o \mid c) = u_o - \sum_{w \in V} P(w \mid c)\, u_w$$
 
-这个梯度有清晰的语义：**观测减期望（observed minus expected）**。第一项把真实上下文词 $o$ 的向量拉向中心词；第二项把按当前概率加权的「平均上下文」推开。训练 word2vec 就是每个词反复经历「被真实邻居拉近、被平均邻居推开」。对 $u_o$ 的梯度同理会得到 $v_c - \sum_w P(w \mid c) v_w$。作业 1 的第 3 题会让你亲手实现这个前向与梯度——用负采样版本的损失。
+这个梯度有清晰的语义：**观测减期望（observed minus expected）**。第一项把真实上下文词 $o$ 的向量拉向中心词；第二项把按当前概率加权的「平均上下文」推开。训练 word2vec 就是每个词反复经历「被真实邻居拉近、被平均邻居推开」。对上下文向量的梯度同理：对真实上下文词 $u_o$ 得 $\frac{\partial \log P(o \mid c)}{\partial u_o} = (1 - P(o \mid c))\, v_c$，对其他词 $w \ne o$ 的 $u_w$ 得 $-P(w \mid c)\, v_c$。作业 1 的第 3 题会让你亲手实现这个前向与梯度——用负采样版本的损失。
 ### 负采样：让 softmax 负担得起
 
 上面 softmax 的分母要对整个词表 $|V|$（几十万到百万级）求和，每步梯度的代价是 $O(|V| d)$，在真实语料上完全不可行。两个工程解法：分层 softmax（用 Huffman 树把归一化拆成路径上的二分类）与**负采样**（negative sampling）。负采样把「预测整个词表的多分类」改写成「一个二分类」：真实的 $(c, o)$ 对是正例，再从噪声分布 $P_n(w)$ 里抽 $K$ 个负例词 $w_k$，目标是：

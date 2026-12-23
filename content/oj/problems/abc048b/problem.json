@@ -22,7 +22,7 @@
     "perl",
     "bash"
   ],
-  "difficulty": "easy",
+  "difficulty": "medium",
   "source": "https://atcoder.jp/contests/abc048/tasks/abc048_b",
   "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
   "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n给出两个非负整数 $a$，$b$（$a≤b$）和一个正整数 $x$。请在 $a$ 以上 $b$ 以下（包含 $a$，$b$）的整数中， 找出可被 $x$ 整除的数数量。\n\n### 输入格式\n\n三个数，$a$，$b$，$x$。\n\n### 输出格式\n\n一行，一个整数，在 $a$ 以上 $b$ 以下（包含 $a$，$b$）的整数中可被 $x$ 整除的数数量。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n4 8 2\n\n输出：\n3\n```\n\n**样例 2**\n\n```text\n输入：\n0 5 1\n\n输出：\n6\n```\n\n**样例 3**\n\n```text\n输入：\n9 9 2\n\n输出：\n0\n```\n\n**样例 4**\n\n```text\n输入：\n1 1000000000000000000 3\n\n输出：\n333333333333333333\n```\n\n### 说明/提示\n\n$0 ≤ a ≤ b ≤ 10^{18}$，$1 ≤ x ≤ 10^{18}$。\n",
@@ -575,6 +575,9 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given nonnegative integers a and $b (a$ ≤ $b)$, and a positive integer x. Among the integers between a and b, inclusive, how many are divisible by x?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\na b x\n\n### Output\n\nPrint the number of the integers between a and b, inclusive, that are divisible by x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 8 2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n0 5 1\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n9 9 2\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n1 1000000000000000000 3\n\nOutput:\n333333333333333333\n```\n\n### Note\n\n* 0 ≤ a ≤ b ≤ 10^{18}\n* 1 ≤ x ≤ 10^{18}\n"
+  "tags": [
+    "math"
+  ],
+  "statementEn": "You are given nonnegative integers a and $b (a$ ≤ $b)$, and a positive integer x. Among the integers between a and b, inclusive, how many are divisible by x?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\na b x\n\n### Output\n\nPrint the number of the integers between a and b, inclusive, that are divisible by x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 8 2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n0 5 1\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n9 9 2\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n1 1000000000000000000 3\n\nOutput:\n333333333333333333\n```\n\n### Note\n\n* 0 ≤ a ≤ b ≤ 10^{18}\n* 1 ≤ x ≤ 10^{18}\n",
+  "rating": 1100
 }

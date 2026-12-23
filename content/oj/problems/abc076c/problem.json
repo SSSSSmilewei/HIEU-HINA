@@ -565,6 +565,11 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "E869120 found a chest which is likely to contain treasure.\nHowever, the chest is locked. In order to open it, he needs to enter a string S consisting of lowercase English letters.\nHe also found a string S', which turns out to be the string S with some of its $letters (possibly$ all or $none) replaced$ with `?`.\n\nOne more thing he found is a sheet of paper with the following facts written on it:\n\n* Condition 1: The string S contains a string T as a contiguous substring.\n* Condition 2: S is the lexicographically smallest string among the ones that satisfy Condition 1.\n\nPrint the string S.\nIf such a string does not exist, print `UNRESTORABLE`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT'\n\n### Output\n\nPrint the string S.\nIf such a string does not exist, print `UNRESTORABLE` instead.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n?tc????\ncoder\n\nOutput:\natcoder\n```\n\n**Example 2**\n\n```text\nInput:\n??p??d??\nabc\n\nOutput:\nUNRESTORABLE\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq $|S'|, |T| \\leq 50\n* S' consists of lowercase English letters and `?`.\n* T consists of lowercase English letters.\n"
+  "tags": [
+    "strings",
+    "greedy",
+    "brute force"
+  ],
+  "statementEn": "E869120 found a chest which is likely to contain treasure.\nHowever, the chest is locked. In order to open it, he needs to enter a string S consisting of lowercase English letters.\nHe also found a string S', which turns out to be the string S with some of its $letters (possibly$ all or $none) replaced$ with `?`.\n\nOne more thing he found is a sheet of paper with the following facts written on it:\n\n* Condition 1: The string S contains a string T as a contiguous substring.\n* Condition 2: S is the lexicographically smallest string among the ones that satisfy Condition 1.\n\nPrint the string S.\nIf such a string does not exist, print `UNRESTORABLE`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT'\n\n### Output\n\nPrint the string S.\nIf such a string does not exist, print `UNRESTORABLE` instead.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n?tc????\ncoder\n\nOutput:\natcoder\n```\n\n**Example 2**\n\n```text\nInput:\n??p??d??\nabc\n\nOutput:\nUNRESTORABLE\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq |S'|, |T| \\leq 50$\n* S' consists of lowercase English letters and `?`.\n* T consists of lowercase English letters.\n",
+  "rating": 1100
 }

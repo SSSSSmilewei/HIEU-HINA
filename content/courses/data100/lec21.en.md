@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Perform aggregations using `GROUP BY`
 > * Introduce the ability to filter groups
@@ -11,12 +12,16 @@ In this lecture, we'll continue our work from last time to introduce some advanc
 
 First, let's load in the `basic_examples.db` database.
 
-`> **dropdown — Click to see the code**
-> ```python
-> # Load the SQL Alchemy Python library and DuckDB
-> import sqlalchemy
-> import duckdb
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+# Load the SQL Alchemy Python library and DuckDB
+import sqlalchemy
+import duckdb
+```
+
+</details>
 
 ```python
 # Load the SQL Alchemy Python library and DuckDB
@@ -245,21 +250,25 @@ We can, however, still perform simple data cleaning and re-structuring using SQL
 
 Let's load in the `imdb_duck` database.
 
-`> **dropdown — Click to see the code**
-> ```python
-> import os
-> os.environ["TQDM_DISABLE"] = "1"
-> if os.path.exists("/home/jovyan/shared/sql/imdb_duck.db"):
->     imdbpath = "duckdb:////home/jovyan/shared/sql/imdb_duck.db"
-> elif os.path.exists("data/imdb_duck.db"):
->     imdbpath =  "duckdb:///data/imdb_duck.db"
-> else:
->     import gdown
->     url = 'https://drive.google.com/uc?id=10tKOHGLt9QoOgq5Ii-FhxpB9lDSQgl1O'
->     output_path = 'data/imdb_duck.db'
->     gdown.download(url, output_path, quiet=False)
->     imdbpath = "duckdb:///data/imdb_duck.db"
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import os
+os.environ["TQDM_DISABLE"] = "1"
+if os.path.exists("/home/jovyan/shared/sql/imdb_duck.db"):
+    imdbpath = "duckdb:////home/jovyan/shared/sql/imdb_duck.db"
+elif os.path.exists("data/imdb_duck.db"):
+    imdbpath =  "duckdb:///data/imdb_duck.db"
+else:
+    import gdown
+    url = 'https://drive.google.com/uc?id=10tKOHGLt9QoOgq5Ii-FhxpB9lDSQgl1O'
+    output_path = 'data/imdb_duck.db'
+    gdown.download(url, output_path, quiet=False)
+    imdbpath = "duckdb:///data/imdb_duck.db"
+```
+
+</details>
 
 ```python
 import os
@@ -504,21 +513,15 @@ A common way of organizing a database is by using a **star schema**. A star sche
 
 Say we were working with a database about boba offerings in Berkeley. The dimension tables of the database might contain information about tea varieties and boba toppings. The fact table would be used to link this information across the various dimension tables.
 
-> **image — images/multidimensional.png**
-> :alt: multidimensional
-> :width:850
+![multidimensional](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/multidimensional.png)
 
 If we explicitly mark the relationships between tables, we start to see the star-like structure of the star schema.
 
-> **image — images/star.png**
-> :alt: star
-> :width:650
+![star](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/star.png)
 
 To join data across multiple tables, we'll use the (creatively named) `JOIN` keyword. We'll make things easier for now by first considering the simpler `cats` dataset, which consists of the tables `s` and `t`.
 
-> **image — images/cats.png**
-> :alt: cats 
-> :width: 500
+![cats](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/cats.png)
 
 To perform a join, we amend the `FROM` clause. You can think of this as saying, "`SELECT` my data `FROM` tables that have  been `JOIN`ed together." 
 
@@ -533,35 +536,25 @@ We also need to specify what column from each table should be used to determine 
 
 The most commonly used type of SQL `JOIN` is the **inner join**. It turns out you're already familiar with what an inner join does, and how it works – this is the type of join we've been using in `pandas` all along! In an inner join, we combine every row in our first table with its matching entry in the second table. If a row from either table does not have a match in the other table, it is omitted from the output. 
 
-> **image — images/inner.png**
-> :alt: inner
-> :width: 800
+![inner](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/inner.png)
 
 In a **cross join**, *all* possible combinations of rows appear in the output table, regardless of whether or not rows share a matching key. Because all rows are joined, even if there is no matching key, it is not necessary to specify what keys to consider in an `ON` statement. A cross join is also known as a cartesian product.
 
-> **image — images/cross.png**
-> :alt: cross
-> :width: 800
+![cross](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/cross.png)
 
 Conceptually, we can interpret an inner join as a cross join, followed by removing all rows that do not share a matching key. Notice that the output of the inner join above contains all rows of the cross join example that contain a single color across the entire row.
 
 In a **left outer join** (or just **left join**), *all* rows in the left table are kept in the output table. If a row in the right table shares a match with the left table, this row will be kept; otherwise, the rows in the right table are omitted from the output. We can fill in any missing values with `NULL`. Using `LEFT OUTER JOIN` or `LEFT JOIN` would achieve the same result.
 
-> **image — images/left.png**
-> :alt: left
-> :width: 800
+![left](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/left.png)
 
 A **right outer join** (or just **right join**) keeps all rows in the right table. Rows in the left table are only kept if they share a match in the right table. Again, we can fill in any missing values with `NULL`. Using `RIGHT OUTER JOIN` or `RIGHT JOIN` would achieve the same result.
 
-> **image — images/right.png**
-> :alt: right
-> :width: 800
+![right](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/right.png)
 
 In a **full outer join**, all rows that have a match between the two tables are joined together. If a row has no match in the second table, then the values of the columns for that second table are filled with `NULL`. In other words, a full outer join performs an inner join *while still keeping* rows that have no match in the other table. This is best understood visually:
 
-> **image — images/full.png**
-> :alt: full
-> :width: 800
+![full](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/full.png)
 
 Using `FULL OUTER JOIN` or `FULL JOIN` would achieve the same result. We have kept the same output achieved using an inner join, with the addition of partially null rows for entries in `s` and `t` that had no match in the second table. 
 

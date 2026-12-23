@@ -96,19 +96,19 @@ The three analyses take their places one by one:
 
 | Analysis | Direction | Domain and order | Meet operator | Transfer function | Boundary and initial value |
 |---|---|---|---|---|---|
-| RD | Forward | $\mathcal{P}(\text{定值})$, $\subseteq$ | $\cup$ | $OUT = gen \cup (IN - kill)$ | $OUT[entry] = \emptyset$; initial value at each point $\emptyset$ |
-| LV | Backward | $\mathcal{P}(\text{变量})$, $\subseteq$ | $\cup$ | $IN = use \cup (OUT - def)$ | $IN[exit] = \emptyset$; initial value at each point $\emptyset$ |
-| AE | Forward | $\mathcal{P}(\text{表达式})$, $\subseteq$ | $\cap$ | $OUT = gen \cup (IN - kill)$ | $IN[entry] = \emptyset$; **all other initial values are the universal set** |
+| RD | Forward | $\mathcal{P}(\text{definitions})$, $\subseteq$ | $\cup$ | $OUT = gen \cup (IN - kill)$ | $OUT[entry] = \emptyset$; initial value at each point $\emptyset$ |
+| LV | Backward | $\mathcal{P}(\text{variables})$, $\subseteq$ | $\cup$ | $IN = use \cup (OUT - def)$ | $IN[exit] = \emptyset$; initial value at each point $\emptyset$ |
+| AE | Forward | $\mathcal{P}(\text{expressions})$, $\subseteq$ | $\cap$ | $OUT = gen \cup (IN - kill)$ | $IN[entry] = \emptyset$; **all other initial values are the universal set** |
 
 Key points for reading the table: may analyses (RD, LV) use $\cup$ for merging and start from $\bot = \emptyset$; must analysis (AE) uses $\cap$ for merging and starts from the universal set $\top =$. On the surface, the two go one upward and one downward; the next section will explain that after AE is viewed from a dual perspective, the three analyses share the same skeleton:
 
 ```text
-初始化：所有结点的值 = 起点极值（may 用 ⊥，must 用 ⊤）
-重复：
-    对每个结点 n：
-        IN[n]  = 全部前驱的 OUT 按合并算子合并     // 后向分析改为对后继做
-        OUT[n] = f_n(IN[n])                       // 过本结点的传递函数
-直到：一整轮下来没有任何结点的 IN/OUT 发生变化
+Init: value of every node = starting extremum (⊥ for may, ⊤ for must)
+repeat:
+    for each node n:
+        IN[n]  = meet of OUT[p] over all preds p   // for backward, meet over succs
+        OUT[n] = f_n(IN[n])                        // apply transfer function of n
+until: no node's IN/OUT changes in a full pass
 ```
 
 The template holds verbatim for the three analyses; only the ways of filling in the “merge operator,” “transfer function,” and “extremal values” differ. The question is: why should this loop terminate? And what exactly is computed when it stops? This requires monotonicity and the fixed-point theorem.

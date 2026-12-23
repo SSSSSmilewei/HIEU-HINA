@@ -1,4 +1,4 @@
-# Lab 1: MapReduce (In-Site Judge)
+# On-Site Judge 1 (OJ-1): MapReduce
 
 > This page follows the official MIT 6.5840 materials (© MIT), lightly edited. For internal study use only.
 
@@ -76,9 +76,9 @@ In the sample above, `apple` appears in f1 and f3, and `banana` in f1, f2, and f
 
 ## Submitting and Judging
 
-On this item's page, click "打开作业台" (open the assignment workbench) to enter the IDE: problem statement on the left, code editor on the right. Each problem provides one editable Go file (such as `mr-wordcount.go`); after you submit, the judge compiles and runs it, comparing standard input/output case by case, with results displayed per case like LeetCode.
+On this item's page, open the assignment workbench to enter the IDE: problem statement on the left, code editor on the right. Each problem provides one editable Go file (such as `mr-wordcount.go`); after you submit, the judge compiles and runs it, comparing standard input/output case by case, with results displayed per case like LeetCode.
 
-All public sample inputs and expected outputs are visible on the problem page; a set of hidden cases also counts toward the final verdict, so hard-coding the samples won't pass. Self-test locally with `go run` against the samples before submitting.
+All public test cases (2 per problem) and their expected outputs are visible on the problem page; self-test locally with `go run` against the samples and your own edge cases (single word, multiple partitions, duplicate words) before submitting.
 
 ## Relation to the Official Lab
 

@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "As a New Year's gift, Dolphin received a string s of length 19.\nThe string s has the following format: `[five lowercase English letters],[seven lowercase English letters],[five lowercase English letters]`.\nDolphin wants to convert the $comma-separated$ string s into a $space-separated$ string.\nWrite a program to perform the conversion for him.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\ns\n\n### Output\n\nPrint the string after the conversion.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nhappy,newyear,enjoy\n\nOutput:\nhappy newyear enjoy\n```\n\n**Example 2**\n\n```text\nInput:\nhaiku,atcoder,tasks\n\nOutput:\nhaiku atcoder tasks\n```\n\n**Example 3**\n\n```text\nInput:\nabcde,fghihgf,edcba\n\nOutput:\nabcde fghihgf edcba\n```\n\n### Note\n\n#### Constraints\n\n* The length of s is 19.\n* The sixth and fourteenth characters in s are `,`.\n* The other characters in s are lowercase English letters.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "As a New Year's gift, Dolphin received a string s of length 19.\nThe string s has the following format: `[five lowercase English letters],[seven lowercase English letters],[five lowercase English letters]`.\nDolphin wants to convert the $comma-separated$ string s into a $space-separated$ string.\nWrite a program to perform the conversion for him.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\ns\n\n### Output\n\nPrint the string after the conversion.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nhappy,newyear,enjoy\n\nOutput:\nhappy newyear enjoy\n```\n\n**Example 2**\n\n```text\nInput:\nhaiku,atcoder,tasks\n\nOutput:\nhaiku atcoder tasks\n```\n\n**Example 3**\n\n```text\nInput:\nabcde,fghihgf,edcba\n\nOutput:\nabcde fghihgf edcba\n```\n\n### Note\n\n#### Constraints\n\n* The length of s is 19.\n* The sixth and fourteenth characters in s are `,`.\n* The other characters in s are lowercase English letters.\n",
+  "rating": 600
 }

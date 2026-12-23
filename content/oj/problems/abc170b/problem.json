@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There are some animals in a garden. Each of them is a crane with two legs or a turtle with four legs.\n\nTakahashi says: \"there are X animals in total in the garden, and they have Y legs in total.\" Determine whether there is a combination of numbers of cranes and turtles in which this statement is correct.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX Y\n\n### Output\n\nIf there is a combination of numbers of cranes and turtles in which the statement is correct, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 8\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n2 100\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n1 2\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq X \\leq 100$\n* $1 \\leq Y \\leq 100$\n* All values in input are integers.\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "There are some animals in a garden. Each of them is a crane with two legs or a turtle with four legs.\n\nTakahashi says: \"there are X animals in total in the garden, and they have Y legs in total.\" Determine whether there is a combination of numbers of cranes and turtles in which this statement is correct.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX Y\n\n### Output\n\nIf there is a combination of numbers of cranes and turtles in which the statement is correct, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 8\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n2 100\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n1 2\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq X \\leq 100$\n* $1 \\leq Y \\leq 100$\n* All values in input are integers.\n",
+  "rating": 600
 }

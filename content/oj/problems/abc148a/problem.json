@@ -80,6 +80,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Takahashi is solving quizzes. He has easily solved all but the last one.\n\nThe last quiz has three choices: 1, 2, and 3.\n\nWith his supernatural power, Takahashi has found out that the choices A and B are both wrong.\n\nPrint the correct choice for this problem.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA\nB\n\n### Output\n\nPrint the correct choice.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n1\n2\n\nOutput:\n3\n```\n\n### Note\n\n## Constraints\n\n* Each of the numbers A and B is 1, 2, or 3.\n* A and B are different.\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Takahashi is solving quizzes. He has easily solved all but the last one.\n\nThe last quiz has three choices: 1, 2, and 3.\n\nWith his supernatural power, Takahashi has found out that the choices A and B are both wrong.\n\nPrint the correct choice for this problem.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA\nB\n\n### Output\n\nPrint the correct choice.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n1\n2\n\nOutput:\n3\n```\n\n### Note\n\n## Constraints\n\n* Each of the numbers A and B is 1, 2, or 3.\n* A and B are different.\n",
+  "rating": 500
 }

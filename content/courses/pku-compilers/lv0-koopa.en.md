@@ -64,7 +64,7 @@ fun @main(): i32 {
 
 ## Experience Koopa IR Online
 
-?> **TODO:** To be added
+Once you have set up the official Docker lab environment, run `koopac` (the Koopa IR compiler) and `autotest` directly in the terminal on hand-written `.koopa` files to parse, type-check, and lower them to RISC-V assembly, building hands-on intuition for Koopa IR.
 
 ## Run Koopa IR Locally
 

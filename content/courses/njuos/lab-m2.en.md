@@ -69,7 +69,7 @@ Written as a bracket sequence it is `1(2, 3(7, 9))`; printed with depth-based in
 
 ### 1.3 The In-Site Judged Version: Doing the Lab in the Workbench
 
-M2 ships with an in-site judging package: open the "[M2] 打印进程树 pstree（站内可判题）" item in the course catalog to reach the workbench — one problem, pstree, editing pstree.c.
+M2 ships with an in-site judging package: open the "[M2] Process Tree pstree (In-Site Judge)" item in the course catalog to reach the workbench — one problem, pstree, editing pstree.c.
 
 The biggest difference from the official lab: **the official one scans the live /proc; the in-site one reads a process snapshot from standard input**. The reason is practical: a live process list differs on every run, so judging could never have a deterministic expected output; while "read a snapshot from a file" is precisely the design the lecture imagined — the OS writes its state into a text file (say /system/processes.json) and applications read it with file APIs. The in-site judged version makes that vision real: the first line of stdin is the process count N, then one line per process, `pid ppid comm` — a textual snapshot of procfs.
 

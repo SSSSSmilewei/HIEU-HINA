@@ -570,6 +570,9 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "In programming, hexadecimal notation is often used.\n\nIn hexadecimal notation, besides the ten digits 0, 1, ..., 9, the six letters `A`, `B`, `C`, `D`, `E` and `F` are used to represent the values 10, 11, 12, 13, 14 and 15, respectively.\n\nIn this problem, you are given two letters X and Y. Each X and Y is `A`, `B`, `C`, `D`, `E` or `F`.\n\nWhen X and Y are seen as hexadecimal numbers, which is larger?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX Y\n\n### Output\n\nIf X is smaller, print `<`; if Y is smaller, print `>`; if they are equal, print `=`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nA B\n\nOutput:\n<\n```\n\n**Example 2**\n\n```text\nInput:\nE C\n\nOutput:\n>\n```\n\n**Example 3**\n\n```text\nInput:\nF F\n\nOutput:\n=\n```\n\n### Note\n\n## Constraints\n\n* Each X and Y is `A`, `B`, `C`, `D`, `E` or `F`.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "In programming, hexadecimal notation is often used.\n\nIn hexadecimal notation, besides the ten digits 0, 1, ..., 9, the six letters `A`, `B`, `C`, `D`, `E` and `F` are used to represent the values 10, 11, 12, 13, 14 and 15, respectively.\n\nIn this problem, you are given two letters X and Y. Each X and Y is `A`, `B`, `C`, `D`, `E` or `F`.\n\nWhen X and Y are seen as hexadecimal numbers, which is larger?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX Y\n\n### Output\n\nIf X is smaller, print `<`; if Y is smaller, print `>`; if they are equal, print `=`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nA B\n\nOutput:\n<\n```\n\n**Example 2**\n\n```text\nInput:\nE C\n\nOutput:\n>\n```\n\n**Example 3**\n\n```text\nInput:\nF F\n\nOutput:\n=\n```\n\n### Note\n\n## Constraints\n\n* Each X and Y is `A`, `B`, `C`, `D`, `E` or `F`.\n",
+  "rating": 500
 }

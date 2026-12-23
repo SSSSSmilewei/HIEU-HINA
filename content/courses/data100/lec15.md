@@ -14,70 +14,49 @@
 
 让我们沉浸在芝加哥伊利诺伊州库克县评估办公室（CCAO）的数据科学家真实世界故事中。他们负责**估计房屋价值**以**分配财产税**。这是因为该地区的税负由房屋的**估计价值**而非其售价决定。由于价值随时间变化且没有明显的指标，CCAO 创建了一个**模型**来估计房屋价值。在本笔记中，我们将深入探讨模型中产生的偏差、对人类生活的影响，以及从这个例子中学到的未来避免同样错误的经验。
 
-## 问题
+## 问题背景
 
 是什么促使CCA O成立并推动了这个模型的开发？在2017年，《芝加哥论坛报》的一份调查报告(https://apps.chicagotribune.com/news/watchdog/cook-county-property-tax-divide/assessments.html)揭露了由前任县评估员约瑟夫·贝里奥斯主管的CCA O管理的财产评估系统中的重大丑闻。芝加哥论坛报的记者与芝加哥大学的研究人员合作，发现CCA O用于估算房屋价值的模型延续了高度累退税制的系统，该税制过度地加重了Cook County中非洲裔和拉丁裔房屋所有者的负担。记者们如何证明这种差异？
 
-> **image — images/vis_1.png**
-> :alt: 左侧为离散系数，右侧为价格相关的差异。
-> :width: 600px
-> :align: center
+![On the left is the coefficient of dispersion and on the right is the price related differential.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_1.png)
 
 上图显示了估计评估公平性的两个标准指标：【系数差异】(https://www.realestateagent.com/real-estate-glossary/real-estate/coefficient-of-dispersion.html) 和【与价格相关的差异】(https://leg.wa.gov/House/Committees/FIN/Documents/2009/RatioText.pdf)。它们如何计算超出了本课程的范围，但你可以假设这些指标已被该领域的专家严格测试，并且是公平性的良好指标。正如我们上面所看到的，计算考克县价格的这些指标显示，考克县评估办公室（CCAO）制定的定价没有落在可接受的范围内。虽然这本身**并不是全部**的故事，但它是一个很好的指示，表明**正在发生一些可疑的事情**。
 
-> **image — images/vis_2.png**
-> :alt: 随着收入水平上升，实际税率下降。
-> :width: 300px
-> :align: center
+![As income level rises, effective tax rates decline.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_2.png)
 
 这促使记者调查考克县评估办公室（CCAO）的模型本身是否在产生公平的税率。当考虑到房主收入时，他们发现该模型实际上产生了**累退**税率（见上图）。如果个人净收入较低，百分比税率较高，则税率是**累退**的；如果个人净收入较高，百分比税率较高，则税率是**累进**的。下图显示了累进和累退税率的简单表示。
 
-> **image — images/regressive_tax.png**
-> :alt: 收入在x轴上。税率在y轴上。y轴中心的水平线标有“比例”。一条线表示收入和税率同时增加，标为progressive。另一条线表示收入和税率同时减少，标为regressive
-> :width: 300px
-> :align: center
+![Income is on the x-axis. Tax rate is on the y-axis. A horizontal line in the center of the y-axis is labeled 'proportional.' A line where both income and tax rate increase is labeled progressive. Another line where both income and tax rate decreases is labeled regressive](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/regressive_tax.png)
 
 进一步挖掘后，记者发现该模型不仅对低收入个人累退且不公平，而且对非白人房主也不公平（见下图）。
 
-> **image — images/vis_3.jpg**
-> :alt: 标题为“平均百分比过/低估评估按百分比白人，2011-2015”的折线图。平均而言，随着人口普查区的白人百分比增加，平均过/低估百分比下降
-> :width: 600px
-> :align: center
+![Line plot titled 'Average Percent Over/Under Assessment by Percent White, 2011-2015.' On average, as the percent white in the census tract increases, the average percent over/under assessed decreases](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_3.jpg)
 
 财产被低估或高估的可能性高度依赖于所有者的种族，这让许多房主感到不舒服。
 
-### Spotlight: 上诉
+### 聚焦：申诉
 
 是什么导致了这样重大的问题？仅仅简单地责怪“有偏差”的算法很容易，但主要问题并非模型有缺陷。相反，这主要归因于**上诉系统**，它让富有特权的人更容易且更成功地挑战他们的评估。一旦给 CCAO 模型对他们房屋价值的初始评估，房主可以选择上诉到由民选官员组成的委员会，以改变他们房屋的列出价值，从而改变他们的税收。在理论上，这听起来是一个非常公平的系统：由一个人来监督房屋的最终定价，而不是计算机算法。在现实中，这反而加剧了问题。
 
 > “上诉是一件好事，”Thomas Jaconetty，评估和上诉部副评估员在采访中说。“这里的目的是公平。我们做了数字。我们可以改变它们。”
 
-**image — images/vis_4.png**  
-:alt: 邻里人口统计影响上诉率。  
-:width: 600px  
-:align: center
+![Neighborhood demographics affect appeals rate.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_4.png)
 
 我们可以从 [Critical Race Theory](https://www.britannica.com/topic/critical-race-theory) 汲取教训——表面上，每个人都有法律权利尝试上诉他们房屋的价值。然而，并非每个人都有平等的能力这样做。那些有钱聘请税务律师为他们上诉的人在尝试和成功上诉的概率大大更高（见上图）。许多上诉的房主通常被低估了，而没有上诉的房主没有（见下图）。显然，模型是更深层制度模式的一部分，充满了潜在腐败。
 
-> **image — images/vis_5.png**
-> :alt: 我们可以看到，持有者申诉比例最高的在所代表地理区域的右边。但右边，我们可以看到房屋被高估的年数最多的在地理区域的左边。
-> :width: 600px
-> :align: center
+![On the left, we see that the highest percentage of homeowners who appealed was towards the right hand side of the geographic area represented. But on the right, we see that the greatest number of years that homes were overvalued is on the left hand side of the geographic region.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_5.png)
 
 事实上，芝加哥拥有一个庞大的、繁荣的税务律师行业，专门致力于上诉财产评估，这反映在 21 世纪库克县上诉数量的增加。在典型的更富裕、更白人社区通常有更多律师，他们上诉更多并赢得减税次数远多于他们的较贫困邻居。换句话说，收入较高的人支付较少的财产税，税务律师可以因其在上诉中的作用而扩大业务，政治家与上述税务律师和富裕房主有社会联系。所有这些利益相关方都有理由宣传上诉系统作为公平系统不可或缺的一部分；毕竟，它服务于他们。问问题的地方在于：表面上看起来公平的系统，实际上在仔细观察时可能是不公平的。
 
-### 人类影响
+### 对人的影响
 
-> **image — images/vis_6.png**
-> :alt: 一张房子的图片，标题：2011 年，Braxton-Williams 了解到评估办公室将该房屋估价为 147,550 美元。“我爱我的房子，但我知道它没有那么值钱，”她说。“而且他们也知道它没有那么值钱。”
-> :width: 600px
-> :align: center
+![An image of a house captioned: In 2011, Braxton-Williams learned that the assessor's office had valued the house at $147,550. 'I love my house, but I know it's not worth that much,' she said. 'And they know it's not worth that much.'](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_6.png)
 
 腐败系统带来了什么结果？正如《芝加哥论坛报》所报道，许多非裔美国人和拉丁裔房主仅为购买房屋，却发现他们的房子后来被评估为远高于他们支付的价格。因此，房主现在每年需要支付的税费比最初预算高出很多，使他们面临无法负担房屋并失去房屋的风险。
 
 住房模式的影响超越了房屋所有权和税收的领域——正义问题要深刻得多。这个模式延续了芝加哥和美国全国更古老的种族歧视做法。不幸的是，这件事发生在芝加哥并不偶然，芝加哥是美国最分隔的城市之一（[source](https://fivethirtyeight.com/features/the-most-diverse-cities-are-often-the-most-segregated/)）。这些因素对我们作为数据科学家而言至关重要，告诉我们正在发生什么。
 
-## 响应：库克县开放数据倡议
+## 应对措施：库克县开放数据计划
 
 对这个问题的回应始于政治。一位新的评估员弗里茨·卡吉当选，并制定了一项新任务，目标有两个：
 
@@ -86,19 +65,13 @@
 
 他不仅想创造一个更准确的算法模型，还想设计一个新系统来解决CCA O的问题。
 
-> **image — images/vis_9.png**
-> :alt: "库克县政府开放数据标志"
-> :width: 300px
-> :align: center
+!["Cook County Government Open Data Logo"](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_9.png)
 
 让我们从数据科学生命周期的角度来框定这个问题。
 
-> **image — images/data_life_cycle.PNG**
-> :alt: 数据科学生命周期
-> :width: 300px
-> :align: center
+![Data Science Lifecycle](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/data_life_cycle.PNG)
 
-### 1. 问题/问题表述
+### 1. 问题构建与界定
 
 > **注意**
 > #### 驱动问题
@@ -143,18 +116,16 @@
 
 那么如何产生可靠的估计呢？你可能在想，使用有关房屋及其销售价格的数据，你很可能可以可靠地预测物业的价值。即使你不是数据科学家，你可能也知道像Zillow和RedFin这样的网站会估计物业将要售出的价格并不断更新它们。它们不知道真实价值，而是估计它们。你认为他们是如何做到的呢？让我们从数据开始——这是生命周期的下一个步骤。
 
-### 2. 数据获取和清洗
+### 2. 数据获取与清洗
 
-> **note — 驱动问题**
->
-> - 我们拥有什么数据，以及我们需要什么数据？
-> - 我们将如何抽样更多数据？
-> - 我们的数据是否代表我们想要研究的人口？
+> **说明 — 关键思考问题**
+> - 我们手头有哪些数据，还需要哪些数据？
+> - 我们将如何采集更多样本数据？
+> - 我们的数据对目标研究总体是否具有代表性？
 
 为了生成估计值，数据科学家使用两个数据集。第一个包含了2013年至2019年所有记录的销售数据。第二个包含了财产特征，包括财产识别号和物理特征（例如，年龄、卧室、浴室、平方英尺、邻里、场地可取性等）。
 
-> **image — images/vis_10.png**
-> :alt: 属性特征数据集概述，包括列名“特征名称”、“类别”和“类型”。
+![Overview of the property characteristic dataset with the columns 'feature name,' 'category', and 'type.'](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_10.png)
 
 在他们审查数据集时，他们提出了以下问题：
 
@@ -162,7 +133,7 @@
 2. 这个数据是什么时候收集的？ 
 3. 谁收集了这个数据？
 4. 数据收集的目的是什么？
-5. 特定类别是如何以及为什么被创建的？ 
+5. 特定类别是如何以及为什么被创建的？
 
 由于有如此多的数据可用，数据科学家致力于查看所有不同的数据点如何相互关联，以及如何与销售价格相关。通过在包含已知销售价格和类似及附近房产特征的数据集中发现模式，在该数据上训练模型，并将其应用于所有没有销售数据的房产，现在可以创建一个线性模型来预测未售房产的销售价格（“公平市场价值”）。
 
@@ -177,35 +148,33 @@
 
 特征也可以以不同的速率被报告。房屋的改进（这些改进往往会增加房产价值）不太可能由房主报告。
 
-此外，他们发现低收入社区中缺失数据明显更多。 
+此外，他们发现低收入社区中缺失数据明显更多。
 
 ### 3. 探索性数据分析
 
-> **note — 驱动问题**
->
-> - 我们的数据是如何组织的，它包含什么？
-> - 我们是否已经有相关数据？
+> **说明 — 关键思考问题**
+> - 我们的数据是如何组织的，包含哪些内容？
+> - 我们是否已经拥有相关数据？
 > - 数据中存在哪些偏差、异常或其他问题？
-> - 我们如何转换数据以实现有效分析？
+> - 我们如何对数据进行变换以实现有效分析？
 
-在建模步骤之前，他们调查了大量关键问题：  
+在建模步骤之前，他们调查了大量关键问题：
 
 1. 哪些属性对销售价格最具预测性？
 2. 数据是否均匀分布？ 
 3. 所有社区都有最近的数据吗？所有社区都有相同的粒度吗？  
-4. 一些社区是否有缺失或过时的数据？ 
+4. 一些社区是否有缺失或过时的数据？
 
 他们发现某些特征（例如卧室数量）在某些社区中比在其他社区中对确定房屋价值更有用。这让他们知道，应根据社区使用不同的模型。
 
-他们还注意到，低收入社区的数据明显更零散。这让他们知道，他们需要开发新的数据收集实践——包括寻找新的数据来源。 
+他们还注意到，低收入社区的数据明显更零散。这让他们知道，他们需要开发新的数据收集实践——包括寻找新的数据来源。
 
 ### 4. 预测与推断
 
-> **注意——驱动问题**
->
-> - 数据对世界说了什么？
-> - 数据是否回答了我们的问题或准确地解决了问题？
-> - 我们的结论有多稳健，我们能否信任预测？
+> **说明 — 关键思考问题**
+> - 数据揭示了现实世界的哪些规律？
+> - 它是否回答了我们的问题，或者准确解决了所面临的难题？
+> - 我们的结论有多稳健？我们能否信任这些预测结果？
 
 与使用单一模型预测未售物业（“公平市场价值”）的销售价格不同，CCAO 通过使用发现包含已知销售价格和**类似且邻近物业特征**的数据集中的模式机器学习模型来预测销售价格。它对每个邻近区域使用不同的模型权重。
 
@@ -231,22 +200,21 @@
 
 ### 5. 结果与结论
 
-> **note — 驱动问题**
->
-> - 该系统在每个目标上有多成功？
+> **说明 — 关键思考问题**
+> - 该系统在实现各项目标方面的成效如何？
 >     - 模型的准确性/一致性
->     - 消除累退性并产生信任的公平性和透明度
-> - 你如何知道？
+>     - 能否通过公平性与透明度消除累退性（regressivity）并建立信任
+> - 你是如何判断的？
 
 不幸的是，希望更准确和透明的算法在实践中转化为更公平的结果可能是天真的。即使我们的模型根据我们设定的公平性标准被完美优化，也不能保证人们实际上会按照模型确定的预期份额缴纳税款。虽然这是朝着正确方向迈出的良好一步，但保持一定程度的社会信任是确保人们缴纳公平份额的关键。
 
-尽管CCA O做出了所有最好的努力，但它仍在努力创建公平的评估并赢得信任。 
+尽管CCA O做出了所有最好的努力，但它仍在努力创建公平的评估并赢得信任。
 
-像(https://www.axios.com/local/chicago/2022/12/01/why-chicagos-property-tax-bills-so-high)这样的故事表明，住宅物业的全部税收总体上增加了（因为商业税收下降了）。但从分布来看，我们可以看到最大的增加发生在富裕社区，最大的减少发生在较贫穷的、主要是黑人社区。所以也许一切都成功了？ 
+像(https://www.axios.com/local/chicago/2022/12/01/why-chicagos-property-tax-bills-so-high)这样的故事表明，住宅物业的全部税收总体上增加了（因为商业税收下降了）。但从分布来看，我们可以看到最大的增加发生在富裕社区，最大的减少发生在较贫穷的、主要是黑人社区。所以也许一切都成功了？
 
-然而，最终很难克服审查委员会降低富人税收负担的倾向，阻止CCA O创建真正公平的系统。这部分是因为模型在许多情况下会犯重大、令人沮丧的错误。在某些情况下，如(https://www.axios.com/local/chicago/2023/05/22/cook-county-property-tax-appeal-process)，这是由于数据不完整。 
+然而，最终很难克服审查委员会降低富人税收负担的倾向，阻止CCA O创建真正公平的系统。这部分是因为模型在许多情况下会犯重大、令人沮丧的错误。在某些情况下，如(https://www.axios.com/local/chicago/2023/05/22/cook-county-property-tax-appeal-process)，这是由于数据不完整。
 
-## 关键收获
+## 核心要点
 
 到目前为止，我们一直在问以下问题：
 
@@ -276,7 +244,7 @@
 - 这些数字不会“自行发言”。
 - 将准确率等同于公平性是一种可能无法说服（房主、选民、审查委员会成员）并建立社会信任的修辞行为。
 
-## 数据科学实践的教训：需要考虑的问题
+## 数据科学实践启示：值得思考的问题
 
 1. 问题/问题表述
 

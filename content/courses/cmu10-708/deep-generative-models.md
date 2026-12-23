@@ -6,7 +6,7 @@
 
 GAN 和 VAE 常被看作过去十年深度学习里最激动人心的进展；官方笔记开宗明义：数学上它们并不复杂。更深一层的主张是：深度学习几乎每一块都与几十年前的统计机器学习方法有深层联系——把单层受限玻尔兹曼机（RBM）的计算图不断加深，就得到深度神经网络；把神经网络加宽到极限，极限对象是高斯过程。深度生成模型（deep generative model, DGM）定义一组变量上的概率分布，「深度」指多层隐变量——所以它首先就是一个图模型，本课程前半程的全部语言（隐变量、条件分布、配分函数、推断与学习）原样适用。能量视角是贯穿本讲的翻译词典：无向图模型把分布写成 $p(x) \propto \exp(-E(x))$（Ising、RBM 皆如此），RBM 正是深度信念网络的构件；后面每一种新模型，都可以读成「如何处理能量/似然、如何采样、如何绕开配分函数」的一种新回答。
 
-官方笔记先盘点 DGM 的早期形态。层级贝叶斯模型一支：Sigmoid 信念网络（sigmoid belief network，Neal 1992）——上层经由 sigmoid 条件分布为下层供参，下层是参数由 sigmoid 给出的伯努利变量。神经网络模型一支：Helmholtz 机（Helmholtz machine，Dayan 1995）——模型本身只是多层无向马尔可夫随机场，特别之处在学法：大图模型的推断通常两段式（EM 先近似隐变量再重估参数；变分推断先引入近似后验、插补隐变量、再做 M 步），Helmholtz 机则单独学一个推断模型 $q$、用 $q$ 插补隐变量——所以它是另一种推断/学习方法（与 MCMC 平行），而不是另一种模型。
+官方笔记先盘点 DGM 的早期形态。层级贝叶斯模型一支：Sigmoid 信念网络（sigmoid belief network，Neal 1992）——上层经由 sigmoid 条件分布为下层供参，下层是参数由 sigmoid 给出的伯努利变量。神经网络模型一支：Helmholtz 机（Helmholtz machine，Dayan 1995）——其生成模型本身是多层有向图模型（如多层 sigmoid 信念网络），特别之处在学法：大图模型的推断通常两段式（EM 先近似隐变量再重估参数；变分推断先引入近似后验、插补隐变量、再做 M 步），Helmholtz 机则单独学一个推断模型 $q$、用 $q$ 插补隐变量——所以它是另一种推断/学习方法（与 MCMC 平行），而不是另一种模型。
 
 同一支里还有可预测性最小化（predictability minimization，Schmidhuber 1996）：理想情况下隐变量应相互独立；量化「不独立」的办法是让一部分变量去预测另一部分，而被预测方朝着「不可预测」对抗——Schmidhuber 认为 GAN 的思想与此并无二致，都是「能否如实分辨真假来源」的博弈。官方笔记顺带立了块牌子：到这一步「模型」一词已不严谨——同一模型配上不同技术，做出来的东西完全不同。训练框架上，DGM 的学习被装进本课程的 EM 式框架（官方笔记列了三条路）：采样/数据增强——按块交替插补隐变量；变分推断——引入 $q_\phi(z \mid x)$ 交替最大化下界；Wake-Sleep——变分推断对真损失做一次松弛，Wake-Sleep 再做一次，两个损失各自最小化，最终收敛到哪并没有保证，是「程序」多于「算法」。
 
@@ -26,7 +26,7 @@ GAN 和 VAE 常被看作过去十年深度学习里最激动人心的进展；�
 推断模型 $q_\phi(z \mid x)$ 近似的后验由优化定义：定义并最大化对数似然的下界（推导逐字保真于官方笔记）：
 
 $$
-\log p(x) = \mathrm{KL}\!\left(q_\phi(z \mid x)\,\|\,p_\theta(z \mid x)\right) + \int_z q_\phi(z \mid x)\,\log\frac{p_\theta(z \mid x)}{q_\phi(z \mid x)} \;\geq\; \int_z q_\phi(z \mid x)\,\log\frac{p_\theta(z \mid x)}{q_\phi(z \mid x)} \;:=\; \mathcal{L}(\theta, \phi; x)
+\log p(x) = \mathrm{KL}\!\left(q_\phi(z \mid x)\,\|\,p_\theta(z \mid x)\right) + \int_z q_\phi(z \mid x)\,\log\frac{p_\theta(x, z)}{q_\phi(z \mid x)}\,dz \;\geq\; \int_z q_\phi(z \mid x)\,\log\frac{p_\theta(x, z)}{q_\phi(z \mid x)}\,dz \;:=\; \mathcal{L}(\theta, \phi; x)
 $$
 
 等价地，最小化自由能 $F(\theta, \phi; x) = -\log p(x) + \mathrm{KL}(q_\phi(z \mid x)\,\|\,p_\theta(z \mid x))$；近似等于真后验时 KL 项消失。用 EM 求解：E 步固定 $\theta$ 对 $\phi$ 最大化 $\mathcal{L}$（有闭式时 $q_\phi^*(z \mid x) \propto \exp[\log p_\theta(x, z)]$），M 步固定 $\phi$ 对 $\theta$ 最大化 $\mathcal{L}$。官方笔记的判词：复杂设定下变分推断在数值与代数上仍然困难，Wake-Sleep、VAE、GAN 都是它的松弛或代理。
@@ -105,7 +105,7 @@ $$
 W(p_d, p_g) = \frac{1}{K}\,\sup_{\|D\|_L \leq K}\;\mathbb{E}_{x \sim p_d}[D(x)] - \mathbb{E}_{x \sim p_g}[D(x)]
 $$
 
-难点是保证判别器（现改称 critic）满足 $K$-Lipschitz；原论文用梯度裁剪——作者自认是个糟糕的实现，但简单、有效、仍比原版 GAN 稳。官方笔记的对照：学分开两个高斯时，传统判别器饱和、梯度消失，WGAN 的 critic 在全空间给出干净梯度。
+难点是保证判别器（现改称 critic）满足 $K$-Lipschitz；原论文用权重裁剪（weight clipping）——作者自认是个糟糕的实现，但简单、有效、仍比原版 GAN 稳（后续 WGAN-GP 改用梯度惩罚替代）。官方笔记的对照：学分开两个高斯时，传统判别器饱和、梯度消失，WGAN 的 critic 在全空间给出干净梯度。
 
 Progressive GAN 治「大图训不稳」：直接生成高分辨率图像不现实，于是从低分辨率训起、逐层加块往上长——模型先抓大结构、再抠细节，出图质量随之提升。BigGAN 走规模化路线（官方数字照录）：参数量约 2–4 倍、batch 放大 8 倍，GAN 从 scaling 获益巨大；为防模式塌缩，训练前段用强判别器、后期再放宽。
 

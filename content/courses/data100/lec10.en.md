@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Understand what models are and how to carry out the four-step modeling process.
 > * Define the concept of loss and gain familiarity with $L_1$ and $L_2$ loss.
@@ -49,7 +50,6 @@ Most of the time, we aim to strike a balance between building **interpretable** 
 
 Note that these three reasons can overlap! The distinctions are not always clear cut.
 
-
 ### [NOT IN SCOPE] Common Types of Models 
 
 In general, models can be split into two categories:
@@ -81,23 +81,27 @@ The **regression line** is the unique straight line that minimizes the **mean sq
 - $\text{regression estimate} = y\text{-intercept} + \text{slope}\cdot\text{}x$
 - $\text{residual} =\text{observed }y - \text{regression estimate}$
 
-`> **dropdown — Click to see the code**
-> ```python
-> import polars as pl
-> import numpy as np
-> import matplotlib.pyplot as plt
-> import seaborn as sns
-> # Set random seed for consistency 
-> np.random.seed(43)
-> plt.style.use('default') 
->
-> # Generate random noise for plotting
-> x = np.linspace(-3, 3, 100)
-> y = x * 0.5 - 1 + np.random.randn(100) * 0.3
->
-> # Plot regression line
-> sns.regplot(x=x,y=y);
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import polars as pl
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Set random seed for consistency 
+np.random.seed(43)
+plt.style.use('default') 
+
+# Generate random noise for plotting
+x = np.linspace(-3, 3, 100)
+y = x * 0.5 - 1 + np.random.randn(100) * 0.3
+
+# Plot regression line
+sns.regplot(x=x,y=y);
+```
+
+</details>
 
 ```python
 import polars as pl
@@ -148,8 +152,10 @@ This simpler formula is convenient to work with when possible.
 
 For an intuitive understanding of correlation, when $x_i$ and $y_i$ have the same sign (in standard units), the ($x_i$, $y_i$) pair contributes <ins>positively</ins> to correlation. *Opposite* signs contribute <ins>negatively</ins>.
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 def plot_and_get_corr(ax, x, y, title):
     ax.set_xlim(-3, 3)
     ax.set_ylim(-3, 3)
@@ -184,7 +190,8 @@ corr4 = plot_and_get_corr(axs[1, 1], x4, y4, title = "strong non-linear")
 
 plt.show()
 ```
-````
+
+</details>
 
 ```python
 def plot_and_get_corr(ax, x, y, title):
@@ -229,13 +236,13 @@ When the variables $y$ and $x$ are measured in *standard units*, the regression 
 
  Notice that when r = 1, we have perfect prediction!
 
-![Regression line in standard units](https://ds100.org/course-notes/modeling_slr/images/reg_line_1.png)
+![Regression line in standard units](https://raw.githubusercontent.com/DS-100/course-notes/main/content/modeling_slr/images/reg_line_1.png)
 
 - In the original units, this becomes
 
 $$\frac{\hat{y} - \bar{y}}{\sigma_y} = r \cdot \frac{x - \bar{x}}{\sigma_x}$$
 
-![Regression line in original units](https://ds100.org/course-notes/modeling_slr/images/reg_line_2.png)
+![Regression line in original units](https://raw.githubusercontent.com/DS-100/course-notes/main/content/modeling_slr/images/reg_line_2.png)
 
 ### Derivation
 
@@ -247,7 +254,6 @@ Recall:
 - $\hat{a} = \text{average of }y - \text{slope}\cdot\text{average of }x$
 
 > **hint — Proof**
->
 > $$\frac{\hat{y} - \bar{y}}{\sigma_y} = r \cdot \frac{x - \bar{x}}{\sigma_x}$$
 >
 > Multiply by $\sigma_y$, and add $\bar{y}$ on both sides.
@@ -264,7 +270,6 @@ Recall:
 > - intercept: $\bar{y} - \text{slope}\cdot \bar{x}$
 >
 > Note that the error for the i-th datapoint is: $e_i = y_i - \hat{y_i}$
-
 
 ## The Modeling Process
 
@@ -443,7 +448,8 @@ Next, plug in $\hat{y}_i = \hat{\theta}_0 + \hat{\theta}_1 x_i = \bar{y} + \hat{
 
 $$\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y} - \hat{\theta}_1(x_i - \bar{x}))(x_i - \bar{x}) = 0 $$
 
-$$\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x}) = \hat{\theta}_1 \times \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2
+$$
+\frac{1}{n} \sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x}) = \hat{\theta}_1 \times \frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2
 $$
 
 By using the definition of correlation $\left(r = \frac{1}{n} \sum_{i=1}^n (\frac{x_i-\bar{x}}{\sigma_x})(\frac{y_i-\bar{y}}{\sigma_y}) \right)$ and standard deviation $\left(\sigma_x = \sqrt{\frac{1}{n} \sum_{i=1}^n (x_i - \bar{x})^2} \right)$, we can conclude:
@@ -491,57 +497,51 @@ import itertools
 from mpl_toolkits.mplot3d import Axes3D
 ```
 
-`> **dropdown — Click to see the code**
-> :open: false
-> # Big font helper
-> def adjust_fontsize(size=None):
->     SMALL_SIZE = 8
->     MEDIUM_SIZE = 10
->     BIGGER_SIZE = 12
->     if size != None:
->         SMALL_SIZE = MEDIUM_SIZE = BIGGER_SIZE = size
->
->     plt.rc("font", size=SMALL_SIZE)  # controls default text sizes
->     plt.rc("axes", titlesize=SMALL_SIZE)  # fontsize of the axes title
->     plt.rc("axes", labelsize=MEDIUM_SIZE)  # fontsize of the x and y labels
->     plt.rc("xtick", labelsize=SMALL_SIZE)  # fontsize of the tick labels
->     plt.rc("ytick", labelsize=SMALL_SIZE)  # fontsize of the tick labels
->     plt.rc("legend", fontsize=SMALL_SIZE)  # legend fontsize
->     plt.rc("figure", titlesize=BIGGER_SIZE)  # fontsize of the figure title
->
->
-> # Helper functions
-> def standard_units(x):
->     return (x - np.mean(x)) / np.std(x)
->
->
-> def correlation(x, y):
->     return np.mean(standard_units(x) * standard_units(y))
->
->
-> def slope(x, y):
->     return correlation(x, y) * np.std(y) / np.std(x)
->
->
-> def intercept(x, y):
->     return np.mean(y) - slope(x, y) * np.mean(x)
->
->
-> def fit_least_squares(x, y):
->     theta_0 = intercept(x, y)
->     theta_1 = slope(x, y)
->     return theta_0, theta_1
->
->
-> def predict(x, theta_0, theta_1):
->     return theta_0 + theta_1 * x
->
->
-> def compute_mse(y, yhat):
->     return np.mean((y - yhat) ** 2)
->
->
-> plt.style.use("default")  # Revert style to default mpl
+<details>
+<summary>Click to see the code</summary>
+
+# Big font helper
+def adjust_fontsize(size=None):
+    SMALL_SIZE = 8
+    MEDIUM_SIZE = 10
+    BIGGER_SIZE = 12
+    if size != None:
+        SMALL_SIZE = MEDIUM_SIZE = BIGGER_SIZE = size
+
+    plt.rc("font", size=SMALL_SIZE)  # controls default text sizes
+    plt.rc("axes", titlesize=SMALL_SIZE)  # fontsize of the axes title
+    plt.rc("axes", labelsize=MEDIUM_SIZE)  # fontsize of the x and y labels
+    plt.rc("xtick", labelsize=SMALL_SIZE)  # fontsize of the tick labels
+    plt.rc("ytick", labelsize=SMALL_SIZE)  # fontsize of the tick labels
+    plt.rc("legend", fontsize=SMALL_SIZE)  # legend fontsize
+    plt.rc("figure", titlesize=BIGGER_SIZE)  # fontsize of the figure title
+
+# Helper functions
+def standard_units(x):
+    return (x - np.mean(x)) / np.std(x)
+
+def correlation(x, y):
+    return np.mean(standard_units(x) * standard_units(y))
+
+def slope(x, y):
+    return correlation(x, y) * np.std(y) / np.std(x)
+
+def intercept(x, y):
+    return np.mean(y) - slope(x, y) * np.mean(x)
+
+def fit_least_squares(x, y):
+    theta_0 = intercept(x, y)
+    theta_1 = slope(x, y)
+    return theta_0, theta_1
+
+def predict(x, theta_0, theta_1):
+    return theta_0 + theta_1 * x
+
+def compute_mse(y, yhat):
+    return np.mean((y - yhat) ** 2)
+
+plt.style.use("default")  # Revert style to default mpl
+```
 ````
 
 ```python
@@ -561,83 +561,39 @@ def adjust_fontsize(size=None):
     plt.rc("legend", fontsize=SMALL_SIZE)  # legend fontsize
     plt.rc("figure", titlesize=BIGGER_SIZE)  # fontsize of the figure title
 
-
 # Helper functions
 def standard_units(x):
     return (x - np.mean(x)) / np.std(x)
 
-
 def correlation(x, y):
     return np.mean(standard_units(x) * standard_units(y))
-
 
 def slope(x, y):
     return correlation(x, y) * np.std(y) / np.std(x)
 
-
 def intercept(x, y):
     return np.mean(y) - slope(x, y) * np.mean(x)
-
 
 def fit_least_squares(x, y):
     theta_0 = intercept(x, y)
     theta_1 = slope(x, y)
     return theta_0, theta_1
 
-
 def predict(x, theta_0, theta_1):
     return theta_0 + theta_1 * x
-
 
 def compute_mse(y, yhat):
     return np.mean((y - yhat) ** 2)
 
-
 plt.style.use("default")  # Revert style to default mpl
 ```
 
-`> **dropdown — Click to see the code**
-> ```
-> plt.style.use("default")  # Revert style to default mpl
-> NO_VIZ, RESID, RESID_SCATTER = range(3)
->
->
-> def least_squares_evaluation(x, y, visualize=NO_VIZ):
->     # statistics
->     print(f"x_mean : {np.mean(x):.2f}, y_mean : {np.mean(y):.2f}")
->     print(f"x_stdev: {np.std(x):.2f}, y_stdev: {np.std(y):.2f}")
->     print(f"r = Correlation(x, y): {correlation(x, y):.3f}")
->
->     # Performance metrics
->     ahat, bhat = fit_least_squares(x, y)
->     yhat = predict(x, ahat, bhat)
->     print(f"theta_0: {ahat:.2f}, theta_1: {bhat:.2f}")
->     print(f"RMSE: {np.sqrt(compute_mse(y, yhat)):.3f}")
->
->     # visualization
->     fig, ax_resid = None, None
->     if visualize == RESID_SCATTER:
->         fig, axs = plt.subplots(1, 2, figsize=(8, 3))
->         axs[0].scatter(x, y)
->         axs[0].plot(x, yhat)
->         axs[0].set_title("LS fit")
->         ax_resid = axs[1]
->     elif visualize == RESID:
->         fig = plt.figure(figsize=(4, 3))
->         ax_resid = plt.gca()
->
->     if ax_resid is not None:
->         ax_resid.scatter(x, y - yhat, color="red")
->         ax_resid.plot([4, 14], [0, 0], color="black")
->         ax_resid.set_title("Residuals")
->
->     return fig
-````
+<details>
+<summary>Click to see the code</summary>
 
-```python
+```
 plt.style.use("default")  # Revert style to default mpl
 NO_VIZ, RESID, RESID_SCATTER = range(3)
-
 
 def least_squares_evaluation(x, y, visualize=NO_VIZ):
     # statistics
@@ -671,39 +627,81 @@ def least_squares_evaluation(x, y, visualize=NO_VIZ):
     return fig
 ```
 
-`> **dropdown — Click to see the code**
-> ```
-> # Load in four different datasets: I, II, III, IV
-> x = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5]
-> y1 = [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]
-> y2 = [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]
-> y3 = [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]
-> x4 = [8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8]
-> y4 = [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89]
->
-> anscombe = {
->     "I": pl.DataFrame({"x": x, "y": y1}),
->     "II": pl.DataFrame({"x": x, "y": y2}),
->     "III": pl.DataFrame({"x": x, "y": y3}),
->     "IV": pl.DataFrame({"x": x4, "y": y4}),
-> }
->
-> # Plot the scatter plot and line of best fit
-> fig, axs = plt.subplots(2, 2, figsize=(10, 10))
->
-> for i, dataset in enumerate(["I", "II", "III", "IV"]):
->     ans = anscombe[dataset]
->     x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
->     ahat, bhat = fit_least_squares(x, y)
->     yhat = predict(x, ahat, bhat)
->     axs[i // 2, i % 2].scatter(x, y, alpha=0.6, color="red")  # plot the x, y points
->     axs[i // 2, i % 2].plot(x, yhat)  # plot the line of best fit
->     axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
->     axs[i // 2, i % 2].set_ylabel(f"$y_{i+1}$")
->     axs[i // 2, i % 2].set_title(f"Dataset {dataset}")
->
-> plt.show()
-````
+</details>
+
+```python
+plt.style.use("default")  # Revert style to default mpl
+NO_VIZ, RESID, RESID_SCATTER = range(3)
+
+def least_squares_evaluation(x, y, visualize=NO_VIZ):
+    # statistics
+    print(f"x_mean : {np.mean(x):.2f}, y_mean : {np.mean(y):.2f}")
+    print(f"x_stdev: {np.std(x):.2f}, y_stdev: {np.std(y):.2f}")
+    print(f"r = Correlation(x, y): {correlation(x, y):.3f}")
+
+    # Performance metrics
+    ahat, bhat = fit_least_squares(x, y)
+    yhat = predict(x, ahat, bhat)
+    print(f"theta_0: {ahat:.2f}, theta_1: {bhat:.2f}")
+    print(f"RMSE: {np.sqrt(compute_mse(y, yhat)):.3f}")
+
+    # visualization
+    fig, ax_resid = None, None
+    if visualize == RESID_SCATTER:
+        fig, axs = plt.subplots(1, 2, figsize=(8, 3))
+        axs[0].scatter(x, y)
+        axs[0].plot(x, yhat)
+        axs[0].set_title("LS fit")
+        ax_resid = axs[1]
+    elif visualize == RESID:
+        fig = plt.figure(figsize=(4, 3))
+        ax_resid = plt.gca()
+
+    if ax_resid is not None:
+        ax_resid.scatter(x, y - yhat, color="red")
+        ax_resid.plot([4, 14], [0, 0], color="black")
+        ax_resid.set_title("Residuals")
+
+    return fig
+```
+
+<details>
+<summary>Click to see the code</summary>
+
+```
+# Load in four different datasets: I, II, III, IV
+x = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5]
+y1 = [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]
+y2 = [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]
+y3 = [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]
+x4 = [8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8]
+y4 = [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89]
+
+anscombe = {
+    "I": pl.DataFrame({"x": x, "y": y1}),
+    "II": pl.DataFrame({"x": x, "y": y2}),
+    "III": pl.DataFrame({"x": x, "y": y3}),
+    "IV": pl.DataFrame({"x": x4, "y": y4}),
+}
+
+# Plot the scatter plot and line of best fit
+fig, axs = plt.subplots(2, 2, figsize=(10, 10))
+
+for i, dataset in enumerate(["I", "II", "III", "IV"]):
+    ans = anscombe[dataset]
+    x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
+    ahat, bhat = fit_least_squares(x, y)
+    yhat = predict(x, ahat, bhat)
+    axs[i // 2, i % 2].scatter(x, y, alpha=0.6, color="red")  # plot the x, y points
+    axs[i // 2, i % 2].plot(x, yhat)  # plot the line of best fit
+    axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
+    axs[i // 2, i % 2].set_ylabel(f"$y_{i+1}$")
+    axs[i // 2, i % 2].set_title(f"Dataset {dataset}")
+
+plt.show()
+```
+
+</details>
 
 ```python
 # Load in four different datasets: I, II, III, IV
@@ -757,14 +755,12 @@ r = Correlation(x, y): 0.816
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.119
 
-
 >>> Dataset II:
 x_mean : 9.00, y_mean : 7.50
 x_stdev: 3.16, y_stdev: 1.94
 r = Correlation(x, y): 0.816
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.119
-
 
 >>> Dataset III:
 x_mean : 9.00, y_mean : 7.50
@@ -773,7 +769,6 @@ r = Correlation(x, y): 0.816
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.118
 
-
 >>> Dataset IV:
 x_mean : 9.00, y_mean : 7.50
 x_stdev: 3.16, y_stdev: 1.94
@@ -781,33 +776,36 @@ r = Correlation(x, y): 0.817
 theta_0: 3.00, theta_1: 0.50
 RMSE: 1.118
 
-
 ```
 
 We may also wish to visualize the model's **residuals**, defined as the difference between the observed and predicted $y_i$ value ($e_i = y_i - \hat{y}_i$). This gives a high-level view of how "off" each prediction is from the true observed value. Recall that you explored this concept in [Data 8](https://inferentialthinking.com/chapters/15/5/Visual_Diagnostics.html?highlight=heteroscedasticity#detecting-heteroscedasticity): a good regression fit should display no clear pattern in its plot of residuals. The residual plots for Anscombe's quartet are displayed below. Note how only the first plot shows no clear pattern to the magnitude of residuals. This is an indication that SLR is not the best choice of model for the remaining three sets of points.
 
-`> **dropdown — Click to see the code**
-> ```
-> # Residual visualization
-> fig, axs = plt.subplots(2, 2, figsize=(10, 10))
->
-> for i, dataset in enumerate(["I", "II", "III", "IV"]):
->     ans = anscombe[dataset]
->     x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
->     ahat, bhat = fit_least_squares(x, y)
->     yhat = predict(x, ahat, bhat)
->     axs[i // 2, i % 2].scatter(
->         x, y - yhat, alpha=0.6, color="red"
->     )  # plot the x, y points
->     axs[i // 2, i % 2].plot(
->         x, np.zeros_like(x), color="black"
->     )  # plot the residual line
->     axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
->     axs[i // 2, i % 2].set_ylabel(f"$e_{i+1}$")
->     axs[i // 2, i % 2].set_title(f"Dataset {dataset} Residuals")
->
-> plt.show()
-````
+<details>
+<summary>Click to see the code</summary>
+
+```
+# Residual visualization
+fig, axs = plt.subplots(2, 2, figsize=(10, 10))
+
+for i, dataset in enumerate(["I", "II", "III", "IV"]):
+    ans = anscombe[dataset]
+    x, y = ans["x"].to_numpy(), ans["y"].to_numpy()
+    ahat, bhat = fit_least_squares(x, y)
+    yhat = predict(x, ahat, bhat)
+    axs[i // 2, i % 2].scatter(
+        x, y - yhat, alpha=0.6, color="red"
+    )  # plot the x, y points
+    axs[i // 2, i % 2].plot(
+        x, np.zeros_like(x), color="black"
+    )  # plot the residual line
+    axs[i // 2, i % 2].set_xlabel(f"$x_{i+1}$")
+    axs[i // 2, i % 2].set_ylabel(f"$e_{i+1}$")
+    axs[i // 2, i % 2].set_title(f"Dataset {dataset} Residuals")
+
+plt.show()
+```
+
+</details>
 
 ```python
 # Residual visualization
@@ -830,3 +828,6 @@ for i, dataset in enumerate(["I", "II", "III", "IV"]):
 
 plt.show()
 ```
+
+</details>
+

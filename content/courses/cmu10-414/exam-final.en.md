@@ -13,7 +13,7 @@ The final assessment is a timed quiz covering all 14 topic pages:
 
 1. Go through the summaries of the 14 topic pages; **recalculate each worked example** (backpropagation in a two-layer network, one round of Adam update, convolution size, attention matrix).
 2. Independently reproduce the problems in the 5 assignment packets on the site; the calculation problems in the assessment are of the same type as the assignment problems.
-3. Self-check common point-loss areas: whether the $\\epsilon$ in the Adam denominator is inside or outside the square root; which dimension LayerNorm and BatchNorm each operate along; why divide by $\\sqrt{d_k}$.
+3. Self-check common point-loss areas: whether the $\epsilon$ in the Adam denominator is inside or outside the square root; which dimension LayerNorm and BatchNorm each operate along; why divide by $\sqrt{d_k}$.
 
 ## Exam instructions
 

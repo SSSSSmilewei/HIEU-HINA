@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given a positive integer X. Find the largest perfect power that is at most X. Here, a perfect power is an integer that can be represented as b^p, where b is an integer not less than 1 and p is an integer not less than 2.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint the largest perfect power that is at most X.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n1\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n999\n\nOutput:\n961\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ X ≤ 1000\n* X is an integer.\n"
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "statementEn": "You are given a positive integer X. Find the largest perfect power that is at most X. Here, a perfect power is an integer that can be represented as b^p, where b is an integer not less than 1 and p is an integer not less than 2.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint the largest perfect power that is at most X.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n1\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n999\n\nOutput:\n961\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ X ≤ 1000\n* X is an integer.\n",
+  "rating": 800
 }

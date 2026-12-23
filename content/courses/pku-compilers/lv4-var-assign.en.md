@@ -62,7 +62,7 @@ fun @main(): i32 {
 }
 ```
 
-Although it "looks" very consistent with common sense. But you may still remember that in [Lv3.1](https://pku-minic.github.io/online-doc/#/lv3-expr/unary-exprs?id=ir-生成) we introduced that Koopa IR is **"single assignment"**, and all symbols can only be assigned once at definition. In the above program, however, `%0` is assigned twice, which is illegal.
+Although it "looks" very consistent with common sense. But you may still remember that in [Lv3.1](https://pku-minic.github.io/online-doc/#/lv3-expr/unary-exprs?id=ir-%E7%94%9F%E6%88%90) we introduced that Koopa IR is **"single assignment"**, and all symbols can only be assigned once at definition. In the above program, however, `%0` is assigned twice, which is illegal.
 
 To represent the definition, use, and assignment of variables, we must introduce three new instructions: `alloc`, `load`, and `store`:
 
@@ -188,11 +188,11 @@ The steps for generating code are as follows:
 1. Scan all instructions in the function and calculate the total amount of stack space that needs to be allocated $S$ (in bytes).
 2. Calculate the value of $S$ after aligning to 16, denoted as $S^\prime$.
 3. At the function entry, generate instructions to update the stack pointer, subtracting $S^\prime$ from the stack pointer. This process is called the function's [prologue](https://en.wikipedia.org/wiki/Function_prologue_and_epilogue#Prologue).
-    * You can use the `addi sp, sp, 立即数` instruction to implement this operation; this instruction adds an immediate to `sp`.
+    * You can use the `addi sp, sp, <imm>` instruction to implement this operation; this instruction adds an immediate to `sp`.
     * Note that the range of the immediate in the `addi` instruction is $[-2048, 2047]$, i.e., the range of a 12-bit signed integer. Once the immediate exceeds this range, you can only use `li` to load the immediate into a temporary register (such as `t0`), and then use the `add` instruction to update `sp`.
 4. Use the `lw` and `sw` instructions in RISC-V to implement `load` and `store`.
-    * `lw 寄存器1, 偏移量(寄存器2)` means adding the value of `寄存器2` and `偏移量` as a memory address, and then reading a 32-bit data from memory into `寄存器1`.
-    * `sw 寄存器1, 偏移量(寄存器2)` means adding the value of `寄存器2` and `偏移量` as a memory address, and storing the value in `寄存器1` into the 32-bit memory space corresponding to the memory address.
+    * `lw <reg1>, <offset>(<reg2>)` means adding the value of `<reg2>` and `<offset>` as a memory address, and then reading a 32-bit data from memory into `<reg1>`.
+    * `sw <reg1>, <offset>(<reg2>)` means adding the value of `<reg2>` and `<offset>` as a memory address, and storing the value in `<reg1>` into the 32-bit memory space corresponding to the memory address.
     * The range of the offset in `lw`/`sw` is the same as that of `addi`.
 5. For the return values of other instructions used in an instruction, such as `%1` and `%2` in `add %1, %2`, use the `lw` instruction to read data from the stack frame into a temporary register, and then calculate the result.
 6. For all instructions that have return values, such as `load` and `add`, after calculating the return value of the instruction, use the `sw` instruction to store the return value into the stack frame.

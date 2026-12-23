@@ -1,4 +1,4 @@
-# Lab 2: Key/Value Server (Official Local Lab)
+# Official Local Lab 2: Key/Value Server
 
 > This page follows the official MIT 6.5840 materials (© MIT), lightly edited. For internal study use only.
 

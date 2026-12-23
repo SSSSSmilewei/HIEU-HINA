@@ -565,6 +565,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "In some other world, today is the day before Christmas Eve.\n\nMr. Takaha is buying N items at a department store. The regular price of the $i-th$ $item (1 \\leq i \\leq N) is$ p_i $yen (the$ currency of $Japan)$.\n\nHe has a discount coupon, and can buy one item with the highest price for half the regular price. The remaining $N-1$ items cost their regular prices. What is the total amount he will pay?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\np_1\np_2\n:\np_N\n\n### Output\n\nPrint the total amount Mr. Takaha will pay.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n4980\n7980\n6980\n\nOutput:\n15950\n```\n\n**Example 2**\n\n```text\nInput:\n4\n4320\n4320\n4320\n4320\n\nOutput:\n15120\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq N \\leq 10$\n* $100 \\leq p_i \\leq 10000$\n* p_i is an even number.\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "In some other world, today is the day before Christmas Eve.\n\nMr. Takaha is buying N items at a department store. The regular price of the $i-th$ $item (1 \\leq i \\leq N) is$ p_i $yen (the$ currency of $Japan)$.\n\nHe has a discount coupon, and can buy one item with the highest price for half the regular price. The remaining $N-1$ items cost their regular prices. What is the total amount he will pay?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\np_1\np_2\n:\np_N\n\n### Output\n\nPrint the total amount Mr. Takaha will pay.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n4980\n7980\n6980\n\nOutput:\n15950\n```\n\n**Example 2**\n\n```text\nInput:\n4\n4320\n4320\n4320\n4320\n\nOutput:\n15120\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq N \\leq 10$\n* $100 \\leq p_i \\leq 10000$\n* p_i is an even number.\n",
+  "rating": 600
 }

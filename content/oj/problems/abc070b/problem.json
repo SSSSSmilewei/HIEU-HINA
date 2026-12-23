@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Alice and Bob are controlling a robot. They each have one switch that controls the robot.\nAlice started holding down her button A second after the $start-up$ of the robot, and released her button B second after the $start-up$.\nBob started holding down his button C second after the $start-up$, and released his button D second after the $start-up$.\nFor how many seconds both Alice and Bob were holding down their buttons?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C D\n\n### Output\n\nPrint the length of the $duration (in$ $seconds) in$ which both Alice and Bob were holding down their buttons.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0 75 25 100\n\nOutput:\n50\n```\n\n**Example 2**\n\n```text\nInput:\n0 33 66 99\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n10 90 20 80\n\nOutput:\n60\n```\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Alice and Bob are controlling a robot. They each have one switch that controls the robot.\nAlice started holding down her button A second after the $start-up$ of the robot, and released her button B second after the $start-up$.\nBob started holding down his button C second after the $start-up$, and released his button D second after the $start-up$.\nFor how many seconds both Alice and Bob were holding down their buttons?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C D\n\n### Output\n\nPrint the length of the $duration (in$ $seconds) in$ which both Alice and Bob were holding down their buttons.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0 75 25 100\n\nOutput:\n50\n```\n\n**Example 2**\n\n```text\nInput:\n0 33 66 99\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n10 90 20 80\n\nOutput:\n60\n```\n",
+  "rating": 600
 }

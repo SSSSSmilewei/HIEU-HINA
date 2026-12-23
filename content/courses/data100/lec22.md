@@ -9,7 +9,7 @@
 
 现在我们对建模过程有了深入理解，让我们扩展我们对可能建模任务的认识。
 
-## 分类
+## 分类（Classification）
 
 在接下来的两节课中，我们将解决**分类**任务。分类问题的目标是将数据分类为*类别*。与回归不同，在回归中我们预测了数值输出，分类涉及预测某种**分类变量**，或**响应**，$y$。分类任务的示例包括：
 
@@ -26,7 +26,7 @@
 
 在 Data 100 中，我们将主要处理**二元分类**，其中我们试图将数据分类为两个类别之一。
 
-### 建模过程
+### 建模流程
 
 为了构建分类模型，我们需要稍微修改建模工作流。回想一下，在回归中，我们：
 
@@ -45,21 +45,16 @@
 
 **回归：**
 
-> **image — images/reg.png**
-> :alt: Overview of regression: You start with an input of numeric features, apply a model (linear combination), and then get a numeric prediction as output.
-> :width: 750
+![Overview of regression: You start with an input of numeric features, apply a model (linear combination), and then get a numeric prediction as output.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/reg.png)
 
 **分类：**
 
-> **image — images/class.png**
-> :alt: Overview of classification: You start with an input of numeric features; apply a model (linear combination of the features, transformed by a non-linear sigmoid to obtain probabilities); apply a decision rule by comparing the probabilities with a threshold value; and then get a class as output.
-> :width:750
+![Overview of classification: You start with an input of numeric features; apply a model (linear combination of the features, transformed by a non-linear sigmoid to obtain probabilities); apply a decision rule by comparing the probabilities with a threshold value; and then get a class as output.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/class.png)
 
 这只是非常高层次的概述。我们将详细 walkthrough 这个过程，以澄清我们的意思。
 
 > **提示 — 术语**
->
-> 重要说明：尽管名称如此，逻辑回归用于*分类*任务，而不是回归任务。在 Data 100 中，我们始终将逻辑回归应用于分类数据的目标。
+> 需要注意的重要一点：尽管名字里有“回归”，逻辑回归（logistic regression）实际上用于*分类*任务，而非回归任务。在 Data 100 中，我们始终将逻辑回归应用于数据分类。
 
 ## 逻辑回归模型
 
@@ -67,20 +62,22 @@
 
 对于好奇的人来说，`"GOAL_DIFF"` 代表两个竞争球队之间成功投篮命中率的差异。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> ```python
-> import warnings
-> warnings.filterwarnings("ignore")
->
-> import polars as pl
-> import numpy as np
-> np.seterr(divide='ignore')
->
-> games = pl.read_csv("data/games").drop_nulls()
-> games.head()
+```python
+import warnings
+warnings.filterwarnings("ignore")
 
-````
+import polars as pl
+import numpy as np
+np.seterr(divide='ignore')
+
+games = pl.read_csv("data/games").drop_nulls()
+games.head()
+```
+
+</details>
 
 ```python
 import warnings
@@ -109,18 +106,21 @@ shape: (5, 6)
 └──────────┴───────────────────┴─────────────┴─────┴───────────┴─────┘
 ```
 
-Let's visualize the relationship between `"GOAL_DIFF"` and `"WON"` using the seaborn function `sns.stripplot`. A strip plot automatically introduces a small amount of random noise to **jitter** the data. Recall that all values in the `"WON"` column are either 1 (won) or 0 (lost) – if we were to directly plot them without jittering, we would see severe overplotting.
+让我们使用 seaborn 函数 `sns.stripplot` 来可视化 `"GOAL_DIFF"` 与 `"WON"` 之间的关系。条带图（strip plot）会自动引入少量随机噪声来对数据进行**抖动（jitter）**处理。回想一下，`"WON"` 列中的所有值不是 1（赢）就是 0（输）——如果我们不加抖动直接绘制它们，就会出现严重的点重叠（overplotting）问题。
 
-`> **dropdown — Click to see the code**
-> ```python
-> #| fig-alt: In the plot, the blob of blue datapoints is centered to the left of the blob of orange datapoints. There is a significant amount of overlap in x values between the two blobs.
-> import seaborn as sns
-> import matplotlib.pyplot as plt
->
-> sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
-> # By default, sns.stripplot plots 0, then 1. We invert the y axis to reverse this behavior
-> plt.gca().invert_yaxis();
-````
+<details>
+<summary>点击查看代码</summary>
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
+# By default, sns.stripplot plots 0, then 1. We invert the y axis to reverse this behavior
+plt.gca().invert_yaxis();
+```
+
+</details>
 
 ```python
 import seaborn as sns
@@ -135,21 +135,22 @@ plt.gca().invert_yaxis();
 
 我们之前使用的回归模型总是假设我们试图预测一个连续的目标变量。如果我们将线性回归模型应用于这个数据集，就会发生一些奇怪的事情。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> ```python
-> #| fig-alt: Now a linear regression has been overlaid on the plot.
-> import sklearn.linear_model as lm
->
-> X, Y = games[["GOAL_DIFF"]], games["WON"]
-> regression_model = lm.LinearRegression()
-> regression_model.fit(X, Y);
->
-> plt.plot(X.squeeze(), regression_model.predict(X), "k")
-> sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
-> plt.gca().invert_yaxis();
+```python
+import sklearn.linear_model as lm
 
-````
+X, Y = games[["GOAL_DIFF"]], games["WON"]
+regression_model = lm.LinearRegression()
+regression_model.fit(X, Y);
+
+plt.plot(X.squeeze(), regression_model.predict(X), "k")
+sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0.7)
+plt.gca().invert_yaxis();
+```
+
+</details>
 
 ```python
 import sklearn.linear_model as lm
@@ -163,15 +164,15 @@ sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", hue='WON', alpha=0
 plt.gca().invert_yaxis();
 ```
 
-The linear regression fit follows the data as closely as it can. However, this approach has a key flaw - the predicted output, $\hat{y}$, can be outside the range of possible classes (there are predictions above 1 and below 0). This means that the output can't always be interpreted — e.g., what does it mean to predict a class of -2.3?
+线性回归拟合会尽可能贴近数据。然而，这种方法有一个关键缺陷——预测输出 $\hat{y}$ 可能会超出可能类别的取值范围（存在大于 1 和小于 0 的预测值）。这意味着输出并不总是具有可解释性——例如，预测出类别为 -2.3 究竟是什么意思呢？
 
-Our usual linear regression framework won't work here. Instead, we'll need to get more creative.
+我们常规的线性回归框架在这里行不通了。相反，我们需要更有创意的做法。
 
-### Graph of Averages
+### 均值图（Graph of Averages）
 
-Back in [Data 8](https://inferentialthinking.com/chapters/08/1/Applying_a_Function_to_a_Column.html#example-prediction), you gradually built up to the concept of linear regression by using the **graph of averages**. Before you knew the mathematical underpinnings of the regression line, you took a more intuitive approach: you bucketed the $x$ data into bins of similar values, and then computed the average $y$ for all datapoints in the same bin. The result gave you the insight needed to derive the regression fit.
+回到 [Data 8](https://inferentialthinking.com/chapters/08/1/Applying_a_Function_to_a_Column.html#example-prediction)，当时你是通过**均值图（graph of averages）**逐步引出线性回归概念的。在了解回归直线的数学原理之前，你采用了一种更直观的方法：将 $x$ 数据按相近的值分箱，然后计算同一箱内所有数据点的 $y$ 均值。由此得到的结果为你推导回归拟合提供了关键思路。
 
-Let's take the same approach as we grapple with our new classification task. In the cell below, we (1) bucket the `"GOAL_DIFF"` data into bins of similar values and (2) compute the average `"WON"` value of all datapoints in each bin.
+在面对新的分类任务时，我们也采用同样的方法。在下面的代码单元中，我们（1）将 `"GOAL_DIFF"` 数据按相近的值分箱，（2）计算每个箱中所有数据点的 `"WON"` 均值。
 
 ```python
 # bucket the GOAL_DIFF data into 20 bins of equal width
@@ -193,77 +194,81 @@ plt.plot(win_rates_by_bin["bin"], win_rates_by_bin["WON"], c="tab:red")
 plt.gca().invert_yaxis();
 ```
 
-Interesting: our result is certainly not like the straight line produced by finding the graph of averages for a linear relationship. We can make two observations:
+有意思的是，这里得到的结果显然不像线性关系均值图那样是一条直线。我们可以观察到两点：
 
-* All predictions on our line are between 0 and 1
-* The predictions are **non-linear**, following a rough "S" shape
+* 曲线上的所有预测值都在 0 和 1 之间
+* 预测结果是**非线性的**，大致呈“S”形
 
-Let's think more about what we've just done.
+让我们进一步思考一下刚才做了什么。
 
-To find the average $y$ value for each bin, we computed:
+为了求得每个箱的 $y$ 均值，我们计算的是：
 
 $$\frac{1 \text{(\# Y = 1 in bin)} + 0 \text{(\# Y = 0 in bin)}}{\text{\# datapoints in bin}} = \frac{\text{\# Y = 1 in bin}}{\text{\# datapoints in bin}} = P(\text{Y = 1} | \text{bin})$$
 
-This is simply the probability of a datapoint in that bin belonging to Class 1! This aligns with our observation from earlier: all of our predictions lie between 0 and 1, just as we would expect for a probability.
+这其实就是该箱中某个数据点属于第 1 类的概率！这也与我们前面的观察一致：所有预测值都落在 0 和 1 之间，正如我们对概率的预期。
 
-Our graph of averages was really modeling the probability, $p$, that a datapoint belongs to Class 1, or essentially that $\text{Y = 1}$ for a particular value of $\text{x}$.
+我们的均值图实际上是在对数据点属于第 1 类的概率 $p$ 进行建模，也就是在给定某个 $\text{x}$ 值时 $\text{Y = 1}$ 的概率。
 
 $$ p = P(Y = 1 | \text{ x} )$$
 
-In logistic regression, we have a new modeling goal. We want to model the **probability that a particular datapoint belongs to Class 1** by approximating the S-shaped curve we plotted above. However, we've only learned about linear modeling techniques like Linear Regression and OLS.
+在逻辑回归中，我们有了一个新的建模目标：通过逼近上面画出的 S 形曲线，来对**特定数据点属于第 1 类的概率**进行建模。不过，此前我们只学过线性回归和 OLS（普通最小二乘法）等线性建模技术。
 
-### The Sigmoid Function
+### Sigmoid 函数
 
-Let's start by identifying an S-shaped function that maps ($-\infty$, $\infty$) inputs to (0,1) outputs—the **sigmoid ($\sigma$) function**. It is also known as the logistic function or the inverse logit function.
+我们先来找一个能将 ($-\infty$, $\infty$) 区间内的输入映射到 (0,1) 区间输出的 S 形函数——**sigmoid（$\sigma$）函数**。它也被称为逻辑函数（logistic function）或逆 logit 函数（inverse logit function）。
 
 $$\sigma(x) = \frac{1}{1+e^{-x}}$$
 
-> **image — images/sigmoid.png**
-> :alt: The signmoid curve
-> :width:400
+![The signmoid curve](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/sigmoid.png)
 
-As it turns out, the logistic regression model fits a sigmoid function to the data. We can also shift and scale the sigmoid function just as if we were transforming any other function to fit our data:
+事实证明，逻辑回归模型正是将数据拟合到一个 sigmoid 函数上。我们也可以像对其他函数进行变换来拟合数据那样，对 sigmoid 函数进行平移和缩放：
+
 $$\sigma(\theta_0+\theta x) = \frac{1}{1+e^{-(\theta_0+\theta_1x)}}$$
 
-Note that our input to the sigmoid function here looks exactly like simple linear regression! And just like in ordinary least squares, we're not limited to one input:
+请注意，这里传入 sigmoid 函数的输入看起来和简单线性回归一模一样！而且就像在普通最小二乘法中一样，我们也不局限于单个输入：
+
 $$P(Y=1 \mid x) = \sigma(\theta_0 + \theta_1 x_1 + \theta_2 x_2 ) = \frac{1}{1+e^{-(\theta_0 + \theta_1 x_1 + \theta_2 x_2)}}$$
 
-`> **dropdown — Click to see the code**
-> ```python
-> import plotly.graph_objects as go
->
-> # Plot a 3D sigmoid surface
-> x1 = np.linspace(-10, 10, 100)
-> x2 = np.linspace(-10, 10, 100)
-> X1, X2 = np.meshgrid(x1, x2)
-> y_values = 1/(1 + np.exp(-(X1 + X2)))
->
-> # Create a 3D surface plot for the sigmoid function
-> fig = go.Figure(data=[go.Surface(z=y_values, x=X1[0], y=X2[:, 0])])
->
-> # Update layout for better visualization
-> fig.update_layout(
->   title="Sigmoid with two inputs",
->   scene=dict(
->     xaxis_title="X1",
->     yaxis_title="X2",
->     zaxis_title="\u03C3(X1, X2)"
->   ),
->   width=800,
->   height=600
-> )
->
-> # Reduce tick label size
-> fig.update_layout(
->     scene=dict(
->         xaxis=dict(tickfont=dict(size=14)),
->         yaxis=dict(tickfont=dict(size=14)),
->         zaxis=dict(tickfont=dict(size=14))
->     )
-> )
->
-> fig.show()
-````
+<details>
+<summary>点击查看代码</summary>
+
+```python
+import plotly.graph_objects as go
+
+# Plot a 3D sigmoid surface
+x1 = np.linspace(-10, 10, 100)
+x2 = np.linspace(-10, 10, 100)
+X1, X2 = np.meshgrid(x1, x2)
+y_values = 1/(1 + np.exp(-(X1 + X2)))
+
+# Create a 3D surface plot for the sigmoid function
+fig = go.Figure(data=[go.Surface(z=y_values, x=X1[0], y=X2[:, 0])])
+
+# Update layout for better visualization
+fig.update_layout(
+  title="Sigmoid with two inputs",
+  scene=dict(
+    xaxis_title="X1",
+    yaxis_title="X2",
+    zaxis_title="\u03C3(X1, X2)"
+  ),
+  width=800,
+  height=600
+)
+
+# Reduce tick label size
+fig.update_layout(
+    scene=dict(
+        xaxis=dict(tickfont=dict(size=14)),
+        yaxis=dict(tickfont=dict(size=14)),
+        zaxis=dict(tickfont=dict(size=14))
+    )
+)
+
+fig.show()
+```
+
+</details>
 
 ```python
 import plotly.graph_objects as go
@@ -303,24 +308,25 @@ fig.show()
 
 下面，我们对我们的数据拟合了一个逻辑回归模型。现在您不需要担心“幕后”发生了什么。只需注意逻辑回归模型与我们平均值图的相似性。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> ```python
-> #| fig-alt: The graph of averages curve is extremely similar to the logistic regression model.
-> # We'll discuss the `LogisticRegression` class next time
-> xs = np.linspace(-0.3, 0.3)
->
-> logistic_model = lm.LogisticRegression(C=20)
-> logistic_model.fit(X, Y);
-> predicted_prob = logistic_model.predict_proba(xs[:, np.newaxis])[:, 1]
->
-> sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", alpha=0.5, hue="WON", legend=False)
-> plt.plot(xs, predicted_prob, c="k", lw=3, label="Logistic regression model")
-> plt.plot(win_rates_by_bin.index, win_rates_by_bin, lw=2, c="tab:red", label="Graph of averages")
-> plt.legend(loc="upper left")
-> plt.gca().invert_yaxis();
+```python
+# We'll discuss the `LogisticRegression` class next time
+xs = np.linspace(-0.3, 0.3)
 
-````
+logistic_model = lm.LogisticRegression(C=20)
+logistic_model.fit(X, Y);
+predicted_prob = logistic_model.predict_proba(xs[:, np.newaxis])[:, 1]
+
+sns.stripplot(data=games, x="GOAL_DIFF", y="WON", orient="h", alpha=0.5, hue="WON", legend=False)
+plt.plot(xs, predicted_prob, c="k", lw=3, label="Logistic regression model")
+plt.plot(win_rates_by_bin.index, win_rates_by_bin, lw=2, c="tab:red", label="Graph of averages")
+plt.legend(loc="upper left")
+plt.gca().invert_yaxis();
+```
+
+</details>
 
 ```python
 # We'll discuss the `LogisticRegression` class next time
@@ -337,84 +343,94 @@ plt.legend(loc="upper left")
 plt.gca().invert_yaxis();
 ```
 
-### Formalizing the Logistic Regression Model
-Let's now generalize our model to multiple inputs rather than just one or two inputs. The probability of a datapoint belonging to Class 1 is:
+### 逻辑回归模型的形式化定义
+
+现在我们将模型推广到多个输入，而不仅仅是一个或两个输入。一个数据点属于第 1 类的概率为：
 
 $$
 P(Y=1|X) = \frac{1}{1+e^{-x^T \theta}}  = \frac{1}{1+e^{-(\theta_0 + \theta_1 x_1 + \theta_2 x_2 + \ldots + \theta_p x_p)}}
 $$
 
-To predict a probability using the logistic regression model, we:
+为了使用逻辑回归模型预测概率，我们需要：
 
-1. Compute a linear combination of the features, $x^{\top}\theta$
-2. Apply the sigmoid activation function, $\sigma(x^{\top} \theta)$.
+1. 计算特征的线性组合 $x^{\top}\theta$
+2. 应用 sigmoid 激活函数 $\sigma(x^{\top} \theta)$。
 
-Our main takeaway from this section is that we can:
+本节的核心要点是，我们可以：
 
-* Model the **probability $P(Y = 1 | x)$** using a **sigmoid transformation** of a **linear model**
+* 使用**线性模型**的 **sigmoid 变换**来对**概率 $P(Y = 1 | x)$** 进行建模
 
-Indeed, the estimated probability that the response is 1 given the features $x$, is equal to the logistic function $\sigma()$ at the value $x^{\top}\theta$:
+事实上，在给定特征 $x$ 的条件下响应变量为 1 的估计概率，等于逻辑函数 $\sigma()$ 在 $x^{\top}\theta$ 处的取值：
 
-\begin{align}
+$$
+\begin{aligned}
 \hat{P}_{\theta}(Y = 1 | x) = \frac{1}{1 + e^{-x^{\top}\theta}}
-\end{align}
+\end{aligned}
+$$
 
-More commonly, the logistic regression model is written as:
+更常见地，逻辑回归模型写作：
 
-\begin{align}
+$$
+\begin{aligned}
 \hat{P}_{\theta}(Y = 1 | x) = \sigma(x^{\top}\theta)
-\end{align}
+\end{aligned}
+$$
 
-
-> **tip — Example Calculation**
-> Suppose we want to predict the probability that a team wins a game, given `"GOAL_DIFF"` (first feature) and the **number of free throws** (second feature). Let's say we fit a logistic regression model (with no intercept) using the training data and estimate the optimal parameters. Now we want to predict the probability that a new team with a `"GOAL_DIFF"` of 15 and 1 free throw per game will win their game.
+> **提示 — 计算示例**
+> 假设我们想根据 `"GOAL_DIFF"`（第一个特征）和**罚球次数**（第二个特征）来预测某支球队赢得比赛的概率。假设我们已经使用训练数据拟合了一个（不含截距项的）逻辑回归模型，并估计出了最优参数。现在，我们想预测一支场均 `"GOAL_DIFF"` 为 15、罚球次数为 1 的新球队获胜的概率。
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \hat{\theta}^{\top} &= \begin{matrix}[0.1 & -0.5]\end{matrix}
 > \\x^{\top} &= \begin{matrix}[15 & 1]\end{matrix}
-> \end{align}
+> \end{aligned}
+> $$
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > \hat{P}_{\hat{\theta}}(Y = 1 | x) = \sigma(x^{\top}\hat{\theta}) = \sigma(0.1 \cdot 15 + (-0.5) \cdot 1) = \sigma(1) = \frac{1}{1+e^{-1}} \approx 0.7311
-> \end{align}
+> \end{aligned}
+> $$
 >
-> We see that the response is more likely to be 1 than 0, indicating that a reasonable prediction is $\hat{y} = 1$. We'll dive deeper into this later.
+> 可以看到，响应变量取 1 的可能性大于取 0 的可能性，这表明合理的预测类别是 $\hat{y} = 1$。我们将在后面深入探讨这一点。
 
-> **tip — Properties of the Logistic Model**
-> Consider a logistic regression model with one feature and an intercept term:
+> **提示 — 逻辑回归模型的性质**
+> 考虑一个含有一个特征和截距项的逻辑回归模型：
 >
-> \begin{align}
+> $$
+> \begin{aligned}
 > p = P(Y = 1 | x) = \frac{1}{1+e^{-(\theta_0 + \theta_1 x)}}
-> \end{align}
+> \end{aligned}
+> $$
 >
-> Properties:
+> 性质：
 >
-> * $\theta_0$ controls the position of the curve along the horizontal axis
-> * The magnitude of $\theta_1$ controls the "steepness" of the sigmoid
-> * The sign of $\theta_1$ controls the orientation of the curve
+> * $\theta_0$ 控制曲线沿水平轴的位置
+> * $\theta_1$ 的大小控制 sigmoid 曲线的“陡峭程度”
+> * $\theta_1$ 的符号控制曲线的朝向
 
-With our logistic regression model formalized, we have 2 natural questions about the parameters that follow:
+形式化定义了逻辑回归模型之后，关于参数自然会引出两个问题：
 
-1. How do we **interpret** the $\theta$'s?
-2. How do we **estimate** the $\theta$'s?
+1. 我们如何**解释** $\theta$？
+2. 我们如何**估计** $\theta$？
 
-We'll dive deep into answering the first question in the next section, and answer the second question in the next lecture.
+我们将在下一节深入回答第一个问题，并在下一讲回答第二个问题。
 
-## Log-Odds and Linearity
+## 对数几率与线性性
 
-### Interpreting Logistic Regression Coefficients
+### 解释逻辑回归系数
 
-Let's focus on the simple logistic regression model with just one input:
+让我们先专注于只有一个输入的简单逻辑回归模型：
 
 $$
 P(Y=1|x) = \frac{1}{1+e^{-(\theta_0+\theta_1x)}}
 $$
 
-Recall that in simple linear regression ($y = \theta_0 + \theta_1 x$), we interpret $\theta_1$ as the change in $y$ for a one-unit increase in $x$.
-However, in logistic regression, the change in the predicted outcome is not constant for every one-unit increase in $x$ since the sigmoid function is non-linear (not a straight line). To make interpretation a little easier, we can isolate the linear combination $\theta_0 + \theta_1$ using some algebra:
+回忆一下，在简单线性回归（$y = \theta_0 + \theta_1 x$）中，我们将 $\theta_1$ 解释为 $x$ 每增加一个单位时 $y$ 的变化量。
+然而，在逻辑回归中，由于 sigmoid 函数是非线性的（不是一条直线），$x$ 每增加一个单位所引起的预测结果变化并不是恒定的。为了让解释稍微容易一些，我们可以通过代数变形把线性组合 $\theta_0 + \theta_1$ 分离出来：
 
 $$
-\begin{align*}
+\begin{aligned}
 P(Y=1 \mid x) \quad &= \quad \frac{1}{1+e^{-(\theta_0 + \theta_1 x)}} \\
 \\
 1+e^{-(\theta_0 + \theta_1 x)} \quad &= \quad \frac{1}{P(Y=1 \mid x)} \\
@@ -426,40 +442,38 @@ e^{-(\theta_0 + \theta_1 x)} \quad &= \quad \frac{1 - P(Y=1 \mid x)}{P(Y=1 \mid 
 e^{\theta_0 + \theta_1 x} \quad &= \quad \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \\
 \\
 \theta_0 + \theta_1 x \quad &= \quad \log \left( \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \right) 
-\end{align*}
+\end{aligned}
 $$
 
-We have just derived that as $x$ increases by one, $\log \left( \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \right)$ increases by $\theta_1$. Does this really have a meaningful interpretation?
+我们刚刚推导出，当 $x$ 增加 1 时，$\log \left( \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \right)$ 会增加 $\theta_1$。这真的具有实际可解释的意义吗？
 
-To help with our interpretation, consider the expression: "Cal has 10 to 1 odds of winning the game." These $10:1$ odds means that $P(\text{Cal wins}) = 10 \cdot P(\text{Cal loses})$. The **odds** is defined as the probability of a datapoint Y belonging to Class 1 divided by the probability of it belonging to Class 0. 
+为了帮助理解，请看这样一种表达：“加州大学伯克利分校（Cal）赢得这场比赛的赔率（odds）是 10 比 1。”这里的 $10:1$ 赔率意味着 $P(\text{Cal wins}) = 10 \cdot P(\text{Cal loses})$。**几率（odds）**定义为数据点 Y 属于第 1 类的概率除以它属于第 0 类的概率。
 
 $$
 \text{odds} = \frac{P(Y=1|x)}{P(Y=0|x)} = \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)}
 $$
 
-Great! Now we have a much more meaningful interpretation of the logistic regression coefficients as **log-odds**:
+太好了！现在我们对逻辑回归系数有了一个更有意义的解释——**对数几率（log-odds）**：
 
-- For every one-unit increase in $x$, $\text{log}(\text{Odds}(Y=1|x))$ increases by $\theta_1$.
+- $x$ 每增加一个单位，$\text{log}(\text{Odds}(Y=1|x))$ 增加 $\theta_1$。
 
-### Linearity
+### 线性性
 
-To summarize, probability is a **non-linear** function of the features because $P(Y=1|x) =\sigma(x^{\top}\theta)$ applies a non-linear sigmoid transformation to $x^{\top}\theta$. However, we have just found that the log-odds are a **linear** function with respect to the $\theta$'s. Namely, $\text{log}(\text{Odds}(Y=1|x)) = x^{\top}\theta$. Indeed, this means there is linearity in the logistic regression model! This linearity in the log-odds leads to a linear decision boundary between Class 0 and Class 1, which we will explore more in the next section.
+总结一下，概率是特征的**非线性**函数，因为 $P(Y=1|x) =\sigma(x^{\top}\theta)$ 对 $x^{\top}\theta$ 施加了非线性的 sigmoid 变换。然而，我们刚刚发现，对数几率关于参数 $\theta$ 是一个**线性**函数，即 $\text{log}(\text{Odds}(Y=1|x)) = x^{\top}\theta$。确实，这意味着逻辑回归模型中存在线性性！对数几率中的这种线性性带来了第 0 类和第 1 类之间的线性决策边界，我们将在下一节对此展开更多探讨。
 
-## Decision Boundaries
-In logistic regression, we model the *probability* that a datapoint belongs to Class 1. 
+## 决策边界
 
-> **image — images/log_reg_summary.png**
-> :alt: Overview of classification which takes in numeric features and ultimately outputs a class.
-> :width: 800
+在逻辑回归中，我们对数据点属于第 1 类的*概率*进行建模。
 
-In this lecture, we developed the logistic regression model to predict that probability, but the model itself does not classify whether a prediction is Class 0 or Class 1.
+![Overview of classification which takes in numeric features and ultimately outputs a class.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/log_reg_summary.png)
 
+在本讲中，我们构建了逻辑回归模型来预测该概率，但模型本身并不会判定预测结果究竟归属于第 0 类还是第 1 类。
 
 $$
 p = \hat{P}_\theta(Y=1 | x) = \frac{1}{1 + e^{-x^{\top}\theta}}
 $$
 
-A **decision rule** tells us how to convert model outputs into classifications. We commonly make decision rules by specifying a **threshold**, $T$. If the predicted probability is greater than or equal to $T$, predict Class 1. Otherwise, predict Class 0. 
+**决策规则（decision rule）**告诉我们如何将模型输出转化为分类结果。我们通常通过指定一个**阈值（threshold）** $T$ 来制定决策规则：如果预测概率大于或等于 $T$，则预测为第 1 类；否则，预测为第 0 类。
 
 $$
 \hat y = \text{classify}(x) = \begin{cases}
@@ -467,68 +481,61 @@ $$
         0, & p < T
     \end{cases}
 $$
-    
-The threshold is often set to $T = 0.5$, but *not always*. We'll discuss why we might want to use other thresholds  $T \neq 0.5$ later in this lecture and the next.
 
-Using our decision rule, we can define a **decision boundary** as the “line” that splits the data into classes based on its features. For logistic regression, since we are working in $p$ dimensions, the decision boundary is a **hyperplane**—a linear combination of the features in $p$-dimensions—and we can recover it from the log-odds. 
+阈值通常设为 $T = 0.5$，但*并不总是如此*。我们将在本讲后面和下一讲讨论为什么有时需要使用其他阈值 $T \neq 0.5$。
 
-For instance, suppose we decide to classify all new data points with $P(Y=1|x) \geq 0.5$ as Class 1, and all points with $P(Y=1|x) < 0.5$ as Class 0. In other words, we choose 0.5 as our chosen probability threshold. We can calculate our log-odds as follows:
+利用决策规则，我们可以将**决策边界（decision boundary）**定义为根据特征将数据划分为不同类别的“分界线”。对于逻辑回归，由于我们是在 $p$ 维空间中工作，决策边界是一个**超平面（hyperplane）**——即 $p$ 维空间中特征的线性组合——并且我们可以从对数几率中恢复出这个超平面。
+
+例如，假设我们决定将所有满足 $P(Y=1|x) \geq 0.5$ 的新数据点分类为第 1 类，将所有满足 $P(Y=1|x) < 0.5$ 的点分类为第 0 类。换句话说，我们选择 0.5 作为概率阈值。我们可以按如下方式计算对数几率：
 
 $$
 \text{log}(\text{Odds}(Y=1|x))=\log \left( \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} \right) = \log\left(\frac{0.5}{1 - 0.5}\right) = \log(1) = 0
 $$
 
-This is the same as labeling all points with $\text{log}(\text{Odds}(Y=1|x)) \geq 0$  as Class 1, and all points with $\text{log}(\text{Odds}(Y=1|x)) < 0$ as Class 0. Since $\text{log}(\text{Odds}(Y=1|x)) = x^{\top}\theta$, we have just found that
+这等价于将所有满足 $\text{log}(\text{Odds}(Y=1|x)) \geq 0$ 的点标记为第 1 类，将所有满足 $\text{log}(\text{Odds}(Y=1|x)) < 0$ 的点标记为第 0 类。由于 $\text{log}(\text{Odds}(Y=1|x)) = x^{\top}\theta$，我们刚刚发现
 
 $$
 \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \ldots + \theta_p x_p = 0
 $$
 
-is our **linear decision boundary** for classification given a threshold of 0.5.
+就是我们在阈值为 0.5 时用于分类的**线性决策边界**。
 
-For a model with 2 features, the decision boundary is a line in terms of its features. To make it easier to visualize, we've included an example of a 1-dimensional and a 2-dimensional decision boundary below. Notice how the decision boundary predicted by our logistic regression model perfectly separates the points into two classes. Here the color is the *predicted* class, rather than the true class.
+对于只有 2 个特征的模型，决策边界就是特征空间中的一条直线。为了便于直观理解，我们在下面给出了一个 1 维和一个 2 维决策边界的示例。注意观察逻辑回归模型预测出的决策边界是如何将点完美划分成两类的。这里的颜色表示的是*预测*类别，而不是真实类别。
 
-> **image — images/decision_boundary.png**
-> :alt: Illustration of how to use the decision boundary in 1D and 2D.
-> :width: 800
+![Illustration of how to use the decision boundary in 1D and 2D.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/decision_boundary.png)
 
-In real life, however, that is often not the case, and we often see some overlap between points of different classes across the decision boundary. The *true* classes of the 2D data are shown below: 
+然而，在现实生活中往往并非如此，我们经常会看到不同类别的点在决策边界两侧出现重叠。2D 数据的*真实*类别如下所示：
 
-> **image — images/decision_boundary_true.png**
-> :alt: A decision boundary is shown in addition to all the true values of the datapoints. Some datapoints are not correctly classified by the decision boundary.
-> :width: 400
+![A decision boundary is shown in addition to all the true values of the datapoints. Some datapoints are not correctly classified by the decision boundary.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/decision_boundary_true.png)
 
-As you can see, the decision boundary predicted by our logistic regression does not perfectly separate the two classes. There's a “muddled” region near the decision boundary where our classifier predicts the wrong class. What would the data have to look like for the classifier to make perfect predictions?
+可以看到，我们的逻辑回归预测出的决策边界并不能完美分开这两类。在决策边界附近存在一个“混杂”区域，分类器在那里会预测出错误的类别。数据需要满足什么条件，分类器才能做出完全准确的预测呢？
 
+## 总结：使用逻辑回归进行预测
 
-## Summary: Making Predictions With Logistic Regression
+现在，我们可以把以上所有内容整合成逻辑回归的完整预测流程：
 
-Now, we can put this all together into a prediction pipeline for logistic regression:
+![Pipeline diagram for Logistic Regression. You start with a feature vector and a coefficient vector; then, you take their inner product, which corresponds to log-odds; then, you apply the sigmoid function to the inner product, in order to obtain a predicted probability; and finally, you apply your decision rule. Full explanation below.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_1/images/log_reg_pipeline.png)
 
-> **image — images/log_reg_pipeline.png**
-> :alt: Pipeline diagram for Logistic Regression. You start with a feature vector and a coefficient vector; then, you take their inner product, which corresponds to log-odds; then, you apply the sigmoid function to the inner product, in order to obtain a predicted probability; and finally, you apply your decision rule. Full explanation below.
-> :width: 800
+1. 我们首先有一个包含特征 $x_1, \cdots, x_p$ 的向量 $x$ 和一个包含系数 $\theta_0, \theta_1, \cdots, \theta_p$ 的向量 $\theta$
  
-1. We start with a vector $x$ containing our features $x_1, \cdots, x_p$ and a vector $\theta$ containing our coefficients $\theta_0, \theta_1, \cdots, \theta_p$
+2. 接着，我们计算这两个向量的内积 $x^T\theta$（在 $x$ 的开头插入一个 $1$ 以对应偏置项）。
  
-2. We then take the inner product of these two vectors, $x^T\theta$ (inserting a $1$ into the beginning of $x$ for the bias term).
+    * 该内积对应“对数几率”，即 log$\left(\frac{P(Y = 1 \mid X)}{P(Y = 0 \mid X)}\right)$。对数几率关于 $X$ 是线性的。
  
-    * This inner product corresponds to the "log-odds", log$\left(\frac{P(Y = 1 \mid X)}{P(Y = 0 \mid X)}\right)$. The log-odds are linear in $X$.
+    * 对数几率的取值范围是 $(-\infty, \infty)$。
  
-    * The range for the log-odds is $(-\infty, \infty)$.
+    * **系数与模型的解释正是在这一步进行的。** 例如，“如果 $x_3$ 增加 $7$，那么预测的对数几率将增加 $7\theta_3$。”
  
-    * **This is where coefficient/model interpretation happens.** E.g., "If $x_3$ increases by $7$, then the predicted log-odds increases by $7\theta_3$."
+3. 我们将 sigmoid 函数 $\sigma(z) = \frac{1}{1 + e^{-z}}$ 应用于内积 $x^T\theta$。
  
-3. We apply the sigmoid function, $\sigma(z) = \frac{1}{1 + e^{-z}}$, to the inner product $x^T\theta$.
- 
-    * This function outputs predicted probabilities that the class is $1$, given the data $X$.
+    * 该函数输出在给定数据 $X$ 的条件下类别为 $1$ 的预测概率。
     
-    * The above probability can be written as $P(Y=1 \mid X)$.
+    * 上述概率可以写作 $P(Y=1 \mid X)$。
  
-    * This function converts log-odds inputs in $(-\infty, \infty)$ to probability outputs in $(0, 1)$.
+    * 该函数将 $(-\infty, \infty)$ 范围内的对数几率输入转换为 $(0, 1)$ 范围内的概率输出。
  
-4. We then apply a decision rule to our predicted probabilities, comparing them against some threshold.
+4. 然后，我们对预测概率应用决策规则，将其与某个阈值进行比较。
  
-    * This gives us binary outputs (0 or 1), representing predicted classes for the observations.
+    * 这会给出二元输出（0 或 1），即观测样本的预测类别。
 
-This process takes us all the way from our input data (feature values) and model weights (coefficients), to output binary classifications (predicted 0 or 1 labels).
+这一流程带领我们从输入数据（特征值）和模型权重（系数）出发，一路得到最终的二分类结果（预测的 0 或 1 标签）。

@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Square1001 has seen an electric bulletin board displaying the integer 1. He can perform the following operations A and B to change this value:\n\n* Operation A: The displayed value is doubled.\n* Operation B: The displayed value increases by K.\n\nSquare1001 needs to perform these operations N times in total. Find the minimum possible value displayed in the board after N operations.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nK\n\n### Output\n\nPrint the minimum possible value displayed in the board after N operations.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n3\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n10\n10\n\nOutput:\n76\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N$, $K \\leq 10$\n* All input values are integers.\n"
+  "tags": [
+    "greedy",
+    "implementation"
+  ],
+  "statementEn": "Square1001 has seen an electric bulletin board displaying the integer 1. He can perform the following operations A and B to change this value:\n\n* Operation A: The displayed value is doubled.\n* Operation B: The displayed value increases by K.\n\nSquare1001 needs to perform these operations N times in total. Find the minimum possible value displayed in the board after N operations.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nK\n\n### Output\n\nPrint the minimum possible value displayed in the board after N operations.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n3\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n10\n10\n\nOutput:\n76\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N$, $K \\leq 10$\n* All input values are integers.\n",
+  "rating": 600
 }

@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given a string S of length N consisting of lowercase English letters. We will cut this string at one position into two strings X and Y. Here, we would like to maximize the number of different letters contained in both X and Y. Find the largest possible number of different letters contained in both X and Y when we cut the string at the optimal position.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nS\n\n### Output\n\nPrint the largest possible number of different letters contained in both X and Y.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6\naabbca\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n10\naaaaaaaaaa\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n45\ntgxgdqkyjzhyputjjtllptdfxocrylqfqjynmfbfucbir\n\nOutput:\n9\n```\n\n### Note\n\n* $2 \\leq N \\leq 100$\n* |S| = N\n* S consists of lowercase English letters.\n"
+  "tags": [
+    "brute force",
+    "strings"
+  ],
+  "statementEn": "You are given a string S of length N consisting of lowercase English letters. We will cut this string at one position into two strings X and Y. Here, we would like to maximize the number of different letters contained in both X and Y. Find the largest possible number of different letters contained in both X and Y when we cut the string at the optimal position.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nS\n\n### Output\n\nPrint the largest possible number of different letters contained in both X and Y.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n6\naabbca\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n10\naaaaaaaaaa\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n45\ntgxgdqkyjzhyputjjtllptdfxocrylqfqjynmfbfucbir\n\nOutput:\n9\n```\n\n### Note\n\n* $2 \\leq N \\leq 100$\n* |S| = N\n* S consists of lowercase English letters.\n",
+  "rating": 800
 }

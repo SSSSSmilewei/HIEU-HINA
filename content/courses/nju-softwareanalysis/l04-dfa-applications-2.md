@@ -121,10 +121,10 @@ B4 → exit        （return）
 
 ```text
 IN[entry] = ∅
-OUT[除 entry 外所有结点] = ⊤（全集）
-while (存在某个 IN 或 OUT 发生变化) {
-    按任意顺序遍历语句 s：
-        IN[s]  = 所有前驱 p 的 OUT[p] 之交
+OUT[all nodes except entry] = ⊤ (universal set)
+while (any IN or OUT changes) {
+    for each statement s in arbitrary order:
+        IN[s]  = ∩_{p ∈ pred(s)} OUT[p]
         OUT[s] = gen[s] ∪ (IN[s] − kill[s])
 }
 ```
@@ -180,18 +180,18 @@ while (存在某个 IN 或 OUT 发生变化) {
 把骨架本身写下来，就是贯穿全课的迭代算法模板：
 
 ```text
-输入：CFG；每条语句 s 的（gen、kill）或（use、def）
-输出：每个程序点的 IN 与 OUT
+Input: CFG; (gen, kill) or (use, def) for each statement s
+Output: IN and OUT at every program point
 
-1  设置边界值：前向分析给 OUT[entry]，后向分析给 IN[exit]
-2  初始化：may 分析（∪）把非边界结点全初始化为 ∅
-            must 分析（∩）把非边界结点全初始化为 ⊤（全集）
-3  while (本轮中存在任一 IN 或 OUT 发生变化) {
-4      按任意顺序遍历每个非边界结点 s {
-5          前向：IN[s]  = 前驱们 OUT 的 ⊕ 汇合
-6                OUT[s] = gen[s] ∪ (IN[s] − kill[s])
-7          后向：OUT[s] = 后继们 IN 的 ⊕ 汇合
-8                IN[s]  = use[s] ∪ (OUT[s] − def[s])
+1  Set boundary value: OUT[entry] for forward, IN[exit] for backward
+2  Initialize: may analysis (∪) sets all non-boundary nodes to ∅
+               must analysis (∩) sets all non-boundary nodes to ⊤ (universal set)
+3  while (any IN or OUT changed in this round) {
+4      for each non-boundary node s in arbitrary order {
+5          forward:  IN[s]  = ⊕_{p ∈ pred(s)} OUT[p]
+6                    OUT[s] = gen[s] ∪ (IN[s] − kill[s])
+7          backward: OUT[s] = ⊕_{succ ∈ succ(s)} IN[succ]
+8                    IN[s]  = use[s] ∪ (OUT[s] − def[s])
 9      }
 10 }
 ```

@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "A string of length 6 consisting of lowercase English letters is said to be $coffee-like$ if and only if its $3-rd$ and $4-th$ characters are equal and its $5-th$ and $6-th$ characters are also equal.\nGiven a string S, determine whether it is $coffee-like$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S is $coffee-like$, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nsippuu\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\niphone\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\ncoffee\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* S is a string of length 6 consisting of lowercase English letters.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "A string of length 6 consisting of lowercase English letters is said to be $coffee-like$ if and only if its $3-rd$ and $4-th$ characters are equal and its $5-th$ and $6-th$ characters are also equal.\nGiven a string S, determine whether it is $coffee-like$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S is $coffee-like$, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nsippuu\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\niphone\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\ncoffee\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* S is a string of length 6 consisting of lowercase English letters.\n",
+  "rating": 500
 }

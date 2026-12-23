@@ -66,11 +66,11 @@ The theoretical conclusion holds under the idealization that "the inner problem 
 
 **Saturated and non-saturated losses.** In the original minimax objective, the generator must minimize $\mathbb{E}_z[\log(1 - D(G(z)))]$, which is called the **saturated loss**. The problem arises in early training: $G$ is very poor, $D$ easily distinguishes real from fake, $D(G(z)) \approx 0$, and at this point the derivative of this objective with respect to the discriminator score $t$ ($D = \sigma(t)$) is
 
-$$\frac{\partial}{\partial t}\log\big(1 - \sigma(t)\big) = -\sigma(t) \;\to\; 0 \quad (t \text{ 很负时}),$$
+$$\frac{\partial}{\partial t}\log\big(1 - \sigma(t)\big) = -\sigma(t) \;\to\; 0 \quad (t \ll 0),$$
 
 **Vanishing gradient**—the generator stands on an extremely flat slope with no way down. Goodfellow's fix: replace the generator loss with the **non-saturating** version $\mathbb{E}_z[-\log D(G(z))]$. Under the optimal discriminator, the two have the same optimal solution and descent direction, but their gradient behavior is worlds apart:
 
-$$\frac{\partial}{\partial t}\big({-\log\sigma(t)}\big) = -\big(1 - \sigma(t)\big) \;\to\; -1 \quad (t \text{ 很负时}),$$
+$$\frac{\partial}{\partial t}\big({-\log\sigma(t)}\big) = -\big(1 - \sigma(t)\big) \;\to\; -1 \quad (t \ll 0),$$
 
 The more confident the discriminator is that "this is fake," the larger and healthier the gradient backpropagated to the generator. Almost all implementations today use the non-saturating form.
 

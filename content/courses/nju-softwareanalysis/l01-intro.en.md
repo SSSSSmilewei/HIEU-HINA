@@ -106,9 +106,9 @@ In the comparison table in the previous section, the four characters “approxim
 
 Thus, a natural follow-up question is: taking a step back, can we first build a “perfect” analyzer and then accept that it does not terminate on some programs? To make “perfect” clear, two definitions are needed. Let $P$ be the program being analyzed, $\mathrm{Real}(P)$ be the set of true behaviors of $P$, and $\mathrm{Reported}(P)$ be the set of behaviors reported by the analyzer:
 
-$$	ext{sound（可靠）: } \mathrm{Real}(P) \subseteq \mathrm{Reported}(P)$$
+$$\text{sound (no false negatives): } \mathrm{Real}(P) \subseteq \mathrm{Reported}(P)$$
 
-$$	ext{complete（完备）: } \mathrm{Reported}(P) \subseteq \mathrm{Real}(P)$$
+$$\text{complete (no false positives): } \mathrm{Reported}(P) \subseteq \mathrm{Real}(P)$$
 
 sound requires all real behaviors to fall within the reported scope—better to over-report than to miss; complete requires all reported behaviors to be real—better to omit than to over-report. When both hold simultaneously, $\mathrm{Reported}(P) = \mathrm{Real}(P)$, the analyzer is exactly equal to the program itself, so using it to decide any nontrivial property constitutes a decision algorithm, directly contradicting Rice's theorem. Therefore, an analysis that is both sound and complete does not exist; and if the analyzer is further allowed not to guarantee termination, then there is no point in discussing it at all.
 
@@ -116,7 +116,7 @@ Restated in security-audit jargon: an analysis that is only sound produces **fal
 
 This yields the most important conclusion of the entire course, worth remembering verbatim:
 
-$$	ext{静态分析 } = 	ext{ 折中（trade-off）：在保证 soundness 的前提下，尽可能追求精度（precision）与效率（speed）}$$
+$$\text{Static Analysis} = \text{trade-off: pursue precision and speed while ensuring soundness}$$
 
 For optimization-type applications, the direction of compromise is “better to do less”; for detection-type applications, the direction of compromise is “better to over-report.” Both abandon completeness to preserve soundness; only the question of “what to report” differs.
 

@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Snuke has decided to construct a string that starts with `A` and ends with `Z`, by taking out a substring of a string $s (that$ is, a consecutive part of $s)$.\n\nFind the greatest length of the string Snuke can construct. Here, the test set guarantees that there always exists a substring of s that starts with `A` and ends with `Z`.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\ns\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nQWERTYASDFZXCV\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\nZABCZ\n\nOutput:\n4\n```\n\n**Example 3**\n\n```text\nInput:\nHASFJGHOGAKZZFEGA\n\nOutput:\n12\n```\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "Snuke has decided to construct a string that starts with `A` and ends with `Z`, by taking out a substring of a string $s (that$ is, a consecutive part of $s)$.\n\nFind the greatest length of the string Snuke can construct. Here, the test set guarantees that there always exists a substring of s that starts with `A` and ends with `Z`.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\ns\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nQWERTYASDFZXCV\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\nZABCZ\n\nOutput:\n4\n```\n\n**Example 3**\n\n```text\nInput:\nHASFJGHOGAKZZFEGA\n\nOutput:\n12\n```\n",
+  "rating": 700
 }

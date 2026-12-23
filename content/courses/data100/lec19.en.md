@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Construct confidence intervals for hypothesis testing using bootstrapping
 > * Understand the assumptions we make and their impact on our regression inference
@@ -16,9 +17,7 @@ In this lecture, we will explore regression inference via hypothesis testing, un
 ### Example: Average Height of UC Berkeley Undergraduates
 To determine the properties (e.g., variance) of the sampling distribution of an estimator, we’d need access to the population. Ideally, we'd want to consider all possible samples in the population, compute an estimate for each sample, and study the distribution of those estimates.
 
-> **image — images/population_samples.png**
-> :alt: Illustration of a population, different samples taken from the population, and the variablility in the estimation procedure with a confidence interval shown.
-> :width: 650
+![Illustration of a population, different samples taken from the population, and the variablility in the estimation procedure with a confidence interval shown.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/population_samples.png)
 
 However, this can be quite expensive and time-consuming. Even more importantly, we don’t have access to the population 
 — we only have ***one* random sample from the population**. How can we consider all possible samples if we only have one?
@@ -31,12 +30,9 @@ Bootstrapping comes in handy here! With bootstrapping, we treat our random sampl
 As Professor Grossman noted, we are essentially creating "parallel universes" via bootstrapping the sample.
 
 > **caution — Why must we resample *with replacement*?**
-> :class: dropdown
 > Given an original sample of size $n$, we want a resample that has the same size $n$ as the original. Sampling *without* replacement will give us the original sample with shuffled rows. Hence, when we calculate summary statistics like the average, our sample *without* replacement will always have the same average as the original sample, defeating the purpose of a bootstrap.
 
-> **image — images/bootstrap.png**
-> :alt: Illustration of a population, one chosen sample that is then sampled from with replacement to create different bootstrap samples that produce a graph showing the variability in the estimation procedure with a confidence interval shown.
-> :width: 700
+![Illustration of a population, one chosen sample that is then sampled from with replacement to create different bootstrap samples that produce a graph showing the variability in the estimation procedure with a confidence interval shown.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/bootstrap.png)
 
 Bootstrap resampling is a technique for estimating the sampling distribution of an estimator. 
 Here are the steps of bootstrapping written out:
@@ -51,10 +47,7 @@ From here, we can construct a 95% confidence interval by taking the 2.5% and (10
 
 How well does bootstrapping actually represent our population? The bootstrapped sampling distribution of an estimator does not exactly match the sampling distribution of that estimator, but it is often close. Similarly, the variance of the bootstrapped distribution is often close to the true variance of the estimator. The example below displays the results of different bootstraps from a *known* population using a sample size of $n=50$.
 
-> **image — images/bootstrapped_samples.png**
-> :alt: The population and the sampling distribution for the mean is shown first. Then 5 different samples are shown. One sample's bootstrap distribution doesn't contain the population mean at all. The other four samples' bootstrap distributions do contain the population mean with one centered on it, two clearly containing it, and one containing it in one of its tails.
-> :width: 600
-> :height: 700
+![The population and the sampling distribution for the mean is shown first. Then 5 different samples are shown. One sample's bootstrap distribution doesn't contain the population mean at all. The other four samples' bootstrap distributions do contain the population mean with one centered on it, two clearly containing it, and one containing it in one of its tails.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/bootstrapped_samples.png)
 
 In the real world, we don't know the population distribution. The center of the bootstrapped distribution is the estimator applied to our original sample, so we have no way of understanding the estimator's true expected value; the **center and spread of our bootstrap are *approximations***. The bootstrap **does not improve our estimate**. The quality of our bootstrapped distribution also depends on the quality of our original sample. If our original sample was not representative of the population (like Sample 5 in the image above), then the bootstrap is next to useless.
 
@@ -63,28 +56,33 @@ In the real world, we don't know the population distribution. The center of the 
 
 ### Example: Bootstrapping a Regression Coefficient
 To get a better idea of how bootstrapping works in practice, let's walk through a simple example of bootstrapping to estimate the relationship between miles per gallon and the weight of a vehicle. We observe this SLR model:
-$$ 
+
+$$
 \widehat{\text{mpg}} = \hat{\theta}_0 + \hat{\theta}_1 * \text{weight}
 $$
 
 Suppose we collected a sample of 100 cars from a population. For the purposes of this demo, we will assume that `seaborn`'s `mpg` dataset represents the entire population. The following is a visualization of our sample:
 
-`> **dropdown — Click to see the code**
-> ```python
-> import numpy as np
-> import polars as pl
-> import plotly.express as px
-> import sklearn.linear_model as lm
-> import seaborn as sns
->
-> pl.set_random_seed(42)
-> sample_size = 100
-> mpg = pl.from_pandas(sns.load_dataset('mpg'))
-> print("Full Data Size:", len(mpg))
-> mpg_sample = mpg.sample(sample_size)
-> print("Sample Size:", len(mpg_sample))
-> px.scatter(mpg_sample, x='weight', y='mpg', trendline='ols', width=800)
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import numpy as np
+import polars as pl
+import plotly.express as px
+import sklearn.linear_model as lm
+import seaborn as sns
+
+pl.set_random_seed(42)
+sample_size = 100
+mpg = pl.from_pandas(sns.load_dataset('mpg'))
+print("Full Data Size:", len(mpg))
+mpg_sample = mpg.sample(sample_size)
+print("Sample Size:", len(mpg_sample))
+px.scatter(mpg_sample, x='weight', y='mpg', trendline='ols', width=800)
+```
+
+</details>
 
 ```python
 import numpy as np
@@ -155,15 +153,19 @@ def bootstrap(sample, statistic, num_repetitions):
 
 After constructing many bootstrap slope estimates (in this case, 10,000), we can visualize the distribution of these estimates.
 
-`> **dropdown — Click to see the code**
-> ```python
-> #Construct 10,000 bootstrap slope estimates
-> bs_thetas = bootstrap(mpg_sample, estimator, 10000)
->
-> #Visualize the distribution of these estimates
-> px.histogram(bs_thetas, title='Bootstrap Distribution of the Slope', 
->              width=800)
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+#Construct 10,000 bootstrap slope estimates
+bs_thetas = bootstrap(mpg_sample, estimator, 10000)
+
+#Visualize the distribution of these estimates
+px.histogram(bs_thetas, title='Bootstrap Distribution of the Slope', 
+             width=800)
+```
+
+</details>
 
 ```python
 #Construct 10,000 bootstrap slope estimates
@@ -177,17 +179,21 @@ px.histogram(bs_thetas, title='Bootstrap Distribution of the Slope',
 #### Computing a Bootstrap CI
 We can now compute the confidence interval for the slopes using the percentiles of the empirical distribution. Here, we are looking for a 95% confidence interval, so we want values at the 2.5 and 97.5 percentiles of the bootstrap samples to be the bounds of our interval. To find the interval, we can use the function defined below.
 
-`> **dropdown — Click to see the code**
-> ```python
-> def bootstrap_ci(bootstrap_samples, confidence_level=95):
->     """
->     Returns the confidence interval for the bootstrap samples.
->     """
->     lower_percentile = (100 - confidence_level) / 2
->     upper_percentile = 100 - lower_percentile
->     return np.percentile(bootstrap_samples, [lower_percentile, upper_percentile])
-> print(bootstrap_ci(bs_thetas))
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+def bootstrap_ci(bootstrap_samples, confidence_level=95):
+    """
+    Returns the confidence interval for the bootstrap samples.
+    """
+    lower_percentile = (100 - confidence_level) / 2
+    upper_percentile = 100 - lower_percentile
+    return np.percentile(bootstrap_samples, [lower_percentile, upper_percentile])
+print(bootstrap_ci(bs_thetas))
+```
+
+</details>
 
 ```python
 def bootstrap_ci(bootstrap_samples, confidence_level=95):
@@ -207,12 +213,16 @@ print(bootstrap_ci(bs_thetas))
 #### Comparing to the Population CIs
 In practice, you don't have access to the population. In this example, we took a sample from a larger dataset that we can treat as the population. Let's compare our results to what they would be if we had resampled from the larger dataset. Here is the 95% confidence interval for the slope when sampling 10,000 times from the entire dataset:
 
-`> **dropdown — Click to see the code**
-> ```python
-> mpg_pop = pl.from_pandas(sns.load_dataset('mpg'))
-> theta_est = [estimator(mpg_pop.sample(100)) for i in range(10000)]
-> print(bootstrap_ci(theta_est))
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+mpg_pop = pl.from_pandas(sns.load_dataset('mpg'))
+theta_est = [estimator(mpg_pop.sample(100)) for i in range(10000)]
+print(bootstrap_ci(theta_est))
+```
+
+</details>
 
 ```python
 mpg_pop = pl.from_pandas(sns.load_dataset('mpg'))
@@ -226,12 +236,16 @@ print(bootstrap_ci(theta_est))
 
 Visualizing the two distributions:
 
-`> **dropdown — Click to see the code**
-> ```python
-> thetas = pl.DataFrame({"bs_thetas": bs_thetas, "thetas": theta_est})
-> px.histogram(thetas.unpivot(), x='value', facet_row='variable', 
->              title='Distribution of the Slope', width=800)
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+thetas = pl.DataFrame({"bs_thetas": bs_thetas, "thetas": theta_est})
+px.histogram(thetas.unpivot(), x='value', facet_row='variable', 
+             title='Distribution of the Slope', width=800)
+```
+
+</details>
 
 ```python
 thetas = pl.DataFrame({"bs_thetas": bs_thetas, "thetas": theta_est})
@@ -240,7 +254,6 @@ px.histogram(thetas.unpivot(), x='value', facet_row='variable',
 ```
 
 Although our bootstrapped sample distribution does not exactly match the sampling distribution of the population, we can see that it is relatively close. This demonstrates the benefit of bootstrapping — without knowing the actual population distribution, we can still roughly approximate the true slope for the model by using only a single random sample of 100 cars.
-
 
 <!-- #### PurpleAir (chose to skip this section because it's too complex for the amount of pedagogical value it adds)
 To show an example of this hypothesis testing process, we'll work with air quality measurement data. There are 2 common sources of air quality information: Air Quality System (AQS) and [PurpleAir sensors](https://www2.purpleair.com/). AQS is seen as the gold standard because it is high quality, well-calibrated, and publicly available. However, it is very expensive, and the sensors are far apart; reports are also delayed due to extensive calibration.  
@@ -260,13 +273,13 @@ $$ \text{True Air Quality } \approx -\frac{\theta_0}{\theta_1} + \frac{1}{\theta
 > $AQS = \text{True Air Quality}$
 >
 > $$
-> \begin{align}
+> \begin{aligned}
 > PA &\approx \theta_0 + \theta_1 AQS \\
 > &\approx \theta_0 + \theta_1 \text{True Air Quality} \\
 > PA - \theta_0 &\approx + \theta_1 \text{True Air Quality} \\
 > \frac{PA - \theta_0}{\theta_1} &\approx \text{True Air Quality} \\
 > \text{True Air Quality } &\approx -\frac{\theta_0}{\theta_1} + \frac{1}{\theta_1} PA 
-> \end{align}
+> \end{aligned}
 > $$
 
 import numpy as np
@@ -305,7 +318,6 @@ full_df = (pd.read_csv(csv_file, usecols=usecols, parse_dates=['Date'])
         .dropna())
 full_df.columns = ['date', 'id', 'region', 'pm25aqs', 'pm25pa', 'temp', 'rh', 'dew']
 full_df = full_df.loc[(full_df['pm25aqs'] < 50)]
-
 
 bad_dates = ['2019-08-21', '2019-08-22', '2019-09-24']
 GA = full_df.loc[(full_df['id'] == 'GA1') & (~full_df['date'].isin(bad_dates)) , :]
@@ -358,14 +370,13 @@ Questions about **causality** are about the **effects** of **interventions** (no
 Note, however, that regression coefficients are sometimes called “effects”, which can be deceptive!
 
 > **tip**
->
 > When using data alone, **predictive questions** (i.e., are breastfed babies healthier?) can be answered, but **causal questions** (i.e., does breastfeeding improve babies’ health?) cannot. The reason for this is that there are many possible causes for our predictive question. For example, possible explanations for why breastfed babies are healthier on average include:
 >
 > * **Causal effect:** breastfeeding makes babies healthier
 > * **Reverse causality:** healthier babies more likely to successfully breastfeed
 > * **Common cause:** healthier / richer parents have healthier babies and are more likely to breastfeed
 >
-> We cannot tell which explanations are true (or to what extent) just by observing ($x$,$y$) pairs. Additionally, causal questions implicitly involve **counterfactuals**, events that didn't happen. 
+> We cannot tell which explanations are true (or to what extent) just by observing ($x$,$y$) pairs. Additionally, causal questions implicitly involve **counterfactuals**, events that didn't happen.
 
 ## Regression Inference
 
@@ -374,6 +385,7 @@ Let's solve correlational inference problem as a regression task.
 Suppose we have a dataset of lifetime earnings and college degree status.
 
 The correlational relationship between earnings and degrees can be written as a regression:
+
 $$
 \widehat{\text{Earnings}} = \hat{\theta}_0 + \hat{\theta}_1 (\text{Has college degree})
 $$
@@ -391,13 +403,11 @@ People with college degrees may just be more likely to have other traits that in
 > **note — Confounding factor**
 > Let T represent a treatment (for example, alcohol use) and Y represent an outcome (for example, lung cancer).
 >
-> > **image — images/confounder.png**
-> > :alt:Illustration showing how an outcome (lung cancer) can be influenced by a confounder (smoking) in addition to an exposure (alcohol use). There is a bidirectional arrow between exposure and the counder. Arrows also exist from the exposure to the outcome and from the confounder to the outcome.
-> > :width: 600
+> ![Illustration showing how an outcome (lung cancer) can be influenced by a confounder (smoking) in addition to an exposure (alcohol use). There is a bidirectional arrow between exposure and the counder. Arrows also exist from the exposure to the outcome and from the confounder to the outcome.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/confounder.png)
 >
 > A **confounder** is a variable that affects both T and Y, distorting the correlation between them. Using the example above, rich parents could be a confounder for breastfeeding and a baby's health. Confounders can be a measured covariate (a feature) or an unmeasured variable we don’t know about, and they generally cause problems, as the relationship between T and Y is affected by data we cannot see. We commonly *assume that all confounders are observed and adjusted for* (this is also called **ignorability**).
-### Causal Inference
 
+### Causal Inference
 
 However, the fact that correlation does not imply causation does not mean that OLS is useless for exploring causation.
 
@@ -423,6 +433,7 @@ If a hypothesis test rejects the null hypothesis that $\hat{\theta}_1 = 0$, this
 Adding new terms to a regularized model often improves *predictive* performance.
 
 So, as long as we're at it, let's add another variable to our lifetime earnings regression:
+
 $$
 \widehat{\text{Earnings}} = \hat{\theta}_0 + \hat{\theta}_1 (\text{Has college degree}) + \hat{\theta}_2 (\text{Family wealth in dollars}) +  \hat{\theta}_3 (\text{Has lived in a college town})
 $$
@@ -435,7 +446,7 @@ Is adding this term appropriate if we want to make *inferences* about $\hat{\the
 
 - The fitting process of OLS minimizes RMSE (i.e., it maximizes predictive performance).
 
-- Because degree-status and living in a college town tend to have the same value, we could increase $\hat{\theta}_1$ by $\$X$ and decrease $\hat{\theta}_3$ by $\$X$ without changing the RMSE all that much.
+- Because degree-status and living in a college town tend to have the same value, we could increase $\hat{\theta}_1$ by $\text{\char36}X$ and decrease $\hat{\theta}_3$ by $\text{\char36}X$ without changing the RMSE all that much.
 
 - So, the $\hat{\theta}_1$ and $\hat{\theta}_3$ coefficients will be sensitive to the training data (i.e., high variance).
 
@@ -449,20 +460,15 @@ In general, if you want to make inferences about a parameter, don't include feat
 
 In a **randomized experiment**, participants are randomly assigned into two groups: treatment and control. A treatment is applied *only* to the treatment group. We assume ignorability and gather as many measurements as possible so that we can compare them between the control and treatment groups to determine whether or not the treatment has a true effect or is just a confounding factor. 
 
-> **image — images/experiment.png**
-> :alt: In an experiment, there are no arrows pointing to T (the treatment).
-> :width: 600
+![In an experiment, there are no arrows pointing to T (the treatment).](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/experiment.png)
 
 However, often, randomly assigning treatments is impractical or unethical. For example, assigning a treatment of cigarettes to test the effect of smoking on the lungs would not only be impractical but also unethical.
 
 An alternative to bypass this issue is to utilize **observational studies**. This can be done by obtaining two participant groups separated based on some identified treatment variable. Unlike randomized experiments, however, we cannot assume ignorability here: the participants could have separated into two groups based on other covariates! In addition, there could also be unmeasured confounders.
 
-> **image — images/observational.png**
-> :alt: In an obersvational study, there could be arrows pointing to T (treatment) and unmeasured cofounders.
-> :width: 600
+![In an obersvational study, there could be arrows pointing to T (treatment) and unmeasured cofounders.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/observational.png)
 
 <!-- ## Parameter Inference: Interpreting Regression Coefficients
-
 
 Recall the framework we established in the last lecture. The relationship between datapoints is given by $Y = g(x) + \epsilon$, where $g(x)$ is the *true underlying relationship*, and $\epsilon$ represents randomness. If we assume $g(x)$ is linear, we can express this relationship in terms of the unknown, true model parameters $\theta$.
 
@@ -482,9 +488,7 @@ To test if the true parameter $\theta_i$ is 0, we construct a **hypothesis test*
 * If the interval does not contain 0, reject the null hypothesis at the 5% level.
 * Otherwise, data are consistent with null hypothesis (the true parameter *could* be 0).
 
-> **image — images/confidence_interval.png**
-> :alt: confidence_interval
-> :width: 650
+![confidence_interval](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/confidence_interval.png)
 
 For example, the 95% confidence interval shown above contains 0, so we cannot reject the null hypothesis. As a result, the true value of the population parameter $\theta$ could be 0. -->
 
@@ -494,9 +498,7 @@ We looked at a simple example of bootstrapping earlier, but now, let's use boots
 
 To show an example of this hypothesis testing process, we'll work with the [snowy plover](https://www.audubon.org/field-guide/bird/snowy-plover) dataset throughout this section. The data are about the eggs and newly hatched chicks of the Snowy Plover. The data were collected at the Point Reyes National Seashore by a former [student at Berkeley](https://openlibrary.org/books/OL2038693M/BLSS_the_Berkeley_interactive_statistical_system). Here's a [parent bird and some eggs](http://cescos.fau.edu/jay/eps/articles/snowyplover.html).
 
-> **image — images/plover_eggs.jpg**
-> :alt: A bird sitting on some eggs
-> :width: 550
+![A bird sitting on some eggs](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/plover_eggs.jpg)
 
 Note that `Egg Length` and `Egg Breadth` (widest diameter) are measured in millimeters, and `Egg Weight` and `Bird Weight` are measured in grams. For reference, a standard paper clip weighs about one gram.
 
@@ -618,7 +620,6 @@ theta_0_estimates = []
 theta_1_estimates = []
 theta_2_estimates = []
 theta_3_estimates = []
-
 
 for i in range(10000):
     bootstrap_resample = eggs.sample(n, with_replacement=True)

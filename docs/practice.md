@@ -46,12 +46,12 @@
 | 测试数据不进公开仓库 | 公开 `problem.json` 只留和题面样例一致的公开用例，其余是空占位（输入输出空串、hidden）；完整数据 490 份在判题数据目录（本机 `.local/judge-data/`，不进 git，备份 `~/1_Shanmoew/600_Coding/judge-data-backup-2026-12-06.tar.gz`）；全量扫描含隐藏答案的 0 个；隐藏用例的报错内容一律不返回（防偷看，测试锁住） | `judge/src/problems.ts` |
 | 判题三件 | testlib 特判、实数误差比较、输出上限 1 MiB（细节在 `workspace.md`） | `judge/` |
 | 验证链 | 490 题各用数据集自带的人类 AC 提交实跑，490/490 AC；抽错解 29/29 WA（含 21 道 ci 题 AC 复验 + 小写解实测）；Python 解只有 3 题有存货、实测 3/3 AC、C 实交 1 题 AC，其他题型 C/Python 覆盖不到 | `scripts/oj/codeforces.py --verify / --wa` |
-| AtCoder 题库 | **356 道 ABC A–C**（A/B→easy 251 / C→medium 105，12-06 负责人拍板用「生成测试」重导）：生成测试并入隐藏用例（去重、截 200），**双解对拍**验证（两个源码不同的 AC 解都过才收）356/356 AC、抽错解 30/30 WA；实数题 7 道打 float 容差特判（`FLOAT_CHECKER`），生成器格式多解的 6 题剔除（excluded-abc.json 共 17 题）；题面中文（洛谷/AI，归档回填）+ 英文（LaTeX 修复）；Python 解实测 20/20 AC（耗时 < 3 倍时限的 1%） | `scripts/oj/atcoder.py` |
+| AtCoder 题库 | **356 道 ABC A–C**（2026-12-18 接入 kenkoooo `problem-models.json` 校准等效 CF Rating：500–1400，映射 easy 316 / medium 36 / hard 4，并批量补齐 356+3 题标准英文标签）：生成测试并入隐藏用例（去重、截 200；补齐 `abc146a`/`166a`/`173b` 隐藏用例），**双解对拍**验证 356/356 AC、抽错解 30/30 WA；实数题 7 道打 float 容差特判（`FLOAT_CHECKER`），生成器格式多解的 6 题剔除（excluded-abc.json 共 17 题）；题面中文（洛谷/AI，已清洗裸 LaTeX / 日文人名 / `[problemUrl]` 泄露）+ 英文；Python 解实测 20/20 AC | `scripts/oj/atcoder.py` |
 | 题面中文化 | 在库 490 题全部中文：洛谷翻译直搬（含洛谷官方机器翻译，题面顶部标注来源，负责人 12-06 拍板校内使用）、洛谷没有的 AI 翻译标「海纳协会 AI 翻译」；115+6 张洛谷 CDN 图片已下载本地化（`assets/`，构建复制到 `/oj/assets/`），不再依赖外站 | `scripts/oj/luogu_apply.py`（合并，幂等） |
 | 题面中英切换 | 做题页 meta 行「中文 / 英文 / 对照」三档（`statementEn` 存在才显示），选择存 localStorage | `src/client/ide/Workspace.tsx` |
 | 标签中文化 | 对照表 38 条（显示层中文、数据层英文原样）：dp→动态规划、implementation→模拟……；筛选下拉与标签 chip 生效 | `src/shared/ojBank.ts` 的 `TAG_ZH` |
-| 题库页分页排序 | 每页 50（490 题 = 10 页）；默认 / 按难度 / 按通过率排序；筛选、排序、页码写进网址（返回不丢状态） | `sortProblems`、`src/client/pages/OjBank.tsx` |
-| 探险模式 | **9 个模块**（枚举与模拟 30、数学与数论 30、贪心 30、排序 20、二分 10、字符串 24、动态规划入门 22、图论与搜索 7、组合数学 18）；模块 = 知识点 = 一关：OI Wiki **原文摘录**卡（署名+原链+star）→ 例题 → 层层累积题组 → 通关标记；进度环、节点状态（✓/●/○）；「建议从这题开始」引导式文案（无服务端硬锁）；AC 后「下一题」引导。图论与搜索为人工逐题核对的固定题单（CF 标签错标太多，`problems_override`），题量小等 CSES 图论章节补 | `scripts/oj/explore.py`（生成，可重跑）、`content/oj/modules/`、`src/client/pages/OjExplore.tsx` |
+| 题库页分页排序 | 每页 50；默认 / 按难度（同档按 `rating` 升序）/ 按通过率排序；筛选、排序、页码写进网址（返回不丢状态）；`index.json` 透出 `rating` | `sortProblems`、`src/client/pages/OjBank.tsx`、`scripts/oj.mjs` |
+| 探险模式 | **9 个模块共 174 题（64 ABC + 110 CF，跨岛零重复）**，按三阶路径排：枚举与模拟 22 → 字符串基础 21 → 排序与简单处理 19 → 贪心 22 → 二分查找 15 → 数学与数论 22 → 图论与搜索 16 → 动态规划入门 20 → 组合数学 17；模块 = 知识点 = 一关：C + Python 双语知识点法典（OI Wiki CC BY-SA 4.0 + SATA 署名）→ 温和例题 → 按子专题与等效评分平滑递进题组 → 压轴 Boss；进度环、节点状态；AC 后「下一题」引导 | `scripts/oj/explore.py`、`scripts/oj/module-cards/`、`content/oj/modules/`、`src/client/pages/OjExplore.tsx` |
 | 探险世界（像素） | `/oj/explore` 首页改为「算法 · 沙丘遗迹」像素世界地图：一个模块一座岛，知识点卡是入口、例题走支线（星星，可直接点进去做）、全部题目在海上小岛的「题组」大节点（点开进模块页逐题做，模块做完点亮）；同样的迷雾和换场动画；模块页（知识卡 + 题目列表）和做题流程不变 | `src/client/adventure/`、`src/client/pages/OjExplore.tsx` |
 | 机翻脚本 | 题面翻成中文，原文挪进 `statementEn`，开头标「机器翻译」；代码围栏和 `$` 数量必须和原文一致，否则重试、仍不一致不落盘；已翻译的跳过。本轮没用到（走了洛谷搬运 + AI 直译），留作以后补充翻译 | `scripts/oj/translate.py` |
 | 考试题 | `cs61a-fa25-mt1-patterned` 保留：CS61A 官方期中改编，被 `content/exams/` 引用，构建时标 `exam: true` 不进题库（属学习线） | — |
@@ -117,6 +117,8 @@
 
 | 日期 | 改了什么 |
 | --- | --- |
+| 2026-12-18 | **算法试炼题库与探险模式全量 Review 及重构**（负责人拍板 5 项决策）：① 接入 kenkoooo `problem-models.json` 校准 356 道 ABC 的等效 CF Rating（500–1400）与难度档（easy 316 / medium 36 / hard 4，73 道虚高 ABC-C 回调至 easy、4 道偏难调至 hard）；`index.json` 透出 `rating`，`/oj` 按难度排序改为 `(difficulty, rating, id)`；② 轻量模型分批为 356 ABC + 3 CF 补齐标准标签（0 遗漏）；补齐 `abc146a`/`166a`/`173b` 隐藏用例并同步 `.local/judge-data/`（防样例硬编码 AC）；清洗 85 份题面（裸 LaTeX、31 处日文人名、3 处 `[problemUrl]` 泄露、15 处 CRLF），`bilingual_check.py` 847/847 全绿；③ 9 座专题岛按三阶路径重排（枚举模拟→字符串→排序→贪心→二分→数学→图论→DP→组合）并修正 9 段 `outro`（修掉贪心跳过排序、排序自循环 bug）；9 岛全部纳入 ABC 优质题并逐题精选子专题与例题/Boss（共 174 题：64 ABC + 110 CF，跨岛零重复，消除全部 +300 断层，`graph-search` 扩至 16 题并将 `cf-431c` 归位 `dp-intro` Boss，`binary-search` 剔除 5 伪二分、救回 4 经典题扩至 15 题）；④ 9 份 `module-cards/*.md` 统一 `##`/`###` 层级并升级为 C17 + Python 3 双语可运行模板（10 段 C 代码 `gcc -Wall -Wextra` 全过）；⑤ `archipelago.ts` 横屏海图坐标与航路改按 `module.id` 绑定（重排顺序不打乱气候地貌），同步更新 `tests/archipelago.test.ts` 与 `tests/oj-bank.test.ts` |
+| 2026-12-12 | ① 界面文案由「刷题」统一改名为「算法试炼 / 试炼」（侧边栏、题库、探险、首页、排行、卡点看板、设置、仓库、主页、插件授权页；路由 `/oj` 与 API、`oj-practice` 仓库名保持不变）。② `/oj/explore` 重构为两级 RPG 大世界群岛探险：9 座专题岛全开放无迷雾无先后锁（独立地貌/地标/局部海色/航路网/完成加冕/支持拖拽缩放与移动端竖排海图），登岛进入 `/oj/explore/:id` 沿 S 形盘山路从 01 闯至 Boss 关（进度与三星取真实通过记录，配知识点法典抽屉与 RPG/清单切换，新增 `tests/archipelago.test.ts`） |
 | 2026-12-11 | 847 道刷题库全量双语对齐修复与俄语清理：`Workspace.tsx` 升级为「上英下中」逐段对照；修复 14 道西里尔/俄语题（12 处同形字符 + `cf-646a`/`cf-649b` 整篇英译，全库西里尔残留 0）；819 题 `statementEn` 结构重排（ABC 329 题标题化、CF 490 题 Note 对齐），LCS 标题配对 1392→3535（+154%），14 张外链图本地化，`scripts/oj/bilingual_check.py` 复检 0/847 问题，`parseProblem` 847/847 通过 |
 | 2026-12-10 | 刷题世界同步获得：沉浸式浮动面板（标题牌、进度、目录各自浮在海上，小方块浮现）、加粗描边的路线、未解锁海域的小物件、手机海图缩到 2/3（与学习线共用 WorldMap） |
 | 2026-12-10 | 刷题世界同步获得：沉浸式布局（海图铺满页）、左目录抽屉、迷雾岛可点开看章节、关卡卡片跟手弹出、进模块页方块换场动画（与学习线共用 WorldMap） |
@@ -132,15 +134,6 @@
 
 ## 待复核（负责人 / 懂算法的同学看一眼）
 
-- **图论与搜索模块的 7 道固定题**（`scripts/oj/explore.py` 的 `problems_override`，负责人 2026-12-06 已说要拿别的 AI 核验）：
-  cf-1033a King Escape（网格 DFS 连通，例题）、cf-370a 车象王（BFS 练习，数学解法另通）、
-  cf-94b Friends（建图数公共邻居）、cf-520b Two Buttons（BFS 最短路）、cf-475b 有向环、
-  cf-128a 雕像 BFS、cf-431c k-Tree（树形 DP）。
-- 探险模式的九个模块顺序与章节收尾文案（参照 OI Wiki 基础篇路径，见第 3 节）。
-- **OI Wiki 路径对照**（模块顺序照 oi-wiki.org 基础篇排，2026-12-06 对齐）：
-  枚举与模拟 ↔ `basic/enumerate` + `basic/simulation`；贪心 ↔ `basic/greedy`；排序 ↔ `basic/sort-intro`；
-  二分查找 ↔ `basic/binary`；图论与搜索 ↔ `search/dfs` + `search/bfs`（图论入门对应 `graph` 篇，题量等 CSES）；
-  动态规划入门 ↔ `dp/basic`；数学与数论 ↔ `math/number-theory/gcd`；字符串基础 ↔ `string/basic`；
-  组合数学 ↔ `math/combinatorics/combination`。OI Wiki 基础篇里的「递归与分治、倍增、构造」暂未成模块，
-  对应题在题库按标签可刷（brute force / divide and conquer）。
+- **2026-12-18 新版 9 岛精选清单（174 题，含图论 16 题 / 二分 15 题 / DP 20 题 / 组合 17 题）**：已消除全部 +300 断层与跨岛重复，并把 `cf-431c` 归位 DP Boss、用 ABC 优质题补齐图论与低分段缓冲；后续导入 CSES 后可继续扩充图论最短路/并查集/树上算法。
+- **三阶路径与 OI Wiki 对应**：枚举与模拟（`basic/enumerate`）→ 字符串基础（`string/basic`）→ 排序与简单处理（`basic/sort-intro`）→ 贪心（`basic/greedy`）→ 二分查找（`basic/binary`）→ 数学与数论（`math/number-theory/gcd`）→ 图论与搜索（`search/dfs` + `search/bfs`）→ 动态规划入门（`dp/basic`）→ 组合数学（`math/combinatorics/combination`）。
 

@@ -54,7 +54,7 @@ Completing the optional content can earn bonus points.
 
 ## Grading Rules
 
-?> **TODO:** To be added
+On this site, self-study progress is evaluated via the **4 on-site OJ assignments** (lexer, expression evaluation & 3-address IR, nested-scope symbol table, linear-scan register allocation), the **timed final quiz**, and local Docker `autotest` (Lv1–Lv9 functional & performance tests); official PKU term grading weights follow each semester's syllabus.
 
 ## Deadline
 

@@ -9,14 +9,12 @@
 
 首先，让我们加载 `babynames` 数据集。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
-
+```python
 # This code pulls census data and loads it into a DataFrame
-
 # We won't cover it explicitly in this class, but you are welcome to explore it on your own
-
 import pandas as pd
 import numpy as np
 import urllib.request
@@ -37,9 +35,9 @@ with zf.open(ca_name) as fh:
     babynames = pd.read_csv(fh, header=None, names=field_names)
 
 babynames.head()
-
 ```
-````
+
+</details>
 
 ```python
 # This code pulls census data and loads it into a DataFrame
@@ -75,7 +73,7 @@ babynames.head()
 4    CA   F  1910   Frances    134
 ```
 
-## Aggregating Data with `.groupby`
+## 使用 `.groupby` 聚合数据
 
 到目前为止，我们一直在处理 `DataFrame` 的单个行。作为数据科学家，我们经常希望调查我们数据中更大*子集*的趋势。例如，我们可能想要计算 `DataFrame` 中一组行的一些汇总统计量（均值、中位数、和等）。要做到这一点，我们将使用 `pandas` 的 `GroupBy` 对象。我们的目标是将符合同一类别的行分组在一起，并对该类别中的所有行进行聚合操作。
 
@@ -93,9 +91,7 @@ babynames.groupby("Year")
 
 下图显示了 `babynames` 的简化视图，以帮助说明这个想法。
 
-> **image — images/gb.png**
-> :alt: Example of how a dataframe is conceptually transformed by group by.
-> :width: 600
+![Example of how a dataframe is conceptually transformed by group by.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/gb.png)
 
 我们不能直接使用 `GroupBy` 对象——这就是为什么你之前看到的是奇怪的输出，而不是 `DataFrame` 的标准视图。要实际操作这些组/子-`DataFrame` 中的值，我们需要调用一个*聚合方法*。这是一个告诉 `pandas` 如何聚合 `GroupBy` 对象中值的方法。一旦应用了聚合，`pandas` 将返回一个正常的（现在分组的）`DataFrame`。
 
@@ -117,9 +113,7 @@ Year
 
 我们可以将这与我们上面使用的图表联系起来。记住，该图表使用了 `babynames` 的简化版本，这就是为什么我们看到求和计数的值较小。
 
-> **image — images/agg.png**
-> :alt: Example of how a dataframe is conceptually transformed by group by and an aggregation.
-> :width: 600
+![Example of how a dataframe is conceptually transformed by group by and an aggregation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/agg.png)
 
 调用 `.agg` 把每个子帧（也就是每个分组 / 子 `DataFrame`）压缩回了一行。于是我们得到最终输出：一个以 `\"Year\"` 为索引的 `DataFrame`，原始 `babynames` DataFrame 里每个不同的年份各占一行。
 
@@ -173,7 +167,7 @@ Year
 * 接受一个 `Series` 的数据（分组子框架的单个列）。
 * 返回一个聚合该 `Series` 的单个值。
 
-### Aggregation Functions
+### 聚合函数
 
 由于这个相当宽泛的要求，`pandas`提供了许多计算聚合的方式。
 
@@ -261,9 +255,7 @@ babynames_new.head()
 
 我们可以使用字典对每个列在分组时应用不同的聚合函数。
 
-> **image — images/first.png**
-> :alt: Example of how a dataframe is conceptually transformed by group by and the function first().
-> :width: 500
+![Example of how a dataframe is conceptually transformed by group by and the function first().](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/first.png)
 
 ```python
 babynames_new.groupby("Name").agg({"First Letter":"first", "Year":"max"}).head()
@@ -279,25 +271,22 @@ Aadhav             A  2019
 Aadhini            A  2022
 ```
 
-### Plotting Birth Counts
+### 绘制出生人数图
 
 我们可以使用 `.agg` 来查找每个年份出生的婴儿总数。回想一下，使用 `.agg` 与 `.groupby()` 遵循的格式为：`df.groupby(column_name).agg(aggregation_function)`。下面的代码行给了我们每个年份出生的婴儿总数。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 babynames.groupby("Year")[["Count"]].agg(sum).head(5)
-
 # Alternative 1
-
 # babynames.groupby("Year")[["Count"]].sum()
-
 # Alternative 2
-
 # babynames.groupby("Year").sum(numeric_only=True)
-
 ```
-````
+
+</details>
 
 ```python
 babynames.groupby("Year")[["Count"]].agg("sum").head(5)
@@ -319,21 +308,20 @@ Year
 
 以下是该过程的示意图：
 
-> **image — images/aggregation.png**
-> :alt: Conceptual illustration of how a dataframe is transformed by groupby and aggregation.
-> :width: 600
+![Conceptual illustration of how a dataframe is transformed by groupby and aggregation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/aggregation.png)
 
 我们绘制的 `DataFrame` 图表讲述了一个有趣的故事。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 import plotly.express as px
 puzzle2 = babynames.groupby("Year")[["Count"]].agg("sum")
 px.line(puzzle2, y = "Count")
-
 ```
-````
+
+</details>
 
 ```python
 import plotly.express as px
@@ -343,7 +331,7 @@ px.line(puzzle2, y = "Count")
 
 **警告**：当我们决定使用这个数据集来估计出生率时，我们做出了一个巨大的假设。根据[立法分析办公室的文章](https://lao.ca.gov/LAOEconTax/Article/Detail/691)，2020年加利福尼亚州真正出生的婴儿数量为421,275人。然而，我们的图表显示的是362,882个婴儿——发生了什么？
 
-### Summary of the `.groupby()` Function
+### `.groupby()` 函数总结
 
 一个 `groupby` 操作涉及 **将 `DataFrame` 拆分为分组子帧**、**应用一个函数** 和 **合并结果** 的某种组合。
 
@@ -353,15 +341,13 @@ px.line(puzzle2, y = "Count")
 - **对** 每个子 `DataFrame` 的每列 **应用** `sum` 函数。
 - **将** `sum` 的结果 **组合** 成单个 `DataFrame`，索引为 `year`。
 
-> **image — images/groupby_demo.png**
-> :alt: Demonstration of what happens when groupby and aggregation is applied to a dataframe.
-> :width: 600
+![Demonstration of what happens when groupby and aggregation is applied to a dataframe.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/groupby_demo.png)
 
-### Revisiting the `.agg()` Function
+### 重温 `.agg()` 函数
 
 `.agg()` 可以接受任何将多个值聚合为一个汇总值的函数。一些常用的聚合函数甚至可以直接调用，而无需显式使用 `.agg()`。例如，我们可以在 `.groupby()` 上调用 `.mean()`：
 
-    babynames.groupby("Year").mean().head()
+babynames.groupby("Year").mean().head()
 
 现在我们可以将所有这些付诸实践。假设我们想要找到性别的“F”且在加利福尼亚州最不流行的婴儿名字。为此，我们可以先创建一个指标：“峰值比率”（RTP）。RTP 是 2022 年使用某名字的婴儿数量与该名字在*任何*年份的最大婴儿数量之比。
 
@@ -412,17 +398,15 @@ Aahana    1.0  0.269231
 
 这就是你在Data 8中看到的逻辑的"**`pandas`**-ification**。你在Data 8学到的很多逻辑在Data 100中都会对你很有帮助。
 
-### Nuisance Columns
+### 干扰列（Nuisance Columns）
 
 请注意，我们必须小心应用 `.agg()` 函数的列名。如果我们对整个表格应用函数，将 `f_babynames.groupby("Name").agg(ratio_to_peak)` 作为整体执行，执行 `.agg()` 调用将导致 `TypeError`。
 
-> **image — images/error.png**
-> :alt: Screenshot of what a TypeError message looks like.
-> :width: 600
+![Screenshot of what a TypeError message looks like.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/error.png)
 
 我们可以通过在调用 `.agg()` 之前显式选择我们想要应用聚合函数的列（或多列）来避免此问题（并防止无意中丢失数据），
 
-### Renaming Columns After Grouping
+### 分组后重命名列
 
 默认情况下，`.groupby` 不会重命名任何聚合列。正如上表所示，即使聚合列现在代表 RTP，它仍然命名为 `Count`。为了提高可读性，我们可以将 `Count` 重命名为 `Count RTP`。
 
@@ -449,7 +433,7 @@ Zyrah     1.0   0.833333
 [13782 rows x 2 columns]
 ```
 
-### Some Data Science Payoff
+### 数据科学的实际收益
 
 通过对 `rtp_table` 进行排序，我们可以看到受欢迎度下降最多的那些名字。
 
@@ -470,14 +454,15 @@ Susan    1.0   0.003305
 
 要可视化上面的 `DataFrame`，我们来看看下面的折线图：
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 import plotly.express as px
 px.line(f_babynames[f_babynames["Name"] == "Debra"], x = "Year", y = "Count")
-
 ```
-````
+
+</details>
 
 ```python
 import plotly.express as px
@@ -498,17 +483,16 @@ px.line(
 
 作为快速练习，请考虑计算每个名称的婴儿总数所需的代码是什么。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 babynames.groupby("Name")[["Count"]].agg("sum").head()
-
 # alternative solution: 
-
 # babynames.groupby("Name")[["Count"]].sum()
-
 ```
-````
+
+</details>
 
 ```python
 babynames.groupby("Name")[["Count"]].agg("sum").head()
@@ -526,21 +510,22 @@ Aadhav      27
 Aadhini      6
 ```
 
-## `.groupby()`, Continued
+## `.groupby()` 续讲
 
 我们将再次使用`elections` `DataFrame`。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 import pandas as pd
 import numpy as np
 
 elections = pd.read_csv("data/elections.csv")
 elections.head(5)
-
 ```
-````
+
+</details>
 
 ```python
 import pandas as pd
@@ -566,7 +551,7 @@ elections.head(5)
 4  54.574789  
 ```
 
-### Raw `GroupBy` Objects
+### 原始 `GroupBy` 对象
 
 将`DataFrame`应用`groupby`的结果是一个`DataFrameGroupBy`对象，**不是**一个`DataFrame`。
 
@@ -608,7 +593,7 @@ grouped_by_party.get_group("Socialist")
 102  1948    Norman Thomas  Socialist        139569   loss  0.286312
 ```
 
-### Other `GroupBy` Methods
+### 其他 `GroupBy` 方法
 
 我们可以使用 `.agg` 进行许多聚合方法。一些有用的选项如下：
 
@@ -688,7 +673,7 @@ Name: count, dtype: int64
 
 `pandas`支持很多其他方法。你可以在`pandas`[文档](https://pandas.pydata.org/docs/reference/groupby.html)中查看它们。
 
-### Filtering by Group
+### 按组过滤
 
 `GroupBy`对象的另一个常见用途是对数据进行分组筛选。
 
@@ -704,9 +689,7 @@ Name: count, dtype: int64
 
 换句话说，与 `True` 对应的子 `DataFrame` 将在最终结果中返回，而 `False` 值的则不返回。重要的是，`groupby.filter` 与 `groupby.agg` 不同，因为最终 `DataFrame` 中返回的是 *整个* 子 `DataFrame`，而不仅仅是一行。因此，`groupby.filter` 保留了原始索引，并且分组的列 **不会** 成为索引！
 
-> **image — images/filter_demo.png**
-> :alt: Groupby demonstration that shows the original indices are preserved.
-> :width: 600
+![Groupby demonstration that shows the original indices are preserved.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/filter_demo.png)
 
 `sf` 指的是子帧或子 `DataFrame`，它们是“迷你”的分组子 `DataFrame`。
 
@@ -753,7 +736,7 @@ elections.groupby("Year").filter(lambda sf: sf["%"].max() < 45).head(9)
 
 您可能会问：`groupby.filter` 过程与我们之前看到的布尔筛选有什么不同？布尔筛选在应用布尔条件时考虑 *单个* 行。例如，代码 `elections[elections["%"] < 45]` 将检查 `elections` 中每一行 的 `"%"` 值；如果它小于 45，则该行将被保留在输出中。相比之下，`groupby.filter` 在一个组中的 *所有* 行上应用布尔条件。如果该组中的所有行均未满足筛选器指定的条件，则该整个组将在输出中被丢弃。
 
-### Aggregation with `lambda` Functions
+### 使用 `lambda` 函数进行聚合
 
 如果我们希望使用非标准函数（例如我们自己设计的函数）来聚合 `DataFrame`，我们可以通过将 `.agg` 与 `lambda` 表达式结合来实现。
 
@@ -846,9 +829,7 @@ Democratic-Republican  1824     Andrew Jackson        151271   loss  57.210122
 
 以下是该过程的示意图：
 
-> **image — images/puzzle_demo.png**
-> :alt: In this demo, a dataframe first is sorted, then grouped, and the first item of each group is chosen (ultimately yielding the largest values per group).
-> :width: 600
+![In this demo, a dataframe first is sorted, then grouped, and the first item of each group is chosen (ultimately yielding the largest values per group).](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/puzzle_demo.png)
 
 注意我们的代码正确地判断出民主党的林登·约翰逊（Lyndon Johnson）拥有最高的得票率 `%`。
 
@@ -856,7 +837,7 @@ Democratic-Republican  1824     Andrew Jackson        151271   loss  57.210122
 
 实际上，有几种不同的方法可以解决这个问题。每个方法在可读性、性能、内存消耗、复杂性等方面都有不同的权衡。我们在下面给出了一些例子。
 
-**Note**: Understanding these alternative solutions is not required. They are given to demonstrate the vast number of problem-solving approaches in `pandas`.
+**注**：不要求掌握这些替代方案。这里给出它们是为了展示 `pandas` 中解决问题的丰富方式。
 
 ```python
 # Using the idxmax function
@@ -895,7 +876,7 @@ best_per_party2.head(5)
 136  1988       Lenora Fulani    New Alliance        217221   loss  0.237804
 ```
 
-## Aggregating Data with Pivot Tables
+## 使用透视表（Pivot Tables）聚合数据
 
 我们现在知道，`.groupby` 给了我们将 `DataFrame` 上的数据分组和聚合的能力。上面的例子只使用了 `DataFrame` 中的一个列形成了组。可以通过向 `.groupby` 传递一列列名的列表，一次分组多个列。
 
@@ -939,9 +920,7 @@ Year Sex
 
 以下是该过程的示意图：
 
-> **image — images/pivot.png**
-> :alt: Another illustration of how group by works.
-> :width:600
+![Another illustration of how group by works.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/pivot.png)
 
 理解透视表的最佳方式是亲眼看看它是如何工作的。我们回到最初的目标，求和与年份和性别每种组合相关的名字总数。我们将调用`pandas`的`.pivot_table`[文档](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.pivot_table.html)方法来创建一个新表。
 
@@ -1001,7 +980,7 @@ Year
 
 请注意，每一行都提供了该年女孩和男孩拥有最常见名称的数量，并列出了字母顺序最大的女孩名和男孩名。结果 `DataFrame` 中的女孩/男孩数量计数与列出的名称不对应。例如，在 1910 年，给定给 295 名女孩的最受欢迎的女孩名可能不是 Yvonne。
 
-## Joining Tables 
+## 连接表（Joining Tables）
 
 在进行数据科学项目时，我们不太可能拥有包含在单个 `DataFrame` 中的全部所需数据——一名现实世界的数据科学家需要处理来自多个来源的数据。如果我们能够访问具有相关信息的多个数据集，则可以将两个或多个表连接成单个 `DataFrame`。
 
@@ -1104,7 +1083,7 @@ merged.head()
 * `left` 和 `right` 参数用于指定要连接的 `DataFrame`。
 * `left_on` 和 `right_on` 参数被分配给要用于进行连接的列的字符串名称。这两个 `on` 参数告诉 `pandas` 哪些值应该充当配对键，以确定要跨 `DataFrame` 合并哪些行。我们将在下一讲中更详细地讨论这个配对键的概念。
 
-## Parting Note
+## 结语
 
 恭喜！我们终于攻克了 `pandas`。不用担心如果你现在感觉还不太舒服——接下来几周你会有很多机会练习。
 

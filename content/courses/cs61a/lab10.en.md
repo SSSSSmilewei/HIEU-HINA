@@ -1,16 +1,16 @@
-# 实验 10：程序即数据、宏
+# Lab 10: Programs as Data, Macros
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official 实验 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official lab materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
 The problems of this lab have been adapted into the 5 practice problems shown below, which you can answer directly in the browser (the practice problems themselves are in Chinese):
 
-1. WWSD：准引用（一）
-2. WWSD：准引用（二）
-3. WWSD：准引用（三）
-4. WWSD：准引用（四）
-5. WWSD：准引用（五）
+1. WWSD: Quasiquote (Part 1)
+2. WWSD: Quasiquote (Part 2)
+3. WWSD: Quasiquote (Part 3)
+4. WWSD: Quasiquote (Part 4)
+5. WWSD: Quasiquote (Part 5)
 
 
 

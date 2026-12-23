@@ -6,3 +6,5 @@ Description=HIANA 校内门：证书续期检查（acme.sh，续上了会自动�
 Type=oneshot
 # acme.sh 只续 60 天内到期的证书，没到期就是空跑、正常退出，无害
 ExecStart=__REPO__/deploy/cf/issue-cert.sh --renew
+# acme.sh 判断「还没到续期时间」时返回 2（RENEW_SKIP），不是失败，别让 oneshout/oneshot 标红
+SuccessExitStatus=2

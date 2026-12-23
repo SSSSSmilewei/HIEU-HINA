@@ -1,6 +1,6 @@
-# 实验 3：递归、Python 列表
+# Lab 3: Recursion, Python Lists
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official 实验 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official lab materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
@@ -8,11 +8,11 @@ The problems of this lab have been adapted into the 5 practice problems shown be
 
 1. Close
 2. Close List
-3. Double Eights（递归版）
+3. Double Eights (Recursive)
 4. Making Onions
-5. Ten-Pairs（选做）
+5. Ten-Pairs (Optional)
 
-Code problems run in the browser: fill in the function, press 「运行测试」 (run tests), and each test call is executed and compared with the reference output.
+Code problems run in the browser: fill in the function, press "Run Tests", and each test call is executed and compared with the reference output.
 
 ## Doing it locally with the official starter code (optional)
 

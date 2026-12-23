@@ -11,6 +11,16 @@ WorkingDirectory=__REPO__
 Environment=PORT=8787
 Environment=DEV_DB=__REPO__/.local/standby.sqlite
 Environment=LOCAL_INTERCEPT_PUSH=0
+# 生产覆盖（HW_ 前缀最后加载、覆盖 .dev.vars，见 scripts/dev.ts 的 readVars）：
+# SESSION_SECRET 留空＝回落库内 settings.session_secret（生产密钥随库走）
+Environment=HW_SESSION_SECRET=
+# 推送/分享链接用的正式域名
+Environment=HW_SITE_URL=https://study.hina.club
+# FIRST_ADMIN_CODE 留空＝不启用开发用的首管理员开通码
+Environment=HW_FIRST_ADMIN_CODE=
+# 学员能访问的 Forgejo 克隆地址（校内门面）
+Environment=HW_FORGEJO_PUBLIC_URL=http://git.hina.club
+# Forgejo 管理令牌不入仓库：安装时手动加一行 Environment=HW_FORGEJO_TOKEN=<40 位>
 ExecStart=__BUN__ scripts/dev.ts
 Restart=on-failure
 RestartSec=3

@@ -9,7 +9,7 @@
  "license": "题目改编自 Stanford CS231n Assignment 2（课程组，cs231n.github.io，MIT 许可）；站内判题改造（纯 Python 实现、单通道数据裁剪） 海纳协会。仅供本校师生内部非商业学习交流使用。",
  "item": "a2",
  "repoDir": "assignment/a2",
- "intro": "对应官方 Assignment 2 的三个核心层实现：二维卷积层前向、最大池化前向、BatchNorm 前向与反向。官方 notebook 里这些层处理批量多通道图像并用 NumPy 向量化；站内题裁剪为**单通道、小尺寸、无批量维**的形式，用纯 Python 逐元素计算——把每层的数学真正算一遍。\n\n判题按 $10^{-4}$ 容差比较浮点数（输出 4 位小数即可）。官方完整作业（多通道批量化、SandboxLayer、GroupNorm 等）见[官方作业页](https://cs231n.github.io/assignments2026/assignment2/)。",
+ "intro": "对应官方 Assignment 2 的三个核心层实现：二维卷积层前向、最大池化前向、BatchNorm 前向与反向。官方 notebook 里这些层处理批量多通道图像并用 NumPy 向量化；站内题裁剪为**单通道、小尺寸、无批量维**的形式，用纯 Python 逐元素计算——把每层的数学真正算一遍。\n\n判题按 $10^{-4}$ 容差比较浮点数（输出 4 位小数即可）。官方完整作业（多通道批量化、Spatial BatchNorm、GroupNorm 等）见[官方作业页](https://cs231n.github.io/assignments2026/assignment2/)。",
  "problems": [
   {
    "id": "conv-forward",
@@ -140,7 +140,7 @@
    },
    "hints": [
     "输出像素 (i, j) 的窗口是从 (i*S, j*S) 开始的 F×F 区域，循环里逐元素打擂台找最大。",
-    "窗口不会越界（题目保证 H、W 都能被窗口按步长走完），不需要额外判断。",
+    "按 H' = (H - F) // S + 1、W' = (W - F) // S + 1 确定输出尺寸（向下取整，末尾不足一个窗口的边缘丢弃），窗口自然不会越界。",
     "python 的 max() 配生成器一行就能取窗口最大值，但双重循环打擂台更能体会『池化 = 下采样 + 非线性』。"
    ],
    "knowledge": [

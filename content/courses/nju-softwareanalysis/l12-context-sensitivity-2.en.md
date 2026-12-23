@@ -131,7 +131,7 @@ As for how much it is worth: the course relays the conclusion of their empirical
 Call-site sensitivity encodes 'which call' as a call-site string; object sensitivity (also called allocation-site sensitivity in the literature) encodes the same thing in the following way: **using the allocation site of the receiver object (together with its heap context) as the context of the callee method**:
 
 $$
-Select(\_, \_, c'\colon o_i) = [o_j, \ldots, o_k, o_i] \qquad \text{其中 } c' = [o_j, \ldots, o_k]
+Select(\_, \_, c'\colon o_i) = [o_j, \ldots, o_k, o_i] \qquad \text{where } c' = [o_j, \ldots, o_k]
 $$
 
 Intuition: in object-oriented programs, 'which object this call operates on' is closer to the essence of data flow than 'which call site it enters from'—the same method acting on different receivers is inherently different logic. The rest of the algorithm remains unchanged word for word; only the definition of `Select` is replaced—this is precisely where the extensibility of the context-sensitive framework lies.
@@ -217,7 +217,7 @@ In all ten out of ten benchmarks, 2-obj is faster and more precise (the table ab
 Taking one more step toward efficiency is **type sensitivity**: the context does not use the allocation site of the receiver object itself, but rather the **type containing that allocation site** ($InType(o_i)$; note that this is the name of the class in which the allocation site is located, not the type of the object):
 
 $$
-Select(\_, \_, c'\colon o_i) = [t', \ldots, t'', InType(o_i)] \qquad \text{其中 } c' = [t', \ldots, t'']
+Select(\_, \_, c'\colon o_i) = [t', \ldots, t'', InType(o_i)] \qquad \text{where } c' = [t', \ldots, t'']
 $$
 
 All objects allocated in methods of the same class `X` ($o_3$, $o_5$, $o_7$) are given three contexts $[o_3]$, $[o_5]$, $[o_7]$ by object sensitivity for `foo()`, while type sensitivity gives only one $[X]$. It is a further merging (coarsening) of object sensitivity; **under the same $k$, its precision is no higher than that of object sensitivity**, in exchange for fewer clones and faster speed. Empirical measurements (from the same paper): in precision, object > type > call-site; in efficiency, type > object > call-site—type sensitivity is a commonly used compromise starting point in large-scale analysis.

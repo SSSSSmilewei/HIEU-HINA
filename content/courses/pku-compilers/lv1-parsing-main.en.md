@@ -75,7 +75,7 @@ The definitions of ASTs corresponding to other EBNF are similar and will not be 
 
 ?> **Suggestion:** Considering that many students have no prior experience writing large projects in C/C++, for those using C/C++, we recommend that you put the AST in a separate header file.
 <br><br>
-A header file is usually a file used to store declarations of variables/functions/classes. In short, if you need to use a variable or function defined in another file within a C/C++ file, you can use the form `#include "头文件名"` to introduce the relevant declarations from the header file.
+A header file is usually a file used to store declarations of variables/functions/classes. In short, if you need to use a variable or function defined in another file within a C/C++ file, you can use the form `#include "<header-file>"` to introduce the relevant declarations from the header file.
 <br><br>
 However, header files still differ somewhat from ordinary C/C++ source files in how they are written. In actual engineering projects, header files need to consider the issue of being `#include` multiple times. For example, if you `#include` the header file `B` in the header file `A`, and in the source file `C` you also `#include` both `A` and `B`, then the header file `B` will be `#include` twice. If you do not do anything about `B`, then the declarations in `B` will also appear twice, and then compilation will fail.
 <br><br>

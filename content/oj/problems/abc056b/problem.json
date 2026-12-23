@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "AtCoDeer the deer found two rectangles lying on the table, each with height 1 and width W. If we consider the surface of the desk as a $two-dimensional$ plane, the first rectangle covers the vertical range of [0,1] and the horizontal range of [a,$a+W$], and the second rectangle covers the vertical range of [1,2] and the horizontal range of [b,$b+W$], as shown in the following figure:\n\n<$image>$\n\nAtCoDeer will move the second rectangle horizontally so that it connects with the first rectangle. Find the minimum distance it needs to be moved.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nW a b\n\n### Output\n\nPrint the minimum distance the second rectangle needs to be moved.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 2 6\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 1 3\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n5 10 1\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* All input values are integers.\n* 1≤W≤10^5\n* 1≤a,b≤10^5\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "AtCoDeer the deer found two rectangles lying on the table, each with height 1 and width W. If we consider the surface of the desk as a $two-dimensional$ plane, the first rectangle covers the vertical range of [0,1] and the horizontal range of [a,$a+W$], and the second rectangle covers the vertical range of [1,2] and the horizontal range of [b,$b+W$], as shown in the following figure:\n\n<$image>$\n\nAtCoDeer will move the second rectangle horizontally so that it connects with the first rectangle. Find the minimum distance it needs to be moved.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nW a b\n\n### Output\n\nPrint the minimum distance the second rectangle needs to be moved.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 2 6\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 1 3\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n5 10 1\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* All input values are integers.\n* 1≤W≤10^5\n* 1≤a,b≤10^5\n",
+  "rating": 600
 }

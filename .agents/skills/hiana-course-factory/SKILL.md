@@ -45,6 +45,7 @@ npx -y bun@1.4.4 run .agents/skills/hiana-course-factory/scripts/audit_courses.t
 
 - 两边**块类型序列完全相同**：标题层级 1:1，段落、列表、表格、引用、`<details>` 逐块对应；增删段落两边同步。
 - 代码块、`$$` 公式块**两侧逐字相同**（代码注释用英文；公式里只有 `\text{}` 标签可以翻）——相同块在对照模式只显示一次。
+- **公式与控制字符铁律**：`$$` 仅限前后空行的独立块级公式，行内公式一律用 `$...$`（前端 `markdown.ts` 会把行内 `$$...$$` 拆成居中块；同时禁止裸 Kramdown `\(...\)`）；JSON 落盘字符串严禁出现字面双反斜杠 LaTeX（`\\frac` 等）或被吞反斜杠产生的控制字符（`U+0000–U+001F`，如 `\beta`/`\text` 变成 `\x08`/`\t`）。
 - 页首第一块是 `>` 免责声明引用块（中英各一，口径：非官方翻译、仅限本校非商业学习交流、版权归原作者、机器翻译要注明）；至多一个页标题 H1，正文用 `##` 起。
 - 零单语孤段：判据是真实 `alignBilingualBlocks` 输出里 `kind === "pair"` 且一侧为空的行，**全量每页跑**，计数相等不等于对齐。
 - 流程：先做一份人工样板页 → 写/抄对齐校验器 → 便宜模型批量（整页翻译走 `scripts/courses/cs61c/translate.py`，ZH→EN 走 `scripts/courses/pku-compilers/translate.py` 变体）→ 校验器退出码验收。
@@ -58,7 +59,7 @@ npx -y bun@1.4.4 run .agents/skills/hiana-course-factory/scripts/audit_courses.t
 2. **选判题方式**：每道官方编程题用原语言判（Python / C / C++ / Java / Go / SQL / RISC-V…），不降级成选择填空。`io` 只有 stdin → stdout；要 argv、多文件 C、只读驱动、`-pthread` / `-fopenmp` 这类编译参数一律用 `ctest`；Java 用 `junit`；大二进制夹具用 `otest`。
 3. **生成器三件套**放 `scripts/courses/<课>/`：`gen_assignments.py`（公开包，期望输出先留空）→ `fill_outputs.py`（参考解实跑回填）→ `verify_assignments.ts`（判题三态）。模板：`scripts/courses/cs336/verify_assignments.ts`、`scripts/courses/njuos/fill_outputs.py`。
 4. **数据放哪**：
-   - 公开包 `content/oj/assignments/<课>/<包>/assignment.json`：隐藏用例 `output` 留空占位，不放真答案；`item` 精确等于课程条目 id。
+   - 公开包 `content/oj/assignments/<课>/<包>/assignment.json`：隐藏用例 `output` 留空占位，不放真答案；`item` 精确等于课程条目 id；**同一作业包内每道题的可编辑 starter 文件名必须唯一**（禁止多题共用 `main.py`，前端按整包存草稿会互相覆盖）。
    - 完整用例 `.local/judge-data/<课>__<包>__<题>.json`（`{ id, tests }`，tests 整体覆盖）。
    - 参考解只放 `.staging/<课>-refs/<包>/`，绝不进公开仓库（仓库公开，学员能读）。
 5. **期望输出必须在沙箱里生成**（宿主机 gcc、sqlite 与沙箱行为不同）；并发题连跑 3 次逐字节一致才落盘。
@@ -72,8 +73,9 @@ npx -y bun@1.4.4 run .agents/skills/hiana-course-factory/scripts/audit_courses.t
 1. 课程里先有 `kind: exam` 条目（配一页「要做什么 / 复习指引」），位置照官方考试周。
 2. `content/exams/<课>-final.json`（`hiana-exam@1`）：`course` = 课程 slug，`item` = 那个 exam 条目 id（前端 `ExamEntry` 按 course + item 双键过滤）。题源优先官方往年卷 / examprep，答案取自官方解答。
 3. 字段别串：考核选项是 `choices`、单选 `answer`、多选 `answers`、填空 `accept`；练手题（course.json）是 `options` + `answer`。`points` 必须是数字。
-4. 数值题用 `scripts/courses/<课>/verify_exam.py`（Python / SymPy / mpmath）逐题重算 `accept` 里的值，算对才落盘；程序类答案调 `.staging/<课>-refs/` 参考解实跑取值。填空精确匹配，`accept` 穷举等价写法（`-1`/`−1`、`1/2`/`0.5`、`pi/2`/`π/2`）；复杂公式改选择题。
-5. 自检：`Exam.parse` 通过，且用答案键自答 `gradeLocal` 满分（体检脚本自动做）。
+4. 数值题用 `scripts/courses/<课>/verify_exam.py`（Python / SymPy / mpmath）逐题重算 `accept` 里的值，算对才落盘；程序类答案调 `.staging/<课>-refs/` 参考解实跑取值。填空精确匹配，`accept` 穷举等价写法（`-1`/`−1`、`1/2`/`0.5`、`pi/2`/`π/2`）；复杂公式改选择题（`ExamPage.tsx` 会把含 `$`/`\(`/`` ` `` 的选项走 `<Md />` KaTeX 渲染）。
+5. **单选答案分布门禁**：每份考核及每门课练手题里，≥ 3 选项的单选（题量 ≥ 6 时）正确项须覆盖至少 3 个位置、单位置占比 ≤ 45%；`explain` 复述选项内容而非写死「选 A / 选项 B」，避免打乱选项后解析错位。
+6. 自检：`Exam.parse` 通过，且用答案键自答 `gradeLocal` 满分（体检脚本自动做）。
 
 ## 阶段 5：协调者接线与用户视角 Review
 
