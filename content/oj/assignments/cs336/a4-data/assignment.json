@@ -5,7 +5,7 @@
   "title": "作业 4：Data——去重与质量过滤",
   "semester": "sp26",
   "language": "zh",
-  "source": "https://github.com/stanford-cs336/assignment4",
+  "source": "https://github.com/stanford-cs336/assignment4-data",
   "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
   "item": "a4",
   "repoDir": "assignment/a4",
@@ -150,8 +150,8 @@
         "python"
       ],
       "difficulty": "medium",
-      "statement": "实现规则式质量过滤器（官方 Assignment 4 的 quality filtering，Gopher 规则的简化版，见[讲义 14：数据二](/courses/cs336/learn/data-2)）。\n\n**输入**：\n\n- 第 1 行：`M wmin wmax lmin lmax alpha` —— `M` 篇文档与四条阈值（`lmin`、`lmax`、`alpha` 是小数）；\n- 接下来 `M` 行：每行一篇文档（空格分隔的词）。\n\n**三条规则**（全部满足才保留；边界闭区间）：\n\n1. 词数在 $[w_{\\min}, w_{\\max}]$ 内；\n2. 平均词长（所有词的字符数均值）在 $[l_{\\min}, l_{\\max}]$ 内；\n3. 纯字母词（只含英文字母，`str.isalpha` 口径）的比例 $\\ge \\alpha$。\n\n**输出**：第 1 行保留文档的 1 基序号（空格分隔）；第 2 行过滤掉的文档数。",
-      "statementEn": "Implement rule-based quality filtering (the quality-filtering stage of the official Assignment 4 — a simplified Gopher ruleset; see [Lecture 14: Data II](/courses/cs336/learn/data-2)).\n\n**Input**:\n\n- Line 1: `M wmin wmax lmin lmax alpha` — `M` documents and four thresholds (`lmin`, `lmax`, `alpha` are decimals);\n- Next `M` lines: one document per line (space-separated words).\n\n**Three rules** (keep a document only if all hold; bounds are inclusive):\n\n1. word count within $[w_{\\min}, w_{\\max}]$;\n2. mean word length (average number of characters per word) within $[l_{\\min}, l_{\\max}]$;\n3. fraction of purely alphabetic words (English letters only, per `str.isalpha`) $\\ge \\alpha$.\n\n**Output**: line 1 holds the 1-based indices of kept documents (space-separated); line 2 the filtered count.",
+      "statement": "实现规则式质量过滤器（官方 Assignment 4 的 quality filtering，Gopher 规则的简化版，见[讲义 14：数据二](/courses/cs336/learn/data-2)）。\n\n**输入**：\n\n- 第 1 行：`M wmin wmax lmin lmax alpha` —— `M` 篇文档与五个阈值参数（`lmin`、`lmax`、`alpha` 是小数）；\n- 接下来 `M` 行：每行一篇文档（空格分隔的词）。\n\n**三条规则**（全部满足才保留；边界闭区间）：\n\n1. 词数在 $[w_{\\min}, w_{\\max}]$ 内；\n2. 平均词长（所有词的字符数均值）在 $[l_{\\min}, l_{\\max}]$ 内；\n3. 纯字母词（只含英文字母，`str.isalpha` 口径）的比例 $\\ge \\alpha$。\n\n**输出**：第 1 行保留文档的 1 基序号（空格分隔）；第 2 行过滤掉的文档数。",
+      "statementEn": "Implement rule-based quality filtering (the quality-filtering stage of the official Assignment 4 — a simplified Gopher ruleset; see [Lecture 14: Data II](/courses/cs336/learn/data-2)).\n\n**Input**:\n\n- Line 1: `M wmin wmax lmin lmax alpha` — `M` documents and five threshold parameters (`lmin`, `lmax`, `alpha` are decimals);\n- Next `M` lines: one document per line (space-separated words).\n\n**Three rules** (keep a document only if all hold; bounds are inclusive):\n\n1. word count within $[w_{\\min}, w_{\\max}]$;\n2. mean word length (average number of characters per word) within $[l_{\\min}, l_{\\max}]$;\n3. fraction of purely alphabetic words (English letters only, per `str.isalpha`) $\\ge \\alpha$.\n\n**Output**: line 1 holds the 1-based indices of kept documents (space-separated); line 2 the filtered count.",
       "editable": [
         "quality.py"
       ],

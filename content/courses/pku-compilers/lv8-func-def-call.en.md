@@ -54,7 +54,7 @@ The definition of `CompUnit` has changed in this section; it allows multiple dif
 
 In Koopa IR, you can define other functions in the same way as defining a `@main` function. If a function has parameters, you can directly specify the parameter names and types in the parentheses after the function name. In use, a function's formal parameter variables are no different from other variables inside the function.
 
-In Koopa IR, a function call can be performed using the `call 函数名(参数, ...)` instruction. Whether the `call` instruction has a return value, and what type of return value it has, depends on the specific type of the function called by the instruction. If the `call` instruction does not have a return value, it cannot be written in the form `%v = call ...`.
+In Koopa IR, a function call can be performed using the `call <func-name>(<args>, ...)` instruction. Whether the `call` instruction has a return value, and what type of return value it has, depends on the specific type of the function called by the instruction. If the `call` instruction does not have a return value, it cannot be written in the form `%v = call ...`.
 
 For a function whose return type is `void`, omit the type annotation when defining the function, and when using the `ret` instruction inside the function, no return value needs to be attached. That is, when the function needs to return, you can directly write `ret`.
 
@@ -106,7 +106,7 @@ The target code generation part involves nothing more than the following questio
 * How to pass/receive function parameters?
 * How to pass/receive return values, and return from a function?
 
-The basis of these questions is all related to the RISC-V calling convention and the construction of stack frames (which is actually also part of the calling convention). It is recommended that you first review [the relevant content in Lv4.2](https://pku-minic.github.io/online-doc/#/lv4-const-n-var/var-n-assign?id=目标代码生成).
+The basis of these questions is all related to the RISC-V calling convention and the construction of stack frames (which is actually also part of the calling convention). It is recommended that you first review [the relevant content in Lv4.2](https://pku-minic.github.io/online-doc/#/lv4-const-n-var/var-n-assign?id=%E7%9B%AE%E6%A0%87%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90).
 
 ### Function calls and returns
 
@@ -139,7 +139,7 @@ Therefore, when a function establishes its own stack frame, it must reserve enou
 
 > “Why is this so troublesome?”
 
-There's no way around it; writing a compiler is a process of doing as the locals do. The compiler must follow the temperament of the target instruction set, generate correctly formatted instructions, and handle stack frames, parameter passing, and a whole bunch of other troublesome things according to the agreed rules. So, next time the code the compiler wrote for you reports an error, remember to coax the compiler nicely—it doesn't have it easy either. You also have to coax it when it reports a warning, because [warnings are as important as errors](https://pku-minic.github.io/online-doc/#/preface/facing-problems?id=面对问题完成实践的态度)!
+There's no way around it; writing a compiler is a process of doing as the locals do. The compiler must follow the temperament of the target instruction set, generate correctly formatted instructions, and handle stack frames, parameter passing, and a whole bunch of other troublesome things according to the agreed rules. So, next time the code the compiler wrote for you reports an error, remember to coax the compiler nicely—it doesn't have it easy either. You also have to coax it when it reports a warning, because [warnings are as important as errors](https://pku-minic.github.io/online-doc/#/preface/facing-problems?id=%E9%9D%A2%E5%AF%B9%E9%97%AE%E9%A2%98%E5%AE%8C%E6%88%90%E5%AE%9E%E8%B7%B5%E7%9A%84%E6%80%81%E5%BA%A6)!
 
 > “Programmers who write compilers don't have it easy either. So can you coax me nicely?”
 

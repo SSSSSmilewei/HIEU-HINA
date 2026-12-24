@@ -1,4 +1,4 @@
-# Lab 5: Sharded Key/Value Service
+# Official Local Lab 5: Sharded Key/Value Service
 
 > This page follows the official MIT 6.5840 materials (© MIT), lightly edited. For internal study use only.
 

@@ -1,3 +1,5 @@
+## 排序与简单处理
+
 ### 这是什么
 
 把一堆数据按某种顺序排好，就是**排序（sorting）**。从成绩单到字典，生活里「排好序」的东西到处都是：有序的数据一眼能看出最大最小、找东西快、重复项挤在一起。算法题也一样——数据一有序，很多问题立刻变简单。排序是算法课的第一课，也是刷题中使用频率最高的工具，很多题的最后一步只是「排个序再扫一遍」。
@@ -15,38 +17,42 @@
 
 ### 核心做法
 
-以一个典型的多关键字排序为例：$n$ 个学生，按分数从高到低排，同分按姓名字典序升序。C++ 的写法是给 `std::sort` 一个自定义比较函数：
+以一个典型的多关键字排序为例：$n$ 个学生，按分数从高到低排，同分按姓名字典序升序。
 
-```cpp
-#include <iostream>
-#include <string>
-#include <vector>
-#include <algorithm>
-using namespace std;
+**C 语言（C17）写法（使用 `<stdlib.h>` 的 `qsort`）：**
 
-struct Student {
-    string name;
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char name[32];
     int score;
-};
+} Student;
 
-int main() {
+// 比较函数：返回负数表示 x 排在 y 前面，正数表示 y 在前，0 表示相等
+int cmp_student(const void *pa, const void *pb) {
+    const Student *x = (const Student *)pa;
+    const Student *y = (const Student *)pb;
+    if (x->score != y->score) return (y->score > x->score) - (y->score < x->score); // 分数降序（避免减法溢出）
+    return strcmp(x->name, y->name);                                                // 同分姓名升序
+}
+
+int main(void) {
     int n;
-    cin >> n;
-    vector<Student> a(n);
-    for (auto& s : a) cin >> s.name >> s.score;
+    if (scanf("%d", &n) != 1) return 0;
+    Student a[1005];
+    for (int i = 0; i < n; ++i) scanf("%31s %d", a[i].name, &a[i].score);
 
-    // 比较函数：返回 true 表示 x 应排在 y 前面
-    sort(a.begin(), a.end(), [](const Student& x, const Student& y) {
-        if (x.score != y.score) return x.score > y.score;  // 分数降序
-        return x.name < y.name;                             // 同分姓名升序
-    });
+    qsort(a, (size_t)n, sizeof(Student), cmp_student);
 
-    for (auto& s : a) cout << s.name << " " << s.score << "\n";
+    for (int i = 0; i < n; ++i) printf("%s %d\n", a[i].name, a[i].score);
     return 0;
 }
 ```
 
-同样的逻辑，Python 写起来更短，`key` 参数直接给出排序依据：
+**Python 3 写法：**
 
 ```python
 n = int(input())
@@ -62,7 +68,7 @@ for name, score in students:
     print(name, score)
 ```
 
-拿输入「alice 90 / bob 90 / carol 85」跑一遍：alice 与 bob 同分，稳定排序保持 alice 在前，输出 alice、bob、carol，正确。注意 Python 里对分数取负（`-s[1]`）是为了把「降序」混进默认的升序比较；这个技巧只对数字有效，字符串键不能取负，那就改用 `reverse` 参数、分两遍稳定排序，或像 C++ 版那样写显式的比较逻辑。
+拿输入「alice 90 / bob 90 / carol 85」跑一遍：alice 与 bob 同分且按姓名升序 alice 在前，输出 alice、bob、carol，正确。注意 C 语言的 `qsort` 比较函数若直接写 `y->score - x->score`，在极大/极小整数相减时可能溢出，用 `(y->score > x->score) - (y->score < x->score)` 更稳妥；Python 里对分数取负（`-s[1]`）是为了把「降序」混进默认的升序比较，字符串键不能取负时改用 `reverse` 或分两遍稳定排序。
 
 ### 常见套路
 

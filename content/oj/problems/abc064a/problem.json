@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "AtCoDeer has three cards, one red, one green and one blue.\nAn integer between 1 and $9 (inclusive) is$ written on each card: r on the red card, g on the green card and b on the blue card.\nWe will arrange the cards in the order red, green and blue from left to right, and read them as a $three-digit$ integer.\nIs this integer a multiple of 4?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nr g b\n\n### Output\n\nIf the $three-digit$ integer is a multiple of 4, print `YES` ($case-sensitive)$; otherwise, print `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 3 2\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n2 3 4\n\nOutput:\nNO\n```\n\n### Note\n\n### Constraints\n\n* 1 ≤ r, g, b ≤ 9\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "AtCoDeer has three cards, one red, one green and one blue.\nAn integer between 1 and $9 (inclusive) is$ written on each card: r on the red card, g on the green card and b on the blue card.\nWe will arrange the cards in the order red, green and blue from left to right, and read them as a $three-digit$ integer.\nIs this integer a multiple of 4?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nr g b\n\n### Output\n\nIf the $three-digit$ integer is a multiple of 4, print `YES` ($case-sensitive)$; otherwise, print `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 3 2\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n2 3 4\n\nOutput:\nNO\n```\n\n### Note\n\n### Constraints\n\n* 1 ≤ r, g, b ≤ 9\n",
+  "rating": 600
 }

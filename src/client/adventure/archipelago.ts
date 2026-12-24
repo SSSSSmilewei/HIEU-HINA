@@ -223,17 +223,33 @@ export interface ArchipelagoLayout {
 /** 世界海图上岛的像素格放大倍数 */
 export const WORLD_K = 4;
 
-/** 横屏：九座岛按地理分布（北边冰原、南边沙丘与神殿、东边星象与符文），不是一条线 */
-const LAND_SPOTS: [number, number][] = [
-  [205, 545],
-  [455, 850],
-  [255, 200],
-  [665, 165],
-  [690, 520],
-  [930, 845],
-  [1110, 215],
-  [1160, 560],
-  [1300, 875],
+/** 横屏：九座岛按地理气候分布（北边冰原、南边沙丘与神殿、东边星象与符文），按 module.id 绑定，重排学习顺序不打乱地貌 */
+const SPOT_BY_ID: Record<string, [number, number]> = {
+  "enum-simulate": [205, 545],
+  greedy: [455, 850],
+  sorting: [255, 200],
+  "binary-search": [665, 165],
+  "graph-search": [690, 520],
+  "dp-intro": [930, 845],
+  math: [1110, 215],
+  strings: [1160, 560],
+  combinatorics: [1300, 875],
+};
+const LAND_SPOTS: [number, number][] = Object.values(SPOT_BY_ID);
+const ROUTES_BY_ID: [string, string][] = [
+  ["enum-simulate", "sorting"],
+  ["enum-simulate", "graph-search"],
+  ["enum-simulate", "greedy"],
+  ["sorting", "binary-search"],
+  ["binary-search", "graph-search"],
+  ["binary-search", "math"],
+  ["graph-search", "strings"],
+  ["graph-search", "dp-intro"],
+  ["greedy", "graph-search"],
+  ["greedy", "dp-intro"],
+  ["math", "strings"],
+  ["strings", "combinatorics"],
+  ["dp-intro", "combinatorics"],
 ];
 const LAND_ROUTES: [number, number][] = [
   [0, 2],
@@ -257,17 +273,28 @@ function islandSize(total: number, i: number): { cw: number; ch: number } {
   return { cw: Math.round(56 + t * 14 + (i % 3) * 2), ch: Math.round(28 + t * 6 + (i % 2) * 2) };
 }
 
-export function archipelagoLayout(totals: number[], portrait: boolean): ArchipelagoLayout {
+export function archipelagoLayout(totals: number[], portrait: boolean, ids?: readonly string[]): ArchipelagoLayout {
   const n = totals.length;
   if (!portrait) {
     const W = 1480;
     const H = 1040;
+    let extra = 0;
     const spots: WorldSpot[] = totals.map((t, i) => {
-      // 超过九座岛时，多出来的往右下排一列（以后加模块不至于叠在一起）
-      const [x, y] = LAND_SPOTS[i] ?? [1500, 160 + (i - LAND_SPOTS.length) * 240];
+      const id = ids?.[i];
+      // 按 module.id 查固定地理坐标（未传 ids 时回退按位置）；超过九座岛往右下排一列
+      const hit = id ? SPOT_BY_ID[id] : LAND_SPOTS[i];
+      const [x, y] = hit ?? [1500, 160 + extra++ * 240];
       return { x, y, ...islandSize(t, i) };
     });
-    const routes = LAND_ROUTES.filter(([a, b]) => a < n && b < n);
+    let routes: [number, number][];
+    if (ids && ids.length === n) {
+      const idxOf = new Map(ids.map((id, i) => [id, i]));
+      routes = ROUTES_BY_ID.map(([a, b]) => [idxOf.get(a), idxOf.get(b)] as const)
+        .filter((p): p is [number, number] => p[0] !== undefined && p[1] !== undefined)
+        .map(([a, b]) => [a, b]);
+    } else {
+      routes = LAND_ROUTES.filter(([a, b]) => a < n && b < n);
+    }
     return {
       W: Math.max(W, ...spots.map((s) => s.x + 220)),
       H: Math.max(H, ...spots.map((s) => s.y + 200)),

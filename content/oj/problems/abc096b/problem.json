@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There are three positive integers A, B and C written on a blackboard. E869120 performs the following operation K times:\n\n* Choose one integer written on the blackboard and let the chosen integer be n. Replace the chosen integer with 2n.\n\nWhat is the largest possible sum of the integers written on the blackboard after K operations?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\nK\n\n### Output\n\nPrint the largest possible sum of the integers written on the blackboard after K operations by E869220.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3 11\n1\n\nOutput:\n30\n```\n\n**Example 2**\n\n```text\nInput:\n3 3 4\n2\n\nOutput:\n22\n```\n\n### Note\n\n## Constraints\n\n* A, B and C are integers between 1 and $50 (inclusive)$.\n* K is an integer between 1 and $10 (inclusive)$.\n"
+  "tags": [
+    "greedy",
+    "math"
+  ],
+  "statementEn": "There are three positive integers A, B and C written on a blackboard. E869120 performs the following operation K times:\n\n* Choose one integer written on the blackboard and let the chosen integer be n. Replace the chosen integer with 2n.\n\nWhat is the largest possible sum of the integers written on the blackboard after K operations?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\nK\n\n### Output\n\nPrint the largest possible sum of the integers written on the blackboard after K operations by E869220.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3 11\n1\n\nOutput:\n30\n```\n\n**Example 2**\n\n```text\nInput:\n3 3 4\n2\n\nOutput:\n22\n```\n\n### Note\n\n## Constraints\n\n* A, B and C are integers between 1 and $50 (inclusive)$.\n* K is an integer between 1 and $10 (inclusive)$.\n",
+  "rating": 600
 }

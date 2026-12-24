@@ -1,10 +1,9 @@
 > 本页上半部分为英文原文、下半部分为中文翻译，或按你的语言设置只显示其一。英文原文来自 UC Berkeley Data 100 官方课程笔记（ds100.org/course-notes，© UC Berkeley Data 100 课程组，CC BY-NC-ND 4.0 署名—非商业性使用—禁止演绎），由生成脚本自官方源仓库汇编，未作改写：markdown 单元照抄、代码单元进代码围栏、文本输出附在代码后、纯图片输出未收录；中文翻译由海纳协会借助机器翻译批量完成、经抽查修订，是非官方译文，如有出入以英文原文为准。本站内容仅供本校师生内部非商业学习交流使用，不得对外转载。
 
-> **note — Learning Outcomes**
-> :class: dropdown
+> **note — 学习目标**
 > - 理解如何生成决策树
 > - 使用 `sklearn` 实现决策树
-> - 理解改进决策树的方法，包括随机森林
+> - 了解改进决策树的方法，包括随机森林
 
 ```python
 import seaborn as sns
@@ -27,7 +26,7 @@ warnings.filterwarnings("ignore")
 
 在数据科学生命周期的第二次传递中，我们介绍了数据处理和探索性数据分析的新工具。现在让我们把注意力转向建模。今天，我们将介绍一种称为决策树的新模型。
 
-## Multi-class Classification
+## 多分类
 
 在关于逻辑回归的讨论中，我们主要关注的是“二分类”任务，我们试图区分两个类别的标签（例如，“垃圾邮件”或“非垃圾邮件”）。然而，在现实生活中，我们经常有多类标签。例如，上周我们处理过的 Fashion-MNIST 数据集具有多种服装物品类别。我们如何对这种类型的数据进行分类？
 
@@ -78,25 +77,8 @@ array(['setosa'], dtype=object)
 
 我们还可以可视化这个分类器的决策边界。正如我们所看到的，这三个分类器中每个仍然具有线性决策边界，但现在有三条线而不是一条。
 
-`> **dropdown — Click to see the code**
-
-> ```python
-> from matplotlib.colors import ListedColormap
-> sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
->
-> xx, yy = np.meshgrid(np.arange(0, 7, 0.02),
->                      np.arange(0, 2.8, 0.02))
->
-> Z_string = logistic_regression_model.predict(np.c_[xx.ravel(), yy.ravel()])
-> categories, Z_int = np.unique(Z_string, return_inverse=True)
-> Z_int = Z_int 
-> Z_int = Z_int.reshape(xx.shape)
-> cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
-> sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="species")
-> plt.xlim(0, 7);
-> plt.ylim(0, 2.8);
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 from matplotlib.colors import ListedColormap
@@ -115,31 +97,46 @@ plt.xlim(0, 7);
 plt.ylim(0, 2.8);
 ```
 
-It turns out there are other (arguably) better models to use when it comes to multi-class classification.
+</details>
 
-In Data 100 so far, we've been talking about linear models. In Linear regression, the output is the weighted sum of the features. In logistic regression, the output is $\sigma$(the weighted sum of the features). 
+```python
+from matplotlib.colors import ListedColormap
+sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
 
-Today, we are going into the territory of non-linear models. There are many non-linear models, decision tree is one of them.
+xx, yy = np.meshgrid(np.arange(0, 7, 0.02),
+                     np.arange(0, 2.8, 0.02))
 
-## Decision Trees, conceptually
+Z_string = logistic_regression_model.predict(np.c_[xx.ravel(), yy.ravel()])
+categories, Z_int = np.unique(Z_string, return_inverse=True)
+Z_int = Z_int 
+Z_int = Z_int.reshape(xx.shape)
+cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
+sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="species")
+plt.xlim(0, 7);
+plt.ylim(0, 2.8);
+```
 
-A decision tree is simply a tree of questions that must be answered in a sequence to yield a predicted classification. For example, below is a classifier for animals. It starts by asking how many legs the animal has. If the answer is no, we immediately say snake. If the answer is four, the model is not quite sure, so we must ask an additional question: does it purr?  If the answer is yes, the animal is a cat; and if the answer is no, the animal is a dog. The other possibility is that the number of legs was two, in that case we have up to two additional questions we may need to ask before eventually deciding if it is a kangaroo, human, or parrot. Obviously this decision tree does not cover all animals. In principle, with the right sequence of questions, we could build a giant decision tree that could differentiate a vast number of animals.
+事实证明，在进行多分类时，还有其他（可以说更好的）模型可供使用。
 
-> **image — images/animal_tree.png**
-> :alt: Example of a decision tree
-> :width: 600
+在 Data 100 迄今为止的内容中，我们一直在讨论线性模型。在线性回归中，输出是特征的加权和；在逻辑回归中，输出是 $\sigma$(特征的加权和)。
 
-For our iris dataset, we can come up with a decision tree just by looking at the points. It's important to note in the following decision tree we use multiple features in a single node to make the tree simpler, but in reality decision tree will only make a split based on one feature at a time. We will see an example of an actual decision tree in the next section.
+今天，我们将进入非线性模型的领域。非线性模型有很多种，决策树就是其中之一。
 
-> **image — images/manual_tree.png**
-> :alt: Example of a decision tree on the iris data
-> :width: 600
+## 决策树的概念
 
-Just by looking at the tree, it seems we reached 100% accuracy on this dataset. However, this should call for some concerns about potential overfitting.
+决策树本质上就是一棵由按顺序回答的问题组成的树，最终得出预测的分类结果。例如，下面是一个动物分类器。它首先询问这种动物有几条腿。如果答案是没有，我们立即判断它是蛇。如果答案是四条，模型还不够确定，因此必须再问一个问题：它会发出呼噜声吗？如果答案是肯定的，这种动物就是猫；如果是否定的，就是狗。另一种可能是腿的数量为两条，在这种情况下，我们最多还需要再问两个问题，才能最终判断它是袋鼠、人类还是鹦鹉。显然，这棵决策树并没有涵盖所有动物。原则上，只要有合适的问题序列，我们就能构建一棵庞大的决策树来区分各种各样的动物。
 
-### Decision Trees in `sklearn`
+![Example of a decision tree](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/animal_tree.png)
 
-We can implement a decision tree easily using `sklearn`. Like other models we've been working with in this class so far, we would create an instance of the model, fit it on our training data, and use it to make predictions.
+对于我们的鸢尾花（iris）数据集，我们仅通过观察数据点就能构造出一棵决策树。需要注意的是，在下面的决策树中，我们在单个节点中使用了多个特征以使树更简洁，但在实际中，决策树每次只会基于一个特征进行划分。我们将在下一节看到实际决策树的示例。
+
+![Example of a decision tree on the iris data](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/manual_tree.png)
+
+单从这棵树来看，我们似乎在这个数据集上达到了 100% 的准确率。然而，这也应该引起我们对潜在过拟合问题的担忧。
+
+### 在 `sklearn` 中使用决策树
+
+我们可以使用 `sklearn` 轻松实现决策树。与我们在这门课中至今使用过的其他模型一样，我们会先创建一个模型实例，在训练数据上拟合它，然后用它进行预测。
 
 ```python
 from sklearn import tree
@@ -147,9 +144,9 @@ decision_tree_model = tree.DecisionTreeClassifier(criterion='entropy')
 decision_tree_model = decision_tree_model.fit(iris_data[["petal_length", "petal_width"]], iris_data["species"])
 ```
 
-You might noticed that we specified `criterion = 'entropy'` when instantiating the model. We will talk more about "entropy" in a later section.
+你可能注意到了，我们在实例化模型时指定了 `criterion = 'entropy'`。我们将在后面的章节中详细介绍“熵”（entropy）。
 
-We can use the fitted decision tree model to predict four random points in our original data:
+我们可以使用拟合好的决策树模型来预测原始数据中的四个随机数据点：
 
 ```python
 four_random_rows = iris_data.sample(4)
@@ -172,7 +169,7 @@ decision_tree_model.predict(four_random_rows[["petal_length", "petal_width"]])
 array(['setosa', 'setosa', 'virginica', 'versicolor'], dtype=object)
 ```
 
-We can also visualize how the decision tree is constructed using a package called `GraphViz`.
+我们还可以使用一个名为 `GraphViz` 的包来可视化决策树的构建过程。
 
 ```python
 import graphviz
@@ -184,20 +181,22 @@ graph = graphviz.Source(dot_data)
 graph
 ```
 
-In each box/node, we see:
+在每个方框/节点中，我们可以看到：
 
-- The decision rule applied to that node.
-- The entropy at that node (more later).
-- The number of samples that remain after applying all of the rules above this node.
-- The number of samples that remain in each class.
-- The most likely class. If there is a tie, this is the class that comes first.
+- 应用于该节点的决策规则。
+- 该节点的熵（稍后详述）。
+- 应用该节点以上所有规则后剩余的样本数量。
+- 各个类别中剩余的样本数量。
+- 最可能的类别。如果出现平局，则取排在最前面的类别。
 
-This visualization allows us to see exactly how the decision tree classifies each point. For example, if the `petal_length` of an iris flower is less than or equal to 1.75, we would classify it as `setosa`.
+这种可视化让我们可以清楚地看到决策树是如何对每个点进行分类的。例如，如果一朵鸢尾花的 `petal_length` 小于或等于 1.75，我们就会将其分类为 `setosa`。
 
-Like with the logistic regression model earlier, we can visualize the decision boundary of this tree.
+与之前的逻辑回归模型一样，我们可以可视化这棵树的决策边界。
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>点击查看代码</summary>
+
+```python
 sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
 
 xx, yy = np.meshgrid(np.arange(0, 7, 0.02),
@@ -211,7 +210,7 @@ cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
 sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="species");
 ```
 
-````
+</details>
 
 ```python
 from matplotlib.colors import ListedColormap
@@ -230,7 +229,7 @@ sns.scatterplot(data = iris_data, x = "petal_length", y="petal_width", hue="spec
 
 决策树具有非线性边界，并显示出100%准确率。但我们实际上获得了100%准确率吗？让我们检查一下！
 
-### Evaluating Tree Accuracy
+### 评估树的准确率
 
 要获得决策树的准确率，我们使用`sklearn`中实现的`accuracy_score`方法。
 
@@ -248,12 +247,7 @@ accuracy_score(predictions, iris_data["species"])
 
 要理解原因，让我们回顾一下早期的决策树。特别是，让我们看一个特定的节点，放大了右侧。
 
-> **figure — images/problematic_node.png**
-> ---
-> width: 300px
-> name: problematic-node
-> alt: 决策树失败的节点
-> ---
+![A node where decision tree failed](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/problematic_node.png)
 
 看起来这个节点还有三个样本尚未分类，1个是山鸢尾，2个是维吉尼亚，但决策树在此停止，没有进一步分裂。这导致我们错误地将一个山鸢尾分类了。
 
@@ -276,7 +270,7 @@ iris_data[(iris_data["petal_length"]> 2.45)&(iris_data["petal_width"]> 1.75)&(ir
 
 再一次，这种追求完美准确率的倾向应该让我们担忧过拟合。由于试图完美拟合训练数据，决策树模型对新数据点极其敏感，因此具有高方差。
 
-### Overfitting Tree Example
+### 决策树过拟合示例
 
 让我们看一个决策树明显过拟合的例子。
 
@@ -288,9 +282,10 @@ sns.scatterplot(data = iris_data, x = "sepal_length", y="sepal_width", hue="spec
 
 使用这两个特征拟合的决策树非常复杂，如下所示的可视化图表。我们可以看到，该树采用了一些极端具体的决策规则，试图完美地捕捉数据集中每个细节。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 sepal_decision_tree_model = tree.DecisionTreeClassifier(criterion="entropy")
 sepal_decision_tree_model = decision_tree_model.fit(iris_data[["sepal_length", "sepal_width"]], iris_data["species"])
 sns_cmap = ListedColormap(np.array(sns.color_palette())[0:3, :])
@@ -304,10 +299,9 @@ Z_int = Z_int
 Z_int = Z_int.reshape(xx.shape)
 cs = plt.contourf(xx, yy, Z_int, cmap=sns_cmap)
 sns.scatterplot(data = iris_data, x = "sepal_length", y="sepal_width", hue="species", legend=False);
-
 ```
 
-````
+</details>
 
 ```python
 sepal_decision_tree_model = tree.DecisionTreeClassifier(criterion="entropy")
@@ -327,19 +321,19 @@ sns.scatterplot(data = iris_data, x = "sepal_length", y="sepal_width", hue="spec
 
 我们可以看到实际的树看起来非常复杂。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 dot_data = tree.export_graphviz(sepal_decision_tree_model, out_file=None, 
                       feature_names=["sepal_length", "sepal_width"],  
                       class_names=["setosa", "versicolor", "virginica"],  
                       filled=True, rounded=True)  
 graph2 = graphviz.Source(dot_data)
 graph2
-
 ```
 
-````
+</details>
 
 ```python
 dot_data = tree.export_graphviz(sepal_decision_tree_model, out_file=None, 
@@ -359,20 +353,20 @@ HTML(graph2._repr_image_svg_xml())
 
 这是怎么发生的？有没有办法减少过拟合？为了理解这一点，我们首先需要了解决策树是如何算法上生成的。
 
-## Decision Tree Generation Algorithm
+## 决策树生成算法
 
 要了解决策树是如何工作的，我们首先需要定义一些新的度量指标。
 
-### Entropy
+### 熵
 
-设 $p_C$ 是节点中属于类 $C$ 的数据点的比例。例如，在我们之前看到的决策树顶部的那个节点，有 38 个山鸢尾、37 个杂色鸢尾和 35 个维吉尼亚鸢尾。所以 
+设 $p_C$ 是节点中属于类 $C$ 的数据点的比例。例如，在我们之前看到的决策树顶部的那个节点，有 38 个山鸢尾、37 个杂色鸢尾和 35 个维吉尼亚鸢尾。所以
 
 $$
-\begin{align*}
+\begin{aligned}
 &p_0 = 38/110 \approx 0.35\\
 &p_1 = 37/110 \approx 0.34\\
 &p_2 = 35/110 \approx 0.32.
-\end{align*}
+\end{aligned}
 $$
 
 有了这个，节点的 **熵** $S$ 定义为
@@ -386,16 +380,16 @@ $$
 
 “熵”这个术语来源于信息理论，它衡量了一个系统“不可预测”或“混乱”的程度。熵越大，节点就越不可预测。具体而言，
 
-- 一个所有数据都属于同一类的节点具有零熵。
-    - $−1 \log_2⁡ 1 = 0$ bits。
-- 一个数据在两个类别之间均匀分布的节点具有熵 1。
-    - $−0.5 \log_2⁡ 0.5 − 0.5 \log_2⁡ 0.5 = 1$ bit。
-- 一个数据在三个类别之间均匀分布的节点具有熵 1.58。
-    - $3 × (−0.33 \log_2⁡ 0.33) = 1.58$ bits。
-- 一个数据均匀分布在 C 个类别中的节点具有熵 $\log_2 C$。
-    - $C × (−1/C \log_2⁡ 1/C) = −\log_2⁡ 1/C = \log_2⁡ C$ bits。
+- 所有数据都属于同一类别的节点，其熵为零。
+    - $−1 \log_2 1 = 0$ 比特。
+- 数据在两个类别之间均匀分布的节点，其熵为 1。
+    - $−0.5 \log_2 0.5 − 0.5 \log_2 0.5 = 1$ 比特。
+- 数据在 3 个类别之间均匀分布的节点，其熵为 1.58。
+    - $3 × (−0.33 \log_2 0.33) = 1.58$ 比特。
+- 数据均匀分布到 C 个类别中的节点，其熵为 $\log_2 C$。
+    - $C × (−1/C \log_2 1/C) = −\log_2 1/C = \log_2 C$ 比特。
 
-### Generating Trees with Entropy
+### 使用熵生成决策树
 
 我们如何使用熵来生成决策树？
 
@@ -414,30 +408,28 @@ $$
 
 现在我们具备生成决策树算法所需的一切。
 
-> **警告 — 决策树生成算法**
->
-> - 所有数据都始于根节点
-> - 重复以下操作直到每个节点都是“纯”或“不可拆分”的：
->     - 选择最佳特征 $x$ 和最佳拆分值 $\beta$，使得拆分结果的加权熵最小，例如 $x$ = `petal_width`， $\beta = 0.8$ 的损失为 $0.66$
->     - 将数据拆分为两个节点，一个是 $x \leq \beta$，另一个是 $x > \beta$。
->
+> **warning — 决策树生成算法**
+> - 所有数据最初都位于根节点中
+> - 重复以下步骤，直到每个节点要么是*纯的*（pure），要么是*不可再分的*（unsplittable）：
+>     - 选择*最佳特征* $x$ 和*最佳划分值* $\beta$，使得划分后得到的**加权熵**最小化，例如 $x$ = `petal_width`、$\beta = 0.8$ 时的损失为 $0.66$
+>     - 将数据划分为两个节点，一个满足 $x \leq \beta$，另一个满足 $x > \beta$。
 
 我们如何理解“纯”或“不可拆分”？
 
 - 仅包含一个类别的样本的节点称为“**纯**”节点。
 - 具有来自不同类别的重叠数据点且因此无法拆分的节点称为“**不可拆分**”。我们在第一个决策树示例中看到了这一点，该决策树使用 `petal_length` 和 `petal_width` 拟合。
 
-## Avoiding Overfitting
+## 避免过拟合
 
 现在我们了解了决策树的工作原理，让我们关注过拟合问题，并讨论使用决策树避免或减少过拟合的方法。
 
-### Restricting Tree Complexity
+### 限制树的复杂度
 
 使用我们的算法构建的“完全成熟”决策树有过拟合的风险。在线性模型中，我们引入了“正则化”的概念。然而，正则化在决策树上下文中没有意义，因为决策树没有起权重作用的参数，所以我们无法使用 L1 或 L2 正则化。我们必须想出新的想法。
 
 第一个类别想法是不允许完全成熟的树。
 
-#### Preventing Growth
+#### 限制生长
 
 由于决策树倾向于提出极端具体的规则以完美拟合训练数据，我们可以设置一个或多个特殊规则来防止树完全生长。
 
@@ -448,7 +440,7 @@ $$
 - 不要允许树中节点深度超过 7 层。
     - 在 `sklearn` 中，这个超参数名为“`max_depth`”
 
-#### Pruning
+#### 剪枝
 
 另一种方法是允许树在拟合时完全生长，然后剪掉树上不那么有用的分支。在剪枝树的过程中，我们通常寻找仅影响小部分数据点的规则。
 
@@ -456,13 +448,11 @@ $$
 
 回想一下，当节点中包含来自不同类别的多个样本时，`predict` 方法会简单地返回最常见的类，而 `predict_proba` 方法会返回属于每个类的样本比例。
 
-### Random Forest
+### 随机森林
 
 正如我们之前所见，一个完全生长的决策树几乎总是会过度拟合数据。它具有低模型偏差，但高模型方差。换句话说，数据集中的小变化会导致非常不同的决策树。例如，以下两个模型是在同一数据的不同子集上训练的。我们可以看到它们的结果非常不同。
 
-> **image — images/two_trees.png**
-> :alt: Two trees fitted on different subset of the same dataset
-> :width: 400
+![Two trees fitted on different subset of the same dataset](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_decision_tree/images/two_trees.png)
 
 随机森林的思想是利用这种方差：构建许多决策树，并取多数投票。
 
@@ -480,20 +470,19 @@ $$
 
 让我们通过以下方式总结上述内容，即随机森林算法：
 
-> **警告 — 随机森林算法**
->
-> - 引导训练数据 $T$ 次。对于每次重采样，通过执行以下操作拟合决策树：
->     - 从一个节点中的数据开始。重复以下操作直到所有节点都是*纯净*或*不可分割*的：
->         - 选择一个不纯净的节点
->         - 选择 $m$ 特征的随机子集。选择最佳特征 $x$ 和最佳拆分值 $\beta$，使得结果拆分的加权熵最小化
->         - 将数据拆分为两个节点，一个是 $x \leq \beta$，另一个是 $x > \beta$
-> - 进行预测时，让 $T$ 个决策树给出其预测并进行多数投票。
+> **warning — 随机森林算法**
+> - 对训练数据进行 $T$ 次自助重采样（Bootstrap）。对于每次重采样，按以下步骤拟合一棵决策树：
+>     - 从所有数据都在同一个节点开始。重复以下步骤，直到所有节点都是*纯的*或*不可再分的*：
+>         - 选择一个不纯的节点
+>         - 随机选取包含 $m$ 个特征的子集。选择最佳特征 $x$ 和最佳划分值 $\beta$，使划分后得到的加权熵最小化
+>         - 将数据划分为两个节点，一个满足 $x \leq \beta$，另一个满足 $x > \beta$
+> - 在预测时，获取这 $T$ 棵决策树的预测结果，并采用多数投票（majority vote）决定最终预测。
 
 请注意，算法中有两个超参数：$T$ 和 $m$。要选取最佳值，我们可以使用验证或交叉验证。
 
 在本节中，我们讨论了三种解决决策树过拟合问题的方法：阻止增长、剪枝和随机森林。这些想法通常是“启发式”的，这意味着它们无法证明是最优的或数学上最优的。相反，它们是某些人认为听起来不错、实施后在实践中令人满意地工作的想法。
 
-## Summary and Context
+## 总结与背景
 
 为了总结我们在本讲座中讨论的内容，决策树提供了一种替代逻辑回归的哲学：不是特征的加权和，我们使用一系列是/否问题。
 

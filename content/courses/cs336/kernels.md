@@ -54,32 +54,24 @@ print(f"32 heads: {total} B = {total / 2**30:.1f} GiB per layer (scores only)")
 
 实跑输出：单头 $4096^2\times 2=33554432$ B，即 32 MiB；32 个头一层就是 1.0 GiB——这还只是前向的一张得分表，标准实现还要物化归一化概率矩阵，反向要么再存一遍要么重算。每层每样本都来这么一份，显存立刻爆炸；练手题第 2 题考的就是这个 32 MiB。
 
-### 算例二：单查询在线 softmax 走一遍
+### 算例二：单查询在线 softmax 手算追踪
 
-取作业 2 第 1 题公开用例的规模：$d=2$、$T=4$、块大小 $B=2$，查询 $q=(1.0,\ 0.5)$，键、值各 4 行。按上面的三步递推逐块走：
+取一个一维小算例体会重缩放：$T=4$ 个位置、块大小 $B=2$，已缩放得分依次为 $s = [0.0,\ 1.0,\ 2.0,\ 0.0]$，对应标量值 $v = [1.0,\ 0.0,\ 1.0,\ 0.0]$。按上述三步递推逐块更新：
 
-```python
-# Worked example: single-query online softmax, d=2, T=4, block size B=2
-import math
-q  = [1.0, 0.5]
-K  = [[1, 0], [0, 1], [1, 1], [0, 0]]
-V  = [[1, 0], [0, 1], [0, 0], [1, 1]]
-m, l, acc = -math.inf, 0.0, [0.0, 0.0]
-for j in range(0, 4, 2):                              # stream key/value blocks
-    s = [sum(q[i]*k[i] for i in range(2)) / math.sqrt(2) for k in K[j:j+2]]
-    m_new = max(m, max(s))                            # running max
-    a = 0.0 if m == -math.inf else math.exp(m - m_new)
-    l  = l*a + sum(math.exp(si - m_new) for si in s)  # rescale, then add
-    acc = [c*a for c in acc]
-    for i, si in enumerate(s):
-        e = math.exp(si - m_new)                      # stable exponentials
-        acc = [acc[c] + e*V[j+i][c] for c in range(2)]
-    m = m_new
-    print(f"block: m = {m:.6f}, l = {l:.6f}")
-print("o = " + " ".join(f"{c/l:.6f}" for c in acc))
+```text
+init:    m = -inf,  l = 0,       acc = 0
+block 1  (scores [0, 1], values [1, 0]):
+         m_new = max(-inf, 1) = 1
+         l     = 0 + exp(0 - 1) + exp(1 - 1) = 0.3679 + 1.0000 = 1.3679
+         acc   = 0 + 0.3679 * 1 + 1.0000 * 0 = 0.3679
+block 2  (scores [2, 0], values [1, 0]):
+         m_new = max(1, 2) = 2,   rescale factor a = exp(1 - 2) = 0.3679
+         l     = 1.3679 * 0.3679 + exp(2 - 2) + exp(0 - 2) = 0.5032 + 1.0000 + 0.1353 = 1.6385
+         acc   = 0.3679 * 0.3679 + 1.0000 * 1 + 0.1353 * 0 = 1.1353
+final:   o = acc / l = 1.1353 / 1.6385 = 0.6929
 ```
 
-实跑输出：第 1 块后 $m=0.707107$、$l=1.702189$；第 2 块先把旧和乘 $e^{0.707107-1.060660}=0.702189$ 重缩放再累加，得 $m=1.060660$、$l=2.541484$；最终 $o=(0.412521,\ 0.330238)$。作业 2 第 1 题要求输出的正是每块的运行统计与最终向量——这两个 $m$、$l$ 就是判题用例第一行的标准答案。
+可以验证，一次性对全部 4 个得分做标准 softmax 同样得到 $o = (e^0 + e^2)/(e^0 + e^1 + e^2 + e^0) = 8.3891 / 12.1073 = 0.6929$。作业 2 第 1 题要求你把这个递推推广到 $d$ 维向量并输出每块的运行统计 $(m, l)$ 与最终输出向量。
 
 ### Triton：块级编程模型
 

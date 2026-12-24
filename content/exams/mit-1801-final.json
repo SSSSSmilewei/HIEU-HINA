@@ -20,12 +20,12 @@
           "type": "choice",
           "prompt": "$f(x) = x^3e^x$ 的导数 $f'(x)$ 是？",
           "choices": [
+            "$x^3e^x + x^2e^x$",
             "$e^x(x^3 + 3x^2)$",
             "$3x^2e^x$",
-            "$x^3e^x + x^2e^x$",
             "$e^x(3x^2)$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 2,
           "explain": "乘积法则：$3x^2e^x + x^3e^x = e^x(x^3 + 3x^2)$。"
         },
@@ -34,12 +34,12 @@
           "type": "choice",
           "prompt": "$f(x) = \\sin(2x)$ 的七阶导数 $f^{(7)}(x)$ 是？",
           "choices": [
-            "$-128\\cos(2x)$",
-            "$128\\cos(2x)$",
             "$-128\\sin(2x)$",
-            "$-64\\cos(2x)$"
+            "$-64\\cos(2x)$",
+            "$128\\cos(2x)$",
+            "$-128\\cos(2x)$"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 2,
           "explain": "每求一次导乘 2、相位转 $\\pi/2$；七次后 $2^7\\cos(2x + 7\\pi/2) = -128\\cos(2x)$。"
         }
@@ -73,12 +73,12 @@
           "type": "choice",
           "prompt": "用导数的**定义**算出的 $\\dfrac{d}{dx}\\left(\\dfrac{x}{x + 1}\\right)$ 是？",
           "choices": [
-            "$\\dfrac{1}{(x + 1)^2}$",
             "$\\dfrac{1}{x + 1}$",
             "$\\dfrac{x}{(x + 1)^2}$",
-            "$-\\dfrac{1}{(x + 1)^2}$"
+            "$-\\dfrac{1}{(x + 1)^2}$",
+            "$\\dfrac{1}{(x + 1)^2}$"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 3,
           "explain": "$\\displaystyle\\lim_{t \\to x}\\frac{\\frac{t}{t+1} - \\frac{x}{x+1}}{t - x} = \\lim_{t \\to x}\\frac{1}{(t + 1)(x + 1)} = \\frac{1}{(x+1)^2}$。"
         },
@@ -133,12 +133,12 @@
           "type": "choice",
           "prompt": "下面关于这条曲线的说法，**错误**的是？",
           "choices": [
-            "图像关于 $y$ 轴对称（偶函数）",
             "水平渐近线是 $y = 0$",
-            "没有竖直渐近线",
-            "图像关于原点对称（奇函数）"
+            "图像关于原点对称（奇函数）",
+            "图像关于 $y$ 轴对称（偶函数）",
+            "没有竖直渐近线"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 2,
           "explain": "它是**奇函数**（关于原点对称），关于 $y$ 轴对称的说法错误。"
         }
@@ -202,12 +202,12 @@
           "type": "choice",
           "prompt": "$\\displaystyle\\lim_{n \\to \\infty}\\sum_{i=1}^n \\sqrt{1 + \\frac{2i}{n}}\\cdot\\frac2n$ 等于？",
           "choices": [
-            "$2\\sqrt3 - \\dfrac23$",
-            "$\\dfrac23(3)^{3/2}$",
             "$2\\sqrt3$",
-            "$\\dfrac43\\sqrt3$"
+            "$\\dfrac23(3)^{3/2}$",
+            "$\\dfrac43\\sqrt3$",
+            "$2\\sqrt3 - \\dfrac23$"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 3,
           "explain": "它是 $\\sqrt{1 + x}$ 在 $[0, 2]$ 上的右黎曼和：$\\displaystyle\\int_0^2\\sqrt{1 + x}\\,dx = \\tfrac23(1 + x)^{3/2}\\Big|_0^2 = 2\\sqrt3 - \\tfrac23$。"
         },
@@ -252,12 +252,12 @@
           "type": "choice",
           "prompt": "$\\displaystyle\\int_1^2 x\\ln x\\,dx$ 等于？",
           "choices": [
-            "$2\\ln 2 - \\dfrac34$",
             "$2\\ln 2 - \\dfrac12$",
             "$\\ln 2 - \\dfrac34$",
+            "$2\\ln 2 - \\dfrac34$",
             "$2\\ln 2 - 1$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 2,
           "explain": "分部积分（$u = \\ln x$）：$\\tfrac12 x^2\\ln x\\Big|_1^2 - \\displaystyle\\int_1^2\\tfrac12 x\\,dx = 2\\ln 2 - \\tfrac34$。"
         }
@@ -292,12 +292,12 @@
           "type": "choice",
           "prompt": "去核球的体积等于？",
           "choices": [
-            "$\\dfrac{\\sqrt3\\pi a^3}{2}$",
             "$\\dfrac{4\\pi a^3}{3}$",
+            "$\\dfrac{\\sqrt3\\pi a^3}{2}$",
             "$\\dfrac{\\pi a^3}{2}$",
             "$\\dfrac{3\\sqrt3\\pi a^3}{4}$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 3,
           "explain": "柱壳法：$V = 2\\pi\\displaystyle\\int_{a/2}^a x \\cdot 2\\sqrt{a^2 - x^2}\\,dx$；令 $u = x^2$ 算得 $V = \\dfrac{\\sqrt3\\pi a^3}{2}$。"
         }
@@ -331,8 +331,8 @@
           "prompt": "$t$ 年后剩余的质量公式是？",
           "choices": [
             "$m = 100\\left(\\dfrac12\\right)^{t/1600}$ 毫克",
-            "$m = 100e^{t/1600}$ 毫克",
             "$m = 100 - \\dfrac{t}{1600}$ 毫克",
+            "$m = 100e^{t/1600}$ 毫克",
             "$m = 100e^{-t/160}$ 毫克"
           ],
           "answer": 0,
@@ -382,12 +382,12 @@
           "type": "choice",
           "prompt": "$\\ln(1 + x)$ 在 0 处的泰勒级数是？",
           "choices": [
-            "$x - \\dfrac{x^2}{2} + \\dfrac{x^3}{3} - \\dfrac{x^4}{4} + \\cdots = \\displaystyle\\sum_{n=1}^\\infty (-1)^{n+1}\\dfrac{x^n}{n}$",
-            "$1 + x + \\dfrac{x^2}{2} + \\dfrac{x^3}{6} + \\cdots$",
             "$x + x^2 + \\dfrac{x^3}{2} + \\cdots$",
-            "$-\\left(x + \\dfrac{x^2}{2} + \\dfrac{x^3}{3} + \\cdots\\right)$"
+            "$x - \\dfrac{x^2}{2} + \\dfrac{x^3}{3} - \\dfrac{x^4}{4} + \\cdots = \\displaystyle\\sum_{n=1}^\\infty (-1)^{n+1}\\dfrac{x^n}{n}$",
+            "$-\\left(x + \\dfrac{x^2}{2} + \\dfrac{x^3}{3} + \\cdots\\right)$",
+            "$1 + x + \\dfrac{x^2}{2} + \\dfrac{x^3}{6} + \\cdots$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 3,
           "explain": "由 $f^{(n)}(x) = \\dfrac{(-1)^{n+1}(n-1)!}{(1 + x)^n}$ 逐项写出。"
         },
@@ -440,12 +440,12 @@
           "type": "choice",
           "prompt": "证明的正确出发点是？",
           "choices": [
-            "比较三个函数的**导数**的大小，再从 0 积到 $t$（三个函数在 0 处的值都是 0）",
             "比较三个函数在很大的 $x$ 处的值",
             "对三边同时取 $\\tan$",
+            "比较三个函数的**导数**的大小，再从 0 积到 $t$（三个函数在 0 处的值都是 0）",
             "用中值定理分别给三个函数找临界点"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 2,
           "explain": "三个导数满足 $\\dfrac{1}{1 + x^2} - \\dfrac{2x^2}{(1 + x^2)^2} < \\dfrac{1}{1 + x^2} < 1$（$x > 0$），从 0 积分即得结论——命题成立。"
         }

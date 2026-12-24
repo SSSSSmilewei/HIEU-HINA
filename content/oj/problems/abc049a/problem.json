@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Given a lowercase English letter c, determine whether it is a vowel. Here, there are five vowels in the English alphabet: `a`, `e`, `i`, `o` and `u`.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nc\n\n### Output\n\nIf c is a vowel, print `vowel`. Otherwise, print `consonant`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\na\n\nOutput:\nvowel\n```\n\n**Example 2**\n\n```text\nInput:\nz\n\nOutput:\nconsonant\n```\n\n**Example 3**\n\n```text\nInput:\ns\n\nOutput:\nconsonant\n```\n\n### Note\n\n### Constraints\n\n* c is a lowercase English letter.\n"
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "Given a lowercase English letter c, determine whether it is a vowel. Here, there are five vowels in the English alphabet: `a`, `e`, `i`, `o` and `u`.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nc\n\n### Output\n\nIf c is a vowel, print `vowel`. Otherwise, print `consonant`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\na\n\nOutput:\nvowel\n```\n\n**Example 2**\n\n```text\nInput:\nz\n\nOutput:\nconsonant\n```\n\n**Example 3**\n\n```text\nInput:\ns\n\nOutput:\nconsonant\n```\n\n### Note\n\n### Constraints\n\n* c is a lowercase English letter.\n",
+  "rating": 600
 }

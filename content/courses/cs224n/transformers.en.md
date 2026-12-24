@@ -50,7 +50,7 @@ $$\alpha_{ij} = \frac{\exp\!\left(q_i^{\top} k_j / \sqrt{d}\right)}{\sum_{j'=1}^
 
 A single call of self-attention has a weakness: it is best at softly picking out roughly **one value** — a weighted average over all positions — and attending to two or more things at once requires a careful balancing act in the key-query dot products. **Multi-head attention** runs self-attention $k$ times on the same input, each with its own key, query, and value transformations, then combines the outputs. For each head $\ell \in \{1, \ldots, k\}$ there is a separate set of projections:
 
-$$K^{(\ell)}, Q^{(\ell)}, V^{(\ell)} \in \mathbb{R}^{d \times d/k}, \qquad k_j^{(\ell)} = K^{(\ell)} x_j, \quad q_i^{(\ell)} = Q^{(\ell)} x_i, \quad v_j^{(\ell)} = V^{(\ell)} x_j$$
+$$K^{(\ell)}, Q^{(\ell)}, V^{(\ell)} \in \mathbb{R}^{(d/k) \times d}, \qquad k_j^{(\ell)} = K^{(\ell)} x_j, \quad q_i^{(\ell)} = Q^{(\ell)} x_i, \quad v_j^{(\ell)} = V^{(\ell)} x_j$$
 
 Each head performs (scaled dot-product) attention independently, and each output $h_i^{(\ell)}$ lives in the reduced dimensionality $d/k$:
 
@@ -58,7 +58,7 @@ $$h_i^{(\ell)} = \sum_{j=1}^{n} \alpha_{ij}^{(\ell)} v_j^{(\ell)}$$
 
 Finally, concatenate the $k$ head outputs along the feature axis ($k$ chunks of $d/k$ reassembled into $d$) and pass through an output projection $O$:
 
-$$h_i = O\,\big[v_i^{(1)}; \ldots; v_i^{(k)}\big], \qquad O \in \mathbb{R}^{d \times d}$$
+$$h_i = O\,\big[h_i^{(1)}; \ldots; h_i^{(k)}\big], \qquad O \in \mathbb{R}^{d \times d}$$
 
 Why reduce each head to $d/k$? The implementation makes it obvious: reshape $XQ \in \mathbb{R}^{n \times d}$ directly into $\mathbb{R}^{n \times k \times d/k}$ (likewise for $XK$ and $XV$), then transpose to $\mathbb{R}^{k \times n \times d/k}$ — the **head axis behaves like a batch axis**, $k$ heads run their own low-dimensional attention in parallel, and apart from the final concatenation and projection the total matrix sizes match single-head attention in $d$ dimensions. So multi-head costs almost nothing extra: the total computation is unchanged, merely distributed across $k$ lower-rank heads. Each head thereby gains freedom — attending to different patterns in different subspaces and constructing values differently. Post-training, one routinely observes heads specializing, say, in adjacent syntax versus long-distance agreement.
 
@@ -94,9 +94,9 @@ Odd as the bias looks, it lets models "train short, test long" — partially sol
 
 Is a stack of self-attention layers already a deep network? No — it lacks the **elementwise nonlinearity** deep learning runs on. Compute the collapse directly: stacking two self-attention layers yields
 
-$$o_i = \sum_{j=1}^{n} \alpha_{ij}^{(2)} V^{(2)} \sum_{k=1}^{n} \alpha_{jk}^{(1)} x_k = \sum_{k=1}^{n} \alpha^{*}_{ik} V^{*} x_k$$
+$$o_i = \sum_{j=1}^{n} \alpha_{ij}^{(2)} V^{(2)} \sum_{k=1}^{n} \alpha_{jk}^{(1)} V^{(1)} x_k = \sum_{k=1}^{n} \alpha^{*}_{ik} V^{*} x_k$$
 
-where $\alpha^{*}_{ik} = \alpha_{jk} \sum_{j=1}^{n} \alpha_{ij}$ and $V^{*} = V^{(2)} V^{(1)}$ — **two layers collapse into one**: a linear combination of a linear transformation of the input, no richer than a single layer. The fix: after each self-attention layer, apply a small feed-forward network **independently to each word's representation**,
+where $\alpha^{*}_{ik} = \sum_{j=1}^{n} \alpha_{ij}^{(2)} \alpha_{jk}^{(1)}$ and $V^{*} = V^{(2)} V^{(1)}$ — **two layers collapse into one**: a linear combination of a linear transformation of the input, no richer than a single layer. The fix: after each self-attention layer, apply a small feed-forward network **independently to each word's representation**,
 
 $$h_i^{\mathrm{FF}} = W_2\, \mathrm{ReLU}(W_1 h_i + b_1) + b_2, \qquad W_1 \in \mathbb{R}^{5d \times d}, \quad W_2 \in \mathbb{R}^{d \times 5d}$$
 
@@ -157,7 +157,7 @@ A whole research line asks whether the quadratic bill can be avoided (Linformer 
 
 ## Mapping to the on-site assignment
 
-This page maps onto **the on-site Assignment 4, "Transformer: multi-head self-attention and causal masking"** (the official Assignment 5). The assignment's core is Sections 2–3 of this page turned into code: implement scaled dot-product attention from scratch — the $Q$, $K$, $V$ projections, the $(XQ)(XK)^{\top}$ scores, the division by $\sqrt{d}$, the row-wise softmax, the final product with $XV$; implement the causal mask (push the $j > i$ scores to a large negative constant before the softmax, and watch how it blocks information leaks); then grow one head into many (reshape the projections so the head axis acts like a batch axis, attend in parallel, concatenate, output-project). The three classic failure points all have anchors on this page: the mask constant should be a large negative like $-10^5$, not a true infinity; multi-head dimensions are $d/k$ with scaling by $\sqrt{d/k}$; and the order of residual versus layer normalization (pre-norm) decides whether your network trains at all. The fine-tuning experiments in the assignment's second half run exactly the standard encoder blocks of Section 6.
+This page maps onto **the on-site Assignment 4, "Transformer: multi-head self-attention and encoder block"** (adapted from the core operators of official Assignment 5). Task 1 implements scaled dot-product and multi-head self-attention (with optional causal masking) — $Q$, $K$, $V$ projections, per-head scaling by $\sqrt{d/k}$, large negative masking (e.g. $-10^9$) before softmax, concatenation, and output projection; Task 2 assembles a full single-layer Transformer encoder block (multi-head attention + residual + Post-Norm layer normalization + two-layer ReLU feed-forward + residual + Post-Norm layer normalization). Follow the problem statement's exact conventions: per-head dimension $d/k$ with scaling $\sqrt{d/k}$, and **Post-Norm** layer normalization matching the original Transformer paper (the full pretraining/fine-tuning experiments of official A5 require a GPU environment outside the sandbox).
 
 ## Summary
 

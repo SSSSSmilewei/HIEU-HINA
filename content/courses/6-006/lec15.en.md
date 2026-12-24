@@ -190,7 +190,7 @@ def fib(n):
 - Fast and easy to generalize!
 - Equivalent to maximum-weight path in Subproblem DAG:
 
-（图示见官方 PDF 第 6 页）
+(Figure: see the official PDF, page 6.)
 
 ## Bowling Code
 

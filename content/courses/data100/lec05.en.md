@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Recognize common file formats
 > * Categorize data by its variable type
@@ -419,9 +420,7 @@ After loading data into a file, it's a good idea to take the time to understand 
 * **Ordinal qualitative variables**: categories with ordered levels. Specifically, ordinal variables are those where the difference between levels has no consistent, quantifiable meaning. Some examples include levels of education (high school, undergrad, grad, etc.), income bracket (low, medium, high), or Yelp rating. 
 * **Nominal qualitative variables**: categories with no specific order. For example, someone's political affiliation or Cal ID number.
 
-> **image — images/variable_types.png**
-> :alt: Classification of variable types
-> :width: 500
+![Classification of variable types](https://raw.githubusercontent.com/DS-100/course-notes/main/content/eda/images/variable_types.png)
 
 Note that many variables don't sit neatly in just one of these categories. Qualitative variables could have numeric levels, and conversely, quantitative variables could be stored as strings. 
 
@@ -446,12 +445,15 @@ To fully understand the temporality of the data, it also may be necessary to sta
 #### Temporality with `pandas`' `dt` accessors 
 Let's briefly look at how we can use `pandas`' `dt` accessors to work with dates/times in a dataset using the dataset you'll see in Lab 3: the Berkeley PD Calls for Service dataset.
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 calls = pd.read_csv("data/Berkeley_PD_-_Calls_for_Service.csv")
 calls.head()
 ```
-````
+
+</details>
 
 ```python
 calls = pd.read_csv("data/Berkeley_PD_-_Calls_for_Service.csv")
@@ -641,7 +643,6 @@ Now, let's walk through the data-cleaning and EDA workflow to see what can we le
 
 We will examine the data included in the [original CDC database](https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html), which we downloaded in 2026.
 
-
 ### CSVs and Field Names
 Suppose this dataset was saved as a CSV file located in `data/flu/`.
 
@@ -655,8 +656,10 @@ To try out options 1 and 2, you can view or download the flu data from the [lect
 
 Next, let's try out option 3 using the `Python` file object. We'll look at the first four lines:
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 with open("data/flu/ILINet.csv", "r") as f:
     i = 0
     for row in f:
@@ -665,7 +668,8 @@ with open("data/flu/ILINet.csv", "r") as f:
         if i > 3:
             break
 ```
-````
+
+</details>
 
 ```python
 with open("data/flu/ILINet.csv", "r") as f:
@@ -694,8 +698,10 @@ You may recall that all line breaks in text files are encoded as the special new
 
 If you're curious, we can use the `repr()` function to return the raw string with all special characters:
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 with open("data/flu/ILINet.csv", "r") as f:
     i = 0
     for row in f:
@@ -704,7 +710,8 @@ with open("data/flu/ILINet.csv", "r") as f:
         if i > 3:
             break
 ```
-````
+
+</details>
 
 ```python
 with open("data/flu/ILINet.csv", "r") as f:
@@ -1030,7 +1037,6 @@ Lines 71-78 (inclusive) are shown below:
     77          |   1958   7    1958.542      315.86      315.86      314.98     -1
     78          |   1958   8    1958.625      314.93      314.93      315.94     -1
 
-
 Notice how: 
 
 - The values are separated by white space, possibly tabs.
@@ -1182,12 +1188,15 @@ As expected Jan, Feb, Sep, Oct, Nov, and Dec have 61 occurrences and the rest 62
 
 Next let's explore **days** `Days` itself, which is the number of days that the measurement equipment worked.
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 sns.displot(co2['Days']);
 plt.title("Distribution of days feature"); # suppresses unneeded plotting output
 ```
-````
+
+</details>
 
 ```python
 sns.displot(co2['Days']);
@@ -1200,12 +1209,15 @@ Finally, let's check the last time feature, **year** `Yr`.
 
 Let's check to see if there is any connection between missing-ness and the year of the recording.
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 sns.scatterplot(x="Yr", y="Days", data=co2);
 plt.title("Day field by Year"); # the ; suppresses output
 ```
-````
+
+</details>
 
 ```python
 sns.scatterplot(x="Yr", y="Days", data=co2);
@@ -1225,12 +1237,15 @@ plt.title("Day field by Year"); # the ; suppresses output
 ### Understanding Missing Value 2: `Avg`
 Next, let's return to the -99.99 values in `Avg` to analyze the overall quality of the CO<sub>2</sub> measurements. We'll plot a histogram of the average CO<sub>2</sub> measurements
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 # Histograms of average CO2 measurements
 sns.displot(co2['Avg']);
 ```
-````
+
+</details>
 
 ```python
 # Histograms of average CO2 measurements
@@ -1268,12 +1283,15 @@ How should we address the invalid `Avg` data?
 
 Remember we want to fix the following plot:
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 sns.lineplot(x='DecDate', y='Avg', data=co2)
 plt.title("CO2 Average By Month");
 ```
-````
+
+</details>
 
 ```python
 sns.lineplot(x='DecDate', y='Avg', data=co2)
@@ -1355,8 +1373,10 @@ What's a **reasonable** estimate?
 
 To answer this question, let's zoom in on a short time period, say the measurements in 1958 (where we know we have two missing values).
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 # results of plotting data in 1958
 
 def line_and_points(data, ax, title):
@@ -1382,7 +1402,8 @@ line_and_points(data_year(co2_impute, year), axes[2], title="3. Missing Interpol
 fig.suptitle(f"Monthly Averages for {year}")
 plt.tight_layout()
 ```
-````
+
+</details>
 
 ```python
 # results of plotting data in 1958
@@ -1418,15 +1439,17 @@ However there is some appeal to **option C, Imputing**:
 * Shows seasonal trends for CO<sub>2</sub>
 * We are plotting all months in our data as a line plot
 
-
 Let's replot our original figure with option 3:
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 sns.lineplot(x='DecDate', y='Avg', data=co2_impute)
 plt.title("CO2 Average By Month, Imputed");
 ```
-````
+
+</details>
 
 ```python
 sns.lineplot(x='DecDate', y='Avg', data=co2_impute)
@@ -1452,13 +1475,16 @@ The data you present depends on your research question.
 
 * You might be happier with a **coarser granularity** of average year data!
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 co2_year = co2_impute.groupby('Yr').mean()
 sns.lineplot(x='Yr', y='Avg', data=co2_year)
 plt.title("CO2 Average By Year");
 ```
-````
+
+</details>
 
 ```python
 co2_year = co2_impute.groupby('Yr').mean()

@@ -22,7 +22,8 @@
 - **计数相等不等于对齐**：段落数碰巧相等时，错位段照样产生孤段。最终判据只有真实对齐器，全量每页跑。
 - **块切分的隐形规则**：段落别以 `1. ` / `- ` 开头（会被切成列表）；`<details>` 要整块成对；表格要有 `| --- |` 分隔行；行首 `$$` 开启公式块直到某行以 `$$` 结尾——散文里行内公式折到行首会**吞掉后面整段**（伪数学锚），翻译前先扫 math 块里有没有 `<div`、`<img` 或成串英文虚词。
 - **公式里的中文标签**：只允许在 `\text{}` 里；批量前先扫全库（含行内 `$…$`）建 zh→en 映射表，缺一条映射，校验器「公式一致」和「英文零中文」就互相卡死。
-- **Python 写 LaTeX 一律 `r'''…'''`**：普通字符串里 `\b`、`\f`、`\\` 会被吞成控制字符。写完扫 `[\x00-\x08\x0b\x0c\x0e-\x1f]`。
+- **Python 写 LaTeX 一律 `r'''…'''`**：普通字符串里 `\b`、`\f`、`\t`、`\\` 会被吞成控制字符（如 `\beta` 变 `\x08eta`、`\text`/`\times` 变 `<TAB>ext`/`<TAB>imes`）。写完必扫 `[\x00-\x08\x0b\x0c\x0e-\x1f]` 与 `<TAB>(ext|imes|au|heta|op|o\b)`，以及 JSON 落盘字符串里的字面双反斜杠 LaTeX（`\\frac` 等，源码写 `\\frac` 解析后应为单反斜杠 `\frac`）。
+- **`$$` 只能单独成块**：`src/client/markdown.ts` 会把行内 `$$...$$` 当 `displayMode: true` 居中块渲染，破坏段落流；行内公式一律用 `$...$`，独立公式块 `$$` 前后空行；同时禁止保留 Kramdown 的裸 `\(...\)`。
 - **散文里别写裸 `$200`**：两个金额会被当成一对行内公式。写成「200 美元」。
 - **英文页残留中文只查散文块**：代码 / 公式块里的中文字符串按「两侧逐字相同」合法；页首声明里的「海纳协会」也合法。
 - **免责声明关键词是按课写死的**：从别的课抄校验器 / 翻译管线时，中英两个关键词都要换，换完跑一次确认旧报错消失。
@@ -51,6 +52,7 @@
 - **期望输出必须在沙箱里生成**：宿主机 gcc 与沙箱对未定义行为、sqlite 对浮点求和结果不同。
 - **Venus**：`.s` 注释只能写英文；判题固定 `-ms`（默认 2 万步），否则官方 50 万步上限吃 3GB 内存必 MLE。
 - **CE 检查要在运行状态之前**：javac 失败让整条 bash 非零退出，先看 stderr 有没有编译报错，否则 CE 全报成 RE。
+- **同一作业包内 starter 文件名必须唯一**：`src/client/ide/Workspace.tsx` 按「整份作业包」持久化代码草稿；若包内多道题共用同一个 `main.py`，学员做第 2 题时会覆盖第 1 题代码。每题应独立命名（如 `hash_object.py`、`tree_parse.py`），体检脚本会对同包多题复用同名可编辑文件告警/拦截。
 - **平台上限**：单用例输入 / 输出 ≤ 1 MiB，每题 ≤ 200 用例，提交 ≤ 20 文件 ≤ 256KB。官方 .db 二进制过不了 JSON，做确定性子集导成 SQL 文本。
 
 **隐藏数据**
@@ -75,6 +77,7 @@
 - **`ExamEntry` 按 `course` + `item` 双键过滤**（`src/client/components/ExamEntry.tsx`）：以前只按 item 过滤，`exam-final` 这种通用 id 在多门课之间串台。所以考核 JSON 的 `course` 必须精确等于课程 slug。
 - 考核用 `choices`，练手题用 `options`；考核多选是 `type: "multi"` + `answers`，练手题多选是 `type: "choice"` + `answer` 数组。生成后立刻冒烟一次 `Exam.parse`。
 - 新增考核要同时改 `src/worker/examData.ts`（import + `ALL_EXAMS`）和 `tests/exams.test.ts` 的 `EXAMS.size`，体检脚本会核对三者一致。
+- **单选答案不能扎堆**：`ExamPage.tsx` 与 `Practice.tsx` 目前按 JSON 原序渲染选项。批产课程极易把正确项全放下标 0（选 A 得 2/3 分）。出完卷必须检定：≥ 3 选项单选（题量 ≥ 6）至少覆盖 3 个不同位置、单位置占比 ≤ 45%；且 `explain` 应直接复述正确含义而非写死「选 A / 选项 B」，方便安全打乱。`ExamPage.tsx` 已支持含 `$`/`\(`/`` ` `` 的选项走 `<Md />` KaTeX 渲染。
 - 填空按 `normalizeText` 精确匹配（去首尾空白、合并空白、大小写敏感、不懂数学等价），`accept` 要穷举写法。
 - SymPy：负底分数次幂走复分支，实立方根用 `sp.real_root`；别按下标取 `solve()` 结果，代回验证；定积分用 `mpmath.quad` 数值比；带分数次幂的符号加 `positive=True`。
 
@@ -112,10 +115,11 @@ content/oj/assignments/<slug>/ 的作业包 → content/exams/<slug>-*.json。�
 - [ ] 体检脚本 `--only <课>`：0 ERR；WARN 逐条处理或写进交付说明
 - [ ] 首条目 `guide`；每个必学条目有站内页面 / 练习 / 作业包 / 考核之一
 - [ ] 每页 `.md` + `.en.md` 齐，真实对齐器 0 孤段，代码 / 公式块两侧逐字相同，页首有声明
+- [ ] 全课 MD 与 JSON 无非法控制字符（`\x08`/`\t` 吞公式）、无双反斜杠 LaTeX（`\\frac`）、无行内 `$$...$$` 或裸 `\(...\)`
 - [ ] 视频是真实可播的 B 站 / YouTube（API 验过），没有编造的 BV
-- [ ] 每道官方编程题是 OJ 题，原语言判；`verify_assignments.ts` 参考解全 AC、骨架全非 AC
+- [ ] 每道官方编程题是 OJ 题，原语言判；同作业包内各题 starter 文件名唯一不覆盖；`verify_assignments.ts` 参考解全 AC、骨架全非 AC
 - [ ] 隐藏用例只在 `.local/judge-data/`，公开包里是空占位；参考解只在 `.staging/<课>-refs/`
-- [ ] 考核：`Exam.parse` 过，`course` / `item` 对得上，数值题验算脚本过，答案键自答满分
+- [ ] 考核：`Exam.parse` 过，`course` / `item` 对得上，数值题验算脚本过，答案键自答满分，单选分布均衡（≥ 3 位置、单位置 ≤ 45%）且解析不写死选项字母
 - [ ] 协调者已接线：`order.json`、`examData.ts`、`tests/exams.test.ts`、`docs/learning.md`
 - [ ] 不同模型家族的用户视角 Review 做过，问题已实修并复验
 - [ ] `npm run build` / `npx tsc --noEmit -p .` / `npx -y bun@1.4.4 test` 三道门禁全绿

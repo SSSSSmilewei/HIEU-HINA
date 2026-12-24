@@ -188,7 +188,7 @@ $$
 
 $A$ 可以读成「重要性权重之比」：候选权重 $P(x')/Q(x' \mid x)$ 除以当前状态权重 $P(x)/Q(x \mid x')$。公式只需要密度比 $P(x')/P(x)$，归一化常数不必已知——这正是 MCMC 对 MRF 友好的根本原因。官方保证：足够多轮之后，样本将来自真分布 $P(x)$。
 
-为什么成立：候选由 $Q$ 抽出、再以 $A$ 接受，向 $x'$ 的实际转移概率是 $T(x' \mid x) = Q(x' \mid x)\,A(x' \mid x)$（被拒时留在原地）。要证细节平衡，先注意：若 $A(x' \mid x) < 1$，则 $\frac{P(x')\,Q(x \mid x')}{P(x)\,Q(x' \mid x)} > 1$，反向接受率必为 $A(x \mid x') = 1$；设此情形，按定义展开：
+为什么成立：候选由 $Q$ 抽出、再以 $A$ 接受，向 $x'$ 的实际转移概率是 $T(x' \mid x) = Q(x' \mid x)\,A(x' \mid x)$（被拒时留在原地）。要证细节平衡，先注意：若 $A(x' \mid x) < 1$，则 $\frac{P(x')\,Q(x \mid x')}{P(x)\,Q(x' \mid x)} < 1$，从而其倒数 $\frac{P(x)\,Q(x' \mid x)}{P(x')\,Q(x \mid x')} > 1$，反向接受率必为 $A(x \mid x') = 1$；设此情形，按定义展开：
 
 $$
 P(x)\,Q(x' \mid x)\,A(x' \mid x) = P(x')\,Q(x \mid x') = P(x')\,Q(x \mid x')\,A(x \mid x')
@@ -231,7 +231,7 @@ $$
 
 提议就是全条件，接受率恒为 1、从不出废样本；代价是接受率高通常意味着挪动小、探索慢——官方笔记提醒「高接受率往往伴随慢探索」。
 
-走样 Gibbs（collapsed Gibbs sampling）在抽全条件前先把一部分变量边缘化掉：三个变量 $A, B, C$，普通 Gibbs 依次抽 $P(A \mid B, C)$、$P(B \mid A, C)$、$P(C \mid A, B)$，collapsed 版可把 $B$ 积掉、只抽 $P(A \mid C)$ 与 $P(C \mid A)$。代表应用是主题模型（LDA）：先积掉话题 $\mathbf{B}$ 与话题向量 $\boldsymbol{\pi}$，再逐词位从「话题-词」与「文档-话题」两组 Dirichlet-多项式计数比的乘积里抽话题指派，做普通 Gibbs。
+坍缩 Gibbs（collapsed Gibbs sampling）在抽全条件前先把一部分变量边缘化掉：三个变量 $A, B, C$，普通 Gibbs 依次抽 $P(A \mid B, C)$、$P(B \mid A, C)$、$P(C \mid A, B)$，collapsed 版可把 $B$ 积掉、只抽 $P(A \mid C)$ 与 $P(C \mid A)$。代表应用是主题模型（LDA）：先积掉话题 $\mathbf{B}$ 与话题向量 $\boldsymbol{\pi}$，再逐词位从「话题-词」与「文档-话题」两组 Dirichlet-多项式计数比的乘积里抽话题指派，做普通 Gibbs。
 
 ## 混合与收敛诊断
 

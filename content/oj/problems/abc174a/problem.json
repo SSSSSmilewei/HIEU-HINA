@@ -565,6 +565,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You will turn on the air conditioner if, and only if, the temperature of the room is 30 degrees Celsius or above.\n\nThe current temperature of the room is X degrees Celsius. Will you turn on the air conditioner?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint `Yes` if you will turn on the air conditioner; print `No` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n25\n\nOutput:\nNo\n```\n\n**Example 2**\n\n```text\nInput:\n30\n\nOutput:\nYes\n```\n\n### Note\n\n### Constraints\n\n* -$40 \\leq X \\leq 40$\n* X is an integer.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "You will turn on the air conditioner if, and only if, the temperature of the room is 30 degrees Celsius or above.\n\nThe current temperature of the room is X degrees Celsius. Will you turn on the air conditioner?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint `Yes` if you will turn on the air conditioner; print `No` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n25\n\nOutput:\nNo\n```\n\n**Example 2**\n\n```text\nInput:\n30\n\nOutput:\nYes\n```\n\n### Note\n\n### Constraints\n\n* -$40 \\leq X \\leq 40$\n* X is an integer.\n",
+  "rating": 500
 }

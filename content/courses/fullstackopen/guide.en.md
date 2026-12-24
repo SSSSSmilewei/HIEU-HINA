@@ -1,3 +1,5 @@
+> This page is an in-site study guide prepared by the Haina Association for the University of Helsinki's Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), for internal non-commercial study and exchange only.
+
 # Full Stack Open Study Guide
 
 ## What this course is
@@ -10,13 +12,13 @@ The course is built by the teaching team led by Matti Luukkainen. You do not nee
 
 Every chapter here has a Chinese page and an English page: the Chinese is the official translation maintained by the Helsinki team in the official repository, and the English is the official original of the same chapter. Both are reproduced as-is under CC BY-NC-SA 3.0 for non-commercial study within our school only, as noted in the quote block at the top of every page.
 
-The official Chinese translation does not always track the latest English revision, so for some chapters the English shown here is the official historical version that the Chinese translation was based on. That way the two panes you read side by side are the same edition of the material and the paragraphs line up.
+The official Chinese translation does not always track the latest English revision, so for some chapters the English shown here is the official historical version that the Chinese translation was based on. That way the two panes you read side by side are the same edition of the material and the paragraphs line up. Note also that **the official Chinese translation of Part 13a stops after line 87**; the remainder of that chapter retains the official English text as-is.
 
 ## How to study on this site
 
 The fourteen parts are numbered from 0 and the official advice is to study them in order (mastery learning): read the material, do enough exercises of one part, and only then move on. The viewer lets you switch between Chinese, English and side-by-side mode; when a translation feels off, switch to the English original and compare.
 
-Each reading item carries a few comprehension checks — multiple choice, fill-in and code questions. Code questions run and are judged right in the browser. They are our own supplements for checking that you really understood the chapter; they do not replace the official exercises.
+Reading items carry comprehension checks (42 in-site practice questions in total, covering multiple choice, fill-in, and in-browser code exercises) to verify that you understood each chapter; they supplement rather than replace the official exercises. **This course does not include an in-site timed final exam**; progress is evaluated primarily through the 42 in-site practice checks and the official exercise submission system (studies.cs.helsinki.fi).
 
 ## How to do the official exercises
 

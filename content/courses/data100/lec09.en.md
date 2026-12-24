@@ -1,14 +1,13 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
->
-> - Understand how to appropriately collect data to help answer a question. 
+> - Understand how to appropriately collect data to help answer a question.
 
 In data science, understanding characteristics of a population starts with having quality data to investigate. While it is often impossible to collect all the data describing a population, we can overcome this by properly sampling from the population. In this note, we will discuss appropriate techniques for sampling from populations. 
 
-> **image — images/data_life_cycle_sampling.png**
-> :alt: Data science lifecycle diagram
+![Data science lifecycle diagram](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sampling/images/data_life_cycle_sampling.png)
 
 ## Censuses and Surveys
 
@@ -31,8 +30,7 @@ Let's define some useful vocabulary:
 
 While ideally, these three sets would be exactly the same, they usually aren't in practice. For example, there may be individuals in your sampling frame (and hence, your sample) that are not in your population. And generally, sample sizes are much smaller than population sizes.
 
-> **image — images/samplingframe.png**
-> :alt:  Illustration of the population, sampling frame, the overlap between the population and the sampling frame, and then the sample. The sample is fully contained by the sampling frame, and part of its area is made up the sampling frame that doesn't overlap with the population.
+![Illustration of the population, sampling frame, the overlap between the population and the sampling frame, and then the sample. The sample is fully contained by the sampling frame, and part of its area is made up the sampling frame that doesn't overlap with the population.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sampling/images/samplingframe.png)
 
 ## Sampling: A Case Study
 
@@ -121,21 +119,15 @@ Consider the following sampling scheme:
 * To create your sample, take that student and every 10th student listed after that (e.g. Students 8, 18, 28, 38, etc.).
 
 > **tip — Is this a probability sample?**
-> :class: dropdown
->
->   Yes. For a sample [n, n + 10, n + 20, …, n + 1190], where 1 <= n <= 10, the probability of that sample is 1/10. Otherwise, the probability is 0. 
+> Yes. For a sample [n, n + 10, n + 20, …, n + 1190], where 1 <= n <= 10, the probability of that sample is 1/10. Otherwise, the probability is 0. 
 >
 >   Only 10 possible samples!
 
 > **tip — Does each student have the same probability of being selected?**
-> :class: dropdown
->
->   Yes. Each student is chosen with a probability of 1/10. Since there are only 10 possible samples, each sample is equally likely, and each student is in exactly 1 of the 10 samples, there is exactly 1 out of 10 possible outcomes where any specific student is selected.
+> Yes. Each student is chosen with a probability of 1/10. Since there are only 10 possible samples, each sample is equally likely, and each student is in exactly 1 of the 10 samples, there is exactly 1 out of 10 possible outcomes where any specific student is selected.
 
 > **tip — Is this a simple random sample?**
-> :class: dropdown
->
->   No. The chance of selecting (8, 18) is 1/10; the chance of selecting (8, 9) is 0.
+> No. The chance of selecting (8, 18) is 1/10; the chance of selecting (8, 9) is 0.
 
 ### Example Scheme 3: Stratified Random Sampling
 Suppose you want to interview a representative sample of **12 students** enrolled in Data 100.
@@ -145,13 +137,9 @@ Suppose you want to interview a representative sample of **12 students** enrolle
 - I conduct an SRS with **n=1** on the 100 graduate students, and an SRS with **n=11** on the 1,100 undergraduates.
 
 > **tip — Does each student have the same probability of being selected?**
-> :class: dropdown
->
 > **Yes**. Each student is chosen with probability 1/100
 
 > **tip — Is there any benefit or downside to sampling this way?**
-> :class: dropdown
->
 > **Yes, a benefit!** We have **guaranteed proportional representation** of undergrads and grad students. In other words, we have **reduced chance error** (i.e., variance).
 >
 > There are also some limitations:
@@ -173,8 +161,6 @@ Often times, for whatever reason, we cannot obtain a truly representative sample
 * 9 of the grad students are enjoying the class, and 5 of the undergrads are enjoying the class
 
 > **tip — Based on just these 20 students, how can we make a good guess of the percentage of all students in this class who are enjoying it?**
-> :class: dropdown
->
 > We might notice that although the number of grads and undergrads in the room is equal, across the whole class there are a lot more undergrads than grad students. We might then want to **overweight** the opinions of the 10 undergrads relative to the 10 grad students.
 >
 > However, in order to trust this estimate, we have made a pretty **huge assumption**! This assumes that the 10 grad students are representative of all 100 grad students, and the 10 undergrads are representative of all 1100 undergrads.

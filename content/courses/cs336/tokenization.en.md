@@ -20,40 +20,31 @@ On disk, text is a byte string. Modeling raw bytes (256 symbols) makes sequences
 
 Byte-Pair Encoding (BPE) is the most common way to learn such a vocabulary, and its training loop is surprisingly simple:
 
-```python
-# BPE training (byte-level): learn merges one round at a time
-words = [(list(word_bytes), count) for word, count in corpus]  # initial symbols
-merges = []
-for _ in range(num_merges):
-    pairs = Counter()
-    for symbols, count in words:           # count adjacent pairs, weighted by frequency
-        for i in range(len(symbols) - 1):
-            pairs[(symbols[i], symbols[i + 1])] += count
-    if not pairs:
-        break
-    best = min(pairs, key=lambda p: (-pairs[p], p))  # most frequent; ties -> lexicographic
-    merges.append(best)
-    for idx, (symbols, count) in enumerate(words):  # apply merge left-to-right
-        out, i = [], 0
-        while i < len(symbols):
-            if i + 1 < len(symbols) and (symbols[i], symbols[i + 1]) == best:
-                out.append(symbols[i] + symbols[i + 1]); i += 2
-            else:
-                out.append(symbols[i]); i += 1
-        words[idx] = (out, count)
+```text
+# conceptual pseudocode for BPE training
+initialize corpus as (symbol_sequence, frequency) pairs
+merges <- []
+repeat num_merges times:
+    count weighted frequency of every adjacent symbol pair (a, b)
+    if no adjacent pairs remain: break
+    pick pair (a*, b*) maximizing frequency (with deterministic tie-breaking)
+    append (a*, b*) to merges
+    replace all non-overlapping occurrences of (a*, b*) with a*b* (left-to-right)
 ```
 
-Each round merges the **most frequent adjacent symbol pair** into a new symbol, repeating until `num_merges` merges are learned. The official Assignment 1 fixes ties by taking the **lexicographically smallest** pair — not a mathematical requirement, but it makes everyone's learned vocabulary bit-for-bit reproducible (the on-site Task 1 keeps the same convention).
+Each round merges the **most frequent adjacent symbol pair** into a new symbol, repeating until `num_merges` merges are learned. The official Stanford CS336 Assignment 1 breaks ties by taking the **lexicographically largest** pair (while the simplified on-site Task 1 specifies **lexicographically smallest**) — tie-breaking is not a mathematical requirement, but fixing it makes everyone's learned vocabulary bit-for-bit reproducible.
 
 ### A worked example
 
-Run the classic Sennrich example. The corpus has `low` ×5, `lower` ×2, `newest` ×3, `widest` ×1, all initially split into characters:
+Run the classic Sennrich example (using the on-site lexicographically-smallest tie-break). The corpus has `low` ×5, `lower` ×2, `newest` ×3, `widest` ×1, all initially split into characters:
 
 ```text
 corpus:  low×5  lower×2  newest×3  widest×1
-round 1: (l,o)×6 -> "lo"   now  lo w ×5 | lo w e r ×2 | n e w e s t ×3 | w i d e s t
-round 2: (lo,w)×7 -> "low"  (e,s)×4 and (es,t)×4 tie; lexicographic (e,s) wins next
-round 3: (e,s) -> "es"; round 4: (es,t) -> "est"
+round 1: (l,o)×7 and (o,w)×7 tie -> merge (l,o) to "lo"
+         now  lo w ×5 | lo w e r ×2 | n e w e s t ×3 | w i d e s t ×1
+round 2: (lo,w)×7 -> "low"
+         remaining top pairs: (e,s)×4 and (s,t)×4 tie; (e,s) wins next
+round 3: (e,s)×4 -> "es";  round 4: (es,t)×4 -> "est"
 merges:  l o -> lo,  lo w -> low,  e s -> es,  es t -> est
 encode "lowest" -> [low][est]  (apply merges in learned order, greedily left-to-right)
 ```
@@ -63,7 +54,7 @@ Two details to notice: first, the `(l,o)` count for `low` also counted the one i
 ### Common pitfalls
 
 - **Where did the spaces go**: real implementations fold spaces into tokens (GPT-2 uses `Ġ` for a leading space); skip this and `hello world` becomes indistinguishable from `helloworld`.
-- **Special symbols**: tokens like `` go before any BPE merge; the official Assignment 1 asks you to strip special symbols from the corpus before training.
+- **Special symbols**: tokens like `<|endoftext|>` go before any BPE merge; the official Assignment 1 asks you to strip special symbols from the corpus before training.
 - **Unreproducible ties**: without a fixed tie-breaking rule, two training runs on the same corpus learn different vocabularies — judging, reproduction, and safety audits all break.
 - **Token count ≠ characters ≠ words**: a Chinese character often becomes 1–3 tokens (three UTF-8 bytes); losses computed per token cannot be compared with per-character perplexities without care.
 - **BPE is a compressor**: at heart it is greedy compression of the corpus — larger `num_merges` means higher compression and shorter sequences, so the compute budget and vocabulary size are knobs you turn together.

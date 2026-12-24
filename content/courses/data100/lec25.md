@@ -2,13 +2,12 @@
 
 重要提示：必须在发布此页面之前为图像添加替代文本。
 
-> **注意 — 学习成果**
->
-> - 剖析奇异值分解（SVD），并使用它计算主成分
-> - 深入理解如何解释主成分分析（PCA）
-> - 了解 PCA 在某些真实世界上下文中的应用
+> **note — 学习目标**
+> - 剖析奇异值分解（SVD）并用其计算主成分
+> - 更深入地理解如何解释主成分分析（PCA）
+> - 了解 PCA 在一些现实场景中的应用
 
-## PCA as Loss Minimization
+## 将 PCA 视为损失最小化
 
 我们经常处理包含*许多*列/特征的高维度数据。考虑到所有这些维度，这个数据难以可视化和建模。然而，高维度空间中的并非所有数据都有用——可能存在重复的特征或异常值，使数据看起来比实际更复杂。高维度数据的**内在维度**是最简洁的表示。
 
@@ -46,59 +45,54 @@ $\Sigma$ 是 $X$ 的 **协方差矩阵**。上面方程暗示着：
 1. $w$ 是协方差矩阵 $\Sigma$ 的 *单位特征向量*。换句话说，其范数等于 1：$||w||^2 = ww^T = 1$。
 2. 当 $w$ 是具有*最大特征值* $\lambda$ 的特征向量时，误差被最小化。
 
-> **提示**
+> **Tip**
 > ### [线性代数复习] 协方差矩阵
-> **协方差矩阵** 定义了我们数据在每个维度上的**分散度**（方差）和**方向**（协方差）。
+> **协方差矩阵**定义了数据的分散程度（方差）和方向（协方差）。
 >
-> 从几何角度来看，我们可以用一个向量表示协方差矩阵，该向量指向数据的最大**分散**方向，其大小等于该方向上的**分散**（方差）。
+> 在几何上，我们可以用一个向量来表示协方差矩阵，它指向数据*分散程度*最大的方向，其长度等于该方向上的*分散程度*（方差）。
 >
-> > **image — images/cov_matrix.png**
-> > :width: 400
+> ![cov_matrix.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/cov_matrix.png)
 >
-> - 对角元素：沿每个维度的数据方差。
-> - 非对角元素：不同维度之间的协方差。
+> - 对角线元素：数据沿每个维度的方差。
+> - 非对角线元素：不同维度之间的协方差。
 
 这告诉我们 **主成分**（$W$ 的行）是协方差矩阵 $\Sigma$ 的*最大特征值*对应的*特征向量*。因此，主成分代表数据中**最大方差的方向**。我们可以将中心化数据 $X$ 投影到主成分向量 $W^T$ 上，从而构造 *潜在因子*，即 $Z$ 矩阵。
 
-> **image — images/slide10.png**
-> :width: 600
+![slide10.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide10.png)
 
 但是我们如何计算 $\Sigma$ 的特征向量呢？让我们深入探索 SVD 来回答这个问题。
 
-## Singular Value Decomposition (SVD)
+## 奇异值分解（SVD）
 
 奇异值分解（SVD）是线性代数中的重要概念。由于本课程要求先修或并修线性代数课程（MATH 54、MATH 56 或 EECS 16A），我们假设你已经修过或正在修线性代数课程，因此我们不会完整解释 SVD。特别是，我们不会证明为什么 SVD 是矩形矩阵的有效分解。
 
 我们不会深入探讨 SVD 的理论和细节。相反，我们将只介绍数据科学解释所需的内容。如果你想了解更多信息，请查看 [EECS 16B Note 14](https://inst.eecs.berkeley.edu/~ee16b/sp23/notes/sp23/note14.pdf) 和 [EECS 16B Note 15](https://inst.eecs.berkeley.edu/~ee16b/sp23/notes/sp23/note15.pdf)。
 
-> **提示**
+> **Tip**
+> ### [线性代数复习] 标准正交性
 >
-> ### [线性代数复习] 正交性
+> 标准正交（Orthonormal）由两个词组合而成：正交（orthogonal）和单位化（normal）。
 >
-> 正交和单位是两个词的结合：正交和单位。
+> 当我们说一个矩阵的列是标准正交的，我们知道：
 >
-> 当我们说矩阵的列是正交单位时，我们知道：
->
-> 1. 列之间都是正交的（所有列对的点积为零）
+> 1. 各列之间两两正交（任意两列之间的点积为零）
 > 2. 所有列都是单位向量（每个列向量的长度为 1）
-> > **image — images/orthonormal.png**
-> > :width: 400
 >
-> 正交单位矩阵有几个重要属性：
+> ![orthonormal.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/orthonormal.png)
 >
-> - **正交单位逆**：如果一个 $m \times n$ 矩阵 $Q$ 具有正交单位列，则 $QQ^T= Iₘ$ 和 $Q^TQ=Iₙ$。
-> - **坐标旋转**：由正交单位矩阵表示的线性变换通常是旋转（较少是反射）。我们可以将矩阵的列想象为原始空间中单位向量的落点。
+> 标准正交矩阵具有以下几个重要性质：
+>
+> - **正交逆性质**：如果一个 $m \times n$ 矩阵 $Q$ 具有标准正交列，则 $QQ^T= Iₘ$ 且 $Q^TQ=Iₙ$。
+> - **坐标旋转**：由标准正交矩阵表示的线性变换通常是一种旋转（较少情况下是反射）。我们可以把矩阵的各列想象为原空间中的单位向量在变换后落到的位置。
 
-> **提示**
->
+> **Tip**
 > ### [线性代数复习] 对角矩阵
 >
-> **对角矩阵** 是对角线上非零值、其余位置为零的方阵。
+> **对角矩阵**是指主对角线上为非零值、其余位置全为零的方阵。
 >
-> 右乘对角矩阵将每列按常数因子上下缩放。从几何角度来看，这种变换可以看作是缩放坐标系。
+> 右乘对角矩阵会将每一列按常数因子进行放大或缩小。在几何上，这种变换可以被视为对坐标系进行缩放。
 >
-> > **image — images/diag_matrix.png**
-> > :width: 600
+> ![diag_matrix.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/diag_matrix.png)
 
 奇异值分解（SVD）描述了矩阵 $X$ 分解为三个矩阵：
 
@@ -116,21 +110,26 @@ $$ X = U S V^T $$
 - $UU^T = I_n$ 和 $U^TU = I_d$。
 - 我们可以将 $U$ 视为一个旋转。
 
-> **image — images/u.png**
-> :width: 600
+![u.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/u.png)
 
 - 这里是证明 $U$ 是 $XX^T$ 的特征向量的证明：
-\begin{align}
+
+$$
+\begin{aligned}
 XX^T &= USV^T (USV^T)^T \\
 &= USV^T V S^T U^T \\
 &= USS^T U^T
-\end{align}
+\end{aligned}
+$$
 
 - 现在右乘以 $U$：
-\begin{align}
+
+$$
+\begin{aligned}
 XX^T U &= US S^T U^T U \\
 &= US S^T
-\end{align}
+\end{aligned}
+$$
 
 ### $S$
 
@@ -140,8 +139,7 @@ XX^T U &= US S^T U^T U \\
 - 对角线值（**奇异值** $s_1, s_2, ... s_r$）是非负的，按从大到小顺序排列： $s_1 \ge s_2 \ge ... \ge s_r > 0$。
 - 我们可以将 $S$ 视为缩放操作。
 
-> **image — images/s.png**
-> :width: 400
+![s.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/s.png)
 
 ### $V^T$
 
@@ -151,38 +149,42 @@ XX^T U &= US S^T U^T U \\
 - $VV^T = V^TV = I_d$
 - 我们可以将 $V$ 视为旋转。
 
-> **image — images/v.png**
-> :width: 300
+![v.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/v.png)
 
 - 正如之前一样，这里有一个证明 $V$ 由 $X^TX$ 的特征向量组成的：
-\begin{align}
+
+$$
+\begin{aligned}
 X^TX &= (USV^T)^T USV^T \\
 &= V S^T U^T USV^T \\
 &= VS^TS V^T
-\end{align}
+\end{aligned}
+$$
 
 - 现在右乘 $V$：
-\begin{align}
+
+$$
+\begin{aligned}
 X^TX V &= VS^T S V^T V \\
 &= VS^T S
-\end{align}
+\end{aligned}
+$$
 
-> **提示——SVD：几何视角**
+> **tip — SVD：几何视角**
+> ![svd.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/svd.png)
 >
-> > **图片——images/svd.png**
-> > :width: 400
+> 我们已经看到 $U$ 和 $V$ 表示旋转，而 $S$ 表示缩放。因此，SVD 说明任何矩阵都可以分解为一次旋转、接着一次缩放、再接一次旋转。
 >
-> 我们已经看到 $U$ 和 $V$ 表示旋转，而 $S$ 表示缩放。因此，SVD 表明任何矩阵都可以分解为旋转，然后是缩放，另一个旋转。
-> > **图片——images/svd_geo.png**
-> > :width: 600
+> ![svd_geo.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/svd_geo.png)
 
-### SVD in `NumPy`
+### `NumPy` 中的 SVD
 
 对于这个演示，我们将使用包含 $n=100$ 行和 $d=4$ 列的矩形数据集。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: false
+```
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -196,9 +198,9 @@ sns.set()
 
 rectangle = pd.read_csv("data/rectangle_data.csv")
 rectangle.head(5)
-
 ```
-````
+
+</details>
 
 ```python
 import pandas as pd
@@ -329,7 +331,7 @@ pd.DataFrame(U @ Sm @ Vt).head(5)
 4  9.0  8.0  72.0  34.0
 ```
 
-## PCA with SVD
+## 使用 SVD 实现 PCA
 
 主成分分析（PCA）和奇异值分解（SVD）很容易混淆，特别是当你需要跟踪这么多缩略词时。这是一个快速总结：
 
@@ -349,7 +351,7 @@ pd.DataFrame(U @ Sm @ Vt).head(5)
     a. 计算数据矩阵的SVD（$X = U{S}V^{T}$）。
     b. $V$的前 $k$ 列包含 $X$ 的 $k$ **主成分**。$V$ 的 $k$-th 列也称为 $k$-th 主成分，它对应于 $X$ 的 $k$-th 最大奇异值。
 
-### Deriving Principal Components From SVD
+### 从 SVD 推导主成分
 
 在将原始数据矩阵 $X$ 中心化，使得每列均值为0后，我们找到其SVD：
 
@@ -358,42 +360,41 @@ $$ X = U S V^T $$
 因为 $X$ 已中心化，所以 $X$ 的协方差矩阵 $\Sigma$ 等于 $\frac{1}{n}X^T X$。重新排列此方程，我们得到
 
 $$
-\begin{align}
+\begin{aligned}
 \Sigma &= \frac{1}{n}X^T X \\
  &= \frac{1}{n}(U S V^T)^T U S V^T \\
  &= \frac{1}{n}V S^T U^T U S V^T & \text{U is orthonormal, so $U^T U = I$} \\
  &= \frac{1}{n}V S^2 V^T
-\end{align}
+\end{aligned}
 $$
 
 将等式两边同时乘以 $V$，我们得到
 
 $$
-\begin{align}
+\begin{aligned}
 \Sigma V &= \frac{1}{n}VS^2 V^T V \\
 &= \frac{1}{n}V S^2
-\end{align}
+\end{aligned}
 $$
 
 这表明 $V$ 的列是协方差矩阵 $\Sigma$ 的 **特征向量**，因此，它们就是主成分。此外，$S^2$ 的 **平方奇异值**（除以 $n$）是 $\Sigma$ 的 **特征值**。
 
-<!-- <center><img src="images/slide15.png" alt='slide15' width='500'></center> -->
+<!-- <center><img src="https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide15.png" alt='slide15' width='500'></center> -->
 
 我们现在已经证明 $V$ 的 **前 $k$** 列（等价于 $V^{T}$ 的前 $k$ 行）是 $X$ 的 **前 k 个主成分**。我们可以使用它们来构造 $X$ 的 **潜在向量表示** $Z$，通过将 $X$ 投影到主成分上。
 
 <!-- TODO if we have time: add lin alg review for projection  -->
 
-> **image — images/Z.png**
-> :width: 400
+![Z.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/Z.png)
 
 我们还有另一种计算 $Z$ 的方法如下：
 
 $$
-\begin{align}
+\begin{aligned}
 Z &= X V \\
  &= USV^T V \\
  &= U S
-\end{align}
+\end{aligned}
 $$
 
 $$Z = XV = US$$
@@ -409,21 +410,19 @@ $$ Z V^T = XV V^T = USV^T = X$$
 
 如果我们 **选择一个小于** X 秩的 **k**，那么 **我们将只能近似恢复 X**。请注意，要恢复原始（未中心化）的 $X$ 矩阵，我们还需要加上均值。
 
-> **提示 — 术语**
+> **tip — 术语说明**
+> **注意**：本学期 PCA 所用的符号与前几学期略有不同。请仔细留意本笔记中介绍的术语。
 >
-> **注意**：本学期用于 PCA 的符号与前几学期略有不同。请仔细留意本注释中呈现的术语。
+> 总结目前为止我们涵盖的术语和概念：
 >
-> 总结一下迄今为止我们所涵盖的术语和概念：
->
-> 1. **主成分**：$V$ 的列。这些向量指定了主坐标系，并代表捕捉数据中最大方差的方向。
-> 2. $X$ 的 **潜在向量表示**：我们的数据矩阵 $X$ 投影到主成分 $Z = XV = US$（如讲座中所示）。Z 的列称为潜在因子或成分得分。在之前的学期中，术语有所不同，这被称为 $X$ 的主成分。在其他课程中，也使用主坐标这一术语。
-> 3. **$S$**（如 SVD 中）：包含 $X$ 的所有奇异值的对角矩阵。
-> 4. **$\Sigma$**：$X$ 的协方差矩阵。假设 $X$ 已中心化，则 $\Sigma = \frac{1}{n}X^T X$。在之前的学期中，$X$ 的奇异值分解写为 $X = U{\Sigma}V^T$，但我们现在使用 $X = USV^T$。请注意 $\Sigma$ 在该上下文中的差异与本学期相比。
+> 1. **主成分（Principal Component）**：$V$ 的各列。这些向量指定了主坐标系，并代表捕获数据中最大方差的方向。
+> 2. $X$ 的**潜向量表示（Latent Vector Representation）**：数据矩阵 $X$ 在主成分上的投影 $Z = XV = US$（如课堂中所记）。Z 的各列被称为潜因子（latent factors）或主成分得分（component scores）。在前几学期中，术语有所不同，这曾被称为 $X$ 的主成分。在其他课程中，也会使用主坐标（principal coordinate）一词。
+> 3. **$S$**（在 SVD 中）：包含 $X$ 所有奇异值的对角矩阵。
+> 4. **$\Sigma$**：$X$ 的协方差矩阵。假设 $X$ 已中心化，则 $\Sigma = \frac{1}{n}X^T X$。在前几学期中，$X$ 的奇异值分解写作 $X = U{\Sigma}V^T$，但我们现在使用 $X = USV^T$。请注意该语境下的 $\Sigma$ 与本学期所指含义的区别。
 
-### PCA Visualization
+### PCA 可视化
 
-> **image — images/rotate_center_plot.png**
-> :width: 700
+![rotate_center_plot.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/rotate_center_plot.png)
 
 正如我们上面所讨论的，进行 PCA 时，我们首先 **对数据矩阵 $X$ 进行中心化**，然后旋转它，使得具有最大变化的方向（即最分散的方向）与 x 轴对齐。
 
@@ -435,7 +434,7 @@ $$ Z V^T = XV V^T = USV^T = X$$
 - 主成分是 **轴对齐** 的。也就是说，如果你在二维平面上绘制两个 PC，其中一个将位于 x 轴上，另一个将位于 y 轴上。
 - **潜在因子** 是通过 **将 X 投影** 到主成分上获得的。
 
-### Code Demo
+### 代码演示
 
 让我们现在通过一个使用 SVD 计算 PCA 的例子来 walkthrough。在从 $n \times d$ 矩阵 $X$ 中获取第一个 $k$ 主成分时，我们：
 
@@ -477,7 +476,7 @@ pd.DataFrame(two_PCs).head()
 3 -0.343173  0.588548
 ```
 
-## Centering Data and Computing Variance
+## 中心化数据与计算方差
 
 我们将数据矩阵的**总方差**定义为各属性的方差之和。主成分是低维表示，它尽可能捕捉原始数据的总方差。形式上，$i$-th 奇异值告诉我们**组件得分**，或数据方差中由$i$-th 主成分捕捉的部分。假设数据点数量为$n$：
 
@@ -487,9 +486,9 @@ $$\text{i-th component score} = \frac{(\text{i-th singular value}^2)}{n}$$
 
 如果你想深入了解 PCA，[Steve Brunton's SVD Video Series](https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv) 是一个很好的资源。
 
-## Interpreting PCA
+## 解释 PCA
 
-### PCA Plot
+### PCA 图
 
 我们经常使用散点图绘制**前两个主成分**，其中PC1位于$x$轴上，PC2位于$y$轴上。这通常被称为**PCA图**。
 
@@ -497,10 +496,9 @@ $$\text{i-th component score} = \frac{(\text{i-th singular value}^2)}{n}$$
 
 PCA图帮助我们评估数据点之间的相似性以及数据集中的任何聚类。这里有一个例子：
 
-> **image — images/pca_plot.png**
-> :width: 500
+![pca_plot.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/pca_plot.png)
 
-### Scree Plots
+### 碎石图（Scree Plots）
 
 碎石图显示每个主成分捕获的**方差比率**，其中最大方差比率第一位。回想一下，我们可以使用每个奇异值来确定成分得分：
 
@@ -516,19 +514,17 @@ $$\text{Variance Ratio of Principal Component j} = \frac{\frac{{s_j}^2}{N}}{\sum
 
 换句话说，方差比率是主成分的奇异值的平方除以所有奇异值的平方之和。碎石图可以帮助我们直观地确定描述数据所需维度数量。图中在大幅度下降后落入该区域的奇异值对应于**不需要**的主成分，因为它们仅解释数据总方差的相对低比例。这个添加更多主成分会导致收益递减的点称为“拐点”，即该线平坦前的点。使用这个“拐点法”，我们可以看到拐点位于第二个主成分，因此**两个维度就足以**描述区分一个观察值与另一个观察值的大多数内容。如果情况并非如此，则PCA散点图会遗漏大量信息。
 
-> **image — images/scree_plot.png**
-> :width: 500
+![scree_plot.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/scree_plot.png)
 
 在解释这个图时，第一个主成分解释了数据总方差的80%。
 
-### Biplots
+### 双标图（Biplots）
 
 双标图将**方向**叠加到PC1与PC2的图上，其中向量 $j$ 对应于特征 $j$ 的方向（例如， $v_{1j}, v_{2j}$）。双标图向量有几种缩放方式——在本课程中，我们绘制方向本身。对于其他缩放方式（可导致更可解释的方向/载荷），请参见 [SAS 双标图](https://blogs.sas.com/content/iml/2019/11/06/what-are-biplots.html)。
 
 通过双标图，我们可以解释特征如何与显示的每个主成分相关：正相关、负相关或几乎不相关。
 
-> **image — images/slide17_2.png**
-> :width: 500
+![slide17_2.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide17_2.png)
 
 箭头的方向是（$v_1$，$v_2$），其中 $v_1$ 和 $v_2$ 分别是该特定特征列对 PC1 和 PC2 的贡献方式。 $v_1$ 和 $v_2$ 分别是 $V$ 第一列和第二列的元素（即 $V^T$ 的前两行）。
 
@@ -538,15 +534,16 @@ $$\text{Variance Ratio of Principal Component j} = \frac{\frac{{s_j}^2}{N}}{\sum
 - 在这里，我们可以推断 $v_1$（在 $x$/PC1 方向）是正的，这意味着特征 3 的线性增加将对应于 PC1 的线性增加，即特征 3 和 PC1 正相关。
 - $v_2$（在 $y$/PC2 方向）是负的，这意味着特征 3 的线性增加将对应于 PC2 的线性减少，即特征 3 和 PC2 负相关。
 
-## Example: House of Representatives Voting
+## 示例：美国众议院投票
 
 让我们检查第 116 届国会第 1 会期在 2019 年 9 月的众议院投票记录。
 
 具体来说，我们将查看点名投票的记录。从美国参议院（[link](https://www.senate.gov/reference/Index/Votes.htm)）：点名投票发生在代表或参议员投票“赞成”或“反对”时，以便记录每个投票一方的成员姓名。一张声音票是一张投票，其中支持或反对一项措施的人分别说“是”或“否”，而不会记录每个投票一方的成员姓名或票数。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -559,10 +556,9 @@ import plotly.graph_objects as go
 votes = pd.read_csv("data/votes.csv")
 votes = votes.astype({"roll call": str})
 votes.head()
-
 ```
 
-````
+</details>
 
 ```python
 import pandas as pd
@@ -573,7 +569,6 @@ import yaml
 from datetime import datetime
 import plotly.express as px
 import plotly.graph_objects as go
-
 
 votes = pd.read_csv("data/votes.csv")
 votes = votes.astype({"roll call": str})
@@ -591,9 +586,10 @@ votes.head()
 
 假设我们将此表格透视，以按每个立法者及其在本月每张（点名表决）投票的投票模式分组。我们如果立法者投票赞成（“yea”），则标记为1，否则标记为0（“No”、“nay”、未投票、演讲等）。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 def was_yes(s):
     return 1 if s.iloc[0] == "Yes" else 0
 
@@ -602,15 +598,13 @@ vote_pivot = votes.pivot_table(
 )
 print(vote_pivot.shape)
 vote_pivot.head()
-
 ```
 
-````
+</details>
 
 ```python
 def was_yes(s):
     return 1 if s.iloc[0] == "Yes" else 0
-
 
 vote_pivot = votes.pivot_table(
     index="member", columns="roll call", values="vote", aggfunc=was_yes, fill_value=0
@@ -643,7 +637,7 @@ A000371      1    1    1    0    1    1    1    1
 
 **议员的点名投票是否与其政党存在关系？**
 
-### PCA with SVD
+### 使用 SVD 进行 PCA
 
 虽然我们可以考虑加载有关议员的信息，例如其政党，并查看这与他们的投票模式如何相关，但事实证明我们可以用主成分分析（PCA）通过议员投票方式将他们聚类。我们来使用奇异值分解（SVD）方法计算主成分。
 
@@ -677,9 +671,10 @@ fig.update_traces(marker=dict(size=5))
 
 通过整合成员信息（[source](https://github.com/unitedstates/congress-legislators)），我们可以将我们的图表增加成员的党派和性别等传记数据。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 legislators_data = yaml.safe_load(open("data/legislators-2019.yaml"))
 
 def to_date(s):
@@ -726,18 +721,15 @@ px.scatter_3d(vote_2d, x='z1_jittered', y='z2_jittered', z='z3_jittered', color=
            opacity = 0.7,
            color_discrete_map={'Democrat':'blue', 'Republican':'red', "Independent": "green"},
            hover_data=['first', 'last', 'state', 'party', 'gender', 'age'])
-
 ```
 
-````
+</details>
 
 ```python
 legislators_data = yaml.safe_load(open("data/legislators-2019.yaml"))
 
-
 def to_date(s):
     return datetime.strptime(s, "%Y-%m-%d")
-
 
 legs = pd.DataFrame(
     columns=[
@@ -798,8 +790,9 @@ vote_2d.head()
 ### Exploring the Principal Components
 We can also look at $V^T$ directly to try to gain insight into why each component is as it is.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+````{dropdown} Click to see the code
+:open: false
+```python
 fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
 # extract the trace from the figure
 fig_eig.show()
@@ -815,8 +808,9 @@ fig_eig.show()
 
 We have the party affiliation labels so we can see if this eigenvector aligns with one of the parties.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+````{dropdown} Click to see the code
+:open: false
+```python
 party_line_votes = (
     vote_pivot_centered.join(legs.set_index("leg_id")["party"])
     .groupby("party")
@@ -850,11 +844,12 @@ fig = px.bar(
 fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
 ```
 
-### Biplot
+### 双标图
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 loadings = pd.DataFrame(
     {"pc1": np.sqrt(s[0]) * vt[0, :], "pc2": np.sqrt(s[1]) * vt[1, :]},
     index=vote_pivot_centered.columns,
@@ -883,10 +878,9 @@ for (call, pc1, pc2) in loadings.head(20).itertuples():
                     mode='lines+markers', textposition='top right',
                     marker= dict(size=10,symbol= "arrow-bar-up", angleref="previous"))
 fig
-
 ```
 
-````
+</details>
 
 ```python
 loadings = pd.DataFrame(
@@ -939,163 +933,18 @@ $$ \text{variance ratio of principal component j} = \frac{\text{component score 
 
 在 Python 中，假设您有一个由 `np.linalg.svd` 返回的 1D `NumPy` 数组奇异值 `s`，您可以使用 `s**2 / sum(s**2)` 计算方差比列表。
 
-## Example: Image Classification
+## 示例：图像分类
 
 在机器学习中，PCA 通常用作训练监督模型之前的预处理步骤。
 
 让我们探索 PCA 如何用于基于 Fashion-MNIST 数据集构建图像分类模型，该数据集包含服装图片；这些图片为灰度图像，尺寸为 28×28 像素。Fashion-MNIST 的版权由 [Zalando SE](https://github.com/zalandoresearch/fashion-mnist) 持有。Fashion-MNIST 根据 [MIT 许可](https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE) 获得许可。
 
-> **image — images/mnist.png**
-> :width: 550
+![mnist.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/mnist.png)
 
 首先，我们加载数据。
 
-`> **dropdown — Click to see the code**
-
-> :open: falsepython
-import requests
-from pathlib import Path
-import time
-import gzip
-import os
-import numpy as np
-import plotly.express as px
-
-def fetch_and_cache(data_url, file, data_dir="data", force=False):
-    """
-    下载并缓存一个 URL 并返回文件对象。
-
-    data_url: 下载的网页地址
-    file: 保存结果的文件。
-    data_dir: （默认="data"）保存数据的位置
-    force: 如果为真，文件总是重新下载
-
-    return: 表示文件的 pathlib.Path 对象。
-    """
-
-
-    data_dir = Path(data_dir)
-    data_dir.mkdir(exist_ok=True)
-    file_path = data_dir / Path(file)
-    # 如果文件已经存在并且我们想要强制下载，那么
-    # 先删除文件以确保创建日期正确。
-    if force and file_path.exists():
-        file_path.unlink()
-    if force or not file_path.exists():
-        print("Downloading...", end=" ")
-        resp = requests.get(data_url)
-        with file_path.open("wb") as f:
-            f.write(resp.content)
-        print("Done!")
-        last_modified_time = time.ctime(file_path.stat().st_mtime)
-    else:
-        last_modified_time = time.ctime(file_path.stat().st_mtime)
-        print("Using cached version that was downloaded (UTC):", last_modified_time)
-    return file_path
-
-def head(filename, lines=5):
-    """
-    返回文件的头几行。
-    """
-
-
-    filename：要打开的文件名
-    lines：要包含的行数
-
-    return: 文件的前几行列表。
-    """
-    from itertools import islice
-
-    with open(filename, "r") as f:
-        return list(islice(f, lines))
-
-def load_data():
-    """
-    Loads the Fashion-MNIST dataset.
-
-    这是一个包含 60,000 个 28x28 灰度图像的数据集，涵盖了 10 个时尚类别，
-    此外还有一个包含 10,000 张图像的测试集。这个数据集可以作为
-    MNIST 的直接替换使用。
-
-    The classes are:
-
-    | Label | Description |
-    |:-----:|-------------|
-    |   0   | T-shirt/top |
-    |   1   | Trouser     |
-    |   2   | Pullover    |
-    |   3   | Dress       |
-    |   4   | Coat        |
-    |   5   | Sandal      |
-    |   6   | Shirt       |
-    |   7   | Sneaker     |
-    |   8   | Bag         |
-    |   9   | Ankle boot  |
-
-    Returns:
-      Tuple of NumPy arrays: `(x_train, y_train), (x_test, y_test)`.
-
-    **x_train**: 包含训练数据的灰度图像数据 uint8 NumPy 数组，形状为
-      `(60000, 28, 28)`。
-
-    **y_train**: uint8 NumPy array of labels (integers in range 0-9)
-      with shape `(60000,)` for the training data.
-
-**x_test**: 灰度图像数据的 uint8 型 NumPy 数组，形状为  
-(10000, 28, 28)，包含测试数据。
-
-    **y_test**: uint8 NumPy array of labels (integers in range 0-9)
-      with shape `(10000,)` for the test data.
-
-    Example:
-
-    (x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
-    assert x_train.shape == (60000, 28, 28)
-    assert x_test.shape == (10000, 28, 28)
-    assert y_train.shape == (60000,)
-    assert y_test.shape == (10000,)
-
-许可证：
-      Fashion-MNIST 的版权由 Zalando SE 持有。
-      Fashion-MNIST 根据 [MIT 许可证]（
-      https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE）获得许可。
-
-    """
-    dirname = os.path.join("datasets", "fashion-mnist")
-    base = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/"
-    files = [
-        "train-labels-idx1-ubyte.gz",
-        "train-images-idx3-ubyte.gz",
-        "t10k-labels-idx1-ubyte.gz",
-        "t10k-images-idx3-ubyte.gz",
-    ]
-
-    paths = []
-    for fname in files:
-        paths.append(fetch_and_cache(base + fname, fname))
-        # paths.append(get_file(fname, origin=base + fname, cache_subdir=dirname))
-
-    with gzip.open(paths[0], "rb") as lbpath:
-        y_train = np.frombuffer(lbpath.read(), np.uint8, offset=8)
-
-    with gzip.open(paths[1], "rb") as imgpath:
-        x_train = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
-            len(y_train), 28, 28
-        )
-
-    with gzip.open(paths[2], "rb") as lbpath:
-        y_test = np.frombuffer(lbpath.read(), np.uint8, offset=8)
-
-    with gzip.open(paths[3], "rb") as imgpath:
-        x_test = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
-            len(y_test), 28, 28
-        )
-
-    return (x_train, y_train), (x_test, y_test)
-
-```
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 import requests
@@ -1137,7 +986,6 @@ def fetch_and_cache(data_url, file, data_dir="data", force=False):
         print("Using cached version that was downloaded (UTC):", last_modified_time)
     return file_path
 
-
 def head(filename, lines=5):
     """
     Returns the first few lines of a file.
@@ -1151,7 +999,6 @@ def head(filename, lines=5):
 
     with open(filename, "r") as f:
         return list(islice(f, lines))
-
 
 def load_data():
     """
@@ -1238,9 +1085,151 @@ def load_data():
     return (x_train, y_train), (x_test, y_test)
 ```
 
-`> **dropdown — Click to see the code**
+</details>
 
-> :open: falsepython
+```python
+import requests
+from pathlib import Path
+import time
+import gzip
+import os
+import numpy as np
+import plotly.express as px
+
+def fetch_and_cache(data_url, file, data_dir="data", force=False):
+    """
+    Download and cache a url and return the file object.
+
+    data_url: the web address to download
+    file: the file in which to save the results.
+    data_dir: (default="data") the location to save the data
+    force: if true the file is always re-downloaded
+
+    return: The pathlib.Path object representing the file.
+    """
+
+    data_dir = Path(data_dir)
+    data_dir.mkdir(exist_ok=True)
+    file_path = data_dir / Path(file)
+    # If the file already exists and we want to force a download then
+    # delete the file first so that the creation date is correct.
+    if force and file_path.exists():
+        file_path.unlink()
+    if force or not file_path.exists():
+        print("Downloading...", end=" ")
+        resp = requests.get(data_url)
+        with file_path.open("wb") as f:
+            f.write(resp.content)
+        print("Done!")
+        last_modified_time = time.ctime(file_path.stat().st_mtime)
+    else:
+        last_modified_time = time.ctime(file_path.stat().st_mtime)
+        print("Using cached version that was downloaded (UTC):", last_modified_time)
+    return file_path
+
+def head(filename, lines=5):
+    """
+    Returns the first few lines of a file.
+
+    filename: the name of the file to open
+    lines: the number of lines to include
+
+    return: A list of the first few lines from the file.
+    """
+    from itertools import islice
+
+    with open(filename, "r") as f:
+        return list(islice(f, lines))
+
+def load_data():
+    """
+    Loads the Fashion-MNIST dataset.
+
+    This is a dataset of 60,000 28x28 grayscale images of 10 fashion categories,
+    along with a test set of 10,000 images. This dataset can be used as
+    a drop-in replacement for MNIST.
+
+    The classes are:
+
+    | Label | Description |
+    |:-----:|-------------|
+    |   0   | T-shirt/top |
+    |   1   | Trouser     |
+    |   2   | Pullover    |
+    |   3   | Dress       |
+    |   4   | Coat        |
+    |   5   | Sandal      |
+    |   6   | Shirt       |
+    |   7   | Sneaker     |
+    |   8   | Bag         |
+    |   9   | Ankle boot  |
+
+    Returns:
+      Tuple of NumPy arrays: `(x_train, y_train), (x_test, y_test)`.
+
+    **x_train**: uint8 NumPy array of grayscale image data with shapes
+      `(60000, 28, 28)`, containing the training data.
+
+    **y_train**: uint8 NumPy array of labels (integers in range 0-9)
+      with shape `(60000,)` for the training data.
+
+    **x_test**: uint8 NumPy array of grayscale image data with shapes
+      (10000, 28, 28), containing the test data.
+
+    **y_test**: uint8 NumPy array of labels (integers in range 0-9)
+      with shape `(10000,)` for the test data.
+
+    Example:
+
+    (x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
+    assert x_train.shape == (60000, 28, 28)
+    assert x_test.shape == (10000, 28, 28)
+    assert y_train.shape == (60000,)
+    assert y_test.shape == (10000,)
+
+    License:
+      The copyright for Fashion-MNIST is held by Zalando SE.
+      Fashion-MNIST is licensed under the [MIT license](
+      https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE).
+
+    """
+    dirname = os.path.join("datasets", "fashion-mnist")
+    base = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/"
+    files = [
+        "train-labels-idx1-ubyte.gz",
+        "train-images-idx3-ubyte.gz",
+        "t10k-labels-idx1-ubyte.gz",
+        "t10k-images-idx3-ubyte.gz",
+    ]
+
+    paths = []
+    for fname in files:
+        paths.append(fetch_and_cache(base + fname, fname))
+        # paths.append(get_file(fname, origin=base + fname, cache_subdir=dirname))
+
+    with gzip.open(paths[0], "rb") as lbpath:
+        y_train = np.frombuffer(lbpath.read(), np.uint8, offset=8)
+
+    with gzip.open(paths[1], "rb") as imgpath:
+        x_train = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
+            len(y_train), 28, 28
+        )
+
+    with gzip.open(paths[2], "rb") as lbpath:
+        y_test = np.frombuffer(lbpath.read(), np.uint8, offset=8)
+
+    with gzip.open(paths[3], "rb") as imgpath:
+        x_test = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
+            len(y_test), 28, 28
+        )
+
+    return (x_train, y_train), (x_test, y_test)
+```
+
+<details>
+<summary>点击查看代码</summary>
+
+```python
 class_names = [
     "T-shirt/top",
     "Trouser",
@@ -1264,7 +1253,6 @@ n = 5000
 sample_idx = rng.choice(np.arange(len(train_images)), size=n, replace=False)
 
 # Invert and normalize the images so they look better
-
 img_mat = -1 * train_images[sample_idx].astype(np.int16)
 img_mat = (img_mat - img_mat.min()) / (img_mat.max() - img_mat.min())
 
@@ -1275,7 +1263,6 @@ images = pd.DataFrame(
         "class": [class_dict[x] for x in train_labels[sample_idx]],
     }
 )```
-
 ````
 
 ```python
@@ -1323,32 +1310,10 @@ Training images (60000, 28, 28)
 Test images (10000, 28, 28)
 ```
 
-Let's see what some of the images contained in this dataset look like.
+让我们看看这个数据集中包含的部分图像是什么样的。
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
-def show_images(images, ncols=5, max_images=30):
-    # conver the subset of images into a n,28,28 matrix for facet visualization
-    img_mat = np.array(images.head(max_images)["images"].to_list())
-    fig = px.imshow(
-        img_mat,
-        color_continuous_scale="gray",
-        facet_col=0,
-        facet_col_wrap=ncols,
-        height=220 * int(np.ceil(len(images) / ncols)),
-    )
-    fig.update_layout(coloraxis_showscale=False)
-    # Extract the facet number and convert it back to the class label.
-    fig.for_each_annotation(
-        lambda a: a.update(text=images.iloc[int(a.text.split("=")[-1])]["class"])
-    )
-    return fig
-
-
-fig = show_images(images.groupby("class", as_index=False).sample(2), ncols=6)
-fig.show()
-```
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 def show_images(images, ncols=5, max_images=30):
@@ -1368,6 +1333,29 @@ def show_images(images, ncols=5, max_images=30):
     )
     return fig
 
+fig = show_images(images.groupby("class", as_index=False).sample(2), ncols=6)
+fig.show()
+```
+
+</details>
+
+```python
+def show_images(images, ncols=5, max_images=30):
+    # conver the subset of images into a n,28,28 matrix for facet visualization
+    img_mat = np.array(images.head(max_images)["images"].to_list())
+    fig = px.imshow(
+        img_mat,
+        color_continuous_scale="gray",
+        facet_col=0,
+        facet_col_wrap=ncols,
+        height=220 * int(np.ceil(len(images) / ncols)),
+    )
+    fig.update_layout(coloraxis_showscale=False)
+    # Extract the facet number and convert it back to the class label.
+    fig.for_each_annotation(
+        lambda a: a.update(text=images.iloc[int(a.text.split("=")[-1])]["class"])
+    )
+    return fig
 
 fig = show_images(images.groupby("class", as_index=False).sample(2), ncols=6)
 fig.show()
@@ -1384,7 +1372,7 @@ show_images(images.groupby('class',as_index=False).sample(2), ncols=6)
 {0: 'T-shirt/top', 1: 'Trouser', 2: 'Pullover', 3: 'Dress', 4: 'Coat', 5: 'Sandal', 6: 'Shirt', 7: 'Sneaker', 8: 'Bag', 9: 'Ankle boot'}
 ```
 
-### Raw Data
+### 原始数据
 
 如我们所见，每个 28x28 像素的图像都由其所属的服装类别进行标记。人类可以非常轻松地查看这些图像并识别显示的服装类型，即使图像有点模糊。然而，这项任务对机器学习模型来说不够直观。为了说明这一点，让我们从小样本中提取训练数据，看看上面图像在原始格式中的表示方式：
 
@@ -1425,7 +1413,7 @@ X.shape
 
 我们现在有 5000 个数据点，每个数据点有 784 个特征。这有很多特征！不仅用这个数据训练模型会花费非常长的时间，也非常可能我们的矩阵是线性无关的。在有很多特征的情况下，PCA 是一个非常好的策略，可以去除冗余信息。
 
-### PCA with `sklearn`
+### 使用 `sklearn` 进行 PCA
 
 要执行 PCA，让我们从中心化数据开始。
 
@@ -1447,7 +1435,7 @@ pca.fit(X)
 PCA(n_components=50)
 ```
 
-#### Examining PCA Results
+#### 检视 PCA 结果
 
 现在 `sklearn` 帮助我们找到了主成分，让我们可视化一个碎石图。
 
@@ -1467,7 +1455,7 @@ fig = px.scatter_3d(images, x='z1', y='z2', z='z3', color='class', hover_data=['
 fig.update_traces(marker=dict(size=5))
 ```
 
-## Why Perform PCA
+## 为什么要执行 PCA
 
 正如我们在演示中看到的，我们经常在数据科学生命周期的探索性数据分析（EDA）阶段执行PCA（如果我们已经知道要建模什么，我们可能不需要PCA！）。它帮助我们进行：
 
@@ -1476,47 +1464,43 @@ fig.update_traces(marker=dict(size=5))
 - 为表示复杂事物的变化找到一个小的基础，例如图像、基因。
 - 减少维度数量以使某些计算更便宜。
 
-### Why PCA, then Model?
+### 为什么先做 PCA，再建模？
 
 1. 降低维度，从而加快训练速度并减少特征数量等。
 2. 避免新创建的特征中的多重共线性（即主成分）
 
-> **image — images/slide21.png**
-> :width: 800
+![slide21.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide21.png)
 
-## [BONUS] Applications of PCA in Biology
+## [拓展] PCA 在生物学中的应用
 
 PCA 在生物医学领域常见，因为那里有很多命名变量！它可以用于：
 
 1. 对数据进行聚类（[Paper 1](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-019-2680-1)，[Paper 2](https://www.science.org/doi/10.1126/scirobotics.abk2378)）。
 2. 识别相关变量（[interpret](https://docs.google.com/presentation/d/1-aDu0ILCkPx3iCcJGB3YXci-L4g90Q6AarXU6wffLB8/edit#slide=id.g62cb86badb_0_1128) 行作为 $V^{T}$ 的线性系数）（[Paper 3](https://www.nature.com/articles/s41598-017-05714-1)）。使用 [biplots](<https://www.google.com/url?q=https://www.geo.fu-berlin.de/en/v/soga/Geodata-analysis/Principal-Component-Analysis/principal-components-basics/Interpretation-and-visualization/index.html%23:~:text%3DThe%2520biplot%2520is%2520a%2520very,in%2520a%2520single%2520biplot%2520display.%26text%3DThe%2520plot%2520shows%2520the%2520observations,principal%2520components%2520(synthetic%2520variables).&sa=D&source=editors&ust=1682131633152964&usg=AOvVaw2H9SOeMP5kUS890Fkhfthx>)。
 
-## [BONUS] PCA vs. Regression
+## [拓展] PCA 与回归的对比
 
-### Regression: Minimizing Horizontal/Vertical Error
+### 回归：最小化水平/垂直误差
 
 假设我们知道某个国家的儿童死亡率。线性回归试图根据死亡率预测生育率；例如，如果死亡率是6，我们可能会猜测生育率接近4。回归线通过最小化均方根误差告诉我们给定所有可能死亡率值时生育率的最佳预测。参见垂直的红色线（仅显示部分）。
 
-> **image — images/lin_reg.png**
-> :width: 400
+![lin_reg.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/lin_reg.png)
 
 我们还可以进行反向回归。也就是说，给定生育率，我们尝试预测死亡率。在这种情况下，我们得到了一个不同的回归线，它最小化了水平线的均方根长度的误差。
 
-> **image — images/lin_reg_reverse.png**
-> :width: 400
+![lin_reg_reverse.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/lin_reg_reverse.png)
 
-### SVD: Minimizing Perpendicular Error
+### SVD：最小化垂直（正交）误差
 
 秩-1近似值接近但不等于死亡率回归线。它不是最小化水平误差或垂直误差，而是最小化我们正在投影到的子空间垂直于该子空间的误差。也就是说，SVD找到了那条线，如果我们将数据投影到该线上，投影与原始数据的误差被最小化。秩-1近似值与生育率的相似性只是巧合。查看我们的身体测量数据集中的肥胖度和二头肌大小，我们看到我们正在投影到的1D子空间位于两条回归线之间。
 
-> **image — images/rank1.png**
-> :width: 400
+![rank1.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/rank1.png)
 
-### Beyond 1D and 2D
+### 超越 1D 和 2D
 
 即使在更高维度中，主成分背后的思想也是一样的！假设我们有30维的数据，并决定使用前5个主成分。我们的过程最小化了原始30维数据与该30维数据投影到“最佳”5维子空间之间的误差。有关更多详细信息，请参见[CS 189 Note 10](https://eecs189.org/docs/notes/n10.pdf)。
 
-## [BONUS] Automatic Factorization
+## [拓展] 自动分解
 
 需要记住的一个关键事实是，这种分解并不是任意的。矩阵的 _秩_ 限制了我们如果想完美重构矩阵，内部维度可以多小。证明不在本课程讨论范围之内。
 
@@ -1527,7 +1511,7 @@ PCA 在生物医学领域常见，因为那里有很多命名变量！它可以�
 
 如果我们想要一个2D表示呢？将所有相关数据压缩到尽可能少的维度以高效绘制是很有价值的。一些2D矩阵会产生比其他更好的近似。我们的做得有多好？
 
-## [BONUS] Proof of Component Score
+## [拓展] 主成分得分的证明
 
 本课程不讨论定义组件得分的证明，但为了方便以下给出。
 
@@ -1553,3 +1537,5 @@ V^T \frac{1}{n} \tilde{X}^T \tilde{X} V &= V^T V \left( \frac{1}{n} S \right) = 
 $$
 
 最后一行定义了第 $j$ 个分量分数。
+
+</details>

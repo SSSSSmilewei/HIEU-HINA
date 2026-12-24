@@ -9,13 +9,11 @@
 
 为了回答这个问题，我们需要解决两个问题：首先，我们需要通过评估模型在未见数据上的性能来理解 *何时* 我们的模型开始过拟合。我们可以通过 **交叉验证** 实现这一点。其次，我们需要引入一种技术来自己调整模型的复杂性——为此，我们将应用 **正则化**。
 
-## Cross-validation
+## 交叉验证
 
-### Training, Test, and Validation Sets
+### 训练集、测试集与验证集
 
-> **image — images/simple_under_overfit.png**
-> :alt: Conceptual illustration of underfitting and overfitting
-> :width: 400
+![Conceptual illustration of underfitting and overfitting](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/simple_under_overfit.png)
 
 从上一讲中，我们了解到 *增加* 模型复杂性 *降低了* 模型的训练误差，但 *增加了* 其方差。这很直观：添加更多特征会导致模型更紧密地拟合训练期间遇到的数据，但它在新数据的泛化能力更差，因为新数据未被见过。因此，低训练误差并不总是代表模型的底层性能——我们还需要评估模型在未见数据上的表现，以确保它没有过拟合。
 
@@ -23,7 +21,7 @@
 
 我们应该如何继续？在本节中，我们将建立一个解决此问题的可行方案。
 
-#### Test Sets
+#### 测试集
 
 避免过拟合的最简单方法是将我们数据中的一部分“保密”。我们可以将完整数据集的随机一部分保留，仅用于测试目的。该测试集中的数据点将不用于拟合模型。相反，我们将：
 
@@ -34,33 +32,33 @@
 
 将数据集划分为训练集和测试集的过程称为**训练-测试分割**。通常，将10%到20%的数据分配给测试集。
 
-> **image — images/train-test-split.png**
-> :alt: Illustration of how a full dataset is transformed by a train/test split.
-> :width: 500
+![Illustration of how a full dataset is transformed by a train/test split.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/train-test-split.png)
 
 在 `sklearn` 中，`model_selection` 模块的 `train_test_split` 函数（[文档](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)）允许我们自动生成训练-测试分割。
 
 我们将使用上节课中的 `vehicles` 数据集。和以前一样，我们将尝试从其 `hp` 的转换中预测一辆车的 `mpg`。在下面的单元格中，我们将整个数据集的 20% 分配给测试，其余 80% 分配给训练。
 
-`> **dropdown — Click to show the code**
+<details>
+<summary>点击查看代码</summary>
 
-> ```python
-> import pandas as pd
-> import numpy as np
-> import seaborn as sns
-> import warnings
-> warnings.filterwarnings('ignore')
->
-> # Load the dataset and construct the design matrix
-> vehicles = sns.load_dataset("mpg").rename(columns={"horsepower":"hp"}).dropna()
-> X = vehicles[["hp"]]
-> X["hp^2"] = vehicles["hp"]**2
-> X["hp^3"] = vehicles["hp"]**3
-> X["hp^4"] = vehicles["hp"]**4
->
-> Y = vehicles["mpg"]
+```python
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import warnings
+warnings.filterwarnings('ignore')
 
-````
+# Load the dataset and construct the design matrix
+vehicles = sns.load_dataset("mpg").rename(columns={"horsepower":"hp"}).dropna()
+X = vehicles[["hp"]]
+X["hp^2"] = vehicles["hp"]**2
+X["hp^3"] = vehicles["hp"]**3
+X["hp^4"] = vehicles["hp"]**4
+
+Y = vehicles["mpg"]
+```
+
+</details>
 
 ```python
 import pandas as pd
@@ -102,7 +100,7 @@ Size of training set: 313 points
 Size of test set: 79 points
 ```
 
-After performing our train-test split, we fit a model to the training set and assess its performance on the test set.
+完成训练集-测试集划分后，我们在训练集上拟合模型，并在测试集上评估其性能。
 
 ```python
 import sklearn.linear_model as lm
@@ -126,240 +124,216 @@ Training error: 17.85851684101209
 Test error: 23.192405630290637
 ```
 
-#### Validation Sets
+#### 验证集
 
-Now, what if we were dissatisfied with our test set performance? With our current framework, we'd be stuck. As outlined previously, assessing model performance on the test set is the *final* stage of the model design process; we can't go back and adjust our model based on the new discovery that it is overfitting. If we did, then we would be *factoring in information from the test set* to design our model. The test error would no longer be a true representation of the model's performance on *unseen* data! 
+现在，如果我们对测试集上的表现不满意该怎么办？在目前的框架下，我们会陷入僵局。如前所述，在测试集上评估模型性能是模型设计流程的*最后*阶段；我们不能在发现模型过拟合后回头再去调整模型。如果这样做，我们就相当于*将来自测试集的信息纳入了*模型设计之中，测试误差也将不再能真实反映模型在*未见过的数据*上的表现！
 
-Our solution is to introduce a **validation set**. A validation set is a random portion of the *training set* that is set aside for assessing model performance while the model is *still being developed*. The process for using a validation set is:
+我们的解决方案是引入**验证集（validation set）**。验证集是从*训练集*中随机划出的一部分，用于在模型*仍在开发阶段*时评估其性能。使用验证集的流程如下：
 
-1. Perform a train-test split. 
-2. Set the test set aside; we will not touch it until the very end of the model design process.
-3. Set aside a portion of the training set to be used for validation.
-4. Fit the model parameters to the datapoints contained in the remaining portion of the training set.
-5. Assess the model's performance on the validation set. Adjust the model as needed, re-fit it to the remaining portion of the training set, then re-evaluate it on the validation set. Repeat as necessary until you are satisfied.
-6. After *all* model development is complete, assess the model's performance on the test set. This is the final test of how well the model performs on unseen data. No further modifications should be made to the model.
+1. 执行训练集-测试集划分。
+2. 将测试集单独搁置；在模型设计流程的最后阶段之前，绝不触碰它。
+3. 从训练集中划出一部分用作验证集。
+4. 使用训练集中剩余部分的数据点拟合模型参数。
+5. 在验证集上评估模型性能。根据需要调整模型，在训练集剩余部分上重新拟合，然后再在验证集上重新评估。必要时重复此过程，直到满意为止。
+6. 在*所有*模型开发工作完成后，在测试集上评估模型性能。这是检验模型在未见数据上表现的最终测试，之后不应再对模型做任何修改。
 
-The process of creating a validation set is called a **validation split**.
+创建验证集的过程称为**验证集划分（validation split）**。
 
-> **image — images/validation-split.png**
-> :alt: Illustration of how after a train/test split, a validation split further splits the training set into a training set and a validation set.
-> :width: 600
+![Illustration of how after a train/test split, a validation split further splits the training set into a training set and a validation set.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/validation-split.png)
 
-Note that the validation error behaves quite differently from the training error explored previously. As the model becomes more complex, it makes better predictions on the training data; the variance of the model typically increases as model complexity increases. Validation error, on the other hand, decreases *then increases* as we increase model complexity. This reflects the transition from underfitting to overfitting: at low model complexity, the model underfits because it is not complex enough to capture the main trends in the data; at high model complexity, the model overfits because it "memorizes" the training data too closely. 
+请注意，验证误差的表现与我们之前探讨的训练误差大相径庭。随着模型变得越来越复杂，它在训练数据上的预测会越来越好；同时，模型的方差通常会随模型复杂度的增加而增大。而另一方面，随着模型复杂度的增加，验证误差会先减小*然后增大*。这反映了从欠拟合到过拟合的转变：当模型复杂度较低时，模型不足以捕捉数据中的主要趋势，因而发生欠拟合；当模型复杂度过高时，模型会过度“记住”训练数据，从而发生过拟合。
 
-We can update our understanding of the relationships between error, complexity, and model variance:
+我们可以据此更新对误差、复杂度和模型方差之间关系的理解：
 
-> **image — images/training_validation_curve.png**
-> :alt: Illustration of the relationships between error, complexity, and model variance
-> :width: 500
+![Illustration of the relationships between error, complexity, and model variance](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/training_validation_curve.png)
 
-Our goal is to train a model with complexity near the orange dotted line – this is where our model minimizes the validation error. Note that this relationship is a simplification of the real-world, but it's a good enough approximation for the purposes of Data 100.
+我们的目标是训练一个复杂度接近橙色虚线处的模型——此处正是模型使验证误差最小化的位置。请注意，这种关系是对现实世界的简化，但对于 Data 100 课程而言已经是一个足够好的近似。
 
-### K-Fold Cross-Validation
+### K 折交叉验证
 
-Introducing a validation set gave us one "extra" chance to assess model performance on another set of unseen data. We are able to finetune the model design based on its performance on this *one* set of validation data.
+引入验证集让我们多了一次在另一批未见数据上评估模型性能的“额外”机会。我们能够根据模型在*这一份*验证数据上的表现来微调模型设计。
 
-But what if, by random chance, our validation set just happened to contain many outliers? It is possible that the validation datapoints we set aside do not actually represent other unseen data that the model might encounter. Ideally, we would like to validate our model's performance on several different unseen datasets. This would give us greater confidence in our understanding of how the model behaves on new data.
+但如果仅仅因为随机巧合，我们的验证集恰好包含了很多异常值怎么办？我们留出的验证数据点完全有可能无法真正代表模型将会遇到的其他未见数据。理想情况下，我们希望在几个不同的未见数据集上验证模型性能。这将使我们对模型在新数据上的表现拥有更大的把握。
 
-Let's think back to our validation framework. Earlier, we set aside $x$% of our training data (say, 20%) to use for validation. 
+让我们回顾一下验证集框架。此前，我们留出了训练数据的 $x$%（例如 20%）用于验证。
 
-> **image — images/validation_set.png**
-> :alt: Basic illustration of how the training data can be split into training and validation
-> :width: 220
+![Basic illustration of how the training data can be split into training and validation](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/validation_set.png)
 
-In the example above, we set aside the first 20% of training datapoints for the validation set. This was an arbitrary choice. We could have set aside *any* 20% portion of the training data for validation. In fact, there are 5 non-overlapping "chunks" of training points that we could have designated as the validation set.
+在上面的例子中，我们留出了前 20% 的训练数据点作为验证集。这是一个任意的选择——我们本可以留出训练数据的*任意* 20% 部分用于验证。事实上，共有 5 个互不重叠的训练数据点“分块”可以被指定为验证集。
 
-> **image — images/possible_validation_sets.png**
-> :alt: Four different basic illustrations of how the training data can be split into training and validation; validation data can be taken from any section of the training data.
-> :width: 750
+![Four different basic illustrations of how the training data can be split into training and validation; validation data can be taken from any section of the training data.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/possible_validation_sets.png)
 
-The common term for one of these chunks is a **fold**. In the example above, we had 5 folds, each containing 20% of the training data. This gives us a new perspective: we really have *5* validation sets "hidden" in our training set. 
+这些分块通常被称为**折（fold）**。在上面的例子中，我们有 5 折，每折包含 20% 的训练数据。这为我们提供了一个新的视角：训练集中其实“隐藏”着 *5* 个验证集。
 
-In **cross-validation**, we perform validation splits for each fold in the training set. For a dataset with $K$ folds, we:
+在**交叉验证（cross-validation）**中，我们对训练集中的每一折都执行验证集划分。对于包含 $K$ 折的数据集，我们：
 
-1. Pick one fold to be the validation fold
-2. Train model on data from every fold *other* than the validation fold
-3. Compute the model's error on the validation fold and record it
-4. Repeat for all $K$ folds
+1. 选取一折作为验证折
+2. 使用*除*验证折之外的所有折的数据训练模型
+3. 计算模型在验证折上的误差并记录
+4. 对全部 $K$ 折重复上述过程
 
-The **cross-validation error** is then the *average* error across all $K$ validation folds. In the example below, the cross-validation error is the mean of validation errors #1 to #5.
+随后，**交叉验证误差（cross-validation error）**就是全部 $K$ 个验证折上误差的*平均值*。在下面的例子中，交叉验证误差是第 1 到第 5 个验证误差的均值。
 
-> **image — images/cross_validation.png**
-> :alt: Illustration of cross validation
-> :width: 800
+![Illustration of cross validation](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/cross_validation.png)
 
-### Model Selection Workflow
-At this stage, we have refined our model selection workflow. We begin by performing a train-test split to set aside a test set for the final evaluation of model performance. Then, we alternate between adjusting our design matrix and computing the cross-validation error to finetune the model's design. In the example below, we illustrate the use of 4-fold cross-validation to help inform model design.
+### 模型选择工作流程
 
-> **image — images/model_selection.png**
-> :alt: Illustration of cross validation with model selection.
-> :width: 800
+至此，我们已经完善了模型选择的工作流程。首先执行训练集-测试集划分，留出测试集用于模型性能的最终评估；然后交替进行调整设计矩阵和计算交叉验证误差的步骤，以微调模型设计。在下面的例子中，我们演示了如何使用 4 折交叉验证来辅助指导模型设计。
 
-### Hyperparameters
-An important use of cross-validation is for **hyperparameter** selection. A hyperparameter is some value in a model that is chosen *before* the model is fit to any data. This means that it is distinct from the *model parameters*, $\theta_i$, because its value is selected *before* the training process begins. We cannot use our usual techniques – calculus, ordinary least squares, or gradient descent – to choose its value. Instead, we must decide it ourselves. 
+![Illustration of cross validation with model selection.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/model_selection.png)
 
-Some examples of hyperparameters in Data 100 are:
+### 超参数
 
-* The degree of our polynomial model (recall that we selected the degree before creating our design matrix and calling `.fit`)
-* The learning rate, $\alpha$, in gradient descent
-* The regularization penalty, $\lambda$ (to be introduced later in this lecture)
+交叉验证的一个重要用途是**超参数（hyperparameter）**选择。超参数是指在模型拟合任何数据*之前*就已经选定的某些数值。这意味着它与*模型参数* $\theta_i$ 不同，因为它的值是在训练过程开始*之前*确定的。我们不能使用微积分、普通最小二乘法或梯度下降等常规方法来选择它的值，而必须由我们自己来决定。
 
-To select a hyperparameter value via cross-validation, we first list out several "guesses" for what the best hyperparameter may be. For each guess, we then run cross-validation to compute the cross-validation error incurred by the model when using that choice of hyperparameter value. We then select the value of the hyperparameter that resulted in the lowest cross-validation error. 
+Data 100 中的一些超参数示例包括：
 
-For example, we may wish to use cross-validation to decide what value we should use for $\alpha$, which controls the step size of each gradient descent update. To do so, we list out some possible guesses for the best $\alpha$, like 0.1, 1, and 10. For each possible value, we decide to apply 3-fold cross-validation to see what error the model has when we use that value of $\alpha$ to train it.
+* 多项式模型的次数（回想一下，我们在创建设计矩阵和调用 `.fit` 之前就先选定了次数）
+* 梯度下降中的学习率 $\alpha$
+* 正则化惩罚系数 $\lambda$（将在本讲稍后介绍）
 
-> **image — images/hyperparameter_tuning.png**
-> :alt: Illustration of hyperparameter tuning. Annotation says Choose the hyperparameter with lowest CV error. Select alpha = 0.1
-> :width: 600
+要通过交叉验证来选择超参数的值，我们首先列出几个关于最佳超参数的“候选猜测值”。随后，针对每一个候选值运行交叉验证，计算模型采用该超参数值时产生的交叉验证误差。最后，我们选择使交叉验证误差最低的那个超参数值。
 
-### Some Cross-Validation Pitfalls
-If the dataset is sorted, a simple split can produce a validation set that is not representative of the overall data. For example, it might only contain values from one specific range or pattern. To avoid this, the data should be shuffled before splitting so that both training and validation sets reflect the full distribution.
+例如，我们可能希望使用交叉验证来决定 $\alpha$ 的取值，它控制着每次梯度下降更新的步长。为此，我们列出一些可能的最佳 $\alpha$ 候选值，比如 0.1、1 和 10。对于每个候选值，我们采用 3 折交叉验证，观察使用该 $\alpha$ 值训练模型时所得到的误差。
 
-If data points are related, such as paired samples or grouped observations, shuffling can introduce data leakage. This happens when related items appear in both the training and validation sets, leading to overly optimistic performance. To prevent this, related data should be kept together by using group-based splitting.
+![Illustration of hyperparameter tuning. Annotation says Choose the hyperparameter with lowest CV error. Select alpha = 0.1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/hyperparameter_tuning.png)
 
-When both issues are present, as in time series data, shuffling is not appropriate because it breaks the natural order and dependencies. Instead, a sequential approach should be used: train the model on earlier data and validate it on later data. This process can be repeated by moving forward through time, which better reflects real-world usage.
+### 交叉验证中的常见陷阱
 
-While this may sound complicated to implement, fortunately, libraries such as `scikit-learn` provide built-in tools to handle these scenarios. An example of this can be found in the [`TimeSeriesSplit`](https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split) function.
+如果数据集是经过排序的，简单的划分可能会产生无法代表整体数据的验证集。例如，它可能只包含来自某一特定区间或模式的数据。为避免这种情况，应在划分前将数据打乱，使训练集和验证集都能反映完整的分布。
 
-## Regularization
+如果数据点之间存在关联（例如配对样本或分组观测数据），打乱数据可能会引入数据泄露（data leakage）。当相关联的数据项同时出现在训练集和验证集中时，就会发生这种情况，从而导致对模型性能的评估过于乐观。为防止此类问题，应采用基于分组的划分方法，将相关数据保留在同一组中。
 
-We've now addressed the first of our two goals for today: creating a framework to assess model performance on unseen data. Now, we'll discuss our second objective: developing a technique to adjust model complexity. This will allow us to directly tackle the issues of underfitting and overfitting.
+当上述两个问题同时存在时（例如在时间序列数据中），打乱数据并不合适，因为这会破坏数据的自然顺序与时间依赖关系。相反，应当采用顺序划分的方法：用较早的数据训练模型，并用较晚的数据进行验证。这一过程可以沿时间轴向前推进并重复进行，从而更贴近真实世界的使用场景。
 
-Earlier, we adjusted the complexity of our polynomial model by tuning a hyperparameter – the degree of the polynomial. We tested out several different polynomial degrees, computed the validation error for each, and selected the value that minimized the validation error. Tweaking the "complexity" was simple; it was only a matter of adjusting the polynomial degree.
+虽然这听起来实现起来很复杂，但幸运的是，`scikit-learn` 等库提供了内置工具来处理这些场景，例如 [`TimeSeriesSplit`](https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split) 函数。
 
-In most machine learning problems, complexity is defined differently from what we have seen so far. Today, we'll explore two different definitions of complexity: the *squared* and *absolute* magnitude of $\theta_i$ coefficients.
+## 正则化
 
-### Constraining Model Parameters
+现在我们已经完成了今天两个目标中的第一个：建立一套用于评估模型在未见数据上表现的框架。接下来，我们将讨论第二个目标：开发一种调整模型复杂度的技术。这将使我们能够直接应对欠拟合与过拟合问题。
 
-Think back to our work using gradient descent to descend down a loss surface. You may find it helpful to refer back to the Gradient Descent note to refresh your memory. Our aim was to find the combination of model parameters that yields the minimum loss. We visualized this using a contour map by plotting possible parameter values on the horizontal and vertical axes, which allows us to take a bird's eye view above the loss surface. In the image below, we are looking at a 3D parabolic surface from above. Notice that the contour map has $p=2$ parameters for ease of visualization. We want to find the model parameters corresponding to the lowest point on the loss surface.
+此前，我们通过调节一个超参数——多项式的次数——来调整多项式模型的复杂度。我们测试了几个不同的多项式次数，计算各自对应的验证误差，并选择了使验证误差最小的那个值。当时调整“复杂度”非常简单，只需要改动多项式次数即可。
 
-> **image — images/unconstrained.png**
-> :alt: Loss surface.
-> :width: 450
+在大多数机器学习问题中，复杂度的定义与我们目前所见的有所不同。今天，我们将探讨复杂度的两种不同定义：系数 $\theta_i$ 的*平方*大小与*绝对值*大小。
 
-Let's review our current modeling framework.
+### 约束模型参数
+
+回想一下我们之前使用梯度下降沿损失曲面下降的过程。参考《梯度下降》讲义来温习一下可能会有所帮助。我们的目标是找到使损失最小的模型参数组合。我们将可能的参数取值分别绘制在横轴和纵轴上，用等高线图将其可视化，从而能够从上方俯瞰损失曲面。在下图中，我们正从上方观察一个三维抛物面。注意，为了便于可视化，等高线图中有 $p=2$ 个参数。我们希望找到与损失曲面最低点相对应的模型参数。
+
+![Loss surface.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/unconstrained.png)
+
+让我们回顾一下当前的建模框架。
 
 $$
 \hat{\mathbb{Y}} = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \ldots + \theta_p x_p
 $$
 
-Previously, we restricted model complexity by limiting the total number of features present in the model. We only included a limited number of polynomial features at a time; all other polynomials were excluded from the model.
+此前，我们通过限制模型中特征的总数来约束模型复杂度。每次我们只纳入有限数量的多项式特征，所有其他多项式项都被排除在模型之外。
 
-What if, instead of fully removing particular features, we kept all features and used each one only a "little bit"? If we put a limit on how *much* each feature can contribute to the predictions, we can still control the model's complexity without the need to manually determine how many features should be removed. 
+如果不将特定特征完全剔除，而是保留所有特征，但每个特征只使用“一点点”，会怎样呢？如果我们限制每个特征对预测结果的贡献*程度*，那么无需手动决定要剔除多少个特征，同样可以控制模型的复杂度。
 
-What do we mean by a "little bit"? Consider the case where some parameter $\theta_i$ is close to or equal to 0. Then, feature $x_i$ barely impacts the prediction – the feature is weighted by such a small value that its presence doesn't significantly change the value of $\hat{\mathbb{Y}}$. If we restrict how large each parameter $\theta_i$ can be, we restrict how much feature $x_i$ contributes to the model. This has the effect of *reducing* model complexity.
+这里的“一点点”是什么意思呢？考虑某个参数 $\theta_i$ 接近或等于 0 的情况。此时，特征 $x_i$ 几乎不影响预测结果——该特征被赋予了极小的权重，因此它的存在并不会显著改变 $\hat{\mathbb{Y}}$ 的值。如果我们限制每个参数 $\theta_i$ 的大小，就限制了特征 $x_i$ 对模型的贡献程度，这起到了*降低*模型复杂度的效果。
 
-In **regularization**, we restrict model complexity by *putting a limit* on the magnitudes of the model parameters $\theta_i$. 
+在**正则化（regularization）**中，我们通过*对模型参数 $\theta_i$ 的大小施加限制*来约束模型复杂度。
 
-What do these limits look like? Suppose we specify that the sum of all absolute parameter values can be no greater than some number $Q$. In other words:
+这些限制是什么样的呢？假设我们规定所有参数绝对值之和不能超过某个数 $Q$。换句话说：
 
 $$
 \sum_{i=1}^p |\theta_i| \leq Q
 $$
 
-where $p$ is the total number of parameters in the model. You can think of this as us giving our model a "budget" for how it distributes the magnitudes of each parameter. If the model assigns a large value to some $\theta_i$, it may have to assign a small value to some other $\theta_j$. This has the effect of increasing feature $x_i$'s influence on the predictions while decreasing the influence of feature $x_j$. The model will need to be strategic about how the parameter weights are distributed – ideally, more "important" features will receive greater weighting. 
+其中 $p$ 是模型中的参数总数。你可以将其理解为给模型分配了一个“预算”，用来决定如何分配各个参数的大小。如果模型为某个 $\theta_i$ 分配了较大的值，它就可能不得不为另一个 $\theta_j$ 分配较小的值。这会增大特征 $x_i$ 对预测的影响，同时减小特征 $x_j$ 的影响。模型需要有策略地分配参数权重——理想情况下，更“重要”的特征将获得更大的权重。
 
-> **note**
-> Notice that the intercept term, $\theta_0$, is excluded from this constraint. **We typically do not regularize the intercept term**.
+> **说明**
+> 注意，截距项 $\theta_0$ 被排除在该约束之外。**我们通常不对截距项进行正则化**。
 
-Now, let's think back to gradient descent and visualize the loss surface as a contour map. As a refresher, a loss surface means that each point represents the model's loss for a particular combination of $\theta_1$, $\theta_2$. Let's say our goal is to find the combination of parameters that gives us the lowest loss. 
+现在，让我们回到梯度下降，将损失曲面可视化为等高线图。复习一下，损失曲面意味着图上的每个点都代表模型在特定 $\theta_1$、$\theta_2$ 组合下的损失。假设我们的目标是找到能带来最小损失的参数组合。
 
-> **image — images/constrained_gd.png**
-> :alt: Loss surface
-> :width: 450
+![Loss surface](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/constrained_gd.png)
 
-With no constraint, the optimal $\hat{\theta}$ is in the center. We denote this as $\hat{\theta}_\text{No Reg}$.
+在没有约束的情况下，最优的 $\hat{\theta}$ 位于中心。我们将其记为 $\hat{\theta}_\text{No Reg}$。
 
-Applying this constraint limits what combinations of model parameters are valid. We can now only consider parameter combinations with a total absolute sum less than or equal to our number $Q$. For our 2D example, the constraint $\sum_{i=1}^p |\theta_i| \leq Q$ can be rewritten as $|\theta_1| + |\theta_2| \leq Q$. This means that we can only assign our *regularized* parameter vector $\hat{\theta}_{\text{Reg}}$ to positions in the green diamond below.
+施加这一约束限制了哪些模型参数组合是有效的。现在我们只能考虑绝对值总和小于或等于数值 $Q$ 的参数组合。对于我们的二维示例，约束 $\sum_{i=1}^p |\theta_i| \leq Q$ 可以改写为 $|\theta_1| + |\theta_2| \leq Q$。这意味着我们只能将*正则化后的*参数向量 $\hat{\theta}_{\text{Reg}}$ 取在下方绿色菱形区域内的位置。
 
-> **image — images/diamondreg.png**
-> :alt: Loss surface with a green diamond overlaid.
-> :width: 450
+![Loss surface with a green diamond overlaid.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/diamondreg.png)
 
-We can no longer select the parameter vector that *truly* minimizes the loss surface, $\hat{\theta}_{\text{No Reg}}$, because this combination of parameters does not lie within our allowed region. Instead, we select whatever allowable combination brings us *closest* to the true minimum loss, which is depicted by the red point below.
+我们不能再选择*真正*使损失曲面最小化的参数向量 $\hat{\theta}_{\text{No Reg}}$，因为该参数组合并不在允许的区域内。相反，我们选择允许区域内能使我们*最接近*真实最小损失的组合，如下方红点所示。
 
-> **image — images/diamond.png**
-> :alt: Loss surface with a green diamond overlaid and a red point chosen within the green diamond.
-> :width: 450
+![Loss surface with a green diamond overlaid and a red point chosen within the green diamond.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/diamond.png)
 
-Notice that, under regularization, our optimized $\theta_1$ and $\theta_2$ values are much smaller than they were without regularization (indeed, $\theta_1$ has decreased to 0). The model has *decreased in complexity* because we have limited how much our features contribute to the model. In fact, by setting its parameter to 0, we have effectively removed the influence of feature $x_1$ from the model altogether. 
+注意，在正则化下，优化后的 $\theta_1$ 和 $\theta_2$ 值比没有正则化时小得多（事实上，$\theta_1$ 已经减小到了 0）。由于我们限制了特征对模型的贡献程度，模型的*复杂度降低了*。实际上，通过将参数设为 0，我们已经有效地将特征 $x_1$ 的影响从模型中完全移除了。
 
-If we change the value of $Q$, we change the region of allowed parameter combinations. The model will still choose the combination of parameters that produces the lowest loss – the closest point in the constrained region to the true minimizer, $\hat{\theta}_{\text{No Reg}}$.
+如果我们改变 $Q$ 的值，就会改变允许的参数组合区域。模型仍然会选择在约束区域内产生最低损失的参数组合——即距离真实最小值点 $\hat{\theta}_{\text{No Reg}}$ 最近的那个点。
 
-When $Q$ is small, we severely restrict the size of our parameters. $\theta_i$s are small in value, and features $x_i$ only contribute a little to the model. The allowed region of model parameters contracts, and the model becomes much simpler:
+当 $Q$ 较小时，我们会严格限制参数的大小。$\theta_i$ 的取值很小，特征 $x_i$ 对模型的贡献也微乎其微。模型参数的允许区域收缩，模型变得简单得多：
 
-> **image — images/diamondpoint.png**
-> :alt: Loss surface with a green diamond overlaid and a red point chosen within the green diamond.
-> :width: 450
+![Loss surface with a green diamond overlaid and a red point chosen within the green diamond.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/diamondpoint.png)
 
-When $Q$ is large, we do not restrict our parameter sizes by much. $\theta_i$s are large in value, and features $x_i$ contribute more to the model. The allowed region of model parameters expands, and the model becomes more complex:
+当 $Q$ 较大时，我们对参数大小的限制并不严格。$\theta_i$ 可以取较大的值，特征 $x_i$ 对模型的贡献也更大。模型参数的允许区域扩大，模型变得更复杂：
 
-> **image — images/largerq.png**
-> :alt: Loss surface with a larger green diamond overlaid and a red point chosen within the green diamond. The point is now closer to the global minimum.
-> :width: 450
+![Loss surface with a larger green diamond overlaid and a red point chosen within the green diamond. The point is now closer to the global minimum.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/largerq.png)
 
-Consider the extreme case of when $Q$ is extremely large. In this situation, our restriction has essentially no effect, and the allowed region includes the OLS solution!
+考虑 $Q$ 极大时的极端情况。在这种情况下，我们的限制几乎不起任何作用，允许区域已经包含了 OLS 解！
 
-> **image — images/verylarge.png**
-> :alt: Loss surface with a very large green diamond overlaid.
-> :width: 450
+![Loss surface with a very large green diamond overlaid.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/verylarge.png)
 
-Now what if $Q$ was extremely small? Most parameters are then set to (essentially) 0. 
+那么如果 $Q$ 极小呢？此时大多数参数都会被设为（本质上等于）0。
 
-* If the model has no intercept term: $\hat{\mathbb{Y}} = (0)x_1 + (0)x_2 + \ldots = 0$.
-* If the model has an intercept term: $\hat{\mathbb{Y}} = \theta_0 + (0)x_1 + (0)x_2 + \ldots = \theta_0$. Remember that the intercept term is excluded from the constraint - this is so we avoid the situation where we always predict 0.
+* 如果模型没有截距项：$\hat{\mathbb{Y}} = (0)x_1 + (0)x_2 + \ldots = 0$。
+* 如果模型有截距项：$\hat{\mathbb{Y}} = \theta_0 + (0)x_1 + (0)x_2 + \ldots = \theta_0$。请记住，截距项被排除在约束之外——这样做是为了避免模型永远只预测 0。
 
-Let's summarize what we have seen. 
+让我们总结一下目前看到的内容。
 
-> **image — images/summary.png**
-> :alt: Conceptual understanding of model complexity, variance, training error, validation error, and under/overfitting.
-> :width: 700
+![Conceptual understanding of model complexity, variance, training error, validation error, and under/overfitting.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/summary.png)
 
-### L1 (LASSO) Regularization
+### L1（LASSO）正则化
 
-How do we actually apply our constraint $\sum_{i=1}^p |\theta_i| \leq Q$? We will do so by modifying the *objective function* that we seek to minimize when fitting a model.
+我们究竟该如何施加约束 $\sum_{i=1}^p |\theta_i| \leq Q$ 呢？我们将通过修改拟合模型时试图最小化的*目标函数*来实现。
 
-Recall our ordinary least squares objective function: our goal was to find parameters that minimize the model's mean squared error:
+回顾我们的普通最小二乘法目标函数：我们的目标是找到使模型均方误差最小化的参数：
 
 $$
 \frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2
 $$
 
-To apply our constraint, we need to rephrase our minimization goal as:
+为了施加上述约束，我们需要将最小化目标重新表述为：
 
 $$
 \frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2\:\text{such that} \sum_{i=1}^p |\theta_i| \leq Q
 $$
 
-Unfortunately, we can't directly use this formulation as our objective function – it's not easy to mathematically optimize over a constraint. Instead, we will apply the magic of the [Lagrangian Duality](https://en.wikipedia.org/wiki/Duality_(optimization)). The details of this are out of scope (take EECS 127 if you're interested in learning more), but the end result is very useful. It turns out that minimizing the following *augmented* objective function is *equivalent* to our minimization goal above.
+遗憾的是，我们无法直接将这一形式用作目标函数——在数学上对带约束条件的问题进行优化并不容易。相反，我们将借助[拉格朗日对偶（Lagrangian Duality）](https://en.wikipedia.org/wiki/Duality_(optimization))的魔力。其具体细节超出了本课程范围（如有兴趣了解更多，可以选修 EECS 127），但最终结果非常有用。事实证明，最小化下面这个*增广*目标函数与上述最小化目标是*等价的*。
 
 $$
 \frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2 + \lambda \sum_{i=1}^p \vert \theta_i \vert
 $$
 
 $$
-= \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda \sum_{i=1}^p |\theta_i|$$
-$$ = \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_1
+= \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda \sum_{i=1}^p |\theta_i|
 $$
 
-The last two expressions include the MSE expressed using vector notation, and the last expression writes $\sum_{i=1}^p |\theta_i|$ as its **L1 norm** equivalent form, $|| \theta ||_1$.
+$$
+= \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_1
+$$
 
-Notice that we've replaced the constraint with a second term in our objective function. We're now minimizing a function with an additional regularization term that *penalizes large coefficients*. In order to minimize this new objective function, we'll end up balancing two components:
+最后两个表达式包含了用向量记法表示的 MSE，并且最后一个表达式将 $\sum_{i=1}^p |\theta_i|$ 写成了其等价的 **L1 范数**形式 $|| \theta ||_1$。
 
-1. Keeping the model's error on the training data low, represented by the term $\frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2$
-2. Keeping the magnitudes of model parameters low, represented by the term $\lambda \sum_{i=1}^p |\theta_i|$
+请注意，我们用目标函数中的第二项替代了原先的约束条件。现在我们要最小化的函数多了一个正则化项，用于*惩罚较大的系数*。为了最小化这个新的目标函数，我们最终需要在两个部分之间取得平衡：
 
-The $\lambda$ controls the degree of regularization. Roughly speaking, $\lambda$ is related to our $Q$ constraint from before by the rule $\lambda \approx \frac{1}{Q}$. To understand why, let's consider two extreme examples. Recall that our goal is to minimize the cost function: $\frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_1$.
+1. 使模型在训练数据上的误差保持较低水平，由 $\frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2$ 这一项表示
+2. 使模型参数的大小保持较低水平，由 $\lambda \sum_{i=1}^p |\theta_i|$ 这一项表示
 
-- Assume $\lambda \rightarrow \infty$. Then, $\lambda || \theta ||_1$ dominates the cost function. In order to neutralize the $\infty$ and minimize this term, we set $\theta_j = 0$ for all $j \ge 1$. This is a very constrained model that is mathematically equivalent to the constant model <!--, which also arises when $Q$ approaches $0$. -->
+$\lambda$ 控制着正则化的程度。粗略地说，$\lambda$ 与之前的约束 $Q$ 满足关系 $\lambda \approx \frac{1}{Q}$。为了理解原因，让我们考虑两个极端例子。回想一下，我们的目标是最小化代价函数：$\frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_1$。
 
-- Assume $\lambda \rightarrow 0$. Then, $\lambda || \theta ||_1=0$. Minimizing the cost function is equivalent to minimizing $\frac{1}{n} || Y - X\theta ||_2^2$, our usual MSE loss function. The act of minimizing MSE loss is just our familiar OLS, and the optimal solution is the global minimum $\hat{\theta} = \hat\theta_{No Reg.}$. <!-- We showed that the global optimum is achieved when the L2 norm ball radius $Q \rightarrow \infty$. -->
+- 假设 $\lambda \rightarrow \infty$。此时 $\lambda || \theta ||_1$ 在代价函数中占据主导地位。为了抵消 $\infty$ 并最小化该项，我们对所有 $j \ge 1$ 令 $\theta_j = 0$。这是一个受限极强的模型，在数学上等价于常数模型 <!--, which also arises when $Q$ approaches $0$. -->
 
-We call $\lambda$ the **regularization penalty hyperparameter**; it needs to be determined *prior* to training the model, so we must find the best value via cross-validation.
+- 假设 $\lambda \rightarrow 0$。此时 $\lambda || \theta ||_1=0$。最小化代价函数等价于最小化我们常用的 MSE 损失函数 $\frac{1}{n} || Y - X\theta ||_2^2$。最小化 MSE 损失正是我们熟悉的 OLS，其最优解就是全局最小值 $\hat{\theta} = \hat\theta_{No Reg.}$。<!-- We showed that the global optimum is achieved when the L2 norm ball radius $Q \rightarrow \infty$. -->
 
-The process of finding the optimal $\hat{\theta}$ to minimize our new objective function is called **L1 regularization**. It is also sometimes known by the acronym "LASSO", which stands for "Least Absolute Shrinkage and Selection Operator."
+我们将 $\lambda$ 称为**正则化惩罚超参数**；它需要在训练模型*之前*确定，因此我们必须通过交叉验证来寻找最佳取值。
 
-Unlike ordinary least squares, which can be solved via the closed-form solution $\hat{\theta}_{OLS} = (\mathbb{X}^{\top}\mathbb{X})^{-1}\mathbb{X}^{\top}\mathbb{Y}$, **there is no closed-form solution for the optimal parameter vector under L1 regularization**. Instead, we use the `Lasso` model class of `sklearn`.
+寻找最优 $\hat{\theta}$ 以最小化这一新目标函数的过程称为**L1 正则化**。它有时也以首字母缩写“LASSO”闻名，全称为“Least Absolute Shrinkage and Selection Operator”（最小绝对收缩与选择算子）。
+
+与可以通过闭式解 $\hat{\theta}_{OLS} = (\mathbb{X}^{\top}\mathbb{X})^{-1}\mathbb{X}^{\top}\mathbb{Y}$ 求解的普通最小二乘法不同，**L1 正则化下的最优参数向量没有闭式解**。因此，我们使用 `sklearn` 中的 `Lasso` 模型类。
 
 ```python
 import sklearn.linear_model as lm
@@ -375,13 +349,13 @@ lasso_model.coef_
 array([-2.54932056e-01, -9.48597165e-04,  8.91976284e-06, -1.22872290e-08])
 ```
 
-Notice that all model coefficients are very small in magnitude. In fact, some of them are so small that they are essentially 0. An important characteristic of L1 regularization is that many model parameters are set to 0. In other words, LASSO effectively **selects only a subset** of the features. The reason for this comes back to our loss surface and allowed "diamond" regions from earlier – we can often get closer to the lowest loss contour at a corner of the diamond than along an edge. 
+请注意，所有模型系数的绝对值都非常小。事实上，其中一些已经小到几乎等于 0。L1 正则化的一个重要特点是许多模型参数会被置为 0。换言之，LASSO 实际上**只选择了特征的一个子集**。其原因可以追溯到我们之前的损失曲面与允许的“菱形”区域——相比于沿边接触，我们往往能在菱形的顶点处更接近最低损失等高线。
 
-When a model parameter is set to 0 or close to 0, its corresponding feature is essentially removed from the model. We say that L1 regularization performs **feature selection** because, by setting the parameters of unimportant features to 0, LASSO "selects" which features are more useful for modeling. L1 regularization indicates that the features with non-zero parameters are more informative for modeling than those with parameters set to zero. 
+当某个模型参数被设为 0 或接近 0 时，其对应的特征实质上就从模型中被移除了。我们说 L1 正则化执行了**特征选择（feature selection）**，因为通过将不重要特征的参数设为 0，LASSO“挑选”出了对建模更有用的特征。L1 正则化表明，拥有非零参数的特征比参数被置零的特征对建模提供了更多的信息。
 
-### Scaling Features for Regularization
+### 为正则化缩放特征
 
-The regularization procedure we just performed had one subtle issue. To see what it is, let's take a look at the design matrix for our `lasso_model`.
+我们刚刚执行的正则化过程存在一个微妙的问题。为了看清问题所在，让我们先看看 `lasso_model` 的设计矩阵。
 
 ```python
 X_train.head()
@@ -396,9 +370,9 @@ X_train.head()
 71    97.0   9409.0   912673.0   88529281.0
 ```
 
-Our features – `hp`, `hp^2`, `hp^3`, and `hp^4` – are on drastically different numeric scales! The values contained in `hp^4` are orders of magnitude larger than those contained in `hp`. This can be a problem because the value of `hp^4` will naturally contribute more to each predicted $\hat{y}$, as its magnitude is so much greater than that of the other features. For `hp` to have much of an impact at all on the prediction, it must be scaled by a large model parameter. 
+我们的特征——`hp`、`hp^2`、`hp^3` 和 `hp^4`——处于截然不同的数值尺度上！`hp^4` 中包含的值比 `hp` 中的值大好几个数量级。这可能会带来问题，因为 `hp^4` 的值由于远大于其他特征，会自然地对每个预测值 $\hat{y}$ 产生更大的贡献。为了让 `hp` 对预测产生足够的影响，它必须乘以一个较大的模型参数。
 
-By inspecting the fitted parameters of our model, we see that this is the case – the parameter for `hp` is much larger in magnitude than the parameter for `hp^4`.
+通过检查模型拟合出的参数，我们发现事实确实如此——`hp` 对应的参数在数值大小上远大于 `hp^4` 对应的参数。
 
 ```python
 pd.DataFrame({"Feature":X_train.columns, "Parameter":lasso_model.coef_})
@@ -412,41 +386,39 @@ pd.DataFrame({"Feature":X_train.columns, "Parameter":lasso_model.coef_})
 3    hp^4 -1.228723e-08
 ```
 
-Recall that by applying regularization, we give our model a "budget" for how it can allocate the values of model parameters. For `hp` to have much of an impact on each prediction, LASSO is forced to "spend" more of this budget on the parameter for `hp`.
+回想一下，应用正则化时，我们相当于给了模型一个用于分配参数值的“预算”。为了让 `hp` 对每次预测产生足够的影响，LASSO 被迫将更多的“预算”花在 `hp` 的参数上。
 
-We can avoid this issue by **scaling** the data before regularizing. This is a process where we convert all features to the same numeric scale. A common way to scale data is to perform **standardization** such that all features have mean 0 and standard deviation 1; essentially, we replace everything with its Z-score.
+我们可以在正则化之前通过**缩放（scaling）**数据来避免这个问题。这一过程会将所有特征转换到相同的数值尺度上。一种常见的数据缩放方式是执行**标准化（standardization）**，使所有特征的均值为 0、标准差为 1；本质上，就是将每个特征替换为其 Z 分数（Z-score）。
 
 $$
 z_k = \frac{x_k - \mu_k}{\sigma_k}
 $$
 
-### L2 (Ridge) Regularization
+### L2（岭，Ridge）正则化
 
-In all of our work above, we considered the constraint $\sum_{i=1}^p |\theta_i| \leq Q$ to limit the complexity of the model. What if we had applied a different constraint?
+在上面的所有工作中，我们都使用约束 $\sum_{i=1}^p |\theta_i| \leq Q$ 来限制模型复杂度。如果我们改用另一种约束会怎样呢？
 
-In **L2 regularization**, also known as **ridge regression**, we constrain the model such that the sum of the *squared* parameters must be less than some number $Q$. This constraint takes the form:
+在 **L2 正则化**（也称为**岭回归**，ridge regression）中，我们约束模型使参数*平方*之和必须小于某个数 $Q$。该约束的形式为：
 
 $$
 \sum_{i=1}^p \theta_i^2 \leq Q
 $$
 
-As before, **we typically do not regularize the intercept term**. 
+与之前一样，**我们通常不对截距项进行正则化**。
 
-In our 2D example, the constraint becomes $\theta_1^2 + \theta_2^2 \leq Q$. Can you see how this is similar to the equation for a circle, $x^2 + y^2 = r^2$? The allowed region of parameters for a given value of $Q$ is now shaped like a ball.
+在我们的二维示例中，该约束变为 $\theta_1^2 + \theta_2^2 \leq Q$。你能看出这与圆的方程 $x^2 + y^2 = r^2$ 有多么相似吗？对于给定的 $Q$ 值，参数所允许的区域现在呈球形（在二维中为圆盘）。
 
-> **image — images/green_constrained_gd_sol.png**
-> :alt: Loss surface
-> :width: 400
+![Loss surface](https://raw.githubusercontent.com/DS-100/course-notes/main/content/cv_regularization/images/green_constrained_gd_sol.png)
 
-If we modify our objective function like before, we find that our new goal is to minimize the function:
+如果我们像之前那样修改目标函数，就会发现我们的新目标是最小化以下函数：
 
 $$
 \frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2\:\text{such that} \sum_{i=1}^p \theta_i^2 \leq Q
 $$
 
-Notice that all we have done is change the constraint on the model parameters. The first term in the expression, the MSE, has not changed.
+请注意，我们所做的只是改变了对模型参数的约束。表达式中的第一项，即均方误差（MSE），并没有改变。
 
-Using Lagrangian Duality (again, out of scope for Data 100), we can re-express our objective function as:
+利用拉格朗日对偶性（Lagrangian Duality，同样超出 Data 100 的课程范围），我们可以将目标函数重新表述为：
 
 $$
 \frac{1}{n} \sum_{i=1}^n (y_i - (\theta_0 + \theta_1 x_{i, 1} + \theta_2 x_{i, 2} + \ldots + \theta_p x_{i, p}))^2 + \lambda \sum_{i=1}^p \theta_i^2
@@ -460,18 +432,17 @@ $$
 = \frac{1}{n}||\mathbb{Y} - \mathbb{X}\theta||_2^2 + \lambda || \theta ||_2^2
 $$
 
+最后两个表达式包含了用向量表示的 MSE，而最后一个表达式将 $\sum_{i=1}^p \theta_i^2$ 写成了等价的 **L2 范数**形式 $|| \theta ||_2^2$。
 
-The last two expressions include the MSE expressed using vector notation, and the last expression writes $\sum_{i=1}^p \theta_i^2$ as its **L2 norm** equivalent form, $|| \theta ||_2^2$.
+在应用 L2 正则化时，我们的目标就是最小化这个更新后的目标函数。
 
-When applying L2 regularization, our goal is to minimize this updated objective function.
-
-Unlike L1 regularization, L2 regularization *does* have a closed-form solution for the best parameter vector when regularization is applied:
+与 L1 正则化不同，L2 正则化在施加正则化后*确实*存在最优参数向量的闭式解（closed-form solution）：
 
 $$\hat\theta_{\text{ridge}} = (\mathbb{X}^{\top}\mathbb{X} + n\lambda I)^{-1}\mathbb{X}^{\top}\mathbb{Y}$$
 
-This solution exists **even if $\mathbb{X}$ is not full column rank**. This is a major reason why L2 regularization is often used – it can produce a solution even when there is collinearity in the features. We will discuss the concept of collinearity in a future lecture, but we will not derive this result in Data 100, as it involves a fair bit of matrix calculus.
+**即使 $\mathbb{X}$ 不是列满秩的**，这个解依然存在。这也是 L2 正则化被广泛使用的一个主要原因——即使特征之间存在共线性（collinearity），它也能求得一个解。我们将在后续课程中讨论共线性的概念，但不会在 Data 100 中推导这一结果，因为它涉及相当多的矩阵微积分。
 
-In `sklearn`, we perform L2 regularization using the `Ridge` class. It runs gradient descent to minimize the L2 objective function. Notice that we scale the data before regularizing.
+在 `sklearn` 中，我们使用 `Ridge` 类来执行 L2 正则化。它通过运行梯度下降来最小化 L2 目标函数。请注意，我们在正则化之前对数据进行了缩放。
 
 ```python
 ridge_model = lm.Ridge(alpha=1) # alpha represents the hyperparameter lambda
@@ -484,12 +455,12 @@ ridge_model.coef_
 array([ 5.89130560e-02, -6.42445916e-03,  4.44468157e-05, -8.83981945e-08])
 ```
 
-## Regression Summary
+## 回归模型总结
 
-Our regression models are summarized below. Note that the objective function is what the gradient descent optimizer minimizes. 
+我们的回归模型总结如下。请注意，目标函数正是梯度下降优化器所最小化的对象。
 
-| Type | Model                                  | Loss | Regularization | Objective Function                                                                        | Solution                                                                                             |
+| 类型 | 模型                                  | 损失 | 正则化 | 目标函数                                                                        | 解                                                                                             |
 |-----------------|----------------------------------------|---------------|----------------|-------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| OLS             | $\hat{\mathbb{Y}} = \mathbb{X}\theta$  | MSE           | None           | $\frac{1}{n} \|\mathbb{Y}-\mathbb{X} \theta\|^2_2$                                     | $\hat{\theta}_{OLS} = (\mathbb{X}^{\top}\mathbb{X})^{-1}\mathbb{X}^{\top}\mathbb{Y}$ if $\mathbb{X}$ is full-column rank               |
+| OLS             | $\hat{\mathbb{Y}} = \mathbb{X}\theta$  | MSE           | 无           | $\frac{1}{n} \|\mathbb{Y}-\mathbb{X} \theta\|^2_2$                                     | 若 $\mathbb{X}$ 为列满秩，则 $\hat{\theta}_{OLS} = (\mathbb{X}^{\top}\mathbb{X})^{-1}\mathbb{X}^{\top}\mathbb{Y}$ |
 | Ridge           | $\hat{\mathbb{Y}} = \mathbb{X} \theta$ | MSE           | L2             | $\frac{1}{n} \|\mathbb{Y}-\mathbb{X}\theta\|^2_2 + \lambda \sum_{i=1}^p \theta_i^2$   | $\hat{\theta}_{ridge} = (\mathbb{X}^{\top}\mathbb{X} + n \lambda I)^{-1}\mathbb{X}^{\top}\mathbb{Y}$ |
-| LASSO           | $\hat{\mathbb{Y}} = \mathbb{X} \theta$ | MSE           | L1             | $\frac{1}{n} \|\mathbb{Y}-\mathbb{X}\theta\|^2_2 + \lambda \sum_{i=1}^p \vert \theta_i \vert$ | No closed form solution                                                                                     |                                                                                   |
+| LASSO           | $\hat{\mathbb{Y}} = \mathbb{X} \theta$ | MSE           | L1             | $\frac{1}{n} \|\mathbb{Y}-\mathbb{X}\theta\|^2_2 + \lambda \sum_{i=1}^p \vert \theta_i \vert$ | 无闭式解                                                                                     |                                                                                   |

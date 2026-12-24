@@ -16,9 +16,9 @@
 
 **动机**。在本节中，我们将培养对**反向传播**的直观理解的专业能力，反向传播是一种通过递归应用**链式法则**来计算表达式梯度的方法。理解这一过程及其细微之处，对于你理解、有效开发、设计和调试神经网络至关重要。
 
-**问题陈述**。本节研究的核心问题如下：给定某个函数 \\(f(x)\\)，其中 \\(x\\) 是输入向量，我们关心计算 \\(f\\) 在 \\(x\\) 处的梯度（即 \\(\nabla f(x)\\) ）。
+**问题陈述**。本节研究的核心问题如下：给定某个函数 $f(x)$，其中 $x$ 是输入向量，我们关心计算 $f$ 在 $x$ 处的梯度（即 $\nabla f(x)$ ）。
 
-**动机**。回想一下，我们之所以关注这个问题，主要原因是在神经网络这一特定情形中，\\(f\\) 将对应于损失函数（ \\(L\\) ），而输入 \\(x\\) 将由训练数据和神经网络权重组成。例如，损失可以是 SVM 损失函数，输入既是训练数据 \\((x_i,y_i), i=1 \ldots N\\)，也是权重和偏置 \\(W,b\\)。注意（正如机器学习中通常的情况），我们将训练数据视为给定且固定的，而将权重视为我们可以控制的变量。因此，尽管我们可以轻松地使用反向传播来计算输入样本 \\(x_i\\) 上的梯度，但在实践中我们通常只计算参数（例如 \\(W,b\\)）的梯度，以便用它执行参数更新。然而，正如我们将在课程后面看到的，\\(x_i\\) 上的梯度有时仍然有用，例如用于可视化和解释神经网络可能在做什么。
+**动机**。回想一下，我们之所以关注这个问题，主要原因是在神经网络这一特定情形中，$f$ 将对应于损失函数（ $L$ ），而输入 $x$ 将由训练数据和神经网络权重组成。例如，损失可以是 SVM 损失函数，输入既是训练数据 $(x_i,y_i), i=1 \ldots N$，也是权重和偏置 $W,b$。注意（正如机器学习中通常的情况），我们将训练数据视为给定且固定的，而将权重视为我们可以控制的变量。因此，尽管我们可以轻松地使用反向传播来计算输入样本 $x_i$ 上的梯度，但在实践中我们通常只计算参数（例如 $W,b$）的梯度，以便用它执行参数更新。然而，正如我们将在课程后面看到的，$x_i$ 上的梯度有时仍然有用，例如用于可视化和解释神经网络可能在做什么。
 
 如果你正在学习本课程，并且已经能够熟练地用链式法则推导梯度，我们仍然鼓励你至少浏览一下本节，因为它呈现了一种很少被展开阐述的视角：将反向传播视为实值电路中的反向流动，而你获得的任何洞见都可能在整个课程中帮助你。
 
@@ -26,7 +26,7 @@
 
 ### 简单表达式与梯度的解释
 
-让我们从简单的例子开始，以便为更复杂的表达式建立记号与约定。考虑两个数 \\(f(x,y) = x y\\) 的简单乘法函数。对任一输入求偏导数只是简单的微积分问题：
+让我们从简单的例子开始，以便为更复杂的表达式建立记号与约定。考虑两个数 $f(x,y) = x y$ 的简单乘法函数。对任一输入求偏导数只是简单的微积分问题：
 
 $$
 f(x,y) = x y \hspace{0.5in} \rightarrow \hspace{0.5in} \frac{\partial f}{\partial x} = y \hspace{0.5in} \frac{\partial f}{\partial y} = x 
@@ -38,11 +38,11 @@ $$
 \frac{df(x)}{dx} = \lim_{h\ \to 0} \frac{f(x + h) - f(x)}{h}
 $$
 
-一个技术性说明是：左侧的除号与右侧的除号不同，并不是除法。相反，这种记号表示算子 \\(  \frac{d}{dx} \\) 作用于函数 \\(f\\)，并返回另一个函数（导数）。理解上述表达式的一个好方法是：当 \\(h\\) 非常小时，函数可以被一条直线很好地近似，而导数就是该直线的斜率。换句话说，对每个变量的导数告诉你整个表达式对其值的敏感度。例如，如果 \\(x = 4, y = -3\\)，那么 \\(f(x,y) = -12\\)，且关于 \\(x\\) 的导数为 \\(\frac{\partial f}{\partial x} = -3\\)。这告诉我们，如果我们把这个变量的值增加一个很小的量，对整个表达式的影响将是使其减小（由于负号），并且减小量是该量的三倍。这可以通过重新排列上述方程（ \\( f(x + h) = f(x) + h \frac{df(x)}{dx} \\) ）看出。类似地，由于 \\(\frac{\partial f}{\partial y} = 4\\)，我们预期将 \\(y\\) 的值增加某个非常小的量 \\(h\\) 也会增加函数的输出（由于正号），并且增加量为 \\(4h\\)。
+一个技术性说明是：左侧的除号与右侧的除号不同，并不是除法。相反，这种记号表示算子 $\frac{d}{dx}$ 作用于函数 $f$，并返回另一个函数（导数）。理解上述表达式的一个好方法是：当 $h$ 非常小时，函数可以被一条直线很好地近似，而导数就是该直线的斜率。换句话说，对每个变量的导数告诉你整个表达式对其值的敏感度。例如，如果 $x = 4, y = -3$，那么 $f(x,y) = -12$，且关于 $x$ 的导数为 $\frac{\partial f}{\partial x} = -3$。这告诉我们，如果我们把这个变量的值增加一个很小的量，对整个表达式的影响将是使其减小（由于负号），并且减小量是该量的三倍。这可以通过重新排列上述方程（ $f(x + h) = f(x) + h \frac{df(x)}{dx}$ ）看出。类似地，由于 $\frac{\partial f}{\partial y} = 4$，我们预期将 $y$ 的值增加某个非常小的量 $h$ 也会增加函数的输出（由于正号），并且增加量为 $4h$。
 
 > 对每个变量的导数告诉你整个表达式对其值的敏感度。
 
-如前所述，梯度 \\(\nabla f\\) 是偏导数组成的向量，因此我们有 \\(\nabla f = [\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}] = [y, x]\\)。尽管梯度在技术上是向量，但为简单起见，我们经常会使用诸如 *“x 上的梯度”* 这样的说法，而不是技术上正确的短语 *“x 上的偏导数”*。
+如前所述，梯度 $\nabla f$ 是偏导数组成的向量，因此我们有 $\nabla f = [\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}] = [y, x]$。尽管梯度在技术上是向量，但为简单起见，我们经常会使用诸如 *“x 上的梯度”* 这样的说法，而不是技术上正确的短语 *“x 上的偏导数”*。
 
 我们也可以推导加法运算的导数：
 
@@ -50,19 +50,19 @@ $$
 f(x,y) = x + y \hspace{0.5in} \rightarrow \hspace{0.5in} \frac{\partial f}{\partial x} = 1 \hspace{0.5in} \frac{\partial f}{\partial y} = 1
 $$
 
-也就是说，对 \\(x,y\\) 的导数都是 1，无论 \\(x,y\\) 的值是什么。这是合理的，因为增大 \\(x,y\\) 中的任意一个都会增大 \\(f\\) 的输出，而该增大的速率与 \\(x,y\\) 的实际取值无关（不同于上面的乘法情形）。我们在课程中会经常使用的最后一个函数是 *max* 运算：
+也就是说，对 $x,y$ 的导数都是 1，无论 $x,y$ 的值是什么。这是合理的，因为增大 $x,y$ 中的任意一个都会增大 $f$ 的输出，而该增大的速率与 $x,y$ 的实际取值无关（不同于上面的乘法情形）。我们在课程中会经常使用的最后一个函数是 *max* 运算：
 
 $$
 f(x,y) = \max(x, y) \hspace{0.5in} \rightarrow \hspace{0.5in} \frac{\partial f}{\partial x} = \mathbb{1}(x >= y) \hspace{0.5in} \frac{\partial f}{\partial y} = \mathbb{1}(y >= x)
 $$
 
-也就是说，（次）梯度在较大的那个输入上为 1，在另一个输入上为 0。直观地说，如果输入是 \\(x = 4,y = 2\\)，那么 max 为 4，并且函数对 \\(y\\) 的取值不敏感。也就是说，如果我们把它增大一个极小量 \\(h\\)，函数仍会输出 4，因此梯度为零：没有影响。当然，如果我们把 \\(y\\) 改变一个很大的量（例如大于 2），那么 \\(f\\) 的值会改变，但导数并不能告诉我们这种大幅改变对函数输入的影响；它们只对输入上微小、无穷小的变化提供信息，正如其定义中的 \\(\lim_{h \rightarrow 0}\\) 所表明的那样。
+也就是说，（次）梯度在较大的那个输入上为 1，在另一个输入上为 0。直观地说，如果输入是 $x = 4,y = 2$，那么 max 为 4，并且函数对 $y$ 的取值不敏感。也就是说，如果我们把它增大一个极小量 $h$，函数仍会输出 4，因此梯度为零：没有影响。当然，如果我们把 $y$ 改变一个很大的量（例如大于 2），那么 $f$ 的值会改变，但导数并不能告诉我们这种大幅改变对函数输入的影响；它们只对输入上微小、无穷小的变化提供信息，正如其定义中的 $\lim_{h \rightarrow 0}$ 所表明的那样。
 
 <a name='backprop'></a>
 
 ### 使用链式法则的复合表达式
 
-现在让我们开始考虑涉及多个复合函数的更复杂表达式，例如 \\(f(x,y,z) = (x + y) z\\)。这个表达式仍然足够简单，可以直接求导，但我们将对它采用一种特定的方法，这有助于理解反向传播背后的直觉。特别地，注意这个表达式可以分解为两个表达式：\\(q = x + y\\) 和 \\(f = q z\\)。此外，如上一节所示，我们知道如何分别计算这两个表达式的导数。\\(f\\) 只是 \\(q\\) 与 \\(z\\) 的乘法，因此 \\(\frac{\partial f}{\partial q} = z, \frac{\partial f}{\partial z} = q\\)；而 \\(q\\) 是 \\(x\\) 与 \\(y\\) 的加法，因此 \\( \frac{\partial q}{\partial x} = 1, \frac{\partial q}{\partial y} = 1 \\)。然而，我们不一定关心中间值 \\(q\\) 上的梯度——\\(\frac{\partial f}{\partial q}\\) 的值并没有用。相反，我们最终感兴趣的是 \\(f\\) 关于其输入 \\(x,y,z\\) 的梯度。**链式法则**告诉我们，将这些梯度表达式“链接”在一起的正确方式是通过乘法。例如，\\(\frac{\partial f}{\partial x} = \frac{\partial f}{\partial q} \frac{\partial q}{\partial x} \\)。在实践中，这不过是把保存这两个梯度的两个数相乘。让我们通过一个例子来看看：
+现在让我们开始考虑涉及多个复合函数的更复杂表达式，例如 $f(x,y,z) = (x + y) z$。这个表达式仍然足够简单，可以直接求导，但我们将对它采用一种特定的方法，这有助于理解反向传播背后的直觉。特别地，注意这个表达式可以分解为两个表达式：$q = x + y$ 和 $f = q z$。此外，如上一节所示，我们知道如何分别计算这两个表达式的导数。$f$ 只是 $q$ 与 $z$ 的乘法，因此 $\frac{\partial f}{\partial q} = z, \frac{\partial f}{\partial z} = q$；而 $q$ 是 $x$ 与 $y$ 的加法，因此 $\frac{\partial q}{\partial x} = 1, \frac{\partial q}{\partial y} = 1$。然而，我们不一定关心中间值 $q$ 上的梯度——$\frac{\partial f}{\partial q}$ 的值并没有用。相反，我们最终感兴趣的是 $f$ 关于其输入 $x,y,z$ 的梯度。**链式法则**告诉我们，将这些梯度表达式“链接”在一起的正确方式是通过乘法。例如，$\frac{\partial f}{\partial x} = \frac{\partial f}{\partial q} \frac{\partial q}{\partial x}$。在实践中，这不过是把保存这两个梯度的两个数相乘。让我们通过一个例子来看看：
 
 ```python
 # set some inputs
@@ -88,7 +88,11 @@ dfdy = dfdq * dqdy
 这个计算也可以用电路图很好地可视化：
 
 <div class="fig figleft fighighlight">
-<svg style="max-width: 420px" viewbox="0 0 420 220"><defs><marker id="arrowhead" refX="6" refY="2" markerWidth="6" markerHeight="4" orient="auto"><path d="M 0,0 V 4 L6,2 Z"></path></marker></defs><line x1="40" y1="30" x2="110" y2="30" stroke="black" stroke-width="1"></line><text x="45" y="24" font-size="16" fill="green">-2</text><text x="45" y="47" font-size="16" fill="red">-4</text><text x="35" y="24" font-size="16" text-anchor="end" fill="black">x</text><line x1="40" y1="100" x2="110" y2="100" stroke="black" stroke-width="1"></line><text x="45" y="94" font-size="16" fill="green">5</text><text x="45" y="117" font-size="16" fill="red">-4</text><text x="35" y="94" font-size="16" text-anchor="end" fill="black">y</text><line x1="40" y1="170" x2="110" y2="170" stroke="black" stroke-width="1"></line><text x="45" y="164" font-size="16" fill="green">-4</text><text x="45" y="187" font-size="16" fill="red">3</text><text x="35" y="164" font-size="16" text-anchor="end" fill="black">z</text><line x1="210" y1="65" x2="280" y2="65" stroke="black" stroke-width="1"></line><text x="215" y="59" font-size="16" fill="green">3</text><text x="215" y="82" font-size="16" fill="red">-4</text><text x="205" y="59" font-size="16" text-anchor="end" fill="black">q</text><circle cx="170" cy="65" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="170" y="70" font-size="20" fill="black" text-anchor="middle">+</text><line x1="110" y1="30" x2="150" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="110" y1="100" x2="150" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="190" y1="65" x2="210" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="380" y1="117" x2="450" y2="117" stroke="black" stroke-width="1"></line><text x="385" y="111" font-size="16" fill="green">-12</text><text x="385" y="134" font-size="16" fill="red">1</text><text x="375" y="111" font-size="16" text-anchor="end" fill="black">f</text><circle cx="340" cy="117" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="340" y="127" font-size="20" fill="black" text-anchor="middle">*</text><line x1="280" y1="65" x2="320" y2="117" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="110" y1="170" x2="320" y2="117" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="360" y1="117" x2="380" y2="117" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line></svg>
+<pre><code>x (fwd: -2, grad: -4) ──┐
+                        ├──► ( + ) ──► q (fwd: 3, grad: -4) ──┐
+y (fwd:  5, grad: -4) ──┘                                     ├──► ( * ) ──► f (fwd: -12, grad: 1)
+                                                              │
+z (fwd: -4, grad:  3) ────────────────────────────────────────┘</code></pre>
 
 <div class="figcaption">
   左侧的实值 <i>"电路"</i> 展示了该计算的可视化表示。<b>前向传播</b> 从输入到输出计算值（以绿色显示）。<b>反向传递</b> 随后执行反向传播，它从末端开始，递归地应用链式法则来计算梯度（以红色显示），一直计算到电路的输入。可以认为梯度是沿着电路反向流动的。
@@ -124,34 +128,43 @@ $$
 f(x) = \frac{1}{x} 
 \hspace{1in} \rightarrow \hspace{1in} 
 \frac{df}{dx} = -1/x^2 
-\\\\
+\\
 f_c(x) = c + x
 \hspace{1in} \rightarrow \hspace{1in} 
 \frac{df}{dx} = 1 
-\\\\
+\\
 f(x) = e^x
 \hspace{1in} \rightarrow \hspace{1in} 
 \frac{df}{dx} = e^x
-\\\\
+\\
 f_a(x) = ax
 \hspace{1in} \rightarrow \hspace{1in} 
 \frac{df}{dx} = a
 $$
 
-其中函数 \\(f_c, f_a\\) 分别将输入平移常数 \\(c\\) 并将输入缩放常数 \\(a\\)。严格来说，这些是加法和乘法的特例，但这里我们将它们作为（新的）一元门引入，因为不需要常数 \\(c,a\\) 的梯度。完整电路如下所示：
+其中函数 $f_c, f_a$ 分别将输入平移常数 $c$ 并将输入缩放常数 $a$。严格来说，这些是加法和乘法的特例，但这里我们将它们作为（新的）一元门引入，因为不需要常数 $c,a$ 的梯度。完整电路如下所示：
 
 <div class="fig figleft fighighlight">
-<svg style="max-width: 799px" viewbox="0 0 799 306"><g transform="scale(0.8)"><defs><marker id="arrowhead" refX="6" refY="2" markerWidth="6" markerHeight="4" orient="auto"><path d="M 0,0 V 4 L6,2 Z"></path></marker></defs><line x1="50" y1="30" x2="90" y2="30" stroke="black" stroke-width="1"></line><text x="55" y="24" font-size="16" fill="green">2.00</text><text x="55" y="47" font-size="16" fill="red">-0.20</text><text x="45" y="24" font-size="16" text-anchor="end" fill="black">w0</text><line x1="50" y1="100" x2="90" y2="100" stroke="black" stroke-width="1"></line><text x="55" y="94" font-size="16" fill="green">-1.00</text><text x="55" y="117" font-size="16" fill="red">0.39</text><text x="45" y="94" font-size="16" text-anchor="end" fill="black">x0</text><line x1="50" y1="170" x2="90" y2="170" stroke="black" stroke-width="1"></line><text x="55" y="164" font-size="16" fill="green">-3.00</text><text x="55" y="187" font-size="16" fill="red">-0.39</text><text x="45" y="164" font-size="16" text-anchor="end" fill="black">w1</text><line x1="50" y1="240" x2="90" y2="240" stroke="black" stroke-width="1"></line><text x="55" y="234" font-size="16" fill="green">-2.00</text><text x="55" y="257" font-size="16" fill="red">-0.59</text><text x="45" y="234" font-size="16" text-anchor="end" fill="black">x1</text><line x1="50" y1="310" x2="90" y2="310" stroke="black" stroke-width="1"></line><text x="55" y="304" font-size="16" fill="green">-3.00</text><text x="55" y="327" font-size="16" fill="red">0.20</text><text x="45" y="304" font-size="16" text-anchor="end" fill="black">w2</text><line x1="170" y1="65" x2="210" y2="65" stroke="black" stroke-width="1"></line><text x="175" y="59" font-size="16" fill="green">-2.00</text><text x="175" y="82" font-size="16" fill="red">0.20</text><circle cx="130" cy="65" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="130" y="75" font-size="20" fill="black" text-anchor="middle">*</text><line x1="90" y1="30" x2="110" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="90" y1="100" x2="110" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="150" y1="65" x2="170" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="170" y1="205" x2="210" y2="205" stroke="black" stroke-width="1"></line><text x="175" y="199" font-size="16" fill="green">6.00</text><text x="175" y="222" font-size="16" fill="red">0.20</text><circle cx="130" cy="205" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="130" y="215" font-size="20" fill="black" text-anchor="middle">*</text><line x1="90" y1="170" x2="110" y2="205" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="90" y1="240" x2="110" y2="205" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="150" y1="205" x2="170" y2="205" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="290" y1="135" x2="330" y2="135" stroke="black" stroke-width="1"></line><text x="295" y="129" font-size="16" fill="green">4.00</text><text x="295" y="152" font-size="16" fill="red">0.20</text><circle cx="250" cy="135" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="250" y="140" font-size="20" fill="black" text-anchor="middle">+</text><line x1="210" y1="65" x2="230" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="210" y1="205" x2="230" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="270" y1="135" x2="290" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="410" y1="222" x2="450" y2="222" stroke="black" stroke-width="1"></line><text x="415" y="216" font-size="16" fill="green">1.00</text><text x="415" y="239" font-size="16" fill="red">0.20</text><circle cx="370" cy="222" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="370" y="227" font-size="20" fill="black" text-anchor="middle">+</text><line x1="330" y1="135" x2="350" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="90" y1="310" x2="350" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="390" y1="222" x2="410" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="530" y1="222" x2="570" y2="222" stroke="black" stroke-width="1"></line><text x="535" y="216" font-size="16" fill="green">-1.00</text><text x="535" y="239" font-size="16" fill="red">-0.20</text><circle cx="490" cy="222" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="490" y="227" font-size="20" fill="black" text-anchor="middle">*-1</text><line x1="450" y1="222" x2="470" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="510" y1="222" x2="530" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="650" y1="222" x2="690" y2="222" stroke="black" stroke-width="1"></line><text x="655" y="216" font-size="16" fill="green">0.37</text><text x="655" y="239" font-size="16" fill="red">-0.53</text><circle cx="610" cy="222" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="610" y="227" font-size="20" fill="black" text-anchor="middle">exp</text><line x1="570" y1="222" x2="590" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="630" y1="222" x2="650" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="770" y1="222" x2="810" y2="222" stroke="black" stroke-width="1"></line><text x="775" y="216" font-size="16" fill="green">1.37</text><text x="775" y="239" font-size="16" fill="red">-0.53</text><circle cx="730" cy="222" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="730" y="227" font-size="20" fill="black" text-anchor="middle">+1</text><line x1="690" y1="222" x2="710" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="750" y1="222" x2="770" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="890" y1="222" x2="930" y2="222" stroke="black" stroke-width="1"></line><text x="895" y="216" font-size="16" fill="green">0.73</text><text x="895" y="239" font-size="16" fill="red">1.00</text><circle cx="850" cy="222" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="850" y="227" font-size="20" fill="black" text-anchor="middle">1/x</text><line x1="810" y1="222" x2="830" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="870" y1="222" x2="890" y2="222" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line></g></svg>
+<pre><code>w0 ( 2.00, grad -0.20) ─┐
+                        ├─► (*) ─► (-2.00, grad 0.20) ─┐
+x0 (-1.00, grad  0.39) ─┘                              ├─► (+) ─► (4.00, grad 0.20) ─┐
+w1 (-3.00, grad -0.39) ─┐                              │                             ├─► (+) ─► (1.00, grad 0.20)
+                        ├─► (*) ─► ( 6.00, grad 0.20) ─┘                             │        │
+x1 (-2.00, grad -0.59) ─┘                                                            │        ▼
+w2 (-3.00, grad  0.20) ──────────────────────────────────────────────────────────────┘     (* -1) ─► (-1.00, grad -0.20)
+                                                                                              │
+                                                                                              ▼
+   (0.73, grad 1.00) ◄── (1/x) ◄── (1.37, grad -0.53) ◄── (+1) ◄── (0.37, grad -0.53) ◄── (exp)</code></pre>
 <div class="figcaption">
   带有 sigmoid 激活函数的二维神经元的示例电路。输入为 [x0,x1]，该神经元的（可学习）权重为 [w0,w1,w2]。正如我们稍后将看到的，该神经元计算与输入的点积，然后其激活值被 sigmoid 函数柔和地压缩到 0 到 1 的范围内。
 </div>
 <div style="clear:both;"></div>
 </div>
 
-在上面的例子中，我们看到一长串函数应用，它们作用于 **w,x** 之间点积的结果。这些操作所实现的函数称为 *sigmoid 函数* \(\sigma(x)\\)。事实证明，如果进行推导（在分子中加 1 再减 1 这个有趣而棘手的步骤之后），sigmoid 函数对其输入的导数会简化：
+在上面的例子中，我们看到一长串函数应用，它们作用于 **w,x** 之间点积的结果。这些操作所实现的函数称为 *sigmoid 函数* $\sigma(x)$。事实证明，如果进行推导（在分子中加 1 再减 1 这个有趣而棘手的步骤之后），sigmoid 函数对其输入的导数会简化：
 
 $$
-\sigma(x) = \frac{1}{1+e^{-x}} \\\\
+\sigma(x) = \frac{1}{1+e^{-x}} \\
 \rightarrow \hspace{0.3in} \frac{d\sigma(x)}{dx} = \frac{e^{-x}}{(1+e^{-x})^2} = \left( \frac{1 + e^{-x} - 1}{1 + e^{-x}} \right) \left( \frac{1}{1+e^{-x}} \right) 
 = \left( 1 - \sigma(x) \right) \sigma(x)
 $$
@@ -187,7 +200,7 @@ $$
 f(x,y) = \frac{x + \sigma(y)}{\sigma(x) + (x+y)^2}
 $$
 
-需要说明的是，这个函数完全没有用，也不清楚你为什么会想要计算它的梯度，除了它是在实践中展示反向传播的一个很好的例子之外。必须强调，如果你着手对 \\(x\\) 或 \\(y\\) 求导，最终会得到非常庞大且复杂的表达式。然而，事实证明这样做完全没有必要，因为我们不需要写出一个显式函数来计算梯度。我们只需要知道如何计算它。下面是我们会如何组织这种表达式的前向传播：
+需要说明的是，这个函数完全没有用，也不清楚你为什么会想要计算它的梯度，除了它是在实践中展示反向传播的一个很好的例子之外。必须强调，如果你着手对 $x$ 或 $y$ 求导，最终会得到非常庞大且复杂的表达式。然而，事实证明这样做完全没有必要，因为我们不需要写出一个显式函数来计算梯度。我们只需要知道如何计算它。下面是我们会如何组织这种表达式的前向传播：
 
 ```python
 x = 3 # example values
@@ -243,7 +256,12 @@ dy += ((1 - sigy) * sigy) * dsigy                                 #(1)
 有趣的是，在许多情况下，反向流动的梯度可以在直观层面上进行解释。例如，神经网络中最常用的三种门（*add,mul,max*）在反向传播期间的行为都有非常简单的解释。考虑这个示例电路：
 
 <div class="fig figleft fighighlight">
-<svg style="max-width: 460px" viewbox="0 0 460 290"><g transform="scale(1)"><defs><marker id="arrowhead" refX="6" refY="2" markerWidth="6" markerHeight="4" orient="auto"><path d="M 0,0 V 4 L6,2 Z"></path></marker></defs><line x1="50" y1="30" x2="90" y2="30" stroke="black" stroke-width="1"></line><text x="55" y="24" font-size="16" fill="green">3.00</text><text x="55" y="47" font-size="16" fill="red">-8.00</text><text x="45" y="24" font-size="16" text-anchor="end" fill="black">x</text><line x1="50" y1="100" x2="90" y2="100" stroke="black" stroke-width="1"></line><text x="55" y="94" font-size="16" fill="green">-4.00</text><text x="55" y="117" font-size="16" fill="red">6.00</text><text x="45" y="94" font-size="16" text-anchor="end" fill="black">y</text><line x1="50" y1="170" x2="90" y2="170" stroke="black" stroke-width="1"></line><text x="55" y="164" font-size="16" fill="green">2.00</text><text x="55" y="187" font-size="16" fill="red">2.00</text><text x="45" y="164" font-size="16" text-anchor="end" fill="black">z</text><line x1="50" y1="240" x2="90" y2="240" stroke="black" stroke-width="1"></line><text x="55" y="234" font-size="16" fill="green">-1.00</text><text x="55" y="257" font-size="16" fill="red">0.00</text><text x="45" y="234" font-size="16" text-anchor="end" fill="black">w</text><line x1="170" y1="65" x2="210" y2="65" stroke="black" stroke-width="1"></line><text x="175" y="59" font-size="16" fill="green">-12.00</text><text x="175" y="82" font-size="16" fill="red">2.00</text><circle cx="130" cy="65" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="130" y="75" font-size="20" fill="black" text-anchor="middle">*</text><line x1="90" y1="30" x2="110" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="90" y1="100" x2="110" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="150" y1="65" x2="170" y2="65" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="170" y1="205" x2="210" y2="205" stroke="black" stroke-width="1"></line><text x="175" y="199" font-size="16" fill="green">2.00</text><text x="175" y="222" font-size="16" fill="red">2.00</text><circle cx="130" cy="205" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="130" y="210" font-size="20" fill="black" text-anchor="middle">max</text><line x1="90" y1="170" x2="110" y2="205" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="90" y1="240" x2="110" y2="205" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="150" y1="205" x2="170" y2="205" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="290" y1="135" x2="330" y2="135" stroke="black" stroke-width="1"></line><text x="295" y="129" font-size="16" fill="green">-10.00</text><text x="295" y="152" font-size="16" fill="red">2.00</text><circle cx="250" cy="135" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="250" y="140" font-size="20" fill="black" text-anchor="middle">+</text><line x1="210" y1="65" x2="230" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="210" y1="205" x2="230" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="270" y1="135" x2="290" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="410" y1="135" x2="450" y2="135" stroke="black" stroke-width="1"></line><text x="415" y="129" font-size="16" fill="green">-20.00</text><text x="415" y="152" font-size="16" fill="red">1.00</text><circle cx="370" cy="135" fill="white" stroke="black" stroke-width="1" r="20"></circle><text x="370" y="140" font-size="20" fill="black" text-anchor="middle">*2</text><line x1="330" y1="135" x2="350" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line><line x1="390" y1="135" x2="410" y2="135" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"></line></g></svg>
+<pre><code>x ( 3.00, grad -8.00) ─┐
+                       ├─► ( * ) ─► (-12.00, grad 2.00) ─┐
+y (-4.00, grad  6.00) ─┘                                 ├─► ( + ) ─► (-10.00, grad 2.00) ─► (*2) ─► (-20.00, grad 1.00)
+z ( 2.00, grad  2.00) ─┐                                 │
+                       ├─► (max) ─► (  2.00, grad 2.00) ─┘
+w (-1.00, grad  0.00) ─┘</code></pre>
 <div class="figcaption">
   一个示例电路，展示了反向传播在反向传递期间为计算输入梯度所执行操作背后的直觉。求和操作将梯度等量分配给其所有输入。Max 操作将梯度路由到较大的输入。乘法门接收输入激活值，将它们交换并乘以其梯度。
 </div>
@@ -258,7 +276,7 @@ dy += ((1 - sigy) * sigy) * dsigy                                 #(1)
 
 **乘法门**理解起来稍难一些。它的局部梯度是输入值（只是交换了位置），在链式法则中会乘以它输出上的梯度。在上面的例子中，**x** 上的梯度是 -8.00，即 -4.00 × 2.00。
 
-*不直观的影响及其后果*。注意，如果乘法门的一个输入非常小，而另一个输入非常大，那么乘法门会做出稍微不直观的事情：它会将相对巨大的梯度分配给较小的输入，而将极小的梯度分配给较大的输入。注意，在权重与输入进行点积 \\(w^Tx_i\\)（相乘）的线性分类器中，这意味着数据的尺度会影响权重梯度的大小。例如，如果你在预处理期间将所有输入数据样本 \\(x_i\\) 乘以 1000，那么权重上的梯度将大 1000 倍，你就必须将学习率降低相应倍数来补偿。这就是为什么预处理非常重要，有时其影响还很微妙！而对梯度如何流动有直观理解，可以帮助你调试其中一些情况。
+*不直观的影响及其后果*。注意，如果乘法门的一个输入非常小，而另一个输入非常大，那么乘法门会做出稍微不直观的事情：它会将相对巨大的梯度分配给较小的输入，而将极小的梯度分配给较大的输入。注意，在权重与输入进行点积 $w^Tx_i$（相乘）的线性分类器中，这意味着数据的尺度会影响权重梯度的大小。例如，如果你在预处理期间将所有输入数据样本 $x_i$ 乘以 1000，那么权重上的梯度将大 1000 倍，你就必须将学习率降低相应倍数来补偿。这就是为什么预处理非常重要，有时其影响还很微妙！而对梯度如何流动有直观理解，可以帮助你调试其中一些情况。
 
 <a name='mat'></a>
 

@@ -59,7 +59,7 @@ $$\mathrm{IN}[\mathrm{entry}] = \emptyset$$
 
 The precise rules for gen and kill (let statement $s$ be $z = x \odot y$, and $\odot$ be a binary operation):
 
-$$\mathrm{gen}[s] = \{x \odot y\} \ (\text{当} \ z \notin \{x, y\}), \quad \mathrm{kill}[s] = \{ \text{所有含} \ z \ \text{的表达式} \}$$
+$$\mathrm{gen}[s] = \{x \odot y\} \ (\text{when } z \notin \{x, y\}), \quad \mathrm{kill}[s] = \{ \text{all expressions containing } z \}$$
 
 Each of the two rules has one point that must be pinned down precisely. First, $\mathrm{gen}$ requires $z \notin \{x, y\}$: the result variable `b` of statement `b = a + b` happens to be one of the operands; after the computation is complete, `b` has a new value, and the expression `a + b` (interpreted with the new `b`) **has not** been computed—so this statement does not generate availability; instead, it also kills the old `a + b`. Second, what $\mathrm{kill}$ kills is not "expressions containing the operands of this statement" (that is information from before entry and has nothing to do with `b = a + b`), but "expressions in which the **result variable** appears": `b = a + b` kills all expressions containing `b` (including `a + b` itself), because the old values they remember have become invalid.
 
@@ -121,10 +121,10 @@ Solving algorithm (forward must-version iterative skeleton, differing from the m
 
 ```text
 IN[entry] = ∅
-OUT[除 entry 外所有结点] = ⊤（全集）
-while (存在某个 IN 或 OUT 发生变化) {
-    按任意顺序遍历语句 s：
-        IN[s]  = 所有前驱 p 的 OUT[p] 之交
+OUT[all nodes except entry] = ⊤ (universal set)
+while (any IN or OUT changes) {
+    for each statement s in arbitrary order:
+        IN[s]  = ∩_{p ∈ pred(s)} OUT[p]
         OUT[s] = gen[s] ∪ (IN[s] − kill[s])
 }
 ```
@@ -133,7 +133,7 @@ Iterate in the order $s_1$…$s_9$. **Round 1**: s1's IN comes from entry, $\mat
 
 **Round 2**: s1–s4 remain unchanged. At this point, the three predecessors of s5 are $\{e_1, e_2\}$ (s3), $\{e_2\}$ (s4), and $\{e_1, e_2\}$ (s7), and the intersection $\{e_2\}$ remains unchanged; s6–s9 all remain unchanged. No value changes, so **Round 2 is the fixed point**. Complete two rounds:
 
-| 语句 | 第 1 轮 IN / OUT | 第 2 轮 IN / OUT |
+| Statement | Round 1 IN / OUT | Round 2 IN / OUT |
 |---|---|---|
 | s1 | ∅ / {a+b} | ∅ / {a+b} |
 | s2 | {a+b} / {a+b,c*d} | {a+b} / {a+b,c*d} |
@@ -180,18 +180,18 @@ Every cell can be derived using the “three questions” from Lecture 3: ask pa
 Writing down the skeleton itself gives the iterative algorithm template that runs through the entire course:
 
 ```text
-输入：CFG；每条语句 s 的（gen、kill）或（use、def）
-输出：每个程序点的 IN 与 OUT
+Input: CFG; (gen, kill) or (use, def) for each statement s
+Output: IN and OUT at every program point
 
-1  设置边界值：前向分析给 OUT[entry]，后向分析给 IN[exit]
-2  初始化：may 分析（∪）把非边界结点全初始化为 ∅
-            must 分析（∩）把非边界结点全初始化为 ⊤（全集）
-3  while (本轮中存在任一 IN 或 OUT 发生变化) {
-4      按任意顺序遍历每个非边界结点 s {
-5          前向：IN[s]  = 前驱们 OUT 的 ⊕ 汇合
-6                OUT[s] = gen[s] ∪ (IN[s] − kill[s])
-7          后向：OUT[s] = 后继们 IN 的 ⊕ 汇合
-8                IN[s]  = use[s] ∪ (OUT[s] − def[s])
+1  Set boundary value: OUT[entry] for forward, IN[exit] for backward
+2  Initialize: may analysis (∪) sets all non-boundary nodes to ∅
+               must analysis (∩) sets all non-boundary nodes to ⊤ (universal set)
+3  while (any IN or OUT changed in this round) {
+4      for each non-boundary node s in arbitrary order {
+5          forward:  IN[s]  = ⊕_{p ∈ pred(s)} OUT[p]
+6                    OUT[s] = gen[s] ∪ (IN[s] − kill[s])
+7          backward: OUT[s] = ⊕_{succ ∈ succ(s)} IN[succ]
+8                    IN[s]  = use[s] ∪ (OUT[s] − def[s])
 9      }
 10 }
 ```
@@ -206,7 +206,7 @@ Incidentally, let us state termination more concretely. Let the universe of expr
 
 Data-flow values do not necessarily have to be “sets.” As the conclusion of the applications section, this section looks at a “value abstraction” kind of analysis: **constant propagation** wants to know, at each point, whether each variable “is always equal to some constant.” The abstract domain has only three levels:
 
-$$\mathrm{UNDEF} \ (\text{还没被赋值}) \;\sqsubset\; c \ (\text{确定常量}) \;\sqsubset\; \mathrm{NAC} \ (\text{非常量，Not A Constant})$$
+$$\mathrm{UNDEF} \ (\text{unassigned}) \;\sqsubset\; c \ (\text{constant}) \;\sqsubset\; \mathrm{NAC} \ (\text{Not A Constant})$$
 
 The transfer function simulates operations on abstract values: constant-with-constant operations are computed as usual (`3 + 1` yields 4, called constant folding); if any operand is NAC, the result is NAC; those containing UNDEF are set aside for now. The intuition of propagation can be seen fully with a piece of straight-line code:
 

@@ -18,7 +18,7 @@ Instead of using expensive true randomness each time a cryptographic algorithm r
 
 A _pseudorandom number generator (pRNG)_ is an algorithm that takes a small amount of truly random bits as input and outputs a long sequence of pseudorandom bits. The initial truly random input is called the _seed_.
 
-The pRNG algorithm is deterministic, so anyone who runs the pRNG with the same seed will see the same pseudorandom output. However, to an attacker who doesn't know the seed, the output of a secure pRNG is computationally indistinguishable from true random bits. A pRNG is not completely indistinguishable from true random bits--given infinite computational time and power, an attacker can distinguish pRNG output from truly random output. If the pRNG takes in an $$n$$-bit seed as input, the attacker just has to input all $$2^n$$ possible seeds and see if any of the $$2^n$$ outputs matches the bitstring they received. However, when restricted to any practical computation limit, an attacker has no way of distinguishing pRNG output from truly random output.
+The pRNG algorithm is deterministic, so anyone who runs the pRNG with the same seed will see the same pseudorandom output. However, to an attacker who doesn't know the seed, the output of a secure pRNG is computationally indistinguishable from true random bits. A pRNG is not completely indistinguishable from true random bits--given infinite computational time and power, an attacker can distinguish pRNG output from truly random output. If the pRNG takes in an $n$-bit seed as input, the attacker just has to input all $2^n$ possible seeds and see if any of the $2^n$ outputs matches the bitstring they received. However, when restricted to any practical computation limit, an attacker has no way of distinguishing pRNG output from truly random output.
 
 It would be very inefficient if a pRNG only outputted a fixed number of pseudorandom bits for each truly random input. If this were the case, we would have to generate more true randomness each time the pRNG output has all been used. Ideally, we would like the pRNG to take in an initial seed and then be available to generate as many pseudorandom bits as needed on demand. To achieve this, the pRNG maintains some internal state and updates the state any time the pRNG generates new bits or receives a seed as input.
 
@@ -28,7 +28,7 @@ Formally, a pRNG is defined by the following three functions:
 
 - _Reseed(entropy)_: Take in some additional truly random entropy, updating the pRNG's internal state as needed.
 
-- _Generate(n)_: Generate $$n$$ pseudorandom bits, updating the internal state as needed. Some pRNGs also support adding additional entropy directly during this step.
+- _Generate(n)_: Generate $n$ pseudorandom bits, updating the internal state as needed. Some pRNGs also support adding additional entropy directly during this step.
 
 ## 9.3. Rollback resistance
 
@@ -42,53 +42,53 @@ Not all secure pRNGs are rollback-resistant, but rollback resistance is an impor
 
 There are many implementations of pRNGs, but one commonly-used pRNG in practice is HMAC-DRBG[^1], which uses the security properties of HMAC to build a pRNG.
 
-HMAC-DRBG maintains two values as part of its internal state, $$K$$ and $$V$$. $$K$$ is used as the secret key to the HMAC, and $$V$$ is used as the "message" input to the HMAC.
+HMAC-DRBG maintains two values as part of its internal state, $K$ and $V$. $K$ is used as the secret key to the HMAC, and $V$ is used as the "message" input to the HMAC.
 
-To generate a block of pseudorandom bits, HMAC-DRBG computes HMAC on the previous block of pRNG output. This can be repeated to generate as many pseudorandom bits as needed. Recall that the output of HMAC looks random to an attacker who doesn't know the key. As long as we keep the internal state (which includes $$K$$) secret, an attacker cannot distinguish the output of the HMAC from random bits, so the pRNG is secure.
+To generate a block of pseudorandom bits, HMAC-DRBG computes HMAC on the previous block of pRNG output. This can be repeated to generate as many pseudorandom bits as needed. Recall that the output of HMAC looks random to an attacker who doesn't know the key. As long as we keep the internal state (which includes $K$) secret, an attacker cannot distinguish the output of the HMAC from random bits, so the pRNG is secure.
 
-We also use HMAC to update the internal state $$K$$ and $$V$$ each time. If additional true randomness is provided, we add it to the "message" input to HMAC.
+We also use HMAC to update the internal state $K$ and $V$ each time. If additional true randomness is provided, we add it to the "message" input to HMAC.
 
 ---
 
-**Algorithm 1** $$\text{Generate}(n)$$: Generate $$n$$ pseudorandom bits, with no additional true random input
+**Algorithm 1** $\text{Generate}(n)$: Generate $n$ pseudorandom bits, with no additional true random input
 
-&nbsp; $$\text{output} = \texttt{`'}$$
+&nbsp; $\text{output} = \texttt{`'}$
 
-&nbsp; **while** $$\text{len}(\text{output}) < n$$ **do**
+&nbsp; **while** $\text{len}(\text{output}) < n$ **do**
 
-&nbsp; &nbsp; &nbsp; &nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; &nbsp; &nbsp; &nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; &nbsp; &nbsp; &nbsp; $$\text{output} = \text{output} \Vert V$$
+&nbsp; &nbsp; &nbsp; &nbsp; $\text{output} = \text{output} \Vert V$
 
 &nbsp; **end while**
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert \texttt{0x00})$$
+&nbsp; $K = \text{HMAC}(K, V \Vert \texttt{0x00})$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; **return** $$\text{output}[0:n]$$
-
----
-
-At line 3, we are repeatedly calling HMAC on the previous block of output. The while loop repeats this process until we have at least $$n$$ bits of output. Once we have enough output, we update the internal state with two additional HMAC calls, and then return the first $$n$$ bits of pseudorandom output.
-
-Next, let's see how to seed the pRNG. The seed and reseed algorithms use true randomness as input to the HMAC, and uses the output of slight variations on the HMAC input to update $$K$$ and $$V$$.
+&nbsp; **return** $\text{output}[0:n]$
 
 ---
 
-**Algorithm 2** $$\text{Seed}(s)$$: Take some truly random bits $$s$$ and initialize the internal state.
+At line 3, we are repeatedly calling HMAC on the previous block of output. The while loop repeats this process until we have at least $n$ bits of output. Once we have enough output, we update the internal state with two additional HMAC calls, and then return the first $n$ bits of pseudorandom output.
 
-&nbsp; $$K = 0$$
+Next, let's see how to seed the pRNG. The seed and reseed algorithms use true randomness as input to the HMAC, and uses the output of slight variations on the HMAC input to update $K$ and $V$.
 
-&nbsp; $$V = 0$$
+---
 
-&nbsp; $$H = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$$
+**Algorithm 2** $\text{Seed}(s)$: Take some truly random bits $s$ and initialize the internal state.
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $K = 0$
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$$
+&nbsp; $V = 0$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $H = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$
+
+&nbsp; $V = \text{HMAC}(K, V)$
+
+&nbsp; $K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$
+
+&nbsp; $V = \text{HMAC}(K, V)$
 
 ---
 
@@ -98,33 +98,33 @@ Finally, if we want to generate pseudorandom output and add entropy at the same 
 
 ---
 
-**Algorithm 3** $$\text{Generate}(n)$$: Generate $$n$$ pseudorandom bits, with additional true random input $$s$$.
+**Algorithm 3** $\text{Generate}(n)$: Generate $n$ pseudorandom bits, with additional true random input $s$.
 
-&nbsp; $$\text{output} = \texttt{`'}$$
+&nbsp; $\text{output} = \texttt{`'}$
 
-&nbsp;  **while** $$\text{len}(\text{output}) < n$$ **do**
+&nbsp;  **while** $\text{len}(\text{output}) < n$ **do**
 
-&nbsp; &nbsp; &nbsp; &nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; &nbsp; &nbsp; &nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; &nbsp; &nbsp; &nbsp;  $$\text{output} = \text{output} \Vert V$$
+&nbsp; &nbsp; &nbsp; &nbsp;  $\text{output} = \text{output} \Vert V$
 
 &nbsp; **end while**
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$$
+&nbsp; $K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x00})$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; $$K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$$
+&nbsp; $K = \text{HMAC}(K, V \Vert s \Vert \texttt{0x01})$
 
-&nbsp; $$V = \text{HMAC}(K, V)$$
+&nbsp; $V = \text{HMAC}(K, V)$
 
-&nbsp; **return** $$\text{output}[0:n]$$
+&nbsp; **return** $\text{output}[0:n]$
 
 ---
 
 The specific design decisions of HMAC-DRBG, such as why it uses `0x00` and `0x01`, are not so important. The main takeaway is that because HMAC output is indistinguishable from random, the output of HMAC-DRBG (which is essentially lots of HMAC outputs) is also indistinguishable from random.
 
-The use of the cryptographic hash function in both the seeding and reseeding algorithms means that HMAC-DRBG can accept an arbitrary long initial seed. For example, if each bit of the input seed really only has 0.1 bits of entropy (e.g. because it is a highly biased coin), using 2560 bits of seed material will leave HMAC-DRBG with 256b of actual entropy for its internal operations. Furthermore, adding in additional strings that contain _no_ entropy (such as a string of 0 bits or the number $$\pi$$) doesn't make the internal state worse.
+The use of the cryptographic hash function in both the seeding and reseeding algorithms means that HMAC-DRBG can accept an arbitrary long initial seed. For example, if each bit of the input seed really only has 0.1 bits of entropy (e.g. because it is a highly biased coin), using 2560 bits of seed material will leave HMAC-DRBG with 256b of actual entropy for its internal operations. Furthermore, adding in additional strings that contain _no_ entropy (such as a string of 0 bits or the number $\pi$) doesn't make the internal state worse.
 
 Additionally, HMAC-DRBG has rollback resistance: if you can compute the previous state from the current state you have successfully reversed the underlying hash function!
 
@@ -136,18 +136,18 @@ Recall that in block ciphers, we encrypted and decrypted messages by splitting t
 
 A common class of stream cipher algorithms involves outputting an unpredictable stream of bits, and then using this stream as the key of a one-time pad. In other words, each bit of the plaintext message is XORed with the corresponding bit in the key stream.
 
-The output of a secure pRNG can be used as the key for this one-time pad scheme. Formally, in a pRNG-based stream cipher, the secret key is the initial seed used to seed the pRNG. To encrypt an $$n$$-bit message, Alice runs the pRNG until it generates $$n$$ pseudorandom bits. Then she XORs the pseudorandom bits with the plaintext message. Since the pRNG can generate as many bits as needed, this algorithm can encrypt arbitrary-length messages.
+The output of a secure pRNG can be used as the key for this one-time pad scheme. Formally, in a pRNG-based stream cipher, the secret key is the initial seed used to seed the pRNG. To encrypt an $n$-bit message, Alice runs the pRNG until it generates $n$ pseudorandom bits. Then she XORs the pseudorandom bits with the plaintext message. Since the pRNG can generate as many bits as needed, this algorithm can encrypt arbitrary-length messages.
 
 To decrypt the message, Bob uses the same secret key to seed the pRNG. Since the pRNG is deterministic with the same seed, Bob will generate the same pseudorandom bits when he runs the pRNG. Then Bob XORs the pseudoranom bits with the ciphertext to learn the original plaintext.
 
 To avoid key reuse, Alice and Bob can both seed the pRNG with a random IV in addition to their secret key so that the pRNG output is different and unpredictable each time. In short, the pRNG algorithm is:
 
-- Encryption: $$Enc(K, M) = \langle IV, PRNG(K, IV) \oplus M \rangle$$
+- Encryption: $Enc(K, M) = \langle IV, PRNG(K, IV) \oplus M \rangle$
 
-- Decryption: $$Dec(K, IV, C_2) = PRNG(K, IV) \oplus C_2$$
+- Decryption: $Dec(K, IV, C_2) = PRNG(K, IV) \oplus C_2$
 
 
-AES-CTR is effectively a stream cipher. Although technically AES appears to be a pseudo-random permutation rather than a pseudo-random generator, in practice the results are similar. As long as the total ciphertext encrypted with a given key is kept to a reasonable level ($$2^{64}$$b), the one-time pad output of AES-CTR should be effectively indistinguishable from pRNG output. Beyond this threshold, there is a significant probability with CTR mode that there will be two blocks with identical ciphertext, which would leak information that the underlying plaintext blocks are different.
+AES-CTR is effectively a stream cipher. Although technically AES appears to be a pseudo-random permutation rather than a pseudo-random generator, in practice the results are similar. As long as the total ciphertext encrypted with a given key is kept to a reasonable level ($2^{64}$b), the one-time pad output of AES-CTR should be effectively indistinguishable from pRNG output. Beyond this threshold, there is a significant probability with CTR mode that there will be two blocks with identical ciphertext, which would leak information that the underlying plaintext blocks are different.
 
 Although theoretically we could use any cryptographically secure pRNG (like HMAC-DRBG) as a stream cipher, dedicated stream ciphers (such as the ChaCha20 cipher) have properties that we would consider a disadvantage in a secure pRNG but are actually advantages for stream ciphers. In particular, both AES-CTR mode encryption and ChaCha20 include a counter value in the computation of the stream.
 

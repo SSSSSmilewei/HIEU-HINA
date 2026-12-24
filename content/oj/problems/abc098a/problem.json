@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given two integers A and B. Find the largest value among $A+B$, $A-B$ and $A \\times B$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the largest value among $A+B$, $A-B$ and $A \\times B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 1\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n$4 -2$\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n0 0\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* -$1000 \\leq A$,$B \\leq 1000$\n* All values in input are integers.\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "You are given two integers A and B. Find the largest value among $A+B$, $A-B$ and $A \\times B$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the largest value among $A+B$, $A-B$ and $A \\times B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 1\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n$4 -2$\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n0 0\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* -$1000 \\leq A$,$B \\leq 1000$\n* All values in input are integers.\n",
+  "rating": 500
 }

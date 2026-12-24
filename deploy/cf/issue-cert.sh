@@ -50,6 +50,6 @@ chmod 700 "$CERT_DIR"
 "$ACME" --install-cert -d "$DOMAIN" \
   --key-file "$CERT_DIR/$DOMAIN.key" \
   --fullchain-file "$CERT_DIR/$DOMAIN.fullchain.cer" \
-  --reloadcmd "systemctl --user try-restart hiana-door-caddy || true"
+  --reloadcmd "systemctl --user reload hiana-door-caddy"
 
 echo "证书已装到 $CERT_DIR。点火校内门：systemctl --user start hiana-door-caddy"

@@ -1,17 +1,17 @@
-# 实验 8：Scheme
+# Lab 8: Scheme
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official 实验 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official lab materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
 The problems of this lab have been adapted into the 6 practice problems shown below, which you can answer directly in the browser (the practice problems themselves are in Chinese):
 
-1. Compose：组合两个过程
-2. Greatest Common Divisor：最大公约数
-3. GCD：求值 `(gcd 24 60)`
-4. Swap：交换列表中每两个元素
-5. Tail Calls：哪个是尾递归
-6. Make Adder：构造加法器过程
+1. Compose: Compose two procedures
+2. Greatest Common Divisor
+3. GCD: Evaluating `(gcd 24 60)`
+4. Swap: Swap adjacent pairs in a list
+5. Tail Calls: Identify tail recursion
+6. Make Adder: Construct an adder procedure
 
 
 

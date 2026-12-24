@@ -1,0 +1,9 @@
+[Unit]
+Description=HIANA 预备：每日数据库备份定时器
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

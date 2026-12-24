@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Takahashi has a deposit of 100 $yen (the$ currency of $Japan) in$ AtCoder Bank.\n\nThe bank pays an annual interest rate of 1 % compounded annually. (A fraction of less than one yen is discarded.)\n\nAssuming that nothing other than the interest affects Takahashi's balance, in how many years does the balance reach X yen or above for the first time?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint the number of years it takes for Takahashi's balance to reach X yen or above for the first time.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n103\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1000000000000000000\n\nOutput:\n3760\n```\n\n**Example 3**\n\n```text\nInput:\n1333333333\n\nOutput:\n1706\n```\n\n### Note\n\n## Constraints\n\n* $101 \\le X \\le 10^{18}$\n* All values in input are integers.\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Takahashi has a deposit of 100 $yen (the$ currency of $Japan) in$ AtCoder Bank.\n\nThe bank pays an annual interest rate of 1 % compounded annually. (A fraction of less than one yen is discarded.)\n\nAssuming that nothing other than the interest affects Takahashi's balance, in how many years does the balance reach X yen or above for the first time?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nPrint the number of years it takes for Takahashi's balance to reach X yen or above for the first time.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n103\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1000000000000000000\n\nOutput:\n3760\n```\n\n**Example 3**\n\n```text\nInput:\n1333333333\n\nOutput:\n1706\n```\n\n### Note\n\n## Constraints\n\n* $101 \\le X \\le 10^{18}$\n* All values in input are integers.\n",
+  "rating": 600
 }

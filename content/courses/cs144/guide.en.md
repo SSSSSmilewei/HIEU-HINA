@@ -4,9 +4,9 @@
 
 CS144 (Introduction to Computer Networking) is Stanford's introductory course on computer networking. Its claim to fame is the lab: in C++, you build a TCP/IP stack that actually works—starting with a reliable byte stream in memory, then a TCP receiver and sender that can interoperate with the Linux kernel, then the network interface and ARP, and finally an IP router that forwards packets for real. Afterwards, "the network" is no longer a layering diagram in a textbook, but code you have written, debugged, and inspected with a packet sniffer.
 
-## Which Semester the Content on This Site Follows
+## Which Edition the Content on This Site Follows
 
-The notes on this site follow the official recorded lectures of the **Fall 2023** semester; the labs follow the official **2024 Minnow lab system** (checkpoints 0–7). Stanford replaces its course website with new material every term, so the external links on this site point to the publicly available recordings, documents, and repositories.
+The lecture notes on this site are compiled from Stanford CS144's publicly available materials; the linked videos are the **StanfordOnline legacy MOOC recordings (151-episode playlist organized by unit)**, rather than Fall 2023 classroom recordings; the labs follow the official **2024 Minnow lab system** (checkpoints 0–7, consistent with all five on-site assignment packs). Stanford refreshes its course website every term, so external links point to the publicly available recordings, handouts, and repositories.
 
 ## How the Content on This Site Is Organized
 
@@ -24,7 +24,7 @@ For each lecture, follow this order: **watch the lecture video → read the note
 
 ## How Labs Are Submitted and Graded
 
-Labs on this site are graded by the **C++ online judge (OJ)**: you write the class in a local editor, submit it to the site's sandbox, which compiles and runs it against hidden tests. The five labs all come from the official Minnow project:
+Labs on this site are graded by the **C++ online judge (OJ)**: you write the class in the editor and submit it to the site's sandbox, which compiles and runs the site's **public test suite** (`run_tests.sh` and each `*_test.cc` are publicly visible in the workspace; there are no hidden tests). The five labs all come from the official Minnow project:
 
 - lab0 ByteStream (a reliable byte stream in memory) — the second half of official checkpoint 0;
 - lab1 Reassembler (stitching out-of-order substrings back into a byte stream) — official checkpoint 1;

@@ -107,7 +107,7 @@ The results (official numbers on English parsed to Stanford Dependencies) — de
 | TurboParser | 92.3 | 89.6 | 8 |
 | Chen & Manning 2014 | 92.0 | 89.7 | 654 |
 
-Here **UAS (unlabeled attachment score)** checks only whether the head is right: the number of words whose head is correct divided by the total number of words; **LAS (labeled attachment score)** requires both head and relation label to be right. Assignment 2 on this site is a runnable version of exactly this system: implement the arc-standard transition system, build a neural scorer, and train it on annotated sentences.
+Here **UAS (unlabeled attachment score)** checks only whether the head is right: the number of words whose head is correct divided by the total number of words; **LAS (labeled attachment score)** requires both head and relation label to be right. Assignment 2 on this site decomposes the core algorithms of this system: Task 1 implements the arc-standard transition system's state updates, and Task 2 implements the forward pass and backpropagation gradients of a single-hidden-layer neural window classifier.
 
 Later developments: Google scaled this line up — bigger, deeper networks with better-tuned hyperparameters, beam search (keeping k good parse prefixes per step), and global CRF-style inference over the whole transition sequence; the 2016 SyntaxNet ("Parsey McParseFace") was billed as "The World's Most Accurate Parser". On the graph side, the biaffine neural parser of Dozat & Manning (2017) posted the best numbers. The official slides' comparison (PTB WSJ SD 3.3):
 

@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Apply decision rules to make a classification
 > * Learn when logistic regression works well and when it does not
@@ -17,21 +18,25 @@ To quantify the error of our logistic regression model, we'll need to define a n
 ### Why Not MSE?
 You may wonder: why not use our familiar mean squared error? It turns out that the MSE is not well suited for logistic regression. To see why, let's consider a simple, artificially generated `toy` dataset with just one feature (this will be easier to work with than the more complicated `games` data).
 
-`> **dropdown — Click to see the code**
-> ```python
-> import warnings
-> warnings.filterwarnings("ignore")
->
-> import polars as pl
-> import numpy as np
-> import matplotlib.pyplot as plt
-> np.seterr(divide='ignore')
->
-> toy_df = pl.DataFrame({
->         "x": [-4.0, -2.0, -0.5, 1.0, 3.0, 5.0],
->         "y": [0, 0, 1, 0, 1, 1]})
-> toy_df.head()
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+import warnings
+warnings.filterwarnings("ignore")
+
+import polars as pl
+import numpy as np
+import matplotlib.pyplot as plt
+np.seterr(divide='ignore')
+
+toy_df = pl.DataFrame({
+        "x": [-4.0, -2.0, -0.5, 1.0, 3.0, 5.0],
+        "y": [0, 0, 1, 0, 1, 1]})
+toy_df.head()
+```
+
+</details>
 
 ```python
 import warnings
@@ -62,22 +67,25 @@ $$p=\hat{P}_\theta(Y=1|x)= \sigma({x^{T}\theta}) = \frac{1}{1+e^{-\theta_1 x}}$$
 
 In the cell below, we plot the MSE for our model on the data.
 
-`> **dropdown — Click to see the code**
-> ```python
-> #| fig-alt: MSE on toy classification data
-> def sigmoid(z):
->     return 1/(1+np.e**(-z))
->
-> def mse_on_toy_data(theta):
->     p_hat = sigmoid(toy_df['x'] * theta)
->     return np.mean((toy_df['y'] - p_hat)**2)
->
-> thetas = np.linspace(-15, 5, 100)
-> plt.plot(thetas, [mse_on_toy_data(theta) for theta in thetas])
-> plt.title("MSE on toy classification data")
-> plt.xlabel(r'$\theta_1$')
-> plt.ylabel('MSE');
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+def sigmoid(z):
+    return 1/(1+np.e**(-z))
+    
+def mse_on_toy_data(theta):
+    p_hat = sigmoid(toy_df['x'] * theta)
+    return np.mean((toy_df['y'] - p_hat)**2)
+
+thetas = np.linspace(-15, 5, 100)
+plt.plot(thetas, [mse_on_toy_data(theta) for theta in thetas])
+plt.title("MSE on toy classification data")
+plt.xlabel(r'$\theta_1$')
+plt.ylabel('MSE');
+```
+
+</details>
 
 ```python
 def sigmoid(z):
@@ -98,15 +106,11 @@ This looks nothing like the parabola we found when plotting the MSE of a linear 
 
 1. The MSE loss surface is *non-convex*. There is both a global minimum and a (barely perceptible) local minimum in the loss surface above. This means that there is a risk of gradient descent converging on the local minimum of the loss surface, missing the true optimum parameter $\theta_1$.
 
-> **image — images/global_local_min.png**
-> :alt: MSE on toy classification data showing two possible minima
-> :width: 400
+![MSE on toy classification data showing two possible minima](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/global_local_min.png)
 
-2. Squared loss is *bounded* for a classification task. MSE never gets very large, because both response and predicted probability are bounded by 1. Recall that each true $y$ has a value of either 0 or 1. This means that even if our model makes the worst possible prediction (e.g. predicting $p=0$ for $y=1$), the squared loss for an observation will be no greater than 1: $$(y-p)^2=(1-0)^2=1$$ The MSE does not strongly penalize poor predictions.
+2. Squared loss is *bounded* for a classification task. MSE never gets very large, because both response and predicted probability are bounded by 1. Recall that each true $y$ has a value of either 0 or 1. This means that even if our model makes the worst possible prediction (e.g. predicting $p=0$ for $y=1$), the squared loss for an observation will be no greater than 1: $(y-p)^2=(1-0)^2=1$ The MSE does not strongly penalize poor predictions.
 
-> **image — images/squared_loss.png**
-> :alt: Graph of squared loss for one individual showing a downward sloping curve
-> :width:400
+![Graph of squared loss for one individual showing a downward sloping curve](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/squared_loss.png)
 
 ### Motivating Cross-Entropy Loss
 Suffice to say, we don't want to use the MSE when working with logistic regression. Instead, we'll consider what kind of behavior we would *like* to see in a loss function.
@@ -120,7 +124,8 @@ In other words, our loss function should behave differently depending on the val
 
 The **cross-entropy loss** incorporates this changing behavior. We will use it throughout our work on logistic regression. Below, we write out the cross-entropy loss for a *single* datapoint (no averages just yet). Again let $y$ be a binary label {0, 1}, and $p$ be the probability of the label being 1.
 
-$$\text{Cross-Entropy Loss} = \begin{cases}
+$$
+\text{Cross-Entropy Loss} = \begin{cases}
   -\log{(p)}  & \text{if } y=1 \\
   -\log{(1-p)} & \text{if } y=0
 \end{cases}
@@ -130,7 +135,7 @@ Why does this (seemingly convoluted) loss function "work"? Let's break it down.
 
 | When $y=1$ | When $y=0$ | 
 | -- | -- | 
-| ![cross-entropy loss when Y=1](https://ds100.org/course-notes/logistic_regression_2/images/y=1.png) | ![cross-entropy loss when Y=0](https://ds100.org/course-notes/logistic_regression_2/images/y=0.png) |
+| ![cross-entropy loss when Y=1](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/y=1.png) | ![cross-entropy loss when Y=0](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/y=0.png) |
 | As $p \rightarrow 0$, loss approaches $\infty$ | As $p \rightarrow 0$, loss approaches 0 | 
 |  As $p \rightarrow 1$, loss approaches 0 | As $p \rightarrow 1$, loss approaches $\infty$ | 
 
@@ -144,15 +149,15 @@ By setting $y$ to 0 or 1, we see that this new form of cross-entropy loss gives 
 
 | When $y=1$ | | When $y=0$ |
 | :--- | :---: | :--- |
-| $$\begin{aligned} \text{CE} &= -\left((1)\log{(p)}+(1-1)\log{(1-p)}\right) \\ &= -\log{(p)} \end{aligned}$$ | | $$\begin{aligned} \text{CE} &= -\left((0)\log{(p)}+(1-0)\log{(1-p)}\right) \\ &= -\log{(1-p)} \end{aligned}$$ |
+| $\begin{aligned} \text{CE} &= -\left((1)\log{(p)}+(1-1)\log{(1-p)}\right) \\ &= -\log{(p)} \end{aligned}$ | | $\begin{aligned} \text{CE} &= -\left((0)\log{(p)}+(1-0)\log{(1-p)}\right) \\ &= -\log{(1-p)} \end{aligned}$ |
 
 The empirical risk of the logistic regression model is then the mean cross-entropy loss across all datapoints in the dataset. When fitting the model, we want to determine the model parameter $\theta$ that leads to the lowest mean cross-entropy loss possible. For logistic regression, the empirical risk over a sample of size n is:
 
 $$
-\begin{align}
+\begin{aligned}
 R(\theta) &= - \frac{1}{n} \sum_{i=1}^n \left(y_i\log{(p_i)}+(1-y_i)\log{(1-p_i)}\right) \\
 &= - \frac{1}{n} \sum_{i=1}^n \left(y_i\log(\sigma(\mathbb{X}_i^{\top}\theta))+(1-y_i)\log{(1-\sigma(\mathbb{X}_i^{\top}\theta))}\right)
-\end{align}
+\end{aligned}
 $$
 
 The optimization problem is therefore to find the estimate $\hat{\theta}$ that minimizes $R(\theta)$:
@@ -163,20 +168,23 @@ $$
 
 Plotting the cross-entropy loss surface for our `toy` dataset gives us a more encouraging result – our loss function is now convex. This means we can optimize it using gradient descent. Computing the gradient of the logistic model is fairly challenging, so we'll let `sklearn` take care of this for us. You won't need to compute the gradient of the logistic model in Data 100.
 
-`> **dropdown — Click to see the code**
-> ```python
-> #| fig-alt: Mean Cross Entropy Loss
-> def cross_entropy(y, p_hat):
->     return - y * np.log(p_hat) - (1 - y) * np.log(1 - p_hat)
->
-> def mean_cross_entropy_on_toy_data(theta):
->     p_hat = sigmoid(toy_df['x'] * theta)
->     return np.mean(cross_entropy(toy_df['y'], p_hat))
->
-> plt.plot(thetas, [mean_cross_entropy_on_toy_data(theta) for theta in thetas], color = 'green')
-> plt.ylabel(r'Mean Cross-Entropy Loss($\theta$)')
-> plt.xlabel(r'$\theta$');
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+def cross_entropy(y, p_hat):
+    return - y * np.log(p_hat) - (1 - y) * np.log(1 - p_hat)
+
+def mean_cross_entropy_on_toy_data(theta):
+    p_hat = sigmoid(toy_df['x'] * theta)
+    return np.mean(cross_entropy(toy_df['y'], p_hat))
+
+plt.plot(thetas, [mean_cross_entropy_on_toy_data(theta) for theta in thetas], color = 'green')
+plt.ylabel(r'Mean Cross-Entropy Loss($\theta$)')
+plt.xlabel(r'$\theta$');
+```
+
+</details>
 
 ```python
 def cross_entropy(y, p_hat):
@@ -194,9 +202,7 @@ plt.xlabel(r'$\theta$');
 ## Review: Decision Boundaries
 Let's start with a recap of decision boundaries that we covered at the end of the previous lecture. In logistic regression, we model the *probability* that a datapoint belongs to Class 1. 
 
-> **image — images/log_reg_summary.png**
-> :alt: The input is numeric features, the model is a linear combination transformed by a sigmoid, then comes a decision rule followed by an output class.
-> :width: 800
+![The input is numeric features, the model is a linear combination transformed by a sigmoid, then comes a decision rule followed by an output class.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/log_reg_summary.png)
 
 In the last lecture, we developed the logistic regression model to predict that probability, but we never actually made any *classifications* for whether our prediction $y$ belongs in Class 0 or Class 1. 
 
@@ -204,7 +210,8 @@ $$ p = \hat{P}_\theta(Y=1 | x) = \frac{1}{1 + e^{-x^{\top}\theta}}$$
 
 A **decision rule** tells us how to interpret the output of the model to make a decision on how to classify a datapoint. We commonly make decision rules by specifying a **threshold**, $T$. If the predicted probability is greater than or equal to $T$, predict Class 1. Otherwise, predict Class 0. 
 
-$$\hat y = \text{classify}(x) = \begin{cases}
+$$
+\hat y = \text{classify}(x) = \begin{cases}
         \text{Class 1}, & p \ge T\\
         \text{Class 0}, & p < T
     \end{cases}
@@ -215,14 +222,13 @@ The threshold is often set to $T = 0.5$, but *not always*. We'll discuss why we 
 Using our decision rule, we can define a **decision boundary** as the “line” that splits the data into classes based on its features. For logistic regression, since we are working in $p$ dimensions, the decision boundary is a **hyperplane** -- a linear combination of the features in $p$ dimensions -- and we can recover it from the final logistic regression model. For example, if we have a model with 2 features (2D), we have $\theta = [\theta_0, \theta_1, \theta_2]$ including the intercept term, and we can solve for the decision boundary like so: 
 
 $$
-\begin{align}
+\begin{aligned}
 T &= \frac{1}{1 + e^{-(\theta_0 + \theta_1 * \text{feature1} +  \theta_2 * \text{feature2})}} \\
 1 + e^{-(\theta_0 + \theta_1 \cdot \text{feature1} +  \theta_2  \cdot  \text{feature2})} &= \frac{1}{T} \\
 e^{-(\theta_0 + \theta_1  \cdot  \text{feature1} +  \theta_2  \cdot  \text{feature2})} &= \frac{1}{T} - 1 \\
 \theta_0 + \theta_1  \cdot  \text{feature1} +  \theta_2  \cdot  \text{feature2} &= -\log(\frac{1}{T} - 1)
-\end{align} 
+\end{aligned} 
 $$
-
 
 For a model with 2 features, the decision boundary is a line in terms of its features. Let's prove this by again looking at the basketball example from the previous lecture where our two features are `GOAL_DIFF` and `AST`. Rewriting the previous equation in terms of these features, we get the following:
 
@@ -231,23 +237,19 @@ $$\theta_0 + \theta_1  \cdot  \text{GOAL\_DIFF} +  \theta_2  \cdot  \text{AST} =
 Now if we assume that the threshold T = 0.5, then $\log(\frac{1}{0.5} - 1) = \log(1) = 0$, so substituting this in and rearranging terms, we get the following:
 
 $$
-\begin{align}
+\begin{aligned}
 0 &= \theta_0 + \theta_1  \cdot  \text{GOAL\_DIFF} +  \theta_2  \cdot  \text{AST} \\
 \text{AST} &= \frac{\theta_0 + \theta_1  \cdot  \text{GOAL\_DIFF}}{-\theta_2}
-\end{align}
+\end{aligned}
 $$
 
 This is the equation of a line of form $y=mx+b$ relating `AST` to `GOAL_DIFF`, so we've just proved that the decision boundary is a **hyperplane** that can split points into two classes! To make it easier to visualize, we've included an example of a 1-dimensional and a 2-dimensional decision boundary below. Notice how the decision boundary predicted by our logistic regression model perfectly separates the points into two classes. Here the color is the *predicted* class, rather than the true class.
 
-> **image — images/decision_boundary.png**
-> :alt: With one feature, the decision boundary is a single 1-dimensional point. With two features, the decision boundary is a 2-dimensional line.
-> :width: 800
+![With one feature, the decision boundary is a single 1-dimensional point. With two features, the decision boundary is a 2-dimensional line.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/decision_boundary.png)
 
 In real life, however, that is often not the case, and we often see some overlap between points of different classes across the decision boundary. The *true* classes of the 2D data are shown below: 
 
-> **image — images/decision_boundary_true.png**
-> :alt: A scatterplot where datapoints' true classification is shown by two different colors. The decision boundary is drawn and datapoints of both colors are shown on both sides of the boundary
-> :width: 400
+![A scatterplot where datapoints' true classification is shown by two different colors. The decision boundary is drawn and datapoints of both colors are shown on both sides of the boundary](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/decision_boundary_true.png)
 
 As you can see, the decision boundary predicted by our logistic regression does not perfectly separate the two classes. There's a “muddled” region near the decision boundary where our classifier predicts the wrong class. What would the data have to look like for the classifier to make perfect predictions?
 
@@ -257,15 +259,11 @@ A classification dataset is said to be **linearly separable** if there exists a 
 
 Linear separability in 1D can be found with a rugplot of a single feature where a point perfectly separates the classes (Remember that in 1D, our decision boundary is just a point). For example, notice how the plot on the bottom left is linearly separable along the vertical line $x=0$. However, no such line perfectly separates the two classes on the bottom right.
 
-> **image — images/linear_separability_1D.png**
-> :alt:'' 
-> :width:800
+![''](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/linear_separability_1D.png)
 
 This same definition holds in higher dimensions. If there are two features, the separating hyperplane must exist in two dimensions (any line of the form $y=mx+b$). We can visualize this using a scatter plot.
 
-> **image — images/linear_separability_2D.png**
-> :alt: Linear separability is possible for the plot on the left because you can draw a line that completely separates the blue datapoints from the orange datapoints. However, on the right no such line can be drawn to separate the orange datapoint from the green datapoints.
-> :width: 800
+![Linear separability is possible for the plot on the left because you can draw a line that completely separates the blue datapoints from the orange datapoints. However, on the right no such line can be drawn to separate the orange datapoint from the green datapoints.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/linear_separability_2D.png)
 
 This sounds great! When the dataset is linearly separable, a **logistic regression classifier can perfectly assign datapoints into classes**. Can it achieve **0 cross-entropy loss**?
 
@@ -279,23 +277,17 @@ What $\theta$ will achieve 0 loss if we train on the datapoint $x = 1, y = 1$? W
 
 However, (unexpected) complications may arise. When data is linearly separable, the **optimal model parameters diverge to $\pm \infty$**. *The sigmoid can never output exactly 0 or 1*, so no finite optimal $\theta$ exists. This can be a problem when using gradient descent to fit the model. Consider a simple, linearly separable "toy" dataset with two datapoints.
 
-> **image — images/toy_linear_separable_dataset.png**
-> :alt: A scatterplot where a single blue datapoint is shown in the lower left corner and a single orange datapoint is shown in the upper right corner.
-> :width: 500
+![A scatterplot where a single blue datapoint is shown in the lower left corner and a single orange datapoint is shown in the upper right corner.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/toy_linear_separable_dataset.png)
 
 Let's also visualize the mean cross entropy loss along with the direction of the gradient (how this loss surface is calculated is out of scope).
 
-> **image — images/mean_cross_entropy_loss_plot.png**
-> :alt: Mean cross entropy plot. The direction of the gradient is down and to the right.' 
-> :width: 450
+![Mean cross entropy plot. The direction of the gradient is down and to the right.'](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/mean_cross_entropy_loss_plot.png)
 
 It's nearly impossible to see, but the plateau to the right is slightly tilted downwards and to the right. Because gradient descent follows the tilted loss surface downwards, it never converges. Loss keeps approaching 0 as $\theta$ increases.
 
 The diverging weights cause the model to be **overconfident**. Say we add a new point $(x, y) = (-0.5, 1)$. Following the behavior above, our model will incorrectly predict $p=0$, and thus, $\hat y = 0$.
 
-> **image — images/toy_linear_separable_dataset_2.png**
-> :alt: A third datapoint has been added to the toy dataset that is incorrectly classified.
-> :width:450
+![A third datapoint has been added to the toy dataset that is incorrectly classified.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/toy_linear_separable_dataset_2.png)
 
 The loss incurred by this misclassified point is infinite.
 
@@ -313,13 +305,9 @@ $$\underset{\theta}{\arg\min} -\frac{1}{n} \sum_{i=1}^{n} (y_i \text{log}(\sigma
 
 Now, let us compare the loss functions of un-regularized and regularized logistic regression.
 
-> **image — images/unreg_loss_infinite_argmin.png**
-> :alt: Mean cross entropy plot. The direction of the gradient is down and to the right, and there is an infinite argmin
-> :width:450
+![Mean cross entropy plot. The direction of the gradient is down and to the right, and there is an infinite argmin](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/unreg_loss_infinite_argmin.png)
 
-> **image — images/reg_loss_finite_argmin.png**
-> :alt: Mean loss + L2 regularization (lambda = 0.1) which shows a finite argmin
-> :width:450
+![Mean loss + L2 regularization (lambda = 0.1) which shows a finite argmin](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/reg_loss_finite_argmin.png)
 
 As we can see, $L2$ regularization helps us prevent diverging weights and deters "overconfidence."
 
@@ -335,10 +323,12 @@ Note that in Data 100, we only use `sklearn` to fit logistic regression models. 
 
 From here, the `.predict` function returns the predicted class $\hat y$ of the point. In the simple binary case where the threshold is 0.5, 
 
-$$\hat y = \begin{cases}
+$$
+\hat y = \begin{cases}
         1, & P(Y=1|x) \ge 0.5\\
         0, & \text{otherwise }
-    \end{cases}$$
+    \end{cases}
+$$
 
 ## Performance Metrics
 You might be thinking, if we've already introduced cross-entropy loss, why do we need additional ways of assessing how well our models perform? In linear regression, we made numerical predictions and used a loss function to determine how “good” these predictions were. In logistic regression, our ultimate goal is to ***classify* data** – we are much more concerned with whether or not each datapoint was assigned the correct class using the decision rule. As such, we are interested in the quality of classification decisions for a choice of **threshold**, not the predicted probabilities.
@@ -373,9 +363,7 @@ There are 4 different classifications that our model might make:
 
 These classifications can be concisely summarized in a **confusion matrix**. 
 
-> **image — images/confusion_matrix.png**
-> :alt: Confusion matrix definition is shown. When the predicted y is 0 and the actual y is 0, that is a true negative. When the predicted y is 0 and the actual y is 1, that is a false negative. When the predicted y is 1 and the actual y is 0, that is a false positive. When the predicted y is 1 and the actual y is 1, that is a true positive. 
-> :width: 450
+![Confusion matrix definition is shown. When the predicted y is 0 and the actual y is 0, that is a true negative. When the predicted y is 0 and the actual y is 1, that is a false negative. When the predicted y is 1 and the actual y is 0, that is a false positive. When the predicted y is 1 and the actual y is 1, that is a true positive.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/confusion_matrix.png)
 
 An easy way to remember this terminology is as follows:
 
@@ -390,9 +378,7 @@ In `sklearn`, we use the following syntax to plot a confusion matrix:
     from sklearn.metrics import confusion_matrix
     cm = confusion_matrix(Y_true, Y_pred)
 
-> **image — images/confusion_matrix_sklearn.png**
-> :alt: Confusion matrix produced by sklearn
-> :width: 300
+![Confusion matrix produced by sklearn](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/confusion_matrix_sklearn.png)
 
 It is important to note that our 0/1 predictions depend on our choice of probability threshold, so the confusion matrix can also change with a new threshold.
 
@@ -414,9 +400,7 @@ Recall aims to answer: "Of all observations that were actually $1$, what proport
 
 Here's a helpful graphic that summarizes our discussion above.
 
-> **image — images/precision_recall_graphic.png**
-> :alt: A visual representation of the datapoints represented in a confusion matrix is shown as well as a visual representation of how to calculate precision and recall.
-> :width: 700
+![A visual representation of the datapoints represented in a confusion matrix is shown as well as a visual representation of how to calculate precision and recall.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/precision_recall_graphic.png)
 
 ### Example Calculation
 
@@ -483,24 +467,22 @@ FPR is equal to *1 - TNR*. This answers the question: "What proportion of regula
 
 As we increase the threshold $T$, both TPR and FPR decrease. We've plotted this relationship below for some model on a `toy` dataset.
 
-> **image — images/tpr_fpr.png**
-> :alt: FPR decreases much faster than TPR.
-> :width: 800
+![FPR decreases much faster than TPR.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/tpr_fpr.png)
 
 ## Adjusting the Classification Threshold
 
 One way to minimize the number of FP vs. FN (equivalently, maximizing precision vs. recall) is by adjusting the classification threshold $T$.
 
-$$\hat y = \begin{cases}
+$$
+\hat y = \begin{cases}
         \text{Class 1}, & p \ge T\\
         \text{Class 0}, & p < T
-    \end{cases}$$
+    \end{cases}
+$$
     
 The default threshold in `sklearn` is $T = 0.5$. As we increase the threshold $T$, we “raise the standard” of how confident our classifier needs to be to predict 1 (i.e., “positive”).
 
-> **image — images/varying_threshold.png**
-> :alt: Three plots showing how classification changes from T=0.25, T=0.5, and T=0.75
-> :width:700
+![Three plots showing how classification changes from T=0.25, T=0.5, and T=0.75](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/varying_threshold.png)
 
 As you may notice, the choice of threshold $T$ impacts our classifier's performance.
 
@@ -523,21 +505,15 @@ A **Precision-Recall Curve (PR Curve)** is a curve that displays the relationshi
 
 Let's first consider how precision and recall change as a function of the threshold $T$. We know this quite well from earlier -- precision will generally increase, and recall will decrease.
 
-> **image — images/precision-recall-thresh.png**
-> :alt: Graph showing how precision and recall change as the threshold varies
-> :width: 650
+![Graph showing how precision and recall change as the threshold varies](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/precision-recall-thresh.png)
 
 Displayed below is the PR Curve for the same `toy` dataset. Notice how threshold values increase as we move to the left.
 
-> **image — images/pr_curve_thresholds.png**
-> :alt: The precision recall curve
-> :width:600
+![The precision recall curve](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/pr_curve_thresholds.png)
 
 Once again, the perfect classifier will resemble the orange curve, this time, facing the opposite direction.
 
-> **image — images/pr_curve_perfect.png**
-> :alt: The actual precision recall curve is shown along with a perfect predictor where prevcsion and recall are both 1.
-> :width:600
+![The actual precision recall curve is shown along with a perfect predictor where prevcsion and recall are both 1.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/pr_curve_perfect.png)
 
 We want our PR curve to be as close to the “top right” of this graph as possible. We can use the **area under curve (or AUC)** to determine "closeness", with the perfect classifier exhibiting an AUC = 1 (and the worst with an AUC = 0.5).
 
@@ -550,29 +526,21 @@ The $F_1$ score is the **harmonic mean of precision and recall**, and it is ofte
 
 We can begin by calculating the $F_1$ score for different thresholds, and plotting the results below:
 
-> **image — images/f1_score.png**
-> :alt: Plot showing the F1 score with the maximum marked.
-> :width: 500
+![Plot showing the F1 score with the maximum marked.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/f1_score.png)
 
 From this, we want to pick the threshold that **maximizes the $F_1$ score** and **report the $F_1$ score** as a metric describing the classifier. We can also plot this point on a PR curve to see how the $F_1$ score determined a point with balance between precision and recall.
 
-> **image — images/f1_score_plot.png**
-> :alt: The max F1 score is marked on the precision recall curve
-> :width: 400
+![The max F1 score is marked on the precision recall curve](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/f1_score_plot.png)
 
 ### The ROC Curve
 
 The “Receiver Operating Characteristic” Curve (**ROC Curve**) is another method that plots the tradeoff between FPR and TPR. Notice how the far-left of the curve corresponds to higher threshold $T$ values. At lower thresholds, the FPR and TPR are both high as there are many positive predictions while at higher thresholds the FPR and TPR are both low as there are fewer positive predictions.
 
-> **image — images/roc_curve.png**
-> :alt: Plot showing the true positive rate is plotted against the false positive rate with different values of T plotted.
-> :width: 600
+![Plot showing the true positive rate is plotted against the false positive rate with different values of T plotted.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/roc_curve.png)
 
 The “perfect” classifier is the one that has a TPR of 1, and FPR of 0. This is achieved at the top-left of the plot below. More generally, its ROC curve resembles the curve in orange.
 
-> **image — images/roc_curve_perfect.png**
-> :alt: A perfect predictor is shown overlaid on the plot from directly above.
-> :width: 600
+![A perfect predictor is shown overlaid on the plot from directly above.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/roc_curve_perfect.png)
 
 We want our model to be as close to this orange curve as possible. How do we quantify "closeness"?
 
@@ -580,9 +548,7 @@ We can compute the **area under curve (AUC)** of the ROC curve. Notice how the p
 
 On the other hand, a terrible model will have an AUC closer to 0.5. A predictor that **predicts randomly** has an AUC of 0.5. This indicates the classifier is not able to distinguish between positive and negative classes, and thus, randomly predicts one of the two. The proof for this is out of scope and is in the Bonus section.
 
-> **image — images/roc_curve_worst_predictor.png**
-> :alt: Area under the curve of a random predictor is 0.5 whereas area under the curve of a perfect predictor is 1. Typically AOC will be between the two numbers for the predictors we can create and use.
-> :width: 700
+![Area under the curve of a random predictor is 0.5 whereas area under the curve of a perfect predictor is 1. Typically AOC will be between the two numbers for the predictors we can create and use.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/roc_curve_worst_predictor.png)
 
 Real-world classifiers have an AUC between 0.5 and 1.
 
@@ -627,10 +593,12 @@ You may be inclined to say $0.5$ is the best choice for $\theta$. However, notic
 
 Let's call the result of the coin flip a random variable $Y$. This is a Bernoulli random variable with two outcomes. $Y$ has the following distribution: 
 
-$$P(Y = y) = \begin{cases}
+$$
+P(Y = y) = \begin{cases}
         p, \text{if }  y=1\\
         1 - p, \text{if }  y=0
-    \end{cases} $$
+    \end{cases}
+$$
 
 $p$ is unknown to us. But we can find the $p$ that makes the data we observed the most *likely*.
 
@@ -653,7 +621,8 @@ plt.ylabel("Likelihood");
 
 More generally, the likelihood for some Bernoulli($p$) random variable $Y$  is:
 
-$$P(Y = y) = \begin{cases}
+$$
+P(Y = y) = \begin{cases}
         1, \text{with probability }  p\\
         0, \text{with probability }  1 - p
     \end{cases} 
@@ -674,7 +643,7 @@ As with the coin example, we want to find the parameter $p$ that maximizes this 
 
 At first glance, this derivative will be complicated! We will have to use the product rule, followed by the chain rule. Instead, we can make an observation that simplifies the problem. 
 
-Finding the $p$ that maximizes $$\prod_{i=1}^{n} p^{y_i} (1-p)^{1-y_i}$$ is equivalent to the $p$ that maximizes $$\text{log}(\prod_{i=1}^{n} p^{y_i} (1-p)^{1-y_i})$$
+Finding the $p$ that maximizes $\prod_{i=1}^{n} p^{y_i} (1-p)^{1-y_i}$ is equivalent to the $p$ that maximizes $\text{log}(\prod_{i=1}^{n} p^{y_i} (1-p)^{1-y_i})$
 
 This is because $\text{log}$ is a strictly *increasing* function. It won't change the maximum or minimum of the function it was applied to. From $\text{log}$ properties, $\text{log}(a*b)$ = $\text{log}(a) + \text{log}(b)$. We can apply this to our equation above to get:
 
@@ -692,7 +661,7 @@ One last "trick" we can do is change this to a minimization problem by negating 
 
 $$= \underset{p}{\text{argmin}} -\frac{1}{n} \sum_{i=1}^{n} y_i\text{log}(p) + (1-y_i)\text{log}(1-p)$$
 
-Now let's say that we have data that are independent with different probabilities $p_i$. Then, we would want to find the $p_1, p_2, \dots, p_n$ that maximize $$\prod_{i=1}^{n} p_i^{y_i} (1-p_i)^{1-y_i}$$
+Now let's say that we have data that are independent with different probabilities $p_i$. Then, we would want to find the $p_1, p_2, \dots, p_n$ that maximize $\prod_{i=1}^{n} p_i^{y_i} (1-p_i)^{1-y_i}$
 
 Setting up and simplifying the optimization problems as we did above, we ultimately want to find:
 
@@ -712,35 +681,41 @@ Note that this is under the assumption that all data is drawn independently from
 
 ## [BONUS] Gradient Descent for Logistic Regression
 Let's define the following terms: 
-$$\begin{align}
+
+$$
+\begin{aligned}
 t_i &= \phi(x_i)^T \theta \\
 p_i &= \sigma(t_i) \\
 t_i &= \log(\frac{p_i}{1 - p_i}) \\
 1 - \sigma(t_i) &= \sigma(-t_i) \\
 \frac{d}{dt}  \sigma(t) &=  \sigma(t) \sigma(-t)
-\end{align}
+\end{aligned}
 $$
 
 Now, we can simplify the cross-entropy loss
-$$\begin{align}
+
+$$
+\begin{aligned}
 y_i \log(p_i) + (1 - y_i) \log(1 - p_i) &= y_i \log(\frac{p_i}{1 - p_i}) + \log(1 - p_i) \\
 &= y_i \phi(x_i)^T \theta + \log(\sigma(-\phi(x_i)^T \theta))
-\end{align}
+\end{aligned}
 $$
 
 Hence, the optimal $\hat{\theta}$ is 
 $$\text{argmin}_{\theta} - \frac{1}{n} \sum_{i=1}^n (y_i \phi(x_i)^T \theta + \log(\sigma(-\phi(x_i)^T \theta)))$$ 
 
-We want to minimize $$L(\theta) = - \frac{1}{n} \sum_{i=1}^n (y_i \phi(x_i)^T \theta + \log(\sigma(-\phi(x_i)^T \theta)))$$
+We want to minimize $L(\theta) = - \frac{1}{n} \sum_{i=1}^n (y_i \phi(x_i)^T \theta + \log(\sigma(-\phi(x_i)^T \theta)))$
 
 So we take the derivative 
-$$\begin{align}
+
+$$
+\begin{aligned}
 \triangledown_{\theta} L(\theta) &= - \frac{1}{n} \sum_{i=1}^n \left(\triangledown_{\theta} y_i \phi(x_i)^T \theta + \triangledown_{\theta} \log(\sigma(-\phi(x_i)^T \theta))\right) \\
 &= - \frac{1}{n} \sum_{i=1}^n \left(y_i \phi(x_i) + \triangledown_{\theta} \log(\sigma(-\phi(x_i)^T \theta))\right) \\
 &= - \frac{1}{n} \sum_{i=1}^n \left(y_i \phi(x_i) + \frac{1}{\sigma(-\phi(x_i)^T \theta)} \triangledown_{\theta} \sigma(-\phi(x_i)^T \theta)\right) \\
 &= - \frac{1}{n} \sum_{i=1}^n \left(y_i \phi(x_i) - \frac{\sigma(-\phi(x_i)^T \theta)}{\sigma(-\phi(x_i)^T \theta)} \sigma(\phi(x_i)^T \theta)\phi(x_i)\right) \\
 &= - \frac{1}{n} \sum_{i=1}^n (y_i - \sigma(\phi(x_i)^T \theta))\phi(x_i)
-\end{align}
+\end{aligned}
 $$
 
 Setting the derivative equal to 0 and solving for $\hat{\theta}$, we find that there's no general analytic solution. Therefore, we must solve using numeric methods. 
@@ -761,11 +736,9 @@ $$ \theta^{(\tau + 1)} \leftarrow \theta^{(\tau)} - \rho(\tau)\left( \frac{1}{|B
 
 Recall that the best possible AUC = 1. On the other hand, a terrible model will have an AUC closer to 0.5. A **random predictor** randomly predicts $P(Y = 1 | x)$ to be uniformly between 0 and 1. This indicates the classifier is not able to distinguish between positive and negative classes, and thus, randomly predicts one of the two. 
 
-> **image — images/roc_curve_worst_predictor.png**
-> :alt: '' 
-> :width:700
+![''](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/roc_curve_worst_predictor.png)
+
 We can illustrate this by comparing different thresholds and seeing their points on the ROC curve.
 
-> **image — images/roc_curve_worse_predictor_differing_T.png**
-> :alt: On average, if your dataset is size n (wuth n_1 true class 1's and n_0's true class 0's)... if T=0.5, the point on the ROC curve is (0.5, 0.5)... if T=0.8, the point on the ROC curve is (0.2, 0.2)... if T-0.3, the point on the ROC curve is (0.7, 0.7)
-> :width: 700
+![On average, if your dataset is size n (wuth n_1 true class 1's and n_0's true class 0's)... if T=0.5, the point on the ROC curve is (0.5, 0.5)... if T=0.8, the point on the ROC curve is (0.2, 0.2)... if T-0.3, the point on the ROC curve is (0.7, 0.7)](https://raw.githubusercontent.com/DS-100/course-notes/main/content/logistic_regression_2/images/roc_curve_worse_predictor_differing_T.png)
+

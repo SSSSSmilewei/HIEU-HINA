@@ -1,5 +1,7 @@
 # Before You Begin: How to Take This Course
 
+> This page is a study guide written by the HIANA team (a platform supplement). Course notes and exercises are adapted from UC Berkeley [CS 70 (Fall 2026)](https://eecs70.org/); Chinese translation by HIANA (unofficial translation for non-commercial study).
+
 CS 70 is formally titled CS 70: Discrete Mathematics and Probability Theory at UC Berkeley, the core math foundations course of Berkeley's EECS major. This site's edition is assembled from the public **Fall 2026** course notes (Note 0 through Note 27 — Note 14 is an official joke placeholder with no content), homeworks, and discussion worksheets on the official site [eecs70.org](https://eecs70.org/); the lecture videos are the official Spring 2015 classroom recordings (taught by Professor Umesh Vazirani, bilingual subtitles).
 
 The great strength of this course is that it never stops at pure theory: every module connects the theory to a real algorithm, so CS students build a solid foundation while stepping outside the cold formal symbols and feeling what the theory is actually for:
@@ -16,13 +18,13 @@ The great strength of this course is that it never stops at pure theory: every m
 
 Every note page can be displayed in three modes — Chinese, English, or side-by-side bilingual — switchable in the site settings and remembered per person:
 
-- **Chinese**: translations of the official notes; slips found in the original are corrected with a translator's note (译注).
+- **Chinese**: translations of the official notes; slips found in the original are corrected with a translator's note.
 - **English**: the original official notes (Fall 2026 edition).
 - **Bilingual**: within each section, the English original sits above and the Chinese translation below; code and formulas are shared between the two.
 
 All translations are unofficial, provided for non-commercial study within the association only, and remain the property of their original authors.
 
-## Course Structure: 26 Notes, Two Halves
+## Course Structure: 27 Notes, Two Halves
 
 The course runs 14 weeks by the official calendar, in two halves:
 
@@ -40,7 +42,7 @@ Each official note has one on-site page with practice problems; the original hom
 
 For each note: read the on-site bilingual page → rewrite the key proofs on paper by yourself (being able to reproduce them is the bar) → do the practice problems → (if you have the time) do the corresponding homework and check against the official solutions.
 
-The course has 26 notes; at two to three notes per week it takes about 14 weeks.
+The course has 27 notes; at two to three notes per week it takes about 14 weeks.
 
 ## Practice and Assessment
 

@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "We have two distinct integers A and B.\n\nPrint the integer K such that |$A - K$| = |$B - K$|.\n\nIf such an integer does not exist, print `IMPOSSIBLE` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the integer K satisfying the condition.\n\nIf such an integer does not exist, print `IMPOSSIBLE` instead.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 16\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n0 3\n\nOutput:\nIMPOSSIBLE\n```\n\n**Example 3**\n\n```text\nInput:\n998244353 99824435\n\nOutput:\n549034394\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $0 \\leq A$,\\ $B \\leq 10^9$\n* A and B are distinct.\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "We have two distinct integers A and B.\n\nPrint the integer K such that |$A - K$| = |$B - K$|.\n\nIf such an integer does not exist, print `IMPOSSIBLE` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the integer K satisfying the condition.\n\nIf such an integer does not exist, print `IMPOSSIBLE` instead.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 16\n\nOutput:\n9\n```\n\n**Example 2**\n\n```text\nInput:\n0 3\n\nOutput:\nIMPOSSIBLE\n```\n\n**Example 3**\n\n```text\nInput:\n998244353 99824435\n\nOutput:\n549034394\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $0 \\leq A$,\\ $B \\leq 10^9$\n* A and B are distinct.\n",
+  "rating": 500
 }

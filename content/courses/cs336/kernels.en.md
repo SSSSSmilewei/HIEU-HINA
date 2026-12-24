@@ -54,32 +54,24 @@ print(f"32 heads: {total} B = {total / 2**30:.1f} GiB per layer (scores only)")
 
 Actual output: a single head costs $4096^2\times 2=33554432$ B, i.e. 32 MiB; 32 heads make 1.0 GiB per layer — and that is only one forward score table; the standard implementation also materializes the normalized probability matrix, and the backward pass either stores or recomputes yet more. One such copy per layer per sample, and device memory detonates immediately; practice question 2 tests exactly this 32 MiB.
 
-### Worked example 2: single-query online softmax, step by step
+### Worked example 2: hand-tracing single-query online softmax
 
-Take the scale of Assignment 2 Task 1's public test case: $d=2$, $T=4$, block size $B=2$, query $q=(1.0,\ 0.5)$, with 4 rows each of keys and values. Walk the blocks with the three-step recurrence:
+Walk a 1-D toy example to see rescaling in action: $T=4$ positions, block size $B=2$, scaled scores $s = [0.0,\ 1.0,\ 2.0,\ 0.0]$, and scalar values $v = [1.0,\ 0.0,\ 1.0,\ 0.0]$. Applying the three-step recurrence block by block:
 
-```python
-# Worked example: single-query online softmax, d=2, T=4, block size B=2
-import math
-q  = [1.0, 0.5]
-K  = [[1, 0], [0, 1], [1, 1], [0, 0]]
-V  = [[1, 0], [0, 1], [0, 0], [1, 1]]
-m, l, acc = -math.inf, 0.0, [0.0, 0.0]
-for j in range(0, 4, 2):                              # stream key/value blocks
-    s = [sum(q[i]*k[i] for i in range(2)) / math.sqrt(2) for k in K[j:j+2]]
-    m_new = max(m, max(s))                            # running max
-    a = 0.0 if m == -math.inf else math.exp(m - m_new)
-    l  = l*a + sum(math.exp(si - m_new) for si in s)  # rescale, then add
-    acc = [c*a for c in acc]
-    for i, si in enumerate(s):
-        e = math.exp(si - m_new)                      # stable exponentials
-        acc = [acc[c] + e*V[j+i][c] for c in range(2)]
-    m = m_new
-    print(f"block: m = {m:.6f}, l = {l:.6f}")
-print("o = " + " ".join(f"{c/l:.6f}" for c in acc))
+```text
+init:    m = -inf,  l = 0,       acc = 0
+block 1  (scores [0, 1], values [1, 0]):
+         m_new = max(-inf, 1) = 1
+         l     = 0 + exp(0 - 1) + exp(1 - 1) = 0.3679 + 1.0000 = 1.3679
+         acc   = 0 + 0.3679 * 1 + 1.0000 * 0 = 0.3679
+block 2  (scores [2, 0], values [1, 0]):
+         m_new = max(1, 2) = 2,   rescale factor a = exp(1 - 2) = 0.3679
+         l     = 1.3679 * 0.3679 + exp(2 - 2) + exp(0 - 2) = 0.5032 + 1.0000 + 0.1353 = 1.6385
+         acc   = 0.3679 * 0.3679 + 1.0000 * 1 + 0.1353 * 0 = 1.1353
+final:   o = acc / l = 1.1353 / 1.6385 = 0.6929
 ```
 
-Actual output: after block 1, $m=0.707107$ and $l=1.702189$; block 2 first rescales the old sum by $e^{0.707107-1.060660}=0.702189$ and then accumulates, giving $m=1.060660$ and $l=2.541484$; finally $o=(0.412521,\ 0.330238)$. Assignment 2 Task 1 asks precisely for the per-block running statistics and the final vector — these $m$ and $l$ values are the standard answer on the first line of the judge's test case.
+Checking against full-row standard softmax yields the exact same result: $o = (e^0 + e^2)/(e^0 + e^1 + e^2 + e^0) = 8.3891 / 12.1073 = 0.6929$. Assignment 2 Task 1 asks you to generalize this recurrence to $d$-dimensional vectors and output each block's running statistics $(m, l)$ along with the final output vector.
 
 ### Triton: the block-level programming model
 

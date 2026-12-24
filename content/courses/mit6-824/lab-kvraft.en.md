@@ -1,4 +1,4 @@
-# Lab 4: Fault-tolerant Key/Value Service
+# Official Local Lab 4: Fault-tolerant Key/Value Service
 
 > This page follows the official MIT 6.5840 materials (© MIT), lightly edited. For internal study use only.
 

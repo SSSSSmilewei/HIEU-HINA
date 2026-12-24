@@ -26,7 +26,57 @@
 
 ### 核心做法
 
-下面这段 Python 写出两个模板：`dfs` 用递归做 flood fill（把一个连通块整体染色），`bfs` 用队列求网格最短步数。
+下面用 C 语言与 Python 写出两个核心模板：`dfs` 用递归做 flood fill（把一个连通块整体染色），`bfs` 用队列求网格最短步数。
+
+**C 语言（C17）写法（数组队列实现 BFS + 递归 DFS）：**
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define MAXN 50
+char grid[MAXN][MAXN];
+int dist[MAXN][MAXN];
+int qx[MAXN * MAXN], qy[MAXN * MAXN];
+const int dx[4] = {0, 0, 1, -1};
+const int dy[4] = {1, -1, 0, 0};
+
+// flood fill：把 (x, y) 所在整块连通的 '.' 染成 '-'
+void dfs(int n, int m, int x, int y) {
+    if (x < 0 || x >= n || y < 0 || y >= m || grid[x][y] != '.') return;
+    grid[x][y] = '-';
+    for (int d = 0; d < 4; ++d) dfs(n, m, x + dx[d], y + dy[d]);
+}
+
+// 网格 BFS 求最少步数，走不到返回 -1
+int bfs(int n, int m, int sx, int sy, int tx, int ty) {
+    memset(dist, -1, sizeof(dist));
+    int head = 0, tail = 0;
+    dist[sx][sy] = 0;
+    qx[tail] = sx; qy[tail] = sy; ++tail;
+    while (head < tail) {
+        int x = qx[head], y = qy[head]; ++head;
+        for (int d = 0; d < 4; ++d) {
+            int nx = x + dx[d], ny = y + dy[d];
+            if (nx >= 0 && nx < n && ny >= 0 && ny < m &&
+                grid[nx][ny] == '.' && dist[nx][ny] == -1) {
+                dist[nx][ny] = dist[x][y] + 1;
+                qx[tail] = nx; qy[tail] = ny; ++tail;
+            }
+        }
+    }
+    return dist[tx][ty];
+}
+
+int main(void) {
+    const char *raw[4] = {"........#", "#######..", "...#...#.", "...#....."};
+    for (int i = 0; i < 4; ++i) strcpy(grid[i], raw[i]);
+    printf("%d\n", bfs(4, 9, 0, 0, 3, 8));  // 输出 11
+    return 0;
+}
+```
+
+**Python 3 写法：**
 
 ```python
 from collections import deque

@@ -47,81 +47,30 @@ $$
 - Llama-2-7B 用完整多头注意力（32 组 KV）；70B 才降到 GQA 的 8 组 KV 头；Llama-3 起全系 GQA
 - 按上表逐项清点约 $6.7\ \mathrm{B}$ 参数——第 2 讲的核算器正是这样数出来的
 
-### 代码算例：纯 Python 的 Pre-Norm 单层前向
+### 数据流伪代码：Pre-Norm 单层前向
 
-```python
-# One pre-norm Transformer layer in pure Python: RMSNorm + RoPE attention + SwiGLU.
-import math
+```text
+# Conceptual dataflow of one Pre-Norm Transformer block (causal self-attention + SwiGLU)
+input: hidden states x[0..T-1] of dimension d
 
-seed = 42
-def rnd():                       # deterministic pseudo-random weights -> reproducible demo
-    global seed
-    seed = (1103515245 * seed + 12345) % (2 ** 31)
-    return seed / 2 ** 30 - 1.0
+# Sublayer 1: Pre-Norm + RoPE Causal Self-Attention + Residual
+x_norm[t]  <-  RMSNorm(x[t])                          # normalize BEFORE attention
+q[t]       <-  RoPE(W_Q * x_norm[t], pos = t)
+k[t]       <-  RoPE(W_K * x_norm[t], pos = t)
+v[t]       <-  W_V * x_norm[t]
+for each query position i in 0..T-1:
+    scores <-  [ dot(q[i], k[j]) / sqrt(d_head)  for j = 0..i ]   # causal mask + 1/sqrt(d)
+    probs  <-  softmax(scores)
+    att[i] <-  sum_{j=0..i} probs[j] * v[j]
+x[t]       <-  x[t] + W_O * att[t]                    # identity residual trunk
 
-def mat(r, c):
-    return [[rnd() for _ in range(c)] for _ in range(r)]
-
-def lin(W, x):
-    return [sum(w * v for w, v in zip(row, x)) for row in W]
-
-def rmsnorm(x, eps=1e-6):        # x / sqrt(mean(x^2) + eps), elementwise gain omitted
-    rms = math.sqrt(sum(v * v for v in x) / len(x) + eps)
-    return [v / rms for v in x]
-
-def rope(x, pos):                # rotate each (even, odd) pair by pos * theta_i
-    out = list(x)
-    for i in range(len(x) // 2):
-        ang = pos * 10000 ** (-2 * i / len(x))
-        c, s = math.cos(ang), math.sin(ang)
-        out[2 * i] = c * x[2 * i] - s * x[2 * i + 1]
-        out[2 * i + 1] = s * x[2 * i] + c * x[2 * i + 1]
-    return out
-
-def softmax(z):
-    e = [math.exp(v - max(z)) for v in z]
-    return [v / sum(e) for v in e]
-
-def silu(v):
-    return v / (1 + math.exp(-v))
-
-def swiglu(x, W1, W2, W3):       # W2(silu(W1 x) * W3 x): gate branch times up branch
-    hidden = [a * b for a, b in zip(map(silu, lin(W1, x)), lin(W3, x))]
-    return lin(W2, hidden)
-
-dot = lambda a, b: sum(u * v for u, v in zip(a, b))
-
-# --- check 1: RMSNorm of (3, 4) divides by sqrt(mean(x^2)) = sqrt(12.5) ---
-print("rmsnorm((3, 4))   =", [round(v, 4) for v in rmsnorm([3.0, 4.0])])
-
-# --- check 2: <R_m q, R_n k> depends only on the gap m - n ---
-q, k = [1.0, 2.0, 3.0, 4.0], [0.5, -1.0, 2.0, 0.3]
-print("dot(R_3 q, R_1 k) =", round(dot(rope(q, 3), rope(k, 1)), 6))
-print("dot(R_7 q, R_5 k) =", round(dot(rope(q, 7), rope(k, 5)), 6))
-
-# --- one pre-norm layer forward over T tokens (single head, causal) ---
-d, T, nff = 8, 4, 16
-Wq, Wk, Wv, Wo = mat(d, d), mat(d, d), mat(d, d), mat(d, d)
-W1, W2, W3 = mat(nff, d), mat(d, nff), mat(nff, d)
-tokens = [lin(mat(d, d), [rnd() for _ in range(d)]) for _ in range(T)]
-
-x = list(tokens)
-xn = [rmsnorm(t) for t in x]                    # normalize BEFORE the block: pre-norm
-qs = [rope(lin(Wq, t), i) for i, t in enumerate(xn)]
-ks = [rope(lin(Wk, t), i) for i, t in enumerate(xn)]
-vs = [lin(Wv, t) for t in xn]
-att = []
-for i in range(T):                              # causal: attend to positions 0..i only
-    w = softmax([dot(qs[i], ks[j]) for j in range(i + 1)])
-    att.append([sum(wj * vs[j][c] for j, wj in enumerate(w)) for c in range(d)])
-x = [[a + o for a, o in zip(t, lin(Wo, att[i]))] for i, t in enumerate(x)]   # residual 1
-xn = [rmsnorm(t) for t in x]
-x = [[a + f for a, f in zip(t, swiglu(n, W1, W2, W3))] for t, n in zip(x, xn)]
-print("layer out [0]     =", [round(v, 4) for v in x[0]])
-print("layer out [T-1]   =", [round(v, 4) for v in x[-1]])
+# Sublayer 2: Pre-Norm + SwiGLU FFN + Residual
+x_norm[t]  <-  RMSNorm(x[t])                          # normalize BEFORE FFN
+ffn[t]     <-  W_2 * ( SiLU(W_1 * x_norm[t]) (*) (W_3 * x_norm[t]) )
+x[t]       <-  x[t] + ffn[t]                          # identity residual trunk
 ```
 
-运行它：`rmsnorm((3, 4))` 打出 `[0.8485, 1.1314]`，正是上文手算的结果；间隔同为 2 的两组旋转内积都打出 `5.862195`，逐位相同，验证了 RoPE 的相对位置不变性；随后单层前向（归一化、注意、相加；再归一化、SwiGLU、相加）在 4 个 token 上算出输出。两处 `x = x + f(Norm(x))` 就是 Pre-Norm 的全部——归一化被挪出残差主干，主干上只剩加法。
+把每一步对应回上文公式：`RMSNorm((3, 4))` 除以 $\sqrt{12.5} \approx 3.5355$ 得到 `(0.8485, 1.1314)`；对任意向量 $q, k$，间隔同为 $m - n = 2$ 的两组旋转内积 $\langle R_3 q, R_1 k\rangle$ 与 $\langle R_7 q, R_5 k\rangle$ 数值完全相等；注意力打分必须除以 $\sqrt{d_{\text{head}}}$ 防 softmax 饱和。两处 `x = x + f(Norm(x))` 就是 Pre-Norm 的全部——归一化被挪出残差主干，主干上只剩恒等加法。
 
 ### 常见坑
 
@@ -129,8 +78,8 @@ print("layer out [T-1]   =", [round(v, 4) for v in x[-1]])
 - **RoPE 直接外推**：把训练 4K 的模型直接喂 32K 上下文，旋转角离开训练见过的范围，质量骤降；先做位置插值或 NTK 改频率基。
 - **共享权重只算一次**：嵌入与输出头共享（weight tying）时，参数只计一份 $Vd$；清点时重复计一次，核算与复现全乱。
 - **SwiGLU 忘压隐维**：三矩阵比两矩阵多一份升维，隐维不压到约 $\tfrac{8}{3}d$（11008 就是 $\tfrac{8}{3}\times 4096$ 向上取整到 256 的倍数），参数量就悄悄多出一截。
-- **GQA 省的不是权重**：MQA/GQA 省的是 KV 缓存与带宽（推理端显存），注意力投影的权重参数并没有少；指望它瘦身参数量会扑空。
+- **误解 GQA 的收益来源**：GQA 确实减少了 $W_K, W_V$ 两个投影矩阵的参数量（按组数比例缩减），但它更核心的系统动机是大幅削减推理阶段的 KV 缓存显存与解码带宽开销——因此常把省下来的参数预算再补回 FFN 宽度。
 
 ### 动手与自查
 
-到作业台完成[作业 1 第 2 题「RMSNorm 与 SwiGLU 前向」](/workspace/cs336/a1-basics)与[第 3 题「RoPE 旋转位置编码」](/workspace/cs336/a1-basics)：把本页的三个公式逐个写成向量化实现并与 PyTorch 参考对拍，全部用例通过即算完成。本条目的练手题检查你是否读懂了本页：现代模型的归一化组合、RoPE 的核心性质、RMSNorm 分母的算例、SwiGLU 的门控结构。需要复习时回到讲义页[架构](/courses/cs336/learn/architecture)，对照中英双语细读。
+到作业台完成[作业 1 第 2 题「RMSNorm 与 SwiGLU 前向」](/workspace/cs336/a1-basics)与[第 3 题「RoPE 旋转位置编码」](/workspace/cs336/a1-basics)：在纯 Python 沙箱中把本页的三个公式逐个手写实现并通过全部公开与隐藏数值用例。本条目的练手题检查你是否读懂了本页：现代模型的归一化组合、RoPE 的核心性质、RMSNorm 分母的算例、SwiGLU 的门控结构。需要复习时回到讲义页[架构](/courses/cs336/learn/architecture)，对照中英双语细读。

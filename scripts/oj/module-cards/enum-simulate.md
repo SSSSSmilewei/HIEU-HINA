@@ -1,3 +1,5 @@
+## 枚举与模拟
+
 ### 这是什么
 
 想象你在宿舍找一把钥匙：抽屉就那么几个，一个个打开看，总能找到。**枚举（Enumerate）**就是这样的解题思路——把所有可能的情况逐一列出来，逐个检查哪个满足题目条件。它是最朴素也最可靠的算法：只要「所有可能」是有限的，就一定能在有限时间内把答案找出来。
@@ -28,25 +30,42 @@
 
 最直接的想法是两层循环枚举所有 $(i, j)$，但注意 $(a_i, a_j)$ 满足条件时 $(a_j, a_i)$ 也满足，且元素不为 $0$ 保证了 $i \ne j$。于是可以只枚举 $j < i$，让每个无序配对只统计一次，最后把答案乘 $2$：
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
+**C 语言（C17）写法：**
 
-int main() {
+```c
+#include <stdio.h>
+
+#define MAXN 100005
+int a[MAXN];
+
+int main(void) {
     int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; ++i) cin >> a[i];
+    if (scanf("%d", &n) != 1) return 0;
+    for (int i = 0; i < n; ++i) scanf("%d", &a[i]);
 
     long long ans = 0;            // 只枚举 j < i，每个配对只数一次
     for (int i = 0; i < n; ++i)
         for (int j = 0; j < i; ++j)
             if (a[i] + a[j] == 0) ++ans;
 
-    cout << ans * 2 << '\n';      // 无序配对数 × 2 = 有序数对数
+    printf("%lld\n", ans * 2);    // 无序配对数 × 2 = 有序数对数
     return 0;
 }
+```
+
+**Python 3 写法：**
+
+```python
+n = int(input())
+a = list(map(int, input().split()))
+
+ans = 0                           # 只枚举 j < i，每个配对只数一次
+for i in range(n):
+    for j in range(i):
+        if a[i] + a[j] == 0:
+            ans += 1
+
+print(ans * 2)                    # 无序配对数 × 2 = 有序数对数
 ```
 
 用样例 $a = \{3, -3, 5, -5\}$ 脑内跑一遍：$i$ 从左到右扫，每次只和左边的数配对，恰好数出 $(3,-3)$、$(-5,5)$ 两个无序配对，乘 $2$ 得 $4$ 个有序数对，正确。这一步优化把每个配对的检查次数砍半；如果再配合桶记录出现过的数，还能降到一遍 $O(n)$。

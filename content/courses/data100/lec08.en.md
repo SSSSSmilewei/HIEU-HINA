@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > - Using transformations to analyze the relationship between two variables.
 > - Evaluating the quality of a visualization based on visualization theory concepts.
@@ -11,9 +12,7 @@ Up until now, we've discussed how to visualize single-variable distributions. Go
 
 The following diagram is a high-level overview of univariate, bivariate, and multivariate distributions.
 
-> **image — images/distribution_summary.png**
-> :alt: Illustration of what plots are appropriate based on the variables being used.
-> :width: 700px
+![Illustration of what plots are appropriate based on the variables being used.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/distribution_summary.png)
 
 #### Scatter Plots
 
@@ -308,8 +307,10 @@ $$y = e^{mx+b} = e^{mx}e^b$$
 
 When we plug in the values for $m$ and $b$ computed above, something interesting happens.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 
 # Now, plug the values for m and b into the relationship between the untransformed x and y
 plt.scatter(
@@ -327,7 +328,8 @@ plt.xlabel("% of 15-year-olds at lowest math proficiency")
 plt.ylabel("Gross national income per capita")
 plt.legend();
 ```
-````
+
+</details>
 
 ```python
 
@@ -398,9 +400,7 @@ Visualizations are able to convey information through various encodings. In the 
 
 One detail that we may have overlooked in our earlier discussion of rugplots is the importance of encodings. Rugplots are effective visuals because they utilize line thickness to encode frequency. Consider the following diagram:
 
-> **image — images/rugplot_encoding.png**
-> :alt: A dataframe is shown with an arrow pointing to lines, one per row labeled Mark (represents a datum). From there, another arrow points to values like 10x, 15px, and NONE labeled Encoding (Maps datum to visual position). Finally, a last arrow points to a rug plot.
-> :width: 600px
+![A dataframe is shown with an arrow pointing to lines, one per row labeled Mark (represents a datum). From there, another arrow points to values like 10x, 15px, and NONE labeled Encoding (Maps datum to visual position). Finally, a last arrow points to a rug plot.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/rugplot_encoding.png)
 
 #### Multi-Dimensional Encodings
 
@@ -411,9 +411,7 @@ Encodings are also useful for representing multi-dimensional data. Notice how th
 - Area
 - Color
 
-> **image — images/mutli_dim_encodings.png**
-> :alt: Example plot using four dimensions of the data.
-> :width: 400px
+![Example plot using four dimensions of the data.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/mutli_dim_encodings.png)
 
 The human visual perception system is only capable of visualizing data in a three-dimensional plane, but as you've seen, we can encode many more channels of information.
 
@@ -423,34 +421,23 @@ The human visual perception system is only capable of visualizing data in a thre
 
 However, we should be careful to not misrepresent relationships in our data by manipulating the scale or axes. The visualization below improperly portrays two seemingly independent relationships on the same plot. The authors have clearly changed the scale of the y-axis to mislead their audience.
 
-> **image — images/wrong_scale_viz.png**
-> :alt: Two lines representing two differnt things, cancer screenings and abortions are shown overlapping with each other.
-> :width: 350px
+![Two lines representing two differnt things, cancer screenings and abortions are shown overlapping with each other.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/wrong_scale_viz.png)
 
 Notice how the downwards-facing line segment contains values in the millions, while the upwards-trending segment only contains values near three hundred thousand. These lines should not be intersecting.
 
 When there is a large difference in the magnitude of the data, it's advised to analyze percentages instead of counts. The following diagrams correctly display the trends in cancer screening and abortion rates. 
 
-> **image — images/good_viz_scale_1.png**
-> :alt: Now you can see that the cancer screen line is way above the line for abortions
-> :width:345
+![Now you can see that the cancer screen line is way above the line for abortions](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/good_viz_scale_1.png)
 
-> **image — images/good_viz_scale_2.png**
-> :alt: Another way to visualize the percent change in the number of procedures, this time with a bar chart.
-> :width:345
-
+![Another way to visualize the percent change in the number of procedures, this time with a bar chart.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/good_viz_scale_2.png)
 
 #### Reveal the Data
 
 Great visualizations not only consider the scale of the data but also utilize the axes in a way that best conveys information. For example, data scientists commonly set certain axes limits to highlight parts of the visualization they are most interested in.
 
-> **image — images/unrevealed_viz.png**
-> :alt: Line plot showing COVID-19 cases from March 2020 to April 2021.
-> :width:345
+![Line plot showing COVID-19 cases from March 2020 to April 2021.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/unrevealed_viz.png)
 
-> **image — images/revealed_viz.png**
-> :alt: The same data is shown, this time zoomed in on March 2020 to May 2020.
-> :width:345
+![The same data is shown, this time zoomed in on March 2020 to May 2020.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/revealed_viz.png)
 
 The visualization on the right captures the trend in coronavirus cases during March of 2020. From only looking at the visualization on the left, a viewer may incorrectly believe that coronavirus began to skyrocket on March 4^th^, 2020. However, the second illustration tells a different story - cases rose closer to March 21^th^, 2020.
 
@@ -466,26 +453,19 @@ We already explored using color to encode a categorical variable in our scatter 
 
 Colormaps are mappings from pixel data to color values, and they're often used to highlight distinct parts of an image. Let's investigate a few properties of colormaps.
 
-
 **Jet Colormap:**
-> **image — images/jet_colormap.png**
-> :alt: Jet Colormap with vivid colors
-> :width: 250px
+
+![Jet Colormap with vivid colors](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_colormap.png)
 
 **Viridis Colormap**
-> **image — images/viridis_colormap.png**
-> :alt: Viridis Colormap with less bright colors.
-> :width: 250px
+
+![Viridis Colormap with less bright colors.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/viridis_colormap.png)
 
 The jet colormap is infamous for being misleading. While it seems more vibrant than viridis, the aggressive colors poorly encode numerical data. To understand why, let's analyze the following images.
 
-> **image — images/jet_four_by_four.png**
-> :alt: Four different color palettes are used to show the same four sets of data.
-> :width: 300px
+![Four different color palettes are used to show the same four sets of data.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_four_by_four.png)
 
-> **image — images/jet_3_images.png**
-> :alt:Comparison of black and white with Jet.
-> :width: 300px
+![Comparison of black and white with Jet.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_3_images.png)
 
 The first diagram compares how a variety of colormaps represent pixel data that transitions from a high to low intensity. These include the jet colormap (row a) and grayscale (row b). Notice how the grayscale images do the best job in smoothly transitioning between pixel data. The jet colormap is the worst at this - the four images in row (a) look like a conglomeration of individual colors. 
 
@@ -494,14 +474,12 @@ The difference is also evident in the images labeled (a) and (b) in the first di
 Why is the jet colormap so much worse? The answer lies in how its color composition is perceived to the human eye.
 
 **Jet Colormap Perception**
-> **image — images/jet_perceptually_uniform.png**
-> :alt: Jet colormap is perceived as a piecewise linear function. 
-> :width:300
+
+![Jet colormap is perceived as a piecewise linear function.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_perceptually_uniform.png)
 
 **Viridis Colormap Perception**
-> **image — images/viridis_perceptually_uniform.png**
-> :alt: Viridis colormap is perceived as a straight line.
-> :width: 336
+
+![Viridis colormap is perceived as a straight line.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/viridis_perceptually_uniform.png)
 
 The jet colormap is largely misleading because it is not perceptually uniform. **Perceptually uniform colormaps** have the property that if the pixel data goes from 0.1 to 0.2, the perceptual change is the same as when the data goes from 0.8 to 0.9.
 
@@ -521,9 +499,7 @@ As always, the colormap we choose should reflect the information we want our vis
 
 In our earlier discussion of multi-dimensional encodings, we analyzed a scatter plot with four pseudo-dimensions: the two axes, area, and color. Were these appropriate to use? The following diagram analyzes how well the human eye can distinguish between these "markings".
 
-> **image — images/markings_viz.png**
-> :alt: Examples of markings.
-> :width: 400
+![Examples of markings.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/markings_viz.png)
 
 There are a few key takeaways from this diagram
 
@@ -537,21 +513,15 @@ Conditioning is the process of comparing data that belong to separate groups. We
 
 Consider an example where we want to analyze income earnings for males and females with varying levels of education. There are multiple ways to compare this data. 
 
-> **image — images/male_female_earnings_barplot.png**
-> :alt: Bar plot of earnings separated by gender.
-> :width: 360
+![Bar plot of earnings separated by gender.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/male_female_earnings_barplot.png)
 
-> **image — images/male_female_earnings_scatterplot.png**
-> :alt: Scatterplot of earnings separated by gender.
-> :width: 340
+![Scatterplot of earnings separated by gender.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/male_female_earnings_scatterplot.png)
 
 The barplot is an example of **juxtaposition**: placing multiple plots side by side, with the same scale. The scatter plot is an example of **superposition**: placing multiple density curves and scatter plots on top of each other. 
 
 Which is better depends on the problem at hand. Here, superposition makes the precise wage difference very clear from a quick glance. However, many sophisticated plots convey information that favors the use of juxtaposition. Below is one example.
 
-> **image — images/small_multiples.png**
-> :alt: Plot example with the geographic representation of the United States repeated multiple times.
-> :width: 600                             
+![Plot example with the geographic representation of the United States repeated multiple times.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/small_multiples.png)
 
 ### Harnessing Context
 
@@ -576,20 +546,14 @@ Captions should:
 
 After reviewing many good visualization practices, it is also helpful to examine examples of how improper use of visualization elements can negatively affect interpretation.
 
-> **image — images/bad_vis1.png**
-> :alt: Bad visualization showing candidates with party support.
-> :width: 600
+![Bad visualization showing candidates with party support.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/bad_vis1.png)
 
 In this example, color is used poorly, making it difficult to distinguish and compare the “Yes” category with the other "No" category. In addition, the category ordering is not clearly aligned, which makes it harder for viewers to quickly understand the results.
 
-> **image — images/bad_vis2.png**
-> :alt: Bad visualization number of month since the start of 2017 and the highway vehicle miles traveled for all systems.
-> :width: 600
+![Bad visualization number of month since the start of 2017 and the highway vehicle miles traveled for all systems.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/bad_vis2.png)
 
 In this example, “Months since the start of 2017” makes it difficult for readers to interpret the timeline. In addition, the scientific notation used on the y-axis is hard to read and may be confusing for a general audience.
 
-> **image — images/bad_vis3.png**
-> :alt: Bad visualization showing density of Mother's single years of age.
-> :width: 600
+![Bad visualization showing density of Mother's single years of age.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/bad_vis3.png)
 
 In this example, the data appear to be missing because the histogram bins are set inappropriately, creating the impression that values are missing when this is unlikely to be the case.

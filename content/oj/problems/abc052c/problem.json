@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given an integer N. Find the number of the positive divisors of N!, modulo $10^9+7$.\n\nConstraints\n\n* 1≤N≤10^3\n\nInput\n\nThe input is given from Standard Input in the following format:\n\n\nN\n\n\nOutput\n\nPrint the number of the positive divisors of N!, modulo $10^9+7$.\n\nExamples\n\nInput\n\n3\n\n\nOutput\n\n4\n\n\nInput\n\n6\n\n\nOutput\n\n30\n\n\nInput\n\n1000\n\n\nOutput\n\n972926972"
+  "tags": [
+    "number theory",
+    "math"
+  ],
+  "statementEn": "You are given an integer N. Find the number of the positive divisors of N!, modulo $10^9+7$.\n\nConstraints\n\n* 1≤N≤10^3\n\nInput\n\nThe input is given from Standard Input in the following format:\n\n\nN\n\n\nOutput\n\nPrint the number of the positive divisors of N!, modulo $10^9+7$.\n\nExamples\n\nInput\n\n3\n\n\nOutput\n\n4\n\n\nInput\n\n6\n\n\nOutput\n\n30\n\n\nInput\n\n1000\n\n\nOutput\n\n972926972",
+  "rating": 1200
 }

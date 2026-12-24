@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Joisino wants to evaluate the formula \"A op B\". Here, A and B are integers, and the binary operator op is either `+` or `-`. Your task is to evaluate the formula instead of her.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA op B\n\n### Output\n\nEvaluate the formula and print the result.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n$1 + 2$\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n$5 - 7$\n\nOutput:\n-2\n```\n\n### Note\n\n### Constraints\n\n* 1≦A,B≦10^9\n* op is either `+` or `-`.\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Joisino wants to evaluate the formula \"A op B\". Here, A and B are integers, and the binary operator op is either `+` or `-`. Your task is to evaluate the formula instead of her.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA op B\n\n### Output\n\nEvaluate the formula and print the result.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n$1 + 2$\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n$5 - 7$\n\nOutput:\n-2\n```\n\n### Note\n\n### Constraints\n\n* 1≦A,B≦10^9\n* op is either `+` or `-`.\n",
+  "rating": 600
 }

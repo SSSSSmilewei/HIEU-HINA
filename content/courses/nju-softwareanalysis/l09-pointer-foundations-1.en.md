@@ -54,7 +54,7 @@ Example: if $pt(x) = \{o_1, o_2\}$, $pt(o_1.f) = \{o_3\}$, $pt(o_2.f) = \{o_4\}$
 
 Write out the four rules side by side (consistent with the rule table in the official slides):
 
-| 类型 | 语句 | 规则 |
+| Kind | Statement | Rule |
 |---|---|---|
 | New | $i\colon\ x = new\ T()$ | $o_i \in pt(x)$ |
 | Assign | $x = y$ | $o_i \in pt(y) \Rightarrow o_i \in pt(x)$ |
@@ -93,7 +93,7 @@ Thus, “propagating points-to sets along the PFG” means repeatedly merging th
 For an assignment statement `x = y` (Assign), the Assign rule requires $pt(y) \subseteq pt(x)$: objects flow from $y$ to $x$. So the edge in the PFG is
 
 $$
-y \to x \qquad (\text{语句 } x = y)
+y \to x \qquad (\text{statement } x = y)
 $$
 
 Note the direction: **edges point from the rvalue to the lvalue**, exactly opposite to the direction of the assignment sign, and consistent with the direction of "object flow." On first encounter, it is easy to draw the direction backwards; the way to judge is simple—ask yourself "from which side to which side do objects flow," not "who assigns to whom." The official slide's rule table summarizes it as a "statement → PFG edge" lookup table:

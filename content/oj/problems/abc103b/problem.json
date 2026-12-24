@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given string S and T consisting of lowercase English letters.\n\nDetermine if S equals T after rotation.\n\nThat is, determine if S equals T after the following operation is performed some number of times:\n\nOperation: Let $S = S_1$ S_2 ... S_{|S|}. Change S to S_{|S|} S_1 S_2 ... S_{|S|-1}.\n\nHere, |X| denotes the length of the string X.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT\n\n### Output\n\nIf S equals T after rotation, print `Yes`; if it does not, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nkyoto\ntokyo\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nabc\narc\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\naaaaaaaaaaaaaaab\naaaaaaaaaaaaaaab\n\nOutput:\nYes\n```\n\n### Note\n\n### Constraints\n\n* $2 \\leq $|S| \\leq 100\n* |S| = |T|\n* S and T consist of lowercase English letters.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "You are given string S and T consisting of lowercase English letters.\n\nDetermine if S equals T after rotation.\n\nThat is, determine if S equals T after the following operation is performed some number of times:\n\nOperation: Let $S = S_1$ S_2 ... S_{|S|}. Change S to S_{|S|} S_1 S_2 ... S_{|S|-1}.\n\nHere, |X| denotes the length of the string X.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT\n\n### Output\n\nIf S equals T after rotation, print `Yes`; if it does not, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nkyoto\ntokyo\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nabc\narc\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\naaaaaaaaaaaaaaab\naaaaaaaaaaaaaaab\n\nOutput:\nYes\n```\n\n### Note\n\n### Constraints\n\n* $2 \\leq |S| \\leq 100$\n* |S| = |T|\n* S and T consist of lowercase English letters.\n",
+  "rating": 700
 }

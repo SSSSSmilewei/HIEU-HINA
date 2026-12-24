@@ -280,6 +280,9 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You have an integer variable x. Initially, $x=0$.\n\nSome person gave you a string S of length N, and using the string you performed the following operation N times. In the $i-th$ operation, you incremented the value of x by 1 if $S_i=$`I`, and decremented the value of x by 1 if $S_i=$`D`.\n\nFind the maximum value taken by x during the $operations (including$ before the first operation, and after the last $operation)$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\nS\n\n### Output\n\nPrint the maximum value taken by x during the operations.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\nIIDID\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n7\nDDIDDII\n\nOutput:\n0\n```\n\n### Note\n\n### Constraints\n\n* 1≤N≤100\n* |S|=N\n* No characters except `I` and `D` occur in S.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "You have an integer variable x. Initially, $x=0$.\n\nSome person gave you a string S of length N, and using the string you performed the following operation N times. In the $i-th$ operation, you incremented the value of x by 1 if $S_i=$`I`, and decremented the value of x by 1 if $S_i=$`D`.\n\nFind the maximum value taken by x during the $operations (including$ before the first operation, and after the last $operation)$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\nS\n\n### Output\n\nPrint the maximum value taken by x during the operations.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\nIIDID\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n7\nDDIDDII\n\nOutput:\n0\n```\n\n### Note\n\n### Constraints\n\n* 1≤N≤100\n* |S|=N\n* No characters except `I` and `D` occur in S.\n",
+  "rating": 700
 }

@@ -35,7 +35,7 @@ There are 3 official programming Assignments (kNN/linear classifiers, convolutio
 | Assignment 3: Self-attention | Assignment 3 | forward computation of scaled dot-product self-attention |
 
 - **Grading environment note (Important)**: The on-site sandbox is **pure Python 3.11 (no NumPy)**—unlike the NumPy vectorized implementations in the official notebooks, the data sizes in the on-site problems have been trimmed, requiring you to implement the same mathematics using **native lists and loops**. This is both for the sandbox environment and to force you to truly master the semantics of matrix operations (using NumPy in the official assignments is just calling a library). The problem statement provides the flattened input format for matrices.
-- Floating-point results are graded with a tolerance; each problem has three levels of hints; if you get stuck, use the AI Q&A and discuss with Dingzi.
+- Floating-point results are graded with a tolerance; each problem has three levels of hints; if you get stuck, use the AI Q&A and discuss with peers.
 - **For the complete official assignments** (including CIFAR-10 hands-on work, notebook interaction, and the final project), please use cs231n.github.io together with the assignment page of the official 2026 schedule; the course page on this site links to the official assignment URLs.
 
 ## Prerequisites and Tools

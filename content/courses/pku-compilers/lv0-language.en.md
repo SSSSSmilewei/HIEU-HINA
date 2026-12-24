@@ -12,7 +12,7 @@ Considering that most students are not familiar with these tools, we have create
 
 * **Make template:** Refer to [`sysy-make-template`](https://github.com/pku-minic/sysy-make-template); students developing a compiler in C/C++ can refer to it.
 * **CMake template:** Refer to [`sysy-cmake-template`](https://github.com/pku-minic/sysy-cmake-template); students developing a compiler in C/C++ can refer to it.
-* **Cargo template:** You do not need any template; you only need to execute `cargo new 项目名称` with the Rust toolchain installed, and then a directory named `项目名称` will appear in the current directory. You can just develop in this directory. Of course, to correspond with the Make/CMake templates, we still created a project called [`sysy-cargo-template`](https://github.com/pku-minic/sysy-cargo-template).
+* **Cargo template:** You do not need any template; you only need to execute `cargo new <project-name>` with the Rust toolchain installed, and then a directory named `<project-name>` will appear in the current directory. You can just develop in this directory. Of course, to correspond with the Make/CMake templates, we still created a project called [`sysy-cargo-template`](https://github.com/pku-minic/sysy-cargo-template).
 
 Be sure to read `README` in the template carefully. If you use the Make/CMake template, you should update the value of the `CPP_MODE` parameter in `Makefile`/`CMakeLists.txt` according to the language you choose (C/C++).
 

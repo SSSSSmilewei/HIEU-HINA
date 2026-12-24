@@ -27,7 +27,22 @@ The course has 5 units. Each unit is divided into parts (A, B, C), each part con
 3. **Do the practice problems**: the practice problems below the page are adapted from this session's notes and worked example; solving them correctly is recorded on your heatmap.
 4. For a second explanation, watch the "recitation video" (a teaching assistant working through a problem, in English).
 
-After each part, do the corresponding problem set. At the end of each unit, first watch the review session, then set aside a full block of time to take the exam, and finally grade yourself against the solutions.
+After each part, do the corresponding problem set. At the end of each unit, first watch the review session, then take the in-site timed exam in that unit's exam item.
+
+## In-Site Timed Assessments
+
+The course includes **5 built-in timed assessments** at the end of the 5 units (Exams 1–4 covering Units 1–4, plus the Final Exam covering the entire course), all adapted from official MIT 18.01SC exam problems with answers and step-by-step explanations:
+
+- **Exams 1–4**: 60 minutes each, covering differentiation, applications of differentiation, definite integrals, and integration techniques;
+- **Final Exam**: comprehensive 180-minute assessment covering the whole course; scoring 70% or higher earns the association's completion certificate.
+
+The timer starts when you begin and papers are graded immediately upon submission with per-question explanations; you may retake any exam, and your highest score counts.
+
+## If External Links or Videos Do Not Open
+
+- **All notes and examples live on-site**: All 101 sessions of notes, worked examples with solutions, practice problems, and all 5 timed assessments are hosted in full on this site in Chinese / English / Bilingual modes, so unreachable YouTube or MIT OCW links will not block your study.
+- **Video alternatives**: Official lecture clips and recitation videos are hosted on YouTube; if YouTube is unavailable on your network, you can search Bilibili for Chinese-subtitled MIT 18.01 recordings, or study directly from the complete bilingual notes and worked examples on-site.
+- **If MIT Mathlets fail to load**: Some examples link to external MIT Mathlets; if they load slowly or fail to open, the on-site worked example pages already contain the full derivations and conclusions so you can complete every exercise without them.
 
 ## Formulas
 

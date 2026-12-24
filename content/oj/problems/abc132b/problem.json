@@ -565,6 +565,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "We have a permutation $p = {p_1$,\\ p_2,\\ ...,\\ p_n} of {1,\\ 2,\\ ...,\\ n}.\n\nPrint the number of elements $p_i (1 < i < n) that$ satisfy the following condition:\n\n* p_i is the second smallest number among the three numbers $p_{i - 1}$, p_i, and $p_{i + 1}$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nn\np_1 p_2 ... p_n\n\n### Output\n\nPrint the number of elements $p_i (1 < i < n) that$ satisfy the condition.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n1 3 5 4 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n9\n9 6 3 2 5 8 7 4 1\n\nOutput:\n5\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $3 \\leq n \\leq 20$\n* p is a permutation of {1,\\ 2,\\ ...,\\ n}.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "We have a permutation $p = {p_1$,\\ p_2,\\ ...,\\ p_n} of {1,\\ 2,\\ ...,\\ n}.\n\nPrint the number of elements $p_i (1 < i < n) that$ satisfy the following condition:\n\n* p_i is the second smallest number among the three numbers $p_{i - 1}$, p_i, and $p_{i + 1}$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nn\np_1 p_2 ... p_n\n\n### Output\n\nPrint the number of elements $p_i (1 < i < n) that$ satisfy the condition.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n1 3 5 4 2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n9\n9 6 3 2 5 8 7 4 1\n\nOutput:\n5\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $3 \\leq n \\leq 20$\n* p is a permutation of {1,\\ 2,\\ ...,\\ n}.\n",
+  "rating": 600
 }

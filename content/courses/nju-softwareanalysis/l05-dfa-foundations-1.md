@@ -103,12 +103,12 @@ $$ h(L) \;=\; h(L_1) + h(L_2) + \cdots + h(L_n). $$
 读表要点：may 分析（RD、LV）合并用 $\cup$、从 $\bot = \emptyset$ 起步；must 分析（AE）合并用 $\cap$、从 $\top =$ 全集起步。表面看两者一个向上一个向下，下一节会说明 AE 换个对偶视角后，三个分析就共用同一副骨架：
 
 ```text
-初始化：所有结点的值 = 起点极值（may 用 ⊥，must 用 ⊤）
-重复：
-    对每个结点 n：
-        IN[n]  = 全部前驱的 OUT 按合并算子合并     // 后向分析改为对后继做
-        OUT[n] = f_n(IN[n])                       // 过本结点的传递函数
-直到：一整轮下来没有任何结点的 IN/OUT 发生变化
+Init: value of every node = starting extremum (⊥ for may, ⊤ for must)
+repeat:
+    for each node n:
+        IN[n]  = meet of OUT[p] over all preds p   // for backward, meet over succs
+        OUT[n] = f_n(IN[n])                        // apply transfer function of n
+until: no node's IN/OUT changes in a full pass
 ```
 
 模板对三个分析逐字成立，只是「合并算子」「传递函数」「极值」的填法不同。问题在于：这个循环凭什么会停？停下来时算出的又是什么？这需要单调性与不动点定理。

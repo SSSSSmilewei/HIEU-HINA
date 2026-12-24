@@ -61,6 +61,23 @@ BILI = "https://www.bilibili.com/video/BV1Ct421N7Ap/?p="
 YT = "https://youtu.be/"
 BOOK_URL = "https://learningds.org/"
 NOTES_URL = "https://ds100.org/course-notes/"
+RAW_NOTES_URL = "https://raw.githubusercontent.com/DS-100/course-notes/main/"
+RAW_BOOK_URL = "https://raw.githubusercontent.com/DS-100/textbook/master/"
+
+# 官方笔记/教材各条目在 GitHub 源仓库中的真实目录（用于稳定加载全部图表）
+NOTE_REPO_DIR = {
+    "lec01": "content/intro_lec", "lec02": "content/pandas_1", "lec03": "content/pandas_2",
+    "lec04": "content/pandas_3", "lec05": "content/eda", "lec06": "content/regex",
+    "lec07": "content/visualization_1", "lec08": "content/visualization_2", "lec09": "content/sampling",
+    "lec10": "content/modeling_slr", "lec11": "content/constant_model_loss_transformations",
+    "lec12": "content/ols", "lec13": "content/gradient_descent", "lec14": "content/feature_engineering",
+    "lec15": "content/case_study_HCE", "lec16": "content/cv_regularization", "lec17": "content/probability_1",
+    "lec18": "content/probability_2", "lec19": "content/inference_causality", "lec20": "content/sql_I",
+    "lec21": "content/sql_II", "lec22": "content/logistic_regression_1", "lec23": "content/logistic_regression_2",
+    "lec24": "content/_pca_1", "lec25": "content/_pca_2", "lec26": "content/clustering",
+    "decision-tree": "content/_decision_tree",
+    "appendix-prob": "content/ch/a01", "appendix-vector": "content/ch/a02",
+}
 
 # ---------------------------------------------------------------- 官方笔记本 → Markdown
 
@@ -121,26 +138,301 @@ def md_file_to_md(path):
 
 # ---- Jupyter Book / MyST 语法 → 站内可渲染、可翻译的 Markdown ----
 FRONT_RE = re.compile(r"\A---\n[\s\S]{0,400}?\n---\n?")
-DIRECTIVE_FENCE_RE = re.compile(r"```[ \t]*\{([A-Za-z]+)\}[ \t]*([^\n]*)\n([\s\S]*?)\n```")
-DIRECTIVE_COLON_RE = re.compile(r"^:::[ \t]*\{(\.[A-Za-z-]+|[A-Za-z]+)[^\n]*\}[ \t]*([^\n]*)\n([\s\S]*?)\n:::[ \t]*$", re.M)
 CALLOUT_RE = re.compile(r"\A\.callout-([a-z]+)")
 ROLE_RE = re.compile(r"\{(?:numref|ref|doc|eq|std|abbr|func)\}`([^`]+)`")
+MYST_OPEN_RE = re.compile(r"^([ \t]*)(`{3,}|:{3,})[ \t]*\{([^}]+)\}[ \t]*(.*)$")
+PLAIN_FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
 
 
-def _quote(name, title, body):
+def _parse_myst_options(body_lines):
+    """解析 MyST 指令体顶部的 YAML (--- ... ---) 或 :key: val 选项，返回 (opts, content_lines)。"""
+    opts = {}
+    i = 0
+    n = len(body_lines)
+    while i < n and not body_lines[i].strip():
+        i += 1
+    if i < n and body_lines[i].strip() == "---":
+        i += 1
+        while i < n and body_lines[i].strip() != "---":
+            m = re.match(r"^\s*([A-Za-z0-9_-]+)\s*:\s*(.*)$", body_lines[i])
+            if m:
+                opts[m.group(1).lower()] = m.group(2).strip().strip('"').strip("'")
+            i += 1
+        if i < n and body_lines[i].strip() == "---":
+            i += 1
+    else:
+        while i < n:
+            m = re.match(r"^\s*:([A-Za-z0-9_-]+):\s*(.*)$", body_lines[i])
+            if not m:
+                break
+            opts[m.group(1).lower()] = m.group(2).strip()
+            i += 1
+    return opts, body_lines[i:]
+
+
+def _render_directive(name_raw, title, body_lines):
+    name = name_raw.strip().split()[0]
+    opts, content_lines = _parse_myst_options(body_lines)
+    content = "\n".join(content_lines).strip()
+
+    if name in ("image", "figure"):
+        img_path = title.strip().strip('"').strip("'")
+        alt = (opts.get("alt") or os.path.basename(img_path)).replace("[", "(").replace("]", ")")
+        alt = re.sub(r"\s+", " ", alt).strip()
+        out = f"\n\n![{alt}]({img_path})\n\n"
+        if content:
+            cap = dest_myst(content).strip()
+            if cap:
+                out += f"*{cap}*\n\n"
+        return out
+
+    inner = dest_myst(content).strip() if content else ""
+    if name == "dropdown":
+        summary = title.strip() or "Click to expand"
+        return f"\n\n<details>\n<summary>{summary}</summary>\n\n{inner}\n\n</details>\n\n"
+
     m = CALLOUT_RE.match(name)
     if m:
         name = m.group(1).capitalize()
-    lines = ["> **%s%s**" % (name, (" — " + title.strip()) if title.strip() else "")]
-    for ln in body.splitlines():
+    header = "> **%s%s**" % (name, (" — " + title.strip()) if title.strip() else "")
+    lines = [header]
+    for ln in inner.splitlines():
         lines.append("> " + ln if ln.strip() else ">")
-    return "\n".join(lines)
+    return "\n\n" + "\n".join(lines) + "\n\n"
+
+
+def _expand_myst_blocks(md):
+    """按围栏字符（` 或 :）和长度栈式配对解析 MyST 指令，避免 4 反引号 {dropdown} 吞并正文。"""
+    lines = md.splitlines()
+    out = []
+    i = 0
+    n = len(lines)
+    in_plain_fence = False
+    pf_char = ""
+    pf_len = 0
+
+    while i < n:
+        ln = lines[i]
+        if in_plain_fence:
+            out.append(ln)
+            if re.match(rf"^[ \t]*{re.escape(pf_char)}{{{pf_len},}}[ \t]*$", ln):
+                in_plain_fence = False
+            i += 1
+            continue
+
+        m = MYST_OPEN_RE.match(ln)
+        if m:
+            fence = m.group(2)
+            fchar = fence[0]
+            flen = len(fence)
+            dname = m.group(3)
+            dtitle = m.group(4)
+            body = []
+            i += 1
+            # 栈：追踪内部嵌套代码围栏与同字符嵌套指令
+            inner_fence = None  # (char, len)
+            colon_depth = 0
+            while i < n:
+                cur = lines[i]
+                if inner_fence is not None:
+                    ic, il = inner_fence
+                    if re.match(rf"^[ \t]*{re.escape(ic)}{{{il},}}[ \t]*$", cur):
+                        inner_fence = None
+                    body.append(cur)
+                    i += 1
+                    continue
+
+                # 检查是否匹配当前指令的闭合围栏
+                if fchar == "`" and re.match(rf"^[ \t]*`{{{flen},}}[ \t]*$", cur):
+                    i += 1
+                    break
+                if fchar == ":" and re.match(rf"^[ \t]*:{{{flen},}}[ \t]*$", cur):
+                    if colon_depth == 0:
+                        i += 1
+                        break
+                    colon_depth -= 1
+                    body.append(cur)
+                    i += 1
+                    continue
+
+                # 检查内部嵌套的围栏代码块或指令
+                im = MYST_OPEN_RE.match(cur)
+                if im:
+                    if im.group(2)[0] == ":" and fchar == ":":
+                        colon_depth += 1
+                    elif im.group(2)[0] == "`":
+                        inner_fence = ("`", len(im.group(2)))
+                    body.append(cur)
+                    i += 1
+                    continue
+                pm = PLAIN_FENCE_RE.match(cur)
+                if pm:
+                    inner_fence = (pm.group(1)[0], len(pm.group(1)))
+                    body.append(cur)
+                    i += 1
+                    continue
+
+                body.append(cur)
+                i += 1
+
+            out.append(_render_directive(dname, dtitle, body))
+            continue
+
+        pm = PLAIN_FENCE_RE.match(ln)
+        if pm:
+            in_plain_fence = True
+            pf_char = pm.group(1)[0]
+            pf_len = len(pm.group(1))
+            out.append(ln)
+            i += 1
+            continue
+
+        out.append(ln)
+        i += 1
+
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+
+
+def normalize_math(md):
+    """在代码块外规范化 LaTeX：裸 align 包 $$ + aligned、行内 $$ 转 $、修相邻 $$、转义 \\#、修转义方括号。"""
+    lines = md.splitlines()
+    out = []
+    i = 0
+    n = len(lines)
+    in_fence = False
+    fchar = ""
+    flen = 0
+    in_math = False
+    math_quote_prefix = ""
+
+    def fix_inline_math(s):
+        tokens = []
+        def save_code(m):
+            tokens.append(m.group(0))
+            return f"\x00C{len(tokens)-1}\x00"
+        s = re.sub(r"``[^`]*``|`[^`\n]*`", save_code, s)
+
+        # lec07: 英文原文中的字面转义方括号 \[$1^{st}$ ...\] 会被 marked 误认作 \[...\] 块公式
+        s = re.sub(r"\\\[(\$[^\[\]\n]+)\\\]", r"[\1]", s)
+        # 去除不可见 U+2061 函数应用字符（KaTeX 无该字符字形度量）
+        s = s.replace("\u2061", "")
+        # 行内公式中的 \$ 会截断 markdown.ts 的 inlineMath 正则，改用 \text{\char36}
+        s = re.sub(r"\$([^$\n]*?)\\\$([^$\n]*?)\$", lambda m: f"${m.group(1)}\\text{{\\char36}}{m.group(2)}$", s)
+        # appendix-prob: \text{# of ...} 未转义 #
+        s = s.replace(r"\text{# ", r"\text{\# ")
+        # 相邻两个行内公式之间补空格，避免 $a$$b$ 粘连成 $$
+        s = re.sub(r"(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)", r"$\1$ $\2$", s)
+        s = re.sub(r"(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)", r"$\1$ $\2$", s)
+
+        # 行内 $$...$$（非独占行）转为 $...$
+        stripped = re.sub(r"^>\s*", "", s).strip()
+        is_standalone = (
+            stripped == "$$"
+            or (stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4 and stripped.count("$$") == 2)
+        )
+        if "$$" in s and not is_standalone:
+            s = re.sub(r"\$\$([^$\n]+?)\$\$", lambda m: f"${m.group(1).strip()}$", s)
+        elif is_standalone and stripped != "$$":
+            # 单行独占 $$...$$ 内修复 align / \#
+            s = s.replace(r"\begin{align}", r"\begin{aligned}").replace(r"\end{align}", r"\end{aligned}")
+            s = s.replace(r"\begin{align*}", r"\begin{aligned}").replace(r"\end{align*}", r"\end{aligned}")
+
+        return re.sub(r"\x00C(\d+)\x00", lambda m: tokens[int(m.group(1))], s)
+
+    while i < n:
+        ln = lines[i]
+        if not in_fence:
+            fm = re.match(r"^ {0,3}(`{3,}|~{3,})", ln)
+            if fm:
+                in_fence = True
+                fchar = fm.group(1)[0]
+                flen = len(fm.group(1))
+                out.append(ln)
+                i += 1
+                continue
+        else:
+            if re.match(rf"^ {{0,3}}{re.escape(fchar)}{{{flen},}}[ \t]*$", ln):
+                in_fence = False
+            out.append(ln)
+            i += 1
+            continue
+
+        # 剥离可选 blockquote 前缀以便识别裸 \begin{align} 和多行 $$
+        qm = re.match(r"^([ \t]*>[ \t]*)", ln)
+        qpref = qm.group(1) if qm else ""
+        rest = ln[len(qpref):]
+        rst = rest.strip()
+
+        if in_math:
+            line_fixed = rest.replace(r"\begin{align*}", r"\begin{aligned}").replace(r"\end{align*}", r"\end{aligned}")
+            line_fixed = line_fixed.replace(r"\begin{align}", r"\begin{aligned}").replace(r"\end{align}", r"\end{aligned}")
+            line_fixed = line_fixed.replace(r"\text{# ", r"\text{\# ")
+            line_fixed = line_fixed.replace(r"\\\\", r"\\")
+            if rst.endswith("$$"):
+                in_math = False
+                if rst != "$$":
+                    # 拆分结尾的 ...$$ 为两行，确保闭合 $$ 独占
+                    body_part = line_fixed.rstrip()[:-2].rstrip()
+                    out.append(qpref + body_part)
+                    out.append(qpref + "$$")
+                else:
+                    out.append(qpref + "$$")
+            else:
+                out.append(qpref + line_fixed)
+            i += 1
+            continue
+
+        # 多行 $$ 开始（独占 $$，或 $$ 开头但未在同行闭合）
+        if rst.startswith("$$") and not (rst.endswith("$$") and len(rst) > 4 and rst.count("$$") == 2):
+            if rst.count("$$") == 1:
+                in_math = True
+                math_quote_prefix = qpref
+                if not qpref and out and out[-1].strip():
+                    out.append("")
+                tail = rst[2:].strip()
+                out.append(qpref + "$$")
+                if tail:
+                    tail = tail.replace(r"\begin{align*}", r"\begin{aligned}").replace(r"\begin{align}", r"\begin{aligned}")
+                    tail = tail.replace(r"\text{# ", r"\text{\# ").replace("\u2061", "")
+                    out.append(qpref + tail)
+                i += 1
+                continue
+
+        # 裸 \begin{align} / \begin{align*}（不在 $$ 内）
+        bm = re.match(r"^\\begin\{(align\*?)\}", rst)
+        if bm:
+            env = bm.group(1)
+            end_tag = f"\\end{{{env}}}"
+            buf = [qpref + "$$"]
+            while i < n:
+                cln = lines[i]
+                cqm = re.match(r"^([ \t]*>[ \t]*)", cln)
+                cq = cqm.group(1) if cqm else qpref
+                crest = cln[len(cqm.group(1)):] if cqm else cln
+                cfix = crest.replace(f"\\begin{{{env}}}", r"\begin{aligned}").replace(end_tag, r"\end{aligned}")
+                cfix = cfix.replace(r"\text{# ", r"\text{\# ").replace(r"\\\\", r"\\")
+                buf.append(cq + cfix)
+                i += 1
+                if end_tag in crest:
+                    break
+            buf.append(qpref + "$$")
+            # 确保顶层裸 align 前后有空行（不破坏 blockquote）
+            if not qpref and out and out[-1].strip():
+                out.append("")
+            out.extend(buf)
+            if not qpref and i < n and lines[i].strip():
+                out.append("")
+            continue
+
+        out.append(fix_inline_math(ln))
+        i += 1
+
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)) + "\n"
 
 
 def dest_myst(md):
     md = FRONT_RE.sub("", md)
-    md = DIRECTIVE_FENCE_RE.sub(lambda m: _quote(m.group(1), m.group(2), m.group(3)), md)
-    md = DIRECTIVE_COLON_RE.sub(lambda m: _quote(m.group(1), m.group(2), m.group(3)), md)
+    md = _expand_myst_blocks(md)
     md = ROLE_RE.sub(r"\1", md)
     # Quarto 代码单元选项行（#| code-fold: true 等）：官方渲染时不可见，剥掉
     md = re.sub(r"(?m)^#\|[^\n]*\n", "", md)
@@ -148,18 +440,42 @@ def dest_myst(md):
 
 
 def rewrite_images(md, item_id):
-    """相对图片路径 → 官方站绝对地址（course-notes 按部署目录、教材按章节目录）。"""
-    if item_id in NOTE_URL:
-        base = NOTES_URL + os.path.dirname(NOTE_URL[item_id]) + "/"
+    """相对图片路径 → GitHub 官方源仓库原始地址（实测 305/305 均 HTTP 200）。"""
+    repo_dir = NOTE_REPO_DIR.get(item_id, "")
+    if item_id.startswith("appendix-"):
+        base = RAW_BOOK_URL + repo_dir + "/"
+    elif repo_dir:
+        base = RAW_NOTES_URL + repo_dir + "/"
     else:
-        base = BOOK_URL
-    return re.sub(r"(\]\()(?!https?://|#|/)([^)]+\.(?:png|gif|jpe?g|svg))", r"\1" + base + r"\2", md)
+        base = RAW_NOTES_URL
+
+    def norm_url(rel):
+        rel = rel.strip().strip('"').strip("'")
+        if re.match(r"^(?:https?://|#|/|data:)", rel, re.I):
+            return rel
+        full = os.path.normpath(os.path.join(repo_dir, rel)).replace("\\", "/")
+        prefix = RAW_BOOK_URL if item_id.startswith("appendix-") else RAW_NOTES_URL
+        return prefix + full
+
+    md = re.sub(
+        r"(!\[[^\]]*\]\()([^)\s]+(?:\.(?:png|gif|jpe?g|svg|webp)))(\))",
+        lambda m: m.group(1) + norm_url(m.group(2)) + m.group(3),
+        md,
+        flags=re.I,
+    )
+    md = re.sub(
+        r"""(<img\b[^>]*\bsrc\s*=\s*["'])([^"']+)(["'])""",
+        lambda m: m.group(1) + norm_url(m.group(2)) + m.group(3),
+        md,
+        flags=re.I,
+    )
+    return md
 
 
 def source_page(entry):
     """条目英文正文；note_kind: nb/nmd=官方课程笔记、booknb=教材笔记本。
-    官方笔记本里的 MyST 语法（front matter、{note} 指令、{numref} 角色）转换成
-    站内可渲染的形式，内容一字不改；相对图片路径改写为官方站绝对地址。"""
+    官方笔记本里的 MyST 语法（front matter、{dropdown}/{image}/{figure}/{note} 指令、{numref} 角色）
+    转换成站内可渲染的形式；相对图片路径改写为官方源仓库绝对地址；规范化 LaTeX 公式。"""
     kind, note = entry[3], entry[4]
     item_id = entry[0]
     if kind == "nb":
@@ -168,7 +484,7 @@ def source_page(entry):
         body = notebook_to_md(os.path.join(BOOK, note))
     else:
         body = md_file_to_md(os.path.join(NOTES, note))
-    return rewrite_images(dest_myst(body), item_id)
+    return normalize_math(rewrite_images(dest_myst(body), item_id))
 
 
 
@@ -793,6 +1109,8 @@ def build_course():
     mods["unit-6"] = []
     for no, entry in enumerate(LECTURES, 1):
         it = lecture_item(entry, no)
+        if entry[0] == "lec27":
+            it["optional"] = True
         uid = {"lec01": "unit-1", "lec02": "unit-2", "lec03": "unit-2", "lec04": "unit-2", "lec05": "unit-2",
                "lec06": "unit-2", "lec07": "unit-3", "lec08": "unit-3", "lec09": "unit-3",
                "lec10": "unit-4", "lec11": "unit-4", "lec12": "unit-4", "lec13": "unit-4", "lec14": "unit-4",
@@ -809,7 +1127,7 @@ def build_course():
     # 作业条目
     for hw_id, uid, title, periods in HOMEWORKS:
         mods[uid].append({
-            "id": hw_id, "kind": "homework", "title": title, "periods": periods,
+            "id": hw_id, "kind": "assignment", "title": title, "periods": periods,
             "pages": [{"id": hw_id, "title": title}],
             "videos": [], "links": [], "practice": [],
         })
@@ -833,11 +1151,11 @@ def build_course():
     course = {
         "format": "hiana-course@1",
         "slug": "data100",
-        "title": old.get("title", "UCB Data100: Principles and Techniques of Data Science"),
-        "titleEn": old.get("titleEn", "Principles and Techniques of Data Science"),
+        "title": "UCB Data 100：数据科学原理与技术（Principles and Techniques of Data Science）",
+        "titleEn": "UCB Data 100: Principles and Techniques of Data Science",
         "category": old.get("category", "数据科学"),
         "provider": old.get("provider", "UC Berkeley"),
-        "instructors": old.get("instructors", []),
+        "instructors": ["Narges Norouzi", "Josh Grossman"],
         "language": old.get("language", "Python"),
         "prerequisites": old.get("prerequisites", "Data8, CS61A，线性代数"),
         "difficulty": old.get("difficulty", 3),

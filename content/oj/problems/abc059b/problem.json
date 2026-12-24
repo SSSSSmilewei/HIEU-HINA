@@ -575,6 +575,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given two positive integers A and B. Compare the magnitudes of these numbers.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA\nB\n\n### Output\n\nPrint `GREATER` if $A>B$, `LESS` if $A<B$ and `EQUAL` if $A=B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n36\n24\n\nOutput:\nGREATER\n```\n\n**Example 2**\n\n```text\nInput:\n850\n3777\n\nOutput:\nLESS\n```\n\n**Example 3**\n\n```text\nInput:\n9720246\n22516266\n\nOutput:\nLESS\n```\n\n**Example 4**\n\n```text\nInput:\n123456789012345678901234567890\n234567890123456789012345678901\n\nOutput:\nLESS\n```\n\n### Note\n\n* 1 ≤ A, B ≤ 10^{100}\n* Neither A nor B begins with a `0`.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "You are given two positive integers A and B. Compare the magnitudes of these numbers.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA\nB\n\n### Output\n\nPrint `GREATER` if $A>B$, `LESS` if $A<B$ and `EQUAL` if $A=B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n36\n24\n\nOutput:\nGREATER\n```\n\n**Example 2**\n\n```text\nInput:\n850\n3777\n\nOutput:\nLESS\n```\n\n**Example 3**\n\n```text\nInput:\n9720246\n22516266\n\nOutput:\nLESS\n```\n\n**Example 4**\n\n```text\nInput:\n123456789012345678901234567890\n234567890123456789012345678901\n\nOutput:\nLESS\n```\n\n### Note\n\n* 1 ≤ A, B ≤ 10^{100}\n* Neither A nor B begins with a `0`.\n",
+  "rating": 800
 }

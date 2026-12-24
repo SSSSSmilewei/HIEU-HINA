@@ -75,6 +75,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "On the Planet AtCoder, there are four types of bases: `A`, `C`, `G` and `T`. `A` bonds with `T`, and `C` bonds with `G`.\n\nYou are given a letter b as input, which is `A`, `C`, `G` or `T`. Write a program that prints the letter representing the base that bonds with the base b.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nb\n\n### Output\n\nPrint the letter representing the base that bonds with the base b.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nA\n\nOutput:\nT\n```\n\n**Example 2**\n\n```text\nInput:\nG\n\nOutput:\nC\n```\n\n### Note\n\n## Constraints\n\n* b is one of the letters `A`, `C`, `G` and `T`.\n"
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "On the Planet AtCoder, there are four types of bases: `A`, `C`, `G` and `T`. `A` bonds with `T`, and `C` bonds with `G`.\n\nYou are given a letter b as input, which is `A`, `C`, `G` or `T`. Write a program that prints the letter representing the base that bonds with the base b.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nb\n\n### Output\n\nPrint the letter representing the base that bonds with the base b.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nA\n\nOutput:\nT\n```\n\n**Example 2**\n\n```text\nInput:\nG\n\nOutput:\nC\n```\n\n### Note\n\n## Constraints\n\n* b is one of the letters `A`, `C`, `G` and `T`.\n",
+  "rating": 500
 }

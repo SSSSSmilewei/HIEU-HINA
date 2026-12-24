@@ -275,7 +275,7 @@ LVal ::= IDENT {"[" Exp "]"};
 ```
 
 1. `LVal` represents an expression with an lvalue, which can be a variable or an array element.
-2. When `LVal` represents an array, the number of square brackets must be the same as the number of dimensions of the array variable (i.e., locate to an element). If the array represented by `LVal` participates in a function call as an array argument, the number of square brackets for the array may not be the same as the number of dimensions (see [Function Parameters and Arguments](https://pku-minic.github.io/online-doc/#/misc-app-ref/sysy-spec?id=函数形参与实参)).
+2. When `LVal` represents an array, the number of square brackets must be the same as the number of dimensions of the array variable (i.e., locate to an element). If the array represented by `LVal` participates in a function call as an array argument, the number of square brackets for the array may not be the same as the number of dimensions (see [Function Parameters and Arguments](https://pku-minic.github.io/online-doc/#/misc-app-ref/sysy-spec?id=%E5%87%BD%E6%95%B0%E5%BD%A2%E5%8F%82%E4%B8%8E%E5%AE%9E%E5%8F%82)).
 3. When `LVal` represents a single variable, the following square brackets must not appear.
 
 ### Expressions

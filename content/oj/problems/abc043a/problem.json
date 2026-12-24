@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There are N children in AtCoder Kindergarten. Mr. Evi will arrange the children in a line, then give 1 candy to the first child in the line, 2 candies to the second child, ..., N candies to the $N-th$ child. How many candies will be necessary in total?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the necessary number of candies in total.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n10\n\nOutput:\n55\n```\n\n**Example 3**\n\n```text\nInput:\n1\n\nOutput:\n1\n```\n\n### Note\n\n## Constraints\n\n* 1≦N≦100\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "There are N children in AtCoder Kindergarten. Mr. Evi will arrange the children in a line, then give 1 candy to the first child in the line, 2 candies to the second child, ..., N candies to the $N-th$ child. How many candies will be necessary in total?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the necessary number of candies in total.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n10\n\nOutput:\n55\n```\n\n**Example 3**\n\n```text\nInput:\n1\n\nOutput:\n1\n```\n\n### Note\n\n## Constraints\n\n* 1≦N≦100\n",
+  "rating": 600
 }

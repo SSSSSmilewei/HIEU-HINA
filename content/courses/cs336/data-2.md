@@ -8,25 +8,17 @@
 
 Gopher 与 C4 的经典做法是一组启发式规则，逐条统计文档「像不像正经文章」：词数要落在合理区间（Gopher 要求 50 到 10 万词，太短是碎片、太长是机器生成的垃圾页）；平均词长要在 3–10 字符之间（过短是停用词堆砌，过长是关键词堆砌）；符号占比要低、重复行占比要小；C4 还要求含常见停用词、句子不以省略号结尾。规则便宜、可解释、可离线重放，是数据管线的标准起点。
 
-```python
-# Gopher-style heuristic quality filter (illustrative thresholds)
-def passes_quality(doc: str) -> bool:
-    words = doc.split()
-    if not 50 <= len(words) <= 100_000:      # word count in a sane band
-        return False
-    mean_len = sum(len(w) for w in words) / len(words)
-    if not 3 <= mean_len <= 10:              # average word length
-        return False
-    lines = [l for l in doc.split("\n") if l.strip()]
-    if len(set(lines)) / max(len(lines), 1) < 0.7:   # at most 30% duplicate lines
-        return False
-    return True
-
-doc_ok = " ".join("the quick brown fox jumps over the lazy dog" for _ in range(8))
-print(passes_quality(doc_ok), passes_quality("lo rem lo rem lo rem " * 50))
+```text
+# conceptual rule table for Gopher-style quality filtering
+check_document(doc):
+    words <- split(doc)
+    require  w_min <= len(words) <= w_max          # e.g. 50 .. 100,000 words
+    require  l_min <= mean_char_len(words) <= l_max # e.g. 3 .. 10 chars/word
+    require  alphabetic_word_ratio(words) >= alpha
+    require  unique_line_ratio(doc)       >= 0.70   # cap duplicate boilerplate lines
 ```
 
-这段脚手架代码对正常句子输出 True、对音节串输出 False，两个判断只花几条统计。另一路是困惑度过滤：在维基百科上训一个便宜的 5-gram 语言模型（KenLM），给每篇文档打分，只保留困惑度落在合理区间的文档——太高的像乱码，太低的像模板页。RefinedWeb 与 CCNet 都用了这类打分，它更能识别「词都对但不成句」的页面，代价是多训一个小模型。
+这套启发式规则对正常散文放行、对重复音节或关键词堆砌直接拒收，只花几条线性计数。另一路是困惑度过滤：在维基百科上训一个便宜的 5-gram 语言模型（KenLM），给每篇文档打分，只保留困惑度落在合理区间的文档——太高的像乱码，太低的像模板页。RefinedWeb 与 CCNet 都用了这类打分，它更能识别「词都对但不成句」的页面，代价是多训一个小模型。
 
 ### 去重：先精确，后近似
 
@@ -34,23 +26,20 @@ print(passes_quality(doc_ok), passes_quality("lo rem lo rem lo rem " * 50))
 
 近似去重的主角是 MinHash。把文档切成带重叠的 k-词片段（shingle），文档就成了集合，两篇文档的相似度用 Jaccard 系数衡量：交集除以并集。两两比对是平方级的，MinHash 改为给每篇文档算「签名」：取若干个随机哈希函数，每个函数对文档所有片段的哈希值取最小。两篇文档签名中相同分量的比例，正是其 Jaccard 相似度的无偏估计——「最小值落进交集」的概率正比于交集占比。
 
-```python
-# MinHash in miniature: estimate Jaccard similarity from 3 hash functions
-d1 = set(zip(s := "the quick brown fox jumps over the lazy dog".split(), s[1:]))
-d2 = set(zip(t := "the quick brown fox leaps over the lazy dog".split(), t[1:]))
+```text
+# conceptual steps for MinHash signature and Jaccard estimation
+doc_A = {2-word shingles of "the quick brown fox jumps over the lazy dog"}   # 8 shingles
+doc_B = {2-word shingles of "the quick brown fox leaps over the lazy dog"}   # 8 shingles
+# |doc_A & doc_B| = 6, |doc_A | doc_B| = 10  ->  true Jaccard = 6 / 10 = 0.60
 
-def h(shingle, a):
-    x = sum((a ** i) * ord(c) for i, c in enumerate(" ".join(shingle)))
-    return x % 10007                                   # deterministic "hash"
+for each hash function h_i (i = 1..k):
+    sig_A[i] <- min_{s in doc_A} h_i(s)
+    sig_B[i] <- min_{s in doc_B} h_i(s)
 
-sig = lambda d: [min(h(s, a) for s in d) for a in (1, 2, 3)]   # 3-component signature
-s1, s2 = sig(d1), sig(d2)
-match = sum(x == y for x, y in zip(s1, s2))
-print("signatures:", s1, s2)
-print("estimate =", match / 3, " true Jaccard =", len(d1 & d2) / len(d1 | d2))
+jaccard_est <- fraction of indices i where sig_A[i] == sig_B[i]
 ```
 
-实跑这段脚本：两句话只差一个动词（jumps 换成 leaps），8 个词对片段交 6 并 10，真实 Jaccard 是 0.6；3 个哈希的签名是 [794, 891, 293] 与 [794, 813, 293]，3 个分量中 2 个相同，估计值 0.67——签名相同的比例确实落在相似度附近，只是 3 个哈希太粗，生产管线动辄几百上千个。
+以这两句只差一个动词（`jumps` 换成 `leaps`）的短句为例：8 个双词片段交 6 并 10，真实 Jaccard 相似度是 `0.60`；取 $k$ 个独立哈希函数算最小哈希签名，签名一致的分量比例就是 Jaccard 相似度的无偏估计——生产管线通常取几百个哈希函数以压低估计方差。
 
 $$
 \Pr[\text{candidate} \mid \text{similarity } s] = 1 - \left(1 - s^{r}\right)^{b}

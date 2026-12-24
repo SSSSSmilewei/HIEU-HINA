@@ -5,7 +5,7 @@
 > - 解析并创建正则表达式，并参考表格
 > - 使用词汇（闭包、元字符、组等）描述正则表达式元字符
 
-## Why Work with Text?
+## 为什么需要处理文本数据？
 
 在本笔记中，我们将讨论操作文本所需的工具：Python 字符串操作和正则表达式。
 
@@ -17,7 +17,7 @@
 2. 将信息提取到新特征中。
     - 例如，我们可以从文本中提取日期和时间特征。
 
-## Python String Methods
+## Python 字符串方法
 
 首先，我们将介绍一些用于字符串操作的方法。以下表格包含了 Python 和 `polars` 支持的多种字符串操作。Python 函数作用于单个字符串，而 `polars` 中的等效函数是**矢量化**的——它们作用于字符串数据 `Series`。
 
@@ -33,23 +33,24 @@
 
 我们在下面关于规范化一节中将讨论 Python 字符串函数与 Polars `.str` 方法之间的差异。
 
-### Canonicalization
+### 规范化（Canonicalization）
 
 假设我们要合并给定的表格。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 import polars as pl
 
 with open('data/county_and_state.csv') as f:
     county_and_state = pl.read_csv(f)
-
+    
 with open('data/county_and_population.csv') as f:
     county_and_pop = pl.read_csv(f)
-
 ```
-````
+
+</details>
 
 ```python
 import polars as pl
@@ -89,7 +90,7 @@ shape: (4, 2)
 
 我们可以将这些列转换为一种标准、规范的形式以合并两个表吗？
 
-#### Canonicalization with Python String Manipulation
+#### 使用 Python 字符串操作进行规范化
 
 以下函数使用Python字符串操作将单个县名转换为规范形式。它通过消除空格、标点符号和不必要文本来实现。
 
@@ -112,7 +113,7 @@ canonicalize_county("St. John the Baptist")
 'stjohnthebaptist'
 ```
 
-#### Canonicalization with Polars Series Methods
+#### 使用 Polars Series 方法进行规范化
 
 或者，我们可以使用 Polars `.str` 方法来创建这个标准化列。这些操作是向量化，所以它们可以应用于整个 `Series` 而无需手动遍历单个字符串。为此，我们在调用诸如 `.to_lowercase()` 和 `.replace()` 这样的字符串方法之前访问 `Series` 的 `.str` 命名空间。Polars 字符串方法名称与 Python 内置字符串方法类似，但并不总是完全相同。
 
@@ -166,7 +167,7 @@ shape: (4, 3)
 └────────────────────────────┴───────┴─────────────────────┘
 ```
 
-### Extraction
+### 提取
 
 提取探讨了从文本数据中获取有用信息的方法。这在接下来的几周将要学习的模型构建中尤为重要。
 
@@ -211,7 +212,7 @@ day, month, year, hour, minute, seconds, time_zone
 
 在下一节中，我们将介绍正则表达式——一个解决问题 2 的工具。
 
-## RegEx Basics
+## 正则表达式基础
 
 一个**正则表达式（"RegEx"）**是一个字符序列，用于指定搜索模式。它们被编写用于从文本中提取特定信息。正则表达式本质上是嵌入在 Python 中的较小编程语言的一部分，通过 `re` 模块提供。因此，它们具有独立的语法和各种功能的方法。
 
@@ -229,7 +230,7 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 '[0-9]{3}-[0-9]{2}-[0-9]{4}'
 ```
 
-<!-- The goal of today is NOT to memorize regex. At a high level, we want you to:
+<!-- 今天的目标不是死记硬背正则表达式。从宏观上讲，我们希望你能够：
 
 1. 了解正则表达式的能力
 2. 解析和创建正则表达式，参考表格 -->
@@ -240,7 +241,7 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 - [Regex101.com](https://regex101.com/)
     - 务必在左侧类别中检查 Python。
 
-### Basic RegEx Syntax
+### 基本正则表达式语法
 
 正则表达式有四个基本操作。
 
@@ -253,31 +254,28 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 
 注意这些元字符操作的优先级顺序。这些**元字符**不是字面字符，而是操纵相邻字符。`()`优先级最高，接着是`*`，最后是`|`。这使我们能够区分`AB*`和`(AB)*`这样的不同正则表达式。前者读取为“`A`后跟零个或多个`B`”，而后者指定“零个或多个`AB`的副本”。
 
-#### Examples
+#### 示例
 
 **问题1**：给出匹配`moon`、`moooon`等的正则表达式。您的表达式应匹配任何偶数个`o`（不包括零，即不要匹配`mn`）。
 
-> **note — Answer 1**
-> :class: dropdown
+> **note — 答案 1**
 > `moo(oo)*n`
 >
-> - 在捕获组之前硬编码 `oo`，确保 `mn` 不会被匹配。
-> - 捕获组 `(oo)*` 确保 `o` 的数量是偶数。
+> - 在捕获组之前硬编码 `oo` 可以确保不会匹配到 `mn`。
+> - 捕获组 `(oo)*` 确保 `o` 的数量为偶数。
 
 **Question 2**: 只使用基本操作，制定一个正则表达式匹配 `muun`、`muuuun`、`moon`、`moooon` 等。你的表达式应匹配任意偶数个 `u` 或 `o`（除了零，即不要匹配 `mn`）。
 
-> **note — Answer 2**
-> :class: dropdown
->
+> **note — 答案 2**
 > `m(uu(uu)*|oo(oo)*)n`
 >
-> - 开头的 `m` 和结尾的 `n` 可确保仅匹配以 `m` 开头并以 `n` 结尾的字符串。
-> - 注意外捕获组如何包围 `|`。
->     - 考虑正则表达式 `m(uu(uu)*)|(oo(oo)*)n`。这会错误匹配 `muu` 和 `oooon`。
->         - 每个 OR 子句都是 `|` 左侧和右侧的一切。此错误解法仅匹配字符串的一部分，并忽略了开头的 `m` 或结尾的 `n`。
->         - 必须有一组括号包围 `|`。这样，每个 OR 子句都是括号内的 `|` 左侧和右侧的一切。这样可确保同时匹配开头的 `m` *和* 结尾的 `n`。
+> - 开头的 `m` 和结尾的 `n` 确保只匹配以 `m` 开头且以 `n` 结尾的字符串。
+> - 注意外层捕获组是如何包住 `|` 的。
+>     - 考虑正则表达式 `m(uu(uu)*)|(oo(oo)*)n`。它会错误地匹配 `muu` 和 `oooon`。
+>         - 每个“或（OR）”子句分别是 `|` 左侧和右侧的全部内容。这个错误写法只匹配字符串的一半，从而忽略了开头的 `m` 或结尾的 `n`。
+>         - 必须用一对圆括号把 `|` 括起来。这样一来，每个“或”子句就只是该分组**内部** `|` 左侧和右侧的内容，从而确保开头的 `m` *和*结尾的 `n` 都能被匹配到。
 
-## RegEx Expanded
+## 正则表达式进阶
 
 下面提供了更复杂的正则表达式函数。
 
@@ -298,7 +296,7 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 4. `[A-Za-z]`：任何大写或小写字母
 5. `[A-Za-z0-9]`：任何大写或小写字母或单个数字
 
-#### Examples
+#### 示例
 
 让我们分析几个复杂的正则表达式示例。
 
@@ -317,9 +315,9 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 3. 匹配所有字符为字母的包含 `com` 或 `edu` 域名的任何电子邮件。
     - 域名之前必须至少有一个 `.`。在任何元字符（如 `.`）之前包含反斜杠 `\`，会告诉 RegEx 精确匹配该字符。
 
-## Convenient RegEx
+## 便捷的正则表达式写法
 
-这里有几个更方便的正则表达式。 
+这里有几个更方便的正则表达式。
 
 | 操作 | 语法示例 | 匹配 | 不匹配 |
 | :--- | :--- | :--- | :--- |
@@ -330,13 +328,13 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 | `end of string`: `$` | `ark$` | `dark`<br />`ark o ark` | `ark two` |
 | `lazy version of zero or more`: `*?` | `5.*?5` | `5005`<br />`55` | `5005005` |
 
-### Greediness
+### 贪婪性
 
 为了充分理解表中的最后一个操作，我们必须讨论贪婪性。RegEx 是贪婪的——它将在字符串中查找最长的可能匹配。默认情况下，RegEx 量词（如 `*`、`+` 和 `{}`）是贪婪的。这意味着它们将在字符串中查找最长的可能匹配，使得模式的其余部分仍然可以匹配。在量词可以“缩短重复”的任何地方，贪婪性变得相关。
 
 为了举例说明这一点，请考虑模式 `<div>.*</div>`。在下面的句子中，我们希望两个加粗的部分分别被匹配：
 
-"This is a **\<div>example\</div>** of greediness **\<div>in\</div>** regular expressions."
+"这是一个 **\<div>example\</div>** 关于贪婪性的 **\<div>in\</div>** 正则表达式示例。"
 
 然而，实际上，RegEx 捕获了句子的更多内容。RegEx 处理给定该模式的文本的方式如下：
 
@@ -348,11 +346,11 @@ r"[0-9]{3}-[0-9]{2}-[0-9]{4}" # Regular Expression Syntax
 
 结果将是所有从最左边的 \<div> 到最右边的 \</div>（包括两者）的字符：
 
-"This is a **\<div>example\</div> of greediness \<div>in\</div>** regular expressions."
+"这是一个 **\<div>example\</div> 关于贪婪性的 \<div>in\</div>** 正则表达式示例。"
 
 我们可以在量词后面加上 ?，把模式改成非贪婪的，也就是 `<div>.*?</div>`。类似地，`+?` 是 `+` 的非贪婪版本。这里的 `?` 修饰的是量词本身，这是 `?` 不同于「零个或一个」量词的另一种用法。更多内容可阅读[文档](https://docs.python.org/3/howto/regex.html#greedy-versus-non-greedy)。如果仍然觉得困惑，[Regex 101](https://regex101.com/) 是试验不同字符串、观察模式行为的好工具。
 
-### Examples
+### 示例
 
 让我们回顾一下从给定的 `.txt` 文件中提取日期/时间数据的早期问题。数据长这样。
 
@@ -366,25 +364,23 @@ log_lines[0]
 
 **问题**：给出一个正则表达式，该表达式匹配并包括括号内的所有内容——即日期、月份、年份、小时、分钟、秒和时区。
 
-> **注意——答案**
-> :class: dropdown
->
+> **note — 答案**
 > `\[.*\]`
 >
-> - 注意匹配字面量 `[` 和 `]` 是必要的。因此，在 `[` 和 `]` 之前都需要转义字符 `\` ——否则这些元字符会匹配字符类。
-> - 我们需要匹配 `[` 和 `]` 之间的特定格式。对于这个示例，`.*` 就足够了。
+> - 注意我们需要匹配字面意义上的 `[` 和 `]`。因此，`[` 和 `]` 前面都必须加上转义字符 `\`——否则这两个元字符会被解析为字符类。
+> - 我们需要匹配 `[` 和 `]` 之间的特定格式。在这个例子中，`.*` 就足够了。
 >
-> **备选方案**：`\[\d+/\w+/\d+:\d+:\d+:\d+\s-\d+\]`
+> **替代方案**：`\[\d+/\w+/\d+:\d+:\d+:\d+\s-\d+\]`
 >
-> - 这个方案更安全。
->     - 假设 `[` 和 `]` 之间的数据是垃圾数据——`.*` 仍然会匹配它。
->     - 备选方案只会匹配遵循预期一般结构的数据。
+> - 这个方案要安全得多。
+>     - 试想如果 `[` 和 `]` 之间是杂乱无章的垃圾数据，`.*` 依然会将其匹配。
+>     - 而替代方案只会匹配符合预期整体结构的数据。
 
-## Regex in Python and Polars (RegEx Groups)
+## Python 与 Polars 中的正则表达式（正则分组）
 
-### Canonicalization
+### 规范化
 
-#### Canonicalization with RegEx
+#### 使用正则表达式进行规范化
 
 在本笔记中，我们之前研究了使用 `python` 字符串操作和 `polars` `Series` 方法进行标准化的过程。然而，我们提到这种方法存在一个主要缺陷：我们的代码不必要地冗长。借助我们对正则表达式的知识，让我们来修复这个问题。
 
@@ -416,7 +412,7 @@ re.sub(pattern, '', text)
 
 换句话说，不要忘记用`r`标记你的RegEx。
 
-#### Canonicalization with `polars`
+#### 使用 `polars` 进行规范化
 
 我们还可以将正则表达式与`polars` `Series`方法一起使用。这使我们能够对整个数据列进行操作，而不是单个值。代码很简单：<br /> `ser.str.replace_all(pattern, repl)`。
 
@@ -461,9 +457,9 @@ Series: 'HTML' [str]
 ]
 ```
 
-### Extraction
+### 提取
 
-#### Extraction with RegEx
+#### 使用正则表达式进行提取
 
 就像规范化和标记化一样，`re` 模块提供了从字符串中提取相关文本的能力：<br /> `re.findall(pattern, text)`。此函数返回对 `pattern` 的所有匹配项。
 
@@ -479,7 +475,7 @@ re.findall(pattern, text)
 ['123-45-6789', '321-45-6789']
 ```
 
-#### Extraction with `polars`
+#### 使用 `polars` 进行提取
 
 `polars` 提供对数据 `Series` 使用 `ser.str.extract_all(pattern)` 进行提取功能。
 
@@ -553,13 +549,13 @@ shape: (4, 3)
 └──────┴──────┴──────┘
 ```
 
-### Regular Expression Capture Groups
+### 正则表达式捕获组
 
-之前我们使用括号 `(` `)` 来指定正则表达式中的最高运算顺序。然而，它们还有另一个含义；括号通常用于表示 **捕获组**。捕获组本质上是一组较小的正则表达式，用于匹配文本数据中的多个子字符串。 
+之前我们使用括号 `(` `)` 来指定正则表达式中的最高运算顺序。然而，它们还有另一个含义；括号通常用于表示 **捕获组**。捕获组本质上是一组较小的正则表达式，用于匹配文本数据中的多个子字符串。
 
 让我们来看一个例子。
 
-#### Example 1
+#### 示例 1
 
 ```python
 text = "Observations: 03:04:53 - Horse awakens. \
@@ -590,7 +586,7 @@ re.findall(pattern_2, text)
 [('03', '04', '53'), ('03', '05', '14')]
 ```
 
-#### Example 2
+#### 示例 2
 
 借助捕获组的概念，说服自己以下正则表达式是如何工作的。
 
@@ -613,7 +609,7 @@ print(day, month, year, hour, minute, second, time_zone)
 26 Jan 2014 10 47 58 -0800
 ```
 
-## String Function Summary
+## 字符串函数总结
 
 | 基础 Python | `re` | Polars `.str` |
 |:---|:---|:---|
@@ -627,7 +623,7 @@ print(day, month, year, hour, minute, second, time_zone)
 | `len(s)` | | `ser.str.len_chars()` |
 | `s.strip()` | | `ser.str.strip_chars()` |
 
-## Limitations of Regular Expressions
+## 正则表达式的局限性
 
 今天，我们探索了正则表达式在文本数据数据整理中的能力。然而，需要警惕一些事情。
 

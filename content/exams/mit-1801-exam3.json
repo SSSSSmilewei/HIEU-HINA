@@ -48,12 +48,12 @@
           "type": "choice",
           "prompt": "**垫圈法**（对 $x$ 积分）的正确积分是？",
           "choices": [
-            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl(3^2 - (1 + e^x)^2\\bigr)dx$",
-            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl((1 + e^x)^2 - 3^2\\bigr)dx$",
+            "$\\displaystyle\\int_1^2 \\pi\\bigl(3^2 - (1 + e^x)^2\\bigr)dy$",
             "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl(2^2 - e^{2x}\\bigr)dx$",
-            "$\\displaystyle\\int_1^2 \\pi\\bigl(3^2 - (1 + e^x)^2\\bigr)dy$"
+            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl(3^2 - (1 + e^x)^2\\bigr)dx$",
+            "$\\displaystyle\\int_0^{\\ln 2} \\pi\\bigl((1 + e^x)^2 - 3^2\\bigr)dx$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 2,
           "explain": "外半径 $2 - (-1) = 3$，内半径 $e^x - (-1) = 1 + e^x$，$x$ 从 0 到 $\\ln 2$。"
         },
@@ -62,12 +62,12 @@
           "type": "choice",
           "prompt": "**柱壳法**（对 $y$ 积分）的正确积分是？",
           "choices": [
+            "$\\displaystyle\\int_0^2 2\\pi(y + 1)\\ln y\\,dy$",
             "$\\displaystyle\\int_1^2 2\\pi(y + 1)\\ln y\\,dy$",
-            "$\\displaystyle\\int_0^{\\ln 2} 2\\pi(y + 1)\\ln y\\,dx$",
             "$\\displaystyle\\int_1^2 2\\pi y \\cdot e^y\\,dy$",
-            "$\\displaystyle\\int_0^2 2\\pi(y + 1)\\ln y\\,dy$"
+            "$\\displaystyle\\int_0^{\\ln 2} 2\\pi(y + 1)\\ln y\\,dx$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 2,
           "explain": "柱壳周长 $2\\pi(y + 1)$（到 $y = -1$ 的距离），柱壳长 $x = \\ln y$，$y$ 从 1 到 2。"
         }
@@ -117,12 +117,12 @@
           "type": "choice",
           "prompt": "这个直角三角形的形心坐标是？",
           "choices": [
-            "$\\left(\\dfrac{r}{3}, \\dfrac{h}{3}\\right)$",
-            "$\\left(\\dfrac{h}{3}, \\dfrac{r}{3}\\right)$",
             "$\\left(\\dfrac{r}{2}, \\dfrac{h}{2}\\right)$",
-            "$\\left(\\dfrac{r}{3}, \\dfrac{h}{2}\\right)$"
+            "$\\left(\\dfrac{r}{3}, \\dfrac{h}{2}\\right)$",
+            "$\\left(\\dfrac{r}{3}, \\dfrac{h}{3}\\right)$",
+            "$\\left(\\dfrac{h}{3}, \\dfrac{r}{3}\\right)$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 3,
           "explain": "斜边为 $y = h - \\dfrac{h}{r}x$；加权平均 $\\bar x = \\dfrac{\\int_0^r x f(x)\\,dx}{\\frac12 rh} = \\dfrac{r}{3}$，同理 $\\bar y = \\dfrac{h}{3}$。"
         },
@@ -131,12 +131,12 @@
           "type": "choice",
           "prompt": "由帕普斯定理，圆锥的体积等于？",
           "choices": [
-            "$\\dfrac{\\pi r^2 h}{3}$",
             "$\\dfrac{\\pi r^2 h}{2}$",
+            "$\\dfrac{\\pi r^2 h}{3}$",
             "$\\pi r^2 h$",
             "$\\dfrac{2\\pi r^2 h}{3}$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 3,
           "explain": "三角形绕 $y$ 轴旋转：面积 $\\dfrac12 rh$ 乘以形心走过的路程 $2\\pi \\cdot \\dfrac{r}{3}$。"
         }
@@ -152,9 +152,9 @@
           "prompt": "$S_{2n}$ 用 $T_n$ 和 $M_n$ 表示是？",
           "choices": [
             "$S_{2n} = \\dfrac13T_n + \\dfrac23M_n$",
-            "$S_{2n} = \\dfrac23T_n + \\dfrac13M_n$",
+            "$S_{2n} = \\dfrac14T_n + \\dfrac34M_n$",
             "$S_{2n} = \\dfrac12T_n + \\dfrac12M_n$",
-            "$S_{2n} = \\dfrac14T_n + \\dfrac34M_n$"
+            "$S_{2n} = \\dfrac23T_n + \\dfrac13M_n$"
           ],
           "answer": 0,
           "points": 3,
@@ -172,8 +172,8 @@
           "prompt": "$s(t)$ 满足的微分方程是？",
           "choices": [
             "$\\dfrac{ds}{dt} = -\\dfrac{s(t)}{100}$（千克/分）",
-            "$\\dfrac{ds}{dt} = -\\dfrac{s(t)}{10}$",
             "$\\dfrac{ds}{dt} = -10s(t)$",
+            "$\\dfrac{ds}{dt} = -\\dfrac{s(t)}{10}$",
             "$\\dfrac{ds}{dt} = 15 - \\dfrac{s(t)}{100}$"
           ],
           "answer": 0,
@@ -185,12 +185,12 @@
           "type": "choice",
           "prompt": "解出 $s(t)$（$s(0) = 15$）：",
           "choices": [
-            "$s(t) = 15e^{-\\frac{1}{100}t}$",
-            "$s(t) = 15e^{-\\frac{1}{10}t}$",
             "$s(t) = 15 - \\dfrac{t}{100}$",
-            "$s(t) = 15(1 - e^{-\\frac{1}{100}t})$"
+            "$s(t) = 15(1 - e^{-\\frac{1}{100}t})$",
+            "$s(t) = 15e^{-\\frac{1}{10}t}$",
+            "$s(t) = 15e^{-\\frac{1}{100}t}$"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 2,
           "explain": "分离变量：$\\displaystyle\\int\\frac{ds}{s} = -\\frac{1}{100}\\int dt$，得 $s = ke^{-t/100}$，$k = s(0) = 15$。"
         },

@@ -42,13 +42,13 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
 ```
 
-## Structure
+## 数据结构
 
 我们通常喜欢矩形数据用于数据分析。矩形结构易于操作和分析。数据清洗的一个关键要素是关于将数据转换为更矩形。
 
 有两种类型的矩形数据：表格和矩阵。表格具有命名的列和不同数据类型，并使用数据转换语言进行操作。矩阵包含相同类型的数据，并使用线性代数进行操作。
 
-### File Formats
+### 文件格式
 
 有许多用于存储结构化数据的文件类型：TSV、JSON、XML、ASCII、SAS 等。我们只会在讲座中讨论 CSV、TSV 和 JSON，但你很可能在处理不同数据集时遇到其他格式。阅读文档是你理解如何处理众多不同文件类型的最高效方法。
 
@@ -177,7 +177,7 @@ pd.read_json('data/elections.json').head(3)
 2  1828     Andrew Jackson             Democratic        642806    win 56.20
 ```
 
-##### EDA with JSON: United States Congress Data
+##### JSON 探索性数据分析：美国国会数据
 
 congress.gov API（应用程序编程接口）提供了有关美国国会活动和成员的数据（即众议院和参议院）。
 
@@ -193,7 +193,7 @@ congress.gov API（应用程序编程接口）提供了有关美国国会活动�
 
 在遵循这些步骤之后，我们将此 JSON 文件保存为 `data/ca-congress-members.json`。
 
-###### File Contents
+###### 文件内容
 
 让我们使用 Python 检查这个文件。我们可以使用与 CSV 相同的函数，以编程方式查看文件的前几行：
 
@@ -220,7 +220,7 @@ with open(congress_file, "r") as f:
 
 ```
 
-###### EDA: Digging into JSON with Python
+###### 探索性数据分析：使用 Python 深入剖析 JSON
 
 JSON 数据非常符合内部 Python 对象模型。
 
@@ -348,7 +348,7 @@ print(congress_json['request'])
 {'contentType': 'application/json', 'format': 'json'}
 ```
 
-###### JSON with pandas
+###### 在 pandas 中使用 JSON
 
 `pandas` 内置了一个名为 `pd.read_json` 的函数，用于读取 JSON 文件。为了读取这个 JSON 文件，您可能想尝试使用下面单元格中的代码。然而，如果我们尝试运行这段代码，它会出错。
 
@@ -401,7 +401,7 @@ congress_df.head()
 
 我们已经成功地开始将我们的JSON数据矩形化了！
 
-### Other Data Formats
+### 其他数据格式
 
 到目前为止，我们已经了解了以相当好的格式呈现的文本数据。尽管可能需要一些数据清洗，但它仍然拥有矩形数据集的所有组件。然而，并非所有数据都是以这种方式呈现的，我们还可以使用其他类型的数据。以下是一些示例：
 
@@ -412,7 +412,7 @@ congress_df.head()
 
 即使最初看起来这可能不是表格形式，所有这些格式都可以用表格/矩阵形式表示！因此，通过学习如何处理表格数据，你将具备处理其他类型数据的能力。
 
-### Variable Types
+### 变量类型
 
 变量是列。一个变量是对特定概念的度量。变量具有两个常见的属性：数据类型/存储类型和变量类型/特征类型。变量的数据类型表明每个变量值在内存中是如何存储的（整数、浮点数、布尔值等），并影响使用哪些`pandas`函数。变量类型是对信息的概念化度量（因此表明变量可以取什么值）。变量类型是通过专业知识、探索数据本身或参考数据代码簿来确定的。变量类型影响如何可视化和解释数据。在本课程中，“变量类型”是概念性的。
 
@@ -425,21 +425,19 @@ congress_df.head()
 * **有序定性变量**：具有有序级别的类别。具体而言，有序变量是指级别之间的差异没有一致的可量化含义。例如，教育水平（高中、本科、研究生等）、收入等级（低、中、高）或Yelp评级。
 * **无序定性变量**：没有特定顺序的类别。例如，某人的政治派别或Cal ID号码。
 
-> **image — images/variable_types.png**
-> :alt: Classification of variable types
-> :width: 500
+![Classification of variable types](https://raw.githubusercontent.com/DS-100/course-notes/main/content/eda/images/variable_types.png)
 
 请注意，许多变量并不完全属于上述任何一个类别。定性变量可能具有数值级别，反之亦然，定量变量也可能以字符串形式存储。
 
-## Granularity and Temporality
+## 粒度与时间性
 
 理解数据集的结构后，下一个任务是确定数据到底代表什么。我们将通过考虑数据的粒度和时间性来实现。
 
-### Granularity
+### 粒度（Granularity）
 
 数据集的**粒度**指的是单行代表什么内容。你也可以将其理解为数据中包含的详细程度。为了确定数据的粒度，可以问：数据集中的每一行代表什么？细粒度数据包含高度详细的信息，每一行代表一个小的个体单元。例如，每条记录可能代表一个人。粗粒度数据编码方式使得单行代表一个大的个体单元——例如，每条记录可能代表一群人。
 
-### Temporality
+### 时间性（Temporality）
 
 数据集的**时间性**描述了数据收集的周期性以及数据最近收集或更新的时间。
 
@@ -451,18 +449,19 @@ congress_df.head()
 
 为了完全理解数据的时态，可能还需将时区标准化，或者检查数据中的重复时间趋势（模式是否在24小时周期内重复？一个月内重复？按季节性重复？）。标准化的惯例是协调世界时（UTC），这是一个国际时间标准，在0度纬度测量，全年保持一致（无夏令时）。我们可以将伯克利的时区太平洋标准时（PST）表示为UTC-7（含夏令时）。
 
-#### Temporality with `pandas`' `dt` accessors 
+#### 使用 `pandas` 的 `dt` 访问器处理时间性数据
 
 让我们简要看看我们如何使用 `pandas` 的 `dt` 访问器在数据集中处理日期/时间，使用您将在 Lab 3 中看到的数据集：伯克利警务署服务请求数据集。
 
-`> **dropdown — Click to see the code**
-
-> :open: false
-calls = pd.read_csv("data/Berkeley_PD_-_Calls_for_Service.csv")
-calls.head()
+<details>
+<summary>点击查看代码</summary>
 
 ```
-````
+calls = pd.read_csv("data/Berkeley_PD_-_Calls_for_Service.csv")
+calls.head()
+```
+
+</details>
 
 ```python
 calls = pd.read_csv("data/Berkeley_PD_-_Calls_for_Service.csv")
@@ -612,7 +611,7 @@ calls.sort_values("EVENTDT").head()
 
 我们还可以使用 `dt` 访问器做许多事情，比如切换时区和将时间转换回 UNIX/POSIX 时间。请查看 `.dt` [访问器](https://pandas.pydata.org/docs/user_guide/basics.html#basics-dt-accessors)和[时间序列/日期功能](https://pandas.pydata.org/docs/user_guide/timeseries.html#)的文档。
 
-## Faithfulness
+## 数据忠实度（Faithfulness）
 
 在我们的数据清洗和探索性数据分析工作流中，我们已经取得了很多进展：我们已经确定了数据的结构，明白了它编码的信息，并获得了它是如何生成的洞察。在整个过程中，我们应该始终记住数据科学的最初目标——使用数据更好地理解和建模现实世界。为了实现这一目标，我们需要确保我们使用的数据忠实于现实；也就是说，我们的数据准确捕捉了“现实世界”。
 
@@ -625,14 +624,14 @@ calls.sort_values("EVENTDT").head()
 * 重复记录或包含相同信息的字段
 * 截断数据，例如 Microsoft Excel 会将行数限制为 655536，列数限制为 255
 
-我们经常以以下方式解决这些更常见的问题： 
+我们经常以以下方式解决这些更常见的问题：
 
 * 拼写错误：应用修正或删除不属于字典的记录
 * 时区不一致：转换为通用时区（例如 UTC） 
 * 重复记录或字段：识别并消除重复项（使用主键）
 * 未指定的或不一致的单位：推断单位并检查数据中的值是否在合理范围内
 
-### Missing Values
+### 缺失值
 
 另一个常见问题是在真实世界的数据集中遇到的缺失数据。解决此问题的一种策略是简单地删除数据集中的任何缺失值记录。然而，这确实会引入引入偏差的风险——缺失或损坏的记录可能系统性地与数据中的某个感兴趣特征相关。这就是为什么通常良好的做法是保留缺失数据，或者至少只删除你确信缺失数据不会引入某种偏差。另一个解决方案是保留数据作为 `NaN` 值。
 
@@ -645,15 +644,15 @@ calls.sort_values("EVENTDT").head()
 
 无论使用何种处理缺失数据的策略，我们都应该仔细思考*为什么*特定记录或字段可能缺失——这有助于判断这些缺失值是否存在显著性或意义。
 
-**Note: In Spring 2026, interpolation is out of scope for Data 100.**
+**注：在 2026 年春季学期，插值（interpolation）不在 Data 100 考试范围内。**
 
-## EDA Demo 1: Flu in the United States
+## 探索性数据分析演示 1：美国流感数据
 
 现在，让我们通过数据清洗和探索性数据分析工作流来了解美国流感存在的状况！
 
 我们将检查 2026 年下载的 [原始 CDC 数据库](https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html) 中的数据。
 
-### CSVs and Field Names
+### CSV 文件与字段名
 
 假设此数据集保存为位于 `data/flu/` 中的 CSV 文件。
 
@@ -668,9 +667,10 @@ calls.sort_values("EVENTDT").head()
 
 接下来，让我们尝试使用`Python`文件对象来尝试选项3。我们来看前四行：
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: false
+```
 with open("data/flu/ILINet.csv", "r") as f:
     i = 0
     for row in f:
@@ -678,9 +678,9 @@ with open("data/flu/ILINet.csv", "r") as f:
         i += 1
         if i > 3:
             break
-
 ```
-````
+
+</details>
 
 ```python
 with open("data/flu/ILINet.csv", "r") as f:
@@ -709,9 +709,10 @@ HHS Regions,Region 2,2015,40,1.03278,1.22475,547,294,,528,123,95,1587,199,129577
 
 如果你想知道，我们可以使用 `repr()` 函数来返回包含所有特殊字符的原始字符串：
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: false
+```
 with open("data/flu/ILINet.csv", "r") as f:
     i = 0
     for row in f:
@@ -719,9 +720,9 @@ with open("data/flu/ILINet.csv", "r") as f:
         i += 1
         if i > 3:
             break
-
 ```
-````
+
+</details>
 
 ```python
 with open("data/flu/ILINet.csv", "r") as f:
@@ -798,15 +799,15 @@ ili.head(5)
 4                284          112807  
 ```
 
-### Granularity of the records
+### 记录的粒度
 
 成功打开CSV文件后，我们可以检查我们流感数据集中每个记录的粒度。通过检查数据，我们看到每行代表**week**、**year**和**region**的唯一组合。
 
 现在我们已经有DataFrame格式的数据，并且了解每一行代表什么，我们可以开始思考**可视化**：一张图片总是值千言。
 
-### Visualization
+### 可视化
 
-#### Preprocessing and column manipulation
+#### 预处理与列操作
 
 我们知道我们的数据记录一段时间内的观测结果，并按地区划分，所以折线图是一个合理的选择，因为它能够有效地展示随时间变化的趋势，并允许轻松地跨地区进行比较。
 
@@ -868,7 +869,7 @@ dtype('<M8[ns]')
 
 在 Pandas 底层表示时间的 datetime 是表示自 1970 年 1 月 1 日 UTC 起以 **纳秒** 为单位的整数。
 
-#### Plotting
+#### 绘图
 
 我们稍后会更深入地讨论数据可视化的细节，但现在这是对我们未来能做的事情的一个预览！
 
@@ -887,7 +888,7 @@ sns.lineplot(ili, x='week_start', y='% WEIGHTED ILI', hue='REGION', ax=ax);
 
 请花点时间仔细检查它，并考虑数据中产生的任何有趣观察或问题。我们将在后面的讲座中更深入地探讨数据可视化。
 
-### Load vaccination data
+### 加载疫苗接种数据
 
 这个 DataFrame 包含了每个流感季的每月流感接种人数（从 7 月开始，到次年 6 月结束）。
 
@@ -918,7 +919,7 @@ vax.head(14)
 13   Region 1 2023-08-01   32037.00  1319459.00  0.02
 ```
 
-### Joining Data (Merging different `DataFrame`)
+### 连接数据（合并不同的 `DataFrame`）
 
 首先，让我们检查一下我们正在合并的两个 `DataFrame`。
 
@@ -1000,11 +1001,11 @@ sns.scatterplot(ili_vax, x='ILITOTAL', y='rate', alpha=0.3, hue='HHS Region', ax
 
 Hmm，这张图似乎显示了比我们之前检查的折线图更多的信息，但似乎有些不对劲。图的一些限制是什么？我们将在后面更详细地探讨什么才是有效的可视化。
 
-## Summary
+## 总结
 
 这一讲我们讲了很多内容；让我们总结最重要的几点：
 
-### Dealing with Missing Values
+### 处理缺失值
 
 我们可以采取以下几种方式来处理缺失数据：
 
@@ -1012,7 +1013,7 @@ Hmm，这张图似乎显示了比我们之前检查的折线图更多的信息�
 * 保留 `NaN` 缺失值
 * 使用插补列进行插补
 
-### EDA and Data Wrangling
+### 探索性数据分析与数据整理
 
 处理探索性数据分析和数据整理有以下几种方式：
 
@@ -1026,7 +1027,7 @@ Hmm，这张图似乎显示了比我们之前检查的折线图更多的信息�
     * 应用数据变换和修正（我们将在即将到来的讲座中介绍）。
     * **记录你所做的每一件事！** 在Jupyter Notebook中进行开发有助于自己工作的*可复现性*！
 
-## [BONUS] EDA Demo 2: Mauna Loa CO<sub>2</sub> Data – A Lesson in Data Faithfulness
+## 【加餐】探索性数据分析演示 2：莫纳罗亚山 CO<sub>2</sub> 数据——关于数据忠实度的一课
 
 我们不再在讲座中演示以下内容，但我们为有兴趣的学生在本课程笔记中提供了以下部分。
 
@@ -1036,17 +1037,17 @@ Hmm，这张图似乎显示了比我们之前检查的折线图更多的信息�
 co2_file = "data/co2_mm_mlo.txt"
 ```
 
-Let's do some **EDA**!!
+让我们开始做一些 **EDA** 吧！！
 
-### Reading this file into `Pandas`?
+### 将该文件读入 `Pandas`？
 
 我们来检查这个`.txt`文件吧。一些需要注意的问题：我们是否信任这个文件扩展名？它是什么结构？
 
 以下是第 71 至第 78 行（含第 78 行）：
 
-    line number |                            file contents
+line number |                            file contents
 
-    71          |   #            decimal     average   interpolated    trend    #days
+71          |   #            decimal     average   interpolated    trend    #days
     72          |   #             date                             (season corr)
     73          |   1958   3    1958.208      315.71      315.71      314.62     -1
     74          |   1958   4    1958.292      317.45      317.45      315.29     -1
@@ -1085,7 +1086,7 @@ co2.head()
 ……但是我们的列没有被命名。
 **我们需要做更多探索性数据分析。**
 
-### Exploring Variable Feature Types
+### 探索变量特征类型
 
 NOAA [网页](https://gml.noaa.gov/ccgg/trends/)可能有一些有用的信息片段（在本例中它没有）。
 
@@ -1109,7 +1110,7 @@ co2.head()
 4  1958   7  1958.54 315.86 315.86 314.98    -1
 ```
 
-### Visualizing CO<sub>2</sub>
+### 可视化 CO<sub>2</sub>
 
 科学研究通常具有非常干净的数据，对吧？……让我们直接开始，绘制 CO<sub>2</sub> 月平均值时间序列图。
 
@@ -1156,7 +1157,7 @@ co2.tail()
 
 我们如何解决这个问题？首先，让我们探索数据的其他方面。了解我们的数据将帮助我们决定如何处理缺失值。
 
-### Sanity Checks: Reasoning about the data
+### 合理性检查：对数据进行推理
 
 首先，我们考虑数据的形状。我们应该有多少行？
 
@@ -1176,11 +1177,11 @@ Nice!! 行数（即记录数）与我们的预期一致。
 
 现在让我们检查每个特征的质量。
 
-### Understanding Missing Value 1: `Days`
+### 理解缺失值 1：`Days`
 
 `Days` 是一个时间字段，所以让我们分析其他时间字段，看看是否有解释操作天数的缺失值的原因。
 
-Let's start with **months**, `Mo`.
+让我们先从**月份** `Mo` 开始。
 
 我们是否缺少任何记录？月份的数量应该有62或61个实例（1957年3月-2019年8月）。
 
@@ -1209,14 +1210,15 @@ Name: count, dtype: int64
 
 接下来让我们探索**天数** `Days` 本身，它是测量设备工作天数的数量。
 
-`> **dropdown — Click to see the code**
-
-> :open: false
-sns.displot(co2['Days']);
-plt.title("Distribution of days feature"); # suppresses unneeded plotting output
+<details>
+<summary>点击查看代码</summary>
 
 ```
-````
+sns.displot(co2['Days']);
+plt.title("Distribution of days feature"); # suppresses unneeded plotting output
+```
+
+</details>
 
 ```python
 sns.displot(co2['Days']);
@@ -1229,21 +1231,22 @@ plt.title("Distribution of days feature"); # suppresses unneeded plotting output
 
 让我们检查缺失值是否与录音的年份存在任何联系。
 
-`> **dropdown — Click to see the code**
-
-> :open: false
-sns.scatterplot(x="Yr", y="Days", data=co2);
-plt.title("Day field by Year"); # the ; suppresses output
+<details>
+<summary>点击查看代码</summary>
 
 ```
-````
+sns.scatterplot(x="Yr", y="Days", data=co2);
+plt.title("Day field by Year"); # the ; suppresses output
+```
+
+</details>
 
 ```python
 sns.scatterplot(x="Yr", y="Days", data=co2);
 plt.title("Day field by Year"); # the ; suppresses output
 ```
 
-**Observations**:
+**观察结果**：
 
 * 所有缺失数据都出现在操作的早期年份。
 * 看起来在80年代中期到后期可能存在设备问题。
@@ -1253,20 +1256,19 @@ plt.title("Day field by Year"); # the ; suppresses output
 * 通过历史阅读的相关文档确认这些解释。
 * 可能删除最早的录音。然而，我们希望在考察时间趋势并评估是否存在任何潜在问题后，再采取此类行动。
 
-### Understanding Missing Value 2: `Avg`
+### 理解缺失值 2：`Avg`
 
 接下来，让我们回到 `Avg` 中的 -99.99 值，来分析整体的 CO<sub>2</sub> 测量质量。我们将绘制平均 CO<sub>2</sub> 测量的直方图。
 
-`> **dropdown — Click to see the code**
-
-> :open: false
-
-# Histograms of average CO2 measurements
-
-sns.displot(co2['Avg']);
+<details>
+<summary>点击查看代码</summary>
 
 ```
-````
+# Histograms of average CO2 measurements
+sns.displot(co2['Avg']);
+```
+
+</details>
 
 ```python
 # Histograms of average CO2 measurements
@@ -1294,7 +1296,7 @@ co2[co2["Avg"] < 0]
 
 除了大多数记录也缺失`Days`数据之外，这些值似乎没有明显的规律。
 
-### Drop, `NaN`, or Impute Missing `Avg` Data?
+### 丢弃、设为 `NaN`，还是插补缺失的 `Avg` 数据？
 
 我们应该如何处理无效的 `Avg` 数据？
 
@@ -1304,14 +1306,15 @@ co2[co2["Avg"] < 0]
 
 请记住，我们要修复以下图表：
 
-`> **dropdown — Click to see the code**
-
-> :open: false
-sns.lineplot(x='DecDate', y='Avg', data=co2)
-plt.title("CO2 Average By Month");
+<details>
+<summary>点击查看代码</summary>
 
 ```
-````
+sns.lineplot(x='DecDate', y='Avg', data=co2)
+plt.title("CO2 Average By Month");
+```
+
+</details>
 
 ```python
 sns.lineplot(x='DecDate', y='Avg', data=co2)
@@ -1393,10 +1396,10 @@ co2_impute.head()
 
 要回答这个问题，让我们聚焦在很短的时间段上，比如1958年的测量值（我们知道那里有两个缺失值）。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: false
-
+```
 # results of plotting data in 1958
 
 def line_and_points(data, ax, title):
@@ -1409,11 +1412,9 @@ def line_and_points(data, ax, title):
 
 def data_year(data, year):
     return data[data["Yr"] == 1958]
-
+    
 # uses matplotlib subplots
-
 # you may see more next week; focus on output for now
-
 fig, axes = plt.subplots(ncols = 3, figsize=(12, 4), sharey=True)
 
 year = 1958
@@ -1423,9 +1424,9 @@ line_and_points(data_year(co2_impute, year), axes[2], title="3. Missing Interpol
 
 fig.suptitle(f"Monthly Averages for {year}")
 plt.tight_layout()
-
 ```
-````
+
+</details>
 
 ```python
 # results of plotting data in 1958
@@ -1463,14 +1464,15 @@ plt.tight_layout()
 
 让我们使用选项3重新绘制我们原始的图表：
 
-`> **dropdown — Click to see the code**
-
-> :open: false
-sns.lineplot(x='DecDate', y='Avg', data=co2_impute)
-plt.title("CO2 Average By Month, Imputed");
+<details>
+<summary>点击查看代码</summary>
 
 ```
-````
+sns.lineplot(x='DecDate', y='Avg', data=co2_impute)
+plt.title("CO2 Average By Month, Imputed");
+```
+
+</details>
 
 ```python
 sns.lineplot(x='DecDate', y='Avg', data=co2_impute)
@@ -1479,7 +1481,7 @@ plt.title("CO2 Average By Month, Imputed");
 
 看起来非常接近我们 NOAA [网站](https://gml.noaa.gov/ccgg/trends/)上看到的内容！
 
-### Presenting the Data: A Discussion on Data Granularity
+### 展示数据：关于数据粒度的讨论
 
 从描述中：
 
@@ -1496,15 +1498,16 @@ plt.title("CO2 Average By Month, Imputed");
 
 * 您可能更喜欢**更粗的粒度**的平均年数据！
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: false
+```
 co2_year = co2_impute.groupby('Yr').mean()
 sns.lineplot(x='Yr', y='Avg', data=co2_year)
 plt.title("CO2 Average By Year");
-
 ```
-````
+
+</details>
 
 ```python
 co2_year = co2_impute.groupby('Yr').mean()

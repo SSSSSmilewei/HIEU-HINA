@@ -36,7 +36,7 @@ The official assignments involve filling in blanks in the Needle framework (most
 
 - **Judging environment**: In-site sandbox Python 3.11 / g++ C++17. Floating-point problems are judged with a $10^{-4}$ tolerance; integer problems are judged byte by byte.
 - **Language**: Homework 0–3 use Python; for Homework 4, Problem 1 offers only C++ (consistent with the official kernel style), and Problem 2 allows either C++ or Python.
-- Each problem has three levels of hints; when stuck, use the AI Q&A and discuss with Dingzi.
+- Each problem has three levels of hints; when stuck, use the AI Q&A and discuss with peers.
 - **Official complete assignments** (Needle framework, local unit tests, optional CUDA) are at github.com/dlsyscourse/hw0–hw4; the public repository can be cloned directly, and links are provided on the course page. The in-site problems practice the algorithms themselves, while the official assignments practice framework engineering; the two are complementary.
 
 ## Prerequisites and Tools
@@ -48,7 +48,7 @@ The official assignments involve filling in blanks in the Needle framework (most
 
 - **Work out every number by hand**: for the worked examples in the notes (two-layer network backward pass, BatchNorm, attention), compute them yourself first before checking the answers — nearly all the failure points in this course come down to "thinking you understand backpropagation."
 - **Compare against PyTorch**: after finishing each module, write the same piece of code in PyTorch and compare the behavior (e.g., `torch.nn.LayerNorm`); your understanding will be more three-dimensional.
-- **Review Lecture 11 before Homework 4**: the memory-access derivation for blocked matrix multiplication is the foundation of the kernel problems; fully digest the $\Theta(NMK/\\sqrt{S})$ in the notes before writing code.
+- **Review Lecture 11 before Homework 4**: the memory-access derivation for blocked matrix multiplication is the foundation of the kernel problems; fully digest the $\Theta(NMK/\sqrt{S})$ in the notes before writing code.
 - The problems on the site all use deterministic small data — get it right locally first, then submit to the judge; don't use the sandbox for trial and error.
 
 ## What should I do if external links won't open?

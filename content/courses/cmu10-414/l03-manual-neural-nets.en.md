@@ -73,7 +73,7 @@ The situation in deep learning is: there are often millions of parameters, while
 
 ### Reverse-mode worked example: obtaining all three partial derivatives in one pass
 
-取 $x = 2,\ y = 3,\ z = 4$。前向：
+Take $x = 2,\ y = 3,\ z = 4$. Forward pass:
 
 $$u = xy = 6, \quad v = u + z = 10, \quad f = v\cdot z = 40$$
 
@@ -83,7 +83,7 @@ The reverse pass starts from $\bar f = 1$ and propagates back gate by gate (plea
 - $v = u + z$ is an addition gate, and the gradient is passed through unchanged: $\bar u = \bar v = 4$; $z$ receives another $4$ from this path. Accumulating to $\bar z = 10 + 4 = 14$.
 - $u = x\cdot y$ is another multiplication gate: $\bar x = \bar u \cdot y = 4\times3 = 12$; $\bar y = \bar u \cdot x = 4\times2 = 8$.
 
-Result: $\partial f/\partial x = 12$, $\partial f/\partial y = 8$, $\partial f/\partial z = 14$. Verified by two independent routes. First, expand the function analytically $f = xyz + z^2$, differentiate term by term: $\partial f/\partial x = yz = 12$, $\partial f/\partial y = xz = 8$, $\partial f/\partial z = xy + 2z = 6+8 = 14$, fully consistent. Second, central difference (step size $10^{-6}$）实测 $(12.000000,\ 8.000000,\ 14.000000)$, consistent.
+Result: $\partial f/\partial x = 12$, $\partial f/\partial y = 8$, $\partial f/\partial z = 14$. Verified by two independent routes. First, expand the function analytically $f = xyz + z^2$, differentiate term by term: $\partial f/\partial x = yz = 12$, $\partial f/\partial y = xz = 8$, $\partial f/\partial z = xy + 2z = 6+8 = 14$, fully consistent. Second, central difference (step size $10^{-6}$) gives $(12.000000,\ 8.000000,\ 14.000000)$, consistent.
 
 The origin of $\bar z = 14$ is worth a closer look: $z$ participates in two paths; reverse mode adds the contributions of the two paths, and $10$ plus $4$ gives $14$. This is not a coincidence of this example but a general rule: however many times a variable is used, its gradient must be accumulated that many times. When implementing automatic differentiation on the next page, this rule will become a plain line of accumulation assignment; for now, just remember the phenomenon.
 
@@ -143,7 +143,7 @@ Loss: sample 1's correct class is 0, probability 0.731059, answered correctly; s
 
 $$L = \frac{0.313262 + 0.974077}{2} = 0.643669$$
 
-As a quick check, use the closed-form for the two-class case (covered in the previous lecture $\ell = \ln(1+e^{s_{\text{错}}-s_{\text{对}}})$): sample 1 is $\ln(1+e^{-1}) = 0.313262$, sample 2 is $\ln(1+e^{0.5}) = 0.974077$. They match; the forward pass is correct.
+As a quick check, use the closed-form for the two-class case (covered in the previous lecture $\ell = \ln(1+e^{s_{\text{wrong}}-s_{\text{right}}})$): sample 1 is $\ln(1+e^{-1}) = 0.313262$, sample 2 is $\ln(1+e^{0.5}) = 0.974077$. They match; the forward pass is correct.
 
 ### Backward: traversing all five gates
 

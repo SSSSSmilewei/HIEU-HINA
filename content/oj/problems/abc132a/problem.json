@@ -575,6 +575,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given a $4-character$ string S consisting of uppercase English letters. Determine if S consists of exactly two kinds of characters which both appear twice in S.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S consists of exactly two kinds of characters which both appear twice in S, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nASSA\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nSTOP\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\nFFEE\n\nOutput:\nYes\n```\n\n**Example 4**\n\n```text\nInput:\nFREE\n\nOutput:\nNo\n```\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "You are given a $4-character$ string S consisting of uppercase English letters. Determine if S consists of exactly two kinds of characters which both appear twice in S.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S consists of exactly two kinds of characters which both appear twice in S, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nASSA\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nSTOP\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\nFFEE\n\nOutput:\nYes\n```\n\n**Example 4**\n\n```text\nInput:\nFREE\n\nOutput:\nNo\n```\n",
+  "rating": 600
 }

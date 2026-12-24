@@ -92,7 +92,7 @@ int main() {
 }
 ```
 
-It is syntactically correct (conforms to the [SysY grammar definition](https://pku-minic.github.io/online-doc/#/misc-app-ref/sysy-spec?id=文法定义)) and can be parsed by the parser to obtain an AST. But we can see that the program defines two variables named `a` in the `main` function, which is not allowed by SysY's semantic constraints.
+It is syntactically correct (conforms to the [SysY grammar definition](https://pku-minic.github.io/online-doc/#/misc-app-ref/sysy-spec?id=%E6%96%87%E6%B3%95%E5%AE%9A%E4%B9%89)) and can be parsed by the parser to obtain an AST. But we can see that the program defines two variables named `a` in the `main` function, which is not allowed by SysY's semantic constraints.
 
 During the semantic analysis phase, the compiler usually:
 

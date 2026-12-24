@@ -26,4 +26,4 @@ docker run -it --rm -v 项目目录:/root/compiler maxxing/compiler-dev \
 
 ## Online Judge
 
-?> **TODO:** To be added.
+PKU's internal OJ is restricted to enrolled students; for self-study on this site, run the `autotest` command above in the local Docker environment and complete the matching on-site OJ assignments and final quiz.

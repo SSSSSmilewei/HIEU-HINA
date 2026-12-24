@@ -20,12 +20,12 @@
           "type": "choice",
           "prompt": "$f(x) = \\dfrac{x}{1 - x^2}$ 的导数 $f'(x)$ 是？",
           "choices": [
-            "$\\dfrac{1 + x^2}{(1 - x^2)^2}$",
-            "$\\dfrac{1}{(1 - x^2)^2}$",
+            "$\\dfrac{1 - x^2 + 2x^2}{(1 - x^2)}$",
             "$\\dfrac{1 + x^2}{1 - x^2}$",
-            "$\\dfrac{1 - x^2 + 2x^2}{(1 - x^2)}$"
+            "$\\dfrac{1}{(1 - x^2)^2}$",
+            "$\\dfrac{1 + x^2}{(1 - x^2)^2}$"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 3,
           "explain": "商法则：分子 $1 \\cdot (1 - x^2) - x \\cdot (-2x) = 1 + x^2$，分母 $(1 - x^2)^2$。"
         },
@@ -35,8 +35,8 @@
           "prompt": "$f(x) = \\ln(\\cos x) - \\dfrac12\\sin^2 x$ 的导数 $f'(x)$ 是？",
           "choices": [
             "$-\\tan x - \\sin x\\cos x$",
-            "$-\\tan x + \\sin x\\cos x$",
             "$\\tan x - \\sin x\\cos x$",
+            "$-\\tan x + \\sin x\\cos x$",
             "$-\\tan x - 2\\sin x\\cos x$"
           ],
           "answer": 0,
@@ -131,12 +131,12 @@
           "type": "choice",
           "prompt": "两个可导函数 $f$ 和 $g$ 的乘积的求导法则是？",
           "choices": [
-            "$(f \\cdot g)'(x) = f'(x)g(x) + f(x)g'(x)$",
-            "$(f \\cdot g)'(x) = f'(x)g'(x)$",
             "$(f \\cdot g)'(x) = f'(x) + g'(x)$",
-            "$(f \\cdot g)'(x) = f'g' + fg$"
+            "$(f \\cdot g)'(x) = f'g' + fg$",
+            "$(f \\cdot g)'(x) = f'(x)g(x) + f(x)g'(x)$",
+            "$(f \\cdot g)'(x) = f'(x)g'(x)$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 2,
           "explain": "口诀：「前导后不导，加上前不导后导」。"
         },
@@ -145,12 +145,12 @@
           "type": "choice",
           "prompt": "用导数的定义证明乘积法则时，关键的一步是什么？",
           "choices": [
+            "利用 $f(x + h) = f(x)$",
             "在分子里**加上又减去**同一项 $f(x)g(x + h)$，把差商拆成两块",
             "对 $f$ 和 $g$ 分别使用洛必达法则",
-            "先证明 $f$ 和 $g$ 都是多项式",
-            "利用 $f(x + h) = f(x)$"
+            "先证明 $f$ 和 $g$ 都是多项式"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 2,
           "explain": "拆出的两块分别趋向 $f'(x)g(x)$ 和 $f(x)g'(x)$；还要用「可导一定连续」得到 $g(x + h) \\to g(x)$。"
         }
@@ -228,10 +228,10 @@
           "prompt": "$f'(x)$ 等于？",
           "choices": [
             "$1 + x^2$",
-            "$x^2$",
+            "$f(x) + x^2$",
             "$1 + 2x$",
             "$(1 + x)^2$",
-            "$f(x) + x^2$"
+            "$x^2$"
           ],
           "answer": 0,
           "points": 3,

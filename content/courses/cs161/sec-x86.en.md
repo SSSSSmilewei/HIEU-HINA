@@ -45,9 +45,9 @@ There are four main steps to running a C program:
 
 At runtime, the operating system gives the program an address space to store any state necessary for program execution. You can think of the address space as a large, contiguous chunk of memory. Each _byte_ of memory has a unique address.
 
-The size of the address space depends on your operating system and CPU architecture. In a 32-bit system, memory addresses are 32 bits long, which means the address space has $$2^{32}$$ bytes of memory. In a 64-bit system, memory addresses are 64 bits long. (Sanity check: how big is the address space in a 64-bit system?[^2]) In this class, unless otherwise stated we'll be using 32-bit systems.
+The size of the address space depends on your operating system and CPU architecture. In a 32-bit system, memory addresses are 32 bits long, which means the address space has $2^{32}$ bytes of memory. In a 64-bit system, memory addresses are 64 bits long. (Sanity check: how big is the address space in a 64-bit system?[^2]) In this class, unless otherwise stated we'll be using 32-bit systems.
 
-We can draw the memory layout as one long array with $$2^{32}$$ elements, where each element is one byte. The leftmost element has address `0x00000000`, and the rightmost element has address `0xFFFFFFFF`.[^3]
+We can draw the memory layout as one long array with $2^{32}$ elements, where each element is one byte. The leftmost element has address `0x00000000`, and the rightmost element has address `0xFFFFFFFF`.[^3]
 
 <img src="https://textbook.cs161.org/assets/images/memory-safety/x86/1d-address-space.png" alt="1-dimensional address space" width="60%">
 
@@ -84,7 +84,7 @@ As opposed to _little-endian_ words, _big-endian_ words are stored in memory by 
 
 ## 2.5. Registers
 
-In addition to the $$2^{32}$$ bytes of memory in the address space, there are also _registers_, which store memory directly on the CPU. Each register can store one word (4 bytes). Unlike memory, registers do not have addresses. Instead, we refer to registers using names. There are three special x86 registers that are relevant for these notes:
+In addition to the $2^{32}$ bytes of memory in the address space, there are also _registers_, which store memory directly on the CPU. Each register can store one word (4 bytes). Unlike memory, registers do not have addresses. Instead, we refer to registers using names. There are three special x86 registers that are relevant for these notes:
 
 - _eip_ is the _instruction pointer_, and it stores the address of the machine instruction currently being executed. In RISC-V, this register is called the PC (program counter).
 - _ebp_ is the _base pointer_, and it stores the address of the top of the current stack frame. In RISC systems, this register is called the `FP` (frame pointer)[^4].
@@ -260,7 +260,7 @@ Here we've compiled a list of past exam questions that cover x86. These do requi
 - [Fall 2023 Midterm Question 3: Homecoming](https://assets.cs161.org/exams/fa23/fa23mt.pdf#page=4)
 
 [^1]: Answer: Using the table to look up each sequence of 4 bits, we get `0xC161`.
-[^2]: Answer: $$2^{64}$$ bytes.
+[^2]: Answer: $2^{64}$ bytes.
 [^3]: In reality your program may not have all this memory, but the operating system gives the program the illusion that it has access to all this memory. Refer to the virtual memory unit in CS 61C or take CS 162 to learn more.
 [^4]: RISC systems often omit this register because it is not necessary with the RISC stack design. For example, in RISC-V, `FP` is sometimes renamed `s0` and used as a general-purpose register
 [^5]: Answer: eip points to the code section, where instructions are stored. ebp and esp point to the stack section.

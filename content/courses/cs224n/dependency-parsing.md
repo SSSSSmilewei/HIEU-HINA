@@ -107,7 +107,7 @@ $$h = \left( W_1^w x^w + W_1^t x^t + W_1^l x^l + b_1 \right)^{3}, \qquad p = \ma
 | TurboParser | 92.3 | 89.6 | 8 |
 | Chen & Manning 2014 | 92.0 | 89.7 | 654 |
 
-这里的 **UAS（unlabeled attachment score，无标签附着分）**只看头找得对不对：头正确的词数除以总词数；**LAS（labeled attachment score，带标签附着分）**要求头和关系标签都对。本站的作业 2（转移式分析器）就是这套系统的可运行版本：实现 arc-standard 转移系统、搭一个神经打分器、在标注句对上训练。
+这里的 **UAS（unlabeled attachment score，无标签附着分）**只看头找得对不对：头正确的词数除以总词数；**LAS（labeled attachment score，带标签附着分）**要求头和关系标签都对。本站的作业 2（依存句法转移与神经窗口分类器）拆分实现了这套系统的核心算法：第 1 题实现 arc-standard 转移系统的状态推进，第 2 题实现单隐藏层神经窗口分类器的前向传播与反向梯度计算。
 
 后续发展：Google 把这条线做大做深——更大更深的网络、束搜索（beam search，每步保留 k 个好前缀）、对整条转移序列的全局 CRF 式推断，2016 年的 SyntaxNet（「Parsey McParseFace」）一度号称「世界上最准的分析器」；图方法一侧，Dozat & Manning（2017）的双仿射神经图分析器拿到最高分。官方幻灯片的对比数字（PTB WSJ SD 3.3）：
 

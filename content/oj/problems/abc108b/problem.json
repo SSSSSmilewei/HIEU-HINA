@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There is a square in the $xy-plane$. The coordinates of its four vertices $are (x_1$,$y_1)$,(x_2,$y_2)$,(x_3,$y_3) and (x_4$,$y_4) in$ $counter-clockwise$ order. (Assume that the positive $x-axis$ points right, and the positive $y-axis$ points up.)\n\nTakahashi $remembers (x_1$,$y_1) and (x_2$,$y_2)$, but he has $forgot (x_3$,$y_3) and (x_4$,$y_4)$.\n\nGiven x_1,x_2,y_1,y_2, restore x_3,y_3,x_4,y_4. It can be shown that x_3,y_3,x_4 and y_4 uniquely exist and have integer values.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx_1 y_1 x_2 y_2\n\n### Output\n\nPrint x_3,y_3,x_4 and y_4 as integers, in this order.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0 0 0 1\n\nOutput:\n-1 $1 -1$ 0\n```\n\n**Example 2**\n\n```text\nInput:\n2 3 6 6\n\nOutput:\n3 $10 -1$ 7\n```\n\n**Example 3**\n\n```text\nInput:\n$31 -41 -59$ 26\n\nOutput:\n-$126 -64 -36 -131$\n```\n\n### Note\n\n## Constraints\n\n* |x_1|,|y_1|,|x_2|,|y_2| \\leq 100\n* (x_1,$y_1) $≠ (x_2,$y_2)$\n* All values in input are integers.\n"
+  "tags": [
+    "geometry",
+    "math"
+  ],
+  "statementEn": "There is a square in the $xy-plane$. The coordinates of its four vertices $are (x_1$,$y_1)$,(x_2,$y_2)$,(x_3,$y_3) and (x_4$,$y_4) in$ $counter-clockwise$ order. (Assume that the positive $x-axis$ points right, and the positive $y-axis$ points up.)\n\nTakahashi $remembers (x_1$,$y_1) and (x_2$,$y_2)$, but he has $forgot (x_3$,$y_3) and (x_4$,$y_4)$.\n\nGiven x_1,x_2,y_1,y_2, restore x_3,y_3,x_4,y_4. It can be shown that x_3,y_3,x_4 and y_4 uniquely exist and have integer values.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx_1 y_1 x_2 y_2\n\n### Output\n\nPrint x_3,y_3,x_4 and y_4 as integers, in this order.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0 0 0 1\n\nOutput:\n-1 $1 -1$ 0\n```\n\n**Example 2**\n\n```text\nInput:\n2 3 6 6\n\nOutput:\n3 $10 -1$ 7\n```\n\n**Example 3**\n\n```text\nInput:\n$31 -41 -59$ 26\n\nOutput:\n-$126 -64 -36 -131$\n```\n\n### Note\n\n## Constraints\n\n* $|x_1|,|y_1|,|x_2|,|y_2| \\leq 100$\n* (x_1,$y_1) $≠ (x_2,$y_2)$\n* All values in input are integers.\n",
+  "rating": 800
 }

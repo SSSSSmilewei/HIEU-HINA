@@ -1,10 +1,9 @@
 > 本页上半部分为英文原文、下半部分为中文翻译，或按你的语言设置只显示其一。英文原文来自 UC Berkeley Data 100 官方课程笔记（ds100.org/course-notes，© UC Berkeley Data 100 课程组，CC BY-NC-ND 4.0 署名—非商业性使用—禁止演绎），由生成脚本自官方源仓库汇编，未作改写：markdown 单元照抄、代码单元进代码围栏、文本输出附在代码后、纯图片输出未收录；中文翻译由海纳协会借助机器翻译批量完成、经抽查修订，是非官方译文，如有出入以英文原文为准。本站内容仅供本校师生内部非商业学习交流使用，不得对外转载。
 
-> **note — 学习成果**
-> :class: dropdown
+> **note — 学习目标**
 > * 继续熟悉 `pandas` 语法。
 > * 使用条件选择从 `DataFrame` 中提取数据。
-> * 识别聚合有用的情况，并识别执行聚合的正确技术。
+> * 识别适合使用聚合（aggregation）的场景，并确定执行聚合的正确方法。
 
 上次，我们介绍了 `pandas` 库作为处理数据的工具包。我们学习了 `DataFrame` 和 `Series` 数据结构，熟悉了操作表格数据的基本语法，并开始编写我们的第一行 `pandas` 代码。
 
@@ -12,14 +11,12 @@
 
 我们将从加载 `babynames` 数据集开始。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
-
+```python
 # This code pulls census data and loads it into a DataFrame
-
 # We won't cover it explicitly in this class, but you are welcome to explore it on your own
-
 import pandas as pd
 import numpy as np
 import urllib.request
@@ -40,9 +37,9 @@ with zf.open(ca_name) as fh:
     babynames = pd.read_csv(fh, header=None, names=field_names)
 
 babynames.head()
-
 ```
-````
+
+</details>
 
 ```python
 # This code pulls census data and loads it into a DataFrame
@@ -78,7 +75,7 @@ babynames.head()
 4    CA   F  1910   Frances    134
 ```
 
-## Conditional Selection
+## 条件选择
 
 条件选择允许我们从 `DataFrame` 中选择满足某些指定条件的行子集。
 
@@ -143,13 +140,14 @@ babynames[logical_operator].head()
 
 在这里，`logical_operator` 计算为长度为 407428 的布尔值 `Series`。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 print("There are a total of {} values in 'logical_operator'".format(len(logical_operator)))
-
 ```
-````
+
+</details>
 
 ```python
 print("There are a total of {} values in 'logical_operator'".format(len(logical_operator)))
@@ -161,13 +159,13 @@ There are a total of 407428 values in 'logical_operator'
 
 从第 0 行开始到第 239536 行，评估为 `True` 并因此在 `DataFrame` 中返回。从第 239537 行及以后评估为 `False` 并从输出中省略。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 print("The 0th item in this 'logical_operator' is: {}".format(logical_operator.iloc[0]))
 print("The 239536th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239536]))
 print("The 239537th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239537]))```
-
 ````
 
 ```python
@@ -182,9 +180,9 @@ The 239536th item in this 'logical_operator' is: True
 The 239537th item in this 'logical_operator' is: False
 ```
 
-Passing a `Series` as an argument to `babynames[]` has the same effect as using a boolean array. In fact, the `[]` selection operator can take a boolean `Series`, array, and list as arguments. These three are used interchangeably throughout the course.
+将 `Series` 作为参数传给 `babynames[]`，其效果与使用布尔数组相同。事实上，`[]` 选择运算符可以接收布尔 `Series`、数组和列表作为参数。这三者在本课程中经常互换使用。
 
-We can also use `.loc` to achieve similar results.
+我们也可以使用 `.loc` 实现类似的结果。
 
 ```python
 babynames.loc[babynames["Sex"] == "F"].head()
@@ -199,18 +197,18 @@ babynames.loc[babynames["Sex"] == "F"].head()
 4    CA   F  1910   Frances    134
 ```
 
-Boolean conditions can be combined using various bitwise operators, allowing us to filter results by multiple conditions. In the table below, p and q are boolean arrays or `Series`.
+可以使用各种按位运算符组合布尔条件，从而按多个条件过滤结果。在下表中，p 和 q 为布尔数组或 `Series`。
 
-Symbol | Usage      | Meaning 
+符号 | 用法      | 含义 
 ------ | ---------- | -------------------------------------
-~    | ~p       | Returns negation of p
-&#124; | p &#124; q | p OR q
-&    | p & q    | p AND q
-^  | p ^ q | p XOR q (exclusive or)
+~    | ~p       | 返回 p 的逻辑非
+&#124; | p &#124; q | p 或 q（OR）
+&    | p & q    | p 与 q（AND）
+^  | p ^ q | p 异或 q（XOR）
 
-When combining multiple conditions with logical operators, we surround each individual condition with a set of parenthesis `()`. This imposes an order of operations on `pandas` evaluating your logic and can avoid code erroring.
+当使用逻辑运算符组合多个条件时，我们用一对圆括号 `()` 将每个单独的条件括起来。这会为 `pandas` 求值逻辑规定运算顺序，从而避免代码报错。
 
-For example, if we want to return data on all names with sex `"F"` born before the year 2000, we can write:
+例如，如果我们想返回所有性别为 `"F"` 且出生于 2000 年之前的姓名数据，可以这样写：
 
 ```python
 babynames[(babynames["Sex"] == "F") & (babynames["Year"] < 2000)].head()
@@ -225,14 +223,14 @@ babynames[(babynames["Sex"] == "F") & (babynames["Year"] < 2000)].head()
 4    CA   F  1910   Frances    134
 ```
 
-Note that we're working with `Series`, so using `and` in place of `&`, or `or` in place `|` will error.
+注意，我们处理的是 `Series`，因此用 `and` 代替 `&`，或用 `or` 代替 `|` 都会报错。
 
 ```python
 # This line of code will raise a ValueError
 babynames[(babynames["Sex"] == "F") and (babynames["Year"] < 2000)].head()
 ```
 
-If we want to return data on all names with sex `"F"` *or* all born before the year 2000, we can write:
+如果我们想返回所有性别为 `"F"` *或*出生于 2000 年之前的姓名数据，可以这样写：
 
 ```python
 babynames[(babynames["Sex"] == "F") | (babynames["Year"] < 2000)].head()
@@ -247,7 +245,7 @@ babynames[(babynames["Sex"] == "F") | (babynames["Year"] < 2000)].head()
 4    CA   F  1910   Frances    134
 ```
 
-Boolean array selection is a useful tool, but can lead to overly verbose code for complex conditions. In the example below, our boolean condition is long enough to extend for several lines of code.
+布尔数组选择是一个很有用的工具，但对于复杂条件会导致代码过于冗长。在下面的例子中，我们的布尔条件长到需要跨越多行代码。
 
 ```python
 # Note: The parentheses surrounding the code make it possible to break the code on to multiple lines for readability
@@ -268,9 +266,9 @@ Boolean array selection is a useful tool, but can lead to overly verbose code fo
 17084    CA   F  1939   Lisa      5
 ```
 
-Fortunately, `pandas` provides many alternative methods for constructing boolean filters.
+幸运的是，`pandas` 提供了许多替代方法来构建布尔过滤器。
  
-The `.isin` function is one such example. This method evaluates if the values in a `Series` are contained in a different sequence (list, array, or `Series`) of values. In the cell below, we achieve equivalent results to the `DataFrame` above with far more concise code.
+`.isin` 函数就是其中之一。该方法评估 `Series` 中的值是否包含在另一个序列（列表、数组或 `Series`）中。在下面的单元格中，我们用简洁得多的代码实现了与上面 `DataFrame` 相同的结果。
 
 ```python
 names = ["Bella", "Alex", "Narges", "Lisa"]
@@ -299,7 +297,7 @@ babynames[babynames["Name"].isin(names)].head()
 17084    CA   F  1939   Lisa      5
 ```
 
-The function `str.startswith` can be used to define a filter based on string values in a `Series` object. It checks to see if string values in a `Series` start with a particular character.
+函数 `str.startswith` 可用于基于 `Series` 对象中的字符串值定义过滤器。它检查 `Series` 中的字符串值是否以特定字符开头。
 
 ```python
 # Identify whether names begin with the letter "N"
@@ -329,11 +327,11 @@ babynames[babynames["Name"].str.startswith("N")].head()
 310    CA   F  1911  Nellie     23
 ```
 
-## Adding, Removing, and Modifying Columns
+## 添加、删除和修改列
 
-In many data science tasks, we may need to change the columns contained in our `DataFrame` in some way. Fortunately, the syntax to do so is fairly straightforward.
+在许多数据科学任务中，我们可能需要以某种方式更改 `DataFrame` 中包含的列。幸运的是，实现这一点的语法相当直观。
 
-To add a new column to a `DataFrame`, we use a syntax similar to that used when accessing an existing column. Specify the name of the new column by writing `df["column"]`, then assign this to a `Series` or array containing the values that will populate this column.
+要向 `DataFrame` 添加新列，我们使用的语法与访问现有列时类似。通过编写 `df["column"]` 指定新列的名称，然后将其赋值为包含该列填充值的 `Series` 或数组。
 
 ```python
 # Create a Series of the length of each name. 
@@ -353,7 +351,7 @@ babynames.head(5)
 4    CA   F  1910   Frances    134             7
 ```
 
-If we need to later modify an existing column, we can do so by referencing this column again with the syntax `df["column"]`, then re-assigning it to a new `Series` or array of the appropriate length.
+如果之后需要修改现有列，我们可以再次使用 `df["column"]` 语法引用该列，然后将其重新赋值为长度匹配的新 `Series` 或数组。
 
 ```python
 # Modify the “name_lengths” column to be one less than its original value
@@ -370,7 +368,7 @@ babynames.head()
 4    CA   F  1910   Frances    134             6
 ```
 
-We can rename a column using the `.rename()` method. It takes in a dictionary that maps old column names to their new ones.
+我们可以使用 `.rename()` 方法重命名列。它接收一个将旧列名映射到新列名的字典。
 
 ```python
 # Rename “name_lengths” to “Length”
@@ -387,7 +385,7 @@ babynames.head()
 4    CA   F  1910   Frances    134       6
 ```
 
-If we want to remove a column or row of a `DataFrame`, we can call the `.drop` [(documentation)](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.drop.html) method. Use the `axis` parameter to specify whether a column or row should be dropped. Unless otherwise specified, `pandas` will assume that we are dropping a row by default.
+如果我们想从 `DataFrame` 中删除一列或一行，可以调用 `.drop` [(文档)](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.drop.html) 方法。使用 `axis` 参数指定要删除的是列还是行。除非另有说明，`pandas` 默认假设我们要删除的是行。
 
 ```python
 # Drop our new "Length" column from the DataFrame
@@ -404,9 +402,9 @@ babynames.head(5)
 4    CA   F  1910   Frances    134
 ```
 
-Notice that we *re-assigned* `babynames` to the result of `babynames.drop(...)`. This is a subtle but important point: `pandas` table operations **do not occur in-place**. Calling `df.drop(...)` will output a *copy* of `df` with the row/column of interest removed without modifying the original `df` table. 
+注意，我们将 `babynames` *重新赋值*为了 `babynames.drop(...)` 的结果。这是一个微妙但重要的细节：`pandas` 的表操作**不会原地（in-place）发生**。调用 `df.drop(...)` 会输出一个移除了目标行/列的 `df` *副本*，而不会修改原始的 `df` 表。 
 
-In other words, if we simply call:
+换句话说，如果我们仅仅调用：
 
 ```python
 # This creates a copy of `babynames` and removes the column "Name"...
@@ -426,13 +424,13 @@ babynames.head(5)
 4    CA   F  1910   Frances    134
 ```
 
-## Useful Utility Functions
+## 常用工具函数
 
-`pandas` contains an extensive library of functions that can help shorten the process of setting and getting information from its data structures. In the following section, we will give overviews of each of the main utility functions that will help us in Data 100.
+`pandas` 包含一个庞大的函数库，有助于简化从其数据结构中设置和获取信息的过程。在接下来的部分中，我们将概述对 Data 100 最有帮助的主要工具函数。
 
-Discussing all functionality offered by `pandas` could take an entire semester! We will walk you through the most commonly-used functions and encourage you to explore and experiment on your own. 
+要讲完 `pandas` 提供的所有功能可能需要整整一个学期！我们将带你了解最常用的函数，并鼓励你自己去探索和尝试。 
 
-- `NumPy` and built-in function support
+- `NumPy` 和内置函数支持
 - `.shape`
 - `.size`
 - `.describe() `
@@ -441,11 +439,11 @@ Discussing all functionality offered by `pandas` could take an entire semester! 
 - `.unique()`
 - `.sort_values()`
 
-The `pandas` [documentation](https://pandas.pydata.org/docs/reference/index.html) will be a valuable resource in Data 100 and beyond.
+`pandas` [文档](https://pandas.pydata.org/docs/reference/index.html)将是 Data 100 及今后学习中的宝贵资源。
 
 ### `NumPy`
 
-`pandas` is designed to work well with `NumPy`, the framework for array computations you encountered in [Data 8](https://www.data8.org/su23/reference/#array-functions-and-methods). Just about any `NumPy` function can be applied to `pandas` `DataFrame`s and `Series`.
+`pandas` 专为与 `NumPy` 良好协同工作而设计，它是你在 [Data 8](https://www.data8.org/su23/reference/#array-functions-and-methods) 中接触过的数组计算框架。几乎任何 `NumPy` 函数都可以应用于 `pandas` 的 `DataFrame` 和 `Series`。
 
 ```python
 # Pull out the number of babies named Yash each year
@@ -480,11 +478,11 @@ np.max(yash_count)
 29
 ```
 
-### `.shape` and `.size`
+### `.shape` 与 `.size`
 
-`.shape` and `.size` are attributes of `Series` and `DataFrame`s that measure the "amount" of data stored in the structure. Calling `.shape` returns a tuple containing the number of rows and columns present in the `DataFrame` or `Series`. `.size` is used to find the total number of elements in a structure, equivalent to the number of rows times the number of columns. 
+`.shape` 和 `.size` 是 `Series` 和 `DataFrame` 的属性，用于衡量结构中存储的数据“体量”。调用 `.shape` 返回一个包含 `DataFrame` 或 `Series` 中行数和列数的元组。`.size` 用于查找结构中的元素总数，等于行数乘以列数。 
 
-Many functions strictly require the dimensions of the arguments along certain axes to match. Calling these dimension-finding functions is much faster than counting all of the items by hand.
+许多函数严格要求参数沿某些轴的维度相互匹配。调用这些查找维度的函数比手动逐个计数快得多。
 
 ```python
 # Return the shape of the DataFrame, in the format (num_rows, num_columns)
@@ -506,7 +504,7 @@ babynames.size
 
 ### `.describe()`
 
-If many statistics are required from a `DataFrame` (minimum value, maximum value, mean value, etc.), then `.describe()` [(documentation)](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) can be used to compute all of them at once.
+如果需要从 `DataFrame` 中获取多项统计指标（最小值、最大值、均值等），可以使用 `.describe()` [(文档)](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) 一次性计算出所有指标。
 
 ```python
 babynames.describe()
@@ -524,7 +522,7 @@ min      1910.000000       5.000000
 max      2022.000000    8260.000000
 ```
 
-A different set of statistics will be reported if `.describe()` is called on categorical data.
+如果对分类数据调用 `.describe()`，则会报告一组不同的统计指标。
 
 ```python
 babynames["Sex"].describe()
@@ -540,16 +538,16 @@ Name: Sex, dtype: object
 
 ### `.sample()`
 
-As we will see later in the semester, random processes are at the heart of many data science techniques (for example, train-test splits, bootstrapping, and cross-validation). `.sample()` [(documentation)](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sample.html) lets us quickly select random entries (a row if called from a `DataFrame`, or a value if called from a `Series`).
+正如我们将在本学期后面看到的，随机过程是许多数据科学技术的核心（例如训练集-测试集划分、自助法（bootstrapping）和交叉验证）。`.sample()` [(文档)](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sample.html) 让我们可以快速随机选取条目（从 `DataFrame` 调用时为一行，从 `Series` 调用时为一个值）。
 
-By default, `.sample()` selects entries *without* replacement. Pass in the argument `replace=True` to sample with replacement.
+默认情况下，`.sample()` 进行*无放回*抽样。传入参数 `replace=True` 即可进行有放回抽样。
 
 ```python
 # Sample a single row
 babynames.sample()
 ```
 
-Naturally, this can be chained with other methods and operators (`iloc`, etc.).
+自然，这可以与其他方法和运算符（如 `iloc` 等）链式调用。
 
 ```python
 # Sample 5 random rows, and select all columns after column 2
@@ -572,9 +570,9 @@ babynames[babynames["Year"] == 2000].sample(4, replace = True).iloc[:, 2:]
 
 ### `.value_counts()`
 
-The `Series.value_counts()` [(documentation)](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) method counts the number of occurrence of each unique value in a `Series`. In other words, it *counts* the number of times each unique *value* appears. This is often useful for determining the most or least common entries in a `Series`.
+`Series.value_counts()` [(文档)](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) 方法统计 `Series` 中每个唯一值出现的次数。换句话说，它*计算*每个唯一*值*出现的次数。这通常用于确定 `Series` 中最常见或最不常见的条目。
 
-In the example below, we can determine the name with the most years in which at least one person has taken that name by counting the number of times each name appears in the `"Name"` column of `babynames`. Note that the return value is also a `Series`.
+在下面的例子中，我们可以通过统计每个名字在 `babynames` 的 `"Name"` 列中出现的次数，来找出拥有最多“至少有一人使用该名字的年份”的名字。注意，返回值也是一个 `Series`。
 
 ```python
 babynames["Name"].value_counts().head()
@@ -592,7 +590,7 @@ Name: count, dtype: int64
 
 ### `.unique()`
 
-If we have a `Series` with many repeated values, then `.unique()` [(documentation)](https://pandas.pydata.org/docs/reference/api/pandas.unique.html) can be used to identify only the *unique* values. Here we return an array of all the names in `babynames`.
+如果我们有一个包含许多重复值的 `Series`，可以使用 `.unique()` [(文档)](https://pandas.pydata.org/docs/reference/api/pandas.unique.html) 仅识别出其中的*唯一*值。在这里，我们返回包含 `babynames` 中所有名字的数组。
 
 ```python
 babynames["Name"].unique()
@@ -605,7 +603,7 @@ array(['Mary', 'Helen', 'Dorothy', ..., 'Zae', 'Zai', 'Zayvier'],
 
 ### `.sort_values()`
 
-Ordering a `DataFrame` can be useful for isolating extreme values. For example, the first 5 entries of a row sorted in descending order (that is, from highest to lowest) are the largest 5 values. `.sort_values` [(documentation)](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) allows us to order a `DataFrame` or `Series` by a specified column. We can choose to either receive the rows in `ascending` order (default) or `descending` order.
+对 `DataFrame` 进行排序有助于分离出极值。例如，按降序（即从高到低）排列的行中的前 5 项就是最大的 5 个值。`.sort_values` [(文档)](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) 允许我们按指定列对 `DataFrame` 或 `Series` 进行排序。我们可以选择按 `ascending`（升序，默认）或 `descending`（降序）接收行。
 
 ```python
 # Sort the "Count" column from highest to lowest
@@ -621,7 +619,7 @@ babynames.sort_values(by="Count", ascending=False).head()
 283146    CA   M  1970  Michael   8196
 ```
 
-Unlike when calling `.value_counts()` on a `DataFrame`, we do not need to explicitly specify the column used for sorting when calling `.value_counts()` on a `Series`. We can still specify the ordering paradigm – that is, whether values are sorted in ascending or descending order.
+与在 `DataFrame` 上调用 `.value_counts()` 时不同，在 `Series` 上调用 `.value_counts()` 时，我们不需要显式指定用于排序的列。我们仍然可以指定排序方式——即值是按升序还是降序排列。
 
 ```python
 # Sort the "Name" Series alphabetically
@@ -637,14 +635,16 @@ babynames["Name"].sort_values(ascending=True).head()
 Name: Name, dtype: object
 ```
 
-## Custom Sorts
+## 自定义排序
 
-Now, let's try to solve a sorting problem using different approaches. Assume we want to find the longest baby names and sort our data accordingly.
+现在，让我们尝试用不同的方法解决一个排序问题。假设我们想找出最长的婴儿名字，并据此对数据进行排序。
 
-We'll start by loading the `babynames` dataset. Note that this dataset is filtered to only contain data from California.
+我们将从加载 `babynames` 数据集开始。请注意，该数据集已过滤为仅包含加利福尼亚州的数据。
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>点击查看代码</summary>
+
+```python
 # This code pulls census data and loads it into a DataFrame
 # We won't cover it explicitly in this class, but you are welcome to explore it on your own
 import warnings
@@ -671,7 +671,8 @@ with zf.open(ca_name) as fh:
 
 babynames.tail(10)
 ```
-````
+
+</details>
 
 ```python
 # This code pulls census data and loads it into a DataFrame
@@ -715,7 +716,7 @@ babynames.tail(10)
 407427    CA   M  2022     Zylo      5
 ```
 
-### Approach 1: Create a Temporary Column
+### 方法 1：创建临时列
 
 一种实现此目的的方法是先创建一个包含名称长度的列。
 
@@ -771,7 +772,7 @@ babynames.head(5)
 327358    CA   M  1993  Johnchristopher      5
 ```
 
-### Approach 2: Sorting using the `key` Argument
+### 方法 2：使用 `key` 参数排序
 
 另一种方法是使用 `.sort_values()` 的 `key` 参数。在这里，我们可以指定按 `"Name"` 值的长度进行排序。
 
@@ -788,7 +789,7 @@ babynames.sort_values("Name", key=lambda x: x.str.len(), ascending=False).head()
 312543    CA   M  1987  Franciscojavier      5
 ```
 
-### Approach 3: Sorting using the `map` Function
+### 方法 3：使用 `map` 函数排序
 
 我们还可以对 `Series` 使用 `map` 函数来解决这个问题。假设我们想按每个 `"Name"` 中的 `"dr"` 和 `"ea"` 数量对 `babynames` 表进行排序。我们将定义函数 `dr_ea_count` 来帮助我们。
 
@@ -831,8 +832,10 @@ babynames.head(5)
 308131    CA   M  1985  Deandrea      6
 ```
 
-## Parting Note
+## 结语
 
 Manipulating `DataFrames` 不是一天就能掌握的技能。由于 `pandas` 的灵活性，从点 A 到点 B 有许多不同的方法。我们建议尝试多种不同的方法来解决同一问题，以获得更多练习并更快地达到精通水平。
 
 接下来，我们将开始深入挖掘分组数据的机制。
+
+</details>

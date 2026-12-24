@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > - Acquaint yourself with the overarching goals of Data 100.
 > - Understand the stages of the data science lifecycle.
@@ -20,20 +21,16 @@ Ultimately, data science is the application of data-centric, computational, and 
 - Understand the world (science).
 - Solve problems (engineering).
 
-> **image — images/venn.png**
-> :alt: Venn Diagram illustrating that Data Science is the combination of hacking skills, math and statistics knowledgw, and substantive expertise.
-> :width: 450
+![Venn Diagram illustrating that Data Science is the combination of hacking skills, math and statistics knowledgw, and substantive expertise.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/venn.png)
 
 A true mastery of data science requires a deep theoretical understanding and strong grasp of domain expertise. This course will help you build on the former -- specifically, the foundation of your technical knowledge, allowing you to take data and produce useful insights on the world's most challenging and ambiguous problems. 
 
 > **note — Course Goals**
-> :class: dropdown
 > - Prepare you for advanced Berkeley courses in **data management, machine learning, and statistics.**
 > - Enable you to launch a career as a data scientist by providing experience working with **real-world data, tools, and techniques**.
 > - Empower you to apply computational and inferential thinking to address **real-world problems**.
 
 > **note — Some Topics We'll Cover**
-> :class: dropdown
 > - `pandas` and `NumPy`
 > - Exploratory Data Analysis
 > - Regular Expressions
@@ -47,7 +44,6 @@ A true mastery of data science requires a deep theoretical understanding and str
 > - PCA
 
 > **note — Prerequisites**
-> :class: dropdown
 > To ensure that you can get the most out of the course content, please make sure that you are familiar with: 
 >
 > - Using Python.
@@ -63,9 +59,7 @@ The data science lifecycle is a *high-level overview* of the data science workfl
 
 There are many variations of the data science lifecycle but the core ideas are all the same. In Data 100, we visualize the stages of the lifecycle using a flow diagram. Notice how there are two entry points. 
 
-> **image — images/data_life_cycle.PNG**
-> :alt: Data Science Lifecycle
-> :width: 500
+![Data Science Lifecycle](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/data_life_cycle.PNG)
 
 ### Ask a Question 
 
@@ -80,9 +74,7 @@ Posing questions is one of the primary ways the data science lifecycle begins. I
 - What are the metrics for our success?
     - This establishes a clear point to know when to conclude the project.
 
-> **image — images/ask_question.PNG**
-> :alt: Data Science Lifecycle: ask a question
-> :width: 500
+![Data Science Lifecycle: ask a question](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/ask_question.PNG)
 
 ### Obtain Data 
 
@@ -97,9 +89,7 @@ The second entry point to the lifecycle is by obtaining data. A careful analysis
     
 Key procedures: *data acquisition*, *data cleaning*
 
-> **image — images/data_acquisition.PNG**
-> :alt: Data science lifecycle: obtain data
-> :width: 500
+![Data science lifecycle: obtain data](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/data_acquisition.PNG)
 
 ### Understand the Data
 
@@ -116,9 +106,7 @@ Raw data itself is not inherently useful. It's impossible to discern all the pat
     
 Key procedures: *exploratory data analysis*, *data visualization*.
 
-> **image — images/understand_data.PNG**
-> :alt: Data science lifecycle: understand the data
-> :width: 500
+![Data science lifecycle: understand the data](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/understand_data.PNG)
 
 ### Understand the World
 
@@ -135,9 +123,7 @@ From here, we may choose to report our results, or possibly conduct more analysi
 
 Key procedures: *model creation*, *prediction*, *inference*.
 
-> **image — images/understand_world.PNG**
-> :alt: Data science lifecycle: understand the world
-> :width: 500
+![Data science lifecycle: understand the world](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/understand_world.PNG)
 
 The data science lifecycle is meant to be a set of general guidelines rather than a hard set of requirements. In our journey exploring the lifecycle, we'll cover both the underlying theory and technologies used in data science. By the end of the course, we hope that you start to see yourself as a data scientist.
 
@@ -153,14 +139,11 @@ Data scientists work with data stored in a variety of formats. This class focuse
 
 Tabular data is one of the most common systems that data scientists use to organize data. This is in large part due to the simplicity and flexibility of tables. Tables allow us to represent each **observation**, or instance of collecting data from an individual, as its own *row*. We can record each observation's distinct characteristics, or **features**, in separate *columns*.
 
-
 To see this in action, we'll explore the `elections` dataset, which stores information about political candidates who ran for president of the United States in previous years.
 
 In the `elections` dataset, each row (blue box) represents one instance of a candidate running for president in a particular year. For example, the first row represents Andrew Jackson running for president in the year 1824. Each column (yellow box) represents one characteristic piece of information about each presidential candidate. For example, the column named "Result" stores whether or not the candidate won the election. 
 
-> **image — images/row_col.png**
-> :alt: Dataframe with a row and a column highlighted
-> :width: 500
+![Dataframe with a row and a column highlighted](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/row_col.png)
 
 Your work in Data 8 helped you grow very familiar with using and interpreting data stored in a tabular format. Back then, you used the `Table` class of the `datascience` library, a special programming library created specifically for Data 8 students.
 
@@ -189,9 +172,7 @@ There are three fundamental data structures in `pandas`:
 
 `DataFrame`s, `Series`, and Indices can be represented visually in the following diagram, which considers the first few rows of the `elections` dataset.
 
-> **image — images/df_elections.png**
-> :alt: Illustration of how a series can be extracted from a dataframe. The index remains the same.
-> :width: 600
+![Illustration of how a series can be extracted from a dataframe. The index remains the same.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/intro_lec/images/df_elections.png)
 
 Notice how the **DataFrame** is a two-dimensional object — it contains both rows and columns. The **Series** above is a singular column of this `DataFrame`, namely the `Result` column. Both contain an **Index**, or a shared list of row labels (the integers from 0 to 4, inclusive).
 

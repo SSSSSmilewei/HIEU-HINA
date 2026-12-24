@@ -4,17 +4,15 @@
 > - 使用变换分析两个变量之间的关系。
 > - 根据可视化理论概念评估可视化的质量。
 
-## Relationships Between Quantitative Variables
+## 定量变量之间的关系
 
 到目前为止，我们已经讨论了如何可视化单变量分布。超越这一点，我们想要了解变量之间的**关系**（即双变量或多变量分布）
 
 下面的图表是单变量、双变量和多变量分布的高级概述。
 
-> **image — images/distribution_summary.png**
-> :alt: Illustration of what plots are appropriate based on the variables being used.
-> :width: 700px
+![Illustration of what plots are appropriate based on the variables being used.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/distribution_summary.png)
 
-#### Scatter Plots
+#### 散点图
 
 **散点图**是表示两个定量变量之间关系的最有用的工具之一。它们在评估变量之间关系的强度或相关性方面尤为重要。这些关系知识随后可以促使我们在建模过程中做出决策。
 
@@ -71,7 +69,7 @@ sns.scatterplot(data = wb, x = "per capita: % growth: 2016", \
 plt.title("Female adult literacy against % growth");
 ```
 
-##### Overplotting 
+##### 过绘制（Overplotting）
 
 虽然上面的图表传达了两个绘图变量之间的总体关系，但它们都存在一个主要局限——**过拟合**。过拟合发生在具有相似数值的散点相互堆叠在一起，使难以看到可视化中实际绘制的散点数量。注意在图表的右上角区域，我们很难轻易知道到底绘制了多少个点。这使得我们的可视化难以解释。
 
@@ -104,7 +102,7 @@ plt.ylabel("Female adult literacy rate (jittered)")
 plt.title("Female adult literacy against % growth");
 ```
 
-#### `lmplot` and `jointplot`
+#### `lmplot` 与 `jointplot`
 
 `seaborn` 还包括几个内置函数来创建更复杂的散点图。两个最常用的例子是 `sns.lmplot` 和 `sns.jointplot`。
 
@@ -128,7 +126,7 @@ plt.suptitle("Female adult literacy against % growth")
 plt.subplots_adjust(top=0.9);
 ```
 
-#### Hex plots
+#### 六边形分箱图（Hex plots）
 
 对于具有非常大量数据点的数据集，抖动不太可能完全解决过度绘图的问题。在这些情况下，我们可以通过数据的*密度*来尝试可视化数据，而不是显示每个单独的数据点。
 
@@ -146,7 +144,7 @@ plt.suptitle("Female adult literacy against % growth")
 plt.subplots_adjust(top=0.9);
 ```
 
-#### Contour Plots
+#### 等高线图
 
 **等高线图** 是绘制两个变量联合分布的另一种方式。等高线图的解读方式类似于 [等高线地图](https://gisgeography.com/contour-lines-topographic-map/)。每条等高线代表该区域内数据点密度相同的区域。标记为较深颜色的等高线代表该区域内数据点更多（更高的密度）。
 
@@ -160,7 +158,7 @@ sns.kdeplot(data = wb, x = "per capita: % growth: 2016", \
 plt.title("Female adult literacy against % growth");
 ```
 
-## Transformations
+## 变换
 
 我们现在已经深入地介绍了可视化，深入研究了各种形式的可视化、绘图库以及高层理论。
 
@@ -196,7 +194,7 @@ plt.title("Gross national income per capita against population density");
 
 我们最常用的一种方法是将关系**线性化**。如果我们找到一种转换，使两个变量的散点图线性化，我们就可以“回溯”找到变量之间的精确关系。这在两个主要方面帮助我们。首先，线性关系特别简单易于解释——我们对线性趋势的斜率和截距代表什么，以及它们如何帮助我们理解两个变量之间的关系有直观的认识。其次，线性关系是线性模型的基础。我们将在下周详细探讨线性建模。正如我们很快就会看到的，当我们处理线性化数据时，线性模型会变得更加有效。
 
-### Linearization and Applying Transformations
+### 线性化与应用变换
 
 要线性化关系，首先要问自己：什么让数据是非线性的？对于可视化中的每个变量重复这个问题是有帮助的。
 
@@ -309,12 +307,12 @@ $$y = e^{mx+b} = e^{mx}e^b$$
 
 当我们插入上面计算出的 $m$ 和 $b$ 的值时，就会发生一些有趣的事情。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> :open: falsepython
+```python
 
 # Now, plug the values for m and b into the relationship between the untransformed x and y
-
 plt.scatter(
     model_df["math"],
     model_df["gni"],
@@ -329,9 +327,9 @@ plt.plot(
 plt.xlabel("% of 15-year-olds at lowest math proficiency")
 plt.ylabel("Gross national income per capita")
 plt.legend();
-
 ```
-````
+
+</details>
 
 ```python
 
@@ -362,7 +360,7 @@ plt.legend();
 
 线性化将成为我们下周开始线性建模工作的重要工具。
 
-### Additional Remarks
+### 补充说明
 
 可视化需要大量的思考！
 
@@ -385,7 +383,7 @@ plt.legend();
 
 接下来，我们将深入探讨可视化背后的理论。
 
-## Visualization Theory
+## 可视化理论
 
 本节标志着转向本讲座第二大主题 - 可视化理论。我们将讨论可视化的抽象性质，并分析它们如何传达信息。
 
@@ -394,70 +392,56 @@ plt.legend();
 1. 帮助我们理解数据和结果，
 2. 与他人交流我们的结果和结论。
 
-### Information Channels
+### 信息通道
 
 可视化能够通过各种编码传达信息。在本讲座的剩余部分中，我们将研究颜色、标度、深度等的使用。
 
-#### Encodings in Rugplots
+#### 地毯图中的编码
 
 在之前对地毯图的讨论中，我们可能忽略的一个细节是编码的重要性。地毯图之所以有效，是因为它们利用线条粗细来编码频率。考虑以下图示：
 
-> **image — images/rugplot_encoding.png**
-> :alt: A dataframe is shown with an arrow pointing to lines, one per row labeled Mark (represents a datum). From there, another arrow points to values like 10x, 15px, and NONE labeled Encoding (Maps datum to visual position). Finally, a last arrow points to a rug plot.
-> :width: 600px
+![A dataframe is shown with an arrow pointing to lines, one per row labeled Mark (represents a datum). From there, another arrow points to values like 10x, 15px, and NONE labeled Encoding (Maps datum to visual position). Finally, a last arrow points to a rug plot.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/rugplot_encoding.png)
 
-#### Multi-Dimensional Encodings
+#### 多维编码
 
 编码也适用于表示多维数据。注意以下可视化如何突出显示数据的四个不同“维度”：
 
-- X-axis
-- Y-axis
-- Area
-- Color
+- X 轴
+- Y 轴
+- 面积
+- 颜色
 
-> **image — images/mutli_dim_encodings.png**
-> :alt: Example plot using four dimensions of the data.
-> :width: 400px
+![Example plot using four dimensions of the data.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/mutli_dim_encodings.png)
 
 人类的视觉感知系统只能在三维平面上可视化数据，但如您所见，我们可以编码更多信息通道。
 
-### Harnessing X|Y
+### 善用 X|Y 轴
 
-#### Consider the Scale of the Data
+#### 考虑数据的尺度
 
 然而，我们应该小心不要通过操纵尺度或轴来误导数据中的关系。下图错误地描绘了同一个图上两个看起来是独立的关系。作者显然改变了y轴的尺度来误导观众。
 
-> **image — images/wrong_scale_viz.png**
-> :alt: Two lines representing two differnt things, cancer screenings and abortions are shown overlapping with each other.
-> :width: 350px
+![Two lines representing two differnt things, cancer screenings and abortions are shown overlapping with each other.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/wrong_scale_viz.png)
 
 注意向下倾斜的线段包含数百万的值，而向上倾斜的线段只包含接近三十万的值。这些线不应该相交。
 
 当数据的大小差异很大时，建议分析百分比而不是计数。以下图表正确显示了癌症筛查率和流产率的趋势。
 
-> **image — images/good_viz_scale_1.png**
-> :alt: Now you can see that the cancer screen line is way above the line for abortions
-> :width:345
+![Now you can see that the cancer screen line is way above the line for abortions](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/good_viz_scale_1.png)
 
-> **image — images/good_viz_scale_2.png**
-> :alt: Another way to visualize the percent change in the number of procedures, this time with a bar chart.
-> :width:345
+![Another way to visualize the percent change in the number of procedures, this time with a bar chart.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/good_viz_scale_2.png)
 
-#### Reveal the Data
+#### 揭示数据
 
 优秀的可视化不仅要考虑数据的尺度，还要在轴的使用方式上最佳地传达信息。例如，数据科学家通常会设置特定的轴限来突出他们最感兴趣的可视化部分。
 
-> **image — images/unrevealed_viz.png**
-> :alt: Line plot showing COVID-19 cases from March 2020 to April 2021.
-> :width:345
+![Line plot showing COVID-19 cases from March 2020 to April 2021.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/unrevealed_viz.png)
 
-> **image — images/revealed_viz.png**
-> :alt: The same data is shown, this time zoomed in on March 2020 to May 2020.
-> :width:345
+![The same data is shown, this time zoomed in on March 2020 to May 2020.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/revealed_viz.png)
 
 右侧的可视化捕捉了2020年3月冠状病毒病例的趋势。从仅看左侧的可视化，一个观众可能会错误地认为冠状病毒在2020年3月4日开始飙升。然而，第二个插图讲述了不同的故事——病例在接近2020年3月21日时上升。
 
-### Harnessing Color
+### 善用颜色
 
 颜色是可视化中另一个重要的特征，它所做的不仅仅是肉眼所见。
 
@@ -465,31 +449,23 @@ plt.legend();
 
 世界上5-8%的红绿色盲患者，所以我们必须非常注意我们的配色方案。我们希望尽可能使这些方案易于访问。选择一组协同工作的颜色显然是一项具有挑战性的任务！
 
-#### Colormaps
+#### 色彩映射（Colormaps）
 
 色彩映射是将像素数据映射到颜色值的函数，它们通常用于突出图像的不同部分。让我们研究一些色彩映射的属性。
 
-**Jet Colormap:**
+**Jet 色彩映射：**
 
-> **image — images/jet_colormap.png**
-> :alt: Jet Colormap with vivid colors
-> :width: 250px
+![Jet Colormap with vivid colors](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_colormap.png)
 
 **Viridis 色彩映射**
 
-> **image — images/viridis_colormap.png**
-> :alt: Viridis Colormap with less bright colors.
-> :width: 250px
+![Viridis Colormap with less bright colors.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/viridis_colormap.png)
 
 Jet 色彩映射因容易误导而臭名昭著。虽然它看起来比 viridis 更鲜艳，但激进的颜色无法很好地编码数值数据。为了理解原因，让我们分析以下图像。
 
-> **image — images/jet_four_by_four.png**
-> :alt: Four different color palettes are used to show the same four sets of data.
-> :width: 300px
+![Four different color palettes are used to show the same four sets of data.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_four_by_four.png)
 
-> **image — images/jet_3_images.png**
-> :alt:Comparison of black and white with Jet.
-> :width: 300px
+![Comparison of black and white with Jet.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_3_images.png)
 
 第一个图表比较了多种色图如何表示像素数据从高强度到低强度的转换。这些包括 jet 色图（第 a 行）和灰度（第 b 行）。请注意，灰度图像在平滑转换像素数据方面做得最好。jet 色图在这方面是最差的——第（a）行中的四个图像看起来像是由单个颜色组成的混合。
 
@@ -499,21 +475,17 @@ Jet 色彩映射因容易误导而臭名昭著。虽然它看起来比 viridis �
 
 **jet 色图感知**
 
-> **image — images/jet_perceptually_uniform.png**
-> :alt: Jet colormap is perceived as a piecewise linear function. 
-> :width:300
+![Jet colormap is perceived as a piecewise linear function.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/jet_perceptually_uniform.png)
 
 **Viridis 色图感知**
 
-> **image — images/viridis_perceptually_uniform.png**
-> :alt: Viridis colormap is perceived as a straight line.
-> :width: 336
+![Viridis colormap is perceived as a straight line.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/viridis_perceptually_uniform.png)
 
 jet 色图在很大程度上具有误导性，因为它不是感知均匀的。**感知均匀色图**具有这样的属性：如果像素数据从 0.1 变化到 0.2，感知变化与数据从 0.8 变化到 0.9 的感知变化相同。
 
 请注意，所述的这种均匀性在 viridis 色图中显示的线性趋势中存在。另一方面，jet 色图在很大程度上是非线性的——这正是它被认为是一个更差的色图的原因。
 
-#### Sequential and Diverging Colormaps
+#### 顺序型与发散型色彩映射
 
 我们可以使用不同类型的彩色映射（colormaps），具体取决于我们想要用定量数据传达什么。
 
@@ -523,13 +495,11 @@ jet 色图在很大程度上具有误导性，因为它不是感知均匀的。*
 
 我们始终选择的色图应反映我们希望可视化传达的信息。
 
-### Harnessing Markings
+### 善用标记
 
 在我们早期的多维编码讨论中，我们分析了一个具有四个伪维度的散点图：两个坐标轴、面积和颜色。这些是否适合使用？下面的图分析了人类眼睛能否很好地区分这些“标记”。
 
-> **image — images/markings_viz.png**
-> :alt: Examples of markings.
-> :width: 400
+![Examples of markings.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/markings_viz.png)
 
 本图表有一些关键要点
 
@@ -537,29 +507,23 @@ jet 色图在很大程度上具有误导性，因为它不是感知均匀的。*
 - 避免饼图！角度判断不准确。
 - 面积和体积难以区分（面积图、词云等）。
 
-### Harnessing Conditioning
+### 善用条件分面（Conditioning）
 
- Conditioning 是比较属于不同组别的数据的过程。我们以前在叠加分布、并排箱线图和带分类编码的散点图中见过这种情况。在这里，我们将介绍形式化这些例子的术语。
+Conditioning 是比较属于不同组别的数据的过程。我们以前在叠加分布、并排箱线图和带分类编码的散点图中见过这种情况。在这里，我们将介绍形式化这些例子的术语。
 
 考虑这样一个例子，我们想要分析不同教育水平下男性和女性的收入收益。有多种方法来比较这些数据。
 
-> **image — images/male_female_earnings_barplot.png**
-> :alt: Bar plot of earnings separated by gender.
-> :width: 360
+![Bar plot of earnings separated by gender.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/male_female_earnings_barplot.png)
 
-> **image — images/male_female_earnings_scatterplot.png**
-> :alt: Scatterplot of earnings separated by gender.
-> :width: 340
+![Scatterplot of earnings separated by gender.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/male_female_earnings_scatterplot.png)
 
-柱状图是**并置**的例子：在同一刻度上并排放置多个图。散点图是**叠加**的例子：在其他密度曲线和散点图上方叠加多个图。 
+柱状图是**并置**的例子：在同一刻度上并排放置多个图。散点图是**叠加**的例子：在其他密度曲线和散点图上方叠加多个图。
 
 哪种更好取决于具体问题。这里，叠加使精确工资差从快速一瞥中非常明显。然而，许多复杂图表传达的信息有利于使用并置。下面是一个例子。
 
-> **image — images/small_multiples.png**
-> :alt: Plot example with the geographic representation of the United States repeated multiple times.
-> :width: 600                             
+![Plot example with the geographic representation of the United States repeated multiple times.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/small_multiples.png)
 
-### Harnessing Context
+### 善用上下文
 
 伟大可视化的最后一个组成部分也许是最关键的——上下文的使用。在Data 8中，我们反复听到的最佳实践包括添加信息标题、轴标签和描述性说明。
 
@@ -578,24 +542,18 @@ jet 色图在很大程度上具有误导性，因为它不是感知均匀的。*
 - 注意重要的特征，
 - 描述从图表中得出的结论。
 
-### Examples of Bad Visualization
+### 不良可视化示例
 
 经过对众多良好可视化实践的审查，检查可视化元素的不当使用如何对解读产生负面影响也会很有帮助。
 
-> **image — images/bad_vis1.png**
-> :alt: Bad visualization showing candidates with party support.
-> :width: 600
+![Bad visualization showing candidates with party support.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/bad_vis1.png)
 
 在本例中，颜色使用不当，导致难以区分和比较“Yes”类别与其他“No”类别。此外，类别顺序没有明确对齐，这使得观众更难快速理解结果。
 
-> **image — images/bad_vis2.png**
-> :alt: Bad visualization number of month since the start of 2017 and the highway vehicle miles traveled for all systems.
-> :width: 600
+![Bad visualization number of month since the start of 2017 and the highway vehicle miles traveled for all systems.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/bad_vis2.png)
 
 在本例中，“自2017年初以来经过的月份”使读者难以解释时间线。此外，y轴上使用的科学记数法难以阅读，并且对于一般观众来说可能令人困惑。
 
-> **image — images/bad_vis3.png**
-> :alt: Bad visualization showing density of Mother's single years of age.
-> :width: 600
+![Bad visualization showing density of Mother's single years of age.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/visualization_2/images/bad_vis3.png)
 
 在本例中，由于直方图的箱设置不当，数据看起来似乎缺失，这给人一种值缺失的印象，但实际上这种情况不太可能发生。

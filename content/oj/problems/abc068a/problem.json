@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "This contest, AtCoder Beginner Contest, is abbreviated as ABC.\n\nWhen we refer to a specific round of ABC, a $three-digit$ number is appended after ABC. For example, ABC680 is the 680th round of ABC.\n\nWhat is the abbreviation for the $N-th$ round of ABC? Write a program to output the answer.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the abbreviation for the $N-th$ round of ABC.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n100\n\nOutput:\nABC100\n```\n\n**Example 2**\n\n```text\nInput:\n425\n\nOutput:\nABC425\n```\n\n**Example 3**\n\n```text\nInput:\n999\n\nOutput:\nABC999\n```\n\n### Note\n\n### Constraints\n\n* 100 ≤ N ≤ 999\n"
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "This contest, AtCoder Beginner Contest, is abbreviated as ABC.\n\nWhen we refer to a specific round of ABC, a $three-digit$ number is appended after ABC. For example, ABC680 is the 680th round of ABC.\n\nWhat is the abbreviation for the $N-th$ round of ABC? Write a program to output the answer.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the abbreviation for the $N-th$ round of ABC.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n100\n\nOutput:\nABC100\n```\n\n**Example 2**\n\n```text\nInput:\n425\n\nOutput:\nABC425\n```\n\n**Example 3**\n\n```text\nInput:\n999\n\nOutput:\nABC999\n```\n\n### Note\n\n### Constraints\n\n* 100 ≤ N ≤ 999\n",
+  "rating": 500
 }

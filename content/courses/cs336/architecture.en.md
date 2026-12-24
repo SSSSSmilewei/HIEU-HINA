@@ -47,81 +47,30 @@ The organization of Query, Key, Value heads has evolved in parallel: multi-head 
 - Llama-2-7B keeps full multi-head attention (32 KV sets); 70B drops to GQA with 8 KV heads; from Llama-3 the whole family uses GQA
 - counting the table above item by item yields about $6.7\ \mathrm{B}$ parameters — exactly what the Lecture 2 calculator counts
 
-### Worked code: one pre-norm layer in pure Python
+### Dataflow pseudocode: one pre-norm layer forward
 
-```python
-# One pre-norm Transformer layer in pure Python: RMSNorm + RoPE attention + SwiGLU.
-import math
+```text
+# Conceptual dataflow of one Pre-Norm Transformer block (causal self-attention + SwiGLU)
+input: hidden states x[0..T-1] of dimension d
 
-seed = 42
-def rnd():                       # deterministic pseudo-random weights -> reproducible demo
-    global seed
-    seed = (1103515245 * seed + 12345) % (2 ** 31)
-    return seed / 2 ** 30 - 1.0
+# Sublayer 1: Pre-Norm + RoPE Causal Self-Attention + Residual
+x_norm[t]  <-  RMSNorm(x[t])                          # normalize BEFORE attention
+q[t]       <-  RoPE(W_Q * x_norm[t], pos = t)
+k[t]       <-  RoPE(W_K * x_norm[t], pos = t)
+v[t]       <-  W_V * x_norm[t]
+for each query position i in 0..T-1:
+    scores <-  [ dot(q[i], k[j]) / sqrt(d_head)  for j = 0..i ]   # causal mask + 1/sqrt(d)
+    probs  <-  softmax(scores)
+    att[i] <-  sum_{j=0..i} probs[j] * v[j]
+x[t]       <-  x[t] + W_O * att[t]                    # identity residual trunk
 
-def mat(r, c):
-    return [[rnd() for _ in range(c)] for _ in range(r)]
-
-def lin(W, x):
-    return [sum(w * v for w, v in zip(row, x)) for row in W]
-
-def rmsnorm(x, eps=1e-6):        # x / sqrt(mean(x^2) + eps), elementwise gain omitted
-    rms = math.sqrt(sum(v * v for v in x) / len(x) + eps)
-    return [v / rms for v in x]
-
-def rope(x, pos):                # rotate each (even, odd) pair by pos * theta_i
-    out = list(x)
-    for i in range(len(x) // 2):
-        ang = pos * 10000 ** (-2 * i / len(x))
-        c, s = math.cos(ang), math.sin(ang)
-        out[2 * i] = c * x[2 * i] - s * x[2 * i + 1]
-        out[2 * i + 1] = s * x[2 * i] + c * x[2 * i + 1]
-    return out
-
-def softmax(z):
-    e = [math.exp(v - max(z)) for v in z]
-    return [v / sum(e) for v in e]
-
-def silu(v):
-    return v / (1 + math.exp(-v))
-
-def swiglu(x, W1, W2, W3):       # W2(silu(W1 x) * W3 x): gate branch times up branch
-    hidden = [a * b for a, b in zip(map(silu, lin(W1, x)), lin(W3, x))]
-    return lin(W2, hidden)
-
-dot = lambda a, b: sum(u * v for u, v in zip(a, b))
-
-# --- check 1: RMSNorm of (3, 4) divides by sqrt(mean(x^2)) = sqrt(12.5) ---
-print("rmsnorm((3, 4))   =", [round(v, 4) for v in rmsnorm([3.0, 4.0])])
-
-# --- check 2: <R_m q, R_n k> depends only on the gap m - n ---
-q, k = [1.0, 2.0, 3.0, 4.0], [0.5, -1.0, 2.0, 0.3]
-print("dot(R_3 q, R_1 k) =", round(dot(rope(q, 3), rope(k, 1)), 6))
-print("dot(R_7 q, R_5 k) =", round(dot(rope(q, 7), rope(k, 5)), 6))
-
-# --- one pre-norm layer forward over T tokens (single head, causal) ---
-d, T, nff = 8, 4, 16
-Wq, Wk, Wv, Wo = mat(d, d), mat(d, d), mat(d, d), mat(d, d)
-W1, W2, W3 = mat(nff, d), mat(d, nff), mat(nff, d)
-tokens = [lin(mat(d, d), [rnd() for _ in range(d)]) for _ in range(T)]
-
-x = list(tokens)
-xn = [rmsnorm(t) for t in x]                    # normalize BEFORE the block: pre-norm
-qs = [rope(lin(Wq, t), i) for i, t in enumerate(xn)]
-ks = [rope(lin(Wk, t), i) for i, t in enumerate(xn)]
-vs = [lin(Wv, t) for t in xn]
-att = []
-for i in range(T):                              # causal: attend to positions 0..i only
-    w = softmax([dot(qs[i], ks[j]) for j in range(i + 1)])
-    att.append([sum(wj * vs[j][c] for j, wj in enumerate(w)) for c in range(d)])
-x = [[a + o for a, o in zip(t, lin(Wo, att[i]))] for i, t in enumerate(x)]   # residual 1
-xn = [rmsnorm(t) for t in x]
-x = [[a + f for a, f in zip(t, swiglu(n, W1, W2, W3))] for t, n in zip(x, xn)]
-print("layer out [0]     =", [round(v, 4) for v in x[0]])
-print("layer out [T-1]   =", [round(v, 4) for v in x[-1]])
+# Sublayer 2: Pre-Norm + SwiGLU FFN + Residual
+x_norm[t]  <-  RMSNorm(x[t])                          # normalize BEFORE FFN
+ffn[t]     <-  W_2 * ( SiLU(W_1 * x_norm[t]) (*) (W_3 * x_norm[t]) )
+x[t]       <-  x[t] + ffn[t]                          # identity residual trunk
 ```
 
-Running it prints `rmsnorm((3, 4)) = [0.8485, 1.1314]` — the hand computation above — and two rotated inner products with the same gap of 2, both `5.862195`, verifying RoPE's relative-position invariance; the layer forward (normalize, attend, add; then normalize, SwiGLU, add) then runs over 4 tokens. The two `x = x + f(Norm(x))` updates are the whole of Pre-Norm: the normalizer moves off the residual trunk, leaving only additions on it.
+Connecting each step back to the formulas above: `RMSNorm((3, 4))` divides by $\sqrt{12.5} \approx 3.5355$ to yield `(0.8485, 1.1314)`; for any vectors $q, k$, two rotated inner products sharing the same offset $m - n = 2$, namely $\langle R_3 q, R_1 k\rangle$ and $\langle R_7 q, R_5 k\rangle$, are numerically identical; and attention scores must divide by $\sqrt{d_{\text{head}}}$ to prevent softmax saturation. The two `x = x + f(Norm(x))` updates are the whole of Pre-Norm: normalization moves off the residual trunk, leaving only identity additions on it.
 
 ### Common pitfalls
 
@@ -129,8 +78,8 @@ Running it prints `rmsnorm((3, 4)) = [0.8485, 1.1314]` — the hand computation 
 - **Naive RoPE extrapolation**: feed a model trained at 4K a 32K context and rotation angles leave the trained range — quality collapses; do position interpolation or NTK-aware base scaling first.
 - **Tied weights count once**: when the embedding and output head are tied (weight tying), count the shared matrix once, $Vd$; counting it twice corrupts both accounting and reproduction.
 - **Forgetting the SwiGLU width fix**: the three-matrix FFN has one more up-projection than the two-matrix one, so the hidden width must drop to about $\tfrac{8}{3}d$ (11008 is $\tfrac{8}{3}\times 4096$ rounded up to a multiple of 256) or the parameter count quietly balloons.
-- **GQA does not save weights**: MQA/GQA shrink the KV cache and bandwidth (inference-side memory), not the attention projection parameters; expecting parameter savings from them misses the category.
+- **Misreading where GQA's savings matter most**: GQA does reduce the parameter count of the $W_K$ and $W_V$ projections (proportionally to the KV group ratio), yet its primary systems motivation is shrinking KV-cache memory and decoding bandwidth during inference — so models often reallocate the saved parameters back into FFN width.
 
 ### Practice and self-check
 
-Finish [Assignment 1, Task 2 "RMSNorm and SwiGLU Forward"](/workspace/cs336/a1-basics) and [Task 3 "RoPE Rotary Position Embedding"](/workspace/cs336/a1-basics) in the workspace: turn the three formulas on this page into vectorized implementations and match the PyTorch reference on every case. The comprehension questions on this item check whether you really read this page: the modern normalization combo, the key property of RoPE, the RMSNorm denominator worked example, and the gated structure of SwiGLU. When you need a review, return to the [lecture page](/courses/cs336/learn/architecture) and read the bilingual editions side by side.
+Finish [Assignment 1, Task 2 "RMSNorm and SwiGLU Forward"](/workspace/cs336/a1-basics) and [Task 3 "RoPE Rotary Position Embedding"](/workspace/cs336/a1-basics) in the workspace: implement the three formulas by hand in the pure-Python sandbox and pass all public and hidden numerical test cases. The comprehension questions on this item check whether you really read this page: the modern normalization combo, the key property of RoPE, the RMSNorm denominator worked example, and the gated structure of SwiGLU. When you need a review, return to the [lecture page](/courses/cs336/learn/architecture) and read the bilingual editions side by side.

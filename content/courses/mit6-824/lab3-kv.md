@@ -1,10 +1,10 @@
-# 实验 3：线性一致键值服务（站内判题）
+# 站内判题 3（OJ-3）：线性一致键值服务
 
 > 本页整理自 MIT 6.5840 官方课程材料（© MIT），仅供协会内部非商业学习使用；非官方翻译。
 
 ## 这个实验做什么
 
-官方的键值服务实验（2026 课表里的 Lab 4，kvraft）在 Raft 之上搭一个容错的键值存储：客户端通过 Clerk 库发起 Put / Append / Get，请求经 Raft 复制到每个副本，只要多数服务器活着，服务就能继续工作。官方对这套服务有两条硬性要求：Put 必须做到 at-most-once（同一个请求至多执行一次），全部操作的历史必须线性一致（linearizable）。
+官方的键值服务实验（2026 课表里的 Lab 4，kvraft）在 Raft 之上搭一个容错的键值存储：2025/2026 新版 `kvraft` 改为与 Lab 2 一致的带版本号 `Put(key, value, version) / Get(key)`（不再包含 `Append`），而 2020–2023 经典版则采用 `Put / Append / Get` 配 `(clerkId, seqId)` 去重表。无论哪个版本，请求都经 Raft 复制到每个副本，只要多数服务器活着服务就持续可用，且都有两条硬性要求：写操作必须做到 at-most-once（同一个请求至多执行一次），全部操作的历史必须线性一致（linearizable）。站内 `kv-dedup` 选用经典的 `Put / Append / Get` 去重模型，因为 `Append` 一旦重复执行就会在结果里直接暴露。
 
 这两条不是工程杂务，而是这个实验里真正难写对的部分：
 
@@ -26,7 +26,7 @@
 
 seq 由每个 clerk 单调递增地编号，所以「相等」必然是超时重发、「更小」必然是过期请求，两种都不该再执行。
 
-操作与应答的约定如下，对应官方的 Put / Append / Get；键和值都是小写字母与数字、不含空格的串：
+操作与应答的约定如下，采用经典版 `kvraft` 的 `Put / Append / Get`（与 2026 新版带版本号的 `Put/Get` 区分，原理同样是保障 at-most-once）；键和值都是小写字母与数字、不含空格的串：
 
 ```text
 P clerk seq key value   Put(key, value): reply = key's value before this op
@@ -139,15 +139,15 @@ type op struct {
 
 ## 怎么提交与判题
 
-- 提交入口：课程页「实验 3」条目进入站内作业，在线编辑 `kv-dedup.go` 和 `kv-linearize.go`（只开放这两个文件），提交后自动判题。
-- 判题方式：Go 语言，`io` 型题目——从标准输入读入、向标准输出写出，与期望输出逐行比对。公开样例（上面两题各两个）在题面可见，另有隐藏测试用例（每题 3 个）一并评测。
+- 提交入口：课程页「站内判题 3（OJ-3）」条目进入站内作业，在线编辑 `kv-dedup.go` 和 `kv-linearize.go`（只开放这两个文件），提交后自动判题。
+- 判题方式：Go 语言，`io` 型题目——从标准输入读入、向标准输出写出，与期望输出逐行比对。每题当前包含 2 组公开测试用例（在题面可见）。
 - 建议先本地自测：把样例输入存成 `in.txt`，用 `go run kv-dedup.go < in.txt` 比对输出，再提交，省提交次数。
 
 ## 与官方本地实验的关系
 
-- 官方实验（kvraft）＝Raft 库（官方 Lab 3）＋复制状态机层（rsm）＋键值状态机＋会重试的 Clerk：全程 RPC、多协程，`go test -race` 里还要过分区、重启、随机客户端与线性一致性检查。站内版把并发面整个砍掉，只留协议规则本身。
-- 两道站内题分别是官方考点的确定性版本：kv-dedup 对应「Clerk 超时重试＋服务端去重表」；kv-linearize 对应官方测试里 linearizability 检查器的判定子程序。
-- 想挑战完整版：跟着本站「实验 3（官方本地实验）：基于 Raft 的键值服务」页做官方 Lab 4（https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html ）。
+- 官方实验（Lab 4，`kvraft`）＝Raft 库（官方 Lab 3）＋复制状态机层（rsm）＋键值状态机＋会重试的 Clerk：全程 RPC、多协程，`go test -race` 里还要过分区、重启、随机客户端与线性一致性检查。站内版把并发面整个砍掉，只留协议规则本身。
+- 两道站内题分别是官方考点的确定性版本：kv-dedup 对应「Clerk 超时重试＋服务端去重表」（经典 `Put/Append/Get` 模型；2026 新版则改用 `Put(key, value, version)` 条件版本实现同等语义）；kv-linearize 对应官方测试里 linearizability 检查器的判定子程序。
+- 想挑战完整版：跟着本站「官方本地实验 Lab 4：基于 Raft 的键值服务」页做官方 Lab 4（https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html ）。
 
 ## 常见坑
 

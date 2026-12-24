@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You have a digit sequence S of length 4. You are wondering which of the following formats S is in:\n\n* YYMM format: the last two digits of the year and the $two-digit$ representation of the $month (example$: `01` for $January)$, concatenated in this order\n* MMYY format: the $two-digit$ representation of the month and the last two digits of the year, concatenated in this order\n\nIf S is valid in only YYMM format, print `YYMM`; if S is valid in only MMYY format, print `MMYY`; if S is valid in both formats, print `AMBIGUOUS`; if S is valid in neither format, print `NA`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the specified string: `YYMM`, `MMYY`, `AMBIGUOUS` or `NA`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1905\n\nOutput:\nYYMM\n```\n\n**Example 2**\n\n```text\nInput:\n0112\n\nOutput:\nAMBIGUOUS\n```\n\n**Example 3**\n\n```text\nInput:\n1700\n\nOutput:\nNA\n```\n\n### Note\n\n## Constraints\n\n* S is a digit sequence of length 4.\n"
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "statementEn": "You have a digit sequence S of length 4. You are wondering which of the following formats S is in:\n\n* YYMM format: the last two digits of the year and the $two-digit$ representation of the $month (example$: `01` for $January)$, concatenated in this order\n* MMYY format: the $two-digit$ representation of the month and the last two digits of the year, concatenated in this order\n\nIf S is valid in only YYMM format, print `YYMM`; if S is valid in only MMYY format, print `MMYY`; if S is valid in both formats, print `AMBIGUOUS`; if S is valid in neither format, print `NA`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the specified string: `YYMM`, `MMYY`, `AMBIGUOUS` or `NA`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1905\n\nOutput:\nYYMM\n```\n\n**Example 2**\n\n```text\nInput:\n0112\n\nOutput:\nAMBIGUOUS\n```\n\n**Example 3**\n\n```text\nInput:\n1700\n\nOutput:\nNA\n```\n\n### Note\n\n## Constraints\n\n* S is a digit sequence of length 4.\n",
+  "rating": 600
 }

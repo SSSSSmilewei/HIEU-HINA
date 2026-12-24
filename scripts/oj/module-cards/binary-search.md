@@ -27,28 +27,45 @@
 
 下面给出一个最常用、也最不容易写错的模板：在升序数组中找**第一个不小于 $x$ 的位置**（也就是自己实现 `std::lower_bound`）。它同样可以直接用作二分答案的骨架——只要把「元素与 $x$ 比大小」换成「`check(mid)` 真假」。
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
+**C 语言（C17）写法：**
 
-int a[] = {1, 3, 3, 5, 7};
+```c
+#include <stdio.h>
 
-// 返回第一个 >= x 的下标（n 为数组长度）；不存在返回 n
-int first_ge(int x, int n) {
-  int l = 0, r = n;              // 候选区间：左闭右开 [l, r)
-  while (l < r) {
-    int mid = l + (r - l) / 2;   // 这样写防止 l + r 溢出
-    if (a[mid] >= x) r = mid;    // mid 可能就是答案，保留
-    else l = mid + 1;            // mid 及其左侧全部排除
-  }
-  return l;
+// 返回升序数组 a[0..n-1] 中第一个 >= x 的下标；不存在返回 n
+int first_ge(const int *a, int n, int x) {
+    int l = 0, r = n;               // 候选区间：左闭右开 [l, r)
+    while (l < r) {
+        int mid = l + (r - l) / 2;  // 防止 l + r 溢出
+        if (a[mid] >= x) r = mid;   // mid 可能就是答案，保留
+        else l = mid + 1;           // mid 及其左侧全部排除
+    }
+    return l;
 }
 
-int main() {
-  int n = 5;
-  printf("%d %d\n", first_ge(3, n), first_ge(4, n)); // 输出 1 3
-  return 0;
+int main(void) {
+    int a[] = {1, 3, 3, 5, 7};
+    int n = 5;
+    printf("%d %d\n", first_ge(a, n, 3), first_ge(a, n, 4)); // 输出 1 3
+    return 0;
 }
+```
+
+**Python 3 写法：**
+
+```python
+def first_ge(a, x):                 # 返回第一个 >= x 的下标；不存在返回 len(a)
+    l, r = 0, len(a)                # 候选区间：左闭右开 [l, r)
+    while l < r:
+        mid = (l + r) // 2
+        if a[mid] >= x:
+            r = mid                 # mid 可能就是答案，保留
+        else:
+            l = mid + 1             # mid 及其左侧全部排除
+    return l
+
+a = [1, 3, 3, 5, 7]
+print(first_ge(a, 3), first_ge(a, 4))  # 输出 1 3（也可用标准库 bisect.bisect_left）
 ```
 
 这份代码维护的**循环不变量**是：答案永远落在 $[l, r)$ 里。`a[mid] >= x` 时答案在 $mid$ 或其左侧，所以 `r = mid`（注意没有减一，因为 $mid$ 本身仍可能是答案）；`a[mid] < x` 时 $mid$ 及其左边全部不可行，所以 `l = mid + 1`。区间每轮都严格变小，循环结束时 $l = r$，恰好就是分界位置。

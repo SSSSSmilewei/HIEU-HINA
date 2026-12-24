@@ -20,7 +20,7 @@ def main():
     N = count_params(L, d, V, h)
     D = b * s * steps
     total = train_flops(N, D)
-    hours = total / (gpus * flops * mfu) / 3600
+    hours = total / (gpus * flops * (mfu / 1000)) / 3600
     print(N)
     print(D)
     print(total)

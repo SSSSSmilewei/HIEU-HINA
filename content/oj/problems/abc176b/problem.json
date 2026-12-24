@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "An integer N is a multiple of 9 if and only if the sum of the digits in the decimal representation of N is a multiple of 9.\n\nDetermine whether N is a multiple of 9.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N is a multiple of 9, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n123456789\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n0\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n31415926535897932384626433832795028841971693993751058209749445923078164062862089986280\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* $0 \\leq N < 10^{200000}$\n* N is an integer.\n"
+  "tags": [
+    "math",
+    "strings"
+  ],
+  "statementEn": "An integer N is a multiple of 9 if and only if the sum of the digits in the decimal representation of N is a multiple of 9.\n\nDetermine whether N is a multiple of 9.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N is a multiple of 9, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n123456789\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n0\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n31415926535897932384626433832795028841971693993751058209749445923078164062862089986280\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* $0 \\leq N < 10^{200000}$\n* N is an integer.\n",
+  "rating": 600
 }

@@ -570,6 +570,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Given are integers a,b,c and d. If x and y are integers and $a \\leq x \\leq b$ and $c\\leq y \\leq d$ hold, what is the maximum possible value of $x \\times y$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b c d\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 2 1 1\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n3 $5 -4 -2$\n\nOutput:\n-6\n```\n\n**Example 3**\n\n```text\nInput:\n-1000000000 $0 -1000000000$ 0\n\nOutput:\n1000000000000000000\n```\n\n### Note\n\n### Constraints\n\n* -$10^9 \\leq a \\leq b \\leq 10^9$\n* -$10^9 \\leq c \\leq d \\leq 10^9$\n* All values in input are integers.\n"
+  "tags": [
+    "math"
+  ],
+  "statementEn": "Given are integers a,b,c and d. If x and y are integers and $a \\leq x \\leq b$ and $c\\leq y \\leq d$ hold, what is the maximum possible value of $x \\times y$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b c d\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 2 1 1\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n3 $5 -4 -2$\n\nOutput:\n-6\n```\n\n**Example 3**\n\n```text\nInput:\n-1000000000 $0 -1000000000$ 0\n\nOutput:\n1000000000000000000\n```\n\n### Note\n\n### Constraints\n\n* -$10^9 \\leq a \\leq b \\leq 10^9$\n* -$10^9 \\leq c \\leq d \\leq 10^9$\n* All values in input are integers.\n",
+  "rating": 600
 }

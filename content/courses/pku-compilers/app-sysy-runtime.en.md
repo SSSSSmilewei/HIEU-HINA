@@ -148,7 +148,7 @@ The access interfaces of the provided timing functions are described below.
 
 **Description**: Stops the timer. This function should be used together with `starttime()`.
 
-At the end of the program, the time spent by each timer will be output in aggregate, and the cumulative value of all timers will be calculated. The format is `Timer#编号: 时-分-秒-微秒`.
+At the end of the program, the time spent by each timer will be output in aggregate, and the cumulative value of all timers will be calculated. The format is `Timer#<id>: H-M-S-us`.
 
 **Example**:
 

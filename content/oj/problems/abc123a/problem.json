@@ -565,6 +565,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "In AtCoder city, there are five antennas standing in a straight line. They are called Antenna A, B, C, D and E from west to east, and their coordinates are a, b, c, d and e, respectively.\nTwo antennas can communicate directly if the distance between them is k or less, and they cannot if the distance is greater than k.\nDetermine if there exists a pair of antennas that cannot communicate directly.\nHere, assume that the distance between two antennas at coordinates p and $q (p < q) is$ $q - p$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na\nb\nc\nd\ne\nk\n\n### Output\n\nPrint `:(` if there exists a pair of antennas that cannot communicate directly, and print `Yay!` if there is no such pair.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n2\n4\n8\n9\n15\n\nOutput:\nYay!\n```\n\n**Example 2**\n\n```text\nInput:\n15\n18\n26\n35\n36\n18\n\nOutput:\n:(\n```\n\n### Note\n\n## Constraints\n\n* a, b, c, d, e and k are integers between 0 and $123 (inclusive)$.\n* $a < b < c < d < e$\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "In AtCoder city, there are five antennas standing in a straight line. They are called Antenna A, B, C, D and E from west to east, and their coordinates are a, b, c, d and e, respectively.\nTwo antennas can communicate directly if the distance between them is k or less, and they cannot if the distance is greater than k.\nDetermine if there exists a pair of antennas that cannot communicate directly.\nHere, assume that the distance between two antennas at coordinates p and $q (p < q) is$ $q - p$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na\nb\nc\nd\ne\nk\n\n### Output\n\nPrint `:(` if there exists a pair of antennas that cannot communicate directly, and print `Yay!` if there is no such pair.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1\n2\n4\n8\n9\n15\n\nOutput:\nYay!\n```\n\n**Example 2**\n\n```text\nInput:\n15\n18\n26\n35\n36\n18\n\nOutput:\n:(\n```\n\n### Note\n\n## Constraints\n\n* a, b, c, d, e and k are integers between 0 and $123 (inclusive)$.\n* $a < b < c < d < e$\n",
+  "rating": 500
 }

@@ -1,6 +1,6 @@
-# 讨论课 2：环境图、高阶函数
+# Discussion 2: Environment Diagrams, Higher-Order Functions
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this discussion on our site. The problems are adapted from the official 讨论课 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this discussion on our site. The problems are adapted from the official discussion materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
@@ -12,7 +12,7 @@ The problems of this discussion have been adapted into the 5 practice problems s
 4. Choose Wisely A
 5. Choose Wisely B
 
-Code problems run in the browser: fill in the function, press 「运行测试」 (run tests), and each test call is executed and compared with the reference output.
+Code problems run in the browser: fill in the function, press "Run Tests", and each test call is executed and compared with the reference output.
 
 ## How to use it
 

@@ -20,12 +20,12 @@
           "type": "choice",
           "prompt": "这个积分的值等于？",
           "choices": [
+            "$\\dfrac{8}{3}\\ln 4 - \\dfrac{14}{9}$",
             "$\\dfrac{16}{3}\\ln 4 - \\dfrac{28}{9}$",
             "$\\dfrac{16}{3}\\ln 4 - \\dfrac{28}{9} + c$",
-            "$\\dfrac{8}{3}\\ln 4 - \\dfrac{14}{9}$",
             "$\\dfrac{16}{3}\\ln 4 - \\dfrac{4}{9}$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 4,
           "explain": "取 $u = \\ln t$、$dv = \\sqrt t\\,dt$（$v = \\tfrac23 t^{3/2}$），分部后 $\\bigl[\\tfrac23 t^{3/2}\\ln t - \\tfrac49 t^{3/2}\\bigr]_1^4 = \\tfrac{16}{3}\\ln 4 - \\tfrac{28}{9}$（定积分不写 $c$）。"
         }
@@ -61,12 +61,12 @@
           "type": "choice",
           "prompt": "正确的部分分式分解是？",
           "choices": [
-            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} - \\dfrac{x + 1}{x^2 + 9}$",
-            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} + \\dfrac{x - 1}{x^2 + 9}$",
             "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{10}{x - 1} - \\dfrac{10x}{x^2 + 9}$",
-            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} - \\dfrac{1}{x + 9}$"
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} - \\dfrac{1}{x + 9}$",
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} - \\dfrac{x + 1}{x^2 + 9}$",
+            "$\\dfrac{10}{(x - 1)(x^2 + 9)} = \\dfrac{1}{x - 1} + \\dfrac{x - 1}{x^2 + 9}$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 3,
           "explain": "遮盖法：$x = 1$ 处 $\\dfrac{10}{1^2 + 9} = 1$；再比较系数得另一个分子是 $-(x + 1)$。"
         },
@@ -95,12 +95,12 @@
           "type": "choice",
           "prompt": "配方之后，分母应该写成什么？",
           "choices": [
+            "$\\left(5 - (x + 2)^2\\right)^{5/2}$",
             "$\\left(9 - (x + 2)^2\\right)^{5/2}$",
             "$\\left(9 - (x - 2)^2\\right)^{5/2}$",
-            "$\\left((x + 2)^2 - 9\\right)^{5/2}$",
-            "$\\left(5 - (x + 2)^2\\right)^{5/2}$"
+            "$\\left((x + 2)^2 - 9\\right)^{5/2}$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 2,
           "explain": "$5 - 4x - x^2 = 9 - (x + 2)^2$。"
         },
@@ -110,9 +110,9 @@
           "prompt": "接下来应该作哪个代换？",
           "choices": [
             "$x + 2 = 3\\sin\\theta$",
-            "$x + 2 = 3\\tan\\theta$",
+            "$x + 2 = 9\\sin\\theta$",
             "$x + 2 = 3\\sec\\theta$",
-            "$x + 2 = 9\\sin\\theta$"
+            "$x + 2 = 3\\tan\\theta$"
           ],
           "answer": 0,
           "points": 3,
@@ -129,12 +129,12 @@
           "type": "choice",
           "prompt": "曲线 $x = y + y^3$ 从 $y = 1$ 到 $y = 4$ 的**弧长积分**是？",
           "choices": [
-            "$\\displaystyle\\int_1^4 \\sqrt{(1 + 3y^2)^2 + 1}\\,dy$",
             "$\\displaystyle\\int_1^4 \\sqrt{(1 + 3y^2)^2 - 1}\\,dy$",
             "$\\displaystyle\\int_1^4 \\bigl(1 + 3y^2\\bigr)\\,dy$",
-            "$\\displaystyle\\int_1^4 \\sqrt{1 + y^2}\\,dy$"
+            "$\\displaystyle\\int_1^4 \\sqrt{1 + y^2}\\,dy$",
+            "$\\displaystyle\\int_1^4 \\sqrt{(1 + 3y^2)^2 + 1}\\,dy$"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 3,
           "explain": "以 $y$ 为参数：$x' = 1 + 3y^2$，$y' = 1$，弧长 $= \\displaystyle\\int\\sqrt{(x')^2 + (y')^2}\\,dy$。"
         },
@@ -144,9 +144,9 @@
           "prompt": "星形线 $x = a\\cos^3 t$、$y = a\\sin^3 t$（$0 \\le t \\le \\pi/2$）绕 $x$ 轴旋转，所得曲面的面积等于？",
           "choices": [
             "$\\dfrac{6}{5}\\pi a^2$",
-            "$\\dfrac{4}{5}\\pi a^2$",
+            "$2\\pi a^2$",
             "$\\dfrac{3}{5}\\pi a^2$",
-            "$2\\pi a^2$"
+            "$\\dfrac{4}{5}\\pi a^2$"
           ],
           "answer": 0,
           "points": 3,

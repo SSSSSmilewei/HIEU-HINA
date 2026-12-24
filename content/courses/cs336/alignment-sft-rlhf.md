@@ -12,24 +12,16 @@ $$
 \mathcal{L}_{\mathrm{SFT}} = -\frac{1}{|R|}\sum_{t \in R} \log p_\theta\!\left(y_t \mid x,\, y_{<t}\right)
 $$
 
-站内作业 5 的 sft-loss 题就是这个公式：对 $t \ge P$ 的位置算交叉熵，再对回答长度取平均。下面的小算例把「掩码」显式写出来——前 $P$ 个位置完全不参与损失：
+站内作业 5 的 sft-loss 题正是基于这一掩码目标：只对 $t \ge P$ 的回答位置求交叉熵并按回答长度取平均。带掩码的逐位计算步骤如下：
 
-```python
-# Masked SFT loss: average cross-entropy over response tokens only
-import math
-
-logits = [[1.0, 0.0], [0.0, 1.0], [2.0, 0.0]]   # T=3 positions, V=2
-targets = [1, 1, 0]                              # target token id at each position
-P = 1                                            # prompt length: position 0 is masked out
-
-loss, n = 0.0, 0
-for t in range(P, len(logits)):                   # loop over response positions only
-    z = logits[t]
-    m = max(z)
-    lse = m + math.log(sum(math.exp(v - m) for v in z))   # stable log-sum-exp
-    loss += lse - z[targets[t]]                            # cross-entropy at position t
-    n += 1
-print(f"masked SFT loss = {loss / n:.4f}")        # average over the response tokens
+```text
+# conceptual steps for prompt-masked SFT cross-entropy
+masked_sft_loss(logits[0..T-1], targets[0..T-1], prompt_len P):
+    total <- 0
+    for t = P .. T-1:                         # skip prompt positions 0..P-1
+        log_Z  <- logsumexp(logits[t])        # stable shift by max(logits[t])
+        total  += log_Z - logits[t][targets[t]]
+    return total / (T - P)                    # average over response tokens only
 ```
 
 对话数据是多方轮流发言，必须用对话模板把它串成一条 token 序列：用户回合用 `[/INST]` 这类特殊符号收尾，助手回合从下一个 token 开始。模板悄悄决定两件事——掩码从哪里开始，以及推理时模型从哪里「接着写」。因此训练与部署必须共用同一套模板；特殊符号还要在分词器里注册成不可拆分的单个 token，否则收尾符号被拆成几瓣，掩码边界全部错位。

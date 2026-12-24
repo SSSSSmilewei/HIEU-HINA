@@ -15,15 +15,19 @@
  * 检查项（ERR 阻断交付，WARN 是标准缺口）：
  *   ① 课程包：CoursePackage.parse；首条目是 guide（WARN）；
  *   ② 页面：每页 .md / .en.md 存在（ERR）；真实 splitMdBlocks + alignBilingualBlocks 单语孤段（ERR）；
+ *      非法控制字符 \x08 / <TAB>latex（ERR）；行内 $$...$$ 破坏排版（WARN）；
  *      块类型序列不一致 / 代码公式块不逐字相同 / 正文中出现非首块一级标题 / 英文散文块残留中文 /
  *      页首缺声明引用块 / 中文正文低于字节下限（WARN）；.en.en.md 垃圾副本、无主 .md（WARN）；
  *   ③ 仅外链必学条目：非 optional 且没有 pages、没有浏览器练习、没挂 OJ 作业包、没挂考核（ERR）；
  *   ④ OJ：parseAssignment（带 files/ 递归清单）；course 字段 = slug；item 指向真实条目；
+ *      题面/讲解无控制字符或 JSON 双反斜杠 LaTeX（ERR）；同包多道 io 题共用单一 starter 文件（WARN）；
  *      隐藏用例 output 非空 = 答案泄漏（ERR）；隐藏用例 input 非空 output 空 = 半占位（WARN，判题数据缺失时
  *      problems.ts 不会报错而是拿空输出判）；公开用例 output 空 = 期望未回填（ERR）；
  *      本机有 .local/judge-data 时检查每道带隐藏用例的题有判题数据（ERR）；
- *   ⑤ 考核：Exam.parse；course = slug；item 指向 kind=exam 条目；已在 src/worker/examData.ts 注册；
- *      用答案键自答 gradeLocal 必须满分；tests/exams.test.ts 的 EXAMS.size 与注册数一致（全局）。
+ *   ⑤ 考核与练手：Exam.parse；course = slug；item 指向 kind=exam 条目；已在 src/worker/examData.ts 注册；
+ *      用答案键自答 gradeLocal 必须满分；考核与练手无控制字符/双反斜杠 LaTeX（ERR）；
+ *      单选（≥3 选项且 ≥6 题）答案分布须覆盖 ≥3 位置且单位置 ≤45%（WARN）；
+ *      tests/exams.test.ts 的 EXAMS.size 与注册数一致（全局）。
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -90,6 +94,40 @@ const verbatim = (bs: MdBlock[]) =>
 const isComment = (s: string) => /^\s*<!--[\s\S]*-->\s*$/.test(s);
 const CJK = /[一-鿿]/;
 const short = (s: string, n = 70) => s.replace(/\s+/g, " ").slice(0, n);
+const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
+const TAB_LATEX_RE = /\t(?:ext|imes|au\b|heta|op\b|o\b)/;
+const DBL_LATEX_RE =
+  /\\\\(?:frac|alpha|beta|gamma|delta|theta|lambda|sigma|omega|pi|mu|epsilon|text|mathrm|mathbf|mathbb|mathcal|sum|prod|int|sqrt|cdot|times|le|ge|ne|approx|equiv|to|rightarrow|infty|log|sin|cos|exp|partial|nabla|left|right|hat|bar|tilde|vec|operatorname)\b/;
+const stripCode = (s: string) => s.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]+`/g, "");
+/** 仅检测与正文文字混在同一行的行内 $$...$$（允许独立行 / > 引用内独立行 / 列表缩进独立行） */
+const hasInlineDoubleDollar = (s: string) =>
+  stripCode(s)
+    .split("\n")
+    .some((line) => {
+      if (!/\$\$[^$\n]+\$\$/.test(line)) return false;
+      const rest = line.replace(/\$\$[^$\n]+\$\$/g, "").replace(/^\s*(?:>\s*)*(?:[-*+]|\d+\.)?\s*/, "").trim();
+      return rest.length > 0;
+    });
+function checkLatexText(s: string): string | null {
+  if (CTRL_RE.test(s)) return "含非法控制字符（U+0000–U+001F，可能吞掉了 \\beta 等转义）";
+  const prose = stripCode(s);
+  if (TAB_LATEX_RE.test(prose)) return "含 <TAB> 吞掉的 LaTeX 命令（如 \\text/\\times/\\to）";
+  const m = DBL_LATEX_RE.exec(prose);
+  if (m) return `JSON 双反斜杠 LaTeX（${m[0]}，渲染会失败）`;
+  return null;
+}
+function checkMcqBalance(answers: number[], label: string): string | null {
+  if (answers.length < 6) return null;
+  const counts = new Map<number, number>();
+  for (const a of answers) counts.set(a, (counts.get(a) ?? 0) + 1);
+  const maxC = Math.max(...counts.values());
+  const ratio = maxC / answers.length;
+  if (counts.size < 3 || ratio > 0.45) {
+    const dist = [...counts].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${String.fromCharCode(65 + k)}:${v}`).join("/");
+    return `${label}单选答案位置过于集中（${dist}，最高占比 ${Math.round(ratio * 100)}%，要求 ≥3 位置且 ≤45%）`;
+  }
+  return null;
+}
 
 // ---------- 全局：考核注册表 ----------
 const examDataSrc = readFileSync(join(ROOT, "src/worker/examData.ts"), "utf8");
@@ -104,10 +142,10 @@ const sizeExpect = /EXAMS\.size\)\.toBe\((\d+)\)/.exec(testSrc)?.[1];
 if (sizeExpect && Number(sizeExpect) !== registered.size)
   globalIssues.push({ sev: "ERR", cat: "考核", msg: `tests/exams.test.ts 期望 EXAMS.size=${sizeExpect}，examData.ts 实际注册 ${registered.size}` });
 
-interface ExamInfo { file: string; id?: string; course?: string; item?: string; errors: string[]; selfScore?: number; total?: number }
+interface ExamInfo { file: string; id?: string; course?: string; item?: string; errors: string[]; warns: string[]; selfScore?: number; total?: number }
 const examsByCourse = new Map<string, ExamInfo[]>();
 for (const f of existsSync(EXAMS_DIR) ? readdirSync(EXAMS_DIR).filter((x) => x.endsWith(".json")) : []) {
-  const info: ExamInfo = { file: f, errors: [] };
+  const info: ExamInfo = { file: f, errors: [], warns: [] };
   let course = f.replace(/-[^-]+\.json$/, "");
   try {
     const raw = readJson(join(EXAMS_DIR, f));
@@ -118,6 +156,7 @@ for (const f of existsSync(EXAMS_DIR) ? readdirSync(EXAMS_DIR).filter((x) => x.e
       const e = r.data;
       Object.assign(info, { id: e.id, course: e.course, item: e.item, total: examTotal(e) });
       let score = 0, codePts = 0;
+      const singleAns: number[] = [];
       for (const s of e.sections)
         for (const q of s.questions) {
           const key: ExamAnswer | undefined =
@@ -125,7 +164,15 @@ for (const f of existsSync(EXAMS_DIR) ? readdirSync(EXAMS_DIR).filter((x) => x.e
           const g = gradeLocal(q, key);
           if (g === null) codePts += q.points;
           else score += g;
+          if (q.type === "choice" && q.choices.length >= 3) singleAns.push(q.answer);
+          const fields = [q.prompt, q.explain ?? "", ...("choices" in q ? q.choices : [])];
+          for (const txt of fields) {
+            const bad = checkLatexText(txt);
+            if (bad) { info.errors.push(`${q.id}：${bad}`); break; }
+          }
         }
+      const skew = checkMcqBalance(singleAns, f);
+      if (skew) info.warns.push(skew);
       info.selfScore = score + codePts; // code 题由判题服务判，不计入本地自答
       if (Math.abs(info.selfScore - info.total!) > 1e-9) info.errors.push(`答案键自答 ${score}/${info.total - codePts}（gradeLocal 不满分）`);
     }
@@ -172,6 +219,19 @@ for (const slug of targets) {
   const items: Item[] = pkg.modules.flatMap((m) => m.items);
   row.items = items.length;
   if (items[0] && items[0].id !== "guide") add("WARN", "课程包", `首条目是 ${items[0].id}（${items[0].kind}），标准要求学习指南 guide 打头`);
+  // 练手题控制字符 / 双反斜杠 LaTeX / 单选分布检查
+  const pracSingleAns: number[] = [];
+  for (const it of items)
+    for (const q of it.practice) {
+      const fields = [q.prompt, q.explain ?? "", ...(q.type === "choice" ? q.options : [])];
+      for (const txt of fields) {
+        const bad = checkLatexText(txt);
+        if (bad) { add("ERR", "练手", `${it.id}/${q.id}：${bad}`); break; }
+      }
+      if (q.type === "choice" && typeof q.answer === "number" && q.options.length >= 3) pracSingleAns.push(q.answer);
+    }
+  const pracSkew = checkMcqBalance(pracSingleAns, "全课练手");
+  if (pracSkew) add("WARN", "练手", pracSkew);
   const bilingual = readdirSync(dir).some((f) => f.endsWith(".en.md"));
 
   // ② 页面
@@ -189,11 +249,19 @@ for (const slug of targets) {
       const bytes = statSync(zhP).size;
       if (bytes < minBytes) { row.short++; add("WARN", "篇幅", `${p.id}：中文正文 ${bytes} 字节 < ${minBytes}`); }
       const zb = splitMdBlocks(zh);
+      if (CTRL_RE.test(zh) || zb.some((b) => b.kind !== "code" && TAB_LATEX_RE.test(stripCode(b.text))))
+        add("ERR", "排版", `${p.id}.md：含非法控制字符或 <TAB> 吞掉的 LaTeX 命令`);
+      if (zb.some((b) => b.kind !== "code" && b.kind !== "math" && hasInlineDoubleDollar(b.text)))
+        add("WARN", "公式", `${p.id}.md：正文含行内 $$...$$（会被渲染器拆成居中块，行内请改用 $...$）`);
       if (zb.filter((b) => b.kind === "heading" && b.depth === 1).length > 1) add("WARN", "结构", `${p.id}：一页里有多个一级标题（应只有页标题一个，其余降级）`);
       if (!zb.slice(0, 3).some((b) => b.kind === "quote")) add("WARN", "声明", `${p.id}.md：前 3 块里没有引用块声明（出处 / 非官方翻译 / 版权）`);
       if (!hasEn) continue;
       const en = readFileSync(enP, "utf8");
       const eb = splitMdBlocks(en);
+      if (CTRL_RE.test(en) || eb.some((b) => b.kind !== "code" && TAB_LATEX_RE.test(stripCode(b.text))))
+        add("ERR", "排版", `${p.id}.en.md：含非法控制字符或 <TAB> 吞掉的 LaTeX 命令`);
+      if (eb.some((b) => b.kind !== "code" && b.kind !== "math" && hasInlineDoubleDollar(b.text)))
+        add("WARN", "公式", `${p.id}.en.md：正文含行内 $$...$$（会被渲染器拆成居中块，行内请改用 $...$）`);
       const rowsBi = alignBilingualBlocks(eb, zb);
       const orphans = rowsBi.filter((r) => r.kind === "pair" && (!r.en || !r.zh));
       const realOrphans = orphans.filter((r) => !isComment((r as { en: string; zh: string }).en || (r as { en: string; zh: string }).zh));
@@ -246,7 +314,17 @@ for (const slug of targets) {
     if (!a.item) add("WARN", "OJ", `${aid}：没填 item，课程页挂不上作业台`);
     else if (!itemIds.has(a.item)) add("ERR", "OJ", `${aid}：item=${a.item} 不是本课条目（孤立 item）`);
     else ojItems.add(a.item);
+    const ioStarterMap = new Map<string, string[]>();
     for (const p of a.problems) {
+      const pTexts = [p.statement, p.statementEn ?? "", p.explain ?? "", ...(p.hints ?? [])];
+      for (const txt of pTexts) {
+        const bad = checkLatexText(txt);
+        if (bad) { add("ERR", "OJ", `${aid}/${p.id}：${bad}`); break; }
+      }
+      if (p.tests.kind === "io" && p.editable.length === 1) {
+        const f0 = p.editable[0]!;
+        ioStarterMap.set(f0, [...(ioStarterMap.get(f0) ?? []), p.id]);
+      }
       const t = p.tests;
       if (t.kind !== "io" && t.kind !== "ctest") continue;
       const hidden = t.cases.filter((c) => c.hidden);
@@ -263,6 +341,9 @@ for (const slug of targets) {
         const halfN = placeholders.filter((c) => c.input !== "").length;
         add("ERR", "OJ", `${aid}/${p.id}：${placeholders.length} 个隐藏占位用例${halfN ? `（${halfN} 个只空了 output，会被静默误判）` : ""}，但 .local/judge-data/${slug}__${aid}__${p.id}.json 不存在`);
       }
+    }
+    for (const [fn, pids] of ioStarterMap) {
+      if (pids.length > 1) add("WARN", "OJ", `${aid}：多道 io 题共用单一可编辑文件 ${fn}（${pids.join("、")}），按包保存草稿会互相覆盖`);
     }
     const suspicious = walk(join(cdir, aid, "files")).filter((f) => /(^|\/)(refs?|solutions?|answers?|reference)(\/|[._-])/i.test(f));
     if (suspicious.length) add("WARN", "OJ", `${aid}：files/ 里有疑似参考解文件 ${suspicious.slice(0, 2).join("、")}（参考解应在 .staging/<课>-refs/）`);
@@ -282,6 +363,7 @@ for (const slug of targets) {
         if (!exItemIds.has(e.item)) add("WARN", "考核", `${e.file}：item=${e.item} 指向的条目 kind 不是 exam`);
       }
     }
+    e.warns.forEach((m) => add("WARN", "考核", m));
     if (errs.length) errs.forEach((m) => add("ERR", "考核", `${e.file}：${m}`));
     else row.examOk++;
   }

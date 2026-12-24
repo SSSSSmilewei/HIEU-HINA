@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "N of us are going on a trip, by train or taxi.\n\nThe train will cost each of us A $yen (the$ currency of $Japan)$.\n\nThe taxi will cost us a total of B yen.\n\nHow much is our minimum total travel expense?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN A B\n\n### Output\n\nPrint an integer representing the minimum total travel expense.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 2 9\n\nOutput:\n8\n```\n\n**Example 2**\n\n```text\nInput:\n4 2 7\n\nOutput:\n7\n```\n\n**Example 3**\n\n```text\nInput:\n4 2 8\n\nOutput:\n8\n```\n\n### Note\n\n* All values in input are integers.\n* $1 \\leq N \\leq 20$\n* $1 \\leq A \\leq 50$\n* $1 \\leq B \\leq 50$\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "N of us are going on a trip, by train or taxi.\n\nThe train will cost each of us A $yen (the$ currency of $Japan)$.\n\nThe taxi will cost us a total of B yen.\n\nHow much is our minimum total travel expense?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN A B\n\n### Output\n\nPrint an integer representing the minimum total travel expense.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 2 9\n\nOutput:\n8\n```\n\n**Example 2**\n\n```text\nInput:\n4 2 7\n\nOutput:\n7\n```\n\n**Example 3**\n\n```text\nInput:\n4 2 8\n\nOutput:\n8\n```\n\n### Note\n\n* All values in input are integers.\n* $1 \\leq N \\leq 20$\n* $1 \\leq A \\leq 50$\n* $1 \\leq B \\leq 50$\n",
+  "rating": 500
 }

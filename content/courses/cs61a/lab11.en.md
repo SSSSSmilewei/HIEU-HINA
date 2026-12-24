@@ -1,13 +1,13 @@
-# 实验 11：SQL
+# Lab 11: SQL
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official 实验 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official lab materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
 The problems of this lab have been adapted into the 2 practice problems shown below, which you can answer directly in the browser (the practice problems themselves are in Chinese):
 
-1. 按条件筛选并排序
-2. 两段联程
+1. Filter and sort rows by condition
+2. Two-leg trips
 
 SQL problems run in the browser: write a SELECT query, and its result is compared with the reference query's result.
 

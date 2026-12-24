@@ -26,27 +26,25 @@ $$
 J_{\mathrm{PPO}}(\theta) = \mathbb{E}_{t}\!\left[\min\!\left(\rho_t \hat{A}_t,\ \mathrm{clip}(\rho_t,\, 1-\epsilon,\, 1+\epsilon)\, \hat{A}_t\right)\right], \quad \rho_t = \frac{\pi_\theta(y_t \mid y_{<t})}{\pi_{\mathrm{old}}(y_t \mid y_{<t})}
 $$
 
-critic 的代价不小：它和策略一样大，显存翻倍，且和策略一样难训。GRPO（Group Relative Policy Optimization）干脆去掉价值网络：对同一个 prompt 采 $G$ 个回答，用**组内**统计当基线——优势不再是「critic 估值与奖励之差」，而是组内标准化后的奖励：
+critic 的代价不小：它和策略一样大，显存翻倍，且和策略一样难训。GRPO（Group Relative Policy Optimization）干脆去掉价值网络：对同一个 prompt 采 $G$ 个回答，用**组内**统计当基线——优势不再是「奖励减去 critic 估值（$R - V$）」，而是组内标准化后的奖励：
 
 $$
 \hat{A}_i = \frac{r_i - \mathrm{mean}(\{r_1, \dots, r_G\})}{\mathrm{std}(\{r_1, \dots, r_G\})}
 $$
 
-站内练手题 rlvr-q3 与作业 5 的 grpo-advantage 都围绕这组数：8 个采样的奖励是 $[1,1,0,0,0,0,0,0]$（两个答对、六个答错）。两种口径实跑如下：
+以一组 $G=5$ 个采样、奖励 $[1, 1, 1, 0, 0]$（三个答对、两个答错）为例，组内优势的计算流程如下：
 
-```python
-# GRPO advantage on one group: G=8 samples, reward 1 if the answer is correct
-rewards = [1, 1, 0, 0, 0, 0, 0, 0]
-G = len(rewards)
-mean = sum(rewards) / G                          # group mean = 0.25
-var = sum((r - mean) ** 2 for r in rewards) / G  # population variance
-std = var ** 0.5                                 # = 0.4330
+```text
+# conceptual trace for GRPO group advantage (G=5, rewards = [1, 1, 1, 0, 0])
+mean <- (1 + 1 + 1 + 0 + 0) / 5 = 0.6
+var  <- mean( (r_i - 0.6)^2 ) = (3 * 0.16 + 2 * 0.36) / 5 = 0.24
+std  <- sqrt(0.24) = 0.4899
 
-print("centered  :", rewards[0] - mean)                     # minus-mean variant
-print("normalized:", round((rewards[0] - mean) / std, 4))   # full (r - mean) / std
+centered advantages   :  r_i - mean         ->  +0.4000 (correct), -0.6000 (wrong)
+normalized advantages : (r_i - mean) / std  ->  +0.8165 (correct), -1.2247 (wrong)
 ```
 
-组均值是 0.25：按「减组均值」口径，答对样本的优势是 0.75、答错的是 $-0.25$（这正是练手题的答案）；再除以总体标准差 0.4330，答对样本的完整 GRPO 优势约为 1.7321。去掉 critic 省下近一半显存与算力；代价是全组都答对或都答错时优势全零，这组采样不产生梯度——实现上通常直接跳过，把算力留给有区分度的 prompt。
+组均值是 0.6：按「减组均值」口径，答对样本的优势是 $+0.4$、答错的是 $-0.6$；再除以总体标准差 $0.4899$，答对样本的完整 GRPO 优势约为 $+0.8165$。去掉 critic 省下近一半显存与算力；代价是全组都答对或都答错时优势全零，这组采样不产生梯度——实现上通常直接跳过，把算力留给有区分度的 prompt。
 
 ### DeepSeek-R1 的涌现行为
 
@@ -62,4 +60,4 @@ DeepSeek-R1-Zero 做了个干净的实验：跳过 SFT，直接对基础模型�
 
 ### 动手与自查
 
-到作业台完成[作业 5：Alignment](/workspace/cs336/a5-alignment)的 grpo-advantage 题：组内优势与最简单的策略梯度损失。本条目练手题（[讲义 16 页面](/courses/cs336/learn/rlvr)）检查你是否读懂了本页：RLVR 的奖励从哪来、GRPO 与 PPO 的关键区别、0.75 这个优势怎么算出来。
+到作业台完成[作业 5：Alignment](/workspace/cs336/a5-alignment)的 grpo-advantage 题：组内优势与最简单的策略梯度损失。本条目练手题（[讲义 16 页面](/courses/cs336/learn/rlvr)）检查你是否读懂了本页：RLVR 的奖励从哪来、GRPO 与 PPO 的关键区别、组内优势如何计算。

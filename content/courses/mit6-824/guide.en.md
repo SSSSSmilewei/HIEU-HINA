@@ -1,8 +1,10 @@
 # Before You Begin: How to Take This Course
 
+> This guide was compiled by the HINA Association from the official MIT 6.5840 (formerly 6.824) course website and lecture notes (© MIT PDOS). All translations and study guides are unofficial and for non-commercial internal learning only; original copyrights remain with their authors.
+
 MIT 6.5840 is formally titled MIT 6.5840 Distributed Systems (the course was numbered 6.824 before 2023), taught by Professors Robert Morris and Frans Kaashoek of MIT's PDOS group. This site's edition follows the **Spring 2026** schedule, official lecture notes, and the classic papers assigned to each lecture on the official course home page; the lecture videos are the official classroom recordings from Spring 2020 / 2021 (MIT no longer publishes recordings for recent years — see "Videos and semesters" below).
 
-Each lecture is built around a close reading of one classic distributed systems paper (MapReduce, GFS, Paxos, Raft, ZooKeeper, Spanner, FaRM, Bitcoin, and others), through which the course teaches the core principles of distributed system design: fault tolerance, replication, consistency, and the trade-offs between performance and consistency. The five programming labs walk you through building a distributed key/value store based on the Raft consensus algorithm, letting you experience the randomness and complexity of concurrency and distribution in many hours of painful debugging.
+Each lecture is built around a close reading of one classic distributed systems paper (MapReduce, GFS, Paxos, Raft, ZooKeeper, Spanner, FaRM, Bitcoin, and others), through which the course teaches the core principles of distributed system design: fault tolerance, replication, consistency, and the trade-offs between performance and consistency. Officially, the course consists of **5 programming labs (Lab 1–5)** walking you through a Raft-backed sharded key/value store; this site organizes **6 lab items** — **3 on-site OJ assignments (OJ-1/2/3)** plus **3 official local lab architecture guides (Lab 2, Lab 4, and Lab 5)** — so you can lock down the core protocol rules on-site before tackling the full local engineering.
 
 ## Three Language Modes
 
@@ -21,7 +23,7 @@ All Chinese content is unofficial translation and adaptation, provided for non-c
 | Lecture video | Bilibili recordings from Spring 2020 (Chinese subtitles) as the primary source, with the MIT official YouTube channel as a switchable source; a few recently added lectures have no public recording (see below). |
 | Notes | A bilingual write-up of the official lecture notes (`notes/*.txt`) together with the key points of the paper, switchable across the three language modes. |
 | Paper | The classic paper assigned to the lecture (PDF); the official paper questions are adapted into the practice problems. |
-| Lab guidance | Three Go labs you can write, submit, and have auto-graded right on this site (MapReduce, the Raft core state machine, and a linearizable key/value service), plus bilingual architecture guides for the three official local labs. |
+| Lab guidance | Three Go assignments you can write, submit, and auto-grade directly on this site (On-Site Judge 1/2/3: OJ-1 MapReduce, OJ-2 Raft Core State Machine, OJ-3 Linearizable Key/Value Service), plus bilingual architecture guides for three official local labs (Lab 2 Key/Value Server, Lab 4 Fault-Tolerant Key/Value Service, and Lab 5 Sharded Key/Value Service). |
 
 ## Videos and Semesters
 
@@ -32,10 +34,10 @@ All Chinese content is unofficial translation and adaptation, provided for non-c
 
 1. For each lecture, watch the video (when available), read the on-site notes, and then **read the paper closely** — the soul of this course is reading the papers; the notes are only a guided tour.
 2. Do the practice problems on the note page (adapted from the official paper questions) to check that you have grasped the key designs of the paper.
-3. Do the labs in order: the on-site OJ labs (Lab 1 MapReduce → Lab 2 the Raft core state machine → Lab 3 the linearizable key/value service) involve zero setup — you write Go in the browser, submit, and see the verdict; the official local labs (the key/value server, the full Raft implementation, the sharded store) are done on your own machine with a Go toolchain, following the on-site bilingual architecture guides.
+3. Do the labs in order: the on-site OJ assignments (On-Site Judge 1 / OJ-1 MapReduce → On-Site Judge 2 / OJ-2 Raft Core State Machine → On-Site Judge 3 / OJ-3 Linearizable Key/Value Service) involve zero setup — you write Go in the browser, submit, and see the verdict; the official local labs (Lab 1–5, with bilingual architecture guides on-site for Lab 2 Key/Value Server, Lab 4 Raft Key/Value Service, and Lab 5 Sharded Key/Value Service) are done on your own machine with a Go toolchain.
 4. After Lecture 21, take the final quiz.
 
-The course has about 21 lectures plus 6 labs; at two lectures per week it takes roughly 11 weeks. The labs — Raft in particular — usually take more than half of the total time.
+The course has 21 core lectures plus 6 lab items (3 on-site OJ assignments OJ-1/2/3 + 3 official local lab guides covering official Lab 1–5); at two lectures per week it takes roughly 11 weeks. The labs — Raft in particular — usually take more than half of the total time.
 
 ## Go and Lab Environments
 

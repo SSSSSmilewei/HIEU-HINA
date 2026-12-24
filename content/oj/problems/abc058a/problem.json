@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Three poles stand evenly spaced along a line. Their heights are a, b and c meters, from left to right. We will call the arrangement of the poles beautiful if the tops of the poles lie on the same line, that is, $b-a = c-b$.\n\nDetermine whether the arrangement of the poles is beautiful.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b c\n\n### Output\n\nPrint `YES` if the arrangement of the poles is beautiful; print `NO` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 4 6\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n2 5 6\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\n3 2 1\n\nOutput:\nYES\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq a$,b,$c \\leq 100$\n* a, b and c are integers.\n"
+  "tags": [
+    "math",
+    "implementation"
+  ],
+  "statementEn": "Three poles stand evenly spaced along a line. Their heights are a, b and c meters, from left to right. We will call the arrangement of the poles beautiful if the tops of the poles lie on the same line, that is, $b-a = c-b$.\n\nDetermine whether the arrangement of the poles is beautiful.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b c\n\n### Output\n\nPrint `YES` if the arrangement of the poles is beautiful; print `NO` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 4 6\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n2 5 6\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\n3 2 1\n\nOutput:\nYES\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq a$,b,$c \\leq 100$\n* a, b and c are integers.\n",
+  "rating": 600
 }

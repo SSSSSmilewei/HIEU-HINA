@@ -29,7 +29,6 @@
       "focus": {
         "file": "softmax-regression.py"
       },
-      "_skeleton": "# 读入题目输入，实现算法，把结果打印到标准输出。\n# 判题用 stdin / stdout；浮点数保留 6 位小数。\nimport sys\n\n\ndef main():\n    data = sys.stdin.read().split()\n    # TODO: 解析输入、计算、输出\n    print(len(data))  # 占位输出：换成真正的答案\n\n\nif __name__ == \"__main__\":\n    main()\n",
       "hints": [
         "一行 softmax：m = max(s)，e = [exp(v-m) for v in s]，z = sum(e)，概率 = e/z。损失用 log-sum-exp 形式 -log(p_y) = -(s_y - m - log z) 最稳。",
         "梯度 dW[j][k] = (1/N) * Σ_i X[i][j] * (p_ik - 1[k=y_i])，三重循环直接写；更新时 W[j][k] -= lr * dW[j][k]。",
@@ -105,7 +104,6 @@
       "focus": {
         "file": "logsumexp-softmax.py"
       },
-      "_skeleton": "# 读入题目输入，实现算法，把结果打印到标准输出。\n# 判题用 stdin / stdout；浮点数保留 6 位小数。\nimport sys\n\n\ndef main():\n    data = sys.stdin.read().split()\n    # TODO: 解析输入、计算、输出\n    print(len(data))  # 占位输出：换成真正的答案\n\n\nif __name__ == \"__main__\":\n    main()\n",
       "hints": [
         "每行先找最大值 m = max(s)，全部减 m 再 exp——最大的项变成 e^0 = 1，分母至少为 1，永远不会上溢。",
         "lse = m + log(sum(exp(s - m)))；概率 = exp(s - m) / sum。两个都只用减过最大值的量。",

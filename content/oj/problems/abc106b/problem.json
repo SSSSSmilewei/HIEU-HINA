@@ -565,6 +565,10 @@
   "memoryMb": 1000,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "The number 105 is quite $special - it$ is odd but still it has eight divisors. Now, your task is this: how many odd numbers with exactly eight positive divisors are there between 1 and $N (inclusive)$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the count.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n105\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n7\n\nOutput:\n0\n```\n"
+  "tags": [
+    "brute force",
+    "number theory"
+  ],
+  "statementEn": "The number 105 is quite $special - it$ is odd but still it has eight divisors. Now, your task is this: how many odd numbers with exactly eight positive divisors are there between 1 and $N (inclusive)$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the count.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n105\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n7\n\nOutput:\n0\n```\n",
+  "rating": 700
 }

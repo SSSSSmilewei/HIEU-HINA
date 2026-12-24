@@ -20,40 +20,31 @@ $$
 
 字节对编码（Byte-Pair Encoding，BPE）是最常用的学法，训练流程出乎意料地简单：
 
-```python
-# BPE training (byte-level): learn merges one round at a time
-words = [(list(word_bytes), count) for word, count in corpus]  # initial symbols
-merges = []
-for _ in range(num_merges):
-    pairs = Counter()
-    for symbols, count in words:           # count adjacent pairs, weighted by frequency
-        for i in range(len(symbols) - 1):
-            pairs[(symbols[i], symbols[i + 1])] += count
-    if not pairs:
-        break
-    best = min(pairs, key=lambda p: (-pairs[p], p))  # most frequent; ties -> lexicographic
-    merges.append(best)
-    for idx, (symbols, count) in enumerate(words):  # apply merge left-to-right
-        out, i = [], 0
-        while i < len(symbols):
-            if i + 1 < len(symbols) and (symbols[i], symbols[i + 1]) == best:
-                out.append(symbols[i] + symbols[i + 1]); i += 2
-            else:
-                out.append(symbols[i]); i += 1
-        words[idx] = (out, count)
+```text
+# conceptual pseudocode for BPE training
+initialize corpus as (symbol_sequence, frequency) pairs
+merges <- []
+repeat num_merges times:
+    count weighted frequency of every adjacent symbol pair (a, b)
+    if no adjacent pairs remain: break
+    pick pair (a*, b*) maximizing frequency (with deterministic tie-breaking)
+    append (a*, b*) to merges
+    replace all non-overlapping occurrences of (a*, b*) with a*b* (left-to-right)
 ```
 
-每一轮选出**语料中出现次数最多的相邻符号对**合并成一个新符号，重复直到学满 `num_merges` 个合并。官方作业 1 规定平票时取**字典序最小**的符号对——这不是数学要求，而是让所有人学出的词表逐位可复现（站内作业 1 第 1 题沿用同一约定）。
+每一轮选出**语料中出现次数最多的相邻符号对**合并成一个新符号，重复直到学满 `num_merges` 个合并。官方 Stanford CS336 作业 1 规定平票时取**字典序最大**的符号对（而本站简化作业 1 第 1 题约定取**字典序最小**）——平票规则不是数学要求，而是为了让所有人学出的词表逐位可复现。
 
 ### 一个完整的例子
 
-拿经典的 Sennrich 例子走一遍。语料里 `low` 出现 5 次、`lower` 2 次、`newest` 3 次、`widest` 1 次，初始全部拆成单字符：
+拿经典的 Sennrich 例子走一遍（按本站平票取字典序最小的规则演示）。语料里 `low` 出现 5 次、`lower` 2 次、`newest` 3 次、`widest` 1 次，初始全部拆成单字符：
 
 ```text
 corpus:  low×5  lower×2  newest×3  widest×1
-round 1: (l,o)×6 -> "lo"   now  lo w ×5 | lo w e r ×2 | n e w e s t ×3 | w i d e s t
-round 2: (lo,w)×7 -> "low"  (e,s)×4 and (es,t)×4 tie; lexicographic (e,s) wins next
-round 3: (e,s) -> "es"; round 4: (es,t) -> "est"
+round 1: (l,o)×7 and (o,w)×7 tie -> merge (l,o) to "lo"
+         now  lo w ×5 | lo w e r ×2 | n e w e s t ×3 | w i d e s t ×1
+round 2: (lo,w)×7 -> "low"
+         remaining top pairs: (e,s)×4 and (s,t)×4 tie; (e,s) wins next
+round 3: (e,s)×4 -> "es";  round 4: (es,t)×4 -> "est"
 merges:  l o -> lo,  lo w -> low,  e s -> es,  es t -> est
 encode "lowest" -> [low][est]  (apply merges in learned order, greedily left-to-right)
 ```

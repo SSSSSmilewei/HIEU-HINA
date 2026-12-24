@@ -565,6 +565,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Given are two strings S and T consisting of lowercase English letters. Concatenate T and S in this order, without space in between, and print the resulting string.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS T\n\n### Output\n\nPrint the resulting string.\n\n### Sample Input #1\n\n```\noder atc\n```\n\n### Sample Output #1\n\n```\natcoder\n```\n\n### Sample Input #2\n\n```\nhumu humu\n```\n\n### Sample Output #2\n\n```\nhumuhumu\n```\n\n### Note\n\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "Given are two strings S and T consisting of lowercase English letters. Concatenate T and S in this order, without space in between, and print the resulting string.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS T\n\n### Output\n\nPrint the resulting string.\n\n### Sample Input #1\n\n```\noder atc\n```\n\n### Sample Output #1\n\n```\natcoder\n```\n\n### Sample Input #2\n\n```\nhumu humu\n```\n\n### Sample Output #2\n\n```\nhumuhumu\n```\n\n### Note\n\n",
+  "rating": 500
 }

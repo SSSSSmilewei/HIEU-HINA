@@ -14,9 +14,9 @@ TLS relies on TCP to guarantee that messages are delivered reliably in the prope
 
 Because it's built on top of TCP, the TLS handshake starts with a TCP handshake. This lets us abstract away the notion of best-effort, fixed-size packets and think in terms of reliable messages for the rest of the TLS protocol.
 
-The first message, `ClientHello`, presents a random number $$R_B$$ and a list of encryption protocols it supports. The client can optionally also send the name of the server it actually wants to contact.
+The first message, `ClientHello`, presents a random number $R_B$ and a list of encryption protocols it supports. The client can optionally also send the name of the server it actually wants to contact.
 
-The second message, `ServerHello`, replies with its own random number $$R_S$$, the selected encryption protocol, and the server's **certificate**, which contains a copy of the server's public key signed by a **certificate authority** (**CA**).
+The second message, `ServerHello`, replies with its own random number $R_S$, the selected encryption protocol, and the server's **certificate**, which contains a copy of the server's public key signed by a **certificate authority** (**CA**).
 
 If the client trusts the CA signing the certificate (e.g. that CA is included in the Chrome browser's pinned list of trusted CAs), then the client can use the signature to verify the server's public key is correct. If the client doesn't directly trust the CA, it may need to verify a chain of certificates in a PKI until it reaches the trusted root of the certificate chain. Either way, the client now has a trusted copy of the server's public key.
 
@@ -26,7 +26,7 @@ Sanity check: After the first two messages, can the client be certain that it is
 
 The next step in TLS is to generate a random **Premaster Secret** (**PS**) known to only the client and the server. The PS should be generated so that no eavesdropper can determine the PS based on the data sent over the connection, and no one except the client and the legitimate server have enough information to derive the PS.
 
-The first way to derive a shared PS is to encrypt it with RSA, shown in the last (blue) arrow here that depicts $$\{PS\}_{K_{server}}$$:
+The first way to derive a shared PS is to encrypt it with RSA, shown in the last (blue) arrow here that depicts $\{PS\}_{K_{server}}$:
 
 <img src="https://textbook.cs161.org/assets/images/network/tls/tls2-rsa.png" alt="Diagram of the second part of the TLS handshake using RSA, from the server certificate presentation to the exchange of MACs" width="40%">
 
@@ -36,11 +36,11 @@ Sanity check: How can the client be sure it's using the correct public key?[^2]
 
 We can verify that this method satisfies all the properties of a PS. Because it is encrypted when sent across the channel, no eavesdropper can decrypt and figure out its value. Also, only the legitimate server will be able to decrypt the PS (using its secret key), so only the client and the legitimate server will know the value of the PS.
 
-The second way to generate a PS is to use Diffie-Hellman key exchange, shown in the fourth (red) and fifth (blue) arrows here that depict $$\{g^a \bmod p\}_{K^{-1}_{server}}$$ and $$g^b \bmod p$$ respectively:
+The second way to generate a PS is to use Diffie-Hellman key exchange, shown in the fourth (red) and fifth (blue) arrows here that depict $\{g^a \bmod p\}_{K^{-1}_{server}}$ and $g^b \bmod p$ respectively:
 
 <img src="https://textbook.cs161.org/assets/images/network/tls/tls2-dh.png" alt="Diagram of the second part of the TLS handshake using Diffie-Hellman, from the server certificate presentation to the exchange of MACs" width="40%">
 
-The exchange looks just like classic Diffie-Hellman, except the server signs its half of the exchange with its secret key. The shared PS is the result of the key exchange, $$g^{ab} \bmod p$$.
+The exchange looks just like classic Diffie-Hellman, except the server signs its half of the exchange with its secret key. The shared PS is the result of the key exchange, $g^{ab} \bmod p$.
 
 Again, we can verify that this satisfies the properties of a PS. Diffie-Hellman's security properties guarantee that eavesdroppers cannot figure out PS, and no one but the client and the server know PS. We can be sure that the server is legitimate because the server's half of the key exchange is signed with its secret key.
 
@@ -48,13 +48,13 @@ An alternate implementation here is to use Elliptic Curve Diffie-Hellman (ECDHE)
 
 Generating the PS with DHE and ECDHE has a substantial advantage over RSA key exchange, because it provides **forward secrecy**. Suppose an attacker records lots of RSA-based TLS communications, and some time in the future manages to steal the server's private key. Now the attacker can decrypt PS values sent in old connections, which violates the security of those old TLS connections.
 
-On the other hand, if the attacker steals the private key of a server using DHE or ECDHE-based TLS, they have no way of discovering the PS values of old connections, because the secrets required to generate the PS ($$a$$, $$b$$) cannot be discovered using the data sent over the connection ($$g^a, g^b \bmod p$$). Starting from TLS 1.3, RSA key exchanges are no longer allowed for this reason.
+On the other hand, if the attacker steals the private key of a server using DHE or ECDHE-based TLS, they have no way of discovering the PS values of old connections, because the secrets required to generate the PS ($a$, $b$) cannot be discovered using the data sent over the connection ($g^a, g^b \bmod p$). Starting from TLS 1.3, RSA key exchanges are no longer allowed for this reason.
 
-Now that both client and server have a shared PS, they will each use the PS and the random values $$R_B$$ and $$R_S$$ to derive a set of four shared symmetric keys: an encryption key $$C_B$$ and an integrity key $$I_B$$ for the client, and an encryption key $$C_S$$ and an integrity key $$I_S$$ for the server.
+Now that both client and server have a shared PS, they will each use the PS and the random values $R_B$ and $R_S$ to derive a set of four shared symmetric keys: an encryption key $C_B$ and an integrity key $I_B$ for the client, and an encryption key $C_S$ and an integrity key $I_S$ for the server.
 
 Up until now, every message has been sent in plaintext over TLS. Sanity check: how might this be vulnerable?[^3]
 
-In order to ensure no one has tampered with the messages sent in the handshake so far, the client and server exchange and verify MACs over all messages sent so far. Notice that the client uses its own integrity key $$I_B$$ to MAC the message, and the server uses its own integrity key $$I_S$$. However, both client and server know the value of $$I_B$$ and $$I_S$$ so that they can verify each other's MACs.
+In order to ensure no one has tampered with the messages sent in the handshake so far, the client and server exchange and verify MACs over all messages sent so far. Notice that the client uses its own integrity key $I_B$ to MAC the message, and the server uses its own integrity key $I_S$. However, both client and server know the value of $I_B$ and $I_S$ so that they can verify each other's MACs.
 
 At the end of a proper TLS handshake, we have several security guarantees. (Sanity check: where in the handshake did these guarantees come from?)
 
@@ -70,7 +70,7 @@ Once the handshake is complete, messages are encrypted and MAC'd with the encryp
 
 Recall that a **replay attack** involves an attacker recording old messages and sending them to the server. Even though the attacker doesn't know what these messages decrypt to, if the protocol doesn't properly defend against replay attacks, the server might accept these messages as valid and allow the attacker to spoof a connection.
 
-The public values $$R_B$$ and $$R_S$$ at the start of the handshake defend against replay attacks. To see why, let's assume that $$R_B = R_S = 0$$ every time and try to execute a replay attack on RSA-based TLS. Since the attacker is sending the same encrypted PS, and $$R_B$$ and $$R_S$$ are not changing, the server will re-generate the same symmetric keys. Now the attacker can replay messages from the old TLS connection, which will be accepted by the server because they have the correct MACs. Using new, randomly generated values $$R_B$$ and $$R_S$$ every time ensures that each connection results in a different set of symmetric keys, so replay attacks trying to establish a new connection with the same keys will fail.
+The public values $R_B$ and $R_S$ at the start of the handshake defend against replay attacks. To see why, let's assume that $R_B = R_S = 0$ every time and try to execute a replay attack on RSA-based TLS. Since the attacker is sending the same encrypted PS, and $R_B$ and $R_S$ are not changing, the server will re-generate the same symmetric keys. Now the attacker can replay messages from the old TLS connection, which will be accepted by the server because they have the correct MACs. Using new, randomly generated values $R_B$ and $R_S$ every time ensures that each connection results in a different set of symmetric keys, so replay attacks trying to establish a new connection with the same keys will fail.
 
 What about a replay attack within the same connection? In practice, messages sent over TLS usually include some counter or timestamp so that an attacker cannot record a TLS message and send it again within the same connection.
 

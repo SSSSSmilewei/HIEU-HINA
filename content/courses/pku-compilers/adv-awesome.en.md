@@ -98,6 +98,6 @@ You may feel that the example programs above are not interesting enough, and you
 
 We welcome any kind of work that can make your compiler look more interesting. If you have done such work, you can write it into your final lab report, and we will award bonus points as appropriate.
 
-?> **TODO:** Grading details to be added.
+Optional extensions are open-ended explorations without fixed automated judging on this site; archive your design notes, benchmark comparisons, and custom test cases in your own repository.
 
 In addition, if you have written some rather cool SysY programs, you are welcome to submit a pull request to the [awesome-sysy](https://github.com/pku-minic/awesome-sysy) repository. Perhaps when the next cohort of junior students compile your programs with the compilers they wrote, they will also experience a great sense of accomplishment from it.

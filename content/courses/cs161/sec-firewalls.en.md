@@ -43,7 +43,7 @@ Another advantage of the default-deny policy is that when a system fails open (l
 
 As such, a majority of well-implemented firewalls implement a default-deny system, wherein the security policy specifies a list of “allowed” services that external users are permitted to connect to, and all other services are forbidden. To determine whether a service should be removed from the allowed list, some kind of risk assessment and cost-benefit analysis is applied; if some service is too risky compared to its benefits, it is removed from the allowed list.
 
-To identify network services, recall that TCP and UDP connections can be uniquely identified by the machine’s IP address and port number. Therefore, we can identify each network service with a triplet $$(m, r, p)$$, where $$m$$ is the IP address of a machine, $$r$$ is the protocol identifier (i.e. TCP or UDP), and $$p$$ is the port number. For instance, the company might have its official web server hosted on machine 1.2.3.4, and then (1.2.3.4, TCP, 80) would be added to the allowed list. In a default-deny policy, the list of network services that should be externally visible would be represented as a set of these triplets.
+To identify network services, recall that TCP and UDP connections can be uniquely identified by the machine’s IP address and port number. Therefore, we can identify each network service with a triplet $(m, r, p)$, where $m$ is the IP address of a machine, $r$ is the protocol identifier (i.e. TCP or UDP), and $p$ is the port number. For instance, the company might have its official web server hosted on machine 1.2.3.4, and then (1.2.3.4, TCP, 80) would be added to the allowed list. In a default-deny policy, the list of network services that should be externally visible would be represented as a set of these triplets.
 
 ## 35.3. Enforcement: Stateful Packet Filters
 
@@ -51,11 +51,11 @@ The main idea behind enforcing security policies is to do so at a choke point in
 
 A stateful packet filter is a router that checks each packet against the provided access control policy. If the policy allows the packet, it is forwarded on towards its destination; if the policy denies the packet, then the packet is dropped and is not forwarded. The access control policy is usually specified as a list of rules; as the firewall processes each packet, it examines the rules one-by-one, and the first matching rule determines how the packet will be handled.
 
-Typically, rules specify which connections are allowed. The rule can list the protocol (tcp or udp), the initiator’s IP address (the machine that initiated the connection), the initiator’s port number, the recipient’s IP address (the machine that the connection is directed to), and the recipient’s port number. A rule can use wildcards, denoted by the symbol $$*$$, for any of these. Each rule also specifies what action to take for matching connections; typical values might be ALLOW or DROP.
+Typically, rules specify which connections are allowed. The rule can list the protocol (tcp or udp), the initiator’s IP address (the machine that initiated the connection), the initiator’s port number, the recipient’s IP address (the machine that the connection is directed to), and the recipient’s port number. A rule can use wildcards, denoted by the symbol $*$, for any of these. Each rule also specifies what action to take for matching connections; typical values might be ALLOW or DROP.
 
 For example, take the following ruleset:  
-allow tcp $$* : *$$  $$\rightarrow$$  $$ 1.2.3.4:25$$  
-drop $$*$$ &nbsp; $$* : *$$  $$\rightarrow$$  $$* : *$$
+allow tcp $* : *$  $\rightarrow$  $1.2.3.4:25$  
+drop $*$ &nbsp; $* : *$  $\rightarrow$  $* : *$
 
 This ruleset allows anyone to open a TCP connection to port 25 on machine 1.2.3.4, but blocks all other connections.
 

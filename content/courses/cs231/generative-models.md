@@ -16,11 +16,11 @@
 
 显式方法可能具有挑战性，因为通常很难从高维空间中找到图像似然函数的表达式。在唯一关注的是生成新样本的情况下，隐式方法可能更可取。在这种情况下，我们无需找到密度函数的具体表达式，而可以简单地训练模型直接从数据分布中采样，而无需经历显式建模的过程。 
 
-<img src="assets/generative-models/taxonomy.svg" width="946"></img>
+<img src="https://cs231n.github.io/assets/generative-models/taxonomy.svg" width="946"></img>
 
 生成模型被广泛用于各种计算机视觉任务。例如，它们被用于超分辨率应用，其中模型填充低分辨率输入的细节并生成更高分辨率的图像。它们也被用于着色，其中灰度图像被转换为彩色图像。 
 
-# PixelRNN 和 PixelCNN
+## PixelRNN 和 PixelCNN
 
 PixelRNN 和 PixelCNN [[van den Oord et al., 2016]](https://arxiv.org/abs/1601.06759) 是**完全可见信念网络（FVBN）**的例子，其中数据似然函数 $p(x)$ 在给定图像输入 $x$ 时被显式建模： 
 
@@ -32,7 +32,7 @@ PixelRNN 和 PixelCNN [[van den Oord et al., 2016]](https://arxiv.org/abs/1601.0
 
 其中乘积中的每个分布给出在给定所有先前像素时 $i$<sup>th</sup> 像素值的概率。像素排序的选择（因此也决定了“先前”的含义）可能会影响训练和推理中的计算效率。下面是一个排序示例，其中每个像素 $x_i$（红色）都以 $x_i$（蓝色）左侧和上方的所有先前生成的像素为条件： 
 
-<img src="assets/generative-models/ordering.svg" width="200"></img>
+<img src="https://cs231n.github.io/assets/generative-models/ordering.svg" width="200"></img>
 
 为了训练模型，我们可以尝试最大化所定义的训练数据似然。
 
@@ -40,27 +40,27 @@ PixelRNN 和 PixelCNN [[van den Oord et al., 2016]](https://arxiv.org/abs/1601.0
 
 上述朴素方法的问题在于，条件分布可能极其复杂。为缓解这一困难，PixelRNN 改为将每个像素的条件分布表示为序列建模问题。它使用 RNN（更具体地说是 LSTM）来建模联合似然函数 $p(x_i \mid x_1, \cdots, x_{i-1})$。其主要思想是，通过 RNN 的隐藏状态来建模一个像素对所有先前像素的依赖关系。然后，将先前预测的像素反馈给网络以获得下一个像素的过程，使我们能够顺序生成图像的所有像素。
 
-<img src="assets/generative-models/pixelrnn.svg" width="622.02"></img>
+<img src="https://cs231n.github.io/assets/generative-models/pixelrnn.svg" width="622.02"></img>
 
 PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义像素顺序。这允许一定程度的并行化，从而使训练和生成稍微快一些。采用这种顺序时，生成过程从左上角开始，然后向下和向右推进，直到生成整幅图像。
 
-<img src="assets/generative-models/diagonal.gif" width="200"></img>
+<img src="https://cs231n.github.io/assets/generative-models/diagonal.gif" width="200"></img>
 
 ## PixelCNN
 
 因为即使采用这种对角线顺序，生成过程在很大程度上仍然是顺序的，所以训练这样的模型代价很高。为了实现进一步的并行化，我们可以不考虑所有先前像素，而只建模对上下文区域内像素的依赖关系。这就产生了 PixelCNN 模型，其中上下文区域由掩码卷积定义。掩码卷积的感受野是围绕中心像素的不完整正方形（深蓝色方块）。这确保每个像素只依赖于该区域内已经生成的像素。论文表明，在具有足够多的掩码卷积层时，有效感受野与直接建模对所有先前像素（所有蓝色方块）依赖关系的像素生成过程相同，就像 PixelRNN 模型那样。
 
-<img src="assets/generative-models/pixelcnn.svg" width="508"></img>
+<img src="https://cs231n.github.io/assets/generative-models/pixelcnn.svg" width="508"></img>
 
 由于上下文区域的值可以从训练图像中得知，得益于卷积的并行化，PixelCNN 在训练时更快。然而，生成仍然很慢，因为该过程本质上是顺序的。例如，对于一张 $32 \times 32$ 的图像，模型需要执行 $1024$ 次前向传播才能生成一张图像。
 
-<img src="assets/generative-models/pixelcnn_samples.png" width="700"></img>
+<img src="https://cs231n.github.io/assets/generative-models/pixelcnn_samples.png" width="700"></img>
 
 从 [``CIFAR-10``](https://www.cs.toronto.edu/~kriz/cifar.html)（左）和 [``ImageNet``](https://www.image-net.org/)（右）的生成样本中，我们看到这些模型能够在一定程度上捕捉训练数据的分布，但生成的样本看起来并不像自然图像。后来的模型，如基于流的深度生成模型，能够在训练效率和生成效率之间取得更好的平衡，并生成质量更好的图像。
 
 总之，PixelRNN 和 PixelCNN 模型显式地计算似然，因此相对容易优化。这些模型的主要缺点是顺序生成过程耗时。后续已有一些改进 PixelCNN 性能的工作，从架构改动到训练技巧不等。
 
-# 变分自编码器
+## 变分自编码器
 
 我们引入一个新的隐变量 $z$，它允许我们将数据似然分解为条件数据似然关于该隐变量 $z$ 的边缘分布：
 
@@ -72,7 +72,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 从高层次来看，自编码器的目标是从无标签训练数据中学习低维特征表示。自编码器的“编码器”组件旨在将输入数据压缩为低维特征向量 $z$。然后，“解码器”组件对该特征向量进行解码，并将其转换回原始维度空间中的数据。 
 
-<img src="assets/generative-models/autoencoder.svg" width="302"></img>
+<img src="https://cs231n.github.io/assets/generative-models/autoencoder.svg" width="302"></img>
 
 降维步骤的思想是，我们希望特征向量 $z$ 的每一维都能捕捉数据中有意义的变异因素。我们将该特征向量输入解码器网络，并让它学习如何利用某种预定义的逐像素重建损失（L2 是最常见的选择之一）来重建原始输入数据。通过训练自编码器模型，我们希望特征向量 $z$ 最终能够编码关于数据可能变量的最关键信息。 
 
@@ -82,7 +82,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 为了能够从隐空间中进行采样，我们对自编码器模型采用概率方法。假设训练数据 $\big\{x^{(i)}\big\}_{i=1}^{N}$ 由未观测到的隐表示 $z$ 的分布生成。因此，$x$ 服从给定 $z$ 的条件分布；也就是说，$p_{\theta^{\ast}}(x \mid z^{(i)})$。而 $z^{(i)}$ 服从先验分布 $p_{\theta^{\ast}}(z)$。换句话说，我们假设每张图像 $x$ 的生成方式是：首先采样一个新的 $z$，它具有略微不同的变异因素，然后以该选定变量 $z$ 为条件采样图像。 
 
-<img src="assets/generative-models/vae_assumptions.svg" width="536"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_assumptions.svg" width="536"></img>
 
 对于变分自编码器 [[Kingma and Welling, 2014]](https://arxiv.org/abs/1312.6114)，我们希望估计训练数据的先验分布和条件分布的真实参数 $\theta^{\ast}$。我们选择先验 $p_{\theta}(z)$ 为一个简单分布（例如对角/各向同性高斯分布），并使用一个神经网络（称为 **解码器** 网络）将从先验 $pp_{\theta}(z)$ 中采样的隐样本解码为图像的条件分布 $p_{\theta}(x \mid z)$。我们有数据似然：
 
@@ -100,34 +100,40 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 为了推导可处理的下界，我们从观测样本的对数似然开始：
 
-\( \begin{aligned}
+$$
+\begin{aligned}
   \log p_{\theta}(x^{(i)}) &= \mathbb{E}_{z \sim q_{\phi}(z \mid x^{(i)})} \Big[\log p_{\theta}(x^{(i)})\Big] \quad \cdots \small\mathsf{(1)} \\
   &= \mathbb{E}_{z} \bigg[\log \frac{p_{\theta}(x^{(i)} \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x^{(i)})}\bigg] \quad \cdots \small\mathsf{(2)} \\
   &= \mathbb{E}_{z} \bigg[\log \bigg(\frac{p_{\theta}(x^{(i)} \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x^{(i)})} \cdot \frac{q_{\phi}(z \mid x^{(i)})}{q_{\phi}(z \mid x^{(i)})}\bigg)\bigg] \quad \cdots \small\mathsf{(3)} \\
   &= \mathbb{E}_{z} \Big[\log p_{\theta}(x^{(i)} \mid z) \Big] - \mathbb{E}_{z} \bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z)}\bigg] + \mathbb{E}_{z} \bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \quad \cdots \small\mathsf{(4)} \\
   &= \mathbb{E}_{z} \Big[\log p_{\theta}(x^{(i)} \mid z) \Big] - D_{\mathrm{KL}} \Big(q_{\phi}(z \mid x^{(i)}) \parallel p_{\theta}(z)\Big) + D_{\mathrm{KL}} \Big(q_{\phi}(z \mid x^{(i)}) \parallel p_{\theta}(z \mid x^{(i)})\Big) \quad \cdots \small\mathsf{(5)}
-\end{aligned} \)
+\end{aligned}
+$$
 
 - 步骤 $\mathrm{(1)}$：真实数据分布独立于估计的后验 $q_{\phi}(z \mid x^{(i)})$；此外，由于 $q_{\phi}(z \mid x^{(i)})$ 由神经网络表示，我们能够从分布 $q_{\phi}$ 中采样。 
 
 - 步骤 $\mathrm{(2)}$：根据贝叶斯法则：
 
-\( \begin{aligned}
+$$
+\begin{aligned}
   & p_{\theta}(z \mid x) = \dfrac{p_{\theta}(x \mid z) \cdot p_{\theta}(z)}{p_{\theta}(x)} \\
   \Longrightarrow \quad & p_{\theta}(x) = \dfrac{p_{\theta}(x \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x)}
-\end{aligned} \)
+\end{aligned}
+$$
 
 - 步骤 $\mathrm{(3)}$：将表达式乘以 $1 = \dfrac{q_{\phi}(z \mid x^{(i)})}{q_{\phi}(z \mid x^{(i)})}$
 
 - 步骤 $\mathrm{(4)}$：根据对数性质以及期望的线性性：
 
-\( \begin{aligned}
+$$
+\begin{aligned}
   &~ \mathbb{E}_{z} \bigg[\log \bigg(\frac{p_{\theta}(x^{(i)} \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x^{(i)})} \cdot \frac{q_{\phi}(z \mid x^{(i)})}{q_{\phi}(z \mid x^{(i)})}\bigg)\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log \bigg(p_{\theta}(x^{(i)} \mid z) \cdot \frac{p_{\theta}(z)}{q_{\phi}(z \mid x^{(i)})} \cdot \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg)\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log p_{\theta}(x^{(i)} \mid z) + \log \frac{p_{\theta}(z)}{q_{\phi}(z \mid x^{(i)})} + \log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log p_{\theta}(x^{(i)} \mid z) - \log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z)} + \log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log p_{\theta}(x^{(i)} \mid z)\bigg] - \mathbb{E}_{z}\bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z)}\bigg] + \mathbb{E}_{z}\bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \\
-\end{aligned} \)
+\end{aligned}
+$$
 
 - 步骤 $\mathrm{(5)}$：根据 [Kullback–Leibler 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence) 的定义。KL 散度给出了两个分布之间“距离”的一种度量。 
 
@@ -147,7 +153,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 ### 训练
 
-<img src="assets/generative-models/vae_training.svg" width="702"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_training.svg" width="702"></img>
 
 对于给定输入，我们首先使用编码器网络生成近似后验高斯分布的均值 $\mu_{z \mid x}$ 和方差 $\Sigma_{z \mid x}$。注意这里 $\Sigma_{z \mid x}$ 用向量而不是矩阵表示，因为假设近似后验具有对角协方差矩阵。然后我们可以计算 KL 散度项 $D_{\mathrm{KL}} \Big(q_{\phi}(z \mid x^{(i)}) \parallel p_{\theta}(z)\Big)$ 的梯度，因为它有解析解。
 
@@ -159,7 +165,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 ### 推断
 
-<img src="assets/generative-models/vae_inference.svg" width="647"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_inference.svg" width="647"></img>
 
 我们从先验分布 $p_{\theta}(z)$（例如高斯分布）中抽取一个样本 $z$，然后将该样本输入训练好的解码器网络以获得条件分布 $p_{\theta}(x \mid z)$。最后，我们从条件分布中采样一张新图像。
 
@@ -167,19 +173,19 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 由于我们假设了 $z$ 的对角先验，隐变量的各分量彼此独立。这意味着 $z$ 的不同维度编码了可解释的变化因素。
 
-<img src="assets/generative-models/vae_interpretations_mnist.png" height="320"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_interpretations_mnist.png" height="320"></img>
 
 在使用 $2$ 维隐变量 $z$ 在 [``MNIST``](https://yann.lecun.com/exdb/mnist/) 上训练模型后，我们发现改变 $z$ 的样本会在图像空间中引起可解释的变化。例如，一种可能的解释是 $z_1$ 通过 ``7`` 将数字 ``6`` 变形为 ``9``，而 $z_2$ 与数字的方向有关。
 
-<img src="assets/generative-models/vae_interpretations_face.png" height="320"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_interpretations_face.png" height="320"></img>
 
 类似地，我们还发现，在头部姿态数据集上训练模型后，隐变量 $z$ 的维度可以是可解释的。例如，似乎 $z_1$ 编码了微笑程度，而 $z_2$ 编码了头部姿态方向。
 
-<img src="assets/generative-models/vae_samples.png" width="750"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_samples.png" width="750"></img>
 
 从上述在 [``CIFAR-10``](https://www.cs.toronto.edu/~kriz/cifar.html) 上的生成样本（左）和带标签的人脸图像（右）中，我们看到新生成的图像与原始图像相似。然而，这些生成的图像仍然模糊，生成高质量图像仍是一个活跃的研究领域。
 
-# 生成对抗网络（GANs）
+## 生成对抗网络（GANs）
 
 我们希望训练一个模型，在不建模任何显式密度函数 $p(x)$ 的情况下直接生成高质量样本。借助 GAN [[Goodfellow et al., 2014]](https://arxiv.org/abs/1406.2661)，我们的目标是训练一个**生成器网络**，学习从易于采样的简单分布（例如随机噪声）到数据所服从的高维训练分布的变换。挑战在于，由于我们不建模任何数据分布，因此没有随机样本 $z$ 到训练图像 $x$ 之间的映射。这意味着我们无法直接用有监督重建损失来训练模型。
 
@@ -187,7 +193,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 然后，我们可以利用判别器网络的输出计算梯度，并向生成器网络执行反向传播，以逐步改进图像生成过程。随着时间推移，来自判别器的学习信号会告诉生成器如何产生更“逼真”的样本。类似地，随着生成器生成的图像越来越接近真实训练数据，判别器会调整其决策边界，以更好地拟合训练数据分布。判别器实际上学会了在不显式定义数据分布的情况下对其建模。
 
-<img src="assets/generative-models/gan.svg" width="553"></img>
+<img src="https://cs231n.github.io/assets/generative-models/gan.svg" width="553"></img>
 
 总结：
 
@@ -217,7 +223,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 然而，我们注意到，当一个样本很可能是假的——因此 $D(G(z))$ 很小，生成器目标函数中的表达式 $\log \big(1 - D_{\theta_d}(G_{\theta_g}(z))\big)$ 关于 $D(G(z))$ 的导数很小。这意味着在训练初期，生成器目标函数的梯度很小；也就是说，对参数 $\theta_g$ 的更新很小。相反，当样本已经足够逼真时（$D(G(z))$ 很大），更新会很大（梯度信号很强）。这造成了一种不利局面，因为理想情况下，我们希望当判别器胜过生成器时，生成器能够快速学习。 
 
-<img src="assets/generative-models/gan_training.svg" width="498"></img>
+<img src="https://cs231n.github.io/assets/generative-models/gan_training.svg" width="498"></img>
 
 为了解决这个问题，我们现在最大化判别器出错的似然，而不是最小化其正确的似然：
 
@@ -247,7 +253,7 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 
 ## 生成样本
 
-<img src="assets/generative-models/gan_samples.png" width="900"></img>
+<img src="https://cs231n.github.io/assets/generative-models/gan_samples.png" width="900"></img>
 
 从生成的样本中，我们看到 GAN 能够生成高质量的样本，这表明模型并不只是记住了训练数据中的精确图像。从左到右的训练集：[``MNIST``](https://yann.lecun.com/exdb/mnist/)、``Toronto Face Dataset (TFD)``、[``CIFAR-10``](https://www.cs.toronto.edu/~kriz/cifar.html)。高亮列展示了相邻生成样本的最近训练样本。
 
@@ -259,27 +265,27 @@ PixelRNN 模型另一个略有不同的做法是，它以对角线方式定义�
 - 在生成器中除输出层外所有层使用 ReLU 激活，输出层使用 Tanh。
 - 在判别器中所有层使用 LeakyReLU 激活。
 
-<img src="assets/generative-models/dcgan_examples.png" width="621"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_examples.png" width="621"></img>
 
 在 [``LSUN``](https://www.yf.io/p/lsun) 卧室数据集上训练的 DCGAN 生成的样本显示出有前景的改进，因为该模型能够生成高分辨率和高质量的图像，而不会记忆（过拟合）训练样本。 
 
 与 VAE 类似，我们也能够在隐空间中找到结构，并在隐空间中对随机点进行有意义的插值。这意味着我们观察到沿流形的任意方向，图像生成都发生平滑的语义变化，这表明模型学到了相关的表示（而不是记忆）。 
 
-<img src="assets/generative-models/dcgan_transitions.png" width="621"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_transitions.png" width="621"></img>
 
 上图展示了隐空间中一系列 $9$ 个随机点之间的平滑过渡。插值中的每张图像都相当像一间卧室。例如，第 $6$<sup>th</sup> 行中的生成样本展示了从没有窗户的房间到有大窗户的房间的过渡；在第 $10$<sup>th</sup> 中，一个类似电视的物体变形为窗户。 
 
 此外，我们还可以在隐空间中对 $z$ 向量执行算术运算。通过对三个不同视觉概念的示例生成样本的 $z$ 向量取平均，我们看到一致且稳定的生成结果，其在语义上遵循该算术运算。 
 
-<img src="assets/generative-models/dcgan_interpretations_latent_1.png" width="649"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_latent_1.png" width="649"></img>
 
-<img src="assets/generative-models/dcgan_interpretations_latent_2.png" width="649"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_latent_2.png" width="649"></img>
 
 对均值向量执行算术运算，得到的向量输入生成器，以生成右侧的中心样本。中心周围的其余样本是通过向该向量添加 $[-0.25, 0.25]$ 中的均匀噪声生成的。 
 
-<img src="assets/generative-models/dcgan_interpretations_image_1.png" width="399"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_image_1.png" width="399"></img>
 
-<img src="assets/generative-models/dcgan_interpretations_image_2.png" width="399"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_image_2.png" width="399"></img>
 
 我们注意到，在图像空间中逐像素执行相同的算术运算并不会表现出类似的行为，因为由于未对齐，它只会产生噪声重叠。因此，模型学到的潜在表示以及相关的向量算术有潜力紧凑地建模复杂图像分布的条件生成过程。
 

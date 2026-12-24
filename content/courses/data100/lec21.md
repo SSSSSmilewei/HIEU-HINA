@@ -10,14 +10,16 @@
 
 首先，让我们加载 `basic_examples.db` 数据库。
 
-`> **dropdown — Click to see the code**
+<details>
+<summary>点击查看代码</summary>
 
-> ```python
-> # Load the SQL Alchemy Python library and DuckDB
-> import sqlalchemy
-> import duckdb
+```python
+# Load the SQL Alchemy Python library and DuckDB
+import sqlalchemy
+import duckdb
+```
 
-````
+</details>
 
 ```python
 # Load the SQL Alchemy Python library and DuckDB
@@ -39,13 +41,13 @@ import duckdb
 Connecting to 'basic'
 ```
 
-## Aggregating with `GROUP BY`
+## 使用 `GROUP BY` 进行聚合
 
-At this point, we've seen that SQL offers much of the same functionality that was given to us by `pandas`. We can extract data from a table, filter it, and reorder it to suit our needs.
+学到这里，我们已经看到 SQL 提供了许多与 `pandas` 相同的功能。我们可以从表中提取数据、过滤数据，并根据需要重新排序。
 
-In `pandas`, much of our analysis work relied heavily on being able to use `.groupby()` to aggregate across the rows of our dataset. SQL's answer to this task is the (very conveniently named) `GROUP BY` clause. While the outputs of `GROUP BY` are similar to those of `.groupby()` — in both cases, we obtain an output table where some column has been used for grouping — the syntax and logic used to group data in SQL are fairly different to the `pandas` implementation.
+在 `pandas` 中，我们的许多分析工作都高度依赖 `.groupby()` 来对数据集中的行进行聚合。SQL 对这一任务的解决方案正是（命名非常贴切的）`GROUP BY` 子句。虽然 `GROUP BY` 的输出结果与 `.groupby()` 类似——两者都会得到一个按某列分组后的输出表——但 SQL 中用于数据分组的语法和逻辑与 `pandas` 的实现方式有相当大的差异。
 
-To illustrate `GROUP BY`, we will consider the `Dish` table from our database.
+为了演示 `GROUP BY`，我们将使用数据库中的 `Dish` 表。
 
 ```python
 %%sql
@@ -68,7 +70,7 @@ Running query in 'basic'
 +------------+-----------+------+
 ```
 
-Notice that there are multiple dishes of the same `type`. What if we wanted to find the total costs of dishes of a certain `type`? To accomplish this, we would write the following code.
+注意，同一 `type` 下有多道菜品。如果我们想找出某种 `type` 菜品的总价格该怎么办？要实现这一点，我们可以编写如下代码。
 
 ```python
 %%sql
@@ -88,21 +90,21 @@ Running query in 'basic'
 +-----------+-------------+
 ```
 
-What is going on here? The statement `GROUP BY type` tells SQL to group the data based on the value contained in the `type` column (whether a record is an appetizer, entree, or dessert). `SUM(cost)` sums up the costs of dishes in each `type` and displays the result in the output table.
+这里发生了什么？语句 `GROUP BY type` 告诉 SQL 根据 `type` 列中的值对数据进行分组（即一条记录属于开胃菜 appetizer、主菜 entree 还是甜点 dessert）。`SUM(cost)` 会将每个 `type` 内各道菜品的价格相加，并将结果显示在输出表中。
 
-You may be wondering: why does `SUM(cost)` come before the command to `GROUP BY type`? Don't we need to form groups before we can count the number of entries in each? Remember that SQL is a *declarative* programming language — a SQL programmer simply states what end result they would like to see, and leaves the task of figuring out *how* to obtain this result to SQL itself. This means that SQL queries sometimes don't follow what a reader sees as a "logical" sequence of thought. Instead, SQL requires that we follow its set order of operations when constructing queries. So long as we follow this order, SQL will handle the underlying logic.
+你可能会好奇：为什么 `SUM(cost)` 出现在 `GROUP BY type` 命令之前？难道我们不需要先分组，然后才能计算每组中的条目数或总和吗？记住，SQL 是一种*声明式*编程语言——SQL 程序员只需说明他们希望看到的最终结果是什么，而把*如何*得到这一结果的任务交给 SQL 自身去决定。这意味着 SQL 查询有时并不遵循读者眼中的“逻辑”思考顺序。相反，SQL 要求我们在构造查询时遵守它规定的语句顺序。只要我们遵循这一顺序，SQL 就会自行处理底层逻辑。
 
-In practical terms: our goal with this query was to output the total `cost`s of each `type`. To communicate this to SQL, we say that we want to `SELECT` the `SUM`med `cost` values for each `type` group. 
+从实际角度来说：我们写这条查询的目标是输出每种 `type` 的总 `cost`。为了向 SQL 传达这一意图，我们声明想要对每个 `type` 分组 `SELECT` 经过 `SUM` 求和后的 `cost` 值。
 
-There are many aggregation functions that can be used to aggregate the data contained in each group. Some common examples are:
+有许多聚合函数可用于汇总每个分组中的数据。常见的例子包括：
 
-* `COUNT`: count the number of rows associated with each group
-* `MIN`: find the minimum value of each group
-* `MAX`: find the maximum value of each group
-* `SUM`: sum across all records in each group
-* `AVG`: find the average value of each group
+* `COUNT`：统计与每个分组关联的行数
+* `MIN`：找出每个分组的最小值
+* `MAX`：找出每个分组的最大值
+* `SUM`：对每个分组中的所有记录求和
+* `AVG`：计算每个分组的平均值
 
-We can easily compute multiple aggregations all at once (a task that was very tricky in `pandas`).
+我们可以轻松地一次性计算多个聚合值（这在 `pandas` 中曾经非常棘手）。
 
 ```python
 %%sql
@@ -122,9 +124,9 @@ Running query in 'basic'
 +-----------+-------------+-------------+-------------+
 ```
 
-To count the number of rows associated with each group, we use the `COUNT` keyword. Calling `COUNT(*)` will compute the total number of rows in each group, including rows with null values. Its `pandas` equivalent is `.groupby().size()`.
+要统计与每个分组关联的行数，我们使用 `COUNT` 关键字。调用 `COUNT(*)` 会计算每个分组中的总行数，包括含空值的行。它在 `pandas` 中的等价写法是 `.groupby().size()`。
 
-Recall the `Dragon` table from the previous lecture:
+回想一下上一讲中的 `Dragon` 表：
 
 ```python
 %%sql
@@ -144,7 +146,7 @@ Running query in 'basic'
 +----------+------+------+
 ```
 
-Notice that `COUNT(*)` and `COUNT(cute)` result in different outputs.
+注意，`COUNT(*)` 和 `COUNT(cute)` 会产生不同的输出结果。
 
 ```python
 %%sql
@@ -182,9 +184,9 @@ Running query in 'basic'
 +------+-------------+
 ```
 
-With this definition of `GROUP BY` in hand, let's update our SQL order of operations. Remember: *every* SQL query must list clauses in this order. 
+掌握了 `GROUP BY` 的定义后，让我们更新一下 SQL 语句的书写顺序。记住：*每一条* SQL 查询都必须按此顺序列出子句。
 
-    SELECT <column expression list>
+SELECT <column expression list>
     FROM <table>
     [WHERE <predicate>]
     [GROUP BY <column list>]
@@ -192,13 +194,13 @@ With this definition of `GROUP BY` in hand, let's update our SQL order of operat
     [LIMIT <number of rows>]
     [OFFSET <number of rows>];
 
-Note that we can use the `AS` keyword to rename columns during the selection process and that column expressions may include aggregation functions (`MAX`, `MIN`, etc.).
+注意，我们可以在选取过程中使用 `AS` 关键字重命名列，并且列表达式中可以包含聚合函数（`MAX`、`MIN` 等）。
 
-## Filtering Groups
+## 过滤分组
 
-Now, what if we only want groups that meet a certain condition? `HAVING` filters groups by applying some condition across all rows in each group. We interpret it as a way to keep only the groups `HAVING` some condition. Note the difference between `WHERE` and `HAVING`: we use `WHERE` to filter rows, whereas we use `HAVING` to filter *groups*. `WHERE` precedes `HAVING` in terms of how SQL executes a query.
+现在，如果我们只想要满足特定条件的分组该怎么办？`HAVING` 通过对每个分组中的所有行应用某种条件来过滤分组。我们可以将其理解为仅保留 `HAVING`（满足）某些条件的分组。注意 `WHERE` 与 `HAVING` 的区别：我们使用 `WHERE` 来过滤行，而使用 `HAVING` 来过滤*分组*。就 SQL 执行查询的顺序而言，`WHERE` 在 `HAVING` 之前执行。
 
-Let's take a look at the `Dish` table to see how we can use `HAVING`. Say we want to group dishes with a cost greater than 4 by `type` and only keep groups where the max cost is less than 10.
+让我们看看 `Dish` 表，了解一下如何使用 `HAVING`。假设我们想把价格大于 4 的菜品按 `type` 分组，并且只保留最高价格小于 10 的分组。
 
 ```python
 %%sql
@@ -218,12 +220,13 @@ Running query in 'basic'
 +---------+--------------+
 ```
 
-Here, we first use `WHERE` to filter for rows with a cost greater than 4. We then group our values by `type` before applying the `HAVING` operator. With `HAVING`, we can filter our groups based on if the max cost is less than 10.
+在这里，我们首先使用 `WHERE` 过滤出价格大于 4 的行，然后按 `type` 对值进行分组，接着再应用 `HAVING` 运算符。借助 `HAVING`，我们可以根据最高价格是否小于 10 来过滤分组。
 
-## Summary: SQL
-With this definition of `GROUP BY` and `HAVING` in hand, let's update our SQL order of operations. Remember: *every* SQL query must list clauses in this order. 
+## 小结：SQL
 
-    SELECT <column expression list>
+掌握了 `GROUP BY` 和 `HAVING` 的定义后，让我们更新一下 SQL 语句的书写顺序。记住：*每一条* SQL 查询都必须按此顺序列出子句。
+
+SELECT <column expression list>
     FROM <table>
     [WHERE <predicate>]
     [GROUP BY <column list>]
@@ -232,35 +235,40 @@ With this definition of `GROUP BY` and `HAVING` in hand, let's update our SQL or
     [LIMIT <number of rows>]
     [OFFSET <number of rows>];
 
-Note that we can use the `AS` keyword to rename columns during the selection process and that column expressions may include aggregation functions (`MAX`, `MIN`, etc.). `WHERE` is for rows, `HAVING` is for groups, and `WHERE` precedes `HAVING`.
+注意，我们可以在选取过程中使用 `AS` 关键字重命名列，且列表达式中可以包含聚合函数（`MAX`、`MIN` 等）。`WHERE` 作用于行，`HAVING` 作用于分组，且 `WHERE` 先于 `HAVING`。
 
-## EDA in SQL
-In the last lecture, we mostly worked under the assumption that our data had already been cleaned. However, as we saw in our first pass through the data science lifecycle, we're very unlikely to be given data that is free of formatting issues. With this in mind, we'll want to learn how to clean and transform data in SQL. 
+## 在 SQL 中进行探索性数据分析（EDA）
 
-Our typical workflow when working with "big data" is:
+在上一讲中，我们大多假设数据已经清洗好了。然而，正如我们在第一次完整走过数据科学生命周期时所看到的，现实中我们极少能拿到毫无格式问题的数据。有鉴于此，我们需要学习如何在 SQL 中清洗和转换数据。
 
-1. Use SQL to query data from a database
-2. Use Python (with `pandas`) to analyze this data in detail
+在处理“大数据”时，我们的典型工作流程是：
 
-We can, however, still perform simple data cleaning and re-structuring using SQL directly. To do so, we'll use the `Title` table from the `imdb_duck` database, which contains information about movies and actors.
+1. 使用 SQL 从数据库中查询数据
+2. 使用 Python（配合 `pandas`）对这些数据进行详细分析
 
-Let's load in the `imdb_duck` database.
+不过，我们仍然可以直接使用 SQL 进行简单的数据清洗和重构。为此，我们将使用 `imdb_duck` 数据库中的 `Title` 表，其中包含有关电影和演员的信息。
 
-`> **dropdown — Click to see the code**
-> ```python
-> import os
-> os.environ["TQDM_DISABLE"] = "1"
-> if os.path.exists("/home/jovyan/shared/sql/imdb_duck.db"):
->     imdbpath = "duckdb:////home/jovyan/shared/sql/imdb_duck.db"
-> elif os.path.exists("data/imdb_duck.db"):
->     imdbpath =  "duckdb:///data/imdb_duck.db"
-> else:
->     import gdown
->     url = 'https://drive.google.com/uc?id=10tKOHGLt9QoOgq5Ii-FhxpB9lDSQgl1O'
->     output_path = 'data/imdb_duck.db'
->     gdown.download(url, output_path, quiet=False)
->     imdbpath = "duckdb:///data/imdb_duck.db"
-````
+让我们加载 `imdb_duck` 数据库。
+
+<details>
+<summary>点击查看代码</summary>
+
+```python
+import os
+os.environ["TQDM_DISABLE"] = "1"
+if os.path.exists("/home/jovyan/shared/sql/imdb_duck.db"):
+    imdbpath = "duckdb:////home/jovyan/shared/sql/imdb_duck.db"
+elif os.path.exists("data/imdb_duck.db"):
+    imdbpath =  "duckdb:///data/imdb_duck.db"
+else:
+    import gdown
+    url = 'https://drive.google.com/uc?id=10tKOHGLt9QoOgq5Ii-FhxpB9lDSQgl1O'
+    output_path = 'data/imdb_duck.db'
+    gdown.download(url, output_path, quiet=False)
+    imdbpath = "duckdb:///data/imdb_duck.db"
+```
+
+</details>
 
 ```python
 import os
@@ -315,7 +323,7 @@ LIMIT 10;
 +-----------+-----------+--------------+---------------------------+---------+-----------+---------+----------------+------------------------+
 ```
 
-### Matching Text using `LIKE`
+### 使用 `LIKE` 匹配文本
 
 在第一次探索性数据分析中，我们遇到的一个常见任务是需要匹配字符串数据。例如，我们可能希望在数据清洗过程中删除开头带有相同前缀的条目。
 
@@ -395,7 +403,7 @@ Running query in 'imdb'
 Truncated to displaylimit of 10.
 ```
 
-### `CAST`ing Data Types
+### 使用 `CAST` 转换数据类型
 
 数据清洗的一个常见任务是将数据转换为正确的变量类型。`CAST` 关键字用于生成一个新的输出列。此输出列中的每个条目都是将现有列中的数据转换为新数据类型的结果。例如，我们可能希望将存储为字符串的数字数据转换为整数。
 
@@ -448,13 +456,13 @@ Running query in 'imdb'
 +-------------------------------+---------+------+
 ```
 
-### Using Conditional Statements with `CASE`
+### 使用 `CASE` 编写条件语句
 
 在使用 `pandas` 时，我们经常遇到希望使用某种形式的条件语句生成新列的情况。例如，我们希望根据电影上映年份将其标题描述为 “old”“mid-aged” 或 “new”。
 
 在 SQL 中，条件操作使用 `CASE` 子句来执行。概念上，`CASE` 的行为与 `CAST` 操作非常相似：它创建一个新列，然后我们可以在 `SELECT` 中选择它以显示在输出中。`CASE` 子句的语法如下：
 
-    CASE WHEN <condition> THEN <value>
+CASE WHEN <condition> THEN <value>
          WHEN <other condition> THEN <other value>
          ...
          ELSE <yet another value>
@@ -497,35 +505,29 @@ Running query in 'imdb'
 Truncated to displaylimit of 10.
 ```
 
-## `JOIN`ing Tables
+## 使用 `JOIN` 连接表
 
-此时，我们已经熟练使用 SQL 作为工具来清洗、操纵和转换表格中的数据。注意到这个句子指的是一个*表格*，具体来说是什么。 如果我们需要的数据分布在多个表格中会发生什么？ 在使用 SQL 时，这是一个重要考虑——回想一下，我们首先将 SQL 介绍为从数据库查询的语言。 数据库通常以多维结构存储数据。 也就是说，信息存储在多个表格中，每个表格包含数据库存储的所有数据的较小子集。 
+此时，我们已经熟练使用 SQL 作为工具来清洗、操纵和转换表格中的数据。注意到这个句子指的是一个*表格*，具体来说是什么。 如果我们需要的数据分布在多个表格中会发生什么？ 在使用 SQL 时，这是一个重要考虑——回想一下，我们首先将 SQL 介绍为从数据库查询的语言。 数据库通常以多维结构存储数据。 也就是说，信息存储在多个表格中，每个表格包含数据库存储的所有数据的较小子集。
 
-组织数据库的常见方法是使用**星型模式**。 星型模式由两种类型的表格组成。 **事实表格** 是数据库的中心表格——它包含链接多个**维度表格**中条目的信息，这些表格包含有关数据的更详细的信息。 
+组织数据库的常见方法是使用**星型模式**。 星型模式由两种类型的表格组成。 **事实表格** 是数据库的中心表格——它包含链接多个**维度表格**中条目的信息，这些表格包含有关数据的更详细的信息。
 
-假设我们在处理有关伯克利奶茶供应的数据库。 数据库的维度表格可能包含有关茶品种和奶茶配料的信息。 事实表格将用于将此信息链接到各个维度表格中。 
+假设我们在处理有关伯克利奶茶供应的数据库。 数据库的维度表格可能包含有关茶品种和奶茶配料的信息。 事实表格将用于将此信息链接到各个维度表格中。
 
-> **image — images/multidimensional.png**
-> :alt: multidimensional
-> :width:850
+![multidimensional](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/multidimensional.png)
 
-如果我们明确标记表格之间的关系，我们就会开始看到星型模式的星状结构。 
+如果我们明确标记表格之间的关系，我们就会开始看到星型模式的星状结构。
 
-> **image — images/star.png**
-> :alt: star
-> :width:650
+![star](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/star.png)
 
-要连接多个表格中的数据，我们将使用（创意命名的）`JOIN` 关键字。 现在让我们先考虑更简单的 `cats` 数据集，它包含表格 `s` 和 `t`。 
+要连接多个表格中的数据，我们将使用（创意命名的）`JOIN` 关键字。 现在让我们先考虑更简单的 `cats` 数据集，它包含表格 `s` 和 `t`。
 
-> **image — images/cats.png**
-> :alt: cats 
-> :width: 500
+![cats](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/cats.png)
 
 要执行一个连接，我们修改`FROM`子句。您可以将此理解为：“`SELECT` 我的数据 `FROM` 已`JOIN`在一起的表。”
 
 记住：SQL 在解释查询时不考虑换行符或空白。下面的示例中的缩进是为了帮助提高可读性。如果你愿意，你可以编写不遵循这种格式的代码。
 
-    SELECT <column list>
+SELECT <column list>
     FROM table_1 
         JOIN table_2 
         ON key_1 = key_2;
@@ -534,39 +536,29 @@ Truncated to displaylimit of 10.
 
 最常用的 SQL `JOIN` 类型是 **内连接**。你会发现你已经熟悉内连接的作用和实现方式——这就是我们一直以来在 `pandas` 中使用的连接类型。在内连接中，我们将第一张表中的每一行与其在第二张表中的匹配条目组合在一起。如果任一张表中的一行在另一张表中没有匹配项，则该行将从输出中省略。
 
-> **image — images/inner.png**
-> :alt: inner
-> :width: 800
+![inner](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/inner.png)
 
 在 **交叉连接** 中，*所有* 可能的行组合都出现在输出表中，无论行是否共享匹配键。由于所有行都被连接在一起，即使没有匹配键，也不需要在 `ON` 语句中指定要考虑的键。交叉连接也称为笛卡尔积。
 
-> **image — images/cross.png**
-> :alt: cross
-> :width: 800
+![cross](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/cross.png)
 
 概念上，我们可以将内连接理解为先进行交叉连接，然后移除所有不共享匹配键的行。请注意，上述内连接的输出包含交叉连接示例中在整个行中包含单一颜色的所有行。
 
 在**左外连接**（或简称为**左连接**）中，*左侧表*中的所有行都会保留在输出表中。如果左侧表中的某行与右侧表共享匹配，则该行将被保留；否则，右侧表中的行将从输出中省略。我们可以使用 `NULL` 填充任何缺失值。使用 `LEFT OUTER JOIN` 或 `LEFT JOIN` 将产生相同的结果。
 
-> **image — images/left.png**
-> :alt: left
-> :width: 800
+![left](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/left.png)
 
 **右外连接**（或简称为**右连接**）保留右侧表中的所有行。左侧表中的行仅在与右侧表共享匹配时才会被保留。同样，我们可以使用 `NULL` 填充任何缺失值。使用 `RIGHT OUTER JOIN` 或 `RIGHT JOIN` 将产生相同的结果。
 
-> **image — images/right.png**
-> :alt: right
-> :width: 800
+![right](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/right.png)
 
 在**全外连接**中，两个表之间有匹配的所有行都会被连接起来。如果某行在第二个表中没有匹配，则该第二个表的列值将填充为 `NULL`。换句话说，全外连接执行内连接*同时仍然保留*在另一个表中没有匹配的行。这最好通过视觉理解：
 
-> **image — images/full.png**
-> :alt: full
-> :width: 800
+![full](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_II/images/full.png)
 
 使用 `FULL OUTER JOIN` 或 `FULL JOIN` 将产生相同的结果。我们保留了使用内连接获得的相同输出，并添加了 `s` 和 `t` 中在第二个表中没有匹配的条目的部分空行。
 
-### Aliasing in `JOIN`s
+### 在 `JOIN` 中使用别名
 
 在连接表时，我们经常为表名创建别名（类似于我们在上一讲中对列名所做的工作）。我们这样做是因为，通常更方便使用别名，特别是当我们处理长表名时。我们甚至可以使用别名的表名来引用列名！
 
@@ -626,11 +618,11 @@ Running query in 'imdb'
 Truncated to displaylimit of 10.
 ```
 
-### Common Table Expressions
+### 公共表表达式（Common Table Expressions）
 
 对于更复杂的数据问题，查询可能会变得非常复杂。公共表表达式 (CTEs) 允许我们将这些复杂查询分解为更易于管理的部分。为此，我们创建对应于问题不同方面的临时表，然后在最终查询中引用它们：
 
-    WITH 
+WITH 
     table_name1 AS ( 
         SELECT ...
     ),

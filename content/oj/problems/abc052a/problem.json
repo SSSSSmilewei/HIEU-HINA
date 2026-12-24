@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "There are two rectangles. The lengths of the vertical sides of the first rectangle are A, and the lengths of the horizontal sides of the first rectangle are B. The lengths of the vertical sides of the second rectangle are C, and the lengths of the horizontal sides of the second rectangle are D.\n\nPrint the area of the rectangle with the larger area. If the two rectangles have equal areas, print that area.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA B C D\n\n### Output\n\nPrint the area of the rectangle with the larger area. If the two rectangles have equal areas, print that area.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 5 2 7\n\nOutput:\n15\n```\n\n**Example 2**\n\n```text\nInput:\n100 600 200 300\n\nOutput:\n60000\n```\n\n### Note\n\n## Constraints\n\n* All input values are integers.\n* 1≤A≤10^4\n* 1≤B≤10^4\n* 1≤C≤10^4\n* 1≤D≤10^4\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "There are two rectangles. The lengths of the vertical sides of the first rectangle are A, and the lengths of the horizontal sides of the first rectangle are B. The lengths of the vertical sides of the second rectangle are C, and the lengths of the horizontal sides of the second rectangle are D.\n\nPrint the area of the rectangle with the larger area. If the two rectangles have equal areas, print that area.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA B C D\n\n### Output\n\nPrint the area of the rectangle with the larger area. If the two rectangles have equal areas, print that area.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 5 2 7\n\nOutput:\n15\n```\n\n**Example 2**\n\n```text\nInput:\n100 600 200 300\n\nOutput:\n60000\n```\n\n### Note\n\n## Constraints\n\n* All input values are integers.\n* 1≤A≤10^4\n* 1≤B≤10^4\n* 1≤C≤10^4\n* 1≤D≤10^4\n",
+  "rating": 500
 }

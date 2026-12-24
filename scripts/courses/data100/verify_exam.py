@@ -53,9 +53,9 @@ problems.append(("q11-loss", "multi 下标", True, "[0,1,2,3]"))
 
 # q12-ridge / q1 / q3 / q4 / q5 / q6 / q8 / q14 / q18 / q20：概念题，答案下标核对
 CONCEPT = {
-    "q1-lifecycle": 0, "q3-granularity": 0, "q4-missing": 1, "q5-histogram": 0,
-    "q6-sampling": 0, "q8-clt": 1, "q12-ridge": 0, "q14-bias": 0, "q15-sql-groupby": 0,
-    "q18-auc": 0, "q20-kmeans": 0,
+    "q1-lifecycle": 2, "q3-granularity": 1, "q4-missing": 3, "q5-histogram": 0,
+    "q6-sampling": 2, "q8-clt": 1, "q12-ridge": 3, "q14-bias": 2, "q15-sql-groupby": 3,
+    "q18-auc": 1, "q20-kmeans": 2,
 }
 for qid, idx in CONCEPT.items():
     assert qs[qid]["answer"] == idx, f"{qid} 答案下标应为 {idx}"

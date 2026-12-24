@@ -15,11 +15,11 @@ These objectives can be formulated as density estimation problems. There are two
 
 The explicit approach can be challenging because it is generally difficult to find an expression for image likelihood function from a high dimensional space. The implicit approach may be preferable in situations that the only interest is to generate new samples. In this case, instead of finding the specific expression of the density function, we can simply training the model to directly sample from the data distribution without going through the process of explicit modeling. 
 
-<img src="assets/generative-models/taxonomy.svg" width="946"></img>
+<img src="https://cs231n.github.io/assets/generative-models/taxonomy.svg" width="946"></img>
 
 Generative models are widely used in various computer vision tasks. For instance, they are used in super-resolution applications in which the model fills in the details of the low resolution inputs and generates higher resolution images. They are also used for colorization in which greyscale images get converted to color images. 
 
-# PixelRNN and PixelCNN
+## PixelRNN and PixelCNN
 
 PixelRNN and PixelCNN [[van den Oord et al., 2016]](https://arxiv.org/abs/1601.06759) are examples of a **fully visible belief network (FVBN)** in which data likelihood function $p(x)$ is explicitly modeled given image input $x$: 
 
@@ -31,7 +31,7 @@ where $x_1, x_2, \cdots$ are each pixel in the image. In other words, the likeli
 
 where each distribution in the product gives the probability of $i$<sup>th</sup> pixel value given all previous pixels. Choice of pixel ordering (hence "previous") might have implications on computational efficiencies in training and inference. Following is an example of ordering in which each pixel $x_i$ (in red) is conditioned on all the previously generated pixels left and above of $x_i$ (in blue): 
 
-<img src="assets/generative-models/ordering.svg" width="200"></img>
+<img src="https://cs231n.github.io/assets/generative-models/ordering.svg" width="200"></img>
 
 To train the model, we could try to maximize the defined likelihood of the training data. 
 
@@ -39,27 +39,27 @@ To train the model, we could try to maximize the defined likelihood of the train
 
 The problem with above naive approach is that the conditional distributions can be extremely complex. To mitigate the difficulty, the PixelRNN instead expresses conditional distribution of each pixel as sequence modeling problem. It uses RNNs (more specifically LSTMs) to model the joint likelihood function $p(x_i \mid x_1, \cdots, x_{i-1})$. The main idea is that we model the dependencies of one pixel on all previous pixels by the hidden state of an RNN. Then the process of feeding previous predicted pixel back to the network to get the next pixel allows us to sequentially generate all pixels of an image. 
 
-<img src="assets/generative-models/pixelrnn.svg" width="622.02"></img>
+<img src="https://cs231n.github.io/assets/generative-models/pixelrnn.svg" width="622.02"></img>
 
 Another thing that the PixelRNN model does slightly differently is that it defines pixel order diagonally. This allows some level of parallelization, which makes training and generation a bit faster. With this ordering, generation process starts from the top-left corner, and then makes its way down and right until the entire image is produced. 
 
-<img src="assets/generative-models/diagonal.gif" width="200"></img>
+<img src="https://cs231n.github.io/assets/generative-models/diagonal.gif" width="200"></img>
 
 ## PixelCNN
 
 Because the generation process even with this diagonal ordering is still largely sequential, it is expensive to train such model. To achieve further parallelization, instead of taking all previous pixels into consideration, we could instead only model dependencies on pixels in a context region. This gives rise to the PixelCNN model in which a context region is defined by a masked convolution. The receptive field of a masked convolution is an incomplete square around a central pixel (darker blue squares). This ensures that each pixel only depends on the already generated pixels in the region. The paper shows that with enough masked convolutional layers, the effective receptive field is the same as the pixel generation process that directly models dependencies on all previous pixels (all blue squares), like the PixelRNN model. 
 
-<img src="assets/generative-models/pixelcnn.svg" width="508"></img>
+<img src="https://cs231n.github.io/assets/generative-models/pixelcnn.svg" width="508"></img>
 
 Because context region values are known from training images, PixelCNN is faster in training thanks to convolution parallelizations. However, generation is still slow as the process is inherently sequential. For instance, for a $32 \times 32$ image, the model needs to perform forward pass $1024$ times to generate a single image. 
 
-<img src="assets/generative-models/pixelcnn_samples.png" width="700"></img>
+<img src="https://cs231n.github.io/assets/generative-models/pixelcnn_samples.png" width="700"></img>
 
 From the generation samples on [``CIFAR-10``](https://www.cs.toronto.edu/~kriz/cifar.html) (left) and [``ImageNet``](https://www.image-net.org/) (right), we see these models are able to capture the distribution of training data to some extent, yet the generated samples do not look like natural images. Later models like flow based deep generative models are able to strike a better balance between training and generation efficiencies, and generate better quality images. 
 
 In summary, PixelRNN and PixelCNN models explicitly compute likelihood, and thus are relatively easy to optimize. The major drawback of these models is the sequential generation process which is time consuming. There have been follow-up efforts on improving PixelCNN performance, ranging from architecture changes to training tricks. 
 
-# Variational Autoencoder
+## Variational Autoencoder
 
 We introduce a new latent variable $z$ that allows us to decompose the data likelihood as the marginal distribution of the conditional data likelihood with respect to this latent variable $z$: 
 
@@ -71,7 +71,7 @@ In other words, all pixels of an image are independent with each other given lat
 
 On a high-level, the goal of an autoencoder is to learn a lower-dimensional feature representation from un-labeled training data. The "encoder" component of an autoencoder aims at compressing input data into a lower-dimensional feature vector $z$. Then the "decoder" component decodes this feature vector and converts it back to the data in the original dimensional space. 
 
-<img src="assets/generative-models/autoencoder.svg" width="302"></img>
+<img src="https://cs231n.github.io/assets/generative-models/autoencoder.svg" width="302"></img>
 
 The idea of the dimensionality reduction step is that we want every dimension of the feature vector $z$ captures meaningful factors of variation in data. We feed the feature vector into the decoder network and have it learn how to reconstruct the original input data with some pre-defined pixel-wise reconstruction loss (L2 is one of the most common choices). By training an autoencoder model, we hope feature vector $z$ eventually encodes the most essential information about possible variables of the data. 
 
@@ -81,7 +81,7 @@ Now the autoencoder gives a way to effectively represent the underlying structur
 
 To be able to sample from the latent space, we take a probabilistic approach to autoencoder models. Assume training data $\big\{x^{(i)}\big\}_{i=1}^{N}$ is generated from the distribution of unobserved latent representation $z$. So $x$ follows the conditional distribution given $z$; that is, $p_{\theta^{\ast}}(x \mid z^{(i)})$. And $z^{(i)}$ follows the prior distribution $p_{\theta^{\ast}}(z)$. In other words, we assume each image $x$ is generated by first sampling a new $z$ that has a slight different factors of variation and then sampling the image conditionally on that chosen variable $z$. 
 
-<img src="assets/generative-models/vae_assumptions.svg" width="536"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_assumptions.svg" width="536"></img>
 
 With variational autoencoder [[Kingma and Welling, 2014]](https://arxiv.org/abs/1312.6114), we would like to estimate true parameters $\theta^{\ast}$ of both the prior and conditional distributions of the training data. We choose prior $p_{\theta}(z)$ to be a simple distribution (e.g. a diagonal/isotropic Gaussian distribution), and use a neural network, denoted as **decoder** network, to decode a latent sample from prior $pp_{\theta}(z)$ to a conditional distribution of the image $p_{\theta}(x \mid z)$. We have the data likelihood: 
 
@@ -99,34 +99,40 @@ To make it tractable, we instead learn another distribution $q_{\phi}(z \mid x)$
 
 To derive the tractable lower bound, we start from the log likelihood of an observed example: 
 
-\( \begin{aligned}
+$$
+\begin{aligned}
   \log p_{\theta}(x^{(i)}) &= \mathbb{E}_{z \sim q_{\phi}(z \mid x^{(i)})} \Big[\log p_{\theta}(x^{(i)})\Big] \quad \cdots \small\mathsf{(1)} \\
   &= \mathbb{E}_{z} \bigg[\log \frac{p_{\theta}(x^{(i)} \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x^{(i)})}\bigg] \quad \cdots \small\mathsf{(2)} \\
   &= \mathbb{E}_{z} \bigg[\log \bigg(\frac{p_{\theta}(x^{(i)} \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x^{(i)})} \cdot \frac{q_{\phi}(z \mid x^{(i)})}{q_{\phi}(z \mid x^{(i)})}\bigg)\bigg] \quad \cdots \small\mathsf{(3)} \\
   &= \mathbb{E}_{z} \Big[\log p_{\theta}(x^{(i)} \mid z) \Big] - \mathbb{E}_{z} \bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z)}\bigg] + \mathbb{E}_{z} \bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \quad \cdots \small\mathsf{(4)} \\
   &= \mathbb{E}_{z} \Big[\log p_{\theta}(x^{(i)} \mid z) \Big] - D_{\mathrm{KL}} \Big(q_{\phi}(z \mid x^{(i)}) \parallel p_{\theta}(z)\Big) + D_{\mathrm{KL}} \Big(q_{\phi}(z \mid x^{(i)}) \parallel p_{\theta}(z \mid x^{(i)})\Big) \quad \cdots \small\mathsf{(5)}
-\end{aligned} \)
+\end{aligned}
+$$
 
 - Step $\mathrm{(1)}$: the true data distribution is independent of the estimated posterior $q_{\phi}(z \mid x^{(i)})$; moreover, since $q_{\phi}(z \mid x^{(i)})$ is represented by a neural network, we are able to sample from distribution $q_{\phi}$. 
 
 - Step $\mathrm{(2)}$: by the Baye's rule: 
 
-\( \begin{aligned}
+$$
+\begin{aligned}
   & p_{\theta}(z \mid x) = \dfrac{p_{\theta}(x \mid z) \cdot p_{\theta}(z)}{p_{\theta}(x)} \\
   \Longrightarrow \quad & p_{\theta}(x) = \dfrac{p_{\theta}(x \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x)}
-\end{aligned} \)
+\end{aligned}
+$$
 
 - Step $\mathrm{(3)}$: multiplying the expression by $1 = \dfrac{q_{\phi}(z \mid x^{(i)})}{q_{\phi}(z \mid x^{(i)})}$
 
 - Step $\mathrm{(4)}$: by logarithm properties as well as linearity of expectation: 
 
-\( \begin{aligned}
+$$
+\begin{aligned}
   &~ \mathbb{E}_{z} \bigg[\log \bigg(\frac{p_{\theta}(x^{(i)} \mid z) \cdot p_{\theta}(z)}{p_{\theta}(z \mid x^{(i)})} \cdot \frac{q_{\phi}(z \mid x^{(i)})}{q_{\phi}(z \mid x^{(i)})}\bigg)\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log \bigg(p_{\theta}(x^{(i)} \mid z) \cdot \frac{p_{\theta}(z)}{q_{\phi}(z \mid x^{(i)})} \cdot \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg)\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log p_{\theta}(x^{(i)} \mid z) + \log \frac{p_{\theta}(z)}{q_{\phi}(z \mid x^{(i)})} + \log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log p_{\theta}(x^{(i)} \mid z) - \log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z)} + \log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \\
   =&~ \mathbb{E}_{z} \bigg[\log p_{\theta}(x^{(i)} \mid z)\bigg] - \mathbb{E}_{z}\bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z)}\bigg] + \mathbb{E}_{z}\bigg[\log \frac{q_{\phi}(z \mid x^{(i)})}{p_{\theta}(z \mid x^{(i)})}\bigg] \\
-\end{aligned} \)
+\end{aligned}
+$$
 
 - Step $\mathrm{(5)}$: by definition of the [Kullback–Leibler divergence](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence). The KL divergence gives a measure of the “distance” between two distributions. 
 
@@ -146,7 +152,7 @@ The lower bound can also be interpreted as encoder component $D_{\mathrm{KL}} \B
 
 ### Training
 
-<img src="assets/generative-models/vae_training.svg" width="702"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_training.svg" width="702"></img>
 
 For a given input, we first use the encoder network to to generate the mean $\mu_{z \mid x}$ and variance $\Sigma_{z \mid x}$ of the approximate posterior Gaussian distribution. Notice that here $\Sigma_{z \mid x}$ is represented by a vector instead of a matrix because the approximate posterior is assumed to have a diagonal covariance matrix. Then we can compute the gradient of the KL divergence term $D_{\mathrm{KL}} \Big(q_{\phi}(z \mid x^{(i)}) \parallel p_{\theta}(z)\Big)$ as it has an analytical solution. 
 
@@ -158,7 +164,7 @@ For every minibatch of input data, we compute the forward pass and then perform 
 
 ### Inference
 
-<img src="assets/generative-models/vae_inference.svg" width="647"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_inference.svg" width="647"></img>
 
 We take a sample $z$ from the prior distribution $p_{\theta}(z)$ (e.g. a Gaussian distribution), then feed the sample into the trained decoder network to obtain the conditional distributions $p_{\theta}(x \mid z)$. Lastly we sample a new image from the conditional distribution. 
 
@@ -166,19 +172,19 @@ We take a sample $z$ from the prior distribution $p_{\theta}(z)$ (e.g. a Gaussia
 
 Since we assumed diagonal prior for $z$, components of latent variable are independent of each other. This means different dimensions of $z$ encode interpretable factors of variation. 
 
-<img src="assets/generative-models/vae_interpretations_mnist.png" height="320"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_interpretations_mnist.png" height="320"></img>
 
 After training the model using a $2$-dimensional latent variable $z$ on [``MNIST``](https://yann.lecun.com/exdb/mnist/), we discover that varying the samples of $z$ would induce interpretable variations in the image space. For instance, one possible interpretation would be that $z_1$ morphs digit ``6`` to ``9`` through ``7``, and $z_2$ is related to the orientation of digits. 
 
-<img src="assets/generative-models/vae_interpretations_face.png" height="320"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_interpretations_face.png" height="320"></img>
 
 Similarly, we also find that dimensions of latent variable $z$ can be interpretable after training the model on head pose dataset. For instance, it appears $z_1$ encodes degree of smile and $z_2$ encodes head pose orientation. 
 
-<img src="assets/generative-models/vae_samples.png" width="750"></img>
+<img src="https://cs231n.github.io/assets/generative-models/vae_samples.png" width="750"></img>
 
 From above generation samples on [``CIFAR-10``](https://www.cs.toronto.edu/~kriz/cifar.html) (left) and labeled face images (right), we see newly generated images are similar to the original ones. However, these generated images are still blurry and generating high quality images is an active area for research. 
 
-# Generative Adversarial Networks (GANs)
+## Generative Adversarial Networks (GANs)
 
 We would like to train a model to directly generate high quality samples without modeling any explicit density function $p(x)$. With GAN [[Goodfellow et al., 2014]](https://arxiv.org/abs/1406.2661), our goal is to train a **generator network** to learn transformation from a simple distribution (e.g. random noise) that we can easily sample from to the high-dimensional training distribution followed by the data. The challenge is that because we do not model any data distribution, we don't have the mapping between random sample $z$ to a training image $x$. This means we cannot directly train the model with supervised reconstruction loss. 
 
@@ -186,7 +192,7 @@ To overcome this challenge, we recognize the general objective that all the imag
 
 We then can use the output from the discriminator network to compute gradient and perform back-propagation to the generator network to gradually improve the image generation process. Overtime, learning signal from the discriminator will inform the generator on how to produce more "realistic" samples. Similarly, as generated images from the generator become more and more close to the real training data, the discriminator adapt its decision boundary to fit the training data distribution better. The discriminator effectively learns to model the data distribution without explicitly defining it. 
 
-<img src="assets/generative-models/gan.svg" width="553"></img>
+<img src="https://cs231n.github.io/assets/generative-models/gan.svg" width="553"></img>
 
 In summary: 
 
@@ -217,7 +223,7 @@ and **gradient descent on generator**:
 
 However, we note that when a sample is likely fake—hence $D(G(z))$ is small, expression $\log \big(1 - D_{\theta_d}(G_{\theta_g}(z))\big)$ in the generator objective function has small derivative with respect to $D(G(z))$. This means in the beginning of the training, the gradient of the generator objective function is small; that is updates to parameters $\theta_g$ are small. Conversely, the updates are large (strong gradient signal) when samples are already realistic ($D(G(z))$ is large). This creates an unfavorable situation as ideally we would hope the generator is able to learn fast when the discriminator outsmarts the generator. 
 
-<img src="assets/generative-models/gan_training.svg" width="498"></img>
+<img src="https://cs231n.github.io/assets/generative-models/gan_training.svg" width="498"></img>
 
 To remedy this problem, we now maximize likelihood of the discriminator being wrong, as opposed to minimizing the likelihood of it being correct: 
 
@@ -247,7 +253,7 @@ After training, we use the generator network to generate images. Specifically, w
 
 ## Generated Samples
 
-<img src="assets/generative-models/gan_samples.png" width="900"></img>
+<img src="https://cs231n.github.io/assets/generative-models/gan_samples.png" width="900"></img>
 
 From the generated samples, we see GAN can generate high quality samples, indicating the model does not simply memorize exact images from the training data. Training sets from left to right: [``MNIST``](https://yann.lecun.com/exdb/mnist/), ``Toronto Face Dataset (TFD)``, [``CIFAR-10``](https://www.cs.toronto.edu/~kriz/cifar.html). The highlighted columns show the nearest training example of the neighboring generated sample. 
 
@@ -259,27 +265,27 @@ There have been numerous followup studies on improving sample quality, training 
 - Use ReLU activation in generator for all layers except for the output, which uses Tanh.
 - Use LeakyReLU activation in the discriminator for all layers.
 
-<img src="assets/generative-models/dcgan_examples.png" width="621"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_examples.png" width="621"></img>
 
 Generated samples from DCGANs trained on [``LSUN``](https://www.yf.io/p/lsun) bedrooms dataset show promising improvements as the model can produce high resolution and high quality images without memorizing (overfitting) training examples. 
 
 Similar to VAE, we are also able to find structures in the latent space and meaningfully interpolate random points in the latent space. This means we observe smooth semantic changes to the image generations along any direction of the manifold, which suggests that model has learned relevant  representations (as opposed to memorization). 
 
-<img src="assets/generative-models/dcgan_transitions.png" width="621"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_transitions.png" width="621"></img>
 
 The above figure shows smooth transitions between a series of $9$ random points in the latent space. Every image in the interpolation reasonably looks like a bedroom. For instance, generated samples in the $6$<sup>th</sup> row exhibit transition from a room without a window to a room with a large window; in the $10$<sup>th</sup>, an TV-alike object morphs into a window. 
 
 Additionally, we can also perform arithmetic on $z$ vectors in the latent space. By averaging the $z$ vector for three exemplary generated samples of different visual concepts, we see consistent and stable generations that semantically obeyed the arithmetic. 
 
-<img src="assets/generative-models/dcgan_interpretations_latent_1.png" width="649"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_latent_1.png" width="649"></img>
 
-<img src="assets/generative-models/dcgan_interpretations_latent_2.png" width="649"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_latent_2.png" width="649"></img>
 
 Arithmetic is performed on the mean vectors and the resulting vector feeds into the generator to produce the center sample on the right hand side. The remaining samples around the center are produced by adding uniform noise in $[-0.25, 0.25]$ to the vector. 
 
-<img src="assets/generative-models/dcgan_interpretations_image_1.png" width="399"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_image_1.png" width="399"></img>
 
-<img src="assets/generative-models/dcgan_interpretations_image_2.png" width="399"></img>
+<img src="https://cs231n.github.io/assets/generative-models/dcgan_interpretations_image_2.png" width="399"></img>
 
 We note that same arithmetic performed pixel-wise in the image space does not behave similarly, as it
 only yields in noise overlap due to misalignment. Therefore latent representations learned by the model and associated vector arithmetic have the potential to compactly model conditional generative process of complex image distributions.

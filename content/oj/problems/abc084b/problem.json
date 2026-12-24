@@ -570,6 +570,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "The postal code in Atcoder Kingdom is $A+B+1$ characters long, $its (A+1)-th$ character is a hyphen `-`, and the other characters are digits from `0` through `9`.\n\nYou are given a string S. Determine whether it follows the postal code format in Atcoder Kingdom.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\nS\n\n### Output\n\nPrint `Yes` if S follows the postal code format in AtCoder Kingdom; print `No` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 4\n$269-6650$\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n1 1\n---\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n1 2\n7444\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 1≤A,B≤5\n* |S|=$A+B+1$\n* S consists of `-` and digits from `0` through `9`.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "The postal code in Atcoder Kingdom is $A+B+1$ characters long, $its (A+1)-th$ character is a hyphen `-`, and the other characters are digits from `0` through `9`.\n\nYou are given a string S. Determine whether it follows the postal code format in Atcoder Kingdom.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\nS\n\n### Output\n\nPrint `Yes` if S follows the postal code format in AtCoder Kingdom; print `No` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 4\n$269-6650$\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n1 1\n---\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n1 2\n7444\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 1≤A,B≤5\n* |S|=$A+B+1$\n* S consists of `-` and digits from `0` through `9`.\n",
+  "rating": 700
 }

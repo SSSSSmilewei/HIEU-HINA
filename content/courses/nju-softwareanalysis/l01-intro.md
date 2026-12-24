@@ -106,9 +106,9 @@ if (flag == UNREACHABLE_CONST) {         // 条件恒为假：整个分支可删
 
 于是，一个自然的追问是：退一步，能不能先造一个「完美」的分析器，再接受它对某些程序不终止？把「完美」说清楚，需要两个定义。设 $P$ 是被分析的程序，$\mathrm{Real}(P)$ 是 $P$ 真实的行为集合，$\mathrm{Reported}(P)$ 是分析器报告的行为集合：
 
-$$	ext{sound（可靠）: } \mathrm{Real}(P) \subseteq \mathrm{Reported}(P)$$
+$$\text{sound（可靠）: } \mathrm{Real}(P) \subseteq \mathrm{Reported}(P)$$
 
-$$	ext{complete（完备）: } \mathrm{Reported}(P) \subseteq \mathrm{Real}(P)$$
+$$\text{complete（完备）: } \mathrm{Reported}(P) \subseteq \mathrm{Real}(P)$$
 
 sound 要求真实行为全部落在报告范围内——宁可多报，不可漏报；complete 要求报告的行为全部真实——宁缺勿滥。两者同时成立时 $\mathrm{Reported}(P) = \mathrm{Real}(P)$，分析器精确等于程序本身，于是拿它去判定任何非平凡性质就构成了判定算法，直接与 Rice 定理矛盾。所以「既 sound 又 complete」的分析不存在；而且如果再允许分析器不保证终止，就彻底没有讨论意义了。
 
@@ -116,7 +116,7 @@ sound 要求真实行为全部落在报告范围内——宁可多报，不可�
 
 由此得到全课最重要的一句结论，值得原样记住：
 
-$$	ext{静态分析 } = 	ext{ 折中（trade-off）：在保证 soundness 的前提下，尽可能追求精度（precision）与效率（speed）}$$
+$$\text{静态分析 } = \text{ 折中（trade-off）：在保证 soundness 的前提下，尽可能追求精度（precision）与效率（speed）}$$
 
 对优化类应用，折中的方向是「宁可少做」；对检测类应用，折中的方向是「宁可多报」。二者都是放弃 completeness 保 soundness，只是「报什么」的问题不同。
 

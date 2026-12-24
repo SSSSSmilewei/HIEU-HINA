@@ -12,6 +12,6 @@ The official `autograder` needs a Docker environment; this adapted in-site assig
 
 ## Suggested Order
 
-1. Read official documentation Lv1.2 (in-site item "Lv1.2 词法/语法分析初见");
+1. Read official documentation Lv1.2 (in-site item "Lv1.2 First Look at Lexing & Parsing");
 2. Finish this assignment in the workspace (three-level hints inside the problem);
 3. Return to your own compiler project and plug this lexer in as a module.

@@ -66,7 +66,7 @@ $$c_i = \sum_{j=1}^{n} \alpha_{i,j} h_j$$
 
 打分函数 $a$ 怎么选？Luong et al. 把常见做法归纳成三种。设解码器隐状态为 $\bar{h}_i$、编码器隐状态为 $h_j$：
 
-$$\text{score}(\bar{h}_i, h_j) = \begin{cases} \bar{h}_i^{\top} h_j & \text{dot} \\ \bar{h}_i^{\top} W h_j & \text{general} \\ W\,[\bar{h}_i, h_j] & \text{concat} \end{cases}$$
+$$\text{score}(\bar{h}_i, h_j) = \begin{cases} \bar{h}_i^{\top} h_j & \text{dot} \\ \bar{h}_i^{\top} W h_j & \text{general} \\ v_a^{\top} \tanh\!\left(W\,[\bar{h}_i; h_j]\right) & \text{concat} \end{cases}$$
 
 **点积（dot）**最省参数：两边同维度时直接做内积，用「不换空间的相关性」打分；**双线性（general）**在中间放一个可学的矩阵 $W$，允许两套表示先做一次线性变换再比；**加性（concat）**把两个向量拼接后过一层全连接——Bahdanau 原始论文里的 $a$ 就是一个小型前馈网络——最灵活也最贵。三种打分之后的流程完全一样：softmax 归一化、加权平均、把 $c_i$ 送进解码。不同任务与规模下的最优选择并不固定，官方笔记特意强调：**做注意力的方式有很多种**。
 
@@ -179,7 +179,7 @@ $$\mathrm{BLEU} = \beta \prod_{n=1}^{k} p_n^{w_n}$$
 
 手算一个句子级 BLEU-2（等权）。参考「the cat sat on the mat」，机翻「the cat is on the mat」，两串都 6 个词，$\beta = 1$。unigram：候选 6 个，the×2、cat、on、mat 都在参考里（参考的 the 恰好也是 2 次，截断计数不损失），is 不匹配，$p_1 = 5/6$。bigram：(the, cat)、(on, the)、(the, mat) 匹配，(cat, is)、(is, on) 不匹配，$p_2 = 3/5$。于是 $\mathrm{BLEU}\text{-}2 = \sqrt{\tfrac{5}{6} \cdot \tfrac{3}{5}} = \sqrt{0.5} \approx 0.707$。
 
-再看简洁惩罚生效。机翻改成「the cat on the mat」（5 个词，少译一个词）：$p_1 = 5/5 = 1$、$p_2 = 3/4$，$\mathrm{BLEU}\text{-}2 = \sqrt{1 \times 0.75} \approx 0.866$；但 $\beta = e^{1 - 6/5} = e^{-0.2} \approx 0.819$，最终 $\approx 0.709$——删词换来的精确率红利被惩罚吃掉，分数反而低于完整译文。同时注意：这句话的 trigram 匹配是 0（连续三个词的匹配一个也没有），若按 BLEU-4 计，整个乘积直接归零。**这正是 BLEU 只在语料级好用的原因**：语料级评测把全部句子的匹配数与总数分别加总再算比值，单句的零不会传染全篇；句子级 BLEU 需要平滑技巧。BLEU 的其他局限：只对单一参考（一个译文只是相关 n-gram 的带噪样本，变体已扩展到多参考）；它也只是「好翻译的必要条件而非充分条件」——研究者把 BLEU 优化到接近「参考译文之间互评」的分数后，真实质量仍明显低于人工翻译。
+再看简洁惩罚生效。机翻改成「the cat on the mat」（5 个词，少译一个词）：$p_1 = 5/5 = 1$、$p_2 = 3/4$，不加惩罚时几何平均 $\sqrt{1 \times 0.75} \approx 0.866$；乘上 $\beta = e^{1 - 6/5} = e^{-0.2} \approx 0.819$ 后骤降至 $\approx 0.709$——删词换来的精确率红利几乎被简洁惩罚完全抵消（若再激进删成 3 词「the cat sat」，尽管 $p_1 = p_2 = 1$，但 $\beta = e^{1 - 6/3} = e^{-1} \approx 0.368$，最终 BLEU-2 暴跌至 $0.368$，远低于完整译文的 $0.707$）。同时注意：「the cat on the mat」的 trigram 匹配是 0（连续三个词的匹配一个也没有），若按 BLEU-4 计，整个乘积直接归零。**这正是 BLEU 只在语料级好用的原因**：语料级评测把全部句子的匹配数与总数分别加总再算比值，单句的零不会传染全篇；句子级 BLEU 需要平滑技巧。BLEU 的其他局限：只对单一参考（一个译文只是相关 n-gram 的带噪样本，变体已扩展到多参考）；它也只是「好翻译的必要条件而非充分条件」——研究者把 BLEU 优化到接近「参考译文之间互评」的分数后，真实质量仍明显低于人工翻译。
 
 ## 大词表的麻烦：softmax 与子词
 

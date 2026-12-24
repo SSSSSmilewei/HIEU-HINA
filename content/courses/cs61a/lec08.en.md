@@ -20,7 +20,7 @@ The Quest is a small quiz in week 4 of the semester, covering the first three we
    - On a call: evaluate the operator and the operands first, then open a new frame, mark its parent as **the frame in which the function was defined**, and bind the formal parameters to the arguments.
    - When the function returns: write the return value in the frame.
 3. **Do past exam problems under time pressure.** The official Resources page has past exams with solutions. Pick a Quest or the first half of a midterm, finish it within the time limit, then grade it against the solutions.
-4. **Finish the problems in the discussions labeled 「考试练习」.** For example, "Repeating" from Discussion 1 and "Ups and Downs" from Discussion 2.
+4. **Finish the problems in the discussions labeled "Exam Prep".** For example, "Repeating" from Discussion 1 and "Ups and Downs" from Discussion 2.
 
 ## Common Mistakes
 

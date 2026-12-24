@@ -41,7 +41,7 @@ a = 2;
 return a;
 ```
 
-The initial value 1 previously assigned to `a` is actually useless at all, because immediately afterward `a` is changed to 2. Therefore, the corresponding operation of writing 1 to `a` also becomes a redundant operation. If variables can be modified arbitrarily, this is not easy to analyze with a program: you can imagine performing [DCE](https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/opt?id=死代码消除) on this program, and the compiler actually cannot delete a single instruction—of course, this is also because the DCE we introduced does not consider things so complicated in its implementation and is basically a “lite version”. But in SSA form, this piece of code will become:
+The initial value 1 previously assigned to `a` is actually useless at all, because immediately afterward `a` is changed to 2. Therefore, the corresponding operation of writing 1 to `a` also becomes a redundant operation. If variables can be modified arbitrarily, this is not easy to analyze with a program: you can imagine performing [DCE](https://pku-minic.github.io/online-doc/#/lv9p-reincarnation/opt?id=%E6%AD%BB%E4%BB%A3%E7%A0%81%E6%B6%88%E9%99%A4) on this program, and the compiler actually cannot delete a single instruction—of course, this is also because the DCE we introduced does not consider things so complicated in its implementation and is basically a “lite version”. But in SSA form, this piece of code will become:
 
 ```
 a = 1
@@ -138,7 +138,7 @@ If you were asked to delete `alloc`/`load`/`store` and maintain the single-assig
 ret %ans
 ```
 
-It's easy to understand, right? This program is already almost the same as the SSA form we introduced earlier. However, Koopa IR has a requirement: assignment instructions like `@符号 = 值` will never appear in the instruction list, and the [specification](https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa) of Koopa IR does not define such instructions that represent assignment. The actual Koopa IR looks like this:
+It's easy to understand, right? This program is already almost the same as the SSA form we introduced earlier. However, Koopa IR has a requirement: assignment instructions like `@<symbol> = <value>` will never appear in the instruction list, and the [specification](https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa) of Koopa IR does not define such instructions that represent assignment. The actual Koopa IR looks like this:
 
 ```koopa
 %2 = add 1, 2

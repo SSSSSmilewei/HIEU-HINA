@@ -56,10 +56,10 @@ Colab 基本上就是增强版的 Jupyter notebook：它免费、无需设置，
 
 **在 Colab 中运行教程（推荐）**。如果你希望完全在 Colab 中运行本教程，请点击本页最顶部的 `Open in Colab` 徽章。
 
-**在 Jupyter Notebook 中运行教程**。如果你希望使用 Jupyter 在本地运行 notebook，请确保你的虚拟环境已正确安装（按照[设置说明]({{site.baseurl}}/setup-instructions/)），激活它，然后运行 `pip install notebook` 来安装 Jupyter notebook。接下来，[打开 notebook](https://raw.githubusercontent.com/cs231n/cs231n.github.io/master/jupyter-notebook-tutorial.ipynb)，并通过右键单击页面并选择 `Save Page As` 将其下载到你选择的目录。然后 `cd` 到该目录并运行 `jupyter notebook`。
+**在 Jupyter Notebook 中运行教程**。如果你希望使用 Jupyter 在本地运行 notebook，请确保你的虚拟环境已正确安装（按照[设置说明](https://cs231n.github.io/setup-instructions/)），激活它，然后运行 `pip install notebook` 来安装 Jupyter notebook。接下来，[打开 notebook](https://raw.githubusercontent.com/cs231n/cs231n.github.io/master/jupyter-notebook-tutorial.ipynb)，并通过右键单击页面并选择 `Save Page As` 将其下载到你选择的目录。然后 `cd` 到该目录并运行 `jupyter notebook`。
 
 <div class='fig figcenter'>
-  <img src='/assets/ipython-tutorial/file-browser.png'>
+  <img src='https://cs231n.github.io/assets/ipython-tutorial/file-browser.png'>
 </div>
 
 这应该会自动在 `http://localhost:8888` 启动 notebook 服务器。
@@ -95,7 +95,7 @@ print(quicksort([3,6,8,10,1,2,1]))
 ### Python 版本
 
 截至 2020 年 1 月 1 日，Python 已[正式停止支持](https://www.python.org/doc/sunset-python-2/) `python2`。
-**本课程的所有代码都将使用 Python 3.7**。在继续本教程之前，请确保已完成[安装说明](setup.md)
+**本课程的所有代码都将使用 Python 3.7**。在继续本教程之前，请确保已完成[安装说明](https://cs231n.github.io/setup-instructions/)
 并正确安装了 `python3` 虚拟环境。
 激活环境后，可以在命令行中运行 `python --version` 来再次确认 Python 版本。
 
@@ -966,8 +966,8 @@ imsave('assets/cat_tinted.jpg', img_tinted)
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/cat.jpg'>
-  <img src='/assets/cat_tinted.jpg'>
+  <img src='https://cs231n.github.io/assets/cat.jpg'>
+  <img src='https://cs231n.github.io/assets/cat_tinted.jpg'>
   <div class='figcaption'>
     左：原始图像。
     右：着色并调整大小后的图像。
@@ -1049,7 +1049,7 @@ plt.show()  # You must call plt.show() to make graphics appear.
 运行这段代码会生成以下图表：
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/sine.png'>
+  <img src='https://cs231n.github.io/assets/sine.png'>
 </div>
 
 只需稍微多做一些工作，我们就能轻松地一次绘制多条线，
@@ -1075,7 +1075,7 @@ plt.show()
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/sine_cosine.png'>
+  <img src='https://cs231n.github.io/assets/sine_cosine.png'>
 </div>
 
 你可以阅读更多关于 `plot` 函数的内容
@@ -1115,7 +1115,7 @@ plt.show()
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/sine_cosine_subplot.png'>
+  <img src='https://cs231n.github.io/assets/sine_cosine_subplot.png'>
 </div>
 
 你可以阅读更多关于 `subplot` 函数的内容
@@ -1150,5 +1150,5 @@ plt.show()
 ```
 
 <div class='fig figcenter fighighlight'>
-  <img src='/assets/cat_tinted_imshow.png'>
+  <img src='https://cs231n.github.io/assets/cat_tinted_imshow.png'>
 </div>

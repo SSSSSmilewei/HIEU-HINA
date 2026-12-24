@@ -77,11 +77,24 @@ def fetch(name):
 
 
 def fix_links(body):
-    """站内绝对链接 /xxx/、/assets/… → cs231n.github.io 全链接，避免在站内 404。"""
+    """站内绝对/相对链接、/assets/、assets/、Jekyll {{site.baseurl}} → cs231n.github.io 全链接，避免在站内 404。"""
+    body = re.sub(r"\{\{\s*site\.baseurl\s*\}\}", SITE, body)
+    body = body.replace("(setup.md)", "(" + SITE + "/setup-instructions/)")
     body = re.sub(r"\]\((/[^)\s]*)\)", lambda m: "](" + SITE + m.group(1) + ")", body)
-    # 尖括号自动链接、HTML img src 的站内路径
+    # 尖括号自动链接、HTML img src / a href 的站内路径（支持单双引号以及无前导斜杠的 assets/...）
     body = re.sub(r"<(/assets/[^>\s]+)>", lambda m: "<" + SITE + m.group(1) + ">", body)
-    body = re.sub(r'src="(/[^"\s]+)"', lambda m: 'src="' + SITE + m.group(1) + '"', body)
+    body = re.sub(
+        r"""(\bsrc\s*=\s*["'])(/?assets/[^"'\s]+)(["'])""",
+        lambda m: m.group(1) + SITE + "/" + m.group(2).lstrip("/") + m.group(3),
+        body,
+        flags=re.I,
+    )
+    body = re.sub(
+        r"""(\bhref\s*=\s*["'])(/assets/[^"'\s]+)(["'])""",
+        lambda m: m.group(1) + SITE + m.group(2) + m.group(3),
+        body,
+        flags=re.I,
+    )
     return body
 
 

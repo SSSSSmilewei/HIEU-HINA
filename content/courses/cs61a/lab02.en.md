@@ -1,6 +1,6 @@
-# 实验 2：高阶函数、lambda 表达式
+# Lab 2: Higher-Order Functions, Lambda Expressions
 
-> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official 实验 materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
+> This page is written by the HINAA (海纳协会) to explain how to complete this lab on our site. The problems are adapted from the official lab materials; see the links below for the originals. The Chinese translation shown alongside is unofficial and used for non-commercial study within our school only; all rights belong to the original author.
 
 ## What to do
 
@@ -10,7 +10,7 @@ The problems of this lab have been adapted into the 3 practice problems shown be
 2. Count Cond
 3. Multiple
 
-Code problems run in the browser: fill in the function, press 「运行测试」 (run tests), and each test call is executed and compared with the reference output.
+Code problems run in the browser: fill in the function, press "Run Tests", and each test call is executed and compared with the reference output.
 
 ## Doing it locally with the official starter code (optional)
 

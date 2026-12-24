@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **note — Learning Outcomes**
 > * Recognizing situations where we need “bigger” tools for manipulating data
 > * Write basic SQL queries using `SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT`, and `OFFSET`
@@ -13,10 +14,7 @@ With this goal in mind, let's go back to the very beginning of the lifecycle. We
 
 A **database** is a large, organized collection of data. Databases are administered by **Database Management Systems (DBMS)**, which are software systems that **store**, **manage**, and **facilitate access** to one or more databases. Databases help mitigate many of the issues that come with using CSVs for data storage: they provide reliable storage that can survive system crashes or disk failures, are optimized to compute on data that does not fit into memory, and contain special data structures to improve performance. Using databases rather than CSVs offers further benefits from the standpoint of data management. A DBMS can apply settings that configure how data is organized, block certain data anomalies (for example, enforcing non-negative weights or ages), and determine who is allowed access to the data. It can also ensure safe concurrent operations where multiple users reading and writing to the database will not lead to fatal errors. Below, you can see the functionality of the different types of data storage and management architectures. In data science, common large-scale DBMS systems used are Google BigQuery, Amazon Redshift, Snowflake, Databricks, Microsoft SQL Server, and more. To learn more about these, consider taking [Data 101](https://www.data101.org/sp24/)!
 
-> **image — images/data_storage.png**
-> :width: 700 
-> :alt: Graphic explanining different kinds of data storage, their attributes, and how you interact with them.
-
+![Graphic explanining different kinds of data storage, their attributes, and how you interact with them.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_I/images/data_storage.png)
 
 As you may have guessed, we can't use our usual `pandas` methods to work with data in a database. Instead, we'll turn to Structured Query Language.
 
@@ -32,12 +30,16 @@ The syntax below will seem unfamiliar to you; for now, just focus on understandi
 
 To start, we'll look at a database called `example_duck.db` and connect to it using DuckDB.
 
-`> **dropdown — Click to see the code**
-> ```python
-> # Load the SQL Alchemy Python library and DuckDB
-> import sqlalchemy
-> import duckdb
-````
+<details>
+<summary>Click to see the code</summary>
+
+```python
+# Load the SQL Alchemy Python library and DuckDB
+import sqlalchemy
+import duckdb
+```
+
+</details>
 
 ```python
 # Load the SQL Alchemy Python library and DuckDB
@@ -82,10 +84,8 @@ Running query in 'duck'
 Thanks to the `pandas` magic, the resulting return data is displayed in a format almost identical to our `pandas` tables but without an index.
 
 ## Tables and Schema
-> **image — images/sql_terminology.png**
-> :width: 700px" 
-> :alt: Example of a returned table. Annotated are the column labels titled 'Column or Attribute or Field.' And the rows are annotated as 'Row or Record or Tuple'
 
+![Example of a returned table. Annotated are the column labels titled 'Column or Attribute or Field.' And the rows are annotated as 'Row or Record or Tuple'](https://raw.githubusercontent.com/DS-100/course-notes/main/content/sql_I/images/sql_terminology.png)
 
 Looking at the `Dragon` table above, we can see that it contains contains three columns. The first of these, `"name"`, contains text data. The `"year"` column contains integer data, with the constraint that year values must be greater than or equal to 2000. The final column, `"cute"`, contains integer data with no restrictions on allowable values.
 

@@ -1,6 +1,7 @@
 > This page is the original English text of the UC Berkeley Data 100 course notes (ds100.org/course-notes; © UC Berkeley Data 100 course staff, CC BY-NC-ND 4.0), assembled by our generation script from the official source repository (github.com/DS-100/course-notes) without rewriting: markdown cells are kept verbatim, code cells are placed in fenced blocks, text cell outputs follow the code, and image-only outputs are omitted. The Chinese translation shown alongside is machine-assisted by the HINA Association and spot-checked; it is unofficial—for any discrepancy the English original is authoritative. Both are provided for internal, non-commercial study within our school only and must not be redistributed.
 
 
+
 > **attention**
 > Given the nuanced nature of some of the arguments made in the lecture, it is highly recommended that you view the lecture recording given by Professor Ari Edmundson to fully engage and understand the material. The course notes will have the same broader structure but are by no means comprehensive.
 
@@ -15,37 +16,23 @@ As data scientists, our goal is to wrangle data, recognize patterns and use them
 
 Let's immerse ourselves in the real-world story of data scientists working for an organization called the Cook County Assessor's Office (CCAO) located in Chicago, Illinois. Their job is to **estimate the values of houses** in order to **assign property taxes**. This is because the tax burden in this area is determined by the estimated **value** of a house rather than its price. Since value changes over time and has no obvious indicators, the CCAO created a **model** to estimate the values of houses. In this note, we will dig deep into biases that arose in the model, the consequences to human lives, and what we can learn from this example to avoid the same mistakes in the future.
 
-
 ## The Problem
 
 What prompted the formation of the CCAO and led to the development of this model? In 2017, an [investigative report](https://apps.chicagotribune.com/news/watchdog/cook-county-property-tax-divide/assessments.html) by the *Chicago Tribune* uncovered a major scandal in the property assessment system managed by the CCAO under the watch of former County Assessor Joseph Berrios. Working with experts from the University of Chicago, the *Chicago Tribune* journalists found that the CCAO's model for estimating house value perpetuated a highly regressive tax system that disproportionately burdened African-American and Latinx homeowners in Cook County. How did the journalists demonstrate this disparity? 
 
-> **image — images/vis_1.png**
-> :alt: On the left is the coefficient of dispersion and on the right is the price related differential.
-> :width: 600px
-> :align: center
-
+![On the left is the coefficient of dispersion and on the right is the price related differential.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_1.png)
 
 The image above shows two standard metrics to estimate the fairness of assessments: the [coefficient of dispersion](https://www.realestateagent.com/real-estate-glossary/real-estate/coefficient-of-dispersion.html) and [price-related differential](https://leg.wa.gov/House/Committees/FIN/Documents/2009/RatioText.pdf). How they're calculated is out of scope for this class, but you can assume that these metrics have been rigorously tested by experts in the field and are a good indication of fairness. As we see above, calculating these metrics for the Cook County prices revealed that the pricing created by the CCAO did not fall in acceptable ranges. While this on its own is **not the entire** story, it was a good indicator that **something fishy was going on**.
 
-> **image — images/vis_2.png**
-> :alt: As income level rises, effective tax rates decline.
-> :width: 300px
-> :align: center
+![As income level rises, effective tax rates decline.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_2.png)
 
 This prompted journalists to investigate if the CCAO's model itself was producing fair tax rates. When accounting for the homeowner's income, they found that the model actually produced a **regressive** tax rate (see figure above). A tax rate is **regressive** if the percentage tax rate is higher for individuals with lower net income; it is **progressive** if the percentage tax rate is higher for individuals with higher net income. The figure below shows a simple representation of progressive and regressive tax rates.
 
-> **image — images/regressive_tax.png**
-> :alt: Income is on the x-axis. Tax rate is on the y-axis. A horizontal line in the center of the y-axis is labeled 'proportional.' A line where both income and tax rate increase is labeled progressive. Another line where both income and tax rate decreases is labeled regressive
-> :width: 300px
-> :align: center
+![Income is on the x-axis. Tax rate is on the y-axis. A horizontal line in the center of the y-axis is labeled 'proportional.' A line where both income and tax rate increase is labeled progressive. Another line where both income and tax rate decreases is labeled regressive](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/regressive_tax.png)
 
 Digging further, journalists found that the model was not only regressive and unfair to lower-income individuals, but it was also unfair to non-white homeowners (see figure below). 
 
-> **image — images/vis_3.jpg**
-> :alt: Line plot titled 'Average Percent Over/Under Assessment by Percent White, 2011-2015.' On average, as the percent white in the census tract increases, the average percent over/under assessed decreases
-> :width: 600px
-> :align: center
+![Line plot titled 'Average Percent Over/Under Assessment by Percent White, 2011-2015.' On average, as the percent white in the census tract increases, the average percent over/under assessed decreases](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_3.jpg)
 
 The likelihood of a property being under- or over-assessed was highly dependent on the owner's race, and that did not sit well with many homeowners.
 
@@ -55,26 +42,17 @@ What was the cause of such a major issue? It might be easy to simply blame "bias
 
 > “Appeals are a good thing,” Thomas Jaconetty, deputy assessor for valuation and appeals, said in an interview. “The goal here is fairness. We made the numbers. We can change them.”
 
-> **image — images/vis_4.png**
-> :alt: Neighborhood demographics affect appeals rate.
-> :width: 600px
-> :align: center
+![Neighborhood demographics affect appeals rate.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_4.png)
 
 We can borrow lessons from [Critical Race Theory](https://www.britannica.com/topic/critical-race-theory) —— on the surface, everyone has the legal right to try and appeal the value of their home. However, not everyone has an *equal ability* to do so. Those who have the money to hire tax lawyers to appeal for them have a drastically higher chance of trying and succeeding in their appeal (see above figure). Many homeowners who appealed were generally under-assessed compared to homeowners who did not (see figure below). Clearly, the model is part of a deeper institutional pattern rife with potential corruption. 
 
-> **image — images/vis_5.png**
-> :alt: On the left, we see that the highest percentage of homeowners who appealed was towards the right hand side of the geographic area represented. But on the right, we see that the greatest number of years that homes were overvalued is on the left hand side of the geographic region.
-> :width: 600px
-> :align: center
+![On the left, we see that the highest percentage of homeowners who appealed was towards the right hand side of the geographic area represented. But on the right, we see that the greatest number of years that homes were overvalued is on the left hand side of the geographic region.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_5.png)
 
 In fact, Chicago boasts a large and thriving tax attorney industry dedicated precisely to appealing property assessments, reflected in the growing number of appeals in Cook County in the 21st century. Given wealthier, whiter neighborhoods typically have greater access to lawyers, they often appealed more and won reductions far more often than their less wealthy neighbors. In other words, those with higher incomes pay less in property tax, tax lawyers can grow their business due to their role in appeals, and politicians are socially connected to the aforementioned tax lawyers and wealthy homeowners. All these stakeholders have reasons to advertise the appeals system as an integral part of a fair system; after all, it serves to benefit them. Here lies the value in asking questions: a system that seems fair on the surface may, in reality, be unfair upon taking a closer look.  
 
 ### Human Impacts
 
-> **image — images/vis_6.png**
-> :alt: An image of a house captioned: In 2011, Braxton-Williams learned that the assessor's office had valued the house at $147,550. 'I love my house, but I know it's not worth that much,' she said. 'And they know it's not worth that much.'
-> :width: 600px
-> :align: center
+![An image of a house captioned: In 2011, Braxton-Williams learned that the assessor's office had valued the house at $147,550. 'I love my house, but I know it's not worth that much,' she said. 'And they know it's not worth that much.'](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_6.png)
 
 What happened as a result of this corrupt system? As the *Chicago Tribune* reported, many African American and Latino homeowners purchased homes only to find their houses were later appraised at levels far higher than what they paid. As a result, homeowners were now responsible for paying significantly more in taxes every year than initially budgeted, putting them at risk of not being able to afford their homes and losing them. 
 
@@ -89,26 +67,21 @@ The response to this problem started in politics. A new assessor, Fritz Kaegi, w
 
 He wanted to not only create a more accurate algorithmic model but also to design a new system to address the problems with the CCAO.
 
-> **image — images/vis_9.png**
-> :alt: "Cook County Government Open Data Logo"
-> :width: 300px
-> :align: center
+!["Cook County Government Open Data Logo"](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_9.png)
 
 Let's frame this problem through the lens of the data science lifecycle.
 
-> **image — images/data_life_cycle.PNG**
-> :alt: Data Science Lifecycle
-> :width: 300px
-> :align: center
+![Data Science Lifecycle](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/data_life_cycle.PNG)
 
 ### 1. Question/Problem Formulation
+
 > **Note**
 > #### Driving Questions
 >
 > - What do we want to know?
 > - What problems are we trying to solve?
 > - What are the hypotheses we want to test?
-> - What are our metrics for success? 
+> - What are our metrics for success?
 
 The old system was unfair because it was systemically inaccurate; it made one kind of error for one group, and another kind of error for another. Its goal was to “create a robust pipeline that accurately assesses property values at scale and is fair”, and in turn, they defined fairness as accuracy: “the ability of our pipeline to accurately assess all residential property values, accounting for disparities in geography, information, etc.” Thus, the plan — make the system more fair — was already framed in terms of a task appropriate to a data scientist: make the assessments more accurate (or more precisely, minimize errors in a particular way). 
 
@@ -146,16 +119,15 @@ Unfortunately, if you are the county assessor, it becomes hard to determine prop
 So how would one generate reliable estimates? You’re probably thinking, well, with data about homes and their sale prices you can probably predict the value of a property reliably. Even if you’re not a data scientist, you might know there are websites like Zillow and RedFin that estimate what properties would sell for and constantly update them. They don’t know the value, but they estimate them. How do you think they do this? Let’s start with the data — which is the next step in the lifecycle.
 
 ### 2. Data Acquisition and Cleaning
+
 > **note — Driving Questions**
->
 > - What data do we have, and what data do we need?
 > - How will we sample more data?
 > - Is our data representative of the population we want to study?
 
 To generate estimates, the data scientists used two datasets. The first contained all recorded sales data from 2013 to 2019. The second contained property characteristics, including a property identification number and physical characteristics (e.g., age, bedroom, baths, square feet, neighborhood, site desirability, etc.).
 
-> **image — images/vis_10.png**
-> :alt: Overview of the property characteristic dataset with the columns 'feature name,' 'category', and 'type.'
+![Overview of the property characteristic dataset with the columns 'feature name,' 'category', and 'type.'](https://raw.githubusercontent.com/DS-100/course-notes/main/content/case_study_HCE/images/vis_10.png)
 
 As they examined the datasets, they asked the questions:
 
@@ -181,8 +153,8 @@ Features can also be reported at different rates. Improvements in homes, which t
 Additionally, they found that there was simply more missing data in lower-income neighborhoods. 
 
 ### 3. Exploratory Data Analysis
+
 > **note — Driving Questions**
->
 > - How is our data organized, and what does it contain?
 > - Do we already have relevant data?
 > - What are the biases, anomalies, or other issues with the data?
@@ -200,11 +172,11 @@ They found that certain features, such as bedroom number, were much more useful 
 They also noticed that low-income neighborhoods had disproportionately spottier data. This informed them that they needed to develop new data collection practices - including finding new sources of data. 
 
 ### 4. Prediction and Inference
+
 > **note — Driving Questions**
->
 > - What does the data say about the world?
 > - Does it answer our questions or accurately solve the problem?
-> - How robust are our conclusions, and can we trust the predictions? 
+> - How robust are our conclusions, and can we trust the predictions?
 
 Rather than using a singular model to predict sale prices (“fair market value”) of unsold properties, the CCAO predicts sale prices using machine learning models that discover patterns in data sets containing known sale prices and characteristics of **similar and nearby properties**. It uses different model weights for each neighborhood.
 
@@ -229,12 +201,12 @@ Simply trying to optimize for metrics of accuracy isn't enough. We must also con
 There's a lot more to be said here on the relationship between accuracy, fairness, and metrics we tend to use when evaluating our models. Given the nuanced nature of the argument, it is recommended you view the corresponding lecture as the course notes are not as comprehensive for this portion of the lecture.
 
 ### 5. Results and Conclusions
+
 > **note — Driving Questions**
->
 > - How successful is the system for each goal?
 >     - Accuracy/uniformity of the model
 >     - Fairness and transparency that eliminates regressivity and engenders trust
-> - How do you know? 
+> - How do you know?
 
 Unfortunately, it may be naive to hope that a more accurate and transparent algorithm will translate into more fair outcomes in practice. Even if our model is perfectly optimized according to the standards of fairness we've set, there is no guarantee that people will actually pay their expected share of taxes as determined by the model. While it is a good step in the right direction, maintaining a level of social trust is key to ensuring people pay their fair share. 
 

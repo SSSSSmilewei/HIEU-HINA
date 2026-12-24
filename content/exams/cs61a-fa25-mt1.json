@@ -21,7 +21,9 @@
           "multiline": true,
           "points": 2,
           "prompt": "求值 `print(print(face))` 会显示什么？",
-          "accept": ["-7\nNone"],
+          "accept": [
+            "-7\nNone"
+          ],
           "explain": "第二行同时赋值：右边先全部求值，此时 `about` 还是 `6-7 = -1`，所以 `face = -1 * 7 = -7`，然后 `about = 6`。内层 `print(face)` 显示 `-7` 并返回 `None`，外层再显示 `None`。"
         },
         {
@@ -30,7 +32,9 @@
           "multiline": true,
           "points": 4,
           "prompt": "求值 `make_something(print)(8)` 会显示什么？",
-          "accept": ["6\n8\n8\nNone"],
+          "accept": [
+            "6\n8\n8\nNone"
+          ],
           "explain": "调用 `make_something(print)` 时，`f(about)` 即 `print(6)`，显示 `6`，返回 `None`（假值），所以 `f` 仍是 `print`。调用 `something(8)`：`f(8)` 即 `print(8)` 显示 `8`，返回 `None`；`None or print(8)` 再显示 `8` 并得到 `None`；最外层 `print(None)` 显示 `None`。"
         }
       ]
@@ -44,7 +48,17 @@
           "type": "choice",
           "points": 2,
           "prompt": "空 (a) 填什么？",
-          "choices": ["return False", "return max(n) > last", "return n % 10 > last", "return n % 2 == 0 and n % 10 > last", "odd = 0", "odd = last", "odd = n % 10", "odd = max(n % 10, last)", "odd = max(odd, last)"],
+          "choices": [
+            "return False",
+            "return max(n) > last",
+            "return n % 10 > last",
+            "return n % 2 == 0 and n % 10 > last",
+            "odd = 0",
+            "odd = last",
+            "odd = n % 10",
+            "odd = max(n % 10, last)",
+            "odd = max(odd, last)"
+          ],
           "answer": 8,
           "explain": "`odd` 记录「还没找到更大偶数的奇数里最大的那个」。遇到奇数 `last`，只要记住更大的那个：`odd = max(odd, last)`。"
         },
@@ -53,7 +67,12 @@
           "type": "text",
           "points": 2,
           "prompt": "空 (b) 填什么？（不能用 `str`、`len`、`[`、`]`）",
-          "accept": ["last > odd", "odd < last", "last>odd", "odd<last"],
+          "accept": [
+            "last > odd",
+            "odd < last",
+            "last>odd",
+            "odd<last"
+          ],
           "explain": "走到这里 `last` 是偶数。它在左边，比所有待匹配的奇数都大时（`last > odd`），这些奇数就都满足了。"
         },
         {
@@ -61,7 +80,17 @@
           "type": "choice",
           "points": 2,
           "prompt": "空 (c) 填什么？",
-          "choices": ["return False", "return max(n) > last", "return n % 10 > last", "return n % 2 == 0 and n % 10 > last", "odd = 0", "odd = last", "odd = n % 10", "odd = max(n % 10, last)", "odd = max(odd, last)"],
+          "choices": [
+            "return False",
+            "return max(n) > last",
+            "return n % 10 > last",
+            "return n % 2 == 0 and n % 10 > last",
+            "odd = 0",
+            "odd = last",
+            "odd = n % 10",
+            "odd = max(n % 10, last)",
+            "odd = max(odd, last)"
+          ],
           "answer": 4,
           "explain": "待匹配的奇数都被这个更大的偶数满足了，清零：`odd = 0`。"
         },
@@ -70,7 +99,16 @@
           "type": "choice",
           "points": 2,
           "prompt": "空 (d) 填什么？",
-          "choices": ["True", "False", "odd == 0", "odd > 0", "last == 0", "last > 0", "last % 2 == 0", "last % 2 == 1"],
+          "choices": [
+            "True",
+            "False",
+            "odd == 0",
+            "odd > 0",
+            "last == 0",
+            "last > 0",
+            "last % 2 == 0",
+            "last % 2 == 1"
+          ],
           "answer": 2,
           "explain": "所有数字都看完后，没有剩下待匹配的奇数（`odd == 0`）才是有规律的。"
         }
@@ -85,7 +123,9 @@
           "type": "text",
           "points": 2,
           "prompt": "`sum_sequence(f)` 接收一个有限上升序列的下一项函数，返回所有项的和。\n\n```python\ndef sum_sequence(f):\n    \"\"\"\n    >>> sum_sequence(fifty_evens)  # 2 + 4 + ... + 100\n    2550\n    \"\"\"\n    t = ______(a)\n    total = 0\n    while t:\n        t, total = ______(b), ______(c)\n    return total\n```\n\n空 (a) 填什么？",
-          "accept": ["f(0)"],
+          "accept": [
+            "f(0)"
+          ],
           "explain": "从第一项开始：`f(0)`。"
         },
         {
@@ -93,7 +133,9 @@
           "type": "text",
           "points": 2,
           "prompt": "接上题，空 (b) 填什么？",
-          "accept": ["f(t)"],
+          "accept": [
+            "f(t)"
+          ],
           "explain": "走到下一项：`f(t)`。序列结束时得到 `0`，循环停止。"
         },
         {
@@ -101,7 +143,14 @@
           "type": "choice",
           "points": 2,
           "prompt": "接上题，空 (c) 填什么？",
-          "choices": ["total + 1", "total + t", "total + f", "total + fifty_evens", "total + f(t)", "total + fifty_evens(t)"],
+          "choices": [
+            "total + 1",
+            "total + t",
+            "total + f",
+            "total + fifty_evens",
+            "total + f(t)",
+            "total + fifty_evens(t)"
+          ],
           "answer": 1,
           "explain": "同时赋值时右边先求值，用的是当前项 `t`：`total + t`。"
         },
@@ -110,7 +159,12 @@
           "type": "text",
           "points": 2,
           "prompt": "`cap(f, n)` 接收无限上升序列的下一项函数 `f` 和正整数 `n`，返回「只保留不超过 `n` 的项」的有限序列的下一项函数。\n\n```python\ndef cap(f, n):\n    \"\"\"\n    >>> squares_up_to_25 = cap(next_square, 30)\n    >>> squares_up_to_25(16)\n    25\n    >>> squares_up_to_25(25)\n    0\n    >>> cap(next_square, 81)(64)   # 81 在序列里，保留\n    81\n    \"\"\"\n    def capped(t):\n        if ______(d):\n            ______(e)\n        else:\n            return ______(f)\n    return capped\n```\n\n空 (d) 填什么？",
-          "accept": ["f(t) > n", "n < f(t)"],
+          "accept": [
+            "f(t) > n",
+            "f(t)>n",
+            "n < f(t)",
+            "n<f(t)"
+          ],
           "explain": "下一项超过 `n` 时，序列到此为止：`f(t) > n`。"
         },
         {
@@ -118,7 +172,18 @@
           "type": "choice",
           "points": 2,
           "prompt": "接上题，空 (e) 填什么？",
-          "choices": ["t = 0", "n += 1", "n -= 1", "t += 1", "t -= 1", "t = f(t)", "t = next_square(t)", "return n", "return t", "return 0"],
+          "choices": [
+            "t = 0",
+            "n += 1",
+            "n -= 1",
+            "t += 1",
+            "t -= 1",
+            "t = f(t)",
+            "t = next_square(t)",
+            "return n",
+            "return t",
+            "return 0"
+          ],
           "answer": 9,
           "explain": "`t` 是最后一项（或下一项超出范围），按定义返回 `0`。"
         },
@@ -127,7 +192,14 @@
           "type": "choice",
           "points": 2,
           "prompt": "接上题，空 (f) 填什么？",
-          "choices": ["n", "t", "f", "f(t)", "next_square", "next_square(t)"],
+          "choices": [
+            "n",
+            "t",
+            "f",
+            "f(t)",
+            "next_square",
+            "next_square(t)"
+          ],
           "answer": 3,
           "explain": "没超出范围就照原序列走：`f(t)`。注意要用参数 `f`，不能写死 `next_square`。"
         },
@@ -136,7 +208,9 @@
           "type": "text",
           "points": 2,
           "prompt": "「上一项函数」`g`：`t` 是序列中第一项以外的某一项时，`g(t)` 返回上一项；`t` 是第一项或不在序列里时返回 `0`；`g(0)` 返回最后一项。\n\n`reverse(f)` 接收有限上升序列的下一项函数，返回同一个序列的上一项函数。可以调用 `max_term(f)`（返回有限序列的最大项，已经实现好）。\n\n```python\ndef reverse(f):\n    \"\"\"\n    >>> rev = reverse(cap(next_square, 30))   # 1, 4, 9, 16, 25 倒着走\n    >>> print(rev(0), rev(25), rev(16), rev(9), rev(4))\n    25 16 9 4 1\n    >>> rev(1)    # 1 是第一项\n    0\n    >>> rev(10)   # 10 不在序列里\n    0\n    \"\"\"\n    def previous(t):\n        if t == 0:\n            return ______(g)\n        x = t - 1\n        while x > 0 and ______(h):\n            x = x - 1\n        return x\n    return previous\n```\n\n空 (g) 填什么？",
-          "accept": ["max_term(f)"],
+          "accept": [
+            "max_term(f)"
+          ],
           "explain": "`g(0)` 是最后一项，也就是最大的一项：`max_term(f)`。"
         },
         {
@@ -144,7 +218,13 @@
           "type": "text",
           "points": 2,
           "prompt": "接上题，空 (h) 填什么？",
-          "accept": ["f(x) != t", "t != f(x)", "not f(x) == t"],
+          "accept": [
+            "f(x) != t",
+            "f(x)!=t",
+            "t != f(x)",
+            "t!=f(x)",
+            "not f(x) == t"
+          ],
           "explain": "从 `t - 1` 往下找，直到找到下一项正好是 `t` 的 `x`：条件是 `f(x) != t`。找不到时 `x` 减到 `0`，正好返回 `0`。"
         }
       ]

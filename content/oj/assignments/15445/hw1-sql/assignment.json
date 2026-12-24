@@ -19,7 +19,7 @@
       "languages": ["sql"],
       "difficulty": "easy",
       "statement": "在 `q1.sql` 写一条查询：找出 **2020 年及以后**发行、且流派**不是「民谣」**的专辑，输出三列：专辑标题（`title`）、艺人姓名（`name`）、发行年份（`release_year`）。\n\n按发行年份**降序**、专辑标题**升序**排序。",
-      "statementEn": "Write a query in `q1.sql`: find the albums released **in or after 2020** whose genre is **not Folk (民谣)**, returning three columns: the album title (`title`), the artist name (`name`), and the release year (`release_year`).\n\nOrder by release year **descending**, then album title **ascending**.",
+      "statementEn": "Write a query in `q1.sql`: find the albums released **in or after 2020** whose genre is **not Folk** (check `setup.sql` for the exact literal genre string), returning three columns: the album title (`title`), the artist name (`name`), and the release year (`release_year`).\n\nOrder by release year **descending**, then album title **ascending**.",
       "editable": ["q1.sql"],
       "focus": { "file": "q1.sql" },
       "tests": { "kind": "otest", "command": ["python3", "check.py", "q1"], "output": "q1: 答案正确" },

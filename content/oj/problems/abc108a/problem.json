@@ -575,6 +575,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Find the number of ways to choose a pair of an even number and an odd number from the positive integers between 1 and $K (inclusive)$. The order does not matter.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK\n\n### Output\n\nPrint the number of ways to choose a pair of an even number and an odd number from the positive integers between 1 and $K (inclusive)$.\n\n### Constraints\n\n* $2\\leq K\\leq$ 100\n* K is an integer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n6\n\nOutput:\n9\n```\n\n**Example 3**\n\n```text\nInput:\n11\n\nOutput:\n30\n```\n\n**Example 4**\n\n```text\nInput:\n50\n\nOutput:\n625\n```\n"
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "statementEn": "Find the number of ways to choose a pair of an even number and an odd number from the positive integers between 1 and $K (inclusive)$. The order does not matter.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK\n\n### Output\n\nPrint the number of ways to choose a pair of an even number and an odd number from the positive integers between 1 and $K (inclusive)$.\n\n### Constraints\n\n* $2\\leq K\\leq$ 100\n* K is an integer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n6\n\nOutput:\n9\n```\n\n**Example 3**\n\n```text\nInput:\n11\n\nOutput:\n30\n```\n\n**Example 4**\n\n```text\nInput:\n50\n\nOutput:\n625\n```\n",
+  "rating": 500
 }

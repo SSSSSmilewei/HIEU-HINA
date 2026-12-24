@@ -14,7 +14,7 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 ```
 
-## Gradient Descent 
+## 梯度下降
 
 到目前为止，我们已经非常熟悉选择模型和相应的损失函数，并通过选择使损失函数最小化的 $\theta$ 的值来优化参数。到目前为止，我们已经通过 $\theta$ 进行了优化
 
@@ -25,41 +25,29 @@ from sklearn.linear_model import LinearRegression
 
 > **BIG IDEA**: 使用迭代算法数值计算损失函数的最小值。
 
-### Minimizing an Arbitrary 1D Function
+### 最小化任意一维函数
 
 让我们考虑一个任意函数。我们的目标是找到 $x$ 的值，使这个函数最小化。
 
 我们如何找到 $x$ 的值来最小化以下函数？
 
-> **image — images/arbitrary.png**
-> :alt: The arbitrary function is plotted with the minimum annotated. The function appears to be convex, and has two dips.
-> :width: 600
+![The arbitrary function is plotted with the minimum annotated. The function appears to be convex, and has two dips.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/arbitrary.png)
 
 “水滴”如何知道如何到达底部？
 
-> **image — images/droplets_1.png**
-> :alt: The arbitrary function from earlier is plotted, with a dropper dropping in a single droplet of water at an arbitrary point.
-> :width: 600
+![The arbitrary function from earlier is plotted, with a dropper dropping in a single droplet of water at an arbitrary point.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/droplets_1.png)
 
 它将遵循阻力最小路径：
 
-> **image — images/droplets_2.png**
-> :alt: A droplet is positioned high on a slope, with an arrow labeled "path of least resistance" pointing down the slope, parallel to the slope.
-> :width: 600
+![A droplet is positioned high on a slope, with an arrow labeled "path of least resistance" pointing down the slope, parallel to the slope.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/droplets_2.png)
 
-> **image — images/droplets_3.png**
-> :alt: The same droplet is positioned lower on the slope, also with an arrow labeled "path of least resistance" pointing down the slope, parallel to the slope.
-> :width: 600
+![The same droplet is positioned lower on the slope, also with an arrow labeled "path of least resistance" pointing down the slope, parallel to the slope.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/droplets_3.png)
 
-> **image — images/droplets_4.png**
-> :alt: The same droplet is positioned even lower on the slope, also with an arrow labeled "path of least resistance" pointing down the slope, parallel to the slope.
-> :width: 600
+![The same droplet is positioned even lower on the slope, also with an arrow labeled "path of least resistance" pointing down the slope, parallel to the slope.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/droplets_4.png)
 
 最终，如果液滴到达局部最小值，阻力最小的路径将是停留在原地。
 
-> **image — images/droplets_5.png**
-> :alt: The same droplet is positioned lower at the bottom of a bowl-like dip in a function curve. There is a caption saying: "Path of least resistance is to stay put!"
-> :width: 600
+![The same droplet is positioned lower at the bottom of a bowl-like dip in a function curve. There is a caption saying: "Path of least resistance is to stay put!"](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/droplets_5.png)
 
 液滴的驱动指令如下：
 
@@ -67,34 +55,14 @@ from sklearn.linear_model import LinearRegression
 2. **朝那个方向** 稍微移动一点。
 3. **迭代** 直到阻力最小的路径是原地不动。
 
-#### Digging into Gradient Descent
+#### 深入理解梯度下降
 
 查看该域中的函数，很明显函数的最小值发生在约 $\theta = 5.3$ 附近。让我们假装我们*看不到* 损失函数的完整视图。我们将如何猜测能最小化该函数的 $\theta$ 的值？
 
 事实证明，函数的一阶导数可以为我们提供线索。在下图中，函数及其导数都被绘制出来，其中一阶导数等于 0 的点以浅绿色标出。
 
-`> **dropdown — Click to see the code**
-
-> ```python
-> import plotly.graph_objects as go
->
-> def derivative_arbitrary(x):
->     return (4*x**3 - 45*x**2 + 160*x - 180)/10
->
-> fig = go.Figure()
-> roots = np.array([2.3927, 3.5309, 5.3263])
->
-> fig.add_trace(go.Scatter(x = xs, y = arbitrary(xs), 
->                          mode = "lines", name = "f"))
-> fig.add_trace(go.Scatter(x = xs, y = derivative_arbitrary(xs), 
->                          mode = "lines", name = "df", line = {"dash": "dash"}))
-> fig.add_trace(go.Scatter(x = np.array(roots), y = 0*roots, 
->                          mode = "markers", name = "df = zero", marker_size = 12))
-> fig.update_layout(font_size = 20, yaxis_range=[-1, 3])
-> fig.update_layout(autosize=False, width=800, height=600)
-> fig.show()
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 import plotly.graph_objects as go
@@ -116,130 +84,144 @@ fig.update_layout(autosize=False, width=800, height=600)
 fig.show()
 ```
 
-In the plots below, the colored tangent line shows the local slope of the curve at the current value of $\theta$.  
-A red tangent line means the slope is negative, and a green tangent line means the slope is positive.
+</details>
 
-To lower the cost, we want to move in the direction that goes downhill.
+```python
+import plotly.graph_objects as go
 
-> **image — images/step.png**
-> :alt: Graphs showing overshooting and undershooting.
-> :width: 600
+def derivative_arbitrary(x):
+    return (4*x**3 - 45*x**2 + 160*x - 180)/10
 
-The plots show the key intuition:
+fig = go.Figure()
+roots = np.array([2.3927, 3.5309, 5.3263])
 
-- when the slope is **negative**, the curve goes **down as we move right**
-- when the slope is **positive**, the curve goes **down as we move left**
+fig.add_trace(go.Scatter(x = xs, y = arbitrary(xs), 
+                         mode = "lines", name = "f"))
+fig.add_trace(go.Scatter(x = xs, y = derivative_arbitrary(xs), 
+                         mode = "lines", name = "df", line = {"dash": "dash"}))
+fig.add_trace(go.Scatter(x = np.array(roots), y = 0*roots, 
+                         mode = "markers", name = "df = zero", marker_size = 12))
+fig.update_layout(font_size = 20, yaxis_range=[-1, 3])
+fig.update_layout(autosize=False, width=800, height=600)
+fig.show()
+```
 
-So:
-- negative slope $\rightarrow$ right is downhill
-- positive slope $\rightarrow$ left is downhill
+在下图中，彩色切线显示了曲线在当前 $\theta$ 值处的局部斜率。  
+红色切线表示斜率为负，绿色切线表示斜率为正。
 
-> **image — images/neg_step.png**
-> :alt: Graphs showing an undershot guess and then an updated guess
-> :width: 600
+为了降低代价，我们希望沿着下坡的方向移动。
 
-In this example, the slope is negative, so increasing $\theta$ moves us downhill.
+![Graphs showing overshooting and undershooting.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/step.png)
 
-> **image — images/pos_step.png**
-> :alt: Graphs showing an overshot guess and then an updated guess
-> :width: 600
+图像展示了核心直觉：
 
-In this example, the slope is positive, so decreasing $\theta$ moves us downhill.
+- 当斜率为**负**时，曲线**向右下方下降**
+- 当斜率为**正**时，曲线**向左下方下降**
 
-So the derivative tells us the direction of each update:
+因此：
 
-- negative derivative $\rightarrow$ move right
-- positive derivative $\rightarrow$ move left
+- 负斜率 $\rightarrow$ 向右是下坡
+- 正斜率 $\rightarrow$ 向左是下坡
 
-#### Algorithm Attempt 1
-Armed with this knowledge, let's try to see if we can use the derivative to optimize the function.
+![Graphs showing an undershot guess and then an updated guess](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/neg_step.png)
 
-We start by making some guess for the minimizing value of $x$. Then, we look at the derivative of the function at this value of $x$, and step downhill in the *opposite* direction. We can express our new rule as a recurrence relation:
+在这个例子中，斜率为负，因此增大 $\theta$ 会使我们向下坡移动。
+
+![Graphs showing an overshot guess and then an updated guess](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/pos_step.png)
+
+在这个例子中，斜率为正，因此减小 $\theta$ 会使我们向下坡移动。
+
+因此，导数告诉了我们每次更新的方向：
+
+- 负导数 $\rightarrow$ 向右移动
+- 正导数 $\rightarrow$ 向左移动
+
+#### 算法尝试 1
+
+掌握了这一知识后，让我们试着看看能否用导数来优化该函数。
+
+我们先对使函数最小的 $x$ 值做一个初步猜测。然后，查看函数在该 $x$ 值处的导数，并沿*相反*方向向下坡迈出一步。我们可以将这个新规则表示为递推关系：
 
 $$x^{(t+1)} = x^{(t)} - \frac{d}{dx} f(x^{(t)})$$
 
-Translating this statement into English: we obtain **our next guess** for the minimizing value of $x$ at timestep $t+1$ ($x^{(t+1)}$) by taking **our last guess** ($x^{(t)}$) and subtracting the **derivative of the function** at that point ($\frac{d}{dx} f(x^{(t)})$).
+把这条式子翻译成自然语言：我们通过取**上一步的猜测值**（$x^{(t)}$）并减去**函数在该点处的导数**（$\frac{d}{dx} f(x^{(t)})$），来得到在时间步 $t+1$ 对最小值点 $x$ 的**下一个猜测值**（$x^{(t+1)}$）。
 
-A few steps are shown below, where the old step is shown as a transparent point, and the next step taken is the green-filled dot.
+下面展示了其中几步，其中旧的一步显示为半透明的点，而迈出的下一步则是绿色实心圆点。
 
-> **image — images/grad_descent_1.png**
-> :alt: ""
+![""](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/grad_descent_1.png)
 
-Looking pretty good! We do have a problem though – once we arrive close to the minimum value of the function, our guesses "bounce" back and forth past the minimum without ever reaching it.
+看起来很不错！不过我们确实遇到了一个问题——一旦接近函数的最小值，我们的猜测值就会跨过最小值来回“震荡”，而始终无法到达它。
 
-> **image — images/grad_descent_2.png**
-> :alt: ""
+![""](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/grad_descent_2.png)
 
-In other words, each step we take when updating our guess moves us too far. We can address this by decreasing the size of each step. 
+换句话说，我们在更新猜测值时每一步都迈得太大了。我们可以通过减小每一步的步幅来解决这个问题。
 
-#### Algorithm Attempt 2
-Let's update our algorithm to use a **learning rate** (also sometimes called the step size), which controls how far we move with each update. We represent the learning rate with $\alpha$. 
+#### 算法尝试 2
+
+让我们改进算法，引入**学习率（learning rate）**（有时也称为步长 step size），用来控制每次更新时移动的距离。我们用 $\alpha$ 表示学习率。
 
 $$x^{(t+1)} = x^{(t)} - \alpha \frac{d}{dx} f(x^{(t)})$$
 
-A small $\alpha$ means that we will take small steps; a large $\alpha$ means we will take large steps. When do we stop updating? We stop updating either after a fixed number of updates or after a subsequent update doesn't change much.
+较小的 $\alpha$ 意味着我们将迈出较小的步子；较大的 $\alpha$ 意味着我们将迈出较大的步子。我们什么时候停止更新呢？我们在经过固定次数的更新后，或者当后续更新不再带来明显变化时停止更新。
 
 > **note**
->
-> In Data 100, the learning rate is constant. More generally, however, $\alpha$ could also decrease over time, or decay.
+> 在 Data 100 中，学习率是恒定的。不过更一般地，$\alpha$ 也可以随时间推移而减小，即发生衰减（decay）。
 
-Updating our function to use $\alpha=0.3$, our algorithm successfully **converges** (settles on a solution and stops updating significantly, or at all) on the minimum value.
+将我们的函数更新为使用 $\alpha=0.3$ 后，我们的算法成功**收敛（converges）**（稳定在一个解上，不再发生明显变化或完全停止更新）到了最小值。
 
-> **image — images/grad_descent_3.png**
-> :alt: Graphs showing the last two steps towards convergence
-> :width: 500
+![Graphs showing the last two steps towards convergence](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/grad_descent_3.png)
 
-### Convexity
-In our analysis above, we focused our attention on the global minimum of the loss function. You may be wondering: what about the local minimum that's just to the left? 
+### 凸性
 
-If we had chosen a different starting guess for $\theta$, or a different value for the learning rate $\alpha$, our algorithm may have gotten "stuck" and converged on the local minimum, rather than on the true optimum value of loss. 
+在上面的分析中，我们重点关注了损失函数的全局最小值。你可能会好奇：那就在左边的局部最小值怎么办呢？
 
-> **image — images/local.png**
-> :alt: A starting guess near a local minimum is annotated along with how the final guess fails to find the true global minimum
-> :width: 600
+如果我们为 $\theta$ 选择了不同的初始猜测值，或者为学习率 $\alpha$ 选择了不同的值，我们的算法就可能会被“卡住”，收敛到局部最小值，而不是损失的真正最优值。
 
-If the loss function is **convex**, gradient descent is guaranteed to converge and find the global minimum of the objective function. Formally, a function $f$ is convex if:
+![A starting guess near a local minimum is annotated along with how the final guess fails to find the true global minimum](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/local.png)
+
+如果损失函数是**凸函数（convex）**，那么梯度下降就能保证收敛并找到目标函数的全局最小值。从数学形式上讲，函数 $f$ 是凸函数当且仅当：
+
 $$tf(a) + (1-t)f(b) \geq f(ta + (1-t)b)$$
-for all $a, b$ in the domain of $f$ and $t \in [0, 1]$.
 
-To put this into words: if you drew a line between any two points on the curve, all values on the curve must be *on or below* the line. Importantly, any local minimum of a convex function is also its global minimum so we avoid the situation where the algorithm converges on some critical point that is not the minimum of the function.
+对 $f$ 定义域中的所有 $a, b$ 以及 $t \in [0, 1]$ 都成立。
 
-> **image — images/convex.png**
-> :alt: Two graphs showing the difference between a convex and a non-convex function.
-> :width: 600
+用文字来解释就是：如果你在曲线上的任意两点之间连一条直线，那么这两点之间曲线上的所有函数值都必须*位于该直线上或下方*。重要的是，凸函数的任何局部最小值同时也是它的全局最小值，因此我们可以避免算法收敛到某个并非函数最小值的驻点。
 
-In summary, non-convex loss functions can cause problems with optimization. This means that our choice of loss function is a key factor in our modeling process. It turns out that MSE *is* convex, which is a major reason why it is such a popular choice of loss function. Gradient descent is only guaranteed to converge (given enough iterations and an appropriate step size) for convex functions.
+![Two graphs showing the difference between a convex and a non-convex function.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/convex.png)
 
-### Gradient Descent in 1 Dimension
+总之，非凸损失函数可能会给优化带来困难。这意味着损失函数的选择是我们建模过程中的一个关键因素。事实证明，MSE *是*凸函数，这也是它成为如此受欢迎的损失函数的重要原因。只有在凸函数上，梯度下降（在给定足够迭代次数和合适步长的情况下）才能保证收敛。
 
-> **Terminology clarification**: In past lectures, we have used “loss” to refer to the error incurred on a *single* datapoint. In applications, we usually care more about the average error across *all* datapoints. Going forward, we will take the “model’s loss” to mean the model’s average error across the dataset. This is sometimes also known as the empirical risk (R), cost function, or objective function. $$L(\theta) = R(\theta) = \frac{1}{n} \sum_{i=1}^{n} L(y_{i}, \hat{y}_{i})$$
+### 一维梯度下降
 
-In our discussion above, we worked with some arbitrary function $f$. As data scientists, we will almost always work with gradient descent in the context of optimizing *models* – specifically, we want to apply gradient descent to find the minimum of a *loss function*. In a modeling context, our goal is to minimize a loss function by choosing the minimizing model *parameters*.
+> **术语澄清**：在之前的课程中，我们用“损失（loss）”来指代*单个*数据点上产生的误差。在实际应用中，我们通常更关心*所有*数据点上的平均误差。从现在开始，我们将“模型的损失”视为模型在整个数据集上的平均误差。这有时也被称为经验风险（empirical risk，记作 R）、代价函数（cost function）或目标函数（objective function）。$L(\theta) = R(\theta) = \frac{1}{n} \sum_{i=1}^{n} L(y_{i}, \hat{y}_{i})$
 
-Recall our modeling workflow from the past few lectures: 
+在上面的讨论中，我们针对的是某个任意函数 $f$。作为数据科学家，我们几乎总是在优化*模型*的语境下使用梯度下降——具体来说，我们希望应用梯度下降来找到*损失函数*的最小值。在建模语境下，我们的目标是通过选择使损失最小化的模型*参数*来最小化损失函数。
 
-1. Define a model with some parameters $\theta_i$
-2. Choose a loss function 
-3. Select the values of $\theta_i$ that minimize the loss function on the data
+回顾前几节课中提到的建模工作流：
 
-Gradient descent is a powerful technique for completing this last task. By applying the gradient descent algorithm, we can select values for our parameters $\theta_i$ that will lead to the model having minimal loss on the training data.
+1. 定义带有某些参数 $\theta_i$ 的模型
+2. 选择一个损失函数
+3. 选出使数据上损失函数最小化的 $\theta_i$ 值
 
-When using gradient descent in a modeling context, we:
+梯度下降是完成这最后一步任务的强大技术。通过应用梯度下降算法，我们可以为参数 $\theta_i$ 选出使模型在训练数据上损失最小的值。
 
-1. Make guesses for the minimizing $\theta_i$
-2. Compute the derivative of the loss function $L$
+在建模语境下使用梯度下降时，我们需要：
 
-We can "translate" our gradient descent rule from before by replacing $x$ with $\theta$ and $f$ with $L$:
+1. 对使损失最小的 $\theta_i$ 做出猜测
+2. 计算损失函数 $L$ 的导数
+
+我们可以通过将 $x$ 替换为 $\theta$、将 $f$ 替换为 $L$，把之前的梯度下降规则“翻译”过来：
 
 $$\theta^{(t+1)} = \theta^{(t)} - \alpha \frac{d}{d\theta} L(\theta^{(t)})$$
 
-#### Gradient Descent on the `tips` Dataset 
-To see this in action, let's consider a case where we have a linear model with no offset. We want to predict the tip (y) given the price of a meal (x). To do this, we
+#### 在 `tips` 数据集上应用梯度下降
 
-* Choose a model: $\hat{y} = \theta_1 x$,
-* Choose a loss function: $L(\theta) = MSE(\theta) = \frac{1}{n} \sum_{i=1}^n (y_i - \theta_1x_i)^2$.
+为了看看实际效果，让我们考虑一个没有偏置项（截距项）的线性模型。我们希望根据餐费价格（x）预测小费（y）。为此，我们
 
-Let's apply our `gradient_descent` function from before to optimize our model on the `tips` dataset. We will try to select the best parameter $\theta_i$ to predict the `tip` $y$ from the `total_bill` $x$.
+* 选择模型：$\hat{y} = \theta_1 x$，
+* 选择损失函数：$L(\theta) = MSE(\theta) = \frac{1}{n} \sum_{i=1}^n (y_i - \theta_1x_i)^2$。
+
+让我们应用之前的 `gradient_descent` 函数，在 `tips` 数据集上优化模型。我们将尝试选出最佳参数 $\theta_i$，以根据 `total_bill` $x$ 来预测 `tip` $y$。
 
 ```python
 df = sns.load_dataset("tips")
@@ -255,60 +237,63 @@ df.head()
 4       24.59  3.61  Female     No  Sun  Dinner     4
 ```
 
-We can visualize the value of the MSE on our dataset for different possible choices of $\theta_1$. To optimize our model, we want to select the value of $\theta_1$ that leads to the lowest MSE.
+我们可以可视化数据集上针对不同 $\theta_1$ 取值的 MSE 大小。为了优化模型，我们希望选出能带来最低 MSE 的 $\theta_1$ 值。
 
-To apply gradient descent, we need to compute the derivative of the loss function with respect to our parameter $\theta_1$.
+要应用梯度下降，我们需要计算损失函数关于参数 $\theta_1$ 的导数。
 
-* Given our loss function, $$L(\theta) = MSE(\theta) = \frac{1}{n} \sum_{i=1}^n (y_i - \theta_1x_i)^2$$
-* We take the derivative with respect to $\theta_1$ $$\frac{\partial}{\partial \theta_{1}} L(\theta_1^{(t)}) = \frac{-2}{n} \sum_{i=1}^n (y_i - \theta_1^{(t)} x_i) x_i$$
-* Which results in the gradient descent update rule
+* 给定损失函数 $L(\theta) = MSE(\theta) = \frac{1}{n} \sum_{i=1}^n (y_i - \theta_1x_i)^2$
+* 对 $\theta_1$ 求导得 $\frac{\partial}{\partial \theta_{1}} L(\theta_1^{(t)}) = \frac{-2}{n} \sum_{i=1}^n (y_i - \theta_1^{(t)} x_i) x_i$
+* 从而得到梯度下降更新规则
 $$\theta_1^{(t+1)} = \theta_1^{(t)} - \alpha \frac{d}{d\theta_1}L(\theta_1^{(t)})$$
 
-for some learning rate $\alpha$.
+其中 $\alpha$ 为某一学习率。
 
-Implementing this in code, we can visualize the MSE loss on the `tips` data. **MSE is convex**, so there is one global minimum.
+通过代码实现这一点，我们可以可视化 `tips` 数据上的 MSE 损失。**MSE 是凸函数**，因此存在唯一的全局最小值。
 
-`> **dropdown — Click to show the code**
-> ```python
-> #| fig-alt: "A curve representing the loss is shown with different guesses converging to the global minimum. The plot is titled 'Final guess for theta_1: 0.14369554654231262'"
-> def gradient_descent(df, initial_guess, alpha, n):
->     """Performs n steps of gradient descent on df using learning rate alpha starting
->        from initial_guess. Returns a numpy array of all guesses over time."""
->     guesses = [initial_guess]
->     current_guess = initial_guess
->     while len(guesses) < n:
->         current_guess = current_guess - alpha * df(current_guess)
->         guesses.append(current_guess)
->
->     return np.array(guesses)
->
-> def mse_single_arg(theta_1):
->     """Returns the MSE on our data for the given theta1"""
->     x = df["total_bill"]
->     y_obs = df["tip"]
->     y_hat = theta_1 * x
->     return np.mean((y_hat - y_obs) ** 2)
->
-> def mse_loss_derivative_single_arg(theta_1):
->     """Returns the derivative of the MSE on our data for the given theta1"""
->     x = df["total_bill"]
->     y_obs = df["tip"]
->     y_hat = theta_1 * x
->
->     return np.mean(2 * (y_hat - y_obs) * x)
->
-> loss_df = pl.DataFrame({"theta_1":np.linspace(-1.5, 1), "MSE":[mse_single_arg(theta_1) for theta_1 in np.linspace(-1.5, 1)]})
->
-> trajectory = gradient_descent(mse_loss_derivative_single_arg, -0.5, 0.0001, 100)
->
-> plt.plot(loss_df["theta_1"], loss_df["MSE"])
-> plt.scatter(trajectory, [mse_single_arg(guess) for guess in trajectory], c="white", edgecolor="firebrick")
-> plt.scatter(trajectory[-1], mse_single_arg(trajectory[-1]), c="firebrick")
-> plt.xlabel(r"$\theta_1$")
-> plt.ylabel(r"$L(\theta_1)$");
->
-> print(f"Final guess for theta_1: {trajectory[-1]}")
-````
+<details>
+<summary>点击查看代码</summary>
+
+```python
+def gradient_descent(df, initial_guess, alpha, n):
+    """Performs n steps of gradient descent on df using learning rate alpha starting
+       from initial_guess. Returns a numpy array of all guesses over time."""
+    guesses = [initial_guess]
+    current_guess = initial_guess
+    while len(guesses) < n:
+        current_guess = current_guess - alpha * df(current_guess)
+        guesses.append(current_guess)
+        
+    return np.array(guesses)
+
+def mse_single_arg(theta_1):
+    """Returns the MSE on our data for the given theta1"""
+    x = df["total_bill"]
+    y_obs = df["tip"]
+    y_hat = theta_1 * x
+    return np.mean((y_hat - y_obs) ** 2)
+
+def mse_loss_derivative_single_arg(theta_1):
+    """Returns the derivative of the MSE on our data for the given theta1"""
+    x = df["total_bill"]
+    y_obs = df["tip"]
+    y_hat = theta_1 * x
+    
+    return np.mean(2 * (y_hat - y_obs) * x)
+
+loss_df = pl.DataFrame({"theta_1":np.linspace(-1.5, 1), "MSE":[mse_single_arg(theta_1) for theta_1 in np.linspace(-1.5, 1)]})
+
+trajectory = gradient_descent(mse_loss_derivative_single_arg, -0.5, 0.0001, 100)
+
+plt.plot(loss_df["theta_1"], loss_df["MSE"])
+plt.scatter(trajectory, [mse_single_arg(guess) for guess in trajectory], c="white", edgecolor="firebrick")
+plt.scatter(trajectory[-1], mse_single_arg(trajectory[-1]), c="firebrick")
+plt.xlabel(r"$\theta_1$")
+plt.ylabel(r"$L(\theta_1)$");
+
+print(f"Final guess for theta_1: {trajectory[-1]}")
+```
+
+</details>
 
 ```python
 def gradient_descent(df, initial_guess, alpha, n):
@@ -354,11 +339,9 @@ print(f"Final guess for theta_1: {trajectory[-1]}")
 Final guess for theta_1: 0.14369554654231262
 ```
 
-### Gradient Descent on Multi-Dimensional Models
+### 多维模型上的梯度下降
 
-> **image — images/droplets_6.png**
-> :alt: A photo of a hilly ridge, with multiple peaks and dips, and cartoon water droplets placed at various points.
-> :width: 550
+![A photo of a hilly ridge, with multiple peaks and dips, and cartoon water droplets placed at various points.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/droplets_6.png)
 
 我们上面使用的函数是一维的——我们只是在对单个参数$\theta$最小化函数。然而，模型通常具有具有多个参数的损失函数，需要进行优化。例如，简单线性回归有2个参数：
 
@@ -376,15 +359,8 @@ $$
 
 对于多个要优化的参数，我们考虑一个**损失曲面**，或者模型对于特定*参数值组合*的损失。
 
-`> **dropdown — Click to see the code**
-
-> ```python
-> import seaborn as sns
-> import numpy as np
-> import polars as pl
-> df = pl.from_pandas(sns.load_dataset("tips"))
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 import seaborn as sns
@@ -393,47 +369,58 @@ import polars as pl
 df = pl.from_pandas(sns.load_dataset("tips"))
 ```
 
-`> **dropdown — Click to see the code**
-> ```python
-> import plotly.graph_objects as go
->
->
-> def mse_loss(theta, X, y_obs):
->     y_hat = X @ theta
->     return np.mean((y_hat - y_obs) ** 2)    
->
-> tips_with_bias = df.with_columns(pl.lit(1).alias("bias")).select(["bias", "total_bill"])
->
-> uvalues = np.linspace(0, 2, 10)
-> vvalues = np.linspace(-0.1, 0.35, 10)
-> (u,v) = np.meshgrid(uvalues, vvalues)
-> thetas = np.vstack((u.flatten(),v.flatten()))
->
-> def mse_loss_single_arg(theta):
->     return mse_loss(theta, tips_with_bias, df["tip"])
->
-> MSE = np.array([mse_loss_single_arg(t) for t in thetas.T])
->
-> loss_surface = go.Surface(x=u, y=v, z=np.reshape(MSE, u.shape))
->
-> ind = np.argmin(MSE)
-> optimal_point = go.Scatter3d(name = "Optimal Point",
->     x = [thetas.T[ind,0]], y = [thetas.T[ind,1]], 
->     z = [MSE[ind]],
->     marker=dict(size=10, color="red"))
->
-> fig = go.Figure(data=[loss_surface, optimal_point])
-> fig.update_layout(scene = dict(
->     xaxis_title = "theta0",
->     yaxis_title = "theta1",
->     zaxis_title = "MSE"), autosize=False, width=800, height=600)
->
-> fig.show()
-````
+</details>
+
+```python
+import seaborn as sns
+import numpy as np
+import polars as pl
+df = pl.from_pandas(sns.load_dataset("tips"))
+```
+
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 import plotly.graph_objects as go
 
+def mse_loss(theta, X, y_obs):
+    y_hat = X @ theta
+    return np.mean((y_hat - y_obs) ** 2)    
+
+tips_with_bias = df.with_columns(pl.lit(1).alias("bias")).select(["bias", "total_bill"])
+
+uvalues = np.linspace(0, 2, 10)
+vvalues = np.linspace(-0.1, 0.35, 10)
+(u,v) = np.meshgrid(uvalues, vvalues)
+thetas = np.vstack((u.flatten(),v.flatten()))
+
+def mse_loss_single_arg(theta):
+    return mse_loss(theta, tips_with_bias, df["tip"])
+
+MSE = np.array([mse_loss_single_arg(t) for t in thetas.T])
+
+loss_surface = go.Surface(x=u, y=v, z=np.reshape(MSE, u.shape))
+
+ind = np.argmin(MSE)
+optimal_point = go.Scatter3d(name = "Optimal Point",
+    x = [thetas.T[ind,0]], y = [thetas.T[ind,1]], 
+    z = [MSE[ind]],
+    marker=dict(size=10, color="red"))
+
+fig = go.Figure(data=[loss_surface, optimal_point])
+fig.update_layout(scene = dict(
+    xaxis_title = "theta0",
+    yaxis_title = "theta1",
+    zaxis_title = "MSE"), autosize=False, width=800, height=600)
+
+fig.show()
+```
+
+</details>
+
+```python
+import plotly.graph_objects as go
 
 def mse_loss(theta, X, y_obs):
     y_hat = X @ theta
@@ -470,18 +457,8 @@ fig.show()
 
 我们还可以从上方使用等高线图可视化损失曲面的鸟瞰图：
 
-`> **dropdown — Click to see the code**
-
-> ```python
-> contour = go.Contour(x=u[0], y=v[:, 0], z=np.reshape(MSE, u.shape))
-> fig = go.Figure(contour)
-> fig.update_layout(
->     xaxis_title = "theta0",
->     yaxis_title = "theta1", autosize=False, width=800, height=600)
->
-> fig.show()
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 contour = go.Contour(x=u[0], y=v[:, 0], z=np.reshape(MSE, u.shape))
@@ -493,73 +470,81 @@ fig.update_layout(
 fig.show()
 ```
 
-#### The Gradient Vector
-As before, the derivative of the loss function tells us the best way towards the minimum value.
+</details>
 
-On a 2D (or higher) surface, the best way to go down (gradient) is described by a *vector*.
+```python
+contour = go.Contour(x=u[0], y=v[:, 0], z=np.reshape(MSE, u.shape))
+fig = go.Figure(contour)
+fig.update_layout(
+    xaxis_title = "theta0",
+    yaxis_title = "theta1", autosize=False, width=800, height=600)
 
-> **image — images/loss_surface.png**
-> :alt: 3D loss surface
-> :width: 600
+fig.show()
+```
 
-> **tip — Math Aside: Partial Derivatives**
->
-> - For an equation with multiple variables, we take a **partial derivative** by differentiating with respect to just one variable at a time. The partial derivative is denoted with a $\partial$. Intuitively, we want to see how the function changes if we only vary one variable while holding other variables constant. 
-> - Using $f(x, y) = 3x^2 + y$ as an example,
->    - taking the partial derivative with respect to x and treating y as a constant gives us $\frac{\partial f}{\partial x} = 6x$
->    - taking the partial derivative with respect to y and treating x as a constant gives us $\frac{\partial f}{\partial y} = 1$
+#### 梯度向量
 
-For the *vector* of parameter values $\vec{\theta} = \begin{bmatrix}
+与之前一样，损失函数的导数告诉我们通往最小值的最佳方向。
+
+在二维（或更高维）曲面上，最佳的下降方向（梯度方向）是由一个*向量*来描述的。
+
+![3D loss surface](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/loss_surface.png)
+
+> **tip — 数学旁注：偏导数**
+> - 对于包含多个变量的方程，我们通过每次只对其中一个变量求导来求**偏导数（partial derivative）**。偏导数用符号 $\partial$ 表示。直观地说，我们想观察在保持其他变量不变的情况下，仅改变一个变量时函数如何变化。
+> - 以 $f(x, y) = 3x^2 + y$ 为例，
+>    - 将 $y$ 视为常数并对 $x$ 求偏导，得到 $\frac{\partial f}{\partial x} = 6x$
+>    - 将 $x$ 视为常数并对 $y$ 求偏导，得到 $\frac{\partial f}{\partial y} = 1$
+
+对于参数值*向量* $\vec{\theta} = \begin{bmatrix}
            \theta_{0} \\
            \theta_{1} \\
-         \end{bmatrix}$, we take the *partial derivative* of loss with respect to each parameter: $\frac{\partial L}{\partial \theta_0}$ and $\frac{\partial L}{\partial \theta_1}$.
+         \end{bmatrix}$，我们求损失函数关于每个参数的*偏导数*：$\frac{\partial L}{\partial \theta_0}$ 和 $\frac{\partial L}{\partial \theta_1}$。
 
-> For example, consider the 2D function: $$f(\theta_0, \theta_1) = 8 \theta_0^2 + 3\theta_0\theta_1$$
-> For a function of 2 variables $f(\theta_0, \theta_1)$, we define the gradient 
+> 例如，考虑二维函数：$f(\theta_0, \theta_1) = 8 \theta_0^2 + 3\theta_0\theta_1$
+> 对于二元函数 $f(\theta_0, \theta_1)$，我们定义梯度
 
-\begin{align}
+$$
+\begin{aligned}
 \frac{\partial f}{\partial \theta_{0}} &= 16\theta_0 + 3\theta_1 \\
 \frac{\partial f}{\partial \theta_{1}} &= 3\theta_0 \\
 \nabla_{\vec{\theta}} f(\vec{\theta}) &=  \begin{bmatrix} 16\theta_0 + 3\theta_1 \\ 3\theta_0 \\ \end{bmatrix}
-\end{align}
+\end{aligned}
+$$
 
+因此，一个包含 $p+1$ 个变量的一般函数的**梯度向量**为
 
-The **gradient vector** of a generic function of $p+1$ variables is therefore 
 $$\nabla_{\vec{\theta}} L =  \begin{bmatrix} \frac{\partial L}{\partial \theta_0} \\ \frac{\partial L}{\partial \theta_1} \\ \vdots \\ \frac{\partial L}{\partial \theta_p} \end{bmatrix}$$
 
+回顾一维情况，例如，如果 $\frac{dy}{dx} = -5$，那么增大 $x$ 会使 $y$ 减小，而减小 $x$ 会使 $y$ 增大。
 
-
-
-Recall the 1D case, for example, if $\frac{dy}{dx} = -5$, then increasing $x$ will decrease $y$, while decreasing $x$ will increase $y$. 
-
-The gradient in 1-D can be written as:
+一维情况下的梯度可以写作：
 
 $$
 \nabla y = \frac{dy}{dx} = -5
 $$
 
-In vector form, the gradient can be written as:
+写成向量形式，梯度可以表示为：
 
 $$
 [-5]
 $$
 
-This vector points in the direction of steepest ascent of $y$. The corresponding unit ascent direction is:
+该向量指向 $y$ 最速上升的方向。对应的单位上升方向为：
 
 $$
 [-1]
 $$
 
-The direction of steepest descent is given by the negative gradient:
+最速下降方向由负梯度给出：
 
 $$
 -\nabla y = 5
 $$
 
-which points in the positive $x$-direction.
+它指向 $x$ 的正方向。
 
-
-Let $L(\theta_1, \theta_2, \dots, \theta_n)$ be a loss function. Its gradient is:
+设 $L(\theta_1, \theta_2, \dots, \theta_n)$ 为一个损失函数。其梯度为：
 
 $$
 \nabla L =
@@ -571,27 +556,25 @@ $$
 \right)
 $$
 
-If $\frac{\partial L}{\partial \theta_i} > 0$, then increasing $\theta_i$ increases $L$, so to decrease $L$, we should decrease $\theta_i$. We can accomplish this by subtracting the value of $\frac{\partial L}{\partial  \theta_i}$, which is positive.
+如果 $\frac{\partial L}{\partial \theta_i} > 0$，那么增大 $\theta_i$ 会使 $L$ 增大，因此为了减小 $L$，我们应当减小 $\theta_i$。我们可以通过减去正值 $\frac{\partial L}{\partial  \theta_i}$ 来实现这一点。
 
-If $\frac{\partial L}{\partial \theta_i} < 0$, then increasing $\theta_i$ decreases $L$, so to decrease $L$, we should increase $\theta_i$. We can accomplish this by subtracting the value of $\frac{\partial L}{\partial  \theta_i}$, which is negative.
+如果 $\frac{\partial L}{\partial \theta_i} < 0$，那么增大 $\theta_i$ 会使 $L$ 减小，因此为了减小 $L$，我们应当增大 $\theta_i$。我们可以通过减去负值 $\frac{\partial L}{\partial  \theta_i}$ 来实现这一点。
 
-Visually, the gradient can be represented as shown below on a 3D loss surface:
+直观来看，梯度在三维损失曲面上的表示如下图所示：
 
-> **image — images/3D_Loss.png**
-> :alt: 3D loss surface showing parameters theta-0 and theta-1, with a gradient vector pointing in the direction of steepest descent (downhill).
-> :width: 600
+![3D loss surface showing parameters theta-0 and theta-1, with a gradient vector pointing in the direction of steepest descent (downhill).](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/3D_Loss.png)
 
-> **image — images/2D_loss.png**
-> :alt: Contour plot (top-down view) of the loss surface showing gradient components along theta-0 and theta-1 directions.
-> :width: 600
+![Contour plot (top-down view) of the loss surface showing gradient components along theta-0 and theta-1 directions.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/2D_loss.png)
 
-For a sufficiently small learning rate $\eta > 0$, moving in the direction of the gradient increases the loss. Thus, to minimize the loss, we move in the opposite direction of the gradient:
+对于足够小的学习率 $\eta > 0$，沿着梯度方向移动会增大损失。因此，为了最小化损失，我们沿着梯度的反方向移动：
 
-At this point, we see that the core idea of using the gradient to guide the next step is the same in both 1D and multidimensional settings. Therefore, we can naturally extend the same update rule from the 1D case.
+至此我们可以看到，无论是在一维还是多维情形下，利用梯度来指导下一步移动的核心思想都是相同的。因此，我们可以自然地将一维情形中的更新规则推广到多维。
 
-* Recall our 1D update rule: $$\theta^{(t+1)} = \theta^{(t)} - \alpha \frac{d}{d\theta}L(\theta^{(t)})$$ 
-* For models with multiple parameters, we work in terms of vectors:
-$$\begin{bmatrix}
+* 回顾我们的一维更新规则：$\theta^{(t+1)} = \theta^{(t)} - \alpha \frac{d}{d\theta}L(\theta^{(t)})$
+* 对于具有多个参数的模型，我们使用向量来进行表示与运算：
+
+$$
+\begin{bmatrix}
            \theta_{0}^{(t+1)} \\
            \theta_{1}^{(t+1)} \\
            \vdots
@@ -604,126 +587,117 @@ $$\begin{bmatrix}
            \frac{\partial L}{\partial \theta_{1}} \\
            \vdots \\
          \end{bmatrix}
-         $$
-  
-* Written in a more compact form, $$\vec{\theta}^{(t+1)} = \vec{\theta}^{(t)} - \alpha \nabla_{\vec{\theta}} L(\theta^{(t)}) $$
-
-  * $\theta$ is a vector with our model weights
-  * $L$ is the loss function
-  * $\alpha$ is the learning rate (ours is constant, but other techniques use an $\alpha$ that decreases over time)
-  * $\vec{\theta}^{(t)}$ is the current value of $\theta$
-  * $\vec{\theta}^{(t+1)}$ is the next value of $\theta$
-  * $\nabla_{\vec{\theta}} L(\vec{\theta}^{(t)})$ is the gradient of the loss function evaluated at the current $\theta$: $$\frac{1}{n}\sum_{i=1}^{n}\nabla_{\vec{\theta}} l(y_i, f_{\vec{\theta}^{(t)}}(X_i))$$
-
-Note that $-\nabla_{\vec{\theta}} L$ points in the direction we should move $\vec{\theta}$ to make the loss decrease most quickly.
-
-Let's now walk through an example of calculating and updating the gradient vector. Say our model and loss are:
-$$\begin{align}
-f_{\vec{\theta}}(\vec{x}) &= \vec{x}^T\vec{\theta} = \theta_0x_0 + \theta_1x_1
-\\l(y, \hat{y}) &= (y - \hat{y})^2
-\end{align}
 $$
 
-Plugging in $f_{\vec{\theta}}(\vec{x})$ for $\hat{y}$, our loss function becomes $l(\vec{\theta}, \vec{x}, y_i) = (y_i - \theta_0x_0 - \theta_1x_1)^2$.
+* 写成更紧凑的形式：$\vec{\theta}^{(t+1)} = \vec{\theta}^{(t)} - \alpha \nabla_{\vec{\theta}} L(\theta^{(t)})$
 
-To calculate our gradient vector, we can start by computing the partial derivative of the loss function with respect to $\theta_0$: $$\frac{\partial}{\partial \theta_{0}} l(\vec{\theta}, \vec{x}, y_i) = 2(y_i - \theta_0x_0 - \theta_1x_1)(-x_0)$$
+  * $\theta$ 是包含模型权重的向量
+  * $L$ 是损失函数
+  * $\alpha$ 是学习率（这里我们采用常数，但其他技术会使用随时间递减的 $\alpha$）
+  * $\vec{\theta}^{(t)}$ 是 $\theta$ 的当前值
+  * $\vec{\theta}^{(t+1)}$ 是 $\theta$ 的下一个值
+  * $\nabla_{\vec{\theta}} L(\vec{\theta}^{(t)})$ 是在当前 $\theta$ 处计算的损失函数梯度：$\frac{1}{n}\sum_{i=1}^{n}\nabla_{\vec{\theta}} l(y_i, f_{\vec{\theta}^{(t)}}(X_i))$
 
-Let's now do the same but with respect to $\theta_1$: $$\frac{\partial}{\partial \theta_{1}} l(\vec{\theta}, \vec{x}, y_i) = 2(y_i - \theta_0x_0 - \theta_1x_1)(-x_1)$$
+注意，$-\nabla_{\vec{\theta}} L$ 指向了我们应当移动 $\vec{\theta}$ 以使损失下降最快的方向。
 
-Putting this together, our gradient vector is: 
+现在让我们通过一个例子来演示如何计算和更新梯度向量。假设我们的模型和损失函数分别为：
+
+$$
+\begin{aligned}
+f_{\vec{\theta}}(\vec{x}) &= \vec{x}^T\vec{\theta} = \theta_0x_0 + \theta_1x_1
+\\l(y, \hat{y}) &= (y - \hat{y})^2
+\end{aligned}
+$$
+
+将 $f_{\vec{\theta}}(\vec{x})$ 代入 $\hat{y}$，我们的损失函数变为 $l(\vec{\theta}, \vec{x}, y_i) = (y_i - \theta_0x_0 - \theta_1x_1)^2$。
+
+为了计算梯度向量，我们可以先求损失函数关于 $\theta_0$ 的偏导数：$\frac{\partial}{\partial \theta_{0}} l(\vec{\theta}, \vec{x}, y_i) = 2(y_i - \theta_0x_0 - \theta_1x_1)(-x_0)$
+
+现在我们对 $\theta_1$ 做同样的求导：$\frac{\partial}{\partial \theta_{1}} l(\vec{\theta}, \vec{x}, y_i) = 2(y_i - \theta_0x_0 - \theta_1x_1)(-x_1)$
+
+把它们合起来，我们的梯度向量为：
+
 $$\nabla_{\theta} l(\vec{\theta}, \vec{x}, y_i) =  \begin{bmatrix} -2(y_i - \theta_0x_0 - \theta_1x_1)(x_0) \\ -2(y_i - \theta_0x_0 - \theta_1x_1)(x_1) \end{bmatrix}$$
 
-Remember that we need to keep updating $\theta$ until the algorithm **converges** to a solution and stops updating significantly (or at all). When updating $\theta$, we'll have a fixed number of updates and subsequent updates will be quite small (we won't change $\theta$ by much).
+记住，我们需要不断更新 $\theta$，直到算法**收敛（converge）**到一个解并停止大幅更新（甚至完全不再更新）。在更新 $\theta$ 时，我们会设定固定的更新次数，后续的更新幅度将会非常小（我们不会对 $\theta$ 做出很大改变）。
 
-### Stochastic (Mini-batch) Gradient Descent
+### 随机（小批量）梯度下降
 
-Formally, the algorithm we derived above is called **batch gradient descent.** For each iteration of the algorithm, the derivative of loss is computed across the *entire* batch of all $n$ datapoints. While this update rule works well in theory, it is not practical in most circumstances. For large datasets (with perhaps billions of datapoints), finding the gradient across all the data is incredibly computationally taxing; gradient descent will converge slowly because each individual update is slow.
+严格来说，我们上面推导出的算法称为**批量梯度下降（batch gradient descent）**。在算法的每一次迭代中，损失函数的导数都会在包含全部 $n$ 个数据点的*整个*批次上进行计算。虽然这一更新规则在理论上表现良好，但在大多数情况下并不实用。对于大型数据集（可能包含数十亿个数据点），在全部数据上求取梯度的计算开销极其庞大；由于单次更新十分缓慢，梯度下降的收敛速度也会变慢。
 
-**Stochastic (mini-batch) gradient descent** tries to address this issue. In stochastic descent, only a *sample* of the full dataset is used at each update. We estimate the true gradient of the loss surface using just that sample of data. The **batch size** is the number of data points used in each sample. The sampling strategy is generally without replacement (data is shuffled and batch size examples are selected one at a time.)
+**随机（小批量）梯度下降（Stochastic (mini-batch) gradient descent）** 试图解决这一问题。在随机梯度下降中，每次更新只使用完整数据集的一个*样本*。我们仅利用该数据样本来估计损失曲面的真实梯度。**批大小（batch size）**是指每次抽样中所使用的数据点数量。抽样策略通常采用不放回抽样（先将数据打乱，然后逐批选取指定批大小的样本）。
 
-Each complete "pass" through the data is known as a **training epoch**. After shuffling the data, in a single **training epoch** of stochastic gradient descent, we
+完整遍历一次全部数据称为一个**训练轮次（training epoch）**。将数据打乱后，在随机梯度下降的单个**训练轮次**中，我们：
 
-* Compute the gradient on the first x% of the data. Update the parameter guesses.
-* Compute the gradient on the next x% of the data. Update the parameter guesses.
+* 在前 x% 的数据上计算梯度，并更新参数估计值。
+* 在接下来的 x% 数据上计算梯度，并更新参数估计值。
 * $\dots$
-* Compute the gradient on the last x% of the data. Update the parameter guesses.
+* 在最后 x% 的数据上计算梯度，并更新参数估计值。
 
-Every data point appears once in a single training epoch. We then perform several training epochs until we're satisfied.
+在单个训练轮次中，每个数据点都会出现一次。随后我们会执行多个训练轮次，直到结果令人满意为止。
 
-Batch gradient descent is a deterministic technique – because the entire dataset is used at each update iteration, the algorithm will always advance towards the minimum of the loss surface. In contrast, stochastic gradient descent involves an element of randomness. Since only a subset of the full data is used to update the guess for $\vec{\theta}$ at each iteration, there's a chance the algorithm will not progress towards the true minimum of loss with each update. Over the longer term, these stochastic techniques should still converge towards the optimal solution. 
+批量梯度下降是一种确定性技术——由于每次更新迭代都使用整个数据集，算法总是朝着损失曲面的最小值前进。相比之下，随机梯度下降包含了一定的随机性。由于每次迭代只使用完整数据的一个子集来更新 $\vec{\theta}$ 的估计值，算法在单次更新时有可能并不朝向真实的损失最小值移动。但从长远来看，这些随机方法仍然应该会收敛到最优解。
 
-The diagrams below represent a "bird's eye view" of a loss surface from above. Notice that batch gradient descent takes a direct path towards the optimal $\hat{\theta}$. Stochastic gradient descent, in contrast, "hops around" on its path to the minimum point on the loss surface. This reflects the randomness of the sampling process at each update step.
+下图展示了损失曲面的俯视“鸟瞰图”。可以看到，批量梯度下降沿着一条直接的路径朝向最优的 $\hat{\theta}$ 移动。相比之下，随机梯度下降在通往损失曲面最小值的路径上会“四处跳跃”。这正反映了每个更新步骤中抽样过程的随机性。
 
-> **image — images/stochastic.png**
-> :alt: Comparison of batch gradient descent and stochastic gradient descent. Batch gradient descent moves smoothly whereas stochastic gradient descent bounces back and forth.
-> :width: 600
+![Comparison of batch gradient descent and stochastic gradient descent. Batch gradient descent moves smoothly whereas stochastic gradient descent bounces back and forth.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/stochastic.png)
 
-### Batch, Mini-batch, Stochastic Gradient Descent
-The time complexity of a single gradient descent step takes only $O(nd)$ time where $n$ is the number of samples (rows) and $d$ is the number of features (columns).
+### 批量、小批量与随机梯度下降
 
-> **image — images/complexity_grad_descent.png**
-> :alt: Complexity of gradient descent is O(nd)
-> :width: 600
+单步梯度下降的时间复杂度仅为 $O(nd)$，其中 $n$ 是样本数（行数），$d$ 是特征数（列数）。
 
-Suppose we run $T$ iterations. The final complexity would then be $O(Tnd)$. Typically, $n$ is much larger than $T$ and $d$. How can we reduce the cost of this algorithm using a technique from Data 100? Do we really need to use $n$ data points? We don't! Instead, we can use stochastic gradient descent.
+![Complexity of gradient descent is O(nd)](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/complexity_grad_descent.png)
 
-We know that our true gradient of $\nabla_{\vec{\theta}} L (\vec{\theta^{(t)}}) = \frac{1}{n}\sum_{i=1}^{n}\nabla_{\vec{\theta}} l(y_i, f_{\vec{\theta}^{(t)}}(X_i))$ has a time complexity of $O(nd)$. Instead of using all $n$ samples to calculate the true gradient of the loss surface, let's use a **probability sample** of our data to **approximate the gradient**! 
+假设我们运行 $T$ 次迭代，最终的时间复杂度就是 $O(Tnd)$。通常情况下，$n$ 远大于 $T$ 和 $d$。我们如何利用 Data 100 中学过的技术来降低该算法的开销呢？我们真的需要使用全部 $n$ 个数据点吗？不需要！相反，我们可以使用随机梯度下降。
 
-Say we sample $b$ records ($s_1, \cdots, s_b$) from our $n$ datapoints. Our new (stochastic) gradient descent function will be: $$\nabla_{\vec{\theta}} L (\vec{\theta}^{(t)}) \approx \frac{1}{\textcolor{red}{b}}\sum_{i=1}^{\textcolor{red}{b}}\nabla_{\vec{\theta}} l(y_{\textcolor{red}{s_i}}, f_{\vec{\theta}^{(t)}}(X_{\textcolor{red}{s_i}}))$$ and will now have a time complexity of $O(bd)$, which is much faster! For more on computational complexity of the normal equation, see the bonus section in the [OLS](https://ds100.org/course-notes/ols/) chapter.
+我们知道真实梯度 $\nabla_{\vec{\theta}} L (\vec{\theta^{(t)}}) = \frac{1}{n}\sum_{i=1}^{n}\nabla_{\vec{\theta}} l(y_i, f_{\vec{\theta}^{(t)}}(X_i))$ 的时间复杂度为 $O(nd)$。与其使用全部 $n$ 个样本来计算损失曲面的真实梯度，不如让我们使用数据的**概率样本（probability sample）**来**近似梯度**！
 
-> **tip — How do we decide our mini-batch size ($b$), or the number of datapoints in our sample?**
+假设我们从 $n$ 个数据点中抽取 $b$ 条记录（$s_1, \cdots, s_b$）。我们新的（随机）梯度下降函数将为：$\nabla_{\vec{\theta}} L (\vec{\theta}^{(t)}) \approx \frac{1}{\textcolor{red}{b}}\sum_{i=1}^{\textcolor{red}{b}}\nabla_{\vec{\theta}} l(y_{\textcolor{red}{s_i}}, f_{\vec{\theta}^{(t)}}(X_{\textcolor{red}{s_i}}))$，现在的时间复杂度降为 $O(bd)$，快得多！有关正规方程计算复杂度的更多内容，请参阅 [OLS](https://ds100.org/course-notes/ols/) 章节的拓展部分。
+
+> **提示 — 我们如何决定小批量大小（$b$），即样本中的数据点数量？**
+> 小批量大小通常**较小**。
 >
-> Mini-batch size is typically **small**. 
+> 原始的随机梯度下降算法使用 $b=1$，即每次*只使用一个样本*来近似梯度。
+> 在选择 $b$ 时，有几个因素需要考虑：
+>   - 更大的 $b$：更好的*梯度估计*、*并行性*以及其他*系统因素*，但随着复杂度的增加，收益也会迅速递减
+>   - 更小的 $b$：速度更快，且*更新更频繁*
 >
-> The original Stochastic Gradient Descent algorithm uses $b=1$ so that *only one sample is used* to approximate the gradient at a time. 
-> When choosing $b$, there are several factors to consider: 
->   - larger $b$: better *gradient estimates*, *parallelism*, and other *systems factors*, but also rapidly diminishing returns with more complexity
->   - smaller $b$: faster and has *more frequent updates*
+> 如何权衡批大小与时间复杂度取决于数据科学家的判断。
 >
-> It is up to data scientists to balance the tradeoff between batch size and time complexity.
+> 随机梯度下降帮助我们仅使用这一小部分数据样本来*估计*损失曲面的真实梯度，从而使我们能够更快地计算梯度。为了抽取数据，我们可以采用两种抽样策略：
 >
-> Stochastic gradient descent helps us *estimate* the true gradient of the loss surface using just that sample of data, and this allows us to compute gradients quicker. To sample data, there are two sampling strategies we can use:
->
-> 1. **Shuffle the data** and select batch size records at a time.
-> 2. Take a **simple random sample** for each gradient computation.
+> 1. **打乱数据**，并按批大小每次依次选取记录。
+> 2. 为每次梯度计算抽取一个**简单随机样本**。
 
+总结我们的两种梯度下降技术：
 
-Summarizing our two gradient descent techniques:
+- **（批量）梯度下降**：GD 基于完整批次（整个数据集）计算**真实**的下降方向，并始终朝着损失的真实最小值下降。虽然准确，但计算代价往往很高。
 
-- **(Batch) Gradient Descent**: GD computes the **true** descent and always descends towards the true minimum of the loss based on a batch (a full dataset). While accurate, it can often be computationally expensive.
+![Example of batch gradient descent being calculated.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/gd.png)
 
-> **image — images/gd.png**
-> :alt: Example of batch gradient descent being calculated.
-> :width: 300
+- **（小批量）随机梯度下降**：SGD 基于小批量（数据集的一个子集）来**近似**真实的梯度下降。它在每次更新时不一定严格朝着真实最小值下降，但通常比批量梯度下降的计算开销更低。之所以称为小批量，是因为我们从完整批次中创建了一个更小的随机样本来运行 SGD。
 
-- **(Mini-batch) Stochastic Gradient Descent**: SGD **approximates** the true gradient descent based off of mini-batch (a subset of a dataset). It may not descend towards the true minimum with each update, but it's often less computationally expensive than batch gradient descent. Note that it is mini-batch, because we create a smaller, randomized sample of the batch to run SGD on it.
+![Example of stochastic gradient descent being calculated.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/sgd.png)
 
-> **image — images/sgd.png**
-> :alt: Example of stochastic gradient descent being calculated.
-> :width: 300
+总结批大小的权衡：
 
+|  | 较小的批大小 | 较大的批大小 |
+| -- | -- | -- |
+| **优点** | 梯度更新更频繁 | 利用硬件加速提升整体系统性能，且梯度更新质量更高 |
+| **缺点** | 梯度估计的波动性更大 | 梯度更新频率较低 |
 
-To summarize the tradeoffs of batch size: 
+典型的做法是设置批大小以确保充分利用硬件资源。
 
-|  | Smaller Batch Size | Larger Batch Size | 
-| -- | -- | -- | 
-| **Pros** | More frequent gradient updates | Leverage hardware acceleration to improve overall system performance and higher quality gradient updates | 
-| **Cons** | More variability in the gradient estimates | Less frequent gradient updates |
+## [拓展] `PyTorch` 中的随机梯度下降
 
-The typical solution is to set batch size to ensure sufficient hardware utilization.
+虽然这部分内容超出了 Data 100 的考试范围，但如果你打算从事数据科学相关职业，它会非常有用！
 
-## [Bonus] Stochastic Gradient Descent in `PyTorch`
+在实践中，计算梯度和实现梯度下降时通常会使用 `PyTorch` 等软件包。你通常会遵循以下三个主要步骤：
 
-While this material is out of scope for Data 100, it is useful if you plan to enter a career in data science!
+1. 抽取一批数据。
+2. 计算损失与梯度。
+3. 不断更新梯度，直到达到对真实梯度的合适估计。
 
-In practice, you will use software packages such as `PyTorch` when computing gradients and implementing gradient descent. You'll often follow three main steps:
+![Code for using pytorch to calculate stochastic gradient descent.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/gradient_descent/images/pytorchsgd.png)
 
-1. Sample a batch of the data.
-2. Compute the loss and the gradient.
-3. Update your gradient until you reach an appropriate estimate of the true gradient.
-
-> **image — images/pytorchsgd.png**
-> :alt: Code for using pytorch to calculate stochastic gradient descent.
-> :width: 500
-
-If you want to learn more, this [Intro to PyTorch tutorial](https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html) is a great resource to get started!
+如果你想了解更多，这篇 [Intro to PyTorch tutorial](https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html) 是很好的入门资源！

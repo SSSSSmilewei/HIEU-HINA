@@ -142,7 +142,7 @@ BERT、GPT 等后续模型改用可学习的位置嵌入（Learnable Positional 
 
 每个 token 经过注意力「收集信息」之后，还要独立地「加工信息」。这一步由逐位置的前馈网络（Feed-Forward Network，FFN）完成：两层线性变换夹一个非线性，中间维度扩到 $4d$ 再压回来：
 
-$$\mathrm{FFN}(x) = W_2\,\sigma(W_1 x + b_1) + b_2,\qquad W_1 \in \mathbb{R}^{d \times 4d},\quad W_2 \in \mathbb{R}^{4d \times d}$$
+$$\mathrm{FFN}(x) = W_2\,\sigma(W_1 x + b_1) + b_2,\qquad W_1 \in \mathbb{R}^{4d \times d},\quad W_2 \in \mathbb{R}^{d \times 4d}$$
 
 FFN 对每个时间步独立施用、权重全程共享，不混合 token 之间的信息——混合是注意力的专职，加工是 FFN 的专职。参数量 $2 \times 4d^2 = 8d^2$，是注意力投影的两倍（见前文账单）。原始论文的非线性用 ReLU，GPT 系改用更平滑的 GELU。
 

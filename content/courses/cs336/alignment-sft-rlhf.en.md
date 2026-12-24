@@ -12,24 +12,16 @@ $$
 \mathcal{L}_{\mathrm{SFT}} = -\frac{1}{|R|}\sum_{t \in R} \log p_\theta\!\left(y_t \mid x,\, y_{<t}\right)
 $$
 
-The on-site Assignment 5 task sft-loss implements exactly this formula: cross-entropy over positions $t \ge P$, averaged over the response length. The toy below makes the mask explicit — the first $P$ positions never enter the loss:
+The on-site Assignment 5 task sft-loss is built on this masked objective: cross-entropy over response positions $t \ge P$, averaged over the response length. The masked calculation proceeds as follows:
 
-```python
-# Masked SFT loss: average cross-entropy over response tokens only
-import math
-
-logits = [[1.0, 0.0], [0.0, 1.0], [2.0, 0.0]]   # T=3 positions, V=2
-targets = [1, 1, 0]                              # target token id at each position
-P = 1                                            # prompt length: position 0 is masked out
-
-loss, n = 0.0, 0
-for t in range(P, len(logits)):                   # loop over response positions only
-    z = logits[t]
-    m = max(z)
-    lse = m + math.log(sum(math.exp(v - m) for v in z))   # stable log-sum-exp
-    loss += lse - z[targets[t]]                            # cross-entropy at position t
-    n += 1
-print(f"masked SFT loss = {loss / n:.4f}")        # average over the response tokens
+```text
+# conceptual steps for prompt-masked SFT cross-entropy
+masked_sft_loss(logits[0..T-1], targets[0..T-1], prompt_len P):
+    total <- 0
+    for t = P .. T-1:                         # skip prompt positions 0..P-1
+        log_Z  <- logsumexp(logits[t])        # stable shift by max(logits[t])
+        total  += log_Z - logits[t][targets[t]]
+    return total / (T - P)                    # average over response tokens only
 ```
 
 Conversations have multiple speakers taking turns, so a chat template must stitch them into one token sequence: the user turn ends with a special marker such as `[/INST]`, and the assistant turn starts at the next token. The template quietly decides two things — where the mask starts, and where the model resumes writing at inference time. Training and deployment must therefore share one template; the special markers must also be registered in the tokenizer as unbreakable single tokens, or the end-of-turn marker gets split into pieces and every mask boundary shifts.

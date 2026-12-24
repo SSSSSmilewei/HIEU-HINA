@@ -4,7 +4,6 @@
 IMPORTANT: alt text must be added to images before this page can be published.
 
 > **note — Learning Outcomes**
->
 > - Dissect Singular Value Decomposition (SVD) and use it to calculate principal components
 > - Develop a deeper understanding of how to interpret Principal Component Analysis (PCA)
 > - See applications of PCA in some real-world contexts
@@ -50,16 +49,14 @@ $\Sigma$ is the **covariance matrix** of $X$. The equation above implies that:
 >
 > Geometrically, we can represent the covariance matrix with a vector, pointing into the direction of the largest *spread* of the data, and whose magnitude equals the *spread* (variance) in this direction.
 >
-> > **image — images/cov_matrix.png**
-> > :width: 400
+> ![cov_matrix.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/cov_matrix.png)
 >
 > - Diagonal elements: variance of data along each dimension.
 > - Off-diagonal elements: covariance of different dimensions.
 
 This tells us that the **principal components** (rows of $W$) are the *eigenvectors* with the *largest eigenvalues* of the covariance matrix $\Sigma$. Thus, principal components represent the **directions of maximum variance** in the data. We can construct the *latent factors*, or the $Z$ matrix, by projecting the centered data $X$ onto the principal component vectors, $W^T$.
 
-> **image — images/slide10.png**
-> :width: 600
+![slide10.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide10.png)
 
 But how do we compute the eigenvectors of $\Sigma$? Let's dive into SVD to answer this question. 
 
@@ -70,7 +67,6 @@ Singular value decomposition (SVD) is an important concept in linear algebra. Si
 We will not dive deep into the theory and details of SVD. Instead, we will only cover what is needed for a data science interpretation. If you'd like more information, check out [EECS 16B Note 14](https://inst.eecs.berkeley.edu/~ee16b/sp23/notes/sp23/note14.pdf) and [EECS 16B Note 15](https://inst.eecs.berkeley.edu/~ee16b/sp23/notes/sp23/note15.pdf).
 
 > **Tip**
->
 > ### [Linear Algebra Review] Orthonormality
 >
 > Orthonormal is a combination of two words: orthogonal and normal.
@@ -79,8 +75,8 @@ We will not dive deep into the theory and details of SVD. Instead, we will only 
 >
 > 1. The columns are all orthogonal to each other (all pairs of columns have a dot product of zero)
 > 2. All columns are unit vectors (the length of each column vector is 1)
-> > **image — images/orthonormal.png**
-> > :width: 400
+>
+> ![orthonormal.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/orthonormal.png)
 >
 > Orthonormal matrices have a few important properties:
 >
@@ -88,15 +84,13 @@ We will not dive deep into the theory and details of SVD. Instead, we will only 
 > - **Rotation of coordinates**: The linear transformation represented by an orthonormal matrix is often a rotation (and less often a reflection). We can imagine columns of the matrix as where the unit vectors of the original space will land.
 
 > **Tip**
->
 > ### [Linear Algebra Review] Diagonal Matrices
 >
 > **Diagonal matrices** are square matrices with non-zero values on the diagonal axis and zeros everywhere else.
 >
 > Right-multiplied diagonal matrices scale each column up or down by a constant factor. Geometrically, this transformation can be viewed as scaling the coordinate system.
 >
-> > **image — images/diag_matrix.png**
-> > :width: 600
+> ![diag_matrix.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/diag_matrix.png)
 
 Singular value decomposition (SVD) describes a matrix $X$'s decomposition into three matrices:
 $$ X = U S V^T $$
@@ -113,21 +107,26 @@ Let's break down each of these terms one by one.
 - $UU^T = I_n$ and $U^TU = I_d$.
 - We can think of $U$ as a rotation.
 
-> **image — images/u.png**
-> :width: 600
+![u.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/u.png)
 
 - Here is a proof that $U$ consists of the eigenvectors of $XX^T$:
-\begin{align}
+
+$$
+\begin{aligned}
 XX^T &= USV^T (USV^T)^T \\
 &= USV^T V S^T U^T \\
 &= USS^T U^T
-\end{align}
+\end{aligned}
+$$
 
 - Now right multiply by $U$:
-\begin{align}
+
+$$
+\begin{aligned}
 XX^T U &= US S^T U^T U \\
 &= US S^T
-\end{align}
+\end{aligned}
+$$
 
 ### $S$
 
@@ -137,8 +136,7 @@ XX^T U &= US S^T U^T U \\
 - Diagonal values (**singular values** $s_1, s_2, ... s_r$), are **non-negative** ordered from largest to smallest: $s_1 \ge s_2 \ge ... \ge s_r > 0$.
 - We can think of $S$ as a scaling operation.
 
-> **image — images/s.png**
-> :width: 400
+![s.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/s.png)
 
 ### $V^T$
 
@@ -148,37 +146,42 @@ XX^T U &= US S^T U^T U \\
 - $VV^T = V^TV = I_d$
 - We can think of $V$ as a rotation.
 
-> **image — images/v.png**
-> :width: 300
+![v.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/v.png)
 
 - Just like before, here is a proof that $V$ consists of the eigenvectors of $X^TX$:
-\begin{align}
+
+$$
+\begin{aligned}
 X^TX &= (USV^T)^T USV^T \\
 &= V S^T U^T USV^T \\
 &= VS^TS V^T
-\end{align}
+\end{aligned}
+$$
 
 - Now right multiply by $V$:
-\begin{align}
+
+$$
+\begin{aligned}
 X^TX V &= VS^T S V^T V \\
 &= VS^T S
-\end{align}
+\end{aligned}
+$$
 
 > **tip — SVD: Geometric Perspective**
->
-> > **image — images/svd.png**
-> > :width: 400
+> ![svd.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/svd.png)
 >
 > We’ve seen that $U$ and $V$ represent rotations, and $S$ represents scaling. Therefore, SVD says that any matrix can be decomposed into a rotation, then a scaling, and another rotation.
-> > **image — images/svd_geo.png**
-> > :width: 600
+>
+> ![svd_geo.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/svd_geo.png)
 
 ### SVD in `NumPy`
 
 For this demo, we'll work with a rectangular dataset containing $n=100$ rows and $d=4$ columns.
 
-`> **dropdown — Click to see the code**
-> :open: false
+<details>
+<summary>Click to see the code</summary>
+
+```
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -193,7 +196,8 @@ sns.set()
 rectangle = pd.read_csv("data/rectangle_data.csv")
 rectangle.head(5)
 ```
-````
+
+</details>
 
 ```python
 import pandas as pd
@@ -352,42 +356,41 @@ $$ X = U S V^T $$
 Because $X$ is centered, the covariance matrix of $X$, $\Sigma$, is equal to $\frac{1}{n}X^T X$. Rearranging this equation, we get
 
 $$
-\begin{align}
+\begin{aligned}
 \Sigma &= \frac{1}{n}X^T X \\
  &= \frac{1}{n}(U S V^T)^T U S V^T \\
  &= \frac{1}{n}V S^T U^T U S V^T & \text{U is orthonormal, so $U^T U = I$} \\
  &= \frac{1}{n}V S^2 V^T
-\end{align}
+\end{aligned}
 $$
 
 Multiplying both sides by $V$, we get
 
 $$
-\begin{align}
+\begin{aligned}
 \Sigma V &= \frac{1}{n}VS^2 V^T V \\
 &= \frac{1}{n}V S^2
-\end{align}
+\end{aligned}
 $$
 
 This shows that the columns of $V$ are the **eigenvectors** of the covariance matrix $\Sigma$ and, therefore, the principal components. Additionally, the **squared singular values $S^2$** (divided by $n$) are the **eigenvalues** of $\Sigma$.
 
-<!-- <center><img src="images/slide15.png" alt='slide15' width='500'></center> -->
+<!-- <center><img src="https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide15.png" alt='slide15' width='500'></center> -->
 
 We've now shown that the **first $k$** columns of $V$ (equivalently, the first $k$ rows of $V^{T}$) are the **first k principal components** of $X$. We can use them to construct the **latent vector representation** of $X$, $Z$, by projecting $X$ onto the principal components.
 
 <!-- TODO if we have time: add lin alg review for projection  -->
 
-> **image — images/Z.png**
-> :width: 400
+![Z.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/Z.png)
 
 We also have a second way of computing $Z$ as follows:
 
 $$
-\begin{align}
+\begin{aligned}
 Z &= X V \\
  &= USV^T V \\
  &= U S
-\end{align}
+\end{aligned}
 $$
 
 $$Z = XV = US$$
@@ -403,7 +406,6 @@ $$ Z V^T = XV V^T = USV^T = X$$
 If we **choose a k** that is **less than the rank** of X then **we will only recover X approximately**. Note that to recover the original (uncentered) $X$ matrix, we would also need to add back the mean.
 
 > **tip — Terminology**
->
 > **Note**: The notation used for PCA this semester differs from previous semesters a bit. Please pay careful attention to the terminology presented in this note.
 >
 > To summarize the terminology and concepts we've covered so far:
@@ -415,8 +417,7 @@ If we **choose a k** that is **less than the rank** of X then **we will only rec
 
 ### PCA Visualization
 
-> **image — images/rotate_center_plot.png**
-> :width: 700
+![rotate_center_plot.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/rotate_center_plot.png)
 
 As we discussed above, when conducting PCA, we first **center the data matrix** $X$ and then rotate it such that the direction with the most variation (i.e., the direction that is most spread out) aligns with the x-axis. 
 
@@ -489,8 +490,7 @@ If the first two singular values are large and all others are small, then *two d
 
 PCA plots help us assess similarities between our data points and if there are any clusters in our dataset. Here is one example:
 
-> **image — images/pca_plot.png**
-> :width: 500
+![pca_plot.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/pca_plot.png)
 
 ### Scree Plots
 
@@ -505,11 +505,9 @@ Then the variance ratio, or the proportion of fraction of total variance represe
 
 $$\text{Variance Ratio of Principal Component j} = \frac{\frac{{s_j}^2}{N}}{\sum_{i=1}^{k} \frac{{s_i}^2}{N}} = \frac{{s_j}^2}{\sum_{i=1}^{k} {s_i}^2}$$
 
-
 In other words, the variance ratio is a principal component's singular value squared divided by the sum of all singular values squared. Scree plots can help us visually determine the number of dimensions needed to describe the data reasonably. The singular values that fall in the region of the plot after a large drop-off correspond to principal components that are **not** needed to describe the data since they explain a relatively low proportion of the total variance of the data. This point where adding more principal components results in diminishing returns is called the "elbow” and is the point just before the line flattens out. Using this "elbow method", we can see that the elbow is at the second principal component, so **two dimensions are enough** to describe most of what distinguishes one observation from another. If this was not the case, then a PCA scatter plot is omitting lots of information.
 
-> **image — images/scree_plot.png**
-> :width: 500
+![scree_plot.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/scree_plot.png)
 
 Interpreting this graph, first principal component explains 80% of the total variance in the data.
 
@@ -519,8 +517,7 @@ Biplots superimpose the **directions** onto the plot of PC1 vs. PC2, where vecto
 
 Through biplots, we can interpret how features correlate with the principal components shown: positively, negatively, or not much at all.
 
-> **image — images/slide17_2.png**
-> :width: 500
+![slide17_2.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide17_2.png)
 
 The directions of the arrow are ($v_1$, $v_2$), where $v_1$ and $v_2$ are how that specific feature column contributes to PC1 and PC2, respectively. $v_1$ and $v_2$ are elements of the first and second columns of $V$, respectively (i.e., the first two rows of $V^T$).
 
@@ -536,24 +533,8 @@ Let's examine how the House of Representatives (of the 116th Congress, 1st sessi
 
 Specifically, we’ll look at the records of Roll call votes. From the U.S. Senate ([link](https://www.senate.gov/reference/Index/Votes.htm)): roll call votes occur when a representative or senator votes "yea" or "nay" so that the names of members voting on each side are recorded. A voice vote is a vote in which those in favor or against a measure say "yea" or "nay," respectively, without the names or tallies of members voting on each side being recorded.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-import numpy as np
-import yaml
-from datetime import datetime
-import plotly.express as px
-import plotly.graph_objects as go
-
-
-votes = pd.read_csv("data/votes.csv")
-votes = votes.astype({"roll call": str})
-votes.head()
-```
-
-````
+<details>
+<summary>Click to see the code</summary>
 
 ```python
 import pandas as pd
@@ -565,6 +546,22 @@ from datetime import datetime
 import plotly.express as px
 import plotly.graph_objects as go
 
+votes = pd.read_csv("data/votes.csv")
+votes = votes.astype({"roll call": str})
+votes.head()
+```
+
+</details>
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+import yaml
+from datetime import datetime
+import plotly.express as px
+import plotly.graph_objects as go
 
 votes = pd.read_csv("data/votes.csv")
 votes = votes.astype({"roll call": str})
@@ -582,11 +579,12 @@ votes.head()
 
 Suppose we pivot this table to group each legislator and their voting pattern across every (roll call) vote in this month. We mark 1 if the legislator voted Yes ("yea"), and 0 otherwise ("No", "nay", no vote, speaker, etc.).
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 def was_yes(s):
     return 1 if s.iloc[0] == "Yes" else 0
-
 
 vote_pivot = votes.pivot_table(
     index="member", columns="roll call", values="vote", aggfunc=was_yes, fill_value=0
@@ -595,12 +593,11 @@ print(vote_pivot.shape)
 vote_pivot.head()
 ```
 
-````
+</details>
 
 ```python
 def was_yes(s):
     return 1 if s.iloc[0] == "Yes" else 0
-
 
 vote_pivot = votes.pivot_table(
     index="member", columns="roll call", values="vote", aggfunc=was_yes, fill_value=0
@@ -666,14 +663,14 @@ Baesd on the plot above, it looks like there are two clusters of datapoints. Wha
 
 By incorporating member information ([source](https://github.com/unitedstates/congress-legislators)), we can augment our graph with biographic data like each member's party and gender. 
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
-legislators_data = yaml.safe_load(open("data/legislators-2019.yaml"))
+<details>
+<summary>Click to see the code</summary>
 
+```python
+legislators_data = yaml.safe_load(open("data/legislators-2019.yaml"))
 
 def to_date(s):
     return datetime.strptime(s, "%Y-%m-%d")
-
 
 legs = pd.DataFrame(
     columns=[
@@ -718,15 +715,13 @@ px.scatter_3d(vote_2d, x='z1_jittered', y='z2_jittered', z='z3_jittered', color=
            hover_data=['first', 'last', 'state', 'party', 'gender', 'age'])
 ```
 
-````
+</details>
 
 ```python
 legislators_data = yaml.safe_load(open("data/legislators-2019.yaml"))
 
-
 def to_date(s):
     return datetime.strptime(s, "%Y-%m-%d")
-
 
 legs = pd.DataFrame(
     columns=[
@@ -778,7 +773,6 @@ Using SVD and PCA, we can clearly see a separation between the red dots (Republi
 Not everyone voted all the time. Let's examine the frequency of voting.
 First, let's recompute the pivot table where we only consider Yes/No votes, and ignore records with "No Vote" or other entries.
 
-
 vote_2d["num votes"] = votes[votes["vote"].isin(["Yes", "No"])].groupby("member").size()
 vote_2d.dropna(inplace=True)
 vote_2d.head()
@@ -787,8 +781,9 @@ vote_2d.head()
 ### Exploring the Principal Components
 We can also look at $V^T$ directly to try to gain insight into why each component is as it is.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+````{dropdown} Click to see the code
+:open: false
+```python
 fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
 # extract the trace from the figure
 fig_eig.show()
@@ -804,8 +799,9 @@ fig_eig.show()
 
 We have the party affiliation labels so we can see if this eigenvector aligns with one of the parties.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+````{dropdown} Click to see the code
+:open: false
+```python
 party_line_votes = (
     vote_pivot_centered.join(legs.set_index("leg_id")["party"])
     .groupby("party")
@@ -841,8 +837,10 @@ fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
 
 ### Biplot
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+<details>
+<summary>Click to see the code</summary>
+
+```python
 loadings = pd.DataFrame(
     {"pc1": np.sqrt(s[0]) * vt[0, :], "pc2": np.sqrt(s[1]) * vt[1, :]},
     index=vote_pivot_centered.columns,
@@ -873,7 +871,7 @@ for (call, pc1, pc2) in loadings.head(20).itertuples():
 fig
 ```
 
-````
+</details>
 
 ```python
 loadings = pd.DataFrame(
@@ -932,154 +930,12 @@ In machine learning, PCA is often used as a preprocessing step prior to training
 
 Let's explore how PCA is useful for building an image classification model based on the Fashion-MNIST dataset, a dataset containing images of articles of clothing; these images are gray scale with a size of 28 by 28 pixels. The copyright for Fashion-MNIST is held by [Zalando SE](https://github.com/zalandoresearch/fashion-mnist). Fashion-MNIST is licensed under the [MIT license](https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE).
 
-> **image — images/mnist.png**
-> :width: 550
+![mnist.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/mnist.png)
 
 First, we'll load in the data. 
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
-import requests
-from pathlib import Path
-import time
-import gzip
-import os
-import numpy as np
-import plotly.express as px
-
-def fetch_and_cache(data_url, file, data_dir="data", force=False):
-    """
-    Download and cache a url and return the file object.
-
-    data_url: the web address to download
-    file: the file in which to save the results.
-    data_dir: (default="data") the location to save the data
-    force: if true the file is always re-downloaded
-
-    return: The pathlib.Path object representing the file.
-    """
-
-    data_dir = Path(data_dir)
-    data_dir.mkdir(exist_ok=True)
-    file_path = data_dir / Path(file)
-    # If the file already exists and we want to force a download then
-    # delete the file first so that the creation date is correct.
-    if force and file_path.exists():
-        file_path.unlink()
-    if force or not file_path.exists():
-        print("Downloading...", end=" ")
-        resp = requests.get(data_url)
-        with file_path.open("wb") as f:
-            f.write(resp.content)
-        print("Done!")
-        last_modified_time = time.ctime(file_path.stat().st_mtime)
-    else:
-        last_modified_time = time.ctime(file_path.stat().st_mtime)
-        print("Using cached version that was downloaded (UTC):", last_modified_time)
-    return file_path
-
-
-def head(filename, lines=5):
-    """
-    Returns the first few lines of a file.
-
-    filename: the name of the file to open
-    lines: the number of lines to include
-
-    return: A list of the first few lines from the file.
-    """
-    from itertools import islice
-
-    with open(filename, "r") as f:
-        return list(islice(f, lines))
-
-
-def load_data():
-    """
-    Loads the Fashion-MNIST dataset.
-
-    This is a dataset of 60,000 28x28 grayscale images of 10 fashion categories,
-    along with a test set of 10,000 images. This dataset can be used as
-    a drop-in replacement for MNIST.
-
-    The classes are:
-
-    | Label | Description |
-    |:-----:|-------------|
-    |   0   | T-shirt/top |
-    |   1   | Trouser     |
-    |   2   | Pullover    |
-    |   3   | Dress       |
-    |   4   | Coat        |
-    |   5   | Sandal      |
-    |   6   | Shirt       |
-    |   7   | Sneaker     |
-    |   8   | Bag         |
-    |   9   | Ankle boot  |
-
-    Returns:
-      Tuple of NumPy arrays: `(x_train, y_train), (x_test, y_test)`.
-
-    **x_train**: uint8 NumPy array of grayscale image data with shapes
-      `(60000, 28, 28)`, containing the training data.
-
-    **y_train**: uint8 NumPy array of labels (integers in range 0-9)
-      with shape `(60000,)` for the training data.
-
-    **x_test**: uint8 NumPy array of grayscale image data with shapes
-      (10000, 28, 28), containing the test data.
-
-    **y_test**: uint8 NumPy array of labels (integers in range 0-9)
-      with shape `(10000,)` for the test data.
-
-    Example:
-
-    (x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
-    assert x_train.shape == (60000, 28, 28)
-    assert x_test.shape == (10000, 28, 28)
-    assert y_train.shape == (60000,)
-    assert y_test.shape == (10000,)
-
-    License:
-      The copyright for Fashion-MNIST is held by Zalando SE.
-      Fashion-MNIST is licensed under the [MIT license](
-      https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE).
-
-    """
-    dirname = os.path.join("datasets", "fashion-mnist")
-    base = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/"
-    files = [
-        "train-labels-idx1-ubyte.gz",
-        "train-images-idx3-ubyte.gz",
-        "t10k-labels-idx1-ubyte.gz",
-        "t10k-images-idx3-ubyte.gz",
-    ]
-
-    paths = []
-    for fname in files:
-        paths.append(fetch_and_cache(base + fname, fname))
-        # paths.append(get_file(fname, origin=base + fname, cache_subdir=dirname))
-
-    with gzip.open(paths[0], "rb") as lbpath:
-        y_train = np.frombuffer(lbpath.read(), np.uint8, offset=8)
-
-    with gzip.open(paths[1], "rb") as imgpath:
-        x_train = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
-            len(y_train), 28, 28
-        )
-
-    with gzip.open(paths[2], "rb") as lbpath:
-        y_test = np.frombuffer(lbpath.read(), np.uint8, offset=8)
-
-    with gzip.open(paths[3], "rb") as imgpath:
-        x_test = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
-            len(y_test), 28, 28
-        )
-
-    return (x_train, y_train), (x_test, y_test)
-```
-
-````
+<details>
+<summary>Click to see the code</summary>
 
 ```python
 import requests
@@ -1121,7 +977,6 @@ def fetch_and_cache(data_url, file, data_dir="data", force=False):
         print("Using cached version that was downloaded (UTC):", last_modified_time)
     return file_path
 
-
 def head(filename, lines=5):
     """
     Returns the first few lines of a file.
@@ -1135,7 +990,6 @@ def head(filename, lines=5):
 
     with open(filename, "r") as f:
         return list(islice(f, lines))
-
 
 def load_data():
     """
@@ -1222,8 +1076,151 @@ def load_data():
     return (x_train, y_train), (x_test, y_test)
 ```
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
+</details>
+
+```python
+import requests
+from pathlib import Path
+import time
+import gzip
+import os
+import numpy as np
+import plotly.express as px
+
+def fetch_and_cache(data_url, file, data_dir="data", force=False):
+    """
+    Download and cache a url and return the file object.
+
+    data_url: the web address to download
+    file: the file in which to save the results.
+    data_dir: (default="data") the location to save the data
+    force: if true the file is always re-downloaded
+
+    return: The pathlib.Path object representing the file.
+    """
+
+    data_dir = Path(data_dir)
+    data_dir.mkdir(exist_ok=True)
+    file_path = data_dir / Path(file)
+    # If the file already exists and we want to force a download then
+    # delete the file first so that the creation date is correct.
+    if force and file_path.exists():
+        file_path.unlink()
+    if force or not file_path.exists():
+        print("Downloading...", end=" ")
+        resp = requests.get(data_url)
+        with file_path.open("wb") as f:
+            f.write(resp.content)
+        print("Done!")
+        last_modified_time = time.ctime(file_path.stat().st_mtime)
+    else:
+        last_modified_time = time.ctime(file_path.stat().st_mtime)
+        print("Using cached version that was downloaded (UTC):", last_modified_time)
+    return file_path
+
+def head(filename, lines=5):
+    """
+    Returns the first few lines of a file.
+
+    filename: the name of the file to open
+    lines: the number of lines to include
+
+    return: A list of the first few lines from the file.
+    """
+    from itertools import islice
+
+    with open(filename, "r") as f:
+        return list(islice(f, lines))
+
+def load_data():
+    """
+    Loads the Fashion-MNIST dataset.
+
+    This is a dataset of 60,000 28x28 grayscale images of 10 fashion categories,
+    along with a test set of 10,000 images. This dataset can be used as
+    a drop-in replacement for MNIST.
+
+    The classes are:
+
+    | Label | Description |
+    |:-----:|-------------|
+    |   0   | T-shirt/top |
+    |   1   | Trouser     |
+    |   2   | Pullover    |
+    |   3   | Dress       |
+    |   4   | Coat        |
+    |   5   | Sandal      |
+    |   6   | Shirt       |
+    |   7   | Sneaker     |
+    |   8   | Bag         |
+    |   9   | Ankle boot  |
+
+    Returns:
+      Tuple of NumPy arrays: `(x_train, y_train), (x_test, y_test)`.
+
+    **x_train**: uint8 NumPy array of grayscale image data with shapes
+      `(60000, 28, 28)`, containing the training data.
+
+    **y_train**: uint8 NumPy array of labels (integers in range 0-9)
+      with shape `(60000,)` for the training data.
+
+    **x_test**: uint8 NumPy array of grayscale image data with shapes
+      (10000, 28, 28), containing the test data.
+
+    **y_test**: uint8 NumPy array of labels (integers in range 0-9)
+      with shape `(10000,)` for the test data.
+
+    Example:
+
+    (x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
+    assert x_train.shape == (60000, 28, 28)
+    assert x_test.shape == (10000, 28, 28)
+    assert y_train.shape == (60000,)
+    assert y_test.shape == (10000,)
+
+    License:
+      The copyright for Fashion-MNIST is held by Zalando SE.
+      Fashion-MNIST is licensed under the [MIT license](
+      https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE).
+
+    """
+    dirname = os.path.join("datasets", "fashion-mnist")
+    base = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/"
+    files = [
+        "train-labels-idx1-ubyte.gz",
+        "train-images-idx3-ubyte.gz",
+        "t10k-labels-idx1-ubyte.gz",
+        "t10k-images-idx3-ubyte.gz",
+    ]
+
+    paths = []
+    for fname in files:
+        paths.append(fetch_and_cache(base + fname, fname))
+        # paths.append(get_file(fname, origin=base + fname, cache_subdir=dirname))
+
+    with gzip.open(paths[0], "rb") as lbpath:
+        y_train = np.frombuffer(lbpath.read(), np.uint8, offset=8)
+
+    with gzip.open(paths[1], "rb") as imgpath:
+        x_train = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
+            len(y_train), 28, 28
+        )
+
+    with gzip.open(paths[2], "rb") as lbpath:
+        y_test = np.frombuffer(lbpath.read(), np.uint8, offset=8)
+
+    with gzip.open(paths[3], "rb") as imgpath:
+        x_test = np.frombuffer(imgpath.read(), np.uint8, offset=16).reshape(
+            len(y_test), 28, 28
+        )
+
+    return (x_train, y_train), (x_test, y_test)
+```
+
+<details>
+<summary>Click to see the code</summary>
+
+```python
 class_names = [
     "T-shirt/top",
     "Trouser",
@@ -1306,30 +1303,8 @@ Test images (10000, 28, 28)
 
 Let's see what some of the images contained in this dataset look like.
 
-`> **dropdown — Click to see the code**
-> :open: falsepython
-def show_images(images, ncols=5, max_images=30):
-    # conver the subset of images into a n,28,28 matrix for facet visualization
-    img_mat = np.array(images.head(max_images)["images"].to_list())
-    fig = px.imshow(
-        img_mat,
-        color_continuous_scale="gray",
-        facet_col=0,
-        facet_col_wrap=ncols,
-        height=220 * int(np.ceil(len(images) / ncols)),
-    )
-    fig.update_layout(coloraxis_showscale=False)
-    # Extract the facet number and convert it back to the class label.
-    fig.for_each_annotation(
-        lambda a: a.update(text=images.iloc[int(a.text.split("=")[-1])]["class"])
-    )
-    return fig
-
-
-fig = show_images(images.groupby("class", as_index=False).sample(2), ncols=6)
-fig.show()
-```
-````
+<details>
+<summary>Click to see the code</summary>
 
 ```python
 def show_images(images, ncols=5, max_images=30):
@@ -1349,6 +1324,29 @@ def show_images(images, ncols=5, max_images=30):
     )
     return fig
 
+fig = show_images(images.groupby("class", as_index=False).sample(2), ncols=6)
+fig.show()
+```
+
+</details>
+
+```python
+def show_images(images, ncols=5, max_images=30):
+    # conver the subset of images into a n,28,28 matrix for facet visualization
+    img_mat = np.array(images.head(max_images)["images"].to_list())
+    fig = px.imshow(
+        img_mat,
+        color_continuous_scale="gray",
+        facet_col=0,
+        facet_col_wrap=ncols,
+        height=220 * int(np.ceil(len(images) / ncols)),
+    )
+    fig.update_layout(coloraxis_showscale=False)
+    # Extract the facet number and convert it back to the class label.
+    fig.for_each_annotation(
+        lambda a: a.update(text=images.iloc[int(a.text.split("=")[-1])]["class"])
+    )
+    return fig
 
 fig = show_images(images.groupby("class", as_index=False).sample(2), ncols=6)
 fig.show()
@@ -1460,8 +1458,7 @@ As we saw in the demos, we often perform PCA during the Exploratory Data Analysi
 1. Reduces dimensionality, allowing us to speed up training and reduce the number of features, etc.
 2. Avoids multicollinearity in the new features created (i.e. the principal components)
 
-> **image — images/slide21.png**
-> :width: 800
+![slide21.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/slide21.png)
 
 ## [BONUS] Applications of PCA in Biology
 
@@ -1476,20 +1473,17 @@ PCA is commonly used in biomedical contexts, which have many named variables! It
 
 Suppose we know the child mortality rate of a given country. Linear regression tries to predict the fertility rate from the mortality rate; for example, if the mortality is 6, we might guess the fertility is near 4. The regression line tells us the “best” prediction of fertility given all possible mortality values by minimizing the root mean squared error. See the vertical red lines (note that only some are shown).
 
-> **image — images/lin_reg.png**
-> :width: 400
+![lin_reg.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/lin_reg.png)
 
 We can also perform a regression in the reverse direction. That is, given fertility, we try to predict mortality. In this case, we get a different regression line that minimizes the root mean squared length of the horizontal lines.
 
-> **image — images/lin_reg_reverse.png**
-> :width: 400
+![lin_reg_reverse.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/lin_reg_reverse.png)
 
 ### SVD: Minimizing Perpendicular Error
 
 The rank-1 approximation is close but not the same as the mortality regression line. Instead of minimizing _horizontal_ or _vertical_ error, our rank-1 approximation minimizes the error _perpendicular_ to the subspace onto which we’re projecting. That is, SVD finds the line such that if we project our data onto that line, the error between the projection and our original data is minimized. The similarity of the rank-1 approximation and the fertility was just a coincidence. Looking at adiposity and bicep size from our body measurements dataset, we see the 1D subspace onto which we are projecting is between the two regression lines.
 
-> **image — images/rank1.png**
-> :width: 400
+![rank1.png](https://raw.githubusercontent.com/DS-100/course-notes/main/content/_pca_2/images/rank1.png)
 
 ### Beyond 1D and 2D
 Even in higher dimensions, the idea behind principal components is the same! Suppose we have 30-dimensional data and decide to use the first 5 principal components. Our procedure minimizes the error between the original 30-dimensional data and the projection of that 30-dimensional data onto the “best” 5-dimensional subspace. See [CS 189 Note 10](https://eecs189.org/docs/notes/n10.pdf) for more details.
@@ -1531,3 +1525,6 @@ V^T \frac{1}{n} \tilde{X}^T \tilde{X} V &= V^T V \left( \frac{1}{n} S \right) = 
 $$
 
 The last line defines the $j$-th component score.
+
+</details>
+

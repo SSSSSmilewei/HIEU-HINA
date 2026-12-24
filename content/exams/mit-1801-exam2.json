@@ -20,12 +20,12 @@
           "type": "choice",
           "prompt": "二阶可导函数 $f(x)$ 在 $x = a$ 处的**二次近似**的一般表达式是？",
           "choices": [
-            "$f(a) + f'(a)(x - a) + \\dfrac{f''(a)}{2}(x - a)^2$",
-            "$f(a) + f'(a)(x - a) + f''(a)(x - a)^2$",
             "$f(a) + f'(a)(x - a) + \\dfrac{f'(a)}{2}(x - a)^2$",
-            "$f(a) + f''(a)(x - a)^2$"
+            "$f(a) + f''(a)(x - a)^2$",
+            "$f(a) + f'(a)(x - a) + \\dfrac{f''(a)}{2}(x - a)^2$",
+            "$f(a) + f'(a)(x - a) + f''(a)(x - a)^2$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 3,
           "explain": "线性近似再加一个二次项，系数是 $\\dfrac{f''(a)}{2}$。"
         },
@@ -105,12 +105,12 @@
           "type": "choice",
           "prompt": "$f(x)$ 在哪个区间上递减？",
           "choices": [
+            "$(0, 1)$",
             "$(-1, 1)$",
-            "$(-\\infty, -1)$",
             "$(1, \\infty)$",
-            "$(0, 1)$"
+            "$(-\\infty, -1)$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 2,
           "explain": "$x \\in (-1, 1)$（除 0 外）时 $f' = 1 - x^{-2/3} < 0$。"
         },
@@ -120,9 +120,9 @@
           "prompt": "图像在 $x = 0$ 处的切线是什么样的？",
           "choices": [
             "竖直的（斜率趋于无穷）",
+            "没有切线",
             "水平的（斜率为 0）",
-            "斜率为 1 的直线",
-            "没有切线"
+            "斜率为 1 的直线"
           ],
           "answer": 0,
           "points": 2,
@@ -139,12 +139,12 @@
           "type": "choice",
           "prompt": "最省金属时，圆柱的高 $h$ 和半径 $r$ 满足什么关系？",
           "choices": [
-            "$h = r$",
             "$h = 2r$",
-            "$h = \\dfrac{2}{3}r$",
-            "$h = 3r$"
+            "$h = r$",
+            "$h = 3r$",
+            "$h = \\dfrac{2}{3}r$"
           ],
-          "answer": 0,
+          "answer": 1,
           "points": 3,
           "explain": "把 $h = \\dfrac{V - \\frac23\\pi r^3}{\\pi r^2}$ 代入 $SA = 3\\pi r^2 + 2\\pi rh$，求导得 $V = \\frac53\\pi r^3$，代回得 $h = r$。"
         },
@@ -153,12 +153,12 @@
           "type": "choice",
           "prompt": "这时半径 $r$ 等于多少？",
           "choices": [
-            "$\\sqrt[3]{\\dfrac{3V}{5\\pi}}$",
-            "$\\sqrt[3]{\\dfrac{3V}{2\\pi}}$",
             "$\\sqrt[3]{\\dfrac{V}{\\pi}}$",
+            "$\\sqrt[3]{\\dfrac{3V}{2\\pi}}$",
+            "$\\sqrt[3]{\\dfrac{3V}{5\\pi}}$",
             "$\\sqrt[3]{\\dfrac{5V}{3\\pi}}$"
           ],
-          "answer": 0,
+          "answer": 2,
           "points": 3,
           "explain": "$V = \\frac53\\pi r^3 \\Rightarrow r = \\sqrt[3]{\\dfrac{3V}{5\\pi}}$；和 $h = 0$ 的边界比较表面积，确认这是最小值。"
         }
@@ -184,12 +184,12 @@
           "type": "choice",
           "prompt": "下一步为什么会失败？",
           "choices": [
-            "$f'(x_2) = 0$，切线是水平的，和 $x$ 轴不相交",
+            "牛顿法对这个函数永远不收敛",
             "$f(x_2) = 0$，已经找到了零点",
             "$x_2$ 太大，超出计算范围",
-            "牛顿法对这个函数永远不收敛"
+            "$f'(x_2) = 0$，切线是水平的，和 $x$ 轴不相交"
           ],
-          "answer": 0,
+          "answer": 3,
           "points": 3,
           "explain": "$f'(1) = 3 - 3 = 0$：图像在 $x = 1$ 处的切线水平，牛顿法无法继续。"
         }

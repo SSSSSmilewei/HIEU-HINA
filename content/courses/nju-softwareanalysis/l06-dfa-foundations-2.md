@@ -179,23 +179,23 @@ MOP 侧（看 n4 的入口）：到达 n4 的路径恰好两条——$n1 \to n2 
 伪代码（前向 may 分析版本，合并算子记 $\sqcup$）：
 
 ```text
-算法 Worklist(CFG, 格 L, 传递函数族 F, 边界条件):
-    初始化:
-        对每个结点 n:
-            IN[n] = ⊥                       // may 分析的迭代起点
+Algorithm Worklist(CFG, lattice L, transfer functions F, boundary):
+    Init:
+        for each node n:
+            IN[n] = ⊥                           // starting point for may analysis
             OUT[n] = f_n(⊥)
-        边界结点按分析要求固定   // 如 RD: OUT[entry] = ∅
-        WL = {entry}                       // 待处理队列, 也可放全部结点
-    主循环:
-        while WL 非空:
-            n = WL 出队一个结点
-            newIN = ⊔_{p ∈ pred(n)} OUT[p]     // 合并前驱输出
-            newOUT = f_n(newIN)                 // 过本结点传递函数
+        fix boundary nodes per analysis         // e.g., RD: OUT[entry] = ∅
+        WL = {entry}                            // worklist (may also hold all nodes)
+    Main loop:
+        while WL is not empty:
+            n = dequeue a node from WL
+            newIN = ⊔_{p ∈ pred(n)} OUT[p]      // merge predecessor outputs
+            newOUT = f_n(newIN)                 // apply transfer function of n
             IN[n] = newIN
-            if newOUT ≠ OUT[n]:                // 只有输出变化才扩散
+            if newOUT ≠ OUT[n]:                 // propagate only when OUT changes
                 OUT[n] = newOUT
-                把 succ(n) 中所有结点入队
-    结束: 所有 IN/OUT 即为最小不动点
+                enqueue all nodes in succ(n)
+    Done: all IN/OUT form the least fixed point
 ```
 
 三个工程细节：

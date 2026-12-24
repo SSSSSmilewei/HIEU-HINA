@@ -79,7 +79,7 @@ Why can the context-sensitive version (1 call site) separate them? The key lies 
 In dynamic execution, the context in which a method is invoked is the complete call stack. Static analysis cannot precisely simulate every stack, but it can abstract it. The oldest and most well-known scheme is **call-site sensitivity** (also called call-string sensitivity or k-CFA): a method's context is a sequence of call sites—the call that enters the method, the call site one level up, one more level up... i.e., an abstraction of the dynamic call stack. When entering the callee method, append the current call site to the caller's context:
 
 $$
-c^{t} = Select(c, l, c'\colon o_i) = [l', \ldots, l'', l] \qquad \text{其中 } c = [l', \ldots, l'']
+c^{t} = Select(c, l, c'\colon o_i) = [l', \ldots, l'', l] \qquad \text{where } c = [l', \ldots, l'']
 $$
 
 Reading: the caller context is $c$, the call occurs at call site $l$, and the callee method's context $c^t$ is $c$ with $l$ appended. For example: line 3 in `main` calls `foo`, and line 9 in `foo` calls `bar`; then the context of `foo` is $[3]$, and the context of `bar` is $[3, 9]$. $Select$ is the only new function in this lecture: its three parameters are **caller context, call site, and receiver object (together with its heap context)**, and it outputs the callee method's context—as will be seen in Lecture 12, changing the definition of `Select` yields a whole family of context variants, while not a single line of the algorithm skeleton needs to be changed.

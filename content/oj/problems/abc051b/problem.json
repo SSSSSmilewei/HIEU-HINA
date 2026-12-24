@@ -22,7 +22,7 @@
     "perl",
     "bash"
   ],
-  "difficulty": "easy",
+  "difficulty": "medium",
   "source": "https://atcoder.jp/contests/abc051/tasks/abc051_b",
   "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
   "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n有两个整数 $K$ , $S$\n\n求有几种方案使得三个非负整数 $X$ , $Y$ , $Z$ 之和= $S$ 并且均 $\\leq K$\n\n### 输出格式\n\n一个整数，表示方案数\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n2 2\n\n输出：\n6\n```\n\n**样例 2**\n\n```text\n输入：\n5 15\n\n输出：\n1\n```\n",
@@ -565,6 +565,10 @@
   "memoryMb": 256,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "You are given two integers K and S.\nThree variable X, Y and Z takes integer values satisfying 0≤X,Y,Z≤K.\nHow many different assignments of values to X, Y and Z are there such that $X + Y + Z = S$?\n\nThe input is given from Standard Input in the following format:\n\nK S\n\n### Output\n\nPrint the number of the triples of X, Y and Z that satisfy the condition.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n5 15\n\nOutput:\n1\n```\n"
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "statementEn": "You are given two integers K and S.\nThree variable X, Y and Z takes integer values satisfying 0≤X,Y,Z≤K.\nHow many different assignments of values to X, Y and Z are there such that $X + Y + Z = S$?\n\nThe input is given from Standard Input in the following format:\n\nK S\n\n### Output\n\nPrint the number of the triples of X, Y and Z that satisfy the condition.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n5 15\n\nOutput:\n1\n```\n",
+  "rating": 1100
 }

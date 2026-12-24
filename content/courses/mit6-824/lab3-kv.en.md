@@ -1,10 +1,10 @@
-# Lab 3: Linearizable Key/Value Service (On-site Judging)
+# On-Site Judge 3 (OJ-3): Linearizable Key/Value Service
 
 > This page follows the official MIT 6.5840 materials (© MIT), lightly edited. For internal study use only.
 
 ## What This Lab Is About
 
-The official key/value lab (Lab 4 in the 2026 schedule, kvraft) builds a fault-tolerant KV store on top of Raft: clients issue Put / Append / Get through a Clerk library, requests are replicated by Raft to every replica, and the service keeps working as long as a majority of servers is alive. The official specification makes two hard demands of this service: Puts must be at-most-once (each request executes at most once), and the history of all operations must be linearizable.
+The official key/value lab (Lab 4 in the 2026 schedule, kvraft) builds a fault-tolerant KV store on top of Raft: the 2025/2026 edition of `kvraft` uses the same versioned `Put(key, value, version) / Get(key)` interface as Lab 2 (dropping `Append`), whereas the classic 2020–2023 edition used `Put / Append / Get` with a `(clerkId, seqId)` dedup table. In either edition, requests are replicated through Raft so the service stays available while a majority of servers is alive, and two hard requirements hold: writes must be at-most-once, and the full operation history must be linearizable. On-site `kv-dedup` uses the classic `Put / Append / Get` dedup model because duplicate `Append` execution is immediately visible in the output.
 
 These two are not bookkeeping chores — they are the genuinely hard parts of this lab:
 
@@ -26,7 +26,7 @@ For each clerk, the dedup table remembers the most recent executed `(seq, reply)
 
 Each clerk numbers its requests with monotonically increasing seq, so "equal" must be a timeout retry and "smaller" must be stale — neither should execute again.
 
-The operations and replies are as follows, matching the official Put / Append / Get; keys and values are lowercase letters and digits with no spaces:
+The operations and replies follow the classic `kvraft` `Put / Append / Get` interface (as distinct from the 2026 versioned `Put/Get`, though both enforce at-most-once semantics); keys and values are lowercase letters and digits with no spaces:
 
 ```text
 P clerk seq key value   Put(key, value): reply = key's value before this op
@@ -139,15 +139,15 @@ type op struct {
 
 ## Submitting and Judging
 
-- Entry: from the course page, open the "实验 3" item to reach the on-site assignment; edit `kv-dedup.go` and `kv-linearize.go` online (only those two files are editable), and submit for automatic judging.
-- Judging: Go, `io`-style problems — read standard input, write standard output, compared line by line. The public samples (two per problem above) are visible in the statements; hidden test cases (three per problem) are judged as well.
+- Entry: from the course page, open the "On-Site Judge 3 (OJ-3)" item to reach the on-site assignment; edit `kv-dedup.go` and `kv-linearize.go` online (only those two files are editable), and submit for automatic judging.
+- Judging: Go, `io`-style problems — read standard input, write standard output, compared line by line. Each problem currently ships with 2 public test cases (visible in the statements).
 - Self-test locally first: save a sample as `in.txt`, run `go run kv-dedup.go < in.txt`, compare against the expected output, then submit.
 
 ## Relation to the Official Local Lab
 
-- The official lab (kvraft) = the Raft library (official Lab 3) + a replicated-state-machine layer (rsm) + a kv state machine + a retrying Clerk: RPCs and goroutines throughout, judged by `go test -race` under partitions, restarts, random clients, and a linearizability checker. The on-site version cuts the concurrency out entirely and keeps only the protocol rules.
-- The two on-site problems are deterministic versions of the official exam points: kv-dedup corresponds to "Clerk retry on timeout + the server dedup table"; kv-linearize corresponds to the decision subroutine inside the official linearizability checker.
-- For the full challenge: follow the on-site page "实验 3（官方本地实验）：基于 Raft 的键值服务" to do the official Lab 4 (https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html ).
+- The official lab (Lab 4, `kvraft`) = the Raft library (official Lab 3) + a replicated-state-machine layer (rsm) + a kv state machine + a retrying Clerk: RPCs and goroutines throughout, judged by `go test -race` under partitions, restarts, random clients, and a linearizability checker. The on-site version cuts the concurrency out entirely and keeps only the protocol rules.
+- The two on-site problems are deterministic versions of the official exam points: kv-dedup corresponds to "Clerk retry on timeout + the server dedup table" (classic `Put/Append/Get` model; the 2026 lab achieves equivalent at-most-once semantics via versioned `Put`); kv-linearize corresponds to the decision subroutine inside the official linearizability checker.
+- For the full challenge: follow the on-site page "Official Local Lab 4: Fault-Tolerant Key/Value Service (Raft)" to do the official Lab 4 (https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html ).
 
 ## Common Pitfalls
 

@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Takahashi loves palindromes. $Non-palindromic$ strings are unacceptable to him. Each time he hugs a string, he can change one of its characters to any character of his choice.\n\nGiven is a string S. Find the minimum number of hugs needed to make S palindromic.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the minimum number of hugs needed to make S palindromic.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nredcoder\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\nvvvvvv\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\nabcdabc\n\nOutput:\n2\n```\n\n### Note\n\n### Constraints\n\n* S is a string consisting of lowercase English letters.\n* The length of S is between 1 and $100 (inclusive)$.\n"
+  "tags": [
+    "strings",
+    "implementation"
+  ],
+  "statementEn": "Takahashi loves palindromes. $Non-palindromic$ strings are unacceptable to him. Each time he hugs a string, he can change one of its characters to any character of his choice.\n\nGiven is a string S. Find the minimum number of hugs needed to make S palindromic.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the minimum number of hugs needed to make S palindromic.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nredcoder\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\nvvvvvv\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\nabcdabc\n\nOutput:\n2\n```\n\n### Note\n\n### Constraints\n\n* S is a string consisting of lowercase English letters.\n* The length of S is between 1 and $100 (inclusive)$.\n",
+  "rating": 600
 }

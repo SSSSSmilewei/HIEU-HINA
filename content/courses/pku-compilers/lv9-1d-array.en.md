@@ -68,7 +68,7 @@ Array definitions are similar to variable definitions, and are also completed us
 
 Array-related operations in SysY usually consist of two steps: locate an array element via `[i]`, and then read or write this element. Based on the experience you have accumulated when writing C/C++, it is not hard to find that this kind of operation is essentially pointer arithmetic. In Koopa IR, pointer arithmetic for arrays can be completed using the `getelemptr` instruction.
 
-The usage of the `getelemptr` instruction is similar to that of `getelemptr 指针, 偏移量`. Here, `指针` must be a pointer to an array type, such as `*[i32, 3]` or `*[[i32, 3], 2]`. As we mentioned in Lv4, the type returned by the `alloc T` instruction is a pointer to `T`, so when `alloc` an array, you can just obtain a pointer to the array.
+The usage of the `getelemptr` instruction is similar to that of `getelemptr <ptr>, <index>`. Here, `<ptr>` must be a pointer to an array type, such as `*[i32, 3]` or `*[[i32, 3], 2]`. As we mentioned in Lv4, the type returned by the `alloc T` instruction is a pointer to `T`, so when `alloc` an array, you can just obtain a pointer to the array.
 
 The `getelemptr ptr, index` instruction performs the following operation: assuming the type of pointer `ptr` is `*[T, N]`, the instruction computes a new pointer whose value is `ptr + index * sizeof(T)` and whose type is `*T`. Logically, this operation is completely consistent with the array access operation in C. For example:
 
@@ -239,7 +239,7 @@ Warning:
 
 ### Handling global initialization
 
-Previous chapters explained how to generate `zeroinit` and integer constants at global scope: for the former, generate a `.zero sizeof(T)`, where `sizeof(T)` represents the size of the type of `zeroinit`. For the latter, generate a `.word 整数`.
+Previous chapters explained how to generate `zeroinit` and integer constants at global scope: for the former, generate a `.zero sizeof(T)`, where `sizeof(T)` represents the size of the type of `zeroinit`. For the latter, generate a `.word <integer>`.
 
 The way to generate an Aggregate is to combine the above, for example:
 

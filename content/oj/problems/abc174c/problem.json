@@ -570,6 +570,10 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Takahashi loves the number 7 and multiples of K.\n\nWhere is the first occurrence of a multiple of K in the sequence 7,77,777,\\ldots? (Also see Output and Sample $Input/Output$ below.)\n\nIf the sequence contains no multiples of K, print `-1` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK\n\n### Output\n\nPrint an integer representing the position of the first occurrence of a multiple of K. (For example, if the first occurrence is the fourth element of the sequence, print `4`.)\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n101\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n2\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n999983\n\nOutput:\n999982\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq K \\leq 10^6$\n* K is an integer.\n"
+  "tags": [
+    "number theory",
+    "math"
+  ],
+  "statementEn": "Takahashi loves the number 7 and multiples of K.\n\nWhere is the first occurrence of a multiple of K in the sequence $7, 77, 777, \\ldots$? (Also see Output and Sample Input/Output below.)\n\nIf the sequence contains no multiples of K, print `-1` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK\n\n### Output\n\nPrint an integer representing the position of the first occurrence of a multiple of K. (For example, if the first occurrence is the fourth element of the sequence, print `4`.)\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n101\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n2\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n999983\n\nOutput:\n999982\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq K \\leq 10^6$\n* K is an integer.\n",
+  "rating": 1100
 }

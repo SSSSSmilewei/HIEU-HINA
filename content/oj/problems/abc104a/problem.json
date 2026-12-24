@@ -570,6 +570,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "A programming competition site AtCode regularly holds programming contests.\n\nThe next contest on AtCode is called ABC, which is rated for contestants with ratings less than 1200.\n\nThe contest after the ABC is called ARC, which is rated for contestants with ratings less than 2800.\n\nThe contest after the ARC is called AGC, which is rated for all contestants.\n\nTakahashi's rating on AtCode is R. What is the next contest rated for him?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nR\n\n### Output\n\nPrint the name of the next contest rated for $Takahashi ($`ABC`, `ARC` or `AGC`).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1199\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\n1200\n\nOutput:\nARC\n```\n\n**Example 3**\n\n```text\nInput:\n4208\n\nOutput:\nAGC\n```\n\n### Note\n\n## Constraints\n\n* 0 ≤ R ≤ 4208\n* R is an integer.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "A programming competition site AtCode regularly holds programming contests.\n\nThe next contest on AtCode is called ABC, which is rated for contestants with ratings less than 1200.\n\nThe contest after the ABC is called ARC, which is rated for contestants with ratings less than 2800.\n\nThe contest after the ARC is called AGC, which is rated for all contestants.\n\nTakahashi's rating on AtCode is R. What is the next contest rated for him?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nR\n\n### Output\n\nPrint the name of the next contest rated for $Takahashi ($`ABC`, `ARC` or `AGC`).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1199\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\n1200\n\nOutput:\nARC\n```\n\n**Example 3**\n\n```text\nInput:\n4208\n\nOutput:\nAGC\n```\n\n### Note\n\n## Constraints\n\n* 0 ≤ R ≤ 4208\n* R is an integer.\n",
+  "rating": 500
 }

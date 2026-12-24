@@ -570,6 +570,9 @@
   "memoryMb": 1024,
   "knowledge": [],
   "hints": [],
-  "tags": [],
-  "statementEn": "Takahashi, who is A years old, is riding a Ferris wheel.\n\nIt costs B $yen (B$ is an even $number) to$ ride the Ferris wheel if you are 13 years old or older, but children between 6 and 12 years $old (inclusive) can$ ride it for half the cost, and children who are 5 years old or younger are free of charge. (Yen is the currency of Japan.)\n\nFind the cost of the Ferris wheel for Takahashi.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the cost of the Ferris wheel for Takahashi.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n30 100\n\nOutput:\n100\n```\n\n**Example 2**\n\n```text\nInput:\n12 100\n\nOutput:\n50\n```\n\n**Example 3**\n\n```text\nInput:\n0 100\n\nOutput:\n0\n```\n\n### Note\n\n### Constraints\n\n* 0 ≤ A ≤ 100\n* 2 ≤ B ≤ 1000\n* B is an even number.\n"
+  "tags": [
+    "implementation"
+  ],
+  "statementEn": "Takahashi, who is A years old, is riding a Ferris wheel.\n\nIt costs B $yen (B$ is an even $number) to$ ride the Ferris wheel if you are 13 years old or older, but children between 6 and 12 years $old (inclusive) can$ ride it for half the cost, and children who are 5 years old or younger are free of charge. (Yen is the currency of Japan.)\n\nFind the cost of the Ferris wheel for Takahashi.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the cost of the Ferris wheel for Takahashi.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n30 100\n\nOutput:\n100\n```\n\n**Example 2**\n\n```text\nInput:\n12 100\n\nOutput:\n50\n```\n\n**Example 3**\n\n```text\nInput:\n0 100\n\nOutput:\n0\n```\n\n### Note\n\n### Constraints\n\n* 0 ≤ A ≤ 100\n* 2 ≤ B ≤ 1000\n* B is an even number.\n",
+  "rating": 500
 }

@@ -5,11 +5,11 @@
   "title": "作业 5：Alignment——SFT 损失、DPO 与 GRPO",
   "semester": "sp26",
   "language": "zh",
-  "source": "https://github.com/stanford-cs336/assignment5",
+  "source": "https://github.com/stanford-cs336/assignment5-alignment",
   "license": "题目改编自 Stanford CS336 官方作业（stanford-cs336，MIT 许可）；站内判题改造（纯 Python、数据规模裁剪）海纳协会。仅供本校师生内部非商业学习交流使用。",
   "item": "a5",
   "repoDir": "assignment/a5",
-  "intro": "对应官方 Assignment 5「Alignment」的核心损失函数：带提示掩码的 SFT 交叉熵、DPO 的偏好损失、GRPO 的组内优势与策略梯度损失（官方作业在 GPU 上训练真实模型，站内题把「损失与梯度数学」拆成可精确验证的数值题）。\n\n见[讲义 15：SFT 与 RLHF](/courses/cs336/learn/alignment-sft-rlhf)与[讲义 16：RLVR 与 GRPO](/courses/cs336/learn/rlvr)。浮点结果按 $10^{-4}$ 容差判题（输出 6 位小数）。",
+  "intro": "对应官方 Assignment 5「Alignment」的核心损失函数：带提示掩码的 SFT 交叉熵、DPO 的偏好损失、GRPO 的组内优势与策略梯度损失（官方作业在 GPU 上训练真实模型，站内题把「损失与梯度数学」拆成可精确验证的数值题）。\n\n见[讲义 15：SFT 与 RLHF](/courses/cs336/learn/alignment-sft-rlhf)与[讲义 16：RLVR 与 GRPO](/courses/cs336/learn/rlvr)。浮点结果按 $10^{-6}$ 容差判题（输出 6 位小数）。",
   "problems": [
     {
       "format": "hiana-problem@1",
