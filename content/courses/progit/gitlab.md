@@ -14,7 +14,7 @@ GitLab 是一个数据库支持的 web 应用，所以相比于其他 git 服务
 
 *图 1：Bitnami GitLab 虚拟机登录界面。*
 
-无论如何，跟着 GitLab 社区版的 readme 文件一步步来，你可以在这里找到它 <https://gitlab.com/gitlab-org/gitlab-ce/tree/master> 。在这里你将会在主菜单中找到安装 GitLab 的帮助，一个可以在 Digital Ocean 上运行的虚拟机，以及 RPM 和 DEB 包（都是测试版）。这里还有 “非官方” 的引导让 GitLab 运行在非标准的操作系统和数据库上，一个全手动的安装脚本，以及许多其他的话题。
+更多信息请阅读 [GitLab Community Edition (CE) readme](https://gitlab.com/gitlab-org/gitlab-foss/-/blob/master/README.md)。
 
 ## 管理
 

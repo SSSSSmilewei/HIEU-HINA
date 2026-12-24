@@ -238,6 +238,19 @@ f3cc40e changed my name a bit
 
 再次强调，这些改动了所有在列表中的提交的 SHA-1 校验和，所以要确保列表中的提交还没有推送到共享仓库中。
 
+注意列表中最后一个提交（`f7f3f6d`）没有变化：它虽然出现在脚本里，但标记为 “pick”，且在任何改动之前就已应用，所以 Git 保持它原样。
+
+## 删除一个提交
+
+想丢掉某个提交，也可以用 `rebase -i`：在列表里把它前面的词改成 “drop”，或者直接删掉那一行。
+
+```console
+pick 461cb2a This commit is OK
+drop 5aecc10 This commit is broken
+```
+
+由于 Git 构造提交对象的方式，删除或修改一个提交会导致它之后的所有提交都被重写。回退得越远，要重建的提交越多；后面的提交如果依赖被删掉的那个，还会产生很多合并冲突。
+
 变基进行到一半如果觉得不对，可以随时停下：输入 `git rebase --abort`，仓库会回到变基开始之前的状态。如果变基已经完成才发现结果不是想要的，可以用 `git reflog` 找回分支之前的版本，详见 [“数据恢复”](/courses/progit/learn/maintenance-recovery)。
 
 ## 核武器级选项：filter-branch

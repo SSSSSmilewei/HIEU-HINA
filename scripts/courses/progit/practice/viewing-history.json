@@ -6,12 +6,13 @@
   "title": "看改了什么",
   "prompt": "想查看最近两次提交各自引入的具体差异，用哪条命令？",
   "options": [
-   "`git log -p -2`",
    "`git log --stat -2`",
-   "`git log --oneline -2`"
+   "`git log --oneline -2`",
+   "`git log -p -2`"
   ],
-  "answer": 0,
-  "explain": "`-p` 按补丁格式显示每次提交的差异；`--stat` 只有各文件增删行数的统计。"
+  "answer": 2,
+  "explain": "`-p` 按补丁格式显示每次提交的差异；`--stat` 只有各文件增删行数的统计。",
+  "keepOrder": true
  },
  {
   "id": "q-pretty",
@@ -36,7 +37,8 @@
    "`git log --author=parse_line`"
   ],
   "answer": 0,
-  "explain": "`-S` 按改动内容中字符串出现次数的变化过滤；`--grep` 搜的是提交说明。"
+  "explain": "`-S` 按改动内容中字符串出现次数的变化过滤；`--grep` 搜的是提交说明。",
+  "keepOrder": true
  },
  {
   "id": "q-count-authors",

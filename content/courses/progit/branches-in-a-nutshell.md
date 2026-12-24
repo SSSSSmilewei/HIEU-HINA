@@ -105,6 +105,10 @@ $ git commit -a -m 'made a change'
 $ git checkout master
 ```
 
+> **注意：`git log` 并不总是显示所有分支**
+>
+> 现在运行 `git log`，你可能找不到刚建的 testing 分支。分支没有消失，只是 Git 默认只显示当前检出分支之下的提交历史。要看某个分支用 `git log testing`，要看所有分支加上 `--all`。
+
 ![检出时 HEAD 随之移动](img/checkout-master.webp)
 
 *图 8：检出时 HEAD 随之移动*

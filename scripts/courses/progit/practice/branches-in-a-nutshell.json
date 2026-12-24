@@ -6,12 +6,13 @@
   "title": "分支是什么",
   "prompt": "在 Git 中新建一个分支，实际发生了什么？",
   "options": [
-   "多了一个指向当前提交的可移动指针",
    "项目文件被完整复制到一个新目录",
-   "生成了一个内容相同的新提交"
+   "生成了一个内容相同的新提交",
+   "多了一个指向当前提交的可移动指针"
   ],
-  "answer": 0,
-  "explain": "分支只是指向提交对象的指针，所以创建和删除都很快。"
+  "answer": 2,
+  "explain": "分支只是指向提交对象的指针，所以创建和删除都很快。",
+  "keepOrder": true
  },
  {
   "id": "q-head",
@@ -25,7 +26,8 @@
    "两个分支都指向 C3"
   ],
   "answer": 0,
-  "explain": "`git branch` 只创建分支、不切换，`HEAD` 还在 `master`，所以只有 `master` 随提交前进。"
+  "explain": "`git branch` 只创建分支、不切换，`HEAD` 还在 `master`，所以只有 `master` 随提交前进。",
+  "keepOrder": true
  },
  {
   "id": "q-create-switch",

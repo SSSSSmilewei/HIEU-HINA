@@ -6,12 +6,13 @@
   "title": "HTTPS 推送",
   "prompt": "现在用 HTTPS 地址向 GitHub 推送，提示输入密码时应当填什么？",
   "options": [
-   "个人访问令牌",
    "GitHub 账号的登录密码",
+   "个人访问令牌",
    "SSH 公钥的全文"
   ],
-  "answer": 0,
-  "explain": "GitHub 从 2021 年起不再接受账号密码做 Git 操作；用令牌，或改用 SSH 地址配合密钥。"
+  "answer": 1,
+  "explain": "GitHub 从 2021 年起不再接受账号密码做 Git 操作；用令牌，或改用 SSH 地址配合密钥。",
+  "keepOrder": true
  },
  {
   "id": "q-ssh",
@@ -20,11 +21,12 @@
   "title": "SSH 设置",
   "prompt": "要用 SSH 方式访问 GitHub，需要在账户设置里添加什么？",
   "options": [
-   "本机生成的公钥",
    "本机生成的私钥",
-   "仓库的克隆地址"
+   "仓库的克隆地址",
+   "本机生成的公钥"
   ],
-  "answer": 0,
-  "explain": "服务器用公钥验证你持有对应的私钥，私钥不外传。"
+  "answer": 2,
+  "explain": "服务器用公钥验证你持有对应的私钥，私钥不外传。",
+  "keepOrder": true
  }
 ]

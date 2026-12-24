@@ -6,12 +6,13 @@
   "title": ".git 里有什么",
   "prompt": "下面哪一项是 `.git` 目录中保存实际数据内容的地方？",
   "options": [
-   "`objects` 目录",
    "`HEAD` 文件",
+   "`objects` 目录",
    "`hooks` 目录"
   ],
-  "answer": 0,
-  "explain": "`objects` 是对象数据库；`HEAD` 指出当前分支；`hooks` 放钩子脚本。"
+  "answer": 1,
+  "explain": "`objects` 是对象数据库；`HEAD` 指出当前分支；`hooks` 放钩子脚本。",
+  "keepOrder": true
  },
  {
   "id": "q-porcelain",

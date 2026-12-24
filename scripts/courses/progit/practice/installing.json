@@ -11,7 +11,8 @@
    "`git install --system`"
   ],
   "answer": 0,
-  "explain": "`apt` 用于 Debian 系发行版，`dnf` 用于 Fedora 一类。Git 还没装好时不可能用 `git` 命令安装自己。"
+  "explain": "`apt` 用于 Debian 系发行版，`dnf` 用于 Fedora 一类。Git 还没装好时不可能用 `git` 命令安装自己。",
+  "keepOrder": true
  },
  {
   "id": "q-version",

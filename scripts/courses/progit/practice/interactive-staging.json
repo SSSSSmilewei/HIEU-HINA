@@ -6,12 +6,13 @@
   "title": "部分暂存",
   "prompt": "一个文件里改了两处无关内容，只想把其中一处放进这次提交，用什么？",
   "options": [
-   "`git add -p`",
    "`git add -A`",
+   "`git add -p`",
    "`git commit -a`"
   ],
-  "answer": 0,
-  "explain": "`-p`（`--patch`）逐块询问是否暂存。"
+  "answer": 1,
+  "explain": "`-p`（`--patch`）逐块询问是否暂存。",
+  "keepOrder": true
  },
  {
   "id": "q-interactive",

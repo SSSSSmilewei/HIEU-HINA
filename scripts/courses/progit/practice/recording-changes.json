@@ -6,13 +6,14 @@
   "title": "同时出现两处",
   "prompt": "依次执行下面的命令（`a.txt` 原本已提交）。此时 `git status -s` 对 `a.txt` 显示什么？\n\n```console\n$ echo 1 >> a.txt\n$ git add a.txt\n$ echo 2 >> a.txt\n```",
   "options": [
-   "`MM a.txt`",
    "`M  a.txt`",
    "` M a.txt`",
+   "`MM a.txt`",
    "`?? a.txt`"
   ],
-  "answer": 0,
-  "explain": "左栏是暂存区状态，右栏是工作目录状态。第一次改动已暂存（左 M），之后又改了一次还没暂存（右 M）。"
+  "answer": 2,
+  "explain": "左栏是暂存区状态，右栏是工作目录状态。第一次改动已暂存（左 M），之后又改了一次还没暂存（右 M）。",
+  "keepOrder": true
  },
  {
   "id": "q-commit-a",
@@ -21,12 +22,13 @@
   "title": "-a 的范围",
   "prompt": "仓库里 `old.c` 已被跟踪且改过，`new.c` 是刚新建的文件。运行 `git commit -a -m \"fix\"` 后会怎样？",
   "options": [
-   "只提交 `old.c`，`new.c` 仍未跟踪",
    "两个文件都被提交进这次快照",
+   "只提交 `old.c`，`new.c` 仍未跟踪",
    "什么也不提交，提示要先 `git add`"
   ],
-  "answer": 0,
-  "explain": "`-a` 只自动暂存已经跟踪的文件，新文件必须先用 `git add`。交作业时漏交新文件常常就是这个原因。"
+  "answer": 1,
+  "explain": "`-a` 只自动暂存已经跟踪的文件，新文件必须先用 `git add`。交作业时漏交新文件常常就是这个原因。",
+  "keepOrder": true
  },
  {
   "id": "q-ignore",
@@ -35,12 +37,13 @@
   "title": "忽略规则",
   "prompt": "`.gitignore` 内容为下面三行，哪个文件会出现在未跟踪列表里？\n\n```text\n*.o\n!keep.o\nbuild/\n```",
   "options": [
-   "`keep.o`",
    "`main.o`",
-   "`build/out.txt`"
+   "`build/out.txt`",
+   "`keep.o`"
   ],
-  "answer": 0,
-  "explain": "`!` 开头表示取反，`keep.o` 被重新纳入；`main.o` 匹配 `*.o`，`build/` 忽略整个目录。"
+  "answer": 2,
+  "explain": "`!` 开头表示取反，`keep.o` 被重新纳入；`main.o` 匹配 `*.o`，`build/` 忽略整个目录。",
+  "keepOrder": true
  },
  {
   "id": "q-diff",
@@ -54,7 +57,8 @@
    "`git status -s`"
   ],
   "answer": 0,
-  "explain": "不带参数的 `git diff` 比较工作目录和暂存区；`--staged`（同 `--cached`）比较暂存区和最后一次提交。"
+  "explain": "不带参数的 `git diff` 比较工作目录和暂存区；`--staged`（同 `--cached`）比较暂存区和最后一次提交。",
+  "keepOrder": true
  },
  {
   "id": "q-rm-cached",
@@ -63,12 +67,13 @@
   "title": "保留本地文件",
   "prompt": "不小心把 `config.env` 提交进了仓库。想让 Git 不再跟踪它，但磁盘上保留这个文件，下一步用哪条命令？",
   "options": [
-   "`git rm --cached config.env`",
    "`git rm -f config.env`",
+   "`git rm --cached config.env`",
    "`git restore --staged config.env`"
   ],
-  "answer": 0,
-  "explain": "`--cached` 只从暂存区移除。注意旧提交里仍然有这个文件，密码一类内容泄露后应当更换。"
+  "answer": 1,
+  "explain": "`--cached` 只从暂存区移除。注意旧提交里仍然有这个文件，密码一类内容泄露后应当更换。",
+  "keepOrder": true
  },
  {
   "id": "q-status-short",

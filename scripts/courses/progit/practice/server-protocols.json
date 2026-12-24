@@ -11,7 +11,8 @@
    "只能读取、不能接收任何推送的仓库"
   ],
   "answer": 0,
-  "explain": "裸仓库只有 `.git` 目录里的内容，专门用来接收推送和提供克隆。"
+  "explain": "裸仓库只有 `.git` 目录里的内容，专门用来接收推送和提供克隆。",
+  "keepOrder": true
  },
  {
   "id": "q-anon",
@@ -20,11 +21,12 @@
   "title": "匿名访问",
   "prompt": "下面哪种协议**不支持**匿名只读访问？",
   "options": [
-   "SSH 协议",
    "Git 协议",
+   "SSH 协议",
    "智能 HTTP 协议"
   ],
-  "answer": 0,
-  "explain": "SSH 要求每个访问者先认证身份；Git 协议和智能 HTTP 都可以向匿名用户提供读取。"
+  "answer": 1,
+  "explain": "SSH 要求每个访问者先认证身份；Git 协议和智能 HTTP 都可以向匿名用户提供读取。",
+  "keepOrder": true
  }
 ]

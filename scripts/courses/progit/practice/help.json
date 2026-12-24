@@ -11,6 +11,7 @@
    "`man git-add`"
   ],
   "answer": 0,
-  "explain": "`-h` 在终端里打印简要说明；另外两条打开的是完整手册页。"
+  "explain": "`-h` 在终端里打印简要说明；另外两条打开的是完整手册页。",
+  "keepOrder": true
  }
 ]

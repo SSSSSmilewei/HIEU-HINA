@@ -41,6 +41,7 @@ import signalsFinal from "../../content/exams/signals-and-systems-avo-final.json
 import cs149Final from "../../content/exams/cs149-final.json";
 import cs224nFinal from "../../content/exams/cs224n-final.json";
 import cmu10708Final from "../../content/exams/cmu10-708-final.json";
+import d2lFinal from "../../content/exams/d2l-final.json";
 import helloAlgoFinal from "../../content/exams/hello-algo-final.json";
 
 /**
@@ -77,6 +78,7 @@ const ALL_EXAMS = [
   cs149Final,
   cs224nFinal,
   cmu10708Final,
+  d2lFinal,
   helloAlgoFinal,
 ];
 

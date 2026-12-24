@@ -98,11 +98,11 @@
        "title": "集中式的弱点",
        "prompt": "团队用集中式版本控制系统，中央服务器的磁盘坏了，又没有备份。最可能的结果是什么？",
        "options": [
-        "只丢失当天的提交，更早的历史不受影响",
+        "整个项目历史丢失，只剩各人手上的快照",
         "任何一台客户端都能完整恢复全部历史",
-        "整个项目历史丢失，只剩各人手上的快照"
+        "只丢失当天的提交，更早的历史不受影响"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "集中式系统里客户端通常只取出某一版本的快照，历史集中在服务器上。能从任意克隆恢复全部历史，是分布式系统的特点。"
       },
       {
@@ -112,12 +112,12 @@
        "title": "分布式的含义",
        "prompt": "下面哪一项是分布式版本控制系统（如 Git）的特征？",
        "options": [
-        "克隆得到的是包含完整历史的整个仓库",
         "每次提交都必须先连上中央服务器",
+        "克隆得到的是包含完整历史的整个仓库",
         "同一时刻只允许一个人修改仓库里的某个文件",
         "客户端只保存当前正在编辑的那一版"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "分布式系统的每一次克隆都是对代码仓库的完整备份，所以大部分操作在本地就能做。"
       }
      ]
@@ -174,11 +174,11 @@
        "title": "Git 存什么",
        "prompt": "提交时某个文件没有任何改动，Git 会怎样记录它？",
        "options": [
-        "保留一个指向之前已存内容的链接",
         "再完整复制一份相同内容的新副本",
+        "保留一个指向之前已存内容的链接",
         "记录一条内容为空的差异补丁"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "Git 把数据看作一系列快照；没改过的文件不重复存储，只链接到已有内容。按「差异」记录是其他一些版本控制系统的做法。"
       },
       {
@@ -189,10 +189,10 @@
        "prompt": "你改了 `main.c`，运行 `git add main.c` 之后又改了一次，然后直接运行 `git commit`。提交里的 `main.c` 是哪一版？",
        "options": [
         "最后一次保存到磁盘的版本",
-        "`git add` 那一刻的版本",
-        "上一次提交中的旧版本"
+        "上一次提交中的旧版本",
+        "`git add` 那一刻的版本"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "提交记录的是暂存区的内容。`git add` 之后的改动还只在工作目录里，要再 `git add` 一次才会进入下一次提交。"
       },
       {
@@ -229,11 +229,11 @@
        "title": "为何用命令行",
        "prompt": "本书选择讲命令行而不是图形界面，主要原因是什么？",
        "options": [
+        "图形界面无法在 Windows 上运行",
         "命令行提交的历史比图形界面更安全",
-        "只有命令行能使用 Git 的全部命令",
-        "图形界面无法在 Windows 上运行"
+        "只有命令行能使用 Git 的全部命令"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "图形工具大多只实现了一部分功能；学会命令行后再用图形界面很容易，反过来则未必。"
       }
      ]
@@ -259,11 +259,11 @@
        "title": "安装命令",
        "prompt": "在 Ubuntu 上用系统包管理器安装 Git，应当运行哪条命令？",
        "options": [
-        "`git install --system`",
         "`sudo apt install git-all`",
-        "`sudo dnf install git-all`"
+        "`sudo dnf install git-all`",
+        "`git install --system`"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "`apt` 用于 Debian 系发行版，`dnf` 用于 Fedora 一类。Git 还没装好时不可能用 `git` 命令安装自己。"
       },
       {
@@ -302,11 +302,11 @@
        "prompt": "依次运行下面两条命令后，在 `hw` 仓库里提交，作者邮箱是哪个？\n\n```console\n$ git config --global user.email me@home.com\n$ cd hw\n$ git config user.email me@school.edu\n```",
        "options": [
         "`me@home.com`",
+        "`me@school.edu`",
         "两个邮箱都会写进提交",
-        "提交失败，提示配置冲突",
-        "`me@school.edu`"
+        "提交失败，提示配置冲突"
        ],
-       "answer": 3,
+       "answer": 1,
        "explain": "不带 `--global` 时写进当前仓库的 `.git/config`，仓库级配置覆盖全局配置；其他仓库仍用 `me@home.com`。"
       },
       {
@@ -327,11 +327,11 @@
        "title": "身份信息",
        "prompt": "用错误的 `user.email` 提交了几次后，才改正全局配置。已有的那几次提交会怎样？",
        "options": [
-        "仍然保留提交时写入的旧邮箱",
         "自动换成新配置里的邮箱",
-        "从历史中消失，需要重新提交"
+        "从历史中消失，需要重新提交",
+        "仍然保留提交时写入的旧邮箱"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "用户名和邮箱在提交时写进提交对象，改配置只影响之后的提交。"
       }
      ]
@@ -357,11 +357,11 @@
        "title": "快速查选项",
        "prompt": "只想快速看一眼 `git add` 有哪些选项，不打开完整手册，用哪条？",
        "options": [
-        "`man git-add`",
+        "`git add -h`",
         "`git help add`",
-        "`git add -h`"
+        "`man git-add`"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "`-h` 在终端里打印简要说明；另外两条打开的是完整手册页。"
       }
      ]
@@ -393,11 +393,11 @@
        "title": "init 之后",
        "prompt": "在一个已有 3 个源文件的目录里运行 `git init` 后，立刻查看历史和状态，情况是怎样的？",
        "options": [
-        "有 1 次提交，3 个文件都是未修改",
         "没有任何提交，3 个文件都是未跟踪",
+        "有 1 次提交，3 个文件都是未修改",
         "没有任何提交，3 个文件都已暂存"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "`git init` 只创建 `.git` 目录。要开始跟踪还得 `git add`，再 `git commit` 才有第一次提交。"
       },
       {
@@ -418,9 +418,9 @@
        "title": "克隆得到什么",
        "prompt": "`git clone` 默认从服务器取回哪些内容？",
        "options": [
-        "只有目录结构，文件在打开时再下载",
+        "只有默认分支最新一次提交里的文件",
         "几乎全部数据，包括每个文件的历史版本",
-        "只有默认分支最新一次提交里的文件"
+        "只有目录结构，文件在打开时再下载"
        ],
        "answer": 1,
        "explain": "Git 的克隆默认拉取完整历史，所以任何一个克隆都可以用来重建服务器上的仓库。"
@@ -449,11 +449,11 @@
        "prompt": "依次执行下面的命令（`a.txt` 原本已提交）。此时 `git status -s` 对 `a.txt` 显示什么？\n\n```console\n$ echo 1 >> a.txt\n$ git add a.txt\n$ echo 2 >> a.txt\n```",
        "options": [
         "`M  a.txt`",
+        "` M a.txt`",
         "`MM a.txt`",
-        "`?? a.txt`",
-        "` M a.txt`"
+        "`?? a.txt`"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "左栏是暂存区状态，右栏是工作目录状态。第一次改动已暂存（左 M），之后又改了一次还没暂存（右 M）。"
       },
       {
@@ -463,9 +463,9 @@
        "title": "-a 的范围",
        "prompt": "仓库里 `old.c` 已被跟踪且改过，`new.c` 是刚新建的文件。运行 `git commit -a -m \"fix\"` 后会怎样？",
        "options": [
-        "什么也不提交，提示要先 `git add`",
+        "两个文件都被提交进这次快照",
         "只提交 `old.c`，`new.c` 仍未跟踪",
-        "两个文件都被提交进这次快照"
+        "什么也不提交，提示要先 `git add`"
        ],
        "answer": 1,
        "explain": "`-a` 只自动暂存已经跟踪的文件，新文件必须先用 `git add`。交作业时漏交新文件常常就是这个原因。"
@@ -478,10 +478,10 @@
        "prompt": "`.gitignore` 内容为下面三行，哪个文件会出现在未跟踪列表里？\n\n```text\n*.o\n!keep.o\nbuild/\n```",
        "options": [
         "`main.o`",
-        "`keep.o`",
-        "`build/out.txt`"
+        "`build/out.txt`",
+        "`keep.o`"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`!` 开头表示取反，`keep.o` 被重新纳入；`main.o` 匹配 `*.o`，`build/` 忽略整个目录。"
       },
       {
@@ -491,11 +491,11 @@
        "title": "diff 没输出",
        "prompt": "改完文件并 `git add .` 之后运行 `git diff`，什么都没输出。想看即将提交的改动，应运行哪条？",
        "options": [
-        "`git status -s`",
         "`git diff --staged`",
-        "`git diff --stat`"
+        "`git diff --stat`",
+        "`git status -s`"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "不带参数的 `git diff` 比较工作目录和暂存区；`--staged`（同 `--cached`）比较暂存区和最后一次提交。"
       },
       {
@@ -505,11 +505,11 @@
        "title": "保留本地文件",
        "prompt": "不小心把 `config.env` 提交进了仓库。想让 Git 不再跟踪它，但磁盘上保留这个文件，下一步用哪条命令？",
        "options": [
-        "`git restore --staged config.env`",
         "`git rm -f config.env`",
-        "`git rm --cached config.env`"
+        "`git rm --cached config.env`",
+        "`git restore --staged config.env`"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "`--cached` 只从暂存区移除。注意旧提交里仍然有这个文件，密码一类内容泄露后应当更换。"
       },
       {
@@ -568,8 +568,8 @@
        "title": "看改了什么",
        "prompt": "想查看最近两次提交各自引入的具体差异，用哪条命令？",
        "options": [
-        "`git log --oneline -2`",
         "`git log --stat -2`",
+        "`git log --oneline -2`",
         "`git log -p -2`"
        ],
        "answer": 2,
@@ -593,11 +593,11 @@
        "title": "按内容查历史",
        "prompt": "想找出是哪些提交添加或删除了对函数 `parse_line` 的引用，用哪条？",
        "options": [
-        "`git log --author=parse_line`",
+        "`git log -S parse_line`",
         "`git log --grep=parse_line`",
-        "`git log -S parse_line`"
+        "`git log --author=parse_line`"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "`-S` 按改动内容中字符串出现次数的变化过滤；`--grep` 搜的是提交说明。"
       },
       {
@@ -666,11 +666,11 @@
        "title": "取消暂存",
        "prompt": "`git add *` 之后发现 `secret.txt` 不该进这次提交，想保留它的内容，只取消暂存。用哪条？",
        "options": [
-        "`git checkout HEAD -- secret.txt`",
+        "`git restore --staged secret.txt`",
         "`git restore secret.txt`",
-        "`git restore --staged secret.txt`"
+        "`git checkout HEAD -- secret.txt`"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "带 `--staged` 只动暂存区。不带它是用暂存区内容覆盖工作目录；`git rm -f` 会把文件删掉。"
       },
       {
@@ -680,11 +680,11 @@
        "title": "最危险的一条",
        "prompt": "哪条命令会让工作目录里尚未提交的修改丢失，而且 Git 很难帮你找回？",
        "options": [
-        "`git reset HEAD main.c`",
         "`git commit --amend --no-edit`",
-        "`git checkout -- main.c`"
+        "`git checkout -- main.c`",
+        "`git reset HEAD main.c`"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "`git checkout -- <文件>`（或 `git restore <文件>`）直接覆盖本地修改。提交过的内容通常可以找回，没提交过的不行。"
       }
      ]
@@ -710,11 +710,11 @@
        "title": "fetch 与 pull",
        "prompt": "同学刚向远程推送了新提交。你运行 `git fetch origin` 后，工作目录里的文件会怎样？",
        "options": [
-        "被远程内容整个覆盖，本地未提交的修改随之丢失",
+        "保持不变，只更新了 `origin/…` 引用和对象",
         "更新为同学的最新版本，并生成合并提交",
-        "保持不变，只更新了 `origin/…` 引用和对象"
+        "被远程内容整个覆盖，本地未提交的修改随之丢失"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "`fetch` 只下载数据，需要自己合并；`git pull` 才是抓取后自动合并。"
       },
       {
@@ -765,11 +765,11 @@
        "title": "附注标签",
        "prompt": "`git tag v1.0` 和 `git tag -a v1.0 -m \"release\"` 的区别是什么？",
        "options": [
-        "前者会随新提交自动向前移动",
         "后者会额外保存打标签者、日期和说明",
+        "前者会随新提交自动向前移动",
         "前者打在远程仓库，后者打在本地"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "轻量标签只是某个提交的引用；附注标签是一个完整的对象。标签都不会随提交移动。"
       },
       {
@@ -779,11 +779,11 @@
        "title": "标签没推上去",
        "prompt": "打了标签 `hw1-final` 后运行 `git push origin master`，老师在远程看不到标签。应补哪条命令？",
        "options": [
-        "`git push origin hw1-final`",
         "`git commit --tags -m \"final\"`",
+        "`git push origin hw1-final`",
         "`git tag -u hw1-final`"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "`git push` 默认不传标签，需要显式推送标签名，或用 `git push origin --tags`。"
       }
      ]
@@ -810,11 +810,11 @@
        "title": "别名展开",
        "prompt": "设置 `git config --global alias.unstage \"reset HEAD --\"` 后，`git unstage a.c` 等价于什么？",
        "options": [
-        "`git reset HEAD -- a.c`",
         "`git reset --hard a.c`",
-        "`git checkout -- a.c`"
+        "`git checkout -- a.c`",
+        "`git reset HEAD -- a.c`"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "别名只是把名字替换成对应的命令，再接上你给的参数。"
       }
      ]
@@ -847,10 +847,10 @@
        "prompt": "在 Git 中新建一个分支，实际发生了什么？",
        "options": [
         "项目文件被完整复制到一个新目录",
-        "多了一个指向当前提交的可移动指针",
-        "生成了一个内容相同的新提交"
+        "生成了一个内容相同的新提交",
+        "多了一个指向当前提交的可移动指针"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "分支只是指向提交对象的指针，所以创建和删除都很快。"
       },
       {
@@ -860,11 +860,11 @@
        "title": "谁向前移动",
        "prompt": "当前在 `master`（指向提交 C2），执行下面的命令后，各分支指向哪里？\n\n```console\n$ git branch testing\n$ git commit -m C3\n```",
        "options": [
-        "两个分支都指向 C3",
         "`master` 指向 C3，`testing` 仍在 C2",
-        "`testing` 指向 C3，`master` 仍在 C2"
+        "`testing` 指向 C3，`master` 仍在 C2",
+        "两个分支都指向 C3"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "`git branch` 只创建分支、不切换，`HEAD` 还在 `master`，所以只有 `master` 随提交前进。"
       },
       {
@@ -901,9 +901,9 @@
        "title": "快进合并",
        "prompt": "`master` 指向 C2；从它分出的 `hotfix` 上有一次提交 C4，`master` 没有新提交。在 `master` 上执行 `git merge hotfix` 后？",
        "options": [
-        "C4 被复制成新提交接到 `master` 上",
+        "生成一个有两个父提交的合并提交",
         "`master` 直接移到 C4，不产生新提交",
-        "生成一个有两个父提交的合并提交"
+        "C4 被复制成新提交接到 `master` 上"
        ],
        "answer": 1,
        "explain": "C4 是 C2 的直接后继，没有分歧可解决，Git 只需把指针前移，即快进。"
@@ -915,11 +915,11 @@
        "title": "三方合并",
        "prompt": "两个分支从 C2 分叉后各有新提交，合并且无冲突。结果是什么？",
        "options": [
-        "生成一个有两个父提交的新合并提交",
         "两条分支的提交按时间排成一条直线",
-        "当前分支指针移到对方分支的末端"
+        "当前分支指针移到对方分支的末端",
+        "生成一个有两个父提交的新合并提交"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "Git 用两个末端和共同祖先做三方合并。排成直线是变基的效果。"
       },
       {
@@ -974,11 +974,11 @@
        "title": "删不掉的分支",
        "prompt": "`git branch -d testing` 报错 `is not fully merged`。这说明什么？",
        "options": [
-        "当前正处在 `testing` 分支上工作",
         "`testing` 上有提交还没合并进当前分支",
+        "当前正处在 `testing` 分支上工作",
         "`testing` 还没有推送到远程仓库"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "`-d` 会保护未合并的工作；确认不要了才用 `-D`。"
       },
       {
@@ -999,9 +999,9 @@
        "title": "改名之后",
        "prompt": "本地运行 `git branch --move bad good` 并 `git push --set-upstream origin good` 后，远程仓库上有什么？",
        "options": [
-        "只剩 `bad` 分支",
+        "只剩 `good`，旧分支被自动改名",
         "`bad` 和 `good` 两个分支都在",
-        "只剩 `good`，旧分支被自动改名"
+        "只剩 `bad` 分支"
        ],
        "answer": 1,
        "explain": "推送只是新建了 `good`；旧分支要用 `git push origin --delete bad` 单独删除。"
@@ -1043,11 +1043,11 @@
        "title": "主题分支",
        "prompt": "下面哪种用法符合「主题分支」？",
        "options": [
-        "每次提交之前都先建一个与任务同名的新分支",
         "为每位组员各建一个分支并永久保留",
-        "为修一个问题建短期分支，合并后删除"
+        "为修一个问题建短期分支，合并后删除",
+        "每次提交之前都先建一个与任务同名的新分支"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "主题分支是围绕单一特性或任务的短期分支。"
       }
      ]
@@ -1073,11 +1073,11 @@
        "title": "远程跟踪分支",
        "prompt": "你在本地 `master` 上提交了两次，还没有推送。这时 `origin/master` 指向哪里？",
        "options": [
-        "服务器上 `master` 此刻的最新位置",
         "仍在上次与服务器通信时的位置",
-        "跟着本地 `master` 一起前进了两次"
+        "跟着本地 `master` 一起前进了两次",
+        "服务器上 `master` 此刻的最新位置"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "远程跟踪分支只在网络通信时更新，它记录的是最后一次看到的远程状态。"
       },
       {
@@ -1087,9 +1087,9 @@
        "title": "抓到新分支",
        "prompt": "`git fetch origin` 带回了新的 `origin/serverfix`。想在本地修改它，应运行什么？",
        "options": [
-        "`git branch -u origin/serverfix serverfix`",
+        "`git checkout origin/serverfix` 后直接提交",
         "`git checkout -b serverfix origin/serverfix`",
-        "`git checkout origin/serverfix` 后直接提交"
+        "`git branch -u origin/serverfix serverfix`"
        ],
        "answer": 1,
        "explain": "抓取不会自动创建可编辑的本地分支，需要以远程跟踪分支为起点建一个。"
@@ -1102,10 +1102,10 @@
        "prompt": "`git branch -vv` 显示某分支 `[origin/iss53: ahead 2]`，含义是什么？",
        "options": [
         "远程有 2 个提交还没有拉取",
-        "本地有 2 个提交还没有推送",
-        "该分支有 2 处未解决的冲突"
+        "该分支有 2 处未解决的冲突",
+        "本地有 2 个提交还没有推送"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`ahead` 是本地领先，`behind` 是落后。数字基于上次抓取的数据，要最新结果先 `git fetch --all`。"
       },
       {
@@ -1144,11 +1144,11 @@
        "title": "变基的结果",
        "prompt": "`master` 上是 C0→C1→C2→C3，`experiment` 从 C2 分出并提交了 C4。在 `experiment` 上执行 `git rebase master` 后，`experiment` 的历史是什么？",
        "options": [
-        "C0→C1→C2→C4→C3",
         "C0→C1→C2→C3→C4'",
+        "C0→C1→C2→C4→C3",
         "C0→C1→C2→C4，另有合并提交 C5"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "变基把 C4 引入的改动在 C3 之上重新应用，得到新提交 C4'。`master` 本身不动。"
       },
       {
@@ -1158,9 +1158,9 @@
        "title": "变基的准则",
        "prompt": "下面哪种情况**不应该**变基？",
        "options": [
-        "主题分支只有自己在用，从未推送过",
+        "提交只在本地，想在推送前整理成一条直线",
         "提交已经推送到共用仓库，别人可能基于它开发",
-        "提交只在本地，想在推送前整理成一条直线"
+        "主题分支只有自己在用，从未推送过"
        ],
        "answer": 1,
        "explain": "变基会丢弃旧提交、生成新提交；别人已经基于旧提交工作时，会造成重复提交和混乱。"
@@ -1173,10 +1173,10 @@
        "prompt": "`git rebase --onto master server client` 做了什么？",
        "options": [
         "把 `server` 和 `client` 依次合并进 `master`",
-        "把 `client` 相对 `server` 多出的提交放到 `master` 上",
-        "把 `master` 变基到 `server`，再合并 `client`"
+        "把 `master` 变基到 `server`，再合并 `client`",
+        "把 `client` 相对 `server` 多出的提交放到 `master` 上"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "取 `client` 从 `server` 分叉之后的补丁，在 `master` 上重放，`server` 的改动不会带过来。"
       }
      ]
@@ -1209,11 +1209,11 @@
        "title": "裸仓库",
        "prompt": "服务器上的远程仓库通常是「裸仓库」。它的特点是？",
        "options": [
-        "没有任何提交记录的新仓库",
         "没有工作目录，只保存 Git 数据",
+        "没有任何提交记录的新仓库",
         "只能读取、不能接收任何推送的仓库"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "裸仓库只有 `.git` 目录里的内容，专门用来接收推送和提供克隆。"
       },
       {
@@ -1223,11 +1223,11 @@
        "title": "匿名访问",
        "prompt": "下面哪种协议**不支持**匿名只读访问？",
        "options": [
-        "智能 HTTP 协议",
         "Git 协议",
-        "SSH 协议"
+        "SSH 协议",
+        "智能 HTTP 协议"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "SSH 要求每个访问者先认证身份；Git 协议和智能 HTTP 都可以向匿名用户提供读取。"
       }
      ]
@@ -1265,11 +1265,11 @@
        "title": "组写权限",
        "prompt": "多人通过各自账号向同一个服务器仓库推送，初始化时应加什么选项来设置组写权限？",
        "options": [
-        "`git init --bare --force`",
         "`git init --bare --global`",
-        "`git init --bare --shared`"
+        "`git init --bare --shared`",
+        "`git init --bare --force`"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "`--shared` 会让仓库目录具有组可写权限。"
       }
      ]
@@ -1296,11 +1296,11 @@
        "title": "发哪一个",
        "prompt": "用 `ssh-keygen` 生成密钥后，应该把哪个文件交给 Git 服务器或管理员？",
        "options": [
-        "不带扩展名的私钥",
         "带 `.pub` 扩展名的公钥",
+        "不带扩展名的私钥",
         "两个文件一起打包发送"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "公钥可以公开；私钥只留在自己机器上，任何人拿到它都能冒充你。"
       }
      ]
@@ -1327,11 +1327,11 @@
        "title": "授权文件",
        "prompt": "用系统账号 `git` 为多人提供 SSH 访问时，各人的公钥应追加到哪里？",
        "options": [
-        "`git` 用户的 `.ssh/authorized_keys`",
         "各开发者本机的 `.ssh/known_hosts`",
-        "服务器裸仓库目录里的 `config` 配置文件"
+        "服务器裸仓库目录里的 `config` 配置文件",
+        "`git` 用户的 `.ssh/authorized_keys`"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "`authorized_keys` 列出允许登录该账号的公钥。"
       },
       {
@@ -1373,10 +1373,10 @@
        "prompt": "用 Git 协议（`git daemon`）提供服务，最合适的场合是？",
        "options": [
         "需要身份验证的多人推送",
-        "公开项目的快速只读下载",
-        "在不可信网络上传输机密代码"
+        "在不可信网络上传输机密代码",
+        "公开项目的快速只读下载"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "Git 协议没有认证和加密，适合公开的只读访问。"
       }
      ]
@@ -1404,10 +1404,10 @@
        "prompt": "智能 HTTP 相比「哑」HTTP 的主要进步是什么？",
        "options": [
         "不需要 Web 服务器就能单独运行",
-        "能与客户端协商数据，还能认证后推送",
-        "只提供静态文件，因此配置更简单"
+        "只提供静态文件，因此配置更简单",
+        "能与客户端协商数据，还能认证后推送"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "哑协议只是把仓库文件当静态资源提供，只能读。"
       }
      ]
@@ -1434,11 +1434,11 @@
        "title": "GitWeb 是什么",
        "prompt": "GitWeb 提供的是什么？",
        "options": [
+        "带账号和合并请求的协作平台",
         "在网页里编辑并提交代码的编辑器",
-        "在网页上浏览仓库的界面",
-        "带账号和合并请求的协作平台"
+        "在网页上浏览仓库的界面"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "GitWeb 是一个简单的网页浏览器；带用户和合并请求管理的是 GitLab 一类平台。"
       }
      ]
@@ -1465,11 +1465,11 @@
        "title": "合并请求",
        "prompt": "在 GitLab 上没有某项目推送权限的人，通常怎样贡献代码？",
        "options": [
-        "分叉项目，推送后发起合并请求",
         "让管理员把自己的密码告诉他",
+        "分叉项目，推送后发起合并请求",
         "直接向原项目强制推送一个分支"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "分叉得到自己可写的副本，再通过合并请求让维护者审查合入。"
       }
      ]
@@ -1496,11 +1496,11 @@
        "title": "托管的好处",
        "prompt": "不想自己维护服务器，但要和同学共享仓库，合理的做法是？",
        "options": [
-        "把仓库放到第三方代码托管网站",
         "把 `.git` 目录用聊天软件传来传去",
-        "每人各自提交，学期末手工合并"
+        "每人各自提交，学期末手工合并",
+        "把仓库放到第三方代码托管网站"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "托管网站省去了搭建和维护服务器的工作。"
       }
      ]
@@ -1546,8 +1546,8 @@
        "title": "集成管理者",
        "prompt": "在集成管理者工作流中，贡献者把改动推送到哪里？",
        "options": [
-        "维护者电脑上的仓库",
         "维护者的主仓库",
+        "维护者电脑上的仓库",
         "自己的公开仓库"
        ],
        "answer": 2,
@@ -1576,11 +1576,11 @@
        "title": "提交说明",
        "prompt": "按书中建议，哪一种提交说明最合适？",
        "options": [
-        "把所有改动细节挤在很长的一行里",
         "首行简短概括，空一行后再写详细说明",
+        "把所有改动细节挤在很长的一行里",
         "每次都写 `update`，细节看差异即可"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "首行控制在 50 个字符左右，正文与首行之间空一行，这样各种工具显示都正常。"
       },
       {
@@ -1601,11 +1601,11 @@
        "title": "拆分提交",
        "prompt": "周末修了两个无关的 bug，改在不同文件里，推荐怎么提交？",
        "options": [
-        "全部做完一周后再统一提交",
         "合成一次提交，说明里写「周末工作」",
-        "每个问题单独暂存、单独提交"
+        "每个问题单独暂存、单独提交",
+        "全部做完一周后再统一提交"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "每个提交是一个逻辑上独立的改动，日后审查或撤销都更容易。"
       },
       {
@@ -1616,10 +1616,10 @@
        "prompt": "`git log --no-merges issue54..origin/master` 列出的是哪些提交？",
        "options": [
         "在 `issue54` 上、但不在 `origin/master` 上的",
-        "在 `origin/master` 上、但不在 `issue54` 上的",
-        "两个分支共同拥有的"
+        "两个分支共同拥有的",
+        "在 `origin/master` 上、但不在 `issue54` 上的"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`A..B` 表示能从 B 到达但不能从 A 到达的提交。"
       },
       {
@@ -1629,11 +1629,11 @@
        "title": "压缩合并",
        "prompt": "维护者执行 `git merge --squash featureB` 后，还需做什么、结果如何？",
        "options": [
-        "无需操作，已生成带两个父的合并提交",
         "再提交一次，得到只有一个父提交的提交",
+        "无需操作，已生成带两个父的合并提交",
         "执行变基，`featureB` 会被自动删除"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "`--squash` 把改动放进工作目录和暂存区，但不生成合并提交。"
       }
      ]
@@ -1660,11 +1660,11 @@
        "title": "先放主题分支",
        "prompt": "收到一批别人贡献的改动时，书中建议先怎么做？",
        "options": [
-        "建一个主题分支应用它们，测试后再合并",
         "直接应用到 `master` 上，有问题再说",
-        "先打一个发布标签，再应用到标签上"
+        "先打一个发布标签，再应用到标签上",
+        "建一个主题分支应用它们，测试后再合并"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "主题分支把尚未确认的工作隔离开，不满意可以直接丢弃。"
       },
       {
@@ -1724,8 +1724,8 @@
        "title": "SSH 设置",
        "prompt": "要用 SSH 方式访问 GitHub，需要在账户设置里添加什么？",
        "options": [
-        "仓库的克隆地址",
         "本机生成的私钥",
+        "仓库的克隆地址",
         "本机生成的公钥"
        ],
        "answer": 2,
@@ -1754,11 +1754,11 @@
        "title": "分叉",
        "prompt": "你没有某个 GitHub 项目的推送权限，想提交改进。第一步通常是？",
        "options": [
-        "给维护者发邮件索要账号",
         "分叉（Fork）该项目到自己账户下",
-        "直接 `git push` 到原项目的新分支"
+        "直接 `git push` 到原项目的新分支",
+        "给维护者发邮件索要账号"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "分叉得到一个自己有写权限的副本，改完推上去再发起拉取请求。"
       },
       {
@@ -1768,9 +1768,9 @@
        "title": "更新拉取请求",
        "prompt": "拉取请求提交后，评审要求再改一处。应该怎么做？",
        "options": [
-        "在评论区粘贴改好的整个文件",
+        "关掉原请求，重新分叉一次项目",
         "在同一分支上提交并推送，请求会自动更新",
-        "关掉原请求，重新分叉一次项目"
+        "在评论区粘贴改好的整个文件"
        ],
        "answer": 1,
        "explain": "拉取请求跟踪的是分支，分支上的新提交会自动出现在其中。"
@@ -1782,11 +1782,11 @@
        "title": "跟上上游",
        "prompt": "拉取请求提示与目标分支冲突。合理的处理办法是？",
        "options": [
+        "删除自己的分支，让维护者照描述重新写",
         "把自己的主题分支改名为 `master` 后强推",
-        "把上游主分支合并进自己的主题分支，解决冲突后推送",
-        "删除自己的分支，让维护者照描述重新写"
+        "把上游主分支合并进自己的主题分支，解决冲突后推送"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "添加上游远程、抓取、合并、解决冲突，再推回同一分支。"
       }
      ]
@@ -1813,11 +1813,11 @@
        "title": "本地测试请求",
        "prompt": "维护者想在本地获取编号 7 的拉取请求，但不添加对方仓库。可以抓取哪个引用？",
        "options": [
-        "`refs/heads/pull/7`",
         "`refs/pull/7/head`",
+        "`refs/heads/pull/7`",
         "`refs/tags/pull-7`"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "GitHub 为每个拉取请求提供 `refs/pull/<编号>/head` 引用。"
       },
       {
@@ -1827,9 +1827,9 @@
        "title": "贡献指南",
        "prompt": "仓库里放哪个文件，别人发起拉取请求时会看到链接提示？",
        "options": [
-        "`.gitattributes`",
+        "`.gitignore`",
         "`CONTRIBUTING`",
-        "`.gitignore`"
+        "`.gitattributes`"
        ],
        "answer": 1,
        "explain": "`CONTRIBUTING` 用来说明提交贡献的要求。"
@@ -1858,11 +1858,11 @@
        "title": "团队权限",
        "prompt": "在 GitHub 组织里给一批人统一授予某些仓库的权限，应使用？",
        "options": [
+        "标签（Tag）",
         "分叉（Fork）",
-        "团队（Team）",
-        "标签（Tag）"
+        "团队（Team）"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "组织下的团队关联成员和仓库，并设置读、写、管理权限。"
       }
      ]
@@ -1925,11 +1925,11 @@
        "title": "祖先引用",
        "prompt": "提交 M 是一次合并提交，第一父提交是 A，第二父提交是 B；A 的父提交是 C。`M~2` 和 `M^2` 分别是哪个提交？",
        "options": [
-        "`M~2` 是 C，`M^2` 是 B",
         "`M~2` 是 B，`M^2` 是 C",
-        "`M~2` 和 `M^2` 都是 C"
+        "`M~2` 和 `M^2` 都是 C",
+        "`M~2` 是 C，`M^2` 是 B"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "`~n` 沿第一父提交向上走 n 步；`^2` 取合并提交的第二个父提交。"
       },
       {
@@ -1954,11 +1954,11 @@
        "title": "引用日志",
        "prompt": "刚克隆的仓库里能用 `HEAD@{2.months.ago}` 看到原作者两个月前本地的操作吗？",
        "options": [
-        "能，但只限 `master` 分支上的记录",
         "能，引用日志会随克隆一起复制",
-        "不能，引用日志只记录本机发生过的移动"
+        "不能，引用日志只记录本机发生过的移动",
+        "能，但只限 `master` 分支上的记录"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "引用日志是本地的，记录的是你这个仓库里 `HEAD` 和分支的历史位置。"
       }
      ]
@@ -1984,9 +1984,9 @@
        "title": "部分暂存",
        "prompt": "一个文件里改了两处无关内容，只想把其中一处放进这次提交，用什么？",
        "options": [
-        "`git commit -a`",
+        "`git add -A`",
         "`git add -p`",
-        "`git add -A`"
+        "`git commit -a`"
        ],
        "answer": 1,
        "explain": "`-p`（`--patch`）逐块询问是否暂存。"
@@ -2026,11 +2026,11 @@
        "title": "临时收起",
        "prompt": "功能写到一半，要切到另一个分支修急事，又不想做半成品提交。用什么？",
        "options": [
-        "`git stash`",
         "`git clean`",
+        "`git stash`",
         "`git reset --hard`"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "贮藏保存未提交的修改，之后用 `git stash pop` 或 `apply` 取回。另两个命令会丢弃东西。"
       },
       {
@@ -2040,11 +2040,11 @@
        "title": "apply 与 pop",
        "prompt": "`git stash apply` 和 `git stash pop` 的区别是？",
        "options": [
+        "`apply` 只能用于当前分支产生的贮藏",
         "`pop` 会把贮藏内容直接提交到分支",
-        "`pop` 应用成功后会从贮藏栈中删掉该项",
-        "`apply` 只能用于当前分支产生的贮藏"
+        "`pop` 应用成功后会从贮藏栈中删掉该项"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`apply` 保留贮藏项；`pop` 应用后丢弃。"
       },
       {
@@ -2085,11 +2085,11 @@
        "title": "签名标签",
        "prompt": "给标签做 GPG 签名，用哪个选项？",
        "options": [
-        "`git tag -s`",
         "`git tag -a`",
+        "`git tag -s`",
         "`git tag -d`"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "`-s` 创建签名标签，`git tag -v` 验证；`-a` 只是附注标签，不签名。"
       }
      ]
@@ -2115,11 +2115,11 @@
        "title": "搜索代码",
        "prompt": "想在工作目录的跟踪文件里查找字符串并显示行号，用哪条？",
        "options": [
-        "`git grep -n strtol`",
         "`git log --grep=strtol`",
+        "`git grep -n strtol`",
         "`git diff -S strtol`"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "`git grep -n` 搜文件内容；`git log --grep` 搜的是提交说明。"
       },
       {
@@ -2129,11 +2129,11 @@
        "title": "函数的演变",
        "prompt": "想看文件 `zlib.c` 中函数 `git_deflate_bound` 每一次改动的历史，用什么？",
        "options": [
+        "`git log -S zlib.c git_deflate_bound`",
         "`git blame git_deflate_bound zlib.c`",
-        "`git log -L :git_deflate_bound:zlib.c`",
-        "`git log -S zlib.c git_deflate_bound`"
+        "`git log -L :git_deflate_bound:zlib.c`"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`-L :函数名:文件` 按行历史追踪一个函数。"
       }
      ]
@@ -2175,10 +2175,10 @@
        "prompt": "接上题，把列表中 C 和 D 前面的 `pick` 改成 `squash`，保存后历史是什么？",
        "options": [
         "A、B 之后什么也没有，C、D 被丢弃",
-        "A 之后只有一个合并了 B、C、D 内容的提交",
-        "A、B、C 三个提交，D 并入了 C"
+        "A、B、C 三个提交，D 并入了 C",
+        "A 之后只有一个合并了 B、C、D 内容的提交"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`squash` 把该提交并入它上面一行的提交，C 并入 B，D 再并入，结果是一个提交。"
       },
       {
@@ -2188,11 +2188,11 @@
        "title": "改写的前提",
        "prompt": "想修改第 3 个之前的提交说明。开始前最需要确认什么？",
        "options": [
-        "工作目录里有尚未暂存的修改",
         "这些提交还没有推送给别人使用",
+        "工作目录里有尚未暂存的修改",
         "当前分支的名字是 `master`"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "改写会改变这些提交及其后所有提交的 SHA-1。"
       },
       {
@@ -2229,9 +2229,9 @@
        "title": "--soft 之后",
        "prompt": "分支上最新两次提交是 v2、v3，工作目录干净。执行 `git reset --soft HEAD~` 后，状态是什么？",
        "options": [
-        "分支仍指向 v3，只有暂存区被清空",
-        "分支指向 v2，v3 的改动彻底消失",
         "分支指向 v2，改动在工作目录但未暂存",
+        "分支指向 v2，v3 的改动彻底消失",
+        "分支仍指向 v3，只有暂存区被清空",
         "分支指向 v2，v3 的改动在暂存区"
        ],
        "answer": 3,
@@ -2244,11 +2244,11 @@
        "title": "默认模式",
        "prompt": "同样的初始状态，执行不带选项的 `git reset HEAD~`，结果是什么？",
        "options": [
-        "暂存区回到 v2，工作目录仍是 v3 内容",
         "暂存区和工作目录都回到 v2",
-        "只有工作目录回到 v2，暂存区仍是 v3"
+        "只有工作目录回到 v2，暂存区仍是 v3",
+        "暂存区回到 v2，工作目录仍是 v3 内容"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "默认是 `--mixed`：移动分支并用它更新暂存区，不碰工作目录。"
       },
       {
@@ -2302,11 +2302,11 @@
        "title": "撤销合并",
        "prompt": "合并出现冲突，暂时不想处理，想回到合并前的状态，用哪条？",
        "options": [
-        "`git merge --abort`",
         "`git commit -a`",
-        "`git branch -d`"
+        "`git branch -d`",
+        "`git merge --abort`"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "`git merge --abort` 尝试恢复到合并之前；开始合并前保持工作目录干净最稳妥。"
       },
       {
@@ -2330,11 +2330,11 @@
        "title": "撤销已推送的合并",
        "prompt": "一个错误的合并提交已经推送出去。不改写历史地撤销它，用什么？",
        "options": [
-        "`git rebase -i HEAD~1`",
         "`git reset --hard HEAD~`",
-        "`git revert -m 1 HEAD`"
+        "`git revert -m 1 HEAD`",
+        "`git rebase -i HEAD~1`"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "`revert` 生成一个抵消改动的新提交；`-m 1` 指定保留第一父提交一侧。另两种会改写历史。"
       }
      ]
@@ -2392,10 +2392,10 @@
        "prompt": "想知道 `main.c` 第 12 到 22 行分别是哪次提交最后修改的，用哪条？",
        "options": [
         "`git log -p -12 main.c`",
-        "`git blame -L 12,22 main.c`",
-        "`git bisect 12 22 main.c`"
+        "`git bisect 12 22 main.c`",
+        "`git blame -L 12,22 main.c`"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`git blame` 给每一行标注提交和作者。"
       },
       {
@@ -2405,12 +2405,12 @@
        "title": "二分查找",
        "prompt": "某个版本之后程序坏了，中间有 100 次提交。用 `git bisect` 大约需要测试几次能定位？",
        "options": [
-        "约 100 次",
-        "约 2 次",
+        "约 50 次",
         "约 7 次",
-        "约 50 次"
+        "约 100 次",
+        "约 2 次"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "二分查找每次排除一半，2 的 7 次方是 128。"
       }
      ]
@@ -2452,10 +2452,10 @@
        "prompt": "主项目对子模块记录的是什么？",
        "options": [
         "子模块最新分支的名字",
-        "子模块仓库里某个确定的提交",
-        "子模块全部文件的副本"
+        "子模块全部文件的副本",
+        "子模块仓库里某个确定的提交"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "所以子模块更新后，主项目要提交一次新的指向。"
       }
      ]
@@ -2513,11 +2513,11 @@
        "title": "replace 的作用",
        "prompt": "`git replace` 做的是什么？",
        "options": [
-        "让 Git 读某对象时改读另一个对象",
         "直接改写原提交对象的内容",
-        "把一个分支里的提交整体换成另一个分支的"
+        "把一个分支里的提交整体换成另一个分支的",
+        "让 Git 读某对象时改读另一个对象"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "原对象不变，SHA-1 也不变，只是查看时用替换对象。"
       }
      ]
@@ -2544,11 +2544,11 @@
        "title": "记住密码",
        "prompt": "HTTPS 推送时不想每次输入凭证，但也不想存到磁盘上，用哪个助手？",
        "options": [
-        "`credential.helper cache`",
         "`credential.helper store`",
+        "`credential.helper cache`",
         "`credential.helper none`"
        ],
-       "answer": 0,
+       "answer": 1,
        "explain": "`cache` 只在内存中保存一段时间；`store` 以明文写入磁盘文件。"
       }
      ]
@@ -2581,11 +2581,11 @@
        "title": "换行符",
        "prompt": "在 Windows 上开发、仓库里统一用 LF，`core.autocrlf` 通常设为？",
        "options": [
-        "`false`",
+        "`true`",
         "`input`",
-        "`true`"
+        "`false`"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "`true` 在检出时转成 CRLF、提交时转回 LF；`input` 只在提交时转换，适合 Linux 和 macOS。"
       },
       {
@@ -2595,9 +2595,9 @@
        "title": "全局忽略",
        "prompt": "想让所有仓库都忽略编辑器临时文件，用哪个配置项？",
        "options": [
-        "`commit.template`",
+        "`core.editor`",
         "`core.excludesfile`",
-        "`core.editor`"
+        "`commit.template`"
        ],
        "answer": 1,
        "explain": "`core.excludesfile` 指向一个全局生效的忽略规则文件。"
@@ -2627,10 +2627,10 @@
        "prompt": "想让 Git 把某类文件当二进制处理、不做换行转换，应写在哪个文件？",
        "options": [
         "`.gitignore`",
-        "`.gitattributes`",
-        "`.gitmodules`"
+        "`.gitmodules`",
+        "`.gitattributes`"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "`.gitattributes` 按路径指定属性；`.gitignore` 只决定哪些文件不跟踪。"
       }
      ]
@@ -2657,11 +2657,11 @@
        "title": "提交前检查",
        "prompt": "想在每次提交前自动运行代码检查，不通过就中止提交，用哪个钩子？",
        "options": [
-        "`pre-receive`",
+        "`pre-commit`",
         "`post-commit`",
-        "`pre-commit`"
+        "`pre-receive`"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "`pre-commit` 以非零值退出会中止提交；`post-commit` 在提交完成后才运行。"
       },
       {
@@ -2671,11 +2671,11 @@
        "title": "钩子会被克隆吗",
        "prompt": "同学克隆你的仓库后，你本地 `.git/hooks` 里的脚本会自动在他那边生效吗？",
        "options": [
-        "只有 `pre-push` 会生效",
         "会，钩子和提交一起传输",
-        "不会，客户端钩子不随克隆复制"
+        "不会，客户端钩子不随克隆复制",
+        "只有 `pre-push` 会生效"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "要强制执行的规则应放在服务器端钩子上。"
       }
      ]
@@ -2702,8 +2702,8 @@
        "title": "在哪里强制",
        "prompt": "要保证不符合格式的提交说明无法进入共享仓库，检查应放在哪里？",
        "options": [
-        "每个人克隆下来的仓库的 `pre-commit` 钩子",
         "每个人本地的 `commit-msg` 钩子",
+        "每个人克隆下来的仓库的 `pre-commit` 钩子",
         "服务器端的 `update` 或 `pre-receive` 钩子"
        ],
        "answer": 2,
@@ -2738,11 +2738,11 @@
        "title": ".git 里有什么",
        "prompt": "下面哪一项是 `.git` 目录中保存实际数据内容的地方？",
        "options": [
-        "`hooks` 目录",
         "`HEAD` 文件",
-        "`objects` 目录"
+        "`objects` 目录",
+        "`hooks` 目录"
        ],
-       "answer": 2,
+       "answer": 1,
        "explain": "`objects` 是对象数据库；`HEAD` 指出当前分支；`hooks` 放钩子脚本。"
       },
       {
@@ -2779,11 +2779,11 @@
        "title": "对象类型",
        "prompt": "保存「目录里有哪些文件、各叫什么名字」的是哪种对象？",
        "options": [
-        "树对象",
         "数据对象（blob）",
-        "提交对象"
+        "提交对象",
+        "树对象"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "blob 只存文件内容，不存文件名；树对象记录名字、模式和指向的对象。"
       },
       {
@@ -2793,11 +2793,11 @@
        "title": "相同内容",
        "prompt": "两个文件名不同、内容完全相同的文件，暂存后对象库里新增几个 blob？",
        "options": [
-        "0 个",
+        "1 个",
         "2 个",
-        "1 个"
+        "0 个"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "blob 的 SHA-1 只由内容（加类型和长度的头部）决定，相同内容只存一份。"
       },
       {
@@ -2856,8 +2856,8 @@
        "title": "HEAD 文件",
        "prompt": "在 `master` 分支上查看 `.git/HEAD`，内容是什么样的？",
        "options": [
-        "`refs/remotes/origin/HEAD`",
         "最新提交的 40 位 SHA-1",
+        "`refs/remotes/origin/HEAD`",
         "`ref: refs/heads/master`"
        ],
        "answer": 2,
@@ -2870,11 +2870,11 @@
        "title": "分支文件",
        "prompt": "`.git/refs/heads/test` 这个引用里保存的是什么？",
        "options": [
-        "该分支全部提交的列表",
         "一个提交对象的 SHA-1",
+        "该分支全部提交的列表",
         "分支创建时的工作目录快照"
        ],
-       "answer": 1,
+       "answer": 0,
        "explain": "一个分支就是指向某个提交的引用。"
       }
      ]
@@ -2900,11 +2900,11 @@
        "title": "包文件",
        "prompt": "大文件只改了几行，松散对象会存两份完整内容。运行 `git gc` 打包后会怎样？",
        "options": [
-        "两份各自压缩，体积基本不变",
+        "一份完整保存，另一份存成差异",
         "两份合并，旧版本不再能取回",
-        "一份完整保存，另一份存成差异"
+        "两份各自压缩，体积基本不变"
        ],
-       "answer": 2,
+       "answer": 0,
        "explain": "包文件对相似对象做增量压缩，通常保留较新版本的完整内容。"
       }
      ]
@@ -2931,11 +2931,11 @@
        "title": "引用规范",
        "prompt": "`+refs/heads/*:refs/remotes/origin/*` 中开头的 `+` 表示什么？",
        "options": [
-        "即使不能快进也更新引用",
         "抓取后自动合并到当前分支",
-        "同时删除远程已不存在的分支"
+        "同时删除远程已不存在的分支",
+        "即使不能快进也更新引用"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "格式是 `+<源>:<目标>`，`+` 允许非快进更新。"
       }
      ]
@@ -2962,11 +2962,11 @@
        "title": "智能协议",
        "prompt": "智能传输协议相比哑协议多了什么？",
        "options": [
-        "服务器端有进程与客户端协商要传哪些对象",
         "客户端直接读取服务器上的静态文件",
-        "传输时不再使用包文件"
+        "传输时不再使用包文件",
+        "服务器端有进程与客户端协商要传哪些对象"
        ],
-       "answer": 0,
+       "answer": 2,
        "explain": "智能协议两端各有进程交换信息，只发送对方缺少的数据。"
       }
      ]
@@ -3007,10 +3007,10 @@
        "prompt": "提交过一个大文件，下一次提交里删掉了它。仓库体积会明显变小吗？",
        "options": [
         "会，删除提交会同时清掉旧对象",
-        "不会，历史提交仍引用着它",
-        "会，下次推送时自动丢弃"
+        "会，下次推送时自动丢弃",
+        "不会，历史提交仍引用着它"
        ],
-       "answer": 1,
+       "answer": 2,
        "explain": "只要历史里还有提交指向它，每次克隆都会带上；要彻底去掉需要改写历史。"
       }
      ]

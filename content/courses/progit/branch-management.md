@@ -93,8 +93,10 @@ $ git branch --all
   remotes/origin/main
 ```
 
-远程上已经有了新分支，但旧名字的分支还在，用下面的命令删掉它：
+注意，你现在位于分支 `corrected-branch-name` 上，远程上也有了它。但旧名字的分支还在远程上，可以用下面的命令删掉：
 
 ```console
 $ git push origin --delete bad-branch-name
 ```
+
+现在，错误的分支名已经完全换成了正确的名字。

@@ -1,6 +1,7 @@
 /**
- * 中文版落后于英文版、读者照着做会出错或缺了常用操作的地方。每条 [页, 语言, 原文, 换成]；
- * 原文对不上时构建会报出来。以下补译与改动由海纳协会完成。
+ * 两类改动，每条 [页, 语言, 原文（字符串或正则）, 换成]，原文对不上时构建会报出来：
+ * 1. 中文版落后于英文版、读者照着做会出错或缺了常用操作的地方，补译（海纳协会完成）；
+ * 2. 只有一种语言有、且对学员无用的段落（旧链接、外部推广、master 改名专节），删掉以保证对照模式不错位。
  */
 const fence = (s) => `\`\`\`console\n${s}\n\`\`\``;
 const after = (page, find, add) => [page, "zh", find, `${find}\n\n${add}`];
@@ -108,9 +109,11 @@ ${fence(`$ git branch --all
   remotes/origin/corrected-branch-name
   remotes/origin/main`)}
 
-远程上已经有了新分支，但旧名字的分支还在，用下面的命令删掉它：
+注意，你现在位于分支 \`corrected-branch-name\` 上，远程上也有了它。但旧名字的分支还在远程上，可以用下面的命令删掉：
 
-${fence("$ git push origin --delete bad-branch-name")}`,
+${fence("$ git push origin --delete bad-branch-name")}
+
+现在，错误的分支名已经完全换成了正确的名字。`,
   ),
   // git switch
   after(
@@ -138,9 +141,44 @@ ${fence("$ git push origin --delete bad-branch-name")}`,
   ["help", "zh", "Freenode IRC 服务器 <https://freenode.net>", "Libera Chat IRC 服务器 <https://libera.chat/>"],
   ["commands", "zh", "`git send-mail` 命令用来", "`git send-email` 命令用来"],
   ["replace", "zh", "`622e882` 占位", "`622e88e` 占位"],
-  ["advanced-merging", "zh", "使用的 &lt;[“三点”]", "使用的 [“三点”]"],
   ["advanced-merging", "zh", "之前在 &lt;[“三点”]", "之前在 [“三点”]"],
   ["commands", "zh", "较长的选项可以。", "较长的选项可以缩写。"],
   ["github-contributing", "zh", "我们在 &lt;[“主题分支”]", "我们在 [“主题分支”]"],
   ["commands", "zh", "在 &lt;_merge_log>> 和", "在 [“合并日志”](/courses/progit/learn/advanced-merging) 和"],
+  // —— 以下是删掉单语段落、补齐对照 ——
+  ["branch-management", "en", / Do not rename a branch like master\/main\/mainline without having read[^\n]*/, ""],
+  ["branch-management", "en", /\n### Changing the master branch name[\s\S]*$/, ""],
+  ["distributed-workflows", "en", /## Patterns for Managing Source Code Branches[\s\S]*?(?=## Workflows Summary)/, ""],
+  ["contributing", "en", /> \*\*Tip\*\*\n>\n> For help on configuring your system and email[^\n]*\n/, ""],
+  ["github-contributing", "zh", "### GitHub 风格的 Markdown\n\n", ""],
+  ["installing", "zh", /你也可以将它作为 GitHub for macOS 的一部分来安装[^\n]*\n\n/, ""],
+  ["gitlab", "zh", /无论如何，跟着 GitLab 社区版的 readme 文件[^\n]*/, "更多信息请阅读 [GitLab Community Edition (CE) readme](https://gitlab.com/gitlab-org/gitlab-foss/-/blob/master/README.md)。"],
+  [
+    "viewing-history", "zh", /最后一个很实用的 `git log` 选项是路径（path）[^\n]*/,
+    `最后一个很实用的 \`git log\` 过滤选项是路径（path）。如果只关心某些文件或目录的历史，可以在选项的最后指定它们的路径。因为放在最后，要用两个短划线（\`--\`）把前面的选项和后面的路径分开：
+
+${fence("$ git log -- path/to/file")}`,
+  ],
+  [
+    "branches-in-a-nutshell", "zh", /!\[[^\]]*\]\(img\/checkout-master\.webp\)/,
+    `> **注意：\`git log\` 并不总是显示所有分支**
+>
+> 现在运行 \`git log\`，你可能找不到刚建的 testing 分支。分支没有消失，只是 Git 默认只显示当前检出分支之下的提交历史。要看某个分支用 \`git log testing\`，要看所有分支加上 \`--all\`。
+
+![检出时 HEAD 随之移动](img/checkout-master.webp)`,
+  ],
+  [
+    "rewriting-history", "zh", "变基进行到一半如果觉得不对",
+    `注意列表中最后一个提交（\`f7f3f6d\`）没有变化：它虽然出现在脚本里，但标记为 “pick”，且在任何改动之前就已应用，所以 Git 保持它原样。
+
+## 删除一个提交
+
+想丢掉某个提交，也可以用 \`rebase -i\`：在列表里把它前面的词改成 “drop”，或者直接删掉那一行。
+
+${fence("pick 461cb2a This commit is OK\ndrop 5aecc10 This commit is broken")}
+
+由于 Git 构造提交对象的方式，删除或修改一个提交会导致它之后的所有提交都被重写。回退得越远，要重建的提交越多；后面的提交如果依赖被删掉的那个，还会产生很多合并冲突。
+
+变基进行到一半如果觉得不对`,
+  ],
 ];

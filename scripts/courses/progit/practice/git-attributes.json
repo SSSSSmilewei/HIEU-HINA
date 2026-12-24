@@ -6,11 +6,12 @@
   "title": "按路径设置",
   "prompt": "想让 Git 把某类文件当二进制处理、不做换行转换，应写在哪个文件？",
   "options": [
-   "`.gitattributes`",
    "`.gitignore`",
-   "`.gitmodules`"
+   "`.gitmodules`",
+   "`.gitattributes`"
   ],
-  "answer": 0,
-  "explain": "`.gitattributes` 按路径指定属性；`.gitignore` 只决定哪些文件不跟踪。"
+  "answer": 2,
+  "explain": "`.gitattributes` 按路径指定属性；`.gitignore` 只决定哪些文件不跟踪。",
+  "keepOrder": true
  }
 ]

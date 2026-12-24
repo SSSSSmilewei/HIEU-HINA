@@ -27,7 +27,8 @@
    "`git checkout HEAD -- secret.txt`"
   ],
   "answer": 0,
-  "explain": "带 `--staged` 只动暂存区。不带它是用暂存区内容覆盖工作目录；`git rm -f` 会把文件删掉。"
+  "explain": "带 `--staged` 只动暂存区。不带它是用暂存区内容覆盖工作目录；`git rm -f` 会把文件删掉。",
+  "keepOrder": true
  },
  {
   "id": "q-danger",
@@ -36,11 +37,12 @@
   "title": "最危险的一条",
   "prompt": "哪条命令会让工作目录里尚未提交的修改丢失，而且 Git 很难帮你找回？",
   "options": [
-   "`git checkout -- main.c`",
    "`git commit --amend --no-edit`",
+   "`git checkout -- main.c`",
    "`git reset HEAD main.c`"
   ],
-  "answer": 0,
-  "explain": "`git checkout -- <文件>`（或 `git restore <文件>`）直接覆盖本地修改。提交过的内容通常可以找回，没提交过的不行。"
+  "answer": 1,
+  "explain": "`git checkout -- <文件>`（或 `git restore <文件>`）直接覆盖本地修改。提交过的内容通常可以找回，没提交过的不行。",
+  "keepOrder": true
  }
 ]

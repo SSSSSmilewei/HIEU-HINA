@@ -11,7 +11,8 @@
    "没有任何提交，3 个文件都已暂存"
   ],
   "answer": 0,
-  "explain": "`git init` 只创建 `.git` 目录。要开始跟踪还得 `git add`，再 `git commit` 才有第一次提交。"
+  "explain": "`git init` 只创建 `.git` 目录。要开始跟踪还得 `git add`，再 `git commit` 才有第一次提交。",
+  "keepOrder": true
  },
  {
   "id": "q-clone-dir",
@@ -31,11 +32,12 @@
   "title": "克隆得到什么",
   "prompt": "`git clone` 默认从服务器取回哪些内容？",
   "options": [
-   "几乎全部数据，包括每个文件的历史版本",
    "只有默认分支最新一次提交里的文件",
+   "几乎全部数据，包括每个文件的历史版本",
    "只有目录结构，文件在打开时再下载"
   ],
-  "answer": 0,
-  "explain": "Git 的克隆默认拉取完整历史，所以任何一个克隆都可以用来重建服务器上的仓库。"
+  "answer": 1,
+  "explain": "Git 的克隆默认拉取完整历史，所以任何一个克隆都可以用来重建服务器上的仓库。",
+  "keepOrder": true
  }
 ]

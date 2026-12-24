@@ -6,12 +6,13 @@
   "title": "搜索代码",
   "prompt": "想在工作目录的跟踪文件里查找字符串并显示行号，用哪条？",
   "options": [
-   "`git grep -n strtol`",
    "`git log --grep=strtol`",
+   "`git grep -n strtol`",
    "`git diff -S strtol`"
   ],
-  "answer": 0,
-  "explain": "`git grep -n` 搜文件内容；`git log --grep` 搜的是提交说明。"
+  "answer": 1,
+  "explain": "`git grep -n` 搜文件内容；`git log --grep` 搜的是提交说明。",
+  "keepOrder": true
  },
  {
   "id": "q-logl",
@@ -20,11 +21,12 @@
   "title": "函数的演变",
   "prompt": "想看文件 `zlib.c` 中函数 `git_deflate_bound` 每一次改动的历史，用什么？",
   "options": [
-   "`git log -L :git_deflate_bound:zlib.c`",
    "`git log -S zlib.c git_deflate_bound`",
-   "`git blame git_deflate_bound zlib.c`"
+   "`git blame git_deflate_bound zlib.c`",
+   "`git log -L :git_deflate_bound:zlib.c`"
   ],
-  "answer": 0,
-  "explain": "`-L :函数名:文件` 按行历史追踪一个函数。"
+  "answer": 2,
+  "explain": "`-L :函数名:文件` 按行历史追踪一个函数。",
+  "keepOrder": true
  }
 ]

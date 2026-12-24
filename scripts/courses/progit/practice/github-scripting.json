@@ -11,6 +11,7 @@
    "定时把整个仓库打包发到邮箱"
   ],
   "answer": 0,
-  "explain": "Webhook 是服务器端事件通知；本地提交前的检查是 Git 钩子 `pre-commit`。"
+  "explain": "Webhook 是服务器端事件通知；本地提交前的检查是 Git 钩子 `pre-commit`。",
+  "keepOrder": true
  }
 ]

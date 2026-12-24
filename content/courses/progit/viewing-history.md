@@ -219,7 +219,11 @@ $ git log --since=2.weeks
 $ git log -S function_name
 ```
 
-最后一个很实用的 `git log` 选项是路径（path），如果只关心某些文件或者目录的历史提交，可以在 git log 选项的最后指定它们的路径。因为是放在最后位置上的选项，所以用两个短划线（--）隔开之前的选项和后面限定的路径名。
+最后一个很实用的 `git log` 过滤选项是路径（path）。如果只关心某些文件或目录的历史，可以在选项的最后指定它们的路径。因为放在最后，要用两个短划线（`--`）把前面的选项和后面的路径分开：
+
+```console
+$ git log -- path/to/file
+```
 
 在 [表 3](/courses/progit/learn/viewing-history) 中列出了常用的选项
 

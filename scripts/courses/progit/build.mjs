@@ -184,9 +184,9 @@ for (const p of PAGES)
     if (p.id === "commands") md = md.replace(/^# .*$/m, lang === "zh" ? "# Git 常用命令速查" : "# Git Commands");
     for (const [k, [page, lng, find, replace]] of PATCHES.entries())
       if (page === p.id && lng === lang) {
-        if (!md.includes(find)) problems.push(`补丁 ${k} 对不上：${p.id}`);
+        if (!(find instanceof RegExp ? find.test(md) : md.includes(find))) problems.push(`补丁 ${k} 对不上：${p.id}`);
         else {
-          md = md.replace(find, () => replace);
+          md = md.replace(find, () => replace).replace(/\n{3,}(?=[^\n])/g, "\n\n").trimEnd();
           used.add(k);
         }
       }

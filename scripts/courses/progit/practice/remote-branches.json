@@ -11,7 +11,8 @@
    "服务器上 `master` 此刻的最新位置"
   ],
   "answer": 0,
-  "explain": "远程跟踪分支只在网络通信时更新，它记录的是最后一次看到的远程状态。"
+  "explain": "远程跟踪分支只在网络通信时更新，它记录的是最后一次看到的远程状态。",
+  "keepOrder": true
  },
  {
   "id": "q-fetch-new",
@@ -20,12 +21,13 @@
   "title": "抓到新分支",
   "prompt": "`git fetch origin` 带回了新的 `origin/serverfix`。想在本地修改它，应运行什么？",
   "options": [
-   "`git checkout -b serverfix origin/serverfix`",
    "`git checkout origin/serverfix` 后直接提交",
+   "`git checkout -b serverfix origin/serverfix`",
    "`git branch -u origin/serverfix serverfix`"
   ],
-  "answer": 0,
-  "explain": "抓取不会自动创建可编辑的本地分支，需要以远程跟踪分支为起点建一个。"
+  "answer": 1,
+  "explain": "抓取不会自动创建可编辑的本地分支，需要以远程跟踪分支为起点建一个。",
+  "keepOrder": true
  },
  {
   "id": "q-vv",
@@ -34,12 +36,13 @@
   "title": "领先与落后",
   "prompt": "`git branch -vv` 显示某分支 `[origin/iss53: ahead 2]`，含义是什么？",
   "options": [
-   "本地有 2 个提交还没有推送",
    "远程有 2 个提交还没有拉取",
-   "该分支有 2 处未解决的冲突"
+   "该分支有 2 处未解决的冲突",
+   "本地有 2 个提交还没有推送"
   ],
-  "answer": 0,
-  "explain": "`ahead` 是本地领先，`behind` 是落后。数字基于上次抓取的数据，要最新结果先 `git fetch --all`。"
+  "answer": 2,
+  "explain": "`ahead` 是本地领先，`behind` 是落后。数字基于上次抓取的数据，要最新结果先 `git fetch --all`。",
+  "keepOrder": true
  },
  {
   "id": "q-del-remote",

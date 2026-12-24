@@ -6,12 +6,13 @@
   "title": "授权文件",
   "prompt": "用系统账号 `git` 为多人提供 SSH 访问时，各人的公钥应追加到哪里？",
   "options": [
-   "`git` 用户的 `.ssh/authorized_keys`",
    "各开发者本机的 `.ssh/known_hosts`",
-   "服务器裸仓库目录里的 `config` 配置文件"
+   "服务器裸仓库目录里的 `config` 配置文件",
+   "`git` 用户的 `.ssh/authorized_keys`"
   ],
-  "answer": 0,
-  "explain": "`authorized_keys` 列出允许登录该账号的公钥。"
+  "answer": 2,
+  "explain": "`authorized_keys` 列出允许登录该账号的公钥。",
+  "keepOrder": true
  },
  {
   "id": "q-shell",
@@ -25,6 +26,7 @@
    "`git-gui`"
   ],
   "answer": 0,
-  "explain": "`git-shell` 是只允许 Git 相关操作的受限 shell。"
+  "explain": "`git-shell` 是只允许 Git 相关操作的受限 shell。",
+  "keepOrder": true
  }
 ]

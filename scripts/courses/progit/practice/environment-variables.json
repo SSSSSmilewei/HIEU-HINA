@@ -22,6 +22,7 @@
    "`GIT_PAGER`"
   ],
   "answer": 0,
-  "explain": "这些变量优先于配置文件中的 `user.name`。"
+  "explain": "这些变量优先于配置文件中的 `user.name`。",
+  "keepOrder": true
  }
 ]

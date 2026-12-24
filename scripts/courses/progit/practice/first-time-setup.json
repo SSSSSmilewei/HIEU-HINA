@@ -6,13 +6,14 @@
   "title": "配置优先级",
   "prompt": "依次运行下面两条命令后，在 `hw` 仓库里提交，作者邮箱是哪个？\n\n```console\n$ git config --global user.email me@home.com\n$ cd hw\n$ git config user.email me@school.edu\n```",
   "options": [
-   "`me@school.edu`",
    "`me@home.com`",
+   "`me@school.edu`",
    "两个邮箱都会写进提交",
    "提交失败，提示配置冲突"
   ],
-  "answer": 0,
-  "explain": "不带 `--global` 时写进当前仓库的 `.git/config`，仓库级配置覆盖全局配置；其他仓库仍用 `me@home.com`。"
+  "answer": 1,
+  "explain": "不带 `--global` 时写进当前仓库的 `.git/config`，仓库级配置覆盖全局配置；其他仓库仍用 `me@home.com`。",
+  "keepOrder": true
  },
  {
   "id": "q-name",
@@ -32,11 +33,12 @@
   "title": "身份信息",
   "prompt": "用错误的 `user.email` 提交了几次后，才改正全局配置。已有的那几次提交会怎样？",
   "options": [
-   "仍然保留提交时写入的旧邮箱",
    "自动换成新配置里的邮箱",
-   "从历史中消失，需要重新提交"
+   "从历史中消失，需要重新提交",
+   "仍然保留提交时写入的旧邮箱"
   ],
-  "answer": 0,
-  "explain": "用户名和邮箱在提交时写进提交对象，改配置只影响之后的提交。"
+  "answer": 2,
+  "explain": "用户名和邮箱在提交时写进提交对象，改配置只影响之后的提交。",
+  "keepOrder": true
  }
 ]

@@ -11,7 +11,8 @@
    "`testing` 还没有推送到远程仓库"
   ],
   "answer": 0,
-  "explain": "`-d` 会保护未合并的工作；确认不要了才用 `-D`。"
+  "explain": "`-d` 会保护未合并的工作；确认不要了才用 `-D`。",
+  "keepOrder": true
  },
  {
   "id": "q-no-merged",
@@ -31,11 +32,12 @@
   "title": "改名之后",
   "prompt": "本地运行 `git branch --move bad good` 并 `git push --set-upstream origin good` 后，远程仓库上有什么？",
   "options": [
-   "`bad` 和 `good` 两个分支都在",
    "只剩 `good`，旧分支被自动改名",
+   "`bad` 和 `good` 两个分支都在",
    "只剩 `bad` 分支"
   ],
-  "answer": 0,
-  "explain": "推送只是新建了 `good`；旧分支要用 `git push origin --delete bad` 单独删除。"
+  "answer": 1,
+  "explain": "推送只是新建了 `good`；旧分支要用 `git push origin --delete bad` 单独删除。",
+  "keepOrder": true
  }
 ]

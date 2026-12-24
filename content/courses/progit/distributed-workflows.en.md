@@ -56,14 +56,6 @@ This is a variant of a multiple-repository workflow. It's generally used by huge
 
 This kind of workflow isn't common, but can be useful in very big projects, or in highly hierarchical environments. It allows the project leader (the dictator) to delegate much of the work and collect large subsets of code at multiple points before integrating them.
 
-## Patterns for Managing Source Code Branches
-
-> **Note**
->
-> Martin Fowler has made a guide "Patterns for Managing Source Code Branches". This guide covers all the common Git workflows, and explains how/when to use them. There's also a section comparing high and low integration frequencies.
->
-> <https://martinfowler.com/articles/branching-patterns.html>
-
 ## Workflows Summary
 
 These are some commonly used workflows that are possible with a distributed system like Git, but you can see that many variations are possible to suit your particular real-world workflow. Now that you can (hopefully) determine which workflow combination may work for you, we'll cover some more specific examples of how to accomplish the main roles that make up the different flows. In the next section, you'll learn about a few common patterns for contributing to a project.

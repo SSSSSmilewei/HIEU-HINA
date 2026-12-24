@@ -11,7 +11,8 @@
    "每次都写 `update`，细节看差异即可"
   ],
   "answer": 0,
-  "explain": "首行控制在 50 个字符左右，正文与首行之间空一行，这样各种工具显示都正常。"
+  "explain": "首行控制在 50 个字符左右，正文与首行之间空一行，这样各种工具显示都正常。",
+  "keepOrder": true
  },
  {
   "id": "q-check",
@@ -31,12 +32,13 @@
   "title": "拆分提交",
   "prompt": "周末修了两个无关的 bug，改在不同文件里，推荐怎么提交？",
   "options": [
-   "每个问题单独暂存、单独提交",
    "合成一次提交，说明里写「周末工作」",
+   "每个问题单独暂存、单独提交",
    "全部做完一周后再统一提交"
   ],
-  "answer": 0,
-  "explain": "每个提交是一个逻辑上独立的改动，日后审查或撤销都更容易。"
+  "answer": 1,
+  "explain": "每个提交是一个逻辑上独立的改动，日后审查或撤销都更容易。",
+  "keepOrder": true
  },
  {
   "id": "q-range",
@@ -45,12 +47,13 @@
   "title": "两点语法",
   "prompt": "`git log --no-merges issue54..origin/master` 列出的是哪些提交？",
   "options": [
-   "在 `origin/master` 上、但不在 `issue54` 上的",
    "在 `issue54` 上、但不在 `origin/master` 上的",
-   "两个分支共同拥有的"
+   "两个分支共同拥有的",
+   "在 `origin/master` 上、但不在 `issue54` 上的"
   ],
-  "answer": 0,
-  "explain": "`A..B` 表示能从 B 到达但不能从 A 到达的提交。"
+  "answer": 2,
+  "explain": "`A..B` 表示能从 B 到达但不能从 A 到达的提交。",
+  "keepOrder": true
  },
  {
   "id": "q-squash",
@@ -64,6 +67,7 @@
    "执行变基，`featureB` 会被自动删除"
   ],
   "answer": 0,
-  "explain": "`--squash` 把改动放进工作目录和暂存区，但不生成合并提交。"
+  "explain": "`--squash` 把改动放进工作目录和暂存区，但不生成合并提交。",
+  "keepOrder": true
  }
 ]

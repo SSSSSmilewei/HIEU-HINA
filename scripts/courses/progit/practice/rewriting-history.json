@@ -22,12 +22,13 @@
   "title": "压缩提交",
   "prompt": "接上题，把列表中 C 和 D 前面的 `pick` 改成 `squash`，保存后历史是什么？",
   "options": [
-   "A 之后只有一个合并了 B、C、D 内容的提交",
    "A、B 之后什么也没有，C、D 被丢弃",
-   "A、B、C 三个提交，D 并入了 C"
+   "A、B、C 三个提交，D 并入了 C",
+   "A 之后只有一个合并了 B、C、D 内容的提交"
   ],
-  "answer": 0,
-  "explain": "`squash` 把该提交并入它上面一行的提交，C 并入 B，D 再并入，结果是一个提交。"
+  "answer": 2,
+  "explain": "`squash` 把该提交并入它上面一行的提交，C 并入 B，D 再并入，结果是一个提交。",
+  "keepOrder": true
  },
  {
   "id": "q-pushed",
@@ -41,7 +42,8 @@
    "当前分支的名字是 `master`"
   ],
   "answer": 0,
-  "explain": "改写会改变这些提交及其后所有提交的 SHA-1。"
+  "explain": "改写会改变这些提交及其后所有提交的 SHA-1。",
+  "keepOrder": true
  },
  {
   "id": "q-abort",

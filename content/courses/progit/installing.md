@@ -40,8 +40,6 @@ $ git --version
 
 *图 1：Git macOS Installer.*
 
-你也可以将它作为 GitHub for macOS 的一部分来安装。它们的图形化 Git 工具有一个安装命令行工具的选项。你可以从 GitHub for macOS 网站下载该工具，网址为 <https://mac.github.com>。
-
 ## 在 Windows 上安装
 
 在 Windows 上安装 Git 也有几种安装方法。 官方版本可以在 Git 官方网站下载。打开 <https://git-scm.com/download/win>，下载会自动开始。要注意这是一个名为 Git for Windows 的项目（也叫做 msysGit），和 Git 是分别独立的项目；更多信息请访问 <http://msysgit.github.io/>。
