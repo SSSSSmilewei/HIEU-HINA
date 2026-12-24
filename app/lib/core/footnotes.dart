@@ -2,7 +2,8 @@
 /// 注释留在原来的位置，引用处是上标编号；编号按引用出现的先后排，没有对应注释的引用原样保留。
 library;
 
-final _def = RegExp(r'^ {0,3}\[\^([^\]\s]+)\]:[ \t]*(.*)$');
+// 注释可能写在引用块或列表的缩进里，前缀照原样留着
+final _def = RegExp(r'^([ \t>]*)\[\^([^\]\s]+)\]:[ \t]*(.*)$');
 final _fence = RegExp(r'^\s*(`{3,}|~{3,})');
 final _ref = RegExp(r'(`+)[^`]*\1|\[\^([^\]\s]+)\]');
 
@@ -36,7 +37,7 @@ String footnotes(String md) {
   final defs = <String>{};
   _walk(md, (line) {
     final m = _def.firstMatch(line);
-    if (m != null) defs.add(m[1]!);
+    if (m != null) defs.add(m[2]!);
     return line;
   });
   if (defs.isEmpty) return md;
@@ -55,7 +56,7 @@ String footnotes(String md) {
   return _walk(md, (line) {
     final m = _def.firstMatch(line);
     if (m == null) return refs(line);
-    final n = numberOf(m[1]!);
-    return '<span id="fn-$n" class="fn">[$n]</span> ${refs(m[2]!)}';
+    final n = numberOf(m[2]!);
+    return '${m[1]}<span id="fn-$n" class="fn">[$n]</span> ${refs(m[3]!)}';
   });
 }

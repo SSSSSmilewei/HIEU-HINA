@@ -198,7 +198,7 @@ Then modify `main` in such a way that it prints `"ciphertext: "` and then iterat
 check50 cs50/problems/2026/x/caesar
 ```
 
-<details markdown="1"><summary>How to Use `debug50`</summary>
+<details markdown="1"><summary>How to Use <code>debug50</code></summary>
 
 Looking to run `debug50`? You can do so as follows, after compiling your code successfully with `make`,
 

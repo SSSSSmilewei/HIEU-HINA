@@ -22,7 +22,7 @@
 
 ### Building a Processor with DMEM access
 
-Loads and stores participate in the `MEM` phase of [the five step process](#sec-five-steps). We therefore introduce additional logic connecting DMEM to the ALU and the RegFile. fig-lw-new-blocks describes DMEM access for load instructions.
+Loads and stores participate in the `MEM` phase of [the five step process](#sec-five-steps). We therefore introduce additional logic connecting DMEM to the ALU and the RegFile. The figure below describes DMEM access for load instructions.
 
 ![Load datapath additions: DMEM connected to the ALU-computed address and a writeback mux selecting between ALU result and memory data.](https://notes.cs61c.org/content/datapath/images/lw-new-blocks.png)
 
@@ -120,7 +120,7 @@ Recall from an [earlier section](#sec-rv-aligned) that according to the RISC-V s
 * Loads read a word (4 bytes) at a time.
 * Stores write at most 4 bytes at a time, specified by a [bitmask](#sec-bitmasks).
 
-Consider fig-aligned-memory, which shows each byte in memory, referred to by its 32-bit address.
+Consider the figure below, which shows each byte in memory, referred to by its 32-bit address.
 
 * In a single access, DMEM can access a set of 4 bytes in one of the red boxes in the diagram, e.g., bytes at memory addresses `0-1-2-3` or `12-13-14-15`.
 * In a single access, DMEM cannot access a set of 4 bytes across two red boxes in the diagram, e.g., bytes at memory addresses `13-14-15-16`. This would take two accesses.
@@ -140,7 +140,7 @@ Consider fig-aligned-memory, which shows each byte in memory, referred to by its
 
     You don't need to zero out the bottom 2 bits yourself--the provided DMEM implementation will automatically do this for any address you provide.
 
-* **Assume memory accesses in instructions do not cross word boundaries**. All instructions should follow RV32I standard convention and will not cross a word boundary in memory (i.e., a single access will never cross a red line in fig-aligned-memory).
+* **Assume memory accesses in instructions do not cross word boundaries**. All instructions should follow RV32I standard convention and will not cross a word boundary in memory (i.e., a single access will never cross a red line in the figure above).
   * All `lw` and `sw` instructions will use memory addresses that end in `0b00` (i.e. are a multiple of 4).
   * All `lh`, `lhu`, `sh` instructions will use memory addresses that end in `0b00`, `0b01`, or `0b10` (never an address that ends in `0b11`[^why]).
   * All `lb`, `lbu`, `sb` instructions use any memory addresses.[^why]
@@ -155,7 +155,7 @@ Consider fig-aligned-memory, which shows each byte in memory, referred to by its
 
 #### Partial Load
 
-The `partial_load.circ` circuit in the course project is designed to take the 32 bits of data read from DMEM, extract the relevant data, then process the data to put into a 32-bit register. The signals for this subcircuit are in tab-partial-load.
+The `partial_load.circ` circuit in the course project is designed to take the 32 bits of data read from DMEM, extract the relevant data, then process the data to put into a 32-bit register. The signals for this subcircuit are in the table below.
 
 | **Name** | **Direction** | **Bit Width** | **Description** |
 | :--- | :--- | :--- | :--- |
@@ -193,7 +193,7 @@ The `partial_load.circ` circuit in the course project is designed to take the 32
 
 #### Partial Store
 
-The `partial_store.circ` circuit in the course project is designed to take data from a register, process it, and store the relevant bytes to memory. The signals for this subcircuit are in tab-partial-store.
+The `partial_store.circ` circuit in the course project is designed to take data from a register, process it, and store the relevant bytes to memory. The signals for this subcircuit are in the table below.
 
 | **Signal Name** | **Direction** | **Bit Width** | **Description** |
 | :--- | :--- | :--- | :--- |
@@ -220,7 +220,7 @@ The `partial_store.circ` circuit in the course project is designed to take data 
 
 [^doesnt-matter]: The lower bits 0-23 can be all zeros, though in practice these bits don't matter because of `MemWriteMask`.
 
-Note that `sh` and `sb` instructions specify data as the lower bits of a 32-bit value, i.e., bottom 16 bits and bottom 8 bits, respectively. See tab-partial-store-details.
+Note that `sh` and `sb` instructions specify data as the lower bits of a 32-bit value, i.e., bottom 16 bits and bottom 8 bits, respectively. See the table below.
 
 | Instruction | `MemAddress[1:0]`[^addr-vs-access]  | `DataToMem[31:24]` | `DataToMem[23:16]` | `DataToMem[15:8]` | `DataToMem[7:0]` | `MemWriteMask` |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -235,7 +235,7 @@ Note that `sh` and `sb` instructions specify data as the lower bits of a 32-bit 
 Tips/reminders for the course project:
 
 * Recall that **we should not write** when our instruction is not a store. When `MemWEn` control signal is 0, `MemWriteMask` should be set to `0b0000`.
-* The bytes in `DataToMem` that aren't being written to the file (i.e. where `MemWriteMask` is 0) can technically be any value[^doesnt-matter], but tab-partial-store-details lists them as 0s in the table. The unit test for this part also assumes that those bytes will be 0.
+* The bytes in `DataToMem` that aren't being written to the file (i.e. where `MemWriteMask` is 0) can technically be any value[^doesnt-matter], but the table above lists them as 0s in the table. The unit test for this part also assumes that those bytes will be 0.
 
 ## Supporting Branches
 
@@ -281,7 +281,7 @@ We discuss the details of the branch comparator at the [end of this section](#se
 
 To conditionally update the input to the `PC` element, we introduce a new **mux** that selects between `pc + imm` and `pc + 4` to feed into the `PC` element. We also therefore introduce a new **control signal** `PCSel` to feed into this mux.
 
-These two new blocks are shown in fig-branch-new-blocks. The branch comparator performs a logical operation to compare `R[rs1]` and `R[rs2]` and feeds two 1-bit-wide signals, `BrEq` and `BrLT`, into control logic. The new mux uses `PCSel` to update `PC` based on the branch result.
+These two new blocks are shown in the figure below. The branch comparator performs a logical operation to compare `R[rs1]` and `R[rs2]` and feeds two 1-bit-wide signals, `BrEq` and `BrLT`, into control logic. The new mux uses `PCSel` to update `PC` based on the branch result.
 
 ![Branch datapath additions: branch comparator output into control logic and a PCSel mux choosing between PC plus four and branch target.](https://notes.cs61c.org/content/datapath/images/branch-new-blocks.png)
 
@@ -289,7 +289,7 @@ These two new blocks are shown in fig-branch-new-blocks. The branch comparator p
 
 #### MUX for ALU input
 
-We need **one more mux** in our datapath to compute `PC + imm` with our existing ALU. The new mux in fig-branch-new-blocks-asel selects the ALU input `A` based on a new control signal, `ASel`.
+We need **one more mux** in our datapath to compute `PC + imm` with our existing ALU. The new mux in the figure below selects the ALU input `A` based on a new control signal, `ASel`.
 
 * Set `ASel` to `1` to pass in the program counter value `pc`.
 * Set `ASel` to `0` to pass in the register value `R[rs1]`.
@@ -341,7 +341,7 @@ Let's walk through the updated datapath for branch instructions (B-Type):
 
 ### Branch Comparator Block
 
-The Branch Comparator Block in fig-element-branch-comparator takes two data inputs and a control input, then outputs the result of comparing the two inputs. 
+The Branch Comparator Block in the figure below takes two data inputs and a control input, then outputs the result of comparing the two inputs. 
 
 ![Branch comparator block with inputs A and B, select signal BrUn, and outputs BrEq and BrLT for signed or unsigned branch decisions.](https://notes.cs61c.org/content/datapath/images/element-branch-comparator.png)
 
@@ -359,7 +359,7 @@ The Branch Comparator Block in fig-element-branch-comparator takes two data inpu
 >
 > Review [B-Type instructions](#tab-rv32i-control): `beq`, `bne`, `blt`, `bltu`, `bge`, `bgeu`. Remember that all other branch comparisons are pseudoinstructions.
 
-This branch block is used to implement branches on the datapath with logic shown in fig-branch-branch-comparator:
+This branch block is used to implement branches on the datapath with logic shown in the figure below:
 
 ![Datapath diagram with a branch comparator taking values from two registers, using the BrUn flag as a select input, and outputting BrEq and BrLT signals to the control-logic block. The control-logic block also determines PCSel for whether the branch is taken, and receives inst[31:0].](https://notes.cs61c.org/content/datapath/images/branch-branch-comparator.png)
 
@@ -416,7 +416,7 @@ To support `jal`:
 * RegFile: We read no registers but write one register `rd`. The value to write is `pc + 4`, i.e., the "link" to the next instruction.
 * PC: We **read** from and **write** to PC. The value to write is `pc + imm`.
 
-We can reuse many components of our R-, I-, S-, and B-Type datapath. We will need to **update** two blocks, shown in fig-jal-new-blocks.
+We can reuse many components of our R-, I-, S-, and B-Type datapath. We will need to **update** two blocks, shown in the figure below.
 
 ![Depiction of jump datapath updates: immediate generator extended for J-type and writeback mux widened to include the PC plus four link value.](https://notes.cs61c.org/content/datapath/images/jal-new-blocks.png)
 
@@ -459,7 +459,7 @@ We can reuse many components of our R-, I-, S-, and B-Type datapath. We will nee
 > * Set `BSel` to `1`.
 > * Set `ALUSel` to `Add`.
 > * Set `MemRW` to `Read`. This means **no** write to DMEM.
-> * Set `WBSel` to `2` (to select `pc + 4` in anim-datapath-jal).
+> * Set `WBSel` to `2` (to select `pc + 4` in the animation above).
 > * Set `PCSel` to `taken`.
 >
 > [^dont-care]: Review [Control Signals for Stores](#sec-control-store) for an explanation of "don't care."
@@ -503,7 +503,7 @@ We do **not need any updates** to our datapath to support `jalr`! Because `jalr`
 > * Set `BSel` to `1`.
 > * Set `ALUSel` to `Add`.
 > * Set `MemRW` to `Read`. This means **no** write to DMEM.
-> * Set `WBSel` to `2` (to select `pc + 4` in anim-datapath-jalr).
+> * Set `WBSel` to `2` (to select `pc + 4` in the animation above).
 > * Set `PCSel` to `taken`.
 >
 
@@ -563,7 +563,7 @@ There are **two** updates we need to make:
 > * Set `BSel` to `1`.
 > * Set `ALUSel` to connect the input `B` directly to the output (project name: `bsel`).
 > * Set `MemRW` to `Read`. This means **no** write to `DMEM`.
-> * Set `WBSel` to `1` (to select `alu` output in anim-datapath-lui).
+> * Set `WBSel` to `1` (to select `alu` output in the animation above).
 > * Set `PCSel` to `not taken`.
 >
 > [^dont-care]: Review [Control Signals for Stores](#sec-control-store) for an explanation of "don't care."
@@ -598,6 +598,6 @@ There are **two** updates we need to make:
 > * Set `BSel` to `1`.
 > * Set `ALUSel` to `Add`.
 > * Set `MemRW` to `Read`. This means **no** write to `DMEM`.
-> * Set `WBSel` to `1` (to select `alu` output in anim-datapath-auipc).
+> * Set `WBSel` to `1` (to select `alu` output in the animation above).
 > * Set `PCSel` to `not taken`.
 >

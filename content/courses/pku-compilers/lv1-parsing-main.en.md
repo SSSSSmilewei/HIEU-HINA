@@ -74,12 +74,12 @@ class FuncDefAST : public BaseAST {
 The definitions of ASTs corresponding to other EBNF are similar and will not be repeated.
 
 > **Suggestion:** Considering that many students have no prior experience writing large projects in C/C++, for those using C/C++, we recommend that you put the AST in a separate header file.
-<br><br>
-A header file is usually a file used to store declarations of variables/functions/classes. In short, if you need to use a variable or function defined in another file within a C/C++ file, you can use the form `#include "<header-file>"` to introduce the relevant declarations from the header file.
-<br><br>
-However, header files still differ somewhat from ordinary C/C++ source files in how they are written. In actual engineering projects, header files need to consider the issue of being `#include` multiple times. For example, if you `#include` the header file `B` in the header file `A`, and in the source file `C` you also `#include` both `A` and `B`, then the header file `B` will be `#include` twice. If you do not do anything about `B`, then the declarations in `B` will also appear twice, and then compilation will fail.
-<br><br>
-This problem can be solved by adding an [include guard](https://en.wikipedia.org/wiki/Include_guard) to the header file. A simpler method is that you can add [`#pragma once`](https://en.wikipedia.org/wiki/Pragma_once) to the first line of all header files you write.
+>
+> A header file is usually a file used to store declarations of variables/functions/classes. In short, if you need to use a variable or function defined in another file within a C/C++ file, you can use the form `#include "<header-file>"` to introduce the relevant declarations from the header file.
+>
+> However, header files still differ somewhat from ordinary C/C++ source files in how they are written. In actual engineering projects, header files need to consider the issue of being `#include` multiple times. For example, if you `#include` the header file `B` in the header file `A`, and in the source file `C` you also `#include` both `A` and `B`, then the header file `B` will be `#include` twice. If you do not do anything about `B`, then the declarations in `B` will also appear twice, and then compilation will fail.
+>
+> This problem can be solved by adding an [include guard](https://en.wikipedia.org/wiki/Include_guard) to the header file. A simpler method is that you can add [`#pragma once`](https://en.wikipedia.org/wiki/Pragma_once) to the first line of all header files you write.
 
 A compiler implemented in Rust can also define the AST in this way, but on the one hand, lalrpop can conveniently define different return types for different grammar rules; on the other hand, using pointers, references, or polymorphism (trait objects) in Rust always feels somewhat awkward, so we might as well directly define different ASTs as different types.
 

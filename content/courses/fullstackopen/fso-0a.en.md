@@ -183,33 +183,33 @@ The exam is done in the exercise submission system. Follow the instructions belo
 - Enroll in the course through Open University.
 - You will get the enrollment link through the [submission system](https://studies.cs.helsinki.fi/stats/courses/fullstackopen/submissions) once you have completed enough exercises.
 
-![enroll in university credits](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll1.png)
+![enroll in university credits](/learn/fullstackopen/img/i-0-enroll1.webp)
 
 After the course enrollment, save your University of Helsinki student number in the [submission system](https://studies.cs.helsinki.fi/stats/myinfo):
 
-![saving the student number](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/28b.png)
+![saving the student number](/learn/fullstackopen/img/i-0-28b.webp)
 
 See [this](https://fullstackopen.com/en/part0/general_info#where-do-i-get-my-university-of-helsinki-student-number) for information on how to find your student number.
 
 After these steps, you can do the course exam in the submission system:
 
-![start the course exam](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll3.png)
+![start the course exam](/learn/fullstackopen/img/i-0-enroll3.webp)
 
 You will have 120 minutes to complete the exam. If all goes well, you should see the following confirmation:
 
-![final exam confirmation](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll4.png)
+![final exam confirmation](/learn/fullstackopen/img/i-0-enroll4.webp)
 
 If you fail, you must wait for one week for trying the exam again.
 
 If you passed the exam, and you are not going to complete more exercises, you can go back to the "my submissions" tab and ask for the credits:
 
-![ask for course completion credits](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll5a.png)
+![ask for course completion credits](/learn/fullstackopen/img/i-0-enroll5a.webp)
 
 Remember to press the big blue button to ask for the credits to be registered.
 
 Note that you have to press the button twice:
 
-![pressing confirm button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/button2.png)
+![pressing confirm button](/learn/fullstackopen/img/i-0-button2.webp)
 
 When pressed twice you should see the following text
 
@@ -219,19 +219,19 @@ When pressed twice you should see the following text
 
 If you want to receive University of Helsinki credits, save your <b>University of Helsinki</b> student number to [the exercise submission system](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)
 
-![saving the student number](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/28b.png)
+![saving the student number](/learn/fullstackopen/img/i-0-28b.webp)
 
 If you are not a student at the University of Helsinki, you can get a student number by registering for the course through [Open University](https://fullstackopen.com/en/part0/general_info#the-course-exam), see [this](https://fullstackopen.com/en/part0/general_info#where-do-i-get-my-university-of-helsinki-student-number) for more information.
 
 You will receive your credits after you have submitted enough exercises for a passing grade, passed the exam and then letting us know through the exercise submission system that you have completed the course:
 
-![ask for course completion credits](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll5a.png)
+![ask for course completion credits](/learn/fullstackopen/img/i-0-enroll5a.webp)
 
 Remember to press the big blue button to ask for the credits to be registered.
 
 Note that you have to press the button twice:
 
-![pressing confirm button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/button2.png)
+![pressing confirm button](/learn/fullstackopen/img/i-0-button2.webp)
 
 When pressed twice you should see the following text
 

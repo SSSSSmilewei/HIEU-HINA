@@ -34,7 +34,7 @@ const useNoteStore = create((set) => ({
 
 我们来实现对应用中所显示笔记的过滤，让用户可以限定可见的笔记。过滤器用[单选按钮（radio button）](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio)实现：
 
-![页面顶部是添加笔记的表单（一个输入框和一个添加按钮）。下面是选择显示哪些笔记的单选按钮，选项为 all、important 和 nonimportant。再下面渲染出所有笔记，标记为重要的笔记旁有 important 字样。](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u1.png)
+![页面顶部是添加笔记的表单（一个输入框和一个添加按钮）。下面是选择显示哪些笔记的单选按钮，选项为 all、important 和 nonimportant。再下面渲染出所有笔记，标记为重要的笔记旁有 important 字样。](/learn/fullstackopen/img/i-6-u1.webp)
 
 问题是过滤器的状态怎样管理最好。基本上有两种选择：为过滤器单独建一个 Zustand store，或者把它加进现有的 store。两种方案都说得通。网上的[最佳实践](https://tkdodo.eu/blog/working-with-zustand#keep-the-scope-of-your-store-small)建议把完全不相关的东西放在不同的 store 里。不过笔记列表和过滤的关系足够紧密，我们把两者放在同一个 store 中：
 
@@ -226,7 +226,7 @@ const NoteList = () => {
 
 实现对应用中所显示名言的过滤：
 
-![顶部增加了一个文本框，在其中输入内容即可把显示的名言限定为包含该字符串的那些](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u3.png)
+![顶部增加了一个文本框，在其中输入内容即可把显示的名言限定为包含该字符串的那些](/learn/fullstackopen/img/i-6-u3.webp)
 
 创建一个 <i>Filter</i> 组件在屏幕上显示过滤器。可以用下面的代码作为起点：
 
@@ -734,7 +734,7 @@ export default Notification
 
 扩展应用：在给名言投票或创建新名言时，用 <i>Notification</i> 组件显示一条持续五秒的通知：
 
-![投票时显示通知：you voted 'if it hurts, do it more often'](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/8eb.png)
+![投票时显示通知：you voted 'if it hurts, do it more often'](/learn/fullstackopen/img/i-6-8eb.webp)
 
 通知的状态用 Zustand 管理。为通知单独建一个 Zustand store 可能是个好主意，因为随着应用变大，通知可能会扩展到应用的其他地方，例如用户登录。
 
@@ -805,7 +805,7 @@ const useNoteStore = create(logger((set, get) => ({ // highlight-line
 
 现在只要 store 的状态发生变化，我们总能在控制台里看到它是怎么变的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u4.png)
+![](/learn/fullstackopen/img/i-6-u4.webp)
 
 实际上，我们定义的这个中间件是把原来的函数 <i>set</i> 替换成下面这个函数来起作用的：
 
@@ -838,7 +838,7 @@ const useNoteStore = create(devtools((set, get) => ({ // highlight-line
 
 浏览器装好 Redux DevTools 扩展后，就可以在浏览器的开发者工具中查看 store 的状态及其变化：
 
-![浏览器中的 Redux DevTools 视图：左侧是状态变化列表，右侧是树形展示的状态内容](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u6.png)
+![浏览器中的 Redux DevTools 视图：左侧是状态变化列表，右侧是树形展示的状态内容](/learn/fullstackopen/img/i-6-u6.webp)
 
 ### 测试 Zustand store
 
@@ -1329,6 +1329,6 @@ on:
 
 把代码推送到 GitHub，并确认所有工作流都是绿色的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/tests2.png)
+![](/learn/fullstackopen/img/i-6-tests2.webp)
 
 </div>

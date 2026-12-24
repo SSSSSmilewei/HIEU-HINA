@@ -647,7 +647,7 @@ services:
 
 Docker Hub 页面没有提供全部信息，我们可以借助 Google。像下面这样就能找到 Redis 的默认端口：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/redis_port_by_google.png)
+![](/learn/fullstackopen/img/i-12-redis-port-by-google.webp)
 
 不试一下就无从知道配置是否有效。应用不会自己开始使用 Redis，那是下一个练习的事。
 

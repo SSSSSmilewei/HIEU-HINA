@@ -261,7 +261,7 @@ $$
 \frac{d x_i}{d t} = \frac{\partial H}{\partial p_i}, \qquad \frac{d p_i}{d t} = -\frac{\partial H}{\partial x_i}
 $$
 
-让 $(x, p)$ 沿等能面前进。把联合分布取为
+让 $(x, p)$ 沿 $H$ 的等值面前进。把联合分布取为
 
 $$
 P_H(x, p) = \frac{\exp\!\left(-U(x) - K(p)\right)}{Z_H}

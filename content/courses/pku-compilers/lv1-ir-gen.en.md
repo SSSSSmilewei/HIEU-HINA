@@ -118,7 +118,7 @@ So, considering the above, you have the following approaches to generating IR:
 * For those using C/C++, based on the previous item, you can consider converting this structure into a raw program, and then use the relevant interfaces in `libkoopa` to convert the raw program into Koopa IR programs in other forms.
 
 > **Warning:** Regarding the last approach, you can refer to the [header file](https://github.com/pku-minic/koopa/blob/master/libkoopa/include/koopa.h) of `libkoopa`, which defines the relevant structures of raw program, as well as the relevant interfaces exposed by the Koopa IR framework to C/C++. For students familiar with C/C++, this content should not be difficult to understand.
-<br><br>
-Because the documentation author MaxXing has been continuously producing content single-handedly, the content about the infrastructure provided by `libkoopa` and how to use this infrastructure to generate in-memory Koopa IR programs has not yet been completed. I hope he has time to write it.
+>
+> Because the documentation author MaxXing has been continuously producing content single-handedly, the content about the infrastructure provided by `libkoopa` and how to use this infrastructure to generate in-memory Koopa IR programs has not yet been completed. I hope he has time to write it.
 
 > **Note:** If you develop your compiler in C/C++ based on the Make/CMake template, then your compiler will be automatically linked with the `libkoopa` library in the lab environment, and you do not need to make any modifications.

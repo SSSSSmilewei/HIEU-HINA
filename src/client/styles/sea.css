@@ -135,7 +135,7 @@
   border: 1px solid rgba(127, 169, 194, 0.25);
   border-radius: 12px;
   background: rgba(2, 11, 26, 0.35);
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--m-medium), background var(--m-medium);
 }
 .sea-node:hover {
   border-color: var(--sea-glow);

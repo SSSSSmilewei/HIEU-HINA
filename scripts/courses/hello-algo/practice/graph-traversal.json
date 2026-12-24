@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-bfs-order",
+  "type": "choice",
+  "origin": "review",
+  "title": "BFS 访问顺序",
+  "prompt": "无向图的边为 `A-B、A-C、B-D、C-D、D-E`。从 `A` 出发做 BFS，同层按字母顺序，访问顺序是？",
+  "options": [
+   "A、B、C、D、E",
+   "A、B、D、C、E",
+   "A、B、D、E、C",
+   "A、C、E、D、B"
+  ],
+  "answer": 0,
+  "explain": "BFS 由近及远：A，然后距离 1 的 B、C，再是 D，最后 E。`A、B、D、C、E` 是按字母优先的 DFS 顺序。"
+ },
+ {
+  "id": "q-visited-set",
+  "type": "choice",
+  "origin": "review",
+  "title": "visited 的作用",
+  "prompt": "图的遍历中为什么需要 `visited` 集合？",
+  "options": [
+   "避免沿环路或双向边反复访问同一顶点",
+   "让遍历结果一定按照顶点编号排序",
+   "把时间复杂度从指数阶降到常数阶",
+   "让 BFS 可以用栈来代替队列实现"
+  ],
+  "answer": 0,
+  "explain": "树没有环、且只从父走向子，可以不记；图不行，否则可能无限循环。"
+ },
+ {
+  "id": "q-bfs-complexity",
+  "type": "choice",
+  "origin": "review",
+  "title": "遍历的复杂度",
+  "prompt": "用邻接表对有 $|V|$ 个顶点、$|E|$ 条边的无向图做 BFS，时间复杂度是？",
+  "options": [
+   "$O(|V| + |E|)$",
+   "$O(|V| \\times |E|)$",
+   "$O(|V|^2 \\log |V|)$",
+   "$O(|E| \\log |V|)$"
+  ],
+  "answer": 0,
+  "explain": "每个顶点进出队一次，每条边从两端各检查一次，相加即可，不是相乘。"
+ }
+]

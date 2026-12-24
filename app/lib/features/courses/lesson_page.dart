@@ -16,6 +16,9 @@ import '../../widgets/markdown_view.dart';
 import '../../widgets/ui.dart';
 import '../auth/guest.dart';
 import 'course_page.dart';
+import 'lesson_lang.dart';
+import '../exam/exam_entry.dart';
+import '../homework/homework_entry.dart';
 import '../pins/anchor.dart';
 import '../pins/mark_sheet.dart';
 import '../pins/pins_section.dart';
@@ -144,12 +147,8 @@ class _LessonPageState extends ConsumerState<LessonPage> {
     final at = pkg?.locate(page);
     final item = at?.$1;
     final pg = at?.$2;
-    // 正文：包里有 body 就用，否则取 /learn/<slug>/<page>.md
-    final body = pg == null
-        ? null
-        : (pg.body != null
-              ? AsyncValue.data(pg.body!)
-              : ref.watch(lessonProvider('$slug/${pg.id}')));
+    // 正文按选择的语言取（lesson_lang.dart）
+    final body = pg == null ? null : watchLesson(ref, slug, pg);
     if (widget.focusPin != null &&
         !_sought &&
         !_seeking &&
@@ -329,6 +328,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       );
     }
 
+    final hasHomework = !slug.startsWith('local-') && watchHomework(ref, slug, item.id).isNotEmpty;
     // 整页只有讲义正文是一个选择区；标题、按钮、练手题、讨论列表不参与选择
     final bodyBlocks = <Widget>{};
     List<Widget> bodyOnly(List<Widget> all) => [
@@ -348,7 +348,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       ],
       onRefresh: () async {
         ref.invalidate(packageProvider(slug));
-        if (pg != null) ref.invalidate(lessonProvider('$slug/${pg.id}'));
+        if (pg != null) refreshLesson(ref, slug, pg);
       },
       children: bodyOnly([
         Padding(
@@ -369,6 +369,10 @@ class _LessonPageState extends ConsumerState<LessonPage> {
             style: TextStyle(fontSize: 13, color: h.sub),
           ),
         ),
+        if (!slug.startsWith('local-')) ...[
+          HomeworkEntry(course: slug, item: item.id),
+          ExamEntry(course: slug, item: item.id),
+        ],
         if (item.pages.length > 1)
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -391,6 +395,8 @@ class _LessonPageState extends ConsumerState<LessonPage> {
               ],
             ),
           ),
+        if (pg != null) LessonLangSwitch(page: pg),
+        if (body?.valueOrNull?.noEn ?? false) const NoEnglishNote(),
         if (body != null)
           ...body.when(
             loading: () => const [
@@ -405,15 +411,16 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                 child: ErrorCard(
                   error: e,
                   onRetry: () =>
-                      ref.invalidate(lessonProvider('$slug/${pg!.id}')),
+                      refreshLesson(ref, slug, pg!),
                 ),
               ),
             ],
             // 正文一块一块放进页面列表（只构建看得到的部分）；第一行标题和页面标题重复
-            data: (src) {
+            data: (t) {
               final blocks =
                   MarkdownView(
-                    source: src.replaceFirst(RegExp(r'^\s*#\s+.*\n'), ''),
+                    source: t.source.replaceFirst(RegExp(r'^\s*#\s+.*\n'), ''),
+                    rows: t.en == null ? null : MarkdownView.bilingual(t.en!, t.source),
                     onLink: (href) => openHref(context, href),
                     // 导入到本机的课只有自己能看到，不能钉问题
                     pins: slug.startsWith('local-')
@@ -460,7 +467,8 @@ class _LessonPageState extends ConsumerState<LessonPage> {
             item.links.isNotEmpty ||
             item.submit != null)
           _Resources(item: item),
-        if (item.practice.isNotEmpty && lastPage) ...[
+        // 和网页一致：这一项有 OJ 作业时，不再显示旧的练手题
+        if (item.practice.isNotEmpty && lastPage && !hasHomework) ...[
           SectionHead(
             '练手',
             trailing: Text(
@@ -524,7 +532,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
             onTap: toggle,
           ),
         ),
-        if (item.practice.isNotEmpty && !lastPage)
+        if (item.practice.isNotEmpty && !lastPage && !hasHomework)
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
             child: HxButton(

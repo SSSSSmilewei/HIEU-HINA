@@ -9,16 +9,18 @@ import '../../app/hiana_page.dart';
 import '../../app/page_transition.dart';
 import '../../app/tokens.dart';
 import '../../data/api_client.dart';
+import '../../data/leave.dart';
 import '../../data/models.dart';
 import '../../data/photo.dart';
 import '../../data/providers.dart';
 import '../../widgets/hx_icons.dart';
 import '../../widgets/ui.dart';
+import '../leave/leave_card.dart';
 import 'attendance_phase.dart';
 import 'done_page.dart';
 import 'signature_page.dart';
 
-/// 签到：晚自习（默认周一、二、四 19:00–20:40）和大创场地，签到签退各拍一张现场照片。
+/// 签到：晚自习（默认周一、二、四 19:00–20:40），签到签退各拍一张现场照片。
 /// 只能用相机拍，不提供相册入口。不统计连续天数。
 class CheckinPage extends ConsumerStatefulWidget {
   const CheckinPage({super.key, this.standalone = false, this.go});
@@ -26,7 +28,7 @@ class CheckinPage extends ConsumerStatefulWidget {
   /// 从首页推进来的独立页面（带返回按钮）；标签页里为 false。
   final bool standalone;
 
-  /// 进来就打开相机：evening / venue / out。
+  /// 进来就打开相机：evening / out。
   final String? go;
 
   @override
@@ -35,15 +37,9 @@ class CheckinPage extends ConsumerStatefulWidget {
 
 class _CheckinPageState extends ConsumerState<CheckinPage> {
   final _code = TextEditingController();
-  String _kind = 'evening';
   bool _busy = false;
   bool _autoOpened = false;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.go == 'venue') _kind = 'venue';
-  }
+  Leave? _cancelling;
 
   @override
   void dispose() {
@@ -56,7 +52,7 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
 
   Future<void> _run(AttendanceState s, {required bool out}) async {
     if (_busy) return;
-    final scene = s.isIn ? s.currentKind! : _kind;
+    final scene = s.isIn ? s.currentKind! : 'evening';
     final needCode = !out && scene == 'evening' && s.evening.requireCode;
     if (needCode && _code.text.trim().length != 4) {
       showHxToast(context, '先输入屏幕上今天的 4 位口令', error: true);
@@ -120,7 +116,6 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
       if (go == 'evening' && p is PhaseOpen && !s.evening.requireCode) {
         _run(s, out: false);
       }
-      if (go == 'venue' && p is! PhaseIn) _run(s, out: false);
     });
   }
 
@@ -131,8 +126,13 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
     return HianaPage(
       title: '签到',
       showBack: widget.standalone,
-      onRefresh: () =>
-          ref.refresh(attendanceProvider.future).then((_) {}, onError: (_) {}),
+      onRefresh: () {
+        ref.invalidate(leavesProvider);
+        return ref.refresh(attendanceProvider.future).then((_) {}, onError: (_) {});
+      },
+      overlays: [
+        LeaveCancelDialog(leave: _cancelling, onClose: () => setState(() => _cancelling = null)),
+      ],
       children: att.when(
         loading: () => [
           const Padding(
@@ -160,15 +160,6 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
                 style: TextStyle(fontSize: 14, color: h.sub),
               ),
             ),
-            if (p is! PhaseIn)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                child: HxSeg<String>(
-                  options: const [('evening', '晚自习'), ('venue', '大创场地')],
-                  value: _kind,
-                  onChanged: (k) => setState(() => _kind = k),
-                ),
-              ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: HxCard(
@@ -177,18 +168,17 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
                 child: _MainPanel(
                   s: s,
                   p: p,
-                  kind: _kind,
                   busy: _busy,
                   code: _code,
                   run: (out) => _run(s, out: out),
-                  toVenue: () => setState(() => _kind = 'venue'),
                 ),
               ),
             ),
+            LeaveSection(onCancel: (l) => setState(() => _cancelling = l)),
             SectionHead(
               '我的记录',
               trailing: Text(
-                '晚自习 ${s.eveningTotal} 次 · 场地 ${s.venueTotal} 次',
+                '晚自习 ${s.eveningTotal} 次',
                 style: TextStyle(fontSize: 12, color: h.sub),
               ),
             ),
@@ -212,7 +202,7 @@ class _CheckinPageState extends ConsumerState<CheckinPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 14, 28, 0),
               child: Text(
-                '晚自习：每${daysText(s.evening.days)} ${s.evening.windowStart}–${s.evening.windowEnd} · 大创场地：随时，23:59 结束',
+                '晚自习：每${daysText(s.evening.days)} ${s.evening.windowStart}–${s.evening.windowEnd}',
                 style: TextStyle(fontSize: 13, height: 1.6, color: h.sub),
               ),
             ),
@@ -227,19 +217,15 @@ class _MainPanel extends StatelessWidget {
   const _MainPanel({
     required this.s,
     required this.p,
-    required this.kind,
     required this.busy,
     required this.code,
     required this.run,
-    required this.toVenue,
   });
   final AttendanceState s;
   final Phase p;
-  final String kind;
   final bool busy;
   final TextEditingController code;
   final void Function(bool out) run;
-  final VoidCallback toVenue;
 
   @override
   Widget build(BuildContext context) {
@@ -334,27 +320,6 @@ class _MainPanel extends StatelessWidget {
         ),
         note('到点自动结束'),
       ];
-    } else if (kind == 'venue') {
-      children = [
-        status(const HxTag('大创场地'), '随时可以签'),
-        _Dial(
-          from: dayFrom,
-          to: dayTo,
-          start: null,
-          now: now,
-          labels: ('08:00', '24:00'),
-          center: [small('现在'), big(hhmm(now), ''), small('23:59 自动结束')],
-        ),
-        HxButton(
-          '拍照签到',
-          icon: HxIcon.camera,
-          height: 56,
-          expand: true,
-          busy: busy,
-          onTap: () => run(false),
-        ),
-        note('进场拍一张，离开再拍一张签退。'),
-      ];
     } else if (p is PhaseOpen) {
       children = [
         status(
@@ -408,7 +373,6 @@ class _MainPanel extends StatelessWidget {
             ),
           ],
         ),
-        HxButton('去大创场地继续学', kind: HxButtonKind.ghost, onTap: toVenue),
       ];
     } else if (p is PhaseLater) {
       children = [
@@ -432,8 +396,6 @@ class _MainPanel extends StatelessWidget {
           enabled: false,
           onTap: () {},
         ),
-        const SizedBox(height: 10),
-        HxButton('现在在大创场地？签场地', kind: HxButtonKind.quiet, onTap: toVenue),
       ];
     } else {
       final next = (p as PhaseNone).next;
@@ -452,8 +414,6 @@ class _MainPanel extends StatelessWidget {
           ),
         ),
         note('晚自习：每${daysText(ev.days)} ${ev.windowStart}–${ev.windowEnd}'),
-        const SizedBox(height: 16),
-        HxButton('去大创场地签到', icon: HxIcon.camera, onTap: toVenue),
         const SizedBox(height: 12),
       ];
     }

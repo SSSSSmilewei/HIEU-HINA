@@ -1,44 +1,65 @@
 {
-  "fso-6a": [
+ "fso-6a": [
+  {
+   "id": "fso-p6a-1",
+   "type": "choice",
+   "title": "选择器的作用",
+   "prompt": "Zustand 中 `const counter = useCounterStore(state => state.counter)`。传进去的函数起什么作用？",
+   "options": [
+    "在组件卸载时清空 store",
+    "把 `counter` 发送到后端保存",
+    "给 `counter` 设置初始值",
+    "决定从 store 中取出并返回哪一部分"
+   ],
+   "answer": 3,
+   "explain": "这个函数叫选择器，决定组件使用 store 的哪一部分。初始值是在 `create` 里给出的，选择器既不改状态也不和服务器通信。",
+   "origin": "review"
+  },
+  {
+   "id": "fso-p6a-2",
+   "type": "code",
+   "lang": "javascript",
+   "title": "模拟计数器动作",
+   "prompt": "模拟一个计数器 store。从标准输入逐行读入动作名（`increment`、`decrement` 或 `zero`），直到 `readLine()` 返回 `null`，最后输出计数器的值（初始为 0）。要求像 Zustand 的 `set` 那样，每个动作返回新的状态对象，不直接修改旧对象。\n\n样例输入三行 `increment`、`increment`、`decrement`，输出 `1`。",
+   "starter": "let state = { counter: 0 };\nconst actions = {\n  // increment、decrement、zero：接收旧状态，返回新状态\n};\nlet name = readLine();\n// 逐行执行动作，最后输出 state.counter\n",
+   "tests": [
     {
-      "id": "fso-p6a-1",
-      "type": "choice",
-      "prompt": "官方正文讲 Redux 的 action。一个 action 对象必须携带什么字段，来说明「发生了什么」？",
-      "options": ["type", "payload", "dispatch", "store"],
-      "answer": 0,
-      "explain": "action 是描述事件的普通对象，必须带 type 字段（常写成 'notes/createNote' 这样的字符串），reducer 靠它决定怎么更新状态。",
-      "origin": "official"
+     "name": "加两次减一次",
+     "stdin": "increment\nincrement\ndecrement\n",
+     "stdout": "1"
     },
     {
-      "id": "fso-p6a-2",
-      "type": "code",
-      "lang": "javascript",
-      "title": "统计出现最多的单词",
-      "prompt": "从标准输入逐行读入单词，直到 `readLine()` 返回 `null`。输出出现次数最多的单词、一个空格、它的出现次数（题目保证没有并列）。对象计数是这一章反复用到的套路。",
-      "starter": "const counts = {};\nlet word = readLine();\n// 先统计每个单词出现次数，再找出最多的\n",
-      "tests": [
-        { "name": "苹果三连", "stdin": "apple\nbanana\napple\ncherry\nbanana\napple\n", "stdout": "apple 3" },
-        { "name": "两个单词", "stdin": "x\nx\ny\n", "stdout": "x 2" }
-      ],
-      "solution": "const counts = {};\nlet word = readLine();\nwhile (word !== null) {\n  counts[word] = (counts[word] || 0) + 1;\n  word = readLine();\n}\nlet best = null;\nfor (const k in counts) {\n  if (best === null || counts[k] > counts[best]) best = k;\n}\nconsole.log(best + \" \" + counts[best]);\n",
-      "hint": "counts[w] = (counts[w] || 0) + 1 做计数；for...in 遍历对象找最大值。",
-      "origin": "review"
-    }
-  ],
-  "fso-6b": [
+     "name": "清零后再加",
+     "stdin": "increment\nincrement\nzero\nincrement\n",
+     "stdout": "1"
+    },
     {
-      "id": "fso-p6b-1",
-      "type": "choice",
-      "prompt": "官方正文强调 reducer 必须是纯函数。这对实现有什么要求？",
-      "options": [
-        "可以直接修改传入的 state 再返回它",
-        "不能有副作用、不能直接改动参数，必须返回新的状态对象",
-        "必须发起网络请求取最新数据",
-        "必须写进单独的文件"
-      ],
-      "answer": 1,
-      "explain": "纯函数 = 同样的输入必产生同样的输出，且没有副作用。reducer 里不能改参数、不能做 IO，要用展开语法等生成新对象/数组。",
-      "origin": "official"
+     "name": "没有动作",
+     "stdin": "",
+     "stdout": "0"
     }
-  ]
+   ],
+   "solution": "let state = { counter: 0 };\nconst actions = {\n  increment: (s) => ({ counter: s.counter + 1 }),\n  decrement: (s) => ({ counter: s.counter - 1 }),\n  zero: () => ({ counter: 0 }),\n};\nlet name = readLine();\nwhile (name !== null) {\n  state = actions[name](state);\n  name = readLine();\n}\nconsole.log(state.counter);\n",
+   "hint": "state = actions[name](state)；返回对象字面量要加圆括号。",
+   "origin": "review",
+   "explain": "每个动作根据旧状态算出一个新对象。常见错误是写 `state.counter++`（直接改旧对象），或箭头函数返回对象时漏了圆括号。"
+  }
+ ],
+ "fso-6b": [
+  {
+   "id": "fso-p6b-1",
+   "type": "choice",
+   "title": "向数组添加笔记",
+   "prompt": "Zustand 的动作里要把 `note` 加进 `state.notes`。哪种写法符合正文要求的「不直接修改状态」？",
+   "options": [
+    "`set(state => ({ notes: state.notes.push(note) }))`",
+    "`set(state => { state.notes.push(note) })`",
+    "`set(state => ({ notes: state.notes.concat(note) }))`",
+    "`set(state => ({ notes: note }))`"
+   ],
+   "answer": 2,
+   "explain": "`concat` 返回一个新数组。`push` 会改动原数组，而且返回的是新长度而不是数组；直接把 `note` 赋给 `notes` 会丢掉原有笔记。",
+   "origin": "review"
+  }
+ ]
 }

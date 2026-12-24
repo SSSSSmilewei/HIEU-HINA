@@ -60,7 +60,7 @@
 | --- | --- | --- |
 | SQL Injection（SQL 注入，SQLi） | 将不可信输入直接拼接进 SQL 语句，使数据被数据库解析为恶意 SQL 指令的漏洞。 | 17 |
 | Prepared Statements（参数化查询 / 预编译语句） | SQL 注入的根本防法：先编译 SQL 语法结构，再将用户输入作为纯数据绑定到占位符，彻底分离代码与数据。 | 17 |
-| Origin / Same-Origin Policy（源 / 同源策略，SOP） | 网页的源由三元组 `(协议, 主机名, 端口)` 定义；同源策略由浏览器强制执行，隔离不同站点间的脚本读取与 DOM 访问。 | 19 |
+| Origin / Same-Origin Policy（源 / 同源策略，SOP） | 网页的源由三元组 `(scheme, host, port)`（协议、主机名、端口）定义；同源策略由浏览器强制执行，隔离不同站点间的脚本读取与 DOM 访问。 | 19 |
 | Cookie / HttpOnly / Secure / SameSite | 浏览器跨请求维持状态的小块数据：`Secure` 限定仅经 HTTPS 发送，`HttpOnly` 禁止 JavaScript 读取，`SameSite` 限制跨站请求携带。 | 20–21 |
 | Session Token（会话令牌） | 服务端颁发的不可预测随机秘密值，用于将后续 HTTP 请求关联到已认证的用户会话。 | 20 |
 | CSRF（跨站请求伪造） | 利用浏览器自动附带 Cookie 的机制，诱骗受害者浏览器向目标站点发送伪造的已认证状态变更请求。 | 21 |

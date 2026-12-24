@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-capacity-append",
+  "type": "choice",
+  "origin": "official",
+  "title": "追加时复制几个",
+  "prompt": "列表内容为 `[A, B, C, D]`，`size = 4`、`capacity = 4`。规定容量不足时扩为 2 倍。追加 `E` 时需要复制几个原有元素，新容量是多少？",
+  "options": [
+   "复制 4 个，容量 8",
+   "复制 5 个，容量 8",
+   "复制 4 个，容量 5",
+   "不用复制，容量 8"
+  ],
+  "answer": 0,
+  "explain": "旧数组放不下，要新建容量 8 的数组，把原有 4 个元素复制过去，再写入 `E`。数组本身不能原地变长。"
+ },
+ {
+  "id": "q-plus-one",
+  "type": "code",
+  "origin": "official",
+  "title": "数组加一",
+  "prompt": "数组 `digits` 从左到右保存一个非负整数的各位数字。请模拟竖式加法把它加 1。\n\n第一行输入各位数字（空格分隔，除单独的 `0` 外首位不为 0），输出加 1 后的各位数字（空格分隔）。\n\n样例输入：\n\n```\n3 0 8\n```\n\n样例输出：\n\n```\n3 0 9\n```",
+  "lang": "python",
+  "starter": "def plus_one(digits):\n    # 从最后一位向前处理进位\n    return digits\n\nprint(*plus_one(list(map(int, input().split()))))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 0 8\n",
+    "stdout": "3 0 9\n"
+   },
+   {
+    "name": "末位是 9",
+    "stdin": "1 2 9\n",
+    "stdout": "1 3 0\n"
+   },
+   {
+    "name": "全是 9",
+    "stdin": "9 9 9\n",
+    "stdout": "1 0 0 0\n"
+   },
+   {
+    "name": "零",
+    "stdin": "0\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "超长整数",
+    "stdin": "9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 9\n",
+    "stdout": "9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 2 0\n"
+   }
+  ],
+  "hint": "循环 `for i in range(len(digits) - 1, -1, -1):`；循环走完说明全是 9。",
+  "explain": "从末位开始：小于 9 就加 1 并立即返回；等于 9 就置 0 继续向前。全部是 9 时要在最前面补 1。只处理最后一位会在进位时出错。"
+ },
+ {
+  "id": "q-reverse-list",
+  "type": "code",
+  "origin": "official",
+  "title": "反转单向链表",
+  "prompt": "给定单向链表，请用迭代方法反转节点间的连接，不创建新节点。\n\n第一行输入节点值（空格分隔，至少 1 个），按反转后的顺序输出（空格分隔）。起始代码负责建链表和打印。\n\n样例输入：\n\n```\n1 2 3 4\n```\n\n样例输出：\n\n```\n4 3 2 1\n```",
+  "lang": "python",
+  "starter": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\ndef reverse(head):\n    prev = None\n    cur = head\n    # 改写 cur.next 之前先保存下一个节点\n    return head\n\nvals = input().split()\nhead = ListNode(vals[0])\nt = head\nfor v in vals[1:]:\n    t.next = ListNode(v)\n    t = t.next\nh = reverse(head)\nout = []\nwhile h:\n    out.append(h.val)\n    h = h.next\nprint(*out)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 2 3 4\n",
+    "stdout": "4 3 2 1\n"
+   },
+   {
+    "name": "两个节点",
+    "stdin": "1 2\n",
+    "stdout": "2 1\n"
+   },
+   {
+    "name": "单个节点",
+    "stdin": "5\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "含重复值",
+    "stdin": "3 3 1 3\n",
+    "stdout": "3 1 3 3\n"
+   },
+   {
+    "name": "含负数",
+    "stdin": "-1 0 -2 4\n",
+    "stdout": "4 -2 0 -1\n"
+   }
+  ],
+  "hint": "循环结束时 `cur` 为 `None`，新的头节点是 `prev`。",
+  "explain": "每轮：`nxt = cur.next`，`cur.next = prev`，`prev = cur`，`cur = nxt`，结束后返回 `prev`。不先保存 `nxt` 会丢掉后面的整段链表；返回 `head` 则只剩一个节点。"
+ }
+]

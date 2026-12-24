@@ -413,7 +413,7 @@ usersRouter.get('/', async (request, response) => {
 
 列表看起来是这样：
 
-![浏览器中 api/users 显示带 notes 数组的 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/9.png)
+![浏览器中 api/users 显示带 notes 数组的 JSON 数据](/learn/fullstackopen/img/i-4-9.webp)
 
 当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-7)的 <i>part4-7</i> 分支中找到。
 
@@ -472,17 +472,17 @@ await user.save()
 
 我们试着创建一条新笔记
 
-![用 Postman 创建新笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/10e.png)
+![用 Postman 创建新笔记](/learn/fullstackopen/img/i-4-10e.webp)
 
 操作看起来能正常工作。我们再添加一条笔记，然后访问获取所有用户的路由：
 
-![api/users 返回用户及其笔记数组的 JSON](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/11e.png)
+![api/users 返回用户及其笔记数组的 JSON](/learn/fullstackopen/img/i-4-11e.webp)
 
 可以看到这个用户有两条笔记。
 
 同样，访问获取所有笔记的路由时，可以看到创建笔记的用户 id：
 
-![api/notes 的 JSON 中显示用户 id](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/12e.png)
+![api/notes 的 JSON 中显示用户 id](/learn/fullstackopen/img/i-4-12e.webp)
 
 由于我们做了改动，测试不再通过了，不过修复测试留作选做练习。前端也还没有适配这些改动，所以创建笔记功能不再工作。我们将在课程第 5 部分修复前端。
 
@@ -507,7 +507,7 @@ usersRouter.get('/', async (request, response) => {
 
 结果几乎正是我们想要的：
 
-![JSON 数据显示填充后的笔记和用户数据，有重复](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/13new.png)
+![JSON 数据显示填充后的笔记和用户数据，有重复](/learn/fullstackopen/img/i-4-13new.webp)
 
 我们可以用 populate 方法选择要从文档中包含哪些字段。除了 <i>id</i> 字段外，现在我们只关心 <i>content</i> 和 <i>important</i>。
 
@@ -524,7 +524,7 @@ usersRouter.get('/', async (request, response) => {
 
 现在结果和我们想要的完全一样：
 
-![合并后的数据，没有重复](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/14new.png)
+![合并后的数据，没有重复](/learn/fullstackopen/img/i-4-14new.webp)
 
 我们再在 <i>controllers/notes.js</i> 文件中给笔记添加合适的用户信息填充：
 
@@ -539,7 +539,7 @@ notesRouter.get('/', async (request, response) => {
 
 现在用户信息被添加到了笔记对象的 <i>user</i> 字段中。
 
-![notes 的 JSON 现在也嵌入了用户信息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/15new.png)
+![notes 的 JSON 现在也嵌入了用户信息](/learn/fullstackopen/img/i-4-15new.webp)
 
 需要理解的是，数据库并不知道 notes 集合的 <i>user</i> 字段中存储的 id 引用的是 user 集合中的文档。
 

@@ -16,7 +16,7 @@ During this part, we will learn how to build an actual React Native application 
 
 We will be developing an application for rating [GitHub](https://github.com/) repositories. Our application will have features such as, sorting and filtering reviewed repositories, registering a user, logging in and creating a review for a repository. The backend for the application will be provided for us so that we can solely focus on the React Native development. The final version of our application will look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/4.png)
+![Application preview](/learn/fullstackopen/img/i-10-4.webp)
 
 All the exercises in this part have to be submitted into <i>a single GitHub repository</i> which will eventually contain the entire source code of your application. There will be model solutions available for each section of this part which you can use to fill in incomplete submissions. This part is structured based on the idea that you develop your application as you progress in the material. So <i>do not</i> wait until the exercises to start the development. Instead, develop your application at the same pace as the material progresses.
 
@@ -28,7 +28,7 @@ Exercises are submitted via the [submissions system](https://studies.cs.helsinki
 
 During this part, you will earn credits based on the number of exercises you complete. Completing <i>at least 25 exercises</i> in this part will earn you <i>2 credits</i>. Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submitting exercises for credits](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/23.png)
+![Submitting exercises for credits](/learn/fullstackopen/img/i-10-23.webp)
 
 **Note** that you need a registration to the corresponding course part for getting the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 
@@ -54,7 +54,7 @@ npx expo install react-native-web@~0.19.6 react-dom@18.2.0 @expo/metro-runtime@~
 
 Now that our application has been initialized, open the created <i>rate-repository-app</i> directory with an editor such as [Visual Studio Code](https://code.visualstudio.com/). The structure should be more or less the following:
 
-![Project structure](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/1.png)
+![Project structure](/learn/fullstackopen/img/i-10-1.webp)
 
 We might spot some familiar files and directories such as <i>package.json</i> and <i>node_modules</i>. On top of those, the most relevant files are the <i>app.json</i> file which contains Expo-related configuration and <i>App.js</i> which is the root component of our application. <i>Do not</i> rename or move the <i>App.js</i> file because by default Expo imports it to [register the root component](https://docs.expo.io/versions/latest/sdk/register-root-component/).
 
@@ -75,7 +75,7 @@ Let's look at the <i>scripts</i> section of the <i>package.json</i> file which h
 
 Let us now run the script *npm start*
 
-![metro bundler console output](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/25new.png)
+![metro bundler console output](/learn/fullstackopen/img/i-10-25new.webp)
 
 > <i>If the script fails with error</i>
 > <i>the problem is most likely your Node version. In case of problems, switch to version *20*. </i>
@@ -162,7 +162,7 @@ And finally, let's add a <em>lint</em> script to the <i>package.json</i> file to
 
 Now we can check that the linting rules are obeyed in JavaScript files in the <i>src</i> directory and in the <i>App.js</i> file by running <em>npm run lint</em>. We will be adding our future code to the <i>src</i> directory but because we haven't added any files there yet, we need the <eM>no-error-on-unmatched-pattern</em> flag. Also if possible integrate ESLint with your editor. If you are using Visual Studio Code you can do that by, going to the extensions section and checking that the ESLint extension is installed and enabled:
 
-![Visual Studio Code ESLint extensions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/3.png)
+![Visual Studio Code ESLint extensions](/learn/fullstackopen/img/i-10-3.webp)
 
 The provided ESLint configuration contains only the basis for the configuration. Feel free to improve the configuration and add new plugins if you feel like it.
 
@@ -183,7 +183,7 @@ When our application doesn't work as intended, we should immediately start <i>de
 
 The good old console.log messages appear in the Expo development tools command line:
 
-![GraphQL structure](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/27new.png)
+![GraphQL structure](/learn/fullstackopen/img/i-10-27new.webp)
 
 That might actually be enough in most cases, but sometimes we need more. React Native provides an in-app developer menu which offers several debugging options. Read more about [debugging react native applications](https://reactnative.dev/docs/debugging).
 

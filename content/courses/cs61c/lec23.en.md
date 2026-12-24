@@ -40,7 +40,7 @@ Depending on the unit of analysis (in the computer architecture context, what we
 
 ### Transportation Analogy
 
-Consider two vehicles: a sports car and a bus, with the features in tab-transportation-params.
+Consider two vehicles: a sports car and a bus, with the features in the table below.
 
 | Category | Sports Car | Bus |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ To compare which vehicle performs "better," we must determine a **benchmark task
 
 [^round-trip]: Assume 50 miles round trip, or 50 miles one-way where the vehicle immediately warps back upon completion of each trip. Also assume passenger loading/unloading, gas refilling, traffic, etc., all incurs negligible delay.
 
-Next, let's consider how the two vehicles fare on this task across several different performance measures in tab-transportation-measures:
+Next, let's consider how the two vehicles fare on this task across several different performance measures in the table below:
 
 | Measure | Sports Car | Bus |
 | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ Next, let's consider how the two vehicles fare on this task across several diffe
 
 The sports car has to take many trips, even though each individual trip time is short. By contrast, the bus completes the overall task faster and with less energy because of its higher capacity. While the sports car has better **latency** per trip, the bus has much better throughput and energy efficiency per passenger.
 
-Let us translate this analogy back to the computer world in tab-performance-compare.
+Let us translate this analogy back to the computer world in the table below.
 
 | Transportation Analogy | Measure | In a Computer |
 | :--- | :--- | :--- |
@@ -96,7 +96,7 @@ While not the focus of our class, we must also mention real industry metrics lik
 
 >
 
-The concept of **pipelining** will increase our compute throughput. Before we jump into our RISC-V pipeline, let's first start with a real-life example of laundry. Anyone who has done a lot of laundry has intuitively used pipelining. The four steps of laundry are shown in fig-laundry-setup:
+The concept of **pipelining** will increase our compute throughput. Before we jump into our RISC-V pipeline, let's first start with a real-life example of laundry. Anyone who has done a lot of laundry has intuitively used pipelining. The four steps of laundry are shown in the figure below:
 
 ![Laundry-room setup diagram mapping washer, dryer, and folding tasks to pipeline-style stages where each stage takes a sequential 30 minutes.](https://notes.cs61c.org/content/pipeline/images/laundry-setup.png)
 
@@ -107,13 +107,13 @@ The concept of **pipelining** will increase our compute throughput. Before we ju
 1. **"Folder" Stage** (30 minutes). When the dryer is finished, place the dry load on a table and fold.
 1. **"Stasher" Stage** (30 minutes). When folding is finished, put clothes in drawers.
 
-Suppose our laundry **benchmark task** involves four people in a laundromat, or shared laundry room[^laundry-assumptions], who all need to do their laundry on a Sunday evening. In fig-laundry-setup, each person is denoted by a laundry bag with their number (1 through 4).
+Suppose our laundry **benchmark task** involves four people in a laundromat, or shared laundry room[^laundry-assumptions], who all need to do their laundry on a Sunday evening. In the figure above, each person is denoted by a laundry bag with their number (1 through 4).
 
 [^laundry-assumptions]: The shared laundry room has a single washer, a single dryer, a single folding counter, and infinite but single set of drawers mysteriously located in the room itself.
 
 ### Sequential Laundry
 
-Consider a **sequential** approach to using laundry, where only one person can use the room at a time,[^sequential-assumptions] as shown in fig-laundry-sequential.
+Consider a **sequential** approach to using laundry, where only one person can use the room at a time,[^sequential-assumptions] as shown in the figure below.
 Person 1 starts at 6pm and finishes all four steps at 8pm; then, Person 2 starts and finishes 8-10pm, followed by Person 3, and finally Person 4, who doesn't finish until 2am.
 
 [^sequential-assumptions]: Imagine there is a single key for the shared laundry room. At the beginning of the washing stage, you instantaneously obtain the key, unlock the room and enter, and relock the room so no one else can enter. Then right at the end of the folding stage, you instantaneously unlock the room, exit and relock, and put back the key.
@@ -128,7 +128,7 @@ We can certainly do better by trying to perform these steps concurrently, where 
 
 ### Pipelined Laundry
 
-Now consider a **pipelined** approach to using laundry,[^pipelined-assumptions] where as soon as Person 1 is done with the washer and takes out their wet clothes to move to the dryer, Person 2 can put their own dirty clothes in the washer, and so on. In fig-laundry-parallel, Person 1 still starts at 6pm and finishes at 8pm, but now Person 4 can start much earlier at 7:30pm and finish by 9:30pm. Phew!
+Now consider a **pipelined** approach to using laundry,[^pipelined-assumptions] where as soon as Person 1 is done with the washer and takes out their wet clothes to move to the dryer, Person 2 can put their own dirty clothes in the washer, and so on. In the figure below, Person 1 still starts at 6pm and finishes at 8pm, but now Person 4 can start much earlier at 7:30pm and finish by 9:30pm. Phew!
 
 [^pipelined-assumptions]: Assume the door is unlocked now. The laundromat owner figured it out.
 
@@ -136,7 +136,7 @@ Now consider a **pipelined** approach to using laundry,[^pipelined-assumptions] 
 
 *Timeline for pipelined laundry.*
 
-This implementation takes just **3.5 hours** for the same **4 loads** of laundry. At different 30-minute intervals, customers share the four resources because they are completing different steps of their laundry routine (fig-different-phases). At 7:30-8pm, all four resources are occupied by customers.
+This implementation takes just **3.5 hours** for the same **4 loads** of laundry. At different 30-minute intervals, customers share the four resources because they are completing different steps of their laundry routine (see the figure below). At 7:30-8pm, all four resources are occupied by customers.
 
 ![Two synchronized views of pipelined laundry: on the left, a timeline showing the four customers each starting their washer stage as soon as the person ahead of them starts the dryer stage, and on the right, a focused progression of the laundry stages in order for a given 30 minute increment, showing how each stage in that 30 minutes is used by a different customer.](https://notes.cs61c.org/content/pipeline/images/customers-different-phases.png)
 
@@ -148,7 +148,7 @@ From P&H 4.6:
 
 > The pipelining paradox is that the time from placing a single dirty sock in the washer until it is dried, folded, and put way is not shorter for pipelining; the reason pipelining is faster for many loads is that everything is working in parallel, so more loads are finished per hour. Pipelining improves \*throughput\* of our laundry system. Hence, pipelining would not decrease the time to complete one load of laundry, but when we have many loads of laundry to do, the improvement in throughput decreases the total time to complete the work.
 
-tab-laundry-compare shows performance measures on our laundry benchmark task:
+The table below shows performance measures on our laundry benchmark task:
 
 | Measure | Laundry Analogy | Sequential | Pipelined |
 | :--- | :--- | :--- | :--- |
@@ -156,13 +156,13 @@ tab-laundry-compare shows performance measures on our laundry benchmark task:
 | Instruction latency | Time to finish a single load | 2 hours | 2 hours |
 | Instruction throughput | Average\* number of loads per 30 mins | 0.25 | 1\*|
 
-Note (\*): Throughput is approximate for our tiny 4-customer task. In this case, 4 loads complete in seven 30-minute intervals, or approximately 0.57 loads per 30-minute interval. If we had many customers, though, the pipeline is fully "filled," where exactly 1 customer will finish each 30 minutes. We report this steady-state in the tab-laundry-compare.
+Note (\*): Throughput is approximate for our tiny 4-customer task. In this case, 4 loads complete in seven 30-minute intervals, or approximately 0.57 loads per 30-minute interval. If we had many customers, though, the pipeline is fully "filled," where exactly 1 customer will finish each 30 minutes. We report this steady-state in the table above.
 
 ### RISC-V Processor: Sequential and Pipelined
 
 Let us translate this laundry analogy back our RISC-V processor.
 
-Consider how an instruction like `add t0 t1 t2` accesses the hardware in the **single-cycle processor**. Like when we computed [instruction timing](#sec-instruction-timing), fig-single-cycle-processor-hl represents the five phases[^pedantic] with its [major hardware unit](#tab-timing-steps).
+Consider how an instruction like `add t0 t1 t2` accesses the hardware in the **single-cycle processor**. Like when we computed [instruction timing](#sec-instruction-timing), the figure below represents the five phases[^pedantic] with its [major hardware unit](#tab-timing-steps).
 
 [^pedantic]: Steps? Phases? Stages? See this [note](#sec-phases-stages) from when we discussed the five steps to a RISC-V instruction.
 
@@ -178,23 +178,23 @@ or  t3 t4 t5
 lw  t6 8(t7)
 ```
 
-In our **single-cycle CPU**, _only one instruction can access any resources in one clock cycle, in sequence_. As in fig-sequential-processor, executing these three instructions will take $3 \cdot t_{cycle}$ time, where $t_{instruction} = t_{cycle}$.
+In our **single-cycle CPU**, _only one instruction can access any resources in one clock cycle, in sequence_. As in the figure below, executing these three instructions will take $3 \cdot t_{cycle}$ time, where $t_{instruction} = t_{cycle}$.
 
 ![Single-cycle processor timeline for three instructions, each instruction occupying an entire cycle and waiting to begin until the previous instruction has completed all stages.](https://notes.cs61c.org/content/pipeline/images/sequential-processor.png)
 
 *Single-cycle processor usage for three instructions. The instruction time $t_{instruction}$ is equal to the length of one clock cycle, $t_{cycle}$.*
 
-In a **pipelined** processor, on the other hand, multiple instructions access different resources in a single cycle. Following our laundry analogy, we would like to design a pipelined processor that can produce the following timeline in fig-pipelined-processor.
+In a **pipelined** processor, on the other hand, multiple instructions access different resources in a single cycle. Following our laundry analogy, we would like to design a pipelined processor that can produce the following timeline in the figure below.
 
 ![Five-stage pipelined processor timeline for three instructions overlapped across IF through WB stages.](https://notes.cs61c.org/content/pipeline/images/pipelined-processor.png)
 
 *Pipelined RISC-V processor usage for three instructions. In the first cycle, `add` is in the `IF` stage. In the second cycle, `or` is in the `IF` stage, while `add` has moved onto the `ID` stage. In the third cycle, `lw` is in the `IF` stage, while `or` and `add` have moved onto the `ID` and `EX` stages, respectively. Each instruction now takes **five cycles** to execute, but the clock cycle can be timed to the duration of the longest stage.*
 
-If we examine our `add t0 t1 t2` instruction and how it accesses the _pipelined_ processor, we observe something like fig-pipelined-processor-hl.
+If we examine our `add t0 t1 t2` instruction and how it accesses the _pipelined_ processor, we observe something like the figure below.
 
 ![High-level pipelined processor resource-use diagram for add showing stage-by-stage hardware activity.](https://notes.cs61c.org/content/pipeline/images/pipelined-processor-hl.png)
 
-*High-level diagram of pipelined processor executing the instruction `add t0 t1 t2`. Shading is described in the caption of fig-single-cycle-processor-hl.*
+*High-level diagram of pipelined processor executing the instruction `add t0 t1 t2`. Shading is described in the caption of the figure above.*
 
 Notes:
 
@@ -207,7 +207,7 @@ Notes:
 >
 > In the pipelined processor, there **is still one clock**, which is used for all stages. The clock period is limited by the duration of the _slowest_ stage.
 
-All stages in the pipelined processor take the _same_ length. Let us assume the same phase durations from the single-cycle processor as tab-timing-steps from our [instruction timing](#sec-instruction-timing). In the pipeline, even though the hardware in the `ID` and `WB` stages may compute values faster, a singular clock means they will take as long as the other stages.
+All stages in the pipelined processor take the _same_ length. Let us assume the same phase durations from the single-cycle processor as the table below from our [instruction timing](#sec-instruction-timing). In the pipeline, even though the hardware in the `ID` and `WB` stages may compute values faster, a singular clock means they will take as long as the other stages.
 
 | Step | Operation time | Single-cycle phase duration | Pipelined stage duration |
 | :-- | :-- | :-- | :-- |
@@ -217,19 +217,19 @@ All stages in the pipelined processor take the _same_ length. Let us assume the 
 | Memory Access (`MEM`) | 200ps | 200 ps | 200 ps |
 | Write Back (`WB`) | 100ps | 100 ps | 200 ps |
 
-Let's compare this performance in tab-processor-compare.
+Let's compare this performance in the table below.
 
 | Comparison | Sequential | Pipelined |
 | :--- | :--- | :--- |
 | High-level diagram | INSERT | INSERT |
-| Step timing | (see tab-timing-steps-compare) <br/> 200 ps (`IF`, `EX`, `MEM`); 100 ps (`ID`, `WB`) | 200 ps (all stages same length) |
+| Step timing | (see the table above) <br/> 200 ps (`IF`, `EX`, `MEM`); 100 ps (`ID`, `WB`) | 200 ps (all stages same length) |
 | Clock period, $t_{cycle}$ | 200 + 100 + 200 + 200 + 100 = 800 ps | 200 ps |
 | Instruction latency<br/>$t_{instruction}$ | $t_{cycle}$ = 800 ps | $5 \cdot t_{cycle}$ = 1000 ps |
 | Clock frequency | 1/800 ps = 1.25 GHz | 1/200 ps = 5 GHz |
 
 #### Pipeline speedup
 
-Based on tab-processor-compare, our **throughput gain**, or pipelining speedup, is close to the ratio of times between instructions. One approach is to time the single-cycle and pipelined processors against a benchmark program like 1 million `lw` instructions[^no-hazards]:
+Based on the table above, our **throughput gain**, or pipelining speedup, is close to the ratio of times between instructions. One approach is to time the single-cycle and pipelined processors against a benchmark program like 1 million `lw` instructions[^no-hazards]:
 
 [^no-hazards]: We assume no [load data hazards](#sec-data-hazards-load) in this program.
 
@@ -255,7 +255,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 #### Waterfall diagrams
 
-Instead of repeatedly drawing the same tiny diagram as in fig-pipelined-processor, we will use tab-pipelined-waterfall to illustrate instruction execution in pipelined processors. This **waterfall diagram** should be read left-to-right: the leftmost column is the RISC-V instruction; all other columns are indexed by their time step (clock cycle, starting from 1). For each row, an entry in a time step column indicates the stage that the instruction is currently executing, or blank otherwise. For simplicity, we write `MEM` as M.
+Instead of repeatedly drawing the same tiny diagram as in the figure above, we will use waterfall diagrams to illustrate instruction execution in pipelined processors. This **waterfall diagram** should be read left-to-right: the leftmost column is the RISC-V instruction; all other columns are indexed by their time step (clock cycle, starting from 1). For each row, an entry in a time step column indicates the stage that the instruction is currently executing, or blank otherwise. For simplicity, we write `MEM` as M.
 
 ## The RISC-V 5-Stage Pipeline
 
@@ -321,7 +321,7 @@ We define pipeline registers by the two stages they are inserted between, e.g., 
 
 ### Five Stages of the RISC-V Pipelined Processor
 
-We now revisit the [five steps to a RISC-V instruction](#sec-five-steps) in the context of our new five-stage pipelined datapath in fig-five-stage-pipeline. Here are the five steps.
+We now revisit the [five steps to a RISC-V instruction](#sec-five-steps) in the context of our new five-stage pipelined datapath in the figure above. Here are the five steps.
 
 > The official notes here embed content from another section (#sec-five-steps); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/pipeline/>
 
@@ -353,11 +353,11 @@ And here are the stages of the five-stage RISC-V pipelined processor, one step p
 
 ### Pipeline Registers in the 5-Stage Datapath
 
-Below, we explain fig-five-stage-pipeline-registers from the perspective of what is fed _into_ each set of pipeline registers. For example, when discussing `IF/ID` registers, we describe the instruction currently executing in the `IF` stage.
+Below, we explain the animation below from the perspective of what is fed _into_ each set of pipeline registers. For example, when discussing `IF/ID` registers, we describe the instruction currently executing in the `IF` stage.
 
 > 🎥 Official Lecture Video (YouTube): "Animation that steps through the pipeline registers in the five stage datapath, including what is fed into each, as discussed in this section. Access [original Google Slides](https://docs.google.com/presentation/d/1U2q6p5iPYqNPFLD4cDYgE2T4o7FA0dfSVsiAt0qBCsA/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vSMgaBei-28IrooFMzb-ygC5ZURZV2WCwkfozWm8e6q74JxnLWYUySPoWurEwVVUgAL7rDPgbnxmULt/pubembed?start=false&loop=false>
 
-*Animation that steps through the enumerated text in this section. Access [original Google Slides](https://docs.google.com/presentation/d/1U2q6p5iPYqNPFLD4cDYgE2T4o7FA0dfSVsiAt0qBCsA/edit?usp=sharing). A more complete picture is in fig-five-stage-summary.*
+*Animation that steps through the enumerated text in this section. Access [original Google Slides](https://docs.google.com/presentation/d/1U2q6p5iPYqNPFLD4cDYgE2T4o7FA0dfSVsiAt0qBCsA/edit?usp=sharing). A more complete picture is in the figure below.*
 
 > **Note:** `IF/ID`: Show Explanation
 >
@@ -397,7 +397,7 @@ Below, we explain fig-five-stage-pipeline-registers from the perspective of what
 
 ### Pipelined Control
 
-Since pipelining the datapath leaves the meaning of the control lines unchanged, we can use the same control values but now group together the control signals by pipeline stage, as in tab-controller-signals-pipeline and fig-five-stage-control.
+Since pipelining the datapath leaves the meaning of the control lines unchanged, we can use the same control values but now group together the control signals by pipeline stage, as in the table below and the figure below.
 
 | Name | Stage |
 | :-- | :-- |
@@ -422,7 +422,7 @@ We note there is nothing special to control in the `IF` stage, because the contr
 >
 > The question is worded colloquially by intention: What does it mean for the CPU to "know whether the conditional branch is taken"?
 >
-> This generally falls under the purview of *control*--not data. Using this definition, let's suppose we define "taken/not taken" to be when we know which value to write to the PC, i.e., the value of `PCSel`. As shown in fig-five-stage-control, the `PCSel` signal is determined in **the `MEM` stage.**
+> This generally falls under the purview of *control*--not data. Using this definition, let's suppose we define "taken/not taken" to be when we know which value to write to the PC, i.e., the value of `PCSel`. As shown in the figure below, the `PCSel` signal is determined in **the `MEM` stage.**
 >
 > The control computes the result of `PCSel` in the `MEM` stage—but the output of the Branch Comparator is available in the `EX` stage.
 >  So the *data* is ready one stage earlier than the corresponding *control* signal! See CS 152 for an alternate design that leverages this finding.
@@ -436,11 +436,11 @@ We note there is nothing special to control in the `IF` stage, because the contr
 
 Implementing control means setting these control lines to the correct values in each stage for each instruction.
 
-fig-five-stage-control above shows a **one** approach. Each stage now has a separate control unit that determines the control signals based on the instruction currently executing in that stage. This is illustrated by the inputs to the different control signal groups: `inst (ID)`, `inst (EX)`, `inst (M)`, and `inst (WB)`.
+The figure above shows a **one** approach. Each stage now has a separate control unit that determines the control signals based on the instruction currently executing in that stage. This is illustrated by the inputs to the different control signal groups: `inst (ID)`, `inst (EX)`, `inst (M)`, and `inst (WB)`.
 
 > **Note:** Click to show a second approach.
 >
-> Another approach computes as many control signals as possible during instruction decode (`ID`) because all control signals but `PCSel` can be derived from the instruction. As shown in fig-pipelined-control, this extends the pipeline registers to include control information to pipeline control "words" between stages. This approach reuses much of the control circuitry from our single-cycle processor, but it breaks from the grouping in tab-controller-signals-pipeline.
+> Another approach computes as many control signals as possible during instruction decode (`ID`) because all control signals but `PCSel` can be derived from the instruction. As shown in the figure below, this extends the pipeline registers to include control information to pipeline control "words" between stages. This approach reuses much of the control circuitry from our single-cycle processor, but it breaks from the grouping in the table above.
 >
 
 ![Added pipeline register fields for control bits flowing alongside datapath values between stages.](https://notes.cs61c.org/content/pipeline/images/pipelined-control.png)
@@ -451,7 +451,7 @@ fig-five-stage-control above shows a **one** approach. Each stage now has a sepa
 
 ### Summary
 
-The full five-stage pipeline processor is shown in fig-five-stage-summary; this is also on the course reference card.
+The full five-stage pipeline processor is shown in the figure below; this is also on the course reference card.
 
 ![Combined summary diagram of five-stage datapath and associated pipelined control paths.](https://notes.cs61c.org/content/pipeline/images/five-stage-summary.png)
 
@@ -474,7 +474,7 @@ The 5-stage pipeline we have studied is commonplace in many devices: cars, appli
 
 One of the primary metric to measure processor performance is the time it takes to execute a program, also known as **program execution time**. However, there are generally many parameters that affect this performance metric.
 
-To disentangle these parameters, we break them down into what we will call the **"iron law" of processor performance**. Equation eq-iron-law shows this classic CPU performance equation:
+To disentangle these parameters, we break them down into what we will call the **"iron law" of processor performance**. The equation below shows this classic CPU performance equation:
 
 $$
 \frac{\text{time}}{\text{program}} = \frac{\text{instructions}}{\text{program}} \cdot \frac{\text{cycles}}{\text{instructions}} \cdot \frac{\text{time}}{\text{cycles}}
@@ -488,7 +488,7 @@ This equation uses fractions to expand the **program execution time** ($\text{ti
 
 $$\frac{\text{instructions}}{\text{program}}$$
 
-The first component of Equation eq-iron-law is the count of instructions in the **program benchmark**. The program benchmark is determined by the following:
+The first component of the equation above is the count of instructions in the **program benchmark**. The program benchmark is determined by the following:
 
 * The task specification. For example, performing image compression is very different from trying to play a game of Go.
 * The algorithm and its runtime, e.g., O(N<sup>2</sup>) or O(N)[^big-o].
@@ -502,7 +502,7 @@ The first component of Equation eq-iron-law is the count of instructions in the 
 
 $$\frac{\text{cycles}}{\text{instructions}}$$
 
-The second component in Equation eq-iron-law is **cycles per instruction**, or CPI. From P&H 1.6:
+The second component in the equation above is **cycles per instruction**, or CPI. From P&H 1.6:
 
 > Since different instructions may take different amounts of time depending on what they do, CPI is an average of all the instructions executed in the program.
 
@@ -551,7 +551,7 @@ $$
 \end{aligned}
 $$
 
-We note that instruction throughput is embedded into the Iron Law as the product of the inverse of the last two components of Equation eq-iron-law:
+We note that instruction throughput is embedded into the Iron Law as the product of the inverse of the last two components of the equation above:
 
 $$
 \begin{aligned}

@@ -53,9 +53,9 @@ const fetchMovies = async () => {
 
 可惜的是，如果使用外部设备，就无法在应用中用 <i>http://localhost:5000/api/repositories</i> 这个 URL 直接访问服务器。要在应用中向这个接口地址发请求，需要用服务器在其局域网中的 IP 地址来访问它。要查出这个地址，运行 <em>npm start</em> 打开 Expo 开发工具。在控制台的二维码下方，「Metro waiting on」文字之后，应该能看到一个以 <i>exp://</i> 开头的 URL：
 
-![metro 控制台输出，高亮显示 exp://<ip> URL](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/26new.png)
+![metro 控制台输出，高亮显示 exp://<ip> URL](/learn/fullstackopen/img/i-10-26new.webp)
 
-复制 <i>exp://</i> 和 <i>:</i> 之间的 IP 地址，本例中是 <i>192.168.1.33</i>。按 <i><http://><IP_ADDRESS>:5000/api/repositories</i> 的格式拼出 URL，在浏览器中打开。应该会看到和访问 <i>localhost</i> URL 时一样的响应。
+复制 <i>exp://</i> 和 <i>:</i> 之间的 IP 地址，本例中是 <i>192.168.1.33</i>。按 <i>http://&lt;IP_ADDRESS&gt;:5000/api/repositories</i> 的格式拼出 URL，在浏览器中打开。应该会看到和访问 <i>localhost</i> URL 时一样的响应。
 
 知道了接口地址的 URL，现在就在已评价仓库列表中使用服务器提供的真实数据。目前用的是存放在 <em>repositories</em> 变量里的模拟数据。删掉 <em>repositories</em> 变量，在 <i>components</i> 目录的 <i>RepositoryList.jsx</i> 文件中，把使用模拟数据的地方换成下面这段代码：
 
@@ -100,7 +100,7 @@ export default RepositoryList;
 
 像 <em>fetchRepositories</em> 函数里那样打印服务器响应以便检查，通常是个好主意。如果按照[调试](https://fullstackopen.com/en/part10/introduction_to_react_native#debugging)一节学过的方法查看设备日志，应该能在 Expo 开发工具中看到这条日志。如果用 Expo 移动应用开发而网络请求失败，请确保运行服务器的电脑和手机<i>连接在同一个 Wi-Fi 网络</i>。如果做不到，要么在运行服务器的同一台电脑上使用模拟器，要么为 localhost 建立隧道，例如使用 [Ngrok](https://ngrok.com/)。
 
-</em>RepositoryList</em> 组件中目前的数据获取代码可以重构一下。比如组件知道网络请求的细节（如接口地址的 URL）。此外，数据获取代码有很大的复用潜力。我们把数据获取代码抽到它自己的 hook 中来重构组件代码。在 <i>src</i> 目录中创建 <i>hooks</i> 目录，在 <i>hooks</i> 目录中创建文件 <i>useRepositories.js</i>，内容如下：
+<em>RepositoryList</em> 组件中目前的数据获取代码可以重构一下。比如组件知道网络请求的细节（如接口地址的 URL）。此外，数据获取代码有很大的复用潜力。我们把数据获取代码抽到它自己的 hook 中来重构组件代码。在 <i>src</i> 目录中创建 <i>hooks</i> 目录，在 <i>hooks</i> 目录中创建文件 <i>useRepositories.js</i>，内容如下：
 
 ```javascript
 import { useState, useEffect } from 'react';
@@ -162,7 +162,7 @@ export default RepositoryList;
 
 前面提到，rate-repository-api 服务器提供了一个用 Apollo Server 实现的 GraphQL API。服务器运行起来后，可以在 [http://localhost:4000](http://localhost:4000) 访问 [Apollo Sandbox](https://www.apollographql.com/docs/studio/explorer/)。Apollo Sandbox 是一个用来发 GraphQL 查询、查看 GraphQL API 模式和文档的工具。如果需要在应用中发送某个查询，<i>务必</i>先用 Apollo Sandbox 测试，然后再在代码中实现。在 Apollo Sandbox 中调试查询可能存在的问题，比在应用里容易得多。如果不确定有哪些可用的查询或怎么使用它们，可以看操作编辑器旁边的文档：
 
-![Apollo Sandbox](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/11.png)
+![Apollo Sandbox](/learn/fullstackopen/img/i-10-11.webp)
 
 在 React Native 应用中，我们使用和第 8 部分相同的 [@apollo/client](https://www.npmjs.com/package/@apollo/client) 库。先安装这个库，以及它要求的对等依赖（peer dependency） [graphql](https://www.npmjs.com/package/graphql) 库：
 
@@ -233,7 +233,7 @@ export default App;
 
 应用中 GraphQL 相关代码怎么组织由你决定。不过作为参考结构，来看一种相当简单高效的组织方式。在这种结构中，查询、变更、片段（fragment）以及其他可能的实体分别定义在各自的文件中，这些文件位于同一目录。下面是一个可供起步使用的结构示例：
 
-![GraphQL 结构](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/12.png)
+![GraphQL 结构](/learn/fullstackopen/img/i-10-12.webp)
 
 定义 GraphQL 查询用的 <em>gql</em> 模板字面量标签可以从 <i>@apollo/client</i> 库导入。按照上面建议的结构，可以在 <i>graphql</i> 目录中用 <i>queries.js</i> 文件存放应用的 GraphQL 查询。每个查询可以存在一个变量里，像这样导出：
 

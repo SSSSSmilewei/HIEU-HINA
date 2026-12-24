@@ -200,7 +200,7 @@ const App = (props) => {
 
 应用看上去能正常运行，但控制台里有一条烦人的警告：
 
-![key 属性必须唯一的控制台错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/1a.png)
+![key 属性必须唯一的控制台错误](/learn/fullstackopen/img/i-2-1a.webp)
 
 错误信息里链接的 [React 页面](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key)指出：列表项，也就是 _map_ 方法生成的元素，每一个都必须有唯一的键值，即一个名为 <i>key</i> 的属性。
 
@@ -453,7 +453,7 @@ const App = ({ notes }) => {
 
 注意，仓库的 <i>main</i> 分支存放的是应用后续版本的代码。当前的代码在分支 [part2-1](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-1) 中：
 
-![GitHub 分支截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/2e.png)
+![GitHub 分支截图](/learn/fullstackopen/img/i-2-2e.webp)
 
 如果你克隆了项目，请先运行 _npm install_ 命令，再用 _npm run dev_ 启动应用。
 
@@ -463,7 +463,7 @@ const App = ({ notes }) => {
 
 「React 爆炸」可能是这个样子：
 
-![React 错误示例](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/3-vite.png)
+![React 错误示例](/learn/fullstackopen/img/i-2-3-vite.webp)
 
 遇到这种情况，最好的办法就是用 <em>console.log</em> 方法。
 
@@ -507,7 +507,7 @@ const App = () => {
 
 要在控制台里看到打印内容，得向上滚动，越过长长一面红色错误墙。
 
-![控制台中最初的打印内容](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/4b.png)
+![控制台中最初的打印内容](/learn/fullstackopen/img/i-2-4b.webp)
 
 确认某一处没问题之后，就该往更深处打日志了。如果组件被声明成单条语句，或者是没有 return 的函数，往控制台打印就会麻烦一些。
 
@@ -632,7 +632,7 @@ App
 
 渲染出的页面可以是这样：
 
-![half stack 应用截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/teht/8e.png)
+![half stack 应用截图](/learn/fullstackopen/img/i-teht-8e.webp)
 
 现在还不需要显示练习总数。
 
@@ -644,7 +644,7 @@ App
 
 同时显示该课程的练习总数。
 
-![新增的练习总数功能](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/teht/9e.png)
+![新增的练习总数功能](/learn/fullstackopen/img/i-teht-9e.webp)
 
 <h4>2.3*: 课程信息，第 8 步</h4>
 
@@ -729,7 +729,7 @@ const App = () => {
 
 应用可以是这个样子：
 
-![支持任意数量课程的扩展功能](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/teht/10e.png)
+![支持任意数量课程的扩展功能](/learn/fullstackopen/img/i-teht-10e.webp)
 
 <h4>2.5: 独立模块，第 10 步</h4>
 

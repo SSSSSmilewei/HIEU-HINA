@@ -19,7 +19,7 @@ But how do we leverage **hardware** improvements? That is the topic of this sect
 
 ### Parallelism: Software vs. Hardware
 
-Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism. tab-hw-sw-parallelism is an adaptation of P&H 6.1 to clarify the terms used in software versus hardware. The biggest confusion is often between **concurrency** and **parallelism**.[^stackoverflow]
+Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism. The table below is an adaptation of P&H 6.1 to clarify the terms used in software versus hardware. The biggest confusion is often between **concurrency** and **parallelism**.[^stackoverflow]
 
 [^stackoverflow]: For more about concurrency and parallelism, see [StackOverflow](https://stackoverflow.com/questions/1050222/what-is-the-difference-between-concurrency-and-parallelism).
 
@@ -77,7 +77,7 @@ The last of these points is the most important.
 
 ### Flynn's Taxonomy
 
-Now let's shift towards classifying serial and parallel **hardware** using **Flynn's Taxonomy**.[^flynn] There are four entries in tab-flynn-taxonomy that classify different levels of parallelism based on **data streams** and **instruction streams**.
+Now let's shift towards classifying serial and parallel **hardware** using **Flynn's Taxonomy**.[^flynn] There are four entries in the table below that classify different levels of parallelism based on **data streams** and **instruction streams**.
 
 [^flynn]: Professor Michael J. Flynn was Professor Emeritus at Stanford University. In 1962, he proposed a taxonomy of computer architectures. Flynn's taxonomy is still used today to describe modern processors. [Wikipedia](https://en.wikipedia.org/wiki/Flynn%27s_taxonomy)
 
@@ -214,13 +214,13 @@ In this section we discuss **SIMD instructions** (Single-Instruction, Multiple D
 
 SIMD architectures exploit **Data-Level Parallelism** (DLP) with simultaneous operation on multiple data streams. Instead of doing math on one number at a time, SIMD instructions instead do math on several numbers at a time, in a single clock cycle.
 
-**SIMD Addition**: fig-simd-add compares SIMD addition to scalar addition. On the scalar side, we fetch one `add` instruction and apply it to one pair of operands, `A` and `B`. On the SIMD side, we do a **vector add**: we still fetch one `add` instruction, but now we perform vector addition, element by element, for both of the vectors `A` and `B`. For the eight-element **vectors** in fig-simd-add, vector addition therefore performs *one* addition ("single instruction") on *eight* pairs of operands ("multiple data") .
+**SIMD Addition**: the figure below compares SIMD addition to scalar addition. On the scalar side, we fetch one `add` instruction and apply it to one pair of operands, `A` and `B`. On the SIMD side, we do a **vector add**: we still fetch one `add` instruction, but now we perform vector addition, element by element, for both of the vectors `A` and `B`. For the eight-element **vectors** in the figure below, vector addition therefore performs *one* addition ("single instruction") on *eight* pairs of operands ("multiple data") .
 
 ![Side-by-side comparison of SIMD versus scalar addition. Left: eight parallel lanes drawn as paired segments so one add instruction updates eight independent sums at once. Right: a single add operates on one A and one B operand producing one result. Labels and lane groupings make clear that SIMD amortizes decode and issue cost across many data elements while scalar issues one result per instruction.](https://notes.cs61c.org/content/parallel-dlp/images/simd-add.png)
 
 *(left) SIMD addition; (right) Scalar addition.*
 
-**SIMD multiplication**: A common vector operation is to multiply some coefficient vector `c` by some data vector `x`, element-wise. While this can be accomplished in scalar mode with loops (fig-simd-mul), vector multiplication would again load in one multiplication and apply it to multiple pairs of operands within vectors.
+**SIMD multiplication**: A common vector operation is to multiply some coefficient vector `c` by some data vector `x`, element-wise. While this can be accomplished in scalar mode with loops (see the figure below), vector multiplication would again load in one multiplication and apply it to multiple pairs of operands within vectors.
 
 ![Upper portion: short code snippets in Python, C, and Snap! illustrating vectorized multiply idioms. Lower portion: schematic with four side-by-side operand lanes feeding element-wise multiplies that merge into one four-wide result register block. The juxtaposition highlights that one vectorized multiply maps to multiple scalar products executed together.](https://notes.cs61c.org/content/parallel-dlp/images/simd-mul.png)
 
@@ -229,7 +229,7 @@ SIMD architectures exploit **Data-Level Parallelism** (DLP) with simultaneous op
 > **Note:** SIMD performance improvement
 >
 > * Instead of fetching and decoding the same instruction multiple times, we fetch and decode the instruction just once.
-> * Vector operations (e.g., element-wise addition, element-wise multiplication) are independent between different data streams. In fig-simd-mul, the outcome of multiplying one pair of operands will not impact the outcome of multiplying another pair of operands within the same vector.
+> * Vector operations (e.g., element-wise addition, element-wise multiplication) are independent between different data streams. In the figure above, the outcome of multiplying one pair of operands will not impact the outcome of multiplying another pair of operands within the same vector.
 > * Pipelining/concurrency in memory access due to spatial locality. We can load in one block of data from the memory hierarchy, operate on the block in parallel, and then store the block back to memory hierarchy all at once.
 >
 
@@ -253,7 +253,7 @@ Vector architectures and SIMD architectures[^vector-vs-simd] have existed for a 
 
 SIMD architectures saw wide commercial use when they were introduced on Intel computers in the late 1990s.[^intel] At the time, more consumers were running more multimedia applications on PCs[^pc]. These audio and video applications necessitated media applications, which typically involves one-dimensional vectors or two-dimensional matrices.
 
-As a result, SIMD architectures were implemented that performed operations like those in fig-simd-ops. These operations would have two source operands in wide registers, apply the operation to these wide registers, then write the result to a destination wide register.
+As a result, SIMD architectures were implemented that performed operations like those in the figure below. These operations would have two source operands in wide registers, apply the operation to these wide registers, then write the result to a destination wide register.
 
 [^pc]: Personal Computers, not program counters.
 
@@ -267,7 +267,7 @@ As a result, SIMD architectures were implemented that performed operations like 
 
 Intel SIMD instruction set architectures (ISAs) are **extensions** to the base Intel x86/x87 architecture. The naming of Intel SIMD extensions has changed with functionality. Every few years, there are new instructions, wider registers, and more parallelism.
 
-fig-intel-evolution shows different Intel SIMD ISAs over time.
+The figure below shows different Intel SIMD ISAs over time.
 
 * MMX (Multimedia Extension) was the first SIMD extension on 64-bit registers in Intel's Pentium 2 Processor (1997).
 * SSE (Streaming SIMD Extension) uses 128-bit registers and first appeared in Pentium 3 and 4 (1999-2000).
@@ -314,13 +314,13 @@ Before continuing, we recommend reviewing:
 
 ### DGEMM 7: Naive SIMD DGEMM
 
-With the ability to perform SIMD multiplication, it is tempting to use our new 256-bit-wide registers to load in blocks of row A and blocks of column B for the element-wise multiplication necessary for dot products, as shown in fig-dgemm-simd-naive.
+With the ability to perform SIMD multiplication, it is tempting to use our new 256-bit-wide registers to load in blocks of row A and blocks of column B for the element-wise multiplication necessary for dot products, as shown in the figure below.
 
 ![Diagram of naive SIMD DGEMM using three matrix panels labeled A, B, and C. Row 0 of A and several columns of B are outlined or shaded to show which operands load into wide SIMD registers for one dot-product step; element C[0,0] is emphasized as the accumulator slot. The figure illustrates packing several independent multiplies from the same dot product into one SIMD instruction stream before summing into C.](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-naive.png)
 
 *"Naive" SIMD DGEMM that leverages SIMD architecture registers to parallelize multiplications _within_ a single dot product. The outlined boxes indicate which values are loaded into the 256-bit-wide registers.[^block-assumption]*
 
-[^block-assumption]: In fig-dgemm-simd-naive, we assume a cache that has 256-bit blocks. This carries over the cache assumption from our [cache blocking discussion](#sec-cache-blocking).
+[^block-assumption]: In the figure above, we assume a cache that has 256-bit blocks. This carries over the cache assumption from our [cache blocking discussion](#sec-cache-blocking).
 
 This naive SIMD implementation does better than our naive DGEMM but worse than specifying narrow registers with the `register` keyword in C:
 
@@ -353,13 +353,13 @@ This version is certainly speedier, but it does not prove huge benefits beyond o
 
 Recall that cache blocking is any re-design of our algorithm to adjust memory accesses. [Earlier](#sec-cache-blocking-tiling), we discussed a submatrix tiling approach to matrix multiplication—where we compute multiple elements of C with the current set of rows of A and set of columns of B.
 
-In fig-dgemm-simd-block, we assume that the product of a scalar with a vector can be computed as a vector operation, provided that the scalar is copied to each element in a vector of the same length.
+In the figure below, we assume that the product of a scalar with a vector can be computed as a vector operation, provided that the scalar is copied to each element in a vector of the same length.
 
 ![Tiled SIMD matrix-multiply illustration split into left and right regions. Left: a row of C with four adjacent elements accumulated in parallel, starting at C[i,j]. Right: cloud-shaped grouping where four elements from row k of B are scaled by the scalar A[i,k] and summed across k iterations; arrows or indices suggest the inner k loop. Together the panels show how a tile reuses A and B data while updating a short vector of C entries per step.](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-block.png)
 
 *Compute four elements of C (starting with $C_{ij}$) by iteratively adding the result of scaling four elements of the $k$-th row of B (starting with $B_{kj}$) with $A_{ik}$.*
 
-We can extend this idea to a tiled SIMD approach shown in fig-simd-dgemm-animate.
+We can extend this idea to a tiled SIMD approach shown in the figure above.
 
 > 🎥 Official Lecture Video (YouTube): "Slides walking through tiled SIMD `dgemm` matrix multiplication, as discussed in this section." <https://docs.google.com/presentation/d/e/2PACX-1vQmMcdwMl4VdgEpOtv6WFcddT58fZmS6APz_ZPHzDX4LasA6KPpDdgOZGdtShY4J4cdS3htIpi4wSZz/pubembed?start=false&loop=false>
 
@@ -367,7 +367,7 @@ We can extend this idea to a tiled SIMD approach shown in fig-simd-dgemm-animate
 
 > **Note:** Show Explanation
 >
-> fig-simd-dgemm-animate shows an 8-by-8 matrix multiplication.
+> The figure above shows an 8-by-8 matrix multiplication.
 >
 > 1. `i = 0`. Compute elements $C_{0j}$ for $j = 0, 1, 2, 3$; let this be $\vec{c}$. Let $\vec{b}$ be the corresponding part of the $k$-th row of $B$.
 >
@@ -388,7 +388,7 @@ simd,tiled:     0.356344 seconds
 
 ### DGEMM 10: GCC Optimization
 
-Finally, let's compile using different `gcc` optimization flags. In tab-dgemm-gcc-simd, we can see that even with mild `gcc` optimizations like `-O1`, SIMD vastly outperforms any SISD approach.
+Finally, let's compile using different `gcc` optimization flags. In the table below, we can see that even with mild `gcc` optimizations like `-O1`, SIMD vastly outperforms any SISD approach.
 
 *DGEMM SIMD runtime (in seconds) with different optimization flags.*
 
@@ -555,13 +555,13 @@ SIMD instructions act as extensions to a base instruction set, with different sy
 
 #### Intel SIMD Registers
 
-The "wide" registers that Intel SIMD architectures use are separate from the general-purpose and floating-point registers used in x86/x87. For example, the SSE2 extension has 128-bit registers. As shown in fig-intel-simd-regs, these 128-bit-wide registers can be interpreted as values **packed** in different ways: two 64-bit words, four 32-bit words, and so on.
+The "wide" registers that Intel SIMD architectures use are separate from the general-purpose and floating-point registers used in x86/x87. For example, the SSE2 extension has 128-bit registers. As shown in the figure below, these 128-bit-wide registers can be interpreted as values **packed** in different ways: two 64-bit words, four 32-bit words, and so on.
 
 ![Figure comparing how the same physical register bits can be interpreted under SSE versus AVX. Upper drawing: 128-bit XMM lanes illustrated as stacked rectangles enumerating packings such as four single-precision floats, two doubles, sixteen bytes, eight 16-bit words, four 32-bit doublewords, two 64-bit quadwords, or one 128-bit chunk. Lower drawing: 256-bit YMM lanes showing eight floats or four doubles packed side by side. Labels indicate bit width per lane so readers can map intrinsic types to register pictures.](https://notes.cs61c.org/content/parallel-dlp/images/intel-simd-regs.png)
 
 *Intel SSE/AVX-128 128-bit-wide registers and AVX 256-bit-wide registers pack different numbers of data types. On Intel architectures, words are 16-bits, so single-precision floating point is a double-word (32bit) and double-precision floating point is a quadword (64-bit).*
 
-As a side note, registers from legacy extensions operate on the lower bits of modern extensions, as shown in fig-intel-simd-regs-compatible.
+As a side note, registers from legacy extensions operate on the lower bits of modern extensions, as shown in the figure below.
 
 ![Compatibility diagram for AVX YMM versus legacy XMM registers. Foreground: three wide YMM register blocks (dots imply a larger physical register file) each spanning 256 bits. Background: faint half-width XMM overlays occupying only the low 128 bits of each YMM, showing that SSE instructions still target the lower lanes while AVX instructions may use the full width. Arrows or shading clarify alias relationships between XMM and YMM names.](https://notes.cs61c.org/content/parallel-dlp/images/intel-simd-regs-compatible.png)
 
@@ -649,7 +649,7 @@ Once we have declared Intel intrinsic variables, we can call Intel intrinsics. W
 
 ### Understanding Intel Intrinsics Format
 
-Luckily, most intel intrinsic procedures and data types are formatted similarly. fig-intrinsics-format provides a guide.
+Luckily, most intel intrinsic procedures and data types are formatted similarly. The figure below provides a guide.
 
 ![Pedagogical poster of Intel intrinsic naming conventions with three stacked panels. Top: generic template string _mm<width>_<operation>_<element type> with each underscore-delimited field explained. Middle: worked example _mm256_add_epi32 showing eight 32-bit signed integer lanes inside a 256-bit vector and how the mnemonic encodes width, add, and packed 32-bit integers. Bottom: load example targeting a 128-bit register with four 32-bit floats, including memory alignment hints implied by the intrinsic suffix.](https://notes.cs61c.org/content/parallel-dlp/images/intrinsics-format.png)
 
@@ -657,7 +657,7 @@ Luckily, most intel intrinsic procedures and data types are formatted similarly.
 
 > **Note:** Show Explanation
 >
-> In fig-intrinsics-format, we see that intrinsic signatures follow the form: `_mm<register_width>_<instruction>_<datatype>`.[^epi]
+> In the figure above, we see that intrinsic signatures follow the form: `_mm<register_width>_<instruction>_<datatype>`.[^epi]
 >
 > [^epi]: The `p` in `epi32` and `ps` stands for "packed." The `e` in `epi32` likely stands for "extended" (e.g., from MMX to SSE), and the `s` in `si64` likely stands for "scalar." [Stack Overflow](https://stackoverflow.com/questions/70911872/what-are-the-names-and-meanings-of-the-intrinsic-vector-element-types-like-epi6)
 >
@@ -671,7 +671,7 @@ Luckily, most intel intrinsic procedures and data types are formatted similarly.
 
 > **Tip:** Read the Intel Intrinsics Documentation
 >
-> The best way to get familiar with Intel Intrinsics is to understand fig-intrinsics-format and keep the documentation handy: [Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
+> The best way to get familiar with Intel Intrinsics is to understand the figure above and keep the documentation handy: [Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
 >
 
 ### Example
@@ -781,7 +781,7 @@ int simd_example_sse() {
 >
 > In other words, `_mm_loadu_si128` is more flexible and allows for loading in packed values that are not aligned on an (Intel word) boundary in memory. `_mm_loadu_si128` is slower than `_mm_load_si128`.
 
-tab-simd-intel describes some more common operations. Note we use a `vector` pseudocode here; this is consistent with many final exam examples.
+The table below describes some more common operations. Note we use a `vector` pseudocode here; this is consistent with many final exam examples.
 
 | SIMD Pseudocode | Intel Intrinsic (SSE or AVX) | Description |
 | :--- | :--- | :--- |

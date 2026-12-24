@@ -21,7 +21,7 @@ function Tile({ label, active, onClick, children }: { label: string; active: boo
         flexDirection: "column",
         gap: 8,
         textAlign: "left",
-        transition: "border-color 400ms var(--ease), background 400ms var(--ease)",
+        transition: "border-color var(--m-medium) var(--m-std), background var(--m-medium) var(--m-std)",
       }}
     >
       <span aria-hidden="true" style={{ height: 54, borderRadius: 10, position: "relative", overflow: "hidden", display: "block" }}>

@@ -438,7 +438,7 @@ describe('SignIn', () => {
 
 单个仓库视图的最终效果大致如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/13.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-13.webp)
 
 **注意**：如果对等依赖问题导致库装不上，试试 *--legacy-peer-deps* 选项：
 
@@ -505,7 +505,7 @@ export default SingleRepository;
 
 仓库评价列表的最终效果大致如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/14.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-14.webp)
 
 评价者用户名下方的日期是评价的创建日期，它在 <em>Review</em> 类型的 <em>createdAt</em> 字段里。日期格式应当便于阅读，例如<i>日.月.年</i>。可以安装 [date-fns](https://date-fns.org/) 库，用它的 [format](https://date-fns.org/v2.28.0/docs/format) 函数格式化创建日期。
 
@@ -541,7 +541,7 @@ useQuery(GET_REPOSITORY, {
 
 评价表单的最终效果大致如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/15.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-15.webp)
 
 这张截图是在提交了无效表单后截取的，用来展示表单处于无效状态时应有的样子。
 
@@ -561,7 +561,7 @@ useQuery(GET_REPOSITORY, {
 
 注册表单的最终效果大致如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/16.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-16.webp)
 
 这张截图是在提交了无效表单后截取的，用来展示表单处于无效状态时应有的样子。
 
@@ -581,7 +581,7 @@ useQuery(GET_REPOSITORY, {
 
 该功能的最终效果视所用的选择控件而定，大致如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/17.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-17.webp)
 
 #### 练习 10.24：过滤已评价仓库列表
 
@@ -634,13 +634,13 @@ export class RepositoryListContainer extends React.Component {
 
 过滤功能的最终效果大致如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/18.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-18.webp)
 
 #### 练习 10.25：用户的评价视图
 
 实现一个让用户查看自己评价的功能。登录后，用户应当能按下应用顶栏中的「My reviews」选项卡进入这个视图。评价列表视图大致应该是这样：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/20.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-20.webp)
 
 记住，可以用 <em>me</em> 查询从 Apollo 服务器获取已认证的用户。这个查询返回 <em>User</em> 类型，它有一个 <em>reviews</em> 字段。如果你已经在代码里实现了可复用的 <em>me</em> 查询，可以对它做定制，按条件获取 <em>reviews</em> 字段。这可以用 GraphQL 的 [include](https://graphql.org/learn/queries/#directives) 指令实现。
 
@@ -681,13 +681,13 @@ const GET_CURRENT_USER = gql`
 
 用户已经能看到自己的评价了，接下来给评价添加一些操作。评价列表中每条评价的下方应有两个按钮。一个用于查看该评价对应的仓库，按下后跳转到之前练习中实现的单个仓库视图。另一个用于删除评价，按下后应删除这条评价。操作按钮大致应该是这样：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/21.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-21.webp)
 
 按下删除按钮后应弹出确认提示。用户确认后才删除评价，否则放弃删除。确认框可以用 [Alert](https://reactnative.dev/docs/alert) 模块实现。注意，在 Expo 的 Web 预览中调用 <em>Alert.alert</em> 方法不会弹出任何窗口。请用 Expo 手机应用或模拟器查看提示框的样子。
 
 用户按下删除按钮后应弹出的确认提示如下：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/22.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-22.webp)
 
 用 <em>deleteReview</em> 变更可以删除评价。这个变更只有一个参数，即要删除的评价的 id。执行变更之后，更新评价列表查询最简单的办法是调用 [refetch](https://www.apollographql.com/docs/react/data/queries/#refetching) 函数。
 

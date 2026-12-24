@@ -500,6 +500,7 @@ from mpl_toolkits.mplot3d import Axes3D
 <details>
 <summary>Click to see the code</summary>
 
+```python
 # Big font helper
 def adjust_fontsize(size=None):
     SMALL_SIZE = 8
@@ -542,7 +543,8 @@ def compute_mse(y, yhat):
 
 plt.style.use("default")  # Revert style to default mpl
 ```
-````
+
+</details>
 
 ```python
 # Big font helper
@@ -828,6 +830,3 @@ for i, dataset in enumerate(["I", "II", "III", "IV"]):
 
 plt.show()
 ```
-
-</details>
-

@@ -527,7 +527,7 @@ FROM "users" AS "User" LEFT OUTER JOIN "notes" AS "Notes" ON "User". "id" = "Not
 
 最终结果也和你预期的一样
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/1.png)
+![](/learn/fullstackopen/img/i-13-1.webp)
 
 ### 正确地插入笔记
 

@@ -10,7 +10,7 @@
 
 页面顶部现在加上了一个登录表单：
 
-![浏览器显示笔记应用的用户登录界面](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/1new.png)
+![浏览器显示笔记应用的用户登录界面](/learn/fullstackopen/img/i-5-1new.webp)
 
 <i>App</i> 组件的代码现在是这样：
 
@@ -457,7 +457,7 @@ window.localStorage.getItem('name')
 
 现在已登录用户的信息会保存到 local storage，可以在控制台查看（输入 _window.localStorage_）：
 
-![浏览器控制台显示保存在 local storage 中的用户数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/3e.png)
+![浏览器控制台显示保存在 local storage 中的用户数据](/learn/fullstackopen/img/i-5-3e.webp)
 
 也可以用开发者工具查看 local storage。在 Chrome 中打开 <i>Application</i> 标签页，选择 <i>Local Storage</i>（详见[这里](https://developer.chrome.com/docs/devtools/storage/localstorage)）。在 Firefox 中打开 <i>Storage</i> 标签页，选择 <i>Local Storage</i>（详见[这里](https://firefox-source-docs.mozilla.org/devtools-user/storage_inspector/index.html)）。
 
@@ -556,11 +556,11 @@ npm run dev
 
 如果用户未登录，<i>只</i>显示登录表单。
 
-![浏览器只显示登录表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/4e.png)
+![浏览器只显示登录表单](/learn/fullstackopen/img/i-5-4e.webp)
 
 如果用户已登录，显示用户姓名和博客列表。
 
-![浏览器显示博客列表和当前登录用户](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/5e.png)
+![浏览器显示博客列表和当前登录用户](/learn/fullstackopen/img/i-5-5e.webp)
 
 已登录用户的信息暂时不需要保存到 local storage。
 
@@ -593,7 +593,7 @@ npm run dev
 
 用 local storage 让登录「永久有效」。另外实现退出登录的方法。
 
-![浏览器在登录后显示退出按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/6e.png)
+![浏览器在登录后显示退出按钮](/learn/fullstackopen/img/i-5-6e.webp)
 
 确保退出登录后浏览器不再记住用户信息。
 
@@ -601,17 +601,17 @@ npm run dev
 
 扩展应用，让已登录用户能添加新博客：
 
-![浏览器显示新建博客表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/7e.png)
+![浏览器显示新建博客表单](/learn/fullstackopen/img/i-5-7e.webp)
 
 #### 5.4：博客列表前端，第 4 步
 
 在页面顶部实现通知，告诉用户操作成功与否。例如添加新博客时，可以显示如下通知：
 
-![浏览器显示操作成功的通知](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/8e.png)
+![浏览器显示操作成功的通知](/learn/fullstackopen/img/i-5-8e.webp)
 
 登录失败时可以显示如下通知：
 
-![浏览器显示登录失败的通知](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/9e.png)
+![浏览器显示登录失败的通知](/learn/fullstackopen/img/i-5-9e.webp)
 
 通知必须显示几秒钟。添加颜色不是强制要求。
 

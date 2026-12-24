@@ -18,11 +18,11 @@ There are several reasons why using pull requests and getting your code reviewed
 
 You can configure your GitHub repository in such a way that pull requests cannot be merged until they are approved.
 
-![Compare & pull request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr1a.png)
+![Compare & pull request](/learn/fullstackopen/img/i-11-pr1a.webp)
 
 To open a new pull request, open your branch in GitHub and click on the green "Compare & pull request" button at the top. You will be presented with a form where you can fill in the pull request description.
 
-![Open a new pull request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr2.png)
+![Open a new pull request](/learn/fullstackopen/img/i-11-pr2.webp)
 
 GitHub's pull request interface presents a description and the discussion interface. At the bottom, it displays all the CI checks (in our case each of our Github Actions) that are configured to run for each PR and the statuses of these checks. A green board is what you aim for! You can click on Details of each check to view details and run logs.
 
@@ -58,11 +58,11 @@ If you have not worked with branches before, check [e.g. this tutorial](https://
 
 Note that when you open the pull request, make sure that you select here your <i>own</i> repository as the destination <i>base repository</i>. By default, the selection is the original repository by <https://github.com/fullstack-hy2020> and you **do not want** to do that:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr3.png)
+![](/learn/fullstackopen/img/i-11-pr3.webp)
 
 In the "Conversation" tab of the pull request you should see your latest commit(s) and the yellow status for checks in progress:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr4.png)
+![](/learn/fullstackopen/img/i-11-pr4.webp)
 
 Once the checks have been run, the status should turn to green. Make sure all the checks pass. Do not merge your branch yet, there's still one more thing we need to improve on our pipeline.
 
@@ -167,11 +167,11 @@ We're passing an environmental variable <code>secrets.GITHUB\_TOKEN</code> to th
 
 You may end up having this error message
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/tag-error.png)
+![Submissions](/learn/fullstackopen/img/i-11-tag-error.webp)
 
 The most likely cause for this is that your token has no write access to your repo. Go to your repository settings, select actions/general, and ensure that your token has <i>read and write permissions</i>:
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/tag-permissions.png)
+![Submissions](/learn/fullstackopen/img/i-11-tag-permissions.webp)
 
 The [anothrNick/github-tag-action](https://github.com/anothrNick/github-tag-action) action accepts some environment variables that modify the way the action tags your releases. You can look at these in the [README](https://github.com/anothrNick/github-tag-action) and see what suits your needs. 
 
@@ -212,11 +212,11 @@ If you're uncertain of the configuration, you can set  <code>DRY_RUN</code> to <
 
 Once the workflow runs successfully, the repository mentions that there are some <i>tags</i>:
 
-![Releases](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/17-new.png)
+![Releases](/learn/fullstackopen/img/i-11-17-new.webp)
 
 By clicking <i>view all tags</i>, you can see all the tags listed:
 
-![Releases](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/18-new.png)
+![Releases](/learn/fullstackopen/img/i-11-18-new.webp)
 
 If needed, you can navigate to the view of a single tag that shows eg. what is the GitHub commit corresponding to the tag.
 
@@ -337,11 +337,11 @@ GitHub allows you to set up protected branches. It is important to protect your 
 
 From CI point of view, the most important protection is requiring status checks to pass before a PR can be merged into the main branch. This means that if you have set up GitHub Actions to run e.g. linting and testing tasks, then until all the lint errors are fixed and all the tests pass the PR cannot be merged. Because you are the administrator of your repository, you will see an option to override the restriction. However, non-administrators will not have this option.
 
-![Unmergeable PR](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/part11d_03.png)
+![Unmergeable PR](/learn/fullstackopen/img/i-11-part11d-03.webp)
 
 To set up protection for your main branch, navigate to repository "Settings" from the top menu inside the repository. In the left-side menu select "Branches". Click "Add rule" button next to "Branch protection rules". Type a branch name pattern ("main" will do nicely) and select the protection you would want to set up. At least "Require status checks to pass before merging" is necessary for you to fully utilize the power of GitHub Actions. Under it, you should also check "Require branches to be up to date before merging" and select all of the status checks that should pass before a PR can be merged. 
 
-![Branch protection rule](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/part11d_04.png)
+![Branch protection rule](/learn/fullstackopen/img/i-11-part11d-04.webp)
 
 <div class="tasks">
 

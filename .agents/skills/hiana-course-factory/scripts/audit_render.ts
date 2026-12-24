@@ -28,6 +28,7 @@ const RULES: [string, RegExp][] = [
   ["公式符号没生效", /\$\$.{0,30}|\\(?:frac|begin|sum|int|mathbb|mathbf|text|left|right|alpha|beta|theta)\b.{0,20}/],
   ["标题符号没生效", /^#{1,6} .{0,30}/m],
   ["HTML 标签露出", /<\/?(?:p|div|br|span|img|a|b|i|em|strong|table|details|summary)\b[^>]{0,30}>/i],
+  ["行内代码没生效", /.{0,24}`[^`\n]{1,40}`.{0,12}/],
   ["乱码", /\uFFFD|[\u0001\u0002\u0008]/],
 ];
 

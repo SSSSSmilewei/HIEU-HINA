@@ -21,7 +21,7 @@ We denote the bitwise operations AND, OR, XOR, and NOT by the operators `&`, `|`
 
 [^bool-logic]: The name “truth table” comes from Boolean logic itself. We will discuss logic design in a [later chapter](#sec-logic-gates), where we will explain when it is useful to represent signals as “high” or “low”.
 
-tab-and is bitwise AND. `a & b` is `1` only when **both** `a` **and** `b` are 1. Otherwise, it is `0`.
+The table below is bitwise AND. `a & b` is `1` only when **both** `a` **and** `b` are 1. Otherwise, it is `0`.
 
 | `a` | `b` | `y` |
 | :--: | :--: | :--: |
@@ -30,7 +30,7 @@ tab-and is bitwise AND. `a & b` is `1` only when **both** `a` **and** `b` are 1.
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-tab-or is bitwise OR. `a | b` is `1` only when **either** `a` **or** `b` is 1. Otherwise, it is `0`.
+The table below is bitwise OR. `a | b` is `1` only when **either** `a` **or** `b` is 1. Otherwise, it is `0`.
 
 | `a` | `b` | `y` |
 | :--: | :--: | :--: |
@@ -39,14 +39,14 @@ tab-or is bitwise OR. `a | b` is `1` only when **either** `a` **or** `b` is 1. O
 | 1 | 0 | 1 |
 | 1 | 1 | 1 |
 
-tab-not is bitwise NOT. It is a unary operator because it takes only one operand. `~a` is `1` only when `a` is 0. If `a` is 1, then `~a` is 0.
+The table below is bitwise NOT. It is a unary operator because it takes only one operand. `~a` is `1` only when `a` is 0. If `a` is 1, then `~a` is 0.
 
 | `a` |`y` |
 | :--: | :--: |
 | 0 | 1 |
 | 1 | 0 |
 
-tab-xor is bitwise XOR (“exclusive OR”). `a ^ b` is `1` only when **one** of `a` and `b` is 1. Otherwise, if both `a` and `b` are `0` or `1`, then `a^b` is `0`.
+The table below is bitwise XOR (“exclusive OR”). `a ^ b` is `1` only when **one** of `a` and `b` is 1. Otherwise, if both `a` and `b` are `0` or `1`, then `a^b` is `0`.
 
 | `a` | `b` | `y` |
 | :--: | :--: | :--: |
@@ -57,7 +57,7 @@ tab-xor is bitwise XOR (“exclusive OR”). `a ^ b` is `1` only when **one** of
 
 #### Properties of Bitwise Operations
 
-The following properties in tab-bitwise-props hold for single-bit values `x`. The proofs are left to you.
+The following properties in the table below hold for single-bit values `x`. The proofs are left to you.
 
 | Bitwise operation | Example | Result | In plain terms |
 | :--: | :--: | :--: | :-- |
@@ -72,7 +72,7 @@ Because of its behavior, we also call XOR a “conditional inverter.” We will 
 
 ### C: Bitwise and Logical Operations
 
-C uses the bitwise operators `&`, `|`, and `~`. For n-bit operands, bitwise operations act on binary numbers **one bit at a time**; the bit width of the result depends on the input operands. For examples with 8-bit `char` values, see tab-bitwise.
+C uses the bitwise operators `&`, `|`, and `~`. For n-bit operands, bitwise operations act on binary numbers **one bit at a time**; the bit width of the result depends on the input operands. For examples with 8-bit `char` values, see the table below.
 
 | Bitwise operation | C example | Result |
 | :---: | :--- | :--- |
@@ -176,7 +176,7 @@ uint32_t y = N & ((N << 0x10) >> 0x8);
 > * `N` is `0x000034FF`
 > * `N << 0x10` is `0x34FF 0000`. We shift `N` left by 16 bits.
 > * `(N << 0x10) >> 0x8` is `0x0034 FF00`. Because `N` is an unsigned integer, an arithmetic right shift by 8 bits inserts zeros, so it is equivalent to a logical right shift.
-> * `N & (N << 0x10) >> 0x8` is `0x0000 3400`, as shown in fig-bit-shift. Note that both `0x34 & 0x00` and `0xFF & 0x00` are zero, because bitwise ANDing any value with 0 sets all bits to zero.
+> * `N & (N << 0x10) >> 0x8` is `0x0000 3400`, as shown in the figure below. Note that both `0x34 & 0x00` and `0xFF & 0x00` are zero, because bitwise ANDing any value with 0 sets all bits to zero.
 >
 
 ![Bitwise AND operation between 0x000034FF and 0x0034FF00, with the result 0x00003400. The middle byte is highlighted to show the bitwise AND between bytes 0x34 and 0xFF, where only the overlapping 1 bits are retained.](https://notes.cs61c.org/content/c-odds-and-ends/images/bit-shift.png)
@@ -224,13 +224,13 @@ We will discuss hardware words in more detail when we study instruction set arch
 >
 > Therefore, all pointers on a 32-bit architecture must be 4 bytes wide[^why-not-larger], so `sizeof(int *)` is `sizeof(char *)` is `sizeof(int **)` is 4.
 >
-> [^why-not-larger]: Why don't we make pointers on a 32-bit architecture larger than 4 bytes? The primary reason is storage efficiency; if a pointer address will never be larger than 4 bytes, don't waste space by allocating extra bytes. The secondary reason is convention; by definition, a 32-bit architecture defines [word size](sec-words), and word size defines pointer size.
+> [^why-not-larger]: Why don't we make pointers on a 32-bit architecture larger than 4 bytes? The primary reason is storage efficiency; if a pointer address will never be larger than 4 bytes, don't waste space by allocating extra bytes. The secondary reason is convention; by definition, a 32-bit architecture defines [word size](#sec-words), and word size defines pointer size.
 
 ### Another View of the Address Space
 
 Before discussing our example, we want to share a memory diagram; it may be confusing at first glance, but it will be extremely useful when explaining the memory layout of any compiled C program.
 
-Recall that memory on a 32-bit architecture is laid out as a very long array of $2^{32}$ bytes. Whether horizontally or vertically, a very long array cannot fit on any page. Instead, we use a visualization similar to tab-mem-layout, which displays memory as 4 bytes per row, from low addresses to high addresses:
+Recall that memory on a 32-bit architecture is laid out as a very long array of $2^{32}$ bytes. Whether horizontally or vertically, a very long array cannot fit on any page. Instead, we use a visualization similar to the table below, which displays memory as 4 bytes per row, from low addresses to high addresses:
 
 * In the rightmost four columns, the “xx” values refer to the data at each of the four bytes of memory (hypothetical or otherwise). These four bytes have consecutive memory addresses.
 * The leftmost column indicates the *lowest* address of the bytes in that row, i.e., the address of the rightmost byte.
@@ -258,7 +258,7 @@ This visualization has a confusing feature: “lower” addresses are in earlier
 
 ### Compiled Program Example
 
-Suppose the following C program is compiled on a 32-bit architecture and produces the memory layout in tab-word-program.
+Suppose the following C program is compiled on a 32-bit architecture and produces the memory layout in the table below.
 
 ```c
 #include <stdio.h>
@@ -322,13 +322,13 @@ The choice of endianness is a convention[^endianness]. Almost all modern compute
 
 > **Tip**: Quick check
 >
-> How does the diagram in tab-word-program help us read 32-bit integers?
+> How does the diagram in the table above help us read 32-bit integers?
 
 > **Note**: Show answer
 >
 > This 32-bit architecture is **little-endian**. We know this because the least significant byte of integer `0x12345678` is `0x78`, which is stored first at the lowest address.
 >
-> In tab-word-program, the data columns are enumerated in reverse order: +3, +2, +1, +0. This helps us read the number in **human format**, for example, `0x12` on the left and `0x78` on the right.
+> In the table above, the data columns are enumerated in reverse order: +3, +2, +1, +0. This helps us read the number in **human format**, for example, `0x12` on the left and `0x78` on the right.
 >
 
 Read more about endianness on [Wikipedia](https://en.wikipedia.org/wiki/Endianness).
@@ -400,7 +400,7 @@ Taken individually, a 32-bit integer, a character, and a structure pointer occup
 
 > **Note:** Explanation
 >
-> Suppose we declare `struct foo s;` and compile the program for a 32-bit architecture. We might see the tab-struct shown above.
+> Suppose we declare `struct foo s;` and compile the program for a 32-bit architecture. We might see the memory layout in the table above.
 >
 > - AA represents the four bytes occupied by `s.a`. `sizeof(s.a)` is 4.
 > - BB represents the single byte occupied by `s.b`. `sizeof(s.b)` is 1. The exact alignment of `s.b` depends on the specific implementation.

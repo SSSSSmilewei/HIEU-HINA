@@ -2,21 +2,21 @@
 
 我们应用的用户界面目前相当简陋：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u1.png)
+![](/learn/fullstackopen/img/i-5-u1.webp)
 
 我们想改变这一点。先从应用的导航结构开始。
 
 Web 应用常见的做法是提供一个导航栏，让用户在应用内的不同视图之间切换。我们的笔记应用可以有一个主页：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u6.png)
+![](/learn/fullstackopen/img/i-5-u6.webp)
 
 一个单独查看笔记的页面：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u7.png)
+![](/learn/fullstackopen/img/i-5-u7.webp)
 
 以及一个创建笔记的页面：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u8.png)
+![](/learn/fullstackopen/img/i-5-u8.webp)
 
 [在老式 Web 应用中](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#traditional-web-applications)，在应用显示的页面之间切换，需要浏览器向服务器发送新的 HTTP GET 请求，再渲染服务器返回的、与新视图对应的 HTML 代码。
 
@@ -191,11 +191,11 @@ export default App
 
 如果处在应用的根 URL，就渲染组件 <i>Home</i>：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u2.png)
+![](/learn/fullstackopen/img/i-5-u2.webp)
 
 点击导航栏中的「notes」时，浏览器地址栏中的地址变为 <i>notes</i>，并渲染组件 <i>NoteList</i>：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u3.png)
+![](/learn/fullstackopen/img/i-5-u3.webp)
 
 同样，点击「new note」时，URL 变为 <i>create</i>，渲染 <i>NoteForm</i> 组件。
 
@@ -222,7 +222,7 @@ import {
 
 我们把单条笔记的详情移到它自己的视图中，点击笔记名称即可进入：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u4.png)
+![](/learn/fullstackopen/img/i-5-u4.webp)
 
 名称可点击的功能在 <i>NoteList</i> 组件中这样实现：
 
@@ -316,7 +316,7 @@ export default Note
 
 后端已经支持删除笔记。为实现这个功能，我们在应用的单条笔记页面上加一个按钮：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u5.png)
+![](/learn/fullstackopen/img/i-5-u5.webp)
 
 给 <i>App</i> 组件添加一个执行删除的处理函数，并传给 <i>Note</i> 组件：
 
@@ -546,7 +546,7 @@ const note = match
 
 应用里还有一个小 bug。如果在单条笔记页面上刷新浏览器，会出错：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u5.png)
+![](/learn/fullstackopen/img/i-5-u5.webp)
 
 问题在于，笔记还没从后端取回来，页面就尝试渲染了。可以用条件渲染解决：
 
@@ -581,15 +581,15 @@ const Note = ({ note, toggleImportanceOf, deleteNote }) => {
 
 在应用根路径 _/_ 上显示全部博客的列表：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l1.png)
+![](/learn/fullstackopen/img/i-5-l1.webp)
 
 路径 _/login_ 供用户登录
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l2.png)
+![](/learn/fullstackopen/img/i-5-l2.webp)
 
 如果用户已登录，导航栏中出现退出按钮：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l3.png)
+![](/learn/fullstackopen/img/i-5-l3.webp)
 
 登录和退出之后，都应把用户带到列出全部博客的页面。
 
@@ -599,11 +599,11 @@ const Note = ({ note, toggleImportanceOf, deleteNote }) => {
 
 在应用中实现一个显示单篇博客信息的视图：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l5.png)
+![](/learn/fullstackopen/img/i-5-l5.webp)
 
 用户从博客列表进入单篇博客视图：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l4.png)
+![](/learn/fullstackopen/img/i-5-l4.webp)
 
 确保博客的点赞功能仍然可用！另外修改功能，只有已登录用户才能给博客点赞。
 
@@ -611,7 +611,7 @@ const Note = ({ note, toggleImportanceOf, deleteNote }) => {
 
 创建一个新建博客的视图，已登录用户可以通过导航进入：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l6.png)
+![](/learn/fullstackopen/img/i-5-l6.webp)
 
 添加新博客和删除已有博客后，应把用户重定向到全部博客视图
 
@@ -734,7 +734,7 @@ export default NoteList
 
 表格是这样的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u10.png)
+![](/learn/fullstackopen/img/i-5-u10.webp)
 
 #### 表单
 
@@ -774,7 +774,7 @@ export default NoteForm
 
 效果很优雅：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u11.png)
+![](/learn/fullstackopen/img/i-5-u11.webp)
 
 #### 通知
 
@@ -852,7 +852,7 @@ const App = () => {
 
 Alert 的设计很时髦：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u12.png)
+![](/learn/fullstackopen/img/i-5-u12.webp)
 
 #### 导航菜单
 
@@ -872,9 +872,9 @@ Alert 的设计很时髦：
 
 确实能得到一个可用的方案，但外观并不是最好的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u15.png)
+![](/learn/fullstackopen/img/i-5-u15.webp)
 
-翻一翻[文档](https://mui.com/material-ui/guides/composition/# routing-libraries)就能找到更好的办法：[component prop](https://mui.com/material-ui/guides/composition/#component-prop)，它让你可以改变 MaterialUI 组件根元素的渲染方式。
+翻一翻[文档](https://mui.com/material-ui/guides/composition/#routing-libraries)就能找到更好的办法：[component prop](https://mui.com/material-ui/guides/composition/#component-prop)，它让你可以改变 MaterialUI 组件根元素的渲染方式。
 
 通过这样定义
 
@@ -900,7 +900,7 @@ Alert 的设计很时髦：
 
 效果正是我们想要的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u16.png)
+![](/learn/fullstackopen/img/i-5-u16.webp)
 
 不过我们注意到，鼠标移到导航栏上时，悬停提示太不明显。给这种情况定义一个稍好一点的背景色来解决：
 
@@ -929,7 +929,7 @@ return (
 
 终于满意了：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u17.png)
+![](/learn/fullstackopen/img/i-5-u17.webp)
 
 应用当前的完整代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-12) 的 <i>part5-12</i> 分支中。
 
@@ -988,7 +988,7 @@ const NoteForm = ({ createNote }) => {
 
 表单现在是这样的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u20.png)
+![](/learn/fullstackopen/img/i-5-u20.webp)
 
 再定义下面这些用来添加样式的组件，它们都是 <i>div</i> 元素的增强版：
 
@@ -1052,7 +1052,7 @@ const App = () => {
 
 最终效果如下：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u21.png)
+![](/learn/fullstackopen/img/i-5-u21.webp)
 
 Styled-Components 近来人气稳步上升，目前看来很多人认为它是为 React 应用定义样式的最佳方式。
 
@@ -1068,23 +1068,23 @@ Styled-Components 近来人气稳步上升，目前看来很多人认为它是�
 
 你的方案可以是类似下面的样子。登录表单：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l10.png)
+![](/learn/fullstackopen/img/i-5-l10.webp)
 
 创建新博客：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l11.png)
+![](/learn/fullstackopen/img/i-5-l11.webp)
 
 #### 5.30：带样式的博客应用，第 2 步
 
 现在给应用的导航栏和显示通知的组件添加样式。效果可以是这样：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l12.png)
+![](/learn/fullstackopen/img/i-5-l12.webp)
 
 #### 5.31：带样式的博客应用，第 3 步
 
 按你的喜好定制单篇博客显示组件的外观。下面是一个例子：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l14.png)
+![](/learn/fullstackopen/img/i-5-l14.webp)
 
 这是本节的最后一个练习，现在把代码推送到 GitHub，并在[练习提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中标记完成的练习。
 

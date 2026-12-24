@@ -25,7 +25,7 @@ $$
 x^T Ax = \begin{bmatrix} x_1 & x_2 \end{bmatrix} \begin{bmatrix} 2 & 6 \\ 6 & 18 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} x_1 & x_2 \end{bmatrix} \begin{bmatrix} 2x_1 + 6x_2 \\ 6x_1 + 18x_2 \end{bmatrix} = 2x_1^2 + 12x_1x_2 + 18x_2^2 = ax_1^2 + 2bx_1x_2 + cx_2^2.
 $$
 
-如果这个**二次型**对每一对（实数）$x_1$、$x_2$ 都是正的，矩阵就是正定的。在这个半正定的例子里，$2x_1^2 + 12x_1x_2 + 18x_2^2 = 2(x_1 + 3x_2)^2$，当 $x_1 = 3$、$x_2 = -1$ 时它等于 0。
+如果这个**二次型**对每一对（实数）$x_1$、$x_2$ 都是正的，矩阵就是正定的。在这个半正定的例子里，当 $x_1 = 3$、$x_2 = -1$ 时，$2x_1^2 + 12x_1x_2 + 18x_2^2 = 2(x_1 + 3x_2)^2 = 0$。
 
 ## 极小值的检验
 
@@ -61,13 +61,13 @@ $$
 \begin{bmatrix} 2 & 6 \\ 6 & 20 \end{bmatrix} \xrightarrow{\text{第 2 行减去第 1 行的 3 倍}} \begin{bmatrix} 2 & 6 \\ 0 & 2 \end{bmatrix}.
 $$
 
-从
+配方时出现的各项，可以从下面两个矩阵中看出：
 
 $$
 U = \begin{bmatrix} 2 & 6 \\ 0 & 2 \end{bmatrix}, \qquad L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}
 $$
 
-中可以看到配方时出现的各项。配方时，乘在各个平方项前面的数就是主元；如果主元都是正的，平方和就总是正的。
+配方时，乘在各个平方项前面的数就是主元；如果主元都是正的，平方和就总是正的。
 
 ## 黑塞矩阵
 

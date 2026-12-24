@@ -3,7 +3,6 @@
 library;
 
 import 'api_client.dart';
-import 'models.dart';
 import 'pins.dart';
 
 int? _int(Object? v) => (v as num?)?.toInt();
@@ -92,28 +91,6 @@ class TodayAttendance {
     code: j['code'] as String? ?? '',
     members: _int(j['members']) ?? 0,
     records: _list(j['records'], AdminRecord.fromJson),
-  );
-}
-
-/* ---------- 证书 ---------- */
-
-class AdminCertificate {
-  const AdminCertificate({
-    required this.cert,
-    required this.userId,
-    required this.name,
-    this.studentNo,
-  });
-  final Certificate cert;
-  final String userId;
-  final String name;
-  final String? studentNo; // 校外账号为 null
-
-  factory AdminCertificate.fromJson(Map<String, dynamic> j) => AdminCertificate(
-    cert: Certificate.fromJson(j),
-    userId: j['userId'] as String,
-    name: j['name'] as String? ?? '',
-    studentNo: j['studentNo'] as String?,
   );
 }
 
@@ -388,26 +365,6 @@ class AdminApi {
     'PUT',
     '/api/admin/attendance/settings',
     body: {'days': days, 'window': window, 'requireCode': requireCode},
-  );
-
-  // 证书
-  Future<List<AdminCertificate>> certificates() async => _list(
-    await _api.sendList('GET', '/api/admin/certificates'),
-    AdminCertificate.fromJson,
-  );
-
-  Future<void> reviewCertificate(
-    String course,
-    String userId, {
-    required bool approve,
-    String? note,
-  }) => _api.send(
-    'PUT',
-    '/api/admin/certificates/$course/$userId',
-    body: {
-      'status': approve ? 'approved' : 'rejected',
-      if (note != null && note.isNotEmpty) 'note': note,
-    },
   );
 
   // 成员

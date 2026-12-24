@@ -285,7 +285,7 @@ export default tseslint.config({
 
 用 *npm start* 运行应用，可以验证生产构建同样正常工作：
 
-![浏览器显示 localhost:3000/ping 返回的 pong](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/15a.png)
+![浏览器显示 localhost:3000/ping 返回的 pong](/learn/fullstackopen/img/i-9-15a.webp)
 
 现在我们有了一条最基本可用的开发流水线。
 借助编译器和 ESlint，代码质量可以得到保证。以此为基础，就可以开始开发一个日后能部署到生产环境的应用了。
@@ -325,7 +325,7 @@ Fork 并克隆项目 [patientor](https://github.com/fullstack-hy2020/patientor)�
 
 确保后端响应了*前端*启动时发出的 ping 请求。打开开发者工具确认它能正常工作：
 
-![开发者工具显示 ping 请求失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/16a.png)
+![开发者工具显示 ping 请求失败](/learn/fullstackopen/img/i-9-16a.webp)
 
 你也可以看看 *console* 标签页。如果有什么失败了，课程的[第 3 部分](https://fullstackopen.com/en/part3)介绍了解决办法。
 
@@ -445,7 +445,7 @@ export default {
 
 但是有点不对劲：
 
-![vscode 提示找不到模块，建议考虑使用 resolveJsonModule](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/17x.png)
+![vscode 提示找不到模块，建议考虑使用 resolveJsonModule](/learn/fullstackopen/img/i-9-17x.webp)
 
 提示说我们可能需要 *resolveJsonModule*。把它加到 tsconfig 里：
 
@@ -525,7 +525,7 @@ export default {
 
 但 JSON 里的值已经声明好了，给这个数据集指定类型会报错：
 
-![vscode 显示 string 不能赋给 weather 的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/19b.png)
+![vscode 显示 string 不能赋给 weather 的错误](/learn/fullstackopen/img/i-9-19b.webp)
 
 错误信息的末尾揭示了问题所在：*weather* 字段不兼容。在 *DiaryEntry* 中我们指定它的类型是 *Weather*，而 TypeScript 编译器推断出的类型是 *string*。
 
@@ -771,7 +771,7 @@ const getNonSensitiveEntries = (): DiaryEntry[] => {
 
 会得到如下错误：
 
-![vs code 错误：comment 在此处声明](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/22b.png)
+![vs code 错误：comment 在此处声明](/learn/fullstackopen/img/i-9-22b.webp)
 
 同样，错误信息的最后一行最有帮助。我们把这个不该做的修改撤销掉。
 
@@ -800,7 +800,7 @@ export default router;
 
 响应和我们预期的一样：
 
-![浏览器访问 api/diaries 显示三个 json 对象](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/26.png)
+![浏览器访问 api/diaries 显示三个 json 对象](/learn/fullstackopen/img/i-9-26.webp)
 
 ### 为请求和响应标注类型
 
@@ -840,7 +840,7 @@ router.get('/', (_req, res: Response<NonSensitiveDiaryEntry[]>) => {
 
 现在如果用错误类型的数据来响应，代码就编译不过：
 
-![vscode 错误：不安全地赋了 any 类型的值](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/ts1.png)
+![vscode 错误：不安全地赋了 any 类型的值](/learn/fullstackopen/img/i-9-ts1.webp)
 
 类似地，request 参数的类型是 _Request_，它同样是泛型类型。我们稍后会仔细研究。
 
@@ -866,11 +866,11 @@ router.get('/', (_req, res: Response<NonSensitiveDiaryEntry[]>) => {
 
 用浏览器试一下这个接口地址，确认响应里不包含 *ssn*：
 
-![浏览器访问 api/patients，患者 json 中没有 ssn](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/22g.png)
+![浏览器访问 api/patients，患者 json 中没有 ssn](/learn/fullstackopen/img/i-9-22g.webp)
 
 创建好接口地址后，确认*前端*显示出患者列表：
 
-![浏览器显示患者列表](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/22h.png)
+![浏览器显示患者列表](/learn/fullstackopen/img/i-9-22h.webp)
 
 </div>
 
@@ -900,7 +900,7 @@ export default {
 
 但是又冒出一个新问题：
 
-![vscode 错误：不能把 undefined 赋给 DiaryEntry](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/23e.png)
+![vscode 错误：不能把 undefined 赋给 DiaryEntry](/learn/fullstackopen/img/i-9-23e.webp)
 
 问题在于，没法保证一定能找到指定 id 的条目。
 好在编译阶段就让我们意识到了这个潜在问题。没有 TypeScript 的话，不会有人提醒我们，最坏的情况下，我们可能返回一个 *undefined* 对象，而没有告知用户找不到指定的条目。
@@ -1027,7 +1027,7 @@ const addDiary = ( entry: NewDiaryEntry ): DiaryEntry => {  // highlight-line
 
 代码里还有一处报警：
 
-![vscode 错误：不安全地赋了 any 类型的值](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/43.png)
+![vscode 错误：不安全地赋了 any 类型的值](/learn/fullstackopen/img/i-9-43.webp)
 
 原因是 ESlint 规则 [@typescript-eslint/no-unsafe-assignment](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/no-unsafe-assignment.md) 阻止我们把请求体的字段赋给变量。
 
@@ -1124,7 +1124,7 @@ export default toNewDiaryEntry;
 
 但如果把 *object* 标为 *any*，ESlint 会抱怨：
 
-![vscode 的 eslint 提示 object 应该标注为非 any 类型，并且它定义了但从未使用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/61new.png)
+![vscode 的 eslint 提示 object 应该标注为非 any 类型，并且它定义了但从未使用](/learn/fullstackopen/img/i-9-61new.webp)
 
 可以忽略这条 ESlint 规则，但更好的办法是采纳编辑器在 *Quick Fix* 中给出的建议之一，把参数类型设为 *unknown*：
 
@@ -1207,11 +1207,11 @@ text is string
 
 调用类型守卫之前，变量 *comment* 的实际类型是未知的：
 
-![vscode 悬停在 isString(comment) 上显示类型为 unknown](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/28e-21.png)
+![vscode 悬停在 isString(comment) 上显示类型为 unknown](/learn/fullstackopen/img/i-9-28e-21.webp)
 
 但调用之后，如果代码没有抛出异常、继续往下执行（也就是类型守卫返回了 true），编译器就知道 *comment* 是 *string* 类型：
 
-![vscode 悬停在 return comment 上显示类型为 string](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/29e-21.png)
+![vscode 悬停在 return comment 上显示类型为 string](/learn/fullstackopen/img/i-9-29e-21.webp)
 
 使用返回类型谓词的类型守卫，是做[类型收窄](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)（type narrowing）的一种方式，也就是给变量一个更严格或更精确的类型。很快会看到，还有其他几种[类型守卫](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)可用。
 
@@ -1321,7 +1321,7 @@ const isWeather = (param: string): param is Weather => {
 
 做了这些改动之后出现了一个问题：*data/entries.ts* 文件里的数据不再符合我们的类型了：
 
-![vscode 错误：rainy 不能赋给 Weather 类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/30.png)
+![vscode 错误：rainy 不能赋给 Weather 类型](/learn/fullstackopen/img/i-9-30.webp)
 
 这是因为不能想当然地认为一个字符串就是枚举值。
 
@@ -1439,7 +1439,7 @@ const parseVisibility = (visibility: unknown): Visibility => {
 
 现在如果试图用无效或缺失的字段创建新日记条目，会得到恰当的错误信息：
 
-![postman 显示 400 bad request，提示 visibility 不正确或缺失，太棒了](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/62new.png)
+![postman 显示 400 bad request，提示 visibility 不正确或缺失，太棒了](/learn/fullstackopen/img/i-9-62new.webp)
 
 应用的源代码可以在 [GitHub](https://github.com/fullstack-hy2020/flight-diary/tree/part1) 上找到。
 
@@ -1613,7 +1613,7 @@ router.post('/', (req, res) => {
 
 出错时的响应看起来相当不错：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/ts-zod1.png)
+![](/learn/fullstackopen/img/i-9-ts-zod1.webp)
 
 我们的方案还可以再改进几步。目前类型定义是这样的：
 

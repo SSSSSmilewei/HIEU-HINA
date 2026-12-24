@@ -43,7 +43,7 @@
 
 你的通知可能类似下面这样：
 
-![发布](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/gha-notify.png)
+![发布](/learn/fullstackopen/img/i-11-gha-notify.webp)
 
 </div>
 
@@ -117,7 +117,7 @@
 
 完成练习并想获得学分后，请通过练习提交系统告诉我们你已完成课程：
 
-![提交](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交](/learn/fullstackopen/img/i-11-21.webp)
 
 **注意**：要登记学分，你需要注册相应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 

@@ -648,7 +648,7 @@ services:
 
 Since the Docker Hub page doesn't have all the info, we can use Google to aid us. The default port for Redis is found by doing so:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/redis_port_by_google.png)
+![](/learn/fullstackopen/img/i-12-redis-port-by-google.webp)
 
 We won't have any idea if the configuration works unless we try it. The application will not start using Redis by itself, that shall happen in next exercise.
 

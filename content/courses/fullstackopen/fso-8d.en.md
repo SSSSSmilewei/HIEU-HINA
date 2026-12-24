@@ -217,7 +217,7 @@ Creating new persons and changing numbers works again.
 
 In the application, it should be possible to add a person without a phone number. However, if we now try to add a person without a phone number, it doesn’t work:
 
-![browser showing person validation failed](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/25e.png)
+![browser showing person validation failed](/learn/fullstackopen/img/i-8-25e.webp)
 
 Validation fails, because frontend sends an empty string as the value of *phone*.
 
@@ -256,7 +256,7 @@ There is also an issue with the functionality for changing a phone number. The d
 
 From the console’s <i>Network</i> tab we can see that the request is answered with an error message:
 
-![The console’s Network tab shows the error message returned in the response](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/43.png)
+![The console’s Network tab shows the error message returned in the response](/learn/fullstackopen/img/i-8-43.webp)
 
 Let’s modify the application so that validation errors are also shown when changing a phone number:
 
@@ -285,7 +285,7 @@ const PhoneForm = ({ setError }) => {
 
 The request that updates the number, _changeNumber_, is now executed inside a <i>try</i> block. If the database validations fail, execution ends up in the <i>catch</i> block, where an appropriate error message is set in the application using the _setError_ function:
 
-![The application shows an error message if the phone number is shorter than 5 characters](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/44.png)
+![The application shows an error message if the phone number is shorter than 5 characters](/learn/fullstackopen/img/i-8-44.webp)
 
 ### Updating cache, revisited
 
@@ -363,21 +363,21 @@ It is not necessary yet to handle validation errors.
 
 You can decide how the login looks on the user interface. One possible solution is to make the login form into a separate view which can be accessed through a navigation menu:
 
-![browser books showing login button highlighted](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/26.png)
+![browser books showing login button highlighted](/learn/fullstackopen/img/i-8-26.webp)
 
 The login form:
 
-![browser showing login form](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/27.png)
+![browser showing login form](/learn/fullstackopen/img/i-8-27.webp)
 
 When a user is logged in, the navigation changes to show the functionalities which can only be done by a logged-in user:
 
-![browser showing addbook and logout buttons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/28.png)
+![browser showing addbook and logout buttons](/learn/fullstackopen/img/i-8-28.webp)
 
 #### 8.19 Books by genre, part 1
 
 Complete your application to filter the book list by genre. Your solution might look something like this:
 
-![browser showing books buttons down at the bottom](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/30.png)
+![browser showing books buttons down at the bottom](/learn/fullstackopen/img/i-8-30.webp)
 
 In this exercise, the filtering can be done using just React.
 
@@ -385,7 +385,7 @@ In this exercise, the filtering can be done using just React.
 
 Implement a view which shows all the books based on the logged-in user's favourite genre.
 
-![browser showing two books via patterns](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/29.png)
+![browser showing two books via patterns](/learn/fullstackopen/img/i-8-29.webp)
 
 #### 8.21 books by genre with GraphQL
 

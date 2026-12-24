@@ -16,7 +16,7 @@
 
 我们将开发一个给 [GitHub](https://github.com/) 仓库评分的应用。应用会具备这样一些功能：对已评价的仓库排序和筛选、注册用户、登录，以及为仓库撰写评价。应用的后端会提供给我们，这样我们就能专心做 React Native 开发。应用的最终版本大致是这样的：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/4.png)
+![应用预览](/learn/fullstackopen/img/i-10-4.webp)
 
 本部分的所有练习必须提交到<i>同一个 GitHub 仓库</i>，它最终会包含应用的全部源代码。本部分每一节都有参考答案，可以用它们补齐未完成的提交。本部分的编排思路是：你随着教材的推进开发应用。所以<i>不要</i>等到做练习时才开始开发，而要让应用开发的节奏跟上教材的进度。
 
@@ -28,7 +28,7 @@
 
 在这一部分，学分按完成的练习数量计算。本部分完成<i>至少 25 个练习</i>可获得 <i>2 个学分</i>。完成练习并想获得学分时，通过练习提交系统告诉我们你已完成课程：
 
-![提交练习以获得学分](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/23.png)
+![提交练习以获得学分](/learn/fullstackopen/img/i-10-23.webp)
 
 **注意**，要登记学分，你需要注册相应的课程部分，更多信息见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 
@@ -54,7 +54,7 @@ npx expo install react-native-web@~0.19.6 react-dom@18.2.0 @expo/metro-runtime@~
 
 应用初始化好了，用 [Visual Studio Code](https://code.visualstudio.com/) 之类的编辑器打开创建好的 <i>rate-repository-app</i> 目录。结构应该大致如下：
 
-![项目结构](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/1.png)
+![项目结构](/learn/fullstackopen/img/i-10-1.webp)
 
 可以看到一些熟悉的文件和目录，例如 <i>package.json</i> 和 <i>node_modules</i>。除此之外，最相关的文件是包含 Expo 相关配置的 <i>app.json</i>，以及应用的根组件 <i>App.js</i>。<i>不要</i>重命名或移动 <i>App.js</i> 文件，因为 Expo 默认导入它来[注册根组件](https://docs.expo.io/versions/latest/sdk/register-root-component/)。
 
@@ -75,7 +75,7 @@ npx expo install react-native-web@~0.19.6 react-dom@18.2.0 @expo/metro-runtime@~
 
 现在运行脚本 *npm start*。
 
-![metro bundler 控制台输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/25new.png)
+![metro bundler 控制台输出](/learn/fullstackopen/img/i-10-25new.webp)
 
 > <i>如果脚本报错失败</i>
 > <i>问题很可能出在你的 Node 版本上。遇到问题时，切换到 *20* 版本。</i>
@@ -160,9 +160,9 @@ npm install --save-dev eslint @babel/eslint-parser eslint-plugin-react eslint-pl
 }
 ```
 
-现在可以运行 <em>npm run lint</em>，检查 <i>src</i> 目录中的 JavaScript 文件和 <i>App.js</i> 文件是否遵守代码检查规则。以后的代码会放到 <i>src</i> 目录里，但那里还没有任何文件，所以需要加上 <eM>no-error-on-unmatched-pattern</em> 标志。另外，如果可以的话，把 ESLint 集成到编辑器里。如果用的是 Visual Studio Code，可以到扩展部分检查 ESLint 扩展是否已安装并启用：
+现在可以运行 <em>npm run lint</em>，检查 <i>src</i> 目录中的 JavaScript 文件和 <i>App.js</i> 文件是否遵守代码检查规则。以后的代码会放到 <i>src</i> 目录里，但那里还没有任何文件，所以需要加上 <em>no-error-on-unmatched-pattern</em> 标志。另外，如果可以的话，把 ESLint 集成到编辑器里。如果用的是 Visual Studio Code，可以到扩展部分检查 ESLint 扩展是否已安装并启用：
 
-![Visual Studio Code 的 ESLint 扩展](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/3.png)
+![Visual Studio Code 的 ESLint 扩展](/learn/fullstackopen/img/i-10-3.webp)
 
 提供的 ESLint 配置只包含最基础的内容。愿意的话，尽管改进配置、添加新插件。
 
@@ -183,7 +183,7 @@ npm install --save-dev eslint @babel/eslint-parser eslint-plugin-react eslint-pl
 
 老朋友 console.log 的消息会出现在 Expo 开发工具的命令行里：
 
-![GraphQL 结构](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/27new.png)
+![GraphQL 结构](/learn/fullstackopen/img/i-10-27new.webp)
 
 大多数情况下这可能就够了，但有时我们需要更多。React Native 提供了一个应用内开发者菜单，里面有若干调试选项。可以进一步阅读[调试 react native 应用](https://reactnative.dev/docs/debugging)。
 

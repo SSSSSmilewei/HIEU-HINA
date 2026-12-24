@@ -29,13 +29,13 @@ A data **multiplexor**, commonly called a **mux** or a **selector**, is a circui
 
 Both of these muxes have two **data** inputs and one output. Additionally, each mux has a special **control signal** labeled s, for **select**. The s signal is also input, but it is used to control which of the two input values is directed to the output.
 
-fig-mux-2 shows a **1-bit wide**, **2-to-1** mux circuit:
+The figure above shows a **1-bit wide**, **2-to-1** mux circuit:
 
 * 2-to-1 because it takes two data inputs `a` and `b` and outputs one of them.
 * It is 1 bit wide because all data signals (`a` and `b`) are 1 bit in width.
 * Notice, however, that the `s` signal is a single bit wide. This is because it must choose between the 2 inputs.
 
-fig-mux-n shows an **n-bit wide**, **2-to-1** mux circuit:
+The figure above shows an **n-bit wide**, **2-to-1** mux circuit:
 
 * 2-to-1 because it takes two data inputs `A` and `B` and outputs one of them.
 * It is n bits wide because all data signals (`A` and `B`) are n bits in width.
@@ -85,7 +85,7 @@ In most applications, you will have access to a mux; you will not need to build 
 
 #### 1-bit wide, 2-to-1 MUX
 
-How do we implement the mux in fig-mux-2, discussed above?
+How do we implement the mux in the figure below, discussed above?
 
 This circuit can be expressed in Boolean algebra:
 
@@ -95,7 +95,7 @@ Expand the dropdown items below to show the gate circuit and derive the above ex
 
 > **Note:** Show Gate Diagram
 >
-> fig-mux-2-circuit shows the gate diagram for a 1-bit wide, 2-to-1 mux with inputs `a` and `b` and output `c`. Below, $c = \overline{s} a + s b$.
+> The figure below shows the gate diagram for a 1-bit wide, 2-to-1 mux with inputs `a` and `b` and output `c`. Below, $c = \overline{s} a + s b$.
 >
 
 ![Gate-level 1-bit 2-to-1 mux implementing c equals (not s and a) OR (s and b).](https://notes.cs61c.org/content/sds-blocks/images/mux-2-circuit.png)
@@ -138,13 +138,13 @@ $$
 
 #### 1-bit wide 4-to-1 mux
 
-Often times we find the need to extend the number of data inputs of a multiplexor. For instance consider a 4-to-1 multiplexor in fig-mux-4-bits:
+Often times we find the need to extend the number of data inputs of a multiplexor. For instance consider a 4-to-1 multiplexor in the figure below:
 
 ![1-bit 4-to-1 mux symbol with inputs a through d, select bits s1 s0, and 1-bit output e.](https://notes.cs61c.org/content/sds-blocks/images/mux-4-bits.png)
 
 *A 1-bit wide 4-to-1 MUX.*
 
-fig-mux-4-block shows how this larger mux can be formed by wiring together smaller MUXes.
+The figure below shows how this larger mux can be formed by wiring together smaller MUXes.
 
 ![4-to-1 mux built from three 2-to-1 muxes. Initially, two 2-to-1 muxes are selected with select bit s0, and the outputs feed the third 2-to-1 mux that uses select bit s1 to get the final resulting output e.](https://notes.cs61c.org/content/sds-blocks/images/mux-4-block.png)
 
@@ -189,7 +189,7 @@ $$
 
 >
 
-fig-add-sub-block shows the add/subtract block used in our [basic ALU](#sec-alu):
+The figure below shows the add/subtract block used in our [basic ALU](#sec-alu):
 
 ![Adder-subtractor block with 32-bit inputs A and B, control signal SUB, 32-bit output Y, and overflow flag.](https://notes.cs61c.org/content/sds-blocks/images/adder-sub-block.png)
 
@@ -253,7 +253,7 @@ $$
 >
 > * Begin by adding together the two least significant bits of A and B, a<sub>0</sub> and b<sub>0</sub>, respectively (call this the zero-th spot). From that addition, we generate a **result bit**, y<sub>0</sub>, and possibly a **carry out** bit c<sub>1</sub>.
 > * Then we move over to the next more significant column (the first spot), adding the **carry in** bit c<sub>1</sub> from the previous stage along with the next two bits of `A` and `B`, a<sub>1</sub> and b<sub>1</sub>, respectively.
-> * We then continue the process by moving left one column at a time until we have finished all n columns. In Equation eq-add-4, n is 4.
+> * We then continue the process by moving left one column at a time until we have finished all n columns. In the equation above, n is 4.
 
 ### 1-bit Adder
 
@@ -270,7 +270,7 @@ We build our intuition for implementing a 1-bit adder by considering the adder i
 
 *1-bit adder in zero-th spot, _without_ carry-in bit.*
 
-By inspection of the truth table in tab-adder-1-zero, we can directly write the logic equations for this stage[^xor-and].
+By inspection of the truth table in the table below, we can directly write the logic equations for this stage[^xor-and].
 
 [^xor-and]: `^`: XOR, `&`: AND
 
@@ -338,7 +338,7 @@ $$
 
 #### General case
 
-Let us finally consider the logic for the i<sup>th</sup> spot, where $i = 0, ..., n-1$ for an $n$-bit wide addition. We will encapsulate the operations of one stage, or column, of the add operation into a small block, shown in fig-adder-1-i:
+Let us finally consider the logic for the i<sup>th</sup> spot, where $i = 0, ..., n-1$ for an $n$-bit wide addition. We will encapsulate the operations of one stage, or column, of the add operation into a small block, shown in the figure below:
 
 ![Generic depiction of the i-th full-adder block with inputs ai, bi, and carry bit ci, as well as outputs yi and c_i+1. This shows an intermediate single-bit adder step in a n-bit by n-bit summation.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i.png)
 
@@ -346,7 +346,7 @@ Let us finally consider the logic for the i<sup>th</sup> spot, where $i = 0, ...
 
 You can think of this block as a **1-bit adder**. It’s official name is a full-adder cell, but most people confuse this with an n-bit adder, which it certainly is not.
 
-The 1-bit adder's gate-level circuit diagrams for its internals are in fig-adder-1-i-circuit. The logic equation can be pattern-matched from our earlier discussion and is Equation eq-adder-1-i.
+The 1-bit adder's gate-level circuit diagrams for its internals are in the figure below. The logic equation can be pattern-matched from our earlier discussion and is the equation below.
 
 ![Gate-level full-adder implementation using XOR for the sum bit and combinational logic with 3 AND gates and an OR gate to calculate the carry-out bit.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i-circuit.png)
 
@@ -370,7 +370,7 @@ $$
 
 ### N-bit Adder
 
-The next step in the design of our adder circuit is to wire together a collection of our 1-bit adders to create an **n-bit adder**. All we need to do is to wire the carry-out output of one stage into the carry-in input of the next, from least significant to most, as shown in fig-cascade-add:
+The next step in the design of our adder circuit is to wire together a collection of our 1-bit adders to create an **n-bit adder**. All we need to do is to wire the carry-out output of one stage into the carry-in input of the next, from least significant to most, as shown in the figure below:
 
 ![Ripple-carry n-bit adder made by cascading 1-bit adders from bit 0 to bit n-1, with an initial carry-in bit c0 tied low.](https://notes.cs61c.org/content/sds-blocks/images/cascade-add.png)
 
@@ -392,15 +392,15 @@ We can make the following observations about adds in this circuit. Remember, the
 * If there was a **carry out** of the most significant stage, **but no carry in** to that stage, then A and B were both _negative_ and the result of addition **overflowed**.
 * In all other cases, the value of the carry in to the most significant stage matches the carry out, and there was **no overflow**.
 
-We demonstrate this intuition in fig-2bit-add-overflow-table for a 2-bit adder.
+We demonstrate this intuition in the figure below for a 2-bit adder.
 
 ![Table diagram showing different outputs from 2-bit addition with varying carry-bits and signed interpretations, highlighting cases used to reason about overflow.](https://notes.cs61c.org/content/sds-blocks/images/2bit-add-overflow-table.png)
 
 *2-bit adder overflow table diagram. The three highlighted additions overflow and produce incorrect results.*
 
-> **Note:** Show Explanation of fig-2bit-add-overflow-table
+> **Note:** Show Explanation of the figure above
 >
-> fig-2bit-add-overflow-overview provides a high-level idea of addition with 2-bit numbers `A` and `B`. Keep the integer wheel on the left in mind when adding integers.
+> The figure below provides a high-level idea of addition with 2-bit numbers `A` and `B`. Keep the integer wheel on the left in mind when adding integers.
 >
 
 ![The left shows 2-bit signed addition outcomes on a value wheel, including wraparound behavior. The right shows a similar 2-bit signed addition table showing various output possibilities and their interpretations in decimal.](https://notes.cs61c.org/content/sds-blocks/images/2bit-add-overflow-overview.png)
@@ -408,13 +408,13 @@ We demonstrate this intuition in fig-2bit-add-overflow-table for a 2-bit adder.
 *High-level 2-bit adder overflow table diagram.*
 
 >
-> Three overflow results are boxed in fig-2bit-add-overflow-table:
+> Three overflow results are boxed in the figure above:
 >
 > * $1 + 1 = -2$, not $2$
 > * $-2 + (-2) = 0$, not $-4$
 > * $-1 + (-2) = 1$, not $-3$
 >
-> The original fig-2bit-add-overflow-table shows the bit patterns of these three additions (among others), resulting in the three observations in this section.
+> The original the figure above shows the bit patterns of these three additions (among others), resulting in the three observations in this section.
 >
 > Note it is still permissible to add operands with different signs. For example, $1 + (-2) = -1$ and $0 + 1 = 1$ do not produce overflow.
 >
@@ -424,7 +424,7 @@ circuit that indicates when two signals are different in value is the **XOR gate
 
 $$ \texttt{overflow} = \texttt{c}_{\texttt{n}} XOR \texttt{c}_{\texttt{n-1}} $$
 
-fig-cascade-add-overflow shows our full n-bit adder:
+The figure below shows our full n-bit adder:
 
 ![Complete ripple-carry adder represented with sequential single-bit adder blocks for bits a0 and b0 through a_n-1 and b_n-1. Overflow detection is computed after the adder logic for bit a_n-1 and b_n-1 using an XOR gate with inputs c_n and c_n-1 from before the final adder block.](https://notes.cs61c.org/content/sds-blocks/images/cascade-add-overflow.png)
 
@@ -502,7 +502,7 @@ We are going to consider the design of a simpler version of the ALU than the one
 * (bitwise) AND
 * (bitwise) OR
 
-This ALU is implemented as a combinational logic block in fig-alu:
+This ALU is implemented as a combinational logic block in the figure below:
 
 * two 32-bit wide data inputs, `A` and `B`;
 * a 32-bit wide data output, `R`; and
@@ -532,7 +532,7 @@ $$
 
 ### ALU Circuit
 
-The internal design of our simple ALU is shown in fig-alu-circuit:
+The internal design of our simple ALU is shown in the figure below:
 
 ![Internal ALU datapath showing AND, OR, and add-subtract blocks in parallel. A 4-to-1 mux selects the final 32-bit result from the outputs of the parallel logic blocks.](https://notes.cs61c.org/content/sds-blocks/images/simple-alu.png)
 
@@ -542,7 +542,7 @@ For our simple ALU we will need an add/subtract block, an AND block, and an OR b
 
 > **Note:** More Explanation
 >
-> The high bit of `S` ($s_1$) and the low bit of `S` ($s_0$) are used to implement Equation eq-alu:
+> The high bit of `S` ($s_1$) and the low bit of `S` ($s_0$) are used to implement the equation above:
 >
 > * $s_1=0$: The add/subtract block
 >   * $s_0=0$: Specify add; note that $s_0$ is therefore used for both the MUX and the add/subtract block.

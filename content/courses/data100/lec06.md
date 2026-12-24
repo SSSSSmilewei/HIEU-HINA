@@ -23,13 +23,13 @@
 
 | 操作 | Python | `Polars`（`Series`） |
 |:---|:---|:---|
-| Transformation | `s.lower()` <br> `s.upper()` | `ser.str.to_lowercase()` <br> `ser.str.to_uppercase()` |
-| Replacement + Deletion | `s.replace(_)` | `ser.str.replace_all(_)` |
-| Split | `s.split(_)` | `ser.str.split(_)` |
-| Substring | `s[1:4]` | `ser.str.slice(1, 4)` |
-| Membership | `'_' in s` | `ser.str.contains(_)` |
-| Length | `len(s)` | `ser.str.len_chars()` |
-| Strip | `s.strip()` | `ser.str.strip_chars()` |
+| 变换 | `s.lower()` <br> `s.upper()` | `ser.str.to_lowercase()` <br> `ser.str.to_uppercase()` |
+| 替换与删除 | `s.replace(_)` | `ser.str.replace_all(_)` |
+| 分割 | `s.split(_)` | `ser.str.split(_)` |
+| 子串 | `s[1:4]` | `ser.str.slice(1, 4)` |
+| 成员检测 | `'_' in s` | `ser.str.contains(_)` |
+| 长度 | `len(s)` | `ser.str.len_chars()` |
+| 去除首尾字符 | `s.strip()` | `ser.str.strip_chars()` |
 
 我们在下面关于规范化一节中将讨论 Python 字符串函数与 Polars `.str` 方法之间的差异。
 
@@ -647,5 +647,5 @@ print(day, month, year, hour, minute, second, time_zone)
 - 会解析并编写正则表达式，并对照参考表使用。
 - 会用专业词汇（元字符、转义字符、分组等）描述正则的元字符。
 - 能区分 ()、[]、{}
-- 会用 `\\d`、`\\w`、`\\s`、`[…-…]`、`^` 等设计自己的字符类。
+- 会用 `\d`、`\w`、`\s`、`[…-…]`、`^` 等设计自己的字符类。
 - 会用 Python 的 `re` 函数与 Polars 的 `.str` 方法。

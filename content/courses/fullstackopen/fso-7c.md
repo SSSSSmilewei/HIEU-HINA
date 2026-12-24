@@ -477,7 +477,7 @@ NoSQL 数据库中也可能发生注入攻击。不过 mongoose 通过[净化（
 
 代码并不会执行，只是作为「文本」渲染在页面上：
 
-![浏览器中显示带有 XSS 尝试的笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/32e.png)
+![浏览器中显示带有 XSS 尝试的笔记](/learn/fullstackopen/img/i-7-32e.webp)
 
 这是因为 React [会负责净化变量中的数据](https://legacy.reactjs.org/docs/introducing-jsx.html#jsx-prevents-injection-attacks)。某些版本的 React [曾经受 XSS 攻击影响](https://medium.com/dailyjs/exploiting-script-injection-flaws-in-reactjs-883fb1fe36c1)。这些安全漏洞当然已经修补，但无法保证不会再有。
 
@@ -491,7 +491,7 @@ npm outdated --depth 0
 
 本课程[第 9 部分](https://fullstackopen.com/en/part9)使用的那个已有一年历史的项目，已经有不少过时的依赖：
 
-![patientor 的 npm outdated 输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/33x.png)
+![patientor 的 npm outdated 输出](/learn/fullstackopen/img/i-7-33x.webp)
 
 更新 <i>package.json</i> 文件即可把依赖升到最新。最好的办法是用一个叫 <i>npm-check-updates</i> 的工具，可以用下面的命令全局安装：
 
@@ -616,7 +616,7 @@ OWASP 清单中提到的威胁之一是<i>身份认证失效（Broken Authentica
 
 Mozilla 的 MDN 上有一份很好的[网站安全指南](https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Website_security)，里面谈到了这个非常重要的话题：
 
-![MDN 网站安全页面截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/34.png)
+![MDN 网站安全页面截图](/learn/fullstackopen/img/i-7-34.webp)
 
 Express 的文档中有一节讲安全：[生产环境最佳实践：安全](https://expressjs.com/en/advanced/best-practice-security.html)，值得一读。还建议给后端加上一个叫 [Helmet](https://helmetjs.github.io/) 的库，它包含一组中间件，可以消除 Express 应用中的一些安全漏洞。
 
@@ -652,7 +652,7 @@ React 组件不一定要在浏览器中运行，也可以在[服务器](https://
 
 下图直观展示了基于微服务架构的应用与基于更传统单体结构的应用之间的结构差异：
 
-![微服务与传统方式对比示意图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/36.png)
+![微服务与传统方式对比示意图](/learn/fullstackopen/img/i-7-36.webp)
 
 前端（图中用方框圈出）的角色在两种模型中差别不大。微服务和前端之间常常有一个所谓的 [API 网关](http://microservices.io/patterns/apigateway)，它制造出一种更传统的「一切都在同一台服务器上」的 API 假象。[Netflix](https://medium.com/netflix-techblog/optimizing-the-netflix-api-5c9ac715cf19) 等公司就采用这类做法。
 

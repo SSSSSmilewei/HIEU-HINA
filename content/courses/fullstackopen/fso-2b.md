@@ -40,7 +40,7 @@ const App = (props) => {
 
 还可以用 React Developer Tools 确认事实确实如此：
 
-![显示 React 开发者工具窗口的浏览器](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/30.png)
+![显示 React 开发者工具窗口的浏览器](/learn/fullstackopen/img/i-2-30.webp)
 
 如果想从一个空的笔记列表开始，就把初始值设为空数组；这样就用不到 props，可以从函数定义里省掉 <em>props</em> 参数：
 
@@ -103,7 +103,7 @@ const addNote = (event) => {
 
 保存在 _event.target_ 中的事件目标会打印到控制台：
 
-![点击按钮后控制台打印出表单对象](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/6e.png)
+![点击按钮后控制台打印出表单对象](/learn/fullstackopen/img/i-2-6e.webp)
 
 这里的目标就是我们在组件中定义的那个表单。
 
@@ -148,7 +148,7 @@ const App = (props) => {
 
 作为 <em>newNote</em> state 初始值的占位文字出现在 <i>input</i> 元素里，但输入框中的文字无法编辑。控制台显示了一条警告，提示了可能的问题：
 
-![提供了 value 属性却没有 onChange 的控制台错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/7e.png)
+![提供了 value 属性却没有 onChange 的控制台错误](/learn/fullstackopen/img/i-2-7e.webp)
 
 我们把 <i>App</i> 组件的一个 state 赋给了输入框的 <i>value</i> 属性，所以现在由 <i>App</i> 组件来[控制](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable)输入框的行为。
 
@@ -214,11 +214,11 @@ const handleNoteChange = (event) => {
 
 可以在控制台里观察事件处理函数是怎样被调用的：
 
-![输入文字时控制台出现多次打印](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/8e.png)
+![输入文字时控制台出现多次打印](/learn/fullstackopen/img/i-2-8e.webp)
 
 你肯定记得装 [React devtools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) 了吧？很好。在 React Devtools 标签页里可以直接看到 state 是怎么变化的：
 
-![React devtools 中的 state 也随输入变化](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/9ea.png)
+![React devtools 中的 state 也随输入变化](/learn/fullstackopen/img/i-2-9ea.webp)
 
 现在 <i>App</i> 组件的 <em>newNote</em> state 反映了输入框的当前值，这样就可以写完用于创建新笔记的 <em>addNote</em> 函数了：
 
@@ -442,7 +442,7 @@ export default App
 
 完成这道练习后，应用应该大致是这样：
 
-![练习 2.6 完成后的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/10e.png)
+![练习 2.6 完成后的截图](/learn/fullstackopen/img/i-2-10e.webp)
 
 注意上图中用到了 React 开发者工具扩展！
 
@@ -457,7 +457,7 @@ export default App
 
 当用户尝试这样做时，用 [alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert) 命令发出警告：
 
-![浏览器弹窗：该用户已存在于电话簿中](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/11e.png)
+![浏览器弹窗：该用户已存在于电话簿中](/learn/fullstackopen/img/i-2-11e.webp)
 
 **提示：**拼接包含变量值的字符串时，推荐使用[模板字符串](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)：
 
@@ -493,13 +493,13 @@ newName + ' is already added to phonebook'
 
 到这一步，应用大致是这个样子。图中还借助 [React 开发者工具](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi)显示了应用的 state：
 
-![练习 2.8 示例截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/12e.png)
+![练习 2.8 示例截图](/learn/fullstackopen/img/i-2-12e.webp)
 
 <h4>2.9*: 电话簿，第 4 步</h4>
 
 实现一个搜索框，可以按名字筛选联系人列表：
 
-![练习 2.9 的搜索框](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/13e.png)
+![练习 2.9 的搜索框](/learn/fullstackopen/img/i-2-13e.webp)
 
 搜索框可以实现为放在 HTML 表单之外的一个 <i>input</i> 元素。图中展示的筛选逻辑<i>不区分大小写</i>，也就是说，搜索词 <i>arto</i> 也会返回包含大写 A 的 Arto 的结果。
 

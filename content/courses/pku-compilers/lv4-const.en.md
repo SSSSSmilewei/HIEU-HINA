@@ -54,8 +54,8 @@ When encountering `LVal`, you should look up the value of this symbol in the sym
 You may need to extend your AST with some necessary methods to implement compile-time constant evaluation.
 
 > **Warning:** The definition of “constant” in SysY differs somewhat from that in C: in SysY, all constants must be computable at compile time; whereas a constant in C only means that the value cannot be modified.
-<br><br>
-Constants in SysY are conceptually closer to `constexpr` in C++ or compile-time constants defined using `const` in Rust.
+>
+> Constants in SysY are conceptually closer to `constexpr` in C++ or compile-time constants defined using `const` in Rust.
 
 ## IR Generation
 

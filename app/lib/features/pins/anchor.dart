@@ -25,9 +25,12 @@ class TextAnchor {
   final String suffix;
 }
 
+/// 文字里的一段：[start, end)
+typedef TextSpanRange = ({int start, int end});
+
 /// 整页的文字：按块拼起来，块与块之间不加分隔（和网页把文字节点直接连起来一致）。
 class PageText {
-  PageText(List<({String key, String text})> blocks)
+  PageText(List<({String key, String text})> blocks, {List<List<TextSpanRange>> maths = const []})
     : keys = [for (final b in blocks) b.key],
       starts = [],
       text = blocks.map((b) => b.text).join() {
@@ -39,6 +42,26 @@ class PageText {
     for (var i = 0; i < keys.length; i++) {
       firstOf.putIfAbsent(keys[i], () => i);
     }
+    for (var i = 0; i < maths.length; i++) {
+      for (final m in maths[i]) {
+        this.maths.add((start: starts[i] + m.start, end: starts[i] + m.end));
+      }
+    }
+  }
+
+  /// 每条公式在全文里占的位置，按先后排好
+  final List<TextSpanRange> maths = [];
+
+  /// 区间的端点落在公式中间时，扩到整条公式（不划半条公式，和网页一致）
+  TextSpanRange snap(int start, int end) {
+    var s = start;
+    var e = end;
+    for (final m in maths) {
+      if (m.start < start && start < m.end) s = m.start;
+      if (m.start < end && end < m.end) e = m.end;
+      if (m.start >= end) break;
+    }
+    return (start: s, end: e);
   }
 
   final List<String> keys;
@@ -151,8 +174,8 @@ TextAnchor? anchorFromQuote({
 
 /// 整页文字里的一个区间 [start, end)（可以跨好几块）→ 存储用的定位：
 /// 起点块取区间起点所在的块，`endOff` 相对起点块开头、可以超出本块；前后文跨块取。
-/// 两端空白去掉，去完是空返回 null。
-TextAnchor? anchorFromPageRange(PageText page, int start, int end) {
+/// 两端空白去掉，去完是空返回 null。[snap] 为真时端点不落在公式中间。
+TextAnchor? anchorFromPageRange(PageText page, int start, int end, {bool snap = true}) {
   final text = page.text;
   var s = (start < end ? start : end).clamp(0, text.length);
   var e = (start < end ? end : start).clamp(0, text.length);
@@ -163,6 +186,7 @@ TextAnchor? anchorFromPageRange(PageText page, int start, int end) {
     e--;
   }
   if (e <= s || page.blockCount == 0) return null;
+  if (snap) (start: s, end: e) = page.snap(s, e);
   final key = page.keys[page.blockAt(s)];
   final bs = page.blockStart(page.firstOf[key] ?? page.blockAt(s));
   return TextAnchor(
@@ -231,6 +255,25 @@ int _common(String a, String b, {required bool fromEnd}) {
 }
 
 String _squash(String s) => s.replaceAll(RegExp(r'\s+'), ' ');
+
+/// 公式里两端可能不同的字：零宽字符、空白去掉，竖线统一（KaTeX 和 App 的公式库画法略有出入）
+final _loose = RegExp('[\\s\u200b\ue020]');
+
+({String text, List<int> map}) _fold(String s) {
+  final map = <int>[];
+  final out = StringBuffer();
+  for (var i = 0; i < s.length; i++) {
+    final c = s[i];
+    if (_loose.hasMatch(c)) continue;
+    map.add(i);
+    out.write(switch (c) {
+      '|' => '∣',
+      '-' => '−',
+      _ => c,
+    });
+  }
+  return (text: out.toString(), map: map);
+}
 
 /// 存储的定位 → 现在页面上的全文区间 [start, end)；找不到返回 null。
 ({int start, int end})? resolveAnchor(
@@ -311,6 +354,21 @@ String _squash(String s) => s.replaceAll(RegExp(r'\s+'), ' ');
     if (at >= 0) {
       return (start: map[at], end: map[at + flatQ.length - 1] + 1);
     }
+  }
+  // 带公式的原文：去掉零宽字符和空白再找，多处命中取离原位置最近的
+  final fq = _fold(q).text;
+  if (fq.length >= 4) {
+    final page = _fold(text);
+    var best = -1;
+    var bestDist = 1 << 30;
+    for (var i = page.text.indexOf(fq), n = 0; i >= 0 && n < 200; i = page.text.indexOf(fq, i + 1), n++) {
+      final d = expected < 0 ? i : (page.map[i] - expected).abs();
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    }
+    if (best >= 0) return (start: page.map[best], end: page.map[best + fq.length - 1] + 1);
   }
   return null;
 }

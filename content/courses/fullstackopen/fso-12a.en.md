@@ -55,7 +55,7 @@ Completing this part on containers will get you 1 credit. Note that you need to 
 
 Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submitting exercises for credits](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/23.png)
+![Submitting exercises for credits](/learn/fullstackopen/img/i-10-23.webp)
 
 You can download the certificate for completing this part by clicking one of the flag icons. The flag icon corresponds to the language of the certificate.
 

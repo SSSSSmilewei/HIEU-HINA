@@ -8,7 +8,7 @@
 
 $$sep_{\mathcal{G}}(X; Z \mid Y) \iff P \models (X \perp Z \mid Y)$$
 
-P-map 若存在，则在 I-等价意义下唯一——一个分布可以有多个 P-map，但全部 I-等价。然而任意的分布未必能得到有向或无向的完美图。官方笔记给出两个方向的反例：其一，四节点环 $A - B - C - D - A$ 上的分布要求恰好两条独立 $A \perp C \mid \{B, D\}$ 与 $B \perp D \mid \{A, C\}$——没有任何 DAG 能不多不少地编码这对结构；其二，V 结构分布（$A \rightarrow C \leftarrow B$）：$A$、$B$ 边缘独立、给定 $C$ 相关——空图会错误地断言 $A \perp B \mid C$，完全图又读不出边缘独立，无向 P-map 不存在。用分布空间的语言：有向族 $\mathcal{D}$ 与无向族 $\mathcal{U}$ 交叠而互不包含（教材的 Venn 图即此意）。
+P-map 若存在，则在 I-等价意义下唯一——一个分布 $P$ 可以有多个 P-map，但全部 I-等价。然而任意的分布未必能得到有向或无向的完美图。官方笔记给出两个方向的反例：其一，四节点环 $A - B - C - D - A$ 上的分布要求恰好两条独立 $A \perp C \mid \{B, D\}$ 与 $B \perp D \mid \{A, C\}$——没有任何 DAG 能不多不少地编码这对结构；其二，V 结构分布（$A \rightarrow C \leftarrow B$）：$A$、$B$ 边缘独立、给定 $C$ 相关——空图会错误地断言 $A \perp B \mid C$，完全图又读不出边缘独立，无向 P-map 不存在。用分布空间的语言：有向族 $\mathcal{D}$ 与无向族 $\mathcal{U}$ 交叠而互不包含（教材的 Venn 图即此意）。
 把第二个反例做实（Python 逐数验证）：取 $P(A=1) = 0.5$、$P(B=1) = 0.4$，令 $C = A \oplus B$（异或）。$A$、$B$ 作为独立父节点，边缘独立：$P(A=1, B=1) = 0.2 = 0.5 \times 0.4$；但给定 $C=1$（概率 0.5），$(A, B)$ 只剩 $(1, 0)$ 与 $(0, 1)$ 两种构形，$P(A=1, B=0 \mid C=1) = 0.6$，而独立时它应等于 $P(A=1 \mid C=1) \times P(B=0 \mid C=1) = 0.6 \times 0.6 = 0.36$——给定效果后两原因强相关。「边缘独立 + 条件相关」这种带方向性的结构，无向图表达不了。
 于是需要另一类图模型。无向图模型（undirected graphical model，UGM）与 BN 的三点不同（官方概览）：节点对之间只有对称关系，没有从一个变量指向另一个变量的因果效应；模型能表达分布的性质与构形，但不能显式生成样本；每个节点与邻居强相关。典型场景是图像：每个节点是一个图像块，孤立地看一块读不出内容，看它的邻块就知道是水面——块间关系天然对称，整幅图最适合无向的网格模型（grid model）。
 
@@ -41,7 +41,7 @@ $$
 
 $$P(X_1, \dots, X_n) = \frac{1}{Z} \prod_{c \in C} \psi_c(\boldsymbol{x}_c)$$
 
-则称 $P(X_1, \dots, X_n)$ 为 $H$ 上的吉布斯分布（Gibbs distribution）；$Z$ 称为配分函数（partition function）——它把势乘积归一化成概率；大写 $C$ 是全部团的集合，小写 $c$ 指与变量组 $\boldsymbol{x}_c$ 关联的一个团。无向图模型（UGM，亦称马尔可夫随机场 Markov random field，MRF）就是「无向图 $H$ + 正势函数族 + 相伴团集」所定义的分布：
+则称 $P(X_1, \dots, X_n)$ 为 $H$ 上的吉布斯分布（Gibbs distribution）；$Z$ 称为配分函数（partition function）——它把势乘积归一化成概率；大写 $C$ 是全部团的集合，小写 $c$ 指与变量组 $\boldsymbol{x}_c$ 关联的一个团。无向图模型（UGM，亦称马尔可夫随机场 Markov random field，MRF）就是「无向图 $H$ + 正势函数族 $\psi_c$ + 相伴团集」所定义的分布：
 
 $$
 \begin{aligned}

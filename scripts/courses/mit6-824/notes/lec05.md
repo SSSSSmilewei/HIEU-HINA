@@ -65,7 +65,7 @@ return true
 
 **提示：当把数据状态（data state）转成代码状态（code state）能让程序更清晰时，就这么做。**
 
-同样的思路在接口形态变化时也能反过来用。假设输入改成了推送式——调用方对每个字符调用一次 `Write` 方法——而不是解析器主动调用 `read()` 的拉取式。没有「阻塞等下一个字符」的手段，上面那个清晰版本就写不出来了，显式的状态变量只能回来：`Write` 方法得对 `state` 字段做 `switch`，每收到一个字符就更新它，并返回 `NeedMoreInput`、`Success` 或 `BadInput` 之一的状态码。
+同样的思路在接口形态变化时也能反过来用。假设输入改成了推送式——调用方对每个字符调用一次 `Write` 方法——而不是解析器主动调用 `read()` 的拉取式。没有「阻塞等下一个字符」的手段，上面那个清晰版本就写不出来了，显式的状态变量只能回来：`Write` 方法得对 `state` 字段做 `switch`，每收到一个字符就更新它，并返回一个 `Status`：`NeedMoreInput`、`Success` 或 `BadInput`。
 
 要在推送式接口下保住清晰的代码状态版本，办法是增加一个 goroutine。`quoter` 启动一个 `parse` goroutine，用一对 channel 和它通信：`Write` 把字符发到 `char` 上，然后在 `status` 上等待下一个 `Status`；goroutine 内部，`read` 先交回 `NeedMoreInput`，再阻塞等待下一个字符：
 

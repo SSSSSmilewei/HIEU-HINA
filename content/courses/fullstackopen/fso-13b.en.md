@@ -527,7 +527,7 @@ FROM "users" AS "User" LEFT OUTER JOIN "notes" AS "Notes" ON "User". "id" = "Not
 
 The end result is also as you might expect
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/1.png)
+![](/learn/fullstackopen/img/i-13-1.webp)
 
 ### Proper insertion of notes
 

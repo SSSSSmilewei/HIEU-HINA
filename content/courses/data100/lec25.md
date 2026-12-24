@@ -270,7 +270,7 @@ S
 array([3.62932568e+02, 6.29904732e+01, 2.56544651e+01, 1.75309971e-14])
 ```
 
-看起来我们有4个非零值而不是3个，但注意到最后一个值非常小（$10^{-15}$），实际上是0。因此，我们可以将值四舍五入以得到3个奇异值。
+看起来我们有4个非零值而不是3个，但注意到最后一个值非常小（$10^{-15}$），实际上就是 $0$。因此，我们可以将值四舍五入以得到3个奇异值。
 
 ```python
 np.round(S)
@@ -787,18 +787,11 @@ vote_2d.head()
 
 ``` -->
 
-### Exploring the Principal Components
-We can also look at $V^T$ directly to try to gain insight into why each component is as it is.
+### 探索主成分
+我们也可以直接查看 $V^T$，试着弄清每个主成分为何是现在这样。
 
-````{dropdown} Click to see the code
-:open: false
-```python
-fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
-# extract the trace from the figure
-fig_eig.show()
-```
-
-````
+<details>
+<summary>点击查看代码</summary>
 
 ```python
 fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
@@ -806,10 +799,19 @@ fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
 fig_eig.show()
 ```
 
-We have the party affiliation labels so we can see if this eigenvector aligns with one of the parties.
+</details>
 
-````{dropdown} Click to see the code
-:open: false
+```python
+fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
+# extract the trace from the figure
+fig_eig.show()
+```
+
+我们有党派归属标签，因此可以看看这个特征向量是否与某个政党一致。
+
+<details>
+<summary>点击查看代码</summary>
+
 ```python
 party_line_votes = (
     vote_pivot_centered.join(legs.set_index("leg_id")["party"])
@@ -826,7 +828,7 @@ fig = px.bar(
 fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
 ```
 
-````
+</details>
 
 ```python
 party_line_votes = (
@@ -1262,8 +1264,8 @@ images = pd.DataFrame(
         "labels": train_labels[sample_idx],
         "class": [class_dict[x] for x in train_labels[sample_idx]],
     }
-)```
-````
+)
+```
 
 ```python
 class_names = [
@@ -1389,7 +1391,7 @@ images.head()
 4  [[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,...       1      Trouser
 ```
 
-每一行代表一张图像。每张图像都属于某个服装 `\"class\"`（类别），并用枚举的 `\"label\"`（标签）标注。原始数据里保存的不是常规显示的图片，而是一个 28×28 的*二维像素值数组*；每个像素值是 0 到 1 之间的浮点数。如果只看图像本身，我们得到的是一个三维矩阵——可以把它理解为一个装着许多二维图像的矩阵。
+每一行代表一张图像。每张图像都属于某个服装 `"class"`（类别），并用枚举的 `"label"`（标签）标注。原始数据里保存的不是常规显示的图片，而是一个 28×28 的*二维像素值数组*；每个像素值是 0 到 1 之间的浮点数。如果只看图像本身，我们得到的是一个三维矩阵——可以把它理解为一个装着许多二维图像的矩阵。
 
 ```python
 X = np.array(images["images"].to_list())

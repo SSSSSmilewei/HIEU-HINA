@@ -138,7 +138,7 @@ You’re welcome to check your queries’ results against [IMDb](https://www.imd
 
 ## Hints
 
-<details markdown="1"><summary>Understand the schema of `movies.db`</summary>
+<details markdown="1"><summary>Understand the schema of <code>movies.db</code></summary>
 
 Whenever you engage with a new database, it’s best to first understand its <em>schema</em>. In a terminal window, run `sqlite3 movies.db` so that you can begin executing queries on the database.
 

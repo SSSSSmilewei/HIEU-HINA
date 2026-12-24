@@ -56,7 +56,7 @@ AWS、Google Cloud 和 Microsoft Azure 等云服务都以多种形式支持容�
 
 当你完成练习并想领取学分时，请通过练习提交系统告诉我们你已经完成了课程：
 
-![提交练习以获得学分](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/23.png)
+![提交练习以获得学分](/learn/fullstackopen/img/i-10-23.webp)
 
 点击任意一个国旗图标，即可下载本部分的结业证书。国旗图标对应证书所用的语言。
 

@@ -124,7 +124,7 @@ Fetching data from the server is done, as in the previous chapter, using the Fet
 
 The return value of the <i>useQuery</i> function is an object that indicates the status of the query. The output to the console illustrates the situation:
 
-![browser devtools showing success status](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t3.png)
+![browser devtools showing success status](/learn/fullstackopen/img/i-6-t3.webp)
 
 That is, the first time the component is rendered, the query is still in <i>pending</i> state, i.e. the associated HTTP request is pending. At this stage, only the following is rendered:
 
@@ -358,7 +358,7 @@ const updateNoteMutation = useMutation({
 
 The consequence of this, of course, is that after the PUT request that causes the note change, the application makes a new GET request to retrieve the query data from the server:
 
-![devtools network tab with highlight over 3 and notes requests](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t4.png)
+![devtools network tab with highlight over 3 and notes requests](/learn/fullstackopen/img/i-6-t4.webp)
 
 If the amount of data retrieved by the application is not large, it doesn't really matter. After all, from a browser-side functionality point of view, making an extra HTTP GET request doesn't really matter, but in some situations it might put a strain on the server.
 
@@ -408,7 +408,7 @@ It would be relatively easy to make a similar change to a mutation that changes 
 
 Finally, note an interesting detail. TanStack Query refetches all notes when we switch to another browser tab and then return to the application's tab. This can be observed in the Network tab of the Developer Console:
 
-![dev tools notes app with an arrow in a new tab and another arrow on console's network tab over notes request as 200](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t5.png)
+![dev tools notes app with an arrow in a new tab and another arrow on console's network tab over notes request as 200](/learn/fullstackopen/img/i-6-t5.webp)
 
 What is going on? By reading the [documentation](https://tanstack.com/query/latest/docs/react/reference/useQuery), we notice that the default functionality of TanStack Query's queries is that the queries (whose status is <i>stale</i>) are updated when <i>window focus</i> changes. If we want, we can turn off the functionality by creating a query as follows:
 
@@ -541,7 +541,7 @@ The project has a ready-installed JSON Server, the operation of which has been s
 
 The application should work in such a way that if there are problems communicating with the server, only an error page will be displayed:
 
-![browser saying anecdote service not available due to problems in server on localhost](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/65new.png)
+![browser saying anecdote service not available due to problems in server on localhost](/learn/fullstackopen/img/i-6-65new.webp)
 
 You can find [here](https://tanstack.com/query/latest/docs/react/guides/queries) info how to detect the possible errors.
 
@@ -662,7 +662,7 @@ const Controls = ({ counter, setCounter }) => {
 
 The application grows:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t6.png)
+![](/learn/fullstackopen/img/i-6-t6.webp)
 
 The role of the <i>App</i> component changes: it still holds the application state, but it no longer renders the components using the counter state directly:
 
@@ -1001,7 +1001,7 @@ The application has a <i>Notification</i> component for displaying notifications
 
 Implement the application's notification state management using the Context API. The notification should tell the user when a new anecdote is created or an anecdote is voted on:
 
-![browser showing notification for added anecdote](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/66new.png)
+![browser showing notification for added anecdote](/learn/fullstackopen/img/i-6-66new.webp)
 
 The notification is displayed for five seconds.
 
@@ -1009,7 +1009,7 @@ The notification is displayed for five seconds.
 
 As stated in exercise 6.17, the server requires that the content of the anecdote to be added is at least 5 characters long. Now implement error handling for the insertion. In practice, it is sufficient to display a notification to the user in case of a failed POST request:
 
-![browser showing error notification for trying to add too short of an anecdoate](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/67new.png)
+![browser showing error notification for trying to add too short of an anecdoate](/learn/fullstackopen/img/i-6-67new.webp)
 
 The error condition should be handled in the callback function registered for it, see [here](https://tanstack.com/query/latest/docs/react/reference/useMutation) how to register a function.
 

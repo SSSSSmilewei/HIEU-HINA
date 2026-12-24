@@ -156,7 +156,7 @@ movslq  %edi, %rax    # int           -> long, sign-extend
 | `(%rdx,%rcx,4)` | 0xf000 + 4×0x100 | 0xf400 |
 | `0x80(,%rdx,2)` | 2×0xf000 + 0x80 | 0x1e080 |
 
-于是 C 的指针与数组完全落进这个模式：`*p` 编译成 `(寄存器)`；`p->field` 或 `&a[i]` 编译成 `位移(基址)` 或 `基址,变址,比例`。例如 `long v = a[i];`（a 是 long 数组）就是一条 `movq (%rdi,%rsi,8), %rax`——8 正是 `sizeof(long)`。**内存永远按字节编址**：地址指向字节，位移与比例都按字节计。二维数组把这个模式用满：`long a[R][C]` 的 `a[i][j]` 地址是 $X_a + 8 \times (C \cdot i + j)$——$C \cdot i$ 是变量部分，而比例因子上限是 8，所以编译器必须先用一条 imul 或 leaq 算出 $C \cdot i$，再用 `D(Rb,Ri,8)` 取数。**比例因子装不下步长时，必须先花一条指令算地址**——这是数组访问常比想象多一条指令的原因。
+于是 C 的指针与数组完全落进这个模式：`*p` 编译成 `(register)`；`p->field` 或 `&a[i]` 编译成 `displacement(base)` 或 `base,index,scale`。例如 `long v = a[i];`（a 是 long 数组）就是一条 `movq (%rdi,%rsi,8), %rax`——8 正是 `sizeof(long)`。**内存永远按字节编址**：地址指向字节，位移与比例都按字节计。二维数组把这个模式用满：`long a[R][C]` 的 `a[i][j]` 地址是 $X_a + 8 \times (C \cdot i + j)$——$C \cdot i$ 是变量部分，而比例因子上限是 8，所以编译器必须先用一条 imul 或 leaq 算出 $C \cdot i$，再用 `D(Rb,Ri,8)` 取数。**比例因子装不下步长时，必须先花一条指令算地址**——这是数组访问常比想象多一条指令的原因。
 
 ### 5.7 完整例子：swap 与 exchange
 

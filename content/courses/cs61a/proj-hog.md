@@ -40,7 +40,7 @@
 ## 怎么做
 
 1. 下载起始代码（页面下方的链接），解压。
-2. 每做完一题，运行 `python3 ok -q 题号 --local`（例如 `python3 ok -q 01 --local`）检查；全部做完后运行 `python3 ok --score --local`。
+2. 每做完一题，运行 `python3 ok -q problem_number --local`（例如 `python3 ok -q 01 --local`）检查；全部做完后运行 `python3 ok --score --local`。
 3. 做完第一阶段后，可以运行 `python3 hog_gui.py` 打开图形界面，和电脑对战。
 4. 用到的知识：控制语句（第 3 讲）、高阶函数（第 4–5 讲）。建议先完成作业 1、作业 2 再开始。
 

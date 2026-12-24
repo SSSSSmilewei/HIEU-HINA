@@ -19,11 +19,11 @@
 
 可以把 GitHub 仓库配置成：拉取请求在获得批准之前无法合并。
 
-![Compare & pull request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr1a.png)
+![Compare & pull request](/learn/fullstackopen/img/i-11-pr1a.webp)
 
 要发起新的拉取请求，在 GitHub 中打开你的分支，点击顶部绿色的「Compare & pull request」按钮。页面会显示一个表单，可以在其中填写拉取请求的描述。
 
-![发起新的拉取请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr2.png)
+![发起新的拉取请求](/learn/fullstackopen/img/i-11-pr2.webp)
 
 GitHub 的拉取请求界面展示描述和讨论区。底部显示配置为对每个 PR 运行的所有 CI 检查（在我们这里就是每个 GitHub Action）以及这些检查的状态。目标是全绿！点击每项检查的 Details 可以查看详情和运行日志。
 
@@ -59,11 +59,11 @@ on:
 
 注意，发起拉取请求时，要确保目标<i>基准仓库（base repository）</i>选的是你<i>自己的</i>仓库。默认选中的是 <https://github.com/fullstack-hy2020> 的原始仓库，你**可不想**那样做：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr3.png)
+![](/learn/fullstackopen/img/i-11-pr3.webp)
 
 在拉取请求的「Conversation」标签页，应该能看到你最新的提交，以及表示检查进行中的黄色状态：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/pr4.png)
+![](/learn/fullstackopen/img/i-11-pr4.webp)
 
 检查运行完毕后，状态应变为绿色。确保所有检查都通过。先不要合并分支，流水线里还有一处需要改进。
 
@@ -168,11 +168,11 @@ if: ${{ github.event_name == 'push' }}
 
 你最后可能会遇到这条错误信息
 
-![提交](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/tag-error.png)
+![提交](/learn/fullstackopen/img/i-11-tag-error.webp)
 
 最可能的原因是你的令牌没有仓库的写权限。进入仓库设置，选择 actions/general，确保令牌拥有<i>读写权限（read and write permissions）</i>：
 
-![提交](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/tag-permissions.png)
+![提交](/learn/fullstackopen/img/i-11-tag-permissions.webp)
 
 [anothrNick/github-tag-action](https://github.com/anothrNick/github-tag-action) 动作接受一些环境变量，用来改变它给发布打标签的方式。可以在它的 [README](https://github.com/anothrNick/github-tag-action) 中查看，看哪些符合你的需要。
 
@@ -213,11 +213,11 @@ jobs:
 
 工作流运行成功后，仓库页面会提示有一些<i>标签（tag）</i>：
 
-![发布](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/17-new.png)
+![发布](/learn/fullstackopen/img/i-11-17-new.webp)
 
 点击 <i>view all tags</i> 可以看到列出的所有标签：
 
-![发布](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/18-new.png)
+![发布](/learn/fullstackopen/img/i-11-18-new.webp)
 
 如果需要，可以进入单个标签的页面，查看比如该标签对应哪个 GitHub commit。
 
@@ -338,11 +338,11 @@ GitHub 允许设置受保护分支。保护你最重要、绝不应损坏的分�
 
 从 CI 的角度看，最重要的保护是要求状态检查通过后 PR 才能合并到主分支。也就是说，如果你配置了 GitHub Actions 运行 lint 和测试之类的任务，那么在所有 lint 错误修复、所有测试通过之前，PR 无法合并。因为你是仓库管理员，你会看到一个绕过限制的选项。非管理员则没有这个选项。
 
-![无法合并的 PR](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/part11d_03.png)
+![无法合并的 PR](/learn/fullstackopen/img/i-11-part11d-03.webp)
 
 要给主分支设置保护，从仓库内顶部菜单进入仓库的「Settings」。在左侧菜单选择「Branches」。点击「Branch protection rules」旁边的「Add rule」按钮。输入分支名模式（填「main」就很好），然后选择想设置的保护。要充分发挥 GitHub Actions 的威力，至少需要勾选「Require status checks to pass before merging」。在它下面，还应勾选「Require branches to be up to date before merging」，并选中 PR 合并前应当通过的所有状态检查。
 
-![分支保护规则](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/part11d_04.png)
+![分支保护规则](/learn/fullstackopen/img/i-11-part11d-04.webp)
 
 <div class="tasks">
 

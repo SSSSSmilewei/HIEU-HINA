@@ -12,7 +12,7 @@ npm create vite@latest
 
 按下面的方式回答工具提出的问题：
 
-![create-vite 工具的选择界面：项目名为 part1，框架选 React，变体选 JavaScript，其余问题都回答 No](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-create-vite.png)
+![create-vite 工具的选择界面：项目名为 part1，框架选 React，变体选 JavaScript，其余问题都回答 No](/learn/fullstackopen/img/i-1-1-create-vite.webp)
 
 现在我们创建了一个名为 <i>part1</i> 的应用。如果在 "Install with npm and start now?" 这个问题上回答 "Yes"，工具本来还能帮我们安装所需的依赖并自动启动应用。不过我们打算手动执行这些步骤，好看看它们是怎么做的。
 
@@ -31,13 +31,13 @@ npm run dev
 
 控制台显示应用已在 localhost 的 5173 端口启动，也就是地址 <http://localhost:5173/>：
 
-![控制台中 vite 运行在 localhost 5173 上的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite1.png)
+![控制台中 vite 运行在 localhost 5173 上的截图](/learn/fullstackopen/img/i-1-1-vite1.webp)
 
 Vite [默认](https://vitejs.dev/config/server-options.html#server-port)在 5173 端口启动应用。如果该端口被占用，Vite 会使用下一个空闲的端口号。
 
 打开浏览器和文本编辑器，让代码和网页同时显示在屏幕上：
 
-![vite 初始网页和 vs code 中文件结构的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite4.png)
+![vite 初始网页和 vs code 中文件结构的截图](/learn/fullstackopen/img/i-1-1-vite4.webp)
 
 应用的代码位于 <i>src</i> 目录。我们来简化默认代码，让文件 main.jsx 的内容变成这样：
 
@@ -156,7 +156,7 @@ export default App
 
 观察浏览器控制台里发生了什么
 
-![浏览器控制台显示日志，箭头指向 "Hello from component"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/30.png)
+![浏览器控制台显示日志，箭头指向 "Hello from component"](/learn/fullstackopen/img/i-1-30.webp)
 
 前端 Web 开发第一法则：
 
@@ -364,7 +364,7 @@ const App = () => {
 
 如果你的项目安装的是 React 18 或更早版本，这时可能会看到下面的错误信息：
 
-![vs code 截图显示 eslint 错误："name is missing in props validation"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite5.png)
+![vs code 截图显示 eslint 错误："name is missing in props validation"](/learn/fullstackopen/img/i-1-1-vite5.webp)
 
 这并不是真正的错误，而是 [ESLint](https://eslint.org/) 工具发出的警告。在文件 <i>eslint.config.js</i> 里添加下面这一行，就可以关掉 [react/prop-types](https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/prop-types.md) 警告
 
@@ -412,7 +412,7 @@ React 配置成会生成相当清楚的错误信息。即便如此，至少在�
 
 **控制台应该一直开着**。如果浏览器报错，就不要指望出现奇迹而继续往下写代码。你应该设法弄清出错的原因，比如退回到上一个能正常工作的状态：
 
-![undefined prop 错误的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite6.png)
+![undefined prop 错误的截图](/learn/fullstackopen/img/i-1-1-vite6.webp)
 
 前面说过，用 React 编程时，可以而且值得在代码里写 <em>console.log()</em> 命令（它会打印到控制台）。
 
@@ -458,7 +458,7 @@ const App = () => {
 
 结果是一条错误信息。
 
-![多个根元素错误的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite7.png)
+![多个根元素错误的截图](/learn/fullstackopen/img/i-1-1-vite7.webp)
 
 使用根元素并不是唯一可行的办法。组件<i>数组</i>也是一种有效的写法：
 
@@ -524,7 +524,7 @@ export default App
 
 控制台正用红字尖叫：
 
-![开发者工具显示错误，高亮标出 "Objects are not valid as a React child"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/34new.png)
+![开发者工具显示错误，高亮标出 "Objects are not valid as a React child"](/learn/fullstackopen/img/i-1-34new.webp)
 
 问题的核心是 <i>Objects are not valid as a React child</i>，也就是应用试图渲染<i>对象</i>，又一次失败了。
 

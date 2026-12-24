@@ -124,7 +124,7 @@ const App = () => {
 
 <i>useQuery</i> 函数的返回值是一个表示查询状态的对象。控制台的输出说明了情况：
 
-![浏览器开发者工具中显示 success 状态](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t3.png)
+![浏览器开发者工具中显示 success 状态](/learn/fullstackopen/img/i-6-t3.webp)
 
 也就是说，组件第一次渲染时查询还处于 <i>pending</i> 状态，即相应的 HTTP 请求尚未完成。这个阶段只渲染出下面的内容：
 
@@ -358,7 +358,7 @@ const updateNoteMutation = useMutation({
 
 这样做的后果当然是：在修改笔记的 PUT 请求之后，应用还会再发一个 GET 请求，从服务器取回查询数据：
 
-![开发者工具的 Network 标签页，高亮标出 3 和 notes 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t4.png)
+![开发者工具的 Network 标签页，高亮标出 3 和 notes 请求](/learn/fullstackopen/img/i-6-t4.webp)
 
 如果应用取回的数据量不大，这其实无所谓。毕竟从浏览器端功能的角度看，多发一个 HTTP GET 请求没什么影响，但某些情况下可能给服务器带来压力。
 
@@ -408,7 +408,7 @@ export const createNote = async (newNote) => {
 
 最后注意一个有趣的细节。当我们切换到浏览器的其他标签页再切回应用的标签页时，TanStack Query 会重新获取所有笔记。在开发者控制台的 Network 标签页可以观察到：
 
-![笔记应用与开发者工具，一个箭头指向新标签页，另一个箭头指向控制台 Network 标签页中状态为 200 的 notes 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t5.png)
+![笔记应用与开发者工具，一个箭头指向新标签页，另一个箭头指向控制台 Network 标签页中状态为 200 的 notes 请求](/learn/fullstackopen/img/i-6-t5.webp)
 
 这是怎么回事？阅读[文档](https://tanstack.com/query/latest/docs/react/reference/useQuery)可以发现，TanStack Query 查询的默认行为是：当<i>窗口焦点（window focus）</i>变化时，更新那些状态为 <i>stale</i>（过期）的查询。如果愿意，可以像下面这样创建查询来关掉这个功能：
 
@@ -541,7 +541,7 @@ TanStack Query 是一个用途广泛的库，从我们已经看到的情况来�
 
 应用应当做到：如果与服务器通信出现问题，只显示一个错误页面：
 
-![浏览器提示由于 localhost 上的服务器出现问题，名言服务不可用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/65new.png)
+![浏览器提示由于 localhost 上的服务器出现问题，名言服务不可用](/learn/fullstackopen/img/i-6-65new.webp)
 
 如何检测可能出现的错误，可以看[这里](https://tanstack.com/query/latest/docs/react/guides/queries)。
 
@@ -662,7 +662,7 @@ const Controls = ({ counter, setCounter }) => {
 
 应用变大了：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/t6.png)
+![](/learn/fullstackopen/img/i-6-t6.webp)
 
 <i>App</i> 组件的角色变了：它仍然持有应用状态，但不再直接渲染使用计数器状态的组件：
 
@@ -1001,7 +1001,7 @@ const Controls = () => {
 
 用 Context API 实现应用的通知状态管理。创建新名言或给名言投票时，通知应当告知用户：
 
-![浏览器显示添加名言后的通知](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/66new.png)
+![浏览器显示添加名言后的通知](/learn/fullstackopen/img/i-6-66new.webp)
 
 通知显示五秒。
 
@@ -1009,7 +1009,7 @@ const Controls = () => {
 
 练习 6.17 说过，服务器要求添加的名言内容至少有 5 个字符。现在为插入操作实现错误处理。实际上，在 POST 请求失败时给用户显示一条通知就够了：
 
-![浏览器显示添加过短的名言时的错误通知](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/67new.png)
+![浏览器显示添加过短的名言时的错误通知](/learn/fullstackopen/img/i-6-67new.webp)
 
 错误情况应当在为它注册的回调函数中处理，注册方法见[这里](https://tanstack.com/query/latest/docs/react/reference/useMutation)。
 

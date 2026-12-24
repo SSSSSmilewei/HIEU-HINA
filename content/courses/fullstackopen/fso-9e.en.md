@@ -27,7 +27,7 @@ For example, the frontend has a state and may want to keep data in objects or ma
 
 The folder structure looks as follows:
 
-![vscode folder structure for patientor](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/34brandnew.png)
+![vscode folder structure for patientor](/learn/fullstackopen/img/i-9-34brandnew.webp)
 
 Besides the component *App* and a directory for services, there are currently three main components: *AddPatientModal* and *PatientListPage* which are both defined in a directory and a component *HealthRatingBar* defined in a file. If a component has some subcomponents not used elsewhere in the app, it might be a good idea to define the component and its subcomponents in a directory. For example, now the AddPatientModal is defined in the file *components/AddPatientModal/index.tsx* and its subcomponent *AddPatientForm* in its own file under the same directory.
 
@@ -76,7 +76,7 @@ const PatientListPage = ({ patients, setPatients } : Props ) => {
 
 So the function *setPatients* has type *React.Dispatch<React.SetStateAction<Patient[]>>*. We can see the type in the editor when we hover over the function:
 
-![vscode showing Patient array as type for setPatients](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/73new.png)
+![vscode showing Patient array as type for setPatients](/learn/fullstackopen/img/i-9-73new.webp)
 
 The [React TypeScript cheatsheet](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/basic_type_example#basic-prop-types-examples) has a pretty nice list of typical prop types, where we can seek help if finding the proper typing for props is not obvious.
 
@@ -175,7 +175,7 @@ export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;  // highligh
 
 The response should look as follows:
 
-![browser showing entries blank array when accessing patient](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/38a.png)
+![browser showing entries blank array when accessing patient](/learn/fullstackopen/img/i-9-38a.webp)
 
 #### 9.22: Patientor, step2
 
@@ -191,7 +191,7 @@ You might want to have a look at [part 7](https://fullstackopen.com/en/part7/rea
 
 The result could look like this:
 
-![browser showing patientor with one patient](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/39x.png)
+![browser showing patientor with one patient](/learn/fullstackopen/img/i-9-39x.webp)
 
 The example uses [Material UI Icons](https://mui.com/components/material-icons/) to represent genders.
 
@@ -342,7 +342,7 @@ Now we are ready to put the finishing touches to the app!
 
 Define the types *OccupationalHealthcareEntry* and *HospitalEntry* so that those conform with the new example data. Ensure that your backend returns the entries properly when you go to an individual patient's route:
 
-![browser showing entries json data properly for patient](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/40.png)
+![browser showing entries json data properly for patient](/learn/fullstackopen/img/i-9-40.webp)
 
 Use types properly in the backend! For now, there is no need to do a proper validation for all the fields of the entries in the backend, it is enough e.g. to check that the field *type* has a correct value.
 
@@ -354,13 +354,13 @@ You can use the same type definition for an *Entry* in the frontend. For these e
 
 Your solution could look like this:
 
-![browser showing list of diagnosis codes for patient](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/41.png)
+![browser showing list of diagnosis codes for patient](/learn/fullstackopen/img/i-9-41.webp)
 
 #### 9.25: Patientor, step 5
 
 Fetch and add diagnoses to the application state from the */api/diagnoses* endpoint. Use the new diagnosis data to show the descriptions for patient's diagnosis codes:
 
-![browser showing list of codes and their descriptions for patient ](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/42.png)
+![browser showing list of codes and their descriptions for patient ](/learn/fullstackopen/img/i-9-42.webp)
 
 #### 9.26: Patientor, step 6
 
@@ -372,11 +372,11 @@ You should use a *switch case*-based rendering and *exhaustive type checking* so
 
 Like this:
 
-![vscode showing error for healthCheckEntry not being assignable to type never](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/35c.png)
+![vscode showing error for healthCheckEntry not being assignable to type never](/learn/fullstackopen/img/i-9-35c.webp)
 
 The resulting entries in the listing *could* look something like this:
 
-![browser showing list of entries and their details in a nicer format](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/36x.png)
+![browser showing list of entries and their details in a nicer format](/learn/fullstackopen/img/i-9-36x.webp)
 
 #### 9.27: Patientor, step 7
 
@@ -411,11 +411,11 @@ Upon a successful submission the new entry should be added to the correct patien
 
 Your form might look something like this:
 
-![Patientor new healthcheck entry form](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/74new.png)
+![Patientor new healthcheck entry form](/learn/fullstackopen/img/i-9-74new.webp)
 
 If a user enters invalid values to the form and backend rejects the addition, show a proper error message to the user
 
-![browser showing healthCheckRating incorrect 15 error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/75new.png)
+![browser showing healthCheckRating incorrect 15 error](/learn/fullstackopen/img/i-9-75new.webp)
 
 #### 9.29: Patientor, step 9
 
@@ -427,7 +427,7 @@ Improve the entry creation forms so that it makes it hard to enter incorrect dat
 
 Your improved form might look something like this:
 
-![patientor showing fancy calendar ui](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/76new.png)
+![patientor showing fancy calendar ui](/learn/fullstackopen/img/i-9-76new.webp)
 
 Diagnosis codes are now set with Material UI [multiple select](https://mui.com/material-ui/react-select/#multiple-select) and dates with [Input](https://mui.com/material-ui/api/input/) elements with type [date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date).
 
@@ -437,7 +437,7 @@ Exercises of this part are submitted via [the submissions system](https://studie
 
 Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![Submissions](/learn/fullstackopen/img/i-11-21.webp)
 
 **Note** that you need a registration to the corresponding course part to get the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 

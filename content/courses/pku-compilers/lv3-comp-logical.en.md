@@ -47,8 +47,8 @@ fun @main(): i32 {
 ```
 
 > **Warning:** Koopa IR only supports bitwise AND and OR, but not logical AND and OR; however, you can construct these operations using other operations.
-<br><br>
-See the description in the next part of this section for details.
+>
+> See the description in the next part of this section for details.
 
 ## Target Code Generation
 

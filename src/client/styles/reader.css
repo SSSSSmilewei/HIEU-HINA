@@ -105,7 +105,7 @@
   --hl: var(--pin);
 }
 .hl-draft::after {
-  animation: hl-pulse 1.6s var(--ease) infinite;
+  animation: hl-pulse var(--m-loop-breathe) var(--ease) infinite;
 }
 @keyframes hl-pulse {
   50% {
@@ -131,7 +131,7 @@
   background: var(--surface);
   border: 1px solid var(--line-strong);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
-  animation: sel-in 140ms var(--ease);
+  animation: sel-in var(--m-short) var(--ease);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -294,7 +294,7 @@
   border: 1px solid var(--line-strong);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
   padding: 14px 16px;
-  animation: sel-in 160ms var(--ease);
+  animation: sel-in var(--m-short) var(--ease);
 }
 .word-pop.sheet {
   left: 0;

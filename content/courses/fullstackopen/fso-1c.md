@@ -357,7 +357,7 @@ const App = () => {
 
 这样就很容易跟踪 <i>App</i> 组件渲染函数的调用：
 
-![开发者工具中渲染日志的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/4e.png)
+![开发者工具中渲染日志的截图](/learn/fullstackopen/img/i-1-4e.webp)
 
 你的浏览器控制台开着吗？如果没有，请保证这是最后一次需要别人提醒你。
 
@@ -469,7 +469,7 @@ const App = () => {
 
 这会让应用彻底坏掉：
 
-![重复渲染错误的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/5c.png)
+![重复渲染错误的截图](/learn/fullstackopen/img/i-1-5c.webp)
 
 这是怎么回事？事件处理函数应该是一个<i>函数</i>或<i>函数引用</i>，而当我们写：
 
@@ -675,7 +675,7 @@ const App = () => {
 
 现在看看按下 plus、zero 和 minus 按钮时控制台打印了什么：
 
-![浏览器控制台，高亮显示渲染时的值](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/31.png)
+![浏览器控制台，高亮显示渲染时的值](/learn/fullstackopen/img/i-1-31.webp)
 
 永远不要去猜你的代码在做什么。用 _console.log_ <i>亲眼看看</i>它做了什么要好得多。
 

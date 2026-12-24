@@ -50,6 +50,6 @@
 
 ## 怎么做
 
-1. 下载起始代码，解压。每做完一题运行 `python3 ok -q 题号 --local`。
+1. 下载起始代码，解压。每做完一题运行 `python3 ok -q problem_number --local`。
 2. 运行 `python3 scheme.py` 启动你自己的 Scheme 解释器，交互式地试验。
 3. 用到的知识：Scheme（第 26–27 讲）、计算器与解释器（第 28–29 讲）、链表 `Pair`。建议先完成实验 9。

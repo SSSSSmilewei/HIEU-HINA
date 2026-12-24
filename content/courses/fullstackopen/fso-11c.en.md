@@ -124,7 +124,7 @@ Note that the GitHub Action should create the production build (with _npm run bu
 
 You need the authorization token that you just created for the deployment. The proper way to pass it's value to GitHub Actions is to use _Repository secrets_:
 
-![repo secret](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/10f.png)
+![repo secret](/learn/fullstackopen/img/i-11-10f.webp)
 
 Now the workflow can access the token value as follows:
 
@@ -134,7 +134,7 @@ ${{secrets.FLY_API_TOKEN}}
 
 If all goes well, your workflow log should look a bit like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/fly-good.png)
+![](/learn/fullstackopen/img/i-11-fly-good.webp)
 
 **Remember** that it is always essential to keep an eye on what is happening in server logs when playing around with product deployments, so use <code>flyctl logs</code> early and use it often. No, use it all the time!
 
@@ -207,7 +207,7 @@ You also need to set the [deployment strategy](https://fly.io/docs/reference/con
 
 Ensure that GitHub Actions notices if a deployment breaks your application:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/fly-fail.png)
+![](/learn/fullstackopen/img/i-11-fly-fail.webp)
 
 You may simulate this e.g. as follows:
 
@@ -231,7 +231,7 @@ If you rather want to use other hosting options, there is an alternative set of 
 
 Set up your application in [Render](https://render.com/). The setup is now not quite as straightforward as in [part 3](https://fullstackopen.com/en/part3/deploying_app_to_internet#application-to-the-internet). You have to carefully think about what should go to these settings:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render1.png)
+![](/learn/fullstackopen/img/i-11-render1.webp)
 
 If you need to run several commands in the build or start command, you may use a simple shell script for that.
 
@@ -256,7 +256,7 @@ Other option is to use a [Pre deploy command](https://docs.render.com/deploys#de
 
 You also need to open the <i>Advanced settings</i> and turn the auto-deploy off since we want to control the deployment in the GitHub Actions:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render2.png)
+![](/learn/fullstackopen/img/i-11-render2.webp)
 
 Ensure now that you get the app up and running. Use the <i>Manual deploy</i>.
 
@@ -293,7 +293,7 @@ Then you can use them like this:
 
 The deployment takes some time. See the events tab of the Render dashboard to see when the new deployment is ready:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render3.png)
+![](/learn/fullstackopen/img/i-11-render3.webp)
 
 #### 11.12 Health check
 

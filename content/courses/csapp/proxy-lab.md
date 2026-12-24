@@ -36,7 +36,7 @@ response (proxy -> browser, relayed from server):
 | 函数 | 作用 | 代理里谁在用 |
 | --- | --- | --- |
 | `open_listenfd(port)` | 创建监听套接字，bind + listen | main 一次性调用 |
-| `accept(listenfd, …)` | 阻塞等待浏览器连上来，返回连接描述符 | main 循环调用 |
+| `accept(listenfd, ...)` | 阻塞等待浏览器连上来，返回连接描述符 | main 循环调用 |
 | `open_clientfd(host, port)` | 向真实服务器发起 TCP 连接 | 处理每个请求时调用 |
 | `rio_readlineb` / `rio_readnb` | 健壮读写：不怕被信号打断，按行/按字节读 | 读请求、收响应全程使用 |
 | `rio_writen` | 保证全部写完 | 转发与回传全程使用 |
@@ -153,7 +153,7 @@ curl -vx localhost:<port> http://www.example.edu/home.html   # -v shows the exch
 
 ### 六、本地调试工具箱
 
-三个小工具能省掉大半调试时间。其一：`ss -ltnp`（或 `lsof -i`）查端口——「我的代理没起来？还是被占了？」一眼定案。其二：`telnet localhost 端口` 手发请求——不经过浏览器和 curl，亲手敲请求行与头部，逐行看代理的反应，是验证解析改写逻辑的最小闭环。其三：`python3 -m http.server 8000` 在本地起一个内容可控的小服务器——拿它当「真实服务器」，你甚至能断点单步代理两端的全过程，不依赖外网。
+三个小工具能省掉大半调试时间。其一：`ss -ltnp`（或 `lsof -i`）查端口——「我的代理没起来？还是被占了？」一眼定案。其二：`telnet localhost port` 手发请求——不经过浏览器和 curl，亲手敲请求行与头部，逐行看代理的反应，是验证解析改写逻辑的最小闭环。其三：`python3 -m http.server 8000` 在本地起一个内容可控的小服务器——拿它当「真实服务器」，你甚至能断点单步代理两端的全过程，不依赖外网。
 
 ### 七、常见坑
 

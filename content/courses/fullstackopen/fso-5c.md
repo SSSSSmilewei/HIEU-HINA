@@ -654,7 +654,7 @@ const input = screen.getByRole('textbox')
 
 会导致错误：
 
-![node 错误显示使用 getByRole 时有两个 textbox 元素](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/40.png)
+![node 错误显示使用 getByRole 时有两个 textbox 元素](/learn/fullstackopen/img/i-5-40.webp)
 
 错误信息建议使用 <i>getAllByRole</i>。测试可以这样修复：
 
@@ -796,12 +796,12 @@ npm test -- --coverage
 
 第一次运行该命令时，Vitest 会询问是否要安装所需的库 _@vitest/coverage-v8_。安装它，然后再运行一次命令：
 
-![终端中的测试覆盖率输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/18new.png)
+![终端中的测试覆盖率输出](/learn/fullstackopen/img/i-5-18new.webp)
 
 <i>coverage</i> 目录中会生成一份 HTML 报告。
 报告会告诉我们每个组件中哪些代码行没有被测试：
 
-![测试覆盖率的 HTML 报告](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/19newer.png)
+![测试覆盖率的 HTML 报告](/learn/fullstackopen/img/i-5-19newer.webp)
 
 把目录 <i>coverage/</i> 添加到 <i>.gitignore</i> 文件，让它的内容不纳入版本控制：
 

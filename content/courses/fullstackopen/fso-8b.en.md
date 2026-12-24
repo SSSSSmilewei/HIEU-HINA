@@ -6,7 +6,7 @@ The current code of the server can be found on [GitHub](https://github.com/fulls
 
 In theory, we could use GraphQL with HTTP POST requests. The following shows an example of this with Postman:
 
-![postman showing localhost:4000 graphql with allPersons query](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/8x.png)
+![postman showing localhost:4000 graphql with allPersons query](/learn/fullstackopen/img/i-8-8x.webp)
 
 The communication works by sending HTTP POST requests to <http://localhost:4000/graphql>. The query itself is a string sent as the value of the key <i>query</i>.
 
@@ -73,7 +73,7 @@ client.query({ query }).then((response) => {
 
 The server's response is printed to the console:
 
-![devtools shows allPersons array with 3 people](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/9a.png)
+![devtools shows allPersons array with 3 people](/learn/fullstackopen/img/i-8-9a.webp)
 
 A _gql_ tag is added before the template literal that forms the query, imported from the @apollo/client package:
 
@@ -178,7 +178,7 @@ if (result.loading) {
 }
 ```
 
-When a response is received, the result of the <i>allPersons</i> query can be found in the data</i> field, and we can render the list of names to the screen.
+When a response is received, the result of the <i>allPersons</i> query can be found in the <i>data</i> field, and we can render the list of names to the screen.
 
 ```js
 <div>
@@ -266,7 +266,7 @@ The name of the query is <i>findPersonByName</i>, and it is given a string <i>$n
 
 It is also possible to do queries with parameters with the Apollo Explorer. The parameters are given in <i>Variables</i>:
 
-![apollostudio findPersonByName highlighting nameToSearch Arto Hellas](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/10x.png)
+![apollostudio findPersonByName highlighting nameToSearch Arto Hellas](/learn/fullstackopen/img/i-8-10x.webp)
 
 The *useQuery* hook is well-suited for situations where the query is done when the component is rendered.  However, we now want to make the query only when a user wants to see the details of a specific person, so the query is done only [as required](https://www.apollographql.com/docs/react/data/queries/#executing-queries-manually).
 
@@ -382,7 +382,7 @@ if (nameToSearch && result.data) {
 
 A single-person view looks like this:
 
-![browser showing single-person](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/11.png)
+![browser showing single-person](/learn/fullstackopen/img/i-8-11.webp)
 
 When a user wants to return to the person list, the *nameToSearch* state is set to *null*.
 
@@ -392,15 +392,15 @@ The current code of the application can be found on [GitHub](https://github.com/
 
 When we do multiple queries, for example with the address details of Arto Hellas, we notice something interesting: the query to the backend is done only the first time around. After this, despite the same query being done again by the code, the query is not sent to the backend.
 
-![browser showing dev tools response with network tab and graphql](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/12.png)
+![browser showing dev tools response with network tab and graphql](/learn/fullstackopen/img/i-8-12.webp)
 
 Apollo client saves the responses of queries to [cache](https://www.apollographql.com/docs/react/caching/overview/). To optimize performance if the response to a query is already in the cache, the query is not sent to the server at all.
 
-![apollo dev tools showing root_query allPersons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/13x.png)
+![apollo dev tools showing root_query allPersons](/learn/fullstackopen/img/i-8-13x.webp)
 
 Cache shows the detailed info of Arto Hellas after the query <i>findPerson</i>:
 
-![apollo dev tools showing first person with information](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/13z.png)
+![apollo dev tools showing first person with information](/learn/fullstackopen/img/i-8-13z.webp)
 
 ### Doing mutations
 
@@ -775,7 +775,7 @@ const App = () => {
 
 Now the user is informed about an error with a simple notification.
 
-![browser showing in red name must be unique](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/15.png)
+![browser showing in red name must be unique](/learn/fullstackopen/img/i-8-15.webp)
 
 The current code of the application can be found on [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-3) branch <i>part8-3</i>.
 
@@ -876,7 +876,7 @@ const App = () => {
 
 It looks bleak, but it works:
 
-![browser showing main page with name and phone having information in the input](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/22a.png)
+![browser showing main page with name and phone having information in the input](/learn/fullstackopen/img/i-8-22a.webp)
 
 Surprisingly, when a person's number is changed, the new number automatically appears on the list of persons rendered by the <i>Persons</i> component.
 This happens because each person has an identifying field of type <i>ID</i>, so the person's details saved to the cache update automatically when they are changed with the mutation.
@@ -885,7 +885,7 @@ Our application still has one small flaw. If we try to change the phone number f
 This happens because if a person with the given name cannot be found,
 the mutation response is <i>null</i>:
 
-![dev tools showing network with localhost and response with editNumber being null](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/23ea.png)
+![dev tools showing network with localhost and response with editNumber being null](/learn/fullstackopen/img/i-8-23ea.webp)
 
 Since this isn’t considered an error state from GraphQL’s point of view, registering an _onError_ error handler wouldn’t be useful in this situation. However, we can add an _onCompleted_ callback to the _useMutation_ hook, where we can generate a potential error message:
 
@@ -933,25 +933,25 @@ Take [this project](https://github.com/fullstack-hy2020/library-frontend) as a s
 
 Implement an Authors view to show the details of all authors on a page as follows:
 
-![browser showing 5 authors with the buttons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/16.png)
+![browser showing 5 authors with the buttons](/learn/fullstackopen/img/i-8-16.webp)
 
 #### 8.9: Books view
 
 Implement a Books view that shows the details of all books except their genres.
 
-![browser showing 7 books with the button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/17.png)
+![browser showing 7 books with the button](/learn/fullstackopen/img/i-8-17.webp)
 
 #### 8.10: Adding a book
 
 Implement a possibility to add new books to your application. The functionality can look like this:
 
-![browser showing the add book form with data fulfilled](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/18.png)
+![browser showing the add book form with data fulfilled](/learn/fullstackopen/img/i-8-18.webp)
 
 Make sure that the Authors and Books views are kept up to date after a new book is added.
 
 In case of problems when making queries or mutations, check from the developer console what the server response is:
 
-![browser unhandled rejection and dev tools network and preview highlighted showing error message](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/42x.png)
+![browser unhandled rejection and dev tools network and preview highlighted showing error message](/learn/fullstackopen/img/i-8-42x.webp)
 
 The Chrome extension [Apollo Client Devtools](https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm/related) can be very helpful in diagnosing the situation.
 
@@ -959,7 +959,7 @@ The Chrome extension [Apollo Client Devtools](https://chrome.google.com/webstore
 
 Implement a possibility to set authors birth year. You can create a new view for setting the birth year, or place it on the Authors view:
 
-![browser showing born input text field year](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/20.png)
+![browser showing born input text field year](/learn/fullstackopen/img/i-8-20.webp)
 
 Make sure that the Authors view is kept up to date after setting a birth year.
 
@@ -969,6 +969,6 @@ Make the birth year form such that the birth year can be set via a dropdown only
 
 The solution looks as follows using a <i>select</i> element:
 
-![browser showing set birthyear option for existing name](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/21a.png)
+![browser showing set birthyear option for existing name](/learn/fullstackopen/img/i-8-21a.webp)
 
 </div>

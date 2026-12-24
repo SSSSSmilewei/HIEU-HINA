@@ -489,10 +489,7 @@ On a 2D (or higher) surface, the best way to go down (gradient) is described by 
 >    - taking the partial derivative with respect to x and treating y as a constant gives us $\frac{\partial f}{\partial x} = 6x$
 >    - taking the partial derivative with respect to y and treating x as a constant gives us $\frac{\partial f}{\partial y} = 1$
 
-For the *vector* of parameter values $\vec{\theta} = \begin{bmatrix}
-           \theta_{0} \\
-           \theta_{1} \\
-         \end{bmatrix}$, we take the *partial derivative* of loss with respect to each parameter: $\frac{\partial L}{\partial \theta_0}$ and $\frac{\partial L}{\partial \theta_1}$.
+For the *vector* of parameter values $\vec{\theta} = \begin{bmatrix} \theta_{0} \\ \theta_{1} \\ \end{bmatrix}$, we take the *partial derivative* of loss with respect to each parameter: $\frac{\partial L}{\partial \theta_0}$ and $\frac{\partial L}{\partial \theta_1}$.
 
 > For example, consider the 2D function: $f(\theta_0, \theta_1) = 8 \theta_0^2 + 3\theta_0\theta_1$
 > For a function of 2 variables $f(\theta_0, \theta_1)$, we define the gradient 

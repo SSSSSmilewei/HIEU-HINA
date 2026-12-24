@@ -347,7 +347,7 @@ username => select * from users;
 
 并确认无法再登录
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/2.png)
+![](/learn/fullstackopen/img/i-13-2.webp)
 
 我们创建一个路由，让管理员可以修改用户账号的状态：
 
@@ -733,7 +733,7 @@ router.get('/', async (req, res) => {
 
 这个方案相当不错，但有一个漂亮的缺陷：结果中还带着连接表对应行的属性，而我们并不想要：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/3.png)
+![](/learn/fullstackopen/img/i-13-3.webp)
 
 仔细阅读文档可以找到一个[解决办法](https://sequelize.org/master/manual/advanced-many-to-many.html#specifying-attributes-from-the-through-table)：
 
@@ -996,7 +996,7 @@ insert into user_notes (user_id, note_id) values (1, 5);
 
 最终结果可以正常工作：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/5.png)
+![](/learn/fullstackopen/img/i-13-5.webp)
 
 如果我们希望用户标记的笔记中也包含笔记作者的信息呢？可以给标记笔记添加一个 <i>include</i>：
 
@@ -1042,7 +1042,7 @@ router.get('/:id', async (req, res) => {
 
 最终结果符合预期：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/4.png)
+![](/learn/fullstackopen/img/i-13-4.webp)
 
 应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-9) 的 <i>part13-9</i> 分支。
 
@@ -1500,7 +1500,7 @@ npx sequelize-cli model:generate --name User --attributes name:string,username:s
 
 当你完成练习并想领取学分时，请通过练习提交系统告诉我们你已经完成了课程：
 
-![提交记录](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交记录](/learn/fullstackopen/img/i-11-21.webp)
 
 **注意**：要让学分登记成功，需要先注册对应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 

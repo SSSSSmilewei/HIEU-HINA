@@ -31,7 +31,7 @@ class AdminPageEntry {
 }
 
 final adminPages = <AdminPageEntry>[
-  AdminPageEntry('今日签到与证书确认', HxIcon.camera, () => const AdminTodayPage()),
+  AdminPageEntry('今日签到', HxIcon.camera, () => const AdminTodayPage()),
   AdminPageEntry('成员与邀请码', HxIcon.user, () => const AdminMembersPage()),
   AdminPageEntry('新生报名', HxIcon.flag, () => const AdminApplicationsPage()),
   AdminPageEntry('蓝色钉子收件箱', HxIcon.pin, () => const AdminPinsPage()),

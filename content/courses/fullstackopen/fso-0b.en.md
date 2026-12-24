@@ -16,7 +16,7 @@ Remember to <i>always</i> keep the Developer Console open when developing web ap
 
 The console looks like this:
 
-![A screenshot of the developer tools open in a browser](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/1e.png)
+![A screenshot of the developer tools open in a browser](/learn/fullstackopen/img/i-0-1e.webp)
 
 Make sure that the <i>Network</i> tab is open, and check the <i>Disable cache</i> option as shown. <i>Preserve log</i> can also be useful (it saves the logs printed by the application when the page is reloaded) as well as "Hide extension URLs"(hides requests of any extensions installed in the browser, not shown in the picture above).
 
@@ -31,37 +31,37 @@ When you reload the page (To refresh a webpage, on windows, press the _Fn_-_F5_ 
 - The browser has fetched the contents of the page <i>studies.cs.helsinki.fi/exampleapp</i> from the server
 - And has downloaded the image <i>kuva.png</i>
 
-![Screenshot of the developer console showing these two events](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/2e.png)
+![Screenshot of the developer console showing these two events](/learn/fullstackopen/img/i-0-2e.webp)
 
 On a small screen, you might have to widen the console window to see these.
 
 Clicking the first event reveals more information on what's happening:
 
-![Detailed view of a single event](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/3e.png)
+![Detailed view of a single event](/learn/fullstackopen/img/i-0-3e.webp)
 
 The upper part, <i>General</i>, shows that the browser requested the address <i><https://studies.cs.helsinki.fi/exampleapp></i> (though the address has changed slightly since this picture was taken) using the [GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) method, and that the request was successful, because the server response had the [Status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) 200.
 
 The request and the server response have several [headers](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields):
 
-![Screenshot of response headers](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/4e.png)
+![Screenshot of response headers](/learn/fullstackopen/img/i-0-4e.webp)
 
 The <i>Response headers</i> on top tell us e.g. the size of the response in bytes and the exact time of the response. An important header [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) tells us that the response is a text file in [utf-8](https://en.wikipedia.org/wiki/UTF-8) format and the contents of which have been formatted with HTML. This way the browser knows the response to be a regular [HTML](https://en.wikipedia.org/wiki/HTML) page and to render it to the browser 'like a web page'.
 
 The <i>Response</i> tab shows the response data, a regular HTML page. The <i>body</i> section determines the structure of the page rendered to the screen:
 
-![Screenshot of the response tab](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/5e.png)
+![Screenshot of the response tab](/learn/fullstackopen/img/i-0-5e.webp)
 
 The page contains a [div](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div) element, which in turn contains a heading, a link to the page <i>notes</i>, and an [img](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img) tag, and displays the number of notes created.
 
 Because of the img tag, the browser does a second <i>HTTP request</i> to fetch the image <i>kuva.png</i> from the server. The details of the request are as follows:
 
-![Detailed view of the second event](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/6e.png)
+![Detailed view of the second event](/learn/fullstackopen/img/i-0-6e.webp)
 
 The request was made to the address <https://studies.cs.helsinki.fi/exampleapp/kuva.png> and its type is HTTP GET. The response headers tell us that the response size is 89350 bytes, and its [Content-type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) is <i>image/png</i>, so it is a png image. The browser uses this information to render the image correctly to the screen.
 
 The chain of events caused by opening the page <https://studies.cs.helsinki.fi/exampleapp> on a browser forms the following [sequence diagram](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/):
 
-![Sequence diagram of the flow covered above](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/7m.png)
+![Sequence diagram of the flow covered above](/learn/fullstackopen/img/i-0-7m.webp)
 
 The sequence diagram visualizes how the browser and server are communicating over time. The time flows in the diagram from top to bottom, so the diagram starts with the first request that the browser sends to server, followed by the response.
 
@@ -118,11 +118,11 @@ The example uses [Express](https://expressjs.com/) library with Node.js. This co
 Keep the Developer Console open. Empty the console by clicking the 🚫 symbol, or by typing clear() in the console.
 Now when you go to the [notes](https://studies.cs.helsinki.fi/exampleapp/notes) page, the browser does 4 HTTP requests:
 
-![Screenshot of the developer console with the 4 requests visible](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/8e.png)
+![Screenshot of the developer console with the 4 requests visible](/learn/fullstackopen/img/i-0-8e.webp)
 
 All of the requests have <i>different</i> types. The first request's type is <i>document</i>. It is the HTML code of the page, and it looks as follows:
 
-![Detailed view of the first request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/9e.png)
+![Detailed view of the first request](/learn/fullstackopen/img/i-0-9e.webp)
 
 When we compare the page shown on the browser and the HTML code returned by the server, we notice that the code does not contain the list of notes.
 The [head](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/head) section of the HTML contains a [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script) tag, which causes the browser to fetch a JavaScript file called <i>main.js</i>.
@@ -172,11 +172,11 @@ This is the bottom-most request shown on the Network tab.
 
 We can try going to the address <https://studies.cs.helsinki.fi/exampleapp/data.json> straight from the browser:
 
-![Raw JSON Data](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/10e.png)
+![Raw JSON Data](/learn/fullstackopen/img/i-0-10e.webp)
 
 There we find the notes in [JSON](https://en.wikipedia.org/wiki/JSON) "raw data". By default, Chromium-based browsers are not too good at displaying JSON data. Plugins can be used to handle the formatting. Install, for example, [JSONView](https://chromewebstore.google.com/detail/gmegofmjomhknnokphhckolhcffdaihd) on Chrome, and reload the page. The data is now nicely formatted:
 
-![Formatted JSON output](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/11e.png)
+![Formatted JSON output](/learn/fullstackopen/img/i-0-11e.webp)
 
 So, the JavaScript code of the notes page above downloads the JSON data containing the notes, and forms a bullet-point list from the note contents:
 
@@ -219,11 +219,11 @@ data.forEach(function(note) {
 
 Now open the <i>Console</i> tab on your Developer Console:
 
-![Screenshot of the console tab on the developer console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/12e.png)
+![Screenshot of the console tab on the developer console](/learn/fullstackopen/img/i-0-12e.webp)
 
 By clicking the little triangle at the beginning of the line, you can expand the text on the console.
 
-![Screenshot of one of the previously collapsed entries expanded](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/13e.png)
+![Screenshot of one of the previously collapsed entries expanded](/learn/fullstackopen/img/i-0-13e.webp)
 
 This output on the console is caused by the <em>console.log</em> command in the code:
 
@@ -293,7 +293,7 @@ html
 
 The same treelike structure can be seen on the console's <i>Elements</i> tab.
 
-![A screenshot of the Elements tab of the developer console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/14e.png)
+![A screenshot of the Elements tab of the developer console](/learn/fullstackopen/img/i-0-14e.webp)
 
 The functioning of the browser is based on the idea of depicting HTML elements as a tree.
 
@@ -324,7 +324,7 @@ document.getElementById('notes').appendChild(ul)
 
 The topmost node of the DOM tree of an HTML document is called the <em>document</em> object. We can perform various operations on a webpage using the DOM-API. You can access the <em>document</em> object by typing <em>document</em> into the Console tab:
 
-![document in console tab of developer tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/15e.png)
+![document in console tab of developer tools](/learn/fullstackopen/img/i-0-15e.webp)
 
 Let's add a new note to the page from the console.
 
@@ -347,7 +347,7 @@ And add the new li-element to the list:
 list.appendChild(newElement)
 ```
 
-![Screenshot of the page with the new note added to the list](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/16e.png)
+![Screenshot of the page with the new note added to the list](/learn/fullstackopen/img/i-0-16e.webp)
 
 Even though the page updates on your browser, the changes are not permanent. If the page is reloaded, the new note will disappear, because the changes were not pushed to the server. The JavaScript code the browser fetches will always create the list of notes based on JSON data from the address <https://studies.cs.helsinki.fi/exampleapp/data.json>.
 
@@ -378,7 +378,7 @@ Classes are [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Globa
 
 CSS attributes can be examined in the <i>Elements</i> tab of the console:
 
-![Screenshot of the Elements tab on the developer console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/17e.png)
+![Screenshot of the Elements tab on the developer console](/learn/fullstackopen/img/i-0-17e.webp)
 
 The outermost <i>div</i> element has the class <i>container</i>. The <i>ul</i> element containing the list of notes has the class <i>notes</i>.
 
@@ -390,7 +390,7 @@ HTML elements can also have other attributes apart from classes. The <i>div</i> 
 
 The <i>Elements</i> tab of the console can be used to change the styles of the elements.
 
-![developer tools elements tab showing CSS rules applied to container class](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/18e.png)
+![developer tools elements tab showing CSS rules applied to container class](/learn/fullstackopen/img/i-0-18e.webp)
 
 Changes made on the console will not be permanent. If you want to make lasting changes, they must be saved to the CSS style sheet on the server.
 
@@ -398,7 +398,7 @@ Changes made on the console will not be permanent. If you want to make lasting c
 
 Let's review what happens when the page <https://studies.cs.helsinki.fi/exampleapp/notes> is opened on the browser.
 
-![sequence diagram of browser/server interaction](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/19m.png)
+![sequence diagram of browser/server interaction](/learn/fullstackopen/img/i-0-19m.webp)
 
 - The browser fetches the HTML code defining the content and the structure of the page from the server using an HTTP GET request.
 - Links in the HTML code cause the browser to also fetch the CSS style sheet <i>main.css</i>...
@@ -412,16 +412,16 @@ Next, let's examine how adding a new note is done.
 
 The Notes page contains a [form element](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Your_first_HTML_form).
 
-![form element highlight in webpage and developer tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/20e.png)
+![form element highlight in webpage and developer tools](/learn/fullstackopen/img/i-0-20e.webp)
 
 When the button on the form is clicked, the browser will send the user input to the server. Let's open the <i>Network</i> tab and see what submitting the form looks like:
 
-![Screenshot of the Network tab where the events for submitting the form are shown](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/21e.png)
+![Screenshot of the Network tab where the events for submitting the form are shown](/learn/fullstackopen/img/i-0-21e.webp)
 
 Surprisingly, submitting the form causes no fewer than <i>five</i> HTTP requests.
 The first one is the form submit event. Let's zoom into it:
 
-![Detailed view of the first request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/22e.png)
+![Detailed view of the first request](/learn/fullstackopen/img/i-0-22e.webp)
 
 It is an [HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST) request to the server address <i>new\_note</i>. The server responds with HTTP status code 302. This is a [URL redirect](https://en.wikipedia.org/wiki/URL\_redirection), with which the server asks the browser to perform a new HTTP GET request to the address defined in the header's <i>Location</i> - the address <i>notes</i>.
 
@@ -429,11 +429,11 @@ So, the browser reloads the Notes page. The reload causes three more HTTP reques
 
 The Network tab also shows the data submitted with the form. You can view the data by first selecting the request name and then checking the Payload tab:
 
-![form data dropdown in developer tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/23g.png)
+![form data dropdown in developer tools](/learn/fullstackopen/img/i-0-23g.webp)
 
 The Form tag has attributes <i>action</i> and <i>method</i>, which define that submitting the form is done as an HTTP POST request to the address <i>new\_note</i>.
 
-![action and method highlight](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/24e.png)
+![action and method highlight](/learn/fullstackopen/img/i-0-24e.webp)
 
 The code on the server responsible for the POST request is quite simple (NB: this code is on the server, and not on the JavaScript code fetched by the browser):
 
@@ -495,13 +495,13 @@ A single-page app version of our example application can be found at <https://st
 At first glance, the application looks exactly the same as the previous one.
 The HTML code is almost identical, but the JavaScript file is different (<i>spa.js</i>) and there is a small change in how the form-tag is defined:
 
-![form with missing action and method](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/25e.png)
+![form with missing action and method](/learn/fullstackopen/img/i-0-25e.webp)
 
 The form has no <i>action</i> or <i>method</i> attributes to define how and where to send the input data.
 
 Open the <i>Network</i> tab and empty it. When you now create a new note, you'll notice that the browser sends only one request to the server.
 
-![Network tab showing one POST request to new_note_spa](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/26e.png)
+![Network tab showing one POST request to new_note_spa](/learn/fullstackopen/img/i-0-26e.webp)
 
 The POST request to the address <i>new\_note\_spa</i> contains the new note as JSON data containing both the content of the note (<i>content</i>) and the timestamp (<i>date</i>):
 
@@ -514,7 +514,7 @@ The POST request to the address <i>new\_note\_spa</i> contains the new note as J
 
 The <i>Content-Type</i> header of the request tells the server that the included data is represented in JSON format.
 
-![highlight of Content-type header with application/json value](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/27e.png)
+![highlight of Content-type header with application/json value](/learn/fullstackopen/img/i-0-27e.webp)
 
 Without this header, the server would not know how to correctly parse the data.
 

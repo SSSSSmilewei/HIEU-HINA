@@ -15,12 +15,12 @@ State in the store is not changed directly, but with different <i>actions</i>.
 
 When an action changes the state of the store, the views are rerendered:
 
-![diagram action->dispatcher->store->view](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux1.png)
+![diagram action->dispatcher->store->view](/learn/fullstackopen/img/i-6-flux1.webp)
 
 If some action on the application, for example pushing a button, causes the need to change the state, the change is made with an action.
 This causes re-rendering the view again:
 
-![same diagram as above but with action looping back](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux2.png)
+![same diagram as above but with action looping back](/learn/fullstackopen/img/i-6-flux2.webp)
 
 Flux offers a standard way for how and where the application's state is kept and how it is modified.
 
@@ -30,9 +30,9 @@ Facebook has an implementation for Flux, but we will be using the [Redux](https:
 
 We will get to know Redux by implementing a counter application yet again:
 
-![browser counter application](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/1.png)
+![browser counter application](/learn/fullstackopen/img/i-6-1.webp)
 
-Create a new Vite application and install </i>redux</i> with the command
+Create a new Vite application and install <i>redux</i> with the command
 
 ```bash
 npm install redux
@@ -255,7 +255,7 @@ When the state in the store is changed, React is not able to automatically re-re
 
 The most observant will notice that the name of the function createStore is overlined. If you move the mouse over the name, an explanation will appear
 
-![vscode error showing createStore deprecated, use configureStore instead](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/30new.png)
+![vscode error showing createStore deprecated, use configureStore instead](/learn/fullstackopen/img/i-6-30new.webp)
 
 The full explanation is as follows
 
@@ -498,7 +498,7 @@ Run the test with <i>npm test</i>. The test ensures that the new state returned 
 
 The <i>deepFreeze(state)</i> command ensures that the reducer does not change the state of the store given to it as a parameter. If the reducer used the _push_ command to manipulate the state, the test would fail:
 
-![terminal showing test failure and error about not using array.push](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/2.png)
+![terminal showing test failure and error about not using array.push](/learn/fullstackopen/img/i-6-2.webp)
 
 Now we'll create a test for the <i>TOGGLE\_IMPORTANCE</i> action:
 
@@ -765,7 +765,7 @@ Now implement the actual functionality of the application.
 
 Your application can have a modest appearance, nothing else is needed but buttons and the number of reviews for each type:
 
-![browser showing good bad ok buttons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/50new.png)
+![browser showing good bad ok buttons](/learn/fullstackopen/img/i-6-50new.webp)
 
 </div>
 
@@ -1263,7 +1263,7 @@ npm run dev
 
 After completing these exercises, your application should look like this:
 
-![browser showing anecdotes and vote buttons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/3.png)
+![browser showing anecdotes and vote buttons](/learn/fullstackopen/img/i-6-3.webp)
 
 #### 6.3: Anecdotes, step 1
 
@@ -1345,7 +1345,7 @@ export default noteReducer
 
 Let's implement filtering for the notes that are displayed to the user. The user interface for the filters will be implemented with [radio buttons](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio):
 
-![browser with important/not radio buttons and list](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/01f.png)
+![browser with important/not radio buttons and list](/learn/fullstackopen/img/i-6-01f.webp)
 
 Let's start with a very simple and straightforward implementation:
 
@@ -1475,7 +1475,7 @@ Since our application breaks completely at this point, we render an empty <i>div
 
 Thanks to the console.log command, the state of the store is printed to the console:
 
-![devtools console showing notes array data](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/4e.png)
+![devtools console showing notes array data](/learn/fullstackopen/img/i-6-4e.webp)
 
 As we can see from the output, the store has the exact shape we wanted it to!
 
@@ -1519,7 +1519,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 By simulating the creation of a note and changing the state of the filter in this fashion, the state of the store gets logged to the console after every change that is made to the store:
 
-![devtools console output showing notes filter and new note](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/5e.png)
+![devtools console output showing notes filter and new note](/learn/fullstackopen/img/i-6-5e.webp)
 
 At this point, it is good to become aware of a tiny but important detail. If we add a console log statement <i>to the beginning of both reducers</i>:
 
@@ -1532,7 +1532,7 @@ const filterReducer = (state = 'ALL', action) => {
 
 Based on the console output one might get the impression that every action gets duplicated:
 
-![devtools console output showing duplicated actions in note and filter reducers](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/6.png)
+![devtools console output showing duplicated actions in note and filter reducers](/learn/fullstackopen/img/i-6-6.webp)
 
 Is there a bug in our code? No. The combined reducer works in such a way that every <i>action</i> gets handled in <i>every</i> part of the combined reducer, or in other words, every reducer "listens" to all of the dispatched actions and does something with them if it has been instructed to do so. Typically only one reducer is interested in any given action, but there are situations where multiple reducers change their respective parts of the state based on the same action.
 
@@ -1567,7 +1567,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 Next, let's fix a bug that is caused by the code expecting the application store to be an array of notes:
 
-![browser TypeError: notes.map is not a function](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/7v.png)
+![browser TypeError: notes.map is not a function](/learn/fullstackopen/img/i-6-7v.webp)
 
 It's an easy fix. Because the notes are in the store's field <i>notes</i>, we only have to make a little change to the selector function:
 
@@ -1723,7 +1723,7 @@ The current version of the application can be found on [GitHub](https://github.c
 
 Implement filtering for the anecdotes that are displayed to the user.
 
-![browser showing filtering of anecdotes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/9ea.png)
+![browser showing filtering of anecdotes](/learn/fullstackopen/img/i-6-9ea.webp)
 
 Store the state of the filter in the redux store. It is recommended to create a new reducer, action creators, and a combined reducer for the store using the <i>combineReducers</i> function.
 
@@ -2029,7 +2029,7 @@ const noteSlice = createSlice({
 
 When we now change the importance of a note by clicking its name, the following is printed to the console
 
-![devtools console showing Handler,Target as null but IsRevoked as true](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/40new.png)
+![devtools console showing Handler,Target as null but IsRevoked as true](/learn/fullstackopen/img/i-6-40new.webp)
 
 The output is interesting but not very useful. This is about the previously mentioned Immer library used by the Redux Toolkit internally to save the state of the Store.
 
@@ -2047,7 +2047,7 @@ console.log(current(state))
 
 Console output is now human readable
 
-![dev tools showing array of 2 notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/41new.png)
+![dev tools showing array of 2 notes](/learn/fullstackopen/img/i-6-41new.webp)
 
 ### Redux DevTools
 
@@ -2055,15 +2055,15 @@ Console output is now human readable
 
 Once the addon is installed, clicking the <i>Redux</i> tab in the browser's developer tools, the Redux DevTools should open:
 
-![browser with redux addon in devtools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/42new.png)
+![browser with redux addon in devtools](/learn/fullstackopen/img/i-6-42new.webp)
 
 You can inspect how dispatching a certain action changes the state by clicking the action:
 
-![devtools inspecting state tree in redux](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/43new.png)
+![devtools inspecting state tree in redux](/learn/fullstackopen/img/i-6-43new.webp)
 
 It is also possible to dispatch actions to the store using the development tools:
 
-![devtools redux dispatching createNote with payload](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/44new.png)
+![devtools redux dispatching createNote with payload](/learn/fullstackopen/img/i-6-44new.webp)
 
 <div class="tasks">
 
@@ -2114,7 +2114,7 @@ The application does not have to use the <i>Notification</i> component intellige
 
 Extend the application so that it uses the <i>Notification</i> component to display a message for five seconds when the user votes for an anecdote or creates a new anecdote:
 
-![browser showing message of having voted](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/8eb.png)
+![browser showing message of having voted](/learn/fullstackopen/img/i-6-8eb.webp)
 
 It's recommended to create separate [action creators](https://redux-toolkit.js.org/api/createSlice#reducers) for setting and removing notifications.
 

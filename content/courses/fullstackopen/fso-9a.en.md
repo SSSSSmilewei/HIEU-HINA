@@ -12,7 +12,7 @@ TypeScript consists of three separate, but mutually fulfilling parts:
 - The compiler
 - The language service
 
-![diagram of typescript components](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/1.png)
+![diagram of typescript components](/learn/fullstackopen/img/i-9-1.webp)
 
 The <i>language</i> consists of syntax, keywords and type annotations. The syntax is similar to but not the same as JavaScript syntax. From the three parts of TypeScript, programmers have the most direct contact with the language.
 

@@ -477,7 +477,7 @@ Injection attacks are also possible in NoSQL databases. However, mongoose preven
 
 the code is not executed, but is only rendered as 'text' on the page:
 
-![browser showing notes with XSS attempt](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/32e.png)
+![browser showing notes with XSS attempt](/learn/fullstackopen/img/i-7-32e.webp)
 
 since React [takes care of sanitizing data in variables](https://legacy.reactjs.org/docs/introducing-jsx.html#jsx-prevents-injection-attacks). Some versions of React [have been vulnerable](https://medium.com/dailyjs/exploiting-script-injection-flaws-in-reactjs-883fb1fe36c1) to XSS attacks. The security holes have of course been patched, but there is no guarantee that there couldn't be any more.
 
@@ -491,7 +491,7 @@ npm outdated --depth 0
 
 The one-year-old project that is used in [part 9](https://fullstackopen.com/en/part9) of this course already has quite a few outdated dependencies:
 
-![npm outdated output of patientor](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/33x.png)
+![npm outdated output of patientor](/learn/fullstackopen/img/i-7-33x.webp)
 
 The dependencies can be brought up to date by updating the file <i>package.json</i>. The best way to do that is by using a tool called <i>npm-check-updates</i>. It can be installed globally by running the command:
 
@@ -616,7 +616,7 @@ One of the threats mentioned in the list from OWASP is <i>Broken Authentication<
 
 On Mozilla's MDN, there is a very good [Website security guide](https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Website_security), which brings up this very important topic:
 
-![screenshot of website security from MDN](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/34.png)
+![screenshot of website security from MDN](/learn/fullstackopen/img/i-7-34.webp)
 
 The documentation for Express includes a section on security: [Production Best Practices: Security](https://expressjs.com/en/advanced/best-practice-security.html), which is worth a read. It is also recommended to add a library called [Helmet](https://helmetjs.github.io/) to the backend. It includes a set of middleware that eliminates some security vulnerabilities in Express applications.
 
@@ -652,7 +652,7 @@ For example, the bloglist application could consist of two services: one handlin
 
 The image below visualizes the difference between the structure of an application based on a microservice architecture and one based on a more traditional monolithic structure:
 
-![microservices vs traditional approach diagram](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/36.png)
+![microservices vs traditional approach diagram](/learn/fullstackopen/img/i-7-36.webp)
 
 The role of the frontend (enclosed by a square in the picture) does not differ much between the two models. There is often a so-called [API gateway](http://microservices.io/patterns/apigateway) between the microservices and the frontend, which provides an illusion of a more traditional "everything on the same server" API. [Netflix](https://medium.com/netflix-techblog/optimizing-the-netflix-api-5c9ac715cf19), among others, uses this type of approach.
 

@@ -36,7 +36,7 @@ npx json-server --port 3001 db.json
 
 JSON Server 默认运行在 3000 端口，这里我们改用 3001 端口。在浏览器中访问 <http://localhost:3001/notes>，可以看到 JSON Server 以 JSON 格式返回了我们刚才写进文件的笔记：
 
-![在浏览器中访问 localhost:3001/notes 看到的 JSON 格式笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/14new.png)
+![在浏览器中访问 localhost:3001/notes 看到的 JSON 格式笔记](/learn/fullstackopen/img/i-2-14new.webp)
 
 如果你的浏览器不能格式化显示 JSON 数据，可以装一个合适的插件，例如 [JSONView](https://chromewebstore.google.com/detail/gmegofmjomhknnokphhckolhcffdaihd)，会方便很多。
 
@@ -233,7 +233,7 @@ npm run server
 
 **注意** 启动新的 json-server 之前，必须先终止之前启动的那个，否则会出问题：
 
-![无法绑定 3001 端口的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/15b.png)
+![无法绑定 3001 端口的错误](/learn/fullstackopen/img/i-2-15b.webp)
 
 错误信息里的红字告诉我们问题所在：
 
@@ -272,7 +272,7 @@ console.log(promise2)
 
 在浏览器中打开 <http://localhost:5173/>，控制台应该打印出这些内容
 
-![控制台中打印出的 Promise](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/16new.png)
+![控制台中打印出的 Promise](/learn/fullstackopen/img/i-2-16new.webp)
 
 Axios 的 _get_ 方法返回一个 [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)。
 
@@ -302,7 +302,7 @@ promise.then(response => {
 
 控制台打印出以下内容：
 
-![控制台打印出的 JSON 对象数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/17new.png)
+![控制台打印出的 JSON 对象数据](/learn/fullstackopen/img/i-2-17new.webp)
 
 JavaScript 运行环境调用通过 <em>then</em> 方法注册的回调函数，并把一个 <em>response</em> 对象作为参数传给它。<em>response</em> 对象包含与 HTTP GET 请求的响应相关的全部重要数据，包括返回的<i>数据</i>、<i>状态码</i>和<i>响应头</i>。
 
@@ -516,7 +516,7 @@ useEffect(() => {
 
 整个应用的配置变得越来越复杂了。我们来回顾一下什么事情发生在哪里。下图描述了应用的组成
 
-![React 应用组成示意图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/18e.png)
+![React 应用组成示意图](/learn/fullstackopen/img/i-2-18e.webp)
 
 构成 React 应用的 JavaScript 代码在浏览器中运行。浏览器从 <i>React 开发服务器</i>获取 JavaScript，这个开发服务器就是运行 <em>npm run dev</em> 命令后启动的程序。开发服务器把 JavaScript 转换成浏览器能理解的格式，其中一项工作是把不同文件里的 JavaScript 拼合成一个文件。课程第 7 部分会更详细地讨论开发服务器。
 

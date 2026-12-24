@@ -319,7 +319,7 @@ services:
 
 执行 _docker-compose up_ 后，应用在<i>宿主机</i>上通过 <http://localhost:3210> 访问，但 _docker-compose run debug-helper wget -O - http://app:3000_ 依然有效，因为在 docker 网络内部端口仍然是 3000。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/busybox_networking_drawio.png)
+![](/learn/fullstackopen/img/i-12-busybox-networking-drawio.webp)
 
 如上图所示，_docker-compose run_ 让 debug-helper 在网络内部发送请求，而宿主机上的浏览器是从网络外部发送请求。
 
@@ -352,7 +352,7 @@ services:
 
 下面这张图展示了 docker 网络内部的连接，或许对你有帮助：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/ex_12_15_backend_drawio.png)
+![](/learn/fullstackopen/img/i-12-ex-12-15-backend-drawio.webp)
 
 </div>
 
@@ -512,7 +512,7 @@ todo-app
 
 在 <i>todo-app/docker-compose.dev.yml</i> 中添加 nginx 服务和 todo-frontend 服务，后者用 <i>todo-app/todo-frontend/dev.Dockerfile</i> 构建。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/ex_12_16_nginx_front.png)
+![](/learn/fullstackopen/img/i-12-ex-12-16-nginx-front.webp)
 
 #### 练习 12.18：把 Nginx 服务器配置到 todo-backend 前面
 
@@ -546,11 +546,11 @@ todo-app
 
 这是一个[常见问题](https://serverfault.com/questions/562756/how-to-remove-the-path-with-an-nginx-proxy-pass)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/nginx_trailing_slash_stackoverflow.png)
+![](/learn/fullstackopen/img/i-12-nginx-trailing-slash-stackoverflow.webp)
 
 下图说明了我们要达到的效果，遇到困难时或许有帮助：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/ex_12_17_nginx_back.png)
+![](/learn/fullstackopen/img/i-12-ex-12-17-nginx-back.webp)
 
 #### 练习 12.19：连接服务，让 todo-frontend 与 todo-backend 打通
 
@@ -632,7 +632,7 @@ todo-app
 
 当你完成练习并想领取学分时，请通过练习提交系统告诉我们你已经完成了课程：
 
-![提交记录](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交记录](/learn/fullstackopen/img/i-11-21.webp)
 
 **注意**：要让学分登记成功，需要先注册对应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 

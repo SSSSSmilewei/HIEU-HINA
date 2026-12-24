@@ -48,13 +48,13 @@ $$
 \det(A - \lambda I) = \begin{vmatrix} 3 - \lambda & 1 \\ 1 & 3 - \lambda \end{vmatrix} = (3 - \lambda)^2 - 1 = \lambda^2 - 6\lambda + 8.
 $$
 
-注意系数 6 是 $A$ 的迹（对角元之和），8 是 $A$ 的行列式。一般地，2 × 2 矩阵的特征值是方程
+注意系数 6 是 $A$ 的迹（对角元之和），8 是 $A$ 的行列式。一般地，2 × 2 矩阵的特征值是下面这个方程的解：
 
 $$
 \lambda^2 - \operatorname{trace}(A)\cdot\lambda + \det A = 0
 $$
 
-的解。
+解出其中的 $\lambda$ 即可。
 
 正如迹是矩阵特征值之和，**任何矩阵的特征值之积都等于它的行列式。**
 

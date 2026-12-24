@@ -248,7 +248,7 @@ export function DoneOverlay({ title, sub, week, onClose }: { title: string; sub:
               strokeLinecap="round"
               strokeDasharray="541"
               transform="rotate(-90 100 100)"
-              style={{ "--len": 541, animation: "draw 700ms var(--ease) 100ms both" } as React.CSSProperties}
+              style={{ "--len": 541, animation: "draw var(--m-draw) var(--ease) both" } as React.CSSProperties}
             />
           </svg>
           <span className="done-disk">
@@ -261,7 +261,7 @@ export function DoneOverlay({ title, sub, week, onClose }: { title: string; sub:
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeDasharray="24"
-                style={{ "--len": 24, animation: "draw 420ms var(--ease) 380ms both" } as React.CSSProperties}
+                style={{ "--len": 24, animation: "draw var(--m-ct) var(--ease) var(--m-ct) both" } as React.CSSProperties}
               />
             </svg>
           </span>

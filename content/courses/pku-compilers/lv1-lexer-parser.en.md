@@ -406,10 +406,10 @@ int main() { return 0; }
 It worked! You can try modifying the return value of the `main` function, or changing `main` to something else, and observe the change in the output.
 
 > **Please do not place other files in the `src` directory!** The Make/CMake template will process all C/C++/Flex/Bison source files in the `src` directory and attempt to compile and link them into a final executable.
-<br><br>
-If you place other related files in the `src` directory, for example, you save the SysY source program used for testing that you want to feed to your compiler in `src/hello.c`, then linking will fail—because the `main` function will appear in both `hello.c` and `main.cpp`, and the linker will report that multiple symbols with the same name have appeared.
-<br><br>
-We recommend that you create a new directory in the project directory for storing temporary files, for example, a directory named `debug`. You can put all files unrelated to your compiler implementation in this directory. Remember to add this directory to the `.gitignore` file, in case you accidentally commit these temporary files to Git; see [How to use Git](https://pku-minic.github.io/online-doc/#/preface/prerequisites?id=%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8-git) for details.
+>
+> If you place other related files in the `src` directory, for example, you save the SysY source program used for testing that you want to feed to your compiler in `src/hello.c`, then linking will fail—because the `main` function will appear in both `hello.c` and `main.cpp`, and the linker will report that multiple symbols with the same name have appeared.
+>
+> We recommend that you create a new directory in the project directory for storing temporary files, for example, a directory named `debug`. You can put all files unrelated to your compiler implementation in this directory. Remember to add this directory to the `.gitignore` file, in case you accidentally commit these temporary files to Git; see [How to use Git](https://pku-minic.github.io/online-doc/#/preface/prerequisites?id=%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8-git) for details.
 
 > **Warning:** If you encounter other even stranger problems, please carefully check whether you used the Docker image of the lab environment in the way described in the documentation. See [Disclaimer](https://pku-minic.github.io/online-doc/#/lv0-env-config/docker?id=%E5%85%8D%E8%B4%A3%E5%A3%B0%E6%98%8E) for details.
 

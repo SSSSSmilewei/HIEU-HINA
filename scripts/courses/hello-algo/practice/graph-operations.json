@@ -1,0 +1,70 @@
+[
+ {
+  "id": "q-matrix-delete",
+  "type": "choice",
+  "origin": "review",
+  "title": "矩阵删顶点",
+  "prompt": "邻接矩阵表示的图有 `n` 个顶点，删除一个顶点的最坏时间复杂度是多少？",
+  "options": [
+   "$O(n^2)$",
+   "$O(1)$",
+   "$O(n)$",
+   "$O(\\log n)$"
+  ],
+  "answer": 0,
+  "explain": "要删掉一行一列，最坏（删首行首列）时其余约 $(n-1)^2$ 个元素都要移动。增删边才是 $O(1)$。"
+ },
+ {
+  "id": "q-list-remove-vertex",
+  "type": "choice",
+  "origin": "review",
+  "title": "邻接表删顶点",
+  "prompt": "在邻接表中删除一个顶点 `v`，除了删掉 `v` 自己的链表，还必须做什么？",
+  "options": [
+   "从其他顶点的邻接列表中去掉 `v`",
+   "把其他顶点按值从小到大重新排序",
+   "把 `v` 的邻居两两之间补上一条边",
+   "什么都不用做，其余列表不受影响"
+  ],
+  "answer": 0,
+  "explain": "无向边在两端各记了一次，只删 `v` 的列表会留下指向不存在顶点的记录。"
+ },
+ {
+  "id": "q-build-adj",
+  "type": "code",
+  "origin": "review",
+  "title": "由边建邻接表",
+  "prompt": "第一行 `n m`，接下来 `m` 行每行 `u v` 表示无向边（顶点编号 `0` 到 `n-1`，无重复边）。按编号顺序输出每个顶点的邻居（从小到大，空格分隔）；没有邻居输出 `-`。\n\n样例输入：\n\n```\n3 2\n0 1\n0 2\n```\n\n样例输出：\n\n```\n1 2\n0\n0\n```",
+  "lang": "python",
+  "starter": "n, m = map(int, input().split())\nadj = [[] for _ in range(n)]\nfor _ in range(m):\n    u, v = map(int, input().split())\n    # 无向边两个方向都要记\n\nfor nb in adj:\n    print(*sorted(nb) if nb else [\"-\"])\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 2\n0 1\n0 2\n",
+    "stdout": "1 2\n0\n0\n"
+   },
+   {
+    "name": "没有边",
+    "stdin": "3 0\n",
+    "stdout": "-\n-\n-\n"
+   },
+   {
+    "name": "一条边",
+    "stdin": "2 1\n1 0\n",
+    "stdout": "1\n0\n"
+   },
+   {
+    "name": "星形",
+    "stdin": "4 3\n2 0\n2 3\n1 2\n",
+    "stdout": "2\n2\n0 1 3\n2\n"
+   },
+   {
+    "name": "有孤立点",
+    "stdin": "4 2\n0 1\n1 3\n",
+    "stdout": "1\n0 3\n-\n1\n"
+   }
+  ],
+  "hint": "循环里写两行 `append`。",
+  "explain": "无向图要同时执行 `adj[u].append(v)` 和 `adj[v].append(u)`。只记一个方向就成了有向图。"
+ }
+]

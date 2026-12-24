@@ -8,11 +8,11 @@
 
 当某个 action 改变了 store 的状态，视图就会重新渲染：
 
-![Action -> Dispatcher -> Store -> View](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux1.png)
+![Action -> Dispatcher -> Store -> View](/learn/fullstackopen/img/i-6-flux1.webp)
 
 如果使用应用的过程（例如按下一个按钮）需要改变状态，就通过 action 来完成修改，这又会使视图重新渲染：
 
-![Action -> Dispatcher -> Store -> View -> Action -> Dispatcher -> View](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux2.png)
+![Action -> Dispatcher -> Store -> View -> Action -> Dispatcher -> View](/learn/fullstackopen/img/i-6-flux2.webp)
 
 可见，Flux 为应用状态放在哪里、怎样放以及如何修改状态提供了一套标准做法。
 
@@ -22,13 +22,13 @@
 
 在这些后起之秀中，最有意思、也毫无疑问最流行的是 [Zustand](https://zustand.docs.pmnd.rs/)，我们也选它作为状态管理方案。Zustand 的流行度看起来已经赶上了 Redux：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/redux-vs-rest.png)
+![](/learn/fullstackopen/img/i-6-redux-vs-rest.webp)
 
 ### Zustand
 
 我们再实现一次计数器应用，借此熟悉 Zustand：
 
-![渲染出的整数和三个按钮：加号、减号和清零](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/1.png)
+![渲染出的整数和三个按钮：加号、减号和清零](/learn/fullstackopen/img/i-6-1.webp)
 
 创建一个新的 Vite 应用并安装 <i>Zustand</i>：
 
@@ -487,7 +487,7 @@ query-anecdotes-tests
 
 你的应用在外观和功能上应当与第 1 部分相同：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/16e.png)
+![](/learn/fullstackopen/img/i-1-16e.webp)
 
 #### 附加：Unicafe 测试
 
@@ -520,7 +520,7 @@ on:
 
 把代码推送到 GitHub，并确认测试通过：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/tests1.png)
+![](/learn/fullstackopen/img/i-6-tests1.webp)
 
 </div>
 
@@ -856,6 +856,6 @@ export default App
 
 完成前面这些练习后，应用应当是这样的：
 
-![应用渲染出多条名言，每条还显示得票数和一个投票按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u2.png)
+![应用渲染出多条名言，每条还显示得票数和一个投票按钮](/learn/fullstackopen/img/i-6-u2.webp)
 
 </div>

@@ -1089,7 +1089,7 @@ after(async () => {
 
 控制台中的测试输出按 <i>describe</i> 块分组：
 
-![node:test 输出中按 describe 块分组显示](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/7new.png)
+![node:test 输出中按 describe 块分组显示](/learn/fullstackopen/img/i-4-7new.webp)
 
 还有改进空间，但该往前走了。
 

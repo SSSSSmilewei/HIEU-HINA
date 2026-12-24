@@ -159,7 +159,7 @@ CREATE TABLE assignment (
 
 假设我们想创建一张名为 `grade` 的表，用来存储每位学生在每项作业上的得分。自然地，这会依赖于 `student` 和 `assignment` 中的信息；我们不应该保存一个不存在的学生或一项不存在的作业的成绩。因此，我们可以创建 `student_id` 和 `assignment_id` 列，分别引用外部表 `student` 和 `assignment`。这样，就能确保 `grade` 中的数据始终与其他表保持一致。
 
-CREATE TABLE grade (
+    CREATE TABLE grade (
         student_id INTEGER,
         assignment_id INTEGER,
         score REAL,

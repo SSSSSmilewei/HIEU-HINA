@@ -6,7 +6,7 @@ We will now implement support for [token-based authentication](https://www.okta.
 
 The principles of token-based authentication are depicted in the following sequence diagram:
 
-![sequence diagram of token-based authentication](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/16new.png)
+![sequence diagram of token-based authentication](/learn/fullstackopen/img/i-4-16new.webp)
 
 - User starts by logging in using a login form implemented with React
     - We will add the login form to the frontend in [part 5](https://fullstackopen.com/en/part5)
@@ -126,7 +126,7 @@ app.use('/api/login', loginRouter)
 
 Let's try logging in using VS Code REST-client:
 
-![vscode rest post with username/password](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/17e.png)
+![vscode rest post with username/password](/learn/fullstackopen/img/i-4-17e.webp)
 
 It does not work. The following is printed to the console:
 
@@ -141,11 +141,11 @@ The command _jwt.sign(userForToken, process.env.SECRET)_ fails. We forgot to set
 
 A successful login returns the user details and the token:
 
-![vs code rest response showing details and token](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/18ea.png)
+![vs code rest response showing details and token](/learn/fullstackopen/img/i-4-18ea.webp)
 
 A wrong username or password returns an error message and the proper status code:
 
-![vs code rest response for incorrect login details](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/19ea.png)
+![vs code rest response for incorrect login details](/learn/fullstackopen/img/i-4-19ea.webp)
 
 ### Limiting creating new notes to logged-in users
 
@@ -249,11 +249,11 @@ A new note can now be created using Postman if the <i>authorization</i> header i
 
 Using Postman this looks as follows:
 
-![postman adding bearer token](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/20new.png)
+![postman adding bearer token](/learn/fullstackopen/img/i-4-20new.webp)
 
 and with Visual Studio Code REST client
 
-![vscode adding bearer token example](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/21new.png)
+![vscode adding bearer token example](/learn/fullstackopen/img/i-4-21new.webp)
 
 Current application code can be found on [GitHub](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-9), branch <i>part4-9</i>.
 
@@ -374,7 +374,7 @@ Implement a way to see the details of all users by doing a suitable HTTP request
 
 The list of users can, for example, look as follows:
 
-![browser api/users shows JSON data of two users](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/22.png)
+![browser api/users shows JSON data of two users](/learn/fullstackopen/img/i-4-22.webp)
 
 #### 4.16*: Blog List Expansion, step 4
 
@@ -397,11 +397,11 @@ Which user is designated as the creator does not matter just yet. The functional
 
 Modify listing all blogs so that the creator's user information is displayed with the blog:
 
-![api/blogs embeds creators user information in JSON data](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/23e.png)
+![api/blogs embeds creators user information in JSON data](/learn/fullstackopen/img/i-4-23e.webp)
 
 and listing all users also displays the blogs created by each user:
 
-![api/users embeds blogs in JSON data](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/24e.png)
+![api/users embeds blogs in JSON data](/learn/fullstackopen/img/i-4-24e.webp)
 
 #### 4.18: Blog List Expansion, step 6
 

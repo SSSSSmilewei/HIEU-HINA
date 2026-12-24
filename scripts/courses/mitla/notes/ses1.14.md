@@ -64,7 +64,7 @@ $$
 
 3. $A$ 是什么？
 
-   因为特解的第二、第三个分量都是零，可以看出 $A$ 的第一列一定是 $\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}$。知道 $\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$ 在零空间中，就知道 $A$ 的第三列一定是 0。$\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}$ 在零空间中，说明第二列一定是第一列的相反数。所以
+   因为特解 $\begin{bmatrix} 2 \\ 0 \\ 0 \end{bmatrix}$ 的第二、第三个分量都是零，可以看出 $A$ 的第一列一定是 $\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}$。知道 $\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$ 在零空间中，就知道 $A$ 的第三列一定是 0。$\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}$ 在零空间中，说明第二列一定是第一列的相反数。所以
 
    $$
    A = \begin{bmatrix} 1 & -1 & 0 \\ 2 & -2 & 0 \\ 1 & -1 & 0 \end{bmatrix}.

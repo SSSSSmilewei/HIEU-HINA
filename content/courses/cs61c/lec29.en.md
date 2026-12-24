@@ -304,7 +304,7 @@ From P&H 4.4 for square matrices (N-by-N):
 
 One observation is that it would be much better to load in just the 8 elements in the _column_ of `B`, and not elements in other columns needed for later matrix multiplications.
 
-A cache blocking technique could **transpose** B before matrix multiplication. The transpose of $B$ is written as $B^T$ and is defined where $B^T_{jk} = B_{kj}$ for all indices $j$ and $k$, as shown in fig-matmul-transpose.
+A cache blocking technique could **transpose** B before matrix multiplication. The transpose of $B$ is written as $B^T$ and is defined where $B^T_{jk} = B_{kj}$ for all indices $j$ and $k$, as shown in the figure below.
 
 ![Matrix transpose diagram illustrating B transpose used to improve contiguous-memory access in multiplication. The left rectangle shows the original tall matrix B with column 1 highlighted, and elements 0 and 4 highlighted further. The right rectangle shows B transpose with the same elements highlighted, but now in their new transpose locations. An arrow between the two rectangles shows the ability to transform between B and B transpose.](https://notes.cs61c.org/content/caches-iii/images/matmul-transpose.png)
 
@@ -333,7 +333,7 @@ Transposing is quite slow; it also requires a N<sup>2</sup> overhead to complete
 
 Our second cache blocking approach observes that matrix multiplication can be computed piecewise. A **submatrix** (i.e.,  **tile**) of $C$ can be computed as the sum of multiplying different submatrices of $A$ and $B$.
 
-anim-matmul-block-2 illustrates cache blocking with a **blocking factor** or `BLOCKSIZE` of 2. We compute the 2x2 tile of $C$ with elements $C_{ij}$, where $i \in {0, 1}$ and $j \in {0, 1}$. This tile can be computed as four submatrix multiplications.
+The animation below illustrates cache blocking with a **blocking factor** or `BLOCKSIZE` of 2. We compute the 2x2 tile of $C$ with elements $C_{ij}$, where $i \in {0, 1}$ and $j \in {0, 1}$. This tile can be computed as four submatrix multiplications.
 
 > 🎥 Official Lecture Video (YouTube): "Slides illustrating cache blocking with a C[i][j] Memory Access Pattern." <https://docs.google.com/presentation/d/e/2PACX-1vQU5B3-twc1_pBY024sp72KsxJ6O8tieO_QwOYPj4VgLt7--ONJ0BbG-Lj1CDwdoQ/pubembed?start=false&loop=false>
 

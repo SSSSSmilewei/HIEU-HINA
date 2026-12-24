@@ -17,7 +17,7 @@
 
 To make a better computer and to run our applications faster, we have spent a good portion of time trying to understand the principles behind building a better computer. We have seen pipelining as a way to increase performance by working on multiple instructions at the same time in the pipeline.
 
-Pipelining was the primary way people tried to increase processor performance from the 90s up to the early 2000s, where we kept building deeper and deeper pipelines and simultaneously used that to crank up the clock frequencies. However, as every processor generation came out, the power requirements kept shooting up—unsustainable, really (fig-power-density-pred). Eventually, Moore's Law also tapered off.
+Pipelining was the primary way people tried to increase processor performance from the 90s up to the early 2000s, where we kept building deeper and deeper pipelines and simultaneously used that to crank up the clock frequencies. However, as every processor generation came out, the power requirements kept shooting up—unsustainable, really (see the figure below). Eventually, Moore's Law also tapered off.
 
 ![Projected power-density-over-time trend chart from multicore-era analysis spanning 1970 through 2010. The plot includes labeled comparisons to other thermal references, including a hot plate, a nuclear reactor rocket nozzle, and the surface of the sun.](https://notes.cs61c.org/content/parallel-performance/images/power-density-prediction.png)
 
@@ -41,25 +41,27 @@ A common pitfall when programmers first start pursuing performance (P&H 1.11):
 
 It reminds us that the opportunity for improvement is affected by how much _fraction of time_ the improved event consumes. 
 
-**Amdahl's Law** is the following straightforward Equation eq-amdahl-01:
+**Amdahl's Law** is the following straightforward equation:
 
 $$
 
 \text{Exec. time with improvement} = \frac{\text{Exec. time affected by improvement}}{\text{Amount of improvement}} + \text{Exec. time not affected}
 $$
 
-We rewrite Amdahl's Law as Equation eq-amdahl-02 to capture the **speedup** of a given program improvement, enhancement, or optimization:
+We rewrite Amdahl's Law as the equation below to capture the **speedup** of a given program improvement, enhancement, or optimization:
 
 $$
-
+\begin{aligned}
 \text{Speedup with enhancement} &= \frac{\text{Exec. time before enhancement}}{\text{Exec. time after enhancement}} \\
+\end{aligned}
 $$
 
-Finally, we rewrite in terms of the proportion of the program that is optimized/affected by the improvement $\text{frac}_{\text{optimized}}$ and the speedup factor to this component of the program $\text{factor}_{\text{improvement}}$ to produce Equation eq-amdahl-03:
+Finally, we rewrite in terms of the proportion of the program that is optimized/affected by the improvement $\text{frac}_{\text{optimized}}$ and the speedup factor to this component of the program $\text{factor}_{\text{improvement}}$ to produce the equation below:
 
 $$
-
+\begin{aligned}
 \text{Speedup with enhancement} &= \dfrac{1}{\left(1 - \text{frac}_{\text{optimized}}\right) + \dfrac{\text{frac}_{\text{optimized}}}{\text{factor}_{\text{improvement}}}}
+\end{aligned}
 $$
 
 Amdahl's Law tells us that overall improvement to program execution time is not linear.
@@ -72,11 +74,13 @@ The execution time of a third of a program can be accelerated by a factor of 2, 
 
 *The execution time of a third of a program can be accelerated by a factor of 2 due to some enhancement.*
 
-The overall program speedup due to this enhancement can be computed using Amdahl's Law (Equation eq-amdahl-03). Here, $\text{frac}_{\text{optimized}} = 1/3$ and $\text{factor}_{\text{improvement}} = 2$.
+The overall program speedup due to this enhancement can be computed using Amdahl's Law (see the equation below). Here, $\text{frac}_{\text{optimized}} = 1/3$ and $\text{factor}_{\text{improvement}} = 2$.
 
 $$
+\begin{aligned}
 \text{speedup} &= \dfrac{1}{2/3 + \frac{1/3}{2}} \\
 &= 1.2
+\end{aligned}
 $$
 
 Because parallelism is another type of program optimization, performance gains _due to_ parallelism are limited by the ratio of software processing that must be executed sequentially. We illustrate this limitation below.
@@ -109,7 +113,7 @@ Because parallelism is another type of program optimization, performance gains _
 
 Applications can almost **never** be completely parallelized; some code will always remain that must be executed sequentially.
 
-As an analogy, consider fig-parallel-analogy, where we collaborate with an infinitely large set of classmates to write a project report. In parallel, each classmate can do research and update a shared document, thanks to cloud technologies. However, even as the set of classmates approaches infinity, some fraction of the project will inevitably need to run sequentially before and after the large bulk of parallelization, e.g., to coordinate the parallel work itself, or to check for consistencies and print the report. These sequential parts may also increase and eventually outweigh any performance gains in parallelization.
+As an analogy, consider the figure below, where we collaborate with an infinitely large set of classmates to write a project report. In parallel, each classmate can do research and update a shared document, thanks to cloud technologies. However, even as the set of classmates approaches infinity, some fraction of the project will inevitably need to run sequentially before and after the large bulk of parallelization, e.g., to coordinate the parallel work itself, or to check for consistencies and print the report. These sequential parts may also increase and eventually outweigh any performance gains in parallelization.
 
 ![Process-flow analogy for Amdahl’s limits: a single sequential prelude box leads to three parallel swimlanes where different workers fetch or update files simultaneously, each lane labeled with a distinct employee name; curved arrows show concurrent progress. The three lanes reconverge into a final sequential box representing reporting or integration work that cannot overlap, underscoring that parallel segments still leave serial bookends.](https://notes.cs61c.org/content/parallel-performance/images/parallel-analogy.png)
 
@@ -118,13 +122,15 @@ As an analogy, consider fig-parallel-analogy, where we collaborate with an infin
 In the simplest case, assume the parallelization speedup due to $P$ processors is $\text{factor}_{\text{improvement}} = P$. If we let $s$ be the sequential fraction of our program, then the eventual speedup is limited by $s$:
 
 $$
+\begin{aligned}
 \text{Speedup}(P) &= \frac{\text{Original program time}}{\text{Parallelized program time}} \\
 &= \frac{1}{s + \dfrac{1 - s}{P}} \\
-&\rightarrow \dfrac{1}{s} \text{ as } P \rightarrow \infty 
+&\rightarrow \dfrac{1}{s} \text{ as } P \rightarrow \infty
+\end{aligned}
 $$
 
 In a perfect world, as the speedup factor $P$ goes to infinity—if you have a million or a trillion processors—the speedup can still be no bigger than  than 1/s, determined by the sequential portion.[^energy]
-This theoretical limit is illustrated in fig-amdahl-plot.
+This theoretical limit is illustrated in the figure below.
 
 [^energy]: Energy would also be a HUGE limitation here...!
 
@@ -370,13 +376,13 @@ How might we begin evaluating performance? Remember from our discussion of the [
 
 Matrix multiplication is defined as $C = AB$ for matrices $A$, $B$, and $C$. If $\mathbb{R}$ is the set of all real numbers, the dimensions of these three matrices are: $A \in \mathbb{R}^{n \times d}, B \in \mathbb{R}^{d \times m}, C \in \mathbb{R}^{n \times m}$.
 
-To compute each element of the resulting matrix $C$, we take the **dot product** of a row of $A$ and a column of $B$. The **dot product** of two vectors is the sum of the element-wise product of the two vectors. fig-matmul-00 shows how we can compute the zero-th row, zero-th column element of $C$, $C_{00}$, by multiplying element-wise the (zero-indexed) zero-th row of $A$ and zero-th column of $B$, then summing everything together.
+To compute each element of the resulting matrix $C$, we take the **dot product** of a row of $A$ and a column of $B$. The **dot product** of two vectors is the sum of the element-wise product of the two vectors. The figure below shows how we can compute the zero-th row, zero-th column element of $C$, $C_{00}$, by multiplying element-wise the (zero-indexed) zero-th row of $A$ and zero-th column of $B$, then summing everything together.
 
 ![Visualization with three matrix rectangles, composed of smaller square representing individual elements. The first rectangle shows a wide matrix A with row 0 highlighted. The middle matrix shows a tall matrix B with the column 0 highlighted. The resulting right matrix is a square matrix with the 0,0 element highlighted, depicting how the dot product of row 0 of A and column 0 of B results in element 0,0 of C.](https://notes.cs61c.org/content/parallel-performance/images/matmul-00.png)
 
 *Compute $C_{00}$ by taking the dot product of row $0$ of $A$ and column $0$ of $B$.*
 
-Similarly, to compute $C_{01}$, we can multiply element-wise the zero-th row of $A$ and first column of $B$, then sum everything together, as in fig-matmul-ij.
+Similarly, to compute $C_{01}$, we can multiply element-wise the zero-th row of $A$ and first column of $B$, then sum everything together, as in the figure below.
 
 ![General visualization of computing Cij in a result matrix by dot product of row i of matrix A with column j of matrix B. The visual again shows three rectangles with highlighted row, column, and resulting element to depict the matrix multiplication.](https://notes.cs61c.org/content/parallel-performance/images/matmul-ij.png)
 
@@ -431,7 +437,7 @@ matrix_d_t *dgemm(matrix_d_t *A, matrix_d_t *B) {
 
 ```
 
-fig-dgemm shows the innermost loop of the [DGEMM code](#code-dgemm) to compute $C_{ij}$, where $i = j = 0$.
+The figure below shows the innermost loop of the [DGEMM code](#code-dgemm) to compute $C_{ij}$, where $i = j = 0$.
 
 ![Three matrix diagram showing DGEMM nested-loop structure and index mapping over i, j, and k dimensions. Multiplication of row 0 in matrix A with column 0 of matrix B results in element 0,0 in matrix C.](https://notes.cs61c.org/content/parallel-performance/images/dgemm.png)
 
@@ -479,7 +485,7 @@ Assume that matrices $A$, $B$, and $C$ are stored as `A`, `B`, and `C`. In the c
 
 [^col-major]: The **row-major order** convention is used in C and Python (e.g., NumPy), though **column-major order** conventions exist in other languages (e.g., FORTRAN). One reasoning is that in C, `A[i][j]` almost inevitably implies row-major order because it can be rewritten as `(A[i])[j]`, where `A[i]` is a row. Read more on [Wikipedia](https://en.wikipedia.org/wiki/Row-_and_column-major_order).
 
-In fig-matmul-row-major, each element of `A[i]` is the $i$-th row of matrix $A$; furthermore, the zero-th element of the $i+1$-th row immediately follows the last element of the $i$-th row, as shown in fig-matmul-row-major.
+In the figure below, each element of `A[i]` is the $i$-th row of matrix $A$; furthermore, the zero-th element of the $i+1$-th row immediately follows the last element of the $i$-th row, as shown in the figure below.
 
 ![Matrix memory-layout illustration showing row-major storage order for A, B, and C matrices in memory. The top rectangle shows the wide Nx8 matrix with elements labeled 1 through 16. The bottom rectangle shows the Nx8 elements of the matrix laid out in contiguous space in memory where the matrix is stored.](https://notes.cs61c.org/content/parallel-performance/images/matmul-row-major.png)
 
@@ -633,7 +639,7 @@ To measure **instruction count**, we may find it useful to use a secondary metri
 
 **FLOPS** (Floating Point Operations per Second) counts the number of floating point operations (e.g., floating point adds, floating point multiplications, etc.) and scales by measured program execution time.
 
-tab-flops shows the FLOPS (and megaflops, and gigaflops) of a standard Python or C implementation of DGEMM.
+The table below shows the FLOPS (and megaflops, and gigaflops) of a standard Python or C implementation of DGEMM.
 
 | N | Python (MFLOPS) | Python (GFLOPS) | C (GFLOPS) |
 | :--- | :--- | :--- | :--- |
@@ -827,7 +833,7 @@ This performance speedup may be less than you expected. Understandably, the matr
 
 ### DGEMM 6: GCC optimizations
 
-We run [original DGEMM](#code-dgemm), [`register` DGEMM](#code-dgemm-reg), [transpose DGEMM](#code-dgemm-reg-transpose) with different `gcc` optimization flags and report the results in tab-dgemm-gcc.
+We run [original DGEMM](#code-dgemm), [`register` DGEMM](#code-dgemm-reg), [transpose DGEMM](#code-dgemm-reg-transpose) with different `gcc` optimization flags and report the results in the table below.
 
 *DGEMM/matrix multiplication runtime (in seconds) with different optimization flags.*
 

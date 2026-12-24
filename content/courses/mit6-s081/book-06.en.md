@@ -68,6 +68,5 @@ Some uses of computers require “real-time” responses to external events: res
 
 ### 6.6 Exercises
 
-- Modify `uart.c` to not use interrupts at all. You may need
-- to modify `console.c` as well.
+- Modify `uart.c` to not use interrupts at all. You may need to modify `console.c` as well.
 - Add a driver for an Ethernet card.

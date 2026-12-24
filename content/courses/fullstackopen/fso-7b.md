@@ -159,7 +159,7 @@ npm run build
 
 现在可以用 <i>npm run serve</i> 运行打包好的应用。它用 [serve](https://www.npmjs.com/package/serve) 包为 <i>dist</i> 目录启动一个本地静态文件服务器，应用可在 <i>http://localhost:3000</i> 访问：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/es1.png)
+![](/learn/fullstackopen/img/i-7-es1.webp)
 
 esbuild 还支持通过命令行参数做[代码压缩（minification）](https://en.wikipedia.org/wiki/Minification_(programming))。压缩会删除空白和注释、缩短变量名，并做其他缩减体积的优化。打包产物会相当大，因为它包含整个 React 库。压缩能大幅减小它的体积。
 
@@ -178,7 +178,7 @@ esbuild 还支持通过命令行参数做[代码压缩（minification）](https:
 
 压缩有个麻烦：如果应用抛出运行时错误，浏览器开发者工具会指向压缩后的 <i>main.js</i> 中的某一行，而那几乎无法阅读：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/es2.png)
+![](/learn/fullstackopen/img/i-7-es2.webp)
 
 解决办法是 [source map](https://developer.mozilla.org/en-US/docs/Glossary/Source_map)：一个配套文件（<i>dist/main.js.map</i>），记录压缩产物的每一行与原始源码的对应关系。启用之后，调用栈会指向 <i>App.jsx</i> 或 <i>main.jsx</i> 中的确切行，而不是一大堆读不懂的压缩代码里的某个位置。
 
@@ -195,7 +195,7 @@ esbuild 还支持通过命令行参数做[代码压缩（minification）](https:
 
 现在错误看得懂了：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/es3.png)
+![](/learn/fullstackopen/img/i-7-es3.webp)
 
 注意，source map 在开发和调试时非常宝贵，但公开的生产构建里你可能想去掉它。因为 source map 包含原始源代码，任何打开浏览器开发者工具的人都能读到你未压缩的应用逻辑。如果在意这一点，只要在生产构建命令中去掉 <i>--sourcemap</i> 参数即可。
 

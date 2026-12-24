@@ -1,0 +1,70 @@
+[
+ {
+  "id": "q-rehash-7",
+  "type": "choice",
+  "origin": "official",
+  "title": "扩容后去哪个桶",
+  "prompt": "链式地址表由 5 个桶扩到 7 个，哈希函数由 `x % 5` 改为 `x % 7`。原来同在 1 号桶的键 1、6、11，扩容后分别在几号桶？",
+  "options": [
+   "1、6、4",
+   "1、1、1",
+   "1、6、5",
+   "3、6、4"
+  ],
+  "answer": 0,
+  "explain": "1 % 7 = 1，6 % 7 = 6，11 % 7 = 4。所以必须重新计算每个键的位置，不能整桶复制。"
+ },
+ {
+  "id": "q-probe-path",
+  "type": "choice",
+  "origin": "official",
+  "title": "查找经过哪些下标",
+  "prompt": "5 个位置的开放寻址表，`h(x) = x % 5`，向右探测。依次插入 1、6、11 后查找 11，依次检查哪些下标？",
+  "options": [
+   "1、2、3",
+   "只检查 1",
+   "1、3",
+   "0、1、2"
+  ],
+  "answer": 0,
+  "explain": "三个键本位都是 1，依次放在 1、2、3。查找沿同样的探测顺序进行。"
+ },
+ {
+  "id": "q-anagram",
+  "type": "code",
+  "origin": "official",
+  "title": "字母组成是否相同",
+  "prompt": "输入两行小写字母字符串 `s` 和 `t`。如果重排 `s` 的字符能得到 `t`，输出 `true`，否则输出 `false`。请用字典计数，不要排序。\n\n样例输入：\n\n```\nlisten\nsilent\n```\n\n样例输出：\n\n```\ntrue\n```",
+  "lang": "python",
+  "starter": "def is_anagram(s, t):\n    count = {}\n    # s 中的字母加 1，t 中的字母减 1\n    return False\n\ns = input()\nt = input()\nprint(\"true\" if is_anagram(s, t) else \"false\")\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "listen\nsilent\n",
+    "stdout": "true\n"
+   },
+   {
+    "name": "长度不同",
+    "stdin": "ab\nabc\n",
+    "stdout": "false\n"
+   },
+   {
+    "name": "种类相同次数不同",
+    "stdin": "aabc\nabcc\n",
+    "stdout": "false\n"
+   },
+   {
+    "name": "单个字母",
+    "stdin": "z\nz\n",
+    "stdout": "true\n"
+   },
+   {
+    "name": "完全相同",
+    "stdin": "hello\nhello\n",
+    "stdout": "true\n"
+   }
+  ],
+  "hint": "`count[c] = count.get(c, 0) + 1`。",
+  "explain": "长度不同直接 `false`；否则用字典记录次数，一加一减后全为 0 才是 `true`。只比较出现过哪些字母会漏掉次数差别。"
+ }
+]

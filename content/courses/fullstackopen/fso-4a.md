@@ -556,7 +556,7 @@ const reverse = require('../utils/for_testing').reverse
 
 不出所料，所有测试都通过了：
 
-![npm test 的终端输出，所有测试通过](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/1new.png)
+![npm test 的终端输出，所有测试通过](/learn/fullstackopen/img/i-4-1new.webp)
 
 本课程遵循测试文件名以 <i>.test.js</i> 结尾的约定，因为 <i>node:test</i> 测试库会自动执行这样命名的测试文件。
 
@@ -572,7 +572,7 @@ test('reverse of react', () => {
 
 运行这个测试会得到如下错误消息：
 
-![终端输出显示 npm test 失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/2new.png)
+![终端输出显示 npm test 失败](/learn/fullstackopen/img/i-4-2new.webp)
 
 我们给 average 函数也添加几个测试。新建文件 <i>tests/average.test.js</i>，添加如下内容：
 
@@ -599,7 +599,7 @@ describe('average', () => {
 
 测试揭示出该函数在空数组上不能正确工作（这是因为在 JavaScript 中除以零的结果是 <i>NaN</i>）：
 
-![终端输出显示空数组测试失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/3new.png)
+![终端输出显示空数组测试失败](/learn/fullstackopen/img/i-4-3new.webp)
 
 修复这个函数很容易：
 
@@ -627,7 +627,7 @@ describe('average', () => {
 
 describe 块可以用来把测试按逻辑分组。测试输出中也会使用 describe 块的名称：
 
-![npm test 截图显示 describe 块](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/4new.png)
+![npm test 截图显示 describe 块](/learn/fullstackopen/img/i-4-4new.webp)
 
 我们后面会看到，当要为一组测试执行一些共同的准备（setup）或清理（teardown）操作时，<i>describe</i> 块是必需的。
 
@@ -680,7 +680,7 @@ test('dummy returns one', () => {
 
 为该函数编写恰当的测试。建议把测试放进 <i>describe</i> 块，让测试报告的输出分组清晰：
 
-![list_helper_test 的 npm test 通过](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/5.png)
+![list_helper_test 的 npm test 通过](/learn/fullstackopen/img/i-4-5.webp)
 
 可以像下面这样定义函数的测试输入：
 

@@ -3,8 +3,8 @@
 # Lv0.2. Introduction to Koopa IR
 
 > **Note:** This section will give you a rough understanding of what Koopa IR is. In subsequent chapters, we will combine it with the practical content to introduce in detail the features of the corresponding parts of Koopa IR.
-<br><br>
-For the specific definition of Koopa IR, please refer to [Koopa IR specification](https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa).
+>
+> For the specific definition of Koopa IR, please refer to [Koopa IR specification](https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa).
 
 ## What Is Koopa IR
 

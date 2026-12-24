@@ -40,7 +40,7 @@ const App = (props) => {
 
 We can also use React Developer Tools to see that this really happens:
 
-![browser showing dev react tools window](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/30.png)
+![browser showing dev react tools window](/learn/fullstackopen/img/i-2-30.webp)
 
 If we wanted to start with an empty list of notes, we would set the initial value as an empty array, and since the props would not be used, we could omit the <em>props</em> parameter from the function definition:
 
@@ -103,7 +103,7 @@ The event handler immediately calls the <em>event.preventDefault()</em> method, 
 
 The target of the event stored in _event.target_ is logged to the console:
 
-![button clicked with form object console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/6e.png)
+![button clicked with form object console](/learn/fullstackopen/img/i-2-6e.webp)
 
 The target in this case is the form that we have defined in our component.
 
@@ -148,7 +148,7 @@ const App = (props) => {
 
 The placeholder text stored as the initial value of the <em>newNote</em> state appears in the <i>input</i> element, but the input text can't be edited. The console displays a warning that gives us a clue as to what might be wrong:
 
-![provided value to prop without onchange console error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/7e.png)
+![provided value to prop without onchange console error](/learn/fullstackopen/img/i-2-7e.webp)
 
 Since we assigned a piece of the <i>App</i> component's state as the <i>value</i> attribute of the input element, the <i>App</i> component now [controls](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable) the behavior of the input element.
 
@@ -214,11 +214,11 @@ Note that we did not need to call the _event.preventDefault()_ method like we di
 
 You can follow along in the console to see how the event handler is called:
 
-![multiple console calls with typing text](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/8e.png)
+![multiple console calls with typing text](/learn/fullstackopen/img/i-2-8e.webp)
 
 You did remember to install [React devtools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi), right? Good. You can directly view how the state changes from the React Devtools tab:
 
-![state changes in react devtools shows typing too](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/9ea.png)
+![state changes in react devtools shows typing too](/learn/fullstackopen/img/i-2-9ea.webp)
 
 Now the <i>App</i> component's <em>newNote</em> state reflects the current value of the input, which means that we can complete the <em>addNote</em> function for creating new notes:
 
@@ -442,7 +442,7 @@ It's also important to put what we learned in the [debugging React applications]
 
 After finishing this exercise your application should look something like this:
 
-![screenshot of 2.6 finished](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/10e.png)
+![screenshot of 2.6 finished](/learn/fullstackopen/img/i-2-10e.webp)
 
 Note the use of the React developer tools extension in the picture above!
 
@@ -457,7 +457,7 @@ Prevent the user from being able to add names that already exist in the phoneboo
 
 Issue a warning with the [alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert) command when such an action is attempted:
 
-![browser alert: "user already exists in the phonebook"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/11e.png)
+![browser alert: "user already exists in the phonebook"](/learn/fullstackopen/img/i-2-11e.webp)
 
 **Hint:** when you are forming strings that contain values from variables, it is recommended to use a [template string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals):
 
@@ -493,13 +493,13 @@ Expand your application by allowing users to add phone numbers to the phone book
 
 At this point, the application could look something like this. The image also displays the application's state with the help of [React developer tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi):
 
-![2.8 sample screenshot](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/12e.png)
+![2.8 sample screenshot](/learn/fullstackopen/img/i-2-12e.webp)
 
 <h4>2.9*: The Phonebook Step 4</h4>
 
 Implement a search field that can be used to filter the list of people by name:
 
-![2.9 search field](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/13e.png)
+![2.9 search field](/learn/fullstackopen/img/i-2-13e.webp)
 
 You can implement the search field as an <i>input</i> element that is placed outside the HTML form. The filtering logic shown in the image is <i>case insensitive</i>, meaning that the search term <i>arto</i> also returns results that contain Arto with an uppercase A.
 

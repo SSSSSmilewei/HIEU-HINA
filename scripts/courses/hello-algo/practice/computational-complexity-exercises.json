@@ -1,0 +1,88 @@
+[
+ {
+  "id": "q-three-loops-order",
+  "type": "choice",
+  "origin": "official",
+  "title": "三段代码排序",
+  "prompt": "甲：`i` 从 0 到 `n-1` 做一层循环；乙：外层 `i` 从 0 到 `n-1`，内层 `j` 从 `i` 到 `n-1`；丙：`while (n > 1) n /= 2;`。按时间复杂度**从低到高**排列：",
+  "options": [
+   "丙、甲、乙",
+   "甲、丙、乙",
+   "丙、乙、甲",
+   "乙、甲、丙"
+  ],
+  "answer": 0,
+  "explain": "丙每次减半，是 $O(\\log n)$；甲是 $O(n)$；乙的总次数是 $n(n+1)/2$，仍为 $O(n^2)$。内层越来越短只影响系数，不会把平方阶变成线性。"
+ },
+ {
+  "id": "q-fib-loop",
+  "type": "code",
+  "origin": "official",
+  "title": "循环求斐波那契数",
+  "prompt": "斐波那契数列满足 $F(0)=0$、$F(1)=1$，当 $n\\ge2$ 时 $F(n)=F(n-1)+F(n-2)$。\n\n输入一个非负整数 `n`（`0 ≤ n ≤ 90`），用循环计算并输出 $F(n)$。\n\n样例输入：\n\n```\n10\n```\n\n样例输出：\n\n```\n55\n```",
+  "lang": "python",
+  "starter": "def fib(n):\n    # 只保留前两项，用循环向后推\n    return 0\n\nprint(fib(int(input())))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "10\n",
+    "stdout": "55\n"
+   },
+   {
+    "name": "n = 0",
+    "stdin": "0\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "n = 1",
+    "stdin": "1\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "n = 2",
+    "stdin": "2\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "较大的 n",
+    "stdin": "80\n",
+    "stdout": "23416728348467685\n"
+   }
+  ],
+  "hint": "两个变量可以同时赋值：`a, b = b, a + b`。",
+  "explain": "只需两个变量滚动更新，时间 $O(n)$、空间 $O(1)$。直接递归会反复计算同样的项，`n = 80` 时根本跑不完。常见错误是先覆盖了旧值再用它算下一项。"
+ },
+ {
+  "id": "q-reverse-inplace",
+  "type": "code",
+  "origin": "official",
+  "title": "原地反转数组",
+  "prompt": "第一行输入 `n`，第二行输入 `n` 个整数。请用两个下标从两端向中间交换的方法原地反转数组，输出反转后的元素（空格分隔）。\n\n样例输入：\n\n```\n5\n1 3 2 5 4\n```\n\n样例输出：\n\n```\n4 5 2 3 1\n```",
+  "lang": "python",
+  "starter": "def reverse(nums):\n    # 原地交换，不要另建一个数组\n    pass\n\nn = int(input())\nnums = list(map(int, input().split()))\nreverse(nums)\nprint(*nums)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "5\n1 3 2 5 4\n",
+    "stdout": "4 5 2 3 1\n"
+   },
+   {
+    "name": "偶数个",
+    "stdin": "4\n1 2 3 4\n",
+    "stdout": "4 3 2 1\n"
+   },
+   {
+    "name": "只有一个",
+    "stdin": "1\n7\n",
+    "stdout": "7\n"
+   },
+   {
+    "name": "含负数",
+    "stdin": "6\n-3 0 5 5 -1 9\n",
+    "stdout": "9 -1 5 5 0 -3\n"
+   }
+  ],
+  "hint": "循环条件是 `while i < j`。",
+  "explain": "`i` 从 0、`j` 从 `n-1` 出发，交换后向中间靠拢，当 `i >= j` 时停止，空间 $O(1)$。如果循环跑满整个数组，元素会被交换两次，结果和原来一样。"
+ }
+]

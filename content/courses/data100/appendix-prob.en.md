@@ -65,7 +65,7 @@ When events $A$ and $B$ are mutually exclusive, there are no outcomes that appea
 
 Unfortunately, when $A$ and $B$ are not mutually exclusive, the simple addition rule does not apply. Suppose we want to calculate the probability that in two coin flips, exactly one flip is heads or exactly one flip is tails.
 
-If $A$ is the event that exactly one heads appears, $P(A) = \frac{2}{4}$ since $A$ consists of the outcomes $\{ HT, TH \}$ and there are four outcomes total. If $B$ is the event that exactly one tails appears, $P(B) = \frac{2}{4}$ since $B$ consists of the outcomes $\{ HT, TH \}$. However, the event $A \cup B$ only contains two outcomes since the outcomes are the same in both $A$ and $B$: $P(A \cup B) = \frac{1}{2} $. Blindly applying the addition rule results in an incorrect conclusion. There are outcomes that appear in both $A$ and $B$; adding the number of outcomes in $A$ and $B$ counts them twice. In the image below, we illustrate the fact that the overlapping region of the Venn diagram gets shaded twice, once by $A$ and once by $B$.
+If $A$ is the event that exactly one heads appears, $P(A) = \frac{2}{4}$ since $A$ consists of the outcomes $\{ HT, TH \}$ and there are four outcomes total. If $B$ is the event that exactly one tails appears, $P(B) = \frac{2}{4}$ since $B$ consists of the outcomes $\{ HT, TH \}$. However, the event $A \cup B$ only contains two outcomes since the outcomes are the same in both $A$ and $B$: $P(A \cup B) = \frac{1}{2}$. Blindly applying the addition rule results in an incorrect conclusion. There are outcomes that appear in both $A$ and $B$; adding the number of outcomes in $A$ and $B$ counts them twice. In the image below, we illustrate the fact that the overlapping region of the Venn diagram gets shaded twice, once by $A$ and once by $B$.
 
 ![AB_overlap](http://prob140.org/textbook/_images/01_Bounding_the_Chance_of_a_Union_4_0.png)
 
@@ -101,9 +101,9 @@ $$
 
 We can also calculate this probability by noticing that this event can be broken down into two events that happen in sequence, the event of drawing $Y$ as the first student, then the event of drawing $X$ after drawing $Y$.
 
-The probability of drawing $Y$ as the first student is $ \frac{1}{3} $ since there are three outcomes in the outcome space ($X$, $Y$, and $Z$) and our event only contains one.
+The probability of drawing $Y$ as the first student is $\frac{1}{3}$ since there are three outcomes in the outcome space ($X$, $Y$, and $Z$) and our event only contains one.
 
-After drawing $Y$, the outcome space of the second event only contains $ \{ X, Z \} $. Thus, the probability of drawing $X$ as the second student is $ \frac{1}{2} $. This probability is called the *conditional probability* of drawing $X$ second given that $Y$ was drawn first. We use the notation $P(B | A)$ to describe the conditional probability of an event $B$ occurring given event $A$ occurs.
+After drawing $Y$, the outcome space of the second event only contains $\{ X, Z \}$. Thus, the probability of drawing $X$ as the second student is $\frac{1}{2}$. This probability is called the *conditional probability* of drawing $X$ second given that $Y$ was drawn first. We use the notation $P(B | A)$ to describe the conditional probability of an event $B$ occurring given event $A$ occurs.
 
 Now, observe that:
 

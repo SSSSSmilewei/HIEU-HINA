@@ -23,7 +23,7 @@ React 提供 18 个不同的[内置 hook](https://react.dev/reference/react/hook
 
 有一个现成的 [ESlint 插件](https://www.npmjs.com/package/eslint-plugin-react-hooks)可以用来检查应用是否正确使用了 hook：
 
-![vscode 错误提示：useState 被条件性调用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/60ea.png)
+![vscode 错误提示：useState 被条件性调用](/learn/fullstackopen/img/i-7-60ea.webp)
 
 除了我们用过的 hook，React 还提供了几个值得了解的内置 hook。本节看其中两个与性能优化有关的 <i>useMemo</i> 和 <i>useCallback</i>。之后转向自定义 hook，它能把任意组合的 hook 打包成你自己的可复用函数。
 
@@ -201,7 +201,7 @@ const App = () => {
 
 在 <i>React.memo</i> 看来 prop 变了，所以即使列表本身没变，<i>NoteList</i> 也会重新渲染：
 
-![许多次重新渲染……](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/h1.png)
+![许多次重新渲染……](/learn/fullstackopen/img/i-7-h1.webp)
 
 用 <i>useCallback</i> 可以解决，只要依赖不变，它就在多次渲染之间返回同一个函数对象：
 
@@ -647,13 +647,13 @@ const App = () => {
 
 给表单添加一个清空所有输入字段的按钮：
 
-![浏览器中的名言应用，带有 reset 按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/e2.png)
+![浏览器中的名言应用，带有 reset 按钮](/learn/fullstackopen/img/i-7-e2.webp)
 
 扩展 <i>useField</i> hook，让它提供一个用于清空字段值的 <i>reset</i> 函数。
 
 根据你的实现方式，控制台里可能出现下面的警告：
 
-![开发者工具控制台警告 reset prop 的值无效](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/62ea.png)
+![开发者工具控制台警告 reset prop 的值无效](/learn/fullstackopen/img/i-7-62ea.webp)
 
 下一个练习会回到这个警告。
 
@@ -661,7 +661,7 @@ const App = () => {
 
 如果你的实现没有让控制台出现警告，这个练习就已经完成了。
 
-如果控制台里看到 <i>Invalid value for prop \`reset\` on \<input\> tag</i> 警告，请做必要的修改消除它。
+如果控制台里看到 `Invalid value for prop reset on <input> tag` 警告，请做必要的修改消除它。
 
 出现这个警告的原因是：改动应用之后，下面这个表达式：
 

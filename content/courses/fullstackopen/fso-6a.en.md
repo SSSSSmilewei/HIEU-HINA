@@ -8,11 +8,11 @@ Facebook developed the [Flux](https://facebookarchive.github.io/flux/docs/in-dep
 
 When an action changes the store's state, the views are re-rendered:
 
-![Action -> Dispatcher -> Store -> View](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux1.png)
+![Action -> Dispatcher -> Store -> View](/learn/fullstackopen/img/i-6-flux1.webp)
 
 If the use of the application (e.g., pressing a button) causes a need to change the state, the change is made through an action. This in turn causes the view to be re-rendered:
 
-![Action -> Dispatcher -> Store -> View -> Action -> Dispatcher -> View](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux2.png)
+![Action -> Dispatcher -> Store -> View -> Action -> Dispatcher -> View](/learn/fullstackopen/img/i-6-flux2.webp)
 
 Flux thus provides a standard way for how and where the application state is kept and for making changes to it.
 
@@ -22,13 +22,13 @@ Flux thus provides a standard way for how and where the application state is kep
 
 The most interesting, and without a doubt the most popular of the new arrivals is [Zustand](https://zustand.docs.pmnd.rs/), and it is also our choice for a state management solution. Zustand appears to have already caught up with Redux in popularity:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/redux-vs-rest.png)
+![](/learn/fullstackopen/img/i-6-redux-vs-rest.webp)
 
 ### Zustand
 
 Let's get familiar with Zustand by once again implementing a counter application:
 
-![Rendered integer and three buttons: plus, minus and zero](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/1.png)
+![Rendered integer and three buttons: plus, minus and zero](/learn/fullstackopen/img/i-6-1.webp)
 
 Create a new Vite application and install <i>Zustand</i>:
 
@@ -487,7 +487,7 @@ Implement the full original functionality of the application in the directory un
 
 Your application's appearance and functionality should be the same as in Part 1:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/16e.png)
+![](/learn/fullstackopen/img/i-1-16e.webp)
 
 #### Bonus: Unicafe tests
 
@@ -520,7 +520,7 @@ on:
 
 Push your code to GitHub and make sure the tests pass:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/tests1.png)
+![](/learn/fullstackopen/img/i-6-tests1.webp)
 
 </div>
 
@@ -856,6 +856,6 @@ Ensure that the anecdotes are kept in descending order by number of votes.
 
 When completing the previous exercises, the application should look like this:
 
-![The application renders anecdotes. Each anecdote also shows the number of votes it has received and a vote button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u2.png)
+![The application renders anecdotes. Each anecdote also shows the number of votes it has received and a vote button](/learn/fullstackopen/img/i-6-u2.webp)
 
 </div>

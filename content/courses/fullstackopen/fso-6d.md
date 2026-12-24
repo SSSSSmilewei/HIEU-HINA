@@ -15,12 +15,12 @@ store 中的状态不直接修改，而是通过各种 <i>action</i> 来修改�
 
 当某个 action 改变了 store 的状态，视图就会重新渲染：
 
-![示意图 action->dispatcher->store->view](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux1.png)
+![示意图 action->dispatcher->store->view](/learn/fullstackopen/img/i-6-flux1.webp)
 
 如果应用上的某个操作（例如按下按钮）需要改变状态，就用一个 action 来完成修改。
 这又会使视图重新渲染：
 
-![与上图相同的示意图，但 action 形成回路](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/flux2.png)
+![与上图相同的示意图，但 action 形成回路](/learn/fullstackopen/img/i-6-flux2.webp)
 
 Flux 为应用状态放在哪里、怎样放以及如何修改提供了一套标准做法。
 
@@ -30,9 +30,9 @@ Facebook 有自己的 Flux 实现，但我们将使用 [Redux](https://redux.js.
 
 我们再实现一次计数器应用，借此认识 Redux：
 
-![浏览器中的计数器应用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/1.png)
+![浏览器中的计数器应用](/learn/fullstackopen/img/i-6-1.webp)
 
-创建一个新的 Vite 应用，并用下面的命令安装 </i>redux</i>：
+创建一个新的 Vite 应用，并用下面的命令安装 <i>redux</i>：
 
 ```bash
 npm install redux
@@ -255,7 +255,7 @@ store 中的状态改变时，React 无法自动重新渲染应用。因此我�
 
 细心的读者会发现函数名 createStore 上面划了一条线。把鼠标移到名字上会出现一段说明：
 
-![vscode 错误提示：createStore 已弃用，请改用 configureStore](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/30new.png)
+![vscode 错误提示：createStore 已弃用，请改用 configureStore](/learn/fullstackopen/img/i-6-30new.webp)
 
 完整的说明如下：
 
@@ -498,7 +498,7 @@ describe('noteReducer', () => {
 
 <i>deepFreeze(state)</i> 命令保证 reducer 不会改变作为参数传给它的 store 状态。如果 reducer 用 _push_ 命令操作状态，测试就会失败：
 
-![终端显示测试失败，错误提示不应使用 array.push](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/2.png)
+![终端显示测试失败，错误提示不应使用 array.push](/learn/fullstackopen/img/i-6-2.webp)
 
 现在为 <i>TOGGLE\_IMPORTANCE</i> action 写一个测试：
 
@@ -765,7 +765,7 @@ describe('unicafe reducer', () => {
 
 应用外观可以很朴素，只需要按钮和每种评价的数量：
 
-![浏览器中显示 good、bad、ok 按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/50new.png)
+![浏览器中显示 good、bad、ok 按钮](/learn/fullstackopen/img/i-6-50new.webp)
 
 </div>
 
@@ -1263,7 +1263,7 @@ npm run dev
 
 完成这些练习后，应用应当如下所示：
 
-![浏览器中显示名言和投票按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/3.png)
+![浏览器中显示名言和投票按钮](/learn/fullstackopen/img/i-6-3.webp)
 
 #### 6.3：名言应用，第 1 步
 
@@ -1345,7 +1345,7 @@ export default noteReducer
 
 我们来实现对展示给用户的笔记进行过滤。过滤器的界面用[单选按钮](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio)实现：
 
-![浏览器中显示 important 等单选按钮和列表](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/01f.png)
+![浏览器中显示 important 等单选按钮和列表](/learn/fullstackopen/img/i-6-01f.webp)
 
 先从一个非常简单直接的实现开始：
 
@@ -1475,7 +1475,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 借助 console.log 语句，store 的状态会打印到控制台：
 
-![开发者工具控制台显示笔记数组数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/4e.png)
+![开发者工具控制台显示笔记数组数据](/learn/fullstackopen/img/i-6-4e.webp)
 
 从输出可以看到，store 的结构正是我们想要的！
 
@@ -1519,7 +1519,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 像这样模拟创建笔记和改变过滤器状态，store 每次变化后，其状态都会打印到控制台：
 
-![开发者工具控制台输出，显示 notes、filter 和新笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/5e.png)
+![开发者工具控制台输出，显示 notes、filter 和新笔记](/learn/fullstackopen/img/i-6-5e.webp)
 
 这里应当注意一个虽小但重要的细节。如果我们<i>在两个 reducer 的开头</i>都加上一条 console log 语句：
 
@@ -1532,7 +1532,7 @@ const filterReducer = (state = 'ALL', action) => {
 
 从控制台输出看，可能会觉得每个 action 都重复了一遍：
 
-![开发者工具控制台输出，显示笔记 reducer 和过滤器 reducer 中 action 重复出现](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/6.png)
+![开发者工具控制台输出，显示笔记 reducer 和过滤器 reducer 中 action 重复出现](/learn/fullstackopen/img/i-6-6.webp)
 
 代码里有 bug 吗？没有。组合 reducer 的工作方式是：每个 <i>action</i> 都会在组合 reducer 的<i>每一</i>部分中处理，换句话说，每个 reducer 都「监听」所有派发的 action，如果被要求对某个 action 做出响应就做。通常某个 action 只有一个 reducer 关心，但也有多个 reducer 根据同一个 action 修改各自那部分状态的情况。
 
@@ -1567,7 +1567,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 接下来修一个 bug：代码以为应用的 store 是一个笔记数组，由此引发了下面的错误：
 
-![浏览器报错 TypeError: notes.map is not a function](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/7v.png)
+![浏览器报错 TypeError: notes.map is not a function](/learn/fullstackopen/img/i-6-7v.webp)
 
 很好修。笔记在 store 的 <i>notes</i> 字段里，只需稍微改一下选择器函数：
 
@@ -1723,7 +1723,7 @@ const notes = useSelector(({ filter, notes }) => {
 
 实现对展示给用户的名言进行过滤。
 
-![浏览器中显示名言过滤功能](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/9ea.png)
+![浏览器中显示名言过滤功能](/learn/fullstackopen/img/i-6-9ea.webp)
 
 把过滤器的状态存入 redux store。建议创建新的 reducer 和 action 创建函数，并用 <i>combineReducers</i> 函数为 store 创建组合 reducer。
 
@@ -2030,7 +2030,7 @@ const noteSlice = createSlice({
 
 现在点击笔记名称改变它的重要性时，控制台打印出下面的内容：
 
-![开发者工具控制台显示 Handler、Target 为 null 而 IsRevoked 为 true](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/40new.png)
+![开发者工具控制台显示 Handler、Target 为 null 而 IsRevoked 为 true](/learn/fullstackopen/img/i-6-40new.webp)
 
 输出很有意思，但用处不大。这和前面提到的 Immer 库有关，Redux Toolkit 在内部用它保存 store 的状态。
 
@@ -2048,7 +2048,7 @@ console.log(current(state))
 
 控制台输出现在可读了：
 
-![开发者工具显示包含 2 条笔记的数组](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/41new.png)
+![开发者工具显示包含 2 条笔记的数组](/learn/fullstackopen/img/i-6-41new.webp)
 
 ### Redux DevTools
 
@@ -2056,15 +2056,15 @@ console.log(current(state))
 
 扩展装好后，点击浏览器开发者工具中的 <i>Redux</i> 标签页，应当就会打开 Redux DevTools：
 
-![浏览器开发者工具中的 redux 扩展](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/42new.png)
+![浏览器开发者工具中的 redux 扩展](/learn/fullstackopen/img/i-6-42new.webp)
 
 点击某个 action，可以查看派发它是如何改变状态的：
 
-![开发者工具中查看 redux 的状态树](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/43new.png)
+![开发者工具中查看 redux 的状态树](/learn/fullstackopen/img/i-6-43new.webp)
 
 也可以用开发工具向 store 派发 action：
 
-![开发者工具中派发带 payload 的 createNote](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/44new.png)
+![开发者工具中派发带 payload 的 createNote](/learn/fullstackopen/img/i-6-44new.webp)
 
 <div class="tasks">
 
@@ -2115,7 +2115,7 @@ export default Notification
 
 扩展应用：用户给名言投票或创建新名言时，用 <i>Notification</i> 组件显示一条持续五秒的消息：
 
-![浏览器显示投票后的消息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/8eb.png)
+![浏览器显示投票后的消息](/learn/fullstackopen/img/i-6-8eb.webp)
 
 建议为设置和移除通知分别创建 [action 创建函数](https://redux-toolkit.js.org/api/createSlice#reducers)。
 

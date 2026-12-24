@@ -127,7 +127,7 @@ dist
 
 部署需要你刚才创建的授权令牌。把它的值传给 GitHub Actions 的正确方式是使用 _Repository secrets_（仓库密钥）：
 
-![仓库密钥](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/10f.png)
+![仓库密钥](/learn/fullstackopen/img/i-11-10f.webp)
 
 现在工作流可以像下面这样读取令牌的值：
 
@@ -137,7 +137,7 @@ ${{secrets.FLY_API_TOKEN}}
 
 如果一切顺利，工作流日志应该大致如下：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/fly-good.png)
+![](/learn/fullstackopen/img/i-11-fly-good.webp)
 
 **记住**，摆弄生产部署时，随时盯着服务器日志里发生了什么永远是必要的，所以要尽早用、经常用 <code>flyctl logs</code>。不，要一直用！
 
@@ -210,7 +210,7 @@ app.get('/health', (req, res) => {
 
 确保当某次部署弄坏了应用时，GitHub Actions 能发现：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/fly-fail.png)
+![](/learn/fullstackopen/img/i-11-fly-fail.webp)
 
 例如可以这样模拟：
 
@@ -234,7 +234,7 @@ app.get('/health', (req, res) => {
 
 在 [Render](https://render.com/) 上配置你的应用。这次配置不像[第 3 部分](https://fullstackopen.com/en/part3/deploying_app_to_internet#application-to-the-internet)那样直接。你得仔细想想下面这些设置项该填什么：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render1.png)
+![](/learn/fullstackopen/img/i-11-render1.webp)
 
 如果构建或启动命令里需要运行多条命令，可以为此写一个简单的 shell 脚本。
 
@@ -259,7 +259,7 @@ Build script
 
 你还需要打开 <i>Advanced settings</i>（高级设置）并关闭自动部署，因为我们想在 GitHub Actions 中控制部署：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render2.png)
+![](/learn/fullstackopen/img/i-11-render2.webp)
 
 现在确保应用能跑起来。使用 <i>Manual deploy</i>（手动部署）。
 
@@ -297,7 +297,7 @@ https://dashboard.render.com/web/srv-randomcharachtershere
 
 部署需要一些时间。在 Render 控制面板的 events 标签页可以看到新部署何时就绪：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render3.png)
+![](/learn/fullstackopen/img/i-11-render3.webp)
 
 #### 11.12 健康检查
 

@@ -16,7 +16,7 @@
 
 控制台长这样：
 
-![浏览器中打开开发者工具的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/1e.png)
+![浏览器中打开开发者工具的截图](/learn/fullstackopen/img/i-0-1e.webp)
 
 确认打开了 <i>Network</i> 标签页，并像图中那样勾选 <i>Disable cache</i> 选项。<i>Preserve log</i> 也很有用（页面重新加载时，它会保留应用打印的日志），还有 "Hide extension URLs"（隐藏浏览器中已安装扩展发出的请求，上图里没有显示）。
 
@@ -31,37 +31,37 @@
 - 浏览器从服务器获取了页面 <i>studies.cs.helsinki.fi/exampleapp</i> 的内容
 - 并且下载了图片 <i>kuva.png</i>
 
-![开发者控制台中显示这两个事件的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/2e.png)
+![开发者控制台中显示这两个事件的截图](/learn/fullstackopen/img/i-0-2e.webp)
 
 屏幕较小时，可能需要把控制台窗口拉宽才能看到它们。
 
 点击第一个事件，可以看到更详细的信息：
 
-![单个事件的详细视图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/3e.png)
+![单个事件的详细视图](/learn/fullstackopen/img/i-0-3e.webp)
 
 上面的 <i>General</i> 部分显示，浏览器用 [GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) 方法请求了地址 <i><https://studies.cs.helsinki.fi/exampleapp></i>（不过截图之后地址略有变化），并且请求成功了，因为服务器响应的[状态码（Status code）](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)是 200。
 
 请求和服务器响应都带有若干[标头（header）](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)：
 
-![响应标头的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/4e.png)
+![响应标头的截图](/learn/fullstackopen/img/i-0-4e.webp)
 
 上方的 <i>Response headers</i> 告诉我们响应的字节数、响应的确切时间等信息。一个重要的标头 [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) 告诉我们，响应是一个 [utf-8](https://en.wikipedia.org/wiki/UTF-8) 格式的文本文件，内容用 HTML 编排。这样浏览器就知道响应是一个普通的 [HTML](https://en.wikipedia.org/wiki/HTML) 页面，要「像网页一样」把它渲染到浏览器里。
 
 <i>Response</i> 标签页显示响应数据，就是一个普通的 HTML 页面。<i>body</i> 部分决定了渲染到屏幕上的页面结构：
 
-![响应标签页的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/5e.png)
+![响应标签页的截图](/learn/fullstackopen/img/i-0-5e.webp)
 
 页面包含一个 [div](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div) 元素，里面又有一个标题、一个指向 <i>notes</i> 页面的链接和一个 [img](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img) 标签，并显示已创建的笔记数量。
 
 由于有 img 标签，浏览器又发出了第二个 <i>HTTP 请求</i>，从服务器获取图片 <i>kuva.png</i>。请求的详情如下：
 
-![第二个事件的详细视图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/6e.png)
+![第二个事件的详细视图](/learn/fullstackopen/img/i-0-6e.webp)
 
 这个请求发往地址 <https://studies.cs.helsinki.fi/exampleapp/kuva.png>，类型是 HTTP GET。响应标头告诉我们，响应大小是 89350 字节，它的 [Content-type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) 是 <i>image/png</i>，也就是一张 png 图片。浏览器据此把图片正确地渲染到屏幕上。
 
 在浏览器中打开页面 <https://studies.cs.helsinki.fi/exampleapp> 引发的一连串事件，可以画成下面这张[时序图](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/)：
 
-![上述流程的时序图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/7m.png)
+![上述流程的时序图](/learn/fullstackopen/img/i-0-7m.webp)
 
 时序图把浏览器和服务器随时间通信的过程画了出来。图中时间从上往下流动，所以图从浏览器向服务器发出的第一个请求开始，接着是响应。
 
@@ -118,11 +118,11 @@ HTML 页面的内容保存为一个模板字符串（template string），也就
 让开发者控制台保持打开。点击 🚫 符号，或在控制台输入 clear()，清空控制台。
 现在访问 [notes](https://studies.cs.helsinki.fi/exampleapp/notes) 页面，浏览器会发出 4 个 HTTP 请求：
 
-![开发者控制台中可以看到 4 个请求的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/8e.png)
+![开发者控制台中可以看到 4 个请求的截图](/learn/fullstackopen/img/i-0-8e.webp)
 
 这些请求的类型<i>各不相同</i>。第一个请求的类型是 <i>document</i>。它是页面的 HTML 代码，内容如下：
 
-![第一个请求的详细视图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/9e.png)
+![第一个请求的详细视图](/learn/fullstackopen/img/i-0-9e.webp)
 
 把浏览器上显示的页面和服务器返回的 HTML 代码对比一下就会发现，代码里并没有笔记列表。
 HTML 的 [head](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/head) 部分包含一个 [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script) 标签，它让浏览器去获取一个叫 <i>main.js</i> 的 JavaScript 文件。
@@ -172,11 +172,11 @@ xhttp.send()
 
 我们可以直接在浏览器里访问地址 <https://studies.cs.helsinki.fi/exampleapp/data.json> 试试：
 
-![原始 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/10e.png)
+![原始 JSON 数据](/learn/fullstackopen/img/i-0-10e.webp)
 
 在这里可以看到 [JSON](https://en.wikipedia.org/wiki/JSON)「原始数据」形式的笔记。基于 Chromium 的浏览器默认不太擅长显示 JSON 数据，可以用插件来处理格式。比如在 Chrome 上安装 [JSONView](https://chromewebstore.google.com/detail/gmegofmjomhknnokphhckolhcffdaihd)，然后重新加载页面，数据就排版得很漂亮了：
 
-![格式化后的 JSON 输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/11e.png)
+![格式化后的 JSON 输出](/learn/fullstackopen/img/i-0-11e.webp)
 
 也就是说，上面笔记页面的 JavaScript 代码下载包含笔记的 JSON 数据，再用笔记内容组成一个项目符号列表：
 
@@ -219,11 +219,11 @@ data.forEach(function(note) {
 
 现在打开开发者控制台的 <i>Console</i> 标签页：
 
-![开发者控制台中 console 标签页的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/12e.png)
+![开发者控制台中 console 标签页的截图](/learn/fullstackopen/img/i-0-12e.webp)
 
 点击行首的小三角，可以展开控制台上的文本。
 
-![其中一条原先折叠的记录展开后的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/13e.png)
+![其中一条原先折叠的记录展开后的截图](/learn/fullstackopen/img/i-0-13e.webp)
 
 控制台上的这些输出来自代码里的 <em>console.log</em> 命令：
 
@@ -293,7 +293,7 @@ html
 
 在控制台的 <i>Elements</i> 标签页上也能看到同样的树状结构。
 
-![开发者控制台 Elements 标签页的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/14e.png)
+![开发者控制台 Elements 标签页的截图](/learn/fullstackopen/img/i-0-14e.webp)
 
 浏览器的工作方式就建立在把 HTML 元素表示成一棵树的思路上。
 
@@ -324,7 +324,7 @@ document.getElementById('notes').appendChild(ul)
 
 HTML 文档 DOM 树最顶端的节点叫 <em>document</em> 对象。我们可以用 DOM API 对网页做各种操作。在 Console 标签页里输入 <em>document</em>，就可以访问 <em>document</em> 对象：
 
-![开发者工具 console 标签页中的 document](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/15e.png)
+![开发者工具 console 标签页中的 document](/learn/fullstackopen/img/i-0-15e.webp)
 
 我们来从控制台给页面添加一条新笔记。
 
@@ -347,7 +347,7 @@ newElement.textContent = 'Page manipulation from console is easy'
 list.appendChild(newElement)
 ```
 
-![页面截图，新笔记已添加到列表中](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/16e.png)
+![页面截图，新笔记已添加到列表中](/learn/fullstackopen/img/i-0-16e.webp)
 
 虽然浏览器上的页面更新了，但改动并不会保留。重新加载页面后，新笔记就会消失，因为改动没有推送到服务器。浏览器获取的 JavaScript 代码总是根据地址 <https://studies.cs.helsinki.fi/exampleapp/data.json> 返回的 JSON 数据来创建笔记列表。
 
@@ -378,7 +378,7 @@ Notes 页面 HTML 代码的 <i>head</i> 元素里有一个 [link](https://develo
 
 可以在控制台的 <i>Elements</i> 标签页里查看 CSS 属性：
 
-![开发者控制台 Elements 标签页的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/17e.png)
+![开发者控制台 Elements 标签页的截图](/learn/fullstackopen/img/i-0-17e.webp)
 
 最外层的 <i>div</i> 元素带有类 <i>container</i>。包含笔记列表的 <i>ul</i> 元素带有类 <i>notes</i>。
 
@@ -390,7 +390,7 @@ CSS 规则规定，带 <i>container</i> 类的元素要用 1 像素宽的[边框
 
 控制台的 <i>Elements</i> 标签页可以用来修改元素的样式。
 
-![开发者工具 elements 标签页显示应用于 container 类的 CSS 规则](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/18e.png)
+![开发者工具 elements 标签页显示应用于 container 类的 CSS 规则](/learn/fullstackopen/img/i-0-18e.webp)
 
 在控制台上做的修改不会保留。如果想让改动永久生效，必须把它保存到服务器上的 CSS 样式表里。
 
@@ -398,7 +398,7 @@ CSS 规则规定，带 <i>container</i> 类的元素要用 1 像素宽的[边框
 
 我们回顾一下在浏览器中打开页面 <https://studies.cs.helsinki.fi/exampleapp/notes> 时发生了什么。
 
-![浏览器与服务器交互的时序图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/19m.png)
+![浏览器与服务器交互的时序图](/learn/fullstackopen/img/i-0-19m.webp)
 
 - 浏览器用 HTTP GET 请求从服务器获取定义页面内容和结构的 HTML 代码。
 - HTML 代码里的链接让浏览器还要获取 CSS 样式表 <i>main.css</i>……
@@ -412,16 +412,16 @@ CSS 规则规定，带 <i>container</i> 类的元素要用 1 像素宽的[边框
 
 Notes 页面包含一个[表单元素（form）](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Your_first_HTML_form)。
 
-![网页和开发者工具中高亮显示的 form 元素](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/20e.png)
+![网页和开发者工具中高亮显示的 form 元素](/learn/fullstackopen/img/i-0-20e.webp)
 
 点击表单上的按钮时，浏览器会把用户输入发送给服务器。打开 <i>Network</i> 标签页，看看提交表单是什么样子：
 
-![Network 标签页截图，显示提交表单产生的事件](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/21e.png)
+![Network 标签页截图，显示提交表单产生的事件](/learn/fullstackopen/img/i-0-21e.webp)
 
 出人意料的是，提交表单竟然引发了整整<i>五个</i> HTTP 请求。
 第一个是表单提交事件。我们放大看看：
 
-![第一个请求的详细视图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/22e.png)
+![第一个请求的详细视图](/learn/fullstackopen/img/i-0-22e.webp)
 
 它是一个发往服务器地址 <i>new\_note</i> 的 [HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST) 请求。服务器以 HTTP 状态码 302 响应。这是一个 [URL 重定向](https://en.wikipedia.org/wiki/URL\_redirection)，服务器借此要求浏览器向响应标头 <i>Location</i> 中指定的地址（即 <i>notes</i>）发出一个新的 HTTP GET 请求。
 
@@ -429,11 +429,11 @@ Notes 页面包含一个[表单元素（form）](https://developer.mozilla.org/e
 
 Network 标签页还会显示随表单提交的数据。先选中请求名称，再查看 Payload 标签页，就能看到数据：
 
-![开发者工具中的表单数据下拉项](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/23g.png)
+![开发者工具中的表单数据下拉项](/learn/fullstackopen/img/i-0-23g.webp)
 
 Form 标签有 <i>action</i> 和 <i>method</i> 两个属性，规定提交表单时向地址 <i>new\_note</i> 发送 HTTP POST 请求。
 
-![高亮显示 action 和 method](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/24e.png)
+![高亮显示 action 和 method](/learn/fullstackopen/img/i-0-24e.webp)
 
 服务器上处理这个 POST 请求的代码相当简单（注意：这段代码在服务器上，不在浏览器获取的 JavaScript 代码里）：
 
@@ -495,13 +495,13 @@ Notes 页面把一部分职责交给了浏览器，也就是为已有笔记生�
 乍一看，它和前一个应用一模一样。
 HTML 代码几乎相同，但 JavaScript 文件不同（<i>spa.js</i>），form 标签的定义方式也有一点小改动：
 
-![缺少 action 和 method 的表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/25e.png)
+![缺少 action 和 method 的表单](/learn/fullstackopen/img/i-0-25e.webp)
 
 这个表单没有 <i>action</i> 或 <i>method</i> 属性来规定把输入数据发到哪里、怎么发。
 
 打开 <i>Network</i> 标签页并清空。现在创建一条新笔记，你会发现浏览器只向服务器发了一个请求。
 
-![Network 标签页显示发往 new_note_spa 的一个 POST 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/26e.png)
+![Network 标签页显示发往 new_note_spa 的一个 POST 请求](/learn/fullstackopen/img/i-0-26e.webp)
 
 发往地址 <i>new\_note\_spa</i> 的 POST 请求以 JSON 数据的形式携带新笔记，其中包含笔记内容（<i>content</i>）和时间戳（<i>date</i>）：
 
@@ -514,7 +514,7 @@ HTML 代码几乎相同，但 JavaScript 文件不同（<i>spa.js</i>），form 
 
 请求的 <i>Content-Type</i> 标头告诉服务器，附带的数据是 JSON 格式。
 
-![高亮显示值为 application/json 的 Content-type 标头](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/27e.png)
+![高亮显示值为 application/json 的 Content-type 标头](/learn/fullstackopen/img/i-0-27e.webp)
 
 没有这个标头，服务器就不知道该怎样正确解析数据。
 

@@ -18,7 +18,7 @@ E2E 测试还可能[不稳定（flaky）](https://hackernoon.com/flaky-tests-a-w
 
 从 [npmtrends.com](https://npmtrends.com/cypress-vs-playwright) 的统计可以看到，Playwright 的下载量在 2024 年超过了 Cypress，热度还在持续上升：
 
-![npm trends 上 cypress 与 playwright 的对比](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/pwc.png)
+![npm trends 上 cypress 与 playwright 的对比](/learn/fullstackopen/img/i-5-pwc.webp)
 
 本课程多年来一直使用 Cypress。现在我们选择 Playwright。
 
@@ -36,7 +36,7 @@ npm init playwright@latest
 
 安装脚本会问几个问题，按如下方式回答：
 
-![回答依次为 javascript、tests、false、true](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play0.png)
+![回答依次为 javascript、tests、false、true](/learn/fullstackopen/img/i-5-play0.webp)
 
 注意，安装 Playwright 时，你的操作系统可能不支持它提供的全部浏览器，你可能会看到如下错误信息：
 
@@ -198,11 +198,11 @@ test('front page can be opened', async ({ page }) => {
 
 测试失败了，因为测试里写了一个旧的年份。Playwright 在浏览器中打开测试报告，可以清楚看到它实际上用三种不同的浏览器执行了测试：Chrome、Firefox 和 Webkit（即 Safari 使用的浏览器引擎）：
 
-![测试报告显示测试在三种浏览器上都失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play2.png)
+![测试报告显示测试在三种浏览器上都失败](/learn/fullstackopen/img/i-5-play2.webp)
 
 点击某个浏览器的报告，可以看到更详细的错误信息：
 
-![测试错误信息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play3a.png)
+![测试错误信息](/learn/fullstackopen/img/i-5-play3a.webp)
 
 从大局看，用三种常用浏览器引擎都测一遍当然很好，但这样很慢，开发测试时最好主要只用一种浏览器跑。可以用命令行参数指定要使用的浏览器引擎：
 
@@ -270,11 +270,11 @@ npm test -- --ui
 
 现在可以看到测试找到了按钮
 
-![测试笔记应用时 playwright UI 渲染出应用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play4.png)
+![测试笔记应用时 playwright UI 渲染出应用](/learn/fullstackopen/img/i-5-play4.webp)
 
 点击之后表单出现
 
-![playwright UI 渲染出笔记应用的登录表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play5.png)
+![playwright UI 渲染出笔记应用的登录表单](/learn/fullstackopen/img/i-5-play5.webp)
 
 表单打开后，测试应当找到文本框，并在里面输入用户名和密码。先尝试用 [page.getByRole](https://playwright.dev/docs/api/class-page#page-get-by-role) 方法：
 
@@ -1107,7 +1107,7 @@ npm test -- -g'one of those can be made nonimportant' --debug
 
 Playwright-inspector 一步步展示测试的进展。顶部的箭头加圆点按钮让测试前进一步。定位器找到的元素以及与浏览器的交互会在浏览器中直观显示：
 
-![playwright inspector 在应用中高亮所选定位器找到的元素](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play6a.png)
+![playwright inspector 在应用中高亮所选定位器找到的元素](/learn/fullstackopen/img/i-5-play6a.webp)
 
 默认情况下，调试会逐条命令地单步执行测试。如果测试很复杂，一步步走到关心的位置可能相当费劲。可以用命令 _await page.pause()_ 避免：
 
@@ -1146,7 +1146,7 @@ describe('Note app', () => {
 
 现在运行测试并跳到 _page.pause()_ 命令，会发现一个有趣的事实：
 
-![playwright inspector 显示 page.pause 处应用的状态](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play6b.png)
+![playwright inspector 显示 page.pause 处应用的状态](/learn/fullstackopen/img/i-5-play6b.webp)
 
 浏览器似乎<i>没有渲染</i>出 _beforeEach_ 块中创建的全部笔记。问题出在哪里？
 
@@ -1187,7 +1187,7 @@ Trace 看起来和以 UI 模式运行测试几乎一样。
 
 UI 模式和 Trace Viewer 还提供辅助查找定位器的功能。按下方栏左侧的双圆圈，再点击想要的界面元素，Playwright 就会显示该元素的定位器：
 
-![playwright 的 trace viewer，红色箭头指向定位器辅助查找按钮和用它选中的元素，并显示该元素的建议定位器](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play8.png)
+![playwright 的 trace viewer，红色箭头指向定位器辅助查找按钮和用它选中的元素，并显示该元素的建议定位器](/learn/fullstackopen/img/i-5-play8.webp)
 
 对第三条笔记，Playwright 建议使用如下定位器
 
@@ -1213,7 +1213,7 @@ npx playwright codegen http://localhost:5173/
 
 开启 _Record_ 模式后，测试生成器会在 Playwright inspector 中「录制」用户的操作，可以从那里把定位器和动作复制到测试里：
 
-![playwright 录制模式已开启，用户操作后 inspector 中显示其输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play9.png)
+![playwright 录制模式已开启，用户操作后 inspector 中显示其输出](/learn/fullstackopen/img/i-5-play9.webp)
 
 除了命令行，也可以通过 [VS Code](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) 插件使用 Playwright。插件提供很多方便的功能，例如调试测试时使用断点。
 

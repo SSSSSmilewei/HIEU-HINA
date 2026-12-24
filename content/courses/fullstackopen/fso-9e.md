@@ -27,7 +27,7 @@ TypeScript 通过类型告诉你会遇到什么样的数据结构、函数、组
 
 目录结构如下：
 
-![vscode 中 patientor 的目录结构](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/34brandnew.png)
+![vscode 中 patientor 的目录结构](/learn/fullstackopen/img/i-9-34brandnew.webp)
 
 除了组件 *App* 和一个 services 目录，目前主要有三个组件：*AddPatientModal* 和 *PatientListPage* 各自定义在一个目录中，组件 *HealthRatingBar* 定义在一个文件中。如果某个组件有一些应用其他地方用不到的子组件，把这个组件和它的子组件放在一个目录里可能是个好主意。比如现在 AddPatientModal 定义在文件 *components/AddPatientModal/index.tsx* 中，它的子组件 *AddPatientForm* 在同一目录下的单独文件里。
 
@@ -76,7 +76,7 @@ const PatientListPage = ({ patients, setPatients } : Props ) => {
 
 所以函数 *setPatients* 的类型是 *React.Dispatch<React.SetStateAction<Patient[]>>*。把鼠标悬停在函数上，可以在编辑器里看到这个类型：
 
-![vscode 显示 setPatients 的类型为 Patient 数组](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/73new.png)
+![vscode 显示 setPatients 的类型为 Patient 数组](/learn/fullstackopen/img/i-9-73new.webp)
 
 [React TypeScript cheatsheet](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/basic_type_example#basic-prop-types-examples) 有一份很不错的常见 prop 类型列表，当 props 的合适类型不那么明显时，可以到那里寻求帮助。
 
@@ -175,7 +175,7 @@ export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;  // highligh
 
 响应应该是这样的：
 
-![浏览器访问患者时显示空的 entries 数组](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/38a.png)
+![浏览器访问患者时显示空的 entries 数组](/learn/fullstackopen/img/i-9-38a.webp)
 
 #### 9.22: Patientor，第 2 步
 
@@ -191,7 +191,7 @@ export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;  // highligh
 
 结果可以是这样的：
 
-![浏览器显示 patientor 中的一位患者](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/39x.png)
+![浏览器显示 patientor 中的一位患者](/learn/fullstackopen/img/i-9-39x.webp)
 
 示例使用 [Material UI Icons](https://mui.com/components/material-icons/) 来表示性别。
 
@@ -343,7 +343,7 @@ type EntryWithoutId = UnionOmit<Entry, 'id'>;
 
 定义 *OccupationalHealthcareEntry* 和 *HospitalEntry* 类型，使它们符合新的示例数据。确保访问单个患者的路由时，后端能正确返回记录：
 
-![浏览器正确显示患者的 entries json 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/40.png)
+![浏览器正确显示患者的 entries json 数据](/learn/fullstackopen/img/i-9-40.webp)
 
 在后端正确地使用类型！目前不需要在后端对记录的所有字段做完整校验，比如只检查 *type* 字段的值正确就够了。
 
@@ -355,13 +355,13 @@ type EntryWithoutId = UnionOmit<Entry, 'id'>;
 
 你的方案可以是这样的：
 
-![浏览器显示患者的诊断代码列表](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/41.png)
+![浏览器显示患者的诊断代码列表](/learn/fullstackopen/img/i-9-41.webp)
 
 #### 9.25: Patientor，第 5 步
 
 从 */api/diagnoses* 接口地址获取诊断数据，加到应用状态中。用新的诊断数据显示患者诊断代码对应的描述：
 
-![浏览器显示患者的代码及其描述列表](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/42.png)
+![浏览器显示患者的代码及其描述列表](/learn/fullstackopen/img/i-9-42.webp)
 
 #### 9.26: Patientor，第 6 步
 
@@ -373,11 +373,11 @@ type EntryWithoutId = UnionOmit<Entry, 'id'>;
 
 像这样：
 
-![vscode 显示 healthCheckEntry 不能赋给 never 类型的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/35c.png)
+![vscode 显示 healthCheckEntry 不能赋给 never 类型的错误](/learn/fullstackopen/img/i-9-35c.webp)
 
 列表中的记录*可以*是这个样子：
 
-![浏览器以更美观的格式显示记录及其详情](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/36x.png)
+![浏览器以更美观的格式显示记录及其详情](/learn/fullstackopen/img/i-9-36x.webp)
 
 #### 9.27: Patientor，第 7 步
 
@@ -412,11 +412,11 @@ const parseDiagnosisCodes = (object: unknown): Array<Diagnosis['code']> =>  {
 
 你的表单可能是这个样子：
 
-![Patientor 新增健康检查记录的表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/74new.png)
+![Patientor 新增健康检查记录的表单](/learn/fullstackopen/img/i-9-74new.webp)
 
 如果用户在表单中输入了无效值、后端拒绝添加，向用户显示恰当的错误信息：
 
-![浏览器显示 healthCheckRating 不正确（15）的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/75new.png)
+![浏览器显示 healthCheckRating 不正确（15）的错误](/learn/fullstackopen/img/i-9-75new.webp)
 
 #### 9.29: Patientor，第 9 步
 
@@ -428,7 +428,7 @@ const parseDiagnosisCodes = (object: unknown): Array<Diagnosis['code']> =>  {
 
 改进后的表单可能是这个样子：
 
-![patientor 显示漂亮的日历界面](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/76new.png)
+![patientor 显示漂亮的日历界面](/learn/fullstackopen/img/i-9-76new.webp)
 
 诊断代码现在用 Material UI 的[多选框](https://mui.com/material-ui/react-select/#multiple-select)设置，日期用类型为 [date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) 的 [Input](https://mui.com/material-ui/api/input/) 元素设置。
 
@@ -438,7 +438,7 @@ const parseDiagnosisCodes = (object: unknown): Array<Diagnosis['code']> =>  {
 
 完成练习并想获得学分时，通过练习提交系统告诉我们你已完成课程：
 
-![提交](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交](/learn/fullstackopen/img/i-11-21.webp)
 
 **注意**，要登记学分，你需要注册相应的课程部分，更多信息见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 

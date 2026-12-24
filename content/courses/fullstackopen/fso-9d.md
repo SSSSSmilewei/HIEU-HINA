@@ -357,7 +357,7 @@ const App = () => {
 
 编辑器里会立刻出现错误：
 
-![vscode 提示不能赋给 CoursePart 类型：缺少 description](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/63new.png)
+![vscode 提示不能赋给 CoursePart 类型：缺少 description](/learn/fullstackopen/img/i-9-63new.webp)
 
 新条目的 *kind* 属性值为 *"basic"*，所以 TypeScript 知道它不只是 *CoursePart* 类型，而且实际上应该是 *CoursePartBasic*。也就是说，*kind* 属性把条目的类型从较一般的类型「收窄」到了拥有特定属性集合的更具体的类型。很快就会在代码中看到这种类型收窄方式的实际应用！
 
@@ -394,7 +394,7 @@ type CoursePart = CoursePartBasic | CoursePartGroup | CoursePartBackground;
 
 如果试着访问数组 *courseParts: CoursePart[]* 中的对象，会发现只能访问联合类型中所有类型共有的属性：
 
-![vscode 显示 part.exerciseCou](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/65new.png)
+![vscode 显示 part.exerciseCou](/learn/fullstackopen/img/i-9-65new.webp)
 
 的确，TypeScript [文档](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#working-with-union-types)是这么说的：
 
@@ -408,7 +408,7 @@ type CoursePart = CoursePartBasic | CoursePartGroup | CoursePartBackground;
 
 在 TypeScript 中收窄这类类型的一个方便办法是使用 *switch case* 表达式。一旦 TypeScript 推断出某个变量是联合类型，且联合中的每个类型都包含某个字面量属性（在这里是 *kind*），就可以把它当作类型标识符。围绕这个属性写 switch case，TypeScript 就知道每个 case 块里有哪些属性可用：
 
-![vscode 在 part. 之后列出属性](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/64new.png)
+![vscode 在 part. 之后列出属性](/learn/fullstackopen/img/i-9-64new.webp)
 
 在上面的例子中，TypeScript 知道 *part* 是 *CoursePart* 类型，于是可以根据 *kind* 属性的值推断出 *part* 是 *CoursePartBasic*、*CoursePartGroup* 还是 *CoursePartBackground* 类型。
 
@@ -452,7 +452,7 @@ default:
 
 并删掉处理 *CoursePartBackground* 类型的 case，就会看到如下错误：
 
-![vscode 错误：CoursePart 类型的参数不能赋给 never 类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/66new.png)
+![vscode 错误：CoursePart 类型的参数不能赋给 never 类型](/learn/fullstackopen/img/i-9-66new.webp)
 
 错误信息说：
 
@@ -551,7 +551,7 @@ const courseParts: CoursePart[] = [
 
 结果大致如下：
 
-![浏览器显示 half stack application development](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/45.png)
+![浏览器显示 half stack application development](/learn/fullstackopen/img/i-9-45.webp)
 
 </div>
 
@@ -700,7 +700,7 @@ const App = () => {
 
 直接就能工作，类型方面没有任何抱怨！把鼠标悬停在 *event.target.value* 上，可以看到它确实是字符串，正是 *setNewNote* 的参数所期望的类型：
 
-![vscode 显示变量是字符串](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/67new.png)
+![vscode 显示变量是字符串](/learn/fullstackopen/img/i-9-67new.webp)
 
 还需要一个添加新笔记的事件处理函数。试试下面这样：
 
@@ -732,7 +732,7 @@ const App = () => {
 
 这样不太行，Eslint 报错，抱怨隐式 any：
 
-![vscode 错误：event 隐式具有 any 类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/68new.png)
+![vscode 错误：event 隐式具有 any 类型](/learn/fullstackopen/img/i-9-68new.webp)
 
 TypeScript 编译器现在完全不知道这个参数是什么类型，所以它成了臭名昭著的隐式 any，而这是我们要不惜一切代价[避免](https://fullstackopen.com/en/part9/first_steps_with_type_script#the-horrors-of-any)的。React TypeScript cheatsheet 再次出手相救，其中关于
 [表单和事件](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/forms_and_events)的章节指出，正确的事件处理函数类型是 *React.SyntheticEvent*。
@@ -802,7 +802,7 @@ const App = () => {
 
 把鼠标悬停在 *response.data* 上，可以看到它的类型是 *any*：
 
-![vscode 显示 response.data 为 any 类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/69new.png)
+![vscode 显示 response.data 为 any 类型](/learn/fullstackopen/img/i-9-69new.webp)
 
 要用 *setNotes* 函数把数据放进 state，必须给它正确的类型。
 
@@ -818,7 +818,7 @@ const App = () => {
 
 再把鼠标悬停在 response.data 上，可以看到类型正确了：
 
-![vscode 显示 response.data 为 Note 数组类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/70new.png)
+![vscode 显示 response.data 为 Note 数组类型](/learn/fullstackopen/img/i-9-70new.webp)
 
 现在把数据设置到 state *notes* 里，代码就能工作了：
 
@@ -1007,7 +1007,7 @@ TypeScript 文档[建议在大多数情况下使用接口](https://www.typescrip
 
 你的方案可以是这样的：
 
-![浏览器显示 visibility 不正确的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/71new.png)
+![浏览器显示 visibility 不正确的错误](/learn/fullstackopen/img/i-9-71new.webp)
 
 #### 练习 9.20
 
@@ -1019,6 +1019,6 @@ TypeScript 文档[建议在大多数情况下使用接口](https://www.typescrip
 
 你的方案可以是这样的：
 
-![浏览器显示添加日记的表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/72new.png)
+![浏览器显示添加日记的表单](/learn/fullstackopen/img/i-9-72new.webp)
 
 </div>

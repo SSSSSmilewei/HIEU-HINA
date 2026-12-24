@@ -75,7 +75,7 @@ const errorHandler = (error, request, response, next) => {
 
 对象校验失败时，我们返回 Mongoose 的默认错误消息，如下：
 
-![postman 显示错误消息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/50.png)
+![postman 显示错误消息](/learn/fullstackopen/img/i-3-50.webp)
 
 ### 把使用数据库的后端部署到生产环境（Deploying the database backend to production）
 
@@ -93,7 +93,7 @@ fly secrets set MONGODB_URI='mongodb+srv://fullstack:thepasswordishere@cluster0.
 
 开发应用时，出点问题是再常见不过的事。比如，我第一次部署带数据库的应用时，一条笔记也看不到：
 
-![浏览器中没有出现任何笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/fly-problem1.png)
+![浏览器中没有出现任何笔记](/learn/fullstackopen/img/i-3-fly-problem1.webp)
 
 浏览器控制台的 network 标签页显示，获取笔记没有成功，请求长时间停留在 _pending_ 状态，直到以状态码 502 失败。
 
@@ -101,7 +101,7 @@ fly secrets set MONGODB_URI='mongodb+srv://fullstack:thepasswordishere@cluster0.
 
 持续跟踪服务器日志也至关重要。用 _fly logs_ 打开日志后，问题就很明显了：
 
-![fly.io 服务器日志显示正在连接 undefined](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/fly-problem3.png)
+![fly.io 服务器日志显示正在连接 undefined](/learn/fullstackopen/img/i-3-fly-problem3.webp)
 
 数据库 url 是 _undefined_，原来是忘了执行 *fly secrets set MONGODB\_URI* 命令。
 
@@ -111,11 +111,11 @@ fly secrets set MONGODB_URI='mongodb+srv://fullstack:thepasswordishere@cluster0.
 
 使用 Render 时，在控制面板中定义相应的环境变量来提供数据库 url：
 
-![render 控制面板显示 MONGODB_URI 环境变量](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/render-env.png)
+![render 控制面板显示 MONGODB_URI 环境变量](/learn/fullstackopen/img/i-3-render-env.webp)
 
 Render 控制面板会显示服务器日志：
 
-![render 控制面板，箭头指向运行在 10000 端口的服务器](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r7.png)
+![render 控制面板，箭头指向运行在 10000 端口的服务器](/learn/fullstackopen/img/i-3-r7.webp)
 
 当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-6)的 <i>part3-6</i> 分支中找到。
 
@@ -143,7 +143,7 @@ personService
 
 可以直接显示 Mongoose 返回的默认错误消息，虽然它们的可读性本可以更好：
 
-![电话簿截图显示 person 校验失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/56e.png)
+![电话簿截图显示 person 校验失败](/learn/fullstackopen/img/i-3-56e.webp)
 
 **注意**：更新操作中，mongoose 校验器默认是关闭的。请[阅读文档](https://mongoosejs.com/docs/validation.html)，弄清如何启用。
 
@@ -215,7 +215,7 @@ npx eslint --init
 
 回答所有问题：
 
-![ESLint 初始化的终端输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/lint1.png)
+![ESLint 初始化的终端输出](/learn/fullstackopen/img/i-3-lint1.webp)
 
 配置会保存到生成的 _eslint.config.mjs_ 文件中。
 
@@ -238,7 +238,7 @@ export default [
 ]
 ```
 
-目前，我们的 ESLint 配置文件用 _["\*\*/\*.js"]_ 定义了 _files_ 选项，让 ESLint 检查项目文件夹中的所有 JavaScript 文件。_languageOptions_ 属性指定与 ESLint 应当预期的语言特性有关的选项，我们在其中把 _sourceType_ 选项定义为 "commonjs"。这表示项目中的 JavaScript 代码使用 CommonJS 模块系统，ESLint 可以据此解析代码。
+目前，我们的 ESLint 配置文件用 `["**/*.js"]` 定义了 _files_ 选项，让 ESLint 检查项目文件夹中的所有 JavaScript 文件。_languageOptions_ 属性指定与 ESLint 应当预期的语言特性有关的选项，我们在其中把 _sourceType_ 选项定义为 "commonjs"。这表示项目中的 JavaScript 代码使用 CommonJS 模块系统，ESLint 可以据此解析代码。
 
 _globals_ 属性指定预定义的全局变量。这里使用展开运算符，让 ESLint 包含 _globals.node_ 设置中定义的所有全局变量，例如 _process_。如果是浏览器代码，这里应定义 _globals.browser_，以允许 _window_、_document_ 等浏览器特有的全局变量。
 
@@ -344,13 +344,13 @@ export default [
 
 Lint 对我们的代码意见还挺多：
 
-![ESLint 错误的终端输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/53ea.png)
+![ESLint 错误的终端输出](/learn/fullstackopen/img/i-3-53ea.webp)
 
 比起在命令行运行代码检查工具，更好的办法是给编辑器配置一个 _eslint-plugin_，让它持续运行检查。使用插件后，代码中的错误立刻就能看到。关于 Visual Studio ESLint 插件的更多信息见[这里](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)。
 
 VS Code 的 ESLint 插件会给违反风格的地方画上红色下划线：
 
-![vscode ESLint 插件显示错误的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/54a.png)
+![vscode ESLint 插件显示错误的截图](/learn/fullstackopen/img/i-3-54a.webp)
 
 这样错误很容易发现，马上就能修掉。
 
@@ -458,7 +458,7 @@ export default [
 
 **注意**：修改 _eslint.config.mjs_ 文件后，建议从命令行运行一次代码检查工具。这样可以确认配置文件格式正确：
 
-![npm run lint 的终端输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/lint2.png)
+![npm run lint 的终端输出](/learn/fullstackopen/img/i-3-lint2.webp)
 
 如果配置文件有问题，lint 插件的行为可能会相当古怪。
 

@@ -424,7 +424,7 @@ pubsub.publish('PERSON_ADDED', { personAdded: person })
 
 可以像这样用 Apollo Explorer 测试订阅：
 
-![Apollo Explorer 显示订阅标签页和响应](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/31x.png)
+![Apollo Explorer 显示订阅标签页和响应](/learn/fullstackopen/img/i-8-31x.webp)
 
 订阅语句为
 
@@ -590,7 +590,7 @@ const App = () => {
 
 现在，无论在哪里向电话簿添加新联系人，新联系人的详细信息都会打印到客户端的控制台上：
 
-![开发者工具显示包含 Mainroad 的 personAdded 对象数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/32e.png)
+![开发者工具显示包含 Mainroad 的 personAdded 对象数据](/learn/fullstackopen/img/i-8-32e.webp)
 
 当列表中新增一个人时，服务器把详细信息发给客户端，作为 <i>useSubscription</i> hook 的 _onData_ 属性值定义的回调函数随即被调用，服务器上新增的那个人作为参数传给它。
 
@@ -947,7 +947,7 @@ query {
 
 完成练习并想拿学分时，请通过练习提交系统告诉我们你已经完成课程：
 
-![提交系统](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交系统](/learn/fullstackopen/img/i-11-21.webp)
 
 **注意**：要登记学分，需要先注册对应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 

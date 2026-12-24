@@ -42,7 +42,7 @@ See [here](https://docs.github.com/en/actions/learn-github-actions/expressions#s
 
 Your notifications may look like the following:
 
-![Releases](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/gha-notify.png)
+![Releases](/learn/fullstackopen/img/i-11-gha-notify.webp)
 
 </div>
 
@@ -116,7 +116,7 @@ Your solutions are in two repositories (pokedex and your own project), and since
 
 Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![Submissions](/learn/fullstackopen/img/i-11-21.webp)
 
 **Note** that you need a registration to the corresponding course part for getting the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 

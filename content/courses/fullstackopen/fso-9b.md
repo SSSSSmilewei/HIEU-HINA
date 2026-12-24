@@ -107,11 +107,11 @@ multiplicator('how about a string?', 4, 'Multiplied a string and 4, the result i
 
 现在这段代码不再是合法的 JavaScript，而是 TypeScript 了。尝试运行时，会发现它编译不通过：
 
-![终端输出显示把 string 赋给 number 的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/2a.png)
+![终端输出显示把 string 赋给 number 的错误](/learn/fullstackopen/img/i-9-2a.webp)
 
 TypeScript 编辑器支持最棒的一点是，你甚至不一定需要运行代码就能看到问题。VSCode 非常高效，只要你试图使用错误的类型，它会立即告诉你：
 
-![VS Code 显示同样的 string 当作 number 的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/2.png)
+![VS Code 显示同样的 string 当作 number 的错误](/learn/fullstackopen/img/i-9-2.webp)
 
 ### 创建第一个自定义类型
 
@@ -148,11 +148,11 @@ const calculator = (a: number, b: number, op: Operation) => {
 
 现在把鼠标悬停在计算器函数中的 *Operation* 类型上，马上就能看到可以怎么用它的提示：
 
-![VS Code 提示 Operation 的 3 种取值](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/3.png)
+![VS Code 提示 Operation 的 3 种取值](/learn/fullstackopen/img/i-9-3.webp)
 
 如果尝试使用不属于 *Operation* 类型的值，编辑器就会给出熟悉的红色警告和额外信息：
 
-![尝试把 'yolo' 当作 Operation 时 VS Code 发出警告](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/4x.png)
+![尝试把 'yolo' 当作 Operation 时 VS Code 发出警告](/learn/fullstackopen/img/i-9-4x.webp)
 
 这已经相当不错了，不过还有一件事没有涉及：给函数的返回值标注类型。通常你希望知道一个函数返回什么，如果能保证它返回的确实是它声称的东西就更好了。我们给计算器函数添加返回值类型 *number*：
 
@@ -270,7 +270,7 @@ try {
 
 像普通 Node 应用那样访问 *process.argv* 试试看。如果使用较新的 npm 版本（7.0 或更高），不会有问题，但在较旧的环境下就会出错：
 
-![VS Code 报错 cannot find name process，需要安装类型定义](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/5.png)
+![VS Code 报错 cannot find name process，需要安装类型定义](/learn/fullstackopen/img/i-9-5.webp)
 
 那么旧环境的问题出在哪里？
 
@@ -578,7 +578,7 @@ export default "this is the default..."
 
 另一点提醒：有些出人意料的是，TypeScript 不允许在「块级作用域」（即函数或类之外）中于多个文件里定义同名变量：
 
-![VS Code 显示错误 cannot redeclare block-scoped variable x](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/60new.png)
+![VS Code 显示错误 cannot redeclare block-scoped variable x](/learn/fullstackopen/img/i-9-60new.webp)
 
 其实这不完全正确。这条规则只适用于被当作「脚本」处理的文件。不含任何 export 或 import 语句的文件就是脚本。如果文件里有这类语句，它就被当作[模块](https://www.typescriptlang.org/docs/handbook/modules.html)处理，*并且*变量不会定义在块级作用域中。
 
@@ -656,7 +656,7 @@ app.listen(PORT, () => {
 
 其他部分看起来都没问题，但正如你所料，*app.get* 的参数 *req* 和 *res* 需要类型。仔细看的话，VSCode 还对导入 Express 的方式有意见。在 *require* 下面可以看到一小段黄色虚线。把鼠标悬停在问题上：
 
-![VS Code 提示把 require 改为 import 的警告](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/6.png)
+![VS Code 提示把 require 改为 import 的警告](/learn/fullstackopen/img/i-9-6.webp)
 
 提示内容是 *'require' call may be converted to an import*。我们听从建议，把导入写成下面这样：
 
@@ -668,7 +668,7 @@ import express from 'express';
 
 现在遇到了另一个问题：编译器对这条 import 语句报错。要找出问题所在，编辑器又一次是我们最好的帮手：
 
-![VS Code 报错找不到 express](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/7.png)
+![VS Code 报错找不到 express](/learn/fullstackopen/img/i-9-7.webp)
 
 我们还没有安装 *express* 的类型。照提示去做，运行：
 
@@ -682,11 +682,11 @@ npm install --save-dev @types/express
 
 把鼠标悬停在 *require* 语句上，可以看到编译器把所有与 express 有关的东西都解释为 *any* 类型。
 
-![VS Code 显示隐式 any 类型的问题](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/8a.png)
+![VS Code 显示隐式 any 类型的问题](/learn/fullstackopen/img/i-9-8a.webp)
 
 而使用 *import* 时，编辑器知道实际的类型：
 
-![VS Code 显示 req 的类型是 Request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/9x.png)
+![VS Code 显示 req 的类型是 Request](/learn/fullstackopen/img/i-9-9x.webp)
 
 该用哪种导入语句，取决于被导入包使用的导出方式。
 
@@ -696,7 +696,7 @@ npm install --save-dev @types/express
 
 代码里还有一个问题：
 
-![VS Code 显示 req 已声明但从未读取](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/9b.png)
+![VS Code 显示 req 已声明但从未读取](/learn/fullstackopen/img/i-9-9b.webp)
 
 这是因为我们在 *tsconfig.json* 中禁止了未使用的参数：
 
@@ -718,13 +718,13 @@ npm install --save-dev @types/express
 
 如果某些库预定义的函数要求声明一个变量，即使根本用不到它，这项配置就可能带来麻烦，这里正是这种情况。幸好，配置层面已经解决了这个问题。再次把鼠标悬停在问题上就能得到解决办法。这次直接点击快速修复按钮即可：
 
-![VS Code 快速修复：给变量加下划线](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/14a.png)
+![VS Code 快速修复：给变量加下划线](/learn/fullstackopen/img/i-9-14a.webp)
 
 如果实在没法去掉某个未使用的变量，可以在它前面加下划线，告诉编译器：你已经考虑过了，没有别的办法。
 
 我们把变量 *req* 改名为 *_req*。终于可以启动应用了。看起来运行正常：
 
-![浏览器中 /ping 显示 pong](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/11a.png)
+![浏览器中 /ping 显示 pong](/learn/fullstackopen/img/i-9-11a.webp)
 
 为了简化开发，应当启用*自动重载*来改善工作流程。本课程中你已经用过 *nodemon*，而 ts-node 有一个替代品叫 *ts-node-dev*。它只用于开发环境，每次改动都会自动重新编译，所以不需要手动重启应用。
 
@@ -842,11 +842,11 @@ export const calculator = (a: number, b: number, op: Operation) : number => {
 
 把鼠标悬停在 *calculate* 函数上，可以看到 *calculator* 的类型，尽管代码本身没有写任何类型：
 
-![VS Code 中悬停在函数上显示 calculator 的类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/12a21.png)
+![VS Code 中悬停在函数上显示 calculator 的类型](/learn/fullstackopen/img/i-9-12a21.webp)
 
 但是如果悬停在从请求中解析出的值上，问题就来了：
 
-![VS Code 中悬停在传给 calculate 的解析值上，问题在于显示 any](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/13a21.png)
+![VS Code 中悬停在传给 calculate 的解析值上，问题在于显示 any](/learn/fullstackopen/img/i-9-13a21.webp)
 
 所有变量的类型都是 *any*。这并不意外，毕竟还没有人给它们指定类型。解决办法有好几种，但首先得想想：为什么这样能通过，*any* 类型又是从哪里来的。
 
@@ -911,7 +911,7 @@ export default tseslint.config({
 
 现在如果尝试定义 *any* 类型的变量，lint 就会报错：
 
-![VS Code 显示 ESlint 抱怨使用了 any 类型](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/13b.png)
+![VS Code 显示 ESlint 抱怨使用了 any 类型](/learn/fullstackopen/img/i-9-13b.webp)
 
 [@typescript-eslint](https://github.com/typescript-eslint/typescript-eslint) 有很多专门针对 TypeScript 的 ESlint 规则，但在 TypeScript 项目中也可以使用所有基础的 ESlint 规则。目前我们大概应当采用推荐设置，以后发现想改变某种行为时再逐步调整规则。
 
@@ -961,7 +961,7 @@ export default tseslint.config({
 
 缺了不少分号，不过补上很容易。我们还得解决与 *any* 类型有关的 ESlint 问题：
 
-![VS Code 报错：不安全地赋值 any 值](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/50x.png)
+![VS Code 报错：不安全地赋值 any 值](/learn/fullstackopen/img/i-9-50x.webp)
 
 为了从请求体中取数据，我们可以（大概也应该）禁用一些 ESlint 规则。
 
@@ -981,7 +981,7 @@ app.post('/calculate', (req, res) => {
 
 不过这样还留下一个问题要处理：函数调用中的最后一个参数不安全：
 
-![VS Code 显示把 any 类型的不安全实参传给 Operation 类型的参数](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/51x.png)
+![VS Code 显示把 any 类型的不安全实参传给 Operation 类型的参数](/learn/fullstackopen/img/i-9-51x.webp)
 
 可以再禁用一条 ESlint 规则来消除它：
 

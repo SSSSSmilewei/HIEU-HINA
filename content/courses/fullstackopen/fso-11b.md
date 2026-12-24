@@ -38,13 +38,13 @@ GitHub Actions 以[工作流（workflow）](https://docs.github.com/en/free-pro-
 
 要 fork 仓库，点击仓库页面右上角 Star 按钮旁边的 Fork 按钮：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/1.png)
+![](/learn/fullstackopen/img/i-11-1.webp)
 
 点击 Fork 按钮后，GitHub 就开始创建一个名为 <code>{github_username}/full-stack-open-pokedex</code> 的新仓库。
 
 完成后，页面应该会跳转到你的全新仓库：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/2.png)
+![](/learn/fullstackopen/img/i-11-2.webp)
 
 现在把项目克隆到你的机器上。和往常一样，拿到一份新代码时，最应该先看的就是 <code>package.json</code> 文件
 
@@ -126,7 +126,7 @@ jobs:
 你可能会问，GitHub 什么时候触发工作流启动？可选的[方式](https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows)很多，一般来说，可以把工作流配置为在以下情况启动：
 
 - 发生了某个 <i>GitHub 上的事件</i>，例如有人向仓库 push 了一个 commit，或者创建了 issue 或拉取请求
-- 发生了用 [cron]( https://en.wikipedia.org/wiki/Cron) 语法指定的<i>定时事件</i>
+- 发生了用 [cron](https://en.wikipedia.org/wiki/Cron) 语法指定的<i>定时事件</i>
 - 发生了<i>外部事件</i>，例如在 [Slack](https://slack.com/) 或 [Discord](https://discord.com/) 这类外部聊天应用中执行了某个命令
 
 想进一步了解哪些事件可以触发工作流，请参阅 GitHub Actions 的[文档](https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows)。
@@ -143,7 +143,7 @@ jobs:
 
 想看 GitHub Actions 工作流做了什么，可以进入 GitHub 的 **Actions** 标签页，那里能看到仓库中的工作流以及它们执行的步骤。配置正确时，Hello World 工作流的输出大致如下。
 
-![配置正确的 Hello World 工作流](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/3.png)
+![配置正确的 Hello World 工作流](/learn/fullstackopen/img/i-11-3.webp)
 
 你应该能在输出中看到「Hello World!」消息。如果看到了，说明你已顺利走完所有必要步骤。你的第一个 GitHub Actions 工作流生效了！
 
@@ -157,7 +157,7 @@ jobs:
 
 现在你的工作流应该是这样的
 
-![工作流中的日期和目录内容](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/4.png)
+![工作流中的日期和目录内容](/learn/fullstackopen/img/i-11-4.webp)
 
 从命令 <code>ls -l</code> 的输出可以看出，默认情况下，运行工作流的虚拟环境里<i>没有</i>任何代码！
 
@@ -284,7 +284,7 @@ jobs:
 
 推送代码，进入「Actions」标签页，点击左侧你新建的工作流。你应该看到工作流运行失败了：
 
-![工作流中的 lint](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/5.png)
+![工作流中的 lint](/learn/fullstackopen/img/i-11-5.webp)
 
 #### 11.6 修复代码
 
@@ -294,13 +294,13 @@ jobs:
 
 修改源代码，让 lint 工作流通过。提交新代码后工作流会再次运行，你会看到更新后的输出，一切又变绿了：
 
-![Lint 错误已修复](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/6.png)
+![Lint 错误已修复](/learn/fullstackopen/img/i-11-6.webp)
 
 #### 11.7 构建与测试
 
 在目前做 lint 检查的工作流基础上继续扩展。编辑工作流，像添加 lint 命令那样添加构建和测试命令。完成这一步后，结果应该是这样
 
-![测试失败……](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/7.png)
+![测试失败……](/learn/fullstackopen/img/i-11-7.webp)
 
 你大概猜到了，代码里有些问题……
 
@@ -310,7 +310,7 @@ jobs:
 
 等你修好所有问题、Pokedex 没有 bug 了，工作流运行就会成功并显示绿色！
 
-![测试已修复](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/8.png)
+![测试已修复](/learn/fullstackopen/img/i-11-8.webp)
 
 #### 11.9 简单的端到端测试
 
@@ -401,7 +401,7 @@ describe('Pokedex', function() {
 
 最终结果应该大致如下
 
-![端到端测试](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/9.png)
+![端到端测试](/learn/fullstackopen/img/i-11-9.webp)
 
 端到端测试很好，因为它让我们确信软件从最终用户的角度看是能用的。代价是反馈变慢：现在执行整个工作流要花长得多的时间。
 

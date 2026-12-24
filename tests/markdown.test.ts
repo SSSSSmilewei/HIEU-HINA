@@ -127,3 +127,10 @@ describe("脚注", () => {
     expect(text).toContain("正则 [^a] 见[^x]");
   });
 });
+
+test("折叠块标题里的公式和行内代码照常渲染，不影响标题锚点编号", () => {
+  const f = fragment(renderMarkdown("## 甲\n\n<details><summary>为什么 $x^2$ 用 `a*b`？</summary>\n\n正文\n\n</details>\n\n## 甲"));
+  expect(f.querySelector("summary .katex")).not.toBeNull();
+  expect(f.querySelector("summary code")?.textContent).toBe("a*b");
+  expect([...f.querySelectorAll("h2")].map((e) => e.id)).toEqual(["甲", "甲-1"]);
+});

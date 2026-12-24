@@ -427,7 +427,7 @@ Execution of this line sends a WebSocket message about the added person to all t
 
 It's possible to test the subscriptions with the Apollo Explorer like this:
 
-![apollo explorer showing subscriptions tab and response](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/31x.png)
+![apollo explorer showing subscriptions tab and response](/learn/fullstackopen/img/i-8-31x.webp)
 
 So the subscription is
 
@@ -594,7 +594,7 @@ const App = () => {
 
 When a new person is now added to the phonebook, no matter where it's done, the details of the new person are printed to the client’s console:
 
-![dev tools showing data personAdded Object with Mainroad](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/32e.png)
+![dev tools showing data personAdded Object with Mainroad](/learn/fullstackopen/img/i-8-32e.webp)
 
 When a new person is added to the list, the server sends the details to the client, and the callback function defined as the value of the <i>useSubscription</i> hook’s _onData_ attribute is called, with the person added on the server passed to it as a parameter.
 
@@ -950,7 +950,7 @@ Exercises of this part are submitted via [the submissions system](https://studie
 
 Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![Submissions](/learn/fullstackopen/img/i-11-21.webp)
 
 **Note** that you need a registration to the corresponding course part for getting the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 

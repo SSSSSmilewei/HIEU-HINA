@@ -142,7 +142,7 @@ int mult(int mcand, int mlier) {
 
 #### 跳转伪指令与真实指令
 
-无条件跳转理解起来并不特别困难（我们希望如此）。然而，需要注意的是，尽管它们有许多用例，但 tab-rv-jumps 中展示的**真正**的无条件跳转指令只有两条：`jal` 和 `jalr`。其余（`jr`、`ret`、`j,`，另一个 `jal`）都是**伪指令**。
+无条件跳转理解起来并不特别困难（我们希望如此）。然而，需要注意的是，尽管它们有许多用例，但下表中展示的**真正**的无条件跳转指令只有两条：`jal` 和 `jalr`。其余（`jr`、`ret`、`j,`，另一个 `jal`）都是**伪指令**。
 
 | 指令或伪指令 | 名称 | 描述 | 若为伪指令，则展开为 |
 | --- | --- | --- | --- |
@@ -198,13 +198,13 @@ RISC-V 过程可以通过操作 sp 来选择使用栈帧：
 
 * 当被调用者在**尾声**中收尾时，通过**递增** `sp` 来释放/弹出栈帧。
 
-fig-rv-stack-anim 中的幻灯片通过栈指针演示了栈上的分配和释放动画。
+下图中的幻灯片通过栈指针演示了栈上的分配和释放动画。
 
 > 🎥 官方讲座视频（YouTube）：《使用栈指针逐步演示内存栈上分配和释放的动画，如本节所述。访问[原始 Google Slides](https://docs.google.com/presentation/d/1Ns11j8poIPDE7Bwg-qg5Dk6pokKuU-LdP_c8SwWpFTU/edit?usp=sharing)》<https://docs.google.com/presentation/d/e/2PACX-1vRmZPYooswNdpDJwrvmnf4LB5h0emERgb162lLWy88ytNPuWI-qcS0X_HiNt5XQgIPvtQ4Ed-6nW2I2/pubembed?start=false&loop=false>
 
 *RISC-V 中栈内存管理的扩展动画。*
 
-> **注**：fig-rv-stack-anim 的说明
+> **注**：上图的说明
 >
 > 1. `main` 通过将 `sp` 递减 `12`，为其栈帧分配 12B 空间。这发生在 `main` 的第一行，意味着栈帧分配是 `main` 的序言的一部分。从 `main` 的角度看，栈指针 `sp` 保存 `0xFFFFFFD4`，即 `main` 的栈帧底部。在某个时刻，`main` 调用 `fooA`。
 > 1. 在 `fooA` 的序言中，`fooA` 通过将 `sp` 递减 `8` 来分配 8B 栈空间。从 `fooA` 的角度看，栈指针 `sp` 保存 `0xFFFFFFCC`，即 `foo` 的栈帧底部。
@@ -330,7 +330,7 @@ int factorial(int n) {
 > 1. **调用者预期**：当被调用者执行完毕返回时，调用者应预期易失寄存器可能已改变，但保存寄存器保持不变。
 > 1. **被调用者预期**：被调用者可以改变保存寄存器中的值，但必须在返回前恢复原始值。被调用者可以改变临时寄存器中的值而无需恢复这些值。
 
-有多种方式可以说明这一约定。[ASM Manual](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#general-registers) 将该约定说明为寄存器在过程调用期间是否保留（“是”或“否”）。tab-calling-convention-copy 中的约定说明了谁必须**保存**寄存器值（“调用者”或“被调用者”）。
+有多种方式可以说明这一约定。[ASM Manual](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#general-registers) 将该约定说明为寄存器在过程调用期间是否保留（“是”或“否”）。下表中的约定说明了谁必须**保存**寄存器值（“调用者”或“被调用者”）。
 
 * **调用者保存的易失寄存器**。调用者负责在调用被调用者之前为自身保存这些寄存器值。被调用者返回后，调用者随后可以在需要时恢复这些值。
 * **被调用者保存的保存寄存器**。被调用者负责保存和恢复这些寄存器值。这两个步骤通常分别在[序言和尾声](#sec-rv-procedure-call-steps)中执行。

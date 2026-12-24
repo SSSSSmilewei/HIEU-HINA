@@ -71,7 +71,7 @@ In digital circuits, each wire can take on one of two values via a binary repres
 
 *Low voltage is `0`; high voltage is `1`.*
 
-For digital circuits, we keep signals **simple** (i.e., binary values only) and push complexity later into how we combine signals. **Bundles** of wires represent multi-bit variables (fig-bin-rep-signals).
+For digital circuits, we keep signals **simple** (i.e., binary values only) and push complexity later into how we combine signals. **Bundles** of wires represent multi-bit variables (see the figure below).
 
 ![Eight parallel wires labeled x7 through x0 are shown equivalent to a single thick wire labeled X with a slash, denoting one 8-bit bus as shorthand for eight single-bit wires.](https://notes.cs61c.org/content/sds-intro/images/binary-rep-signals.png)
 
@@ -115,7 +115,7 @@ Consider NAND, which takes two binary inputs and produces a binary output that i
 
 *NAND gate. We will mostly use the representations on the right-hand-side.*
 
-There are five NAND representations shown in fig-equivalence-nand. In this course, we focus on the four rightmost representations.
+There are five NAND representations shown in the figure above. In this course, we focus on the four rightmost representations.
 
 * (leftmost): Transistor circuit diagram of a NAND gate with inputs `a` and `b` and output `c`
 * (immediately left of arrow): Block diagram of NAND, again with inputs `a` and `b` and output `c`
@@ -211,5 +211,5 @@ Relevant slides:
 
 These notes would not be possible without Professor John Wawrzynek's CS 61C handouts:
 
-* [SDS Handout](../resources/sds.pdf)
-* [Boolean Handout](../resources/boolean.pdf)
+* SDS Handout
+* Boolean Handout

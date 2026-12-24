@@ -88,7 +88,7 @@ and see a file named `runoff.c`. Executing `code runoff.c` should open the file 
 
 </details>
 
-<details markdown="1"><summary>Understand the code in `runoff.c`</summary>
+<details markdown="1"><summary>Understand the code in <code>runoff.c</code></summary>
 
 Whenever you’ll extend the functionality of existing code, it’s best to be sure you first understand it in its present state.
 
@@ -149,7 +149,7 @@ If you look a bit further down in the file, you’ll see that the rest of the fu
 
 Click the below toggles to read some advice!
 
-<details markdown="1"><summary>Complete the `vote` function</summary>
+<details markdown="1"><summary>Complete the <code>vote</code> function</summary>
 
 Complete the `vote` function.
 
@@ -165,7 +165,7 @@ As you write your code, consider these hints:
 
 </details>
 
-<details markdown="1"><summary>Complete the `tabulate` function</summary>
+<details markdown="1"><summary>Complete the <code>tabulate</code> function</summary>
 
 Complete the `tabulate` function.
 
@@ -182,7 +182,7 @@ As you write your code, consider these hints:
 
 </details>
 
-<details markdown="1"><summary>Complete the `print_winner` function</summary>
+<details markdown="1"><summary>Complete the <code>print_winner</code> function</summary>
 
 Complete the `print_winner` function.
 
@@ -195,7 +195,7 @@ As you write your code, consider this hint:
 
 </details>
 
-<details markdown="1"><summary>Complete the `find_min` function</summary>
+<details markdown="1"><summary>Complete the <code>find_min</code> function</summary>
 
 Complete the `find_min` function.
 
@@ -207,7 +207,7 @@ As you write your code, consider this hint:
 
 </details>
 
-<details markdown="1"><summary>Complete the `is_tie` function</summary>
+<details markdown="1"><summary>Complete the <code>is_tie</code> function</summary>
 
 Complete the `is_tie` function.
 
@@ -220,7 +220,7 @@ As you write your code, consider this hint:
 
 </details>
 
-<details markdown="1"><summary>Complete the `eliminate` function</summary>
+<details markdown="1"><summary>Complete the <code>eliminate</code> function</summary>
 
 Complete the `eliminate` function.
 

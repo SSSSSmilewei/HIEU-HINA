@@ -218,7 +218,7 @@ createRoot(document.getElementById('root')).render(
 
 在应用里，添加一个没有电话号码的联系人应该是可以的。但现在如果这样做，却行不通：
 
-![浏览器显示 person 校验失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/25e.png)
+![浏览器显示 person 校验失败](/learn/fullstackopen/img/i-8-25e.webp)
 
 校验失败是因为前端把空字符串作为 *phone* 的值发送出去了。
 
@@ -257,7 +257,7 @@ const PersonForm = ({ setError }) => {
 
 在控制台的 <i>Network</i> 标签里可以看到，请求得到的响应是一条错误消息：
 
-![控制台的 Network 标签显示响应中返回的错误消息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/43.png)
+![控制台的 Network 标签显示响应中返回的错误消息](/learn/fullstackopen/img/i-8-43.webp)
 
 我们修改应用，让修改电话号码时的校验错误也能显示出来：
 
@@ -286,7 +286,7 @@ const PhoneForm = ({ setError }) => {
 
 现在更新号码的请求 _changeNumber_ 放在 <i>try</i> 块中执行。如果数据库校验失败，执行流程进入 <i>catch</i> 块，在这里用 _setError_ 函数给应用设置相应的错误消息：
 
-![电话号码少于 5 个字符时应用显示错误消息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/44.png)
+![电话号码少于 5 个字符时应用显示错误消息](/learn/fullstackopen/img/i-8-44.webp)
 
 ### 再谈更新缓存
 
@@ -362,21 +362,21 @@ const PersonForm = ({ setError }) => {
 
 登录在界面上做成什么样由你决定。一种可行方案是把登录表单做成单独的视图，通过导航菜单进入：
 
-![浏览器中的图书页面，登录按钮高亮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/26.png)
+![浏览器中的图书页面，登录按钮高亮](/learn/fullstackopen/img/i-8-26.webp)
 
 登录表单：
 
-![浏览器显示登录表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/27.png)
+![浏览器显示登录表单](/learn/fullstackopen/img/i-8-27.webp)
 
 用户登录后，导航栏随之改变，显示只有登录用户才能使用的功能：
 
-![浏览器显示添加图书和登出按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/28.png)
+![浏览器显示添加图书和登出按钮](/learn/fullstackopen/img/i-8-28.webp)
 
 #### 8.19 按体裁查看图书，第 1 部分
 
 完善应用，实现按体裁过滤图书列表。你的方案可能像这样：
 
-![浏览器显示图书页面底部的按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/30.png)
+![浏览器显示图书页面底部的按钮](/learn/fullstackopen/img/i-8-30.webp)
 
 本练习中的过滤可以只用 React 完成。
 
@@ -384,7 +384,7 @@ const PersonForm = ({ setError }) => {
 
 实现一个视图，根据登录用户最喜欢的体裁显示所有相应图书。
 
-![浏览器显示两本体裁为 patterns 的书](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/29.png)
+![浏览器显示两本体裁为 patterns 的书](/learn/fullstackopen/img/i-8-29.webp)
 
 #### 8.21 用 GraphQL 按体裁查看图书
 

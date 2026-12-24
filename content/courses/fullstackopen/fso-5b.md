@@ -22,11 +22,11 @@
 
 我们修改应用，让登录表单默认不显示：
 
-![浏览器默认只显示 log in 按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/10e.png)
+![浏览器默认只显示 log in 按钮](/learn/fullstackopen/img/i-5-10e.webp)
 
 用户按下 <i>login</i> 按钮时，登录表单才出现：
 
-![用户在登录界面准备按 cancel](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/11e.png)
+![用户在登录界面准备按 cancel](/learn/fullstackopen/img/i-5-11e.webp)
 
 用户点击 <i>cancel</i> 按钮可以关闭登录表单。
 
@@ -488,7 +488,7 @@ const Togglable = () => ...
 
 我们创建了<i>该组件的三个独立实例</i>，每个都有各自独立的状态：
 
-![浏览器显示三个 togglable 组件](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/12e.png)
+![浏览器显示三个 togglable 组件](/learn/fullstackopen/img/i-5-12e.webp)
 
 <i>ref</i> 属性用来把指向各个组件的引用分别赋给变量 <i>togglable1</i>、<i>togglable2</i> 和 <i>togglable3</i>。
 
@@ -522,11 +522,11 @@ const Togglable = () => ...
 
 默认情况下表单不可见
 
-![浏览器显示新建按钮，没有表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/13ae.png)
+![浏览器显示新建按钮，没有表单](/learn/fullstackopen/img/i-5-13ae.webp)
 
 点击按钮 <i>create new blog</i> 后表单展开
 
-![浏览器显示带 create new 的表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/13be.png)
+![浏览器显示带 create new 的表单](/learn/fullstackopen/img/i-5-13be.webp)
 
 创建新博客后或按下 <i>cancel</i> 按钮后，表单再次隐藏。
 
@@ -542,7 +542,7 @@ const Togglable = () => ...
 
 点击按钮后展开博客的完整详情。
 
-![浏览器显示一篇博客的完整详情，其他只有 view 按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/13ea.png)
+![浏览器显示一篇博客的完整详情，其他只有 view 按钮](/learn/fullstackopen/img/i-5-13ea.webp)
 
 再次点击按钮时详情隐藏。
 
@@ -613,7 +613,7 @@ const Blog = ({ blog }) => {
 
 我们发现有点不对劲。在应用中给博客点赞后，详情里不再显示添加该博客的用户名：
 
-![浏览器中点赞按钮下方缺少姓名](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/59put.png)
+![浏览器中点赞按钮下方缺少姓名](/learn/fullstackopen/img/i-5-59put.webp)
 
 刷新浏览器后，这个人的信息又显示出来了。这是不能接受的，找出问题所在并做必要的修正。
 
@@ -629,7 +629,7 @@ const Blog = ({ blog }) => {
 
 你的应用可以是这个样子：
 
-![浏览器中删除博客的确认框](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/14ea.png)
+![浏览器中删除博客的确认框](/learn/fullstackopen/img/i-5-14ea.webp)
 
 删除博客文章的确认对话框用 [window.confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) 函数很容易实现。
 

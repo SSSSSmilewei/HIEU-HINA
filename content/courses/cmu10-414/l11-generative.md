@@ -40,7 +40,7 @@ $$D^*(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}.$$
 
 直觉校验：哪边密度大，判别器就往哪边偏；密度相等处 $D^* = 1/2$；$p_{\text{data}} = 0$ 处 $D^* = 0$（此地必假）。再给 $D^*$ 两个读法。其一，改写为 $D^*(x) = \frac{1}{1 + p_g(x)/p_{\text{data}}(x)}$——最优判别器就是**似然比的 sigmoid**，与逻辑回归把贝叶斯后验写成 $\sigma$ 的形式同源。其二，注意 $D^*$ 依赖 $p_g$：生成器每改进一次，"门柱"就挪一次——这正是 GAN 训练目标非平稳的根源。
 
-**第二步：把 $D^*$ 代回，看生成器在最小化什么。**记混合分布 $m = (p_{\text{data}} + p_g)/2$，则 $\log D^*(x) = \log\frac{p_{\text{data}}}{2m} = \log\frac{p_{\text{data}}}{m} - \log 2$，对另一项同理。把两个 $\log 2$ 的常数收拢（合计贡献 $-2\log 2 = -\log 4$），剩下的正是两个 KL 散度对 $m$ 的和：
+**第二步：把 $D^*$ 代回，看生成器在最小化什么**。记混合分布 $m = (p_{\text{data}} + p_g)/2$，则 $\log D^*(x) = \log\frac{p_{\text{data}}}{2m} = \log\frac{p_{\text{data}}}{m} - \log 2$，对另一项同理。把两个 $\log 2$ 的常数收拢（合计贡献 $-2\log 2 = -\log 4$），剩下的正是两个 KL 散度对 $m$ 的和：
 
 $$C(G) = V(D^*, G) = -\log 4 + \mathrm{KL}(p_{\text{data}} \,\|\, m) + \mathrm{KL}(p_g \,\|\, m) = 2\,\mathrm{JSD}(p_{\text{data}} \,\|\, p_g) - \log 4.$$
 

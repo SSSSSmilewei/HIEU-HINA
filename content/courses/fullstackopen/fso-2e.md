@@ -197,7 +197,7 @@ const App = () => {
 
 效果如下：
 
-![应用中「笔记已从服务器删除」的错误提示截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/26e.png)
+![应用中「笔记已从服务器删除」的错误提示截图](/learn/fullstackopen/img/i-2-26e.webp)
 
 应用当前状态的代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-7) 的 <i>part2-7</i> 分支中。
 
@@ -291,17 +291,17 @@ const App = () => {
 
 参照第 2 部分[改进错误信息](https://fullstackopen.com/en/part2/adding_styles_to_react_app#improved-error-message)的例子，在操作成功执行（添加了联系人或修改了号码）后，显示一条持续几秒钟的通知：
 
-![添加成功的绿色提示截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/27e.png)
+![添加成功的绿色提示截图](/learn/fullstackopen/img/i-2-27e.webp)
 
 <h4>2.17*: 电话簿，第 12 步</h4>
 
 在两个浏览器中打开你的应用。如果**先在浏览器 1 里删除某个人**，稍后又在浏览器 2 里尝试<i>修改这个人的电话号码</i>，会得到下面的错误信息：
 
-![多个浏览器中修改时出现 404 not found 错误信息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/29b.png)
+![多个浏览器中修改时出现 404 not found 错误信息](/learn/fullstackopen/img/i-2-29b.webp)
 
 参照第 2 部分 [Promise 与错误](https://fullstackopen.com/en/part2/altering_data_in_server#promises-and-errors)中展示的例子修复这个问题。修改该例子，让操作不成功时向用户显示一条消息。成功和失败事件显示的消息应当看起来不一样：
 
-![错误信息显示在屏幕上而不是控制台中的扩展功能](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/28e.png)
+![错误信息显示在屏幕上而不是控制台中的扩展功能](/learn/fullstackopen/img/i-2-28e.webp)
 
 **注意**，即使你处理了异常，第一条「404」错误信息仍会打印到控制台。但不应该再看到「Uncaught (in promise) Error」。
 
@@ -337,7 +337,7 @@ const App = () => {
 
 应用崩溃了：
 
-![控制台 TypeError：App 中调用 map 时无法读取 null 的属性](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/31a.png)
+![控制台 TypeError：App 中调用 map 时无法读取 null 的属性](/learn/fullstackopen/img/i-2-31a.webp)
 
 错误信息给出了出错的原因和位置。引发问题的代码如下：
 
@@ -501,7 +501,7 @@ export default App
 
 应用的用户界面是一个表单，在输入框里填写想查询的货币名称。如果该货币存在，应用就渲染它兑其他货币的汇率：
 
-![浏览器中输入 eur 后显示货币汇率，控制台打印出正在获取汇率](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/32new.png)
+![浏览器中输入 eur 后显示货币汇率，控制台打印出正在获取汇率](/learn/fullstackopen/img/i-2-32new.webp)
 
 按下按钮时，应用把表单中输入的货币名称写入 state _currency_。
 
@@ -572,15 +572,15 @@ if (currency) {
 
 如果匹配查询的国家太多（超过 10 个），就提示用户把查询写得更具体：
 
-![匹配结果过多时的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19b1.png)
+![匹配结果过多时的截图](/learn/fullstackopen/img/i-2-19b1.webp)
 
 如果匹配的国家不超过十个但多于一个，就显示所有匹配查询的国家：
 
-![以列表显示匹配国家的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19b2.png)
+![以列表显示匹配国家的截图](/learn/fullstackopen/img/i-2-19b2.webp)
 
 当只有一个国家匹配查询时，显示该国的基本数据（例如首都和面积）、国旗和使用的语言：
 
-![国旗和其他属性的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19c3.png)
+![国旗和其他属性的截图](/learn/fullstackopen/img/i-2-19c3.webp)
 
 **注意**：应用能适用于大多数国家就够了。有些国家比较难支持，比如 <i>Sudan</i>，因为它的国名是另一个国家 <i>South Sudan</i> 国名的一部分。这类边缘情况不必操心。
 
@@ -590,7 +590,7 @@ if (currency) {
 
 改进上一题的应用：当页面上显示多个国家的名称时，每个国家名旁边有一个按钮，按下后显示该国的详细视图：
 
-![为每个国家添加 show 按钮的功能](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19b4.png)
+![为每个国家添加 show 按钮的功能](/learn/fullstackopen/img/i-2-19b4.webp)
 
 这道题同样只要应用适用于大多数国家即可。名称出现在另一个国家名称中的国家（比如 <i>Sudan</i>）可以忽略。
 
@@ -598,7 +598,7 @@ if (currency) {
 
 在显示单个国家数据的视图中，加上该国首都的天气预报。提供天气数据的服务商有几十家，推荐使用的一个 API 是 [https://openweathermap.org](https://openweathermap.org)。注意，生成的 API 密钥可能要过几分钟才生效。
 
-![添加天气预报后的功能](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19x.png)
+![添加天气预报后的功能](/learn/fullstackopen/img/i-2-19x.webp)
 
 如果使用 Open weather map，获取天气图标的方法见[这里](https://openweathermap.org/weather-conditions#Icon-list)。
 

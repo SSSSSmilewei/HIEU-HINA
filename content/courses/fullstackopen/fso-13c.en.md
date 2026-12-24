@@ -345,7 +345,7 @@ username => select * from users;
 
 And make sure that logging in is no longer possible
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/2.png)
+![](/learn/fullstackopen/img/i-13-2.webp)
 
 Let's create a route that will allow an admin to change the status of a user's account:
 
@@ -731,7 +731,7 @@ The most observant will notice that the query printed to the console now combine
 
 The solution is pretty good, but there's a beautiful flaw in it. The result also comes with the attributes of the corresponding row of the connection table, although we do not want this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/3.png)
+![](/learn/fullstackopen/img/i-13-3.webp)
 
 By carefully reading the documentation, you can find a [solution](https://sequelize.org/master/manual/advanced-many-to-many.html#specifying-attributes-from-the-through-table):
 
@@ -993,7 +993,7 @@ insert into user_notes (user_id, note_id) values (1, 5);
 
 The end result is functional:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/5.png)
+![](/learn/fullstackopen/img/i-13-5.webp)
 
 What if we wanted to include information about the author of the note in the notes marked by the user as well? This can be done by adding an <i>include</i> to the marked notes:
 
@@ -1039,7 +1039,7 @@ router.get('/:id', async (req, res) => {
 
 The end result is as desired:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/4.png)
+![](/learn/fullstackopen/img/i-13-4.webp)
 
 The current code for the application is in its entirety on [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-9), branch <i>part13-9</i>.
 
@@ -1496,7 +1496,7 @@ Exercises of this part are submitted just like in the previous parts, but unlike
 
 Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![Submissions](/learn/fullstackopen/img/i-11-21.webp)
 
 **Note** that you need a registration to the corresponding course part for getting the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 

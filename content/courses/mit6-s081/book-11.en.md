@@ -66,18 +66,4 @@ Xv6's logging system is inefficient. A commit cannot occur concurrently with fil
 
 ### 11.4 Exercises
 
-- To understand how the log is used, insert the following line
-- of code before the `log_write` statement in the function
-- `writei()` in `kernel/fs.c`:
-- `printk("log write %d: %d %d %d\n", addr, bp->blockno, off, n);`
-- Run make clean and then make qemu, and at the xv6 shell prompt run the following command:
-- `$ echo hi > f`
-- You should see output similar to this:
-- `log write 47: 47 368 16` / `log write 936: 936 0 2` / `log write 936: 936 2 1`
-- The output indicates that `log_write` is called three times
-- for this shell command. Why is `log_write` called 3 times? What does
-- each `log_write` write? Does the first write above correspond to
-- updating the root directory and the other two writes correspond to
-- writing file f? Figure 10.2 might be helpful and feel
-- free to add more `printk` statements to help you answering
-- the question.
+- To understand how the log is used, insert the following line of code before the `log_write` statement in the function `writei()` in `kernel/fs.c`: `printk("log write %d: %d %d %d\n", addr, bp->blockno, off, n);` Run make clean and then make qemu, and at the xv6 shell prompt run the following command: `$ echo hi > f` You should see output similar to this: `log write 47: 47 368 16` / `log write 936: 936 0 2` / `log write 936: 936 2 1` The output indicates that `log_write` is called three times for this shell command. Why is `log_write` called 3 times? What does each `log_write` write? Does the first write above correspond to updating the root directory and the other two writes correspond to writing file f? Figure 10.2 might be helpful and feel free to add more `printk` statements to help you answering the question.

@@ -16,7 +16,7 @@ Let's come back to [The Great Idea of Abstraction](#fig-great-idea-1). Today, we
 
 ### Translate and Run a Program
 
-We will spend today discussing fig-call-flow.
+We will spend today discussing the figure below.
 
 The process of **translating** a C program `foo.c` from the high-level C code to a machine executable `a.out` is actually three steps (Compile, Assemble, Link), plus an additional step for running the program (Load). Notably, the first three steps spell CAL–Go Bears!!!
 
@@ -24,7 +24,7 @@ The process of **translating** a C program `foo.c` from the high-level C code to
 
 *Flow chart for steps for compiling and running a C program.*
 
-The high-level details are shown in tab-call-flow:
+The high-level details are shown in the table below:
 
 | Step | Input | Output | Notes |
 | :-- | :-- | :-- | :-- |
@@ -256,7 +256,7 @@ From [our overview](#sec-linker):
 
 > **Tip:** Which instructions must be **edited for relocation**?
 >
-> See fig-linker-instructions:
+> See the figure below:
 >
 > * J-Format External jumps (e.g., to C library)
 > * Instructions with absolute addresses, e.g., `auipc`/`jalr` or `auipc`/`addi`
@@ -514,7 +514,7 @@ Interpretation and translation are two ways of running a program written in a sp
 
 In general, we **interpret** a high-level language when efficiency is not critical. We **translate** to a lower-level language to increase performance. The latter is what we typically do with C code; we translate it into machine code and store it as an executable.
 
-Consider fig-language-continuum. On the left are higher-level languages; on the right are lower-level languages.
+Consider the figure below. On the left are higher-level languages; on the right are lower-level languages.
 
 ![Horizontal continuum placing languages from left to right as Python, Java, C++, C, Java bytecode, Assembly, and Machine code. The left side of the continuum is labeled easy to program but inefficient to interpret, and the right side of the continuum is labeled difficult to program but efficient to interpret.](https://notes.cs61c.org/content/call/images/language-continuum.png)
 

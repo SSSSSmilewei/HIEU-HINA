@@ -75,7 +75,7 @@ ret                      # 'return' into touch2
 - 确认注入代码落点的栈地址：在 gdb 里对 CTARGET 下断点、停在 `Gets` 之后 `print $rsp`，注入代码的地址 = 缓冲区起点（或 nop 滑橇任意点）。
 - 机器码字节里若混进 `0a` 就重排指令顺序或换等价写法。
 - 别忘了返回地址必须指向「你代码的开头」而不是还留在原地。
-- touch2 的参数检查是全等比较，cookie 抄错一位就失败。
+- touch2 比较的是完整的 64 位，cookie 抄错一位就失败。
 
 #### 3.3 touch3：把字符串地址传过去
 
@@ -83,7 +83,7 @@ touch3 要你传一个字符串（内容是 cookie 的十六进制表示）的�
 
 - 先在纸上画栈布局：缓冲区、返回地址、字符串各自在第几格。
 - 字符串地址 = 它在答案里的位置换算回栈地址（缓冲区起点 + 偏移）。
-- 检查 `hexmatch` 的栈用量（看它 `sub` 多大的 `%rsp`），确认你的字符串高于被冲刷区。
+- 检查 `hexmatch` 的栈用量（看它的 `sub $…,%rsp`），确认你的字符串高于被冲刷区。
 - 答案总长覆盖到字符串末尾的 `00`，一个字节都不能少。
 
 ### 四、RTARGET 两关：ROP
@@ -94,7 +94,7 @@ RTARGET 上注入代码死了：栈不可执行（写进去的字节一执行就
 
 #### 4.1 RTARGET 第二关（官方 phase 4）：用 ROP 调 touch2
 
-目标和 CTARGET 的 touch2 一样：把 cookie 装进 `%rdi` 再进 touch2，但这次只能靠 farm 里的 gadget。最短链条只需要一个「pop %rdi; ret」gadget：栈上依次放 gadget 地址 → cookie → touch2 地址。`getbuf` 返回时弹 gadget，`pop` 把 cookie 吃进 `%rdi`，gadget 的 `ret` 再弹出 touch2 地址完成跳跃。动手前确认三件事：farm 里有哪几个可用的 gadget、你的链条需要几个垫层、地址是否全取自 RTARGET（CTARGET 的地址在这里全是废纸）。
+目标和 CTARGET 的 touch2 一样：把 cookie 装进 `%rdi` 再进 touch2，但这次只能靠 farm 里的 gadget。最短链条只需要一个`pop %rdi; ret` gadget：栈上依次放 gadget 地址 → cookie → touch2 地址。`getbuf` 返回时弹 gadget，`pop` 把 cookie 吃进 `%rdi`，gadget 的 `ret` 再弹出 touch2 地址完成跳跃。动手前确认三件事：farm 里有哪几个可用的 gadget、你的链条需要几个垫层、地址是否全取自 RTARGET（CTARGET 的地址在这里全是废纸）。
 
 - 在 farm 区域逐行找 `pop %rdi` 系 gadget（也留意 `mov`/`pop` 组合能否两步凑出同一个效果）。
 - 画栈图：从缓冲区顶到第一个 gadget 地址之间需要多少填充字节。

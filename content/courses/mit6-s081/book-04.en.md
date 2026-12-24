@@ -16,23 +16,11 @@ Before proceeding, please read `kernel/trampoline.S`, and `usertrap()` and `prep
 
 Each RISC-V CPU has a set of hardware control registers that the kernel writes to tell the CPU how to handle traps, and that the kernel can read to find out about a trap that has occurred. The RISC-V documents contain the full story. `riscv.h` `kernel/riscv.h` contains definitions that xv6 uses. Here's an outline of the most important registers:
 
-- `stvec`: The kernel writes the address of its trap handler
-- code here; the RISC-V jumps to the address in `stvec` to handle a trap.
-- `sepc`: When a trap occurs, RISC-V saves the program counter
-- here (since the `pc` is then overwritten with the
-- value in `stvec`). The
-- `sret` (return from trap) instruction copies `sepc` to the
-- `pc`. The kernel can write `sepc` to control where `- sret` goes.
-- `scause`: RISC-V puts a number here that describes
-- the reason for the trap.
-- `sscratch`: The kernel trap handler code uses `sscratch`
-- to help it avoid overwriting user registers before saving them.
-- `sstatus`: The SIE bit in `sstatus`
-- controls whether device interrupts
-- are enabled. If the kernel clears SIE, the RISC-V will defer
-- device interrupts until the kernel sets SIE. The SPP bit
-- indicates whether a trap came from user mode or supervisor
-- mode, and controls to what mode `sret` returns.
+- `stvec`: The kernel writes the address of its trap handler code here; the RISC-V jumps to the address in `stvec` to handle a trap.
+- `sepc`: When a trap occurs, RISC-V saves the program counter here (since the `pc` is then overwritten with the value in `stvec`). The `sret` (return from trap) instruction copies `sepc` to the `pc`. The kernel can write `sepc` to control where `sret` goes.
+- `scause`: RISC-V puts a number here that describes the reason for the trap.
+- `sscratch`: The kernel trap handler code uses `sscratch` to help it avoid overwriting user registers before saving them.
+- `sstatus`: The SIE bit in `sstatus` controls whether device interrupts are enabled. If the kernel clears SIE, the RISC-V will defer device interrupts until the kernel sets SIE. The SPP bit indicates whether a trap came from user mode or supervisor mode, and controls to what mode `sret` returns.
 
 The above registers can only be accessed in supervisor mode (i.e., by the kernel); the CPU prevents user code from reading or writing them.
 
@@ -40,8 +28,7 @@ Each CPU on a multi-core chip has its own set of these registers, and more than 
 
 When it forces a trap, the RISC-V hardware does the following:
 
-- If the trap is a device interrupt, and the `sstatus` SIE bit
-- is clear, don't do any of the following.
+- If the trap is a device interrupt, and the `sstatus` SIE bit is clear, don't do any of the following.
 - Disable interrupts by clearing the SIE bit in `sstatus`.
 - Copy the `pc` to `sepc`.
 - Save the current mode (user or supervisor) in the SPP bit in `sstatus`.
@@ -139,11 +126,6 @@ The need for trampoline pages could be eliminated if kernel memory were mapped i
 
 ### 4.7 Exercises
 
-- Could some or all of the code in `trampoline.S` and
-- `kernelvec.S` be written in C rather than assembler?
-- Is there a way to eliminate the special `- TRAPFRAME` page mapping in every user address space? For
-- example, could
-- `uservec` be modified to simply push the 32 user registers
-- onto the kernel stack, or store them in the `proc`
-- structure?
-- Could xv6 be modified to eliminate the special `- TRAMPOLINE` page mapping?
+- Could some or all of the code in `trampoline.S` and `kernelvec.S` be written in C rather than assembler?
+- Is there a way to eliminate the special `TRAPFRAME` page mapping in every user address space? For example, could `uservec` be modified to simply push the 32 user registers onto the kernel stack, or store them in the `proc` structure?
+- Could xv6 be modified to eliminate the special `TRAMPOLINE` page mapping?

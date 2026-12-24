@@ -34,14 +34,14 @@ const HelloWorld = props => {
 
 So we import the [Text](https://reactnative.dev/docs/text) component from React Native and replace the *div* element with a *Text* element. Many familiar DOM elements have their React Native "counterparts". Here are some examples picked from React Native's [Core Components documentation](https://reactnative.dev/docs/components-and-apis):
 
-- [Text](https://reactnative.dev/docs/text) component is <i>the only</i> React Native component that can have textual children. It is similar to for example the _&lt;strong&gt;_ and the _&lt;h1&gt;_ elements.
-- [View](https://reactnative.dev/docs/view) component is the basic user interface building block similar to the _&lt;div&gt;_ element.
-- [TextInput](https://reactnative.dev/docs/textinput) component is a text field component similar to the _&lt;input&gt;_ element.
-- [Pressable](https://reactnative.dev/docs/pressable) component is for capturing different press events. It is similar to for example the _&lt;button&gt;_ element.
+- [Text](https://reactnative.dev/docs/text) component is <i>the only</i> React Native component that can have textual children. It is similar to for example the `<strong>` and the `<h1>` elements.
+- [View](https://reactnative.dev/docs/view) component is the basic user interface building block similar to the `<div>` element.
+- [TextInput](https://reactnative.dev/docs/textinput) component is a text field component similar to the `<input>` element.
+- [Pressable](https://reactnative.dev/docs/pressable) component is for capturing different press events. It is similar to for example the `<button>` element.
 
 There are a few notable differences between core components and DOM elements. The first difference is that the <em>Text</em> component is <i>the only</i> React Native component that can have textual children. This means that you can't, for example, replace the <em>Text</em> component with the <em>View</em> component in the previous example.
 
-The second notable difference is related to the event handlers. While working with the DOM elements we are used to adding event handlers such as <em>onClick</em> to basically any element such as _&lt;div&gt;_ and _&lt;button&gt;_. In React Native we have to carefully read the [API documentation](https://reactnative.dev/docs/components-and-apis) to know what event handlers (as well as other props) a component accepts. For example, the [Pressable](https://reactnative.dev/docs/pressable) component provides props for listening to different kinds of press events. We can for example use the component's [onPress](https://reactnative.dev/docs/pressable) prop for listening to press events:
+The second notable difference is related to the event handlers. While working with the DOM elements we are used to adding event handlers such as <em>onClick</em> to basically any element such as `<div>` and `<button>`. In React Native we have to carefully read the [API documentation](https://reactnative.dev/docs/components-and-apis) to know what event handlers (as well as other props) a component accepts. For example, the [Pressable](https://reactnative.dev/docs/pressable) component provides props for listening to different kinds of press events. We can for example use the component's [onPress](https://reactnative.dev/docs/pressable) prop for listening to press events:
 
 ```javascript
 import { Text, Pressable, Alert } from 'react-native';
@@ -185,7 +185,7 @@ export default RepositoryList;
 
 <i>Do not</i> alter the contents of the <em>repositories</em> variable, it should contain everything you need to complete this exercise. Render the <em>RepositoryList</em> component in the <em>Main</em> component which we previously added to the <i>Main.jsx</i> file. The reviewed repository list should roughly look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/5.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-5.webp)
 
 </div>
 
@@ -486,7 +486,7 @@ export default AppBar;
 
 Now that the <em>AppBar</em> component will prevent the status bar from overlapping the content, you can remove the <em>marginTop</em> style we added for the <em>Main</em> component earlier in the <i>Main.jsx</i> file. The <em>AppBar</em> component should currently contain a tab with the text <em>"Repositories"</em>. Make the tab pressable by using the [Pressable](https://reactnative.dev/docs/pressable) component but you don't have to handle the <em>onPress</em> event in any way. Add the <em>AppBar</em> component to the <em>Main</em> component so that it is the uppermost component on the screen. The <em>AppBar</em> component should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/6.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-6.webp)
 
 The background color of the app bar in the image is <em>#24292e</em> but you can use any other color as well. It might be a good idea to add the app bar's background color into the theme configuration so that it is easy to change it if needed. Another good idea might be to separate the app bar's tab into a component like <em>AppBarTab</em> so that it is easy to add new tabs in the future.
 
@@ -494,7 +494,7 @@ The background color of the app bar in the image is <em>#24292e</em> but you can
 
 The current version of the reviewed repositories list looks quite grim. Modify the <i>RepositoryItem</i> component so that it also displays the repository author's avatar image. You can implement this by using the [Image](https://reactnative.dev/docs/image) component. Counts, such as the number of stars and forks, larger than or equal to 1000 should be displayed in thousands with the precision of one decimal and with a "k" suffix. This means that for example fork count of 8439 should be displayed as "8.4k". Also, polish the overall look of the component so that the reviewed repositories list looks something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/7.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-7.webp)
 
 In the image, the <em>Main</em> component's background color is set to <em>#e1e4e8</em> whereas <em>RepositoryItem</em> component's background color is set to <em>white</em>. The language tag's background color is <em>#0366d6</em> which is the value of the <em>colors.primary</em> variable in the theme configuration. Remember to exploit the <em>Text</em> component we implemented earlier. Also when needed, split the <em>RepositoryItem</em> component into smaller components.
 
@@ -536,7 +536,7 @@ const App = () => {
 export default App;
 ```
 
-Once the router is in place, let's add our first route to the <me>Main</em> component in the <i>Main.jsx</i> file:
+Once the router is in place, let's add our first route to the <em>Main</em> component in the <i>Main.jsx</i> file:
 
 ```javascript
 import { StyleSheet, View } from 'react-native';
@@ -706,7 +706,7 @@ You can use the [secureTextEntry](https://reactnative.dev/docs/textinput#securet
 
 The sign-in form should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/19.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-19.webp)
 
 </div>
 
@@ -811,7 +811,7 @@ On top of the red error message, give an invalid field a visual indication of an
 
 Here's what the sign-in form should roughly look like with an invalid field:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/8.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-8.webp)
 
 The red color used in this implementation is <em>#d73a4a</em>.
 

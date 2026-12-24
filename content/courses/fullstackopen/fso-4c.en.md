@@ -413,7 +413,7 @@ For making new users in a production or development environment, you may send a 
 
 The list looks like this:
 
-![browser api/users shows JSON data with notes array](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/9.png)
+![browser api/users shows JSON data with notes array](/learn/fullstackopen/img/i-4-9.webp)
 
 You can find the code for our current application in its entirety in the <i>part4-7</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-7).
 
@@ -472,17 +472,17 @@ await user.save()
 
 Let's try to create a new note
 
-![Postman creating a new note](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/10e.png)
+![Postman creating a new note](/learn/fullstackopen/img/i-4-10e.webp)
 
 The operation appears to work. Let's add one more note and then visit the route for fetching all users:
 
-![api/users returns JSON with users and their array of notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/11e.png)
+![api/users returns JSON with users and their array of notes](/learn/fullstackopen/img/i-4-11e.webp)
 
 We can see that the user has two notes.
 
 Likewise, the ids of the users who created the notes can be seen when we visit the route for fetching all notes:
 
-![api/notes shows ids of users in JSON](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/12e.png)
+![api/notes shows ids of users in JSON](/learn/fullstackopen/img/i-4-12e.webp)
 
 Due to the changes we made, the tests no longer pass, but we leave fixing the tests as an optional exercise. The changes we made have also not been accounted for in the frontend, so the note creation functionality no longer works. We will fix the frontend in part 5 of the course.
 
@@ -507,7 +507,7 @@ The [populate](http://mongoosejs.com/docs/populate.html) method is chained after
 
 The result is almost exactly what we wanted:
 
-![JSON data showing populated notes and users data with repetition](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/13new.png)
+![JSON data showing populated notes and users data with repetition](/learn/fullstackopen/img/i-4-13new.webp)
 
 We can use the populate method for choosing the fields we want to include from the documents. In addition to the field <i>id</i> we are now only interested in <i>content</i> and <i>important</i>.
 
@@ -524,7 +524,7 @@ usersRouter.get('/', async (request, response) => {
 
 The result is now exactly like we want it to be:
 
-![combined data showing no repetition](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/14new.png)
+![combined data showing no repetition](/learn/fullstackopen/img/i-4-14new.webp)
 
 Let's also add a suitable population of user information to notes in the <i>controllers/notes.js</i> file:
 
@@ -539,7 +539,7 @@ notesRouter.get('/', async (request, response) => {
 
 Now the user's information is added to the <i>user</i> field of note objects.
 
-![notes JSON now has user info embedded too](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/15new.png)
+![notes JSON now has user info embedded too](/learn/fullstackopen/img/i-4-15new.webp)
 
 It's important to understand that the database does not know that the ids stored in the <i>user</i> field of the notes collection reference documents in the user collection.
 

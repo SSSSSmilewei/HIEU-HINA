@@ -109,7 +109,7 @@ Server running on port 3001
 
 在浏览器中访问 <http://localhost:3001>，就能打开我们这个简陋的应用：
 
-![hello world 页面截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/1.png)
+![hello world 页面截图](/learn/fullstackopen/img/i-3-1.webp)
 
 不管 URL 后面的部分是什么，服务器的行为都一样。访问 <http://localhost:3001/foo/bar> 也会显示同样的内容。
 
@@ -213,7 +213,7 @@ console.log(`Server running on port ${PORT}`)
 
 打开浏览器，显示的格式与[第 2 部分](https://fullstackopen.com/en/part2/getting_data_from_server/)中用 [json-server](https://github.com/typicode/json-server) 提供笔记列表时完全一样：
 
-![格式化后的 JSON 笔记数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/2new.png)
+![格式化后的 JSON 笔记数据](/learn/fullstackopen/img/i-3-2new.webp)
 
 ### Express
 
@@ -240,7 +240,7 @@ npm install express
 
 依赖的源代码安装在项目根目录下的 <i>node\_modules</i> 目录中。除了 Express，你还能在这个目录里看到大量其他依赖：
 
-![用 ls 命令列出目录中的依赖](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/4.png)
+![用 ls 命令列出目录中的依赖](/learn/fullstackopen/img/i-3-4.webp)
 
 它们是 Express 库的依赖，以及这些依赖各自的依赖，依此类推。这些统称为项目的[传递依赖（transitive dependencies）](https://lexi-lambda.github.io/blog/2016/08/24/understanding-the-npm-dependency-model/)。
 
@@ -317,7 +317,7 @@ app.get('/', (request, response) => {
 
 我们可以在开发者工具的 <i>Network</i> 标签页中验证这一点：
 
-![开发者工具中的 network 标签页](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/5.png)
+![开发者工具中的 network 标签页](/learn/fullstackopen/img/i-3-5.webp)
 
 第二个路由定义了一个事件处理函数，处理发往应用 <i>notes</i> 路径的 HTTP GET 请求：
 
@@ -329,7 +329,7 @@ app.get('/api/notes', (request, response) => {
 
 应答请求用的是 _response_ 对象的 [json](https://expressjs.com/en/5x/api/response/#resjsonbody) 方法。调用它会把传入的 __notes__ 数组作为 JSON 格式的字符串发送出去。Express 会自动把 <i>Content-Type</i> 头设为相应的值 <i>application/json</i>。
 
-![api/notes 再次返回格式化的 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/6new.png)
+![api/notes 再次返回格式化的 JSON 数据](/learn/fullstackopen/img/i-3-6new.webp)
 
 接下来，我们快速看一下以 JSON 格式发送的数据。
 
@@ -345,7 +345,7 @@ response.end(JSON.stringify(notes))
 
 下面的实验说明了这一点：
 
-![Node 终端演示 json 的类型是字符串](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/assets/3/5.png)
+![Node 终端演示 json 的类型是字符串](/learn/fullstackopen/img/a-3-5.webp)
 
 上面的实验是在交互式的 [node-repl](https://nodejs.org/docs/latest-v18.x/api/repl.html) 中做的。在命令行输入 _node_ 就能启动交互式 node-repl。写应用代码时，用 repl 测试命令的行为特别方便。强烈推荐！
 
@@ -447,13 +447,13 @@ const id = request.params.id
 
 现在可以在浏览器中访问 <http://localhost:3001/api/notes/1> 来测试应用：
 
-![api/notes/1 返回单条笔记的 JSON](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/9new.png)
+![api/notes/1 返回单条笔记的 JSON](/learn/fullstackopen/img/i-3-9new.webp)
 
 不过，我们的应用还有另一个问题。
 
 如果查找一个 id 不存在的笔记，服务器的响应是：
 
-![网络工具显示状态码 200、content-length 为 0](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/10ea.png)
+![网络工具显示状态码 200、content-length 为 0](/learn/fullstackopen/img/i-3-10ea.webp)
 
 返回的 HTTP 状态码是 200，表示请求成功。响应没有带回任何数据，因为 <i>content-length</i> 头的值是 0，在浏览器里也能看出这一点。
 
@@ -509,7 +509,7 @@ app.delete('/api/notes/:id', (request, response) => {
 
 [从这里](https://www.postman.com/downloads/)安装 Postman 桌面客户端，试一试：
 
-![Postman 访问 api/notes/2 的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/11x.png)
+![Postman 访问 api/notes/2 的截图](/learn/fullstackopen/img/i-3-11x.webp)
 注意：Postman 在 VS Code 上也可以使用，安装方法是：左侧的 Extension 标签页 -> 搜索 Postman -> 第一个结果（Verified Publisher）-> Install
 安装后，活动栏中扩展标签页下方会多出一个图标。登录后，就可以按照下面的步骤操作
 
@@ -527,11 +527,11 @@ app.delete('/api/notes/:id', (request, response) => {
 
 我们新建一个 <i>get\_all\_notes.rest</i> 文件，定义获取所有笔记的请求。
 
-![get all notes 的 rest 文件，包含对 notes 的 get 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/12ea.png)
+![get all notes 的 rest 文件，包含对 notes 的 get 请求](/learn/fullstackopen/img/i-3-12ea.webp)
 
 点击 <i>Send Request</i> 文字，REST client 就会执行这个 HTTP 请求，并在编辑器中打开服务器的响应。
 
-![VS Code 中 get 请求的响应](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/13new.png)
+![VS Code 中 get 请求的响应](/learn/fullstackopen/img/i-3-13new.webp)
 
 ### WebStorm HTTP 客户端（The WebStorm HTTP Client）
 
@@ -571,35 +571,35 @@ app.post('/api/notes', (request, response) => {
 
 在实现应用的其余逻辑之前，先用 Postman 确认服务器确实收到了数据。在 Postman 中，除了定义 URL 和请求类型外，还要定义 <i>body</i> 中发送的数据：
 
-![Postman 向 api/notes 发送带内容的 post 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/14new.png)
+![Postman 向 api/notes 发送带内容的 post 请求](/learn/fullstackopen/img/i-3-14new.webp)
 
 应用把我们在请求中发送的数据打印到控制台：
 
-![终端打印出 Postman 中提供的内容](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/15c.png)
+![终端打印出 Postman 中提供的内容](/learn/fullstackopen/img/i-3-15c.webp)
 
 **注意**：编写后端时，<i>要让运行应用的控制台始终保持可见</i>。代码一有改动，开发服务器就会重启，所以只要盯着控制台，应用代码一出错你就能立刻发现：
 
-![控制台中关于 SyntaxError 的错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/16_25.png)
+![控制台中关于 SyntaxError 的错误](/learn/fullstackopen/img/i-3-16-25.webp)
 
 同样，查看控制台也有助于确认后端在不同情况下的行为符合预期，比如用 HTTP POST 请求发送数据的时候。开发阶段在代码里多加一些 <em>console.log</em> 命令当然是个好主意。
 
 请求中的 <i>Content-Type</i> 头设置错误是一个可能的问题来源。在 Postman 中，如果 body 的类型没有定义正确，就会出现这种情况：
 
-![Postman 的 content-type 为 text](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/17new.png)
+![Postman 的 content-type 为 text](/learn/fullstackopen/img/i-3-17new.webp)
 
 <i>Content-Type</i> 头被设成了 <i>text/plain</i>：
 
-![Postman 显示请求头，content-type 为 text/plain](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/18new.png)
+![Postman 显示请求头，content-type 为 text/plain](/learn/fullstackopen/img/i-3-18new.webp)
 
 服务器收到的看起来只是一个空对象：
 
-![控制台输出显示空的花括号](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/19_25.png)
+![控制台输出显示空的花括号](/learn/fullstackopen/img/i-3-19-25.webp)
 
 如果请求头中没有正确的值，服务器就无法正确解析数据。它甚至不会尝试猜测数据格式，因为可能的 <i>Content-Type</i> [多得很](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types)。
 
 如果你用的是 VS Code，<i>而且还没装 REST client</i>，现在就应该装上上一节提到的这个插件。用 REST client 发送 POST 请求的方式如下：
 
-![VS Code 中带 JSON 数据的 post 请求示例](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/20new.png)
+![VS Code 中带 JSON 数据的 post 请求示例](/learn/fullstackopen/img/i-3-20new.webp)
 
 我们为这个请求新建了一个 <i>create\_note.rest</i> 文件。请求按照[文档中的说明](https://github.com/Huachao/vscode-restclient/blob/master/README.md#usage)编写。
 
@@ -706,7 +706,7 @@ important: body.important || false,
 
 当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-1)的 <i>part3-1</i> 分支中找到。
 
-![GitHub 上 3-1 分支的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/21.png)
+![GitHub 上 3-1 分支的截图](/learn/fullstackopen/img/i-3-21.webp)
 
 如果你克隆了这个项目，请先运行 _npm install_ 命令，再用 _npm start_ 或 _npm run dev_ 启动应用。
 
@@ -772,7 +772,7 @@ Math.max(...notes.map(n => Number(n.id)))
 
 发送 GET 请求后浏览器中的输出：
 
-![浏览器中 api/persons 返回的 4 个人的 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/22e.png)
+![浏览器中 api/persons 返回的 4 个人的 JSON 数据](/learn/fullstackopen/img/i-3-22e.webp)
 
 注意，路由 <i>api/persons</i> 中的斜杠不是特殊字符，和字符串中的其他字符一样。
 
@@ -784,7 +784,7 @@ Math.max(...notes.map(n => Number(n.id)))
 
 在地址 <http://localhost:3001/info> 实现一个页面，大致如下：
 
-![3.2 的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/23x.png)
+![3.2 的截图](/learn/fullstackopen/img/i-3-23x.webp)
 
 页面要显示收到请求的时间，以及处理请求时电话簿中的条目数。
 
@@ -912,7 +912,7 @@ Morgan 和其他库一样，用 _npm install_ 命令安装。启用 morgan 的�
 
 配置 morgan，让它同时显示 HTTP POST 请求中发送的数据：
 
-![终端显示正在发送的 post 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/24.png)
+![终端显示正在发送的 post 数据](/learn/fullstackopen/img/i-3-24.webp)
 
 注意，即使只是在控制台记录数据也可能有风险，因为其中可能包含敏感数据，并可能违反当地的隐私法律（例如欧盟的 GDPR）或行业规范。在本练习中你不必担心隐私问题，但在实际工作中，尽量不要记录任何敏感数据。
 

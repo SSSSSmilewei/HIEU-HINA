@@ -2,21 +2,21 @@
 
 Our app's user interface is currently quite basic:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u1.png)
+![](/learn/fullstackopen/img/i-5-u1.webp)
 
 We want to change that. Let's start with the app's navigation structure.
 
 It is very common for web apps to have a navigation bar that allows users to switch between different views within the app. Our note-taking app could include a home page:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u6.png)
+![](/learn/fullstackopen/img/i-5-u6.webp)
 
 and a separate page for viewing notes:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u7.png)
+![](/learn/fullstackopen/img/i-5-u7.webp)
 
 as well as a page for creating notes:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u8.png)
+![](/learn/fullstackopen/img/i-5-u8.webp)
 
 [In an old-school web application](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#traditional-web-applications), switching between pages displayed by the application involved the browser sending a new HTTP GET request to the server and then rendering the HTML code returned by the server, which corresponded to the new view.
 
@@ -191,11 +191,11 @@ Next, the application’s routing is defined using the [Routes](https://reactrou
 
 If you are at the application's root URL, the component <i>Home</i> is rendered:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u2.png)
+![](/learn/fullstackopen/img/i-5-u2.webp)
 
 When you click "notes" in the navigation bar, the address in the browser's address bar changes to <i>notes</i>, and the component <i>NoteList</i> is rendered:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u3.png)
+![](/learn/fullstackopen/img/i-5-u3.webp)
 
 Similarly, when you click "new note," the URL becomes <i>create</i>, and the <i>NoteForm</i> component is rendered.
 
@@ -222,7 +222,7 @@ The current code for the application is available in its entirety on [GitHub](ht
 
 Let’s move the details of a single note to its own view, which can be accessed by clicking the note’s name:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u4.png)
+![](/learn/fullstackopen/img/i-5-u4.webp)
 
 The clickability of the name has been implemented in the <i>NoteList</i> component as follows:
 
@@ -316,7 +316,7 @@ Unlike before, the <i>Note</i> component now receives <i>all notes</i> via the <
 
 The backend already supports deleting notes. To implement this, let’s add a button to the individual note page in the app:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u5.png)
+![](/learn/fullstackopen/img/i-5-u5.webp)
 
 Let’s add a handler to the <i>App</i> component that performs the deletion, and pass it to the <i>Note</i> component:
 
@@ -546,7 +546,7 @@ const note = match
 
 There is still a small bug in our application. If the browser is reloaded on a single note page, an error occurs:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u5.png)
+![](/learn/fullstackopen/img/i-5-u5.webp)
 
 The problem arises because the page is attempted to be rendered before the notes have been fetched from the backend. We can resolve this issue with conditional rendering:
 
@@ -581,15 +581,15 @@ Add React Router to the blogs application so that clicking the links in the navi
 
 At the root of the application, i.e., the path _/_, a list of all blogs is displayed:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l1.png)
+![](/learn/fullstackopen/img/i-5-l1.webp)
 
 The path _/login_ allows users to log in
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l2.png)
+![](/learn/fullstackopen/img/i-5-l2.webp)
 
 If the user is logged in, a logout button appears in the navigation bar:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l3.png)
+![](/learn/fullstackopen/img/i-5-l3.webp)
 
 After logging in and out, the user should be directed to the page that lists all blogs.
 
@@ -599,11 +599,11 @@ At this stage, you don’t need to worry about creating blogs yet.
 
 Implement a view in the application that displays information for a single blog post:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l5.png)
+![](/learn/fullstackopen/img/i-5-l5.webp)
 
 Users navigate to the single blog post view from the blog list:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l4.png)
+![](/learn/fullstackopen/img/i-5-l4.webp)
 
 Make sure that the "Like" feature for blogs still works! Also modify the functionality so that only logged-in users can "Like" a blog.
 
@@ -611,7 +611,7 @@ Make sure that the "Like" feature for blogs still works! Also modify the functio
 
 Create a new view for creating a new blog, which logged-in users can access via the navigation:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l6.png)
+![](/learn/fullstackopen/img/i-5-l6.webp)
 
 Adding a new blog and deleting an existing blog should redirect the user to the all blogs view
 
@@ -732,7 +732,7 @@ export default NoteList
 
 The table looks like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u10.png)
+![](/learn/fullstackopen/img/i-5-u10.webp)
 
 #### Form
 
@@ -772,7 +772,7 @@ export default NoteForm
 
 The result is elegant:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u11.png)
+![](/learn/fullstackopen/img/i-5-u11.webp)
 
 #### Notifications
 
@@ -850,7 +850,7 @@ const App = () => {
 
 Alert has a sleek design:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u12.png)
+![](/learn/fullstackopen/img/i-5-u12.webp)
 
 #### Navigation Menu
 
@@ -870,9 +870,9 @@ If we apply the example from the documentation directly
 
 This does provide a working solution, but its appearance isn’t the best possible:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u15.png)
+![](/learn/fullstackopen/img/i-5-u15.webp)
 
-By browsing the [documentation](https://mui.com/material-ui/guides/composition/# routing-libraries), you’ll find a better way: the [component prop](https://mui.com/material-ui/guides/composition/#component-prop), which allows you to change how the root element of a MaterialUI component is rendered.
+By browsing the [documentation](https://mui.com/material-ui/guides/composition/#routing-libraries), you’ll find a better way: the [component prop](https://mui.com/material-ui/guides/composition/#component-prop), which allows you to change how the root element of a MaterialUI component is rendered.
 
 By defining
 
@@ -898,7 +898,7 @@ The complete code for the navigation bar is as follows
 
 and the result looks just as we want:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u16.png)
+![](/learn/fullstackopen/img/i-5-u16.webp)
 
 However, we notice that when the mouse is moved over the navigation bar, the hover indicator is too subtle. Let’s fix this by defining a slightly better background color for these situations: 
 
@@ -927,7 +927,7 @@ return (
 
 We're finally satisfied:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u17.png)
+![](/learn/fullstackopen/img/i-5-u17.webp)
 
 The current code for the app is available in its entirety on [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-12), in the <i>part5-12</i> branch.
 
@@ -986,7 +986,7 @@ const NoteForm = ({ createNote }) => {
 
 The form now looks like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u20.png)
+![](/learn/fullstackopen/img/i-5-u20.webp)
 
 Let’s define the following components for adding styles, all of which are enhanced versions of the <i>div</i> elements:
 
@@ -1050,7 +1050,7 @@ const App = () => {
 
 The final result is as follows:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/u21.png)
+![](/learn/fullstackopen/img/i-5-u21.webp)
 
 Styled-Components has been steadily gaining popularity lately, and it currently seems that many people consider it the best way to define styles for React applications.
 
@@ -1066,23 +1066,23 @@ Add styles to the application’s forms.
 
 Your solution might look something like this. Login form:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l10.png)
+![](/learn/fullstackopen/img/i-5-l10.webp)
 
 Creating a new blog:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l11.png)
+![](/learn/fullstackopen/img/i-5-l11.webp)
 
 #### 5.30: styled blogs, step2
 
 Now style the app's navigation bar and the component that displays notifications. The result might look something like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l12.png)
+![](/learn/fullstackopen/img/i-5-l12.webp)
 
 #### 5.31: styled blogs, step 3
 
 Customize the appearance of the single blog display component as you see fit. Here is an example:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/l14.png)
+![](/learn/fullstackopen/img/i-5-l14.webp)
 
 This was the last exercise of the section and it's time to push the code to GitHub and mark the completed exercises in the [exercise submission system](https://studies.cs.helsinki.fi/stats/courses/fullstackopen).
 

@@ -48,7 +48,7 @@ int return_1() {
 
 大模型是 Transformer：Attention is all you need。所以 prompt engineering 实际上是 attention engineering——没有合适的提示词，模型倾向于说车轱辘话（一部分是 instruct 微调与 RLHF 的副作用），这就是 GPT 刚问世时提示词都极长的原因。提示词方法的本质是帮它分解问题：从「think step by step」到把草稿纸内化的推理模型（o1、deepseek-r1 这些名字代表的就是「草稿纸长进了模型里」）；而 Agent 干脆用「分解 + 复用」取代了单上下文推理。
 
-这件事软件工程早就做过：构建合适的抽象。软件生态—系统调用—操作系统实现；操作系统/软件生态—指令集—硬件实现——层与层之间用稳定的接口隔离复杂性。一个软件内部也一样：函数调用是封装与复用，但接口一变就要多处修改（例如 `register_user(name=…, gender=…)`），LLM 能维护却容易失控；更稳的做法是在软件内部也实现 sub-systems 与 protocols（就像 syscall 与 ISA），例如基于文件系统的协议——讲者的 vibe-learning 正是这样工作的。
+这件事软件工程早就做过：构建合适的抽象。软件生态—系统调用—操作系统实现；操作系统/软件生态—指令集—硬件实现——层与层之间用稳定的接口隔离复杂性。一个软件内部也一样：函数调用是封装与复用，但接口一变就要多处修改（例如 `register_user(name=..., gender=...)`），LLM 能维护却容易失控；更稳的做法是在软件内部也实现 sub-systems 与 protocols（就像 syscall 与 ISA），例如基于文件系统的协议——讲者的 vibe-learning 正是这样工作的。
 
 ### 4.4 对操作系统课的影响：AI 时代为什么还学系统
 

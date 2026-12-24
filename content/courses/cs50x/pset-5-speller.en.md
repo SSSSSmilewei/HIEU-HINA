@@ -222,7 +222,7 @@ Alright, ready to go?
 
 ## Hints
 
-<details markdown="1"><summary>Implement `load`</summary>
+<details markdown="1"><summary>Implement <code>load</code></summary>
 
 Complete the `load` function. `load` should load the dictionary into memory (in particular, into a hash table!). `load` should return `true` if successful and `false` otherwise.
 
@@ -294,7 +294,7 @@ Of course, there’s more one way to approach this problem, each with their own 
 
 </details>
 
-<details markdown="1"><summary>Implement `hash`</summary>
+<details markdown="1"><summary>Implement <code>hash</code></summary>
 
 Complete the `hash` function. `hash` should take a string, `word`, as input and return a positive (“unsigned”) `int`.
 
@@ -302,7 +302,7 @@ The hash function given to you returns an `int` between 0 and 25, inclusive, bas
 
 </details>
 
-<details markdown="1"><summary>Implement `size`</summary>
+<details markdown="1"><summary>Implement <code>size</code></summary>
 
 Complete the `size` function. `size` should return the number of words loaded in the dictionary. Consider two approaches to this problem:
 
@@ -313,7 +313,7 @@ Which seems most efficient to you? Whichever you choose, we’ll leave the code 
 
 </details>
 
-<details markdown="1"><summary>Implement `check`</summary>
+<details markdown="1"><summary>Implement <code>check</code></summary>
 
 Complete the `check` function. `check` should return `true` if a word is located in the dictionary, otherwise `false`.
 
@@ -330,7 +330,7 @@ To compare two strings case-insensitively, you may find [`strcasecmp`](https://m
 
 </details>
 
-<details markdown="1"><summary>Implement `unload`</summary>
+<details markdown="1"><summary>Implement <code>unload</code></summary>
 
 Complete the `unload` function. Be sure to `free` in `unload` any memory that you allocated in `load`!
 

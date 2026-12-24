@@ -109,7 +109,7 @@ Server running on port 3001
 
 We can open our humble application in the browser by visiting the address <http://localhost:3001>:
 
-![hello world screen capture](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/1.png)
+![hello world screen capture](/learn/fullstackopen/img/i-3-1.webp)
 
 The server works the same way regardless of the latter part of the URL. Also the address <http://localhost:3001/foo/bar> will display the same content.
 
@@ -213,7 +213,7 @@ The <i>application/json</i> value in the <i>Content-Type</i> header informs the 
 
 When we open the browser, the displayed format is exactly the same as in [part 2](https://fullstackopen.com/en/part2/getting_data_from_server/) where we used [json-server](https://github.com/typicode/json-server) to serve the list of notes:
 
-![formatted JSON notes data](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/2new.png)
+![formatted JSON notes data](/learn/fullstackopen/img/i-3-2new.webp)
 
 ### Express
 
@@ -240,7 +240,7 @@ The dependency is also added to our <i>package.json</i> file:
 
 The source code for the dependency is installed in the <i>node\_modules</i> directory located at the root of the project. In addition to Express, you can find a great number of other dependencies in the directory:
 
-![ls command listing of dependencies in directory](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/4.png)
+![ls command listing of dependencies in directory](/learn/fullstackopen/img/i-3-4.webp)
 
 These are the dependencies of the Express library and the dependencies of all of its dependencies, and so forth. These are called the [transitive dependencies](https://lexi-lambda.github.io/blog/2016/08/24/understanding-the-npm-dependency-model/) of our project.
 
@@ -317,7 +317,7 @@ In our code, the request is answered by using the [send](https://expressjs.com/e
 
 We can verify this from the <i>Network</i> tab in developer tools:
 
-![network tab in dev tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/5.png)
+![network tab in dev tools](/learn/fullstackopen/img/i-3-5.webp)
 
 The second route defines an event handler that handles HTTP GET requests made to the <i>notes</i> path of the application:
 
@@ -329,7 +329,7 @@ app.get('/api/notes', (request, response) => {
 
 The request is responded to with the [json](https://expressjs.com/en/5x/api/response/#resjsonbody) method of the _response_ object. Calling the method will send the __notes__ array that was passed to it as a JSON formatted string. Express automatically sets the <i>Content-Type</i> header with the appropriate value of <i>application/json</i>.
 
-![api/notes gives the formatted JSON data again](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/6new.png)
+![api/notes gives the formatted JSON data again](/learn/fullstackopen/img/i-3-6new.webp)
 
 Next, let's take a quick look at the data sent in JSON format.
 
@@ -345,7 +345,7 @@ It's worth noting that [JSON](https://en.wikipedia.org/wiki/JSON) is a data form
 
 The experiment shown below illustrates this point:
 
-![node terminal demonstrating json is of type string](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/assets/3/5.png)
+![node terminal demonstrating json is of type string](/learn/fullstackopen/img/a-3-5.webp)
 
 The experiment above was done in the interactive [node-repl](https://nodejs.org/docs/latest-v18.x/api/repl.html). You can start the interactive node-repl by typing in _node_ in the command line. The repl is particularly useful for testing how commands work while you're writing application code. I highly recommend this!
 
@@ -447,13 +447,13 @@ The now familiar _find_ method of arrays is used to find the note with an id tha
 
 We can now test our application by going to <http://localhost:3001/api/notes/1> in our browser:
 
-![api/notes/1 gives a single note as JSON](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/9new.png)
+![api/notes/1 gives a single note as JSON](/learn/fullstackopen/img/i-3-9new.webp)
 
 However, there's another problem with our application.
 
 If we search for a note with an id that does not exist, the server responds with:
 
-![network tools showing 200 and content-length 0](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/10ea.png)
+![network tools showing 200 and content-length 0](/learn/fullstackopen/img/i-3-10ea.webp)
 
 The HTTP status code that is returned is 200, which means that the response succeeded. There is no data sent back with the response, since the value of the <i>content-length</i> header is 0, and the same can be verified from the browser.
 
@@ -509,7 +509,7 @@ Many tools exist for making the testing of backends easier. One of these is a co
 
 Let's install the Postman desktop client [from here](https://www.postman.com/downloads/)  and try it out:
 
-![postman screenshot on api/notes/2](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/11x.png)
+![postman screenshot on api/notes/2](/learn/fullstackopen/img/i-3-11x.webp)
 NB: Postman is also available on VS Code which can be downloaded from the Extension tab on the left -> search for Postman -> First result (Verified Publisher) -> Install
 You will then see an extra icon added on the activity bar below the extensions tab. Once you log in, you can follow the steps below 
 
@@ -527,11 +527,11 @@ Once the plugin is installed, using it is very simple. We make a directory at th
 
 Let's create a new <i>get\_all\_notes.rest</i> file and define the request that fetches all notes.
 
-![get all notes rest file with get request on notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/12ea.png)
+![get all notes rest file with get request on notes](/learn/fullstackopen/img/i-3-12ea.webp)
 
 By clicking the <i>Send Request</i> text, the REST client will execute the HTTP request and the response from the server is opened in the editor.
 
-![response from vs code from get request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/13new.png)
+![response from vs code from get request](/learn/fullstackopen/img/i-3-13new.webp)
 
 ### The WebStorm HTTP Client
 
@@ -571,35 +571,35 @@ For the time being, the application does not do anything with the received data 
 
 Before we implement the rest of the application logic, let's verify with Postman that the data is in fact received by the server. In addition to defining the URL and request type in Postman, we also have to define the data sent in the <i>body</i>:
 
-![postman post on api/notes with post content](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/14new.png)
+![postman post on api/notes with post content](/learn/fullstackopen/img/i-3-14new.webp)
 
 The application prints the data that we sent in the request to the console:
 
-![terminal printing content provided in postman](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/15c.png)
+![terminal printing content provided in postman](/learn/fullstackopen/img/i-3-15c.webp)
 
 **NOTE:** When programming the backend, <i>keep the console running the application visible at all times</i>. The development server will restart if changes are made to the code, so by monitoring the console, you will immediately notice if there is an error in the application's code:
 
-![console error about SyntaxError](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/16_25.png)
+![console error about SyntaxError](/learn/fullstackopen/img/i-3-16-25.webp)
 
 Similarly, it is useful to check the console to make sure that the backend behaves as we expect it to in different situations, like when we send data with an HTTP POST request. Naturally, it's a good idea to add lots of <em>console.log</em> commands to the code while the application is still being developed.
 
 A potential cause for issues is an incorrectly set <i>Content-Type</i> header in requests. This can happen with Postman if the type of body is not defined correctly:
 
-![postman having text as content-type](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/17new.png)
+![postman having text as content-type](/learn/fullstackopen/img/i-3-17new.webp)
 
 The <i>Content-Type</i> header is set to <i>text/plain</i>:
 
-![postman showing headers and content-type as text/plain](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/18new.png)
+![postman showing headers and content-type as text/plain](/learn/fullstackopen/img/i-3-18new.webp)
 
 The server appears to only receive an empty object:
 
-![console output showing empty curly braces](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/19_25.png)
+![console output showing empty curly braces](/learn/fullstackopen/img/i-3-19-25.webp)
 
 The server will not be able to parse the data correctly without the correct value in the header. It won't even try to guess the format of the data since there's a [massive amount](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types) of potential <i>Content-Types</i>.
 
 If you are using VS Code, then you should install the REST client from the previous chapter <i>now, if you haven't already</i>. The POST request can be sent with the REST client like this:
 
-![sample post request in vscode with JSON data](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/20new.png)
+![sample post request in vscode with JSON data](/learn/fullstackopen/img/i-3-20new.webp)
 
 We created a new <i>create\_note.rest</i> file for the request. The request is formatted according to the [instructions in the documentation](https://github.com/Huachao/vscode-restclient/blob/master/README.md#usage).
 
@@ -706,7 +706,7 @@ If the data saved in the _body_ variable has the <i>important</i> property and i
 
 You can find the code for our current application in its entirety in the <i>part3-1</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-1).
 
-![GitHub screenshot of branch 3-1](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/21.png)
+![GitHub screenshot of branch 3-1](/learn/fullstackopen/img/i-3-21.webp)
 
 If you clone the project, run the _npm install_ command before starting the application with _npm start_ or _npm run dev_.
 
@@ -772,7 +772,7 @@ Data:
 
 Output in the browser after GET request:
   
-![JSON data of 4 people in browser from api/persons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/22e.png)
+![JSON data of 4 people in browser from api/persons](/learn/fullstackopen/img/i-3-22e.webp)
 
 Notice that the forward slash in the route <i>api/persons</i> is not a special character, and is just like any other character in the string.
 
@@ -784,7 +784,7 @@ The application must also offer an _npm run dev_ command that will run the appli
 
 Implement a page at the address <http://localhost:3001/info> that looks roughly like this:
 
-![Screenshot for 3.2](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/23x.png)
+![Screenshot for 3.2](/learn/fullstackopen/img/i-3-23x.webp)
 
 The page has to show the time that the request was received and how many entries are in the phonebook at the time of processing the request.
 
@@ -912,7 +912,7 @@ Morgan is installed just like all other libraries with the _npm install_ command
 
 Configure morgan so that it also shows the data sent in HTTP POST requests:
 
-![terminal showing post data being sent](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/24.png)
+![terminal showing post data being sent](/learn/fullstackopen/img/i-3-24.webp)
 
 Note that logging data even in the console can be dangerous since it can contain sensitive data and may violate local privacy law (e.g. GDPR in EU) or business-standard. In this exercise, you don't have to worry about privacy issues, but in practice, try not to log any sensitive data.
 

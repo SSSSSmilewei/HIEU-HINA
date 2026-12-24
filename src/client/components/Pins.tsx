@@ -632,9 +632,9 @@ export function PinBoard({
           <Icon name="highlighter" size={18} />
           <span className="grow">
             <b>选中文字就能划线、写想法和讨论。</b>
-            用鼠标拖选讲义里的一段文字（手机上长按），会弹出工具条：划线只有你自己能看到；想法可以只给自己，也可以公开；讨论所有人都能看到，同学、管理员和 AI 助手的回答都留在这里。选中英文单词还能直接查词、加入生词本。
+            电脑上用鼠标拖选，手机上长按。选中英文单词还能查词、加入生词本。
           </span>
-          <span className="row" style={{ gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <span className="row pin-tip-acts" style={{ gap: 6 }}>
             <PinGuideButton label="查看使用说明" />
             <button type="button" className="btn btn-quiet btn-sm" onClick={closeTip}>
               知道了

@@ -1,5 +1,5 @@
 import hljs from "highlight.js/lib/common";
-import { Marked } from "marked";
+import { Lexer, Marked } from "marked";
 import DOMPurify from "dompurify";
 import katex from "katex";
 import { footnotes } from "./footnotes";
@@ -164,7 +164,8 @@ function makeMarked() {
         return `<img src="${esc(safeUrl(href, true))}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ""} loading="lazy">`;
       },
       html({ text }) {
-        return text;
+        // 折叠块的标题在 HTML 块里，marked 不解析；里面的公式和行内代码单独解析一次
+        return text.replace(/(<summary>)([\s\S]*?)(<\/summary>)/gi, (_, open, inner: string, close) => open + this.parser.parseInline(new Lexer(m.defaults).inlineTokens(inner)) + close);
       },
     },
   });

@@ -34,14 +34,14 @@ const HelloWorld = props => {
 
 我们从 React Native 导入 [Text](https://reactnative.dev/docs/text) 组件，用 *Text* 元素替换 *div* 元素。许多熟悉的 DOM 元素在 React Native 中都有「对应物」。下面是从 React Native 的[核心组件文档](https://reactnative.dev/docs/components-and-apis)中挑出的几个例子：
 
-- [Text](https://reactnative.dev/docs/text) 组件是<i>唯一</i>可以有文本子节点的 React Native 组件。它类似于 _&lt;strong&gt;_、_&lt;h1&gt;_ 等元素。
-- [View](https://reactnative.dev/docs/view) 组件是构建用户界面的基本积木，类似于 _&lt;div&gt;_ 元素。
-- [TextInput](https://reactnative.dev/docs/textinput) 组件是文本框组件，类似于 _&lt;input&gt;_ 元素。
-- [Pressable](https://reactnative.dev/docs/pressable) 组件用于捕获各种按压事件。它类似于 _&lt;button&gt;_ 等元素。
+- [Text](https://reactnative.dev/docs/text) 组件是<i>唯一</i>可以有文本子节点的 React Native 组件。它类似于 `<strong>`、`<h1>` 等元素。
+- [View](https://reactnative.dev/docs/view) 组件是构建用户界面的基本积木，类似于 `<div>` 元素。
+- [TextInput](https://reactnative.dev/docs/textinput) 组件是文本框组件，类似于 `<input>` 元素。
+- [Pressable](https://reactnative.dev/docs/pressable) 组件用于捕获各种按压事件。它类似于 `<button>` 等元素。
 
 核心组件和 DOM 元素之间有几个值得注意的区别。第一个区别是：<em>Text</em> 组件是<i>唯一</i>可以有文本子节点的 React Native 组件。也就是说，比如前面例子中的 <em>Text</em> 组件不能换成 <em>View</em> 组件。
 
-第二个值得注意的区别和事件处理函数有关。操作 DOM 元素时，我们习惯给 _&lt;div&gt;_、_&lt;button&gt;_ 等几乎任何元素添加 <em>onClick</em> 这样的事件处理函数。在 React Native 中，必须仔细阅读 [API 文档](https://reactnative.dev/docs/components-and-apis)，了解某个组件接受哪些事件处理函数（以及其他 props）。例如，[Pressable](https://reactnative.dev/docs/pressable) 组件提供了监听各种按压事件的 props。比如可以用该组件的 [onPress](https://reactnative.dev/docs/pressable) prop 监听按压事件：
+第二个值得注意的区别和事件处理函数有关。操作 DOM 元素时，我们习惯给 `<div>`、`<button>` 等几乎任何元素添加 <em>onClick</em> 这样的事件处理函数。在 React Native 中，必须仔细阅读 [API 文档](https://reactnative.dev/docs/components-and-apis)，了解某个组件接受哪些事件处理函数（以及其他 props）。例如，[Pressable](https://reactnative.dev/docs/pressable) 组件提供了监听各种按压事件的 props。比如可以用该组件的 [onPress](https://reactnative.dev/docs/pressable) prop 监听按压事件：
 
 ```javascript
 import { Text, Pressable, Alert } from 'react-native';
@@ -185,7 +185,7 @@ export default RepositoryList;
 
 <i>不要</i>修改 <em>repositories</em> 变量的内容，完成这个练习所需的一切它都包含了。在我们之前添加到 <i>Main.jsx</i> 文件的 <em>Main</em> 组件中渲染 <em>RepositoryList</em> 组件。已评价仓库列表大致应该是这样的：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/5.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-5.webp)
 
 </div>
 
@@ -486,7 +486,7 @@ export default AppBar;
 
 现在 <em>AppBar</em> 组件能防止状态栏和内容重叠，所以可以删掉之前在 <i>Main.jsx</i> 文件中给 <em>Main</em> 组件添加的 <em>marginTop</em> 样式了。<em>AppBar</em> 组件目前应该包含一个文字为 <em>"Repositories"</em> 的标签。用 [Pressable](https://reactnative.dev/docs/pressable) 组件让这个标签可以按下，但不需要以任何方式处理 <em>onPress</em> 事件。把 <em>AppBar</em> 组件添加到 <em>Main</em> 组件中，使它成为屏幕上最靠上的组件。<em>AppBar</em> 组件应该是这个样子：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/6.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-6.webp)
 
 图中应用栏的背景色是 <em>#24292e</em>，用别的颜色也行。把应用栏的背景色加到主题配置里可能是个好主意，方便需要时修改。另一个好主意是把应用栏的标签单独抽成一个组件，比如 <em>AppBarTab</em>，这样以后添加新标签就很容易。
 
@@ -494,7 +494,7 @@ export default AppBar;
 
 当前版本的已评价仓库列表看起来相当寒酸。修改 <i>RepositoryItem</i> 组件，让它还显示仓库作者的头像。可以用 [Image](https://reactnative.dev/docs/image) 组件实现。star 数、fork 数等计数大于或等于 1000 时，应该以千为单位显示，保留一位小数，后缀「k」。例如 fork 数 8439 应显示为「8.4k」。另外，把组件的整体外观打磨一下，让已评价仓库列表看起来像这样：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/7.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-7.webp)
 
 图中 <em>Main</em> 组件的背景色设为 <em>#e1e4e8</em>，<em>RepositoryItem</em> 组件的背景色设为 <em>white</em>。语言标签的背景色是 <em>#0366d6</em>，即主题配置中 <em>colors.primary</em> 变量的值。记得利用前面实现的 <em>Text</em> 组件。需要时，把 <em>RepositoryItem</em> 组件拆成更小的组件。
 
@@ -536,7 +536,7 @@ const App = () => {
 export default App;
 ```
 
-路由器就位后，在 <i>Main.jsx</i> 文件的 <me>Main</em> 组件中添加第一个路由：
+路由器就位后，在 <i>Main.jsx</i> 文件的 <em>Main</em> 组件中添加第一个路由：
 
 ```javascript
 import { StyleSheet, View } from 'react-native';
@@ -706,7 +706,7 @@ npm install formik
 
 登录表单应该是这个样子：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/19.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-19.webp)
 
 </div>
 
@@ -811,7 +811,7 @@ const BodyMassIndexCalculator = () => {
 
 有一个无效字段时，登录表单大致应该是这个样子：
 
-![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/8.jpg)
+![应用预览](/learn/fullstackopen/img/i-10-8.webp)
 
 这个实现中使用的红色是 <em>#d73a4a</em>。
 

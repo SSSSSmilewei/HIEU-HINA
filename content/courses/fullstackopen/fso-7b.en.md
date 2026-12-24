@@ -159,7 +159,7 @@ The output is a single <i>dist/main.js</i> that contains your application code a
 
 We can now run the bundled app with <i>npm run serve</i>. This uses the [serve](https://www.npmjs.com/package/serve) package to start a local static file server for the <i>dist</i> directory, making the application available at <i>http://localhost:3000</i>:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/es1.png)
+![](/learn/fullstackopen/img/i-7-es1.webp)
 
 esbuild also supports [minification](https://en.wikipedia.org/wiki/Minification_(programming)) through command-line flags. Minification removes whitespace and comments, shortens variable names, and applies other size optimizations. The bundle will be notably large because it includes the full React library. Minification reduces its size significantly.
 
@@ -178,7 +178,7 @@ Minification brings the bundle size down from around 1.1 MB to around 190 KB, a 
 
 Minification has a catch: if the application throws a runtime error, the browser's developer tools will point to a line in the minified <i>main.js</i>, which is all but impossible to read:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/es2.png)
+![](/learn/fullstackopen/img/i-7-es2.webp)
 
 The solution is a [source map](https://developer.mozilla.org/en-US/docs/Glossary/Source_map): a companion file (<i>dist/main.js.map</i>) that records how every line of the minified bundle corresponds to the original source. With it enabled, a stack trace points to the exact line in <i>App.jsx</i> or <i>main.jsx</i> instead of somewhere inside an unreadable wall of minified code.
 
@@ -195,7 +195,7 @@ We can enable source maps by adding the <i>--sourcemap</i> flag:
 
 Now the error makes sense:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/es3.png)
+![](/learn/fullstackopen/img/i-7-es3.webp)
 
 Note that source maps are invaluable during development and debugging, but you may want to leave them out of a public production build. Because a source map contains your original source code, anyone who opens the browser's developer tools can read your unminified application logic. If that is a concern, simply omit the <i>--sourcemap</i> flag from the production build command.
 

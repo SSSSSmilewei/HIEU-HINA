@@ -14,7 +14,7 @@
 
 >
 
-本节讨论如何实现**控制器**，即控制逻辑模块。下面是来自[本章引言](#sec-single-cycle)的 fig-five-step-single-cycle-control，以帮助你回忆。
+本节讨论如何实现**控制器**，即控制逻辑模块。下面是来自[本章引言](#sec-single-cycle)的图，以帮助你回忆。
 
 > 此处官方笔记嵌入了另一节的内容（#fig-five-step-single-cycle-control），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/datapath/>
 
@@ -26,7 +26,7 @@
 >
 > 🎥 官方讲座视频（YouTube）：《[CS61C FA20] Lecture 20.2 - Single-Cycle CPU Control: Datapath Control》<https://www.youtube.com/embed/wM85LGWD54U>
 
-然后，确认 tab-control-truth-table 中所示指令子集的控制信号。
+然后，确认下表中所示指令子集的控制信号。
 
 | 指令 | PCSel | ImmSel | BrUn | ASel | BSel | ALUSel | MemRW | RegWEn | WBSel |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -35,15 +35,15 @@
 | `addi` | +4 | I | * | Reg | Imm | Add | Read | 1 | ALU |
 | `lw` | +4 | I | * | Reg | Imm | Add | Read | 1 | Mem |
 | `sw` | +4 | S | * | Reg | Imm | Add | Write | 0 | * |
-| `beq` | (tab-branch-truth-table) | B | * | PC | Imm | Add | Read | 0 | * |
-| `bne` | (tab-branch-truth-table) | B | * | PC | Imm | Add | Read | 0 | * |
-| `blt` | (tab-branch-truth-table) | B | 0 | PC | Imm | Add | Read | 0 | * |
-| `bltu` | (tab-branch-truth-table) | B | 1 | PC | Imm | Add | Read | 0 | * |
+| `beq` | (见下表) | B | * | PC | Imm | Add | Read | 0 | * |
+| `bne` | (见下表) | B | * | PC | Imm | Add | Read | 0 | * |
+| `blt` | (见下表) | B | 0 | PC | Imm | Add | Read | 0 | * |
+| `bltu` | (见下表) | B | 1 | PC | Imm | Add | Read | 0 | * |
 | `jalr` | ALU | I | * | Reg | Imm | Add | Read | 1 | PC+4 |
 | `jal` | ALU | J | * | PC | Imm | Add | Read | 1 | PC+4 |
 | `auipc` | +4 | U | * | PC | Imm | Add | Read | 1 | ALU |
 
-请记住，分支会根据[分支比较器模块](#sec-datapath-branch-comparator)的输出有条件地更新 PC。该模块的输出信号 `BrEq` 和 `BrLT` 会送入控制逻辑，控制逻辑随后设置接入 `PCSel` 多路选择器的 `PCSel` 选择信号。见下面的部分真值表（tab-branch-truth-table）。
+请记住，分支会根据[分支比较器模块](#sec-datapath-branch-comparator)的输出有条件地更新 PC。该模块的输出信号 `BrEq` 和 `BrLT` 会送入控制逻辑，控制逻辑随后设置接入 `PCSel` 多路选择器的 `PCSel` 选择信号。见下面的部分真值表（下表）。
 
 | 指令 | 分支？ | BrEq | BrLT | PCSel |
 | :--- | :--: | :--: | :--: | :--: |
@@ -56,17 +56,17 @@
 
 ### 控制逻辑 / 控制器
 
-**控制逻辑子电路**（即**控制器**）接收指令位（以及 `BrEq`、`BrLT`），并输出执行该指令所需的所有控制信号。这些控制信号列于 tab-controller-signals 中。
+**控制逻辑子电路**（即**控制器**）接收指令位（以及 `BrEq`、`BrLT`），并输出执行该指令所需的所有控制信号。这些控制信号列于下表中。
 
 | 名称 | 位宽 | 用途 |
 | :--- | :--- | :--- |
 | `PCSel` | 1 | 对于所有分支被采用（根据分支比较器输出）的 B 型指令以及所有跳转指令，选择 ALU 输入。对于所有其他指令，选择 PC+4 输入。 |
-| `ImmSel` | 3 | 选择指令格式，以便立即数生成器能够正确提取立即数。参见[立即数生成器一节](#sec-datapath-immgen)中的 tab-immgen-operations |
+| `ImmSel` | 3 | 选择指令格式，以便立即数生成器能够正确提取立即数。参见[立即数生成器一节](#sec-datapath-immgen)中的表|
 | `RegWEn` | 1 | 如果指令写入寄存器则为 1，否则为 0。 |
 | `BrUn` | 1 | 如果分支指令是无符号的则为 1，如果分支指令是有符号的则为 0。对于所有其他指令，无关紧要。 |
 | `ASel` | 1 | 选择是将 `rdata1`（`RegReadData1`）中的数据还是 PC 发送到 ALU。 |
 | `BSel` | 1 | 选择是将 `rdata2`（`RegReadData2`）中的数据还是立即数发送到 ALU。 |
-| `ALUSel` | 4 | 选择 ALU 的正确操作。参见[ALU 一节](#sec-datapath-alu)中的 tab-alu-operations。 |
+| `ALUSel` | 4 | 选择 ALU 的正确操作。参见[ALU 一节](#sec-datapath-alu)中的表。 |
 | `MemRW` | 1 | 如果指令写入内存则为 1，否则为 0。 |
 | `WBSel` | 2 | 选择将来自 DMEM 的内存读取数据、ALU 输出还是 PC+4 写入 `rd`。 |
 
@@ -80,7 +80,7 @@
 
 ### ROM 方法
 
-在本课程中，我们实现 fig-control-design 中的控制器设计，它有两个子电路：
+在本课程中，我们实现下图中的控制器设计，它有两个子电路：
 
 1. **只读存储器（ROM）**：ROM 接收由指令位构成的 9 位地址，然后输出一个 14 位“字”，该字可被译码为所需的控制信号。
 
@@ -116,7 +116,7 @@
 
 > **注**：显示答案
 >
-> 译码器接收来自 ROM 的 14 位输出字，并将其拆分为 tab-controller-signals 中的控制信号，*除了* `PCSel` 之外。
+> 译码器接收来自 ROM 的 14 位输出字，并将其拆分为上表中的控制信号，*除了* `PCSel` 之外。
 
 > **提示**：`PCSel` 控制信号
 >
@@ -194,19 +194,19 @@ $$
 
 ### `add` 的时序图
 
-首先，让我们考虑我们钟爱的 `add` 指令中的延迟。回顾 anim-datapath-add-full 中的 `add` 数据通路。
+首先，让我们考虑我们钟爱的 `add` 指令中的延迟。回顾下方动画中的 `add` 数据通路。
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `add` 数据通路的幻灯片（完整版）》<https://docs.google.com/presentation/d/e/2PACX-1vTNTZZVVOA6hREQLorL6y7AEwzfidYgLpsBBc9YEAda0Dxih_yFBL3ykPOPSysa7w/pubembed?start=false&loop=false>
 
 *`add` 数据通路，由[较早一节](#sec-datapath-r-type)中仅含 `add` 的简单数据通路更新而来。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/10ORU8oWu4rSY7J6uSWl_6OxrJLVLt9EQ/edit?usp=sharing)。*
 
-fig-timing-add 展示了在地址 `0x100` 处执行 `add x1 x2 x3` 指令，随后在地址 `0x104` 处执行 `add x6 x7 x9` 的波形。
+下图展示了在地址 `0x100` 处执行 `add x1 x2 x3` 指令，随后在地址 `0x104` 处执行 `add x6 x7 x9` 的波形。
 
 ![两条连续 add 指令的时序波形，展示在一个时钟周期内 PC、指令、寄存器读取、ALU 和写回稳定的过程。](https://notes.cs61c.org/content/datapath/images/timing-add.png)
 
 *`add` 的时序图。仅显示相关信号波形。*
 
-> **注**：fig-timing-add 的说明
+> **注**：上图的说明
 >
 > 1. **取指**（`IF`）。
 >
@@ -229,9 +229,9 @@ fig-timing-add 展示了在地址 `0x100` 处执行 `add x1 x2 x3` 指令，随�
 >
 >     此外，还要考虑在时钟上升沿之前保持 `wb` 信号稳定所需的建立时间。
 >
-> [^concurrent]: 这些过程花费的时间相当，但哪个更长取决于具体技术。在 fig-timing-add 中，加法器恰好比 `IMEM` 内存取指完成得更快。
+> [^concurrent]: 这些过程花费的时间相当，但哪个更长取决于具体技术。在上图中，加法器恰好比 `IMEM` 内存取指完成得更快。
 >
-> [^concurrent-2]: 在 fig-timing-add 中，指令的控制逻辑译码恰好比 `RegFile` 寄存器读取完成得更快。在后续分析中，我们将假定这种先后顺序。
+> [^concurrent-2]: 在上图中，指令的控制逻辑译码恰好比 `RegFile` 寄存器读取完成得更快。在后续分析中，我们将假定这种先后顺序。
 >
 > [^bundle-delay]: 注意，波形表示的是具有十六进制值的线束（可与时钟的二进制高低信号相对照）。PC 输出 `pc` 线束同时更新，因为[触发器](#sec-flip-flops)是并行连接的。相比之下，`pc+4` 输出不会同时稳定。由于[加法器](#sec-adder-subtractor)将单比特加法器串联级联，最低有效位比更高有效位更早稳定。在时序图中，我们总是显示向正确值的转变。对于 `pc+4`，这发生在最高有效位的传播延迟之后。
 >
@@ -332,7 +332,7 @@ $$
 
 为了确定单周期数据通路的**时钟频率**，我们计算每条指令关键路径的延迟，然后将时钟周期设为所有指令中产生的**最坏情况**延迟。
 
-为了给我们之前的分析提供一些具体数值，我们将用 tab-timing-steps _简化_ 我们的时间估计，它假设 [RISC-V 指令的五个步骤](#sec-five-steps) 中每一步的时序都由主要功能硬件单元主导。
+为了给我们之前的分析提供一些具体数值，我们将用下表_简化_ 我们的时间估计，它假设 [RISC-V 指令的五个步骤](#sec-five-steps) 中每一步的时序都由主要功能硬件单元主导。
 
 | 步骤 | 操作时间 | 主要硬件单元 |
 | :--- | :--- | :--- |
@@ -342,9 +342,9 @@ $$
 | 访存 (`MEM`) | 200 ps | 从 DMEM 读取或向 DMEM 写入数据。 |
 | 写回 (`WB`) | 100 ps | 写回 RegFile。对于单周期，我们假设这是 WBSel 多路选择器的延迟加上建立时间。 |
 
-然后，我们可以为一条使用所有阶段的指令——比如我们之前的 `lw` 指令——生成 fig-timing-phases 中的简化时序图。
+然后，我们可以为一条使用所有阶段的指令——比如我们之前的 `lw` 指令——生成下图中的简化时序图。
 我们还可以构造
-tab-timing-instructions，它展示了各种指令格式所需的时间。
+下表，它展示了各种指令格式所需的时间。
 
 ![基于阶段的时序图，标注了用于近似单周期指令延迟的 IF、ID、EX、MEM 和 WB 区间。](https://notes.cs61c.org/content/datapath/images/timing-phases.png)
 
@@ -358,7 +358,7 @@ tab-timing-instructions，它展示了各种指令格式所需的时间。
 | `lw` | X | X | X | X | X | 800ps |
 | `sw` | X | X | X | X | | 700ps |
 
-虽然上面的 tab-timing-instructions 展示了完成每条指令的最短时间，但我们注意到，单周期数据通路与所有同步数字系统一样，共享同一个时钟。
+虽然上面的表展示了完成每条指令的最短时间，但我们注意到，单周期数据通路与所有同步数字系统一样，共享同一个时钟。
 
 > **注意**：单周期数据通路按最慢的指令来定时
 >
@@ -392,7 +392,7 @@ RISC-V ISA 为寻址最多 4096 个 CSR 留出了空间。通信通常通过将�
 
 CSR 指令在它们自己的标准扩展模块中，与基础 ISA 分开。CSR 指令格式类似于 [I-Type](#sec-i-type)，不同之处在于高 12 位字段保留给 CSR 地址 `csr`（而不是立即数 `imm`）。
 
-tab-csr-types 展示了 CSR 指令的两种指令格式类型：
+下表展示了 CSR 指令的两种指令格式类型：
 
 <table style="border: 1px solid black; border-collapse: collapse; font-family: monospace; width: 100%;">
   <thead>
@@ -434,7 +434,7 @@ tab-csr-types 展示了 CSR 指令的两种指令格式类型：
 >
 > 在 [RISC-V 非特权规范，第 I 卷 第 6 章](https://docs.riscv.org/reference/isa/unpriv/zicsr.html) 的 Zicsr 扩展中阅读更多关于 CSR 指令的内容。
 
-tab-csr-instructions-reg 中的指令通常通过在 CSR 和通用寄存器之间交换值来工作。
+下表中的指令通常通过在 CSR 和通用寄存器之间交换值来工作。
 
 | 指令 | `rd` 为 `x0` | `rs1` 为 `x0` | 读取 CSR | 写入 CSR |
 | :--- | :--- | :--- | :--- | :--- |
@@ -450,7 +450,7 @@ tab-csr-instructions-reg 中的指令通常通过在 CSR 和通用寄存器之�
 
 [^atomic]: 这些成对的并发操作被称为**原子**操作；我们稍后讨论这一概念。
 
-tab-csr-instructions-imm 中的立即数操作数指令与对应的寄存器操作数指令工作方式类似。这些指令根据一个 5 位无符号立即数 `uimm` 字段更新 CSR，该字段会零扩展至 32 位。
+下表中的立即数操作数指令与对应的寄存器操作数指令工作方式类似。这些指令根据一个 5 位无符号立即数 `uimm` 字段更新 CSR，该字段会零扩展至 32 位。
 
 | 指令 | `rd` 为 `x0` | `uimm` 为 `0` | 读取 CSR | 写入 CSR |
 | :--- | :--- | :--- | :--- | :--- |

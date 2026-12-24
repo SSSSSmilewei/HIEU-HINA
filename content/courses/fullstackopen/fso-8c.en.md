@@ -584,7 +584,7 @@ Just like in the previous case with REST, the idea now is that a logged-in user 
 
 In the Apollo Explorer, the header is added to a query like so:
 
-![apollo explorer highlighting headers with authorization and bearer token](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/24x.png)
+![apollo explorer highlighting headers with authorization and bearer token](/learn/fullstackopen/img/i-8-24x.webp)
 
 On the backend, the most convenient way to pass the token that arrives with the request to the resolvers is to use Apollo Server’s [context](https://www.apollographql.com/docs/apollo-server/data/context/). With the context, we can perform things that are common to all queries and mutations, for example [identifying the user](https://www.apollographql.com/blog/authorization-in-graphql/) associated with the request.
 
@@ -658,7 +658,7 @@ Query: {
 
 If the header contains a valid token, the query returns the details of the user identified by the token.
 
-![apollo studio showing query response object](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/50new.png)
+![apollo studio showing query response object](/learn/fullstackopen/img/i-8-50new.webp)
 
 ### Friends list
 

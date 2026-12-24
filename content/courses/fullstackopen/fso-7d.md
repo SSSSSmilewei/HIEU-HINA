@@ -37,7 +37,7 @@ React 应用中任何地方都没有捕获的错误会导致页面空白。这�
 
 把错误边界加入应用时，要让导航栏留在它外面。如果应用其余部分的任何地方发生渲染错误，错误边界就会捕获它，并像这样显示一条对用户友好的错误消息：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b1.png)
+![](/learn/fullstackopen/img/i-7-b1.webp)
 
 可以在某个组件内部临时抛出异常来模拟渲染错误，例如：
 
@@ -54,15 +54,15 @@ const BlogList = ({ blogs }) => {
 
 应用还有另一种错误。如果用户试图访问一个不存在的路由，例如
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b2.png)
+![](/learn/fullstackopen/img/i-7-b2.webp)
 
 或者
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b3.png)
+![](/learn/fullstackopen/img/i-7-b3.webp)
 
 结果是一个空白页。请修正路由，让访问不存在的路径时显示一条像样的「Page not found」消息。React Router 的 [splat route](https://reactrouter.com/start/framework/routing#splats)（<i>path="*"</i>）正是做这件事的工具：它匹配其他路由都没有覆盖的任何路径。结果应当像这样：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b4.png)
+![](/learn/fullstackopen/img/i-7-b4.webp)
 
 #### 7.10：自动代码格式化
 
@@ -154,23 +154,23 @@ const removeUser = () => { ... }
 
 在应用中实现一个视图，显示所有与用户有关的基本信息：
 
-![浏览器中的博客应用，用户表格显示各人创建的博客](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b5.png)
+![浏览器中的博客应用，用户表格显示各人创建的博客](/learn/fullstackopen/img/i-7-b5.webp)
 
 #### 7.17：单个用户视图
 
 为单个用户实现一个视图，显示该用户添加的全部博客文章：
 
-![浏览器中的博客应用，显示用户添加的博客](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b6.png)
+![浏览器中的博客应用，显示用户添加的博客](/learn/fullstackopen/img/i-7-b6.webp)
 
 在列出全部用户的视图中点击用户名即可进入这个视图：
 
-![浏览器中的博客应用，显示可点击的用户](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b7.png)
+![浏览器中的博客应用，显示可点击的用户](/learn/fullstackopen/img/i-7-b7.webp)
 
 #### 7.18：评论，第 1 步
 
 实现对博客文章发表评论的功能：
 
-![浏览器中的博客应用，显示某篇博客的评论列表](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/u8.png)
+![浏览器中的博客应用，显示某篇博客的评论列表](/learn/fullstackopen/img/i-7-u8.webp)
 
 评论应当是匿名的，也就是说不与发表评论的用户关联。
 
@@ -182,7 +182,7 @@ const removeUser = () => { ... }
 
 扩展应用，让用户能从前端给博客文章添加评论：
 
-![浏览器中显示通过前端添加的评论](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/u9.png)
+![浏览器中显示通过前端添加的评论](/learn/fullstackopen/img/i-7-u9.webp)
 
 #### 7.20：样式
 

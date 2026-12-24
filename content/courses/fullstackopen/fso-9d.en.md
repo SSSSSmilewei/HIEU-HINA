@@ -357,7 +357,7 @@ Our editor will automatically warn us if we use the wrong type for an attribute,
 
 We will immediately see an error in the editor:
 
-![vscode exerciseCount not assignable to type CoursePart - description missing](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/63new.png)
+![vscode exerciseCount not assignable to type CoursePart - description missing](/learn/fullstackopen/img/i-9-63new.webp)
 
 Since our new entry has the attribute *kind* with value *"basic"*, TypeScript knows that the entry does not only have the type *CoursePart* but it is actually meant to be a *CoursePartBasic*. So here the attribute *kind* "narrows" the type of the entry from a more general to a more specific type that has a certain set of attributes. We shall soon see this style of type narrowing in action in the code!
 
@@ -394,7 +394,7 @@ How should we now use these types in our components?
 
 If we try to access the objects in the array *courseParts: CoursePart[]* we notice that it is possible to only access the attributes that are common to all the types in the union:
 
-![vscode showing part.exerciseCou](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/65new.png)
+![vscode showing part.exerciseCou](/learn/fullstackopen/img/i-9-65new.webp)
 
 And indeed, the TypeScript [documentation](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#working-with-union-types) says this:
 
@@ -408,7 +408,7 @@ So once again the [type narrowing](https://www.typescriptlang.org/docs/handbook/
 
 One handy way to narrow these kinds of types in TypeScript is to use *switch case* expressions. Once TypeScript has inferred that a variable is of union type and that each type in the union contains a certain literal attribute (in our case *kind*), we can use that as a type identifier. We can then build a switch case around that attribute and TypeScript will know which attributes are available within each case block:
 
-![vscode showing part. and then the attributes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/64new.png)
+![vscode showing part. and then the attributes](/learn/fullstackopen/img/i-9-64new.webp)
 
 In the above example, TypeScript knows that a *part* has the type *CoursePart* and it can then infer that *part* is of either type *CoursePartBasic*, *CoursePartGroup* or *CoursePartBackground* based on the value of the attribute *kind*.
 
@@ -452,7 +452,7 @@ default:
 
 and remove the case that handles the type *CoursePartBackground*, we would see the following error:
 
-![vscode error Argument of Ttype CoursePart not assignable to type never](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/66new.png)
+![vscode error Argument of Ttype CoursePart not assignable to type never](/learn/fullstackopen/img/i-9-66new.webp)
 
 The error message says that
 
@@ -551,7 +551,7 @@ Then add that interface to the type union *CoursePart* and add the corresponding
 
 The result might look like the following:
 
-![browser showing half stack application development](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/45.png)
+![browser showing half stack application development](/learn/fullstackopen/img/i-9-45.webp)
 
 </div>
 
@@ -700,7 +700,7 @@ const App = () => {
 
 It just works, there are no complaints about types! When we hover over the *event.target.value*, we see that it is indeed a string, just what is expected for the parameter of *setNewNote*:
 
-![vscode showing variable is a string](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/67new.png)
+![vscode showing variable is a string](/learn/fullstackopen/img/i-9-67new.webp)
 
 So we still need the event handler for adding the new note. Let us try the following:
 
@@ -732,7 +732,7 @@ const App = () => {
 
 It does not quite work, there is an Eslint error complaining about implicit any:
 
-![vscode error event implicitly has any type](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/68new.png)
+![vscode error event implicitly has any type](/learn/fullstackopen/img/i-9-68new.webp)
 
 TypeScript compiler now has no clue what the type of the parameter is, this is why the type is the infamous implicit any that we want to [avoid](https://fullstackopen.com/en/part9/first_steps_with_type_script#the-horrors-of-any) at all costs. The React TypeScript cheatsheet comes to the rescue again, the chapter about
 [forms and events](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/forms_and_events) reveals that the right type of event handler is *React.SyntheticEvent*.
@@ -802,7 +802,7 @@ const App = () => {
 
 When we hover over the *response.data* we see that it has the type *any*
 
-![vscode response.data showing the any type](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/69new.png)
+![vscode response.data showing the any type](/learn/fullstackopen/img/i-9-69new.webp)
 
 To set the data to the state with function *setNotes* we must type it properly.
 
@@ -818,7 +818,7 @@ With a little [help from the internet](https://upmostly.com/typescript/how-to-us
 
 When we hover over the response.data we see that it has the correct type:
 
-![vscode showing response.data has Note array type](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/70new.png)
+![vscode showing response.data has Note array type](/learn/fullstackopen/img/i-9-70new.webp)
 
 We can now set the data in the state *notes* to get the code working:
 
@@ -1007,7 +1007,7 @@ See eg. [this](https://dev.to/mdmostafizurrahaman/handle-axios-error-in-typescri
 
 Your solution may look like this:
 
-![browser showing error incorrect visibility best ever](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/71new.png)
+![browser showing error incorrect visibility best ever](/learn/fullstackopen/img/i-9-71new.webp)
 
 #### Exercise 9.20
 
@@ -1019,6 +1019,6 @@ Your app should all the time stay well typed and there should not be any Eslint 
 
 Your solution could look like this:
 
-![browser showing add new entry form for diaries](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/72new.png)
+![browser showing add new entry form for diaries](/learn/fullstackopen/img/i-9-72new.webp)
 
 </div>

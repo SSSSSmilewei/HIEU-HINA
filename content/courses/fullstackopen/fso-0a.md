@@ -183,33 +183,33 @@ Full Stack 课程由一门核心课程和多个扩展课程组成。你可以按
 - 通过开放大学注册课程。
 - 完成足够多的练习后，你会通过[提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen/submissions)拿到注册链接。
 
-![注册大学学分](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll1.png)
+![注册大学学分](/learn/fullstackopen/img/i-0-enroll1.webp)
 
 注册课程后，在[提交系统](https://studies.cs.helsinki.fi/stats/myinfo)里保存你的赫尔辛基大学学号：
 
-![保存学号](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/28b.png)
+![保存学号](/learn/fullstackopen/img/i-0-28b.webp)
 
 如何查到自己的学号，见[这里](https://fullstackopen.com/en/part0/general_info#where-do-i-get-my-university-of-helsinki-student-number)。
 
 完成这些步骤后，就可以在提交系统里参加课程考试了：
 
-![开始课程考试](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll3.png)
+![开始课程考试](/learn/fullstackopen/img/i-0-enroll3.webp)
 
 考试时间为 120 分钟。如果一切顺利，你会看到如下确认信息：
 
-![期末考试确认信息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll4.png)
+![期末考试确认信息](/learn/fullstackopen/img/i-0-enroll4.webp)
 
 如果没通过，必须等一周才能再次考试。
 
 如果你通过了考试，并且不打算再做更多练习，可以回到「my submissions」标签页申请学分：
 
-![申请课程结业学分](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll5a.png)
+![申请课程结业学分](/learn/fullstackopen/img/i-0-enroll5a.webp)
 
 记得按下那个蓝色大按钮，申请登记学分。
 
 注意，按钮要按两次：
 
-![按确认按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/button2.png)
+![按确认按钮](/learn/fullstackopen/img/i-0-button2.webp)
 
 按两次之后，应该能看到下面这段文字
 
@@ -219,19 +219,19 @@ Full Stack 课程由一门核心课程和多个扩展课程组成。你可以按
 
 如果你想拿赫尔辛基大学的学分，请把你的<b>赫尔辛基大学</b>学号保存到[练习提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中
 
-![保存学号](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/28b.png)
+![保存学号](/learn/fullstackopen/img/i-0-28b.webp)
 
 如果你不是赫尔辛基大学的学生，可以通过[开放大学](https://fullstackopen.com/en/part0/general_info#the-course-exam)注册本课程来获得学号，更多信息见[这里](https://fullstackopen.com/en/part0/general_info#where-do-i-get-my-university-of-helsinki-student-number)。
 
 当你提交了足够及格的练习、通过了考试，并在练习提交系统里告知我们你已完成课程后，就会拿到学分：
 
-![申请课程结业学分](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/enroll5a.png)
+![申请课程结业学分](/learn/fullstackopen/img/i-0-enroll5a.webp)
 
 记得按下那个蓝色大按钮，申请登记学分。
 
 注意，按钮要按两次：
 
-![按确认按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/button2.png)
+![按确认按钮](/learn/fullstackopen/img/i-0-button2.webp)
 
 按两次之后，应该能看到下面这段文字
 

@@ -584,7 +584,7 @@ mutation {
 
 在 Apollo Explorer 中，像这样给查询添加请求头：
 
-![Apollo Explorer 高亮显示带 authorization 和 bearer token 的请求头](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/24x.png)
+![Apollo Explorer 高亮显示带 authorization 和 bearer token 的请求头](/learn/fullstackopen/img/i-8-24x.webp)
 
 在后端，把随请求到达的 token 传给解析函数，最方便的办法是使用 Apollo 服务器的 [context](https://www.apollographql.com/docs/apollo-server/data/context/)。借助 context，我们可以做所有查询和变更都需要的公共工作，例如[识别请求对应的用户](https://www.apollographql.com/blog/authorization-in-graphql/)。
 
@@ -658,7 +658,7 @@ Query: {
 
 如果请求头中包含有效的 token，查询就返回该 token 所标识用户的详细信息。
 
-![Apollo Studio 显示查询响应对象](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/50new.png)
+![Apollo Studio 显示查询响应对象](/learn/fullstackopen/img/i-8-50new.webp)
 
 ### 好友列表
 

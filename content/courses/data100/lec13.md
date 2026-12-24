@@ -496,10 +496,7 @@ fig.show()
 >    - 将 $y$ 视为常数并对 $x$ 求偏导，得到 $\frac{\partial f}{\partial x} = 6x$
 >    - 将 $x$ 视为常数并对 $y$ 求偏导，得到 $\frac{\partial f}{\partial y} = 1$
 
-对于参数值*向量* $\vec{\theta} = \begin{bmatrix}
-           \theta_{0} \\
-           \theta_{1} \\
-         \end{bmatrix}$，我们求损失函数关于每个参数的*偏导数*：$\frac{\partial L}{\partial \theta_0}$ 和 $\frac{\partial L}{\partial \theta_1}$。
+对于参数值*向量* $\vec{\theta} = \begin{bmatrix} \theta_{0} \\ \theta_{1} \\ \end{bmatrix}$，我们求损失函数关于每个参数的*偏导数*：$\frac{\partial L}{\partial \theta_0}$ 和 $\frac{\partial L}{\partial \theta_1}$。
 
 > 例如，考虑二维函数：$f(\theta_0, \theta_1) = 8 \theta_0^2 + 3\theta_0\theta_1$
 > 对于二元函数 $f(\theta_0, \theta_1)$，我们定义梯度

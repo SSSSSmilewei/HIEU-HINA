@@ -27,9 +27,9 @@
 
 ![C 地址空间示意图：text 位于最低地址，data 位于 text 之上，堆位于 data 之上并向上增长，栈从最高地址向下增长，堆与栈之间是未使用空间。](https://notes.cs61c.org/content/rv-decision-making/#fig-c-mem-layout)
 
-*(C 内存布局（重印自[本节](#sec-mem-layout)的 fig-c-mem-layout）。)*
+*(C 内存布局（重印自[本节](#sec-mem-layout)的上图）。)*
 
-[^call]: We expand on the compiler-assembler-linker-loader process in a [later section](#sec-call).
+[^call]: 我们将在[后面的章节](#sec-call)中展开介绍编译器、汇编器、链接器、加载器的整个流程。
 
 RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器码**，即位。每条汇编指令转换为一条 32 位机器指令（在 RV32I 中，我们的字长为 32 位）。例如，指令 `slli x12 x10 0x10` 转换为位 `0x01051613`。[^instruction-formats]。这些 32 位机器指令随后组成机器码可执行文件。
 
@@ -45,11 +45,11 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 
 **程序计数器**（PC[^pc]）实际上是一个指向内存的指针，并且是一个名为 `pc` 的寄存器。[^pc-name] `pc` 寄存器**不是**编号为 `x0` 到 `x31` 的 32 个寄存器之一。它是一个_单独的_寄存器，通常不会被指令显式指定为读/写目标。
 
-[^pc]: Program Counter, not Personal Computer. 
+[^pc]: 这里的 PC 指程序计数器（Program Counter），不是个人计算机（Personal Computer）。
 
 [^pc-name]: Intel 将程序计数器称为指令指针（IP）。Verilog 语法中是 PC，不过 [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html) 将其称为 `pc`。
 
-我们重新审视[之前](#sec-architecture-elements)的[概念计算机布局](#fig-von-neumann)，并重点关注 fig-program-counter 中的程序计数器。
+我们重新审视[之前](#sec-architecture-elements)的[概念计算机布局](#fig-von-neumann)，并重点关注下图中的程序计数器。
 
 ![处理器与内存框图：数据通路包含程序计数器、寄存器和 ALU；一条标有“指令地址”的橙色箭头从 PC 指向内存中的程序区域，而“读取指令”返回控制单元。](https://notes.cs61c.org/content/rv-decision-making/images/program-counter.png)
 
@@ -69,7 +69,7 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 >
 > 默认情况下，PC 增加 4 字节，对应下一条顺序指令。
 
-[^control]: We discuss the control unit later when we design our processor. For now, we introduce the program counter to explain the full set of assembly instructions.
+[^control]: 控制单元会在之后设计处理器时讨论。这里先引入程序计数器，是为了解释完整的汇编指令集。
 
 #### 示例：算术指令
 
@@ -114,7 +114,7 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 
 [^fn-call]: 稍后详述！
 
-如果我们把处理器视为核心组件，我们就会将控制**转移**到后续语句以执行它们。控制流可以指定**有条件**或**无条件**转移到非顺序语句。考虑 fig-c-control-flow 中的 C 代码：
+如果我们把处理器视为核心组件，我们就会将控制**转移**到后续语句以执行它们。控制流可以指定**有条件**或**无条件**转移到非顺序语句。考虑下图中的 C 代码：
 
 ![带行号的 C 代码片段，包含 foo 和 main：从 if 出发的绿色和黑色箭头显示了通往 then 分支体或在否则情况下越过该分支体的条件路径，而蓝色箭头显示无条件调用 foo 并返回到调用之后的代码行。](https://notes.cs61c.org/content/rv-decision-making/images/c-control-flow.png)
 
@@ -126,7 +126,7 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 
 RISC-V 通过改变代码中的执行顺序来实现控制流。具体来说，这类指令通过将[程序计数器](#sec-program-counter)更新为 _另一条_ 指令而不是默认的下一条指令来**转移控制**。RV32I 中这类指令有两类[^philosophy]：**无条件跳转**和**条件分支**。
 
-[^philosophy]: If jumps are defined as unconditional, are there _conditional_ jumps? What about _unconditional_ branches? Both of these can probably be defined using the other, and you will see this overlap in terminology in lecture, in conversation, and in the literature. The [RISC-V ISA](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-6-control-transfer-instructions) is careful to refer to both "control transfer instructions" and, in almost all cases, associates the adjectives "unconditional" and "conditional" solely with "jump" and "branch," respectively.
+[^philosophy]: 如果跳转（jump）被定义为无条件的，那么有没有_条件_跳转？_无条件_分支呢？这两者很可能都可以用对方来定义，你会在课堂、交谈和文献中看到这种术语上的重叠。[RISC-V ISA](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-6-control-transfer-instructions) 则很谨慎，统称它们为“控制转移指令（control transfer instructions）”，并且几乎在所有情况下，都只把形容词“无条件”和“条件”分别与“jump”和“branch”搭配使用。
 
 **无条件跳转**。总是将 PC 设置为另一条指令。这里介绍主要的跳转指令：
 
@@ -144,7 +144,7 @@ j Label
 
 #### 分支示例
 
-我们如何使用分支指令？让我们看看 tab-rv-beq-bne 中的 `beq` 和 `bne`：
+我们如何使用分支指令？让我们看看下表中的 `beq` 和 `bne`：
 
 | 指令 | `beq rs1 rs2 Label` | `bne rs1 rs2 Label` |
 | :--: | :--- | :--- |
@@ -238,7 +238,7 @@ End:   # …
 
 ### 分支指令总结
 
-tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-control) 的条件分支指令：
+下表列出了来自 [RISC-V green card Control table](#tab-rv32i-control) 的条件分支指令：
 
 | 指令 | 名称/描述 |
 |:--- |:---|
@@ -251,13 +251,13 @@ tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-contr
 
 这个集合[^mnemonic]足以描述 C 比较运算符：`==`、`!=`、`>`、`<`、`>=`、`<=`，适用于有符号和无符号整数。摘自 [RV32I Specification](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-6-2-conditional-branches)：
 
-[^mnemonic]: Here is Professor Bora Nikolic's tip for remembering which branch instructions are supported: "There exists a BLT sandwich (Bacon, Lettuce, Tomato), but I have never seen a BGT sandwich."
+[^mnemonic]: 下面是 Bora Nikolic 教授记忆支持哪些分支指令的窍门：“世上有 BLT 三明治（培根、生菜、番茄），但我从没见过 BGT 三明治。”
 
 > 注意，BGT、BGTU、BLE 和 BLEU 可以分别通过反转操作数来合成 BLT、BLTU、BGE 和 BGEU。
 
 换句话说，`bgt`、`bgtu`、`ble`、`bleu` 是伪指令！我们把它们的翻译作为练习留给你 :-)
 
-我们还在 tab-rv-jump 中讨论了一条跳转**伪**指令。我们将在[未来的章节](#sec-jumps)中更详细地解释这条伪指令。
+我们还在下表中讨论了一条跳转**伪**指令。我们将在[未来的章节](#sec-jumps)中更详细地解释这条伪指令。
 
 | 指令 | 名称/描述 |
 |:--- |:---|
@@ -678,7 +678,7 @@ line3;
 > 使用 [goto](https://en.wikipedia.org/wiki/Goto) 在早期编程语言中曾很流行，可能是因为它反映了汇编语言执行指令的方式。如今，现代 C 和更高级的语言提倡通过 `if-else`、`for` 和 `while` 循环等使用结构化控制流语句。
 
 >
-> fig-goto-xkcd 给出了一个幽默（尽管是虚构的）理由，说明为什么我们不应在 C 编程中使用 `goto`。
+>下图给出了一个幽默（尽管是虚构的）理由，说明为什么我们不应在 C 编程中使用 `goto`。
 >
 
 ![四格 xkcd 漫画：一名程序员选择 goto main_sub3 而不是重构，编译后，一只迅猛龙发动攻击；这个笑话警告不要粗心使用 goto。](https://notes.cs61c.org/content/rv-decision-making/images/goto-xkcd.png)
@@ -754,7 +754,7 @@ ErrorA:    allocation_failed();
 
 ![RV32I 分支指令参考表的重印，包含 B 型操作码、funct3 比较以及来自分支章节的 PC 相对分支语义。](https://notes.cs61c.org/content/rv-decision-making/#tab-rv-branch)
 
-*分支指令（转载自[本节](#sec-branches)的 tab-rv-branch）。*
+*分支指令（转载自[本节](#sec-branches)的上表）。*
 
 ### 教材阅读
 

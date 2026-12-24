@@ -654,7 +654,7 @@ const input = screen.getByRole('textbox')
 
 would cause an error:
 
-![node error that shows two elements with textbox since we use getByRole](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/40.png)
+![node error that shows two elements with textbox since we use getByRole](/learn/fullstackopen/img/i-5-40.webp)
 
 The error message suggests using <i>getAllByRole</i>. The test could be fixed as follows:
 
@@ -796,12 +796,12 @@ npm test -- --coverage
 
 The first time you run the command, Vitest will ask you if you want to install the required library _@vitest/coverage-v8_. Install it, and run the command again:
 
-![terminal output of test coverage](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/18new.png)
+![terminal output of test coverage](/learn/fullstackopen/img/i-5-18new.webp)
 
 A HTML report will be generated to the <i>coverage</i> directory.
 The report will tell us the lines of untested code in each component:
 
-![HTML report of the test coverage](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/19newer.png)
+![HTML report of the test coverage](/learn/fullstackopen/img/i-5-19newer.webp)
 
 Let's add the directory <i>coverage/</i> to the <i>.gitignore</i> file to exclude its contents from version control:
 

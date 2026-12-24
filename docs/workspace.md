@@ -120,8 +120,8 @@ JUDGE_TOKEN=至少16个字符的随机串 JUDGE_DATA_DIR=.local/judge-data npx -
 - [x] P1-4 等判题 120 秒 → 5 分钟（12-06）。
 - [x] P1-6 一半：插件退出登录时删本机 Git 凭据文件（12-06）。
 - [ ] P1-6 另一半：插件现在拿的是学员 Forgejo 账号本体密码（`vscode/src/extension.ts` 写 `globalStorage/git-credentials`，`src/worker/api/repos.ts`），改成只授权 Git 的令牌。
-- [ ] P1-3 隐藏用例的报错（stderr）原样返回（`judge/src/judge.ts` 组 `CaseResult` 处 `message: out.stderr.slice(-4000)`），能靠「把输入打印到 stderr 再抛异常」逐个套出隐藏输入；改成隐藏用例统一裁掉 `message`。测试数据移出公开仓库后这是仅存的泄漏通道。
-- [ ] P1-8 zod（约 236 KB）打进做题和题库的公共块：`src/shared/judge.ts`、`ojBank.ts` 顶部引了 zod，客户端只用常量和纯函数；照 `src/shared/light.ts` 的做法把 `VERDICT_TEXT`、`DIFFICULTY_TEXT`、`filterProblems` 等拆到不带 zod 的模块。
+- [x] P1-3 （已修，12-25 核对：`judge.ts` 两处组结果都对隐藏用例去掉 `message`）隐藏用例的报错（stderr）原样返回（`judge/src/judge.ts` 组 `CaseResult` 处 `message: out.stderr.slice(-4000)`），能靠「把输入打印到 stderr 再抛异常」逐个套出隐藏输入；改成隐藏用例统一裁掉 `message`。测试数据移出公开仓库后这是仅存的泄漏通道。
+- [x] P1-8 （已修，12-25 核对：zod 只在按需加载的 `package` 分块里，导入课程包时才下载）zod（约 236 KB）打进做题和题库的公共块：`src/shared/judge.ts`、`ojBank.ts` 顶部引了 zod，客户端只用常量和纯函数；照 `src/shared/light.ts` 的做法把 `VERDICT_TEXT`、`DIFFICULTY_TEXT`、`filterProblems` 等拆到不带 zod 的模块。
 
 **第二批（P2）**
 - `JudgeRequest` 的文件键不校验 `..`（`ExecRequest` 校验了，两处标准不一）。

@@ -402,7 +402,7 @@ When Apollo server is run in development mode the page [http://localhost:4000](h
 
 Let's try it out:
 
-![apollo studio Example Query with response allPersons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1x.png)
+![apollo studio Example Query with response allPersons](/learn/fullstackopen/img/i-8-1x.webp)
 
 At the left side Explorer shows the API-documentation that it has automatically generated based on the schema.
 
@@ -432,7 +432,7 @@ The schema contains structural information, but in the code editor the whole con
 
 We need to somehow indicate to the extension that _typeDefs_ contains GraphQL. There are several ways to do this. We'll do it now by adding the type-indicating comment _/* GraphQL */_ before the template literal string:
 
-![VS Code uses syntax highlighting for the GraphQL schema when the comment /* GraphQL */ is added before the template literal string](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1z.png)
+![VS Code uses syntax highlighting for the GraphQL schema when the comment /* GraphQL */ is added before the template literal string](/learn/fullstackopen/img/i-8-1z.webp)
 
 Now the syntax highlighting works. The comment helps the installed extension recognize the string as GraphQL and provide intelligent editor features, but it does not affect the application's runtime. Prettier can now also format the schema.
 
@@ -750,7 +750,7 @@ So the resolver of the <i>address</i> field of the <i>Person</i> type formats th
 
 If we try to create a new person, but the parameters do not correspond with the schema description, the server gives an error message:
 
-![apollo showing error with addPerson GRAPHQL VALIDATION FAILED](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/5x.png)
+![apollo showing error with addPerson GRAPHQL VALIDATION FAILED](/learn/fullstackopen/img/i-8-5x.webp)
 
 So some of the error handling can be automatically done with GraphQL [validation](https://graphql.org/learn/validation/).
 
@@ -789,7 +789,7 @@ const resolvers = {
 
 So if the name to be added already exists in the phonebook, throw *GraphQLError* error.
 
-![apollo showing error BAD_USER_INPUT](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/6new.png)
+![apollo showing error BAD_USER_INPUT](/learn/fullstackopen/img/i-8-6new.webp)
 
 The current code of the application can be found on [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-2), branch <i>part8-2</i>.
 

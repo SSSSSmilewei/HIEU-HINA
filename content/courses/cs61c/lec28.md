@@ -84,7 +84,7 @@
 1. 2SA 4 blocks（组相联）
 1. DM 4 blocks（直接映射）
 
-fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每一列在四个缓存中的每一个里都是一次命中或缺失。
+下图将每次内存访问表示为从左到右的列。每一列在四个缓存中的每一个里都是一次命中或缺失。
 
 ![缓存访问序列图，用红色标记缺失、用白色标记命中，以对比具有 1M 个块的全相联缓存、具有 4 个块的全相联缓存、具有 4 个块的 2 路组相联缓存以及具有 4 个块的直接映射缓存的缺失类别。](https://notes.cs61c.org/content/caches-iii/images/cache-pedantic-misses.png)
 
@@ -141,7 +141,7 @@ fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每
 * 降低缺失代价
 * 降低命中时间
 
-本章中的缓存优化技术会在上述某一类别中提升性能，但往往以损害其他类别为代价。tab-cache-optimizations 总结了复杂度和性能收益。
+本章中的缓存优化技术会在上述某一类别中提升性能，但往往以损害其他类别为代价。下表总结了复杂度和性能收益。
 
 | 技术 | 命中时间 | 缺失代价 | 缺失率 |
 | :-- | :-- | :-- | :-- |
@@ -157,7 +157,7 @@ fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每
 
 ### 更大的块大小
 
-更大的缓存块利用空间局部性，因此会减少强制性缺失。与此同时，更大的缓存块可能因几个原因而代价高昂，如图 fig-figurative-block-size 所示：
+更大的缓存块利用空间局部性，因此会减少强制性缺失。与此同时，更大的缓存块可能因几个原因而代价高昂，如下图所示：
 
 * **缺失代价**：使用更大的缓存块时，在强制性缺失时需要从内存读取更多内容（并在替换时向内存写入更多内容）。更大的缓存块会增加缺失代价。
 * **缺失率**：起初，更大的缓存块会降低缺失率，因为它们改善了**空间局部性**。更大的缓存块会减少缓存中的块数，因此如果缓存较小，更大的缓存块可能增加冲突缺失，甚至容量缺失。换句话说，块数更少可能损害**时间局部性**，并且（在某个拐点之后）提高缺失率。
@@ -167,7 +167,7 @@ fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每
 
 *虽然更大的缓存块起初可以因改善空间局部性而降低缺失率，但它们也会减少缓存中的块数，并可能损害时间局部性。超过某一点后，平均内存访问时间会随着块大小增加而增加。*
 
-fig-data-block-size 更详细地展示了缺失率权衡，这是在 2000 年代早期的一个基准测试上测得的。
+下图更详细地展示了缺失率权衡，这是在 2000 年代早期的一个基准测试上测得的。
 
 ![多个缓存大小下的经验缺失率随块大小变化图。该图比较了 1KB、8KB、16KB、64KB 和 256KB 缓存。每条趋势线在块大小从 16 bytes 增加到 64 bytes 时下降，但随后在块大小从 64 bytes 进一步增加到 256 bytes 时上升。](https://notes.cs61c.org/content/caches-iii/images/data-block-size.png)
 
@@ -177,17 +177,17 @@ fig-data-block-size 更详细地展示了缺失率权衡，这是在 2000 年代
 
 摘自 _Computer Organization: A Quantitative Approach_，附录 B.3：
 
-> 减少容量缺失 [在 fig-data-associativity 中] 的显而易见的方法是增加缓存容量。显而易见的缺点是可能带来更长的命中时间以及更高的成本和功耗。这种技术尤其在片外缓存中很流行。
+> 减少容量缺失（见下图）的显而易见的方法是增加缓存容量。显而易见的缺点是可能带来更长的命中时间以及更高的成本和功耗。这种技术尤其在片外缓存中很流行。
 
-在 fig-data-associativity 中，我们看到随着缓存大小增加，所有缓存相联度下的缺失率都会下降。
+在下图中，我们看到随着缓存大小增加，所有缓存相联度下的缺失率都会下降。
 
 作为一个现代示例，M1 芯片的 L2 缓存大小为 12 MiB——显著大于其 128 KiB 的 L1 缓存。[^apple-m1]
 
 ### 更高的相联度
 
-正如[之前](#sec-cache-misses)所讨论的，更高的相联度通过减少强制性缺失来降低缺失率。
+正如[之前](#sec-cache-misses)所讨论的，更高的相联度通过减少强制性缺失来降低缺失率。（译注：原文如此，按上文应为“减少冲突缺失”。）
 
-_Computer Organization: A Quantitative Approach_ 测量了不同大小和不同相联度的缓存上的缺失率，如图 fig-data-associativity 所示。直接映射缓存（1 路组相联）在所有缓存大小下都具有最高的缺失率。
+_Computer Organization: A Quantitative Approach_ 测量了不同大小和不同相联度的缓存上的缺失率，如下图所示。直接映射缓存（1 路组相联）在所有缓存大小下都具有最高的缺失率。
 
 ![不同缓存相联度下总缺失率随缓存大小变化的图。所有趋势线都显示，随着缓存大小（以 KB 计）增加，缺失率下降。](https://notes.cs61c.org/content/caches-iii/images/data-associativity.png)
 
@@ -197,7 +197,7 @@ _Computer Organization: A Quantitative Approach_ 测量了不同大小和不同�
 
 [^associativity]: 我没有关于这一点的确切来源，但这里有一些片段：_Computer Organization: A Quantitative Approach_ 说：“在许多近期的处理器中，设计者选择更高的相联度，而不是更大的缓存”（第 2.2 节）。该节还提到 ARM Cortex-A8（2005）使用四路组相联缓存。
 
-[^apple-m1]: Yu 等（SEC 2023）表 1 报告称，Apple M1 芯片的 P(erformance)-core 具有 8 路、128-KiB（64B 块，256 组）的 L1 数据缓存，以及 12 路、12-MiB（128B 块，8192 组）的 16 路 L2 缓存。[演示](https://www.usenix.org/conference/usenixsecurity23/presentation/yu-jiyong)、[论文](https://www.usenix.org/system/files/usenixsecurity23-yu-jiyong.pdf)。
+[^apple-m1]: Yu 等（SEC 2023）表 1 报告称，Apple M1 芯片的 P(erformance)-core 具有 8 路、128-KiB（64B 块，256 组）的 L1 数据缓存，以及 12 路、12-MiB（128B 块，8192 组）的 L2 缓存（原文此处又写作“16 路”）。[演示](https://www.usenix.org/conference/usenixsecurity23/presentation/yu-jiyong)、[论文](https://www.usenix.org/system/files/usenixsecurity23-yu-jiyong.pdf)。
 
 ### 多级缓存
 
@@ -205,7 +205,7 @@ _Computer Organization: A Quantitative Approach_ 测量了不同大小和不同�
 >
 > 在上一节中，我们分析了添加 L2 缓存如何通过降低平均缺失代价来改善 AMAT。
 
-我们注意到，实现多级缓存会消耗硬件空间（参见 [较早章节](#sec-multi-level-caches)，关于 [Apple A14 Bionic Chip](#fig-apple-a14) 上的缓存空间。当我们介绍 [关键缓存术语](#sec-cache-terminology) 时，我们还在脚注中指出，Apple M1 芯片的 L1 缓存和 L2 缓存具有大小不同的块。这也使硬件复杂化。尽管如此，多级缓存被广泛用于处理各种应用的现代处理器中。
+我们注意到，实现多级缓存会消耗硬件空间（参见[前面章节](#sec-multi-level-caches)中关于 [Apple A14 Bionic 芯片](#fig-apple-a14)缓存空间的内容）。当我们介绍 [关键缓存术语](#sec-cache-terminology) 时，我们还在脚注中指出，Apple M1 芯片的 L1 缓存和 L2 缓存具有大小不同的块。这也使硬件复杂化。尽管如此，多级缓存被广泛用于处理各种应用的现代处理器中。
 
 ### 其他技术
 

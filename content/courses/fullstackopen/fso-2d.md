@@ -46,7 +46,7 @@ const addNote = event => {
 
 尝试创建一条新笔记时，控制台会出现以下输出：
 
-![控制台中输出的 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/20new.png)
+![控制台中输出的 JSON 数据](/learn/fullstackopen/img/i-2-20new.webp)
 
 新创建的笔记资源保存在 _response_ 对象 <i>data</i> 属性的值里。
 
@@ -54,17 +54,17 @@ const addNote = event => {
 
 可以用检查工具确认 POST 请求发送的请求头是否符合预期：
 
-![开发者工具中显示 localhost:3001/notes 的请求返回 201 created](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/21new1.png)
+![开发者工具中显示 localhost:3001/notes 的请求返回 201 created](/learn/fullstackopen/img/i-2-21new1.webp)
 
 由于 POST 请求中发送的数据是一个 JavaScript 对象，axios 自动知道要把 <i>Content-Type</i> 请求头设为相应的值 <i>application/json</i>。
 
 用 <i>payload</i> 标签页可以查看请求数据：
 
-![开发者工具的 payload 标签页显示 content 和上述 important 字段](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/21new2.png)
+![开发者工具的 payload 标签页显示 content 和上述 important 字段](/learn/fullstackopen/img/i-2-21new2.webp)
 
 <i>response</i> 标签页同样有用，它显示服务器返回了什么数据：
 
-![开发者工具的 response 标签页内容与 payload 相同，但多了 id 字段](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/21new3.png)
+![开发者工具的 response 标签页内容与 payload 相同，但多了 id 字段](/learn/fullstackopen/img/i-2-21new3.webp)
 
 新笔记还没有渲染到屏幕上。这是因为创建笔记时我们没有更新 <i>App</i> 组件的 state。我们来解决这个问题：
 
@@ -93,7 +93,7 @@ const addNote = event => {
 
 查看后端服务器的状态很有帮助，例如通过浏览器：
 
-![后端输出的 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/22.png)
+![后端输出的 JSON 数据](/learn/fullstackopen/img/i-2-22.webp)
 
 这样就能确认我们想发送的数据服务器确实都收到了。
 
@@ -597,7 +597,7 @@ const getAll = () => {
 
 试图修改这条硬编码笔记的重要性时，控制台会出现下面的错误信息。错误说明后端服务器对我们的 HTTP PUT 请求返回了状态码 404 <i>not found</i>。
 
-![开发者工具中的 404 not found 错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/23e.png)
+![开发者工具中的 404 not found 错误](/learn/fullstackopen/img/i-2-23e.webp)
 
 应用应当能妥善处理这类错误情况。除非用户恰好开着控制台，否则他们无从知道出了错。在应用里，唯一能看出出错的迹象是点击按钮后笔记的重要性没有变化。
 
@@ -719,7 +719,7 @@ notes.filter(n => n.id !== id)
 
 让用户可以从电话簿中删除条目。可以为电话簿列表中的每个人提供一个专门的删除按钮。可以用 [window.confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) 方法让用户确认操作：
 
-![练习 2.17 中 window confirm 功能的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/24e.png)
+![练习 2.17 中 window confirm 功能的截图](/learn/fullstackopen/img/i-2-24e.webp)
 
 后端中某个人对应的资源，可以通过向该资源的 URL 发送 HTTP DELETE 请求来删除。比如要删除 <i>id</i> 为 2 的人，就要向 URL <i>localhost:3001/persons/2</i> 发送 HTTP DELETE 请求。该请求不携带任何数据。
 
@@ -742,6 +742,6 @@ const delete = (id) => {
 
 如果此人的信息已经在电话簿中，应用可以请用户确认操作：
 
-![练习 2.18 的确认弹窗截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/teht/16e.png)
+![练习 2.18 的确认弹窗截图](/learn/fullstackopen/img/i-teht-16e.webp)
 
 </div>

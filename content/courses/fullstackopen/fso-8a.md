@@ -398,7 +398,7 @@ Apollo 服务器以开发模式运行时，访问页面 [http://localhost:4000](
 
 我们来试一下：
 
-![Apollo Studio 中的示例查询，响应为 allPersons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1x.png)
+![Apollo Studio 中的示例查询，响应为 allPersons](/learn/fullstackopen/img/i-8-1x.webp)
 
 Explorer 左侧显示的是它根据模式自动生成的 API 文档。
 
@@ -428,7 +428,7 @@ const typeDefs = `
 
 我们需要用某种方式告诉扩展：_typeDefs_ 里装的是 GraphQL。做法有好几种。这里我们在模板字面量字符串前面加上表明类型的注释 _/* GraphQL */_：
 
-![在模板字面量字符串前加上 /* GraphQL */ 注释后，VS Code 对 GraphQL 模式做语法高亮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1z.png)
+![在模板字面量字符串前加上 /* GraphQL */ 注释后，VS Code 对 GraphQL 模式做语法高亮](/learn/fullstackopen/img/i-8-1z.webp)
 
 现在语法高亮生效了。这个注释帮助已安装的扩展把字符串识别为 GraphQL，从而提供智能编辑功能，但它不影响应用运行。Prettier 现在也能格式化这个模式了。
 
@@ -740,7 +740,7 @@ mutation {
 
 如果我们尝试创建一个新联系人，但参数与模式描述不符，服务器会给出错误信息：
 
-![Apollo 显示 addPerson 的 GRAPHQL VALIDATION FAILED 错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/5x.png)
+![Apollo 显示 addPerson 的 GRAPHQL VALIDATION FAILED 错误](/learn/fullstackopen/img/i-8-5x.webp)
 
 可见，一部分错误处理可以由 GraphQL 的[校验](https://graphql.org/learn/validation/)自动完成。
 
@@ -778,7 +778,7 @@ const resolvers = {
 
 这样，如果要添加的名字已经在电话簿里，就抛出 *GraphQLError* 错误。
 
-![Apollo 显示 BAD_USER_INPUT 错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/6new.png)
+![Apollo 显示 BAD_USER_INPUT 错误](/learn/fullstackopen/img/i-8-6new.webp)
 
 应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-2) 上，分支为 <i>part8-2</i>。
 

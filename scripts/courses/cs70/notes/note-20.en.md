@@ -34,7 +34,7 @@ Let us now calculate the expectation of a Poisson random variable. **Theorem 20.
 
 $$\mathbb{E}[X] = \sum_{i=0}^{\infty} i \times \mathbb{P}[X=i] = \sum_{i=1}^{\infty} i \times \frac{\lambda^i}{i!} e^{-\lambda} = \lambda e^{-\lambda} \sum_{i=1}^{\infty} \frac{\lambda^{i-1}}{(i-1)!} = \lambda e^{-\lambda} e^{\lambda} = \lambda.$$
 
-(The second equality drops the $i = 0$ term, which is 0; the third equality pulls out a factor $\lambda$, using $\lambda^i/i! = \lambda \cdot \lambda^{i-1}/i!$ and then $\lambda^{i-1}/i! = \lambda^{i-1}/(i-1)!$; the second-to-last step uses $e^{\lambda} = \sum_{j=0}^{\infty} \lambda^j/j!$ with the substitution $j = i - 1$.) □
+(The second equality drops the $i = 0$ term, which is 0; the third equality pulls out a factor $\lambda$, using $\lambda^i/i! = \lambda \cdot \lambda^{i-1}/i!$ and then $i \cdot \lambda^{i-1}/i! = \lambda^{i-1}/(i-1)!$; the second-to-last step uses $e^{\lambda} = \sum_{j=0}^{\infty} \lambda^j/j!$ with the substitution $j = i - 1$.) □
 
 A plot of the Poisson distribution reveals a curve that rises monotonically to a single peak and then decreases monotonically; the plots for $\lambda = 1, 2, 5, 20$ all show this shape. The peak is as close as possible to the expected value, i.e., at $i = \lfloor \lambda \rfloor$.
 

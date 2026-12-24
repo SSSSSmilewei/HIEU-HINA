@@ -277,7 +277,7 @@ const App = () => {
 
 这个方案不太对劲：
 
-![浏览器显示 left 2，right 1，历史 RLL，total 2](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/33.png)
+![浏览器显示 left 2，right 1，历史 RLL，total 2](/learn/fullstackopen/img/i-1-33.webp)
 
 不知为何，按钮按下总次数总是比实际次数少一。
 
@@ -300,7 +300,7 @@ const App = () => {
 
 控制台揭示了问题所在
 
-![开发者工具控制台显示 left before 4 和 left after 4](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/32.png)
+![开发者工具控制台显示 left before 4 和 left after 4](/learn/fullstackopen/img/i-1-32.webp)
 
 虽然调用 _setLeft(left + 1)_ 给 _left_ 设了新值，但更新之后旧值依然保留着。结果，统计按钮按下次数得到的数偏小：
 
@@ -476,7 +476,7 @@ const App = () => {
 
 如果（其实是当）你的代码编译失败，浏览器像圣诞树一样亮起一片：
 
-![错误截图，指向产生错误的代码行](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/6x.png)
+![错误截图，指向产生错误的代码行](/learn/fullstackopen/img/i-1-6x.webp)
 
 不要再写更多代码，而是**立即**找到并修复问题。在编程史上，还从没有哪段编译不过的代码，在又写了大量代码之后奇迹般地开始工作。我也非常怀疑这种事会在本课程期间发生。
 
@@ -526,11 +526,11 @@ console.log('props value is', props)
 
 一旦执行到 _debugger_ 命令处，程序就会暂停：
 
-![开发者工具中调试器处于暂停状态](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/7a.png)
+![开发者工具中调试器处于暂停状态](/learn/fullstackopen/img/i-1-7a.webp)
 
 切到 <i>Console</i> 标签页，很容易查看变量的当前状态：
 
-![在控制台查看变量的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/8a.png)
+![在控制台查看变量的截图](/learn/fullstackopen/img/i-1-8a.webp)
 
 找到 bug 的原因后，可以删掉 _debugger_ 命令并刷新页面。
 
@@ -538,11 +538,11 @@ console.log('props value is', props)
 
 不写 _debugger_ 命令也可以使用调试器：在 <i>Sources</i> 标签页里添加断点。组件变量的值可以在 _Scope_ 部分查看：
 
-![开发者工具中的断点示例](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/9a.png)
+![开发者工具中的断点示例](/learn/fullstackopen/img/i-1-9a.webp)
 
 强烈推荐给 Chrome 安装 [React developer tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) 扩展。它会给开发者工具添加一个新的 _Components_ 标签页。这个新标签页可以用来查看应用中的各个 React 元素，以及它们的状态和 props：
 
-![react developer tools 扩展的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/10ea.png)
+![react developer tools 扩展的截图](/learn/fullstackopen/img/i-1-10ea.webp)
 
 _App_ 组件的状态是这样定义的：
 
@@ -554,7 +554,7 @@ const [allClicks, setAll] = useState([])
 
 开发者工具按定义顺序显示各个 hook 的状态：
 
-![react 开发者工具中 hook 的状态](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/11ea.png)
+![react 开发者工具中 hook 的状态](/learn/fullstackopen/img/i-1-11ea.webp)
 
 第一个 <i>State</i> 是 <i>left</i> 状态的值，下一个是 <i>right</i> 状态的值，最后一个是 <i>allClicks</i> 状态的值。
 
@@ -1038,7 +1038,7 @@ const App = (props) => {
 
 使用 <i>Button</i> 组件很简单，但向组件传 props 时必须确保用了正确的属性名。
 
-![使用正确属性名的代码截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/12f.png)
+![使用正确属性名的代码截图](/learn/fullstackopen/img/i-1-12f.webp)
 
 ### 不要在组件内部定义组件
 
@@ -1136,29 +1136,29 @@ const App = () => {
 
 Copilot 在多种场景下都很有用。比如，可以用文字描述想要的功能，让 Copilot 为打开的文件生成代码：
 
-![vscode 中的 copilot 输入框](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt1.png)
+![vscode 中的 copilot 输入框](/learn/fullstackopen/img/i-1-gpt1.webp)
 
 如果代码看起来不错，Copilot 就把它添加到文件里：
 
-![copilot 添加的代码](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt2.png)
+![copilot 添加的代码](/learn/fullstackopen/img/i-1-gpt2.webp)
 
 在我们的例子里，Copilot 只创建了一个按钮，事件处理函数 _handleResetClick_ 没有定义。
 
 事件处理函数也可以生成。写出函数的第一行，Copilot 就会给出要生成的功能：
 
-![copilot 的代码建议](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt3.png)
+![copilot 的代码建议](/learn/fullstackopen/img/i-1-gpt3.webp)
 
 在 Copilot 的聊天窗口里，可以要求它解释选中代码区域的功能：
 
-![copilot 在聊天窗口中解释选中代码的工作方式](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt4.png)
+![copilot 在聊天窗口中解释选中代码的工作方式](/learn/fullstackopen/img/i-1-gpt4.webp)
 
 Copilot 对调试也有帮助。把错误信息复制到 Copilot 的聊天窗口里，你会得到问题的解释和修复建议：
 
-![copilot 解释错误并给出修复建议](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt5.png)
+![copilot 解释错误并给出修复建议](/learn/fullstackopen/img/i-1-gpt5.webp)
 
 Copilot 的聊天功能还可以创建更大块的功能。比如下图展示了 Copilot 用 _useState_ hook 创建一个登录组件。
 
-![copilot 按要求创建登录组件](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt6.png)
+![copilot 按要求创建登录组件](/learn/fullstackopen/img/i-1-gpt6.webp)
 
 Copilot 和其他语言模型在编程中的用处因情况而异。语言模型最大的问题是[幻觉（hallucination）](https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence))。大语言模型有时生成看似正确、实则完全错误的回答。在编程中，幻觉代码里的错误往往很快就能发现，因为代码跑不起来。不过，语言模型生成的有些代码起初能运行，却仍藏着问题，比如逻辑错误或安全漏洞。
 
@@ -1170,7 +1170,7 @@ Copilot 和其他语言模型在编程中的用处因情况而异。语言模型
 
 这时值得记起 *The C Programming Language* 合著者 [Brian Kerningham](https://en.wikipedia.org/wiki/Brian_Kernighan) 的那句老话：
 
-![人人都知道，调试程序比当初编写它难一倍。所以，如果你写程序时已经使出了全部聪明才智，你又怎么调试它呢？―― Brian Kernighan](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/kerningham.png)
+![人人都知道，调试程序比当初编写它难一倍。所以，如果你写程序时已经使出了全部聪明才智，你又怎么调试它呢？―― Brian Kernighan](/learn/fullstackopen/img/i-1-kerningham.webp)
 
 换句话说，既然调试比编程难一倍，就不值得写出自己都勉强看懂的代码。如果软件开发者把编程外包给了语言模型，连被调试的代码都看不懂，调试又从何谈起？
 
@@ -1206,7 +1206,7 @@ rm -rf node_modules/ && npm i
 
 应用必须显示每个类别收到的反馈总数。最终应用可以是这样的：
 
-![反馈选项的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/13e.png)
+![反馈选项的截图](/learn/fullstackopen/img/i-1-13e.webp)
 
 注意，应用只需要在单次浏览器会话中工作。刷新页面后，收集到的反馈可以消失。
 
@@ -1245,7 +1245,7 @@ export default App
 
 扩展应用，让它显示关于所收集反馈的更多统计数据：反馈总数、平均分（反馈的分值为：good 1，neutral 0，bad -1）和正面反馈百分比。
 
-![显示平均分和正面百分比的反馈截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/14e.png)
+![显示平均分和正面百分比的反馈截图](/learn/fullstackopen/img/i-1-14e.webp)
 
 <h4>1.8: unicafe 第 3 步</h4>
 
@@ -1279,7 +1279,7 @@ const App = () => {
 
 修改应用，只有在收集到反馈之后才显示统计数据。
 
-![提示尚无反馈的文字截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/15e.png)
+![提示尚无反馈的文字截图](/learn/fullstackopen/img/i-1-15e.webp)
 
 <h4>1.10: unicafe 第 5 步</h4>
 
@@ -1311,11 +1311,11 @@ const Statistics = (props) => {
 
 用 HTML [表格（table）](https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Basics)显示统计数据，让应用大致像这样：
 
-![统计表格的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/16e.png)
+![统计表格的截图](/learn/fullstackopen/img/i-1-16e.webp)
 
 记住让控制台一直开着。如果在控制台里看到这条警告：
 
-![控制台警告](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/17a.png)
+![控制台警告](/learn/fullstackopen/img/i-1-17a.webp)
 
 那就采取必要措施让警告消失。卡住的话，可以试着把错误信息粘贴到搜索引擎里。
 
@@ -1362,13 +1362,13 @@ export default App
 
 完成后的应用大致可以是这样：
 
-![随机名言和下一条按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/18a.png)
+![随机名言和下一条按钮](/learn/fullstackopen/img/i-1-18a.webp)
 
 <h4>1.13*: 名言轶事第 2 步</h4>
 
 扩展应用，让用户可以给当前显示的名言投票。
 
-![添加了投票按钮的名言应用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/19a.png)
+![添加了投票按钮的名言应用](/learn/fullstackopen/img/i-1-19a.webp)
 
 **注意** 把每条名言的票数存在组件状态的数组或对象里。记住，更新存放在对象、数组等复杂数据结构中的状态，正确做法是复制一份状态。
 
@@ -1398,7 +1398,7 @@ copy[2] += 1
 
 现在实现应用的最终版本，显示得票最多的名言：
 
-![得票最多的名言](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/20a.png)
+![得票最多的名言](/learn/fullstackopen/img/i-1-20a.webp)
 
 如果有多条名言并列第一，只显示其中一条就够了。
 

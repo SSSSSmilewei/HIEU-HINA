@@ -38,13 +38,13 @@ The first thing you'll want to do is to fork the example repository under your n
 
 To fork the repository, you can click on the Fork button in the top-right area of the repository view next to the Star button:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/1.png)
+![](/learn/fullstackopen/img/i-11-1.webp)
 
 Once you've clicked on the Fork button, GitHub will start the creation of a new repository called <code>{github_username}/full-stack-open-pokedex</code>.
 
 Once the process has been finished, you should be redirected to your brand-new repository:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/2.png)
+![](/learn/fullstackopen/img/i-11-2.webp)
 
 Clone the project now to your machine. As always, when starting with a new code, the most obvious place to look first is the file <code>package.json</code> 
 
@@ -124,7 +124,7 @@ There is one job named <i>hello\_world\_job</i>, it will be run in a virtual env
 So you may ask, when does GitHub trigger a workflow to be started? There are plenty of [options](https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows) to choose from, but generally speaking, you can configure a workflow to start once:
 
 - An <i>event on GitHub</i> occurs such as when someone pushes a commit to a repository or when an issue or pull request is created
-- A <i>scheduled event</i>, that is specified using the [cron]( https://en.wikipedia.org/wiki/Cron)-syntax, happens
+- A <i>scheduled event</i>, that is specified using the [cron](https://en.wikipedia.org/wiki/Cron)-syntax, happens
 - An <i>external event</i> occurs, for example, a command is performed in an external application such as [Slack](https://slack.com/) or [Discord](https://discord.com/) messaging app
 
 To learn more about which events can be used to trigger workflows, please refer to GitHub Action's [documentation](https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows).
@@ -141,7 +141,7 @@ Create a new Workflow that outputs "Hello World!" to the user. For the setup, yo
 
 To see what your GitHub Action workflow has done, you can navigate to the **Actions** tab in GitHub where you should see the workflows in your repository and the steps they implement. The output of your Hello World workflow should look something like this with a properly configured workflow.
 
-![A properly configured Hello World workflow](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/3.png)
+![A properly configured Hello World workflow](/learn/fullstackopen/img/i-11-3.webp)
 
 You should see the "Hello World!" message as an output. If that's the case then you have successfully gone through all the necessary steps. You have your first GitHub Actions workflow active! 
 
@@ -155,7 +155,7 @@ Both of these are easy steps, and just running commands [date](https://man7.org/
 
 Your workflow should now look like this
 
-![Date and dir content in the workflow](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/4.png)
+![Date and dir content in the workflow](/learn/fullstackopen/img/i-11-4.webp)
 
 As the output of the command <code>ls -l</code> shows, by default, the virtual environment that runs our workflow <i>does not</i> have any code!
 
@@ -282,7 +282,7 @@ Implement or <i>copy-paste</i> the "Lint" workflow and commit it to the reposito
 
 Push your code and navigate to "Actions" tab and click on your newly created workflow on the left. You should see that the workflow run has failed:
 
-![Linting to workflow](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/5.png)
+![Linting to workflow](/learn/fullstackopen/img/i-11-5.webp)
 
 #### 11.6 Fix the code
 
@@ -292,13 +292,13 @@ A couple of hints. One of the errors is best to be fixed by specifying proper <i
 
 Make the necessary changes to the source code so that the lint workflow passes. Once you commit new code the workflow will run again and you will see updated output where all is green again:
 
-![Lint error fixed](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/6.png)
+![Lint error fixed](/learn/fullstackopen/img/i-11-6.webp)
 
 #### 11.7 Building and testing
 
 Let's expand on the previous workflow that currently does the linting of the code. Edit the workflow and similarly to the lint command add commands for build and test. After this step outcome should look like this
 
-![tests fail...](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/7.png)
+![tests fail...](/learn/fullstackopen/img/i-11-7.webp)
 
 As you might have guessed, there are some problems in code...
 
@@ -308,7 +308,7 @@ Investigate which test fails and fix the issue in the code (do not change the te
 
 Once you have fixed all the issues and the Pokedex is bug-free, the workflow run will succeed and show green!
 
-![tests fixed](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/8.png)
+![tests fixed](/learn/fullstackopen/img/i-11-8.webp)
 
 #### 11.9 Simple end-to-end tests
 
@@ -399,7 +399,7 @@ Once you are sure that the pipeline works, <i>write another test</i> that ensure
 
 The end result should be something like this
 
-![e2e tests](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/9.png)
+![e2e tests](/learn/fullstackopen/img/i-11-9.webp)
 
 End-to-end tests are nice since they give us confidence that software works from the end user's perspective. The price we have to pay is the slower feedback time. Now executing the whole workflow takes quite much longer.
 

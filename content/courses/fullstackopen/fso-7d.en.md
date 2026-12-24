@@ -37,7 +37,7 @@ Read the section [Error boundary](https://fullstackopen.com/en/part7/miscellaneo
 
 The error boundary should be added to the app so that the navigation bar remains outside it. If a rendering error occurs anywhere in the rest of the application, the error boundary catches it and displays a user-friendly error message like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b1.png)
+![](/learn/fullstackopen/img/i-7-b1.webp)
 
 You can simulate a rendering error by temporarily throwing an exception inside one of your components, for example:
 
@@ -54,15 +54,15 @@ const BlogList = ({ blogs }) => {
 
 App has also another kind of error. If user tries to navigate to a non existing route such as
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b2.png)
+![](/learn/fullstackopen/img/i-7-b2.webp)
 
 or
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b3.png)
+![](/learn/fullstackopen/img/i-7-b3.webp)
 
 the result is a blank page. Fix the routing so that navigating to a non-existing path shows a proper "Page not found" message instead. React Router's [splat route](https://reactrouter.com/start/framework/routing#splats) (<i>path="*"</i>) is the right tool for this: it matches any path that no other route covers. The result should look like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b4.png)
+![](/learn/fullstackopen/img/i-7-b4.webp)
 
 #### 7.10: Automatic Code Formatting
 
@@ -154,23 +154,23 @@ Also take the [useField](https://fullstackopen.com/en/part7/more_about_react_hoo
 
 Implement a view to the application that displays all of the basic information related to users:
 
-![browser blogs with users table showing blogs created](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b5.png)
+![browser blogs with users table showing blogs created](/learn/fullstackopen/img/i-7-b5.webp)
 
 #### 7.17: Individual User View
 
 Implement a view for individual users that displays all of the blog posts added by that user:
 
-![browser blogs showing users added blogs](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b6.png)
+![browser blogs showing users added blogs](/learn/fullstackopen/img/i-7-b6.webp)
 
 You can access this view by clicking the name of the user in the view that lists all users:
 
-![browser blogs showing clickable users](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/b7.png)
+![browser blogs showing clickable users](/learn/fullstackopen/img/i-7-b7.webp)
 
 #### 7.18: Comments, step 1
 
 Implement the functionality for commenting the blog posts:
 
-![browser blogs showing list of comments for a blog](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/u8.png)
+![browser blogs showing list of comments for a blog](/learn/fullstackopen/img/i-7-u8.webp)
 
 Comments should be anonymous, meaning that they are not associated with the user who left the comment.
 
@@ -182,7 +182,7 @@ An appropriate mechanism for adding comments to a blog post would be an HTTP POS
 
 Extend your application so that users can add comments to blog posts from the frontend:
 
-![browser showing comments added via frontend](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/u9.png)
+![browser showing comments added via frontend](/learn/fullstackopen/img/i-7-u9.webp)
 
 #### 7.20: Styling
 

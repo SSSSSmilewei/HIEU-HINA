@@ -20,7 +20,7 @@ export default { getAll, create, update }
 
 现在前端向 <http://localhost:3001/api/notes> 发送的 GET 请求由于某种原因不起作用：
 
-![开发者工具中显示 GET 请求出错](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/3ae.png)
+![开发者工具中显示 GET 请求出错](/learn/fullstackopen/img/i-3-3ae.webp)
 
 这是怎么回事？从浏览器和 Postman 访问后端明明一点问题都没有。
 
@@ -72,7 +72,7 @@ app.use(cors())
 
 现在应用的配置是这样的：
 
-![React 应用与浏览器的示意图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/100_25.png)
+![React 应用与浏览器的示意图](/learn/fullstackopen/img/i-3-100-25.webp)
 
 在浏览器中运行的 React 应用现在从运行在 localhost:3001 的 node/express 服务器获取数据。
 
@@ -200,31 +200,31 @@ fly deploy
 
 登录后，创建一个新的「web service」：
 
-![显示创建新 Web Service 选项的图片](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r1.png)
+![显示创建新 Web Service 选项的图片](/learn/fullstackopen/img/i-3-r1.webp)
 
 然后把应用仓库连接到 Render：
 
-![显示 Render 上应用仓库的图片](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r2.png)
+![显示 Render 上应用仓库的图片](/learn/fullstackopen/img/i-3-r2.webp)
 
 连接似乎要求应用仓库是公开的。
 
 接下来定义基本配置。如果应用<i>不</i>在仓库根目录，就需要给 <i>Root directory</i> 填上合适的值：
 
-![显示 Root Directory 字段为可选项的图片](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r3.png)
+![显示 Root Directory 字段为可选项的图片](/learn/fullstackopen/img/i-3-r3.webp)
 
 之后应用就在 Render 上启动了。控制面板会显示应用状态和应用运行的 URL：
 
-![图片左上角显示应用状态和 URL](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r4.png)
+![图片左上角显示应用状态和 URL](/learn/fullstackopen/img/i-3-r4.webp)
 
 根据[文档](https://render.com/docs/deploys)，每次向 GitHub 提交 commit 应该都会重新部署应用。由于某种原因，这并不总是生效。
 
 好在也可以手动重新部署应用：
 
-![菜单中高亮显示部署最新 commit 的选项](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r5.png)
+![菜单中高亮显示部署最新 commit 的选项](/learn/fullstackopen/img/i-3-r5.webp)
 
 另外，应用日志可以在控制面板中查看：
 
-![图片左侧高亮 logs 标签页，右侧是应用日志](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r7.png)
+![图片左侧高亮 logs 标签页，右侧是应用日志](/learn/fullstackopen/img/i-3-r7.webp)
 
 从日志中可以看到应用在 10000 端口启动。应用代码通过环境变量 PORT 获得正确的端口，所以后端的 <i>index.js</i> 文件务必已经改成下面这样：
 
@@ -267,7 +267,7 @@ cp -r dist ../backend
 
 现在后端目录应该是这样的：
 
-![bash 中执行 ls 显示 dist 目录的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/27v.png)
+![bash 中执行 ls 显示 dist 目录的截图](/learn/fullstackopen/img/i-3-27v.webp)
 
 要让 Express 显示<i>静态内容</i>，即页面 <i>index.html</i> 以及它获取的 JavaScript 等，需要用到 Express 内置的一个叫做 [static](http://expressjs.com/en/starter/static-files.html) 的中间件。
 
@@ -299,7 +299,7 @@ const getAll = () => {
 
 现在可以从<i>后端</i>地址 <http://localhost:3001> 使用这个应用了：
 
-![localhost:3001 上的笔记应用](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/28new.png)
+![localhost:3001 上的笔记应用](/learn/fullstackopen/img/i-3-28new.webp)
 
 现在我们的应用工作方式和第 0 部分学过的[单页应用](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#single-page-app)示例完全一样。
 
@@ -328,11 +328,11 @@ const getAll = () => {
 
 React 代码从服务器地址 <http://localhost:3001/api/notes> 获取笔记并渲染到屏幕上。在开发者控制台的 <i>Network</i> 标签页中可以看到服务器和浏览器之间的通信：
 
-![后端上笔记应用的 Network 标签页](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/29new.png)
+![后端上笔记应用的 Network 标签页](/learn/fullstackopen/img/i-3-29new.webp)
 
 为产品部署准备好的配置如下：
 
-![可部署的 React 应用示意图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/101.png)
+![可部署的 React 应用示意图](/learn/fullstackopen/img/i-3-101.webp)
 
 和在开发环境中运行应用不同，现在一切都在运行于 localhost:3001 的同一个 node/express 后端里。浏览器访问页面时，渲染文件 <i>index.html</i>，它让浏览器去获取生产版本的 React 应用。React 应用开始运行后，从地址 localhost:3001/api/notes 获取 json 数据。
 
@@ -352,7 +352,7 @@ fly deploy
 
 应用运行得很完美，只是我们还没有在后端添加修改笔记重要性的功能。
 
-![笔记应用截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/30new.png)
+![笔记应用截图](/learn/fullstackopen/img/i-3-30new.webp)
 
 <i>**注意：**修改重要性的功能目前还**不能**用，因为后端还没有实现它。</i>
 
@@ -362,7 +362,7 @@ fly deploy
 
 现在的配置如下：
 
-![部署在 fly.io 上的 React 应用示意图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/102.png)
+![部署在 fly.io 上的 React 应用示意图](/learn/fullstackopen/img/i-3-102.webp)
 
 node/express 后端现在位于 Fly.io/Render 服务器上。访问根地址时，浏览器加载并执行 React 应用，该应用从 Fly.io/Render 服务器获取 json 数据。
 
@@ -436,7 +436,7 @@ npm config set script-shell "C:\\Program Files\\git\\bin\\bash.exe"
 
 前端的改动导致它在开发模式下（用命令 _npm run dev_ 启动时）不能用了，因为与后端的连接不通。
 
-![开发者工具 Network 中获取笔记返回 404](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/32new.png)
+![开发者工具 Network 中获取笔记返回 404](/learn/fullstackopen/img/i-3-32new.webp)
 
 原因是后端地址改成了相对 URL：
 

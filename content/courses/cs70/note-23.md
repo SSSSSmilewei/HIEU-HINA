@@ -8,7 +8,7 @@
 
 要把 $n$ 取多大，才能保证估计量 $\hat{p}$ 与真实偏差 $p$ 的误差不超过 $\varepsilon$，即 $|\hat{p} - p| \le \varepsilon$？答案是：我们永远无法**绝对**保证 $|\hat{p} - p| \le \varepsilon$。这是因为 $S_n$ 是一个可以取 $0$ 到 $n$ 之间任何整数值的随机变量，于是 $\hat{p} = \frac{1}{n}S_n$ 也是可以取 $0$ 到 $1$ 之间任何值的随机变量。所以无论真实偏差 $p \in (0, 1)$ 是多少，$n$ 次抛掷中都有可能出现 $n$ 个正面（这发生的概率是 $p^n$），此时 $S_n = n$、$\hat{p} = 1$；同样也可能 $n$ 次全是反面（这发生的概率是 $(1-p)^n$），此时 $S_n = 0$、$\hat{p} = 0$。
 
-既然无法要求绝对把握，我们退一步，只要求 $|\hat{p} - p| \le \varepsilon$ 以**置信度** $1-\delta$ 成立，即 $\mathbb{P}[|\hat{p} - p| \le \varepsilon] \ge 1-\delta$。也就是说：有较小的概率 $\delta$ 会犯超过 $\varepsilon$ 的误差，但以至少 $1-\delta$ 的概率，估计会非常接近 $p$。现在可以陈述本讲的结果：要保证 $\mathbb{P}[|\hat{p} - p| \le \varepsilon] \ge 1-\delta$，只要把硬币抛这么多次就够了：
+既然无法要求绝对把握，我们退一步，只要求 $|\hat{p} - p| \le \varepsilon$ 以**置信度** $1-\delta$ 成立，即 $\mathbb{P}[|\hat{p} - p| \le \varepsilon] \ge 1-\delta$。也就是说：有较小的概率 $\delta$ 会犯超过 $\varepsilon$ 的误差，但以至少 $1-\delta$ 的概率，估计会非常接近 $p$。现在可以陈述本讲的结果：要保证 $\mathbb{P}[|\hat{p} - p| \le \varepsilon] \ge 1-\delta$，只要抛 $n$ 次硬币就够了，其中
 
 $$n \ge \frac{1}{4\varepsilon^2\delta}$$
 
@@ -16,7 +16,7 @@ $$n \ge \frac{1}{4\varepsilon^2\delta}$$
 
 ## 马尔可夫不等式
 
-在讨论切比雪夫不等式之前，先证明一个更简单的界，它只适用于**非负**随机变量（即只取非负值的随机变量）。马尔可夫不等式的直观含义类似「不可能人人得分都高于平均分」：更准确地说（假设得分非负），得分至少达到平均值两倍的人至多占一半。
+在讨论切比雪夫不等式之前，先证明一个更简单的界，它只适用于**非负**随机变量（即只取 $\ge 0$ 的值的随机变量）。马尔可夫不等式的直观含义类似「不可能人人得分都高于平均分」：更准确地说（假设得分非负），得分至少达到平均值两倍的人至多占一半。
 
 **定理 23.1（马尔可夫不等式）。** 设 $X$ 是非负随机变量（即对一切 $\omega \in \Omega$ 有 $X(\omega) \ge 0$）且均值有限，则对任意正常数 $c$，
 
@@ -60,7 +60,7 @@ $$\mathbb{P}\!\left[X \ge \tfrac{3}{4}n\right] \le \frac{\mathbb{E}[X]}{\tfrac{3
 
 $$\mathbb{P}\!\left[X \ge \tfrac{3}{4}n\right] = \sum_{k=\lceil 3n/4 \rceil}^{n} \binom{n}{k}\frac{1}{2^n}$$
 
-$n = 10$ 时约为 $5.5 \times 10^{-2}$，$n = 100$ 时约为 $2.8 \times 10^{-7}$。这些数值表明 $\mathbb{P}[X \ge \frac{3}{4}n]$ 随 $n$ 增大而减小，而马尔可夫不等式给出的却是一个恒为 $\frac{2}{3}$ 的界——对这个例子来说，它并不是一个很好的上界。下一节我们看如何得到更好的界。
+$n = 10$ 时约为 $5.5 \times 10^{-2}$，$n = 100$ 时约为 $2.8 \times 10^{-7}$。这些数值表明 $\mathbb{P}[X \ge \frac{3}{4}n]$ 随 $n$ 增大而减小，所以马尔可夫不等式对这个例子给出的上界并不理想。下一节我们看如何得到更好的界。
 
 ## 切比雪夫不等式
 
@@ -78,7 +78,7 @@ $$\mathbb{P}[|X-\mu| \ge c] = \mathbb{P}[Y \ge c^2] \le \frac{\mathbb{E}[Y]}{c^2
 
 停下来体会一下切比雪夫不等式说了什么：偏离均值某个给定幅度 $c$（无论向上还是向下——注意绝对值号）的概率至多是 $\frac{\mathrm{Var}(X)}{c^2}$。正如所料，方差越小，这一偏差概率就越小。切比雪夫不等式有一个直接推论：
 
-**推论 23.1。** 对任何期望有限、标准差 $\sigma = \sqrt{\mathrm{Var}(X)}$ 有限的随机变量 $X$，有
+**推论 23.1。** 对任何期望 $\mathbb{E}[X] = \mu$ 有限、标准差 $\sigma = \sqrt{\mathrm{Var}(X)}$ 有限的随机变量 $X$ 以及任意常数 $k > 0$，有
 
 $$\mathbb{P}[|X-\mu| \ge k\sigma] \le \frac{1}{k^2}$$
 
@@ -122,7 +122,7 @@ $$\mathbb{P}[|\hat{p}-p| \ge \varepsilon] \le \frac{\mathrm{Var}(\hat{p})}{\vare
 
 $$n \ge \frac{\sigma^2}{\varepsilon^2\delta}$$
 
-现在回忆 $\sigma^2 = \mathrm{Var}(X_i)$ 是单个样本 $X_i$ 的方差。由于 $X_i$ 是满足 $\mathbb{P}[X_i = 1] = p$ 的指示随机变量，有 $\sigma^2 = p(1-p)$，于是上式变为 $n \ge \frac{p(1-p)}{\varepsilon^2\delta}$。由于 $p(1-p)$ 在 $p = \frac{1}{2}$ 时取到最大值（用微积分即可证明，原书脚注 1），可以得出：取
+现在回忆 $\sigma^2 = \mathrm{Var}(X_i)$ 是单个样本 $X_i$ 的方差。由于 $X_i$ 是满足 $\mathbb{P}[X_i = 1] = p$ 的指示随机变量，有 $\sigma^2 = p(1-p)$，于是上式变为 $n \ge \frac{p(1-p)}{\varepsilon^2\delta}$。由于 $p(1-p)$ 在 $p = \frac{1}{2}$ 时取到最大值（用微积分即可证明，原书脚注 1），可以得出：只要 $n$ 满足下式就足够了：
 
 $$n \ge \max_{p}\frac{p(1-p)}{\varepsilon^2\delta} = \frac{1}{4\varepsilon^2\delta}$$
 
@@ -134,7 +134,7 @@ $$n \ge \max_{p}\frac{p(1-p)}{\varepsilon^2\delta} = \frac{1}{4\varepsilon^2\del
 
 ### 估计一般期望
 
-如果想估计的东西比硬币偏差更复杂一些呢？例如估计美国人的平均财富。这可以建模为：估计一个未知概率分布的期望值。做法与之前完全一样，只是现在 $X_1, X_2, \ldots, X_n$ 改为从未知分布中独立抽取。显然 $\mathbb{E}[X_i] = \mu$ 正是我们要估计的期望。取估计量
+如果想估计的东西比硬币偏差更复杂一些呢？例如估计美国人的平均财富。这可以建模为：估计一个未知概率分布的期望值。做法与之前完全一样，只是现在 $X_1, X_2, \ldots, X_n$ 改为从未知分布中独立抽取。显然 $\mathbb{E}[X_i] = \mu$ 正是我们要估计的期望。我们对 $\mu$ 的估计量是
 
 $$\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n}X_i$$
 
@@ -154,7 +154,7 @@ $$n \ge \frac{\sigma^2}{\mu^2}\times\frac{1}{\varepsilon^2\delta}$$
 
 前几节的估计方法建立在一个我们日常生活中习以为常的原则之上，即**大数定律**（Law of Large Numbers，LLN）。它断言：如果对某个随机变量观测很多次并取平均，那么这个平均值会收敛到一个定值——当然，这个值就是该随机变量的期望。换言之，取平均能抹平较大的起伏，而且平均的次数越多，抹平得越彻底。
 
-**定理 23.3（大数定律）。** 设 $X_1, X_2, \ldots$ 是独立同分布（independent and identically distributed，i.i.d.）随机变量序列，具有共同有限期望 $\mathbb{E}[X_i] = \mu$，则部分和 $S_n = X_1 + X_2 + \cdots + X_n$ 满足：对任意（无论多小的）$\varepsilon > 0$，
+**定理 23.3（大数定律）。** 设 $X_1, X_2, \ldots$ 是独立同分布（independent and identically distributed，i.i.d.）随机变量序列，对所有 $i$ 具有共同有限期望 $\mathbb{E}[X_i] = \mu$，则部分和 $S_n = X_1 + X_2 + \cdots + X_n$ 满足：对任意（无论多小的）$\varepsilon > 0$，
 
 $$\mathbb{P}\!\left[\left|\tfrac{1}{n}S_n - \mu\right| \ge \varepsilon\right] \to 0 \quad \text{as } n \to \infty$$
 

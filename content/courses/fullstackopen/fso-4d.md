@@ -6,7 +6,7 @@
 
 基于 token 的身份认证原理如下面的时序图所示：
 
-![基于 token 的身份认证时序图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/16new.png)
+![基于 token 的身份认证时序图](/learn/fullstackopen/img/i-4-16new.webp)
 
 - 用户首先通过用 React 实现的登录表单登录
     - 我们会在[第 5 部分](https://fullstackopen.com/en/part5)把登录表单加到前端
@@ -126,7 +126,7 @@ app.use('/api/login', loginRouter)
 
 用 VS Code REST-client 试着登录：
 
-![用 vscode rest 发送带用户名和密码的 post 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/17e.png)
+![用 vscode rest 发送带用户名和密码的 post 请求](/learn/fullstackopen/img/i-4-17e.webp)
 
 行不通。控制台打印出如下内容：
 
@@ -141,11 +141,11 @@ _jwt.sign(userForToken, process.env.SECRET)_ 这条命令失败了：我们忘�
 
 登录成功会返回用户信息和 token：
 
-![vs code rest 响应显示用户信息和 token](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/18ea.png)
+![vs code rest 响应显示用户信息和 token](/learn/fullstackopen/img/i-4-18ea.webp)
 
 用户名或密码错误时，返回错误信息和相应的状态码：
 
-![vs code rest 对错误登录信息的响应](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/19ea.png)
+![vs code rest 对错误登录信息的响应](/learn/fullstackopen/img/i-4-19ea.webp)
 
 ### 限制只有登录用户能创建笔记
 
@@ -249,11 +249,11 @@ if (!decodedToken.id) {
 
 用 Postman 操作如下所示：
 
-![在 postman 中添加 bearer token](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/20new.png)
+![在 postman 中添加 bearer token](/learn/fullstackopen/img/i-4-20new.webp)
 
 用 Visual Studio Code REST client 则是这样
 
-![在 vscode 中添加 bearer token 的示例](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/21new.png)
+![在 vscode 中添加 bearer token 的示例](/learn/fullstackopen/img/i-4-21new.webp)
 
 当前应用代码可以在 [GitHub](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-9) 的 <i>part4-9</i> 分支中找到。
 
@@ -374,7 +374,7 @@ npm uninstall bcrypt
 
 用户列表可以是下面这个样子：
 
-![浏览器访问 api/users 显示两个用户的 JSON 数据](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/22.png)
+![浏览器访问 api/users 显示两个用户的 JSON 数据](/learn/fullstackopen/img/i-4-22.webp)
 
 #### 4.16*：博客列表扩展，第 4 步
 
@@ -397,11 +397,11 @@ npm uninstall bcrypt
 
 修改列出所有博客的功能，让每篇博客同时显示创建者的用户信息：
 
-![api/blogs 的 JSON 数据中内嵌了创建者的用户信息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/23e.png)
+![api/blogs 的 JSON 数据中内嵌了创建者的用户信息](/learn/fullstackopen/img/i-4-23e.webp)
 
 列出所有用户时也显示每个用户创建的博客：
 
-![api/users 的 JSON 数据中内嵌了博客](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/24e.png)
+![api/users 的 JSON 数据中内嵌了博客](/learn/fullstackopen/img/i-4-24e.webp)
 
 #### 4.18：博客列表扩展，第 6 步
 

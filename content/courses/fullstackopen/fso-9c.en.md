@@ -284,7 +284,7 @@ Let's add an npm script for running the application in production mode:
 
 When we run the app with *npm start*, we can verify that the production build also works:
 
-![browser showing pong from localhost:3000/ping](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/15a.png)
+![browser showing pong from localhost:3000/ping](/learn/fullstackopen/img/i-9-15a.webp)
 
 Now we have a minimal working pipeline for developing our project.
 With the help of our compiler and ESlint, we ensure that good code quality is maintained. With this base, we can start creating an app that we could, later on, deploy into a production environment.
@@ -324,7 +324,7 @@ You should be able to use the frontend without a functioning backend.
 
 Ensure that the backend answers the ping request that the *frontend* has made on startup. Check the developer tools to make sure it works:
 
-![dev tools showing ping failed](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/16a.png)
+![dev tools showing ping failed](/learn/fullstackopen/img/i-9-16a.webp)
 
 You might also want to have a look at the *console* tab. If something fails, [part 3](https://fullstackopen.com/en/part3) of the course shows how the problem can be solved.
 
@@ -444,7 +444,7 @@ export default {
 
 But something is not right:
 
-![vscode asking to consider using resolveJsonModule since can't find module](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/17x.png)
+![vscode asking to consider using resolveJsonModule since can't find module](/learn/fullstackopen/img/i-9-17x.webp)
 
 The hint says we might want to use *resolveJsonModule*. Let's add it to our tsconfig:
 
@@ -524,7 +524,7 @@ export default {
 
 But since the JSON already has its values declared, assigning a type for the data set results in an error:
 
-![vscode showing string not assignable to weather error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/19b.png)
+![vscode showing string not assignable to weather error](/learn/fullstackopen/img/i-9-19b.webp)
 
 The end of the error message reveals the problem: the *weather* fields are incompatible. In *DiaryEntry*, we specified that its type is *Weather*, but the TypeScript compiler had inferred its type to be *string*.
 
@@ -770,7 +770,7 @@ const getNonSensitiveEntries = (): DiaryEntry[] => {
 
 we would get the following error:
 
-![vs code error - comment is declared here](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/22b.png)
+![vs code error - comment is declared here](/learn/fullstackopen/img/i-9-22b.webp)
 
 Again, the last line of the error message is the most helpful one. Let's undo this undesired modification.
 
@@ -799,7 +799,7 @@ export default router;
 
 The response is what we expect it to be:
 
-![browser api/diaries shows three json objects](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/26.png)
+![browser api/diaries shows three json objects](/learn/fullstackopen/img/i-9-26.webp)
 
 ### Typing the request and response
 
@@ -839,7 +839,7 @@ router.get('/', (_req, res: Response<NonSensitiveDiaryEntry[]>) => {
 
 If we now try to respond with wrong type of data, the code does not compile
 
-![vscode error unsafe assignment of any value](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/ts1.png)
+![vscode error unsafe assignment of any value](/learn/fullstackopen/img/i-9-ts1.webp)
 
 Simillarly the request parameter has the type _Request_ that is also a generic type. We shall have a closer look on it later on.
 
@@ -865,11 +865,11 @@ In this exercise, you may assume that field *gender* has type *string*.
 
 Try the endpoint with your browser and ensure that *ssn* is not included in the response:
 
-![api/patients browser shows no ssn in patients json](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/22g.png)
+![api/patients browser shows no ssn in patients json](/learn/fullstackopen/img/i-9-22g.webp)
 
 After creating the endpoint, ensure that the *frontend* shows the list of patients:
 
-![browser showing list of patients](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/22h.png)
+![browser showing list of patients](/learn/fullstackopen/img/i-9-22h.webp)
 
 </div>
 
@@ -899,7 +899,7 @@ export default {
 
 But once again, a new problem emerges:
 
-![vscode error can't assign undefined to DiaryEntry](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/23e.png)
+![vscode error can't assign undefined to DiaryEntry](/learn/fullstackopen/img/i-9-23e.webp)
 
 The issue is that there is no guarantee that an entry with the specified id can be found.
 It is good that we are made aware of this potential problem already at compile phase. Without TypeScript, we would not be warned about this problem, and in the worst-case scenario, we could have ended up returning an *undefined* object instead of informing the user about the specified entry not being found.
@@ -1026,7 +1026,7 @@ Now the code looks much cleaner!
 
 There is still a complaint from our code:
 
-![vscode error unsafe assignment of any value](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/43.png)
+![vscode error unsafe assignment of any value](/learn/fullstackopen/img/i-9-43.webp)
 
 The cause is the ESlint rule [@typescript-eslint/no-unsafe-assignment](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/no-unsafe-assignment.md) that prevents us from assigning the fields of a request body to variables.
 
@@ -1123,7 +1123,7 @@ Once again, we have a type issue: what is the type of the parameter *object*? Si
 
 However, if we type the object as *any*, ESlint complains about that:
 
-![vscode eslint showing object should be typed something non-any and that its defined but never used](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/61new.png)
+![vscode eslint showing object should be typed something non-any and that its defined but never used](/learn/fullstackopen/img/i-9-61new.webp)
 
 We could ignore the ESlint rule but a better idea is to follow one of the advices the editor gives in the *Quick Fix* and set the parameter type to *unknown*:
 
@@ -1206,11 +1206,11 @@ If the type guard function returns true, the TypeScript compiler knows that the 
 
 Before the type guard is called, the actual type of the variable *comment* is not known:
 
-![vscode hovering over isString(comment) shows type unknown](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/28e-21.png)
+![vscode hovering over isString(comment) shows type unknown](/learn/fullstackopen/img/i-9-28e-21.webp)
 
 But after the call, if the code proceeds past the exception (that is, the type guard returned true), then the compiler knows that *comment* is of type *string*:
 
-![vscode hovering over return comment shows type string](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/29e-21.png)
+![vscode hovering over return comment shows type string](/learn/fullstackopen/img/i-9-29e-21.webp)
 
 The use of a type guard that returns a type predicate is one way to do [type narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), that is, to give a variable a more strict or accurate type. As we will soon see there are also other kind of [type guards](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) available.
 
@@ -1320,7 +1320,7 @@ Note that we need to take the string representation of the enum values for the c
 
 One issue arises after these changes. Our data in file *data/entries.ts* does not conform to our types anymore:
 
-![vscode error rainy is not assignable to type Weather](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/30.png)
+![vscode error rainy is not assignable to type Weather](/learn/fullstackopen/img/i-9-30.webp)
 
 This is because we cannot just assume a string is an enum.
 
@@ -1438,7 +1438,7 @@ If a field, e.g. *comment* would be optional, the type narrowing should take tha
 
 If we now try to create a new diary entry with invalid or missing fields, we are getting an appropriate error message:
 
-![postman showing 400 bad request with incorrect or missing visibility - awesome](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/62new.png)
+![postman showing 400 bad request with incorrect or missing visibility - awesome](/learn/fullstackopen/img/i-9-62new.webp)
 
 The source code of the application can be found on [GitHub](https://github.com/fullstack-hy2020/flight-diary/tree/part1).
 
@@ -1612,7 +1612,7 @@ router.post('/', (req, res) => {
 
 The response in case of error looks pretty good:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/ts-zod1.png)
+![](/learn/fullstackopen/img/i-9-ts-zod1.webp)
 
 We could develop our solution still some steps further. Our type definitions currently look like this:
 

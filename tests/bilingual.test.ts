@@ -86,4 +86,26 @@ describe("bilingual paragraph interleaving", () => {
     // English heading should not keep duplicate id="sec"
     expect((html.match(/id="sec"/g) ?? []).length).toBe(1);
   });
+
+  test("英文多出一大段时单独显示，不会和下一段拼在一起", () => {
+    const extra = "This whole paragraph only exists in the English edition. ".repeat(12).trim();
+    const en = `## A\n\nCalling \`foo\` returns how many items are waiting.\n\n${extra}\n\nSee https://a.com/x for \`bar\`, which waits for one item.`;
+    const zh = "## 甲\n\n调用 `foo` 会返回还有多少个元素在等待。\n\n`bar` 见 https://a.com/x，它会等到来了一个元素为止。";
+    const rows = alignBilingualBlocks(splitMdBlocks(en), splitMdBlocks(zh));
+    expect(rows).toContainEqual({ kind: "pair", en: extra, zh: "" });
+    expect(rows.at(-1)).toMatchObject({ kind: "pair", zh: "`bar` 见 https://a.com/x，它会等到来了一个元素为止。" });
+  });
+
+  test("只有注释不同的代码、同名的中英配图、装着代码的折叠块只显示一次", () => {
+    const code = (note: string) => ["```python", `# ${note}`, "def square(x):", "    return x * x", "```"].join("\n");
+    const page = (img: string, note: string) => `![${note}](/learn/x/img/${img}a.webp)\n\n${code(note)}\n\n<details><summary>Python</summary>\n\n${code(note)}\n\n</details>`;
+    const rows = alignBilingualBlocks(splitMdBlocks(page("en/", "square it")), splitMdBlocks(page("", "平方")));
+    expect(rows.map((r) => r.kind)).toEqual(["shared", "shared", "shared"]);
+    expect(JSON.stringify(rows)).not.toContain("square it");
+  });
+
+  test("HTML 注释里有空行也不会漏出来，视频标记留着", () => {
+    const blocks = splitMdBlocks("甲\n\n<!-- 旧图\n\n:::{figure} a.png\n-->\n\n<!-- video: abc -->\n\n乙");
+    expect(blocks.map((b) => b.text)).toEqual(["甲", "<!-- video: abc -->", "乙"]);
+  });
 });

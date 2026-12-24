@@ -73,8 +73,8 @@ GlobalSymbolDef ::= "global" SYMBOL "=" GlobalMemoryDeclaration;
 Global symbols cannot have the same name as other global symbols, and local symbols (symbols located inside a function) cannot have the same name as other global symbols or local symbols. The above rules apply to both named symbols and temporary symbols.
 
 > **Note:** For simplicity, the IR generator may allow users to define symbols with duplicate names; in this case, the generator needs to automatically rename duplicate symbols, for example, changing symbol `%name` to `%name_1`. In this way, users can mark all `while` exits as `%while_exit` without worrying about name conflicts between different exits.
-<br><br>
-Of course, the above automatic renaming convention is only valid when users use the IR generator to generate IR. If users decide to directly generate textual IR, they need to ensure themselves that the names of all symbols do not conflict.
+>
+> Of course, the above automatic renaming convention is only valid when users use the IR generator to generate IR. If users decide to directly generate textual IR, they need to ensure themselves that the names of all symbols do not conflict.
 
 ## Memory Declaration
 

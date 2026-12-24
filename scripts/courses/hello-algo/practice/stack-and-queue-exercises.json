@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q-stack-queue-order",
+  "type": "choice",
+  "origin": "official",
+  "title": "谁先被取出",
+  "prompt": "对栈和队列执行同样的操作：加入 `A`、加入 `B`、移除一个、加入 `C`、全部移除。**栈**的移除顺序是？",
+  "options": [
+   "B、C、A",
+   "A、B、C",
+   "B、A、C",
+   "C、B、A"
+  ],
+  "answer": 0,
+  "explain": "先移除最新的 `B`，再压入 `C`，之后依次弹出 `C`、`A`。`A、B、C` 是队列（先进先出）的顺序。"
+ },
+ {
+  "id": "q-brackets",
+  "type": "code",
+  "origin": "official",
+  "title": "括号是否匹配",
+  "prompt": "输入一个只含 `()[]{}` 的字符串，判断它是否合法：每个右括号与最近的未配对左括号类型一致，且最后没有多余的左括号。合法输出 `true`，否则输出 `false`。\n\n样例输入：\n\n```\n([]){}\n```\n\n样例输出：\n\n```\ntrue\n```",
+  "lang": "python",
+  "starter": "def is_valid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    # 左括号入栈，右括号和栈顶比较\n    return False\n\nprint(\"true\" if is_valid(input()) else \"false\")\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "([]){}\n",
+    "stdout": "true\n"
+   },
+   {
+    "name": "嵌套",
+    "stdin": "{[()()]}\n",
+    "stdout": "true\n"
+   },
+   {
+    "name": "交叉",
+    "stdin": "([)]\n",
+    "stdout": "false\n"
+   },
+   {
+    "name": "只有左括号",
+    "stdin": "(((\n",
+    "stdout": "false\n"
+   },
+   {
+    "name": "右括号开头",
+    "stdin": "}{\n",
+    "stdout": "false\n"
+   },
+   {
+    "name": "并列",
+    "stdin": "()[]{}\n",
+    "stdout": "true\n"
+   }
+  ],
+  "hint": "最后返回 `len(stack) == 0`。",
+  "explain": "遇右括号时要先判断栈是否为空，再看栈顶是否匹配；遍历完栈必须为空。只数左右括号个数会把 `([)]` 误判为合法。"
+ }
+]

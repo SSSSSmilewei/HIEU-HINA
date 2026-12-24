@@ -274,6 +274,7 @@ function codeSkeleton(s: string): string {
   return s
     .replace(/^ {0,3}(?:`{3,}|~{3,}).*$/gm, "")
     .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*"""[\s\S]*?"""/gm, "")
     .replace(/(^|\s)(?:\/\/|#(?!include|define|if|endif|else|pragma)|;;|--\s).*$/gm, "$1")
     .replace(/["'`“”‘’]/g, '"')
     .replace(/\s+/g, "");
@@ -283,6 +284,19 @@ function codeSkeleton(s: string): string {
 function isSharedBlock(a: MdBlock, b: MdBlock): boolean {
   if (a.kind !== b.kind) return false;
   if (a.kind === "hr") return true;
+  if (a.kind === "paragraph") {
+    // 单独成段的配图：英文页用 img/en/ 下的同名图，对照时只留中文那张
+    const pic = (t: string) => /^!\[[^\]]*\]\((\S+?)\)$/.exec(t.trim())?.[1].replace("/img/en/", "/img/");
+    const url = pic(a.text);
+    return !!url && url === pic(b.text);
+  }
+  if (a.kind === "details") {
+    // 里面只有一段代码、标题又一样的折叠块（「Python」）
+    const code = (t: string) => /^<details><summary>([^<]*)<\/summary>\s*(```[\s\S]*?\n```)\s*<\/details>$/.exec(t.trim());
+    const x = code(a.text);
+    const y = code(b.text);
+    return !!x && !!y && x[1] === y[1] && !/\n```[\s\S]*\n```/.test(x[2].slice(3)) && codeSkeleton(x[2]) === codeSkeleton(y[2]);
+  }
   if (a.kind !== "code" && a.kind !== "math") return false;
   if (normCode(a.text) === normCode(b.text)) return true;
   if (a.kind === "math") return a.text.replace(/\s+/g, "") === b.text.replace(/\s+/g, "");

@@ -10,11 +10,7 @@
 
 1. 提交 [Sort](/courses/cs50x/learn/pset-3-sort)
 2. 提交 [Plurality](/courses/cs50x/learn/pset-3-plurality)
-3. 提交
-
-   以下
-
-   其中之一：
+3. 提交以下其中之一：
 
    - [Runoff](/courses/cs50x/learn/pset-3-runoff)，如果你觉得难度适中或者比较有把握
    - [Tideman](/courses/cs50x/learn/pset-3-tideman)，如果你觉得<strong>非常非常非常</strong>有把握

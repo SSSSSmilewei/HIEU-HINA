@@ -187,15 +187,7 @@ $ flask run
 
 完成 `register` 的实现，使用户可以通过表单注册账号。
 
-- 要求用户输入用户名，实现为一个 text 字段，其
-  
-  name
-  
-  为
-  
-  username
-  
-  。如果用户的输入为空，或者用户名已存在，则渲染一个 apology。
+- 要求用户输入用户名，实现为一个 text 字段，其 `name` 为 `username`。如果用户的输入为空，或者用户名已存在，则渲染一个 apology。
   
   - 注意，如果你试图 `INSERT` 一个重复的用户名，[`cs50.SQL.execute`](https://cs50.readthedocs.io/libraries/cs50/python/#cs50.SQL) 会抛出 `ValueError` 异常，因为我们在 `users.username` 上创建了 `UNIQUE INDEX`。因此，务必使用 `try` 和 `except` 来判断用户名是否已存在。
 - 要求用户输入密码，实现为一个 `name` 为 `password` 的 text 字段，然后再次输入同一个密码，实现为一个 `name` 为 `confirmation` 的 text 字段。如果任一输入为空，或者两次密码不一致，则渲染一个 apology。
@@ -222,11 +214,7 @@ $ flask run
 - 完成后，把用户重定向到主页。
 - 你很可能会想调用 `lookup` 来查询股票的当前价格。
 - 你很可能会想从 `users` 中 `SELECT` 出用户当前有多少现金。
-- 向
-  
-  finance.db
-  
-  中添加一张或多张新表，用来记录这次购买。要存储足够的信息，使你能知道谁在什么时间以什么价格买了什么。
+- 向 `finance.db` 中添加一张或多张新表，用来记录这次购买。要存储足够的信息，使你能知道谁在什么时间以什么价格买了什么。
   
   - 使用合适的 SQLite 类型。
   - 对任何应当唯一的字段定义 `UNIQUE` 索引。

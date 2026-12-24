@@ -6,7 +6,7 @@
 
 理论上，我们可以直接用 HTTP POST 请求来使用 GraphQL。下面是用 Postman 做这件事的例子：
 
-![Postman 显示向 localhost:4000 graphql 发送 allPersons 查询](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/8x.png)
+![Postman 显示向 localhost:4000 graphql 发送 allPersons 查询](/learn/fullstackopen/img/i-8-8x.webp)
 
 通信方式是向 <http://localhost:4000/graphql> 发送 HTTP POST 请求。查询本身是一个字符串，作为 <i>query</i> 键的值发送。
 
@@ -73,7 +73,7 @@ client.query({ query }).then((response) => {
 
 服务器的响应打印到控制台上：
 
-![开发者工具中显示包含 3 个人的 allPersons 数组](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/9a.png)
+![开发者工具中显示包含 3 个人的 allPersons 数组](/learn/fullstackopen/img/i-8-9a.webp)
 
 构成查询的模板字面量前面加了一个 _gql_ 标签，它从 @apollo/client 包中导入：
 
@@ -174,7 +174,7 @@ if (result.loading) {
 }
 ```
 
-收到响应后，<i>allPersons</i> 查询的结果可以在 data</i> 字段中找到，于是我们就能把姓名列表渲染到屏幕上。
+收到响应后，<i>allPersons</i> 查询的结果可以在 <i>data</i> 字段中找到，于是我们就能把姓名列表渲染到屏幕上。
 
 ```js
 <div>
@@ -262,7 +262,7 @@ query findPersonByName($nameToSearch: String!) {
 
 在 Apollo Explorer 中也可以执行带参数的查询。参数填写在 <i>Variables</i> 里：
 
-![Apollo Studio 中的 findPersonByName 查询，nameToSearch 为 Arto Hellas 并高亮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/10x.png)
+![Apollo Studio 中的 findPersonByName 查询，nameToSearch 为 Arto Hellas 并高亮](/learn/fullstackopen/img/i-8-10x.webp)
 
 *useQuery* hook 适合组件渲染时就执行查询的场景。可是现在，我们希望只有当用户想看某个人的详情时才发起查询，也就是[按需](https://www.apollographql.com/docs/react/data/queries/#executing-queries-manually)执行。
 
@@ -378,7 +378,7 @@ if (nameToSearch && result.data) {
 
 单个联系人视图如下：
 
-![浏览器显示单个联系人](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/11.png)
+![浏览器显示单个联系人](/learn/fullstackopen/img/i-8-11.webp)
 
 当用户想返回联系人列表时，就把 *nameToSearch* 状态设为 *null*。
 
@@ -388,15 +388,15 @@ if (nameToSearch && result.data) {
 
 当我们执行多次查询，比如查看 Arto Hellas 的地址详情时，会注意到一个有趣的现象：只有第一次会向后端发送查询。之后即使代码再次执行同一个查询，也不会再发给后端。
 
-![浏览器开发者工具的网络标签中显示 graphql 请求的响应](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/12.png)
+![浏览器开发者工具的网络标签中显示 graphql 请求的响应](/learn/fullstackopen/img/i-8-12.webp)
 
 Apollo 客户端把查询的响应保存在[缓存](https://www.apollographql.com/docs/react/caching/overview/)里。为了优化性能，如果某个查询的响应已经在缓存中，就根本不会向服务器发送这个查询。
 
-![Apollo 开发者工具显示 root_query 下的 allPersons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/13x.png)
+![Apollo 开发者工具显示 root_query 下的 allPersons](/learn/fullstackopen/img/i-8-13x.webp)
 
 执行 <i>findPerson</i> 查询之后，缓存中显示出 Arto Hellas 的详细信息：
 
-![Apollo 开发者工具显示第一个人的详细信息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/13z.png)
+![Apollo 开发者工具显示第一个人的详细信息](/learn/fullstackopen/img/i-8-13z.webp)
 
 ### 执行变更
 
@@ -768,7 +768,7 @@ const App = () => {
 
 现在用户可以通过一条简单的通知得知出错了。
 
-![浏览器用红字显示 name must be unique](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/15.png)
+![浏览器用红字显示 name must be unique](/learn/fullstackopen/img/i-8-15.webp)
 
 应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-3) 上，分支为 <i>part8-3</i>。
 
@@ -869,13 +869,13 @@ const App = () => {
 
 样子很简陋，但能用：
 
-![浏览器显示主页面，姓名和电话输入框中填有内容](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/22a.png)
+![浏览器显示主页面，姓名和电话输入框中填有内容](/learn/fullstackopen/img/i-8-22a.webp)
 
 出人意料的是，当某人的号码修改后，新号码会自动出现在 <i>Persons</i> 组件渲染的联系人列表上。原因是每个人都有一个 <i>ID</i> 类型的标识字段，所以当变更修改了某人的信息时，缓存中保存的这个人的信息会自动更新。
 
 应用还有一个小毛病。如果尝试给一个不存在的名字改号码，看起来什么也没发生。这是因为找不到给定名字的人时，变更的响应是 <i>null</i>：
 
-![开发者工具的网络标签显示向 localhost 的请求，响应中 editNumber 为 null](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/23ea.png)
+![开发者工具的网络标签显示向 localhost 的请求，响应中 editNumber 为 null](/learn/fullstackopen/img/i-8-23ea.webp)
 
 在 GraphQL 看来这并不算错误状态，所以这里注册 _onError_ 错误处理函数没有用。不过我们可以给 _useMutation_ hook 添加一个 _onCompleted_ 回调函数，在里面生成可能需要的错误消息：
 
@@ -922,25 +922,25 @@ const PhoneForm = ({ setError }) => { // highlight-line
 
 实现一个 Authors 视图，在一个页面上显示所有作者的详细信息，如下所示：
 
-![浏览器显示 5 位作者和按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/16.png)
+![浏览器显示 5 位作者和按钮](/learn/fullstackopen/img/i-8-16.webp)
 
 #### 8.9：图书视图
 
 实现一个 Books 视图，显示所有图书除体裁以外的详细信息。
 
-![浏览器显示 7 本书和按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/17.png)
+![浏览器显示 7 本书和按钮](/learn/fullstackopen/img/i-8-17.webp)
 
 #### 8.10：添加图书
 
 为应用实现添加新书的功能。功能可以是这个样子：
 
-![浏览器显示已填好数据的添加图书表单](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/18.png)
+![浏览器显示已填好数据的添加图书表单](/learn/fullstackopen/img/i-8-18.webp)
 
 确保添加新书后，Authors 和 Books 视图的内容保持最新。
 
 如果执行查询或变更时遇到问题，请在开发者控制台查看服务器的响应内容：
 
-![浏览器中未处理的 rejection，开发者工具的网络预览高亮显示错误消息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/42x.png)
+![浏览器中未处理的 rejection，开发者工具的网络预览高亮显示错误消息](/learn/fullstackopen/img/i-8-42x.webp)
 
 Chrome 扩展 [Apollo Client Devtools](https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm/related) 对排查这类问题很有帮助。
 
@@ -948,7 +948,7 @@ Chrome 扩展 [Apollo Client Devtools](https://chrome.google.com/webstore/detail
 
 实现设置作者出生年份的功能。可以新建一个视图来设置出生年份，也可以放在 Authors 视图里：
 
-![浏览器显示出生年份的文本输入框](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/20.png)
+![浏览器显示出生年份的文本输入框](/learn/fullstackopen/img/i-8-20.webp)
 
 确保设置出生年份后，Authors 视图的内容保持最新。
 
@@ -958,6 +958,6 @@ Chrome 扩展 [Apollo Client Devtools](https://chrome.google.com/webstore/detail
 
 使用 <i>select</i> 元素的实现效果如下：
 
-![浏览器显示为已有作者名设置出生年份的选项](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/21a.png)
+![浏览器显示为已有作者名设置出生年份的选项](/learn/fullstackopen/img/i-8-21a.webp)
 
 </div>

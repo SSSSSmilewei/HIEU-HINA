@@ -34,7 +34,7 @@ const useNoteStore = create((set) => ({
 
 Let's implement filtering of the notes displayed in the application, allowing the visible notes to be restricted. The filter is implemented using [radio buttons](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio):
 
-![At the top of the page a form for adding a note (input field and an add button). Below that radio button selection for which notes to show, options: all, important and nonimportant. Below these all notes are rendered, with the text important next to notes marked as important.](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u1.png)
+![At the top of the page a form for adding a note (input field and an add button). Below that radio button selection for which notes to show, options: all, important and nonimportant. Below these all notes are rendered, with the text important next to notes marked as important.](/learn/fullstackopen/img/i-6-u1.webp)
 
 The question arises of how best to handle the filter's state management. There are essentially two options: create a separate Zustand store for the filter, or add it to the existing store. Both solutions are justifiable. The [best practices](https://tkdodo.eu/blog/working-with-zustand#keep-the-scope-of-your-store-small) found online recommend keeping completely unrelated things in separate stores. However, the list of notes and filtering are closely enough related that we will place both in the same store:
 
@@ -226,7 +226,7 @@ Let's continue with the anecdote application.
 
 Implement filtering of the anecdotes displayed in the application:
 
-![A text field is added at the top; by typing in it the displayed anecdotes can be limited to those containing the string typed into the filter field](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u3.png)
+![A text field is added at the top; by typing in it the displayed anecdotes can be limited to those containing the string typed into the filter field](/learn/fullstackopen/img/i-6-u3.webp)
 
 Create a <i>Filter</i> component for displaying the filter on screen. You can use the following as its starting point:
 
@@ -734,7 +734,7 @@ export default Notification
 
 Extend the application so that it shows a notification using the <i>Notification</i> component for five seconds when anecdotes are voted on or new anecdotes are created:
 
-![A notification is shown when voting: you voted 'if it hurts, do it more often'](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/8eb.png)
+![A notification is shown when voting: you voted 'if it hurts, do it more often'](/learn/fullstackopen/img/i-6-8eb.webp)
 
 Use Zustand for notification state management. It may be a good idea to create a separate Zustand store for notifications, since notification usage may expand to other areas of the application as it grows, such as user login.
 
@@ -805,7 +805,7 @@ const useNoteStore = create(logger((set, get) => ({ // highlight-line
 
 Now whenever the store's state changes, we can always see in the console how the state changes:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u4.png)
+![](/learn/fullstackopen/img/i-6-u4.webp)
 
 In practice our defined middleware works by replacing the original function <i>set</i> with the function
 
@@ -838,7 +838,7 @@ const useNoteStore = create(devtools((set, get) => ({ // highlight-line
 
 When the Redux DevTools extension is installed in the browser, the state of the store and its changes can be inspected in the browser's developer tools:
 
-![Redux DevTools view in browser: on the left a list of state changes, on the right the state contents in tree form](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/u6.png)
+![Redux DevTools view in browser: on the left a list of state changes, on the right the state contents in tree form](/learn/fullstackopen/img/i-6-u6.webp)
 
 ### Testing Zustand stores
 
@@ -1329,6 +1329,6 @@ on:
 
 Push your code to GitHub and make sure the all the workflows are green:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/tests2.png)
+![](/learn/fullstackopen/img/i-6-tests2.webp)
 
 </div>

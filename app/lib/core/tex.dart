@@ -7,24 +7,17 @@ library;
 import 'package:flutter_math_fork/ast.dart';
 import 'package:flutter_math_fork/tex.dart';
 
-/// 一条公式：[ast] 为空表示解析失败，界面显示 [raw]
+/// 一条公式。[ok] 为假表示解析失败，界面显示 [raw]
 class TexFormula {
-  TexFormula._(this.raw, this.display, this.ast) : text = ast == null ? raw : _safeText(ast, display, raw);
+  const TexFormula._(this.raw, this.display, this.pieces, {required this.ok});
   final String raw;
   final bool display;
-  final SyntaxTree? ast;
+  final bool ok;
 
-  /// 算进划线文字的字
-  final String text;
+  /// 算进划线文字的字，按能换行的地方切成几段；独立公式不切
+  final List<String> pieces;
 
-  static String _safeText(SyntaxTree ast, bool display, String raw) {
-    try {
-      final t = texText(ast.greenRoot, display: display);
-      return t.isEmpty ? '\u200b' : t;
-    } on Object {
-      return raw;
-    }
-  }
+  String get text => pieces.join();
 }
 
 final _cache = <String, TexFormula>{};
@@ -34,10 +27,38 @@ TexFormula parseTex(String raw, {required bool display}) {
   final key = '${display ? 1 : 0}$raw';
   final hit = _cache.remove(key);
   if (hit != null) return _cache[key] = hit;
-  final f = TexFormula._(raw, display, _parse(raw, display: display));
+  final f = _read(raw, display: display);
   _cache[key] = f;
   if (_cache.length > _cacheSize) _cache.remove(_cache.keys.first);
   return f;
+}
+
+TexFormula _read(String raw, {required bool display}) {
+  final ast = _parse(raw, display: display);
+  if (ast == null) return TexFormula._(raw, display, [raw], ok: false);
+  try {
+    final whole = texText(ast.greenRoot, display: display);
+    if (whole.isEmpty) return TexFormula._(raw, display, const [_z], ok: true);
+    if (!display && raw.length > 12) {
+      final parts = [for (final p in ast.texBreak().parts) texText(p.greenRoot, display: false)];
+      // 切开后的字连起来要和整条一样，不然划线的偏移会错位
+      if (parts.length > 1 && parts.join() == whole && parts.every((t) => t.isNotEmpty)) {
+        return TexFormula._(raw, display, parts, ok: true);
+      }
+    }
+    return TexFormula._(raw, display, [whole], ok: true);
+  } on Object {
+    return TexFormula._(raw, display, [raw], ok: false);
+  }
+}
+
+/// 给界面用的语法树。每个组件各拿一份：语法树的节点里带 GlobalKey，同一份不能同时画在两处。
+SyntaxTree? texTree(TexFormula f, int piece) {
+  if (!f.ok) return null;
+  final ast = _parse(f.raw, display: f.display);
+  if (ast == null || f.pieces.length == 1) return ast;
+  final parts = ast.texBreak().parts;
+  return piece < parts.length ? parts[piece] : null;
 }
 
 SyntaxTree? _parse(String raw, {required bool display}) {
@@ -83,7 +104,32 @@ String prepareTex(String raw, {required bool display}) {
   if (!display && !s.contains(r'\displaystyle')) {
     s = s.replaceAllMapped(_limitOps, (m) => '${m[0]}\\nolimits');
   }
-  return s;
+  return _breakLines(s);
+}
+
+/// 不在环境、花括号、\left…\right 里的 \\ 是换行：解析器不支持，改成左对齐的多行
+String _breakLines(String s) {
+  if (!s.contains(r'\\')) return s;
+  final lines = <String>[];
+  var depth = 0;
+  var from = 0;
+  for (final m in RegExp(r'\\\\(?:\[[^\]]*\])?|\\(?:begin|end|left|right)(?![a-zA-Z])|\\.|[{}]', dotAll: true).allMatches(s)) {
+    final t = m[0]!;
+    if (t == '{' || t == r'\begin' || t == r'\left') {
+      depth++;
+    } else if (t == '}' || t == r'\end' || t == r'\right') {
+      depth--;
+    } else if (t.startsWith(r'\\') && depth == 0) {
+      lines.add(s.substring(from, m.start));
+      from = m.end;
+    }
+  }
+  if (lines.isEmpty) return s;
+  lines.add(s.substring(from));
+  final kept = lines.where((l) => l.trim().isNotEmpty).toList();
+  if (kept.isEmpty) return s;
+  if (kept.length == 1) return kept.single;
+  return '\\begin{aligned}${kept.map((l) => l.contains(RegExp(r'(?<!\\)&')) ? l : '& $l').join(r'\\ ')}\\end{aligned}';
 }
 
 /// 第一遍没解析出来时再试：没有写环境的 & 和 \\，以及 \operatorname 后面直接跟着命令

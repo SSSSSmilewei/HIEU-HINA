@@ -357,7 +357,7 @@ const App = () => {
 
 It's easy to follow and track the calls made to the <i>App</i> component's render function:
 
-![screenshot of rendering log on dev tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/4e.png)
+![screenshot of rendering log on dev tools](/learn/fullstackopen/img/i-1-4e.webp)
 
 Was your browser console open? If it wasn't, then promise that this was the last time you need to be reminded about it.
 
@@ -469,7 +469,7 @@ What if we tried to define the event handlers in a simpler form?
 
 This would completely break our application:
 
-![screenshot of re-renders error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/5c.png)
+![screenshot of re-renders error](/learn/fullstackopen/img/i-1-5c.webp)
 
 What's going on? An event handler is supposed to be either a <i>function</i> or a <i>function reference</i>, and when we write:
 
@@ -675,7 +675,7 @@ const App = () => {
 
 Let us now see what gets rendered to the console when the buttons plus, zero and minus are pressed:
 
-![browser showing console with rendering values highlighted](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/31.png)
+![browser showing console with rendering values highlighted](/learn/fullstackopen/img/i-1-31.webp)
 
 Do not ever try to guess what your code does. It is just better to use _console.log_ and <i>see with your own eyes</i> what it does.
 

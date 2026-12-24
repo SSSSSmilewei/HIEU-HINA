@@ -55,8 +55,8 @@ $$
 
 ## $\vec{1}$ 向量
 
-在任意 $d$ 维空间中，$\vec{1}$ 是所有 1 的向量：
-$ \begin{bmatrix} 1 \\ \vdots \\ 1  \end{bmatrix}$
+在任意 $d$ 维空间中，$\vec{1}$ 是元素全为 $1$ 的向量：
+$\begin{bmatrix} 1 \\ \vdots \\ 1  \end{bmatrix}$
 
 ## 向量组的张成空间
 

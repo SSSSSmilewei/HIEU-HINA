@@ -36,7 +36,7 @@ npx json-server --port 3001 db.json
 
 The JSON Server starts running on port 3000 by default, but we will now define an alternate port 3001. Let's navigate to the address <http://localhost:3001/notes> in the browser. We can see that JSON Server serves the notes we previously wrote to the file in JSON format:
 
-![notes on json format in the browser at localhost:3001/notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/14new.png)
+![notes on json format in the browser at localhost:3001/notes](/learn/fullstackopen/img/i-2-14new.webp)
 
 If your browser doesn't have a way to format the display of JSON-data, then install an appropriate plugin, e.g. [JSONView](https://chromewebstore.google.com/detail/gmegofmjomhknnokphhckolhcffdaihd) to make your life easier.
 
@@ -233,7 +233,7 @@ We will get more familiar with the _npm_ tool in the [third part of the course](
 
 **NB** The previously started json-server must be terminated before starting a new one; otherwise, there will be trouble:
 
-![cannot bind to port 3001 error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/15b.png)
+![cannot bind to port 3001 error](/learn/fullstackopen/img/i-2-15b.webp)
 
 The red print in the error message informs us about the issue:
 
@@ -272,7 +272,7 @@ console.log(promise2)
 
 If you open <http://localhost:5173/> in the browser, this should be printed to the console
 
-![promises printed to console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/16new.png)
+![promises printed to console](/learn/fullstackopen/img/i-2-16new.webp)
 
 Axios' method _get_ returns a [promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises).
 
@@ -302,7 +302,7 @@ promise.then(response => {
 
 The following is printed to the console:
 
-![json object data printed to console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/17new.png)
+![json object data printed to console](/learn/fullstackopen/img/i-2-17new.webp)
 
 The JavaScript runtime environment calls the callback function registered by the <em>then</em> method providing it with a <em>response</em> object as a parameter. The <em>response</em> object contains all the essential data related to the response of an HTTP GET request, which would include the returned <i>data</i>, <i>status code</i>, and <i>headers</i>.
 
@@ -516,7 +516,7 @@ The code for the application, as described so far, can be found in full on [gith
 
 The configuration for the whole application has steadily grown more complex. Let's review what happens and where. The following image describes the makeup of the application
 
-![diagram of composition of react app](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/18e.png)
+![diagram of composition of react app](/learn/fullstackopen/img/i-2-18e.webp)
 
 The JavaScript code making up our React application is run in the browser. The browser gets the JavaScript from the <i>React dev server</i>, which is the application that runs after running the command <em>npm run dev</em>. The dev-server transforms the JavaScript into a format understood by the browser. Among other things, it stitches together JavaScript from different files into one file. We'll discuss the dev-server in more detail in part 7 of the course.
 

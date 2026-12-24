@@ -12,7 +12,7 @@ TypeScript 由三个各自独立、又相互配合的部分组成：
 - 编译器
 - 语言服务
 
-![TypeScript 组成部分示意图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/1.png)
+![TypeScript 组成部分示意图](/learn/fullstackopen/img/i-9-1.webp)
 
 <i>语言</i>包括语法、关键字和类型注解。它的语法与 JavaScript 语法相似，但不完全相同。在 TypeScript 的三个部分中，程序员接触最直接的就是语言。
 

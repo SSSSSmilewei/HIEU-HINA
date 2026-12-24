@@ -1,29 +1,51 @@
 {
-  "fso-7a": [
-    {
-      "id": "fso-p7a-1",
-      "type": "choice",
-      "prompt": "官方正文「Parameterized route」一节：路由写成 /notes/:id。在组件里读取这个 id 参数用哪个 Hook？",
-      "options": ["useNavigate", "useParams", "useLocation", "useRoute"],
-      "answer": 1,
-      "explain": "useParams() 返回路径参数对象，比如 { id: '3' }；useNavigate 是跳转、useLocation 是当前地址信息。",
-      "origin": "official"
-    }
-  ],
-  "fso-7b": [
-    {
-      "id": "fso-p7b-1",
-      "type": "choice",
-      "prompt": "官方正文「Custom hooks」一节。自定义 Hook 的命名约定是什么？",
-      "options": [
-        "名字必须以 use 开头",
-        "名字必须以 hook 结尾",
-        "随便起名，没有约定",
-        "名字首字母必须大写（像组件那样）"
-      ],
-      "answer": 0,
-      "explain": "自定义 Hook 必须 use 开头（如 useNotes），靠这条约定让 React 的 Hook 规则和 lint 工具认出它。",
-      "origin": "official"
-    }
-  ]
+ "fso-7a": [
+  {
+   "id": "fso-p7a-1",
+   "type": "choice",
+   "title": "缓存函数",
+   "prompt": "一个函数作为 prop 传给了用 `React.memo` 包装的子组件。想让依赖不变时每次渲染拿到同一个函数对象，应该用什么？",
+   "options": [
+    "`useState`",
+    "`useParams`",
+    "`useEffect`",
+    "`useCallback`"
+   ],
+   "answer": 3,
+   "explain": "`useCallback` 缓存函数本身；否则每次渲染都生成新函数，`React.memo` 的比较就会失败。`useEffect` 用来执行副作用，不返回缓存的函数。",
+   "origin": "review"
+  },
+  {
+   "id": "fso-p7a-2",
+   "type": "choice",
+   "title": "自定义 Hook 命名",
+   "prompt": "自定义 Hook 的命名约定是什么？",
+   "options": [
+    "名字以 `Hook` 结尾",
+    "名字全部大写",
+    "名字以 `use` 开头",
+    "名字首字母大写，和组件一样"
+   ],
+   "answer": 2,
+   "explain": "自定义 Hook 以 `use` 开头（如 `useCounter`），React 和 lint 工具靠这个约定检查 Hook 规则。首字母大写是组件的约定。",
+   "origin": "review"
+  }
+ ],
+ "fso-7b": [
+  {
+   "id": "fso-p7b-1",
+   "type": "choice",
+   "title": "开发模式与生产模式",
+   "prompt": "关于 Vite，下面哪句话符合正文？",
+   "options": [
+    "开发和生产都先把全部代码打成一个文件",
+    "开发时打包，生产时直接发布原始源文件",
+    "开发和生产都完全不做打包",
+    "开发时按原生 ES 模块提供源文件，生产构建时才打包"
+   ],
+   "answer": 3,
+   "explain": "`npm run dev` 不打包应用代码（第三方依赖会预打包），所以启动很快；`npm run build` 才打包、压缩出部署用的文件。",
+   "origin": "review"
+  }
+ ]
 }

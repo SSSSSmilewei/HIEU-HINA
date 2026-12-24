@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-while-two-updates",
+  "type": "text",
+  "origin": "review",
+  "title": "跟踪 while 循环",
+  "prompt": "```c\nint res = 0, i = 1;\nwhile (i <= 10) {\n    res += i;\n    i++;\n    i *= 2;\n}\n```\n\n循环结束后 `res` 是多少？（填整数）",
+  "answer": [
+   "15"
+  ],
+  "explain": "`i` 依次为 1、4、10：第一轮后 `i` 变为 (1+1)×2 = 4，第二轮后变为 10，第三轮后为 22 退出。累加得 1 + 4 + 10 = 15。常见错误是只做 `i++`，忘了后面的乘 2。"
+ },
+ {
+  "id": "q-tail-recursion",
+  "type": "choice",
+  "origin": "review",
+  "title": "识别尾递归",
+  "prompt": "下面哪个返回语句写法属于尾递归（递归调用是返回前的最后一步）？",
+  "options": [
+   "`return f(n - 1, res + n);`",
+   "`return n + f(n - 1);`",
+   "`return f(n - 1) + f(n - 2);`",
+   "`return f(n / 2) + 1;`"
+  ],
+  "answer": 0,
+  "explain": "尾递归要求递归调用返回后不再做任何运算。其余写法都要在「归」的阶段继续做加法，必须保留当前层的上下文。"
+ },
+ {
+  "id": "q-recursion-depth",
+  "type": "choice",
+  "origin": "review",
+  "title": "递归深度",
+  "prompt": "函数 `recur(n)` 在 `n == 1` 时返回，否则调用 `recur(n - 1)` 后加上 `n`。调用 `recur(100)`，同时存在的未返回函数最多有几个？",
+  "options": [
+   "100 个",
+   "1 个",
+   "50 个",
+   "200 个"
+  ],
+  "answer": 0,
+  "explain": "从 `recur(100)` 一路递到 `recur(1)`，此前没有任何一层返回，所以最深时有 100 层。这就是递归深度，也是栈帧空间随 `n` 线性增长的原因。"
+ }
+]

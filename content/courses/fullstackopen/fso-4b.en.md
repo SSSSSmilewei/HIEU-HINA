@@ -1089,7 +1089,7 @@ after(async () => {
 
 The test output in the console is grouped according to the <i>describe</i> blocks:
 
-![node:test output showing grouped describe blocks](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/7new.png)
+![node:test output showing grouped describe blocks](/learn/fullstackopen/img/i-4-7new.webp)
 
 There is still room for improvement, but it is time to move forward.
 

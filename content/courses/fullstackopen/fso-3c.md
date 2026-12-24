@@ -10,7 +10,7 @@
 
 Visual Studio Code 的调试器在某些情况下很有用。你可以像下面这样以调试模式启动应用（在这张图和接下来的几张图中，笔记有一个 _date_ 字段，当前版本的应用里已经去掉了）：
 
-![展示如何在 vscode 中启动调试器的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/35x.png)
+![展示如何在 vscode 中启动调试器的截图](/learn/fullstackopen/img/i-3-35x.webp)
 
 注意，应用不应该同时在另一个控制台里运行，否则端口会已被占用。
 
@@ -18,7 +18,7 @@ __注意__：较新版本的 Visual Studio Code 中，菜单项可能是 _Run_ �
 
 下面这张截图中，代码在保存新笔记的过程中暂停了执行：
 
-![vscode 在断点处暂停执行的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/36x.png)
+![vscode 在断点处暂停执行的截图](/learn/fullstackopen/img/i-3-36x.webp)
 
 执行停在了第 69 行的<i>断点（breakpoint）</i>处。在控制台中可以看到 <i>note</i> 变量的值。在左上方的窗口中，可以看到与应用状态有关的其他信息。
 
@@ -36,15 +36,15 @@ node --inspect index.js
 
 点击 Chrome 开发者控制台中出现的绿色图标（Node 的标志），就能打开调试器：
 
-![带绿色 Node 标志图标的开发者工具](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/37.png)
+![带绿色 Node 标志图标的开发者工具](/learn/fullstackopen/img/i-3-37.webp)
 
 调试视图的用法和调试 React 应用时一样。可以在 <i>Sources</i> 标签页设置断点，代码执行到断点处会暂停。
 
-![开发者工具 sources 标签页中的断点和监视变量](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/38eb.png)
+![开发者工具 sources 标签页中的断点和监视变量](/learn/fullstackopen/img/i-3-38eb.webp)
 
 应用的所有 <i>console.log</i> 消息都会出现在调试器的 <i>Console</i> 标签页中。你还可以在那里查看变量的值，执行自己的 JavaScript 代码。
 
-![开发者工具 console 标签页中输入查看 note 对象](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/39ea.png)
+![开发者工具 console 标签页中输入查看 note 对象](/learn/fullstackopen/img/i-3-39ea.webp)
 
 #### 质疑一切（Question everything）
 
@@ -72,7 +72,7 @@ node --inspect index.js
 
 注册并登录账户后，点击首页上的按钮创建一个新集群。在打开的页面中选择免费方案，确定云服务商和数据中心，然后创建集群：
 
-![在 mongodb 中选择 shared、aws 和区域](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo2.png)
+![在 mongodb 中选择 shared、aws 和区域](/learn/fullstackopen/img/i-3-mongo2.webp)
 
 这里选择的服务商是 <i>AWS</i>，区域是 <i>Stockholm (eu-north-1)</i>。注意，如果你选了别的，数据库连接字符串会和本例略有不同。等待集群就绪，这需要几分钟。
 
@@ -80,21 +80,21 @@ node --inspect index.js
 
 接着在 <i>security</i> 标签页为数据库创建用户凭据。请注意，这和你登录 MongoDB Atlas 用的凭据不是一回事。它是你的应用连接数据库时使用的。
 
-![mongodb security quickstart](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo3.png)
+![mongodb security quickstart](/learn/fullstackopen/img/i-3-mongo3.webp)
 
 接下来要定义允许访问数据库的 IP 地址。为简单起见，我们允许所有 IP 地址访问：
 
-![mongodb network access/add ip access list](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo4.png)
+![mongodb network access/add ip access list](/learn/fullstackopen/img/i-3-mongo4.webp)
 
 注意：如果你看到的弹窗菜单不一样，根据 MongoDB 文档，把 0.0.0.0 添加为 IP 同样可以允许从任何地方访问。
 
 最后，可以连接数据库了。为此需要数据库连接字符串：在页面中选择 <i>Connect</i>，然后在 <i>Connect to your application</i> 部分选择 <i>Drivers</i> 即可找到：
 
-![mongodb 数据库部署的 connect](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo5.png)
+![mongodb 数据库部署的 connect](/learn/fullstackopen/img/i-3-mongo5.webp)
 
 页面上显示的是 <i>MongoDB URI</i>，也就是数据库地址，我们要把它提供给将要添加到应用中的 MongoDB 客户端库：
 
-![mongodb connect application](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo6new.png)
+![mongodb connect application](/learn/fullstackopen/img/i-3-mongo6new.webp)
 
 地址大致如下：
 
@@ -172,11 +172,11 @@ const password = process.argv[2]
 
 在 MongoDB Atlas 的 Database 标签页中点击 <i>Browse collections</i>，可以查看数据库的当前状态。
 
-![mongodb databases 中的 browse collections 按钮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo7.png)
+![mongodb databases 中的 browse collections 按钮](/learn/fullstackopen/img/i-3-mongo7.webp)
 
 如页面所示，与这条笔记对应的<i>文档</i>已经添加到 <i>myFirstDatabase</i> 数据库的 <i>notes</i> 集合中。
 
-![mongodb collections 标签页中的 db myfirst app notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo8new.png)
+![mongodb collections 标签页中的 db myfirst app notes](/learn/fullstackopen/img/i-3-mongo8new.webp)
 
 我们删掉默认数据库 <i>test</i>，修改 URI，把连接字符串中引用的数据库名改为 <i>noteApp</i>：
 
@@ -186,7 +186,7 @@ const url = `mongodb+srv://fullstack:${password}@cluster0.a5qfl.mongodb.net/note
 
 再次运行代码：
 
-![mongodb collections 标签页中的 noteApp notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo9.png)
+![mongodb collections 标签页中的 noteApp notes](/learn/fullstackopen/img/i-3-mongo9.webp)
 
 数据现在存进了正确的数据库。该页面还提供 <i>create database</i> 功能，可以在网站上创建新数据库。不过没有必要这样建库，因为当应用尝试连接一个还不存在的数据库时，MongoDB Atlas 会自动创建它。
 
@@ -256,7 +256,7 @@ Note.find({}).then(result => {
 
 执行这段代码时，程序会打印出数据库中存储的所有笔记：
 
-![node mongo.js 以 JSON 格式输出笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/70new.png)
+![node mongo.js 以 JSON 格式输出笔记](/learn/fullstackopen/img/i-3-70new.webp)
 
 这些对象是用 _Note_ 模型的 [find](https://mongoosejs.com/docs/api/model.html#model_Model-find) 方法从数据库中取出的。该方法的参数是一个表达搜索条件的对象。由于参数是空对象<code>{}</code>，我们会得到 _notes_ 集合中存储的全部笔记。
 
@@ -382,7 +382,7 @@ app.get('/api/notes', (request, response) => {
 
 用命令 <code>node --watch index.js yourpassword</code> 启动后端，这样可以在浏览器中确认后端正确显示了数据库中保存的全部笔记：
 
-![浏览器中的 api/notes 以 JSON 显示笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/44ea.png)
+![浏览器中的 api/notes 以 JSON 显示笔记](/learn/fullstackopen/img/i-3-44ea.webp)
 
 应用几乎完美地运行了。前端假定每个对象的 <i>id</i> 字段中都有唯一的 id。另外，我们也不想把 mongo 的版本控制字段 <i>\_\_v</i> 返回给前端。
 
@@ -480,7 +480,7 @@ mongoose.connect(url, { family: 4 })
 
 现在给建立连接的方法传入了分别处理连接成功和失败的函数。两个函数都只是把连接结果记录到控制台：
 
-![用户名或密码错误时的 node 输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/45e.png)
+![用户名或密码错误时的 node 输出](/learn/fullstackopen/img/i-3-45e.webp)
 
 定义 Node [模块](https://nodejs.org/docs/latest-v18.x/api/modules.html)的方式和第 2 部分定义 [ES6 模块](https://fullstackopen.com/en/part2/rendering_a_collection_modules#refactoring-modules)的方式略有不同。
 
@@ -513,7 +513,7 @@ PORT=3001
 
 **<i>.env</i> 文件应当立即加入 gitignore，因为我们不想把任何机密信息公开发布到网上！**
 
-![在 vscode 中向 .gitignore 添加 .env 行](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/45ae.png)
+![在 vscode 中向 .gitignore 添加 .env 行](/learn/fullstackopen/img/i-3-45ae.webp)
 
 用表达式 <em>require('dotenv').config()</em> 即可启用 <i>.env</i> 文件中定义的环境变量，之后就能像引用普通环境变量一样在代码中引用它们，语法是 <em>process.env.MONGODB_URI</em>。
 
@@ -553,7 +553,7 @@ fly secrets set MONGODB_URI="mongodb+srv://fullstack:thepasswordishere@cluster0.
 
 **Render 用户：** 使用 Render 时，在控制面板中定义相应的环境变量来提供数据库 url：
 
-![浏览器中显示的 render 环境变量](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/render-env.png)
+![浏览器中显示的 render 环境变量](/learn/fullstackopen/img/i-3-render-env.webp)
 
 _value_ 字段中只填以 <i>mongodb+srv://...</i> 开头的 URL。
 
@@ -604,7 +604,7 @@ app.get('/api/notes/:id', (request, response) => {
 
 扩展后端时，最好先用**浏览器、Postman 或 VS Code REST client** 测试后端。接下来，我们在启用数据库之后试着创建一条新笔记：
 
-![VS code rest client 发送 post 请求](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/46new.png)
+![VS code rest client 发送 post 请求](/learn/fullstackopen/img/i-3-46new.webp)
 
 只有当后端的一切都验证无误之后，才适合测试前端能否与后端配合工作。完全通过前端来测试效率极低。
 
@@ -740,7 +740,7 @@ app.get('/api/notes/:id', (request, response) => {
 
 每当你做带后端的项目时，<i>务必时刻留意后端的控制台输出</i>。如果屏幕小，只要在背景里露出窄窄一条输出就够了。即使控制台远远地待在背景里，任何错误消息也会引起你的注意：
 
-![只露出一小条输出的示例截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/15b.png)
+![只露出一小条输出的示例截图](/learn/fullstackopen/img/i-3-15b.webp)
 
 ### 把错误处理移到中间件中（Moving error handling into middleware）
 
@@ -948,6 +948,6 @@ Mongoose 还提供了 [findByIdAndUpdate](https://mongoosejs.com/docs/api/model.
 
 在浏览器中查看单个电话簿条目应该是这样的：
 
-![浏览器访问 api/persons/their_id 显示一个人的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/49.png)
+![浏览器访问 api/persons/their_id 显示一个人的截图](/learn/fullstackopen/img/i-3-49.webp)
 
 </div>

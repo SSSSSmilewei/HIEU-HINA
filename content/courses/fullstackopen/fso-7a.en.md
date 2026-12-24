@@ -23,7 +23,7 @@ As mentioned in [part 1](https://fullstackopen.com/en/part1/a_more_complex_state
 
 There's an existing [ESlint plugin](https://www.npmjs.com/package/eslint-plugin-react-hooks) that can be used to verify that the application uses hooks correctly:
 
-![vscode error useState being called conditionally](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/60ea.png)
+![vscode error useState being called conditionally](/learn/fullstackopen/img/i-7-60ea.webp)
 
 Beyond the hooks we have already used, React provides several more built-in hooks that are worth knowing. In this section we look at two of them, <i>useMemo</i> and <i>useCallback</i> which are both concerned with performance optimisation. After that we move on to custom hooks, which let you package any combination of hooks into a reusable function of your own.
 
@@ -201,7 +201,7 @@ The problem here is that <i>handleDelete</i> is defined as a plain function insi
 
 From <i>React.memo</i>'s perspective the prop has changed, so <i>NoteList</i> re-renders even though the list itself is unchanged:
 
-![many rerenders...](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/h1.png)
+![many rerenders...](/learn/fullstackopen/img/i-7-h1.webp)
 
 We can fix this with <i>useCallback</i>, which returns the same function object between renders as long as its dependencies have not changed:
 
@@ -647,13 +647,13 @@ Use the hook in the anecdote creation form.
 
 Add a button to the form that clears all input fields:
 
-![browser anecdotes with reset button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/e2.png)
+![browser anecdotes with reset button](/learn/fullstackopen/img/i-7-e2.webp)
 
 Expand the <i>useField</i> hook so that it exposes a <i>reset</i> function for clearing the field value.
 
 Depending on your solution, you may see the following warning in your console:
 
-![devtools console warning invalid value for reset prop](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/7/62ea.png)
+![devtools console warning invalid value for reset prop](/learn/fullstackopen/img/i-7-62ea.webp)
 
 We will return to this warning in the next exercise.
 
@@ -661,7 +661,7 @@ We will return to this warning in the next exercise.
 
 If your solution did not cause a warning to appear in the console, you have already finished this exercise.
 
-If you see the <i>Invalid value for prop \`reset\` on \<input\> tag</i> warning in the console, make the necessary changes to get rid of it.
+If you see the `Invalid value for prop reset on <input> tag` warning in the console, make the necessary changes to get rid of it.
 
 The reason for this warning is that after making the changes to your application, the following expression:
 

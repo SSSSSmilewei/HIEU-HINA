@@ -13,32 +13,19 @@ import 'package:flutter_math_fork/flutter_math.dart';
 
 import '../core/tex.dart';
 
-/// 段落里的一段公式。[plain] 是它算进划线文字的字；画划线时用 [marked] 换上底色或下划线。
+/// 段落里的一个整体（公式的一段、上标）。[plain] 是它算进划线文字的字；画划线时用 [marked] 换上底色或下划线。
 class MathSpan extends WidgetSpan {
-  MathSpan._({required this.plain, required this.box, super.style})
+  MathSpan(this.box, {super.style})
     : super(alignment: PlaceholderAlignment.baseline, baseline: TextBaseline.alphabetic, child: box);
 
-  factory MathSpan({required String plain, required Math math, required String raw, TextStyle? style, VoidCallback? onTap}) =>
-      MathSpan._(
-        plain: plain,
-        style: style,
-        box: MathBox(plain: plain, raw: raw, onTap: onTap, child: math),
-      );
-
-  final String plain;
   final MathBox box;
+  String get plain => box.plain;
 
-  MathSpan marked(TextStyle mark, VoidCallback onTap) => MathSpan._(
-    plain: plain,
-    style: style,
-    box: MathBox(plain: plain, raw: box.raw, mark: mark, onTap: box.onTap ?? onTap, child: box.child),
-  );
+  MathSpan marked(TextStyle mark, VoidCallback onTap) =>
+      MathSpan(MathBox(plain: plain, raw: box.raw, mark: mark, onTap: box.onTap ?? onTap, child: box.child), style: style);
 
-  MathSpan tappable(VoidCallback onTap) => MathSpan._(
-    plain: plain,
-    style: style,
-    box: MathBox(plain: plain, raw: box.raw, mark: box.mark, onTap: onTap, child: box.child),
-  );
+  MathSpan tappable(VoidCallback onTap) =>
+      MathSpan(MathBox(plain: plain, raw: box.raw, mark: box.mark, onTap: onTap, child: box.child), style: style);
 
   @override
   void computeToPlainText(StringBuffer buffer, {bool includeSemanticsLabels = true, bool includePlaceholders = true}) {
@@ -53,47 +40,40 @@ class MathSpan extends WidgetSpan {
 
 /// 行内公式切成几段：在等号、加减号后面断开，长公式才能换行（网页的 KaTeX 也是这样断）。
 /// 解析失败返回 null。
-List<MathSpan>? inlineMath(String tex, TextStyle style, {bool display = false}) {
-  final f = parseTex(tex, display: display);
-  final ast = f.ast;
-  if (ast == null) return null;
-  final whole = Math(
-    ast: ast,
-    mathStyle: display ? MathStyle.display : MathStyle.text,
-    textStyle: _mathStyle(style),
-    textScaleFactor: 1, // 段落里的组件已经由段落按系统字号放大过
-    onErrorFallback: (_) => Text(tex, style: style),
-  );
-  var parts = [whole];
-  if (tex.length > 12) {
-    try {
-      parts = whole.texBreak().parts;
-    } on Object {
-      parts = [whole];
-    }
-  }
-  if (parts.length > 1) {
-    final texts = [for (final p in parts) texText(p.ast!.greenRoot, display: display)];
-    // 切开后的字连起来要和整条一样，不然划线的偏移会错位
-    if (texts.join() == f.text && texts.every((t) => t.isNotEmpty)) {
-      return [
-        for (var i = 0; i < parts.length; i++)
-          MathSpan(plain: texts[i], math: parts[i], raw: i == 0 ? tex : '', style: style),
+List<MathSpan>? inlineMath(TexFormula f, TextStyle style) => !f.ok
+    ? null
+    : [
+        for (var i = 0; i < f.pieces.length; i++)
+          MathSpan(
+            MathBox(
+              plain: f.pieces[i],
+              raw: i == 0 ? f.raw : '',
+              child: _Tex(formula: f, piece: i, style: style, scaled: false),
+            ),
+            style: style,
+          ),
       ];
-    }
-  }
-  return [MathSpan(plain: f.text, math: whole, raw: tex, style: style)];
+
+/// 上标、下标里的字（脚注编号之类）：小一号，抬高或放低
+MathSpan scriptSpan(String text, TextStyle style, {required bool up}) {
+  final size = style.fontSize ?? 15.5;
+  return MathSpan(
+    MathBox(
+      plain: text,
+      raw: text,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: up ? size * 0.32 : 0),
+        child: Transform.translate(
+          offset: Offset(0, up ? -size * 0.32 : size * 0.14),
+          child: Text(text, textScaler: TextScaler.noScaling, style: style.copyWith(fontSize: size * 0.74, height: 1.1)),
+        ),
+      ),
+    ),
+    style: style,
+  );
 }
 
-// 公式字体自带粗细和字形；中文等不在公式字体里的字用正文字体
-TextStyle _mathStyle(TextStyle style) => TextStyle(
-  fontSize: (style.fontSize ?? 15.5) * 1.06,
-  color: style.color,
-  fontWeight: style.fontWeight,
-  fontFamily: style.fontFamily,
-);
-
-/// 独占一行的公式：居中；比屏幕宽时可以横向滑动。解析失败时原样显示 LaTeX 原文。
+/// 独占一行的公式：居中；比屏幕宽时可以横向滑动
 class DisplayMath extends StatelessWidget {
   const DisplayMath({super.key, required this.formula, required this.style, this.mark, this.onMark});
   final TexFormula formula;
@@ -102,28 +82,63 @@ class DisplayMath extends StatelessWidget {
   final VoidCallback? onMark;
 
   @override
-  Widget build(BuildContext context) {
-    final ast = formula.ast;
-    if (ast == null) return const SizedBox.shrink();
-    return Center(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: MathBox(
-            plain: formula.text,
-            raw: formula.raw,
-            mark: mark,
-            onTap: onMark,
-            child: Math(
-              ast: ast,
-              mathStyle: MathStyle.display,
-              textStyle: _mathStyle(style),
-              onErrorFallback: (_) => Text(formula.raw, style: style),
-            ),
-          ),
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: MathBox(
+          plain: formula.text,
+          raw: formula.raw,
+          mark: mark,
+          onTap: onMark,
+          child: _Tex(formula: formula, piece: 0, style: style, scaled: true),
         ),
       ),
+    ),
+  );
+}
+
+/// 把公式的一段画出来；画的时候才解析（长讲义里看不到的部分不花这个时间）
+class _Tex extends StatefulWidget {
+  const _Tex({required this.formula, required this.piece, required this.style, required this.scaled});
+  final TexFormula formula;
+  final int piece;
+  final TextStyle style;
+
+  /// 跟随系统字号放大；段落里的组件已经由段落放大过，不再放大
+  final bool scaled;
+
+  @override
+  State<_Tex> createState() => _TexState();
+}
+
+class _TexState extends State<_Tex> {
+  late var _tree = texTree(widget.formula, widget.piece);
+
+  @override
+  void didUpdateWidget(_Tex old) {
+    super.didUpdateWidget(old);
+    if (old.formula != widget.formula || old.piece != widget.piece) _tree = texTree(widget.formula, widget.piece);
+  }
+
+  Widget _raw(TextStyle style) => Text(widget.formula.raw, style: style);
+
+  @override
+  Widget build(BuildContext context) {
+    final style = widget.style;
+    final tree = _tree;
+    if (tree == null) return _raw(style);
+    return Math(
+      ast: tree,
+      mathStyle: widget.formula.display ? MathStyle.display : MathStyle.text,
+      textStyle: TextStyle(
+        fontSize: (style.fontSize ?? 15.5) * 1.06,
+        color: style.color,
+        fontWeight: style.fontWeight ?? FontWeight.w400,
+      ),
+      textScaleFactor: widget.scaled ? null : 1,
+      onErrorFallback: (_) => _raw(style),
     );
   }
 }
@@ -364,7 +379,7 @@ class RenderMathAtom extends RenderProxyBox with Selectable, SelectionRegistrant
   void _set(SelectionGeometry g) {
     if (_geometry.value == g) return;
     _geometry.value = g;
-    markNeedsPaint();
+    if (attached) markNeedsPaint();
   }
 
   void _selectAll() {
@@ -438,7 +453,8 @@ class RenderMathAtom extends RenderProxyBox with Selectable, SelectionRegistrant
     if (_startHandle == startHandle && _endHandle == endHandle) return;
     _startHandle = startHandle;
     _endHandle = endHandle;
-    markNeedsPaint();
+    // 页面拆掉时选区最后还会来清一次手柄，这时已经不在树上
+    if (attached) markNeedsPaint();
   }
 
   @override
@@ -449,7 +465,7 @@ class RenderMathAtom extends RenderProxyBox with Selectable, SelectionRegistrant
 
   @override
   void dispose() {
-    _geometry.dispose();
     super.dispose();
+    _geometry.dispose();
   }
 }
