@@ -15,7 +15,7 @@ will then prompt the player to enter a guess. After a guess is entered, the
 program will indicate whether the guess is too low or too high. If the guess is
 correct, the game will print a congratulatory message and exit.
 
-# Setting Up a New Project
+## Setting Up a New Project
 
 To set up a new project, go to the _projects_ directory that you created in
 Chapter 1 and make a new project using Cargo, like so:
@@ -70,7 +70,7 @@ the next one.
 
 Reopen the _src/main.rs_ file. You’ll be writing all the code in this file.
 
-# Processing a Guess
+## Processing a Guess
 
 The first part of the guessing game program will ask for user input, process
 that input, and check that the input is in the expected form. To start, we’ll
@@ -137,7 +137,7 @@ the screen:
 This code is printing a prompt stating what the game is and requesting input
 from the user.
 
-## Storing Values with Variables
+### Storing Values with Variables
 
 Next, we’ll create a _variable_ to store the user input, like this:
 
@@ -185,7 +185,7 @@ common name for a function that makes a new value of some kind.
 In full, the `let mut guess = String::new();` line has created a mutable
 variable that is currently bound to a new, empty instance of a `String`. Whew!
 
-## Receiving User Input
+### Receiving User Input
 
 Recall that we included the input/output functionality from the standard
 library with `use std::io;` on the first line of the program. Now we’ll call
@@ -221,7 +221,7 @@ immutable by default. Hence, you need to write `&mut guess` rather than
 `&guess` to make it mutable. (Chapter 4 will explain references more
 thoroughly.)
 
-## Handling Potential Failure with `Result`
+### Handling Potential Failure with `Result`
 
 We’re still working on this line of code. We’re now discussing a third line of
 text, but note that it’s still part of a single logical line of code. The next
@@ -295,7 +295,7 @@ but in our case we just want to crash this program when a problem occurs, so we
 can use `expect`. You’ll learn about recovering from errors in [Chapter
 9](/courses/rust-book/learn/ch09-result).
 
-## Printing Values with `println!` Placeholders
+### Printing Values with `println!` Placeholders
 
 Aside from the closing curly bracket, there’s only one more line to discuss in
 the code so far:
@@ -322,7 +322,7 @@ println!("x = {x} and y + 2 = {}", y + 2);
 
 This code would print `x = 5 and y + 2 = 12`.
 
-## Testing the First Part
+### Testing the First Part
 
 Let’s test the first part of the guessing game. Run it using `cargo run`:
 
@@ -340,7 +340,7 @@ You guessed: 6
 At this point, the first part of the game is done: We’re getting input from the
 keyboard and then printing it.
 
-# Generating a Secret Number
+## Generating a Secret Number
 
 Next, we need to generate a secret number that the user will try to guess. The
 secret number should be different every time so that the game is fun to play
@@ -349,7 +349,7 @@ isn’t too difficult. Rust doesn’t yet include random number functionality in
 its standard library. However, the Rust team does provide a [`rand`
 crate](https://crates.io/crates/rand) with said functionality.
 
-## Increasing Functionality with a Crate
+### Increasing Functionality with a Crate
 
 Remember that a crate is a collection of Rust source code files. The project
 we’ve been building is a binary crate, which is an executable. The `rand` crate
@@ -444,7 +444,7 @@ These lines show that Cargo only updates the build with your tiny change to the
 _src/main.rs_ file. Your dependencies haven’t changed, so Cargo knows it can
 reuse what it has already downloaded and compiled for those.
 
-### Ensuring Reproducible Builds
+#### Ensuring Reproducible Builds
 
 Cargo has a mechanism that ensures that you can rebuild the same artifact every
 time you or anyone else builds your code: Cargo will use only the versions of
@@ -465,7 +465,7 @@ remain at 0.10.1 until you explicitly upgrade, thanks to the _Cargo.lock_ file.
 Because the _Cargo.lock_ file is important for reproducible builds, it’s often
 checked into source control with the rest of the code in your project.
 
-### Updating a Crate to Get a New Version
+#### Updating a Crate to Get a New Version
 
 When you _do_ want to update a crate, Cargo provides the command `update`,
 which will ignore the _Cargo.lock_ file and figure out all the latest versions
@@ -504,7 +504,7 @@ for now, that’s all you need to know. Cargo makes it very easy to reuse
 libraries, so Rustaceans are able to write smaller projects that are assembled
 from a number of packages.
 
-## Generating a Random Number
+### Generating a Random Number
 
 Let’s start using `rand` to generate a number to guess. The next step is to
 update _src/main.rs_, as shown in Listing 2-3.
@@ -593,7 +593,7 @@ please check that you have `rand = "0.10.1"` in your *Cargo.toml* as future
 versions of `rand` may have a different API, but any version in the `0.10`
 series should work with the code in this chapter.
 
-# Comparing the Guess to the Secret Number
+## Comparing the Guess to the Secret Number
 
 Now that we have user input and a random number, we can compare them. That step
 is shown in Listing 2-4. Note that this code won’t compile just yet, as we will
@@ -602,7 +602,7 @@ explain.
 **Listing 2-4**: Handling the possible return values of comparing two numbers (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::cmp::Ordering;
 use std::io;
 
@@ -789,7 +789,7 @@ guess a number that is too high, and guess a number that is too low.
 We have most of the game working now, but the user can make only one guess.
 Let’s change that by adding a loop!
 
-# Allowing Multiple Guesses with Looping
+## Allowing Multiple Guesses with Looping
 
 The `loop` keyword creates an infinite loop. We’ll add a loop to give users
 more chances at guessing the number:
@@ -850,7 +850,7 @@ Typing `quit` will quit the game, but as you’ll notice, so will entering any
 other non-number input. This is suboptimal, to say the least; we want the game
 to also stop when the correct number is guessed.
 
-## Quitting After a Correct Guess
+### Quitting After a Correct Guess
 
 Let’s program the game to quit when the user wins by adding a `break` statement:
 
@@ -875,7 +875,7 @@ Adding the `break` line after `You win!` makes the program exit the loop when
 the user guesses the secret number correctly. Exiting the loop also means
 exiting the program, because the loop is the last part of `main`.
 
-## Handling Invalid Input
+### Handling Invalid Input
 
 To further refine the game’s behavior, rather than crashing the program when
 the user inputs a non-number, let’s make the game ignore a non-number so that
@@ -996,7 +996,7 @@ fn main() {
 
 At this point, you’ve successfully built the guessing game. Congratulations!
 
-# Summary
+## Summary
 
 This project was a hands-on way to introduce you to many new Rust concepts:
 `let`, `match`, functions, the use of external crates, and more. In the next

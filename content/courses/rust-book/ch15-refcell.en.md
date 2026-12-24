@@ -81,7 +81,7 @@ A consequence of the borrowing rules is that when you have an immutable value,
 you can’t borrow it mutably. For example, this code won’t compile:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let x = 5;
     let y = &mut x;
@@ -213,7 +213,7 @@ implement a mock object to do just that, but the borrow checker won’t allow it
 **Listing 15-21**: An attempt to implement a `MockMessenger` that isn’t allowed by the borrow checker (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -376,7 +376,7 @@ at runtime.
 **Listing 15-23**: Creating two mutable references in the same scope to see that `RefCell<T>` will panic (Filename: src/lib.rs)
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
     impl Messenger for MockMessenger {
         fn send(&self, message: &str) {
             let mut one_borrow = self.sent_messages.borrow_mut();

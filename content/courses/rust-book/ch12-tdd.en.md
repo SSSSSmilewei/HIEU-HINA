@@ -37,7 +37,7 @@ the query. Listing 12-15 shows this test.
 **Listing 12-15**: Creating a failing test for the `search` function for the functionality we wish we had (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 // --snip--
 
 #[cfg(test)]
@@ -152,7 +152,7 @@ this won’t compile yet.
 **Listing 12-17**: Iterating through each line in `contents` (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         // do something with line
@@ -175,7 +175,7 @@ Listing 12-18. Note that this still won’t compile yet.
 **Listing 12-18**: Adding functionality to see whether the line contains the string in `query` (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         if line.contains(query) {

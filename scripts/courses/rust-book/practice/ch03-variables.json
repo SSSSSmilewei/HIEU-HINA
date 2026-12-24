@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-immut",
+  "type": "choice",
+  "origin": "review",
+  "title": "能否编译",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x = 5;\n    x = 6;\n    println!(\"{x}\");\n}\n```",
+  "options": [
+   "不能：不可变变量不能被赋值两次",
+   "能，第二次赋值覆盖原值，输出 6",
+   "能，输出 5"
+  ],
+  "answer": 0,
+  "explain": "`let` 默认不可变。改成 `let mut x = 5;` 才能重新赋值。"
+ },
+ {
+  "id": "q-shadow-scope",
+  "type": "text",
+  "origin": "review",
+  "title": "遮蔽与作用域",
+  "prompt": "下面的程序依次打印两个数。填写它们，用一个空格隔开。\n\n```rust\nfn main() {\n    let x = 5;\n    let x = x + 1;\n    {\n        let x = x * 2;\n        print!(\"{x} \");\n    }\n    println!(\"{x}\");\n}\n```",
+  "answer": [
+   "12 6"
+  ],
+  "explain": "内层代码块里的 `x` 是内层的遮蔽，值为 6 × 2 = 12；离开代码块后，外层的 `x`（5 + 1 = 6）重新可见。"
+ },
+ {
+  "id": "q-const",
+  "type": "choice",
+  "origin": "review",
+  "title": "常量",
+  "prompt": "关于 `const` 常量，哪一项正确？",
+  "options": [
+   "必须标注类型，且值要能在编译期算出",
+   "前面加 `mut` 后就可以在运行时修改",
+   "只能声明在 `main` 函数里"
+  ],
+  "answer": 0,
+  "explain": "常量总是不可变，必须写类型，可以声明在任何作用域（包括全局）。"
+ }
+]

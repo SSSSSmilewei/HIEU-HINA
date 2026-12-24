@@ -106,7 +106,7 @@ How dreary to be somebody!
 This demonstrates that we’re now using standard output for successful output
 and standard error for error output as appropriate.
 
-# Summary
+## Summary
 
 This chapter recapped some of the major concepts you’ve learned so far and
 covered how to perform common I/O operations in Rust. By using command line

@@ -33,7 +33,7 @@ Keyword”](/courses/rust-book/learn/ch07-paths) section, we’ll go into more d
 **Listing 7-3**: Calling the `add_to_waitlist` function using absolute and relative paths (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 mod front_of_house {
     mod hosting {
         fn add_to_waitlist() {}
@@ -149,7 +149,7 @@ access to the `add_to_waitlist` function in the child module, so we mark the
 **Listing 7-5**: Declaring the `hosting` module as `pub` to use it from `eat_at_restaurant` (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 mod front_of_house {
     pub mod hosting {
         fn add_to_waitlist() {}

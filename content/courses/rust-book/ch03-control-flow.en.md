@@ -79,7 +79,7 @@ following code:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let number = 3;
 
@@ -209,7 +209,7 @@ example, we’ll get an error:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let condition = true;
 
@@ -525,7 +525,7 @@ fn main() {
 
 This code is a bit nicer, isn’t it?
 
-# Summary
+## Summary
 
 You made it! This was a sizable chapter: You learned about variables, scalar
 and compound data types, functions, comments, `if` expressions, and loops! To

@@ -155,7 +155,7 @@ we’ll demonstrate.
 **Listing 15-2**: The first attempt at defining an enum to represent a cons list data structure of `i32` values (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 enum List {
     Cons(i32, List),
     Nil,
@@ -173,7 +173,7 @@ Listing 15-3.
 **Listing 15-3**: Using the `List` enum to store the list `1, 2, 3` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 // --snip--
 
 use crate::List::{Cons, Nil};

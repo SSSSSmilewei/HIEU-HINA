@@ -340,7 +340,7 @@ definitely a valid value. For example, this code won’t compile, because it’s
 trying to add an `i8` to an `Option<i8>`:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let x: i8 = 5;
     let y: Option<i8> = Some(5);
 

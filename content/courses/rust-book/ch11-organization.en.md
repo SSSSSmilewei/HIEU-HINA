@@ -345,7 +345,7 @@ library crate with `use` to make the important functionality available. If the
 important functionality works, the small amount of code in the _src/main.rs_
 file will work as well, and that small amount of code doesn’t need to be tested.
 
-# Summary
+## Summary
 
 Rust’s testing features provide a way to specify how code should function to
 ensure that it continues to work as you expect, even as you make changes. Unit

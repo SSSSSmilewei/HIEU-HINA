@@ -111,7 +111,7 @@ fn area(rectangle: &Rectangle) -> u32 {
 **示例 5-11**：尝试打印出 `Rectangle` 实例（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 struct Rectangle {
     width: u32,
     height: u32,

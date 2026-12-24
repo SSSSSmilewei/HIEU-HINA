@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-field-mut",
+  "type": "choice",
+  "origin": "review",
+  "title": "修改字段",
+  "prompt": "结构体变量要能修改其中一个字段，应该怎么做？",
+  "options": [
+   "把整个实例声明为 `let mut`",
+   "在那个字段前写 `mut`",
+   "结构体字段默认可变，什么都不用处理"
+  ],
+  "answer": 0,
+  "explain": "可变性属于整个绑定，Rust 不支持只把某个字段声明为可变。"
+ },
+ {
+  "id": "q-update",
+  "type": "choice",
+  "origin": "review",
+  "title": "更新语法",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nstruct User {\n    name: String,\n    age: u32,\n}\n\nfn main() {\n    let a = User { name: String::from(\"tom\"), age: 18 };\n    let b = User { age: 19, ..a };\n    println!(\"{} {}\", a.name, b.age);\n}\n```",
+  "options": [
+   "不能：`a.name` 已经移动到 `b` 里",
+   "能，输出 tom",
+   "能，因为 `..a` 会把其余字段全部深复制一份"
+  ],
+  "answer": 0,
+  "explain": "`..a` 按赋值规则处理字段：`String` 被移动。没被移动的 `Copy` 字段仍可用。"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-mod-file",
+  "type": "choice",
+  "origin": "review",
+  "title": "模块文件",
+  "prompt": "`src/lib.rs` 中写了 `mod garden;`，编译器会到哪里找它的内容？",
+  "options": [
+   "`src/garden.rs` 或 `src/garden/mod.rs`",
+   "`garden.rs`，和 `Cargo.toml` 同一层",
+   "任意目录下的同名文件"
+  ],
+  "answer": 0,
+  "explain": "`mod` 声明决定模块树，编译器按固定位置找文件。"
+ },
+ {
+  "id": "q-mod-once",
+  "type": "choice",
+  "origin": "review",
+  "title": "mod 与 use",
+  "prompt": "多个文件都要用 `garden` 模块时，应该怎么写？",
+  "options": [
+   "`mod garden;` 只写一次，其他地方用 `use`",
+   "每个用到它的文件开头都写一次 `mod garden;` 声明",
+   "用 `#include` 把文件包含进来"
+  ],
+  "answer": 0,
+  "explain": "`mod` 是把模块挂到模块树上，不是 C 的文本包含。"
+ }
+]

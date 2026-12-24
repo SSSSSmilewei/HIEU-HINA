@@ -27,7 +27,7 @@
 **示例 15-17**：尝试用 `Box<T>` 让两个列表共享第三个列表的所有权，这段代码无法通过编译（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 enum List {
     Cons(i32, Box<List>),
     Nil,

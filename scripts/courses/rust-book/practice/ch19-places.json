@@ -1,0 +1,24 @@
+[
+ {
+  "id": "q-let-tuple",
+  "type": "text",
+  "origin": "review",
+  "title": "元组解构",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let (x, y) = (1, 2);\n    println!(\"{y} {x}\");\n}\n```",
+  "answer": [
+   "2 1"
+  ],
+  "explain": "`let (x, y) = (1, 2);` 用模式同时绑定两个变量，打印时顺序调换了。"
+ },
+ {
+  "id": "q-while-let",
+  "type": "text",
+  "origin": "review",
+  "title": "while let",
+  "prompt": "下面的程序输出什么？（数字用空格隔开）\n\n```rust\nfn main() {\n    let mut stack = vec![1, 2, 3];\n    while let Some(top) = stack.pop() {\n        print!(\"{top} \");\n    }\n}\n```",
+  "answer": [
+   "3 2 1"
+  ],
+  "explain": "`pop` 从末尾取，返回 `None` 时循环结束。"
+ }
+]

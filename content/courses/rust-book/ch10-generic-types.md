@@ -61,7 +61,7 @@ fn largest<T>(list: &[T]) -> &T {
 **示例 10-5**：一个使用泛型参数的 `largest` 函数定义，尚不能编译（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn largest<T>(list: &[T]) -> &T {
     let mut largest = &list[0];
 
@@ -136,7 +136,7 @@ fn main() {
 **示例 10-7**：字段 `x` 和 `y` 的类型必须相同，因为它们都有相同的泛型类型 `T`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 struct Point<T> {
     x: T,
     y: T,

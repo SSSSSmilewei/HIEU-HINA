@@ -22,7 +22,7 @@
 **示例 12-15**：创建一个我们期望的 `search` 函数的失败测试（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 // --snip--
 
 #[cfg(test)]
@@ -81,7 +81,7 @@ error: could not compile `minigrep` (lib) due to 1 previous error
 
 Rust 不可能知道输出需要使用哪一个参数，所以需要显式地告诉它。注意，帮助信息建议为所有参数和输出类型指定相同的生命周期参数，这并不符合我们的意图！因为参数 `contents` 包含了所有的文本而且我们希望返回匹配的那部分文本，所以我们知道 `contents` 是应该要使用生命周期语法来与返回值相关联的参数。
 
-其他语言中并不需要你在函数签名中将参数与返回值相关联。所以这么做可能仍然感觉有些陌生，随着时间的推移这将会变得越来越容易。你可能想要将这个例子与第十章中[“生命周期确保引用有效”][validating-references-with-lifetimes]部分做对比。
+其他语言中并不需要你在函数签名中将参数与返回值相关联。所以这么做可能仍然感觉有些陌生，随着时间的推移这将会变得越来越容易。你可能想要将这个例子与第十章中[“生命周期确保引用有效”](/courses/rust-book/learn/ch10-lifetimes)部分做对比。
 
 ## 编写使测试通过的代码
 
@@ -102,7 +102,7 @@ Rust 有一个有助于一行一行遍历字符串的方法，出于方便它被
 **示例 12-17**：遍历 `contents` 的每一行（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         // do something with line
@@ -119,7 +119,7 @@ pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
 **示例 12-18**：增加检查文本行是否包含 `query` 中字符串的功能（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     for line in contents.lines() {
         if line.contains(query) {
@@ -215,6 +215,3 @@ $ cargo run -- monomorphization poem.txt
 非常好！我们创建了一个属于自己的迷你版经典工具，并学习了很多如何组织程序的知识。我们还学习了一些文件输入输出、生命周期、测试和命令行解析的内容。
 
 为了使这个项目更丰满，我们将简要的展示如何处理环境变量和打印到标准错误，这两者在编写命令行程序时都很有用。
-
-[validating-references-with-lifetimes]:
-ch10-03-lifetime-syntax.html#生命周期确保引用有效

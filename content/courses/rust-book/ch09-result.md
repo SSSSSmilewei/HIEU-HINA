@@ -277,7 +277,7 @@ fn read_username_from_file() -> Result<String, io::Error> {
 **示例 9-10**：尝试在返回 `()` 的 `main` 函数中使用 `?`，这段代码无法通过编译（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::fs::File;
 
 fn main() {

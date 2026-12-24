@@ -328,7 +328,7 @@ out of scope. Check out what happens when you try to use `s1` after `s2` is
 created; it won’t work:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let s1 = String::from("hello");
     let s2 = s1;
 

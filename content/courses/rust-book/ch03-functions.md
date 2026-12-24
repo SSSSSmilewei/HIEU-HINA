@@ -123,7 +123,7 @@ fn main() {
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let x = (let y = 6);
 }
@@ -244,7 +244,7 @@ fn plus_one(x: i32) -> i32 {
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let x = plus_one(5);
 

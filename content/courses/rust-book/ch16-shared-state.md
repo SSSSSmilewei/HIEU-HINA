@@ -59,7 +59,7 @@ fn main() {
 **示例 16-13**：程序启动了 10 个线程，每个线程都通过 `Mutex<T>` 来增加计数器的值（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::sync::Mutex;
 use std::thread;
 
@@ -120,7 +120,7 @@ error: could not compile `shared-state` (bin "shared-state") due to 1 previous e
 **示例 16-14**：尝试使用 `Rc<T>` 来允许多个线程拥有 `Mutex<T>`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::rc::Rc;
 use std::sync::Mutex;
 use std::thread;

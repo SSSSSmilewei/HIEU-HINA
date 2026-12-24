@@ -81,7 +81,7 @@ Rust 提供这两种引用元素的方式，是为了让你可以选择：当尝
 **示例 8-5**：尝试访问一个包含 5 个元素的 vector 的索引 100 处的元素
 
 ```rust
-// 这段代码会 panic！
+// 运行时会 panic（this code panics）
     let v = vec![1, 2, 3, 4, 5];
 
     let does_not_exist = &v[100];
@@ -97,7 +97,7 @@ Rust 提供这两种引用元素的方式，是为了让你可以选择：当尝
 **示例 8-6**：尝试在拥有 vector 中项的引用的同时向其增加一个元素
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let mut v = vec![1, 2, 3, 4, 5];
 
     let first = &v[0];

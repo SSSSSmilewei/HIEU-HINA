@@ -452,7 +452,7 @@ the value we use `?` on.
 **Listing 9-10**: Attempting to use the `?` in the `main` function that returns `()` won’t compile. (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::fs::File;
 
 fn main() {

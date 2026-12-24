@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-debug",
+  "type": "choice",
+  "origin": "review",
+  "title": "打印结构体",
+  "prompt": "想用 `println!(\"{rect:?}\")` 打印自定义结构体，需要做什么？",
+  "options": [
+   "在结构体上写 `#[derive(Debug)]`",
+   "什么都不用做，结构体默认就能打印",
+   "改用 `{rect}`"
+  ],
+  "answer": 0,
+  "explain": "`{:?}` 要求类型实现 `Debug`，可以直接派生。`{}` 要求 `Display`，结构体默认没有。"
+ },
+ {
+  "id": "q-dbg",
+  "type": "text",
+  "origin": "review",
+  "title": "面积",
+  "prompt": "下面的程序输出什么？\n\n```rust\nstruct Rectangle {\n    width: u32,\n    height: u32,\n}\n\nfn area(r: &Rectangle) -> u32 {\n    r.width * r.height\n}\n\nfn main() {\n    let rect = Rectangle { width: 30, height: 50 };\n    println!(\"{}\", area(&rect));\n}\n```",
+  "answer": [
+   "1500"
+  ],
+  "explain": "`area` 借用结构体，返回 30 × 50。"
+ }
+]

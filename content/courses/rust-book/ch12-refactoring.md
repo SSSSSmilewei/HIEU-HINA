@@ -160,7 +160,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 **示例 12-9**：从 `Config::build` 中返回 `Result`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 impl Config {
     fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {
@@ -313,7 +313,7 @@ fn main() {
 **示例 12-13**：在 *src/lib.rs* 中定义 `search` 函数（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     unimplemented!();
 }

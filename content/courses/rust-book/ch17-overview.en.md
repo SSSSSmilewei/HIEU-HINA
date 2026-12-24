@@ -90,7 +90,7 @@ following topics:
 Before we see how async works in practice, though, we need to take a short
 detour to discuss the differences between parallelism and concurrency.
 
-# Parallelism and Concurrency
+## Parallelism and Concurrency
 
 We’ve treated parallelism and concurrency as mostly interchangeable so far. Now
 we need to distinguish between them more precisely, because the differences

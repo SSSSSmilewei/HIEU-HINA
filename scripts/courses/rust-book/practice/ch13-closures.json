@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-capture-mut",
+  "type": "choice",
+  "origin": "review",
+  "title": "可变捕获",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut list = vec![1, 2, 3];\n    let mut add = || list.push(7);\n    println!(\"{list:?}\");\n    add();\n}\n```",
+  "options": [
+   "不能：闭包持有可变借用期间不能读 `list`",
+   "能，输出两次列表",
+   "能，闭包还没被调用，因此尚未借用 `list`"
+  ],
+  "answer": 0,
+  "explain": "闭包定义时就可变借用了 `list`，直到最后一次调用才结束。"
+ },
+ {
+  "id": "q-move-kw",
+  "type": "choice",
+  "origin": "review",
+  "title": "move 关键字",
+  "prompt": "把闭包交给 `thread::spawn` 时常写 `move`，为什么？",
+  "options": [
+   "让闭包拿走所用变量的所有权",
+   "让闭包立即执行",
+   "限制这个闭包在新线程里只能调用一次"
+  ],
+  "answer": 0,
+  "explain": "新线程可能比当前函数活得久，借用无法保证有效。"
+ },
+ {
+  "id": "q-fnonce",
+  "type": "choice",
+  "origin": "review",
+  "title": "FnOnce",
+  "prompt": "闭包体把捕获的 `String` 移出闭包返回给调用者，它实现哪些 trait？",
+  "options": [
+   "只实现 `FnOnce`",
+   "`Fn`、`FnMut` 和 `FnOnce` 都实现",
+   "只实现 `FnMut`"
+  ],
+  "answer": 0,
+  "explain": "值只能移出一次，所以只能调用一次。"
+ }
+]

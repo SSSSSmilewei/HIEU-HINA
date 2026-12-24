@@ -151,7 +151,7 @@ previous chapters. This won’t work, however.
 **Listing 5-11**: Attempting to print a `Rectangle` instance (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 struct Rectangle {
     width: u32,
     height: u32,

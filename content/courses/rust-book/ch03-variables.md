@@ -18,7 +18,7 @@
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let x = 5;
     println!("The value of x is: {x}");
@@ -152,7 +152,7 @@ The value of x is: 6
 第一个 `spaces` 变量是字符串类型，而第二个 `spaces` 变量是数字类型。遮蔽让我们不必想出不同的名字，比如 `spaces_str` 和 `spaces_num`；相反，我们可以继续复用更简单的 `spaces`。不过，如果像下面这样尝试使用 `mut`，就会得到一个编译时错误：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let mut spaces = "   ";
     spaces = spaces.len();
 ```

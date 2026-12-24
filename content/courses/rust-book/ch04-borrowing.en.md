@@ -84,7 +84,7 @@ Listing 4-6. Spoiler alert: It doesn’t work!
 **Listing 4-6**: Attempting to modify a borrowed value (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let s = String::from("hello");
 
@@ -150,7 +150,7 @@ attempts to create two mutable references to `s` will fail:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let mut s = String::from("hello");
 
     let r1 = &mut s;
@@ -217,7 +217,7 @@ Rust enforces a similar rule for combining mutable and immutable references.
 This code results in an error:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let mut s = String::from("hello");
 
     let r1 = &s; // no problem
@@ -300,7 +300,7 @@ compile-time error:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let reference_to_nothing = dangle();
 }
@@ -353,7 +353,7 @@ Let’s take a closer look at exactly what’s happening at each stage of our
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn dangle() -> &String { // dangle returns a reference to a String
 
     let s = String::from("hello"); // s is a new String

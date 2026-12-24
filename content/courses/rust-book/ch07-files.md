@@ -11,7 +11,7 @@
 **示例 7-21**：声明 `front_of_house` 模块，其内容将位于 *src/front_of_house.rs*（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 mod front_of_house;
 
 pub use crate::front_of_house::hosting;
@@ -75,7 +75,7 @@ pub fn add_to_waitlist() {}
 
 注意，*src/lib.rs* 中的 `pub use crate::front_of_house::hosting` 语句也完全没有变化，而且 `use` 也不会影响 crate 会编译哪些文件。`mod` 关键字用来声明模块，而 Rust 会在与模块同名的文件中查找应放进该模块的代码。
 
-# 总结
+## 总结
 
 Rust 允许你把一个包拆分成多个 crate，再把一个 crate 拆分成多个模块，这样你就能在一个模块中引用另一个模块里定义的项。你既可以使用绝对路径，也可以使用相对路径。还可以用 `use` 语句把路径引入作用域，这样在同一作用域内多次使用该项时就能写更短的路径。模块代码默认是私有的，不过你可以加上 `pub` 关键字，把定义公开出去。
 

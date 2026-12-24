@@ -59,7 +59,7 @@ condition was false
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let number = 3;
 
@@ -166,7 +166,7 @@ The value of number is: 5
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let condition = true;
 
@@ -401,7 +401,7 @@ fn main() {
 
 这段代码是不是更好一些？
 
-# 总结
+## 总结
 
 你做到了！这是内容相当丰富的一章：你学习了变量、标量和复合数据类型、函数、注释、`if` 表达式以及循环！如果你想练习本章讨论的概念，可以尝试构建下面这些程序：
 

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-split",
+  "type": "choice",
+  "origin": "review",
+  "title": "main 与 lib",
+  "prompt": "把二进制项目的逻辑从 `main.rs` 挪到 `lib.rs`，主要好处是什么？",
+  "options": [
+   "逻辑可以被测试，`main` 只负责组装",
+   "程序运行得更快",
+   "从此不再需要在代码里处理任何错误"
+  ],
+  "answer": 0,
+  "explain": "`main` 里的代码不方便直接测试，分开后核心逻辑可以单独调用。"
+ },
+ {
+  "id": "q-unwrap-or-else",
+  "type": "choice",
+  "origin": "review",
+  "title": "友好的错误",
+  "prompt": "`Config::build(&args).unwrap_or_else(|err| { ...; process::exit(1); })` 做了什么？",
+  "options": [
+   "出错时打印自定义信息后以非零码退出",
+   "出错时 panic 并打印调用栈",
+   "出错时忽略问题，改用一套默认配置继续运行"
+  ],
+  "answer": 0,
+  "explain": "这样用户看到的是简洁的提示，而不是面向程序员的 panic 信息。"
+ }
+]

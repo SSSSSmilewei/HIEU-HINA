@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-pool",
+  "type": "choice",
+  "origin": "review",
+  "title": "线程池",
+  "prompt": "为什么用固定大小的线程池，而不是每个请求开一个线程？",
+  "options": [
+   "防止大量请求耗尽系统资源",
+   "线程池能让单个请求算得更快",
+   "Rust 不允许动态创建线程"
+  ],
+  "answer": 0,
+  "explain": "固定数量的工作线程限制了同时占用的资源。"
+ },
+ {
+  "id": "q-recv-share",
+  "type": "choice",
+  "origin": "review",
+  "title": "多个工作线程收任务",
+  "prompt": "多个 worker 共享同一个通道接收端，用什么包装？",
+  "options": [
+   "`Arc<Mutex<Receiver<Job>>>`",
+   "`Rc<RefCell<Receiver<Job>>>`",
+   "每个 worker 复制一个 `Receiver`"
+  ],
+  "answer": 0,
+  "explain": "标准库通道是多生产者、单消费者，接收端要跨线程共享并互斥访问。"
+ }
+]

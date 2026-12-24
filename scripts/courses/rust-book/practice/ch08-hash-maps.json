@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-entry",
+  "type": "text",
+  "origin": "review",
+  "title": "单词计数",
+  "prompt": "下面的程序输出什么？\n\n```rust\nuse std::collections::HashMap;\n\nfn main() {\n    let mut m = HashMap::new();\n    for w in \"a b a c a\".split_whitespace() {\n        *m.entry(w).or_insert(0) += 1;\n    }\n    println!(\"{}\", m[\"a\"]);\n}\n```",
+  "answer": [
+   "3"
+  ],
+  "explain": "`or_insert(0)` 返回值的可变引用，每出现一次 `a` 就加 1。"
+ },
+ {
+  "id": "q-overwrite",
+  "type": "choice",
+  "origin": "review",
+  "title": "重复插入",
+  "prompt": "对同一个键连续两次 `insert`，结果是什么？",
+  "options": [
+   "后一次的值覆盖前一次",
+   "两个值都保留在这个键下",
+   "第二次插入失败并 panic"
+  ],
+  "answer": 0,
+  "explain": "一个键只对应一个值；只想在键不存在时插入，用 `entry(..).or_insert(..)`。"
+ }
+]

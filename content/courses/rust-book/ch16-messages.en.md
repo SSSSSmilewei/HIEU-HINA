@@ -37,7 +37,7 @@ want to send over the channel.
 **Listing 16-6**: Creating a channel and assigning the two halves to `tx` and `rx` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::sync::mpsc;
 
 fn main() {
@@ -69,7 +69,7 @@ string so that the spawned thread is communicating with the main thread, as
 shown in Listing 16-7. This is like putting a rubber duck in the river upstream
 or sending a chat message from one thread to another.
 
-**Listing 16-7**:  (Filename: src/main.rs)
+**Listing 16-7** (Filename: src/main.rs)
 
 ```rust
 use std::sync::mpsc;
@@ -101,7 +101,7 @@ In Listing 16-8, we’ll get the value from the receiver in the main thread. Thi
 is like retrieving the rubber duck from the water at the end of the river or
 receiving a chat message.
 
-**Listing 16-8**:  (Filename: src/main.rs)
+**Listing 16-8** (Filename: src/main.rs)
 
 ```rust
 use std::sync::mpsc;
@@ -160,7 +160,7 @@ this code isn’t allowed.
 **Listing 16-9**: Attempting to use `val` after we’ve sent it down the channel (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::sync::mpsc;
 use std::thread;
 

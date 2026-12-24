@@ -244,7 +244,7 @@ get an error. Consider the invalid code in Listing 8-19.
 **Listing 8-19**: Attempting to use indexing syntax with a `String`
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let s1 = String::from("hi");
     let h = s1[0];
 ```
@@ -305,7 +305,7 @@ to a valid Unicode scalar value. To demonstrate, consider this invalid Rust
 code:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 let hello = "Здравствуйте";
 let answer = &hello[0];
 ```

@@ -244,7 +244,7 @@ will throw a compile-time error:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let mut s = String::from("hello world");
 
@@ -377,7 +377,7 @@ storing a reference to the first element and a length. You’ll use this kind of
 slice for all sorts of other collections. We’ll discuss these collections in
 detail when we talk about vectors in Chapter 8.
 
-# Summary
+## Summary
 
 The concepts of ownership, borrowing, and slices ensure memory safety in Rust
 programs at compile time. The Rust language gives you control over your memory

@@ -271,7 +271,7 @@ Filename: src/main.rs
 > 
 >
 > ```rust
-> // This code does not compile!
+> // 无法通过编译（does not compile）
 > struct User {
 >     active: bool,
 >     username: &str,

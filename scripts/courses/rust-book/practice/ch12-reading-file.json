@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-read",
+  "type": "choice",
+  "origin": "review",
+  "title": "读取文件",
+  "prompt": "`fs::read_to_string(path)` 的返回类型是什么？",
+  "options": [
+   "`std::io::Result<String>`",
+   "`String`",
+   "`Option<Result<String, String>>`"
+  ],
+  "answer": 0,
+  "explain": "读文件可能失败，所以返回 `Result`，要处理错误。"
+ }
+]

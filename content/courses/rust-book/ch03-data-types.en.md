@@ -407,7 +407,7 @@ Chapter 2, to get an array index from the user:
 Filename: src/main.rs
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
 use std::io;
 
 fn main() {

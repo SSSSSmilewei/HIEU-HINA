@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-assoc-type",
+  "type": "choice",
+  "origin": "review",
+  "title": "关联类型",
+  "prompt": "`Iterator` 用关联类型 `type Item` 而不是泛型参数，带来什么结果？",
+  "options": [
+   "一个类型只能有一种 `Iterator` 实现，元素类型唯一",
+   "一个类型可以实现它很多次，每次选择不同的元素类型",
+   "元素类型到运行时才确定"
+  ],
+  "answer": 0,
+  "explain": "调用 `next` 时因此不用标注元素类型。"
+ },
+ {
+  "id": "q-newtype",
+  "type": "choice",
+  "origin": "review",
+  "title": "newtype",
+  "prompt": "想给 `Vec<String>` 实现 `Display`，可以怎么做？",
+  "options": [
+   "用元组结构体包一层，再为它实现",
+   "直接 `impl Display for Vec<String>`",
+   "用 `unsafe impl` 绕过限制"
+  ],
+  "answer": 0,
+  "explain": "trait 和类型都在外部 crate 时违反孤儿规则，包装类型属于自己的 crate。"
+ }
+]

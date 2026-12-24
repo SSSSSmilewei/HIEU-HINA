@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-ws-lock",
+  "type": "choice",
+  "origin": "review",
+  "title": "工作空间",
+  "prompt": "同一工作空间里的多个包，`Cargo.lock` 和 `target` 目录怎样放？",
+  "options": [
+   "整个工作空间共用一份",
+   "每个包各有一份",
+   "只有二进制包有"
+  ],
+  "answer": 0,
+  "explain": "共享使依赖版本一致，也避免重复编译。"
+ }
+]

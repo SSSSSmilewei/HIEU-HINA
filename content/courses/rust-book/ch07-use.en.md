@@ -44,7 +44,7 @@ statement, so the function body won’t compile.
 **Listing 7-12**: A `use` statement only applies in the scope it’s in. (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}

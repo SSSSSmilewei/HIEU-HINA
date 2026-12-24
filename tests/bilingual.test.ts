@@ -104,6 +104,13 @@ describe("bilingual paragraph interleaving", () => {
     expect(JSON.stringify(rows)).not.toContain("square it");
   });
 
+  test("只有字符串被翻译、或只差几个词的代码只显示一次，真正不同的代码两份都留", () => {
+    const one = (en: string, zh: string) => alignBilingualBlocks(splitMdBlocks("```js\n" + en + "\n```"), splitMdBlocks("```js\n" + zh + "\n```"))[0]!;
+    expect(one("<ul>\n  <li>Ada</li>\n</ul>", "<ul>\n  <li>艾达</li>\n</ul>")).toMatchObject({ kind: "shared", md: expect.stringContaining("艾达") });
+    expect(one('$ git commit -m "Fast forward to a common child"', '$ git commit -m "Fast forwarded to a common child"').kind).toBe("shared");
+    expect(one("let total = add(1, 2);\nconsole.log(total);", "const xs = [3, 4];\nxs.forEach(print);").kind).toBe("pair");
+  });
+
   test("HTML 注释里有空行也不会漏出来，视频标记留着", () => {
     const blocks = splitMdBlocks("甲\n\n<!-- 旧图\n\n:::{figure} a.png\n-->\n\n<!-- video: abc -->\n\n乙");
     expect(blocks.map((b) => b.text)).toEqual(["甲", "<!-- video: abc -->", "乙"]);

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-rustup",
+  "type": "choice",
+  "origin": "review",
+  "title": "安装与更新",
+  "prompt": "用 `rustup` 装好 Rust 之后，想升级到新发布的稳定版，运行哪条命令？",
+  "options": [
+   "`rustup update`",
+   "`cargo update`",
+   "`rustc --upgrade`"
+  ],
+  "answer": 0,
+  "explain": "`rustup update` 更新工具链。`cargo update` 更新的是项目依赖的版本，不是编译器。"
+ },
+ {
+  "id": "q-doc",
+  "type": "choice",
+  "origin": "review",
+  "title": "离线文档",
+  "prompt": "没有网络时想查标准库文档，可以怎么做？",
+  "options": [
+   "运行 `rustup doc`，打开本机的离线文档",
+   "运行 `rustc --help`，里面有全部标准库文档",
+   "只能联网访问，安装包不带文档"
+  ],
+  "answer": 0,
+  "explain": "安装时会带一份本地文档，`rustup doc` 在浏览器里打开它。"
+ }
+]

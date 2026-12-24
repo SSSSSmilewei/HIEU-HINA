@@ -146,7 +146,7 @@ $ cargo build
 
 关于更多 Cargo 的信息，请查阅 [其文档](https://doc.rust-lang.org/cargo/)。
 
-# 总结
+## 总结
 
 你已经为继续 Rust 之旅做好准备了！在本章中，你学习了如何：
 

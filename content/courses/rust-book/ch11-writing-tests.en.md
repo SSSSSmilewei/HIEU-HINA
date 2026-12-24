@@ -214,7 +214,7 @@ is to call the `panic!` macro. Enter the new test as a function named
 **Listing 11-3**: Adding a second test that will fail because we call the `panic!` macro (Filename: src/lib.rs)
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
@@ -418,7 +418,7 @@ method by replacing the greater-than sign (`>`) with a less-than sign (`<`)
 when it compares the widths:
 
 ```rust
-// This code does not produce the desired behavior.
+// 结果不符合预期（not the desired behavior）
 // --snip--
 impl Rectangle {
     fn can_hold(&self, other: &Rectangle) -> bool {
@@ -523,7 +523,7 @@ Let’s introduce a bug into our code to see what `assert_eq!` looks like when i
 fails. Change the implementation of the `add_two` function to instead add `3`:
 
 ```rust
-// This code does not produce the desired behavior.
+// 结果不符合预期（not the desired behavior）
 pub fn add_two(a: u64) -> u64 {
     a + 3
 }
@@ -638,7 +638,7 @@ Now let’s introduce a bug into this code by changing `greeting` to exclude
 `name` to see what the default test failure looks like:
 
 ```rust
-// This code does not produce the desired behavior.
+// 结果不符合预期（not the desired behavior）
 pub fn greeting(name: &str) -> String {
     String::from("Hello!")
 }
@@ -789,7 +789,7 @@ Looks good! Now let’s introduce a bug in our code by removing the condition
 that the `new` function will panic if the value is greater than 100:
 
 ```rust
-// This code does not produce the desired behavior.
+// 结果不符合预期（not the desired behavior）
 // --snip--
 impl Guess {
     pub fn new(value: i32) -> Guess {
@@ -886,7 +886,7 @@ fails, let’s again introduce a bug into our code by swapping the bodies of the
 `if value < 1` and the `else if value > 100` blocks:
 
 ```rust
-// This code does not produce the desired behavior.
+// 结果不符合预期（not the desired behavior）
         if value < 1 {
             panic!(
                 "Guess value must be less than or equal to 100, got {value}."

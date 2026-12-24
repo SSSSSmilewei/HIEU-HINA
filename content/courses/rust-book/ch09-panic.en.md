@@ -59,7 +59,7 @@ Let’s try calling `panic!` in a simple program:
 Filename: src/main.rs
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
 fn main() {
     panic!("crash and burn");
 }
@@ -99,7 +99,7 @@ attempts to access an index in a vector beyond the range of valid indexes.
 **Listing 9-1**: Attempting to access an element beyond the end of a vector, which will cause a call to `panic!` (Filename: src/main.rs)
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
 fn main() {
     let v = vec![1, 2, 3];
 

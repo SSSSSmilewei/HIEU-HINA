@@ -173,7 +173,7 @@ fn second_word(s: &String) -> &str {
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let mut s = String::from("hello world");
 
@@ -282,7 +282,7 @@ assert_eq!(slice, &[2, 3]);
 
 这个 slice 的类型是 `&[i32]`。它跟字符串 slice 的工作方式一样，通过存储第一个集合元素的引用和一个集合总长度。你可以对其他所有集合使用这类 slice。第八章讲到 vector 时会详细讨论这些集合。
 
-# 总结
+## 总结
 
 所有权、借用和 slice 这些概念让 Rust 程序在编译时确保内存安全。Rust 语言提供了跟其他系统编程语言相同的方式来控制你使用的内存，但拥有数据所有者在离开作用域后自动清除其数据的功能意味着你无须额外编写和调试相关的控制代码。
 

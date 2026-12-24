@@ -223,7 +223,7 @@ enum Option<T> {
 简而言之，因为 `Option<T>` 和 `T`（这里的 `T` 可以是任何类型）是不同的类型，所以编译器不允许我们把 `Option<T>` 当成一个肯定有效的值来使用。例如，这段代码不能编译，因为它试图把 `Option<i8>` 和 `i8` 相加：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let x: i8 = 5;
     let y: Option<i8> = Some(5);
 

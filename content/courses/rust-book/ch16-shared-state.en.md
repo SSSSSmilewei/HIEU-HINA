@@ -109,7 +109,7 @@ Rust helps us use it correctly.
 **Listing 16-13**: Ten threads, each incrementing a counter guarded by a `Mutex<T>` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::sync::Mutex;
 use std::thread;
 
@@ -185,7 +185,7 @@ the `Rc<T>` before moving ownership to the thread.
 **Listing 16-14**: Attempting to use `Rc<T>` to allow multiple threads to own the `Mutex<T>` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::rc::Rc;
 use std::sync::Mutex;
 use std::thread;

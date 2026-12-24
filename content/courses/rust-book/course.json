@@ -1,0 +1,3817 @@
+{
+ "format": "hiana-course@1",
+ "slug": "rust-book",
+ "title": "Rust 程序设计语言",
+ "titleEn": "The Rust Programming Language",
+ "category": "编程入门",
+ "provider": "Rust 社区",
+ "instructors": [
+  "Steve Klabnik",
+  "Carol Nichols",
+  "Chris Krycho"
+ ],
+ "language": "Rust",
+ "prerequisites": "学过 C 语言或任意一门编程语言的基本语法（变量、循环、函数、数组）",
+ "difficulty": 3,
+ "hours": "约 50 小时",
+ "summary": "Rust 官方入门教材的中英对照版：从安装讲到所有权、借用、trait、生命周期、并发和两个小项目。适合学过 C、想弄清内存安全的同学。",
+ "tags": [
+  "系统编程",
+  "内存安全",
+  "官方教材"
+ ],
+ "license": "英文原书 © Rust 项目贡献者，MIT 或 Apache-2.0；中文翻译 © Rust 中文社区，MIT；练手题与考核 海纳协会编写，按 MIT 共享",
+ "intro": {
+  "community": "《The Rust Programming Language》是 Rust 官方维护的入门书，社区里常简称 The Book；中文版《Rust 程序设计语言》由 Rust 中文社区翻译。\n\n它的主线是 Rust 最特别的地方：不用垃圾回收、也不靠手动 `free`，而是让编译器按**所有权**和**借用**规则检查内存使用。\n\n**适合谁**\n\n- 学过 C 语言，吃过野指针、重复释放、数组越界苦头的同学；\n- 想做系统软件、命令行工具、服务器程序的同学。\n\n站内收第 1–21 章和三个查阅附录，中英可对照。代码不能在网页里运行，请在自己电脑上用 cargo 练。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "rust-lang/book",
+   "url": "https://github.com/rust-lang/book"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "官方在线版（英文）",
+   "url": "https://doc.rust-lang.org/book/"
+  },
+  {
+   "kind": "repo",
+   "label": "中文版仓库 KaiserY/trpl-zh-cn",
+   "url": "https://github.com/KaiserY/trpl-zh-cn"
+  },
+  {
+   "kind": "repo",
+   "label": "配套小练习 rustlings",
+   "url": "https://github.com/rust-lang/rustlings"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "intro",
+     "kind": "reading",
+     "title": "简介",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "intro",
+       "title": "简介"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch01",
+   "title": "第 1 章：入门指南",
+   "items": [
+    {
+     "id": "ch01-installation",
+     "kind": "lecture",
+     "title": "安装",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-installation",
+       "title": "安装"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rustup",
+       "type": "choice",
+       "origin": "review",
+       "title": "安装与更新",
+       "prompt": "用 `rustup` 装好 Rust 之后，想升级到新发布的稳定版，运行哪条命令？",
+       "options": [
+        "`rustc --upgrade`",
+        "`rustup update`",
+        "`cargo update`"
+       ],
+       "answer": 1,
+       "explain": "`rustup update` 更新工具链。`cargo update` 更新的是项目依赖的版本，不是编译器。"
+      },
+      {
+       "id": "q-doc",
+       "type": "choice",
+       "origin": "review",
+       "title": "离线文档",
+       "prompt": "没有网络时想查标准库文档，可以怎么做？",
+       "options": [
+        "只能联网访问，安装包不带文档",
+        "运行 `rustc --help`，里面有全部标准库文档",
+        "运行 `rustup doc`，打开本机的离线文档"
+       ],
+       "answer": 2,
+       "explain": "安装时会带一份本地文档，`rustup doc` 在浏览器里打开它。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-hello-world",
+     "kind": "lecture",
+     "title": "Hello, World!",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-hello-world",
+       "title": "Hello, World!"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-compile-run",
+       "type": "choice",
+       "origin": "review",
+       "title": "编译与运行",
+       "prompt": "文件 `main.rs` 写好后，在 Linux 上先后执行什么才能看到输出？",
+       "options": [
+        "只执行 `rustc main.rs`，它会编译完并顺带运行",
+        "`rustc main.rs`，然后 `./main`",
+        "`./main.rs`，系统会自动编译"
+       ],
+       "answer": 1,
+       "explain": "Rust 是预先编译的语言：`rustc` 只生成可执行文件，运行是另一步。"
+      },
+      {
+       "id": "q-macro",
+       "type": "choice",
+       "origin": "review",
+       "title": "感叹号",
+       "prompt": "`println!(\"hi\")` 里的 `!` 表示什么？",
+       "options": [
+        "输出后自动换行",
+        "这是一个宏调用，不是普通函数调用",
+        "这个函数可能 panic，调用时需要特别留意"
+       ],
+       "answer": 1,
+       "explain": "名字后带 `!` 的是宏。换行来自 `println` 本身，`print!` 同样带 `!` 但不换行。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-hello-cargo",
+     "kind": "lecture",
+     "title": "Hello, Cargo!",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-hello-cargo",
+       "title": "Hello, Cargo!"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-check",
+       "type": "choice",
+       "origin": "review",
+       "title": "只检查不生成",
+       "prompt": "只想尽快确认代码能不能通过编译，不需要可执行文件，用哪个命令？",
+       "options": [
+        "`cargo run`",
+        "`cargo check`",
+        "`cargo build --release`"
+       ],
+       "answer": 1,
+       "explain": "`cargo check` 只做检查，不生成可执行文件，通常快得多。"
+      },
+      {
+       "id": "q-release",
+       "type": "choice",
+       "origin": "review",
+       "title": "发布构建",
+       "prompt": "`cargo build --release` 生成的可执行文件放在哪里？",
+       "options": [
+        "`target/debug/release/`",
+        "`target/release/`",
+        "项目根目录"
+       ],
+       "answer": 1,
+       "explain": "默认构建放在 `target/debug/`，带 `--release` 的开启优化，放在 `target/release/`。"
+      },
+      {
+       "id": "q-toml",
+       "type": "text",
+       "origin": "review",
+       "title": "配置文件名",
+       "prompt": "Cargo 项目用哪个文件记录包名、版本和依赖？",
+       "answer": [
+        "Cargo.toml"
+       ],
+       "explain": "依赖写在 `Cargo.toml`；`Cargo.lock` 记录实际锁定的版本，一般不手改。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "第 2 章：猜数字游戏",
+   "items": [
+    {
+     "id": "ch02-guessing-game",
+     "kind": "lecture",
+     "title": "编写一个猜数字游戏",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch02-guessing-game",
+       "title": "编写一个猜数字游戏"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-shadow",
+       "type": "choice",
+       "origin": "review",
+       "title": "同名变量",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let guess = String::from(\"42\\n\");\n    let guess: u32 = guess.trim().parse().expect(\"not a number\");\n    println!(\"{}\", guess + 1);\n}\n```",
+       "options": [
+        "编译错误：`guess` 重复声明",
+        "43",
+        "\"42\""
+       ],
+       "answer": 1,
+       "explain": "第二个 `let guess` 遮蔽了前一个：新变量是 `u32` 类型的 42。`trim()` 去掉换行后再 `parse`。"
+      },
+      {
+       "id": "q-mut-read",
+       "type": "choice",
+       "origin": "review",
+       "title": "读入一行",
+       "prompt": "`io::stdin().read_line(&mut guess)` 中为什么写 `&mut`？",
+       "options": [
+        "为了让 `guess` 在 `main` 返回之后仍然保存着输入内容",
+        "`read_line` 要往这个字符串里追加内容，需要可变引用",
+        "因为 `String` 只能通过可变引用读取"
+       ],
+       "answer": 1,
+       "explain": "引用默认不可变；要让函数修改原值，必须传 `&mut`。只读时用 `&` 即可。"
+      },
+      {
+       "id": "q-lock",
+       "type": "choice",
+       "origin": "review",
+       "title": "版本锁定",
+       "prompt": "项目第一次构建后生成了 `Cargo.lock`。之后依赖发布了新版本，直接 `cargo build` 会怎样？",
+       "options": [
+        "报错，要求删除 `Cargo.lock`",
+        "自动换成最新版本",
+        "继续使用锁定的版本"
+       ],
+       "answer": 2,
+       "explain": "`Cargo.lock` 保证可重复构建；要升级需要运行 `cargo update`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "第 3 章：常见编程概念",
+   "items": [
+    {
+     "id": "ch03-variables",
+     "kind": "lecture",
+     "title": "变量和可变性",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-variables",
+       "title": "变量和可变性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-immut",
+       "type": "choice",
+       "origin": "review",
+       "title": "能否编译",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x = 5;\n    x = 6;\n    println!(\"{x}\");\n}\n```",
+       "options": [
+        "不能：不可变变量不能被赋值两次",
+        "能，第二次赋值覆盖原值，输出 6",
+        "能，输出 5"
+       ],
+       "answer": 0,
+       "explain": "`let` 默认不可变。改成 `let mut x = 5;` 才能重新赋值。"
+      },
+      {
+       "id": "q-shadow-scope",
+       "type": "text",
+       "origin": "review",
+       "title": "遮蔽与作用域",
+       "prompt": "下面的程序依次打印两个数。填写它们，用一个空格隔开。\n\n```rust\nfn main() {\n    let x = 5;\n    let x = x + 1;\n    {\n        let x = x * 2;\n        print!(\"{x} \");\n    }\n    println!(\"{x}\");\n}\n```",
+       "answer": [
+        "12 6"
+       ],
+       "explain": "内层代码块里的 `x` 是内层的遮蔽，值为 6 × 2 = 12；离开代码块后，外层的 `x`（5 + 1 = 6）重新可见。"
+      },
+      {
+       "id": "q-const",
+       "type": "choice",
+       "origin": "review",
+       "title": "常量",
+       "prompt": "关于 `const` 常量，哪一项正确？",
+       "options": [
+        "前面加 `mut` 后就可以在运行时修改",
+        "必须标注类型，且值要能在编译期算出",
+        "只能声明在 `main` 函数里"
+       ],
+       "answer": 1,
+       "explain": "常量总是不可变，必须写类型，可以声明在任何作用域（包括全局）。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-data-types",
+     "kind": "lecture",
+     "title": "数据类型",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-data-types",
+       "title": "数据类型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-int-div",
+       "type": "text",
+       "origin": "review",
+       "title": "整数除法",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    println!(\"{} {}\", -5 / 3, 17 % 5);\n}\n```",
+       "answer": [
+        "-1 2"
+       ],
+       "explain": "整数除法向零截断：-5 / 3 得 -1；17 % 5 得 2。"
+      },
+      {
+       "id": "q-mixed",
+       "type": "choice",
+       "origin": "review",
+       "title": "类型混用",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x = 1;\n    let y = 2.5;\n    println!(\"{}\", x + y);\n}\n```",
+       "options": [
+        "能，结果截断为 3",
+        "不能：`i32` 和 `f64` 不能直接相加",
+        "能，`x` 会自动转换成浮点数再相加，输出 3.5"
+       ],
+       "answer": 1,
+       "explain": "Rust 不做 C 那样的隐式数值转换，要显式写 `x as f64`。"
+      },
+      {
+       "id": "q-array-oob",
+       "type": "choice",
+       "origin": "review",
+       "title": "数组越界",
+       "prompt": "用运行时才知道的下标访问数组，下标超出长度时会怎样？",
+       "options": [
+        "返回 0 并继续运行",
+        "像 C 一样读到数组后面的内存数据",
+        "程序 panic，立即退出"
+       ],
+       "answer": 2,
+       "explain": "Rust 在访问前检查下标，越界就 panic，不会像 C 那样读到无关内存。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-functions",
+     "kind": "lecture",
+     "title": "函数",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-functions",
+       "title": "函数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-expr",
+       "type": "choice",
+       "origin": "review",
+       "title": "分号",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn plus_one(x: i32) -> i32 {\n    x + 1;\n}\n\nfn main() {\n    println!(\"{}\", plus_one(5));\n}\n```",
+       "options": [
+        "能，输出 6",
+        "不能：函数体没有返回 `i32` 值",
+        "能，输出 ()"
+       ],
+       "answer": 1,
+       "explain": "`x + 1;` 加了分号就成了语句，函数体的值变成 `()`，和返回类型 `i32` 不符。去掉分号即可。"
+      },
+      {
+       "id": "q-block",
+       "type": "text",
+       "origin": "review",
+       "title": "代码块的值",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let y = {\n        let x = 3;\n        x + 1\n    };\n    println!(\"{y}\");\n}\n```",
+       "answer": [
+        "4"
+       ],
+       "explain": "代码块是表达式，值是末尾不带分号的 `x + 1`，即 4。"
+      },
+      {
+       "id": "q-param",
+       "type": "choice",
+       "origin": "review",
+       "title": "参数类型",
+       "prompt": "关于函数参数和返回值的类型，哪一项正确？",
+       "options": [
+        "只有返回类型必须写，参数可以省",
+        "参数类型都可以由调用处推断",
+        "签名里的参数类型必须写出来"
+       ],
+       "answer": 2,
+       "explain": "函数签名中每个参数都要声明类型，这样函数体和调用处的错误信息才能清楚。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-control-flow",
+     "kind": "lecture",
+     "title": "控制流",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-control-flow",
+       "title": "控制流"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-if-bool",
+       "type": "choice",
+       "origin": "review",
+       "title": "条件类型",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let number = 3;\n    if number {\n        println!(\"yes\");\n    }\n}\n```",
+       "options": [
+        "能，输出 yes",
+        "不能：`if` 的条件必须是 `bool`",
+        "能，因为非零整数视为假，什么都不输出"
+       ],
+       "answer": 1,
+       "explain": "Rust 不把非零整数当作真，要写 `if number != 0`。"
+      },
+      {
+       "id": "q-loop-break",
+       "type": "text",
+       "origin": "review",
+       "title": "loop 的返回值",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let mut counter = 0;\n    let result = loop {\n        counter += 1;\n        if counter == 10 {\n            break counter * 2;\n        }\n    };\n    println!(\"{result}\");\n}\n```",
+       "answer": [
+        "20"
+       ],
+       "explain": "`counter` 加到 10 时执行 `break counter * 2`，整个 `loop` 表达式的值是 20。"
+      },
+      {
+       "id": "q-range",
+       "type": "text",
+       "origin": "review",
+       "title": "区间循环",
+       "prompt": "下面的程序输出什么？（数字之间有空格）\n\n```rust\nfn main() {\n    for n in (1..4).rev() {\n        print!(\"{n} \");\n    }\n}\n```",
+       "answer": [
+        "3 2 1"
+       ],
+       "explain": "`1..4` 包含 1、2、3，不含 4；`.rev()` 倒序。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "第 4 章：所有权",
+   "items": [
+    {
+     "id": "ch04-ownership",
+     "kind": "lecture",
+     "title": "什么是所有权？",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch04-ownership",
+       "title": "什么是所有权？"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-move",
+       "type": "choice",
+       "origin": "review",
+       "title": "移动",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let s1 = String::from(\"hello\");\n    let s2 = s1;\n    println!(\"{s1}\");\n}\n```",
+       "options": [
+        "不能：`s1` 的值已经移动给 `s2`",
+        "能，输出 hello",
+        "能，但 `s1` 变成空串，输出一个空行"
+       ],
+       "answer": 0,
+       "explain": "`String` 赋值时移动所有权，之后 `s1` 失效。要保留两份可以用 `s1.clone()`。"
+      },
+      {
+       "id": "q-copy",
+       "type": "text",
+       "origin": "review",
+       "title": "栈上复制",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x = 5;\n    let mut y = x;\n    y += 1;\n    println!(\"{x} {y}\");\n}\n```",
+       "answer": [
+        "5 6"
+       ],
+       "explain": "整数实现了 `Copy`，赋值是按位复制，`x` 仍然可用且不受 `y` 影响。"
+      },
+      {
+       "id": "q-func-move",
+       "type": "choice",
+       "origin": "review",
+       "title": "传参",
+       "prompt": "下面哪一行会让编译失败？\n\n```rust\nfn takes(_s: String) {}\nfn copies(_n: i32) {}\n\nfn main() {\n    let s = String::from(\"hi\");\n    let x = 5;\n    takes(s);\n    copies(x);\n    println!(\"{x}\");\n    println!(\"{s}\");\n}\n```",
+       "options": [
+        "`println!(\"{x}\")` 这一行",
+        "`takes(s)` 这一行",
+        "最后的 `println!` 使用了 `s`"
+       ],
+       "answer": 2,
+       "explain": "把 `String` 传给函数和赋值一样会移动所有权；`i32` 是复制，所以 `x` 仍可用。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-borrowing",
+     "kind": "lecture",
+     "title": "引用与借用",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch04-borrowing",
+       "title": "引用与借用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-two-mut",
+       "type": "choice",
+       "origin": "review",
+       "title": "两个可变引用",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut s = String::from(\"a\");\n    let r1 = &mut s;\n    let r2 = &mut s;\n    println!(\"{r1} {r2}\");\n}\n```",
+       "options": [
+        "能，两个引用指向同一个值，不会冲突",
+        "不能：`r1` 还在用时又可变借用了 `s`",
+        "能，输出 aa aa"
+       ],
+       "answer": 1,
+       "explain": "同一时间只能有一个可变引用。如果 `r1` 在创建 `r2` 之前就不再使用，才可以通过。"
+      },
+      {
+       "id": "q-nll",
+       "type": "text",
+       "origin": "review",
+       "title": "引用的作用域",
+       "prompt": "下面的程序可以编译，输出什么？\n\n```rust\nfn main() {\n    let mut s = String::from(\"ab\");\n    let r1 = &s;\n    print!(\"{r1} \");\n    let r2 = &mut s;\n    r2.push('c');\n    println!(\"{r2}\");\n}\n```",
+       "answer": [
+        "ab abc"
+       ],
+       "explain": "`r1` 在第一个 `println!` 之后不再使用，它的作用域到此结束，之后再可变借用是允许的。"
+      },
+      {
+       "id": "q-dangle",
+       "type": "choice",
+       "origin": "review",
+       "title": "悬垂引用",
+       "prompt": "函数里新建了一个 `String`，然后想返回它的引用 `&s`。结果是什么？",
+       "options": [
+        "能编译运行，但读到的内容是不确定的垃圾数据",
+        "编译失败：引用会比它指向的值活得久",
+        "运行时 panic"
+       ],
+       "answer": 1,
+       "explain": "函数结束时 `s` 被丢弃，编译器拒绝返回指向它的引用。直接返回 `String`（移出所有权）即可。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-slices",
+     "kind": "lecture",
+     "title": "Slice 类型",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-slices",
+       "title": "Slice 类型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-slice",
+       "type": "text",
+       "origin": "review",
+       "title": "字符串 slice",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let s = String::from(\"hello\");\n    println!(\"{}\", &s[2..]);\n}\n```",
+       "answer": [
+        "llo"
+       ],
+       "explain": "`&s[2..]` 从下标 2（第三个字节）取到末尾。"
+      },
+      {
+       "id": "q-slice-clear",
+       "type": "choice",
+       "origin": "review",
+       "title": "切片与修改",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut s = String::from(\"hello\");\n    let word = &s[0..2];\n    s.clear();\n    println!(\"{word}\");\n}\n```",
+       "options": [
+        "能，输出 he",
+        "不能：`word` 还借用着 `s`，不能调用 `clear`",
+        "能，`word` 随之变空，输出一个空字符串"
+       ],
+       "answer": 1,
+       "explain": "`clear` 需要可变借用，而切片 `word` 是仍在使用的不可变借用。C 里类似的下标失效要到运行时才发现。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "第 5 章：结构体",
+   "items": [
+    {
+     "id": "ch05-structs",
+     "kind": "lecture",
+     "title": "结构体的定义和实例化",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-structs",
+       "title": "结构体的定义和实例化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-field-mut",
+       "type": "choice",
+       "origin": "review",
+       "title": "修改字段",
+       "prompt": "结构体变量要能修改其中一个字段，应该怎么做？",
+       "options": [
+        "结构体字段默认可变，什么都不用处理",
+        "把整个实例声明为 `let mut`",
+        "在那个字段前写 `mut`"
+       ],
+       "answer": 1,
+       "explain": "可变性属于整个绑定，Rust 不支持只把某个字段声明为可变。"
+      },
+      {
+       "id": "q-update",
+       "type": "choice",
+       "origin": "review",
+       "title": "更新语法",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nstruct User {\n    name: String,\n    age: u32,\n}\n\nfn main() {\n    let a = User { name: String::from(\"tom\"), age: 18 };\n    let b = User { age: 19, ..a };\n    println!(\"{} {}\", a.name, b.age);\n}\n```",
+       "options": [
+        "能，因为 `..a` 会把其余字段全部深复制一份",
+        "不能：`a.name` 已经移动到 `b` 里",
+        "能，输出 tom"
+       ],
+       "answer": 1,
+       "explain": "`..a` 按赋值规则处理字段：`String` 被移动。没被移动的 `Copy` 字段仍可用。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-example",
+     "kind": "lecture",
+     "title": "结构体示例程序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-example",
+       "title": "结构体示例程序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-debug",
+       "type": "choice",
+       "origin": "review",
+       "title": "打印结构体",
+       "prompt": "想用 `println!(\"{rect:?}\")` 打印自定义结构体，需要做什么？",
+       "options": [
+        "改用 `{rect}`",
+        "在结构体上写 `#[derive(Debug)]`",
+        "什么都不用做，结构体默认就能打印"
+       ],
+       "answer": 1,
+       "explain": "`{:?}` 要求类型实现 `Debug`，可以直接派生。`{}` 要求 `Display`，结构体默认没有。"
+      },
+      {
+       "id": "q-dbg",
+       "type": "text",
+       "origin": "review",
+       "title": "面积",
+       "prompt": "下面的程序输出什么？\n\n```rust\nstruct Rectangle {\n    width: u32,\n    height: u32,\n}\n\nfn area(r: &Rectangle) -> u32 {\n    r.width * r.height\n}\n\nfn main() {\n    let rect = Rectangle { width: 30, height: 50 };\n    println!(\"{}\", area(&rect));\n}\n```",
+       "answer": [
+        "1500"
+       ],
+       "explain": "`area` 借用结构体，返回 30 × 50。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-methods",
+     "kind": "lecture",
+     "title": "方法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-methods",
+       "title": "方法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-self",
+       "type": "choice",
+       "origin": "review",
+       "title": "self 参数",
+       "prompt": "方法只需要读取实例的字段，第一个参数一般写什么？",
+       "options": [
+        "`&mut self`",
+        "`self`",
+        "`&self`"
+       ],
+       "answer": 2,
+       "explain": "`&self` 只读借用；`self` 会拿走所有权，调用后实例不能再用；要修改才用 `&mut self`。"
+      },
+      {
+       "id": "q-assoc",
+       "type": "choice",
+       "origin": "review",
+       "title": "关联函数",
+       "prompt": "`impl Rectangle` 里有一个没有 `self` 参数的函数 `square`，怎么调用？",
+       "options": [
+        "`square(3)`",
+        "`Rectangle::square(3)`",
+        "先创建实例，再写 `rect.square(3)`"
+       ],
+       "answer": 1,
+       "explain": "没有 `self` 的关联函数用 `类型名::函数名` 调用，常用来当构造函数。"
+      },
+      {
+       "id": "q-mut-method",
+       "type": "text",
+       "origin": "review",
+       "title": "可变方法",
+       "prompt": "下面的程序输出什么？\n\n```rust\nstruct Counter {\n    n: u32,\n}\n\nimpl Counter {\n    fn inc(&mut self) {\n        self.n += 1;\n    }\n}\n\nfn main() {\n    let mut c = Counter { n: 0 };\n    c.inc();\n    c.inc();\n    println!(\"{}\", c.n);\n}\n```",
+       "answer": [
+        "2"
+       ],
+       "explain": "`inc` 借用 `&mut self`，两次调用都修改同一个实例。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "第 6 章：枚举与模式匹配",
+   "items": [
+    {
+     "id": "ch06-enums",
+     "kind": "lecture",
+     "title": "枚举的定义",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-enums",
+       "title": "枚举的定义"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-option-add",
+       "type": "choice",
+       "origin": "review",
+       "title": "Option 与整数",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x: i8 = 5;\n    let y: Option<i8> = Some(5);\n    println!(\"{:?}\", x + y);\n}\n```",
+       "options": [
+        "能，输出 10",
+        "不能：`i8` 和 `Option<i8>` 是不同类型",
+        "能，`x` 会自动包装成 `Some`，输出 Some(10)"
+       ],
+       "answer": 1,
+       "explain": "必须先处理可能为 `None` 的情况，取出里面的值才能运算。这就是 Rust 代替空指针的方式。"
+      },
+      {
+       "id": "q-variant",
+       "type": "choice",
+       "origin": "review",
+       "title": "携带数据的变体",
+       "prompt": "下面哪项对枚举变体的描述正确？",
+       "options": [
+        "变体只能是名字，不能携带数据",
+        "所有变体必须携带同一种类型、同样数量的数据",
+        "不同变体可以携带不同类型、不同数量的数据"
+       ],
+       "answer": 2,
+       "explain": "例如 `Quit`、`Move { x, y }`、`Write(String)` 可以在同一个枚举里。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-match",
+     "kind": "lecture",
+     "title": "match 控制流结构",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-match",
+       "title": "match 控制流结构"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-exhaustive",
+       "type": "choice",
+       "origin": "review",
+       "title": "穷尽匹配",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x: Option<i32> = Some(1);\n    match x {\n        Some(n) => println!(\"{n}\"),\n    }\n}\n```",
+       "options": [
+        "能，`None` 会被默认忽略",
+        "能，运行时 `x` 是 `Some`，走不到别的情况",
+        "不能：`match` 没有处理 `None`"
+       ],
+       "answer": 2,
+       "explain": "`match` 必须覆盖所有可能，和运行时的实际值无关。"
+      },
+      {
+       "id": "q-match-order",
+       "type": "text",
+       "origin": "review",
+       "title": "匹配分支",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let roll = 7;\n    match roll {\n        3 => println!(\"hat\"),\n        1 => println!(\"lose\"),\n        other => println!(\"other {other}\"),\n    }\n}\n```",
+       "answer": [
+        "other 7"
+       ],
+       "explain": "7 不匹配前两个分支，落到用变量名 `other` 写的通配分支。"
+      },
+      {
+       "id": "q-underscore",
+       "type": "choice",
+       "origin": "review",
+       "title": "忽略值",
+       "prompt": "`_ => ()` 这个分支表示什么？",
+       "options": [
+        "让程序遇到其余任何值时直接结束运行",
+        "匹配空值 `None`",
+        "匹配其余所有值，并且什么都不做"
+       ],
+       "answer": 2,
+       "explain": "`_` 匹配任意值且不绑定，`()` 是空操作。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-if-let",
+     "kind": "lecture",
+     "title": "if let 和 let else 简洁控制流",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-if-let",
+       "title": "if let 和 let else 简洁控制流"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-if-let",
+       "type": "text",
+       "origin": "review",
+       "title": "if let",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x: Option<u8> = None;\n    if let Some(n) = x {\n        println!(\"{n}\");\n    } else {\n        println!(\"none\");\n    }\n}\n```",
+       "answer": [
+        "none"
+       ],
+       "explain": "`x` 是 `None`，模式 `Some(n)` 不匹配，执行 `else`。"
+      },
+      {
+       "id": "q-let-else",
+       "type": "choice",
+       "origin": "review",
+       "title": "let else",
+       "prompt": "`let Some(v) = x else { ... };` 中，`else` 代码块必须怎样？",
+       "options": [
+        "跳出当前流程，例如 `return` 或 `panic!`",
+        "给 `v` 提供一个默认值",
+        "可以是任意表达式"
+       ],
+       "answer": 0,
+       "explain": "匹配失败时 `v` 没有值，所以 `else` 块不能正常往下走。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "第 7 章：包、crate 与模块",
+   "items": [
+    {
+     "id": "ch07-packages",
+     "kind": "lecture",
+     "title": "包和 Crate",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-packages",
+       "title": "包和 Crate"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-crate-root",
+       "type": "choice",
+       "origin": "review",
+       "title": "crate 根",
+       "prompt": "一个包里同时有 `src/main.rs` 和 `src/lib.rs`，它有几个 crate？",
+       "options": [
+        "编译报错，只能二选一",
+        "两个：一个二进制 crate 和一个库 crate",
+        "一个，`lib.rs` 会并进 `main.rs`"
+       ],
+       "answer": 1,
+       "explain": "`src/main.rs` 和 `src/lib.rs` 分别是二进制和库的 crate 根。"
+      },
+      {
+       "id": "q-pkg-rule",
+       "type": "choice",
+       "origin": "review",
+       "title": "包的规则",
+       "prompt": "一个包（package）最多可以包含几个库 crate？",
+       "options": [
+        "任意多个",
+        "一个",
+        "零个，库必须单独成仓库"
+       ],
+       "answer": 1,
+       "explain": "包可以有多个二进制 crate，但库 crate 最多一个。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-modules",
+     "kind": "lecture",
+     "title": "定义模块来控制作用域与私有性",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-modules",
+       "title": "定义模块来控制作用域与私有性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-private",
+       "type": "choice",
+       "origin": "review",
+       "title": "默认私有",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nmod greet {\n    pub fn other() {}\n    fn hello() {\n        println!(\"hi\");\n    }\n}\n\nfn main() {\n    greet::hello();\n}\n```",
+       "options": [
+        "能，输出 hi",
+        "不能：函数 `hello` 是私有的",
+        "能，定义和调用写在同一个文件里就可以访问"
+       ],
+       "answer": 1,
+       "explain": "模块里的项默认私有，父模块要访问需要写 `pub fn`。"
+      },
+      {
+       "id": "q-child",
+       "type": "choice",
+       "origin": "review",
+       "title": "子模块访问",
+       "prompt": "关于私有性，哪一项正确？",
+       "options": [
+        "兄弟模块之间连模块名都看不到",
+        "子模块可以使用祖先模块里的项",
+        "父模块可以使用子模块的所有私有项"
+       ],
+       "answer": 1,
+       "explain": "子模块能看到它所在的上下文；反过来父模块看不到子模块的私有项。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-paths",
+     "kind": "lecture",
+     "title": "引用模块树中项的路径",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-paths",
+       "title": "引用模块树中项的路径"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-super",
+       "type": "text",
+       "origin": "review",
+       "title": "相对路径",
+       "prompt": "在子模块里，想从父模块开始写路径，用哪个关键字？",
+       "answer": [
+        "super"
+       ],
+       "explain": "`super::` 类似文件系统里的 `..`。"
+      },
+      {
+       "id": "q-pub-struct",
+       "type": "choice",
+       "origin": "review",
+       "title": "结构体字段",
+       "prompt": "`pub struct Breakfast { pub toast: String, fruit: String }`，模块外能直接访问什么？",
+       "options": [
+        "只能访问 `toast`",
+        "两个字段都能访问",
+        "两个字段都不能访问"
+       ],
+       "answer": 0,
+       "explain": "结构体公开后，字段仍逐个决定公开与否；公开枚举的变体则全部公开。"
+      },
+      {
+       "id": "q-abs",
+       "type": "choice",
+       "origin": "review",
+       "title": "绝对路径",
+       "prompt": "绝对路径在当前 crate 内以什么开头？",
+       "options": [
+        "`/`",
+        "`self::`",
+        "`crate::`"
+       ],
+       "answer": 2,
+       "explain": "绝对路径从 crate 根开始，写 `crate::`。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-use",
+     "kind": "lecture",
+     "title": "使用 use 关键字将路径引入作用域",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-use",
+       "title": "使用 use 关键字将路径引入作用域"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-as",
+       "type": "choice",
+       "origin": "review",
+       "title": "重名",
+       "prompt": "要在同一作用域引入 `std::fmt::Result` 和 `std::io::Result`，怎么避免重名？",
+       "options": [
+        "给其中一个加 `pub`",
+        "用 `as` 给其中一个起别名",
+        "两条 `use` 顺序写好就行"
+       ],
+       "answer": 1,
+       "explain": "例如 `use std::io::Result as IoResult;`，或者只引入父模块再写 `fmt::Result`。"
+      },
+      {
+       "id": "q-pub-use",
+       "type": "choice",
+       "origin": "review",
+       "title": "重导出",
+       "prompt": "`pub use` 的作用是什么？",
+       "options": [
+        "让 `use` 在整个 crate 里都生效",
+        "引入名称的同时，让外部代码也能通过这里访问它",
+        "把私有函数的实现复制一份"
+       ],
+       "answer": 1,
+       "explain": "这叫重导出，常用来给使用者提供更顺手的公开路径。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-files",
+     "kind": "lecture",
+     "title": "将模块拆分成多个文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-files",
+       "title": "将模块拆分成多个文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-mod-file",
+       "type": "choice",
+       "origin": "review",
+       "title": "模块文件",
+       "prompt": "`src/lib.rs` 中写了 `mod garden;`，编译器会到哪里找它的内容？",
+       "options": [
+        "`garden.rs`，和 `Cargo.toml` 同一层",
+        "`src/garden.rs` 或 `src/garden/mod.rs`",
+        "任意目录下的同名文件"
+       ],
+       "answer": 1,
+       "explain": "`mod` 声明决定模块树，编译器按固定位置找文件。"
+      },
+      {
+       "id": "q-mod-once",
+       "type": "choice",
+       "origin": "review",
+       "title": "mod 与 use",
+       "prompt": "多个文件都要用 `garden` 模块时，应该怎么写？",
+       "options": [
+        "`mod garden;` 只写一次，其他地方用 `use`",
+        "每个用到它的文件开头都写一次 `mod garden;` 声明",
+        "用 `#include` 把文件包含进来"
+       ],
+       "answer": 0,
+       "explain": "`mod` 是把模块挂到模块树上，不是 C 的文本包含。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "第 8 章：常见集合",
+   "items": [
+    {
+     "id": "ch08-vectors",
+     "kind": "lecture",
+     "title": "使用 Vector 储存列表",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-vectors",
+       "title": "使用 Vector 储存列表"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-push-borrow",
+       "type": "choice",
+       "origin": "review",
+       "title": "持有引用时 push",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut v = vec![1, 2, 3];\n    let first = &v[0];\n    v.push(4);\n    println!(\"{first}\");\n}\n```",
+       "options": [
+        "能，`first` 会跟着更新，输出 4",
+        "不能：`first` 还在借用 `v`，不能 `push`",
+        "能，输出 1"
+       ],
+       "answer": 1,
+       "explain": "`push` 可能让 vector 重新分配内存，原来的引用就会悬垂，所以借用规则禁止。"
+      },
+      {
+       "id": "q-get",
+       "type": "choice",
+       "origin": "review",
+       "title": "越界访问",
+       "prompt": "`v` 只有 3 个元素，`v.get(100)` 的结果是什么？",
+       "options": [
+        "返回 `None`",
+        "程序 panic 并打印越界信息",
+        "返回 0"
+       ],
+       "answer": 0,
+       "explain": "`get` 返回 `Option`；用 `&v[100]` 才会 panic。"
+      },
+      {
+       "id": "q-iter-mut",
+       "type": "text",
+       "origin": "review",
+       "title": "修改元素",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let mut v = vec![1, 2, 3];\n    for n in &mut v {\n        *n += 10;\n    }\n    println!(\"{v:?}\");\n}\n```",
+       "answer": [
+        "[11, 12, 13]"
+       ],
+       "explain": "遍历 `&mut v` 拿到可变引用，用 `*n` 解引用后加 10。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-strings",
+     "kind": "lecture",
+     "title": "使用字符串储存 UTF-8 编码的文本",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-strings",
+       "title": "使用字符串储存 UTF-8 编码的文本"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-index",
+       "type": "choice",
+       "origin": "review",
+       "title": "按下标取字符",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let s = String::from(\"hello\");\n    println!(\"{}\", s[0]);\n}\n```",
+       "options": [
+        "能，输出第一个字节的数值 104",
+        "不能：`String` 不支持用整数下标",
+        "能，输出 h"
+       ],
+       "answer": 1,
+       "explain": "`String` 按 UTF-8 存储，一个字符可能占多个字节，所以不提供下标访问。用 `chars()` 或 `bytes()`。"
+      },
+      {
+       "id": "q-len",
+       "type": "text",
+       "origin": "review",
+       "title": "长度",
+       "prompt": "下面的程序输出什么？（两个数字用空格隔开）\n\n```rust\nfn main() {\n    let t = String::from(\"中文\");\n    println!(\"{} {}\", t.len(), t.chars().count());\n}\n```",
+       "answer": [
+        "6 2"
+       ],
+       "explain": "`len` 是字节数，这两个汉字在 UTF-8 里各占 3 字节；`chars().count()` 是字符（标量值）个数。"
+      },
+      {
+       "id": "q-plus",
+       "type": "choice",
+       "origin": "review",
+       "title": "加号拼接",
+       "prompt": "`let s3 = s1 + &s2;`（两者都是 `String`）之后，哪个变量不能再用？",
+       "options": [
+        "两个都还能用",
+        "`s1`",
+        "`s2`"
+       ],
+       "answer": 1,
+       "explain": "`+` 拿走左边的所有权，右边只是借用。想都保留可以用 `format!`。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-hash-maps",
+     "kind": "lecture",
+     "title": "使用 Hash Map 储存键值对",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-hash-maps",
+       "title": "使用 Hash Map 储存键值对"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-entry",
+       "type": "text",
+       "origin": "review",
+       "title": "单词计数",
+       "prompt": "下面的程序输出什么？\n\n```rust\nuse std::collections::HashMap;\n\nfn main() {\n    let mut m = HashMap::new();\n    for w in \"a b a c a\".split_whitespace() {\n        *m.entry(w).or_insert(0) += 1;\n    }\n    println!(\"{}\", m[\"a\"]);\n}\n```",
+       "answer": [
+        "3"
+       ],
+       "explain": "`or_insert(0)` 返回值的可变引用，每出现一次 `a` 就加 1。"
+      },
+      {
+       "id": "q-overwrite",
+       "type": "choice",
+       "origin": "review",
+       "title": "重复插入",
+       "prompt": "对同一个键连续两次 `insert`，结果是什么？",
+       "options": [
+        "第二次插入失败并 panic",
+        "两个值都保留在这个键下",
+        "后一次的值覆盖前一次"
+       ],
+       "answer": 2,
+       "explain": "一个键只对应一个值；只想在键不存在时插入，用 `entry(..).or_insert(..)`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "第 9 章：错误处理",
+   "items": [
+    {
+     "id": "ch09-panic",
+     "kind": "lecture",
+     "title": "用 panic! 处理不可恢复的错误",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-panic",
+       "title": "用 panic! 处理不可恢复的错误"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-backtrace",
+       "type": "choice",
+       "origin": "review",
+       "title": "查看调用栈",
+       "prompt": "程序 panic 后想看调用栈，应该怎么做？",
+       "options": [
+        "设置环境变量 `RUST_BACKTRACE=1` 再运行",
+        "加 `--release` 重新编译",
+        "运行 `cargo check`"
+       ],
+       "answer": 0,
+       "explain": "错误信息里也会提示这个环境变量。调试构建保留的符号让调用栈更好读。"
+      },
+      {
+       "id": "q-unrecoverable",
+       "type": "choice",
+       "origin": "review",
+       "title": "两类错误",
+       "prompt": "下面哪种情况最适合直接 `panic!`？",
+       "options": [
+        "网络请求暂时超时",
+        "用户在命令行里输入了一个并不存在的文件名",
+        "程序进入了按设计不可能出现的状态"
+       ],
+       "answer": 2,
+       "explain": "可以预料、能恢复的失败用 `Result`；违反程序自身假设才 panic。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-result",
+     "kind": "lecture",
+     "title": "用 Result 处理可恢复的错误",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch09-result",
+       "title": "用 Result 处理可恢复的错误"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-question",
+       "type": "choice",
+       "origin": "review",
+       "title": "问号运算符",
+       "prompt": "`?` 作用在一个值为 `Err(e)` 的 `Result` 上时会怎样？",
+       "options": [
+        "错误被忽略，继续执行",
+        "当前函数立即返回这个错误",
+        "程序立即 panic 并打印调用栈信息"
+       ],
+       "answer": 1,
+       "explain": "成功时取出值继续；失败时提前返回，错误类型会经 `From` 转换。"
+      },
+      {
+       "id": "q-question-main",
+       "type": "choice",
+       "origin": "review",
+       "title": "返回类型",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nuse std::fs::File;\n\nfn main() {\n    let _f = File::open(\"a.txt\")?;\n}\n```",
+       "options": [
+        "不能：`main` 返回 `()`，不能在里面用 `?`",
+        "能，打开失败时错误被自动忽略，程序正常结束",
+        "能，文件不存在时 panic"
+       ],
+       "answer": 0,
+       "explain": "`?` 只能用在返回类型兼容的函数里。可以把 `main` 改成返回 `Result<(), Box<dyn Error>>`。"
+      },
+      {
+       "id": "q-expect",
+       "type": "choice",
+       "origin": "review",
+       "title": "unwrap 与 expect",
+       "prompt": "`expect` 和 `unwrap` 的区别是什么？",
+       "options": [
+        "`expect` 出错时不会 panic",
+        "`expect` 可以自定义 panic 时的提示信息",
+        "`unwrap` 只能用于 `Option`"
+       ],
+       "answer": 1,
+       "explain": "两者在失败时都 panic；写明期望能让排错更快。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-when-to-panic",
+     "kind": "lecture",
+     "title": "要不要 panic!",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-when-to-panic",
+       "title": "要不要 panic!"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-validate",
+       "type": "choice",
+       "origin": "review",
+       "title": "用类型保证合法",
+       "prompt": "让 `Guess::new(value)` 在值超出 1–100 时 panic，且字段设为私有，主要好处是什么？",
+       "options": [
+        "数值运算速度会比直接使用 `i32` 更快一些",
+        "拿到 `Guess` 的代码可以放心它在范围内",
+        "超出范围时会自动截断"
+       ],
+       "answer": 1,
+       "explain": "私有字段保证只能经过 `new` 创建，检查集中在一处。"
+      },
+      {
+       "id": "q-unwrap-ok",
+       "type": "choice",
+       "origin": "review",
+       "title": "可以 unwrap 的时候",
+       "prompt": "哪种情况用 `unwrap` / `expect` 比较合理？",
+       "options": [
+        "处理用户随手输入的内容",
+        "写示例、原型或测试，出错就该立刻暴露",
+        "编写给别人用的库时遇到了可以恢复的错误"
+       ],
+       "answer": 1,
+       "explain": "原型和测试里 panic 可以接受；库应该把可恢复错误交给调用者决定。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "第 10 章：泛型、trait 与生命周期",
+   "items": [
+    {
+     "id": "ch10-generics",
+     "kind": "lecture",
+     "title": "泛型、Trait 和生命周期",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-generics",
+       "title": "泛型、Trait 和生命周期"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dup",
+       "type": "choice",
+       "origin": "review",
+       "title": "提取函数",
+       "prompt": "把两段只有数据不同的代码提取成一个函数，和泛型解决的问题有什么共同点？",
+       "options": [
+        "都是为了绕过借用检查",
+        "都是消除重复，用占位的参数代替具体内容",
+        "都是为了让程序跑得更快"
+       ],
+       "answer": 1,
+       "explain": "泛型是对类型做同样的提取。"
+      },
+      {
+       "id": "q-slice-param",
+       "type": "choice",
+       "origin": "review",
+       "title": "参数写法",
+       "prompt": "求最大值的函数参数写成 `&[i32]`，相比 `&Vec<i32>` 的好处是什么？",
+       "options": [
+        "元素类型可以任意",
+        "函数因此可以直接修改调用者的原始数据",
+        "数组和 vector 的切片都能传进来"
+       ],
+       "answer": 2,
+       "explain": "切片参数更通用；元素类型仍然固定为 `i32`，要任意类型需要泛型。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-generic-types",
+     "kind": "lecture",
+     "title": "泛型数据类型",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-generic-types",
+       "title": "泛型数据类型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bound-needed",
+       "type": "choice",
+       "origin": "review",
+       "title": "缺少约束",
+       "prompt": "下面的函数能编译吗？\n\n```rust\nfn bigger<T>(a: T, b: T) -> T {\n    if a > b { a } else { b }\n}\n\nfn main() {\n    println!(\"{}\", bigger(1, 2));\n}\n```",
+       "options": [
+        "能，但调用时只允许传入整数类型的值",
+        "不能：`T` 不一定支持用 `>` 比较",
+        "能，所有类型都能比较"
+       ],
+       "answer": 1,
+       "explain": "泛型函数体要对所有可能的 `T` 成立，需要加约束 `T: PartialOrd`。"
+      },
+      {
+       "id": "q-point",
+       "type": "choice",
+       "origin": "review",
+       "title": "同一个类型参数",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nstruct Point<T> {\n    x: T,\n    y: T,\n}\n\nfn main() {\n    let p = Point { x: 5, y: 4.0 };\n    println!(\"{} {}\", p.x, p.y);\n}\n```",
+       "options": [
+        "能，同一个 `T` 在两个字段上可以代表两种类型",
+        "不能：`x` 和 `y` 必须是同一类型",
+        "能，`y` 自动转成整数"
+       ],
+       "answer": 1,
+       "explain": "`Point<T>` 只有一个类型参数。要两种类型得写成 `Point<T, U>`。"
+      },
+      {
+       "id": "q-mono",
+       "type": "choice",
+       "origin": "review",
+       "title": "性能",
+       "prompt": "使用泛型会让运行时变慢吗？",
+       "options": [
+        "会：每次调用泛型函数都要在运行时判断具体类型",
+        "不会：编译时为用到的具体类型生成专门代码",
+        "会：泛型值都放在堆上"
+       ],
+       "answer": 1,
+       "explain": "这叫单态化（monomorphization）。代价在编译时间和产物大小上。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-traits",
+     "kind": "lecture",
+     "title": "Trait：定义共同行为",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch10-traits",
+       "title": "Trait：定义共同行为"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-default",
+       "type": "text",
+       "origin": "review",
+       "title": "默认实现",
+       "prompt": "下面的程序输出什么？\n\n```rust\ntrait Speak {\n    fn speak(&self) -> String {\n        String::from(\"(default)\")\n    }\n}\n\nstruct Dog;\nstruct Cat;\nimpl Speak for Dog {}\nimpl Speak for Cat {\n    fn speak(&self) -> String {\n        String::from(\"meow\")\n    }\n}\n\nfn main() {\n    println!(\"{} / {}\", Dog.speak(), Cat.speak());\n}\n```",
+       "answer": [
+        "(default) / meow"
+       ],
+       "explain": "`Dog` 没有覆盖 `speak`，用默认实现；`Cat` 覆盖了它。"
+      },
+      {
+       "id": "q-orphan",
+       "type": "choice",
+       "origin": "review",
+       "title": "孤儿规则",
+       "prompt": "下面哪种实现是不允许的？",
+       "options": [
+        "为 `Vec<T>` 实现自己定义的 trait",
+        "在自己的 crate 里为 `Vec<T>` 实现标准库的 `Display`",
+        "为自己定义的结构体实现标准库提供的 `Display`"
+       ],
+       "answer": 1,
+       "explain": "trait 和类型至少有一个属于当前 crate，否则不同 crate 的实现会冲突。"
+      },
+      {
+       "id": "q-impl-return",
+       "type": "choice",
+       "origin": "review",
+       "title": "返回 impl Trait",
+       "prompt": "返回类型写 `-> impl Summary` 的函数，函数体里能否按条件返回两种不同的类型？",
+       "options": [
+        "能，只要两种都实现了 `Summary`",
+        "不能，只能返回同一种具体类型",
+        "能，但两种类型大小要相同"
+       ],
+       "answer": 1,
+       "explain": "`impl Trait` 返回位置代表某一种具体类型。要返回多种类型，用第 18 章的 trait 对象。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-lifetimes",
+     "kind": "lecture",
+     "title": "生命周期确保引用有效",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch10-lifetimes",
+       "title": "生命周期确保引用有效"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-longest",
+       "type": "choice",
+       "origin": "review",
+       "title": "缺少生命周期",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn longest(x: &str, y: &str) -> &str {\n    if x.len() > y.len() { x } else { y }\n}\n\nfn main() {\n    println!(\"{}\", longest(\"abcd\", \"xy\"));\n}\n```",
+       "options": [
+        "能，输出 abcd",
+        "不能：返回的引用需要标注生命周期",
+        "能编译，但运行时可能返回一个悬垂引用"
+       ],
+       "answer": 1,
+       "explain": "返回值可能借自 `x` 或 `y`，编译器无法推断，要写成 `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`。"
+      },
+      {
+       "id": "q-annot-meaning",
+       "type": "choice",
+       "origin": "review",
+       "title": "标注的含义",
+       "prompt": "生命周期标注 `'a` 的作用是什么？",
+       "options": [
+        "延长引用所指向的值在内存里的存活时间",
+        "描述几个引用的有效期之间的关系",
+        "在运行时检查引用是否有效"
+       ],
+       "answer": 1,
+       "explain": "标注不改变任何值活多久，只让编译器检查调用处是否满足关系。"
+      },
+      {
+       "id": "q-static",
+       "type": "choice",
+       "origin": "review",
+       "title": "'static",
+       "prompt": "`let s: &'static str = \"hi\";` 中的 `'static` 表示什么？",
+       "options": [
+        "这个变量是全局变量",
+        "这个字符串不能被读取",
+        "这个引用可以在整个程序运行期间有效"
+       ],
+       "answer": 2,
+       "explain": "字符串字面值直接存在程序的二进制文件里。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "第 11 章：自动化测试",
+   "items": [
+    {
+     "id": "ch11-writing-tests",
+     "kind": "lecture",
+     "title": "如何编写测试",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch11-writing-tests",
+       "title": "如何编写测试"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-attr",
+       "type": "choice",
+       "origin": "review",
+       "title": "测试函数",
+       "prompt": "让一个函数被 `cargo test` 当作测试运行，需要在它前面写什么？",
+       "options": [
+        "`pub test`",
+        "`#[cfg(run)]`",
+        "`#[test]`"
+       ],
+       "answer": 2,
+       "explain": "`cargo test` 运行所有带 `#[test]` 属性的函数。"
+      },
+      {
+       "id": "q-fail",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么时候算失败",
+       "prompt": "一个普通的 `#[test]` 函数在什么情况下算失败？",
+       "options": [
+        "函数运行超过 1 秒",
+        "函数里发生了 panic",
+        "函数体里从头到尾没有调用过任何断言宏"
+       ],
+       "answer": 1,
+       "explain": "`assert!` 一类宏就是通过 panic 报告失败的；什么断言都没有、正常返回也算通过。"
+      },
+      {
+       "id": "q-assert-eq",
+       "type": "choice",
+       "origin": "review",
+       "title": "断言宏",
+       "prompt": "相比 `assert!(a == b)`，`assert_eq!(a, b)` 的好处是什么？",
+       "options": [
+        "失败后继续执行后面的测试代码",
+        "不要求类型实现任何 trait",
+        "失败时会打印左右两边的值"
+       ],
+       "answer": 2,
+       "explain": "因此被比较的类型需要实现 `PartialEq` 和 `Debug`。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-running-tests",
+     "kind": "lecture",
+     "title": "控制测试如何运行",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch11-running-tests",
+       "title": "控制测试如何运行"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-nocapture",
+       "type": "choice",
+       "origin": "review",
+       "title": "测试里的输出",
+       "prompt": "通过的测试里 `println!` 的内容默认看不到。想显示它，运行哪条命令？",
+       "options": [
+        "`cargo run -- test`",
+        "`cargo test -- --show-output`",
+        "`cargo test --verbose-test`"
+       ],
+       "answer": 1,
+       "explain": "`--` 之后的参数传给测试程序本身。"
+      },
+      {
+       "id": "q-serial",
+       "type": "choice",
+       "origin": "review",
+       "title": "串行运行",
+       "prompt": "几个测试读写同一个文件，偶尔失败。哪种办法直接有效？",
+       "options": [
+        "改用 `cargo test --release` 做优化构建",
+        "`cargo test -- --test-threads=1`",
+        "给测试函数加 `pub`"
+       ],
+       "answer": 1,
+       "explain": "测试默认在多个线程里并行运行，共享状态会互相干扰。"
+      },
+      {
+       "id": "q-ignore",
+       "type": "choice",
+       "origin": "review",
+       "title": "忽略测试",
+       "prompt": "标了 `#[ignore]` 的测试，怎样单独运行？",
+       "options": [
+        "删掉属性才能运行",
+        "`cargo test --all-files`",
+        "`cargo test -- --ignored`"
+       ],
+       "answer": 2,
+       "explain": "默认跳过它们，`--ignored` 只运行这些。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-organization",
+     "kind": "lecture",
+     "title": "测试的组织结构",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch11-organization",
+       "title": "测试的组织结构"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-integration",
+       "type": "choice",
+       "origin": "review",
+       "title": "集成测试位置",
+       "prompt": "集成测试一般放在哪里？",
+       "options": [
+        "`target/tests/`",
+        "`src/tests.rs`",
+        "项目根目录下的 `tests/` 目录"
+       ],
+       "answer": 2,
+       "explain": "`tests/` 里每个文件是一个单独的 crate，只能用库的公开接口。"
+      },
+      {
+       "id": "q-private-test",
+       "type": "choice",
+       "origin": "review",
+       "title": "测试私有函数",
+       "prompt": "能不能在单元测试里测试私有函数？",
+       "options": [
+        "不能：私有函数只能通过公开函数间接测试",
+        "能：`tests` 子模块可以访问祖先模块的项",
+        "只有先把它改成 `pub` 才行"
+       ],
+       "answer": 1,
+       "explain": "单元测试和被测代码在同一文件，子模块能看到父模块的私有项。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "第 12 章：项目：命令行程序",
+   "items": [
+    {
+     "id": "ch12-arguments",
+     "kind": "lecture",
+     "title": "接受命令行参数",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-arguments",
+       "title": "接受命令行参数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-args0",
+       "type": "choice",
+       "origin": "review",
+       "title": "第一个参数",
+       "prompt": "运行 `cargo run -- needle poem.txt`，`env::args().collect()` 得到的 `args[1]` 是什么？",
+       "options": [
+        "\"needle\"",
+        "程序本身的路径",
+        "\"poem.txt\""
+       ],
+       "answer": 0,
+       "explain": "`args[0]` 是程序名，用户参数从下标 1 开始。"
+      },
+      {
+       "id": "q-collect",
+       "type": "text",
+       "origin": "review",
+       "title": "收集参数",
+       "prompt": "把迭代器变成 `Vec<String>` 常用哪个方法？（只写方法名）",
+       "answer": [
+        "collect"
+       ],
+       "explain": "`collect` 能生成多种集合，通常需要标注目标类型。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-reading-file",
+     "kind": "lecture",
+     "title": "读取文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-reading-file",
+       "title": "读取文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-read",
+       "type": "choice",
+       "origin": "review",
+       "title": "读取文件",
+       "prompt": "`fs::read_to_string(path)` 的返回类型是什么？",
+       "options": [
+        "`Option<Result<String, String>>`",
+        "`std::io::Result<String>`",
+        "`String`"
+       ],
+       "answer": 1,
+       "explain": "读文件可能失败，所以返回 `Result`，要处理错误。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-refactoring",
+     "kind": "lecture",
+     "title": "重构改进模块性和错误处理",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch12-refactoring",
+       "title": "重构改进模块性和错误处理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-split",
+       "type": "choice",
+       "origin": "review",
+       "title": "main 与 lib",
+       "prompt": "把二进制项目的逻辑从 `main.rs` 挪到 `lib.rs`，主要好处是什么？",
+       "options": [
+        "从此不再需要在代码里处理任何错误",
+        "程序运行得更快",
+        "逻辑可以被测试，`main` 只负责组装"
+       ],
+       "answer": 2,
+       "explain": "`main` 里的代码不方便直接测试，分开后核心逻辑可以单独调用。"
+      },
+      {
+       "id": "q-unwrap-or-else",
+       "type": "choice",
+       "origin": "review",
+       "title": "友好的错误",
+       "prompt": "`Config::build(&args).unwrap_or_else(|err| { ...; process::exit(1); })` 做了什么？",
+       "options": [
+        "出错时打印自定义信息后以非零码退出",
+        "出错时 panic 并打印调用栈",
+        "出错时忽略问题，改用一套默认配置继续运行"
+       ],
+       "answer": 0,
+       "explain": "这样用户看到的是简洁的提示，而不是面向程序员的 panic 信息。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-tdd",
+     "kind": "lecture",
+     "title": "采用测试驱动开发增加功能",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-tdd",
+       "title": "采用测试驱动开发增加功能"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-tdd",
+       "type": "choice",
+       "origin": "review",
+       "title": "测试驱动",
+       "prompt": "测试驱动开发（TDD）的第一步是什么？",
+       "options": [
+        "先写完功能再补测试",
+        "先写一个会失败的测试",
+        "先做性能优化"
+       ],
+       "answer": 1,
+       "explain": "先看到它按预期原因失败，再写刚好让它通过的代码，然后重构。"
+      },
+      {
+       "id": "q-lines",
+       "type": "text",
+       "origin": "review",
+       "title": "过滤行",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let text = \"Rust:\\nsafe, fast.\\nPick three.\";\n    for line in text.lines() {\n        if line.contains(\"fast\") {\n            println!(\"{line}\");\n        }\n    }\n}\n```",
+       "answer": [
+        "safe, fast."
+       ],
+       "explain": "只有第二行包含 `fast`。`lines` 按行切分，`contains` 判断子串。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-env",
+     "kind": "lecture",
+     "title": "处理环境变量",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-env",
+       "title": "处理环境变量"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-envvar",
+       "type": "choice",
+       "origin": "review",
+       "title": "读环境变量",
+       "prompt": "`env::var(\"IGNORE_CASE\").is_ok()` 为 `true` 说明什么？",
+       "options": [
+        "这个环境变量设置了（值是合法字符串）",
+        "这个环境变量的值恰好是字符串 `true`",
+        "它的值不为 0"
+       ],
+       "answer": 0,
+       "explain": "只检查是否设置，值是什么都算。"
+      },
+      {
+       "id": "q-lower",
+       "type": "text",
+       "origin": "review",
+       "title": "大小写",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    println!(\"{}\", \"Trust me.\".to_lowercase().contains(&\"rUsT\".to_lowercase()));\n}\n```",
+       "answer": [
+        "true"
+       ],
+       "explain": "两边都转成小写后再比较，就实现了不区分大小写的查找。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-stderr",
+     "kind": "lecture",
+     "title": "将错误重定向到标准错误",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-stderr",
+       "title": "将错误重定向到标准错误"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-eprintln",
+       "type": "choice",
+       "origin": "review",
+       "title": "标准错误",
+       "prompt": "运行 `cargo run > output.txt`，用 `eprintln!` 打印的错误信息会出现在哪里？",
+       "options": [
+        "被丢弃",
+        "写进 `output.txt`",
+        "仍然显示在终端上"
+       ],
+       "answer": 2,
+       "explain": "`>` 只重定向标准输出，`eprintln!` 写到标准错误。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "title": "第 13 章：闭包与迭代器",
+   "items": [
+    {
+     "id": "ch13-closures",
+     "kind": "lecture",
+     "title": "闭包",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-closures",
+       "title": "闭包"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-capture-mut",
+       "type": "choice",
+       "origin": "review",
+       "title": "可变捕获",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut list = vec![1, 2, 3];\n    let mut add = || list.push(7);\n    println!(\"{list:?}\");\n    add();\n}\n```",
+       "options": [
+        "能，闭包还没被调用，因此尚未借用 `list`",
+        "能，输出两次列表",
+        "不能：闭包持有可变借用期间不能读 `list`"
+       ],
+       "answer": 2,
+       "explain": "闭包定义时就可变借用了 `list`，直到最后一次调用才结束。"
+      },
+      {
+       "id": "q-move-kw",
+       "type": "choice",
+       "origin": "review",
+       "title": "move 关键字",
+       "prompt": "把闭包交给 `thread::spawn` 时常写 `move`，为什么？",
+       "options": [
+        "限制这个闭包在新线程里只能调用一次",
+        "让闭包拿走所用变量的所有权",
+        "让闭包立即执行"
+       ],
+       "answer": 1,
+       "explain": "新线程可能比当前函数活得久，借用无法保证有效。"
+      },
+      {
+       "id": "q-fnonce",
+       "type": "choice",
+       "origin": "review",
+       "title": "FnOnce",
+       "prompt": "闭包体把捕获的 `String` 移出闭包返回给调用者，它实现哪些 trait？",
+       "options": [
+        "只实现 `FnMut`",
+        "`Fn`、`FnMut` 和 `FnOnce` 都实现",
+        "只实现 `FnOnce`"
+       ],
+       "answer": 2,
+       "explain": "值只能移出一次，所以只能调用一次。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-iterators",
+     "kind": "lecture",
+     "title": "使用迭代器处理元素序列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-iterators",
+       "title": "使用迭代器处理元素序列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-lazy",
+       "type": "choice",
+       "origin": "review",
+       "title": "惰性",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let v = vec![1, 2];\n    let _it = v.iter().map(|x| println!(\"{x}\"));\n    println!(\"end\");\n}\n```",
+       "options": [
+        "先输出 1 2，再输出 end",
+        "只输出 end",
+        "先输出 end，再输出 1 2"
+       ],
+       "answer": 1,
+       "explain": "迭代器适配器是惰性的，没有消费它就不会执行闭包（编译器会给出警告）。"
+      },
+      {
+       "id": "q-chain",
+       "type": "text",
+       "origin": "review",
+       "title": "链式调用",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let s: i32 = [1, 2, 3, 4, 5].iter().filter(|x| *x % 2 == 0).map(|x| x * x).sum();\n    println!(\"{s}\");\n}\n```",
+       "answer": [
+        "20"
+       ],
+       "explain": "偶数是 2 和 4，各平方得 4 和 16，和为 20。"
+      },
+      {
+       "id": "q-consume",
+       "type": "choice",
+       "origin": "review",
+       "title": "消费之后",
+       "prompt": "调用 `let total: i32 = it.sum();` 之后还能继续用迭代器 `it` 吗？",
+       "options": [
+        "能，但迭代器已经走到末尾，之后只能得到 0",
+        "能，它会自动回到开头",
+        "不能，`sum` 拿走了它的所有权"
+       ],
+       "answer": 2,
+       "explain": "`sum` 是消费适配器，签名里按值接收 `self`。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-io-project",
+     "kind": "lecture",
+     "title": "改进 I/O 项目",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-io-project",
+       "title": "改进 I/O 项目"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-no-clone",
+       "type": "choice",
+       "origin": "review",
+       "title": "去掉 clone",
+       "prompt": "让 `Config::build` 直接接收迭代器，改进了什么？",
+       "options": [
+        "让参数顺序可以随意",
+        "可以不处理参数缺失的情况",
+        "可以拿走 `String` 的所有权，省去 `clone`"
+       ],
+       "answer": 2,
+       "explain": "用 `next()` 取出的就是拥有所有权的 `String`。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-performance",
+     "kind": "lecture",
+     "title": "性能：循环 VS 迭代器",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-performance",
+       "title": "性能：循环 VS 迭代器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-zero-cost",
+       "type": "choice",
+       "origin": "review",
+       "title": "零成本抽象",
+       "prompt": "同一个查找逻辑分别用 `for` 循环和迭代器链实现，书中的结论是什么？",
+       "options": [
+        "迭代器需要堆分配，只适合小数据",
+        "性能相近，可以放心用迭代器",
+        "循环快得多，应避免迭代器"
+       ],
+       "answer": 1,
+       "explain": "迭代器是零成本抽象，编译后与手写底层代码相当。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch14",
+   "title": "第 14 章：Cargo 与 Crates.io",
+   "items": [
+    {
+     "id": "ch14-profiles",
+     "kind": "lecture",
+     "title": "采用发布配置自定义构建",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-profiles",
+       "title": "采用发布配置自定义构建"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-opt",
+       "type": "choice",
+       "origin": "review",
+       "title": "优化级别",
+       "prompt": "默认情况下 `dev` 和 `release` 两种发布配置的 `opt-level` 分别是多少？",
+       "options": [
+        "1 和 2",
+        "0 和 3",
+        "3 和 0"
+       ],
+       "answer": 1,
+       "explain": "开发时要编译快，发布时要运行快。可以在 `Cargo.toml` 的 `[profile.*]` 里覆盖。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-publishing",
+     "kind": "lecture",
+     "title": "将 crate 发布到 Crates.io",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-publishing",
+       "title": "将 crate 发布到 Crates.io"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-doc-comment",
+       "type": "choice",
+       "origin": "review",
+       "title": "文档注释",
+       "prompt": "哪种注释会生成到 `cargo doc` 的文档里，并描述它下面的项？",
+       "options": [
+        "`/* */`",
+        "`///`",
+        "`//`"
+       ],
+       "answer": 1,
+       "explain": "`///` 描述后面的项；`//!` 描述包含它的项（常用于 crate 或模块）。"
+      },
+      {
+       "id": "q-yank",
+       "type": "choice",
+       "origin": "review",
+       "title": "撤回版本",
+       "prompt": "`cargo yank` 一个版本之后会怎样？",
+       "options": [
+        "所有依赖它的项目立即编译失败",
+        "它的代码从 Crates.io 上彻底删除",
+        "新项目不能再依赖它，已锁定它的项目仍可用"
+       ],
+       "answer": 2,
+       "explain": "发布是永久的；yank 不能用来删除误传的密钥，密钥要立即作废。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-workspaces",
+     "kind": "lecture",
+     "title": "Cargo 工作空间",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-workspaces",
+       "title": "Cargo 工作空间"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ws-lock",
+       "type": "choice",
+       "origin": "review",
+       "title": "工作空间",
+       "prompt": "同一工作空间里的多个包，`Cargo.lock` 和 `target` 目录怎样放？",
+       "options": [
+        "只有二进制包有",
+        "每个包各有一份",
+        "整个工作空间共用一份"
+       ],
+       "answer": 2,
+       "explain": "共享使依赖版本一致，也避免重复编译。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-install",
+     "kind": "lecture",
+     "title": "使用 cargo install 安装二进制文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-install",
+       "title": "使用 cargo install 安装二进制文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-install",
+       "type": "choice",
+       "origin": "review",
+       "title": "安装二进制",
+       "prompt": "`cargo install` 能安装什么样的包？",
+       "options": [
+        "操作系统的软件包",
+        "任何库",
+        "带有二进制目标的包"
+       ],
+       "answer": 2,
+       "explain": "它把可执行文件装到 Cargo 的 `bin` 目录；库要写进项目依赖。"
+      },
+      {
+       "id": "q-subcmd",
+       "type": "choice",
+       "origin": "review",
+       "title": "自定义子命令",
+       "prompt": "`$PATH` 里有个可执行文件叫 `cargo-something`，可以怎样运行它？",
+       "options": [
+        "`cargo something`",
+        "`cargo run something`",
+        "`rustup something`"
+       ],
+       "answer": 0,
+       "explain": "Cargo 会把名为 `cargo-xxx` 的程序当作子命令。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch15",
+   "title": "第 15 章：智能指针",
+   "items": [
+    {
+     "id": "ch15-box",
+     "kind": "lecture",
+     "title": "使用 Box<T> 指向堆上的数据",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch15-box",
+       "title": "使用 Box<T> 指向堆上的数据"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-recursive",
+       "type": "choice",
+       "origin": "review",
+       "title": "递归类型",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nenum List {\n    Cons(i32, List),\n    Nil,\n}\n\nfn main() {\n    let _x = List::Nil;\n}\n```",
+       "options": [
+        "能，编译器会自动把递归的部分放到堆上",
+        "不能：`List` 的大小无法在编译时确定",
+        "能，但运行时会栈溢出"
+       ],
+       "answer": 1,
+       "explain": "类型直接包含自身会无限大，用 `Box<List>` 间接引用即可。"
+      },
+      {
+       "id": "q-box",
+       "type": "choice",
+       "origin": "review",
+       "title": "Box",
+       "prompt": "`Box<T>` 的基本作用是什么？",
+       "options": [
+        "允许通过不可变引用修改里面保存的数据",
+        "把数据放在堆上，栈上留一个指向它的指针",
+        "让多个变量共同拥有数据"
+       ],
+       "answer": 1,
+       "explain": "多所有者用 `Rc<T>`，内部可变性用 `RefCell<T>`。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-deref",
+     "kind": "lecture",
+     "title": "将智能指针视作常规引用",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch15-deref",
+       "title": "将智能指针视作常规引用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-deref",
+       "type": "text",
+       "origin": "review",
+       "title": "解引用",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x = 5;\n    let y = Box::new(x);\n    println!(\"{}\", *y == 5);\n}\n```",
+       "answer": [
+        "true"
+       ],
+       "explain": "`Box<T>` 实现了 `Deref`，`*y` 得到里面的值。"
+      },
+      {
+       "id": "q-coercion",
+       "type": "choice",
+       "origin": "review",
+       "title": "解引用强制转换",
+       "prompt": "函数参数是 `&str`，传入 `&String` 类型的实参会怎样？",
+       "options": [
+        "运行时复制出一个新的 `str` 传进去",
+        "编译器自动通过 `Deref` 转换",
+        "编译错误，必须手写切片"
+       ],
+       "answer": 1,
+       "explain": "这发生在编译期，没有运行时开销。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-drop",
+     "kind": "lecture",
+     "title": "使用 Drop Trait 运行清理代码",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch15-drop",
+       "title": "使用 Drop Trait 运行清理代码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-drop-order",
+       "type": "text",
+       "origin": "review",
+       "title": "丢弃顺序",
+       "prompt": "下面的程序依次打印哪两个字母？（用空格隔开）\n\n```rust\nstruct D(&'static str);\n\nimpl Drop for D {\n    fn drop(&mut self) {\n        print!(\"{} \", self.0);\n    }\n}\n\nfn main() {\n    let _a = D(\"a\");\n    let _b = D(\"b\");\n}\n```",
+       "answer": [
+        "b a"
+       ],
+       "explain": "变量按声明的相反顺序丢弃。"
+      },
+      {
+       "id": "q-early-drop",
+       "type": "choice",
+       "origin": "review",
+       "title": "提前丢弃",
+       "prompt": "想在作用域结束前释放一个值，应该怎么做？",
+       "options": [
+        "调用 `drop(x)` 函数",
+        "调用 `x.drop()` 方法",
+        "把 `x` 赋值为 `null`"
+       ],
+       "answer": 0,
+       "explain": "直接调用 `drop` 方法会编译失败，否则作用域结束时会再释放一次。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-rc",
+     "kind": "lecture",
+     "title": "Rc<T> 引用计数智能指针",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch15-rc",
+       "title": "Rc<T> 引用计数智能指针"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-strong",
+       "type": "text",
+       "origin": "review",
+       "title": "引用计数",
+       "prompt": "下面的程序输出什么？（两个数字用空格隔开）\n\n```rust\nuse std::rc::Rc;\n\nfn main() {\n    let a = Rc::new(1);\n    let _b = Rc::clone(&a);\n    {\n        let _c = Rc::clone(&a);\n        print!(\"{} \", Rc::strong_count(&a));\n    }\n    println!(\"{}\", Rc::strong_count(&a));\n}\n```",
+       "answer": [
+        "3 2"
+       ],
+       "explain": "每次 `Rc::clone` 计数加 1；内层的 `_c` 离开作用域后减 1。"
+      },
+      {
+       "id": "q-rc-clone",
+       "type": "choice",
+       "origin": "review",
+       "title": "Rc::clone",
+       "prompt": "`Rc::clone(&a)` 做了什么？",
+       "options": [
+        "把所有权从 `a` 转移到新变量上",
+        "只增加引用计数，不复制数据",
+        "深复制一份数据"
+       ],
+       "answer": 1,
+       "explain": "所以它很便宜。`Rc<T>` 只用于单线程。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-refcell",
+     "kind": "lecture",
+     "title": "RefCell<T> 和内部可变性模式",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch15-refcell",
+       "title": "RefCell<T> 和内部可变性模式"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-borrow-panic",
+       "type": "choice",
+       "origin": "review",
+       "title": "运行时借用检查",
+       "prompt": "下面的程序会怎样？\n\n```rust\nuse std::cell::RefCell;\n\nfn main() {\n    let c = RefCell::new(1);\n    let _a = c.borrow_mut();\n    let _b = c.borrow_mut();\n}\n```",
+       "options": [
+        "正常运行，什么都不输出",
+        "编译通过，运行时 panic",
+        "编译失败"
+       ],
+       "answer": 1,
+       "explain": "`RefCell<T>` 把借用规则推迟到运行时检查：同时两个可变借用会 panic。"
+      },
+      {
+       "id": "q-interior",
+       "type": "choice",
+       "origin": "review",
+       "title": "内部可变性",
+       "prompt": "`Rc<RefCell<i32>>` 能做到什么？",
+       "options": [
+        "在编译期保证不会借用冲突",
+        "多个线程安全地修改同一个值",
+        "多个所有者都能修改同一个值"
+       ],
+       "answer": 2,
+       "explain": "跨线程要用 `Arc<Mutex<T>>`。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-cycles",
+     "kind": "lecture",
+     "title": "引用循环与内存泄漏",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch15-cycles",
+       "title": "引用循环与内存泄漏"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-weak",
+       "type": "choice",
+       "origin": "review",
+       "title": "弱引用",
+       "prompt": "树结构里子节点指向父节点时为什么用 `Weak<T>`？",
+       "options": [
+        "让子节点可以安全地在多个线程之间传递",
+        "让访问父节点更快",
+        "避免相互持有强引用形成环，导致内存泄漏"
+       ],
+       "answer": 2,
+       "explain": "弱引用不增加强引用计数；访问时用 `upgrade()` 得到 `Option`。"
+      },
+      {
+       "id": "q-leak",
+       "type": "choice",
+       "origin": "review",
+       "title": "内存泄漏",
+       "prompt": "关于引用循环，哪一项正确？",
+       "options": [
+        "引用循环会导致编译失败",
+        "用 `Rc<T>` 和 `RefCell<T>` 可能造成内存泄漏，但仍属于内存安全",
+        "只要不写 `unsafe`，就绝对不可能发生内存泄漏，这一点由编译器保证"
+       ],
+       "answer": 1,
+       "explain": "Rust 保证没有悬垂引用等问题，但不保证不泄漏。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch16",
+   "title": "第 16 章：无畏并发",
+   "items": [
+    {
+     "id": "ch16-threads",
+     "kind": "lecture",
+     "title": "使用线程同时运行代码",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-threads",
+       "title": "使用线程同时运行代码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-join",
+       "type": "choice",
+       "origin": "review",
+       "title": "等待线程",
+       "prompt": "主线程结束时，还没执行完的新线程会怎样？",
+       "options": [
+        "转到后台继续运行",
+        "随进程一起结束",
+        "主线程会自动等它完成"
+       ],
+       "answer": 1,
+       "explain": "要等待它，需要调用 `spawn` 返回的 `JoinHandle` 的 `join`。"
+      },
+      {
+       "id": "q-move-thread",
+       "type": "choice",
+       "origin": "review",
+       "title": "跨线程借用",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nuse std::thread;\n\nfn main() {\n    let v = vec![1, 2, 3];\n    let h = thread::spawn(|| println!(\"{v:?}\"));\n    h.join().unwrap();\n}\n```",
+       "options": [
+        "能编译运行，但每次输出的内容并不确定",
+        "不能：闭包借用的 `v` 可能比线程先失效",
+        "能，输出这个 vector"
+       ],
+       "answer": 1,
+       "explain": "在闭包前加 `move`，把 `v` 的所有权交给新线程。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-messages",
+     "kind": "lecture",
+     "title": "使用消息传递在线程间传送数据",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-messages",
+       "title": "使用消息传递在线程间传送数据"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-send-move",
+       "type": "choice",
+       "origin": "review",
+       "title": "发送之后",
+       "prompt": "下面的代码能编译吗？\n\n```rust\nuse std::sync::mpsc;\n\nfn main() {\n    let (tx, _rx) = mpsc::channel();\n    let s = String::from(\"hi\");\n    tx.send(s).unwrap();\n    println!(\"{s}\");\n}\n```",
+       "options": [
+        "能，输出 hi",
+        "不能：`s` 已经被 `send` 移走",
+        "能编译，但输出和接收的先后顺序不确定"
+       ],
+       "answer": 1,
+       "explain": "发送会转移所有权，避免两个线程同时使用同一份数据。"
+      },
+      {
+       "id": "q-recv-sum",
+       "type": "text",
+       "origin": "review",
+       "title": "接收消息",
+       "prompt": "下面的程序输出什么？\n\n```rust\nuse std::sync::mpsc;\nuse std::thread;\n\nfn main() {\n    let (tx, rx) = mpsc::channel();\n    thread::spawn(move || {\n        for i in 1..=3 {\n            tx.send(i).unwrap();\n        }\n    });\n    let s: i32 = rx.iter().sum();\n    println!(\"{s}\");\n}\n```",
+       "answer": [
+        "6"
+       ],
+       "explain": "所有发送端都丢弃后，对接收端的迭代结束；这里收到 1、2、3。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-shared-state",
+     "kind": "lecture",
+     "title": "共享状态并发",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-shared-state",
+       "title": "共享状态并发"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-arc",
+       "type": "choice",
+       "origin": "review",
+       "title": "跨线程共享",
+       "prompt": "多个线程要修改同一个计数器，常用哪个组合？",
+       "options": [
+        "`Box<Mutex<T>>`",
+        "`Arc<Mutex<T>>`",
+        "`Rc<RefCell<T>>`"
+       ],
+       "answer": 1,
+       "explain": "`Rc` 的计数不是原子操作，不能跨线程；`Box` 只有一个所有者。"
+      },
+      {
+       "id": "q-unlock",
+       "type": "choice",
+       "origin": "review",
+       "title": "释放锁",
+       "prompt": "`Mutex` 的锁在什么时候释放？",
+       "options": [
+        "线程结束时才释放",
+        "`lock` 返回的守卫离开作用域时",
+        "必须手动调用 `unlock` 方法来释放"
+       ],
+       "answer": 1,
+       "explain": "守卫实现了 `Drop`。在临界区之后还要做耗时工作时，让守卫提前离开作用域。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-send-sync",
+     "kind": "lecture",
+     "title": "使用 Send 和 Sync trait 的可扩展并发",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-send-sync",
+       "title": "使用 Send 和 Sync trait 的可扩展并发"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-send",
+       "type": "choice",
+       "origin": "review",
+       "title": "Send",
+       "prompt": "一个类型实现了 `Send` 表示什么？",
+       "options": [
+        "多个线程可以同时修改它",
+        "它可以通过通道发送到网络上",
+        "它的所有权可以在线程间转移"
+       ],
+       "answer": 2,
+       "explain": "允许多个线程通过引用访问对应的是 `Sync`。`Rc<T>` 两者都没有。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch17",
+   "title": "第 17 章：异步编程（选学）",
+   "items": [
+    {
+     "id": "ch17-overview",
+     "kind": "lecture",
+     "title": "异步编程基础：Async、Await、Future 与 Stream",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch17-overview",
+       "title": "异步编程基础：Async、Await、Future 与 Stream"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-conc-par",
+       "type": "choice",
+       "origin": "review",
+       "title": "并发与并行",
+       "prompt": "一个人在两项任务之间来回切换，属于什么？",
+       "options": [
+        "并发（concurrency）",
+        "并行（parallelism）",
+        "两者都不是"
+       ],
+       "answer": 0,
+       "explain": "并行需要多个执行者同时推进；并发是交替推进。"
+      }
+     ]
+    },
+    {
+     "id": "ch17-futures",
+     "kind": "lecture",
+     "title": "Future 与 async 语法",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch17-futures",
+       "title": "Future 与 async 语法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-lazy-future",
+       "type": "choice",
+       "origin": "review",
+       "title": "future 是惰性的",
+       "prompt": "调用一个 `async fn` 但不 `.await` 它（也不交给运行时），函数体会执行吗？",
+       "options": [
+        "会，在程序退出前执行",
+        "不会",
+        "会，立即在后台执行"
+       ],
+       "answer": 1,
+       "explain": "future 是惰性的，只有被轮询时才推进。"
+      },
+      {
+       "id": "q-runtime",
+       "type": "choice",
+       "origin": "review",
+       "title": "运行时",
+       "prompt": "为什么 `main` 函数本身不能直接标成 `async`？",
+       "options": [
+        "需要一个运行时来驱动 future",
+        "`main` 不允许有函数体以外的关键字",
+        "异步函数不能打印内容"
+       ],
+       "answer": 0,
+       "explain": "书中用 `trpl::block_on` 启动运行时并执行异步代码块。"
+      }
+     ]
+    },
+    {
+     "id": "ch17-concurrency",
+     "kind": "lecture",
+     "title": "使用 async 实现并发",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch17-concurrency",
+       "title": "使用 async 实现并发"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-yield",
+       "type": "choice",
+       "origin": "review",
+       "title": "让出控制权",
+       "prompt": "一段异步代码长时间计算且没有任何 `.await`，会怎样？",
+       "options": [
+        "运行时发现后会把它自动分配到新线程上",
+        "同一运行时上的其他 future 得不到执行",
+        "运行时会强行打断它"
+       ],
+       "answer": 1,
+       "explain": "Rust 的异步是协作式的，只有在 await 点才可能切换。"
+      },
+      {
+       "id": "q-join",
+       "type": "choice",
+       "origin": "review",
+       "title": "同时等待",
+       "prompt": "想让两个 future 并发执行并都等到结果，用什么？",
+       "options": [
+        "`thread::sleep`",
+        "依次写两个 `.await`",
+        "`trpl::join`"
+       ],
+       "answer": 2,
+       "explain": "依次 `.await` 是先做完一个再开始下一个。"
+      }
+     ]
+    },
+    {
+     "id": "ch17-streams",
+     "kind": "lecture",
+     "title": "Stream：按顺序出现的 Future",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch17-streams",
+       "title": "Stream：按顺序出现的 Future"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stream",
+       "type": "choice",
+       "origin": "review",
+       "title": "Stream",
+       "prompt": "`Stream` 和什么最相似？",
+       "options": [
+        "固定长度的数组",
+        "只产出一个值的 future",
+        "异步版本的迭代器：陆续产出多个值"
+       ],
+       "answer": 2,
+       "explain": "用 `while let Some(x) = stream.next().await` 逐个取。"
+      }
+     ]
+    },
+    {
+     "id": "ch17-traits",
+     "kind": "lecture",
+     "title": "深入理解 async 相关的 trait",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch17-traits",
+       "title": "深入理解 async 相关的 trait"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-poll",
+       "type": "choice",
+       "origin": "review",
+       "title": "poll",
+       "prompt": "`Future::poll` 返回 `Poll::Pending` 表示什么？",
+       "options": [
+        "还没完成，之后需要再次轮询",
+        "执行出错",
+        "已经执行完成，只是这次没有任何返回值"
+       ],
+       "answer": 0,
+       "explain": "完成时返回 `Poll::Ready(值)`。"
+      },
+      {
+       "id": "q-pin",
+       "type": "choice",
+       "origin": "review",
+       "title": "Pin",
+       "prompt": "`Pin` 主要用来解决什么问题？",
+       "options": [
+        "防止自引用的数据被移动后引用失效",
+        "固定线程在某个 CPU 上",
+        "让变量不可修改"
+       ],
+       "answer": 0,
+       "explain": "很多 async 代码生成的状态机含有自引用。"
+      }
+     ]
+    },
+    {
+     "id": "ch17-threads",
+     "kind": "lecture",
+     "title": "结合起来看：Future、任务与线程",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch17-threads",
+       "title": "结合起来看：Future、任务与线程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-choose",
+       "type": "choice",
+       "origin": "review",
+       "title": "怎么选",
+       "prompt": "大量网络请求大部分时间在等待，更适合用什么？",
+       "options": [
+        "单线程顺序处理",
+        "async",
+        "每个请求开一个系统线程"
+       ],
+       "answer": 1,
+       "explain": "IO 密集适合 async；CPU 密集且可并行的工作适合线程，两者也可组合。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch18",
+   "title": "第 18 章：面向对象特性（选学）",
+   "items": [
+    {
+     "id": "ch18-oo",
+     "kind": "lecture",
+     "title": "面向对象语言的特征",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch18-oo",
+       "title": "面向对象语言的特征"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-encap",
+       "type": "choice",
+       "origin": "review",
+       "title": "封装",
+       "prompt": "Rust 靠什么做到封装实现细节？",
+       "options": [
+        "在运行时检查每一次访问是否有权限",
+        "项默认私有，用 `pub` 公开需要的部分",
+        "类的继承"
+       ],
+       "answer": 1,
+       "explain": "结构体字段可以保持私有，只通过公开方法访问。"
+      },
+      {
+       "id": "q-inherit",
+       "type": "choice",
+       "origin": "review",
+       "title": "继承",
+       "prompt": "Rust 有结构体继承吗？",
+       "options": [
+        "没有；代码复用靠 trait 默认实现等方式",
+        "有，用 `extends`",
+        "有，但只能继承一层"
+       ],
+       "answer": 0,
+       "explain": "多态则用泛型加 trait 约束，或 trait 对象。"
+      }
+     ]
+    },
+    {
+     "id": "ch18-trait-objects",
+     "kind": "lecture",
+     "title": "使用 trait object 来抽象出共享行为",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch18-trait-objects",
+       "title": "使用 trait object 来抽象出共享行为"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dyn",
+       "type": "choice",
+       "origin": "review",
+       "title": "异构集合",
+       "prompt": "想在一个 `Vec` 里同时放按钮和下拉框（都实现 `Draw`），元素类型写什么？",
+       "options": [
+        "`Draw`",
+        "`Box<dyn Draw>`",
+        "泛型 `T: Draw`"
+       ],
+       "answer": 1,
+       "explain": "泛型的 `Vec<T>` 只能放同一种具体类型；trait 本身大小不定，要放在指针后面。"
+      },
+      {
+       "id": "q-dispatch",
+       "type": "choice",
+       "origin": "review",
+       "title": "动态分发",
+       "prompt": "通过 trait 对象调用方法和通过泛型调用相比，有什么代价？",
+       "options": [
+        "每次调用都复制整个对象",
+        "运行时查找方法，通常无法内联",
+        "编译产物为每种类型复制一份代码"
+       ],
+       "answer": 1,
+       "explain": "这叫动态分发；换来的是运行时可以混放多种类型。"
+      }
+     ]
+    },
+    {
+     "id": "ch18-patterns",
+     "kind": "lecture",
+     "title": "实现一个面向对象设计模式",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch18-patterns",
+       "title": "实现一个面向对象设计模式"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-state",
+       "type": "choice",
+       "origin": "review",
+       "title": "状态模式",
+       "prompt": "书中博客文章用状态模式实现，各状态的行为写在哪里？",
+       "options": [
+        "一个巨大的 `match` 里",
+        "每个状态自己的类型里",
+        "`main` 函数里"
+       ],
+       "answer": 1,
+       "explain": "`Post` 把调用转给内部的状态对象，增加状态时改动集中。"
+      },
+      {
+       "id": "q-type-state",
+       "type": "choice",
+       "origin": "review",
+       "title": "用类型表示状态",
+       "prompt": "把草稿和已发布做成两个不同类型，有什么好处？",
+       "options": [
+        "不需要所有权转移",
+        "读取草稿内容这类错误在编译期就被拒绝",
+        "同一个变量在运行时可以随时改变自己的类型"
+       ],
+       "answer": 1,
+       "explain": "状态变化变成消费旧值、返回新类型。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch19",
+   "title": "第 19 章：模式与匹配（选学）",
+   "items": [
+    {
+     "id": "ch19-places",
+     "kind": "lecture",
+     "title": "所有可以使用模式的位置",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch19-places",
+       "title": "所有可以使用模式的位置"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-let-tuple",
+       "type": "text",
+       "origin": "review",
+       "title": "元组解构",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let (x, y) = (1, 2);\n    println!(\"{y} {x}\");\n}\n```",
+       "answer": [
+        "2 1"
+       ],
+       "explain": "`let (x, y) = (1, 2);` 用模式同时绑定两个变量，打印时顺序调换了。"
+      },
+      {
+       "id": "q-while-let",
+       "type": "text",
+       "origin": "review",
+       "title": "while let",
+       "prompt": "下面的程序输出什么？（数字用空格隔开）\n\n```rust\nfn main() {\n    let mut stack = vec![1, 2, 3];\n    while let Some(top) = stack.pop() {\n        print!(\"{top} \");\n    }\n}\n```",
+       "answer": [
+        "3 2 1"
+       ],
+       "explain": "`pop` 从末尾取，返回 `None` 时循环结束。"
+      }
+     ]
+    },
+    {
+     "id": "ch19-refutability",
+     "kind": "lecture",
+     "title": "可反驳性：模式是否可能匹配失败",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch19-refutability",
+       "title": "可反驳性：模式是否可能匹配失败"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-refutable",
+       "type": "choice",
+       "origin": "review",
+       "title": "可反驳模式",
+       "prompt": "`let Some(x) = value;`（没有 `else`）为什么编译失败？",
+       "options": [
+        "`x` 没有标注类型",
+        "`let` 要求模式一定能匹配",
+        "`Some` 只能用在 `match` 里"
+       ],
+       "answer": 1,
+       "explain": "`value` 可能是 `None`。改用 `if let` 或 `let ... else`。"
+      }
+     ]
+    },
+    {
+     "id": "ch19-syntax",
+     "kind": "lecture",
+     "title": "模式语法",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch19-syntax",
+       "title": "模式语法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-guard",
+       "type": "text",
+       "origin": "review",
+       "title": "匹配守卫",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x = Some(7);\n    match x {\n        Some(n) if n < 5 => println!(\"small\"),\n        Some(5..=10) => println!(\"big\"),\n        _ => println!(\"other\"),\n    }\n}\n```",
+       "answer": [
+        "big"
+       ],
+       "explain": "第一个分支的守卫 `n < 5` 不成立，继续往下匹配到范围模式。"
+      },
+      {
+       "id": "q-rest",
+       "type": "text",
+       "origin": "review",
+       "title": "忽略其余",
+       "prompt": "下面的程序输出什么？（两个数字用空格隔开）\n\n```rust\nfn main() {\n    let t = (2, 4, 8, 16, 32);\n    let (first, .., last) = t;\n    println!(\"{first} {last}\");\n}\n```",
+       "answer": [
+        "2 32"
+       ],
+       "explain": "`..` 忽略中间的元素，只绑定首尾。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch20",
+   "title": "第 20 章：高级特性（选学）",
+   "items": [
+    {
+     "id": "ch20-unsafe",
+     "kind": "lecture",
+     "title": "不安全 Rust",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch20-unsafe",
+       "title": "不安全 Rust"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-unsafe",
+       "type": "choice",
+       "origin": "review",
+       "title": "unsafe 能做什么",
+       "prompt": "下面哪件事必须写在 `unsafe` 里？",
+       "options": [
+        "解引用裸指针",
+        "创建裸指针",
+        "创建两个不可变引用"
+       ],
+       "answer": 0,
+       "explain": "创建裸指针本身是安全的，读写它指向的内容才需要 `unsafe`。"
+      },
+      {
+       "id": "q-unsafe-check",
+       "type": "choice",
+       "origin": "review",
+       "title": "借用检查",
+       "prompt": "进入 `unsafe` 块后，借用检查器还工作吗？",
+       "options": [
+        "只检查可变引用",
+        "完全关闭",
+        "仍然工作，只是多了几种受限操作"
+       ],
+       "answer": 2,
+       "explain": "`unsafe` 只解锁少数能力，正确性由写代码的人保证。"
+      }
+     ]
+    },
+    {
+     "id": "ch20-traits",
+     "kind": "lecture",
+     "title": "高级 trait",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch20-traits",
+       "title": "高级 trait"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-assoc-type",
+       "type": "choice",
+       "origin": "review",
+       "title": "关联类型",
+       "prompt": "`Iterator` 用关联类型 `type Item` 而不是泛型参数，带来什么结果？",
+       "options": [
+        "元素类型到运行时才确定",
+        "一个类型可以实现它很多次，每次选择不同的元素类型",
+        "一个类型只能有一种 `Iterator` 实现，元素类型唯一"
+       ],
+       "answer": 2,
+       "explain": "调用 `next` 时因此不用标注元素类型。"
+      },
+      {
+       "id": "q-newtype",
+       "type": "choice",
+       "origin": "review",
+       "title": "newtype",
+       "prompt": "想给 `Vec<String>` 实现 `Display`，可以怎么做？",
+       "options": [
+        "直接 `impl Display for Vec<String>`",
+        "用元组结构体包一层，再为它实现",
+        "用 `unsafe impl` 绕过限制"
+       ],
+       "answer": 1,
+       "explain": "trait 和类型都在外部 crate 时违反孤儿规则，包装类型属于自己的 crate。"
+      }
+     ]
+    },
+    {
+     "id": "ch20-types",
+     "kind": "lecture",
+     "title": "高级类型",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch20-types",
+       "title": "高级类型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-alias",
+       "type": "choice",
+       "origin": "review",
+       "title": "类型别名",
+       "prompt": "`type Km = i32;` 之后，`Km` 和 `i32` 的值能直接相加吗？",
+       "options": [
+        "不能，它们是两种类型",
+        "能，别名就是同一个类型",
+        "能，但需要 `as`"
+       ],
+       "answer": 1,
+       "explain": "别名只是换个名字；要得到不能混用的新类型，用 newtype。"
+      },
+      {
+       "id": "q-never",
+       "type": "choice",
+       "origin": "review",
+       "title": "永不返回",
+       "prompt": "返回类型写 `!` 的函数表示什么？",
+       "options": [
+        "返回布尔值的取反",
+        "返回空值 `()`",
+        "永远不会返回"
+       ],
+       "answer": 2,
+       "explain": "例如 `panic!`、无限循环。它的类型可以当作任意类型使用。"
+      }
+     ]
+    },
+    {
+     "id": "ch20-functions",
+     "kind": "lecture",
+     "title": "高级函数与闭包",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch20-functions",
+       "title": "高级函数与闭包"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-fnptr",
+       "type": "text",
+       "origin": "review",
+       "title": "函数指针",
+       "prompt": "下面的程序输出什么？\n\n```rust\nfn add_one(x: i32) -> i32 {\n    x + 1\n}\n\nfn twice(f: fn(i32) -> i32, v: i32) -> i32 {\n    f(v) + f(v)\n}\n\nfn main() {\n    println!(\"{}\", twice(add_one, 5));\n}\n```",
+       "answer": [
+        "12"
+       ],
+       "explain": "`f` 被调用两次：(5 + 1) + (5 + 1) = 12。"
+      },
+      {
+       "id": "q-ret-closure",
+       "type": "choice",
+       "origin": "review",
+       "title": "返回闭包",
+       "prompt": "函数要返回一个闭包，可以怎样写返回类型？",
+       "options": [
+        "`impl Fn(i32) -> i32`",
+        "`fn` 闭包名",
+        "`closure<i32>`"
+       ],
+       "answer": 0,
+       "explain": "每个闭包有自己的匿名类型；需要混放多种时用 `Box<dyn Fn(i32) -> i32>`。"
+      }
+     ]
+    },
+    {
+     "id": "ch20-macros",
+     "kind": "lecture",
+     "title": "宏",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch20-macros",
+       "title": "宏"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-macro-fn",
+       "type": "choice",
+       "origin": "review",
+       "title": "宏与函数",
+       "prompt": "宏能做而函数做不到的是什么？",
+       "options": [
+        "接收数量不固定的参数并在编译期生成代码",
+        "把计算结果作为返回值交给调用它的代码",
+        "调用其他函数"
+       ],
+       "answer": 0,
+       "explain": "`println!`、`vec!` 就是例子。代价是宏的定义更难读。"
+      },
+      {
+       "id": "q-derive",
+       "type": "choice",
+       "origin": "review",
+       "title": "派生宏",
+       "prompt": "`#[derive(Debug)]` 属于哪种宏？",
+       "options": [
+        "过程宏",
+        "`macro_rules!` 声明宏",
+        "内置函数"
+       ],
+       "answer": 0,
+       "explain": "过程宏接收代码的记号流并生成新代码，包括派生、类属性、类函数三种。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch21",
+   "title": "第 21 章：项目：多线程 Web 服务器（选学）",
+   "items": [
+    {
+     "id": "ch21-single-threaded",
+     "kind": "project",
+     "title": "构建单线程 web server",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch21-single-threaded",
+       "title": "构建单线程 web server"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-status",
+       "type": "choice",
+       "origin": "review",
+       "title": "状态行",
+       "prompt": "服务器返回 `HTTP/1.1 404 NOT FOUND` 这一行，它在响应里叫什么？",
+       "options": [
+        "请求行",
+        "状态行",
+        "消息体"
+       ],
+       "answer": 1,
+       "explain": "响应由状态行、若干首部、空行和主体组成。"
+      },
+      {
+       "id": "q-crlf",
+       "type": "choice",
+       "origin": "review",
+       "title": "分隔首部与正文",
+       "prompt": "HTTP 响应的首部和主体之间用什么分隔？",
+       "options": [
+        "一个制表符",
+        "一个空行（连续两个 CRLF）",
+        "一个分号"
+       ],
+       "answer": 1,
+       "explain": "每行以 `\\r\\n` 结束，空行表示首部结束。"
+      }
+     ]
+    },
+    {
+     "id": "ch21-multithreaded",
+     "kind": "project",
+     "title": "将单线程 server 变为多线程 server",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch21-multithreaded",
+       "title": "将单线程 server 变为多线程 server"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pool",
+       "type": "choice",
+       "origin": "review",
+       "title": "线程池",
+       "prompt": "为什么用固定大小的线程池，而不是每个请求开一个线程？",
+       "options": [
+        "Rust 不允许动态创建线程",
+        "线程池能让单个请求算得更快",
+        "防止大量请求耗尽系统资源"
+       ],
+       "answer": 2,
+       "explain": "固定数量的工作线程限制了同时占用的资源。"
+      },
+      {
+       "id": "q-recv-share",
+       "type": "choice",
+       "origin": "review",
+       "title": "多个工作线程收任务",
+       "prompt": "多个 worker 共享同一个通道接收端，用什么包装？",
+       "options": [
+        "每个 worker 复制一个 `Receiver`",
+        "`Rc<RefCell<Receiver<Job>>>`",
+        "`Arc<Mutex<Receiver<Job>>>`"
+       ],
+       "answer": 2,
+       "explain": "标准库通道是多生产者、单消费者，接收端要跨线程共享并互斥访问。"
+      }
+     ]
+    },
+    {
+     "id": "ch21-shutdown",
+     "kind": "project",
+     "title": "优雅停机与清理",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch21-shutdown",
+       "title": "优雅停机与清理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-drop-sender",
+       "type": "choice",
+       "origin": "review",
+       "title": "停止工作线程",
+       "prompt": "怎样让阻塞在 `recv()` 上的 worker 退出循环？",
+       "options": [
+        "把接收端设为只读",
+        "丢弃发送端，使 `recv` 返回错误",
+        "直接结束线程对象"
+       ],
+       "answer": 1,
+       "explain": "发送端关闭后 `recv` 返回 `Err`，worker 跳出循环，再逐个 `join`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录（查阅用）",
+   "items": [
+    {
+     "id": "appendix-keywords",
+     "kind": "reading",
+     "title": "附录 A：关键字",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "appendix-keywords",
+       "title": "附录 A：关键字"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "appendix-operators",
+     "kind": "reading",
+     "title": "附录 B：运算符与符号",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "appendix-operators",
+       "title": "附录 B：运算符与符号"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "appendix-traits",
+     "kind": "reading",
+     "title": "附录 C：可派生的 trait",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "appendix-traits",
+       "title": "附录 C：可派生的 trait"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

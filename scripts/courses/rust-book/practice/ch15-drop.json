@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-drop-order",
+  "type": "text",
+  "origin": "review",
+  "title": "丢弃顺序",
+  "prompt": "下面的程序依次打印哪两个字母？（用空格隔开）\n\n```rust\nstruct D(&'static str);\n\nimpl Drop for D {\n    fn drop(&mut self) {\n        print!(\"{} \", self.0);\n    }\n}\n\nfn main() {\n    let _a = D(\"a\");\n    let _b = D(\"b\");\n}\n```",
+  "answer": [
+   "b a"
+  ],
+  "explain": "变量按声明的相反顺序丢弃。"
+ },
+ {
+  "id": "q-early-drop",
+  "type": "choice",
+  "origin": "review",
+  "title": "提前丢弃",
+  "prompt": "想在作用域结束前释放一个值，应该怎么做？",
+  "options": [
+   "调用 `drop(x)` 函数",
+   "调用 `x.drop()` 方法",
+   "把 `x` 赋值为 `null`"
+  ],
+  "answer": 0,
+  "explain": "直接调用 `drop` 方法会编译失败，否则作用域结束时会再释放一次。"
+ }
+]

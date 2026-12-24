@@ -30,7 +30,7 @@ us to give the compiler enough information about borrowed values so that it can
 ensure that references will be valid in more situations than it could without
 our help.
 
-# Removing Duplication by Extracting a Function
+## Removing Duplication by Extracting a Function
 
 Generics allow us to replace specific types with a placeholder that represents
 multiple types to remove code duplication. Before diving into generics syntax,

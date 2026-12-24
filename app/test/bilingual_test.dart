@@ -51,6 +51,14 @@ void main() {
     expect(rows.any((r) => '${r.en}${r.zh}'.contains('square it')), isFalse);
   });
 
+  test('只有字符串被翻译、或只差几个词的代码只显示一次，真正不同的代码两份都留', () {
+    BiRow one(String en, String zh) => _align('```js\n$en\n```', '```js\n$zh\n```').single;
+    final jsx = one('<ul>\n  <li>Ada</li>\n</ul>', '<ul>\n  <li>艾达</li>\n</ul>');
+    expect((jsx.kind, jsx.zh.contains('艾达')), (BiKind.shared, true));
+    expect(one(r'$ git commit -m "Fast forward to a common child"', r'$ git commit -m "Fast forwarded to a common child"').kind, BiKind.shared);
+    expect(one('let total = add(1, 2);\nconsole.log(total);', 'const xs = [3, 4];\nxs.forEach(print);').kind, BiKind.pair);
+  });
+
   test('HTML 注释里有空行也不会漏出来，视频标记留着', () {
     final blocks = splitMdBlocks('甲\n\n<!-- 旧图\n\n:::{figure} a.png\n-->\n\n<!-- video: abc -->\n\n乙');
     expect(blocks.map((b) => b.text), ['甲', '<!-- video: abc -->', '乙']);

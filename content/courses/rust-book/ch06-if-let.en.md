@@ -78,7 +78,7 @@ Or we could use an `if let` and `else` expression, like this:
     }
 ```
 
-# Staying on the “Happy Path” with `let...else`
+## Staying on the “Happy Path” with `let...else`
 
 The common pattern is to perform some computation when a value is present and
 return a default value otherwise. Continuing with our example of coins with a
@@ -179,7 +179,7 @@ If you have a situation in which your program has logic that is too verbose to
 express using a `match`, remember that `if let` and `let...else` are in your
 Rust toolbox as well.
 
-# Summary
+## Summary
 
 We’ve now covered how to use enums to create custom types that can be one of a
 set of enumerated values. We’ve shown how the standard library’s `Option<T>`

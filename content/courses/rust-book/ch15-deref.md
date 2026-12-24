@@ -98,7 +98,7 @@ impl<T> MyBox<T> {
 **示例 15-9**：尝试以使用引用和 `Box<T>` 相同的方式使用 `MyBox<T>`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let x = 5;
     let y = MyBox::new(x);

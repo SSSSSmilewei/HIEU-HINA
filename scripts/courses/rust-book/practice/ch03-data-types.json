@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-int-div",
+  "type": "text",
+  "origin": "review",
+  "title": "整数除法",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    println!(\"{} {}\", -5 / 3, 17 % 5);\n}\n```",
+  "answer": [
+   "-1 2"
+  ],
+  "explain": "整数除法向零截断：-5 / 3 得 -1；17 % 5 得 2。"
+ },
+ {
+  "id": "q-mixed",
+  "type": "choice",
+  "origin": "review",
+  "title": "类型混用",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x = 1;\n    let y = 2.5;\n    println!(\"{}\", x + y);\n}\n```",
+  "options": [
+   "不能：`i32` 和 `f64` 不能直接相加",
+   "能，`x` 会自动转换成浮点数再相加，输出 3.5",
+   "能，结果截断为 3"
+  ],
+  "answer": 0,
+  "explain": "Rust 不做 C 那样的隐式数值转换，要显式写 `x as f64`。"
+ },
+ {
+  "id": "q-array-oob",
+  "type": "choice",
+  "origin": "review",
+  "title": "数组越界",
+  "prompt": "用运行时才知道的下标访问数组，下标超出长度时会怎样？",
+  "options": [
+   "程序 panic，立即退出",
+   "像 C 一样读到数组后面的内存数据",
+   "返回 0 并继续运行"
+  ],
+  "answer": 0,
+  "explain": "Rust 在访问前检查下标，越界就 panic，不会像 C 那样读到无关内存。"
+ }
+]

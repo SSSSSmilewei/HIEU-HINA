@@ -232,11 +232,57 @@ final _twoFences = RegExp(r'\n```[\s\S]*\n```');
 /// 单独成段的配图的地址；英文页用 img/en/ 下的同名图，换成中文那张的地址再比
 String? _pic(String t) => _picRe.firstMatch(t.trim())?[1]?.replaceFirst('/img/en/', '/img/');
 
+final _hanzi = RegExp(r'[\u3400-\u9fff]');
+final _word = RegExp(r'[a-z0-9_]+');
+
+/// 行数相同、不同的几行在中文版里都带汉字，并且至少三分之一的行原样相同：看中文版那份就够（规则同网页 onlyTextTranslated）
+bool _onlyTextTranslated(String en, String zh) {
+  final a = _normCode(en).split('\n');
+  final b = _normCode(zh).split('\n');
+  if (a.length != b.length) return false;
+  var same = 0;
+  var total = 0;
+  for (var i = 1; i < a.length - 1; i++) {
+    final x = a[i].trim();
+    final y = b[i].trim();
+    if (x.isEmpty && y.isEmpty) continue;
+    total++;
+    if (x == y) {
+      same++;
+    } else if (!_hanzi.hasMatch(y)) {
+      return false;
+    }
+  }
+  return same > 0 && same * 3 >= total;
+}
+
+/// 四分之三以上的词相同：重复显示没有意义（规则同网页 mostlySameWords）
+bool _mostlySameWords(String en, String zh) {
+  List<String> words(String s) => [for (final m in _word.allMatches(s.toLowerCase())) m[0]!];
+  final a = words(en);
+  final b = words(zh);
+  if (a.length < 6 || b.length < 6) return false;
+  final left = <String, int>{};
+  for (final w in a) {
+    left[w] = (left[w] ?? 0) + 1;
+  }
+  var same = 0;
+  for (final w in b) {
+    final n = left[w] ?? 0;
+    if (n > 0) {
+      same++;
+      left[w] = n - 1;
+    }
+  }
+  return same * 8 >= (a.length + b.length) * 3;
+}
+
 /// 两个块是否几乎相同（代码、公式、分割线、配图、只装一段代码的折叠块），对照时只显示一次
 bool _isShared(MdBlock a, MdBlock b) {
   if (a.kind != b.kind) return false;
   if (a.kind == MdBlockKind.hr) return true;
   if (a.kind == MdBlockKind.paragraph) {
+    if (_normCode(a.text) == _normCode(b.text)) return true;
     final url = _pic(a.text);
     return url != null && url == _pic(b.text);
   }
@@ -253,7 +299,9 @@ bool _isShared(MdBlock a, MdBlock b) {
   if (_normCode(a.text) == _normCode(b.text)) return true;
   if (a.kind == MdBlockKind.math) return a.text.replaceAll(_space, '') == b.text.replaceAll(_space, '');
   final sk = _codeSkeleton(a.text);
-  return sk.length >= 8 && sk == _codeSkeleton(b.text);
+  return (sk.length >= 8 && sk == _codeSkeleton(b.text)) ||
+      _onlyTextTranslated(a.text, b.text) ||
+      _mostlySameWords(a.text, b.text);
 }
 
 class _Feature {

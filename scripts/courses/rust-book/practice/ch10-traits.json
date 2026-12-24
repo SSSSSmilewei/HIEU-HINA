@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-default",
+  "type": "text",
+  "origin": "review",
+  "title": "默认实现",
+  "prompt": "下面的程序输出什么？\n\n```rust\ntrait Speak {\n    fn speak(&self) -> String {\n        String::from(\"(default)\")\n    }\n}\n\nstruct Dog;\nstruct Cat;\nimpl Speak for Dog {}\nimpl Speak for Cat {\n    fn speak(&self) -> String {\n        String::from(\"meow\")\n    }\n}\n\nfn main() {\n    println!(\"{} / {}\", Dog.speak(), Cat.speak());\n}\n```",
+  "answer": [
+   "(default) / meow"
+  ],
+  "explain": "`Dog` 没有覆盖 `speak`，用默认实现；`Cat` 覆盖了它。"
+ },
+ {
+  "id": "q-orphan",
+  "type": "choice",
+  "origin": "review",
+  "title": "孤儿规则",
+  "prompt": "下面哪种实现是不允许的？",
+  "options": [
+   "在自己的 crate 里为 `Vec<T>` 实现标准库的 `Display`",
+   "为自己定义的结构体实现标准库提供的 `Display`",
+   "为 `Vec<T>` 实现自己定义的 trait"
+  ],
+  "answer": 0,
+  "explain": "trait 和类型至少有一个属于当前 crate，否则不同 crate 的实现会冲突。"
+ },
+ {
+  "id": "q-impl-return",
+  "type": "choice",
+  "origin": "review",
+  "title": "返回 impl Trait",
+  "prompt": "返回类型写 `-> impl Summary` 的函数，函数体里能否按条件返回两种不同的类型？",
+  "options": [
+   "不能，只能返回同一种具体类型",
+   "能，只要两种都实现了 `Summary`",
+   "能，但两种类型大小要相同"
+  ],
+  "answer": 0,
+  "explain": "`impl Trait` 返回位置代表某一种具体类型。要返回多种类型，用第 18 章的 trait 对象。"
+ }
+]

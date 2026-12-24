@@ -26,7 +26,7 @@ Rust 将错误分成两大类：**可恢复的**（*recoverable*）和**不可�
 文件名：src/main.rs
 
 ```rust
-// 这段代码会 panic！
+// 运行时会 panic（this code panics）
 fn main() {
     panic!("crash and burn");
 }
@@ -54,7 +54,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 **示例 9-1**：尝试用越界索引访问 vector 中的元素，导致程序调用 `panic!`（文件名：src/main.rs）
 
 ```rust
-// 这段代码会 panic！
+// 运行时会 panic（this code panics）
 fn main() {
     let v = vec![1, 2, 3];
 

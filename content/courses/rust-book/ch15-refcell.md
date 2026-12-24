@@ -38,7 +38,7 @@
 借用规则的一个推论是当有一个不可变值时，不能可变地借用它。例如，如下代码不能编译：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let x = 5;
     let y = &mut x;
@@ -129,7 +129,7 @@ where
 **示例 15-21**：尝试实现 `MockMessenger`，借用检查器不允许这么做（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -246,7 +246,7 @@ mod tests {
 **示例 15-23**：在同一作用域中创建两个可变引用并观察 `RefCell<T>` 将会 panic（文件名：src/lib.rs）
 
 ```rust
-// 这段代码会 panic！
+// 运行时会 panic（this code panics）
     impl Messenger for MockMessenger {
         fn send(&self, message: &str) {
             let mut one_borrow = self.sent_messages.borrow_mut();

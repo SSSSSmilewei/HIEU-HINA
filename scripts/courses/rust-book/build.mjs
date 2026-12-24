@@ -47,7 +47,7 @@ const CHAPTERS = [
   ["ch14", "第 14 章：Cargo 与 Crates.io", false, [["ch14-profiles", "ch14-00-more-about-cargo+ch14-01-release-profiles"], ["ch14-publishing", "ch14-02-publishing-to-crates-io"], ["ch14-workspaces", "ch14-03-cargo-workspaces"], ["ch14-install", "ch14-04-installing-binaries+ch14-05-extending-cargo"]]],
   ["ch15", "第 15 章：智能指针", false, [["ch15-box", "ch15-00-smart-pointers+ch15-01-box"], ["ch15-deref", "ch15-02-deref"], ["ch15-drop", "ch15-03-drop"], ["ch15-rc", "ch15-04-rc"], ["ch15-refcell", "ch15-05-interior-mutability"], ["ch15-cycles", "ch15-06-reference-cycles"]]],
   ["ch16", "第 16 章：无畏并发", false, [["ch16-threads", "ch16-00-concurrency+ch16-01-threads"], ["ch16-messages", "ch16-02-message-passing"], ["ch16-shared-state", "ch16-03-shared-state"], ["ch16-send-sync", "ch16-04-extensible-concurrency-sync-and-send"]]],
-  ["ch17", "第 17 章：异步编程（选学）", true, [["ch17-overview", "ch17-00-async-await"], ["ch17-futures", "ch17-01-futures-and-syntax"], ["ch17-concurrency", "ch17-02-concurrency-with-async"], ["ch17-more-futures", "ch17-03-more-futures"], ["ch17-streams", "ch17-04-streams"], ["ch17-traits", "ch17-05-traits-for-async"], ["ch17-threads", "ch17-06-futures-tasks-threads"]]],
+  ["ch17", "第 17 章：异步编程（选学）", true, [["ch17-overview", "ch17-00-async-await"], ["ch17-futures", "ch17-01-futures-and-syntax"], ["ch17-concurrency", "ch17-02-concurrency-with-async~ch17-03-more-futures"], ["ch17-streams", "ch17-04-streams"], ["ch17-traits", "ch17-05-traits-for-async"], ["ch17-threads", "ch17-06-futures-tasks-threads"]]],
   ["ch18", "第 18 章：面向对象特性（选学）", true, [["ch18-oo", "ch18-00-oop+ch18-01-what-is-oo"], ["ch18-trait-objects", "ch18-02-trait-objects"], ["ch18-patterns", "ch18-03-oo-design-patterns"]]],
   ["ch19", "第 19 章：模式与匹配（选学）", true, [["ch19-places", "ch19-00-patterns+ch19-01-all-the-places-for-patterns"], ["ch19-refutability", "ch19-02-refutability"], ["ch19-syntax", "ch19-03-pattern-syntax"]]],
   ["ch20", "第 20 章：高级特性（选学）", true, [["ch20-unsafe", "ch20-00-advanced-features+ch20-01-unsafe-rust"], ["ch20-traits", "ch20-02-advanced-traits"], ["ch20-types", "ch20-03-advanced-types"], ["ch20-functions", "ch20-04-advanced-functions-and-closures"], ["ch20-macros", "ch20-05-macros"]]],
@@ -57,18 +57,18 @@ const CHAPTERS = [
 const INTRO = ["intro", "ch00-00-introduction"];
 
 const pageOf = new Map();
-for (const [id, files] of [INTRO, ...CHAPTERS.flatMap((c) => c[3])]) for (const f of files.split("+")) pageOf.set(f, id);
+for (const [id, files] of [INTRO, ...CHAPTERS.flatMap((c) => c[3])]) for (const f of files.split(/[+~]/)) pageOf.set(f, id);
 
 const problems = [];
 const T = {
-  zh: {
-    listing: (n) => `示例 ${n}`, file: "文件名", colon: "：", paren: (s) => `（${s}）`,
-    ferris: { does_not_compile: "这段代码无法通过编译！", panics: "这段代码会 panic！", not_desired_behavior: "这段代码的运行结果不符合预期。" },
-  },
-  en: {
-    listing: (n) => `Listing ${n}`, file: "Filename", colon: ": ", paren: (s) => ` (${s})`,
-    ferris: { does_not_compile: "This code does not compile!", panics: "This code panics!", not_desired_behavior: "This code does not produce the desired behavior." },
-  },
+  zh: { listing: (n) => `示例 ${n}`, file: "文件名", colon: "：", paren: (s) => `（${s}）`, marker: "代码首行注释" },
+  en: { listing: (n) => `Listing ${n}`, file: "Filename", colon: ": ", paren: (s) => ` (${s})`, marker: "First-line comment" },
+};
+/** 原书用螃蟹图标标记的代码，改成代码第一行的注释 */
+const MARK = {
+  does_not_compile: "// 无法通过编译（does not compile）",
+  panics: "// 运行时会 panic（this code panics）",
+  not_desired_behavior: "// 结果不符合预期（not the desired behavior）",
 };
 
 const stripComments = (s) => s.replace(/\/\/.*$/gm, "").replace(/^\s*#.*$/gm, "").replace(/\s+/g, "");
@@ -129,8 +129,9 @@ function fences(md, lang) {
     if (name === "rust") lines = lines.filter((l) => !/^\s*#( .*)?$/.test(l)).map((l) => l.replace(/^(\s*)##/, "$1#"));
     while (lines.length && !lines[0].trim()) lines.shift();
     while (lines.length && !lines.at(-1).trim()) lines.pop();
-    const mark = flags.find((f) => T[lang].ferris[f]);
-    if (mark) lines.unshift(`// ${T[lang].ferris[mark]}`);
+    const mark = flags.find((f) => MARK[f]);
+    // 两种语言用同一句注释，对照模式里代码块才不会显示两遍
+    if (mark) lines.unshift(MARK[mark]);
     if (!lines.length) problems.push("空代码块");
     return [`${fence}${name || "text"}`, ...lines, fence].map((l) => `${pre}${l}`.replace(/[ \t]+$/, "")).join("\n");
   });
@@ -143,7 +144,7 @@ const images = new Map();
 function image(tag, lang) {
   const a = attrs(tag);
   const ferris = /ferris\/(\w+)\.svg/.exec(a.src ?? "")?.[1];
-  if (ferris) return `\`// ${T[lang].ferris[ferris]}\``;
+  if (ferris) return `\`${MARK[ferris]}\``;
   const m = /^img\/(.+)\.(svg|png|jpe?g)$/.exec(a.src ?? "");
   if (!m) return problems.push(`图片地址看不懂 ${tag.slice(0, 80)}`), "";
   const dst = `${OUT}/img/${m[1]}.webp`;
@@ -164,7 +165,7 @@ function convert(file, lang, page) {
     const a = attrs(s);
     const name = a["file-name"] ? `${T[lang].file}${T[lang].colon}${a["file-name"]}` : "";
     const caption = (a.caption ?? "").replace(/<\/?code>/g, "`").replace(/<\/?em>/g, "*");
-    if (a.number) return `\n**${T[lang].listing(a.number)}**${T[lang].colon}${caption}${name ? T[lang].paren(name) : ""}\n`;
+    if (a.number) return `\n**${T[lang].listing(a.number)}**${caption ? T[lang].colon + caption : ""}${name ? T[lang].paren(name) : ""}\n`;
     return `\n${caption}${caption && name ? T[lang].paren(name) : name}\n`;
   });
   md = md.replace(/<\/Listing>/g, "");
@@ -172,11 +173,12 @@ function convert(file, lang, page) {
 
   // 引用式链接换成行内链接（定义行删掉）
   const defs = new Map();
-  md = outside(md, (s) => s.replace(/^[ \t]{0,3}\[([^\]\n^]+)\]:[ \t]*(\S+)[^\n]*$/gm, (_, k, v) => (defs.set(k.toLowerCase().replace(/\s+/g, " "), v.replace(/^<|>$/g, "")), "")));
+  md = outside(md, (s) => s.replace(/^[ \t]{0,3}\[([^\]\n^]+)\]:[ \t]*\n?[ \t]*(\S+)[^\n]*$/gm, (_, k, v) => (defs.set(k.toLowerCase().replace(/\s+/g, " "), v.replace(/^<|>$/g, "")), "")));
   const link = (text, target) => {
     const u = url(target, page);
     return u ? `[${text}](${u})` : text;
   };
+  const shift = !/^#{1} /m.test(md.replace(/```[\s\S]*?```/g, ""));
   md = outside(md, (s) => {
     s = s.replace(/<img\b(?:[^>"]|"[^"]*")*>/g, (t) => image(t, lang));
     s = s.replace(/<span class="caption">([\s\S]*?)<\/span>|<figcaption>([\s\S]*?)<\/figcaption>/g, (_, a, b) => `\n**${oneLine((a ?? b).replace(/<\/?code>/g, "`"))}**\n`);
@@ -187,9 +189,10 @@ function convert(file, lang, page) {
       const key = (label || text).toLowerCase().replace(/\s+/g, " ");
       return defs.has(key) ? link(text, defs.get(key)) : m;
     });
-    // 原书页标题是二级，整体提一级
-    return s.replace(/^##(#*) /gm, "#$1 ");
+    // 除章首页外，原书页标题是二级，整体提一级
+    return shift ? s.replace(/^##(#*) /gm, "#$1 ") : s;
   });
+  md = md.replace(/^(\| *)Ferris( *\|)/m, `$1${T[lang].marker}$2`);
   return md.replace(/\n{3,}/g, "\n\n").trim();
 }
 
@@ -202,14 +205,17 @@ const patches = existsSync(`${HERE}/patch.json`) ? JSON.parse(readFileSync(`${HE
 const titles = {};
 for (const [page, files] of [INTRO, ...CHAPTERS.flatMap((c) => c[3])]) {
   for (const lang of ["zh", "en"]) {
-    const parts = files.split("+").map((f) => convert(f, lang, `${page}.${lang}`));
+    // ~ 表示后一个文件是前一节的续篇（上游缺页标题），标题不降级
+    const parts = files.split(/[+~]/).map((f) => convert(f, lang, `${page}.${lang}`));
     // 章首页并进第一节、注释并进函数、扩展命令并进安装工具
     const intro = /^ch\d\d-00-/.test(files) && files.includes("+");
     const main = parts[intro ? 1 : 0];
     const title = /^# (.*)$/m.exec(main)[1].trim();
     let body = main.replace(/^# .*\n*/, "");
     if (intro) body = `${parts[0].replace(/^# .*\n*/, "")}\n\n${body}`;
-    else for (const extra of parts.slice(1)) body += `\n\n${extra.replace(/^(#+) /gm, "#$1 ")}`;
+    else for (const extra of parts.slice(1)) body += `\n\n${files.includes("~") ? extra : outside(extra, (s) => s.replace(/^(#+) /gm, "#$1 "))}`;
+    // 页内只留一个一级标题（原书章末的「总结」与页标题同级）
+    body = outside(body, (s) => s.replace(/^# /gm, "## "));
     let text = `# ${title}\n\n${header[lang]}\n\n${body}\n`;
     if (lang === "zh")
       for (const p of patches.filter((x) => x.page === page)) {

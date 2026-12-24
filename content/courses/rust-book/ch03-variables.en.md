@@ -40,7 +40,7 @@ code with the following code, which won’t compile just yet:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let x = 5;
     println!("The value of x is: {x}");
@@ -243,7 +243,7 @@ the simpler `spaces` name. However, if we try to use `mut` for this, as shown
 here, we’ll get a compile-time error:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let mut spaces = "   ";
     spaces = spaces.len();
 ```

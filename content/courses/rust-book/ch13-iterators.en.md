@@ -165,7 +165,7 @@ incremented by 1.
 **Listing 13-14**: Calling the iterator adapter `map` to create a new iterator (Filename: src/main.rs)
 
 ```rust
-// This code does not produce the desired behavior.
+// 结果不符合预期（not the desired behavior）
     let v1: Vec<i32> = vec![1, 2, 3];
 
     v1.iter().map(|x| x + 1);

@@ -88,7 +88,7 @@ compile yet.
 **Listing 10-5**: The `largest` function using generic type parameters; this doesn’t compile yet (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn largest<T>(list: &[T]) -> &T {
     let mut largest = &list[0];
 
@@ -181,7 +181,7 @@ Listing 10-7, our code won’t compile.
 **Listing 10-7**: The fields `x` and `y` must be the same type because both have the same generic data type `T`. (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 struct Point<T> {
     x: T,
     y: T,

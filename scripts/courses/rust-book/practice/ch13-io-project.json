@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-no-clone",
+  "type": "choice",
+  "origin": "review",
+  "title": "去掉 clone",
+  "prompt": "让 `Config::build` 直接接收迭代器，改进了什么？",
+  "options": [
+   "可以拿走 `String` 的所有权，省去 `clone`",
+   "可以不处理参数缺失的情况",
+   "让参数顺序可以随意"
+  ],
+  "answer": 0,
+  "explain": "用 `next()` 取出的就是拥有所有权的 `String`。"
+ }
+]

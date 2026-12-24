@@ -17,7 +17,7 @@
 **示例 16-6**：创建一个信道，并将其两端赋值给 `tx` 和 `rx`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::sync::mpsc;
 
 fn main() {
@@ -31,7 +31,7 @@ fn main() {
 
 让我们将发送端移动到一个新建线程中并发送一个字符串，这样新建线程就可以和主线程通讯了，如示例 16-7 所示。这类似于在河的上游扔下一只橡皮鸭或从一个线程向另一个线程发送聊天信息：
 
-**示例 16-7**：（文件名：src/main.rs）
+**示例 16-7**（文件名：src/main.rs）
 
 ```rust
 use std::sync::mpsc;
@@ -51,7 +51,7 @@ fn main() {
 
 在示例 16-8 中，我们在主线程中从信道的接收端获取值。这类似于在河的下游捞起橡皮鸭或接收聊天信息：
 
-**示例 16-8**：（文件名：src/main.rs）
+**示例 16-8**（文件名：src/main.rs）
 
 ```rust
 use std::sync::mpsc;
@@ -91,7 +91,7 @@ Got: hi
 **示例 16-9**：在我们已经发送到信道中后，尝试使用 `val` 引用（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::sync::mpsc;
 use std::thread;
 

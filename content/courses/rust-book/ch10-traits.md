@@ -266,7 +266,7 @@ fn returns_summarizable() -> impl Summary {
 不过这只适用于返回单一类型的情况。例如，这段代码的返回值类型指定为返回 `impl Summary`，但是返回了 `NewsArticle` 或 `SocialPost` 就行不通：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn returns_summarizable(switch: bool) -> impl Summary {
     if switch {
         NewsArticle {
@@ -293,7 +293,7 @@ fn returns_summarizable(switch: bool) -> impl Summary {
 }
 ```
 
-这里尝试返回 `NewsArticle` 或 `SocialPost` 是不被允许的，原因在于编译器中 `impl Trait` 语法的实现限制。第十八章的[“使用 trait object 来抽象出共享行为”][using-trait-objects-that-allow-for-values-of-different-types]部分会介绍如何编写这样一个函数。
+这里尝试返回 `NewsArticle` 或 `SocialPost` 是不被允许的，原因在于编译器中 `impl Trait` 语法的实现限制。第十八章的[“使用 trait object 来抽象出共享行为”](/courses/rust-book/learn/ch18-trait-objects)部分会介绍如何编写这样一个函数。
 
 ## 使用 trait 约束有条件地实现方法
 
@@ -343,6 +343,3 @@ let s = 3.to_string();
 Blanket implementation 会出现在 trait 文档的 “Implementers” 部分。
 
 Trait 和 trait 约束让我们能够使用泛型类型参数来减少重复，而且能够向编译器明确指定泛型类型需要拥有哪些行为。然后编译器可以利用 trait 约束信息检查代码中所用到的具体类型是否提供了正确的行为。在动态类型语言中，如果我们调用了一个未定义的方法，会在运行时出现错误。Rust 将这些错误移动到了编译时，甚至在代码能够运行之前就强迫我们修复问题。另外，我们也无需编写运行时检查行为的代码，因为在编译时就已经检查过了。这样既提升了性能又不必放弃泛型的灵活性。
-
-[using-trait-objects-that-allow-for-values-of-different-types]:
-ch18-02-trait-objects.html#使用-trait-object-来抽象出共享行为

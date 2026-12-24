@@ -102,7 +102,7 @@ Trying to call the `Drop` trait’s `drop` method manually by modifying the
 **Listing 15-15**: Attempting to call the `drop` method from the `Drop` trait manually to clean up early (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let c = CustomSmartPointer {
         data: String::from("some data"),

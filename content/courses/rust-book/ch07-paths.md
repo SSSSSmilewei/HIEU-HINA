@@ -20,7 +20,7 @@
 **示例 7-3**：使用绝对路径和相对路径来调用 `add_to_waitlist` 函数（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 mod front_of_house {
     mod hosting {
         fn add_to_waitlist() {}
@@ -94,7 +94,7 @@ Rust 选择以这种方式来实现模块系统功能，因此默认隐藏内部
 **示例 7-5**：使用 `pub` 关键字声明 `hosting` 模块使其可在 `eat_at_restaurant` 使用（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 mod front_of_house {
     pub mod hosting {
         fn add_to_waitlist() {}

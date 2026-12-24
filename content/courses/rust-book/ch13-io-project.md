@@ -62,7 +62,7 @@ fn main() {
 **示例 13-18**：将 `env::args` 的返回值传递给 `Config::build`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let config = Config::build(env::args()).unwrap_or_else(|err| {
         eprintln!("Problem parsing arguments: {err}");
@@ -79,7 +79,7 @@ fn main() {
 **示例 13-19**：以迭代器作为参数更新 `Config::build` 的签名（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 impl Config {
     fn build(
         mut args: impl Iterator<Item = String>,

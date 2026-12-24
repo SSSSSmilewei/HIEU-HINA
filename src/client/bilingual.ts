@@ -280,11 +280,50 @@ function codeSkeleton(s: string): string {
     .replace(/\s+/g, "");
 }
 
+/** 行数相同、不同的几行在中文版里都带汉字（字符串、标签文字被翻译了），并且至少三分之一的行原样相同：看中文版那份就够 */
+function onlyTextTranslated(en: string, zh: string): boolean {
+  const a = normCode(en).split("\n");
+  const b = normCode(zh).split("\n");
+  if (a.length !== b.length) return false;
+  let same = 0;
+  let total = 0;
+  for (let i = 1; i < a.length - 1; i++) {
+    const x = a[i]!.trim();
+    const y = b[i]!.trim();
+    if (!x && !y) continue;
+    total++;
+    if (x === y) same++;
+    else if (!/[\u3400-\u9fff]/.test(y)) return false;
+  }
+  return same > 0 && same * 3 >= total;
+}
+
+/** 四分之三以上的词相同（例如两版教材里提交说明的大小写、时态不同）：重复显示没有意义 */
+function mostlySameWords(en: string, zh: string): boolean {
+  const words = (s: string) => s.toLowerCase().match(/[a-z0-9_]+/g) ?? [];
+  const a = words(en);
+  const b = words(zh);
+  if (a.length < 6 || b.length < 6) return false;
+  const left = new Map<string, number>();
+  for (const w of a) left.set(w, (left.get(w) ?? 0) + 1);
+  let same = 0;
+  for (const w of b) {
+    const n = left.get(w) ?? 0;
+    if (n > 0) {
+      same++;
+      left.set(w, n - 1);
+    }
+  }
+  return same * 8 >= (a.length + b.length) * 3;
+}
+
 /** 两个块是否几乎相同（例如代码、独立公式、纯分割线），对照时只展示一次不重复 */
 function isSharedBlock(a: MdBlock, b: MdBlock): boolean {
   if (a.kind !== b.kind) return false;
   if (a.kind === "hr") return true;
   if (a.kind === "paragraph") {
+    // 两边一字不差的短行（文件名、命令）
+    if (normCode(a.text) === normCode(b.text)) return true;
     // 单独成段的配图：英文页用 img/en/ 下的同名图，对照时只留中文那张
     const pic = (t: string) => /^!\[[^\]]*\]\((\S+?)\)$/.exec(t.trim())?.[1].replace("/img/en/", "/img/");
     const url = pic(a.text);
@@ -301,7 +340,7 @@ function isSharedBlock(a: MdBlock, b: MdBlock): boolean {
   if (normCode(a.text) === normCode(b.text)) return true;
   if (a.kind === "math") return a.text.replace(/\s+/g, "") === b.text.replace(/\s+/g, "");
   const sk = codeSkeleton(a.text);
-  return sk.length >= 8 && sk === codeSkeleton(b.text);
+  return (sk.length >= 8 && sk === codeSkeleton(b.text)) || onlyTextTranslated(a.text, b.text) || mostlySameWords(a.text, b.text);
 }
 
 /** 对齐时用到的块特征，每块只算一次 */

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-drop-sender",
+  "type": "choice",
+  "origin": "review",
+  "title": "停止工作线程",
+  "prompt": "怎样让阻塞在 `recv()` 上的 worker 退出循环？",
+  "options": [
+   "丢弃发送端，使 `recv` 返回错误",
+   "直接结束线程对象",
+   "把接收端设为只读"
+  ],
+  "answer": 0,
+  "explain": "发送端关闭后 `recv` 返回 `Err`，worker 跳出循环，再逐个 `join`。"
+ }
+]

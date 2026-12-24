@@ -32,7 +32,7 @@ has an outer scope and an inner scope.
 **Listing 10-16**: An attempt to use a reference whose value has gone out of scope
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let r;
 
@@ -96,7 +96,7 @@ whether all borrows are valid. Listing 10-17 shows the same code as Listing
 **Listing 10-17**: Annotations of the lifetimes of `r` and `x`, named `'a` and `'b`, respectively
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let r;                // ---------+-- 'a
                           //          |
@@ -172,7 +172,7 @@ won’t compile.
 **Listing 10-20**: An implementation of the `longest` function that returns the longer of two string slices but does not yet compile (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn longest(x: &str, y: &str) -> &str {
     if x.len() > y.len() { x } else { y }
 }
@@ -338,7 +338,7 @@ not compile.
 **Listing 10-23**: Attempting to use `result` after `string2` has gone out of scope (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let string1 = String::from("long string is long");
     let result;
@@ -421,7 +421,7 @@ compile:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn longest<'a>(x: &str, y: &str) -> &'a str {
     let result = String::from("really long string");
     result.as_str()
@@ -702,7 +702,7 @@ suggesting the `'static` lifetime results from attempting to create a dangling
 reference or a mismatch of the available lifetimes. In such cases, the solution
 is to fix those problems, not to specify the `'static` lifetime.
 
-# Generic Type Parameters, Trait Bounds, and Lifetimes
+## Generic Type Parameters, Trait Bounds, and Lifetimes
 
 Let’s briefly look at the syntax of specifying generic type parameters, trait
 bounds, and lifetimes all in one function!
@@ -732,7 +732,7 @@ lifetimes are a type of generic, the declarations of the lifetime parameter
 `'a` and the generic type parameter `T` go in the same list inside the angle
 brackets after the function name.
 
-# Summary
+## Summary
 
 We covered a lot in this chapter! Now that you know about generic type
 parameters, traits and trait bounds, and generic lifetime parameters, you’re

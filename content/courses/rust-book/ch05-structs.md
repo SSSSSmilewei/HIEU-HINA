@@ -166,7 +166,7 @@ fn main() {
 > 
 >
 > ```rust
-> // 这段代码无法通过编译！
+> // 无法通过编译（does not compile）
 > struct User {
 >     active: bool,
 >     username: &str,

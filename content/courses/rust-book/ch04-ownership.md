@@ -77,6 +77,8 @@ let s = String::from("hello");
 
 这两个冒号 `::` 是运算符，允许将特定的 `from` 函数置于 `String` 类型的命名空间（namespace）下，而不需要使用类似 `string_from` 这样的名字。在第五章的 [“方法”](/courses/rust-book/learn/ch05-methods) 部分会更详细地讲解这个语法，而且在第七章的 [“路径用于引用模块树中的项”](/courses/rust-book/learn/ch07-paths) 中会讲到模块的命名空间。
 
+这种字符串**可以**修改：
+
 ```rust
     let mut s = String::from("hello");
 
@@ -164,7 +166,7 @@ Rust 采取了一个不同的策略：内存在拥有它的变量离开作用域
 为了确保内存安全，在 `let s2 = s1;` 之后，Rust 认为 `s1` 不再有效，因此 Rust 不需要在 `s1` 离开作用域后清理任何东西。看看在 `s2` 被创建之后尝试使用 `s1` 会发生什么；这段代码不能运行：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let s1 = String::from("hello");
     let s2 = s1;
 

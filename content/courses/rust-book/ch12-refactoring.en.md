@@ -292,7 +292,7 @@ well, which we’ll do in the next listing.
 **Listing 12-9**: Returning a `Result` from `Config::build` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 impl Config {
     fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {
@@ -525,7 +525,7 @@ the signature in more detail when we fill in the implementation.
 **Listing 12-13**: Defining the `search` function in *src/lib.rs* (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     unimplemented!();
 }

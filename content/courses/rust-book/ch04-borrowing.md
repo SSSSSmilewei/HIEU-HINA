@@ -58,7 +58,7 @@ fn calculate_length(s: &String) -> usize { // s 是 String 的引用
 **示例 4-6**：尝试修改借用的值（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let s = String::from("hello");
 
@@ -117,7 +117,7 @@ fn change(some_string: &mut String) {
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let mut s = String::from("hello");
 
     let r1 = &mut s;
@@ -171,7 +171,7 @@ error: could not compile `ownership` (bin "ownership") due to 1 previous error
 Rust 在同时使用可变与不可变引用时也强制采用类似的规则。这些代码会导致一个错误：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let mut s = String::from("hello");
 
     let r1 = &s; // 没问题
@@ -233,7 +233,7 @@ error: could not compile `ownership` (bin "ownership") due to 1 previous error
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn main() {
     let reference_to_nothing = dangle();
 }
@@ -283,7 +283,7 @@ for it to be borrowed from
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 fn dangle() -> &String { // dangle 返回一个字符串的引用
 
     let s = String::from("hello"); // s 是一个新字符串

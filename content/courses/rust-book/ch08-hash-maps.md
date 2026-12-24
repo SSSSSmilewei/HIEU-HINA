@@ -89,7 +89,7 @@ Blue: 10
 
 当 `insert` 调用将 `field_name` 和 `field_value` 移动到哈希 map 中后，将不能使用这两个绑定。
 
-如果我们把对值的引用插入哈希 map，这些值本身并不会被移动进哈希 map。引用所指向的值必须至少在哈希 map 有效的那段时间里一直有效。第十章的[“生命周期确保引用有效”][validating-references-with-lifetimes]部分会更详细地讨论这个问题。
+如果我们把对值的引用插入哈希 map，这些值本身并不会被移动进哈希 map。引用所指向的值必须至少在哈希 map 有效的那段时间里一直有效。第十章的[“生命周期确保引用有效”](/courses/rust-book/learn/ch10-lifetimes)部分会更详细地讨论这个问题。
 
 ## 更新哈希 map
 
@@ -171,7 +171,7 @@ Hash map 为这种场景提供了一个特殊的 API，叫做 `entry`，它接�
 
 [^siphash]: [https://en.wikipedia.org/wiki/SipHash](https://en.wikipedia.org/wiki/SipHash)
 
-# 总结
+## 总结
 
 vector、字符串和哈希 map 会在你的程序需要储存、访问和修改数据时帮助你。这里有一些你应该能够解决的练习问题：
 
@@ -182,6 +182,3 @@ vector、字符串和哈希 map 会在你的程序需要储存、访问和修改
 标准库 API 文档中描述的这些类型的方法将有助于你进行这些练习！
 
 我们已经开始接触可能会有失败操作的复杂程序了，这也意味着接下来是一个了解错误处理的绝佳时机！接下来我们将讨论这一部分！
-
-[validating-references-with-lifetimes]:
-ch10-03-lifetime-syntax.html#生命周期确保引用有效

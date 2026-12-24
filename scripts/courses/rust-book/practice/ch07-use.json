@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-as",
+  "type": "choice",
+  "origin": "review",
+  "title": "重名",
+  "prompt": "要在同一作用域引入 `std::fmt::Result` 和 `std::io::Result`，怎么避免重名？",
+  "options": [
+   "用 `as` 给其中一个起别名",
+   "两条 `use` 顺序写好就行",
+   "给其中一个加 `pub`"
+  ],
+  "answer": 0,
+  "explain": "例如 `use std::io::Result as IoResult;`，或者只引入父模块再写 `fmt::Result`。"
+ },
+ {
+  "id": "q-pub-use",
+  "type": "choice",
+  "origin": "review",
+  "title": "重导出",
+  "prompt": "`pub use` 的作用是什么？",
+  "options": [
+   "引入名称的同时，让外部代码也能通过这里访问它",
+   "让 `use` 在整个 crate 里都生效",
+   "把私有函数的实现复制一份"
+  ],
+  "answer": 0,
+  "explain": "这叫重导出，常用来给使用者提供更顺手的公开路径。"
+ }
+]

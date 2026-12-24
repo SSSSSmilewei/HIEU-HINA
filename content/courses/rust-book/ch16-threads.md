@@ -175,7 +175,7 @@ hi number 4 from the main thread!
 **示例 16-3**：尝试在另一个线程使用主线程创建的 vector（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::thread;
 
 fn main() {
@@ -226,7 +226,7 @@ Rust 会**推断**如何捕获 `v`，因为 `println!` 只需要 `v` 的引用�
 **示例 16-4**：一个具有闭包的线程，尝试使用一个在主线程中被回收的引用 `v`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use std::thread;
 
 fn main() {

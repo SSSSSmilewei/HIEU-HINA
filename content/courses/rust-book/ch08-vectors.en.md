@@ -128,7 +128,7 @@ technique, as shown in Listing 8-5.
 **Listing 8-5**: Attempting to access the element at index 100 in a vector containing five elements
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
     let v = vec![1, 2, 3, 4, 5];
 
     let does_not_exist = &v[100];
@@ -163,7 +163,7 @@ the function.
 **Listing 8-6**: Attempting to add an element to a vector while holding a reference to an item
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let mut v = vec![1, 2, 3, 4, 5];
 
     let first = &v[0];

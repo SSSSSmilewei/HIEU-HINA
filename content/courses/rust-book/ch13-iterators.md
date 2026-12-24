@@ -106,7 +106,7 @@ pub trait Iterator {
 **示例 13-14**：调用迭代器适配器 `map` 来创建一个新迭代器（文件名：src/main.rs）
 
 ```rust
-// 这段代码的运行结果不符合预期。
+// 结果不符合预期（not the desired behavior）
     let v1: Vec<i32> = vec![1, 2, 3];
 
     v1.iter().map(|x| x + 1);

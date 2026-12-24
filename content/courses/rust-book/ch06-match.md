@@ -148,7 +148,7 @@ fn value_in_cents(coin: Coin) -> u8 {
 `match` 还有另一方面需要讨论：这些分支必须覆盖了所有的可能性。考虑一下 `plus_one` 函数的这个版本，它有一个 bug 并不能编译：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     fn plus_one(x: Option<i32>) -> Option<i32> {
         match x {
             Some(i) => Some(i + 1),

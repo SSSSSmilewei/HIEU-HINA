@@ -171,7 +171,7 @@ to another variable, as the following code tries to do; you’ll get an error:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let x = (let y = 6);
 }
@@ -324,7 +324,7 @@ an expression to a statement?
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let x = plus_one(5);
 

@@ -133,7 +133,7 @@ let add_one_v4 = |x|               x + 1  ;
 **示例 13-3**：尝试调用一个被推断为两个不同类型的闭包（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let example_closure = |x| x;
 
     let s = example_closure(String::from("hello"));
@@ -349,7 +349,7 @@ $ cargo run
 **示例 13-8**：尝试在 `sort_by_key` 上使用一个 `FnOnce` 闭包（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 #[derive(Debug)]
 struct Rectangle {
     width: u32,

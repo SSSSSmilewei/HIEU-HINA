@@ -14,7 +14,7 @@ Rust 异步编程的关键元素是 *futures* 和 Rust 的 `async` 与 `await` �
 
 这些内容可能仍然有些抽象，所以我们来写第一个异步程序：一个小型网页抓取器。我们会从命令行传入两个 URL，并发地抓取它们，然后返回那个最先完成的结果。这个例子会带来不少新语法，不过不用担心，我们会一路把需要知道的内容都解释清楚。
 
-# 第一个异步程序
+## 第一个异步程序
 
 为了让本章专注于学习 async，而不是在生态系统的各种组件之间来回切换，我们准备了一个 `trpl` crate（`trpl` 是 “The Rust Programming Language” 的缩写）。它重新导出了本章需要的所有类型、trait 和函数，主要来自 [`futures`](https://crates.io/crates/futures) 和 [`tokio`](https://tokio.rs) crate。`futures` crate 是 Rust 异步代码实验的官方阵地，`Future` trait 最初就是在那里设计出来的。Tokio 则是目前 Rust 中使用最广泛的异步运行时（async runtime），尤其常见于 Web 应用。生态中也还有其他很优秀的运行时，而且它们可能更适合你的实际用途。我们在 `trpl` 的底层使用 `tokio`，是因为它经过了充分测试，也足够常用。
 
@@ -101,7 +101,7 @@ fn page_title(url: &str) -> impl Future<Output = Option<String>> {
 **示例 17-3**：在 `main` 中通过一个用户提供的参数调用 `page_title` 函数（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let url = &args[1];

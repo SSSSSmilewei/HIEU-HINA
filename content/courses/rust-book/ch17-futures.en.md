@@ -41,7 +41,7 @@ them concurrently, and return the result of whichever one finishes first. This
 example will have a fair bit of new syntax, but don’t worry—we’ll explain
 everything you need to know as we go.
 
-# Our First Async Program
+## Our First Async Program
 
 To keep the focus of this chapter on learning async rather than juggling parts
 of the ecosystem, we’ve created the `trpl` crate (`trpl` is short for “The Rust
@@ -204,7 +204,7 @@ Unfortunately, this code doesn’t compile yet.
 **Listing 17-3**: Calling the `page_title` function from `main` with a user-supplied argument (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let url = &args[1];

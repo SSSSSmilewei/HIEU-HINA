@@ -269,7 +269,7 @@ thread. However, this won’t work yet, as you’ll see in a moment.
 **Listing 16-3**: Attempting to use a vector created by the main thread in another thread (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::thread;
 
 fn main() {
@@ -327,7 +327,7 @@ that won’t be valid.
 **Listing 16-4**: A thread with a closure that attempts to capture a reference to `v` from a main thread that drops `v` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use std::thread;
 
 fn main() {

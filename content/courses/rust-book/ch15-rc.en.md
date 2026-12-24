@@ -53,7 +53,7 @@ won’t work, as shown in Listing 15-17.
 **Listing 15-17**: Demonstrating that we’re not allowed to have two lists using `Box<T>` that try to share ownership of a third list (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 enum List {
     Cons(i32, Box<List>),
     Nil,

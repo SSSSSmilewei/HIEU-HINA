@@ -289,10 +289,8 @@ for (const slug of targets) {
       if (structBad) {
         row.struct++;
         if (kz !== ke) add("WARN", "双语", `${p.id}：块类型序列不一致（中 ${zb.length} 块 / 英 ${eb.length} 块，对齐器靠比例兜底）`);
-        else {
-          const i = vz.findIndex((c, k) => c !== ve[k]);
-          add("WARN", "双语", `${p.id}：第 ${i + 1} 个代码/公式块两侧不逐字相同（对照模式会显示两遍），中「${short(vz[i] ?? "", 30)}」`);
-        }
+        const twice = rowsBi.filter((r) => r.kind === "pair" && /^ {0,3}(```|~~~)/.test(r.en) && /^ {0,3}(```|~~~)/.test(r.zh));
+        if (twice.length) add("WARN", "双语", `${p.id}：${twice.length} 段代码中英不同，对照模式会各显示一遍，首个「${short((twice[0] as { zh: string }).zh, 30)}」`);
       }
       // 页首声明引用块可以带「海纳协会」这类中文专名，不算残留
       const cjkProse = eb.filter((b, k) => b.kind !== "code" && b.kind !== "math" && !(k < 3 && b.kind === "quote") && !isComment(b.text) && CJK.test(b.text));

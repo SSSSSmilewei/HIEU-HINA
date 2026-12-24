@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-dyn",
+  "type": "choice",
+  "origin": "review",
+  "title": "异构集合",
+  "prompt": "想在一个 `Vec` 里同时放按钮和下拉框（都实现 `Draw`），元素类型写什么？",
+  "options": [
+   "`Box<dyn Draw>`",
+   "`Draw`",
+   "泛型 `T: Draw`"
+  ],
+  "answer": 0,
+  "explain": "泛型的 `Vec<T>` 只能放同一种具体类型；trait 本身大小不定，要放在指针后面。"
+ },
+ {
+  "id": "q-dispatch",
+  "type": "choice",
+  "origin": "review",
+  "title": "动态分发",
+  "prompt": "通过 trait 对象调用方法和通过泛型调用相比，有什么代价？",
+  "options": [
+   "运行时查找方法，通常无法内联",
+   "编译产物为每种类型复制一份代码",
+   "每次调用都复制整个对象"
+  ],
+  "answer": 0,
+  "explain": "这叫动态分发；换来的是运行时可以混放多种类型。"
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-super",
+  "type": "text",
+  "origin": "review",
+  "title": "相对路径",
+  "prompt": "在子模块里，想从父模块开始写路径，用哪个关键字？",
+  "answer": [
+   "super"
+  ],
+  "explain": "`super::` 类似文件系统里的 `..`。"
+ },
+ {
+  "id": "q-pub-struct",
+  "type": "choice",
+  "origin": "review",
+  "title": "结构体字段",
+  "prompt": "`pub struct Breakfast { pub toast: String, fruit: String }`，模块外能直接访问什么？",
+  "options": [
+   "只能访问 `toast`",
+   "两个字段都能访问",
+   "两个字段都不能访问"
+  ],
+  "answer": 0,
+  "explain": "结构体公开后，字段仍逐个决定公开与否；公开枚举的变体则全部公开。"
+ },
+ {
+  "id": "q-abs",
+  "type": "choice",
+  "origin": "review",
+  "title": "绝对路径",
+  "prompt": "绝对路径在当前 crate 内以什么开头？",
+  "options": [
+   "`crate::`",
+   "`self::`",
+   "`/`"
+  ],
+  "answer": 0,
+  "explain": "绝对路径从 crate 根开始，写 `crate::`。"
+ }
+]

@@ -21,7 +21,7 @@ _src/front_of_house.rs_ file in Listing 7-22.
 **Listing 7-21**: Declaring the `front_of_house` module whose body will be in *src/front_of_house.rs* (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 mod front_of_house;
 
 pub use crate::front_of_house::hosting;
@@ -117,7 +117,7 @@ are compiled as part of the crate. The `mod` keyword declares modules, and Rust
 looks in a file with the same name as the module for the code that goes into
 that module.
 
-# Summary
+## Summary
 
 Rust lets you split a package into multiple crates and a crate into modules so
 that you can refer to items defined in one module from another module. You can

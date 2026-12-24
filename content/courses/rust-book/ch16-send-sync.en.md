@@ -64,7 +64,7 @@ information is that building new concurrent types not made up of `Send` and
 Rustonomicon”](https://doc.rust-lang.org/nomicon/index.html) has more information about these guarantees and how to
 uphold them.
 
-# Summary
+## Summary
 
 This isn’t the last you’ll see of concurrency in this book: The next chapter
 focuses on async programming, and the project in Chapter 21 will use the

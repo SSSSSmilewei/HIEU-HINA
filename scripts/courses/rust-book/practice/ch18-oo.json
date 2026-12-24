@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-encap",
+  "type": "choice",
+  "origin": "review",
+  "title": "封装",
+  "prompt": "Rust 靠什么做到封装实现细节？",
+  "options": [
+   "项默认私有，用 `pub` 公开需要的部分",
+   "类的继承",
+   "在运行时检查每一次访问是否有权限"
+  ],
+  "answer": 0,
+  "explain": "结构体字段可以保持私有，只通过公开方法访问。"
+ },
+ {
+  "id": "q-inherit",
+  "type": "choice",
+  "origin": "review",
+  "title": "继承",
+  "prompt": "Rust 有结构体继承吗？",
+  "options": [
+   "没有；代码复用靠 trait 默认实现等方式",
+   "有，用 `extends`",
+   "有，但只能继承一层"
+  ],
+  "answer": 0,
+  "explain": "多态则用泛型加 trait 约束，或 trait 对象。"
+ }
+]

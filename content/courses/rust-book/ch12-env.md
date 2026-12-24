@@ -11,7 +11,7 @@
 **示例 12-20**：为准备添加的大小写不敏感函数新增失败测试（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -111,7 +111,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 文件名：src/main.rs
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 pub struct Config {
     pub query: String,
     pub file_path: String,
@@ -124,7 +124,7 @@ pub struct Config {
 **示例 12-22**：根据 `config.ignore_case` 的值调用 `search` 或 `search_case_insensitive`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 use minigrep::{search, search_case_insensitive};
 
 // --snip--

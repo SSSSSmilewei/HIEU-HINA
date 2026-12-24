@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-yield",
+  "type": "choice",
+  "origin": "review",
+  "title": "让出控制权",
+  "prompt": "一段异步代码长时间计算且没有任何 `.await`，会怎样？",
+  "options": [
+   "同一运行时上的其他 future 得不到执行",
+   "运行时会强行打断它",
+   "运行时发现后会把它自动分配到新线程上"
+  ],
+  "answer": 0,
+  "explain": "Rust 的异步是协作式的，只有在 await 点才可能切换。"
+ },
+ {
+  "id": "q-join",
+  "type": "choice",
+  "origin": "review",
+  "title": "同时等待",
+  "prompt": "想让两个 future 并发执行并都等到结果，用什么？",
+  "options": [
+   "`trpl::join`",
+   "依次写两个 `.await`",
+   "`thread::sleep`"
+  ],
+  "answer": 0,
+  "explain": "依次 `.await` 是先做完一个再开始下一个。"
+ }
+]

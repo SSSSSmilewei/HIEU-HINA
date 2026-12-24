@@ -29,7 +29,7 @@ pub fn eat_at_restaurant() {
 **示例 7-12**：`use` 语句只适用于其所在的作用域（文件名：src/lib.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {}

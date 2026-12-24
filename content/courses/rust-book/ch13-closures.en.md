@@ -222,7 +222,7 @@ which we’ve done here with `String` the first time. If we then try to call
 **Listing 13-3**: Attempting to call a closure whose types are inferred with two different types (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
     let example_closure = |x| x;
 
     let s = example_closure(String::from("hello"));
@@ -531,7 +531,7 @@ compiler won’t let us use this closure with `sort_by_key`.
 **Listing 13-8**: Attempting to use an `FnOnce` closure with `sort_by_key` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 #[derive(Debug)]
 struct Rectangle {
     width: u32,

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-crate-root",
+  "type": "choice",
+  "origin": "review",
+  "title": "crate 根",
+  "prompt": "一个包里同时有 `src/main.rs` 和 `src/lib.rs`，它有几个 crate？",
+  "options": [
+   "两个：一个二进制 crate 和一个库 crate",
+   "一个，`lib.rs` 会并进 `main.rs`",
+   "编译报错，只能二选一"
+  ],
+  "answer": 0,
+  "explain": "`src/main.rs` 和 `src/lib.rs` 分别是二进制和库的 crate 根。"
+ },
+ {
+  "id": "q-pkg-rule",
+  "type": "choice",
+  "origin": "review",
+  "title": "包的规则",
+  "prompt": "一个包（package）最多可以包含几个库 crate？",
+  "options": [
+   "一个",
+   "任意多个",
+   "零个，库必须单独成仓库"
+  ],
+  "answer": 0,
+  "explain": "包可以有多个二进制 crate，但库 crate 最多一个。"
+ }
+]

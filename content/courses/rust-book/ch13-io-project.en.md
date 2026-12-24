@@ -82,7 +82,7 @@ won’t compile until we update `Config::build` as well.
 **Listing 13-18**: Passing the return value of `env::args` to `Config::build` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let config = Config::build(env::args()).unwrap_or_else(|err| {
         eprintln!("Problem parsing arguments: {err}");
@@ -104,7 +104,7 @@ compile, because we need to update the function body.
 **Listing 13-19**: Updating the signature of `Config::build` to expect an iterator (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 impl Config {
     fn build(
         mut args: impl Iterator<Item = String>,

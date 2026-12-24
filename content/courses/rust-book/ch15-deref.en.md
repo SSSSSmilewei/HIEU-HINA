@@ -141,7 +141,7 @@ dereference `MyBox`.
 **Listing 15-9**: Attempting to use `MyBox<T>` in the same way we used references and `Box<T>` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn main() {
     let x = 5;
     let y = MyBox::new(x);

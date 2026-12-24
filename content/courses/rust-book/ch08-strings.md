@@ -161,7 +161,7 @@ fn add(self, s: &str) -> String {
 **示例 8-19**：尝试对字符串使用索引语法
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
     let s1 = String::from("hi");
     let h = s1[0];
 ```
@@ -212,7 +212,7 @@ error: could not compile `collections` (bin "collections") due to 1 previous err
 如果有人问及该字符串的长度，你可能会回答 12。然而，Rust 的回答是 24：这是使用 UTF-8 编码 “Здравствуйте” 所需要的字节数，这是因为在这个字符串中每个 Unicode 标量值需要两个字节存储。因此一个字符串字节值的索引并不总是对应一个有效的 Unicode 标量值。作为演示，考虑如下无效的 Rust 代码：
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 let hello = "Здравствуйте";
 let answer = &hello[0];
 ```

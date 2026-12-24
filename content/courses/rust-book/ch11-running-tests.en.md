@@ -64,7 +64,7 @@ parameter and returns 10, as well as a test that passes and a test that fails.
 **Listing 11-10**: Tests for a function that calls `println!` (Filename: src/lib.rs)
 
 ```rust
-// This code panics!
+// 运行时会 panic（this code panics）
 fn prints_and_returns_10(a: i32) -> i32 {
     println!("I got the value {a}");
     10

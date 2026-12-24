@@ -74,7 +74,7 @@ cons list 并不是一个 Rust 中常见的类型。大部分在 Rust 中需要�
 **示例 15-2**：第一次尝试定义一个代表 `i32` 值的 cons list 数据结构的枚举（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 enum List {
     Cons(i32, List),
     Nil,
@@ -88,7 +88,7 @@ enum List {
 **示例 15-3**：使用 `List` 枚举储存列表 `1, 2, 3`（文件名：src/main.rs）
 
 ```rust
-// 这段代码无法通过编译！
+// 无法通过编译（does not compile）
 // --snip--
 
 use crate::List::{Cons, Nil};

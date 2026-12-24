@@ -29,7 +29,7 @@ $ cargo test -- --test-threads=1
 **示例 11-10**：一个调用了 `println!` 的函数的测试（文件名：src/lib.rs）
 
 ```rust
-// 这段代码会 panic！
+// 运行时会 panic（this code panics）
 fn prints_and_returns_10(a: i32) -> i32 {
     println!("I got the value {a}");
     10

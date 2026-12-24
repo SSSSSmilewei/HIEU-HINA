@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-bound-needed",
+  "type": "choice",
+  "origin": "review",
+  "title": "缺少约束",
+  "prompt": "下面的函数能编译吗？\n\n```rust\nfn bigger<T>(a: T, b: T) -> T {\n    if a > b { a } else { b }\n}\n\nfn main() {\n    println!(\"{}\", bigger(1, 2));\n}\n```",
+  "options": [
+   "不能：`T` 不一定支持用 `>` 比较",
+   "能，所有类型都能比较",
+   "能，但调用时只允许传入整数类型的值"
+  ],
+  "answer": 0,
+  "explain": "泛型函数体要对所有可能的 `T` 成立，需要加约束 `T: PartialOrd`。"
+ },
+ {
+  "id": "q-point",
+  "type": "choice",
+  "origin": "review",
+  "title": "同一个类型参数",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nstruct Point<T> {\n    x: T,\n    y: T,\n}\n\nfn main() {\n    let p = Point { x: 5, y: 4.0 };\n    println!(\"{} {}\", p.x, p.y);\n}\n```",
+  "options": [
+   "不能：`x` 和 `y` 必须是同一类型",
+   "能，`y` 自动转成整数",
+   "能，同一个 `T` 在两个字段上可以代表两种类型"
+  ],
+  "answer": 0,
+  "explain": "`Point<T>` 只有一个类型参数。要两种类型得写成 `Point<T, U>`。"
+ },
+ {
+  "id": "q-mono",
+  "type": "choice",
+  "origin": "review",
+  "title": "性能",
+  "prompt": "使用泛型会让运行时变慢吗？",
+  "options": [
+   "不会：编译时为用到的具体类型生成专门代码",
+   "会：每次调用泛型函数都要在运行时判断具体类型",
+   "会：泛型值都放在堆上"
+  ],
+  "answer": 0,
+  "explain": "这叫单态化（monomorphization）。代价在编译时间和产物大小上。"
+ }
+]

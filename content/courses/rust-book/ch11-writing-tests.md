@@ -141,7 +141,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 **示例 11-3**：增加第二个因调用了 `panic!` 而失败的测试（文件名：src/lib.rs）
 
 ```rust
-// 这段代码会 panic！
+// 运行时会 panic（this code panics）
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
@@ -193,7 +193,7 @@ test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 error: test failed, to rerun pass `--lib`
 ```
 
-`test tests::another` 这一行是 `FAILED` 而不是 `ok` 了。在单独测试结果和摘要之间多了两个新的部分：第一个部分显示了测试失败的详细原因。在这个例子中，详细信息表明 `tests::another` 在 *src/lib.rs* 的第 17 行以 `Make this test fail` 消息触发 panic，因此测试失败。下一部分列出了所有失败的测试，这在有很多测试和很多失败测试的详细输出时很有帮助。我们可以通过使用失败测试的名称来只运行这个测试，以便调试；下一部分 [“控制测试如何运行”][controlling-how-tests-are-run] 会讲到更多运行测试的方法。
+`test tests::another` 这一行是 `FAILED` 而不是 `ok` 了。在单独测试结果和摘要之间多了两个新的部分：第一个部分显示了测试失败的详细原因。在这个例子中，详细信息表明 `tests::another` 在 *src/lib.rs* 的第 17 行以 `Make this test fail` 消息触发 panic，因此测试失败。下一部分列出了所有失败的测试，这在有很多测试和很多失败测试的详细输出时很有帮助。我们可以通过使用失败测试的名称来只运行这个测试，以便调试；下一部分 [“控制测试如何运行”](/courses/rust-book/learn/ch11-running-tests) 会讲到更多运行测试的方法。
 
 最后是摘要行：总体上讲，测试结果是 `FAILED`。有一个测试通过和一个测试失败。
 
@@ -306,7 +306,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 两个测试通过了！现在让我们看看如果引入一个 bug 的话测试结果会发生什么。将 `can_hold` 方法中比较宽度时本应使用大于号的地方改成小于号：
 
 ```rust
-// 这段代码的运行结果不符合预期。
+// 结果不符合预期（not the desired behavior）
 // --snip--
 impl Rectangle {
     fn can_hold(&self, other: &Rectangle) -> bool {
@@ -395,7 +395,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 在代码中引入一个 bug 来看看使用 `assert_eq!` 的测试失败是什么样的。修改 `add_two` 函数的实现使其加 `3`：
 
 ```rust
-// 这段代码的运行结果不符合预期。
+// 结果不符合预期（not the desired behavior）
 pub fn add_two(a: u64) -> u64 {
     a + 3
 }
@@ -440,7 +440,7 @@ error: test failed, to rerun pass `--lib`
 
 ## 自定义失败信息
 
-你也可以向 `assert!`、`assert_eq!` 和 `assert_ne!` 宏传递一个可选的失败信息参数，可以在测试失败时将自定义失败信息一同打印出来。任何在 `assert!` 的一个必需参数和 `assert_eq!` 和 `assert_ne!` 的两个必需参数之后指定的参数都会传递给 `format!` 宏（在第八章的 [“使用 `+` 运算符或 `format!` 宏拼接字符串”][concatenation-with-the--operator-or-the-format-macro] 部分讨论过），所以可以传递一个包含 `{}` 占位符的格式字符串和需要放入占位符的值。自定义信息有助于记录断言的意义；当测试失败时就能更好的理解代码出了什么问题。
+你也可以向 `assert!`、`assert_eq!` 和 `assert_ne!` 宏传递一个可选的失败信息参数，可以在测试失败时将自定义失败信息一同打印出来。任何在 `assert!` 的一个必需参数和 `assert_eq!` 和 `assert_ne!` 的两个必需参数之后指定的参数都会传递给 `format!` 宏（在第八章的 [“使用 `+` 运算符或 `format!` 宏拼接字符串”](/courses/rust-book/learn/ch08-strings) 部分讨论过），所以可以传递一个包含 `{}` 占位符的格式字符串和需要放入占位符的值。自定义信息有助于记录断言的意义；当测试失败时就能更好的理解代码出了什么问题。
 
 例如，比如说有一个根据人名进行问候的函数，而我们希望测试将传递给函数的人名显示在输出中：
 
@@ -468,7 +468,7 @@ mod tests {
 让我们通过将 `greeting` 改为不包含 `name` 在代码中引入一个 bug 来测试失败时是怎样的：
 
 ```rust
-// 这段代码的运行结果不符合预期。
+// 结果不符合预期（not the desired behavior）
 pub fn greeting(name: &str) -> String {
     String::from("Hello!")
 }
@@ -603,7 +603,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 看起来不错！现在在代码中引入 bug，移除 `new` 函数在值大于 100 时会 panic 的条件：
 
 ```rust
-// 这段代码的运行结果不符合预期。
+// 结果不符合预期（not the desired behavior）
 // --snip--
 impl Guess {
     pub fn new(value: i32) -> Guess {
@@ -682,7 +682,7 @@ mod tests {
 为了观察带有 `expected` 信息的 `should_panic` 测试失败时会发生什么，让我们再次引入一个 bug，将 `if value < 1` 和 `else if value > 100` 的代码块对换：
 
 ```rust
-// 这段代码的运行结果不符合预期。
+// 结果不符合预期（not the desired behavior）
         if value < 1 {
             panic!(
                 "Guess value must be less than or equal to 100, got {value}."
@@ -755,9 +755,3 @@ mod tests {
 不能对这些使用 `Result<T, E>` 的测试使用 `#[should_panic]` 注解。为了断言一个操作返回 `Err` 成员，**不要**对 `Result<T, E>` 值使用问号表达式（`?`）。而是使用 `assert!(value.is_err())`。
 
 现在你知道了几种编写测试的方法，让我们看看运行测试时会发生什么，以及可以用于 `cargo test` 的不同选项。
-
-[concatenation-with-the--operator-or-the-format-macro]:
-ch08-02-strings.html#使用--运算符或-format-宏拼接字符串
-
-[controlling-how-tests-are-run]:
-ch11-02-running-tests.html#控制测试如何运行

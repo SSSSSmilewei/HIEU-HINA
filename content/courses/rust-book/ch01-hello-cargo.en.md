@@ -236,7 +236,7 @@ $ cargo build
 
 For more information about Cargo, check out [its documentation](https://doc.rust-lang.org/cargo/).
 
-# Summary
+## Summary
 
 You’re already off to a great start on your Rust journey! In this chapter, you
 learned how to:

@@ -397,7 +397,7 @@ example, this code that returns either a `NewsArticle` or a `SocialPost` with
 the return type specified as `impl Summary` wouldn’t work:
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 fn returns_summarizable(switch: bool) -> impl Summary {
     if switch {
         NewsArticle {

@@ -21,7 +21,7 @@ between the two tests, as shown in Listing 12-20.
 **Listing 12-20**: Adding a new failing test for the case-insensitive function we’re about to add (Filename: src/lib.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -155,7 +155,7 @@ anywhere yet:
 Filename: src/main.rs
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 pub struct Config {
     pub query: String,
     pub file_path: String,
@@ -171,7 +171,7 @@ function, as shown in Listing 12-22. This still won’t compile yet.
 **Listing 12-22**: Calling either `search` or `search_case_insensitive` based on the value in `config.ignore_case` (Filename: src/main.rs)
 
 ```rust
-// This code does not compile!
+// 无法通过编译（does not compile）
 use minigrep::{search, search_case_insensitive};
 
 // --snip--
