@@ -1,0 +1,58 @@
+[
+ {
+  "id": "q-warmup",
+  "type": "text",
+  "origin": "review",
+  "title": "预热阶段的学习率",
+  "prompt": "按本页 `get_lr`：目标学习率 0.0002，`warmup_iters = 1000`。第 250 步的学习率是多少？（只填小数）",
+  "answer": [
+   "0.00005",
+   "5e-05",
+   "5e-5",
+   "0.000050"
+  ],
+  "explain": "预热阶段学习率线性增长：0.0002 × 250 / 1000 = 0.00005。"
+ },
+ {
+  "id": "q-minlr",
+  "type": "choice",
+  "origin": "review",
+  "title": "超过总步数之后",
+  "prompt": "按本页 `get_lr`，当步数超过总迭代步数时，学习率是多少？",
+  "options": [
+   "目标学习率的十分之一，并保持不变",
+   "0，训练随即停止更新",
+   "回到目标学习率重新开始预热",
+   "继续按余弦函数上升"
+  ],
+  "answer": 0,
+  "explain": "`min_lr = learning_rate / 10`，超出后直接返回它。"
+ },
+ {
+  "id": "q-masked",
+  "type": "text",
+  "origin": "review",
+  "title": "按掩码求平均",
+  "prompt": "4 个位置的损失是 `[2.0, 4.0, 6.0, 8.0]`，`loss_mask` 是 `[1, 1, 0, 0]`。`masked_loss` 返回多少？（只填数字）",
+  "answer": [
+   "3",
+   "3.0"
+  ],
+  "explain": "只累加掩码为 1 的损失 2 + 4 = 6，再除以有效 token 数 2，得 3。直接对 4 个位置求平均会得到 5。"
+ },
+ {
+  "id": "q-scaler",
+  "type": "choice",
+  "origin": "review",
+  "title": "什么时候要 GradScaler",
+  "prompt": "按本页说明，什么情况下需要启用 `GradScaler`？",
+  "options": [
+   "用 `float16` 训练时，避免过小的梯度下溢为 0",
+   "用 `bfloat16` 训练时，因为它的指数位比 `float32` 少",
+   "只要使用多张 GPU 就必须启用",
+   "推理生成文本时"
+  ],
+  "answer": 0,
+  "explain": "`bfloat16` 的指数位宽与 `float32` 相同，一般不需要缩放。"
+ }
+]

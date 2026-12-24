@@ -2618,6 +2618,10 @@ a.unit-title:hover {
 .prose .math-block {
   margin: 0 0 1em;
 }
+/* 其他地方的代码块（题面、对话框等）间距由外层定，正文里的按上面留一行 */
+:where(pre.code) {
+  margin: 0;
+}
 /* 独立公式：居中，太宽时横向滚动 */
 .prose .math-block {
   overflow-x: auto;
@@ -2626,6 +2630,26 @@ a.unit-title:hover {
 }
 .prose .katex {
   font-size: 1.1em;
+}
+/* 公式编号：KaTeX 的类名也叫 .tag，去掉站内标签的底色；编号排在公式后面，公式太宽时一起横向滚动，不压住公式 */
+.katex-display .katex .katex-html > .tag {
+  position: static;
+  display: inline-block;
+  margin-left: auto;
+  padding: 0 0 0 1.5em;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.katex-display .katex-html:has(> .tag) {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  min-width: 100%;
+}
+.katex-display .katex-html:has(> .tag) > .base:first-child {
+  margin-left: auto;
 }
 .prose ul,
 .prose ol {
@@ -2693,7 +2717,6 @@ a.unit-title:hover {
 .prose pre,
 pre.code {
   position: relative;
-  margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
   border: 1px solid var(--line);

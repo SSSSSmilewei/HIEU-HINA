@@ -1,0 +1,59 @@
+[
+ {
+  "id": "q-rob",
+  "type": "choice",
+  "origin": "review",
+  "title": "RoBERTa 改了什么",
+  "prompt": "下列哪一项是 RoBERTa 相对 BERT 的改动？",
+  "options": [
+   "去掉 NSP 任务，并把遮蔽放到训练时动态进行",
+   "让 24 个 Encoder 层共享同一套参数",
+   "把 Embedding 矩阵分解成两个小矩阵",
+   "改用只看上文的因果语言模型任务"
+  ],
+  "answer": 0,
+  "explain": "共享参数和分解 Embedding 是 ALBERT 的做法。"
+ },
+ {
+  "id": "q-albert",
+  "type": "text",
+  "origin": "review",
+  "title": "分解后省多少参数",
+  "prompt": "词表 $V=30000$，隐藏层 $H=1024$。ALBERT 把 Embedding 分解为 $V\\times E$ 和 $E\\times H$，取 $E=128$。分解后这部分参数一共是多少个？（只填数字）",
+  "answer": [
+   "3971072",
+   "3,971,072"
+  ],
+  "explain": "30000×128 + 128×1024 = 3840000 + 131072 = 3971072，约为原来 30000×1024 = 30720000 的八分之一。"
+ },
+ {
+  "id": "q-share",
+  "type": "choice",
+  "origin": "review",
+  "title": "共享参数能提速吗",
+  "prompt": "ALBERT 让各 Encoder 层共享参数后，哪一项说法正确？",
+  "options": [
+   "参数量大幅减少，但仍要做 24 次层计算，速度并没有变快",
+   "参数量和前向计算量都同步降到原来的二十四分之一，训练速度大幅提高",
+   "参数量不变，只是推理时少算 23 层",
+   "层数实际变成 1，所以无法加宽隐藏层"
+  ],
+  "answer": 0,
+  "explain": "参数少不等于计算少，这是 ALBERT 没能取代 BERT 的重要原因。"
+ },
+ {
+  "id": "q-sop",
+  "type": "choice",
+  "origin": "review",
+  "title": "SOP 的负样本",
+  "prompt": "SOP 任务怎样构造负样本？",
+  "options": [
+   "把原本相连的两个句子调换顺序",
+   "从两篇无关文档中各抽一句",
+   "随机删掉第二句中的几个词",
+   "把第二句整个换成 `<MASK>`"
+  ],
+  "answer": 0,
+  "explain": "SOP 要求模型分辨先后顺序，比 NSP 的「无关句对」难得多。"
+ }
+]

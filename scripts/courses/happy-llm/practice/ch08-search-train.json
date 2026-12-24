@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-reward",
+  "type": "text",
+  "origin": "review",
+  "title": "组内优势",
+  "prompt": "同一道题 4 条轨迹的奖励依次为 1、0、0、-0.1（最后一条格式无效）。第一条轨迹的 advantage 是多少？（保留三位小数）",
+  "answer": [
+   "0.775"
+  ],
+  "explain": "均值为 $(1+0+0-0.1)/4 = 0.225$，第一条为 $1-0.225=0.775$。"
+ },
+ {
+  "id": "q-obsmask",
+  "type": "choice",
+  "origin": "review",
+  "title": "observation 的处理",
+  "prompt": "搜索结果的 token 在训练数据里怎样处理？",
+  "options": [
+   "保留在上下文中，但 advantage 为 0，不要求模型去预测好它",
+   "从上下文中整段删除",
+   "与 Assistant token 使用相同的 advantage",
+   "单独用交叉熵训练模型复述搜索结果"
+  ],
+  "answer": 0,
+  "explain": "observation 是状态而非动作。"
+ },
+ {
+  "id": "q-micro",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么乘 n/N",
+  "prompt": "把一个 batch 拆成多个 micro-batch 时，代码把每批 advantage 乘以 $n_k/N$，目的是什么？",
+  "options": [
+   "使累计结果与整批一起取平均一致",
+   "让奖励高的轨迹占更大比重",
+   "减少需要采样的轨迹数",
+   "把 advantage 限制在截断区间内"
+  ],
+  "answer": 0,
+  "explain": "框架按每次 `forward_backward()` 内部取平均，需要按样本数重新加权。"
+ }
+]

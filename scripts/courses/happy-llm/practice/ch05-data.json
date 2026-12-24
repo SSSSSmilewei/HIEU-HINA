@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q-chunks",
+  "type": "text",
+  "origin": "review",
+  "title": "切成几块",
+  "prompt": "`split_text(text, chunk_size=512)` 处理一段 1300 个字符的文本，得到几块？（只填数字）",
+  "answer": [
+   "3"
+  ],
+  "explain": "512 + 512 + 276，最后一块不足 512 也保留。这里按字符数切分，不是按 token。"
+ },
+ {
+  "id": "q-sources",
+  "type": "choice",
+  "origin": "review",
+  "title": "两份数据各做什么",
+  "prompt": "本页下载的两份数据分别用于什么？",
+  "options": [
+   "序列猴子语料用于预训练，BelleGroup 对话数据用于 SFT",
+   "序列猴子语料用于 SFT 对话微调，BelleGroup 对话数据用于从零预训练",
+   "两份都只用于训练分词器",
+   "序列猴子用于评测，BelleGroup 用于测试"
+  ],
+  "answer": 0,
+  "explain": "预训练用大量通用文本，SFT 用对话形式的数据。"
+ }
+]

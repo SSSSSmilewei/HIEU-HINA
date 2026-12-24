@@ -1,0 +1,45 @@
+[
+ {
+  "id": "t-scale",
+  "type": "text",
+  "origin": "review",
+  "title": "动作缩放",
+  "prompt": "策略网络经 `tanh` 后输出 −0.5，环境要求推力范围是 [−4, 4]。按比例缩放后实际输出多少？",
+  "answer": [
+   "-2",
+   "−2",
+   "-2.0"
+  ],
+  "explain": "[−1, 1] 到 [−4, 4] 放大 4 倍，−0.5×4 = −2。"
+ },
+ {
+  "id": "q-ddpg",
+  "type": "choice",
+  "origin": "review",
+  "title": "DDPG 的组成",
+  "prompt": "DDPG 中共有几个神经网络？",
+  "options": [
+   "4 个",
+   "2 个",
+   "3 个",
+   "1 个"
+  ],
+  "answer": 0,
+  "explain": "Q 网络、策略网络，以及它们各自的目标网络。"
+ },
+ {
+  "id": "q-ddpg-explore",
+  "type": "choice",
+  "origin": "review",
+  "title": "DDPG 怎样探索",
+  "prompt": "DDPG 学到的是确定性策略，训练时怎样保证探索？",
+  "options": [
+   "在输出的动作上加噪声",
+   "改用 softmax 层后按概率采样",
+   "每一步从 Q 表格中随机取动作",
+   "在测试阶段逐渐加大噪声"
+  ],
+  "answer": 0,
+  "explain": "确定性策略对同一状态总给同一动作，需要在动作上加噪声；测试时不加。"
+ }
+]

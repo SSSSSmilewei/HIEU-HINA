@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q-abilities",
+  "type": "choice",
+  "origin": "review",
+  "title": "Agent 多了什么",
+  "prompt": "与只回应提示词的 LLM 相比，本页强调 Agent 增加了哪类能力？",
+  "options": [
+   "自主规划、记忆和使用工具",
+   "更大的词表和更长的训练时间",
+   "可以不依赖大语言模型运行",
+   "自动修改自己的模型权重"
+  ],
+  "answer": 0,
+  "explain": "Agent 以 LLM 为「大脑」，围绕目标分解步骤并调用外部工具。"
+ },
+ {
+  "id": "q-toolflow",
+  "type": "choice",
+  "origin": "review",
+  "title": "谁执行工具函数",
+  "prompt": "在 Tiny-Agent 中，模型决定调用 `count_letter_in_string` 后，接下来发生什么？",
+  "options": [
+   "Agent 程序执行该函数，把结果交回模型生成最终回复",
+   "模型在服务器内部直接运行这段 Python 代码",
+   "用户需要手动运行函数并输入结果",
+   "结果不经过模型，直接结束对话"
+  ],
+  "answer": 0,
+  "explain": "模型只给出要调用哪个函数和参数，执行发生在本地程序里。"
+ },
+ {
+  "id": "q-docstring",
+  "type": "choice",
+  "origin": "review",
+  "title": "docstring 的用处",
+  "prompt": "为什么工具函数要写清楚文档字符串？",
+  "options": [
+   "它会进入工具的 JSON Schema，模型据此判断何时调用、怎样传参",
+   "Python 解释器要求没有文档字符串的函数不能被其他程序当作工具调用",
+   "它决定函数的执行速度",
+   "它会被自动当作函数的返回值"
+  ],
+  "answer": 0,
+  "explain": "`function_to_json` 用 `inspect.getdoc(func)` 作为工具描述。"
+ },
+ {
+  "id": "q-react",
+  "type": "choice",
+  "origin": "review",
+  "title": "认出 ReAct",
+  "prompt": "「先分析当前情况，再调用工具，根据返回结果进行下一轮思考」描述的是哪种做法？",
+  "options": [
+   "ReAct",
+   "LoRA",
+   "BPE",
+   "ZeRO"
+  ],
+  "answer": 0,
+  "explain": "ReAct 即 Reason + Act，思考与行动交替。"
+ }
+]

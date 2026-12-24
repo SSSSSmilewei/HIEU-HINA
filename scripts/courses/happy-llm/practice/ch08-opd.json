@@ -1,0 +1,45 @@
+[
+ {
+  "id": "q-whose",
+  "type": "choice",
+  "origin": "review",
+  "title": "蒸馏谁生成的回答",
+  "prompt": "OPD 中，Teacher 打分的回答由谁生成？",
+  "options": [
+   "由当前的 Student 生成，Teacher 只在同一轨迹上给出概率",
+   "由 Teacher 在训练开始之前预先生成全部回答，并作为固定数据集保存下来",
+   "由人工标注员撰写",
+   "由判题器根据标准答案拼接"
+  ],
+  "answer": 0,
+  "explain": "这正是「on-policy」的含义：监督落在 Student 实际会到达的状态上。"
+ },
+ {
+  "id": "q-adv",
+  "type": "text",
+  "origin": "review",
+  "title": "算一个 token 的 advantage",
+  "prompt": "某 token 上 Student 旧 logprob 为 $-0.5$，Teacher logprob 为 $-2.0$，$\\beta = 2$。按 $d_t$ 和 $A_t=-\\beta d_t$，$A_t$ 是多少？（只填数字）",
+  "answer": [
+   "-3",
+   "-3.0",
+   "−3"
+  ],
+  "explain": "$d_t = -0.5 - (-2.0) = 1.5$，$A_t = -2 × 1.5 = -3$。Student 比 Teacher 更偏爱这个 token，应当压低它。"
+ },
+ {
+  "id": "q-template",
+  "type": "choice",
+  "origin": "review",
+  "title": "对话模板用几次",
+  "prompt": "Teacher 和 Student 的 chat template 不同时，本页建议怎样做？",
+  "options": [
+   "只用 Student 的分词器渲染一次，Teacher 直接评价同一组 token",
+   "Teacher 和 Student 各自套用自己的对话模板渲染提示，然后分别打分再相减",
+   "改用字符串长度对齐两份 token",
+   "去掉 Teacher，改用规则判题"
+  ],
+  "answer": 0,
+  "explain": "分别套模板会使两边看到的上下文不一致，概率差就失去意义。"
+ }
+]

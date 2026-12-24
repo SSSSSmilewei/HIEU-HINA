@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-temp",
+  "type": "choice",
+  "origin": "review",
+  "title": "温度调高会怎样",
+  "prompt": "其他条件不变，把 `temperature` 从 0.2 调到 1.5，生成结果通常会怎样？",
+  "options": [
+   "更随机多样，也更容易跑偏",
+   "更确定，几乎每次输出相同",
+   "长度固定增加到原来的几倍",
+   "模型参数随之改变，下次仍保持"
+  ],
+  "answer": 0,
+  "explain": "`logits / temperature`：温度越大分布越平。温度只影响采样，不改模型。"
+ },
+ {
+  "id": "q-topk",
+  "type": "choice",
+  "origin": "review",
+  "title": "top_k 做了什么",
+  "prompt": "`generate` 中设置 `top_k = 300` 的作用是什么？",
+  "options": [
+   "只保留分数最高的 300 个 token，再在其中按概率采样",
+   "一次生成 300 个 token",
+   "从 300 个模型中选最好的一个",
+   "把概率最高的前 300 个 token 全部接到序列后面"
+  ],
+  "answer": 0,
+  "explain": "其余位置的 logits 被置为负无穷，Softmax 后概率为 0。"
+ },
+ {
+  "id": "q-greedy",
+  "type": "choice",
+  "origin": "review",
+  "title": "temperature 等于 0",
+  "prompt": "按本页的 `generate` 实现，`temperature = 0.0` 时如何选下一个 token？",
+  "options": [
+   "直接取分数最高的那个 token",
+   "均匀随机挑一个 token",
+   "报除以零的错误",
+   "停止生成"
+  ],
+  "answer": 0,
+  "explain": "代码单独处理了 0：用 `topk(k=1)` 取最大值，不做除法。"
+ }
+]

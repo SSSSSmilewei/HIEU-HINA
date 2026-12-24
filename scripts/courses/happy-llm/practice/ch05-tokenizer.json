@@ -1,0 +1,70 @@
+[
+ {
+  "id": "q-oov",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪种分词怕生词",
+  "prompt": "遇到词表里没有的新词时，哪种分词器最束手无策？",
+  "options": [
+   "按词切分（Word-based）",
+   "按字符切分（Character-based）",
+   "BPE 子词切分",
+   "Unigram 子词切分"
+  ],
+  "answer": 0,
+  "explain": "按词切分遇到未登录词只能当作未知；字符和子词可以用更小的单位拼出来。"
+ },
+ {
+  "id": "q-charcost",
+  "type": "choice",
+  "origin": "review",
+  "title": "按字符切分的代价",
+  "prompt": "与按词切分相比，按字符切分的主要代价是什么？",
+  "options": [
+   "token 序列变得很长，计算量和训练时间增加",
+   "词表规模会变得极其庞大，嵌入矩阵占用的内存很容易超出单张显卡的容量",
+   "完全无法处理拼写错误",
+   "只能用于英文，不能处理中文"
+  ],
+  "answer": 0,
+  "explain": "字符词表很小，但同一段文本要用更多 token 表示。"
+ },
+ {
+  "id": "q-code-bpe",
+  "type": "code",
+  "origin": "review",
+  "title": "模拟 BPE 合并",
+  "prompt": "给定若干单词及出现次数，模拟 BPE 训练：开始时每个字母是一个符号；每一轮统计所有相邻符号对的加权出现次数，把次数最多的一对合并（次数相同时取字典序最小的一对，即先比第一个符号再比第二个）。\n\n输入：第一行两个整数 `n k`，接着 `n` 行「单词 次数」。做 `k` 轮合并，每轮输出一行 `a b 次数`（合并的两个符号和它的次数）。没有可合并的符号对时提前结束。\n\n样例输入：\n\n```text\n3 2\nlow 5\nlower 2\nnewest 6\n```\n\n样例输出：\n\n```text\nw e 8\nl o 7\n```",
+  "lang": "python",
+  "starter": "n, k = map(int, input().split())\nwords = []\nfor _ in range(n):\n    w, c = input().split()\n    words.append((list(w), int(c)))\n\nfor _ in range(k):\n    pairs = {}\n    for syms, c in words:\n        for a, b in zip(syms, syms[1:]):\n            pairs[(a, b)] = pairs.get((a, b), 0) + c\n    if not pairs:\n        break\n    a, b = max(pairs, key=pairs.get)\n    print(a, b, pairs[(a, b)])\n    # 这里还缺：把每个单词里的 a b 合并成一个符号；并处理次数相同的情况\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 2\nlow 5\nlower 2\nnewest 6\n",
+    "stdout": "w e 8\nl o 7\n"
+   },
+   {
+    "name": "平局取字典序",
+    "stdin": "2 3\nab 2\ncd 2\n",
+    "stdout": "a b 2\nc d 2\n"
+   },
+   {
+    "name": "重复字母",
+    "stdin": "1 3\naaaa 1\n",
+    "stdout": "a a 3\naa aa 1\n"
+   },
+   {
+    "name": "提前结束",
+    "stdin": "1 5\nhi 3\n",
+    "stdout": "h i 3\n"
+   },
+   {
+    "name": "合并后的长符号",
+    "stdin": "3 4\nlow 3\nlowest 4\nslow 2\n",
+    "stdout": "l o 9\nlo w 9\ne s 4\nes t 4\n"
+   }
+  ],
+  "hint": "用 `min(pairs, key=lambda p: (-pairs[p], p))` 处理平局；合并时从左到右扫描每个单词，匹配到 `a b` 就拼成 `a+b` 并跳过两个位置。",
+  "explain": "每合并一次都要重新统计，因为新符号会形成新的相邻对。`aaaa` 合并 `a a` 时从左到右得到 `aa aa`，不能重叠使用同一个字符。"
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-resume",
+  "type": "choice",
+  "origin": "review",
+  "title": "训练中断之后",
+  "prompt": "输出目录里已经有之前保存的 checkpoint，重新运行本页脚本会怎样？",
+  "options": [
+   "检测到最近的 checkpoint，从它那里恢复训练",
+   "发现输出路径里已经有文件，于是报错提示「路径非空」并直接退出",
+   "删除旧 checkpoint 后从头训练",
+   "随机选一个 checkpoint 做评测"
+  ],
+  "answer": 0,
+  "explain": "只有目录非空却找不到 checkpoint 时才报错。"
+ },
+ {
+  "id": "q-zero2",
+  "type": "choice",
+  "origin": "review",
+  "title": "用的是哪种分片",
+  "prompt": "本页脚本用 ZeRO-2 训练。按第四章的定义，ZeRO-2 分片的是什么？",
+  "options": [
+   "Adam 状态参数和梯度，模型参数每卡一份",
+   "只有 Adam 状态参数",
+   "模型参数、梯度和 Adam 状态参数",
+   "只分片训练数据，不分片任何状态"
+  ],
+  "answer": 0,
+  "explain": "ZeRO-1 只分 Adam 状态，ZeRO-3 连参数也分。"
+ },
+ {
+  "id": "q-initbranch",
+  "type": "choice",
+  "origin": "review",
+  "title": "什么都不给会怎样",
+  "prompt": "如果脚本里 `config_name` 和 `model_name_or_path` 都没有提供，会发生什么？",
+  "options": [
+   "记录错误日志并抛出 `ValueError`",
+   "自动从模型仓库下载一个默认的预训练模型，然后继续进行训练",
+   "用随机配置从零初始化",
+   "跳过训练直接保存空模型"
+  ],
+  "answer": 0,
+  "explain": "代码要求二者至少给一个：前者用于从零预训练，后者用于加载已有权重。"
+ }
+]

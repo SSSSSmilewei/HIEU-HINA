@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-branch",
+  "type": "choice",
+  "origin": "review",
+  "title": "同一根节点的分支",
+  "prompt": "Search-R1 一组轨迹的采样方式是什么？",
+  "options": [
+   "首轮对同一 prompt 一次采样 group_size 条，之后各分支单独续写",
+   "每一轮搜索都让全部分支共享同一个提示，只采样一次再复制给 group_size 条轨迹",
+   "先把一条轨迹跑完，再复制 group_size 份",
+   "每道题只采一条轨迹，与别的题比较"
+  ],
+  "answer": 0,
+  "explain": "首轮输入完全相同；执行搜索后各分支的 observation 不同，只能逐条继续。"
+ },
+ {
+  "id": "q-tokens",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么不重新编码",
+  "prompt": "续写下一轮时，Assistant 部分为什么要保留 sampler 返回的原始 token，而不是把文本重新编码？",
+  "options": [
+   "重新编码可能改变 token 边界，使旧 logprob 对不上",
+   "重新编码时分词器会自动把文本翻译成另一种语言，导致内容改变",
+   "原始 token 可以让搜索引擎返回更多结果",
+   "分词器只能调用一次"
+  ],
+  "answer": 0,
+  "explain": "模板和分词器可能清理空格或补结束符，训练时需要逐位置对齐。"
+ },
+ {
+  "id": "q-budget",
+  "type": "choice",
+  "origin": "review",
+  "title": "预算与评测",
+  "prompt": "比较两个模型时，为什么要固定 `max_search_calls` 等预算？",
+  "options": [
+   "更大的搜索预算本身就可能提高正确率",
+   "预算不同会改变模型的参数量",
+   "预算只影响日志格式",
+   "固定预算可以让搜索结果永不变化"
+  ],
+  "answer": 0,
+  "explain": "否则分不清提升来自模型还是来自更多的检索机会。"
+ }
+]

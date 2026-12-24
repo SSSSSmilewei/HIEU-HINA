@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-datumlen",
+  "type": "text",
+  "origin": "review",
+  "title": "Datum 有多长",
+  "prompt": "prompt 长度 $m=30$，completion 长度 $T=12$。`build_grpo_datum` 构造的 `input_tokens` 长度是多少？（只填数字）",
+  "answer": [
+   "41"
+  ],
+  "explain": "长度为 $m+T-1=41$：prompt 全部加上 completion 去掉最后一个 token。"
+ },
+ {
+  "id": "q-oldlp",
+  "type": "choice",
+  "origin": "review",
+  "title": "旧 logprob 从哪来",
+  "prompt": "训练时用的 `logprobs` 应当来自哪里？",
+  "options": [
+   "rollout 采样时策略给出的值",
+   "参数更新之后，用新的策略对同一条回答重新计算得到的值",
+   "判题器返回的奖励",
+   "固定填 1.0"
+  ],
+  "answer": 0,
+  "explain": "更新后重算得到的是新策略概率，不能代替旧策略概率。"
+ },
+ {
+  "id": "q-refresh",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么每步刷新采样器",
+  "prompt": "同步版每一步开始都从当前训练权重创建新的 sampler，原因是什么？",
+  "options": [
+   "on-policy 要求轨迹由最新策略生成",
+   "旧 sampler 只能使用一次，接口不允许复用",
+   "刷新后学习率会自动减半",
+   "为了更换分词器"
+  ],
+  "answer": 0,
+  "explain": "第 $k$ 步更新完，第 $k+1$ 步要用新权重重新采样。"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-fromcfg",
+  "type": "choice",
+  "origin": "review",
+  "title": "两种初始化的区别",
+  "prompt": "`AutoModelForCausalLM.from_config(config)` 和 `from_pretrained(path)` 的区别是什么？",
+  "options": [
+   "前者按结构配置从零初始化权重，后者加载训练好的权重",
+   "前者加载训练好的权重，后者只读取结构配置",
+   "两者完全等价，只是写法不同",
+   "前者只能用于分类任务，后者只能用于生成任务"
+  ],
+  "answer": 0,
+  "explain": "从零预训练用 `from_config`；在已有模型上继续训练用 `from_pretrained`。"
+ },
+ {
+  "id": "q-autocls",
+  "type": "choice",
+  "origin": "review",
+  "title": "换成分类任务",
+  "prompt": "同样用 Transformers，想做文本分类训练，应改用哪个类加载模型？",
+  "options": [
+   "`AutoModelForSequenceClassification`",
+   "`AutoModelForMultipleChoiceQuestionAnswering`",
+   "`AutoTokenizer`",
+   "`AutoConfig`"
+  ],
+  "answer": 0,
+  "explain": "CausalLM 用于逐 token 生成；分类任务需要带分类头的模型类。"
+ }
+]

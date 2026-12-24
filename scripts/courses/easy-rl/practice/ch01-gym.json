@@ -1,0 +1,28 @@
+[
+ {
+  "id": "t-step",
+  "type": "text",
+  "origin": "review",
+  "title": "env.step 返回值",
+  "prompt": "在本页使用的旧版 Gym 接口中，`env.step(action)` 返回四个值：`observation`、`____`、`done`、`info`。填写第二个。",
+  "answer": [
+   "reward"
+  ],
+  "explain": "依次是新的观测、本步奖励、回合是否结束以及调试信息。"
+ },
+ {
+  "id": "q-space",
+  "type": "choice",
+  "origin": "review",
+  "title": "查看动作空间",
+  "prompt": "`CartPole-v0` 的动作空间是离散的。下面哪一行代码能从中随机取一个合法动作？",
+  "options": [
+   "`env.action_space.sample()`",
+   "`env.observation_space.sample()`",
+   "`env.step(env.action_space)`",
+   "`env.reset(env.action_space.n)`"
+  ],
+  "answer": 0,
+  "explain": "`action_space.sample()` 从动作空间均匀采样。`observation_space` 采到的是观测而不是动作，`step` 需要传入具体动作。"
+ }
+]

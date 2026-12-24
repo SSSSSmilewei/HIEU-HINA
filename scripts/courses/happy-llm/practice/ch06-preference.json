@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-dpo-kto",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪个需要奖励模型",
+  "prompt": "下列偏好对齐方法中，需要显式训练奖励模型的是哪一个？",
+  "options": [
+   "RLHF",
+   "DPO",
+   "KTO",
+   "三者都不需要偏好数据"
+  ],
+  "answer": 0,
+  "explain": "DPO 和 KTO 直接用偏好数据优化策略模型。"
+ },
+ {
+  "id": "q-base",
+  "type": "choice",
+  "origin": "review",
+  "title": "偏好对齐从哪起步",
+  "prompt": "按本页，偏好对齐通常以什么模型作为起点？",
+  "options": [
+   "完成 SFT 的模型",
+   "随机初始化的模型",
+   "只训练过分词器的模型",
+   "Encoder-only 的 BERT"
+  ],
+  "answer": 0,
+  "explain": "流程是 Pretrain → SFT → 偏好对齐。"
+ }
+]

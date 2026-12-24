@@ -1,0 +1,81 @@
+[
+ {
+  "id": "q-order",
+  "type": "choice",
+  "origin": "review",
+  "title": "RAG 的三步",
+  "prompt": "下面哪一项是 RAG 回答一个问题时的正确顺序？（文档库的索引已经建好）",
+  "options": [
+   "把问题向量化 → 检索相似片段 → 把片段和问题一起交给模型生成",
+   "让模型先生成答案 → 用答案检索 → 返回检索到的原文",
+   "用检索到的片段重新微调模型 → 再回答问题",
+   "把整个文档库放进提示词 → 直接生成"
+  ],
+  "answer": 0,
+  "explain": "RAG 不更新模型参数，只是在生成前补充检索到的上下文。"
+ },
+ {
+  "id": "q-overlap",
+  "type": "text",
+  "origin": "review",
+  "title": "能装多少新内容",
+  "prompt": "`max_token_len=600`、`cover_content=150`。除第一段外，每个片段大约还能容纳多少个新 token？（只填数字）",
+  "answer": [
+   "450"
+  ],
+  "explain": "重叠部分占 150，剩下 600 − 150 = 450。重叠是为了避免信息正好被切断在两段之间。"
+ },
+ {
+  "id": "q-base",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么要有基类",
+  "prompt": "把 `cosine_similarity` 写在 `BaseEmbeddings` 里，子类 `OpenAIEmbedding` 需要怎么做？",
+  "options": [
+   "只需实现 `get_embedding`，相似度方法直接继承",
+   "`get_embedding` 和 `cosine_similarity` 两个方法都要在子类里重新实现一遍",
+   "只需实现 `cosine_similarity`",
+   "不能继承，必须复制代码"
+  ],
+  "answer": 0,
+  "explain": "不同的向量模型只是「怎样得到向量」不同，比较向量的方法可以共用。"
+ },
+ {
+  "id": "q-code-retrieve",
+  "type": "code",
+  "origin": "review",
+  "title": "按余弦相似度检索",
+  "prompt": "给定查询向量和若干文档片段的向量，返回余弦相似度最高的前 `k` 个片段名称（相似度高的在前；若相同，保持输入顺序）。某个向量全为 0 时相似度记为 0。\n\n输入：第一行 `n k`；第二行查询向量；接着 `n` 行，每行先是片段名称（不含空格），后面是向量。每行输出一个名称。\n\n样例输入：\n\n```text\n3 2\n1 0\ndoc-a 0 1\ndoc-b 2 0\ndoc-c 1 1\n```\n\n样例输出：\n\n```text\ndoc-b\ndoc-c\n```",
+  "lang": "python",
+  "starter": "import math\n\nn, k = map(int, input().split())\nq = list(map(float, input().split()))\ndocs = []\nfor _ in range(n):\n    name, *vec = input().split()\n    docs.append((name, list(map(float, vec))))\n\ndef score(v):\n    # 现在只算了点积，需要改成余弦相似度\n    return sum(a * b for a, b in zip(q, v))\n\nfor name, _ in sorted(docs, key=lambda d: -score(d[1]))[:k]:\n    print(name)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 2\n1 0\ndoc-a 0 1\ndoc-b 2 0\ndoc-c 1 1\n",
+    "stdout": "doc-b\ndoc-c\n"
+   },
+   {
+    "name": "长向量不占便宜",
+    "stdin": "2 1\n1 1\nbig 10 0\nsmall 1 1\n",
+    "stdout": "small\n"
+   },
+   {
+    "name": "零向量",
+    "stdin": "3 3\n1 2\nzero 0 0\nneg -1 -2\npos 2 4\n",
+    "stdout": "pos\nzero\nneg\n"
+   },
+   {
+    "name": "k 为 0",
+    "stdin": "1 0\n1\nx 1\n",
+    "stdout": ""
+   },
+   {
+    "name": "并列",
+    "stdin": "3 2\n0 1\nfirst 0 2\nsecond 0 5\nthird 1 0\n",
+    "stdout": "first\nsecond\n"
+   }
+  ],
+  "hint": "余弦相似度是点积除以两个向量长度的乘积；乘积为 0 时返回 0。",
+  "explain": "点积会偏向长度大的向量，余弦相似度只看方向。Python 的 `sorted` 是稳定排序，相同分数保持原顺序。"
+ }
+]

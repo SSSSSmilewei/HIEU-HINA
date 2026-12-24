@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-cross",
+  "type": "choice",
+  "origin": "review",
+  "title": "交叉注意力的来源",
+  "prompt": "Decoder Layer 第二个注意力层中，query、key、value 分别来自哪里？",
+  "options": [
+   "query 来自 Decoder 隐状态，key 和 value 来自 Encoder 输出",
+   "query 来自 Encoder 输出，而 key 和 value 来自 Decoder 本层的掩码自注意力结果",
+   "三者都来自 Encoder 的输出",
+   "三者都来自 Decoder 上一层的输出"
+  ],
+  "answer": 0,
+  "explain": "用目标侧的状态去「查询」源句子的编码结果。"
+ },
+ {
+  "id": "q-crossshape",
+  "type": "text",
+  "origin": "review",
+  "title": "注意力矩阵几行几列",
+  "prompt": "源序列长度 $S=7$，Decoder 输入长度 $T=4$。交叉注意力中每个头的权重矩阵是几行几列？（按「行x列」填）",
+  "answer": [
+   "4x7",
+   "4×7",
+   "4 x 7",
+   "(4, 7)",
+   "4,7"
+  ],
+  "explain": "每一行对应一个目标位置，在全部 7 个源位置上分配权重，所以是 $T$ 行 $S$ 列。"
+ },
+ {
+  "id": "q-mask",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪一层要掩码",
+  "prompt": "下面哪个注意力层需要 `is_causal=True`？",
+  "options": [
+   "Decoder 的第一个自注意力层",
+   "Encoder 的自注意力层",
+   "Decoder 的交叉注意力层",
+   "三个注意力层都需要"
+  ],
+  "answer": 0,
+  "explain": "只有生成侧的自注意力需要挡住未来；源句子本来就是完整给定的。"
+ }
+]

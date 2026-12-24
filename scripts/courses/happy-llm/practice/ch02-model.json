@@ -1,0 +1,61 @@
+[
+ {
+  "id": "q-shift",
+  "type": "choice",
+  "origin": "review",
+  "title": "右移一位",
+  "prompt": "目标序列是 `非常 感谢 你 <eos>`。训练时 Decoder 的输入应当是什么？",
+  "options": [
+   "`<bos> 非常 感谢 你`",
+   "`非常 感谢 你 <eos>`",
+   "`<bos> 非常 感谢 你 <eos>`",
+   "`感谢 你 <eos> <bos>`"
+  ],
+  "answer": 0,
+  "explain": "输入是把目标右移一位、前面补起始符，这样每个位置预测下一个词。"
+ },
+ {
+  "id": "q-logits",
+  "type": "text",
+  "origin": "review",
+  "title": "训练时的 logits 形状",
+  "prompt": "批大小 1，源序列 5 个 token，Decoder 输入 4 个 token，词表大小 9。训练时 logits 的形状是什么？（按 `(a, b, c)` 填）",
+  "answer": [
+   "(1, 4, 9)",
+   "(1,4,9)",
+   "1,4,9",
+   "1x4x9"
+  ],
+  "explain": "每个 Decoder 位置对整个词表打分，与源序列长度无关。"
+ },
+ {
+  "id": "q-infer",
+  "type": "choice",
+  "origin": "review",
+  "title": "推理时返回什么",
+  "prompt": "本页的 `Transformer` 在推理阶段（没有给 `targets`）返回什么？",
+  "options": [
+   "只返回最后一个位置的 logits，损失为 `None`",
+   "返回所有位置的 logits，并用输入序列自身作为标签计算交叉熵损失",
+   "直接返回解码好的中文字符串",
+   "只返回 Encoder 的输出向量"
+  ],
+  "answer": 0,
+  "explain": "生成时只需要最后一个位置来预测下一个词。"
+ },
+ {
+  "id": "q-prenorm",
+  "type": "choice",
+  "origin": "review",
+  "title": "Pre 与 Post",
+  "prompt": "关于 Pre-Norm 和 Post-Norm，哪一项与本页一致？",
+  "options": [
+   "Pre-Norm 把 LayerNorm 放在注意力和前馈层之前，目前 LLM 多采用它",
+   "Post-Norm 把 LayerNorm 放在子层之前，训练时 loss 更稳定",
+   "两者只是画图方式不同，计算完全一样",
+   "Pre-Norm 去掉了残差连接，因此更省显存"
+  ],
+  "answer": 0,
+  "explain": "原论文配图是 Post-Norm；本书实现采用 Pre-Norm。两者都保留残差连接。"
+ }
+]

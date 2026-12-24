@@ -1,0 +1,59 @@
+[
+ {
+  "id": "q-rank",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么用排序",
+  "prompt": "训练奖励模型时，为什么通常让标注者给回答排序，而不是直接打分数？",
+  "options": [
+   "不同标注者的打分尺度差异大，排序更一致",
+   "排序数据不需要人工参与",
+   "奖励模型无法输出小数",
+   "分数会超出损失函数能处理的范围"
+  ],
+  "answer": 0,
+  "explain": "数值打分容易放大标注者之间的价值观差异，同样水平的回答得分不一。"
+ },
+ {
+  "id": "q-four",
+  "type": "choice",
+  "origin": "review",
+  "title": "四个模型里谁在更新",
+  "prompt": "PPO 训练中的四个模型，哪两个的参数会更新？",
+  "options": [
+   "Actor Model 和 Critic Model",
+   "Actor Model 和 Ref Model",
+   "Ref Model 和 Reward Model",
+   "Reward Model 和 Critic Model"
+  ],
+  "answer": 0,
+  "explain": "Ref Model 和 Reward Model 保持不变，用来限制更新别偏离原模型太远。"
+ },
+ {
+  "id": "q-mem",
+  "type": "text",
+  "origin": "review",
+  "title": "算一算显存",
+  "prompt": "本页例子中 PPO 阶段用 4 张卡加载模型，每张卡占用 60G 显存。一共约占用多少 G？（只填数字）",
+  "answer": [
+   "240",
+   "240G"
+  ],
+  "explain": "4 × 60 = 240，远高于只做 SFT。"
+ },
+ {
+  "id": "q-dpo",
+  "type": "choice",
+  "origin": "review",
+  "title": "DPO 省掉了什么",
+  "prompt": "与基于 PPO 的 RLHF 相比，DPO 的主要简化是什么？",
+  "options": [
+   "用监督学习直接学偏好，不必另训奖励模型和做强化学习",
+   "不再需要任何人类偏好数据，模型只凭预训练语料就能判断回答的好坏",
+   "不需要预训练好的语言模型",
+   "把四个模型增加到六个以提高稳定性"
+  ],
+  "answer": 0,
+  "explain": "DPO 仍然需要偏好数据（chosen / rejected），但训练只需两个 LLM。"
+ }
+]
