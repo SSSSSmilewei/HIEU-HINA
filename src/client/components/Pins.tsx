@@ -439,10 +439,15 @@ export function PinBoard({
       if (t?.closest?.(".reader-ui, .pin-board")) return;
       if (menu) setMenu(null);
     };
-    window.addEventListener("scroll", close, { passive: true });
+    // 页面真的滚动了才收起：点击之前那次滚动的事件可能晚到，手指轻微抖动也会带出一两像素
+    const from = window.scrollY;
+    const moved = () => {
+      if (Math.abs(window.scrollY - from) > 4) close();
+    };
+    window.addEventListener("scroll", moved, { passive: true });
     document.addEventListener("pointerdown", away, true);
     return () => {
-      window.removeEventListener("scroll", close);
+      window.removeEventListener("scroll", moved);
       document.removeEventListener("pointerdown", away, true);
     };
   }, [menu, word]);
