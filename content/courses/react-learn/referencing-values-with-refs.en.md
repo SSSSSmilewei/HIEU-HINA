@@ -33,7 +33,7 @@ const ref = useRef(0);
 }
 ```
 
-![An arrow with 'current' written on it stuffed into a pocket with 'ref' written on it.](https://react.dev/learn/react-learn/img/i-ref.webp)
+![An arrow with 'current' written on it stuffed into a pocket with 'ref' written on it.](/learn/react-learn/img/i-ref.webp)
 
 You can access the current value of that ref through the `ref.current` property. This value is intentionally mutable, meaning you can both read and write to it. It's like a secret pocket of your component that React doesn't track. (This is what makes it an "escape hatch" from React's one-way data flow--more on that below!)
 

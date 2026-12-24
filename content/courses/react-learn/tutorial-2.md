@@ -71,7 +71,7 @@ function Square({value}) {
 
 此时你应该看到一个空的井字棋棋盘：
 
-![空的井字棋棋盘](https://zh-hans.react.dev/learn/react-learn/img/empty-board.webp)
+![空的井字棋棋盘](/learn/react-learn/img/empty-board.webp)
 
 你的代码应该是这样的：
 
@@ -309,7 +309,7 @@ export default function Board() {
 
 现在你可以再次通过单击将 X 添加到棋盘的方块上：
 
-![用 X 填充棋盘](https://zh-hans.react.dev/learn/react-learn/img/tictac-adding-x-s.webp)
+![用 X 填充棋盘](/learn/react-learn/img/tictac-adding-x-s.webp)
 
 但是这次所有的 state 管理都由 `Board` 组件处理！
 
@@ -493,7 +493,7 @@ export default function Board() {
 
 但是等等，有一个问题。尝试多次点击同一个方块：
 
-![O 覆盖了 X](https://zh-hans.react.dev/learn/react-learn/img/o-replaces-x.webp)
+![O 覆盖了 X](/learn/react-learn/img/o-replaces-x.webp)
 
  `X` 被 `O` 覆盖！虽然这会给游戏带来非常有趣的变化，但我们现在将坚持原来的规则。
 

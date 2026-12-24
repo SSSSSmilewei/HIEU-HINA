@@ -75,7 +75,7 @@ Just like a math formula.
 
 You could think of your components as recipes: if you follow them and don't introduce new ingredients during the cooking process, you will get the same dish every time. That "dish" is the JSX that the component serves to React to [render.](/courses/react-learn/learn/render-and-commit)
 
-![A tea recipe for x people: take x cups of water, add x spoons of tea and 0.5x spoons of spices, and 0.5x cups of milk](https://react.dev/learn/react-learn/img/i-puritea-recipe.webp)
+![A tea recipe for x people: take x cups of water, add x spoons of tea and 0.5x spoons of spices, and 0.5x cups of milk](/learn/react-learn/img/i-puritea-recipe.webp)
 
 ## Side Effects: (un)intended consequences
 

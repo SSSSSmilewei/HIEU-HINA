@@ -21,7 +21,7 @@ When you design UI interactions, you probably think about how the UI *changes* i
 
 In **imperative programming,** the above corresponds directly to how you implement interaction. You have to write the exact instructions to manipulate the UI depending on what just happened. Here's another way to think about this: imagine riding next to someone in a car and telling them turn by turn where to go.
 
-![In a car driven by an anxious-looking person representing JavaScript, a passenger orders the driver to execute a sequence of complicated turn by turn navigations.](https://react.dev/learn/react-learn/img/i-imperative-ui-programming.webp)
+![In a car driven by an anxious-looking person representing JavaScript, a passenger orders the driver to execute a sequence of complicated turn by turn navigations.](/learn/react-learn/img/i-imperative-ui-programming.webp)
 
 They don't know where you want to go, they just follow your commands. (And if you get the directions wrong, you end up in the wrong place!) It's called *imperative* because you have to "command" each element, from the spinner to the button, telling the computer *how* to update the UI.
 
@@ -125,7 +125,7 @@ React was built to solve this problem.
 
 In React, you don't directly manipulate the UI--meaning you don't enable, disable, show, or hide components directly. Instead, you **declare what you want to show,** and React figures out how to update the UI. Think of getting into a taxi and telling the driver where you want to go instead of telling them exactly where to turn. It's the driver's job to get you there, and they might even know some shortcuts you haven't considered!
 
-![In a car driven by React, a passenger asks to be taken to a specific place on the map. React figures out how to do that.](https://react.dev/learn/react-learn/img/i-declarative-ui-programming.webp)
+![In a car driven by React, a passenger asks to be taken to a specific place on the map. React figures out how to do that.](/learn/react-learn/img/i-declarative-ui-programming.webp)
 
 ## Thinking about UI declaratively
 
@@ -299,11 +299,11 @@ You can trigger state updates in response to two kinds of inputs:
 * **Human inputs,** like clicking a button, typing in a field, navigating a link.
 * **Computer inputs,** like a network response arriving, a timeout completing, an image loading.
 
-![A finger.](https://react.dev/learn/react-learn/img/i-inputs1.webp)
+![A finger.](/learn/react-learn/img/i-inputs1.webp)
 
 *Human inputs*
 
-![Ones and zeroes.](https://react.dev/learn/react-learn/img/i-inputs2.webp)
+![Ones and zeroes.](/learn/react-learn/img/i-inputs2.webp)
 
 *Computer inputs*
 
@@ -320,7 +320,7 @@ In both cases, **you must set [state variables](/courses/react-learn/learn/state
 
 To help visualize this flow, try drawing each state on paper as a labeled circle, and each change between two states as an arrow. You can sketch out many flows this way and sort out bugs long before implementation.
 
-![Flow chart moving left to right with 5 nodes. The first node labeled 'empty' has one edge labeled 'start typing' connected to a node labeled 'typing'. That node has one edge labeled 'press submit' connected to a node labeled 'submitting', which has two edges. The left edge is labeled 'network error' connecting to a node labeled 'error'. The right edge is labeled 'network success' connecting to a node labeled 'success'.](https://react.dev/learn/react-learn/img/responding-to-input-flow.webp)
+![Flow chart moving left to right with 5 nodes. The first node labeled 'empty' has one edge labeled 'start typing' connected to a node labeled 'typing'. That node has one edge labeled 'press submit' connected to a node labeled 'submitting', which has two edges. The left edge is labeled 'network error' connecting to a node labeled 'error'. The right edge is labeled 'network success' connecting to a node labeled 'success'.](/learn/react-learn/img/responding-to-input-flow.webp)
 
 *Form states*
 

@@ -33,7 +33,7 @@ const ref = useRef(0);
 }
 ```
 
-![An arrow with 'current' written on it stuffed into a pocket with 'ref' written on it.](https://zh-hans.react.dev/learn/react-learn/img/i-ref.webp)
+![An arrow with 'current' written on it stuffed into a pocket with 'ref' written on it.](/learn/react-learn/img/i-ref.webp)
 
 你可以用 `ref.current` 属性访问该 ref 的当前值。这个值是有意被设置为可变的，意味着你既可以读取它也可以写入它。就像一个 React 追踪不到的、用来存储组件信息的秘密“口袋”。（这就是让它成为 React 单向数据流的“脱围机制”的原因 —— 详见下文！）
 

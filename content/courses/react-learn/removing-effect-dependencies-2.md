@@ -150,7 +150,7 @@ function ShippingForm({ country }) {
 
 **这段代码的问题在于，你在同步两个不同的、不相关的东西**：
 
-1. 你想要根据 `country` props 通过网络同步 `city` state
+1. 你想要根据 `country` props 通过网络同步 `cities` state
 1. 你想要根据 `city` 状态通过网络同步 `areas` state
 
 将逻辑分到 2 个 Effect 中，每个 Effect 仅响应其需要同步响应的 props：

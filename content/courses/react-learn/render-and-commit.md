@@ -17,15 +17,15 @@
 2. **渲染** 组件（在厨房准备订单）
 3. **提交** 到 DOM（将菜品放在桌子上）
 
-![React 作为餐厅里的服务员，从用户那里获取点单并把它们分发到组件厨房。](https://zh-hans.react.dev/learn/react-learn/img/i-render-and-commit1.webp)
+![React 作为餐厅里的服务员，从用户那里获取点单并把它们分发到组件厨房。](/learn/react-learn/img/i-render-and-commit1.webp)
 
 *触发*
 
-![Card 主厨交给 React 一个新鲜的 Card 组件。](https://zh-hans.react.dev/learn/react-learn/img/i-render-and-commit2.webp)
+![Card 主厨交给 React 一个新鲜的 Card 组件。](/learn/react-learn/img/i-render-and-commit2.webp)
 
 *渲染*
 
-![React 把 Card 送到用户桌上。](https://zh-hans.react.dev/learn/react-learn/img/i-render-and-commit3.webp)
+![React 把 Card 送到用户桌上。](/learn/react-learn/img/i-render-and-commit3.webp)
 
 *提交*
 
@@ -69,15 +69,15 @@ export default function Image() {
 
 一旦组件被初次渲染，你就可以通过使用 [`set` 函数](https://zh-hans.react.dev/reference/react/useState#setstate) 更新其状态来触发之后的渲染。更新组件的状态会自动将一次渲染送入队列。（你可以把这种情况想象成餐厅客人在第一次下单之后又点了茶、点心和各种东西，具体取决于他们的胃口。）
 
-![React 作为餐厅服务员将一份 Card UI 送到用户那里，这里的用户以头部为光标的顾客表示。顾客说她想要一个粉色的 Card，而不是黑色的。](https://zh-hans.react.dev/learn/react-learn/img/i-rerender1.webp)
+![React 作为餐厅服务员将一份 Card UI 送到用户那里，这里的用户以头部为光标的顾客表示。顾客说她想要一个粉色的 Card，而不是黑色的。](/learn/react-learn/img/i-rerender1.webp)
 
 *状态更新...*
 
-![React 回到组件厨房并告诉 Card 主厨他们需要一个粉色 Card。](https://zh-hans.react.dev/learn/react-learn/img/i-rerender2.webp)
+![React 回到组件厨房并告诉 Card 主厨他们需要一个粉色 Card。](/learn/react-learn/img/i-rerender2.webp)
 
 *...触发...*
 
-![Card 主厨把粉色 Card 交给 React。](https://zh-hans.react.dev/learn/react-learn/img/i-rerender3.webp)
+![Card 主厨把粉色 Card 交给 React。](/learn/react-learn/img/i-rerender3.webp)
 
 *...渲染！*
 
@@ -181,7 +181,7 @@ export default function Clock({ time }) {
 
 在渲染完成并且 React 更新 DOM 之后，浏览器就会重新绘制屏幕。尽管这个过程被称为“浏览器渲染”（“browser rendering”），但我们还是将它称为“绘制”（“painting”），以避免在这些文档的其余部分中出现混淆。
 
-![浏览器正在绘制《静物：Card 元素》](https://zh-hans.react.dev/learn/react-learn/img/i-browser-paint.webp)
+![浏览器正在绘制《静物：Card 元素》](/learn/react-learn/img/i-browser-paint.webp)
 
 ## 摘要
 

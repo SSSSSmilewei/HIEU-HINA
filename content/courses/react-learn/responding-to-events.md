@@ -63,7 +63,7 @@ button { margin-right: 10px; }
 * 通常在你的组件 **内部** 定义。
 * 名称以 `handle` 开头，后跟事件名称。
 
-> 按照惯例，通常将事件处理程序命名为 `handle`，后接事件名。你会经常看到 `onClick={handleClick}`，`onMouseEnter={handleMouseEnter}` 等。
+按照惯例，通常将事件处理程序命名为 `handle`，后接事件名。你会经常看到 `onClick={handleClick}`，`onMouseEnter={handleMouseEnter}` 等。
 
 或者，你也可以在 JSX 中定义一个内联的事件处理函数：
 
@@ -234,7 +234,7 @@ button { margin-right: 10px; }
 
 内置组件（`<button>` 和 `<div>`）仅支持 [浏览器事件名称](https://zh-hans.react.dev/reference/react-dom/components/common#common-props)，例如 `onClick`。但是，当你构建自己的组件时，你可以按你个人喜好命名事件处理函数的 prop。
 
-> 按照惯例，事件处理函数 props 应该以 `on` 开头，后跟一个大写字母。
+按照惯例，事件处理函数 props 应该以 `on` 开头，后跟一个大写字母。
 
 例如，`Button` 组件的 `onClick` prop 本来也可以被命名为 `onSmash`：
 

@@ -51,7 +51,11 @@ npx -y bun@1.4.4 run .agents/skills/hiana-course-factory/scripts/audit_courses.t
 - 流程：先做一份人工样板页 → 写/抄对齐校验器 → 便宜模型批量（整页翻译走 `scripts/courses/cs61c/translate.py`，ZH→EN 走 `scripts/courses/pku-compilers/translate.py` 变体）→ 校验器退出码验收。
 - 字节口径用 `wc -c`；体检脚本默认下限 3000 字节（`--min-bytes` 可调），新标准课以派单给的区间为准。
 
-验证：`audit_courses.ts --only <课>` 的「孤段」「缺中/英」列为 0。
+- **优先选自带中文版的教材**（Pro Git、动手学深度学习、Hello-Agents 都是）：写 `build.mjs` 用脚本转换，不逐页翻译。没有中文版的课先放一放，或只收英文。
+- **图片写绝对路径** `/learn/<课>/img/…`：写成 `img/…` 时页面上全部显示不出来（Pro Git 踩过），体检脚本会报 ERR。
+- 翻译和排查对齐用 `scripts/courses/bitext.ts`：`export` 拆出要译的段落，`build` 按编号拼回，`check` 逐段比对漏译、数字、链接和行内代码。
+
+验证：`audit_courses.ts --only <课>` 的「孤段」「缺中/英」列为 0；再跑 `audit_render.ts <课>`，它用网页同一套代码渲染每一页，查漏出来的 HTML、公式错误和没解析的标记。最后在浏览器里看几页，确认图片真的显示。
 
 ## 阶段 3：OJ 作业包与沙箱三态实跑
 

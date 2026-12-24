@@ -18,7 +18,7 @@
 
 现在，如果你访问一个用 **React 构建** 的网站，你将看到 **Components** 和 **Profiler** 面板。
 
-![React Developer Tools extension](https://zh-hans.react.dev/learn/react-learn/img/react-devtools-extension.webp)
+![React Developer Tools extension](/learn/react-learn/img/react-devtools-extension.webp)
 
 ### Safari 和其他浏览器
 为其他浏览器（比如，Safari），安装 [`react-devtools`](https://www.npmjs.com/package/react-devtools) npm 包：
@@ -44,7 +44,7 @@ react-devtools
 
 现在在浏览器里刷新你的网站，你可以在开发者工具里查看它。
 
-![独立的 React Developer Tools](https://zh-hans.react.dev/learn/react-learn/img/react-devtools-standalone.webp)
+![独立的 React Developer Tools](/learn/react-learn/img/react-devtools-standalone.webp)
 
 ## 移动端（React Native）
 

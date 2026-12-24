@@ -239,15 +239,15 @@ Imagine that your components are cooks in the kitchen, assembling tasty dishes f
 2. **Rendering** the component (preparing the order in the kitchen)
 3. **Committing** to the DOM (placing the order on the table)
 
-![React as a server in a restaurant, fetching orders from the users and delivering them to the Component Kitchen.](https://react.dev/learn/react-learn/img/i-render-and-commit1.webp)
+![React as a server in a restaurant, fetching orders from the users and delivering them to the Component Kitchen.](/learn/react-learn/img/i-render-and-commit1.webp)
 
 *Trigger*
 
-![The Card Chef gives React a fresh Card component.](https://react.dev/learn/react-learn/img/i-render-and-commit2.webp)
+![The Card Chef gives React a fresh Card component.](/learn/react-learn/img/i-render-and-commit2.webp)
 
 *Render*
 
-![React delivers the Card to the user at their table.](https://react.dev/learn/react-learn/img/i-render-and-commit3.webp)
+![React delivers the Card to the user at their table.](/learn/react-learn/img/i-render-and-commit3.webp)
 
 *Commit*
 

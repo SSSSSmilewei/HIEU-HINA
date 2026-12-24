@@ -281,7 +281,7 @@ body {
 
 在 CodeSandbox 中，你将看到三个主要的部分：
 
-![CodeSandbox 的初始代码](https://zh-hans.react.dev/learn/react-learn/img/react-starter-code-codesandbox.webp)
+![CodeSandbox 的初始代码](/learn/react-learn/img/react-starter-code-codesandbox.webp)
 
 1. _Files_ 部分列出了一些文件：`src` 文件夹中的 `App.js`、`index.js`、`styles.css` 文件和 `public` 文件夹。
 2. _code editor_ 部分可以看到你所选中文件的源码。
@@ -297,7 +297,7 @@ export default function Square() {
 
 _browser_ 部分应该会像下面这样在方块里面显示一个 X：
 
-![里面是“X”的方块](https://zh-hans.react.dev/learn/react-learn/img/x-filled-square.webp)
+![里面是“X”的方块](/learn/react-learn/img/x-filled-square.webp)
 
 现在，让我们仔细研究一下这些文件吧。
 
@@ -379,11 +379,11 @@ export default function Square() {
 
 现在你应该可以看见：
 
-![两个“X”方块](https://zh-hans.react.dev/learn/react-learn/img/two-x-filled-squares.webp)
+![两个“X”方块](/learn/react-learn/img/two-x-filled-squares.webp)
 
 非常棒！现在你只需要通过复制粘贴来添加九个方块，然后……
 
-![9 个在同一行的方块](https://zh-hans.react.dev/learn/react-learn/img/nine-x-filled-squares.webp)
+![9 个在同一行的方块](/learn/react-learn/img/nine-x-filled-squares.webp)
 
 但事与愿违的是这些方块并没有排列成网格，而是都在一条线上。要解决此问题，需要使用 `div` 将方块分到每一行中并添加一些 CSS 样式。当你这样做的时候，需要给每个方块一个数字，以确保你知道每个方块的位置。
 
@@ -415,7 +415,7 @@ export default function Square() {
 
 借助 `styles.css` 中定义的 `board-row` 样式，我们将组件分到每一行的 `div` 中。最终完成了井字棋棋盘：
 
-![有着数字 1 到 9 的井字棋棋盘](https://zh-hans.react.dev/learn/react-learn/img/number-filled-board.webp)
+![有着数字 1 到 9 的井字棋棋盘](/learn/react-learn/img/number-filled-board.webp)
 
 但是现在有个问题，名为 `Square` 的组件实际上不再是方块了。让我们通过将名称更改为 Board 来解决这个问题：
 
@@ -555,7 +555,7 @@ export default function Board() {
 
 让我们来看一看效果：
 
-![都是 1 的方块](https://zh-hans.react.dev/learn/react-learn/img/board-filled-with-ones.webp)
+![都是 1 的方块](/learn/react-learn/img/board-filled-with-ones.webp)
 
 哦不！你失去了你以前有正确编号的方块。现在每个方块都写着“1”。要解决此问题，需要使用 *props* 将每个方块应有的值从父组件（`Board`）传递到其子组件（`Square`）。
 
@@ -579,7 +579,7 @@ function Square({ value }) {
 
 糟糕！这还不是你想要的：
 
-![都是“value”的棋盘](https://zh-hans.react.dev/learn/react-learn/img/board-filled-with-value.webp)
+![都是“value”的棋盘](/learn/react-learn/img/board-filled-with-value.webp)
 
 我们需要从组件中渲染名为 `value` 的 JavaScript 变量，而不是“value”这个词。要从 JSX“转义到 JavaScript”，你需要使用大括号。在 JSX 中的 `value` 周围添加大括号，如下所示：
 
@@ -591,7 +591,7 @@ function Square({ value }) {
 
 现在，你应该会看到一个空的棋盘了：
 
-![空棋盘](https://zh-hans.react.dev/learn/react-learn/img/empty-board.webp)
+![空棋盘](/learn/react-learn/img/empty-board.webp)
 
 这是因为 `Board` 组件还没有将 `value` props 传递给它渲染的每个 `Square` 组件。要修复这个问题，需要向 `Board` 组件里面的每个 `Square` 组件添加 `value` props：
 
@@ -621,7 +621,7 @@ export default function Board() {
 
 现在你应该能再次看到数字网格：
 
-![有着数字 1 到 9 的井字棋棋盘](https://zh-hans.react.dev/learn/react-learn/img/number-filled-board.webp)
+![有着数字 1 到 9 的井字棋棋盘](/learn/react-learn/img/number-filled-board.webp)
 
 更新后的代码应该是这样：
 
@@ -801,7 +801,7 @@ function Square() {
 
 通过从 `onClick` 处理程序调用此 `set` 函数，你告诉 `React` 在单击其 `<button>` 时要重新渲染该 `Square`。更新后，方块的值将为“X”，因此会在棋盘上看到“X”。点击任意方块，“X”应该出现：
 
-![向棋盘上添加“X”](https://zh-hans.react.dev/learn/react-learn/img/tictac-adding-x-s.webp)
+![向棋盘上添加“X”](/learn/react-learn/img/tictac-adding-x-s.webp)
 
 每个 Square 都有自己的 state：存储在每个 Square 中的 `value` 完全独立于其他的 Square。当你在组件中调用 set 函数时，React 也会自动更新内部的子组件。
 
@@ -905,10 +905,16 @@ body {
 
 ### React 开发者工具
 
-React 开发者工具可以检查 React 组件的 props 和 state。可以在 CodeSandbox 的 *Browser* 部分底部找到 React DevTools 选项卡：
+React 开发者工具可以检查 React 组件的 props 和 state。它以浏览器扩展的形式提供，支持 [Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)、[Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/react-devtools/) 和 [Edge](https://microsoftedge.microsoft.com/addons/detail/react-developer-tools/gpphkfbcpidddadnkolkpfckpihlkkil)。
 
-要检查屏幕上的特定组件，请使用 React 开发者工具左上角的按钮：
+安装之后，打开使用了 React 的网站，浏览器开发者工具里会多出一个 *Components* 选项卡。如果你是在 CodeSandbox 里跟着做，需要先在新标签页中打开沙盒的预览：
 
-> **注意**
->
-> 对于本地开发，React 开发工具可作为 [Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)、[Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/react-devtools/) 和 [Edge](https://microsoftedge.microsoft.com/addons/detail/react-developer-tools/gpphkfbcpidddadnkolkpfckpihlkkil) 的浏览器扩展来使用。安装它，*Component* 选项卡将出现在你的浏览器开发者工具中，将被用于使用 React 的站点。
+![在新标签页中打开](/learn/react-learn/img/sandbox-new-tab.webp)
+
+然后在预览页面上打开浏览器的开发者工具，找到 *Components* 选项卡：
+
+![Components 选项卡](/learn/react-learn/img/components-tab.webp)
+
+要检查屏幕上的某个组件，请使用 Components 选项卡左上角的按钮：
+
+![用开发者工具检查组件](/learn/react-learn/img/devtools-inspect.webp)

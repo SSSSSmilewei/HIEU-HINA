@@ -71,7 +71,7 @@ function Square({value}) {
 
 At this point you should see an empty tic-tac-toe board:
 
-![empty board](https://react.dev/learn/react-learn/img/empty-board.webp)
+![empty board](/learn/react-learn/img/empty-board.webp)
 
 And your code should look like this:
 
@@ -309,7 +309,7 @@ export default function Board() {
 
 Now you can again add X's to any square on the board by clicking on them:
 
-![filling the board with X](https://react.dev/learn/react-learn/img/tictac-adding-x-s.webp)
+![filling the board with X](/learn/react-learn/img/tictac-adding-x-s.webp)
 
 But this time all the state management is handled by the `Board` component!
 
@@ -493,7 +493,7 @@ Now, as you click on different squares, they will alternate between `X` and `O`,
 
 But wait, there's a problem. Try clicking on the same square multiple times:
 
-![O overwriting an X](https://react.dev/learn/react-learn/img/o-replaces-x.webp)
+![O overwriting an X](/learn/react-learn/img/o-replaces-x.webp)
 
 The `X` is overwritten by an `O`! While this would add a very interesting twist to the game, we're going to stick to the original rules for now.
 

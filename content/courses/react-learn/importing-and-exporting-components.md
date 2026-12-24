@@ -131,7 +131,7 @@ img { margin: 0 10px 10px 0; height: 90px; }
 
 这是 JavaScript 里两个主要用来导出值的方式：默认导出和具名导出。到目前为止，我们的示例中只用到了默认导出。但你可以在一个文件中，选择使用其中一种，或者两种都使用。**一个文件里有且仅有一个 _默认_ 导出，但是可以有任意多个 _具名_ 导出。**
 
-![Default and named exports](https://zh-hans.react.dev/learn/react-learn/img/i-import-export.webp)
+![Default and named exports](/learn/react-learn/img/i-import-export.webp)
 
 组件的导出方式决定了其导入方式。当你用默认导入的方式，导入具名导出的组件时，就会报错。如下表格可以帮你更好地理解它们：
 

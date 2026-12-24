@@ -73,11 +73,11 @@ h3, p { margin: 5px 0px; }
 
 我们发现点击其中一个面板中的按钮并不会影响另外一个，他们是独立的。
 
-![这个图表展示了一个包含三个组件的树形结构图，其中父组件是 Accordion，子组件是 Panel。这 2 个 Panel 组件内部都有 isActive 属性，值为 false。](https://zh-hans.react.dev/learn/react-learn/img/sharing-state-child.webp)
+![这个图表展示了一个包含三个组件的树形结构图，其中父组件是 Accordion，子组件是 Panel。这 2 个 Panel 组件内部都有 isActive 属性，值为 false。](/learn/react-learn/img/sharing-state-child.webp)
 
 *由于一开始所有 `Panel` 内部的 `isActive` 都是 `false`，因此它们的内容都不会显示。*
 
-![这个图表与前面的是一样的，只是这里高亮显示了第一个子 Panel 组件的 isActive 属性，表示鼠标点击后将 isActive 的值设置为了 true。而第二个 Panel 组件的 isActive 值仍然还是 false。](https://zh-hans.react.dev/learn/react-learn/img/sharing-state-child-clicked.webp)
+![这个图表与前面的是一样的，只是这里高亮显示了第一个子 Panel 组件的 isActive 属性，表示鼠标点击后将 isActive 的值设置为了 true。而第二个 Panel 组件的 isActive 值仍然还是 false。](/learn/react-learn/img/sharing-state-child-clicked.webp)
 
 *此时，点击任意一个 `Panel` 组件中的按钮都只会更新当前 `Panel` 组件内的 `isActive` 值*
 
@@ -266,11 +266,11 @@ h3, p { margin: 5px 0px; }
 
 这样，我们就完成了对状态的提升！将状态移至公共父组件中可以让你更好的管理这两个面板。使用激活索引值代替之前的 `是否显示` 标识确保了一次只能激活一个面板。而通过向下传递事件处理函数可以让子组件修改父组件的状态。
 
-![这个图表展示了一个包含三个组件的树形结构图，其中父组件是 Accordion，两个子组件是 Panel。Accordion 包含一个值为 0 的 activeIndex 属性，该属性会传递给第一个Panel 组件，让其内部的 isActive 值变为 true，同时会传递给第二个 Panel 组件，让其内部的 isActive 值变为 false。](https://zh-hans.react.dev/learn/react-learn/img/sharing-state-parent.webp)
+![这个图表展示了一个包含三个组件的树形结构图，其中父组件是 Accordion，两个子组件是 Panel。Accordion 包含一个值为 0 的 activeIndex 属性，该属性会传递给第一个Panel 组件，让其内部的 isActive 值变为 true，同时会传递给第二个 Panel 组件，让其内部的 isActive 值变为 false。](/learn/react-learn/img/sharing-state-parent.webp)
 
 *一开始，`Accordion` 组件中的 `activeIndex` 是 `0`，此时第一个 `Panel` 组件接受到的属性为 `isActive = true`*
 
-![这个图表与前面的是一样的，只是突出显示了父 Accordion 组件的 activeIndex值，表示单击后该值已更改为 1。同时，强调了两个子 Panel 组件的流程，并将传递给每个子组件的 isActive 值设置为相反的值：第一个 Panel 的值为 false，第二个 Panel 的值为 true。](https://zh-hans.react.dev/learn/react-learn/img/sharing-state-parent-clicked.webp)
+![这个图表与前面的是一样的，只是突出显示了父 Accordion 组件的 activeIndex值，表示单击后该值已更改为 1。同时，强调了两个子 Panel 组件的流程，并将传递给每个子组件的 isActive 值设置为相反的值：第一个 Panel 的值为 false，第二个 Panel 的值为 true。](/learn/react-learn/img/sharing-state-parent-clicked.webp)
 
 *当 `Accordion` 组件中的 `activeIndex` 变为 `1` 时，第二个 `Panel` 组件接受到的属性变为 `isActive = true`，第一个 `Panel` 组件接受到的属性变为 `isActive = false`*
 

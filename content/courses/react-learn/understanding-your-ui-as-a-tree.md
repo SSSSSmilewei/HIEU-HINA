@@ -16,7 +16,7 @@
 
 树是项目和 UI 之间的关系模型，通常使用树结构来表示 UI。例如，浏览器使用树结构来建模 HTML（[DOM](https://developer.mozilla.org/docs/Web/API/Document_Object_Model/Introduction)）与CSS（[CSSOM](https://developer.mozilla.org/docs/Web/API/CSS_Object_Model)）。移动平台也使用树来表示其视图层次结构。
 
-![水平排列的三个部分的图表。第一部分有三个垂直堆叠的矩形，并分别标记为 Component A、Component B 和 Component C。向下一个窗格过渡的是一个带有 React 标志的箭头，标记为 React。中间部分包含一棵组件树，根节点标记为 A，有两个子节点分别标记为 B 和 C。下一个部分再次使用带有 React 标志的箭头进行过渡，标记为 React DOM。第三和最后一个部分是浏览器的线框图，包含一棵有 8 个节点的树，其中只有一个子集被突出显示（表示中间部分的子树）。](https://zh-hans.react.dev/learn/react-learn/img/preserving-state-dom-tree.webp)
+![水平排列的三个部分的图表。第一部分有三个垂直堆叠的矩形，并分别标记为 Component A、Component B 和 Component C。向下一个窗格过渡的是一个带有 React 标志的箭头，标记为 React。中间部分包含一棵组件树，根节点标记为 A，有两个子节点分别标记为 B 和 C。下一个部分再次使用带有 React 标志的箭头进行过渡，标记为 React DOM。第三和最后一个部分是浏览器的线框图，包含一棵有 8 个节点的树，其中只有一个子集被突出显示（表示中间部分的子树）。](/learn/react-learn/img/preserving-state-dom-tree.webp)
 
 *React 从组件中创建 UI 树。在这个示例中，UI 树最后会用于渲染 DOM。*
 
@@ -122,7 +122,7 @@ export default [
 
 </details>
 
-![带有五个节点的树形图。每个节点代表一个组件。树的根是 App，从它延伸出两条箭头，分别指向 InspirationGenerator 和 FancyText。这些箭头标有 renders 一词。InspirationGenerator 节点还有两个箭头指向节点 FancyText 和 Copyright。](https://zh-hans.react.dev/learn/react-learn/img/render-tree.webp)
+![带有五个节点的树形图。每个节点代表一个组件。树的根是 App，从它延伸出两条箭头，分别指向 InspirationGenerator 和 FancyText。这些箭头标有 renders 一词。InspirationGenerator 节点还有两个箭头指向节点 FancyText 和 Copyright。](/learn/react-learn/img/render-tree.webp)
 
 *React 创建的 UI 树是由渲染过的组件构成的，被称为渲染树。*
 
@@ -134,7 +134,7 @@ export default [
 
 <details><summary>深入探讨：那么渲染树中的 HTML 标签在哪里呢？</summary>
 
-也许会注意到在上面的渲染树中，没有提到每个组件渲染的 HTML 标签。这是因为渲染树仅由 React [组件](learn/your-first-component#components-ui-building-blocks) 组成。
+也许会注意到在上面的渲染树中，没有提到每个组件渲染的 HTML 标签。这是因为渲染树仅由 React [组件](/courses/react-learn/learn/your-first-component) 组成。
 
 React 是跨平台的 UI 框架。react.dev 展示了一些渲染到使用 HTML 标签作为 UI 原语的 web 的示例。但是 React 应用程序同样可以渲染到移动设备或桌面平台，这些平台可能使用不同的 UI 原语，如 [UIView](https://developer.apple.com/documentation/uikit/uiview) 或 [FrameworkElement](https://learn.microsoft.com/en-us/dotnet/api/system.windows.frameworkelement?view=windowsdesktop-7.0)。
 
@@ -258,7 +258,7 @@ export default [
 
 </details>
 
-![带有六个节点的树形图。树的顶部节点标有 App ，有两个箭头指向标有 InspirationGenerator 和 FancyText 的节点。箭头是实线，标有 renders 一词。InspirationGenerator 节点还有三个箭头。指向 FancyText 和 Color 节点的箭头是虚线，标有 renders?。最后一个箭头指向标有 Copyright 的节点，是实线，标有 renders 一词。](https://zh-hans.react.dev/learn/react-learn/img/conditional-render-tree.webp)
+![带有六个节点的树形图。树的顶部节点标有 App ，有两个箭头指向标有 InspirationGenerator 和 FancyText 的节点。箭头是实线，标有 renders 一词。InspirationGenerator 节点还有三个箭头。指向 FancyText 和 Color 节点的箭头是虚线，标有 renders?。最后一个箭头指向标有 Copyright 的节点，是实线，标有 renders 一词。](/learn/react-learn/img/conditional-render-tree.webp)
 
 *在条件渲染的不同渲染过程中，渲染树可能会渲染不同的组件。*
 
@@ -276,7 +276,7 @@ export default [
 
 以之前的 Inspirations 应用程序为例，可以构建一个模块依赖树，简称依赖树。
 
-![带有七个节点的树形图。每个节点都标有一个模块名称。树的顶层节点标有 App.js。有三条箭头指向模块 InspirationGenerator.js、FancyText.js 和 Copyright.js，箭头上标有 imports。从 InspirationGenerator.js 节点出发，有三条箭头分别指向三个模块：FancyText.js、Color.js 和 inspirations.js，箭头上标有 imports。](https://zh-hans.react.dev/learn/react-learn/img/module-dependency-tree.webp)
+![带有七个节点的树形图。每个节点都标有一个模块名称。树的顶层节点标有 App.js。有三条箭头指向模块 InspirationGenerator.js、FancyText.js 和 Copyright.js，箭头上标有 imports。从 InspirationGenerator.js 节点出发，有三条箭头分别指向三个模块：FancyText.js、Color.js 和 inspirations.js，箭头上标有 imports。](/learn/react-learn/img/module-dependency-tree.webp)
 
 *Inspirations 应用程序的模块依赖树。*
 

@@ -281,7 +281,7 @@ Now that you're set up, let's get an overview of React!
 
 In CodeSandbox you'll see three main sections:
 
-![CodeSandbox with starter code](https://react.dev/learn/react-learn/img/react-starter-code-codesandbox.webp)
+![CodeSandbox with starter code](/learn/react-learn/img/react-starter-code-codesandbox.webp)
 
 1. The _Files_ section with a list of files like `App.js`, `index.js`, `styles.css` in `src` folder and a folder called `public`
 1. The _code editor_ where you'll see the source code of your selected file
@@ -297,7 +297,7 @@ export default function Square() {
 
 The _browser_ section should be displaying a square with an X in it like this:
 
-![x-filled square](https://react.dev/learn/react-learn/img/x-filled-square.webp)
+![x-filled square](/learn/react-learn/img/x-filled-square.webp)
 
 Now let's have a look at the files in the starter code.
 
@@ -379,11 +379,11 @@ export default function Square() {
 
 Now you should see:
 
-![two x-filled squares](https://react.dev/learn/react-learn/img/two-x-filled-squares.webp)
+![two x-filled squares](/learn/react-learn/img/two-x-filled-squares.webp)
 
 Great! Now you just need to copy-paste a few times to add nine squares and...
 
-![nine x-filled squares in a line](https://react.dev/learn/react-learn/img/nine-x-filled-squares.webp)
+![nine x-filled squares in a line](/learn/react-learn/img/nine-x-filled-squares.webp)
 
 Oh no! The squares are all in a single line, not in a grid like you need for our board. To fix this you'll need to group your squares into rows with `div`s and add some CSS classes. While you're at it, you'll give each square a number to make sure you know where each square is displayed.
 
@@ -415,7 +415,7 @@ export default function Square() {
 
 The CSS defined in `styles.css` styles the divs with the `className` of `board-row`. Now that you've grouped your components into rows with the styled `div`s you have your tic-tac-toe board:
 
-![tic-tac-toe board filled with numbers 1 through 9](https://react.dev/learn/react-learn/img/number-filled-board.webp)
+![tic-tac-toe board filled with numbers 1 through 9](/learn/react-learn/img/number-filled-board.webp)
 
 But you now have a problem. Your component named `Square`, really isn't a square anymore. Let's fix that by changing the name to `Board`:
 
@@ -555,7 +555,7 @@ Note how unlike the browser `div`s, your own components `Board` and `Square` mus
 
 Let's take a look:
 
-![one-filled board](https://react.dev/learn/react-learn/img/board-filled-with-ones.webp)
+![one-filled board](/learn/react-learn/img/board-filled-with-ones.webp)
 
 Oh no! You lost the numbered squares you had before. Now each square says "1". To fix this, you will use *props* to pass the value each square should have from the parent component (`Board`) to its child (`Square`).
 
@@ -579,7 +579,7 @@ function Square({ value }) {
 
 Oops, this is not what you wanted:
 
-![value-filled board](https://react.dev/learn/react-learn/img/board-filled-with-value.webp)
+![value-filled board](/learn/react-learn/img/board-filled-with-value.webp)
 
 You wanted to render the JavaScript variable called `value` from your component, not the word "value". To "escape into JavaScript" from JSX, you need curly braces. Add curly braces around `value` in JSX like so:
 
@@ -591,7 +591,7 @@ function Square({ value }) {
 
 For now, you should see an empty board:
 
-![empty board](https://react.dev/learn/react-learn/img/empty-board.webp)
+![empty board](/learn/react-learn/img/empty-board.webp)
 
 This is because the `Board` component hasn't passed the `value` prop to each `Square` component it renders yet. To fix it you'll add the `value` prop to each `Square` component rendered by the `Board` component:
 
@@ -621,7 +621,7 @@ export default function Board() {
 
 Now you should see a grid of numbers again:
 
-![tic-tac-toe board filled with numbers 1 through 9](https://react.dev/learn/react-learn/img/number-filled-board.webp)
+![tic-tac-toe board filled with numbers 1 through 9](/learn/react-learn/img/number-filled-board.webp)
 
 Your updated code should look like this:
 
@@ -801,7 +801,7 @@ function Square() {
 
 By calling this `set` function from an `onClick` handler, you're telling React to re-render that `Square` whenever its `<button>` is clicked. After the update, the `Square`'s `value` will be `'X'`, so you'll see the "X" on the game board. Click on any Square, and "X" should show up:
 
-![adding xes to board](https://react.dev/learn/react-learn/img/tictac-adding-x-s.webp)
+![adding xes to board](/learn/react-learn/img/tictac-adding-x-s.webp)
 
 Each Square has its own state: the `value` stored in each Square is completely independent of the others. When you call a `set` function in a component, React automatically updates the child components inside too.
 
@@ -909,12 +909,12 @@ React Developer Tools let you check the props and the state of your React compon
 
 After you install it, a new *Components* tab will appear in your browser Developer Tools for sites using React. If you're following along in CodeSandbox, you'd need to first open your sandbox preview in a new tab:
 
-![opening in new tab](https://react.dev/learn/react-learn/img/sandbox-new-tab.webp)
+![opening in new tab](/learn/react-learn/img/sandbox-new-tab.webp)
 
 Then, on the preview page, open your browser's DevTools and find the *Components* tab:
 
-![components tab](https://react.dev/learn/react-learn/img/components-tab.webp)
+![components tab](/learn/react-learn/img/components-tab.webp)
 
 To inspect a particular component on the screen, use the button in the top left corner of the Components tab:
 
-![inspecting with devtools](https://react.dev/learn/react-learn/img/devtools-inspect.webp)
+![inspecting with devtools](/learn/react-learn/img/devtools-inspect.webp)

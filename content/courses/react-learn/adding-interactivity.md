@@ -239,15 +239,15 @@ button {
 2. **渲染**组件（在厨房准备订单）
 3. **提交**到 DOM（将订单送到桌前）
 
-![React 就像一个餐厅的服务员，从用户那里获取订单，并将它们送到组件厨房。](https://zh-hans.react.dev/learn/react-learn/img/i-render-and-commit1.webp)
+![React 就像一个餐厅的服务员，从用户那里获取订单，并将它们送到组件厨房。](/learn/react-learn/img/i-render-and-commit1.webp)
 
 *Trigger*
 
-![Card 厨师给 React 提供了一个新鲜的 Card 组件。](https://zh-hans.react.dev/learn/react-learn/img/i-render-and-commit2.webp)
+![Card 厨师给 React 提供了一个新鲜的 Card 组件。](/learn/react-learn/img/i-render-and-commit2.webp)
 
 *Render*
 
-![React 将 Card 送到用户桌前。](https://zh-hans.react.dev/learn/react-learn/img/i-render-and-commit3.webp)
+![React 将 Card 送到用户桌前。](/learn/react-learn/img/i-render-and-commit3.webp)
 
 *Commit*
 

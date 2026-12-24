@@ -21,7 +21,7 @@
 
 在 **命令式编程** 中，以上的过程直接告诉你如何去实现交互。你必须去根据要发生的事情写一些明确的命令去操作 UI。对此有另一种理解方式，想象一下，当你坐在车里的某个人旁边，然后一步一步地告诉他该去哪。
 
-![看起来很焦急的司机代表 JavaScript，乘客命令司机执行一系列复杂的转弯导航。](https://zh-hans.react.dev/learn/react-learn/img/i-imperative-ui-programming.webp)
+![看起来很焦急的司机代表 JavaScript，乘客命令司机执行一系列复杂的转弯导航。](/learn/react-learn/img/i-imperative-ui-programming.webp)
 
 他并不知道你想去哪，只想跟着命令行动。（并且如果你发出了错误的命令，那么你就会到达错误的地方）正因为你必须从加载动画到按钮地“命令”每个元素，所以这种告诉计算机**如何**去更新 UI 的编程方式被称为**命令式编程**
 
@@ -125,7 +125,7 @@ React 正是为了解决这样的问题而诞生的。
 
 在 React 中，你不必直接去操作 UI —— 你不必直接启用、关闭、显示或隐藏组件。相反，你只需要 **声明你想要显示的内容，** React 就会通过计算得出该如何去更新 UI。想象一下，当你上了一辆出租车并且告诉司机你想去哪，而不是事无巨细地告诉他该如何走。将你带到目的地是司机的工作，他们甚至可能知道一些你没有想过并且不知道的捷径！
 
-![React 开着车，一个乘客想要去地图上的一个特定的地方。React 会思考如何带你到目的地。](https://zh-hans.react.dev/learn/react-learn/img/i-declarative-ui-programming.webp)
+![React 开着车，一个乘客想要去地图上的一个特定的地方。React 会思考如何带你到目的地。](/learn/react-learn/img/i-declarative-ui-programming.webp)
 
 ## 声明式地考虑 UI
 
@@ -299,11 +299,11 @@ export default function Form({ status }) {
 - **人为**输入。比如点击按钮、在表单中输入内容，或导航到链接。
 - **计算机**输入。比如网络请求得到反馈、定时器被触发，或加载一张图片。
 
-![一个手指。](https://zh-hans.react.dev/learn/react-learn/img/i-inputs1.webp)
+![一个手指。](/learn/react-learn/img/i-inputs1.webp)
 
 *人为输入*
 
-![许多的 0 和 1。](https://zh-hans.react.dev/learn/react-learn/img/i-inputs2.webp)
+![许多的 0 和 1。](/learn/react-learn/img/i-inputs2.webp)
 
 *计算机输入*
 
@@ -320,7 +320,7 @@ export default function Form({ status }) {
 
 为了可视化这个流程，请尝试在纸上画出圆形标签以表示每个状态，两个状态之间的改变用箭头表示。你可以像这样画出很多流程并且在写代码前解决许多 bug。
 
-![流程图从左到右共有 5 个节点。第一个 'empty' 节点通过 'start typing' 分支与 'typing' 节点相连。'typing' 节点则通过 'press submit' 分支与拥有两个分支的 'submitting' 节点相连。其中 'submitting' 节点左侧通过 'network error' 分支与 'error' 节点相连，而右侧则是通过 'network success' 分支与 'success' 节点相连。](https://zh-hans.react.dev/learn/react-learn/img/responding-to-input-flow.webp)
+![流程图从左到右共有 5 个节点。第一个 'empty' 节点通过 'start typing' 分支与 'typing' 节点相连。'typing' 节点则通过 'press submit' 分支与拥有两个分支的 'submitting' 节点相连。其中 'submitting' 节点左侧通过 'network error' 分支与 'error' 节点相连，而右侧则是通过 'network success' 分支与 'success' 节点相连。](/learn/react-learn/img/responding-to-input-flow.webp)
 
 *表单的各种状态*
 

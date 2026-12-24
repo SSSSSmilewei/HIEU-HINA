@@ -180,8 +180,14 @@ const load = (lang, file) => {
   if (lang === "zh")
     for (const [f, find, replace] of PATCHES) {
       if (f !== file) continue;
-      if (!md.includes(find)) problems.push(`补丁找不到原文：${file}：${find.slice(0, 40)}`);
-      md = md.replace(find, () => replace);
+      if (typeof find === "string") {
+        if (!md.includes(find)) problems.push(`补丁找不到原文：${file}：${find.slice(0, 40)}`);
+        md = md.replace(find, () => replace);
+      } else {
+        const a = md.indexOf(find.from), b = md.indexOf(find.to, a);
+        if (a < 0 || b < 0) problems.push(`补丁找不到原文：${file}：${find.from.slice(0, 40)}`);
+        else md = md.slice(0, a) + replace + md.slice(b);
+      }
     }
   return md;
 };
@@ -193,6 +199,8 @@ function convert(lang, file) {
   md = md.slice(fm[0].length);
   const { text, fences } = protect(md);
   let s = text
+    .replace(/\]\((?=(?:learn|reference)\/)/g, "](/")
+    .replace(/\[([^\]\n]*)\]\(a-javascript-refresher#[^)]*\)/g, "$1")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/^\[(?:comment|TODO)\]: <>.*$/gm, "");
   // 标题锚点：记下来给站内链接用，再连同行内 JSX 注释一起去掉
@@ -283,6 +291,7 @@ function links(md, lang, b, pageId) {
       const p = anchorPage.get(`${b.id}#${hash}`);
       return p && p !== pageId ? `/courses/react-learn/learn/${p}` : null;
     }
+    if (path.startsWith("/learn/react-learn/")) return url;
     const m = /^\/learn(?:\/(.*?))?\/?$/.exec(path);
     if (m) {
       const id = idOfFile.get(m[1] || "index");

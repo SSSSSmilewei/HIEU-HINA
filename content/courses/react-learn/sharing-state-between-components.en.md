@@ -73,11 +73,11 @@ h3, p { margin: 5px 0px; }
 
 Notice how pressing one panel's button does not affect the other panel--they are independent.
 
-![Diagram showing a tree of three components, one parent labeled Accordion and two children labeled Panel. Both Panel components contain isActive with value false.](https://react.dev/learn/react-learn/img/sharing-state-child.webp)
+![Diagram showing a tree of three components, one parent labeled Accordion and two children labeled Panel. Both Panel components contain isActive with value false.](/learn/react-learn/img/sharing-state-child.webp)
 
 *Initially, each `Panel`'s `isActive` state is `false`, so they both appear collapsed*
 
-![The same diagram as the previous, with the isActive of the first child Panel component highlighted indicating a click with the isActive value set to true. The second Panel component still contains value false.](https://react.dev/learn/react-learn/img/sharing-state-child-clicked.webp)
+![The same diagram as the previous, with the isActive of the first child Panel component highlighted indicating a click with the isActive value set to true. The second Panel component still contains value false.](/learn/react-learn/img/sharing-state-child-clicked.webp)
 
 *Clicking either `Panel`'s button will only update that `Panel`'s `isActive` state alone*
 
@@ -266,11 +266,11 @@ h3, p { margin: 5px 0px; }
 
 This completes lifting state up! Moving state into the common parent component allowed you to coordinate the two panels. Using the active index instead of two "is shown" flags ensured that only one panel is active at a given time. And passing down the event handler to the child allowed the child to change the parent's state.
 
-![Diagram showing a tree of three components, one parent labeled Accordion and two children labeled Panel. Accordion contains an activeIndex value of zero which turns into isActive value of true passed to the first Panel, and isActive value of false passed to the second Panel.](https://react.dev/learn/react-learn/img/sharing-state-parent.webp)
+![Diagram showing a tree of three components, one parent labeled Accordion and two children labeled Panel. Accordion contains an activeIndex value of zero which turns into isActive value of true passed to the first Panel, and isActive value of false passed to the second Panel.](/learn/react-learn/img/sharing-state-parent.webp)
 
 *Initially, `Accordion`'s `activeIndex` is `0`, so the first `Panel` receives `isActive = true`*
 
-![The same diagram as the previous, with the activeIndex value of the parent Accordion component highlighted indicating a click with the value changed to one. The flow to both of the children Panel components is also highlighted, and the isActive value passed to each child is set to the opposite: false for the first Panel and true for the second one.](https://react.dev/learn/react-learn/img/sharing-state-parent-clicked.webp)
+![The same diagram as the previous, with the activeIndex value of the parent Accordion component highlighted indicating a click with the value changed to one. The flow to both of the children Panel components is also highlighted, and the isActive value passed to each child is set to the opposite: false for the first Panel and true for the second one.](/learn/react-learn/img/sharing-state-parent-clicked.webp)
 
 *When `Accordion`'s `activeIndex` state changes to `1`, the second `Panel` receives `isActive = true` instead*
 

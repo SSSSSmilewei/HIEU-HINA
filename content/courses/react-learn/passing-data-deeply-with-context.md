@@ -17,11 +17,11 @@
 
 但是当你需要在组件树中深层传递参数以及需要在组件间复用相同的参数时，传递 props 就会变得很麻烦。最近的共同祖先组件可能离需要数据的组件很远，[状态提升](/courses/react-learn/learn/sharing-state-between-components) 到太高的层级会导致 “逐层传递 props” 的情况。
 
-![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in purple. The value flows down to each of the two children, both highlighted in purple.](https://zh-hans.react.dev/learn/react-learn/img/passing-data-lifting-state.webp)
+![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in purple. The value flows down to each of the two children, both highlighted in purple.](/learn/react-learn/img/passing-data-lifting-state.webp)
 
 *状态提升*
 
-![Diagram with a tree of ten nodes, each node with two children or less. The root node contains a bubble representing a value highlighted in purple. The value flows down through the two children, each of which pass the value but do not contain it. The left child passes the value down to two children which are both highlighted purple. The right child of the root passes the value through to one of its two children - the right one, which is highlighted purple. That child passed the value through its single child, which passes it down to both of its two children, which are highlighted purple.](https://zh-hans.react.dev/learn/react-learn/img/passing-data-prop-drilling.webp)
+![Diagram with a tree of ten nodes, each node with two children or less. The root node contains a bubble representing a value highlighted in purple. The value flows down through the two children, each of which pass the value but do not contain it. The left child passes the value down to two children which are both highlighted purple. The right child of the root passes the value through to one of its two children - the right one, which is highlighted purple. That child passed the value through its single child, which passes it down to both of its two children, which are highlighted purple.](/learn/react-learn/img/passing-data-prop-drilling.webp)
 
 *Prop 逐级透传*
 
@@ -213,11 +213,11 @@ export default function Heading({ level, children }) {
 
 Context 可以让父节点，甚至是很远的父节点都可以为其内部的整个组件树提供数据。
 
-![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in orange which projects down to the two children, each highlighted in orange.](https://zh-hans.react.dev/learn/react-learn/img/passing-data-context-close.webp)
+![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in orange which projects down to the two children, each highlighted in orange.](/learn/react-learn/img/passing-data-context-close.webp)
 
 *同级子组件使用 context*
 
-![Diagram with a tree of ten nodes, each node with two children or less. The root parent node contains a bubble representing a value highlighted in orange. The value projects down directly to four leaves and one intermediate component in the tree, which are all highlighted in orange. None of the other intermediate components are highlighted.](https://zh-hans.react.dev/learn/react-learn/img/passing-data-context-far.webp)
+![Diagram with a tree of ten nodes, each node with two children or less. The root parent node contains a bubble representing a value highlighted in orange. The value projects down directly to four leaves and one intermediate component in the tree, which are all highlighted in orange. None of the other intermediate components are highlighted.](/learn/react-learn/img/passing-data-context-far.webp)
 
 *远亲组件使用 context*
 

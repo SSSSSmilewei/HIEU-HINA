@@ -389,11 +389,11 @@ Hooks are more restrictive than other functions. You can only call Hooks *at the
 
 In the previous example, each `MyButton` had its own independent `count`, and when each button was clicked, only the `count` for the button clicked changed:
 
-![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. Both MyButton components contain a count with value zero.](https://react.dev/learn/react-learn/img/sharing-data-child.webp)
+![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. Both MyButton components contain a count with value zero.](/learn/react-learn/img/sharing-data-child.webp)
 
 *Initially, each `MyButton`'s `count` state is `0`*
 
-![The same diagram as the previous, with the count of the first child MyButton component highlighted indicating a click with the count value incremented to one. The second MyButton component still contains value zero.](https://react.dev/learn/react-learn/img/sharing-data-child-clicked.webp)
+![The same diagram as the previous, with the count of the first child MyButton component highlighted indicating a click with the count value incremented to one. The second MyButton component still contains value zero.](/learn/react-learn/img/sharing-data-child-clicked.webp)
 
 *The first `MyButton` updates its `count` to `1`*
 
@@ -403,11 +403,11 @@ To make both `MyButton` components display the same `count` and update together,
 
 In this example, it is `MyApp`:
 
-![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. MyApp contains a count value of zero which is passed down to both of the MyButton components, which also show value zero.](https://react.dev/learn/react-learn/img/sharing-data-parent.webp)
+![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. MyApp contains a count value of zero which is passed down to both of the MyButton components, which also show value zero.](/learn/react-learn/img/sharing-data-parent.webp)
 
 *Initially, `MyApp`'s `count` state is `0` and is passed down to both children*
 
-![The same diagram as the previous, with the count of the parent MyApp component highlighted indicating a click with the value incremented to one. The flow to both of the children MyButton components is also highlighted, and the count value in each child is set to one indicating the value was passed down.](https://react.dev/learn/react-learn/img/sharing-data-parent-clicked.webp)
+![The same diagram as the previous, with the count of the parent MyApp component highlighted indicating a click with the value incremented to one. The flow to both of the children MyButton components is also highlighted, and the count value in each child is set to one indicating the value was passed down.](/learn/react-learn/img/sharing-data-parent-clicked.webp)
 
 *On click, `MyApp` updates its `count` state to `1` and passes it down to both children*
 

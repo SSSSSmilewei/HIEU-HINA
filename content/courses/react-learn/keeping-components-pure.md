@@ -75,7 +75,7 @@ export default function App() {
 
 你可以把你的组件当作食谱：如果你遵循它们，并且在烹饪过程中不引入新食材，你每次都会得到相同的菜肴。那这道 “菜肴” 就是组件用于 React [渲染](/courses/react-learn/learn/render-and-commit) 的 JSX。
 
-![A tea recipe for x people: take x cups of water, add x spoons of tea and 0.5x spoons of spices, and 0.5x cups of milk](https://zh-hans.react.dev/learn/react-learn/img/i-puritea-recipe.webp)
+![A tea recipe for x people: take x cups of water, add x spoons of tea and 0.5x spoons of spices, and 0.5x cups of milk](/learn/react-learn/img/i-puritea-recipe.webp)
 
 ## 副作用：（不符合）预期的后果
 

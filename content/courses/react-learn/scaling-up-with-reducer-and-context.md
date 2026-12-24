@@ -929,7 +929,7 @@ ul, li { margin: 0; padding: 0; }
 
 </details>
 
-**state 仍然 “存在于” 顶层 `Task` 组件中，由 `useReducer` 进行管理**。不过，组件树里的组件只要导入这些 context 之后就可以获取 `tasks` 和 `dispatch`。
+**state 仍然 “存在于” 顶层 `TaskApp` 组件中，由 `useReducer` 进行管理**。不过，组件树里的组件只要导入这些 context 之后就可以获取 `tasks` 和 `dispatch`。
 
 ## 将相关逻辑迁移到一个文件当中
 

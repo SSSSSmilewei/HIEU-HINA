@@ -14,21 +14,21 @@
 
 The Web has been built on HTML, CSS, and JavaScript. For many years, web developers kept content in HTML, design in CSS, and logic in JavaScript—often in separate files! Content was marked up inside HTML while the page's logic lived separately in JavaScript:
 
-![HTML markup with purple background and a div with two child tags: p and form.](https://react.dev/learn/react-learn/img/writing-jsx-html.webp)
+![HTML markup with purple background and a div with two child tags: p and form.](/learn/react-learn/img/writing-jsx-html.webp)
 
 *HTML*
 
-![Three JavaScript handlers with yellow background: onSubmit, onLogin, and onClick.](https://react.dev/learn/react-learn/img/writing-jsx-js.webp)
+![Three JavaScript handlers with yellow background: onSubmit, onLogin, and onClick.](/learn/react-learn/img/writing-jsx-js.webp)
 
 *JavaScript*
 
 But as the Web became more interactive, logic increasingly determined content. JavaScript was in charge of the HTML! This is why **in React, rendering logic and markup live together in the same place—components.**
 
-![React component with HTML and JavaScript from previous examples mixed. Function name is Sidebar which calls the function isLoggedIn, highlighted in yellow. Nested inside the function highlighted in purple is the p tag from before, and a Form tag referencing the component shown in the next diagram.](https://react.dev/learn/react-learn/img/writing-jsx-sidebar.webp)
+![React component with HTML and JavaScript from previous examples mixed. Function name is Sidebar which calls the function isLoggedIn, highlighted in yellow. Nested inside the function highlighted in purple is the p tag from before, and a Form tag referencing the component shown in the next diagram.](/learn/react-learn/img/writing-jsx-sidebar.webp)
 
 *`Sidebar.js` React component*
 
-![React component with HTML and JavaScript from previous examples mixed. Function name is Form containing two handlers onClick and onSubmit highlighted in yellow. Following the handlers is HTML highlighted in purple. The HTML contains a form element with a nested input element, each with an onClick prop.](https://react.dev/learn/react-learn/img/writing-jsx-form.webp)
+![React component with HTML and JavaScript from previous examples mixed. Function name is Form containing two handlers onClick and onSubmit highlighted in yellow. Following the handlers is HTML highlighted in purple. The HTML contains a form element with a nested input element, each with an onClick prop.](/learn/react-learn/img/writing-jsx-form.webp)
 
 *`Form.js` React component*
 

@@ -17,15 +17,15 @@ Imagine that your components are cooks in the kitchen, assembling tasty dishes f
 2. **Rendering** the component (preparing the order in the kitchen)
 3. **Committing** to the DOM (placing the order on the table)
 
-![React as a server in a restaurant, fetching orders from the users and delivering them to the Component Kitchen.](https://react.dev/learn/react-learn/img/i-render-and-commit1.webp)
+![React as a server in a restaurant, fetching orders from the users and delivering them to the Component Kitchen.](/learn/react-learn/img/i-render-and-commit1.webp)
 
 *Trigger*
 
-![The Card Chef gives React a fresh Card component.](https://react.dev/learn/react-learn/img/i-render-and-commit2.webp)
+![The Card Chef gives React a fresh Card component.](/learn/react-learn/img/i-render-and-commit2.webp)
 
 *Render*
 
-![React delivers the Card to the user at their table.](https://react.dev/learn/react-learn/img/i-render-and-commit3.webp)
+![React delivers the Card to the user at their table.](/learn/react-learn/img/i-render-and-commit3.webp)
 
 *Commit*
 
@@ -69,15 +69,15 @@ Try commenting out the `root.render()` call and see the component disappear!
 
 Once the component has been initially rendered, you can trigger further renders by updating its state with the [`set` function.](https://react.dev/reference/react/useState#setstate) Updating your component's state automatically queues a render. (You can imagine these as a restaurant guest ordering tea, dessert, and all sorts of things after putting in their first order, depending on the state of their thirst or hunger.)
 
-![React as a server in a restaurant, serving a Card UI to the user, represented as a patron with a cursor for their head. The patron expresses they want a pink card, not a black one!](https://react.dev/learn/react-learn/img/i-rerender1.webp)
+![React as a server in a restaurant, serving a Card UI to the user, represented as a patron with a cursor for their head. The patron expresses they want a pink card, not a black one!](/learn/react-learn/img/i-rerender1.webp)
 
 *State update...*
 
-![React returns to the Component Kitchen and tells the Card Chef they need a pink Card.](https://react.dev/learn/react-learn/img/i-rerender2.webp)
+![React returns to the Component Kitchen and tells the Card Chef they need a pink Card.](/learn/react-learn/img/i-rerender2.webp)
 
 *...triggers...*
 
-![The Card Chef gives React the pink Card.](https://react.dev/learn/react-learn/img/i-rerender3.webp)
+![The Card Chef gives React the pink Card.](/learn/react-learn/img/i-rerender3.webp)
 
 *...render!*
 
@@ -181,7 +181,7 @@ This works because during this last step, React only updates the content of `<h1
 
 After rendering is done and React updated the DOM, the browser will repaint the screen. Although this process is known as "browser rendering", we'll refer to it as "painting" to avoid confusion throughout the docs.
 
-![A browser painting 'still life with card element'.](https://react.dev/learn/react-learn/img/i-browser-paint.webp)
+![A browser painting 'still life with card element'.](/learn/react-learn/img/i-browser-paint.webp)
 
 ## Recap
 

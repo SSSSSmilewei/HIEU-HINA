@@ -389,11 +389,11 @@ Hook 比普通函数更为严格。你只能在你的组件（或其他 Hook）�
 
 在前面的示例中，每个 `MyButton` 都有自己独立的 `count`，当每个按钮被点击时，只有被点击按钮的 `count` 才会发生改变：
 
-![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. Both MyButton components contain a count with value zero.](https://zh-hans.react.dev/learn/react-learn/img/sharing-data-child.webp)
+![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. Both MyButton components contain a count with value zero.](/learn/react-learn/img/sharing-data-child.webp)
 
 *起初，每个 `MyButton` 的 `count` state 均为 `0`*
 
-![The same diagram as the previous, with the count of the first child MyButton component highlighted indicating a click with the count value incremented to one. The second MyButton component still contains value zero.](https://zh-hans.react.dev/learn/react-learn/img/sharing-data-child-clicked.webp)
+![The same diagram as the previous, with the count of the first child MyButton component highlighted indicating a click with the count value incremented to one. The second MyButton component still contains value zero.](/learn/react-learn/img/sharing-data-child-clicked.webp)
 
 *第一个 `MyButton` 会将 `count` 更新为 `1`*
 
@@ -403,11 +403,11 @@ Hook 比普通函数更为严格。你只能在你的组件（或其他 Hook）�
 
 在这个示例中，它是 `MyApp`：
 
-![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. MyApp contains a count value of zero which is passed down to both of the MyButton components, which also show value zero.](https://zh-hans.react.dev/learn/react-learn/img/sharing-data-parent.webp)
+![Diagram showing a tree of three components, one parent labeled MyApp and two children labeled MyButton. MyApp contains a count value of zero which is passed down to both of the MyButton components, which also show value zero.](/learn/react-learn/img/sharing-data-parent.webp)
 
 *起初，`MyApp` 的 `count` state 为 `0` 并传递给了两个子组件*
 
-![The same diagram as the previous, with the count of the parent MyApp component highlighted indicating a click with the value incremented to one. The flow to both of the children MyButton components is also highlighted, and the count value in each child is set to one indicating the value was passed down.](https://zh-hans.react.dev/learn/react-learn/img/sharing-data-parent-clicked.webp)
+![The same diagram as the previous, with the count of the parent MyApp component highlighted indicating a click with the value incremented to one. The flow to both of the children MyButton components is also highlighted, and the count value in each child is set to one indicating the value was passed down.](/learn/react-learn/img/sharing-data-parent-clicked.webp)
 
 *点击后，`MyApp` 将 `count` state 更新为 `1`，并将其传递给两个子组件*
 

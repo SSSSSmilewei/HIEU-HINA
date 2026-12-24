@@ -359,7 +359,7 @@ export function getImageUrl(person, size = 's') {
 
 可以将带有 `children` prop 的组件看作有一个“洞”，可以由其父组件使用任意 JSX 来“填充”。你会经常使用 `children` prop 来进行视觉包装：面板、网格等等。
 
-![A puzzle-like Card tile with a slot for "children" pieces like text and Avatar](https://zh-hans.react.dev/learn/react-learn/img/i-children-prop.webp)
+![A puzzle-like Card tile with a slot for "children" pieces like text and Avatar](/learn/react-learn/img/i-children-prop.webp)
 
 ## Props 如何随时间变化
 

@@ -17,11 +17,11 @@
 
 But passing props can become verbose and inconvenient when you need to pass some prop deeply through the tree, or if many components need the same prop. The nearest common ancestor could be far removed from the components that need data, and [lifting state up](/courses/react-learn/learn/sharing-state-between-components) that high can lead to a situation called "prop drilling".
 
-![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in purple. The value flows down to each of the two children, both highlighted in purple.](https://react.dev/learn/react-learn/img/passing-data-lifting-state.webp)
+![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in purple. The value flows down to each of the two children, both highlighted in purple.](/learn/react-learn/img/passing-data-lifting-state.webp)
 
 *Lifting state up*
 
-![Diagram with a tree of ten nodes, each node with two children or less. The root node contains a bubble representing a value highlighted in purple. The value flows down through the two children, each of which pass the value but do not contain it. The left child passes the value down to two children which are both highlighted purple. The right child of the root passes the value through to one of its two children - the right one, which is highlighted purple. That child passed the value through its single child, which passes it down to both of its two children, which are highlighted purple.](https://react.dev/learn/react-learn/img/passing-data-prop-drilling.webp)
+![Diagram with a tree of ten nodes, each node with two children or less. The root node contains a bubble representing a value highlighted in purple. The value flows down through the two children, each of which pass the value but do not contain it. The left child passes the value down to two children which are both highlighted purple. The right child of the root passes the value through to one of its two children - the right one, which is highlighted purple. That child passed the value through its single child, which passes it down to both of its two children, which are highlighted purple.](/learn/react-learn/img/passing-data-prop-drilling.webp)
 
 *Prop drilling*
 
@@ -213,11 +213,11 @@ You can't do it with props alone. This is where context comes into play. You wil
 
 Context lets a parent--even a distant one!--provide some data to the entire tree inside of it.
 
-![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in orange which projects down to the two children, each highlighted in orange.](https://react.dev/learn/react-learn/img/passing-data-context-close.webp)
+![Diagram with a tree of three components. The parent contains a bubble representing a value highlighted in orange which projects down to the two children, each highlighted in orange.](/learn/react-learn/img/passing-data-context-close.webp)
 
 *Using context in close children*
 
-![Diagram with a tree of ten nodes, each node with two children or less. The root parent node contains a bubble representing a value highlighted in orange. The value projects down directly to four leaves and one intermediate component in the tree, which are all highlighted in orange. None of the other intermediate components are highlighted.](https://react.dev/learn/react-learn/img/passing-data-context-far.webp)
+![Diagram with a tree of ten nodes, each node with two children or less. The root parent node contains a bubble representing a value highlighted in orange. The value projects down directly to four leaves and one intermediate component in the tree, which are all highlighted in orange. None of the other intermediate components are highlighted.](/learn/react-learn/img/passing-data-context-far.webp)
 
 *Using context in distant children*
 
