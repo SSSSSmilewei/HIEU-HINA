@@ -119,18 +119,14 @@ function split(md) {
     if (!sections.length || (!code && /^## /.test(line))) sections.push("");
     sections[sections.length - 1] += `${line}\n`;
   }
-  const n = Math.ceil(size / (LIMIT * 0.9));
   const parts = [];
   let cur = "";
-  let done = 0;
   for (const s of sections) {
-    const b = Buffer.byteLength(s);
-    if (cur && parts.length < n - 1 && done + b / 2 > ((parts.length + 1) * size) / n) {
+    if (cur && Buffer.byteLength(cur + s) > LIMIT) {
       parts.push(cur);
       cur = "";
     }
     cur += s;
-    done += b;
   }
   return [...parts, cur];
 }
@@ -297,7 +293,7 @@ for (const p of pages) {
       });
     out.push(cites(line));
   }
-  let body = unwrap(out.join("\n"))
+  let body = unwrap(out.join("\n").replace(/损失(上|下)式/g, "$1面的损失公式"))
     .replace(/\n{3,}/g, "\n\n")
     .trim();
   body = body.replace(/^(# .*)\n/, `$1\n\n${HEADER}\n`);

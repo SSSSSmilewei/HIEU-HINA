@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-clone-bare",
+  "type": "text",
+  "origin": "review",
+  "title": "导出裸仓库",
+  "prompt": "补全命令，从现有仓库导出一个裸仓库：`git clone ____ my_project my_project.git`",
+  "answer": [
+   "--bare"
+  ],
+  "explain": "`--bare` 克隆出的目录不带工作目录，习惯上以 `.git` 结尾。"
+ },
+ {
+  "id": "q-shared",
+  "type": "choice",
+  "origin": "review",
+  "title": "组写权限",
+  "prompt": "多人通过各自账号向同一个服务器仓库推送，初始化时应加什么选项来设置组写权限？",
+  "options": [
+   "`git init --bare --shared`",
+   "`git init --bare --global`",
+   "`git init --bare --force`"
+  ],
+  "answer": 0,
+  "explain": "`--shared` 会让仓库目录具有组可写权限。"
+ }
+]

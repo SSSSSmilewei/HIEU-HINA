@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-alias",
+  "type": "choice",
+  "origin": "review",
+  "title": "别名展开",
+  "prompt": "设置 `git config --global alias.unstage \"reset HEAD --\"` 后，`git unstage a.c` 等价于什么？",
+  "options": [
+   "`git reset HEAD -- a.c`",
+   "`git reset --hard a.c`",
+   "`git checkout -- a.c`"
+  ],
+  "answer": 0,
+  "explain": "别名只是把名字替换成对应的命令，再接上你给的参数。"
+ }
+]

@@ -473,7 +473,7 @@ img {
 .me-card {
   margin-top: auto;
   padding: 10px;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   background: var(--well);
   display: flex;
   align-items: center;
@@ -1310,7 +1310,7 @@ textarea.input {
   bottom: 16px;
   width: min(460px, calc(100% - 32px));
   padding: 20px 22px 22px;
-  border-radius: 24px;
+  border-radius: var(--r-card);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1493,7 +1493,7 @@ a.course-title:hover {
 }
 .why-box {
   padding: 16px 18px;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   background: var(--tint);
   display: flex;
   gap: 12px;
@@ -1511,7 +1511,7 @@ a.course-title:hover {
 }
 .unit {
   padding: 12px 14px;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -3538,7 +3538,7 @@ pre.code code {
 .mm-group {
   width: 180px;
   padding: 8px 12px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: var(--well);
 }
 .mm-group .mm-title {
@@ -3547,7 +3547,7 @@ pre.code code {
 .mm-course,
 .mm-link {
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: var(--surface);
   border: 1px solid var(--line);
   transition: border-color var(--t-fast) var(--ease);
@@ -3636,7 +3636,7 @@ pre.code code {
 .signature-pad {
   width: 100%;
   height: 200px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   border: 1px dashed var(--line-strong);
   background: #ffffff;
   touch-action: none;
@@ -4352,7 +4352,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   gap: 12px;
   padding: 12px 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: none;
   color: var(--ink);
   text-align: left;
@@ -4444,7 +4444,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   gap: 12px;
   padding: 12px 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: none;
   color: var(--ink);
   text-align: left;
@@ -4633,7 +4633,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: var(--well);
   color: inherit;
   text-decoration: none;

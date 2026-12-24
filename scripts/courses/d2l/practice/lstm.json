@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "记忆元更新",
+  "prompt": "标量情形：$C_{t-1}=10$，遗忘门 $F=0.5$，输入门 $I=1$，候选记忆元 $\\tilde C=2$。$C_t$ 是多少？",
+  "answer": [
+   "7",
+   "7.0"
+  ],
+  "explain": "$C_t=F C_{t-1}+I\\tilde C=5+2=7$。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "对外传递",
+  "prompt": "LSTM 中哪个量会传给输出层？",
+  "options": [
+   "隐状态",
+   "记忆元",
+   "遗忘门",
+   "候选记忆元"
+  ],
+  "answer": 0,
+  "explain": "记忆元是内部信息，经输出门过滤后形成隐状态。"
+ }
+]

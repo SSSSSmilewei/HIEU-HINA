@@ -1,0 +1,45 @@
+[
+ {
+  "id": "q-caret-tilde",
+  "type": "choice",
+  "origin": "review",
+  "title": "祖先引用",
+  "prompt": "提交 M 是一次合并提交，第一父提交是 A，第二父提交是 B；A 的父提交是 C。`M~2` 和 `M^2` 分别是哪个提交？",
+  "options": [
+   "`M~2` 是 C，`M^2` 是 B",
+   "`M~2` 是 B，`M^2` 是 C",
+   "`M~2` 和 `M^2` 都是 C"
+  ],
+  "answer": 0,
+  "explain": "`~n` 沿第一父提交向上走 n 步；`^2` 取合并提交的第二个父提交。"
+ },
+ {
+  "id": "q-dots",
+  "type": "choice",
+  "origin": "review",
+  "title": "双点与三点",
+  "prompt": "`master` 上有独有提交 E、F，`experiment` 上有独有提交 C、D。`git log master...experiment` 显示哪些？",
+  "options": [
+   "C、D、E、F",
+   "只有 C、D",
+   "只有 E、F",
+   "两者的共同祖先"
+  ],
+  "answer": 0,
+  "explain": "三点语法取只能被两个引用之一到达的提交；两点 `master..experiment` 才是只有 C、D。"
+ },
+ {
+  "id": "q-reflog",
+  "type": "choice",
+  "origin": "review",
+  "title": "引用日志",
+  "prompt": "刚克隆的仓库里能用 `HEAD@{2.months.ago}` 看到原作者两个月前本地的操作吗？",
+  "options": [
+   "不能，引用日志只记录本机发生过的移动",
+   "能，引用日志会随克隆一起复制",
+   "能，但只限 `master` 分支上的记录"
+  ],
+  "answer": 0,
+  "explain": "引用日志是本地的，记录的是你这个仓库里 `HEAD` 和分支的历史位置。"
+ }
+]

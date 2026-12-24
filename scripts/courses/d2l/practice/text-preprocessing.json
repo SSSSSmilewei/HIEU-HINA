@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "词表的作用",
+  "prompt": "词表（vocabulary）做什么？",
+  "options": [
+   "把词元和数字索引相互对应",
+   "把整个句子翻译成另一种自然语言",
+   "删除文本里的所有名词",
+   "计算每个句子的情感分数"
+  ],
+  "answer": 0,
+  "explain": "模型处理数字，词表负责字符串到整数的映射。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "词元个数",
+  "prompt": "按字符词元化字符串 `to be`（含中间空格），得到几个词元？",
+  "answer": [
+   "5"
+  ],
+  "explain": "`t`、`o`、空格、`b`、`e`。"
+ }
+]

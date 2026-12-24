@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-enforce",
+  "type": "choice",
+  "origin": "review",
+  "title": "在哪里强制",
+  "prompt": "要保证不符合格式的提交说明无法进入共享仓库，检查应放在哪里？",
+  "options": [
+   "服务器端的 `update` 或 `pre-receive` 钩子",
+   "每个人本地的 `commit-msg` 钩子",
+   "每个人克隆下来的仓库的 `pre-commit` 钩子"
+  ],
+  "answer": 0,
+  "explain": "本地钩子可以被跳过或根本没装，只有服务器端能强制。"
+ }
+]

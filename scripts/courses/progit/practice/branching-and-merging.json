@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q-ff",
+  "type": "choice",
+  "origin": "review",
+  "title": "快进合并",
+  "prompt": "`master` 指向 C2；从它分出的 `hotfix` 上有一次提交 C4，`master` 没有新提交。在 `master` 上执行 `git merge hotfix` 后？",
+  "options": [
+   "`master` 直接移到 C4，不产生新提交",
+   "生成一个有两个父提交的合并提交",
+   "C4 被复制成新提交接到 `master` 上"
+  ],
+  "answer": 0,
+  "explain": "C4 是 C2 的直接后继，没有分歧可解决，Git 只需把指针前移，即快进。"
+ },
+ {
+  "id": "q-three-way",
+  "type": "choice",
+  "origin": "review",
+  "title": "三方合并",
+  "prompt": "两个分支从 C2 分叉后各有新提交，合并且无冲突。结果是什么？",
+  "options": [
+   "生成一个有两个父提交的新合并提交",
+   "两条分支的提交按时间排成一条直线",
+   "当前分支指针移到对方分支的末端"
+  ],
+  "answer": 0,
+  "explain": "Git 用两个末端和共同祖先做三方合并。排成直线是变基的效果。"
+ },
+ {
+  "id": "q-conflict",
+  "type": "choice",
+  "origin": "review",
+  "title": "解决冲突",
+  "prompt": "合并时 `index.html` 冲突。你编辑好文件、删掉冲突标记之后，接下来应当做什么？",
+  "options": [
+   "`git add index.html`，再 `git commit`",
+   "再运行一次 `git merge`，让它重新合并",
+   "直接 `git push`"
+  ],
+  "answer": 0,
+  "explain": "暂存文件等于告诉 Git 冲突已解决，提交后合并才完成。"
+ },
+ {
+  "id": "q-markers",
+  "type": "choice",
+  "origin": "review",
+  "title": "读冲突标记",
+  "prompt": "在 `master` 上合并 `iss53` 出现下面的内容，哪一行属于 `master`？\n\n```text\n<<<<<<< HEAD:index.html\nAAA\n=======\nBBB\n>>>>>>> iss53:index.html\n```",
+  "options": [
+   "`AAA`",
+   "`BBB`",
+   "两行都是",
+   "两行都不是"
+  ],
+  "answer": 0,
+  "explain": "`<<<<<<< HEAD` 到 `=======` 之间是当前分支的版本，下半部分来自被合并的分支。",
+  "keepOrder": true
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-gitdir",
+  "type": "choice",
+  "origin": "review",
+  "title": ".git 里有什么",
+  "prompt": "下面哪一项是 `.git` 目录中保存实际数据内容的地方？",
+  "options": [
+   "`objects` 目录",
+   "`HEAD` 文件",
+   "`hooks` 目录"
+  ],
+  "answer": 0,
+  "explain": "`objects` 是对象数据库；`HEAD` 指出当前分支；`hooks` 放钩子脚本。"
+ },
+ {
+  "id": "q-porcelain",
+  "type": "text",
+  "origin": "review",
+  "title": "两类命令",
+  "prompt": "`hash-object`、`cat-file` 这类为脚本和内部使用设计的命令，叫作底层命令还是上层命令？填四个字。",
+  "answer": [
+   "底层命令"
+  ],
+  "explain": "底层命令（plumbing）做基础工作；`add`、`commit` 等是上层命令（porcelain）。"
+ }
+]

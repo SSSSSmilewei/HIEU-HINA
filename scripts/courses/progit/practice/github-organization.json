@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-team",
+  "type": "choice",
+  "origin": "review",
+  "title": "团队权限",
+  "prompt": "在 GitHub 组织里给一批人统一授予某些仓库的权限，应使用？",
+  "options": [
+   "团队（Team）",
+   "标签（Tag）",
+   "分叉（Fork）"
+  ],
+  "answer": 0,
+  "explain": "组织下的团队关联成员和仓库，并设置读、写、管理权限。"
+ }
+]

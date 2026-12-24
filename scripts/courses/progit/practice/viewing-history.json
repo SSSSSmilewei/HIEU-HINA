@@ -1,0 +1,69 @@
+[
+ {
+  "id": "q-log-p",
+  "type": "choice",
+  "origin": "review",
+  "title": "看改了什么",
+  "prompt": "想查看最近两次提交各自引入的具体差异，用哪条命令？",
+  "options": [
+   "`git log -p -2`",
+   "`git log --stat -2`",
+   "`git log --oneline -2`"
+  ],
+  "answer": 0,
+  "explain": "`-p` 按补丁格式显示每次提交的差异；`--stat` 只有各文件增删行数的统计。"
+ },
+ {
+  "id": "q-pretty",
+  "type": "text",
+  "origin": "review",
+  "title": "格式占位符",
+  "prompt": "`git log --pretty=format:\"%h - %an : %s\"` 中，哪个占位符代表提交说明？",
+  "answer": [
+   "%s"
+  ],
+  "explain": "`%h` 是简写哈希，`%an` 是作者名字，`%s` 是提交说明。"
+ },
+ {
+  "id": "q-pickaxe",
+  "type": "choice",
+  "origin": "review",
+  "title": "按内容查历史",
+  "prompt": "想找出是哪些提交添加或删除了对函数 `parse_line` 的引用，用哪条？",
+  "options": [
+   "`git log -S parse_line`",
+   "`git log --grep=parse_line`",
+   "`git log --author=parse_line`"
+  ],
+  "answer": 0,
+  "explain": "`-S` 按改动内容中字符串出现次数的变化过滤；`--grep` 搜的是提交说明。"
+ },
+ {
+  "id": "q-count-authors",
+  "type": "code",
+  "origin": "review",
+  "title": "统计提交次数",
+  "lang": "python",
+  "prompt": "输入是 `git log --pretty=format:\"%h|%an|%s\"` 的输出，每行一次提交：简写哈希、作者、提交说明，用 `|` 分隔（提交说明里也可能含有 `|`，作者名里不含）。\n\n按提交次数从多到少输出每位作者，格式 `作者 次数`；次数相同按作者名字典序。\n\n样例输入：\n\n```text\na1b2c3d|Li Lei|init\n9f8e7d6|Han Meimei|add README\n1234abc|Li Lei|fix a|b\n```\n\n样例输出：\n\n```text\nLi Lei 2\nHan Meimei 1\n```",
+  "starter": "import sys\n\ncount = {}\nfor line in sys.stdin.read().splitlines():\n    pass  # TODO: 取出作者并计数\n\n# TODO: 排序后输出\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "a1b2c3d|Li Lei|init\n9f8e7d6|Han Meimei|add README\n1234abc|Li Lei|fix a|b\n",
+    "stdout": "Li Lei 2\nHan Meimei 1\n"
+   },
+   {
+    "name": "次数相同",
+    "stdin": "1|bob|x\n2|alice|y\n",
+    "stdout": "alice 1\nbob 1\n"
+   },
+   {
+    "name": "只有一人",
+    "stdin": "1|A|m\n2|A|m\n3|A|m\n",
+    "stdout": "A 3\n"
+   }
+  ],
+  "hint": "`line.split(\"|\", 2)` 只切两刀。排序键可以用 `(-次数, 名字)`。",
+  "explain": "限制切分次数，提交说明里的 `|` 就不会影响结果；用负的次数作第一排序键，即可一次排出降序和同次数时的字典序。"
+ }
+]

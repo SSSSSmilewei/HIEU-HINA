@@ -1,0 +1,63 @@
+[
+ {
+  "id": "q-types",
+  "type": "choice",
+  "origin": "review",
+  "title": "对象类型",
+  "prompt": "保存「目录里有哪些文件、各叫什么名字」的是哪种对象？",
+  "options": [
+   "树对象",
+   "数据对象（blob）",
+   "提交对象"
+  ],
+  "answer": 0,
+  "explain": "blob 只存文件内容，不存文件名；树对象记录名字、模式和指向的对象。"
+ },
+ {
+  "id": "q-same",
+  "type": "choice",
+  "origin": "review",
+  "title": "相同内容",
+  "prompt": "两个文件名不同、内容完全相同的文件，暂存后对象库里新增几个 blob？",
+  "options": [
+   "1 个",
+   "2 个",
+   "0 个"
+  ],
+  "answer": 0,
+  "explain": "blob 的 SHA-1 只由内容（加类型和长度的头部）决定，相同内容只存一份。"
+ },
+ {
+  "id": "q-blob-sha",
+  "type": "code",
+  "origin": "review",
+  "title": "计算 blob 哈希",
+  "lang": "python",
+  "prompt": "Git 数据对象的 SHA-1 是对「`blob` + 空格 + 内容字节数 + 一个空字节 + 内容」计算的。\n\n从标准输入读入全部内容（按字节读，含换行符），输出它作为 blob 对象的 40 位十六进制 SHA-1。\n\n样例输入（`what is up, doc?`，末尾**没有**换行）的输出：`bd9dbf5aae1a3862dd1526723246b20206e5fc37`",
+  "starter": "import hashlib\nimport sys\n\ndata = sys.stdin.buffer.read()\n\n# TODO: 拼上头部再计算\nprint(hashlib.sha1(data).hexdigest())\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "what is up, doc?",
+    "stdout": "bd9dbf5aae1a3862dd1526723246b20206e5fc37\n"
+   },
+   {
+    "name": "带换行",
+    "stdin": "test content\n",
+    "stdout": "d670460b4b4aece5915caf5c68d12f560a9fe3e4\n"
+   },
+   {
+    "name": "空内容",
+    "stdin": "",
+    "stdout": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\n"
+   },
+   {
+    "name": "中文按字节数",
+    "stdin": "版本\n",
+    "stdout": "36589698539b535879cb2bca1a2b22268616e9cd\n"
+   }
+  ],
+  "hint": "头部是 `b\"blob %d\\0\" % len(data)`，长度是字节数而不是字符数。",
+  "explain": "Git 在内容前拼接类型、长度和空字节后再做 SHA-1，所以它和直接对文件做 `sha1sum` 的结果不同。"
+ }
+]

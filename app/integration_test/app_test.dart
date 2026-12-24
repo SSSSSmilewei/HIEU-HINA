@@ -28,6 +28,8 @@ import 'package:hiana_app/widgets/common.dart' show WideButton;
 import 'package:hiana_app/widgets/ui.dart';
 import 'package:integration_test/integration_test.dart';
 
+import 'native_pages.dart';
+
 const _account = String.fromEnvironment('IT_ACCOUNT', defaultValue: '254030411');
 const _password = String.fromEnvironment('IT_PASSWORD', defaultValue: 'Passw0rd!x');
 
@@ -67,6 +69,7 @@ void main() {
     WidgetTester t, {
     bool login = true,
     Size size = const Size(390, 844),
+    List<Override> overrides = const [],
   }) async {
     t.view.physicalSize = size;
     t.view.devicePixelRatio = 1.0;
@@ -74,7 +77,7 @@ void main() {
     final store = TokenStore();
     await store.clear();
     if (login) await ApiClient(store).login(_account, _password);
-    await t.pumpWidget(const ProviderScope(child: HianaApp()));
+    await t.pumpWidget(ProviderScope(key: UniqueKey(), overrides: overrides, child: const HianaApp()));
     await _until(t, () => find.byType(HomeShell).evaluate().isNotEmpty, 'App 启动');
     await _settle(t, 8);
   }
@@ -304,18 +307,13 @@ void main() {
     });
   });
 
+  nativePagesTests(boot: boot, until: _until, shot: _shot, shots: _shots.isNotEmpty);
+
   group('截图', () {
     testWidgets('关键界面存成 PNG', (t) async {
       if (_shots.isEmpty) return;
       await boot(t);
-      Future<void> shot(String name) async {
-        await _settle(t, 6);
-        final layer = t.binding.renderViews.first.debugLayer! as OffsetLayer;
-        final size = t.view.physicalSize;
-        final img = await t.runAsync(() => layer.toImage(Offset.zero & size));
-        final data = await t.runAsync(() => img!.toByteData(format: ui.ImageByteFormat.png));
-        File('$_shots/c-$name.png').writeAsBytesSync(data!.buffer.asUint8List());
-      }
+      Future<void> shot(String name) => _shot(t, name);
 
       await openLesson(t);
       await _select(t, '计算机科学是一门极其广阔的学科');
@@ -380,6 +378,15 @@ void main() {
 }
 
 /* ---------- 小工具 ---------- */
+
+Future<void> _shot(WidgetTester t, String name) async {
+  await _settle(t, 6);
+  final layer = t.binding.renderViews.first.debugLayer! as OffsetLayer;
+  final size = t.view.physicalSize;
+  final img = await t.runAsync(() => layer.toImage(Offset.zero & size));
+  final data = await t.runAsync(() => img!.toByteData(format: ui.ImageByteFormat.png));
+  File('$_shots/c-$name.png').writeAsBytesSync(data!.buffer.asUint8List());
+}
 
 /// 失败时把屏幕上能看到的文字列出来，方便从日志里看出页面停在哪
 String _dumpTexts(WidgetTester t) {

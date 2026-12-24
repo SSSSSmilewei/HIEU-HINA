@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "Fast R-CNN",
+  "prompt": "Fast R-CNN 相对 R-CNN 的主要改进是什么？",
+  "options": [
+   "整张图只做一次卷积前向传播",
+   "从此完全不再使用任何提议区域",
+   "把卷积层全部换成循环层",
+   "取消了边界框回归"
+  ],
+  "answer": 0,
+  "explain": "R-CNN 对每个提议区域单独过一遍卷积网络，计算重复。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "Faster R-CNN",
+  "prompt": "Faster R-CNN 用什么替换了选择性搜索？",
+  "options": [
+   "区域提议网络",
+   "非极大值抑制",
+   "双线性插值",
+   "全局平均汇聚"
+  ],
+  "answer": 0,
+  "explain": "提议区域由可训练的网络产生。"
+ }
+]

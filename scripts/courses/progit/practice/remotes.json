@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-fetch-pull",
+  "type": "choice",
+  "origin": "review",
+  "title": "fetch 与 pull",
+  "prompt": "同学刚向远程推送了新提交。你运行 `git fetch origin` 后，工作目录里的文件会怎样？",
+  "options": [
+   "保持不变，只更新了 `origin/…` 引用和对象",
+   "更新为同学的最新版本，并生成合并提交",
+   "被远程内容整个覆盖，本地未提交的修改随之丢失"
+  ],
+  "answer": 0,
+  "explain": "`fetch` 只下载数据，需要自己合并；`git pull` 才是抓取后自动合并。"
+ },
+ {
+  "id": "q-add-remote",
+  "type": "text",
+  "origin": "review",
+  "title": "添加远程仓库",
+  "prompt": "把 `https://example.com/g/hw.git` 添加为远程仓库，简写为 `school`，写出命令。",
+  "answer": [
+   "git remote add school https://example.com/g/hw.git"
+  ],
+  "explain": "格式是 `git remote add <简写> <url>`。"
+ },
+ {
+  "id": "q-rejected",
+  "type": "choice",
+  "origin": "review",
+  "title": "推送被拒",
+  "prompt": "你和同学同时克隆了仓库，同学先推送了。你现在运行 `git push origin master`，接下来应该怎么办？",
+  "options": [
+   "先拉取并合并对方的提交，再推送",
+   "直接加 `--force` 覆盖远程分支",
+   "删掉远程分支后重新推送"
+  ],
+  "answer": 0,
+  "explain": "推送会被拒绝，因为远程有你本地没有的提交。强制推送会抹掉同学的工作。"
+ }
+]

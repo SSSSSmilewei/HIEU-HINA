@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-bundle",
+  "type": "choice",
+  "origin": "review",
+  "title": "没有网络",
+  "prompt": "两台机器之间没有网络，要用 U 盘传递提交历史，用什么？",
+  "options": [
+   "`git bundle create`",
+   "`git archive`",
+   "`git stash push`"
+  ],
+  "answer": 0,
+  "explain": "打包文件可以像仓库一样被克隆或抓取；`git archive` 只导出文件快照。"
+ }
+]

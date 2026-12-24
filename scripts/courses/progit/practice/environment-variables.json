@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-gitdir",
+  "type": "text",
+  "origin": "review",
+  "title": "仓库位置",
+  "prompt": "指定 `.git` 目录位置的环境变量是什么？",
+  "answer": [
+   "GIT_DIR"
+  ],
+  "explain": "未设置时 Git 从当前目录向上逐级查找 `.git`。"
+ },
+ {
+  "id": "q-author",
+  "type": "choice",
+  "origin": "review",
+  "title": "作者信息",
+  "prompt": "哪个环境变量可以临时覆盖提交的作者名字？",
+  "options": [
+   "`GIT_AUTHOR_NAME`",
+   "`GIT_EDITOR`",
+   "`GIT_PAGER`"
+  ],
+  "answer": 0,
+  "explain": "这些变量优先于配置文件中的 `user.name`。"
+ }
+]

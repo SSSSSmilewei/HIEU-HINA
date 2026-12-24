@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-rerere",
+  "type": "choice",
+  "origin": "review",
+  "title": "rerere 做什么",
+  "prompt": "启用 `rerere` 后，Git 能帮你做什么？",
+  "options": [
+   "记住冲突的解决方式，下次自动套用",
+   "合并前自动运行项目的测试",
+   "把重复的提交自动压缩成一个"
+  ],
+  "answer": 0,
+  "explain": "rerere 即 reuse recorded resolution。"
+ }
+]

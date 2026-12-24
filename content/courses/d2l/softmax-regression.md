@@ -114,7 +114,7 @@ $$ l(\mathbf{y}, \hat{\mathbf{y}}) = - \sum_{j=1}^q y_j \log \hat{y}_j. $$
 
 ### softmax及其导数
 
-由于softmax和相关的损失函数很常见，因此我们需要更好地理解它的计算方式。将上式代入损失上式中。利用softmax的定义，我们得到：
+由于softmax和相关的损失函数很常见，因此我们需要更好地理解它的计算方式。将上式代入上面的损失公式中。利用softmax的定义，我们得到：
 
 $$
 \begin{aligned}

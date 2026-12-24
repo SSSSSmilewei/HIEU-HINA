@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q-ubuntu",
+  "type": "choice",
+  "origin": "review",
+  "title": "安装命令",
+  "prompt": "在 Ubuntu 上用系统包管理器安装 Git，应当运行哪条命令？",
+  "options": [
+   "`sudo apt install git-all`",
+   "`sudo dnf install git-all`",
+   "`git install --system`"
+  ],
+  "answer": 0,
+  "explain": "`apt` 用于 Debian 系发行版，`dnf` 用于 Fedora 一类。Git 还没装好时不可能用 `git` 命令安装自己。"
+ },
+ {
+  "id": "q-version",
+  "type": "text",
+  "origin": "review",
+  "title": "查看版本",
+  "prompt": "写出查看本机 Git 版本号的命令。",
+  "answer": [
+   "git --version",
+   "git version"
+  ],
+  "explain": "`git --version` 能打印版本号，也常用来确认 Git 是否装好。"
+ }
+]

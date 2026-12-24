@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-abort",
+  "type": "choice",
+  "origin": "review",
+  "title": "撤销合并",
+  "prompt": "合并出现冲突，暂时不想处理，想回到合并前的状态，用哪条？",
+  "options": [
+   "`git merge --abort`",
+   "`git commit -a`",
+   "`git branch -d`"
+  ],
+  "answer": 0,
+  "explain": "`git merge --abort` 尝试恢复到合并之前；开始合并前保持工作目录干净最稳妥。"
+ },
+ {
+  "id": "q-space",
+  "type": "choice",
+  "origin": "review",
+  "title": "忽略空白",
+  "prompt": "冲突全是因为对方改了换行或缩进。合并时可以加什么？",
+  "options": [
+   "`-Xignore-space-change`",
+   "`--no-ff --no-commit`",
+   "`--squash`"
+  ],
+  "answer": 0,
+  "explain": "该合并策略选项在比较时忽略空白量的变化。"
+ },
+ {
+  "id": "q-revert-merge",
+  "type": "choice",
+  "origin": "review",
+  "title": "撤销已推送的合并",
+  "prompt": "一个错误的合并提交已经推送出去。不改写历史地撤销它，用什么？",
+  "options": [
+   "`git revert -m 1 HEAD`",
+   "`git reset --hard HEAD~`",
+   "`git rebase -i HEAD~1`"
+  ],
+  "answer": 0,
+  "explain": "`revert` 生成一个抵消改动的新提交；`-m 1` 指定保留第一父提交一侧。另两种会改写历史。"
+ }
+]

@@ -64,8 +64,9 @@
   font-stretch: 112%;
 }
 
-/* 语义变量接到 Material 颜色角色。.md-force-dark 子树要重新声明一次，变量才会取到深色的值 */
-:root[data-skin="material"],
+/* 语义变量接到 Material 颜色角色。.md-force-dark 子树要重新声明一次，变量才会取到深色的值。
+   多写两个 :root 是为了压过 palettes.css 里 :root[data-palette]:not(…)[data-mode] 的优先级，否则非默认配色会用回玻璃皮肤的颜色 */
+:root[data-skin="material"]:root:root,
 :root[data-skin="material"] .md-force-dark {
   --bg: var(--md-surface);
   --surface: var(--md-surface-container-low);
@@ -129,7 +130,7 @@
   --n3: color-mix(in srgb, var(--md-inverse-primary) 76%, var(--md-inverse-surface));
   --n4: var(--md-inverse-primary);
 }
-:root[data-skin="material"][data-mode="dark"],
+:root[data-skin="material"][data-mode="dark"]:root:root,
 :root[data-skin="material"] .md-force-dark {
   --night: var(--md-surface-container-high);
   --night-ink: var(--md-on-surface);

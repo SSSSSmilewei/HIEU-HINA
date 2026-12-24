@@ -346,7 +346,7 @@ $ git config --global merge.conflictstyle diff3
 
 另一个解决合并冲突有用的工具是 `git log`。这可以帮助你得到那些对冲突有影响的上下文。回顾一点历史来记起为什么两条线上的开发会触碰同一片代码有时会很有用。
 
-为了得到此次合并中包含的每一个分支的所有独立提交的列表，我们可以使用之前在 &lt;[“三点”](/courses/progit/learn/revision-selection) 学习的“三点”语法。
+为了得到此次合并中包含的每一个分支的所有独立提交的列表，我们可以使用之前在 [“三点”](/courses/progit/learn/revision-selection) 学习的“三点”语法。
 
 ```console
 $ git log --oneline --left-right HEAD...MERGE_HEAD

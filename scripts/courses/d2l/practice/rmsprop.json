@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "泄漏平均",
+  "prompt": "$s\\leftarrow\\gamma s+(1-\\gamma)g^2$，$\\gamma=0.9$，$s=10$，$g=0$。更新后 $s$ 是多少？",
+  "answer": [
+   "9",
+   "9.0"
+  ],
+  "explain": "$0.9\\times10=9$。旧信息会逐渐遗忘。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "对 AdaGrad 的改进",
+  "prompt": "RMSProp 相对 AdaGrad 改了什么？",
+  "options": [
+   "用指数加权平均代替平方梯度累加",
+   "取消了按坐标缩放学习率",
+   "改用二阶导数矩阵更新",
+   "不再使用学习率超参数"
+  ],
+  "answer": 0,
+  "explain": "这样分母不会无限增长。"
+ }
+]

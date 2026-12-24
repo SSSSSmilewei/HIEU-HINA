@@ -1,0 +1,360 @@
+{
+ "format": "hiana-exam@1",
+ "id": "d2l-final",
+ "course": "d2l",
+ "item": "exam-final",
+ "title": "动手学深度学习 结课限时考核",
+ "source": "海纳协会依据本课内容自编",
+ "license": "考题与讲解由海纳协会依据《动手学深度学习》第二版中文版内容自编，以 CC BY-SA 4.0 共享；课程正文许可见课程页（上游仓库 LICENSE 为 Apache-2.0，config.ini 另注明 CC BY-SA 4.0 与 MIT-0）。",
+ "minutes": 60,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "共 24 题、100 分，限时 60 分钟，及格线 70 分。多选题全部选对才得分；填空题只填数字。",
+ "sections": [
+  {
+   "title": "第一部分：预备知识",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-shape-sum",
+     "type": "text",
+     "prompt": "张量 `X = torch.arange(12).reshape(3, 4)`。`X.sum(axis=0)` 有几个元素？",
+     "points": 4,
+     "explain": "沿第 0 轴（行方向）求和，留下 4 列。",
+     "accept": [
+      "4"
+     ]
+    },
+    {
+     "id": "e-hadamard",
+     "type": "choice",
+     "prompt": "`A = [[1,2],[3,4]]`，`B = [[2,0],[0,2]]`。`A * B`（按元素乘）是什么？",
+     "points": 4,
+     "explain": "`*` 是按元素乘；`[[2,4],[6,8]]` 是矩阵乘法 `A @ B` 的结果。",
+     "choices": [
+      "`[[2,4],[6,8]]`",
+      "`[[3,2],[3,6]]`",
+      "`[[2,0],[0,8]]`",
+      "`[[4,4],[6,10]]`"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-grad",
+     "type": "text",
+     "prompt": "$y=\\sum_i x_i^2$，$x=(1,-2,3)$。$\\nabla y$ 的第二个分量是多少？",
+     "points": 4,
+     "explain": "梯度是 $2x$。",
+     "accept": [
+      "-4",
+      "−4"
+     ]
+    },
+    {
+     "id": "e-detach",
+     "type": "choice",
+     "prompt": "`y = x * x`，`u = y.detach()`，`z = u * x`。对 `z.sum()` 反向传播后 `x.grad` 等于什么？",
+     "points": 4,
+     "explain": "`detach` 后 `u` 被当作常数，所以梯度是 `u`。",
+     "choices": [
+      "`u`",
+      "`3 * x * x`",
+      "`2 * x`",
+      "`x`"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "第二部分：线性模型与多层感知机",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-sgd",
+     "type": "text",
+     "prompt": "批量中两个样本对 $w$ 的梯度分别是 2 和 6，$w=1$，学习率 0.5，用批量平均梯度更新一步，$w$ 变成多少？",
+     "points": 4,
+     "explain": "平均梯度 4，$1-0.5\\times4=-1$。",
+     "accept": [
+      "-1",
+      "−1"
+     ]
+    },
+    {
+     "id": "e-ce-grad",
+     "type": "choice",
+     "prompt": "softmax 加交叉熵损失对某个类别 logit $o_j$ 的导数是什么？（$\\hat y_j$ 为预测概率，$y_j$ 为独热标签）",
+     "points": 4,
+     "explain": "导数恰好是预测概率减真实标签。",
+     "choices": [
+      "$y_j\\log\\hat y_j$",
+      "$\\hat y_j(1-\\hat y_j)$",
+      "$-y_j/o_j$",
+      "$\\hat y_j-y_j$"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-test-set",
+     "type": "choice",
+     "prompt": "反复根据测试集成绩挑超参数，会带来什么问题？",
+     "points": 4,
+     "explain": "测试集被间接用来拟合了；应该用验证集做选择。",
+     "choices": [
+      "模型的参数个数会不断增加",
+      "测试误差不再能代表泛化误差",
+      "训练误差一定会随之上升",
+      "损失函数变得不可求导"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-overfit",
+     "type": "multi",
+     "prompt": "下面哪些做法通常有助于缓解过拟合？（多选）",
+     "points": 5,
+     "explain": "增加数据和正则化限制模型；后两种做法让模型更容易记住训练集。",
+     "choices": [
+      "把隐藏单元数增加 100 倍",
+      "增加训练数据",
+      "加大权重衰减系数",
+      "去掉所有正则化后多训练很多轮",
+      "使用暂退法"
+     ],
+     "answers": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "e-mlp-params",
+     "type": "text",
+     "prompt": "网络 `Linear(10, 20) → ReLU → Linear(20, 2)` 一共有多少个可学习参数？",
+     "points": 4,
+     "explain": "$(10\\times20+20)+(20\\times2+2)=262$，ReLU 没有参数。",
+     "accept": [
+      "262"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第三部分：深度学习计算与卷积网络",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-state-dict",
+     "type": "choice",
+     "prompt": "要在另一段程序里使用保存的 `state_dict`，需要什么？",
+     "points": 4,
+     "explain": "`state_dict` 只含参数。",
+     "choices": [
+      "只需要参数文件，无需网络定义",
+      "先用代码构造同样结构的网络",
+      "原来的训练数据和优化器日志",
+      "一块与训练时型号相同的显卡"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-conv-shape",
+     "type": "text",
+     "prompt": "输入高 32，卷积核高 5，上下各填充 2，步幅 2。输出高是多少？",
+     "points": 4,
+     "explain": "$\\lfloor(32-5+4)/2\\rfloor+1=16$。",
+     "accept": [
+      "16"
+     ]
+    },
+    {
+     "id": "e-corr",
+     "type": "text",
+     "prompt": "一维互相关：输入 `[1, 3, 2, 5]`，核 `[2, -1]`。输出各元素之和是多少？",
+     "points": 4,
+     "explain": "输出为 `[2×1−3, 2×3−2, 2×2−5] = [-1, 4, -1]`，和为 2。核不翻转。",
+     "accept": [
+      "2"
+     ]
+    },
+    {
+     "id": "e-conv-params",
+     "type": "choice",
+     "prompt": "把卷积层输入图像的高和宽都加倍，该层的参数个数如何变化？",
+     "points": 4,
+     "explain": "参数只由核大小和通道数决定。",
+     "choices": [
+      "变为 2 倍",
+      "变为 4 倍",
+      "变为 8 倍",
+      "不变"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-resnet-id",
+     "type": "choice",
+     "prompt": "残差块里加权层的输出全为 0 时（忽略末尾激活），整个块实现什么映射？",
+     "points": 5,
+     "explain": "输出是 $g(x)+x=x$，因此加深网络不容易变差。",
+     "choices": [
+      "恒等映射",
+      "恒为零的映射",
+      "输入取相反数",
+      "输入按通道求和"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-bn-batch",
+     "type": "choice",
+     "prompt": "批量规范化在训练时用批量大小 1，对全连接层会怎样？",
+     "points": 4,
+     "explain": "单个样本的均值就是它自己。",
+     "choices": [
+      "效果与批量大小很大时完全相同",
+      "自动改用整个训练集的统计量",
+      "减均值后隐藏值全为 0，学不到东西",
+      "跳过规范化但保留缩放偏移"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "第四部分：循环网络与注意力",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-rnn-clip",
+     "type": "text",
+     "prompt": "梯度范数为 2，裁剪阈值为 5。裁剪后的范数是多少？",
+     "points": 4,
+     "explain": "没超过阈值，不缩放。",
+     "accept": [
+      "2",
+      "2.0"
+     ]
+    },
+    {
+     "id": "e-lstm-forget",
+     "type": "choice",
+     "prompt": "LSTM 中遗忘门恒为 1、输入门恒为 0 时，记忆元会怎样？",
+     "points": 4,
+     "explain": "$C_t=1\\cdot C_{t-1}+0$。",
+     "choices": [
+      "每步清零",
+      "每步加倍",
+      "只等于当前输入",
+      "一直保持原值"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-attn",
+     "type": "text",
+     "prompt": "注意力权重为 $(0.25, 0.75)$，对应的值为 8 和 4。注意力汇聚的输出是多少？",
+     "points": 4,
+     "explain": "$0.25\\times8+0.75\\times4=5$。",
+     "accept": [
+      "5",
+      "5.0"
+     ]
+    },
+    {
+     "id": "e-selfattn",
+     "type": "multi",
+     "prompt": "关于自注意力与循环神经网络，哪些说法正确？（多选）",
+     "points": 5,
+     "explain": "自注意力对长度是二次复杂度；循环网络必须按时间顺序计算。",
+     "choices": [
+      "自注意力的计算量与序列长度成正比",
+      "自注意力各位置可以并行计算",
+      "自注意力中任意两个位置一步可达",
+      "循环神经网络各时间步可以完全并行",
+      "自注意力需要额外的位置信息"
+     ],
+     "answers": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "e-enc-dec",
+     "type": "choice",
+     "prompt": "Transformer 的「编码器-解码器注意力」层中，查询、键、值来自哪里？",
+     "points": 5,
+     "explain": "解码器用自己的状态去查询编码结果。",
+     "choices": [
+      "查询来自编码器，键和值来自解码器",
+      "查询来自解码器，键和值来自编码器",
+      "三者全部来自编码器的最后一层",
+      "三者全部来自解码器的输入嵌入"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第五部分：优化与应用",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-adam-bias",
+     "type": "choice",
+     "prompt": "Adam 做偏差校正是为了解决什么问题？",
+     "points": 4,
+     "explain": "除以 $1-\\beta^t$ 抵消初始化带来的偏差。",
+     "choices": [
+      "梯度在长时间训练后永远为零",
+      "批量大小不能整除样本总数",
+      "状态从 0 初始化使早期估计偏小",
+      "不同设备上的参数不一致"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-finetune",
+     "type": "choice",
+     "prompt": "目标数据集很小且与 ImageNet 类似，想训练分类器，较合适的做法是什么？",
+     "points": 4,
+     "explain": "迁移学习能利用源数据上学到的特征。",
+     "choices": [
+      "用预训练模型并微调",
+      "从随机初始化训练很深的网络",
+      "只训练一个没有参数的模型",
+      "把全部图片缩成一个像素"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-iou",
+     "type": "text",
+     "prompt": "框 A 面积 12，框 B 面积 8，交集面积 4。IoU 是多少？（分数或两位小数）",
+     "points": 4,
+     "explain": "$4/(12+8-4)=0.25$。",
+     "accept": [
+      "0.25",
+      "1/4"
+     ]
+    },
+    {
+     "id": "e-negsample",
+     "type": "choice",
+     "prompt": "负采样把词表上的 softmax 换成了什么？",
+     "points": 4,
+     "explain": "计算量只与噪声词个数成线性关系。",
+     "choices": [
+      "若干个二分类（正例和噪声词）",
+      "对词表按拼音排序后的查找",
+      "一个卷积层和最大汇聚层",
+      "固定不变的随机向量"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

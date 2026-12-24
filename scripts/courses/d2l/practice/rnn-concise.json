@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "RNN 层的返回值",
+  "prompt": "PyTorch 的 `nn.RNN` 前向计算返回什么？",
+  "options": [
+   "各时间步的隐状态输出和最终隐状态",
+   "已经过 softmax 的词元概率",
+   "只有损失函数的值",
+   "解码得到的字符串"
+  ],
+  "answer": 0,
+  "explain": "输出层要自己另接一个线性层。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "输出形状",
+  "prompt": "`nn.RNN(28, 256)` 处理形状为 `(35, 32, 28)`（步数、批量、词表）的输入，输出张量最后一维是多少？",
+  "answer": [
+   "256"
+  ],
+  "explain": "最后一维是隐藏单元数，不是词表大小。"
+ }
+]

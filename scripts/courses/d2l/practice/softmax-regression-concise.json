@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "损失函数的输入",
+  "prompt": "使用 `nn.CrossEntropyLoss` 时，网络最后应输出什么？",
+  "options": [
+   "未经 softmax 的原始分数",
+   "softmax 之后的类别概率",
+   "先做 softmax 再对概率取对数的结果",
+   "只含类别下标的整数"
+  ],
+  "answer": 0,
+  "explain": "该损失内部会做数值稳定的 log-softmax，再做一次 softmax 是重复。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "数值问题",
+  "prompt": "直接计算 $\\exp(o_j)/\\sum_k\\exp(o_k)$，当某个 $o_k$ 很大时会出什么问题？",
+  "options": [
+   "指数上溢，结果变成 `inf` 或 `nan`",
+   "结果恒为 0.5，与输入无关",
+   "计算时间随数值大小急剧增加",
+   "梯度自动变为 0，但输出正确"
+  ],
+  "answer": 0,
+  "explain": "常见处理是先减去最大值，或把 softmax 和取对数合在一起算。"
+ }
+]

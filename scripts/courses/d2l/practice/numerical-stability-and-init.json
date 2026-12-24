@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "梯度消失",
+  "prompt": "很深的网络使用 sigmoid 激活时容易梯度消失，原因是什么？",
+  "options": [
+   "sigmoid 导数最大只有 0.25，连乘后很小",
+   "sigmoid 的输出总是大于 1",
+   "sigmoid 函数在大部分点不可导",
+   "sigmoid 让参数个数急剧减少"
+  ],
+  "answer": 0,
+  "explain": "反向传播要把各层导数相乘；ReLU 在正半轴导数为 1，能缓解。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "Xavier 初始化",
+  "prompt": "某层输入单元 $n_\\text{in}=30$，输出单元 $n_\\text{out}=70$。Xavier 高斯初始化的方差 $2/(n_\\text{in}+n_\\text{out})$ 是多少？",
+  "answer": [
+   "0.02",
+   "1/50"
+  ],
+  "explain": "$2/100=0.02$。注意问的是方差，不是标准差。"
+ }
+]

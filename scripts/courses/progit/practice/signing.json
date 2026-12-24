@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-sign",
+  "type": "choice",
+  "origin": "review",
+  "title": "签名标签",
+  "prompt": "给标签做 GPG 签名，用哪个选项？",
+  "options": [
+   "`git tag -s`",
+   "`git tag -a`",
+   "`git tag -d`"
+  ],
+  "answer": 0,
+  "explain": "`-s` 创建签名标签，`git tag -v` 验证；`-a` 只是附注标签，不签名。"
+ }
+]

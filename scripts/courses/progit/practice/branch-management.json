@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-d-fail",
+  "type": "choice",
+  "origin": "review",
+  "title": "删不掉的分支",
+  "prompt": "`git branch -d testing` 报错 `is not fully merged`。这说明什么？",
+  "options": [
+   "`testing` 上有提交还没合并进当前分支",
+   "当前正处在 `testing` 分支上工作",
+   "`testing` 还没有推送到远程仓库"
+  ],
+  "answer": 0,
+  "explain": "`-d` 会保护未合并的工作；确认不要了才用 `-D`。"
+ },
+ {
+  "id": "q-no-merged",
+  "type": "text",
+  "origin": "review",
+  "title": "未合并的分支",
+  "prompt": "写出列出「尚未合并到当前分支」的分支的命令。",
+  "answer": [
+   "git branch --no-merged"
+  ],
+  "explain": "`--merged` 和 `--no-merged` 分别过滤已合并和未合并的分支。"
+ },
+ {
+  "id": "q-rename",
+  "type": "choice",
+  "origin": "review",
+  "title": "改名之后",
+  "prompt": "本地运行 `git branch --move bad good` 并 `git push --set-upstream origin good` 后，远程仓库上有什么？",
+  "options": [
+   "`bad` 和 `good` 两个分支都在",
+   "只剩 `good`，旧分支被自动改名",
+   "只剩 `bad` 分支"
+  ],
+  "answer": 0,
+  "explain": "推送只是新建了 `good`；旧分支要用 `git push origin --delete bad` 单独删除。"
+ }
+]

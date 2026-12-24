@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-rebase-result",
+  "type": "choice",
+  "origin": "review",
+  "title": "变基的结果",
+  "prompt": "`master` 上是 C0→C1→C2→C3，`experiment` 从 C2 分出并提交了 C4。在 `experiment` 上执行 `git rebase master` 后，`experiment` 的历史是什么？",
+  "options": [
+   "C0→C1→C2→C3→C4'",
+   "C0→C1→C2→C4→C3",
+   "C0→C1→C2→C4，另有合并提交 C5"
+  ],
+  "answer": 0,
+  "explain": "变基把 C4 引入的改动在 C3 之上重新应用，得到新提交 C4'。`master` 本身不动。"
+ },
+ {
+  "id": "q-golden",
+  "type": "choice",
+  "origin": "review",
+  "title": "变基的准则",
+  "prompt": "下面哪种情况**不应该**变基？",
+  "options": [
+   "提交已经推送到共用仓库，别人可能基于它开发",
+   "提交只在本地，想在推送前整理成一条直线",
+   "主题分支只有自己在用，从未推送过"
+  ],
+  "answer": 0,
+  "explain": "变基会丢弃旧提交、生成新提交；别人已经基于旧提交工作时，会造成重复提交和混乱。"
+ },
+ {
+  "id": "q-onto",
+  "type": "choice",
+  "origin": "review",
+  "title": "--onto 的含义",
+  "prompt": "`git rebase --onto master server client` 做了什么？",
+  "options": [
+   "把 `client` 相对 `server` 多出的提交放到 `master` 上",
+   "把 `server` 和 `client` 依次合并进 `master`",
+   "把 `master` 变基到 `server`，再合并 `client`"
+  ],
+  "answer": 0,
+  "explain": "取 `client` 从 `server` 分叉之后的补丁，在 `master` 上重放，`server` 的改动不会带过来。"
+ }
+]

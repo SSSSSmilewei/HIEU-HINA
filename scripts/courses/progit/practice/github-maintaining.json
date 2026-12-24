@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-pr-ref",
+  "type": "choice",
+  "origin": "review",
+  "title": "本地测试请求",
+  "prompt": "维护者想在本地获取编号 7 的拉取请求，但不添加对方仓库。可以抓取哪个引用？",
+  "options": [
+   "`refs/pull/7/head`",
+   "`refs/heads/pull/7`",
+   "`refs/tags/pull-7`"
+  ],
+  "answer": 0,
+  "explain": "GitHub 为每个拉取请求提供 `refs/pull/<编号>/head` 引用。"
+ },
+ {
+  "id": "q-contrib",
+  "type": "choice",
+  "origin": "review",
+  "title": "贡献指南",
+  "prompt": "仓库里放哪个文件，别人发起拉取请求时会看到链接提示？",
+  "options": [
+   "`CONTRIBUTING`",
+   "`.gitignore`",
+   "`.gitattributes`"
+  ],
+  "answer": 0,
+  "explain": "`CONTRIBUTING` 用来说明提交贡献的要求。"
+ }
+]

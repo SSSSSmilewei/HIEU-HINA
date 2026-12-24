@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "平均汇聚",
+  "prompt": "训练标签为 2、4、9。平均汇聚对任意查询的预测值是多少？",
+  "answer": [
+   "5",
+   "5.0"
+  ],
+  "explain": "它完全不看查询与键，直接取均值。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "高斯核",
+  "prompt": "高斯核 Nadaraya-Watson 回归中，离查询越近的键怎样？",
+  "options": [
+   "对应的值权重越大",
+   "对应的值权重越小",
+   "权重与距离无关",
+   "对应的值被丢弃"
+  ],
+  "answer": 0,
+  "explain": "权重是对负距离平方做 softmax。"
+ }
+]

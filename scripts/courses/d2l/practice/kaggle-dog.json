@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "迁移学习",
+  "prompt": "这一节训练时的做法是什么？",
+  "options": [
+   "用预训练模型抽特征，只训自定义输出层",
+   "从随机初始化开始训练全部层",
+   "只用线性回归直接拟合像素",
+   "不训练任何参数直接提交"
+  ],
+  "answer": 0,
+  "explain": "数据来自 ImageNet 子集，预训练特征很合适，也省计算。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "品种数",
+  "prompt": "该比赛要识别多少个犬种？（书中给出的类别数）",
+  "answer": [
+   "120"
+  ],
+  "explain": "ImageNet Dogs 子集共 120 类。"
+ }
+]

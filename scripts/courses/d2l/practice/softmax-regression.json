@@ -1,0 +1,56 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "softmax 的性质",
+  "prompt": "给所有未规范化分数（logits）同时加上常数 5，softmax 输出会怎样？",
+  "options": [
+   "完全不变",
+   "每个值加 5",
+   "最大值更接近 1",
+   "所有值趋于相等"
+  ],
+  "answer": 0,
+  "explain": "分子分母同乘 $e^5$，约掉了。放大倍数（而不是平移）才会让分布更尖。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "交叉熵",
+  "prompt": "模型对三个类别输出概率 $[0.25, 0.5, 0.25]$，真实类别是第二类。以 2 为底计算交叉熵，结果是多少？",
+  "answer": [
+   "1"
+  ],
+  "explain": "只看真实类别的概率：$-\\log_2 0.5=1$。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "实现 softmax",
+  "prompt": "读入一行实数作为 logits，输出 softmax 结果，保留 4 位小数，空格分隔。要求数值很大时（例如 1000）也不能溢出。\n\n样例输入：`0 0`，输出：`0.5000 0.5000`",
+  "starter": "import math\n\no = list(map(float, input().split()))\n# 计算 softmax\n",
+  "hint": "先让每个数减去最大值再取指数，结果不变。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "0 0\n",
+    "stdout": "0.5000 0.5000\n"
+   },
+   {
+    "name": "很大的数",
+    "stdin": "1000 1000 1000 1000\n",
+    "stdout": "0.2500 0.2500 0.2500 0.2500\n"
+   },
+   {
+    "name": "一般情形",
+    "stdin": "1 2 3\n",
+    "stdout": "0.0900 0.2447 0.6652\n"
+   }
+  ],
+  "explain": "减去最大值后指数项都不超过 1，不会上溢，而分子分母同乘一个常数不改变结果。"
+ }
+]

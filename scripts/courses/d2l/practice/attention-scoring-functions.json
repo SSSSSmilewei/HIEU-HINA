@@ -1,0 +1,56 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "缩放",
+  "prompt": "查询和键的长度都是 64。缩放点积注意力要把点积除以多少？",
+  "answer": [
+   "8"
+  ],
+  "explain": "除以 $\\sqrt{d}=8$，让分数方差不随维度增大。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "掩蔽 softmax",
+  "prompt": "掩蔽 softmax 把超出有效长度的位置分数设成很大的负数，效果是什么？",
+  "options": [
+   "这些位置的权重几乎为 0",
+   "这些位置的权重几乎为 1",
+   "所有位置的权重变得相等",
+   "整行权重之和变为 0"
+  ],
+  "answer": 0,
+  "explain": "$e^{-10^6}\\approx0$，其余位置仍归一化到 1。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "点积注意力",
+  "prompt": "给定查询 `q` 和若干「键 值」对，计算缩放点积注意力的输出：分数 $=q\\cdot k/\\sqrt d$，权重为分数的 softmax，输出为值的加权和。\n\n第一行是查询（`d` 个数）；第二行是键值对个数 `m`；接下来 `m` 行，每行 `d` 个键分量后跟 1 个值。输出保留 4 位小数。\n\n样例输入：\n\n```text\n1 0\n2\n0 1 2\n0 -1 4\n```\n\n输出：`3.0000`",
+  "starter": "import math\n\nq = list(map(float, input().split()))\nm = int(input())\nrows = [list(map(float, input().split())) for _ in range(m)]\n# 计算注意力输出\n",
+  "hint": "每行前 d 个数是键，最后一个是值。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 0\n2\n0 1 2\n0 -1 4\n",
+    "stdout": "3.0000\n"
+   },
+   {
+    "name": "只有一对",
+    "stdin": "3 4\n1\n1 1 7\n",
+    "stdout": "7.0000\n"
+   },
+   {
+    "name": "偏向相似键",
+    "stdin": "2\n2\n1 10\n0 0\n",
+    "stdout": "8.8080\n"
+   }
+  ],
+  "explain": "分数除以根号 d 后做 softmax，再对值加权求和。常见错误是对键加权，或忘了归一化。"
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-stash",
+  "type": "choice",
+  "origin": "review",
+  "title": "临时收起",
+  "prompt": "功能写到一半，要切到另一个分支修急事，又不想做半成品提交。用什么？",
+  "options": [
+   "`git stash`",
+   "`git clean`",
+   "`git reset --hard`"
+  ],
+  "answer": 0,
+  "explain": "贮藏保存未提交的修改，之后用 `git stash pop` 或 `apply` 取回。另两个命令会丢弃东西。"
+ },
+ {
+  "id": "q-pop",
+  "type": "choice",
+  "origin": "review",
+  "title": "apply 与 pop",
+  "prompt": "`git stash apply` 和 `git stash pop` 的区别是？",
+  "options": [
+   "`pop` 应用成功后会从贮藏栈中删掉该项",
+   "`apply` 只能用于当前分支产生的贮藏",
+   "`pop` 会把贮藏内容直接提交到分支"
+  ],
+  "answer": 0,
+  "explain": "`apply` 保留贮藏项；`pop` 应用后丢弃。"
+ },
+ {
+  "id": "q-clean",
+  "type": "choice",
+  "origin": "review",
+  "title": "清理前预演",
+  "prompt": "运行 `git clean` 删除未跟踪文件前，想先看看会删掉什么，用哪个选项？",
+  "options": [
+   "`git clean -n -d`",
+   "`git clean -f -d`",
+   "`git clean -x -f`"
+  ],
+  "answer": 0,
+  "explain": "`-n` 是演习，只列出不删除。被 `git clean` 删掉的未跟踪文件无法靠 Git 找回。"
+ }
+]

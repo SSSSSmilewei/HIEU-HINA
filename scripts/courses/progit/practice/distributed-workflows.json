@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-central",
+  "type": "choice",
+  "origin": "review",
+  "title": "集中式工作流",
+  "prompt": "John 和 Jessica 都克隆了中心仓库并各自提交，John 先推送成功。Jessica 接着直接推送会怎样？",
+  "options": [
+   "被拒绝，需要先抓取并合并 John 的工作",
+   "成功，John 的提交被自动覆盖",
+   "成功，服务器替两人自动合并"
+  ],
+  "answer": 0,
+  "explain": "Git 只接受快进式的推送，服务器不会替你合并。"
+ },
+ {
+  "id": "q-manager",
+  "type": "choice",
+  "origin": "review",
+  "title": "集成管理者",
+  "prompt": "在集成管理者工作流中，贡献者把改动推送到哪里？",
+  "options": [
+   "自己的公开仓库",
+   "维护者的主仓库",
+   "维护者电脑上的仓库"
+  ],
+  "answer": 0,
+  "explain": "贡献者推送到自己的公开副本，维护者把它拉下来合并后再推送到主仓库。"
+ }
+]

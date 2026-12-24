@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-autocrlf",
+  "type": "choice",
+  "origin": "review",
+  "title": "换行符",
+  "prompt": "在 Windows 上开发、仓库里统一用 LF，`core.autocrlf` 通常设为？",
+  "options": [
+   "`true`",
+   "`input`",
+   "`false`"
+  ],
+  "answer": 0,
+  "explain": "`true` 在检出时转成 CRLF、提交时转回 LF；`input` 只在提交时转换，适合 Linux 和 macOS。"
+ },
+ {
+  "id": "q-excludes",
+  "type": "choice",
+  "origin": "review",
+  "title": "全局忽略",
+  "prompt": "想让所有仓库都忽略编辑器临时文件，用哪个配置项？",
+  "options": [
+   "`core.excludesfile`",
+   "`core.editor`",
+   "`commit.template`"
+  ],
+  "answer": 0,
+  "explain": "`core.excludesfile` 指向一个全局生效的忽略规则文件。"
+ }
+]

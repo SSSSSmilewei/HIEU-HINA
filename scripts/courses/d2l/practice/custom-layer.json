@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "带参数的层",
+  "prompt": "自定义层中想让一个张量作为可学习参数，应怎样声明？",
+  "options": [
+   "用 `nn.Parameter` 包装后赋给属性",
+   "直接把一个普通的浮点张量赋给某个属性",
+   "在 `forward` 里每次都重新新建一个随机张量",
+   "用全局变量保存这个张量"
+  ],
+  "answer": 0,
+  "explain": "只有 `nn.Parameter` 会被登记进 `parameters()`。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "减均值层",
+  "prompt": "一个「减去均值」的层输入 `[1., 2., 6.]`，输出的第三个元素是多少？",
+  "answer": [
+   "3",
+   "3.0"
+  ],
+  "explain": "均值是 3，$6-3=3$。"
+ }
+]

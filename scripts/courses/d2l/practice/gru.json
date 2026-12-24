@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "更新门",
+  "prompt": "GRU 中更新门接近 1（按本书公式）时，隐状态会怎样？",
+  "options": [
+   "几乎保留上一时间步的隐状态",
+   "完全丢弃历史信息",
+   "变为全零向量",
+   "只由当前输入决定"
+  ],
+  "answer": 0,
+  "explain": "本书公式为 $H_t=Z_t\\odot H_{t-1}+(1-Z_t)\\odot\\tilde H_t$，$Z_t=1$ 时沿用旧状态。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "门的数量",
+  "prompt": "GRU 有几个门？",
+  "answer": [
+   "2"
+  ],
+  "explain": "重置门和更新门。"
+ }
+]

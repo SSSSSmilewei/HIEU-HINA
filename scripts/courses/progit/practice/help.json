@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-h",
+  "type": "choice",
+  "origin": "review",
+  "title": "快速查选项",
+  "prompt": "只想快速看一眼 `git add` 有哪些选项，不打开完整手册，用哪条？",
+  "options": [
+   "`git add -h`",
+   "`git help add`",
+   "`man git-add`"
+  ],
+  "answer": 0,
+  "explain": "`-h` 在终端里打印简要说明；另外两条打开的是完整手册页。"
+ }
+]

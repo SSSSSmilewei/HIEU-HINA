@@ -1,0 +1,57 @@
+[
+ {
+  "id": "q-todo-order",
+  "type": "choice",
+  "origin": "review",
+  "title": "交互变基顺序",
+  "prompt": "历史是 A→B→C→D（D 最新）。运行 `git rebase -i HEAD~3`，待办列表从上到下是？",
+  "options": [
+   "B、C、D",
+   "D、C、B",
+   "A、B、C",
+   "C、D"
+  ],
+  "answer": 0,
+  "explain": "交互式变基按执行顺序排列，最旧的在最上面，和 `git log` 相反。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-squash-result",
+  "type": "choice",
+  "origin": "review",
+  "title": "压缩提交",
+  "prompt": "接上题，把列表中 C 和 D 前面的 `pick` 改成 `squash`，保存后历史是什么？",
+  "options": [
+   "A 之后只有一个合并了 B、C、D 内容的提交",
+   "A、B 之后什么也没有，C、D 被丢弃",
+   "A、B、C 三个提交，D 并入了 C"
+  ],
+  "answer": 0,
+  "explain": "`squash` 把该提交并入它上面一行的提交，C 并入 B，D 再并入，结果是一个提交。"
+ },
+ {
+  "id": "q-pushed",
+  "type": "choice",
+  "origin": "review",
+  "title": "改写的前提",
+  "prompt": "想修改第 3 个之前的提交说明。开始前最需要确认什么？",
+  "options": [
+   "这些提交还没有推送给别人使用",
+   "工作目录里有尚未暂存的修改",
+   "当前分支的名字是 `master`"
+  ],
+  "answer": 0,
+  "explain": "改写会改变这些提交及其后所有提交的 SHA-1。"
+ },
+ {
+  "id": "q-abort",
+  "type": "text",
+  "origin": "review",
+  "title": "中途放弃",
+  "prompt": "交互式变基做到一半想全部取消，回到开始之前，写出命令。",
+  "answer": [
+   "git rebase --abort"
+  ],
+  "explain": "`--abort` 恢复到变基前；`--continue` 是解决问题后继续。"
+ }
+]

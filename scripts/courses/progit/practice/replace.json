@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-replace",
+  "type": "choice",
+  "origin": "review",
+  "title": "replace 的作用",
+  "prompt": "`git replace` 做的是什么？",
+  "options": [
+   "让 Git 读某对象时改读另一个对象",
+   "直接改写原提交对象的内容",
+   "把一个分支里的提交整体换成另一个分支的"
+  ],
+  "answer": 0,
+  "explain": "原对象不变，SHA-1 也不变，只是查看时用替换对象。"
+ }
+]
