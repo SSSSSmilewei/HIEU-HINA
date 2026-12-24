@@ -1,7 +1,7 @@
 # 分支：App（学员端，四平台）
 
 > 架构位置：底座的一部分（总图见根目录 `README.md`）。
-> 最后整理：2026-12-16。改这份文档时在文末「变更记录」加一行，不另起新文件。
+> 最后整理：2026-12-24。改这份文档时在文末「变更记录」加一行，不另起新文件。
 
 ## 1. 定位与边界
 
@@ -16,22 +16,32 @@
 | 12-06 | **关掉 App 随 `main` 自动发版**（至今有效：只有 `app/`、`claude/` 开头的分支、`app-v` 标签或手动运行才打包） |
 | 12-16 | 要做 Flutter 客户端，安卓、苹果、Windows、Linux 跨平台；App 恢复开发 |
 
-## 3. 已有功能（0.99.0）
+## 3. 已有功能（0.99.1）
 
 - 课程分类、课程页（介绍与资源 / 课程内容）、条目页（选择和填空原生作答，代码题跳网页）、知识块卡片和大纲、长按段落钉问题、校内 / 校外账号、协会介绍、签到。
 - 版本号 0.x.x（内测），构建号只能往上加；服务器 `/api/app/version` 对旧版 1.x 回 `latest: 1.99.0`。
 - 本地升级：App 内下载并打开系统安装器；安装包走本站 `/api/app/apk` 转发 GitHub Releases。
 - 工作流打通用包和按芯片分的三个小包，另有 Linux（tar.gz）、Windows（zip）、iOS（未签名 ipa）、macOS（zip）打包任务；`app/`、`claude/` 开头的分支、`app-v` 开头的标签或手动运行才打包（`.github/workflows/app.yml`）。
+- **数学公式原生排版**（`core/md_math.dart`、`core/tex.dart`、`widgets/math_view.dart`，用 flutter_math_fork）：行内和独立公式的识别规则与网页 `src/client/markdown.ts` 一致；过长的独立公式横向滚动；解析失败时显示 LaTeX 原文。脚注、原始 HTML、站内相对地址的配图也按网页规则处理（`core/footnotes.dart`、`core/md_prepare.dart`）。
+- **讲义中文 / 英文 / 对照三档**（`features/courses/lesson_lang.dart`、`core/bilingual.dart`）：上英下中，相同的代码、公式、配图只显示一次；选择记在本机；没有英文版时显示中文并说明。
+- **请假**（`features/leave/`）：签到页的「请假」一节，提交申请、查看结果、撤回。仅限校内账号。
+- **限时测验**（`features/exam/`）：讲义页有入口；单选、多选、填空、代码题作答，服务器时间倒计时，停手两秒自动保存，到时自动交卷；交卷前不显示答案，交卷后显示得分、标准答案和讲解。
+- **作业（OJ）查看**（`features/homework/`）：讲义页有入口；看题面（中文 / 英文）、提交记录、逐个用例的判题结果和提交的代码；写代码跳网页作业台。与网页一致，有 OJ 作业的条目不再显示旧练手题。
+- **新生任务**：CS50x 由本人点「我已完成」，可以撤销。场地签到、CS50x 证书表单和后台证书确认已删除；以前的场地签到记录仍会显示。
+- **全局错误兜底**（`app/error_guard.dart`）：没有接住的错误不让程序退出；某一块构建失败时在原位置显示中文提示卡片。
 - 宽窗口（≥ 900 逻辑像素）用左侧 `MiuixNavigationRail`，窄屏仍是底部浮动标签栏（`lib/app/home_shell.dart`）。
 
 ## 4. 待处理
 
-- 删掉 GitHub 上坏的 `app-v` 发布，CI 加检查（`pubspec.yaml` 的 `version:` 已恢复，现为 `0.99.0+10`）。
-- 删场地签到和 CS50x 证书界面，补「我已完成」。
-- 用户名注册和补填、请假入口、显示公式、做标记、选文件导入课程包（平板 / 桌面侧边导航已做）。
+- 删掉 GitHub 上坏的 `app-v` 发布，CI 加检查（`pubspec.yaml` 的 `version:` 已恢复，现为 `0.99.1+11`）。
+- [x] 删场地签到和 CS50x 证书界面，补「我已完成」（12-24）。
+- [x] 请假入口、显示公式、讲义三档语言、限时测验、作业查看（12-24）。
+- 后台的请假审批还没有原生界面，管理员在网页处理。
+- 作业在 App 里写代码并提交（现在跳网页）。
+- 用户名注册和补填、选文件导入课程包（平板 / 桌面侧边导航已做）。
 - 和网站同步的约 42 处旧文案。
 - 网页和 App 怎么统一（AI 建议签到、首页、通知留原生，课程等用网页视图）。
-- 评审遗留：巨石文件、测试覆盖、全局错误兜底。
+- 评审遗留：巨石文件、测试覆盖。
 
 ## 5. 代码备忘与坑
 
@@ -40,6 +50,9 @@
 - 钉子位置标记和网页同一套规则（`app/lib/widgets/markdown_view.dart`）。
 - **划线与讨论阅读器**（2026-12-16，`markdown_view.dart` + `features/pins/`）：每个内容块自己是一个 `SelectableRegion`（纯 widgets，手柄用自写的 `HxSelectionControls`，菜单用 `contextMenuBuilder` / 桌面鼠标松手后弹的浮层，不用 Material 的 `SelectionArea`）；块内偏移取自 `SelectionListener` 的 `SelectedContentRange`，和块文字对不上时退回「在块文字里搜选中的字」；块文字 = 这块所有 `Text.rich` 的纯文字连起来（项目符号不算），和屏幕上看到的一致，所以偏移和网页对富文本块（公式、行内代码）可能差几个字，找回靠 `quote + prefix + suffix`（`anchor.dart` 移植自 `anchor.ts`，测试 `test/anchor_test.dart`、`test/reader_marks_test.dart`）。
 - **阅读器的限制**：① 跨段选择已支持：整页列表外套一个 `SelectableRegion`（`features/pins/reader_selection.dart`），每块挂 `SelectionListener`，定位取起点块 + 偏移，结束偏移可超出起点块（和 `docs/annotations.md` 3.1 一致），跨块划线按块拆开各画一段；一次最多 1000 字；② 划线只画在「只含一段文字」的块上（段落、标题、列表条、代码、只有一个段落的引用），表格和夹插图的块里能选能存、但不画；③ 找不到原文的划线只在页面底部列表里（列表里标「当前语言的讲义里找不到这段原文」）；④ 讨论的蓝色点线、别人想法的灰色虚线只在文字上，右侧没有编号边栏；⑤ 点划线：窄屏弹底部抽屉，宽屏（≥900）弹居中对话框（`MiuixOverlayDialog`）；⑥ 划线颜色样式存在本机（`TokenStore` 键 `hiana_hl_pref`），下次启动还记得；⑦ 旧的段落长按钉问题取消了（和选择冲突），练手题长按仍可发起讨论；⑧ 手机上的触屏选择流程（长按拖手柄 → 工具条）只在桌面做了实测，安卓、iOS 待 CI 包验证。
+- **公式的坑**：① 解析出来的公式树带 `GlobalKey`，同一条公式画几次就要解析几次（`texTree`），不能共用；② 公式在划线里是整条选中的一个单位，算进偏移的文字与 KaTeX 的可见文字一致（`texText`），网页和 App 的划线才能互相找回；③ flutter_math_fork 不支持的写法先在 `prepareTex` 里改写，仍失败的显示原文。
+- **对照的坑**：对照时英文栏的钉子位置带 `en:` 前缀，中文栏和纯中文时一样；`bilingual.dart` 与 `src/client/bilingual.ts` 逐条对应，改一边就要改另一边，并用 `test/fixtures/bilingual.json`（网页版输出）核对。
+- **AI 自定、待复核**（12-24）：请假日期用滚轮选，默认最近的晚自习日；测验保存失败时每 10 秒重试一次，到时交卷失败时每 5 秒重试一次；完成凭证按测验名称显示，打印版在网页；桌面端请假附件不压缩，上限 740 KB。
 - 只有 `lib/app/miuix_root.dart` 可以 import `material.dart`（`MaterialApp` 和透明 `Material` 只作底座，flutter_miuix 的输入框依赖它们）；其他文件只 import `flutter/widgets.dart` 和 `flutter_miuix`。
 - 写组件参数前先查 `app/.claude/skills/flutter-miuix/references/`（flutter_miuix 官方附带的组件说明，Apache-2.0，给 Claude Code / Codex 读的工具资料，不是项目文档），不要凭记忆猜。
 
@@ -62,9 +75,9 @@ flutter run
 lib/main.dart
 lib/app/          miuix_root.dart 根组件（唯一 import Material 的地方）、hiana_page.dart 页面骨架（可折叠大标题、下拉刷新、安全区）、
                   home_shell.dart 底部导航 + 左右滑动切换（启动时检查强制更新）、page_transition.dart HyperOS 式页面推入
-lib/core/heatmap.dart   热力图日期与分档（移植自 src/shared/heatmap.ts）
-lib/data/         接口模型、网络客户端、令牌存储、状态；admin.dart 后台接口；local_library.dart 本机导入的课
-lib/features/     auth、home、checkin、profile、courses、notices、pins、start、admin、web（内嵌网页）、about
+lib/core/         heatmap.dart 热力图、md_*.dart 与 tex.dart 讲义和公式、bilingual.dart 中英对齐、footnotes.dart 脚注（移植自网页的对应文件）
+lib/data/         接口模型、网络客户端、令牌存储、状态；admin.dart 后台接口；leave.dart、exam.dart、homework.dart 请假、测验、作业；local_library.dart 本机导入的课
+lib/features/     auth、home、checkin、profile、courses、notices、pins、start、leave、exam、homework、admin、web（内嵌网页）、about
 lib/widgets/      分组卡片、提示卡片、热力图；kit.dart 列表行、确认框、要登录才能看的图片
 ```
 
@@ -74,6 +87,18 @@ lib/widgets/      分组卡片、提示卡片、热力图；kit.dart 列表行�
 
 **发布流程与各平台下载**（2026-12-16）：打 `app-v<版本>` 标签（或在 Actions 页手动运行并勾选 release），安卓、iOS、Windows、Linux、macOS 五个平台都构建成功后，`release` 任务用固定文件名发到同一个 GitHub Release：`hiana-android.apk`、`hiana-ios-unsigned.ipa`、`hiana-windows-x64.zip`、`hiana-linux-x64.tar.gz`、`hiana-macos.zip`（改名会让网站 `/download` 页的链接失效；`worker` 里的 `RELEASE_ASSETS` 要同步）。网站下载页 `/download` 的链接是 `https://github.com/SSSSSmilewei/HIEU-HINA/releases/latest/download/<文件名>`，iOS 包未签名，页面如实说明要用 AltStore、Sideloadly 自行签名。
 **检查更新的调用**：`GET /api/app/version?scheme=0&platform=<android|ios|windows|linux|macos>`（`platform` 可省，默认 `android`，未知值回 400）。原有字段 `latest`、`min`、`apkUrl` 不变；新增 `downloadUrl`（安卓同 `apkUrl`，其他平台是上面的 Release 文件直链）和 `downloadPage`（`<站点>/download`）。桌面端和 iOS 不能自更新，发现 `latest` 比本机新就提示并打开 `downloadPage`（或 `downloadUrl`）；低于 `min` 时强制提示。
+
+**签名证书**（只需做一次）：安卓要求新旧安装包用同一份证书签名，才能覆盖安装。发布时工作流从 GitHub secrets 取证书，没有配置就停止发布。
+
+1. 在自己的电脑上生成证书（需要装 JDK）。命令会要求设置一个密码，证书和密钥使用同一个；`-alias` 必须是 `hiana`：
+   ```bash
+   keytool -genkeypair -v -storetype PKCS12 -keystore hiana.jks -alias hiana -keyalg RSA -keysize 2048 -validity 10000
+   ```
+2. 把证书转成一行文字：Linux 用 `base64 -w0 hiana.jks`，macOS 用 `base64 -i hiana.jks`，Windows PowerShell 用 `[Convert]::ToBase64String([IO.File]::ReadAllBytes("hiana.jks"))`。
+3. 打开 GitHub 仓库的 Settings → Secrets and variables → Actions → New repository secret，新建两项：`ANDROID_KEYSTORE_BASE64`（上一步的文字）、`ANDROID_KEYSTORE_PASSWORD`（第 1 步的密码）。
+4. `hiana.jks` 和密码另外备份两份，不要放进仓库。证书丢失后，新版本无法再覆盖安装旧版本。
+
+**已经安装旧版的手机需要先卸载再安装一次**：旧安装包用的是临时调试证书，与固定证书不同，系统会拒绝覆盖。账号数据在服务器上，不受影响；只存在本机的内容（导入到本机的课程、外观设置、登录状态）会清空。以后的版本可以直接覆盖安装。
 
 ## 7. 设计说明（原 `app/DESIGN.md`）
 
@@ -99,14 +124,15 @@ CI 里的平台配置由 `app/tool/platform_setup.sh` 完成：安卓 INTERNET �
 
 ## 9. 评审遗留
 
-- P1-17：App 里的场地签到（`features/checkin/checkin_page.dart`）和 CS50x 证书表单（`features/start/start_page.dart` 的 `_CertForm`）服务器已回 409 / 410；删证书界面时**必须同时补「我已完成」**（App 里没有调用 `/api/start/done/cs50x`），否则新生任务卡死一项。
-- P2：巨石文件（`models.dart` 990 行、`ui.dart` 922、`profile_page` 911、`home_page` 791、`markdown_view` 750）；测试 405 行对 1.9 万行（`api_client` 错误分支、`compareVersion`、签到阶段边界没测）；`kindLabel` 两处定义文案不一（「场地」和「大创场地」）；`check_no_material.sh` 的 Icons 检查按整行排除有漏报；`main()` 没有 `runZonedGuarded` / `FlutterError.onError` 全局兜底。
+- [x] P1-17（12-24 已处理）：App 里的场地签到（`features/checkin/checkin_page.dart`）和 CS50x 证书表单（`features/start/start_page.dart` 的 `_CertForm`）服务器已回 409 / 410；删证书界面时**必须同时补「我已完成」**（App 里没有调用 `/api/start/done/cs50x`），否则新生任务卡死一项。
+- P2：巨石文件（`models.dart` 990 行、`ui.dart` 922、`profile_page` 911、`home_page` 791、`markdown_view` 750）；测试 405 行对 1.9 万行（`api_client` 错误分支、`compareVersion`、签到阶段边界没测）；`kindLabel` 两处定义文案不一（「场地」和「大创场地」）；`check_no_material.sh` 的 Icons 检查按整行排除有漏报。`main()` 的全局兜底 12-24 已补。
 - 原 README「还没做」：iOS 只保证模拟器能跑（现已加 CI 打包，未在真机验证）；签到表打印要在浏览器里开；导入课程包只能粘贴 JSON。
 
 ## 变更记录
 
 | 日期 | 改了什么 |
 | --- | --- |
+| 2026-12-24 | 0.99.1+11：公式原生排版、讲义三档语言、请假、限时测验、作业查看、「我已完成」、全局错误兜底；删除场地签到、证书表单和后台证书确认；加「签名证书」一节。`flutter test` 83 个通过；`tool/integration.sh` 18 个场景通过（新增 5 个，见 `integration_test/native_pages.dart`；作业的提交记录用样例数据）；`flutter build linux --release` 通过。安卓、iOS、Windows、macOS 未在本机构建 |
 | 2026-12-17 | 版本号改为 0.99.0+10，与网站版本对齐（负责人定）；构建号从 9 往上加到 10 |
 | 2026-12-16 | 跨段选择；客户端审查修复（异步后 `ref` 失效、词典缓存损坏与断网提示、手机宽度溢出、令牌文件并发写等，详见 `docs/annotations.md` 第 7 节 C 行）；`integration_test/app_test.dart` + `tool/integration.sh`（本地后端 + Xvfb，13 个场景），CI 任务 `integration`；`flutter test` 60 个通过 |
 | 2026-12-16 | 阅读器收尾：「我的笔记」点卡片跳讲义时 `LessonPage(focusPin:)` 滚到那颗钉子所在块并短暂高亮（块级淡色底，约 2.4 秒；一屏一屏翻到该块再对齐，原文找不到则停在底部）；划线颜色样式持久化；宽屏左侧导航栏加「词库」「我的笔记」两项（推入二级页，非标签）；宽屏点划线改居中对话框；页面底部列表给找不到原文的钉子标「当前语言的讲义里找不到这段原文」（`unresolvedPinsProvider`）。`test/focus_and_prefs_test.dart`；analyze 无新增，`flutter test` 全过，`check_no_material.sh` 通过，`flutter build linux --release` 通过 |
