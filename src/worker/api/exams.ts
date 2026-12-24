@@ -1,3 +1,4 @@
+import { getCourse } from "../catalog";
 import { type Exam, type ExamAnswers, examTotal, gradeLocal, publicExam } from "../../shared/exam";
 import { EXAMS } from "../examData";
 import { type Ctx, HttpError, json, type Router } from "../http";
@@ -145,7 +146,7 @@ export function examRoutes(api: Router) {
   api.get("/api/exams/:id", async (c) => {
     const exam = getExam(c.params.id!);
     const now = Date.now();
-    const meta = { id: exam.id, course: exam.course, item: exam.item, title: exam.title, source: exam.source, license: exam.license, minutes: exam.minutes, pass: exam.pass, certificate: exam.certificate, intro: exam.intro, total: examTotal(exam), questions: exam.sections.reduce((n, s) => n + s.questions.length, 0) };
+    const meta = { id: exam.id, course: exam.course, courseTitle: (await getCourse(c.env.DB, exam.course))?.title ?? exam.course, item: exam.item, title: exam.title, source: exam.source, license: exam.license, minutes: exam.minutes, pass: exam.pass, certificate: exam.certificate, intro: exam.intro, total: examTotal(exam), questions: exam.sections.reduce((n, s) => n + s.questions.length, 0) };
     if (!c.user) return json({ exam: meta, paper: null, attempt: null });
     let row = await latest(c.env.DB, c.user.id, exam.id);
     if (row) row = await settle(c, exam, row, now);

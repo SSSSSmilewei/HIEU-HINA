@@ -132,7 +132,7 @@ CI 里的平台配置由 `app/tool/platform_setup.sh` 完成：安卓 INTERNET �
 
 | 日期 | 改了什么 |
 | --- | --- |
-| 2026-12-24 | 0.99.1+11：公式原生排版、讲义三档语言、请假、限时测验、作业查看、「我已完成」、全局错误兜底；删除场地签到、证书表单和后台证书确认；加「签名证书」一节。`flutter test` 83 个通过；`tool/integration.sh` 18 个场景通过（新增 5 个，见 `integration_test/native_pages.dart`；作业的提交记录用样例数据）；`flutter build linux --release` 通过。安卓、iOS、Windows、macOS 未在本机构建 |
+| 2026-12-24 | 0.99.1+11：公式原生排版、讲义三档语言、请假、限时测验、作业查看、「我已完成」、全局错误兜底；删除场地签到、证书表单和后台证书确认；加「签名证书」一节。`flutter test` 83 个通过；`tool/integration.sh` 19 个场景通过（新增 5 个，见 `integration_test/native_pages.dart`；作业的提交记录用样例数据）；`flutter build linux --release` 通过。安卓、iOS、Windows、macOS 未在本机构建 |
 | 2026-12-17 | 版本号改为 0.99.0+10，与网站版本对齐（负责人定）；构建号从 9 往上加到 10 |
 | 2026-12-16 | 跨段选择；客户端审查修复（异步后 `ref` 失效、词典缓存损坏与断网提示、手机宽度溢出、令牌文件并发写等，详见 `docs/annotations.md` 第 7 节 C 行）；`integration_test/app_test.dart` + `tool/integration.sh`（本地后端 + Xvfb，13 个场景），CI 任务 `integration`；`flutter test` 60 个通过 |
 | 2026-12-16 | 阅读器收尾：「我的笔记」点卡片跳讲义时 `LessonPage(focusPin:)` 滚到那颗钉子所在块并短暂高亮（块级淡色底，约 2.4 秒；一屏一屏翻到该块再对齐，原文找不到则停在底部）；划线颜色样式持久化；宽屏左侧导航栏加「词库」「我的笔记」两项（推入二级页，非标签）；宽屏点划线改居中对话框；页面底部列表给找不到原文的钉子标「当前语言的讲义里找不到这段原文」（`unresolvedPinsProvider`）。`test/focus_and_prefs_test.dart`；analyze 无新增，`flutter test` 全过，`check_no_material.sh` 通过，`flutter build linux --release` 通过 |

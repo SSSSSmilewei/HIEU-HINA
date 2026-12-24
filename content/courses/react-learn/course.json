@@ -1,0 +1,858 @@
+{
+ "format": "hiana-course@1",
+ "slug": "react-learn",
+ "title": "React 官方教程：学习 React",
+ "titleEn": "Learn React",
+ "category": "Web开发",
+ "provider": "React 官方文档",
+ "instructors": [
+  "React 团队与社区贡献者"
+ ],
+ "language": "JavaScript（JSX）",
+ "prerequisites": "HTML、CSS、JavaScript 基础（函数、对象、数组、map / filter、模块导入导出）",
+ "difficulty": 2,
+ "hours": "约 50 小时",
+ "summary": "React 官方文档的学习部分：从组件、props、state 讲到 reducer、context、ref 和 Effect，配大量可改写的例子与挑战。",
+ "tags": [
+  "React",
+  "前端",
+  "JavaScript",
+  "官方文档"
+ ],
+ "license": "正文、插图与代码示例 © Meta Platforms, Inc. 及贡献者，CC BY 4.0（中文版由 zh-hans.react.dev 社区翻译）；站内排版转换与自编练手题、考核 海纳协会，同样按 CC BY 4.0 发布",
+ "intro": {
+  "community": "这门课是 React 官方文档 [react.dev](https://react.dev) 的「学习 React」部分，中文用官方中文站的社区译文，可以切换英文或中英对照。\n\n它不是 API 手册，而是一套按顺序读的教程：先做一个井字棋建立整体印象，再依次讲清描述界面、响应交互、组织状态，最后是 ref 和 Effect 这些「脱围机制」。每页末尾有原文的挑战题和参考答案。\n\n**适合谁**：学过 HTML、CSS 和 JavaScript 基础、想系统学 React 的同学。想从前端一路做到后端、数据库和部署的，可以看本站的《Full Stack Open》：它讲全栈，本课只把 React 讲透。\n\n站内版本把官网的在线沙盒改成了代码清单，想边改边看效果需要在本机建一个项目（见学习指南）。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "reactjs/react.dev",
+   "url": "https://github.com/reactjs/react.dev"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "官方中文文档（示例可在线编辑运行）",
+   "url": "https://zh-hans.react.dev/learn"
+  },
+  {
+   "kind": "website",
+   "label": "官方英文文档",
+   "url": "https://react.dev/learn"
+  },
+  {
+   "kind": "repo",
+   "label": "英文源码 reactjs/react.dev",
+   "url": "https://github.com/reactjs/react.dev"
+  },
+  {
+   "kind": "repo",
+   "label": "中文源码 reactjs/zh-hans.react.dev",
+   "url": "https://github.com/reactjs/zh-hans.react.dev"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "quick-start",
+   "title": "第 1 章：快速入门",
+   "items": [
+    {
+     "id": "quick-start",
+     "kind": "lecture",
+     "title": "快速入门",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "quick-start",
+       "title": "快速入门"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "tutorial",
+     "kind": "lecture",
+     "title": "教程：井字棋游戏",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "tutorial",
+       "title": "教程：井字棋游戏（1/3）"
+      },
+      {
+       "id": "tutorial-2",
+       "title": "教程：井字棋游戏（2/3）"
+      },
+      {
+       "id": "tutorial-3",
+       "title": "教程：井字棋游戏（3/3）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "thinking-in-react",
+     "kind": "lecture",
+     "title": "React 哲学",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "thinking-in-react",
+       "title": "React 哲学"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "title": "第 2 章：安装与工具（选学）",
+   "items": [
+    {
+     "id": "creating-a-react-app",
+     "kind": "reading",
+     "title": "创建一个 React 应用",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "creating-a-react-app",
+       "title": "创建一个 React 应用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "build-a-react-app-from-scratch",
+     "kind": "reading",
+     "title": "从零开始构建 React 应用",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "build-a-react-app-from-scratch",
+       "title": "从零开始构建 React 应用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "add-react-to-an-existing-project",
+     "kind": "reading",
+     "title": "将 React 添加到现有项目中",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "add-react-to-an-existing-project",
+       "title": "将 React 添加到现有项目中"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "editor-setup",
+     "kind": "reading",
+     "title": "编辑器设置",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "editor-setup",
+       "title": "编辑器设置"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "typescript",
+     "kind": "reading",
+     "title": "使用 TypeScript",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "typescript",
+       "title": "使用 TypeScript"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "react-developer-tools",
+     "kind": "reading",
+     "title": "React 开发者工具",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "react-developer-tools",
+       "title": "React 开发者工具"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "compiler-introduction",
+     "kind": "reading",
+     "title": "React Compiler 介绍",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "compiler-introduction",
+       "title": "React Compiler 介绍"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "describing-ui",
+   "title": "第 3 章：描述 UI",
+   "items": [
+    {
+     "id": "describing-the-ui",
+     "kind": "reading",
+     "title": "描述 UI",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "describing-the-ui",
+       "title": "描述 UI"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "your-first-component",
+     "kind": "lecture",
+     "title": "你的第一个组件",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "your-first-component",
+       "title": "你的第一个组件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "importing-and-exporting-components",
+     "kind": "lecture",
+     "title": "组件的导入与导出",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "importing-and-exporting-components",
+       "title": "组件的导入与导出"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "writing-markup-with-jsx",
+     "kind": "lecture",
+     "title": "使用 JSX 书写标签语言",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "writing-markup-with-jsx",
+       "title": "使用 JSX 书写标签语言"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "javascript-in-jsx-with-curly-braces",
+     "kind": "lecture",
+     "title": "在 JSX 中通过大括号使用 JavaScript",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "javascript-in-jsx-with-curly-braces",
+       "title": "在 JSX 中通过大括号使用 JavaScript"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "passing-props-to-a-component",
+     "kind": "lecture",
+     "title": "将 Props 传递给组件",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "passing-props-to-a-component",
+       "title": "将 Props 传递给组件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "conditional-rendering",
+     "kind": "lecture",
+     "title": "条件渲染",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "conditional-rendering",
+       "title": "条件渲染"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rendering-lists",
+     "kind": "lecture",
+     "title": "渲染列表",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rendering-lists",
+       "title": "渲染列表"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "keeping-components-pure",
+     "kind": "lecture",
+     "title": "保持组件纯粹",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "keeping-components-pure",
+       "title": "保持组件纯粹"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "understanding-your-ui-as-a-tree",
+     "kind": "lecture",
+     "title": "将 UI 视为树",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "understanding-your-ui-as-a-tree",
+       "title": "将 UI 视为树"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "interactivity",
+   "title": "第 4 章：添加交互",
+   "items": [
+    {
+     "id": "adding-interactivity",
+     "kind": "reading",
+     "title": "添加交互",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "adding-interactivity",
+       "title": "添加交互"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "responding-to-events",
+     "kind": "lecture",
+     "title": "响应事件",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "responding-to-events",
+       "title": "响应事件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "state-a-components-memory",
+     "kind": "lecture",
+     "title": "State：组件的记忆",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "state-a-components-memory",
+       "title": "State：组件的记忆（1/2）"
+      },
+      {
+       "id": "state-a-components-memory-2",
+       "title": "State：组件的记忆（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "render-and-commit",
+     "kind": "lecture",
+     "title": "渲染和提交",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "render-and-commit",
+       "title": "渲染和提交"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "state-as-a-snapshot",
+     "kind": "lecture",
+     "title": "state 如同一张快照",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "state-as-a-snapshot",
+       "title": "state 如同一张快照"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "queueing-a-series-of-state-updates",
+     "kind": "lecture",
+     "title": "把一系列 state 更新加入队列",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "queueing-a-series-of-state-updates",
+       "title": "把一系列 state 更新加入队列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "updating-objects-in-state",
+     "kind": "lecture",
+     "title": "更新 state 中的对象",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "updating-objects-in-state",
+       "title": "更新 state 中的对象（1/2）"
+      },
+      {
+       "id": "updating-objects-in-state-2",
+       "title": "更新 state 中的对象（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "updating-arrays-in-state",
+     "kind": "lecture",
+     "title": "更新 state 中的数组",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "updating-arrays-in-state",
+       "title": "更新 state 中的数组（1/2）"
+      },
+      {
+       "id": "updating-arrays-in-state-2",
+       "title": "更新 state 中的数组（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "managing-state",
+   "title": "第 5 章：状态管理",
+   "items": [
+    {
+     "id": "managing-state",
+     "kind": "reading",
+     "title": "状态管理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "managing-state",
+       "title": "状态管理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "reacting-to-input-with-state",
+     "kind": "lecture",
+     "title": "用 State 响应输入",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "reacting-to-input-with-state",
+       "title": "用 State 响应输入"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "choosing-the-state-structure",
+     "kind": "lecture",
+     "title": "选择 State 结构",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "choosing-the-state-structure",
+       "title": "选择 State 结构（1/2）"
+      },
+      {
+       "id": "choosing-the-state-structure-2",
+       "title": "选择 State 结构（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "sharing-state-between-components",
+     "kind": "lecture",
+     "title": "在组件间共享状态",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sharing-state-between-components",
+       "title": "在组件间共享状态"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "preserving-and-resetting-state",
+     "kind": "lecture",
+     "title": "对 state 进行保留和重置",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "preserving-and-resetting-state",
+       "title": "对 state 进行保留和重置（1/2）"
+      },
+      {
+       "id": "preserving-and-resetting-state-2",
+       "title": "对 state 进行保留和重置（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "extracting-state-logic-into-a-reducer",
+     "kind": "lecture",
+     "title": "迁移状态逻辑至 Reducer 中",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "extracting-state-logic-into-a-reducer",
+       "title": "迁移状态逻辑至 Reducer 中（1/2）"
+      },
+      {
+       "id": "extracting-state-logic-into-a-reducer-2",
+       "title": "迁移状态逻辑至 Reducer 中（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "passing-data-deeply-with-context",
+     "kind": "lecture",
+     "title": "使用 Context 深层传递参数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "passing-data-deeply-with-context",
+       "title": "使用 Context 深层传递参数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "scaling-up-with-reducer-and-context",
+     "kind": "lecture",
+     "title": "使用 Reducer 和 Context 拓展你的应用",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "scaling-up-with-reducer-and-context",
+       "title": "使用 Reducer 和 Context 拓展你的应用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "escape-hatches",
+   "title": "第 6 章：脱围机制",
+   "items": [
+    {
+     "id": "escape-hatches",
+     "kind": "reading",
+     "title": "脱围机制（Escape Hatches）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "escape-hatches",
+       "title": "脱围机制（Escape Hatches）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "referencing-values-with-refs",
+     "kind": "lecture",
+     "title": "使用 ref 引用值",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "referencing-values-with-refs",
+       "title": "使用 ref 引用值"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "manipulating-the-dom-with-refs",
+     "kind": "lecture",
+     "title": "使用 ref 操作 DOM",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "manipulating-the-dom-with-refs",
+       "title": "使用 ref 操作 DOM"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "synchronizing-with-effects",
+     "kind": "lecture",
+     "title": "使用 Effect 进行同步",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "synchronizing-with-effects",
+       "title": "使用 Effect 进行同步（1/2）"
+      },
+      {
+       "id": "synchronizing-with-effects-2",
+       "title": "使用 Effect 进行同步（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "you-might-not-need-an-effect",
+     "kind": "lecture",
+     "title": "你可能不需要 Effect",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "you-might-not-need-an-effect",
+       "title": "你可能不需要 Effect（1/2）"
+      },
+      {
+       "id": "you-might-not-need-an-effect-2",
+       "title": "你可能不需要 Effect（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "lifecycle-of-reactive-effects",
+     "kind": "lecture",
+     "title": "响应式 Effect 的生命周期",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "lifecycle-of-reactive-effects",
+       "title": "响应式 Effect 的生命周期（1/2）"
+      },
+      {
+       "id": "lifecycle-of-reactive-effects-2",
+       "title": "响应式 Effect 的生命周期（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "separating-events-from-effects",
+     "kind": "lecture",
+     "title": "将事件从 Effect 中分开",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "separating-events-from-effects",
+       "title": "将事件从 Effect 中分开（1/2）"
+      },
+      {
+       "id": "separating-events-from-effects-2",
+       "title": "将事件从 Effect 中分开（2/2）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "removing-effect-dependencies",
+     "kind": "lecture",
+     "title": "移除 Effect 依赖",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "removing-effect-dependencies",
+       "title": "移除 Effect 依赖（1/3）"
+      },
+      {
+       "id": "removing-effect-dependencies-2",
+       "title": "移除 Effect 依赖（2/3）"
+      },
+      {
+       "id": "removing-effect-dependencies-3",
+       "title": "移除 Effect 依赖（3/3）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "reusing-logic-with-custom-hooks",
+     "kind": "lecture",
+     "title": "使用自定义 Hook 复用逻辑",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "reusing-logic-with-custom-hooks",
+       "title": "使用自定义 Hook 复用逻辑（1/3）"
+      },
+      {
+       "id": "reusing-logic-with-custom-hooks-2",
+       "title": "使用自定义 Hook 复用逻辑（2/3）"
+      },
+      {
+       "id": "reusing-logic-with-custom-hooks-3",
+       "title": "使用自定义 Hook 复用逻辑（3/3）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

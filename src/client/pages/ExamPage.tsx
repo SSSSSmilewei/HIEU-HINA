@@ -15,6 +15,8 @@ import { ideClass, useIdeTheme } from "../ide/ideTheme";
 interface Meta {
   id: string;
   title: string;
+  /** 课程全称，写在完成凭证上 */
+  courseTitle?: string;
   source: string;
   license: string;
   minutes: number;
@@ -236,7 +238,7 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
             <div className="ide-exam-cert-title">海纳协会 · 课程完成凭证</div>
             <p>
               <strong>{me.member?.name ?? ""}</strong>
-              {me.member?.studentNo ? `（${me.member.studentNo}）` : ""} 完成了 <strong>CS 61A：计算机程序的构造和解释</strong> 的全部学习，并通过结课测验
+              {me.member?.studentNo ? `（${me.member.studentNo}）` : ""} 完成了 <strong>{meta.courseTitle ?? course}</strong> 的全部学习，并通过结课测验
             </p>
             <p className="ide-muted">
               {meta.title} · 成绩 {attempt.score} / {attempt.maxScore} · {new Date(attempt.submittedAt).toLocaleDateString("zh-CN")}
