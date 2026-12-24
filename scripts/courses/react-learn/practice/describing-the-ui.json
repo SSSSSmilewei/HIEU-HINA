@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-ui-pieces",
+  "type": "choice",
+  "origin": "review",
+  "title": "React 的基本单位",
+  "prompt": "React 应用的界面是由什么组合而成的？",
+  "options": [
+   "组件：可以带标签的 JavaScript 函数",
+   "一组手写的 HTML 文件，每页一个",
+   "一套全局的 CSS 类和选择器",
+   "一个包含全部页面的字符串模板"
+  ],
+  "answer": 0,
+  "explain": "组件是可复用、可嵌套的函数，小到按钮，大到整页。"
+ }
+]

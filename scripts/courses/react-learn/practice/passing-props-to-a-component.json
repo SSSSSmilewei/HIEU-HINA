@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-default",
+  "type": "choice",
+  "origin": "official",
+  "title": "默认值何时生效",
+  "prompt": "组件声明为 `function Avatar({ size = 100 })`。下面哪种用法里 `size` **不是** 100？",
+  "options": [
+   "`<Avatar size={0} />`",
+   "`<Avatar />`",
+   "`<Avatar size={undefined} />`",
+   "`<Avatar alt=\"x\" />`"
+  ],
+  "answer": 0,
+  "explain": "默认值只在缺省或值为 `undefined` 时生效；`0` 和 `null` 都是实实在在传进来的值。"
+ },
+ {
+  "id": "q-children",
+  "type": "choice",
+  "origin": "review",
+  "title": "children",
+  "prompt": "`<Card><Avatar /></Card>`，`Card` 组件怎样拿到里面的 `<Avatar />`？",
+  "options": [
+   "通过名为 `children` 的 prop",
+   "通过全局变量 `Avatar`",
+   "通过函数的第二个参数",
+   "拿不到，JSX 子元素会被丢弃"
+  ],
+  "answer": 0,
+  "explain": "写在开始和结束标签之间的内容会作为 `children` prop 传入。"
+ },
+ {
+  "id": "q-readonly",
+  "type": "choice",
+  "origin": "review",
+  "title": "props 能否修改",
+  "prompt": "关于 props，哪种说法正确？",
+  "options": [
+   "props 是只读的，需要变化时由父组件传入新的 props",
+   "子组件可以直接给 props 赋值，页面会随之更新",
+   "props 只能传字符串和数字",
+   "props 在组件第一次渲染后永远不会改变"
+  ],
+  "answer": 0,
+  "explain": "props 反映某次渲染时父组件给的值，可以随时间变化，但子组件不能改它。"
+ }
+]

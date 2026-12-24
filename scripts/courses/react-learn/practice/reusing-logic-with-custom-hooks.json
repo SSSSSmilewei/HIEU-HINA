@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-share-logic",
+  "type": "choice",
+  "origin": "official",
+  "title": "共享的是什么",
+  "prompt": "两个组件都调用同一个 `useCounter()`。它们共享什么？",
+  "options": [
+   "共享状态逻辑，各自有独立的 state",
+   "共享同一份 state，一处改两处变",
+   "只共享第一次渲染的 state",
+   "什么都不共享，Hook 只能调用一次"
+  ],
+  "answer": 0,
+  "explain": "每次调用 Hook 都是独立的。要共享状态本身，需要提升 state。"
+ },
+ {
+  "id": "q-naming",
+  "type": "choice",
+  "origin": "official",
+  "title": "命名规则",
+  "prompt": "下面哪个函数应该以 `use` 开头命名？",
+  "options": [
+   "内部调用了 `useState` 和 `useEffect` 的函数",
+   "只对数组排序并返回结果的函数",
+   "只把日期格式化成字符串的函数",
+   "只计算两个数之和的函数"
+  ],
+  "answer": 0,
+  "explain": "只有调用了 Hook 的函数才是 Hook，应用 `use` 开头，也让 lint 能检查规则。"
+ }
+]

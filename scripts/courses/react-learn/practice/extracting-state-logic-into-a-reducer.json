@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-dispatch",
+  "type": "choice",
+  "origin": "official",
+  "title": "dispatch 什么",
+  "prompt": "使用 reducer 时，事件处理函数里 `dispatch` 的内容应该描述什么？",
+  "options": [
+   "用户刚做了什么（一个 action 对象）",
+   "state 应该变成的完整新值",
+   "要修改的 DOM 节点",
+   "下一次渲染要调用的组件"
+  ],
+  "answer": 0,
+  "explain": "处理函数只汇报发生了什么，怎样更新 state 由 reducer 决定。"
+ },
+ {
+  "id": "q-reducer-pure",
+  "type": "choice",
+  "origin": "review",
+  "title": "reducer 的要求",
+  "prompt": "下面哪种做法可以写在 reducer 里？",
+  "options": [
+   "根据 `state` 和 `action` 返回一个新数组",
+   "发送网络请求保存数据",
+   "用 `state.push(item)` 后返回 `state`",
+   "用 `setTimeout` 延后更新"
+  ],
+  "answer": 0,
+  "explain": "reducer 必须是纯函数：不发请求、不设定时器、不修改原 state。"
+ },
+ {
+  "id": "q-tasks-reducer",
+  "type": "code",
+  "lang": "javascript",
+  "origin": "official",
+  "title": "待办事项 reducer",
+  "prompt": "实现 `tasksReducer(tasks, action)`，支持三种 action，**不得修改原数组和原对象**：\n\n- `{type:'added', id, text}`：在末尾追加 `{id, text, done:false}`\n- `{type:'changed', task}`：用 `action.task` 替换 `id` 相同的项\n- `{type:'deleted', id}`：删除该项\n\n输入两行：初始数组的 JSON、action 数组的 JSON。依次应用全部 action，输出两行：最终数组和初始数组。\n\n样例输入：\n\n```\n[]\n[{\"type\":\"added\",\"id\":1,\"text\":\"a\"},{\"type\":\"added\",\"id\":2,\"text\":\"b\"},{\"type\":\"deleted\",\"id\":1}]\n```\n\n输出：\n\n```\n[{\"id\":2,\"text\":\"b\",\"done\":false}]\n[]\n```",
+  "starter": "function tasksReducer(tasks, action) {\n  switch (action.type) {\n    // 在这里实现\n    default:\n      return tasks;\n  }\n}\n\nconst initial = JSON.parse(readLine());\nconst actions = JSON.parse(readLine());\nconsole.log(JSON.stringify(actions.reduce(tasksReducer, initial)));\nconsole.log(JSON.stringify(initial));\n",
+  "tests": [
+   {
+    "name": "添加与删除",
+    "stdin": "[]\n[{\"type\":\"added\",\"id\":1,\"text\":\"a\"},{\"type\":\"added\",\"id\":2,\"text\":\"b\"},{\"type\":\"deleted\",\"id\":1}]\n",
+    "stdout": "[{\"id\":2,\"text\":\"b\",\"done\":false}]\n[]"
+   },
+   {
+    "name": "修改",
+    "stdin": "[{\"id\":1,\"text\":\"a\",\"done\":false}]\n[{\"type\":\"changed\",\"task\":{\"id\":1,\"text\":\"A\",\"done\":true}}]\n",
+    "stdout": "[{\"id\":1,\"text\":\"A\",\"done\":true}]\n[{\"id\":1,\"text\":\"a\",\"done\":false}]"
+   },
+   {
+    "name": "无操作",
+    "stdin": "[{\"id\":3,\"text\":\"c\",\"done\":true}]\n[]\n",
+    "stdout": "[{\"id\":3,\"text\":\"c\",\"done\":true}]\n[{\"id\":3,\"text\":\"c\",\"done\":true}]"
+   },
+   {
+    "name": "添加保留原数组",
+    "stdin": "[{\"id\":1,\"text\":\"x\",\"done\":false}]\n[{\"type\":\"added\",\"id\":2,\"text\":\"y\"}]\n",
+    "stdout": "[{\"id\":1,\"text\":\"x\",\"done\":false},{\"id\":2,\"text\":\"y\",\"done\":false}]\n[{\"id\":1,\"text\":\"x\",\"done\":false}]"
+   }
+  ],
+  "hint": "分别用展开语法、`map`、`filter`。",
+  "explain": "三种操作正好对应不可变数组更新的增、改、删。"
+ }
+]

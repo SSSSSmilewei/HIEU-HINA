@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-ref-render",
+  "type": "choice",
+  "origin": "official",
+  "title": "改 ref 会怎样",
+  "prompt": "`const ref = useRef(0);`，按钮点击时执行 `ref.current += 1`，页面上 `{ref.current}` 会？",
+  "options": [
+   "不会立即更新，因为改 ref 不触发渲染",
+   "每次点击立即加 1",
+   "变成 `undefined`",
+   "抛出「ref 只读」异常"
+  ],
+  "answer": 0,
+  "explain": "ref 是可变的普通对象，需要显示在屏幕上的数据应放在 state。"
+ },
+ {
+  "id": "q-interval-id",
+  "type": "choice",
+  "origin": "official",
+  "title": "定时器编号",
+  "prompt": "秒表组件要保存 `setInterval` 返回的 id，以便停止时清除。它不参与显示，最合适放在哪里？",
+  "options": [
+   "`useRef`",
+   "`useState`",
+   "组件函数里的 `let` 变量",
+   "组件外的全局变量"
+  ],
+  "answer": 0,
+  "explain": "`let` 每次渲染都重置；全局变量会被多个实例共用；不用于显示的数据不需要 state。"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-context-value",
+  "type": "choice",
+  "origin": "official",
+  "title": "读到哪个值",
+  "prompt": "组件树如下，`LevelContext` 的默认值是 1。`Heading` 读到几？\n\n```js\n<LevelContext value={3}>\n  <Section>\n    <LevelContext value={5}>\n      <Heading />\n    </LevelContext>\n  </Section>\n</LevelContext>\n```",
+  "options": [
+   "5",
+   "3",
+   "1",
+   "8"
+  ],
+  "answer": 0,
+  "explain": "组件使用 UI 树中离它最近的上层 provider 的值；没有 provider 时才用默认值。"
+ },
+ {
+  "id": "q-before-context",
+  "type": "choice",
+  "origin": "official",
+  "title": "先别急着用",
+  "prompt": "某个 prop 只需要穿过一两层布局组件。在用 context 之前，应先考虑什么？",
+  "options": [
+   "直接传 props，或把 JSX 作为 `children` 传给布局组件",
+   "改用全局变量保存",
+   "把所有组件合并成一个",
+   "把该值写进 `localStorage`"
+  ],
+  "answer": 0,
+  "explain": "props 让数据流清晰；把内容作为 `children` 传入可以少穿几层。"
+ }
+]

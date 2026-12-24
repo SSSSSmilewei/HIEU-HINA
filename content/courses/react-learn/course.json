@@ -89,7 +89,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-component-name",
+       "type": "choice",
+       "origin": "review",
+       "title": "组件名写法",
+       "prompt": "下面两个函数中，为什么只有 `MyButton` 能在 JSX 里当组件用？\n\n```js\nfunction myButton() { return <button>A</button>; }\nfunction MyButton() { return <button>B</button>; }\n```",
+       "options": [
+        "组件函数必须用 `export default` 导出后才能在同一文件里当标签使用",
+        "组件名必须以大写字母开头，小写的标签会被当成 HTML 标签",
+        "函数名里含有 `my` 时会被 React 忽略",
+        "同一个文件里只能声明一个组件，后声明的生效"
+       ],
+       "answer": 1,
+       "explain": "React 靠首字母大小写区分内置标签和自定义组件：`<myButton />` 会被当成一个名为 myButton 的 HTML 标签。和是否导出无关。"
+      },
+      {
+       "id": "q-independent",
+       "type": "choice",
+       "origin": "review",
+       "title": "两个按钮的计数",
+       "prompt": "`MyButton` 内部用 `useState(0)` 保存点击次数。页面上渲染两个 `<MyButton />`，点第一个按钮 2 次、第二个 1 次，两个按钮分别显示几？",
+       "options": [
+        "2 和 1",
+        "3 和 3",
+        "2 和 2",
+        "1 和 2"
+       ],
+       "answer": 0,
+       "explain": "每个组件实例都有自己独立的 state。想让它们显示同一个数，要把 state 提升到共同的父组件。"
+      },
+      {
+       "id": "q-onclick",
+       "type": "choice",
+       "origin": "review",
+       "title": "事件处理函数",
+       "prompt": "下面哪种写法能做到「点击时才弹窗」？",
+       "options": [
+        "`<button onClick=\"handleClick\">`",
+        "`<button onclick=\"handleClick()\">`",
+        "`<button onClick={handleClick()}>`",
+        "`<button onClick={handleClick}>`"
+       ],
+       "answer": 3,
+       "explain": "传函数本身，不要加括号；`handleClick()` 会在渲染时立刻执行。JSX 里事件名是驼峰写法 `onClick`，值要用花括号传函数而不是字符串。"
+      }
+     ]
     },
     {
      "id": "tutorial",
@@ -112,7 +158,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-slice",
+       "type": "choice",
+       "origin": "official",
+       "title": "为什么先复制",
+       "prompt": "井字棋教程在 `handleClick` 里先写 `const nextSquares = squares.slice();` 再修改副本。下列哪项**不是**这样做的理由或好处？",
+       "options": [
+        "React 可以比较新旧引用，判断数据是否变化",
+        "避免意外修改仍在被别处使用的旧数组",
+        "让浏览器可以直接跳过所有 JavaScript 的执行，只靠 HTML 渲染页面",
+        "保留历史记录，便于实现「时间旅行」"
+       ],
+       "answer": 2,
+       "explain": "不可变更新带来的好处是能保存旧版本、能廉价地比较引用、代码更不容易出错；它和浏览器是否执行 JavaScript 无关。"
+      },
+      {
+       "id": "q-key-history",
+       "type": "choice",
+       "origin": "official",
+       "title": "历史列表的 key",
+       "prompt": "教程的历史步骤列表里，每个 `<li>` 用 `move`（步数下标）做 `key`。这里可以这样做的原因是什么？",
+       "options": [
+        "React 要求历史记录类列表必须用数字 `key`",
+        "因为按钮文字互不相同，`key` 实际上不起作用",
+        "历史步骤不会被重新排序、删除或在中间插入",
+        "下标永远是最好的 `key`，任何列表都该用"
+       ],
+       "answer": 2,
+       "explain": "下标作 `key` 只在顺序稳定的列表里安全。一般数据应使用数据自带的稳定 id。"
+      },
+      {
+       "id": "q-xisnext",
+       "type": "choice",
+       "origin": "official",
+       "title": "去掉多余状态",
+       "prompt": "走棋记录里当前步数为 `currentMove`（从 0 开始），X 先走。下面哪个表达式能直接算出现在是否轮到 X？",
+       "options": [
+        "`history.length % 2 === 0`",
+        "`currentMove > 0`",
+        "`currentMove % 2 === 1`",
+        "`currentMove % 2 === 0`"
+       ],
+       "answer": 3,
+       "explain": "第 0、2、4 步轮到 X。能从已有 state 算出来的值不必再单独存一份 state。回看历史时 `history.length` 不代表当前步数。"
+      }
+     ]
     },
     {
      "id": "thinking-in-react",
@@ -127,7 +219,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-which-state",
+       "type": "choice",
+       "origin": "official",
+       "title": "哪个该是 state",
+       "prompt": "一个可搜索的商品表格有这些数据：① 父组件传入的商品列表；② 搜索框里的文字；③ 「只看有货」复选框是否选中；④ 过滤后的商品列表。哪些应该是 state？",
+       "options": [
+        "①④",
+        "②③",
+        "①②③④",
+        "②③④"
+       ],
+       "answer": 1,
+       "explain": "商品列表通过 props 传入，不是 state；过滤后的列表能由列表、搜索词、复选框算出来。只有会随时间变化又算不出来的是 state。"
+      },
+      {
+       "id": "q-where-state",
+       "type": "choice",
+       "origin": "review",
+       "title": "state 放哪里",
+       "prompt": "`SearchBar` 要显示搜索词，`ProductTable` 要用它过滤。两者都是 `FilterableProductTable` 的子组件。搜索词的 state 应放在哪里？",
+       "options": [
+        "两个子组件里各放一份，再靠事件处理函数手动让它们保持一致",
+        "`ProductTable` 里，搜索框直接读取它",
+        "`SearchBar` 里，表格直接读取它",
+        "`FilterableProductTable` 里"
+       ],
+       "answer": 3,
+       "explain": "需要同一份数据的组件，把 state 放到它们最近的共同父组件，再用 props 传下去。兄弟组件之间不能直接读对方的 state。"
+      },
+      {
+       "id": "q-inverse",
+       "type": "choice",
+       "origin": "review",
+       "title": "子组件改父状态",
+       "prompt": "搜索词存在父组件里，子组件 `SearchBar` 的输入框要能修改它。正确做法是？",
+       "options": [
+        "子组件自己再建一个同名 state，React 会自动同步到父组件",
+        "子组件通过 `document` 找到父组件并改它的变量",
+        "父组件把 `setFilterText` 作为 prop 传下去，在 `onChange` 里调用",
+        "在子组件里直接给 `filterText` 这个 prop 赋新值"
+       ],
+       "answer": 2,
+       "explain": "数据向下传，修改请求靠回调向上传。props 是只读的，子组件自己的 state 也不会自动同步给父组件。"
+      }
+     ]
     }
    ]
   },
@@ -266,7 +404,23 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-ui-pieces",
+       "type": "choice",
+       "origin": "review",
+       "title": "React 的基本单位",
+       "prompt": "React 应用的界面是由什么组合而成的？",
+       "options": [
+        "一组手写的 HTML 文件，每页一个",
+        "组件：可以带标签的 JavaScript 函数",
+        "一个包含全部页面的字符串模板",
+        "一套全局的 CSS 类和选择器"
+       ],
+       "answer": 1,
+       "explain": "组件是可复用、可嵌套的函数，小到按钮，大到整页。"
+      }
+     ]
     },
     {
      "id": "your-first-component",
@@ -281,7 +435,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-return",
+       "type": "choice",
+       "origin": "official",
+       "title": "return 换行",
+       "prompt": "这个组件渲染出什么？\n\n```js\nfunction Profile() {\n  return\n    <img src=\"a.jpg\" alt=\"A\" />;\n}\n```",
+       "options": [
+        "编译报错，无法运行",
+        "文字 `<img />`",
+        "什么都不渲染",
+        "一张图片"
+       ],
+       "answer": 2,
+       "explain": "JavaScript 会在 `return` 后自动插入分号，下一行永远执行不到，组件返回 `undefined`。跨行时要用括号把 JSX 包起来。"
+      },
+      {
+       "id": "q-nest",
+       "type": "choice",
+       "origin": "review",
+       "title": "嵌套定义组件",
+       "prompt": "为什么不要在一个组件函数内部定义另一个组件函数？",
+       "options": [
+        "内部组件无法返回 JSX，只能返回字符串",
+        "内部组件拿不到任何 props",
+        "每次渲染都会得到一个新组件类型，子组件会反复重建并丢失 state",
+        "JavaScript 语法不允许在一个函数体里面再声明另一个函数，运行前就会报错"
+       ],
+       "answer": 2,
+       "explain": "语法是允许的，问题在于每次渲染创建的都是不同的函数，React 视为不同组件。组件应在文件顶层定义。"
+      }
+     ]
     },
     {
      "id": "importing-and-exporting-components",
@@ -296,7 +481,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-named-import",
+       "type": "choice",
+       "origin": "review",
+       "title": "导入语句",
+       "prompt": "`Gallery.js` 里写的是：\n\n```js\nexport function Profile() { /* ... */ }\nexport default function Gallery() { /* ... */ }\n```\n\n哪条导入语句能同时拿到两者？",
+       "options": [
+        "`import Gallery, Profile from './Gallery.js';`",
+        "`import { default, Profile } from './Gallery.js';`",
+        "`import Gallery, { Profile } from './Gallery.js';`",
+        "`import { Gallery, Profile } from './Gallery.js';`"
+       ],
+       "answer": 2,
+       "explain": "默认导出在花括号外，具名导出在花括号内。`Gallery` 是默认导出，放进花括号会找不到。"
+      },
+      {
+       "id": "q-default-count",
+       "type": "choice",
+       "origin": "review",
+       "title": "默认导出数量",
+       "prompt": "关于一个文件的导出，哪种说法正确？",
+       "options": [
+        "可以写多个默认导出，导入时按它们在文件里出现的顺序依次取",
+        "有默认导出后就不能再有具名导出",
+        "最多一个默认导出，具名导出可以有任意多个",
+        "默认导出和具名导出都最多一个"
+       ],
+       "answer": 2,
+       "explain": "默认导出每个文件至多一个，具名导出不限。"
+      }
+     ]
     },
     {
      "id": "writing-markup-with-jsx",
@@ -311,7 +527,34 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-jsx-valid",
+       "type": "choice",
+       "origin": "review",
+       "title": "合法的返回值",
+       "prompt": "下面哪个组件返回值是合法的 JSX？",
+       "options": [
+        "`<><h1 className=\"t\">标题</h1><img src=\"a.png\" /></>`",
+        "`<h1 className=\"t\">标题</h1><img src=\"a.png\" />`",
+        "`<div><h1 class=\"t\">标题</h1><img src=\"a.png\"></div>`",
+        "`<div><h1 className=\"t\">标题</h1><br></div>`"
+       ],
+       "answer": 0,
+       "explain": "JSX 要求单一根元素（可用空标签 `<>…</>`），所有标签要闭合，并用 `className`。"
+      },
+      {
+       "id": "q-classname",
+       "type": "text",
+       "origin": "official",
+       "title": "class 的写法",
+       "prompt": "在 JSX 中给元素设置 CSS 类名，应使用哪个属性名？",
+       "answer": [
+        "className"
+       ],
+       "explain": "`class` 是 JavaScript 保留字，JSX 属性对应 DOM 属性名 `className`。"
+      }
+     ]
     },
     {
      "id": "javascript-in-jsx-with-curly-braces",
@@ -326,7 +569,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-double-brace",
+       "type": "choice",
+       "origin": "review",
+       "title": "双花括号",
+       "prompt": "`<ul style={{ color: 'pink' }}>` 里的两层花括号分别是什么？",
+       "options": [
+        "外层是对象，内层是字符串模板",
+        "外层是代码块，内层是数组",
+        "外层进入 JavaScript，内层是一个对象字面量",
+        "两层都是 JSX 的专用样式语法"
+       ],
+       "answer": 2,
+       "explain": "没有特殊语法：花括号里放表达式，这个表达式恰好是对象。"
+      },
+      {
+       "id": "q-obj-render",
+       "type": "choice",
+       "origin": "official",
+       "title": "渲染对象",
+       "prompt": "`const person = { name: '小林' };`，下面哪个会让渲染报错？",
+       "options": [
+        "`<h1>{'待办：' + person.name}</h1>`",
+        "`<img alt={person.name} />`",
+        "`<h1>{person.name} 的待办</h1>`",
+        "`<h1>{person} 的待办</h1>`"
+       ],
+       "answer": 3,
+       "explain": "对象不能直接作为文本子节点渲染，要取出其中的字符串或数字字段。"
+      },
+      {
+       "id": "q-attr-str",
+       "type": "choice",
+       "origin": "review",
+       "title": "属性里引用变量",
+       "prompt": "`const url = 'a.png';`。写成 `<img src=\"{url}\" />` 时，`src` 的值是什么？",
+       "options": [
+        "字面字符串 `{url}`",
+        "字符串 `a.png`",
+        "`undefined`",
+        "一个包含 url 的对象"
+       ],
+       "answer": 0,
+       "explain": "引号里的内容是纯字符串。引用变量要写成 `src={url}`，不加引号。"
+      }
+     ]
     },
     {
      "id": "passing-props-to-a-component",
@@ -341,7 +630,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-default",
+       "type": "choice",
+       "origin": "official",
+       "title": "默认值何时生效",
+       "prompt": "组件声明为 `function Avatar({ size = 100 })`。下面哪种用法里 `size` **不是** 100？",
+       "options": [
+        "`<Avatar alt=\"x\" />`",
+        "`<Avatar size={undefined} />`",
+        "`<Avatar />`",
+        "`<Avatar size={0} />`"
+       ],
+       "answer": 3,
+       "explain": "默认值只在缺省或值为 `undefined` 时生效；`0` 和 `null` 都是实实在在传进来的值。"
+      },
+      {
+       "id": "q-children",
+       "type": "choice",
+       "origin": "review",
+       "title": "children",
+       "prompt": "`<Card><Avatar /></Card>`，`Card` 组件怎样拿到里面的 `<Avatar />`？",
+       "options": [
+        "通过全局变量 `Avatar`",
+        "通过名为 `children` 的 prop",
+        "拿不到，JSX 子元素会被丢弃",
+        "通过函数的第二个参数"
+       ],
+       "answer": 1,
+       "explain": "写在开始和结束标签之间的内容会作为 `children` prop 传入。"
+      },
+      {
+       "id": "q-readonly",
+       "type": "choice",
+       "origin": "review",
+       "title": "props 能否修改",
+       "prompt": "关于 props，哪种说法正确？",
+       "options": [
+        "props 只能传字符串和数字",
+        "props 在组件第一次渲染后永远不会改变",
+        "props 是只读的，需要变化时由父组件传入新的 props",
+        "子组件可以直接给 props 赋值，页面会随之更新"
+       ],
+       "answer": 2,
+       "explain": "props 反映某次渲染时父组件给的值，可以随时间变化，但子组件不能改它。"
+      }
+     ]
     },
     {
      "id": "conditional-rendering",
@@ -356,7 +691,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-and-zero",
+       "type": "choice",
+       "origin": "official",
+       "title": "与运算的陷阱",
+       "prompt": "`messageCount` 为 `0` 时，下面的代码渲染什么？\n\n```js\n<div>{messageCount && <p>有新消息</p>}</div>\n```",
+       "options": [
+        "文字 `false`",
+        "`<p>有新消息</p>`",
+        "什么都不显示",
+        "数字 `0`"
+       ],
+       "answer": 3,
+       "explain": "`0 && x` 的结果是 `0`，而 React 会把数字渲染出来。应写成 `messageCount > 0 && …`。"
+      },
+      {
+       "id": "q-null",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么都不渲染",
+       "prompt": "组件希望在 `isPacked` 为 `true` 时完全不显示，可以怎样写？",
+       "options": [
+        "`if (isPacked) { return 'null'; }`",
+        "`if (isPacked) { break; }`",
+        "`if (isPacked) { return null; }`",
+        "`if (isPacked) { return; } else { return 0; }`"
+       ],
+       "answer": 2,
+       "explain": "返回 `null` 表示不渲染任何内容。返回 `0` 或字符串会显示出来。"
+      },
+      {
+       "id": "q-ternary",
+       "type": "choice",
+       "origin": "review",
+       "title": "条件表达式",
+       "prompt": "`name` 为 `'帐篷'`、`isPacked` 为 `false`，`<li>{isPacked ? name + ' ✅' : name}</li>` 显示什么？",
+       "options": [
+        "false",
+        "空白列表项",
+        "帐篷",
+        "帐篷 ✅"
+       ],
+       "answer": 2,
+       "explain": "三元运算在条件为假时取冒号后面的值。"
+      }
+     ]
     },
     {
      "id": "rendering-lists",
@@ -371,7 +752,71 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-key-random",
+       "type": "choice",
+       "origin": "official",
+       "title": "随机数当 key",
+       "prompt": "列表项写成 `<li key={Math.random()}>`，会发生什么？",
+       "options": [
+        "和用数据库 id 的效果完全一样",
+        "只有第一次渲染正常，之后 React 拒绝更新",
+        "列表渲染的性能会更好，因为随机生成的 `key` 几乎绝对不会出现重复",
+        "每次渲染 `key` 都变，列表项全部重建，输入内容丢失"
+       ],
+       "answer": 3,
+       "explain": "`key` 的作用是在多次渲染间认出同一项，必须稳定。应使用数据自带的 id。"
+      },
+      {
+       "id": "q-arrow-brace",
+       "type": "choice",
+       "origin": "review",
+       "title": "箭头函数返回",
+       "prompt": "下面的代码为什么什么都没显示？\n\n```js\nconst items = people.map(p => {\n  <li key={p.id}>{p.name}</li>\n});\n```",
+       "options": [
+        "`map` 不能返回 JSX",
+        "箭头函数用了花括号却没有写 `return`",
+        "`people` 必须先用 `filter` 处理",
+        "`key` 应该写在外层的 `<ul>` 标签上，写在 `<li>` 上会让整个列表被忽略"
+       ],
+       "answer": 1,
+       "explain": "`=> {}` 是函数体，需要显式 `return`；`=> ()` 或 `=> <li/>` 才会隐式返回。"
+      },
+      {
+       "id": "q-filter-map",
+       "type": "code",
+       "lang": "javascript",
+       "origin": "review",
+       "title": "过滤再映射",
+       "prompt": "实现 `chemists(people)`：从人员数组中挑出 `profession` 为 `\"chemist\"` 的人，按原顺序返回他们的名字数组，**不能修改原数组**。\n\n输入：一行 JSON 数组。输出：结果数组的 JSON。\n\n样例输入 `[{\"name\":\"Ada\",\"profession\":\"mathematician\"},{\"name\":\"Mario\",\"profession\":\"chemist\"}]`，输出 `[\"Mario\"]`。",
+       "starter": "function chemists(people) {\n  // 在这里实现\n  return [];\n}\n\nconst people = JSON.parse(readLine());\nconsole.log(JSON.stringify(chemists(people)));\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "[{\"name\":\"Ada\",\"profession\":\"mathematician\"},{\"name\":\"Mario\",\"profession\":\"chemist\"}]\n",
+         "stdout": "[\"Mario\"]"
+        },
+        {
+         "name": "多个",
+         "stdin": "[{\"name\":\"A\",\"profession\":\"chemist\"},{\"name\":\"B\",\"profession\":\"poet\"},{\"name\":\"C\",\"profession\":\"chemist\"}]\n",
+         "stdout": "[\"A\",\"C\"]"
+        },
+        {
+         "name": "空数组",
+         "stdin": "[]\n",
+         "stdout": "[]"
+        },
+        {
+         "name": "无匹配",
+         "stdin": "[{\"name\":\"A\",\"profession\":\"poet\"}]\n",
+         "stdout": "[]"
+        }
+       ],
+       "hint": "先用 `filter`，再用 `map`。",
+       "explain": "`filter` 和 `map` 都返回新数组，这正是渲染列表时的常用组合。"
+      }
+     ]
     },
     {
      "id": "keeping-components-pure",
@@ -386,7 +831,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-guest",
+       "type": "choice",
+       "origin": "review",
+       "title": "计数器组件的输出",
+       "prompt": "严格模式关闭时，下面渲染三个 `<Cup />`，依次显示的编号是什么？\n\n```js\nlet guest = 0;\nfunction Cup() {\n  guest = guest + 1;\n  return <h2>Guest #{guest}</h2>;\n}\n```",
+       "options": [
+        "1、1、1，因为每个组件各有一个 `guest`",
+        "1、2、3，但结果取决于渲染次数和顺序，并不可靠",
+        "报错，组件里不能读取外部变量",
+        "3、3、3，因为最后统一读取"
+       ],
+       "answer": 1,
+       "explain": "读外部变量语法上没问题，但渲染时修改它使组件不纯；开发环境的严格模式会调用两次，编号就变成 2、4、6。应改为用 prop 传入编号。"
+      },
+      {
+       "id": "q-pure-ok",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪种改动是安全的",
+       "prompt": "渲染过程中，下面哪种操作不破坏组件的纯粹性？",
+       "options": [
+        "创建一个局部数组并往里 `push` 元素",
+        "修改一个在组件函数外部定义、多个组件实例共用的计数变量",
+        "直接修改传入的 `props.list`",
+        "调用 `document.getElementById(...).textContent = 'x'`"
+       ],
+       "answer": 0,
+       "explain": "本次渲染中自己新建的对象怎么改都行（局部 mutation）。改渲染前就存在的东西或直接改 DOM 都是副作用。"
+      }
+     ]
     },
     {
      "id": "understanding-your-ui-as-a-tree",
@@ -401,7 +877,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-render-tree",
+       "type": "choice",
+       "origin": "official",
+       "title": "渲染树的节点",
+       "prompt": "React 渲染树里的节点代表什么？",
+       "options": [
+        "React 组件",
+        "每一个 HTML 标签",
+        "每一个源码文件",
+        "每一次用户操作"
+       ],
+       "answer": 0,
+       "explain": "渲染树只由组件构成。由文件导入关系组成的是模块依赖树。"
+      },
+      {
+       "id": "q-module-tree",
+       "type": "choice",
+       "origin": "official",
+       "title": "打包相关",
+       "prompt": "打包工具决定要把哪些代码发给浏览器时，参考的是哪棵树？",
+       "options": [
+        "模块依赖树",
+        "渲染树",
+        "DOM 树",
+        "state 树"
+       ],
+       "answer": 0,
+       "explain": "打包器沿着 `import` 关系收集模块；渲染树反映的是某次渲染时的组件父子关系。"
+      }
+     ]
     }
    ]
   },
@@ -422,7 +929,23 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-state-why",
+       "type": "choice",
+       "origin": "review",
+       "title": "普通变量为什么不行",
+       "prompt": "组件里用 `let index = 0;`，点击时 `index = index + 1`，界面为什么不变？",
+       "options": [
+        "事件处理函数不能修改任何变量",
+        "修改普通变量不会触发渲染，且下次渲染时它会重新变回 0",
+        "React 只能更新字符串，不能更新数字",
+        "`let` 声明的变量是只读的"
+       ],
+       "answer": 1,
+       "explain": "需要 state：它既在多次渲染间保留数据，设置时又会触发重新渲染。"
+      }
+     ]
     },
     {
      "id": "responding-to-events",
@@ -437,7 +960,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-propagation",
+       "type": "choice",
+       "origin": "review",
+       "title": "事件传播",
+       "prompt": "点击里层按钮时，控制台依次输出什么？\n\n```js\n<div onClick={() => console.log('div')}>\n  <button onClick={() => console.log('button')}>ok</button>\n</div>\n```",
+       "options": [
+        "`div` 然后 `button`",
+        "`button` 然后 `div`",
+        "只有 `div`",
+        "只有 `button`"
+       ],
+       "answer": 1,
+       "explain": "事件先在目标元素上触发，再向父元素冒泡。要阻止冒泡需调用 `e.stopPropagation()`。"
+      },
+      {
+       "id": "q-prevent",
+       "type": "choice",
+       "origin": "review",
+       "title": "表单刷新",
+       "prompt": "提交表单时页面整个刷新了。在 `onSubmit` 处理函数里应调用什么？",
+       "options": [
+        "`e.stopPropagation()`",
+        "`e.preventDefault()`",
+        "`return true`",
+        "`e.stopImmediatePropagation()`"
+       ],
+       "answer": 1,
+       "explain": "阻止浏览器默认行为用 `preventDefault`；`stopPropagation` 只阻止事件继续向外层传。"
+      },
+      {
+       "id": "q-side-effect",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪里放副作用",
+       "prompt": "关于事件处理函数，哪种说法正确？",
+       "options": [
+        "它只能读取 props，不能调用任何 setter",
+        "它在每次渲染时都会自动执行一次",
+        "它不需要是纯函数，适合做修改数据、发请求之类的事",
+        "它必须是纯函数，和组件渲染函数要求相同"
+       ],
+       "answer": 2,
+       "explain": "副作用最自然的归处就是事件处理函数；它只在事件发生时执行。"
+      }
+     ]
     },
     {
      "id": "state-a-components-memory",
@@ -456,7 +1025,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-hook-rule",
+       "type": "choice",
+       "origin": "official",
+       "title": "Hook 的调用位置",
+       "prompt": "下面哪种写法违反了 Hook 的使用规则？",
+       "options": [
+        "在自定义 Hook 的顶层调用 `useState`",
+        "在组件顶层先调用 `useState`，再写 `if`",
+        "在 `if (show)` 代码块里调用 `useState`",
+        "在组件顶层连续调用两次 `useState`"
+       ],
+       "answer": 2,
+       "explain": "React 靠调用顺序区分各个 state，所以 Hook 只能在组件或自定义 Hook 的顶层调用。"
+      },
+      {
+       "id": "q-isolated",
+       "type": "choice",
+       "origin": "review",
+       "title": "state 是私有的",
+       "prompt": "页面上渲染了两个 `<Gallery />`，在第一个里点「下一张」，第二个会怎样？",
+       "options": [
+        "先变化，再被第一个覆盖",
+        "回到第一张",
+        "同步翻到下一张",
+        "不受影响"
+       ],
+       "answer": 3,
+       "explain": "state 属于组件实例，彼此隔离。"
+      }
+     ]
     },
     {
      "id": "render-and-commit",
@@ -471,7 +1071,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-steps",
+       "type": "choice",
+       "origin": "official",
+       "title": "三个步骤",
+       "prompt": "React 更新界面的三个步骤，正确顺序是？",
+       "options": [
+        "触发 → 提交 → 渲染",
+        "提交 → 渲染 → 触发",
+        "渲染 → 触发 → 提交",
+        "触发 → 渲染 → 提交"
+       ],
+       "answer": 3,
+       "explain": "先由初次渲染或 state 更新触发；React 调用组件（渲染）；最后把差异改到 DOM（提交）。"
+      },
+      {
+       "id": "q-rerender-dom",
+       "type": "choice",
+       "origin": "official",
+       "title": "重渲染改多少 DOM",
+       "prompt": "一个组件每秒收到新的 `time` prop，返回 `<h1>{time}</h1><input />`。用户正在输入框里打字，重新渲染会怎样？",
+       "options": [
+        "React 暂停更新，直到输入框失去焦点",
+        "输入框内容被替换成当前时间",
+        "只更新 `<h1>` 的文字，输入内容保留",
+        "React 把这部分 DOM 整个删掉重建，所以输入框里已经打的字会被清空"
+       ],
+       "answer": 2,
+       "explain": "提交阶段只改有差异的部分，`<input>` 位置和类型没变，DOM 节点保持原样。"
+      }
+     ]
     },
     {
      "id": "state-as-a-snapshot",
@@ -486,7 +1117,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-three-set",
+       "type": "choice",
+       "origin": "official",
+       "title": "连续设置三次",
+       "prompt": "`number` 初始为 0。点击一次按钮后，界面显示几？\n\n```js\nonClick={() => {\n  setNumber(number + 1);\n  setNumber(number + 1);\n  setNumber(number + 1);\n}}\n```",
+       "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+       ],
+       "answer": 0,
+       "explain": "这次渲染里 `number` 恒为 0，三次调用都是 `setNumber(1)`。"
+      },
+      {
+       "id": "q-timeout",
+       "type": "choice",
+       "origin": "official",
+       "title": "延时读取",
+       "prompt": "`number` 初始为 0，点击按钮执行下面代码。3 秒后弹窗显示几？\n\n```js\nsetNumber(number + 5);\nsetTimeout(() => alert(number), 3000);\n```",
+       "options": [
+        "`undefined`",
+        "10",
+        "0",
+        "5"
+       ],
+       "answer": 2,
+       "explain": "定时器回调拿到的是发起点击那次渲染的快照，当时 `number` 是 0。界面此时已经显示 5。"
+      }
+     ]
     },
     {
      "id": "queueing-a-series-of-state-updates",
@@ -501,7 +1163,71 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-mixed",
+       "type": "choice",
+       "origin": "official",
+       "title": "混合更新",
+       "prompt": "`number` 为 0 时执行下面代码，下次渲染 `number` 是几？\n\n```js\nsetNumber(number + 5);\nsetNumber(n => n + 1);\nsetNumber(42);\n```",
+       "options": [
+        "5",
+        "43",
+        "6",
+        "42"
+       ],
+       "answer": 3,
+       "explain": "队列依次处理：换成 5，加 1 得 6，再换成 42。"
+      },
+      {
+       "id": "q-updater",
+       "type": "choice",
+       "origin": "official",
+       "title": "更新函数三次",
+       "prompt": "`number` 为 0，事件处理函数里连写三次 `setNumber(n => n + 1)`，结果是？",
+       "options": [
+        "1",
+        "3",
+        "6",
+        "0"
+       ],
+       "answer": 1,
+       "explain": "更新函数接收队列中前一个结果，依次得 1、2、3。"
+      },
+      {
+       "id": "q-queue",
+       "type": "code",
+       "lang": "javascript",
+       "origin": "official",
+       "title": "实现更新队列",
+       "prompt": "实现 `getFinalState(baseState, queue)`，模拟 React 处理更新队列。`queue` 中每一项要么是数字（表示「替换为该值」），要么是函数（接收当前值返回新值）。\n\n输入两行：第一行是初始值；第二行是 JSON 数组，数字表示替换，字符串 `\"+n\"` 表示更新函数 `n => n + 1`。读入和转换已经写好，你只需实现 `getFinalState`。输出最终值。\n\n样例输入：\n\n```\n0\n[5,\"+n\",42]\n```\n\n输出：`42`。",
+       "starter": "function getFinalState(baseState, queue) {\n  let finalState = baseState;\n  // 在这里实现\n  return finalState;\n}\n\nconst base = Number(readLine());\nconst queue = JSON.parse(readLine()).map((u) => (u === '+n' ? (n) => n + 1 : u));\nconsole.log(getFinalState(base, queue));\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0\n[5,\"+n\",42]\n",
+         "stdout": "42"
+        },
+        {
+         "name": "三个更新函数",
+         "stdin": "0\n[\"+n\",\"+n\",\"+n\"]\n",
+         "stdout": "3"
+        },
+        {
+         "name": "先替换后更新",
+         "stdin": "0\n[5,\"+n\"]\n",
+         "stdout": "6"
+        },
+        {
+         "name": "空队列",
+         "stdin": "7\n[]\n",
+         "stdout": "7"
+        }
+       ],
+       "hint": "用 `typeof update === 'function'` 区分两种项。",
+       "explain": "这就是 React 处理队列的方式：更新函数基于上一步结果，普通值直接覆盖。"
+      }
+     ]
     },
     {
      "id": "updating-objects-in-state",
@@ -520,7 +1246,66 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-mutate",
+       "type": "choice",
+       "origin": "official",
+       "title": "直接改对象",
+       "prompt": "`position` 是 state。执行 `position.x = 100;` 且不调用任何 setter，会怎样？",
+       "options": [
+        "下一行代码读到的 `position.x` 仍是旧值",
+        "React 抛出运行时异常并停止",
+        "React 监听到属性被赋值，屏幕会立刻更新到新的位置上",
+        "不会触发重新渲染，屏幕保持原样"
+       ],
+       "answer": 3,
+       "explain": "对象本身确实被改了，但 React 不知道。应 `setPosition({ x: 100, y: position.y })`。"
+      },
+      {
+       "id": "q-nested",
+       "type": "choice",
+       "origin": "review",
+       "title": "嵌套对象更新",
+       "prompt": "`person` 形如 `{ name, artwork: { city, title } }`。只把城市改为新德里，哪种写法正确？",
+       "options": [
+        "`setPerson({ ...person, artwork: { ...person.artwork, city: '新德里' } })`",
+        "`setPerson({ ...person, city: '新德里' })`",
+        "`setPerson({ ...person, artwork: { city: '新德里' } })`",
+        "`person.artwork.city = '新德里'; setPerson(person)`"
+       ],
+       "answer": 0,
+       "explain": "每一层都要复制。只展开外层再覆盖 `artwork` 会丢掉 `title`；传回同一个对象 React 认为没变。"
+      },
+      {
+       "id": "q-update-nested",
+       "type": "code",
+       "lang": "javascript",
+       "origin": "review",
+       "title": "不可变地改嵌套字段",
+       "prompt": "实现 `moveCity(person, city)`：返回一个**新对象**，把 `person.artwork.city` 改成 `city`，其他字段保持不变，**原对象不能被修改**。\n\n输入两行：第一行是 `person` 的 JSON，第二行是新城市名。程序会依次输出新对象和原对象的 JSON。\n\n样例输入：\n\n```\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}\nB\n```\n\n输出：\n\n```\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"B\"}}\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}\n```",
+       "starter": "function moveCity(person, city) {\n  // 在这里实现\n  return person;\n}\n\nconst person = JSON.parse(readLine());\nconst city = readLine();\nconst next = moveCity(person, city);\nconsole.log(JSON.stringify(next));\nconsole.log(JSON.stringify(person));\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}\nB\n",
+         "stdout": "{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"B\"}}\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}"
+        },
+        {
+         "name": "多余字段保留",
+         "stdin": "{\"name\":\"X\",\"age\":3,\"artwork\":{\"title\":\"Q\",\"city\":\"汉堡\",\"image\":\"i\"}}\n成都\n",
+         "stdout": "{\"name\":\"X\",\"age\":3,\"artwork\":{\"title\":\"Q\",\"city\":\"成都\",\"image\":\"i\"}}\n{\"name\":\"X\",\"age\":3,\"artwork\":{\"title\":\"Q\",\"city\":\"汉堡\",\"image\":\"i\"}}"
+        },
+        {
+         "name": "城市不变",
+         "stdin": "{\"artwork\":{\"city\":\"A\"}}\nA\n",
+         "stdout": "{\"artwork\":{\"city\":\"A\"}}\n{\"artwork\":{\"city\":\"A\"}}"
+        }
+       ],
+       "hint": "两层都要用展开语法 `...`。",
+       "explain": "外层和 `artwork` 各复制一次；字段顺序会保持原样。"
+      }
+     ]
     },
     {
      "id": "updating-arrays-in-state",
@@ -539,7 +1324,66 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-avoid",
+       "type": "choice",
+       "origin": "official",
+       "title": "会改原数组的方法",
+       "prompt": "下面哪个方法会直接修改原数组，因此不应直接用在 state 数组上？",
+       "options": [
+        "`filter`",
+        "`concat`",
+        "`splice`",
+        "`slice`"
+       ],
+       "answer": 2,
+       "explain": "`splice` 原地增删；`slice`、`filter`、`concat` 都返回新数组。"
+      },
+      {
+       "id": "q-copy-shallow",
+       "type": "choice",
+       "origin": "official",
+       "title": "浅拷贝的坑",
+       "prompt": "`const next = [...list]; next[0].seen = true; setList(next);` 问题在哪里？",
+       "options": [
+        "`next` 和 `list` 是同一个数组，什么都不会渲染",
+        "`setList` 只接受更新函数",
+        "对象展开语法不能用于数组，这一行在运行时就会抛出类型错误",
+        "`next[0]` 和 `list[0]` 是同一个对象，旧 state 也被改了"
+       ],
+       "answer": 3,
+       "explain": "数组复制是浅的。要改元素，应用 `map` 为那一项生成新对象。"
+      },
+      {
+       "id": "q-toggle",
+       "type": "code",
+       "lang": "javascript",
+       "origin": "review",
+       "title": "切换待办完成状态",
+       "prompt": "实现 `toggle(todos, id)`：返回新数组，把指定 `id` 的那一项的 `done` 取反，其他项**原样返回同一个对象**，原数组和原对象不能被修改。\n\n输入两行：待办数组的 JSON、要切换的 `id`。程序输出三行：新数组、原数组、和原数组中保持同一引用的项数。\n\n样例输入：\n\n```\n[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1\n```\n\n输出：\n\n```\n[{\"id\":1,\"done\":true},{\"id\":2,\"done\":true}]\n[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1\n```",
+       "starter": "function toggle(todos, id) {\n  // 在这里实现\n  return todos;\n}\n\nconst todos = JSON.parse(readLine());\nconst id = Number(readLine());\nconst next = toggle(todos, id);\nconsole.log(JSON.stringify(next));\nconsole.log(JSON.stringify(todos));\nconsole.log(next.filter((t, i) => t === todos[i]).length);\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1\n",
+         "stdout": "[{\"id\":1,\"done\":true},{\"id\":2,\"done\":true}]\n[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1"
+        },
+        {
+         "name": "取消完成",
+         "stdin": "[{\"id\":5,\"done\":true},{\"id\":6,\"done\":false},{\"id\":7,\"done\":false}]\n5\n",
+         "stdout": "[{\"id\":5,\"done\":false},{\"id\":6,\"done\":false},{\"id\":7,\"done\":false}]\n[{\"id\":5,\"done\":true},{\"id\":6,\"done\":false},{\"id\":7,\"done\":false}]\n2"
+        },
+        {
+         "name": "id 不存在",
+         "stdin": "[{\"id\":1,\"done\":false}]\n9\n",
+         "stdout": "[{\"id\":1,\"done\":false}]\n[{\"id\":1,\"done\":false}]\n1"
+        }
+       ],
+       "hint": "用 `map`；匹配的项返回 `{ ...t, done: !t.done }`，其余返回 `t`。",
+       "explain": "`map` 生成新数组，只为改动的项创建新对象，这是更新数组里对象的标准写法。"
+      }
+     ]
     }
    ]
   },
@@ -560,7 +1404,23 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-redundant",
+       "type": "choice",
+       "origin": "review",
+       "title": "多余的 state",
+       "prompt": "表单里已有 `firstName` 和 `lastName` 两个 state，页面还要显示全名。推荐做法是？",
+       "options": [
+        "再加一个 `fullName` state，改名时一起设置",
+        "渲染时直接计算 `firstName + ' ' + lastName`",
+        "把全名写到组件外的全局变量里",
+        "用 Effect 监听两者，再写入 `fullName` state"
+       ],
+       "answer": 1,
+       "explain": "能算出来的值不要存成 state，否则要时刻保持同步。"
+      }
+     ]
     },
     {
      "id": "reacting-to-input-with-state",
@@ -575,7 +1435,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-declarative",
+       "type": "choice",
+       "origin": "official",
+       "title": "声明式写法",
+       "prompt": "React 的声明式思路与「命令式操作 DOM」相比，主要区别是？",
+       "options": [
+        "用定时器不停地检查 DOM，发现和数据不一致时再逐个修正",
+        "把界面写成一张图片，状态变化时整张替换",
+        "手动找到每个元素，依次调用禁用、显示、隐藏等操作",
+        "描述每种状态下界面应该是什么样，由状态变化驱动更新"
+       ],
+       "answer": 3,
+       "explain": "你切换状态，React 负责把 DOM 改到对应样子。"
+      },
+      {
+       "id": "q-status",
+       "type": "choice",
+       "origin": "official",
+       "title": "合并布尔值",
+       "prompt": "表单用 `isTyping`、`isSubmitting`、`isSuccess` 三个布尔 state，会出现「正在提交且已成功」这种不可能的组合。更好的做法是？",
+       "options": [
+        "每次设置前用 `alert` 提醒开发者",
+        "把三个布尔值移到三个不同的组件",
+        "再加一个布尔值 `isImpossible`，在出现矛盾组合时把它设为 `true`",
+        "换成一个 `status`，取值如 `'typing'`、`'submitting'`、`'success'`"
+       ],
+       "answer": 3,
+       "explain": "一个枚举状态只能同时处于一种情况，矛盾组合根本表达不出来。"
+      }
+     ]
     },
     {
      "id": "choosing-the-state-structure",
@@ -594,7 +1485,66 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-selected",
+       "type": "choice",
+       "origin": "official",
+       "title": "选中项怎么存",
+       "prompt": "`items` 是 state，还要记录当前选中哪一项（项目标题可能被编辑）。最合适的做法是？",
+       "options": [
+        "存 `selectedItem` 对象的一份拷贝",
+        "只存 `selectedId`，渲染时用它在 `items` 里查找",
+        "把 `selected: true` 之外的整个列表再复制一份",
+        "同时存 `selectedItem` 和 `selectedId` 两份，编辑时记得把两份一起改掉"
+       ],
+       "answer": 1,
+       "explain": "存对象会和 `items` 里的数据重复，编辑标题后选中项仍是旧的。"
+      },
+      {
+       "id": "q-mirror",
+       "type": "choice",
+       "origin": "official",
+       "title": "把 prop 存进 state",
+       "prompt": "`const [color, setColor] = useState(messageColor);`，之后父组件把 `messageColor` 从蓝改为红，`color` 是什么？",
+       "options": [
+        "在蓝和红之间交替",
+        "变为 `undefined`",
+        "变为红",
+        "仍然是蓝"
+       ],
+       "answer": 3,
+       "explain": "`useState` 的参数只在第一次渲染时使用。想跟随 prop 就直接用 prop。"
+      },
+      {
+       "id": "q-normalize",
+       "type": "code",
+       "lang": "javascript",
+       "origin": "review",
+       "title": "扁平化后删除节点",
+       "prompt": "地点树以扁平对象保存：`{ id: { title, childIds } }`。实现 `removeChild(plan, parentId, childId)`：返回**新对象**，从父节点的 `childIds` 中去掉 `childId`，并删除该子节点的条目（不必处理更深的后代）。原对象不能被修改。\n\n输入三行：`plan` 的 JSON、父 id、子 id。输出两行：新对象和原对象的 JSON。\n\n样例输入：\n\n```\n{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n0\n1\n```\n\n输出：\n\n```\n{\"0\":{\"title\":\"根\",\"childIds\":[2]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n```",
+       "starter": "function removeChild(plan, parentId, childId) {\n  // 在这里实现\n  return plan;\n}\n\nconst plan = JSON.parse(readLine());\nconst parentId = Number(readLine());\nconst childId = Number(readLine());\nconsole.log(JSON.stringify(removeChild(plan, parentId, childId)));\nconsole.log(JSON.stringify(plan));\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n0\n1\n",
+         "stdout": "{\"0\":{\"title\":\"根\",\"childIds\":[2]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}"
+        },
+        {
+         "name": "非根父节点",
+         "stdin": "{\"0\":{\"title\":\"R\",\"childIds\":[1]},\"1\":{\"title\":\"A\",\"childIds\":[3]},\"3\":{\"title\":\"C\",\"childIds\":[]}}\n1\n3\n",
+         "stdout": "{\"0\":{\"title\":\"R\",\"childIds\":[1]},\"1\":{\"title\":\"A\",\"childIds\":[]}}\n{\"0\":{\"title\":\"R\",\"childIds\":[1]},\"1\":{\"title\":\"A\",\"childIds\":[3]},\"3\":{\"title\":\"C\",\"childIds\":[]}}"
+        },
+        {
+         "name": "唯一子节点",
+         "stdin": "{\"0\":{\"title\":\"R\",\"childIds\":[5]},\"5\":{\"title\":\"Z\",\"childIds\":[]}}\n0\n5\n",
+         "stdout": "{\"0\":{\"title\":\"R\",\"childIds\":[]}}\n{\"0\":{\"title\":\"R\",\"childIds\":[5]},\"5\":{\"title\":\"Z\",\"childIds\":[]}}"
+        }
+       ],
+       "hint": "先复制 `plan`，再替换父节点对象（`childIds` 用 `filter`），最后 `delete` 副本上的子节点。",
+       "explain": "扁平结构下删除只需改父节点的 id 列表和一个条目，不必层层复制嵌套对象。"
+      }
+     ]
     },
     {
      "id": "sharing-state-between-components",
@@ -609,7 +1559,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-lift",
+       "type": "choice",
+       "origin": "review",
+       "title": "状态提升",
+       "prompt": "两个面板要求「同一时间只展开一个」。应该怎么做？",
+       "options": [
+        "每个面板保留自己的 `isActive`，点击时再去直接修改另一个面板里的变量",
+        "把当前展开的序号放在共同父组件，子组件通过 props 接收",
+        "把两个面板写成同一个组件函数就会自动同步",
+        "让两个面板读取同一个普通全局变量"
+       ],
+       "answer": 1,
+       "explain": "状态提升：唯一数据源放在父组件，再传 `isActive` 和 `onShow` 给子组件。"
+      },
+      {
+       "id": "q-controlled",
+       "type": "choice",
+       "origin": "official",
+       "title": "受控组件",
+       "prompt": "一个输入框组件的值完全由父组件通过 props 决定，这种组件通常称为什么？",
+       "options": [
+        "受控组件",
+        "非受控组件",
+        "纯 DOM 组件",
+        "高阶组件"
+       ],
+       "answer": 0,
+       "explain": "重要信息由 props 驱动的是受控组件；自己用局部 state 决定的是非受控组件。"
+      }
+     ]
     },
     {
      "id": "preserving-and-resetting-state",
@@ -628,7 +1609,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-same-pos",
+       "type": "choice",
+       "origin": "official",
+       "title": "切换 props",
+       "prompt": "下面代码中勾选框切换 `isFancy` 时，`Counter` 的计数会怎样？\n\n```js\n{isFancy ? <Counter isFancy={true} /> : <Counter isFancy={false} />}\n```",
+       "options": [
+        "保留，因为同一位置仍是同一种组件",
+        "清零，因为是两段不同的 JSX",
+        "翻倍，因为两个分支各算一次",
+        "报错，因为缺少 `key`"
+       ],
+       "answer": 0,
+       "explain": "React 按渲染树中的位置和类型决定是否保留 state，不看 JSX 写在哪个分支。"
+      },
+      {
+       "id": "q-key-reset",
+       "type": "choice",
+       "origin": "official",
+       "title": "用 key 重置",
+       "prompt": "聊天输入框在切换联系人后仍保留上一个人的草稿。最简单的修法是？",
+       "options": [
+        "在 `Chat` 里用普通变量代替 state",
+        "给外层 `div` 换一个 CSS 类名",
+        "写成 `<Chat key={to.id} contact={to} />`",
+        "把 `Chat` 组件定义移到父组件内部"
+       ],
+       "answer": 2,
+       "explain": "`key` 不同就视为不同组件，state 会重建。"
+      },
+      {
+       "id": "q-type-change",
+       "type": "choice",
+       "origin": "review",
+       "title": "类型改变",
+       "prompt": "同一位置原来是 `<div><Counter /></div>`，现在渲染 `<section><Counter /></section>`。`Counter` 的 state？",
+       "options": [
+        "被重置",
+        "保留",
+        "保留一半",
+        "与新的 `Counter` 合并"
+       ],
+       "answer": 0,
+       "explain": "父级元素类型变了，整个子树销毁重建。"
+      }
+     ]
     },
     {
      "id": "extracting-state-logic-into-a-reducer",
@@ -647,7 +1674,71 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-dispatch",
+       "type": "choice",
+       "origin": "official",
+       "title": "dispatch 什么",
+       "prompt": "使用 reducer 时，事件处理函数里 `dispatch` 的内容应该描述什么？",
+       "options": [
+        "用户刚做了什么（一个 action 对象）",
+        "state 应该变成的完整新值",
+        "要修改的 DOM 节点",
+        "下一次渲染要调用的组件"
+       ],
+       "answer": 0,
+       "explain": "处理函数只汇报发生了什么，怎样更新 state 由 reducer 决定。"
+      },
+      {
+       "id": "q-reducer-pure",
+       "type": "choice",
+       "origin": "review",
+       "title": "reducer 的要求",
+       "prompt": "下面哪种做法可以写在 reducer 里？",
+       "options": [
+        "发送网络请求保存数据",
+        "根据 `state` 和 `action` 返回一个新数组",
+        "用 `setTimeout` 延后更新",
+        "用 `state.push(item)` 后返回 `state`"
+       ],
+       "answer": 1,
+       "explain": "reducer 必须是纯函数：不发请求、不设定时器、不修改原 state。"
+      },
+      {
+       "id": "q-tasks-reducer",
+       "type": "code",
+       "lang": "javascript",
+       "origin": "official",
+       "title": "待办事项 reducer",
+       "prompt": "实现 `tasksReducer(tasks, action)`，支持三种 action，**不得修改原数组和原对象**：\n\n- `{type:'added', id, text}`：在末尾追加 `{id, text, done:false}`\n- `{type:'changed', task}`：用 `action.task` 替换 `id` 相同的项\n- `{type:'deleted', id}`：删除该项\n\n输入两行：初始数组的 JSON、action 数组的 JSON。依次应用全部 action，输出两行：最终数组和初始数组。\n\n样例输入：\n\n```\n[]\n[{\"type\":\"added\",\"id\":1,\"text\":\"a\"},{\"type\":\"added\",\"id\":2,\"text\":\"b\"},{\"type\":\"deleted\",\"id\":1}]\n```\n\n输出：\n\n```\n[{\"id\":2,\"text\":\"b\",\"done\":false}]\n[]\n```",
+       "starter": "function tasksReducer(tasks, action) {\n  switch (action.type) {\n    // 在这里实现\n    default:\n      return tasks;\n  }\n}\n\nconst initial = JSON.parse(readLine());\nconst actions = JSON.parse(readLine());\nconsole.log(JSON.stringify(actions.reduce(tasksReducer, initial)));\nconsole.log(JSON.stringify(initial));\n",
+       "tests": [
+        {
+         "name": "添加与删除",
+         "stdin": "[]\n[{\"type\":\"added\",\"id\":1,\"text\":\"a\"},{\"type\":\"added\",\"id\":2,\"text\":\"b\"},{\"type\":\"deleted\",\"id\":1}]\n",
+         "stdout": "[{\"id\":2,\"text\":\"b\",\"done\":false}]\n[]"
+        },
+        {
+         "name": "修改",
+         "stdin": "[{\"id\":1,\"text\":\"a\",\"done\":false}]\n[{\"type\":\"changed\",\"task\":{\"id\":1,\"text\":\"A\",\"done\":true}}]\n",
+         "stdout": "[{\"id\":1,\"text\":\"A\",\"done\":true}]\n[{\"id\":1,\"text\":\"a\",\"done\":false}]"
+        },
+        {
+         "name": "无操作",
+         "stdin": "[{\"id\":3,\"text\":\"c\",\"done\":true}]\n[]\n",
+         "stdout": "[{\"id\":3,\"text\":\"c\",\"done\":true}]\n[{\"id\":3,\"text\":\"c\",\"done\":true}]"
+        },
+        {
+         "name": "添加保留原数组",
+         "stdin": "[{\"id\":1,\"text\":\"x\",\"done\":false}]\n[{\"type\":\"added\",\"id\":2,\"text\":\"y\"}]\n",
+         "stdout": "[{\"id\":1,\"text\":\"x\",\"done\":false},{\"id\":2,\"text\":\"y\",\"done\":false}]\n[{\"id\":1,\"text\":\"x\",\"done\":false}]"
+        }
+       ],
+       "hint": "分别用展开语法、`map`、`filter`。",
+       "explain": "三种操作正好对应不可变数组更新的增、改、删。"
+      }
+     ]
     },
     {
      "id": "passing-data-deeply-with-context",
@@ -662,7 +1753,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-context-value",
+       "type": "choice",
+       "origin": "official",
+       "title": "读到哪个值",
+       "prompt": "组件树如下，`LevelContext` 的默认值是 1。`Heading` 读到几？\n\n```js\n<LevelContext value={3}>\n  <Section>\n    <LevelContext value={5}>\n      <Heading />\n    </LevelContext>\n  </Section>\n</LevelContext>\n```",
+       "options": [
+        "5",
+        "3",
+        "1",
+        "8"
+       ],
+       "answer": 0,
+       "explain": "组件使用 UI 树中离它最近的上层 provider 的值；没有 provider 时才用默认值。"
+      },
+      {
+       "id": "q-before-context",
+       "type": "choice",
+       "origin": "official",
+       "title": "先别急着用",
+       "prompt": "某个 prop 只需要穿过一两层布局组件。在用 context 之前，应先考虑什么？",
+       "options": [
+        "直接传 props，或把 JSX 作为 `children` 传给布局组件",
+        "改用全局变量保存",
+        "把所有组件合并成一个",
+        "把该值写进 `localStorage`"
+       ],
+       "answer": 0,
+       "explain": "props 让数据流清晰；把内容作为 `children` 传入可以少穿几层。"
+      }
+     ]
     },
     {
      "id": "scaling-up-with-reducer-and-context",
@@ -677,7 +1799,23 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-two-contexts",
+       "type": "choice",
+       "origin": "official",
+       "title": "两个 context",
+       "prompt": "把 reducer 和 context 结合时，本课的做法是向下提供什么？",
+       "options": [
+        "两个 context：一个放 `tasks`，一个放 `dispatch`",
+        "一个 context，只放 `useReducer` 这个 Hook 本身",
+        "不用 context，只把 reducer 导出到各文件直接调用",
+        "每个子组件各自调用一次 `useReducer`"
+       ],
+       "answer": 0,
+       "explain": "在 provider 里调用一次 `useReducer`，分别下发状态和派发函数。各自调用 `useReducer` 会得到彼此独立的状态。"
+      }
+     ]
     }
    ]
   },
@@ -698,7 +1836,23 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-hatch",
+       "type": "choice",
+       "origin": "review",
+       "title": "何时用 Effect",
+       "prompt": "下面哪件事属于需要 Effect 的场景？",
+       "options": [
+        "组件出现后连接聊天服务器，消失时断开",
+        "根据 `firstName` 和 `lastName` 算全名",
+        "用户点击「购买」时发送订单请求",
+        "根据搜索词过滤一个已有数组"
+       ],
+       "answer": 0,
+       "explain": "Effect 用于与外部系统同步。计算放渲染里，用户操作引起的事放事件处理函数里。"
+      }
+     ]
     },
     {
      "id": "referencing-values-with-refs",
@@ -713,7 +1867,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-ref-render",
+       "type": "choice",
+       "origin": "official",
+       "title": "改 ref 会怎样",
+       "prompt": "`const ref = useRef(0);`，按钮点击时执行 `ref.current += 1`，页面上 `{ref.current}` 会？",
+       "options": [
+        "每次点击立即加 1",
+        "不会立即更新，因为改 ref 不触发渲染",
+        "抛出「ref 只读」异常",
+        "变成 `undefined`"
+       ],
+       "answer": 1,
+       "explain": "ref 是可变的普通对象，需要显示在屏幕上的数据应放在 state。"
+      },
+      {
+       "id": "q-interval-id",
+       "type": "choice",
+       "origin": "official",
+       "title": "定时器编号",
+       "prompt": "秒表组件要保存 `setInterval` 返回的 id，以便停止时清除。它不参与显示，最合适放在哪里？",
+       "options": [
+        "`useRef`",
+        "`useState`",
+        "组件函数里的 `let` 变量",
+        "组件外的全局变量"
+       ],
+       "answer": 0,
+       "explain": "`let` 每次渲染都重置；全局变量会被多个实例共用；不用于显示的数据不需要 state。"
+      }
+     ]
     },
     {
      "id": "manipulating-the-dom-with-refs",
@@ -728,7 +1913,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-focus",
+       "type": "choice",
+       "origin": "review",
+       "title": "聚焦输入框",
+       "prompt": "要在点击按钮时让输入框获得焦点，正确写法是？",
+       "options": [
+        "`<input focus={true} />`",
+        "点击时调用 `inputRef.focus()`",
+        "`<input ref={inputRef} />`，点击时调用 `inputRef.current.focus()`",
+        "在渲染函数里直接调用 `inputRef.current.focus()`"
+       ],
+       "answer": 2,
+       "explain": "渲染期间不要读写 ref，且首次渲染时节点还不存在；节点在 `current` 上。"
+      },
+      {
+       "id": "q-null-first",
+       "type": "choice",
+       "origin": "official",
+       "title": "首次渲染时",
+       "prompt": "组件第一次渲染的过程中，`ref={myRef}` 对应的 `myRef.current` 是什么？",
+       "options": [
+        "`null`",
+        "对应的 DOM 节点",
+        "空字符串",
+        "一个空对象"
+       ],
+       "answer": 0,
+       "explain": "React 在提交阶段才把节点写进 ref。"
+      }
+     ]
     },
     {
      "id": "synchronizing-with-effects",
@@ -747,7 +1963,53 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-no-deps",
+       "type": "choice",
+       "origin": "official",
+       "title": "缺少依赖数组",
+       "prompt": "下面代码有什么问题？\n\n```js\nconst [count, setCount] = useState(0);\nuseEffect(() => {\n  setCount(count + 1);\n});\n```",
+       "options": [
+        "依赖数组缺失会导致语法错误",
+        "Effect 永远不会执行",
+        "只执行一次，`count` 停在 1",
+        "形成无限循环：Effect 更新 state，渲染后又执行 Effect"
+       ],
+       "answer": 3,
+       "explain": "没有依赖数组时每次渲染后都执行。"
+      },
+      {
+       "id": "q-double-connect",
+       "type": "choice",
+       "origin": "official",
+       "title": "开发时连接两次",
+       "prompt": "开发环境下 Effect 里的连接打印了两次。正确的应对是？",
+       "options": [
+        "把连接代码挪到组件函数体里",
+        "关闭严格模式",
+        "用一个 ref 记录「已经连过了」，让 Effect 第二次执行时直接返回",
+        "返回清理函数，在其中断开连接"
+       ],
+       "answer": 3,
+       "explain": "React 在开发环境故意重新挂载以检查清理是否正确；问题是缺清理，而不是执行了两次。"
+      },
+      {
+       "id": "q-empty-deps",
+       "type": "choice",
+       "origin": "official",
+       "title": "空依赖数组",
+       "prompt": "`useEffect(fn, [])` 中的 `fn` 在生产环境何时执行？",
+       "options": [
+        "渲染之前",
+        "仅在组件卸载时",
+        "每次渲染后",
+        "仅在组件挂载后"
+       ],
+       "answer": 3,
+       "explain": "空数组表示没有会变化的依赖；卸载时执行的是 `fn` 返回的清理函数。"
+      }
+     ]
     },
     {
      "id": "you-might-not-need-an-effect",
@@ -766,7 +2028,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-filter",
+       "type": "choice",
+       "origin": "official",
+       "title": "过滤列表",
+       "prompt": "`todos` 和 `filter` 已经在手，要显示过滤后的列表。最佳做法是？",
+       "options": [
+        "用 ref 保存结果，渲染时读取",
+        "在每个事件处理函数里手动更新一份副本",
+        "渲染时直接计算，开销大时再用 `useMemo` 缓存",
+        "写一个依赖二者的 Effect，过滤后把结果存进另一个 state 再渲染"
+       ],
+       "answer": 2,
+       "explain": "用 Effect 会先用旧值渲染一遍，再触发第二次渲染。"
+      },
+      {
+       "id": "q-buy",
+       "type": "choice",
+       "origin": "official",
+       "title": "购买通知放哪",
+       "prompt": "用户点击「购买」后要发请求并弹出通知，代码应放在哪里？",
+       "options": [
+        "点击事件处理函数",
+        "依赖购物车的 Effect",
+        "组件函数体顶层",
+        "reducer 内部"
+       ],
+       "answer": 0,
+       "explain": "由特定交互引起的逻辑放事件处理函数；放在 Effect 里，刷新页面时可能再次弹出。"
+      }
+     ]
     },
     {
      "id": "lifecycle-of-reactive-effects",
@@ -785,7 +2078,42 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-room",
+       "type": "choice",
+       "origin": "official",
+       "title": "依赖变化的顺序",
+       "prompt": "`roomId` 从 `'general'` 变为 `'travel'`，依赖为 `[roomId]` 的聊天 Effect 会怎样？",
+       "options": [
+        "先用旧值清理（断开 general），再用新值执行（连接 travel）",
+        "先连接 travel，再断开 general",
+        "只连接 travel，不断开旧连接",
+        "整个组件卸载后重新挂载"
+       ],
+       "answer": 0,
+       "explain": "每次重新同步都先停止上一次，再开始新的。"
+      },
+      {
+       "id": "q-reactive",
+       "type": "choice",
+       "origin": "official",
+       "title": "哪些是依赖",
+       "prompt": "组件内有下面这些值，都在 Effect 里使用。哪些是响应式值，必须写进依赖？（多选）",
+       "options": [
+        "作为 prop 传入的 `roomId`",
+        "用 `useState` 声明的 `message`",
+        "组件体内由 prop 算出的 `url`",
+        "组件外声明的常量 `SERVER`"
+       ],
+       "answer": [
+        0,
+        1,
+        2
+       ],
+       "explain": "props、state 以及组件体内由它们算出的值都可能在重新渲染时变化；组件外的常量不会。"
+      }
+     ]
     },
     {
      "id": "separating-events-from-effects",
@@ -804,7 +2132,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-effect-event",
+       "type": "choice",
+       "origin": "official",
+       "title": "主题切换不重连",
+       "prompt": "聊天 Effect 在连接成功时用当前 `theme` 弹通知，切换主题时不应重连。按本课做法应该？",
+       "options": [
+        "把 `theme` 改成组件外的全局变量",
+        "把整个 Effect 换成事件处理函数",
+        "把弹通知的部分放进 `useEffectEvent`，在 Effect 里调用",
+        "把 `theme` 从依赖数组里直接删掉，再用注释让 lint 忽略这条提示"
+       ],
+       "answer": 2,
+       "explain": "Effect Event 中的逻辑不是响应式的，能读到最新值。删依赖会让代码读到过期值。"
+      },
+      {
+       "id": "q-ee-rule",
+       "type": "choice",
+       "origin": "official",
+       "title": "Effect Event 的限制",
+       "prompt": "关于用 `useEffectEvent` 声明的函数，哪种说法正确？",
+       "options": [
+        "可以在组件渲染期间直接调用",
+        "应当写进调用它的 Effect 的依赖数组",
+        "可以当作普通事件处理函数绑到按钮上",
+        "只应在 Effect 内部调用，不要传给其他组件"
+       ],
+       "answer": 3,
+       "explain": "它是 Effect 的非响应式部分，不能在别处调用，也不作为依赖。"
+      }
+     ]
     },
     {
      "id": "removing-effect-dependencies",
@@ -827,7 +2186,38 @@
      ],
      "videos": [],
      "links": [],
-     "practice": []
+     "practice": [
+      {
+       "id": "q-object-dep",
+       "type": "choice",
+       "origin": "official",
+       "title": "对象依赖",
+       "prompt": "`const options = { serverUrl, roomId };` 写在组件体内并作为 Effect 依赖。输入框每敲一个字都重连，原因是？",
+       "options": [
+        "每次渲染都创建新对象，依赖比较总认为它变了",
+        "对象不能放进依赖数组，React 会忽略它",
+        "`serverUrl` 是字符串，会随渲染改变",
+        "输入框事件会直接触发所有 Effect"
+       ],
+       "answer": 0,
+       "explain": "对象和函数按引用比较。把对象移进 Effect 内部，依赖改为 `roomId`、`serverUrl`。"
+      },
+      {
+       "id": "q-updater-dep",
+       "type": "choice",
+       "origin": "official",
+       "title": "去掉 messages 依赖",
+       "prompt": "聊天 Effect 里写 `setMessages([...messages, msg])`，导致每收到消息就重连。怎样改能去掉 `messages` 依赖？",
+       "options": [
+        "改为 `setMessages(msgs => [...msgs, msg])`",
+        "改为 `messages.push(msg)`",
+        "直接从依赖数组删掉 `messages`",
+        "把 `messages` 改成 prop"
+       ],
+       "answer": 0,
+       "explain": "更新函数从队列拿到最新值，Effect 不再需要读取 `messages`。"
+      }
+     ]
     },
     {
      "id": "reusing-logic-with-custom-hooks",
@@ -846,6 +2236,58 @@
       {
        "id": "reusing-logic-with-custom-hooks-3",
        "title": "使用自定义 Hook 复用逻辑（3/3）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-share-logic",
+       "type": "choice",
+       "origin": "official",
+       "title": "共享的是什么",
+       "prompt": "两个组件都调用同一个 `useCounter()`。它们共享什么？",
+       "options": [
+        "共享状态逻辑，各自有独立的 state",
+        "共享同一份 state，一处改两处变",
+        "只共享第一次渲染的 state",
+        "什么都不共享，Hook 只能调用一次"
+       ],
+       "answer": 0,
+       "explain": "每次调用 Hook 都是独立的。要共享状态本身，需要提升 state。"
+      },
+      {
+       "id": "q-naming",
+       "type": "choice",
+       "origin": "official",
+       "title": "命名规则",
+       "prompt": "下面哪个函数应该以 `use` 开头命名？",
+       "options": [
+        "内部调用了 `useState` 和 `useEffect` 的函数",
+        "只对数组排序并返回结果的函数",
+        "只把日期格式化成字符串的函数",
+        "只计算两个数之和的函数"
+       ],
+       "answer": 0,
+       "explain": "只有调用了 Hook 的函数才是 Hook，应用 `use` 开头，也让 lint 能检查规则。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
       }
      ],
      "videos": [],

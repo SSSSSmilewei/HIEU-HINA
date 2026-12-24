@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-steps",
+  "type": "choice",
+  "origin": "official",
+  "title": "三个步骤",
+  "prompt": "React 更新界面的三个步骤，正确顺序是？",
+  "options": [
+   "触发 → 渲染 → 提交",
+   "渲染 → 触发 → 提交",
+   "提交 → 渲染 → 触发",
+   "触发 → 提交 → 渲染"
+  ],
+  "answer": 0,
+  "explain": "先由初次渲染或 state 更新触发；React 调用组件（渲染）；最后把差异改到 DOM（提交）。"
+ },
+ {
+  "id": "q-rerender-dom",
+  "type": "choice",
+  "origin": "official",
+  "title": "重渲染改多少 DOM",
+  "prompt": "一个组件每秒收到新的 `time` prop，返回 `<h1>{time}</h1><input />`。用户正在输入框里打字，重新渲染会怎样？",
+  "options": [
+   "只更新 `<h1>` 的文字，输入内容保留",
+   "React 把这部分 DOM 整个删掉重建，所以输入框里已经打的字会被清空",
+   "React 暂停更新，直到输入框失去焦点",
+   "输入框内容被替换成当前时间"
+  ],
+  "answer": 0,
+  "explain": "提交阶段只改有差异的部分，`<input>` 位置和类型没变，DOM 节点保持原样。"
+ }
+]

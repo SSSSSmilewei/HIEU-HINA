@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-return",
+  "type": "choice",
+  "origin": "official",
+  "title": "return 换行",
+  "prompt": "这个组件渲染出什么？\n\n```js\nfunction Profile() {\n  return\n    <img src=\"a.jpg\" alt=\"A\" />;\n}\n```",
+  "options": [
+   "什么都不渲染",
+   "一张图片",
+   "编译报错，无法运行",
+   "文字 `<img />`"
+  ],
+  "answer": 0,
+  "explain": "JavaScript 会在 `return` 后自动插入分号，下一行永远执行不到，组件返回 `undefined`。跨行时要用括号把 JSX 包起来。"
+ },
+ {
+  "id": "q-nest",
+  "type": "choice",
+  "origin": "review",
+  "title": "嵌套定义组件",
+  "prompt": "为什么不要在一个组件函数内部定义另一个组件函数？",
+  "options": [
+   "每次渲染都会得到一个新组件类型，子组件会反复重建并丢失 state",
+   "JavaScript 语法不允许在一个函数体里面再声明另一个函数，运行前就会报错",
+   "内部组件无法返回 JSX，只能返回字符串",
+   "内部组件拿不到任何 props"
+  ],
+  "answer": 0,
+  "explain": "语法是允许的，问题在于每次渲染创建的都是不同的函数，React 视为不同组件。组件应在文件顶层定义。"
+ }
+]

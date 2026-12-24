@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-slice",
+  "type": "choice",
+  "origin": "official",
+  "title": "为什么先复制",
+  "prompt": "井字棋教程在 `handleClick` 里先写 `const nextSquares = squares.slice();` 再修改副本。下列哪项**不是**这样做的理由或好处？",
+  "options": [
+   "让浏览器可以直接跳过所有 JavaScript 的执行，只靠 HTML 渲染页面",
+   "保留历史记录，便于实现「时间旅行」",
+   "React 可以比较新旧引用，判断数据是否变化",
+   "避免意外修改仍在被别处使用的旧数组"
+  ],
+  "answer": 0,
+  "explain": "不可变更新带来的好处是能保存旧版本、能廉价地比较引用、代码更不容易出错；它和浏览器是否执行 JavaScript 无关。"
+ },
+ {
+  "id": "q-key-history",
+  "type": "choice",
+  "origin": "official",
+  "title": "历史列表的 key",
+  "prompt": "教程的历史步骤列表里，每个 `<li>` 用 `move`（步数下标）做 `key`。这里可以这样做的原因是什么？",
+  "options": [
+   "历史步骤不会被重新排序、删除或在中间插入",
+   "下标永远是最好的 `key`，任何列表都该用",
+   "React 要求历史记录类列表必须用数字 `key`",
+   "因为按钮文字互不相同，`key` 实际上不起作用"
+  ],
+  "answer": 0,
+  "explain": "下标作 `key` 只在顺序稳定的列表里安全。一般数据应使用数据自带的稳定 id。"
+ },
+ {
+  "id": "q-xisnext",
+  "type": "choice",
+  "origin": "official",
+  "title": "去掉多余状态",
+  "prompt": "走棋记录里当前步数为 `currentMove`（从 0 开始），X 先走。下面哪个表达式能直接算出现在是否轮到 X？",
+  "options": [
+   "`currentMove % 2 === 0`",
+   "`currentMove % 2 === 1`",
+   "`currentMove > 0`",
+   "`history.length % 2 === 0`"
+  ],
+  "answer": 0,
+  "explain": "第 0、2、4 步轮到 X。能从已有 state 算出来的值不必再单独存一份 state。回看历史时 `history.length` 不代表当前步数。"
+ }
+]
