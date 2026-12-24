@@ -22,12 +22,21 @@ class LeaveFormPage extends ConsumerStatefulWidget {
 }
 
 class _LeaveFormPageState extends ConsumerState<LeaveFormPage> {
-  late String _from = widget.today;
-  late String _to = widget.today;
+  late String _from = _nextEvening();
+  late String _to = _from;
   final _reason = TextEditingController();
   String? _photo;
   String? _error;
   bool _busy = false;
+
+  /// 默认选最近的一个晚自习日
+  String _nextEvening() {
+    for (var i = 0; i < 7; i++) {
+      final d = addDays(widget.today, i);
+      if (checkLeaveRange(d, d, widget.today, widget.eveningDays) == null) return d;
+    }
+    return widget.today;
+  }
 
   @override
   void dispose() {

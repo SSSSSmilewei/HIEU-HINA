@@ -2,7 +2,7 @@
 
 > 来源：《Hello-Agents：从零开始构建智能体》（中文原版），作者 陈思州、孙韬、姜舒凡、黄佩林、曾鑫民等及 [Datawhale 开源社区](https://github.com/datawhalechina/hello-agents)，许可协议 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。海纳协会做了拆页和排版转换，图片转存站内，省略了参考文献、讨论区等内容。
 
-# 16.4.1 编写 README 文档
+## 16.4.1 编写 README 文档
 
 README 是项目的门面，一个好的 README 应该包含以下内容：
 
@@ -97,7 +97,7 @@ MIT License
 感谢Datawhale社区和Hello-Agents项目！
 ```
 
-# 16.4.2 编写 requirements.txt
+## 16.4.2 编写 requirements.txt
 
 列出项目所需的所有 Python 依赖：
 
@@ -114,7 +114,7 @@ fastapi>=0.109.0
 uvicorn>=0.27.0
 ```
 
-# 16.4.3 开发 Jupyter Notebook
+## 16.4.3 开发 Jupyter Notebook
 
 **（1）Notebook 结构建议**
 
@@ -227,7 +227,7 @@ print(result)
 """
 ```
 
-# 16.4.4 测试你的项目
+## 16.4.4 测试你的项目
 
 在提交之前，可以使用测试清单来判断自己的项目是否满足提交要求：
 
@@ -243,7 +243,7 @@ print(result)
 - [ ] 大文件已妥善处理（见下节）
 ```
 
-# 16.4.5 大文件处理指南
+## 16.4.5 大文件处理指南
 
 **⚠️ 重要：避免主仓库过大**
 

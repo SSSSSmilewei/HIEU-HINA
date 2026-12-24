@@ -157,6 +157,9 @@ class _Choice extends StatelessWidget {
   final bool? correct;
   final VoidCallback? onTap;
 
+  /// 交卷后不再包一层可点的壳：禁用状态会变淡，影响核对答案
+  Widget _tappable(Widget child) => onTap == null ? child : Pressable(onTap: onTap!, scale: 0.99, child: child);
+
   @override
   Widget build(BuildContext context) {
     final h = Hx.of(context);
@@ -180,11 +183,8 @@ class _Choice extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Semantics(
         checked: on,
-        child: Pressable(
-          onTap: onTap ?? () {},
-          enabled: onTap != null,
-          scale: 0.99,
-          child: Container(
+        child: _tappable(
+          Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
             decoration: BoxDecoration(
               color: fill,

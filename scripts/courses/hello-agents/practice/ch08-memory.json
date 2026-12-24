@@ -1,0 +1,69 @@
+[
+ {
+  "id": "q-consol",
+  "type": "choice",
+  "origin": "review",
+  "title": "consolidate",
+  "prompt": "记忆工具的 `consolidate` 操作做什么？",
+  "options": [
+   "把重要的短期记忆转为长期记忆",
+   "把所有记忆合并成一条字符串",
+   "按时间删除最早的那些记忆",
+   "把记忆内容翻译成另一种语言"
+  ],
+  "answer": 0,
+  "explain": "这是模仿「记忆固化」；删除是 `forget` 的工作。"
+ },
+ {
+  "id": "q-forget",
+  "type": "choice",
+  "origin": "review",
+  "title": "遗忘策略",
+  "prompt": "本节的 `forget` 支持哪几种策略？（多选）",
+  "options": [
+   "基于重要性",
+   "基于时间",
+   "基于容量",
+   "基于字数奇偶"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "三种：删不重要的、删过时的、接近容量上限时删最不重要的。"
+ },
+ {
+  "id": "c-forget",
+  "type": "code",
+  "origin": "review",
+  "title": "按重要性遗忘",
+  "prompt": "第一行是阈值，之后每行是一条记忆：`重要性 内容`。删掉重要性**低于**阈值的记忆，剩下的按原顺序输出内容；全被删掉则输出 `EMPTY`。\n\n样例：阈值 `0.5`，记忆 `0.9 用户叫小明`、`0.2 天气闲聊`，输出 `用户叫小明`。",
+  "lang": "python",
+  "starter": "import sys\n\nlines = sys.stdin.read().splitlines()\nthreshold = float(lines[0])\nfor line in lines[1:]:\n    print(line)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "0.5\n0.9 用户叫小明\n0.2 天气闲聊\n",
+    "stdout": "用户叫小明\n"
+   },
+   {
+    "name": "等于阈值保留",
+    "stdin": "0.5\n0.5 喜欢 Python\n0.49 打了个招呼\n",
+    "stdout": "喜欢 Python\n"
+   },
+   {
+    "name": "全删",
+    "stdin": "0.8\n0.1 嗯\n",
+    "stdout": "EMPTY\n"
+   },
+   {
+    "name": "内容带空格",
+    "stdin": "0.3\n0.7 project deadline is Friday\n",
+    "stdout": "project deadline is Friday\n"
+   }
+  ],
+  "hint": "`line.split(\" \", 1)` 只切第一个空格。",
+  "explain": "注意边界：「低于阈值」不包括等于。"
+ }
+]

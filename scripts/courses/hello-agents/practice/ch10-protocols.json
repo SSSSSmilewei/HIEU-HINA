@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-pick",
+  "type": "choice",
+  "origin": "review",
+  "title": "选协议",
+  "prompt": "要让智能体读取本地文件和查询数据库，首选哪个协议？",
+  "options": [
+   "MCP",
+   "A2A",
+   "ANP",
+   "SMTP"
+  ],
+  "answer": 0,
+  "explain": "MCP 管智能体与工具；A2A 管智能体之间协作；ANP 面向大规模网络中的服务发现。"
+ },
+ {
+  "id": "q-why",
+  "type": "choice",
+  "origin": "review",
+  "title": "协议的价值",
+  "prompt": "不用协议、每接一个服务就手写一个 `Tool` 类，主要问题是什么？",
+  "options": [
+   "重复开发且难复用，接口一变就要逐个修改",
+   "Python 不允许定义多个工具类",
+   "模型无法调用任何手写的函数",
+   "手写代码不能发起网络请求"
+  ],
+  "answer": 0,
+  "explain": "标准接口让别人写好的服务可以直接接入。"
+ }
+]

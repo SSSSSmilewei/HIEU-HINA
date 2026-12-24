@@ -2,7 +2,7 @@
 
 > 来源：《Hello-Agents：从零开始构建智能体》（中文原版），作者 陈思州、孙韬、姜舒凡、黄佩林、曾鑫民等及 [Datawhale 开源社区](https://github.com/datawhalechina/hello-agents)，许可协议 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。海纳协会做了拆页和排版转换，图片转存站内，省略了参考文献、讨论区等内容。
 
-# 8.2.1 记忆系统的工作流程
+## 8.2.1 记忆系统的工作流程
 
 在进入代码实现阶段前，我们需要先定义记忆系统的工作流程。该流程参考了认知科学中的记忆模型，并将每个认知阶段映射为具体的技术组件和操作。理解这一映射关系，有助于我们后续的代码实现。
 
@@ -34,7 +34,7 @@
 
 最后，为了与日益丰富的多媒体交互，我们引入了**感知记忆 (Perceptual Memory)**。该模块专门处理图像、音频等多模态信息，并支持跨模态检索。其生命周期会根据信息的重要性和可用存储空间进行动态管理。
 
-# 8.2.2 快速体验：30秒上手记忆功能
+## 8.2.2 快速体验：30秒上手记忆功能
 
 在深入实现细节之前，让我们先快速体验一下记忆系统的基本功能：
 
@@ -79,7 +79,7 @@ result = memory_tool.run("summary")
 print(result)
 ```
 
-# 8.2.3 MemoryTool详解
+## 8.2.3 MemoryTool详解
 
 现在让我们采用自顶向下的方式，从MemoryTool支持的具体操作开始，逐步深入到底层实现。MemoryTool作为记忆系统的统一接口，其设计遵循了"统一入口，分发处理"的架构模式：
 
@@ -346,7 +346,7 @@ memory_tool.execute("consolidate",
 
 通过以上几个核心操作协作，MemoryTool构建了一个完整的记忆生命周期管理体系。从记忆的创建、检索、摘要到遗忘、整合和管理，形成了一个闭环的智能记忆管理系统，让Agent真正具备了类人的记忆能力。
 
-# 8.2.4 MemoryManager详解
+## 8.2.4 MemoryManager详解
 
 理解了MemoryTool的接口设计后，让我们深入到底层实现，看看MemoryTool是如何与MemoryManager协作的。这种分层设计体现了软件工程中的关注点分离原则，MemoryTool专注于用户接口和参数处理，而MemoryManager则负责核心的记忆管理逻辑。
 
@@ -415,7 +415,7 @@ class MemoryManager:
         if enable_perceptual:
             self.memory_types['perceptual'] = PerceptualMemory(self.config)
 ````
-# 8.2.5 四种记忆类型
+## 8.2.5 四种记忆类型
 
 现在让我们深入了解四种记忆类型的具体实现，每种记忆类型都有其独特的特点和应用场景：
 

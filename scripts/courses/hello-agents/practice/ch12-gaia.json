@@ -1,0 +1,61 @@
+[
+ {
+  "id": "q-norm",
+  "type": "text",
+  "origin": "review",
+  "title": "归一化",
+  "prompt": "按本节数字归一化规则（去掉逗号和单位符号），`$1,000` 归一化后是什么？",
+  "answer": [
+   "1000"
+  ],
+  "explain": "去掉货币符号和千位分隔符后再比较。"
+ },
+ {
+  "id": "q-drop",
+  "type": "choice",
+  "origin": "review",
+  "title": "下降率",
+  "prompt": "Level 1 准确率 0.8，Level 2 为 0.6。从 1 到 2 的难度递进下降率是多少？",
+  "options": [
+   "0.25",
+   "0.20",
+   "0.33",
+   "0.75"
+  ],
+  "answer": 0,
+  "explain": "$(0.8-0.6)/0.8=0.25$。分母是较易级别的准确率。"
+ },
+ {
+  "id": "c-norm",
+  "type": "code",
+  "origin": "review",
+  "title": "准精确匹配",
+  "prompt": "每行是 `预测答案|标准答案`。归一化规则：转小写、去首尾空格、删掉 `,`、`$`、`%`。归一化后相等算对。输出准确率，保留两位小数。\n\n样例输入 `$1,000|1000` 与 `Paris|London`，输出 `0.50`。",
+  "lang": "python",
+  "starter": "import sys\n\nrows = [l.split(\"|\") for l in sys.stdin.read().splitlines() if l]\nright = sum(a == b for a, b in rows)\nprint(f\"{right / len(rows):.2f}\")\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "$1,000|1000\nParis|London\n",
+    "stdout": "0.50\n"
+   },
+   {
+    "name": "大小写与空格",
+    "stdin": " Hello |hello\n50%|50\n",
+    "stdout": "1.00\n"
+   },
+   {
+    "name": "三题",
+    "stdin": "a|b\nc|c\nd|e\n",
+    "stdout": "0.33\n"
+   },
+   {
+    "name": "全错",
+    "stdin": "1|2\n",
+    "stdout": "0.00\n"
+   }
+  ],
+  "hint": "写一个 `normalize` 函数，两边都过一遍。",
+  "explain": "评估时先归一化，否则格式差异会被算成答错。"
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-flow",
+  "type": "choice",
+  "origin": "review",
+  "title": "两个阶段",
+  "prompt": "下面哪一步属于 RAG 的数据准备阶段，而不是查询阶段？",
+  "options": [
+   "把文档切块、向量化后存入数据库",
+   "根据问题的向量找出最相近的片段",
+   "把检索到的片段拼进提示词",
+   "让模型依据提示生成回答"
+  ],
+  "answer": 0,
+  "explain": "数据准备离线做一次；检索、增强、生成在每次提问时做。"
+ },
+ {
+  "id": "q-mqe",
+  "type": "choice",
+  "origin": "review",
+  "title": "多查询扩展",
+  "prompt": "多查询扩展（MQE）想解决什么问题？",
+  "options": [
+   "用户的问法和文档用词不同，导致相关内容检索不到",
+   "原始文档写得太短，切块之后得不到任何可以用来检索的内容",
+   "向量数据库不能同时保存多条记录",
+   "模型回答太长，需要分多次发送"
+  ],
+  "answer": 0,
+  "explain": "生成几种语义相近的问法分别检索，提高召回率，代价是多调用模型。"
+ },
+ {
+  "id": "c-topk",
+  "type": "code",
+  "origin": "review",
+  "title": "按相似度取 top-k",
+  "prompt": "第一行是 `k`，第二行是查询向量，之后每行 `名称 向量各分量`。按余弦相似度从高到低输出前 `k` 个名称（每行一个）；相似度相同按输入顺序。向量都不是零向量。\n\n样例输入：\n```\n1\n1 0\na 0 1\nb 2 0\n```\n样例输出 `b`。",
+  "lang": "python",
+  "starter": "import sys, math\n\nlines = sys.stdin.read().split(\"\\n\")\nk = int(lines[0])\nq = [float(x) for x in lines[1].split()]\nfor line in lines[2:2 + k]:\n    print(line.split()[0])\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1\n1 0\na 0 1\nb 2 0\n",
+    "stdout": "b\n"
+   },
+   {
+    "name": "长度不影响",
+    "stdin": "2\n1 1\nbig 100 0\nsame 1 1\nneg -1 -1\n",
+    "stdout": "same\nbig\n"
+   },
+   {
+    "name": "并列",
+    "stdin": "2\n1 0\nx 3 0\ny 5 0\nz 1 1\n",
+    "stdout": "x\ny\n"
+   },
+   {
+    "name": "k 大于文档数",
+    "stdin": "5\n0 1\nm 1 1\nn 0 2\n",
+    "stdout": "n\nm\n"
+   }
+  ],
+  "hint": "余弦相似度 = 点积 ÷ 两个长度的乘积；`sorted` 是稳定排序。",
+  "explain": "只算点积会偏向长向量，余弦相似度只看方向。"
+ }
+]

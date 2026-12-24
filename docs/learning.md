@@ -212,6 +212,7 @@
 
 | 课程 | 条目 | 状态 |
 | --- | --- | --- |
+| Hello-Agents | 97 | Datawhale 官方中文版脚本转换，只有中文；配图 209 张存站内，个别是上游转引的第三方图；练手题 133 道（11 道浏览器代码题）、考核 24 题，已逐条评审；书里的项目代码没有运行过；`scripts/courses/hello-agents/build.mjs` |
 | Pro Git | 66 | 官方中文版加官方英文，脚本对齐；官方中文版缺的只补约 35 段会影响操作的内容（机器辅助）；配图 154 张存站内；练手题 134 道、考核 22 题，答案已逐条评审；不收第 9 章和附录 A、B；`scripts/courses/progit/build.mjs` |
 | 动手学深度学习（PyTorch 版） | 120 | 官方中文版脚本转换，只有中文；配图 149 张存站内；练手题 248 道（13 道代码题），结课考核 24 题；书里的 PyTorch 代码不能在站内运行，指南写了 Colab 和本机装法（没实测）；许可两处写法不一（Apache-2.0 与 CC BY-SA 4.0），页面上都写明，待负责人看；`scripts/courses/d2l/build.mjs` |
 | Hello 算法 | 99 | 官方中文、官方英文；C 直接展开、Python 折叠；配图约 980 张转 WebP 存站内（25 MB）；练手题 197 道（含 25 道浏览器判题的 Python 题），结课考核 25 题；`scripts/courses/hello-algo/build.mjs` 可重跑 |

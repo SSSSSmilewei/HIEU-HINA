@@ -8,7 +8,7 @@
 2. **接口与格式的标准化统一**：建立统一的Agent基类和标准化的运行接口，所有Agent都遵循相同的初始化参数、方法签名和历史管理机制。
 3. **高度可配置的自定义能力**：支持用户自定义提示词模板、配置参数和执行策略。
 
-# 7.4.1 SimpleAgent
+## 7.4.1 SimpleAgent
 
 SimpleAgent是最基础的Agent实现，它展示了如何在框架基础上构建一个完整的对话智能体。我们将通过继承框架中已有的`SimpleAgent`类并重写其核心方法，来实现一个可扩展的版本。首先，在你的项目目录中创建一个`my_simple_agent.py`文件：
 
@@ -353,7 +353,7 @@ print(f"\n对话历史: {len(basic_agent.get_history())} 条消息")
 
 在本节中，我们通过继承 `Agent` 基类，成功构建了一个功能完备且遵循框架规范的基础对话智能体 `MySimpleAgent`。它不仅支持基础对话，还具备可选的工具调用能力、流式响应和便利的工具管理方法。
 
-# 7.4.2 ReActAgent
+## 7.4.2 ReActAgent
 
 框架化的 ReActAgent 在保持核心逻辑不变的同时，提升了代码的组织性和可维护性，主要是通过提示词优化和与框架工具系统的集成。
 
@@ -487,7 +487,7 @@ def run(self, input_text: str, **kwargs) -> str:
 
 通过以上重构，我们将 ReAct 范式成功地集成到了框架中。核心改进在于利用了统一的 `ToolRegistry` 接口，并通过一个可配置、格式更严谨的提示词模板，提升了智能体执行思考-行动循环的稳定性。对于ReAct的测试案例，由于需要调用工具，所以统一放在文末提供测试代码。
 
-# 7.4.3 ReflectionAgent
+## 7.4.3 ReflectionAgent
 
 由于这几类Agent已经在第四章实现过核心逻辑，所以这里只给出对应的Prompt。与第四章专门针对代码生成的提示词不同，框架化的版本采用了通用化设计，使其适用于文本生成、分析、创作等多种场景，并通过`custom_prompts`参数支持用户深度定制。
 
@@ -560,7 +560,7 @@ result = general_agent.run("写一篇关于人工智能发展历程的简短文�
 print(f"最终结果: {result}")
 ```
 
-# 7.4.4 PlanAndSolveAgent
+## 7.4.4 PlanAndSolveAgent
 
 与第四章自由文本的计划输出不同，框架化版本强制要求Planner以Python列表的格式输出计划，并提供了完整的异常处理机制，确保了后续步骤能够稳定执行。框架化的Plan-and-Solve提示词：
 
@@ -676,7 +676,7 @@ print(f"数学专用Agent结果: {math_result}")
 
 ![表 7.2 Agent不同章节实现对比](/learn/hello-agents/img/7-table-02.webp)
 
-# 7.4.5 FunctionCallAgent
+## 7.4.5 FunctionCallAgent
 
 FunctionCallAgent是hello-agents在0.2.8之后引入的Agent，它基于OpenAI原生函数调用机制的Agent，展示了如何使用OpenAI的函数调用机制来构建Agent。
 它支持以下功能：

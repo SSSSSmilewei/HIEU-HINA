@@ -4,7 +4,7 @@
 
 现在，让我们深入学习 MCP，掌握如何让智能体访问外部工具和资源。
 
-# 10.2.1 MCP 协议概念介绍
+## 10.2.1 MCP 协议概念介绍
 
 **（1）MCP：智能体的"USB-C"**
 
@@ -183,7 +183,7 @@ async with github_client:
 
 了解了它们之间的互补关系后，我们接下来看看如何在 HelloAgents 中使用 MCP 协议。
 
-# 10.2.2 使用 MCP 客户端
+## 10.2.2 使用 MCP 客户端
 
 HelloAgents 基于 FastMCP 2.0 实现了完整的 MCP 客户端功能。我们提供了异步和同步两种 API，以适应不同的使用场景。对于大多数应用，推荐使用异步 API，它能更好地处理并发请求和长时间运行的操作。下面我们将提供一个拆解的操作演示。
 
@@ -377,7 +377,7 @@ print(result)
 
 ```
 
-# 10.2.3 MCP 传输方式详解
+## 10.2.3 MCP 传输方式详解
 
 MCP 协议的一个重要特性是**传输层无关性**（Transport Agnostic）。这意味着 MCP 协议本身不依赖于特定的传输方式，可以在不同的通信通道上运行。HelloAgents 基于 FastMCP 2.0，提供了完整的传输方式支持，让你可以根据实际场景选择最合适的传输模式。
 
@@ -552,7 +552,7 @@ async def test_streamable_http_transport():
 # asyncio.run(test_streamable_http_transport())
 ```
 
-# 10.2.4 在智能体中使用 MCP 工具
+## 10.2.4 在智能体中使用 MCP 工具
 
 前面我们学习了如何直接使用 MCP 客户端。但在实际应用中，我们更希望让智能体**自动**调用 MCP 工具，而不是手动编写调用代码。HelloAgents 提供了`MCPTool`包装器，让 MCP 服务器无缝集成到智能体的工具链中。
 
@@ -810,7 +810,7 @@ except Exception as e:
 
 `github_searcher`会在这个过程中调用`gh_search_repositories`搜索 GitHub 项目。得到的结果会返回给`document_writer`当做输入，进一步指导报告的生成，最后保存报告到 report.md。
 
-# 10.2.5 MCP 社区生态
+## 10.2.5 MCP 社区生态
 
 MCP 协议的一个巨大优势是**丰富的社区生态**。Anthropic 和社区开发者已经创建了大量现成的 MCP 服务器，涵盖文件系统、数据库、API 服务等各种场景。这意味着你不需要从零开始编写工具适配器，可以直接使用这些经过验证的服务器。
 

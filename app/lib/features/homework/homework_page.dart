@@ -48,7 +48,7 @@ class HomeworkPage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
             child: Text(
-              '${brief.version} · 共 ${a.problems.length} 道题，已通过 ${solved.length} 道',
+              '${brief.version} · 共 ${a.problems.length} 道题${ref.watch(isGuestProvider) ? '' : '，已通过 ${solved.length} 道'}',
               style: TextStyle(fontSize: 14, color: h.sub, fontFeatures: kTabular),
             ),
           ),

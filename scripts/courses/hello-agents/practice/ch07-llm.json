@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-super",
+  "type": "choice",
+  "origin": "review",
+  "title": "继承与交还",
+  "prompt": "`MyLLM.__init__` 中，当 `provider` 不是 `\"modelscope\"` 时调用 `super().__init__(...)`。目的是什么？",
+  "options": [
+   "其他情况沿用父类原有逻辑，不必改库的源码",
+   "让父类的默认值覆盖掉子类刚刚读到的那些环境变量",
+   "保证每次都同时连接两个服务商",
+   "让子类不再能被实例化"
+  ],
+  "answer": 0,
+  "explain": "子类只处理新增的情况，其余交给父类，这是扩展而非修改。"
+ },
+ {
+  "id": "q-local",
+  "type": "choice",
+  "origin": "review",
+  "title": "本地服务地址",
+  "prompt": "用 Ollama 在本机启动模型后，让 `HelloAgentsLLM` 连它，主要需要改什么？",
+  "options": [
+   "把 `base_url` 指向本机的 OpenAI 兼容地址",
+   "放弃兼容接口，重新编写一个完全不使用 HTTP 协议的专用客户端类",
+   "把智能体的主循环改成同步写法",
+   "把所有提示词翻译成另一种格式"
+  ],
+  "answer": 0,
+  "explain": "VLLM、Ollama 都提供兼容 OpenAI 的接口，例如 `http://localhost:11434/v1`。"
+ }
+]

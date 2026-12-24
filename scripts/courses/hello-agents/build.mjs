@@ -105,7 +105,9 @@ function cleanText(t) {
   t = t
     .replace(/<img\b[^>]*src="([^"]+)"[^>]*>/g, (_, u) => `![配图](${imageRef(u)})`)
     .replace(/!\[([^\]]*)\]\((https:\/\/raw\.githubusercontent\.com[^)\s]+|(?:\.\.\/)?images\/[^)\s]+)\)/g, (_, a, u) => `![${a}](${imageRef(u)})`)
-    .replace(/<sup>\s*\[?\d+(?:\s*[,，\-]\s*\d+)*\]?\s*<\/sup>/g, "")
+    .replace(/<sup>\s*(?:\[\s*\d+(?:\s*[,，\-]\s*\d+)*\s*\]\s*)+<\/sup>|<sup>\s*\d+\s*<\/sup>/g, "")
+    .replace(/<div align="center">\s*<strong>🎓[\s\S]*$/, "")
+    .replace(/(?<![$\\])\$ +(\\[^$\n]+?) *\$/g, (_, f) => `$${f}$`)
     .replace(/<strong>\s*([\s\S]*?)\s*<\/strong>/g, "**$1**")
     .replace(/<code>([^<`]*)<\/code>/g, "`$1`")
     .replace(/&emsp;|&nbsp;/g, "")
@@ -134,7 +136,7 @@ function splitAt(md, depth) {
 const tidy = (s) => s.replace(/\n{3,}/g, "\n\n").replace(/^\s+|\s+$/g, "").replace(/(\n+---)+$/g, "").replace(/^(---\n+)+/, "").trim();
 const bytes = (s) => Buffer.byteLength(s);
 /** 页内标题整体提一级（原书 ### → ##） */
-const raise = (md) => segments(md).map((s) => s.code ?? s.text.replace(/^##(#+ )/gm, "$1")).join("\n");
+const raise = (md) => segments(md).map((s) => s.code ?? s.text.replace(/^#(##+ )/gm, "$1")).join("\n");
 
 /** 超长的节按三级标题分成几份 */
 function chunk(body) {

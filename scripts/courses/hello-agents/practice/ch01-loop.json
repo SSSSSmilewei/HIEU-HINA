@@ -1,0 +1,61 @@
+[
+ {
+  "id": "q-peas",
+  "type": "text",
+  "origin": "review",
+  "title": "PEAS 里的 A",
+  "prompt": "用 PEAS 模型描述任务环境时，字母 A 指什么？填中文。",
+  "answer": [
+   "执行器"
+  ],
+  "explain": "PEAS 依次是性能度量（Performance）、环境（Environment）、执行器（Actuators）、传感器（Sensors）。A 不是 Action。"
+ },
+ {
+  "id": "q-obs",
+  "type": "choice",
+  "origin": "review",
+  "title": "工具返回之后",
+  "prompt": "智能体输出 `Action: get_weather(city=\"北京\")`，解析器调用函数，拿到一段天气 JSON。下一步通常应该做什么？",
+  "options": [
+   "把结果整理成 Observation 文本，交回给模型进行下一轮思考",
+   "把原始 JSON 不加处理地当作最终答案返回给用户，然后立即结束整个循环",
+   "丢掉结果，用同样的提示词让模型重新生成一次 Action",
+   "让模型自己想象天气数据，和返回结果对照后取平均"
+  ],
+  "answer": 0,
+  "explain": "行动改变环境后要有观察反馈，模型下一轮的思考依赖这个观察。没有 Observation，循环就断了。"
+ },
+ {
+  "id": "c-action",
+  "type": "code",
+  "origin": "review",
+  "title": "解析 Action 行",
+  "prompt": "从模型输出里找出第一行以 `Action:` 开头的内容并解析。输入是任意多行文本。\n\n- 若是 `Action: Finish[答案]`，输出 `FINISH 答案`；\n- 若是 `Action: 函数名(k=\"v\", ...)`，输出 `CALL 函数名`，再按出现顺序每行输出一个 `k=v`；\n- 没有 `Action:` 行，输出 `ERROR`。\n\n样例输入：\n```\nThought: 先查天气。\nAction: get_weather(city=\"北京\")\n```\n样例输出：\n```\nCALL get_weather\ncity=北京\n```",
+  "lang": "python",
+  "starter": "import sys, re\n\ntext = sys.stdin.read()\n# 在这里解析\nprint(\"ERROR\")\n",
+  "tests": [
+   {
+    "name": "调用工具",
+    "stdin": "Thought: 先查天气。\nAction: get_weather(city=\"北京\")\n",
+    "stdout": "CALL get_weather\ncity=北京\n"
+   },
+   {
+    "name": "两个参数",
+    "stdin": "Action: get_attraction(city=\"北京\", weather=\"Sunny\")\n",
+    "stdout": "CALL get_attraction\ncity=北京\nweather=Sunny\n"
+   },
+   {
+    "name": "结束",
+    "stdin": "Thought: 够了。\nAction: Finish[推荐颐和园]\n",
+    "stdout": "FINISH 推荐颐和园\n"
+   },
+   {
+    "name": "没有 Action",
+    "stdin": "我觉得今天天气不错。\n",
+    "stdout": "ERROR\n"
+   }
+  ],
+  "hint": "用 `re.search(..., re.M)` 找行首的 `Action:`，再分两种情况匹配。",
+  "explain": "解析模型输出时一定要处理格式不对的情况，模型不保证每次都照做。"
+ }
+]

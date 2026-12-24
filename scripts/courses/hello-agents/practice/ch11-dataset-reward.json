@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q-length",
+  "type": "text",
+  "origin": "review",
+  "title": "算长度惩罚",
+  "prompt": "长度惩罚奖励为 $r_{acc}-\\alpha\\cdot\\max(0,\\,l-l_{target})$，$\\alpha=0.001$，目标长度 200。一个正确答案长 700，奖励是多少？",
+  "answer": [
+   "0.5",
+   ".5"
+  ],
+  "explain": "$1-0.001\\times500=0.5$。"
+ },
+ {
+  "id": "q-rlfmt",
+  "type": "choice",
+  "origin": "review",
+  "title": "RL 数据格式",
+  "prompt": "GSM8K 转成强化学习用的格式时，`ground_truth` 里放什么？",
+  "options": [
+   "只放最终答案，用来计算奖励",
+   "完整的解题步骤，供模型逐字模仿",
+   "模型上一轮生成的全部内容",
+   "题目的中文翻译"
+  ],
+  "answer": 0,
+  "explain": "带完整步骤的是 SFT 格式。RL 格式让模型自己生成推理过程。"
+ }
+]

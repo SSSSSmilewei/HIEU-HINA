@@ -4,7 +4,7 @@
 
 本节将详细介绍核心服务的实现，包括 PlanningService、SummarizationService、ReportingService 和 SearchService。这些服务是连接 Agent 和工具的桥梁，负责具体的业务逻辑。
 
-# 14.5.1 任务规划服务
+## 14.5.1 任务规划服务
 
 `PlanningService`负责调用研究规划 Agent，将研究主题分解为子任务。这是整个研究流程的第一步，也是最关键的一步。
 
@@ -213,7 +213,7 @@ def evaluate_plan(self, todo_items: List[TodoItem]) -> dict:
     }
 ```
 
-# 14.5.2 总结服务
+## 14.5.2 总结服务
 
 `SummarizationService`负责调用任务总结 Agent，总结搜索结果。这是研究流程的核心环节，决定了研究的质量。
 
@@ -309,7 +309,7 @@ class SummarizationService:
 ...
 ```
 
-# 14.5.3 报告生成服务
+## 14.5.3 报告生成服务
 
 `ReportingService`负责调用报告生成 Agent，整合所有子任务的总结。这是研究流程的最后一步，生成最终的研究报告。
 
@@ -405,7 +405,7 @@ class ReportingService:
         return "".join(formatted)
 ```
 
-# 14.5.4 搜索调度服务
+## 14.5.4 搜索调度服务
 
 `SearchService`负责调度搜索引擎，执行搜索并返回结果。这是连接 Agent 和 SearchTool 的桥梁。在这里我们没有采用往常一样的使得 simpleAgent 直接调用工具的形式，而是将 SearchTool 的执行结果通过中间层来返回给 Agent，这样会使得 Agent 更加专注处理得到的信息。
 

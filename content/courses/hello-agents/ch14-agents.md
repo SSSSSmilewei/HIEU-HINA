@@ -2,7 +2,7 @@
 
 > 来源：《Hello-Agents：从零开始构建智能体》（中文原版），作者 陈思州、孙韬、姜舒凡、黄佩林、曾鑫民等及 [Datawhale 开源社区](https://github.com/datawhalechina/hello-agents)，许可协议 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。海纳协会做了拆页和排版转换，图片转存站内，省略了参考文献、讨论区等内容。
 
-# 14.3.1 Agent 职责划分
+## 14.3.1 Agent 职责划分
 
 在深度研究助手中，我们设计了三个专门的 Agent，每个 Agent 负责一个特定的任务。这使得每个 Agent 都很简单，易于理解和维护。
 
@@ -308,7 +308,7 @@ class ReportingService:
         return "\n".join(formatted)
 ```
 
-# 14.3.2 ToolAwareSimpleAgent 的设计
+## 14.3.2 ToolAwareSimpleAgent 的设计
 
 在第七章中，我们实现了`SimpleAgent`，它是 HelloAgents 框架的基础 Agent。但在深度研究助手中，我们需要一个能够**记录工具调用**的 Agent。这就是`ToolAwareSimpleAgent`的由来。
 
@@ -407,7 +407,7 @@ class DeepResearchAgent:
 
 这样，所有 Agent 的工具调用都会被记录，并通过 SSE 推送到前端，实时显示给用户。
 
-# 14.3.3 Agent 协作模式
+## 14.3.3 Agent 协作模式
 
 三个 Agent 之间是**顺序协作**的关系，如图 14.6 所示。
 

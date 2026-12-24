@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-history",
+  "type": "choice",
+  "origin": "review",
+  "title": "prompt_history 的作用",
+  "prompt": "主循环里把每轮的模型输出和 `Observation` 都追加进 `prompt_history`，下一轮拼成完整提示词。如果删掉追加 `Observation` 的那一行，最可能发生什么？",
+  "options": [
+   "模型看不到工具结果，可能反复调用同一个工具",
+   "模型调用接口时会直接抛出异常，循环立刻停止",
+   "工具函数不会再被执行，因为解析器读不到 Action",
+   "模型会自动记住上一次请求里的结果，运行不受影响"
+  ],
+  "answer": 0,
+  "explain": "这类接口调用是无状态的，模型只知道这次请求里给它的内容。结果没写进历史，它就以为还没查过。"
+ },
+ {
+  "id": "q-maxloop",
+  "type": "choice",
+  "origin": "review",
+  "title": "for i in range(5)",
+  "prompt": "示例主循环写成 `for i in range(5)`，而不是 `while True`。主要为了什么？",
+  "options": [
+   "限制最大步数，避免模型一直不给出 Finish 时无限调用、持续花钱",
+   "保证列表里的每个工具恰好都被调用五次，让观察结果攒得足够多以后再回答",
+   "因为大语言模型接口规定同一段对话最多只能请求五次",
+   "让输出固定分成五段，方便用正则表达式逐段解析"
+  ],
+  "answer": 0,
+  "explain": "模型不保证会收敛。步数上限是最基本的保险，费用和时间都和调用次数直接相关。"
+ },
+ {
+  "id": "c-truncate",
+  "type": "code",
+  "origin": "review",
+  "title": "只保留第一对",
+  "prompt": "模型有时一次生成多对 Thought / Action，甚至自己编出 Observation。读入全部文本，只保留从开头到第一个 `Action:` 行（含）为止的内容并原样输出。如果没有 `Action:` 行，输出全部内容。行首判断即可。\n\n样例输入：\n```\nThought: a\nAction: f()\nObservation: 编的\n```\n样例输出：\n```\nThought: a\nAction: f()\n```",
+  "lang": "python",
+  "starter": "import sys\n\nlines = sys.stdin.read().splitlines()\nfor line in lines:\n    print(line)\n",
+  "tests": [
+   {
+    "name": "编造观察",
+    "stdin": "Thought: a\nAction: f()\nObservation: 编的\n",
+    "stdout": "Thought: a\nAction: f()\n"
+   },
+   {
+    "name": "两对",
+    "stdin": "Thought: a\nAction: f()\nThought: b\nAction: g()\n",
+    "stdout": "Thought: a\nAction: f()\n"
+   },
+   {
+    "name": "多行思考",
+    "stdin": "Thought: a\n还在想\nAction: f()\n",
+    "stdout": "Thought: a\n还在想\nAction: f()\n"
+   },
+   {
+    "name": "没有 Action",
+    "stdin": "Thought: a\n继续想\n",
+    "stdout": "Thought: a\n继续想\n"
+   }
+  ],
+  "hint": "逐行输出，遇到以 `Action:` 开头的行输出后停止。",
+  "explain": "环境的观察只能来自真实的工具调用，模型自己续写的部分必须截掉。"
+ }
+]

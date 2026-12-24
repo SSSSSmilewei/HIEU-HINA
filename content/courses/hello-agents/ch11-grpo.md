@@ -4,7 +4,7 @@
 
 在完成 SFT 训练后，我们已经得到了一个能够生成结构化答案的模型。但是，SFT 模型只是学会了"模仿"训练数据中的推理过程，并没有真正学会"思考"。强化学习可以让模型通过试错来优化推理策略，从而超越训练数据的质量。
 
-# 11.4.1 从 PPO 到 GRPO
+## 11.4.1 从 PPO 到 GRPO
 
 在强化学习领域，PPO(Proximal Policy Optimization)是最经典的算法之一。PPO 通过限制策略更新的幅度，保证训练的稳定性。但是，PPO 在 LLM 训练中存在一些问题:需要训练 Value Model(价值模型)，增加了训练复杂度和显存占用;需要同时维护四个模型(Policy Model、Reference Model、Value Model、Reward Model)，工程实现复杂;训练不稳定，容易出现奖励崩塌或策略退化。
 
@@ -46,7 +46,7 @@ $$
 
 对于 LLM 训练，GRPO 是更好的选择，因为它更简单、更稳定、显存占用更低。
 
-# 11.4.2 GRPO 训练实战
+## 11.4.2 GRPO 训练实战
 
 现在让我们使用 HelloAgents 进行 GRPO 训练。GRPO 训练的前提是已经完成 SFT 训练，因为 GRPO 需要一个合理的初始策略。
 
@@ -172,7 +172,7 @@ result = rl_tool.run({
 print(f"训练完成! 模型保存在: {result['model_path']}")
 ```
 
-# 11.4.3 GRPO 训练过程解析
+## 11.4.3 GRPO 训练过程解析
 
 让我们深入理解 GRPO 的训练过程，看看每一步都发生了什么。
 

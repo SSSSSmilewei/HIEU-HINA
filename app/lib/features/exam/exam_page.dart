@@ -29,9 +29,8 @@ enum _Save {
 /// 限时测验（对照网页 ExamPage.tsx）：开考前只有说明；开考后按服务器给的截止时间倒计时，
 /// 停手两秒自动保存，到时自动交卷；交卷后显示每题得分、标准答案和讲解。
 class ExamPage extends ConsumerStatefulWidget {
-  const ExamPage({super.key, required this.id, required this.title});
+  const ExamPage({super.key, required this.id});
   final String id;
-  final String title;
 
   @override
   ConsumerState<ExamPage> createState() => _ExamPageState();
@@ -249,7 +248,7 @@ class _ExamPageState extends ConsumerState<ExamPage> with WidgetsBindingObserver
         if (!didPop) setState(() => _askLeave = true);
       },
       child: HianaPage(
-        title: meta?.title ?? widget.title,
+        title: '限时测验',
         showBack: true,
         controller: _scroll,
         overlays: [
@@ -286,6 +285,14 @@ class _ExamPageState extends ConsumerState<ExamPage> with WidgetsBindingObserver
                   : ErrorCard(error: _loadError!, onRetry: _load),
             )
           else ...[
+            // 测验名称较长，大标题放不下，另起一行写全
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+              child: Text(
+                meta.title,
+                style: TextStyle(fontSize: 15, height: 1.5, color: Hx.of(context).sub),
+              ),
+            ),
             if (_error != null) _Notice(_error!),
             if (_attempt case final a? when !a.active && a.score != null) ...[
               _Result(a: a, meta: meta, busy: _busy, onAgain: _start),

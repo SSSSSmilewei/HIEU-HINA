@@ -49,7 +49,7 @@ class ExamEntry extends ConsumerWidget {
                   HxButton(
                     e.mine == null ? '进入测验' : '查看或重考',
                     height: 42,
-                    onTap: () => context.pushPage(ExamPage(id: e.id, title: e.title)),
+                    onTap: () => context.pushPage(ExamPage(id: e.id)),
                   ),
                 ],
               ),

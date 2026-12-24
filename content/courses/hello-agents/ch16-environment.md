@@ -2,7 +2,7 @@
 
 > 来源：《Hello-Agents：从零开始构建智能体》（中文原版），作者 陈思州、孙韬、姜舒凡、黄佩林、曾鑫民等及 [Datawhale 开源社区](https://github.com/datawhalechina/hello-agents)，许可协议 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。海纳协会做了拆页和排版转换，图片转存站内，省略了参考文献、讨论区等内容。
 
-# 16.3.1 安装必要工具
+## 16.3.1 安装必要工具
 
 在开始开发之前，请确保你的开发环境已经安装了以下工具：
 
@@ -48,7 +48,7 @@ pip install jupyterlab
 jupyter lab
 ```
 
-# 16.3.2 Fork 项目仓库
+## 16.3.2 Fork 项目仓库
 
 **步骤 1：Fork 仓库**
 
@@ -90,7 +90,7 @@ git checkout -b feature/你的项目名称
 git checkout -b feature/code-review-agent
 ```
 
-# 16.3.3 项目目录结构
+## 16.3.3 项目目录结构
 
 在`Co-creation-projects`目录下创建你的项目文件夹：
 

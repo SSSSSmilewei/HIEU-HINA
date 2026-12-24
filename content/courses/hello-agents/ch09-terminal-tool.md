@@ -6,7 +6,7 @@
 
 TerminalTool 为智能体提供了**安全的命令行执行能力**，支持常用的文件系统和文本处理命令，同时通过多层安全机制确保系统安全。这种设计实现了 9.2.2 节提到的"即时(Just-in-time, JIT)上下文"理念——智能体不需要预先加载所有文件，而是按需探索和检索。
 
-# 9.5.1 设计理念与安全机制
+## 9.5.1 设计理念与安全机制
 
 （1）为什么需要 TerminalTool?
 
@@ -146,7 +146,7 @@ terminal.run({"command": "cat huge_file.log"})
 
 通过这四层安全机制，TerminalTool 在提供强大能力的同时，最大程度地保证了系统安全。
 
-# 9.5.2 核心功能详解
+## 9.5.2 核心功能详解
 
 TerminalTool 的实现聚焦于两个核心功能：命令执行和目录导航。
 
@@ -258,7 +258,7 @@ terminal.run({"command": "find . -name '*service*.py'"})
 terminal.run({"command": "cat user_service.py"})
 ```
 
-# 9.5.3 典型使用模式
+## 9.5.3 典型使用模式
 
 TerminalTool 支持多种常见的文件系统操作模式。
 
@@ -368,7 +368,7 @@ print(terminal.run({"command": "grep -rn 'def process_data' --include='*.py'"}))
 print(terminal.run({"command": "sed -n '/def process_data/,/^def /p' src/processor.py | head -n -1"}))
 ```
 
-# 9.5.4 与其他工具的协同
+## 9.5.4 与其他工具的协同
 
 TerminalTool 的真正威力在于与 MemoryTool、NoteTool 和 ContextBuilder 的协同使用。
 

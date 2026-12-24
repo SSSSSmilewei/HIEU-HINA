@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-base",
+  "type": "choice",
+  "origin": "review",
+  "title": "Tool 基类",
+  "prompt": "按本节的 `Tool` 基类，一个自定义工具子类必须实现哪两个方法？",
+  "options": [
+   "`run` 和 `get_parameters`",
+   "`__str__` 和 `to_dict`",
+   "`think` 和 `reflect`",
+   "`register` 和 `unregister`"
+  ],
+  "answer": 0,
+  "explain": "`run` 执行工具，`get_parameters` 描述参数。名称和描述在初始化时给出。"
+ },
+ {
+  "id": "q-eval",
+  "type": "choice",
+  "origin": "review",
+  "title": "计算器与 eval",
+  "prompt": "计算器工具没有直接用 `eval(expression)`，而是解析语法树、只放行允许的运算。主要原因是什么？",
+  "options": [
+   "表达式来自模型输出，直接执行可能运行任意代码",
+   "内置的 `eval` 函数并不支持加减乘除这样的四则运算",
+   "语法树解析得到的结果精度更高",
+   "`eval` 只能在交互式环境里使用"
+  ],
+  "answer": 0,
+  "explain": "模型输出是不可信输入。提示注入可能让它生成删除文件之类的代码。"
+ },
+ {
+  "id": "c-toolcall",
+  "type": "code",
+  "origin": "review",
+  "title": "解析工具调用标记",
+  "prompt": "文本中可能出现若干个形如 `[TOOL_CALL:工具名:k1=v1,k2=v2]` 的标记。按出现顺序，每个标记输出一行：`工具名 k1=v1 k2=v2`（参数按原顺序，去掉首尾空格）。值里不含逗号和 `]`。一个也没有时输出 `NONE`。\n\n样例输入 `查一下 [TOOL_CALL:search:keywords=景点,city=北京]`，输出 `search keywords=景点 city=北京`。",
+  "lang": "python",
+  "starter": "import sys, re\n\ntext = sys.stdin.read()\nprint(\"NONE\")\n",
+  "tests": [
+   {
+    "name": "单个",
+    "stdin": "查一下 [TOOL_CALL:search:keywords=景点,city=北京]\n",
+    "stdout": "search keywords=景点 city=北京\n"
+   },
+   {
+    "name": "两个",
+    "stdin": "[TOOL_CALL:weather:city=上海] 然后 [TOOL_CALL:hotel:city=上海, type=经济型]\n",
+    "stdout": "weather city=上海\nhotel city=上海 type=经济型\n"
+   },
+   {
+    "name": "没有",
+    "stdin": "直接回答即可。\n",
+    "stdout": "NONE\n"
+   },
+   {
+    "name": "跨行",
+    "stdin": "好的\n[TOOL_CALL:calc:expr=1+2]\n完成\n",
+    "stdout": "calc expr=1+2\n"
+   }
+  ],
+  "hint": "`re.findall` 配合两个分组：工具名和参数串。",
+  "explain": "框架就是这样从模型的纯文本里认出工具调用的。"
+ }
+]

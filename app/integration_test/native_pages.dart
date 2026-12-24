@@ -81,14 +81,15 @@ void nativePagesTests({required Boot boot, required Until until, required Shot s
   Finder button(String text) => find.widgetWithText(HxButton, text);
 
   Future<void> reach(WidgetTester t, Finder f) async {
+    await t.pump(const Duration(milliseconds: 600)); // 等换页动画走完，动画中点不到
     final h = t.view.physicalSize.height;
     for (var i = 0; i < 40; i++) {
       if (f.evaluate().isNotEmpty) {
         final y = t.getCenter(f.first).dy;
         if (y > 160 && y < h - 160) return;
-        await t.drag(find.byType(ListView).hitTestable().last, Offset(0, y <= 160 ? 160 : -160));
+        await t.drag(find.byType(ListView).last, Offset(0, y <= 160 ? 160 : -160));
       } else {
-        await t.drag(find.byType(ListView).hitTestable().last, const Offset(0, -400));
+        await t.drag(find.byType(ListView).last, const Offset(0, -400));
       }
       await t.pump(const Duration(milliseconds: 200));
     }
@@ -97,14 +98,14 @@ void nativePagesTests({required Boot boot, required Until until, required Shot s
   group('原生页面', () {
     testWidgets('讲义：公式、中文 / 英文 / 对照三档', (t) async {
       await boot(t);
-      open(t, const LessonPage(slug: 'mitla', page: 'ses2-notes'));
+      open(t, const LessonPage(slug: 'mitla', page: 'ses1-2-notes'));
       await until(t, () => find.byType(MathBox).evaluate().isNotEmpty, '公式排出来', seconds: 40);
       await reach(t, find.byType(DisplayMath));
       await themes(t, 'math');
       container(t).read(lessonLangProvider.notifier).set(LessonLang.both);
       await until(t, () => find.byType(MathBox).evaluate().isNotEmpty, '对照');
       for (var i = 0; i < 20 && find.byType(LessonLangSwitch).evaluate().isEmpty; i++) {
-        await t.drag(find.byType(ListView).hitTestable().last, const Offset(0, 500));
+        await t.drag(find.byType(ListView).last, const Offset(0, 500));
         await t.pump(const Duration(milliseconds: 200));
       }
       await themes(t, 'bilingual');
@@ -124,10 +125,12 @@ void nativePagesTests({required Boot boot, required Until until, required Shot s
       await themes(t, 'checkin');
       await t.tap(button('申请请假'));
       await until(t, () => find.byType(LeaveFormPage).evaluate().isNotEmpty, '申请页');
-      // 结束日期往后拨，保证里面有晚自习
+      await t.pump(const Duration(milliseconds: 600));
+      // 默认是最近的晚自习日；把结束日期往后拨两天
       final wheel = find.byType(MiuixNumberPicker).last;
-      await t.drag(wheel, const Offset(0, -38 * 7));
-      await t.pump(const Duration(seconds: 1));
+      final before = t.widget<MiuixNumberPicker>(wheel).value;
+      await t.drag(wheel, const Offset(0, -38 * 2));
+      await until(t, () => t.widget<MiuixNumberPicker>(wheel).value > before, '日期滚轮能拨动');
       await t.enterText(find.byType(EditableText), '参加学院组织的比赛');
       await t.pump(const Duration(milliseconds: 300));
       await themes(t, 'leave-form');
@@ -149,7 +152,7 @@ void nativePagesTests({required Boot boot, required Until until, required Shot s
     testWidgets('限时测验：开考、作答自动保存、离开提示、交卷看结果', (t) async {
       const id = 'mitla-exam1';
       await boot(t);
-      open(t, const ExamPage(id: id, title: '测验'));
+      open(t, const ExamPage(id: id));
       await until(t, () => button('开始测验（开始后计时）').evaluate().isNotEmpty, '说明页');
       await themes(t, 'exam-intro');
       await reach(t, button('开始测验（开始后计时）'));

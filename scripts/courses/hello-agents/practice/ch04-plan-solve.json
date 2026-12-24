@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-diff",
+  "type": "choice",
+  "origin": "review",
+  "title": "与 ReAct 的区别",
+  "prompt": "Plan-and-Solve 与 ReAct 最主要的区别是什么？",
+  "options": [
+   "先生成完整计划，再按步骤依次执行",
+   "在每一步动手之前，都先调用一次搜索工具再思考",
+   "执行完以后再让另一个角色挑错",
+   "不需要大语言模型参与规划"
+  ],
+  "answer": 0,
+  "explain": "它把规划和执行分成两个阶段。事后挑错是 Reflection 的做法。"
+ },
+ {
+  "id": "q-context",
+  "type": "choice",
+  "origin": "review",
+  "title": "执行器要带什么",
+  "prompt": "执行计划的第 3 步时，执行器提示词应当包含哪些信息？",
+  "options": [
+   "原始问题、完整计划、前两步的结果和当前步骤",
+   "只要当前步骤的文字，避免模型被其他内容干扰",
+   "只要原始问题，让模型每次从头解一遍",
+   "只要上一步的结果，原始问题可以省略"
+  ],
+  "answer": 0,
+  "explain": "模型无状态。缺了历史结果就没法接着算，缺了原始问题容易偏离最终目标。"
+ },
+ {
+  "id": "c-plan",
+  "type": "code",
+  "origin": "review",
+  "title": "取出计划列表",
+  "prompt": "规划器的回复里有一个 Python 列表，前后可能有说明文字。读入全部文本，取出从第一个 `[` 到最后一个 `]` 的部分并解析，按 `序号. 步骤` 每行输出。找不到列表或解析失败时输出 `ERROR`。\n\n样例输入：\n```\n计划如下：\n[\"算周二销量\", \"算总和\"]\n```\n样例输出：\n```\n1. 算周二销量\n2. 算总和\n```",
+  "lang": "python",
+  "starter": "import sys, ast\n\ntext = sys.stdin.read()\n# 在这里取出并解析列表\nprint(\"ERROR\")\n",
+  "tests": [
+   {
+    "name": "带说明",
+    "stdin": "计划如下：\n[\"算周二销量\", \"算总和\"]\n",
+    "stdout": "1. 算周二销量\n2. 算总和\n"
+   },
+   {
+    "name": "代码块包裹",
+    "stdin": "```python\n['查资料', '写提纲', '成文']\n```\n",
+    "stdout": "1. 查资料\n2. 写提纲\n3. 成文\n"
+   },
+   {
+    "name": "没有列表",
+    "stdin": "我先想一想。\n",
+    "stdout": "ERROR\n"
+   },
+   {
+    "name": "格式错误",
+    "stdin": "[步骤一, \"步骤二\"]\n",
+    "stdout": "ERROR\n"
+   }
+  ],
+  "hint": "用 `ast.literal_eval`，不要用 `eval`。",
+  "explain": "`literal_eval` 只解析字面量，不会执行模型生成的代码。"
+ }
+]

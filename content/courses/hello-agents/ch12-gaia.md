@@ -2,7 +2,7 @@
 
 > 来源：《Hello-Agents：从零开始构建智能体》（中文原版），作者 陈思州、孙韬、姜舒凡、黄佩林、曾鑫民等及 [Datawhale 开源社区](https://github.com/datawhalechina/hello-agents)，许可协议 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。海纳协会做了拆页和排版转换，图片转存站内，省略了参考文献、讨论区等内容。
 
-# 12.3.1 GAIA 基准介绍
+## 12.3.1 GAIA 基准介绍
 
 GAIA (General AI Assistants) 是由 Meta AI 和 Hugging Face 联合推出的评估基准，专注于评估 AI 助手的**通用能力**。与 BFCL 专注于工具调用不同，GAIA 评估的是智能体在真实世界任务中的综合表现。
 
@@ -208,7 +208,7 @@ If you are asked for a comma separated list, apply the above rules depending of 
 
 GAIA 对答案格式有严格的要求：答案必须以`FINAL ANSWER: [答案]`的格式给出；对于数字类型的答案，不使用逗号分隔符和单位符号；对于字符串类型的答案，不使用冠词和缩写；对于列表类型的答案，使用逗号分隔并按字母顺序排列。
 
-# 12.3.2 获取 GAIA 数据集
+## 12.3.2 获取 GAIA 数据集
 
 **重要提示**：GAIA 是**受限数据集（Gated Dataset）**，需要先在 HuggingFace 上申请访问权限。
 
@@ -303,7 +303,7 @@ print(f"级别分布: {stats['level_distribution']}")
 # 级别分布: {1: 53, 2: 62, 3: 50}
 ```
 
-# 12.3.3 在 HelloAgents 中实现 GAIA 评估
+## 12.3.3 在 HelloAgents 中实现 GAIA 评估
 
 与 BFCL 类似，我们提供两种评估方式，推荐使用**方式 1**。
 
@@ -484,7 +484,7 @@ evaluator.export_to_gaia_format(
 {"task_id": "8e867cd7-cff9-4e6c-867a-ff5ddc2550be", "model_answer": "3", "reasoning_trace": "3"}
 ```
 
-# 12.3.4 提交结果到 GAIA 官方排行榜
+## 12.3.4 提交结果到 GAIA 官方排行榜
 
 使用 GAIAEvaluationTool 运行评估后，会在`evaluation_results/gaia_official/`目录下生成提交所需的文件和详细的提交说明。
 
@@ -524,7 +524,7 @@ with open("evaluation_results/gaia_official/gaia_level1_result_*.jsonl", "r") as
         print("-" * 50)
 ```
 
-# 12.3.5 核心组件实现细节
+## 12.3.5 核心组件实现细节
 
 GAIA 评估系统的实现与 BFCL 类似，但针对通用能力评估有一些特殊的设计。
 
