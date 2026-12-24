@@ -129,11 +129,9 @@ Historically, **parallel computing systems** primarily referred to **distributed
 
 [^savio]: Read about the [Savio supercomputer](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio) at UC Berkeley.
 
-
 ![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
 
 *Google Datacenter, in Council Bluffs, Iowa. [Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html), [Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/).*
-
 
 To learn more about **warehouse-scale computing**, check out the bonus lectures in this course.
 
@@ -146,13 +144,11 @@ To learn more about **warehouse-scale computing**, check out the bonus lectures 
 * Explain how (and why!) the OS performs context switches.
 * Explain at a high-level how single-core processors can run multithreaded programs, and how multicore processors can speed up execution of such programs.
 
-
 > **Note:** 🎥 Lecture Video
 >
 > 🎥 Official Lecture Video (YouTube): "[CS61C FA20] Lecture 33.3 - Thread-Level Parallelism I: Threads" <https://www.youtube.com/embed/86m2GDIlcxA>
 
 >
-
 
 A **thread** (short for a **thread of execution**) is a single stream of instructions. A **process** is an instance of a currently running program. A process is composed of a single thread's execution, or multiple threads, which execute **concurrently**.
 
@@ -168,26 +164,21 @@ Each thread maintains state as shown in fig-single-multi-thread:
 * Value of its own program counter (PC)
 * Shared memory (heap, global variables) with other threads
 
-
 ![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
 
 *Single-threaded process vs. multi-threaded process.*
-
 
 #### Fork-Join Model
 
 We assume that multi-threaded processes run using the **fork-join model** in fig-fork-join:
 
-
 ![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
 
 *Fork-join model over time with multiple parallel tasks off the main thread. **Top**: Parallel Task I is composed of concurrent threads A, B, C; Task II is composed of A, B, C, and D; Task III is composed of A, B. **Bottom**: Main Thread forks into the three threads for Parallel Task I, then joins, then forks into the four threads for Parallel Task II, then joins, then forks into the two threads for Parallel Task III, then joins and finishes execution.*
 
-
 * The "main thread" executes sequentially until the first parallel task region.
 * **Fork**: When the first parallel task region is encountered, the main thread then creates a team of parallel subthreads, which execute to completion.
 * **Join**: When subthreads complete their parallel task region, they synchronize and terminate, leaving only the main thread. The main thread then executes sequentially until it needs to fork another parallel task region.
-
 
 > **Note:** Multi-threaded programs can run on single-core _and_ multi-core systems!
 >
@@ -200,7 +191,6 @@ We assume that multi-threaded processes run using the **fork-join model** in fig
 >
 > Threads enable **concurrent** execution of different parts of a process. Multicore systems enable **parallel** execution of multiple threads.
 >
-
 
 ### A Warning about Threads
 
@@ -231,14 +221,11 @@ A special program called the **Operating System** "multiplexes"[^multiplex] mult
 
 [^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](#sec-mux)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
 
-
 ![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
 
 *Process over time when executing multiple threads on a single-core CPU.*
 
-
 ### The OS: Thread Context Switch
-
 
 > The official notes embed another section here (#sec-os-overview); not duplicated on this site—see the original notes: <https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -249,10 +236,8 @@ The OS performs a **thread context switch** for two main reasons:
 * Switch out blocked threads (e.g., cache miss, user input, network access, disk access). The OS switches to another thread to avoid stalling the CPU for an extended amount of time.
 * Timer (e.g., switch active thread every 1 ms). The OS switches to another thread to allow multiple threads to execute concurrently, even when hardware threads are limited.
 
-
 > **Note:** The OS enables thread concurrency
 > The OS uses context switching to give the illusion of many active, concurrently executing threads.
-
 
 To switch to a different thread in the process, the OS does the following:
 
@@ -873,7 +858,7 @@ pi = 3.142425985001
 
 **[Parallelize 3: Scale Up]**
 
-Scale up: `num_steps` = 10{sup}`6`
+Scale up: `num_steps` = 10<sup>6</sup>
 
 ```c
 #include <stdio.h>
@@ -918,8 +903,6 @@ pi = 3.141592653590
 ```
 
 Verify how many digits are correct!
-
-<!-- tab-set -->
 
 This example is adapted from the OpenMP "Hands On Tutorial" from SC08.[^openmp-sc08] View the original [slides PDF](https://www.openmp.org/wp-content/uploads/omp-hands-on-SC08.pdf).
 [^openmp-sc08]: Tim Mattson and Larry Meadows, SC08 OpenMP "Hands On Tutorial." 2008. [Access on OpenMP website](https://www.openmp.org/uncategorized/sc08-openmp-hands-on-tutorial-available/)
@@ -1020,16 +1003,6 @@ int main(void) {
 }
 ```
 
-<!-- tab-set-->
-
-
-
-
-
-<!-- GOT TO HERE
-
-make two different tab sets, which are synced-->
-
 **[Explanation 1]**
 
 Duplicates work. The for-loop is repeated 12 times, so each array element is assigned 12 times.
@@ -1050,4 +1023,3 @@ Same as Code 3 and Code 5. Here, the `#pragma omp for` directive specifies loop 
 
 Same as Code 3 and Code 4. Like Code 4, the loop work-sharing is planned via OpenMP, though the code is more readable because of the combined directive `#pragma omp parallel for`.
 
-<!-- tab-set-->

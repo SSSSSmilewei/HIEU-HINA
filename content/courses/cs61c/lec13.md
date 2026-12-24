@@ -651,20 +651,6 @@ fig-R-I-S-type-comparison 比较了我们目前见过的三种指令格式：
 > * 存储/加载 **半字**（16-bits）：`sh` 和 `lh` 的 `funct3` 字段均为 `001`。
 > * 存储/加载 **字**（32-bits）：`sw` 和 `lw` 的 `funct3` 字段均为 `010`
 
-<!--
-
-#### TODO: put this somewhere
-
-:::{warning} Why do we use 17 bits to specify the operation?
-
-Remember there are only 10 R-Type, 17 I/I*-Type, and 3 S-Type instructions! Across the entire base RV32I instruction set, there are certainly fewer instructions than the $2^32$ possible representable things in a 32-bit word, so some redundancy is unavoidable.
-
-More importantly, we will see that to simplify architecture design, different instruction formats **reuse the same bit positions for the same fields wherever possible**. The register fields `rs1`, `rs2`, and `rd` are therefore prioritized, and fields like `funct3` and `funct7` occupy the remaining bits.
-
-:::
-
--->
-
 ## 总结
 
 ### 结论$\dots$

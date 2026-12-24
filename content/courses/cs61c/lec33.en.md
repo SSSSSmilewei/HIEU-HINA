@@ -11,16 +11,6 @@
 >
 > 🎥 Official Lecture Video (YouTube): "[CS61C FA20] Lecture 35.1 - Thread-Level Parallelism III: Hardware Synchronization" <https://www.youtube.com/embed/tJ9dqPYGb4E>
 
-<!-- TODO: find timestamps and break up this section.
-atomic operations
-RISC-V critical section
-openMP critical section
-openMP locks
-openMP for loop
-deadlock
-openMP timing
--->
-
 As discussed [earlier](#sec-thread-state), threads operate under a shared memory model, where different threads can read from and write to the same locations in memory.
 
 Consider the below program. What are possible values of `x` after running this program with **four** OpenMP threads?
@@ -374,16 +364,6 @@ UC Berkeley has explored various snooping[^snoopy] protocols; see an advanced co
 >
 > 🎥 Official lecture video (YouTube): “[CS61C FA20] Lecture 35.1 - Thread-Level Parallelism III: Hardware Synchronization”<https://www.youtube.com/embed/tJ9dqPYGb4E>
 
-<!-- TODO: find timestamps and break up this section.
-atomic operations
-RISC-V critical section
-openMP critical section
-openMP locks
-openMP for loop
-deadlock
-openMP timing
--->
-
 The core challenge to synchronization is contesting over **shared resources**, e.g., a specific location in memory, an I/O device, or (in general) some state. Critical sections specify sections of codes that must be exclusively accessed by at most one single thread at any given time. In practice, this exclusive access to a section of assembly instructions thereby enables exclusive access to shared state. But what might these "exclusive access" assembly instructions look like?
 
 In this section, we first introduce the concept of **locks**[^spinlocks], which is a conceptual mechanism to implement exclusive access to shared state. Then, we describe some **atomic** assembly instructions in RISC-V.
@@ -439,7 +419,7 @@ We could continue down this path—adding more messages and more notes—but the
 
 One solution is to use a **lock** to grant a thread (here, you or your roommate) exclusive access to a shared resource. Each thread (well, you or your roommate) can try to "acquire" the lock, but only one thread can have the lock at a given time.
 
-Formally, there are two operations with a lock:[^spinlock]
+Formally, there are two operations with a lock:
 
 * **Acquire**: Try to acquire the lock. If successful, keep going. Otherwise, wait a bit and try again later.
 * **Release**: Unlock the lock and continue (only works if we originally had the lock).

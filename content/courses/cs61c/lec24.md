@@ -76,8 +76,6 @@
 
 *另一种 RegFile 设计*
 
-<!-- grid -->
-
 在 fig-structural-pipeline 中，寄存器堆同时被 `inst4` 在 `ID` 阶段访问（以读取两个寄存器），并被 `inst1` 在 `WB` 阶段访问（以写入一个寄存器）。fig-regfile-no-hazard 中的 RV32I RegFile 设计意味着 `inst1` 和 `inst4` 可以分别同时对 RegFile 执行写和读，而不会导致结构冒险。
 
 相比之下，fig-regfile-hazard 中的另一种 RegFile 设计可能导致结构冒险。`RegWEn` 指定该周期内 RegFile 将用于读还是写，而端口 `rs` 指定用于读或写的 5 位宽寄存器值。然而，这种 RegFile 设计不支持同时读/写，因此尝试在同一周期执行 `inst1` 和 `inst4` 将导致结构冒险。
@@ -377,38 +375,6 @@ sw  t2 12(a0)
 add t4 t0 t3
 sw  t4 16(a0)
 ```
-
-<!-- :::{figure} images/read-write-data-hazard.png
-:label: fig-data-hazard
-:width: 100%
-:alt: "Pipeline waterfall diagram table with 5 instructions in the first column. The sequence of instructions illustrates a read-after-write data hazard between dependent instructions 1 and 4."
-
-Waterfall diagram for read-write data hazard.
-:::
-
-:::{figure} images/alu-hazard-result.png
-:label: fig-alu-hazard
-:width: 100%
-:alt: "ALU-result hazard waterfall diagram table showing three sequential instructions that rely on the ALU output of dependent combinations of registers. The second and third instructions need the updated value of register s0, which is the destination register of the add operation in instruction 1, before the normal write-back stage of instruction 1 is complete."
-
-Waterfall diagram for ALU problem: WB in `inst1` must happen before EX in `inst2`.
-:::
-
-:::{figure} images/stalling.png
-:label: fig-stalling
-:width: 100%
-:alt: "Waterfall diagram table illustrating stalling. This solution inserts two nop instructions between two dependent instructions to delay the second instruction until data from the first is ready."
-
-Solution 1: Stalling pipeline with `nop`.
-:::
-
-:::{figure} images/forwarding-pipeline-table.png
-:label: fig-forwarding-table
-:width: 100%
-:alt: "Forwarding pipeline table showing hazard resolution by bypassing values instead of stalling. The EX stages of both instructions in the table are highlighted, and the output of the EX stage of instruction 1 is connected to the input of the EX stage of instruction 2 via a vertical arrow."
-
-Waterfall diagram for forwarding with EX hazard.
-::: -->
 
 ### 总结：检测数据冒险并实现转发
 

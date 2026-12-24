@@ -1,128 +1,125 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-软件开发包括整个生命周期，从设想软件到编程，再到将软件发布给最终用户，甚至是维护软件。这一部分将介绍容器，一种在软件生命周期的后半部分使用的现代工具。
+软件开发涵盖整个生命周期：从构想软件、编写程序，到把软件发布给最终用户，乃至后续维护。本部分介绍容器（container），这是一种用于软件生命周期后期阶段的现代工具。
 
-容器将你的应用封装成一个单一的包。然后，这个包将包括所有与应用有关的依赖性。因此，每个容器可以与其他容器隔离运行。
+容器把你的应用封装成一个单独的包。这个包里带有应用所需的全部依赖。因此，每个容器都可以与其他容器隔离运行。
 
-容器防止里面的应用访问设备的文件和资源。开发人员可以给所包含的应用访问文件的权限，并指定可用的资源。更准确地说，容器是操作系统级的虚拟化。最容易比较的技术是虚拟机（VM）。虚拟机被用来在一台物理机器上运行多个操作系统。他们必须运行整个操作系统，而容器则是使用主机操作系统运行软件。因此，虚拟机和容器之间的区别是，运行容器时几乎没有任何开销；它们只需要运行一个进程。
+容器阻止内部的应用访问设备上的文件和资源。开发者可以授予容器内应用访问文件的权限，并指定它可用的资源。更准确地说，容器是操作系统级的虚拟化。最容易拿来对比的技术是虚拟机（VM）。虚拟机用于在一台物理机器上运行多个操作系统，它们必须运行整个操作系统，而容器直接借助宿主操作系统运行软件。两者由此产生的差别是：运行容器几乎没有额外开销，它们只需要运行一个进程。
 
-由于容器是相对轻量级的，至少与虚拟机相比，它们可以快速扩展。而且，由于它们隔离了内部运行的软件，它使软件几乎可以在任何地方以相同的方式运行。因此，它们是任何云环境或应用中超过少数用户的首选方案。
+由于容器相对轻量（至少与虚拟机相比），它们可以快速扩容。又因为容器把内部运行的软件隔离开来，软件几乎在任何地方都能以相同的方式运行。因此，在任何云环境中，或者任何用户稍多一些的应用中，容器都是首选方案。
 
-像AWS、谷歌云和微软Azure这样的云服务都支持多种不同形式的容器。这些服务包括AWS Fargate和Google Cloud Run，这两种服务都是以无服务器的方式运行容器--如果不使用应用容器，甚至不需要运行。你也可以在大多数机器上安装容器运行时间，自己在那里运行容器--包括你自己的机器。
+AWS、Google Cloud 和 Microsoft Azure 等云服务都以多种形式支持容器。其中包括 AWS Fargate 和 Google Cloud Run，两者都以无服务器（serverless）方式运行容器：应用容器在没有被使用时甚至不必运行。你也可以在大多数机器上安装容器运行时，自己运行容器，包括在你自己的机器上。
 
-所以容器在云环境中，甚至在开发过程中都可以使用。使用容器的好处是什么？这里有两个常见的场景。
+可见，容器既用于云环境，也用于开发阶段。使用容器有什么好处呢？下面是两个常见场景：
 
-<i>Scenario 1: You are developing a new application that needs to run on the same machine as a legacy application. Both require different versions of Node installed.</i>
+<i>场景 1：你正在开发一个新应用，它需要和一个旧应用运行在同一台机器上。两者要求安装不同版本的 Node。</i>
 
-你可能可以使用nvm、虚拟机或黑魔法来让它们同时运行。然而，容器是一个很好的解决方案，因为你可以在各自的容器中运行两个应用。它们是相互隔离的，不会相互干扰。
+你大概可以用 nvm、虚拟机或黑魔法让它们同时运行。不过容器是一个极好的方案，因为两个应用可以分别运行在各自的容器里。它们彼此隔离，互不干扰。
 
-<i>Scenario 2: Your application runs on your machine. You need to move the application to a server.</i>
+<i>场景 2：你的应用在自己的机器上能运行。现在你需要把它迁移到服务器上。</i>
 
-尽管应用在你的机器上运行得很好，但它就是不能在服务器上运行，这种情况并不罕见。这可能是由于某些依赖性的缺失或环境的其他差异。在这里，容器是一个很好的解决方案，因为你可以在你的机器和服务器上的同一执行环境中运行应用。这并不完美：不同的硬件可能是一个问题，但你可以限制环境之间的差异。
+应用在你的机器上运行得好好的，到了服务器上却跑不起来，这种情况并不少见。原因可能是缺少某个依赖，或环境存在其他差异。这时容器是一个极好的方案，因为你可以让应用在你的机器和服务器上处于同一个执行环境中运行。它并非完美：硬件不同仍可能造成问题，但你可以把环境之间的差异限制到很小。
 
-有时你可能会听到<i>"在我的容器中工作"</i>问题。这句话描述了这样一种情况：应用在你的机器上运行的容器中工作正常，但当容器在服务器上启动时就会中断。这句话是对臭名昭著的<i>"在我的机器上工作"</i>问题的一种戏谑，容器通常被 promise 解决这个问题。这种情况也很可能是一个使用错误。
+有时你会听到 <i>「在我的容器里能跑」</i>（Works in my container）这类问题。这句话指的是：应用在你机器上的容器里运行正常，但容器在服务器上启动后就出错了。它是对那个臭名昭著的 <i>「在我的机器上能跑」</i>（Works on my machine）问题的调侃，而人们常常宣称容器可以解决后者。出现这种情况，多半是使用方式有误。
 
-### About this part ###
+### 本部分简介 ###
 
-在这一部分，我们关注的重点将不是JavaScript代码。相反，我们对执行软件的环境配置感兴趣。因此，练习可能不包含任何编码，应用可以通过GitHub提供给你，你的任务将包括配置它们。练习将被提交到<i>一个GitHub仓库</i>，其中将包括你在这部分所做的所有源代码和配置。
+在本部分中，我们的关注点不是 JavaScript 代码，而是软件运行环境的配置。因此，练习可能完全不需要写代码：应用会通过 GitHub 提供给你，你的任务是配置它们。练习要提交到<i>一个单独的 GitHub 仓库</i>，其中包含你在本部分中写的全部源代码和配置。
 
-你将需要Node、Express和React的基本知识。只有核心部分，即1到5，需要在这部分之前完成。
+你需要具备 Node、Express 和 React 的基础知识。只要求在学习本部分之前完成核心部分，即第 1 到第 5 部分。
 
 <div class="tasks">
 
-### Exercise 12.1
-### <i>Warning</i>
+### 练习 12.1
 
-由于我们正走出我们作为JavaScript开发者的舒适区，这部分可能需要你绕道而行，在开始之前熟悉shell/命令行/命令提示符/终端。
+### <i>警告</i>
 
-如果你只使用过图形用户界面，从未接触过例如Linux或Mac上的终端，或者如果你在第一个练习中被卡住了，我们建议先做 "CS学习的计算工具 "的第一章节。<https://tkt-lapio.github.io/en/>。跳过 "SSH连接 "部分和练习11。否则，它包括了你在这里开始学习所需要的一切!
+由于我们正要跨出 JavaScript 开发者的舒适区，开始学习本部分之前，你可能需要先绕个道，熟悉一下 shell / 命令行 / 命令提示符 / 终端。
 
-#### Exercise 12.1: Using a computer (without graphical user interface)
+如果你只用过图形用户界面，从没碰过 Linux 或 Mac 上的终端之类的东西，或者在最初几个练习里就卡住了，我们建议先学习「Computing tools for CS studies」的第 1 部分：<https://tkt-lapio.github.io/en/>。跳过「SSH connection」一节和练习 11。除此之外，它包含了你在这里起步所需的一切！
 
-第一步：阅读警告标题下的文字。
+#### 练习 12.1：使用计算机（不借助图形用户界面）
 
-第2步：下载这个[仓库](https://github.com/fullstack-hy2020/part12-containers-applications)，并把它作为你在这部分的提交仓库。
+第 1 步：阅读「警告」标题下面的文字。
 
-第三步：运行<i>curl http://helsinki.fi</i>，并将输出保存到一个文件中。将该文件保存到你的仓库中，作为文件<i>script-answers/exercise12_1.txt</i>。目录<i>script-answers</i>已在上一步中创建。
+第 2 步：下载这个[仓库](https://github.com/fullstack-hy2020/part12-containers-applications)，把它作为你本部分的提交仓库。
+
+第 3 步：运行 <i>curl http://helsinki.fi</i>，把输出保存到文件中。将该文件存入你的仓库，命名为 <i>script-answers/exercise12_1.txt</i>。<i>script-answers</i> 目录已经在上一步中建好了。
 
 </div>
 
-### Submitting exercises and earning credits ###
+### 提交练习与获得学分 ###
 
-通过[提交系统](https://fullstackopen.com/zh/new-platform/)提交练习，就像在前面的部分一样。这一部分的练习被提交<i>到其[自己的课程实例](https://fullstackopen.com/zh/new-platform/)</i>。
+和前面各部分一样，通过[提交系统](https://studies.cs.helsinki.fi/stats/)提交练习。本部分的练习要提交<i>到它[单独的课程实例](https://studies.cs.helsinki.fi/stats/courses/fs-containers)</i>。
 
-在集装箱上完成这部分内容将得到1个学分。注意，你需要做所有的练习来获得学分或证书。
+完成本部分（容器）可获得 1 个学分。注意，必须完成全部练习才能获得学分或证书。
 
-一旦你完成了练习并想获得学分，请通过练习提交系统让我们知道你已经完成了该课程。
+当你完成练习并想领取学分时，请通过练习提交系统告诉我们你已经完成了课程：
 
-![Submitting exercises for credits](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/23.png)
+![提交练习以获得学分](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/23.png)
 
-你可以通过点击其中一个旗帜图标下载完成这部分的证书。旗帜图标与证书的语言相对应。
+点击任意一个国旗图标，即可下载本部分的结业证书。国旗图标对应证书所用的语言。
 
-### Tools of the trade
+### 必备工具
 
-你所需要的基本工具在不同的操作系统中有所不同。
+所需的基本工具因操作系统而异：
 
-* Windows上的[WSL 2终端](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
+* Windows 上的 [WSL 2 终端](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
+* Mac 上的终端
+* Linux 上的命令行
 
-* Mac上的终端
+### 安装本部分所需的一切 ###
 
-* Linux上的命令行
+我们从安装所需软件开始。安装这一步可能会是障碍之一。由于涉及操作系统级虚拟化，这些工具需要计算机的超级用户权限。它们将能够访问你操作系统的内核。
 
-### Installing everything required for this part ###
+本教材围绕 [Docker](https://www.docker.com/) 展开，这是一组我们用来做容器化和管理容器的产品。遗憾的是，如果你无法安装 Docker，大概就无法完成本部分。
 
-我们将从安装所需软件开始。安装步骤将是可行的障碍之一。由于我们正在处理操作系统级的虚拟化，这些工具将需要计算机上的超级用户权限。他们将有机会进入你的操作系统内核。
+安装方法取决于你的操作系统，所以你需要从下面的链接中找到对应的安装说明。注意，针对你的操作系统可能有多个不同的选项。
 
-该材料是围绕[Docker](https://www.docker.com/)建立的，这是一套我们将用于容器化和容器管理的产品。不幸的是，如果你不能安装Docker，你可能无法完成这一部分。
+- [获取 Docker](https://docs.docker.com/get-docker/)
 
-由于安装说明取决于你的操作系统，你将不得不从下面的链接中找到正确的安装说明。注意，他们可能对你的操作系统有多个不同的选项。
-
-- [获取Docker](https://docs.docker.com/get-docker/)
-
-现在这个令人头疼的问题有望得到解决，让我们确保我们的版本相符。你的版本可能比这里的数字高一点。
+但愿这件头疼事现在已经过去了，让我们确认一下版本是否一致。你的版本号可能比这里的略高：
 
 ```bash
 $ docker -v
 Docker version 20.10.5, build 55c4c88
 ```
 
-### Containers and images
+### 容器与镜像
 
-在开始使用容器时有两个核心概念，它们很容易相互混淆。
+刚接触容器时有两个核心概念，而且很容易把它们混淆：
 
-一个**容器**是一个**图像**的运行时实例。
+**容器**（container）是**镜像**（image）的一个运行时实例。
 
-以下两种说法都是真的。
+下面两句话都是正确的：
 
-- 图像包括所有的代码、依赖性和关于如何运行应用的指示
+- 镜像包含全部代码、依赖以及如何运行应用的指令
+- 容器把软件打包成标准化的单元
 
-- 容器将软件打包成标准化的单元
+难怪它们容易被搞混。
 
-难怪它们很容易被混淆。
+更添混乱的是，几乎所有人都用「容器」这个词来指代两者。但实际上你永远无法构建或下载一个容器，因为容器只存在于运行时。镜像则是**不可变的**（immutable）文件。由于不可变，镜像一旦创建就无法再编辑。不过，你可以在现有镜像之上添加新的层，从而用现有镜像创建<i>一个新镜像</i>。
 
-为了帮助混淆，几乎每个人都用容器这个词来描述两者。但你永远无法真正建立一个容器或下载一个，因为容器只在运行时存在。另一方面，图像是**不可变的**文件。由于它的不可更改性，在你创建了一个镜像之后，你不能再编辑它。然而，你可以使用现有的图像来创建<i>一个新的图像</i>，在现有的图像之上添加新的层。
+打个烹饪的比方：
 
-烹饪比喻。
+* 镜像是预先做好、冷冻起来的美食。
+* 容器是端上桌的那份美味。
 
-* 图像是预先煮好的、冷冻的食物。
+[Docker](https://www.docker.com/) 是最流行的容器化技术，当今大多数容器化技术所用的标准也是由它开创的。实际上，Docker 是一组帮助我们管理镜像和容器的产品。借助这组产品，我们能充分利用容器的全部优势。例如，Docker 引擎负责把叫做镜像的不可变文件变成容器。
 
-*容器是美味的食物。
+管理 Docker 容器还有一个叫 [Docker Compose](https://docs.docker.com/compose/) 的工具，它可以同时**编排**（orchestrate，即控制）多个容器。在本部分中，我们将用 Docker Compose 搭建一个复杂的本地开发环境。在最终版本的开发环境里，甚至连在本机安装 Node 都不再需要了。
 
-[Docker](https://www.docker.com/)是最流行的容器化技术，并开创了今天大多数容器化技术的标准。在实践中，Docker是一套帮助我们管理镜像和容器的产品。这套产品将使我们能够利用容器的所有好处。例如，docker引擎将负责把称为镜像的不可变文件变成容器。
+还有几个概念需要讲解，不过我们先跳过它们，从认识 Docker 开始！
 
-对于管理docker容器，还有一个叫做[Docker Compose](https://docs.docker.com/compose/)的工具，它允许人们在同一时间**orchestrate**（控制）多个容器。在这一部分，我们将使用Docker Compose来建立一个复杂的本地开发环境。在我们建立的最终版本的开发环境中，甚至将Node安装到我们的机器上都不再是一个要求了。
+我们从 <i>docker container run</i> 命令开始，它用来在容器中运行镜像。命令结构如下：_container run <i>IMAGE-NAME</i>_，即告诉 Docker 从某个镜像创建一个容器。这个命令有一个特别好的特性：即使要运行的镜像还没有下载到我们的设备上，它也能运行容器。
 
-有几个概念我们需要去了解。但我们现在先跳过这些，先了解一下Docker!
-
-让我们从命令<i>docker container run</i>开始，该命令用于在容器中运行镜像。该命令的结构如下。_container run <i>IMAGE-NAME</i>_，我们将告诉Docker从一个镜像中创建一个容器。该命令的一个特别好的特点是，即使要运行的镜像还没有下载到我们的设备上，它也可以运行一个容器。
-
-让我们运行这个命令
+我们运行这条命令：
 
 ```bash
 § docker container run hello-world
 ```
 
-会有很多输出，但让我们把它分成多个部分，我们可以一起解读。这些行是由我来编号的，这样可以更容易地跟随解释。你的输出将不会有这些数字。
+输出会很多，不过我们把它分成几段，一起来解读。行号是我加的，便于对照讲解。你的输出里不会有这些编号。
 
 ```bash
 1. Unable to find image 'hello-world:latest' locally
@@ -132,23 +129,23 @@ Docker version 20.10.5, build 55c4c88
 5. Status: Downloaded newer image for hello-world:latest
 ```
 
-因为在我们的机器上没有找到镜像<i>hello-world</i>，所以该命令首先从一个名为[Docker Hub](https://hub.docker.com/)的免费注册中心下载它。你可以用你的浏览器在这里看到该镜像的Docker Hub页面。[https://hub.docker.com/_/hello-world](https://hub.docker.com/_/hello-world)
+因为本机上找不到镜像 <i>hello-world</i>，这条命令先从一个名为 [Docker Hub](https://hub.docker.com/) 的免费镜像仓库（registry）下载了它。你可以在浏览器里查看这个镜像的 Docker Hub 页面：[https://hub.docker.com/_/hello-world](https://hub.docker.com/_/hello-world)
 
-消息的第一章节指出，我们还没有 "hello-world:最新 "的镜像。这揭示了关于图像本身的一些细节；图像名称由多个部分组成，有点像URL。一个图像名称的格式如下。
+消息的第一部分说明我们还没有「hello-world:latest」这个镜像。这透露了关于镜像本身的一点细节：镜像名称由多个部分组成，有点像 URL。镜像名称的格式如下：
 
-- _注册处/组织/图像:标签_
+- _registry/organisation/image:tag_
 
-在这种情况下，3个缺失的字段默认为。
+在本例中，省略的 3 个字段取了默认值：
 
-- _index.docker.io/library/hello-world:update_
+- _index.docker.io/library/hello-world:latest_
 
-第二行显示了组织名称，"library"，它将在那里获得图像。在Docker Hub的网址中，"library "被缩短为_。
+第二行显示了组织名「library」，镜像就从这里获取。在 Docker Hub 的网址里，「library」被缩写为 _。
 
-第三和第五行只显示状态。但第4行可能很有趣：每个镜像都有一个基于构建该镜像的<i>层</i>的唯一摘要。在实践中，在构建镜像时使用的每个步骤或命令都会创建一个独特的层。Docker使用该摘要来识别一个镜像是相同的。当你试图再次拉取相同的镜像时，就会这样做。
+第 3 行和第 5 行只是显示状态。第 4 行可能比较有意思：每个镜像都有一个唯一的摘要（digest），它基于构建该镜像所用的<i>层</i>（layer）。实际上，构建镜像时用到的每一步或每条命令都会生成一个独立的层。Docker 用摘要来判断两个镜像是否相同，当你试图再次拉取同一个镜像时就会这样比对。
 
-所以，使用该命令的结果是拉取，然后输出关于**图像的信息。之后，状态告诉我们，确实下载了一个新版本的hello-world:fresh。你可以尝试用_docker image pull hello-world_来拉取镜像，看看会发生什么。
+所以，这条命令的结果是先拉取镜像，再输出关于该**镜像**的信息。之后的状态告诉我们，hello-world:latest 的新版本确实已经下载下来了。你可以试着用 _docker image pull hello-world_ 拉取这个镜像，看看会发生什么。
 
-下面的输出是来自容器本身。它也解释了当我们运行_docker container run hello-world_时发生了什么。
+接下来的输出来自容器本身。它也解释了我们运行 _docker container run hello-world_ 时发生了什么。
 
 ```bash
 Hello from Docker!
@@ -173,41 +170,40 @@ For more examples and ideas, visit:
  https://docs.docker.com/get-started/
 ```
 
-这个输出包含了一些新的东西供我们学习。<i>Docker daemon</i>是一个后端服务，它确保了容器的运行，我们使用<i>Docker client</i>来与daemon交互。现在我们已经与第一个镜像进行了交互，并从该镜像中创建了一个容器。在该容器的执行过程中，我们收到了这样的输出。
+输出里有几个需要我们了解的新东西。<i>Docker 守护进程</i>（Docker daemon）是一个后台服务，负责保证容器运行，而我们用 <i>Docker 客户端</i>（Docker client）与守护进程交互。现在，我们已经与第一个镜像打过交道，并从它创建了一个容器。在该容器执行期间，我们收到了这些输出。
 
 <div class="tasks">
 
-### Exercise 12.2
+### 练习 12.2
 
-这些练习中有一些不需要你写任何代码或配置到文件中。
+其中有些练习不需要你在文件里写任何代码或配置。
+在这些练习中，你应该用 [script](https://man7.org/linux/man-pages/man1/script.1.html) 命令记录你用过的命令。你可以亲自试一下：用 _script_ 开始记录，用 _echo "hello"_ 产生一点输出，再用 _exit_ 停止记录。它会把你的操作保存到一个名为「typescript」的文件中。
 
-在这些练习中，你应该使用[script](https://man7.org/linux/man-pages/man1/script.1.html)命令来记录你所使用的命令；自己尝试一下，用_script_开始记录，_echo "hello"_产生一些输出，_exit_停止记录。它将你的操作保存在一个名为 "typescript "的文件中。
+如果 _script_ 用不了，直接把用过的所有命令复制粘贴到一个文本文件里就行。
 
-如果_script_不起作用，你可以把你使用的所有命令复制粘贴到一个文本文件中。
+#### 练习 12.2：运行你的第二个容器
 
-#### Exercise 12.2: Running your second container
+> 用 _script_ 记录你的操作，把文件保存为 script-answers/exercise12_2.txt
 
-> 使用_script_来记录你所做的事情，将文件保存为script-answers/exercise12_2.txt。
+hello-world 的输出给我们布置了一个颇有雄心的任务。请完成以下步骤。
 
-hello-world的输出给了我们一个雄心勃勃的任务要做。做到以下几点
+第 1 步：用 hello-world 给出的命令运行一个 Ubuntu 容器
 
-步骤1.用hello-world给出的命令运行一个Ubuntu容器
+第 1 步会让你直接进入容器中的 bash。你可以访问容器内的所有文件和工具。下面的步骤都在容器内执行：
 
-第1步将直接用bash连接到容器中。你将可以访问容器内的所有文件和工具。下面的步骤是在容器内运行的。
+第 2 步：创建目录 <i>/usr/src/app</i>
 
-第2步。创建目录<i>/usr/src/app</i>。
+第 3 步：创建文件 <i>/usr/src/app/index.js</i>
 
-第3步。创建一个文件<i>/usr/src/app/index.js</i>。
+第 4 步：运行 <i>exit</i> 退出容器
 
-第4步。运行<i>exit</i>从容器中退出
-
-谷歌应该能够帮助你创建目录和文件。
+如何创建目录和文件，Google 一下应该就能解决。
 
 </div>
 
-### Ubuntu image
+### Ubuntu 镜像
 
-你刚才用来运行ubuntu容器的命令，_docker container run -it ubuntu bash_，包含了对之前运行的hello-world的一些补充。让我们看看 --help，以获得更好的理解。我将剪掉一些输出，这样我们就可以把注意力集中在相关部分。
+你刚才用来运行 Ubuntu 容器的命令 _docker container run -it ubuntu bash_，比之前运行 hello-world 时多了几样东西。我们看看 --help 来弄清楚。我会删去部分输出，以便集中看相关内容。
 
 ```bash
 $ docker container run --help
@@ -222,11 +218,11 @@ Options:
   ...
 ```
 
-这两个选项，或者说标志，_-它_确保我们可以与容器互动。在这些选项之后，我们定义了要运行的镜像是_ubuntu_。然后，我们有一个命令_bash_，当我们启动容器时在里面执行。
+两个选项（或者叫标志，flag）_-it_ 保证我们能与容器交互。在选项之后，我们指定要运行的镜像是 _ubuntu_。最后是命令 _bash_，它会在容器启动时在容器内执行。
 
-你可以试试ubuntu镜像可能会执行的其他命令。作为一个例子，尝试_docker container run --rm ubuntu ls_。ls_命令将列出目录中的所有文件，_--rm_标志将在执行后删除容器。通常情况下，容器是不会自动删除的。
+你可以试试 ubuntu 镜像能执行的其他命令。例如运行 _docker container run --rm ubuntu ls_。_ls_ 命令会列出目录中的所有文件，_--rm_ 标志会在执行完毕后删除容器。通常情况下，容器不会自动删除。
 
-让我们继续看我们的第一个ubuntu容器，它里面有**index.js**文件。自从我们退出后，该容器已经停止运行。我们可以用_container ls -a_列出所有的容器，_-a_（或--all）会列出已经退出的容器。
+我们继续处理第一个 ubuntu 容器，里面放着 **index.js** 文件。自从我们退出之后，这个容器已经停止运行。可以用 _container ls -a_ 列出所有容器，_-a_（即 --all）会把已经退出的容器也列出来。
 
 ```bash
 $ docker container ls -a
@@ -234,18 +230,18 @@ CONTAINER ID   IMAGE     COMMAND   CREATED          STATUS                      
 b8548b9faec3   ubuntu    "bash"    3 minutes ago    Exited (0) 6 seconds ago          hopeful_clarke
 ```
 
-在寻址一个容器时，我们有两个选择。第一列中的标识符几乎总是可以用来与容器进行交互。另外，大多数命令都接受容器的名字，作为一种更人性化的工作方法。在我的例子中，容器的名字被自动生成为**"hopeful_clarke "**。
+指定容器时有两种方式。第一列的标识符几乎总是可以用来与容器交互。此外，大多数命令也接受容器名称，这种方式对人更友好。在我这里，容器的名字是自动生成的 **"hopeful_clarke"**。
 
-容器已经退出了，然而我们可以用启动命令再次启动它，该命令将接受容器的id或名称作为参数。_start <i>CONTAINER-ID-OR-CONTAINER-NAME</i>_。
+容器已经退出了，但我们仍可以用 start 命令重新启动它，该命令接受容器的 id 或名称作为参数：_start <i>CONTAINER-ID-OR-CONTAINER-NAME</i>_。
 
 ```bash
 $ docker start hopeful_clarke
 hopeful_clarke
 ```
 
-这个启动命令将启动我们之前的那个容器。不幸的是，我们忘了用标志_--interactive_来启动它，所以我们不能与它交互。
+start 命令会启动我们之前的同一个容器。不幸的是，启动时忘了加 _--interactive_ 标志，所以无法与它交互。
 
-正如命令_container ls -a_所显示的那样，这个容器实际上已经启动并运行了，但我们无法与它交流。
+正如 _container ls -a_ 命令所示，这个容器实际上正在运行，只是我们无法与它通信：
 
 ```bash
 $ docker container ls -a
@@ -253,22 +249,22 @@ CONTAINER ID   IMAGE     COMMAND   CREATED          STATUS                      
 b8548b9faec3   ubuntu    "bash"    7 minutes ago    Up (0) 15 seconds ago            hopeful_clarke
 ```
 
-注意，我们也可以在不加标志_a_的情况下执行这个命令，只看那些正在运行的容器。
+注意，我们也可以不带 _-a_ 标志执行该命令，只查看正在运行的容器：
 
 ```bash
 $ docker container ls
 CONTAINER ID   IMAGE     COMMAND   CREATED          STATUS             NAMES
-8f5abc55242a   ubuntu    "bash"    8 minutes ago    Up 1 minutes       hopeful_clarke
+8f5abc55242a   ubuntu    "bash"    8 minutes ago    Up 1 minutes       hopeful_clarke             
 ```
 
-让我们用_kill <i>CONTAINER-ID-OR-CONTAINER-NAME</i>_命令杀死它，然后再试试。
+我们用 _kill <i>CONTAINER-ID-OR-CONTAINER-NAME</i>_ 命令把它杀掉，然后再试一次。
 
 ```bash
 $ docker kill hopeful_clarke
 hopeful_clarke
 ```
 
-_docker kill_向进程发送一个[信号SIGKILL](https://man7.org/linux/man-pages/man7/signal.7.html)，迫使它退出，这将导致容器的停止。我们可以用_container ls -a_来检查它的状态。
+_docker kill_ 向进程发送 [SIGKILL 信号](https://man7.org/linux/man-pages/man7/signal.7.html)，强制它退出，从而使容器停止。我们可以用 _container ls -a_ 查看它的状态：
 
 ```bash
 $ docker container ls -a
@@ -276,14 +272,14 @@ CONTAINER ID   IMAGE     COMMAND   CREATED             STATUS                   
 b8548b9faec3   ubuntu     "bash"   26 minutes ago      Exited 2 seconds ago       hopeful_clarke
 ```
 
-现在让我们再次启动容器，但这次是以交互式模式。
+现在重新启动这个容器，这次使用交互模式：
 
 ```bash
 $ docker start -i hopeful_clarke
 root@b8548b9faec3:/#
 ```
 
-让我们编辑文件<i>index.js</i>并添加一些JavaScript代码来执行。我们只是缺少编辑该文件的工具。目前，Nano将是一个很好的文本编辑器。安装说明是从谷歌的第一个结果中找到的。我们将省略使用sudo，因为我们已经是root。
+我们来编辑 <i>index.js</i> 文件，加入一些可执行的 JavaScript 代码。只是我们还缺少编辑文件的工具。眼下 Nano 是个不错的文本编辑器。安装方法是在 Google 搜索的第一条结果里找到的。我们省略 sudo，因为我们已经是 root。
 
 ```bash
 root@b8548b9faec3:/# apt-get update
@@ -291,40 +287,40 @@ root@b8548b9faec3:/# apt-get -y install nano
 root@b8548b9faec3:/# nano /usr/src/app/index.js
 ```
 
-现在我们已经安装了nano，可以开始编辑文件了!
+现在装好了 nano，可以开始编辑文件了！
 
 <div class="tasks">
 
-### Exercise 12.3 - 12.4
+### 练习 12.3 - 12.4
 
-#### Exercise 12.3: Ubuntu 101
+#### 练习 12.3：Ubuntu 101
 
-> 使用_script_来记录你所做的事情，将文件保存为script-answers/exercise12_3.txt
+> 用 _script_ 记录你的操作，把文件保存为 script-answers/exercise12_3.txt
 
-用现在安装的nano编辑容器内的_/usr/src/app/index.js_文件，添加以下一行
+用刚装好的 nano 编辑容器内的 _/usr/src/app/index.js_ 文件，添加下面这一行：
 
 ```js
 console.log('Hello World')
 ```
 
-如果你不熟悉Nano，你可以在聊天中或Google上寻求帮助。
+如果你不熟悉 Nano，可以在聊天群里求助，或者 Google 一下。
 
-#### Exercise 12.4: Ubuntu 102
+#### 练习 12.4：Ubuntu 102
 
-> 使用_script_来记录你所做的事情，将文件保存为script-answers/exercise12_4.txt
+> 用 _script_ 记录你的操作，把文件保存为 script-answers/exercise12_4.txt
 
-在容器内安装Node，在容器内用_node /usr/src/app/index.js_运行索引文件。
+在容器内安装 Node，并在容器里用 _node /usr/src/app/index.js_ 运行 index 文件。
 
-安装Node的说明有时很难找到，所以这里是你可以复制粘贴的东西。
+Node 的安装说明有时不太好找，所以这里给你一段可以直接复制粘贴的内容：
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_16.x | bash
 apt install -y nodejs
 ```
 
-你将需要在容器中安装_curl_。它的安装方式与你安装_nano_的方式相同。
+你需要在容器里安装 _curl_。安装方法和刚才安装 _nano_ 一样。
 
-安装完成后，确保你可以在容器内用命令运行你的代码
+安装完成后，确认你能在容器内用以下命令运行你的代码：
 
 ```
 root@b8548b9faec3:/# node /usr/src/app/index.js
@@ -333,15 +329,15 @@ Hello World
 
 </div>
 
-### Other docker commands
+### 其他 docker 命令
 
-现在我们已经在容器中安装了Node，我们可以在容器中执行JavaScript了!让我们从容器中创建一个新的镜像。_commit <i>CONTAINER-ID-OR-CONTAINER-NAME</i> <i>NEW-IMAGE-NAME</i>_将创建一个新的镜像，包括我们所做的修改。你可以在这样做之前使用_container diff_来检查原始镜像和容器之间的变化。
+现在容器里装好了 Node，可以在容器中执行 JavaScript 了！我们从这个容器创建一个新镜像。_commit <i>CONTAINER-ID-OR-CONTAINER-NAME</i> <i>NEW-IMAGE-NAME</i>_ 会创建一个包含我们所做修改的新镜像。在此之前，你可以用 _container diff_ 查看原镜像与容器之间的差异。
 
 ```bash
 $ docker commit hopeful_clarke hello-node-world
 ```
 
-你可以用_image ls_列出你的镜像。
+你可以用 _image ls_ 列出自己的镜像：
 
 ```bash
 $ docker image ls
@@ -349,16 +345,16 @@ REPOSITORY                                      TAG         IMAGE ID       CREAT
 hello-node-world                                latest      eef776183732   9 minutes ago   252MB
 ubuntu                                          latest      1318b700e415   2 weeks ago     72.8MB
 hello-world                                     latest      d1165f221234   5 months ago    13.3kB
-```
+``` 
 
-你现在可以按以下方式运行新的镜像。
+现在可以像下面这样运行新镜像：
 
 ```bash
 docker run -it hello-node-world bash
 root@4d1b322e1aff:/# node /usr/src/app/index.js
 ```
 
-有多种方法可以达到相同的结论。让我们来看看一个更好的解决方案。我们将用_container rm_清理石板，以删除旧的容器。
+要达到同样的结果有多种办法。我们来看一个更好的方案。先用 _container rm_ 删除旧容器，从头开始。
 
 ```bash
 $ docker container ls -a
@@ -369,26 +365,26 @@ $ docker container rm hopeful_clarke
 hopeful_clarke
 ```
 
-在你的当前目录下创建一个文件<i>index.js</i>，并在其中写入_console.log(''Hello, World')_。现在还不需要容器。
+在当前目录下创建文件 <i>index.js</i>，在里面写入 _console.log('Hello, World')_。暂时还用不到容器。
 
-接下来，让我们完全跳过安装Node。在Docker Hub中有很多有用的Docker镜像供我们使用。让我们使用[https://hub.docker.com/_/Node](https://hub.docker.com/_/Node)的镜像，它已经安装了Node。我们只需要选择一个版本。
+接下来，我们干脆跳过安装 Node 这一步。Docker Hub 上有大量现成好用的 Docker 镜像。我们使用镜像 [https://hub.docker.com/_/Node](https://hub.docker.com/_/Node)，它已经装好了 Node。我们只需要选一个版本。
 
-顺便说一下，_container run_接受_--name_标志，我们可以用它来给容器起个名字。
+顺便说一下，_container run_ 接受 _--name_ 标志，可以用它给容器命名。
 
 ```bash
 $ docker container run -it --name hello-node node:16 bash
 ```
 
-让我们为容器内的代码创建一个目录。
+我们在容器内为代码创建一个目录：
 
 ```
 root@77d1023af893:/# mkdir /usr/src/app
 ```
 
-当我们在这个终端的容器内时，打开另一个终端，使用_container cp_命令将文件从你自己的机器复制到容器内。
+在这个终端还处于容器内部时，打开另一个终端，用 _container cp_ 命令把文件从你自己的机器复制到容器中。
 
 ```bash
 $ docker container cp ./index.js hello-node:/usr/src/app/index.js
 ```
 
-现在我们可以在容器中运行_node /usr/src/app/index.js_。我们可以将其作为另一个新的镜像提交，但还有一个更好的解决方案。下一节将是关于像专家一样构建你的图像。
+现在可以在容器里运行 _node /usr/src/app/index.js_ 了。我们可以把它提交成另一个新镜像，但还有更好的办法。下一节将完整介绍如何像专业人士一样构建镜像。

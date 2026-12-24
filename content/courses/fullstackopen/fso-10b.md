@@ -1,10 +1,10 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-现在我们已经建立了我们的开发环境，我们可以进入React Native基础知识并开始开发我们的应用。在这一节中，我们将学习如何用React Native的核心组件构建用户界面，如何为这些核心组件添加样式属性，如何在视图之间转换，以及如何有效地管理表单的状态。
+开发环境已经搭好，现在可以进入 React Native 基础知识、开始开发应用了。在本节中，我们将学习如何用 React Native 的核心组件构建用户界面，如何给这些核心组件添加样式属性，如何在视图之间切换，以及如何高效地管理表单状态。
 
-### Core components
+### 核心组件
 
-在前面的部分中，我们已经了解到我们可以使用React将组件定义为接收props作为参数并返回React元素树的函数。这个树通常用JSX语法表示。在浏览器环境中，我们使用了[ReactDOM](https://reactjs.org/docs/react-dom.html)库，将这些组件变成可以被浏览器渲染的DOM树。下面是一个非常简单的组件的具体例子。
+在前面的部分中我们学过，可以用 React 把组件定义为函数，它接收 props 作为参数，返回一棵 React 元素树。这棵树通常用 JSX 语法表示。在浏览器环境中，我们用 [ReactDOM](https://react.dev/reference/react-dom) 库把这些组件变成浏览器可以渲染的 DOM 树。下面是一个非常简单的组件的具体例子：
 
 ```javascript
 const HelloWorld = props => {
@@ -12,17 +12,17 @@ const HelloWorld = props => {
 };
 ```
 
-<em>HelloWorld</em>组件返回一个单一的<i>div</i>元素，它是用JJSX语法创建的。我们可能记得，这种JJSX语法被编译成<em>React.createElement</em>方法调用，例如这样。
+<em>HelloWorld</em> 组件返回一个用 JSX 语法创建的 <i>div</i> 元素。我们大概还记得，这种 JSX 语法会编译成 <em>React.createElement</em> 方法调用，比如这样：
 
 ```javascript
 React.createElement('div', null, 'Hello world!');
 ```
 
-这行代码创建了一个<i>div</i>元素，没有任何prop，只有一个子元素，是一个字符串<i>"Hello world"</i>。当我们使用<em>ReactDOM.render</em>方法将这个组件渲染成一个根DOM元素时，<i>div</i>元素将被渲染成相应的DOM元素。
+这行代码创建了一个没有任何 props 的 <i>div</i> 元素，它只有一个子元素，即字符串 <i>"Hello world"</i>。用 <em>ReactDOM.render</em> 方法把这个组件渲染到根 DOM 元素中时，<i>div</i> 元素会渲染成对应的 DOM 元素。
 
-正如我们所看到的，React并不拘泥于某种环境，例如浏览器环境。相反，有一些库，如ReactDOM，可以在特定的环境中渲染<i>一组预定义组件</i>，如DOM元素。在React Native中，这些预定义的组件被称为<i>核心组件</i>。
+可以看到，React 并不绑定于某个特定环境（例如浏览器环境）。而是有 ReactDOM 这样的库，能在特定环境中渲染<i>一组预定义的组件</i>，比如 DOM 元素。在 React Native 中，这些预定义组件叫作<i>核心组件</i>（core components）。
 
-[核心组件](https://reactnative.dev/docs/intro-react-native-components)是由React Native提供的一组组件，在幕后利用平台的本地组件。让我们用React Native来实现前面的例子。
+[核心组件](https://reactnative.dev/docs/intro-react-native-components)是 React Native 提供的一组组件，它们在幕后使用平台的原生组件。我们用 React Native 实现前面的例子：
 
 ```javascript
 import { Text } from 'react-native'; // highlight-line
@@ -32,19 +32,16 @@ const HelloWorld = props => {
 };
 ```
 
-所以我们从React Native导入[Text](https://reactnative.dev/docs/text)组件，用一个<i>Text</i>元素替换<i>div</i>元素。许多熟悉的DOM元素都有其React Native的 "对应物"。下面是一些从React Native's [Core Components documentation](https://reactnative.dev/docs/components-and-apis)中挑选的例子。
+我们从 React Native 导入 [Text](https://reactnative.dev/docs/text) 组件，用 *Text* 元素替换 *div* 元素。许多熟悉的 DOM 元素在 React Native 中都有「对应物」。下面是从 React Native 的[核心组件文档](https://reactnative.dev/docs/components-and-apis)中挑出的几个例子：
 
-- [Text](https://reactnative.dev/docs/text) 组件是<i>唯一的</i>React Native组件，可以有文本的孩子。它类似于例如<em>&lt;strong&gt;<em>和<em>&lt;h1&gt;<em>元素。
+- [Text](https://reactnative.dev/docs/text) 组件是<i>唯一</i>可以有文本子节点的 React Native 组件。它类似于 _&lt;strong&gt;_、_&lt;h1&gt;_ 等元素。
+- [View](https://reactnative.dev/docs/view) 组件是构建用户界面的基本积木，类似于 _&lt;div&gt;_ 元素。
+- [TextInput](https://reactnative.dev/docs/textinput) 组件是文本框组件，类似于 _&lt;input&gt;_ 元素。
+- [Pressable](https://reactnative.dev/docs/pressable) 组件用于捕获各种按压事件。它类似于 _&lt;button&gt;_ 等元素。
 
-- [View](https://reactnative.dev/docs/view)组件是基本的用户界面构建块，类似于<em>&lt;div&gt;</em>元素。
+核心组件和 DOM 元素之间有几个值得注意的区别。第一个区别是：<em>Text</em> 组件是<i>唯一</i>可以有文本子节点的 React Native 组件。也就是说，比如前面例子中的 <em>Text</em> 组件不能换成 <em>View</em> 组件。
 
-- [TextInput](https://reactnative.dev/docs/textinput)组件是一个类似于<em>&lt;input&gt;<em>元素的文本字段组件。
-
-- [Pressable](https://reactnative.dev/docs/pressable)组件是用来捕捉不同的按压事件。它类似于例如<em>&lt;button&gt;<em>元素。
-
-核心组件和DOM元素之间有几个明显的区别。第一个区别是，<em>Text</em>组件是<i>唯一的</i>React Native组件，可以有文本的孩子。这意味着你不能，例如，用前面的例子中的<em>Text</em>组件替换<em>View</em>组件。
-
-第二个明显的区别是与事件处理程序有关。当使用DOM元素时，我们习惯于添加事件处理程序，如<em>onClick</em>到基本上任何元素，如<em>&lt;div&gt;</em>和<em>&lt;button&gt;</em>。在React Native中，我们必须仔细阅读[API文档](https://reactnative.dev/docs/components-and-apis)以了解一个组件接受哪些事件处理程序（以及其他prop）。例如，[Pressable](https://reactnative.dev/docs/pressable)组件提供了用于监听不同类型的按压事件的prop。例如，我们可以使用该组件的[onPress](https://reactnative.dev/docs/pressable)prop来监听新闻事件。
+第二个值得注意的区别和事件处理函数有关。操作 DOM 元素时，我们习惯给 _&lt;div&gt;_、_&lt;button&gt;_ 等几乎任何元素添加 <em>onClick</em> 这样的事件处理函数。在 React Native 中，必须仔细阅读 [API 文档](https://reactnative.dev/docs/components-and-apis)，了解某个组件接受哪些事件处理函数（以及其他 props）。例如，[Pressable](https://reactnative.dev/docs/pressable) 组件提供了监听各种按压事件的 props。比如可以用该组件的 [onPress](https://reactnative.dev/docs/pressable) prop 监听按压事件：
 
 ```javascript
 import { Text, Pressable, Alert } from 'react-native';
@@ -60,7 +57,7 @@ const PressableText = props => {
 };
 ```
 
-现在我们对核心组件有了基本的了解，让我们开始给我们的项目一些结构。在你项目的根目录下创建一个<i>src</i>目录，在<i>src</i>目录下创建一个<i>components</i>目录。在<i>components</i>目录中创建一个文件<i>Main.jsx</i>，内容如下。
+现在对核心组件有了基本了解，开始给项目搭点结构。在项目根目录下创建 <i>src</i> 目录，在 <i>src</i> 目录里创建 <i>components</i> 目录。在 <i>components</i> 目录里创建文件 <i>Main.jsx</i>，内容如下：
 
 ```javascript
 import Constants from 'expo-constants';
@@ -85,7 +82,7 @@ const Main = () => {
 export default Main;
 ```
 
-接下来，让我们在<i>App</i>文件中使用<em>Main</em>组件，该文件位于我们项目的根目录下的<i>App.js</i>。将该文件的当前内容替换成这样。
+接下来，在项目根目录的 <i>App.js</i> 文件中的 <em>App</em> 组件里使用 <em>Main</em> 组件。把该文件现有内容替换为：
 
 ```javascript
 import Main from './src/components/Main';
@@ -97,23 +94,23 @@ const App = () => {
 export default App;
 ```
 
-### Manually reloading the application
+### 手动重新加载应用
 
-正如我们所见，当我们对代码进行修改时，Expo会自动重新加载应用。然而，有时自动重载可能不起作用，必须手动重载应用。这可以通过应用内的开发者菜单来实现。
+我们已经看到，修改代码时 Expo 会自动重新加载应用。但有时自动重新加载不起作用，需要手动重新加载。这可以通过应用内的开发者菜单来完成。
 
-你可以通过摇动你的设备或在iOS模拟器中选择硬件菜单内的 "摇动手势 "来访问开发者菜单。当你的应用在iOS模拟器中运行时，你也可以使用<em>⌘D</em>键盘快捷键，或在Mac OS上的Android模拟器中运行时使用<em>⌘M</em>，在Windows和Linux上使用<em>Ctrl+M</em>。
+摇晃设备，或者在 iOS 模拟器的 Hardware 菜单中选择「Shake Gesture」，就能打开开发者菜单。应用在 iOS 模拟器中运行时也可以用 <em>⌘D</em> 快捷键；在 Android 模拟器中运行时，Mac OS 上用 <em>⌘M</em>，Windows 和 Linux 上用 <em>Ctrl+M</em>。
 
-一旦开发者菜单打开，只需按下 "重新加载 "就可以重新加载应用。在应用被重新加载后，自动重新加载应该可以工作，而不需要手动重新加载。
+打开开发者菜单后，按「Reload」即可重新加载应用。重新加载之后，自动重新加载应该就能正常工作，不必再手动操作。
 
 <div class="tasks">
 
-### Exercise 10.3.
+### 练习 10.3
 
-#### Exercise 10.3: the reviewed repositories list
+#### 练习 10.3：已评价仓库列表
 
-在这个练习中，我们将实现第一个版本的已审查的软件库列表。列表应该包含版本库的全名、描述、语言、分叉数、星级数、平均评分和评论数。幸运的是React Native提供了一个显示数据列表的便捷组件，这就是[FlatList](https://reactnative.dev/docs/flatlist)组件。
+在这个练习中，我们要实现已评价仓库列表的第一个版本。列表应该包含仓库的全名、描述、语言、fork 数、star 数、评分均值和评价数。幸运的是，React Native 提供了一个显示数据列表的方便组件：[FlatList](https://reactnative.dev/docs/flatlist) 组件。
 
-实现组件<em>RepositoryList</em>和<em>RepositoryItem</em>在<i>components</i>目录'的文件<i>RepositoryList.jsx</i>和<i>RepositoryItem.jsx</i>。<em>RepositoryList</em>组件应该渲染<em>FlatList</em>组件和<em>RepositoryItem</em>列表中的单个项目（提示：使用<em>FlatList</em>组件的[renderItem](https://reactnative.dev/docs/flatlist#required-renderitem)prop）。用这个作为<i>RepositoryList.jsx</i>文件的基础。
+在 <i>components</i> 目录的 <i>RepositoryList.jsx</i> 和 <i>RepositoryItem.jsx</i> 文件中实现组件 <em>RepositoryList</em> 和 <em>RepositoryItem</em>。<em>RepositoryList</em> 组件渲染 <em>FlatList</em> 组件，<em>RepositoryItem</em> 渲染列表中的单个条目（提示：使用 <em>FlatList</em> 组件的 [renderItem](https://reactnative.dev/docs/flatlist#required-renderitem) prop）。以下面的代码作为 <i>RepositoryList.jsx</i> 文件的基础：
 
 ```javascript
 import { FlatList, View, StyleSheet } from 'react-native';
@@ -186,17 +183,17 @@ const RepositoryList = () => {
 export default RepositoryList;
 ```
 
-<i>Do not</i> alter the contents of the <em>repositories</em> variable, it should contain everything you need to complete this exercise. Render the <em>RepositoryList</em> component in the <em>Main</em> component which we previously added to the <i>Main.jsx</i> file. The reviewed repository list should roughly look something like this:
+<i>不要</i>修改 <em>repositories</em> 变量的内容，完成这个练习所需的一切它都包含了。在我们之前添加到 <i>Main.jsx</i> 文件的 <em>Main</em> 组件中渲染 <em>RepositoryList</em> 组件。已评价仓库列表大致应该是这样的：
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/5.jpg)
+![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/5.jpg)
 
 </div>
 
-### Style
+### 样式
 
-现在我们对核心组件的工作原理有了基本的了解，我们可以用它们来构建一个简单的用户界面，是时候添加一些样式了。在[第二章节](https://fullstackopen.com/en/part2/adding_styles_to_react_app)中，我们了解到在浏览器环境中我们可以使用CSS定义React组件的样式属性。我们可以选择使用<em>style</em>prop内联定义这些样式，或者在CSS文件中使用合适的选择器来定义。
+现在对核心组件的工作方式有了基本了解，也能用它们搭建简单的用户界面了，是时候加点样式了。在[第 2 部分](https://fullstackopen.com/en/part2/adding_styles_to_react_app)我们学过，在浏览器环境中可以用 CSS 定义 React 组件的样式属性：要么用 <em>style</em> prop 内联定义，要么写在 CSS 文件里，配上合适的选择器。
 
-样式属性附加到React Native's核心组件的方式和附加到DOM元素的方式有很多相似之处。在React Native中，大多数的核心组件都接受一个名为<em>style</em>的prop。<em>style</em>prop接受一个带有样式属性及其值的对象。这些样式属性在大多数情况下与CSS相同，但是，属性名称采用<i>camelCase</i>。这意味着CSS属性如<em>padding-top</em>和<em>font-size</em>被写成<em>paddingTop</em>和<em>fontSize</em>。下面是一个关于如何使用<em>style</em>prop的简单例子。
+给 React Native 核心组件添加样式属性和给 DOM 元素添加样式属性的方式有很多相似之处。在 React Native 中，大多数核心组件接受一个叫 <em>style</em> 的 prop。<em>style</em> prop 接受一个包含样式属性及其值的对象。这些样式属性大多和 CSS 里的相同，但属性名用<i>驼峰命名法</i>（camelCase）。也就是说，<em>padding-top</em>、<em>font-size</em> 这样的 CSS 属性要写成 <em>paddingTop</em> 和 <em>fontSize</em>。下面是一个使用 <em>style</em> prop 的简单例子：
 
 ```javascript
 import { Text, View } from 'react-native';
@@ -212,9 +209,9 @@ const BigBlueText = () => {
 };
 ```
 
-在属性名称的基础上，你可能已经注意到这个例子中的另一个不同之处。在CSS中，数字属性值通常有一个单位，如<i>px</i>, <i>%</i>, <i>em</i>或<i>rem</i>。在React Native中，所有与尺寸有关的属性值，如<em>width</em>, <em>height</em>, <em>padding</em>, and <em>margin</em>以及字体大小都是<i>无单位</i>。这些无单位的数值代表<i>与强度无关的像素</i>。如果你想知道某些核心组件的可用样式属性是什么，请查看[React Native Styling Cheat Sheet](https://github.com/vhpoet/react-native-styling-cheat-sheet)。
+除了属性名，你可能还注意到例子中另一个区别。在 CSS 中，数值型属性值通常带单位，例如 <i>px</i>、<i>%</i>、<i>em</i> 或 <i>rem</i>。在 React Native 中，所有与尺寸相关的属性值（如 <em>width</em>、<em>height</em>、<em>padding</em>、<em>margin</em>）以及字体大小都<i>不带单位</i>。这些无单位数值表示<i>与密度无关的像素</i>（density-independent pixels）。如果想知道某个核心组件有哪些可用的样式属性，请查看 [React Native Styling Cheat Sheet](https://github.com/vhpoet/react-native-styling-cheat-sheet)。
 
-一般来说，直接在<em>style</em>prop中定义样式被认为不是一个好主意，因为它使组件变得臃肿和不清晰。相反，我们应该使用[StyleSheet.create](https://reactnative.dev/docs/stylesheet#create)方法在组件的渲染函数之外定义样式。<em>StyleSheet.create</em>方法接受一个单一的参数，它是一个由命名的样式对象组成的对象，它从给定的对象中创建一个StyleSheet样式引用。下面是一个使用<em>StyleSheet.create</em>方法重构前一个例子的例子。
+一般来说，直接在 <em>style</em> prop 里定义样式并不是个好主意，因为这会让组件臃肿、不清晰。应该用 [StyleSheet.create](https://reactnative.dev/docs/stylesheet#create) 方法在组件的渲染函数外面定义样式。<em>StyleSheet.create</em> 方法接受一个参数，即由若干命名样式对象组成的对象，并根据它创建一个 StyleSheet 样式引用。下面是用 <em>StyleSheet.create</em> 方法重构前面例子的写法：
 
 ```javascript
 import { Text, View, StyleSheet } from 'react-native'; // highlight-line
@@ -237,15 +234,15 @@ const BigBlueText = () => {
     <View style={styles.container}> // highlight-line
       <Text style={styles.text}> // highlight-line
         Big blue text
-      <Text>
+      </Text>
     </View>
   );
 };
 ```
 
-我们创建了两个命名的样式对象，<em>styles.container</em>和<em>styles.text</em>。在组件内部，我们可以像访问普通对象中的任何键一样，访问特定的样式对象。
+我们创建了两个命名样式对象 <em>styles.container</em> 和 <em>styles.text</em>。在组件内部，可以像访问普通对象的任意键一样访问特定的样式对象。
 
-除了一个对象，<em>style</em>prop还接受一个对象的数组。在数组的情况下，对象从左到右被合并，这样后一个样式属性就会被优先考虑。这样做是递归的，所以我们可以有一个数组，其中包含一个样式数组，如此类推。如果一个数组包含计算为错误的值，如<em>null</em>或<em>undefined</em>，这些值将被忽略。这使得定义<i>条件样式</i>很容易，例如，基于一个prop的值。下面是一个条件性样式的例子。
+除了对象，<em>style</em> prop 也接受对象数组。传数组时，对象从左到右合并，后面的样式属性优先。这个规则是递归的，所以数组里还可以包含样式数组，以此类推。如果数组中包含求值为假的值，例如 <em>null</em> 或 <em>undefined</em>，这些值会被忽略。这样就很容易根据某个 prop 的值等来定义<i>条件样式</i>。下面是条件样式的例子：
 
 ```javascript
 import { Text, View, StyleSheet } from 'react-native';
@@ -288,15 +285,19 @@ const Main = () => {
 };
 ```
 
-在这个例子中，我们使用<em>&&</em>操作符，语句为<em>condition && exprIfTrue</em>。如果<em>condition</em>计算为真，这个语句就会产生<em>exprIfTrue</em>，否则就会产生<em>condition</em>，在这种情况下是一个计算为假的值。这是一个使用极为广泛和方便的速记方法。另一个选择是使用例如[条件运算符](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator)，<em>condition ? exprIfTrue : exprIfFalse</em>。
+例子中我们使用了 <em>&&</em> 运算符，写成 <em>condition && exprIfTrue</em> 这样的表达式。如果 <em>condition</em> 求值为真，这个表达式得到 <em>exprIfTrue</em>，否则得到 <em>condition</em>，而此时它是一个求值为假的值。这是一种使用极其广泛又方便的简写。另一种选择是像下面这样使用[条件运算符](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator)：
 
-### Consistent user interface with theming
+```js
+condition ? exprIfTrue : exprIfFalse
+```
 
-让我们坚持风格化的概念，但要有更广泛的视角。我们中的大多数人都使用过许多不同的应用，并可能同意，使一个好的用户界面的一个特征是<i>一致性</i>。这意味着用户界面组件的外观，如其字体大小、字体家族和颜色都遵循一个一致的模式。为了实现这一点，我们必须以某种方式<i>参数化</i>不同样式属性的值。这种方法通常被称为<i>主题化</i>。
+### 用主题实现一致的用户界面
 
-流行的用户界面库如[Bootstrap](https://getbootstrap.com/docs/4.4/getting-started/theming/)和[Material UI](https://material-ui.com/customization/theming/)的用户可能已经对主题化相当熟悉。尽管主题化的实现方式不同，但主要的想法是在定义样式时总是使用诸如<em>colors.primary</em>之类的变量，而不是诸如<em>#0366d6</em>之类的["神奇数字"](<https://en.wikipedia.org/wiki/Magic_number_(programming)>)。这导致了一致性和灵活性的提高。
+继续聊样式，不过视角放宽一点。大多数人都用过各种各样的应用，大概会同意：好用户界面的一个特点是<i>一致性</i>。也就是说，界面组件的外观（如字号、字体和颜色）遵循一致的规律。要做到这一点，就得设法把各种样式属性的值<i>参数化</i>。这种方法通常叫作<i>主题化</i>（theming）。
 
-让我们看看主题化在我们的应用中是如何实际运作的。我们将使用大量具有不同变化的文本，例如不同的字体大小和颜色。因为React Native不支持全局样式，我们应该创建自己的<em>Text</em>组件来保持文本内容的一致性。让我们开始吧，在<i>src</i>目录下的<i>theme.js</i>文件中添加以下主题配置对象。
+[Bootstrap](https://getbootstrap.com/docs/4.4/getting-started/theming/) 和 [Material UI](https://material-ui.com/customization/theming/) 等流行界面库的用户，对主题化可能已经很熟悉了。虽然各家主题化的实现不同，核心思想始终是：定义样式时使用 <em>colors.primary</em> 这样的变量，而不是 <em>#0366d6</em> 这样的[「魔法数字」](<https://en.wikipedia.org/wiki/Magic_number_(programming)>)。这能提高一致性和灵活性。
+
+来看看主题化在我们的应用中实际怎么做。我们会用到很多不同样式的文字，比如不同的字号和颜色。由于 React Native 不支持全局样式，应该创建自己的 <em>Text</em> 组件，让文字内容保持一致。先在 <i>src</i> 目录下的 <i>theme.js</i> 文件中添加下面的主题配置对象：
 
 ```javascript
 const theme = {
@@ -321,7 +322,7 @@ const theme = {
 export default theme;
 ```
 
-接下来，我们应该创建实际的<em>Text</em>组件，使用这个主题配置。在我们已经有其他组件的<i>components</i>目录中创建一个<i>Text.jsx</i>文件。在<i>Text.jsx</i>文件中添加以下内容。
+接下来，创建使用这个主题配置的 <em>Text</em> 组件。在已经放着其他组件的 <i>components</i> 目录中创建 <i>Text.jsx</i> 文件，写入以下内容：
 
 ```javascript
 import { Text as NativeText, StyleSheet } from 'react-native';
@@ -365,7 +366,7 @@ const Text = ({ color, fontSize, fontWeight, style, ...props }) => {
 export default Text;
 ```
 
-现在我们已经实现了自己的文本组件，具有一致的颜色、字体大小和字体重量的变体，我们可以在应用的任何地方使用。我们可以像这样使用不同的prop获得不同的文本变化。
+文本组件实现好了。它有一致的颜色、字号和字重变体，可以在应用的任何地方使用。用不同的 props 就能得到不同的文字样式，比如这样：
 
 ```javascript
 import Text from './Text';
@@ -386,13 +387,13 @@ const Main = () => {
 export default Main;
 ```
 
-如果你喜欢，可以自由地扩展或修改这个组件。创建可重复使用的文本组件，如使用<em>Subheading</em>组件的<em>Text</em>，可能也是一个好主意。另外，随着你的应用的进展，不断地扩展和修改主题配置。
+如果愿意，尽管扩展或修改这个组件。创建一些使用 <em>Text</em> 组件的可复用文字组件（例如 <em>Subheading</em>）也可能是个好主意。另外，随着应用的推进，继续扩展和修改主题配置。
 
-### Using flexbox for layout
+### 用 flexbox 布局
 
-我们要讲的最后一个与造型有关的概念是用[flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)实现布局。那些对CSS比较熟悉的人知道，flexbox不仅与React Native有关，它在Web开发中也有很多用例。事实上，那些知道flexbox在web开发中如何工作的人可能不会从这一节中学到那么多。不过，让我们来学习或复习一下Flexbox的基础知识。
+样式方面要讲的最后一个概念是用 [flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox) 实现布局。比较熟悉 CSS 的人知道，flexbox 并不只和 React Native 有关，它在 Web 开发中也有很多用途。知道 flexbox 在 Web 开发中如何工作的人，大概不会从本节学到太多东西。尽管如此，我们还是来学习或复习一下 flexbox 的基础。
 
-Flexbox是一个由两个独立组件组成的布局实体：一个<i>flex container</i>和里面的一组<i>flex items</i>。Flex容器有一组属性来控制其项目的流动。要使一个组件成为柔性容器，它必须将样式属性<em>display</em>设置为<em>flex</em>，这是<em>display</em>属性的默认值。下面是一个柔性容器的例子。
+Flexbox 是一种布局实体，由两个独立部分组成：一个<i>弹性容器</i>（flex container）和其中的一组<i>弹性项目</i>（flex item）。弹性容器有一组控制其项目排布方式的属性。要让一个组件成为弹性容器，它的样式属性 <em>display</em> 必须设为 <em>flex</em>，而这正是 <em>display</em> 属性的默认值。下面是一个弹性容器的例子：
 
 ```javascript
 import { View, StyleSheet } from 'react-native';
@@ -408,15 +409,14 @@ const FlexboxExample = () => {
 };
 ```
 
-也许柔性容器最重要的属性是以下这些。
+弹性容器最重要的属性大概是下面这些：
 
-- [flexDirection](https://css-tricks.com/almanac/properties/f/flex-direction/)属性控制柔性项目在容器中的布局方向。这个属性的可能值是<em>row</em>, <em>row-reverse</em>, <em>column</em>（默认值）和<em>column-reverse</em>。弹性方向<em>row</em>将从左到右排列弹性项目，而<em>column</em>从上到下。<em>\*-reverse</em>方向将只是颠倒柔性项目的顺序。
+- [flexDirection](https://css-tricks.com/almanac/properties/f/flex-direction/) 属性控制弹性项目在容器中的排列方向。可取的值有 <em>row</em>、<em>row-reverse</em>、<em>column</em>（默认值）和 <em>column-reverse</em>。<em>row</em> 方向让弹性项目从左到右排列，<em>column</em> 则从上到下排列。<em>\*-reverse</em> 方向只是把弹性项目的顺序反过来。
 
-- [justifyContent](https://css-tricks.com/almanac/properties/j/justify-content/)属性控制柔性项目沿主轴（由<em>flexDirection</em>属性定义）的对齐。这个属性的可能值是<em>flex-start</em>（默认值），<em>flex-end</em>，<em>center</em>，<em>space-between</em>，<em>space-around</em>和<em>space-evenly</em>。
+- [justifyContent](https://css-tricks.com/almanac/properties/j/justify-content/) 属性控制弹性项目沿主轴（由 <em>flexDirection</em> 属性决定）的对齐方式。可取的值有 <em>flex-start</em>（默认值）、<em>flex-end</em>、<em>center</em>、<em>space-between</em>、<em>space-around</em> 和 <em>space-evenly</em>。
+- [alignItems](https://css-tricks.com/almanac/properties/a/align-items/) 属性和 <em>justifyContent</em> 作用相同，但针对的是另一根轴。可取的值有 <em>flex-start</em>、<em>flex-end</em>、<em>center</em>、<em>baseline</em> 和 <em>stretch</em>（默认值）。
 
-- [alignItems](https://css-tricks.com/almanac/properties/a/align-items/) 属性的作用与<em>justifyContent</em>相同，但用于相反的轴。这个属性的可能值是<em>flex-start</em>, <em>flex-end</em>, <em>center</em>, <em>baseline</em> 和 <em>stretch</em>（默认值）。
-
-让我们继续讨论柔性项目。如前所述，一个柔性容器可以包含一个或多个柔性项目。挠性项目有一些属性，控制它们在同一挠性容器中对其他挠性项目的行为。要使一个组件成为灵活项目，你所要做的就是把它设置为一个灵活容器的直接子项。
+接下来看弹性项目。前面说过，一个弹性容器可以包含一个或多个弹性项目。弹性项目有一些属性，控制它们相对于同一容器中其他弹性项目的行为。要让一个组件成为弹性项目，只需把它设为弹性容器的直接子元素：
 
 ```javascript
 import { View, Text, StyleSheet } from 'react-native';
@@ -449,21 +449,21 @@ const FlexboxExample = () => {
 };
 ```
 
-灵活性项目最常用的属性之一是[flexGrow](https://css-tricks.com/almanac/properties/f/flex-grow/) 属性。它接受一个无单位的值，该值定义了在必要的情况下，一个flex项目的增长能力。如果所有灵活项的<em>flexGrow</em>都是<em>1</em>，它们将均匀地分享所有可用空间。如果一个弹性项目的<em>flexGrow</em>为<em>0</em>，它将只使用其内容所需的空间，而将剩余的空间留给其他弹性项目。
+弹性项目最常用的属性之一是 [flexGrow](https://css-tricks.com/almanac/properties/f/flex-grow/) 属性。它接受一个无单位的值，定义弹性项目在需要时伸展的能力。如果所有弹性项目的 <em>flexGrow</em> 都是 <em>1</em>，它们会平分全部可用空间。如果某个弹性项目的 <em>flexGrow</em> 是 <em>0</em>，它只占内容所需的空间，剩下的留给其他弹性项目。
 
-这里有一个更加互动和具体的例子，说明如何使用flexbox来实现一个具有页眉、页身和页脚的简单卡片组件：[Flexbox例子](https://snack.expo.io/@kalleilv/3d045d)。
+这里可以看到如何用 Flexbox gap 简化布局：[Flexbox gap](https://reactnative.dev/blog/2023/01/12/version-071#simplifying-layouts-with-flexbox-gap)。
 
-接下来，请阅读[Flexbox完全指南](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)这篇文章，其中有全面的flexbox的视觉例子。在[Flexbox Playground](https://flexbox.tech/)中玩玩Flexbox属性也是一个好主意，看看不同的Flexbox属性是如何影响布局的。请记住，在React Native中，除了<i>camelCase</i>命名外，属性名称与CSS中的属性名称是一样的。然而，<i>属性值</i>，如<em>flex-start</em>和<em>space-between</em>是完全一样的。
+接下来，读一读文章 [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)，它有关于 flexbox 的详尽图解示例。在 [Flexbox Playground](https://flexbox.tech/) 中摆弄 flexbox 属性，看看不同属性怎样影响布局，也是个好主意。记住，在 React Native 中，除了使用<i>驼峰命名法</i>之外，属性名和 CSS 中的一样。而 <em>flex-start</em>、<em>space-between</em> 这样的<i>属性值</i>则完全相同。
 
-**NB:** React Native和CSS在flexbox方面有一些区别。最重要的区别是，在React Native中，<em>flexDirection</em>属性的默认值是<em>column</em>。同样值得注意的是，<em>flex</em>速记在React Native中不接受多个值。更多关于React Native's flexbox的实现可以在[文档](https://reactnative.dev/docs/flexbox)中阅读。
+**注意：** React Native 和 CSS 在 flexbox 方面有一些区别。最重要的区别是：在 React Native 中，<em>flexDirection</em> 属性的默认值是 <em>column</em>。还值得注意的是，React Native 中的 <em>flex</em> 简写不接受多个值。关于 React Native 的 flexbox 实现，可以在[文档](https://reactnative.dev/docs/flexbox)中进一步了解。
 
 <div class="tasks">
 
-### Exercises 10.4. - 10.5.
+### 练习 10.4-10.5
 
-#### Exercise 10.4: the app bar
+#### 练习 10.4：应用栏
 
-我们很快就会需要在我们的应用中的不同视图之间进行导航。这就是为什么我们需要一个[app bar](https://material.io/components/app-bars-top/)来显示标签，以便在不同的视图之间切换。在<i>components</i>文件夹中创建一个文件<i>AppBar.jsx</i>，内容如下。
+我们很快就需要在应用的不同视图之间导航。为此需要一个[应用栏](https://material.io/components/app-bars-top/)（app bar），显示用于切换视图的标签页。在 <i>components</i> 文件夹中创建文件 <i>AppBar.jsx</i>，内容如下：
 
 ```javascript
 import { View, StyleSheet } from 'react-native';
@@ -484,35 +484,35 @@ const AppBar = () => {
 export default AppBar;
 ```
 
-现在，<em>AppBar</em>组件将防止状态栏与内容重叠，你可以删除我们先前在<i>Main.jsx</i>文件中为<em>Main</em>组件添加的<em>marginTop</em>样式。<em>AppBar</em>组件目前应该包含一个文本为 "Repositories "的标签。通过使用[Pressable](https://reactnative.dev/docs/pressable)组件使标签可被按下，但你不需要以任何方式处理<em>onPress</em>事件。将<em>AppBar</em>组件添加到<em>Main</em>组件中，使其成为屏幕中最上面的组件。<em>AppBar</em>组件应该如下所示：
+现在 <em>AppBar</em> 组件能防止状态栏和内容重叠，所以可以删掉之前在 <i>Main.jsx</i> 文件中给 <em>Main</em> 组件添加的 <em>marginTop</em> 样式了。<em>AppBar</em> 组件目前应该包含一个文字为 <em>"Repositories"</em> 的标签。用 [Pressable](https://reactnative.dev/docs/pressable) 组件让这个标签可以按下，但不需要以任何方式处理 <em>onPress</em> 事件。把 <em>AppBar</em> 组件添加到 <em>Main</em> 组件中，使它成为屏幕上最靠上的组件。<em>AppBar</em> 组件应该是这个样子：
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/6.jpg)
+![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/6.jpg)
 
-图片中应用栏的背景颜色是<em>#24292e</em>，但你也可以使用任何其他颜色。把应用栏的背景颜色添加到主题配置中可能是一个好主意，这样在需要时就可以很容易地改变它。另一个好主意是将应用栏的标签分离成自己的组件，如<em>AppBarTab</em>，这样将来就很容易添加新的标签。
+图中应用栏的背景色是 <em>#24292e</em>，用别的颜色也行。把应用栏的背景色加到主题配置里可能是个好主意，方便需要时修改。另一个好主意是把应用栏的标签单独抽成一个组件，比如 <em>AppBarTab</em>，这样以后添加新标签就很容易。
 
-#### Exercise 10.5: polished reviewed repositories list
+#### 练习 10.5：美化已评价仓库列表
 
-当前版本的审查库列表看起来相当黯淡。修改<i>RepositoryItem</i>组件，使其同时显示版本库作者的头像。你可以通过使用[Image](https://reactnative.dev/docs/image)组件来实现这一点。大于或等于1000的数字，如星星和叉子的数量，应该以千位数显示，精度为小数点后一位，并加上 "k "的后缀。这意味着，例如8439的叉子数应该显示为 "8.4k"。此外，还要对该组件的整体外观进行修饰，使审查过的软件库列表如下所示：
+当前版本的已评价仓库列表看起来相当寒酸。修改 <i>RepositoryItem</i> 组件，让它还显示仓库作者的头像。可以用 [Image](https://reactnative.dev/docs/image) 组件实现。star 数、fork 数等计数大于或等于 1000 时，应该以千为单位显示，保留一位小数，后缀「k」。例如 fork 数 8439 应显示为「8.4k」。另外，把组件的整体外观打磨一下，让已评价仓库列表看起来像这样：
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/7.jpg)
+![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/7.jpg)
 
-在图片中，<em>Main</em>组件的背景颜色被设置为<em>#e1e4e8</em>而<em>RepositoryItem</em>组件的背景颜色被设置为<em>white</em>。语言标签的背景色是<em>#0366d6</em>，这是主题配置中<em>colors.primary</em>的变量值。记住要利用我们之前实现的<em>Text</em>组件。同样在需要的时候，把<em>RepositoryItem</em>组件拆成小的组件。
+图中 <em>Main</em> 组件的背景色设为 <em>#e1e4e8</em>，<em>RepositoryItem</em> 组件的背景色设为 <em>white</em>。语言标签的背景色是 <em>#0366d6</em>，即主题配置中 <em>colors.primary</em> 变量的值。记得利用前面实现的 <em>Text</em> 组件。需要时，把 <em>RepositoryItem</em> 组件拆成更小的组件。
 
 </div>
 
-### Routing
+### 路由
 
-当我们开始扩展我们的应用时，我们将需要一种方法在不同的视图之间转换，如存储库视图和签到视图。在[第7章节](https://fullstackopen.com/en/part7/react_router)中，我们熟悉了[React router](https://reactrouter.com/)库，并学会了如何使用它来实现Web应用中的路由。
+当应用开始扩展时，我们需要一种在不同视图（如仓库视图和登录视图）之间切换的方法。在[第 7 部分](https://fullstackopen.com/en/part7/react_router)中我们熟悉了 [React router](https://reactrouter.com/) 库，学会了用它在 Web 应用中实现路由。
 
-在React Native应用中的路由与Web应用中的路由有些不同。主要的区别是，我们不能用URL来引用页面，我们在浏览器的地址栏里输入URL，也不能用浏览器的[历史API](https://developer.mozilla.org/en-US/docs/Web/API/History_API)来回浏览用户的历史。然而，这只是我们所使用的路由器接口的问题。
+React Native 应用中的路由和 Web 应用中的路由有些不同。主要区别在于：我们没法用在浏览器地址栏里输入的 URL 来指代页面，也没法用浏览器的 [history API](https://developer.mozilla.org/en-US/docs/Web/API/History_API) 在用户的历史记录中前进后退。不过，这只是我们使用的路由器接口的问题。
 
-使用React Native，我们可以使用整个React路由器的核心，包括钩子和组件。与浏览器环境的唯一区别是，我们必须用React Native兼容的[NativeRouter](https://reactrouter.com/en/main/router-components/native-router)取代<em>BrowserRouter</em>，该库由[react-router-native](https://www.npmjs.com/package/react-router-native)提供。让我们从安装<i>react-router-native</i>库开始。
+在 React Native 中，可以使用 React router 的整个核心部分，包括 hook 和组件。和浏览器环境的唯一区别是，必须把 <em>BrowserRouter</em> 换成兼容 React Native 的 [NativeRouter](https://reactrouter.com/en/6.4.5/router-components/native-router)，它由 [react-router-native](https://www.npmjs.com/package/react-router-native) 库提供。先安装 <i>react-router-native</i> 库：
 
 ```shell
 npm install react-router-native
 ```
 
-接下来，打开<i>App.js</i>文件，将<em>NativeRouter</em>组件添加到<em>App</em>组件。
+接下来打开 <i>App.js</i> 文件，在 <em>App</em> 组件中添加 <em>NativeRouter</em> 组件：
 
 ```javascript
 import { StatusBar } from 'expo-status-bar';
@@ -536,7 +536,7 @@ const App = () => {
 export default App;
 ```
 
-一旦路由器就位，让我们在<i>Main.jsx</i>文件中的<me>Main</em>组件上添加我们的第一个路由。
+路由器就位后，在 <i>Main.jsx</i> 文件的 <me>Main</em> 组件中添加第一个路由：
 
 ```javascript
 import { StyleSheet, View } from 'react-native';
@@ -560,7 +560,7 @@ const Main = () => {
       <AppBar />
       // highlight-start
       <Routes>
-        <Route path="/" element={<RepositoryList />} exact />
+        <Route path="/" element={<RepositoryList />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       // highlight-end
@@ -571,33 +571,33 @@ const Main = () => {
 export default Main;
 ```
 
-就是这样!<em>Routes</em>里面的最后一个<em>Route</em>是用来捕捉与之前定义的路径不匹配的路径。在这种情况下，我们想导航到主视图。
+就这样！<em>Routes</em> 里最后一个 <em>Route</em> 用来捕获和之前定义的任何路径都不匹配的路径。在这里，我们希望导航到首页视图。
 
 <div class="tasks">
 
-### Exercises 10.6. - 10.7.
+### 练习 10.6-10.7
 
-#### Exercise 10.6: the sign in view
+#### 练习 10.6：登录视图
 
-我们将很快实现一个表单，用户可以用它来<i>登录</i>我们的应用。在此之前，我们必须实现一个可以从应用栏中访问的视图。在<i>components</i>目录下创建一个文件<i>SignIn.jsx</i>，内容如下。
+我们很快会实现一个表单，让用户<i>登录</i>应用。在那之前，必须先实现一个可以从应用栏进入的视图。在 <i>components</i> 目录中创建文件 <i>SignIn.jsx</i>，内容如下：
 
 ```javascript
 import Text from './Text';
 
 const SignIn = () => {
-  return <Text>The sign in view</Text>;
+  return <Text>The sign-in view</Text>;
 };
 
 export default SignIn;
 ```
 
-在<em>Main</em>组件中为这个<em>SignIn</em>组件设置一个路由。同时在应用栏中的 "存储库 "标签旁边添加一个带有 "登录 "文字的标签。用户应该能够通过按下标签在两个视图之间导航（提示：你可以使用React路由器's [Link](https://reactrouter.com/en/main/components/link-native) 组件）。
+在 <em>Main</em> 组件中为 <em>SignIn</em> 组件设置一个路由。另外，在应用栏的「Repositories」标签旁边添加一个文字为「Sign in」的标签。用户应该能通过按标签在两个视图之间导航（提示：可以使用 React router 的 [Link](https://reactrouter.com/6.4.5/components/link-native) 组件）。
 
-#### Exercise 10.7: scrollable app bar
+#### 练习 10.7：可滚动的应用栏
 
-由于我们要在应用栏中添加更多的标签，一旦标签不能适应屏幕，允许水平滚动是个好主意。[ScrollView](https://reactnative.dev/docs/scrollview)组件恰恰是完成这项工作的合适组件。
+应用栏里的标签越来越多，当标签在屏幕上放不下时，最好允许水平滚动。[ScrollView](https://reactnative.dev/docs/scrollview) 组件正适合干这个。
 
-用一个<em>ScrollView</em>组件来包裹<em>AppBar</em>组件的标签。
+把 <em>AppBar</em> 组件中的标签用 <em>ScrollView</em> 组件包起来：
 
 ```javascript
 const AppBar = () => {
@@ -609,23 +609,25 @@ const AppBar = () => {
 };
 ```
 
-设置[horizontal](https://reactnative.dev/docs/scrollview#horizontal)prop<em>true</em>将使<em>ScrollView</em>组件在内容无法适应屏幕时水平滚动。注意，你需要给<em>ScrollView</em>组件添加合适的样式属性，这样标签就会以<i>行</i>的形式放置在flex容器内。你可以通过添加标签来确保应用栏可以水平滚动，直到最后一个标签无法适应屏幕。只要记得在应用栏如期工作后删除多余的标签。
+把 [horizontal](https://reactnative.dev/docs/scrollview#horizontal) prop 设为 <em>true</em>，内容在屏幕上放不下时 <em>ScrollView</em> 组件就会水平滚动。注意，需要给 <em>ScrollView</em> 组件添加合适的样式属性，让标签在弹性容器里排成<i>一行</i>。可以不断添加标签直到最后一个放不下屏幕，以确认应用栏能水平滚动。记得在应用栏按预期工作后把多余的标签删掉。
 
 </div>
 
-### Form state management
+### 表单状态管理
 
-现在我们有一个签到视图的占位符，下一步是实现签到表格。在这之前，让我们从更广泛的角度来讨论表单。
+登录视图已经有了占位符，下一步是实现登录表单。在那之前，先从更宽的角度聊聊表单。
 
-表单的实现在很大程度上依赖于状态管理。使用React的<em>useState</em>钩子来进行状态管理可能会完成较小的表单的工作。然而，对于更复杂的表单，它将很快使状态管理变得相当乏味。幸运的是，在React生态系统中，有许多好的库可以缓解表单的状态管理问题。其中一个库是[Formik](https://jaredpalmer.com/formik/)。
+表单的实现很大程度上依赖状态管理。对于较小的表单，用 React 的 <em>useState</em> hook 管理状态也许就够了。但表单一复杂，状态管理很快就会变得相当繁琐。幸运的是，React 生态系统中有很多好库可以简化表单的状态管理，[Formik](https://formik.org/) 就是其中之一。
 
-Formik的主要概念是<i>context</i>和<i>field</i>。Formik's context由[Formik](https://jaredpalmer.com/formik/docs/api/formik)组件提供，它包含表单的状态。状态由表单字段的信息组成。这些信息包括例如每个字段的值和验证错误。状态的字段可以通过使用[useField](https://jaredpalmer.com/formik/docs/api/useField)钩子或[Field](https://jaredpalmer.com/formik/docs/api/field)组件的名称来引用。
+Formik 的主要概念是<i>上下文</i>（context）和<i>字段</i>（field）。不过，做一个简单表单提交最容易的办法是使用 useFormik()。它是一个自定义 React hook，直接返回 Formik 的全部状态和辅助函数。
 
-让我们通过创建一个计算[身体质量指数](https://en.wikipedia.org/wiki/Body_mass_index)的表单来看看它的实际效果。
+UseFormik() 的使用有一些限制。阅读下面的内容，熟悉 [useFormik()](https://formik.org/docs/api/useFormik)。
+
+我们做一个计算[身体质量指数](https://en.wikipedia.org/wiki/Body_mass_index)的表单，看看它是怎么工作的：
 
 ```javascript
 import { Text, TextInput, Pressable, View } from 'react-native';
-import { Formik, useField } from 'formik';
+import { useFormik } from 'formik';
 
 const initialValues = {
   mass: '',
@@ -637,22 +639,24 @@ const getBodyMassIndex = (mass, height) => {
 };
 
 const BodyMassIndexForm = ({ onSubmit }) => {
-  const [massField, massMeta, massHelpers] = useField('mass');
-  const [heightField, heightMeta, heightHelpers] = useField('height');
+  const formik = useFormik({
+    initialValues,
+    onSubmit,
+  });
 
   return (
     <View>
       <TextInput
         placeholder="Weight (kg)"
-        value={massField.value}
-        onChangeText={text => massHelpers.setValue(text)}
+        value={formik.values.mass}
+        onChangeText={formik.handleChange('mass')}
       />
       <TextInput
         placeholder="Height (m)"
-        value={heightField.value}
-        onChangeText={text => heightHelpers.setValue(text)}
+        value={formik.values.height}
+        onChangeText={formik.handleChange('height')}
       />
-      <Pressable onPress={onSubmit}>
+      <Pressable onPress={formik.handleSubmit}>
         <Text>Calculate</Text>
       </Pressable>
     </View>
@@ -669,105 +673,22 @@ const BodyMassIndexCalculator = () => {
     }
   };
 
-  return (
-    <Formik initialValues={initialValues} onSubmit={onSubmit}>
-      {({ handleSubmit }) => <BodyMassIndexForm onSubmit={handleSubmit} />}
-    </Formik>
-  );
-};
-```
-
-这个例子不是我们应用的一部分，所以你不需要把这个代码添加到应用中。然而，你可以在[Expo Snack](https://snack.expo.io/)中尝试一下这个例子。Expo Snack是一个React Native的在线编辑器，类似于[JSFiddle](https://jsfiddle.net/)和[CodePen](https://codepen.io/)。它是一个快速尝试代码的有用平台。你可以使用链接与他人分享Expo Snacks，或者将它们作为<i>Snack Player</i>嵌入到网站中。你可能在这个材料和React Native文档中撞见了Snack Player的例子。
-
-在这个例子中，我们在<em>BodyMassIndexCalculator</em>组件中定义了<em>Formik</em>上下文，并为它提供了初始值和一个提交回调。初始值是通过[initialValues](https://jaredpalmer.com/formik/docs/api/formik#initialvalues-values)prop提供的，是一个以字段名为键、以相应的初始值为值的对象。提交回调是通过[onSubmit](https://jaredpalmer.com/formik/docs/api/formik#onsubmit-values-values-formikbag-formikbag--void--promiseany)prop提供的，它在<em>handleSubmit</em>函数被调用时被调用，条件是没有任何验证错误。<em>Formik</em>组件的子女是一个函数，它被调用的[props](https://jaredpalmer.com/formik/docs/api/formik#formik-render-methods-and-props)包括与状态有关的信息和行动，如<em>handleSubmit</em>函数。
-
-<em>BodyMassIndexForm</em>组件包含上下文和文本输入之间的状态绑定。我们使用[useField](https://jaredpalmer.com/formik/docs/api/useField)钩子来获取一个字段的值并改变它。_useField_钩子有一个参数，是字段的名称，它返回一个有三个值的数组，<em>[field, meta, helpers]</em>。[字段对象](https://jaredpalmer.com/formik/docs/api/useField#fieldinputpropsvalue)包含字段的值，[元对象](https://jaredpalmer.com/formik/docs/api/useField#fieldmetapropsvalue)包含字段的元信息，如可能的错误信息，[帮助者对象](https://jaredpalmer.com/formik/docs/api/useField#fieldhelperprops)包含改变字段状态的不同操作，如<em>setValue</em>函数。请注意，使用<em>useField</em>钩子的组件必须在Formik's context_之内。这意味着该组件必须是<em>Formik</em>组件的一个子嗣。
-
-这里是我们之前例子的互动版本。[Formik例子](https://snack.expo.io/@kalleilv/formik-example)。
-
-在前面的例子中，使用<em>useField</em>钩子和<em>TextInput</em>组件会导致重复的代码。让我们把这些重复的代码提取到<em>FormikTextInput</em>组件中，并创建一个自定义的<em>TextInput</em>组件，使文本输入在视觉上更悦目。首先，让我们安装Formik。
-
-```shell
-npm install formik
-```
-
-接下来，在<i>components</i>目录下创建一个文件<i>TextInput.jsx</i>，内容如下。
-
-```javascript
-import { TextInput as NativeTextInput, StyleSheet } from 'react-native';
-
-const styles = StyleSheet.create({});
-
-const TextInput = ({ style, error, ...props }) => {
-  const textInputStyle = [style];
-
-  return <NativeTextInput style={textInputStyle} {...props} />;
+  return <BodyMassIndexForm onSubmit={onSubmit} />;
 };
 
-export default TextInput;
+export default BodyMassIndexCalculator;
+
 ```
 
-让我们进入<em>FormikTextInput</em>组件，将Formik的状态绑定添加到<em>TextInput</em>组件。在<i>components</i>目录下创建一个文件<i>FormikTextInput.jsx</i>，内容如下。
-
-```javascript
-import { StyleSheet } from 'react-native';
-import { useField } from 'formik';
-
-import TextInput from './TextInput';
-import Text from './Text';
-
-const styles = StyleSheet.create({
-  errorText: {
-    marginTop: 5,
-  },
-});
-
-const FormikTextInput = ({ name, ...props }) => {
-  const [field, meta, helpers] = useField(name);
-  const showError = meta.touched && meta.error;
-
-  return (
-    <>
-      <TextInput
-        onChangeText={value => helpers.setValue(value)}
-        onBlur={() => helpers.setTouched(true)}
-        value={field.value}
-        error={showError}
-        {...props}
-      />
-      {showError && <Text style={styles.errorText}>{meta.error}</Text>}
-    </>
-  );
-};
-
-export default FormikTextInput;
-```
-
-通过使用<em>FormikTextInput</em>组件，我们可以像这样重构前面例子中的<em>BodyMassIndexForm</em>组件。
-
-```javascript
-const BodyMassIndexForm = ({ onSubmit }) => {
-  return (
-    <View>
-      <FormikTextInput name="mass" placeholder="Weight (kg)" /> // highlight-line
-      <FormikTextInput name="height" placeholder="Height (m)" /> //highlight-line
-      <Pressable onPress={onSubmit}>
-        <Text>Calculate</Text>
-      </Pressable>
-    </View>
-  );
-};
-```
-
-我们可以看到，实现处理<em>TextInput</em>组件的Formik绑定的<em>TextInput</em>组件可以节省大量的代码。如果你的Formik表单使用了其他的输入组件，为它们实现类似的抽象也是一个好主意。
+这个例子不属于我们的应用，所以不需要把这段代码加到应用里。不过可以在 [Expo Snack](https://snack.expo.io/) 之类的地方试一试。Expo Snack 是一个 React Native 在线编辑器，类似 [JSFiddle](https://jsfiddle.net/) 和 [CodePen](https://codepen.io/)。它是快速试代码的好平台。可以用链接把 Expo Snack 分享给别人，或者作为 <i>Snack Player</i> 嵌入网站。你可能已经在本教材和 React Native 文档等地方碰到过 Snack Player。
 
 <div class="tasks">
 
-### Exercise 10.8.
+### 练习 10.8
 
-#### Exercise 10.8: the sign in form
+#### 练习 10.8：登录表单
 
-为我们之前在<i>SignIn.jsx</i>文件中添加的<em>SignIn</em>组件实现一个登录表单。签到表格应该包括两个文本字段，一个是用户名，一个是密码。还应该有一个提交表单的按钮。你不需要实现一个<em>onSubmit</em>回调函数，只要在表单提交时使用<em>console.log</em>记录表单的值就足够了。
+在之前添加到 <i>SignIn.jsx</i> 文件中的 <em>SignIn</em> 组件里实现一个登录表单。登录表单应该包含两个文本框，一个用于用户名，一个用于密码，还应该有一个提交表单的按钮。不需要实现 <em>onSubmit</em> 回调函数，提交表单时用 <em>console.log</em> 打印表单值就够了：
 
 ```javascript
 const onSubmit = (values) => {
@@ -775,25 +696,31 @@ const onSubmit = (values) => {
 };
 ```
 
-记得利用我们之前实现的<em>FormikTextInput</em>组件。你可以使用<em>TextInput</em>组件中的[secureTextEntry](https://reactnative.dev/docs/textinput#securetextentry)prop来掩盖密码输入。
+第一步是安装 Formik：
 
-签到表格看起来应该是这样的。
+```shell
+npm install formik
+```
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/19.jpg)
+可以用 <em>TextInput</em> 组件的 [secureTextEntry](https://reactnative.dev/docs/textinput#securetextentry) prop 遮挡密码输入。
+
+登录表单应该是这个样子：
+
+![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/19.jpg)
 
 </div>
 
-### Form validation
+### 表单校验
 
-Formik为表单验证提供了两种方法：一个验证函数或一个验证模式。一个验证函数是为<em>Formik</em>组件提供的一个函数，作为[validate](https://jaredpalmer.com/formik/docs/guides/validation#validate)prop的值。它接收表单的值作为一个参数，并返回一个包含可能的字段特定错误信息的对象。
+Formik 提供两种表单校验方式：校验函数或校验模式。校验函数是作为 [validate](https://formik.org/docs/guides/validation#validate) prop 的值传给 <em>Formik</em> 组件的函数。它接收表单的值作为参数，返回一个对象，其中包含可能有的各字段错误信息。
 
-第二种方法是验证模式，它作为[validationSchema](https://jaredpalmer.com/formik/docs/guides/validation#validationschema)prop的值提供给<em>Formik</em>组件。这个验证模式可以通过一个叫做[Yup](https://github.com/jquense/yup)的验证库来创建。让我们从安装Yup开始吧。
+第二种方式是校验模式（validation schema），作为 [validationSchema](https://formik.org/docs/guides/validation#validationschema) prop 的值传给 <em>Formik</em> 组件。校验模式可以用一个叫 [Yup](https://github.com/jquense/yup) 的校验库创建。先安装 Yup：
 
 ```shell
 npm install yup
 ```
 
-接下来，作为一个例子，让我们为我们之前实现的体重指数表格创建验证模式。我们要验证<i>mass</i>和<i>height</i>这两个字段是否存在，并且是数字。另外，<i>mass</i>的值应该大于或等于1，<i>height</i>的值应该大于或等于0.5。下面是我们定义模式的方式。
+接下来举个例子，给前面实现的身体质量指数表单创建一个校验模式。我们要校验 <em>mass</em> 和 <em>height</em> 字段都存在且是数值。另外，<em>mass</em> 的值应该大于或等于 1，<em>height</em> 的值应该大于或等于 0.5。模式定义如下：
 
 ```javascript
 import * as yup from 'yup'; // highlight-line
@@ -813,73 +740,88 @@ const validationSchema = yup.object().shape({
 });
 // highlight-end
 
+const BodyMassIndexForm = ({ onSubmit }) => {
+  const formik = useFormik({
+    initialValues,
+    // highlight-start
+    validationSchema,
+    // highlight-end
+    onSubmit,
+  });
+
+  return (
+    <View>
+      <TextInput
+        placeholder="Weight (kg)"
+        value={formik.values.mass}
+        onChangeText={formik.handleChange('mass')}
+        onBlur={formik.handleBlur('mass')}
+      />
+      {formik.touched.mass && formik.errors.mass && (
+        <Text style={{ color: 'red' }}>{formik.errors.mass}</Text>
+      )}
+      <TextInput
+        placeholder="Height (m)"
+        value={formik.values.height}
+        onChangeText={formik.handleChange('height')}
+        onBlur={formik.handleBlur('height')}
+      />
+      {formik.touched.height && formik.errors.height && (
+        <Text style={{ color: 'red' }}>{formik.errors.height}</Text>
+      )}
+      <Pressable onPress={formik.handleSubmit}>
+        <Text>Calculate</Text>
+      </Pressable>
+    </View>
+  );
+};
+
 const BodyMassIndexCalculator = () => {
   // ...
 
-  return (
-    <Formik
-      initialValues={initialValues}
-      onSubmit={onSubmit}
-      validationSchema={validationSchema} // highlight-line
-    >
-      {({ handleSubmit }) => <BodyMassIndexForm onSubmit={handleSubmit} />}
-    </Formik>
-  );
-};
 ```
 
-每次字段的值发生变化时，以及调用<em>handleSubmit</em>函数时，都会默认进行验证。如果验证失败，<em>Formik</em>组件的<em>onSubmit</em>prop所提供的函数不会被调用。
+注意，要显示校验错误，需要把下面这些 Text 组件放在表单返回的 View 里：
 
-我们之前实现的<em>FormikTextInput</em>组件会显示字段的错误信息，如果它存在并且字段被 "触摸"，意味着字段已经收到并失去焦点。
-
-```javascript
-const FormikTextInput = ({ name, ...props }) => {
-  const [field, meta, helpers] = useField(name);
-
-  // Check if the field is touched and the error message is present
-  const showError = meta.touched && meta.error;
-
-  return (
-    <>
-      <TextInput
-        onChangeText={(value) => helpers.setValue(value)}
-        onBlur={() => helpers.setTouched(true)}
-        value={field.value}
-        error={showError}
-        {...props}
-      />
-      {/* Show the error message if the value of showError variable is true  */}
-      {showError && <Text style={styles.errorText}>{meta.error}</Text>}
-    </>
-  );
-};
 ```
+ {formik.touched.mass && formik.errors.mass && (
+  <Text style={{ color: 'red' }}>{formik.errors.mass}</Text>
+ )}
+```
+
+```
+ {formik.touched.height && formik.errors.height && (
+  <Text style={{ color: 'red' }}>{formik.errors.height}</Text>
+ )}
+```
+
+默认情况下，每当字段值改变以及调用 <em>handleSubmit</em> 函数时都会执行校验。如果校验失败，传给 <em>Formik</em> 组件 <em>onSubmit</em> prop 的函数不会被调用。
 
 <div class="tasks">
 
-### Exercise 10.9.
+### 练习 10.9
 
-#### Exercise 10.9: validating the sign in form
+#### 练习 10.9：校验登录表单
 
-验证签到表单，使用户名和密码字段都是必填的。请注意，在前面的练习中实现的<em>onSubmit</em>回调，<i>不应该被调用</i>如果表单验证失败。
+校验登录表单，使用户名和密码字段都为必填。注意，如果表单校验失败，上一个练习中实现的 <em>onSubmit</em> 回调<i>不应该被调用</i>。
 
-当前实现的<em>FormikTextInput</em>组件应该在触及的字段有错误时显示错误信息。通过给它一个红色的颜色来强调这个错误信息。
+当前实现的 <em>TextInput</em> 组件，应该在已触碰过的字段有错误时显示错误信息。把这条错误信息设为红色，以示强调。
 
-在红色的错误信息之上，通过给它一个红色的边框颜色，给一个无效的字段一个错误的视觉指示。记住，如果一个字段有错误，<em>FormikTextInput</em>组件将<em>TextInput</em>组件的<em>error</em>prop设置为<em>true</em>。你可以使用<em>error</em>prop的值来给<em>TextInput</em>组件附加条件样式。
+除了红色错误信息外，还要给无效字段加上红色边框，在视觉上提示它出错了。
 
-下面是签到表单中的无效字段的大致情况。
+有一个无效字段时，登录表单大致应该是这个样子：
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/8.jpg)
+![应用预览](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/8.jpg)
 
-这个实现中使用的红色是<em>#d73a4a</em>。
+这个实现中使用的红色是 <em>#d73a4a</em>。
 
 </div>
 
-### Platform specific code
+### 平台专属代码
 
-React Native的一大好处是，我们不需要担心应用是否在Android或iOS设备上运行。然而，在某些情况下，我们可能需要执行<i>平台特定代码</i>。例如，这种情况可能是在不同的平台上使用一个组件的不同实现。
+React Native 的一大好处是，我们不需要操心应用运行在 Android 还是 iOS 设备上。但有些情况下可能需要执行<i>平台专属代码</i>，比如在不同平台上使用组件的不同实现。
 
-我们可以通过<em>Platform.OS</em>常量来访问用户的平台。
+通过 <em>Platform.OS</em> 常量可以得知用户的平台：
 
 ```javascript
 import { React } from 'react';
@@ -896,7 +838,7 @@ const WhatIsMyPlatform = () => {
 };
 ```
 
-<em>Platform.OS</em>常量的可能值是<em>android</em>和<em>ios</em>。另一个定义平台特定代码分支的有用方法是使用<em>Platform.select</em>方法。给定一个对象，其键值为<em>ios</em>、<em>android</em>、<em>native</em>和<em>default</em>之一，<em>Platform.select</em>方法返回最适合用户当前运行平台的值。我们可以用<em>Platform.select</em>方法重写前面例子中的<em>styles</em>变量，就像这样。
+<em>Platform.OS</em> 常量可能的取值是 <em>android</em> 和 <em>ios</em>。定义平台专属代码分支的另一个有用方法是 <em>Platform.select</em>。给它一个键为 <em>ios</em>、<em>android</em>、<em>native</em>、<em>default</em> 之一的对象，<em>Platform.select</em> 方法会返回最适合用户当前所在平台的值。前面例子中的 <em>styles</em> 变量可以用 <em>Platform.select</em> 方法改写成这样：
 
 ```javascript
 const styles = StyleSheet.create({
@@ -910,7 +852,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-我们甚至可以使用<em>Platform.select</em>方法来要求一个特定平台的组件。
+甚至可以用 <em>Platform.select</em> 方法 require 一个平台专属组件：
 
 ```javascript
 const MyComponent = Platform.select({
@@ -921,7 +863,7 @@ const MyComponent = Platform.select({
 <MyComponent />;
 ```
 
-然而，实现和导入平台特定组件（或任何其他代码）的更复杂的方法是使用<i>.ios.jsx</i>和<i>.android.jsx</i>文件扩展。请注意，<i>.jsx</i>扩展名也可以是捆绑器识别的任何扩展名，如<i>.js</i>。例如，我们可以有<i>Button.ios.jsx</i>和<i>Button.android.jsx</i>文件，我们可以像这样导入。
+不过，实现和导入平台专属组件（或任何其他代码）有一种更高明的方法：使用 <i>.ios.jsx</i> 和 <i>.android.jsx</i> 文件扩展名。注意，<i>.jsx</i> 部分也可以是打包工具认识的其他扩展名，例如 <i>.js</i>。比如可以有文件 <i>Button.ios.jsx</i> 和 <i>Button.android.jsx</i>，然后这样导入：
 
 ```javascript
 import Button from './Button';
@@ -931,15 +873,15 @@ const PlatformSpecificButton = () => {
 };
 ```
 
-现在，应用的Android捆绑包将拥有定义在<i>Button.android.jsx</i>中的组件，而iOS捆绑包则是定义在<i>Button.ios.jsx</i>文件中的。
+这样，应用的 Android bundle 中是 <i>Button.android.jsx</i> 定义的组件，而 iOS bundle 中是 <i>Button.ios.jsx</i> 文件定义的组件。
 
 <div class="tasks">
 
-### Exercise 10.10.
+### 练习 10.10
 
-#### Exercise 10.10: a platform specific font
+#### 练习 10.10：平台专属字体
 
-目前，在位于<i>theme.js</i>文件的主题配置中，我们应用的字体家族被设置为<i>System</i>。不使用<i>System</i>字体，而使用平台特定的[Sans-serif](https://en.wikipedia.org/wiki/Sans-serif)字体。在Android平台上使用<i>Roboto</i>字体，在iOS平台上使用<i>Arial</i>字体。默认字体可以是<i>System</i>。
+目前，应用的字体在 <i>theme.js</i> 文件的主题配置中设为 <i>System</i>。请不用 <i>System</i> 字体，改用平台专属的[无衬线](https://en.wikipedia.org/wiki/Sans-serif)字体。Android 平台使用 <i>Roboto</i> 字体，iOS 平台使用 <i>Arial</i> 字体。默认字体可以是 <i>System</i>。
 
-这是本节的最后一个练习。现在是时候把你的代码推送到GitHub，并把你所有完成的练习标记到[练习提交系统](https://fullstackopen.com/zh/new-platform/)。注意，本节的练习应该提交到练习提交系统中的第二章节。
+这是本节的最后一个练习。是时候把代码推送到 GitHub，并在[练习提交系统](https://studies.cs.helsinki.fi/stats/courses/fs-react-native-2020)中标记所有已完成的练习了。注意，本节的练习应该提交到练习提交系统中名为第 2 部分的章节。
 </div>

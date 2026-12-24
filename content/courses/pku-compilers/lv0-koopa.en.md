@@ -2,7 +2,7 @@
 
 # Lv0.2. Introduction to Koopa IR
 
-?> This section will give you a rough understanding of what Koopa IR is. In subsequent chapters, we will combine it with the practical content to introduce in detail the features of the corresponding parts of Koopa IR.
+> **Note:** This section will give you a rough understanding of what Koopa IR is. In subsequent chapters, we will combine it with the practical content to introduce in detail the features of the corresponding parts of Koopa IR.
 <br><br>
 For the specific definition of Koopa IR, please refer to [Koopa IR specification](https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa).
 
@@ -60,7 +60,7 @@ fun @main(): i32 {
 }
 ```
 
-?> **Warning:** The above code is only an example, **you do not need to understand its meaning for now.** In later chapters, we will gradually introduce the relevant content of Koopa IR.
+> **Warning:** The above code is only an example, **you do not need to understand its meaning for now.** In later chapters, we will gradually introduce the relevant content of Koopa IR.
 
 ## Experience Koopa IR Online
 

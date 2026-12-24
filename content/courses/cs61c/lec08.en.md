@@ -395,8 +395,6 @@ Bigger exponents mean bigger step sizes, and vice versa. This is actually the de
 >
 > $$1.666115 \times 2^{-23} \approx 1.986 \times 10^{-7}$$
 
-<!-- TODO: change image to translated example -->
-
 >
 > Explanation (for now) is by image (fig-float-ex3):
 >
@@ -419,8 +417,6 @@ Bigger exponents mean bigger step sizes, and vice versa. This is actually the de
 > | `1` | `1000 0011` | `011 1011 0100 0000 0000 0000` |
 >
 > 
-
-<!-- TODO: change image to translated example -->
 
 >
 > Explanation (for now) is by image (fig-float-ex4):
@@ -446,8 +442,6 @@ This exercise shows the limitations of accurate representation using the fixed-_
 > | `0` | `0111 1101` | `010 1010 1010 1010 1010 1010` |
 >
 > 
-
-<!-- TODO: change image to translated example -->
 
 >
 > Explanation (for now) is by image (fig-float-ex5):
@@ -824,7 +818,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **True.** Floating point:
 
 * Provides support for a wide range of values. (Both very small and very large)
@@ -833,10 +826,6 @@ Check your knowledge!
 used to represent a value. IEEE 754 allocates a majority of bits for the significand, allowing for
 the use of a combination of negative powers of two to represent fractions.
 
-
-
-<!--See: [Lecture 2 Slide 13](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_154#slide=id.g2af3b38b3e2_1_154)-->
-
 </details>
 
 **Official Practice (think for yourself first, then expand the solution to check)**
@@ -844,7 +833,6 @@ the use of a combination of negative powers of two to represent fractions.
 
 <details>
 <summary>Official Solution</summary>
-
 
 **False.** Floating Point can represent infinities as well as NaNs, so the total amount of representable
 numbers is lower than Two’s Complement, where every bit combination maps to a unique
@@ -858,9 +846,7 @@ integer value.
 <details>
 <summary>Official Solution</summary>
 
-
 **True.** The uneven spacing is due to the exponent representation of floating point numbers. There are a fixed number of bits in the significand. In IEEE $32$-bit storage there are $23 $ bits for the significand, which means the LSB represents $2^{−23}$ times 2 to the exponent. For example, if the exponent is zero (after allowing for the offset) the difference between two neighboring floats will be $2^{−23}$. If the exponent is $8 $, the difference between two neighboring floats will be $2^{−15}$ because the mantissa is multiplied by $2 ^{8}$. Limited precision makes binary floating-point numbers discontinuous; there are gaps between them.
-
 
 </details>
 

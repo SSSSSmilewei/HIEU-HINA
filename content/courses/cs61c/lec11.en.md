@@ -262,12 +262,6 @@ We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will ex
 |:--- |:---|
 | `j Label` | Unconditional jump |
 
-<!--
-
-| Instruction | Name/Description |
-|:--- |:---|
-| <pre># Choice B<br/>bne x13 x14 End<br/>add x10 x11 x12<br/>End:   # …</pre> | asdf | -->
-
 ## Loops
 
 ### Learning Outcomes

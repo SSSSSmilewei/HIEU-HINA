@@ -855,14 +855,7 @@ K&R：第 5-6 章
 <details>
 <summary>官方解答</summary>
 
-
 **错误。** 正确方式是 `char array[]`。
-
-
-
-
-
-<!--See: [Lecture 4 Slide 20](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32c0b5df322_0_692#slide=id.g32c0b5df322_0_692)-->
 
 </details>
 
@@ -873,14 +866,7 @@ K&R：第 5-6 章
 <details>
 <summary>官方解答</summary>
 
-
 **正确。** 如果你想传递对任何内容的引用，就应该使用指针。
-
-
-
-
-
-<!--See: [Lecture 4 Slide 5](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32af6a99fd0_0_10#slide=id.g32af6a99fd0_0_10)-->
 
 </details>
 
@@ -891,14 +877,7 @@ K&R：第 5-6 章
 <details>
 <summary>官方解答</summary>
 
-
 正如我们常说的，“一切都只是位。”指针只是一串位，被解释为一个内存地址。数组的作用类似于指向为该数组分配的内存中第一个元素的指针。然而，数组名不是变量；也就是说，`&arr` 是 `arr`，而 `&ptr` 不是 `ptr`，除非发生某种魔法（那是什么意思？）。
-
-
-
-
-
-<!--See: [Lecture 4 Slide 5](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32af6a99fd0_0_10#slide=id.g32af6a99fd0_0_10)-->
 
 </details>
 
@@ -909,13 +888,6 @@ K&R：第 5-6 章
 <details>
 <summary>官方解答</summary>
 
-
 它会将该变量的底层位当作指针，并尝试访问那里的数据。C 允许你几乎做任何你想做的事，不过如果你尝试访问“非法”内存地址，它会因课程后续将学习的原因而发生段错误。这就是为什么 C 不被认为是“内存安全”的：如果不小心，你可能会搬起石头砸自己的脚。如果你 free 一个之前已被 free 过的变量，或者一个不是由 malloc/calloc/realloc 分配的变量，就会发生糟糕的事情。该行为未定义并会终止执行，导致“invalid free”错误。
-
-
-
-
-
-<!--See: [Lecture 4 Slide 18](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32a3dfb97c2_1_32#slide=id.g32a3dfb97c2_1_32)-->
 
 </details>

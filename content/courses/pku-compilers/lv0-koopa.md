@@ -2,7 +2,7 @@
 
 # Lv0.2. Koopa IR 简介
 
-?> 本节将带你大致了解什么是 Koopa IR, 后续章节中将结合实践内容, 详细介绍 Koopa IR 对应部分的特性.
+> **提示：**本节将带你大致了解什么是 Koopa IR, 后续章节中将结合实践内容, 详细介绍 Koopa IR 对应部分的特性.
 <br><br>
 关于 Koopa IR 的具体定义, 请参考 [Koopa IR 规范](https://pku-minic.github.io/online-doc/#/misc-app-ref/koopa).
 
@@ -60,7 +60,7 @@ fun @main(): i32 {
 }
 ```
 
-?> **注意:** 上述代码只是一个示例, **你暂时不需要理解它的含义.** 在之后的章节中, 我们会逐步介绍 Koopa IR 的相关内容.
+> **注意:** 上述代码只是一个示例, **你暂时不需要理解它的含义.** 在之后的章节中, 我们会逐步介绍 Koopa IR 的相关内容.
 
 ## 在线体验 Koopa IR
 

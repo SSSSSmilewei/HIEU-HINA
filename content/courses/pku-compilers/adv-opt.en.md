@@ -68,13 +68,13 @@ So the reasoning is simple: any code that produces side effects is useful code, 
 * If the function called by the `call` instruction has side effects, then the `call` instruction also produces side effects. A function with side effects may have performed I/O operations, may have written data to the memory pointed to by a pointer (for example, written to an array parameter passed in), may have written a global variable, or may have called other functions with side effects.
 * If the `store` instruction writes a pointer parameter, a global variable, or some `alloc` used by a statement with side effects, then it also has side effects.
 
-?> The judgment about pointer-writing operations is actually much more complex than the above description. Of course, to avoid overly complex discussion, you can make the assumptions more conservative, for example, assume that all `call`/`store` have side effects. But this will obviously greatly reduce the effectiveness of DCE.
+> **Note:** The judgment about pointer-writing operations is actually much more complex than the above description. Of course, to avoid overly complex discussion, you can make the assumptions more conservative, for example, assume that all `call`/`store` have side effects. But this will obviously greatly reduce the effectiveness of DCE.
 <br><br>
 In some programming languages, a pointer/reference to a variable can be passed around everywhere and can be modified arbitrarily, causing these pointers/references to point to other variables. To analyze whether a pointer points to those variables that may cause side effects, you must perform some relatively complex analysis. We call this kind of analysis pointer analysis ([pointer analysis](https://en.wikipedia.org/wiki/Pointer_analysis)). This is another huge pitfall in the field of compilation/program analysis.
 
 Then, starting from these instructions that are already determined not to be deleted, you can traverse the other instructions they use and mark these instructions as “useful” as well. Then mark the other instructions related to these instructions in turn... until no new instructions can be marked. At this point, all the remaining instructions in the function can be deleted.
 
-?> If DCE is implemented alone, the optimization effect is still relatively limited; after all, we generally do not deliberately write code that the compiler can identify as dead code at a glance.
+> **Note:** If DCE is implemented alone, the optimization effect is still relatively limited; after all, we generally do not deliberately write code that the compiler can identify as dead code at a glance.
 <br><br>
 The value of DCE lies in cleaning up after other optimizations: in many cases, after certain optimizations run, some new dead code is generated. For example, if you implement constant propagation optimization, after propagation the original variables are replaced with constants, and all computation processes are evaluated—this part of the code becomes dead code. If DCE is run again after this, the entire IR will become much cleaner.
 

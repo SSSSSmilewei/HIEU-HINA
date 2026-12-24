@@ -277,7 +277,7 @@ The register holds the current value of $S$ while the next one is being formed. 
 fig-accumulator-timing shows the waveforms demonstrating the **rough** operation of the [accumulator circuit](#fig-accumulator-circuit-register), for a few iterations. Results are generated nicely one at time. In this example, the register is used to hold up the transfer of data from
 one place to another in the circuit.
 
-The output of the circuit is labeled $S_i$, and the output of the register is labeled $S_{i-1}$ to remind us that the register delays the signal for 1 cycle. So if the output of the circuit is holding the result of the i{sup}`th` iteration, then the register holds the result of the (i − 1){sup}`th` iteration.
+The output of the circuit is labeled $S_i$, and the output of the register is labeled $S_{i-1}$ to remind us that the register delays the signal for 1 cycle. So if the output of the circuit is holding the result of the i<sup>th</sup> iteration, then the register holds the result of the (i − 1)<sup>th</sup> iteration.
 
 ![Timing diagram with aligned waveforms for clock, input X, adder output S_i, and one-cycle-delayed register output S_i-1, showing one accumulation per period in this circuit.](https://notes.cs61c.org/content/sds-state/images/accumulator-timing.png)
 
@@ -314,7 +314,7 @@ At the same time, we seek to create high-bandwidth circuits, which produce many 
 
 > **Tip:** The maximum clock frequency is the inverse of the minimum clock period.
 >
-> $T$ is clock period (in seconds, or nanoseconds), and $f$ is clock frequency (in cycles/second, or s{sup}`-1`, or Hz, or GHz). 
+> $T$ is clock period (in seconds, or nanoseconds), and $f$ is clock frequency (in cycles/second, or s<sup>-1</sup>, or Hz, or GHz). 
 >
 > Relationship: $f = 1/T$.
 
@@ -570,23 +570,6 @@ $$
 $$
 
 Pipelining is a good transformation if you are evaluating on results/time, or **throughput**. If you are more interested in **latency** (or delay) for any one set of input values, then this transformation is less ideal.
-
-<!-- ## Visuals
-
-:::{figure} #fig-general-model-sds
-:width: 100%
-:alt: "Synchronous system sketch: combinational logic blocks interleaved with registers, optional feedback, and a clock distribution that connects only to register clock pins."
-
-General model for SDS. @fig-general-model-sds in [a previous section](#sec-signal-waveform-clock).
-:::
-
-:::{figure} images/general-model-sds-pipeline.png
-:label: fig-general-model-pipeline
-:width: 100%
-:alt: "Same SDS structure with extra pipeline registers slicing long combinational paths to raise clock frequency."
-
-Example diagram of pipelined general SDS model.
-::: -->
 
 ## Summary
 

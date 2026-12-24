@@ -131,8 +131,6 @@
 
 切换下面的标签页，以查看每种体系结构的示例。
 
-<!-- start grid -->
-
 **【SISD】**
 
 ![Flynn 分类法 SISD 示意图：左侧为数据池，顶部为指令池，二者均输入到中央的处理器单元框。](https://notes.cs61c.org/content/parallel-dlp/images/sisd.png)
@@ -186,8 +184,6 @@
 
 * 多核处理器（例如现代笔记本电脑）
 * 仓库级计算机（例如数据中心）
-
-<!-- end grid -->
 
 (#sec-spmd)=
 
@@ -322,7 +318,9 @@ fig-intel-evolution 展示了不同 Intel SIMD ISA 随时间的变化。
 
 ![使用三个分别标记为 A、B 和 C 的矩阵面板展示朴素 SIMD DGEMM 的示意图。A 的第 0 行和 B 的若干列被勾勒或加阴影，以显示在一步点积中哪些操作数会加载到宽 SIMD 寄存器中；元素 C[0,0] 被强调为累加器槽位。该图展示了将同一点积中的若干独立乘法打包到一个 SIMD 指令流中，然后再求和到 C 中。](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-naive.png)
 
-*“朴素”SIMD DGEMM 利用 SIMD 架构寄存器在单个点积_内部_并行化乘法。勾勒出的方框表示哪些值被加载到 256 位宽寄存器中。[^block-assumption] [^block-assumption]: 在 fig-dgemm-simd-naive 中，我们假设缓存具有 256 位块。这延续了我们[缓存分块讨论](#sec-cache-blocking)中的缓存假设。*
+*“朴素”SIMD DGEMM 利用 SIMD 架构寄存器在单个点积_内部_并行化乘法。勾勒出的方框表示哪些值被加载到 256 位宽寄存器中。[^block-assumption]*
+
+[^block-assumption]: 在 fig-dgemm-simd-naive 中，我们假设缓存具有 256 位块。这延续了我们[缓存分块讨论](#sec-cache-blocking)中的缓存假设。
 
 这种朴素 SIMD 实现比我们的朴素 DGEMM 表现更好，但比在 C 中使用 `register` 关键字指定窄寄存器更差：
 
@@ -366,8 +364,6 @@ simd,transpose: 0.275622 seconds
 > 🎥 官方讲座视频（YouTube）：《逐步讲解分块 SIMD `dgemm` 矩阵乘法的幻灯片，如本节所述。》<https://docs.google.com/presentation/d/e/2PACX-1vQmMcdwMl4VdgEpOtv6WFcddT58fZmS6APz_ZPHzDX4LasA6KPpDdgOZGdtShY4J4cdS3htIpi4wSZz/pubembed?start=false&loop=false>
 
 *SIMD `dgemm` 分块矩阵乘法。带轮廓的方框表示哪些值被加载到 256 位宽的寄存器中。使用菜单栏逐步浏览动画，或访问[原始 Google Slides](https://docs.google.com/presentation/d/1luqaX7cXBd158mvN9ZJDBcNa5O2MK4aWIZcrm1wsXeo/edit?usp=sharing)。*
-
-
 
 “分块（tiled）”缓存分块 SIMD 方法的性能略差于转置 SIMD 方法。
 
@@ -525,28 +521,6 @@ static inline avx256_t avx_mul_add(avx256_t A, avx256_t B, avx256_t C) {
   return _mm256_fmadd_pd(A, B, C);
 }
 ```
-
-<!-- 
-
-:::{figure} images/simd-col-major.png
-:label: fig-simd-col-major
-:width: 100%
-:alt: "On the left: cloud symbol encompassing a 4-element column vector times a single element. On the right, two column vectors multiplied together, the first identical to the original column vector, and the second is a new 4-element column vector set with four copies of the original single element. A right-pointing arrow connects the two sides and is labeled vec_setnum."
-
-SIMD Scalar `dgemm` Matrix Multiplication - result stored in column major order.
-:::
-
-:::{table} SIMD Pseudo Functions and their Descriptions
-:label: tab-simd-funcs
-
-| SIMD Pseudo Functions | Description |
-| :--- | :--- |
-| `vector vec_load(double *A);` | Loads four doubles at memory address A into a vector. | 
-| `void vec_store(double *dst, vector src);` | Stores `src` to `dst`. |
-| `vector vec_setnum(double num);` | Creates a vector where every element is equal to `num`. |
-| `vector vec_add(vector A, vector B);` | Returns the result of adding A and B element-wise. |
-
-::: -->
 
 ## Intel Intrinsics
 
@@ -814,8 +788,6 @@ tab-simd-intel 描述了一些更常见的操作。注意，我们这里使用 `
 * 尝试对未对齐地址使用 `_mm_load` 或 `_mm_store`
   * 如果必须这样做，请使用 `loadu` 或 `storeu`，或者尝试让你的地址对齐。
   * 对于 `malloc`s，`aligned_alloc`（来自 C `<stdlib.h>`，C11 或更高版本）会给你一个对齐的地址。
-
-<!-- * For local variables, you can set an attribute. -->
 
 * 忘记“尾部”情况
   * 如果你的数据不是长度为你 SIMD 寄存器大小（例如 4）的倍数的数组，你需要逐个处理数据集的最后几次迭代，而不是例如一次处理 4 个。

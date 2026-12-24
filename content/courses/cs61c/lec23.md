@@ -158,16 +158,6 @@ tab-laundry-compare 展示了我们洗衣基准任务上的性能指标：
 
 注（\*）：对于我们这个只有 4 位顾客的小任务，吞吐量是近似值。在这种情况下，4 批衣物在七个 30 分钟间隔内完成，即每个 30 分钟间隔约完成 0.57 批衣物。不过，如果我们有许多顾客，流水线就会完全“填满”，此时每 30 分钟恰好有 1 位顾客完成。我们在 tab-laundry-compare 中报告这一稳态。
 
-<!--
-:::{figure} images/ipc-timeline.png
-:label: fig-ipc-timeline
-:width: 100%
-:alt: "IPC-style timeline showing one completed customer per cycle after initial pipeline fill."
-
-IPC Timeline diagram showing one customer per "cycle" in laundry analogy.
-:::
--->
-
 ### RISC-V 处理器：顺序与流水线
 
 让我们把这个洗衣类比转回我们的 RISC-V 处理器。
@@ -501,7 +491,7 @@ $$\frac{\text{instructions}}{\text{program}}$$
 公式 eq-iron-law 的第一个组成部分是**程序基准测试**中的指令数量。程序基准测试由以下因素决定：
 
 * 任务规范。例如，执行图像压缩与尝试下围棋非常不同。
-* 算法及其运行时间，例如 O(N{sup}`2`) 或 O(N)[^big-o]。
+* 算法及其运行时间，例如 O(N<sup>2</sup>) 或 O(N)[^big-o]。
 * 编程语言。高级语言提供了任务的紧凑描述，但可能“膨胀”成非常多的汇编指令；用汇编编写代码可能更高效，但我们已经看到用汇编编写代码很繁琐。
 * 编译器，与编程语言紧密耦合。某些编译器（或编译器选项）会生成具有最少指令集的汇编代码，或生成具有最少潜在控制冒险或数据冒险的汇编代码。
 * 指令集架构（ISA）。大多数 RISC 架构比 CISC 型处理器需要更多的汇编级指令，不过孤立地看，这不能成为“固定”的预期。
@@ -588,9 +578,7 @@ $$
 <details>
 <summary>官方解答</summary>
 
-
 尽管执行的指令更多且时钟频率更低，**处理器 B 在此任务上更快**！处理器 B 明显更好的 CPI 帮助它克服了其他劣势。
-
 
 | 指标 | 处理器 A | 处理器 B |
 | :--- | :--- | :--- |
@@ -607,7 +595,6 @@ $$10^6 \times 2.5 \times 1/(2.5 \times 10^9) = 1 \times 10^{-3} = 1 \text{ms}$$
 处理器 B 的程序执行时间：
 $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0.75 \text{ms}$$
 
-
 </details>
 
 **官方练习（先自己想一想，再展开解答对照）**
@@ -620,7 +607,6 @@ $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0
 
 <details>
 <summary>官方解答</summary>
-
 
 1. 正确
 1. 正确
@@ -658,16 +644,6 @@ $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0
 
 超标量处理器每个时钟周期启动多条指令。在我们的[处理器性能铁律](#sec-iron-law)中，超标量处理器的平均 CPI < 1，因为 IPC > 1（每个时钟周期完成多条指令）。
 
-<!-- reprint of iron-law -->
-
-
-
-
-<!-- ```{math} :label: superscalar-law
-\frac{\text{time}}{\text{program}} = \frac{\text{instructions}}{\text{program}} * \frac{\text{cycles}}{\text{instructions}} * \frac{\text{time}}{\text{cycles}}
-
-``` -->
-
 ![ARM Cortex-A53 基准测试图，y 轴为 CPI，并在 CPI 等于 1 处标出水平参考线。](https://notes.cs61c.org/content/pipeline/images/arm-a53-benchmark.png)
 
 *ARM A53 基准测试（黄色水平线处 $\text{CPI}=1$）。*
@@ -698,43 +674,6 @@ $$
 $$
 
 观看视频以了解更多信息！
-
-<!--
-
-### Visuals
-
-:::{figure} images/processor-perf-trends.png
-:label: fig-processor-trends
-:width: 70%
-:alt: "Historical processor performance trend chart spanning decades with an overall growth curve over time."
-
-48 years of processor performance trends.
-:::
-
-:::{figure} images/inv-symbol.png
-:label: fig-inv-symbol
-:width: 35%
-:alt: "Logic symbol for an inverter gate with one input and one inverted output."
-
-Inverter (INV) symbol.
-:::
-
-:::{figure} images/inv-schematic.png
-:label: fig-inv-schematic
-:width: 35%
-:alt: "Transistor-level schematic of an inverter showing complementary pull-up and pull-down devices."
-
-Inverter (INV) schematic.
-:::
-
-:::{figure} images/clock-rate-power-trends.png
-:label: fig-power-trends
-:width: 70%
-:alt: "Clock-rate and power trend chart over time illustrating frequency growth and power limits."
-
-36 years of clock rate and power trends.
-:::
--->
 
 ## 总结
 

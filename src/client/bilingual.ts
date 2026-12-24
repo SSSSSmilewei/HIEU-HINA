@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { footnotes } from "./footnotes";
 
 export type ContentLang = "zh" | "en" | "both";
 
@@ -80,6 +81,16 @@ export function splitMdBlocks(md: string): MdBlock[] {
     const line = lines[i];
     if (!line.trim()) {
       i++;
+      continue;
+    }
+
+    // 0. HTML 注释：不显示，整段跳过（里面可能有空行，不能拆开）；视频标记（<!-- video: id -->）留给 markdown.ts 处理
+    if (/^ {0,3}<!--(?!\s*video:)/.test(line)) {
+      const end = lines.findIndex((l, x) => x >= i && l.includes("-->"));
+      if (end < 0) break;
+      const rest = lines[end].slice(lines[end].indexOf("-->") + 3);
+      if (rest.trim()) lines[end] = rest;
+      i = rest.trim() ? end : end + 1;
       continue;
     }
 
@@ -258,121 +269,204 @@ export type BilingualRow =
 
 const normCode = (s: string) => s.replace(/\r\n?/g, "\n").trim();
 
-/** 两个块是否几乎相同（例如代码、独立公式、纯分割线），对照时只展示一次不重复 */
-function isSharedBlock(a: MdBlock, b: MdBlock): boolean {
-  if (a.kind === "hr" && b.kind === "hr") return true;
-  if ((a.kind === "code" && b.kind === "code") || (a.kind === "math" && b.kind === "math")) {
-    return normCode(a.text) === normCode(b.text);
-  }
-  return false;
+/** 去掉围栏语言、注释、空白和引号差异后的代码骨架：只有注释被翻译过的两份代码骨架相同 */
+function codeSkeleton(s: string): string {
+  return s
+    .replace(/^ {0,3}(?:`{3,}|~{3,}).*$/gm, "")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|\s)(?:\/\/|#(?!include|define|if|endif|else|pragma)|;;|--\s).*$/gm, "$1")
+    .replace(/["'`“”‘’]/g, '"')
+    .replace(/\s+/g, "");
 }
 
-/** 将同一小节内的英文块和中文块按顺序对齐成「上英下中」 */
+/** 两个块是否几乎相同（例如代码、独立公式、纯分割线），对照时只展示一次不重复 */
+function isSharedBlock(a: MdBlock, b: MdBlock): boolean {
+  if (a.kind !== b.kind) return false;
+  if (a.kind === "hr") return true;
+  if (a.kind !== "code" && a.kind !== "math") return false;
+  if (normCode(a.text) === normCode(b.text)) return true;
+  if (a.kind === "math") return a.text.replace(/\s+/g, "") === b.text.replace(/\s+/g, "");
+  const sk = codeSkeleton(a.text);
+  return sk.length >= 8 && sk === codeSkeleton(b.text);
+}
+
+/** 对齐时用到的块特征，每块只算一次 */
+interface Feature {
+  block: MdBlock;
+  /** 折算长度：一个汉字约等于 2.2 个英文字符 */
+  size: number;
+  /** 译文里照样会出现的记号：行内代码、数字、拉丁词、链接地址 */
+  tokens: Set<string>;
+  image: boolean;
+}
+
+const CJK_RE = /[\u3400-\u9fff\uff00-\uffef]/g;
+
+function featureOf(block: MdBlock): Feature {
+  const text = block.text;
+  const prose = text.replace(/\]\([^)]*\)/g, "]").replace(/<[^>]+>/g, "");
+  const cjk = (prose.match(CJK_RE) ?? []).length;
+  const tokens = new Set<string>();
+  for (const m of text.matchAll(/https?:\/\/[^\s)>"]+|[A-Za-z_][\w.-]*|\d+(?:\.\d+)?/g)) {
+    const t = m[0].toLowerCase().replace(/[.\-/]+$/, "");
+    if (t.length >= 2 || /\d/.test(t)) tokens.add(t);
+  }
+  return { block, size: Math.max(1, prose.length - cjk + cjk * 2.2), tokens, image: /^\s*(?:!\[|<img\b|<figure\b)/.test(text) };
+}
+
+const isVerbatim = (b: MdBlock) => b.kind === "code" || b.kind === "math";
+
+/** 中文块里的记号有多少能在英文块里找到（0–1）；没有记号时返回 null */
+function tokenOverlap(en: Feature, zh: Feature): number | null {
+  if (!zh.tokens.size) return null;
+  let hit = 0;
+  for (const t of zh.tokens) if (en.tokens.has(t)) hit++;
+  return hit / zh.tokens.size;
+}
+
+/** 一对一配对的代价，越小越像互为译文 */
+function pairCost(en: Feature, zh: Feature): number {
+  const a = en.block;
+  const b = zh.block;
+  if (isSharedBlock(a, b)) return -2;
+  if (isVerbatim(a) !== isVerbatim(b)) return 8;
+  if (a.kind === "hr" || b.kind === "hr") return 8;
+  const overlap = tokenOverlap(en, zh);
+  if (isVerbatim(a)) {
+    if (a.kind !== b.kind) return 8;
+    return 2.5 - 3.5 * (overlap ?? 0);
+  }
+  let cost = 0.9 * Math.min(2.5, Math.abs(Math.log(en.size / zh.size)));
+  if (a.kind !== b.kind) cost += 1;
+  if (en.image !== zh.image) cost += 2.5;
+  // 记号越少越不可靠，按数量给权重
+  if (overlap !== null) cost += (0.5 - overlap) * Math.min(1, zh.tokens.size / 3) * 2;
+  return cost;
+}
+
+function mergeFeatures(list: Feature[]): Feature {
+  if (list.length === 1) return list[0];
+  const tokens = new Set<string>();
+  let size = 0;
+  for (const f of list) {
+    size += f.size;
+    for (const t of f.tokens) tokens.add(t);
+  }
+  return { block: list[0].block, size, tokens, image: list.every((f) => f.image) };
+}
+
+/** 单独成行（另一种语言没有对应段落）的代价；比硬配一段不相干的文字便宜，比并进相邻段落贵 */
+const SKIP_COST = 2.2;
+/** 多段并成一段的代价 */
+const MERGE_COST = 0.7;
+const MAX_MERGE = 3;
+
+/**
+ * 将同一小节内的英文块和中文块对齐成「上英下中」。
+ * 动态规划求总代价最小的顺序对齐：一对一、一对多、多对一（译文拆段或并段），
+ * 实在没有对应的块单独成行，不拖累后面的段落。
+ */
 function pairSection(enList: MdBlock[], zhList: MdBlock[]): BilingualRow[] {
-  const rows: BilingualRow[] = [];
-  if (!enList.length && !zhList.length) return rows;
-  if (!enList.length) {
-    for (const z of zhList) rows.push({ kind: "pair", en: "", zh: z.text });
-    return rows;
-  }
-  if (!zhList.length) {
-    for (const e of enList) rows.push({ kind: "pair", en: e.text, zh: "" });
-    return rows;
-  }
+  const m = enList.length;
+  const k = zhList.length;
+  if (!m) return zhList.map((z) => ({ kind: "pair", en: "", zh: z.text }));
+  if (!k) return enList.map((e) => ({ kind: "pair", en: e.text, zh: "" }));
 
-  // 先用相同的 code/math 块做锚点切分，保证代码块绝不漂移错位
-  const anchors: [number, number][] = [];
-  let zi = 0;
-  for (let ei = 0; ei < enList.length; ei++) {
-    const eb = enList[ei];
-    if (eb.kind !== "code" && eb.kind !== "math") continue;
-    for (let j = zi; j < zhList.length; j++) {
-      if (isSharedBlock(eb, zhList[j])) {
-        anchors.push([ei, j]);
-        zi = j + 1;
-        break;
-      }
-    }
-  }
-
-  const pairSpan = (es: MdBlock[], zs: MdBlock[]) => {
-    const m = es.length;
-    const k = zs.length;
-    if (m === 0 && k === 0) return;
-    if (m === 0) {
-      for (const z of zs) rows.push({ kind: "pair", en: "", zh: z.text });
-      return;
-    }
-    if (k === 0) {
-      for (const e of es) rows.push({ kind: "pair", en: e.text, zh: "" });
-      return;
-    }
-    if (m === k) {
-      for (let idx = 0; idx < m; idx++) {
-        if (isSharedBlock(es[idx], zs[idx])) rows.push({ kind: "shared", md: zs[idx].text });
-        else rows.push({ kind: "pair", en: es[idx].text, zh: zs[idx].text });
-      }
-      return;
-    }
-    // 块数略有差异时按比例逐段配对，保持上英下中且不把整篇拆成上下两半
-    const count = Math.min(m, k);
-    for (let g = 0; g < count; g++) {
-      const eStart = Math.floor((g * m) / count);
-      const eEnd = Math.floor(((g + 1) * m) / count);
-      const zStart = Math.floor((g * k) / count);
-      const zEnd = Math.floor(((g + 1) * k) / count);
-      const enMd = es
-        .slice(eStart, eEnd)
-        .map((b) => b.text)
-        .join("\n\n");
-      const zhMd = zs
-        .slice(zStart, zEnd)
-        .map((b) => b.text)
-        .join("\n\n");
-      rows.push({ kind: "pair", en: enMd, zh: zhMd });
+  const en = enList.map(featureOf);
+  const zh = zhList.map(featureOf);
+  const width = k + 1;
+  const best = new Float64Array((m + 1) * width).fill(Infinity);
+  const step = new Int32Array((m + 1) * width);
+  best[0] = 0;
+  const relax = (at: number, cost: number, de: number, dz: number) => {
+    if (cost < best[at] - 1e-9) {
+      best[at] = cost;
+      step[at] = de * 8 + dz;
     }
   };
-
-  let prevE = 0;
-  let prevZ = 0;
-  for (const [ae, az] of anchors) {
-    pairSpan(enList.slice(prevE, ae), zhList.slice(prevZ, az));
-    rows.push({ kind: "shared", md: zhList[az].text });
-    prevE = ae + 1;
-    prevZ = az + 1;
+  const mergeable = (list: MdBlock[], from: number, n: number) => {
+    for (let x = from; x < from + n; x++) if (isVerbatim(list[x]) || list[x].kind === "hr" || list[x].kind === "heading") return false;
+    return true;
+  };
+  for (let i = 0; i <= m; i++) {
+    for (let j = 0; j <= k; j++) {
+      const at = i * width + j;
+      const base = best[at];
+      if (base === Infinity) continue;
+      if (i < m && j < k) relax(at + width + 1, base + pairCost(en[i], zh[j]), 1, 1);
+      if (i < m) relax(at + width, base + SKIP_COST, 1, 0);
+      if (j < k) relax(at + 1, base + SKIP_COST, 0, 1);
+      if (i < m && j < k) {
+        for (let n = 2; n <= MAX_MERGE; n++) {
+          const extra = MERGE_COST * (n - 1);
+          if (i + n <= m && mergeable(enList, i, n) && mergeable(zhList, j, 1))
+            relax(at + n * width + 1, base + extra + pairCost(mergeFeatures(en.slice(i, i + n)), zh[j]), n, 1);
+          if (j + n <= k && mergeable(zhList, j, n) && mergeable(enList, i, 1))
+            relax(at + width + n, base + extra + pairCost(en[i], mergeFeatures(zh.slice(j, j + n))), 1, n);
+        }
+      }
+    }
   }
-  pairSpan(enList.slice(prevE), zhList.slice(prevZ));
-  return rows;
+
+  const rows: BilingualRow[] = [];
+  let i = m;
+  let j = k;
+  const join = (list: MdBlock[]) => list.map((b) => b.text).join("\n\n");
+  while (i > 0 || j > 0) {
+    const move = step[i * width + j];
+    const de = move >> 3;
+    const dz = move & 7;
+    const es = enList.slice(i - de, i);
+    const zs = zhList.slice(j - dz, j);
+    if (de === 1 && dz === 1 && isSharedBlock(es[0], zs[0])) rows.push({ kind: "shared", md: zs[0].text });
+    else rows.push({ kind: "pair", en: join(es), zh: join(zs) });
+    i -= de;
+    j -= dz;
+  }
+  return rows.reverse();
 }
 
 /**
- * 以标题为锚点（LCS 匹配同层级标题），将英文与中文 Markdown 对齐为「上英下中」逐段结构。
+ * 以标题为锚点，将英文与中文 Markdown 对齐为「上英下中」逐段结构。
+ * 标题只在同层级之间配对；两边标题数不同时，优先配记号（数字、英文词）相同的，再比小节长度。
  */
 export function alignBilingualBlocks(enBlocks: MdBlock[], zhBlocks: MdBlock[]): BilingualRow[] {
-  const enHeads: { idx: number; depth: number }[] = [];
-  const zhHeads: { idx: number; depth: number }[] = [];
-  enBlocks.forEach((b, idx) => {
-    if (b.kind === "heading") enHeads.push({ idx, depth: b.depth ?? 2 });
-  });
-  zhBlocks.forEach((b, idx) => {
-    if (b.kind === "heading") zhHeads.push({ idx, depth: b.depth ?? 2 });
-  });
+  const heads = (blocks: MdBlock[]) => {
+    const list: { idx: number; depth: number; f: Feature; size: number }[] = [];
+    blocks.forEach((b, idx) => {
+      if (b.kind === "heading") list.push({ idx, depth: b.depth ?? 2, f: featureOf(b), size: 0 });
+    });
+    list.forEach((h, n) => {
+      h.size = (list[n + 1]?.idx ?? blocks.length) - h.idx;
+    });
+    return list;
+  };
+  const enHeads = heads(enBlocks);
+  const zhHeads = heads(zhBlocks);
 
-  // 同层级标题做 LCS 对齐
   const m = enHeads.length;
   const k = zhHeads.length;
+  const gain = (i: number, j: number): number => {
+    const a = enHeads[i];
+    const b = zhHeads[j];
+    if (a.depth !== b.depth) return 0;
+    const overlap = tokenOverlap(a.f, b.f);
+    const sizes = Math.min(a.size, b.size) / Math.max(a.size, b.size);
+    return 1 + (overlap === null ? 0 : overlap - 0.5) + 0.3 * sizes;
+  };
   const dp: number[][] = Array.from({ length: m + 1 }, () => new Array(k + 1).fill(0));
   for (let i = m - 1; i >= 0; i--) {
     for (let j = k - 1; j >= 0; j--) {
-      if (enHeads[i].depth === zhHeads[j].depth) dp[i][j] = dp[i + 1][j + 1] + 1;
-      else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+      const g = gain(i, j);
+      dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1], g > 0 ? dp[i + 1][j + 1] + g : 0);
     }
   }
   const matched: [number, number][] = [];
   let i = 0;
   let j = 0;
   while (i < m && j < k) {
-    if (enHeads[i].depth === zhHeads[j].depth && dp[i][j] === dp[i + 1][j + 1] + 1) {
+    const g = gain(i, j);
+    if (g > 0 && dp[i][j] === dp[i + 1][j + 1] + g) {
       matched.push([enHeads[i].idx, zhHeads[j].idx]);
       i++;
       j++;
@@ -412,14 +506,26 @@ function stripHeadingAnchor(html: string): string {
  * 渲染中英双语对照 HTML：上一段落为英文原文，下一段落为中文译文。
  * `renderMd` 需已完成 DOMPurify 净化与数学公式渲染。
  */
+/** [文字][编号] 换成 [文字](网址)：定义在页尾，逐段渲染时会找不到 */
+function inlineRefs(md: string): string {
+  const defs = new Map<string, string>();
+  for (const m of md.matchAll(/^ {0,3}\[([^\]^]+)\]:[ \t]+<?(\S+?)>?(?:[ \t]+["'(].*["')])?[ \t]*$/gm)) defs.set(m[1].toLowerCase(), m[2]);
+  if (!defs.size) return md;
+  return md.replace(/(^ {0,3}(`{3,})[\s\S]*?^ {0,3}\2[^\n]*$)|(`+)[^`]*\3|\[([^[\]]+)\]\[([^\]]*)\]/gm, (m, _f, _x, _t, text?: string, key?: string) => {
+    const href = text === undefined ? undefined : defs.get((key || text).toLowerCase());
+    return href ? `[${text}](${href})` : m;
+  });
+}
+
 export function renderBilingualHtml(
   enMd: string,
   zhMd: string,
   renderMd: (md: string) => string,
   options?: { dropTitle?: boolean },
 ): string {
-  let enBlocks = splitMdBlocks(enMd);
-  let zhBlocks = splitMdBlocks(zhMd);
+  // 脚注和 [文字][编号] 链接都是整页才配得齐的写法，拆成一段一段渲染之前先处理
+  let enBlocks = splitMdBlocks(inlineRefs(footnotes(enMd)));
+  let zhBlocks = splitMdBlocks(inlineRefs(footnotes(zhMd)));
   if (options?.dropTitle) {
     enBlocks = stripLeadingH1(enBlocks);
     zhBlocks = stripLeadingH1(zhBlocks);

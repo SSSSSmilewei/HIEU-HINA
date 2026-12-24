@@ -22,7 +22,7 @@
 
 RISC-V 处理器硬件有**许多**这样的变体；本章我们将讨论其中一种处理器，不久还会讨论第二种。市场上还有许多其他 RISC-V 芯片设计[^sifive]。归根结底，_所有 RISC-V 处理器都必须正确执行 RISC-V 指令_。让我们看看这是如何做到的！
 
-[^sifive]：参见 [SiFive](https://www.sifive.com/boards/hifive-premier-p550) 了解一些额外的示例。
+[^sifive]: 参见 [SiFive](https://www.sifive.com/boards/hifive-premier-p550) 了解一些额外的示例。
 
 > **提示**：硬件描述本质上是并行的
 >
@@ -336,15 +336,6 @@ add ...
 
 基于上述分析，我们现在可以在处理器的关键元件之间连接导线。
 
-<!-- ::::{figure}
-:label: anim-datapath-add
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-add.pptx
-:width: 100%
-:title: "Slides tracing through the `add` Datapath."
-:::
-The `add` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 官方讲座视频（YouTube）：《追踪 `add` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTjoG1_5TXfFBOQnHyRBwkrcRobHXJH4WCXyt57uABZuIpE3eBShew6e1ma0qVJ3A/pubembed?start=false&loop=false>
 
 *`add` 数据通路。使用菜单栏逐步追踪动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1Md-1g2Cme3ScuGS4jPW23wFhUi8ysedu/edit?usp=sharing)。*
@@ -530,16 +521,6 @@ add ...
 ### 追踪 `addi` 数据通路
 
 让我们利用这些新知识来逐步梳理 `addi` 数据通路。
-
-<!-- ::::{figure}
-:label: anim-datapath-addi
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-addi.pptx
-:width: 100%
-:alt: "Addi datapath trace slide showing control choices and data flow from IMEM and RegFile through ALU to writeback."
-:title: "Slides walking through the `addi` Datapath."
-:::
-The `addi` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `addi` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTd4As46cq50NW45y6rUi3eNLajyd-yaaiO2hky-fUgX5G5i5vQCgvdo0hQ78c2Bg/pubembed?start=false&loop=false>
 

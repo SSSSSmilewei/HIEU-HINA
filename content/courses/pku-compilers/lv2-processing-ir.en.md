@@ -27,7 +27,7 @@ First, you need to include the header file of `libkoopa` in your code:
 #include "koopa.h"
 ```
 
-?> **Warning:** You **only need** to include this header file in your code, and you do not need to go to GitHub to find this header file, download it, and place it in the compiler's code directory.
+> **Warning:** You **only need** to include this header file in your code, and you do not need to go to GitHub to find this header file, download it, and place it in the compiler's code directory.
 <br><br>
 The Make/CMake templates we provide will automatically handle the inclusion of `koopa.h`, and you do not need to worry about any other details. The principle behind this is exactly the same as how your compiler can directly reference `stdio.h` without placing this file in the code directory. If you are interested in this, you can RTFSC the template code.
 

@@ -1,18 +1,17 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。注：官方中文翻译在本章第 87 行后中断，后文按原样保留官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-在本节中，我们将探讨使用关系型数据库的节点应用。在这一节中，我们将为第3-5节中熟悉的笔记应用建立一个使用关系数据库的节点后端。要完成这一部分，你需要对关系型数据库和SQL有合理的了解。有许多关于SQL数据库的在线课程，例如，[SQLbolt](https://sqlbolt.com/)和
+本节我们将探索使用关系型数据库（relational database）的 Node 应用。在本节中，我们会为第 3 到第 5 部分中熟悉的笔记应用，构建一个使用关系型数据库的 Node 后端。要完成本部分，你需要对关系型数据库和 SQL 有相当的了解。关于 SQL 数据库的在线课程很多，例如 [SQLbolt](https://sqlbolt.com/) 和
+[可汗学院的 Intro to SQL](https://www.khanacademy.org/computing/computer-programming/sql)。
 
-[可汗学院的SQL介绍](https://www.khanacademy.org/computing/computer-programming/sql)。
+本部分共有 24 个练习，需要全部完成才能完成课程。和前面各部分一样，练习通过[提交系统](https://studies.cs.helsinki.fi/stats/courses/fs-psql)提交，但与第 0 到第 7 部分不同，要提交到另一个「课程实例」。
 
-这一部分有24个练习，你需要完成每个练习才能完成课程。练习是通过[提交系统](https://fullstackopen.com/zh/new-platform/)提交的，就像前几部分一样，但与第0至7部分不同的是，提交到一个不同的 "课程实例"。
+### 文档数据库的优缺点
 
-### Advantages and disadvantages of document databases
+在课程前面的所有章节中，我们使用的都是 MongoDB 数据库。Mongo 是一种[文档数据库](https://en.wikipedia.org/wiki/Document-oriented_database)（document database），它最典型的特征之一是<i>无模式</i>（schemaless），也就是说，数据库对集合中存的是什么数据只有非常有限的认识。数据库的模式只存在于程序代码中，由代码按特定方式解释数据，例如认定某些字段是对另一个集合中对象的引用。
 
-我们在本课程的所有前几部分都使用了MongoDB数据库。Mongo是一个[文档数据库](https://en.wikipedia.org/wiki/Document-oriented_database)，它的一个最大特点是它是<i>无模式的</i>，也就是说，数据库对其集合中存储了什么样的数据只有非常有限的认识。数据库的模式只存在于程序代码中，它以一种特定的方式解释数据，例如，通过识别一些字段是对另一个集合中的对象的引用。
+在第 3 和第 4 部分的示例应用中，数据库存储笔记和用户。
 
-在第3和第4章节的应用实例中，数据库存储了笔记和用户。
-
-一个存储笔记的<i>笔记</i>集合如下所示：下面这样。
+存储笔记的 <i>notes</i> 集合看起来像下面这样：
 
 ```js
 [
@@ -33,7 +32,7 @@
 ]
 ```
 
-保存在<i>users</i>集合中的用户如下所示：下面这样。
+保存在 <i>users</i> 集合中的用户看起来像下面这样：
 
 ```js
 [
@@ -51,23 +50,23 @@
 ]
 ```
 
-MongoDB确实知道存储实体的字段类型，但是它没有关于用户记录id指的是哪个实体集合的信息。MongoDB也不关心存储在集合中的实体有哪些字段。因此，MongoDB完全让程序员来确保正确的信息被存储在数据库中。
+MongoDB 确实知道所存实体各字段的类型，但它并不知道用户记录里的 id 指向哪个实体集合。MongoDB 也不关心集合中存储的实体有哪些字段。因此，能否保证数据库里存的是正确的信息，MongoDB 完全交给程序员负责。
 
-没有模式既有优点也有缺点。其中一个优点是模式无关性带来的灵活性：由于模式不需要在数据库级别上定义，所以在某些情况下，应用开发可能会更快，更容易，在任何情况下，定义和修改模式所需的努力都会减少。没有模式的问题与易错性有关：一切都由程序员决定。数据库本身没有办法检查其中的数据是否是<i>诚实的</i>，即是否所有的强制字段都有值，参考类型字段是否引用了一般正确类型的现有实体，等等。
+没有模式既有优点也有缺点。优点之一是不依赖模式带来的灵活性：由于不需要在数据库层面定义模式，某些情况下应用开发可能更快、更容易，定义和修改模式所花的精力总归更少。没有模式的问题则与容易出错有关：一切都交给了程序员。数据库本身无法检查其中的数据是否<i>诚实</i>，例如所有必填字段是否都有值，引用类型的字段是否确实指向类型正确且存在的实体，等等。
 
-本节重点讨论的关系型数据库，则在很大程度上依赖于模式的存在，与非模式型数据库相比，模式型数据库的优势和劣势几乎相反。
+本部分的重点是关系型数据库，它们则非常依赖模式的存在。有模式数据库的优缺点与无模式数据库几乎正好相反。
 
-本课程的前几节之所以使用MongoDB，正是因为它的无模式特性，这使得对关系型数据库了解不多的人更容易使用该数据库。对于本课程的大部分用例，我个人会选择使用关系型数据库。
+课程前面的章节之所以使用 MongoDB，正是因为它无模式的特性，让对关系型数据库了解不多的人更容易上手。就本课程的大多数使用场景而言，我个人会选择关系型数据库。
 
-### Application database
+### 应用的数据库
 
-对于我们的应用，我们需要一个关系型数据库。有很多选择，但我们将使用目前最流行的开源解决方案[PostgreSQL](https://www.postgresql.org/）。如果你愿意的话，你可以在你的机器上安装Postgres（该数据库通常被称为)。一个更简单的选择是将Postgres作为云服务，例如[ElephantSQL](https://www.elephantsql.com/)。你也可以利用课程[第12部分](https://fullstackopen.com/en/part12)中的课程，使用Docker在本地使用Postgres。
+我们的应用需要一个关系型数据库。选择很多，我们使用目前最流行的开源方案 [PostgreSQL](https://www.postgresql.org/)。如果愿意，可以在自己的机器上安装 Postgres（人们常这样称呼这个数据库）。更简单的办法是把 Postgres 当作云服务使用，例如 [ElephantSQL](https://www.elephantsql.com/)。你也可以运用课程[第 12 部分](https://fullstackopen.com/en/part12)学到的知识，用 Docker 在本地使用 Postgres。
 
-然而，我们将利用在Heroku云服务平台上为应用创建Postgres数据库的优势，这一点在第3和第4章节中已经很熟悉。
+不过，我们将利用这一点：可以在第 3 和第 4 部分已经熟悉的 Heroku 云服务平台上，为应用创建一个 Postgres 数据库。
 
-在本节的理论材料中，我们将从第3和第4节中建立的笔记存储应用的后端建立一个支持Postgres的版本。
+在本节的理论教材中，我们会为第 3 和第 4 部分构建的笔记存储应用后端做一个支持 Postgres 的版本。
 
-现在让我们在Heroku应用中创建一个合适的目录，在其中添加一个数据库，并使用_heroku config_命令来获得<i>连接字符串</i>，这是连接数据库所需要的。
+现在在 Heroku 应用里创建一个合适的目录，给它添加一个数据库，并用 _heroku config_ 命令获取连接数据库所需的<i>连接字符串</i>（connect string）：
 
 ```bash
 heroku create
@@ -76,18 +75,18 @@ heroku create
 heroku addons:create heroku-postgresql:hobby-dev -a <app-name>
 heroku config -a <app-name>
 === cryptic-everglades-76708 Config Vars
-DATABASE_URL: postgres://<username>:thepasswordishere@<host-of-postgres-addon>:5432/<db-name>
+DATABASE_URL: postgres://<username>:<password>@<host-of-postgres-addon>:5432/<db-name>
 ```
 
-特别是在使用关系型数据库时，直接访问数据库也是非常必要的。有很多方法可以做到这一点，有几个不同的图形用户界面，如[pgAdmin](https://www.pgadmin.org/)。然而，我们将使用Postgres [psql](https://www.postgresql.org/docs/current/app-psql.html)命令行工具。
+使用关系型数据库时，直接访问数据库尤其重要。做法有很多，有多种图形用户界面可选，例如 [pgAdmin](https://www.pgadmin.org/)。不过我们使用 Postgres 的 [psql](https://www.postgresql.org/docs/current/app-psql.html) 命令行工具。
 
-通过在Heroku服务器上运行_psql_命令可以访问数据库，如下所示（注意，命令参数取决于Heroku数据库的连接网址）。
+可以像下面这样在 Heroku 服务器上运行 _psql_ 命令来访问数据库（注意，命令参数取决于 Heroku 数据库的连接 url）：
 
 ```bash
 heroku run psql -h <host-of-postgres-addon> -p 5432 -U <username> <dbname> -a <app-name>
 ```
 
-输入密码后，让我们试试主要的psql命令_d_，它告诉你数据库的内容。
+输入密码后，我们试一下 psql 最主要的命令 _\d_，它显示数据库的内容：
 
 ```bash
 Password for user <username>:
@@ -95,13 +94,13 @@ psql (13.4 (Ubuntu 13.4-1.pgdg20.04+1))
 SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
 Type "help" for help.
 
-postgres=# \d
+username=> \d
 Did not find any relations.
 ```
 
-正如你可能猜到的，目前数据库中没有任何东西。
+你大概已经猜到，数据库里目前什么也没有。
 
-让我们为笔记创建一个表。
+我们为笔记创建一张表：
 
 ```sql
 CREATE TABLE notes (
@@ -112,12 +111,12 @@ CREATE TABLE notes (
 );
 ```
 
-几点：列<i>id</i>被定义为<i>主键</i>，这意味着该列的值对于表中的每一行都必须是唯一的，并且该值不能为空。这个列的类型被定义为[SERIAL](https://www.postgresql.org/docs/9.1/datatype-numeric.html#DATATYPE-SERIAL)，这不是实际的类型，而是一个整数列的缩写，Postgres在创建行的时候会自动分配一个唯一的、增加的值。类型为text的名为<i>content</i>的列是这样定义的，它必须被分配一个值。
+说明几点：列 <i>id</i> 被定义为<i>主键</i>（primary key），意思是这一列的值在表中每一行都必须唯一，且不能为空。这一列的类型定义为 [SERIAL](https://www.postgresql.org/docs/9.1/datatype-numeric.html#DATATYPE-SERIAL)，它并不是实际的类型，而是一种缩写，表示一个整数列，创建行时 Postgres 会自动给它分配唯一且递增的值。名为 <i>content</i> 的列类型是 text，定义为必须赋值。
 
-让我们从控制台看一下这个情况。首先，_d_命令，它告诉我们数据库中有哪些表。
+我们从控制台看看现在的情况。首先是 _\d_ 命令，它告诉我们数据库中有哪些表：
 
 ```sql
-postgres=# \d
+username=> \d
                  List of relations
  Schema | Name | Type | Owner
 --------+--------------+----------+----------------
@@ -126,12 +125,12 @@ postgres=# \d
 (2 rows)
 ```
 
-In addition to the <i>notes</i> table, Postgres created a subtable called <i>notes\_id\_seq</i>, which keeps track of what value is assigned to the <i>id</i> column when creating the next note.
+除了 <i>notes</i> 表之外，Postgres 还创建了一个名为 <i>notes\_id\_seq</i> 的子表，它记录着创建下一条笔记时应给 <i>id</i> 列分配什么值。
 
-With the command _\d notes_, we can see how the <i>notes</i> table is defined:
+用命令 _\d notes_ 可以看到 <i>notes</i> 表是如何定义的：
 
 ```sql
-postgres=# \d notes;
+username=> \d notes;
                                      Table "public.notes"
   Column | Type | Collation | Nullable | Default
 -----------+------------------------+-----------+----------+-----------------------------------
@@ -143,19 +142,19 @@ Indexes:
     "notes_pkey" PRIMARY KEY, btree (id)
 ```
 
-因此列<i>id</i>有一个默认值，它是通过调用Postgres的内部函数<i>nextval</i>获得的。
+可见，列 <i>id</i> 有一个默认值，它通过调用 Postgres 的内部函数 <i>nextval</i> 获得。
 
-让我们在表中添加一些内容。
+我们给表添加一些内容：
 
 ```sql
 insert into notes (content, important) values ('Relational databases rule the world', true);
 insert into notes (content, important) values ('MongoDB is webscale', false);
 ```
 
-让我们看看创建的内容是什么样子的。
+看看创建出来的内容是什么样的：
 
 ```sql
-postgres=# select * from notes;
+username=> select * from notes;
  id | content | important | date
 ----+-------------------------------------+-----------+------
   1 | relational databases rule the world | t |
@@ -163,43 +162,43 @@ postgres=# select * from notes;
 (2 rows)
 ```
 
-If we try to store data in the database that is not according to the schema, it will not succeed. The value of a mandatory column cannot be missing:
+如果试图向数据库存入不符合模式的数据，操作不会成功。必填列的值不能缺失：
 
 ```sql
-postgres=# insert into notes (important) values (true);
+username=> insert into notes (important) values (true);
 ERROR: null value in column "content" of relation "notes" violates not-null constraint
 DETAIL: Failing row contains (9, null, t, null).
 ```
 
-The column value cannot be of the wrong type:
+列的值不能是错误的类型：
 
 ```sql
-postgres=# insert into notes (content, important) values ('only valid data can be saved', 1);
+username=> insert into notes (content, important) values ('only valid data can be saved', 1);
 ERROR: column "important" is of type boolean but expression is of type integer
 LINE 1: ...tent, important) values ('only valid data can be saved', 1); ^
 ```
 
-Columns that don't exist in the schema are not accepted either:
+模式中不存在的列也不会被接受：
 
 ```sql
-postgres=# insert into notes (content, important, value) values ('only valid data can be saved', true, 10);
+username=> insert into notes (content, important, value) values ('only valid data can be saved', true, 10);
 ERROR: column "value" of relation "notes" does not exist
 LINE 1: insert into notes (content, important, value) values ('only ...
 ```
 
-Next it's time to move on to accessing the database from the application.
+接下来该从应用中访问数据库了。
 
-### Node application using a relational database
+### 使用关系型数据库的 Node 应用
 
-Let's start the application as usual with the <i>npm init</i> and install <i>nodemon</i> as a development dependency and also the following runtime dependencies:
+像往常一样用 <i>npm init</i> 启动应用项目，把 <i>nodemon</i> 安装为开发依赖，再安装以下运行时依赖：
 
 ```bash
 npm install express dotenv pg sequelize
 ```
 
-Of these, the latter [sequelize](https://sequelize.org/master/) is the library through which we use Postgres. Sequelize is a so-called [Object relational mapping](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) (ORM) library that allows you to store JavaScript objects in a relational database without using the SQL language itself, similar to Mongoose that we used with MongoDB.
+其中后者 [sequelize](https://sequelize.org/master/) 是我们用来操作 Postgres 的库。Sequelize 是一个所谓的[对象关系映射](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping)（Object relational mapping，ORM）库，它让你不必直接使用 SQL 语言就能把 JavaScript 对象存进关系型数据库，类似我们与 MongoDB 搭配使用的 Mongoose。
 
-Let's test that we can connect successfully. Create the file <i>index.js</i> and add the following content:
+测试一下能否成功连接。创建文件 <i>index.js</i>，添加以下内容：
 
 ```js
 require('dotenv').config()
@@ -227,14 +226,14 @@ const main = async () => {
 main()
 ```
 
-The database <i>connect string</i>, which is revealed by the _heroku config_ command should be stored in a <i>.env</i> file, the contents should be something like the following:
+_heroku config_ 命令显示的数据库<i>连接字符串</i>应存放在 <i>.env</i> 文件中，内容类似下面这样：
 
 ```bash
 $ cat .env
-DATABASE_URL=postgres://<username>:thepasswordishere@ec2-54-83-137-206.compute-1.amazonaws.com:5432/<databasename>
+DATABASE_URL=postgres://<username>:<password>@ec2-54-83-137-206.compute-1.amazonaws.com:5432/<databasename>
 ```
 
-Let's test for a successful connection:
+测试一下连接是否成功：
 
 ```bash
 $ node index.js
@@ -242,7 +241,7 @@ Executing (default): SELECT 1+1 AS result
 Connection has been established successfully.
 ```
 
-If and when the connection works, we can then run the first query. Let's modify the program as follows:
+连接成功后，就可以运行第一个查询了。我们把程序修改如下：
 
 ```js
 require('dotenv').config()
@@ -273,7 +272,7 @@ const main = async () => {
 main()
 ```
 
-Executing the application should print as follows:
+执行应用应该打印出如下内容：
 
 ```js
 Executing (default): SELECT * FROM notes
@@ -293,9 +292,9 @@ Executing (default): SELECT * FROM notes
 ]
 ```
 
-Even though Sequelize is an ORM library, which means there is little need to write SQL yourself when using it, we just used [direct SQL](https://sequelize.org/master/manual/raw-queries.html) with the sequelize method [query](https://sequelize.org/master/class/lib/sequelize.js~Sequelize.html#instance-method-query).
+尽管 Sequelize 是一个 ORM 库，使用它时基本不需要自己写 SQL，我们刚才还是通过 sequelize 的 [query](https://sequelize.org/master/class/lib/sequelize.js~Sequelize.html#instance-method-query) 方法使用了[直接 SQL](https://sequelize.org/master/manual/raw-queries.html)。
 
-Since everything seems to be working, let's change the application into a web application.
+既然一切看起来都正常，我们把应用改成一个 Web 应用。
 
 ```js
 require('dotenv').config()
@@ -325,11 +324,11 @@ app.listen(PORT, () => {
 // highlight-end
 ```
 
-The application seems to be working. However, let's now switch to using Sequelize instead of SQL as it is intended to be used.
+应用看起来可以工作了。不过，现在我们改为按照 Sequelize 本来的用法来使用它，而不是写 SQL。
 
-### Model
+### 模型
 
-When using Sequelize, each table in the database is represented by a [model](https://sequelize.org/master/manual/model-basics.html), which is effectively it's own JavaScript class. Let's now define the model <i>Note</i> corresponding to the table <i>notes</i> for the application by changing the code to the following format:
+使用 Sequelize 时，数据库中的每张表由一个[模型](https://sequelize.org/master/manual/model-basics.html)（model）表示，模型实际上就是一个独立的 JavaScript 类。现在我们把代码改成下面的样子，为应用定义与 <i>notes</i> 表对应的模型 <i>Note</i>：
 
 ```js
 require('dotenv').config()
@@ -384,11 +383,11 @@ app.listen(PORT, () => {
 })
 ```
 
-A few comments on the code. There is nothing very surprising about the <i>Note</i> definition of the model, each column has a type defined, as well as other properties if necessary, such as whether it is the main key of the table. The second parameter in the model definition contains the <i>sequelize</i> attribute as well as other configuration information. We also defined that the table does not have frequently used timestamp columns (created\_at and updated\_at).
+对这段代码做几点说明。<i>Note</i> 模型的定义没有什么特别出人意料的地方：每一列都定义了类型，必要时还定义了其他属性，例如它是否是表的主键。模型定义的第二个参数包含 <i>sequelize</i> 属性以及其他配置信息。我们还定义了这张表没有常用的时间戳列（created\_at 和 updated\_at）。
 
-We also defined <i>underscored: true</i>, which means that table names are derived from model names as plural [snake case](https://en.wikipedia.org/wiki/Snake_case) versions. Practically this means that, if the name of the model, as in our case is "Note", then the name of the corresponding table is the plural of the name written in a small initial letter, i.e. <i>notes</i>. If, on the other hand, the name of the model would be "two-part", e.g. <i>StudyGroup</i>, then the name of the table would be <i>study_groups</i>. Instead of automatically inferring table names, Sequelize also allows explicitly defining table names.
+我们还定义了 <i>underscored: true</i>，意思是表名由模型名推导而来，采用复数的[蛇形命名](https://en.wikipedia.org/wiki/Snake_case)（snake case）形式。实际上这意味着：如果模型名像我们这里一样是「Note」，对应的表名就是它首字母小写后的复数形式，即 <i>notes</i>。而如果模型名是「两部分」的，例如 <i>StudyGroup</i>，表名就是 <i>study_groups</i>。除了让 Sequelize 自动推断表名，也可以显式定义表名。
 
-The same naming policy applies to columns as well. If we had defined that a note is associated with <i>creationYear</i>, i.e. information about the year it was created, we would define it in the model as follows:
+同样的命名策略也适用于列。如果我们定义笔记带有 <i>creationYear</i>，即创建年份的信息，就在模型中这样定义：
 
 ```js
 Note.init({
@@ -399,11 +398,11 @@ Note.init({
 })
 ```
 
-The name of the corresponding column in the database would be <i>creation_year</i>. In code, reference to the column is always in the same format as in the model, i.e. in "camel case" format.
+数据库中对应列的名称会是 <i>creation_year</i>。在代码中引用该列时，始终使用与模型中相同的格式，即「驼峰命名」（camel case）。
 
-We have also defined <i>modelName: 'note'</i>, the default "model name" would be capitalized <i>Note</i>. However we want to have a lowercase initial, it will make a few things a bit more convenient going forward.
+我们还定义了 <i>modelName: 'note'</i>，默认的「模型名」是首字母大写的 <i>Note</i>。不过我们希望首字母小写，这会让后面的一些事情方便一点。
 
-The database operation is easy to do using the [query interface](https://sequelize.org/master/manual/model-querying-basics.html) provided by models, the method [findAll](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-findAll) works exactly as it is assumed by it's name to work:
+借助模型提供的[查询接口](https://sequelize.org/master/manual/model-querying-basics.html)，数据库操作很容易完成。[findAll](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-findAll) 方法的行为正如它的名字所暗示的那样：
 
 ```js
 app.get('/api/notes', async (req, res) => {
@@ -412,13 +411,13 @@ app.get('/api/notes', async (req, res) => {
 })
 ```
 
-The console tells you that the method call <i>Note.findAll()</i> causes the following query:
+控制台显示，方法调用 <i>Note.findAll()</i> 产生了下面的查询：
 
 ```js
 Executing (default): SELECT "id", "content", "important", "date" FROM "notes" AS "note";
 ```
 
-Next, let's implement an endpoint for creating new notes:
+接下来实现一个创建新笔记的接口地址：
 
 ```js
 app.use(express.json())
@@ -432,16 +431,16 @@ app.post('/api/notes', async (req, res) => {
 })
 ```
 
-Creating a new note is done by calling the model's <i>Note</i> method [create](https://sequelize.org/master/manual/model-querying-basics.html#simple-insert-queries) and passing as a parameter an object that defines the values of the columns.
+创建新笔记的方法是调用模型 <i>Note</i> 的 [create](https://sequelize.org/master/manual/model-querying-basics.html#simple-insert-queries) 方法，并传入一个定义各列值的对象作为参数。
 
-Instead of the <i>create</i> method, it [is also possible](https://sequelize.org/master/manual/model-instances.html#creating-an-instance) to save to a database using the [build](https://sequelize.org/api/v6/class/src/model.js~model#static-method-build) method first to create a Model-object from the desired data, and then calling the [save](https://sequelize.org/master/class/lib/model.js~Model.html#instance-method-save) method on it:
+除了 <i>create</i> 方法，[也可以](https://sequelize.org/master/manual/model-instances.html#creating-an-instance)先用 [build](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-build) 方法根据所需数据创建一个模型对象，再对它调用 [save](https://sequelize.org/master/class/lib/model.js~Model.html#instance-method-save) 方法保存到数据库：
 
 ```js
 const note = Note.build(req.body)
 await note.save()
 ```
 
-Calling the <i>build</i> method does not save the object in the database yet, so it is still possible to edit the object before the actual save event:
+调用 <i>build</i> 方法时对象还没有保存到数据库，所以在真正保存之前仍然可以编辑它：
 
 ```js
 const note = Note.build(req.body)
@@ -449,9 +448,9 @@ note.important = true // highlight-line
 await note.save()
 ```
 
-For the use case of the example code, the [create](https://sequelize.org/master/manual/model-querying-basics.html#simple-insert-queries) method is better suited, so let's stick to that.
+就示例代码的使用场景而言，[create](https://sequelize.org/master/manual/model-querying-basics.html#simple-insert-queries) 方法更合适，我们就用它。
 
-If the object being created is not valid, there is an error message as a result. For example, when trying to create a note without content, the operation fails, and the console reveals the reason to be <i>SequelizeValidationError: notNull Violation Note.content cannot be null</i>:
+如果要创建的对象不合法，结果会是一条错误信息。例如，试图创建一条没有内容的笔记时操作会失败，控制台显示原因是 <i>SequelizeValidationError: notNull Violation Note.content cannot be null</i>：
 
 ```
 (node:39109) UnhandledPromiseRejectionWarning: SequelizeValidationError: notNull Violation: Note.content cannot be null
@@ -459,7 +458,7 @@ If the object being created is not valid, there is an error message as a result.
     at processTicksAndRejections (internal/process/task_queues.js:93:5)
 ```
 
-Let's add some simple error handling when adding a new note:
+我们为添加新笔记加上一些简单的错误处理：
 
 ```js
 app.post('/api/notes', async (req, res) => {
@@ -474,30 +473,31 @@ app.post('/api/notes', async (req, res) => {
 
 <div class="tasks">
 
-### Tasks 13.1.-13.3.
+### 练习 13.1.-13.3.
 
-In the tasks of this section, we will build a blog application backend similar to the tasks in [section 4](https://fullstackopen.com/en/part4), which should be compatible with the frontend in [section 5](https://fullstackopen.com/en/part5) except for error handling. We will also add various features to the backend that the frontend in section 5 will not know how to use.
+在本节的练习中，我们将构建一个博客应用后端，类似[第 4 部分](https://fullstackopen.com/en/part4)的练习。除错误处理外，它应当与[第 5 部分](https://fullstackopen.com/en/part5)的前端兼容。我们还会给后端添加各种第 5 部分前端不知道如何使用的功能。
 
-#### Task 13.1.
+#### 练习 13.1.
 
-Create a GitHub repository for the application and create a new Heroku application for it, as well as a Postgres database. Make sure you are able to establish a connection to the application database.
+为应用创建一个 GitHub 仓库，再为它创建一个新的 Heroku 应用和一个 Postgres 数据库。确保你能与应用数据库建立连接。
 
-#### Task 13.2.
+#### 练习 13.2.
 
-On the command-line, create a <i>blogs</i> table for the application with the following columns
-- id (unique, incrementing id)
-- author (string)
-- url (string that cannot be empty)
-- title (string that cannot be empty)
-- likes (integer with default value zero)
+在命令行上为应用创建一张 <i>blogs</i> 表，包含以下列
 
-Add at least two blogs to the database.
+- id（唯一、递增的 id）
+- author（字符串）
+- url（字符串，不能为空）
+- title（字符串，不能为空）
+- likes（整数，默认值为零）
 
-Save the SQL-commands you used at the root of the application repository in the file called <i>commands.sql</i>
+向数据库中添加至少两篇博客。
 
-#### Exercise 13.3.
+把用过的 SQL 命令保存到应用仓库根目录下名为 <i>commands.sql</i> 的文件中
 
-Create functionality in your application, which prints the blogs in the database using the command-line, e.g. as follows:
+#### 练习 13.3.
+
+在应用中实现一个功能，通过命令行打印数据库中的博客，例如像下面这样：
 
 ```bash
 $ node cli.js
@@ -508,46 +508,46 @@ Laurenz Albe: 'Gaps in sequences in PostgreSQL', 0 likes
 
 </div>
 
-### Creating database tables automatically
+### 自动创建数据库表
 
-Our application now has one unpleasant side, it assumes that a database with exactly the right schema exists, i.e. that the table <i>notes</i> has been created with the appropriate <i>create table</i> command.
+我们的应用现在有一个让人不舒服的地方：它假定已经存在一个模式完全正确的数据库，也就是说，<i>notes</i> 表已经用相应的 <i>create table</i> 命令创建好了。
 
-Since the program code is being stored on GitHub, it would make sense to also store the commands that create the database in the context of the program code, so that the database schema is definitely the same as what the program code is expecting. Sequelize is actually able to generate a schema automatically from the model definition by using the models method [sync](https://sequelize.org/master/manual/model-basics.html#model-synchronization).
+既然程序代码存放在 GitHub 上，把创建数据库的命令也随程序代码一起保存就很合理，这样数据库模式一定与程序代码的预期一致。实际上，Sequelize 能用模型的 [sync](https://sequelize.org/master/manual/model-basics.html#model-synchronization) 方法根据模型定义自动生成模式。
 
-Let's now destroy the database from the console by entering the following command:
+现在我们在控制台输入下面的命令，把数据库毁掉：
 
 ```
 drop table notes;
 ```
 
-The `\d` command reveals that the table has been lost from the database:
+`\d` 命令显示表已经从数据库中消失：
 
 ```
-postgres=# \d
+username=> \d
 Did not find any relations.
 ```
 
-The application no longer works.
+应用无法工作了。
 
-Let's add the following command to the application immediately after the model <i>Note</i> is defined:
+在应用中紧接着 <i>Note</i> 模型的定义之后添加下面的命令：
 
 ```js
 Note.sync()
 ```
 
-When the application starts, the following is printed on the console:
+应用启动时，控制台打印出以下内容：
 
 ```
 Executing (default): CREATE TABLE IF NOT EXISTS "notes" ("id" SERIAL , "content" TEXT NOT NULL, "important" BOOLEAN, "date" TIMESTAMP WITH TIME ZONE, PRIMARY KEY ("id"));
 ```
 
-That is, when the application starts, the command <i>CREATE TABLE IF NOT EXISTS "notes"...</i> is executed which creates the table <i>notes</i> if it does not already exist.
+也就是说，应用启动时会执行命令 <i>CREATE TABLE IF NOT EXISTS "notes"...</i>，如果 <i>notes</i> 表还不存在就创建它。
 
-### Other operations
+### 其他操作
 
-Let's complete the application with a few more operations.
+我们再添加几个操作，让应用更完整。
 
-Searching for a single note is possible with the method [findByPk](https://sequelize.org/master/manual/model-querying-finders.html), because it is retrieved based on the id of the primary key:
+可以用 [findByPk](https://sequelize.org/master/manual/model-querying-finders.html) 方法查找单条笔记，因为它是根据主键 id 获取的：
 
 ```js
 app.get('/api/notes/:id', async (req, res) => {
@@ -560,15 +560,15 @@ app.get('/api/notes/:id', async (req, res) => {
 })
 ```
 
-Retrieving a single note causes the following SQL command:
+获取单条笔记会产生如下 SQL 命令：
 
 ```
 Executing (default): SELECT "id", "content", "important", "date" FROM "notes" AS "note" WHERE "note". "id" = '1';
 ```
 
-If no note is found, the operation returns <i>null</i>, and in this case the relevant status code is given.
+如果没有找到笔记，该操作返回 <i>null</i>，这时给出相应的状态码。
 
-Modifying the note is done as follows. Only the modification of the <i>important</i> field is supported, since the application's frontend does not need anything else:
+修改笔记的做法如下。只支持修改 <i>important</i> 字段，因为应用的前端不需要别的：
 
 ```js
 app.put('/api/notes/:id', async (req, res) => {
@@ -583,13 +583,13 @@ app.put('/api/notes/:id', async (req, res) => {
 })
 ```
 
-The object corresponding to the database row is retrieved from the database using the <i>findByPk</i> method, the object is modified and the result is saved by calling the <i>save</i> method of the object corresponding to the database row.
+先用 <i>findByPk</i> 方法从数据库取出与数据行对应的对象，修改该对象，再调用这个对象的 <i>save</i> 方法保存结果。
 
-The current code for the application is in its entirety on [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-1), branch <i>part13-1</i>.
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-1) 的 <i>part13-1</i> 分支。
 
-### Printing the objects returned by Sequelize to the console
+### 把 Sequelize 返回的对象打印到控制台
 
-The JavaScript programmer's most important tool is <i>console.log</i>, whose aggressive use gets even the worst bugs under control. Let's add console printing to the single note path:
+JavaScript 程序员最重要的工具是 <i>console.log</i>，大胆地用它，再棘手的 bug 也能制服。我们在单条笔记的路由中加上控制台打印：
 
 ```js
 app.get('/api/notes/:id', async (req, res) => {
@@ -603,7 +603,7 @@ app.get('/api/notes/:id', async (req, res) => {
 })
 ```
 
-We can see that the end result is not exactly what we expected:
+可以看到，最终结果并不完全是我们预期的：
 
 ```js
 note {
@@ -631,7 +631,7 @@ note {
 }
 ```
 
-In addition to the note information, all sorts of other things are printed on the console. We can reach the desired result by calling the model-object method [toJSON](https://sequelize.org/master/class/lib/model.js~Model.html#instance-method-toJSON):
+除了笔记信息，控制台上还打印出各种其他东西。调用模型对象的 [toJSON](https://sequelize.org/master/class/lib/model.js~Model.html#instance-method-toJSON) 方法就能得到想要的结果：
 
 ```js
 app.get('/api/notes/:id', async (req, res) => {
@@ -645,7 +645,7 @@ app.get('/api/notes/:id', async (req, res) => {
 })
 ```
 
-Now the result is exactly what we want.
+现在结果正是我们想要的。
 
 ```js
 { id: 1,
@@ -654,7 +654,7 @@ Now the result is exactly what we want.
   date: 2021-10-09T13:52:58.693Z }
 ```
 
-In the case of a collection of objects, the method toJSON does not work directly, the method must be called separately for each object in the collection:
+对于对象集合，toJSON 方法不能直接使用，必须对集合中的每个对象分别调用：
 
 ```js
 router.get('/', async (req, res) => {
@@ -666,7 +666,7 @@ router.get('/', async (req, res) => {
 })
 ```
 
-The print looks like the following:
+打印结果如下：
 
 ```js
 [ { id: 1,
@@ -679,7 +679,7 @@ The print looks like the following:
     date: 2021-10-09T13:53:10.710Z } ]
 ```
 
-However, perhaps a better solution is to turn the collection into JSON for printing by using the method [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify):
+不过，也许更好的办法是用 [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) 方法把集合转成 JSON 再打印：
 
 ```js
 router.get('/', async (req, res) => {
@@ -691,13 +691,13 @@ router.get('/', async (req, res) => {
 })
 ```
 
-This way is better especially if the objects in the collection contain other objects. It is also often useful to format the objects on the screen in a slightly more reader-friendly format. This can be done with the following command:
+这种方式更好，尤其是当集合中的对象还包含其他对象时。把屏幕上的对象排版得更易读一些往往也很有用，可以用下面的命令做到：
 
 ```json
 console.log(JSON.stringify(notes, null, 2))
 ```
 
-The print looks like the following:
+打印结果如下：
 
 ```js
 [
@@ -718,14 +718,14 @@ The print looks like the following:
 
 <div class="tasks">
 
-### Task 13.4.
+### 练习 13.4.
 
-#### Task 13.4.
+#### 练习 13.4.
 
-Transform your application into a web application that supports the following operations
+把你的应用改造成支持以下操作的 Web 应用
 
-- GET api/blogs (list all blogs)
-- POST api/blogs (add a new blog)
-- DELETE api/blogs/:id (delete a blog)
+- GET api/blogs（列出所有博客）
+- POST api/blogs（添加一篇新博客）
+- DELETE api/blogs/:id（删除一篇博客）
 
 </div>

@@ -2,7 +2,7 @@
 
 # How to Approach Problems
 
-!> Please read this section carefully; these contents may be very useful when you encounter problems.
+> **Warning:** Please read this section carefully; these contents may be very useful when you encounter problems.
 
 ## Attitude Toward Facing Problems / Completing the Practice
 
@@ -35,7 +35,7 @@ You should:
 * When encountering a problem you cannot solve yourself: **STFW** (Search The F... Fantastic Web), **RTFM** (Read The Fantastic Manual), **RTFSC** (Read The Fantastic Source Code). Search engines and documentation/manuals can usually provide answers to the vast majority of problems; if not, the source code definitely will.
 * Learn to break your dependence on Baidu, and **search for problems in English on Google/Bing**. I believe each of you has a B-tree in your heart about what the Chinese Internet is like.
 
-?> If you really cannot hold on any longer while solving a problem, [listen to Uncle Neil's encouragement](https://www.bilibili.com/video/BV1Fi4y1t7uG).
+> **Note:** If you really cannot hold on any longer while solving a problem, [listen to Uncle Neil's encouragement](https://www.bilibili.com/video/BV1Fi4y1t7uG).
 
 ## How to Ask Questions
 

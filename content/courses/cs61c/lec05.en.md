@@ -615,7 +615,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** The four major memory sectors, stack, heap, static/data, and text/code for any given process (application) are defined by the operating system and may differ depending on what kind of memory is needed for it to run.
 
 </details>
@@ -626,7 +625,6 @@ Check your knowledge!
 
 <details>
 <summary>Official Solution</summary>
-
 
 (Almost any basic deep recursive scheme, since you're making many new function calls on top of each other without closing the previous ones, and thus, stack frames.)
 

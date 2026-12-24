@@ -42,7 +42,7 @@ struct FuncDef {
 };
 ```
 
-!> **Warning:** After this, we will no longer remind you which file the corresponding code should be written in; you need to design your project structure according to the actual situation. For example: create a separate file to store the AST definition, etc.
+> **Warning:** After this, we will no longer remind you which file the corresponding code should be written in; you need to design your project structure according to the actual situation. For example: create a separate file to store the AST definition, etc.
 
 Of course, considering that returning pointers is relatively convenient in Flex/Bison, we can use a little OOP and smart pointers to solve the problem:
 
@@ -73,7 +73,7 @@ class FuncDefAST : public BaseAST {
 
 The definitions of ASTs corresponding to other EBNF are similar and will not be repeated.
 
-?> **Suggestion:** Considering that many students have no prior experience writing large projects in C/C++, for those using C/C++, we recommend that you put the AST in a separate header file.
+> **Suggestion:** Considering that many students have no prior experience writing large projects in C/C++, for those using C/C++, we recommend that you put the AST in a separate header file.
 <br><br>
 A header file is usually a file used to store declarations of variables/functions/classes. In short, if you need to use a variable or function defined in another file within a C/C++ file, you can use the form `#include "<header-file>"` to introduce the relevant declarations from the header file.
 <br><br>
@@ -183,7 +183,7 @@ class BaseAST {
 };
 ```
 
-?> Of course, here you can also overload the stream output operator for the AST (`operator<<`). There are simply too many tricks in C++; here we only introduce the relatively common and easy-to-understand methods.
+> **Note:** Of course, here you can also overload the stream output operator for the AST (`operator<<`). There are simply too many tricks in C++; here we only introduce the relatively common and easy-to-understand methods.
 
 Then implement `Dump` for all other ASTs respectively:
 

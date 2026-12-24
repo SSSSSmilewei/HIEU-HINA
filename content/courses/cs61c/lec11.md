@@ -263,12 +263,6 @@ tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-contr
 |:--- |:---|
 | `j Label` | 无条件跳转 |
 
-<!--
-
-| Instruction | Name/Description |
-|:--- |:---|
-| <pre># Choice B<br/>bne x13 x14 End<br/>add x10 x11 x12<br/>End:   # …</pre> | asdf | -->
-
 ## 循环
 
 ### 学习目标
@@ -516,7 +510,6 @@ print_int:
 >
 > 考虑下面的 C 代码。该代码归约利用 [示例 1](#sec-branch-ex1) 和 [示例 2](#sec-branch-ex2) 中所用的思路，通过 `goto` 语句翻转条件。
 
-
 ```c
 if(cond) {
     line1;
@@ -528,7 +521,6 @@ line3;
 >
 
 > **注**：显示归约
-
 
 ```c
 if(!cond) goto AfterIf;
@@ -542,7 +534,6 @@ AfterIf:
 >
 >
 > ### `while` 循环
-
 
 ```c
 while(cond) {

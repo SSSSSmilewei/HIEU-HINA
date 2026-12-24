@@ -1,18 +1,204 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们现在将把用户管理添加到我们的应用中，但让我们首先开始使用数据库来存储数据。
+本章开始用数据库存储数据，并给应用加上用户管理功能。不过首先，我们要重构后端代码。电话簿后端目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-3) 的 <i>part8-3</i> 分支上。
 
-### Mongoose and Apollo
+### 重构后端
 
-安装mongoose。
+到目前为止，所有代码都写在 <i>index.js</i> 文件里。随着应用变大，这样做就不合适了：文件越长，可读性和可理解性就越差。把应用的不同职责分到各自的模块里，也是良好的编程实践。
+
+现在我们把后端拆成多个文件来重构。
+
+首先把应用的 GraphQL 模式提取到名为 <i>schema.js</i> 的文件中：
+
+```js
+const typeDefs = /* GraphQL */ `
+  type Address {
+    street: String!
+    city: String!
+  }
+
+  type Person {
+    name: String!
+    phone: String
+    address: Address!
+    id: ID!
+  }
+
+  enum YesNo {
+    YES
+    NO
+  }
+
+  type Query {
+    personCount: Int!
+    allPersons(phone: YesNo): [Person!]!
+    findPerson(name: String!): Person
+  }
+
+  type Mutation {
+    addPerson(
+      name: String!
+      phone: String
+      street: String!
+      city: String!
+    ): Person
+    editNumber(name: String!, phone: String!): Person
+  }
+`
+
+module.exports = typeDefs
+```
+
+接着，把负责解析函数的代码移到单独的模块 <i>resolvers.js</i> 中：
+
+```js
+const { GraphQLError } = require('graphql')
+const { v1: uuid } = require('uuid')
+
+let persons = [
+  {
+    name: 'Arto Hellas',
+    phone: '040-123543',
+    street: 'Tapiolankatu 5 A',
+    city: 'Espoo',
+    id: '3d594650-3436-11e9-bc57-8b80ba54c431',
+  },
+  {
+    name: 'Matti Luukkainen',
+    phone: '040-432342',
+    street: 'Malminkaari 10 A',
+    city: 'Helsinki',
+    id: '3d599470-3436-11e9-bc57-8b80ba54c431',
+  },
+  {
+    name: 'Venla Ruuska',
+    street: 'Nallemäentie 22 C',
+    city: 'Helsinki',
+    id: '3d599471-3436-11e9-bc57-8b80ba54c431',
+  },
+]
+
+const resolvers = {
+  Query: {
+    personCount: () => persons.length,
+    allPersons: (root, args) => {
+      if (!args.phone) {
+        return persons
+      }
+      const byPhone = (person) =>
+        args.phone === 'YES' ? person.phone : !person.phone
+      return persons.filter(byPhone)
+    },
+    findPerson: (root, args) => persons.find((p) => p.name === args.name),
+  },
+  Person: {
+    address: ({ street, city }) => {
+      return {
+        street,
+        city,
+      }
+    },
+  },
+  Mutation: {
+    addPerson: (root, args) => {
+      if (persons.find((p) => p.name === args.name)) {
+        throw new GraphQLError(`Name must be unique: ${args.name}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+          },
+        })
+      }
+
+      const person = { ...args, id: uuid() }
+      persons = persons.concat(person)
+      return person
+    },
+    editNumber: (root, args) => {
+      const person = persons.find((p) => p.name === args.name)
+      if (!person) {
+        return null
+      }
+
+      const updatedPerson = { ...person, phone: args.phone }
+      persons = persons.map((p) => (p.name === args.name ? updatedPerson : p))
+      return updatedPerson
+    },
+  },
+}
+
+module.exports = resolvers
+```
+
+为简单起见，存放联系人数据的 <i>persons</i> 数组现在和解析函数放在同一个文件里。等改用数据库存储数据后，这个数组很快就会删掉。
+
+最后，把负责启动 Apollo 服务器的代码也移到单独的文件 <i>server.js</i> 中：
+
+```js
+const { ApolloServer } = require('@apollo/server')
+const { startStandaloneServer } = require('@apollo/server/standalone')
+
+const resolvers = require('./resolvers')
+const typeDefs = require('./schema')
+
+const startServer = (port) => {
+  const server = new ApolloServer({
+    typeDefs,
+    resolvers,
+  })
+
+  startStandaloneServer(server, {
+    listen: { port },
+  }).then(({ url }) => {
+    console.log(`Server ready at ${url}`)
+  })
+}
+
+module.exports = startServer
+```
+
+启动 Apollo 服务器现在放在我们自己定义的 <i>startServer</i> 函数里。这样就能导出这个函数，在模块外部（即 <i>index.js</i> 文件中）启动服务器。该函数接收一个参数，即 Apollo 服务器要监听的端口。
+
+安装 <i>dotenv</i> 库，这样就能在 <i>.env</i> 文件里定义环境变量：
+
+```bash
+npm install dotenv
+```
+
+<i>index.js</i> 里只剩下很少的代码。重构后内容如下：
+
+```js
+require('dotenv').config()
+
+const startServer = require('./server')
+
+const PORT = process.env.PORT || 4000
+
+startServer(PORT)
+```
+
+首先用 <i>dotenv</i> 库从 <i>.env</i> 文件读取环境变量。如果设置了端口环境变量，就从中读取要使用的端口。如果找不到 <i>PORT</i> 环境变量，就使用默认端口 4000，这也是前端目前默认服务器运行的端口。最后调用 startServer 函数启动 Apollo 服务器。
+
+目前 <i>index.js</i> 的内容只是个雏形，随着应用变大，它会包含更多东西。比如，很快我们改用数据库存储数据时，就必须在启动服务器之前建立数据库连接。
+
+现在应用的职责划分得很清楚了：
+
+- <i>index.js</i> 作为主程序，唯一的职责是启动逻辑。它保证应用的各个部分按正确的顺序启动。
+- GraphQL 模式定义在 <i>schema.js</i> 模块中。它描述 API 的结构，例如可以通过 API 执行哪些查询和变更，以及各个对象有哪些类型的字段。
+- 实际的应用逻辑定义在 <i>resolvers.js</i> 模块中。它的职责是定义不同查询实际发生什么、数据从哪里获取、如何处理。
+- 负责配置和启动 Apollo 服务器的代码定义在单独的模块 <i>server.js</i> 中。
+
+### Mongoose 与 Apollo
+
+现在开始在应用中使用 MongoDB 数据库。引入数据库的方式沿用第 [3](https://fullstackopen.com/en/part3/saving_data_to_mongo_db) 和第 [4](https://fullstackopen.com/en/part4/structure_of_backend_application_introduction_to_testing) 部分的做法。
+
+安装 Mongoose：
 
 ```bash
 npm install mongoose
 ```
 
-我们将模仿我们在[3](https://fullstackopen.com/en/part3/saving_data_to_mongo_db)和[4](https://fullstackopen.com/en/part4/structure_of_backend_application_introduction_to_testing)部分的做法。
-
-人的模式已被定义如下。
+在文件 <i>models/person.js</i> 中定义联系人的模式（schema）如下：
 
 ```js
 const mongoose = require('mongoose')
@@ -42,30 +228,58 @@ const schema = new mongoose.Schema({
 module.exports = mongoose.model('Person', schema)
 ```
 
-我们还包括一些验证。_required: true_，确保一个值的存在，实际上是多余的：我们已经用GraphQL确保字段的存在。然而，在数据库中也保留验证是很好的。
+我们还加了几项校验。用来保证值一定存在的 *required: true* 其实是多余的：GraphQL 已经保证这些字段存在。不过在数据库层面也保留校验是件好事。
 
-我们可以通过以下的改变使应用大部分工作。
+我们为建立数据库连接的代码创建一个单独的模块 <i>db.js</i>：
 
 ```js
-const { ApolloServer, UserInputError, gql } = require('apollo-server')
 const mongoose = require('mongoose')
-const Person = require('./models/person')
 
-const MONGODB_URI = 'mongodb+srv://databaseurlhere'
+const connectToDatabase = async (uri) => {
+  console.log('connecting to database URI:', uri)
 
-console.log('connecting to', MONGODB_URI)
-
-mongoose.connect(MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => {
+  try {
+    await mongoose.connect(uri)
     console.log('connected to MongoDB')
-  })
-  .catch((error) => {
+  } catch (error) {
     console.log('error connection to MongoDB:', error.message)
-  })
+    process.exit(1)
+  }
+}
 
-const typeDefs = gql`
-  ...
-`
+module.exports = connectToDatabase
+```
+
+该模块定义了函数 _connectToDatabase_，它接收数据库 URI 作为参数，负责连接数据库。
+
+在文件 <i>index.js</i> 中使用这个模块：
+
+```js
+require('dotenv').config()
+
+const connectToDatabase = require('./db') // highlight-line
+const startServer = require('./server')
+
+const MONGODB_URI = process.env.MONGODB_URI // highlight-line
+const PORT = process.env.PORT || 4000
+
+const main = async () => { // highlight-line
+  await connectToDatabase(MONGODB_URI) // highlight-line
+  startServer(PORT)
+}
+
+main()
+```
+
+<i>async/await</i> 语法只能在函数内部使用，所以现在定义一个简单的 <i>main</i> 函数来负责启动应用。这样就能用 <i>await</i> 关键字调用建立数据库连接的函数。
+
+*MONGODB_URI* 的值从环境变量中获取，所以需要像[第 3 部分](https://fullstackopen.com/en/osa3/tietojen_tallettaminen_mongo_db_tietokantaan#ymparistomuuttujien-maaritteleminen-kayttaen-dotenv-kirjastoa)那样，在 <i>.env</i> 文件里为它添加合适的值。应用先调用建立数据库连接的函数，连接成功建立后，再启动 GraphQL 服务器。
+
+负责应用逻辑的 <i>resolvers.js</i> 内容几乎要全部改掉。做如下修改，就能让应用大体上工作起来：
+
+```js
+const { GraphQLError } = require('graphql')
+const Person = require('./models/person')
 
 const resolvers = {
   Query: {
@@ -77,32 +291,50 @@ const resolvers = {
     findPerson: async (root, args) => Person.findOne({ name: args.name }),
   },
   Person: {
-    address: (root) => {
+    address: ({ street, city }) => {
       return {
-        street: root.street,
-        city: root.city,
+        street,
+        city,
       }
     },
   },
   Mutation: {
     addPerson: async (root, args) => {
+      const nameExists = await Person.exists({ name: args.name })
+
+      if (nameExists) {
+        throw new GraphQLError(`Name must be unique: ${args.name}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+          },
+        })
+      }
+
       const person = new Person({ ...args })
       return person.save()
     },
     editNumber: async (root, args) => {
       const person = await Person.findOne({ name: args.name })
+
+      if (!person) {
+        return null
+      }
+
       person.phone = args.phone
       return person.save()
     },
   },
 }
+
+module.exports = resolvers
 ```
 
-这些变化是非常直接的。然而，有几个值得注意的地方。我们记得，在Mongo中，一个对象的识别字段被称为<i>_id</i>，我们以前必须自己把字段的名称解析为<i>id</i>。现在GraphQL可以自动做到这一点。
+这些改动相当直白，不过有几点值得注意。我们还记得，在 Mongo 中对象的标识字段叫 <i>_id</i>，以前我们得自己把这个字段名转换成 <i>id</i>。现在 GraphQL 能自动完成这件事。
 
-另一件值得注意的事情是，解析器函数现在会返回一个<i> promise </i>，而以前它们会返回普通的对象。当一个解析器返回一个 promise 时，Apollo服务器[送回](https://www.apollographql.com/docs/apollo-server/data/data/#resolver-results) promise 所解析的值。
+另一个值得注意的地方是，解析函数现在返回 <i>Promise</i>，而之前返回的是普通对象。解析函数返回 Promise 时，Apollo 服务器会[返回](https://www.apollographql.com/docs/apollo-server/data/resolvers#return-values) Promise 解决后得到的值。
 
-例如，如果执行了下面的解析器函数。
+例如，如果执行下面这个解析函数，
 
 ```js
 allPersons: async (root, args) => {
@@ -110,15 +342,16 @@ allPersons: async (root, args) => {
 },
 ```
 
-Apollo服务器等待 promise 的解析，并返回结果。所以Apollo的工作原理大致是这样的。
+Apollo 服务器会等 Promise 解决，然后返回结果。所以 Apollo 大致是这样工作的：
 
 ```js
-Person.find({}).then( result => {
-  // return the result
-})
+allPersons: async (root, args) => {
+  const result = await Person.find({})
+  return result
+}
 ```
 
-让我们完成_allPersons_解析器，使其考虑到可选参数_phone_。
+我们补全 *allPersons* 解析函数，让它考虑可选参数 *phone*：
 
 ```js
 Query: {
@@ -133,59 +366,91 @@ Query: {
 },
 ```
 
-所以，如果查询没有给出参数_phone_，就会返回所有的人。如果该参数的值是<i>YES</i>，则查询的结果为
+这样，如果查询没有给出参数 *phone*，就返回所有人。如果参数值为 <i>YES</i>，返回下面这个查询的结果
 
 ```js
 Person.find({ phone: { $exists: true }})
 ```
 
-返回的是字段_phone_有值的对象。如果参数的值是<i>NO</i>，则查询返回_phone_字段没有值的对象。
+也就是字段 *phone* 有值的对象。如果参数值为 <i>NO</i>，查询返回 *phone* 字段没有值的对象：
 
 ```js
 Person.find({ phone: { $exists: false }})
 ```
 
-### Validation
+### 校验
 
-和GraphQL一样，现在使用mongoose模式中定义的验证对输入进行验证。为了处理模式中可能出现的验证错误，我们必须在_save_方法中添加一个错误处理_try/catch_块。当我们在catch中结束时，我们抛出一个合适的异常。
+除了 GraphQL 之外，现在输入还要经过 mongoose 模式中定义的校验。为了处理模式中可能出现的校验错误，必须给 *save* 方法加上处理错误的 *try/catch* 块。进入 catch 时，抛出带有错误码的 [GraphQLError](https://www.apollographql.com/docs/apollo-server/data/errors/#custom-errors) 异常：
 
 ```js
 Mutation: {
   addPerson: async (root, args) => {
+      const nameExists = await Person.exists({ name: args.name })
+
+      if (nameExists) {
+        throw new GraphQLError(`Name must be unique: ${args.name}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+          },
+        })
+      }
+
       const person = new Person({ ...args })
 
+// highlight-start
       try {
         await person.save()
       } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
+        throw new GraphQLError(`Saving person failed: ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+            error
+          }
         })
       }
+ 
       return person
+// highlight-end
   },
     editNumber: async (root, args) => {
       const person = await Person.findOne({ name: args.name })
+
+      if (!person) {
+        return null
+      }
+
       person.phone = args.phone
 
+// highlight-start
       try {
         await person.save()
       } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
+        throw new GraphQLError(`Saving number failed: ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+            error
+          }
         })
       }
+ 
       return person
+// highlight-end
     }
 }
 ```
 
-后端的代码可以在[Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-4)找到，分支<i>part8-4</i>。
+我们还把 Mongoose 错误和引发错误的数据添加到了 <i>extensions</i> 对象中，它用来向调用方传递更多关于错误原因的信息。前端随后可以把这些信息显示给用户，让用户用更合适的输入重试。
 
-### User and log in
+后端代码在 [Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-4) 上，分支为 <i>part8-4</i>。
 
-让我们把用户管理加入我们的应用。为了简单起见，我们假设所有的用户都有相同的密码，并且是硬编码的。按照[第4章节](https://fullstackopen.com/en/part4/user_administration)的原则，为所有用户保存单独的密码是很直接的，但由于我们的重点是GraphQL，这次我们将省去所有这些额外的麻烦。
+### 用户与登录
 
-用户模式如下。
+我们来给应用添加用户管理。为简单起见，假设所有用户的密码都相同，并硬编码在系统里。按照[第 4 部分](https://fullstackopen.com/en/part4/user_administration)的原则为每个用户保存单独的密码并不难，但我们的重点是 GraphQL，这次就省掉这些额外的麻烦。
+
+在文件 <i>models/user.js</i> 中创建用户模式：
 
 ```js
 const mongoose = require('mongoose')
@@ -207,11 +472,11 @@ const schema = new mongoose.Schema({
 module.exports = mongoose.model('User', schema)
 ```
 
-每个用户都通过_friends_字段与系统中的一堆其他人相联系。我们的想法是，当一个用户，例如<i>mluukkai</i>，把一个人，例如<i>Arto Hellas</i>，添加到列表中时，这个人就被添加到他们的_friends_列表中。这样，登录的用户可以在应用中拥有自己的个性化视图。
+每个用户通过 *friends* 字段与系统中的若干其他联系人关联。设想是：当某个用户（比如 <i>mluukkai</i>）把一个人（比如 <i>Arto Hellas</i>）添加到列表时，这个人就加入到他的 *friends* 列表中。这样，登录用户就能在应用里看到自己专属的视图。
 
-登录和识别用户的方式与我们在[第四章节](https://fullstackopen.com/en/part4/token_authentication)中使用REST时使用的方式相同，都是通过使用令牌。
+登录和识别用户的方式，与[第 4 部分](https://fullstackopen.com/en/part4/token_authentication)使用 REST 时相同，也就是使用 token。
 
-让我们这样来扩展模式。
+像下面这样扩展 GraphQL 模式：
 
 ```js
 type User {
@@ -231,24 +496,24 @@ type Query {
 
 type Mutation {
   // ...
-  createUser(
-    username: String!
-  ): User
-  login(
-    username: String!
-    password: String!
-  ): Token
+  createUser(username: String!): User
+  login(username: String!, password: String!): Token
 }
 ```
 
-查询_me_返回当前登录的用户。新用户是通过_createUser_改变创建的，而登录是通过_login_改变进行的。
+查询 *me* 返回当前登录的用户。新用户通过 *createUser* 变更创建，登录通过 *login* 变更完成。
 
-这些改变的解析器如下。
+安装 jsonwebtoken 库：
+
+```bash
+npm install jsonwebtoken
+```
+
+新增变更的解析函数如下：
 
 ```js
 const jwt = require('jsonwebtoken')
-
-const JWT_SECRET = 'NEED_HERE_A_SECRET_KEY'
+const User = require('./models/user')
 
 Mutation: {
   // ..
@@ -257,8 +522,12 @@ Mutation: {
 
     return user.save()
       .catch(error => {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
+        throw new GraphQLError(`Creating the user failed: ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.username,
+            error
+          }
         })
       })
   },
@@ -266,7 +535,11 @@ Mutation: {
     const user = await User.findOne({ username: args.username })
 
     if ( !user || args.password !== 'secret' ) {
-      throw new UserInputError("wrong credentials")
+      throw new GraphQLError('wrong credentials', {
+        extensions: {
+          code: 'BAD_USER_INPUT'
+        }
+      })        
     }
 
     const userForToken = {
@@ -274,46 +547,105 @@ Mutation: {
       id: user._id,
     }
 
-    return { value: jwt.sign(userForToken, JWT_SECRET) }
+    return { value: jwt.sign(userForToken, process.env.JWT_SECRET) }
   },
 },
 ```
 
-新用户的改变是简单的。登录改变检查用户名/密码对是否有效。如果它确实有效，它会返回一个从[第4章节](https://fullstackopen.com/en/part4/token_authentication)熟悉的jwt令牌。
+创建用户的变更很直白。登录变更检查用户名和密码组合是否有效。如果有效，就返回一个我们在[第 4 部分](https://fullstackopen.com/en/part4/token_authentication)里熟悉的 jwt token。注意必须在 <i>.env</i> 文件中定义 *JWT\_SECRET*。
 
-就像之前的REST案例一样，现在的想法是，一个登录的用户将他们在登录时收到的令牌添加到他们的所有请求中。就像REST一样，使用<i>Authorization</i>头将令牌添加到GraphQL查询中。
-
-在Apollo资源管理器中，该标头被添加到一个查询中，就像这样。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/24x.png)
-
-现在让我们通过在构造函数调用中添加第三个参数[context](https://www.apollographql.com/docs/apollo-server/data/data/#context-argument)来扩展_server_对象的定义。
+现在这样创建用户：
 
 ```js
-const server = new ApolloServer({
-  typeDefs,
-  resolvers,
-  // highlight-start
-  context: async ({ req }) => {
-    const auth = req ? req.headers.authorization : null
-    if (auth && auth.toLowerCase().startsWith('bearer ')) {
-      const decodedToken = jwt.verify(
-        auth.substring(7), JWT_SECRET
-      )
-
-      const currentUser = await User.findById(decodedToken.id).populate('friends')
-      return { currentUser }
-    }
+mutation {
+  createUser (
+    username: "mluukkai"
+  ) {
+    username
+    id
   }
-  // highlight-end
-})
+}
 ```
 
-由context返回的对象作为他们的<i>第三个参数</i>被提供给所有解析器。上下文是做多个解析器共享的事情的正确位置，比如[用户标识](https://www.apollographql.com/blog/authorization-in-graphql/)。
+登录的变更如下：
 
-所以我们的代码将与发出请求的用户相对应的对象设置到上下文的_currentUser_字段。如果没有与请求相关的用户，则该字段的值是未定义的。
+```js
+mutation {
+  login (
+    username: "mluukkai"
+    password: "secret"
+  ) {
+    value
+  }
+}
+```
 
-_me_查询的解析器非常简单：它只是返回它在解析器的第三个参数_context_的_currentUser_字段中收到的已登录用户。值得注意的是，如果没有登录的用户，也就是说，在连接到请求的头中没有有效的令牌，查询就会返回<i>null</i>。
+和之前用 REST 时一样，思路是登录用户在之后的每个请求里都带上登录时拿到的 token。同样像 REST 一样，token 通过 <i>Authorization</i> 请求头附加到 GraphQL 查询上。
+
+在 Apollo Explorer 中，像这样给查询添加请求头：
+
+![Apollo Explorer 高亮显示带 authorization 和 bearer token 的请求头](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/24x.png)
+
+在后端，把随请求到达的 token 传给解析函数，最方便的办法是使用 Apollo 服务器的 [context](https://www.apollographql.com/docs/apollo-server/data/context/)。借助 context，我们可以做所有查询和变更都需要的公共工作，例如[识别请求对应的用户](https://www.apollographql.com/blog/authorization-in-graphql/)。
+
+我们修改后端的启动方式，让传给 [startStandaloneServer](https://www.apollographql.com/docs/apollo-server/api/standalone/) 函数的第二个参数对象包含一个 [context](https://www.apollographql.com/docs/apollo-server/data/context/) 字段，并编写辅助函数 _getUserFromAuthHeader_，用来验证 token 是否有效，并从数据库中找到用户：
+
+```js
+const { ApolloServer } = require('@apollo/server')
+const { startStandaloneServer } = require('@apollo/server/standalone')
+const jwt = require('jsonwebtoken') // highlight-line
+
+const resolvers = require('./resolvers')
+const typeDefs = require('./schema')
+const User = require('./models/user') // highlight-line
+
+// highlight-start
+const getUserFromAuthHeader = async (auth) => {
+  if (!auth || !auth.startsWith('Bearer ')) {
+    return null
+  }
+ 
+  const decodedToken = jwt.verify(auth.substring(7), process.env.JWT_SECRET)
+  return User.findById(decodedToken.id).populate('friends')
+}
+// highlight-end
+
+const startServer = (port) => {
+  const server = new ApolloServer({
+    typeDefs,
+    resolvers,
+  })
+
+  startStandaloneServer(server, {
+    listen: { port },
+    // highlight-start
+    context: async ({ req }) => {
+      const auth = req.headers.authorization
+      const currentUser = await getUserFromAuthHeader(auth)
+      return { currentUser }
+    },
+    // highlight-end
+  }).then(({ url }) => {
+    console.log(`Server ready at ${url}`)
+  })
+}
+
+module.exports = startServer
+```
+
+我们定义的代码首先从请求的 _Authorization_ 请求头中取出 token。辅助函数 _getUserFromAuthHeader_ 解码 token，并从数据库中查找对应的用户。如果 token 无效或找不到用户，函数返回 _null_。
+
+最后，context 字段 _currentUser_ 设为与请求者对应的用户对象；如果没找到用户，就设为 _null_：
+
+```js
+context: async ({ req }) => {
+  const auth = req.headers.authorization
+  const currentUser = await getUserFromAuthHeader(auth)
+  return { currentUser } // highlight-line
+},
+```
+
+context 的值作为_第三个参数_传给解析函数。_me_ 查询的解析函数非常简单：它只是返回当前登录的用户，这个用户从解析函数参数 _context_ 的 _currentUser_ 字段中取得：
 
 ```js
 Query: {
@@ -324,31 +656,57 @@ Query: {
 },
 ```
 
-### Friends list
+如果请求头中包含有效的 token，查询就返回该 token 所标识用户的详细信息。
 
-让我们完成应用的后端，使添加和编辑人员需要登录，并且添加的人员会自动添加到用户的好友列表中。
+![Apollo Studio 显示查询响应对象](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/50new.png)
 
-首先让我们从数据库中删除所有不在任何人的好友列表中的人。
+### 好友列表
 
-_addPerson_的改变是这样的。
+我们来完善后端：添加和编辑联系人需要登录，并且添加的联系人自动加入该用户的好友列表。
+
+首先把数据库中不在任何人好友列表里的联系人全部删除。
+
+*addPerson* 变更改动如下：
 
 ```js
 Mutation: {
+  // highlight-start
   addPerson: async (root, args, context) => {
-    const person = new Person({ ...args })
     const currentUser = context.currentUser
-
+ 
     if (!currentUser) {
-      throw new AuthenticationError("not authenticated")
+      throw new GraphQLError('not authenticated', {
+        extensions: {
+          code: 'UNAUTHENTICATED',
+        }
+      })
     }
+    // highlight-end
+
+    const nameExists = await Person.exists({ name: args.name })
+
+    if (nameExists) {
+      throw new GraphQLError(`Name must be unique: ${args.name}`, {
+        extensions: {
+          code: 'BAD_USER_INPUT',
+          invalidArgs: args.name,
+        },
+      })
+    }
+
+    const person = new Person({ ...args })
 
     try {
       await person.save()
-      currentUser.friends = currentUser.friends.concat(person)
-      await currentUser.save()
+      currentUser.friends = currentUser.friends.concat(person) // highlight-line
+      await currentUser.save() // highlight-line
     } catch (error) {
-      throw new UserInputError(error.message, {
-        invalidArgs: args,
+      throw new GraphQLError(`Saving person failed: ${error.message}`, {
+        extensions: {
+          code: 'BAD_USER_INPUT',
+          invalidArgs: args.name,
+          error
+        }
       })
     }
 
@@ -358,32 +716,44 @@ Mutation: {
 }
 ```
 
-如果不能从上下文中找到一个登录的用户，会抛出一个_AuthenticationError_。现在创建新的人是用_async/await_语法完成的，因为如果操作成功，创建的人将被添加到用户的好友列表中。
+如果从 context 中找不到已登录的用户，就抛出带有相应提示信息的 *GraphQLError*。创建新联系人现在用 *async/await* 语法完成，因为操作成功后，要把创建的人添加到该用户的好友列表中。
 
-我们也来增加将现有用户添加到好友列表的功能。改变的情况如下。
+我们再增加把某人添加到自己好友列表的功能。变更模式如下：
 
 ```js
 type Mutation {
   // ...
-  addAsFriend(
-    name: String!
-  ): User
+  addAsFriend(name: String!): User // highlight-line
 }
 ```
 
-还有改变的解析器。
+以及该变更的解析函数：
 
 ```js
   addAsFriend: async (root, args, { currentUser }) => {
-    const nonFriendAlready = (person) =>
-      !currentUser.friends.map(f => f._id.toString()).includes(person._id.toString())
-
     if (!currentUser) {
-      throw new AuthenticationError("not authenticated")
+      throw new GraphQLError('not authenticated', {
+        extensions: { code: 'UNAUTHENTICATED' },
+      })
     }
 
+    const nonFriendAlready = (person) =>
+      !currentUser.friends
+        .map((f) => f._id.toString())
+        .includes(person._id.toString())
+
     const person = await Person.findOne({ name: args.name })
-    if ( nonFriendAlready(person) ) {
+
+    if (!person) {
+      throw new GraphQLError("The name didn't found", {
+        extensions: {
+          code: 'BAD_USER_INPUT',
+          invalidArgs: args.name,
+        },
+      })
+    }
+
+    if (nonFriendAlready(person)) {
       currentUser.friends = currentUser.friends.concat(person)
     }
 
@@ -393,20 +763,20 @@ type Mutation {
   },
 ```
 
-注意解析器如何从上下文中<i>解构</i>登录的用户。所以不要把_currentUser_保存在一个函数中的单独变量中
+注意解析函数是如何从 context 中<i>解构</i>出登录用户的。也就是说，不需要在函数里把 *currentUser* 存到单独的变量中
 
 ```js
 addAsFriend: async (root, args, context) => {
   const currentUser = context.currentUser
 ```
 
-它被直接收到函数的参数定义中。
+而是直接在函数的参数定义里接收它：
 
 ```js
 addAsFriend: async (root, args, { currentUser }) => {
 ```
 
-下面的查询现在返回用户的好友列表。
+现在，下面的查询返回用户的好友列表：
 
 ```js
 query {
@@ -420,44 +790,44 @@ query {
 }
 ```
 
-后端的代码可以在[Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-5)分支<i>part8-5</i>找到。
+后端代码在 [Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-5) 的 <i>part8-5</i> 分支上。
 
 <div class="tasks">
 
-### Exercises 8.13.-8.16.
+### 练习 8.13.-8.16
 
-下面的练习很可能会破坏你的前端。先不要担心，前端将在下一章进行修复和扩展。
-#### 8.13: Database, part 1
+下面的练习很可能让你的前端出问题。暂时不用担心，下一章会修复并扩展前端。
 
-改变库中的应用，使其将数据保存到数据库中。你可以从[这里](https://github.com/fullstack-hy2020/misc/blob/master/library-schema.md)找到书籍和作者的<i>mongoose模式</i>。
+#### 8.13：数据库，第 1 部分
 
-让我们稍微改变一下图书graphql模式
+像本章开头那样，把图书馆应用代码重构成多个文件。小步前进，让应用始终可以运行。比如，可以用前端来确认重构后所有功能依然正常。
+
+然后修改应用，让它把数据存到数据库里。图书和作者的 <i>mongoose 模式</i>在[这里](https://github.com/fullstack-hy2020/misc/blob/master/library-schema.md)可以找到。
+
+我们稍微修改一下图书的 graphql 模式
 
 ```js
 type Book {
   title: String!
   published: Int!
-  author: Author!
+  author: Author! // highlight-line
   genres: [String!]!
   id: ID!
 }
-```
+```  
 
-这样一来，书籍对象就不再只有作者的名字，而是包含了作者的所有细节。
+让图书对象包含作者的全部详细信息，而不只是作者的名字。
 
-你可以假设用户不会尝试添加有问题的书籍或作者，所以你不必关心验证错误。
+可以假定用户不会尝试添加有问题的图书或作者，所以不必处理校验错误。
 
-下面这些东西还不一定能用。
+下列功能暂时<i>不</i>要求能正常工作：
 
-- 带有参数的_allBooks_查询
+- 带参数的 *allBooks* 查询
+- 作者对象的 *bookCount* 字段
+- 图书的 *author* 字段
+- *editAuthor* 变更
 
-- 作者对象的_bookCount_字段
-
-- 一本书的_作者_字段
-
-- _editAuthor_变体
-
-**注意**：尽管作者现在是一本书中的一个<i>对象</i>，但添加一本书的模式可以保持不变，只是将作者的<i>名称</i>作为一个参数给出。
+**注意**：尽管现在图书里的作者是一个<i>对象</i>，添加图书的模式仍可保持不变，只需把作者的 <i>name</i> 作为参数传入
 
 ```js
 type Mutation {
@@ -471,24 +841,24 @@ type Mutation {
 }
 ```
 
-#### 8.14: Database, part 2
+#### 8.14：数据库，第 2 部分
 
-完成程序，使所有的查询（让_allBooks_与参数_author_和_bookCount_字段的作者对象一起工作是不需要的）和改变工作。
+完善程序，使所有查询和变更都能正常工作（不要求让 *allBooks* 支持参数 *author*，也不要求作者对象的 *bookCount* 字段）。
 
-你可能会发现[这个](https://docs.mongodb.com/manual/reference/operator/query/in/)很有用。
+至于所有图书查询的 <i>genre</i> 参数，情况要棘手一些。解决办法很简单，但找到它可能让人头疼。[这篇文档](https://www.mongodb.com/docs/manual/tutorial/query-arrays/)可能对你有帮助。
 
-#### 8.15 Database, part 3
+#### 8.15 数据库，第 3 部分
 
-完成程序，使数据库验证错误（如书名或作者姓名太短）得到合理的处理。这意味着它们会导致_UserInputError_，并抛出一个合适的错误信息。
+完善程序，合理处理数据库校验错误（例如书名或作者名过短）。也就是说，遇到这类错误时要抛出带有合适错误消息的 [GraphQLError](https://www.apollographql.com/docs/apollo-server/data/errors/#custom-errors)。
 
-#### 8.16 user and logging in
+#### 8.16 用户与登录
 
-在你的应用中加入用户管理。像这样扩展模式。
+给应用添加用户管理。像下面这样扩展模式：
 
 ```js
 type User {
   username: String!
-  favouriteGenre: String!
+  favoriteGenre: String!
   id: ID!
 }
 
@@ -505,7 +875,7 @@ type Mutation {
   // ...
   createUser(
     username: String!
-    favouriteGenre: String!
+    favoriteGenre: String!
   ): User
   login(
     username: String!
@@ -514,12 +884,10 @@ type Mutation {
 }
 ```
 
-为查询_me_和新的改变_createUser_和=25784=创建解析器。
+为查询 *me* 以及新变更 *createUser* 和 *login* 编写解析函数。和教材中一样，可以假设所有用户的密码都是同一个硬编码值。
 
-_login_。像在教材中一样，你可以假设所有用户都有相同的硬编码密码。
+让变更 *addBook* 和 *editAuthor* 只有在请求带有有效 token 时才能执行。
 
-只有当请求包括一个有效的令牌时，才能使_addBook_和_editAuthor_的改变成为可能。
-
-(暂时不要担心修复前端。)
+（暂时不用考虑修复前端。）
 
 </div>

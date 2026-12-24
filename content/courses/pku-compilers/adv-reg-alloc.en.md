@@ -39,7 +39,7 @@ Based on the previous strategy, we can extend it into many other register alloca
 3. The next time the variable needs to be read or written, directly operate on the register's value, saving the overhead of memory access.
 4. If certain situations occur, such as a function call or a control-flow transfer, write all variables saved in registers back to the stack frame, and read them again the next time they are used.
 
-?> **Think:** Why do we need to do point 4?
+> **Think:** Why do we need to do point 4?
 
 This method confines the lifetime of registers to within a basic block, and is a local register allocation strategy. In the context of compiler technology, we usually call those basic-block-level algorithms “local” algorithms, function-level algorithms “global” algorithms, and program-level algorithms “interprocedural” algorithms. This is still quite different from what everyone understands as “global” and “local” from the perspective of programming languages.
 
@@ -107,7 +107,7 @@ The process of register allocation is essentially treating $N$ registers as $N$ 
 
 For a detailed introduction to and implementation of graph coloring, you can refer to the paper: [*Chaitin 1982, "Register allocation & spilling via graph coloring"*](https://doi.org/10.1145%2F800230.806984).
 
-?> The allocation result of a register allocation algorithm indeed depends on the algorithm itself, but you cannot judge whether a compiler's register allocation result is absolutely good or bad merely based on whether the compiler uses LSRA or graph coloring.
+> **Note:** The allocation result of a register allocation algorithm indeed depends on the algorithm itself, but you cannot judge whether a compiler's register allocation result is absolutely good or bad merely based on whether the compiler uses LSRA or graph coloring.
 <br><br>
 LSRA and graph coloring both have many implementation details that can be refined. For example, when there are insufficient registers, you can choose to spill some variables to the stack and put other variables into registers. This strategy of “choosing which variables to keep in registers” can itself be made very complex. You can consider many things: How long or short are the variables' live ranges? Is the frequency with which a variable is used high or low? Is the variable located inside many levels of loops? And so on. A well-implemented LSRA may differ vastly in allocation results from a poorly implemented LSRA.
 <br><br>

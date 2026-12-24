@@ -142,5 +142,5 @@ JavaScript 是一种在浏览器中运行的编程语言。它是一种非常强
 
 几乎所有 Web 浏览器都将 JavaScript 实现为即时编译器（Just In Time compiler），动态地将 JavaScript 转换为机器码[^2]。许多现代桌面应用程序（尤其是 Slack 的桌面客户端）实际上是用 Electron 框架编写的，而该框架实际上就是一个运行 JavaScript 的精简版 Web 浏览器。
 
-[^1]：它被称为根（root），因为文件系统可以被视为一棵树，而这里正是树的起点。
-[^2]：冷知识：快速运行 JavaScript 被认为如此重要，以至于 ARM 最近引入了一条专用指令 FJCVTZS（Floating-point Javascript Convert to Signed fixed-point, rounding toward Zero），专门用于处理 JavaScript 的数学运算方式。
+[^1]: 它被称为根（root），因为文件系统可以被视为一棵树，而这里正是树的起点。
+[^2]: 冷知识：快速运行 JavaScript 被认为如此重要，以至于 ARM 最近引入了一条专用指令 FJCVTZS（Floating-point Javascript Convert to Signed fixed-point, rounding toward Zero），专门用于处理 JavaScript 的数学运算方式。

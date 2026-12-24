@@ -35,15 +35,6 @@
 * 算术和逻辑 R-Type 或 I-Type 指令：ALU 的输出（`alu`），现在同时连接到`addr`和新的多路选择器。
 * 加载指令：DMEM 的输出（`mem`）。
 
-<!-- ::::{figure}
-:label: anim-datapath-lw
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-load.pptx
-:width: 100%
-:title: "Slides tracing through the `lw` Datapath."
-:::
-The `lw` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
-
 ### 追踪加载数据通路
 
 回想一下，[load](#sec-load-word)指令是[I-Type](#sec-rv-load)，因为它们读取一个寄存器、具有一个立即数，并将从内存读取的 32 位值写入一个寄存器。
@@ -315,8 +306,6 @@ _状态元件更新_：
 
 让我们逐步走一遍分支指令（B-Type）更新后的数据通路：
 
-<!-- <iframe src='https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-branch.pptx' width='100%' height='600px' frameborder='0'> -->
-
 <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTmG8BNrBej6JPZP0ojYqkOD7YGviC9zxdYq340Lr6970db52IUXk4_5-v8tt4Cpw/pubembed?start=false&loop=false" frameborder="0" width="100%" height="600px" title="Slide walkthrough of datapath for branch instructions."></iframe>
 
 1. **取指**：在时钟周期开始时，读取 PC 并从 IMEM 中取出当前指令。
@@ -439,15 +428,6 @@ _状态元件更新_：
 
 ### 追踪 `jal` 数据通路
 
-<!-- ::::{figure}
-:label: anim-datapath-jal
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-jal.pptx
-:width: 100%
-:title: "Slides tracing through the `jal` Datapath."
-:::
-The `jal` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 官方讲座视频（YouTube）：《逐步追踪 `jal` 数据通路的幻灯片》<https://docs.google.com/presentation/d/e/2PACX-1vRG-3tt1Kr0wyvIhKtNd4_QUT38Kn7gL8ulf_jXpKi8sUlQJ4Vk9cRW0woMIXuXbQ/pubembed?start=false&loop=false>
 
 *`jal` 数据通路。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1NTWJNNbw4Pk-2SlUlo8JLNw8fOSHKXvQ/edit?usp=sharing)。*
@@ -466,8 +446,6 @@ The `jal` datapath. Use the menu bar to trace through the animation or download 
 
     在下一个时钟上升沿附近，`wdata`、`RegWEn` 和 `rd` 应在 RegFile 的建立时间和保持时间期间保持稳定。
 
-
-
 ### 针对 `jalr` 的数据通路更新
 
 为了支持 `jalr`：
@@ -478,15 +456,6 @@ The `jal` datapath. Use the menu bar to trace through the animation or download 
 我们**不需要对数据通路做任何更新**来支持 `jalr`！因为 `jalr` 是 I-Type，立即数生成器模块已经支持它。相反，对于 `jalr`，我们需要相应地设置控制信号。
 
 ### 追踪 `jalr` 数据通路
-
-<!-- ::::{figure}
-:label: anim-datapath-jalr
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-jalr.pptx
-:width: 100%
-:title: "Slides tracing through the `jalr` Datapath."
-:::
-The `jalr` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `jalr` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTeMjM-GcVH1ueYM4pQwmgUPEBfKJ4xf3PgkGmcv3eYiSOGlLuUZ4ty02YeXq1gqw/pubembed?start=false&loop=false>
 
@@ -548,15 +517,6 @@ The `jalr` datapath. Use the menu bar to trace through the animation or download
 
 ### 追踪 `lui` 数据通路
 
-<!-- ::::{figure}
-:label: anim-datapath-lui
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-lui.pptx
-:width: 100%
-:title: "Slides tracing through the `lui` Datapath."
-:::
-The `lui` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 官方讲座视频（YouTube）：《追踪 `lui` 数据通路的幻灯片》<https://docs.google.com/presentation/d/e/2PACX-1vQaJ2vmNAHWYtsHOqepOlL_mOnOM3HPvfvhTAO_CLlNLoEo17GiOuslYVycWHUb_w/pubembed?start=false&loop=false>
 
 *`lui` 数据通路。使用菜单栏逐步查看动画，或访问 [原始 Google 幻灯片](https://docs.google.com/presentation/d/11CKXsYN9z-0RRWkwVz-Ae6ZvZIcirluV/edit?usp=sharing)。*
@@ -590,15 +550,6 @@ The `lui` datapath. Use the menu bar to trace through the animation or download 
 > [^dont-care]: 请查看 [存储指令的控制信号](#sec-control-store)，以了解“无关项”的解释。
 
 ### 追踪 `auipc` 数据通路
-
-<!-- ::::{figure}
-:label: anim-datapath-auipc
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-auipc.pptx
-:width: 100%
-:title: "Slides tracing through the `auipc` Datapath."
-:::
-The `auipc` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《逐步追踪 `auipc` 数据通路的幻灯片》<https://docs.google.com/presentation/d/e/2PACX-1vQTNKmHKQSo2p_zRGfFjMYdnQ5QoIcEeFI57fdjlvmkOQJKbXAZ42_Y6x5iT8TNGw/pubembed?start=false&loop=false>
 

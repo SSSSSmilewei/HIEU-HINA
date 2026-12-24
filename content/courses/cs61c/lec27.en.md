@@ -532,39 +532,6 @@ Fully associative caches are not common in modern processors. Because of the add
 
 [^power]: Read more in _Computer Organization: A Quantitative Appproach_, 5th edition, Section 2.1.
 
-<!--
-
-### Visuals
-
-:::{figure} images/fully-associative-cache-lru.png
-:label: fig-fully-associative-cache-lru
-:width: 60%
-:alt: "Fully associative cache table with least-recently-used replacement metadata."
-A fully associative cache with LRU replacement policy.
-:::
-
-:::{figure} images/warmed-up-cache-can-still-miss.png
-:label: fig-warmed-up-cache-can-still-miss
-:width: 60%
-:alt: "Example showing that a warmed-up cache can still miss due to replacement and access pattern."
-Even a fully warmed-up cache can still produce a miss.
-:::
-
-:::{figure} images/fully-associative-lru-write-back.png
-:label: fig-fully-associative-lru-write-back
-:width: 60%
-:alt: "Fully associative cache state using LRU replacement and write-back dirty tracking."
-A fully associative cache using LRU replacement and a write-back policy.
-:::
-
-:::{figure} images/placement-policies.png
-:label: fig-placement-policies
-:width: 75%
-:alt: "Placement-policy spectrum from fully associative through set-associative to direct-mapped."
-The spectrum of cache placement policies from fully associative to direct mapped.
-:::
-1-->
-
 ## Direct Mapped Cache
 
 ### Learning Outcomes
@@ -605,8 +572,6 @@ Consider our visualization for a 16B, direct-mapped cache with 4B blocks in fig-
 *A [cold](#sec-cache-temperatures) snapshot of a 16B direct-mapped cache with 4B blocks and a dirty bit for write-back.*
 
 On the surface, the direct mapped cache looks very similar to that of our [fully associative cache](#fig-fa-valid). We discuss how the direct mapped placement policy shortens the tag width and impacts the identification procedure to determine a cache hit.
-
-<!-- ## TODO: gotta put in the crazy coloring with indices, etc.-->
 
 #### Tag, Index, and Offset
 
@@ -1020,66 +985,6 @@ We are finally ready to revisit the tradeoffs of design choices. Below, placemen
 **Write policies**:
 
 > The official notes here embed content from another section (#tab-cache-write); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/caches-ii/>
-
-<!--
-
-### And in Conclusion$\dots$
-
-We use caches to make our access to data faster. When working with main memory (RAM), the
-main problem faced is the fact that access to the main memory is very slow. In fact, modern
-processors take about 100 instruction cycles or more to access the main memory, meaning
-memory accesses become the bottleneck of our programs. Caches help fix this problem for us–
-they hold a portion of the data in main memory that we might access again later on. They are
-closer to the processor in the memory hierarchy, and thus accessing a cache is much faster than
-accessing the main memory.
-
-:::{embed} #fig-von-neumann-cache
-:::
-
-As seen above, the access to cache is the middle step between the CPU asking for a memory bit,
-and the actual main memory access - if the data is not found in the cache, only then is main
-memory accessed. This way unnecessary trips to main memory are avoided. One important detail
-is that caches are much smaller in size than main memory - this is why we have to be efficient in
-what we hold in caches.
-
-When we are saving data in caches, we need to be as efficient as possible. In order to do this, we
-make use of locality. We have two different kinds of locality to consider.
-
-* **Temporal Locality**: If we have accessed a piece of information recently, it is possible that we
-will access it again. So, we hold this data in the cache.
-* **Spatial Locality**: If we have accessed a memory location recently, it is probable that we will
-access the neighboring addresses as well. So, we also keep the neighboring addresses within
-the cache. An example is array accesses - if we access the 0th element of an array, it is probable
-we will also access the 1st one.
-
-#### Understanding T/I/O
-
-Note that caches hold the data in blocks that have a size equal to the block size of the cache. When
-working with caches, we have to be able to break down the memory addresses we work with to
-understand where they fit into our caches. There are three fields:
-
-* **Tag**: Used to distinguish different blocks that use the same index.
-
-Number of Tag Bits = (# bits in memory address) - Index Bits - Offset Bits
-
-* **Index**: The set that this piece of memory will be placed in.
-Number of Index Bits = log2
-(# of Indices)
-* **Offset**: The location of the byte in the block.
-Number of Offset Bits = log2
-(Block Size)
-
-Given these definitions, the following is true:
-log2
-(memory size) = # memory address bits = # tag bits + # index bits + # offset bits
-Another useful equality to remember is:
-cache size = block size ∗ num b
-
-#TAG INDEX OFFSET LAYOUT
-
-As seen above, the tag bits are to the left (most significant), the index bits are in the middle, and
-the offset bits are to the right (least significant).
--->
 
 ### Textbook Readings
 

@@ -156,7 +156,7 @@ The last step is linking; all the preceding steps are compilation. It is not har
 
 Going a step further, we can write a script to check whether the source files of our compiler have changed. If not, we do not recompile this file. In fact, this is what `Makefile` does. We can write the previous Shell script in the form of `Makefile`:
 
-!> Warning: When Docsify renders a code block, it will replace the tab indentation inside it [all replaced with spaces](https://github.com/markedjs/marked/issues/1668), but only tab indentation can be used in `Makefile`, so do not copy the code below directly from the web page.
+> **Warning:** Warning: When Docsify renders a code block, it will replace the tab indentation inside it [all replaced with spaces](https://github.com/markedjs/marked/issues/1668), but only tab indentation can be used in `Makefile`, so do not copy the code below directly from the web page.
 
 ```makefile
 compiler: lexer.o parser.o ast.o

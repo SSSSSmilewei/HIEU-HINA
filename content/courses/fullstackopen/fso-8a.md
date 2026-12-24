@@ -1,24 +1,24 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们在课程的前几部分中熟悉的REST，长期以来一直是实现服务器为浏览器提供接口的最普遍的方式，一般来说，也是网络上不同应用之间的整合。
+REST 在本课程前面几部分里已经很熟悉了。长期以来，它一直是服务器向浏览器提供接口最常见的方式，也是网络上不同应用彼此集成的主流做法。
 
-近年来，由Facebook开发的[GraphQL](http://graphql.org/)在网络应用和服务器之间的通信中变得流行起来。
+近年来，由 Facebook 开发的 [GraphQL](http://graphql.org/) 在 Web 应用与服务器的通信中流行起来。
 
-GraphQL的理念与REST非常不同。REST是<i>基于资源的</i>。每个资源，例如一个<i>用户</i>，都有自己的地址来识别，例如<i>/users/10</i>。对资源进行的所有操作都是通过对其URL的HTTP请求完成的。该操作取决于所使用的HTTP方法。
+GraphQL 的设计理念与 REST 大不相同。REST 是<i>基于资源的</i>。每个资源，比如一个<i>用户</i>，都有自己的地址来标识它，例如 <i>/users/10</i>。对资源的所有操作都通过向它的 URL 发送 HTTP 请求来完成。具体做什么操作，取决于使用的 HTTP 方法。
 
-REST的基于资源的特性在大多数情况下都很好用。然而，它有时也会有点尴尬。
+REST 这种基于资源的方式在大多数情况下都很好用。不过，有时候它会显得有点别扭。
 
-让我们考虑下面的例子：我们的bloglist应用包含某种社会媒体功能，我们想显示一个由用户添加的所有博客的列表，这些用户在我们关注的任何博客上发表过评论。
+看下面这个例子：我们的 bloglist 应用带有某种社交功能，现在想显示一个博客列表。列表里的博客由这样一些用户添加：他们评论过我们所关注的用户的某篇博客。
 
-如果服务器实现了REST API，我们可能需要从浏览器中进行多次HTTP请求，才能得到我们想要的所有数据。这些请求也会返回很多不必要的数据，而且浏览器上的代码可能会相当复杂。
+如果服务器实现的是 REST API，浏览器大概要发送多个 HTTP 请求，才能拿齐想要的数据。这些请求还会返回大量用不上的数据，浏览器端的代码多半也会相当复杂。
 
-如果这是一个经常使用的功能，可以有一个REST端点来实现。然而，如果有很多这样的场景，为所有这些场景实现REST端点将变得非常费力。
+如果这个功能经常用到，可以专门为它做一个 REST 接口地址。可是如果类似的场景很多，为每一个都实现 REST 接口地址就会非常费力。
 
-GraphQL服务器非常适用于这类情况。
+GraphQL 服务器很适合应对这类情况。
 
-GraphQL的主要原理是，浏览器上的代码形成一个描述所需数据的<i>查询</i>，并通过HTTP POST请求将其发送到API。与REST不同，所有GraphQL查询都被发送到同一个地址，其类型是POST。
+GraphQL 的核心原理是：浏览器端的代码构造一个描述所需数据的<i>查询（query）</i>，再用 HTTP POST 请求把它发给 API。与 REST 不同，所有 GraphQL 查询都发往同一个地址，请求类型都是 POST。
 
-上述场景中描述的数据可以通过（大致）以下查询来获取。
+上面场景中描述的数据，可以用（大致）如下的查询来获取：
 
 ```bash
 query FetchBlogsQuery {
@@ -38,9 +38,9 @@ query FetchBlogsQuery {
 }
 ```
 
-"FetchBlogsQuery "的内容可以大致解释为：找到一个名为 "mluukkai "的用户，对于他的每个 "followedUsers"，找到他们所有的 "博客"，对于每个博客，所有的 "评论"，对于每个写评论的 "用户"，找到他们的 "博客"，并返回其中的 "title"。
+`FetchBlogsQuery` 的内容可以大致这样理解：找到名为 `"mluukkai"` 的用户，对他的每个 `followedUsers`，找出他们的全部 `blogs`；对每篇博客，找出它的全部 `comments`；对写下每条评论的 `user`，找出他们的 `blogs`，并返回每篇博客的 `title`。
 
-服务器的响应将是关于以下JSON对象。
+服务器返回的响应大致是下面这样的 JSON 对象：
 
 ```bash
 {
@@ -77,13 +77,13 @@ query FetchBlogsQuery {
 }
 ```
 
-应用逻辑保持简单，而浏览器上的代码通过一次查询就能得到它所需要的数据。
+应用逻辑保持简单，浏览器端的代码只用一个查询就能拿到它恰好需要的数据。
 
-### Schemas and queries
+### 模式与查询
 
-我们将通过实现第二和第三章节中的电话簿应用的GraphQL版本来了解GraphQL的基础知识。
+我们通过为第 2 和第 3 部分的电话簿应用实现一个 GraphQL 版本，来了解 GraphQL 的基础知识。
 
-在所有GraphQL应用的核心是一个[模式](https://graphql.org/learn/schema/)，它描述了在客户端和服务器之间发送的数据。我们的电话簿的初始模式如下。
+所有 GraphQL 应用的核心都是[模式（schema）](https://graphql.org/learn/schema/)，它描述客户端和服务器之间传递的数据。我们电话簿的初始模式如下：
 
 ```js
 type Person {
@@ -91,7 +91,7 @@ type Person {
   phone: String
   street: String!
   city: String!
-  id: ID!
+  id: ID! 
 }
 
 type Query {
@@ -101,19 +101,17 @@ type Query {
 }
 ```
 
-该模式描述了两种[类型](https://graphql.org/learn/schema/#type-system)。第一个类型，<i>人</i>，决定了人有五个字段。其中四个字段是<i>String</i>类型，它是GraphQL的[标量类型](https://graphql.org/learn/schema/#scalar-types)之一。
+这个模式描述了两个[类型](https://graphql.org/learn/schema/#type-system)。第一个类型 <i>Person</i> 规定每个人有五个字段。其中四个字段是 <i>String</i> 类型，它是 GraphQL 的[标量类型（scalar types）](https://graphql.org/learn/schema/#scalar-types)之一。除 <i>phone</i> 外，所有 String 字段都必须有值，模式中用感叹号标明这一点。字段 <i>id</i> 的类型是 <i>ID</i>。<i>ID</i> 字段是字符串，但 GraphQL 保证它们唯一。
 
-除了<i>phone</i>，所有的String字段都必须被赋予一个值。这在模式上以感叹号标示。字段<i>id</i>的类型是<i>ID</i>。<i>ID</i>字段是字符串，但GraphQL确保它们是唯一的。
+第二个类型是 [Query](https://graphql.org/learn/schema/#the-query-and-mutation-types)。几乎每个 GraphQL 模式都会描述一个 Query，用来说明可以向 API 发起哪些查询。
 
-第二种类型是 [查询](https://graphql.org/learn/schema/#the-query-and-mutation-types)。实际上每个GraphQL模式都描述了一个查询，它告诉人们可以对API进行什么样的查询。
+电话簿描述了三个不同的查询。*personCount* 返回一个整数，*allPersons* 返回一组 <i>Person</i> 对象，*findPerson* 接收一个字符串参数，返回一个 <i>Person</i> 对象。
 
-电话簿描述了三种不同的查询。_personCount_返回一个整数，_allPersons_返回一个<i>Person</i>对象的列表，<i>findPerson</i>给出一个字符串参数，它返回一个<i>Person</i>对象。
+同样，感叹号用来标明哪些返回值和参数是<i>非空的（Non-Null）</i>。*personCount* 一定会返回一个整数。查询 *findPerson* 必须传入一个字符串参数，它返回一个 <i>Person</i> 对象或 <i>null</i>。*allPersons* 返回一组 <i>Person</i> 对象，列表中不含任何 <i>null</i> 值。
 
-同样，感叹号被用来标记哪些返回值和参数是<i>非空的</i>。_personCount_肯定会返回一个整数。查询_findPerson_必须给一个字符串作为参数。该查询返回一个<i>Person</i>-object或<i>null</i>。_allPersons_返回一个<i>Person</i>对象的列表，并且这个列表不包含任何<i>null</i>值。
+也就是说，模式描述了客户端可以向服务器发送哪些查询、查询可以带什么样的参数，以及查询返回什么样的数据。
 
-所以模式描述了客户端可以向服务器发送什么查询，查询可以有什么样的参数，以及查询返回什么样的数据。
-
-最简单的查询，_personCount_，看起来如下。
+最简单的查询 *personCount* 如下所示：
 
 ```js
 query {
@@ -121,7 +119,7 @@ query {
 }
 ```
 
-假设我们的应用保存了三个人的信息，响应会是这样的。
+假设应用里已经保存了三个人的信息，响应会是这样：
 
 ```js
 {
@@ -131,8 +129,8 @@ query {
 }
 ```
 
-获取所有的人的信息的查询，_allPersons_，有点复杂。因为该查询返回一个<i>Person</i>对象的列表，该查询必须说明
-<i>which [fields](https://graphql.org/learn/queries/#fields)</i> of the objects the query returns:
+获取所有人信息的查询 *allPersons* 稍微复杂一些。因为它返回一组 <i>Person</i> 对象，所以查询必须说明返回对象的<i>哪些[字段](https://graphql.org/learn/queries/#fields)</i>：
+
 ```js
 query {
   allPersons {
@@ -142,7 +140,7 @@ query {
 }
 ```
 
-响应可能如下所示：
+响应可能是这样：
 
 ```js
 {
@@ -165,7 +163,7 @@ query {
 }
 ```
 
-可以使查询返回模式中描述的任何字段。例如，下面的情况也是可以的。
+查询可以要求返回模式中描述的任意字段。例如，下面这样也可以：
 
 ```js
 query {
@@ -177,22 +175,22 @@ query {
 }
 ```
 
-最后一个例子显示了一个需要一个参数的查询，并返回一个人的详细信息。
+最后一个例子是带参数的查询，它返回某一个人的详细信息。
 
 ```js
 query {
   findPerson(name: "Arto Hellas") {
-    phone
-    city
+    phone 
+    city 
     street
     id
   }
 }
 ```
 
-所以，首先，参数用圆括号描述，然后返回值对象的字段用大括号列出。
+可以看到，先在圆括号里写参数，再在花括号里列出返回值对象的字段。
 
-响应是这样的。
+响应如下：
 
 ```js
 {
@@ -207,17 +205,17 @@ query {
 }
 ```
 
-返回值被标记为nullable，所以如果我们搜索一个未知的细节
+返回值被标记为可空，所以如果我们查询一个不存在的
 
 ```js
 query {
   findPerson(name: "Joe Biden") {
-    phone
+    phone 
   }
 }
 ```
 
-返回值是<i>null</i>。
+返回值就是 <i>null</i>。
 
 ```js
 {
@@ -227,32 +225,29 @@ query {
 }
 ```
 
-正如你所看到的，GraphQL查询和返回的JSON对象之间存在着直接的联系。我们可以认为，查询描述了它想要什么样的数据作为响应。
+可以看到，GraphQL 查询与返回的 JSON 对象之间有直接的对应关系。可以认为，查询描述的就是它希望响应中包含什么样的数据。这和 REST 查询的区别非常明显：在 REST 中，URL 和请求类型与返回数据的形式毫无关系。
 
-与REST查询的区别是明显的。在REST中，URL和请求的类型与返回数据的形式没有关系。
+GraphQL 查询只描述服务器和客户端之间传递的数据。在服务器端，数据怎么组织、怎么保存都随我们的便。
 
-GraphQL查询只描述了在服务器和客户端之间移动的数据。在服务器上，数据可以以任何我们喜欢的方式组织和保存。
-
-尽管它的名字，GraphQL实际上与数据库没有任何关系。它并不关心数据是如何被保存的。
-
-GraphQL API使用的数据可以被保存到关系数据库、文档数据库或其他服务器，GraphQL服务器可以通过REST等方式访问。
+尽管名字里带 QL，GraphQL 其实和数据库没有任何关系。它不关心数据是怎么保存的。GraphQL API 使用的数据可以存在关系数据库、文档数据库里，也可以存在别的服务器上，由 GraphQL 服务器通过 REST 等方式访问。
 
 ### Apollo Server
 
-让我们用当今领先的库实现一个GraphQL服务器。[Apollo Server](https://www.apollographql.com/docs/apollo-server/)。
+我们用当下领先的库 [Apollo Server](https://www.apollographql.com/docs/apollo-server/) 来实现一个 GraphQL 服务器。
 
-用_npm init_创建一个新的npm项目，并安装所需的依赖项。
+用 *npm init* 创建一个新的 npm 项目，并安装所需依赖。
 
 ```bash
-npm install apollo-server graphql
+npm install @apollo/server graphql
 ```
 
-同时在你的项目根目录下创建一个`index.js`文件。
+再在项目根目录下创建一个 `index.js` 文件。
 
-初始代码如下。
+初始代码如下：
 
 ```js
-const { ApolloServer, gql } = require('apollo-server')
+const { ApolloServer } = require('@apollo/server')
+const { startStandaloneServer } = require('@apollo/server/standalone')
 
 let persons = [
   {
@@ -277,12 +272,12 @@ let persons = [
   },
 ]
 
-const typeDefs = gql`
+const typeDefs = `
   type Person {
     name: String!
     phone: String
     street: String!
-    city: String!
+    city: String! 
     id: ID!
   }
 
@@ -307,12 +302,14 @@ const server = new ApolloServer({
   resolvers,
 })
 
-server.listen().then(({ url }) => {
+startStandaloneServer(server, {
+  listen: { port: 4000 },
+}).then(({ url }) => {
   console.log(`Server ready at ${url}`)
 })
 ```
 
-代码的核心是一个_ApolloServer_，它被赋予两个参数。
+代码的核心是一个 [ApolloServer](https://www.apollographql.com/docs/apollo-server/api/apollo-server/)，它接收两个参数：
 
 ```js
 const server = new ApolloServer({
@@ -321,11 +318,11 @@ const server = new ApolloServer({
 })
 ```
 
-第一个参数，_typeDefs_，包含GraphQL模式。
+第一个参数 *typeDefs* 包含 GraphQL 模式。
 
-第二个参数是一个对象，它包含服务器的[解析器](https://www.apollographql.com/docs/tutorial/resolvers/)。这些是代码，它定义了<i>如何</i>回应GraphQL查询。
+第二个参数是一个对象，包含服务器的[解析函数（resolver）](https://www.apollographql.com/docs/apollo-server/data/resolvers/)。这些代码定义了<i>如何</i>响应 GraphQL 查询。
 
-解析器的代码如下。
+解析函数的代码如下：
 
 ```js
 const resolvers = {
@@ -338,7 +335,7 @@ const resolvers = {
 }
 ```
 
-正如你所看到的，解析器对应于模式中描述的查询。
+可以看到，解析函数与模式中描述的查询一一对应。
 
 ```js
 type Query {
@@ -348,9 +345,9 @@ type Query {
 }
 ```
 
-所以在<i>Query</i>下有一个字段，用于描述模式中的每个查询。
+所以，模式中描述的每个查询，在 <i>Query</i> 下都有一个对应的字段。
 
-该查询
+查询
 
 ```js
 query {
@@ -358,15 +355,15 @@ query {
 }
 ```
 
-有解析器
+对应的解析函数是
 
 ```js
 () => persons.length
 ```
 
-所以对查询的响应是数组_persons_的长度。
+所以这个查询的响应就是数组 *persons* 的长度。
 
-取出所有人员的查询
+获取所有人的查询
 
 ```js
 query {
@@ -376,7 +373,7 @@ query {
 }
 ```
 
-有一个解析器，从_persons_数组中返回<i>所有</i>对象。
+它的解析函数返回 *persons* 数组中的<i>全部</i>对象。
 
 ```js
 () => persons
@@ -384,7 +381,7 @@ query {
 
 ### Apollo Studio Explorer
 
-让我们在<i>package.json</i>中添加以下脚本来运行应用：
+在 <i>package.json</i> 中添加下列脚本，用来运行应用：
 
 ```json
 {
@@ -397,65 +394,87 @@ query {
 }
 ```
 
-当Apollo服务器在开发模式下运行时，页面[http://localhost:4000](http://localhost:4000)有一个按钮<i>查询你的服务器</i>，将我们带到[Apollo Studio Explorer](https://www.apollographql.com/docs/studio/explorer/explorer/)。  这对开发者来说非常有用，可以用来对服务器进行查询。
+Apollo 服务器以开发模式运行时，访问页面 [http://localhost:4000](http://localhost:4000) 会进入 [GraphOS Studio Explorer](https://www.apollographql.com/docs/graphos/platform/explorer)。它对开发者很有用，可以用来向服务器发送查询。
 
-让我们来试试吧。
+我们来试一下：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1x.png)
+![Apollo Studio 中的示例查询，响应为 allPersons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1x.png)
 
-在左边的资源管理器显示了它根据模式自动生成的API文档。
+Explorer 左侧显示的是它根据模式自动生成的 API 文档。
 
-### Parameters of a resolver
+### VS Code 中的模式语法高亮
 
-获取一个人的查询
+我们代码里的模式是用模板字面量语法定义的：
+
+```js
+const typeDefs = `
+  type Person {
+    name: String!
+    phone: String
+    street: String!
+    city: String! 
+    id: ID!
+  }
+
+  type Query {
+    personCount: Int!
+    allPersons: [Person!]!
+    findPerson(name: String!): Person
+  }
+`
+```
+
+模式包含结构信息，但在代码编辑器里整段内容是同一种颜色，Prettier 之类的自动格式化工具也无法格式化它。安装 [GraphQL: Language Feature Support](https://marketplace.visualstudio.com/items?itemName=GraphQL.vscode-graphql) 扩展后，VS Code 就能对 GraphQL 模式做语法高亮，还能提供自动补全等功能。
+
+我们需要用某种方式告诉扩展：_typeDefs_ 里装的是 GraphQL。做法有好几种。这里我们在模板字面量字符串前面加上表明类型的注释 _/* GraphQL */_：
+
+![在模板字面量字符串前加上 /* GraphQL */ 注释后，VS Code 对 GraphQL 模式做语法高亮](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/1z.png)
+
+现在语法高亮生效了。这个注释帮助已安装的扩展把字符串识别为 GraphQL，从而提供智能编辑功能，但它不影响应用运行。Prettier 现在也能格式化这个模式了。
+
+### 解析函数的参数
+
+查询单个人的语句
 
 ```js
 query {
   findPerson(name: "Arto Hellas") {
-    phone
-    city
+    phone 
+    city 
     street
   }
 }
 ```
 
-有一个与之前不同的解析器，因为它被赋予了<i>两个参数</i>。
+对应的解析函数和前面几个不同，因为它接收了<i>两个参数</i>：
 
 ```js
 (root, args) => persons.find(p => p.name === args.name)
 ```
 
-第二个参数，_args_，包含查询的参数。
+第二个参数 *args* 包含查询的参数。解析函数从数组 *persons* 中返回名字与 <i>args.name</i> 相同的那个人。它用不到第一个参数 *root*。
 
-然后解析器从数组_persons_中返回名字与<i>args.name</i>的值相同的人。
+实际上，所有解析函数都会收到[四个参数](https://www.graphql-tools.com/docs/resolvers#resolver-function-signature)。在 JavaScript 中，用不到的参数可以不定义。本部分后面会用到解析函数的第一个和第三个参数。
 
-解析器不需要第一个参数_root_。
+### 默认解析函数
 
-事实上，所有的解析器函数都被赋予了[四个参数](https://www.graphql-tools.com/docs/resolvers#resolver-function-signature)。在JavaScript中，如果不需要这些参数，就不需要定义它们。我们将在本章节的后面使用解析器的第一个和第三个参数。
-
-### The default resolver
-
-当我们做一个查询时，比如说
+当我们发起一个查询，例如
 
 ```js
 query {
   findPerson(name: "Arto Hellas") {
-    phone
-    city
+    phone 
+    city 
     street
   }
 }
 ```
 
-服务器知道要准确地送回查询所需的字段。那是怎么发生的呢？
+服务器知道只返回查询要求的那些字段。这是怎么做到的呢？
 
-GraphQL服务器必须为模式中每种类型的<i>每个</i>字段定义解析器。
+GraphQL 服务器必须为模式中每个类型的<i>每个</i>字段定义解析函数。到目前为止，我们只给 <i>Query</i> 类型的字段（也就是应用的各个查询）定义了解析函数。
 
-到目前为止，我们只为<i>Query</i>类型的字段定义了解析器，所以是为应用的每个查询定义的。
-
-因为我们没有为<i>Person</i>类型的字段定义解析器，Apollo已经为它们定义了[默认解析器](https://www.graphql-tools.com/docs/resolvers/#default-resolver)。
-
-它们的工作方式如下所示。
+我们没有为 <i>Person</i> 类型的字段定义解析函数，所以 Apollo 为它们定义了[默认解析函数](https://www.graphql-tools.com/docs/resolvers/#default-resolver)。它们的工作方式如下所示：
 
 ```js
 const resolvers = {
@@ -476,12 +495,11 @@ const resolvers = {
 }
 ```
 
-默认解析器返回对象的相应字段的值。对象本身可以通过解析器的第一个参数_root_访问。
+默认解析函数返回对象中对应字段的值。对象本身可以通过解析函数的第一个参数 *root* 访问。
 
-如果默认解析器的功能足够了，你就不需要定义你自己的解析器。也可以只为一个类型的某些字段定义解析器，并让默认解析器处理其余的字段。
+如果默认解析函数的功能已经够用，就不必自己定义。也可以只为某个类型的部分字段定义解析函数，其余字段交给默认解析函数处理。
 
-例如，我们可以定义所有人员的地址是
-<i>Manhattan New York</i> by hard-coding the following to the resolvers of the street and city fields of the type <i>Person</i>:
+例如，我们可以把下面的代码硬编码到 <i>Person</i> 类型的 street 和 city 字段的解析函数中，让所有人的地址都变成 <i>Manhattan New York</i>：
 
 ```js
 Person: {
@@ -490,15 +508,15 @@ Person: {
 }
 ```
 
-### Object within an object
+### 对象中的对象
 
-让我们稍微修改一下模式
+我们稍微修改一下模式
 
 ```js
   // highlight-start
 type Address {
   street: String!
-  city: String!
+  city: String! 
 }
   // highlight-end
 
@@ -516,23 +534,48 @@ type Query {
 }
 ```
 
-所以一个人现在有一个类型为<i>Address</i>的字段，其中包含街道和城市。
+现在每个人都有一个 <i>Address</i> 类型的字段，它包含街道和城市。
 
-需要地址的查询变成了
+数组中保存的对象并没有 <i>address</i> 字段，所以默认解析函数不够用了。我们为 <i>Person</i> 类型的 <i>address</i> 字段添加一个解析函数：
+
+```js
+const resolvers = {
+  Query: {
+    personCount: () => persons.length,
+    allPersons: () => persons,
+    findPerson: (root, args) =>
+      persons.find(p => p.name === args.name)
+  },
+  // highlight-start
+  Person: {
+    address: (root) => {
+      return { 
+        street: root.street,
+        city: root.city
+      }
+    }
+  }
+  // highlight-end
+}
+```
+
+这样，每次返回 <i>Person</i> 对象时，字段 <i>name</i>、<i>phone</i> 和 <i>id</i> 由默认解析函数返回，而字段 <i>address</i> 由我们自己定义的解析函数生成。解析函数的参数 *root* 就是这个人对象，所以地址的街道和城市可以从它的字段中取得。
+
+需要地址的查询变成
 
 ```js
 query {
   findPerson(name: "Arto Hellas") {
-    phone
+    phone 
     address {
-      city
+      city 
       street
     }
   }
 }
 ```
 
-响应现在是一个人的对象，它<i>包含</i>一个地址对象。
+响应现在是一个人对象，其中<i>包含</i>一个地址对象。
 
 ```js
 {
@@ -548,7 +591,7 @@ query {
 }
 ```
 
-我们仍然以之前的方式在服务器中保存人员。
+服务器里保存人的方式和之前一样。
 
 ```js
 let persons = [
@@ -563,44 +606,37 @@ let persons = [
 ]
 ```
 
-保存在服务器中的人物对象与模式中描述的GraphQL类型<i>Person</i>对象不完全相同。
+服务器里保存的人对象，与模式中描述的 GraphQL 类型 <i>Person</i> 的对象并不完全相同。
 
-与<i>Person</i>类型相反，<i>Address</i>类型没有一个<i>id</i>字段，因为它们没有被保存到服务器中自己的独立数据结构中。
+与 <i>Person</i> 类型不同，<i>Address</i> 类型没有 <i>id</i> 字段，因为地址没有在服务器里单独保存为独立的数据结构。
 
-因为保存在数组中的对象没有一个<i>address</i>字段，所以默认的解析器是不够的。
-
-我们为<i>Person</i>类型的<i>address</i>字段添加一个解析器。
+我们修改 _address_ 字段的解析函数，让它从收到的参数中解构出需要的字段：
 
 ```js
 const resolvers = {
   Query: {
     personCount: () => persons.length,
     allPersons: () => persons,
-    findPerson: (root, args) =>
-      persons.find(p => p.name === args.name)
+    findPerson: (root, args) => persons.find((p) => p.name === args.name),
   },
-  // highlight-start
   Person: {
-    address: (root) => {
+    address: ({ street, city }) => { // highlight-line
       return {
-        street: root.street,
-        city: root.city
+        street, // highlight-line
+        city, // highlight-line
       }
-    }
-  }
-  // highlight-end
+    },
+  },
 }
 ```
 
-所以每次返回 <i>Person</i> 对象时，字段 <i>name</i>、<i>phone</i> 和 <i>id</i> 会使用它们的默认解析器返回，但是字段 <i>address</i> 是通过使用自定义的解析器形成的。解析器函数的参数_root_是person-object，所以地址的街道和城市可以从其字段中获取。
+应用目前的代码在 [Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-1) 上，分支为 <i>part8-1</i>。
 
-该应用的当前代码可以在[ Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-1)找到，分支<i>part8-1</i>。
+### 变更（Mutations）
 
-### Mutations
+我们来给电话簿增加添加新联系人的功能。在 GraphQL 中，所有引起数据改变的操作都通过[变更（mutation）](https://graphql.org/learn/mutations)完成。变更在模式中写作 <i>Mutation</i> 类型的键。
 
-让我们增加一个向电话簿添加新成员的功能。在GraphQL中，所有引起变化的操作都是通过[mutations](https://graphql.org/learn/queries/#mutations)完成的。改变在模式中被描述为<i>Mutation</i>类型的键。
-
-增加一个新人的改变的模式如下。
+添加新联系人的变更模式如下：
 
 ```js
 type Mutation {
@@ -613,17 +649,23 @@ type Mutation {
 }
 ```
 
-改变被赋予人的细节作为参数。参数<i>phone</i>是唯一一个可以归零的参数。改变也有一个返回值。返回值的类型是<i>Person</i>，意思是如果操作成功，将返回被添加的人的详细信息，如果不成功，则返回空。字段<i>id</i>的值不作为一个参数给出。生成一个id最好留给服务器。
+这个 Mutation 以参数形式接收人的详细信息，其中只有 <i>phone</i> 可以为空。Mutation 还有返回值，类型是 <i>Person</i>：操作成功就返回新添加的人的信息，否则返回 null。<i>id</i> 字段的值不作为参数传入，生成 id 这件事最好交给服务器。
 
-改变也需要一个解析器。
+变更同样需要解析函数：
 
 ```js
-const { v1: uuid } = require('uuid')
+const { v1: uuid } = require('uuid') // highlight-line
 
 // ...
 
 const resolvers = {
-  // ...
+  Query: {
+    // ...
+  },
+  Person: {
+    // ...
+  },
+  // highlight-start
   Mutation: {
     addPerson: (root, args) => {
       const person = { ...args, id: uuid() }
@@ -631,14 +673,17 @@ const resolvers = {
       return person
     }
   }
+  // highlight-end
 }
+
+// ...
 ```
 
-改变将作为参数_args_的对象添加到数组_persons_，并返回它添加到数组中的对象。
+这个变更把作为参数 *args* 传入的对象添加到数组 *persons* 中，并返回刚添加的对象。
 
-<i>id</i>字段使用[uuid](https://github.com/kelektiv/node-uuid#readme)库被赋予一个唯一值。
+<i>id</i> 字段的唯一值用 [uuid](https://github.com/kelektiv/node-uuid#readme) 库生成。
 
-一个新的人可以用以下的改变来添加
+可以用下面的变更添加一个新联系人
 
 ```js
 mutation {
@@ -650,7 +695,7 @@ mutation {
   ) {
     name
     phone
-    address{
+    address {
       city
       street
     }
@@ -659,7 +704,7 @@ mutation {
 }
 ```
 
-注意这个人被保存到_persons_数组中为
+注意，这个人保存到 *persons* 数组中的形式是
 
 ```js
 {
@@ -671,7 +716,7 @@ mutation {
 }
 ```
 
-但是对这个改变的响应是
+但变更返回的响应是
 
 ```js
 {
@@ -689,23 +734,22 @@ mutation {
 }
 ```
 
-所以<i>Person</i>类型的<i>address</i>字段的解析器将响应对象格式化为正确的形式。
-### Error handling
+也就是说，<i>Person</i> 类型 <i>address</i> 字段的解析函数把响应对象整理成了正确的格式。
 
-如果我们试图创建一个新的人，但参数与模式描述不一致，服务器会给出一个错误信息。
+### 错误处理
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/5x.png)
+如果我们尝试创建一个新联系人，但参数与模式描述不符，服务器会给出错误信息：
 
-所以一些错误处理可以通过GraphQL[验证](https://graphql.org/learn/validation/)自动完成。
+![Apollo 显示 addPerson 的 GRAPHQL VALIDATION FAILED 错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/5x.png)
 
-然而，GraphQL不能自动处理所有的事情。例如，发送至改变的数据的更严格的规则必须手动添加。
+可见，一部分错误处理可以由 GraphQL 的[校验](https://graphql.org/learn/validation/)自动完成。
 
-这些规则的错误由[Apollo服务器的错误处理机制](https://www.apollographql.com/docs/apollo-server/data/errors)来处理。
+不过，GraphQL 不能自动处理一切。比如，对传给 Mutation 的数据的更严格规则需要手动添加。处理错误的办法是抛出带有合适[错误码](https://www.apollographql.com/docs/apollo-server/data/errors/#built-in-error-codes)的 [GraphQLError](https://www.apollographql.com/docs/apollo-server/data/errors/#custom-errors)。
 
-让我们阻止多次添加相同的名字到电话簿中。
+我们来阻止同一个名字被重复添加到电话簿：
 
 ```js
-const { ApolloServer, UserInputError, gql } = require('apollo-server') // highlight-line
+const { GraphQLError } = require('graphql') // highlight-line
 
 // ...
 
@@ -715,8 +759,11 @@ const resolvers = {
     addPerson: (root, args) => {
       // highlight-start
       if (persons.find(p => p.name === args.name)) {
-        throw new UserInputError('Name must be unique', {
-          invalidArgs: args.name,
+        throw new GraphQLError(`Name must be unique: ${args.name}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name
+          }
         })
       }
       // highlight-end
@@ -729,26 +776,26 @@ const resolvers = {
 }
 ```
 
-所以如果要添加的名字已经存在于电话簿中，抛出_UserInputError_错误。
+这样，如果要添加的名字已经在电话簿里，就抛出 *GraphQLError* 错误。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/6x.png)
+![Apollo 显示 BAD_USER_INPUT 错误](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/6new.png)
 
-该应用的当前代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-2)上找到，分支<i>part8-2</i>。
+应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-2) 上，分支为 <i>part8-2</i>。
 
-### Enum
+### 枚举（Enum）
 
-让我们增加一种可能性，用参数<i>phone</i>过滤返回所有人员的查询，这样它就只返回有电话号码的人员
+我们给返回所有人的查询加上一个参数 <i>phone</i> 用来过滤，使它只返回有电话号码的人
 
 ```js
 query {
   allPersons(phone: YES) {
     name
-    phone
+    phone 
   }
 }
 ```
 
-或没有电话号码的人
+或只返回没有电话号码的人
 
 ```js
 query {
@@ -758,7 +805,7 @@ query {
 }
 ```
 
-架构的变化是这样的。
+模式改动如下：
 
 ```js
 // highlight-start
@@ -775,9 +822,9 @@ type Query {
 }
 ```
 
-类型<i>YesNo</i>是一个GraphQL [enum](https://graphql.org/learn/schema/#enumeration-types)，或一个可列举的，有两个可能的值。<i>YES</i>或<i>NO</i>。在查询_allPersons_中，参数_phone_的类型是<i>YesNo</i>，但可以为空。
+类型 <i>YesNo</i> 是一个 GraphQL [枚举（enum）](https://graphql.org/learn/schema/#enumeration-types)类型，只有两个可能的值：<i>YES</i> 和 <i>NO</i>。在查询 *allPersons* 中，参数 *phone* 的类型是 <i>YesNo</i>，但可以为空。
 
-解析器的变化是这样的。
+解析函数改动如下：
 
 ```js
 Query: {
@@ -799,9 +846,9 @@ Query: {
 },
 ```
 
-### Changing a phone number
+### 修改电话号码
 
-让我们添加一个用于改变一个人的电话号码的改变。这个改变的模式看起来如下。
+我们添加一个修改某人电话号码的变更。它的模式如下：
 
 ```js
 type Mutation {
@@ -820,7 +867,7 @@ type Mutation {
 }
 ```
 
-并由一个解析器完成。
+它由下面的解析函数完成：
 
 ```js
 Mutation: {
@@ -834,17 +881,17 @@ Mutation: {
     const updatedPerson = { ...person, phone: args.phone }
     persons = persons.map(p => p.name === args.name ? updatedPerson : p)
     return updatedPerson
-  }
+  }   
 }
 ```
 
-该改变通过字段<i>name</i>找到要更新的人。
+这个变更通过 <i>name</i> 字段找到要更新的人。
 
-该应用的当前代码可以在[Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-3)上找到，分支<i>part8-3</i>。
+应用目前的代码在 [Github](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-3) 上，分支为 <i>part8-3</i>。
 
-### More on queries
+### 再谈查询
 
-通过GraphQL，可以将多个<i>Query</i>类型的字段，或 "单独的查询 "结合到一个查询中。例如，下面的查询同时返回电话簿中的人员数量和他们的名字。
+在 GraphQL 中，可以把 <i>Query</i> 类型的多个字段（即多个「独立的查询」）合并到一个查询里。例如，下面的查询同时返回电话簿中的人数和他们的名字：
 
 ```js
 query {
@@ -855,7 +902,7 @@ query {
 }
 ```
 
-响应看起来如下。
+响应如下：
 
 ```js
 {
@@ -876,7 +923,7 @@ query {
 }
 ```
 
-组合查询也可以多次使用同一查询。但是，你必须给这些查询取一个替代的名字，比如说。
+合并查询还可以多次使用同一个查询，不过必须像下面这样给它们起别名：
 
 ```js
 query {
@@ -889,7 +936,7 @@ query {
 }
 ```
 
-响应如下所示：。
+响应如下：
 
 ```js
 {
@@ -911,23 +958,19 @@ query {
 }
 ```
 
-在某些情况下，给查询命名可能是有益的。特别是当查询或改变有[参数](https://graphql.org/learn/queries/#variables)时，就是这种情况。我们很快就会接触到参数。
+有些情况下给查询命名是有好处的，尤其是当查询或变更带有[参数](https://graphql.org/learn/queries/#variables)时。参数很快就会讲到。
 
 <div class="tasks">
 
-### Exercises 8.1.-8.7.
+### 练习 8.1.-8.7
 
-通过练习，我们将为一个小型图书馆实现一个GraphQL后端。
+在这组练习中，我们为一个小型图书馆实现 GraphQL 后端。从[这个文件](https://github.com/fullstack-hy2020/misc/blob/master/library-backend.js)开始。记得执行 *npm init* 并安装依赖！
 
-从[这个文件](https://github.com/fullstack-hy2020/misc/blob/master/library-backend.js)开始。记住_npm init_和安装依赖性!
+#### 8.1：图书和作者的数量
 
-注意，由于模式定义不完整，代码最初并不工作。
+实现查询 *bookCount* 和 *authorCount*，分别返回图书数量和作者数量。
 
-#### 8.1: The number of books and authors
-
-实现查询_bookCount_和_authorCount_，返回书籍的数量和作者的数量。
-
-该查询
+查询
 
 ```js
 query {
@@ -936,7 +979,7 @@ query {
 }
 ```
 
-应该返回
+应当返回
 
 ```js
 {
@@ -947,28 +990,28 @@ query {
 }
 ```
 
-#### 8.2: All books
+#### 8.2：所有图书
 
-实现查询_allBooks_，返回所有书籍的详细信息。
+实现查询 *allBooks*，返回所有图书的详细信息。
 
-最后，用户应该能够进行以下查询。
+最终，用户应当能执行下面的查询：
 
 ```js
 query {
-  allBooks {
-    title
+  allBooks { 
+    title 
     author
-    published
+    published 
     genres
   }
 }
 ```
 
-#### 8.3: All authors
+#### 8.3：所有作者
 
-实现查询_allAuthors_，返回所有作者的详细信息。响应应该包括一个字段_bookCount_，包含作者写过的书的数量。
+实现查询 *allAuthors*，返回所有作者的详细信息。响应应包含一个字段 *bookCount*，表示该作者写的图书数量。
 
-例如，该查询
+例如查询
 
 ```js
 query {
@@ -979,7 +1022,7 @@ query {
 }
 ```
 
-应该返回
+应当返回
 
 ```js
 {
@@ -1010,11 +1053,11 @@ query {
 }
 ```
 
-#### 8.4: Books of an author
+#### 8.4：某位作者的图书
 
-修改_allBooks_查询，使用户可以给出一个可选的参数<i>作者</i>。响应应该只包括由该作者写的书。
+修改 *allBooks* 查询，让用户可以传入可选参数 <i>author</i>。响应应当只包含该作者写的书。
 
-例如，查询
+例如查询
 
 ```js
 query {
@@ -1024,7 +1067,7 @@ query {
 }
 ```
 
-应该返回
+应当返回
 
 ```js
 {
@@ -1041,11 +1084,11 @@ query {
 }
 ```
 
-#### 8.5: Books by genre
+#### 8.5：按体裁查找图书
 
-修改查询_allBooks_，使用户可以给出一个可选参数<i>genre</i>。响应应该只包括该流派的书籍。
+修改查询 *allBooks*，让用户可以传入可选参数 <i>genre</i>。响应应当只包含该体裁的图书。
 
-例如，查询
+例如查询
 
 ```js
 query {
@@ -1056,7 +1099,7 @@ query {
 }
 ```
 
-应该返回
+应当返回
 
 ```js
 {
@@ -1083,7 +1126,7 @@ query {
 }
 ```
 
-当两个可选参数都给出时，查询必须有效。
+两个可选参数同时给出时，查询也必须能正常工作：
 
 ```js
 query {
@@ -1094,9 +1137,9 @@ query {
 }
 ```
 
-#### 8.6: Adding a book
+#### 8.6：添加图书
 
-实施改变_addBook_，它可以这样使用。
+实现变更 *addBook*，它的用法如下：
 
 ```js
 mutation {
@@ -1112,7 +1155,7 @@ mutation {
 }
 ```
 
-即使作者还没有被保存到服务器上，该改变也能发挥作用。
+即使作者还没有保存到服务器上，这个变更也能正常工作：
 
 ```js
 mutation {
@@ -1128,7 +1171,7 @@ mutation {
 }
 ```
 
-如果作者还没有被保存到服务器，一个新的作者将被添加到系统中。作者的出生年月还没有保存到服务器，所以查询时
+如果作者尚未保存到服务器上，系统就添加一个新作者。服务器目前还没有保存作者的出生年份，所以查询
 
 ```js
 query {
@@ -1157,9 +1200,9 @@ query {
 }
 ```
 
-#### 8.7: Updating the birth year of an author
+#### 8.7：更新作者的出生年份
 
-实现改变_editAuthor_，可用于设置作者的出生年份。这个改变是这样使用的。
+实现变更 *editAuthor*，用来设置作者的出生年份。这个变更这样使用：
 
 ```js
 mutation {
@@ -1170,7 +1213,7 @@ mutation {
 }
 ```
 
-如果找到了正确的作者，该操作会返回编辑过的作者。
+如果找到了对应的作者，操作返回修改后的作者：
 
 ```js
 {
@@ -1183,7 +1226,7 @@ mutation {
 }
 ```
 
-如果作者不在系统中，则返回<i>null</i>。
+如果系统中没有这位作者，则返回 <i>null</i>：
 
 ```js
 {

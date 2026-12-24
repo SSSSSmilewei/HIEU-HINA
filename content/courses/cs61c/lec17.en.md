@@ -40,7 +40,9 @@ The simplest logic gates are **binary** or **unary** operators that take as inpu
 
 ![Cartoon AND gate symbol shaped like the letter D in AND, used as a mnemonic linking the gate outline to the word AND.](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate-mnemonic.png)
 
-*3. Graphical Representation[^mnemonic] [^mnemonic]: Mnemonic: The AND gate is shaped like the "D" in AN**D**.*
+*3. Graphical Representation[^mnemonic]*
+
+[^mnemonic]: Mnemonic: The AND gate is shaped like the "D" in AN**D**.
 
 >
 
@@ -63,8 +65,6 @@ The simplest logic gates are **binary** or **unary** operators that take as inpu
 ### Common Logic Gates
 
 Here are some common logic gates, many of which you have already seen as [C bitwise operations](#sec-c-bitwise-ops). For each we define its name, a graphical representation, and a truth table that defines its function.
-
-<!-- begin grid -->
 
 **[Gate]**
 
@@ -123,8 +123,6 @@ Here are some common logic gates, many of which you have already seen as [C bitw
 **[Truth Table]**
 
 ![Truth table for two-input XOR with rows for each binary pattern of a and b and the resulting output y.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-xor)
-
-<!-- end grid -->
 
 > **Note:** Check the Truth Tables
 >
@@ -319,8 +317,6 @@ Analyze the proofs below, which fall into two categories:
 > | 1 | 1 |
 > 
 
-<!-- note -->
-
 >
 
 > **Note:** Distributivity
@@ -338,8 +334,6 @@ $$
 
 > 
 
-<!-- note -->
-
 >
 
 > **Note:** Idempotence
@@ -352,8 +346,6 @@ $$
 > | 0 | 0 |
 > | 1 | 1 |
 > 
-
-<!-- note -->
 
 >
 
@@ -374,8 +366,6 @@ $$
 > | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
 > | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 > 
-
-<!-- note -->
 
 >
 > ### Example, revisited

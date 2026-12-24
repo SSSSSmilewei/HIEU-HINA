@@ -45,6 +45,17 @@ sub "$m" 'android:label="hiana_app"' "android:label=\"$NAME\""
 # 发布构建的 lint 检查会在 image_picker_android 上崩（AGP 的 lint 自身的错误），关掉发布构建的 lint
 sub android/app/build.gradle.kts '\nandroid \{' '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }' 'checkReleaseBuilds'
 
+# 打开网页、B 站链接：安卓 11 起要在清单里声明会用到 https 链接，否则有的手机上打不开
+sub "$m" '<queries>' '<queries>\n        <intent>\n            <action android:name="android.intent.action.VIEW"/>\n            <data android:scheme="https"/>\n        </intent>' 'android:scheme="https"'
+# 签名：安卓只允许用同一个证书签的新版覆盖旧版。flutter create 默认用调试证书，而 CI 每台机器的调试证书都不同，
+# 所以发布构建改用环境变量指定的固定证书（ANDROID_KEYSTORE_PATH、ANDROID_KEYSTORE_PASSWORD、ANDROID_KEY_ALIAS，
+# 见 docs/app.md「签名证书」）；没有设置时仍用调试证书，只能自己试用。
+g=android/app/build.gradle.kts
+sub "$g" '(\n    buildTypes \{)' '\n    signingConfigs {\n        System.getenv("ANDROID_KEYSTORE_PATH")?.takeIf { it.isNotEmpty() }?.let { path ->\n            create("hiana") {\n                storeFile = file(path)\n                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")\n                keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: "hiana"\n                keyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")\n            }\n        }\n    }\n\g<1>' 'create("hiana")'
+sub "$g" 'signingConfig = signingConfigs.getByName\("debug"\)' 'signingConfig = signingConfigs.findByName("hiana") ?: signingConfigs.getByName("debug")' 'findByName("hiana")'
+# 应用图标（tool/icons/，由 tool/make_icons.mjs 从网站的 favicon.svg 生成）
+if [ -d android/app/src/main/res ]; then cp -R tool/icons/android/. android/app/src/main/res/; fi
+
 # ---------- iOS ----------
 p=ios/Runner/Info.plist
 if [ -f "$p" ]; then
@@ -52,7 +63,17 @@ if [ -f "$p" ]; then
   plist_add "$p" NSPhotoLibraryUsageDescription '<string>后台发布公告时需要选择图片。</string>'
   # 应用名
   sub "$p" '(<key>CFBundleDisplayName</key>\s*<string>)[^<]*(</string>)' "\\g<1>$NAME\\g<2>"
+  # 图标：只覆盖 flutter create 已经生成的那些尺寸
+  for f in tool/icons/ios/*.png; do
+    t="ios/Runner/Assets.xcassets/AppIcon.appiconset/$(basename "$f")"
+    if [ -f "$t" ]; then cp "$f" "$t"; fi
+  done
 fi
+for f in tool/icons/macos/*.png; do
+  t="macos/Runner/Assets.xcassets/AppIcon.appiconset/$(basename "$f")"
+  if [ -f "$t" ]; then cp "$f" "$t"; fi
+done
+if [ -f windows/runner/resources/app_icon.ico ]; then cp tool/icons/app_icon.ico windows/runner/resources/app_icon.ico; fi
 
 # ---------- macOS（沙盒：联网、选文件） ----------
 for e in macos/Runner/DebugProfile.entitlements macos/Runner/Release.entitlements; do

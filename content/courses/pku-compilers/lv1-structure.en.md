@@ -78,7 +78,7 @@ CompUnit {
 }
 ```
 
-?> Here and in the previous part explaining the token stream, we have used “may” because data structures such as tokens and ASTs only appear inside the compiler and do not have a fixed specification. Their designs can take many forms, as long as they are convenient for the program to process.
+> **Note:** Here and in the previous part explaining the token stream, we have used “may” because data structures such as tokens and ASTs only appear inside the compiler and do not have a fixed specification. Their designs can take many forms, as long as they are convenient for the program to process.
 
 ## Semantic Analysis
 
@@ -138,7 +138,7 @@ fun @main(): i32 {
 }
 ```
 
-?> This is only the textual form of Koopa IR; when the compiler is running, Koopa IR is a manipulable data structure. The Koopa IR framework we provide supports mutual conversion between these two forms.
+> **Note:** This is only the textual form of Koopa IR; when the compiler is running, Koopa IR is a manipulable data structure. The Koopa IR framework we provide supports mutual conversion between these two forms.
 
 But you can absolutely design another form of IR yourself. In industry, the IR forms used by compilers are diverse; some compilers (for example, [Open64](https://en.wikipedia.org/wiki/Open64)) even use multiple forms of IR at the same time to facilitate optimizations at different levels.
 

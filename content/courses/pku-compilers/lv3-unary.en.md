@@ -135,4 +135,4 @@ You need to note:
 * `x0` is a special register; its value is always 0, and any data written to it will be discarded.
 * The registers `t0` through `t6`, as well as the registers `a0` through `a7`, can be used to store temporary values.
 
-?> You may notice that, if you follow the target code generation approach in which the result of one instruction occupies one temporary register, then when an expression is complex enough, all temporary registers will soon be used up. The test cases in this chapter will avoid this situation; at the same time, you can think for yourself: in what way can this problem be alleviated? In Lv4, we will provide a once-and-for-all approach to solve this problem.
+> **Note:** You may notice that, if you follow the target code generation approach in which the result of one instruction occupies one temporary register, then when an expression is complex enough, all temporary registers will soon be used up. The test cases in this chapter will avoid this situation; at the same time, you can think for yourself: in what way can this problem be alleviated? In Lv4, we will provide a once-and-for-all approach to solve this problem.

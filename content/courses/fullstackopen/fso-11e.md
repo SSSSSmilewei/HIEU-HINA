@@ -1,125 +1,124 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-这部分的重点是建立一个简单、有效和强大的CI系统，帮助开发人员一起工作，保持代码质量，并安全部署。还能有什么要求呢？在现实世界中，除了开发人员和用户之外，还有更多的手指参与其中。即使这不是真的，即使对开发人员来说，从CI系统中获得的价值也远不止上述内容。
+本部分的重点是搭建一套简单、有效、健壮的 CI 系统，帮助开发者协作、保持代码质量、安全部署。还能奢求什么呢？在现实世界中，牵涉其中的不只是开发者和用户。即便不是这样，即使只对开发者来说，CI 系统能带来的价值也远不止上面这些。
 
-### Visibility and Understanding
+### 可见性与理解
 
-除了最小的公司之外，所有的公司都不是完全由开发人员来决定开发什么。术语"利益相关者"经常被用来指开发团队内部和外部的人，他们可能对关注开发的进展有一些兴趣。为此，git和团队正在使用的任何项目管理/bug跟踪软件之间经常会有集成。
+除了最小的公司，决定开发什么从来不只由开发者说了算。「利益相关者（stakeholder）」一词常用来指开发团队内外、可能有兴趣关注开发进展的人。为此，Git 和团队使用的项目管理/缺陷跟踪软件之间常常有集成。
 
-这方面的一个常见用途是在git拉动请求或提交中对跟踪系统有一些参考。这样一来，例如，当你在处理123号问题时，你可以将你的拉动请求命名为<code>BUG-123。修复用户拷贝问题</code>，错误跟踪系统会注意到PR名称的第一章节，并在PR被合并时自动将问题移至<code>Done</code>。
+常见的用法是在 Git 拉取请求或 commit 中引用跟踪系统里的条目。比如，当你在处理编号 123 的 issue 时，可以把拉取请求命名为 <code>BUG-123: Fix user copy issue</code>，缺陷跟踪系统会识别 PR 名称的第一部分，并在 PR 合并时自动把该 issue 移到 <code>Done</code>。
 
-### Notifications
+### 通知
 
-当CI过程快速完成时，只看它执行并等待结果是很方便的。随着项目变得更加复杂，构建和测试代码的过程也变得更加复杂。这可能很快就会导致这样一种情况：生成构建结果需要足够长的时间，以至于开发人员可能想开始处理另一项任务。这反过来又导致了一个被遗忘的构建。
+当 CI 流程很快结束时，盯着它执行并等结果还算方便。随着项目变得复杂，构建和测试代码的过程也随之复杂。很快就会出现这样的情况：生成构建结果要很久，开发者可能想先去做别的任务。结果就是构建被忘在脑后。
 
-如果我们谈论的是合并可能影响另一个开发者的工作的PR，这就特别有问题，可能会给他们带来问题或延误。这也可能导致这样一种情况：你认为你已经部署了一些东西，但实际上还没有完成部署，这可能导致与队友和客户的错误沟通（例如，"继续，再试一次，这个错误应该被修复"）。
+如果说的是合并可能影响另一位开发者工作的 PR，这就尤其成问题，会给他们造成麻烦或延误。还可能导致你以为已经部署了某个东西，实际上部署并未完成，从而和队友、客户沟通出岔子（例如「再试一次吧，那个 bug 应该修好了」）。
 
-对于这个问题有几种解决方案，从简单的通知到更复杂的流程，如果满足某些条件，就简单地合并传递代码。我们将把通知作为一个简单的解决方案来讨论，因为它是对团队工作流程干扰最小的一个。
+解决这个问题有好几种办法，从简单的通知到更复杂的流程（满足某些条件就自动合并通过的代码）。我们打算讨论通知这种简单方案，因为它对团队工作流的干扰最小。
 
-默认情况下，GitHub Actions会在构建失败时发送一封邮件。这可以改变为无论构建状态如何都会发送通知，也可以配置为在GitHub网页界面上提醒你。很好。但如果我们想要更多呢？如果由于某种原因，这对我们的用例不适用呢。
+默认情况下，GitHub Actions 在构建失败时发邮件。可以改成无论构建状态如何都发通知，也可以配置为在 GitHub 网页界面上提醒你。很好。但如果我们想要更多呢？如果由于某种原因这满足不了我们的使用场景呢？
 
-有一些集成，例如与各种消息应用的集成，如[Slack](https://slack.com/intl/en-fi/)或[Discord](https://discord.com/)，来发送通知。这些集成仍然根据GitHub的逻辑来决定发送什么和何时发送。
+例如还有与 [Slack](https://slack.com/intl/en-fi/)、[Discord](https://discord.com/) 等各种聊天应用的集成，可以用来发通知。这些集成仍然根据来自 GitHub 的逻辑决定发什么、什么时候发。
 
 <div class="tasks">
 
-### Exercise 11.18
+### 练习 11.18
 
-我们在[https://study.cs.helsinki.fi/discord/join/fullstack](https://study.cs.helsinki.fi/discord/join/fullstack)的课程 Discord 小组中设立了一个频道 <i>fullstack\_webhook</i>，用于测试消息集成。
+为了测试消息集成，我们在课程的 Discord 群组 [https://study.cs.helsinki.fi/discord/join/fullstack](https://study.cs.helsinki.fi/discord/join/fullstack) 中开设了频道 <i>fullstack\_webhook</i>。
 
-如果你还没有注册，现在就注册到 Discord。在这个练习中，你还需要一个<i>Discord webhook</i>。你可以在频道<i>fullstack/_webhook</i>的钉子信息中找到webhook。请不要把webhook提交到GitHub!
+如果还没注册 Discord，现在就注册。本练习还需要一个 <i>Discord webhook</i>。你可以在频道 <i>fullstack\_webhook</i> 的置顶消息里找到这个 webhook。请不要把 webhook 提交到 GitHub！
 
-#### 11.18 Build success/failure notification action
+#### 11.18 构建成功/失败通知动作
 
-你可以通过使用[GitHub Action Marketplace](https://github.com/marketplace?type=actions)中的搜索词[discord](https://github.com/marketplace?type=actions&query=discord)找到不少第三方动作。为这次练习选一个。我的选择是[discord-webhook-notify)](https://github.com/marketplace/actions/discord-webhook-notify)，因为它有相当多的星星和一个体面的文档。
+在 [GitHub Action Marketplace](https://github.com/marketplace?type=actions) 用关键词 [discord](https://github.com/marketplace?type=actions&query=discord) 搜索，可以找到不少第三方动作。本练习任选一个。我选的是 [discord-webhook-notify](https://github.com/marketplace/actions/discord-webhook-notify)，因为它星标不少，文档也还不错。
 
-设置这个动作，让它给出两种类型的通知。
+配置这个动作，让它发出两类通知：
 
-- 如果一个新的版本被部署，一个成功指示
-
+- 新版本部署成功时的成功提示
 - 构建失败时的错误提示
 
-在出错的情况下，通知应该更详细一点，以帮助开发者迅速找到导致错误的提交。
+出错时，通知内容应当详细一些，帮助开发者快速找出是哪个 commit 引起的。
 
-参见[这里](https://docs.github.com/en/actions/learn-github-actions/expressions#status-check-functions)如何检查工作状态!
+如何检查作业状态，见[这里](https://docs.github.com/en/actions/learn-github-actions/expressions#status-check-functions)！
 
-你的通知可能如下所示：下面这样。
+你的通知可能类似下面这样：
 
-![Releases](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/20x.png)
+![发布](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/gha-notify.png)
 
 </div>
 
-### Metrics
+### 指标
 
-在上一节中，我们提到随着项目变得越来越复杂，它们的构建也越来越复杂，构建的时间也越来越长。这显然是不理想的。反馈回路越长，开发速度就越慢。
+上一节提到，随着项目变复杂，构建也随之复杂，耗时越来越长。这显然不理想：反馈回路越长，开发越慢。
 
-虽然有一些事情可以解决构建时间增加的问题，但对整体情况有一个更好的认识是很有用的。了解几个月前的构建时间和现在的构建时间，是非常有用的。进展是线性的还是突然跳跃的？知道是什么导致了构建时间的增加，对于帮助解决这个问题非常有用。如果构建时间在去年从5分钟线性增加到10分钟，也许我们可以预计再过几个月就会达到15分钟，我们就可以知道花时间加快CI过程有多大价值。
+虽然有办法应对构建时间的增长，但先对整体情况有更清楚的认识会很有帮助。知道几个月前一次构建花多久、现在花多久，是很有用的。增长是线性的，还是突然跳了一下？知道构建时间增加的原因，对解决问题很有帮助。如果过去一年构建时间从 5 分钟线性增长到 10 分钟，也许可以预计再过几个月会到 15 分钟，我们也就能判断花时间加速 CI 流程值不值得。
 
-指标可以是自我报告的（也称为"推"指标，即每次构建都报告它花了多长时间），也可以是事后从API中获取数据（有时称为"拉"指标）。自我报告的风险在于，自我报告本身需要时间，可能会对 "所有构建的总时间 "产生重大影响。
+指标可以由系统自行上报（也叫「推送」指标，即每次构建报告自己花了多长时间），也可以事后通过 API 拉取数据（有时叫「拉取」指标）。自行上报的风险在于上报本身要花时间，可能对「所有构建的总耗时」产生明显影响。
 
-这些数据可以被发送到一个时间序列数据库或另一种类型的档案。有很多云服务，你可以很容易地汇总这些指标，一个好的选择是[Datadog](https://www.datadoghq.com/)。
+这些数据可以发到时序数据库或其他类型的归档中。有很多云服务可以让你方便地汇总指标，[Datadog](https://www.datadoghq.com/) 是一个不错的选择。
 
-### Periodic tasks
+### 定期任务
 
-在软件开发团队中经常有一些定期任务需要完成。其中有些可以用常用的工具自动完成，有些你需要自己来自动完成。
+软件开发团队里常常有需要定期完成的任务。其中一些可以用现成的常见工具自动化，一些则需要你自己实现自动化。
 
-前一类包括检查软件包的安全漏洞等事情。一些工具已经可以为你做到这一点。其中一些工具甚至对某些类型的项目（如开放源代码）是免费的。GitHub提供了一个这样的工具，[Dependabot](https://dependabot.com/)。
+前一类包括检查软件包的安全漏洞之类的事情。已经有好几种工具能替你做。其中一些工具对某些类型（例如开源）的项目甚至免费。GitHub 就提供了这样一个工具：[Dependabot](https://dependabot.com/)。
 
-需要考虑的建议的话。如果你的预算允许，使用一个已经完成工作的工具几乎总是比推出你自己的解决方案要好。例如，如果安全不是你的目标行业，那么使用Dependabot来检查安全漏洞，而不是制作你自己的工具。
+一条值得考虑的建议：如果预算允许，使用现成能完成任务的工具几乎总是好过自己造一套。比如，如果你的目标行业不是安全领域，就用 Dependabot 检查安全漏洞，而不要自己做工具。
 
-那那些没有工具的任务呢？你也可以自己用GitHub Actions来实现这些任务的自动化。GitHub Actions 提供了一个预定的触发器，可以用来在特定时间执行任务。
+那些没有现成工具的任务怎么办？也可以用 GitHub Actions 自己实现自动化。GitHub Actions 提供定时触发器，可以在指定时间执行任务。
 
 <div class="tasks">
 
-### Exercises 11.19-11.21
+### 练习 11.19-11.21
 
-#### 11.19 Periodic health check
+#### 11.19 定期健康检查
 
-我们现在很有信心，我们的管道可以防止不良代码被部署。然而，错误的来源有很多。如果我们的应用依赖于一个数据库，而这个数据库由于某种原因变得不可用，我们的应用就很可能崩溃。这就是为什么建立一个定期的健康检查<i></i>是个好主意，它将定期对我们的服务器进行HTTP GET请求。我们经常把这种请求称为<i>ping</i>。
+现在我们很有把握，流水线能阻止坏代码被部署。但错误来源很多。例如，如果应用依赖某个数据库，而它由于某种原因变得不可用，应用很可能就会崩溃。所以最好设置一个<i>定期健康检查</i>，定期向服务器发 HTTP GET 请求。这类请求我们常常叫做 <i>ping</i>。
 
-可以[安排](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule)GitHub动作定期发生。
+可以用[定时调度（schedule）](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule)让 GitHub Actions 定期运行。
 
-现在使用[url-health-check](https://github.com/marketplace/actions/url-health-check)或任何其他行动，安排定期健康检查ping到你部署的软件。试着模拟你的应用发生故障的情况，并确保检查能发现问题。把这个定期工作流程写到一个自己的文件中。
+现在使用动作 [url-health-check](https://github.com/marketplace/actions/url-health-check) 或其他任何替代品，为你部署的软件安排定期健康检查 ping。试着模拟应用出故障的情况，确认检查能发现问题。把这个定期工作流写到单独的文件里。
 
-**注意**，不幸的是，直到GitHub Actions第一次启动预定的工作流，需要相当长的时间。对我来说，这花了将近一个小时。所以最好先用git push触发工作流，让检查工作正常进行。当你确定检查工作正常时，再切换到预定触发器。
+**注意**：遗憾的是，GitHub Actions 第一次启动定时工作流要等很久。对我来说花了将近一小时。所以最好先用 Git push 触发工作流，让检查跑通。确认检查工作正常后，再切换到定时触发。
 
-**也注意**，一旦你得到这个工作，最好降低ping频率（最多24小时一次）或完全禁用该规则，因为否则你的健康检查可能会消耗[你所有的](https://devcenter.heroku.com/articles/free-dyno-hours)每月空闲时间。
+**另外注意**：一旦跑通，最好降低 ping 频率（最多 24 小时一次）或干脆停用这条规则，否则健康检查可能会耗尽你每月的全部免费时长。
 
-#### 11.20 Your own pipeline
+#### 11.20 你自己的流水线
 
-为你自己的一些应用建立一个类似的CI/CD管道。一些好的候选程序是在课程的第2和第3章节建立的电话簿应用，或在第4和第5章节建立的博客应用，或在第6章节建立的redux名言警句。你也可以在这个练习中使用你自己的一些应用。
+为你自己的某些应用搭建类似的 CI/CD 流水线。不错的候选有课程第 2、3 部分构建的电话簿应用，第 4、5 部分构建的博客应用，或第 6 部分构建的 Redux 名言警句应用。本练习也可以用你自己的某个应用。
 
-你很可能需要做一些结构调整，以使所有的部分都在一起。合理的第一步是将前端和后端代码存储在同一个仓库里。这不是一个要求，但建议这样做，因为它使事情更简单。
+你很可能需要做一些结构调整，才能把各个部分拼到一起。合理的第一步是把前端和后端代码放进同一个仓库。这不是硬性要求，但推荐这样做，因为会简单得多。
 
-一种可能的版本库结构是将后端放在版本库的根目录下，前端作为一个子目录。你也可以 "复制粘贴 "本章节的示例程序的结构，或者试试[第7章节](https://fullstackopen.com/en/part7/class_components_miscellaneous#frontend-and-backend-in-the-same-repository)中提到的[示例程序](https://github.com/fullstack-hy2020/create-app)。
+一种可行的仓库结构是后端放在仓库根目录，前端作为子目录。你也可以「复制粘贴」本部分示例应用的结构，或试试[第 7 部分](https://fullstackopen.com/en/part7/class_components_miscellaneous#frontend-and-backend-in-the-same-repository)中提到的[示例应用](https://github.com/fullstack-hy2020/create-app)。
 
-也许最好为这个练习创建一个新的仓库，并简单地复制和粘贴旧代码。在现实生活中，你很可能会在旧版本库中完成这些工作，但现在 "重新开始 "使事情变得更容易。
+做这个练习最好新建一个仓库，直接把旧代码复制粘贴过去。现实中你多半会全部在旧仓库里做，但现在「重新开始」会让事情容易些。
 
-这是一个漫长的，也许是相当艰难的练习，但这种情况下，你有一个 "遗留的代码"，你需要建立适当的部署管道，在现实生活中是很常见的!
+这是一个很长、可能也相当难的练习，但这种手里有「遗留代码」、需要为它搭建像样的部署流水线的情况，在现实中相当常见！
 
-很明显，这个练习并不像前面的练习那样在同一个版本库中进行。因为你只能向提交系统返回一个版本库，所以把<i>另一个</i>版本库的链接放到你填写的提交表格中。
+显然，这个练习和前面的练习不在同一个仓库里做。由于提交系统只能提交一个仓库，请把<i>另一个</i>仓库的链接写在你填入提交表单的那个仓库里。
 
-#### 11.21 Protect your main branch and ask for pull request
+#### 11.21 保护主分支并请人审查拉取请求
 
-保护你之前练习的版本库的主分支。这次也要防止管理员在没有审核的情况下合并代码。
+保护你做上一个练习的仓库的主分支。这次还要阻止管理员在未经审查时合并代码。
 
-做一个拉动请求，请GitHub用户[mattiluukkainen](https://github.com/mattiluukkainen)和/或 中的任何一个来审查你的代码。一旦审查完毕，就把你的代码合并到主分支。注意，审查者需要是版本库中的合作者。在 Discord 中与我们联系以获得审查，最好是发送私人信息，并在信息中加入合作邀请链接。
+发起一个拉取请求，请 GitHub 用户 [mattiluukkainen](https://github.com/mattiluukkainen) 审查你的代码。审查完成后，把代码合并到主分支。注意，审查者必须是仓库的协作者。到 Discord 上 ping 我们来请求审查，并在消息里附上协作邀请链接。
 
-然后你就完成了!
+**请注意**上面写的内容：ping 时附上的是 _协作邀请链接_，不是拉取请求的链接。
+
+这样就完成了！
 
 </div>
 
-### Submitting exercises and getting the credits
+### 提交练习并获得学分
 
-这一部分的练习是通过[提交系统](https://fullstackopen.com/zh/new-platform/)提交的，就像前面几部分一样，但与0到7部分不同的是，提交到不同的 "课程实例"。请记住，你必须完成<i>所有的练习</i>才能通过这一部分!
+本部分的练习和之前的部分一样，通过[提交系统](https://studies.cs.helsinki.fi/stats/courses/fs-cicd)提交，但与第 0 到第 7 部分不同，要提交到另一个「课程实例」。记住，要通过本部分，必须完成<i>所有练习</i>！
 
-你的解决方案在两个仓库中（pokedex和你自己的项目），由于你只能向提交系统返回一个仓库，请将<i>另一个</i>仓库的链接放在你填写的提交表格中
+你的解答在两个仓库里（pokedex 和你自己的项目），而提交系统只能提交一个仓库，所以请把<i>另一个</i>仓库的链接写在你填入提交表单的那个仓库里！
 
-一旦你完成了练习并想获得学分，通过练习提交系统让我们知道你已经完成了课程。
+完成练习并想获得学分后，请通过练习提交系统告诉我们你已完成课程：
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
 
-注意，"在Moodle中完成的考试 "说明是指[全栈开放课程的考试](https://fullstackopen.com/en/part0/general_info#sign-up-for-the-exam)，在你从这部分获得学分之前必须完成。
+**注意**：要登记学分，你需要注册相应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 
-**注意**你需要注册相应的课程部分以获得注册的学分，更多信息见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
-
-你可以通过点击其中一个标志图标来下载完成这部分的证书。旗帜图标与证书的语言相对应。
+点击其中一个旗帜图标即可下载本部分的完成证书。旗帜图标对应证书的语言。

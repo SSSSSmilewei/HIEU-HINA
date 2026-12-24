@@ -111,4 +111,4 @@ $$R^{-b} \times S = (g^r)^{-b} \times (m \times B^r) = g^{-rb} \times m \times g
 - [2023 年秋季期中第 7 题：EvanBot 会打呼噜吗？](https://assets.cs161.org/exams/fa23/fa23mt.pdf#page=17)
 - [2023 年春季期中第 4 题：Mallory 伪造者](https://assets.cs161.org/exams/sp23/sp23mt.pdf#page=7)
 
-[^1]：也就是说，在 CBC 模式下使用 128b 密钥的 AES，然后使用 HMAC 配合 SHA-256 来保证完整性
+[^1]: 也就是说，在 CBC 模式下使用 128b 密钥的 AES，然后使用 HMAC 配合 SHA-256 来保证完整性

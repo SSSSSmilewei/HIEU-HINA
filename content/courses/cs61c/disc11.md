@@ -98,8 +98,6 @@ void add_one_simd(int32_t *a, size_t len) {
 
 </details>
 
-
-
 <details><summary>官方答案</summary>
 
 6.4 多线程程序仍然可以在单核处理器上执行 正确。单核处理器会在不同线程之间交错执行。7 线程级并行 多线程通过利用一种称为线程级并行的并行形式来提高性能。线程级并行的核心思想是从单条执行流拆分为多条并发执行的执行流。多线程程序会从主线程开始，当需要并行时会创建多个线程（见第 31 讲）。并行任务 I 并行任务 II 并行任务 III A A 主线程 B A B C B C D 在本课程中，我们使用 OpenMP 库来创建和管理线程。考虑示例 hello world 程序，它从每个线程打印“hello world from thread #”：int main() { #pragma omp parallel { int thread_id = omp_get_thread_num(); printf("hello world from thread %d\n", thread_id); } } 该程序将创建一个并行线程组。每个……（完整推理见官方解答 PDF）

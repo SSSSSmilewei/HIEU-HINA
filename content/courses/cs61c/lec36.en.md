@@ -60,8 +60,6 @@ Virtual memory allows for efficient and safe sharing of memory among several pro
 
 *How do two programs share the same memory? 
 
-<!-- TODO make these diagrams better. kind of light coloring-->
-
 *
 
 If Program 1 stores your bank account balance @ address `0x400`, and Program 2 stores your video game score @ address `0x400`, we may optimistically hope that getting a high score of 10000 will suddenly overwrite your account balance. Virtual memory provides **protection and isolation** between processes, so that both programs can read and write to overlapping addresses without impacting each other. While getting rich quick sounds awesome, if all processes could access data at shared addresses, they could corrupt other processes and cause crashes.

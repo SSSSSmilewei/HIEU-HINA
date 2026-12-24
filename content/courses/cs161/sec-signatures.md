@@ -106,4 +106,4 @@ $$\text{Verify}_n(M,\text{Sign}_d(M))=\text{true}.$$
 - [2023 年夏季期末考试第 6 题：EvanBot 签名方案](https://assets.cs161.org/exams/su23/su23final.pdf#page=8)
 - [2023 年夏季期中考试第 6 题：一次性签名](https://assets.cs161.org/exams/su23/su23mt.pdf#page=12)
 
-[^1]：为什么我们要对 $p$ 和 $q$ 选择这些特定条件？因为这样 $\varphi(pq) = (p-1)(q-1)$ 将不是 3 的倍数，这将使我们能够拥有唯一的立方根。
+[^1]: 为什么我们要对 $p$ 和 $q$ 选择这些特定条件？因为这样 $\varphi(pq) = (p-1)(q-1)$ 将不是 3 的倍数，这将使我们能够拥有唯一的立方根。

@@ -88,7 +88,7 @@ Reading this, I think the question you care most about should be: how exactly sh
 
 Given that the documentation writer's ability to summarize is a bit lacking, you can write a few more initialization lists on [Compiler Explorer](https://godbolt.org/) to further appreciate the meaning of the above content.
 
-!> **Warning:** When you inspect array initialization in Compiler Explorer, if you notice that the compiler (e.g., GCC) reports a related warning about the initializer list you wrote, then you can consider this initializer list to be invalid. You can turn all warnings into compilation errors by adding `-Werror` to the compilation options (the text box in the right panel of the website).
+> **Warning:** When you inspect array initialization in Compiler Explorer, if you notice that the compiler (e.g., GCC) reports a related warning about the initializer list you wrote, then you can consider this initializer list to be invalid. You can turn all warnings into compilation errors by adding `-Werror` to the compilation options (the text box in the right panel of the website).
 <br><br>
 For example, for the code `int arr[2][3][4] = {1, 2, {3}};`, GCC will report the warning “braces around scalar initializer” at `{3}`. That is, GCC considers `{3}` to actually represent the scalar (scalar) `3`, rather than the aggregate type (aggregate) `{3}`.
 <br><br>

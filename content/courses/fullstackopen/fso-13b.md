@@ -1,8 +1,8 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-### Application structuring
+### 组织应用结构
 
-到目前为止，我们已经在同一个文件中写了所有的代码。现在让我们把应用的结构设计得更好一些。让我们创建以下目录结构和文件。
+到目前为止，我们把所有代码写在同一个文件里。现在让应用的结构更合理一些。我们创建如下目录结构和文件：
 
 ```
 index.js
@@ -16,7 +16,7 @@ controllers
   notes.js
 ```
 
-这些文件的内容如下。文件<i>util/config.js</i>负责处理环境变量。
+各文件内容如下。<i>util/config.js</i> 文件负责处理环境变量：
 
 ```js
 require('dotenv').config()
@@ -27,7 +27,7 @@ module.exports = {
 }
 ```
 
-文件<i>index.js</i>的作用是配置和启动应用。
+<i>index.js</i> 文件的作用是配置并启动应用：
 
 ```js
 const express = require('express')
@@ -52,9 +52,9 @@ const start = async () => {
 start()
 ```
 
-启动应用与我们之前看到的略有不同，因为我们要确保在实际启动前成功建立数据库连接。
+启动应用的方式和我们之前见过的略有不同，因为我们想在实际启动之前确保数据库连接已经成功建立。
 
-文件<i>util/db.js</i>包含初始化数据库的代码。
+<i>util/db.js</i> 文件包含初始化数据库的代码：
 
 ```js
 const Sequelize = require('sequelize')
@@ -84,7 +84,7 @@ const connectToDatabase = async () => {
 module.exports = { connectToDatabase, sequelize }
 ```
 
-与要存储的表相对应的模型中的注释被保存在文件<i>models/note.js</i>中。
+与待存储的表相对应的模型中，笔记保存在文件 <i>models/note.js</i> 里
 
 ```js
 const { Model, DataTypes } = require('sequelize')
@@ -119,7 +119,7 @@ Note.init({
 module.exports = Note
 ```
 
-文件<i>models/index.js</i>在这一点上几乎是无用的，因为应用中只有一个模型。当我们开始向应用添加其他模型时，该文件将变得更加有用，因为它将消除在应用的其他部分导入定义单个模型的文件的需要。
+<i>models/index.js</i> 文件目前几乎没什么用，因为应用里只有一个模型。当我们开始往应用里添加其他模型时，它会变得更有用，因为应用其余部分就不必导入定义各个模型的文件了。
 
 ```js
 const Note = require('./note')
@@ -131,7 +131,7 @@ module.exports = {
 }
 ```
 
-与笔记相关的路由处理可以在文件<i>controllers/notes.js</i>中找到。
+与笔记相关的路由处理在文件 <i>controllers/notes.js</i> 中：
 
 ```js
 const router = require('express').Router()
@@ -183,13 +183,13 @@ router.put('/:id', async (req, res) => {
 module.exports = router
 ```
 
-应用的结构现在很好。然而，我们注意到，处理单个笔记的路由处理程序包含了一些重复的代码，因为它们都是以搜索要处理的笔记的行开始的。
+现在应用的结构很好了。不过我们注意到，处理单条笔记的路由处理函数里有一些重复代码，因为它们都以查找待处理笔记的那一行开头：
 
 ```js
 const note = await Note.findByPk(req.params.id)
 ```
 
-让我们把它重构为我们自己的<i>中间件</i>并在路由处理程序中实现它。
+我们把这部分重构成自己的<i>中间件</i>，并在路由处理函数中使用它：
 
 ```js
 const noteFinder = async (req, res, next) => {
@@ -223,25 +223,25 @@ router.put('/:id', noteFinder, async (req, res) => {
 })
 ```
 
-路由处理程序现在接收<i>三个</i>参数，第一个是定义路由的字符串，第二个是我们之前定义的中间件<i>noteFinder</i>，它从数据库中检索笔记并把它放在<i>req</i>对象的<i>note</i>属性中。少量的复制粘贴被消除了，我们很满意!
+现在路由处理函数接收<i>三个</i>参数：第一个是定义路由的字符串，第二个是我们刚才定义的中间件 <i>noteFinder</i>，它从数据库取出笔记并放到 <i>req</i> 对象的 <i>note</i> 属性中。少了一点复制粘贴，我们很满意！
 
-该应用的当前代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-2)，分支<i>part13-2</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-2) 的 <i>part13-2</i> 分支。
 
 <div class="tasks">
 
-### Tasks 13.5.-13.7.
+### 练习 13.5.-13.7.
 
-#### Task 13.5.
+#### 练习 13.5.
 
-改变你的应用的结构，以符合上面的例子，或遵循其他类似的明确约定。
+修改你的应用结构，使其与上面的示例一致，或者遵循其他类似的清晰约定。
 
-#### Task 13.6.
+#### 练习 13.6.
 
-另外，在应用中实现对改变博客的喜欢数的支持，即，操作
+另外，在应用中实现修改博客点赞数的功能，即如下操作
 
-_PUT /api/blogs/:id_ (修改一个博客的喜欢数)
+_PUT /api/blogs/:id_（修改博客的点赞数）
 
-更新的喜欢数将与请求一起被转达。
+更新后的点赞数随请求一起传来：
 
 ```js
 {
@@ -249,21 +249,21 @@ _PUT /api/blogs/:id_ (修改一个博客的喜欢数)
 }
 ```
 
-#### Task 13.7.
+#### 练习 13.7.
 
-在中间件中集中处理应用的错误，如[第3章节](https://fullstackopen.com/en/part3/saving_data_to_mongo_db#moving-error-handling-into-middleware)。你也可以像我们在[第4章节](https://fullstackopen.com/en/part4/testing_the_backend#eliminating-the-try-catch)中那样，启用中间件[express-async-errors](https://github.com/davidbanham/express-async-errors)。
+像[第 3 部分](https://fullstackopen.com/en/part3/saving_data_to_mongo_db#moving-error-handling-into-middleware)那样，把应用的错误处理集中到中间件中。你也可以像[第 4 部分](https://fullstackopen.com/en/part4/testing_the_backend#eliminating-the-try-catch)那样启用中间件 [express-async-errors](https://github.com/davidbanham/express-async-errors)。
 
-在错误信息的上下文中返回的数据并不十分重要。
+错误信息中返回什么数据并不太重要。
 
-在这一点上，需要应用处理错误的情况是创建一个新的博客和改变一个博客上的喜欢数。确保错误处理程序能适当地处理这两种情况。
+目前需要应用处理错误的情形是创建新博客和修改博客点赞数。确保错误处理函数能恰当地处理这两种情况。
 
 </div>
 
-### User management
+### 用户管理
 
-接下来，让我们为应用添加一个数据库表<i>users</i>，应用的用户将被存储在这里。此外，我们将添加创建用户和基于令牌的登录的功能，正如我们在[第4章节](https://fullstackopen.com/en/part4/token_authentication)中实现的那样。为了简单起见，我们将调整实现，使所有用户都有相同的密码<i>secret</i>。
+接下来，我们给应用添加一张数据库表 <i>users</i>，用来存储应用的用户。此外，还要像[第 4 部分](https://fullstackopen.com/en/part4/token_authentication)那样添加创建用户和基于 token 的登录功能。为简单起见，我们调整实现，让所有用户使用相同的密码 <i>secret</i>。
 
-在文件<i>models/user.js</i>中定义用户的模型是很简单的
+在文件 <i>models/user.js</i> 中定义用户的模型很直白
 
 ```js
 const { Model, DataTypes } = require('sequelize')
@@ -297,14 +297,15 @@ User.init({
 module.exports = User
 ```
 
-用户名字段被设置为唯一。用户名基本上可以作为表的主键使用。然而，我们决定将主键创建为一个独立的字段，其值为整数<i>id</i>。
+username 字段设为唯一。用户名本来可以直接用作表的主键，不过我们决定另外用一个整数字段 <i>id</i> 作为主键。
 
-文件<i>models/index.js</i>略有扩展。
+<i>models/index.js</i> 文件略有扩充：
 
 ```js
 const Note = require('./note')
 const User = require('./user') // highlight-line
 
+Note.sync()
 User.sync() // highlight-line
 
 module.exports = {
@@ -312,7 +313,7 @@ module.exports = {
 }
 ```
 
-负责在<i>controllers/users.js</i>文件中创建新用户并显示所有用户的路由处理程序并不包含任何戏剧性的内容。
+<i>controllers/users.js</i> 文件中负责创建新用户和显示所有用户的路由处理函数没有什么特别之处
 
 ```js
 const router = require('express').Router()
@@ -345,7 +346,7 @@ router.get('/:id', async (req, res) => {
 module.exports = router
 ```
 
-处理登录的路由处理程序（文件<i>controllers/login.js</i>）如下。
+处理登录的路由处理函数（文件 <i>controllers/login.js</i>）如下：
 
 ```js
 const jwt = require('jsonwebtoken')
@@ -386,7 +387,7 @@ router.post('/', async (request, response) => {
 module.exports = router
 ```
 
-POST请求将伴随着一个用户名和一个密码。首先，使用[findOne](https://sequelize.org/master/manual/model-querying-finders.html#-code-findone--code-)方法的<i>User</i>模型从数据库中获取与用户名对应的对象。
+POST 请求会附带用户名和密码。首先用 <i>User</i> 模型的 [findOne](https://sequelize.org/master/manual/model-querying-finders.html#-code-findone--code-) 方法从数据库取出与该用户名对应的对象：
 
 ```js
 const user = await User.findOne({
@@ -396,7 +397,7 @@ const user = await User.findOne({
 })
 ```
 
-从控制台，我们可以看到SQL语句与方法的调用相对应
+从控制台可以看到与这个方法调用对应的 SQL 语句
 
 ```sql
 SELECT "id", "username", "name"
@@ -404,13 +405,13 @@ FROM "users" AS "User"
 WHERE "User". "username" = 'mluukkai';
 ```
 
-如果找到了用户并且密码正确（即所有用户的_secret_），在响应中会返回一个包含用户信息的<i>jsonwebtoken</i>。要做到这一点，我们要安装以下依赖关系
+如果找到了用户且密码正确（即所有用户都是 _secret_），响应中会返回一个包含用户信息的 <i>jsonwebtoken</i>。为此我们安装依赖
 
 ```js
 npm install jsonwebtoken
 ```
 
-文件<i>index.js</i>略有扩展
+<i>index.js</i> 文件略有扩充
 
 ```js
 const notesRouter = require('./controllers/notes')
@@ -424,13 +425,13 @@ app.use('/api/users', usersRouter)
 app.use('/api/login', loginRouter)
 ```
 
-该应用的当前代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-3)，分支<i>part13-3</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-3) 的 <i>part13-3</i> 分支。
 
-### Connection between the tables
+### 表与表之间的关联
 
-用户现在可以被添加到应用，用户可以登录，但这本身这还不是一个非常有用的功能。我们想增加这样的功能：只有登录的用户才能添加注释，而且每个注释都与创建它的用户相关联。要做到这一点，我们需要在<i>notes</i>表中添加一个<i>foreign key</i>。
+现在可以向应用添加用户，用户也可以登录了，但这本身还算不上很有用的功能。我们希望增加这样的特性：只有已登录用户才能添加笔记，并且每条笔记都与创建它的用户相关联。为此需要给 <i>notes</i> 表添加一个<i>外键</i>（foreign key）。
 
-当使用Sequelize时，一个外键可以通过修改<i>models/index.js</i>文件来定义，如下所示
+使用 Sequelize 时，可以像下面这样修改 <i>models/index.js</i> 文件来定义外键
 
 ```js
 const Note = require('./note')
@@ -449,7 +450,7 @@ module.exports = {
 }
 ```
 
-所以这就是我们如何[定义](https://sequelize.org/master/manual/assocs.html#one-to-many-relationships)在<i>users</i>和<i>notes</i>条目之间存在一个_一对多_的关系连接。我们还改变了<i>sync</i>调用的选项，以便数据库中的表与模型定义的变化相匹配。从控制台看，数据库模式如下。
+这就是我们[定义](https://sequelize.org/master/manual/assocs.html#one-to-many-relationships) <i>users</i> 与 <i>notes</i> 条目之间存在_一对多_（one-to-many）关系的方式。我们还修改了 <i>sync</i> 调用的选项，使数据库中的表与模型定义的改动保持一致。从控制台看，数据库模式如下：
 
 ```js
 postgres=# \d users
@@ -479,9 +480,9 @@ Foreign-key constraints:
     "notes_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE SET NULL
 ```
 
-外键<i>user_id</i>已经在<i>notes</i>表中创建，它指向<i>users</i>表中的行。
+<i>notes</i> 表中创建了外键 <i>user_id</i>，它引用 <i>users</i> 表中的行。
 
-现在让我们把每个插入的新笔记都与一个用户相关联。在我们做适当的实现之前（我们将笔记与登录用户的token联系起来），让我们用硬编码将笔记附在数据库中找到的第一个用户身上。
+现在让每次插入新笔记都关联到一个用户。在正式实现（把笔记与已登录用户的 token 关联起来）之前，我们先用硬编码把笔记挂到数据库中找到的第一个用户上：
 
 ```js
 
@@ -498,9 +499,9 @@ router.post('/', async (req, res) => {
 })
 ```
 
-注意现在在数据库级别的笔记中如何有一个<i>user\_id</i>列。每个数据库行中的相应对象是通过Sequelize's的命名惯例来提及的，而不是源代码中输入的骆驼字母（<i>userId</i>）。
+注意，现在数据库层面的 notes 表中有一个 <i>user\_id</i> 列。Sequelize 按它的命名约定引用每个数据库行对应的对象，而不是像源代码里写的那样用驼峰命名（<i>userId</i>）。
 
-制作一个连接查询是非常容易的。让我们改变返回所有用户的路径，以便每个用户的注释也被显示出来。
+做连接查询（join query）非常容易。我们修改返回所有用户的路由，让每个用户的笔记也一并显示：
 
 ```js
 router.get('/', async (req, res) => {
@@ -515,22 +516,22 @@ router.get('/', async (req, res) => {
 })
 ```
 
-所以连接查询是使用[include](https://sequelize.org/master/manual/assocs.html#eager-loading-example)选项作为查询参数完成的。
+可见，连接查询是通过把 [include](https://sequelize.org/master/manual/assocs.html#eager-loading-example) 选项作为查询参数实现的。
 
-从查询产生的SQL语句在控制台中可以看到。
+由该查询生成的 SQL 语句可以在控制台看到：
 
 ```
 SELECT "User". "id", "User". "username", "User". "name", "Notes". "id" AS "Notes.id", "Notes". "content" AS "Notes.content", "Notes". "important" AS "Notes.important", "Notes". "date" AS "Notes.date", "Notes". "user_id" AS "Notes.UserId"
 FROM "users" AS "User" LEFT OUTER JOIN "notes" AS "Notes" ON "User". "id" = "Notes". "user_id";
 ```
 
-最终结果也如你所料
+最终结果也和你预期的一样
 
 ![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/1.png)
 
-### Proper insertion of notes
+### 正确地插入笔记
 
-让我们改变笔记的插入，使其与[第4章节](https://fullstackopen.com/en/part4)中的工作相同，即只有当与创建相对应的请求伴随着来自登录的有效令牌时，笔记的创建才能成功。然后，该笔记被存储在由令牌识别的用户创建的笔记列表中。
+我们修改笔记的插入方式，让它像[第 4 部分](https://fullstackopen.com/en/part4)那样工作：只有当创建请求附带登录得到的有效 token 时，笔记才能创建成功。然后，笔记会存入 token 所标识用户创建的笔记列表中：
 
 ```js
 // highlight-start
@@ -562,13 +563,13 @@ router.post('/', tokenExtractor, async (req, res) => {
 })
 ```
 
-令牌从请求头信息中获取，经过解码并由<i>tokenExtractor</i>中间件放入<i>req</i>对象。当创建一个注释时，也会给出一个<i>date</i>字段，表明它的创建时间。
+token 从请求头中取出、解码，再由 <i>tokenExtractor</i> 中间件放到 <i>req</i> 对象上。创建笔记时还会给出 <i>date</i> 字段，表示创建时间。
 
-### Fine-tuning
+### 微调
 
-我们的后端目前的工作方式与同一应用的第四章节版本几乎相同，除了错误处理。在我们对后端进行一些扩展之前，让我们稍微改变一下检索所有笔记和所有用户的路线。
+除了错误处理以外，我们的后端现在与第 4 部分的同一应用几乎以相同方式工作。在对后端做几项扩展之前，我们先稍微修改一下获取所有笔记和所有用户的路由。
 
-我们将在每个笔记中添加关于添加它的用户的信息。
+我们给每条笔记加上添加它的用户的信息：
 
 ```js
 router.get('/', async (req, res) => {
@@ -583,9 +584,9 @@ router.get('/', async (req, res) => {
 })
 ```
 
-我们还[限制](https://sequelize.org/master/manual/model-querying-basics.html#specifying-attributes-for-select-queries)了我们想要的字段的值。对于每个笔记，我们返回所有的字段，包括与该笔记相关的用户的<i>名字</i>，但不包括<i>userId</i>。
+我们还[限定](https://sequelize.org/master/manual/model-querying-basics.html#specifying-attributes-for-select-queries)了需要哪些字段的值。对每条笔记，返回所有字段，包括关联用户的 <i>name</i>，但不包括 <i>userId</i>。
 
-让我们对检索所有用户的路由做一个类似的改变，从与用户相关的笔记中删除不必要的字段<i>userId</i>。
+对获取所有用户的路由做类似修改，从用户关联的笔记中去掉不需要的字段 <i>userId</i>：
 
 ```js
 router.get('/', async (req, res) => {
@@ -599,18 +600,18 @@ router.get('/', async (req, res) => {
 })
 ```
 
-该应用的当前代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-4)，分支<i>part13-4</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-4) 的 <i>part13-4</i> 分支。
 
-### Attention to the definition of the models
+### 留意模型的定义
 
-最敏锐的人会注意到，尽管增加了<i>user_id</i>列，我们并没有对定义笔记的模型进行修改，但我们仍然可以在笔记对象中添加用户。
+眼尖的读者会注意到：虽然增加了 <i>user_id</i> 列，我们并没有修改定义笔记的模型，却仍然可以给笔记对象添加用户：
 
 ```js
 const user = await User.findByPk(req.decodedToken.id)
 const note = await Note.create({ ...req.body, userId: user.id, date: new Date() })
 ```
 
-原因是我们在文件<i>models/index.js</i>中具体说明了用户和笔记之间存在一对多的联系。
+原因是我们在文件 <i>models/index.js</i> 中指定了用户与笔记之间存在一对多关系：
 
 ```js
 const Note = require('./note')
@@ -622,9 +623,9 @@ Note.belongsTo(User)
 // ...
 ```
 
-Sequelize将自动在<i>Note</i>模型上创建一个名为<i>userId</i>的属性，当被引用时，可以访问数据库的<i>user_id</i>列。
+Sequelize 会自动在 <i>Note</i> 模型上创建一个名为 <i>userId</i> 的属性，引用它就可以访问数据库列 <i>user_id</i>。
 
-请记住，我们也可以使用[build](https://sequelize.org/api/v6/class/src/model.js~model#static-method-build)方法创建一个笔记，如下所示。
+记住，我们也可以像下面这样用 [build](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-build) 方法创建笔记：
 
 ```js
 const user = await User.findByPk(req.decodedToken.id)
@@ -637,9 +638,9 @@ note.userId = user.id
 await note.save()
 ```
 
-这就是我们明确看到<i>userId</i>是笔记对象的一个属性。
+这样就能明确看出 <i>userId</i> 是 notes 对象的一个属性。
 
-我们可以按以下方式定义模型，以得到同样的结果。
+我们也可以像下面这样定义模型，得到同样的结果：
 
 ```js
 Note.init({
@@ -675,48 +676,45 @@ Note.init({
 module.exports = Note
 ```
 
-像上面那样在模型的类层次上进行定义通常是不必要的
+像上面这样在模型的类层面做定义通常没有必要
 
 ```js
 User.hasMany(Note)
 Note.belongsTo(User)
 ```
 
-相反，我们可以用这个方法来实现同样的效果。使用这两种方法中的一种是必要的，否则Sequelize不知道如何在代码级别上将表相互连接。
+我们可以改用这种写法达到同样效果。两种方法必须使用其一，否则 Sequelize 在代码层面不知道如何把这些表彼此连接起来。
 
 <div class="tasks">
 
-### Tasks 13.8.-13.11.
+### 练习 13.8.-13.12.
 
-#### Task 13.8.
+#### 练习 13.8.
 
-在应用中添加对用户的支持。除了ID之外，用户还有以下字段。
+给应用添加用户支持。除 ID 外，用户还有以下字段：
 
-- 名称（字符串，不能为空）
+- name（字符串，不能为空）
+- username（字符串，不能为空）
 
-- 用户名(字符串，不能为空)
+与教材不同，现在不要阻止 Sequelize 为用户创建[时间戳](https://sequelize.org/master/manual/model-basics.html#timestamps) <i>created\_at</i> 和 <i>updated\_at</i>
 
-与材料中不同，现在不要阻止Sequelize为用户创建[时间戳](https://sequelize.org/master/manual/model-basics.html#timestamps) <i>created/at</i>和<i>updated/at</i>。
+所有用户可以像教材中一样使用相同的密码。你也可以选择像[第 4 部分](https://fullstackopen.com/en/part4/user_administration)那样正确地实现密码功能。
 
-所有用户都可以拥有与材料相同的密码。你也可以选择像[第4章节](https://fullstackopen.com/en/part4/user_administration)那样正确实现密码。
+实现以下路由
 
-实现以下路线
+- _POST api/users_（添加新用户）
+- _GET api/users_（列出所有用户）
+- _PUT api/users/:username_（修改用户名，注意参数不是 id 而是 username）
 
-- _POST api/users_ (添加一个新的用户)
+确保 Sequelize 自动设置的时间戳 <i>created\_at</i> 和 <i>updated\_at</i> 在创建新用户和修改用户名时都正确工作。
 
-- _GET api/users_ (列出所有用户)
+#### 练习 13.9.
 
-- _PUT api/users/:username_ (改变一个用户名，记住参数不是id而是用户名)
+Sequelize 为模型字段提供了一组预定义的[校验](https://sequelize.org/master/manual/validations-and-constraints.html)，在把对象存入数据库之前执行。
 
-确保在创建新用户和更改用户名时，Sequelize自动设置的时间戳<i>created\_at</i>和<i>updated\_at</i>能正确工作。
+现在决定修改用户创建规则：只有有效的电子邮件地址才能作为用户名。实现校验，在创建用户时检查这一点。
 
-#### Exercise 13.9.
-
-Sequelize为模型字段提供了一组预定义的[验证](https://sequelize.org/master/manual/validations-and-constraints.html)，它在将对象存储到数据库之前执行了这些验证。
-
-我们决定改变用户创建策略，以便只有有效的电子邮件地址才能作为用户名有效。实施验证，在创建用户的过程中验证这个问题。
-
-修改错误处理中间件，以提供一个更具描述性的错误信息的情况（例如，使用Sequelize错误信息），例如。
+修改错误处理中间件，让它对这种情况给出更具描述性的错误信息（例如使用 Sequelize 的错误信息），例如
 
 ```js
 {
@@ -726,25 +724,25 @@ Sequelize为模型字段提供了一组预定义的[验证](https://sequelize.or
 }
 ```
 
-#### Exercise 13.10.
+#### 练习 13.10.
 
-扩展应用，以便将由令牌识别的当前登录用户与每个添加的博客相联系。要做到这一点，你还需要实现一个登录端点_POST /api/login_，它返回令牌。
+扩展应用，使每篇新添加的博客都与 token 标识的当前登录用户关联起来。为此还需要实现一个返回 token 的登录接口地址 _POST /api/login_。
 
-#### Exercise 13.11.
+#### 练习 13.11.
 
-让删除博客只对添加博客的用户有效。
+让博客只能由添加它的用户删除。
 
-#### Task 13.12.
+#### 练习 13.12.
 
-修改检索所有博客和所有用户的路由，使每个博客显示添加它的用户，每个用户显示他们所添加的博客。
+修改获取所有博客和所有用户的路由，让每篇博客显示添加它的用户，每个用户显示自己添加的博客。
 
 </div>
 
-### More queries
+### 更多查询
 
-到目前为止，我们的应用在查询方面非常简单，查询要么使用[findByPk](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-findByPk)方法根据主键搜索单行，要么使用[findAll](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-findAll)方法搜索表中的所有行。这些对于第5节中的应用的前端来说已经足够了，但是让我们扩展后端，这样我们也可以练习做稍微复杂的查询。
+到目前为止，应用的查询非常简单：要么用 [findByPk](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-findByPk) 方法按主键查找单行，要么用 [findAll](https://sequelize.org/master/class/lib/model.js~Model.html#static-method-findAll) 方法查找表中所有行。这对第 5 部分做的应用前端来说足够了，但我们要扩展后端，顺便练习做一些稍复杂的查询。
 
-我们首先来实现只检索重要或不重要的笔记的可能性。让我们用[查询参数](http://expressjs.com/en/5x/api.html#req.query) important来实现。
+首先实现只获取重要或不重要笔记的功能。我们用[查询参数](http://expressjs.com/en/5x/api.html#req.query) important 来实现：
 
 ```js
 router.get('/', async (req, res) => {
@@ -764,9 +762,9 @@ router.get('/', async (req, res) => {
 })
 ```
 
-现在后端可以通过请求http://localhost:3001/api/notes?important=true 来检索重要的笔记，通过请求http://localhost:3001/api/notes?important=false 来检索非重要的笔记。
+现在后端可以通过请求 http://localhost:3001/api/notes?important=true 获取重要笔记，通过请求 http://localhost:3001/api/notes?important=false 获取不重要的笔记
 
-由Sequelize生成的SQL查询包含一个WHERE子句，过滤通常会被返回的记录。
+Sequelize 生成的 SQL 查询包含一个 WHERE 子句，用来过滤原本会返回的行：
 
 ```sql
 SELECT "note". "id", "note". "content", "note". "important", "note". "date", "user". "id" AS "user.id", "user". "name" AS "user.name"
@@ -774,7 +772,7 @@ FROM "notes" AS "note" LEFT OUTER JOIN "users" AS "user" ON "note". "user_id" = 
 WHERE "note". "important" = true;
 ```
 
-不幸的是，如果请求对笔记是否重要不感兴趣，也就是说，如果请求是向http://localhost:3001/api/notes，那么这个实现将无法工作。更正可以通过几种方式进行。其中一种，但也许不是最好的方式，修正的方式如下。
+遗憾的是，如果请求不关心笔记是否重要，即请求发到 http://localhost:3001/api/notes，这个实现就行不通了。有几种办法可以修正。其中一种（或许不是最好的）修法如下：
 
 ```js
 const { Op } = require('sequelize')
@@ -804,7 +802,7 @@ router.get('/', async (req, res) => {
 })
 ```
 
-<i>重要</i>对象现在存储了查询条件。默认的查询条件是
+现在 <i>important</i> 对象保存查询条件。默认查询是
 
 ```js
 where: {
@@ -814,7 +812,7 @@ where: {
 }
 ```
 
-即<i>important</i>列可以是<i>true</i>或<i>false</i>，使用许多Sequelize操作符之一[Op.in](https://sequelize.org/master/manual/model-querying-basics.html#operators)。如果指定了查询参数<i>req.query.important</i>，则查询会变成两种形式之一
+即 <i>important</i> 列可以是 <i>true</i> 或 <i>false</i>，这里用到了 Sequelize 众多运算符之一 [Op.in](https://sequelize.org/master/manual/model-querying-basics.html#operators)。如果指定了查询参数 <i>req.query.important</i>，查询会变为以下两种形式之一
 
 ```js
 where: {
@@ -822,7 +820,7 @@ where: {
 }
 ```
 
-或
+或者
 
 ```js
 where: {
@@ -832,7 +830,7 @@ where: {
 
 取决于查询参数的值。
 
-该功能可以进一步扩展，允许用户在检索笔记时指定一个必要的关键词，例如，对http://localhost:3001/api/notes?search=database 的请求将返回所有提到<i>database</i>的笔记，或者对http://localhost:3001/api/notes?search=javascript&important=true 的请求将返回所有标记为重要的笔记并提到<i>javascript</i>。实现方法如下
+这项功能还可以进一步扩展，让用户在获取笔记时指定必须包含的关键词。例如，请求 http://localhost:3001/api/notes?search=database 返回所有提到 <i>database</i> 的笔记，请求 http://localhost:3001/api/notes?search=javascript&important=true 返回所有标记为重要且提到 <i>javascript</i> 的笔记。实现如下
 
 ```js
 router.get('/', async (req, res) => {
@@ -864,7 +862,7 @@ router.get('/', async (req, res) => {
 })
 ```
 
-Sequelize's [Op.substring](https://sequelize.org/master/manual/model-querying-basics.html#operators) 使用SQL中的LIKE关键字生成我们想要的查询。例如，如果我们对http://localhost:3001/api/notes?search=database&important=true，我们会看到它生成的SQL查询与我们期望的完全一样。
+Sequelize 的 [Op.substring](https://sequelize.org/master/manual/model-querying-basics.html#operators) 使用 SQL 中的 LIKE 关键字生成我们想要的查询。例如，向 http://localhost:3001/api/notes?search=database&important=true 发起查询，可以看到生成的 SQL 查询与预期完全一致。
 
 ```sql
 SELECT "note". "id", "note". "content", "note". "important", "note". "date", "user". "id" AS "user.id", "user". "name" AS "user.name"
@@ -872,7 +870,7 @@ FROM "notes" AS "note" LEFT OUTER JOIN "users" AS "user" ON "note". "user_id" = 
 WHERE "note". "important" = true AND "note". "content" LIKE '%database%';
 ```
 
-在我们的应用中仍然有一个美丽的缺陷，我们看到如果我们向 http://localhost:3001/api/notes 即我们想要所有的笔记，我们的实现将在查询中引起一个不必要的WHERE，这可能（取决于数据库引擎的实现）不必要地影响查询的效率。
+应用里还有一个漂亮的缺陷：如果请求 http://localhost:3001/api/notes，即想要全部笔记，我们的实现会在查询中产生一个多余的 WHERE，它可能（取决于数据库引擎的实现）不必要地影响查询效率：
 
 ```sql
 SELECT "note". "id", "note". "content", "note". "important", "note". "date", "user". "id" AS "user.id", "user". "name" AS "user.name"
@@ -880,7 +878,7 @@ FROM "notes" AS "note" LEFT OUTER JOIN "users" AS "user" ON "note". "user_id" = 
 WHERE "note". "important" IN (true, false) AND "note". "content" LIKE '%%';
 ```
 
-让我们优化代码，使WHERE条件只在必要时使用。
+我们优化代码，只在需要时使用 WHERE 条件：
 
 ```js
 router.get('/', async (req, res) => {
@@ -909,7 +907,7 @@ router.get('/', async (req, res) => {
 })
 ```
 
-如果请求有搜索条件，例如：http://localhost:3001/api/notes?search=database&important=true 就会形成一个包含WHERE的查询
+如果请求带有搜索条件，例如 http://localhost:3001/api/notes?search=database&important=true，就会构成一个包含 WHERE 的查询
 
 ```sql
 SELECT "note". "id", "note". "content", "note". "important", "note". "date", "user". "id" AS "user.id", "user". "name" AS "user.name"
@@ -917,42 +915,43 @@ FROM "notes" AS "note" LEFT OUTER JOIN "users" AS "user" ON "note". "user_id" = 
 WHERE "note". "important" = true AND "note". "content" LIKE '%database%';
 ```
 
-如果请求没有搜索条件 http://localhost:3001/api/notes 那么查询就没有不必要的WHERE。
+如果请求 http://localhost:3001/api/notes 不带搜索条件，查询中就没有多余的 WHERE
 
 ```sql
 SELECT "note". "id", "note". "content", "note". "important", "note". "date", "user". "id" AS "user.id", "user". "name" AS "user.name"
 FROM "notes" AS "note" LEFT OUTER JOIN "users" AS "user" ON "note". "user_id" = "user". "id";
 ```
 
-当前应用的代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-5)，分支<i>part13-5</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-5) 的 <i>part13-5</i> 分支。
 
 <div class="tasks">
 
-### Tasks 13.13.-13.16
+### 练习 13.13.-13.16
 
-#### Task 13.13.
+#### 练习 13.13.
 
-在应用中对返回所有博客的路径实施关键字过滤。过滤的工作方式如下
+在返回所有博客的路由上实现按关键词过滤。过滤应按如下方式工作
 
-- _GET /api/blogs?search=react_ 返回所有在<i>title</i>区域有搜索词<i>react</i>的博客，搜索词不分大小写。
+- _GET /api/blogs?search=react_ 返回 <i>title</i> 字段中含有搜索词 <i>react</i> 的所有博客，搜索词不区分大小写
+- _GET /api/blogs_ 返回所有博客
 
-- _GET /api/blogs_返回所有博客
+[这里](https://sequelize.org/master/manual/model-querying-basics.html#operators)的内容对本练习和下一个练习应该有用。
 
-[这个](https://sequelize.org/master/manual/model-querying-basics.html#operators)应该对这个任务和下一个任务有用。
-#### Exercise 13.14.
+#### 练习 13.14.
 
-扩展过滤器以搜索<i>标题</i>或<i>作者</i>字段中的关键词，即
+扩展过滤器，在 <i>title</i> 或 <i>author</i> 字段中搜索关键词，即
 
-_GET /api/blogs?search=jami_ 返回在<i>title</i>字段或<i>author</i>字段中有搜索词<i>jami</i>的博客。
-#### Exercise 13.15.
+_GET /api/blogs?search=jami_ 返回 <i>title</i> 字段或 <i>author</i> 字段中含有搜索词 <i>jami</i> 的博客
 
-修改博客路径，使其根据喜欢程度按降序返回博客。在[文档](https://sequelize.org/master/manual/model-querying-basics.html)中搜索关于排序的说明。
+#### 练习 13.15.
 
-#### Task 13.16.
+修改博客路由，让它按点赞数降序返回博客。排序的做法请查阅[文档](https://sequelize.org/master/manual/model-querying-basics.html)。
 
-为应用_/api/authors_制作一个路由，返回每个作者的博客数量和喜欢的总数量。直接在数据库层面上实现这个操作。你很可能需要[group by](https://sequelize.org/master/manual/model-querying-basics.html#grouping)功能，以及[sequelize.fn](https://sequelize.org/master/manual/model-querying-basics.html#specifying-attributes-for-select-queries)聚合器函数。
+#### 练习 13.16.
 
-路由返回的JSON可能如下所示：下面这样，例如。
+为应用创建路由 _/api/authors_，返回每位作者的博客数量和点赞总数。请直接在数据库层面实现该操作。你很可能需要用到 [group by](https://sequelize.org/master/manual/model-querying-basics.html#grouping) 功能和聚合函数 [sequelize.fn](https://sequelize.org/master/manual/model-querying-basics.html#specifying-attributes-for-select-queries)。
+
+该路由返回的 JSON 可能类似下面这样：
 
 ```
 [
@@ -974,6 +973,6 @@ _GET /api/blogs?search=jami_ 返回在<i>title</i>字段或<i>author</i>字段�
 ]
 ```
 
-奖励任务：根据喜欢的数量对返回的数据进行排序，在数据库查询中进行排序。
+附加任务：按点赞数对返回数据排序，并在数据库查询中完成排序。
 
 </div>

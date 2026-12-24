@@ -769,8 +769,6 @@ $$
 \end{align}
 $$
 
-<!--TODO: there is a pedagogically simpler way to think about this. We discuss later (as in, copy over the formula from precheck summary).-->
-
 #### Two’s Complement: Flip sign
 
 Hardware to convert positive to negative (& vice versa) is simple.
@@ -851,9 +849,6 @@ We really like biased encoding for some specific applications we'll see later in
 
 Meta takeaway: We make design decisions to make the **hardware simple**. We threw out **sign magnitude** and **ones' complement** because the hardware would be hard. But here's a secret: it's the same hardware for mathematics on **unsigned and two's complement numbers**. The only difference is how you calculate overflow.
 
-<!--For you to consider:
-How could we represent -12.75?-->
-
 ### Textbook Readings
 
 P&H: 2.4
@@ -882,12 +877,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 A bit is the smallest unit of digital information and it can be either 0 or 1. There are 4 bits in a nibble and 8 bits in a byte.
-
-
-
-<!--See: [Lecture 2 Slide 13](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_154#slide=id.g2af3b38b3e2_1_154)-->
 
 </details>
 
@@ -898,12 +888,7 @@ A bit is the smallest unit of digital information and it can be either 0 or 1. T
 <details>
 <summary>Solution (official)</summary>
 
-
 When the result of an arithmetic operation is outside the range of what is representable by given number of bits.
-
-
-
-<!--See: [Lecture 2 Slide 26](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_186#slide=id.g2af3b38b3e2_1_186)-->
 
 </details>
 
@@ -914,16 +899,11 @@ When the result of an arithmetic operation is outside the range of what is repre
 <details>
 <summary>Solution (official)</summary>
 
-
 * **Unsigned**: $[0, 2^n-1]$
 * **Sign-Magnitude**: $[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **One's complement**: $[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **Two's complement**: $[-2^{n-1}, 2^{n-1} - 1]$
 * **Bias**: $[0-$bias$, 2^n-1-$bias$]$
-
-
-
-<!--See:  [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 
@@ -939,10 +919,6 @@ When the result of an arithmetic operation is outside the range of what is repre
 * **One's complement**: 2
 * **Two's complement**: 1
 * **Bias**: 1 or 0 (depending on bias)
-
-
-
-<!--See: [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 

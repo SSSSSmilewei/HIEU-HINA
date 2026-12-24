@@ -22,9 +22,9 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 >
 > We update the [cache design questions](#sec-cache-design-policy) below with the terminology for virtual memory.
 >
-> 1. **Placement policy**: Where can a {del}`block` _page_ be placed in {del}`the cache` _memory_? Which {del}`cache entry` _physical page number_ can this {del}`block` _page_ be associated with?
-> 1. **Identification**: How is a {del}`block` _page_ found if it is in {del}`the cache` _memory_? {del}`Identification is closely tied with placement policy.`
-> 1. **Replacement policy**: Which {del}`block` _page_ should be replaced on a {del}`miss` _page fault_?
+> 1. **Placement policy**: Where can a <del>block</del> _page_ be placed in <del>the cache</del> _memory_? Which <del>cache entry</del> _physical page number_ can this <del>block</del> _page_ be associated with?
+> 1. **Identification**: How is a <del>block</del> _page_ found if it is in <del>the cache</del> _memory_? <del>Identification is closely tied with placement policy.</del>
+> 1. **Replacement policy**: Which <del>block</del> _page_ should be replaced on a <del>miss</del> _page fault_?
 > 1. **Write policy**: What happens on a write?
 
 > **Note:** Minimize page faults
@@ -62,7 +62,7 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 
 > **Note:** Write Policy
 >
-> The write strategy for virtual memory systems is always **write-back**. We probably sound like a broken {del}`disk` record at this point, but just once more for good measure: disk accesses are _expensive_. Write-through policies, which access disk on every write, are infeasible.
+> The write strategy for virtual memory systems is always **write-back**. We probably sound like a broken <del>disk</del> record at this point, but just once more for good measure: disk accesses are _expensive_. Write-through policies, which access disk on every write, are infeasible.
 >
 
 ### Page Table Details
@@ -94,7 +94,6 @@ Consider the page table layout in fig-page-table. The page table is effectively 
 > **Tip**: Quick Check
 >
 > **True or False?** A page table is a type of cache.
-
 
 > **Note:** Show Answer
 >

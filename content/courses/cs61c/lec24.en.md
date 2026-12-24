@@ -77,8 +77,6 @@ The [register file](#sec-element-regfile) (RegFile) used in our processor suppor
 
 *Alternate RegFile design*
 
-<!-- grid -->
-
 In fig-structural-pipeline, the register file is accessed simultaneously by `inst4` in the `ID` stage (to read two registers), and `inst1` in the `WB` stage (to write to a register). The RV32I RegFile design in fig-regfile-no-hazard means that `inst1` and `inst4` can simultaneously perform write and read, respectively, to the RegFile without causing a structural hazard.
 
 By contrast, the alternate RegFile design in fig-regfile-hazard can cause structural hazards. `RegWEn` specifies if the RegFile will be used for reading or writing in this cycle, and the port `rs` specifies the 5-bit-wide register value to use for either reading or writing. However, this RegFile design does not support simultaneous read/write, and therefore trying to execute `inst1` and `inst4` in the same cycle will cause a structural hazard.
@@ -378,38 +376,6 @@ sw  t2 12(a0)
 add t4 t0 t3
 sw  t4 16(a0)
 ```
-
-<!-- :::{figure} images/read-write-data-hazard.png
-:label: fig-data-hazard
-:width: 100%
-:alt: "Pipeline waterfall diagram table with 5 instructions in the first column. The sequence of instructions illustrates a read-after-write data hazard between dependent instructions 1 and 4."
-
-Waterfall diagram for read-write data hazard.
-:::
-
-:::{figure} images/alu-hazard-result.png
-:label: fig-alu-hazard
-:width: 100%
-:alt: "ALU-result hazard waterfall diagram table showing three sequential instructions that rely on the ALU output of dependent combinations of registers. The second and third instructions need the updated value of register s0, which is the destination register of the add operation in instruction 1, before the normal write-back stage of instruction 1 is complete."
-
-Waterfall diagram for ALU problem: WB in `inst1` must happen before EX in `inst2`.
-:::
-
-:::{figure} images/stalling.png
-:label: fig-stalling
-:width: 100%
-:alt: "Waterfall diagram table illustrating stalling. This solution inserts two nop instructions between two dependent instructions to delay the second instruction until data from the first is ready."
-
-Solution 1: Stalling pipeline with `nop`.
-:::
-
-:::{figure} images/forwarding-pipeline-table.png
-:label: fig-forwarding-table
-:width: 100%
-:alt: "Forwarding pipeline table showing hazard resolution by bypassing values instead of stalling. The EX stages of both instructions in the table are highlighted, and the output of the EX stage of instruction 1 is connected to the input of the EX stage of instruction 2 via a vertical arrow."
-
-Waterfall diagram for forwarding with EX hazard.
-::: -->
 
 ### Summary: Detecting Data Hazards and Implementing Forwarding
 

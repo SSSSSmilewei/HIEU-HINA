@@ -2,7 +2,7 @@
 
 # Lv9+. A New Beginning
 
-?> This chapter is optional; **not doing it will not deduct points**, and choosing to do it can earn bonus points.
+> **Note:** This chapter is optional; **not doing it will not deduct points**, and choosing to do it can earn bonus points.
 
 In the previous chapters, you have completed a compiler that can compile SysY programs to RISC-V assembly, and passed all functional tests. In this chapter, you will implement more and richer features based on this compiler.
 

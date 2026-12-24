@@ -339,15 +339,6 @@ Other state elements:
 
 Given the above analysis, we can now connect wires between key elements of our processor.
 
-<!-- ::::{figure}
-:label: anim-datapath-add
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-add.pptx
-:width: 100%
-:title: "Slides tracing through the `add` Datapath."
-:::
-The `add` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 Official lecture video (YouTube): “Slides tracing through the `add` Datapath.”<https://docs.google.com/presentation/d/e/2PACX-1vTjoG1_5TXfFBOQnHyRBwkrcRobHXJH4WCXyt57uABZuIpE3eBShew6e1ma0qVJ3A/pubembed?start=false&loop=false>
 
 *The `add` datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/1Md-1g2Cme3ScuGS4jPW23wFhUi8ysedu/edit?usp=sharing).*
@@ -533,16 +524,6 @@ We therefore need **additional logic** that, for I-Type instructions, feeds in a
 ### Tracing the `addi` Datapath
 
 Let's walk through the `addi` datapath with this new knowledge.
-
-<!-- ::::{figure}
-:label: anim-datapath-addi
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-addi.pptx
-:width: 100%
-:alt: "Addi datapath trace slide showing control choices and data flow from IMEM and RegFile through ALU to writeback."
-:title: "Slides walking through the `addi` Datapath."
-:::
-The `addi` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
 
 > 🎥 Official lecture video (YouTube): “Slides tracing through the `addi` Datapath.”<https://docs.google.com/presentation/d/e/2PACX-1vTd4As46cq50NW45y6rUi3eNLajyd-yaaiO2hky-fUgX5G5i5vQCgvdo0hQ78c2Bg/pubembed?start=false&loop=false>
 

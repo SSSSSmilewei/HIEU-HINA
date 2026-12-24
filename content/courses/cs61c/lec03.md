@@ -734,13 +734,6 @@ K&R 第 1-5 章
 <details>
 <summary>官方解答</summary>
 
-
 **错误。** 编译时间合理，运行时性能出色。它会针对给定的处理器类型和操作系统进行优化。
-
-
-
-
-
-<!--See: [Lecture 3 Slide 18](https://docs.google.com/presentation/d/1Wx65MzIzJa-dJvrE2IwTm7EGNP0DmiXi1haFtBj69No/edit?slide=id.g32e1ad37bb7_0_314#slide=id.g32e1ad37bb7_0_314)-->
 
 </details>

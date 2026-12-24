@@ -135,67 +135,6 @@ RISC-V 还试图保持立即数的位位置一致。fig-ISB-type-comparison 中�
   * 指令位 `inst[31]` 在 S-Type 中是立即数位 `imm[11]`，在 B-Type 中是 `imm[12]`。
   * 指令位 `inst[7]` 在 S-Type 中是立即数位 `imm[0]`，在 B-Type 中是 `imm[11]`。
 
-<!--
-
-:::{tip} Quick Check
-
-RV32I: For 32-bit instructions, imm[1] = imm[0] = 0.
-
-:::
-
-### Visuals
-
-:::{figure} images/branch-isa-register.png
-:label: fig-branch-isa-register
-:width: 100%
-:alt: "B-type instruction format layout: branchop rs1 rs2 Label with fields imm[12|10:5], rs2, rs1, funct3, imm[4:1|11], and opcode; brackets label rs1 and rs2 as the two source registers compared by the branch."
-
-Branch operation instruction format with registers.
-:::
-
-:::{figure} images/branch-isa-offset.png
-:label: fig-branch-isa-offset
-:width: 100%
-:alt: "B-type encoding plus a second bar reconstructing the 13-bit signed branch offset: instruction bits map to offset bits 12:1, with an implied 0 in the least significant bit 0 position for instruction alignment."
-
-Branch operation instruction format with labeled offset.
-:::
-
-:::{figure} images/practice-beq.png
-:label: fig-practice-beq
-:width: 100%
-:alt: "Compact B-type field table with binary values: imm[12|10:5] as 0b0000000, rs2 as 0b01010, rs1 as 0b10011, funct3 as 0b000, imm[4:1|11] as 0b10000, and opcode as 0b1100011, consistent with the instruction beq."
-
-Branch operation instruction example.
-:::
-
-:::{figure} images/branch-example.png
-:label: fig-branch-example
-:width: 100%
-:alt: "Annotated encoding of beq x19 x10 End: brackets map rs1 to x19 and rs2 to x10, an arrow ties beq to funct3 000, the opcode field is labeled B-type, and the branch offset is split across imm[12|10:5] and imm[4:1|11] with an implicit bit zero for imm[0]."
-
-Branch operation instruction example.
-:::
-
-:::{figure} images/branch-example-sol.png
-:label: fig-branch-example-sol
-:width: 100%
-:alt: "Same beq machine word as above with a second diagram assembling the immediate into a 13-bit signed byte offset 16 (four instructions), matching a forward branch to the End label."
-
-Branch operation instruction example solution.
-:::
-
-|   |   |   | funct3 |   | opcode |   |
-| :-- | -- | -- | -- | -- | -- | --: |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `000` | `imm[4:1\|11]` | `1100011` | `beq` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `001` | `imm[4:1\|11]` | `1100011` | `bne` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `100` | `imm[4:1\|11]` | `1100011` | `blt` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `110` | `imm[4:1\|11]` | `1100011` | `bltu` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `101` | `imm[4:1\|11]` | `1100011` | `bge` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `111` | `imm[4:1\|11]` | `1100011` | `bgeu` |
-
--->
-
 ## J-Type
 
 ### 学习成果
@@ -259,43 +198,6 @@ jalr  x0 ra <lo12bits>
 ```
 
 See the discussion of [U-Type instructions](#sec-u-type) `lui` and `auipc`. Just like with resolving [`li` pseudoinstructions](#sec-li-lui), `jalr` sign-extends immediates. So if `lo12bits` has sign bit set, increment `hi20bits` by 1.
-
-
-
-<!--
-
-### Visuals
-
-
-
-:::{figure} images/jal-isa.png
-:label: fig-jal-isa
-:width: 100%
-:alt: "J-type jal instruction format: syntax jal rd Label with bits 31–12 holding the scrambled 20-bit immediate, rd in bits 11–7 holding the destination register, and opcode as 0b1101111 in bits 6–0 for jal instruction; text explains a 21-bit signed PC-relative byte offset with implicit lsb zero and destination register rd loaded with PC plus four."
-
-jal instruction format.
-:::
-
-|   |   | opcode |   |
-| :-- | -- | -- | --: |
-| `imm[20\|10:1\|11\|19:12]` | `rd` | `1101111` | `jal` |
-
----
-title: "A Bit About Machine Program"
-subtitle: TODO
----
-
-### Learning Outcomes
-
-* TODO
-* TODO
-
-
-TODO: unconditional branch "definition" -- include this later when we discuss instruction formats
-
-You might wonder if you can just make an unconditional branch using a conditional one, like beq x0, x0, label. While that would always jump, there is a catch: the range of a branch is shorter. Because RISC-V uses 32-bit instructions, we have to fit the instruction type, the registers being compared, and the label (an immediate value) into those 32 bits. A dedicated jump instruction doesn't need to specify registers to compare, so its immediate value can be larger, allowing it to reach farther in the program.
-
--->
 
 ## U-Type
 
@@ -510,8 +412,6 @@ U 型指令只有三个字段（fig-u-type）：
 
 P&H 2.5, 2.10
 
-<!-- ## Additional References -->
-
 ### 练习
 
 检验你的知识！
@@ -525,7 +425,6 @@ P&H 2.5, 2.10
 <details>
 <summary>官方解答</summary>
 
-
 **正确。** 指令的操作码字段唯一标识指令类型，并使我们能够识别正在处理的指令格式。操作码位于机器指令的最低 7 位（第 0-6 位）。
 
 </details>
@@ -537,7 +436,6 @@ P&H 2.5, 2.10
 <details>
 <summary>官方解答</summary>
 
-
 **错误。** 这有点像一个陷阱题。确实，RISC-V 中的每条常规指令总是会被编码为 32-bits。然而，`li` 实际上是一条伪指令！回想一下，伪指令可以转换为一条或多条 RISC-V 指令。在这种情况下，li 会被转换为一条 `addi` 指令和一条 `lui` 指令。因此，`li x5 0x44331416` 实际上会被编码为 64-bits，因为它表示两条 RISC-V 指令。
 
 </details>
@@ -548,7 +446,6 @@ P&H 2.5, 2.10
 
 <details>
 <summary>官方解答</summary>
-
 
 **错误。** 分支指令的偏移量以隐含的零作为最低有效位，因此我们只能按能被 2 整除的偏移量移动 PC（关于为什么会这样，请回看[本节](#sec-j-type)中的解释！）。分支指令的完整偏移量将是 13-bit 偏移量 `{imm[12:1], 0}`，其中我们从指令的二进制编码中取出立即数位，并加上隐含的零。
 

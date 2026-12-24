@@ -100,3 +100,30 @@ describe("数学公式", () => {
     expect(doc.querySelector("a")).toBeNull();
   });
 });
+
+describe("中文加粗", () => {
+  const strong = (md: string) => [...fragment(renderMarkdown(md)).querySelectorAll("strong")].map((e) => e.textContent);
+  test("标点、百分号、行内代码紧挨汉字时也生效", () => {
+    expect(strong("选民中，**62.5%**的人")).toEqual(["62.5%"]);
+    expect(strong("用**“引号”**括起来")).toEqual(["“引号”"]);
+    expect(strong("**警告：**此处")).toEqual(["警告："]);
+    expect(strong("这里的**`x`**是变量")).toEqual(["x"]);
+  });
+  test("代码里的 ** 不动", () => {
+    expect(fragment(renderMarkdown("乘方 `a**b` 和 `c**d` 都行")).textContent).toContain("a**b 和 c**d");
+    expect(fragment(renderMarkdown("```python\n# 乘方**一**下\nx = 2**3\n```")).textContent).toContain("乘方**一**下");
+  });
+});
+
+describe("脚注", () => {
+  test("引用变成可点的编号，注释留在原处", () => {
+    const f = fragment(renderMarkdown("甲[^b]乙[^a]\n\n[^a]: 注释 **一**\n\n[^b]: 注释二"));
+    expect([...f.querySelectorAll("sup a")].map((e) => [e.textContent, e.getAttribute("href")])).toEqual([["[1]", "#fn-1"], ["[2]", "#fn-2"]]);
+    expect(f.querySelector("#fn-1")?.parentElement?.textContent).toBe("[1] 注释二");
+    expect(f.querySelector("#fn-2")?.parentElement?.querySelector("strong")?.textContent).toBe("一");
+  });
+  test("代码里的 [^…] 和没有注释的引用不动", () => {
+    const text = fragment(renderMarkdown("正则 `[^a]` 见[^x]\n\n[^a]: 有")).textContent;
+    expect(text).toContain("正则 [^a] 见[^x]");
+  });
+});

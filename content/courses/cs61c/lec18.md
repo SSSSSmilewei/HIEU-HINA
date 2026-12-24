@@ -148,7 +148,7 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 如 fig-reg-comps 所示，一个 `n` 位宽的寄存器不过是 `n` 个更简单电路的实例[^state-handout]。
 
-[^state-handout]：这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](../resources/state.pdf)。
+[^state-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](../resources/state.pdf)。
 
 ![n 位寄存器绘制为 n 个并联的 D 触发器，共享一个公共时钟并产生捆绑的 n 位 Q 输出。](https://notes.cs61c.org/content/sds-state/images/register-components.png)
 
@@ -277,7 +277,7 @@ fig-accumulator-circuit-unstable 是我们的第一次尝试：
 fig-accumulator-timing 展示了波形，用以说明[累加器电路](#fig-accumulator-circuit-register)在若干次迭代中的**粗略**运行情况。结果会一次一个地顺利生成。在此示例中，寄存器用于延迟数据在电路中从
 一处到另一处的传输。
 
-电路的输出标记为 $S_i$，寄存器的输出标记为 $S_{i-1}$，以提醒我们寄存器将信号延迟 1 个周期。因此，如果电路的输出保存的是第 i{sup}`th` 次迭代的结果，那么寄存器保存的是第 (i − 1){sup}`th` 次迭代的结果。
+电路的输出标记为 $S_i$，寄存器的输出标记为 $S_{i-1}$，以提醒我们寄存器将信号延迟 1 个周期。因此，如果电路的输出保存的是第 i<sup>th</sup> 次迭代的结果，那么寄存器保存的是第 (i − 1)<sup>th</sup> 次迭代的结果。
 
 ![时钟、输入 X、加法器输出 S_i 以及延迟一个周期的寄存器输出 S_i-1 的对齐波形时序图，显示该电路中每个周期进行一次累加。](https://notes.cs61c.org/content/sds-state/images/accumulator-timing.png)
 
@@ -314,7 +314,7 @@ fig-accumulator-timing 展示了波形，用以说明[累加器电路](#fig-accu
 
 > **提示**：最大时钟频率是最小时钟周期的倒数。
 >
-> $T$ 是时钟周期（单位为秒或纳秒），$f$ 是时钟频率（单位为周期/秒，或 s{sup}`-1`，或 Hz，或 GHz）。 
+> $T$ 是时钟周期（单位为秒或纳秒），$f$ 是时钟频率（单位为周期/秒，或 s<sup>-1</sup>，或 Hz，或 GHz）。 
 >
 > 关系：$f = 1/T$。
 
@@ -570,23 +570,6 @@ $$
 $$
 
 如果你按结果/时间（即 **吞吐量**）来评估，那么流水线化是一种很好的变换。如果你更关心任意一组输入值的 **延迟**（或时延），那么这种变换就不太理想。
-
-<!-- ## Visuals
-
-:::{figure} #fig-general-model-sds
-:width: 100%
-:alt: "Synchronous system sketch: combinational logic blocks interleaved with registers, optional feedback, and a clock distribution that connects only to register clock pins."
-
-General model for SDS. @fig-general-model-sds in [a previous section](#sec-signal-waveform-clock).
-:::
-
-:::{figure} images/general-model-sds-pipeline.png
-:label: fig-general-model-pipeline
-:width: 100%
-:alt: "Same SDS structure with extra pipeline registers slicing long combinational paths to raise clock frequency."
-
-Example diagram of pipelined general SDS model.
-::: -->
 
 ## 总结
 

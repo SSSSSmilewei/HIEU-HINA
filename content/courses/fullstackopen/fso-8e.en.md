@@ -1,6 +1,6 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
-We are approaching the end of this part. Let's finish by having a look at a few more details of GraphQL. 
+We are approaching the end of this part. Let's finish by having a look at a few more details about GraphQL.
 
 ### Fragments
 
@@ -34,9 +34,9 @@ query {
 }
 ```
 
-both return persons. When choosing the fields to return, both queries have to define exactly the same fields. 
+both return persons. When choosing the fields to return, both queries have to define exactly the same fields.
 
-These kinds of situations can be simplified with the use of [fragments](https://graphql.org/learn/queries/#fragments). Let's declare a fragment for selecting all fields of a person: 
+Such situations can be simplified by using [fragments](https://graphql.org/learn/queries/#fragments). A fragment that selects all of a person’s details looks like this:
 
 ```js
 fragment PersonDetails on Person {
@@ -65,7 +65,7 @@ query {
 }
 ```
 
-The fragments <i><strong>are not</strong></i> defined in the GraphQL schema, but in the client. The fragments must be declared when the client uses them for queries. 
+The fragments <i><strong>are not</strong></i> defined in the GraphQL schema, but in the client. The fragments must be declared when the client uses them for queries.
 
 In principle, we could declare the fragment with each query like so:
 
@@ -78,8 +78,9 @@ export const FIND_PERSON = gql`
   }
 
   fragment PersonDetails on Person {
+    id
     name
-    phone 
+    phone
     address {
       street 
       city
@@ -88,7 +89,7 @@ export const FIND_PERSON = gql`
 `
 ```
 
-However, it is much better to declare the fragment once and save it to a variable. 
+However, it is much more sensible to define the fragment once and store it in a variable. Let’s add the fragment definition to the beginning of the <i>queries.js</i> file:
 
 ```js
 const PERSON_DETAILS = gql`
@@ -104,7 +105,7 @@ const PERSON_DETAILS = gql`
 `
 ```
 
-Declared like this, the fragment can be placed to any query or mutation using a [dollar sign and curly braces](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals):
+The fragment can now be embedded into all queries and mutations that need it using the [dollar curly braces](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) operation:
 
 ```js
 export const FIND_PERSON = gql`
@@ -113,278 +114,146 @@ export const FIND_PERSON = gql`
       ...PersonDetails
     }
   }
+
   ${PERSON_DETAILS}
 `
 ```
 
+So the template literal in the *PERSON_DETAILS* variable is now inserted as part of the *FIND_PERSON* template literal. In practice, the end result is exactly the same as in the earlier example, where the fragment was defined directly alongside the query.
+
 ### Subscriptions
   
-Along with query and mutation types, GraphQL offers a third operation type: [subscriptions](https://www.apollographql.com/docs/react/data/subscriptions/). With subscriptions, clients can <i>subscribe</i> to updates about changes in the server. 
+Along with query and mutation types, GraphQL offers a third operation type: [subscriptions](https://www.apollographql.com/docs/react/data/subscriptions/). With subscriptions, clients can <i>subscribe</i> to updates about changes in the server.
 
-Subscriptions are radically different from anything we have seen in this course so far. Until now, all interaction between browser and server was due to a React application in the browser making HTTP requests to the server. GraphQL queries and mutations have also been done this way. 
-With subscriptions, the situation is the opposite. After an application has made a subscription, it starts to listen to the server. 
+Subscriptions are radically different from anything we have seen in this course so far. Until now, all interaction between browser and server was due to a React application in the browser making HTTP requests to the server. GraphQL queries and mutations have also been done this way.
+With subscriptions, the situation is the opposite. After an application has made a subscription, it starts to listen to the server.
 When changes occur on the server, it sends a notification to all of its <i>subscribers</i>.
 
-Technically speaking, the HTTP protocol is not well-suited for communication from the server to the browser. So, under the hood, Apollo uses [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) for server subscriber communication. 
+Technically speaking, the HTTP protocol is not well-suited for communication from the server to the browser. So, under the hood, Apollo uses [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) for server subscriber communication.
 
-### Refactoring the backend
+### expressMiddleware
 
-Since version 3.0 Apollo Server has not provided support for subscriptions out of the box so we need to do some changes to get it set up. Let us also clean the app structure a bit.
+Starting from version 3.0, Apollo Server no longer provides direct support for subscriptions. We therefore need to make a number of changes to the backend code in order to get subscriptions working.
 
-Let us start by extracting the schema definition to file
-<i>schema.js</i>
+So far, we have started the application with the easy-to-use function [startStandaloneServer](https://www.apollographql.com/docs/apollo-server/api/standalone/#startstandaloneserver), thanks to which the application has not had to be configured that much:
 
 ```js
-const { gql } = require('apollo-server')
+const { startStandaloneServer } = require('@apollo/server/standalone')
 
-const typeDefs = gql`
-  type User {
-    username: String!
-    friends: [Person!]!
-    id: ID!
-  }
+// ...
 
-  type Token {
-    value: String!
-  }
+const startServer = (port) => {
+  const server = new ApolloServer({
+    typeDefs,
+    resolvers,
+  })
 
-  type Address {
-    street: String!
-    city: String!
-  }
-
-  type Person {
-    name: String!
-    phone: String
-    address: Address!
-    id: ID!
-  }
-
-  enum YesNo {
-    YES
-    NO
-  }
-
-  type Query {
-    personCount: Int!
-    allPersons(phone: YesNo): [Person!]!
-    findPerson(name: String!): Person
-    me: User
-  }
-
-  type Mutation {
-    addPerson(
-      name: String!
-      phone: String
-      street: String!
-      city: String!
-    ): Person
-    editNumber(name: String!, phone: String!): Person
-    createUser(username: String!): User
-    login(username: String!, password: String!): Token
-    addAsFriend(name: String!): User
-  }
-`
-module.exports = typeDefs
+  startStandaloneServer(server, {
+    listen: { port },
+    context: async ({ req }) => {
+      // ...
+    },
+  }).then(({ url }) => {
+    console.log(`Server ready at ${url}`)
+  })
+}
 ```
 
-The resolvers definition is moved to the file <i>resolvers.js</i>
+Unfortunately, startStandaloneServer does not allow adding subscriptions to the application, so let's switch to the more robust [expressMiddleware](https://www.apollographql.com/docs/apollo-server/api/express-middleware/) function. As the name of the function already suggests, it is an Express middleware, which means that Express must also be configured for the application, with the GraphQL server acting as middleware.
+
+Let’s install Express and the Apollo Server integration package:
+
+```bash
+npm install express cors @as-integrations/express5
+```
+
+and change the <i>server.js</i> file to the following form:
 
 ```js
-const { UserInputError, AuthenticationError } = require('apollo-server')
+const { ApolloServer } = require('@apollo/server')
+// highlight-start
+const {
+  ApolloServerPluginDrainHttpServer,
+} = require('@apollo/server/plugin/drainHttpServer')
+const { expressMiddleware } = require('@as-integrations/express5')
+const cors = require('cors')
+const express = require('express')
+const { makeExecutableSchema } = require('@graphql-tools/schema')
+const http = require('http')
+// highlight-end
 const jwt = require('jsonwebtoken')
-const Person = require('./models/person')
+
+const resolvers = require('./resolvers')
+const typeDefs = require('./schema')
 const User = require('./models/user')
 
-const JWT_SECRET = 'NEED_HERE_A_SECRET_KEY'
+const getUserFromAuthHeader = async (auth) => {
+  if (!auth || !auth.startsWith('Bearer ')) {
+    return null
+  }
 
-const resolvers = {
-  Query: {
-    personCount: async () => Person.collection.countDocuments(),
-    allPersons: async (root, args) => {
-      if (!args.phone) {
-        return Person.find({})
-      }
-
-      return Person.find({ phone: { $exists: args.phone === 'YES' } })
-    },
-    findPerson: async (root, args) => Person.findOne({ name: args.name }),
-    me: (root, args, context) => {
-      return context.currentUser
-    },
-  },
-  Person: {
-    address: (root) => {
-      return {
-        street: root.street,
-        city: root.city,
-      }
-    },
-  },
-  Mutation: {
-    addPerson: async (root, args, context) => {
-      const currentUser = context.currentUser
-
-      if (!currentUser) {
-        throw new AuthenticationError('not authenticated')
-      }
-
-      const person = new Person({ ...args })
-      try {
-        await person.save()
-        currentUser.friends = currentUser.friends.concat(person)
-        await currentUser.save()
-      } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
-        })
-      }
-
-      return person
-    },
-    editNumber: async (root, args) => {
-      const person = await Person.findOne({ name: args.name })
-      person.phone = args.phone
-
-      try {
-        await person.save()
-      } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
-        })
-      }
-      return person.save()
-    },
-    createUser: async (root, args) => {
-      const user = new User({ username: args.username })
-
-      return user.save().catch((error) => {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
-        })
-      })
-    },
-    login: async (root, args) => {
-      const user = await User.findOne({ username: args.username })
-
-      if (!user || args.password !== 'secret') {
-        throw new UserInputError('wrong credentials')
-      }
-
-      const userForToken = {
-        username: user.username,
-        id: user._id,
-      }
-
-      return { value: jwt.sign(userForToken, JWT_SECRET) }
-    },
-    addAsFriend: async (root, args, { currentUser }) => {
-      const nonFriendAlready = (person) =>
-        !currentUser.friends.map(f => f._id.toString()).includes(person._id.toString())
-
-      if (!currentUser) {
-        throw new AuthenticationError('not authenticated')
-      }
-
-      const person = await Person.findOne({ name: args.name })
-      if (nonFriendAlready(person)) {
-        currentUser.friends = currentUser.friends.concat(person)
-      }
-
-      await currentUser.save()
-
-      return currentUser
-    },
-  },
+  const decodedToken = jwt.verify(auth.substring(7), process.env.JWT_SECRET)
+  return User.findById(decodedToken.id).populate('friends')
 }
 
-module.exports = resolvers
-```
-
-Next we will replace Apollo Server with [Apollo Server Express](https://www.apollographql.com/docs/apollo-server/integrations/middleware/#apollo-server-express). Following libraries are installed
-
-```
-npm install apollo-server-express apollo-server-core express @graphql-tools/schema
-```
-and the file <i>index.js</i> changes to:
-
-```js
-const { ApolloServer } = require('apollo-server-express')
-const { ApolloServerPluginDrainHttpServer } = require('apollo-server-core')
-const { makeExecutableSchema } = require('@graphql-tools/schema')
-const express = require('express')
-const http = require('http')
-
-const jwt = require('jsonwebtoken')
-
-const JWT_SECRET = 'NEED_HERE_A_SECRET_KEY'
-
-const mongoose = require('mongoose')
-
-const User = require('./models/user')
-
-const typeDefs = require('./schema')
-const resolvers = require('./resolvers')
-
-const MONGODB_URI =
-  'mongodb+srv://fullstack:fullstack@cluster0.o1opl.mongodb.net/graphqlPhoneApp?retryWrites=true&w=majority'
-
-console.log('connecting to', MONGODB_URI)
-
-mongoose
-  .connect(MONGODB_URI)
-  .then(() => {
-    console.log('connected to MongoDB')
-  })
-  .catch((error) => {
-    console.log('error connection to MongoDB:', error.message)
-  })
-
-// setup is now within a function
-const start = async () => {
+// highlight-start
+const startServer = async (port) => {
   const app = express()
   const httpServer = http.createServer(app)
-
-  const schema = makeExecutableSchema({ typeDefs, resolvers })
-
+ 
   const server = new ApolloServer({
-    schema,
-    context: async ({ req }) => {
-      const auth = req ? req.headers.authorization : null
-      if (auth && auth.toLowerCase().startsWith('bearer ')) {
-        const decodedToken = jwt.verify(auth.substring(7), JWT_SECRET)
-        const currentUser = await User.findById(decodedToken.id).populate(
-          'friends'
-        )
-        return { currentUser }
-      }
-    },
+    schema: makeExecutableSchema({ typeDefs, resolvers }),
     plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
   })
-
+ 
   await server.start()
-
-  server.applyMiddleware({
-    app,
-    path: '/',
-  })
-
-  const PORT = 4000
-
-  httpServer.listen(PORT, () =>
-    console.log(`Server is now running on http://localhost:${PORT}`)
+ 
+  app.use(
+    '/',
+    cors(),
+    express.json(),
+    expressMiddleware(server, {
+      context: async ({ req }) => {
+        const auth = req.headers.authorization
+        const currentUser = await getUserFromAuthHeader(auth)
+        return { currentUser }
+      },
+    }),
+  )
+ 
+  httpServer.listen(port, () =>
+    console.log(`Server is now running on http://localhost:${port}`),
   )
 }
+// highlight-end
 
-// call the function that does the setup and starts the server
-start()
+module.exports = startServer
 ```
+
+The GraphQL server in the *server* variable is now connected to listen to the root of the server, i.e. to the */* route, using the *expressMiddleware* object. Information about the logged-in user is set in the context using the function we defined earlier. Since it is an Express server, the middlewares express-json and cors are also needed so that the data included in the requests is correctly parsed and so that CORS problems do not appear.
+
+The GraphQL server must be started before the Express application can begin listening on the specified port, so the _startServer_ function has been made an <i>async function</i> in order to be able to wait for the GraphQL server to start:
+
+```js
+await server.start()
+```
+
+Following the recommendations in the documentation, [ApolloServerPluginDrainHttpServer](https://www.apollographql.com/docs/apollo-server/api/plugin/drain-http-server) has been added to the GraphQL server configuration:
+
+```js
+  const server = new ApolloServer({
+    schema: makeExecutableSchema({ typeDefs, resolvers }),
+    plugins: [ApolloServerPluginDrainHttpServer({ httpServer })], // highlight-line
+  })
+```
+
+This plugin ensures that the server is shut down cleanly when the server process is stopped. For example, it makes it possible to finish processing in-flight requests and close client connections so that they don’t get left hanging. 
 
 The backend code can be found on [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-6), branch <i>part8-6</i>.
 
 ### Subscriptions on the server
 
-Let's implement subscriptions for subscribing for notifications about new persons added. 
+Let's implement subscriptions for subscribing for notifications about new persons added.
 
 The schema changes like so:
 
@@ -396,189 +265,247 @@ type Subscription {
 
 So when a new person is added, all of its details are sent to all subscribers.
 
-First, we have to install two packages for adding subscriptions to GraphQL:
+First, we have to install packages for adding subscriptions to GraphQL and a Node.js WebSocket library:
 
-```
-npm install subscriptions-transport-ws graphql-subscriptions
+```bash
+npm install graphql-ws ws @graphql-tools/schema
 ```
 
-The file <i>index.js</i> is changed to
+The file <i>server.js</i> is changed to:
 
 ```js
 // highlight-start
-const { execute, subscribe } = require('graphql')
-const { SubscriptionServer } = require('subscriptions-transport-ws')
+const { WebSocketServer } = require('ws')
+const { useServer } = require('graphql-ws/use/ws')
 // highlight-end
 
 // ...
 
-const start = async () => {
+const startServer = async (port) => {
   const app = express()
   const httpServer = http.createServer(app)
 
+  // highlight-start
+  const wsServer = new WebSocketServer({
+    server: httpServer,
+    path: '/',
+  })
+ 
   const schema = makeExecutableSchema({ typeDefs, resolvers })
-
-// highlight-start
-  const subscriptionServer = SubscriptionServer.create(
-    {
-      schema,
-      execute,
-      subscribe,
-    },
-    {
-      server: httpServer,
-      path: '',
-    }
-  )
+  const serverCleanup = useServer({ schema }, wsServer)
   // highlight-end
 
   const server = new ApolloServer({
-    schema,
-    context: async ({ req }) => {
-      const auth = req ? req.headers.authorization : null
-      if (auth && auth.toLowerCase().startsWith('bearer ')) {
-        const decodedToken = jwt.verify(auth.substring(7), JWT_SECRET)
-        const currentUser = await User.findById(decodedToken.id).populate(
-          'friends'
-        )
-        return { currentUser }
-      }
-    },
+    // highlight-start
+    schema, 
     plugins: [
       ApolloServerPluginDrainHttpServer({ httpServer }),
-      // highlight-start
       {
         async serverWillStart() {
           return {
             async drainServer() {
-              subscriptionServer.close()
+              await serverCleanup.dispose();
             },
           }
         },
       },
-      // highlight-end
     ],
+    // highlight-end
   })
 
   await server.start()
 
-  server.applyMiddleware({
-    app,
-    path: '/',
-  })
-
-  const PORT = 4000
-
-  httpServer.listen(PORT, () =>
-    console.log(`Server is now running on http://localhost:${PORT}`)
-  )
+  // ...
 }
-
-start()
-
 ```
 
-The subscription _personAdded_ needs a resolver. The _addPerson_ resolver also has to be modified so that it sends a notification to subscribers. 
+When queries and mutations are used, GraphQL uses the HTTP protocol in the communication. In case of subscriptions, the communication between client and server happens with [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API).
 
-The required changes are as follows:
+The configuration above creates, alongside the HTTP request listener, a service that listens for WebSockets and binds it to the server’s GraphQL schema. The second part of the setup registers a function that closes the WebSocket connection when the server is shut down. If you’re interested in the configurations in more detail, Apollo’s [documentation](https://www.apollographql.com/docs/apollo-server/data/subscriptions) explains fairly precisely what each line of code does.
+
+Unlike with HTTP, when using WebSockets the server can also take the initiative in sending data. Therefore, WebSockets are well suited for GraphQL subscriptions, where the server must be able to notify all clients that have made a particular subscription when the corresponding event (e.g. creating a person) occurs.
+
+The subscription *personAdded* needs a resolver. The *addPerson* resolver also has to be modified so that it sends a notification to subscribers.
+
+Let’s first install a library that provides [publish–subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) functionality:
+
+```
+npm install graphql-subscriptions
+```
+
+The changes to the <i>resolvers.js</i> file are as follows:
 
 ```js
+const { GraphQLError } = require('graphql')
 const { PubSub } = require('graphql-subscriptions') // highlight-line
+const jwt = require('jsonwebtoken')
+
+const Person = require('./models/person')
+const User = require('./models/user')
+
 const pubsub = new PubSub() // highlight-line
 
+const resolvers = {
+  // ...
   Mutation: {
     addPerson: async (root, args, context) => {
-      const person = new Person({ ...args })
-      const currentUser = context.currentUser
+        const currentUser = context.currentUser
 
-      if (!currentUser) {
-        throw new AuthenticationError("not authenticated")
-      }
+        if (!currentUser) {
+          throw new GraphQLError('not authenticated', {
+            extensions: {
+              code: 'UNAUTHENTICATED',
+            },
+          })
+        }
+
+        const nameExists = await Person.exists({ name: args.name })
+
+        if (nameExists) {
+          throw new GraphQLError(`Name must be unique: ${args.name}`, {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+              invalidArgs: args.name,
+            },
+          })
+        }
+
+      const person = new Person({ ...args })
 
       try {
         await person.save()
         currentUser.friends = currentUser.friends.concat(person)
         await currentUser.save()
       } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
+        throw new GraphQLError(`Saving person failed: ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+            error,
+          },
         })
       }
 
       pubsub.publish('PERSON_ADDED', { personAdded: person })  // highlight-line
 
       return person
-    },  
+    },
+    // ...
   },
   // highlight-start
   Subscription: {
     personAdded: {
-      subscribe: () => pubsub.asyncIterator(['PERSON_ADDED'])
+      subscribe: () => pubsub.asyncIterableIterator('PERSON_ADDED')
     },
   },
   // highlight-end
+}
 ```
 
-With subscriptions, the communication happens using the [publish-subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) principle utilizing the object [PubSub](https://www.apollographql.com/docs/graphql-subscriptions/setup/#setup). Adding a new person <i>publishes</i> a notification about the operation to all subscribers with PubSub's method _publish_.
+With subscriptions, communication follows the publish–subscribe pattern using the [PubSub](https://www.apollographql.com/docs/apollo-server/data/subscriptions#the-pubsub-class) object.
 
-_personAdded_ subscriptions resolver registers all of the subscribers by returning them a suitable [iterator object](https://www.apollographql.com/docs/graphql-subscriptions/subscriptions-to-schema/).
+There are only a few lines of code added, but quite a lot is happening under the hood. The resolver of the *personAdded* subscription registers and saves info about all the clients that do the subscription. The clients are saved to an
+["iterator object"](https://www.apollographql.com/docs/apollo-server/data/subscriptions/#listening-for-events) called <i>PERSON\_ADDED</i>  thanks to the following code:
+
+```js
+Subscription: {
+  personAdded: {
+    subscribe: () => pubsub.asyncIterableIterator('PERSON_ADDED')
+  },
+},
+```
+
+The iterator name is an arbitrary string, but to follow the convention, it is the subscription name written in capital letters.
+
+Adding a new person <i>publishes</i> a notification about the operation to all subscribers with PubSub's method *publish*:
+
+```js
+pubsub.publish('PERSON_ADDED', { personAdded: person }) 
+```
+
+Execution of this line sends a WebSocket message about the added person to all the clients registered in the iterator <i>PERSON\_ADDED</i>.
 
 It's possible to test the subscriptions with the Apollo Explorer like this:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/31x.png)
+![apollo explorer showing subscriptions tab and response](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/31x.png)
 
-When the blue button <i>PersonAdded</i> is pressed Explorer starts to wait for a new person to be added. On addition the info of the added person appears in the right side of the Explorer.
+So the subscription is
+
+```js
+subscription Subscription {
+  personAdded {
+    phone
+    name
+  }
+}
+```
+
+When the blue button <i>PersonAdded</i> is pressed, Explorer starts to wait for a new person to be added. On addition, the info of the added person appears on the right side of the Explorer.
+
+Implementing subscriptions involves a lot of different configuration. For the few exercises in this course, you’ll do fine without worrying about all the details. However, if you are implementing subscriptions in an application intended for real-world use, you should definitely read Apollo’s
+[documentation on subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions).
 
 The backend code can be found on [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-7), branch <i>part8-7</i>.
 
 ### Subscriptions on the client
 
-In order to use subscriptions in our React application, we have to do some changes, especially on its [configuration](https://www.apollographql.com/docs/react/data/subscriptions/).
-The configuration in <i>index.js</i> has to be modified like so: 
+In order to use subscriptions in our React application, we have to do some changes, especially to its [configuration](https://www.apollographql.com/docs/react/data/subscriptions/).
+
+Let’s add the <i>graphql-ws</i> library as a frontend dependency. It enables <i>WebSocket</i> connections for GraphQL subscriptions:
+
+```bash
+npm install graphql-ws
+```
+
+The configuration in <i>main.jsx</i> has to be modified like so:
 
 ```js
-import { 
-  ApolloClient, ApolloProvider, HttpLink, InMemoryCache, 
-  split  // highlight-line
-} from '@apollo/client'
-import { setContext } from 'apollo-link-context'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
 
+import {
+  ApolloClient,
+  ApolloLink, // highlight-line
+  HttpLink,
+  InMemoryCache,
+} from '@apollo/client'
+import { ApolloProvider } from '@apollo/client/react'
+import { SetContextLink } from '@apollo/client/link/context'
 // highlight-start
+import { GraphQLWsLink } from '@apollo/client/link/subscriptions'
 import { getMainDefinition } from '@apollo/client/utilities'
-import { WebSocketLink } from '@apollo/client/link/ws'
+import { createClient } from 'graphql-ws'
 // highlight-end
 
-const authLink = setContext((_, { headers }) => {
-  const token = localStorage.getItem('phonenumbers-user-token')
+const authLink = new SetContextLink(({ headers }) => {
+  const token = localStorage.getItem('phonebook-user-token')
   return {
     headers: {
       ...headers,
-      authorization: token ? `bearer ${token}` : null,
-    }
+      authorization: token ? `Bearer ${token}` : null,
+    },
   }
 })
 
-const httpLink = new HttpLink({
-  uri: 'http://localhost:4000',
-})
+const httpLink = new HttpLink({ uri: 'http://localhost:4000' })
 
 // highlight-start
-const wsLink = new WebSocketLink({
-  uri: `ws://localhost:4000/graphql`,
-  options: {
-    reconnect: true
-  }
-})
+const wsLink = new GraphQLWsLink(
+  createClient({
+    url: 'ws://localhost:4000',
+  }),
+)
 // highlight-end
 
 // highlight-start
-const splitLink = split(
+const splitLink = ApolloLink.split(
   ({ query }) => {
     const definition = getMainDefinition(query)
     return (
       definition.kind === 'OperationDefinition' &&
       definition.operation === 'subscription'
-    );
+    )
   },
   wsLink,
   authLink.concat(httpLink),
@@ -587,135 +514,175 @@ const splitLink = split(
 
 const client = new ApolloClient({
   cache: new InMemoryCache(),
-  link: splitLink // highlight-line
+  link: splitLink, // highlight-line
 })
 
-ReactDOM.render(
-  <ApolloProvider client={client}>
-    <App />
-  </ApolloProvider>, 
-  document.getElementById('root')
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <ApolloProvider client={client}>
+      <App />
+    </ApolloProvider>
+  </StrictMode>,
 )
 ```
 
-For this to work, we have to install some dependencies:
-
-```bash
-npm install @apollo/client subscriptions-transport-ws
-```
-
-The new configuration is due to the fact that the application must have an HTTP connection as well as a WebSocket connection to the GraphQL server.
+The new configuration is due to the fact that the application must have an HTTP connection as well as a WebSocket connection to the GraphQL server:
 
 ```js
-const wsLink = new WebSocketLink({
-  uri: `ws://localhost:4000/graphql`,
-  options: { reconnect: true }
-})
+const httpLink = new HttpLink({ uri: 'http://localhost:4000' })
 
-const httpLink = createHttpLink({
-  uri: 'http://localhost:4000',
-})
+const wsLink = new GraphQLWsLink(
+  createClient({
+    url: 'ws://localhost:4000',
+  }),
+)
 ```
 
-The subscriptions are done using the [useSubscription](https://www.apollographql.com/docs/react/api/react/hooks/#usesubscription) hook function.
-
-Let's modify the code like so:
+Let’s then modify the application so that it subscribes to information about new people from the server. Add the code that defines the subscription to the <i>queries.js</i> file:
 
 ```js
-// highlight-start
 export const PERSON_ADDED = gql`
   subscription {
     personAdded {
       ...PersonDetails
     }
   }
+
   ${PERSON_DETAILS}
 `
-// highlight-end
+```
 
+Subscriptions are created using the [useSubscription](https://www.apollographql.com/docs/react/api/react/hooks/#usesubscription) hook function. Let’s create a subscription in the <i>App</i> component:
+
+```js
 import {
-  useQuery, useMutation, useSubscription, useApolloClient // highlight-line
-} from '@apollo/client'
+  useApolloClient,
+  useQuery,
+  useSubscription, // highlight-line
+} from '@apollo/client/react'
+import { useState } from 'react'
+import LoginForm from './components/LoginForm'
+import Notify from './components/Notify'
+import PersonForm from './components/PersonForm'
+import Persons from './components/Persons'
+import PhoneForm from './components/PhoneForm'
+import { ALL_PERSONS, PERSON_ADDED } from './queries' // highlight-line
 
 const App = () => {
-  // ...
+  const [token, setToken] = useState(
+    localStorage.getItem('phonebook-user-token'),
+  )
+  const [errorMessage, setErrorMessage] = useState(null)
+  const result = useQuery(ALL_PERSONS)
+  const client = useApolloClient()
 
+  // highlight-start
   useSubscription(PERSON_ADDED, {
-    onSubscriptionData: ({ subscriptionData }) => {
-      console.log(subscriptionData)
-    }
+    onData: ({ data }) => {
+      console.log(data)
+    },
   })
+  // highlight-end
 
-  // ...
-}
-```
-
-When a new person is now added to the phonebook, no matter where it's done, the details of the new person are printed to the client’s console: 
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/32e.png)
-
-When a new person is added, the server sends a notification to the client, and the callback function defined in the _onSubscriptionData_ attribute is called and given the details of the new person as parameters. 
-
-Let's extend our solution so that when the details of a new person are received, the person is added to the Apollo cache, so it is rendered to the screen immediately. 
-
-```js
-const App = () => {
-  // ...
-
-  useSubscription(PERSON_ADDED, {
-    onSubscriptionData: ({ subscriptionData }) => {
-      const addedPerson = subscriptionData.data.personAdded
-      notify(`${addedPerson.name} added`)
-
-      // highlight-start
-      client.cache.updateQuery({ query: ALL_PERSONS }, ({ allPersons }) => {
-        return {
-          allPersons: allPersons.concat(addedPerson),
-        }
-      })
-      // highlight-end
-    }
-  })
-
-  // ...
-}
-```
-
-Our solution has a small problem: a person is added to the cache and also rendered twice since the component _PersonForm_ is also adding it to the cache.
-
-Let us now fix the problem by ensuring that a person is not addded twice in the cache:
-
-```js
-// highlight-start
-// function that takes care of manipulating cache
-export const updateCache = (cache, query, addedPerson) => {
-  const uniqByName = (a) => {
-    let seen = new Set()
-    return a.filter((item) => {
-      let k = item.name
-      return seen.has(k) ? false : seen.add(k)
-    })
+  if (result.loading) {
+    return <div>loading...</div>
   }
 
-  cache.updateQuery(query, ({ allPersons }) => {
+  // ...
+}
+```
+
+When a new person is now added to the phonebook, no matter where it's done, the details of the new person are printed to the client’s console:
+
+![dev tools showing data personAdded Object with Mainroad](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/32e.png)
+
+When a new person is added to the list, the server sends the details to the client, and the callback function defined as the value of the <i>useSubscription</i> hook’s _onData_ attribute is called, with the person added on the server passed to it as a parameter.
+
+We can show the user a notification when a new person is added as follows:
+
+```js
+const App = () => {
+  // ...
+
+  useSubscription(PERSON_ADDED, {
+    onData: ({ data }) => {
+      const addedPerson = data.data.personAdded // highlight-line
+      notify(`${addedPerson.name} added`) // highlight-line
+    }
+  })
+
+  // ...
+}
+```
+
+Now, for example, a person added via Apollo Studio Explorer is rendered immediately in the application view.  
+
+However, there is a small problem with the solution. When a new person is added through the application’s form, the added person ends up in the cache twice, because both the _useSubscription_ hook and the _PersonForm_ component add the new person to the cache. As a result, the added person is rendered on the screen twice.
+
+One possible solution would be to update the cache only in the <i>useSubscription</i> hook. However, this is not recommended. As a good practice, the user should see the changes they make in the application immediately. The cache update performed by the subscription may happen with a delay and cannot be fully relied upon. Therefore, we will stick with a solution where the cache is updated both in the _useSubscription_ hook and in the _PersonForm_ component.
+
+Let’s solve the problem by ensuring that a person is added to the cache only if they haven’t already been added there. At the same time, we’ll extract the cache update operation into its own helper function in the <i>utils/apolloCache.js</i> file:
+
+```js
+import { ALL_PERSONS } from '../queries'
+
+export const addPersonToCache = (cache, personToAdd) => {
+  cache.updateQuery({ query: ALL_PERSONS }, ({ allPersons }) => {
+    const personExists = allPersons.some(
+      (person) => person.id === personToAdd.id,
+    )
+
+    if (personExists) {
+      return { allPersons }
+    }
+
     return {
-      allPersons: uniqByName(allPersons.concat(addedPerson)),
+      allPersons: allPersons.concat(personToAdd),
     }
   })
 }
-// highlight-end
+```
+
+The helper function _addPersonToCache_ updates the cache using the familiar _cache.updateQuery_ method. In the cache update logic, we first check whether the person has already been added to the cache. We look for the person to be added among the people currently in the cache using JavaScript array’s _some_ method:
+
+```js
+  const personExists = allPersons.some(
+    (person) => person.id === personToAdd.id,
+  )
+```
+
+_some_ is a method that searches a collection for an element that matches the given condition. It returns a boolean indicating whether a matching element was found. In our case, the method returns _True_ if the cache already contains a person with that <i>id</i>, and otherwise it returns _False_.
+
+If the person is already in the cache, we return the cache contents as-is and do not add the person again. Otherwise, we return the cache contents with the new person appended using the _concat_ method:
+
+```js
+  if (personExists) {
+    return { allPersons }
+  }
+
+  return {
+    allPersons: allPersons.concat(personToAdd),
+  }
+```
+
+Let’s modify the _useSubscription_ hook in the _App_ component so that it updates the cache using the _addPersonToCache_ helper function we created:
+
+```js
+import { addPersonToCache } from './utils/apolloCache' // highlight-line
 
 const App = () => {
-  const result = useQuery(ALL_PERSONS)
+  const [token, setToken] = useState(
+    localStorage.getItem('phonebook-user-token'),
+  )
   const [errorMessage, setErrorMessage] = useState(null)
-  const [token, setToken] = useState(null)
-  const client = useApolloClient() 
+  const result = useQuery(ALL_PERSONS)
+  const client = useApolloClient()
 
   useSubscription(PERSON_ADDED, {
-    onSubscriptionData: ({ subscriptionData, client }) => {
-      const addedPerson = subscriptionData.data.personAdded
+    onData: ({ data }) => {
+      const addedPerson = data.data.personAdded
       notify(`${addedPerson.name} added`)
-      updateCache(client.cache, { query: ALL_PERSONS }, addedPerson) // highlight-line
+      addPersonToCache(client.cache, addedPerson) // highlight-line
     },
   })
 
@@ -723,58 +690,50 @@ const App = () => {
 }
 ```
 
-The function _updateCache_ can also be used in _PersonForm_ for the cache update:
+and we will also use the function when updating the cache in connection with adding a new person:
 
 ```js
-import { updateCache } from '../App' // highlight-line
+import { addPersonToCache } from '../utils/apolloCache' // highlight-line
 
-const PersonForm = ({ setError }) => { 
-  // ...
+const PersonForm = ({ setError }) => {
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [street, setStreet] = useState('')
+  const [city, setCity] = useState('')
 
   const [createPerson] = useMutation(CREATE_PERSON, {
-    onError: (error) => {
-      setError(error.graphQLErrors[0].message)
-    },
+    onError: (error) => setError(error.message),
     update: (cache, response) => {
-      updateCache(cache, { query: ALL_PERSONS }, response.data.addPerson)  // highlight-line
+      // highlight-start
+      const addedPerson = response.data.addPerson
+      addPersonToCache(cache, addedPerson)
+      // highlight-end
     },
   })
-   
-  // ..
-} 
+
+  // ...
+}
 ```
 
-The final code of the client can be found on [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-9), branch <i>part8-9</i>.
+Now the cache update works correctly in all situations, meaning that a new person is added to the cache only if they haven’t already been added there.
+
+The final code of the client can be found on [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-6), branch <i>part8-6</i>.
 
 ### n+1 problem
 
-First of all, you'll need to enable a debugging option via _mongoose_ in your backend project directory, by adding a line of code as shown below:
-
-```js
-mongoose.connect(MONGODB_URI)
-  .then(() => {
-    console.log('connected to MongoDB')
-  })
-  .catch((error) => {
-    console.log('error connection to MongoDB:', error.message)
-  })
-
-mongoose.set('debug', true); // highlight-line
-```
-
-Let's add some things to the backend. Let's modify the schema so that a <i>Person</i> type has a _friendOf_ field, which tells whose friends list the person is on. 
+Let's add some things to the backend. Let's modify the schema so that a <i>Person</i> type has a *friendOf* field, which tells whose friends list the person is on.
 
 ```js
 type Person {
   name: String!
   phone: String
   address: Address!
-  friendOf: [User!]!
+  friendOf: [User!]! // highlight-line
   id: ID!
 }
 ```
 
-The application should support the following query: 
+The application should support the following query:
 
 ```js
 query {
@@ -786,27 +745,25 @@ query {
 }
 ```
 
-Because _friendOf_ is not a field of <i>Person</i> objects on the database, we have to create a resolver for it, which can solve this issue. Let's first create a resolver that returns an empty list: 
+Because *friendOf* is not a field of <i>Person</i> objects on the database, we have to create a resolver for it, which can solve this issue. Let's first create a resolver that returns an empty list:
 
 ```js
 Person: {
-  address: (root) => {
-    return { 
-      street: root.street,
-      city: root.city
+  address: ({ street, city }) => {
+    return {
+      street,
+      city,
     }
   },
   // highlight-start
-  friendOf: (root) => {
-    // return list of users 
-    return [
-    ]
+  friendOf: async (root) => {
+    return []
   }
   // highlight-end
 },
 ```
 
-The parameter _root_ is the person object for which a friends list is being created, so we search from all _User_ objects the ones which have root._id in their friends list: 
+The parameter *root* is the person object for which a friends list is being created, so we search from all *User* objects the ones which have root._id in their friends list:
 
 ```js
   Person: {
@@ -823,7 +780,7 @@ The parameter _root_ is the person object for which a friends list is being crea
   },
 ```
 
-Now the application works. 
+Now the application works.
 
 We can immediately do even more complicated queries. It is possible for example to find the friends of all users:
 
@@ -838,54 +795,49 @@ query {
 }
 ```
 
-There is however one issue with our solution: it does an unreasonable amount of queries to the database. If we log every query to the database, just like this for example,
+However, the application now has one problem: an unreasonably large number of database queries are being made. Let’s add console logging to the parts of the resolvers that perform database queries:
+
 ```js
-
-Query: {
-  allPersons: (root, args) => {    
-    // highlight-start
-    console.log('Person.find')
-    if (!args.phone) {
-      return Person.find({})
-    }
-
-    return Person.find({ phone: { $exists: args.phone === 'YES' } })
-    // highlight-end
+allPersons: async (root, args) => {
+  console.log('Person.find') // highlight-line
+  if (!args.phone) {
+    return Person.find({})
   }
 
-// ..
-
-},    
-
-// ..
-
-friendOf: async (root) => {
-  // highlight-start
-  const friends = await User.find({ friends: { $in: [root._id] } })
-  console.log("User.find")
-  // highlight-end
-  return friends
-},
+  return Person.find({ phone: { $exists: args.phone === 'YES' } })
+}
 ```
 
-and considering we have 5 persons saved, and we query _allPersons_ without _phone_ as argument, we see an absurd amount of queries like below.
+```js
+friendOf: async (root) => {
+  console.log('User.find') // highlight-line
+  const friends = await User.find({
+    friends: {
+      $in: [root._id],
+    },
+  })
 
-<pre>
+  return friends
+}
+```
+
+We notice that if there are five people in the database, the previously mentioned _allPersons_ query causes the following database queries:
+```
 Person.find
 User.find
 User.find
 User.find
 User.find
 User.find
-</pre>
+```
 
 So even though we primarily do one query for all persons, every person causes one more query in their resolver.
 
-This is a manifestation of the famous [n+1 problem](https://www.google.com/search?q=n%2B1+problem), which appears every once in a while in different contexts, and sometimes sneaks up on developers without them noticing. 
+This is a manifestation of the famous [n+1 problem](https://www.google.com/search?q=n%2B1+problem), which appears every once in a while in different contexts, and sometimes sneaks up on developers without them noticing.
 
-The right solution for the n+1 problem depends on the situation. Often, it requires using some kind of a join query instead of multiple separate queries. 
+The right solution for the n+1 problem depends on the situation. Often, it requires using some kind of a join query instead of multiple separate queries.
 
-In our situation, the easiest solution would be to save whose friends list they are on on each _Person_ object:
+In our situation, the easiest solution would be to save whose friends list they are on each *Person* object:
 
 ```js
 const schema = new mongoose.Schema({
@@ -906,7 +858,7 @@ const schema = new mongoose.Schema({
   city: {
     type: String,
     required: true,
-    minlength: 5
+    minlength: 3
   },
   // highlight-start
   friendOf: [
@@ -919,7 +871,7 @@ const schema = new mongoose.Schema({
 })
 ```
 
-Then we could do a "join query", or populate the _friendOf_ fields of persons when we fetch the _Person_ objects:
+Then we could do a "join query", or populate the *friendOf* fields of persons when we fetch the *Person* objects:
 
 ```js
 Query: {
@@ -936,9 +888,9 @@ Query: {
 }
 ```
 
-After the change, we would not need a separate resolver for the _friendOf_ field. 
+After the change, we would not need a separate resolver for the *friendOf* field.
 
-The allPersons query <i>does not cause</i> an n+1 problem, if we only  fetch the name and the phone number: 
+The allPersons query <i>does not cause</i> an n+1 problem, if we only  fetch the name and the phone number:
 
 ```js
 query {
@@ -949,36 +901,35 @@ query {
 }
 ```
 
-If we modify _allPersons_ to do a join query because it sometimes causes an n+1 problem, it becomes heavier when we don't need the information on related persons. By using the [fourth parameter](https://www.apollographql.com/docs/apollo-server/data/resolvers/#resolver-arguments) of resolver functions, we could optimize the query even further. The fourth parameter can be used to inspect the query itself, so we could do the join query only in cases with a predicted threat of n+1 problems. However, we should not jump into this level of optimization before we are sure it's worth it. 
+If we modify *allPersons* to do a join query because it sometimes causes an n+1 problem, it becomes heavier when we don't need the information on related persons. By using the [fourth parameter](https://www.apollographql.com/docs/apollo-server/data/resolvers/#resolver-arguments) of resolver functions, we could optimize the query even further. The fourth parameter can be used to inspect the query itself, so we could do the join query only in cases with a predicted threat of n+1 problems. However, we should not jump into this level of optimization before we are sure it's worth it.
 
 [In the words of Donald Knuth](https://en.wikiquote.org/wiki/Donald_Knuth):
 
 > <i>Programmers waste enormous amounts of time thinking about, or worrying about, the speed of noncritical parts of their programs, and these attempts at efficiency actually have a strong negative impact when debugging and maintenance are considered. We should forget about small efficiencies, say about 97% of the time: <strong>premature optimization is the root of all evil.</strong></i>
 
-Facebook's [DataLoader](https://github.com/facebook/dataloader) library offers a good solution for the n+1 problem among other issues. More about using DataLoader with Apollo server [here](https://www.robinwieruch.de/graphql-apollo-server-tutorial/#graphql-server-data-loader-caching-batching) and [here](http://www.petecorey.com/blog/2017/08/14/batching-graphql-queries-with-dataloader/).
+GraphQL Foundation's [DataLoader](https://github.com/graphql/dataloader) library offers a good solution for the n+1 problem among other issues. More about using DataLoader with Apollo server [here](https://www.robinwieruch.de/graphql-apollo-server-tutorial/#graphql-server-data-loader-caching-batching) and [here](http://www.petecorey.com/blog/2017/08/14/batching-graphql-queries-with-dataloader/).
 
 ### Epilogue
 
-The application we created in this part is not optimally structured: we did some cleanups but much would still need to be done. Examples for better structuring of GraphQL applications can be found on the internet. For example, for the server
-[here](https://blog.apollographql.com/modularizing-your-graphql-schema-code-d7f71d5ed5f2) and the client [here](https://medium.com/@peterpme/thoughts-on-structuring-your-apollo-queries-mutations-939ba4746cd8).
+The application we built in this part is not structured in the most optimal way. We did a bit of cleanup by moving the schema and resolvers into their own files, but there is still plenty of room for improvement. Examples of better ways to structure GraphQL applications can be found online, for example for the server [here](https://www.apollographql.com/blog/modularizing-your-graphql-schema-code) and for the client [here](https://medium.com/@peterpme/thoughts-on-structuring-your-apollo-queries-mutations-939ba4746cd8).
 
-GraphQL is already a pretty old technology, having been used by Facebook since 2012, so we can see it as "battle-tested" already. Since Facebook published GraphQL in 2015, it has slowly gotten more and more attention, and might in the near future threaten the dominance of REST. The death of REST has also already been [predicted](https://www.stridenyc.com/podcasts/52-is-2018-the-year-graphql-kills-rest). Even though that will not happen quite yet, GraphQL is absolutely worth [learning](https://blog.graphqleditor.com/javascript-predictions-for-2019-by-npm/).
+GraphQL is already quite an old technology: it has been in internal use at Facebook since 2012, so it can be said to be battle tested. Facebook released GraphQL in 2015, and it has since become established. Even the “death” of REST was predicted [here](https://www.radiofreerabbit.com/podcast/52-is-2018-the-year-graphql-kills-rest) before the 2020s, but that has not happened. REST is still widely used and still works excellently in many cases, and GraphQL is unlikely to ever replace REST. However, GraphQL has become an alternative way to build APIs, and it is definitely worth getting familiar with.
 
 <div class="tasks">
 
-### Exercises 8.23.-8.26.
+### Exercises 8.23.-8.26
 
 #### 8.23: Subscriptions - server
 
-Do a backend implementation for subscription _bookAdded_, which returns the details of all new books to its subscribers. 
+Do a backend implementation for subscription *bookAdded*, which returns the details of all new books to its subscribers.
 
 #### 8.24: Subscriptions - client, part 1
 
-Start using subscriptions in the client, and subscribe to _bookAdded_. When new books are added, notify the user. Any method works. For example, you can use the [window.alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert) function. 
+Start using subscriptions in the client, and subscribe to *bookAdded*. When new books are added, notify the user. Any method works. For example, you can use the [window.alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert) function.
 
 #### 8.25: Subscriptions - client, part 2
 
-Keep the application's view updated when the server notifies about new books. You can test your implementation by opening the app in two browser tabs and adding a new book in one tab. Adding the new book should update the view in both tabs.
+Keep the application's book view updated when the server notifies about new books (you can ignore the author view!). You can test your implementation by opening the app in two browser tabs and adding a new book in one tab. Adding the new book should update the view in both tabs.
 
 #### 8.26: n+1
 
@@ -1001,10 +952,8 @@ Once you have completed the exercises and want to get the credits, let us know t
 
 ![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
 
-Note that the "exam done in Moodle" note refers to the [Full Stack Open course's exam](https://fullstackopen.com/en/part0/general_info#sign-up-for-the-exam), which has to be completed before you can earn credits from this part.
-
 **Note** that you need a registration to the corresponding course part for getting the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 
-You can download the certificate for completing this part by clicking one of the flag icons. The flag icon corresponds to the certificate's language. 
+You can download the certificate for completing this part by clicking one of the flag icons. The flag icon corresponds to the certificate's language.
 
 </div>

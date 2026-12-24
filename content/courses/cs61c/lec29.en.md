@@ -27,14 +27,6 @@ Assume that matrices $A$, $B$, and $C$ are stored in **row-major order** as `int
 
 C code, for your reference:
 
-<!-- :::{figure} images/matmul-row-major.png
-:label: fig-matmul-row-major
-:alt: "Matrix memory-layout illustration showing row-major storage order for A, B, and C matrices in memory. The top rectangle shows the wide Nx8 matrix with elements labeled 1 through 16. The bottom rectangle shows the Nx8 elements of the matrix laid out in contiguous space in memory where the matrix is stored."
-
-Assume that all matrices are stored in **row-major order**.
-:::
- -->
-
 > Here the official notes embed content from another section (#code-igemm-simple); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/caches-iii/>
 
 ### Architecture details
@@ -54,15 +46,6 @@ For our matrix multiplication example, we will assume that on this architecture,
 Assume the cache starts out cold.
 
 Suppose we first compute $C_{00}$, which is the dot-product of the (zero-indexed) zero-th row of $A$ and the (zero-indexed) zero-th column of $B$.
-
-<!-- ::::{figure}
-:label: anim-matmul-00
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/caches-iii/pptx/matmul-00.pptx
-:width: 100%
-:title: "C[0][0] Memory Access Pattern"
-:::
-Computing $C_00$ as vector multiplication of the zero-th row of $A$ and the zero-th column of $B$. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 Official lecture video (YouTube): “Slides walking through a C[0][0] Memory Access Pattern.”<https://docs.google.com/presentation/d/e/2PACX-1vTAFRr4VJ6o2brFhpjCS_edmdWM0j2cKViq6OjTX1XqDhRJWYa68FU07IyZw2oG6g/pubembed?start=false&loop=false>
 
@@ -177,15 +160,6 @@ Cache contents after computing $C_{00}$, in order of most recently used:
 * Row $3$ of B
 
 Next, suppose we computed $C_{01}$, which is the dot-product of the (zero-indexed) zero-th row of $A$ and the (zero-indexed) first column of $B$.
-
-<!-- ::::{figure}
-:label: anim-matmul-ij
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/caches-iii/pptx/matmul-00.pptx
-:width: 100%
-:title: "C[i][j] Memory Access Pattern"
-:::
-Computing $C_{ij}$ as vector multiplication of the i-th row of $A$ and the j-th column of $B$. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 Official lecture video (YouTube): “Slides walking through a C[i][j] Memory Access Pattern.”<https://docs.google.com/presentation/d/e/2PACX-1vRWBkNhA5huAtKWqxfxruNlEUAqXRxVDGHzjT88Ov3ZJnfrupfQsbNZHSyXOyS3SQ/pubembed?start=false&loop=false>
 
@@ -324,7 +298,7 @@ In our matmul example, we know that `B` is stored in row-major-layout. To access
 
 From P&H 4.4 for square matrices (N-by-N):
 
-> If the cache can hold one N-by-N matrix and one row of N, then at least the `i`th row of `A` and the entire matrix `B` may stay in the cache. Less than that and misses may occur for both `B` and `C`. In the worst case, there would be 2 N{sup}`3`+ N{sup}`2` memory words accessed for N{sup}`3` operations.
+> If the cache can hold one N-by-N matrix and one row of N, then at least the `i`th row of `A` and the entire matrix `B` may stay in the cache. Less than that and misses may occur for both `B` and `C`. In the worst case, there would be 2 N<sup>3</sup>+ N<sup>2</sup> memory words accessed for N<sup>3</sup> operations.
 
 ### Approach 2: Cache Blocking with Transpose
 
@@ -353,7 +327,7 @@ Notes:
 * `B_T` is still a matrix stored in row-major order. However, now our original matrix $B$ is effectively stored in column-major order.
 * With the above optimization, we prevent repeatedly replacing and fetching the same data from main memory. Instead, we load in each column of `B`, two memory accesses at a time.
 
-Transposing is quite slow; it also requires a N{sup}`2` overhead to complete and triggers the same types of cache misses as we observed in our original computation. We have simply moved our poor cache performance from matrix multiplication to another part of the program.
+Transposing is quite slow; it also requires a N<sup>2</sup> overhead to complete and triggers the same types of cache misses as we observed in our original computation. We have simply moved our poor cache performance from matrix multiplication to another part of the program.
 
 ### Approach 3: Cache Blocking with Submatrix Computation (Tiling)
 
@@ -428,7 +402,7 @@ Note that cache blocking may still replace rows of $B$ that will be needed later
 
 From P&H 4.4 for square matrices (N-by-N):
 
-> Looking only at capacity misses, the total number of memory words accessed is 2 N{sup}`3`/`BLOCKSIZE` + N{sup}`2`. This total is an improvement by about a factor of `BLOCKSIZE`.
+> Looking only at capacity misses, the total number of memory words accessed is 2 N<sup>3</sup>/`BLOCKSIZE` + N<sup>2</sup>. This total is an improvement by about a factor of `BLOCKSIZE`.
 
 Blocking exploits a combination of spatial and temporal locality:
 

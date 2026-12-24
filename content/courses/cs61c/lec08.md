@@ -391,8 +391,6 @@ IEEE 754 双精度浮点标准用于 C 的 `double` 变量类型。它有三个�
 > $$1.666115 \times 2^{-23} \approx 1.986 \times 10^{-7}$$
 >
 
-<!-- TODO: change image to translated example -->
-
 >
 > 目前，解释通过图片（fig-float-ex3）给出：
 >
@@ -415,8 +413,6 @@ IEEE 754 双精度浮点标准用于 C 的 `double` 变量类型。它有三个�
 > | `1` | `1000 0011` | `011 1011 0100 0000 0000 0000` |
 >
 > 
-
-<!-- TODO: change image to translated example -->
 
 >
 > 目前，解释通过图片（fig-float-ex4）给出：
@@ -442,8 +438,6 @@ IEEE 754 双精度浮点标准用于 C 的 `double` 变量类型。它有三个�
 > | `0` | `0111 1101` | `010 1010 1010 1010 1010 1010` |
 >
 > 
-
-<!-- TODO: change image to translated example -->
 
 >
 > 目前通过图片（fig-float-ex5）进行说明：
@@ -819,16 +813,11 @@ P&H 3.5, 3.9
 <details>
 <summary>官方解答</summary>
 
-
 **正确。** 浮点数：
 
 * 支持大范围的值。（既包括非常小的值，也包括非常大的值）
 * 帮助程序员处理实数运算中的错误，因为浮点数可以表示 $+\infty$、$-\infty$、$\text{NaN}$（Not a Number）
 * 保持高精度。回想一下，精度是计算机字中用于表示一个值的位数。IEEE 754 将大多数位分配给尾数，从而允许使用 2 的负幂的组合来表示分数。
-
-
-
-<!--See: [Lecture 2 Slide 13](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_154#slide=id.g2af3b38b3e2_1_154)-->
 
 </details>
 
@@ -837,7 +826,6 @@ P&H 3.5, 3.9
 
 <details>
 <summary>官方解答</summary>
-
 
 **错误。** 浮点数可以表示无穷大以及 NaN，因此可表示的数的总数低于补码，在补码中每一种位组合都映射到一个唯一的整数值。
 
@@ -849,9 +837,7 @@ P&H 3.5, 3.9
 <details>
 <summary>官方解答</summary>
 
-
 **正确。** 不均匀的间距是由于浮点数的阶码表示方式造成的。尾数中有固定数量的位。在 IEEE $32$-bit 存储中，尾数有 $23 $ 位，这意味着 LSB 表示 $2^{−23}$ 乘以 2 的阶码次幂。例如，如果阶码为零（在考虑偏移量之后），两个相邻浮点数之间的差将为 $2^{−23}$。如果阶码为 $8 $，两个相邻浮点数之间的差将为 $2^{−15}$，因为尾数乘以 $2 ^{8}$。有限的精度使二进制浮点数不连续；它们之间存在间隙。
-
 
 </details>
 

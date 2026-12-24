@@ -178,7 +178,7 @@ for &func in program.func_layout() {
 
 However, note that in the in-memory form of Koopa IR, "the data of the IR" and "the layout of the IR" are represented separately from each other.
 
-?> If translated literally, “Layout” means “layout”. This word is not easy to explain in Chinese, although I did write the relevant Koopa IR code, and I am indeed a netizen from northern mainland China who usually speaks Chinese.
+> **Note:** If translated literally, “Layout” means “layout”. This word is not easy to explain in Chinese, although I did write the relevant Koopa IR code, and I am indeed a netizen from northern mainland China who usually speaks Chinese.
 <br><br>
 For example, consider the instruction list of a basic block: the instruction data is not stored directly in the list in the order in which the instructions appear. The instruction data is stored uniformly in a structure called `DataFlowGraph` within the function, and each instruction has an instruction ID (or handle), through which you can retrieve the corresponding instruction from this structure. What is actually stored in the instruction list is the instruction ID.
 <br><br>

@@ -221,8 +221,6 @@ Like in C, pushing and popping stack frames simply corresponds to decrementing a
 
 ## Calling Convention
 
-<!-- do not reference this one generally; reference sec-rv-calling-convention-->
-
 ### Learning Outcomes
 
 * Explain why register calling convention helps implement procedure calls in RISC-V.
@@ -761,8 +759,6 @@ func_a:
 
 P&H 2.8
 
-<!-- ## Additional References -->
-
 ### Exercises
 
 Check your knowledge!
@@ -776,9 +772,7 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** `a0` and `a1` registers are often used to store the return value from a function, so the function can set their values to its return values before returning.
-
 
 </details>
 
@@ -789,9 +783,7 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **True.** The saved registers are callee-saved, so we must save and restore them at the beginning and end of functions. This is frequently done in organized blocks of code called the "function prologue" and "function epilogue."
-
 
 </details>
 
@@ -802,8 +794,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** While it is a good idea to create a separate 'prologue' and 'epilogue' to save callee registers onto the stack, the stack is mutable anywhere in the function. A good example is if you want to preserve the current value of a temporary register, you can decrement the sp to save the register onto the stack right before a function call.
-
 
 </details>

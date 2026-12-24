@@ -1,124 +1,59 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-在写好了一个漂亮的应用之后，是时候考虑我们如何将其部署到真正的用户中去了。
+写好了一个不错的应用，现在该考虑怎么把它部署给真正的用户用了。
 
-在本课程的[第三章节](https://fullstackopen.com/en/part3/deploying_app_to_internet)中，我们通过简单的<i>推送git仓库</i>到云提供商[Heroku](https://www.heroku.com/home)的服务器来实现。至少与许多其他类型的托管设置相比，在Heroku中发布软件是相当简单的，但它仍然包含风险：没有什么能阻止我们意外地将破损的代码推到生产中。
+在本课程的[第 3 部分](https://fullstackopen.com/en/part3/deploying_app_to_internet)里，我们只需在终端运行一条命令，就能让代码在云服务商 [Fly.io](https://fly.io/) 或 [Render](https://render.com/) 的服务器上跑起来。
 
-接下来，我们要看一下安全部署的原则，以及在小规模和大规模部署软件的一些原则。
+至少和很多其他托管方式相比，在 Fly.io 和 Render 上发布软件相当简单，但仍有风险：没有任何东西能阻止我们不小心把坏掉的代码发布到生产环境。
 
-### Anything that can go wrong...
+接下来，我们看看安全部署的原则，以及小规模和大规模部署软件的一些原则。
 
-我们想定义一些关于我们的部署过程应该如何工作的规则，但在这之前，我们必须看看现实的一些限制。
+### 凡是可能出错的事……
 
-"墨菲定律 "的一个措辞认为。
+我们想为部署流程应当如何运作定一些规则，但在此之前，得看看现实中的一些约束。
 
-"任何可能出错的事情都会出错。"
+墨菲定律有一种说法是：
+  「凡是可能出错的事，就一定会出错。」
 
-当我们计划我们的部署系统时，记住这一点很重要。我们需要考虑的一些事情可能包括。
+规划部署系统时要记住这一点。需要考虑的一些情况可能包括：
 
--如果我的电脑在部署过程中崩溃或挂起怎么办？
+- 部署过程中我的电脑崩溃或卡死了怎么办？
+- 我通过互联网连着服务器在部署，网络断了会怎样？
+- 部署脚本/系统中的任意一条指令失败了会怎样？
+- 不管什么原因，软件在目标服务器上不按预期工作怎么办？我能回滚到之前的版本吗？
+- 如果用户在部署前一刻向我们的软件发了 HTTP 请求（我们还没来得及回复），会怎样？
 
-- 我连接到服务器并通过互联网进行部署，如果我的互联网连接中断了会怎样？
+这些只是部署中可能出错的事情的一小部分，或者说，是我们应当预先打算的事情。无论发生什么，部署系统都**绝不**应当让软件停留在损坏状态。我们还应当随时知道（或能轻易查到）部署处于什么状态。
 
-- 如果我的部署脚本/系统中的任何特定指令失败会怎样？
+关于部署（以及一般的 CI），另一条要记住的重要规则是：
+  「静默的失败**非常**糟糕！」
 
-- 如果由于某种原因，我的软件在我部署的服务器上不能按预期工作，会发生什么？我可以回滚到以前的版本吗？
+这并不是说要把失败展示给软件的用户，而是说一旦有任何问题，我们必须知道。知道了问题，就能修复它。如果部署系统没有报任何错却失败了，我们可能以为已经修好了一个严重 bug，实际上部署失败了，bug 还留在生产环境里，而我们毫不知情。
 
-- 如果一个用户在我们进行部署之前对我们的软件做了一个HTTP请求（我们没有时间向用户发送响应）会发生什么？
+### 好的部署系统该做什么？
 
-这些只是部署过程中可能出错的一小部分，或者说，我们应该计划的事情。无论发生什么，我们的部署系统都**绝不应该**让我们的软件处于破碎状态。我们也应该总是知道（或者很容易找到）一个部署处于什么状态。
+为部署系统定下明确的规则或要求很难，我们还是试一试：
 
-当涉及到部署（和一般的CI）时，要记住的另一个重要规则是。
+- 部署系统应当能在部署的**任何**一步优雅地失败。
+- 部署系统**绝不**应让软件停留在损坏状态。
+- 发生失败时，部署系统应当通知我们。通知失败比通知成功更重要。
+- 部署系统应当允许我们回滚到之前的部署
+   - 最好让回滚比完整部署更容易执行、更不容易失败
+   - 当然，最好的做法是部署失败时自动回滚
+- 部署系统应当能处理用户恰好在部署前或部署中发起 HTTP 请求的情况。
+- 部署系统应当确保要部署的软件满足我们为它设定的要求（例如没跑过测试就不部署）。
 
-"无声的失败是**非常**糟糕的！"
+再列几条我们**希望**这个假想部署系统具备的特性：
 
-这并不意味着故障需要显示给软件的用户，它意味着如果有什么问题，我们需要意识到。如果我们意识到一个问题，我们就可以修复它，如果部署系统没有给出任何错误，但却失败了，我们可能最终会陷入这样一种状态：我们认为我们已经修复了一个关键的错误，但部署却失败了，把这个错误留在了我们的生产环境中，而我们却没有意识到这种情况。
+- 希望它快
+- 希望部署期间没有停机（这和前面「处理部署前后用户请求」的要求是两回事）。
 
-### What does a good deployment system do?
+接下来有两组用 GitHub Actions 实现自动部署的练习，一组针对 [Fly.io](https://fly.io/)，另一组针对 [Render](https://render.com/)。部署过程总是与具体的云服务商相关，所以如果想看看这些服务在部署方面有什么不同，两组练习都可以做。
 
-为部署系统定义明确的规则或要求是困难的，无论如何让我们尝试一下。
+### 应用部署上去了吗？
 
-- 我们的部署系统应该能够在部署的**任何**步骤中优雅地失败。
-
-- 我们的部署系统应该**永远不会**让我们的软件处于崩溃状态。
-
-- 我们的部署系统应该让我们知道何时发生了故障。通知失败比通知成功更重要。
-
-- 我们的部署系统应该允许我们回滚到以前的部署。
-
-- 与全面部署相比，这种回滚最好更容易做到，而且不容易失败。
-
-- 当然，最好的选择是在部署失败的情况下自动回滚
-
-- 我们的部署系统应该处理用户在部署之前/期间发出HTTP请求的情况。
-
-- 我们的部署系统应该确保我们正在部署的软件符合我们为此设定的要求（例如，如果没有运行测试就不要部署）。
-
-让我们在这个假设的部署系统中也定义一些我们**想要的东西。
-
-- 我们希望它是快速的
-
-- 我们希望在部署期间没有停机时间（这与我们在部署之前/期间处理用户请求的要求不同）。
-
-<div class="tasks">
-
-### Exercises 11.10-11.12.
-
-在进行下面的练习之前，你应该在Heroku环境中设置你的应用，就像我们在[第三章节](https://fullstackopen.com/en/part3/deploying_app_to_internet#application-to-the-internet)中所做的那样。
-
-与第三章节相比，现在我们<i>不自己推送代码</i>到Heroku，我们让Github Actions工作流为我们做这件事!
-
-确保你现在已经安装了[Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli#download-and-install)，并使用CLI以<code>heroku login</code>登录到Heroku。
-
-使用CLI在Heroku中创建一个新的应用：<code>heroku create --region eu {your-app-name}</code>，选择一个靠近你自己位置的[region](https://devcenter.heroku.com/articles/regions)!(你也可以不填应用，Heroku会为你创建一个应用名称)。
-
-使用命令<code>heroku authorizations:create</code>为你的Heroku配置文件生成一个API令牌，并将证书保存在本地文件中，但<i>**不要将这些证书推送到GitHub**</i>!
-
-在你的部署工作流程中，你很快就会需要这个令牌。请看关于Heroku令牌的更多信息[这里](https://devcenter.heroku.com/articles/platform-api-quickstart)。
-
-#### 11.10 Deploying your application to Heroku
-
-用一个步骤来扩展工作流程，将你的应用部署到Heroku。
-
-下面假设你使用社区开发的现成的Heroku部署动作[AkhileshNS/heroku-deploy](https://github.com/AkhileshNS/heroku-deploy)。
-
-你需要你刚创建的用于部署的授权令牌。把它的值传递给GitHub Actions的正确方法是使用仓库的秘密。
-
-![repo secret](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/10x.png)
-
-现在工作流可以访问令牌值，如下所示。
-
-```
-${{secrets.HEROKU_API_KEY}}
-```
-
-如果一切顺利，你的工作流日志应该有点像这样。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/11.png)
-
-然后你可以用浏览器试试这个应用，但很可能你会遇到一个问题。如果我们仔细阅读[第三章节的"应用到互联网"一节](https://fullstackopen.com/en/part3/deploying_app_to_internet#application-to-the-internet)，我们注意到Heroku假定版本库有一个叫做<i>Procfile</i>的文件，告诉Heroku如何启动应用。
-
-所以，添加一个合适的Procfile，确保应用正常启动。
-
-**记住**，在玩产品部署时，随时关注服务器日志中发生的事情是非常必要的，所以要尽早使用<code>heroku logs</code>，并经常使用它。不，是一直使用它!
-
-#### 11.11 Health check
-
-在继续之前，让我们用一个更多的步骤来扩展工作流程，一个确保应用在部署后正常运行的检查。
-
-实际上不需要一个单独的工作流步骤，因为行动
-
-[deploy-to-heroku](https://github.com/marketplace/actions/deploy-to-heroku)包含一个选项来处理这个问题。
-
-添加一个简单的端点，用于在后端进行应用健康检查。例如，你可以复制这段代码。
-
-```js
-app.get('/health', (req, res) => {
-  res.send('ok')
-})
-```
-
-在应用中设置一个假的端点也是一个好主意，这样就可以进行一些代码修改，并确保部署的版本真的发生了变化。
+由于我们并没有对应用做任何实质改动，可能不太容易看出部署是否真的起了作用。
+我们在应用里加一个占位接口地址（endpoint），这样就可以做一些代码改动，并确认部署的版本确实变了：
 
 ```js
 app.get('/version', (req, res) => {
@@ -126,43 +61,278 @@ app.get('/version', (req, res) => {
 })
 ```
 
-现在从[文档](https://github.com/marketplace/actions/deploy-to-heroku)中查看如何在部署步骤中包含健康检查。使用创建的健康检查URL的端点。你很可能还需要<i>checkstring</i>选项来使检查工作。
+<div class="tasks">
 
-如果一个部署破坏了你的应用，确保Actions注意到。你可以通过写一个错误的启动命令到Procfile来模拟这个情况。
+### 练习 11.10-11.12.（Fly.io）
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/12x.png)
+如果你更想用其他托管方案，还有一组针对 [Render](https://fullstackopen.com/en/part11/deployment#exercises-11-10-11-12-render) 的练习可选。
 
-在进入下一个练习之前，修复你的部署，并确保应用再次按计划运行。
+#### 11.10 把应用部署到 Fly.io
 
-#### 11.12. Rollback
+像[第 3 部分](https://fullstackopen.com/en/part3/deploying_app_to_internet#application-to-the-internet)那样，在 [Fly.io](https://fly.io/) 托管服务上配置你的应用。
 
-如果部署导致应用损坏，最好的办法是<i>回滚</i>到以前的版本。幸运的是，Heroku让这变得非常容易。每次部署到Heroku都会产生一个[release](https://blog.heroku.com/releases-and-rollbacks#releases)。你可以用<code>heroku releases</code>命令查看你的应用的发布。
+与第 3 部分不同，这一部分我们<i>不自己把代码部署</i>到 Fly.io（即执行 <i>flyctl deploy</i> 命令），而是让 GitHub Actions 工作流替我们做。
 
-```js
-$ heroku releases
-=== calm-wildwood-40210 Releases - Current: v8
-v8  Deploy de15fc2b  mluukkai@iki.fi  2022/03/02 19:14:22 +0200 (~ 8m ago)
-v7  Deploy 8748a04e  mluukkai@iki.fi  2022/03/02 19:06:28 +0200 (~ 16m ago)
-v6  Deploy a617a93d  mluukkai@iki.fi  2022/03/02 19:00:02 +0200 (~ 23m ago)
-v5  Deploy 70f9b219  mluukkai@iki.fi  2022/03/02 18:48:47 +0200 (~ 34m ago)
-v4  Deploy 0b2db00d  mluukkai@iki.fi  2022/03/02 17:53:24 +0200 (~ 1h ago)
-v3  Deploy f1cd250b  mluukkai@iki.fi  2022/03/02 17:44:32 +0200 (~ 1h ago)
-v2  Enable Logplex   mluukkai@iki.fi  2022/03/02 17:00:26 +0200 (~ 2h ago)
-v1  Initial release  mluukkai@iki.fi  2022/03/02 17:00:25 +0200 (~ 2h ago)
+在转向自动部署之前，本练习先确保应用能手动部署。
+
+那么，在 Fly.io 上创建一个新应用。然后用下面的命令生成一个 Fly.io API 令牌（token）
+
+```bash
+fly tokens create deploy
 ```
 
-只需在命令行中使用一个命令，就可以快速地进行[回滚](https://blog.heroku.com/releases-and-rollbacks#rollbacks)到一个版本。
+你马上就要在部署工作流中用到这个令牌，所以找个地方保存好（但不要把它提交到 GitHub）！
 
-更棒的是，[deploy-to-heroku](https://github.com/marketplace/actions/deploy-to-heroku)这个动作可以为我们解决回滚的问题!
+如前所述，在下一个练习搭建部署流水线之前，现在先确保用 <i>flyctl deploy</i> 命令手动部署是可行的。
 
-所以请再次阅读[文档](https://github.com/marketplace/actions/deploy-to-heroku)并修改工作流程，以完全防止部署失败。你可以再次通过破坏Procfile来模拟一个破坏的部署。
+需要做几处改动。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/13x.png)
+配置文件 <i>fly.toml</i> 应当修改为包含以下内容：
 
-确保应用在中断部署的情况下仍能保持运行。
+```yml
+[env]
+  PORT = "3000" # add this where PORT matches the internal_port below
 
-注意，尽管有自动回滚操作，但构建还是失败了，当这种情况在现实生活中发生时，找到导致问题的原因并迅速修复它是<i>至关重要的</i>。像往常一样，开始找出问题原因的最好地方是研究Heroku的日志。
+[processes]
+  app = "node app.js" # add this
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/14.png)
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+```
+
+我们在 [processes](https://fly.io/docs/reference/configuration/#the-processes-section) 中定义启动应用的命令。没有这个改动，Fly.io 只会启动 React 开发服务器，而应用本身没有启动，结果它就会关掉。我们还设置了通过环境变量把 PORT 传给应用。
+
+还需要稍微改一下 _.dockerignore_ 文件，删掉下面这一行：
+
+```
+dist
+```
+
+如果不删掉这一行，前端的生产构建就不会传到 Fly.io 服务器上。
+
+现在部署应该能成功了，_前提是_本地机器上存在生产构建，也就是执行过 _npm build_ 命令。
+
+进入下一个练习之前，确保用 <i>flyctl deploy</i> 命令手动部署能够成功！
+
+#### 11.11 自动部署
+
+按照[这里](https://fly.io/docs/app-guides/continuous-deployment-with-github-actions/)的建议，给工作流添加一个把应用部署到 Fly.io 的步骤。
+
+注意，GitHub Actions 应当在部署步骤之前先创建生产构建（用 _npm run build_）！
+
+部署需要你刚才创建的授权令牌。把它的值传给 GitHub Actions 的正确方式是使用 _Repository secrets_（仓库密钥）：
+
+![仓库密钥](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/10f.png)
+
+现在工作流可以像下面这样读取令牌的值：
+
+```
+${{secrets.FLY_API_TOKEN}}
+```
+
+如果一切顺利，工作流日志应该大致如下：
+
+![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/fly-good.png)
+
+**记住**，摆弄生产部署时，随时盯着服务器日志里发生了什么永远是必要的，所以要尽早用、经常用 <code>flyctl logs</code>。不，要一直用！
+
+#### 11.12 健康检查
+
+Fly.io 上的每次部署都会创建一个[发布（release）](https://fly.io/docs/flyctl/releases/)。可以在命令行查看发布记录：
+
+```bash
+$ flyctl releases
+VERSION	STATUS  	DESCRIPTION	USER           	DATE
+v18    	complete	Release    	mluukkai@iki.fi	16h56m ago
+v17    	complete	Release    	mluukkai@iki.fi	17h3m ago
+v16    	complete	Release    	mluukkai@iki.fi	21h22m ago
+v15    	complete	Release    	mluukkai@iki.fi	21h25m ago
+v14    	complete	Release    	mluukkai@iki.fi	21h34m ago
+```
+
+必须确保部署最终得到一个<i>成功的</i>发布，即应用处于健康可用的状态。幸好 Fly.io 有几个配置选项可以处理应用健康检查。
+
+如果像下面这样修改应用，它会启动失败：
+
+```js
+app.listen(PORT, () => {
+  this_causes_error
+  // eslint-disable-next-line no-console
+  console.log(`server started on port ${PORT}`)
+})
+```
+
+这种情况下部署失败：
+
+```bash
+$ flyctl releases
+VERSION	STATUS  	DESCRIPTION	USER           	DATE
+v19    	failed  	Release    	mluukkai@iki.fi	3m52s ago
+v18    	complete	Release    	mluukkai@iki.fi	16h56m ago
+v17    	complete	Release    	mluukkai@iki.fi	17h3m ago
+v16    	complete	Release    	mluukkai@iki.fi	21h22m ago
+v15    	complete	Release    	mluukkai@iki.fi	21h25m ago
+v14    	complete	Release    	mluukkai@iki.fi	21h34m ago
+```
+
+不过应用仍在运行，Fly.io 不会用坏掉的版本（v19）替换正常工作的版本（v18）。
+
+再考虑下面这个改动
+
+```js
+// start app in a wrong port
+app.listen(PORT + 1, () => {
+  // eslint-disable-next-line no-console
+  console.log(`server started on port ${PORT}`)
+})
+```
+
+这时应用能启动，但连到了错误的端口，服务实际上不可用。Fly.io 认为部署成功，于是把应用以损坏状态部署上去。
+
+防止这种坏部署的一个办法是使用 [http\_service.http_checks](https://fly.io/docs/reference/configuration/#http_service-checks) 一节中定义的 HTTP 层面检查。这类检查可以确保应用确实处于可用状态。
+
+给后端添加一个用于应用健康检查的简单接口地址。例如可以直接复制这段代码：
+
+```js
+app.get('/health', (req, res) => {
+  res.send('ok')
+})
+```
+
+然后配置一个 [HTTP check](https://fly.io/docs/reference/configuration/#http_service-checks)，通过向你定义的健康检查接口地址发 HTTP 请求来确保部署是健康的。
+
+你还需要（在 _fly.toml_ 文件中）把应用的[部署策略](https://fly.io/docs/reference/configuration/#picking-a-deployment-strategy)设为 <i>canary</i>。这类策略确保只有状态健康的应用才会被部署。
+
+确保当某次部署弄坏了应用时，GitHub Actions 能发现：
+
+![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/fly-fail.png)
+
+例如可以这样模拟：
+
+```js
+app.get('/health', (req, res) => {
+  // eslint-disable-next-line no-constant-condition
+  if (true) throw('error...  ')
+  res.send('ok')
+})
+```
+
+</div>
+
+<div class="tasks">
+
+### 练习 11.10-11.12.（Render）
+
+如果你更想用其他托管方案，还有一组针对 [Fly.io](https://fullstackopen.com/en/part11/deployment/#exercises-11-10-11-12-fly-io) 的练习可选。
+
+#### 11.10 把应用部署到 Render
+
+在 [Render](https://render.com/) 上配置你的应用。这次配置不像[第 3 部分](https://fullstackopen.com/en/part3/deploying_app_to_internet#application-to-the-internet)那样直接。你得仔细想想下面这些设置项该填什么：
+
+![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render1.png)
+
+如果构建或启动命令里需要运行多条命令，可以为此写一个简单的 shell 脚本。
+
+例如创建一个文件 <i>build_step.sh</i>，内容如下：
+
+```bash
+#!/bin/bash
+
+echo "Build script"
+
+# add the commands here
+```
+
+给它添加执行权限（怎么做可以问 Google，或参考[这里](https://www.guru99.com/file-permissions.html)），并确保能在命令行运行它：
+
+```bash
+$ ./build_step.sh
+Build script
+```
+
+另一个办法是使用 [Pre deploy command](https://docs.render.com/deploys#deploy-steps)（部署前命令），用它可以在部署开始前额外运行一条命令。
+
+你还需要打开 <i>Advanced settings</i>（高级设置）并关闭自动部署，因为我们想在 GitHub Actions 中控制部署：
+
+![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render2.png)
+
+现在确保应用能跑起来。使用 <i>Manual deploy</i>（手动部署）。
+
+一开始多半会出问题，记得一直开着 <i>Logs</i>。
+
+#### 11.11 自动部署
+
+下一步是让部署自动化。有两种选择：现成的自定义动作，或使用 Render 的部署钩子（deploy hook）。
+
+<strong>使用自定义动作部署</strong>
+
+到 GitHub Actions 的[市场](https://github.com/marketplace)里搜索适合我们用途的动作，可以搜 <i>render deploy</i>。可选的动作有好几个，任选一个即可。很多时候星标最多的那个是最佳选择。另外最好看看这个动作是否仍在积极维护（最近一次发布的时间），以及是否有很多未关闭的 issue 或拉取请求。
+
+**警告**：不知什么原因，星标最多的 [render-action](https://github.com/Bounceapp/render-action) 在本部分更新时（2024 年 1 月 16 日）非常不稳定，最好避开。如果问题太多，部署钩子可能是更好的选择！
+
+把这个动作配置到你的工作流中，确保每个通过所有检查的 commit 都会触发一次新部署。注意，部署需要 Render API key 和应用服务的 id。API key 的生成方法见[这里](https://render.com/docs/api)。服务 id 可以从应用在 Render 控制面板中的 URL 里获得。URL 末尾（以 _srv-_ 开头的部分）就是 id：
+
+```bash
+https://dashboard.render.com/web/srv-randomcharachtershere
+```
+
+<strong>使用部署钩子部署</strong>
+
+另一个可能更可靠的选择是使用 [Render Deploy Hook](https://render.com/docs/deploy-hooks)，它是一个用来触发部署的私密 URL。可以在应用设置中找到它：
+
+![fsorender1](https://user-images.githubusercontent.com/47830671/230722899-1ebb414e-ae1e-4a5e-a7b8-f376c4f1ca4d.png)
+
+不要在流水线中直接使用这个明文 URL。应当为 key 和服务 id 创建 GitHub secrets：![fsorender2](https://user-images.githubusercontent.com/47830671/230723138-77d027be-3162-4697-987e-b654bc710187.png)
+然后可以像这样使用：
+
+``` bash
+- name: Trigger deployment
+  run: curl https://api.render.com/deploy/srv-${{ secrets.RENDER_SERVICE_ID }}?key=${{ secrets.RENDER_API_KEY }}
+```
+
+部署需要一些时间。在 Render 控制面板的 events 标签页可以看到新部署何时就绪：
+
+![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/render3.png)
+
+#### 11.12 健康检查
+
+所有测试通过，应用的新版本也自动部署到了 Render，看来一切正常。但应用真的能用吗？除了部署流水线里做的检查，再加一些「应用层面」的健康检查来确保应用确实可用，是非常有益的。
+
+Render 的[零停机部署](https://docs.render.com/deploys#zero-downtime-deploys)应当保证应用一直可用！但不知什么原因，在本部分更新时（2024 年 1 月 16 日），这个特性并非总能兑现。原因可能是用了免费账号。
+
+给后端添加一个用于应用健康检查的简单接口地址。例如可以直接复制这段代码：
+
+```js
+app.get('/health', (req, res) => {
+  res.send('ok')
+})
+```
+
+提交代码并推送到 GitHub。确保能访问应用的健康检查接口地址。
+
+现在给应用配置 <i>Health Check Path</i>（健康检查路径）。配置位置在 Render 控制面板的设置标签页。
+
+在代码里做一个改动，推送到 GitHub，确认部署成功。
+
+注意，在 events 标签页点击最近一次部署，可以查看部署日志。
+
+健康检查配置好之后，像下面这样修改代码，模拟一次坏部署：
+
+```js
+app.get('/health', (req, res) => {
+  // eslint-disable-next-line no-constant-condition
+  if (true) throw('error...  ')
+  res.send('ok')
+})
+```
+
+把代码推送到 GitHub，确认坏版本不会被部署，应用的上一版本继续运行。
+
+继续之前，先把部署修好，确认应用重新按预期工作。
 
 </div>

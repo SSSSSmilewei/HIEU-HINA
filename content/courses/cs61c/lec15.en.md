@@ -573,8 +573,6 @@ We spent one chapter covering [one figure](#fig-call-flow):
 
 P&H 2.12
 
-<!-- ## Additional References -->
-
 ### Exercises
 
 Check your knowledge!
@@ -599,7 +597,6 @@ using these label addresses.
 
 <details>
 <summary>Solution (official)</summary>
-
 
 The **assembler** usually handles relative addressing. The **linker** handles absolute addressing,
 resolving the references to memory locations outside.

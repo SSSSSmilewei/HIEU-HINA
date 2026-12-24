@@ -2505,6 +2505,15 @@ a.unit-title:hover {
   color: var(--on-accent, #fff);
   font-weight: 500;
 }
+/* 脚注：注释留在原处，字号小一档；跳转时留出顶栏的高度 */
+.prose .fn {
+  font-size: 0.85em;
+  color: var(--text-2, inherit);
+  scroll-margin-top: 96px;
+}
+.prose sup a[href^="#fn-"] {
+  text-decoration: none;
+}
 .prose .bi-pair {
   margin: 0 0 1.25em;
 }

@@ -260,7 +260,7 @@ uint32_t *ptr = malloc(20*sizeof(uint32_t));
 if (!ptr) { ... }
 ```
 
-[^explicit-typecast]：本节展示的**隐式类型转换**会将 `malloc` 的返回值从类型 `(void *)` 转换为（比如）`(treenode_t *)`，并假定这样可行。在**现代 C 中，隐式类型转换没有问题**。然而，在 ANSI 之前的 C 中，隐式指针类型转换会产生警告，因此更推荐像 `treenode_t *tp = (treenode_t *) malloc(sizeof(treenode_t)` 这样的**显式**类型转换语法。最后，C++ 是完全不同的语言，这类隐式指针类型转换会产生错误。在系统之间移植 C 代码时，记住这些差异很重要。更多内容请阅读 [StackOverflow](https://stackoverflow.com/questions/605845/should-i-cast-the-result-of-malloc-in-c/33047365#33047365)。
+[^explicit-typecast]: 本节展示的**隐式类型转换**会将 `malloc` 的返回值从类型 `(void *)` 转换为（比如）`(treenode_t *)`，并假定这样可行。在**现代 C 中，隐式类型转换没有问题**。然而，在 ANSI 之前的 C 中，隐式指针类型转换会产生警告，因此更推荐像 `treenode_t *tp = (treenode_t *) malloc(sizeof(treenode_t)` 这样的**显式**类型转换语法。最后，C++ 是完全不同的语言，这类隐式指针类型转换会产生错误。在系统之间移植 C 代码时，记住这些差异很重要。更多内容请阅读 [StackOverflow](https://stackoverflow.com/questions/605845/should-i-cast-the-result-of-malloc-in-c/33047365#33047365)。
 
 **检查 `NULL`**：我们总是希望检查 `malloc` 是否成功，以便能够安全退出而不是崩溃。请将这种失败模式与 `main` 的失败模式进行对比：在后者中，返回零表示成功。在这里，我们知道恰好有一个值永远不会是有效内存地址：`NULL`，一旦访问它就会使程序崩溃。
 
@@ -604,7 +604,6 @@ K&R 7.8.5、8.7
 <details>
 <summary>官方解答</summary>
 
-
 **错误。** 对于任意给定进程（应用程序），四大内存区域——栈、堆、静态/数据区以及文本/代码区——由操作系统定义，并且可能因运行所需的内存类型不同而有所差异。
 
 </details>
@@ -615,7 +614,6 @@ K&R 7.8.5、8.7
 
 <details>
 <summary>官方解答</summary>
-
 
 （几乎任何基本的深度递归方案，因为你会一个接一个地发起许多新的函数调用，而不结束之前的调用，因此会产生栈帧。）
 

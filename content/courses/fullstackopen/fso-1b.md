@@ -1,26 +1,26 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-在课程中，除了网络开发，我们还有一个目标和需求，就是学习足够多的JavaScript。
+在本课程中，除了 Web 开发以外，我们还有一个目标，也是一个需要：学会足够多的 JavaScript。
 
-JavaScript在过去的几年里进步很快，在本课程中，我们使用了较新版本的功能。JavaScript标准的官方名称是[ECMAScript](https://en.wikipedia.org/wiki/ECMAScript)。目前，最新的版本是2024年6月发布的版本，叫[ECMAScript®2024](https://www.ecma-international.org/ecma-262/)，又叫ES15。
+JavaScript 在过去几年里发展迅速，本课程使用较新版本里的特性。JavaScript 标准的正式名称是 [ECMAScript](https://en.wikipedia.org/wiki/ECMAScript)。目前最新的版本是 2025 年 6 月发布的 [ECMAScript®2025](https://www.ecma-international.org/ecma-262/)，也叫 ES16。
 
-浏览器还不支持JavaScript的所有最新功能。由于这个事实，很多在浏览器中运行的代码都是从较新版本的JavaScript<i>转译</i>成较旧的、更兼容的版本。
+浏览器还没有支持 JavaScript 的全部最新特性。正因如此，很多在浏览器里运行的代码是从较新版本的 JavaScript <i>转译（transpile）</i>成较旧、兼容性更好的版本的。
 
-如今，最流行的转译方式是通过[Babel](https://babeljs.io/)。在用Vite创建的React应用中，转译是自动配置的。我们将在本课程的[第7章节](https://fullstackopen.com/zh/part7)中仔细研究转译的配置问题。
+如今最流行的转译方式是使用 [Babel](https://babeljs.io/)。用 Vite 创建的 React 应用已经自动配置好了转译。我们会在本课程的[第 7 部分](https://fullstackopen.com/en/part7)仔细看看转译的配置。
 
-[Node.js](https://nodejs.org/en/)是一个基于Google的[Chrome V8](https://developers.google.com/v8/) JavaScript引擎的JavaScript运行环境，几乎可以在任何地方运行——从服务器到手机应用。让我们练习一下使用Node编写一些JavaScript。最新版本的Node已经能够理解最新版本的JavaScript，所以代码不需要转译。
+[Node.js](https://nodejs.org/en/) 是一个基于 Google [Chrome V8](https://developers.google.com/v8/) JavaScript 引擎的 JavaScript 运行时环境，从服务器到手机几乎哪里都能跑。我们用 Node 来练习写一些 JavaScript。新版本的 Node 已经能理解最新版本的 JavaScript，所以代码不需要转译。
 
-代码被写入以<i>.js</i>结尾的文件中，通过键入<em>node name\_of\_file.js</em>命令来运行。
+代码写在以 <i>.js</i> 结尾的文件里，用命令 <em>node name\_of\_file.js</em> 运行
 
-也可以将JavaScript代码写入Node.js控制台，该控制台可以通过在命令行中输入_node_打开，也可以写入浏览器的开发者工具控制台。[Chrome浏览器的最新版本可以很好地处理JavaScript的新功能](https://compat-table.github.io/compat-table/es2016plus/)，无需转译。另外，你可以使用[JS Bin](https://jsbin.com/?js,console)这样的工具。
+也可以在 Node.js 控制台（在命令行输入 _node_ 打开）和浏览器开发者工具的控制台里写 JavaScript 代码。[最新版本的 Chrome 对 JavaScript 的较新特性支持得相当好](https://compat-table.github.io/compat-table/es2016plus/)，不用转译代码。你也可以用 [JS Bin](https://jsbin.com/?js,console) 这样的工具。
 
-JavaScript在名字和语法上都有点让人想到Java。但是在语言的核心机制上，它们是非常不同的。对于学习过Java的人，尤其是那些没有花时间去研究的JavaScript特性的人，可能会对JavaScript的行为感到有点陌生。
+JavaScript 在名字和语法上都有点让人联想到 Java。但在语言的核心机制上，两者简直天差地别。如果你有 Java 背景，JavaScript 的行为可能显得有点陌生，尤其是当你懒得去查它的特性时。
 
-在某些圈子里，还流行尝试用JavaScript“模拟”Java的特性和设计模式。我们不建议这样做，因为这两种语言和各自的生态系统最终都是非常不同的。
+在某些圈子里，试图在 JavaScript 中「模拟」Java 的特性和设计模式也一度很流行。我们不建议这么做，因为这两门语言及各自的生态系统归根结底差别很大。
 
 ### 变量
 
-在JavaScript中，有几种方法来定义变量：
+JavaScript 里定义变量有几种方式：
 
 ```js
 const x = 1
@@ -34,17 +34,16 @@ console.log(x, y)   // 1 sometext are printed
 x = 4               // causes an error
 ```
 
-[const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const)实际上并没有定义一个变量，而是一个<i>常量</i>，其值不能再被改变。相对应的，[let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let)定义了一个普通变量。
+[const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) 定义的不是变量，而是值不能再改变的<i>常量</i>。而 [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) 定义的是普通变量。
 
-在上面的例子中，我们还看到分配给变量的数据类型在执行过程中可以改变。在开始时_y_存储的是一个整数，在结束时是一个字符串。
+在上面的例子里我们还看到，变量的数据类型可以在执行过程中改变。开始时 _y_ 存的是整数，最后存的是字符串。
 
-在JavaScript中也可以使用关键字[var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var)来定义变量。在很长一段时间内，var是定义变量的唯一方法。 const和let是在2015年的ES6版本中引入的。在特定情况下，与大多数语言中的变量定义相比，var的运行方式有所不同——更多信息请参见[Medium上的JavaScript Variables - Should You Use let, var or const?](https://medium.com/craft-academy/javascript-variables-should-you-use-let-var-or-const-394f7645c88f)或[JS Tips上的Keyword: var vs. let](http://www.jstips.co/en/javascript/keyword-var-vs-let/) 。在本课程中，使用var是不明智的，你应该坚持使用const和let！
-
-你可以在YouTube上找到更多关于这个主题的信息——例如 [var, let and const - ES6 JavaScript Features](https://youtu.be/sjyJBL5fkp8)
+在 JavaScript 里还可以用关键字 [var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var) 定义变量。很长时间里，var 是定义变量的唯一方式。关键字 const 和 let 是 2015 年随 ES6 发布引入的。在某些特定情况下，var 的行为和大多数语言里的变量定义不一样。更多信息见 [Medium 上的《JavaScript Variables - Should You Use let, var or const?》](https://medium.com/craft-academy/javascript-variables-should-you-use-let-var-or-const-394f7645c88f)或 [JS Tips 上的《Keyword: var vs. let》](http://www.jstips.co/en/javascript/keyword-var-vs-let/)。本课程中不建议使用 var，请坚持使用 const 和 let！
+YouTube 上还有更多关于这个话题的内容，比如 [var, let and const - ES6 JavaScript Features](https://youtu.be/sjyJBL5fkp8)
 
 ### 数组
 
-一个[数组](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)和几个使用它的例子：
+下面是一个[数组（array）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)和几个使用它的例子：
 
 ```js
 const t = [1, -1, 3]
@@ -55,13 +54,13 @@ console.log(t.length) // 4 is printed
 console.log(t[1])     // -1 is printed
 
 t.forEach(value => {
-  console.log(value)  // numbers 1, -1, 3, 5 are printed, each to own line
-})
+  console.log(value)  // numbers 1, -1, 3, 5 are printed, each on its own line
+})                    
 ```
 
-需要注意的是在这个例子中，虽然用const声明的变量不可以再被重新赋值，但是对象引用的内容依然可以更改。这是因为const声明保证的是引用地址的不变性，而非引用数据的不变性。这就好比改变房子里的家具的时候，房子的地址还是一样的。
+这个例子里值得注意的是：虽然用 const 声明的变量不能重新赋成别的值，但它引用的对象的内容仍然可以修改。这是因为 const 声明保证的是引用本身不可变，而不是它指向的数据不可变。可以想象成更换房子里的家具，房子的地址保持不变。
 
-遍历数组项目的一种方法是使用_forEach_，如示例中所示。_forEach_接收一个用箭头语法定义的<i>函数</i>作为参数。
+遍历数组元素的一种方式是像例子里那样使用 _forEach_。_forEach_ 接收一个用箭头语法定义的<i>函数</i>作为参数。
 
 ```js
 value => {
@@ -69,22 +68,22 @@ value => {
 }
 ```
 
-forEach为<i>数组中的每一项</i>调用函数，总是传递单个项作为参数。作为forEach参数的函数也可以接收[其他参数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)。
+forEach <i>对数组中的每一项</i>调用这个函数，每次都把当前这一项作为实参传入。作为 forEach 参数的函数还可以接收[其他参数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)。
 
-在前面的例子中，使用方法[push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)将一个新项添加到数组中。在使用React时，经常使用函数式编程的方法。函数式编程范式的一个特点是使用[不可变的](https://en.wikipedia.org/wiki/Immutable_object)数据结构。在React代码中，最好使用[concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat)方法，该方法会创建一个包含新项的新数组。这样可以保证原始数组保持不变。
+在前面的例子里，用 [push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) 方法向数组添加了一个新元素。使用 React 时常常用到函数式编程的技巧。函数式编程范式的一个特点是使用[不可变（immutable）](https://en.wikipedia.org/wiki/Immutable_object)数据结构。在 React 代码里，最好使用 [concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) 方法，它会创建一个添加了新元素的新数组，保证原数组保持不变。
 
 ```js
 const t = [1, -1, 3]
 
-const t2 = t.concat(5)
+const t2 = t.concat(5)  // creates new array
 
 console.log(t)  // [1, -1, 3] is printed
 console.log(t2) // [1, -1, 3, 5] is printed
 ```
 
-方法调用_t.concat(5)_并没有向旧数组添加一个新的项，而是返回一个新的数组，这个数组除了包含旧数组的项之外，还包含新的项。
+方法调用 _t.concat(5)_ 并不会往旧数组里添加新元素，而是返回一个新数组，里面除了旧数组的元素，还包含新元素。
 
-数组定义了很多有用的方法。让我们看看一个使用[map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)方法的简短例子。
+数组定义了很多有用的方法。我们来看一个使用 [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) 方法的简短例子。
 
 ```js
 const t = [1, 2, 3]
@@ -93,19 +92,19 @@ const m1 = t.map(value => value * 2)
 console.log(m1)   // [2, 4, 6] is printed
 ```
 
-map基于旧数组创建了一个<i>新数组</i>，这个数组使用作为参数的函数来创建每一项。在这个例子中，是将原始值乘以2。
+map 基于旧数组创建一个<i>新数组</i>，新数组的元素用作为参数传入的函数来生成。在这个例子里，是把原来的值乘以二。
 
-map也可以将数组转化为完全不同的东西：
+map 还可以把数组变换成完全不同的东西：
 
 ```js
 const m2 = t.map(value => '<li>' + value + '</li>')
-console.log(m2)
+console.log(m2)  
 // [ '<li>1</li>', '<li>2</li>', '<li>3</li>' ] is printed
 ```
 
-这里通过map方法将一个充满整数值的数组转化为一个包含HTML字符串的数组。在本课程的[第2章节](https://fullstackopen.com/zh/part2)中，我们看到map在React中的使用得相当频繁。
+这里用 map 方法把一个装着整数的数组，变换成装着 HTML 字符串的数组。在本课程的[第 2 部分](https://fullstackopen.com/en/part2)我们会看到，map 在 React 里用得相当频繁。
 
-在[解构赋值](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)的帮助下，很容易将数组中的每个项目赋值给变量。
+借助[解构赋值（destructuring assignment）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)，可以很容易地把数组里的单个元素赋给变量。
 
 ```js
 const t = [1, 2, 3, 4, 5]
@@ -116,11 +115,11 @@ console.log(first, second)  // 1 2 is printed
 console.log(rest)          // [3, 4, 5] is printed
 ```
 
-上面，数组的第一个整数赋值给了变量_first_，数组的第二个整数赋值给了变量_second_。变量_rest_“收集”其余的整数到自己的数组中。
+上面把数组的第一个整数赋给变量 _first_，第二个整数赋给变量 _second_。变量 _rest_ 把剩下的整数「收集」到它自己的数组里。
 
 ### 对象
 
-在JavaScript中，有多种不同的方法来定义对象。一种非常常见的方法是使用[对象字面量](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Object_literals)，也就是在大括号内列出其属性：
+在 JavaScript 里定义对象有几种不同的方式。一种很常见的方法是使用[对象字面量（object literal）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#object_literals)，即在花括号里列出它的属性：
 
 ```js
 const object1 = {
@@ -145,9 +144,9 @@ const object3 = {
 }
 ```
 
-属性的值可以是任何类型的，比如整数、字符串、数组、对象……
+属性的值可以是任意类型，比如整数、字符串、数组、对象……
 
-一个对象的属性是通过“点”号或中括号来引用的：
+用「点」记法或方括号来访问对象的属性：
 
 ```js
 console.log(object1.name)         // Arto Hellas is printed
@@ -155,22 +154,22 @@ const fieldName = 'age'
 console.log(object1[fieldName])    // 35 is printed
 ```
 
-你也可以通过使用点号或中括号来为一个对象即时添加属性：
+也可以用点记法或方括号随时给对象添加属性：
 
 ```js
 object1.address = 'Helsinki'
 object1['secret number'] = 12341
 ```
 
-后一种添加必须使用中括号，因为当使用点号时，由于有空格字符，<i>secret number</i>不是一个有效的属性名称。
+后一种添加必须用方括号，因为用点记法时，<i>secret number</i> 里有空格，不是合法的属性名。
 
-自然地，JavaScript中的对象也可以有方法。然而在本课程中，我们不需要定义任何有自己方法的对象。这就是为什么在本课程中只简单地讨论它们。
+当然，JavaScript 的对象也可以有方法。不过在本课程中，我们不需要定义任何带自有方法的对象，所以课程里只简单讨论一下它们。
 
-对象也可以用所谓的构造函数来定义，这一机制让人想起许多其他编程语言，例如Java的类。尽管有这种相似性，JavaScript并没有与面向对象的编程语言一样的类。然而，从ES6版本开始，增加了<i>class语法</i>，这在某些情况下有助于构造面向对象的类。
+对象还可以用所谓的构造函数（constructor function）来定义，这形成了一种类似很多其他编程语言（比如 Java 的类）的机制。尽管相似，JavaScript 并没有面向对象编程语言那种意义上的类。不过从 ES6 版本开始加入了<i>类语法（class syntax）</i>，它在某些情况下有助于组织面向对象的类。
 
 ### 函数
 
-我们已经熟悉了定义箭头函数的方法。在不走弯路的情况下，定义一个箭头函数的完整过程如下：
+我们已经熟悉了箭头函数的定义。不走任何捷径的、完整的箭头函数定义写法如下：
 
 ```js
 const sum = (p1, p2) => {
@@ -180,14 +179,14 @@ const sum = (p1, p2) => {
 }
 ```
 
-函数的调用和预期的一样：
+函数按你预想的方式调用：
 
 ```js
 const result = sum(1, 5)
 console.log(result)
 ```
 
-如果只有一个参数，我们可以在定义中排除括号。
+如果只有一个参数，定义时可以省略圆括号：
 
 ```js
 const square = p => {
@@ -196,13 +195,13 @@ const square = p => {
 }
 ```
 
-如果函数只包含一个表达式，那么大括号就不需要了。在这种情况下，函数只返回其唯一表达式的结果。现在，如果我们去掉控制台打印，我们可以进一步简化函数定义：
+如果函数体只有一个表达式，就不需要花括号。这种情况下函数直接返回这唯一表达式的结果。现在如果去掉控制台打印，函数定义可以进一步缩短：
 
 ```js
 const square = p => p * p
 ```
 
-这种形式在操作数组时特别方便——例如使用map方法时：
+这种形式在操作数组时特别方便，比如使用 map 方法时：
 
 ```js
 const t = [1, 2, 3]
@@ -210,9 +209,9 @@ const tSquared = t.map(p => p * p)
 // tSquared is now [1, 4, 9]
 ```
 
-箭头函数的功能是在2015年的[ES6](https://rse.github.io/es6-features/)版本才加入到JavaScript中的。在这之前，定义函数的唯一方法是使用关键字_function_。
+箭头函数特性是 2015 年随 [ES6](https://rse.github.io/es6-features/) 版本加入 JavaScript 的。在此之前，定义函数的唯一办法是使用关键字 _function_。
 
-有两种方式来引用函数；一种是在[函数声明](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)中给出一个名称。
+引用函数有两种方式；一种是在[函数声明（function declaration）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)里给它起名。
 
 ```js
 function product(a, b) {
@@ -223,7 +222,7 @@ const result = product(2, 6)
 // result is now 12
 ```
 
-另一种定义函数的方式是使用[函数表达式](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function)。在这种情况下，不需要给函数一个名字，定义可以存在于代码的其他部分：
+定义函数的另一种方式是使用[函数表达式（function expression）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function)。这种情况下不需要给函数起名，定义可以直接写在其他代码中间：
 
 ```js
 const average = function(a, b) {
@@ -234,15 +233,15 @@ const result = average(2, 5)
 // result is now 3.5
 ```
 
-在本课程中，所有函数都使用箭头语法定义。
+本课程中，我们会用箭头语法定义所有函数。
 
 <div class="tasks">
 
-<h3>练习1.3.~1.5.</h3> 
+<h3>练习 1.3.-1.5.</h3>
 
-<i>我们将继续构建我们在之前练习中开始编写的应用程序。你可以将代码编写到同一个项目中，因为我们只关心上交的应用程序的最终状态。</i>
+<i>我们继续构建前面练习里开始做的应用。你可以把代码写在同一个项目里，因为我们只关心提交时应用的最终状态。</i>
 
-**建议：**当涉及到组件接收的<i>props</i>的结构时，你可能会遇到问题。一个让事情更明确的好方法是把props打印到控制台，例如：
+**专业提示：**组件接收的 <i>props</i> 结构可能会让你遇到问题。把 props 打印到控制台是弄清结构的好办法，比如：
 
 ```js
 const Header = (props) => {
@@ -251,16 +250,15 @@ const Header = (props) => {
 }
 ```
 
-<i>每当</i>你遇到报错信息
+如果（其实是<i>当</i>）你遇到错误信息
 
 > <i>Objects are not valid as a React child</i>
 
-记住[这里](https://fullstackopen.com/zh/part1/react简介#不要渲染对象)提到的内容。
+记住[这里](https://fullstackopen.com/en/part1/introduction_to_react#do-not-render-objects)讲过的内容。
 
-  
-  <h4>1.3：课程信息 第3步</h4>
+<h4>1.3: 课程信息，第 3 步</h4>
 
-让我们开始在我们的应用中使用对象。修改<i>App</i>组件的变量定义如下，同时重构应用，使其仍能运行：
+接下来在应用里使用对象。把 <i>App</i> 组件的变量定义改成下面这样，并重构应用，使它仍能正常工作：
 
 ```js
 const App = () => {
@@ -286,10 +284,9 @@ const App = () => {
 }
 ```
 
-  
-  <h4>1.4：课程信息 第4步</h4>
+<h4>1.4: 课程信息，第 4 步</h4>
 
-然后将对象放入一个数组。将<i>App</i>的变量定义修改为以下形式，并相应地修改应用的其他部分：
+把这些对象放进一个数组。把 <i>App</i> 的变量定义改成下面的形式，并相应修改应用的其他部分：
 
 ```js
 const App = () => {
@@ -317,9 +314,9 @@ const App = () => {
 }
 ```
 
-**注意**当前<i>你可以假设总是有三个项目</i>，所以没有必要用循环来遍历数组。我们将在[课程的下一章节](https://fullstackopen.com/zh/part2)中以更深入的探索来回到基于数组中的项目来渲染组件的话题。
+**注意**：现在<i>你可以假定总是有三项</i>，因此不需要用循环遍历数组。根据数组元素渲染组件这个话题，我们会在[课程的下一部分](https://fullstackopen.com/en/part2)更深入地探讨。
 
-然而，不要把不同的对象作为多个props从<i>App</i>组件传递给<i>Content</i>和<i>Total</i>组件，而是直接将它们作为一个数组传递：
+不过，不要把不同的对象作为单独的 props 从 <i>App</i> 组件传给 <i>Content</i> 和 <i>Total</i> 组件，而要直接以数组形式传递：
 
 ```js
 const App = () => {
@@ -335,10 +332,9 @@ const App = () => {
 }
 ```
 
-  
-  <h4>1.5: 课程信息 第5步</h4>
+<h4>1.5: 课程信息，第 5 步</h4>
 
-让我们再进一步改变。把课程和它的部分改成单个JavaScript对象。修复所有无法运行的地方。
+我们再把改动推进一步。把课程和它的各个部分合成一个 JavaScript 对象。把因此出错的地方全部修好。
 
 ```js
 const App = () => {
@@ -370,13 +366,13 @@ const App = () => {
 
 </div>
 
-### 对象方法和“this”
+### 对象方法与「this」
 
-由于本课程使用的是包含React Hooks的React版本，我们无需定义带方法的对象。**这一章的内容与本课程无关**，但在很多方面肯定是值得了解的。特别是在使用旧版本的React时，必须了解本章的主题。
+由于本课程使用带 React Hooks 的 React 版本，我们不需要定义带方法的对象。**本节内容与课程无关**，但从很多方面来说肯定值得了解。特别是使用旧版本 React 时，必须理解本节的内容。
 
-箭头函数和使用_function_关键字定义的函数，在对关键字[this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)，即对象本身的行为方式上有很大不同。
+箭头函数和用 _function_ 关键字定义的函数，在对待 [this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) 关键字（它指向对象本身）的行为上差别很大。
 
-我们可以通过定义函数类型的属性来将方法赋值给对象：
+把值为函数的属性定义在对象上，就给对象添加了方法：
 
 ```js
 const arto = {
@@ -393,7 +389,7 @@ const arto = {
 arto.greet()  // "hello, my name is Arto Hellas" gets printed
 ```
 
-即使在对象创建之后，也可以将方法赋值给对象：
+甚至在对象创建之后，也可以给它添加方法：
 
 ```js
 const arto = {
@@ -416,7 +412,7 @@ arto.growOlder()
 console.log(arto.age)   // 36 is printed
 ```
 
-让我们稍微修改一下对象：
+我们稍微改一下这个对象：
 
 ```js
 const arto = {
@@ -439,9 +435,9 @@ const referenceToAddition = arto.doAddition
 referenceToAddition(10, 15)   // 25 is printed
 ```
 
-现在这个对象有一个方法_doAddition_计算给它的参数的数字之和。该方法的调用方式和平常一样，使用对象<em>arto.doAddition(1, 4)</em>，或者将<i>方法引用</i>存储到变量中，然后通过该变量调用该方法：<em>referenceToAddition(10, 15)</em>。
+现在对象有了方法 _doAddition_，它计算作为参数传入的数字之和。可以像通常那样通过对象调用它：<em>arto.doAddition(1, 4)</em>；也可以把<i>方法引用</i>存进变量，再通过变量调用：<em>referenceToAddition(10, 15)</em>。
 
-如果我们试图对方法_greet_做同样的事情，我们会遇到一个问题。
+如果对方法 _greet_ 也这么做，就会遇到问题：
 
 ```js
 arto.greet()       // "hello, my name is Arto Hellas" gets printed
@@ -450,11 +446,11 @@ const referenceToGreet = arto.greet
 referenceToGreet() // prints "hello, my name is undefined"
 ```
 
-当通过引用调用方法时，该方法失去了对原始_this_的引用。与其他语言相反，在JavaScript中，[this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)的值是根据<i>方法的调用方式</i>定义的。当通过引用调用方法时，_this_的值就变成了所谓的[全局对象](https://developer.mozilla.org/en-US/docs/Glossary/Global_object)，最终的结果往往不是开发者最初的意图。
+通过引用调用方法时，方法不再知道原来的 _this_ 是什么。和其他语言不同，JavaScript 里 [this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) 的值取决于<i>方法是怎样被调用的</i>。通过引用调用方法时，_this_ 的值变成所谓的[全局对象（global object）](https://developer.mozilla.org/en-US/docs/Glossary/Global_object)，最终结果往往不是软件开发者原本想要的。
 
-编写JavaScript代码时丢掉对_this_的跟踪带来了一些潜在的问题。当React或Node（或者更确切地说，网络浏览器的JavaScript引擎）需要调用开发者定义的对象中的某些方法时经常会出现这样的情况。然而，在本课程中，我们通过使用“无this”的JavaScript来避免这些问题。
+写 JavaScript 代码时丢失 _this_，会带来几个潜在的问题。经常会出现 React 或 Node（更确切地说是网页浏览器的 JavaScript 引擎）需要调用开发者定义的对象中某个方法的情况。不过本课程使用「不依赖 this」的 JavaScript 来避开这些问题。
 
-当我们使用[setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout)函数设置超时来调用_arto_对象上的_greet_函数时，就会出现_this_“消失”的情况。
+导致 _this_「消失」的一种情形是：我们用 [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout) 函数设置定时器，去调用 _arto_ 对象上的 _greet_ 函数。
 
 ```js
 const arto = {
@@ -467,27 +463,27 @@ const arto = {
 setTimeout(arto.greet, 1000)  // highlight-line
 ```
 
-如前所述，JavaScript中_this_的值是根据方法被调用的方式来定义的。当<em>setTimeout</em>在调用方法时，是JavaScript引擎在实际调用方法，此时，_this_是指全局对象。
+前面说过，JavaScript 里 _this_ 的值取决于方法是怎样被调用的。当 <em>setTimeout</em> 调用这个方法时，实际调用方法的是 JavaScript 引擎，此时 _this_ 指向全局对象。
 
-有几种机制可以保留原来的_this_。其中之一是使用方法[bind](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind)。
+有几种机制可以保住原来的 _this_。其中一种是使用 [bind](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) 方法：
 
 ```js
 setTimeout(arto.greet.bind(arto), 1000)
 ```
 
-调用<em>arto.greet.bind(arto)</em>创建一个新的函数，其中_this_被绑定为指向Arto，与调用该方法的地点和方式无关。
+调用 <em>arto.greet.bind(arto)</em> 会创建一个新函数，其中 _this_ 绑定指向 Arto，与方法在哪里、以何种方式调用无关。
 
-使用[箭头函数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)可以解决一些与_this_有关的问题。然而，它们不应该被用作对象的方法，因为那样的话_this_就完全不起作用了。我们稍后会回到_this_与箭头函数相关的行为上。
+使用[箭头函数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)可以解决一些与 _this_ 有关的问题。但不应该把它们用作对象的方法，因为那样 _this_ 根本不起作用。箭头函数中 _this_ 的行为，我们以后再回头讲。
 
-如果你想更好地了解_this_在JavaScript中是如何运行的，互联网上有很多关于这个主题的资料，例如，强烈推荐[egghead.io](https://egghead.io)的截屏系列[Understand JavaScript's this Keyword in Depth](https://egghead.io/courses/understand-javascript-s-this-keyword-in-depth)！
+如果想更好地理解 JavaScript 中 _this_ 的工作方式，互联网上有大量相关资料，比如强烈推荐 [egghead.io](https://egghead.io) 的系列录屏课程 [Understand JavaScript's this Keyword in Depth](https://egghead.io/courses/understand-javascript-s-this-keyword-in-depth)！
 
 ### 类
 
-如前所述，在JavaScript中没有像面向对象编程语言中的类机制。然而，有一些功能可以“模拟”面向对象的[类](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)。
+前面提到过，JavaScript 里没有面向对象编程语言那样的类机制。不过它有一些特性，使得「模拟」面向对象的[类（class）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)成为可能。
 
-让我们快速浏览一下ES6引入JavaScript的<i>类语法</i>，它大大简化了JavaScript中类（或类似类的东西）的定义。
+我们快速看一下随 ES6 引入 JavaScript 的<i>类语法</i>，它大大简化了 JavaScript 中类（或类似类的东西）的定义。
 
-在下面的例子中，我们定义了一个名为Person的 “类”和两个Person对象。
+在下面的例子中，我们定义了一个叫 Person 的「类」和两个 Person 对象：
 
 ```js
 class Person {
@@ -500,31 +496,31 @@ class Person {
   }
 }
 
-const adam = new Person('Adam Ondra', 35)
+const adam = new Person('Adam Ondra', 33)
 adam.greet()
 
-const janja = new Person('Janja Garnbret', 22)
+const janja = new Person('Janja Garnbret', 27)
 janja.greet()
 ```
 
-在语法上，JavaScrip的类及其创建的对象很容易让人联想到Java的类和对象。JavaScript的类及其创建的对象的行为也与Java的类和对象对象相当相似。但JavaScript类创建的对象的内核仍然是基于[原型继承](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance)的普通的JavaScript对象。任何类的对象实际上都是_Object_，因为JavaScript定义的类型只有[Boolean、Null、Undefined、Number、String、Symbol、BigInt和Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)。
+在语法上，JavaScript 的类和由它创建的实例很像 Java 中的类和对象，行为也和 Java 对象相当相似。但它们本质上仍然是建立在[原型继承（prototypal inheritance）](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Inheritance)之上的普通 JavaScript 对象。任何这类实例的类型仍然是 _Object_，因为 JavaScript 从根本上只定义了有限的几种类型：[Boolean、Null、Undefined、Number、String、Symbol、BigInt 和 Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)。
 
-类语法的引入是有争议的。请查看[Not Awesome: ES6 Classes](https://github.com/petsel/not-awesome-es6-classes)或[Medium上的Is "Class" In ES6 The New "Bad" Part?](https://medium.com/@rajaraodv/is-class-in-es6-the-new-bad-part-6c4e6fe1ee65)了解更多细节。
+引入类语法是一项有争议的新增内容。更多细节可以看看 [Not Awesome: ES6 Classes](https://github.com/petsel/not-awesome-es6-classes)，或 [Medium 上的《Is “Class” In ES6 The New “Bad” Part?》](https://medium.com/@rajaraodv/is-class-in-es6-the-new-bad-part-6c4e6fe1ee65)。
 
-ES6类的语法在“老”React和Node.js中用得很多，因此即使在这个课程中，对它的理解也是有益的。然而，由于我们在整个课程中使用React的新[Hook](https://react.dev/reference/react/hooks)功能，我们对JavaScript的类语法没有具体的使用。
+ES6 类语法在「旧」React 和 Node.js 中用得很多，因此即使在本课程里，了解它也是有益的。不过由于本课程通篇使用 React 较新的 [Hooks](https://react.dev/reference/react/hooks) 特性，我们并没有用到 JavaScript 类语法的具体场合。
 
-### JavaScript资料
+### JavaScript 学习资料
 
-互联网上的JavaScript指南良莠不齐。本页面中大多数与JavaScript特性有关的链接都参考了[Mozilla的JavaScript指南](https://developer.mozilla.org/en-US/docs/Web/JavaScript)。
+互联网上的 JavaScript 指南有好有差。本页大部分关于 JavaScript 特性的链接指向 [Mozilla 的 JavaScript 指南](https://developer.mozilla.org/en-US/docs/Web/JavaScript)。
 
-强烈建议立即阅读Mozilla网站上的[JavaScript语言概览](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript)。
+强烈推荐马上阅读 Mozilla 网站上的 [JavaScript 语言概览](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Language_overview)。
 
-如果你想深入了解JavaScript，网上有个很棒的免费丛书，叫做[You-Dont-Know-JS](https://github.com/getify/You-Dont-Know-JS)。
+如果你想深入了解 JavaScript，网上有一套很棒的免费系列书，叫 [You-Dont-Know-JS](https://github.com/getify/You-Dont-Know-JS)。
 
-另一个学习JavaScript的好资源是[javascript.info](https://javascript.info)。
+另一个学习 JavaScript 的好资源是 [javascript.info](https://javascript.info)。
 
-[Eloquent JavaScript](https://eloquentjavascript.net)既免费又引人入胜，它能够帮助你快速从基础入门到深入学习。这本书结合了理论、项目和练习，既涵盖了通用编程理论，也介绍了JavaScript语言本身。
+免费又引人入胜的书 [Eloquent JavaScript](https://eloquentjavascript.net) 能带你快速从基础走到有趣的内容。它融合了理论、项目和练习，既讲通用编程理论，也讲 JavaScript 语言。
 
-[Namaste 🙏 JavaScript](https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP)是另一个非常棒且强烈推荐的免费JavaScript教程，可以帮助你理解JS的底层原理。Namaste JavaScript是一个纯深入的JavaScript课程，在YouTube上可以免费观看。它详细讲解了JavaScript的核心概念以及JS在JavaScript引擎内部的运行机制。
+[Namaste 🙏 JavaScript](https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP) 是另一套很棒、强烈推荐的免费 JavaScript 教程，帮你理解 JS 在底层是怎么工作的。Namaste JavaScript 是一门发布在 YouTube 上的免费纯 JavaScript 深度课程，会详细讲解 JavaScript 的核心概念，以及 JS 在 JavaScript 引擎内部幕后运作的一切。
 
-[egghead.io](https://egghead.io)有大量关于JavaScript、React和其他有趣话题的高质量截屏。不幸的是，有些资料需要付费。
+[egghead.io](https://egghead.io) 上有大量关于 JavaScript、React 和其他有趣主题的优质录屏课程。可惜其中一部分内容要付费。

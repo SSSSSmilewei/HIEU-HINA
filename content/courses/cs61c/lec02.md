@@ -766,8 +766,6 @@ $$
 \end{align}
 $$
 
-<!--TODO: there is a pedagogically simpler way to think about this. We discuss later (as in, copy over the formula from precheck summary).-->
-
 #### 补码：翻转符号
 
 将正数转换为负数（反之亦然）的硬件很简单。
@@ -848,9 +846,6 @@ $$
 
 元要点：我们做出设计决策是为了让**硬件简单**。我们舍弃了**原码**和**反码**，因为硬件会很难实现。但这里有个秘密：对**无符号数和补码数**进行数学运算用的是同一套硬件。唯一的区别在于如何计算溢出。
 
-<!--For you to consider:
-How could we represent -12.75?-->
-
 ### 教材阅读
 
 P&H: 2.4
@@ -879,12 +874,7 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 <details>
 <summary>官方解答</summary>
 
-
 位是数字信息的最小单位，它可以是 0 或 1。一个半字节中有 4 位，一个字节中有 8 位。
-
-
-
-<!--See: [Lecture 2 Slide 13](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_154#slide=id.g2af3b38b3e2_1_154)-->
 
 </details>
 
@@ -895,12 +885,7 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 <details>
 <summary>官方解答</summary>
 
-
 当算术运算的结果超出给定数量的位所能表示的范围时。
-
-
-
-<!--See: [Lecture 2 Slide 26](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_186#slide=id.g2af3b38b3e2_1_186)-->
 
 </details>
 
@@ -911,16 +896,11 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 <details>
 <summary>官方解答</summary>
 
-
 * **无符号**：$[0, 2^n-1]$
 * **符号-数值**：$[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **反码**：$[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **补码**：$[-2^{n-1}, 2^{n-1} - 1]$
 * **偏移码**：$[0-$bias$, 2^n-1-$bias$]$
-
-
-
-<!--See:  [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 
@@ -936,10 +916,6 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 * **反码**：2
 * **补码**：1
 * **偏移码**：1 或 0（取决于偏移码）
-
-
-
-<!--See: [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 

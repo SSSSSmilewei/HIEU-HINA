@@ -146,18 +146,6 @@ $$
 
 归根结底，硬件中的并行并不能解决所有问题。我们需要选择、设计并编写真正能够利用我们架构中可用并行性的软件任务。进入下一节！
 
-<!-- Other exercises
-
-Consider an enhancement which runs 20 times faster but which is only usable
-25% of the time
-Speedup w/ E = 1/(.75 + .25/20) = 1.31
-What if its usable only 15% of the time?
-Speedup w/ E = 1/(.85 + .15/20) = 1.17
-
-Amdahl’s Law tells us that to achieve linear speedup with 100 processors, none of the original computation can be scalar!
-To get a speedup of 90 from 100 processors, the percentage of the original program that could be scalar would have to be 0.1% or less
-Speedup w/ E = 1/(.001 + .999/100) = 90.99 -->
-
 ## 循环展开，GCC
 
 ### 学习成果
@@ -317,7 +305,6 @@ gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 > * `-finline-functions`：考虑对所有函数进行内联，即使它们未声明为内联。编译器会启发式地决定哪些函数值得以这种方式集成。
 > * `-foptimize-strlen`：将各种标准 C 字符串函数（例如 `strlen`、`strchr` 或 `strcpy`）……优化为更快的替代实现。
 > * `-foptimize-crc`：检测计算 CRC（执行多项式长除法）的循环，并用更快的实现替换它们。
-
 
 > **注**：一些 `-O3` 优化
 >
@@ -551,8 +538,6 @@ C[i][j] = sum;
 > 示例基准测试代码见讲座。该基准测试将在未来学期托管在课程笔记中。
 >
 > 
-
-<!-- TODO put benchmark here, not in Drive -->
 
 >
 

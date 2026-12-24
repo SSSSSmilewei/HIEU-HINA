@@ -117,7 +117,7 @@ docker run -it --rm -v /home/max/compiler:/root/compiler maxxing/compiler-dev ba
 
 ## 免责声明
 
-!> 请务必注意如下内容!
+> **警告：**请务必注意如下内容!
 
 MaxXing 在设计 `compiler-dev` 的镜像时, 只考虑了直接使用 `docker run` 命令启动容器并在其中运行程序的操作, 并且**只对这种情况进行了测试**.
 

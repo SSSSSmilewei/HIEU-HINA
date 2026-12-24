@@ -131,8 +131,6 @@ Now let's shift towards classifying serial and parallel **hardware** using **Fly
 
 Toggle the tabs below to discover examples of each type of architecture.
 
-<!-- start grid -->
-
 **[SISD]**
 
 ![Flynn taxonomy SISD diagram with a data pool on the left and an instruction pool on the top that both feed into a processor unit box in the center.](https://notes.cs61c.org/content/parallel-dlp/images/sisd.png)
@@ -186,8 +184,6 @@ Anything system involving multiple processors operating concurrently.
 
 * Multicore processors (e.g., modern laptops)
 * Warehouse Scale Computers (e.g., datacenters)
-
-<!-- end grid -->
 
 (#sec-spmd)=
 
@@ -322,7 +318,9 @@ With the ability to perform SIMD multiplication, it is tempting to use our new 2
 
 ![Diagram of naive SIMD DGEMM using three matrix panels labeled A, B, and C. Row 0 of A and several columns of B are outlined or shaded to show which operands load into wide SIMD registers for one dot-product step; element C[0,0] is emphasized as the accumulator slot. The figure illustrates packing several independent multiplies from the same dot product into one SIMD instruction stream before summing into C.](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-naive.png)
 
-*"Naive" SIMD DGEMM that leverages SIMD architecture registers to parallelize multiplications _within_ a single dot product. The outlined boxes indicate which values are loaded into the 256-bit-wide registers.[^block-assumption] [^block-assumption]: In fig-dgemm-simd-naive, we assume a cache that has 256-bit blocks. This carries over the cache assumption from our [cache blocking discussion](#sec-cache-blocking).*
+*"Naive" SIMD DGEMM that leverages SIMD architecture registers to parallelize multiplications _within_ a single dot product. The outlined boxes indicate which values are loaded into the 256-bit-wide registers.[^block-assumption]*
+
+[^block-assumption]: In fig-dgemm-simd-naive, we assume a cache that has 256-bit blocks. This carries over the cache assumption from our [cache blocking discussion](#sec-cache-blocking).
 
 This naive SIMD implementation does better than our naive DGEMM but worse than specifying narrow registers with the `register` keyword in C:
 
@@ -534,28 +532,6 @@ static inline avx256_t avx_mul_add(avx256_t A, avx256_t B, avx256_t C) {
   return _mm256_fmadd_pd(A, B, C);
 }
 ```
-
-<!-- 
-
-:::{figure} images/simd-col-major.png
-:label: fig-simd-col-major
-:width: 100%
-:alt: "On the left: cloud symbol encompassing a 4-element column vector times a single element. On the right, two column vectors multiplied together, the first identical to the original column vector, and the second is a new 4-element column vector set with four copies of the original single element. A right-pointing arrow connects the two sides and is labeled vec_setnum."
-
-SIMD Scalar `dgemm` Matrix Multiplication - result stored in column major order.
-:::
-
-:::{table} SIMD Pseudo Functions and their Descriptions
-:label: tab-simd-funcs
-
-| SIMD Pseudo Functions | Description |
-| :--- | :--- |
-| `vector vec_load(double *A);` | Loads four doubles at memory address A into a vector. | 
-| `void vec_store(double *dst, vector src);` | Stores `src` to `dst`. |
-| `vector vec_setnum(double num);` | Creates a vector where every element is equal to `num`. |
-| `vector vec_add(vector A, vector B);` | Returns the result of adding A and B element-wise. |
-
-::: -->
 
 ## Intel Intrinsics
 
@@ -823,8 +799,6 @@ tab-simd-intel describes some more common operations. Note we use a `vector` pse
 * Trying to `_mm_load` or `_mm_store` with unaligned addresses
   * Use `loadu` or `storeu` if you must, or try to get your addresses aligned.
   * For `malloc`s, `aligned_alloc` (from C `<stdlib.h>`, C11 or later) gives you an aligned address.
-
-<!-- * For local variables, you can set an attribute. -->
 
 * Forgetting the "tail" case
   * If your data isn't an array whose length is a multiple of your SIMD register size (e.g., 4), you need to handle the last iterations of your dataset one-by-one instead of, e.g., 4 at a time.

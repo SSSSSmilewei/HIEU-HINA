@@ -860,12 +860,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **False.** The correct way is `char array[]`.
-
-
-
-<!--See: [Lecture 4 Slide 20](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32c0b5df322_0_692#slide=id.g32c0b5df322_0_692)-->
 
 </details>
 
@@ -876,12 +871,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **True.** If you want to pass a reference to anything, you should use a pointer.
-
-
-
-<!--See: [Lecture 4 Slide 5](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32af6a99fd0_0_10#slide=id.g32af6a99fd0_0_10)-->
 
 </details>
 
@@ -892,12 +882,7 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 As we like to say, "everything is just bits." A pointer is just a sequence of bits, interpreted as a memory address. An array acts like a pointer to the first element in the allocated memory for that array. However, an array name is not a variable; that is, `&arr` is `arr`, whereas `&ptr` is not `ptr` unless some magic happens (what does that mean?).
-
-
-
-<!--See: [Lecture 4 Slide 5](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32af6a99fd0_0_10#slide=id.g32af6a99fd0_0_10)-->
 
 </details>
 
@@ -908,11 +893,6 @@ As we like to say, "everything is just bits." A pointer is just a sequence of bi
 <details>
 <summary>Official Solution</summary>
 
-
 It will treat that variable's underlying bits as if they were a pointer and attempt to access the data there. C will allow you to do almost anything you want, though if you attempt to access an "illegal" memory address, it will segfault for reasons we will learn later in the course. It's why C is not considered "memory safe": you can shoot yourself in the foot if you're not careful. If you free a variable that either has been freed before or was not malloced/calloced/realloced, bad things happen. The behavior is undefined and terminates execution, resulting in an "invalid free" error.
-
-
-
-<!--See: [Lecture 4 Slide 18](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32a3dfb97c2_1_32#slide=id.g32a3dfb97c2_1_32)-->
 
 </details>

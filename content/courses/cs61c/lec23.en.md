@@ -158,16 +158,6 @@ tab-laundry-compare shows performance measures on our laundry benchmark task:
 
 Note (\*): Throughput is approximate for our tiny 4-customer task. In this case, 4 loads complete in seven 30-minute intervals, or approximately 0.57 loads per 30-minute interval. If we had many customers, though, the pipeline is fully "filled," where exactly 1 customer will finish each 30 minutes. We report this steady-state in the tab-laundry-compare.
 
-<!--
-:::{figure} images/ipc-timeline.png
-:label: fig-ipc-timeline
-:width: 100%
-:alt: "IPC-style timeline showing one completed customer per cycle after initial pipeline fill."
-
-IPC Timeline diagram showing one customer per "cycle" in laundry analogy.
-:::
--->
-
 ### RISC-V Processor: Sequential and Pipelined
 
 Let us translate this laundry analogy back our RISC-V processor.
@@ -501,7 +491,7 @@ $$\frac{\text{instructions}}{\text{program}}$$
 The first component of Equation eq-iron-law is the count of instructions in the **program benchmark**. The program benchmark is determined by the following:
 
 * The task specification. For example, performing image compression is very different from trying to play a game of Go.
-* The algorithm and its runtime, e.g., O(N{sup}`2`) or O(N)[^big-o].
+* The algorithm and its runtime, e.g., O(N<sup>2</sup>) or O(N)[^big-o].
 * The programming language. Higher-level languages provide a compact description of a task but may "blow up" into very many assembly instructions; it might be more efficient to code in assembly, but we have seen that coding in assembly is tedious.
 * The compiler, tightly coupled with the programming language. Some compilers (or compiler options) generate assembly code with a minimal set of instructions, or assembly code with a minimal set of potential control or data hazards.
 * The instruction set architecture (ISA). Most RISC architectures require more assembly-level instructions than CISC-type processors, though this cannot be a "fixed" expectation in isolation.
@@ -588,9 +578,7 @@ Suppose we have two processors, A and B, and we evaluate performance on a task l
 <details>
 <summary>Official Solution</summary>
 
-
 Despite executing more instructions and having a slower clock rate, **Processor B is faster for this task**! Processor B's significantly better CPI helps it overcome other disadvantages.
-
 
 | Measure | Processor A | Processor B |
 | :--- | :--- | :--- |
@@ -607,7 +595,6 @@ $$10^6 \times 2.5 \times 1/(2.5 \times 10^9) = 1 \times 10^{-3} = 1 \text{ms}$$
 Program execution time for Processor B:
 $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0.75 \text{ms}$$
 
-
 </details>
 
 **Official practice (think it through yourself first, then expand the solution to check)**
@@ -620,7 +607,6 @@ A related metric to CPI is IPC, or instructions per cycle. Which of the followin
 
 <details>
 <summary>Official Solution</summary>
-
 
 1. True
 1. True
@@ -658,16 +644,6 @@ We note that superscalar processors, where multiple instructions are executed on
 
 Superscalar processors start multiple instructions per clock cycle.In our [Iron Law of Processor Performance](#sec-iron-law), superscalar processors have average CPI < 1 because IPC > 1 (multiple instructions completed per clock cycle).
 
-<!-- reprint of iron-law -->
-
-
-
-
-<!-- ```{math} :label: superscalar-law
-\frac{\text{time}}{\text{program}} = \frac{\text{instructions}}{\text{program}} * \frac{\text{cycles}}{\text{instructions}} * \frac{\text{time}}{\text{cycles}}
-
-``` -->
-
 ![ARM Cortex-A53 benchmark plot with CPI on the y-axis and a highlighted horizontal reference line at CPI equals one.](https://notes.cs61c.org/content/pipeline/images/arm-a53-benchmark.png)
 
 *ARM A53 Benchmark (horizontal yellow line where $\text{CPI}=1$).*
@@ -698,43 +674,6 @@ $$
 $$
 
 Watch the video for more information!
-
-<!--
-
-### Visuals
-
-:::{figure} images/processor-perf-trends.png
-:label: fig-processor-trends
-:width: 70%
-:alt: "Historical processor performance trend chart spanning decades with an overall growth curve over time."
-
-48 years of processor performance trends.
-:::
-
-:::{figure} images/inv-symbol.png
-:label: fig-inv-symbol
-:width: 35%
-:alt: "Logic symbol for an inverter gate with one input and one inverted output."
-
-Inverter (INV) symbol.
-:::
-
-:::{figure} images/inv-schematic.png
-:label: fig-inv-schematic
-:width: 35%
-:alt: "Transistor-level schematic of an inverter showing complementary pull-up and pull-down devices."
-
-Inverter (INV) schematic.
-:::
-
-:::{figure} images/clock-rate-power-trends.png
-:label: fig-power-trends
-:width: 70%
-:alt: "Clock-rate and power trend chart over time illustrating frequency growth and power limits."
-
-36 years of clock rate and power trends.
-:::
--->
 
 ## Summary
 

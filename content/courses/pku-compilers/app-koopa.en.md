@@ -13,7 +13,7 @@ Symbol names can be used to represent variables, functions, or labels. Symbols a
 
 There is no difference between these two kinds of symbols; we usually use the former to represent variables or functions in the source language, and the latter type to represent temporary values or labels.
 
-?> The purpose of allowing temporary symbols to also include letters and underscores is to make debugging easier for everyone. This way, you do not need to stare at a bunch of numbers to determine which label is the end of the `while` loop.
+> **Note:** The purpose of allowing temporary symbols to also include letters and underscores is to make debugging easier for everyone. This way, you do not need to stare at a bunch of numbers to determine which label is the end of the `while` loop.
 
 ## Types
 
@@ -72,7 +72,7 @@ GlobalSymbolDef ::= "global" SYMBOL "=" GlobalMemoryDeclaration;
 
 Global symbols cannot have the same name as other global symbols, and local symbols (symbols located inside a function) cannot have the same name as other global symbols or local symbols. The above rules apply to both named symbols and temporary symbols.
 
-?> For simplicity, the IR generator may allow users to define symbols with duplicate names; in this case, the generator needs to automatically rename duplicate symbols, for example, changing symbol `%name` to `%name_1`. In this way, users can mark all `while` exits as `%while_exit` without worrying about name conflicts between different exits.
+> **Note:** For simplicity, the IR generator may allow users to define symbols with duplicate names; in this case, the generator needs to automatically rename duplicate symbols, for example, changing symbol `%name` to `%name_1`. In this way, users can mark all `while` exits as `%while_exit` without worrying about name conflicts between different exits.
 <br><br>
 Of course, the above automatic renaming convention is only valid when users use the IR generator to generate IR. If users decide to directly generate textual IR, they need to ensure themselves that the names of all symbols do not conflict.
 

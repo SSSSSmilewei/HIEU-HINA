@@ -828,7 +828,6 @@ uint32_t arr[2] = {0xD3ADB33F, 0x61C0FFEE};
 <details>
 <summary>官方解答</summary>
 
-
 **(a)** 小端系统
 
 |        | +0    | +1    | +2    | +3    |
@@ -846,6 +845,5 @@ uint32_t arr[2] = {0xD3ADB33F, 0x61C0FFEE};
 | `0x1000` | `0xD3` | `0xAD` | `0xB3` | `0x3F` |
 | `0x1004` | `0x61` | `0xC0` | `0xFF` | `0xEE` |
 |        | ...                   |
-
 
 </details>

@@ -35,15 +35,6 @@ Loads and stores participate in the `MEM` phase of [the five step process](#sec-
 * Arithmetic and Logical R-Type or I-Type instructions: The output of the ALU (`alu`), which is now wired both into `addr` and into the new mux.
 * Load instructions: The output of DMEM (`mem`).
 
-<!-- ::::{figure}
-:label: anim-datapath-lw
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-load.pptx
-:width: 100%
-:title: "Slides tracing through the `lw` Datapath."
-:::
-The `lw` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
-
 ### Tracing the Load Datapath
 
 Recall that [load](#sec-load-word) instructions are [I-Type](#sec-rv-load) because they read a register, have an immediate, and write to a register a 32-bit value read from memory. 
@@ -315,8 +306,6 @@ We must also update the Immediate Generator block, `ImmGen`. Immediates in B-Typ
 
 Let's walk through the updated datapath for branch instructions (B-Type):
 
-<!-- <iframe src='https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-branch.pptx' width='100%' height='600px' frameborder='0'> -->
-
 <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTmG8BNrBej6JPZP0ojYqkOD7YGviC9zxdYq340Lr6970db52IUXk4_5-v8tt4Cpw/pubembed?start=false&loop=false" frameborder="0" width="100%" height="600px" title="Slide walkthrough of datapath for branch instructions."></iframe>
 
 1. **Instruction Fetch**: At the beginning of the clock cycle, read PC and fetch the current instruction from IMEM.
@@ -443,15 +432,6 @@ We can reuse many components of our R-, I-, S-, and B-Type datapath. We will nee
 
 ### Tracing the `jal` Datapath
 
-<!-- ::::{figure}
-:label: anim-datapath-jal
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-jal.pptx
-:width: 100%
-:title: "Slides tracing through the `jal` Datapath."
-:::
-The `jal` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 Official Lecture Video (YouTube): "Slides tracing through the `jal` Datapath." <https://docs.google.com/presentation/d/e/2PACX-1vRG-3tt1Kr0wyvIhKtNd4_QUT38Kn7gL8ulf_jXpKi8sUlQJ4Vk9cRW0woMIXuXbQ/pubembed?start=false&loop=false>
 
 *The `jal` datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/1NTWJNNbw4Pk-2SlUlo8JLNw8fOSHKXvQ/edit?usp=sharing).*
@@ -495,15 +475,6 @@ To support `jalr`:
 We do **not need any updates** to our datapath to support `jalr`! Because `jalr` is I-Type, the immediate generator block already supports it. Instead, for `jalr`, we need to set our control signals accordingly.
 
 ### Tracing the `jalr` Datapath
-
-<!-- ::::{figure}
-:label: anim-datapath-jalr
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-jalr.pptx
-:width: 100%
-:title: "Slides tracing through the `jalr` Datapath."
-:::
-The `jalr` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 Official Lecture Video (YouTube): "Slides tracing through the `jalr` Datapath." <https://docs.google.com/presentation/d/e/2PACX-1vTeMjM-GcVH1ueYM4pQwmgUPEBfKJ4xf3PgkGmcv3eYiSOGlLuUZ4ty02YeXq1gqw/pubembed?start=false&loop=false>
 
@@ -565,15 +536,6 @@ There are **two** updates we need to make:
 
 ### Tracing the `lui` Datapath
 
-<!-- ::::{figure}
-:label: anim-datapath-lui
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-lui.pptx
-:width: 100%
-:title: "Slides tracing through the `lui` Datapath."
-:::
-The `lui` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 Official Lecture Video (YouTube): "Slides tracing through the `lui` Datapath." <https://docs.google.com/presentation/d/e/2PACX-1vQaJ2vmNAHWYtsHOqepOlL_mOnOM3HPvfvhTAO_CLlNLoEo17GiOuslYVycWHUb_w/pubembed?start=false&loop=false>
 
 *The `lui` datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/11CKXsYN9z-0RRWkwVz-Ae6ZvZIcirluV/edit?usp=sharing).*
@@ -608,15 +570,6 @@ The `lui` datapath. Use the menu bar to trace through the animation or download 
 >
 
 ### Tracing the `auipc` Datapath
-
-<!-- ::::{figure}
-:label: anim-datapath-auipc
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-auipc.pptx
-:width: 100%
-:title: "Slides tracing through the `auipc` Datapath."
-:::
-The `auipc` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 Official Lecture Video (YouTube): "Slides tracing through the `auipc` Datapath." <https://docs.google.com/presentation/d/e/2PACX-1vQTNKmHKQSo2p_zRGfFjMYdnQ5QoIcEeFI57fdjlvmkOQJKbXAZ42_Y6x5iT8TNGw/pubembed?start=false&loop=false>
 

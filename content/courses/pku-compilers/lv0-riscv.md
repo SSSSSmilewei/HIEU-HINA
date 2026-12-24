@@ -2,7 +2,7 @@
 
 # Lv0.3. RISC-V 简介
 
-?> 本节将带你大致认识 RISC-V 指令系统, 后续章节中将结合实践内容, 详细介绍 RISC-V 指令系统中对应部分的特性.
+> **提示：**本节将带你大致认识 RISC-V 指令系统, 后续章节中将结合实践内容, 详细介绍 RISC-V 指令系统中对应部分的特性.
 <br><br>
 关于 RISC-V 的更多介绍, 请参考 [RISC-V 官网](https://riscv.org/). 关于 RISC-V 中指令的相关定义, 请参考 [RISC-V 指令速查](https://pku-minic.github.io/online-doc/#/misc-app-ref/riscv-insts).
 

@@ -651,20 +651,6 @@ Recall that store instructions write to memory with only specified bytes. We do 
 > * Store/load **half word** (16-bits): `sh` and `lh` both have a `funct3` field of `001`.
 > * Store/load **word** (32-bits): `sw` and `lw` both have a `funct3` field of `010`
 
-<!--
-
-#### TODO: put this somewhere
-
-:::{warning} Why do we use 17 bits to specify the operation?
-
-Remember there are only 10 R-Type, 17 I/I*-Type, and 3 S-Type instructions! Across the entire base RV32I instruction set, there are certainly fewer instructions than the $2^32$ possible representable things in a 32-bit word, so some redundancy is unavoidable.
-
-More importantly, we will see that to simplify architecture design, different instruction formats **reuse the same bit positions for the same fields wherever possible**. The register fields `rs1`, `rs2`, and `rd` are therefore prioritized, and fields like `funct3` and `funct7` occupy the remaining bits.
-
-:::
-
--->
-
 ## Summary
 
 ### And in Conclusion$\dots$

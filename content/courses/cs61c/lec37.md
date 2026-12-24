@@ -22,9 +22,9 @@
 >
 > 我们用虚拟内存的术语更新下面的[cache 设计问题](#sec-cache-design-policy)。
 >
-> 1. **放置策略**：一个 {del}`block` _页_ 可以放置在 {del}`the cache` _内存_ 中的哪里？哪个 {del}`cache entry` _物理页号_ 可以与此 {del}`block` _页_ 关联？
-> 1. **标识**：如果一个 {del}`block` _页_ 位于 {del}`the cache` _内存_ 中，如何找到它？{del}`Identification is closely tied with placement policy.`
-> 1. **替换策略**：哪个 {del}`block` _页_ 应在 {del}`miss` _缺页_ 时被替换？
+> 1. **放置策略**：一个 <del>block</del> _页_ 可以放置在 <del>the cache</del> _内存_ 中的哪里？哪个 <del>cache entry</del> _物理页号_ 可以与此 <del>block</del> _页_ 关联？
+> 1. **标识**：如果一个 <del>block</del> _页_ 位于 <del>the cache</del> _内存_ 中，如何找到它？<del>Identification is closely tied with placement policy.</del>
+> 1. **替换策略**：哪个 <del>block</del> _页_ 应在 <del>miss</del> _缺页_ 时被替换？
 > 1. **写策略**：写操作时会发生什么？
 
 > **注意**：最小化缺页
@@ -62,7 +62,7 @@
 
 > **注**：写策略
 >
-> 虚拟内存系统的写策略始终是**写回**。此时我们可能听起来像一张破{del}`disk`唱片，但为了保险起见再说一次：磁盘访问是_昂贵的_。直写策略每次写都访问磁盘，是不可行的。
+> 虚拟内存系统的写策略始终是**写回**。此时我们可能听起来像一张破<del>disk</del>唱片，但为了保险起见再说一次：磁盘访问是_昂贵的_。直写策略每次写都访问磁盘，是不可行的。
 >
 
 ### 页表细节
@@ -78,7 +78,7 @@
 >
 > 在本课程中，一个进程的页表中的表项数量等于该进程的虚拟页总数。[^hierarchical-pt]
 >
-> [^hierarchical-pt]：在本课程中，我们假设采用单级页表层次结构。在实践中，多级（层次化）页表用于减小页表的大小。更多内容请阅读[额外章节](#sec-hierarchical-page-table)。
+> [^hierarchical-pt]: 在本课程中，我们假设采用单级页表层次结构。在实践中，多级（层次化）页表用于减小页表的大小。更多内容请阅读[额外章节](#sec-hierarchical-page-table)。
 
 考虑 fig-page-table 中的页表布局。页表实际上是一个“巨大的数组”，其中**每个虚拟页号对应一个表项**。**有效**表项表示该页在内存中，并且每个有效表项都有一个物理页号，可在访问内存时用于构造物理地址。每个表项还有状态位，我们将在下面讨论。
 

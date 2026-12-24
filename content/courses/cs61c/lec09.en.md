@@ -162,8 +162,6 @@ Let's go back to Jim Gray’s storage latency analogy[^great-ideas] in fig-3-loc
 
 [^great-ideas]: At some point, we will go back and write in Great Ideas (our introductory lecture). 
 
-<!-- TODO -->
-
 We only have a small number of registers–they are extremely fast and share precious real estate with the processor core, making them extremely expensive.  Designing an ISA (and an associated architecture) therefore involves a careful (?) tango (?) of performing operations on data in registers where possible, and spacing out limited but hefty trips to memory and disk. We revisit this careful tango in a [later section](#sec-memory-hierarchy-revisited).
 
 ## RISC-V ISA
@@ -712,9 +710,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 True. See tab-hll-vs-assembly.
-
 
 </details>
 
@@ -724,7 +720,6 @@ True. See tab-hll-vs-assembly.
 
 <details>
 <summary>Solution (official)</summary>
-
 
 False. We have seen [a few examples](#sec-arithmetic-examples) on how to break up longer equations to smaller ones already.
 
@@ -736,7 +731,6 @@ False. We have seen [a few examples](#sec-arithmetic-examples) on how to break u
 
 <details>
 <summary>Solution (official)</summary>
-
 
 False. Don’t forget that `int`s are `4` bytes wide on RV32I, so instruction would be `addi x9, x9, 4`.
 

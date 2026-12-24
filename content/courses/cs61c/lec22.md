@@ -196,15 +196,6 @@ $$
 
 首先，让我们考虑我们钟爱的 `add` 指令中的延迟。回顾 anim-datapath-add-full 中的 `add` 数据通路。
 
-<!-- ::::{figure}
-:label: anim-datapath-add-full
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-add-full.pptx
-:width: 100%
-:title: "Slides tracing through the `add` Datapath (Full)."
-:::
-The `add` datapath, updated from an [earlier section](#sec-datapath-r-type)'s simple `add`-only datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 官方讲座视频（YouTube）：《追踪 `add` 数据通路的幻灯片（完整版）》<https://docs.google.com/presentation/d/e/2PACX-1vTNTZZVVOA6hREQLorL6y7AEwzfidYgLpsBBc9YEAda0Dxih_yFBL3ykPOPSysa7w/pubembed?start=false&loop=false>
 
 *`add` 数据通路，由[较早一节](#sec-datapath-r-type)中仅含 `add` 的简单数据通路更新而来。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/10ORU8oWu4rSY7J6uSWl_6OxrJLVLt9EQ/edit?usp=sharing)。*
@@ -297,15 +288,6 @@ $$
 >
 > 关键路径使用经过 ALU 的较长循环。
 
-<!-- ::::{figure}
-:label: anim-datapath-beq-full
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-beq-full.pptx
-:width: 100%
-:title: "Slides tracing through the `beq` Datapath (Full)."
-:::
-The `beq` datapath, updated from an [earlier section](#sec-datapath-b-type)'s simpler datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 官方讲座视频（YouTube）：《逐步讲解 `beq` 数据通路的幻灯片（完整版）。》<https://docs.google.com/presentation/d/e/2PACX-1vRFDNojlD-1rvzMR9dQTJ8JZ2CllIZwaS6yYCdE1CumfoKjRXqeOekErcrTywda-w/pubembed?start=false&loop=false>
 
 *`beq` 数据通路，更新自[前面的小节](#sec-datapath-b-type)中更简单的数据通路。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1iI-seGm2A7lSpHoGKM81b67utfyINT1H/edit?usp=sharing)。*
@@ -315,16 +297,6 @@ The `beq` datapath, updated from an [earlier section](#sec-datapath-b-type)'s si
 > **E**。其他。
 >
 > 我们将这个推导留给你。注意，你可能需要为控制逻辑设置新的占位延迟……！
-
-<!-- ::::{figure}
-:label: anim-datapath-lw-full
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-lw-full.pptx
-:width: 100%
-:alt: "Full lw datapath trace slide including IMEM fetch, ALU address generation, DMEM read, and writeback mux path to RegFile."
-:title: "Slides tracing through the `lw` Datapath (Full)."
-:::
-The `lw` datapath, updated from an [earlier section](#sec-datapath-load-store)'s simpler datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《逐步讲解 `lw` 数据通路的幻灯片（完整版）。》<https://docs.google.com/presentation/d/e/2PACX-1vQqpuC67HJ6YsCXhnQ5YA1zqtUPBy-KRSnwjJzHgYdry8wwPkA6fm5pvToseVpxhQ/pubembed?start=false&loop=false>
 

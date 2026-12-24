@@ -116,4 +116,4 @@
 * [Searchcode](https://searchcode.com) 搜索开源代码，速度比较快
 * [一行代码](https://www.alinecode.com) 国产的，有些国产工具很好用
 
-[^ 1]: [搜索引擎工作原理简介 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/301641935)
+[^1]: [搜索引擎工作原理简介 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/301641935)

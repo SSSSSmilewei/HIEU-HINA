@@ -73,13 +73,6 @@ The key part of this analogy is your **desk**, which is located inside the libra
 
 >
 
-<!-- :::{figure} images/principle-of-locality-memory-hierarchy-pyramid.png
-:label: fig-principle-of-locality-memory-hierarchy-pyramid-2
-:width: 50%
-:alt: "Pyramid-style memory hierarchy diagram from smallest fastest level near the CPU to largest slowest storage, illustrating temporal and spatial locality across registers, caches, DRAM, and disk."
-The memory hierarchy.
-::: -->
-
 > **Warning:** Review the memory hierarchy
 >
 > Review our current assumptions about [memory](#sec-memory-hierarchy-early): assume there is a processor, registers, and memory.
@@ -210,7 +203,6 @@ In the demo above, what is the L2 cache size in bytes?
 <details>
 <summary>Official Solution</summary>
 
-
 **D**.
 
 $$
@@ -311,7 +303,6 @@ What is the average memory access time (AMAT) in cycles?
 <details>
 <summary>Official Solution</summary>
 
-
 Using formula eq-amat:
 
 $$
@@ -324,12 +315,9 @@ $$
 
 When a miss penalty is incurred, we _still incur the round-trip hit time_. fig-amat-l1-only-tree illustrates these two cases.
 
-
 ![Probability tree for L1-cache-only, including the AMAT calculation and cycle costs for both hit and miss branches.](https://notes.cs61c.org/content/caches-intro/images/amat-l1-only-tree.png)
 
 *Single-level cache performance analysis. In 95% of cases, we incur a 1-cycle delay for accessing the L1 cache. In 5% of cases, we incur a 201-cycle delay (for accessing the L1 cache and accessing memory).*
-
-
 
 </details>
 
@@ -354,7 +342,6 @@ What is the average memory access time (AMAT) in cycles?
 <details>
 <summary>Official solution</summary>
 
-
 Based on [AMAT assumptions](#sec-amat), the L2 cache miss rate is the fraction of L1 cache misses that _also_ miss in the L2 cache.
 
 We can apply formula eq-amat recursively:
@@ -371,11 +358,9 @@ $$
 
 Now, the L1 miss penalty includes both L2 hits and L2 misses, as shown in fig-amat-l1-l2-tree.
 
-
 ![Two-level AMAT probability tree, first branching on L1 hit-miss with a 95% hit rate, then branching on L2 hit-miss with an 85% hit rate. The tree also calculates the latency incurred by accessing the caches.](https://notes.cs61c.org/content/caches-intro/images/amat-l1-l2-tree.png)
 
 *Two-level cache performance analysis. In 95% of cases, we incur a latency of 1 cycle for accessing the L1 cache. In 5% of cases, we miss in the L1 cache. In this L1 miss case, in 85% of cases we incur a latency of 6 cycles (for accessing the L1 and L2 caches). In 15% of cases we incur a latency of 206 cycles (for accessing the L1 cache, L2 cache, and memory).*
-
 
 </details>
 
@@ -396,19 +381,6 @@ In this section, we saw a method to optimize cache performance by introducing **
 
 In this chapter, we will introduce the key principles of cache design. Then, keeping these design principles in mind, we revisit the basic optimization techniques used to improve cache performance.
 
-<!--
-
-To optimize cache performance:
-
-1. Introduce multilevel caches to reduce miss penalty. We just saw this.
-1. Get a larger cache. This is limited by cost and physical technology capabilities. Furthermore, bigger caches are slower. We would love for higher caches (like L1 cache) to have a hit time of less than the cycle time.
-1. Place lines of the cache in a way that maximizes temporal and spatial locality as needed for the average program.
-    1. Larger cache line size to reduce miss rate, but can increase the miss penalty.
-    1. Higher associativity to reduce miss rate, but can increase hit time.¡ 
-
-The last group of techniques is the core of **cache design** and placement policies. Up next!
--->
-
 ## Summary
 
 ### Conclusion$\dots$
@@ -418,13 +390,6 @@ The last group of techniques is the core of **cache design** and placement polic
 Recall that AMAT stands for Average Memory Access Time. This is one way to measure the performance of a cache system. The formula for AMAT is:
 
 $\text{AMAT} = (\text{Hit Time}) + (\text{Miss Rate}) * (\text{Miss Penalty})$
-
-<!--
-In a multi-level memory hierarchies (e.g. multi-level caches), we can separate miss rates into two types that we consider for each level.
-
-* **Global**: Calculated as the number of accesses that missed at that level divided by the total number of accesses **to the memory system**.
-* **Local**: Calculated as the number of accesses that missed at that level divided by the total number of accesses **to that memory level**.
--->
 
 ### Textbook Reading
 

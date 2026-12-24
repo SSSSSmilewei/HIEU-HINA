@@ -24,7 +24,7 @@ For example, in this chapter, you can check whether the name of the function you
 
 ## Koopa IR Basics
 
-?> We recommend that you read the [Lv0.2. Koopa IR Introduction](https://pku-minic.github.io/online-doc/#/lv0-env-config/koopa) section before completing the content of this section.
+> **Note:** We recommend that you read the [Lv0.2. Koopa IR Introduction](https://pku-minic.github.io/online-doc/#/lv0-env-config/koopa) section before completing the content of this section.
 
 In Koopa IR, the largest unit is `Program`, which represents a Koopa IR program. `Program` consists of several global variables (`Value`) and functions (`Function`). `Function` in turn consists of several basic blocks (`BasicBlock`); a basic block contains a series of instructions, and instructions are also `Value`. Therefore, the structure of a Koopa IR program is as follows:
 
@@ -117,8 +117,8 @@ So, considering the above, you have the following approaches to generating IR:
 * Define data structures representing Koopa IR (such as instructions/basic blocks/functions, etc.) just as you define an AST, then traverse the AST to output this structure, and then traverse this structure to output a string.
 * For those using C/C++, based on the previous item, you can consider converting this structure into a raw program, and then use the relevant interfaces in `libkoopa` to convert the raw program into Koopa IR programs in other forms.
 
-!> Regarding the last approach, you can refer to the [header file](https://github.com/pku-minic/koopa/blob/master/libkoopa/include/koopa.h) of `libkoopa`, which defines the relevant structures of raw program, as well as the relevant interfaces exposed by the Koopa IR framework to C/C++. For students familiar with C/C++, this content should not be difficult to understand.
+> **Warning:** Regarding the last approach, you can refer to the [header file](https://github.com/pku-minic/koopa/blob/master/libkoopa/include/koopa.h) of `libkoopa`, which defines the relevant structures of raw program, as well as the relevant interfaces exposed by the Koopa IR framework to C/C++. For students familiar with C/C++, this content should not be difficult to understand.
 <br><br>
 Because the documentation author MaxXing has been continuously producing content single-handedly, the content about the infrastructure provided by `libkoopa` and how to use this infrastructure to generate in-memory Koopa IR programs has not yet been completed. I hope he has time to write it.
 
-?> If you develop your compiler in C/C++ based on the Make/CMake template, then your compiler will be automatically linked with the `libkoopa` library in the lab environment, and you do not need to make any modifications.
+> **Note:** If you develop your compiler in C/C++ based on the Make/CMake template, then your compiler will be automatically linked with the `libkoopa` library in the lab environment, and you do not need to make any modifications.

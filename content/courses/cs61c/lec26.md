@@ -73,13 +73,6 @@
 
 >
 
-<!-- :::{figure} images/principle-of-locality-memory-hierarchy-pyramid.png
-:label: fig-principle-of-locality-memory-hierarchy-pyramid-2
-:width: 50%
-:alt: "Pyramid-style memory hierarchy diagram from smallest fastest level near the CPU to largest slowest storage, illustrating temporal and spatial locality across registers, caches, DRAM, and disk."
-The memory hierarchy.
-::: -->
-
 > **注意**：复习内存层次结构
 >
 > 复习我们当前对 [内存](#sec-memory-hierarchy-early) 的假设：假设有处理器、寄存器和内存。
@@ -210,7 +203,6 @@ hw.l2cachesize: 4194304
 <details>
 <summary>官方解答</summary>
 
-
 **D**.
 
 $$
@@ -311,7 +303,6 @@ $$
 <details>
 <summary>官方解答</summary>
 
-
 使用公式 eq-amat：
 
 $$
@@ -324,12 +315,9 @@ $$
 
 当产生缺失代价时，我们_仍然会产生往返命中时间_。fig-amat-l1-only-tree 说明了这两种情况。
 
-
 ![仅含 L1 缓存的概率树，包含命中和缺失两个分支的 AMAT 计算及其周期代价。](https://notes.cs61c.org/content/caches-intro/images/amat-l1-only-tree.png)
 
 *单层缓存性能分析。95% 的情况下，我们为访问 L1 缓存产生 1 cycle 延迟。5% 的情况下，我们产生 201 cycles 延迟（用于访问 L1 缓存和访问内存）。*
-
-
 
 </details>
 
@@ -354,7 +342,6 @@ $$
 <details>
 <summary>官方解答</summary>
 
-
 基于 [AMAT 假设](#sec-amat)，L2 缓存的缺失率是 L1 缓存缺失中_也_在 L2 缓存中缺失的比例。
 
 我们可以递归地使用公式 eq-amat：
@@ -371,11 +358,9 @@ $$
 
 现在，L1 缺失代价包括 L2 命中和 L2 缺失两种情况，如 fig-amat-l1-l2-tree 所示。
 
-
 ![两级 AMAT 概率树，先按 L1 命中-缺失以 95% 命中率分支，再按 L2 命中-缺失以 85% 命中率分支。该树还计算访问缓存产生的延迟时间。](https://notes.cs61c.org/content/caches-intro/images/amat-l1-l2-tree.png)
 
 *两层缓存性能分析。95% 的情况下，我们为访问 L1 缓存产生 1 cycle 延迟。5% 的情况下，我们缺失 L1 缓存。在此 L1 缺失情形中，85% 的情况下我们产生 6 cycles 延迟（用于访问 L1 和 L2 缓存）。15% 的情况下我们产生 206 cycles 延迟（用于访问 L1 缓存、L2 缓存和内存）。*
-
 
 </details>
 
@@ -396,19 +381,6 @@ L1 和 L2 缓存设计的速度是仅 L1 缓存设计的 **4 倍**！
 
 在本章中，我们将介绍缓存设计的关键原则。然后，在牢记这些设计原则的情况下，我们重新审视用于提高缓存性能的基本优化技术。
 
-<!--
-
-To optimize cache performance:
-
-1. Introduce multilevel caches to reduce miss penalty. We just saw this.
-1. Get a larger cache. This is limited by cost and physical technology capabilities. Furthermore, bigger caches are slower. We would love for higher caches (like L1 cache) to have a hit time of less than the cycle time.
-1. Place lines of the cache in a way that maximizes temporal and spatial locality as needed for the average program.
-    1. Larger cache line size to reduce miss rate, but can increase the miss penalty.
-    1. Higher associativity to reduce miss rate, but can increase hit time.¡ 
-
-The last group of techniques is the core of **cache design** and placement policies. Up next!
--->
-
 ## 总结
 
 ### 结论$\dots$
@@ -418,13 +390,6 @@ The last group of techniques is the core of **cache design** and placement polic
 回想一下，AMAT 代表平均内存访问时间。这是衡量缓存系统性能的一种方式。AMAT 的公式是：
 
 $\text{AMAT} = (\text{Hit Time}) + (\text{Miss Rate}) * (\text{Miss Penalty})$
-
-<!--
-In a multi-level memory hierarchies (e.g. multi-level caches), we can separate miss rates into two types that we consider for each level.
-
-* **Global**: Calculated as the number of accesses that missed at that level divided by the total number of accesses **to the memory system**.
-* **Local**: Calculated as the number of accesses that missed at that level divided by the total number of accesses **to that memory level**.
--->
 
 ### 教材阅读
 

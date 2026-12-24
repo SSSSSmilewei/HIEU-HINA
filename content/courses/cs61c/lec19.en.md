@@ -27,8 +27,6 @@ A data **multiplexor**, commonly called a **mux** or a **selector**, is a circui
 
 *An n-bit wide, 2-to-1 MUX.*
 
-<!-- end grid -->
-
 Both of these muxes have two **data** inputs and one output. Additionally, each mux has a special **control signal** labeled s, for **select**. The s signal is also input, but it is used to control which of the two input values is directed to the output.
 
 fig-mux-2 shows a **1-bit wide**, **2-to-1** mux circuit:
@@ -103,8 +101,6 @@ Expand the dropdown items below to show the gate circuit and derive the above ex
 ![Gate-level 1-bit 2-to-1 mux implementing c equals (not s and a) OR (s and b).](https://notes.cs61c.org/content/sds-blocks/images/mux-2-circuit.png)
 
 *Gate diagram for a 1-bit wide, 2-to-1 mux.*
-
-<!-- ::::: -->
 
 > **Note:** Show Truth Table
 >
@@ -227,7 +223,7 @@ pieces individually, then wire them together to create the entire wide adder.
 >
 > **Long-hand addition** gives us a good guide on how to break up the adder into pieces.
 
-Consider adding two 4-bit numbers `A`= a{sub}`3`a{sub}`2`a{sub}`1`a{sub}`0` and `B`= b{sub}`3`b{sub}`2`b{sub}`1`b{sub}`0`:
+Consider adding two 4-bit numbers `A`= a<sub>3</sub>a<sub>2</sub>a<sub>1</sub>a<sub>0</sub> and `B`= b<sub>3</sub>b<sub>2</sub>b<sub>1</sub>b<sub>0</sub>:
 
 $$
 \begin{array}{c c c c c}
@@ -255,16 +251,16 @@ $$
 >
 > When we add by hand:
 >
-> * Begin by adding together the two least significant bits of A and B, a{sub}`0` and b{sub}`0`, respectively (call this the zero-th spot). From that addition, we generate a **result bit**, y{sub}`0`, and possibly a **carry out** bit c{sub}`1`.
-> * Then we move over to the next more significant column (the first spot), adding the **carry in** bit c{sub}`1` from the previous stage along with the next two bits of `A` and `B`, a{sub}`1` and b{sub}`1`, respectively.
+> * Begin by adding together the two least significant bits of A and B, a<sub>0</sub> and b<sub>0</sub>, respectively (call this the zero-th spot). From that addition, we generate a **result bit**, y<sub>0</sub>, and possibly a **carry out** bit c<sub>1</sub>.
+> * Then we move over to the next more significant column (the first spot), adding the **carry in** bit c<sub>1</sub> from the previous stage along with the next two bits of `A` and `B`, a<sub>1</sub> and b<sub>1</sub>, respectively.
 > * We then continue the process by moving left one column at a time until we have finished all n columns. In Equation eq-add-4, n is 4.
 
 ### 1-bit Adder
 
-Addition in the i{sup}`th` spot produces two outputs:
+Addition in the i<sup>th</sup> spot produces two outputs:
 
-* **Result bit**, i.e., y{sub}`i`
-* **Carry bit** (e.g., c{sub}`i+1` which feeds into the addition in the (i+1){sup}`th` spot addition. We name a carry bit according to the stage to which it is an input.
+* **Result bit**, i.e., y<sub>i</sub>
+* **Carry bit** (e.g., c<sub>i+1</sub> which feeds into the addition in the (i+1)<sup>th</sup> spot addition. We name a carry bit according to the stage to which it is an input.
 
 #### Zero-th spot
 
@@ -292,8 +288,6 @@ $$
     \texttt{c}_{\texttt{1}} &= \texttt{a}_{\texttt{0}} \texttt{ \& } \texttt{b}_{\texttt{0}}
 \end{aligned}
 $$
-
-<!-- end grid -->
 
 #### First spot
 
@@ -327,8 +321,6 @@ $$
 \end{aligned}
 $$
 
-<!-- end grid -->
-
 > **Tip:** Why does the truth table have 8 rows?
 >
 > The truth table now has
@@ -346,11 +338,11 @@ $$
 
 #### General case
 
-Let us finally consider the logic for the i{sup}`th` spot, where $i = 0, ..., n-1$ for an $n$-bit wide addition. We will encapsulate the operations of one stage, or column, of the add operation into a small block, shown in fig-adder-1-i:
+Let us finally consider the logic for the i<sup>th</sup> spot, where $i = 0, ..., n-1$ for an $n$-bit wide addition. We will encapsulate the operations of one stage, or column, of the add operation into a small block, shown in fig-adder-1-i:
 
 ![Generic depiction of the i-th full-adder block with inputs ai, bi, and carry bit ci, as well as outputs yi and c_i+1. This shows an intermediate single-bit adder step in a n-bit by n-bit summation.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i.png)
 
-*1-bit adder in i{sup}`th` spot, _with_ carry-in bit.*
+*1-bit adder in i<sup>th</sup> spot, _with_ carry-in bit.*
 
 You can think of this block as a **1-bit adder**. It’s official name is a full-adder cell, but most people confuse this with an n-bit adder, which it certainly is not.
 
@@ -382,13 +374,13 @@ The next step in the design of our adder circuit is to wire together a collectio
 
 ![Ripple-carry n-bit adder made by cascading 1-bit adders from bit 0 to bit n-1, with an initial carry-in bit c0 tied low.](https://notes.cs61c.org/content/sds-blocks/images/cascade-add.png)
 
-*(Incomplete) Cascading n-bit adder. The carry-in bit c{sub}`0` is set to GND, but the carry-out bit c{sub}`n` is currently unused.*
+*(Incomplete) Cascading n-bit adder. The carry-in bit c<sub>0</sub> is set to GND, but the carry-out bit c<sub>n</sub> is currently unused.*
 
 Inputs are applied at the top and _after some delay_, associated with the delay through the logic gates for the blocks, and the delay of the carry from stage to stage, the final result appears at the bottom.
 
-**What to do with carry-in bit c{sub}`0`?** For the adder to produce the correct result, convince yourself that c{sub}`0` must be connected to a source of logic 0 (GND in the circuit). But we will find something more interesting to do for c{sub}`0` when we discuss the [subtractor](#sec-subtractor) below.
+**What to do with carry-in bit c<sub>0</sub>?** For the adder to produce the correct result, convince yourself that c<sub>0</sub> must be connected to a source of logic 0 (GND in the circuit). But we will find something more interesting to do for c<sub>0</sub> when we discuss the [subtractor](#sec-subtractor) below.
 
-**What to do with carry-out bit c{sub}`n`?** The carry-out from the most significant stage, c{sub}`n`, can be used as the (n+1){sup}`th` bit of the result (remember, adding two n-bit numbers could result in a (n+1)-bit result). However, in most uses for an adder, we must generate an n bit result. For instance, RV32I registers can only store 32 bits, so the result of the add instruction must be a 32-bit number. In this case, we must signal **overflow**, which we discuss next.
+**What to do with carry-out bit c<sub>n</sub>?** The carry-out from the most significant stage, c<sub>n</sub>, can be used as the (n+1)<sup>th</sup> bit of the result (remember, adding two n-bit numbers could result in a (n+1)-bit result). However, in most uses for an adder, we must generate an n bit result. For instance, RV32I registers can only store 32 bits, so the result of the add instruction must be a 32-bit number. In this case, we must signal **overflow**, which we discuss next.
 
 #### Overflow
 
@@ -454,14 +446,14 @@ This last observation gives us a very clean way to augment our adder circuit to 
 1. Add 1 to the result.
 1. Invert the bits of `B`.
 
-> **Tip:** Wire SUB to c{sub}`0`
+> **Tip:** Wire SUB to c<sub>0</sub>
 >
-> We don’t really need a second adder to perform the +1, because we have the unused input c{sub}`0` (the carry in bit for the zero-th spot).
+> We don’t really need a second adder to perform the +1, because we have the unused input c<sub>0</sub> (the carry in bit for the zero-th spot).
 >
->   * When SUB=0, connect c{sub}`0` to 0.
->   * When SUB=1, connect c{sub}`0` to 1 to add an extra 1 in with the least significant column, achieving the extra +1. 
+>   * When SUB=0, connect c<sub>0</sub> to 0.
+>   * When SUB=1, connect c<sub>0</sub> to 1 to add an extra 1 in with the least significant column, achieving the extra +1. 
 >
-> In other words, wire SUB to c{sub}`0`.
+> In other words, wire SUB to c<sub>0</sub>.
 >
 
 > **Tip:** XOR SUB with the bits of B
@@ -580,15 +572,13 @@ The logical operations as defined by the RISC-V ISA are bitwise operations.
 ### And in Conclusion$\dots$
 
 * Use muxes to select among input
-  * S input bits selects 2{sup}`S` inputs
+  * S input bits selects 2<sup>S</sup> inputs
   * Each input can be n-bits wide, indep of S
   * Can implement muxes hierarchically
 * ALU can be implemented using a mux
   * Coupled with basic block elements
 * N-bit adder-subtractor done using N 1-bit adders with XOR gates on input
   * XOR serves as conditional inverter
-
-<!-- ## Textbook Readings -->
 
 ### Additional References
 
