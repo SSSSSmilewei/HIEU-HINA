@@ -1,0 +1,1953 @@
+{
+ "format": "hiana-course@1",
+ "slug": "d2l",
+ "title": "动手学深度学习（PyTorch 版）",
+ "titleEn": "Dive into Deep Learning",
+ "category": "深度学习",
+ "provider": "开源社区",
+ "instructors": [
+  "阿斯顿·张",
+  "扎卡里·立顿",
+  "李沐",
+  "亚历山大·斯莫拉"
+ ],
+ "language": "Python（PyTorch）",
+ "prerequisites": "会写 Python 的函数和类；大一微积分（导数、链式法则）、线性代数（矩阵乘法）、概率（条件概率、期望）",
+ "difficulty": 3,
+ "hours": "约 120 小时",
+ "summary": "开源的中文深度学习教材：公式、图和可运行的 PyTorch 代码放在一起，从线性回归讲到注意力机制与 Transformer，再到计算机视觉和自然语言处理。",
+ "tags": [
+  "深度学习",
+  "PyTorch",
+  "中文原著"
+ ],
+ "license": "正文、插图与代码 © d2l-ai 作者与贡献者，仓库 LICENSE 为 Apache-2.0，config.ini 另注明 CC BY-SA 4.0（正文）与 MIT-0（代码）；本站改动为排版转换、只保留 PyTorch；学习指南与练手题 海纳协会自编，以 CC BY-SA 4.0 共享",
+ "intro": {
+  "community": "《动手学深度学习》是阿斯顿·张、扎卡里·立顿、李沐、亚历山大·斯莫拉写的开源教材。它的写法是把**数学、图和能运行的代码**放在同一页：每个模型先讲为什么，再从零实现一遍，然后用 PyTorch 的现成接口写一遍。\n\n**适合谁**\n\n- 学过 Python，也学过（或正在学）微积分、线性代数和概率的本科生；\n- 听过神经网络、想真正把它写出来的人。\n\n**要知道的限制**：站内只能阅读和做练手题，书里的 PyTorch 代码要在自己电脑或 Colab 上运行，安装方法见学习指南。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "d2l-ai/d2l-zh",
+   "url": "https://github.com/d2l-ai/d2l-zh"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "在线阅读（官方网站）",
+   "url": "https://zh.d2l.ai"
+  },
+  {
+   "kind": "repo",
+   "label": "源码仓库 d2l-ai/d2l-zh",
+   "url": "https://github.com/d2l-ai/d2l-zh"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "preface",
+   "title": "前言",
+   "items": [
+    {
+     "id": "preface",
+     "kind": "reading",
+     "title": "前言",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "preface",
+       "title": "前言"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "introduction",
+   "title": "第 1 章：引言",
+   "items": [
+    {
+     "id": "introduction",
+     "kind": "lecture",
+     "title": "引言（一）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "introduction",
+       "title": "引言（一）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "introduction-2",
+     "kind": "lecture",
+     "title": "引言（二）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "introduction-2",
+       "title": "引言（二）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "preliminaries",
+   "title": "第 2 章：预备知识",
+   "items": [
+    {
+     "id": "ndarray",
+     "kind": "lecture",
+     "title": "数据操作",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ndarray",
+       "title": "数据操作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "pandas",
+     "kind": "lecture",
+     "title": "数据预处理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "pandas",
+       "title": "数据预处理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "linear-algebra",
+     "kind": "lecture",
+     "title": "线性代数",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "linear-algebra",
+       "title": "线性代数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "calculus",
+     "kind": "lecture",
+     "title": "微积分",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "calculus",
+       "title": "微积分"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "autograd",
+     "kind": "lecture",
+     "title": "自动微分",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "autograd",
+       "title": "自动微分"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "probability",
+     "kind": "lecture",
+     "title": "概率",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "probability",
+       "title": "概率"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "lookup-api",
+     "kind": "reading",
+     "title": "查阅文档",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "lookup-api",
+       "title": "查阅文档"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "linear-networks",
+   "title": "第 3 章：线性神经网络",
+   "items": [
+    {
+     "id": "linear-regression",
+     "kind": "lecture",
+     "title": "线性回归",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "linear-regression",
+       "title": "线性回归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "linear-regression-scratch",
+     "kind": "lecture",
+     "title": "线性回归的从零开始实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "linear-regression-scratch",
+       "title": "线性回归的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "linear-regression-concise",
+     "kind": "lecture",
+     "title": "线性回归的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "linear-regression-concise",
+       "title": "线性回归的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "softmax-regression",
+     "kind": "lecture",
+     "title": "softmax 回归",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "softmax-regression",
+       "title": "softmax 回归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "image-classification-dataset",
+     "kind": "lecture",
+     "title": "图像分类数据集",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "image-classification-dataset",
+       "title": "图像分类数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "softmax-regression-scratch",
+     "kind": "lecture",
+     "title": "softmax 回归的从零开始实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "softmax-regression-scratch",
+       "title": "softmax 回归的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "softmax-regression-concise",
+     "kind": "lecture",
+     "title": "softmax 回归的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "softmax-regression-concise",
+       "title": "softmax 回归的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "mlp",
+   "title": "第 4 章：多层感知机",
+   "items": [
+    {
+     "id": "mlp",
+     "kind": "lecture",
+     "title": "多层感知机",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "mlp",
+       "title": "多层感知机"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "mlp-scratch",
+     "kind": "lecture",
+     "title": "多层感知机的从零开始实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "mlp-scratch",
+       "title": "多层感知机的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "mlp-concise",
+     "kind": "lecture",
+     "title": "多层感知机的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "mlp-concise",
+       "title": "多层感知机的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "underfit-overfit",
+     "kind": "lecture",
+     "title": "模型选择、欠拟合和过拟合",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "underfit-overfit",
+       "title": "模型选择、欠拟合和过拟合"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "weight-decay",
+     "kind": "lecture",
+     "title": "权重衰减",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "weight-decay",
+       "title": "权重衰减"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "dropout",
+     "kind": "lecture",
+     "title": "暂退法（Dropout）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "dropout",
+       "title": "暂退法（Dropout）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "backprop",
+     "kind": "lecture",
+     "title": "前向传播、反向传播和计算图",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "backprop",
+       "title": "前向传播、反向传播和计算图"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "numerical-stability-and-init",
+     "kind": "lecture",
+     "title": "数值稳定性和模型初始化",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "numerical-stability-and-init",
+       "title": "数值稳定性和模型初始化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "environment",
+     "kind": "lecture",
+     "title": "环境和分布偏移",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "environment",
+       "title": "环境和分布偏移"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "kaggle-house-price",
+     "kind": "lecture",
+     "title": "实战 Kaggle 比赛：预测房价",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "kaggle-house-price",
+       "title": "实战 Kaggle 比赛：预测房价"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "computation",
+   "title": "第 5 章：深度学习计算",
+   "items": [
+    {
+     "id": "model-construction",
+     "kind": "lecture",
+     "title": "层和块",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "model-construction",
+       "title": "层和块"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "parameters",
+     "kind": "lecture",
+     "title": "参数管理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "parameters",
+       "title": "参数管理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "deferred-init",
+     "kind": "lecture",
+     "title": "延后初始化",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "deferred-init",
+       "title": "延后初始化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "custom-layer",
+     "kind": "lecture",
+     "title": "自定义层",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "custom-layer",
+       "title": "自定义层"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "read-write",
+     "kind": "lecture",
+     "title": "读写文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "read-write",
+       "title": "读写文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "use-gpu",
+     "kind": "lecture",
+     "title": "GPU",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "use-gpu",
+       "title": "GPU"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "cnn",
+   "title": "第 6 章：卷积神经网络",
+   "items": [
+    {
+     "id": "why-conv",
+     "kind": "lecture",
+     "title": "从全连接层到卷积",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "why-conv",
+       "title": "从全连接层到卷积"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "conv-layer",
+     "kind": "lecture",
+     "title": "图像卷积",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "conv-layer",
+       "title": "图像卷积"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "padding-and-strides",
+     "kind": "lecture",
+     "title": "填充和步幅",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "padding-and-strides",
+       "title": "填充和步幅"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "channels",
+     "kind": "lecture",
+     "title": "多输入多输出通道",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "channels",
+       "title": "多输入多输出通道"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "pooling",
+     "kind": "lecture",
+     "title": "汇聚层",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "pooling",
+       "title": "汇聚层"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "lenet",
+     "kind": "lecture",
+     "title": "卷积神经网络（LeNet）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lenet",
+       "title": "卷积神经网络（LeNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "modern-cnn",
+   "title": "第 7 章：现代卷积神经网络",
+   "items": [
+    {
+     "id": "alexnet",
+     "kind": "lecture",
+     "title": "深度卷积神经网络（AlexNet）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "alexnet",
+       "title": "深度卷积神经网络（AlexNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "vgg",
+     "kind": "lecture",
+     "title": "使用块的网络（VGG）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "vgg",
+       "title": "使用块的网络（VGG）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "nin",
+     "kind": "lecture",
+     "title": "网络中的网络（NiN）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "nin",
+       "title": "网络中的网络（NiN）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "googlenet",
+     "kind": "lecture",
+     "title": "含并行连结的网络（GoogLeNet）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "googlenet",
+       "title": "含并行连结的网络（GoogLeNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "batch-norm",
+     "kind": "lecture",
+     "title": "批量规范化",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "batch-norm",
+       "title": "批量规范化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "resnet",
+     "kind": "lecture",
+     "title": "残差网络（ResNet）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "resnet",
+       "title": "残差网络（ResNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "densenet",
+     "kind": "lecture",
+     "title": "稠密连接网络（DenseNet）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "densenet",
+       "title": "稠密连接网络（DenseNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "rnn",
+   "title": "第 8 章：循环神经网络",
+   "items": [
+    {
+     "id": "sequence",
+     "kind": "lecture",
+     "title": "序列模型",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sequence",
+       "title": "序列模型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "text-preprocessing",
+     "kind": "lecture",
+     "title": "文本预处理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "text-preprocessing",
+       "title": "文本预处理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "language-models-and-dataset",
+     "kind": "lecture",
+     "title": "语言模型和数据集",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "language-models-and-dataset",
+       "title": "语言模型和数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rnn",
+     "kind": "lecture",
+     "title": "循环神经网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rnn",
+       "title": "循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rnn-scratch",
+     "kind": "lecture",
+     "title": "循环神经网络的从零开始实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rnn-scratch",
+       "title": "循环神经网络的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rnn-concise",
+     "kind": "lecture",
+     "title": "循环神经网络的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "rnn-concise",
+       "title": "循环神经网络的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bptt",
+     "kind": "lecture",
+     "title": "通过时间反向传播",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bptt",
+       "title": "通过时间反向传播"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "modern-rnn",
+   "title": "第 9 章：现代循环神经网络",
+   "items": [
+    {
+     "id": "gru",
+     "kind": "lecture",
+     "title": "门控循环单元（GRU）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "gru",
+       "title": "门控循环单元（GRU）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "lstm",
+     "kind": "lecture",
+     "title": "长短期记忆网络（LSTM）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lstm",
+       "title": "长短期记忆网络（LSTM）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "deep-rnn",
+     "kind": "lecture",
+     "title": "深度循环神经网络",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "deep-rnn",
+       "title": "深度循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bi-rnn",
+     "kind": "lecture",
+     "title": "双向循环神经网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "bi-rnn",
+       "title": "双向循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "machine-translation-and-dataset",
+     "kind": "lecture",
+     "title": "机器翻译与数据集",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "machine-translation-and-dataset",
+       "title": "机器翻译与数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "encoder-decoder",
+     "kind": "lecture",
+     "title": "编码器-解码器架构",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "encoder-decoder",
+       "title": "编码器-解码器架构"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "seq2seq",
+     "kind": "lecture",
+     "title": "序列到序列学习（seq2seq）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "seq2seq",
+       "title": "序列到序列学习（seq2seq）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "beam-search",
+     "kind": "lecture",
+     "title": "束搜索",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "beam-search",
+       "title": "束搜索"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "attention",
+   "title": "第 10 章：注意力机制",
+   "items": [
+    {
+     "id": "attention-cues",
+     "kind": "lecture",
+     "title": "注意力提示",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "attention-cues",
+       "title": "注意力提示"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "nadaraya-waston",
+     "kind": "lecture",
+     "title": "注意力汇聚：Nadaraya-Watson 核回归",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "nadaraya-waston",
+       "title": "注意力汇聚：Nadaraya-Watson 核回归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "attention-scoring-functions",
+     "kind": "lecture",
+     "title": "注意力评分函数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "attention-scoring-functions",
+       "title": "注意力评分函数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bahdanau-attention",
+     "kind": "lecture",
+     "title": "Bahdanau 注意力",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "bahdanau-attention",
+       "title": "Bahdanau 注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "multihead-attention",
+     "kind": "lecture",
+     "title": "多头注意力",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "multihead-attention",
+       "title": "多头注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "self-attention-and-positional-encoding",
+     "kind": "lecture",
+     "title": "自注意力和位置编码",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "self-attention-and-positional-encoding",
+       "title": "自注意力和位置编码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "transformer",
+     "kind": "lecture",
+     "title": "Transformer",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "transformer",
+       "title": "Transformer"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "optimization",
+   "title": "第 11 章：优化算法",
+   "items": [
+    {
+     "id": "optimization-intro",
+     "kind": "lecture",
+     "title": "优化和深度学习",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "optimization-intro",
+       "title": "优化和深度学习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "convexity",
+     "kind": "lecture",
+     "title": "凸性",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "convexity",
+       "title": "凸性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "gd",
+     "kind": "lecture",
+     "title": "梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "gd",
+       "title": "梯度下降"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "sgd",
+     "kind": "lecture",
+     "title": "随机梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sgd",
+       "title": "随机梯度下降"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "minibatch-sgd",
+     "kind": "lecture",
+     "title": "小批量随机梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "minibatch-sgd",
+       "title": "小批量随机梯度下降"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "momentum",
+     "kind": "lecture",
+     "title": "动量法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "momentum",
+       "title": "动量法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "adagrad",
+     "kind": "lecture",
+     "title": "AdaGrad 算法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "adagrad",
+       "title": "AdaGrad 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rmsprop",
+     "kind": "lecture",
+     "title": "RMSProp 算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "rmsprop",
+       "title": "RMSProp 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "adadelta",
+     "kind": "lecture",
+     "title": "Adadelta",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adadelta",
+       "title": "Adadelta"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "adam",
+     "kind": "lecture",
+     "title": "Adam 算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "adam",
+       "title": "Adam 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "lr-scheduler",
+     "kind": "lecture",
+     "title": "学习率调度器",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "lr-scheduler",
+       "title": "学习率调度器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "title": "第 12 章：计算性能（选学）",
+   "items": [
+    {
+     "id": "hybridize",
+     "kind": "lecture",
+     "title": "编译器和解释器",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hybridize",
+       "title": "编译器和解释器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "async-computation",
+     "kind": "lecture",
+     "title": "异步计算",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "async-computation",
+       "title": "异步计算"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "auto-parallelism",
+     "kind": "lecture",
+     "title": "自动并行",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "auto-parallelism",
+       "title": "自动并行"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "hardware",
+     "kind": "lecture",
+     "title": "硬件",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hardware",
+       "title": "硬件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "multiple-gpus",
+     "kind": "lecture",
+     "title": "多 GPU 训练",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "multiple-gpus",
+       "title": "多 GPU 训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "multiple-gpus-concise",
+     "kind": "lecture",
+     "title": "多 GPU 的简洁实现",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "multiple-gpus-concise",
+       "title": "多 GPU 的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "parameterserver",
+     "kind": "lecture",
+     "title": "参数服务器",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "parameterserver",
+       "title": "参数服务器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "computer-vision",
+   "title": "第 13 章：计算机视觉",
+   "items": [
+    {
+     "id": "image-augmentation",
+     "kind": "lecture",
+     "title": "图像增广",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "image-augmentation",
+       "title": "图像增广"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "fine-tuning",
+     "kind": "lecture",
+     "title": "微调",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "fine-tuning",
+       "title": "微调"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bounding-box",
+     "kind": "lecture",
+     "title": "目标检测和边界框",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "bounding-box",
+       "title": "目标检测和边界框"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "anchor",
+     "kind": "lecture",
+     "title": "锚框",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "anchor",
+       "title": "锚框"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "multiscale-object-detection",
+     "kind": "lecture",
+     "title": "多尺度目标检测",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "multiscale-object-detection",
+       "title": "多尺度目标检测"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "object-detection-dataset",
+     "kind": "lecture",
+     "title": "目标检测数据集",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "object-detection-dataset",
+       "title": "目标检测数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "ssd",
+     "kind": "lecture",
+     "title": "单发多框检测（SSD）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "ssd",
+       "title": "单发多框检测（SSD）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rcnn",
+     "kind": "lecture",
+     "title": "区域卷积神经网络（R-CNN）系列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "rcnn",
+       "title": "区域卷积神经网络（R-CNN）系列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "semantic-segmentation-and-dataset",
+     "kind": "lecture",
+     "title": "语义分割和数据集",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "semantic-segmentation-and-dataset",
+       "title": "语义分割和数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "transposed-conv",
+     "kind": "lecture",
+     "title": "转置卷积",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "transposed-conv",
+       "title": "转置卷积"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "fcn",
+     "kind": "lecture",
+     "title": "全卷积网络",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "fcn",
+       "title": "全卷积网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "neural-style",
+     "kind": "lecture",
+     "title": "风格迁移",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "neural-style",
+       "title": "风格迁移"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "kaggle-cifar10",
+     "kind": "lecture",
+     "title": "实战 Kaggle 比赛：图像分类 (CIFAR-10)",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "kaggle-cifar10",
+       "title": "实战 Kaggle 比赛：图像分类 (CIFAR-10)"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "kaggle-dog",
+     "kind": "lecture",
+     "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "kaggle-dog",
+       "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "nlp-pretraining",
+   "title": "第 14 章：自然语言处理预训练（选学）",
+   "items": [
+    {
+     "id": "word2vec",
+     "kind": "lecture",
+     "title": "词嵌入（word2vec）",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "word2vec",
+       "title": "词嵌入（word2vec）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "approx-training",
+     "kind": "lecture",
+     "title": "近似训练",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "approx-training",
+       "title": "近似训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "word-embedding-dataset",
+     "kind": "lecture",
+     "title": "用于预训练词嵌入的数据集",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "word-embedding-dataset",
+       "title": "用于预训练词嵌入的数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "word2vec-pretraining",
+     "kind": "lecture",
+     "title": "预训练 word2vec",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "word2vec-pretraining",
+       "title": "预训练 word2vec"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "glove",
+     "kind": "lecture",
+     "title": "全局向量的词嵌入（GloVe）",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "glove",
+       "title": "全局向量的词嵌入（GloVe）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "subword-embedding",
+     "kind": "lecture",
+     "title": "子词嵌入",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "subword-embedding",
+       "title": "子词嵌入"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "similarity-analogy",
+     "kind": "lecture",
+     "title": "词的相似性和类比任务",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "similarity-analogy",
+       "title": "词的相似性和类比任务"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bert",
+     "kind": "lecture",
+     "title": "BERT：双向编码器表示",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bert",
+       "title": "BERT：双向编码器表示"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bert-dataset",
+     "kind": "lecture",
+     "title": "用于预训练 BERT 的数据集",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bert-dataset",
+       "title": "用于预训练 BERT 的数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bert-pretraining",
+     "kind": "lecture",
+     "title": "预训练 BERT",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bert-pretraining",
+       "title": "预训练 BERT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "nlp-applications",
+   "title": "第 15 章：自然语言处理应用（选学）",
+   "items": [
+    {
+     "id": "sentiment-analysis-and-dataset",
+     "kind": "lecture",
+     "title": "情感分析及数据集",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sentiment-analysis-and-dataset",
+       "title": "情感分析及数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "sentiment-analysis-rnn",
+     "kind": "lecture",
+     "title": "情感分析：使用循环神经网络",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sentiment-analysis-rnn",
+       "title": "情感分析：使用循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "sentiment-analysis-cnn",
+     "kind": "lecture",
+     "title": "情感分析：使用卷积神经网络",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sentiment-analysis-cnn",
+       "title": "情感分析：使用卷积神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "natural-language-inference-and-dataset",
+     "kind": "lecture",
+     "title": "自然语言推断与数据集",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "natural-language-inference-and-dataset",
+       "title": "自然语言推断与数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "natural-language-inference-attention",
+     "kind": "lecture",
+     "title": "自然语言推断：使用注意力",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "natural-language-inference-attention",
+       "title": "自然语言推断：使用注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "finetuning-bert",
+     "kind": "lecture",
+     "title": "微调 BERT：序列级与词元级应用",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "finetuning-bert",
+       "title": "微调 BERT：序列级与词元级应用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "natural-language-inference-bert",
+     "kind": "lecture",
+     "title": "自然语言推断：微调 BERT",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "natural-language-inference-bert",
+       "title": "自然语言推断：微调 BERT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

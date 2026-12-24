@@ -400,7 +400,7 @@ function PlanButton({ meta, done }: { meta: CourseMeta; done: Set<string> }) {
       await navigator.clipboard.writeText(v);
       toast(`${what}已复制`);
     } catch {
-      toast("复制失败，手动选中复制吧", "error");
+      toast("复制失败，请手动选中后复制", "error");
     }
   };
   return (

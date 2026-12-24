@@ -182,7 +182,7 @@ export function CameraSheet({
             {error}
           </p>
         ) : (
-          <p className="cam-text">{state === "review" || state === "sending" ? "看一下拍得清不清楚。" : hint}</p>
+          <p className="cam-text">{state === "review" || state === "sending" ? "请确认照片是否清晰。" : hint}</p>
         )}
         {state === "review" || state === "sending" ? (
           <div className="row" style={{ gap: 12 }}>

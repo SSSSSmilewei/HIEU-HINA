@@ -114,7 +114,7 @@ const RUN_MS = 8_000;
 function call(lang: Lang, msg: unknown, onLoaded?: () => void): Promise<any> {
   const w = worker(lang);
   return new Promise((resolve, reject) => {
-    let timer = setTimeout(() => fail("运行时加载太久了，检查一下网络"), loaded.has(lang) ? RUN_MS : LOAD_MS);
+    let timer = setTimeout(() => fail("运行环境加载超时，请检查网络后重试"), loaded.has(lang) ? RUN_MS : LOAD_MS);
     const fail = (m: string) => {
       clearTimeout(timer);
       kill(lang);

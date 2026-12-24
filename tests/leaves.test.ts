@@ -134,4 +134,18 @@ describe("请假接口", () => {
     expect((await call("chen", "POST", `/api/leaves/${b.data.id}/cancel`)).status).toBe(200);
     expect((await call("boss", "POST", `/api/admin/leaves/${b.data.id}/review`, { approve: true })).status).toBe(409);
   });
+
+  test("同时提交两次只留一条；驳回后改判遇到重叠的新申请会提示", async () => {
+    const { call } = await setup();
+    const day = addDays(cnDate(Date.now()), 7);
+    const body = { from: day, to: addDays(day, 6), reason: "回家办事" };
+    const both = await Promise.all([call("lin", "POST", "/api/leaves", body), call("lin", "POST", "/api/leaves", body)]);
+    expect(both.map((r) => r.status).sort()).toEqual([200, 409]);
+    const id = both.find((r) => r.status === 200)!.data.id;
+    expect((await call("boss", "POST", `/api/admin/leaves/${id}/review`, { approve: false, reply: "请写清楚原因" })).status).toBe(200);
+    expect((await call("lin", "POST", "/api/leaves", { ...body, reason: "回家参加婚礼" })).status).toBe(200);
+    const again = await call("boss", "POST", `/api/admin/leaves/${id}/review`, { approve: true });
+    expect(again.status).toBe(409);
+    expect(again.data.error).toContain("重叠");
+  });
 });

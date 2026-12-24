@@ -34,6 +34,9 @@ export interface CompletionRequest {
 
 export class ModelError extends Error {}
 
+/** 等模型回答的最长时间 */
+const MODEL_TIMEOUT_MS = 90_000;
+
 export async function complete(cfg: ModelConfig, req: CompletionRequest): Promise<{ text: string; truncated: boolean }> {
   return cfg.provider === "anthropic" ? anthropic(cfg, req) : openai(cfg, req, true);
 }
@@ -56,6 +59,7 @@ async function openai(cfg: ModelConfig, req: CompletionRequest, withFormat: bool
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
   });
   if (!res.ok) {
     const text = await res.text();
@@ -87,6 +91,7 @@ async function anthropic(cfg: ModelConfig, req: CompletionRequest): Promise<{ te
       system: req.system,
       messages: [{ role: "user", content: req.user }],
     }),
+    signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
   });
   if (!res.ok) throw new ModelError(`模型接口返回 ${res.status}：${(await res.text()).slice(0, 300)}`);
   const data = (await res.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string };

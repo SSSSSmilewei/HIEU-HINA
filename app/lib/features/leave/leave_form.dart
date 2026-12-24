@@ -37,7 +37,7 @@ class _LeaveFormPageState extends ConsumerState<LeaveFormPage> {
 
   Future<void> _pick() async {
     try {
-      final p = await pickImageFileBase64(maxBytes: 740 * 1024);
+      final p = await pickImageFileBase64(maxBytes: 740 * 1024, maxWidth: 1200, quality: 70);
       if (p == null || !mounted) return;
       if (p.length > kLeavePhotoMax) {
         setState(() => _error = '图片太大，请换一张小一些的图片或截图');

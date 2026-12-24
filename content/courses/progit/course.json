@@ -1,0 +1,1126 @@
+{
+ "format": "hiana-course@1",
+ "slug": "progit",
+ "title": "Pro Git：版本控制从入门到精通",
+ "titleEn": "Pro Git",
+ "category": "编程入门",
+ "provider": "开源社区",
+ "instructors": [
+  "Scott Chacon",
+  "Ben Straub"
+ ],
+ "language": "Git 命令行",
+ "prerequisites": "会用电脑的文件和文件夹即可；不要求会编程",
+ "difficulty": 2,
+ "hours": "约 30 小时（主线）",
+ "summary": "Git 官方教材《Pro Git》第二版：提交、分支、合并、远程仓库、协作流程和内部原理。学完能用 Git 仓库交作业、和同学合作。",
+ "tags": [
+  "Git",
+  "版本控制",
+  "GitHub",
+  "零基础"
+ ],
+ "license": "正文与插图 © Scott Chacon、Ben Straub 及贡献者，CC BY-NC-SA 3.0；中文为 progit2-zh 项目志愿者翻译的官方中文版（人工翻译）。站内排版转换、少量补译、学习指南与自编练手题 海纳协会，按同一协议共享",
+ "intro": {
+  "community": "《Pro Git》是 Git 官网推荐的教材，由 Scott Chacon 和 Ben Straub 编写，全书免费、开源。它从「版本控制是什么」讲起，一直讲到 Git 在磁盘上到底存了什么。\n\n**适合谁**\n\n- 要用 Git 仓库交作业的同学：读第 1、2 章和第 3 章前半部分就能上手；\n- 要和别人合作写代码的同学：接着读分支、第 5 章和第 6 章；\n- 想弄明白 `reset`、`rebase` 到底做了什么的同学：读第 7 章和第 10 章。\n\n服务器搭建和自定义 Git 两章设为选学。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "progit/progit2",
+   "url": "https://github.com/progit/progit2"
+  }
+ },
+ "links": [
+  {
+   "kind": "textbook",
+   "label": "在线阅读（官网中文版）",
+   "url": "https://git-scm.com/book/zh/v2"
+  },
+  {
+   "kind": "website",
+   "label": "Git 官方网站",
+   "url": "https://git-scm.com"
+  },
+  {
+   "kind": "repo",
+   "label": "英文版源码 progit/progit2",
+   "url": "https://github.com/progit/progit2"
+  },
+  {
+   "kind": "repo",
+   "label": "中文版源码 progit/progit2-zh",
+   "url": "https://github.com/progit/progit2-zh"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch1",
+   "title": "第 1 章：起步",
+   "items": [
+    {
+     "id": "about-version-control",
+     "kind": "lecture",
+     "title": "关于版本控制",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "about-version-control",
+       "title": "关于版本控制"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "history",
+     "kind": "lecture",
+     "title": "Git 简史",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "history",
+       "title": "Git 简史"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "what-is-git",
+     "kind": "lecture",
+     "title": "Git 是什么？",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "what-is-git",
+       "title": "Git 是什么？"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "command-line",
+     "kind": "lecture",
+     "title": "命令行",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "command-line",
+       "title": "命令行"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "installing",
+     "kind": "lecture",
+     "title": "安装 Git",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "installing",
+       "title": "安装 Git"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "first-time-setup",
+     "kind": "lecture",
+     "title": "初次运行 Git 前的配置",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "first-time-setup",
+       "title": "初次运行 Git 前的配置"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "help",
+     "kind": "lecture",
+     "title": "获取帮助",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "help",
+       "title": "获取帮助"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "title": "第 2 章：Git 基础",
+   "items": [
+    {
+     "id": "getting-a-repository",
+     "kind": "lecture",
+     "title": "获取 Git 仓库",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "getting-a-repository",
+       "title": "获取 Git 仓库"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "recording-changes",
+     "kind": "lecture",
+     "title": "记录每次更新到仓库",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "recording-changes",
+       "title": "记录每次更新到仓库"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "viewing-history",
+     "kind": "lecture",
+     "title": "查看提交历史",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "viewing-history",
+       "title": "查看提交历史"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "undoing",
+     "kind": "lecture",
+     "title": "撤消操作",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "undoing",
+       "title": "撤消操作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "remotes",
+     "kind": "lecture",
+     "title": "远程仓库的使用",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "remotes",
+       "title": "远程仓库的使用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "tagging",
+     "kind": "lecture",
+     "title": "打标签",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "tagging",
+       "title": "打标签"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "aliases",
+     "kind": "lecture",
+     "title": "Git 别名",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "aliases",
+       "title": "Git 别名"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "title": "第 3 章：Git 分支",
+   "items": [
+    {
+     "id": "branches-in-a-nutshell",
+     "kind": "lecture",
+     "title": "分支简介",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "branches-in-a-nutshell",
+       "title": "分支简介"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "branching-and-merging",
+     "kind": "lecture",
+     "title": "分支的新建与合并",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "branching-and-merging",
+       "title": "分支的新建与合并"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "branch-management",
+     "kind": "lecture",
+     "title": "分支管理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "branch-management",
+       "title": "分支管理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "workflows",
+     "kind": "lecture",
+     "title": "分支开发工作流",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "workflows",
+       "title": "分支开发工作流"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "remote-branches",
+     "kind": "lecture",
+     "title": "远程分支",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "remote-branches",
+       "title": "远程分支"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rebasing",
+     "kind": "lecture",
+     "title": "变基",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rebasing",
+       "title": "变基"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "title": "第 4 章：服务器上的 Git（选学）",
+   "items": [
+    {
+     "id": "server-protocols",
+     "kind": "lecture",
+     "title": "协议",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "server-protocols",
+       "title": "协议"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "git-on-a-server",
+     "kind": "lecture",
+     "title": "在服务器上搭建 Git",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-on-a-server",
+       "title": "在服务器上搭建 Git"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "ssh-key",
+     "kind": "lecture",
+     "title": "生成 SSH 公钥",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ssh-key",
+       "title": "生成 SSH 公钥"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "setting-up-server",
+     "kind": "lecture",
+     "title": "配置服务器",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "setting-up-server",
+       "title": "配置服务器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "git-daemon",
+     "kind": "lecture",
+     "title": "Git 守护进程",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-daemon",
+       "title": "Git 守护进程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "smart-http",
+     "kind": "lecture",
+     "title": "Smart HTTP",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "smart-http",
+       "title": "Smart HTTP"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "gitweb",
+     "kind": "lecture",
+     "title": "GitWeb",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "gitweb",
+       "title": "GitWeb"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "gitlab",
+     "kind": "lecture",
+     "title": "GitLab",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "gitlab",
+       "title": "GitLab"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "hosted",
+     "kind": "lecture",
+     "title": "第三方托管的选择",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hosted",
+       "title": "第三方托管的选择"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "title": "第 5 章：分布式 Git",
+   "items": [
+    {
+     "id": "distributed-workflows",
+     "kind": "lecture",
+     "title": "分布式工作流程",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "distributed-workflows",
+       "title": "分布式工作流程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "contributing",
+     "kind": "lecture",
+     "title": "向一个项目贡献",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "contributing",
+       "title": "向一个项目贡献"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "maintaining",
+     "kind": "lecture",
+     "title": "维护项目",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "maintaining",
+       "title": "维护项目"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch6",
+   "title": "第 6 章：GitHub",
+   "items": [
+    {
+     "id": "github-account",
+     "kind": "lecture",
+     "title": "账户的创建和配置",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "github-account",
+       "title": "账户的创建和配置"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "github-contributing",
+     "kind": "lecture",
+     "title": "对项目做出贡献",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "github-contributing",
+       "title": "对项目做出贡献"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "github-maintaining",
+     "kind": "lecture",
+     "title": "维护项目",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "github-maintaining",
+       "title": "维护项目"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "github-organization",
+     "kind": "lecture",
+     "title": "管理组织",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "github-organization",
+       "title": "管理组织"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "github-scripting",
+     "kind": "lecture",
+     "title": "脚本 GitHub",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "github-scripting",
+       "title": "脚本 GitHub"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch7",
+   "title": "第 7 章：Git 工具",
+   "items": [
+    {
+     "id": "revision-selection",
+     "kind": "lecture",
+     "title": "选择修订版本",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "revision-selection",
+       "title": "选择修订版本"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "interactive-staging",
+     "kind": "lecture",
+     "title": "交互式暂存",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "interactive-staging",
+       "title": "交互式暂存"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "stashing-cleaning",
+     "kind": "lecture",
+     "title": "贮藏与清理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "stashing-cleaning",
+       "title": "贮藏与清理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "signing",
+     "kind": "lecture",
+     "title": "签署工作",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "signing",
+       "title": "签署工作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "searching",
+     "kind": "lecture",
+     "title": "搜索",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "searching",
+       "title": "搜索"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rewriting-history",
+     "kind": "lecture",
+     "title": "重写历史",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rewriting-history",
+       "title": "重写历史"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "reset",
+     "kind": "lecture",
+     "title": "重置揭密",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "reset",
+       "title": "重置揭密"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "advanced-merging",
+     "kind": "lecture",
+     "title": "高级合并",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "advanced-merging",
+       "title": "高级合并"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "rerere",
+     "kind": "lecture",
+     "title": "Rerere",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "rerere",
+       "title": "Rerere"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "debugging",
+     "kind": "lecture",
+     "title": "使用 Git 调试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "debugging",
+       "title": "使用 Git 调试"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "submodules",
+     "kind": "lecture",
+     "title": "子模块",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "submodules",
+       "title": "子模块"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "bundling",
+     "kind": "lecture",
+     "title": "打包",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bundling",
+       "title": "打包"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "replace",
+     "kind": "lecture",
+     "title": "替换",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "replace",
+       "title": "替换"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "credentials",
+     "kind": "lecture",
+     "title": "凭证存储",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "credentials",
+       "title": "凭证存储"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch8",
+   "title": "第 8 章：自定义 Git（选学）",
+   "items": [
+    {
+     "id": "git-config",
+     "kind": "lecture",
+     "title": "配置 Git",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-config",
+       "title": "配置 Git"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "git-attributes",
+     "kind": "lecture",
+     "title": "Git 属性",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-attributes",
+       "title": "Git 属性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "git-hooks",
+     "kind": "lecture",
+     "title": "Git 钩子",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-hooks",
+       "title": "Git 钩子"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "policy-example",
+     "kind": "lecture",
+     "title": "使用强制策略的一个例子",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "policy-example",
+       "title": "使用强制策略的一个例子"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "第 10 章：Git 内部原理",
+   "items": [
+    {
+     "id": "plumbing-porcelain",
+     "kind": "lecture",
+     "title": "底层命令与上层命令",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "plumbing-porcelain",
+       "title": "底层命令与上层命令"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "git-objects",
+     "kind": "lecture",
+     "title": "Git 对象",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "git-objects",
+       "title": "Git 对象"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "git-references",
+     "kind": "lecture",
+     "title": "Git 引用",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "git-references",
+       "title": "Git 引用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "packfiles",
+     "kind": "lecture",
+     "title": "包文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "packfiles",
+       "title": "包文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "refspec",
+     "kind": "lecture",
+     "title": "引用规范",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "refspec",
+       "title": "引用规范"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "transfer-protocols",
+     "kind": "lecture",
+     "title": "传输协议",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "transfer-protocols",
+       "title": "传输协议"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "maintenance-recovery",
+     "kind": "lecture",
+     "title": "维护与数据恢复",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "maintenance-recovery",
+       "title": "维护与数据恢复"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "environment-variables",
+     "kind": "lecture",
+     "title": "环境变量",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "environment-variables",
+       "title": "环境变量"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录：参考阅读",
+   "items": [
+    {
+     "id": "commands",
+     "kind": "reading",
+     "title": "Git 常用命令速查",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "commands",
+       "title": "Git 常用命令速查"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

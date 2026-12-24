@@ -30,7 +30,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
       credentials: "same-origin",
     });
   } catch {
-    throw new ApiError("连不上服务器，检查一下网络", 0);
+    throw new ApiError("无法连接服务器，请检查网络", 0);
   }
   const text = await res.text();
   let data: unknown = null;

@@ -596,6 +596,16 @@ export const MIGRATIONS: string[][] = [
     )`,
     `CREATE INDEX IF NOT EXISTS vocab_by_due ON vocab(user_id, due_at)`,
   ],
+  // v27：每人每天的次数（2026-12-25）。kind：pin_ai 是钉子里请 AI 回答，checkin_code 是现场口令输错
+  [
+    `CREATE TABLE IF NOT EXISTS daily_counts (
+      user_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      day TEXT NOT NULL,
+      count INTEGER NOT NULL,
+      PRIMARY KEY (user_id, kind, day)
+    )`,
+  ],
 ];
 
 // 每个数据库连接只迁移一次（Worker 里通常只有一个；测试里每个用例一个内存库）
@@ -624,6 +634,20 @@ async function migrate(db: D1Database) {
     statements.push(db.prepare("INSERT INTO _migrations (version, applied_at) VALUES (?, ?)").bind(i + 1, Date.now()));
     await db.batch(statements);
   }
+}
+
+/** 每人每天的次数加一；已经到上限就不加，返回 false。一条语句完成，同时来几个请求也不会超 */
+export async function takeDaily(db: D1Database, userId: string, kind: string, day: string, max: number): Promise<boolean> {
+  const r = await db
+    .prepare("INSERT INTO daily_counts (user_id, kind, day, count) VALUES (?, ?, ?, 1) ON CONFLICT(user_id, kind, day) DO UPDATE SET count = count + 1 WHERE count < ?")
+    .bind(userId, kind, day, max)
+    .run();
+  return (r.meta.changes ?? 0) > 0;
+}
+
+/** 没用成（比如 AI 没回应）时把次数还回去 */
+export async function giveBackDaily(db: D1Database, userId: string, kind: string, day: string) {
+  await db.prepare("UPDATE daily_counts SET count = count - 1 WHERE user_id = ? AND kind = ? AND day = ? AND count > 0").bind(userId, kind, day).run();
 }
 
 export async function getSetting(db: D1Database, key: string): Promise<string | null> {

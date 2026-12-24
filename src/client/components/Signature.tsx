@@ -76,7 +76,7 @@ export function SignatureSheet({ title, onSubmit, onClose }: { title: string; on
     const c = canvas.current;
     if (!c) return;
     if (ink < 40) {
-      setError("签名太短了，写一下你的名字");
+      setError("签名太短，请写下你的姓名");
       return;
     }
     setSending(true);
