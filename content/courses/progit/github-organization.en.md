@@ -26,13 +26,13 @@ For example, say your company has three repositories: `frontend`, `backend`, and
 
 The Organization page shows you a simple dashboard of all the repositories, users and teams that are under this organization.
 
-![The Organization page](img/orgs-01-page.webp)
+![The Organization page](/learn/progit/img/orgs-01-page.webp)
 
 *Figure 2: The Organization page*
 
 To manage your Teams, you can click on the Teams sidebar on the right hand side of the page in [Figure 2](/courses/progit/learn/github-organization). This will bring you to a page you can use to add members to the team, add repositories to the team or manage the settings and access control levels for the team. Each team can have read only, read/write or administrative access to the repositories. You can change that level by clicking the “Settings” button in [Figure 3](/courses/progit/learn/github-organization).
 
-![The Team page](img/orgs-02-teams.webp)
+![The Team page](/learn/progit/img/orgs-02-teams.webp)
 
 *Figure 3: The Team page*
 

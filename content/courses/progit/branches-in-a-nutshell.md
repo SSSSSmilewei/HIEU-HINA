@@ -23,13 +23,13 @@ $ git commit -m 'The initial commit of my project'
 
 现在，Git 仓库中有五个对象：三个 *blob* 对象（保存着文件快照）、一个 **树** 对象（记录着目录结构和 blob 对象索引）以及一个 **提交** 对象（包含着指向前述树对象的指针和所有提交信息）。
 
-![首次提交对象及其树结构](img/commit-and-tree.webp)
+![首次提交对象及其树结构](/learn/progit/img/commit-and-tree.webp)
 
 *图 1：首次提交对象及其树结构*
 
 做些修改后再次提交，那么这次产生的提交对象会包含一个指向上次提交对象（父对象）的指针。
 
-![提交对象及其父对象](img/commits-and-parents.webp)
+![提交对象及其父对象](/learn/progit/img/commits-and-parents.webp)
 
 *图 2：提交对象及其父对象*
 
@@ -39,7 +39,7 @@ Git 的分支，其实本质上仅仅是指向提交对象的可变指针。 Git
 >
 > Git 的 `master` 分支并不是一个特殊分支。 它就跟其它分支完全没有区别。之所以几乎每一个仓库都有 master 分支，是因为 `git init` 命令默认创建它，并且大多数人都懒得去改动它。
 
-![分支及其提交历史](img/branch-and-history.webp)
+![分支及其提交历史](/learn/progit/img/branch-and-history.webp)
 
 *图 3：分支及其提交历史*
 
@@ -53,13 +53,13 @@ $ git branch testing
 
 这会在当前所在的提交对象上创建一个指针。
 
-![两个指向相同提交历史的分支](img/two-branches.webp)
+![两个指向相同提交历史的分支](/learn/progit/img/two-branches.webp)
 
 *图 4：两个指向相同提交历史的分支*
 
 那么，Git 又是怎么知道当前在哪一个分支上呢？也很简单，它有一个名为 `HEAD` 的特殊指针。请注意它和许多其它版本控制系统（如 Subversion 或 CVS）里的 `HEAD` 概念完全不同。在 Git 中，它是一个指针，指向当前所在的本地分支（译注：将 `HEAD` 想象为当前分支的别名）。在本例中，你仍然在 `master` 分支上。因为 `git branch` 命令仅仅 **创建** 一个新分支，并不会自动切换到新分支中去。
 
-![HEAD 指向当前所在的分支](img/head-to-master.webp)
+![HEAD 指向当前所在的分支](/learn/progit/img/head-to-master.webp)
 
 *图 5：HEAD 指向当前所在的分支*
 
@@ -84,7 +84,7 @@ $ git checkout testing
 
 这样 `HEAD` 就指向 `testing` 分支了。
 
-![HEAD 指向当前所在的分支](img/head-to-testing.webp)
+![HEAD 指向当前所在的分支](/learn/progit/img/head-to-testing.webp)
 
 *图 6：HEAD 指向当前所在的分支*
 
@@ -95,7 +95,7 @@ $ vim test.rb
 $ git commit -a -m 'made a change'
 ```
 
-![HEAD 分支随着提交操作自动向前移动](img/advance-testing.webp)
+![HEAD 分支随着提交操作自动向前移动](/learn/progit/img/advance-testing.webp)
 
 *图 7：HEAD 分支随着提交操作自动向前移动*
 
@@ -109,7 +109,7 @@ $ git checkout master
 >
 > 现在运行 `git log`，你可能找不到刚建的 testing 分支。分支没有消失，只是 Git 默认只显示当前检出分支之下的提交历史。要看某个分支用 `git log testing`，要看所有分支加上 `--all`。
 
-![检出时 HEAD 随之移动](img/checkout-master.webp)
+![检出时 HEAD 随之移动](/learn/progit/img/checkout-master.webp)
 
 *图 8：检出时 HEAD 随之移动*
 
@@ -128,7 +128,7 @@ $ git commit -a -m 'made other changes'
 
 现在，这个项目的提交历史已经产生了分叉（参见 [图 9](/courses/progit/learn/branches-in-a-nutshell)）。因为刚才你创建了一个新分支，并切换过去进行了一些工作，随后又切换回 master 分支进行了另外一些工作。上述两次改动针对的是不同分支：你可以在不同分支间不断地来回切换和工作，并在时机成熟时将它们合并起来。而所有这些工作，你需要的命令只有 `branch`、`checkout` 和 `commit`。
 
-![项目分叉历史](img/advance-master.webp)
+![项目分叉历史](/learn/progit/img/advance-master.webp)
 
 *图 9：项目分叉历史*
 

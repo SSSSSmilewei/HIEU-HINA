@@ -12,7 +12,7 @@
 
 集中式系统中通常使用的是单点协作模型——集中式工作流。一个中心集线器，或者说 **仓库**，可以接受代码，所有人将自己的工作与之同步。若干个开发者则作为节点，即中心仓库的消费者与中心仓库同步。
 
-![集中式工作流。](img/centralized-workflow.webp)
+![集中式工作流。](/learn/progit/img/centralized-workflow.webp)
 
 *图 1：集中式工作流。*
 
@@ -35,7 +35,7 @@ Git 允许多个远程仓库存在，使得这样一种工作流成为可能：�
 5. 维护者在自己本地的仓库中，将贡献者的仓库加为远程仓库并合并修改。
 6. 维护者将合并后的修改推送到主仓库。
 
-![集成管理者工作流。](img/integration-manager.webp)
+![集成管理者工作流。](/learn/progit/img/integration-manager.webp)
 
 *图 2：集成管理者工作流。*
 
@@ -50,7 +50,7 @@ Git 允许多个远程仓库存在，使得这样一种工作流成为可能：�
 3. 主管将所有副主管的 `master` 分支并入自己的 `master` 分支中。
 4. 最后，主管将集成后的 `master` 分支推送到参考仓库中，以便所有其他开发者以此为基础进行变基。
 
-![主管与副主管工作流。](img/benevolent-dictator.webp)
+![主管与副主管工作流。](/learn/progit/img/benevolent-dictator.webp)
 
 *图 3：主管与副主管工作流。*
 

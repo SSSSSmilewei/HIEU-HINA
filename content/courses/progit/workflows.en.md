@@ -12,13 +12,13 @@ Many Git developers have a workflow that embraces this approach, such as having 
 
 In reality, we're talking about pointers moving up the line of commits you're making. The stable branches are farther down the line in your commit history, and the bleeding-edge branches are farther up the history.
 
-![A linear view of progressive-stability branching](img/lr-branches-1.webp)
+![A linear view of progressive-stability branching](/learn/progit/img/lr-branches-1.webp)
 
 *Figure 1: A linear view of progressive-stability branching*
 
 It's generally easier to think about them as work silos, where sets of commits graduate to a more stable silo when they're fully tested.
 
-![A “silo” view of progressive-stability branching](img/lr-branches-2.webp)
+![A “silo” view of progressive-stability branching](/learn/progit/img/lr-branches-2.webp)
 
 *Figure 2: A “silo” view of progressive-stability branching*
 
@@ -32,13 +32,13 @@ You saw this in the last section with the `iss53` and `hotfix` branches you crea
 
 Consider an example of doing some work (on `master`), branching off for an issue (`iss91`), working on it for a bit, branching off the second branch to try another way of handling the same thing (`iss91v2`), going back to your `master` branch and working there for a while, and then branching off there to do some work that you're not sure is a good idea (`dumbidea` branch). Your commit history will look something like this:
 
-![Multiple topic branches](img/topic-branches-1.webp)
+![Multiple topic branches](/learn/progit/img/topic-branches-1.webp)
 
 *Figure 3: Multiple topic branches*
 
 Now, let's say you decide you like the second solution to your issue best (`iss91v2`); and you showed the `dumbidea` branch to your coworkers, and it turns out to be genius. You can throw away the original `iss91` branch (losing commits `C5` and `C6`) and merge in the other two. Your history then looks like this:
 
-![History after merging dumbidea and iss91v2](img/topic-branches-2.webp)
+![History after merging dumbidea and iss91v2](/learn/progit/img/topic-branches-2.webp)
 
 *Figure 4: History after merging `dumbidea` and `iss91v2`*
 

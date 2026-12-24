@@ -8,7 +8,7 @@
 
 让我们创建一个版本库来分享我们的项目。通过点击面板右侧的“New repository”按钮，或者顶部工具条你用户名旁边的 `+` 按钮来开始我们的旅程。 参见 [图 2](/courses/progit/learn/github-maintaining)。
 
-![这是 “New repository” 下拉列表.](img/new-repo.webp)
+![这是 “New repository” 下拉列表.](/learn/progit/img/new-repo.webp)
 
 *图 2：这是 “New repository” 下拉列表.*
 
@@ -44,7 +44,7 @@
 
 有人来修改了你的代码，给你发了一个合并请求。你会收一封关于合并请求的提醒邮件，它看起来像 [图 6](/courses/progit/learn/github-maintaining)。
 
-![新的合并请求的邮件通知.](img/maint-01-email.webp)
+![新的合并请求的邮件通知.](/learn/progit/img/maint-01-email.webp)
 
 *图 6：新的合并请求的邮件通知.*
 
@@ -68,7 +68,7 @@ $ curl https://github.com/tonychacon/fade/pull/1.patch | git am
 
 对于很琐碎的合并，你也可以用 GitHub 网站上的 “Merge” 按钮。它会做一个 “non-fast-forward” 合并，即使可以快进（fast-forward）合并也会产生一个合并提交记录。就是说无论如何，只要你点击 merge 按钮，就会产生一个合并提交记录。你可以在 [图 8](/courses/progit/learn/github-maintaining) 看到，如果你点击提示链接，GitHub 会给你所有的这些信息。
 
-![合并按钮和手工合并一个合并请求的指令.](img/maint-02-merge.webp)
+![合并按钮和手工合并一个合并请求的指令.](/learn/progit/img/maint-02-merge.webp)
 
 *图 8：合并按钮和手工合并一个合并请求的指令.*
 
@@ -183,7 +183,7 @@ GitHub 内置了一个很好的通知系统，当你需要与别人或别的团�
 
 网页通知只在 GitHub 上存在，你也只能在 GitHub 上查看。如果你打开了这个选项并且有一个你的通知，你会在你屏幕上方的通知图标上看到一个小蓝点。参见 [图 13](/courses/progit/learn/github-maintaining)。
 
-![通知中心.](img/maint-08-notifications-page.webp)
+![通知中心.](/learn/progit/img/maint-08-notifications-page.webp)
 
 *图 13：通知中心.*
 
@@ -239,7 +239,7 @@ X-GitHub-Recipient-Address: tchacon@example.com
 
 另一个 GitHub 可以识别的特殊文件是 `CONTRIBUTING` 。如果你有一个任意扩展名的 `CONTRIBUTING` 文件，当有人开启一个合并请求时 GitHub 会显示 [图 14](/courses/progit/learn/github-maintaining)。
 
-![开启合并请求时有 CONTRIBUTING 文件存在.](img/maint-09-contrib.webp)
+![开启合并请求时有 CONTRIBUTING 文件存在.](/learn/progit/img/maint-09-contrib.webp)
 
 *图 14：开启合并请求时有 CONTRIBUTING 文件存在.*
 

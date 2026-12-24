@@ -74,13 +74,13 @@ $ tree
 
 Git's typical workflow is to record snapshots of your project in successively better states, by manipulating these three trees.
 
-![Git's typical workflow](img/reset-workflow.webp)
+![Git's typical workflow](/learn/progit/img/reset-workflow.webp)
 
 *Figure 1: Git's typical workflow*
 
 Let's visualize this process: say you go into a new directory with a single file in it. We'll call this **v1** of the file, and we'll indicate it in blue. Now we run `git init`, which will create a Git repository with a HEAD reference which points to the unborn `master` branch.
 
-![Newly-initialized Git repository with unstaged file in the working directory](img/reset-ex1.webp)
+![Newly-initialized Git repository with unstaged file in the working directory](/learn/progit/img/reset-ex1.webp)
 
 *Figure 2: Newly-initialized Git repository with unstaged file in the working directory*
 
@@ -88,13 +88,13 @@ At this point, only the working directory tree has any content.
 
 Now we want to commit this file, so we use `git add` to take content in the working directory and copy it to the index.
 
-![File is copied to index on git add](img/reset-ex2.webp)
+![File is copied to index on git add](/learn/progit/img/reset-ex2.webp)
 
 *Figure 3: File is copied to index on `git add`*
 
 Then we run `git commit`, which takes the contents of the index and saves it as a permanent snapshot, creates a commit object which points to that snapshot, and updates `master` to point to that commit.
 
-![The git commit step](img/reset-ex3.webp)
+![The git commit step](/learn/progit/img/reset-ex3.webp)
 
 *Figure 4: The `git commit` step*
 
@@ -102,19 +102,19 @@ If we run `git status`, we'll see no changes, because all three trees are the sa
 
 Now we want to make a change to that file and commit it. We'll go through the same process; first, we change the file in our working directory. Let's call this **v2** of the file, and indicate it in red.
 
-![Git repository with changed file in the working directory](img/reset-ex4.webp)
+![Git repository with changed file in the working directory](/learn/progit/img/reset-ex4.webp)
 
 *Figure 5: Git repository with changed file in the working directory*
 
 If we run `git status` right now, we'll see the file in red as “Changes not staged for commit”, because that entry differs between the index and the working directory. Next we run `git add` on it to stage it into our index.
 
-![Staging change to index](img/reset-ex5.webp)
+![Staging change to index](/learn/progit/img/reset-ex5.webp)
 
 *Figure 6: Staging change to index*
 
 At this point, if we run `git status`, we will see the file in green under “Changes to be committed” because the index and HEAD differ — that is, our proposed next commit is now different from our last commit. Finally, we run `git commit` to finalize the commit.
 
-![The git commit step with changed file](img/reset-ex6.webp)
+![The git commit step with changed file](/learn/progit/img/reset-ex6.webp)
 
 *Figure 7: The `git commit` step with changed file*
 
@@ -128,7 +128,7 @@ The `reset` command makes more sense when viewed in this context.
 
 For the purposes of these examples, let's say that we've modified `file.txt` again and committed it a third time. So now our history looks like this:
 
-![Git repository with three commits](img/reset-start.webp)
+![Git repository with three commits](/learn/progit/img/reset-start.webp)
 
 *Figure 8: Git repository with three commits*
 
@@ -138,7 +138,7 @@ Let's now walk through exactly what `reset` does when you call it. It directly m
 
 The first thing `reset` will do is move what HEAD points to. This isn't the same as changing HEAD itself (which is what `checkout` does); `reset` moves the branch that HEAD is pointing to. This means if HEAD is set to the `master` branch (i.e. you're currently on the `master` branch), running `git reset 9e5e6a4` will start by making `master` point to `9e5e6a4`.
 
-![Soft reset](img/reset-soft.webp)
+![Soft reset](/learn/progit/img/reset-soft.webp)
 
 *Figure 9: Soft reset*
 
@@ -152,7 +152,7 @@ Note that if you run `git status` now you'll see in green the difference between
 
 The next thing `reset` will do is to update the index with the contents of whatever snapshot HEAD now points to.
 
-![Mixed reset](img/reset-mixed.webp)
+![Mixed reset](/learn/progit/img/reset-mixed.webp)
 
 *Figure 10: Mixed reset*
 
@@ -164,7 +164,7 @@ Now take another second to look at that diagram and realize what happened: it st
 
 The third thing that `reset` will do is to make the working directory look like the index. If you use the `--hard` option, it will continue to this stage.
 
-![Hard reset](img/reset-hard.webp)
+![Hard reset](/learn/progit/img/reset-hard.webp)
 
 *Figure 11: Hard reset*
 
@@ -191,13 +191,13 @@ So, assume we run `git reset file.txt`. This form (since you did not specify a c
 
 So it essentially just copies `file.txt` from HEAD to the index.
 
-![Mixed reset with a path](img/reset-path1.webp)
+![Mixed reset with a path](/learn/progit/img/reset-path1.webp)
 
 *Figure 12: Mixed reset with a path*
 
 This has the practical effect of *unstaging* the file. If we look at the diagram for that command and think about what `git add` does, they are exact opposites.
 
-![Staging file to index](img/reset-path2.webp)
+![Staging file to index](/learn/progit/img/reset-path2.webp)
 
 *Figure 13: Staging file to index*
 
@@ -205,7 +205,7 @@ This is why the output of the `git status` command suggests that you run this to
 
 We could just as easily not let Git assume we meant “pull the data from HEAD” by specifying a specific commit to pull that file version from. We would just run something like `git reset eb43bf file.txt`.
 
-![Soft reset with a path to a specific commit](img/reset-path3.webp)
+![Soft reset with a path to a specific commit](/learn/progit/img/reset-path3.webp)
 
 *Figure 14: Soft reset with a path to a specific commit*
 
@@ -221,19 +221,19 @@ Say you have a series of commits with messages like “oops.”, “WIP” and �
 
 Let's say you have a project where the first commit has one file, the second commit added a new file and changed the first, and the third commit changed the first file again. The second commit was a work in progress and you want to squash it down.
 
-![Git repository](img/reset-squash-r1.webp)
+![Git repository](/learn/progit/img/reset-squash-r1.webp)
 
 *Figure 15: Git repository*
 
 You can run `git reset --soft HEAD~2` to move the HEAD branch back to an older commit (the most recent commit you want to keep):
 
-![Moving HEAD with soft reset](img/reset-squash-r2.webp)
+![Moving HEAD with soft reset](/learn/progit/img/reset-squash-r2.webp)
 
 *Figure 16: Moving HEAD with soft reset*
 
 And then simply run `git commit` again:
 
-![Git repository with squashed commit](img/reset-squash-r3.webp)
+![Git repository with squashed commit](/learn/progit/img/reset-squash-r3.webp)
 
 *Figure 17: Git repository with squashed commit*
 
@@ -255,7 +255,7 @@ For instance, say we have `master` and `develop` branches which point at differe
 
 So, in both cases we're moving HEAD to point to commit A, but *how* we do so is very different. `reset` will move the branch HEAD points to, `checkout` moves HEAD itself.
 
-![git checkout and git reset](img/reset-checkout.webp)
+![git checkout and git reset](/learn/progit/img/reset-checkout.webp)
 
 *Figure 18: `git checkout` and `git reset`*
 

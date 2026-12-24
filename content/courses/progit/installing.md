@@ -36,7 +36,7 @@ $ git --version
 
 如果你想安装更新的版本，可以使用二进制安装程序。官方维护的 macOS Git 安装程序可以在 Git 官方网站下载，网址为 <https://git-scm.com/download/mac>。
 
-![Git macOS Installer.](img/git-osx-installer.webp)
+![Git macOS Installer.](/learn/progit/img/git-osx-installer.webp)
 
 *图 1：Git macOS Installer.*
 

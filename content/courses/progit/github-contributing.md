@@ -41,7 +41,7 @@ GitHub 设计了一个以拉取请求为中心的特殊合作流程。它基于�
 
 Tony 在找一些能在他的 Arduino 微控制器上运行的代码，他觉得 <https://github.com/schacon/blink> 中的代码不错。
 
-![他想要做出贡献的项目](img/blink-01-start.webp)
+![他想要做出贡献的项目](/learn/progit/img/blink-01-start.webp)
 
 *图 2：他想要做出贡献的项目*
 
@@ -102,7 +102,7 @@ To https://github.com/tonychacon/blink
 
 你也可以到“Branches”（分支）页面查看分支并创建拉取请求： `\https://github.com/<用户名>/<项目名>/branches`
 
-![拉取请求按钮](img/blink-02-pr.webp)
+![拉取请求按钮](/learn/progit/img/blink-02-pr.webp)
 
 *图 3：拉取请求按钮*
 
@@ -110,7 +110,7 @@ To https://github.com/tonychacon/blink
 
 同时我们也能看到比主分支中所“领先”（ahead）的提交（在这个例子中只有一个）以及所有将会被合并的改动与之前代码的对比。
 
-![拉取请求创建页面](img/blink-03-pull-request-open.webp)
+![拉取请求创建页面](/learn/progit/img/blink-03-pull-request-open.webp)
 
 *图 4：拉取请求创建页面*
 
@@ -126,7 +126,7 @@ To https://github.com/tonychacon/blink
 
 接下来可能会通过电子邮件进行互动，就像我们在 [第 5 章：分布式 Git](/courses/progit/learn/distributed-workflows) 中提到的工作流程那样，但是在 GitHub，这些都在线上完成。项目的拥有者可以审阅修改，只需要单击某一行，就可以对其发表评论。
 
-![对拉取请求内的特定一行发表评论](img/blink-04-pr-comment.webp)
+![对拉取请求内的特定一行发表评论](/learn/progit/img/blink-04-pr-comment.webp)
 
 *图 5：对拉取请求内的特定一行发表评论*
 
@@ -134,7 +134,7 @@ To https://github.com/tonychacon/blink
 
 每个人都能在拉取请求中发表评论。在 [图 7](/courses/progit/learn/github-contributing) 里我们可以看到项目拥有者对某行代码发表评论，并在讨论区留下了一个普通评论。你可以看到被评论的代码也会在互动中显示出来。
 
-![拉取请求讨论页面](img/blink-05-general-comment.webp)
+![拉取请求讨论页面](/learn/progit/img/blink-05-general-comment.webp)
 
 *图 7：拉取请求讨论页面*
 
@@ -142,7 +142,7 @@ To https://github.com/tonychacon/blink
 
 对现有的拉取请求添加提交并不会触发提醒，因此 Tony 在推送了他的修正后，还需要通过评论告知项目拥有者他完成了修改请求。
 
-![最终的拉取请求](img/blink-06-final.webp)
+![最终的拉取请求](/learn/progit/img/blink-06-final.webp)
 
 *图 8：最终的拉取请求*
 
@@ -174,7 +174,7 @@ To https://github.com/tonychacon/blink
 
 如果你的拉取请求由于过时或其他原因不能干净地合并，你需要进行修复才能让维护者对其进行合并。 GitHub 会对每个提交进行测试，让你知道你的拉取请求能否简洁的合并。
 
-![不能进行干净合并](img/pr-01-fail.webp)
+![不能进行干净合并](/learn/progit/img/pr-01-fail.webp)
 
 *图 9：不能进行干净合并*
 
@@ -228,7 +228,7 @@ To https://github.com/tonychacon/blink
 
 你完成了上面的步骤后，拉取请求将会自动更新并重新检查是否能干净的合并。
 
-![拉取请求现在可以干净地合并了](img/pr-02-merge-fix.webp)
+![拉取请求现在可以干净地合并了](/learn/progit/img/pr-02-merge-fix.webp)
 
 *图 10：拉取请求现在可以干净地合并了*
 
@@ -244,13 +244,13 @@ Git 的伟大之处就是你可以一直重复以上操作。如果你有一个�
 
 我们来看一个例子。假设我们对上个例子中的分支进行了变基，并为此创建一个新的拉取请求，现在我们希望能在新的拉取请求中引用旧的拉取请求。我们同时希望引用一个分叉出的项目中的议题和一个完全不同的项目中的议题，就可以像 [图 11](/courses/progit/learn/github-contributing) 这样填写描述。
 
-![在拉取请求中的交叉引用](img/mentions-01-syntax.webp)
+![在拉取请求中的交叉引用](/learn/progit/img/mentions-01-syntax.webp)
 
 *图 11：在拉取请求中的交叉引用*
 
 当我们提交了这个拉取请求，我们将会看到以上内容被渲染成这样：[图 12](/courses/progit/learn/github-contributing)
 
-![在拉取请求中渲染后的交叉引用](img/mentions-02-render.webp)
+![在拉取请求中渲染后的交叉引用](/learn/progit/img/mentions-02-render.webp)
 
 *图 12：在拉取请求中渲染后的交叉引用*
 
@@ -258,7 +258,7 @@ Git 的伟大之处就是你可以一直重复以上操作。如果你有一个�
 
 如果 Tony 回去关闭了源拉取请求，我们可以看到一个被引用的提示， GitHub 会自动的反向追踪事件并显示在拉取请求的时间轴上。这意味着任何查看这个拉取请求的人可以轻松地访问新的拉取请求。这个链接就像 [图 13](/courses/progit/learn/github-contributing) 中展示的那样。
 
-![在拉取请求中渲染后的交叉引用](img/mentions-03-closed.webp)
+![在拉取请求中渲染后的交叉引用](/learn/progit/img/mentions-03-closed.webp)
 
 *图 13：在拉取请求中渲染后的交叉引用*
 
@@ -270,7 +270,7 @@ Git 的伟大之处就是你可以一直重复以上操作。如果你有一个�
 
 查看 [图 14](/courses/progit/learn/github-contributing) 里的示例来了解如何书写评论或文本，并通过 Markdown 进行渲染。
 
-![一个 Markdown 的示例和渲染效果](img/markdown-01-example.webp)
+![一个 Markdown 的示例和渲染效果](/learn/progit/img/markdown-01-example.webp)
 
 *图 14：一个 Markdown 的示例和渲染效果*
 
@@ -290,7 +290,7 @@ GitHub 风格的 Markdown 增加了一些基础的 Markdown 中做不到的东�
 
 如果我们将这个列表加入拉取请求或议题的描述中，它将会被渲染 [图 15](/courses/progit/learn/github-contributing) 这样。
 
-![Markdown 评论中渲染后的任务列表](img/markdown-02-tasks.webp)
+![Markdown 评论中渲染后的任务列表](/learn/progit/img/markdown-02-tasks.webp)
 
 *图 15：Markdown 评论中渲染后的任务列表*
 
@@ -298,7 +298,7 @@ GitHub 风格的 Markdown 增加了一些基础的 Markdown 中做不到的东�
 
 不仅如此，GitHub 还会将你在议题和拉取请求中的任务列表整理起来集中展示。举个例子，如果你在一个拉取请求中有任务清单，你将会在所有拉取请求的总览页面上看到它的进度。这使得人们可以把一个拉取请求分解成不同的小任务，同时便于其他人了解分支的进度。你可以在 [图 16](/courses/progit/learn/github-contributing) 看到一个例子。
 
-![在拉取请求列表中的任务列表总结](img/markdown-03-task-summary.webp)
+![在拉取请求列表中的任务列表总结](/learn/progit/img/markdown-03-task-summary.webp)
 
 *图 16：在拉取请求列表中的任务列表总结*
 
@@ -321,7 +321,7 @@ for(int i=0 ; i < 5 ; i++)
 
 如果加入语言的名称，就像我们这里加入的“java”一样，GitHub 会自动尝试对摘录的片段进行语法高亮。在下面的例子中，它最终会渲染成这个样子： [图 17](/courses/progit/learn/github-contributing) 。
 
-![渲染后的代码片段示例](img/markdown-04-fenced-code.webp)
+![渲染后的代码片段示例](/learn/progit/img/markdown-04-fenced-code.webp)
 
 *图 17：渲染后的代码片段示例*
 
@@ -340,7 +340,7 @@ How big are these slings and in particular, these arrows?
 
 经过渲染后，就会变成这样： [图 18](/courses/progit/learn/github-contributing)
 
-![渲染后的引用示例](img/markdown-05-quote.webp)
+![渲染后的引用示例](/learn/progit/img/markdown-05-quote.webp)
 
 *图 18：渲染后的引用示例*
 
@@ -362,7 +362,7 @@ I :eyes: that :bug: and I :cold_sweat:.
 
 渲染之后，就会变成这样： [图 20](/courses/progit/learn/github-contributing)
 
-![使用了大量表情符号的评论](img/markdown-07-emoji.webp)
+![使用了大量表情符号的评论](/learn/progit/img/markdown-07-emoji.webp)
 
 *图 20：使用了大量表情符号的评论*
 
@@ -378,7 +378,7 @@ I :eyes: that :bug: and I :cold_sweat:.
 
 从技术层面来说，这并不是 GitHub 风格 Markdown 的功能，但是也很有用。如果不想使用 Markdown 语法来插入图片，GitHub 允许你通过拖拽图片到文本区来插入图片。
 
-![通过拖拽的方式自动插入图片](img/markdown-08-drag-drop.webp)
+![通过拖拽的方式自动插入图片](/learn/progit/img/markdown-08-drag-drop.webp)
 
 *图 21：通过拖拽的方式自动插入图片*
 

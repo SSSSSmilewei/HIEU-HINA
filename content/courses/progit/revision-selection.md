@@ -231,7 +231,7 @@ Date:   Fri Nov 7 13:47:59 2008 -0500
 
 最常用的指明提交区间语法是双点。这种语法可以让 Git 选出在一个分支中而不在另一个分支中的提交。例如，假设你的提交历史类似于 [图 1](/courses/progit/learn/revision-selection)。
 
-![区间选择的提交历史示例](img/double-dot.webp)
+![区间选择的提交历史示例](/learn/progit/img/double-dot.webp)
 
 *图 1：区间选择的提交历史示例*
 

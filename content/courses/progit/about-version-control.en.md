@@ -14,7 +14,7 @@ Many people's version-control method of choice is to copy files into another dir
 
 To deal with this issue, programmers long ago developed local VCSs that had a simple database that kept all the changes to files under revision control.
 
-![Local version control diagram](img/local.webp)
+![Local version control diagram](/learn/progit/img/local.webp)
 
 *Figure 1: Local version control diagram*
 
@@ -24,7 +24,7 @@ One of the most popular VCS tools was a system called RCS, which is still distri
 
 The next major issue that people encounter is that they need to collaborate with developers on other systems. To deal with this problem, Centralized Version Control Systems (CVCSs) were developed. These systems (such as CVS, Subversion, and Perforce) have a single server that contains all the versioned files, and a number of clients that check out files from that central place. For many years, this has been the standard for version control.
 
-![Centralized version control diagram](img/en/centralized.webp)
+![Centralized version control diagram](/learn/progit/img/en/centralized.webp)
 
 *Figure 2: Centralized version control diagram*
 
@@ -36,7 +36,7 @@ However, this setup also has some serious downsides. The most obvious is the sin
 
 This is where Distributed Version Control Systems (DVCSs) step in. In a DVCS (such as Git, Mercurial or Darcs), clients don't just check out the latest snapshot of the files; rather, they fully mirror the repository, including its full history. Thus, if any server dies, and these systems were collaborating via that server, any of the client repositories can be copied back up to the server to restore it. Every clone is really a full backup of all the data.
 
-![Distributed version control diagram](img/distributed.webp)
+![Distributed version control diagram](/learn/progit/img/distributed.webp)
 
 *Figure 3: Distributed version control diagram*
 

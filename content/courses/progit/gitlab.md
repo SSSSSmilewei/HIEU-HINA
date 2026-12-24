@@ -10,7 +10,7 @@ GitLab 是一个数据库支持的 web 应用，所以相比于其他 git 服务
 
 这里有一些可参考的方法帮你安装 GitLab 。为了更快速的启动和运行，你可以下载虚拟机镜像或者在 <https://bitnami.com/stack/gitlab> 上获取一键安装包，同时调整配置使之符合你特定的环境。 Bitnami 的一个优点在于它的登录界面（通过 alt+→ 键进入），它会告诉你安装好的 GitLab 的 IP 地址以及默认的用户名和密码。
 
-![Bitnami GitLab 虚拟机登录界面。](img/bitnami.webp)
+![Bitnami GitLab 虚拟机登录界面。](/learn/progit/img/bitnami.webp)
 
 *图 1：Bitnami GitLab 虚拟机登录界面。*
 
@@ -20,7 +20,7 @@ GitLab 是一个数据库支持的 web 应用，所以相比于其他 git 服务
 
 GitLab 的管理界面是通过网络进入的。将你的浏览器转到已经安装 GitLab 的 主机名或 IP 地址，然后以管理员身份登录即可。默认的用户名是 `admin@local.host`，默认的密码是 `5iveL!fe`（你会得到类似 请登录后尽快更换密码 的提示）。登录后，点击主栏上方靠右位置的 “Admin area” 图标进行管理。
 
-![GitLab 主栏的 “Admin area” 图标。](img/gitlab-menu.webp)
+![GitLab 主栏的 “Admin area” 图标。](/learn/progit/img/gitlab-menu.webp)
 
 *图 2：GitLab 主栏的 “Admin area” 图标。*
 
@@ -28,7 +28,7 @@ GitLab 的管理界面是通过网络进入的。将你的浏览器转到已经�
 
 GitLab 上的用户指的是对应协作者的帐号。用户帐号没有很多复杂的地方，主要是包含登录数据的用户信息集合。每一个用户账号都有一个 **命名空间** ，即该用户项目的逻辑集合。如果一个叫 jane 的用户拥有一个名称是 project 的项目，那么这个项目的 url 会是 `http://server/jane/project` 。
 
-![GitLab 用户管理界面。](img/gitlab-users.webp)
+![GitLab 用户管理界面。](/learn/progit/img/gitlab-users.webp)
 
 *图 3：GitLab 用户管理界面。*
 
@@ -40,7 +40,7 @@ GitLab 上的用户指的是对应协作者的帐号。用户帐号没有很多�
 
 一个 GitLab 的组是一些项目的集合，连同关于多少用户可以访问这些项目的数据。每一个组都有一个项目命名空间（与用户一样），所以如果一个叫 training 的组拥有一个名称是 materials 的项目，那么这个项目的 url 会是 `http://server/training/materials`。
 
-![GitLab 组管理界面。](img/gitlab-groups.webp)
+![GitLab 组管理界面。](/learn/progit/img/gitlab-groups.webp)
 
 *图 4：GitLab 组管理界面。*
 

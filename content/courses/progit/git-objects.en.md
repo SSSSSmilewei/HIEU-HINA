@@ -120,7 +120,7 @@ $ git cat-file -p 99f1a6d12cb4b6f19c8655fca46c3ecf317074e0
 
 Conceptually, the data that Git is storing looks something like this:
 
-![Simple version of the Git data model](img/data-model-1.webp)
+![Simple version of the Git data model](/learn/progit/img/data-model-1.webp)
 
 *Figure 1: Simple version of the Git data model*
 
@@ -182,7 +182,7 @@ $ git cat-file -p 3c4e9cd789d88d8d89c1073707c3585e41b0e614
 
 If you created a working directory from the new tree you just wrote, you would get the two files in the top level of the working directory and a subdirectory named `bak` that contained the first version of the `test.txt` file. You can think of the data that Git contains for these structures as being like this:
 
-![The content structure of your current Git data](img/data-model-2.webp)
+![The content structure of your current Git data](/learn/progit/img/data-model-2.webp)
 
 *Figure 2: The content structure of your current Git data*
 
@@ -274,7 +274,7 @@ $ find .git/objects -type f
 
 If you follow all the internal pointers, you get an object graph something like this:
 
-![All the reachable objects in your Git directory](img/data-model-3.webp)
+![All the reachable objects in your Git directory](/learn/progit/img/data-model-3.webp)
 
 *Figure 3: All the reachable objects in your Git directory*
 

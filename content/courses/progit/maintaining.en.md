@@ -230,11 +230,11 @@ One basic workflow is to simply merge all that work directly into your `master` 
 
 For instance, if we have a repository with work in two branches named `ruby_client` and `php_client` that looks like [Figure 1](/courses/progit/learn/maintaining), and we merge `ruby_client` followed by `php_client`, your history will end up looking like [Figure 2](/courses/progit/learn/maintaining).
 
-![History with several topic branches](img/merging-workflows-1.webp)
+![History with several topic branches](/learn/progit/img/merging-workflows-1.webp)
 
 *Figure 1: History with several topic branches*
 
-![After a topic branch merge](img/merging-workflows-2.webp)
+![After a topic branch merge](/learn/progit/img/merging-workflows-2.webp)
 
 *Figure 2: After a topic branch merge*
 
@@ -242,15 +242,15 @@ That is probably the simplest workflow, but it can possibly be problematic if yo
 
 If you have a more important project, you might want to use a two-phase merge cycle. In this scenario, you have two long-running branches, `master` and `develop`, in which you determine that `master` is updated only when a very stable release is cut and all new code is integrated into the `develop` branch. You regularly push both of these branches to the public repository. Each time you have a new topic branch to merge in ([Figure 3](/courses/progit/learn/maintaining)), you merge it into `develop` ([Figure 4](/courses/progit/learn/maintaining)); then, when you tag a release, you fast-forward `master` to wherever the now-stable `develop` branch is ([Figure 5](/courses/progit/learn/maintaining)).
 
-![Before a topic branch merge](img/merging-workflows-3.webp)
+![Before a topic branch merge](/learn/progit/img/merging-workflows-3.webp)
 
 *Figure 3: Before a topic branch merge*
 
-![After a topic branch merge](img/merging-workflows-4.webp)
+![After a topic branch merge](/learn/progit/img/merging-workflows-4.webp)
 
 *Figure 4: After a topic branch merge*
 
-![After a project release](img/merging-workflows-5.webp)
+![After a project release](/learn/progit/img/merging-workflows-5.webp)
 
 *Figure 5: After a project release*
 
@@ -260,13 +260,13 @@ This way, when people clone your project's repository, they can either check out
 
 The Git project has four long-running branches: `master`, `next`, and `seen` (formerly 'pu' — proposed updates) for new work, and `maint` for maintenance backports. When new work is introduced by contributors, it's collected into topic branches in the maintainer's repository in a manner similar to what we've described (see [Figure 6](/courses/progit/learn/maintaining)). At this point, the topics are evaluated to determine whether they're safe and ready for consumption or whether they need more work. If they're safe, they're merged into `next`, and that branch is pushed up so everyone can try the topics integrated together.
 
-![Managing a complex series of parallel contributed topic branches](img/large-merges-1.webp)
+![Managing a complex series of parallel contributed topic branches](/learn/progit/img/large-merges-1.webp)
 
 *Figure 6: Managing a complex series of parallel contributed topic branches*
 
 If the topics still need work, they're merged into `seen` instead. When it's determined that they're totally stable, the topics are re-merged into `master`. The `next` and `seen` branches are then rebuilt from the `master`. This means `master` almost always moves forward, `next` is rebased occasionally, and `seen` is rebased even more often:
 
-![Merging contributed topic branches into long-term integration branches](img/large-merges-2.webp)
+![Merging contributed topic branches into long-term integration branches](/learn/progit/img/large-merges-2.webp)
 
 *Figure 7: Merging contributed topic branches into long-term integration branches*
 
@@ -278,7 +278,7 @@ Other maintainers prefer to rebase or cherry-pick contributed work on top of the
 
 The other way to move introduced work from one branch to another is to cherry-pick it. A cherry-pick in Git is like a rebase for a single commit. It takes the patch that was introduced in a commit and tries to reapply it on the branch you're currently on. This is useful if you have a number of commits on a topic branch and you want to integrate only one of them, or if you only have one commit on a topic branch and you'd prefer to cherry-pick it rather than run rebase. For example, suppose you have a project that looks like this:
 
-![Example history before a cherry-pick](img/rebasing-1.webp)
+![Example history before a cherry-pick](/learn/progit/img/rebasing-1.webp)
 
 *Figure 8: Example history before a cherry-pick*
 
@@ -293,7 +293,7 @@ Finished one cherry-pick.
 
 This pulls the same change introduced in `e43a6`, but you get a new commit SHA-1 value, because the date applied is different. Now your history looks like this:
 
-![History after cherry-picking a commit on a topic branch](img/rebasing-2.webp)
+![History after cherry-picking a commit on a topic branch](/learn/progit/img/rebasing-2.webp)
 
 *Figure 9: History after cherry-picking a commit on a topic branch*
 

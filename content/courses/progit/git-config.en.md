@@ -260,7 +260,7 @@ $ git diff 32d1776b1^ 32d1776b1
 
 Instead of getting the diff output on the command line, Git fires up P4Merge, which looks something like this:
 
-![P4Merge](img/p4merge.webp)
+![P4Merge](/learn/progit/img/p4merge.webp)
 
 *Figure 1: P4Merge*
 

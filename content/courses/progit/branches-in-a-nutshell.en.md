@@ -23,13 +23,13 @@ When you create the commit by running `git commit`, Git checksums each subdirect
 
 Your Git repository now contains five objects: three *blobs* (each representing the contents of one of the three files), one *tree* that lists the contents of the directory and specifies which file names are stored as which blobs, and one *commit* with the pointer to that root tree and all the commit metadata.
 
-![A commit and its tree](img/commit-and-tree.webp)
+![A commit and its tree](/learn/progit/img/commit-and-tree.webp)
 
 *Figure 1: A commit and its tree*
 
 If you make some changes and commit again, the next commit stores a pointer to the commit that came immediately before it.
 
-![Commits and their parents](img/commits-and-parents.webp)
+![Commits and their parents](/learn/progit/img/commits-and-parents.webp)
 
 *Figure 2: Commits and their parents*
 
@@ -39,7 +39,7 @@ A branch in Git is simply a lightweight movable pointer to one of these commits.
 >
 > The “master” branch in Git is not a special branch. It is exactly like any other branch. The only reason nearly every repository has one is that the `git init` command creates it by default and most people don't bother to change it.
 
-![A branch and its commit history](img/branch-and-history.webp)
+![A branch and its commit history](/learn/progit/img/branch-and-history.webp)
 
 *Figure 3: A branch and its commit history*
 
@@ -53,13 +53,13 @@ $ git branch testing
 
 This creates a new pointer to the same commit you're currently on.
 
-![Two branches pointing into the same series of commits](img/two-branches.webp)
+![Two branches pointing into the same series of commits](/learn/progit/img/two-branches.webp)
 
 *Figure 4: Two branches pointing into the same series of commits*
 
 How does Git know what branch you're currently on? It keeps a special pointer called `HEAD`. Note that this is a lot different than the concept of `HEAD` in other VCSs you may be used to, such as Subversion or CVS. In Git, this is a pointer to the local branch you're currently on. In this case, you're still on `master`. The `git branch` command only *created* a new branch — it didn't switch to that branch.
 
-![HEAD pointing to a branch](img/head-to-master.webp)
+![HEAD pointing to a branch](/learn/progit/img/head-to-master.webp)
 
 *Figure 5: HEAD pointing to a branch*
 
@@ -84,7 +84,7 @@ $ git checkout testing
 
 This moves `HEAD` to point to the `testing` branch.
 
-![HEAD points to the current branch](img/head-to-testing.webp)
+![HEAD points to the current branch](/learn/progit/img/head-to-testing.webp)
 
 *Figure 6: HEAD points to the current branch*
 
@@ -95,7 +95,7 @@ $ vim test.rb
 $ git commit -a -m 'Make a change'
 ```
 
-![The HEAD branch moves forward when a commit is made](img/advance-testing.webp)
+![The HEAD branch moves forward when a commit is made](/learn/progit/img/advance-testing.webp)
 
 *Figure 7: The HEAD branch moves forward when a commit is made*
 
@@ -113,7 +113,7 @@ $ git checkout master
 >
 > To show commit history for the desired branch you have to explicitly specify it: `git log testing`. To show all of the branches, add `--all` to your `git log` command.
 
-![HEAD moves when you checkout](img/checkout-master.webp)
+![HEAD moves when you checkout](/learn/progit/img/checkout-master.webp)
 
 *Figure 8: HEAD moves when you checkout*
 
@@ -132,7 +132,7 @@ $ git commit -a -m 'Make other changes'
 
 Now your project history has diverged (see [Figure 9](/courses/progit/learn/branches-in-a-nutshell)). You created and switched to a branch, did some work on it, and then switched back to your main branch and did other work. Both of those changes are isolated in separate branches: you can switch back and forth between the branches and merge them together when you're ready. And you did all that with simple `branch`, `checkout`, and `commit` commands.
 
-![Divergent history](img/advance-master.webp)
+![Divergent history](/learn/progit/img/advance-master.webp)
 
 *Figure 9: Divergent history*
 

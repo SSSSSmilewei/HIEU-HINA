@@ -18,7 +18,7 @@ Before we start looking at the specific use cases, here's a quick note about com
 
 First, your submissions should not contain any whitespace errors. Git provides an easy way to check for this — before you commit, run `git diff --check`, which identifies possible whitespace errors and lists them for you.
 
-![Output of git diff --check](img/git-diff-check.webp)
+![Output of git diff --check](/learn/progit/img/git-diff-check.webp)
 
 *Figure 1: Output of `git diff --check`*
 
@@ -129,7 +129,7 @@ From john@githost:simplegit
 
 At this point, John's local repository looks something like this:
 
-![John's divergent history](img/small-team-1.webp)
+![John's divergent history](/learn/progit/img/small-team-1.webp)
 
 *Figure 2: John's divergent history*
 
@@ -144,7 +144,7 @@ Merge made by the 'recursive' strategy.
 
 As long as that local merge goes smoothly, John's updated history will now look like this:
 
-![John's repository after merging origin/master](img/small-team-2.webp)
+![John's repository after merging origin/master](/learn/progit/img/small-team-2.webp)
 
 *Figure 3: John's repository after merging `origin/master`*
 
@@ -159,13 +159,13 @@ To john@githost:simplegit.git
 
 In the end, John's commit history will look like this:
 
-![John's history after pushing to the origin server](img/small-team-3.webp)
+![John's history after pushing to the origin server](/learn/progit/img/small-team-3.webp)
 
 *Figure 4: John's history after pushing to the `origin` server*
 
 In the meantime, Jessica has created a new topic branch called `issue54`, and made three commits to that branch. She hasn't fetched John's changes yet, so her commit history looks like this:
 
-![Jessica's topic branch](img/small-team-4.webp)
+![Jessica's topic branch](/learn/progit/img/small-team-4.webp)
 
 *Figure 5: Jessica's topic branch*
 
@@ -181,7 +181,7 @@ From jessica@githost:simplegit
 
 That pulls down the work John has pushed up in the meantime. Jessica's history now looks like this:
 
-![Jessica's history after fetching John's changes](img/small-team-5.webp)
+![Jessica's history after fetching John's changes](/learn/progit/img/small-team-5.webp)
 
 *Figure 6: Jessica's history after fetching John's changes*
 
@@ -233,7 +233,7 @@ Merge made by the 'recursive' strategy.
 
 Everything merges cleanly, and Jessica's history now looks like this:
 
-![Jessica's history after merging John's changes](img/small-team-6.webp)
+![Jessica's history after merging John's changes](/learn/progit/img/small-team-6.webp)
 
 *Figure 7: Jessica's history after merging John's changes*
 
@@ -248,13 +248,13 @@ To jessica@githost:simplegit.git
 
 Each developer has committed a few times and merged each other's work successfully.
 
-![Jessica's history after pushing all changes back to the server](img/small-team-7.webp)
+![Jessica's history after pushing all changes back to the server](/learn/progit/img/small-team-7.webp)
 
 *Figure 8: Jessica's history after pushing all changes back to the server*
 
 That is one of the simplest workflows. You work for a while (generally in a topic branch), and merge that work into your `master` branch when it's ready to be integrated. When you want to share that work, you fetch and merge your `master` from `origin/master` if it has changed, and finally push to the `master` branch on the server. The general sequence is something like this:
 
-![General sequence of events for a simple multiple-developer Git workflow](img/small-team-flow.webp)
+![General sequence of events for a simple multiple-developer Git workflow](/learn/progit/img/small-team-flow.webp)
 
 *Figure 9: General sequence of events for a simple multiple-developer Git workflow*
 
@@ -309,7 +309,7 @@ $ git commit -am 'Add ls-files'
 
 Jessica's repository now looks like this:
 
-![Jessica's initial commit history](img/managed-team-1.webp)
+![Jessica's initial commit history](/learn/progit/img/managed-team-1.webp)
 
 *Figure 10: Jessica's initial commit history*
 
@@ -389,19 +389,19 @@ To jessica@githost:simplegit.git
 
 Jessica's commit history now looks something like this:
 
-![Jessica's history after committing on a feature branch](img/managed-team-2.webp)
+![Jessica's history after committing on a feature branch](/learn/progit/img/managed-team-2.webp)
 
 *Figure 11: Jessica's history after committing on a feature branch*
 
 At some point, Jessica, Josie, and John inform the integrators that the `featureA` and `featureBee` branches on the server are ready for integration into the mainline. After the integrators merge these branches into the mainline, a fetch will bring down the new merge commit, making the history look like this:
 
-![Jessica's history after merging both her topic branches](img/managed-team-3.webp)
+![Jessica's history after merging both her topic branches](/learn/progit/img/managed-team-3.webp)
 
 *Figure 12: Jessica's history after merging both her topic branches*
 
 Many groups switch to Git because of this ability to have multiple teams working in parallel, merging the different lines of work late in the process. The ability of smaller subgroups of a team to collaborate via remote branches without necessarily having to involve or impede the entire team is a huge benefit of Git. The sequence for the workflow you saw here is something like this:
 
-![Basic sequence of this managed-team workflow](img/en/managed-team-flow.webp)
+![Basic sequence of this managed-team workflow](/learn/progit/img/en/managed-team-flow.webp)
 
 *Figure 13: Basic sequence of this managed-team workflow*
 
@@ -477,7 +477,7 @@ $ git fetch origin
 
 Now, each of your topics is contained within a silo — similar to a patch queue — that you can rewrite, rebase, and modify without the topics interfering or interdepending on each other, like so:
 
-![Initial commit history with featureB work](img/public-small-1.webp)
+![Initial commit history with featureB work](/learn/progit/img/public-small-1.webp)
 
 *Figure 14: Initial commit history with `featureB` work*
 
@@ -491,7 +491,7 @@ $ git push -f myfork featureA
 
 This rewrites your history to now look like [Figure 15](/courses/progit/learn/contributing).
 
-![Commit history after featureA work](img/public-small-2.webp)
+![Commit history after featureA work](/learn/progit/img/public-small-2.webp)
 
 *Figure 15: Commit history after `featureA` work*
 
@@ -511,7 +511,7 @@ The `--squash` option takes all the work on the merged branch and squashes it in
 
 At this point, you can notify the maintainer that you've made the requested changes, and that they can find those changes in your `featureBv2` branch.
 
-![Commit history after featureBv2 work](img/public-small-3.webp)
+![Commit history after featureBv2 work](/learn/progit/img/public-small-3.webp)
 
 *Figure 16: Commit history after `featureBv2` work*
 

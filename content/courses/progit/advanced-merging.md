@@ -459,7 +459,7 @@ index 0399cd5,59727f0..e1d0799
 
 合并提交并无不同。假设现在在一个主题分支上工作，不小心将其合并到 `master` 中，现在提交历史看起来是这样：
 
-![意外的合并提交](img/undomerge-start.webp)
+![意外的合并提交](/learn/progit/img/undomerge-start.webp)
 
 *图 1：意外的合并提交*
 
@@ -469,7 +469,7 @@ index 0399cd5,59727f0..e1d0799
 
 如果这个不想要的合并提交只存在于你的本地仓库中，最简单且最好的解决方案是移动分支到你想要它指向的地方。大多数情况下，如果你在错误的 `git merge` 后运行 `git reset --hard HEAD~`，这会重置分支指向所以它们看起来像这样：
 
-![在 git reset --hard HEAD~ 之后的历史](img/undomerge-reset.webp)
+![在 git reset --hard HEAD~ 之后的历史](/learn/progit/img/undomerge-reset.webp)
 
 *图 2：在 `git reset --hard HEAD~` 之后的历史*
 
@@ -494,7 +494,7 @@ $ git revert -m 1 HEAD
 
 有还原提交的历史看起来像这样：
 
-![在 git revert -m 1 后的历史](img/undomerge-revert.webp)
+![在 git revert -m 1 后的历史](/learn/progit/img/undomerge-revert.webp)
 
 *图 3：在 `git revert -m 1` 后的历史*
 
@@ -507,7 +507,7 @@ Already up-to-date.
 
 `topic` 中并没有东西不能从 `master` 中追踪到达。更糟的是，如果你在 `topic` 中增加工作然后再次合并，Git 只会引入被还原的合并 *之后* 的修改。
 
-![含有坏掉合并的历史](img/undomerge-revert2.webp)
+![含有坏掉合并的历史](/learn/progit/img/undomerge-revert2.webp)
 
 *图 4：含有坏掉合并的历史*
 
@@ -519,7 +519,7 @@ $ git revert ^M
 $ git merge topic
 ```
 
-![在重新合并一个还原合并后的历史](img/undomerge-revert3.webp)
+![在重新合并一个还原合并后的历史](/learn/progit/img/undomerge-revert3.webp)
 
 *图 5：在重新合并一个还原合并后的历史*
 

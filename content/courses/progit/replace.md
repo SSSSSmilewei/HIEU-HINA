@@ -23,7 +23,7 @@ c1822cf first commit
 
 我们想将其分成拆分成两条历史。第一个到第四个提交的作为第一个历史版本。第四、第五个提交的作为最近的第二个历史版本。
 
-![](img/replace1.webp)
+![](/learn/progit/img/replace1.webp)
 
 *图 1*
 
@@ -39,7 +39,7 @@ c6e1e95 (history) fourth commit
 c1822cf first commit
 ```
 
-![](img/replace2.webp)
+![](/learn/progit/img/replace2.webp)
 
 *图 2*
 
@@ -82,7 +82,7 @@ $ echo 'get history from blah blah blah' | git commit-tree 9c68fdc^{tree}
 >
 > `commit-tree` 命令属于底层指令。有许多指令并非直接使用，而是被 **其他的** Git 命令用来做更小一些的工作。有时当我们做一些像这样的奇怪事情时，它们允许我们做一些不适用于日常使用但真正底层的东西。更多关于底层命令的内容请参见 [“底层命令与上层命令”](/courses/progit/learn/plumbing-porcelain)。
 
-![](img/replace3.webp)
+![](/learn/progit/img/replace3.webp)
 
 *图 3*
 
@@ -95,7 +95,7 @@ Applying: fourth commit
 Applying: fifth commit
 ```
 
-![](img/replace4.webp)
+![](/learn/progit/img/replace4.webp)
 
 *图 4*
 
@@ -152,7 +152,7 @@ c1822cf first commit
 
 很酷，是不是？不用改变上游的 SHA-1 我们就能用一个提交来替换历史中的所有不同的提交，并且所有的工具（`bisect`，`blame` 等）也都奏效。
 
-![](img/replace5.webp)
+![](/learn/progit/img/replace5.webp)
 
 *图 5*
 

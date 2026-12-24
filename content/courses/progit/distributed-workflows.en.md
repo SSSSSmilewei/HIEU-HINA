@@ -12,7 +12,7 @@ In contrast with Centralized Version Control Systems (CVCSs), the distributed na
 
 In centralized systems, there is generally a single collaboration model — the centralized workflow. One central hub, or *repository*, can accept code, and everyone synchronizes their work with it. A number of developers are nodes — consumers of that hub — and synchronize with that centralized location.
 
-![Centralized workflow](img/centralized-workflow.webp)
+![Centralized workflow](/learn/progit/img/centralized-workflow.webp)
 
 *Figure 1: Centralized workflow*
 
@@ -35,7 +35,7 @@ Because Git allows you to have multiple remote repositories, it's possible to ha
 5. The maintainer adds the contributor's repository as a remote and merges locally.
 6. The maintainer pushes merged changes to the main repository.
 
-![Integration-manager workflow](img/integration-manager.webp)
+![Integration-manager workflow](/learn/progit/img/integration-manager.webp)
 
 *Figure 2: Integration-manager workflow*
 
@@ -50,7 +50,7 @@ This is a variant of a multiple-repository workflow. It's generally used by huge
 3. The dictator merges the lieutenants' `master` branches into the dictator's `master` branch.
 4. Finally, the dictator pushes that `master` branch to the reference repository so the other developers can rebase on it.
 
-![Benevolent dictator workflow](img/benevolent-dictator.webp)
+![Benevolent dictator workflow](/learn/progit/img/benevolent-dictator.webp)
 
 *Figure 3: Benevolent dictator workflow*
 

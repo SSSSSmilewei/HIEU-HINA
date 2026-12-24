@@ -243,7 +243,7 @@ Now that you can specify individual commits, let's see how to specify ranges of 
 
 The most common range specification is the double-dot syntax. This basically asks Git to resolve a range of commits that are reachable from one commit but aren't reachable from another. For example, say you have a commit history that looks like [Figure 1](/courses/progit/learn/revision-selection).
 
-![Example history for range selection](img/double-dot.webp)
+![Example history for range selection](/learn/progit/img/double-dot.webp)
 
 *Figure 1: Example history for range selection*
 

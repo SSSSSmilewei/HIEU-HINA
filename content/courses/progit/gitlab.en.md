@@ -21,7 +21,7 @@ For more information read the [GitLab Community Edition (CE) readme](https://git
 
 GitLab's administration interface is accessed over the web. Simply point your browser to the hostname or IP address where GitLab is installed, and log in as the `root` user. The password will depend on your installation type but by default, Omnibus GitLab automatically generates a password for and stores it to /etc/gitlab/initial_root_password for at least 24 hours. Follow the documentation for more details. After you've logged in, click the “Admin area” icon in the menu at the top right.
 
-![The “Admin area” item in the GitLab menu](img/gitlab-menu.webp)
+![The “Admin area” item in the GitLab menu](/learn/progit/img/gitlab-menu.webp)
 
 *Figure 1: The “Admin area” item in the GitLab menu*
 
@@ -29,7 +29,7 @@ GitLab's administration interface is accessed over the web. Simply point your br
 
 Everybody using your GitLab server must have a user account. User accounts are quite simple, they mainly contain personal information attached to login data. Each user account has a **namespace**, which is a logical grouping of projects that belong to that user. If the user jane had a project named project, that project's URL would be `http://server/jane/project`.
 
-![The GitLab user administration screen](img/gitlab-users.webp)
+![The GitLab user administration screen](/learn/progit/img/gitlab-users.webp)
 
 *Figure 2: The GitLab user administration screen*
 
@@ -41,7 +41,7 @@ You can remove a user account in two ways: “Blocking” a user prevents them f
 
 A GitLab group is a collection of projects, along with data about how users can access those projects. Each group has a project namespace (the same way that users do), so if the group training has a project materials, its URL would be `http://server/training/materials`.
 
-![The GitLab group administration screen](img/gitlab-groups.webp)
+![The GitLab group administration screen](/learn/progit/img/gitlab-groups.webp)
 
 *Figure 3: The GitLab group administration screen*
 

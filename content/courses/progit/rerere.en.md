@@ -30,7 +30,7 @@ end
 
 In one branch we change the word “hello” to “hola”, then in another branch we change the “world” to “mundo”, just like before.
 
-![Two branches changing the same part of the same file differently](img/rerere1.webp)
+![Two branches changing the same part of the same file differently](/learn/progit/img/rerere1.webp)
 
 *Figure 1: Two branches changing the same part of the same file differently*
 
@@ -127,7 +127,7 @@ Recorded resolution for 'hello.rb'.
 
 You can see that it "Recorded resolution for FILE".
 
-![Recorded resolution for FILE](img/rerere2.webp)
+![Recorded resolution for FILE](/learn/progit/img/rerere2.webp)
 
 *Figure 2: Recorded resolution for FILE*
 
@@ -184,7 +184,7 @@ index a440db6,54336ba..0000000
   end
 ```
 
-![Automatically resolved merge conflict using previous resolution](img/rerere3.webp)
+![Automatically resolved merge conflict using previous resolution](/learn/progit/img/rerere3.webp)
 
 *Figure 3: Automatically resolved merge conflict using previous resolution*
 

@@ -14,7 +14,7 @@
 
 为了解决这个问题，人们很久以前就开发了许多种本地版本控制系统，大多都是采用某种简单的数据库来记录文件的历次更新差异。
 
-![本地版本控制.](img/local.webp)
+![本地版本控制.](/learn/progit/img/local.webp)
 
 *图 1：本地版本控制.*
 
@@ -24,7 +24,7 @@
 
 接下来人们又遇到一个问题，如何让在不同系统上的开发者协同工作？于是，集中化的版本控制系统（Centralized Version Control Systems，简称 CVCS）应运而生。这类系统，诸如 CVS、Subversion 以及 Perforce 等，都有一个单一的集中管理的服务器，保存所有文件的修订版本，而协同工作的人们都通过客户端连到这台服务器，取出最新的文件或者提交更新。 多年以来，这已成为版本控制系统的标准做法。
 
-![集中化的版本控制.](img/centralized.webp)
+![集中化的版本控制.](/learn/progit/img/centralized.webp)
 
 *图 2：集中化的版本控制.*
 
@@ -36,7 +36,7 @@
 
 于是分布式版本控制系统（Distributed Version Control System，简称 DVCS）面世了。在这类系统中，像 Git、Mercurial 以及 Darcs 等，客户端并不只提取最新版本的文件快照，而是把代码仓库完整地镜像下来，包括完整的历史记录。这么一来，任何一处协同工作用的服务器发生故障，事后都可以用任何一个镜像出来的本地仓库恢复。因为每一次的克隆操作，实际上都是一次对代码仓库的完整备份。
 
-![分布式版本控制.](img/distributed.webp)
+![分布式版本控制.](/learn/progit/img/distributed.webp)
 
 *图 3：分布式版本控制.*
 

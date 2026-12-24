@@ -51,7 +51,7 @@ fdf4fc3344e67ab068f836878b6c4951e3b15f3d First commit
 
 Now, your Git database conceptually looks something like this:
 
-![Git directory objects with branch head references included](img/data-model-4.webp)
+![Git directory objects with branch head references included](/learn/progit/img/data-model-4.webp)
 
 *Figure 1: Git directory objects with branch head references included*
 

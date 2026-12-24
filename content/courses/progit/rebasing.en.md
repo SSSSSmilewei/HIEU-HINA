@@ -8,13 +8,13 @@ In Git, there are two main ways to integrate changes from one branch into anothe
 
 If you go back to an earlier example from [“Basic Merging”](/courses/progit/learn/branching-and-merging), you can see that you diverged your work and made commits on two different branches.
 
-![Simple divergent history](img/basic-rebase-1.webp)
+![Simple divergent history](/learn/progit/img/basic-rebase-1.webp)
 
 *Figure 1: Simple divergent history*
 
 The easiest way to integrate the branches, as we've already covered, is the `merge` command. It performs a three-way merge between the two latest branch snapshots (`C3` and `C4`) and the most recent common ancestor of the two (`C2`), creating a new snapshot (and commit).
 
-![Merging to integrate diverged work history](img/basic-rebase-2.webp)
+![Merging to integrate diverged work history](/learn/progit/img/basic-rebase-2.webp)
 
 *Figure 2: Merging to integrate diverged work history*
 
@@ -31,7 +31,7 @@ Applying: added staged command
 
 This operation works by going to the common ancestor of the two branches (the one you're on and the one you're rebasing onto), getting the diff introduced by each commit of the branch you're on, saving those diffs to temporary files, resetting the current branch to the same commit as the branch you are rebasing onto, and finally applying each change in turn.
 
-![Rebasing the change introduced in C4 onto C3](img/basic-rebase-3.webp)
+![Rebasing the change introduced in C4 onto C3](/learn/progit/img/basic-rebase-3.webp)
 
 *Figure 3: Rebasing the change introduced in `C4` onto `C3`*
 
@@ -42,7 +42,7 @@ $ git checkout master
 $ git merge experiment
 ```
 
-![Fast-forwarding the master branch](img/basic-rebase-4.webp)
+![Fast-forwarding the master branch](/learn/progit/img/basic-rebase-4.webp)
 
 *Figure 4: Fast-forwarding the `master` branch*
 
@@ -56,7 +56,7 @@ Note that the snapshot pointed to by the final commit you end up with, whether i
 
 You can also have your rebase replay on something other than the rebase target branch. Take a history like [Figure 5](/courses/progit/learn/rebasing), for example. You branched a topic branch (`server`) to add some server-side functionality to your project, and made a commit. Then, you branched off that to make the client-side changes (`client`) and committed a few times. Finally, you went back to your `server` branch and did a few more commits.
 
-![A history with a topic branch off another topic branch](img/interesting-rebase-1.webp)
+![A history with a topic branch off another topic branch](/learn/progit/img/interesting-rebase-1.webp)
 
 *Figure 5: A history with a topic branch off another topic branch*
 
@@ -68,7 +68,7 @@ $ git rebase --onto master server client
 
 This basically says, “Take the `client` branch, figure out the patches since it diverged from the `server` branch, and replay these patches in the `client` branch as if it was based directly off the `master` branch instead.” It's a bit complex, but the result is pretty cool.
 
-![Rebasing a topic branch off another topic branch](img/interesting-rebase-2.webp)
+![Rebasing a topic branch off another topic branch](/learn/progit/img/interesting-rebase-2.webp)
 
 *Figure 6: Rebasing a topic branch off another topic branch*
 
@@ -79,7 +79,7 @@ $ git checkout master
 $ git merge client
 ```
 
-![Fast-forwarding your master branch to include the client branch changes](img/interesting-rebase-3.webp)
+![Fast-forwarding your master branch to include the client branch changes](/learn/progit/img/interesting-rebase-3.webp)
 
 *Figure 7: Fast-forwarding your `master` branch to include the `client` branch changes*
 
@@ -91,7 +91,7 @@ $ git rebase master server
 
 This replays your `server` work on top of your `master` work, as shown in [Figure 8](/courses/progit/learn/rebasing).
 
-![Rebasing your server branch on top of your master branch](img/interesting-rebase-4.webp)
+![Rebasing your server branch on top of your master branch](/learn/progit/img/interesting-rebase-4.webp)
 
 *Figure 8: Rebasing your `server` branch on top of your `master` branch*
 
@@ -109,7 +109,7 @@ $ git branch -d client
 $ git branch -d server
 ```
 
-![Final commit history](img/interesting-rebase-5.webp)
+![Final commit history](/learn/progit/img/interesting-rebase-5.webp)
 
 *Figure 9: Final commit history*
 
@@ -125,25 +125,25 @@ When you rebase stuff, you're abandoning existing commits and creating new ones 
 
 Let's look at an example of how rebasing work that you've made public can cause problems. Suppose you clone from a central server and then do some work off that. Your commit history looks like this:
 
-![Clone a repository, and base some work on it](img/perils-of-rebasing-1.webp)
+![Clone a repository, and base some work on it](/learn/progit/img/perils-of-rebasing-1.webp)
 
 *Figure 10: Clone a repository, and base some work on it*
 
 Now, someone else does more work that includes a merge, and pushes that work to the central server. You fetch it and merge the new remote branch into your work, making your history look something like this:
 
-![Fetch more commits, and merge them into your work](img/perils-of-rebasing-2.webp)
+![Fetch more commits, and merge them into your work](/learn/progit/img/perils-of-rebasing-2.webp)
 
 *Figure 11: Fetch more commits, and merge them into your work*
 
 Next, the person who pushed the merged work decides to go back and rebase their work instead; they do a `git push --force` to overwrite the history on the server. You then fetch from that server, bringing down the new commits.
 
-![Someone pushes rebased commits, abandoning commits you've based your work on](img/perils-of-rebasing-3.webp)
+![Someone pushes rebased commits, abandoning commits you've based your work on](/learn/progit/img/perils-of-rebasing-3.webp)
 
 *Figure 12: Someone pushes rebased commits, abandoning commits you've based your work on*
 
 Now you're both in a pickle. If you do a `git pull`, you'll create a merge commit which includes both lines of history, and your repository will look like this:
 
-![You merge in the same work again into a new merge commit](img/perils-of-rebasing-4.webp)
+![You merge in the same work again into a new merge commit](/learn/progit/img/perils-of-rebasing-4.webp)
 
 *Figure 13: You merge in the same work again into a new merge commit*
 
@@ -166,7 +166,7 @@ For instance, in the previous scenario, if instead of doing a merge when we're a
 
 So instead of the result we see in [Figure 13](/courses/progit/learn/rebasing), we would end up with something more like [Figure 14](/courses/progit/learn/rebasing).
 
-![Rebase on top of force-pushed rebase work](img/perils-of-rebasing-5.webp)
+![Rebase on top of force-pushed rebase work](/learn/progit/img/perils-of-rebasing-5.webp)
 
 *Figure 14: Rebase on top of force-pushed rebase work*
 

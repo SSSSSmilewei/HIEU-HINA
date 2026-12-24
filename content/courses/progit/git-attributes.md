@@ -144,11 +144,11 @@ $Id: 42812b7653c7b88933f8a9d6cad0ca16714b9bb3 $
 
 因此 Git 属性提供了另一种方法：我们可以编写自己的过滤器来实现文件提交或检出时的关键字替换。一个过滤器由“clean”和“smudge”两个子过滤器组成。在 `.gitattributes` 文件中，你能对特定的路径设置一个过滤器，然后设置文件检出前的处理脚本（“smudge”，见 [图 1](/courses/progit/learn/git-attributes)）和文件暂存前的处理脚本（“clean”，见 [图 2](/courses/progit/learn/git-attributes)）。这两个过滤器能够被用来做各种有趣的事。
 
-![“smudge”过滤器会在文件被检出时触发](img/smudge.webp)
+![“smudge”过滤器会在文件被检出时触发](/learn/progit/img/smudge.webp)
 
 *图 1：“smudge”过滤器会在文件被检出时触发*
 
-![“clean”过滤器会在文件被暂存时触发](img/clean.webp)
+![“clean”过滤器会在文件被暂存时触发](/learn/progit/img/clean.webp)
 
 *图 2：“clean”过滤器会在文件被暂存时触发*
 

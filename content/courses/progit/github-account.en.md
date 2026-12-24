@@ -56,7 +56,7 @@ If you happen to have uploaded an avatar to the popular Gravatar service (often 
 
 The way that GitHub maps your Git commits to your user is by email address. If you use multiple email addresses in your commits and you want GitHub to link them up properly, you need to add all the email addresses you have used to the Emails section of the admin section.
 
-![Add all your email addresses](img/email-settings.webp)
+![Add all your email addresses](/learn/progit/img/email-settings.webp)
 
 *Figure 6: Add all your email addresses*
 

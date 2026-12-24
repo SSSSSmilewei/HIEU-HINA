@@ -18,13 +18,13 @@ GitHub 仓库管理中的钩子与服务区块是 GitHub 与外部系统交互�
 
 首先我们来看一下服务。钩子与服务整合都可以在仓库的设置区块中找到，就在我们之前添加协作者与改变项目的默认分支的地方。在 “Webhooks and Services” 标签下你会看到与 [图 1](/courses/progit/learn/github-scripting) 类似的内容。
 
-![服务与钩子配置区域](img/scripting-01-services.webp)
+![服务与钩子配置区域](/learn/progit/img/scripting-01-services.webp)
 
 *图 1：服务与钩子配置区域*
 
 有许多可以选择的服务，大多数是整合到其他的商业与开源系统中。它们中的大多数是为了整合持续集成服务、BUG 与问题追踪系统、聊天室系统与文档系统。我们将会通过设置一个非常简单的例子来介绍。如果从 “Add Service” 选择 “email”，会得到一个类似 [图 2](/courses/progit/learn/github-scripting) 的配置屏幕。
 
-![电子邮件服务配置](img/scripting-02-email-service.webp)
+![电子邮件服务配置](/learn/progit/img/scripting-02-email-service.webp)
 
 *图 2：电子邮件服务配置*
 
@@ -40,7 +40,7 @@ GitHub 仓库管理中的钩子与服务区块是 GitHub 与外部系统交互�
 
 为了启用一个钩子，点击 [图 1](/courses/progit/learn/github-scripting) 中的 “Add webhook” 按钮。这会将你引导至一个类似 [图 3](/courses/progit/learn/github-scripting) 的页面。
 
-![Web 钩子配置](img/scripting-03-webhook.webp)
+![Web 钩子配置](/learn/progit/img/scripting-03-webhook.webp)
 
 *图 3：Web 钩子配置*
 
@@ -175,7 +175,7 @@ $ curl -H "Content-Type: application/json" \
 
 现在如果进入到那个问题，可以看到我们刚刚发布的评论，像 [图 6](/courses/progit/learn/github-scripting) 一样。
 
-![从 GitHub API 发布的一条评论](img/scripting-06-comment.webp)
+![从 GitHub API 发布的一条评论](/learn/progit/img/scripting-06-comment.webp)
 
 *图 6：从 GitHub API 发布的一条评论*
 
@@ -237,7 +237,7 @@ end
 
 如果某人在 GitHub 中打开了一个新的拉取请求并且这个钩子已经设置，会看到类似 [图 7](/courses/progit/learn/github-scripting) 的信息。
 
-![通过 API 的提交状态](img/scripting-07-status.webp)
+![通过 API 的提交状态](/learn/progit/img/scripting-07-status.webp)
 
 *图 7：通过 API 的提交状态*
 

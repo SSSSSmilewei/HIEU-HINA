@@ -56,7 +56,7 @@ GitHub 是最大的 Git 版本库托管商，是成千上万的开发者和项�
 
 GitHub 使用用户邮件地址区分 Git 提交。如果你在自己的提交中使用了多个邮件地址，希望 GitHub 可以正确地将它们连接起来，你需要在管理页面的 Emails 部分添加你拥有的所有邮箱地址。
 
-![添加邮件地址](img/email-settings.webp)
+![添加邮件地址](/learn/progit/img/email-settings.webp)
 
 *图 6：添加邮件地址*
 

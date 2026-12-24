@@ -18,13 +18,13 @@ The Hooks and Services section of GitHub repository administration is the easies
 
 First we'll take a look at Services. Both the Hooks and Services integrations can be found in the Settings section of your repository, where we previously looked at adding Collaborators and changing the default branch of your project. Under the “Webhooks and Services” tab you will see something like [Figure 1](/courses/progit/learn/github-scripting).
 
-![Services and Hooks configuration section](img/scripting-01-services.webp)
+![Services and Hooks configuration section](/learn/progit/img/scripting-01-services.webp)
 
 *Figure 1: Services and Hooks configuration section*
 
 There are dozens of services you can choose from, most of them integrations into other commercial and open source systems. Most of them are for Continuous Integration services, bug and issue trackers, chat room systems and documentation systems. We'll walk through setting up a very simple one, the Email hook. If you choose “email” from the “Add Service” dropdown, you'll get a configuration screen like [Figure 2](/courses/progit/learn/github-scripting).
 
-![Email service configuration](img/scripting-02-email-service.webp)
+![Email service configuration](/learn/progit/img/scripting-02-email-service.webp)
 
 *Figure 2: Email service configuration*
 
@@ -40,7 +40,7 @@ Generally the way this works is you can setup a small web service to listen for 
 
 To enable a hook, you click the “Add webhook” button in [Figure 1](/courses/progit/learn/github-scripting). This will bring you to a page that looks like [Figure 3](/courses/progit/learn/github-scripting).
 
-![Web hook configuration](img/scripting-03-webhook.webp)
+![Web hook configuration](/learn/progit/img/scripting-03-webhook.webp)
 
 *Figure 3: Web hook configuration*
 
@@ -175,7 +175,7 @@ $ curl -H "Content-Type: application/json" \
 
 Now if you go to that issue, you can see the comment that we just successfully posted as in [Figure 6](/courses/progit/learn/github-scripting).
 
-![A comment posted from the GitHub API](img/scripting-06-comment.webp)
+![A comment posted from the GitHub API](/learn/progit/img/scripting-06-comment.webp)
 
 *Figure 6: A comment posted from the GitHub API*
 
@@ -237,7 +237,7 @@ In this case you can send a state ('success', 'failure', 'error'), a description
 
 If someone opens a new Pull Request on GitHub and this hook is set up, you may see something like [Figure 7](/courses/progit/learn/github-scripting).
 
-![Commit status via the API](img/scripting-07-status.webp)
+![Commit status via the API](/learn/progit/img/scripting-07-status.webp)
 
 *Figure 7: Commit status via the API*
 

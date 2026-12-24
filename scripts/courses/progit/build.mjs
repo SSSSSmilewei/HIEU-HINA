@@ -138,7 +138,7 @@ function render(page, lang, final) {
       const differs = lang === "en" && existsSync(join(SRC.zh, path)) && digest(src) !== digest(join(SRC.zh, path));
       const rel = `img/${differs ? "en/" : ""}${file}`;
       images.set(`${OUT}/${rel}`, { src, dst: `${OUT}/${rel}` });
-      return `![${text.replace(/[\[\]*`\\]/g, "")}](${rel})${num ? `\n\n*${w.fig} ${num}${titled ? `${lang === "zh" ? "：" : ": "}${text.replace(/\*/g, "")}` : ""}*` : ""}`;
+      return `![${text.replace(/[\[\]*`\\]/g, "")}](/learn/progit/${rel})${num ? `\n\n*${w.fig} ${num}${titled ? `${lang === "zh" ? "：" : ": "}${text.replace(/\*/g, "")}` : ""}*` : ""}`;
     },
     table(md, names) {
       note(names, { page: page.id, tab: ++count.tab });

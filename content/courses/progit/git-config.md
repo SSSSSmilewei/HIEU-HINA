@@ -256,7 +256,7 @@ $ git diff 32d1776b1^ 32d1776b1
 
 Git 将启动 P4Merge，而不是在命令行输出比较的结果，就像这样：
 
-![P4Merge.](img/p4merge.webp)
+![P4Merge.](/learn/progit/img/p4merge.webp)
 
 *图 1：P4Merge.*
 

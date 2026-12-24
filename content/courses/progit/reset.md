@@ -74,13 +74,13 @@ $ tree
 
 经典的 Git 工作流程是通过操纵这三个区域来以更加连续的状态记录项目快照的。
 
-![](img/reset-workflow.webp)
+![](/learn/progit/img/reset-workflow.webp)
 
 *图 1*
 
 让我们来可视化这个过程：假设我们进入到一个新目录，其中有一个文件。我们称其为该文件的 **v1** 版本，将它标记为蓝色。现在运行 `git init`，这会创建一个 Git 仓库，其中的 HEAD 引用指向未创建的 `master` 分支。
 
-![](img/reset-ex1.webp)
+![](/learn/progit/img/reset-ex1.webp)
 
 *图 2*
 
@@ -88,13 +88,13 @@ $ tree
 
 现在我们想要提交这个文件，所以用 `git add` 来获取工作目录中的内容，并将其复制到索引中。
 
-![](img/reset-ex2.webp)
+![](/learn/progit/img/reset-ex2.webp)
 
 *图 3*
 
 接着运行 `git commit`，它会取得索引中的内容并将它保存为一个永久的快照，然后创建一个指向该快照的提交对象，最后更新 `master` 来指向本次提交。
 
-![](img/reset-ex3.webp)
+![](/learn/progit/img/reset-ex3.webp)
 
 *图 4*
 
@@ -102,19 +102,19 @@ $ tree
 
 现在我们想要对文件进行修改然后提交它。我们将会经历同样的过程；首先在工作目录中修改文件。我们称其为该文件的 **v2** 版本，并将它标记为红色。
 
-![](img/reset-ex4.webp)
+![](/learn/progit/img/reset-ex4.webp)
 
 *图 5*
 
 如果现在运行 `git status`，我们会看到文件显示在 “Changes not staged for commit”下面并被标记为红色，因为该条目在索引与工作目录之间存在不同。接着我们运行 `git add` 来将它暂存到索引中。
 
-![](img/reset-ex5.webp)
+![](/learn/progit/img/reset-ex5.webp)
 
 *图 6*
 
 此时，由于索引和 HEAD 不同，若运行 `git status` 的话就会看到 “Changes to be committed” 下的该文件变为绿色——也就是说，现在预期的下一次提交与上一次提交不同。最后，我们运行 `git commit` 来完成提交。
 
-![](img/reset-ex6.webp)
+![](/learn/progit/img/reset-ex6.webp)
 
 *图 7*
 
@@ -128,7 +128,7 @@ $ tree
 
 为了演示这些例子，假设我们再次修改了 `file.txt` 文件并第三次提交它。现在的历史看起来是这样的：
 
-![](img/reset-start.webp)
+![](/learn/progit/img/reset-start.webp)
 
 *图 8*
 
@@ -138,7 +138,7 @@ $ tree
 
 `reset` 做的第一件事是移动 HEAD 的指向。这与改变 HEAD 自身不同（`checkout` 所做的）；`reset` 移动 HEAD 指向的分支。这意味着如果 HEAD 设置为 `master` 分支（例如，你正在 `master` 分支上），运行 `git reset 9e5e6a4` 将会使 `master` 指向 `9e5e6a4`。
 
-![](img/reset-soft.webp)
+![](/learn/progit/img/reset-soft.webp)
 
 *图 9*
 
@@ -152,7 +152,7 @@ $ tree
 
 接下来，`reset` 会用 HEAD 指向的当前快照的内容来更新索引。
 
-![](img/reset-mixed.webp)
+![](/learn/progit/img/reset-mixed.webp)
 
 *图 10*
 
@@ -164,7 +164,7 @@ $ tree
 
 `reset` 要做的第三件事情就是让工作目录看起来像索引。如果使用 `--hard` 选项，它将会继续这一步。
 
-![](img/reset-hard.webp)
+![](/learn/progit/img/reset-hard.webp)
 
 *图 11*
 
@@ -191,13 +191,13 @@ $ tree
 
 所以它本质上只是将 `file.txt` 从 HEAD 复制到索引中。
 
-![](img/reset-path1.webp)
+![](/learn/progit/img/reset-path1.webp)
 
 *图 12*
 
 它还有 *取消暂存文件* 的实际效果。如果我们查看该命令的示意图，然后再想想 `git add` 所做的事，就会发现它们正好相反。
 
-![](img/reset-path2.webp)
+![](/learn/progit/img/reset-path2.webp)
 
 *图 13*
 
@@ -205,7 +205,7 @@ $ tree
 
 我们可以不让 Git 从 HEAD 拉取数据，而是通过具体指定一个提交来拉取该文件的对应版本。我们只需运行类似于 `git reset eb43bf file.txt` 的命令即可。
 
-![](img/reset-path3.webp)
+![](/learn/progit/img/reset-path3.webp)
 
 *图 14*
 
@@ -221,19 +221,19 @@ $ tree
 
 假设你有一个项目，第一次提交中有一个文件，第二次提交增加了一个新的文件并修改了第一个文件，第三次提交再次修改了第一个文件。由于第二次提交是一个未完成的工作，因此你想要压缩它。
 
-![](img/reset-squash-r1.webp)
+![](/learn/progit/img/reset-squash-r1.webp)
 
 *图 15*
 
 那么可以运行 `git reset --soft HEAD~2` 来将 HEAD 分支移动到一个旧一点的提交上（即你想要保留的最近的提交）：
 
-![](img/reset-squash-r2.webp)
+![](/learn/progit/img/reset-squash-r2.webp)
 
 *图 16*
 
 然后只需再次运行 `git commit`：
 
-![](img/reset-squash-r3.webp)
+![](/learn/progit/img/reset-squash-r3.webp)
 
 *图 17*
 
@@ -255,7 +255,7 @@ $ tree
 
 所以，虽然在这两种情况下我们都移动 HEAD 使其指向了提交 A，但 *做法* 是非常不同的。 `reset` 会移动 HEAD 分支的指向，而 `checkout` 则移动 HEAD 自身。
 
-![](img/reset-checkout.webp)
+![](/learn/progit/img/reset-checkout.webp)
 
 *图 18*
 

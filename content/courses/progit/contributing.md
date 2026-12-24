@@ -18,7 +18,7 @@
 
 首先，你的提交不应该包含任何空白错误。 Git 提供了一个简单的方式来检查这点——在提交前，运行 `git diff --check`，它将会找到可能的空白错误并将它们为你列出来。
 
-![git diff --check 的输出](img/git-diff-check.webp)
+![git diff --check 的输出](/learn/progit/img/git-diff-check.webp)
 
 *图 1：`git diff --check` 的输出*
 
@@ -126,7 +126,7 @@ From john@githost:simplegit
 
 在这个时候，John 的本地仓库看起来像这样：
 
-![John 的分叉历史](img/small-team-1.webp)
+![John 的分叉历史](/learn/progit/img/small-team-1.webp)
 
 *图 2：John 的分叉历史*
 
@@ -141,7 +141,7 @@ Merge made by the 'recursive' strategy.
 
 合并进行得很顺利——John 更新后的历史现在看起来像这样：
 
-![合并了 origin/master 之后 John 的仓库](img/small-team-2.webp)
+![合并了 origin/master 之后 John 的仓库](/learn/progit/img/small-team-2.webp)
 
 *图 3：合并了 `origin/master` 之后 John 的仓库*
 
@@ -156,13 +156,13 @@ To john@githost:simplegit.git
 
 最终，John 的提交历史看起来像这样：
 
-![推送到 origin 服务器后 John 的历史](img/small-team-3.webp)
+![推送到 origin 服务器后 John 的历史](/learn/progit/img/small-team-3.webp)
 
 *图 4：推送到 `origin` 服务器后 John 的历史*
 
 在此期间，Jessica 新建了一个名为 `issue54` 的主题分支，然后在该分支上提交了三次。她还没有抓取 John 的改动，所以她的提交历史看起来像这样：
 
-![Jessica 的主题分支](img/small-team-4.webp)
+![Jessica 的主题分支](/learn/progit/img/small-team-4.webp)
 
 *图 5：Jessica 的主题分支*
 
@@ -178,7 +178,7 @@ From jessica@githost:simplegit
 
 那会同时拉取 John 推送的工作。 Jessica 的历史现在看起来像这样：
 
-![抓取 John 的改动后 Jessica 的历史](img/small-team-5.webp)
+![抓取 John 的改动后 Jessica 的历史](/learn/progit/img/small-team-5.webp)
 
 *图 6：抓取 John 的改动后 Jessica 的历史*
 
@@ -230,7 +230,7 @@ Merge made by the 'recursive' strategy.
 
 每一个文件都干净地合并了，Jessica 的历史现在看起来像这样：
 
-![合并了 John 的改动后 Jessica 的历史](img/small-team-6.webp)
+![合并了 John 的改动后 Jessica 的历史](/learn/progit/img/small-team-6.webp)
 
 *图 7：合并了 John 的改动后 Jessica 的历史*
 
@@ -245,13 +245,13 @@ To jessica@githost:simplegit.git
 
 每一个开发者都提交了几次并成功地合并了其他人的工作。
 
-![推送所有的改动回服务器后 Jessica 的历史](img/small-team-7.webp)
+![推送所有的改动回服务器后 Jessica 的历史](/learn/progit/img/small-team-7.webp)
 
 *图 8：推送所有的改动回服务器后 Jessica 的历史*
 
 这是一个最简单的工作流程。你通常会在一个主题分支上工作一会儿，当它准备好整合时就合并到你的 `master` 分支。当想要共享工作时，如果有改动的话就抓取它然后合并到你自己的 `master` 分支，之后推送到服务器上的 `master` 分支。通常顺序像这样：
 
-![一个简单的多人 Git 工作流程的通常事件顺序](img/small-team-flow.webp)
+![一个简单的多人 Git 工作流程的通常事件顺序](/learn/progit/img/small-team-flow.webp)
 
 *图 9：一个简单的多人 Git 工作流程的通常事件顺序*
 
@@ -306,7 +306,7 @@ $ git commit -am 'add ls-files'
 
 现在 Jessica 的仓库看起来像这样：
 
-![Jessica 的初始提交历史](img/managed-team-1.webp)
+![Jessica 的初始提交历史](/learn/progit/img/managed-team-1.webp)
 
 *图 10：Jessica 的初始提交历史*
 
@@ -386,19 +386,19 @@ To jessica@githost:simplegit.git
 
 Jessica 的提交历史现在看起来像这样：
 
-![在一个主题分支提交后 Jessica 的历史](img/managed-team-2.webp)
+![在一个主题分支提交后 Jessica 的历史](/learn/progit/img/managed-team-2.webp)
 
 *图 11：在一个主题分支提交后 Jessica 的历史*
 
 这时，Jessica、Josie 与 John 通知整合者服务器上的 `featureA` 与 `featureBee` 分支准备好整合到主线中了。在整合者将这些分支合并到主线后，就能一次将这个新的合并提交抓取下来，历史看起来就会像这样：
 
-![合并了 Jessica 的两个主题分支后她的历史](img/managed-team-3.webp)
+![合并了 Jessica 的两个主题分支后她的历史](/learn/progit/img/managed-team-3.webp)
 
 *图 12：合并了 Jessica 的两个主题分支后她的历史*
 
 许多团队切换到 Git 就是看中了这种能让多个团队并行工作、并在之后合并不同工作的能力。团队中更小一些的子小组可以通过远程分支协作而不必影响或妨碍整个团队的能力是 Git 的一个巨大优势。在这儿看到的工作流程顺序类似这样：
 
-![这种管理团队工作流程的基本顺序](img/managed-team-flow.webp)
+![这种管理团队工作流程的基本顺序](/learn/progit/img/managed-team-flow.webp)
 
 *图 13：这种管理团队工作流程的基本顺序*
 
@@ -474,7 +474,7 @@ $ git fetch origin
 
 现在，每一个特性都保存在一个贮藏库中——类似于补丁队列——可以重写、变基与修改而不会让特性互相干涉或互相依赖，像这样：
 
-![featureB 的初始提交历史](img/public-small-1.webp)
+![featureB 的初始提交历史](/learn/progit/img/public-small-1.webp)
 
 *图 14：`featureB` 的初始提交历史*
 
@@ -488,7 +488,7 @@ $ git push -f myfork featureA
 
 这样会重写你的历史，现在看起来像是 [图 15](/courses/progit/learn/contributing)
 
-![featureA 工作之后的提交历史](img/public-small-2.webp)
+![featureA 工作之后的提交历史](/learn/progit/img/public-small-2.webp)
 
 *图 15：`featureA` 工作之后的提交历史*
 
@@ -508,7 +508,7 @@ $ git push myfork featureBv2
 
 现在你可以给维护者发送一条消息，表示你已经做了要求的修改然后他们可以在你的 `featureBv2` 分支上找到那些改动。
 
-![featureBv2 工作之后的提交历史](img/public-small-3.webp)
+![featureBv2 工作之后的提交历史](/learn/progit/img/public-small-3.webp)
 
 *图 16：`featureBv2` 工作之后的提交历史*
 

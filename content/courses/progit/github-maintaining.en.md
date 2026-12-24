@@ -8,7 +8,7 @@ Now that we're comfortable contributing to a project, let's look at the other si
 
 Let's create a new repository to share our project code with. Start by clicking the “New repository” button on the right-hand side of the dashboard, or from the `+` button in the top toolbar next to your username as seen in [Figure 2](/courses/progit/learn/github-maintaining).
 
-![The “New repository” dropdown](img/new-repo.webp)
+![The “New repository” dropdown](/learn/progit/img/new-repo.webp)
 
 *Figure 2: The “New repository” dropdown*
 
@@ -44,7 +44,7 @@ For these examples, let's assume you are “tonychacon” and you've created a n
 
 Someone comes along and makes a change to your code and sends you a Pull Request. You should get an email notifying you about the new Pull Request and it should look something like [Figure 6](/courses/progit/learn/github-maintaining).
 
-![Email notification of a new Pull Request](img/maint-01-email.webp)
+![Email notification of a new Pull Request](/learn/progit/img/maint-01-email.webp)
 
 *Figure 6: Email notification of a new Pull Request*
 
@@ -68,7 +68,7 @@ Once the code is in a place you like and want to merge it in, you can either pul
 
 If the merge is trivial, you can also just hit the “Merge” button on the GitHub site. This will do a “non-fast-forward” merge, creating a merge commit even if a fast-forward merge was possible. This means that no matter what, every time you hit the merge button, a merge commit is created. As you can see in [Figure 8](/courses/progit/learn/github-maintaining), GitHub gives you all of this information if you click the hint link.
 
-![Merge button and instructions for merging a Pull Request manually](img/maint-02-merge.webp)
+![Merge button and instructions for merging a Pull Request manually](/learn/progit/img/maint-02-merge.webp)
 
 *Figure 8: Merge button and instructions for merging a Pull Request manually*
 
@@ -183,7 +183,7 @@ The two choices are to get notifications over “Email” and over “Web” and
 
 Web notifications only exist on GitHub and you can only check them on GitHub. If you have this option selected in your preferences and a notification is triggered for you, you will see a small blue dot over your notifications icon at the top of your screen as seen in [Figure 13](/courses/progit/learn/github-maintaining).
 
-![Notification center](img/maint-08-notifications-page.webp)
+![Notification center](/learn/progit/img/maint-08-notifications-page.webp)
 
 *Figure 13: Notification center*
 
@@ -239,7 +239,7 @@ Since GitHub will render this file, you can embed images or links in it for adde
 
 The other special file that GitHub recognizes is the `CONTRIBUTING` file. If you have a file named `CONTRIBUTING` with any file extension, GitHub will show [Figure 14](/courses/progit/learn/github-maintaining) when anyone starts opening a Pull Request.
 
-![Opening a Pull Request when a CONTRIBUTING file exists](img/maint-09-contrib.webp)
+![Opening a Pull Request when a CONTRIBUTING file exists](/learn/progit/img/maint-09-contrib.webp)
 
 *Figure 14: Opening a Pull Request when a CONTRIBUTING file exists*
 

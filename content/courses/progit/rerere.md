@@ -30,7 +30,7 @@ end
 
 在一个分支中修改单词 “hello” 为 “hola”，然后在另一个分支中修改 “world” 为 “mundo”，就像之前一样。
 
-![](img/rerere1.webp)
+![](/learn/progit/img/rerere1.webp)
 
 *图 1*
 
@@ -127,7 +127,7 @@ Recorded resolution for 'hello.rb'.
 
 可以看到它 "Recorded resolution for FILE"。
 
-![](img/rerere2.webp)
+![](/learn/progit/img/rerere2.webp)
 
 *图 2*
 
@@ -184,7 +184,7 @@ index a440db6,54336ba..0000000
   end
 ```
 
-![](img/rerere3.webp)
+![](/learn/progit/img/rerere3.webp)
 
 *图 3*
 

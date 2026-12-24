@@ -26,13 +26,13 @@
 
 组织页面主要由一个面板（dashboard）构成，这个仪表盘包含了这个组织内的所有版本库，用户和团队。
 
-![组织页面](img/orgs-01-page.webp)
+![组织页面](/learn/progit/img/orgs-01-page.webp)
 
 *图 2：组织页面*
 
 你可以点击 [图 2](/courses/progit/learn/github-organization) 右边的团队侧边栏（Teams）来管理你的团队。点击之后，你会进入一个新页面，在这里你可以添加新成员和版本库到团队中，或者管理团队的访问权限和其它设置。每个团队对于版本库可以有只读、读写和管理三种权限。你可以通过点击在 [图 3](/courses/progit/learn/github-organization) 内的 “Settings” 按钮更改相应权限等级。
 
-![团队页面](img/orgs-02-teams.webp)
+![团队页面](/learn/progit/img/orgs-02-teams.webp)
 
 *图 3：团队页面*
 

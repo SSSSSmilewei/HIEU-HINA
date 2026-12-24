@@ -23,7 +23,7 @@ c1822cf First commit
 
 We want to break this up into two lines of history. One line goes from commit one to commit four - that will be the historical one. The second line will just be commits four and five - that will be the recent history.
 
-![Example Git history](img/replace1.webp)
+![Example Git history](/learn/progit/img/replace1.webp)
 
 *Figure 1: Example Git history*
 
@@ -39,7 +39,7 @@ c6e1e95 (history) Fourth commit
 c1822cf First commit
 ```
 
-![Creating a new history branch](img/replace2.webp)
+![Creating a new history branch](/learn/progit/img/replace2.webp)
 
 *Figure 2: Creating a new `history` branch*
 
@@ -82,7 +82,7 @@ $ echo 'Get history from blah blah blah' | git commit-tree 9c68fdc^{tree}
 >
 > The `commit-tree` command is one of a set of commands that are commonly referred to as 'plumbing' commands. These are commands that are not generally meant to be used directly, but instead are used by **other** Git commands to do smaller jobs. On occasions when we're doing weirder things like this, they allow us to do really low-level things but are not meant for daily use. You can read more about plumbing commands in [“Plumbing and Porcelain”](/courses/progit/learn/plumbing-porcelain).
 
-![Creating a base commit using commit-tree](img/replace3.webp)
+![Creating a base commit using commit-tree](/learn/progit/img/replace3.webp)
 
 *Figure 3: Creating a base commit using `commit-tree`*
 
@@ -95,7 +95,7 @@ Applying: fourth commit
 Applying: fifth commit
 ```
 
-![Rebasing the history on top of the base commit](img/replace4.webp)
+![Rebasing the history on top of the base commit](/learn/progit/img/replace4.webp)
 
 *Figure 4: Rebasing the history on top of the base commit*
 
@@ -152,7 +152,7 @@ c1822cf First commit
 
 Cool, right?  Without having to change all the SHA-1s upstream, we were able to replace one commit in our history with an entirely different commit and all the normal tools (`bisect`, `blame`, etc) will work how we would expect them to.
 
-![Combining the commits with git replace](img/replace5.webp)
+![Combining the commits with git replace](/learn/progit/img/replace5.webp)
 
 *Figure 5: Combining the commits with `git replace`*
 

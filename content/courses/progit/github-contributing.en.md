@@ -45,7 +45,7 @@ Let's walk through an example of proposing a change to an open source project ho
 
 Tony is looking for code to run on his Arduino programmable microcontroller and has found a great program file on GitHub at <https://github.com/schacon/blink>.
 
-![The project we want to contribute to](img/blink-01-start.webp)
+![The project we want to contribute to](/learn/progit/img/blink-01-start.webp)
 
 *Figure 2: The project we want to contribute to*
 
@@ -106,7 +106,7 @@ Now if we go back to our fork on GitHub, we can see that GitHub noticed that we 
 
 You can alternatively go to the “Branches” page at `\https://github.com/<user>/<project>/branches` to locate your branch and open a new Pull Request from there.
 
-![Pull Request button](img/blink-02-pr.webp)
+![Pull Request button](/learn/progit/img/blink-02-pr.webp)
 
 *Figure 3: Pull Request button*
 
@@ -114,7 +114,7 @@ If we click that green button, we'll see a screen that asks us to give our Pull 
 
 We also see a list of the commits in our topic branch that are “ahead” of the `master` branch (in this case, just the one) and a unified diff of all the changes that will be made should this branch get merged by the project owner.
 
-![Pull Request creation page](img/blink-03-pull-request-open.webp)
+![Pull Request creation page](/learn/progit/img/blink-03-pull-request-open.webp)
 
 *Figure 4: Pull Request creation page*
 
@@ -130,7 +130,7 @@ At this point, the project owner can look at the suggested change and merge it, 
 
 Where this conversation may take place over email in the workflows presented in [Chapter 5](/courses/progit/learn/distributed-workflows), on GitHub this happens online. The project owner can review the unified diff and leave a comment by clicking on any of the lines.
 
-![Comment on a specific line of code in a Pull Request](img/blink-04-pr-comment.webp)
+![Comment on a specific line of code in a Pull Request](/learn/progit/img/blink-04-pr-comment.webp)
 
 *Figure 5: Comment on a specific line of code in a Pull Request*
 
@@ -138,7 +138,7 @@ Once the maintainer makes this comment, the person who opened the Pull Request (
 
 Anyone can also leave general comments on the Pull Request. In [Figure 7](/courses/progit/learn/github-contributing) we can see an example of the project owner both commenting on a line of code and then leaving a general comment in the discussion section. You can see that the code comments are brought into the conversation as well.
 
-![Pull Request discussion page](img/blink-05-general-comment.webp)
+![Pull Request discussion page](/learn/progit/img/blink-05-general-comment.webp)
 
 *Figure 7: Pull Request discussion page*
 
@@ -146,7 +146,7 @@ Now the contributor can see what they need to do in order to get their change ac
 
 Adding commits to an existing Pull Request doesn't trigger a notification, so once Tony has pushed his corrections he decides to leave a comment to inform the project owner that he made the requested change.
 
-![Pull Request final](img/blink-06-final.webp)
+![Pull Request final](/learn/progit/img/blink-06-final.webp)
 
 *Figure 8: Pull Request final*
 
@@ -178,7 +178,7 @@ For instance, if you go back and look again at [Figure 8](/courses/progit/learn/
 
 If your Pull Request becomes out of date or otherwise doesn't merge cleanly, you will want to fix it so the maintainer can easily merge it. GitHub will test this for you and let you know at the bottom of every Pull Request if the merge is trivial or not.
 
-![Pull Request does not merge cleanly](img/pr-01-fail.webp)
+![Pull Request does not merge cleanly](/learn/progit/img/pr-01-fail.webp)
 
 *Figure 9: Pull Request does not merge cleanly*
 
@@ -232,7 +232,7 @@ To https://github.com/tonychacon/blink
 
 Once you do that, the Pull Request will be automatically updated and re-checked to see if it merges cleanly.
 
-![Pull Request now merges cleanly](img/pr-02-merge-fix.webp)
+![Pull Request now merges cleanly](/learn/progit/img/pr-02-merge-fix.webp)
 
 *Figure 10: Pull Request now merges cleanly*
 
@@ -248,13 +248,13 @@ Let's start with how to cross-reference another Pull Request or an Issue. All Pu
 
 Let's look at an example. Say we rebased the branch in the previous example, created a new pull request for it, and now we want to reference the old pull request from the new one. We also want to reference an issue in the fork of the repository and an issue in a completely different project. We can fill out the description just like [Figure 11](/courses/progit/learn/github-contributing).
 
-![Cross references in a Pull Request](img/mentions-01-syntax.webp)
+![Cross references in a Pull Request](/learn/progit/img/mentions-01-syntax.webp)
 
 *Figure 11: Cross references in a Pull Request*
 
 When we submit this pull request, we'll see all of that rendered like [Figure 12](/courses/progit/learn/github-contributing).
 
-![Cross references rendered in a Pull Request](img/mentions-02-render.webp)
+![Cross references rendered in a Pull Request](/learn/progit/img/mentions-02-render.webp)
 
 *Figure 12: Cross references rendered in a Pull Request*
 
@@ -262,7 +262,7 @@ Notice that the full GitHub URL we put in there was shortened to just the inform
 
 Now if Tony goes back and closes out the original Pull Request, we can see that by mentioning it in the new one, GitHub has automatically created a trackback event in the Pull Request timeline. This means that anyone who visits this Pull Request and sees that it is closed can easily link back to the one that superseded it. The link will look something like [Figure 13](/courses/progit/learn/github-contributing).
 
-![Link back to the new Pull Request in the closed Pull Request timeline](img/mentions-03-closed.webp)
+![Link back to the new Pull Request in the closed Pull Request timeline](/learn/progit/img/mentions-03-closed.webp)
 
 *Figure 13: Link back to the new Pull Request in the closed Pull Request timeline*
 
@@ -274,7 +274,7 @@ Linking to other Issues is just the beginning of interesting things you can do w
 
 See [Figure 14](/courses/progit/learn/github-contributing) for an example of how comments or text can be written and then rendered using Markdown.
 
-![An example of GitHub Flavored Markdown as written and as rendered](img/markdown-01-example.webp)
+![An example of GitHub Flavored Markdown as written and as rendered](/learn/progit/img/markdown-01-example.webp)
 
 *Figure 14: An example of GitHub Flavored Markdown as written and as rendered*
 
@@ -294,7 +294,7 @@ You can create a task list like this:
 
 If we include this in the description of our Pull Request or Issue, we'll see it rendered like [Figure 15](/courses/progit/learn/github-contributing).
 
-![Task lists rendered in a Markdown comment](img/markdown-02-tasks.webp)
+![Task lists rendered in a Markdown comment](/learn/progit/img/markdown-02-tasks.webp)
 
 *Figure 15: Task lists rendered in a Markdown comment*
 
@@ -302,7 +302,7 @@ This is often used in Pull Requests to indicate what all you would like to get d
 
 What's more, GitHub will look for task lists in your Issues and Pull Requests and show them as metadata on the pages that list them out. For example, if you have a Pull Request with tasks and you look at the overview page of all Pull Requests, you can see how far done it is. This helps people break down Pull Requests into subtasks and helps other people track the progress of the branch. You can see an example of this in [Figure 16](/courses/progit/learn/github-contributing).
 
-![Task list summary in the Pull Request list](img/markdown-03-task-summary.webp)
+![Task list summary in the Pull Request list](/learn/progit/img/markdown-03-task-summary.webp)
 
 *Figure 16: Task list summary in the Pull Request list*
 
@@ -325,7 +325,7 @@ for(int i=0 ; i < 5 ; i++)
 
 If you add a language name like we did there with 'java', GitHub will also try to syntax highlight the snippet. In the case of the above example, it would end up rendering like [Figure 17](/courses/progit/learn/github-contributing).
 
-![Rendered fenced code example](img/markdown-04-fenced-code.webp)
+![Rendered fenced code example](/learn/progit/img/markdown-04-fenced-code.webp)
 
 *Figure 17: Rendered fenced code example*
 
@@ -344,7 +344,7 @@ How big are these slings and in particular, these arrows?
 
 Once rendered, the comment will look like [Figure 18](/courses/progit/learn/github-contributing).
 
-![Rendered quoting example](img/markdown-05-quote.webp)
+![Rendered quoting example](/learn/progit/img/markdown-05-quote.webp)
 
 *Figure 18: Rendered quoting example*
 
@@ -366,7 +366,7 @@ I :eyes: that :bug: and I :cold_sweat:.
 
 When rendered, it would look something like [Figure 20](/courses/progit/learn/github-contributing).
 
-![Heavy emoji commenting](img/markdown-07-emoji.webp)
+![Heavy emoji commenting](/learn/progit/img/markdown-07-emoji.webp)
 
 *Figure 20: Heavy emoji commenting*
 
@@ -382,7 +382,7 @@ Not that this is incredibly useful, but it does add an element of fun and emotio
 
 This isn't technically GitHub Flavored Markdown, but it is incredibly useful. In addition to adding Markdown image links to comments, which can be difficult to find and embed URLs for, GitHub allows you to drag and drop images into text areas to embed them.
 
-![Drag and drop images to upload them and auto-embed them](img/markdown-08-drag-drop.webp)
+![Drag and drop images to upload them and auto-embed them](/learn/progit/img/markdown-08-drag-drop.webp)
 
 *Figure 21: Drag and drop images to upload them and auto-embed them*
 

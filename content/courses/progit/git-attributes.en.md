@@ -144,11 +144,11 @@ However, that result is of limited use. If you've used keyword substitution in C
 
 It turns out that you can write your own filters for doing substitutions in files on commit/checkout. These are called “clean” and “smudge” filters. In the `.gitattributes` file, you can set a filter for particular paths and then set up scripts that will process files just before they're checked out (“smudge”, see [Figure 1](/courses/progit/learn/git-attributes)) and just before they're staged (“clean”, see [Figure 2](/courses/progit/learn/git-attributes)). These filters can be set to do all sorts of fun things.
 
-![The “smudge” filter is run on checkout](img/smudge.webp)
+![The “smudge” filter is run on checkout](/learn/progit/img/smudge.webp)
 
 *Figure 1: The “smudge” filter is run on checkout*
 
-![The “clean” filter is run when files are staged](img/clean.webp)
+![The “clean” filter is run when files are staged](/learn/progit/img/clean.webp)
 
 *Figure 2: The “clean” filter is run when files are staged*
 

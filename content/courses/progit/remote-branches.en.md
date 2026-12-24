@@ -14,31 +14,31 @@ This may be a bit confusing, so let's look at an example. Let's say you have a G
 >
 > Just like the branch name “master” does not have any special meaning in Git, neither does “origin”. While “master” is the default name for a starting branch when you run `git init` which is the only reason it's widely used, “origin” is the default name for a remote when you run `git clone`. If you run `git clone -o booyah` instead, then you will have `booyah/master` as your default remote branch.
 
-![Server and local repositories after cloning](img/remote-branches-1.webp)
+![Server and local repositories after cloning](/learn/progit/img/remote-branches-1.webp)
 
 *Figure 1: Server and local repositories after cloning*
 
 If you do some work on your local `master` branch, and, in the meantime, someone else pushes to `git.ourcompany.com` and updates its `master` branch, then your histories move forward differently. Also, as long as you stay out of contact with your `origin` server, your `origin/master` pointer doesn't move.
 
-![Local and remote work can diverge](img/remote-branches-2.webp)
+![Local and remote work can diverge](/learn/progit/img/remote-branches-2.webp)
 
 *Figure 2: Local and remote work can diverge*
 
 To synchronize your work with a given remote, you run a `git fetch <remote>` command (in our case, `git fetch origin`). This command looks up which server “origin” is (in this case, it's `git.ourcompany.com`), fetches any data from it that you don't yet have, and updates your local database, moving your `origin/master` pointer to its new, more up-to-date position.
 
-![git fetch updates your remote-tracking branches](img/remote-branches-3.webp)
+![git fetch updates your remote-tracking branches](/learn/progit/img/remote-branches-3.webp)
 
 *Figure 3: `git fetch` updates your remote-tracking branches*
 
 To demonstrate having multiple remote servers and what remote branches for those remote projects look like, let's assume you have another internal Git server that is used only for development by one of your sprint teams. This server is at `git.team1.ourcompany.com`. You can add it as a new remote reference to the project you're currently working on by running the `git remote add` command as we covered in [Chapter 2](/courses/progit/learn/getting-a-repository). Name this remote `teamone`, which will be your shortname for that whole URL.
 
-![Adding another server as a remote](img/remote-branches-4.webp)
+![Adding another server as a remote](/learn/progit/img/remote-branches-4.webp)
 
 *Figure 4: Adding another server as a remote*
 
 Now, you can run `git fetch teamone` to fetch everything the remote `teamone` server has that you don't have yet. Because that server has a subset of the data your `origin` server has right now, Git fetches no data but sets a remote-tracking branch called `teamone/master` to point to the commit that `teamone` has as its `master` branch.
 
-![Remote-tracking branch for teamone/master](img/remote-branches-5.webp)
+![Remote-tracking branch for teamone/master](/learn/progit/img/remote-branches-5.webp)
 
 *Figure 5: Remote-tracking branch for `teamone/master`*
 

@@ -19,7 +19,7 @@ At this stage, you'll receive a call that another issue is critical and you need
 
 First, let's say you're working on your project and have a couple of commits already on the `master` branch.
 
-![A simple commit history](img/basic-branching-1.webp)
+![A simple commit history](/learn/progit/img/basic-branching-1.webp)
 
 *Figure 1: A simple commit history*
 
@@ -37,7 +37,7 @@ $ git branch iss53
 $ git checkout iss53
 ```
 
-![Creating a new branch pointer](img/basic-branching-2.webp)
+![Creating a new branch pointer](/learn/progit/img/basic-branching-2.webp)
 
 *Figure 2: Creating a new branch pointer*
 
@@ -48,7 +48,7 @@ $ vim index.html
 $ git commit -a -m 'Create new footer [issue 53]'
 ```
 
-![The iss53 branch has moved forward with your work](img/basic-branching-3.webp)
+![The iss53 branch has moved forward with your work](/learn/progit/img/basic-branching-3.webp)
 
 *Figure 3: The `iss53` branch has moved forward with your work*
 
@@ -74,7 +74,7 @@ $ git commit -a -m 'Fix broken email address'
  1 file changed, 2 insertions(+)
 ```
 
-![Hotfix branch based on master](img/basic-branching-4.webp)
+![Hotfix branch based on master](/learn/progit/img/basic-branching-4.webp)
 
 *Figure 4: Hotfix branch based on `master`*
 
@@ -93,7 +93,7 @@ You'll notice the phrase “fast-forward” in that merge. Because the commit `C
 
 Your change is now in the snapshot of the commit pointed to by the `master` branch, and you can deploy the fix.
 
-![master is fast-forwarded to hotfix](img/basic-branching-5.webp)
+![master is fast-forwarded to hotfix](/learn/progit/img/basic-branching-5.webp)
 
 *Figure 5: `master` is fast-forwarded to `hotfix`*
 
@@ -115,7 +115,7 @@ $ git commit -a -m 'Finish the new footer [issue 53]'
 1 file changed, 1 insertion(+)
 ```
 
-![Work continues on iss53](img/basic-branching-6.webp)
+![Work continues on iss53](/learn/progit/img/basic-branching-6.webp)
 
 *Figure 6: Work continues on `iss53`*
 
@@ -136,13 +136,13 @@ index.html |    1 +
 
 This looks a bit different than the `hotfix` merge you did earlier. In this case, your development history has diverged from some older point. Because the commit on the branch you're on isn't a direct ancestor of the branch you're merging in, Git has to do some work. In this case, Git does a simple three-way merge, using the two snapshots pointed to by the branch tips and the common ancestor of the two.
 
-![Three snapshots used in a typical merge](img/basic-merging-1.webp)
+![Three snapshots used in a typical merge](/learn/progit/img/basic-merging-1.webp)
 
 *Figure 7: Three snapshots used in a typical merge*
 
 Instead of just moving the branch pointer forward, Git creates a new snapshot that results from this three-way merge and automatically creates a new commit that points to it. This is referred to as a merge commit, and is special in that it has more than one parent.
 
-![A merge commit](img/basic-merging-2.webp)
+![A merge commit](/learn/progit/img/basic-merging-2.webp)
 
 *Figure 8: A merge commit*
 

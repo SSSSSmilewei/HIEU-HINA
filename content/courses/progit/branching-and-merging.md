@@ -19,7 +19,7 @@
 
 首先，我们假设你正在你的项目上工作，并且在 `master` 分支上已经有了一些提交。
 
-![一个简单提交历史](img/basic-branching-1.webp)
+![一个简单提交历史](/learn/progit/img/basic-branching-1.webp)
 
 *图 1：一个简单提交历史*
 
@@ -37,7 +37,7 @@ $ git branch iss53
 $ git checkout iss53
 ```
 
-![创建一个新分支指针](img/basic-branching-2.webp)
+![创建一个新分支指针](/learn/progit/img/basic-branching-2.webp)
 
 *图 2：创建一个新分支指针*
 
@@ -48,7 +48,7 @@ $ vim index.html
 $ git commit -a -m 'added a new footer [issue 53]'
 ```
 
-![iss53 分支随着工作的进展向前推进](img/basic-branching-3.webp)
+![iss53 分支随着工作的进展向前推进](/learn/progit/img/basic-branching-3.webp)
 
 *图 3：`iss53` 分支随着工作的进展向前推进*
 
@@ -74,7 +74,7 @@ $ git commit -a -m 'fixed the broken email address'
  1 file changed, 2 insertions(+)
 ```
 
-![基于 master 分支的紧急问题分支 hotfix branch](img/basic-branching-4.webp)
+![基于 master 分支的紧急问题分支 hotfix branch](/learn/progit/img/basic-branching-4.webp)
 
 *图 4：基于 `master` 分支的紧急问题分支 `hotfix branch`*
 
@@ -93,7 +93,7 @@ Fast-forward
 
 现在，最新的修改已经在 `master` 分支所指向的提交快照中，你可以着手发布该修复了。
 
-![master 被快进到 hotfix](img/basic-branching-5.webp)
+![master 被快进到 hotfix](/learn/progit/img/basic-branching-5.webp)
 
 *图 5：`master` 被快进到 `hotfix`*
 
@@ -115,7 +115,7 @@ $ git commit -a -m 'finished the new footer [issue 53]'
 1 file changed, 1 insertion(+)
 ```
 
-![继续在 iss53 分支上的工作](img/basic-branching-6.webp)
+![继续在 iss53 分支上的工作](/learn/progit/img/basic-branching-6.webp)
 
 *图 6：继续在 `iss53` 分支上的工作*
 
@@ -136,13 +136,13 @@ index.html |    1 +
 
 这和你之前合并 `hotfix` 分支的时候看起来有一点不一样。在这种情况下，你的开发历史从一个更早的地方开始分叉开来（diverged）。因为，`master` 分支所在提交并不是 `iss53` 分支所在提交的直接祖先，Git 不得不做一些额外的工作。出现这种情况的时候，Git 会使用两个分支的末端所指的快照（`C4` 和 `C5`）以及这两个分支的公共祖先（`C2`），做一个简单的三方合并。
 
-![一次典型合并中所用到的三个快照](img/basic-merging-1.webp)
+![一次典型合并中所用到的三个快照](/learn/progit/img/basic-merging-1.webp)
 
 *图 7：一次典型合并中所用到的三个快照*
 
 和之前将分支指针向前推进所不同的是，Git 将此次三方合并的结果做了一个新的快照并且自动创建一个新的提交指向它。这个被称作一次合并提交，它的特别之处在于他有不止一个父提交。
 
-![一个合并提交](img/basic-merging-2.webp)
+![一个合并提交](/learn/progit/img/basic-merging-2.webp)
 
 *图 8：一个合并提交*
 

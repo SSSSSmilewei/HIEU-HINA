@@ -459,7 +459,7 @@ Now that you know how to create a merge commit, you'll probably make some by mis
 
 Merge commits are no different. Let's say you started work on a topic branch, accidentally merged it into `master`, and now your commit history looks like this:
 
-![Accidental merge commit](img/undomerge-start.webp)
+![Accidental merge commit](/learn/progit/img/undomerge-start.webp)
 
 *Figure 1: Accidental merge commit*
 
@@ -469,7 +469,7 @@ There are two ways to approach this problem, depending on what your desired outc
 
 If the unwanted merge commit only exists on your local repository, the easiest and best solution is to move the branches so that they point where you want them to. In most cases, if you follow the errant `git merge` with `git reset --hard HEAD~`, this will reset the branch pointers so they look like this:
 
-![History after git reset --hard HEAD~](img/undomerge-reset.webp)
+![History after git reset --hard HEAD~](/learn/progit/img/undomerge-reset.webp)
 
 *Figure 2: History after `git reset --hard HEAD~`*
 
@@ -494,7 +494,7 @@ The `-m 1` flag indicates which parent is the “mainline” and should be kept.
 
 The history with the revert commit looks like this:
 
-![History after git revert -m 1](img/undomerge-revert.webp)
+![History after git revert -m 1](/learn/progit/img/undomerge-revert.webp)
 
 *Figure 3: History after `git revert -m 1`*
 
@@ -507,7 +507,7 @@ Already up-to-date.
 
 There's nothing in `topic` that isn't already reachable from `master`. What's worse, if you add work to `topic` and merge again, Git will only bring in the changes *since* the reverted merge:
 
-![History with a bad merge](img/undomerge-revert2.webp)
+![History with a bad merge](/learn/progit/img/undomerge-revert2.webp)
 
 *Figure 4: History with a bad merge*
 
@@ -519,7 +519,7 @@ $ git revert ^M
 $ git merge topic
 ```
 
-![History after re-merging a reverted merge](img/undomerge-revert3.webp)
+![History after re-merging a reverted merge](/learn/progit/img/undomerge-revert3.webp)
 
 *Figure 5: History after re-merging a reverted merge*
 

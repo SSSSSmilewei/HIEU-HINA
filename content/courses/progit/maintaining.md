@@ -230,11 +230,11 @@ $ git diff master...contrib
 
 举例来说，如果我们的版本库包含类似 [图 1](/courses/progit/learn/maintaining) 的两个名称分别为 `ruby_client` 和 `php_client` 的分支，并且我们合并完 `ruby_client` 分支后，再合并 `php_client` 分支，那么提交历史最后会变成 [图 2](/courses/progit/learn/maintaining) 的样子。
 
-![包含若干主题分支的提交历史。](img/merging-workflows-1.webp)
+![包含若干主题分支的提交历史。](/learn/progit/img/merging-workflows-1.webp)
 
 *图 1：包含若干主题分支的提交历史。*
 
-![合并主题分支之后。](img/merging-workflows-2.webp)
+![合并主题分支之后。](/learn/progit/img/merging-workflows-2.webp)
 
 *图 2：合并主题分支之后。*
 
@@ -242,15 +242,15 @@ $ git diff master...contrib
 
 如果你的项目非常重要，你可能会使用两阶段合并循环。在这种情况下，你会维护两个长期分支，分别是 `master` 和 `develop`，`master` 分支只会在一个非常稳定的版本发布时才会更新，而所有的新代码会首先整合进入 `develop` 分支。你定期将这两个分支推送到公共版本库中。每次需要合并新的主题分支时（[图 3](/courses/progit/learn/maintaining)），你都应该合并进入 `develop` 分支（[图 4](/courses/progit/learn/maintaining)）；当打标签发布的时候，你会将 `master` 分支快进到已经稳定的 `develop` 分支（[图 5](/courses/progit/learn/maintaining)）。
 
-![合并主题分支前。](img/merging-workflows-3.webp)
+![合并主题分支前。](/learn/progit/img/merging-workflows-3.webp)
 
 *图 3：合并主题分支前。*
 
-![合并主题分支后。](img/merging-workflows-4.webp)
+![合并主题分支后。](/learn/progit/img/merging-workflows-4.webp)
 
 *图 4：合并主题分支后。*
 
-![一次发布之后。](img/merging-workflows-5.webp)
+![一次发布之后。](/learn/progit/img/merging-workflows-5.webp)
 
 *图 5：一次发布之后。*
 
@@ -260,13 +260,13 @@ $ git diff master...contrib
 
 Git 项目包含四个长期分支：`master`、`next`，用于新工作的 `pu`（proposed updates）和用于维护性向后移植工作（maintenance backports）的 `maint` 分支。贡献者的新工作会以类似之前所介绍的方式收入主题分支中（见 [图 6](/courses/progit/learn/maintaining)）。之后对主题分支进行测试评估，检查其是否已经能够合并，或者仍需要更多工作。安全的主题分支会被合并入 `next` 分支，之后该分支会被推送使得所有人都可以尝试整合到一起的特性。
 
-![管理复杂的一系列接收贡献的平行主题分支。](img/large-merges-1.webp)
+![管理复杂的一系列接收贡献的平行主题分支。](/learn/progit/img/large-merges-1.webp)
 
 *图 6：管理复杂的一系列接收贡献的平行主题分支。*
 
 如果主题分支需要更多工作，它则会被并入 `pu` 分支。当它们完全稳定之后，会被再次并入 `master` 分支。这意味着 `master` 分支始终在进行快进，`next` 分支偶尔会被变基，而 `pu` 分支的变基比较频繁：
 
-![将贡献的主题分支并入长期整合分支。](img/large-merges-2.webp)
+![将贡献的主题分支并入长期整合分支。](/learn/progit/img/large-merges-2.webp)
 
 *图 7：将贡献的主题分支并入长期整合分支。*
 
@@ -278,7 +278,7 @@ Git 项目包含四个长期分支：`master`、`next`，用于新工作的 `pu`
 
 另一种将引入的工作转移到其他分支的方法是拣选。 Git 中的拣选类似于对特定的某次提交的变基。它会提取该提交的补丁，之后尝试将其重新应用到当前分支上。这种方式在你只想引入主题分支中的某个提交，或者主题分支中只有一个提交，而你不想运行变基时很有用。举个例子，假设你的项目提交历史类似：
 
-![拣选之前的示例历史。](img/rebasing-1.webp)
+![拣选之前的示例历史。](/learn/progit/img/rebasing-1.webp)
 
 *图 8：拣选之前的示例历史。*
 
@@ -293,7 +293,7 @@ Finished one cherry-pick.
 
 这样会拉取和 `e43a6` 相同的更改，但是因为应用的日期不同，你会得到一个新的提交 SHA-1 值。现在你的历史会变成这样：
 
-![拣选主题分支中的一个提交后的历史。](img/rebasing-2.webp)
+![拣选主题分支中的一个提交后的历史。](/learn/progit/img/rebasing-2.webp)
 
 *图 9：拣选主题分支中的一个提交后的历史。*
 
