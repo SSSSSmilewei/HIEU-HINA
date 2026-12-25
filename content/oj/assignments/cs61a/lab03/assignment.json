@@ -257,8 +257,8 @@
    "languages": [
     "python"
    ],
-   "statement": "编写一个**递归**函数，接收一个正整数 `n`，判断它的各位数字中是否含有两个相邻的 `8`（即紧挨在一起的两个 `8`）。\n\n**提示**：先想出一个递归方案：一个数的数字中含有双 8 的条件是，要么 ****（想一种容易直接判断的情形），要么其余数字中出现双 8。\n\n**重要**：必须使用递归；如果你用了任何循环（for、while）、`in` 运算符或 `str` 函数，测试将不通过。\n",
-   "statementEn": "Write a **recursive** function that takes in a positive integer `n` and determines if its digits contain two adjacent `8`s (that is, two `8`s right next to each other).\n\n**Hint:** Start by coming up with a recursive plan: the digits of a number have double eights if either **** (think of something that is straightforward to check) or double eights appear in the rest of the digits.\n\n**Important:** Use recursion; the tests will fail if you use any loops (for, while), the `in` operator, or the `str` function.\n",
+   "statement": "编写一个**递归**函数，接收一个正整数 `n`，判断它的各位数字中是否含有两个相邻的 `8`（即紧挨在一起的两个 `8`）。\n\n**提示**：先想出一个递归方案：一个数的数字中含有双 8 的条件是，要么 `______`（想一种容易直接判断的情形），要么其余数字中出现双 8。\n\n**重要**：必须使用递归；如果你用了任何循环（for、while）、`in` 运算符或 `str` 函数，测试将不通过。\n",
+   "statementEn": "Write a **recursive** function that takes in a positive integer `n` and determines if its digits contain two adjacent `8`s (that is, two `8`s right next to each other).\n\n**Hint:** Start by coming up with a recursive plan: the digits of a number have double eights if either `______` (think of something that is straightforward to check) or double eights appear in the rest of the digits.\n\n**Important:** Use recursion; the tests will fail if you use any loops (for, while), the `in` operator, or the `str` function.\n",
    "editable": [
     "lab03.py"
    ],

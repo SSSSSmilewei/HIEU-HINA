@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-qkv",
+  "type": "choice",
+  "origin": "review",
+  "title": "Q、K、V 从哪来",
+  "prompt": "在 Encoder 的自注意力中，Q、K、V 是怎样得到的？",
+  "options": [
+   "同一个输入分别乘三个不同的参数矩阵",
+   "Q 来自当前输入，K 和 V 来自另一个序列",
+   "三者就是同一个输入本身，不做任何变换",
+   "K 和 V 由人工指定，只有 Q 需要学习"
+  ],
+  "answer": 0,
+  "explain": "自注意力的三者同源，但经过各自的线性层。Q 与 K、V 来自不同序列的是 Decoder 里连接编码器的那一层。"
+ },
+ {
+  "id": "q-shape",
+  "type": "text",
+  "origin": "review",
+  "title": "权重矩阵多大",
+  "prompt": "`x` 的形状是 `(1, 5, 8)`（批大小、序列长度、向量维度），做自注意力后，注意力权重 `weights` 的最后两维是几乘几？（按「行x列」填，如 2x3）",
+  "answer": [
+   "5x5",
+   "5×5",
+   "5 x 5",
+   "(5, 5)",
+   "5,5"
+  ],
+  "explain": "权重表示每个 token 对每个 token 的关注程度，大小是序列长度乘序列长度，与向量维度 8 无关。"
+ },
+ {
+  "id": "q-code-mask",
+  "type": "code",
+  "origin": "review",
+  "title": "带掩码的注意力权重",
+  "prompt": "读入一个 $n\\times n$ 的分数矩阵，按掩码自注意力处理：第 $i$ 行只能看第 $0$ 到第 $i$ 个位置（上三角看不到，相当于加上负无穷），然后逐行做 Softmax。\n\n输入：第一行 $n$，接着 $n$ 行分数。输出 $n$ 行权重，每个保留 3 位小数，空格分隔。\n\n样例输入：\n\n```text\n2\n5 9\n1 1\n```\n\n样例输出：\n\n```text\n1.000 0.000\n0.500 0.500\n```",
+  "lang": "python",
+  "starter": "import math\n\nn = int(input())\nscores = [list(map(float, input().split())) for _ in range(n)]\n\n# 逐行处理：被遮住的位置权重为 0，其余做 Softmax\nfor row in scores:\n    exps = [math.exp(s) for s in row]\n    print(\" \".join(f\"{e / sum(exps):.3f}\" for e in exps))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "2\n5 9\n1 1\n",
+    "stdout": "1.000 0.000\n0.500 0.500\n"
+   },
+   {
+    "name": "三阶全零",
+    "stdin": "3\n0 0 0\n0 0 0\n0 0 0\n",
+    "stdout": "1.000 0.000 0.000\n0.500 0.500 0.000\n0.333 0.333 0.333\n"
+   },
+   {
+    "name": "单个元素",
+    "stdin": "1\n-4\n",
+    "stdout": "1.000\n"
+   },
+   {
+    "name": "四阶",
+    "stdin": "4\n1 2 3 4\n2 1 0 9\n0 1 2 3\n1 1 1 1\n",
+    "stdout": "1.000 0.000 0.000 0.000\n0.731 0.269 0.000 0.000\n0.090 0.245 0.665 0.000\n0.250 0.250 0.250 0.250\n"
+   }
+  ],
+  "hint": "第 `i` 行只取前 `i+1` 个分数做归一化，后面补 0。",
+  "explain": "起始代码对整行做 Softmax，会让前面的位置看到未来。遮蔽必须发生在 Softmax 之前，这样剩下的权重之和仍为 1。"
+ }
+]

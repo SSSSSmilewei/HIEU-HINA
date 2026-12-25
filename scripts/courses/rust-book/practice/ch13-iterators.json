@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-lazy",
+  "type": "choice",
+  "origin": "review",
+  "title": "惰性",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let v = vec![1, 2];\n    let _it = v.iter().map(|x| println!(\"{x}\"));\n    println!(\"end\");\n}\n```",
+  "options": [
+   "只输出 end",
+   "先输出 1 2，再输出 end",
+   "先输出 end，再输出 1 2"
+  ],
+  "answer": 0,
+  "explain": "迭代器适配器是惰性的，没有消费它就不会执行闭包（编译器会给出警告）。"
+ },
+ {
+  "id": "q-chain",
+  "type": "text",
+  "origin": "review",
+  "title": "链式调用",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let s: i32 = [1, 2, 3, 4, 5].iter().filter(|x| *x % 2 == 0).map(|x| x * x).sum();\n    println!(\"{s}\");\n}\n```",
+  "answer": [
+   "20"
+  ],
+  "explain": "偶数是 2 和 4，各平方得 4 和 16，和为 20。"
+ },
+ {
+  "id": "q-consume",
+  "type": "choice",
+  "origin": "review",
+  "title": "消费之后",
+  "prompt": "调用 `let total: i32 = it.sum();` 之后还能继续用迭代器 `it` 吗？",
+  "options": [
+   "不能，`sum` 拿走了它的所有权",
+   "能，它会自动回到开头",
+   "能，但迭代器已经走到末尾，之后只能得到 0"
+  ],
+  "answer": 0,
+  "explain": "`sum` 是消费适配器，签名里按值接收 `self`。"
+ }
+]

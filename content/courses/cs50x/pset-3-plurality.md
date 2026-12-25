@@ -68,7 +68,7 @@ ls
 
 </details>
 
-<details markdown="1"><summary>理解 `plurality.c` 中的代码</summary>
+<details markdown="1"><summary>理解 <code>plurality.c</code> 中的代码</summary>
 
 每当你要扩展已有代码的功能时，最好先确保自己理解它现在的样子。
 
@@ -156,7 +156,7 @@ void print_winner(void)
 
 点击下面的折叠项，阅读一些建议！
 
-<details markdown="1"><summary>完成 `vote` 函数</summary>
+<details markdown="1"><summary>完成 <code>vote</code> 函数</summary>
 
 接下来，完成 `vote` 函数。
 
@@ -167,11 +167,7 @@ void print_winner(void)
 
 1. 遍历每位候选人
 
-   1. 检查该候选人的姓名是否与输入的
-
-      name
-
-      匹配
+   1. 检查该候选人的姓名是否与输入的 `name` 匹配
 
       1. 如果匹配，就把该候选人的得票数加一，并返回 `true`
       2. 如果不匹配，继续检查
@@ -195,7 +191,7 @@ bool vote(string name)
 
 </details>
 
-<details markdown="1"><summary>完成 `print_winner` 函数</summary>
+<details markdown="1"><summary>完成 <code>print_winner</code> 函数</summary>
 
 最后，完成 `print_winner` 函数。
 

@@ -164,9 +164,9 @@ import pandas as pd
 
 `pandas` 中有三种基本数据结构：
 
-1. **`Series`：1D 带标签的数组数据；最好将其视为列式数据。
-2. **`DataFrame`：带行和列的 2D 表格数据。
-3. **`Index`：行/列标签的序列。
+1. **`Series`**：1D 带标签的数组数据；最好将其视为列式数据。
+2. **`DataFrame`**：带行和列的 2D 表格数据。
+3. **`Index`**：行/列标签的序列。
 
 `DataFrame`s、`Series` 和索引可以在下图中直观地表示，这幅图考虑了 `elections` 数据集的前几行。
 

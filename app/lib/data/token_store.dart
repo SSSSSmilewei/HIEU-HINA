@@ -72,8 +72,9 @@ class TokenStore {
     }
   }
 
-  /// 文件兜底的读改写排队做：令牌、外观、划线偏好几乎同时写时，不会互相覆盖
-  Future<void> _fileQueue = Future.value();
+  /// 文件兜底的读改写排队做：令牌、外观、划线偏好几乎同时写时，不会互相覆盖。
+  /// 必须是 static：外观、讲义语言、登录各自新建 TokenStore，写的却是同一个文件
+  static Future<void> _fileQueue = Future.value();
 
   Future<void> _update(Map<String, dynamic> Function(Map<String, dynamic>) change) {
     final next = _fileQueue.then((_) async {

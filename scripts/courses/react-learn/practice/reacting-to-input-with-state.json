@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-declarative",
+  "type": "choice",
+  "origin": "official",
+  "title": "声明式写法",
+  "prompt": "React 的声明式思路与「命令式操作 DOM」相比，主要区别是？",
+  "options": [
+   "描述每种状态下界面应该是什么样，由状态变化驱动更新",
+   "手动找到每个元素，依次调用禁用、显示、隐藏等操作",
+   "把界面写成一张图片，状态变化时整张替换",
+   "用定时器不停地检查 DOM，发现和数据不一致时再逐个修正"
+  ],
+  "answer": 0,
+  "explain": "你切换状态，React 负责把 DOM 改到对应样子。"
+ },
+ {
+  "id": "q-status",
+  "type": "choice",
+  "origin": "official",
+  "title": "合并布尔值",
+  "prompt": "表单用 `isTyping`、`isSubmitting`、`isSuccess` 三个布尔 state，会出现「正在提交且已成功」这种不可能的组合。更好的做法是？",
+  "options": [
+   "换成一个 `status`，取值如 `'typing'`、`'submitting'`、`'success'`",
+   "再加一个布尔值 `isImpossible`，在出现矛盾组合时把它设为 `true`",
+   "把三个布尔值移到三个不同的组件",
+   "每次设置前用 `alert` 提醒开发者"
+  ],
+  "answer": 0,
+  "explain": "一个枚举状态只能同时处于一种情况，矛盾组合根本表达不出来。"
+ }
+]

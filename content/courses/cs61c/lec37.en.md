@@ -22,9 +22,9 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 >
 > We update the [cache design questions](#sec-cache-design-policy) below with the terminology for virtual memory.
 >
-> 1. **Placement policy**: Where can a {del}`block` _page_ be placed in {del}`the cache` _memory_? Which {del}`cache entry` _physical page number_ can this {del}`block` _page_ be associated with?
-> 1. **Identification**: How is a {del}`block` _page_ found if it is in {del}`the cache` _memory_? {del}`Identification is closely tied with placement policy.`
-> 1. **Replacement policy**: Which {del}`block` _page_ should be replaced on a {del}`miss` _page fault_?
+> 1. **Placement policy**: Where can a <del>block</del> _page_ be placed in <del>the cache</del> _memory_? Which <del>cache entry</del> _physical page number_ can this <del>block</del> _page_ be associated with?
+> 1. **Identification**: How is a <del>block</del> _page_ found if it is in <del>the cache</del> _memory_? <del>Identification is closely tied with placement policy.</del>
+> 1. **Replacement policy**: Which <del>block</del> _page_ should be replaced on a <del>miss</del> _page fault_?
 > 1. **Write policy**: What happens on a write?
 
 > **Note:** Minimize page faults
@@ -62,7 +62,7 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 
 > **Note:** Write Policy
 >
-> The write strategy for virtual memory systems is always **write-back**. We probably sound like a broken {del}`disk` record at this point, but just once more for good measure: disk accesses are _expensive_. Write-through policies, which access disk on every write, are infeasible.
+> The write strategy for virtual memory systems is always **write-back**. We probably sound like a broken <del>disk</del> record at this point, but just once more for good measure: disk accesses are _expensive_. Write-through policies, which access disk on every write, are infeasible.
 >
 
 ### Page Table Details
@@ -80,7 +80,7 @@ In this section, we expand on the brief description of the page table from an [e
 >
 > [^hierarchical-pt]: We assume a single-level page table hierarchy in this course. In practice, multi-level (hierarchical) page tables are used to reduce the size of the page table. Read more in the [extra section](#sec-hierarchical-page-table).
 
-Consider the page table layout in fig-page-table. The page table is effectively "one giant array" with **one entry per virtual page number**. A **valid** entry means that the page is in memory, and each valid entry has a physical page number that can be used to construct a physical address on memory access. Each entry also has status bits, which we discuss below.
+Consider the page table layout in the figure below. The page table is effectively "one giant array" with **one entry per virtual page number**. A **valid** entry means that the page is in memory, and each valid entry has a physical page number that can be used to construct a physical address on memory access. Each entry also has status bits, which we discuss below.
 
 ![](https://notes.cs61c.org/content/vm/images/page-table.png)
 
@@ -94,7 +94,6 @@ Consider the page table layout in fig-page-table. The page table is effectively 
 > **Tip**: Quick Check
 >
 > **True or False?** A page table is a type of cache.
-
 
 > **Note:** Show Answer
 >
@@ -130,7 +129,7 @@ Consider the page table layout in fig-page-table. The page table is effectively 
 
 ### Implementing Protection with Virtual Memory
 
-Each running process has a dedicated page table. In fig-page-table-process-share, there are three processes that are currently running (either currently running on the processor, or waiting to be run and completed). Each process has a separate page table, and each valid page table entry maps a virtual page from the process to a physical page in memory.
+Each running process has a dedicated page table. In the figure below, there are three processes that are currently running (either currently running on the processor, or waiting to be run and completed). Each process has a separate page table, and each valid page table entry maps a virtual page from the process to a physical page in memory.
 
 ![](https://notes.cs61c.org/content/vm/images/page-table-process-share.png)
 
@@ -139,7 +138,7 @@ Each running process has a dedicated page table. In fig-page-table-process-share
 Remember that a key motivation for virtual memory is to allow **safe** sharing of a single main memory by multiple processes. We highlight key mechanisms of memory protection:[^wiki]
 
 1. The flexible placement policy of virtual memory systems means that physical pages allocated to a process do not have to be allocated in order on memory. The mapping is intentionally determined by the "memory manager" (i.e., [OS](#sec-memory-manager)), which organizes page tables so that all virtual pages that should _not_ be shared between processes are mapped to disjoint physical pages.
-1. We also see in fig-page-table-process-share that some processes can share physical pages. The [write protection bit](#sec-vm-write-protection) (write access bit) in page table entries can enable limited sharing of data between two processes.
+1. We also see in the figure above that some processes can share physical pages. The [write protection bit](#sec-vm-write-protection) (write access bit) in page table entries can enable limited sharing of data between two processes.
 1. Portions of physical memory can be marked as _protected_ address space, accessible only by the supervisor mode of the [OS](#sec-memory-manager). Page tables are placed in this protected address space to ensure that user processes cannot modify any page tables (including its own).
 
 [^wiki]: Read more about memory protection on [Wikipedia](https://en.wikipedia.org/wiki/Memory_protection).
@@ -175,7 +174,7 @@ In a [demand paging](#sec-demand-paging) system, newly created page tables have 
 
 Address translation is a feature that allows multiple programs to easily share memory, e.g., if they have the same `<stdlib.h>` library code. To do so, direct two processes to the same physical page by setting the corresponding entry in each page table.
 
-An example is shown in fig-page-table-process-share. The first entry in the orange page table and the last entry in the green page table share entries. In this way, the two processes can have different virtual page numbers for the same physical page in memory.
+An example is shown in the figure above. The first entry in the orange page table and the last entry in the green page table share entries. In this way, the two processes can have different virtual page numbers for the same physical page in memory.
 
 The **write protection bit**, also known as **write access bit**, can protect a page from being written. This enables processes to share information in a limited way. From P&H 5.7: "To allow another process, say, P1, to read a page owned by process P2, P2 would ask the OS to create a page table entry for a virtual page in P1's address space that points to the same physical page that P2 wants to share. The OS could use the write protection bit to prevent P1 from writing the data, if that was P2's wish." Common write-protection applications are library code, system data, etc.
 
@@ -232,7 +231,7 @@ Consider the [address translation](#block-address-translation) discussed in an [
 
 ### Page Table Walks
 
-At present, we must perform a **page table walk**, meaning we must access the page table to get the physical page number for address translation.[^page-table-walk] Remember that the current process's page table is located in main memory. Because page tables are located in memory (fig-page-table-process-access), then we must access main memory **twice**. This takes several hundred cycles!
+At present, we must perform a **page table walk**, meaning we must access the page table to get the physical page number for address translation.[^page-table-walk] Remember that the current process's page table is located in main memory. Because page tables are located in memory (see the figure below), then we must access main memory **twice**. This takes several hundred cycles!
 
 [^page-table-walk]: The "walk" terminology makes more sense with hierarchical page tables, where multiple levels of page tables are accessed on each address translation. Hierarchical page tables are out of scope for this course.
 
@@ -251,7 +250,7 @@ To address the latter, see our unit on [caches](#sec-cache-terminology) and our 
 
 The **translation lookaside buffer** (TLB), or **translation buffer**,  caches address translations, i.e., VPN-PPN mappings. It is usually separate hardware from memory caches and (like memory caches) is stored close to the CPU.
 
-As shown in fig-tlb-page-table, the TLB stores a subset of address translations for the current process's page table. The TLB leverages locality and stores recently accessed translations.
+As shown in the figure below, the TLB stores a subset of address translations for the current process's page table. The TLB leverages locality and stores recently accessed translations.
 
 ![](https://notes.cs61c.org/content/vm/images/tlb-page-table.png)
 
@@ -293,7 +292,7 @@ If the TLB "hits," then no page table walk occurs, meaning we avoid accessing me
 
 We have now introduced one type of "cache" into our virtual memory system: the TLB. This efficiency speeds up address translation, which is the first of the two accesses to the memory hierarchy.
 
-Let us focus on the performance of the address translation by considering the toy scenario in fig-tlb-case0-setup. Note that there is **no memory cache**, i.e., all data accesses must go to memory.
+Let us focus on the performance of the address translation by considering the toy scenario in the figure below. Note that there is **no memory cache**, i.e., all data accesses must go to memory.
 
 ![](https://notes.cs61c.org/content/vm/images/tlb-case0-setup.png)
 
@@ -308,7 +307,7 @@ Firefox, the currently active process, requests data @ address `0x00004ABC`:
 
 Let us compare three cases for translating the requested virtual address.[^tlb-case0] Toggle the tabs.
 
-[^tlb-case0]: The TLB in our scenario keeps track of the PID corresponding to each TLB entry. In fig-tlb-case1-tlb-hit and related figures, the grayed out entry has the PID of intellij; other entries all have the PID of firefox (the currently running process).
+[^tlb-case0]: The TLB in our scenario keeps track of the PID corresponding to each TLB entry. In the figure below and related figures, the grayed out entry has the PID of intellij; other entries all have the PID of firefox (the currently running process).
 
 **[Case 1: TLB Hit]**
 
@@ -399,13 +398,13 @@ We are finally, _finally_ ready to consider access to the full memory hierarchy.
 
 Virtual memory and caches are tricky to work with together because they do not use the same terminology, nor are they implemented similarly. Virtual memory was a historic concept created out of the limitations of tiny memory; the concept came before caches, which were built to make performance fast. Nevertheless, they are both layers in the memory hierarchy.
 
-To compare virtual memory to caches, let us consider a horizontal view of the memory hierarchy shown in fig-memory-hierarchy-horizontal.
+To compare virtual memory to caches, let us consider a horizontal view of the memory hierarchy shown in the figure below.
 
 ![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-horizontal.png)
 
 *Layers of the hierarchy on the left are closer to the CPU and access is faster; as we move right, modules get further from the CPU and access is much slower.*
 
-**Terminology: Memory units**. Blocks, pages, words, bytes are all units in the memory hierarchy.  In fig-memory-hierarchy-horizontal above:
+**Terminology: Memory units**. Blocks, pages, words, bytes are all units in the memory hierarchy.  In the figure above:
 
 * **Caches** copy _blocks_ (or lines) from main memory. On [modern systems](#block-cache-size), blocks are 64B or 128B.
 * **Memory** is organized into _pages_. These pages are copied from disk. On [modern](#code-hive-memory) [systems](#code-m4-memory), pages are 4-16 KiB.
@@ -416,7 +415,7 @@ To compare virtual memory to caches, let us consider a horizontal view of the me
 
 * **Caches** are a quick-access copy of data in main memory.
 * **Main memory** is a "quick"-access copy of data on disk.
-* In fig-memory-hierarchy-copy, 
+* In the figure below, 
 
 ![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-copy.png)
 
@@ -428,7 +427,7 @@ Recall from an [earlier section](#sec-page-table), page tables **do not have dat
 
 *With demand paging, pages on disk are loaded into memory only when needed by the process. The location of each page is tracked by status bits the page table—here, the valid bit in each page table entry, combined with the physical page number (if the valid bit is set).*
 
-The full comparison of these two parts of the memory hierarchy is in tab-vm-vs-caches.
+The full comparison of these two parts of the memory hierarchy is in the table below.
 
 | Feature | Caches | Virtual Memory |
 | :--- | :--- | :--- |
@@ -439,11 +438,11 @@ The full comparison of these two parts of the memory hierarchy is in tab-vm-vs-c
 | **Replacement policy** | Least-recently-used (LRU) or random | LRU (most common), FIFO, or random |
 | **Write policy** | Write-through or write-back | Write-back |
 
-tab-vm-vs-caches above does not include terminology for the TLB, which is our cache for address translations. To differentiate misses in the TLB from those in memory caches, we use the terminology: TLB hit, TLB miss.
+The table above does not include terminology for the TLB, which is our cache for address translations. To differentiate misses in the TLB from those in memory caches, we use the terminology: TLB hit, TLB miss.
 
 ### Physically Indexed, Physically Tagged Caches
 
-We would love to put everything together: memory caches, TLB, page tables, disks—you name it! But what order do we put things in? Consider the following questions as you look at fig-pipt-cloud:
+We would love to put everything together: memory caches, TLB, page tables, disks—you name it! But what order do we put things in? Consider the following questions as you look at the figure below:
 
 * Can a cache hold the requested data if the corresponding page is not in main memory?
 * When should we translate virtual addresses?
@@ -453,7 +452,7 @@ We would love to put everything together: memory caches, TLB, page tables, disks
 
 *Putting it all together: what is the order in which we access things? This scenario assumes one layer of caches.*
 
-Other more complicated designs exist, but in this class we assume **physically indexed, physically tagged (PIPT) caches**. In fig-pipt, the fully associative TLB uses the virtual page number to construct its tag, [^tlb-tio]. By contrast, the memory cache uses the physical address to construct its tag and index, and the cache is indexed via this physical index. Note that page offset and block offsets are different sizes, because blocks are smaller than pages.
+Other more complicated designs exist, but in this class we assume **physically indexed, physically tagged (PIPT) caches**. In the figure above, the fully associative TLB uses the virtual page number to construct its tag, [^tlb-tio]. By contrast, the memory cache uses the physical address to construct its tag and index, and the cache is indexed via this physical index. Note that page offset and block offsets are different sizes, because blocks are smaller than pages.
 
 [^tlb-tio]: In low-associativity TLBs, the virtual page number is split into the TLB tag and the TLB index; then, the TLB is indexed by this "virtual index."
 
@@ -461,7 +460,7 @@ Other more complicated designs exist, but in this class we assume **physically i
 
 *Physically indexed, physically tagged caches.*
 
-A PIPT cache design determines the order of access as shown in fig-pipt-full:
+A PIPT cache design determines the order of access as shown in the figure below:
 
 1. **Address translation**: First translate virtual address to physical address.
 2. **Data access**: Use the physical address to access the data in the memory hierarchy.
@@ -470,7 +469,7 @@ A PIPT cache design determines the order of access as shown in fig-pipt-full:
 
 *With PIPT caches, address translation happens first. This memory scenario assumes one layer of caches.*
 
-> **Note:** Explanation of fig-pipt-full:
+> **Note:** Explanation of the figure above:
 >
 > A process requests a data at a given virtual address (VA).
 >
@@ -494,7 +493,7 @@ A PIPT cache design determines the order of access as shown in fig-pipt-full:
 >
 > [^pipt]: Often, the physical index and tag comprise the physical page number.
 >
-> [^multi-level]: If there are multiple levels of caches, treat them all as part of the "Cache" block in fig-pipt-full and assume they are all physically indexed, physically tagged. If there is a miss in a higher-level cache, go to a lower level of cache. If the lowest-level cache misses, then go to memory and get a block for the lowest-level cache, then copy the block to the second-lowest-level cache, etc.
+> [^multi-level]: If there are multiple levels of caches, treat them all as part of the "Cache" block in the figure above and assume they are all physically indexed, physically tagged. If there is a miss in a higher-level cache, go to a lower level of cache. If the lowest-level cache misses, then go to memory and get a block for the lowest-level cache, then copy the block to the second-lowest-level cache, etc.
 >
 
 ### Revisiting AMAT: Impact of Paging
@@ -504,7 +503,7 @@ A PIPT cache design determines the order of access as shown in fig-pipt-full:
 > Review our section on [Average Memory Access Time](#sec-amat).
 >
 
-At a high-level, see tab-amat-cache-vm.
+At a high-level, see the table below.
 
 | Feature | Cache | Virtual Memory |
 | :-- | :-- | :-- |
@@ -542,7 +541,7 @@ AMAT &= 1 + 0.05 \times 10 + 0.05 \times 0.40 \times (200 + (1 - R) \times 20,00
 \end{aligned}
 $$
 
-The second factor is a performance cost proportional to the performance of our demand paging system. We mentioned above in tab-amat-cache-vm that a miss rate for VM is 0.001%. This is our page fault rate, $1 - R$. $1 - R$ = 0.001% = 0.00001 seems like a tiny rate, but we can see quickly how AMAT explodes with higher rates:
+The second factor is a performance cost proportional to the performance of our demand paging system. We mentioned above in the table above that a miss rate for VM is 0.001%. This is our page fault rate, $1 - R$. $1 - R$ = 0.001% = 0.00001 seems like a tiny rate, but we can see quickly how AMAT explodes with higher rates:
 
 * $R = 99.9999\%$:
   $$ AMAT = 5.5+(0.02 \times (.000001) \times 20,000,000)

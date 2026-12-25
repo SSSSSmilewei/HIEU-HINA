@@ -127,7 +127,7 @@ V 结构（V-structure，也称共同效果 common effect）：$A \rightarrow C 
 
 目标：对每一个按 $\mathcal{G}$ 因子化的分布 $P$，确定哪些条件独立必然成立。教科书判据（定义一）：若 $X$ 与 $Y$ 在「道德化祖先图」（moralized ancestral graph）中被分离，则称它们给定 $Z$ d-分离（d-separated；D 指 directed edges）。构造分两步：祖先图只保留关注节点（$X \cup Y \cup Z$）及其全部祖先；道德化（moralization）把共享同一子节点的父节点两两连边（「联姻」），再把所有边改成无向。之后用普通的无向图分离判定。
 这个判据之所以成立，是因为道德化恰好把三种局部结构翻译成同一套无向语言：链式与共同父节点在道德图里是穿过中间节点的普通路径，观察中间节点即断开；V 结构的两个父节点被联姻边直接相连，于是观察子节点后两点之间仍有路径（相关）。「祖先图」的限定则处理「观察碰撞节点的后代」激活 V 结构的情形——把后代链牵回图内。
-更常用的等价定义基于活跃路径。先定义径（trail）：若 $X_i$ 与 $X_{i+1}$ 之间都有边（方向不限），则 $X_1 \rightleftharpoons \cdots \rightleftharpoons X_k$ 构成一条径。两段径 $X \rightleftharpoons Z \rightleftharpoons Y$ 有四种形态，各自决定「影响能否流过」：
+更常用的等价定义基于活跃路径。先定义径（trail）：若对每个 $i$，$X_i$ 与 $X_{i+1}$ 之间都有边（方向不限），则 $X_1 \rightleftharpoons \cdots \rightleftharpoons X_k$ 构成一条径。两段径 $X \rightleftharpoons Z \rightleftharpoons Y$ 有四种形态，各自决定「影响能否流过」：
 
 - 因果链 $X \rightarrow Z \rightarrow Y$：当且仅当 $Z$ 未被观察时活跃；
 - 证据链 $X \leftarrow Z \leftarrow Y$：当且仅当 $Z$ 未被观察时活跃；

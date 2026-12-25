@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "与 softmax 回归相比",
+  "prompt": "用高级接口写多层感知机，和写 softmax 回归相比，主要改了哪里？",
+  "options": [
+   "网络里增加了带激活函数的隐藏层",
+   "必须为每一层自己手写反向传播函数",
+   "损失函数要改成平方损失",
+   "优化器不能再用随机梯度下降"
+  ],
+  "answer": 0,
+  "explain": "训练代码基本原样复用，只是模型定义多了层。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "层的形状",
+  "prompt": "`nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 3))` 输入形状 `(5, 4)`，输出有多少个元素？",
+  "answer": [
+   "15"
+  ],
+  "explain": "输出形状 `(5, 3)`：5 是批量大小。"
+ }
+]

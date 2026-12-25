@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-private",
+  "type": "choice",
+  "origin": "review",
+  "title": "默认私有",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nmod greet {\n    pub fn other() {}\n    fn hello() {\n        println!(\"hi\");\n    }\n}\n\nfn main() {\n    greet::hello();\n}\n```",
+  "options": [
+   "不能：函数 `hello` 是私有的",
+   "能，输出 hi",
+   "能，定义和调用写在同一个文件里就可以访问"
+  ],
+  "answer": 0,
+  "explain": "模块里的项默认私有，父模块要访问需要写 `pub fn`。"
+ },
+ {
+  "id": "q-child",
+  "type": "choice",
+  "origin": "review",
+  "title": "子模块访问",
+  "prompt": "关于私有性，哪一项正确？",
+  "options": [
+   "子模块可以使用祖先模块里的项",
+   "父模块可以使用子模块的所有私有项",
+   "兄弟模块之间连模块名都看不到"
+  ],
+  "answer": 0,
+  "explain": "子模块能看到它所在的上下文；反过来父模块看不到子模块的私有项。"
+ }
+]

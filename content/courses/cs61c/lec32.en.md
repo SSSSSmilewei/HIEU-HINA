@@ -28,7 +28,7 @@ To improve performance, we could design our architecture as follows:
 
 1. **Increase clock rate**, $f_s$, thereby reducing the time per cycle. If you were a computer engineer building a system, the first thing you might do to increase performance is change the "heart rate" by turning the crank on the clock speed.
 
-    For today's technology, we've reached the practical maximum—about 5GHz for general-purpose computers. We have essentially stopped there because of power dissipation and the **power wall**, i.e., we simply cannot keep these chips cool enough to go much faster. See fig-moores-multicore.
+    For today's technology, we've reached the practical maximum—about 5GHz for general-purpose computers. We have essentially stopped there because of power dissipation and the **power wall**, i.e., we simply cannot keep these chips cool enough to go much faster. See the figure below.
 1. **Lower CPI**, or cycles per instruction. Since we cannot increase the speed at which we complete single instructions, we look at completing multiple instructions in the same cycle. We have briefly discussed **instruction-level parallelism**[^ilp]; in this unit, we have also introduced [SIMD architectures](#sec-simd), where one instruction operates on multiple streams of data. SIMD can be seen as one way of completing multiple instructions in one cycle.
 
 1. **Perform multiple tasks simultaneously**. Beyond the iron law, we could leverage **multiple CPUs** to execute related or unrelated tasks (see [below](#sec-task-plp)).
@@ -83,19 +83,19 @@ There are two components to a **multicore execution model** (sometimes known as 
 
 [^multicore-terminology]: (Pedantic footnote) A microprocessor is a processor on a single integrated circuit. A multiprocessor is the described execution model [above](#sec-multiprocessor). A **multicore processor** should therefore really be called a "multiprocessor microprocessor", but nowadays most people use the former as the the latter has naming redundancy. Why is multiprocessor terminology so confusing? Because many related ideas for parallel processing were pursued concurrently, and all of them are now used.
 
-This model is illustrated in fig-multicore-model. Processor 0 and Processor 1 are the two cores in this two-core multicore processor.
+This model is illustrated in the figure below. Processor 0 and Processor 1 are the two cores in this two-core multicore processor.
 
 ![Closer view of a multicore processor floorplan: two or more labeled cores, private L1 caches, shared last-level cache or system agent, and clock or power domains as simplified boxes. Inter-core communication paths illustrate hardware threads sharing silicon versus separate chips.](https://notes.cs61c.org/content/parallel-tlp/images/multicore-model.png)
 
 *The multicore processor execution model enforces a shared memory model.*
 
-> **Note:** Show Explanation of fig-multicore-model
+> **Note:** Show Explanation of the figure above
 >
 > * Each core has its own datapath, along with its own control unit, its own program counter, and its own register file. Each core can therefore operate fully autonomously; one can perform an `add` while the other performs a `sub` instruction using completely separate registers.
 > * The two cores access the same memory (i.e., we do not double the memory hardware requirement).[^vm] This is the **shared memory model.**
 > * The two cores also access the same I/O interface.
 >
-> [^vm]:  We did not illustrate caches in fig-multicore-model, but each core would have its own L1 and L2 caches. We discuss [virtual memory](#sec-virtual-memory) in a later section.
+> [^vm]:  We did not illustrate caches in the figure above, but each core would have its own L1 and L2 caches. We discuss [virtual memory](#sec-virtual-memory) in a later section.
 
 This chapter explores design of a multicore system:
 
@@ -129,11 +129,9 @@ Historically, **parallel computing systems** primarily referred to **distributed
 
 [^savio]: Read about the [Savio supercomputer](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio) at UC Berkeley.
 
-
 ![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
 
 *Google Datacenter, in Council Bluffs, Iowa. [Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html), [Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/).*
-
 
 To learn more about **warehouse-scale computing**, check out the bonus lectures in this course.
 
@@ -146,13 +144,11 @@ To learn more about **warehouse-scale computing**, check out the bonus lectures 
 * Explain how (and why!) the OS performs context switches.
 * Explain at a high-level how single-core processors can run multithreaded programs, and how multicore processors can speed up execution of such programs.
 
-
 > **Note:** 🎥 Lecture Video
 >
 > 🎥 Official Lecture Video (YouTube): "[CS61C FA20] Lecture 33.3 - Thread-Level Parallelism I: Threads" <https://www.youtube.com/embed/86m2GDIlcxA>
 
 >
-
 
 A **thread** (short for a **thread of execution**) is a single stream of instructions. A **process** is an instance of a currently running program. A process is composed of a single thread's execution, or multiple threads, which execute **concurrently**.
 
@@ -162,32 +158,27 @@ Threads are an easy way to describe/think about parallelism, but their implement
 
 #### Thread state
 
-Each thread maintains state as shown in fig-single-multi-thread:
+Each thread maintains state as shown in the figure below:
 
 * Values of its own registers (including stack pointer)
 * Value of its own program counter (PC)
 * Shared memory (heap, global variables) with other threads
 
-
 ![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
 
 *Single-threaded process vs. multi-threaded process.*
 
-
 #### Fork-Join Model
 
-We assume that multi-threaded processes run using the **fork-join model** in fig-fork-join:
-
+We assume that multi-threaded processes run using the **fork-join model** in the figure below:
 
 ![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
 
 *Fork-join model over time with multiple parallel tasks off the main thread. **Top**: Parallel Task I is composed of concurrent threads A, B, C; Task II is composed of A, B, C, and D; Task III is composed of A, B. **Bottom**: Main Thread forks into the three threads for Parallel Task I, then joins, then forks into the four threads for Parallel Task II, then joins, then forks into the two threads for Parallel Task III, then joins and finishes execution.*
 
-
 * The "main thread" executes sequentially until the first parallel task region.
 * **Fork**: When the first parallel task region is encountered, the main thread then creates a team of parallel subthreads, which execute to completion.
 * **Join**: When subthreads complete their parallel task region, they synchronize and terminate, leaving only the main thread. The main thread then executes sequentially until it needs to fork another parallel task region.
-
 
 > **Note:** Multi-threaded programs can run on single-core _and_ multi-core systems!
 >
@@ -200,7 +191,6 @@ We assume that multi-threaded processes run using the **fork-join model** in fig
 >
 > Threads enable **concurrent** execution of different parts of a process. Multicore systems enable **parallel** execution of multiple threads.
 >
-
 
 ### A Warning about Threads
 
@@ -227,18 +217,15 @@ We are so sorry,[^note-terminology] but we will introduce one more set of terms 
 
 [^note-terminology]: From an [earlier section](#sec-flynns-taxonomy): "Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism."
 
-A special program called the **Operating System** "multiplexes"[^multiplex] multiple software threads onto the available hardware threads. With the OS's help, a single-core CPU can "concurrently" execute many threads by time-sharing the processor between the threads, as shown in fig-process-v-time-threads.
+A special program called the **Operating System** "multiplexes"[^multiplex] multiple software threads onto the available hardware threads. With the OS's help, a single-core CPU can "concurrently" execute many threads by time-sharing the processor between the threads, as shown in the figure below.
 
 [^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](#sec-mux)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
-
 
 ![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
 
 *Process over time when executing multiple threads on a single-core CPU.*
 
-
 ### The OS: Thread Context Switch
-
 
 > The official notes embed another section here (#sec-os-overview); not duplicated on this site—see the original notes: <https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -249,10 +236,8 @@ The OS performs a **thread context switch** for two main reasons:
 * Switch out blocked threads (e.g., cache miss, user input, network access, disk access). The OS switches to another thread to avoid stalling the CPU for an extended amount of time.
 * Timer (e.g., switch active thread every 1 ms). The OS switches to another thread to allow multiple threads to execute concurrently, even when hardware threads are limited.
 
-
 > **Note:** The OS enables thread concurrency
 > The OS uses context switching to give the illusion of many active, concurrently executing threads.
-
 
 To switch to a different thread in the process, the OS does the following:
 
@@ -302,7 +287,7 @@ Vendor ID:                GenuineIntel
 
 >
 
-Briefly—the hardware multithreading model is in fig-hardware-multithreading. Here, each core can run multiple threads at the same time. The two hardware threads share resources like the cache, the ALU unit, etc., but have separate state (PC, registers, etc.) This design leverages "Moore's Law" because transistors are aplenty.
+Briefly—the hardware multithreading model is in the figure below. Here, each core can run multiple threads at the same time. The two hardware threads share resources like the cache, the ALU unit, etc., but have separate state (PC, registers, etc.) This design leverages "Moore's Law" because transistors are aplenty.
 
 ![Block diagram of a core exposing multiple hardware thread contexts with separate PCs and register files while sharing execution units and caches, illustrating simultaneous multithreading or hyper-threading style overlap.](https://notes.cs61c.org/content/parallel-tlp/images/hardware-multithreading.png)
 
@@ -461,7 +446,7 @@ If a parallel region is one giant `for` loop, we can combine the two declaration
 
 ### Beyond OpenMP
 
-There is no universal solution to parallel programming. OpenMP assumes a fork-join model, though different models are needed for different applications. tab-tlp-pros-cons lists the benefits of the OpenMP parallel programming model.
+There is no universal solution to parallel programming. OpenMP assumes a fork-join model, though different models are needed for different applications. The table below lists the benefits of the OpenMP parallel programming model.
 
 | Assumption | Pros | Cons |
 | :-- | :-- | :-- |
@@ -682,7 +667,7 @@ openmp,simd,tiled: 0.069595 seconds
 
 ### DGEMM 13: GCC Optimizations
 
-Again, let's compile using different `gcc` optimization flags in tab-dgemm-gcc-mimd. With certain optimization flags, SIMD runs somewhat comparably. But in general, the OpenMP threaded versions run fast; this performance gain with minimal code edits is extra appealing.
+Again, let's compile using different `gcc` optimization flags in the table below. With certain optimization flags, SIMD runs somewhat comparably. But in general, the OpenMP threaded versions run fast; this performance gain with minimal code edits is extra appealing.
 
 *Threaded DGEMM runtime (in seconds) with different optimization flags.*
 
@@ -873,7 +858,7 @@ pi = 3.142425985001
 
 **[Parallelize 3: Scale Up]**
 
-Scale up: `num_steps` = 10{sup}`6`
+Scale up: `num_steps` = 10<sup>6</sup>
 
 ```c
 #include <stdio.h>
@@ -918,8 +903,6 @@ pi = 3.141592653590
 ```
 
 Verify how many digits are correct!
-
-<!-- tab-set -->
 
 This example is adapted from the OpenMP "Hands On Tutorial" from SC08.[^openmp-sc08] View the original [slides PDF](https://www.openmp.org/wp-content/uploads/omp-hands-on-SC08.pdf).
 [^openmp-sc08]: Tim Mattson and Larry Meadows, SC08 OpenMP "Hands On Tutorial." 2008. [Access on OpenMP website](https://www.openmp.org/uncategorized/sc08-openmp-hands-on-tutorial-available/)
@@ -1020,16 +1003,6 @@ int main(void) {
 }
 ```
 
-<!-- tab-set-->
-
-
-
-
-
-<!-- GOT TO HERE
-
-make two different tab sets, which are synced-->
-
 **[Explanation 1]**
 
 Duplicates work. The for-loop is repeated 12 times, so each array element is assigned 12 times.
@@ -1050,4 +1023,3 @@ Same as Code 3 and Code 5. Here, the `#pragma omp for` directive specifies loop 
 
 Same as Code 3 and Code 4. Like Code 4, the loop work-sharing is planned via OpenMP, though the code is more readable because of the combined directive `#pragma omp parallel for`.
 
-<!-- tab-set-->

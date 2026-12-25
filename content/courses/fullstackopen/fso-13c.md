@@ -1,10 +1,10 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-### Migrations
+### 迁移
 
-让我们继续扩展后端。我们想实现对允许具有<i>管理员身份</i>的用户将他们选择的用户置于禁用模式的支持，防止他们登录和创建新的笔记。为了实现这一点，我们需要在用户的数据库表中添加布尔字段，表明用户是否是管理员和用户是否被禁用。
+我们继续扩展后端。我们希望实现这样的功能：拥有<i>管理员身份</i>的用户可以把任选的用户设为停用状态，阻止其登录和创建新笔记。为此，需要在数据库的用户表中添加布尔字段，表示用户是否是管理员、是否已停用。
 
-我们可以像以前那样进行，即改变定义该表的模型，并依靠Sequelize将变化同步到数据库中。这是由文件<i>models/index.js</i>中的这几行指定的。
+我们可以像之前那样做，即修改定义表的模型，依靠 Sequelize 把改动同步到数据库。这是由文件 <i>models/index.js</i> 中的这几行指定的
 
 ```js
 const Note = require('./note')
@@ -21,11 +21,11 @@ module.exports = {
 }
 ```
 
-然而，从长远来看，这种方法是没有意义的。让我们删除这些进行同步的行，转而使用一种更稳健的方式，即Sequelize（和许多其他库）提供的[migrations](https://sequelize.org/master/manual/migrations.html)。
+不过，从长远看这种做法并不合理。我们删掉做同步的那几行，改用一种稳健得多的方式：Sequelize（以及许多其他库）提供的[迁移](https://sequelize.org/master/manual/migrations.html)（migration）。
 
-在实践中，迁移是一个单一的JavaScript文件，描述了对数据库的一些修改。一个单独的迁移文件是为每一个单一的或多个变化一次性创建的。Sequelize会记录哪些迁移已经被执行，也就是说，哪些由迁移引起的变化被同步到了数据库模式中。当创建新的迁移时，Sequelize会及时了解哪些数据库模式的变化还没有进行。通过这种方式，修改是以一种可控的方式进行的，程序代码存储在版本控制中。
+实际上，一个迁移就是一个描述对数据库做某种修改的 JavaScript 文件。每次单个改动或一批改动都创建一个单独的迁移文件。Sequelize 记录哪些迁移已经执行过，即迁移带来的哪些改动已经同步到数据库模式中。创建新迁移时，Sequelize 随时掌握数据库模式还有哪些改动尚未应用。这样，改动就以受控的方式进行，程序代码也保存在版本控制中。
 
-首先，让我们创建一个初始化数据库的迁移。迁移的代码如下
+首先，我们创建一个初始化数据库的迁移。迁移代码如下
 
 ```js
 const { DataTypes } = require('sequelize')
@@ -78,11 +78,11 @@ module.exports = {
 }
 ```
 
-迁移文件[定义](https://sequelize.org/master/manual/migrations.html#migration-skeleton)了函数<i>up</i>和<i>down</i>，其中第一个函数定义了在执行迁移时应该如何修改数据库。函数<i>down</i>告诉你，如果有必要，如何撤销迁移。
+迁移文件[定义](https://sequelize.org/master/manual/migrations.html#migration-skeleton)了函数 <i>up</i> 和 <i>down</i>，前者规定执行迁移时应如何修改数据库。函数 <i>down</i> 则说明在需要时如何撤销迁移。
 
-我们的迁移包含三个操作，第一个创建一个<i>notes</i>表，第二个创建一个<i>users</i>表，第三个给<i>notes</i>表添加一个外键，引用笔记的创建者。模式中的变化是通过调用[queryInterface](https://sequelize.org/master/manual/query-interface.html)对象方法来定义的。
+我们的迁移包含三个操作：第一个创建 <i>notes</i> 表，第二个创建 <i>users</i> 表，第三个给 <i>notes</i> 表添加一个指向笔记创建者的外键。模式的改动通过调用 [queryInterface](https://sequelize.org/master/manual/query-interface.html) 对象的方法来定义。
 
-在定义迁移时，一定要记住，与模型不同，列名和表名是以蛇形大小写的形式书写的。
+定义迁移时务必记住：与模型不同，列名和表名要写成蛇形命名形式：
 
 ```js
 await queryInterface.addColumn('notes', 'user_id', { // highlight-line
@@ -92,17 +92,17 @@ await queryInterface.addColumn('notes', 'user_id', { // highlight-line
 })
 ```
 
-所以在迁移中，表和列的名字是按照它们在数据库中出现的样子写的，而模型则使用Sequelize's默认的camelCase命名规则。
+也就是说，在迁移中，表名和列名要按它们在数据库中的样子原样书写，而模型使用 Sequelize 默认的驼峰命名约定。
 
-将迁移代码保存在文件<i>migrations/20211209\_00\_initialize\_notes\_and\_users.js</i>。迁移文件名在创建时应该总是按字母顺序命名，这样以前的修改总是在新的修改之前。实现这种顺序的一个好方法是在迁移文件名中以日期和序列号开始。
+把迁移代码保存到文件 <i>migrations/20211209\_00\_initialize\_notes\_and\_users.js</i>。创建迁移文件时，命名应始终保证按字母顺序排列后，早先的改动总在较新的改动之前。达到这种顺序的一个好办法是在迁移文件名开头写上日期和序号。
 
-我们可以使用[Sequelize命令行工具](https://github.com/sequelize/cli)从命令行中运行迁移。然而，我们选择使用[Umzug](https://github.com/sequelize/umzug)库从程序代码中手动执行迁移。让我们安装这个库
+我们可以用 [Sequelize 命令行工具](https://github.com/sequelize/cli)从命令行运行迁移。不过我们选择借助 [Umzug](https://github.com/sequelize/umzug) 库，在程序代码中手动执行迁移。安装这个库
 
 ```js
 npm install umzug
 ```
 
-让我们修改处理与数据库连接的<i>util/db.js</i>文件，如下所示。
+把处理数据库连接的 <i>util/db.js</i> 文件改成下面这样：
 
 ```js
 const Sequelize = require('sequelize')
@@ -128,7 +128,7 @@ const runMigrations = async () => {
     context: sequelize.getQueryInterface(),
     logger: console,
   })
-
+  
   const migrations = await migrator.up()
 
   console.log('Migrations up to date', {
@@ -140,7 +140,9 @@ const runMigrations = async () => {
 const connectToDatabase = async () => {
   try {
     await sequelize.authenticate()
-    await runMigrations() // highlight-line
+    // highlight-start
+    await runMigrations()
+    // highlight-end
     console.log('connected to the database')
   } catch (err) {
     console.log('failed to connect to the database')
@@ -154,9 +156,9 @@ const connectToDatabase = async () => {
 module.exports = { connectToDatabase, sequelize }
 ```
 
-执行迁移的<i>runMigrations</i>函数现在会在应用启动时每次打开数据库连接时执行。Sequelize会跟踪哪些迁移已经完成，所以如果没有新的迁移，运行<i>runMigrations</i>函数不会有任何作用。
+现在，应用每次启动打开数据库连接时，都会运行执行迁移的 <i>runMigrations</i> 函数。Sequelize 记录着哪些迁移已经完成，所以如果没有新迁移，运行 <i>runMigrations</i> 函数什么也不做。
 
-现在让我们从一块干净的石板开始，从应用中删除所有现有的数据库表。
+现在我们从头开始，删掉应用中所有现有的数据库表：
 
 ```sql
 username => drop table notes;
@@ -165,7 +167,7 @@ username => \d
 Did not find any relations.
 ```
 
-让我们启动应用。一条关于迁移状态的信息被打印在日志上
+启动应用。日志中打印出一条关于迁移状态的消息
 
 ```bash
 INSERT INTO "migrations" ("name") VALUES ($1) RETURNING "name";
@@ -173,9 +175,9 @@ Migrations up to date { files: [ '20211209_00_initialize_notes_and_users.js' ] }
 database connected
 ```
 
-如果我们重新启动应用，日志中也显示迁移没有重复。
+如果重启应用，日志也会显示迁移没有重复执行。
 
-应用的数据库模式现在看起来是这样的
+应用的数据库模式现在是这样
 
 ```sql
 postgres=# \d
@@ -189,7 +191,7 @@ postgres=# \d
  public | users_id_seq | sequence | username
 ```
 
-So Sequelize has created a <i>migrations</i> table that allows it to keep track of the migrations that have been performed. The contents of the table look as follows:
+可见，Sequelize 创建了一张 <i>migrations</i> 表，用它记录已经执行过的迁移。表的内容如下：
 
 ```js
 postgres=# select * from migrations;
@@ -198,18 +200,18 @@ postgres=# select * from migrations;
  20211209_00_initialize_notes_and_users.js
 ```
 
-让我们在数据库中创建几个用户，以及一组笔记，之后我们就可以扩展应用了。
+我们在数据库里创建几个用户和一些笔记，然后就可以扩展应用了。
 
-该应用的当前代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-6)，分支<i>part13-6</i>。
-### Admin user and user disabling
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-6) 的 <i>part13-6</i> 分支。
 
-所以我们想在<i>users</i>表中添加两个布尔字段
+### 管理员用户与停用用户
 
-- _admin_告诉你该用户是否是一个管理员
+我们要给 <i>users</i> 表添加两个布尔字段
 
-- _disabled_告诉你该用户是否被禁止行动
+- _admin_ 表示用户是否是管理员
+- _disabled_ 表示用户是否被禁止执行操作
 
-让我们在文件<i>migrations/20211209/01_admin/and/disabled/to/users.js</i>中创建修改数据库的迁移。
+我们在文件 <i>migrations/20211209\_01\_admin\_and\_disabled\_to\_users.js</i> 中创建修改数据库的迁移：
 
 ```js
 const { DataTypes } = require('sequelize')
@@ -232,7 +234,7 @@ module.exports = {
 }
 ```
 
-对<i>users</i>表对应的模型做相应的修改。
+对与 <i>users</i> 表对应的模型做相应修改：
 
 ```js
 User.init({
@@ -268,7 +270,7 @@ User.init({
 })
 ```
 
-当代码重新启动时进行新的迁移，模式会按要求进行改变。
+代码重启、执行新迁移后，模式就按预期改变了：
 
 ```sql
 username-> \d users
@@ -287,7 +289,7 @@ Referenced by:
     TABLE "notes" CONSTRAINT "notes_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id)
 ```
 
-Now let's expand the controllers as follows. We prevent logging in if the user field <i>disabled</i> is set to <i>true</i>:
+现在像下面这样扩展控制器。如果用户的 <i>disabled</i> 字段设为 <i>true</i>，就阻止登录：
 
 ```js
 loginRouter.post('/', async (request, response) => {
@@ -328,7 +330,7 @@ loginRouter.post('/', async (request, response) => {
 })
 ```
 
-Let's disable the user <i>jakousa</i> using his ID:
+我们用用户的 ID 停用用户 <i>jakousa</i>：
 
 ```sql
 username => update users set disabled=true where id=3;
@@ -343,11 +345,11 @@ username => select * from users;
   1 | mluukkai | Matti Luukkainen | t     |
 ```
 
-并确保登录不再可能发生
+并确认无法再登录
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/2.png)
+![](/learn/fullstackopen/img/i-13-2.webp)
 
-让我们创建一个路由，允许管理员改变一个用户的账户状态。
+我们创建一个路由，让管理员可以修改用户账号的状态：
 
 ```js
 const isAdmin = async (req, res, next) => {
@@ -375,11 +377,11 @@ router.put('/:username', tokenExtractor, isAdmin, async (req, res) => {
 })
 ```
 
-使用了两个中间件，第一个叫做<i>tokenExtractor</i>的中间件与创建笔记的路由所使用的相同，即它将解码的令牌放在请求对象的<i>decodedToken</i>域中。第二个中间件<i>isAdmin</i>检查用户是否是管理员，如果不是，请求状态被设置为401，并返回一个适当的错误信息。
+这里用了两个中间件。第一个叫 <i>tokenExtractor</i>，与创建笔记路由用的那个相同，即把解码后的 token 放到请求对象的 <i>decodedToken</i> 字段中。第二个中间件 <i>isAdmin</i> 检查用户是否是管理员；如果不是，就把请求状态设为 401 并返回相应的错误信息。
 
-请注意<i>两个中间件</i>是如何被链入路由的，这两个中间件都在实际的路由处理程序之前执行。有可能将任意数量的中间件链接到一个请求。
+注意路由上串联了<i>两个中间件</i>，两者都在实际的路由处理函数之前执行。一个请求可以串联任意数量的中间件。
 
-中间件<i>tokenExtractor</i>现在被移到<i>util/middleware.js</i>，因为它从多个位置被使用。
+中间件 <i>tokenExtractor</i> 现在移到了 <i>util/middleware.js</i>，因为多处都要用它。
 
 ```js
 const jwt = require('jsonwebtoken')
@@ -402,7 +404,7 @@ const tokenExtractor = (req, res, next) => {
 module.exports = { tokenExtractor }
 ```
 
-管理员现在可以通过向_/api/users/jakousa_发出PUT请求来重新启用用户<i>jakousa</i>，该请求带有以下数据。
+现在管理员可以向 _/api/users/jakousa_ 发送 PUT 请求重新启用用户 <i>jakousa</i>，请求附带以下数据：
 
 ```js
 {
@@ -410,11 +412,11 @@ module.exports = { tokenExtractor }
 }
 ```
 
-正如在[第四章节的结尾](https://fullstackopen.com/en/part4/token_authentication#problems-of-token-based-authentication)所指出的，我们在这里实现禁用用户的方式是有问题的。用户是否被禁用只在_登录_时检查，如果用户在被禁用时有一个令牌，那么用户可以继续使用同一个令牌，因为没有为令牌设置寿命，而且在创建笔记时没有检查用户的禁用状态。
+正如[第 4 部分末尾](https://fullstackopen.com/en/part4/token_authentication#problems-of-token-based-authentication)指出的，这里实现停用用户的方式是有问题的。用户是否被停用只在_登录_时检查；如果用户在被停用时已经持有 token，他可能仍能继续使用同一个 token，因为 token 没有设置有效期，创建笔记时也不检查用户的停用状态。
 
-在我们继续之前，让我们为应用做一个npm脚本，它允许我们撤销之前的迁移。毕竟，在开发迁移时，并不是第一次就能顺利进行的。
+继续之前，我们给应用写一个 npm 脚本，用来撤销上一次迁移。毕竟开发迁移时不会总是一次就做对。
 
-让我们修改文件<i>util/db.js</i>如下。
+我们把文件 <i>util/db.js</i> 改成下面这样：
 
 ```js
 const Sequelize = require('sequelize')
@@ -452,7 +454,7 @@ const migrationConf = {
   context: sequelize.getQueryInterface(),
   logger: console,
 }
-
+  
 const runMigrations = async () => {
   const migrator = new Umzug(migrationConf)
   const migrations = await migrator.up()
@@ -471,7 +473,7 @@ const rollbackMigration = async () => {
 module.exports = { connectToDatabase, sequelize, rollbackMigration } // highlight-line
 ```
 
-让我们创建一个文件<i>util/rollback.js</i>，它将允许npm脚本执行指定的迁移回滚功能。
+创建文件 <i>util/rollback.js</i>，让 npm 脚本能够执行指定的迁移回滚函数：
 
 ```js
 const { rollbackMigration } = require('./db')
@@ -479,7 +481,7 @@ const { rollbackMigration } = require('./db')
 rollbackMigration()
 ```
 
-和脚本本身。
+以及脚本本身：
 
 ```json
 {
@@ -490,39 +492,39 @@ rollbackMigration()
 }
 ```
 
-所以我们现在可以通过在命令行中运行_npm run migration:down_来撤销之前的迁移。
+现在就可以在命令行运行 _npm run migration:down_ 撤销上一次迁移了。
 
-迁移目前是在程序启动时自动执行的。在程序的开发阶段，有时禁用迁移的自动执行，从命令行手动进行迁移可能更合适。
+目前迁移在程序启动时自动执行。在程序开发阶段，有时更合适的做法是关闭迁移的自动执行，改为从命令行手动迁移。
 
-目前该程序的代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-7)，分支<i>part13-7</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-7) 的 <i>part13-7</i> 分支。
 
 <div class="tasks">
 
-### Tasks 13.17-13.18.
+### 练习 13.17-13.18.
 
-#### Task 13.17.
+#### 练习 13.17.
 
-从你的应用的数据库中删除所有表。
+删除应用数据库中的所有表。
 
-进行迁移，使数据库初始化。为两个表添加<i>created\_at</i>和<i>updated\_at</i> [timestamps](https://sequelize.org/master/manual/model-basics.html#timestamps)。请记住，你将不得不在迁移中自己添加它们。
+编写一个初始化数据库的迁移。给两张表都添加 <i>created\_at</i> 和 <i>updated\_at</i> [时间戳](https://sequelize.org/master/manual/model-basics.html#timestamps)。记住，这些列需要你自己在迁移中添加。
 
-**注意：**一定要删除<i>User.sync()</i>和<i>Blog.sync()</i>这两个命令，它们可以从你的代码中同步模型的模式，否则你的迁移将会失败。
+**注意：**务必从代码中删掉用于同步模型模式的命令 <i>User.sync()</i> 和 <i>Blog.sync()</i>，否则迁移会失败。
 
-**注意2：**如果你必须从命令行中删除表（也就是说，你不是通过撤销迁移来进行删除的），如果你想让你的程序再次执行迁移，你就必须删除<i>migrations</i>表中的内容。
+**注意 2：**如果你不得不从命令行删表（即不是通过撤销迁移来删除），而又希望程序重新执行迁移，就必须删除 <i>migrations</i> 表的内容。
 
-#### Task 13.18.
+#### 练习 13.18.
 
-扩展你的应用（通过迁移），使博客有一个写有年份的属性，即一个字段<i>year</i>，它是一个至少等于1991年但不大于当前年份的整数。确保应用在试图给出一个不正确的年份属性值时给出一个适当的错误信息。
+通过迁移扩展应用，使博客带有撰写年份属性，即字段 <i>year</i>，它是一个不小于 1991、不大于当前年份的整数。确保当有人尝试给撰写年份赋错误的值时，应用给出恰当的错误信息。
 
 </div>
 
-### Many-to-many relationships
+### 多对多关系
 
-我们将继续扩展应用，使每个用户可以被加入一个或多个<i>团队</i>。
+我们继续扩展应用，让每个用户可以加入一个或多个<i>团队</i>（team）。
 
-由于任意数量的用户可以加入一个团队，而一个用户可以加入任意数量的团队，我们正在处理一个[多对多](https://sequelize.org/master/manual/assocs.html#many-to-many-relationships)的关系，传统上这是在关系型数据库中使用<i>连接表</i>来实现。
+由于任意数量的用户可以加入同一个团队，一个用户也可以加入任意数量的团队，这是一种[多对多](https://sequelize.org/master/manual/assocs.html#many-to-many-relationships)（many-to-many）关系，在关系型数据库中传统上用<i>连接表</i>实现。
 
-现在让我们为团队表以及连接表创建所需的代码。迁移过程如下。
+现在编写团队表和连接表所需的代码。迁移如下：
 
 ```js
 const { DataTypes } = require('sequelize')
@@ -566,7 +568,7 @@ module.exports = {
 }
 ```
 
-模型包含的代码几乎与迁移相同。团队模型在<i>models/team.js</i>。
+模型包含的代码与迁移几乎相同。<i>models/team.js</i> 中的团队模型：
 
 ```js
 const { Model, DataTypes } = require('sequelize')
@@ -596,7 +598,7 @@ Team.init({
 module.exports = Team
 ```
 
-连接表的模型在<i>models/membership.js</i>。
+<i>models/membership.js</i> 中连接表的模型：
 
 ```js
 const { Model, DataTypes } = require('sequelize')
@@ -631,9 +633,9 @@ Membership.init({
 module.exports = Membership
 ```
 
-所以我们给连接表起了一个能很好描述它的名字，<i>membership</i>。连接表并不总是有一个相关的名字，在这种情况下，连接表的名字可以是被连接的表的名字的组合，例如，<i>user/_teams</i>可以适合我们的情况。
+我们给连接表起了一个能很好描述它的名字 <i>membership</i>。连接表并不总能找到贴切的名字，这种情况下可以用被连接的两张表名组合起来命名，例如 <i>user\_teams</i> 就适合我们的情况。
 
-我们对<i>models/index.js</i>文件做了一个小小的补充，使用[belongsToMany](https://sequelize.org/docs/v6/core-concepts/assocs/#implementation-2)方法在代码层连接团队和用户。
+我们在 <i>models/index.js</i> 文件中做一点小补充，用 [belongsToMany](https://sequelize.org/master/manual/assocs.html#implementation-3) 方法在代码层面连接团队和用户。
 
 ```js
 const Note = require('./note')
@@ -657,7 +659,7 @@ module.exports = {
 
 ```
 
-注意在定义外键字段时，连接表和模型的迁移是不同的。在迁移过程中，字段是以蛇形的形式定义的。
+注意定义外键字段时，连接表的迁移与模型之间的区别。在迁移中，字段用蛇形命名定义：
 
 ```js
 await queryInterface.createTable('memberships', {
@@ -675,7 +677,7 @@ await queryInterface.createTable('memberships', {
 })
 ```
 
-在模型中，同样的字段是以骆驼的形式定义的。
+在模型中，同样的字段用驼峰命名定义：
 
 ```js
 Membership.init({
@@ -694,7 +696,7 @@ Membership.init({
 })
 ```
 
-现在让我们从控制台创建几个团队，以及一些会员资格。
+现在从控制台创建几个团队和几条成员关系：
 
 ```js
 insert into teams (name) values ('toska');
@@ -705,7 +707,7 @@ insert into memberships (user_id, team_id) values (2, 1);
 insert into memberships (user_id, team_id) values (3, 2);
 ```
 
-关于用户团队的信息将被添加到检索所有用户的路径中
+然后在获取所有用户的路由中加入用户所属团队的信息
 
 ```js
 router.get('/', async (req, res) => {
@@ -727,13 +729,13 @@ router.get('/', async (req, res) => {
 })
 ```
 
-最善于观察的人会注意到，打印到控制台的查询现在结合了三个表。
+眼尖的读者会注意到，打印到控制台的查询现在合并了三张表。
 
-这个解决方案相当不错，但其中有一个美丽的缺陷。结果还带有连接表相应行的属性，尽管我们并不希望这样。
+这个方案相当不错，但有一个漂亮的缺陷：结果中还带着连接表对应行的属性，而我们并不想要：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/3.png)
+![](/learn/fullstackopen/img/i-13-3.webp)
 
-通过仔细阅读文档，你可以找到一个[解决方案](https://sequelize.org/master/manual/advanced-many-to-many.html#specifying-attributes-from-the-through-table)。
+仔细阅读文档可以找到一个[解决办法](https://sequelize.org/master/manual/advanced-many-to-many.html#specifying-attributes-from-the-through-table)：
 
 ```js
 router.get('/', async (req, res) => {
@@ -758,11 +760,11 @@ router.get('/', async (req, res) => {
 })
 ```
 
-该应用的当前代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-8)，分支<i>part13-8</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-8) 的 <i>part13-8</i> 分支。
 
-### Note on the properties of Sequelize model objects
+### 关于 Sequelize 模型对象属性的说明
 
-我们模型的规范由以下几行显示。
+下面几行给出了我们模型之间的关系定义：
 
 ```js
 User.hasMany(Note)
@@ -772,9 +774,9 @@ User.belongsToMany(Team, { through: Membership })
 Team.belongsToMany(User, { through: Membership })
 ```
 
-这些允许Sequelize进行查询，例如，检索用户的所有笔记，或一个团队的所有成员。
+有了这些，Sequelize 就能执行这样的查询：例如获取用户的所有笔记，或某个团队的所有成员。
 
-由于这些定义，我们也可以直接访问，例如，代码中用户的笔记。在下面的代码中，我们将搜索一个id为1的用户，并打印与该用户相关的笔记。
+得益于这些定义，我们在代码中也能直接访问例如用户的笔记。下面的代码查找 id 为 1 的用户，并打印与该用户关联的笔记：
 
 ```js
 const user = await User.findByPk(1, {
@@ -788,7 +790,7 @@ user.notes.forEach(note => {
 })
 ```
 
-因此，<i>User.hasMany(Note)</i>定义给<i>user</i>对象附加了一个<i>notes</i>属性，它可以访问该用户的笔记。<i>User. belongsToMany(Team, { through: Membership }))</i>定义同样将一个<i>teams</i>属性附加到<i>user</i>对象，这也可以在代码中使用。
+所以 <i>User.hasMany(Note)</i> 定义给 <i>user</i> 对象附加了一个 <i>notes</i> 属性，通过它可以访问该用户写的笔记。<i>User.belongsToMany(Team, { through: Membership }))</i> 定义同样给 <i>user</i> 对象附加了一个 <i>teams</i> 属性，也可以在代码中使用：
 
 ```js
 const user = await User.findByPk(1, {
@@ -802,7 +804,7 @@ user.teams.forEach(team => {
 })
 ```
 
-假设我们想从单个用户的路由中返回一个JSON对象，包含用户的名字、用户名和创建的笔记数量。我们可以尝试以下方法。
+假设我们想从单个用户的路由返回一个 JSON 对象，包含用户的 name、username 和创建的笔记数量。可以试试下面的做法：
 
 ```js
 router.get('/:id', async (req, res) => {
@@ -824,9 +826,9 @@ router.get('/:id', async (req, res) => {
 })
 ```
 
-所以，我们尝试在Sequelize返回的对象上添加<i>noteCount</i>字段，并删除其中的<i>notes</i>字段。然而，这种方法并不奏效，因为Sequelize返回的对象并不是正常的对象，在那里添加新的字段会按照我们的意图工作。
+我们试图在 Sequelize 返回的对象上添加 <i>noteCount</i> 字段，并去掉其中的 <i>notes</i> 字段。然而这种做法行不通，因为 Sequelize 返回的对象不是普通对象，添加新字段并不会像我们期望的那样生效。
 
-一个更好的解决方案是根据从数据库中获取的数据创建一个全新的对象。
+更好的办法是根据从数据库取出的数据创建一个全新的对象：
 
 ```js
 router.get('/:id', async (req, res) => {
@@ -849,11 +851,12 @@ router.get('/:id', async (req, res) => {
   }
 })
 ```
-### Revisiting many-to-many relationships
 
-让我们在应用中建立另一个多对多的关系。每个笔记都通过一个外键与创建它的用户相关联。现在决定，应用还支持笔记可以与其他用户相关联，并且一个用户可以与其他用户创建的任意数量的笔记相关联。我们的想法是，这些笔记是用户为自己<i>标记的</i>。
+### 再谈多对多关系
 
-让我们为这种情况制作一个连接表<i>user_notes</i>。迁移是直截了当的。
+我们在应用中再做一个多对多关系。每条笔记通过外键与创建它的用户相关联。现在决定让应用还支持：笔记可以与其他用户关联，一个用户也可以关联任意数量的、由其他用户创建的笔记。这样设计的含义是，这些笔记是用户给自己<i>标记</i>过的。
+
+为此我们创建一张连接表 <i>user_notes</i>。迁移很直白：
 
 ```js
 const { DataTypes } = require('sequelize')
@@ -884,7 +887,7 @@ module.exports = {
 }
 ```
 
-另外，这个模型也没有什么特别之处。
+模型同样没什么特别之处：
 
 ```js
 const { Model, DataTypes } = require('sequelize')
@@ -919,7 +922,7 @@ UserNotes.init({
 module.exports = UserNotes
 ```
 
-文件<i>models/index.js</i>，另一方面，与我们之前看到的有一点变化。
+另一方面，<i>models/index.js</i> 文件与之前看到的相比略有变化：
 
 ```js
 const Note = require('./note')
@@ -944,9 +947,9 @@ module.exports = {
 }
 ```
 
-再次使用了<i>belongsToMany</i>，现在它通过连接表对应的<i>UserNotes</i>模型将用户与笔记联系起来。然而，这一次我们为使用关键字[as](https://sequelize.org/master/manual/advanced-many-to-many.html#aliases-and-custom-key-names)形成的属性给出了一个<i>别名</i>，默认名称（用户的<i>笔记</i>）将与它之前的含义重叠，即由用户创建的笔记。
+这里又用到了 <i>belongsToMany</i>，它现在通过与连接表对应的 <i>UserNotes</i> 模型把用户和笔记关联起来。不过这次我们用关键字 [as](https://sequelize.org/master/manual/advanced-many-to-many.html#aliases-and-custom-key-names) 给生成的属性起了一个<i>别名</i>，因为默认名称（用户的 <i>notes</i>）会与它原先的含义（用户创建的笔记）重叠。
 
-我们为单个用户扩展了路线，以返回用户的团队、他们自己的笔记，以及由用户标记的其他笔记。
+我们扩展单个用户的路由，返回用户的团队、自己的笔记，以及用户标记的其他笔记：
 
 ```js
 router.get('/:id', async (req, res) => {
@@ -982,20 +985,20 @@ router.get('/:id', async (req, res) => {
 })
 ```
 
-在include的上下文中，我们现在必须使用别名<i>marked\_notes</i>，我们刚刚用<i>as</i>属性定义了它。
+在 include 中，现在必须使用刚刚通过 <i>as</i> 属性定义的别名 <i>marked\_notes</i>。
 
-为了测试这个功能，让我们在数据库中创建一些测试数据。
+为了测试这项功能，我们在数据库中创建一些测试数据：
 
 ```sql
 insert into user_notes (user_id, note_id) values (1, 4);
 insert into user_notes (user_id, note_id) values (1, 5);
 ```
 
-最终的结果是功能性的。
+最终结果可以正常工作：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/5.png)
+![](/learn/fullstackopen/img/i-13-5.webp)
 
-如果我们想在用户标记的笔记中也包括关于笔记作者的信息呢？这可以通过在标记的笔记中添加一个<i>include</i>来实现。
+如果我们希望用户标记的笔记中也包含笔记作者的信息呢？可以给标记笔记添加一个 <i>include</i>：
 
 ```js
 router.get('/:id', async (req, res) => {
@@ -1037,27 +1040,27 @@ router.get('/:id', async (req, res) => {
 })
 ```
 
-最后的结果是如愿以偿。
+最终结果符合预期：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/13/4.png)
+![](/learn/fullstackopen/img/i-13-4.webp)
 
-该应用的当前代码全部在[GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-9)，分支<i>part13-9</i>。
+应用目前的完整代码见 [GitHub](https://github.com/fullstack-hy/part13-notes/tree/part13-9) 的 <i>part13-9</i> 分支。
 
 <div class="tasks">
 
-### Tasks 13.19.-13.23.
+### 练习 13.19.-13.23.
 
-#### Task 13.19.
+#### 练习 13.19.
 
-让用户有能力将系统中的博客添加到<i>阅读列表</i>。当添加到阅读列表时，该博客应处于<i>未读</i>状态。之后，该博客可以被标记为<i>阅读</i>。使用连接表来实现阅读列表。使用迁移实现数据库的改变。
+让用户能够把系统中的博客加入<i>阅读清单</i>。加入阅读清单时，博客应处于<i>未读</i>状态，之后可以标记为<i>已读</i>。用连接表实现阅读清单。数据库改动通过迁移完成。
 
-在这个任务中，除了直接使用数据库，添加到阅读列表和显示列表不需要成功。
+在本练习中，添加到阅读清单和显示清单只需直接操作数据库时能成功即可，不要求其他方式。
 
-#### Exercise 13.20.
+#### 练习 13.20.
 
-现在给应用添加功能以支持阅读列表。
+现在给应用添加支持阅读清单的功能。
 
-添加博客到阅读列表是通过对路径<i>/api/readinglists</i>进行HTTP POST，该请求将伴随着博客和用户ID。
+把博客加入阅读清单的方式是向路径 <i>/api/readinglists</i> 发送 HTTP POST 请求，请求附带博客 id 和用户 id：
 
 ```js
 {
@@ -1066,7 +1069,7 @@ router.get('/:id', async (req, res) => {
 }
 ```
 
-同时修改单个用户的路由_GET /api/users/:id_，不仅返回用户的其他信息，也返回阅读列表，例如，格式如下。
+另外修改单个用户的路由 _GET /api/users/:id_，除了用户的其他信息外还返回阅读清单，例如采用以下格式：
 
 ```js
 {
@@ -1093,13 +1096,13 @@ router.get('/:id', async (req, res) => {
 }
 ```
 
-在这一点上，关于博客是否被阅读的信息不需要提供。
+此时不需要提供博客是否已读的信息。
 
-#### Task 13.21.
+#### 练习 13.21.
 
-扩展单用户路线，使阅读列表中的每个博客也显示该博客是否被阅读<i>和</i>相应连接表行的id。
+扩展单个用户的路由，让阅读清单中的每篇博客还显示是否已读，<i>以及</i>对应连接表行的 id。
 
-例如，这些信息可以是以下形式。
+例如，信息可以采用以下形式：
 
 ```js
 {
@@ -1130,7 +1133,7 @@ router.get('/:id', async (req, res) => {
       readinglists: [
         {
           read: false,
-          id: 2
+          id: 3
         }
       ]
     }
@@ -1138,37 +1141,37 @@ router.get('/:id', async (req, res) => {
 }
 ```
 
-注意：有几种方法来实现这个功能。[这](https://sequelize.org/docs/v6/advanced-association-concepts/advanced-many-to-many/#the-best-of-both-worlds-the-super-many-to-many-relationship)应该有帮助。
+注意：实现这项功能有多种方式。[这里](https://sequelize.org/master/manual/advanced-many-to-many.html#the-best-of-both-worlds--the-super-many-to-many-relationship)应该有帮助。
 
-#### Exercise 13.22.
+另请注意：尽管示例中有一个数组字段 <i>readinglists</i>，它应当始终恰好只包含一个对象，即把这本书与该用户阅读清单连接起来的那条连接表记录。
 
-在应用中实现将阅读列表中的博客标记为已读的功能。标记为已读是通过向_PUT /api/readinglists/:id_路径发出请求来完成的，并在请求中加上
+#### 练习 13.22.
+
+在应用中实现把阅读清单中的博客标记为已读的功能。标记已读的方式是向路径 _PUT /api/readinglists/:id_ 发送请求，请求附带
 
 ```js
 { "read": true }
 ```
 
-用户只能将他们自己阅读列表中的博客标记为已读。用户照例从请求附带的标记中被识别出来。
+用户只能把自己阅读清单中的博客标记为已读。用户照常通过请求附带的 token 识别。
 
-#### Exercise 13.23.
+#### 练习 13.23.
 
-修改返回单个用户信息的路由，使请求可以控制阅读列表中的哪些博客被返回。
+修改返回单个用户信息的路由，让请求可以控制返回阅读清单中的哪些博客：
 
-- _GET /api/users/:id_ 返回整个阅读列表
-
-- _GET /api/users/:id?read=true_ 返回已经阅读过的博客
-
-- _GET /api/users/:id?read=false_ 返回未被阅读的博客。
+- _GET /api/users/:id_ 返回整个阅读清单
+- _GET /api/users/:id?read=true_ 返回已读的博客
+- _GET /api/users/:id?read=false_ 返回未读的博客
 
 </div>
 
-### Concluding remarks
+### 结语
 
-我们的应用的状态开始至少可以接受。然而，在本节结束前，让我们再看几点。
+我们应用的状态开始至少说得过去了。不过在本节结束之前，再看几个要点。
 
-#### Eager vs lazy fetch
+#### 急切加载与延迟加载
 
-当我们使用<i>include</i>属性进行查询时。
+当我们使用 <i>include</i> 属性做查询时：
 
 ```js
 User.findOne({
@@ -1178,9 +1181,9 @@ User.findOne({
 })
 ```
 
-所谓的[急切获取](https://sequelize.org/master/manual/assocs.html#basics-of-queries-involving-associations)会发生，也就是说，所有通过连接查询连接到用户的表的行，在这个例子中是用户做的笔记，都会同时从数据库获取。这通常是我们想要的，但也有一些情况，你想做一个所谓的_lazy fetch_，例如，只有在需要时才搜索用户相关的团队。
+发生的是所谓的[急切加载](https://sequelize.org/master/manual/assocs.html#basics-of-queries-involving-associations)（eager fetch），即通过连接查询，与用户关联的表中的所有行（例子中是用户写的笔记）会同时从数据库取出。这常常是我们想要的，但也有些情况需要所谓的_延迟加载_（lazy fetch），例如只在需要时才查询与用户相关的团队。
 
-现在让我们修改单个用户的路由，以便它只在请求中设置查询参数<i>teams</i>时才获取用户的团队。
+现在修改单个用户的路由，只有当请求中设置了查询参数 <i>teams</i> 时才获取用户的团队：
 
 ```js
 router.get('/:id', async (req, res) => {
@@ -1215,7 +1218,7 @@ router.get('/:id', async (req, res) => {
   if (req.query.teams) {
     teams = await user.getTeams({
       attributes: ['name'],
-      joinTableAttributes: []
+      joinTableAttributes: []  
     })
   }
 
@@ -1224,11 +1227,11 @@ router.get('/:id', async (req, res) => {
 })
 ```
 
-所以现在，<i>User.findByPk</i>查询不会检索团队，但如果有必要，它们会被<i>user</i>方法<i>getTeams</i>检索，该方法是由Sequelize为模型对象自动生成。类似的<i>get</i>-和其他一些有用的方法[是自动生成的](https://sequelize.org/master/manual/assocs.html#special-methods-mixins-added-to-instances)，当在Sequelize级别定义表的关联时。
+现在，<i>User.findByPk</i> 查询不再获取团队，需要时由 <i>user</i> 的方法 <i>getTeams</i> 获取，这个方法是 Sequelize 为模型对象自动生成的。在 Sequelize 层面为表定义关联时，还会[自动生成](https://sequelize.org/master/manual/assocs.html#special-methods-mixins-added-to-instances)类似的 <i>get</i> 方法以及其他几个有用的方法。
 
-#### Features of models
+#### 模型的特性
 
-有些情况下，默认情况下，我们不希望处理某个特定表的所有行。其中一种情况是，我们通常不想在我们的应用中显示已被<i>禁用的用户</i>。在这种情况下，我们可以像这样为模型定义默认的[scopes](https://sequelize.org/master/manual/scopes.html)。
+有些情况下，我们默认不想处理某张表中的所有行。例如，通常我们不想在应用中显示已被<i>停用</i>的用户。这时可以像这样为模型定义默认[作用域](https://sequelize.org/master/manual/scopes.html)（scope）：
 
 ```js
 class User extends Model {}
@@ -1264,13 +1267,13 @@ User.init({
 module.exports = User
 ```
 
-现在由函数调用<i>User.findAll()</i>引起的查询有以下WHERE条件。
+现在，函数调用 <i>User.findAll()</i> 产生的查询带有以下 WHERE 条件：
 
 ```
 WHERE "user". "disabled" = false;
 ```
 
-对于模型，也可以定义其他作用域。
+模型还可以定义其他作用域：
 
 ```js
 User.init({
@@ -1311,7 +1314,7 @@ User.init({
 })
 ```
 
-作用域的使用方法如下。
+作用域的用法如下：
 
 ```js
 // all admins
@@ -1324,16 +1327,16 @@ const disabledUsers = await User.scope('disabled').findAll()
 const jamiUsers = User.scope({ method: ['name', '%jami%'] }).findAll()
 ```
 
-也可以连锁作用域。
+作用域还可以链式组合：
 
 ```js
 // admins with the string jami in their name
 const jamiUsers = User.scope('admin', { method: ['name', '%jami%'] }).findAll()
 ```
 
-由于Sequelize模型是正常的[JavaScript类](https://sequelize.org/master/manual/model-basics.html#taking-advantage-of-models-being-classes)，所以有可能向它们添加新的方法。
+由于 Sequelize 模型是普通的 [JavaScript 类](https://sequelize.org/master/manual/model-basics.html#taking-advantage-of-models-being-classes)，可以给它们添加新方法。
 
-这里有两个例子。
+下面是两个例子：
 
 ```js
 const { Model, DataTypes, Op } = require('sequelize') // highlight-line
@@ -1372,7 +1375,7 @@ User.init({
 module.exports = User
 ```
 
-第一个方法<i>numberOfNotes</i>是一个<i>实例方法</i>，意味着它可以在模型的实例中被调用。
+第一个方法 <i>numberOfNotes</i> 是<i>实例方法</i>，意思是可以在模型的实例上调用它：
 
 ```js
 const jami = await User.findOne({ name: 'Jami Kousa'})
@@ -1380,7 +1383,7 @@ const cnt = await jami.number_of_notes()
 console.log(`Jami has created ${cnt} notes`)
 ```
 
-在实例方法中，关键词<i>this</i>因此指的是实例本身。
+因此在实例方法内部，关键字 <i>this</i> 指向实例本身：
 
 ```js
 async number_of_notes() {
@@ -1388,7 +1391,7 @@ async number_of_notes() {
 }
 ```
 
-第二个方法是返回那些至少有<i>X</i>的用户，这个数字是由参数指定的，笔记的数量是一个<i>类方法</i>，也就是说，它是直接在模型上调用的。
+第二个方法返回笔记数量至少为 <i>X</i>（由参数指定的数）的用户，它是<i>类方法</i>，即直接在模型上调用：
 
 ```js
 const users = await User.with_notes(2)
@@ -1398,9 +1401,9 @@ users.forEach(u => {
 })
 ```
 
-#### Repeatability of models and migrations
+#### 模型与迁移的重复问题
 
-我们注意到，模型和迁移的代码是非常重复的。例如，团队的模型
+我们注意到，模型和迁移的代码非常重复。例如团队模型
 
 ```js
 class Team extends Model {}
@@ -1426,7 +1429,7 @@ Team.init({
 module.exports = Team
 ```
 
-和迁移包含了很多相同的代码
+和迁移包含很多相同的代码
 
 ```js
 const { DataTypes } = require('sequelize')
@@ -1452,60 +1455,53 @@ module.exports = {
 }
 ```
 
-难道我们不能优化代码，比如说，模型导出迁移所需的共享部分？
+能不能优化代码，例如让模型导出迁移所需的共用部分？
 
-然而，问题是，模型的定义可能会随着时间的推移而改变，例如，<i>name</i>字段可能会改变或其数据类型可能会改变。迁移必须能够在任何时候从头到尾成功执行，如果迁移依赖于模型的某些内容，那么在一个月或一年后，它可能不再是真的。因此，尽管有 "复制粘贴"，迁移代码应该与模型代码完全分开。
+然而问题在于，模型的定义可能随时间改变，例如 <i>name</i> 字段可能改名，或它的数据类型可能改变。迁移必须在任何时候都能从头到尾成功执行，如果迁移依赖模型具有特定内容，一个月或一年之后这一点可能已经不成立了。因此，尽管是「复制粘贴」，迁移代码仍应与模型代码完全分开。
 
-一个解决方案是使用Sequelize's [命令行工具](https://sequelize.org/docs/v6/other-topics/migrations/#creating-the-first-model-and-migration)，它可以根据命令行给出的命令来生成模型和迁移文件。例如，下面的命令将创建一个<i>User</i>模型，并将<i>name</i>、<i>username</i>和<i>admin</i>作为属性，以及管理创建数据库表的迁移。
+一种办法是使用 Sequelize 的[命令行工具](https://sequelize.org/master/manual/migrations.html#creating-the-first-model--and-migration-)，它根据命令行给出的命令同时生成模型和迁移文件。例如，下面的命令会创建一个以 <i>name</i>、<i>username</i> 和 <i>admin</i> 为属性的 <i>User</i> 模型，以及管理数据库表创建的迁移：
 
 ```
 npx sequelize-cli model:generate --name User --attributes name:string,username:string,admin:boolean
 ```
 
-从命令行中，你也可以运行回滚，即撤销迁移。不幸的是，命令行文档并不完整，在这个课程中，我们决定手动完成模型和迁移。这个解决方案可能是明智的，也可能不是。
+从命令行还可以执行回滚，即撤销迁移。遗憾的是命令行的文档并不完整，在本课程中我们决定模型和迁移都手工编写。这个决定也许明智，也许不明智。
 
 <div class="tasks">
 
-### Task 13.24.
+### 练习 13.24.
 
-#### Task 13.24.
+#### 练习 13.24.
 
-大结局：[在第四章节的末尾](https://fullstackopen.com/en/part4/token_authentication#problems-of-token-based-authentication)提到了一个token-criticality问题：如果一个用户对系统的访问被决定撤销，该用户仍然可以使用手中的token来使用该系统。
+压轴大戏：[第 4 部分快结束时](https://fullstackopen.com/en/part4/token_authentication#problems-of-token-based-authentication)提到过一个与 token 相关的严重问题：如果决定撤销某个用户对系统的访问权，该用户仍可能用手中持有的 token 使用系统。
 
-对此，通常的解决方案是在后端数据库中存储发给客户的每个令牌的记录，并在每次请求时检查访问是否仍然有效。在这种情况下，必要时可以立即删除令牌的有效性。这样的解决方案通常被称为<i>服务器端会话</i>。
+通常的解决办法是在后端数据库中保存发给客户端的每个 token 的记录，并在每次请求时检查访问权是否仍然有效。这样，必要时可以立即作废 token。这种方案常称为<i>服务端会话</i>（server-side session）。
 
-现在扩展系统，使失去访问权的用户无法执行任何需要登录的操作。
+现在扩展系统，让失去访问权的用户无法执行任何需要登录的操作。
 
-你可能至少需要以下内容来实现
+实现时你大概至少需要以下内容
 
-- 在用户表中有一个布尔值列，以表明用户是否被禁用
+- 用户表中的一个布尔列，表示用户是否被停用
+  - 直接从数据库停用和启用用户就够了
+- 一张存储活动会话的表
+  - 用户登录时（即操作 _POST /api/login_）把会话存入该表
+  - 用户执行需要登录的操作时，总要检查会话是否存在（以及是否有效）
+- 一个让用户从系统「登出」的路由，也就是实际从数据库中删除活动会话，路由可以是例如 _DELETE /api/logout_
 
-- 直接从数据库中禁用和启用用户就足够了
+记住，需要登录的操作不能用「过期的 token」成功执行，即登出后使用同一个 token。
 
-- 一个存储活动会话的表
+你也可以选择使用某个专门的 npm 库来处理会话。
 
-- 当用户登录时, 会话被存储在该表中, 即操作 _POST /api/login_
+本练习所需的数据库改动请用迁移完成。
 
-- 当用户进行需要登录的操作时，会话的存在（和有效性）总是被检查。
+### 提交练习与领取学分
 
-- 一个允许用户 "注销 "系统的路由，即实际上是从数据库中删除活动会话，该路由可以是例如_DELETE /api/logout_。
+本部分练习的提交方式和前面各部分一样，但与第 0 到第 7 部分不同，要提交到单独的[课程实例](https://studies.cs.helsinki.fi/stats/courses/fs-psql)。记住，必须完成全部练习才能通过本部分！
 
-请记住，需要登录的操作不应该用 "过期的令牌 "成功，也就是说，在注销后用同样的令牌。
+当你完成练习并想领取学分时，请通过练习提交系统告诉我们你已经完成了课程：
 
-你也可以选择使用一些特制的npm库来处理sessions。
+![提交记录](/learn/fullstackopen/img/i-11-21.webp)
 
-使用迁移来进行这项任务所需的数据库修改。
-
-### Submitting exercises and getting the credits
-
-这一部分的练习就像前几部分一样提交，但与0到7部分不同的是，提交到一个自己的[课程实例](https://fullstackopen.com/zh/new-platform/)。请记住，你必须完成所有的练习才能通过这部分!
-
-一旦你完成了练习并想获得学分，请通过练习提交系统告诉我们你已经完成了课程。
-
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
-
-注意 "在Moodle中完成考试 "的说明是指[全栈开放课程的考试](https://fullstackopen.com/en/part0/general_info#sign-up-for-the-exam)，在你从这部分获得学分之前必须完成。
-
-**注意**，你需要注册相应的课程部分才能获得学分，更多信息请看[这里](https://fullstackopen.com/zh/part0/general_info#parts-and-completion)。
+**注意**：要让学分登记成功，需要先注册对应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 
 </div>

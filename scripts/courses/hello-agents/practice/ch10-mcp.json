@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-three",
+  "type": "choice",
+  "origin": "review",
+  "title": "三种能力",
+  "prompt": "MCP 服务器提供「按模板生成代码审查提示」的功能，它属于哪类能力？",
+  "options": [
+   "Prompts",
+   "Tools",
+   "Resources",
+   "Transports"
+  ],
+  "answer": 0,
+  "explain": "Tools 执行操作，Resources 提供数据，Prompts 提供提示模板。"
+ },
+ {
+  "id": "q-select",
+  "type": "choice",
+  "origin": "review",
+  "title": "谁决定用工具",
+  "prompt": "在 MCP 的工作流程中，决定「调用哪个工具」的是谁？",
+  "options": [
+   "大语言模型，依据工具列表里的名称和描述",
+   "MCP Server，依据磁盘上的文件数量",
+   "传输层，依据网络延迟",
+   "用户，必须手动写出函数调用"
+  ],
+  "answer": 0,
+  "explain": "Client 先 `list_tools()`，把描述放进上下文，由模型选择，Server 只负责执行。"
+ },
+ {
+  "id": "q-host",
+  "type": "text",
+  "origin": "review",
+  "title": "三层架构",
+  "prompt": "MCP 的三层架构是 Host、Server 和哪一层？填英文。",
+  "answer": [
+   "client",
+   "Client"
+  ],
+  "explain": "Host 面向用户，Client 处理协议通信，Server 实现具体功能。"
+ }
+]

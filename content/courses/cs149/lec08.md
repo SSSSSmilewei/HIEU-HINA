@@ -41,7 +41,7 @@ for (int stride = 1; stride < n; stride *= 2)
 
 ## scan：前缀和
 
-前缀和 $out[i] = x_0 + \dots + x_i$（inclusive）或 $out[i] = x_0 + \dots + x_{i-1}$（exclusive）更是串行得彻底：每个输出依赖它前面的所有输入。并行 scan 的存在是本讲最反直觉也最有用的结果——算地址、分桶、流压缩全靠它。两种经典算法各有取舍。**Hillis–Steele**（inclusive）：每轮把下标比自己小 stride 的元素加进来，stride 每轮翻倍：
+前缀和 $out[i] = x_0 + \dots + x_i$（inclusive）或 $out[i] = x_0 + \dots + x_{i-1}$（exclusive）更是串行得彻底：每个输出依赖它前面的所有输入。并行 scan 的存在是本讲最反直觉也最有用的结果——算地址、分桶、流压缩全靠它。两种经典算法各有取舍。**Hillis–Steele**（inclusive）：每一轮让 $x_i$ 加上它左侧相距 stride 处（下标 $i - \text{stride}$）的元素，stride 每轮翻倍：
 
 $$
 \text{Hillis--Steele: } \text{steps} = \log_2 N, \qquad \text{work} = N \log_2 N

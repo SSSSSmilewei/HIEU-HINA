@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "判断关系",
+  "prompt": "前提「两个人在拥抱」，假设「两个人在表达好感」。关系是什么？",
+  "options": [
+   "蕴涵",
+   "矛盾",
+   "中性",
+   "无法归类到任何一种"
+  ],
+  "answer": 0,
+  "explain": "假设可以从前提推断出来。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "类别数",
+  "prompt": "自然语言推断的关系分几类？",
+  "answer": [
+   "3"
+  ],
+  "explain": "蕴涵、矛盾、中性。"
+ }
+]

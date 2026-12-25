@@ -27,8 +27,8 @@ everyone closes fd[0], fd[1] once dup2 is done  <- the classic bug lives here
 mysh 从标准输入逐行读命令（判题时输入就是一个脚本文件），每行处理完再读下一行，直到 EOF 或 `exit`。四个功能块：
 
 - 外部命令：`fork` 出子进程，`execvp` 换入目标程序，父进程 `waitpid` 等它结束。命令用空格分隔成参数数组，`execvp` 会按 `PATH` 环境变量自己找可执行文件。
-- 内置命令：`cd`（改变 shell 自己的工作目录）、`exit`（结束整个 shell）、`jobs`（每个仍在运行的后台任务打印一行 `[作业号] running`）。内置命令在父进程里直接完成，不许 fork。
-- 后台任务：命令行末尾有 `&` 时不等待子进程，启动时立即打印一行 `[作业号] started`；子进程结束时由 `SIGCHLD` 处理器收割并打印 `[作业号] exited status <退出码>`。
+- 内置命令：`cd`（改变 shell 自己的工作目录）、`exit`（结束整个 shell）、`jobs`（每个仍在运行的后台任务打印一行 `[jobid] running`）。内置命令在父进程里直接完成，不许 fork。
+- 后台任务：命令行末尾有 `&` 时不等待子进程，启动时立即打印一行 `[jobid] started`；子进程结束时由 `SIGCHLD` 处理器收割并打印 `[jobid] exited status <exit-code>`。
 - 两段管道：`A | B` 表示 A 的标准输出接到 B 的标准输入，两边同时运行，都结束才算这条命令结束。
 
 输出格式与判题强相关，务必精确：作业号从 1 起、每行一个事件、`started` 和 `exited` 全小写、`exited` 后跟字面单词 `status` 与十进制退出码（`WEXITSTATUS` 的值，整行如 `[1] exited status 0`）。判题脚本的期望输出里只有这些行——所以 mysh 不许往 stdout 打印提示符或其他装饰（真想加提示符就打到 stderr）。一个后台任务的一生看起来是：
@@ -39,7 +39,7 @@ sleep 1 &        <- what the script feeds to mysh's stdin
 [1] exited status 0     <- printed by the SIGCHLD handler when the child is reaped
 ```
 
-`jobs` 列出当前所有还在跑的后台任务，每个一行 `[作业号] running`；空表时输出为空。判题脚本保证后台任务全部用「自身无输出」的命令（如 `sleep`），使 stdout 的输出顺序完全确定。另外，作业号分配规则与 bash 一致：新任务取「当前未占用的最小正整数」；回收后的号码可以复用，但判题脚本不会考这么深，按最朴素的递增分配即可通过。
+`jobs` 列出当前所有还在跑的后台任务，每个一行 `[jobid] running`；空表时输出为空。判题脚本保证后台任务全部用「自身无输出」的命令（如 `sleep`），使 stdout 的输出顺序完全确定。另外，作业号分配规则与 bash 一致：新任务取「当前未占用的最小正整数」；回收后的号码可以复用，但判题脚本不会考这么深，按最朴素的递增分配即可通过。
 
 ### 三、外部命令：fork + execvp + waitpid
 
@@ -89,9 +89,9 @@ while ((pid = waitpid(-1, &status, WNOHANG)) > 0) {
 
 `dup2` 的语义值得念一遍：把「旧描述符」复制到「新描述符」的编号上，新编号原来指向的东西被顶掉。它不创建新管道，只是把进程出生时自带的标准输入（0）、标准输出（1）这两个编号改指向别处——理解了这一点，「重定向」就只是它的另一个应用。
 
-### 七、输出重定向（可选加分）：`> 文件`
+### 七、输出重定向（可选加分）：`> file`
 
-`cmd > file` 表示把 cmd 的标准输出写进文件：在子进程里 `open(file, O_WRONLY|O_CREAT|O_TRUNC, 0644)`，然后 `dup2(那个描述符, STDOUT_FILENO)`，再 `execvp`。文件在子进程里打开就够了——进程映像被替换时，已打开的描述符默认保留，`exec` 之后它们继续生效。这一个功能的全部新知识就是 `open` 的三个标志位和「描述符跨 exec 存活」这一条。
+`cmd > file` 表示把 cmd 的标准输出写进文件：在子进程里 `open(file, O_WRONLY|O_CREAT|O_TRUNC, 0644)`，然后 `dup2(that descriptor, STDOUT_FILENO)`，再 `execvp`。文件在子进程里打开就够了——进程映像被替换时，已打开的描述符默认保留，`exec` 之后它们继续生效。这一个功能的全部新知识就是 `open` 的三个标志位和「描述符跨 exec 存活」这一条。
 
 ### 八、一条命令的一生（串讲）
 

@@ -1,0 +1,24 @@
+[
+ {
+  "id": "q-guard",
+  "type": "text",
+  "origin": "review",
+  "title": "匹配守卫",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x = Some(7);\n    match x {\n        Some(n) if n < 5 => println!(\"small\"),\n        Some(5..=10) => println!(\"big\"),\n        _ => println!(\"other\"),\n    }\n}\n```",
+  "answer": [
+   "big"
+  ],
+  "explain": "第一个分支的守卫 `n < 5` 不成立，继续往下匹配到范围模式。"
+ },
+ {
+  "id": "q-rest",
+  "type": "text",
+  "origin": "review",
+  "title": "忽略其余",
+  "prompt": "下面的程序输出什么？（两个数字用空格隔开）\n\n```rust\nfn main() {\n    let t = (2, 4, 8, 16, 32);\n    let (first, .., last) = t;\n    println!(\"{first} {last}\");\n}\n```",
+  "answer": [
+   "2 32"
+  ],
+  "explain": "`..` 忽略中间的元素，只绑定首尾。"
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-nested-count",
+  "type": "choice",
+  "origin": "review",
+  "title": "判断时间复杂度",
+  "prompt": "下面函数的时间复杂度是多少？\n\n```c\nfor (int i = 0; i < n; i++)\n    for (int j = 1; j < n; j *= 2)\n        count++;\n```",
+  "options": [
+   "$O(n \\log n)$",
+   "$O(n^2)$",
+   "$O(n)$",
+   "$O(\\log n)$"
+  ],
+  "answer": 0,
+  "explain": "外层执行 `n` 次，内层 `j` 每次翻倍，只执行约 $\\log_2 n$ 次，相乘得 $O(n \\log n)$。看到两层循环就答平方阶是常见错误。"
+ },
+ {
+  "id": "q-drop-constant",
+  "type": "choice",
+  "origin": "review",
+  "title": "保留最高阶",
+  "prompt": "操作数量 $T(n) = 3n^2 + 10000n + 5$，时间复杂度是多少？",
+  "options": [
+   "$O(n^2)$",
+   "$O(n)$",
+   "$O(10000n)$",
+   "$O(3n^2 + 10000n)$"
+  ],
+  "answer": 0,
+  "explain": "复杂度由最高阶项决定，系数和低阶项都省略。$10000n$ 在 `n` 较小时更大，但 `n` 趋于无穷时 $n^2$ 占主导。"
+ },
+ {
+  "id": "q-best-worst",
+  "type": "choice",
+  "origin": "review",
+  "title": "最差时间复杂度",
+  "prompt": "在长度为 `n` 的数组里从头到尾查找目标值，找到就返回。最差时间复杂度是多少？",
+  "options": [
+   "$O(n)$",
+   "$O(1)$",
+   "$O(\\log n)$",
+   "$O(n^2)$"
+  ],
+  "answer": 0,
+  "explain": "最差情况是目标在末尾或不存在，需要看完 `n` 个元素。$O(1)$ 只是目标恰好在开头的最佳情况，不能当作效率保证。"
+ }
+]

@@ -2,9 +2,9 @@
 
 # SysY Runtime Library
 
-?> The official SysY runtime library specification is available [here](https://gitlab.eduxiji.net/csc1/nscscc/compiler2021/-/blob/main/SysY%E8%BF%90%E8%A1%8C%E6%97%B6%E5%BA%93.pdf).
-<br><br>
-The SysY runtime library used in the compiler practice course differs slightly from the official definition: the `getch` in the practice course defines the behavior when encountering `EOF`, and the timing function definitions are simpler than the official definitions.
+> **Note:** The official SysY runtime library specification is available [here](https://gitlab.eduxiji.net/csc1/nscscc/compiler2021/-/blob/main/SysY%E8%BF%90%E8%A1%8C%E6%97%B6%E5%BA%93.pdf).
+>
+> The SysY runtime library used in the compiler practice course differs slightly from the official definition: the `getch` in the practice course defines the behavior when encountering `EOF`, and the timing function definitions are simpler than the official definitions.
 
 The SysY runtime library provides a series of I/O functions, timing functions, etc., for expressing input/output, timing, and other functional requirements in SysY programs. Since SysY does not have the syntax for `include` and function declarations, these library functions can be used in SysY functions without being declared in the SysY program.
 
@@ -50,7 +50,7 @@ n = getch();
 
 **Description**: Read a sequence of integers from standard input, where the first integer represents the number of integers that follow, and this value is returned via the return value; the subsequent integers are returned via the passed-in array parameter.
 
-?> The `getarray` function only obtains the starting address of the passed-in array, and does not check whether the array provided by the caller has enough space to hold the input sequence of integers.
+> **Note:** The `getarray` function only obtains the starting address of the passed-in array, and does not check whether the array provided by the caller has enough space to hold the input sequence of integers.
 
 **Example**:
 
@@ -83,7 +83,7 @@ will output: `101010`.
 
 **Description**: Use the value of the integer argument as an ASCII code, and output the character corresponding to that ASCII code.
 
-?> The passed-in integer argument should be in the range 0 to 255; `putch` does not check the validity of the argument.
+> **Note:** The passed-in integer argument should be in the range 0 to 255; `putch` does not check the validity of the argument.
 
 **Example**:
 
@@ -100,7 +100,7 @@ Outputs a newline character.
 
 **Description**: The first argument specifies the number of integers to output (assume it is `N`), and the array pointed to by the second argument contains N integers. When outputting, `putarray` inserts spaces between the integers.
 
-?> The `putarray` function does not check the validity of parameters.
+> **Note:** The `putarray` function does not check the validity of parameters.
 
 **Example**:
 

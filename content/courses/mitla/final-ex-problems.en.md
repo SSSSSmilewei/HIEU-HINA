@@ -27,13 +27,13 @@ $$
 R = \begin{bmatrix} 1 & 0 & * & * \\ 0 & 1 & * & * \\ 0 & 0 & 0 & 0 \end{bmatrix}.
 $$
 
-Now multiply out $Rx_1 = 0$ and $Rx_2 = 0$ to find the $*$'s:
+Now multiply out $Rx_1 = 0$ and $Rx_2 = 0$ to find the $\ast$'s:
 
 $$
 R = \begin{bmatrix} 1 & 0 & -1 & 2 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
 $$
 
-(*The $*$'s are just the negatives of the special solutions' pivot entries.*)
+(*The $\ast$'s are just the negatives of the special solutions' pivot entries.*)
 
 (b) We know the nullspace $N(A)$ has $n - r = 4 - 2 = 2$ dimensions: the special solutions $x_1$, $x_2$ form a basis.
 

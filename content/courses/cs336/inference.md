@@ -45,7 +45,7 @@ print(f"{40 * 2**30 / kv_bytes:.0f} concurrent sequences fit in 40 GiB")
 
 ### 吞吐、延迟与 continuous batching
 
-decode 单条跑强度约 1；让 $B$ 条序列同一步一起解码，权重只读一遍、算 $B$ 份乘加，强度升到约 $B$ FLOP/字节——矩阵向量积攒成矩阵乘，FLOPs 白拿。吞吐靠 batching 堆。
+单条解码流的运算强度约为 1；但把 $B$ 条序列放在同一批里解码时，权重只读一遍、却做 $B$ 组乘法，强度升到约 $B$ FLOP/字节——逐 token 的矩阵向量乘积攒成了矩阵乘，带宽开销不变，多出的 FLOPs 等于白送。因此服务吞吐是靠 batching 堆出来的：批越大，每秒产出的 token 越多，直到撞上算力受限的一侧为止。
 
 麻烦在变长：序列长短不一、生成完就退出，静态 batching 要等整批全完才腾位置。continuous batching 每步调度：新请求插进空位，完成的立刻出队，batch 始终满员。上限不只看显存，还看延迟预算：每步时间随 batch 涨，过线就得限流。
 

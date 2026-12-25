@@ -1,28 +1,28 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们想在我们的应用中加入用户认证和授权。用户应该存储在数据库中，每个笔记应该与创建它的用户相联系。删除和编辑一个笔记应该只允许创建它的用户使用。
+我们想给应用添加用户身份认证（authentication）和授权（authorization）。用户应当存储在数据库中，每条笔记都应关联到创建它的用户。只有创建笔记的用户才能删除和编辑它。
 
-让我们先把用户的信息添加到数据库中。在用户（<i>User</i>）和笔记（<i>Note</i>）之间有一个一对多的关系。
+我们先向数据库添加用户信息。用户（<i>User</i>）和笔记（<i>Note</i>）之间是一对多关系：
 
-![](https://yuml.me/a187045b.png)
+![用户与笔记的关联图](https://yuml.me/a187045b.png)
 
-如果我们使用的是关系型数据库，实现起来就很简单了。这两种资源都有各自独立的数据库表，而创建笔记的用户的ID将作为外键存储在笔记表中。
+如果用的是关系型数据库，实现起来很直接。两种资源各有自己的数据库表，创建笔记的用户 id 作为外键存在笔记表中。
 
-当使用文档数据库时，情况就有点不同了，因为有许多不同的建模方式。
+使用文档数据库时情况有点不同，因为有很多不同的建模方式。
 
-现有的解决方案将每个笔记保存在数据库的<i>笔记集合</i>中。如果我们不想改变这个现有的集合，那么自然的选择是将用户保存在他们自己的集合中，例如<i>users</i>。
+现有方案把每条笔记保存在数据库的 <i>notes 集合</i>中。如果不想改动这个现有集合，自然的选择是把用户保存到他们自己的集合里，例如 <i>users</i>。
 
-与所有文档数据库一样，我们可以使用Mongo中的对象ID来引用其他集合中的文档。这类似于在关系数据库中使用外键。
+和所有文档数据库一样，在 Mongo 中可以用对象 ID 引用其他集合中的文档。这类似于关系型数据库中使用外键。
 
-传统上，像Mongo这样的文档数据库不支持关系型数据库中的<i>join查询</i>，这些查询用于聚合多个表的数据。但是从3.2版本开始。Mongo已经支持[查找聚合查询](https://docs.mongodb.com/manual/reference/operator/aggregation/lookup/)。我们将不会在本课程中查看此功能。
+传统上，像 Mongo 这样的文档数据库不支持关系型数据库中用来聚合多张表数据的<i>连接查询（join query）</i>。不过从 3.2 版本起，Mongo 支持 [lookup 聚合查询](https://docs.mongodb.com/manual/reference/operator/aggregation/lookup/)。本课程不会涉及这个功能。
 
-如果我们需要类似于连接查询的功能，我们将在我们的应用代码中通过进行多次查询来实现它。在某些情况下，Mongoose可以负责连接和聚合数据，这给人以连接查询的感觉。然而，即使在这些情况下，Mongoose也会在后端对数据库进行多次查询。
+如果需要类似连接查询的功能，我们会在应用代码中通过多次查询来实现。在某些情况下，Mongoose 可以帮我们完成连接和聚合数据，看起来就像连接查询。但即使在这些情况下，Mongoose 在后台也是向数据库发出多次查询。
 
-### References across collections
+### 跨集合引用（References across collections）
 
-如果我们使用的是关系型数据库，笔记会包含一个<i>参考键</i>，指向创建它的用户。在文档数据库中，我们可以做同样的事情。
+如果用的是关系型数据库，笔记会包含一个指向创建它的用户的<i>引用键</i>。在文档数据库中也可以这样做。
 
-我们假设<i>users</i>集合包含两个用户。
+假设 <i>users</i> 集合中有两个用户：
 
 ```js
 [
@@ -34,10 +34,10 @@
     username: 'hellas',
     _id: 141414,
   },
-];
+]
 ```
 
-<i>notes</i>集合包含三个笔记，它们都有一个<i>user</i>字段，引用<i>users</i>集合中的一个用户。
+<i>notes</i> 集合中有三条笔记，它们都有一个 <i>user</i> 字段，引用 <i>users</i> 集合中的某个用户：
 
 ```js
 [
@@ -62,7 +62,7 @@
 ]
 ```
 
-文档数据库不要求外键存储在注释资源中，它<i>也</i>可以存储在用户集合中，甚至两者兼而有之：
+文档数据库并不要求外键必须存在笔记资源里，它<i>也</i>可以存在 users 集合中，甚至两边都存：
 
 ```js
 [
@@ -79,9 +79,9 @@
 ]
 ```
 
-由于用户可以有很多笔记，相关的ID被存储在<i>notes</i>字段的数组中。
+由于用户可以有很多笔记，相关的 id 以数组形式存放在 <i>notes</i> 字段中。
 
-文档数据库也提供了一种完全不同的组织数据的方式。在某些情况下，将整个笔记数组嵌套为用户集合中的文档的一部分可能是有益的。
+文档数据库还提供了一种截然不同的数据组织方式：在某些情况下，把整个笔记数组嵌套为 users 集合文档的一部分可能更有利：
 
 ```js
 [
@@ -113,15 +113,15 @@
 ]
 ```
 
-在这种模式下，笔记将被紧密地嵌套在用户之下，数据库不会为它们生成ID。
+在这种模式中，笔记会紧密嵌套在用户之下，数据库不会为它们生成 id。
 
-数据库的结构和模式并不像关系型数据库那样不言自明。所选架构必须最好地支持应用程序的用例。这不是一个简单的设计决策，因为在做出设计决策时，应用程序的所有用例都是未知的。
+数据库的结构和模式不像关系型数据库那样不言自明。所选的模式必须最大程度地支持应用的使用场景。这并不是一个简单的设计决定，因为做决定时，应用的所有使用场景还无法全部知晓。
 
-矛盾的是，像Mongo这样的无模式数据库要求开发人员在项目开始时对数据组织做出比有模式的关系数据库更激进的设计决策。平均而言，关系数据库为许多应用程序提供了一种或多或少合适的数据组织方式。
+矛盾的是，相比带模式的关系型数据库，像 Mongo 这样的无模式数据库反而要求开发者在项目开始时就对数据组织做出激进得多的设计决定。总体来说，关系型数据库为许多应用提供了一种大体合适的数据组织方式。
 
-### Mongoose schema for users
+### 用户的 Mongoose 模式（Mongoose schema for users）
 
-在这种情况下，我们决定将用户创建的笔记的ID存储在用户文档中。让我们在<i>models/user.js</i>文件中定义代表一个用户的模型。
+在本例中，我们决定把用户创建的笔记的 id 存在用户文档里。在 <i>models/user.js</i> 文件中定义表示用户的模型：
 
 ```js
 const mongoose = require('mongoose')
@@ -153,7 +153,7 @@ const User = mongoose.model('User', userSchema)
 module.exports = User
 ```
 
-笔记的id以Mongo id数组的形式存储在用户文档中。其定义如下。
+笔记的 id 以 Mongo id 数组的形式存在用户文档中。定义如下：
 
 ```js
 {
@@ -162,9 +162,9 @@ module.exports = User
 }
 ```
 
-该字段的类型是<i>ObjectId</i>，引用<i>note</i>式文档。Mongo 本身并不知道这是一个引用笔记的字段，这个语法纯粹是与 Mongoose 有关，并由 Mongoose 定义。
+该字段类型是 <i>ObjectId</i>，表示它引用另一个文档。<i>ref</i> 字段指定被引用模型的名称。Mongo 本身并不知道这是一个引用笔记的字段，这套语法完全与 Mongoose 有关，由 Mongoose 定义。
 
-让我们扩展<i>models/note.js</i>文件中定义的笔记模式，使笔记包含创建它的用户的信息。
+我们扩展 <i>models/note.js</i> 文件中定义的笔记模式，让笔记包含创建它的用户信息：
 
 ```js
 const noteSchema = new mongoose.Schema({
@@ -183,31 +183,36 @@ const noteSchema = new mongoose.Schema({
 })
 ```
 
-与关系型数据库的惯例形成鲜明对比的是，<i>引用现在被存储在两个文件中</i>：笔记引用了创建它的用户，而用户有一个数组，引用了他们创建的所有笔记。
+与关系型数据库的惯例截然不同，现在<i>两边的文档中都存了引用</i>：笔记引用创建它的用户，用户则有一个数组，引用自己创建的所有笔记。
 
-### Creating users
+### 创建用户（Creating users）
 
-让我们实现一个创建新用户的路由。用户有一个唯一的<i>用户名</i>、<i>名字</i>和一个叫做<i>密码哈希</i>的东西。密码散列是应用于用户密码的[单向散列函数](https://en.wikipedia.org/wiki/Cryptographic_hash_function)的输出。在数据库中存储未加密的纯文本密码是不明智的!
+我们来实现创建新用户的路由。用户有唯一的 <i>username</i>、一个 <i>name</i>，以及一个叫做 <i>passwordHash</i> 的东西。密码哈希是对用户密码应用[单向哈希函数](https://en.wikipedia.org/wiki/Cryptographic_hash_function)得到的输出。把未加密的明文密码存进数据库永远是不明智的！
 
-让我们安装[bcrypt](https://github.com/kelektiv/node.bcrypt.js)软件包来生成密码散列。
+安装用于生成密码哈希的 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) 包：
 
 ```bash
 npm install bcrypt
 ```
 
-创建新的用户是按照[第三章节](https://fullstackopen.com/en/part3/node_js_and_express#rest)中讨论的RESTful惯例进行的，通过向<i>users</i>路径发出HTTP POST请求。
+按照[第 3 部分](https://fullstackopen.com/en/part3/node_js_and_express#rest)讨论的 RESTful 约定，向 <i>users</i> 路径发送 HTTP POST 请求来创建新用户。
 
-让我们在一个新的<i>controllers/users.js</i>文件中定义一个单独的<i>router</i>来处理用户。让我们在<i>app.js</i>文件中的应用中使用这个路由器，这样它就可以处理向<i>/api/users</i>网址发出的请求。
+我们在新文件 <i>controllers/users.js</i> 中定义一个单独的处理用户的<i>路由器</i>。在 <i>app.js</i> 文件中启用它，让它处理发往 <i>/api/users</i> url 的请求：
 
 ```js
-const usersRouter = require('./controllers/users')
+// ...
+const notesRouter = require('./controllers/notes')
+const usersRouter = require('./controllers/users') // highlight-line
 
 // ...
 
-app.use('/api/users', usersRouter)
+app.use('/api/notes', notesRouter)
+app.use('/api/users', usersRouter) // highlight-line
+
+// ...
 ```
 
-定义路由器的文件的内容如下。
+定义该路由器的 <i>controllers/users.js</i> 文件内容如下：
 
 ```js
 const bcrypt = require('bcrypt')
@@ -234,17 +239,17 @@ usersRouter.post('/', async (request, response) => {
 module.exports = usersRouter
 ```
 
-请求中发送的密码<i>不</i>存储在数据库中。我们存储的是用_bcrypt.hash_函数生成的密码的<i>hash</i>。
+请求中发来的密码<i>不会</i>存进数据库。我们存储的是用 _bcrypt.hash_ 函数生成的密码<i>哈希</i>。
 
-[存储密码](https://bytebytego.com/guides/how-to-store-passwords-in-the-database/)的基本原理不在本课程材料的范围之内。我们不会讨论分配给[saltRounds](https://github.com/kelektiv/node.bcrypt.js/#a-note-on-rounds)变量的神奇数字10是什么意思，但你可以在链接材料中读到更多关于它的信息。
+[存储密码](https://bytebytego.com/guides/how-to-store-passwords-in-the-database/)的基本原理超出了本教材的范围。我们不讨论赋给 [saltRounds](https://github.com/kelektiv/node.bcrypt.js/#a-note-on-rounds) 变量的神秘数字 10 是什么意思，你可以在链接的资料中了解更多。
 
-我们目前的代码不包含任何错误处理或输入验证，以验证用户名和密码是否符合所需的格式。
+目前的代码没有任何错误处理或输入校验来确认用户名和密码是否符合要求的格式。
 
-这个新功能最初可以而且应该用像Postman这样的工具来手动测试。然而，手动测试很快就会变得非常麻烦，尤其是当我们实现了强制要求用户名是唯一的功能。
+新功能可以、也应该先用 Postman 之类的工具手动测试。不过手动测试很快就会变得过于繁琐，尤其是当我们实现了强制用户名唯一的功能之后。
 
-编写自动化测试需要更少的努力，它将使我们的应用的开发更加容易。
+编写自动化测试花的力气少得多，而且会让应用开发轻松很多。
 
-我们最初的测试可以是这样的。
+我们最初的测试可以是这样：
 
 ```js
 const bcrypt = require('bcrypt')
@@ -286,7 +291,7 @@ describe('when there is initially one user in db', () => {
 })
 ```
 
-测试使用我们在<i>tests/test_helper.js</i>文件中实现的<i>usersInDb()</i>辅助函数。该函数用于帮助我们在创建用户后验证数据库的状态。
+这些测试使用了我们在 <i>tests/test_helper.js</i> 文件中实现的辅助函数 <i>usersInDb()</i>。这个函数帮助我们在创建用户后核对数据库的状态：
 
 ```js
 const User = require('../models/user')
@@ -306,7 +311,7 @@ module.exports = {
 }
 ```
 
-<i>beforeEach</i>块将一个用户名为<i>root</i>的用户添加到数据库中。我们可以写一个新的测试，验证是否可以创建一个相同用户名的新用户。
+<i>beforeEach</i> 块向数据库添加一个用户名为 <i>root</i> 的用户。我们可以写一个新测试，验证无法创建同名的新用户：
 
 ```js
 describe('when there is initially one user in db', () => {
@@ -335,9 +340,9 @@ describe('when there is initially one user in db', () => {
 })
 ```
 
-在这一点上，测试案例显然不会通过。我们基本上是在实践[测试驱动开发(TDD)](https://en.wikipedia.org/wiki/Test-driven_development)，即在功能实现之前编写新功能的测试。
+这个测试用例现在显然无法通过。我们实际上是在实践[测试驱动开发（test-driven development，TDD）](https://en.wikipedia.org/wiki/Test-driven_development)，即在实现功能之前先为新功能写测试。
 
-Mongoose 验证没有提供直接的方法来检查字段值的唯一性。但是，可以通过为字段定义 [唯一性索引](https://mongoosejs.com/docs/schematypes.html) 来实现唯一性。定义如下：
+Mongoose 校验没有提供直接检查字段值唯一性的办法。不过，可以通过为字段定义[唯一性索引](https://mongoosejs.com/docs/schematypes.html)来实现唯一性。定义方法如下：
 
 ```js
 const mongoose = require('mongoose')
@@ -363,9 +368,9 @@ const userSchema = mongoose.Schema({
 // ...
 ```
 
-但是，必须小心使用唯一性索引。如果数据库中已经存在违反唯一性条件的文档，[将不会创建索引](https://dev.to/akshatsinghania/mongoose-unique-not-working-16bf)。因此，在添加唯一性索引时，请确保数据库处于健康状态！上述测试将用户名为 _root_ 的用户两次添加到数据库中，必须删除这些用户才能形成索引并使代码工作。
+不过使用唯一性索引时要小心。如果数据库中已经存在违反唯一性条件的文档，[索引就不会被创建](https://dev.to/akshatsinghania/mongoose-unique-not-working-16bf)。所以添加唯一性索引时，要确保数据库处于健康状态！上面的测试两次向数据库添加了用户名为 _root_ 的用户，必须删掉它们，索引才能建立，代码才能工作。
 
-Mongoose 验证不会检测到索引违规，并且会返回类型为 _MongoServerError_ 的错误，而不是 _ValidationError_。因此，我们需要为此情况扩展错误处理程序：
+Mongoose 校验检测不到索引冲突，它返回的不是 _ValidationError_，而是 _MongoServerError_ 类型的错误。因此需要为这种情况扩展错误处理函数：
 
 ```js
 const errorHandler = (error, request, response, next) => {
@@ -383,11 +388,11 @@ const errorHandler = (error, request, response, next) => {
 }
 ```
 
-进行这些更改后，测试将通过。
+做完这些改动后，测试就能通过了。
 
-我们还可以在创建用户时实现其他验证。我们可以检查用户名是否足够长，用户名是否只由允许的字符组成，或者密码是否足够强大。实现这些功能是一个可选的练习。
+我们还可以在创建用户时实现其他校验。可以检查用户名是否够长、是否只包含允许的字符，或密码是否足够强。这些功能留作选做练习。
 
-在继续之前，让我们添加一个路由处理程序的初始实现，以返回数据库中所有的用户。
+继续之前，我们先添加一个返回数据库中所有用户的路由处理函数的初步实现：
 
 ```js
 usersRouter.get('/', async (request, response) => {
@@ -396,29 +401,31 @@ usersRouter.get('/', async (request, response) => {
 })
 ```
 
-在生产或开发环境中创建新用户，你可以通过Postman或REST客户端向```/api/users/```发送一个POST请求，格式如下。
+要在生产或开发环境中创建新用户，可以用 Postman 或 REST Client 向 ```/api/users/``` 发送如下格式的 POST 请求：
+
 ```js
 {
     "username": "root",
     "name": "Superuser",
     "password": "salainen"
 }
-
 ```
 
-列表如下所示：
+列表看起来是这样：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/9.png)
+![浏览器中 api/users 显示带 notes 数组的 JSON 数据](/learn/fullstackopen/img/i-4-9.webp)
 
-你可以在[这个github仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-7)的<i>part4-7</i>分支中找到我们当前应用的全部代码。
+当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-7)的 <i>part4-7</i> 分支中找到。
 
-### Creating a new note
+### 创建新笔记（Creating a new note）
 
-创建新笔记的代码需要更新，以便将笔记分配给创建它的用户。
+创建新笔记的代码需要更新，让笔记归属到创建它的用户。
 
-让我们扩展我们目前的实现，以便在请求体的<i>userId</i>字段中发送关于创建笔记的用户的信息。
+我们扩展 <i>controllers/notes.js</i> 中的现有实现，让创建笔记的用户信息通过请求体的 <i>userId</i> 字段发送：
 
 ```js
+const notesRouter = require('express').Router()
+const Note = require('../models/note')
 const User = require('../models/user') //highlight-line
 
 //...
@@ -426,23 +433,33 @@ const User = require('../models/user') //highlight-line
 notesRouter.post('/', async (request, response) => {
   const body = request.body
 
-  const user = await User.findById(body.userId) //highlight-line
+  const user = await User.findById(body.userId)// highlight-line
+
+  // highlight-start
+  if (!user) {
+    return response.status(400).json({ error: 'userId missing or not valid' })
+  }
+  // highlight-end
 
   const note = new Note({
     content: body.content,
-    important: body.important === undefined ? false : body.important,
-    user: user.id //highlight-line
+    important: body.important || false,
+    user: user._id //highlight-line
   })
 
   const savedNote = await note.save()
   user.notes = user.notes.concat(savedNote._id) //highlight-line
   await user.save()  //highlight-line
-  
+
   response.status(201).json(savedNote)
 })
+
+// ...
 ```
 
-值得注意的是，<i>user</i>对象也会改变。笔记的<i>id</i>被保存在<i>notes</i>字段中。
+首先用请求中提供的 <i>userId</i> 在数据库中查询用户。如果找不到用户，响应状态码为 400（<i>Bad Request</i>），错误消息为：<i>"userId missing or not valid"</i>。
+
+值得注意的是，<i>user</i> 对象也发生了变化。笔记的 <i>id</i> 存进了 <i>user</i> 对象的 <i>notes</i> 字段：
 
 ```js
 const user = await User.findById(body.userId)
@@ -453,27 +470,29 @@ user.notes = user.notes.concat(savedNote._id)
 await user.save()
 ```
 
-让我们试着创建一个新的笔记
+我们试着创建一条新笔记
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/10e.png)
+![用 Postman 创建新笔记](/learn/fullstackopen/img/i-4-10e.webp)
 
-该操作似乎是有效的。让我们再添加一个笔记，然后访问获取所有用户的路径。
+操作看起来能正常工作。我们再添加一条笔记，然后访问获取所有用户的路由：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/11e.png)
+![api/users 返回用户及其笔记数组的 JSON](/learn/fullstackopen/img/i-4-11e.webp)
 
-我们可以看到，该用户有两个笔记。
+可以看到这个用户有两条笔记。
 
-同样地，当我们访问获取所有笔记的路线时，可以看到创建笔记的用户的ID。
+同样，访问获取所有笔记的路由时，可以看到创建笔记的用户 id：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/12e.png)
+![api/notes 的 JSON 中显示用户 id](/learn/fullstackopen/img/i-4-12e.webp)
+
+由于我们做了改动，测试不再通过了，不过修复测试留作选做练习。前端也还没有适配这些改动，所以创建笔记功能不再工作。我们将在课程第 5 部分修复前端。
 
 ### Populate
 
-我们希望我们的API能够以这样的方式工作，即当HTTP GET请求被发送到<i>/api/users</i>路由时，用户对象也将包含用户的笔记内容，而不仅仅是他们的ID。在一个关系型数据库中，这个功能将通过一个<i>连接查询</i>来实现。
+我们希望 API 这样工作：向 <i>/api/users</i> 路由发送 HTTP GET 请求时，用户对象也包含该用户笔记的内容，而不只是笔记 id。在关系型数据库中，这个功能会用<i>连接查询</i>实现。
 
-如前所述，文档数据库并不正确支持集合之间的连接查询，但 Mongoose 库可以为我们做一些这样的连接。Mongoose 通过做多个查询来完成连接，这与关系数据库中的连接查询不同，关系数据库是<i>事务性的</i>，意味着数据库的状态在查询期间不会改变。在 Mongoose 的连接查询中，没有任何东西可以保证被连接的集合之间的状态是一致的，这意味着如果我们做一个连接用户和笔记集合的查询，集合的状态可能在查询过程中发生变化。
+前面提到过，文档数据库并不真正支持跨集合的连接查询，但 Mongoose 库可以帮我们做一些这样的连接。Mongoose 通过执行多次查询来完成连接，这和关系型数据库中的连接查询不同：后者是<i>事务性（transactional）</i>的，即查询进行期间数据库状态不会改变。而用 Mongoose 做连接查询时，无法保证被连接的集合之间状态一致，也就是说，如果我们发出一个连接 users 和 notes 集合的查询，查询期间集合的状态可能发生变化。
 
-Mongoose的连接是通过[populate](http://mongoosejs.com/docs/populate.html)方法完成的。让我们先更新返回所有用户的路线。
+Mongoose 的连接用 [populate](http://mongoosejs.com/docs/populate.html) 方法完成。我们先更新 <i>controllers/users.js</i> 文件中返回所有用户的路由：
 
 ```js
 usersRouter.get('/', async (request, response) => {
@@ -484,28 +503,30 @@ usersRouter.get('/', async (request, response) => {
 })
 ```
 
-[populate](http://mongoosejs.com/docs/populate.html) 方法在初始查询后链接到 <i>find</i> 方法。提供给 populate 方法的参数定义了在<i>user</i>文档的<i>notes</i>字段中引用<i>note</i>对象的<i>ids(id的复数)</i>将被替换为被引用的<i>note</i>文档。
+[populate](http://mongoosejs.com/docs/populate.html) 方法链接在发起初始查询的 <i>find</i> 方法之后。传给 populate 方法的参数指定：<i>user</i> 文档的 <i>notes</i> 字段中引用 <i>note</i> 对象的 <i>id</i> 将被替换为所引用的 <i>note</i> 文档。Mongoose 先查询 <i>users</i> 集合得到用户列表，然后根据给定的对象 id，在 users 模式中 <i>ref</i> 属性指定的模型对象所对应的集合里查询数据。
 
-结果几乎正是我们想要的。
+结果几乎正是我们想要的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/13ea.png)
+![JSON 数据显示填充后的笔记和用户数据，有重复](/learn/fullstackopen/img/i-4-13new.webp)
 
-我们可以使用populate参数来选择我们想从文档中包含的字段。字段的选择是通过Mongo的[语法](https://docs.mongodb.com/manual/tutorial/project-fields-from-query-results/#return-the-specified-fields-and-the-id-field-only)完成的。
+我们可以用 populate 方法选择要从文档中包含哪些字段。除了 <i>id</i> 字段外，现在我们只关心 <i>content</i> 和 <i>important</i>。
+
+字段的选择用 Mongo 的[语法](https://www.mongodb.com/docs/manual/tutorial/project-fields-from-query-results/#return-the-specified-fields-and-the-_id-field-only)完成：
 
 ```js
 usersRouter.get('/', async (request, response) => {
   const users = await User
-    .find({}).populate('notes', { content: 1, date: 1 })
+    .find({}).populate('notes', { content: 1, important: 1 })
 
   response.json(users)
-});
+})
 ```
 
-现在的结果就像我们希望的那样。
+现在结果和我们想要的完全一样：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/14ea.png)
+![合并后的数据，没有重复](/learn/fullstackopen/img/i-4-14new.webp)
 
-让我们在 <i>controllers/notes.js</i> 文件中为笔记添加一个合适的用户详细信息填充：
+我们再在 <i>controllers/notes.js</i> 文件中给笔记添加合适的用户信息填充：
 
 ```js
 notesRouter.get('/', async (request, response) => {
@@ -513,16 +534,16 @@ notesRouter.get('/', async (request, response) => {
     .find({}).populate('user', { username: 1, name: 1 })
 
   response.json(notes)
-});
+})
 ```
 
-现在用户的信息被添加到笔记对象的<i>user</i>字段中。
+现在用户信息被添加到了笔记对象的 <i>user</i> 字段中。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/15ea.png)
+![notes 的 JSON 现在也嵌入了用户信息](/learn/fullstackopen/img/i-4-15new.webp)
 
-重要的是要明白，数据库并不知道存储在笔记集合的 <i>user</i> 字段中的 id 引用用户集合中的文档。
+需要理解的是，数据库并不知道 notes 集合的 <i>user</i> 字段中存储的 id 引用的是 user 集合中的文档。
 
-Mongoose 的 <i>populate</i> 方法的功能基于这样一个事实：我们已经使用 <i>ref</i> 选项为 Mongoose 模式中的引用定义了“类型”：
+Mongoose 的 <i>populate</i> 方法之所以能工作，是因为我们在 Mongoose 模式中用 <i>ref</i> 选项为引用定义了「类型」：
 
 ```js
 const noteSchema = new mongoose.Schema({
@@ -539,6 +560,4 @@ const noteSchema = new mongoose.Schema({
 })
 ```
 
-你可以在[这个github仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-8)的<i>part4-8</i>分支中找到我们当前应用的全部代码。
-
-注意：在此阶段，首先，一些测试将失败。我们将把修复测试留作非强制性练习。其次，在已部署的笔记应用程序中，创建笔记功能将停止工作，因为用户尚未链接到前端。
+当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-8)的 <i>part4-8</i> 分支中找到。

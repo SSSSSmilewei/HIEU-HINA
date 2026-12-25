@@ -15,7 +15,7 @@ $$J(\theta) = -\frac{1}{T}\sum_{t=1}^{T}\sum_{\substack{-c \le j \le c \\ j \ne 
 每个词配两个向量：作为中心词时的 $v_w$ 与作为上下文词时的 $u_w$（$v, u \in \mathbb{R}^d$，$d$ 常取 100–500）。预测分布用点积打分再 softmax 归一化：
 $$P(o \mid c) = \frac{\exp(u_o^{\top} v_c)}{\sum_{w \in V} \exp(u_w^{\top} v_c)}$$
 
-把 $\log P(o \mid c)$ 对 $v_c$ 展开成两路求导（分子一路、分母一路），中间一步会自然出现「softmax 分布本身」：
+把 $\partial \log P(o \mid c) / \partial v_c$ 拆成分子、分母两路求导，中间一步会自然出现「softmax 分布本身」：
 $$\frac{\partial}{\partial v_c} \log P(o \mid c) = u_o - \frac{\sum_{w \in V} \exp(u_w^{\top} v_c)\, u_w}{\sum_{w \in V} \exp(u_w^{\top} v_c)}$$
 
 识别出右边的分式正是 $\sum_w P(w \mid c) u_w$——按当前模型概率对所有上下文向量取的期望——就得到最终的紧凑形式：

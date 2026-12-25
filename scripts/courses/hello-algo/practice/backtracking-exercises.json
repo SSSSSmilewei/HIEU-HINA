@@ -1,0 +1,66 @@
+[
+ {
+  "id": "q-forget-unmark",
+  "type": "choice",
+  "origin": "official",
+  "title": "忘记恢复标记",
+  "prompt": "生成 `1、2、3` 的全排列时，返回时只从路径删掉元素，没有把它标回「未使用」。结果是什么？",
+  "options": [
+   "只能得到 `[1, 2, 3]` 这一个排列",
+   "能得到全部 6 个排列，只是顺序不同",
+   "得到 6 个排列，但其中有重复",
+   "程序陷入无限递归无法结束"
+  ],
+  "answer": 0,
+  "explain": "第一个排列之后三个数都仍标着已使用，后续分支没有可选项。"
+ },
+ {
+  "id": "q-queen-col",
+  "type": "text",
+  "origin": "official",
+  "title": "第三个皇后放哪列",
+  "prompt": "4×4 棋盘（下标从 0），已在 `(0, 1)`、`(1, 3)` 放了皇后。第 2 行可放的列是哪一列？（填整数）",
+  "answer": [
+   "0"
+  ],
+  "explain": "列 1、3 已占；`(2,2)` 与 `(1,3)` 同一对角线；只剩列 0。"
+ },
+ {
+  "id": "q-combination-sum",
+  "type": "code",
+  "origin": "review",
+  "title": "和为目标的组合",
+  "prompt": "第一行是互不相同的正整数（从小到大），第二行是目标值。每个数可重复使用，按字典序输出所有和为目标的组合（组合内从小到大），每行一个；没有则输出 `none`。\n\n样例输入：\n\n```\n3 4 5\n9\n```\n\n样例输出：\n\n```\n3 3 3\n4 5\n```",
+  "lang": "python",
+  "starter": "def backtrack(start, rest, path):\n    if rest == 0:\n        out.append(path[:])\n        return\n    for i in range(start, len(nums)):\n        # 超过剩余值可以直接 break；选择后递归，再撤销\n        pass\n\nnums = list(map(int, input().split()))\ntarget = int(input())\nout = []\nbacktrack(0, target, [])\nfor c in out:\n    print(*c)\nif not out:\n    print(\"none\")\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 4 5\n9\n",
+    "stdout": "3 3 3\n4 5\n"
+   },
+   {
+    "name": "没有组合",
+    "stdin": "4 6\n3\n",
+    "stdout": "none\n"
+   },
+   {
+    "name": "只有一种",
+    "stdin": "5\n10\n",
+    "stdout": "5 5\n"
+   },
+   {
+    "name": "含 1",
+    "stdin": "1 2\n4\n",
+    "stdout": "1 1 1 1\n1 1 2\n2 2\n"
+   },
+   {
+    "name": "多种组合",
+    "stdin": "2 3 5\n8\n",
+    "stdout": "2 2 2 2\n2 3 3\n3 5\n"
+   }
+  ],
+  "hint": "`path.append(nums[i])`、递归、`path.pop()`。",
+  "explain": "递归仍从 `i` 开始（可重复），`start` 保证不出现顺序不同的重复组合。数组有序时，一旦 `nums[i] > rest` 即可 `break`。"
+ }
+]

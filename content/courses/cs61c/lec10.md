@@ -20,7 +20,7 @@
 由于寄存器稀缺，谨慎行事并将它们复用为临时存储很重要。通常，优化编译器的工作是尽量减少寄存器占用。然而，当我们处理更大量的数据时，就必须从寄存器“溢出”到内存中。
 
 RISC-V 定义了访问内存的指令。
-回忆我们的基本计算机布局（fig-von-neumann）。处理器通过发出**地址**来与内存通信，以读取或写入数据：
+回忆我们的基本计算机布局（下图）。处理器通过发出**地址**来与内存通信，以读取或写入数据：
 
 * **从内存加载**：将数据从内存读入处理器。
 * **存储到内存**：将数据从处理器写入内存。
@@ -33,7 +33,7 @@ RISC-V 定义了访问内存的指令。
 
 ### RISC-V 是加载-存储型架构
 
-RISC-V 被称为[加载-存储架构](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture)[^load-store]——这一说法指的是它如何定义内存访问以及对数据的操作（fig-rv-load-store）。
+RISC-V 被称为[加载-存储架构](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture)[^load-store]——这一说法指的是它如何定义内存访问以及对数据的操作（下图）。
 
 ![以处理器为中心的示意图：寄存器 x4 面向内存中地址 0x100 处的四字节字，字节偏移量为 +0 到 +3。一条标有 load from 的紫色箭头从内存指向寄存器；一条标有 store 的绿色箭头从寄存器指向内存，展示加载和存储操作如何工作。](https://notes.cs61c.org/content/rv-data-transfer/images/load-store.png)
 
@@ -67,7 +67,7 @@ RISC-V 定义了一组 `load` 和 `store` 指令，用于在内存和寄存器�
 
 ### RISC-V 数据传输基础
 
-考虑 tab-lw-sw 中所示的加载和存储字的内存访问语法：
+考虑下表中所示的加载和存储字的内存访问语法：
 
 | 指令 | 名称 | 描述 |
 | :--- | :--- | :--- |
@@ -98,7 +98,7 @@ RISC-V 定义了一组 `load` 和 `store` 指令，用于在内存和寄存器�
 lw x10 12(x5)
 ```
 
-在图 fig-lw-example 中，执行这条 `lw` 指令会将字 `0x00564253` 从内存（地址为 `0x10C`）加载到寄存器 `x10` 中。
+在下图中，执行这条 `lw` 指令会将字 `0x00564253` 从内存（地址为 `0x10C`）加载到寄存器 `x10` 中。
 
 ![加载字示例：x5 保存基址 0x100；内存中 0x10C 处汇编后的小端字被高亮显示，并作为 0x00564253 加载到寄存器 x10 中，同时有一条从内存指向 x10 的紫色加载箭头。](https://notes.cs61c.org/content/rv-data-transfer/images/lw-example.png)
 
@@ -133,7 +133,7 @@ lw x10 12(x5)
 sw x10 0(x5)
 ```
 
-在 fig-sw-example 中，执行这条 `sw` 指令会把寄存器 `x10` 中的字 `0x12345678` 存储到内存（地址为 `0x100`）。
+在下图中，执行这条 `sw` 指令会把寄存器 `x10` 中的字 `0x12345678` 存储到内存（地址为 `0x100`）。
 
 ![存储字示例：x10 保存 0x12345678，x5 保存 0x100；一个绿色的“存储到”箭头表示寄存器 x10 中的字以小端格式写入从地址 0x100 开始的四个内存字节。](https://notes.cs61c.org/content/rv-data-transfer/images/sw-example.png)
 
@@ -194,7 +194,7 @@ sw x10 0(x5)
 | `sh rs2 imm(rs1)` | 存储半字 | `M[R[rs1] + imm][15:0] = R[rs2][15:0]` |
 | `sw rs2 imm(rs1)` | 存储字 | `M[R[rs1] + imm][31:0] = R[rs2][31:0]` |
 
-tab-rv32i-store 演示了 [RV32I 规范](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ldst)：
+上表演示了 [RV32I 规范](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ldst)：
 
 > SW、SH 和 SB 指令将寄存器 rs2 低位中的 32 位、16 位和 8 位值存储到内存。
 
@@ -204,7 +204,7 @@ tab-rv32i-store 演示了 [RV32I 规范](https://docs.riscv.org/reference/isa/un
 sb x10 0(x5)
 ```
 
-如 fig-rv-storebyte 所示，这条存储字节指令随后会忽略源寄存器 `x10` 中的高位字节，只考虑**最低有效字节** `R[x10][7:0]`（值 `0xEF`）。然后，这个单字节会被存储到地址 `0x100` 处的内存中。
+如下图所示，这条存储字节指令随后会忽略源寄存器 `x10` 中的高位字节，只考虑**最低有效字节** `R[x10][7:0]`（值 `0xEF`）。然后，这个单字节会被存储到地址 `0x100` 处的内存中。
 
 ![sb x10 0(x5) 的存储字节示例：寄存器 x10 内容中只有最低有效字节 0xEF 被写入地址 0x100（该地址保存在寄存器 x5 中），字中的其他字节保持不变。](https://notes.cs61c.org/content/rv-data-transfer/images/storebyte.png)
 
@@ -212,7 +212,7 @@ sb x10 0(x5)
 
 #### 加载
 
-Load Byte 指令 `lb` 从内存中取出单个字节，并（类似于 `sb`）将该字节放入 `R[rd][7:0]`，即目标寄存器 `rd` 的最低字节位置。然而，与 `store`s 不同，子字宽度的 `load`s 必须考虑在高位放入什么，即 `R[rd][31:8]`（参见 fig-rv-loadbyte 中的 `x10`）。
+Load Byte 指令 `lb` 从内存中取出单个字节，并（类似于 `sb`）将该字节放入 `R[rd][7:0]`，即目标寄存器 `rd` 的最低字节位置。然而，与 `store`s 不同，子字宽度的 `load`s 必须考虑在高位放入什么，即 `R[rd][31:8]`（参见下图中的 `x10`）。
 
 ![lb x10 0(x5) 的 Load-byte 示例：地址 0x100 处的字节 EF 被放入 x10 的低字节，而高三个字节通过符号扩展填充，在更新后的寄存器 x10 中显示为 0xEF 前的问号。](https://notes.cs61c.org/content/rv-data-transfer/images/loadbyte.png)
 
@@ -220,8 +220,8 @@ Load Byte 指令 `lb` 从内存中取出单个字节，并（类似于 `sb`）�
 
 由于汇编 _操作_ 决定如何解释操作数，因此我们定义 **两个**“load byte”操作：Load Byte `lb` 和 Load Byte Unsigned `lbu`。
 
-* `lb`：如果目标值应是有符号补码数，则**符号扩展**。从内存加载的字节的最高有效位决定该数是否为负。在 fig-rv-loadbyte 中，`0xEF`（`0b11101111`）的符号位为 `1`，得到的结果 `R[x10]` 为 `0xFFFFFFEF`。如果加载的字节例如是 `0x73`（`0b01110011`），我们用 `0` 填充高位，得到的结果 `R[x10]` 为 `0x00000073`。[^avocado]
-* `lbu`：如果目标值应是无符号数，只需零扩展。如果 fig-rv-loadbyte 中的指令改为 `lbu x10 0(x5)`，那么结果 `R[x10]` 将是 `0x000000EF`，无论 `0xEF` 的各位是什么。
+* `lb`：如果目标值应是有符号补码数，则**符号扩展**。从内存加载的字节的最高有效位决定该数是否为负。在上图中，`0xEF`（`0b11101111`）的符号位为 `1`，得到的结果 `R[x10]` 为 `0xFFFFFFEF`。如果加载的字节例如是 `0x73`（`0b01110011`），我们用 `0` 填充高位，得到的结果 `R[x10]` 为 `0x00000073`。[^avocado]
+* `lbu`：如果目标值应是无符号数，只需零扩展。如果上图中的指令改为 `lbu x10 0(x5)`，那么结果 `R[x10]` 将是 `0x000000EF`，无论 `0xEF` 的各位是什么。
 
 [^avocado]: 在讲座视频中，Nikolic 教授作了一个类比：符号扩展就像在吐司的一侧抹上一团牛油果，然后把最高位涂抹到所有高位上。
 
@@ -259,7 +259,7 @@ sw x11 0(x5)
 lb x12 1(x5)
 ```
 
-假设内存布局如 fig-rv-example-x12 所示。执行这些指令后，`x12` 中是什么？
+假设内存布局如下图所示。执行这些指令后，`x12` 中是什么？
 
 ![初始状态：寄存器 x5、x11 和 x12 分别保存 0x100、0xABCDEFAB 和 0xCDEFABCD，旁边是从 0x100 到 0x10C 的小端内存网格及其关联的字节值。](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12.png)
 
@@ -658,11 +658,11 @@ c[a] = 20;
 
 ![RV32I 加载指令参考表的重印，包含操作码、funct3、汇编形式和来自数据传输部分的语义描述。](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-load)
 
-*加载指令（重印自[本节](#sec-data-transfer)中的 tab-rv32i-load）。*
+*加载指令（重印自[本节](#sec-data-transfer)中的上表）。*
 
 ![RV32I 存储指令参考表的重印，包含操作码、funct3、汇编形式和来自数据传输部分的语义描述。](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-store)
 
-*存储指令（重印自[本节](#sec-data-transfer)中的 tab-rv32i-store）。*
+*存储指令（重印自[本节](#sec-data-transfer)中的上表）。*
 
 ### 教材阅读
 

@@ -1,26 +1,26 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-当在我们的应用中创建笔记时，我们自然希望将它们存储在某个后端服务端中。[json-server](https://github.com/typicode/json-server)包在文档中自称是一个所谓的REST或RESTful API：
+在应用中创建笔记时，我们自然希望把它们保存到某个后端服务器上。[json-server](https://github.com/typicode/json-server) 包在文档中自称是所谓的 REST（或 RESTful）API：
 
-> <i>30秒内零编码（认真的）获得一个完整的假REST API</i>
+> <i>Get a full fake REST API with zero coding in less than 30 seconds (seriously)</i>（不到 30 秒，零代码获得一个完整的模拟 REST API（认真的））
 
-json-server并不完全符合教科书对REST API的描述[定义](https://en.wikipedia.org/wiki/Representational_state_transfer)，但其他大多数自称是RESTful的API也不符合。
+json-server 并不完全符合教科书中对 REST API 的[定义](https://en.wikipedia.org/wiki/Representational_state_transfer)，不过大多数自称 RESTful 的 API 同样不符合。
 
-我们将在课程的[下一章节](https://fullstackopen.com/zh/part3)中仔细研究REST。但是现在的重点是熟悉json-server和各种REST API通用的一些[约定](https://en.wikipedia.org/wiki/Representational_state_transfer#Applied_to_web_services)。特别是REST中[路由](https://github.com/typicode/json-server#routes)，也就是URL和HTTP请求类型的常规使用方法。
+课程[下一部分](https://fullstackopen.com/en/part3)会更仔细地研究 REST。但现在有必要先熟悉 json-server 以及一般 REST API 使用的一些[约定](https://en.wikipedia.org/wiki/REST#Applied_to_web_services)。具体来说，我们要看看 REST 中[路由](https://github.com/typicode/json-server#routes)的惯常用法，也就是 URL 和 HTTP 请求类型。
 
 ### REST
 
-在REST术语中，我们把单个数据对象，比如我们应用中的笔记，称为<i>资源</i>。每个资源都有一个与之相关的独一无二的地址——它的URL。根据json-server使用的一般惯例，我们可以通过资源URL <i>notes/3</i>来定位某一条笔记，其中3是资源的id。另一方面，<i>notes</i> URL将指向一个包含所有笔记的资源集合。
+在 REST 的术语里，单个数据对象（比如应用中的笔记）称为<i>资源</i>。每个资源都有一个与之对应的唯一地址，也就是它的 URL。按照 json-server 采用的通用约定，单条笔记位于资源 URL <i>notes/3</i>，其中 3 是该资源的 id。而 <i>notes</i> 这个 URL 指向包含全部笔记的资源集合。
 
-资源是通过HTTP GET请求从服务端获取的。例如，对URL <i>notes/3</i>的HTTP GET请求将返回ID为3的笔记。对<i>notes</i> URL的HTTP GET请求将返回所有笔记的列表。
+资源用 HTTP GET 请求从服务器获取。例如，向 URL <i>notes/3</i> 发送 HTTP GET 请求会返回 id 为 3 的笔记，向 <i>notes</i> URL 发送 HTTP GET 请求则返回所有笔记的列表。
 
-根据json-server所遵守的REST惯例，创建用于存储笔记的新资源是通过向<i>notes</i> URL发送HTTP POST请求来实现的。新笔记资源的数据在请求<i>体</i>中发送。
+按照 json-server 遵循的 REST 约定，要创建一个保存笔记的新资源，就向 <i>notes</i> URL 发送 HTTP POST 请求。新笔记资源的数据放在请求<i>体（body）</i>中发送。
 
-json-server要求所有数据以JSON格式发送。这实际上意味着数据必须是格式正确的字符串，而且请求必须包含<i>Content-Type</i>标头，且<i>Content-Type</i>的值为<i>application/json</i>。
+json-server 要求所有数据以 JSON 格式发送。实际上这意味着数据必须是格式正确的字符串，并且请求必须带有值为 <i>application/json</i> 的 <i>Content-Type</i> 请求头。
 
-### 向服务端发送数据
+### 向服务器发送数据
 
-让我们对负责创建新笔记的事件处理函数做如下修改：
+我们对负责创建新笔记的事件处理函数做如下修改：
 
 ```js
 const addNote = event => {
@@ -40,33 +40,33 @@ const addNote = event => {
 }
 ```
 
-我们为笔记创建一个新的对象，但省略了<i>id</i>属性，因为id最好让服务端为我们的资源生成。
+我们为笔记创建一个新对象，但省略了 <i>id</i> 属性，因为资源的 id 最好交给服务器生成。
 
-使用axios的<em>post</em>方法将对象发送到服务端。注册的事件处理函数记录了从服务端发回控制台的响应。
+用 axios 的 <em>post</em> 方法把对象发送给服务器。注册的事件处理函数把服务器返回的响应打印到控制台。
 
-当我们尝试创建一条新的笔记时，控制台中会弹出以下输出：
+尝试创建一条新笔记时，控制台会出现以下输出：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/20e.png)
+![控制台中输出的 JSON 数据](/learn/fullstackopen/img/i-2-20new.webp)
 
-新创建的笔记资源被存储在_response_对象的<i>data</i>属性值中。
+新创建的笔记资源保存在 _response_ 对象 <i>data</i> 属性的值里。
 
-在Chrome开发工具中的<i>Network</i>标签页中检查HTTP请求经常会很有用，[第0章节](https://fullstackopen.com/zh/part0/web_应用的基础设施#http-get)的开头就大量使用了这个标签页。
+很多时候在 Chrome 开发者工具的 <i>Network</i> 标签页中检查 HTTP 请求很有用，[第 0 部分](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#http-get)开头就大量用过它。
 
-我们可以使用检查器来检查POST请求中发送的标头是否是我们所期望的：
+可以用检查工具确认 POST 请求发送的请求头是否符合预期：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/21new1.png)
+![开发者工具中显示 localhost:3001/notes 的请求返回 201 created](/learn/fullstackopen/img/i-2-21new1.webp)
 
-由于我们在POST请求中发送的数据是一个JavaScript对象，axios自动知道为将<i>Content-Type</i>标头设为正确的<i>application/json</i>值。
+由于 POST 请求中发送的数据是一个 JavaScript 对象，axios 自动知道要把 <i>Content-Type</i> 请求头设为相应的值 <i>application/json</i>。
 
-<i>负载</i>标签页可以用来查看请求的数据：
+用 <i>payload</i> 标签页可以查看请求数据：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/21new2.png)
+![开发者工具的 payload 标签页显示 content 和上述 important 字段](/learn/fullstackopen/img/i-2-21new2.webp)
 
-<i>响应</i>标签页也有用，它展示了服务端响应的数据是什么：
+<i>response</i> 标签页同样有用，它显示服务器返回了什么数据：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/21new3.png)
+![开发者工具的 response 标签页内容与 payload 相同，但多了 id 字段](/learn/fullstackopen/img/i-2-21new3.webp)
 
-新笔记还没有渲染到屏幕上。这是因为我们在创建新笔记时没有更新<i>App</i>组件的状态。让我们来解决这个问题：
+新笔记还没有渲染到屏幕上。这是因为创建笔记时我们没有更新 <i>App</i> 组件的 state。我们来解决这个问题：
 
 ```js
 const addNote = event => {
@@ -87,25 +87,25 @@ const addNote = event => {
 }
 ```
 
-通过惯常的方式，将后端服务端返回的新笔记添加到我们应用状态中的笔记列表中，使用<em>setNotes</em>函数，然后重置创建笔记的表单。一个需要记住的[重要细节](https://fullstackopen.com/zh/part1/复杂状态，调试_react应用#处理数组)是，<em>concat</em>方法并不改变组件的状态本体，而是创建一个新的列表副本。
+后端服务器返回的新笔记，按照惯常做法用 <em>setNotes</em> 函数添加到应用 state 的笔记列表中，然后重置创建笔记的表单。有个[重要细节](https://fullstackopen.com/en/part1/a_more_complex_state_debugging_react_apps#handling-arrays)要记住：<em>concat</em> 方法不会修改组件原来的 state，而是创建列表的一个新副本。
 
-一旦服务端返回的数据开始影响我们Web应用的行为，我们就会立即面临一系列全新的挑战，例如，通信的异步性。这就需要新的调试策略，控制台记录和其他调试方法变得越来越重要。我们还必须对JavaScript运行时和React组件的原理有足够的理解。仅仅通过猜是不够的。
+一旦服务器返回的数据开始影响 Web 应用的行为，我们立刻就会面对一整套新的挑战，比如通信的异步性。这需要新的调试策略，控制台打印和其他调试手段变得越来越重要。我们还必须对 JavaScript 运行时和 React 组件的原理有足够的理解。光靠猜是不够的。
 
-检查后端服务端的状态是有好处的，比如通过浏览器：
+查看后端服务器的状态很有帮助，例如通过浏览器：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/22e.png)
+![后端输出的 JSON 数据](/learn/fullstackopen/img/i-2-22.webp)
 
-这让我们可以验证我们打算发送的所有数据是否真的被服务端收到。
+这样就能确认我们想发送的数据服务器确实都收到了。
 
-在课程的下一部分，我们将学习如何在后端实现我们自己的逻辑。然后我们将仔细研究像[Postman](https://www.postman.com/downloads/)这些可以帮助我们调试我们的服务端应用的工具。不过目前而言，通过浏览器检查json-server的状态就足够满足我们的需要了。
+课程下一部分将学习在后端实现我们自己的逻辑，届时会更仔细地了解 [Postman](https://www.postman.com/downloads/) 这类帮助调试服务器应用的工具。不过就目前的需要来说，在浏览器里查看 json-server 的状态就够了。
 
-我们应用当前状态的代码可以在[GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-5)上的<i>part2-5</i>分支找到。
+应用当前状态的代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-5) 的 <i>part2-5</i> 分支中。
 
-### 改变笔记的重要性
+### 修改笔记的重要性
 
-让我们为每条笔记添加一个可以用来切换笔记的重要性的按钮。
+我们给每条笔记加一个按钮，用来切换它的重要性。
 
-我们对<i>Note</i>组件做如下修改：
+对 <i>Note</i> 组件做如下修改：
 
 ```js
 const Note = ({ note, toggleImportance }) => {
@@ -114,16 +114,16 @@ const Note = ({ note, toggleImportance }) => {
 
   return (
     <li>
-      {note.content}
+      {note.content} 
       <button onClick={toggleImportance}>{label}</button>
     </li>
   )
 }
 ```
 
-我们给组件添加一个按钮，并将其事件处理函数赋值为组件的props中传递的<em>toggleImportance</em>函数。
+我们给组件加了一个按钮，并把通过 props 传入的 <em>toggleImportance</em> 函数指定为它的事件处理函数。
 
-<i>App</i>组件定义了一个初始版本的<em>toggleImportanceOf</em>事件处理函数，并将其传递给每个<i>Note</i>组件：
+<i>App</i> 组件定义了事件处理函数 <em>toggleImportanceOf</em> 的初版，并把它传给每个 <i>Note</i> 组件：
 
 ```js
 const App = () => {
@@ -148,12 +148,12 @@ const App = () => {
         <button onClick={() => setShowAll(!showAll)}>
           show {showAll ? 'important' : 'all' }
         </button>
-      </div>
+      </div>      
       <ul>
-        {notesToShow.map(note =>
+        {notesToShow.map(note => 
           <Note
             key={note.id}
-            note={note}
+            note={note} 
             toggleImportance={() => toggleImportanceOf(note.id)} // highlight-line
           />
         )}
@@ -164,31 +164,31 @@ const App = () => {
 }
 ```
 
-注意每条笔记是如何得到它自己<i>独有的</i>事件处理函数的，因为每条笔记的<i>id</i>都是独一无二的。
+注意，由于每条笔记的 <i>id</i> 是唯一的，每条笔记都得到了自己<i>独有的</i>事件处理函数。
 
-例如，如果<i>note.id</i>是3，由_toggleImportance(note.id)_返回的事件处理函数将是：
+例如，如果 <i>note.id</i> 是 3，_toggleImportance(note.id)_ 返回的事件处理函数就是：
 
 ```js
 () => { console.log('importance of 3 needs to be toggled') }
 ```
 
-在此简单提醒一下。事件处理函数所打印的字符串是以类似Java的方式使用加号连接字符串来定义的：
+这里简单提醒一下。事件处理函数打印的字符串是用类似 Java 的方式，以加号拼接字符串来定义的：
 
 ```js
 console.log('importance of ' + id + ' needs to be toggled')
 ```
 
-可以用ES6中添加的[模板字符串](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)语法来以更好的方式编写类似的字符串：
+用 ES6 新增的[模板字符串](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)语法，可以把类似的字符串写得漂亮得多：
 
 ```js
 console.log(`importance of ${id} needs to be toggled`)
 ```
 
-我们现在可以使用“${}”语法在字符串中添加要计算JavaScript表达式的部分，例如变量的值。注意，我们在模板字符串中使用的是反引号*\`*，而非用于普通JavaScript字符串的引号*'*或*"*。
+现在可以用「美元符号加花括号」的语法，在字符串中插入会对 JavaScript 表达式求值的部分，例如变量的值。注意，模板字符串使用反引号，而不是普通 JavaScript 字符串用的引号。
 
-存储在json-server后端的每条笔记可以通过两种不同方式进行修改，两种方式都是对笔记的唯一URL进行HTTP请求。我们可以用HTTP PUT请求来<i>替换</i>整条笔记，也可以用HTTP PATCH请求只改变笔记的某些属性。
+保存在 json-server 后端的单条笔记，可以通过向该笔记的唯一 URL 发送 HTTP 请求来修改，方式有两种：用 HTTP PUT 请求<i>替换</i>整条笔记，或者用 HTTP PATCH 请求只修改笔记的部分属性。
 
-事件处理函数的最终形式是这样的：
+事件处理函数的最终形式如下：
 
 ```js
 const toggleImportanceOf = id => {
@@ -202,21 +202,21 @@ const toggleImportanceOf = id => {
 }
 ```
 
-函数体中的几乎每一行代码都包含了重要的细节。第一行定义了基于笔记id的每条笔记资源的唯一URL。
+函数体几乎每一行都包含重要的细节。第一行根据 id 定义每个笔记资源的唯一 URL。
 
-数组的[find方法](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find)用来查找我们要修改的笔记，然后我们把要修改的笔记赋值给_note_变量。
+用数组的 [find 方法](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find)找到要修改的笔记，然后把它赋给变量 _note_。
 
-在这之后，我们创建一个<i>新对象</i>，它是旧笔记的精确拷贝，除了important属性的值被翻转（从true变为false或从false变为true）。
+之后，我们创建一个<i>新对象</i>，它是旧笔记的完全拷贝，只有 important 属性的值翻转了（true 变 false，或 false 变 true）。
 
-创建新对象的代码使用了[对象展开](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)语法，一开始可能看起来有点奇怪：
+用[对象展开](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)语法创建新对象的代码，乍看可能有点奇怪：
 
 ```js
 const changedNote = { ...note, important: !note.important }
 ```
 
-实际上，<em>{ ...note }</em>创建了一个复制了_note_对象所有属性的新对象。当我们在展开对象后面的大括号内添加属性时，比如<em>{ ...note, important: true }</em>，那么新对象的_important_属性值将是_true_。在我们的例子中，<em>important</em>属性是原来对象中先前important值的相反值。
+实际上，<em>{ ...note }</em> 创建一个新对象，其中复制了 _note_ 对象的所有属性。当我们在花括号内、展开对象之后添加属性时，例如 <em>{ ...note, important: true }</em>，新对象的 _important_ 属性值就是 _true_。在我们的例子里，<em>important</em> 属性取它在原对象中旧值的相反值。
 
-有几件事需要指出。为什么我们要创建一个我们要修改的笔记对象的拷贝，明明下面的代码看起来也能运行？
+有几点需要指出。下面的代码看起来也能工作，我们为什么还要给想修改的笔记对象做一份拷贝呢？
 
 ```js
 const note = notes.find(n => n.id === id)
@@ -226,13 +226,13 @@ axios.put(url, note).then(response => {
   // ...
 ```
 
-不建议这样做，因为变量<em>note</em>是对组件状态中<em>notes</em>数组中一项的引用，而我们记得我们在React中[决不能直接改变状态](https://react.dev/learn/updating-objects-in-state#why-is-mutating-state-not-recommended-in-react)。
+不推荐这样做，因为变量 <em>note</em> 是对组件 state 中 <em>notes</em> 数组某个元素的引用，而我们记得，在 React 中[绝对不能直接修改 state](https://react.dev/learn/updating-objects-in-state#why-is-mutating-state-not-recommended-in-react)。
 
-还有一点值得注意，新对象_changedNote_只是一个所谓的[浅拷贝](https://en.wikipedia.org/wiki/Object_copying#Shallow_copy)，意味着新对象中各属性的值与旧对象中各属性的值相同。如果旧对象中某属性的值也是对象，那么新对象中该属性的复制值将和旧对象中的该属性的原始值引用相同的对象。
+还值得注意的是，新对象 _changedNote_ 只是所谓的[浅拷贝](https://en.wikipedia.org/wiki/Object_copying#Shallow_copy)，即新对象的属性值和旧对象相同。如果旧对象的某些值本身是对象，那么新对象中复制来的值引用的仍是旧对象里的那些对象。
 
-然后，新的笔记会通过PUT请求发送到后端，在那里它将替换旧的对象。
+然后用 PUT 请求把新笔记发送到后端，在那里它会替换旧对象。
 
-回调函数将组件的<em>notes</em>状态设为一个新的数组，该数组包含了原先<em>notes</em>数组中的所有项，除了旧的笔记被替换为服务端返回的更新版本：
+回调函数把组件的 <em>notes</em> state 设为一个新数组，其中包含原 <em>notes</em> 数组的所有项，只是旧笔记换成了服务器返回的更新版本：
 
 ```js
 axios.put(url, changedNote).then(response => {
@@ -240,21 +240,21 @@ axios.put(url, changedNote).then(response => {
 })
 ```
 
-这是用<em>map</em>方法完成的：
+这是用 <em>map</em> 方法实现的：
 
 ```js
 notes.map(note => note.id === id ? response.data : note)
 ```
 
-map方法会通过将旧数组中的每一项映射到新数组的每一项来创建一个新数组。在我们的例子中，新数组是通过条件创建的，如果<em>note.id === id</em>为true，那么就会把服务端返回的笔记对象添加到数组中。如果条件为false，那么我们就只是简单把旧数组的项复制到新数组中。
+map 方法把旧数组的每一项映射成新数组中的一项，从而创建一个新数组。在我们的例子里，新数组按条件生成：如果 <em>note.id === id</em> 为 true，就把服务器返回的笔记对象放进数组；如果条件为 false，就直接把旧数组中的项复制到新数组。
 
-这个<em>map</em>技巧一开始可能看起来有点奇怪，但值得花些时间去琢磨它。我们将在整个课程中多次使用这种方法。
+这个 <em>map</em> 技巧乍看可能有点奇怪，但值得花些时间把它想明白。整个课程中我们会多次用到这种做法。
 
-### 把和后端的通信提取到单独的模块中
+### 把与后端的通信提取到单独的模块
 
-在添加了与后端服务端通信的代码后，<i>App</i>组件变得有些臃肿。本着[单一职责原则](https://en.wikipedia.org/wiki/Single_responsibility_principle)，我们认为将与后端服务端的通信提取到自己的[模块](https://fullstackopen.com/zh/part2/渲染集合与模块#重构模块)是明智的。
+加入与后端服务器通信的代码后，<i>App</i> 组件变得有些臃肿。本着[单一职责原则](https://en.wikipedia.org/wiki/Single_responsibility_principle)，明智的做法是把这部分通信代码提取到单独的[模块](https://fullstackopen.com/en/part2/rendering_a_collection_modules#refactoring-modules)中。
 
-让我们创建一个<i>src/services</i>目录，并向其中添加一个名为<i>notes.js</i>的文件：
+创建 <i>src/services</i> 目录，并在其中添加一个名为 <i>notes.js</i> 的文件：
 
 ```js
 import axios from 'axios'
@@ -272,16 +272,16 @@ const update = (id, newObject) => {
   return axios.put(`${baseUrl}/${id}`, newObject)
 }
 
-export default {
-  getAll: getAll,
-  create: create,
-  update: update
+export default { 
+  getAll: getAll, 
+  create: create, 
+  update: update 
 }
 ```
 
-该模块返回一个对象，该对象有三个处理笔记的函数（<i>getAll</i>、<i>create</i>和<i>update</i>）作为其属性。这些函数直接返回axios方法所返回的Promise。
+该模块返回一个对象，对象的属性是三个处理笔记的函数（<i>getAll</i>、<i>create</i> 和 <i>update</i>）。这些函数直接返回 axios 方法返回的 Promise。
 
-<i>App</i>组件使用<em>import</em>来访问模块：
+<i>App</i> 组件通过 <em>import</em> 使用这个模块：
 
 ```js
 import noteService from './services/notes' // highlight-line
@@ -289,7 +289,7 @@ import noteService from './services/notes' // highlight-line
 const App = () => {
 ```
 
-可以直接通过导入的变量_noteService_使用该模块的函数，如下所示：
+模块中的函数可以直接通过导入的变量 _noteService_ 使用，如下：
 
 ```js
 const App = () => {
@@ -341,7 +341,7 @@ const App = () => {
 export default App
 ```
 
-我们可以深入看一下我们的实现。当<i>App</i>组件调用这些函数时，它会收到一个包含HTTP请求全部响应的对象：
+实现还可以再进一步。<i>App</i> 组件调用这些函数时，拿到的是一个包含整个 HTTP 请求响应的对象：
 
 ```js
 noteService
@@ -351,9 +351,9 @@ noteService
   })
 ```
 
-<i>App</i>组件只使用响应对象的<i>response.data</i>属性。
+而 <i>App</i> 组件只用到了响应对象的 <i>response.data</i> 属性。
 
-如果只获得响应数据，而非整个HTTP响应，那么这个模块的就会明显更好用。于是使用这个模块就会像这样：
+如果模块只返回响应数据，而不是整个 HTTP 响应，用起来会舒服得多。那样使用模块的代码就是这样：
 
 ```js
 noteService
@@ -363,7 +363,7 @@ noteService
   })
 ```
 
-要实现这个需求，我们可以将模块的代码改成这样（目前的代码包含一些复制粘贴的内容，但我们现在暂且不管）：
+要做到这一点，可以把模块代码改成下面这样（现在的代码里有些复制粘贴，暂且容忍一下）：
 
 ```js
 import axios from 'axios'
@@ -384,14 +384,14 @@ const update = (id, newObject) => {
   return request.then(response => response.data)
 }
 
-export default {
-  getAll: getAll,
-  create: create,
-  update: update
+export default { 
+  getAll: getAll, 
+  create: create, 
+  update: update 
 }
 ```
 
-我们不再直接返回axios返回的Promise。而是将Promise赋值给<em>request</em>变量并调用其<em>then</em>方法：
+我们不再直接返回 axios 返回的 Promise，而是把 Promise 赋给变量 <em>request</em>，再调用它的 <em>then</em> 方法：
 
 ```js
 const getAll = () => {
@@ -400,7 +400,7 @@ const getAll = () => {
 }
 ```
 
-我们函数中的最后一行只是对下面相同代码的一个更紧凑的表达：
+函数的最后一行不过是下面这段代码的更紧凑写法：
 
 ```js
 const getAll = () => {
@@ -413,11 +413,11 @@ const getAll = () => {
 }
 ```
 
-修改后的<em>getAll</em>函数仍然返回一个Promise，因为Promise的<em>then</em>方法也[返回一个Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)。
+修改后的 <em>getAll</em> 函数仍然返回一个 Promise，因为 Promise 的 <em>then</em> 方法同样[返回一个 Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)。
 
-在定义<em>then</em>方法的参数来让<em>getAll</em>函数直接返回<i>response.data</i>之后，<em>getAll</em>已经函数满足了我们的需求。当HTTP请求成功时，Promise会返回后端响应发回的数据。
+让 <em>then</em> 方法的参数直接返回 <i>response.data</i> 之后，<em>getAll</em> 函数就按我们期望的方式工作了。HTTP 请求成功时，这个 Promise 返回后端在响应中发回的数据。
 
-我们必须更新<i>App</i>组件以配合我们对模块的更改。我们必须更改传给<em>noteService</em>对象方法的参数的回调函数，让它们直接使用返回的响应数据：
+模块改了，<i>App</i> 组件也要跟着更新。作为参数传给 <em>noteService</em> 对象各方法的回调函数需要改一改，让它们直接使用返回的响应数据：
 
 ```js
 const App = () => {
@@ -426,7 +426,7 @@ const App = () => {
   useEffect(() => {
     noteService
       .getAll()
-      // highlight-start
+      // highlight-start      
       .then(initialNotes => {
         setNotes(initialNotes)
       // highlight-end
@@ -439,7 +439,7 @@ const App = () => {
 
     noteService
       .update(id, changedNote)
-      // highlight-start
+      // highlight-start      
       .then(returnedNote => {
         setNotes(notes.map(note => note.id === id ? returnedNote : note))
       // highlight-end
@@ -455,7 +455,7 @@ const App = () => {
 
     noteService
       .create(noteObject)
-      // highlight-start
+      // highlight-start      
       .then(returnedNote => {
         setNotes(notes.concat(returnedNote))
       // highlight-end
@@ -467,15 +467,15 @@ const App = () => {
 }
 ```
 
-这一切都很复杂，试图解释它可能只会让它更难理解。互联网上有很多讨论这个话题的资料，比如[这](https://javascript.info/promise-chaining)个。
+这一切都相当复杂，硬要解释可能反而更难懂。网上有大量讨论这个话题的资料，例如[这篇](https://javascript.info/promise-chaining)。
 
-[You do not know JS](https://github.com/getify/You-Dont-Know-JS/tree/1st-ed)丛书中的《Async and performance》一书很好地[解释了这个话题](https://github.com/getify/You-Dont-Know-JS/blob/1st-ed/async%20%26%20performance/ch3.md)，但解释的篇幅很长。
+[You do not know JS](https://github.com/getify/You-Dont-Know-JS/tree/1st-ed) 丛书中的《Async and performance》一书把[这个话题讲得很好](https://github.com/getify/You-Dont-Know-JS/blob/1st-ed/async%20%26%20performance/ch3.md)，不过篇幅有很多页。
 
-Promise是现代JavaScript开发的核心，强烈建议投入一定时间来理解它们。
+Promise 是现代 JavaScript 开发的核心，强烈建议花适当的时间弄懂它。
 
-### 更清晰地定义对象字面量的语法
+### 定义对象字面量的更简洁语法
 
-定义笔记相关服务的模块目前导出了一个对象，其属性<i>getAll</i>、<i>create</i>和<i>update</i>被赋值了处理笔记的函数。
+定义笔记相关服务的模块目前导出一个对象，其属性 <i>getAll</i>、<i>create</i> 和 <i>update</i> 分别被赋为处理笔记的函数。
 
 模块的定义是：
 
@@ -498,36 +498,36 @@ const update = (id, newObject) => {
   return request.then(response => response.data)
 }
 
-export default {
-  getAll: getAll,
-  create: create,
-  update: update
+export default { 
+  getAll: getAll, 
+  create: create, 
+  update: update 
 }
 ```
 
-该模块导出了下面看起来相当奇怪的对象：
+该模块导出下面这个看起来相当奇特的对象：
 
 ```js
-{
-  getAll: getAll,
-  create: create,
-  update: update
+{ 
+  getAll: getAll, 
+  create: create, 
+  update: update 
 }
 ```
 
-对象定义中，冒号左边的标签是对象的<i>键</i>，而冒号右边的是模块中定义的<i>变量</i>。
+对象定义中，冒号左边的名称是对象的<i>键</i>，右边的则是模块内部定义的<i>变量</i>。
 
-由于键名和赋值的变量名是一样的，我们可以使用更紧凑的语法来定义对象：
+由于键名和赋给它的变量名相同，对象定义可以写成更紧凑的语法：
 
 ```js
-{
-  getAll,
-  create,
-  update
+{ 
+  getAll, 
+  create, 
+  update 
 }
 ```
 
-于是，模块的定义被简化为：
+于是模块定义简化为如下形式：
 
 ```js
 import axios from 'axios'
@@ -551,16 +551,16 @@ const update = (id, newObject) => {
 export default { getAll, create, update } // highlight-line
 ```
 
-在使用这种更简洁的符号定义对象时，我们利用了在ES6中引入到JavaScript中的[新特性](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer#Property_definitions)，它让使用变量定义对象的方式稍微更紧凑了一些。
+用这种简写定义对象，利用的是 ES6 引入 JavaScript 的一项[新特性](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer#Property_definitions)，它让用变量定义对象的写法稍微更紧凑一些。
 
-为了演示这个特性，让我们考虑这种情况，我们给变量赋了以下的值：
+为了演示这个特性，假设有下面这些赋了值的变量：
 
 ```js
 const name = 'Leevi'
 const age = 0
 ```
 
-在旧版本的JavaScript中，我们必须这样定义一个对象：
+在旧版 JavaScript 中，对象必须这样定义：
 
 ```js
 const person = {
@@ -569,19 +569,19 @@ const person = {
 }
 ```
 
-然而，由于对象中的属性字段名和变量名都是一样的，所以在ES6 JavaScript中，只需这么写就够了：
+但由于对象的属性名和变量名相同，在 ES6 的 JavaScript 中只需这样写：
 
 ```js
 const person = { name, age }
 ```
 
-两个表达式的结果都是一样的。它们都创建了一个对象，其<i>name</i>属性值为<i>Leevi</i>，<i>age</i>属性值为<i>0</i>。
+两种写法的结果完全一样，都创建了一个对象，其 <i>name</i> 属性值为 <i>Leevi</i>，<i>age</i> 属性值为 <i>0</i>。
 
-### Promise和错误
+### Promise 与错误
 
-如果我们的应用允许用户删除笔记，我们可能会出现这种情况：用户试图改变一条笔记的重要性，而这条笔记在系统中已经被删除了。
+如果应用允许用户删除笔记，就可能出现这种情况：用户试图修改某条笔记的重要性，而这条笔记已经从系统中删除了。
 
-让我们模拟这种情况，让笔记服务的<em>getAll</em>函数返回一条“硬编码”的笔记，而这条笔记实际上并不存在于后端服务端上。
+我们来模拟这种情况：让笔记服务的 <em>getAll</em> 函数返回一条「硬编码」的笔记，它在后端服务器上并不存在：
 
 ```js
 const getAll = () => {
@@ -595,19 +595,19 @@ const getAll = () => {
 }
 ```
 
-当我们试图改变这条硬编码笔记的重要性时，我们在控制台中看到了以下错误信息。该错误说后端服务端对我们的HTTP PUT请求的响应是状态代码404 <i>not found</i>。
+试图修改这条硬编码笔记的重要性时，控制台会出现下面的错误信息。错误说明后端服务器对我们的 HTTP PUT 请求返回了状态码 404 <i>not found</i>。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/23e.png)
+![开发者工具中的 404 not found 错误](/learn/fullstackopen/img/i-2-23e.webp)
 
-应用应当能优雅地处理这些类型的错误情况。用户无法得知发生了错误，除非他们碰巧打开了他们的控制台。在应用中可以看到错误的唯一方法是，点击按钮没有影响笔记的重要性。
+应用应当能妥善处理这类错误情况。除非用户恰好开着控制台，否则他们无从知道出了错。在应用里，唯一能看出出错的迹象是点击按钮后笔记的重要性没有变化。
 
-我们[之前](https://fullstackopen.com/zh/part2/获取服务端的数据#axios和-promise)提到，一个Promise可能有三种不同的状态。当一个axios HTTP请求失败时，相关的Promise<i>被拒绝</i>。我们目前的代码没有以任何方式处理被拒绝的情况。
+[之前](https://fullstackopen.com/en/part2/getting_data_from_server#axios-and-promises)提到过，Promise 有三种不同的状态。axios 的 HTTP 请求失败时，相应的 Promise 就<i>被拒绝</i>。我们当前的代码完全没有处理这种拒绝。
 
-Promise被拒绝的情况是由为<em>then</em>方法提供的第二个回调函数来[处理](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)的，第二个回调函数在Promise被拒绝的情况下被调用。
+要[处理](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) Promise 被拒绝的情况，可以给 <em>then</em> 方法提供第二个回调函数，它会在 Promise 被拒绝时调用。
 
-为被拒绝的Promise添加处理函数的更常见的方式是使用[catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)方法。
+给被拒绝的 Promise 添加处理函数，更常见的方式是使用 [catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch) 方法。
 
-在实践中，被拒绝的Promise的错误处理函数是像这样定义的：
+实际编写时，被拒绝 Promise 的错误处理函数这样定义：
 
 ```js
 axios
@@ -620,11 +620,11 @@ axios
   })
 ```
 
-如果请求失败，<em>catch</em>方法注册的事件处理函数就会被调用。
+如果请求失败，用 <em>catch</em> 方法注册的事件处理函数就会被调用。
 
-<em>catch</em>方法经常用于放在Promise链中的更深处。
+<em>catch</em> 方法常常放在 Promise 链的更靠后位置使用。
 
-当将多个_.then_方法链接在一起时，我们实际上是在创建一个[Promise链](https://javascript.info/promise-chaining)：
+把多个 _.then_ 方法串联起来时，实际上就创建了一条 [Promise 链](https://javascript.info/promise-chaining)：
 
 ```js
 axios
@@ -635,7 +635,7 @@ axios
   })
 ```
 
-<em>catch</em>方法可以用来在Promise链的最后定义一个处理函数，一旦Promise链中的任何一个Promise抛出错误，整个Promise<i>被拒绝</i>时，就会调用_catch_方法。
+可以用 <em>catch</em> 方法在 Promise 链末尾定义一个处理函数，一旦链上任何一个 Promise 抛出错误、Promise 变为<i>已拒绝</i>，它就会被调用。
 
 ```js
 axios
@@ -649,7 +649,7 @@ axios
   })
 ```
 
-让我们利用这个功能。我们将把我们应用的错误处理函数放在<i>App</i>组件中：
+我们来利用这个特性，把应用的错误处理函数放在 <i>App</i> 组件中：
 
 ```js
 const toggleImportanceOf = id => {
@@ -671,67 +671,61 @@ const toggleImportanceOf = id => {
 }
 ```
 
-错误信息会通过久经考验的[alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert)对话框弹窗显示给用户，并且删除的笔记会从状态中筛除。
+错误信息用老朋友 [alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert) 弹窗显示给用户，已删除的笔记则从 state 中过滤掉。
 
-从应用的状态中删除一条已经删除的笔记是通过数组的[filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)方法完成的，它返回一个新数组，该数组只包括列表中，作为参数传递的函数返回true的项：
+从应用 state 中移除已删除的笔记，用数组的 [filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) 方法完成。它返回一个新数组，只包含原列表中使传入函数返回 true 的项：
 
 ```js
 notes.filter(n => n.id !== id)
 ```
 
-在更严肃的React应用中，使用alert很可能不是一个好主意。我们很快就会学到一种向用户显示消息和通知的更高级的方法。然而在有些情况下，像<em>alert</em>这样简单的、经过实践检验的方法可以作为一个起点。在时间和精力允许的情况下，总是可以在以后添加更高级的方法。
+在比较正式的 React 应用里，用 alert 大概不是个好主意。我们很快会学到一种更高级的向用户显示消息和通知的方法。不过在某些情况下，像 <em>alert</em> 这样简单、久经考验的方法可以作为起点。只要有时间和精力，以后随时可以换成更高级的方法。
 
-我们应用当前状态的代码可以在[GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-6)的<i>part2-6</i>分支中找到。
+应用当前状态的代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-6) 的 <i>part2-6</i> 分支中。
 
 ### 全栈开发者誓言
 
-又到了练习的时间了。我们应用的复杂性正在增加，因为除了处理前端的React组件之外，我们还有一个后端来持久保存应用的数据。
+又到了做练习的时候。应用的复杂度在增加，因为除了照顾前端的 React 组件，我们现在还有一个持久保存应用数据的后端。
 
-为了应对日益增加的复杂性，我们应该将Web开发者誓言扩展为<i>全栈开发者誓言</i>，提醒我们确保前后端之间的通信如预期进行。
+为了应对日益增加的复杂度，应当把 Web 开发者誓言扩展为<i>全栈开发者誓言</i>，它提醒我们确认前后端之间的通信如预期发生。
 
 下面是更新后的誓言：
 
-全栈开发<i>非常难</i>，所以我要尽一切可能方法让它变得更容易
+全栈开发<i>极其困难</i>，所以我会用一切可能的办法让它变得容易
 
-- 我会始终打开浏览器开发者控制台
-
-- <i>我会用浏览器开发工具的网络标签页确保前后端的通信如我所预期</i>
-
-- <i>我会时刻关注服务端的状态，确保前端发送的数据如我所预期地保存在服务端</i>
-
+- 我会一直开着浏览器的开发者控制台
+- <i>我会用浏览器开发者工具的网络标签页，确认前端和后端按我预期的方式通信</i>
+- <i>我会时刻留意服务器的状态，确认前端发过去的数据按我预期的方式保存在那里</i>
 - 我会小步前进
-
-- 我会写大量_console.log_语句来确保我理解代码的行为，并借助其定位问题
-
-- 如果我的代码无法运行，我不会写更多的代码。相反，我会开始删除代码，直到它起作用，或者直接回到一切正常的状态
-
-- 当我在课程的Discord频道或其他地方寻求帮助时，我会正确地表述我的问题，参见[这里](https://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord)了解如何提问
+- 我会写大量 _console.log_ 语句，确保自己理解代码的行为，并帮助定位问题
+- 如果代码不工作，我不会继续写更多代码，而是开始删代码直到它能工作，或者直接退回到一切还正常的状态
+- 在课程 Discord 频道或其他地方求助时，我会把问题表述清楚，提问方法见[这里](https://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord)
 
 <div class="tasks">
 
-<h3>练习2.12.~2.15</h3>
+<h3>练习 2.12.-2.15.</h3>
 
-<h4>2.12：电话簿 第7步</h4>
+<h4>2.12: 电话簿，第 7 步</h4>
 
-让我们回到我们的电话簿应用。
+回到电话簿应用。
 
-目前，添加到电话簿的号码没有被保存到后端服务端。修复这一状况。
+目前添加到电话簿的号码没有保存到后端服务器上。请解决这个问题。
 
-<h4>2.13：电话簿 第8步</h4>
+<h4>2.13: 电话簿，第 8 步</h4>
 
-按照本章节教材前面的例子，将处理与后端通信的代码提取到它自己的模块中。
+参照本部分教材前面展示的例子，把处理后端通信的代码提取到单独的模块中。
 
-<h4>2.14：电话簿 第9步</h4>
+<h4>2.14: 电话簿，第 9 步</h4>
 
-让用户有可以从电话簿中删除记录。删除可以通过电话簿列表中每个人专用的按钮来完成。你可以用[window.confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm)方法来确认用户的操作：
+让用户可以从电话簿中删除条目。可以为电话簿列表中的每个人提供一个专门的删除按钮。可以用 [window.confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) 方法让用户确认操作：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/24e.png)
+![练习 2.17 中 window confirm 功能的截图](/learn/fullstackopen/img/i-2-24e.webp)
 
-要删除后端中某个人的相关资源，可以通过对资源的URL发送HTTP DELETE请求。例如，如果我们要删除一个<i>id</i>为2的人，我们就必须向URL <i>localhost:3001/persons/2</i>发送HTTP DELETE请求。HTTP DELETE请求不发送任何数据。
+后端中某个人对应的资源，可以通过向该资源的 URL 发送 HTTP DELETE 请求来删除。比如要删除 <i>id</i> 为 2 的人，就要向 URL <i>localhost:3001/persons/2</i> 发送 HTTP DELETE 请求。该请求不携带任何数据。
 
-你依然可以用[axios](https://github.com/axios/axios)库发送HTTP DELETE请求，和我们发送其他所有请求的方式一样。
+用 [axios](https://github.com/axios/axios) 库发送 HTTP DELETE 请求，方式和发送其他请求一样。
 
-**注意：**你不能将<em>delete</em>作为变量名，因为它是JavaScript中的一个保留词。例如，不可以这么写：
+**注意：**不能把 <em>delete</em> 用作变量名，因为它是 JavaScript 的保留字。例如下面的写法是不行的：
 
 ```js
 // use some other name for variable!
@@ -740,14 +734,14 @@ const delete = (id) => {
 }
 ```
 
-<h4>2.15*：电话簿 第10步</h4>
+<h4>2.15*: 电话簿，第 10 步</h4>
 
-<i>为什么这道练习有个星号？[这里](https://fullstackopen.com/zh/part0/基础知识#taking-the-course)有解释。</i>
+<i>练习为什么带星号？解释见[这里](https://fullstackopen.com/en/part0/general_info#taking-the-course)。</i>
 
-改变功能，如果向一个已经存在的用户添加号码，新的号码将替换旧的号码。建议使用HTTP PUT方法来更新电话号码。
+修改功能：如果给一个已经存在的用户添加号码，新号码将替换旧号码。建议用 HTTP PUT 方法更新电话号码。
 
-如果这个人的信息已经在电话簿中，应用可以让用户确认这个操作：
+如果此人的信息已经在电话簿中，应用可以请用户确认操作：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/teht/16e.png)
+![练习 2.18 的确认弹窗截图](/learn/fullstackopen/img/i-teht-16e.webp)
 
 </div>

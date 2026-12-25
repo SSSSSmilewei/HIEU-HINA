@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-join",
+  "type": "choice",
+  "origin": "review",
+  "title": "等待线程",
+  "prompt": "主线程结束时，还没执行完的新线程会怎样？",
+  "options": [
+   "随进程一起结束",
+   "主线程会自动等它完成",
+   "转到后台继续运行"
+  ],
+  "answer": 0,
+  "explain": "要等待它，需要调用 `spawn` 返回的 `JoinHandle` 的 `join`。"
+ },
+ {
+  "id": "q-move-thread",
+  "type": "choice",
+  "origin": "review",
+  "title": "跨线程借用",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nuse std::thread;\n\nfn main() {\n    let v = vec![1, 2, 3];\n    let h = thread::spawn(|| println!(\"{v:?}\"));\n    h.join().unwrap();\n}\n```",
+  "options": [
+   "不能：闭包借用的 `v` 可能比线程先失效",
+   "能，输出这个 vector",
+   "能编译运行，但每次输出的内容并不确定"
+  ],
+  "answer": 0,
+  "explain": "在闭包前加 `move`，把 `v` 的所有权交给新线程。"
+ }
+]

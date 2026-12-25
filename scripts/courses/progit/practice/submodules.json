@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-clone-sub",
+  "type": "choice",
+  "origin": "review",
+  "title": "子模块是空的",
+  "prompt": "克隆带子模块的项目后，子模块目录是空的。应该运行什么？",
+  "options": [
+   "`git pull --all --recurse-submodules=no`",
+   "`git submodule update --init --recursive`",
+   "`git checkout -- .`"
+  ],
+  "answer": 1,
+  "explain": "普通克隆只记录子模块位置；也可以克隆时直接加 `--recurse-submodules`。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-sub-record",
+  "type": "choice",
+  "origin": "review",
+  "title": "记录了什么",
+  "prompt": "主项目对子模块记录的是什么？",
+  "options": [
+   "子模块最新分支的名字",
+   "子模块全部文件的副本",
+   "子模块仓库里某个确定的提交"
+  ],
+  "answer": 2,
+  "explain": "所以子模块更新后，主项目要提交一次新的指向。",
+  "keepOrder": true
+ }
+]

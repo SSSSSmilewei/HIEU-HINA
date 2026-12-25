@@ -44,9 +44,12 @@ async function readRequest(c: Ctx): Promise<JudgeRequest> {
 
 /** 限流：who 在最近一分钟里调用了多少次 */
 export async function limit(db: D1Database, who: string, max: number, now: number) {
-  const row = await db.prepare("SELECT COUNT(*) AS n FROM oj_hits WHERE who = ? AND at > ?").bind(who, now - MINUTE_MS).first<{ n: number }>();
-  if ((row?.n ?? 0) >= max) throw new HttpError(429, "太频繁了，请稍等一会儿再试");
-  await db.batch([db.prepare("INSERT INTO oj_hits (who, at) VALUES (?, ?)").bind(who, now), db.prepare("DELETE FROM oj_hits WHERE at < ?").bind(now - MINUTE_MS)]);
+  // 数和插在同一条语句里，同时来几个请求也不会超
+  const [ins] = await db.batch([
+    db.prepare("INSERT INTO oj_hits (who, at) SELECT ?, ? WHERE (SELECT COUNT(*) FROM oj_hits WHERE who = ? AND at > ?) < ?").bind(who, now, who, now - MINUTE_MS, max),
+    db.prepare("DELETE FROM oj_hits WHERE at < ?").bind(now - MINUTE_MS),
+  ]);
+  if (!ins!.meta.changes) throw new HttpError(429, "太频繁了，请稍等一会儿再试");
 }
 
 /** 转给判题服务。判题服务没配或连不上时回 503，判题服务说题目不存在时回 404。 */

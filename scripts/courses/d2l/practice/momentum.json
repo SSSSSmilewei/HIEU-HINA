@@ -1,0 +1,53 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "动量两步",
+  "prompt": "$v\\leftarrow\\beta v+g$，$\\beta=0.5$，初始 $v=0$，两步梯度都是 4。第二步后 $v$ 是多少？",
+  "answer": [
+   "6",
+   "6.0"
+  ],
+  "explain": "第一步 4，第二步 $0.5\\times4+4=6$。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "有效窗口",
+  "prompt": "$\\beta=0.9$ 时，$1/(1-\\beta)$ 表示大约对多少步梯度做加权？",
+  "answer": [
+   "10"
+  ],
+  "explain": "指数衰减权重之和为 $1/(1-\\beta)$。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "动量法更新",
+  "prompt": "最小化 $f(x)=\\frac{a}{2}x^2$（梯度是 $ax$）。按 $v\\leftarrow\\beta v+g$、$x\\leftarrow x-\\eta v$ 迭代 `T` 步，$v$ 初始为 0。\n\n一行：`a x eta beta T`（`T` 是整数）。输出最终的 `x`，保留 4 位小数。\n\n样例输入：`1 10 0.1 0.5 2`，输出：`7.6000`",
+  "starter": "a, x, eta, beta, T = input().split()\na, x, eta, beta, T = float(a), float(x), float(eta), float(beta), int(T)\n# 迭代 T 步\nprint(f\"{x:.4f}\")\n",
+  "hint": "每步先用当前 x 算梯度，再更新 v，最后更新 x。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 10 0.1 0.5 2\n",
+    "stdout": "7.6000\n"
+   },
+   {
+    "name": "零步",
+    "stdin": "2 3 0.1 0.9 0\n",
+    "stdout": "3.0000\n"
+   },
+   {
+    "name": "无动量",
+    "stdin": "2 5 0.1 0 2\n",
+    "stdout": "3.2000\n"
+   }
+  ],
+  "explain": "梯度用更新前的 x 计算，速度累积历史梯度。beta 为 0 时退化成普通梯度下降。"
+ }
+]

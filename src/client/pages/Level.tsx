@@ -205,7 +205,7 @@ function Unlock({ slug, ch, lv, onAllCorrect }: { slug: string; ch: Chapter; lv:
           {loading ? "正在准备 Python 运行环境（第一次约需半分钟）" : "开始"}
         </button>
       ) : items.length === 0 ? (
-        <p className="small">这一关的测试没有需要解锁的内容，直接写代码吧。</p>
+        <p className="small">这一关的测试没有需要解锁的内容，可以直接写代码。</p>
       ) : (
         <>
           {items.map((it, i) =>

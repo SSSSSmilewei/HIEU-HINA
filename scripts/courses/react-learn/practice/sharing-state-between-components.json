@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-lift",
+  "type": "choice",
+  "origin": "review",
+  "title": "状态提升",
+  "prompt": "两个面板要求「同一时间只展开一个」。应该怎么做？",
+  "options": [
+   "把当前展开的序号放在共同父组件，子组件通过 props 接收",
+   "每个面板保留自己的 `isActive`，点击时再去直接修改另一个面板里的变量",
+   "让两个面板读取同一个普通全局变量",
+   "把两个面板写成同一个组件函数就会自动同步"
+  ],
+  "answer": 0,
+  "explain": "状态提升：唯一数据源放在父组件，再传 `isActive` 和 `onShow` 给子组件。"
+ },
+ {
+  "id": "q-controlled",
+  "type": "choice",
+  "origin": "official",
+  "title": "受控组件",
+  "prompt": "一个输入框组件的值完全由父组件通过 props 决定，这种组件通常称为什么？",
+  "options": [
+   "受控组件",
+   "非受控组件",
+   "纯 DOM 组件",
+   "高阶组件"
+  ],
+  "answer": 0,
+  "explain": "重要信息由 props 驱动的是受控组件；自己用局部 state 决定的是非受控组件。"
+ }
+]

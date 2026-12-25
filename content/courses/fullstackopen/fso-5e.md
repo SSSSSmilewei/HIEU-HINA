@@ -1,1167 +1,1091 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-[Cypress](https://www.cypress.io/) 在过去几年一直是最受欢迎的 E2E 测试库，但 Playwright 正在迅速获得市场份额。本课程多年来一直使用 Cypress。现在 Playwright 成为了一个新的补充。你可以选择用 Cypress 或 Playwright 完成课程的 E2E 测试部分。这两个库的运行原理非常相似，所以你的选择并不重要。然而，目前 Playwright 是课程首选的 E2E 测试库。
+我们应用的用户界面目前相当简陋：
 
-如果你选择 Cypress，请继续。如果你最终使用 Playwright，请点[这里](https://fullstackopen.com/en/part5/end_to_end_testing_playwright)。
+![](/learn/fullstackopen/img/i-5-u1.webp)
 
-### Cypress
+我们想改变这一点。先从应用的导航结构开始。
 
-E2E库[Cypress](https://www.cypress.io/)在去年开始流行。Cypress特别容易使用，与Selenium等相比，它需要的麻烦和头绪要少得多。
+Web 应用常见的做法是提供一个导航栏，让用户在应用内的不同视图之间切换。我们的笔记应用可以有一个主页：
 
-它的操作原理与大多数E2E测试库完全不同，因为Cypress测试完全在浏览器中运行。
+![](/learn/fullstackopen/img/i-5-u6.webp)
 
-其他库在一个Node进程中运行测试，该进程通过API与浏览器相连。
+一个单独查看笔记的页面：
 
-让我们为我们的笔记应用做一些端到端的测试。
+![](/learn/fullstackopen/img/i-5-u7.webp)
 
-我们首先将Cypress安装到<i>前端</i>作为开发依赖项
+以及一个创建笔记的页面：
 
-```js
-npm install --save-dev cypress
-```
+![](/learn/fullstackopen/img/i-5-u8.webp)
 
-并添加一个npm-script来运行它。
+[在老式 Web 应用中](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#traditional-web-applications)，在应用显示的页面之间切换，需要浏览器向服务器发送新的 HTTP GET 请求，再渲染服务器返回的、与新视图对应的 HTML 代码。
 
-```js
-{
-  // ...
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "server": "json-server -p3001 db.json",
-    "cypress:open": "cypress open"  // highlight-line
-  },
-  // ...
-}
-```
+而在单页应用中，你实际上一直处在同一个页面上，是浏览器中执行的 JavaScript 代码制造出了不同「页面」的错觉。如果切换视图时发出 HTTP 请求，也只是为了获取显示新视图可能需要的 JSON 格式数据。
 
-与前端的单元测试不同，Cypress的测试可以在前端或后端仓库中，甚至可以在它们自己的独立仓库中。
-
-测试需要被测系统正在运行。与我们的后端集成测试不同，Cypress测试在运行时<i>不会启动</i>系统。
-
-让我们给<i>后端</i>添加一个npm-script，在测试模式下启动它，或者让<i>NODE\_ENV</i>成为<i>测试</i>。
+带导航栏和多个视图的应用用 React 很容易实现，例如让应用的状态 <i>page</i> 记住用户在哪个页面，并据此渲染正确的视图：
 
 ```js
-{
-  // ...
-  "scripts": {
-    "start": "cross-env NODE_ENV=production node index.js",
-    "dev": "cross-env NODE_ENV=development nodemon index.js",
-    "build:ui": "rm -rf build && cd ../../../2/luento/notes && npm run build && cp -r build ../../../3/luento/notes-backend",
-    "deploy": "git push heroku master",
-    "deploy:full": "npm run build:ui && git add . && git commit -m uibuild && git push && npm run deploy",
-    "logs:prod": "heroku logs --tail",
-    "lint": "eslint .",
-    "test": "cross-env NODE_ENV=test jest --verbose --runInBand",
-    "start:test": "cross-env NODE_ENV=test node index.js" // highlight-line
-  },
-  // ...
-}
-```
+const App = () => {
+  const [page, setPage] = useState('home')
 
-NB!为了让Cypress与WSL2一起工作，可能需要先做一些额外的配置。这两个[链接](https://docs.cypress.io/guides/getting-started/installing-cypress#Windows-Subsystem-for-Linux)是[开始](https://nickymeuleman.netlify.app/blog/gui-on-wsl2-cypress)的好地方。
+ const  toPage = (page) => (event) => {
+    event.preventDefault()
+    setPage(page)
+  }
 
-NB!对于使用m1 CPU而不是intel CPU的macbook，cypress不能工作，因为它还不支持m1。要解决这个问题，安装Rosetta 2然后配置你的终端是必须的。关于一步一步的说明，请按照[这里](https://www.cypress.io/blog/2021/01/20/running-cypress-on-the-apple-m1-silicon-arm-architecture-using-rosetta-2/)。
+  const content = () => {
+    if (page === 'home') {
+      return <Home />
+    } else if (page === 'notes') {
+      return <Notes />
+    } else if (page === 'users') {
+      return <Users />
+    }
+  }
 
-当后端和前端都在运行时，我们可以用以下命令启动Cypress
-
-```js
-npm run cypress:open
-```
-
-当我们第一次运行Cypress时，它会创建一个<i>cypress</i>目录。它包含一个<i>integration</i>子目录，我们将在那里放置我们的测试。Cypress在两个子目录中为我们创建了一堆测试示例：<i>integration/1-getting-started</i>和<i>integration/2-advanced-examples</i>目录。我们可以删除这两个目录，在文件<i>note_app.spec.js</i>中做我们自己的测试。
-
-```js
-describe('Note app', function() {
-  it('front page can be opened', function() {
-    cy.visit('http://localhost:3000')
-    cy.contains('Notes')
-    cy.contains('Note app, Department of Computer Science, University of Helsinki 2022')
-  })
-})
-```
-
-我们从打开的窗口开始进行测试。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/40x.png)
-
-**注意**：删除示例测试后，你可能需要重新启动Cypress。
-
-运行测试会打开你的浏览器，并显示应用在运行测试时的表现。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/32x.png)
-
-测试的结构应该看起来很熟悉。他们使用<i>describe</i>块来分组不同的测试用例，像Jest那样。测试用例已经用<i>it</i>方法进行了定义。
-
-Cypress从它在引擎盖下使用的[Mocha](https://mochajs.org/)测试库中借用了这些部分。
-
-[cy.visit](https://docs.cypress.io/api/commands/visit.html)和[cy.contains](https://docs.cypress.io/api/commands/contains.html)是Cypress的命令，它们的目的非常明显。
-
-[cy.visit](https://docs.cypress.io/api/commands/visit.html)在测试所使用的浏览器中打开作为参数给它的网页地址。[cy.contains](https://docs.cypress.io/api/commands/contains.html)搜索它从网页上收到的作为参数的字符串。
-
-我们可以用一个箭头函数来声明这个测试
-
-```js
-describe('Note app', () => { // highlight-line
-  it('front page can be opened', () => { // highlight-line
-    cy.visit('http://localhost:3000')
-    cy.contains('Notes')
-    cy.contains('Note app, Department of Computer Science, University of Helsinki 2022')
-  })
-})
-```
-
-然而，Mocha[建议](https://mochajs.org/#arrow-functions)不要使用箭头函数，因为它们在某些情况下可能导致一些问题。
-
-如果<i>cy.contains</i>没有找到它要搜索的文本，测试就不会通过。  因此，如果我们像这样扩展我们的测试
-
-```js
-describe('Note app', function() {
-  it('front page can be opened',  function() {
-    cy.visit('http://localhost:3000')
-    cy.contains('Notes')
-    cy.contains('Note app, Department of Computer Science, University of Helsinki 2022')
-  })
-
-// highlight-start
-  it('front page contains random text', function() {
-    cy.visit('http://localhost:3000')
-    cy.contains('wtf is this app?')
-  })
-// highlight-end
-})
-```
-
-测试失败
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/33x.png)
-
-让我们从测试中删除失败的代码。
-
-### Writing to a form
-
-让我们扩展我们的测试，使测试尝试登录到我们的应用。
-
-我们假设我们的后端包含一个用户名<i>mluukkai</i>和密码<i>salainen</i>的用户。
-
-测试从打开登录表单开始。
-
-```js
-describe('Note app',  function() {
-  // ...
-
-  it('login form can be opened', function() {
-    cy.visit('http://localhost:3000')
-    cy.contains('login').click()
-  })
-})
-```
-
-测试首先通过文本搜索登录按钮，并通过命令[cy.click](https://docs.cypress.io/api/commands/click.html#Syntax)点击按钮。
-
-我们的两个测试都是以同样的方式开始的，打开<i>http://localhost:3000</i>页面，所以我们应该
-
-将共享部分分离成一个<i>beforeEach</i>块，在每个测试前运行。
-
-```js
-describe('Note app', function() {
-  // highlight-start
-  beforeEach(function() {
-    cy.visit('http://localhost:3000')
-  })
-  // highlight-end
-
-  it('front page can be opened', function() {
-    cy.contains('Notes')
-    cy.contains('Note app, Department of Computer Science, University of Helsinki 2022')
-  })
-
-  it('login form can be opened', function() {
-    cy.contains('login').click()
-  })
-})
-```
-
-登录字段包含两个<i>输入</i>字段，测试应该把它们写进。
-
-[cy.get](https://docs.cypress.io/api/commands/get.html#Syntax)命令允许通过CSS选择器搜索元素。
-
-我们可以访问页面上的第一个和最后一个输入字段，并通过[cy.type](https://docs.cypress.io/api/commands/type.html#Syntax)命令写入它们，就像这样。
-
-```js
-it('user can login', function () {
-  cy.contains('login').click()
-  cy.get('input:first').type('mluukkai')
-  cy.get('input:last').type('salainen')
-})
-```
-
-这个测试是有效的。问题是，如果我们以后添加更多的输入字段，测试就会中断，因为它期望它需要的字段是页面上的第一个和最后一个。
-
-最好是给我们的输入以唯一的<i>ids</i>，并使用这些来找到它们。
-
-我们像这样改变我们的登录表格。
-
-```js
-const LoginForm = ({ ... }) => {
   return (
     <div>
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          username
-          <input
-            id='username'  // highlight-line
-            value={username}
-            onChange={handleUsernameChange}
-          />
-        </div>
-        <div>
-          password
-          <input
-            id='password' // highlight-line
-            type="password"
-            value={password}
-            onChange={handlePasswordChange}
-          />
-        </div>
-        <button id="login-button" type="submit"> // highlight-line
-          login
+      <div>
+        <a href="" onClick={toPage('home')} >
+          home
+        </a>
+        <a href="" onClick={toPage('notes')}>
+          notes
+        </a>
+        <a href="" onClick={toPage('users')} >
+          users
+        </a>
+      </div>
+
+      {content()}
+    </div>
+  )
+}
+```
+
+不过这种方法并不理想：即使处在不同的视图上，网站的 URL 仍然不变。而每个视图本应有自己的 URL，这样用户才能收藏页面之类。另外，如果页面没有各自的地址，浏览器的后退按钮就不符合直觉：点后退不会回到应用中之前查看的视图，而是跳到完全别的地方。
+
+### React Router
+
+幸运的是，[React Router](https://reactrouter.com/) 库为 React 应用的导航管理提供了出色的解决方案。
+
+安装 React Router：
+
+```bash
+npm install react-router-dom
+```
+
+创建一个新组件，作为应用的主页面
+
+```js
+const Home = () => {
+  return (
+    <div>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </div>
+  )
+}
+
+export default Home
+```
+
+把应用原来的主视图（在组件 <i>App</i> 中）提取成单独的组件，但把笔记状态的处理移到组件外面：
+
+```js
+// list of notes passed as a parameter
+const NoteList = ({ notes }) => { // highlight-line
+  // content mostly the same as in the App component
+  // reference to NoteForm is removed
+}
+```
+
+<i>App</i> 组件现在改成这样
+
+```js
+import { useState, useEffect } from 'react'
+import noteService from './services/notes'
+
+import {
+  BrowserRouter as Router,
+  Routes, Route, Link
+} from 'react-router-dom'
+import NoteList from './components/NoteList'
+import Home from './components/Home'
+import Footer from './components/Footer'
+import NoteForm from './components/NoteForm'
+
+const App = () => {
+  const [notes, setNotes] = useState([])
+
+  useEffect(() => {
+    noteService.getAll().then(initialNotes => {
+      setNotes(initialNotes)
+    })
+  }, [])
+
+  const addNote = noteObject => {
+    noteService.create(noteObject).then(returnedNote => {
+      setNotes(notes.concat(returnedNote))
+    })
+  }
+
+  const padding = {
+    padding: 5
+  }
+
+  return (
+    // highlight-start
+    <Router>
+      <div>
+        <Link style={padding} to="/">home</Link>
+        <Link style={padding} to="/notes">notes</Link>
+        <Link style={padding} to="/create">new note</Link>
+      </div>
+        // highlight-end  
+
+    // highlight-start
+      <Routes>
+        <Route path="/notes" element={
+          <NoteList notes={notes} />
+        } />
+        <Route path="/create" element={
+          <NoteForm createNote={addNote}/>
+        } />
+        <Route path="/" element={<Home />} />
+      </Routes>
+
+      <Footer />
+    </Router>
+    // highlight-end
+  )
+}
+
+export default App
+```
+
+把组件作为 [Router](https://reactrouter.com/api/declarative-routers/Router) 组件的子元素放置，即放在 <i>Router</i> 标签内部，就启用了路由，也就是根据浏览器的 <i>URL</i> 条件渲染组件。
+
+首先，用 [Link](https://reactrouter.com/api/components/Link) 组件定义应用的导航栏。<i>to</i> 属性指定点击链接时浏览器的 URL 如何变化：
+
+```js
+<div>
+  <Link style={padding} to="/">home</Link>
+  <Link style={padding} to="/notes">notes</Link>
+  <Link style={padding} to="/create">new note</Link>
+</div>
+```
+
+接着，用 [Routes](https://reactrouter.com/api/components/Routes) 组件定义应用的路由。在组件内部，用 [Route](https://reactrouter.com/api/components/Route) 定义一组规则以及对应要渲染的组件：
+
+```js
+<Routes>
+  <Route path="/notes" element={
+    <NoteList notes={notes} />
+  } />
+  <Route path="/create" element={
+    <NoteForm createNote={addNote}/>
+  } />
+  <Route path="/" element={<Home />} />
+</Routes>
+```
+
+如果处在应用的根 URL，就渲染组件 <i>Home</i>：
+
+![](/learn/fullstackopen/img/i-5-u2.webp)
+
+点击导航栏中的「notes」时，浏览器地址栏中的地址变为 <i>notes</i>，并渲染组件 <i>NoteList</i>：
+
+![](/learn/fullstackopen/img/i-5-u3.webp)
+
+同样，点击「new note」时，URL 变为 <i>create</i>，渲染 <i>NoteForm</i> 组件。
+
+在普通网页上，改变浏览器地址栏中的地址会导致页面重新加载。使用 React Router 时则不会，路由完全由前端的 JavaScript 处理。
+
+我们使用的 Router 组件是 [BrowserRouter](https://reactrouter.com/en/main/router-components/browser-router)：
+
+```js
+import {
+  BrowserRouter as Router, // highlight-line
+  Routes, Route, Link
+} from 'react-router-dom'
+```
+
+根据[文档](https://reactrouter.com/en/main/router-components/browser-router)
+
+> <i>BrowserRouter</i> 是一个 <i>Router</i>，它使用 HTML5 history API（pushState、replaceState 和 popstate 事件）让你的 UI 与 URL 保持同步。
+
+<i>BrowserRouter</i> 使用 [HTML5 History API](https://css-tricks.com/using-the-html5-history-api/)，使浏览器地址栏中的 URL 可以用于 React 应用内部的「路由」。也就是说，即使地址栏中的 URL 变了，页面内容也只由 JavaScript 操控，浏览器不会从服务器加载新内容。不过浏览器的后退、前进和收藏功能的行为符合直觉，和传统网站一样。
+
+应用当前的完整代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-10) 的 <i>part5-10</i> 分支中。
+
+### 参数化路由
+
+我们把单条笔记的详情移到它自己的视图中，点击笔记名称即可进入：
+
+![](/learn/fullstackopen/img/i-5-u4.webp)
+
+名称可点击的功能在 <i>NoteList</i> 组件中这样实现：
+
+```js
+import { Link } from 'react-router-dom' // highlight-line
+
+const NoteList = ({ notes }) => {
+  // ...
+
+  return (
+    <div>
+      <h1>Notes</h1>
+      <Notification message={errorMessage} />
+
+      {!user && loginForm()}
+
+      <div>
+        <button onClick={() => setShowAll(!showAll)}>
+          show {showAll ? 'important' : 'all'}
         </button>
+      </div>
+      <ul>
+        {notesToShow.map(note => (
+          <li key={note.id}>
+            <Link to={`/notes/${note.id}`}>{note.content}</Link> // highlight-line
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default NoteList
+```
+
+这里又用到了 [Link](https://reactrouter.com/api/components/Link)。例如，点击 <i>id</i> 为 12345 的笔记名称，浏览器的 URL 会更新为 <i>notes/12345</i>。
+
+参数化 URL 在 <i>App</i> 组件的路由中这样定义：
+
+```js
+<Router>
+  // ...
+
+  <Routes>
+    // highlight-start
+    <Route path="/notes/:id" element={
+      <Note notes={notes} toggleImportanceOf={toggleImportanceOf} />
+     } />
+    // highlight-end
+    <Route path="/notes" element={<Notes notes={notes} />} />   
+    <Route path="/users" element={user ? <Users /> : <Navigate replace to="/login" />} />
+    <Route path="/login" element={<Login onLogin={login} />} />
+    <Route path="/" element={<Home />} />      
+  </Routes>
+</Router>
+```
+
+渲染单条笔记视图的路由按「Express 风格」定义，用 <i>:id</i> 记法标出路径参数，如下：
+
+```js
+<Route path="/notes/:id" element={<Note notes={notes} ... />} />
+```
+
+当浏览器导航到某条笔记的唯一 URL，例如 <i>/notes/12345</i> 时，渲染 <i>Note</i> 组件。我们现在得对它稍作修改：
+
+```js
+import { useParams } from 'react-router-dom' // highlight-line
+
+const Note = ({ notes, toggleImportance }) => {
+  // highlight-start
+  const id = useParams().id
+  const note = notes.find(n => n.id === id)
+  // highlight-end
+
+  const label = note.important ? 'make not important' : 'make important'
+
+  return (
+    <li className="note">
+      <span>{note.content}</span>
+      <button onClick={() => toggleImportance(id)}>{label}</button>
+    </li>
+  )
+}
+
+export default Note
+```
+
+与之前不同，<i>Note</i> 组件现在通过 <i>notes</i> prop 接收<i>全部笔记</i>，它可以用 React Router 的 [useParams](https://reactrouter.com/api/hooks/useParams) 函数取得 URL 中的唯一部分，也就是要显示的笔记的 <i>id</i>。
+
+### useNavigate
+
+后端已经支持删除笔记。为实现这个功能，我们在应用的单条笔记页面上加一个按钮：
+
+![](/learn/fullstackopen/img/i-5-u5.webp)
+
+给 <i>App</i> 组件添加一个执行删除的处理函数，并传给 <i>Note</i> 组件：
+
+```js
+const App = () => {
+
+  // highlight-start
+  const deleteNote = (id) => {
+    noteService.remove(id).then(() => {
+      setNotes(notes.filter(n => n.id !== id))
+    })
+  }
+  // highlight-end
+
+  return (
+      // ...
+
+      <Routes>
+        <Route path="/notes/:id" element={
+          <Note 
+            notes={notes}
+            toggleImportanceOf={toggleImportanceOf}
+            deleteNote={deleteNote} // highlight-line
+          />
+        } />
+        <Route path="/notes" element={
+          <NoteList notes={notes} />
+        } />
+        <Route path="/create" element={
+          <NoteForm createNote={addNote}/>
+        } />
+        <Route path="/" element={<Home />} />
+      </Routes>
+
+      <Footer />
+    </Router>
+  )
+}  
+```
+
+组件 <i>Note</i> 改成这样：
+
+```js
+import { useParams, useNavigate } from 'react-router-dom'
+
+const Note = ({ notes, toggleImportanceOf, deleteNote }) => { // highlight-line
+  const id = useParams().id
+  const navigate = useNavigate()  // highlight-line
+  const note = notes.find(n => n.id === id)
+
+  const label = note.important ? 'make not important' : 'make important'
+
+// highlight-start
+  const handleDelete = () => {
+    if (window.confirm(`Delete note "${note.content}"?`)) {
+      deleteNote(id)
+      navigate('/notes')
+    }
+  }
+  // highlight-end
+
+  return (
+    <li className="note">
+      <span>{note.content}</span>
+      <button onClick={() => toggleImportanceOf(id)}>{label}</button>
+      <button onClick={handleDelete}>delete</button>  // highlight-line
+    </li>
+  )
+}
+
+export default Note
+```
+
+删除笔记后，把用户导航回列出全部笔记的页面。做法是用目标 URL 调用 React Router 的 [useNavigate](https://reactrouter.com/api/components/Navigate) 返回的函数：<i>navigate('/notes')</i>。
+
+React Router 库中的 [useParams](https://reactrouter.com/api/hooks/useParams) 和 [useNavigate](https://reactrouter.com/api/components/Navigate) 都是 hook 函数，和我们用过很多次的 useState、useEffect 一样。回忆第 1 部分，使用 hook 函数有一些[规则](https://fullstackopen.com/en/part1/a_more_complex_state_debugging_react_apps#rules-of-hooks)。
+
+我们也修改 <i>NoteForm</i> 组件，让添加新笔记后把用户导航到包含全部笔记的页面：
+
+```js
+import { useState } from 'react' 
+import { useNavigate } from 'react-router-dom' // highlight-line
+
+const NoteForm = ({ createNote }) => {
+  const [newNote, setNewNote] = useState('')
+  const navigate = useNavigate() // highlight-line
+
+  const addNote = event => {
+    event.preventDefault()
+    createNote({
+      content: newNote,
+      important: true
+    })
+
+    navigate('/notes') // highlight-line
+    setNewNote('')
+  }
+
+  return (
+    <div>
+      <h2>Create a new note</h2>
+
+      <form onSubmit={addNote}>
+        <input
+          value={newNote}
+          onChange={event => setNewNote(event.target.value)}
+          placeholder="write note content here"
+        />
+        <button type="submit">save</button>
       </form>
     </div>
   )
 }
 ```
 
-我们还为我们的提交按钮添加了一个ID，这样我们就可以在测试中访问它。
+### 再看参数化路由
 
-测试变成了。
-
-```js
-describe('Note app',  function() {
-  // ..
-  it('user can log in', function() {
-    cy.contains('login').click()
-    cy.get('#username').type('mluukkai')  // highlight-line
-    cy.get('#password').type('salainen')  // highlight-line
-    cy.get('#login-button').click()  // highlight-line
-
-    cy.contains('Matti Luukkainen logged in') // highlight-line
-  })
-})
-```
-
-最后一行确保登录成功。
-
-注意CSS的[id-selector](https://developer.mozilla.org/en-US/docs/Web/CSS/ID_selectors)是#，所以如果我们想搜索一个id为<i>username</i>的元素，CSS选择器是<i>#username</i>。
-
-### Some things to note
-
-测试首先点击按钮，打开登录表单，就像这样
+应用有一个稍微烦人的问题。_Note_ 组件以 props 接收<i>全部笔记</i>，尽管它只显示 <i>id</i> 与 URL 参数部分匹配的那一条：
 
 ```js
-cy.contains('login').click()
-```
-
-当表格填写完毕后，点击提交按钮，表格被提交。
-
-```js
-cy.get('#login-button').click()
-```
-
-两个按钮都有文本<i>login</i>，但它们是两个独立的按钮。
-
-实际上两个按钮一直都在应用的DOM中，但由于其中一个按钮的<i>display:none</i>样式，每次只有一个是可见的。
-
-如果我们通过文本搜索一个按钮，[cy.contains](https://docs.cypress.io/api/commands/contains.html#Syntax)将返回其中的第一个，或打开登录表单的那个。
-
-即使该按钮不可见，也会发生这种情况。
-
-为了避免名称冲突，我们给了提交按钮一个id <i>login-button</i>，我们可以用它来访问。
-
-现在我们注意到，我们测试使用的变量_cy_给了我们一个讨厌的Eslint错误
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/30ea.png)
-
-我们可以通过安装[eslint-plugin-cypress](https://github.com/cypress-io/eslint-plugin-cypress)作为开发依赖来摆脱它。
-
-```js
-npm install eslint-plugin-cypress --save-dev
-```
-
-然后改变<i>.eslintrc.js</i>中的配置，像这样。
-
-```js
-module.exports = {
-    "env": {
-        "browser": true,
-        "es6": true,
-        "jest/globals": true,
-        "cypress/globals": true // highlight-line
-    },
-    "extends": [
-      // ...
-    ],
-    "parserOptions": {
-      // ...
-    },
-    "plugins": [
-        "react", "jest", "cypress" // highlight-line
-    ],
-    "rules": {
-      // ...
-    }
+const Note = ({ notes, toggleImportance }) => { 
+  const id = useParams().id
+  const note = notes.find(n => n.id === Number(id))
+  // ...
 }
 ```
 
-### Testing new note form
-
-接下来我们添加测试 "新笔记 "功能的测试。
+能不能修改应用，让 _Note_ 只以 prop 接收要显示的那条笔记：
 
 ```js
-describe('Note app', function() {
-  // ..
-  // highlight-start
-  describe('when logged in', function() {
-    beforeEach(function() {
-      cy.contains('login').click()
-      cy.get('input:first').type('mluukkai')
-      cy.get('input:last').type('salainen')
-      cy.get('#login-button').click()
-    })
-    // highlight-end
+import { useParams, useNavigate } from 'react-router-dom'
 
-    // highlight-start
-    it('a new note can be created', function() {
-      cy.contains('new note').click()
-      cy.get('input').type('a note created by cypress')
-      cy.contains('save').click()
+const Note = ({ note, id, toggleImportanceOf, deleteNote }) => {  // highlight-line
+  const id = useParams().id
+  const navigate = useNavigate()
 
-      cy.contains('a note created by cypress')
-    })
-  })
-  // highlight-end
-})
-```
-
-这个测试已经被定义在它自己的<i>describe</i>块中。
-
-只有登录的用户才能创建新的笔记，所以我们在<i>beforeEach</i>块中加入了登录应用。
-
-测试相信当创建一个新的笔记时，页面只包含一个输入，所以它像这样搜索它。
-
-```js
-cy.get('input')
-```
-
-如果该页面包含更多的输入，测试就会中断。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/31x.png)
-
-由于这个原因，最好还是给输入一个<i>id</i>，并通过它的id搜索元素。
-
-测试的结构看起来是这样的。
-
-```js
-describe('Note app', function() {
   // ...
 
-  it('user can log in', function() {
-    cy.contains('login').click()
-    cy.get('#username').type('mluukkai')
-    cy.get('#password').type('salainen')
-    cy.get('#login-button').click()
+  return (
+    <li className="note">
+      <span>{note.content}</span>
+      <button onClick={() => toggleImportanceOf(id)}>{label}</button>
+      <button onClick={handleDelete}>delete</button>
+    </li>
+  )
+}
 
-    cy.contains('Matti Luukkainen logged in')
-  })
-
-  describe('when logged in', function() {
-    beforeEach(function() {
-      cy.contains('login').click()
-      cy.get('input:first').type('mluukkai')
-      cy.get('input:last').type('salainen')
-      cy.get('#login-button').click()
-    })
-
-    it('a new note can be created', function() {
-      // ...
-    })
-  })
-})
+export default Note
 ```
 
-Cypress按照代码中的顺序运行测试。因此，首先它运行<i>user can log in</i>，其中用户登录。然后，Cypress将运行<i>一个新的笔记可以被创建</i>，为此，一个<i>beforeEach</i>块也会登录。
+一种办法是用 React Router 的 [useMatch](https://reactrouter.com/api/hooks/useMatch) hook 函数，在组件中确定要显示笔记的 <i>id</i>。
 
-为什么这样做？用户在第一次测试后不是已经登录了吗？
-
-不是，因为就浏览器而言，<i>每个</i>测试都是从零开始的。
-
-每次测试后，对浏览器状态的所有改变都是相反的。
-
-### Controlling the state of the database
-
-如果测试需要能够修改服务器的数据库，情况会立即变得更加复杂。理想情况下，每次我们运行测试时，服务器的数据库应该是相同的，所以我们的测试可以可靠地、容易地重复。
-
-与单元和集成测试一样，对于E2E测试，最好是在测试运行前清空数据库，并可能将其格式化。E2E测试的挑战是他们不能访问数据库。
-
-解决方法是为测试的后端创建API端点。
-
-我们可以使用这些端点清空数据库。
-
-让我们为测试创建一个新的<i>路由器</i>。
+在定义应用可路由部分的同一个组件里，不能使用 <i>useMatch</i> hook。我们把 <i>Router</i> 组件移到 <i>App</i> 外面：
 
 ```js
-const testingRouter = require('express').Router()
-const Note = require('../models/note')
-const User = require('../models/user')
-
-testingRouter.post('/reset', async (request, response) => {
-  await Note.deleteMany({})
-  await User.deleteMany({})
-
-  response.status(204).end()
-})
-
-module.exports = testingRouter
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <Router> // highlight-line
+    <App />
+  </Router> // highlight-line
+)
 ```
 
-并将其添加到后端 <i>如果应用在测试模式下运行</i>。
+组件 <i>App</i> 变成：
 
 ```js
-// ...
+import {
+  // ...
+  useMatch  // highlight-line
+} from 'react-router-dom'
 
-app.use('/api/login', loginRouter)
-app.use('/api/users', usersRouter)
-app.use('/api/notes', notesRouter)
+const App = () => {
+  // ...
+
+ // highlight-start
+  const match = useMatch('/notes/:id')
+
+  const note = match
+    ? notes.find(note => note.id === match.params.id)
+    : null
+  // highlight-end
+
+  return (
+    <div>
+      <div>
+        <Link style={padding} to="/">home</Link>
+        // ...
+      </div>
+
+      <Routes>
+        <Route path="/notes/:id" element={
+          <Note
+            note={note} // highlight-line
+            toggleImportanceOf={toggleImportanceOf}
+            deleteNote={deleteNote}
+          />
+        } />
+        <Route path="/notes" element={
+          <NoteList notes={notes} />
+        } />
+        <Route path="/create" element={
+          <NoteForm createNote={addNote}/>
+        } />
+        <Route path="/" element={<Home />} />
+      </Routes>
+
+      <div>
+        <em>Note app, Department of Computer Science 2026</em>
+      </div>
+    </div>
+  )
+}    
+```
+
+每次渲染 <i>App</i> 组件时（实际上就是浏览器地址栏中的 URL 每次变化时），都会执行下面的命令
+
+```js
+const match = useMatch('/notes/:id')
+```
+
+如果 URL 是 _/notes/:id_ 的形式，即对应单条笔记的 URL，变量 <i>match</i> 会被赋值为一个对象，从中可以得到路径的参数部分，即笔记的 <i>id</i>。这样就能取出要渲染的笔记：
+
+```js
+const note = match 
+  ? notes.find(note => note.id === match.params.id)
+  : null
+```
+
+应用里还有一个小 bug。如果在单条笔记页面上刷新浏览器，会出错：
+
+![](/learn/fullstackopen/img/i-5-u5.webp)
+
+问题在于，笔记还没从后端取回来，页面就尝试渲染了。可以用条件渲染解决：
+
+```js
+const Note = ({ note, toggleImportanceOf, deleteNote }) => {
+  const id = useParams().id
+  const navigate = useNavigate()
 
 // highlight-start
-if (process.env.NODE_ENV === 'test') {
-  const testingRouter = require('./controllers/testing')
-  app.use('/api/testing', testingRouter)
+  if(!note) {
+    return null
+  }
+  // highlight-end
+
+  return (
+    //...
+  )
 }
-// highlight-end
-
-app.use(middleware.unknownEndpoint)
-app.use(middleware.errorHandler)
-
-module.exports = app
 ```
 
-更改后，对<i>/api/testing/reset</i>端点的HTTP POST请求会清空数据库。确保你的后端在测试模式下运行，用这个命令启动它（之前在package.json文件中配置）。
+应用还有一个烦人的地方：登录逻辑仍然全部在列出笔记的页面上。不过暂时就让功能保持这种不太完整的状态。
+
+应用当前的完整代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-11) 的 <i>part5-11</i> 分支中。
+
+<div class="tasks">
+
+### 练习 5.24–5.28.
+
+#### 5.24：带路由的博客应用，第 1 步
+
+给博客应用添加 React Router，通过点击导航栏中的链接控制显示哪个视图。
+
+在应用根路径 _/_ 上显示全部博客的列表：
+
+![](/learn/fullstackopen/img/i-5-l1.webp)
+
+路径 _/login_ 供用户登录
+
+![](/learn/fullstackopen/img/i-5-l2.webp)
+
+如果用户已登录，导航栏中出现退出按钮：
+
+![](/learn/fullstackopen/img/i-5-l3.webp)
+
+登录和退出之后，都应把用户带到列出全部博客的页面。
+
+现阶段还不用考虑创建博客。
+
+#### 5.25：带路由的博客应用，第 2 步
+
+在应用中实现一个显示单篇博客信息的视图：
+
+![](/learn/fullstackopen/img/i-5-l5.webp)
+
+用户从博客列表进入单篇博客视图：
+
+![](/learn/fullstackopen/img/i-5-l4.webp)
+
+确保博客的点赞功能仍然可用！另外修改功能，只有已登录用户才能给博客点赞。
+
+#### 5.26：带路由的博客应用，第 3 步
+
+创建一个新建博客的视图，已登录用户可以通过导航进入：
+
+![](/learn/fullstackopen/img/i-5-l6.webp)
+
+添加新博客和删除已有博客后，应把用户重定向到全部博客视图
+
+#### 5.27：带路由的博客应用，第 4 步
+
+应用的易用性和外观现在比之前好了。可惜有些测试坏掉了。
+
+现在按如下要求修改用 Vitest 创建的单篇博客视图测试
+
+- 未登录用户能看到博客信息和点赞数，看不到按钮
+- 已登录但不是博客创建者的用户只能看到点赞按钮
+- 博客创建者还能看到删除按钮
+
+#### 5.28：带路由的博客应用，第 5 步
+
+接下来要修复用 Playwright 创建的端到端测试。之前写的测试已经彻底坏掉了，我们得做大幅修改。
+
+为以下场景编写测试：
+
+- 用户名和密码组合正确时登录成功
+- 用户名或密码错误时登录失败
+- 已登录用户可以创建博客
+- 已登录用户可以给博客点赞
+- 已登录用户可以删除博客
+
+也就是说，按点赞数排序博客现在不做测试。
+
+</div>
+
+### UI 库
+
+在第 2 部分，我们已经看过两种添加样式的方式：老式的[单一 CSS](https://fullstackopen.com/en/part2/adding_styles_to_react_app) 文件和[内联样式](https://fullstackopen.com/en/part2/adding_styles_to_react_app#inline-styles)。本节再看几种方式。
+
+定义应用样式的一种做法是使用「UI 框架」，换句话说，一个 UI 样式库。
+
+第一个广泛流行的 UI 框架是 Twitter 开发的 [Bootstrap](https://getbootstrap.com/)。过去几年里，UI 框架如雨后春笋般涌现。可选的实在太多，都不值得在这里尝试列全。
+
+许多 UI 框架包含为 Web 应用预定义的主题，以及按钮、菜单、表格等「组件」。上面的「组件」加了引号，因为它和 React 组件指的不完全是一回事。最常见的用法是在应用中引入框架的 CSS 样式表和 JavaScript 代码。
+
+许多 UI 框架都有适配 React 的版本，把框架定义的「组件」改写成了 React 组件。例如 Bootstrap 就有几个 React 版本，最流行的是 [React-Bootstrap](https://react-bootstrap.github.io/)。
+
+我们不看 Bootstrap，而是看看眼下大概最流行的 UI 框架：React 库 [MaterialUI](https://mui.com/)，它实现了 Google 的 [Material Design](https://material.io/) 设计语言。
+
+安装这个库：
+
+```bash
+npm install @mui/material @emotion/react @emotion/styled
+```
+
+使用 MaterialUI 时，通常把整个应用的内容渲染在 [Container](https://material-ui.com/components/container/) 组件内部：
+
 ```js
-  npm run start:test
+import { Container } from '@mui/material'
+
+const App = () => {
+  // ...
+  return (
+    <Container>
+      // ...
+    </Container>
+  )
+}
 ```
 
-修改后的后端代码可以在[GitHub](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part5-1)分支<i>part5-1</i>找到。
+#### 表格
 
-接下来我们将修改<i>beforeEach</i>块，以便在运行测试之前清空服务器的数据库。
-
-目前不可能通过前端的用户界面添加新用户，所以我们从beforeEach块向后端添加一个新用户。
+先从 <i>NoteList</i> 组件开始，把笔记列表渲染成一个[表格](https://mui.com/material-ui/react-table/#simple-table)，同时显示每条笔记的创建者：
 
 ```js
-describe('Note app', function() {
-   beforeEach(function() {
-    // highlight-start
-    cy.request('POST', 'http://localhost:3001/api/testing/reset')
-    const user = {
-      name: 'Matti Luukkainen',
-      username: 'mluukkai',
-      password: 'salainen'
-    }
-    cy.request('POST', 'http://localhost:3001/api/users/', user)
-    // highlight-end
-    cy.visit('http://localhost:3000')
-  })
+import { useState, useEffect } from 'react'
 
-  it('front page can be opened', function() {
-    // ...
-  })
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material'
 
-  it('user can login', function() {
-    // ...
-  })
+//...
 
-  describe('when logged in', function() {
-    // ...
-  })
-})
+const NoteList = ({ notes }) => {
+
+  // ...
+
+  return (
+    <div>
+      // ...
+      <h2>Notes</h2>
+
+      <TableContainer component={Paper}>
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>content</TableCell>
+              <TableCell>user</TableCell>
+              <TableCell>important</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {notes.map(note => (
+              <TableRow key={note.id}>
+                <TableCell>
+                  <Link to={`/notes/${note.id}`}>
+                    {note.content}
+                  </Link>
+                </TableCell>
+                <TableCell>
+                  {note.user.name}
+                </TableCell>
+                <TableCell>
+                  {note.important ? 'yes': ''}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+
+    </div>
+  )
+}
+
+export default NoteList
 ```
 
-在格式化过程中，测试用[cy.request](https://docs.cypress.io/api/commands/request.html)向后端做HTTP请求。
+表格是这样的：
 
-与先前不同，现在测试开始时，后端每次都处于相同的状态。后端将包含一个用户，没有注释。
+![](/learn/fullstackopen/img/i-5-u10.webp)
 
-让我们再增加一个测试，检查我们是否可以改变笔记的重要性。
+#### 表单
 
-首先我们改变前端，使新的笔记默认为不重要，或者<i>重要</i>字段为<i>false</i>。
+接下来用 [TextField](https://mui.com/components/text-fields/) 和 [Button](https://mui.com/api/button/) 组件改进创建新笔记的视图 <i>NoteForm</i>：
+
+```js 
+import { TextField, Button } from '@mui/material'
+
+// ...
+
+const NoteForm = ({ createNote }) => {
+  // ...
+
+  return (
+    <div>
+      <h2>Create a new note</h2>
+
+      <form onSubmit={addNote}>
+        <TextField
+          label="note content"
+          value={newNote}
+          onChange={event => setNewNote(event.target.value)}
+        />
+        <div>
+          <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
+            save
+          </Button>
+        </div>
+      </form>
+    </div>
+  )
+}
+
+export default NoteForm
+
+```
+
+效果很优雅：
+
+![](/learn/fullstackopen/img/i-5-u11.webp)
+
+#### 通知
+
+用 MaterialUI 的 [Alert](https://mui.com/components/alert/) 组件改进应用的通知组件：
+
+```js
+import { Alert } from '@mui/material'
+
+const Notification = ({ notification }) => {
+  if (notification === null) {
+    return null
+  }
+
+  return (
+    <Alert style={{ marginTop: 10, marginBottom: 10 }} severity={notification.type}>
+      {notification.text}
+    </Alert>
+  )
+}
+
+export default Notification
+```
+
+把通知组件及其状态管理移到 <i>App</i> 组件中：
+
+```js
+const App = () => {
+  const [notes, setNotes] = useState([])
+  const [notification, setNotification] = useState(null) // highlight-line
+
+  // ...
+
+  const addNote = noteObject => {
+    noteService.create(noteObject).then(returnedNote => {
+      setNotes(notes.concat(returnedNote))
+      setNotification({ text: `Note '${returnedNote.content}' added!`, type: 'success' }) // highlight-line
+      setTimeout(() => {
+        setNotification(null)
+      }, 5000)
+    })
+  }
+
+  return (
+    <Container>
+      <div>
+        <Link style={padding} to="/">home</Link>
+        <Link style={padding} to="/notes">notes</Link>
+        <Link style={padding} to="/create">new note</Link>
+      </div>
+
+      <Notification notification={notification} /> // highlight-line
+
+      <Routes>
+        <Route path="/notes/:id" element={
+          <Note
+            note={note}
+            toggleImportanceOf={toggleImportanceOf}
+            deleteNote={deleteNote}
+          />
+        } />
+        <Route path="/notes" element={
+          <NoteList notes={notes} setNotification={setNotification} />
+        } />
+        <Route path="/create" element={
+          <NoteForm createNote={addNote} />
+        } />
+        <Route path="/" element={<Home />} />
+      </Routes>
+
+      <Footer />
+    </Container>
+  )
+}
+```
+
+Alert 的设计很时髦：
+
+![](/learn/fullstackopen/img/i-5-u12.webp)
+
+#### 导航菜单
+
+导航菜单用 [AppBar](https://mui.com/components/app-bar/) 组件实现。
+
+如果直接套用文档中的示例
+
+```js
+<AppBar position="static">
+  <Toolbar>
+    <Button color="inherit"><Link to="/">home</Link></Button>
+    <Button color="inherit"><Link to="/notes">notes</Link></Button>
+    <Button color="inherit"><Link to="/create">new note</Link></Button>
+  </Toolbar>
+</AppBar>
+```
+
+确实能得到一个可用的方案，但外观并不是最好的：
+
+![](/learn/fullstackopen/img/i-5-u15.webp)
+
+翻一翻[文档](https://mui.com/material-ui/guides/composition/#routing-libraries)就能找到更好的办法：[component prop](https://mui.com/material-ui/guides/composition/#component-prop)，它让你可以改变 MaterialUI 组件根元素的渲染方式。
+
+通过这样定义
+
+```js
+<Button color="inherit" component={Link} to="/">
+  home
+</Button>
+```
+
+<i>Button</i> 组件渲染时，它的根组件就是来自 <i>react-router-dom</i> 库的 <i>Link</i> 组件，指定路径的 <i>to</i> prop 会传给它。
+
+导航栏的完整代码如下
+
+```js
+<AppBar position="static">
+  <Toolbar>
+    <Button color="inherit" component={Link} to="/">home</Button>
+    <Button color="inherit" component={Link} to="/notes">notes</Button>
+    <Button color="inherit" component={Link} to="/create">new note</Button>
+  </Toolbar>
+</AppBar>
+```
+
+效果正是我们想要的：
+
+![](/learn/fullstackopen/img/i-5-u16.webp)
+
+不过我们注意到，鼠标移到导航栏上时，悬停提示太不明显。给这种情况定义一个稍好一点的背景色来解决：
+
+```js
+const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }
+
+return (
+  <Container>
+    <AppBar position="static">
+      <Toolbar>
+        <Button color="inherit" component={Link} to="/" sx={style}>
+          home
+        </Button>
+        <Button color="inherit" component={Link} to="/notes" sx={style}>
+          notes
+        </Button>
+        <Button color="inherit" component={Link} to="/create" sx={style}>
+          new note
+        </Button>
+      </Toolbar>
+    </AppBar>
+
+    // ...
+)
+```
+
+终于满意了：
+
+![](/learn/fullstackopen/img/i-5-u17.webp)
+
+应用当前的完整代码在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-12) 的 <i>part5-12</i> 分支中。
+
+### Styled Components
+
+除了已经看过的方式，给 React 应用添加样式还有[其他办法](https://blog.bitsrc.io/5-ways-to-style-react-components-in-2019-30f1ccc2b5b)。
+
+[styled-components](https://www.styled-components.com/) 库利用 ES6 的[带标签模板字面量（tagged template literal）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)语法，提供了一种有意思的样式定义方式。
+
+我们来[安装](https://styled-components.com/docs/basics#installation) styled-components，并用它给笔记应用（安装 MaterialUI 之前的版本）做几处样式修改。首先为要用到的组件创建两个样式定义：
+
+```js
+import styled from 'styled-components'
+
+const Button = styled.button`
+  background: Bisque;
+  font-size: 1em;
+  margin: 1em;
+  padding: 0.25em 1em;
+  border: 2px solid Chocolate;
+  border-radius: 3px;
+`
+
+const Input = styled.input`
+  margin: 0.25em;
+  width: 300px;  
+`
+```
+
+这段代码为 HTML 元素 <i>button</i> 和 <i>input</i> 创建了带样式的版本，并赋给变量 <i>Button</i> 和 <i>Input</i>。
+
+定义样式的语法很有意思，CSS 定义写在反引号里。这就是 ES6 的[带标签模板字面量](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)语法。
+
+定义出的组件用起来和普通的 <i>button</i>、<i>input</i> 元素一样，在应用中按通常方式使用：
 
 ```js
 const NoteForm = ({ createNote }) => {
   // ...
 
-  const addNote = (event) => {
-    event.preventDefault()
-    createNote({
-      content: newNote,
-      important: false // highlight-line
-    })
-
-    setNewNote('')
-  }
-  // ...
-}
-```
-
-有多种方法来测试。在下面的例子中，我们首先搜索一个笔记，并点击其<i>重要</i>按钮。然后我们检查该笔记现在是否包含一个<i>使之不重要</i>按钮。
-
-```js
-describe('Note app', function() {
-  // ...
-
-  describe('when logged in', function() {
-    // ...
-
-    describe('and a note exists', function () {
-      beforeEach(function () {
-        cy.contains('new note').click()
-        cy.get('input').type('another note cypress')
-        cy.contains('save').click()
-      })
-
-      it('it can be made important', function () {
-        cy.contains('another note cypress')
-          .contains('make important')
-          .click()
-
-        cy.contains('another note cypress')
-          .contains('make not important')
-      })
-    })
-  })
-})
-```
-
-第一条命令搜索一个包含<i>另一个笔记cypress</i>文本的组件，然后搜索其中的<i>make important</i>按钮。然后它就点击这个按钮。
-
-第二个命令检查按钮上的文字是否已经变成了<i>使之不重要</i>。
-
-测试和当前的前端代码可以从[GitHub](https://github.com/fullstack-hy2020/part2-notes/tree/part5-9)分支<i>part5-9</i>找到。
-
-### Failed login test
-
-让我们做一个测试，确保在密码错误的情况下，登录尝试失败。
-
-Cypress默认每次都会运行所有测试，随着测试数量的增加，它开始变得相当耗时。
-
-当开发一个新的测试或调试一个损坏的测试时，我们可以用<i>it.only</i>代替<i>it</i>来定义测试，这样Cypress将只运行所需的测试。
-
-当测试正常时，我们可以删除<i>.only</i>。
-
-我们测试的第一个版本如下。
-
-```js
-describe('Note app', function() {
-  // ...
-
-  it.only('login fails with wrong password', function() {
-    cy.contains('login').click()
-    cy.get('#username').type('mluukkai')
-    cy.get('#password').type('wrong')
-    cy.get('#login-button').click()
-
-    cy.contains('wrong credentials')
-  })
-
-  // ...
-)}
-```
-
-测试使用[cy.contains](https://docs.cypress.io/api/commands/contains.html#Syntax)来确保应用打印出错误信息。
-
-应用将错误信息渲染到一个具有CSS类<i>error</i>的组件。
-
-```js
-const Notification = ({ message }) => {
-  if (message === null) {
-    return null
-  }
-
   return (
-    <div className="error"> // highlight-line
-      {message}
+    <div>
+      <h2>Create a new note</h2>
+
+      <form onSubmit={addNote}>
+        <Input> // highlight-line
+          value={newNote}
+          onChange={event => setNewNote(event.target.value)}
+          placeholder="write note content here"
+        />
+        <Button type="submit">save</Button> // highlight-line
+      </form>
     </div>
   )
 }
 ```
 
-我们可以让测试确保错误信息被渲染到正确的组件，也就是具有CSS类<i>error</i>的组件。
+表单现在是这样的：
+
+![](/learn/fullstackopen/img/i-5-u20.webp)
+
+再定义下面这些用来添加样式的组件，它们都是 <i>div</i> 元素的增强版：
 
 ```js
-it('login fails with wrong password', function() {
+const Page = styled.div`
+  padding: 1em;
+  background: papayawhip;
+`
+
+const Navigation = styled.div`
+  background: BurlyWood;
+  padding: 1em;
+`
+
+const Footer = styled.div`
+  background: Chocolate;
+  padding: 1em;
+  margin-top: 1em;
+`
+```
+
+现在可以在应用中使用这些新组件：
+
+```js
+const App = () => {
   // ...
-
-  cy.get('.error').contains('wrong credentials') // highlight-line
-})
-```
-
-首先我们使用[cy.get](https://docs.cypress.io/api/commands/get.html#Syntax)来搜索一个具有CSS类<i>error</i>的组件。然后我们检查是否可以从这个组件中找到错误信息。
-
-注意[CSS类选择器](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)以句号开头，所以<i>error</i>类的选择器是<i>.error</i>。
-
-我们可以用[should](https://docs.cypress.io/api/commands/should.html)的语法做同样的事情。
-
-```js
-it('login fails with wrong password', function() {
-  // ...
-
-  cy.get('.error').should('contain', 'wrong credentials') // highlight-line
-})
-```
-
-使用should比使用<i>contains</i>要麻烦一些，但它允许比<i>contains</i>更多样化的测试，后者只基于文本内容工作。
-
-可以和should一起使用的最常见的断言列表可以在[这里](https://docs.cypress.io/guides/references/assertions.html#Common-Assertions)找到。
-
-例如，我们可以确保错误信息是红色的，并且有一个边框。
-
-```js
-it('login fails with wrong password', function() {
-  // ...
-
-  cy.get('.error').should('contain', 'wrong credentials')
-  cy.get('.error').should('have.css', 'color', 'rgb(255, 0, 0)')
-  cy.get('.error').should('have.css', 'border-style', 'solid')
-})
-```
-
-Cypress要求颜色以[rgb](https://rgbcolorcode.com/color/red)形式给出。
-
-因为所有的测试都是针对我们使用[cy.get](https://docs.cypress.io/api/commands/get.html#Syntax)访问的同一个组件，我们可以使用[and](https://docs.cypress.io/api/commands/and.html)将它们连锁起来。
-
-```js
-it('login fails with wrong password', function() {
-  // ...
-
-  cy.get('.error')
-    .should('contain', 'wrong credentials')
-    .and('have.css', 'color', 'rgb(255, 0, 0)')
-    .and('have.css', 'border-style', 'solid')
-})
-```
-
-让我们完成这个测试，以便它也能检查应用是否渲染成功信息 <i>"Matti Luukkainen logged in"</i>。
-
-```js
-it('login fails with wrong password', function() {
-  cy.contains('login').click()
-  cy.get('#username').type('mluukkai')
-  cy.get('#password').type('wrong')
-  cy.get('#login-button').click()
-
-  cy.get('.error')
-    .should('contain', 'wrong credentials')
-    .and('have.css', 'color', 'rgb(255, 0, 0)')
-    .and('have.css', 'border-style', 'solid')
-
-  cy.get('html').should('not.contain', 'Matti Luukkainen logged in') // highlight-line
-})
-```
-
-<i>Should</i> should always be chained with <i>get</i> (or another chainable command).
-
-我们使用<i>cy.get("html")</i>来访问应用的整个可见内容。
-
-**注意：**一些CSS属性[在Firefox上的表现不同](https://github.com/cypress-io/cypress/issues/9349)。如果你用Firefox运行测试。
-
-![running](https://user-images.githubusercontent.com/4255997/119015927-0bdff800-b9a2-11eb-9234-bb46d72c0368.png)
-
-那么涉及到 "border-style"、"border-radius "和 "padding "的测试，在Chrome或Electron上会通过，但在Firefox上会失败。
-
-![borderstyle](https://user-images.githubusercontent.com/4255997/119016340-7b55e780-b9a2-11eb-82e0-bab0418244c0.png)
-
-### Bypassing the UI
-
-目前我们有以下的测试。
-
-```js
-describe('Note app', function() {
-  it('user can login', function() {
-    cy.contains('login').click()
-    cy.get('#username').type('mluukkai')
-    cy.get('#password').type('salainen')
-    cy.get('#login-button').click()
-
-    cy.contains('Matti Luukkainen logged in')
-  })
-
-  it('login fails with wrong password', function() {
-    // ...
-  })
-
-  describe('when logged in', function() {
-    beforeEach(function() {
-      cy.contains('login').click()
-      cy.get('input:first').type('mluukkai')
-      cy.get('input:last').type('salainen')
-      cy.get('#login-button').click()
-    })
-
-    it('a new note can be created', function() {
-      // ...
-    })
-
-  })
-})
-```
-
-首先我们测试登录。然后，在他们自己的描述块中，我们有一系列的测试，期望用户能够登录。用户在<i>beforeEach</i>块中被登录。
-
-正如我们上面所说的，每个测试都是从零开始的!测试不会从之前测试结束的状态开始。
-
-Cypress文档给了我们以下建议。[完全测试登录流程--但只测试一次！](https://docs.cypress.io/guides/getting-started/testing-your-app.html#Logging-in)。
-
-因此，Cypress建议我们不要在<i>beforeEach</i>块中使用表单来登录用户，而是[绕过UI](https://docs.cypress.io/guides/getting-started/testing-your-app.html#Bypassing-your-UI)，向后端发出HTTP请求来登录。这样做的原因是，用HTTP请求登录要比填表快得多。
-
-我们的情况比Cypress文档中的例子要复杂一些，因为当用户登录时，我们的应用会将他们的详细信息保存到localStorage中。
-
-然而，Cypress也可以处理这个问题。
-
-代码如下
-
-```js
-describe('when logged in', function() {
-  beforeEach(function() {
-    // highlight-start
-    cy.request('POST', 'http://localhost:3001/api/login', {
-      username: 'mluukkai', password: 'salainen'
-    }).then(response => {
-      localStorage.setItem('loggedNoteappUser', JSON.stringify(response.body))
-      cy.visit('http://localhost:3000')
-    })
-    // highlight-end
-  })
-
-  it('a new note can be created', function() {
-    // ...
-  })
-
-  // ...
-})
-```
-
-我们可以用_then_方法访问[cy.request](https://docs.cypress.io/api/commands/request.html)的响应。  在引擎盖下<i>cy.request</i>，像所有的Cypress命令一样，是[promises](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress.html#Commands-Are-Promises)。
-
-回调函数将登录用户的详细信息保存到localStorage，并重新加载页面。
-
-现在与用户用登录表格登录没有区别。
-
-如果我们给我们的应用写新的测试，我们必须在多个地方使用登录代码。
-
-我们应该把它变成一个[自定义命令](https://docs.cypress.io/api/cypress-api/custom-commands.html)。
-
-自定义命令在<i>cypress/support/commands.js</i>中声明。
-
-登录的代码如下。
-
-```js
-Cypress.Commands.add('login', ({ username, password }) => {
-  cy.request('POST', 'http://localhost:3001/api/login', {
-    username, password
-  }).then(({ body }) => {
-    localStorage.setItem('loggedNoteappUser', JSON.stringify(body))
-    cy.visit('http://localhost:3000')
-  })
-})
-```
-
-使用我们的自定义命令很容易，我们的测试也变得更干净。
-
-```js
-describe('when logged in', function() {
-  beforeEach(function() {
-    // highlight-start
-    cy.login({ username: 'mluukkai', password: 'salainen' })
-    // highlight-end
-  })
-
-  it('a new note can be created', function() {
-    // ...
-  })
-
-  // ...
-})
-```
-
-现在我们想想，这同样适用于创建一个新的笔记。我们有一个测试，使用表单制作一个新的笔记。我们也在测试改变笔记的重要性的<i>beforeEach</i>块中制作一个新的笔记。
-
-```js
-describe('Note app', function() {
-  // ...
-
-  describe('when logged in', function() {
-    it('a new note can be created', function() {
-      cy.contains('new note').click()
-      cy.get('input').type('a note created by cypress')
-      cy.contains('save').click()
-
-      cy.contains('a note created by cypress')
-    })
-
-    describe('and a note exists', function () {
-      beforeEach(function () {
-        cy.contains('new note').click()
-        cy.get('input').type('another note cypress')
-        cy.contains('save').click()
-      })
-
-      it('it can be made important', function () {
-        // ...
-      })
-    })
-  })
-})
-```
-
-让我们制作一个新的自定义命令来制作一个新的注释。该命令将通过HTTP POST请求制作一个新的笔记。
-
-```js
-Cypress.Commands.add('createNote', ({ content, important }) => {
-  cy.request({
-    url: 'http://localhost:3001/api/notes',
-    method: 'POST',
-    body: { content, important },
-    headers: {
-      'Authorization': `bearer ${JSON.parse(localStorage.getItem('loggedNoteappUser')).token}`
-    }
-  })
-
-  cy.visit('http://localhost:3000')
-})
-```
-
-该命令希望用户已经登录，并且用户的详细信息被保存到localStorage。
-
-现在格式化块变成。
-
-```js
-describe('Note app', function() {
-  // ...
-
-  describe('when logged in', function() {
-    it('a new note can be created', function() {
-      // ...
-    })
-
-    describe('and a note exists', function () {
-      beforeEach(function () {
-        // highlight-start
-        cy.createNote({
-          content: 'another note cypress',
-          important: false
-        })
-        // highlight-end
-      })
-
-      it('it can be made important', function () {
-        // ...
-      })
-    })
-  })
-})
-```
-
-测试和前端代码可以从[GitHub](https://github.com/fullstack-hy2020/part2-notes/tree/part5-10)分支<i>part5-10</i>找到。
-
-### Changing the importance of a note
-
-最后让我们来看看我们为改变笔记的重要性所做的测试。
-
-首先，我们要改变格式化块，使其创建三个注释而不是一个。
-
-```js
-describe('when logged in', function() {
-  describe('and several notes exist', function () {
-    beforeEach(function () {
-      // highlight-start
-      cy.createNote({ content: 'first note', important: false })
-      cy.createNote({ content: 'second note', important: false })
-      cy.createNote({ content: 'third note', important: false })
-      // highlight-end
-    })
-
-    it('one of those can be made important', function () {
-      cy.contains('second note')
-        .contains('make important')
-        .click()
-
-      cy.contains('second note')
-        .contains('make not important')
-    })
-  })
-})
-```
-
-[cy.contains](https://docs.cypress.io/api/commands/contains.html)命令实际上是如何工作的?
-
-当我们在Cypress [Test Runner](https://docs.cypress.io/guides/core-concepts/test-runner.html)中点击_cy.contains("second note")_命令时，我们看到该命令在搜索包含文本<i>second note</i>的元素。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/34x.png)
-
-通过点击下一行_.contains("make important")_我们看到该测试使用了
-
-对应于<i>第二个笔记</i>的"使重要"按钮。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/35x.png)
-
-当连锁时，第二个<i>contains</i>命令<i>继续</i>从第一个命令找到的组件中进行搜索。
-
-如果我们没有将这些命令连接起来，而是写成:
-
-```js
-cy.contains('second note')
-cy.contains('make important').click()
-```
-
-结果就会完全不同。测试的第二行会点击一个错误的笔记的按钮。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/36x.png)
-
-在编写测试代码时，你应该在测试运行器中检查测试是否使用了正确的组件!
-
-让我们改变_Note_组件，使笔记的文本被渲染成<i>span</i>。
-
-```js
-const Note = ({ note, toggleImportance }) => {
-  const label = note.important
-    ? 'make not important' : 'make important'
 
   return (
-    <li className='note'>
-      <span>{note.content}</span> // highlight-line
-      <button onClick={toggleImportance}>{label}</button>
-    </li>
+    <Page> // highlight-line
+      <Navigation> // highlight-line
+        <Link style={padding} to="/">home</Link>
+        <Link style={padding} to="/notes">notes</Link>
+        <Link style={padding} to="/create">new note</Link>
+      </Navigation> // highlight-line
+
+      <Routes>
+        <Route path="/notes/:id" element={
+          <Note
+            note={note}
+            toggleImportanceOf={toggleImportanceOf}
+            deleteNote={deleteNote}
+          />
+        } />
+        <Route path="/notes" element={
+          <NoteList notes={notes} />
+        } />
+        <Route path="/create" element={
+          <NoteForm createNote={addNote}/>
+        } />
+        <Route path="/" element={<Home />} />
+      </Routes>
+// highlight-start
+      <Footer>
+         Note app, Department of Computer Science, University of Helsinki 2026
+      </Footer>
+    </Page>
+    // highlight-end
   )
 }
 ```
 
-我们的测试失败了!正如测试运行器所显示的，_cy.contains("second note")_现在返回包含文本的组件，而按钮不在其中。
+最终效果如下：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/37x.png)
+![](/learn/fullstackopen/img/i-5-u21.webp)
 
-解决这个问题的一个方法是如下。
-
-```js
-it('one of those can be made important', function () {
-  cy.contains('second note').parent().find('button').click()
-  cy.contains('second note').parent().find('button')
-    .should('contain', 'make not important')
-})
-```
-
-在第一行中，我们使用[parent](https://docs.cypress.io/api/commands/parent.html)命令来访问包含<i>second note</i>的元素的父元素，并从其中找到按钮。
-
-然后我们点击按钮，并检查上面的文字是否改变。
-
-注意，我们使用命令[find](https://docs.cypress.io/api/commands/find.html#Syntax)来搜索按钮。我们不能在这里使用[cy.get](https://docs.cypress.io/api/commands/get.html)，因为它总是从<i>整个</i>页面搜索，并且会返回页面上的所有5个按钮。
-
-不幸的是，我们现在有一些复制粘贴的测试，因为搜索右边按钮的代码总是相同的。
-
-在这种情况下，可以使用[as](https://docs.cypress.io/api/commands/as.html)命令。
-
-```js
-it('one of those can be made important', function () {
-  cy.contains('second note').parent().find('button').as('theButton')
-  cy.get('@theButton').click()
-  cy.get('@theButton').should('contain', 'make not important')
-})
-```
-
-现在第一行找到了右边的按钮，并使用<i>as</i>将其保存为<i>theButton</i>。下面几行可以用<i>cy.get("@theButton")</i>来使用这个命名的元素。
-
-### Running and debugging the tests
-
-最后，关于Cypress如何工作和调试你的测试的一些说明。
-
-Cypress测试的形式给人的印象是测试是正常的JavaScript代码，例如我们可以这样尝试。
-
-```js
-const button = cy.contains('login')
-button.click()
-debugger()
-cy.contains('logout').click()
-```
-
-但这并不可行。当Cypress运行一个测试时，它将每个_cy_命令添加到一个执行队列中。
-
-当测试方法的代码被执行后，Cypress将逐一执行队列中的每个命令。
-
-Cypress命令总是返回_undefined_，所以上述代码中的_button.click()_会导致一个错误。试图启动调试器不会在执行命令之间停止代码，而是在任何命令被执行之前。
-
-Cypress命令<i>类似于 promise </i>，所以如果我们想访问它们的返回值，我们必须使用[then](https://docs.cypress.io/api/commands/then.html)命令来完成。
-
-例如，下面的测试将打印应用中的按钮数量，并点击第一个按钮。
-
-```js
-it('then example', function() {
-  cy.get('button').then( buttons => {
-    console.log('number of buttons', buttons.length)
-    cy.wrap(buttons[0]).click()
-  })
-})
-```
-
-用调试器停止测试的执行是[可能的](https://docs.cypress.io/api/commands/debug.html)。只有当Cypress test runner's developer console打开时，调试器才会启动。
-
-当调试你的测试时，开发者控制台是各种有用的。
-
-你可以在网络标签上看到测试所做的HTTP请求，控制台标签将显示你的测试信息。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/38ea.png)
-
-到目前为止，我们使用图形化的测试运行器运行我们的Cypress测试。
-
-也可以[从命令行](https://docs.cypress.io/guides/guides/command-line.html)运行它们。我们只需要为它添加一个npm脚本。
-
-```js
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "server": "json-server -p3001 --watch db.json",
-    "cypress:open": "cypress open",
-    "test:e2e": "cypress run" // highlight-line
-  },
-```
-
-现在我们可以用命令<i>npm run test:e2e</i>从命令行运行我们的测试。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/39x.png)
-
-注意，测试执行的视频将被保存到<i>cypress/videos/</i>，所以你可能应该git忽略这个目录。
-
-前端和测试代码可以从[GitHub](https://github.com/fullstack-hy2020/part2-notes/tree/part5-11)分支<i>part5-11</i>找到。
+Styled-Components 近来人气稳步上升，目前看来很多人认为它是为 React 应用定义样式的最佳方式。
 
 <div class="tasks">
 
-### Exercises 5.17.-5.22.
+### 练习 5.29–5.31
 
-在这部分的最后一个练习中，我们将为我们的博客应用做一些E2E测试。
+接下来，用 MaterialUI 或 Styled Components 改进博客应用的样式。
 
-这一部分的材料应该足以完成练习。
+#### 5.29：带样式的博客应用，第 1 步
 
-你绝对应该看看Cypress的[文档](https://docs.cypress.io/guides/overview/why-cypress.html#In-a-nutshell)。这可能是我见过的最好的开源项目的文档。
+给应用的表单添加样式。
 
-我特别推荐阅读[Cypress简介](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress.html#Cypress-Can-Be-Simple-Sometimes)，其中指出
+你的方案可以是类似下面的样子。登录表单：
 
-> <i>这是了解如何使用Cypress进行测试的唯一最重要的指南。阅读它。理解它。</i>
+![](/learn/fullstackopen/img/i-5-l10.webp)
 
-#### 5.17: Blog List End to end testing, step1
+创建新博客：
 
-为你的项目配置Cypress。做一个测试，检查应用是否默认显示登录表单。
+![](/learn/fullstackopen/img/i-5-l11.webp)
 
-该测试的结构必须如下。
+#### 5.30：带样式的博客应用，第 2 步
 
-```js
-describe('Blog app', function() {
-  beforeEach(function() {
-    cy.request('POST', 'http://localhost:3003/api/testing/reset')
-    cy.visit('http://localhost:3000')
-  })
+现在给应用的导航栏和显示通知的组件添加样式。效果可以是这样：
 
-  it('Login form is shown', function() {
-    // ...
-  })
-})
-```
+![](/learn/fullstackopen/img/i-5-l12.webp)
 
-<i>beforeEach</i> 格式化的博客必须清空数据库，例如使用我们在[材料](https://fullstackopen.com/en/part5/end_to_end_testing#controlling-the-state-of-the-database)中使用的方法。
+#### 5.31：带样式的博客应用，第 3 步
 
-#### 5.18: Blog List End to end testing, step2
+按你的喜好定制单篇博客显示组件的外观。下面是一个例子：
 
-进行登录测试。测试成功和不成功的登录尝试。
+![](/learn/fullstackopen/img/i-5-l14.webp)
 
-在测试的<i>beforeEach</i>块中制作一个新用户。
-
-测试结构是这样扩展的。
-
-```js
-describe('Blog app', function() {
-  beforeEach(function() {
-    cy.request('POST', 'http://localhost:3003/api/testing/reset')
-    // create here a user to backend
-    cy.visit('http://localhost:3000')
-  })
-
-  it('Login form is shown', function() {
-    // ...
-  })
-
-  describe('Login',function() {
-    it('succeeds with correct credentials', function() {
-      // ...
-    })
-
-    it('fails with wrong credentials', function() {
-      // ...
-    })
-  })
-})
-```
-
-<i>Optional bonus exercise</i>: Check that the notification shown with unsuccessful login is displayed red.
-
-#### 5.19: Blog List End to end testing, step3
-
-做一个测试，检查一个登录的用户是否可以创建一个新的博客。
-
-测试的结构可以是这样的。
-
-```js
-describe('Blog app', function() {
-  // ...
-
-  describe('When logged in', function() {
-    beforeEach(function() {
-      // log in user here
-    })
-
-    it('A blog can be created', function() {
-      // ...
-    })
-  })
-
-})
-```
-
-该测试必须确保一个新的博客被添加到所有博客的列表中。
-
-#### 5.20: Blog List End to end testing, step4
-
-做一个测试，检查用户是否可以喜欢一个博客。
-
-#### 5.21: Blog List End to end testing, step5
-
-做一个测试，确保创建博客的用户可以删除它。
-
-<i>Optional bonus exercise:</i> also check that other users cannot delete the blog.
-
-#### 5.22: Blog List End to end testing, step6
-
-做一个测试，检查博客是否按照喜欢程度排序，喜欢最多的博客排在前面。
-
-这个练习比之前的练习要棘手一些。一个解决方案是为包裹博客内容的元素添加一个特定的类，并使用[eq](https://docs.cypress.io/api/commands/eq#Syntax)方法来获取特定索引中的博客元素。
-
-```js
-cy.get('.blog').eq(0).should('contain', 'The title with the most likes')
-cy.get('.blog').eq(1).should('contain', 'The title with the second most likes')
-```
-
-注意，如果你连续多次点击一个喜欢的按钮，你可能最终会遇到问题。这可能是因为Cypress的点击速度太快了，以至于它没有时间在点击之间更新应用的状态。对此的一个补救措施是，在所有点击之间等待喜欢的数量更新。
-
-这是本章节的最后一个练习，是时候将你的代码推送到github，并在[练习提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中标记你完成的练习。
+这是本节的最后一个练习，现在把代码推送到 GitHub，并在[练习提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中标记完成的练习。
 
 </div>

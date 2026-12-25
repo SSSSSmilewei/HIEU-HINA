@@ -165,8 +165,10 @@ There are a total of 407428 values in 'logical_operator'
 ```python
 print("The 0th item in this 'logical_operator' is: {}".format(logical_operator.iloc[0]))
 print("The 239536th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239536]))
-print("The 239537th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239537]))```
-````
+print("The 239537th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239537]))
+```
+
+</details>
 
 ```python
 print("The 0th item in this 'logical_operator' is: {}".format(logical_operator.iloc[0]))
@@ -837,5 +839,3 @@ babynames.head(5)
 Manipulating `DataFrames` 不是一天就能掌握的技能。由于 `pandas` 的灵活性，从点 A 到点 B 有许多不同的方法。我们建议尝试多种不同的方法来解决同一问题，以获得更多练习并更快地达到精通水平。
 
 接下来，我们将开始深入挖掘分组数据的机制。
-
-</details>

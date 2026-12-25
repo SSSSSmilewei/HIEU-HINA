@@ -117,4 +117,15 @@ describe("OJ 里的 AI", () => {
     for (let i = 0; i < OJ_AI_DAILY_LIMIT; i++) expect((await call("me", "POST", "/api/oj/ai/hint", { problem: "cs61a/lab01/digit", files })).status).toBe(200);
     expect((await call("me", "POST", "/api/oj/ai/hint", { problem: "cs61a/lab01/digit", files })).status).toBe(429);
   });
+
+  test("AI 没回应时不扣次数；同时发很多请求也不会超过上限", async () => {
+    const { call, login, env } = setup();
+    await login();
+    globalThis.fetch = (async () => new Response("busy", { status: 500 })) as unknown as typeof fetch;
+    for (let i = 0; i < 3; i++) expect((await call("me", "POST", "/api/oj/ai/hint", { problem: "cs61a/lab01/digit", files })).status).toBe(502);
+    expect((await env.DB.prepare("SELECT count FROM oj_ai_usage").first<{ count: number }>())?.count).toBe(0);
+    fake("提示");
+    const all = await Promise.all(Array.from({ length: OJ_AI_DAILY_LIMIT + 10 }, () => call("me", "POST", "/api/oj/ai/hint", { problem: "cs61a/lab01/digit", files })));
+    expect(all.filter((r) => r.status === 200).length).toBe(OJ_AI_DAILY_LIMIT);
+  });
 });

@@ -28,7 +28,7 @@
 
 1. **提高时钟频率**，$f_s$，从而减少每周期时间。如果你是一名构建系统的计算机工程师，为了提高性能，你首先可能做的就是通过转动时钟速度的曲柄来改变“心率”。
 
-    对于当今的技术，我们已经达到了实际最大值——通用计算机约为 5GHz。由于功耗和**功耗墙**，我们基本上已经停在那里，也就是说，我们根本无法让这些芯片保持足够低的温度以大幅提升速度。见图 fig-moores-multicore。
+    对于当今的技术，我们已经达到了实际最大值——通用计算机约为 5GHz。由于功耗和**功耗墙**，我们基本上已经停在那里，也就是说，我们根本无法让这些芯片保持足够低的温度以大幅提升速度。见下图。
 1. **降低 CPI**，即每条指令的周期数。由于我们无法提高完成单条指令的速度，我们转而关注在同一周期内完成多条指令。我们已经简要讨论了**指令级并行**[^ilp]；在本单元中，我们还介绍了 [SIMD 架构](#sec-simd)，其中一条指令操作多个数据流。SIMD 可以看作在一个周期内完成多条指令的一种方式。
 
 1. **同时执行多个任务**。在铁律之外，我们还可以利用**多个 CPU** 来执行相关或不相关的任务（见[下文](#sec-task-plp)）。
@@ -83,19 +83,19 @@
 
 [^multicore-terminology]:（学究式脚注）微处理器是单个集成电路上的处理器。多处理器就是[上面](#sec-multiprocessor)描述的执行模型。因此，**多核处理器**实际上应该被称为“多处理器微处理器”，但如今大多数人使用前者，因为后者存在命名冗余。为什么多处理器术语如此令人困惑？因为许多相关的并行处理思想是同时被探索的，而且它们现在都在使用。
 
-该模型如 fig-multicore-model 所示。处理器 0 和处理器 1 是这个双核多核处理器中的两个核心。
+该模型如下图所示。处理器 0 和处理器 1 是这个双核多核处理器中的两个核心。
 
 ![多核处理器平面图的近视图：两个或更多带标签的核心、私有的 L1 缓存、共享的末级缓存或系统代理，以及作为简化方框的时钟域或电源域。核心间通信路径展示了共享硅片的硬件线程与独立芯片的对比。](https://notes.cs61c.org/content/parallel-tlp/images/multicore-model.png)
 
 *多核处理器执行模型强制采用共享内存模型。*
 
-> **注**：显示 fig-multicore-model 的说明
+> **注**：下图的说明
 >
 > * 每个核心都有自己的数据通路，以及自己的控制单元、自己的程序计数器和自己的寄存器堆。因此，每个核心都可以完全自主运行；一个核心可以执行 `add`，而另一个核心使用完全独立的寄存器执行 `sub` 指令。
 > * 两个核心访问同一内存（即，我们不会将内存硬件需求翻倍）。[^vm] 这就是**共享内存模型。**
 > * 两个核心还访问相同的 I/O 接口。
 >
-> [^vm]:  我们在 fig-multicore-model 中没有展示缓存，但每个核心都会有自己的 L1 和 L2 缓存。我们将在后续章节讨论 [虚拟内存](#sec-virtual-memory)。
+> [^vm]:  我们在图中没有展示缓存，但每个核心都会有自己的 L1 和 L2 缓存。我们将在后续章节讨论 [虚拟内存](#sec-virtual-memory)。
 
 本章探讨多核系统的设计：
 
@@ -112,165 +112,149 @@ hw.perflevel1.physicalcpu: 6
 hw.physicalcpu: 10
 ```
 
-1. How do different processors (cores) share data? Via a shared-memory multiprocessor, as discussed [above](#sec-multiprocessor).
+1. 不同的处理器（核心）如何共享数据？通过[上文](#sec-multiprocessor)讨论过的共享内存多处理器。
 
-1. How do different processors coordinate/communicate? We will discuss this more when we cover [synchronization](#sec-locks). At a high-level:
+1. 不同的处理器如何协调和通信？我们将在讲到[同步](#sec-locks)时进一步讨论。从高层来看：
 
-    * Shared variables in memory and load/store instructions
-    * Coordinated access to shared data through synchronization primitives (e.g., locks) that restrict access to one processor at a time
+    * 内存中的共享变量以及 load/store 指令
+    * 通过同步原语（例如锁）协调对共享数据的访问，这些原语限制同一时刻只有一个处理器能够访问
 
-[^apple-m4]: Read more about Apple's performance and efficiency cores on [Wikipedia](https://en.wikipedia.org/wiki/Apple_M4) and the 2024 Apple press release, ["Apple introduces M4 Pro and M4 Max"](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/).
+[^apple-m4]: 关于 Apple 的性能核与能效核，可阅读 [Wikipedia](https://en.wikipedia.org/wiki/Apple_M4) 以及 Apple 2024 年的新闻稿 [“Apple introduces M4 Pro and M4 Max”](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)。
 
-### More Parallel Computing Systems
+### 更多并行计算系统
 
-Parallelism exists at different scales—beyond the multicore systems we discuss in this course.
+并行性存在于不同的尺度上，并不限于本课程讨论的多核系统。
 
-Historically, **parallel computing systems** primarily referred to **distributed computing systems** where multiple machines were wired via Ethernet to work on pieces of a pre-divided job. Nowadays, distributed computing systems refer to **supercomputers** and **datacenters**. The former are massive server racks found in national labs and crunch through floating-point data for climate simulations, neural networks and more.[^savio] The latter are the systems that power our cloud computing frameworks today.
+历史上，**并行计算系统**主要指**分布式计算系统**，即多台机器通过以太网连接，各自处理一项预先划分好的作业中的一部分。如今，分布式计算系统指的是**超级计算机**和**数据中心**。前者是国家实验室中的大型服务器机架，为气候模拟、神经网络等任务处理海量浮点数据。[^savio] 后者则是支撑当今云计算框架的系统。
 
-[^savio]: Read about the [Savio supercomputer](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio) at UC Berkeley.
+[^savio]: 可阅读有关加州大学伯克利分校 [Savio 超级计算机](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio)的介绍。
 
+![Google 位于艾奥瓦州康瑟尔布拉夫斯的数据中心走道广角内景照片，可见成排的服务器机架、线缆桥架和顶部照明。](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
 
-![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
+*位于艾奥瓦州康瑟尔布拉夫斯的 Google 数据中心。[Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html)，[Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/)。*
 
-*Google Datacenter, in Council Bluffs, Iowa. [Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html), [Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/).*
+想进一步了解**仓库级计算**（warehouse-scale computing），请查看本课程的附加讲座。
 
+## 线程
 
-To learn more about **warehouse-scale computing**, check out the bonus lectures in this course.
+### 学习成果
 
-## Threads
+* 定义线程、程序和进程。
+* 区分软件线程与硬件线程。
+* 解释操作系统如何（以及为什么！）执行上下文切换。
+* 从高层解释单核处理器如何运行多线程程序，以及多核处理器如何加快此类程序的执行。
 
-### Learning Outcomes
-
-* Define thread, program, and process.
-* Differentiate between software thread and hardware threads.
-* Explain how (and why!) the OS performs context switches.
-* Explain at a high-level how single-core processors can run multithreaded programs, and how multicore processors can speed up execution of such programs.
-
-
-> **注**：🎥 Lecture Video
+> **注**：🎥 讲座视频
 >
 > 🎥 官方讲座视频（YouTube）：《[CS61C FA20] Lecture 33.3 - Thread-Level Parallelism I: Threads》<https://www.youtube.com/embed/86m2GDIlcxA>
 
 >
 
+**线程**（thread，即 **thread of execution**“执行线程”的简称）是单一的指令流。**进程**（process）是当前正在运行的程序的一个实例。一个进程可以只由一个线程的执行构成，也可以由多个**并发**执行的线程构成。
 
-A **thread** (short for a **thread of execution**) is a single stream of instructions. A **process** is an instance of a currently running program. A process is composed of a single thread's execution, or multiple threads, which execute **concurrently**.
+线程是描述和思考并行性的一种简便方式，但它的实现相当复杂，超出了本课程的范围。尽管如此，我们仍会介绍一些细节，帮助你理解**线程执行模型**。
 
-Threads are an easy way to describe/think about parallelism, but their implementation is quite complicated and out of the scope of this course. Nevertheless, we describe some details that will help you understand the **thread model of execution**.
+### 线程执行模型
 
-### Thread model of execution
+#### 线程状态
 
-#### Thread state
+每个线程都维护如下图所示的状态：
 
-Each thread maintains state as shown in fig-single-multi-thread:
+* 自己的寄存器值（包括栈指针）
+* 自己的程序计数器（PC）值
+* 与其他线程共享的内存（堆、全局变量）
 
-* Values of its own registers (including stack pointer)
-* Value of its own program counter (PC)
-* Shared memory (heap, global variables) with other threads
+![并排的两幅进程示意图：左侧进程框内是一个执行线程，只有一个栈和一套寄存器上下文；右侧进程框内是多个线程，各自有独立的栈指针区域，但共享代码段和堆段。标注突出了哪些内容是每个线程各有一份、哪些是共享的。](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
 
+*单线程进程与多线程进程。*
 
-![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
+#### Fork-Join 模型
 
-*Single-threaded process vs. multi-threaded process.*
+我们假设多线程进程按下图所示的 **fork-join 模型**运行：
 
+![Fork-join 时间线：主线程先串行执行，随后在 fork 点分出若干并发执行的子线程段，每段都标有各自的时间区间；在 join 屏障处所有路径重新同步，汇合回主线程上的单一后续执行流。竖直的同步线标出了 fork 和 join 事件。](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
 
-#### Fork-Join Model
+*随时间推移的 fork-join 模型，主线程上分出多个并行任务。**上图**：并行任务 I 由并发线程 A、B、C 组成；任务 II 由 A、B、C、D 组成；任务 III 由 A、B 组成。**下图**：主线程 fork 出并行任务 I 的三个线程，然后 join；再 fork 出并行任务 II 的四个线程，然后 join；再 fork 出并行任务 III 的两个线程，然后 join 并结束执行。*
 
-We assume that multi-threaded processes run using the **fork-join model** in fig-fork-join:
+* “主线程”顺序执行，直到遇到第一个并行任务区域。
+* **Fork（派生）**：遇到第一个并行任务区域时，主线程创建一组并行子线程，它们各自执行到结束。
+* **Join（汇合）**：子线程完成各自的并行任务区域后，进行同步并终止，只剩下主线程。之后主线程顺序执行，直到需要 fork 出另一个并行任务区域。
 
-
-![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
-
-*Fork-join model over time with multiple parallel tasks off the main thread. **Top**: Parallel Task I is composed of concurrent threads A, B, C; Task II is composed of A, B, C, and D; Task III is composed of A, B. **Bottom**: Main Thread forks into the three threads for Parallel Task I, then joins, then forks into the four threads for Parallel Task II, then joins, then forks into the two threads for Parallel Task III, then joins and finishes execution.*
-
-
-* The "main thread" executes sequentially until the first parallel task region.
-* **Fork**: When the first parallel task region is encountered, the main thread then creates a team of parallel subthreads, which execute to completion.
-* **Join**: When subthreads complete their parallel task region, they synchronize and terminate, leaving only the main thread. The main thread then executes sequentially until it needs to fork another parallel task region.
-
-
-> **注意**：Multi-threaded programs can run on single-core _and_ multi-core systems!
+> **注意**：多线程程序既可以在单核系统上运行，_也可以_在多核系统上运行！
 >
-> A thread is simply a single stream of instructions that must be executed sequentially to perform some task. Up until now, we have effectively called this a "program" or "process." Given the above definition, it is therefore possible to execute a multi-threaded program on **both multi-core and single-core architectures.**
+> 线程不过是为完成某项任务而必须顺序执行的单一指令流。到目前为止，我们实际上一直把它称作“程序”或“进程”。根据上述定义，多线程程序**在多核和单核架构上都可以**执行。
 >
-> Revisiting our terminology from an [earlier section](#sec-flynns-taxonomy):
+> 回顾[前面章节](#sec-flynns-taxonomy)中的术语：
 >
 
 > 此处官方笔记嵌入了另一节的内容（#tab-hw-sw-parallelism），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 >
-> Threads enable **concurrent** execution of different parts of a process. Multicore systems enable **parallel** execution of multiple threads.
+> 线程使同一进程的不同部分能够**并发**执行。多核系统使多个线程能够**并行**执行。
 >
 
+### 关于线程的警告
 
-### A Warning about Threads
+来自加州大学伯克利分校荣休教授 Edward Lee：
 
-From UC Berkeley Professor Emeritus Edward Lee:
-
-> Although threads seem to be a small step from sequential
-computation, in fact, they represent a huge step. They discard the most essential and appealing properties of sequential computation: understandability, predictability, and determinism. Threads, as a model of computation, are wildly nondeterministic, and the job of the programmer becomes one of pruning that nondeterminism.
+> 线程看起来只是从顺序计算迈出的一小步，实际上却是巨大的一步。它们丢掉了顺序计算最本质、最吸引人的性质：可理解性、可预测性和确定性。作为一种计算模型，线程具有极强的不确定性，程序员的工作就变成了修剪这种不确定性。
 >
-> -- "The Problem with Threads." Edward Lee[^lee]
+> —— “The Problem with Threads.” Edward Lee[^lee]
 
-[^lee]: Edward A. Lee. "The Problem with Threads."
-[Technical Report No. UCB/EECS-2006-1](http://www.eecs.berkeley.edu/Pubs/TechRpts/2006/EECS-2006-1.html). January 2006.
-See also: _Computer_ 39, 5 (May 2006), 33–42. [DOI](https://doi.org/10.1109/MC.2006.180)
+[^lee]: Edward A. Lee，“The Problem with Threads”，
+[技术报告编号 UCB/EECS-2006-1](http://www.eecs.berkeley.edu/Pubs/TechRpts/2006/EECS-2006-1.html)，2006 年 1 月。
+另见：_Computer_ 39, 5（2006 年 5 月），33–42。[DOI](https://doi.org/10.1109/MC.2006.180)
 
-As we will see over the next few sections, thread-level programming is **hard**.
+在接下来的几节中我们将看到，线程级编程是很**难**的。
 
-### Executing Threads on Hardware
+### 在硬件上执行线程
 
-We are so sorry,[^note-terminology] but we will introduce one more set of terms to describe how threading works in hardware:
+非常抱歉，[^note-terminology] 我们还要再引入一组术语，用来描述线程在硬件中是如何工作的：
 
-* A **software thread** is one of the threads that composes a multi-thread process. When we colloquially say "thread," we are usually referring to a software thread.
-* Each core provides one (or more) **hardware threads** that actively execute instructions.
-* An **active thread** is a software thread that is currently mapped to a hardware thread and executing. All software threads that are not active wait until they are able to execute.
+* **软件线程**是组成多线程进程的某一个线程。日常口头所说的“线程”通常指软件线程。
+* 每个核心提供一个（或多个）实际执行指令的**硬件线程**。
+* **活动线程**是当前被映射到某个硬件线程上并正在执行的软件线程。所有非活动的软件线程都要等待，直到能够执行。
 
-[^note-terminology]: From an [earlier section](#sec-flynns-taxonomy): "Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism."
+[^note-terminology]: 引自[前面的章节](#sec-flynns-taxonomy)：“由于处理器设计突然转向并行，与并行性相关的术语有**很多**，而且彼此关系密切。”
 
-A special program called the **Operating System** "multiplexes"[^multiplex] multiple software threads onto the available hardware threads. With the OS's help, a single-core CPU can "concurrently" execute many threads by time-sharing the processor between the threads, as shown in fig-process-v-time-threads.
+一个称为**操作系统**的特殊程序会把多个软件线程“多路复用”（multiplex）[^multiplex] 到可用的硬件线程上。在操作系统的帮助下，单核 CPU 可以让多个线程分时使用处理器，从而“并发”地执行许多线程，如下图所示。
 
-[^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](#sec-mux)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
+[^multiplex]: **多路复用**（multiplex）指把多个通道合并到一个共享通道上（例如 [MUX](#sec-mux)）。在这里，可以把多路复用理解为让多个软件线程“分时共享”同一个硬件线程的一种方式。
 
+![堆叠时间线，对比只含一个线程的进程与展开为多个控制线程的进程。竖直的时间线表示程序计数器在前进；多线程版本复制了指令指针轨迹，或表现出同一地址空间内的并发执行片段。](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
 
-![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
+*单核 CPU 上执行多个线程时，进程随时间推移的情况。*
 
-*Process over time when executing multiple threads on a single-core CPU.*
-
-
-### The OS: Thread Context Switch
-
+### 操作系统：线程上下文切换
 
 > 此处官方笔记嵌入了另一节的内容（#sec-os-overview），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
-On most modern computers, the number of active threads is much larger than the number of available cores, so most (software) threads are idle at any given time. The OS is responsible for (among other tasks) managing which threads get run on which CPU via a process called **context switching**.
+在大多数现代计算机上，活动线程的数量远大于可用核心的数量，因此在任一时刻，大多数（软件）线程都处于空闲状态。操作系统通过称为**上下文切换**（context switching）的过程来管理哪些线程在哪个 CPU 上运行（这是它的众多任务之一）。
 
-The OS performs a **thread context switch** for two main reasons:
+操作系统执行**线程上下文切换**主要有两个原因：
 
-* Switch out blocked threads (e.g., cache miss, user input, network access, disk access). The OS switches to another thread to avoid stalling the CPU for an extended amount of time.
-* Timer (e.g., switch active thread every 1 ms). The OS switches to another thread to allow multiple threads to execute concurrently, even when hardware threads are limited.
+* 换出被阻塞的线程（例如缓存缺失、用户输入、网络访问、磁盘访问）。操作系统切换到另一个线程，避免 CPU 长时间停顿。
+* 定时器（例如每 1 ms 切换一次活动线程）。即使硬件线程有限，操作系统也会切换到另一个线程，使多个线程能够并发执行。
 
+> **注**：操作系统使线程并发成为可能
+> 操作系统利用上下文切换，营造出许多活动线程在并发执行的假象。
 
-> **注**：The OS enables thread concurrency
-> The OS uses context switching to give the illusion of many active, concurrently executing threads.
+要切换到进程中的另一个线程，操作系统会执行以下步骤：
 
+1. 中断旧软件线程的执行，将它从硬件线程上移下来。把旧软件线程的状态（例如寄存器值（包括 PC 值）和栈指针）保存到内存中。由于同一进程中的线程共享内存，内存相关的各种表可以保留。[^vm]
+1. 开始执行另一个软件线程。把它的状态（包括该线程的 PC 值）装入硬件线程的寄存器。然后读取 PC 的值（即新的活动线程下一条指令的地址），让硬件线程开始运行。
 
-To switch to a different thread in the process, the OS does the following:
+[^vm]: 这里的“内存相关的各种表”是口语化的说法，指为加快该进程的内存访问所需的全部附加信息，也就是缓存和[虚拟内存页表](#sec-virtual-memory)。
 
-1. Removes the old software thread from the hardware thread by interrupting its execution. Save the old software thread's state, e.g., register values (including PC value) and stack pointer to memory. Because threads in the same process share memory, we keep any memory tables.[^vm]
-1. Start executing a different software thread. Load its state into the hardware thread's registers (including the thread's PC value). Then, run the hardware thread by reading the value of the PC (which is the address of the next instruction of the newly active thread).
+操作系统也可以通过上下文切换来多路复用不同的进程。进程上下文切换的内容留到[后面的章节](#sec-context-switch-process)介绍。
 
-[^vm]: We use the term "memory tables" colloquially here to refer to all extra information to speed up memory access needed for this particular process. We mean caches and [virtual memory page tables](#sec-virtual-memory).
+### 硬件多线程
 
-The OS can also perform context switches to multiplex different processes. We leave the description of process context switches to a [later section](#sec-context-switch-process)
+到目前为止，我们一直认为**一个核心**上运行**一个硬件线程**。有些架构支持**硬件多线程**（hardware multithreading），即在同一个核心上运行*多个硬件线程*。
 
-### Hardware Multithreading
+* **逻辑 CPU**：实际上就是硬件线程的数量。
+* **物理 CPU** 是硬件核心的真实数量；由于多线程，每个核心都可能对应多个逻辑 CPU。
 
-Up until now we have maintained that **one core** has **one hardware thread** running on it. Some architectures can support **hardware multithreading**—when we run *m*ultiple hardware threads* on the same core.
-
-* **Logical CPUs**: Effectively, the number of hardware threads.
-* **Physical CPUs** are the true number of hardware cores, where each core could potentially have multiple logical CPUs due to multithreading.
-
-Intel chips use hardware multithreading[^intel], whereas many modern Apple chips do not. The below `lscpu` command[^hive-lscpu] run on our course hive machines tells us that we have six physical cores and two threads per core for a total of 12 logical CPUs.
+Intel 芯片使用硬件多线程[^intel]，而许多现代 Apple 芯片则不使用。下面是在课程 hive 机器上运行 `lscpu` 命令[^hive-lscpu]的结果，它告诉我们这台机器有 6 个物理核心，每个核心 2 个线程，共 12 个逻辑 CPU。
 
 ```bash
 
@@ -302,7 +286,7 @@ Vendor ID:                GenuineIntel
 
 >
 
-简而言之——硬件多线程模型见图 fig-hardware-multithreading。在这里，每个核心可以同时运行多个线程。这两个硬件线程共享诸如 cache、ALU 单元等资源，但拥有各自独立的状态（PC、寄存器等）。这种设计利用了“摩尔定律”，因为晶体管数量充足。
+硬件多线程的模型简要地画在下图中。在这里，每个核心可以同时运行多个线程。这两个硬件线程共享缓存、ALU 单元等资源，但拥有各自独立的状态（PC、寄存器等）。这种设计利用了“摩尔定律”带来的充裕晶体管数量。
 
 ![一个核心对外呈现多个硬件线程上下文的框图，各线程上下文拥有独立的 PC 和寄存器堆，同时共享执行单元与缓存，用以说明同时多线程或超线程式的重叠执行。](https://notes.cs61c.org/content/parallel-tlp/images/hardware-multithreading.png)
 
@@ -461,7 +445,7 @@ for (int i=0; i<100; i++) {
 
 ### OpenMP 之外
 
-并行编程没有通用的解决方案。OpenMP 假设采用 fork-join 模型，不过不同应用需要不同的模型。tab-tlp-pros-cons 列出了 OpenMP 并行编程模型的优点。
+并行编程没有通用的解决方案。OpenMP 假设采用 fork-join 模型，不过不同应用需要不同的模型。下表列出了 OpenMP 并行编程模型的优缺点。
 
 | 假设 | 优点 | 缺点 |
 | :-- | :-- | :-- |
@@ -682,7 +666,7 @@ openmp,simd,tiled: 0.069595 seconds
 
 ### DGEMM 13：GCC 优化
 
-同样，让我们在 tab-dgemm-gcc-mimd 中使用不同的 `gcc` 优化标志进行编译。在某些优化标志下，SIMD 的运行速度大致相当。但总体而言，OpenMP 多线程版本运行得很快；这种只需极少代码修改就能获得的性能提升格外有吸引力。
+同样，让我们使用不同的 `gcc` 优化标志进行编译，结果见下表。在某些优化标志下，SIMD 的运行速度大致相当。但总体而言，OpenMP 多线程版本运行得很快；这种只需极少代码修改就能获得的性能提升格外有吸引力。
 
 *不同优化标志下多线程 DGEMM 的运行时间（单位：秒）。*
 
@@ -873,7 +857,7 @@ pi = 3.142425985001
 
 **【并行化 3：扩大规模】**
 
-扩大规模：`num_steps` = 10{sup}`6`
+扩大规模：`num_steps` = 10<sup>6</sup>
 
 ```c
 #include <stdio.h>
@@ -919,10 +903,8 @@ pi = 3.141592653590
 
 验证有多少位数字是正确的！
 
-<!-- tab-set -->
-
 本示例改编自 SC08 的 OpenMP “Hands On Tutorial”。[^openmp-sc08] 查看原始[幻灯片 PDF](https://www.openmp.org/wp-content/uploads/omp-hands-on-SC08.pdf)。
-[^openmp-sc08]: Tim Mattson and Larry Meadows, SC08 OpenMP “Hands On Tutorial.” 2008. [访问 OpenMP 网站](https://www.openmp.org/uncategorized/sc08-openmp-hands-on-tutorial-available/)
+[^openmp-sc08]: Tim Mattson 与 Larry Meadows，SC08 OpenMP “Hands On Tutorial”，2008 年。 [访问 OpenMP 网站](https://www.openmp.org/uncategorized/sc08-openmp-hands-on-tutorial-available/)
 
 ### 示例 3：进一步了解 `for` 指令
 
@@ -1020,16 +1002,6 @@ int main(void) {
 }
 ```
 
-<!-- tab-set-->
-
-
-
-
-
-<!-- GOT TO HERE
-
-make two different tab sets, which are synced-->
-
 **【解释 1】**
 
 重复工作。for 循环重复 12 次，因此每个数组元素被赋值 12 次。
@@ -1050,4 +1022,3 @@ make two different tab sets, which are synced-->
 
 与代码 3 和代码 4 相同。与代码 4 一样，循环工作共享由 OpenMP 进行规划，不过由于组合指令 `#pragma omp parallel for`，代码更具可读性。
 
-<!-- tab-set-->

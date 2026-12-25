@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-alias",
+  "type": "choice",
+  "origin": "review",
+  "title": "类型别名",
+  "prompt": "`type Km = i32;` 之后，`Km` 和 `i32` 的值能直接相加吗？",
+  "options": [
+   "能，别名就是同一个类型",
+   "不能，它们是两种类型",
+   "能，但需要 `as`"
+  ],
+  "answer": 0,
+  "explain": "别名只是换个名字；要得到不能混用的新类型，用 newtype。"
+ },
+ {
+  "id": "q-never",
+  "type": "choice",
+  "origin": "review",
+  "title": "永不返回",
+  "prompt": "返回类型写 `!` 的函数表示什么？",
+  "options": [
+   "永远不会返回",
+   "返回空值 `()`",
+   "返回布尔值的取反"
+  ],
+  "answer": 0,
+  "explain": "例如 `panic!`、无限循环。它的类型可以当作任意类型使用。"
+ }
+]

@@ -44,23 +44,21 @@ There are two major motivations for virtual memory, which was conceived in the 1
 
 **[Motivation 1: Limited Memory]**
 
-Virtual memory removes programming burdens of a small, limited amount of main memory. Without virtual memory, we run into situations like fig-physical-mem-too-small.
+Virtual memory removes programming burdens of a small, limited amount of main memory. Without virtual memory, we run into situations like the figure below.
 
 ![](https://notes.cs61c.org/content/vm/images/physical-mem-too-small.png)
 
 *What happens if physical memory is too small?*
 
-In fig-physical-mem-too-small, main memory is 1 GiB = $2^{30}$ bytes, which is smaller than an RV32I's program address space (a 32-bit architecture, meaning $2^{32}$ bytes = 4 GiB of addressable memory). We consider a scenario where we map each of the  lower $2^{30}$ bytes of the address space onto the available $2^{30}$ bytes of physical RAM. However, accesses to higher parts of the address space (addresses above `0x0FFFFFFF`) would crash because they refer to locations that don't exist.
+In the figure above, main memory is 1 GiB = $2^{30}$ bytes, which is smaller than an RV32I's program address space (a 32-bit architecture, meaning $2^{32}$ bytes = 4 GiB of addressable memory). We consider a scenario where we map each of the  lower $2^{30}$ bytes of the address space onto the available $2^{30}$ bytes of physical RAM. However, accesses to higher parts of the address space (addresses above `0x0FFFFFFF`) would crash because they refer to locations that don't exist.
 
 **[Motivation 2: Sharing Memory]**
 
-Virtual memory allows for efficient and safe sharing of memory among several programs. Without virtual memory, we run into situations like fig-two-programs-same-mem.
+Virtual memory allows for efficient and safe sharing of memory among several programs. Without virtual memory, we run into situations like the figure below.
 
 ![Diagram of two separate programs, Program 1 and Program 2, each issuing a memory access to the same address 0x400 in a single shared physical memory, illustrating the risk of one program's data overwriting the other's without virtual memory protection.](https://notes.cs61c.org/content/vm/images/two-programs-same-mem.png)
 
 *How do two programs share the same memory? 
-
-<!-- TODO make these diagrams better. kind of light coloring-->
 
 *
 
@@ -87,7 +85,7 @@ In a [previous section](#sec-address-space), we have defined the **address space
 * The **physical address space** is the set of addresses that map to actual physical locations in main memory.
 * We will call main memory **physical memory** to differentiate it from virtual memory.
 
-Virtual memory means that when run, 32-bit programs will all use the same 4GiB address space (addresses `0x00000000` to `0xFFFFFFFF`), as shown in fig-illusion-of-virtual-address-space. This means that virtual addresses used by separate processes may conflict and overlap (i.e., three separate processes may try to write to the virtual address `0x50000000`).
+Virtual memory means that when run, 32-bit programs will all use the same 4GiB address space (addresses `0x00000000` to `0xFFFFFFFF`), as shown in the figure below. This means that virtual addresses used by separate processes may conflict and overlap (i.e., three separate processes may try to write to the virtual address `0x50000000`).
 
 ![Diagram of several separate 32-bit processes, each drawn with its own identical 0x00000000-to-0xFFFFFFFF virtual address space, illustrating that overlapping virtual addresses used by different processes are an illusion resolved by address translation.](https://notes.cs61c.org/content/vm/images/illusion-of-virtual-address-space.png)
 
@@ -95,9 +93,9 @@ Virtual memory means that when run, 32-bit programs will all use the same 4GiB a
 
 **Address translation** supports protection between processes (Motivation 2). When a process provides a virtual address, a "memory manager"[^memory-manager] translates it into a **physical address**, which can then be used to access the data at a physical location in main memory. In this way, the virtual address `0x50000000` for three separate processes will map to three separate locations in physical memory.
 
-[^memory-manager]: The "memory manager" cloud shown in fig-translate-to-physical-address is implemented with a combination of hardware (memory controller) and software (operating system). We discuss this more in the [next section](#sec-memory-manager).
+[^memory-manager]: The "memory manager" cloud shown in the figure below is implemented with a combination of hardware (memory controller) and software (operating system). We discuss this more in the [next section](#sec-memory-manager).
 
-Address translation is the key to mapping virtual address spaces from different processes to the singular physical address space provided by physical memory, as shown in fig-translate-to-physical-address.
+Address translation is the key to mapping virtual address spaces from different processes to the singular physical address space provided by physical memory, as shown in the figure below.
 
 ![](https://notes.cs61c.org/content/vm/images/translate-to-physical-address.png)
 
@@ -144,7 +142,7 @@ $ getconf PAGESIZE
 
 [^why-48-bit]: Why 48 bits virtual? The course hive machines are Intel x86-64, which should mean 64-bit-wide virtual addresses. Put simply 64-bit is huge, and 48-bit is good enough (address space of 256 TiB). When 64-bit pointers are used, the CPU just reads the lower 48 bits. Read more on [StackOverflow](https://stackoverflow.com/questions/6716946/why-do-x86-64-systems-have-only-a-48-bit-virtual-address-space).
 
-Memory translation maps a Virtual Page Number (VPN) to a Physical Page Number (PPN). fig-vpn-to-ppn illustrates the translation of 32-bit virtual addresses to 48-bit physical addresses, where the page size is 4 KiB ($= 2^{12}$ B).
+Memory translation maps a Virtual Page Number (VPN) to a Physical Page Number (PPN). The figure below illustrates the translation of 32-bit virtual addresses to 48-bit physical addresses, where the page size is 4 KiB ($= 2^{12}$ B).
 
 ![](https://notes.cs61c.org/content/vm/images/vpn-to-ppn.png)
 
@@ -152,7 +150,7 @@ Memory translation maps a Virtual Page Number (VPN) to a Physical Page Number (P
 
 * A virtual address is decomposed into a **virtual page number (VPN)** and a **page offset**. For a 32-bit virtual address with 4 KiB pages, the VPN is the upper 20 bits and the page offset is the lower 12 bits.
 * A physical address is decomposed into a **physical page number (PPN)** and a **page offset**. For a 48-bit physical address with 4 KiB pages, the PPN is the upper 28 bits and the page offset is the lower 12 bits.
-* As shown in fig-vpn-to-ppn, the address translation mechanism of virtual memory works regardless of whether physical memory is smaller _or_ larger than the virtual address space capacity.
+* As shown in the figure above, the address translation mechanism of virtual memory works regardless of whether physical memory is smaller _or_ larger than the virtual address space capacity.
 
 > **Tip:** Quick Check
 >
@@ -234,13 +232,13 @@ We discuss the fine-grained details of page tables in [another section](#sec-pag
 
 #### Case I: Page Is In Memory
 
-Consider a scenario where a process has a 32-bit virtual address space, and physical memory is 16 KiB and paged into four 4 KiB pages. There are four steps to address translation, as shown by fig-address-translation-i's animation. For now, conceptually, a page table entry is valid if it has a physical page number (PPN) and invalid if it is labeled "disk".
+Consider a scenario where a process has a 32-bit virtual address space, and physical memory is 16 KiB and paged into four 4 KiB pages. There are four steps to address translation, as shown by the animation above. For now, conceptually, a page table entry is valid if it has a physical page number (PPN) and invalid if it is labeled "disk".
 
 > 🎥 Official Lecture Video (YouTube): "Animation that steps through the enumerated text in this section about address translation . Access [original Google Slides](https://docs.google.com/presentation/d/1GtFuG_Oyo6V_ZrY37R5UM7arrzluN5nnuiUuSus-RLE/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vQOMr3azgvCiLNd6mZyisZqT4gs0-P6I7phPyt7o5KNOE3fJCqPJ-yiyyKixNPxbyMF0CjazcKaAxEH/pubembed?start=false&loop=false>
 
 *Address Translation, Case I: The target page is in memory.*
 
-> **Note:** Explanation for fig-address-translation-i
+> **Note:** Explanation for the figure above
 >
 > 1. **Program requests a memory access at a virtual address (VA).** Here, load byte @ address `0xFFFF F004` to register `t0`. The value `0xFFFF F004` is a virtual address (VA).
 > 2. **Translate the virtual address to physical address** (i.e., location in memory).
@@ -252,13 +250,13 @@ This case is predicated on our page table entry being valid. A valid page table 
 
 #### Case II: Page Fault
 
-We continue our scenario with the same process. Now, suppose that the next memory access triggers a page fault, as shown in fig-address-translation-ii's animation.
+We continue our scenario with the same process. Now, suppose that the next memory access triggers a page fault, as shown in the animation below.
 
 > 🎥 Official Lecture Video (YouTube): "Animation that steps through the enumerated text in this section about address translation. Access [original Google Slides](https://docs.google.com/presentation/d/1F5Y4renut4fcXZh05XArHGSJY4t_0QqvAhba5kAW8No/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vTbLQECEMErmE2XPTIZjqwzMUdTYvmZWxYvMa1yvFqvBQ7ZG645I9nZdE2N8S8LLmkNUP16f2174XRQ/pubembed?start=false&loop=false>
 
 *Address Translation, Case II: The target page is not in memory, triggering a page fault. With demand paging, a page fault means the page is fetched from disk.*
 
-> **Note:** Explanation for fig-address-translation-ii
+> **Note:** Explanation for the figure above
 >
 > 1. **Program requests a memory access at a virtual address (VA).** Here, load byte @ address `0x6000 0030` to register `t0`. The value `0x6000 0030` is a virtual address (VA).
 > 2. **Translate the virtual address to physical address** (i.e., location in memory).

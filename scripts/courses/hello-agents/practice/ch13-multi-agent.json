@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-split",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么拆",
+  "prompt": "把旅行规划拆成四个智能体，主要理由是什么？",
+  "options": [
+   "单个智能体要背过长的提示词，难维护也难调试",
+   "因为大语言模型每一次请求最多只能处理一个汉字的输入",
+   "拆分后完全不需要调用工具",
+   "拆分能让模型调用变成免费"
+  ],
+  "answer": 0,
+  "explain": "各司其职，出问题容易定位。代价是调用次数更多。"
+ },
+ {
+  "id": "q-planner",
+  "type": "choice",
+  "origin": "review",
+  "title": "谁整合",
+  "prompt": "哪个智能体负责根据前三者的结果生成最终行程？",
+  "options": [
+   "PlannerAgent",
+   "HotelAgent",
+   "WeatherQueryAgent",
+   "AttractionSearchAgent"
+  ],
+  "answer": 0,
+  "explain": "前三个各查一类信息，PlannerAgent 整合成 JSON 行程。"
+ }
+]

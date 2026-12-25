@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-install",
+  "type": "choice",
+  "origin": "review",
+  "title": "安装二进制",
+  "prompt": "`cargo install` 能安装什么样的包？",
+  "options": [
+   "带有二进制目标的包",
+   "任何库",
+   "操作系统的软件包"
+  ],
+  "answer": 0,
+  "explain": "它把可执行文件装到 Cargo 的 `bin` 目录；库要写进项目依赖。"
+ },
+ {
+  "id": "q-subcmd",
+  "type": "choice",
+  "origin": "review",
+  "title": "自定义子命令",
+  "prompt": "`$PATH` 里有个可执行文件叫 `cargo-something`，可以怎样运行它？",
+  "options": [
+   "`cargo something`",
+   "`cargo run something`",
+   "`rustup something`"
+  ],
+  "answer": 0,
+  "explain": "Cargo 会把名为 `cargo-xxx` 的程序当作子命令。"
+ }
+]

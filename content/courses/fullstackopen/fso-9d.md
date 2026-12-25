@@ -1,136 +1,86 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-在我们开始深入研究如何在React中使用TypeScript之前，我们首先应该看一下我们想要实现什么。当一切工作正常时，TypeScript将帮助我们捕捉以下错误。
+在深入研究如何在 React 中使用 TypeScript 之前，先看看我们想达到什么目标。一切正常运作时，TypeScript 会帮我们抓住下面这些错误：
 
-- 试图向组件传递一个额外/不需要的prop
+- 试图给组件传多余的、不需要的 prop
+- 忘记给组件传必需的 prop
+- 给组件传了类型错误的 prop
 
-- 忘记向组件传递一个必要的prop
+如果犯了这些错误，TypeScript 能帮我们在编辑器里当场发现。不用 TypeScript 的话，就只能等到以后测试时才能发现，可能还得做一番繁琐的调试才能找到出错原因。
 
-- 传递错误类型的prop给一个组件
+道理讲得够多了，动手吧！
 
-如果我们犯了这些错误，TypeScript可以帮助我们立即在编辑器中发现它们。
+### 使用 TypeScript 的 Vite
 
-如果我们不使用TypeScript，我们将不得不在以后的测试中抓住这些错误。
-
-我们可能会被迫做一些繁琐的调试来找到错误的原因。
-
-现在的推理已经足够了。让我们开始动手吧!
-
-### Create React App with TypeScript
-
-我们可以使用[create-react-app](https://create-react-app.dev)来创建一个TypeScript应用，在其中添加一个
-<i>template</i> argument to the initialisation script. So in order to create a TypeScript Create React App, run the following command:
+可以用 [Vite](https://vitejs.dev/) 创建 TypeScript 应用，在初始化脚本中指定模板 *react-ts*。要创建 TypeScript 应用，运行下面的命令：
 
 ```shell
-npx create-react-app my-app --template typescript
+npm create vite@latest my-app-name -- --template react-ts
 ```
 
-运行该命令后，你应该有一个完整的使用TypeScript的基本react应用。
+运行命令后，你会得到一个完整的、使用 TypeScript 的基础 React 应用。在应用根目录运行 *npm run dev* 就能启动它。
 
-你可以通过在应用的根目录下运行<i>npm start</i>来启动该应用。
+看一下文件和文件夹就会发现，这个应用和纯 JavaScript 的应用没有太大区别。不同之处只有：*.jsx* 文件变成了 *.tsx* 文件，里面包含一些类型标注，根目录下还多了一个 *tsconfig.app.json* 文件。
 
-如果你看一下文件和文件夹，你会注意到这个应用与使用纯JavaScript的应用没有什么不同
-
-一个使用纯JavaScript的应用。唯一的区别是<i>.js</i>和<i>.jsx</i>文件现在是<i>.ts</i>和<i>.tsx</i>文件，它们包含一些类型注释，并且根目录包含一个<i>tsconfig.json</i>文件。
-
-现在，让我们看一下已经为我们创建的<i>tsconfig.json</i>文件。
+现在来看看为我们生成的 *tsconfig.app.json* 文件：
 
 ```js
 {
   "compilerOptions": {
-    "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
     "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
-    "module": "esnext",
-    "moduleResolution": "node",
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
 }
 ```
 
-选项现在已经键入了[lib](https://www.typescriptlang.org/tsconfig#lib)，其中包括例如浏览器API's类型的项目。
+注意 *compilerOptions* 里现在有 [lib](https://www.typescriptlang.org/tsconfig#lib) 这个键，它包含「浏览器环境中各种东西（比如 *document*）的类型定义」。其他内容大体上没什么问题。
 
-除了目前配置允许编译JavaScript文件外，其他一切都应该差不多了，因为<i>allowJs</i>被设置为<i>true</i>。
+在之前的项目里，我们用 ESlint 来帮助统一代码风格，这个应用也一样。不需要安装任何依赖，Vite 已经处理好了。
 
-如果你需要混合使用TypeScript和JavaScript（例如，如果你正在将一个JavaScript项目转化为TypeScript或类似的东西），那会很好，但我们想创建一个纯粹的TypeScript应用，所以让我们把这个配置改为<i>false</i>。
-
-在我们之前的项目中，我们使用eslint来帮助我们执行编码风格，我们在这个应用中也会这样做。我们不需要安装任何依赖项，因为create-react-app已经处理好了。
-
-我们在<i>.eslintrc</i>中配置eslint，设置如下。
+看看 Vite 生成的 *main.tsx* 文件，内容很眼熟，但有一个虽小却值得注意的区别：语句 _document.getElementById('root')_ 后面有一个感叹号：
 
 ```js
-{
-  "env": {
-    "browser": true,
-    "es6": true,
-    "jest": true
-  },
-  "extends": [
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "plugin:@typescript-eslint/recommended"
-  ],
-  "plugins": ["react", "@typescript-eslint"],
-  "settings": {
-    "react": {
-      "pragma": "React",
-      "version": "detect"
-    }
-  },
-  "rules": {
-    "@typescript-eslint/explicit-function-return-type": 0,
-    "@typescript-eslint/explicit-module-boundary-types": 0,
-    "react/react-in-jsx-scope": 0
-  }
-}
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.tsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
 ```
 
-由于基本上所有React组件的返回类型都是<i>JSX.Element</i>或<i>null</i>，我们通过禁用[explicit-function-return-type](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/explicit-function-return-type.md)和[explicit-module-boundary-types](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/explicit-module-boundary-types.md)的规则，将默认的linting规则放宽一点。
+原因是这条语句可能返回 null，而 _ReactDOM.createRoot_ 不接受 null 作为参数。使用 [! 运算符](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#non-null-assertion-operator-postfix-)，可以向 TypeScript 编译器断言这个值不是 null。
 
-现在我们不需要到处明确说明我们的函数返回类型。我们也将禁用[react/react-in-jsx-scope](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/react-in-jsx-scope.md)，因为不再需要在每个文件中导入React了。
+本部分前面我们[警告过](https://fullstackopen.com/en/part9/first_steps_with_type_script#type-assertion)类型断言的危险，但这里的断言没问题，因为我们确定 *index.html* 文件里确实有这个 id，函数返回的一定是 HTMLElement。
 
-接下来，我们需要让我们的linting脚本解析<i>*.tsx</i>文件，这是相当于react's JSX文件的TypeScript。
+### 用 TypeScript 写 React 组件
 
-我们可以通过改变<i>.package.json</i>中的lint命令来做到这一点。
-
-```json
-{
-  // ...
-    "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "lint": "eslint './src/**/*.{ts,tsx}'" // highlight-line
-  },
-  // ...
-}
-```
-
-如果你使用的是Windows，你可能需要为linting路径使用双引号。`"lint":"eslint \"./src/**/*.{ts,tsx}\""`.
-### React components with TypeScript
-
-让我们考虑下面这个JavaScript React的例子。
+来看下面这个 JavaScript 的 React 例子：
 
 ```jsx
-import React from "react";
-import ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client'
 import PropTypes from "prop-types";
 
 const Welcome = props => {
@@ -141,96 +91,83 @@ Welcome.propTypes = {
   name: PropTypes.string
 };
 
-const element = <Welcome name="Sara" />;
-ReactDOM.render(element, document.getElementById("root"));
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <Welcome name="Sarah" />
+)
 ```
 
-在这个例子中，我们有一个叫做<i>Welcome</i>的组件，我们把一个<i>name</i>作为prop传给它。然后它将这个名字渲染到屏幕上。  我们知道<i>name</i>应该是一个字符串，我们使用[part 5](https://fullstackopen.com/en/part5/props_children_and_proptypes#prop-types)中介绍的[prop-types](https://www.npmjs.com/package/prop-types)包来接收关于组件的prop的理想类型的提示和关于无效prop类型的警告。
+在这个例子里，有一个名为 *Welcome* 的组件，我们把 *name* 作为 prop 传给它，它再把名字渲染到屏幕上。我们知道 *name* 应该是字符串，于是用[第 5 部分](https://fullstackopen.com/en/part5/props_children_and_proptypes#prop-types)介绍过的 [prop-types](https://www.npmjs.com/package/prop-types) 包，来获得组件 props 应有类型的提示，以及类型无效时的警告。
 
-使用TypeScript，我们不再需要<i>prop-types</i>包。我们可以在TypeScript的帮助下定义类型，就像我们为普通函数定义类型一样，因为反应组件不过是单纯的函数。我们将使用一个接口作为参数类型（即props），并将<i>JSX.Element</i>作为任何反应组件的返回类型。
-
-比如说。
+有了 TypeScript，就不再需要 *prop-types* 包了。React 组件不过就是函数，所以可以像给普通函数定义类型一样，用 TypeScript 定义这些类型。参数类型（即 props）用接口来定义，任何 React 组件的返回类型都用 *JSX.Element*：
 
 ```jsx
-const MyComp1 = () => {
-  // TypeScript automatically infers the return type of this function
-  // (i.e., a react component) as `JSX.Element`.
-  return <div>TypeScript has auto inference!</div>
+import ReactDOM from 'react-dom/client'
+
+interface WelcomeProps {
+  name: string;
 }
 
-const MyComp2 = (): JSX.Element => {
-  // We are explicitly defining the return type of a function here
-  // (i.e., a react component).
-  return <div>TypeScript React is easy.</div>
-}
+const Welcome = (props: WelcomeProps): JSX.Element => {
+  return <h1>Hello, {props.name}</h1>;
+};
 
-interface MyProps {
-  label: string;
-  price?: number;
-}
-
-const MyComp3 = ({ label, price }: MyProps): JSX.Element => {
-  // We are explicitly defining the parameter types using interface `MyProps`
-  // and return types as `JSX.Element` in this function (i.e., a react component).
-  return <div>TypeScript is great.</div>
-}
-
-const MyComp4 = ({ label, price }: { label: string, price: number }) => {
-  // We are explicitly defining the parameter types using an inline interface
-  // and TypeScript automatically infers the return type as JSX.Element of the function (i.e., a react component).
-  return <div>There is nothing like TypeScript.</div>
-}
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <Welcome name="Sarah" />
+)
 ```
 
-现在，让我们回到我们的代码例子，看看我们将如何在TypeScript中定义<i>Welcome</i>组件的类型。
+我们定义了一个新类型 *WelcomeProps*，并把它用作函数参数的类型。
+
+```jsx
+const Welcome = (props: WelcomeProps): JSX.Element => {
+```
+
+也可以用更啰嗦的语法写同样的东西：
+
+```jsx
+const Welcome = ({ name }: { name: string }): JSX.Element => (
+  <h1>Hello, {name}</h1>
+);
+```
+
+现在编辑器知道 *name* 这个 prop 是字符串了。
+
+实际上没必要定义 React 组件的返回类型，因为 TypeScript 编译器会自动推断，所以直接这样写就行：
 
 ```jsx
 interface WelcomeProps {
   name: string;
 }
 
-const Welcome = (props: WelcomeProps) => {
+const Welcome = (props: WelcomeProps) => { // highlight-line
   return <h1>Hello, {props.name}</h1>;
 };
 
-const element = <Welcome name="Sara" />;
-ReactDOM.render(element, document.getElementById("root"));
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <Welcome name="Sarah" />
+)
 ```
-
-我们定义了一个新的类型，_WelcomeProps_，并将其传递给函数的参数类型。
-
-```jsx
-const Welcome = (props: WelcomeProps) => {
-```
-
-你可以用不那么冗长的语法来写同样的东西。
-
-```jsx
-const Welcome = ({ name }: { name: string }) => (
-  <h1>Hello, {name}</h1>
-);
-```
-
-现在我们的编辑器知道<i>name</i>prop是一个字符串。
 
 <div class="tasks">
 
-### Exercise 9.14.
-#### 9.14.
+### 练习 9.15
 
-用TypeScript创建一个新的Create React App，并为该项目设置eslint，类似于我们刚才的做法。
+#### 9.15
 
-这个练习与你在课程的[第一章节](https://fullstackopen.com/en/part1/java_script#exercises-1-3-1-5)中已经完成的练习类似，但使用TypeScript和一些额外的调整。首先，将<i>index.tsx</i>的内容修改为以下内容。
+用 TypeScript 创建一个新的 Vite 应用。
+
+这个练习和你在课程[第 1 部分](https://fullstackopen.com/en/part1/java_script#exercises-1-3-1-5)做过的练习类似，只是改用 TypeScript，并做了一些调整。先把 *main.tsx* 的内容改成下面这样：
 
 ```jsx
-import React from "react";
-import ReactDOM from "react-dom";
-import App from "./App";
+import ReactDOM from 'react-dom/client'
+import App from './App';
 
-ReactDOM.render(<App />, document.getElementById("root"));
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <App />
+)
 ```
 
-和<i>App.tsx</i>的内容为。
+再把 *App.tsx* 改成：
 
 ```jsx
 const App = () => {
@@ -250,6 +187,8 @@ const App = () => {
     }
   ];
 
+  const totalExercises = courseParts.reduce((sum, part) => sum + part.exerciseCount, 0);
+
   return (
     <div>
       <h1>{courseName}</h1>
@@ -263,24 +202,22 @@ const App = () => {
         {courseParts[2].name} {courseParts[2].exerciseCount}
       </p>
       <p>
-        Number of exercises{" "}
-        {courseParts.reduce((carry, part) => carry + part.exerciseCount, 0)}
+        Number of exercises {totalExercises}
       </p>
     </div>
   );
 };
 
 export default App;
-
 ```
 
-并删除不必要的文件。
+然后删掉不需要的文件。
 
-整个应用现在是在一个组件中。这不是我们想要的，所以重构代码，使其由三个组件组成。<i>标题</i>、<i>内容</i>和<i>总计</i>。所有的数据仍然保存在<i>App</i>组件中，它将所有必要的数据作为props传递给每个组件。<i>请确保为每个组件的props添加类型声明！</i>
+现在整个应用都在一个组件里。这不是我们想要的，所以请重构代码，把它拆成三个组件：*Header*、*Content* 和 *Total*。所有数据仍然保存在 *App* 组件中，由它把必要的数据作为 props 传给每个组件。<i>务必给每个组件的 props 添加类型声明！</i>
 
-<i>Header</i>组件应该负责渲染课程的名称。<i>Content</i>应该渲染不同部分的名称和每个部分的练习量，而<i>Total</i>应该渲染所有部分练习的总和。
+*Header* 组件负责渲染课程名称。*Content* 渲染各个章节的名称和每章的练习数量，*Total* 渲染所有章节的练习总数。
 
-<i>App</i>组件应该看起来有点像这样。
+*App* 组件大致应该是这样的：
 
 ```jsx
 const App = () => {
@@ -295,11 +232,12 @@ const App = () => {
   )
 };
 ```
+
 </div>
 
-### Deeper type usage
+### 更深入地使用类型
 
-在前面的练习中，我们有一个课程的三个部分，所有部分都有相同的属性<i>name</i>和<i>exerciseCount</i>。但是，如果我们需要为这些部分提供额外的属性，并且每个部分都需要不同的属性呢？从代码上看，这将是怎样的？让我们考虑下面的例子。
+在上一个练习里，课程有三个章节，所有章节都有相同的属性 *name* 和 *exerciseCount*。但如果某个章节需要额外的属性呢？代码该怎么写？来看下面的例子：
 
 ```js
 const courseParts = [
@@ -314,72 +252,116 @@ const courseParts = [
     groupProjectCount: 3
   },
   {
+    name: "Basics of type Narrowing",
+    exerciseCount: 7,
+    description: "How to go from unknown to string"
+  },
+  {
     name: "Deeper type usage",
     exerciseCount: 14,
     description: "Confusing description",
-    exerciseSubmissionLink: "https://fake-exercise-submit.made-up-url.dev"
-  }
+    backgroundMaterial: "https://type-level-typescript.com/template-literal-types"
+  },
 ];
 ```
 
-在上面的例子中，我们为每个课程部分添加了一些额外的属性。
+在上面的例子里，我们给每个课程章节添加了一些额外属性。
+每个章节都有 *name* 和 *exerciseCount* 属性，而第一、第三和第四个还有一个叫 *description* 的属性。第二和第四个章节还有一些各自独有的属性。
 
-每个部分都有<i>name</i>和<i>exerciseCount</i>属性。
+设想一下，应用不断变大，我们需要在代码里到处传递不同的课程章节；此外还会不断加入新的属性和章节类型。怎么知道代码能正确处理所有不同类型的数据，而不会比如忘了在某个页面上渲染某种新章节？这时 TypeScript 就派上用场了！
 
-但第一个和第三个也有一个叫做<i>描述</i>的属性，并且
+先为不同的课程章节定义类型。我们注意到第一个和第三个的属性集合相同，第二个和第四个稍有不同，所以一共有三种课程章节元素。
 
-第二和第三章节也有一些明显的附加属性。
-
-让我们想象一下，我们的应用一直在增长，而且我们需要在代码中传递不同的课程部分。
-
-在此基础上，还有额外的属性和课程部分被添加到组合中。
-
-我们怎么能知道我们的代码能够正确处理所有不同类型的数据，而且我们不会忘记在某些页面上渲染一个新的课程部分呢？这就是TypeScript真正派上用场的地方!
-
-让我们开始为我们不同的课程部分定义类型。
+那就为每一种课程章节定义一个类型：
 
 ```js
-interface CoursePartOne {
-  name: "Fundamentals";
+interface CoursePartBasic {
+  name: string;
   exerciseCount: number;
   description: string;
+  kind: "basic"
 }
 
-interface CoursePartTwo {
-  name: "Using props to pass data";
+interface CoursePartGroup {
+  name: string;
   exerciseCount: number;
   groupProjectCount: number;
+  kind: "group"
 }
 
-interface CoursePartThree {
-  name: "Deeper type usage";
+interface CoursePartBackground {
+  name: string;
   exerciseCount: number;
   description: string;
-  exerciseSubmissionLink: string;
+  backgroundMaterial: string;
+  kind: "background"
 }
 ```
 
-接下来我们将创建一个所有这些类型的[union](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)。
+除了各种课程章节里原有的属性，现在还引入了一个叫 *kind* 的属性，它是[字面量](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types)类型（literal type），即一个「写死」的字符串，每种课程章节各不相同。很快就会看到 kind 属性用在哪里！
 
-然后我们可以用它来为我们的数组定义一个类型，它应该接受这些课程部分的任何类型。
+接下来，把所有这些类型组成一个[联合类型](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)。然后可以用它定义数组的类型，使数组能接受任何一种课程章节类型：
 
 ```js
-type CoursePart = CoursePartOne | CoursePartTwo | CoursePartThree;
+type CoursePart = CoursePartBasic | CoursePartGroup | CoursePartBackground;
 ```
 
-现在我们可以为我们的<i>courseParts</i>变量设置类型。
+现在可以给 *courseParts* 变量设置类型了：
 
-如果我们为一个属性使用了错误的类型，使用了一个额外的属性，或者忘记设置一个预期的属性，我们的编辑器会自动警告我们。
+```js
+const App = () => {
+  const courseName = "Half Stack application development";
+  const courseParts: CoursePart[] = [
+    {
+      name: "Fundamentals",
+      exerciseCount: 10,
+      description: "This is an awesome course part",
+      kind: "basic" // highlight-line
+    },
+    {
+      name: "Using props to pass data",
+      exerciseCount: 7,
+      groupProjectCount: 3,
+      kind: "group" // highlight-line
+    },
+    {
+      name: "Basics of type Narrowing",
+      exerciseCount: 7,
+      description: "How to go from unknown to string",
+      kind: "basic" // highlight-line
+    },
+    {
+      name: "Deeper type usage",
+      exerciseCount: 14,
+      description: "Confusing description",
+      backgroundMaterial: "https://type-level-typescript.com/template-literal-types",
+      kind: "background" // highlight-line
+    },
+  ]
 
-你可以通过注释任何课程部分的任何属性来测试这一点。
+  // ...
+}
+```
 
-多亏了<i>name</i> [string literal](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types)，TypeScript可以识别哪个课程部分需要哪些额外的属性，即使该变量被定义为使用union类型。
+注意，我们现在给数组中的每个元素都加上了带有相应值的 *kind* 属性。
 
-但我们还不满足！我们还需要继续努力。我们的类型中仍然有很多重复，我们想避免这种情况。
+如果属性类型用错、用了多余的属性，或者忘了设置应有的属性，编辑器会自动提醒。比如试着往数组里添加下面的内容：
 
-我们首先要确定所有课程部分的共同属性，并定义一个包含这些属性的基本类型。
+```js
+{
+  name: "TypeScript in frontend",
+  exerciseCount: 10,
+  kind: "basic",
+},
+```
 
-然后我们将[扩展](https://www.typescriptlang.org/docs/handbook/2/objects.html#extending-types)该基础类型来创建我们的特定部分类型。
+编辑器里会立刻出现错误：
+
+![vscode 提示不能赋给 CoursePart 类型：缺少 description](/learn/fullstackopen/img/i-9-63new.webp)
+
+新条目的 *kind* 属性值为 *"basic"*，所以 TypeScript 知道它不只是 *CoursePart* 类型，而且实际上应该是 *CoursePartBasic*。也就是说，*kind* 属性把条目的类型从较一般的类型「收窄」到了拥有特定属性集合的更具体的类型。很快就会在代码中看到这种类型收窄方式的实际应用！
+
+但我们还不满意！类型里仍有很多重复，我们想避免它。先找出所有课程章节共有的属性，定义一个包含它们的基础类型，然后[扩展](https://www.typescriptlang.org/docs/handbook/2/objects.html#extending-types)这个基础类型，得到各个 kind 专属的类型：
 
 ```js
 interface CoursePartBase {
@@ -387,48 +369,68 @@ interface CoursePartBase {
   exerciseCount: number;
 }
 
-interface CoursePartOne extends CoursePartBase {
-  name: "Fundamentals";
+interface CoursePartBasic extends CoursePartBase {
   description: string;
+  kind: "basic"
 }
 
-interface CoursePartTwo extends CoursePartBase {
-  name: "Using props to pass data";
+interface CoursePartGroup extends CoursePartBase {
   groupProjectCount: number;
+  kind: "group"
 }
 
-interface CoursePartThree extends CoursePartBase {
-  name: "Deeper type usage";
+interface CoursePartBackground extends CoursePartBase {
   description: string;
-  exerciseSubmissionLink: string;
+  backgroundMaterial: string;
+  kind: "background"
 }
+
+type CoursePart = CoursePartBasic | CoursePartGroup | CoursePartBackground;
 ```
 
-我们现在应该如何在我们的组件中使用这些类型？
+### 更多类型收窄
 
-在TypeScript中使用这种类型的一个方便的方法是使用_switch case_表达式。一旦你明确声明或TypeScript推断出一个变量是联盟类型，并且类型联盟中的每个类型都包含某个属性。
+现在该怎样在组件中使用这些类型呢？
 
-我们可以使用它作为一个类型标识符。
+如果试着访问数组 *courseParts: CoursePart[]* 中的对象，会发现只能访问联合类型中所有类型共有的属性：
 
-然后我们可以围绕该属性建立一个switch case，TypeScript会知道每个case块中有哪些属性。
+![vscode 显示 part.exerciseCou](/learn/fullstackopen/img/i-9-65new.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/32.png)
+的确，TypeScript [文档](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#working-with-union-types)是这么说的：
 
-在上面的例子中，TypeScript知道一个<i>part</i>的类型是<i>CoursePart</i>。然后它可以推断出<i>part</i>是<i>CoursePartOne</i>、<i>CoursePartTwo</i>或<i>CoursePartThree</i>类型。
+> <i>只有当某个操作（或属性访问）对联合类型的每个成员都有效时，TypeScript 才允许它。</i>
 
-每个类型的<i>名称</i>都是不同的，所以我们可以用它来识别每个类型，TypeScript可以让我们知道每个案例块中哪些属性是可用的。
+文档还提到了下面这一点：
 
-如果你试图在<i>"使用prop传递数据"</i>块中使用<i>part.description</i>，TypeScript会产生一个错误。
+> <i>解决办法是用代码收窄联合类型……当 TypeScript 能根据代码结构推断出某个值的更具体类型时，就发生了类型收窄。</i>
 
-添加新类型怎么办？如果我们要添加一个新的课程部分，知道我们的代码中是否已经实现了对该类型的处理不是很好吗？
+又是[类型收窄](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)来救场！
 
-在上面的例子中，一个新的类型会进入<i>default</i>块，而对于一个新的类型，什么也不会被打印出来。
+在 TypeScript 中收窄这类类型的一个方便办法是使用 *switch case* 表达式。一旦 TypeScript 推断出某个变量是联合类型，且联合中的每个类型都包含某个字面量属性（在这里是 *kind*），就可以把它当作类型标识符。围绕这个属性写 switch case，TypeScript 就知道每个 case 块里有哪些属性可用：
 
-当然，有时候，这是完全可以接受的，例如，如果你只想处理一个类型联盟的特定（但不是全部）情况，但在大多数情况下，建议单独处理所有的变化。
+![vscode 在 part. 之后列出属性](/learn/fullstackopen/img/i-9-64new.webp)
 
-通过TypeScript，我们可以使用一种叫做<i>详尽的类型检查</i>的方法。它的基本原理是，如果我们遇到一个意外的值，我们就调用一个接受类型为[never](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#the-never-type)并且返回类型为<i>never</i>的函数。
+在上面的例子中，TypeScript 知道 *part* 是 *CoursePart* 类型，于是可以根据 *kind* 属性的值推断出 *part* 是 *CoursePartBasic*、*CoursePartGroup* 还是 *CoursePartBackground* 类型。
 
-这个函数的直接版本可以是这样的。
+这种根据字面量属性值来收窄联合类型的技巧叫作[可辨识联合](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions)（discriminated union）。
+
+注意，类型收窄当然也可以用 *if* 语句来做。比如可以这样写：
+
+```js
+  courseParts.forEach(part => {
+    if (part.kind === 'background') {
+      console.log('see the following:', part.backgroundMaterial)
+    }
+
+    // can not refer to part.backgroundMaterial here!
+  });
+```
+
+那添加新类型呢？如果要新增一种课程章节，能知道代码里是否已经实现了对它的处理岂不很好？在上面的例子里，新类型会走进 *default* 块，什么都不会打印。有时这完全可以接受，比如只想处理联合类型中某几种（而非全部）情况时，有个 default 就没问题。不过大多数情况下，建议分别处理所有变体。
+
+用 TypeScript 可以使用一种叫[穷尽类型检查](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking)（exhaustive type checking）的方法。它的基本原理是：如果遇到意料之外的值，就调用一个函数，这个函数接收 [never](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#the-never-type) 类型的值，返回类型也是 *never*。
+
+这个函数最简单的版本是这样的：
 
 ```js
 /**
@@ -441,91 +443,99 @@ const assertNever = (value: never): never => {
 };
 ```
 
-如果我们现在把我们的<i>default</i>块的内容替换成。
+如果现在把 *default* 块的内容替换为：
 
 ```js
 default:
   return assertNever(part);
 ```
 
-同时注释掉<i>Deeper类型用法</i>案例块，我们会看到以下错误。
+并删掉处理 *CoursePartBackground* 类型的 case，就会看到如下错误：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/33.png)
+![vscode 错误：CoursePart 类型的参数不能赋给 never 类型](/learn/fullstackopen/img/i-9-66new.webp)
 
-错误信息说，<i>"CoursePartThree''类型的参数不能分配给''never"类型的参数</i>，这告诉我们，我们在某个地方使用了一个不应该被使用的变量。这告诉我们有些东西需要被修正。
+错误信息说：
 
-当我们从<i>更深类型的使用</i>案例块中删除注释时，你会看到这个错误消失了。
+```text
+'CoursePartBackground' is not assignable to parameter of type 'never'.
+```
+
+它告诉我们，某个本来永远不该被使用的地方用到了变量。这说明有地方需要修复。
 
 <div class="tasks">
 
-### Exercise 9.15.
+### 练习 9.16
 
-#### 9.15.
+#### 9.16
 
-现在让我们继续扩展练习9.14中创建的应用。首先，添加类型信息，用下面例子中的变量<i>courseParts</i>代替。
+继续扩展练习 9.15 中创建的应用。首先添加类型信息，并用下面例子中的内容替换 *courseParts* 变量。
 
 ```js
-// new types
 interface CoursePartBase {
   name: string;
   exerciseCount: number;
-  type: string;
 }
 
-interface CourseNormalPart extends CoursePartBase {
-  type: "normal";
+interface CoursePartBasic extends CoursePartBase {
   description: string;
+  kind: "basic"
 }
-interface CourseProjectPart extends CoursePartBase {
-  type: "groupProject";
+
+interface CoursePartGroup extends CoursePartBase {
   groupProjectCount: number;
+  kind: "group"
 }
 
-interface CourseSubmissionPart extends CoursePartBase {
-  type: "submission";
+interface CoursePartBackground extends CoursePartBase {
   description: string;
-  exerciseSubmissionLink: string;
+  backgroundMaterial: string;
+  kind: "background"
 }
 
-type CoursePart = CourseNormalPart | CourseProjectPart | CourseSubmissionPart;
+type CoursePart = CoursePartBasic | CoursePartGroup | CoursePartBackground;
 
-// this is the new coursePart variable
 const courseParts: CoursePart[] = [
   {
     name: "Fundamentals",
     exerciseCount: 10,
-    description: "This is the leisured course part",
-    type: "normal"
-  },
-  {
-    name: "Advanced",
-    exerciseCount: 7,
-    description: "This is the harded course part",
-    type: "normal"
+    description: "This is an awesome course part",
+    kind: "basic"
   },
   {
     name: "Using props to pass data",
     exerciseCount: 7,
     groupProjectCount: 3,
-    type: "groupProject"
+    kind: "group"
+  },
+  {
+    name: "Basics of type Narrowing",
+    exerciseCount: 7,
+    description: "How to go from unknown to string",
+    kind: "basic"
   },
   {
     name: "Deeper type usage",
     exerciseCount: 14,
     description: "Confusing description",
-    exerciseSubmissionLink: "https://fake-exercise-submit.made-up-url.dev",
-    type: "submission"
-  }
-]
+    backgroundMaterial: "https://type-level-typescript.com/template-literal-types",
+    kind: "background"
+  },
+  {
+    name: "TypeScript in frontend",
+    exerciseCount: 10,
+    description: "a hard part",
+    kind: "basic",
+  },
+];
 ```
 
-现在我们知道，两个接口<i>CourseNormalPart</i>和<i>CourseSubmissionPart</i>不仅共享基本属性，而且还有一个叫做<i>description</i>的属性，在两个接口中都是一个字符串。
+现在我们知道，*CoursePartBasic* 和 *CoursePartBackground* 两个接口不仅共享基础属性，还都有一个叫 *description* 的属性，在两个接口里都是字符串。
 
-你的第一个任务是声明一个新的接口，包括<i>description</i>属性并扩展<i>CoursePartBase</i>接口。然后修改代码，使你能从<i>CourseNormalPart</i>和<i>CourseSubmissionPart</i>中删除<i>description</i>属性而不产生任何错误。
+第一个任务是声明一个新接口，它包含 *description* 属性，并扩展 *CoursePartBase* 接口。然后修改代码，使得可以从 *CoursePartBasic* 和 *CoursePartBackground* 中去掉 *description* 属性而不产生任何错误。
 
-然后创建一个组件<i>Part</i>，渲染每种类型的课程部分的所有属性。使用基于开关案例的穷举式检查!在组件<i>Content</i>中使用新组件。
+然后创建一个组件 *Part*，渲染每种课程章节的全部属性。请使用基于 switch case 的穷尽类型检查！在 *Content* 组件中使用这个新组件。
 
-最后，添加另一个具有以下属性的课程部分界面。<i>name</i>, <i>exerciseCount</i>, <i>description</i>和<i>requirements</i>，后者是一个字符串数组。这种类型的对象如下所示：下面这样。
+最后，再添加一个课程章节接口，包含以下属性：*name*、*exerciseCount*、*description* 和 *requirements*，最后一个是字符串数组。这种类型的对象如下所示：
 
 ```js
 {
@@ -533,21 +543,407 @@ const courseParts: CoursePart[] = [
   exerciseCount: 21,
   description: "Typing the backend",
   requirements: ["nodejs", "jest"],
-  type: "special"
+  kind: "special"
 }
 ```
 
-然后将该接口添加到类型联盟<i>CoursePart</i>中，并在<i>courseParts</i>变量中添加相应的数据。现在，如果你没有正确地修改你的<i>Content</i>组件，你应该得到一个错误，因为你还没有为第四个课程部分类型添加支持。对<i>Content</i>进行必要的修改，使新的课程部分的所有属性也得到渲染，并且编译器不会产生任何错误。
+然后把这个接口加到联合类型 *CoursePart* 中，并把对应数据添加到 *courseParts* 变量里。这时，如果你的 *Content* 组件改得不对，应该会报错，因为还没有支持第四种课程章节类型。对 *Content* 做必要的修改，让新课程章节的所有属性也能渲染出来，并且编译器不产生任何错误。
 
-最终的结果可能是这样的。
+结果大致如下：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/45.png)
+![浏览器显示 half stack application development](/learn/fullstackopen/img/i-9-45.webp)
 
 </div>
 
-### A note about defining object types
+### 带 state 的 React 应用
 
-我们在上一节中使用了[接口](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#interfaces)来定义对象类型，例如日记条目。
+到目前为止，我们只看过一个把所有数据放在带类型变量里、没有任何 state 的应用。我们再回到笔记应用，做一个带类型的版本。
+
+从下面的代码开始：
+
+```js
+import { useState } from 'react';
+
+const App = () => {
+  const [newNote, setNewNote] = useState('');
+  const [notes, setNotes] = useState([]);
+
+  return null
+}
+```
+
+在编辑器里把鼠标悬停在 *useState* 调用上，会注意到几件有意思的事。
+
+第一个调用 *useState('')* 的类型是这样的：
+
+```ts
+useState<string>(initialState: string | (() => string)):
+  [string, React.Dispatch<React.SetStateAction<string>>]
+```
+
+这个类型有点难读懂。它的「形式」是这样的：
+
+```ts
+functionName(parameters): return_value
+```
+
+可以看出，TypeScript 编译器推断出初始状态要么是字符串，要么是返回字符串的函数：
+
+```ts
+initialState: string | (() => string))
+```
+
+返回的数组类型如下：
+
+```ts
+[string, React.Dispatch<React.SetStateAction<string>>]
+```
+
+也就是说，赋给 *newNote* 的第一个元素是字符串，赋给 *setNewNote* 的第二个元素类型稍复杂一些。我们注意到其中提到了字符串，所以知道它一定是一个设置某个值的函数的类型。想进一步了解 useState 函数的类型，请看[这里](https://codewithstyle.info/Using-React-useState-hook-with-TypeScript/)。
+
+由此可见，TypeScript 的确正确地[推断](https://www.typescriptlang.org/docs/handbook/type-inference.html#handbook-content)出了第一个 useState 的类型，创建的是一个 string 类型的 state。
+
+再看初始值为 *[]* 的第二个 useState，类型就很不一样了：
+
+```ts
+useState<never[]>(initialState: never[] | (() => never[])): 
+  [never[], React.Dispatch<React.SetStateAction<never[]>>] 
+```
+
+TypeScript 只能推断出 state 的类型是 *never[]*：它是个数组，但编译器完全不知道数组里存的元素是什么，所以显然需要帮编译器一把，显式地提供类型。
+
+关于在 React 中写类型，最好的资料之一是 [React TypeScript Cheatsheet](https://react-typescript-cheatsheet.netlify.app/)。其中关于 [useState](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/hooks#usestate) hook 的章节告诉我们，在编译器无法推断类型的情况下要使用*类型参数*。
+
+现在为笔记定义一个类型：
+
+```js
+interface Note {
+  id: string,
+  content: string
+}
+```
+
+解决办法现在很简单：
+
+```js
+const [notes, setNotes] = useState<Note[]>([]);
+```
+
+的确，类型设置正确了：
+
+```ts
+useState<Note[]>(initialState: Note[] | (() => Note[])):
+  [Note[], React.Dispatch<React.SetStateAction<Note[]>>]
+```
+
+用术语来说，useState 是一个[泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html#working-with-generic-type-variables)（generic function），在编译器无法推断类型的情况下，必须通过*类型参数*指定类型。
+
+现在渲染笔记就很容易了。我们往 state 里加点数据，看看代码能不能工作：
+
+```js
+interface Note {
+  id: string,
+  content: string
+}
+
+import { useState } from "react";
+
+const App = () => {
+  const [notes, setNotes] = useState<Note[]>([
+    { id: '1', content: 'testing' } // highlight-line
+  ]);
+  const [newNote, setNewNote] = useState('');
+
+  return (
+    // highlight-start
+    <div>
+      <ul>
+        {notes.map(note =>
+          <li key={note.id}>{note.content}</li>
+        )}
+      </ul>
+    </div>
+    // highlight-end
+  )
+}
+```
+
+下一个任务是添加一个可以创建新笔记的表单：
+
+```js
+const App = () => {
+  const [notes, setNotes] = useState<Note[]>([
+    { id: 1, content: 'testing' }
+  ]);
+  const [newNote, setNewNote] = useState('');
+
+  return (
+    <div>
+      // highlight-start
+      <form>
+        <input
+          value={newNote}
+          onChange={(event) => setNewNote(event.target.value)} 
+        />
+        <button type='submit'>add</button>
+      </form>
+      // highlight-end
+      <ul>
+        {notes.map(note =>
+          <li key={note.id}>{note.content}</li>
+        )}
+      </ul>
+    </div>
+  )
+}
+```
+
+直接就能工作，类型方面没有任何抱怨！把鼠标悬停在 *event.target.value* 上，可以看到它确实是字符串，正是 *setNewNote* 的参数所期望的类型：
+
+![vscode 显示变量是字符串](/learn/fullstackopen/img/i-9-67new.webp)
+
+还需要一个添加新笔记的事件处理函数。试试下面这样：
+
+```js
+const App = () => {
+  // ...
+
+   // highlight-start
+  const noteCreation = (event) => {
+    event.preventDefault()
+    // ...
+  };
+   // highlight-end
+
+  return (
+    <div>
+      <form onSubmit={noteCreation}> // highlight-line
+        <input
+          value={newNote}
+          onChange={(event) => setNewNote(event.target.value)} 
+        />
+        <button type='submit'>add</button>
+      </form>
+      // ...
+    </div>
+  )
+}
+```
+
+这样不太行，Eslint 报错，抱怨隐式 any：
+
+![vscode 错误：event 隐式具有 any 类型](/learn/fullstackopen/img/i-9-68new.webp)
+
+TypeScript 编译器现在完全不知道这个参数是什么类型，所以它成了臭名昭著的隐式 any，而这是我们要不惜一切代价[避免](https://fullstackopen.com/en/part9/first_steps_with_type_script#the-horrors-of-any)的。React TypeScript cheatsheet 再次出手相救，其中关于
+[表单和事件](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/forms_and_events)的章节指出，正确的事件处理函数类型是 *React.SyntheticEvent*。
+
+代码变成：
+
+```js
+interface Note {
+  id: string,
+  content: string
+}
+
+const App = () => {
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [newNote, setNewNote] = useState('');
+
+// highlight-start
+  const noteCreation = (event: React.SyntheticEvent) => {
+    event.preventDefault()
+    const noteToAdd = {
+      content: newNote,
+      id: String(notes.length + 1)
+    }
+    setNotes(notes.concat(noteToAdd));
+
+    setNewNote('')
+  };
+// highlight-end
+
+  return (
+    <div>
+      <form onSubmit={noteCreation}>
+        <input value={newNote} onChange={(event) => setNewNote(event.target.value)} />
+        <button type='submit'>add</button>
+      </form>
+      <ul>
+        {notes.map(note =>
+          <li key={note.id}>{note.content}</li>
+        )}
+      </ul>
+    </div>
+  )
+}
+```
+
+就这样，应用做好了，类型也很完美！
+
+### 与服务器通信
+
+我们修改应用，把笔记保存到一个 JSON server 后端，地址是 <http://localhost:3001/notes>。
+
+和往常一样，用 Axios 和 useEffect hook 从服务器获取初始状态。
+
+试试下面这样：
+
+```js
+const App = () => {
+  // ...
+  useEffect(() => {
+    axios.get('http://localhost:3001/notes').then(response => {
+      console.log(response.data);
+    })
+  }, [])
+  // ...
+}
+```
+
+把鼠标悬停在 *response.data* 上，可以看到它的类型是 *any*：
+
+![vscode 显示 response.data 为 any 类型](/learn/fullstackopen/img/i-9-69new.webp)
+
+要用 *setNotes* 函数把数据放进 state，必须给它正确的类型。
+
+在[互联网的一点帮助](https://upmostly.com/typescript/how-to-use-axios-in-your-typescript-apps)下，我们找到了一个巧妙的办法：
+
+```js
+  useEffect(() => {
+    axios.get<Note[]>('http://localhost:3001/notes').then(response => { // highlight-line
+      console.log(response.data);
+    })
+  }, [])
+```
+
+再把鼠标悬停在 response.data 上，可以看到类型正确了：
+
+![vscode 显示 response.data 为 Note 数组类型](/learn/fullstackopen/img/i-9-70new.webp)
+
+现在把数据设置到 state *notes* 里，代码就能工作了：
+
+```js
+  useEffect(() => {
+    axios.get<Note[]>('http://localhost:3001/notes').then(response => {
+      setNotes(response.data) // highlight-line
+    })
+  }, [])
+```
+
+和 *useState* 一样，我们给 *axios.get* 传了一个类型参数，告诉它该怎样确定类型。和 *useState* 一样，*axios.get* 也是一个[泛型函数](https://www.typescriptlang.org/docs/handbook/2/generics.html#working-with-generic-type-variables)。但和某些泛型函数不同，*axios.get* 的类型参数默认值是 *any*，所以如果调用时不指定类型参数，响应数据的类型就是 any。
+
+代码能工作了，编译器和 Eslint 都很满意，一声不吭。然而，给 *axios.get* 传类型参数有潜在的危险。<i>响应体里可能是任意形式的数据</i>，传类型参数实际上只是告诉 TypeScript 编译器：相信我们，这些数据是 *Note[]* 类型。
+
+所以这段代码的安全程度，本质上和使用[类型断言](https://fullstackopen.com/en/part9/first_steps_with_type_script#type-assertion)一样（并不好）：
+
+```js
+  useEffect(() => {
+    axios.get('http://localhost:3001/notes').then(response => {
+      // response.body is of type any
+      setNotes(response.data as Note[]) // highlight-line
+    })
+  }, [])
+```
+
+TypeScript 的类型在运行时根本不存在，所以对于响应体数据格式错误的情况，我们的代码没有提供任何保护。
+
+如果<i>绝对确定</i>后端行为正确、总是返回格式正确的数据，给 *axios.get* 传类型参数可能没问题。但如果想构建一个健壮的系统，就应该为意外做好准备，解析响应数据（类似于[上一节](https://fullstackopen.com/en/part9/typing_an_express_app#proofing-requests)对发给后端的请求所做的处理）。
+
+现在实现添加新笔记的功能，给应用收个尾：
+
+```js
+  const noteCreation = (event: React.SyntheticEvent) => {
+    event.preventDefault()
+    // highlight-start
+    axios.post<Note>('http://localhost:3001/notes', { content: newNote })
+      .then(response => {
+        setNotes(notes.concat(response.data))
+      })
+    // highlight-end
+
+    setNewNote('')
+  };
+```
+
+我们再次给 *axios.post* 传了类型参数。我们知道服务器响应的是新添加的笔记，所以正确的类型参数是 *Note*。
+
+稍微整理一下代码。类型定义放在新建的 *types.ts* 文件中，内容如下：
+
+```js
+export interface Note {
+  id: string,
+  content: string
+}
+
+export type NewNote = Omit<Note, 'id'>
+```
+
+我们为*新笔记*添加了一个新类型，也就是还没有分配 *id* 字段的笔记。
+
+与后端通信的代码也抽取到 *noteService.ts* 文件的模块中：
+
+```js
+import axios from 'axios';
+import { Note, NewNote } from "./types";
+
+const baseUrl = 'http://localhost:3001/notes'
+
+export const getAllNotes = () => {
+  return axios
+    .get<Note[]>(baseUrl)
+    .then(response => response.data)
+}
+
+export const createNote = (object: NewNote) => {
+  return axios
+    .post<Note>(baseUrl, object)
+    .then(response => response.data)
+}
+```
+
+*App* 组件现在清爽多了：
+
+```js
+import { useState, useEffect } from "react";
+import { Note } from "./types"; // highlight-line
+import { getAllNotes, createNote } from './noteService'; // highlight-line
+
+const App = () => {
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [newNote, setNewNote] = useState('');
+
+  useEffect(() => {
+    // highlight-start
+    getAllNotes().then(data => {
+      setNotes(data)
+    })
+    // highlight-end
+  }, [])
+
+  const noteCreation = (event: React.SyntheticEvent) => {
+    event.preventDefault()
+    // highlight-start
+    createNote({ content: newNote }).then(data => {
+      setNotes(notes.concat(data))
+    })
+    // highlight-end
+
+    setNewNote('')
+  };
+
+  return (
+    // ...
+  )
+}
+```
+
+应用的类型现在很完善，可以继续开发了！
+
+带类型的笔记应用代码可以在[这里](https://github.com/fullstack-hy2020/typed-notes)找到。
+
+### 关于定义对象类型的说明
+
+我们用过[接口](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#interfaces)来定义对象类型，例如上一节的日记条目：
 
 ```js
 interface DiaryEntry {
@@ -556,10 +952,10 @@ interface DiaryEntry {
   weather: Weather;
   visibility: Visibility;
   comment?: string;
-}
+} 
 ```
 
-以及在本节的课程部分
+以及本节的课程章节：
 
 ```js
 interface CoursePartBase {
@@ -568,7 +964,7 @@ interface CoursePartBase {
 }
 ```
 
-我们实际上可以通过使用[类型别名](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)达到同样的效果。
+其实用[类型别名](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)也能达到同样的效果：
 
 ```js
 type DiaryEntry = {
@@ -577,983 +973,52 @@ type DiaryEntry = {
   weather: Weather;
   visibility: Visibility;
   comment?: string;
-}
+} 
 ```
 
-在大多数情况下，你可以使用<i>type</i>或<i>interface</i>，无论你喜欢哪种语法。然而，有几件事需要注意。
+大多数情况下，*type* 和 *interface* 用哪个都可以，看你喜欢哪种语法。不过有几点要记住。
+比如，如果用同一个名字定义多个接口，它们会合并成一个接口；而如果用同一个名字定义多个类型别名，会报错，提示同名类型已经声明过。
 
-例如，如果你定义了多个同名的接口，它们将产生一个合并的接口，而如果你试图定义多个同名的类型，将导致一个错误，说明同名的类型已经被声明。
-
-TypeScript文档[建议在大多数情况下使用接口](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces)。
-
-### Working with an existing codebase
-
-当第一次潜入一个现有的代码库时，最好能对项目的惯例和结构有一个整体的认识。你可以通过阅读版本库根目录下的<i>README.md</i>开始你的研究。通常，README包含对应用的简要描述和使用要求，以及如何启动它进行开发。
-
-如果README不可用，或者有人 "节省时间"，把它作为一个存根，你可以偷看一下<i>package.json</i>。
-
-启动应用并点击一下以验证你有一个功能性的开发环境总是一个好主意。
-
-你也可以浏览文件夹结构，以了解该应用的功能和/或使用的架构。这些并不总是清晰的，开发者可能选择了一种你不熟悉的方式来组织代码。本章节其余部分使用的[示例项目](https://github.com/fullstack-hy2020/patientor)是按功能组织的。你可以看到应用有哪些页面，以及一些一般的组件，例如模态和状态。请记住，这些功能可能有
-
-不同的范围。例如，模态是可见的UI级组件，而状态则与业务逻辑相当，并将数据组织在引擎盖下供应用的其他部分使用。
-
-TypeScript为你提供了类型，告诉你可以期待什么样的数据结构、函数、组件和状态。  你可以尝试寻找<i>types.ts</i>或类似的东西来让你开始。VSCode是一个很大的帮助，仅仅突出变量和参数就可以给你相当多的启示。所有这些自然取决于项目中是如何使用类型的。
-
-如果项目有单元、集成或端到端的测试，阅读这些测试很可能是有益的。当重构或创建应用的新功能时，测试案例是你最重要的工具。你要确保在敲打代码时不破坏任何现有功能。在改变代码时，TypeScript也可以在参数和返回类型方面给你指导。
-
-请记住，阅读代码本身就是一种技能，如果你在第一次阅读时不理解代码，也不要担心。  代码可能有很多角落的情况，而且在整个开发周期中，可能有一些逻辑片段被添加到这里或那里。很难想象以前的开发者会遇到什么样的麻烦。把这一切想象成[树木的生长环](https://en.wikipedia.org/wiki/Dendrochronology#Growth_rings)。了解这一切需要深入挖掘代码和业务领域的需求。你读的代码越多，你就越能做到这一点。你会读到比你要生产的更多的代码。
-
-### Patientor frontend
-
-是时候动手为我们在[练习9.8.-9.13](https://fullstackopen.com/en/part9/typing_the_express_app)中建立的后端完成前端了。
-
-在深入研究代码之前，让我们同时启动前端和后端。
-
-如果一切顺利，你应该看到一个病人列表页面。它从我们的后端获取一个病人列表，并以一个简单的表格形式渲染在屏幕上。还有一个按钮用于在后端创建新的病人。由于我们使用的是模拟数据而不是数据库，所以数据不会持续存在--关闭后端将删除我们添加的所有数据。UI设计显然不是创建者的强项，所以我们现在先不考虑UI。
-
-在验证了一切正常后，我们可以开始研究代码。所有有趣的东西都在<i>src</i>文件夹中。为了你的方便，已经有一个<i>types.ts</i>文件用于应用中使用的基本类型，你将不得不在练习中扩展或重构它。
-
-原则上，我们可以在后端和前端使用相同的类型，但通常前端有不同的数据结构和数据用例，这导致类型不同。
-
-例如，前端有一个状态，可能想把数据保存在对象或地图中，而后端使用数组。前端也可能不需要保存在后端的数据对象的所有字段，它可能需要添加一些新的字段来用于渲染。
-
-文件夹结构看起来如下。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/34a.png)
-
-如你所料，目前有两个主要组件。<i>AddPatientModal</i>和<i>PatientListPage</i>。<i>state</i>文件夹包含前端的状态处理。
-
-<i>state</i>文件夹中的代码的主要功能是将我们的数据保存在一个地方，并提供简单的操作来改变我们应用的状态。
-### State handling
-
-让我们更仔细地研究一下状态处理，因为很多东西似乎是在引擎盖下发生的，它与迄今为止课程中使用的方法有一些不同。
-
-状态管理是使用React Hooks [useContext](https://reactjs.org/docs/hooks-reference.html#usecontext) 和 [useReducer](https://reactjs.org/docs/hooks-reference.html#usereducer)建立的。这是一个很好的设置，因为我们知道这个应用将是相当小的，我们不想使用<i>redux</i>或其他类似的库来进行状态管理。
-
-有很多好的材料，例如[这篇文章](https://medium.com/@seantheurgel/react-hooks-as-state-management-usecontext-useeffect-usereducer-a75472a862fe)，关于这种状态管理的方法。
-
-在这个应用中采取的方法使用了React [context](https://reactjs.org/docs/context.html)，根据其文档。
-
-> <i>......被设计用来共享那些可以被认为是React组件树的 "全局 "数据，例如当前的认证用户、主题或首选语言。</i>
-
-在我们的例子中，"全局"、共享的数据是应用状态<i>和</i>调度函数，用于对数据进行更改。在许多方面，我们的代码很像我们在[第6章节](https://fullstackopen.com/en/part6)中使用的基于Redux的状态管理，但由于它不需要使用任何外部库，所以更加轻量级。这一部分假设你至少熟悉Redux的工作方式，例如，你至少应该涵盖第六章节的[第一节](https://fullstackopen.com/en/part6/flux_architecture_and_redux)。
-
-我们应用的[上下文](https://reactjs.org/docs/context.html)有一个元组，包含应用的状态和改变状态的调度器。
-
-应用状态的类型如下。
-
-```js
-export type State = {
-  patients: { [id: string]: Patient };
-};
-```
-
-状态是一个有一个键的对象，<i>patients</i>，它有一个[字典](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html)，或者简单说是一个有字符串键的对象，有一个<i>Patient</i>对象作为值。索引只能是一个<i>字符串</i>或一个<i>数字</i>，因为你可以用这些来访问对象的值。这就强制要求状态符合我们想要的形式，并防止开发者误用状态。
-
-但是要注意一件事!当一个类型被声明为<i>patients</i>的类型时，TypeScript实际上没有办法知道你试图访问的键是否真的存在。因此，如果我们试图通过一个不存在的id来访问一个病人，编译器会认为返回的值是<i>Patient</i>类型，并且在试图访问其属性时不会抛出错误。
-
-```js
-const myPatient = state.patients['non-existing-id'];
-console.log(myPatient.name); // no error, TypeScript believes that myPatient is of type Patient
-```
-
-为了解决这个问题，我们可以将病人值的类型定义为<i>Patient</i>和<i>undefined</i>的联合，方法如下。
-
-```js
-export type State = {
-  patients: { [id: string]: Patient | undefined };
-};
-```
-
-这将导致编译器给出以下警告。
-
-```js
-const myPatient = state.patients['non-existing-id'];
-console.log(myPatient.name); // error, Object is possibly 'undefined'
-```
-
-如果你使用来自外部的数据或使用用户输入的值来访问代码中的数据，这种额外的类型安全总是很好实现的。但如果你确信你只处理实际存在的数据，那么没有人阻止你使用第一个提出的解决方案。
-
-尽管我们在这个课程部分没有使用它们，但值得一提的是，一个更严格的类型方式是使用[Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)对象，你可以为它的键和内容都声明一个类型。Map's accessor函数<i>get()</i>总是返回声明的值类型和未定义的联合体，所以TypeScript自动要求你对从Map检索的数据执行有效性检查。
-
-```js
-interface State {
-  patients: Map<string, Patient>;
-}
-...
-const myPatient = state.patients.get('non-existing-id'); // type for myPatient is now Patient | undefined
-console.log(myPatient.name); // error, Object is possibly 'undefined'
-
-console.log(myPatient?.name); // valid code, but will log 'undefined'
-```
-
-就像redux一样，所有的状态操作都是由一个reducer完成的。它在文件<i>reducer.ts</i>中与<i>Action</i>类型一起定义，看起来如下。
-
-```js
-export type Action =
-  | {
-      type: "SET_PATIENT_LIST";
-      payload: Patient[];
-    }
-  | {
-      type: "ADD_PATIENT";
-      payload: Patient;
-    };
-```
-
-减速器看起来和我们在开始使用Redux工具包之前在[第6章节](https://fullstackopen.com/en/part6)写的那些很相似。它为每种类型的动作改变状态。
-
-```js
-export const reducer = (state: State, action: Action): State => {
-  switch (action.type) {
-    case "SET_PATIENT_LIST":
-      return {
-        ...state,
-        patients: {
-          ...action.payload.reduce(
-            (memo, patient) => ({ ...memo, [patient.id]: patient }),
-            {}
-          ),
-          ...state.patients
-        }
-      };
-    case "ADD_PATIENT":
-      return {
-        ...state,
-        patients: {
-          ...state.patients,
-          [action.payload.id]: action.payload
-        }
-      };
-    default:
-      return state;
-  }
-};
-```
-
-主要区别在于，现在的状态是一个字典（或一个对象），而不是我们在[第六章节](https://fullstackopen.com/en/part6)中使用的数组。
-
-在文件<i>state.ts</i>中发生了很多事情，它负责设置上下文。
-
-主要内容是[useReducer](https://reactjs.org/docs/hooks-reference.html#usereducer)钩子
-
-用来创建状态和调度函数，并把它们传递给[上下文提供者](https://reactjs.org/docs/context.html#contextprovider)。
-
-```js
-export const StateProvider = ({
-  reducer,
-  children
-}: StateProviderProps) => {
-  const [state, dispatch] = useReducer(reducer, initialState); // highlight-line
-  return (
-    <StateContext.Provider value={[state, dispatch]}>  // highlight-line
-      {children}
-    </StateContext.Provider>
-  );
-};
-```
-
-由于<i>index.ts</i>中的设置，提供者使<i>state</i>和<i>dispatch</i>函数在所有组件中可用。
-
-```js
-import { reducer, StateProvider } from "./state";
-
-ReactDOM.render(
-  <StateProvider reducer={reducer}>
-    <App />
-  </StateProvider>,
-  document.getElementById('root')
-);
-```
-
-它还定义了<i>useStateValue</i>钩。
-
-```js
-export const useStateValue = () => useContext(StateContext);
-```
-
-需要访问状态或调度器的组件使用它来获得这些。
-
-```js
-import { useStateValue } from "../state";
-
-// ...
-
-const PatientListPage = () => {
-  const [{ patients }, dispatch] = useStateValue();
-  // ...
-}
-```
-
-如果这看起来很混乱，请不要担心；在你研究了[context's documentation](https://reactjs.org/docs/context.html)和它在[state management](https://medium.com/@seantheurgel/react-hooks-as-state management-usecontext-useeffect-usereducer-a75472a862fe)中的使用之前，都是如此。你不需要完全理解这一切来做练习!
-
-实际上，当你开始在一个现有的代码库上工作时，一开始你并不完全理解引擎盖下发生的事情，这是非常普遍的。如果应用的结构正确（并且有一套适当的测试），你可以相信，如果你仔细修改，尽管你不了解所有的内部机制，应用仍然可以工作。随着时间的推移，你会掌握更多不熟悉的部分，但在处理大型代码库时，这不会在一夜之间发生。
-
-### Patient listing page
-
-我们来看看<i>PatientListPage/index.ts</i>，因为你可以从那里得到启发，帮助你从后端获取数据并更新应用的状态。
-<i>PatientListPage</i> uses our custom hook to inject the state, and the dispatcher for updating it.
-
-当我们列出病人时，我们只需要从状态中解除<i>patients</i>属性的结构。
-
-```js
-import { useStateValue } from "../state";
-
-const PatientListPage = () => {
-  const [{ patients }, dispatch] = useStateValue();
-  // ...
-}
-```
-
-我们也使用用<i>useState</i>钩子创建的应用状态来管理模式的可见性和表单错误处理。
-
-```js
-const [modalOpen, setModalOpen] = React.useState<boolean>(false);
-const [error, setError] = React.useState<string | undefined>();
-```
-
-我们给<i>useState</i>钩子一个类型参数，然后将其应用于实际状态。所以<i>modalOpen</i>是一个<i>boolean</i>，<i>error</i>的类型是<i>string | undefined</i>。
-
-由<i>useState</i>钩子返回的两个设置函数都是根据给定的类型参数只接受参数的函数，例如，<i>setModalOpen</i>函数的确切类型是<i>React.Dispatch<React.SetStateAction&lt;boolean&gt;</i>。
-
-我们还有<i>openModal</i>和<i>closeModal</i>辅助函数，以提高可读性和便利性。
-
-```js
-const openModal = (): void => setModalOpen(true);
-
-const closeModal = (): void => {
-  setModalOpen(false);
-  setError(undefined);
-};
-```
-
-前端的类型是基于你在前一部分开发后端时创建的。
-
-当组件<i>App</i>挂载时，它使用[Axios](https://github.com/axios/axios)从后端获取病人。注意我们是如何给<i>axios.get</i>函数一个类型参数来描述响应数据的类型。
-
-````js
-React.useEffect(() => {
-  axios.get<void>(`${apiBaseUrl}/ping`);
-
-  const fetchPatientList = async () => {
-    try {
-      const { data: patients } = await axios.get<Patient[]>(
-        `${apiBaseUrl}/patients`
-      );
-      dispatch({ type: "SET_PATIENT_LIST", payload: patients });
-    } catch (error: unknown) {
-      let errorMessage = 'Something went wrong.'
-      if(axios.isAxiosError(error) && error.response) {
-        errorMessage += ' Error: ' + error.response.data.message;
-      }
-      console.error(errorMessage);
-    }
-  };
-  fetchPatientList();
-}, [dispatch]);
-````
-
-**一个警告！**向Axios传递一个类型参数不会验证任何数据。这是相当危险的，特别是当你使用外部API的时候。你可以创建自定义的验证函数，接收整个有效载荷并返回正确的类型，或者你可以使用类型保护。两者都是有效的选择。也有很多库通过不同的模式提供验证，例如[io-ts](https://gcanti.github.io/io-ts/)。为了简单起见，我们将继续相信我们自己的工作，并相信我们将从后端获得正确形式的数据。
-
-由于我们的应用相当小，我们将通过简单地调用<i>dispatch</i>函数来更新状态，该函数由<i>useStateValue</i>钩提供给我们。
-
-编译器通过确保我们根据我们的<i>Action</i>类型和预定义的类型字符串和有效载荷来调度行动。
-
-```js
-dispatch({ type: "SET_PATIENT_LIST", payload: patients });
-```
+TypeScript 文档[建议在大多数情况下使用接口](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces)。
 
 <div class="tasks">
 
-### Exercises 9.16.-9.18.
+### 练习 9.17-9.20
 
-我们将很快为我们的应用添加一个新的类型，<i>Entry</i>，它代表一个轻量级的病人日记条目。它包括一个日志文本，即一个<i>描述</i>，一个创建日期，关于创建它的专家的信息和可能的诊断代码。诊断代码与从<i>/api/diagnoses</i>端点返回的ICD-10代码相匹配。我们的天真实现将是，一个病人有一个条目数组。
+现在为[上一节](https://fullstackopen.com/en/part9/typing_an_express_app)开发的 Ilari 飞行日记构建一个前端。后端源代码见[这个 GitHub 仓库](https://github.com/fullstack-hy2020/flight-diary)。
 
-在进入这个问题之前，让我们做一些准备工作。
+#### 练习 9.17
 
-#### 9.16: patientor, step1
+创建一个 TypeScript React 应用，配置与本节的应用类似。从后端获取日记并渲染到屏幕上。完成所有必需的类型标注，确保没有 Eslint 错误。
 
-创建一个端点<i>/api/patients/:id</i>，返回一个病人的所有病人信息，包括对所有病人来说仍然是空的病人条目数组。暂时将后端类型扩展如下。
+记得一直开着网络（network）标签页。它可能会给你一个有价值的提示……
 
-```js
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface Entry {
-}
+日记条目怎么渲染由你决定。可以参考下图。注意后端 API 不返回日记的 comment，你可以修改它，让 GET 请求也返回 comment。
 
-export interface Patient {
-  id: string;
-  name: string;
-  ssn: string;
-  occupation: string;
-  gender: Gender;
-  dateOfBirth: string;
-  entries: Entry[] // highlight-line
-}
+#### 练习 9.18
 
-export type PublicPatient = Omit<Patient, 'ssn' | 'entries' >  // highlight-line
-```
+让前端可以添加新的日记条目。在这个练习里可以跳过所有校验，假定用户输入的数据格式都正确。
 
-响应看起来应该如下。
+#### 练习 9.19
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/38a.png)
+如果后端创建日记条目失败，要通知用户，并显示失败原因。
 
-#### 9.17: patientor, step2
+可以参考[这篇文章](https://dev.to/mdmostafizurrahaman/handle-axios-error-in-typescript-4mf9)，看看怎样收窄 Axios 错误的类型，从而拿到错误信息。
 
-创建一个页面，在前端显示病人的全部信息。
+你的方案可以是这样的：
 
-用户应该能够访问一个病人的信息，例如，通过点击病人的名字。
+![浏览器显示 visibility 不正确的错误](/learn/fullstackopen/img/i-9-71new.webp)
 
-从前面练习中创建的端点获取数据。从后端获取病人信息后，将获取的信息添加到应用的状态中。如果信息已经在应用的状态中，即如果用户多次访问同一个病人的信息，则不要获取该信息。
+#### 练习 9.20
 
-由于我们现在有了上下文中的状态，你需要定义一个新的动作类型来更新单个病人的数据。
+现在添加日记条目非常容易出错，因为用户可以在输入框里随便填。必须改善这种情况。
 
-应用使用我们在[第7章节](https://fullstackopen.com/en/part7/more_about_styles)中提到的[MaterialUI](https://material-ui.com/)进行样式设计。你也可以把它用于新的组件，但这取决于你，因为我们现在的主要重点是TypeScript。
+修改输入表单：日期用 HTML 的 [date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) 输入元素设置，weather 和 visibility 用 HTML [单选按钮](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio)设置。我们在[第 6 部分](https://fullstackopen.com/en/part6/many_reducers#store-with-complex-state)用过单选按钮，那部分教材也许有用，也许没用……
 
-应用还使用[React Router](https://reactrouter.com/en/main/start/tutorial)来控制哪个视图在前端可见。如果你还没有掌握路由器的工作原理，你可能想看一下[第7章节](https://fullstackopen.com/en/part7/react_router)。
+应用应该始终保持类型正确，不应有任何 Eslint 错误，也不应忽略任何 Eslint 规则。
 
-结果可能是这样的。
+你的方案可以是这样的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/39x.png)
-
-示例使用[Material UI Icons](https://mui.com/components/material-icons/)来表示性别。
-
-**注意**，为了访问url中的id，你需要给[useParams](https://reactrouter.com/api/hooks/useParams)一个合适的类型参数。
-
-```js
-const { id } = useParams<{ id: string }>();
-```
-
-#### 9.18: patientor, step3
-
-目前，我们在分派动作的地方创建<i>action</i>对象，例如，<i>App</i>组件有以下内容。
-
-```js
-dispatch({
-  type: "SET_PATIENT_LIST", payload: patientListFromApi
-});
-```
-
-在文件<i>src/state/reducer.ts</i>中定义[动作创建者函数](https://fullstackopen.com/en/part6/flux_architecture_and_redux#action-creators)并重构代码以使用它们。
-
-例如，<i>App</i>应该变成下面的样子。
-
-```js
-import { useStateValue, setPatientList } from "./state";
-
-// ...
-
-dispatch(setPatientList(patientListFromApi));
-```
-
-</div>
-
-### Full entries
-
-在[练习9.10.](https://fullstackopen.com/en/part9/typing_the_express_app#exercises-9-10-9-11)中，我们实现了一个用于获取各种诊断信息的端点，但我们仍然完全没有使用这个端点。
-
-既然我们现在有了一个查看病人信息的页面，那么把我们的数据扩展一下就好了。
-
-让我们为我们的病人数据添加一个<i>Entry</i>字段，这样一个病人的数据就包含了他们的医疗条目，包括可能的诊断。
-
-让我们从后端抛弃旧的病人种子数据，开始使用[这个扩展格式](https://github.com/fullstack-hy/misc/blob/master/patients.ts)。
-
-**注意：**这次，数据不是以.json格式，而是以.ts格式。你应该已经实现了完整的<i>Gender</i>和<i>Patient</i>类型，所以如果需要的话，只需纠正它们被导入的路径。
-
-现在让我们根据我们拥有的数据创建一个适当的<i>条目</i>类型。
-
-如果我们仔细看一下这些数据，我们可以看到这些条目实际上是非常不同的。例如，让我们看一下前两个条目。
-
-```js
-{
-  id: 'd811e46d-70b3-4d90-b090-4535c7cf8fb1',
-  date: '2015-01-02',
-  type: 'Hospital',
-  specialist: 'MD House',
-  diagnosisCodes: ['S62.5'],
-  description:
-    "Healing time appr. 2 weeks. patient doesn't remember how he got the injury.",
-  discharge: {
-    date: '2015-01-16',
-    criteria: 'Thumb has healed.',
-  }
-}
-...
-{
-  id: 'fcd59fa6-c4b4-4fec-ac4d-df4fe1f85f62',
-  date: '2019-08-05',
-  type: 'OccupationalHealthcare',
-  specialist: 'MD House',
-  employerName: 'HyPD',
-  diagnosisCodes: ['Z57.1', 'Z74.3', 'M51.2'],
-  description:
-    'Patient mistakenly found himself in a nuclear plant waste site without protection gear. Very minor radiation poisoning. ',
-  sickLeave: {
-    startDate: '2019-08-05',
-    endDate: '2019-08-28'
-  }
-}
-```
-
-随即，我们可以看到，虽然前几个字段是相同的，但第一个条目有一个<i>discharge</i>字段，第二个条目有<i>employerName</i>和<i>sickLeave</i>字段。
-
-所有条目似乎都有一些共同的字段，但有些字段是条目特有的。
-
-当查看<i>类型</i>时，我们可以看到，实际上有三种条目。<i>职业保健</i>、<i>医院</i>和<i>健康检查</i>。
-
-这表明我们需要三种独立的类型。由于它们都有一些共同的字段，我们可能只想创建一个基本的条目接口，我们可以用每个类型中的不同字段来扩展。
-
-在看数据时，似乎字段<i>id</i>、<i>description</i>、<i>date</i>和<i>specialist</i>都是可以在每个条目中找到的东西。除此之外，<i>diagnosisCodes</i>似乎只出现在一个<i>OccupationalHealthCare</i>和一个<i>Hospital</i>类型的条目中。由于即使在这些类型的条目中也并不总是使用它，因此可以认为该字段是可选的。我们可以考虑在<i>HealthCheck</i>类型中也添加它。
-
-因为它可能只是在这些特定的条目中没有被使用。
-
-所以我们的<i>BaseEntry</i>可以从每个类型中扩展出来，如下。
-
-```js
-interface BaseEntry {
-  id: string;
-  description: string;
-  date: string;
-  specialist: string;
-  diagnosisCodes?: string[];
-}
-```
-
-如果我们想进一步调整，因为我们已经在后端定义了一个<i>诊断</i>类型，我们可能只想直接引用<i>诊断</i>类型的代码字段，以防其类型发生变化。
-
-我们可以这样做。
-
-```js
-interface BaseEntry {
-  id: string;
-  description: string;
-  date: string;
-  specialist: string;
-  diagnosisCodes?: Array<Diagnosis['code']>;
-}
-```
-
-正如你可能记得的，<i>Array&lt;Type&gt;</i>只是说<i>Type[]</i>的一种替代方式。在这样的情况下，使用数组约定更清楚，因为另一种选择是通过说<i>Diagnosis[''code'][]</i>来定义类型，这看起来有点奇怪。
-
-现在我们已经定义了<i>BaseEntry</i>，我们可以开始创建我们将实际使用的扩展条目类型。让我们从创建<i>HealthCheckEntry</i>类型开始。
-
-类型<i>HealthCheck</i>的条目包含字段<i>HealthCheckRating</i>，它是一个从0到3的整数，0表示<i>健康</i>，3表示<i>严重风险</i>。这是一个枚举定义的完美案例。
-
-有了这些规范，我们可以这样写一个<i>HealthCheckEntry</i>类型定义。
-
-```js
-export enum HealthCheckRating {
-  "Healthy" = 0,
-  "LowRisk" = 1,
-  "HighRisk" = 2,
-  "CriticalRisk" = 3
-}
-
-interface HealthCheckEntry extends BaseEntry {
-  type: "HealthCheck";
-  healthCheckRating: HealthCheckRating;
-}
-```
-
-现在我们只需要创建<i>OccupationalHealthcareEntry</i>和<i>HospitalEntry</i>类型，这样我们就可以把它们结合在一个联盟中，并像这样把它们输出为Entry类型。
-
-```js
-export type Entry =
-  | HospitalEntry
-  | OccupationalHealthcareEntry
-  | HealthCheckEntry;
-```
-
-关于联合的一个重要观点是，当你用它们和_Omit_来排除一个属性时，它的工作方式可能是意想不到的。假设我们想从每个_Entry_中删除_id_。我们可以考虑使用_Omit&lt;Entry, ''id'&gt;_，但是[它不会像我们期望的那样工作](https://github.com/microsoft/TypeScript/issues/42680)。事实上，产生的类型将只包含共同的属性，而不包含它们不共享的属性。一个可能的变通方法是定义一个特殊的类似于Omit的函数来处理这种情况。
-
-```ts
-// Define special omit for unions
-type UnionOmit<T, K extends string | number | symbol> = T extends unknown ? Omit<T, K> : never;
-// Define Entry without the 'id' property
-type EntryWithoutId = UnionOmit<Entry, 'id'>;
-```
-
-<div class="tasks">
-
-### Exercises 9.19.-9.22.
-
-#### 9.19: patientor, step4
-
-定义类型<i>OccupationalHealthcareEntry</i>和<i>HospitalEntry</i>，使其符合示例数据。确保你的后端在进入单个病人的路线时正确返回条目。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/40.png)
-
-在后端正确使用类型!现在，没有必要对后端的所有条目字段进行适当的验证，只需检查字段<i>类型</i>是否有正确的值即可。
-
-#### 9.20: patientor, step5
-
-在前端扩展一个病人的页面，列出病人条目的<i>日期</i>、<i>描述</i>和<i>诊断代码</i>。
-
-你可以在前端的<i>条目</i>中使用相同的类型定义。对于这些练习，只需将定义从后端复制/粘贴到前端即可。
-
-你的解决方案可以是这样的。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/41.png)
-
-#### 9.21: patientor, step6
-
-从<i>/api/diagnoses</i>端点获取并添加诊断到应用状态。使用新的诊断数据来显示病人的诊断代码的描述。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/42.png)
-
-#### 9.22: patientor, step7
-
-在病人的页面中扩展条目列表，包括条目的细节，用一个新的组件显示病人条目的其他信息，区分不同类型。
-
-你可以使用例如[图标](https://mui.com/components/material-icons/)或其他一些[材料用户界面](https://mui.com/)组件来为你的列表获得适当的视觉效果。
-
-你应该使用一个基于切换案例的渲染和<i>详尽的类型检查</i>，这样就不会有案例被遗忘。
-
-像这样。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/35c.png)
-
-列表中的结果条目<i>可以</i>看起来是这样的。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/9/36x.png)
-
-</div>
-
-### Add patient form
-
-在React中，表单处理有时是一个相当烦人的问题。这就是为什么我们决定利用[Formik](https://jaredpalmer.com/formik/docs/overview)包来处理我们应用的添加病人表单。下面是Formik文档中的一个小介绍。
-
-> Formik是一个小库，它可以帮助你解决3个最烦人的部分。
-
->
-
-> - 在表单状态中获取数值和离开表单状态
-
-> - 验证和错误信息
-
-> - 处理表单提交
-
->
-
-> 通过将上述所有内容集中在一个地方，Formik将保持事情的条理性--使测试、重构和推理你的表单变得轻而易举。
-
-表单的代码可以从<i>src/AddPatientModal/AddPatientForm.tsx</i>中找到，一些表单字段的帮助器可以从<i>src/AddPatientModal/FormField.tsx</i>中找到。
-
-看看<i>AddPatientForm.tsx</i>的顶部，你可以看到我们已经为我们的表单值创建了一个类型，我们简单地称之为<i>PatientFormValues</i>。这个类型是<i>Patient</i>类型的修改版，省略了<i>id</i>和<i>entries</i>属性。我们不希望用户在创建一个新病人时能够提交这些属性。<i>id</i>是由后端创建的，<i>entries</i>只能为现有病人添加。
-
-```js
-export type PatientFormValues = Omit<Patient, "id" | "entries">;
-```
-
-接下来，我们为我们的表单组件声明prop。
-
-```js
-interface Props {
-  onSubmit: (values: PatientFormValues) => void;
-  onCancel: () => void;
-}
-```
-
-你可以看到，这个组件需要两个prop。<i>onSubmit</i>和<i>onCancel</i>。
-
-这两个都是回调函数，返回<i>void</i>。<i>onSubmit</i>函数应该接收一个
-
-类型为<i>PatientFormValues</i>的对象作为参数，这样回调就可以处理我们的表单值。
-
-看一下<i>AddPatientForm</i>函数组件，你可以看到我们已经绑定了<i>Props</i>作为我们组件的props，并且我们从这些props中解构<i>onSubmit</i>和<i>onCancel</i>。
-
-```js
-export const AddPatientForm = ({ onSubmit, onCancel }: Props) => {
-  // ...
-}
-```
-
-在我们继续之前，让我们看一下我们在<i>FormField.tsx</i>中的表单助手。
-
-如果你检查从文件中导出的内容，你会发现类型<i>GenderOption</i>和功能组件<i>SelectField</i>和<i>TextField</i>。
-
-让我们仔细看看<i>SelectField</i>和它周围的类型。
-
-首先，我们为每个选项对象创建一个通用类型，它包含一个值和一个标签。这些是我们想在表单的选择字段中允许的选项对象的类型。
-
-由于我们想允许的唯一选项是不同的性别，我们设定<i>value</i>应该是<i>Gender</i>的类型。
-
-```js
-export type GenderOption = {
-  value: Gender;
-  label: string;
-};
-```
-
-在<i>AddPatientForm.tsx</i>中，我们为<i>genderOptions</i>变量使用<i>GenderOption</i>类型，声明它是一个包含<i>GenderOption</i>类型对象的数组。
-
-```js
-const genderOptions: GenderOption[] = [
-  { value: Gender.Male, label: "Male" },
-  { value: Gender.Female, label: "Female" },
-  { value: Gender.Other, label: "Other" }
-];
-```
-
-接下来，看一下<i>SelectFieldProps</i>类型。它定义了我们的<i>SelectField</i>组件的prop的类型。在那里，你可以看到，<i>options</i>是一个<i>GenderOption</i>类型的数组。
-
-```js
-type SelectFieldProps = {
-  name: string;
-  label: string;
-  options: GenderOption[];
-};
-```
-
-函数组件<i>SelectField</i>本身看起来有点神秘，但它只是渲染了标签，一个选择元素，和所有给定的选项元素（或者，实际上，它们的标签和值）。
-
-```jsx
-const FormikSelect = ({ field, ...props }: FieldProps) =>
-  <Select {...field} {...props} />;
-
-export const SelectField = ({ name, label, options }: SelectFieldProps) => (
-  <>
-    <InputLabel>{label}</InputLabel>
-    <Field
-      fullWidth
-      style={{ marginBottom: "0.5em" }}
-      label={label}
-      component={FormikSelect}
-      name={name}
-    >
-      {options.map((option) => (
-        <MenuItem key={option.value} value={option.value}>
-          {option.label || option.value}
-        </MenuItem>
-      ))}
-    </Field>
-  </>
-);
-```
-
-现在让我们继续看<i>TextField</i>组件。这个组件渲染了一个TextFieldMUI，它是一个带有标签的[Material UI TextField](https://mui.com/components/text-fields/)。
-
-```jsx
-interface TextProps extends FieldProps {
-  label: string;
-  placeholder: string;
-}
-
-export const TextField = ({ field, label, placeholder }: TextProps) => (
-  <div style={{ marginBottom: "1em" }}>
-    <TextFieldMUI
-      fullWidth
-      label={label}
-      placeholder={placeholder}
-      {...field}
-    />
-    <Typography variant="subtitle2" style={{ color: "red" }}>
-      <ErrorMessage name={field.name} />
-    </Typography>
-  </div>
-);
-```
-
-注意我们使用Formik [ErrorMessage](https://jaredpalmer.com/formik/docs/api/errormessage)组件，在需要时为输入的内容渲染一个错误信息。
-
-该组件在引擎盖下做了所有事情，我们不需要指定它应该做什么。
-
-通过使用prop<i>form</i>，我们也可以在该组件中获得错误信息。
-
-```jsx
-export const TextField = ({ field, label, placeholder, form }: TextProps) => {
-  console.log(form.errors);
-  // ...
-}
-```
-
-现在，回到<i>AddPatientForm.tsx</i>中的实际表单组件。
-
-函数组件<i>AddPatientForm</i>渲染了一个[Formik组件](https://jaredpalmer.com/formik/docs/api/formik)。Formik组件是一个包装器，它需要两个props。<i>initialValues</i>和<i>onSubmit</i>。这些prop的作用是不言而喻的。
-
-Formik包装器会跟踪你的表单的状态，然后通过props将它和一些可接受的方法和事件处理程序暴露给你的表单。
-
-我们还使用了一个可选的<i>validate</i>prop，它期望一个验证函数并返回一个包含可能错误的对象。在这里，我们只检查我们的文本字段是不是虚假的，但它可以很容易地包含例如社会安全号码格式的一些验证或类似的东西。由这个函数定义的错误信息可以显示在相应字段的ErrorMessage组件上。
-
-首先，看一下整个组件。我们以后会详细讨论不同的部分。
-
-```jsx
-interface Props {
-  onSubmit: (values: PatientFormValues) => void;
-  onCancel: () => void;
-}
-
-export const AddPatientForm = ({ onSubmit, onCancel }: Props) => {
-  return (
-    <Formik
-      initialValues={{
-        name: "",
-        ssn: "",
-        dateOfBirth: "",
-        occupation: "",
-        gender: Gender.Other
-      }}
-      onSubmit={onSubmit}
-      validate={values => {
-        const requiredError = "Field is required";
-        const errors: { [field: string]: string } = {};
-        if (!values.name) {
-          errors.name = requiredError;
-        }
-        if (!values.ssn) {
-          errors.ssn = requiredError;
-        }
-        if (!values.dateOfBirth) {
-          errors.dateOfBirth = requiredError;
-        }
-        if (!values.occupation) {
-          errors.occupation = requiredError;
-        }
-        return errors;
-      }}
-    >
-      {({ isValid, dirty }) => {
-        return (
-          <Form className="form ui">
-            <Field
-              label="Name"
-              placeholder="Name"
-              name="name"
-              component={TextField}
-            />
-            <Field
-              label="Social Security Number"
-              placeholder="SSN"
-              name="ssn"
-              component={TextField}
-            />
-            <Field
-              label="Date Of Birth"
-              placeholder="YYYY-MM-DD"
-              name="dateOfBirth"
-              component={TextField}
-            />
-            <Field
-              label="Occupation"
-              placeholder="Occupation"
-              name="occupation"
-              component={TextField}
-            />
-            <SelectField
-              label="Gender"
-              name="gender"
-              options={genderOptions}
-            />
-            <Grid>
-              <Grid item>
-                <Button
-                  color="secondary"
-                  variant="contained"
-                  style={{ float: "left" }}
-                  type="button"
-                  onClick={onCancel}
-                >
-                  Cancel
-                </Button>
-              </Grid>
-              <Grid item>
-                <Button
-                  style={{ float: "right" }}
-                  type="submit"
-                  variant="contained"
-                  disabled={!dirty || !isValid}
-                >
-                  Add
-                </Button>
-              </Grid>
-            </Grid>
-          </Form>
-        );
-      }}
-    </Formik>
-  );
-};
-
-export default AddPatientForm;
-```
-
-作为我们的Formik包装器的一个子节点，我们有一个<i>函数</i>来返回表单内容。
-
-我们使用Formik's [Form](https://jaredpalmer.com/formik/docs/api/form) 来渲染实际的表单元素。在表单元素中，我们使用我们在<i>FormField.tsx</i>中创建的<i>TextField</i>和<i>SelectField</i>组件。
-
-最后，我们创建两个按钮：一个用于取消表单提交，一个用于提交表单。取消按钮在被点击时直接调用<i>onCancel</i>回调。
-
-提交按钮会触发Formik的onSubmit事件，它反过来使用组件prop中的<i>onSubmit</i>回调。只有当表单是<i>valid</i>和<i>dirty</i>时，提交按钮才会被启用，这意味着用户已经编辑了一些字段。
-
-我们通过Formik处理表单提交，因为它允许我们在执行实际提交之前调用验证函数。如果验证函数返回任何错误，提交就被取消了。
-
-按钮被设置在Material UI [Grid](https://mui.com/components/grid/#main-content)内，以便轻松地将它们挨在一起。
-
-```jsx
-<Grid>
-  <Grid item>
-    <Button
-      color="secondary"
-      variant="contained"
-      style={{ float: "left" }}
-      type="button"
-      onClick={onCancel}
-    >
-      Cancel
-    </Button>
-  </Grid>
-  <Grid item>
-    <Button
-      style={{ float: "right" }}
-      type="submit"
-      variant="contained"
-      disabled={!dirty || !isValid}
-    >
-      Add
-    </Button>
-  </Grid>
-</Grid>
-```
-
-<i>onSubmit</i>回调已经从我们的病人列表页一路传递下来。
-
-基本上，它向我们的后端发送HTTP POST请求，将从后端返回的病人添加到我们应用的状态中，并关闭模态。
-
-如果后端返回一个错误，错误就会显示在表单上。
-
-这是我们的提交函数。
-
-```js
-const submitNewPatient = async (values: FormValues) => {
-  try {
-    const { data: newPatient } = await axios.post<Patient>(
-      `${apiBaseUrl}/patients`,
-      values
-    );
-    dispatch({ type: "ADD_PATIENT", payload: newPatient });
-    closeModal();
-  } catch (error: unknown) {
-    let errorMessage = 'Something went wrong.'
-    if(axios.isAxiosError(error) && error.response) {
-      console.error(error.response.data);
-      errorMessage = error.response.data.error;
-    }
-    setError(errorMessage);
-  }
-};
-```
-
-有了这个材料，你应该能够完成这部分的其余练习。当有疑问时，可以尝试阅读现有的代码来寻找如何进行的线索!
-
-<div class="tasks">
-
-### Exercises 9.23.-9.27.
-
-#### 9.23: patientor, step8
-
-我们已经确定病人可以有不同种类的条目。我们还没有办法在我们的应用中为病人添加条目，所以，目前，它作为一个电子医疗记录是非常没用的。
-
-你的下一个任务是在你的后端添加端点<i>/api/patients/:id/entries</i>，通过这个端点你可以为一个病人发布条目。
-
-记住，我们的应用中有不同类型的条目，所以我们的后端应该支持所有这些类型，并检查每一种类型至少有所有必要的字段。
-
-#### 9.24: patientor, step9
-
-现在我们的后端支持添加条目，我们要在前端添加相应的功能。在这个练习中，你应该添加一个为病人添加条目的表单。访问该表单的一个直观的地方是在病人的页面上。
-
-在这个练习中，只需**支持<i>一个</i>条目类型**，你不必处理任何错误。如果在表单中填入有效的数据时，可以创建一个新的条目，这就足够了。
-
-成功提交后，新条目应被添加到正确的病人中，病人页面上的条目应被更新以包含新条目。
-
-如果你愿意，你可以在这个练习中重新使用<i>添加病人</i>表单中的一些代码，但这并不是一个要求。
-
-注意文件[FormField.tsx](https://github.com/fullstack-hy2020/patientor/blob/master/src/AddPatientModal/FormField.tsx#L58)有一个现成的组件叫_DiagnosisSelection_，可以用来设置字段<i>diagnoses</i>。
-
-它可以如下使用。
-
-```js
-const AddEntryForm = ({ onSubmit, onCancel }: Props) => {
-  const [{ diagnoses }] = useStateValue() // highlight-line
-
-  return (
-    <Formik
-    initialValues={{
-      /// ...
-    }}
-    onSubmit={onSubmit}
-    validate={values => {
-      /// ...
-    }}
-  >
-    {({ isValid, dirty, setFieldValue, setFieldTouched }) => { // highlight-line
-
-      return (
-        <Form className="form ui">
-          // ...
-
-          // highlight-start
-          <DiagnosisSelection
-            setFieldValue={setFieldValue}
-            setFieldTouched={setFieldTouched}
-            diagnoses={Object.values(diagnoses)}
-          />
-          // highlight-end
-
-          // ...
-        </Form>
-      );
-    }}
-  </Formik>
-  );
-};
-```
-
-在类型上做一些小的调整，现成的组件<i>SelectField</i>可以用于健康检查等级。
-
-#### 9.25: patientor, step10
-
-扩展你的解决方案，使其在某些所需的值丢失或格式不正确时显示错误信息。
-
-#### 9.26: patientor, step11
-
-扩展你的解决方案，使其支持<i>两个</i>条目类型，并在某些必需的值丢失或格式不正确时显示错误信息。你不需要关心服务器响应中可能出现的错误。
-
-做这个练习的最简单但肯定不是最优雅的方法是为每个不同的条目类型设置一个单独的表单。如果你只用一个表单，让这些类型正常工作可能是一个小小的挑战。
-
-注意，如果你需要根据用户的选择改变显示的表单，你可以使用渲染函数的参数_values_访问表单的值。
-
-```js
-<Formik
-  initialValues={}
-  onSubmit={onSubmit}
-  validate={}
->
-  {({ isValid, dirty, setFieldValue, setFieldTouched, values }) => { // highlight-line
-    console.log(values); // highlight-line
-    return (
-      <Form className="form ui">
-      </Form>
-    );
-  }}
-</Formik>
-```
-
-#### 9.27: patientor, step12
-
-扩展你的解决方案，使其支持<i>所有的条目类型</i>，并在某些必需的值丢失或格式不正确时显示错误信息。你不需要关心服务器响应中可能出现的错误。
-
-### Submitting exercises and getting the credits
-
-这一部分的练习是通过[提交系统](https://fullstackopen.com/zh/new-platform/)提交的，就像前几部分一样，但与前几部分不同的是，提交到一个不同的 "课程实例"。请记住，你必须完成至少24道练习才能通过这一部分!
-
-一旦你完成了练习并想获得学分，请通过练习提交系统告诉我们你已经完成了课程。
-
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
-
-注意 "在Moodle中完成的考试 "是指[全栈开放课程的考试](https://fullstackopen.com/en/part0/general_info#sign-up-for-the-exam)，在你从这部分获得学分之前必须完成。
-
-**注意**你需要注册相应的课程部分以获得注册的学分，更多信息见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
-
-你可以通过点击其中一个旗子图标下载完成这部分的证书。旗帜图标与证书的语言相对应。
+![浏览器显示添加日记的表单](/learn/fullstackopen/img/i-9-72new.webp)
 
 </div>

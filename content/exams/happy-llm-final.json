@@ -1,0 +1,383 @@
+{
+ "format": "hiana-exam@1",
+ "id": "happy-llm-final",
+ "course": "happy-llm",
+ "item": "exam-final",
+ "title": "Happy-LLM 结课限时考核",
+ "source": "海纳协会依据本课内容自编",
+ "license": "题目由海纳协会依据《Happy-LLM：从零开始的大语言模型原理与实践教程》课程内容编写，按知识共享署名-非商业性使用-相同方式共享 4.0（CC BY-NC-SA 4.0）发布。",
+ "minutes": 60,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "共 24 题、100 分，限时 60 分钟，及格线 70 分。多选题全部选对才得分。",
+ "sections": [
+  {
+   "title": "一、基础与 Transformer（第 1–2 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "a-w2v",
+     "type": "choice",
+     "prompt": "Word2Vec 的两种架构中，利用目标词的向量表示去计算上下文词向量的是哪一种？",
+     "points": 4,
+     "explain": "Skip-Gram 由目标词预测上下文；CBOW 方向相反，由上下文得到目标词。",
+     "choices": [
+      "CBOW",
+      "N-gram",
+      "Skip-Gram",
+      "ELMo"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "a-encoder",
+     "type": "choice",
+     "prompt": "一个 Transformer Encoder Layer 主要由哪两个子层组成？",
+     "points": 4,
+     "explain": "两个子层外面都配有 LayerNorm 和残差连接。",
+     "choices": [
+      "多头自注意力层和前馈神经网络",
+      "交叉注意力层，以及一个用于提取局部特征的卷积层",
+      "循环神经网络层和池化层",
+      "掩码自注意力层和输出词表上的 Softmax 层"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "a-causal",
+     "type": "choice",
+     "prompt": "掩码自注意力要让位置 $i$ 看不到它之后的位置，通常怎样实现？",
+     "points": 4,
+     "explain": "加上负无穷后，这些位置经过 Softmax 的权重为 0，其余位置的权重仍然归一。",
+     "choices": [
+      "在 Softmax 之后把下三角部分的权重置 0",
+      "把之后位置的值向量 V 改成全 1 向量",
+      "训练时随机丢弃一半的注意力权重",
+      "在 Softmax 之前把上三角部分的分数加上负无穷"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "a-arch",
+     "type": "multi",
+     "prompt": "下列关于 Transformer 组件的说法，哪些是正确的？（多选）",
+     "points": 5,
+     "explain": "Layer Norm 对每个样本的每个位置单独在特征维上归一化；跨样本统计是 Batch Norm。",
+     "choices": [
+      "正弦位置编码按固定公式计算，不需要训练",
+      "残差连接把子层的输入加到子层的输出上",
+      "多头注意力让不同的头使用不同的投影参数",
+      "Layer Norm 在一个批次的所有样本之间统计均值和方差"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "a-attn",
+     "type": "text",
+     "prompt": "查询 $q=(2,0,0,0)$，两个键为 $k_1=(1,0,0,0)$、$k_2=(0,1,0,0)$。按缩放点积注意力（除以 $\\sqrt{d_k}$ 后做 Softmax），$k_1$ 的权重是多少？（保留两位小数）",
+     "points": 4,
+     "explain": "点积为 2 和 0，除以 $\\sqrt4=2$ 后是 1 和 0，$e/(e+1)\\approx0.73$。",
+     "accept": [
+      "0.73",
+      ".73",
+      "73%"
+     ]
+    },
+    {
+     "id": "a-bigram",
+     "type": "text",
+     "prompt": "语料为三句（已分词）：`我 爱 学习`、`我 爱 运动`、`他 爱 学习`。按 Bigram 最大似然估计，$P(学习 \\mid 爱)$ 是多少？（保留两位小数）",
+     "points": 4,
+     "explain": "「爱」出现 3 次，其中 2 次后面是「学习」。",
+     "accept": [
+      "0.67",
+      ".67",
+      "2/3"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "二、预训练模型与大语言模型（第 3–4 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "b-arch",
+     "type": "choice",
+     "prompt": "下列模型与架构类型的对应，哪一组完全正确？",
+     "points": 4,
+     "explain": "三种架构分别以这三个模型为代表。",
+     "choices": [
+      "BERT 是 Decoder-Only，T5 是 Encoder-Only，GPT 是 Encoder-Decoder",
+      "BERT 是 Encoder-Only，T5 是 Encoder-Decoder，GPT 是 Decoder-Only",
+      "BERT 是 Encoder-Decoder，T5 是 Decoder-Only，GPT 是 Encoder-Only",
+      "BERT、T5、GPT 三者都是 Decoder-Only"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "b-stages",
+     "type": "choice",
+     "prompt": "按本课叙述，从零训练出一个对话类大语言模型，三个阶段的先后顺序是什么？",
+     "points": 4,
+     "explain": "先学语言本身，再学遵循指令，最后对齐人类偏好。",
+     "choices": [
+      "监督微调 → 预训练 → 基于人类反馈的强化学习",
+      "基于人类反馈的强化学习 → 预训练 → 监督微调",
+      "预训练 → 监督微调 → 基于人类反馈的强化学习",
+      "预训练 → 基于人类反馈的强化学习 → 监督微调"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "b-kl",
+     "type": "choice",
+     "prompt": "RLHF 的 PPO 训练中，计算 Actor 模型与参考模型（Ref Model）输出的 KL 散度，主要目的是什么？",
+     "points": 4,
+     "explain": "KL 项作为惩罚进入奖励，避免模型为了高分而偏离原有能力。",
+     "choices": [
+      "限制 Actor 偏离原模型过远",
+      "让参考模型的参数在训练中跟随 Actor 模型同步更新，保持两者一致",
+      "代替奖励模型给回答打分",
+      "增大两个模型之间的差异"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "b-zero3",
+     "type": "choice",
+     "prompt": "ZeRO 的三个级别中，哪一级把模型参数也分片到各张卡上？",
+     "points": 4,
+     "explain": "ZeRO-1 分片优化器状态，ZeRO-2 再加梯度，ZeRO-3 再加模型参数。",
+     "choices": [
+      "ZeRO-1",
+      "ZeRO-2",
+      "三个级别都不分片模型参数",
+      "ZeRO-3"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "b-llm",
+     "type": "multi",
+     "prompt": "下列哪些属于本课列举的大语言模型的能力？（多选）",
+     "points": 5,
+     "explain": "大模型仍存在幻觉问题。",
+     "choices": [
+      "涌现能力",
+      "上下文学习",
+      "指令遵循",
+      "永远不会给出与事实不符的回答"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "b-ddp",
+     "type": "text",
+     "prompt": "数据并行训练用 8 张卡，每张卡每步处理 16 条样本。一次参数更新一共使用多少条样本？（不做梯度累积，只填数字）",
+     "points": 4,
+     "explain": "各卡梯度汇总后更新一次，$8\\times16=128$。",
+     "accept": [
+      "128"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "三、动手实现与训练框架（第 5–6 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "c-gqa",
+     "type": "choice",
+     "prompt": "分组查询注意力（GQA）相对普通多头注意力的做法是什么？",
+     "points": 4,
+     "explain": "键、值头数量少于查询头，参数量和缓存开销随之降低。",
+     "choices": [
+      "让若干组键、值头共享同一个查询头，从而减少查询头的数量",
+      "让若干个查询头共享同一组键、值头",
+      "去掉查询向量，只保留键和值",
+      "把所有头合并成一个头来计算"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "c-accum",
+     "type": "choice",
+     "prompt": "预训练脚本中使用梯度累积的主要作用是什么？",
+     "points": 4,
+     "explain": "累积若干步后才执行一次参数更新；限制梯度范数是梯度裁剪的作用。",
+     "choices": [
+      "让每个小批次各自独立更新一次参数，从而在总体上加快收敛速度",
+      "把梯度范数限制在给定阈值以内",
+      "显存有限时用多个小批次的梯度模拟一个更大的批次",
+      "减少训练集中需要读取的样本总数"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "c-clip",
+     "type": "choice",
+     "prompt": "训练循环中的 `clip_grad_norm_` 用来做什么？",
+     "points": 4,
+     "explain": "梯度总范数超过阈值时按比例缩小。",
+     "choices": [
+      "防止梯度爆炸",
+      "防止学习率降到 0",
+      "节省模型权重占用的磁盘空间",
+      "把填充位置从损失中去掉"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "c-args",
+     "type": "choice",
+     "prompt": "使用 Transformers 的 `Trainer` 时，`TrainingArguments` 主要用来指定什么？",
+     "points": 4,
+     "explain": "模型结构由模型配置决定，编号由分词器决定。",
+     "choices": [
+      "模型每一层的网络结构和激活函数",
+      "训练语料中每个词的编号",
+      "推理服务对外提供的接口地址",
+      "批大小、学习率、保存间隔等训练超参数与策略"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "c-merge",
+     "type": "choice",
+     "prompt": "LoRA 微调后的模型部署时为什么可以不增加推理延迟？",
+     "points": 4,
+     "explain": "$W_0 + BA$ 仍是一个同样大小的矩阵，计算量与原模型相同。",
+     "choices": [
+      "推理时直接丢弃训练出的低秩矩阵，只保留原有权重",
+      "低秩矩阵的乘积可以合并回原权重",
+      "低秩矩阵只在显卡空闲时参与计算",
+      "原权重矩阵在部署时可以整个删除"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "c-sft",
+     "type": "multi",
+     "prompt": "关于用 Transformers 做指令微调（SFT），下列哪些说法正确？（多选）",
+     "points": 5,
+     "explain": "SFT 一般在预训练好的权重上继续训练。",
+     "choices": [
+      "本质上仍是因果语言模型（CLM）任务",
+      "通常只让回复部分参与损失计算",
+      "需要按模型的对话模板组织样本",
+      "必须从随机初始化的权重开始训练"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "c-lr",
+     "type": "text",
+     "prompt": "余弦退火调度：目标学习率 0.0002，最小学习率取它的十分之一。预热结束后，进行到衰减区间的正中间（`decay_ratio = 0.5`）时，学习率是多少？（填小数）",
+     "points": 4,
+     "explain": "系数 $0.5(1+\\cos(0.5\\pi))=0.5$，$0.00002+0.5\\times0.00018=0.00011$。",
+     "accept": [
+      "0.00011",
+      ".00011",
+      "1.1e-4",
+      "1.1e-04",
+      "1.1×10^-4"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "四、应用与强化学习（第 7–8 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "d-rag",
+     "type": "choice",
+     "prompt": "相比直接提问，检索增强生成（RAG）主要缓解大语言模型的哪类问题？",
+     "points": 4,
+     "explain": "RAG 在生成前补充检索到的真实文档，不改变模型本身。",
+     "choices": [
+      "模型权重文件占用的磁盘空间过大",
+      "生成速度受限于注意力计算随序列长度平方增长的复杂度",
+      "预训练阶段需要的显卡数量过多",
+      "事实性错误（幻觉）和知识更新不及时"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "d-layer",
+     "type": "choice",
+     "prompt": "下列关于 GRPO 与 PPO 截断损失的说法，哪一项正确？",
+     "points": 4,
+     "explain": "本章 ReTool 正是用分组方式构造 advantage，再用 PPO loss 更新。",
+     "choices": [
+      "GRPO 决定怎样由组内奖励得到 advantage，PPO 截断决定怎样用它更新策略",
+      "两者是互斥的做法，一旦采用 GRPO 的分组采样方式就不能再使用 PPO 的截断损失函数",
+      "PPO 截断决定怎样采样，GRPO 决定怎样更新分词器",
+      "两者都要求单独训练一个 Value Model"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "d-coldstart",
+     "type": "choice",
+     "prompt": "ReTool 原始方法中，强化学习之前的 Cold-start SFT 阶段有什么作用？",
+     "points": 4,
+     "explain": "如果一开始几乎全部失败，组内比较得不到有用的信号。",
+     "choices": [
+      "让模型提前记住全部测试题的标准答案以提高得分",
+      "把代码解释器的输出写进模型权重",
+      "让初始策略能产生一定比例的合法工具调用",
+      "使后续阶段不再需要任何奖励"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "d-leak",
+     "type": "choice",
+     "prompt": "设计规则奖励时，下面哪种情况会让训练信号失去意义？",
+     "points": 4,
+     "explain": "泄露答案后，高分不再代表会解题；其余三项是合理做法。",
+     "choices": [
+      "判题器对同一回答每次给出相同的分数",
+      "模型能从提示或工具输出中直接读到标准答案",
+      "把格式要求作为辅助约束而非主要奖励",
+      "训练前人工抽查一批回答与得分"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "d-tinyrag",
+     "type": "multi",
+     "prompt": "本课实现的 Tiny-RAG 包含下列哪些模块？（多选）",
+     "points": 5,
+     "explain": "RAG 不在回答问题时训练模型。",
+     "choices": [
+      "把文档加载并切分成片段的模块",
+      "把文本片段向量化的模块",
+      "根据问题检索相关片段的模块",
+      "根据检索结果用反向传播更新模型参数的模块"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -22,7 +22,7 @@
 
 ### 构建具有 DMEM 访问能力的处理器
 
-加载和存储指令参与[五步过程](#sec-five-steps)的`MEM`阶段。因此，我们引入额外逻辑，将 DMEM 连接到 ALU 和 RegFile。fig-lw-new-blocks 描述了加载指令的 DMEM 访问。
+加载和存储指令参与[五步过程](#sec-five-steps)的`MEM`阶段。因此，我们引入额外逻辑，将 DMEM 连接到 ALU 和 RegFile。下图描述了加载指令的 DMEM 访问。
 
 ![加载数据通路新增部分：DMEM 连接到由 ALU 计算出的地址，以及一个在 ALU 结果和内存数据之间进行选择的写回多路选择器。](https://notes.cs61c.org/content/datapath/images/lw-new-blocks.png)
 
@@ -34,15 +34,6 @@
 
 * 算术和逻辑 R-Type 或 I-Type 指令：ALU 的输出（`alu`），现在同时连接到`addr`和新的多路选择器。
 * 加载指令：DMEM 的输出（`mem`）。
-
-<!-- ::::{figure}
-:label: anim-datapath-lw
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-load.pptx
-:width: 100%
-:title: "Slides tracing through the `lw` Datapath."
-:::
-The `lw` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
 
 ### 追踪加载数据通路
 
@@ -129,7 +120,7 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 * 加载一次读取一个字（4 字节）。
 * 存储一次最多写入 4 字节，由[位掩码](#sec-bitmasks)指定。
 
-考虑 fig-aligned-memory，它展示了内存中的每个字节，每个字节由其 32 位地址指代。
+考虑下图，它展示了内存中的每个字节，每个字节由其 32 位地址指代。
 
 * 在一次访问中，DMEM 可以访问图中某个红框内的一组 4 个字节，例如内存地址 `0-1-2-3` 或 `12-13-14-15` 处的字节。
 * 在一次访问中，DMEM 不能访问图中跨越两个红框的一组 4 个字节，例如内存地址 `13-14-15-16` 处的字节。这将需要两次访问。
@@ -149,7 +140,7 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 
     你不需要自己将低 2 bits 清零——提供的 DMEM 实现会自动对你提供的任何地址执行此操作。
 
-* **假设指令中的内存访问不跨越字边界**。所有指令都应遵循 RV32I 标准约定，并且不会在内存中跨越字边界（即，单次访问永远不会跨越 fig-aligned-memory 中的红线）。
+* **假设指令中的内存访问不跨越字边界**。所有指令都应遵循 RV32I 标准约定，并且不会在内存中跨越字边界（即，单次访问永远不会跨越上图中的红线）。
   * 所有 `lw` 和 `sw` 指令将使用以 `0b00` 结尾的内存地址（即是 4 的倍数）。
   * 所有 `lh`、`lhu`、`sh` 指令将使用以 `0b00`、`0b01` 或 `0b10` 结尾的内存地址（绝不会是以 `0b11` 结尾的地址[^why]）。
   * 所有 `lb`、`lbu`、`sb` 指令使用任意内存地址。[^why]
@@ -160,11 +151,11 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 
 * **部分存储**：有关部分存储的详细信息（例如单元测试），请参见下文。
 
-[^why]: We leave it to you to determine why these cases would/would not cross 32-bit word boundaries.
+[^why]: 这些情况为什么会（或不会）跨越 32 位字边界，留给你自己判断。
 
 #### 部分加载
 
-课程项目中的 `partial_load.circ` 电路旨在接收从 DMEM 读取的 32 bits 数据，提取相关数据，然后处理这些数据以放入 32-bit 寄存器。该子电路的信号见 tab-partial-load。
+课程项目中的 `partial_load.circ` 电路旨在接收从 DMEM 读取的 32 bits 数据，提取相关数据，然后处理这些数据以放入 32-bit 寄存器。该子电路的信号见下表。
 
 | **名称** | **方向** | **位宽** | **描述** |
 | :--- | :--- | :--- | :--- |
@@ -202,7 +193,7 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 
 #### 部分存储
 
-课程项目中的 `partial_store.circ` 电路旨在从寄存器中取出数据，对其进行处理，并将相关字节存储到内存中。该子电路的信号见 tab-partial-store。
+课程项目中的 `partial_store.circ` 电路旨在从寄存器中取出数据，对其进行处理，并将相关字节存储到内存中。该子电路的信号见下表。
 
 | **信号名称** | **方向** | **位宽** | **描述** |
 | :--- | :--- | :--- | :--- |
@@ -229,7 +220,7 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 
 [^doesnt-matter]: 较低的第 0-23 位可以全为零，不过在实践中由于 `MemWriteMask`，这些位并不重要。
 
-注意，`sh` 和 `sb` 指令将数据指定为 32 位值的低位，即分别为最低 16 位和最低 8 位。参见 tab-partial-store-details。
+注意，`sh` 和 `sb` 指令将数据指定为 32 位值的低位，即分别为最低 16 位和最低 8 位。参见下表。
 
 | 指令 | `MemAddress[1:0]`[^addr-vs-access]  | `DataToMem[31:24]` | `DataToMem[23:16]` | `DataToMem[15:8]` | `DataToMem[7:0]` | `MemWriteMask` |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -244,7 +235,7 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 课程项目的提示/提醒：
 
 * 回顾一下，**当我们的指令不是存储指令时，我们不应写入**。当 `MemWEn` 控制信号为 0 时，`MemWriteMask` 应被设置为 `0b0000`。
-* `DataToMem` 中未被写入文件的字节（即 `MemWriteMask` 为 0 的位置）从技术上讲可以是任意值[^doesnt-matter]，但 tab-partial-store-details 在表中将它们列为 0。此部分的单元测试也假定这些字节将为 0。
+* `DataToMem` 中未被写入文件的字节（即 `MemWriteMask` 为 0 的位置）从技术上讲可以是任意值[^doesnt-matter]，但上表在表中将它们列为 0。此部分的单元测试也假定这些字节将为 0。
 
 ## 支持分支
 
@@ -290,7 +281,7 @@ _状态元件更新_：
 
 为了有条件地更新 `PC` 元件的输入，我们引入一个新的 **多路选择器**，它在 `pc + imm` 和 `pc + 4` 之间选择，以送入 `PC` 元件。因此，我们还引入一个新的 **控制信号** `PCSel`，送入这个多路选择器。
 
-这两个新模块如图 fig-branch-new-blocks 所示。分支比较器执行逻辑操作以比较 `R[rs1]` 和 `R[rs2]`，并将两个 1 位宽的信号 `BrEq` 和 `BrLT` 送入控制逻辑。新的多路选择器使用 `PCSel`，根据分支结果更新 `PC`。
+这两个新模块如下图所示。分支比较器执行逻辑操作以比较 `R[rs1]` 和 `R[rs2]`，并将两个 1 位宽的信号 `BrEq` 和 `BrLT` 送入控制逻辑。新的多路选择器使用 `PCSel`，根据分支结果更新 `PC`。
 
 ![分支数据通路新增部分：分支比较器输出送入控制逻辑，以及一个 PCSel 多路选择器在 PC 加四和分支目标之间进行选择。](https://notes.cs61c.org/content/datapath/images/branch-new-blocks.png)
 
@@ -298,7 +289,7 @@ _状态元件更新_：
 
 #### ALU 输入的多路选择器
 
-我们需要在数据通路中**再多一个多路选择器**，以便用现有的 ALU 计算 `PC + imm`。fig-branch-new-blocks-asel 中的新多路选择器根据新的控制信号 `ASel` 选择 ALU 输入 `A`。
+我们需要在数据通路中**再多一个多路选择器**，以便用现有的 ALU 计算 `PC + imm`。下图中的新多路选择器根据新的控制信号 `ASel` 选择 ALU 输入 `A`。
 
 * 将 `ASel` 设为 `1`，以传入程序计数器值 `pc`。
 * 将 `ASel` 设为 `0`，以传入寄存器值 `R[rs1]`。
@@ -314,8 +305,6 @@ _状态元件更新_：
 ### 追踪分支数据通路
 
 让我们逐步走一遍分支指令（B-Type）更新后的数据通路：
-
-<!-- <iframe src='https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-branch.pptx' width='100%' height='600px' frameborder='0'> -->
 
 <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTmG8BNrBej6JPZP0ojYqkOD7YGviC9zxdYq340Lr6970db52IUXk4_5-v8tt4Cpw/pubembed?start=false&loop=false" frameborder="0" width="100%" height="600px" title="Slide walkthrough of datapath for branch instructions."></iframe>
 
@@ -344,11 +333,15 @@ _状态元件更新_：
 > * 将 `BSel` 设置为 `1`。
 > * 将 `ALUSel` 设置为 `Add`。
 > * 将 `MemRW` 设置为 `Read`。这意味着**不**写入 `DMEM`。
-> * 将 `WBSel` 设置为 _无关项_ (*)[^d
+> * 将 `WBSel` 设置为 _无关项_ (*)[^dont-care]
+> * 如果 `BrEq` 和 `BrLT` 信号表明应当采用分支，则将 `PCSel` 设置为 `taken`；否则设置为 `not taken`。见[下文](#sec-control-pcsel)。
+>
+> [^dont-care]: “无关项”的解释见[存储指令的控制信号](#sec-control-store)。
+>
 
 ### 分支比较器模块
 
-图 fig-element-branch-comparator 中的分支比较器模块接收两个数据输入和一个控制输入，然后输出对这两个输入进行比较的结果。
+下图中的分支比较器模块接收两个数据输入和一个控制输入，然后输出对这两个输入进行比较的结果。
 
 ![分支比较器模块，输入 A 和 B，选择信号 BrUn，输出 BrEq 和 BrLT，用于有符号或无符号分支判断。](https://notes.cs61c.org/content/datapath/images/element-branch-comparator.png)
 
@@ -366,7 +359,7 @@ _状态元件更新_：
 >
 > 复习 [B-Type instructions](#tab-rv32i-control)：`beq`、`bne`、`blt`、`bltu`、`bge`、`bgeu`。记住，所有其他分支比较都是伪指令。
 
-该分支块用于在数据通路上实现分支，其逻辑如 fig-branch-branch-comparator 所示：
+该分支块用于在数据通路上实现分支，其逻辑如下图所示：
 
 ![带有分支比较器的数据通路图，该比较器从两个寄存器取值，使用 BrUn 标志作为选择输入，并向控制逻辑块输出 BrEq 和 BrLT 信号。控制逻辑块还确定用于判断分支是否发生的 PCSel，并接收 inst[31:0]。](https://notes.cs61c.org/content/datapath/images/branch-branch-comparator.png)
 
@@ -423,7 +416,7 @@ _状态元件更新_：
 * RegFile：我们不读取任何寄存器，但写入一个寄存器 `rd`。要写入的值是 `pc + 4`，即指向下一条指令的“链接”。
 * PC：我们**读取** PC 并**写入** PC。要写入的值是 `pc + imm`。
 
-我们可以复用 R 型、I 型、S 型和 B 型数据通路的许多组件。我们需要**更新**两个模块，如 fig-jal-new-blocks 所示。
+我们可以复用 R 型、I 型、S 型和 B 型数据通路的许多组件。我们需要**更新**两个模块，如下图所示。
 
 ![跳转数据通路更新示意图：立即数生成器扩展以支持 J 型，写回多路选择器加宽以包含 PC 加 4 的链接值。](https://notes.cs61c.org/content/datapath/images/jal-new-blocks.png)
 
@@ -438,15 +431,6 @@ _状态元件更新_：
 * 跳转指令：`pc + 4`。
 
 ### 追踪 `jal` 数据通路
-
-<!-- ::::{figure}
-:label: anim-datapath-jal
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-jal.pptx
-:width: 100%
-:title: "Slides tracing through the `jal` Datapath."
-:::
-The `jal` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《逐步追踪 `jal` 数据通路的幻灯片》<https://docs.google.com/presentation/d/e/2PACX-1vRG-3tt1Kr0wyvIhKtNd4_QUT38Kn7gL8ulf_jXpKi8sUlQJ4Vk9cRW0woMIXuXbQ/pubembed?start=false&loop=false>
 
@@ -466,7 +450,20 @@ The `jal` datapath. Use the menu bar to trace through the animation or download 
 
     在下一个时钟上升沿附近，`wdata`、`RegWEn` 和 `rd` 应在 RegFile 的建立时间和保持时间期间保持稳定。
 
-
+> **注**：`jal` 的控制信号
+>
+> * 将 `ImmSel` 配置为 `J` 型立即数。
+> * 将 `RegWEn` 设为 `1`，即写回 RegFile。
+> * 将 `BrUn` 设为 _无关项_ (*)[^dont-care]。`jal` 指令不使用分支比较器。
+> * 将 `ASel` 设为 `1`。
+> * 将 `BSel` 设为 `1`。
+> * 将 `ALUSel` 设为 `Add`。
+> * 将 `MemRW` 设为 `Read`。这意味着**不**写入 DMEM。
+> * 将 `WBSel` 设为 `2`（以在上方动画中选择 `pc + 4`）。
+> * 将 `PCSel` 设为 `taken`。
+>
+> [^dont-care]: “无关项”的解释见[存储指令的控制信号](#sec-control-store)。
+>
 
 ### 针对 `jalr` 的数据通路更新
 
@@ -478,15 +475,6 @@ The `jal` datapath. Use the menu bar to trace through the animation or download 
 我们**不需要对数据通路做任何更新**来支持 `jalr`！因为 `jalr` 是 I-Type，立即数生成器模块已经支持它。相反，对于 `jalr`，我们需要相应地设置控制信号。
 
 ### 追踪 `jalr` 数据通路
-
-<!-- ::::{figure}
-:label: anim-datapath-jalr
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-jalr.pptx
-:width: 100%
-:title: "Slides tracing through the `jalr` Datapath."
-:::
-The `jalr` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `jalr` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTeMjM-GcVH1ueYM4pQwmgUPEBfKJ4xf3PgkGmcv3eYiSOGlLuUZ4ty02YeXq1gqw/pubembed?start=false&loop=false>
 
@@ -515,7 +503,7 @@ The `jalr` datapath. Use the menu bar to trace through the animation or download
 > * 将 `BSel` 设为 `1`。
 > * 将 `ALUSel` 设为 `Add`。
 > * 将 `MemRW` 设为 `Read`。这意味着**不**写入 DMEM。
-> * 将 `WBSel` 设为 `2`（以在 anim-datapath-jalr 中选择 `pc + 4`）。
+> * 将 `WBSel` 设为 `2`（以在上方动画中选择 `pc + 4`）。
 > * 将 `PCSel` 设为 `taken`。
 >
 
@@ -548,15 +536,6 @@ The `jalr` datapath. Use the menu bar to trace through the animation or download
 
 ### 追踪 `lui` 数据通路
 
-<!-- ::::{figure}
-:label: anim-datapath-lui
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-lui.pptx
-:width: 100%
-:title: "Slides tracing through the `lui` Datapath."
-:::
-The `lui` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 官方讲座视频（YouTube）：《追踪 `lui` 数据通路的幻灯片》<https://docs.google.com/presentation/d/e/2PACX-1vQaJ2vmNAHWYtsHOqepOlL_mOnOM3HPvfvhTAO_CLlNLoEo17GiOuslYVycWHUb_w/pubembed?start=false&loop=false>
 
 *`lui` 数据通路。使用菜单栏逐步查看动画，或访问 [原始 Google 幻灯片](https://docs.google.com/presentation/d/11CKXsYN9z-0RRWkwVz-Ae6ZvZIcirluV/edit?usp=sharing)。*
@@ -584,21 +563,12 @@ The `lui` datapath. Use the menu bar to trace through the animation or download 
 > * 将 `BSel` 设为 `1`。
 > * 将 `ALUSel` 设置为把输入 `B` 直接连接到输出（项目名称：`bsel`）。
 > * 将 `MemRW` 设为 `Read`。这意味着**不**写入 `DMEM`。
-> * 将 `WBSel` 设为 `1`（以在 anim-datapath-lui 中选择 `alu` 输出）。
+> * 将 `WBSel` 设为 `1`（以在上方动画中选择 `alu` 输出）。
 > * 将 `PCSel` 设为 `not taken`。
 >
 > [^dont-care]: 请查看 [存储指令的控制信号](#sec-control-store)，以了解“无关项”的解释。
 
 ### 追踪 `auipc` 数据通路
-
-<!-- ::::{figure}
-:label: anim-datapath-auipc
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-auipc.pptx
-:width: 100%
-:title: "Slides tracing through the `auipc` Datapath."
-:::
-The `auipc` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《逐步追踪 `auipc` 数据通路的幻灯片》<https://docs.google.com/presentation/d/e/2PACX-1vQTNKmHKQSo2p_zRGfFjMYdnQ5QoIcEeFI57fdjlvmkOQJKbXAZ42_Y6x5iT8TNGw/pubembed?start=false&loop=false>
 
@@ -627,5 +597,5 @@ The `auipc` datapath. Use the menu bar to trace through the animation or downloa
 > * 将 `BSel` 设为 `1`。
 > * 将 `ALUSel` 设为 `Add`。
 > * 将 `MemRW` 设为 `Read`。这意味着**不**写入 `DMEM`。
-> * 将 `WBSel` 设为 `1`（以在 anim-datapath-auipc 中选择 `alu` 输出）。
+> * 将 `WBSel` 设为 `1`（以在上方动画中选择 `alu` 输出）。
 > * 将 `PCSel` 设为 `not taken`。

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-status",
+  "type": "choice",
+  "origin": "review",
+  "title": "状态行",
+  "prompt": "服务器返回 `HTTP/1.1 404 NOT FOUND` 这一行，它在响应里叫什么？",
+  "options": [
+   "状态行",
+   "请求行",
+   "消息体"
+  ],
+  "answer": 0,
+  "explain": "响应由状态行、若干首部、空行和主体组成。"
+ },
+ {
+  "id": "q-crlf",
+  "type": "choice",
+  "origin": "review",
+  "title": "分隔首部与正文",
+  "prompt": "HTTP 响应的首部和主体之间用什么分隔？",
+  "options": [
+   "一个空行（连续两个 CRLF）",
+   "一个分号",
+   "一个制表符"
+  ],
+  "answer": 0,
+  "explain": "每行以 `\\r\\n` 结束，空行表示首部结束。"
+ }
+]

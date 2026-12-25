@@ -529,7 +529,7 @@ Host *.mit.edu
 
 Shell 本身就是通过 dotfiles 配置的程序之一。启动时会读取多个文件来加载配置。
 具体读哪些文件，取决于你使用的是哪种 Shell，以及当前是 login session、interactive session 还是两者兼有，整个过程可能相当复杂。
-想深入了解的话，[这里](https://blog.flowblok.id.au/2013-02/shell-startup-scripts.html)有一篇很好的参考资料。
+想深入了解的话，[这里](https://web.archive.org/web/20260329133158/https://blog.flowblok.id.au/2013-02/shell-startup-scripts.html)有一篇很好的参考资料。
 
 对于 `bash` 来说，在大多数系统里编辑 `.bashrc` 或 `.bash_profile` 就足够了。
 其他一些也常通过 dotfiles 配置的工具包括：
@@ -763,7 +763,7 @@ sarah.connor
 
 ### 信号与任务控制
 
-1. 在终端里启动一个 `sleep 10000` 任务，用 `Ctrl-Z` 把它挂起，再用 `bg` 让它继续在后台运行。然后使用 [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) 找到它的 pid，再用 [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) 把它杀掉，整个过程都不要手动输入这个 pid。（提示：试试 `-af` 参数）
+1. 在终端里启动一个 `sleep 10000` 任务，用 `Ctrl-Z` 把它挂起，再用 `bg` 让它继续在后台运行。然后使用 [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) 找到它的 pid，再用 [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) 把它杀掉，整个过程都不要手动输入这个 pid。（提示：试试 `-lf` 参数）
 
 1. 假设你不想在某个进程完成之前启动另一个进程，你会怎么做？在这个练习里，限制条件始终是 `sleep 60 &`。一种实现方式是使用 [`wait`](https://www.man7.org/linux/man-pages/man1/wait.1p.html) 命令。试着启动这个 `sleep`，然后让一个 `ls` 等到后台进程结束后再执行。
 

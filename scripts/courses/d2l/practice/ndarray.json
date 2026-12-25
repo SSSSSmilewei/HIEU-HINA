@@ -1,0 +1,56 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "广播后的形状",
+  "prompt": "`a` 的形状是 `(3, 1)`，`b` 的形状是 `(1, 2)`。`a + b` 的结果有多少个元素？",
+  "answer": [
+   "6"
+  ],
+  "explain": "两个张量分别沿长度为 1 的轴复制，得到 `(3, 2)`，共 6 个元素。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "节省内存",
+  "prompt": "已有张量 `X`、`Y`，哪种写法会把结果写回 `X` 原来的内存？",
+  "options": [
+   "`X[:] = X + Y`",
+   "`X = X + Y`",
+   "`Z = X + Y`",
+   "`X = Y + X.clone()`"
+  ],
+  "answer": 0,
+  "explain": "`X = X + Y` 会新分配内存再让名字指向它；切片赋值或 `X += Y` 才是原地更新。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "手写广播加法",
+  "prompt": "给定长度为 `m` 的列向量和长度为 `n` 的行向量，按广播规则输出它们相加得到的 `m × n` 矩阵。\n\n输入两行整数，分别是列向量和行向量。输出 `m` 行，每行 `n` 个整数，空格分隔。\n\n样例输入：\n\n```text\n0 1 2\n0 1\n```\n\n输出：\n\n```text\n0 1\n1 2\n2 3\n```",
+  "starter": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\n# 输出 m 行 n 列\n",
+  "hint": "第 i 行第 j 列是 a[i] + b[j]。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "0 1 2\n0 1\n",
+    "stdout": "0 1\n1 2\n2 3\n"
+   },
+   {
+    "name": "单个元素",
+    "stdin": "5\n-5\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "一行多列",
+    "stdin": "1\n10 20 30\n",
+    "stdout": "11 21 31\n"
+   }
+  ],
+  "explain": "对 m 个列元素做外层循环、n 个行元素做内层循环，就是广播把两个向量各复制一遍再相加。常见错误是只把同下标的元素相加。"
+ }
+]

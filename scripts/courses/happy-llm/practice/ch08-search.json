@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q-fixedrag",
+  "type": "choice",
+  "origin": "review",
+  "title": "和固定 RAG 的区别",
+  "prompt": "Search-R1 与固定流程的 RAG 相比，关键区别是什么？",
+  "options": [
+   "由模型自己决定是否搜索、搜什么、搜几次",
+   "不使用任何外部搜索结果",
+   "检索词由人工在训练集中逐条写好",
+   "回答时不需要语言模型"
+  ],
+  "answer": 0,
+  "explain": "搜索决策成为策略的一部分，靠最终结果奖励来学习。"
+ },
+ {
+  "id": "q-trainable",
+  "type": "choice",
+  "origin": "review",
+  "title": "训练哪些部分",
+  "prompt": "一条搜索轨迹中，哪部分是要训练的内容？",
+  "options": [
+   "模型生成的 Assistant token",
+   "搜索后端返回给模型的网页标题和正文摘要",
+   "用户提出的原始问题",
+   "检索服务内部的排序算法"
+  ],
+  "answer": 0,
+  "explain": "搜索结果属于环境 observation，不是模型的动作。"
+ },
+ {
+  "id": "q-parse",
+  "type": "choice",
+  "origin": "review",
+  "title": "解析结果是哪一类",
+  "prompt": "按 `parse_assistant`，模型一轮输出了两个完整的 `search` 调用，会被判为什么？",
+  "options": [
+   "非法输出（`invalid`）",
+   "合法搜索，只执行第一个",
+   "合法搜索，两个都执行",
+   "最终回答"
+  ],
+  "answer": 0,
+  "explain": "一轮只允许一次完整调用，且调用之后不能再夹带文字。"
+ },
+ {
+  "id": "q-fail",
+  "type": "choice",
+  "origin": "review",
+  "title": "搜索失败怎么办",
+  "prompt": "重试后搜索仍然失败时，系统会怎样？",
+  "options": [
+   "返回带错误信息的结果，作为 observation 交给模型",
+   "直接抛出异常并终止整个训练进程，等人工修复搜索服务后再重新启动",
+   "伪造一条搜索结果",
+   "把这道题的奖励直接记为满分"
+  ],
+  "answer": 0,
+  "explain": "模型看到错误信息后可以继续回答或改写查询。"
+ }
+]

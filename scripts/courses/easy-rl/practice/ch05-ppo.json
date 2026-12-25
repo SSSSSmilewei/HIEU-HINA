@@ -1,0 +1,74 @@
+[
+ {
+  "id": "t-clip",
+  "type": "text",
+  "origin": "review",
+  "title": "裁剪目标的取值",
+  "prompt": "PPO-clip 中取 `ε=0.2`。某样本的概率比 `p_θ/p_θk = 1.5`，优势 `A=2`。该样本在目标函数中的取值是多少？",
+  "answer": [
+   "2.4",
+   "2.40"
+  ],
+  "explain": "裁剪后的比值是 1.2；`min(1.5×2, 1.2×2) = 2.4`。"
+ },
+ {
+  "id": "t-clip-neg",
+  "type": "text",
+  "origin": "review",
+  "title": "优势为负时",
+  "prompt": "PPO-clip 中取 `ε=0.2`。某样本的概率比为 0.5，优势 `A=−2`。该样本在目标函数中的取值是多少？",
+  "answer": [
+   "-1.6",
+   "−1.6"
+  ],
+  "explain": "裁剪后的比值是 0.8；`min(0.5×(−2), 0.8×(−2)) = min(−1, −1.6) = −1.6`。"
+ },
+ {
+  "id": "q-beta",
+  "type": "choice",
+  "origin": "review",
+  "title": "自适应惩罚系数",
+  "prompt": "PPO-penalty 优化完成后发现 KL 散度大于设定的上限，应当怎样调整 `β`？",
+  "options": [
+   "增大 `β`，加强对策略变化的惩罚",
+   "减小 `β`，放松对策略变化的惩罚",
+   "保持 `β` 不变，改为增大裁剪范围",
+   "把 `β` 设为 0，只优化重要性采样项"
+  ],
+  "answer": 0,
+  "explain": "KL 太大说明惩罚力度不够，新策略离采样策略太远。"
+ },
+ {
+  "id": "c-clip",
+  "type": "code",
+  "origin": "review",
+  "title": "计算裁剪目标",
+  "prompt": "第一行是 `ε`，第二行是样本数 `n`，之后每行两个数：概率比 `ratio` 和优势 `A`。输出所有样本的 PPO-clip 目标值之和，保留 3 位小数。\n\n样例输入：\n```\n0.2\n2\n1.5 2\n0.5 -2\n```\n样例输出：\n```\n0.800\n```",
+  "lang": "python",
+  "starter": "eps = float(input())\ntotal = 0.0\nfor _ in range(int(input())):\n    ratio, adv = map(float, input().split())\n    # TODO: 使用裁剪后的目标\n    total += ratio * adv\nprint(f'{total:.3f}')\n",
+  "tests": [
+   {
+    "name": "正负各一",
+    "stdin": "0.2\n2\n1.5 2\n0.5 -2\n",
+    "stdout": "0.800\n"
+   },
+   {
+    "name": "区间内不裁剪",
+    "stdin": "0.2\n2\n1.1 3\n0.9 -1\n",
+    "stdout": "2.400\n"
+   },
+   {
+    "name": "另外两种情形",
+    "stdin": "0.2\n2\n0.5 2\n1.5 -2\n",
+    "stdout": "-2.000\n"
+   },
+   {
+    "name": "范围更窄",
+    "stdin": "0.1\n1\n2.0 1\n",
+    "stdout": "1.100\n"
+   }
+  ],
+  "hint": "先把 `ratio` 限制在 `[1-ε, 1+ε]`，再和未裁剪的项取较小者。",
+  "explain": "只做裁剪而不取 `min` 是常见错误：比值 0.5 且优势为正时，应当保留 0.5×A。"
+ }
+]

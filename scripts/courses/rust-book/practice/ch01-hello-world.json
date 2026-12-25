@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-compile-run",
+  "type": "choice",
+  "origin": "review",
+  "title": "编译与运行",
+  "prompt": "文件 `main.rs` 写好后，在 Linux 上先后执行什么才能看到输出？",
+  "options": [
+   "`rustc main.rs`，然后 `./main`",
+   "只执行 `rustc main.rs`，它会编译完并顺带运行",
+   "`./main.rs`，系统会自动编译"
+  ],
+  "answer": 0,
+  "explain": "Rust 是预先编译的语言：`rustc` 只生成可执行文件，运行是另一步。"
+ },
+ {
+  "id": "q-macro",
+  "type": "choice",
+  "origin": "review",
+  "title": "感叹号",
+  "prompt": "`println!(\"hi\")` 里的 `!` 表示什么？",
+  "options": [
+   "这是一个宏调用，不是普通函数调用",
+   "这个函数可能 panic，调用时需要特别留意",
+   "输出后自动换行"
+  ],
+  "answer": 0,
+  "explain": "名字后带 `!` 的是宏。换行来自 `println` 本身，`print!` 同样带 `!` 但不换行。"
+ }
+]

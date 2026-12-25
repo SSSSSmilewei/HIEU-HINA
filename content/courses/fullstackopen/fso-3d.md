@@ -1,6 +1,6 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们通常希望对存储在应用程序数据库中的数据应用一些约束。我们的应用程序不应接受 <i>content</i> 属性缺失或为空的笔记。现在笔记的有效性在路由处理函数中检查：
+对于存进应用数据库的数据，我们通常希望施加一些约束。应用不应该接受 <i>content</i> 属性缺失或为空的笔记。目前笔记的有效性是在路由处理函数中检查的：
 
 ```js
 app.post('/api/notes', (request, response) => {
@@ -15,11 +15,11 @@ app.post('/api/notes', (request, response) => {
 })
 ```
 
-如果笔记没有 <i>content</i> 属性，我们就以 <i>400 bad request</i> 的状态码响应请求。
+如果笔记没有 <i>content</i> 属性，我们就以状态码 <i>400 bad request</i> 响应请求。
 
-在数据存储到数据库之前验证数据格式的一种更智能的方法是使用 Mongoose 提供的[验证](https://mongoosejs.com/docs/validation.html)功能。
+在数据存进数据库之前校验其格式，更聪明的办法是使用 Mongoose 提供的[校验（validation）](https://mongoosejs.com/docs/validation.html)功能。
 
-我们可以为模式中的每个字段定义特定的验证规则：
+可以在模式中为每个字段定义具体的校验规则：
 
 ```js
 const noteSchema = new mongoose.Schema({
@@ -34,11 +34,11 @@ const noteSchema = new mongoose.Schema({
 })
 ```
 
-现在 <i>content</i> 字段要求至少五个字符长，并且被设为 required，意味着字段不能缺失。我们没有对 <i>important</i> 字段添加任何约束，所以它在模式中的定义没有改变。
+现在要求 <i>content</i> 字段至少有五个字符，并且设为必填（required），即不能缺失。<i>important</i> 字段没有添加任何约束，所以它在模式中的定义没有变。
 
-<i>minLength</i> 和 <i>required</i> 验证器是 Mongoose 提供的[内置](https://mongoosejs.com/docs/validation.html#built-in-validators)的验证器。如果内置的验证器全都无法满足我们的需求，我们还可以用 Mongoose 的[自定义验证器](https://mongoosejs.com/docs/validation.html#custom-validators)功能创建新的验证器。
+<i>minLength</i> 和 <i>required</i> 是 Mongoose 提供的[内置](https://mongoosejs.com/docs/validation.html#built-in-validators)校验器。如果内置校验器都不能满足需求，可以用 Mongoose 的[自定义校验器（custom validator）](https://mongoosejs.com/docs/validation.html#custom-validators)功能创建新的校验器。
 
-如果我们试图在数据库中存储一个违反了某些约束的对象，操作将会抛出异常。让我们更改创建新笔记的处理函数，来将任何可能的异常传递给错误处理中间件：
+如果试图把违反约束的对象存进数据库，该操作会抛出异常。我们修改创建新笔记的处理函数，让它把可能出现的异常传给错误处理中间件：
 
 ```js
 app.post('/api/notes', (request, response, next) => { // highlight-line
@@ -57,7 +57,7 @@ app.post('/api/notes', (request, response, next) => { // highlight-line
 })
 ```
 
-让我们扩展错误处理函数来处理这些验证错误：
+扩展错误处理函数，让它处理这些校验错误：
 
 ```js
 const errorHandler = (error, request, response, next) => {
@@ -73,61 +73,61 @@ const errorHandler = (error, request, response, next) => {
 }
 ```
 
-当对象验证失败时，我们返回以下 Mongoose 的默认错误消息：
+对象校验失败时，我们返回 Mongoose 的默认错误消息，如下：
 
-![postman显示错误消息](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/50.png)
+![postman 显示错误消息](/learn/fullstackopen/img/i-3-50.webp)
 
-### 将数据库后端部署到生产环境
+### 把使用数据库的后端部署到生产环境（Deploying the database backend to production）
 
-该应用程序应该能在 Fly.io/Render 上按原样工作。由于到目前为止我们只对后端进行了修改，所以我们不需要构建前端的新生产版本。
+应用几乎不用改就能在 Fly.io/Render 上运行。到目前为止的改动都在后端，所以不必重新生成前端的生产构建。
 
-dotenv 中定义的环境变量只会在后端不处于<i>生产模式</i>，即不在 Fly.io 或 Render 中时使用。
+dotenv 中定义的环境变量只在后端不处于<i>生产模式（production mode）</i>时使用，也就是不在 Fly.io 或 Render 上运行时。
 
-对于生产环境，我们需要在托管我们应用的服务中设置数据库 URL。
+对于生产环境，我们必须在托管应用的服务中设置数据库 URL。
 
-在 Fly.io 中，可以通过 _fly secrets set_ 命令来完成：
+在 Fly.io 上用 _fly secrets set_ 来设置：
 
 ```bash
 fly secrets set MONGODB_URI='mongodb+srv://fullstack:thepasswordishere@cluster0.a5qfl.mongodb.net/noteApp?retryWrites=true&w=majority'
 ```
 
-在开发应用的过程中，很可能会出现一些失败的情况。例如，当我第一次部署带有数据库的应用时，一个笔记都没有看到：
+开发应用时，出点问题是再常见不过的事。比如，我第一次部署带数据库的应用时，一条笔记也看不到：
 
-![浏览器显示没有出现任何笔记](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/fly-problem1.png)
+![浏览器中没有出现任何笔记](/learn/fullstackopen/img/i-3-fly-problem1.webp)
 
-浏览器控制台的网络标签页显示并未成功获取笔记，请求只是在 _pending_ 状态下停留了很长时间，最后以 502 状态码失败。
+浏览器控制台的 network 标签页显示，获取笔记没有成功，请求长时间停留在 _pending_ 状态，直到以状态码 502 失败。
 
-必须<i>始终</i>打开浏览器控制台！
+浏览器控制台必须<i>一直开着！</i>
 
-同时，持续关注服务端日志也非常重要。当我用 _fly logs_ 打开日志时，问题就显而易见了：
+持续跟踪服务器日志也至关重要。用 _fly logs_ 打开日志后，问题就很明显了：
 
-![fly.io服务器日志显示连接到未定义](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/fly-problem3.png)
+![fly.io 服务器日志显示正在连接 undefined](/learn/fullstackopen/img/i-3-fly-problem3.webp)
 
-数据库 URL 是 _undefined_ ，所以是忘记执行 *fly secrets set MONGODB\_URI* 命令了。
+数据库 url 是 _undefined_，原来是忘了执行 *fly secrets set MONGODB\_URI* 命令。
 
-你还需要在 MongoDB Atlas 中将 fly.io 应用的 IP 地址添加到白名单中。否则 MongoDB 会拒绝连接。
+你还需要在 MongoDB Atlas 中把 fly.io 应用的 IP 地址加入白名单。否则 MongoDB 会拒绝连接。
 
-遗憾的是，fly.io 不会给你的应用提供一个专门的 IPv4 地址，所以你需要在 MongoDB Atlas 中允许所有的 IP 地址。
+可惜 fly.io 不为你的应用提供专用的 IPv4 地址，所以需要在 MongoDB Atlas 中允许所有 IP 地址。
 
-在使用 Render 时，可以通过在仪表板中定义适当的环境变量来提供数据库 URL：
+使用 Render 时，在控制面板中定义相应的环境变量来提供数据库 url：
 
-![render仪表板显示MONGODB_URI环境变量](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/render-env.png)
+![render 控制面板显示 MONGODB_URI 环境变量](/learn/fullstackopen/img/i-3-render-env.webp)
 
-Render 仪表板显示服务端日志：
+Render 控制面板会显示服务器日志：
 
-![render仪表板上有箭头指向在端口10000上运行的服务器](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r7.png)
+![render 控制面板，箭头指向运行在 10000 端口的服务器](/learn/fullstackopen/img/i-3-r7.webp)
 
-你可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-6)的 <i>part3-6</i> 分支中找到我们当前应用的完整代码。
+当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-6)的 <i>part3-6</i> 分支中找到。
 
 <div class="tasks">
 
-### 练习 3.19.~3.21.
+### 练习 3.19.-3.21.（Exercises 3.19.-3.21.）
 
-#### 3.19*：电话簿数据库，第 7 步
+#### 3.19*：电话簿数据库，第 7 步（Phonebook database, step 7）
 
-扩展验证，使存储在数据库中的名字需要至少三个字符长。
+扩展校验，要求数据库中存储的姓名至少有三个字符长。
 
-扩展前端，使其在发生验证错误时显示某种形式的错误消息。可以通过添加一个 <em>catch</em> 块来实现错误处理，如下所示：
+扩展前端，让它在发生校验错误时显示某种形式的错误消息。可以像下面这样添加 <em>catch</em> 块来实现错误处理：
 
 ```js
 personService
@@ -141,54 +141,54 @@ personService
     })
 ```
 
-你可以显示 Mongoose 返回的默认错误消息，尽管这些错误信息并没有那么易读：
+可以直接显示 Mongoose 返回的默认错误消息，虽然它们的可读性本可以更好：
 
-![电话簿屏幕截图显示人员验证失败](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/56e.png)
+![电话簿截图显示 person 校验失败](/learn/fullstackopen/img/i-3-56e.webp)
 
-**注意：**在 update 操作中，mongoose 验证器默认是关闭的。[阅读文档](https://mongoosejs.com/docs/validation.html)来确定如何启用它们。
+**注意**：更新操作中，mongoose 校验器默认是关闭的。请[阅读文档](https://mongoosejs.com/docs/validation.html)，弄清如何启用。
 
-#### 3.20*：电话簿数据库，第 8 步
+#### 3.20*：电话簿数据库，第 8 步（Phonebook database, step 8）
 
-为你的电话簿应用添加验证，确保电话号码的格式正确。电话号码必须：
+给电话簿应用添加校验，确保电话号码的格式正确。电话号码必须：
 
-- 8 个字符或更长
-- 由两部分组成，由“-”分隔，第一部分有两个或三个数字，第二部分也都由数字组成
+- 长度为 8 或更长
+- 由用 - 分隔的两部分组成，第一部分有两个或三个数字，第二部分也由数字组成
     - 例如，09-1234556 和 040-22334455 是有效的电话号码
-    - 例如，1234556、1-22334455 和 10-22-334455 是无效的电话号码
+    - 例如，1234556、1-22334455 和 10-22-334455 是无效的
 
-使用[自定义验证器](https://mongoosejs.com/docs/validation.html#custom-validators)来实现验证的第二部分。
+用[自定义校验器](https://mongoosejs.com/docs/validation.html#custom-validators)实现第二部分校验。
 
-如果 HTTP POST 请求试图添加一个电话号码无效的人，服务端应该响应合适的状态码和错误消息。
+如果 HTTP POST 请求试图添加一个电话号码无效的人，服务器应当返回恰当的状态码和错误消息。
 
-#### 3.21 将数据库后端部署到生产环境
+#### 3.21 把使用数据库的后端部署到生产环境（Deploying the database backend to production）
 
-通过构建前端的新生产版本，并复制到后端仓库，来生成应用程序的新“全栈”版本。通过在地址 <http://localhost:3001/> 使用整个应用程序，验证所有操作在本地是否正常。
+创建前端的新生产构建并复制到后端目录，生成应用的新「全栈」版本。从地址 <http://localhost:3001/> 使用整个应用，确认一切在本地正常工作。
 
-将最新版本推送到 Fly.io/Render，并验证那里的所有操作是否也正常。
+把最新版本推送到 Fly.io/Render，确认在那里也一切正常。
 
-**注：**在本章节的任何阶段，你都**不**应直接部署前端。整个章节都只部署后端。将前端构建的生产版本添加到后端仓库中，然后让后端来提供，如同[由后端提供静态文件](https://fullstackopen.com/zh/part3/把应用部署到互联网上#由后端提供静态文件)一节中所描述的那样。
+**注意：** 在本部分的任何阶段都**不要**直接部署前端。整个部分只部署后端仓库。前端的生产构建会添加到后端仓库中，由后端提供，做法见[从后端提供静态文件](https://fullstackopen.com/en/part3/deploying_app_to_internet#serving-static-files-from-the-backend)一节。
 
 </div>
 
-### lint
+### 代码检查（Lint）
 
-在我们进入下一章节之前，我们来介绍一个重要的工具，叫做 [lint](<https://en.wikipedia.org/wiki/Lint_(software)>)。维基百科对 lint 的描述如下：
+进入下一部分之前，我们先了解一个重要的工具：[lint](<https://en.wikipedia.org/wiki/Lint_(software)>)。维基百科这样描述 lint：
 
-> <i>一般来说，lint 或 linter 是任何检测并标记编程语言中的错误，包括样式错误的工具。术语“lint 类行为”有时用于标记语言的可疑用法的过程。lint 类工具通常对源代码进行静态分析。</i>
+> <i>泛泛地说，lint 或 linter 是任何能检测并标记编程语言中错误（包括风格错误）的工具。lint-like behavior 一词有时用来指标记可疑语言用法的过程。类似 lint 的工具通常对源代码进行静态分析。</i>
 
-对于编译型静态类型语言，比如 Java，NetBeans 等 IDE 可以指出代码中的错误，甚至不止是编译错误。像 [checkstyle](https://checkstyle.sourceforge.io) 这样用于执行[静态分析](https://en.wikipedia.org/wiki/Static_program_analysis)的附加工具，可以用来扩展 IDE 的能力，来指出与样式相关的问题，如缩进。
+在 Java 这类编译型静态类型语言中，NetBeans 之类的 IDE 能指出代码中的错误，甚至不只是编译错误。[checkstyle](https://checkstyle.sourceforge.io) 等进行[静态分析](https://en.wikipedia.org/wiki/Static_program_analysis)的附加工具可以扩展 IDE 的能力，让它还能指出缩进等风格问题。
 
-在 JavaScript 领域，目前领头的静态分析工具（又称“linting”）是[ESlint](https://eslint.org/)。
+在 JavaScript 世界里，目前领先的静态分析（又称「linting」）工具是 [ESLint](https://eslint.org/)。
 
-让我们将 ESLint 添加为后端的<i>开发依赖项</i>。开发依赖项是只在开发应用的过程中需要的工具。比如，和测试有关的工具就是开发依赖项。当应用以生产模式运行时，就不需要开发依赖项了。
+我们把 ESLint 作为后端的<i>开发依赖（development dependency）</i>添加进来。开发依赖是只在开发应用时才需要的工具，例如与测试有关的工具。应用以生产模式运行时不需要开发依赖。
 
-使用以下命令将 ESlint 作为开发依赖项安装到后端项目中：
+用下面的命令把 ESLint 安装为后端的开发依赖：
 
 ```bash
 npm install eslint @eslint/js --save-dev
 ```
 
-package.json 文件的内容会这么变化：
+package.json 文件的内容会变成下面这样：
 
 ```js
 {
@@ -205,23 +205,23 @@ package.json 文件的内容会这么变化：
 }
 ```
 
-该命令在文件中添加了 <i>devDependencies</i> 一节，并在其中添加了 <i>eslint</i> 和 <i>@eslint/js</i>，同时在 <i>node_modules</i> 目录中安装了所需的库。
+该命令在文件中添加了 <i>devDependencies</i> 部分，列入了 <i>eslint</i> 和 <i>@eslint/js</i> 两个包，并把所需的库安装到 <i>node_modules</i> 目录中。
 
-之后我们可以用以下命令初始化默认的 ESlint 配置：
+之后可以用下面的命令初始化一份默认的 ESLint 配置：
 
 ```bash
 npx eslint --init
 ```
 
-我们要回答所有的问题：
+回答所有问题：
 
-![ESlint初始化的终端输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/52new.png)
+![ESLint 初始化的终端输出](/learn/fullstackopen/img/i-3-lint1.webp)
 
-配置将会保存在 _eslint.config.mjs_ 文件中。
+配置会保存到生成的 _eslint.config.mjs_ 文件中。
 
-### 格式化配置文件
+### 格式化配置文件（Formatting the Configuration File）
 
-让我们重设配置文件 _eslint.config.mjs_ 的格式，将它从当前的格式改为：
+我们把配置文件 _eslint.config.mjs_ 从当前的形式改成下面这样：
 
 ```js
 import globals from 'globals'
@@ -238,13 +238,13 @@ export default [
 ]
 ```
 
-到目前为止，ESLint 配置文件在 _files_ 选项中定义了 _["\*\*/\*.js"]_，告诉 ESLint 要检查项目目录中的所有 JavaScript 文件。_languageOptions_ 属性指定 ESLint 应支持的语言特性相关的选项，其中我们将 _sourceType_ 设为“commonjs”。这表示我们项目中的 JavaScript 代码使用 CommonJS 模块系统，从而使 ESLint 能以相应的方法分析代码。
+目前，我们的 ESLint 配置文件用 `["**/*.js"]` 定义了 _files_ 选项，让 ESLint 检查项目文件夹中的所有 JavaScript 文件。_languageOptions_ 属性指定与 ESLint 应当预期的语言特性有关的选项，我们在其中把 _sourceType_ 选项定义为 "commonjs"。这表示项目中的 JavaScript 代码使用 CommonJS 模块系统，ESLint 可以据此解析代码。
 
-_globals_ 属性指定预定义的全局变量。这里使用的展开运算符告诉 ESLint 包含 _globals.node_ 设定中定义的所有全局变量，比如 _process_。对于浏览器端代码，我们会在这里定义 _globals.browser_，来允许浏览器特有的全局变量，比如 _window_ 和 _document_。
+_globals_ 属性指定预定义的全局变量。这里使用展开运算符，让 ESLint 包含 _globals.node_ 设置中定义的所有全局变量，例如 _process_。如果是浏览器代码，这里应定义 _globals.browser_，以允许 _window_、_document_ 等浏览器特有的全局变量。
 
-最后，_ecmaVersion_ 属性设为“latest”。这将 ECMAScript 版本设为最新可用版本，意味着 ESLint 能理解并正确检查最新的 JavaScript 语法和特性。
+最后，_ecmaVersion_ 属性设为 "latest"。这把 ECMAScript 版本设为最新可用版本，也就是说 ESLint 能理解并正确检查最新的 JavaScript 语法和特性。
 
-我们希望同时使用 [ESLint 推荐的](https://eslint.org/docs/latest/use/configure/configuration-files#using-predefined-configurations)和自定义的设置。之前安装的 _@eslint/js_ 包提供了 ESLint 的预定义配置。我们可以在配置文件中导入并启用：
+除了自己的设置，我们还想使用 [ESLint 推荐的](https://eslint.org/docs/latest/use/configure/configuration-files#using-predefined-configurations)设置。前面安装的 _@eslint/js_ 包提供了 ESLint 的预定义配置。我们在配置文件中导入并启用它：
 
 ```js
 import globals from 'globals'
@@ -259,20 +259,20 @@ export default [
 ]
 ```
 
-我们已将 _js.configs.recommended_ 添加到配置数组的最上面，这确保 ESLint 的推荐设置会在我们自定义的选项之前先应用。
+我们把 _js.configs.recommended_ 加在配置数组的开头，这样 ESLint 的推荐设置会先生效，然后才是我们自定义的选项。
 
-让我们继续构建配置文件。安装一个定义了一套与代码样式相关的规则的[插件](https://eslint.style/packages/js)：
+继续完善配置文件。安装一个定义了一套代码风格相关规则的[插件](https://eslint.style/packages/js)：
 
 ```bash
-npm install --save-dev @stylistic/eslint-plugin-js
+npm install --save-dev @stylistic/eslint-plugin
 ```
 
-导入并启用插件，并添加这四条代码样式规则：
+导入并启用该插件，添加下面四条代码风格规则：
 
 ```js
 import globals from 'globals'
 import js from '@eslint/js'
-import stylisticJs from '@stylistic/eslint-plugin-js' // highlight-line
+import stylisticJs from '@stylistic/eslint-plugin' // highlight-line
 
 export default [
   {
@@ -292,36 +292,37 @@ export default [
 ]
 ```
 
-[plugins](https://eslint.org/docs/latest/use/configure/plugins) 属性提供了一种可以通过添加自定义规则、配置以及其他核心 ESLint 库中没有的功能来扩展 ESLint 功能的方法。我们已安装并启用了 _@stylistic/eslint-plugin-js_，它为 ESLint 添加了 JavaScript 样式的规则。此外，还添加了关于缩进、换行、引号和分号的规则，这四条规则都是在 [Eslint styles plugin](https://eslint.style/packages/js) 中定义的。
+[plugins](https://eslint.org/docs/latest/use/configure/plugins) 属性提供了一种扩展 ESLint 功能的方式，可以添加核心 ESLint 库中没有的自定义规则、配置和其他能力。我们安装并启用了 _@stylistic/eslint-plugin_，它为 ESLint 增加了 JavaScript 风格规则。此外还添加了缩进、换行符、引号和分号规则。这四条规则都定义在 [ESLint styles 插件](https://eslint.style/packages/js)中。
 
-**Windows 用户注意事项：**样式规则中将换行样式设为了 _unix_。建议无论使用什么操作系统都使用 Unix 样式的换行符（_\n_），这样文件可以兼容大多数现代操作系统，并且在多人处理同一文件时更方便协作。如果使用 Windows 样式的换行符，ESLint 会产生如下错误：<i>Expected linebreaks to be 'LF' but found 'CRLF'</i>。遇到这种情况时，按照[这份指南](https://stackoverflow.com/questions/48692741/how-can-i-make-all-line-endings-eols-in-all-files-in-visual-studio-code-unix)将 Visual Studio Code 配置为使用 Unix 样式换行。
+**Windows 用户注意：** 风格规则中把换行符风格设为 _unix_。无论使用什么操作系统，都建议使用 Unix 风格的换行符（_\n_），因为它兼容大多数现代操作系统，也便于多人协作处理同一批文件。如果你使用 Windows 风格的换行符，ESLint 会报出如下错误：<i>Expected linebreaks to be 'LF' but found 'CRLF'</i>。这种情况下，请按照[这份指南](https://stackoverflow.com/questions/48692741/how-can-i-make-all-line-endings-eols-in-all-files-in-visual-studio-code-unix)把 Visual Studio Code 配置为使用 Unix 风格换行符。
 
-### 运行 linter
+### 运行代码检查工具（Running the Linter）
 
-要检查和验证某个文件，比如 _index.js_，可以使用以下命令：
+检查和校验 _index.js_ 这样的文件，可以用下面的命令：
 
 ```bash
 npx eslint index.js
 ```
 
-建议为 linting 创建一个专门的 _npm 脚本_：
+建议单独建一个用于代码检查的 _npm 脚本_：
 
 ```json
 {
   // ...
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js",
-    // ...
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint ." // highlight-line
+    // ...
   },
   // ...
 }
 ```
 
-现在，_npm run lint_ 命令将检查项目中的每个文件。
+现在 _npm run lint_ 命令会检查项目中的每个文件。
 
-当运行命令时，<em>dist</em> 目录中的文件也会被检查。我们不希望这种情况发生，我们可以通过添加一个对象，并在其 [ignores](https://eslint.org/docs/latest/use/configure/ignore) 属性声明一个我们要忽略的目录和文件的数组来实现这一点。
+运行该命令时，<em>dist</em> 目录中的文件也会被检查。我们不希望这样，可以添加一个带 [ignores](https://eslint.org/docs/latest/use/configure/ignore) 属性的对象来解决，该属性用数组指定要忽略的目录和文件。
 
 ```js
 // ...
@@ -339,25 +340,25 @@ export default [
 ]
 ```
 
-这会使得整个 <em>dist</em> 目录都不被 ESlint 检查。
+这样整个 <em>dist</em> 目录就不会被 ESLint 检查了。
 
-lint 对我们的代码有很多意见：
+Lint 对我们的代码意见还挺多：
 
-![ESlint错误的终端输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/53ea.png)
+![ESLint 错误的终端输出](/learn/fullstackopen/img/i-3-53ea.webp)
 
-相比于从命令行执行 linter，更好的替代方案是给编辑器配置 _eslint 插件_，来持续不断地运行 linter。使用这个插件后，你将立即在代码中看到错误。你可以在[这里](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)找到更多关于 Visual Studio ESLint 插件的信息。
+比起在命令行运行代码检查工具，更好的办法是给编辑器配置一个 _eslint-plugin_，让它持续运行检查。使用插件后，代码中的错误立刻就能看到。关于 Visual Studio ESLint 插件的更多信息见[这里](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)。
 
-VS Code ESlint 插件会用红线划出违反样式的地方：
+VS Code 的 ESLint 插件会给违反风格的地方画上红色下划线：
 
-![VScode ESLint插件显示错误的截图](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/54a.png)
+![vscode ESLint 插件显示错误的截图](/learn/fullstackopen/img/i-3-54a.webp)
 
-这会让错误很容易发现，从而立即修复。
+这样错误很容易发现，马上就能修掉。
 
-### 添加更多样式规则
+### 添加更多风格规则（Adding More Style Rules）
 
-ESlint 有大量易于使用的[规则](https://eslint.org/docs/rules/)，只要编辑 _eslint.config.mjs_ 文件即可使用。
+ESLint 有大量[规则](https://eslint.org/docs/rules/)，只要编辑 _eslint.config.mjs_ 文件就能轻松启用。
 
-让我们添加 [eqeqeq](https://eslint.org/docs/rules/eqeqeq) 规则，如果相等不是用三等号*===*检查的，eqeqeq 规则就会警告我们。将该规则添加到配置文件的 <i>rules</i> 字段下。
+我们添加 [eqeqeq](https://eslint.org/docs/rules/eqeqeq) 规则：如果用三个等号以外的运算符判断相等，它会发出警告。这条规则添加在配置文件的 rules 字段下。
 
 ```js
 export default [
@@ -370,9 +371,9 @@ export default [
 ]
 ```
 
-让我们顺便对规则进行一些其他更改。
+顺便再对规则做几处改动。
 
-让我们阻止行尾的不必要的[尾随空格](https://eslint.style/rules/no-trailing-spaces)，要求[大括号前后始终有一个空格](https://eslint.style/rules/object-curly-spacing)，并且也要求箭头函数的函数参数中一致使用空格。
+我们禁止行尾多余的[空格](https://eslint.style/rules/no-trailing-spaces)，要求[花括号前后总是有空格](https://eslint.style/rules/object-curly-spacing)，并要求箭头函数参数处的空格用法保持一致。
 
 ```js
 export default [
@@ -389,7 +390,7 @@ export default [
 ]
 ```
 
-我们的默认配置使用了这里预定义的一串规则：
+我们的默认配置从下面这项中启用了一批预定义规则：
 
 ```js
 // ...
@@ -400,7 +401,7 @@ export default [
 ]
 ```
 
-这里包括一条警告 _console.log_ 命令的规则，而我们不想使用这条规则。禁用一条规则可以通过在配置文件中定义其“value”为 0 或 _off_ 来完成。让我们在此期间对 _no-console_ 规则这样做。
+其中包含一条对 <em>console.log</em> 命令发出警告的规则，而我们不想用它。在配置文件中把规则的「值」定义为 0 或 _off_ 即可禁用它。我们暂时先把 _no-console_ 规则关掉。
 
 ```js
 [
@@ -418,12 +419,12 @@ export default [
 ]
 ```
 
-禁用 no-console 规则使我们能够使用 console.log 语句而不使 ESLint 将其标记为问题。在开发期间需要调试代码时这尤其有用。下面是包含迄今为止我们所做的所有修改的完整配置文件：
+禁用 no-console 规则后，就可以使用 console.log 语句而不会被 ESLint 标记为问题。这在开发阶段需要调试代码时特别有用。下面是包含目前全部改动的完整配置文件：
 
 ```js
 import globals from 'globals'
 import js from '@eslint/js'
-import stylisticJs from '@stylistic/eslint-plugin-js'
+import stylisticJs from '@stylistic/eslint-plugin'
 
 export default [
   js.configs.recommended,
@@ -455,24 +456,24 @@ export default [
 ]
 ```
 
-**注** 当你对 _eslint.config.mjs_ 文件进行更改时，推荐从命令行运行 linter。这将验证配置文件的格式是否正确：
+**注意**：修改 _eslint.config.mjs_ 文件后，建议从命令行运行一次代码检查工具。这样可以确认配置文件格式正确：
 
-![npm run lint 在终端的输出](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/lint2.png)
+![npm run lint 的终端输出](/learn/fullstackopen/img/i-3-lint2.webp)
 
-如果你的配置文件中有什么错误，lint 插件可能会表现得相当不稳定。
+如果配置文件有问题，lint 插件的行为可能会相当古怪。
 
-许多公司都会定义编码标准，并通过 ESlint 配置文件在整个组织中强制实施。不推荐反复重新发明轮子，采用别人项目中现成的配置是个明智的选择。最近，许多项目都采用了 Airbnb 的[Javascript 样式指南](https://github.com/airbnb/javascript)，并使用了 Airbnb 的 [ESlint](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb) 配置。
+很多公司会定义编码规范，通过 ESLint 配置文件在整个组织内强制执行。不建议一遍又一遍地重新发明轮子，把别人项目里现成的配置搬到自己项目中可能是个好主意。近来很多项目采用了 Airbnb 的 [Javascript 风格指南](https://github.com/airbnb/javascript)，方法是启用 Airbnb 的 [ESLint](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb) 配置。
 
-你可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-7)的 <i>part3-7</i> 分支中找到我们当前应用程序的全部代码。
+当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-7)的 <i>part3-7</i> 分支中找到。
 
 <div class="tasks">
 
-### 练习 3.22.
+### 练习 3.22.（Exercise 3.22.）
 
-#### 3.22：lint 配置
+#### 3.22：Lint 配置（Lint configuration）
 
-将 ESlint 添加到你的应用程序中，并修复所有警告。
+给应用添加 ESLint，并修复所有警告。
 
-这是课程这一章节的最后一道练习。现在是时候将你的代码推送到 GitHub，并在[练习上交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中标记你完成的所有练习了。
+这是本部分课程的最后一道练习。是时候把代码推送到 GitHub，并在[练习提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中把所有完成的练习标记好了。
 
 </div>

@@ -110,29 +110,9 @@ Charlie,36,18,25
 
 ## 提示
 
-- 你可能会觉得 Python 的
+- 你可能会觉得 Python 的 `csv` 模块对把 CSV 文件读入内存很有帮助。特别有用的可能是 `csv.DictReader`。
   
-  `csv`
-  
-  模块对把 CSV 文件读入内存很有帮助。特别有用的可能是
-  
-  `csv.DictReader`
-  
-  。
-  
-  - 例如，如果像
-    
-    foo.csv
-    
-    这样的文件有一个表头行，其中每个字符串都是某个字段的名称，那么你可以这样把这些
-    
-    字段名
-    
-    作为一个
-    
-    list
-    
-    打印出来：
+  - 例如，如果像 `foo.csv` 这样的文件有一个表头行，其中每个字符串都是某个字段的名称，那么你可以这样把这些 `fieldnames`（字段名）作为一个 `list` 打印出来：
     
     ```
     import csv
@@ -141,15 +121,7 @@ Charlie,36,18,25
         reader = csv.DictReader(file)
         print(reader.fieldnames)
     ```
-  - 而要把 CSV 中（其余的）所有行读入一个
-    
-    list
-    
-    ，其中每个元素是代表该行的一个
-    
-    dict
-    
-    ，可以这样做：
+  - 而要把 CSV 中（其余的）所有行读入一个 `list`，其中每个元素是代表该行的一个 `dict`，可以这样做：
     
     ```
     import csv

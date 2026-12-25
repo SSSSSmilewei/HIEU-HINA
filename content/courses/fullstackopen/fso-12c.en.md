@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), last edition published in the course repository. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 ### React in container
 
@@ -319,7 +319,7 @@ services:
 
 With _docker-compose up_ the application is available in <http://localhost:3210> at the <i>host machine</i>, but still _docker-compose run debug-helper wget -O - http://app:3000_ works since the port is still 3000 within the docker network.
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/busybox_networking_drawio.png)
+![](/learn/fullstackopen/img/i-12-busybox-networking-drawio.webp)
 
 As the above image illustrates, _docker-compose run_ asks debug-helper to send the request within the network. While the browser in host machine sends the request from outside of the network.
 
@@ -352,7 +352,7 @@ The URLs (localhost) are purposefully wrong, you will need to set the correct va
 
 Here is a possibly helpful image illustrating the connections within the docker network:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/ex_12_15_backend_drawio.png)
+![](/learn/fullstackopen/img/i-12-ex-12-15-backend-drawio.webp)
 
 </div>
 
@@ -512,7 +512,7 @@ todo-app
 
 Add the services nginx and todo-frontend built with <i>todo-app/todo-frontend/dev.Dockerfile</i> into the <i>todo-app/docker-compose.dev.yml</i>.
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/ex_12_16_nginx_front.png)
+![](/learn/fullstackopen/img/i-12-ex-12-16-nginx-front.webp)
 
 #### Exercise 12.18: Configure the Nginx server to be in front of todo-backend
 
@@ -546,11 +546,11 @@ The *proxy\_pass* directive has an interesting feature with a trailing slash. As
 
 This is a [common issue](https://serverfault.com/questions/562756/how-to-remove-the-path-with-an-nginx-proxy-pass)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/nginx_trailing_slash_stackoverflow.png)
+![](/learn/fullstackopen/img/i-12-nginx-trailing-slash-stackoverflow.webp)
 
 This illustrates what we are looking for and may be helpful if you are having trouble:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/ex_12_17_nginx_back.png)
+![](/learn/fullstackopen/img/i-12-ex-12-17-nginx-back.webp)
 
 #### Exercise 12.19: Connect the services, todo-frontend with todo-backend
 
@@ -629,7 +629,7 @@ Exercises of this part are submitted just like in the previous parts, but unlike
 
 Once you have completed the exercises and want to get the credits, let us know through the exercise submission system that you have completed the course:
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![Submissions](/learn/fullstackopen/img/i-11-21.webp)
 
 **Note** that you need a registration to the corresponding course part for getting the credits registered, see [here](https://fullstackopen.com/en/part0/general_info#parts-and-completion) for more information.
 

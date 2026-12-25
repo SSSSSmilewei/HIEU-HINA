@@ -20,7 +20,7 @@
 Because registers are scarce, it is important to be cautious and reuse them as temporary storage. Generally, it is the job of an optimizing compiler to minimize register footprint. However, when we work with larger amounts of data, we have to "spill" out of the registers and over to memory.
 
 RISC-V defines instructions for accessing memory. 
-Recall our basic computer layout (fig-von-neumann). The processor communicates with memory by issuing **addresses** to read or write data:
+Recall our basic computer layout (see the figure below). The processor communicates with memory by issuing **addresses** to read or write data:
 
 * **Load from** memory: Reading data from the memory into the processor.
 * **Store to** memory: Writing data from the processor to the memory.
@@ -33,7 +33,7 @@ Recall our basic computer layout (fig-von-neumann). The processor communicates w
 
 ### RISC-V is Load-Store
 
-RISC-V is known as a [load-store architecture](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture)[^load-store]—referring to how it defines memory access and operations on data (fig-rv-load-store).
+RISC-V is known as a [load-store architecture](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture)[^load-store]—referring to how it defines memory access and operations on data (see the figure below).
 
 ![Processor-centric diagram: register x4 faces a four-byte word in memory at 0x100 with byte offsets plus zero through plus three. A purple arrow labeled load from points memory to the register; a green arrow labeled store points from the register to memory, demonstrating how the load and store operations work.](https://notes.cs61c.org/content/rv-data-transfer/images/load-store.png)
 
@@ -67,7 +67,7 @@ RISC-V defines a set of `load` and `store` instructions for moving data between 
 
 ### RISC-V Data Transfer Basics
 
-Consider the memory access syntax for loading and storing words shown in tab-lw-sw:
+Consider the memory access syntax for loading and storing words shown in the table below:
 
 | Instruction | Name | Description |
 | :--- | :--- | :--- |
@@ -98,7 +98,7 @@ Let's look at an example:
 lw x10 12(x5)
 ```
 
-In fig-lw-example, executing this `lw` instruction loads the word `0x00564253` from memory (at address `0x10C`) into register `x10`.
+In the figure below, executing this `lw` instruction loads the word `0x00564253` from memory (at address `0x10C`) into register `x10`.
 
 ![Load-word example: x5 holds base 0x100; the assembled little-endian word at 0x10C in memory is highlighted and loaded into register x10 as 0x00564253, with a purple load-from arrow from memory to x10.](https://notes.cs61c.org/content/rv-data-transfer/images/lw-example.png)
 
@@ -133,7 +133,7 @@ Let's look at an example:
 sw x10 0(x5)
 ```
 
-In fig-sw-example, executing this `sw` instruction stores the word `0x12345678` in register `x10` to memory (at address `0x100`).
+In the figure below, executing this `sw` instruction stores the word `0x12345678` in register `x10` to memory (at address `0x100`).
 
 ![Store-word example: x10 holds 0x12345678 and x5 holds 0x100; a green store-to arrow shows the word in register x10 written in little-endian into four bytes of memory starting at address 0x100.](https://notes.cs61c.org/content/rv-data-transfer/images/sw-example.png)
 
@@ -194,7 +194,7 @@ Recall that registers are themselves are **word-sized**. The RV32I specification
 | `sh rs2 imm(rs1)` | Store Half-word | `M[R[rs1] + imm][15:0] = R[rs2][15:0]` |
 | `sw rs2 imm(rs1)` | Store Word | `M[R[rs1] + imm][31:0] = R[rs2][31:0]` |
 
-tab-rv32i-store demonstrates the [RV32I Specification](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ldst):
+The table above demonstrates the [RV32I Specification](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ldst):
 
 > The SW, SH, and SB instructions store 32-bit, 16-bit, and 8-bit values from the low bits of register rs2 to memory.
 
@@ -204,7 +204,7 @@ Consider the instruction:
 sb x10 0(x5)
 ```
 
-As shown in fig-rv-storebyte, this store byte instruction then ignores the upper bytes in the source register `x10` and only considers the **least significant byte** `R[x10][7:0]` (the value `0xEF`). This single byte is then stored to memory at address `0x100`.
+As shown in the figure below, this store byte instruction then ignores the upper bytes in the source register `x10` and only considers the **least significant byte** `R[x10][7:0]` (the value `0xEF`). This single byte is then stored to memory at address `0x100`.
 
 ![Store-byte example for sb x10 0(x5): only the least significant byte 0xEF of the contents of register x10 is written to address 0x100 (held in register x5), leaving other bytes in the word unchanged.](https://notes.cs61c.org/content/rv-data-transfer/images/storebyte.png)
 
@@ -212,7 +212,7 @@ As shown in fig-rv-storebyte, this store byte instruction then ignores the upper
 
 #### Load
 
-The Load Byte instruction `lb` plucks a single byte from memory and (analogous to `sb`) places the byte in `R[rd][7:0]`, the lowest byte position of the destination register `rd`. However, unlike `store`s, `load`s of sub-word widths must consider what to put in the upper bits, or `R[rd][31:8]` (see `x10` in fig-rv-loadbyte).
+The Load Byte instruction `lb` plucks a single byte from memory and (analogous to `sb`) places the byte in `R[rd][7:0]`, the lowest byte position of the destination register `rd`. However, unlike `store`s, `load`s of sub-word widths must consider what to put in the upper bits, or `R[rd][31:8]` (see `x10` in the figure below).
 
 ![Load-byte example for lb x10 0(x5): byte EF at address 0x100 is placed in the low byte of x10 while the upper three bytes are filled by sign extension, shown as question marks before 0xEF in the updated register x10.](https://notes.cs61c.org/content/rv-data-transfer/images/loadbyte.png)
 
@@ -220,8 +220,8 @@ The Load Byte instruction `lb` plucks a single byte from memory and (analogous t
 
 Because assembly _operations_ determine how to interpret operands, we therefore define **two** "load byte" operations: Load Byte `lb` and Load Byte Unsigned `lbu`.
 
-* `lb`: If the target value should be a signed two's complement number, **sign extend**. The most significant bit of the byte loaded from memory determines if the number is negative. In fig-rv-loadbyte, `0xEF` (`0b11101111`) has sign bit `1` yields a result `R[x10]` of `0xFFFFFFEF`. If the byte loaded in were, say, `0x73` (`0b01110011`), we fill in upper bits with `0` to yield a result `R[x10]` of `0x00000073`.[^avocado]
-* `lbu`: If the target value should be an unsigned number, simply zero-extend. If the instruction in fig-rv-loadbyte were instead `lbu x10 0(x5)`, then the result `R[x10]` would be `0x000000EF`, regardless of the bits of `0xEF`.
+* `lb`: If the target value should be a signed two's complement number, **sign extend**. The most significant bit of the byte loaded from memory determines if the number is negative. In the figure above, `0xEF` (`0b11101111`) has sign bit `1` yields a result `R[x10]` of `0xFFFFFFEF`. If the byte loaded in were, say, `0x73` (`0b01110011`), we fill in upper bits with `0` to yield a result `R[x10]` of `0x00000073`.[^avocado]
+* `lbu`: If the target value should be an unsigned number, simply zero-extend. If the instruction in the figure above were instead `lbu x10 0(x5)`, then the result `R[x10]` would be `0x000000EF`, regardless of the bits of `0xEF`.
 
 [^avocado]: In the lecture video, Professor Nikolic makes the analogy that sign extension is like putting a dollop of avocado on one side of toast, then smearing the top bit all over the upper bits.
 
@@ -259,7 +259,7 @@ sw x11 0(x5)
 lb x12 1(x5)
 ```
 
-Suppose that the memory layout starts as in fig-rv-example-x12. After executing these instructions, what is in `x12`?
+Suppose that the memory layout starts as in the figure below. After executing these instructions, what is in `x12`?
 
 ![Initial state: registers x5, x11, and x12 hold 0x100, 0xABCDEFAB, and 0xCDEFABCD beside a little-endian memory grid from 0x100 through 0x10C with associated byte values.](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12.png)
 
@@ -659,11 +659,11 @@ The below are abbreviations that will be used in the table:
 
 ![Reprint of the RV32I load instruction reference table with opcode, funct3, assembly forms, and semantic descriptions from the data transfer section.](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-load)
 
-*Load Instructions (reprint of tab-rv32i-load from [this section](#sec-data-transfer)).*
+*Load Instructions (reprint of the table above from [this section](#sec-data-transfer)).*
 
 ![Reprint of the RV32I store instruction reference table with opcode, funct3, assembly forms, and semantic descriptions from the data transfer section.](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-store)
 
-*Store Instructions (reprint of tab-rv32i-store from [this section](#sec-data-transfer)).*
+*Store Instructions (reprint of the table above from [this section](#sec-data-transfer)).*
 
 ### Textbook Readings
 

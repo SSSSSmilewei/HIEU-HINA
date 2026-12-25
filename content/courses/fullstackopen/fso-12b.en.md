@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), last edition published in the course repository. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 In the previous section, we used two different base images: ubuntu and node and did some manual work to get a simple "Hello, World!" running. The tools and commands we learned during that process will be helpful. In this section, we will learn how to build images and configure environments for our applications. We will start with a regular Express/Node.js backend and build on top of that with other services, including a MongoDB database.
 
@@ -648,7 +648,7 @@ services:
 
 Since the Docker Hub page doesn't have all the info, we can use Google to aid us. The default port for Redis is found by doing so:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/12/redis_port_by_google.png)
+![](/learn/fullstackopen/img/i-12-redis-port-by-google.webp)
 
 We won't have any idea if the configuration works unless we try it. The application will not start using Redis by itself, that shall happen in next exercise.
 

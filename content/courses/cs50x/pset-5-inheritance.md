@@ -72,25 +72,7 @@ inheritance/ $
 补全 `inheritance.c` 的实现，使它能创建指定代数的家庭，并为每位家庭成员分配血型等位基因。最年长的一代将被随机分配等位基因。
 
 - 
-  create_family
-  
-  函数接受一个整数（
-  
-  generations
-  
-  ）作为输入，并应为这么多代的家庭中的每位成员分配（例如通过
-  
-  malloc
-  
-  ）一个
-  
-  person
-  
-  ，返回指向最年轻一代中那个
-  
-  person
-  
-  的指针。
+  `create_family` 函数接受一个整数（`generations`）作为输入，并应为这么多代的家庭中的每位成员分配（例如通过 `malloc`）一个 `person`，返回指向最年轻一代中那个 `person` 的指针。
   
   - 例如，`create_family(3)` 应返回一个指针，指向一个有两位父母的人，而这两位父母各自也有两位父母。
   - 每个 `person` 都应被分配 `alleles`。最年长的一代应随机选择等位基因（例如通过调用 `random_allele` 函数），更年轻的各代则应从每位家长那里各继承一个等位基因（随机选择）。
@@ -98,7 +80,7 @@ inheritance/ $
 
 ## 提示
 
-<details markdown="1"><summary>理解 `inheritance.c` 中的代码</summary>
+<details markdown="1"><summary>理解 <code>inheritance.c</code> 中的代码</summary>
 
 看一看 `inheritance.c` 中的发行代码。
 
@@ -146,7 +128,7 @@ free_family(p);
 
 </details>
 
-<details markdown="1"><summary>补全 `create_family` 函数</summary>
+<details markdown="1"><summary>补全 <code>create_family</code> 函数</summary>
 
 `create_family` 函数应返回一个指向 `person` 的指针，这个人的血型是从输入所给的 `generations` 代之中遗传而来的。
 
@@ -206,7 +188,7 @@ return new_person;
 
 </details>
 
-<details markdown="1"><summary>补全 `free_family` 函数</summary>
+<details markdown="1"><summary>补全 <code>free_family</code> 函数</summary>
 
 `free_family` 函数应接受一个指向 `person` 的指针作为输入，释放这个人的内存，然后递归地释放他所有祖先的内存。
 

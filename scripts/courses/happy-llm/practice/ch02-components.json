@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-ln",
+  "type": "choice",
+  "origin": "review",
+  "title": "Layer Norm 沿哪一维",
+  "prompt": "输入形状是 `[batch_size, seq_len, hidden_size]`。Layer Norm 在哪个范围内计算一次均值和方差？",
+  "options": [
+   "每个样本的每个 token，沿 `hidden_size` 这一维",
+   "整个批次里所有样本的同一个特征通道，跨样本一起计算均值和方差",
+   "每个样本里同一特征在所有位置上",
+   "整个张量的全部元素一起"
+  ],
+  "answer": 0,
+  "explain": "Layer Norm 对每个 token 单独归一化，不依赖批内其他样本；按特征通道跨批次统计的是 Batch Norm。"
+ },
+ {
+  "id": "q-residual",
+  "type": "choice",
+  "origin": "review",
+  "title": "残差连接写法",
+  "prompt": "Pre-Norm 结构中，「先归一化，再做子层，再加回输入」应写成哪一个？",
+  "options": [
+   "`h = x + attn(norm(x))`",
+   "`h = norm(x + attn(x))`",
+   "`h = norm(x) + attn(norm(x))`",
+   "`h = attn(norm(x))`"
+  ],
+  "answer": 0,
+  "explain": "残差加回的是归一化之前的 `x`。`norm(x + attn(x))` 是 Post-Norm。"
+ },
+ {
+  "id": "q-ffn",
+  "type": "choice",
+  "origin": "review",
+  "title": "前馈网络的组成",
+  "prompt": "本页 `MLP` 的计算顺序是什么？",
+  "options": [
+   "线性层 → ReLU → 线性层 → Dropout",
+   "线性层 → Softmax → 线性层",
+   "ReLU → 线性层 → ReLU → LayerNorm",
+   "卷积层 → ReLU → 池化层"
+  ],
+  "answer": 0,
+  "explain": "代码是 `dropout(w2(relu(w1(x))))`。Dropout 只在训练时开启。"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-unsafe",
+  "type": "choice",
+  "origin": "review",
+  "title": "unsafe 能做什么",
+  "prompt": "下面哪件事必须写在 `unsafe` 里？",
+  "options": [
+   "解引用裸指针",
+   "创建裸指针",
+   "创建两个不可变引用"
+  ],
+  "answer": 0,
+  "explain": "创建裸指针本身是安全的，读写它指向的内容才需要 `unsafe`。"
+ },
+ {
+  "id": "q-unsafe-check",
+  "type": "choice",
+  "origin": "review",
+  "title": "借用检查",
+  "prompt": "进入 `unsafe` 块后，借用检查器还工作吗？",
+  "options": [
+   "仍然工作，只是多了几种受限操作",
+   "完全关闭",
+   "只检查可变引用"
+  ],
+  "answer": 0,
+  "explain": "`unsafe` 只解锁少数能力，正确性由写代码的人保证。"
+ }
+]

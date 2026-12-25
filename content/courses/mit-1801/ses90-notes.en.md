@@ -2,7 +2,7 @@
 
 > This page contains the session notes of MIT OpenCourseWare 18.01SC, one section per lecture clip video in this item; the Chinese translation below is ours. The original PDFs are linked at the bottom of the page, © MIT OpenCourseWare, CC BY-NC-SA 4.0. The original figures are not reproduced here; they are described in words instead.
 
-## Clip 1: The Indeterminate Form 00
+## Clip 1: The Indeterminate Form 0⁰
 
 We next consider the limit:
 

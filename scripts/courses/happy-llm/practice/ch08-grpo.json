@@ -1,0 +1,70 @@
+[
+ {
+  "id": "q-vs-ppo",
+  "type": "choice",
+  "origin": "review",
+  "title": "GRPO 省掉了什么",
+  "prompt": "与通常的 PPO 做法相比，GRPO 用组内相对比较省去了哪个部件？",
+  "options": [
+   "单独训练的 Value Model",
+   "策略模型本身",
+   "判题器和奖励信号",
+   "旧策略的 logprob"
+  ],
+  "answer": 0,
+  "explain": "GRPO 用同一道题多次采样的奖励当基线，不需要价值网络；旧策略 logprob 仍然要记录。"
+ },
+ {
+  "id": "q-code-adv",
+  "type": "code",
+  "origin": "review",
+  "title": "算组内 advantage",
+  "prompt": "读入同一道题若干次采样的奖励，输出均值中心化的 advantage $A_i=r_i-\\bar r$。如果所有 advantage 都是 0（退化组），只输出 `skip`。\n\n输入一行若干个奖励；输出一行 advantage，保留 2 位小数，空格分隔。\n\n样例输入：\n\n```text\n1 0 0 1\n```\n\n样例输出：\n\n```text\n0.50 -0.50 -0.50 0.50\n```",
+  "lang": "python",
+  "starter": "rewards = list(map(float, input().split()))\n\nbest = max(rewards)\nadv = [r - best for r in rewards]\nprint(\" \".join(f\"{a:.2f}\" for a in adv))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 0 0 1\n",
+    "stdout": "0.50 -0.50 -0.50 0.50\n"
+   },
+   {
+    "name": "全部正确",
+    "stdin": "1 1 1 1\n",
+    "stdout": "skip\n"
+   },
+   {
+    "name": "全部错误",
+    "stdin": "0 0 0\n",
+    "stdout": "skip\n"
+   },
+   {
+    "name": "三对一",
+    "stdin": "1 1 1 0\n",
+    "stdout": "0.25 0.25 0.25 -0.75\n"
+   },
+   {
+    "name": "带负分",
+    "stdin": "1 0 -0.5 0.5\n",
+    "stdout": "0.75 -0.25 -0.75 0.25\n"
+   }
+  ],
+  "hint": "基线是组内平均值；先判断是不是所有奖励都相等。",
+  "explain": "基线用组内均值。全对或全错时每条 advantage 都是 0，没有可用的策略梯度，页面中的脚本会跳过这种组。"
+ },
+ {
+  "id": "q-ratio",
+  "type": "choice",
+  "origin": "review",
+  "title": "概率比大于 1",
+  "prompt": "某个 token 的 $\\rho = 1.5$ 表示什么？",
+  "options": [
+   "当前策略给它的概率是旧策略的 1.5 倍",
+   "旧策略给它的概率是当前策略的 1.5 倍",
+   "它的奖励是组内平均的 1.5 倍",
+   "当前策略把它的概率提高了 1.5 个百分点"
+  ],
+  "answer": 0,
+  "explain": "$\\rho = \\pi_\\theta / \\pi_{\\theta_{old}}$。PPO 用截断限制它偏离 1 太远。"
+ }
+]

@@ -1,0 +1,3106 @@
+{
+ "format": "hiana-course@1",
+ "slug": "progit",
+ "title": "Pro Git：版本控制从入门到精通",
+ "titleEn": "Pro Git",
+ "category": "编程入门",
+ "provider": "开源社区",
+ "instructors": [
+  "Scott Chacon",
+  "Ben Straub"
+ ],
+ "language": "Git 命令行",
+ "prerequisites": "会用电脑的文件和文件夹即可；不要求会编程",
+ "difficulty": 2,
+ "hours": "约 30 小时（主线）",
+ "summary": "Git 官方教材《Pro Git》第二版：提交、分支、合并、远程仓库、协作流程和内部原理。学完能用 Git 仓库交作业、和同学合作。",
+ "tags": [
+  "Git",
+  "版本控制",
+  "GitHub",
+  "零基础"
+ ],
+ "license": "正文与插图 © Scott Chacon、Ben Straub 及贡献者，CC BY-NC-SA 3.0；中文为 progit2-zh 项目志愿者翻译的官方中文版（人工翻译）。站内排版转换、少量补译、学习指南与自编练手题 海纳协会，按同一协议共享",
+ "intro": {
+  "community": "《Pro Git》是 Git 官网推荐的教材，由 Scott Chacon 和 Ben Straub 编写，全书免费、开源。它从「版本控制是什么」讲起，一直讲到 Git 在磁盘上到底存了什么。\n\n**适合谁**\n\n- 要用 Git 仓库交作业的同学：读第 1、2 章和第 3 章前半部分就能上手；\n- 要和别人合作写代码的同学：接着读分支、第 5 章和第 6 章；\n- 想弄明白 `reset`、`rebase` 到底做了什么的同学：读第 7 章和第 10 章。\n\n服务器搭建和自定义 Git 两章设为选学。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "progit/progit2",
+   "url": "https://github.com/progit/progit2"
+  }
+ },
+ "links": [
+  {
+   "kind": "textbook",
+   "label": "在线阅读（官网中文版）",
+   "url": "https://git-scm.com/book/zh/v2"
+  },
+  {
+   "kind": "website",
+   "label": "Git 官方网站",
+   "url": "https://git-scm.com"
+  },
+  {
+   "kind": "repo",
+   "label": "英文版源码 progit/progit2",
+   "url": "https://github.com/progit/progit2"
+  },
+  {
+   "kind": "repo",
+   "label": "中文版源码 progit/progit2-zh",
+   "url": "https://github.com/progit/progit2-zh"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch1",
+   "title": "第 1 章：起步",
+   "items": [
+    {
+     "id": "about-version-control",
+     "kind": "lecture",
+     "title": "关于版本控制",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "about-version-control",
+       "title": "关于版本控制"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cvcs-risk",
+       "type": "choice",
+       "origin": "review",
+       "title": "集中式的弱点",
+       "prompt": "团队用集中式版本控制系统，中央服务器的磁盘坏了，又没有备份。最可能的结果是什么？",
+       "options": [
+        "整个项目历史丢失，只剩各人手上的快照",
+        "任何一台客户端都能完整恢复全部历史",
+        "只丢失当天的提交，更早的历史不受影响"
+       ],
+       "answer": 0,
+       "explain": "集中式系统里客户端通常只取出某一版本的快照，历史集中在服务器上。能从任意克隆恢复全部历史，是分布式系统的特点。"
+      },
+      {
+       "id": "q-dvcs",
+       "type": "choice",
+       "origin": "review",
+       "title": "分布式的含义",
+       "prompt": "下面哪一项是分布式版本控制系统（如 Git）的特征？",
+       "options": [
+        "每次提交都必须先连上中央服务器",
+        "克隆得到的是包含完整历史的整个仓库",
+        "同一时刻只允许一个人修改仓库里的某个文件",
+        "客户端只保存当前正在编辑的那一版"
+       ],
+       "answer": 1,
+       "explain": "分布式系统的每一次克隆都是对代码仓库的完整备份，所以大部分操作在本地就能做。"
+      }
+     ]
+    },
+    {
+     "id": "history",
+     "kind": "lecture",
+     "title": "Git 简史",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "history",
+       "title": "Git 简史"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-why-git",
+       "type": "choice",
+       "origin": "review",
+       "title": "Git 的由来",
+       "prompt": "Git 是在什么背景下开发出来的？",
+       "options": [
+        "GitHub 公司需要给网站配一套版本管理工具",
+        "Linux 内核社区失去了 BitKeeper 的免费使用权",
+        "RCS 停止维护，各个 Linux 发行版急需一个替代品"
+       ],
+       "answer": 1,
+       "explain": "2005 年 BitKeeper 收回了对 Linux 内核社区的免费授权，Linus Torvalds 等人于是开发了 Git。GitHub 是后来才出现的托管网站。"
+      }
+     ]
+    },
+    {
+     "id": "what-is-git",
+     "kind": "lecture",
+     "title": "Git 是什么？",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "what-is-git",
+       "title": "Git 是什么？"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-snapshot",
+       "type": "choice",
+       "origin": "review",
+       "title": "Git 存什么",
+       "prompt": "提交时某个文件没有任何改动，Git 会怎样记录它？",
+       "options": [
+        "再完整复制一份相同内容的新副本",
+        "保留一个指向之前已存内容的链接",
+        "记录一条内容为空的差异补丁"
+       ],
+       "answer": 1,
+       "explain": "Git 把数据看作一系列快照；没改过的文件不重复存储，只链接到已有内容。按「差异」记录是其他一些版本控制系统的做法。"
+      },
+      {
+       "id": "q-three-areas",
+       "type": "choice",
+       "origin": "review",
+       "title": "三个区域",
+       "prompt": "你改了 `main.c`，运行 `git add main.c` 之后又改了一次，然后直接运行 `git commit`。提交里的 `main.c` 是哪一版？",
+       "options": [
+        "最后一次保存到磁盘的版本",
+        "上一次提交中的旧版本",
+        "`git add` 那一刻的版本"
+       ],
+       "answer": 2,
+       "explain": "提交记录的是暂存区的内容。`git add` 之后的改动还只在工作目录里，要再 `git add` 一次才会进入下一次提交。"
+      },
+      {
+       "id": "q-states",
+       "type": "text",
+       "origin": "review",
+       "title": "文件状态",
+       "prompt": "文件改好并放进暂存区、但还没提交，此时它处于哪种状态？填中文三个字。",
+       "answer": [
+        "已暂存"
+       ],
+       "explain": "已修改、已暂存、已提交是 Git 中文件的三种状态；放进暂存区的是「已暂存」。"
+      }
+     ]
+    },
+    {
+     "id": "command-line",
+     "kind": "lecture",
+     "title": "命令行",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "command-line",
+       "title": "命令行"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cli",
+       "type": "choice",
+       "origin": "review",
+       "title": "为何用命令行",
+       "prompt": "本书选择讲命令行而不是图形界面，主要原因是什么？",
+       "options": [
+        "图形界面无法在 Windows 上运行",
+        "命令行提交的历史比图形界面更安全",
+        "只有命令行能使用 Git 的全部命令"
+       ],
+       "answer": 2,
+       "explain": "图形工具大多只实现了一部分功能；学会命令行后再用图形界面很容易，反过来则未必。"
+      }
+     ]
+    },
+    {
+     "id": "installing",
+     "kind": "lecture",
+     "title": "安装 Git",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "installing",
+       "title": "安装 Git"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ubuntu",
+       "type": "choice",
+       "origin": "review",
+       "title": "安装命令",
+       "prompt": "在 Ubuntu 上用系统包管理器安装 Git，应当运行哪条命令？",
+       "options": [
+        "`sudo apt install git-all`",
+        "`sudo dnf install git-all`",
+        "`git install --system`"
+       ],
+       "answer": 0,
+       "explain": "`apt` 用于 Debian 系发行版，`dnf` 用于 Fedora 一类。Git 还没装好时不可能用 `git` 命令安装自己。"
+      },
+      {
+       "id": "q-version",
+       "type": "text",
+       "origin": "review",
+       "title": "查看版本",
+       "prompt": "写出查看本机 Git 版本号的命令。",
+       "answer": [
+        "git --version",
+        "git version"
+       ],
+       "explain": "`git --version` 能打印版本号，也常用来确认 Git 是否装好。"
+      }
+     ]
+    },
+    {
+     "id": "first-time-setup",
+     "kind": "lecture",
+     "title": "初次运行 Git 前的配置",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "first-time-setup",
+       "title": "初次运行 Git 前的配置"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-scope",
+       "type": "choice",
+       "origin": "review",
+       "title": "配置优先级",
+       "prompt": "依次运行下面两条命令后，在 `hw` 仓库里提交，作者邮箱是哪个？\n\n```console\n$ git config --global user.email me@home.com\n$ cd hw\n$ git config user.email me@school.edu\n```",
+       "options": [
+        "`me@home.com`",
+        "`me@school.edu`",
+        "两个邮箱都会写进提交",
+        "提交失败，提示配置冲突"
+       ],
+       "answer": 1,
+       "explain": "不带 `--global` 时写进当前仓库的 `.git/config`，仓库级配置覆盖全局配置；其他仓库仍用 `me@home.com`。"
+      },
+      {
+       "id": "q-name",
+       "type": "text",
+       "origin": "review",
+       "title": "设置姓名",
+       "prompt": "补全命令，为当前用户的所有仓库设置用户名：`git config ____ user.name \"Li Lei\"`",
+       "answer": [
+        "--global"
+       ],
+       "explain": "`--global` 写入用户主目录下的配置文件，对该用户的所有仓库生效。"
+      },
+      {
+       "id": "q-identity",
+       "type": "choice",
+       "origin": "review",
+       "title": "身份信息",
+       "prompt": "用错误的 `user.email` 提交了几次后，才改正全局配置。已有的那几次提交会怎样？",
+       "options": [
+        "自动换成新配置里的邮箱",
+        "从历史中消失，需要重新提交",
+        "仍然保留提交时写入的旧邮箱"
+       ],
+       "answer": 2,
+       "explain": "用户名和邮箱在提交时写进提交对象，改配置只影响之后的提交。"
+      }
+     ]
+    },
+    {
+     "id": "help",
+     "kind": "lecture",
+     "title": "获取帮助",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "help",
+       "title": "获取帮助"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-h",
+       "type": "choice",
+       "origin": "review",
+       "title": "快速查选项",
+       "prompt": "只想快速看一眼 `git add` 有哪些选项，不打开完整手册，用哪条？",
+       "options": [
+        "`git add -h`",
+        "`git help add`",
+        "`man git-add`"
+       ],
+       "answer": 0,
+       "explain": "`-h` 在终端里打印简要说明；另外两条打开的是完整手册页。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "title": "第 2 章：Git 基础",
+   "items": [
+    {
+     "id": "getting-a-repository",
+     "kind": "lecture",
+     "title": "获取 Git 仓库",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "getting-a-repository",
+       "title": "获取 Git 仓库"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-init",
+       "type": "choice",
+       "origin": "review",
+       "title": "init 之后",
+       "prompt": "在一个已有 3 个源文件的目录里运行 `git init` 后，立刻查看历史和状态，情况是怎样的？",
+       "options": [
+        "没有任何提交，3 个文件都是未跟踪",
+        "有 1 次提交，3 个文件都是未修改",
+        "没有任何提交，3 个文件都已暂存"
+       ],
+       "answer": 0,
+       "explain": "`git init` 只创建 `.git` 目录。要开始跟踪还得 `git add`，再 `git commit` 才有第一次提交。"
+      },
+      {
+       "id": "q-clone-dir",
+       "type": "text",
+       "origin": "review",
+       "title": "克隆到指定目录",
+       "prompt": "把 `https://example.com/os/hw1.git` 克隆到本地名为 `lab` 的目录，写出完整命令。",
+       "answer": [
+        "git clone https://example.com/os/hw1.git lab"
+       ],
+       "explain": "`git clone <url> <目录名>`；不写目录名时默认用仓库名。"
+      },
+      {
+       "id": "q-clone",
+       "type": "choice",
+       "origin": "review",
+       "title": "克隆得到什么",
+       "prompt": "`git clone` 默认从服务器取回哪些内容？",
+       "options": [
+        "只有默认分支最新一次提交里的文件",
+        "几乎全部数据，包括每个文件的历史版本",
+        "只有目录结构，文件在打开时再下载"
+       ],
+       "answer": 1,
+       "explain": "Git 的克隆默认拉取完整历史，所以任何一个克隆都可以用来重建服务器上的仓库。"
+      }
+     ]
+    },
+    {
+     "id": "recording-changes",
+     "kind": "lecture",
+     "title": "记录每次更新到仓库",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "recording-changes",
+       "title": "记录每次更新到仓库"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-mm",
+       "type": "choice",
+       "origin": "review",
+       "title": "同时出现两处",
+       "prompt": "依次执行下面的命令（`a.txt` 原本已提交）。此时 `git status -s` 对 `a.txt` 显示什么？\n\n```console\n$ echo 1 >> a.txt\n$ git add a.txt\n$ echo 2 >> a.txt\n```",
+       "options": [
+        "`M  a.txt`",
+        "` M a.txt`",
+        "`MM a.txt`",
+        "`?? a.txt`"
+       ],
+       "answer": 2,
+       "explain": "左栏是暂存区状态，右栏是工作目录状态。第一次改动已暂存（左 M），之后又改了一次还没暂存（右 M）。"
+      },
+      {
+       "id": "q-commit-a",
+       "type": "choice",
+       "origin": "review",
+       "title": "-a 的范围",
+       "prompt": "仓库里 `old.c` 已被跟踪且改过，`new.c` 是刚新建的文件。运行 `git commit -a -m \"fix\"` 后会怎样？",
+       "options": [
+        "两个文件都被提交进这次快照",
+        "只提交 `old.c`，`new.c` 仍未跟踪",
+        "什么也不提交，提示要先 `git add`"
+       ],
+       "answer": 1,
+       "explain": "`-a` 只自动暂存已经跟踪的文件，新文件必须先用 `git add`。交作业时漏交新文件常常就是这个原因。"
+      },
+      {
+       "id": "q-ignore",
+       "type": "choice",
+       "origin": "review",
+       "title": "忽略规则",
+       "prompt": "`.gitignore` 内容为下面三行，哪个文件会出现在未跟踪列表里？\n\n```text\n*.o\n!keep.o\nbuild/\n```",
+       "options": [
+        "`main.o`",
+        "`build/out.txt`",
+        "`keep.o`"
+       ],
+       "answer": 2,
+       "explain": "`!` 开头表示取反，`keep.o` 被重新纳入；`main.o` 匹配 `*.o`，`build/` 忽略整个目录。"
+      },
+      {
+       "id": "q-diff",
+       "type": "choice",
+       "origin": "review",
+       "title": "diff 没输出",
+       "prompt": "改完文件并 `git add .` 之后运行 `git diff`，什么都没输出。想看即将提交的改动，应运行哪条？",
+       "options": [
+        "`git diff --staged`",
+        "`git diff --stat`",
+        "`git status -s`"
+       ],
+       "answer": 0,
+       "explain": "不带参数的 `git diff` 比较工作目录和暂存区；`--staged`（同 `--cached`）比较暂存区和最后一次提交。"
+      },
+      {
+       "id": "q-rm-cached",
+       "type": "choice",
+       "origin": "review",
+       "title": "保留本地文件",
+       "prompt": "不小心把 `config.env` 提交进了仓库。想让 Git 不再跟踪它，但磁盘上保留这个文件，下一步用哪条命令？",
+       "options": [
+        "`git rm -f config.env`",
+        "`git rm --cached config.env`",
+        "`git restore --staged config.env`"
+       ],
+       "answer": 1,
+       "explain": "`--cached` 只从暂存区移除。注意旧提交里仍然有这个文件，密码一类内容泄露后应当更换。"
+      },
+      {
+       "id": "q-status-short",
+       "type": "code",
+       "origin": "review",
+       "title": "解析简短状态",
+       "lang": "python",
+       "prompt": "输入是 `git status -s` 的若干行。每行前两个字符依次是暂存区状态和工作目录状态，第 3 个字符是空格，之后是文件名。`??` 表示未跟踪。\n\n输出一行三个整数：**有已暂存改动**的文件数、**有未暂存改动**的文件数、**未跟踪**文件数（用空格分隔）。同一个文件可以同时计入前两类。\n\n样例输入：\n\n```text\nMM a.c\nA  b.c\n?? c.c\n```\n\n样例输出：`2 1 1`",
+       "starter": "import sys\n\nstaged = unstaged = untracked = 0\nfor line in sys.stdin.read().splitlines():\n    if not line:\n        continue\n    x, y = line[0], line[1]\n    # TODO: 按 x、y 计数\n\nprint(staged, unstaged, untracked)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "MM a.c\nA  b.c\n?? c.c\n",
+         "stdout": "2 1 1\n"
+        },
+        {
+         "name": "只有未暂存",
+         "stdin": " M x\n D y\n",
+         "stdout": "0 2 0\n"
+        },
+        {
+         "name": "空输入",
+         "stdin": "",
+         "stdout": "0 0 0\n"
+        },
+        {
+         "name": "重命名与删除",
+         "stdin": "R  a -> b\nD  c\n?? d\n?? e\n",
+         "stdout": "2 0 2\n"
+        }
+       ],
+       "hint": "先单独处理 `??`。其余情况下，某一栏不是空格就说明那一侧有改动。注意不要对行做 `strip()`。",
+       "explain": "左栏对应暂存区，右栏对应工作目录；`??` 两个字符都不是空格，必须单独判断，否则会被算进前两类。"
+      }
+     ]
+    },
+    {
+     "id": "viewing-history",
+     "kind": "lecture",
+     "title": "查看提交历史",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "viewing-history",
+       "title": "查看提交历史"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-log-p",
+       "type": "choice",
+       "origin": "review",
+       "title": "看改了什么",
+       "prompt": "想查看最近两次提交各自引入的具体差异，用哪条命令？",
+       "options": [
+        "`git log --stat -2`",
+        "`git log --oneline -2`",
+        "`git log -p -2`"
+       ],
+       "answer": 2,
+       "explain": "`-p` 按补丁格式显示每次提交的差异；`--stat` 只有各文件增删行数的统计。"
+      },
+      {
+       "id": "q-pretty",
+       "type": "text",
+       "origin": "review",
+       "title": "格式占位符",
+       "prompt": "`git log --pretty=format:\"%h - %an : %s\"` 中，哪个占位符代表提交说明？",
+       "answer": [
+        "%s"
+       ],
+       "explain": "`%h` 是简写哈希，`%an` 是作者名字，`%s` 是提交说明。"
+      },
+      {
+       "id": "q-pickaxe",
+       "type": "choice",
+       "origin": "review",
+       "title": "按内容查历史",
+       "prompt": "想找出是哪些提交添加或删除了对函数 `parse_line` 的引用，用哪条？",
+       "options": [
+        "`git log -S parse_line`",
+        "`git log --grep=parse_line`",
+        "`git log --author=parse_line`"
+       ],
+       "answer": 0,
+       "explain": "`-S` 按改动内容中字符串出现次数的变化过滤；`--grep` 搜的是提交说明。"
+      },
+      {
+       "id": "q-count-authors",
+       "type": "code",
+       "origin": "review",
+       "title": "统计提交次数",
+       "lang": "python",
+       "prompt": "输入是 `git log --pretty=format:\"%h|%an|%s\"` 的输出，每行一次提交：简写哈希、作者、提交说明，用 `|` 分隔（提交说明里也可能含有 `|`，作者名里不含）。\n\n按提交次数从多到少输出每位作者，格式 `作者 次数`；次数相同按作者名字典序。\n\n样例输入：\n\n```text\na1b2c3d|Li Lei|init\n9f8e7d6|Han Meimei|add README\n1234abc|Li Lei|fix a|b\n```\n\n样例输出：\n\n```text\nLi Lei 2\nHan Meimei 1\n```",
+       "starter": "import sys\n\ncount = {}\nfor line in sys.stdin.read().splitlines():\n    pass  # TODO: 取出作者并计数\n\n# TODO: 排序后输出\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "a1b2c3d|Li Lei|init\n9f8e7d6|Han Meimei|add README\n1234abc|Li Lei|fix a|b\n",
+         "stdout": "Li Lei 2\nHan Meimei 1\n"
+        },
+        {
+         "name": "次数相同",
+         "stdin": "1|bob|x\n2|alice|y\n",
+         "stdout": "alice 1\nbob 1\n"
+        },
+        {
+         "name": "只有一人",
+         "stdin": "1|A|m\n2|A|m\n3|A|m\n",
+         "stdout": "A 3\n"
+        }
+       ],
+       "hint": "`line.split(\"|\", 2)` 只切两刀。排序键可以用 `(-次数, 名字)`。",
+       "explain": "限制切分次数，提交说明里的 `|` 就不会影响结果；用负的次数作第一排序键，即可一次排出降序和同次数时的字典序。"
+      }
+     ]
+    },
+    {
+     "id": "undoing",
+     "kind": "lecture",
+     "title": "撤消操作",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "undoing",
+       "title": "撤消操作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-amend",
+       "type": "choice",
+       "origin": "review",
+       "title": "补交漏掉的文件",
+       "prompt": "依次执行下面的命令后，历史里多出几次提交？\n\n```console\n$ git commit -m \"hw1\"\n$ git add report.md\n$ git commit --amend --no-edit\n```",
+       "options": [
+        "1 次",
+        "2 次",
+        "0 次",
+        "3 次"
+       ],
+       "answer": 0,
+       "explain": "`--amend` 用一个新提交替换上一次提交，所以总共只多出一次，里面同时包含两批内容。`--no-edit` 表示沿用原提交说明。"
+      },
+      {
+       "id": "q-unstage",
+       "type": "choice",
+       "origin": "review",
+       "title": "取消暂存",
+       "prompt": "`git add *` 之后发现 `secret.txt` 不该进这次提交，想保留它的内容，只取消暂存。用哪条？",
+       "options": [
+        "`git restore --staged secret.txt`",
+        "`git restore secret.txt`",
+        "`git checkout HEAD -- secret.txt`"
+       ],
+       "answer": 0,
+       "explain": "带 `--staged` 只动暂存区。不带它是用暂存区内容覆盖工作目录；`git rm -f` 会把文件删掉。"
+      },
+      {
+       "id": "q-danger",
+       "type": "choice",
+       "origin": "review",
+       "title": "最危险的一条",
+       "prompt": "哪条命令会让工作目录里尚未提交的修改丢失，而且 Git 很难帮你找回？",
+       "options": [
+        "`git commit --amend --no-edit`",
+        "`git checkout -- main.c`",
+        "`git reset HEAD main.c`"
+       ],
+       "answer": 1,
+       "explain": "`git checkout -- <文件>`（或 `git restore <文件>`）直接覆盖本地修改。提交过的内容通常可以找回，没提交过的不行。"
+      }
+     ]
+    },
+    {
+     "id": "remotes",
+     "kind": "lecture",
+     "title": "远程仓库的使用",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "remotes",
+       "title": "远程仓库的使用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-fetch-pull",
+       "type": "choice",
+       "origin": "review",
+       "title": "fetch 与 pull",
+       "prompt": "同学刚向远程推送了新提交。你运行 `git fetch origin` 后，工作目录里的文件会怎样？",
+       "options": [
+        "保持不变，只更新了 `origin/…` 引用和对象",
+        "更新为同学的最新版本，并生成合并提交",
+        "被远程内容整个覆盖，本地未提交的修改随之丢失"
+       ],
+       "answer": 0,
+       "explain": "`fetch` 只下载数据，需要自己合并；`git pull` 才是抓取后自动合并。"
+      },
+      {
+       "id": "q-add-remote",
+       "type": "text",
+       "origin": "review",
+       "title": "添加远程仓库",
+       "prompt": "把 `https://example.com/g/hw.git` 添加为远程仓库，简写为 `school`，写出命令。",
+       "answer": [
+        "git remote add school https://example.com/g/hw.git"
+       ],
+       "explain": "格式是 `git remote add <简写> <url>`。"
+      },
+      {
+       "id": "q-rejected",
+       "type": "choice",
+       "origin": "review",
+       "title": "推送被拒",
+       "prompt": "你和同学同时克隆了仓库，同学先推送了。你现在运行 `git push origin master`，接下来应该怎么办？",
+       "options": [
+        "直接加 `--force` 覆盖远程分支",
+        "先拉取并合并对方的提交，再推送",
+        "删掉远程分支后重新推送"
+       ],
+       "answer": 1,
+       "explain": "推送会被拒绝，因为远程有你本地没有的提交。强制推送会抹掉同学的工作。"
+      }
+     ]
+    },
+    {
+     "id": "tagging",
+     "kind": "lecture",
+     "title": "打标签",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "tagging",
+       "title": "打标签"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-annotated",
+       "type": "choice",
+       "origin": "review",
+       "title": "附注标签",
+       "prompt": "`git tag v1.0` 和 `git tag -a v1.0 -m \"release\"` 的区别是什么？",
+       "options": [
+        "后者会额外保存打标签者、日期和说明",
+        "前者会随新提交自动向前移动",
+        "前者打在远程仓库，后者打在本地"
+       ],
+       "answer": 0,
+       "explain": "轻量标签只是某个提交的引用；附注标签是一个完整的对象。标签都不会随提交移动。"
+      },
+      {
+       "id": "q-push-tag",
+       "type": "choice",
+       "origin": "review",
+       "title": "标签没推上去",
+       "prompt": "打了标签 `hw1-final` 后运行 `git push origin master`，老师在远程看不到标签。应补哪条命令？",
+       "options": [
+        "`git commit --tags -m \"final\"`",
+        "`git push origin hw1-final`",
+        "`git tag -u hw1-final`"
+       ],
+       "answer": 1,
+       "explain": "`git push` 默认不传标签，需要显式推送标签名，或用 `git push origin --tags`。"
+      }
+     ]
+    },
+    {
+     "id": "aliases",
+     "kind": "lecture",
+     "title": "Git 别名",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "aliases",
+       "title": "Git 别名"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-alias",
+       "type": "choice",
+       "origin": "review",
+       "title": "别名展开",
+       "prompt": "设置 `git config --global alias.unstage \"reset HEAD --\"` 后，`git unstage a.c` 等价于什么？",
+       "options": [
+        "`git reset --hard a.c`",
+        "`git checkout -- a.c`",
+        "`git reset HEAD -- a.c`"
+       ],
+       "answer": 2,
+       "explain": "别名只是把名字替换成对应的命令，再接上你给的参数。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "title": "第 3 章：Git 分支",
+   "items": [
+    {
+     "id": "branches-in-a-nutshell",
+     "kind": "lecture",
+     "title": "分支简介",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "branches-in-a-nutshell",
+       "title": "分支简介"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-branch-is",
+       "type": "choice",
+       "origin": "review",
+       "title": "分支是什么",
+       "prompt": "在 Git 中新建一个分支，实际发生了什么？",
+       "options": [
+        "项目文件被完整复制到一个新目录",
+        "生成了一个内容相同的新提交",
+        "多了一个指向当前提交的可移动指针"
+       ],
+       "answer": 2,
+       "explain": "分支只是指向提交对象的指针，所以创建和删除都很快。"
+      },
+      {
+       "id": "q-head",
+       "type": "choice",
+       "origin": "review",
+       "title": "谁向前移动",
+       "prompt": "当前在 `master`（指向提交 C2），执行下面的命令后，各分支指向哪里？\n\n```console\n$ git branch testing\n$ git commit -m C3\n```",
+       "options": [
+        "`master` 指向 C3，`testing` 仍在 C2",
+        "`testing` 指向 C3，`master` 仍在 C2",
+        "两个分支都指向 C3"
+       ],
+       "answer": 0,
+       "explain": "`git branch` 只创建分支、不切换，`HEAD` 还在 `master`，所以只有 `master` 随提交前进。"
+      },
+      {
+       "id": "q-create-switch",
+       "type": "text",
+       "origin": "review",
+       "title": "新建并切换",
+       "prompt": "用 `git checkout` 一条命令新建并切换到分支 `dev`，写出命令。",
+       "answer": [
+        "git checkout -b dev"
+       ],
+       "explain": "`-b` 表示先建分支再切过去；新版 Git 也可以用 `git switch -c dev`。"
+      }
+     ]
+    },
+    {
+     "id": "branching-and-merging",
+     "kind": "lecture",
+     "title": "分支的新建与合并",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "branching-and-merging",
+       "title": "分支的新建与合并"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ff",
+       "type": "choice",
+       "origin": "review",
+       "title": "快进合并",
+       "prompt": "`master` 指向 C2；从它分出的 `hotfix` 上有一次提交 C4，`master` 没有新提交。在 `master` 上执行 `git merge hotfix` 后？",
+       "options": [
+        "生成一个有两个父提交的合并提交",
+        "`master` 直接移到 C4，不产生新提交",
+        "C4 被复制成新提交接到 `master` 上"
+       ],
+       "answer": 1,
+       "explain": "C4 是 C2 的直接后继，没有分歧可解决，Git 只需把指针前移，即快进。"
+      },
+      {
+       "id": "q-three-way",
+       "type": "choice",
+       "origin": "review",
+       "title": "三方合并",
+       "prompt": "两个分支从 C2 分叉后各有新提交，合并且无冲突。结果是什么？",
+       "options": [
+        "两条分支的提交按时间排成一条直线",
+        "当前分支指针移到对方分支的末端",
+        "生成一个有两个父提交的新合并提交"
+       ],
+       "answer": 2,
+       "explain": "Git 用两个末端和共同祖先做三方合并。排成直线是变基的效果。"
+      },
+      {
+       "id": "q-conflict",
+       "type": "choice",
+       "origin": "review",
+       "title": "解决冲突",
+       "prompt": "合并时 `index.html` 冲突。你编辑好文件、删掉冲突标记之后，接下来应当做什么？",
+       "options": [
+        "`git add index.html`，再 `git commit`",
+        "再运行一次 `git merge`，让它重新合并",
+        "直接 `git push`"
+       ],
+       "answer": 0,
+       "explain": "暂存文件等于告诉 Git 冲突已解决，提交后合并才完成。"
+      },
+      {
+       "id": "q-markers",
+       "type": "choice",
+       "origin": "review",
+       "title": "读冲突标记",
+       "prompt": "在 `master` 上合并 `iss53` 出现下面的内容，哪一行属于 `master`？\n\n```text\n<<<<<<< HEAD:index.html\nAAA\n=======\nBBB\n>>>>>>> iss53:index.html\n```",
+       "options": [
+        "`AAA`",
+        "`BBB`",
+        "两行都是",
+        "两行都不是"
+       ],
+       "answer": 0,
+       "explain": "`<<<<<<< HEAD` 到 `=======` 之间是当前分支的版本，下半部分来自被合并的分支。"
+      }
+     ]
+    },
+    {
+     "id": "branch-management",
+     "kind": "lecture",
+     "title": "分支管理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "branch-management",
+       "title": "分支管理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-d-fail",
+       "type": "choice",
+       "origin": "review",
+       "title": "删不掉的分支",
+       "prompt": "`git branch -d testing` 报错 `is not fully merged`。这说明什么？",
+       "options": [
+        "`testing` 上有提交还没合并进当前分支",
+        "当前正处在 `testing` 分支上工作",
+        "`testing` 还没有推送到远程仓库"
+       ],
+       "answer": 0,
+       "explain": "`-d` 会保护未合并的工作；确认不要了才用 `-D`。"
+      },
+      {
+       "id": "q-no-merged",
+       "type": "text",
+       "origin": "review",
+       "title": "未合并的分支",
+       "prompt": "写出列出「尚未合并到当前分支」的分支的命令。",
+       "answer": [
+        "git branch --no-merged"
+       ],
+       "explain": "`--merged` 和 `--no-merged` 分别过滤已合并和未合并的分支。"
+      },
+      {
+       "id": "q-rename",
+       "type": "choice",
+       "origin": "review",
+       "title": "改名之后",
+       "prompt": "本地运行 `git branch --move bad good` 并 `git push --set-upstream origin good` 后，远程仓库上有什么？",
+       "options": [
+        "只剩 `good`，旧分支被自动改名",
+        "`bad` 和 `good` 两个分支都在",
+        "只剩 `bad` 分支"
+       ],
+       "answer": 1,
+       "explain": "推送只是新建了 `good`；旧分支要用 `git push origin --delete bad` 单独删除。"
+      }
+     ]
+    },
+    {
+     "id": "workflows",
+     "kind": "lecture",
+     "title": "分支开发工作流",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "workflows",
+       "title": "分支开发工作流"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-long",
+       "type": "choice",
+       "origin": "review",
+       "title": "长期分支",
+       "prompt": "在长期分支工作流里，`master` 和 `develop` 通常怎样分工？",
+       "options": [
+        "`master` 只放稳定代码，`develop` 用来整合和测试",
+        "`develop` 放已发布版本，`master` 用来做试验",
+        "两者内容始终相同，互为备份"
+       ],
+       "answer": 0,
+       "explain": "前沿分支上的工作经过测试后才合并进稳定分支。"
+      },
+      {
+       "id": "q-topic",
+       "type": "choice",
+       "origin": "review",
+       "title": "主题分支",
+       "prompt": "下面哪种用法符合「主题分支」？",
+       "options": [
+        "为每位组员各建一个分支并永久保留",
+        "为修一个问题建短期分支，合并后删除",
+        "每次提交之前都先建一个与任务同名的新分支"
+       ],
+       "answer": 1,
+       "explain": "主题分支是围绕单一特性或任务的短期分支。"
+      }
+     ]
+    },
+    {
+     "id": "remote-branches",
+     "kind": "lecture",
+     "title": "远程分支",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "remote-branches",
+       "title": "远程分支"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-origin-master",
+       "type": "choice",
+       "origin": "review",
+       "title": "远程跟踪分支",
+       "prompt": "你在本地 `master` 上提交了两次，还没有推送。这时 `origin/master` 指向哪里？",
+       "options": [
+        "仍在上次与服务器通信时的位置",
+        "跟着本地 `master` 一起前进了两次",
+        "服务器上 `master` 此刻的最新位置"
+       ],
+       "answer": 0,
+       "explain": "远程跟踪分支只在网络通信时更新，它记录的是最后一次看到的远程状态。"
+      },
+      {
+       "id": "q-fetch-new",
+       "type": "choice",
+       "origin": "review",
+       "title": "抓到新分支",
+       "prompt": "`git fetch origin` 带回了新的 `origin/serverfix`。想在本地修改它，应运行什么？",
+       "options": [
+        "`git checkout origin/serverfix` 后直接提交",
+        "`git checkout -b serverfix origin/serverfix`",
+        "`git branch -u origin/serverfix serverfix`"
+       ],
+       "answer": 1,
+       "explain": "抓取不会自动创建可编辑的本地分支，需要以远程跟踪分支为起点建一个。"
+      },
+      {
+       "id": "q-vv",
+       "type": "choice",
+       "origin": "review",
+       "title": "领先与落后",
+       "prompt": "`git branch -vv` 显示某分支 `[origin/iss53: ahead 2]`，含义是什么？",
+       "options": [
+        "远程有 2 个提交还没有拉取",
+        "该分支有 2 处未解决的冲突",
+        "本地有 2 个提交还没有推送"
+       ],
+       "answer": 2,
+       "explain": "`ahead` 是本地领先，`behind` 是落后。数字基于上次抓取的数据，要最新结果先 `git fetch --all`。"
+      },
+      {
+       "id": "q-del-remote",
+       "type": "text",
+       "origin": "review",
+       "title": "删除远程分支",
+       "prompt": "写出删除远程仓库 `origin` 上分支 `serverfix` 的命令。",
+       "answer": [
+        "git push origin --delete serverfix",
+        "git push origin -d serverfix",
+        "git push origin :serverfix"
+       ],
+       "explain": "删除远程分支用 `git push <remote> --delete <分支>`。"
+      }
+     ]
+    },
+    {
+     "id": "rebasing",
+     "kind": "lecture",
+     "title": "变基",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rebasing",
+       "title": "变基"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rebase-result",
+       "type": "choice",
+       "origin": "review",
+       "title": "变基的结果",
+       "prompt": "`master` 上是 C0→C1→C2→C3，`experiment` 从 C2 分出并提交了 C4。在 `experiment` 上执行 `git rebase master` 后，`experiment` 的历史是什么？",
+       "options": [
+        "C0→C1→C2→C3→C4'",
+        "C0→C1→C2→C4→C3",
+        "C0→C1→C2→C4，另有合并提交 C5"
+       ],
+       "answer": 0,
+       "explain": "变基把 C4 引入的改动在 C3 之上重新应用，得到新提交 C4'。`master` 本身不动。"
+      },
+      {
+       "id": "q-golden",
+       "type": "choice",
+       "origin": "review",
+       "title": "变基的准则",
+       "prompt": "下面哪种情况**不应该**变基？",
+       "options": [
+        "提交只在本地，想在推送前整理成一条直线",
+        "提交已经推送到共用仓库，别人可能基于它开发",
+        "主题分支只有自己在用，从未推送过"
+       ],
+       "answer": 1,
+       "explain": "变基会丢弃旧提交、生成新提交；别人已经基于旧提交工作时，会造成重复提交和混乱。"
+      },
+      {
+       "id": "q-onto",
+       "type": "choice",
+       "origin": "review",
+       "title": "--onto 的含义",
+       "prompt": "`git rebase --onto master server client` 做了什么？",
+       "options": [
+        "把 `server` 和 `client` 依次合并进 `master`",
+        "把 `master` 变基到 `server`，再合并 `client`",
+        "把 `client` 相对 `server` 多出的提交放到 `master` 上"
+       ],
+       "answer": 2,
+       "explain": "取 `client` 从 `server` 分叉之后的补丁，在 `master` 上重放，`server` 的改动不会带过来。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "title": "第 4 章：服务器上的 Git（选学）",
+   "items": [
+    {
+     "id": "server-protocols",
+     "kind": "lecture",
+     "title": "协议",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "server-protocols",
+       "title": "协议"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bare",
+       "type": "choice",
+       "origin": "review",
+       "title": "裸仓库",
+       "prompt": "服务器上的远程仓库通常是「裸仓库」。它的特点是？",
+       "options": [
+        "没有工作目录，只保存 Git 数据",
+        "没有任何提交记录的新仓库",
+        "只能读取、不能接收任何推送的仓库"
+       ],
+       "answer": 0,
+       "explain": "裸仓库只有 `.git` 目录里的内容，专门用来接收推送和提供克隆。"
+      },
+      {
+       "id": "q-anon",
+       "type": "choice",
+       "origin": "review",
+       "title": "匿名访问",
+       "prompt": "下面哪种协议**不支持**匿名只读访问？",
+       "options": [
+        "Git 协议",
+        "SSH 协议",
+        "智能 HTTP 协议"
+       ],
+       "answer": 1,
+       "explain": "SSH 要求每个访问者先认证身份；Git 协议和智能 HTTP 都可以向匿名用户提供读取。"
+      }
+     ]
+    },
+    {
+     "id": "git-on-a-server",
+     "kind": "lecture",
+     "title": "在服务器上搭建 Git",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-on-a-server",
+       "title": "在服务器上搭建 Git"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-clone-bare",
+       "type": "text",
+       "origin": "review",
+       "title": "导出裸仓库",
+       "prompt": "补全命令，从现有仓库导出一个裸仓库：`git clone ____ my_project my_project.git`",
+       "answer": [
+        "--bare"
+       ],
+       "explain": "`--bare` 克隆出的目录不带工作目录，习惯上以 `.git` 结尾。"
+      },
+      {
+       "id": "q-shared",
+       "type": "choice",
+       "origin": "review",
+       "title": "组写权限",
+       "prompt": "多人通过各自账号向同一个服务器仓库推送，初始化时应加什么选项来设置组写权限？",
+       "options": [
+        "`git init --bare --global`",
+        "`git init --bare --shared`",
+        "`git init --bare --force`"
+       ],
+       "answer": 1,
+       "explain": "`--shared` 会让仓库目录具有组可写权限。"
+      }
+     ]
+    },
+    {
+     "id": "ssh-key",
+     "kind": "lecture",
+     "title": "生成 SSH 公钥",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ssh-key",
+       "title": "生成 SSH 公钥"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pub",
+       "type": "choice",
+       "origin": "review",
+       "title": "发哪一个",
+       "prompt": "用 `ssh-keygen` 生成密钥后，应该把哪个文件交给 Git 服务器或管理员？",
+       "options": [
+        "带 `.pub` 扩展名的公钥",
+        "不带扩展名的私钥",
+        "两个文件一起打包发送"
+       ],
+       "answer": 0,
+       "explain": "公钥可以公开；私钥只留在自己机器上，任何人拿到它都能冒充你。"
+      }
+     ]
+    },
+    {
+     "id": "setting-up-server",
+     "kind": "lecture",
+     "title": "配置服务器",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "setting-up-server",
+       "title": "配置服务器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-authkeys",
+       "type": "choice",
+       "origin": "review",
+       "title": "授权文件",
+       "prompt": "用系统账号 `git` 为多人提供 SSH 访问时，各人的公钥应追加到哪里？",
+       "options": [
+        "各开发者本机的 `.ssh/known_hosts`",
+        "服务器裸仓库目录里的 `config` 配置文件",
+        "`git` 用户的 `.ssh/authorized_keys`"
+       ],
+       "answer": 2,
+       "explain": "`authorized_keys` 列出允许登录该账号的公钥。"
+      },
+      {
+       "id": "q-shell",
+       "type": "choice",
+       "origin": "review",
+       "title": "限制登录",
+       "prompt": "想让 `git` 账号只能做拉取和推送、不能拿到普通终端，应把它的登录 shell 设为？",
+       "options": [
+        "`git-shell`",
+        "`git-daemon`",
+        "`git-gui`"
+       ],
+       "answer": 0,
+       "explain": "`git-shell` 是只允许 Git 相关操作的受限 shell。"
+      }
+     ]
+    },
+    {
+     "id": "git-daemon",
+     "kind": "lecture",
+     "title": "Git 守护进程",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-daemon",
+       "title": "Git 守护进程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-daemon",
+       "type": "choice",
+       "origin": "review",
+       "title": "适用场合",
+       "prompt": "用 Git 协议（`git daemon`）提供服务，最合适的场合是？",
+       "options": [
+        "需要身份验证的多人推送",
+        "在不可信网络上传输机密代码",
+        "公开项目的快速只读下载"
+       ],
+       "answer": 2,
+       "explain": "Git 协议没有认证和加密，适合公开的只读访问。"
+      }
+     ]
+    },
+    {
+     "id": "smart-http",
+     "kind": "lecture",
+     "title": "Smart HTTP",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "smart-http",
+       "title": "Smart HTTP"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-smart",
+       "type": "choice",
+       "origin": "review",
+       "title": "智能 HTTP",
+       "prompt": "智能 HTTP 相比「哑」HTTP 的主要进步是什么？",
+       "options": [
+        "不需要 Web 服务器就能单独运行",
+        "只提供静态文件，因此配置更简单",
+        "能与客户端协商数据，还能认证后推送"
+       ],
+       "answer": 2,
+       "explain": "哑协议只是把仓库文件当静态资源提供，只能读。"
+      }
+     ]
+    },
+    {
+     "id": "gitweb",
+     "kind": "lecture",
+     "title": "GitWeb",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "gitweb",
+       "title": "GitWeb"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gitweb",
+       "type": "choice",
+       "origin": "review",
+       "title": "GitWeb 是什么",
+       "prompt": "GitWeb 提供的是什么？",
+       "options": [
+        "带账号和合并请求的协作平台",
+        "在网页里编辑并提交代码的编辑器",
+        "在网页上浏览仓库的界面"
+       ],
+       "answer": 2,
+       "explain": "GitWeb 是一个简单的网页浏览器；带用户和合并请求管理的是 GitLab 一类平台。"
+      }
+     ]
+    },
+    {
+     "id": "gitlab",
+     "kind": "lecture",
+     "title": "GitLab",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "gitlab",
+       "title": "GitLab"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-mr",
+       "type": "choice",
+       "origin": "review",
+       "title": "合并请求",
+       "prompt": "在 GitLab 上没有某项目推送权限的人，通常怎样贡献代码？",
+       "options": [
+        "让管理员把自己的密码告诉他",
+        "分叉项目，推送后发起合并请求",
+        "直接向原项目强制推送一个分支"
+       ],
+       "answer": 1,
+       "explain": "分叉得到自己可写的副本，再通过合并请求让维护者审查合入。"
+      }
+     ]
+    },
+    {
+     "id": "hosted",
+     "kind": "lecture",
+     "title": "第三方托管的选择",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hosted",
+       "title": "第三方托管的选择"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-hosted",
+       "type": "choice",
+       "origin": "review",
+       "title": "托管的好处",
+       "prompt": "不想自己维护服务器，但要和同学共享仓库，合理的做法是？",
+       "options": [
+        "把 `.git` 目录用聊天软件传来传去",
+        "每人各自提交，学期末手工合并",
+        "把仓库放到第三方代码托管网站"
+       ],
+       "answer": 2,
+       "explain": "托管网站省去了搭建和维护服务器的工作。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "title": "第 5 章：分布式 Git",
+   "items": [
+    {
+     "id": "distributed-workflows",
+     "kind": "lecture",
+     "title": "分布式工作流程",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "distributed-workflows",
+       "title": "分布式工作流程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-central",
+       "type": "choice",
+       "origin": "review",
+       "title": "集中式工作流",
+       "prompt": "John 和 Jessica 都克隆了中心仓库并各自提交，John 先推送成功。Jessica 接着直接推送会怎样？",
+       "options": [
+        "成功，John 的提交被自动覆盖",
+        "被拒绝，需要先抓取并合并 John 的工作",
+        "成功，服务器替两人自动合并"
+       ],
+       "answer": 1,
+       "explain": "Git 只接受快进式的推送，服务器不会替你合并。"
+      },
+      {
+       "id": "q-manager",
+       "type": "choice",
+       "origin": "review",
+       "title": "集成管理者",
+       "prompt": "在集成管理者工作流中，贡献者把改动推送到哪里？",
+       "options": [
+        "维护者的主仓库",
+        "维护者电脑上的仓库",
+        "自己的公开仓库"
+       ],
+       "answer": 2,
+       "explain": "贡献者推送到自己的公开副本，维护者把它拉下来合并后再推送到主仓库。"
+      }
+     ]
+    },
+    {
+     "id": "contributing",
+     "kind": "lecture",
+     "title": "向一个项目贡献",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "contributing",
+       "title": "向一个项目贡献"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-commit-msg",
+       "type": "choice",
+       "origin": "review",
+       "title": "提交说明",
+       "prompt": "按书中建议，哪一种提交说明最合适？",
+       "options": [
+        "首行简短概括，空一行后再写详细说明",
+        "把所有改动细节挤在很长的一行里",
+        "每次都写 `update`，细节看差异即可"
+       ],
+       "answer": 0,
+       "explain": "首行控制在 50 个字符左右，正文与首行之间空一行，这样各种工具显示都正常。"
+      },
+      {
+       "id": "q-check",
+       "type": "text",
+       "origin": "review",
+       "title": "空白错误",
+       "prompt": "提交前检查改动里有没有多余空白的命令是 `git diff ____`。",
+       "answer": [
+        "--check"
+       ],
+       "explain": "`git diff --check` 会列出可能的空白错误，避免无意义的差异。"
+      },
+      {
+       "id": "q-logical",
+       "type": "choice",
+       "origin": "review",
+       "title": "拆分提交",
+       "prompt": "周末修了两个无关的 bug，改在不同文件里，推荐怎么提交？",
+       "options": [
+        "合成一次提交，说明里写「周末工作」",
+        "每个问题单独暂存、单独提交",
+        "全部做完一周后再统一提交"
+       ],
+       "answer": 1,
+       "explain": "每个提交是一个逻辑上独立的改动，日后审查或撤销都更容易。"
+      },
+      {
+       "id": "q-range",
+       "type": "choice",
+       "origin": "review",
+       "title": "两点语法",
+       "prompt": "`git log --no-merges issue54..origin/master` 列出的是哪些提交？",
+       "options": [
+        "在 `issue54` 上、但不在 `origin/master` 上的",
+        "两个分支共同拥有的",
+        "在 `origin/master` 上、但不在 `issue54` 上的"
+       ],
+       "answer": 2,
+       "explain": "`A..B` 表示能从 B 到达但不能从 A 到达的提交。"
+      },
+      {
+       "id": "q-squash",
+       "type": "choice",
+       "origin": "review",
+       "title": "压缩合并",
+       "prompt": "维护者执行 `git merge --squash featureB` 后，还需做什么、结果如何？",
+       "options": [
+        "再提交一次，得到只有一个父提交的提交",
+        "无需操作，已生成带两个父的合并提交",
+        "执行变基，`featureB` 会被自动删除"
+       ],
+       "answer": 0,
+       "explain": "`--squash` 把改动放进工作目录和暂存区，但不生成合并提交。"
+      }
+     ]
+    },
+    {
+     "id": "maintaining",
+     "kind": "lecture",
+     "title": "维护项目",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "maintaining",
+       "title": "维护项目"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-topic-try",
+       "type": "choice",
+       "origin": "review",
+       "title": "先放主题分支",
+       "prompt": "收到一批别人贡献的改动时，书中建议先怎么做？",
+       "options": [
+        "直接应用到 `master` 上，有问题再说",
+        "先打一个发布标签，再应用到标签上",
+        "建一个主题分支应用它们，测试后再合并"
+       ],
+       "answer": 2,
+       "explain": "主题分支把尚未确认的工作隔离开，不满意可以直接丢弃。"
+      },
+      {
+       "id": "q-apply-am",
+       "type": "choice",
+       "origin": "review",
+       "title": "apply 与 am",
+       "prompt": "对 `git format-patch` 生成的补丁，用 `git am` 而不是 `git apply` 的好处是？",
+       "options": [
+        "保留作者和提交说明并直接生成提交",
+        "可以在不是 Git 仓库的目录里运行",
+        "遇到冲突时会自动采用补丁的版本"
+       ],
+       "answer": 0,
+       "explain": "`git apply` 只改工作目录，提交需要自己做，作者信息也会丢失。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch6",
+   "title": "第 6 章：GitHub",
+   "items": [
+    {
+     "id": "github-account",
+     "kind": "lecture",
+     "title": "账户的创建和配置",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "github-account",
+       "title": "账户的创建和配置"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-auth",
+       "type": "choice",
+       "origin": "review",
+       "title": "HTTPS 推送",
+       "prompt": "现在用 HTTPS 地址向 GitHub 推送，提示输入密码时应当填什么？",
+       "options": [
+        "GitHub 账号的登录密码",
+        "个人访问令牌",
+        "SSH 公钥的全文"
+       ],
+       "answer": 1,
+       "explain": "GitHub 从 2021 年起不再接受账号密码做 Git 操作；用令牌，或改用 SSH 地址配合密钥。"
+      },
+      {
+       "id": "q-ssh",
+       "type": "choice",
+       "origin": "review",
+       "title": "SSH 设置",
+       "prompt": "要用 SSH 方式访问 GitHub，需要在账户设置里添加什么？",
+       "options": [
+        "本机生成的私钥",
+        "仓库的克隆地址",
+        "本机生成的公钥"
+       ],
+       "answer": 2,
+       "explain": "服务器用公钥验证你持有对应的私钥，私钥不外传。"
+      }
+     ]
+    },
+    {
+     "id": "github-contributing",
+     "kind": "lecture",
+     "title": "对项目做出贡献",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "github-contributing",
+       "title": "对项目做出贡献"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-fork",
+       "type": "choice",
+       "origin": "review",
+       "title": "分叉",
+       "prompt": "你没有某个 GitHub 项目的推送权限，想提交改进。第一步通常是？",
+       "options": [
+        "分叉（Fork）该项目到自己账户下",
+        "直接 `git push` 到原项目的新分支",
+        "给维护者发邮件索要账号"
+       ],
+       "answer": 0,
+       "explain": "分叉得到一个自己有写权限的副本，改完推上去再发起拉取请求。"
+      },
+      {
+       "id": "q-pr-update",
+       "type": "choice",
+       "origin": "review",
+       "title": "更新拉取请求",
+       "prompt": "拉取请求提交后，评审要求再改一处。应该怎么做？",
+       "options": [
+        "关掉原请求，重新分叉一次项目",
+        "在同一分支上提交并推送，请求会自动更新",
+        "在评论区粘贴改好的整个文件"
+       ],
+       "answer": 1,
+       "explain": "拉取请求跟踪的是分支，分支上的新提交会自动出现在其中。"
+      },
+      {
+       "id": "q-behind",
+       "type": "choice",
+       "origin": "review",
+       "title": "跟上上游",
+       "prompt": "拉取请求提示与目标分支冲突。合理的处理办法是？",
+       "options": [
+        "删除自己的分支，让维护者照描述重新写",
+        "把自己的主题分支改名为 `master` 后强推",
+        "把上游主分支合并进自己的主题分支，解决冲突后推送"
+       ],
+       "answer": 2,
+       "explain": "添加上游远程、抓取、合并、解决冲突，再推回同一分支。"
+      }
+     ]
+    },
+    {
+     "id": "github-maintaining",
+     "kind": "lecture",
+     "title": "维护项目",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "github-maintaining",
+       "title": "维护项目"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pr-ref",
+       "type": "choice",
+       "origin": "review",
+       "title": "本地测试请求",
+       "prompt": "维护者想在本地获取编号 7 的拉取请求，但不添加对方仓库。可以抓取哪个引用？",
+       "options": [
+        "`refs/pull/7/head`",
+        "`refs/heads/pull/7`",
+        "`refs/tags/pull-7`"
+       ],
+       "answer": 0,
+       "explain": "GitHub 为每个拉取请求提供 `refs/pull/<编号>/head` 引用。"
+      },
+      {
+       "id": "q-contrib",
+       "type": "choice",
+       "origin": "review",
+       "title": "贡献指南",
+       "prompt": "仓库里放哪个文件，别人发起拉取请求时会看到链接提示？",
+       "options": [
+        "`.gitignore`",
+        "`CONTRIBUTING`",
+        "`.gitattributes`"
+       ],
+       "answer": 1,
+       "explain": "`CONTRIBUTING` 用来说明提交贡献的要求。"
+      }
+     ]
+    },
+    {
+     "id": "github-organization",
+     "kind": "lecture",
+     "title": "管理组织",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "github-organization",
+       "title": "管理组织"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-team",
+       "type": "choice",
+       "origin": "review",
+       "title": "团队权限",
+       "prompt": "在 GitHub 组织里给一批人统一授予某些仓库的权限，应使用？",
+       "options": [
+        "标签（Tag）",
+        "分叉（Fork）",
+        "团队（Team）"
+       ],
+       "answer": 2,
+       "explain": "组织下的团队关联成员和仓库，并设置读、写、管理权限。"
+      }
+     ]
+    },
+    {
+     "id": "github-scripting",
+     "kind": "lecture",
+     "title": "脚本 GitHub",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "github-scripting",
+       "title": "脚本 GitHub"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-webhook",
+       "type": "choice",
+       "origin": "review",
+       "title": "Webhook",
+       "prompt": "GitHub Webhook 的作用是什么？",
+       "options": [
+        "发生事件时向指定网址发送 HTTP 请求",
+        "在每个人本地提交前运行检查脚本",
+        "定时把整个仓库打包发到邮箱"
+       ],
+       "answer": 0,
+       "explain": "Webhook 是服务器端事件通知；本地提交前的检查是 Git 钩子 `pre-commit`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch7",
+   "title": "第 7 章：Git 工具",
+   "items": [
+    {
+     "id": "revision-selection",
+     "kind": "lecture",
+     "title": "选择修订版本",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "revision-selection",
+       "title": "选择修订版本"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-caret-tilde",
+       "type": "choice",
+       "origin": "review",
+       "title": "祖先引用",
+       "prompt": "提交 M 是一次合并提交，第一父提交是 A，第二父提交是 B；A 的父提交是 C。`M~2` 和 `M^2` 分别是哪个提交？",
+       "options": [
+        "`M~2` 是 B，`M^2` 是 C",
+        "`M~2` 和 `M^2` 都是 C",
+        "`M~2` 是 C，`M^2` 是 B"
+       ],
+       "answer": 2,
+       "explain": "`~n` 沿第一父提交向上走 n 步；`^2` 取合并提交的第二个父提交。"
+      },
+      {
+       "id": "q-dots",
+       "type": "choice",
+       "origin": "review",
+       "title": "双点与三点",
+       "prompt": "`master` 上有独有提交 E、F，`experiment` 上有独有提交 C、D。`git log master...experiment` 显示哪些？",
+       "options": [
+        "C、D、E、F",
+        "只有 C、D",
+        "只有 E、F",
+        "两者的共同祖先"
+       ],
+       "answer": 0,
+       "explain": "三点语法取只能被两个引用之一到达的提交；两点 `master..experiment` 才是只有 C、D。"
+      },
+      {
+       "id": "q-reflog",
+       "type": "choice",
+       "origin": "review",
+       "title": "引用日志",
+       "prompt": "刚克隆的仓库里能用 `HEAD@{2.months.ago}` 看到原作者两个月前本地的操作吗？",
+       "options": [
+        "能，引用日志会随克隆一起复制",
+        "不能，引用日志只记录本机发生过的移动",
+        "能，但只限 `master` 分支上的记录"
+       ],
+       "answer": 1,
+       "explain": "引用日志是本地的，记录的是你这个仓库里 `HEAD` 和分支的历史位置。"
+      }
+     ]
+    },
+    {
+     "id": "interactive-staging",
+     "kind": "lecture",
+     "title": "交互式暂存",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "interactive-staging",
+       "title": "交互式暂存"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-patch",
+       "type": "choice",
+       "origin": "review",
+       "title": "部分暂存",
+       "prompt": "一个文件里改了两处无关内容，只想把其中一处放进这次提交，用什么？",
+       "options": [
+        "`git add -A`",
+        "`git add -p`",
+        "`git commit -a`"
+       ],
+       "answer": 1,
+       "explain": "`-p`（`--patch`）逐块询问是否暂存。"
+      },
+      {
+       "id": "q-interactive",
+       "type": "text",
+       "origin": "review",
+       "title": "交互模式",
+       "prompt": "写出进入交互式暂存菜单的 `git add` 命令。",
+       "answer": [
+        "git add -i",
+        "git add --interactive"
+       ],
+       "explain": "交互模式可以查看状态、挑选文件、按块暂存。"
+      }
+     ]
+    },
+    {
+     "id": "stashing-cleaning",
+     "kind": "lecture",
+     "title": "贮藏与清理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "stashing-cleaning",
+       "title": "贮藏与清理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stash",
+       "type": "choice",
+       "origin": "review",
+       "title": "临时收起",
+       "prompt": "功能写到一半，要切到另一个分支修急事，又不想做半成品提交。用什么？",
+       "options": [
+        "`git clean`",
+        "`git stash`",
+        "`git reset --hard`"
+       ],
+       "answer": 1,
+       "explain": "贮藏保存未提交的修改，之后用 `git stash pop` 或 `apply` 取回。另两个命令会丢弃东西。"
+      },
+      {
+       "id": "q-pop",
+       "type": "choice",
+       "origin": "review",
+       "title": "apply 与 pop",
+       "prompt": "`git stash apply` 和 `git stash pop` 的区别是？",
+       "options": [
+        "`apply` 只能用于当前分支产生的贮藏",
+        "`pop` 会把贮藏内容直接提交到分支",
+        "`pop` 应用成功后会从贮藏栈中删掉该项"
+       ],
+       "answer": 2,
+       "explain": "`apply` 保留贮藏项；`pop` 应用后丢弃。"
+      },
+      {
+       "id": "q-clean",
+       "type": "choice",
+       "origin": "review",
+       "title": "清理前预演",
+       "prompt": "运行 `git clean` 删除未跟踪文件前，想先看看会删掉什么，用哪个选项？",
+       "options": [
+        "`git clean -n -d`",
+        "`git clean -f -d`",
+        "`git clean -x -f`"
+       ],
+       "answer": 0,
+       "explain": "`-n` 是演习，只列出不删除。被 `git clean` 删掉的未跟踪文件无法靠 Git 找回。"
+      }
+     ]
+    },
+    {
+     "id": "signing",
+     "kind": "lecture",
+     "title": "签署工作",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "signing",
+       "title": "签署工作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-sign",
+       "type": "choice",
+       "origin": "review",
+       "title": "签名标签",
+       "prompt": "给标签做 GPG 签名，用哪个选项？",
+       "options": [
+        "`git tag -a`",
+        "`git tag -s`",
+        "`git tag -d`"
+       ],
+       "answer": 1,
+       "explain": "`-s` 创建签名标签，`git tag -v` 验证；`-a` 只是附注标签，不签名。"
+      }
+     ]
+    },
+    {
+     "id": "searching",
+     "kind": "lecture",
+     "title": "搜索",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "searching",
+       "title": "搜索"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-grep",
+       "type": "choice",
+       "origin": "review",
+       "title": "搜索代码",
+       "prompt": "想在工作目录的跟踪文件里查找字符串并显示行号，用哪条？",
+       "options": [
+        "`git log --grep=strtol`",
+        "`git grep -n strtol`",
+        "`git diff -S strtol`"
+       ],
+       "answer": 1,
+       "explain": "`git grep -n` 搜文件内容；`git log --grep` 搜的是提交说明。"
+      },
+      {
+       "id": "q-logl",
+       "type": "choice",
+       "origin": "review",
+       "title": "函数的演变",
+       "prompt": "想看文件 `zlib.c` 中函数 `git_deflate_bound` 每一次改动的历史，用什么？",
+       "options": [
+        "`git log -S zlib.c git_deflate_bound`",
+        "`git blame git_deflate_bound zlib.c`",
+        "`git log -L :git_deflate_bound:zlib.c`"
+       ],
+       "answer": 2,
+       "explain": "`-L :函数名:文件` 按行历史追踪一个函数。"
+      }
+     ]
+    },
+    {
+     "id": "rewriting-history",
+     "kind": "lecture",
+     "title": "重写历史",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rewriting-history",
+       "title": "重写历史"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-todo-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "交互变基顺序",
+       "prompt": "历史是 A→B→C→D（D 最新）。运行 `git rebase -i HEAD~3`，待办列表从上到下是？",
+       "options": [
+        "B、C、D",
+        "D、C、B",
+        "A、B、C",
+        "C、D"
+       ],
+       "answer": 0,
+       "explain": "交互式变基按执行顺序排列，最旧的在最上面，和 `git log` 相反。"
+      },
+      {
+       "id": "q-squash-result",
+       "type": "choice",
+       "origin": "review",
+       "title": "压缩提交",
+       "prompt": "接上题，把列表中 C 和 D 前面的 `pick` 改成 `squash`，保存后历史是什么？",
+       "options": [
+        "A、B 之后什么也没有，C、D 被丢弃",
+        "A、B、C 三个提交，D 并入了 C",
+        "A 之后只有一个合并了 B、C、D 内容的提交"
+       ],
+       "answer": 2,
+       "explain": "`squash` 把该提交并入它上面一行的提交，C 并入 B，D 再并入，结果是一个提交。"
+      },
+      {
+       "id": "q-pushed",
+       "type": "choice",
+       "origin": "review",
+       "title": "改写的前提",
+       "prompt": "想修改第 3 个之前的提交说明。开始前最需要确认什么？",
+       "options": [
+        "这些提交还没有推送给别人使用",
+        "工作目录里有尚未暂存的修改",
+        "当前分支的名字是 `master`"
+       ],
+       "answer": 0,
+       "explain": "改写会改变这些提交及其后所有提交的 SHA-1。"
+      },
+      {
+       "id": "q-abort",
+       "type": "text",
+       "origin": "review",
+       "title": "中途放弃",
+       "prompt": "交互式变基做到一半想全部取消，回到开始之前，写出命令。",
+       "answer": [
+        "git rebase --abort"
+       ],
+       "explain": "`--abort` 恢复到变基前；`--continue` 是解决问题后继续。"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "kind": "lecture",
+     "title": "重置揭密",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "reset",
+       "title": "重置揭密"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-soft",
+       "type": "choice",
+       "origin": "review",
+       "title": "--soft 之后",
+       "prompt": "分支上最新两次提交是 v2、v3，工作目录干净。执行 `git reset --soft HEAD~` 后，状态是什么？",
+       "options": [
+        "分支指向 v2，改动在工作目录但未暂存",
+        "分支指向 v2，v3 的改动彻底消失",
+        "分支仍指向 v3，只有暂存区被清空",
+        "分支指向 v2，v3 的改动在暂存区"
+       ],
+       "answer": 3,
+       "explain": "`--soft` 只移动分支指针，暂存区和工作目录不动。"
+      },
+      {
+       "id": "q-mixed",
+       "type": "choice",
+       "origin": "review",
+       "title": "默认模式",
+       "prompt": "同样的初始状态，执行不带选项的 `git reset HEAD~`，结果是什么？",
+       "options": [
+        "暂存区和工作目录都回到 v2",
+        "只有工作目录回到 v2，暂存区仍是 v3",
+        "暂存区回到 v2，工作目录仍是 v3 内容"
+       ],
+       "answer": 2,
+       "explain": "默认是 `--mixed`：移动分支并用它更新暂存区，不碰工作目录。"
+      },
+      {
+       "id": "q-hard",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪种会丢东西",
+       "prompt": "下面哪条命令会覆盖工作目录，使未提交的修改无法找回？",
+       "options": [
+        "`git reset --hard HEAD`",
+        "`git reset --soft HEAD~`",
+        "`git reset HEAD a.txt`"
+       ],
+       "answer": 0,
+       "explain": "只有 `--hard` 会改写工作目录。"
+      },
+      {
+       "id": "q-reset-checkout",
+       "type": "choice",
+       "origin": "review",
+       "title": "reset 与 checkout",
+       "prompt": "当前在 `develop`，执行 `git reset master` 与 `git checkout master` 的区别是？",
+       "options": [
+        "前者移动 `master`，后者移动 `develop`",
+        "前者移动 `develop` 指向 master 的提交，后者只移动 `HEAD`",
+        "两者都只移动 `HEAD`，让它指向 `master` 这个分支"
+       ],
+       "answer": 1,
+       "explain": "`reset` 移动 `HEAD` 所指的分支；`checkout` 移动 `HEAD` 本身。"
+      }
+     ]
+    },
+    {
+     "id": "advanced-merging",
+     "kind": "lecture",
+     "title": "高级合并",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "advanced-merging",
+       "title": "高级合并"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-abort",
+       "type": "choice",
+       "origin": "review",
+       "title": "撤销合并",
+       "prompt": "合并出现冲突，暂时不想处理，想回到合并前的状态，用哪条？",
+       "options": [
+        "`git commit -a`",
+        "`git branch -d`",
+        "`git merge --abort`"
+       ],
+       "answer": 2,
+       "explain": "`git merge --abort` 尝试恢复到合并之前；开始合并前保持工作目录干净最稳妥。"
+      },
+      {
+       "id": "q-space",
+       "type": "choice",
+       "origin": "review",
+       "title": "忽略空白",
+       "prompt": "冲突全是因为对方改了换行或缩进。合并时可以加什么？",
+       "options": [
+        "`-Xignore-space-change`",
+        "`--no-ff --no-commit`",
+        "`--squash`"
+       ],
+       "answer": 0,
+       "explain": "该合并策略选项在比较时忽略空白量的变化。"
+      },
+      {
+       "id": "q-revert-merge",
+       "type": "choice",
+       "origin": "review",
+       "title": "撤销已推送的合并",
+       "prompt": "一个错误的合并提交已经推送出去。不改写历史地撤销它，用什么？",
+       "options": [
+        "`git reset --hard HEAD~`",
+        "`git revert -m 1 HEAD`",
+        "`git rebase -i HEAD~1`"
+       ],
+       "answer": 1,
+       "explain": "`revert` 生成一个抵消改动的新提交；`-m 1` 指定保留第一父提交一侧。另两种会改写历史。"
+      }
+     ]
+    },
+    {
+     "id": "rerere",
+     "kind": "lecture",
+     "title": "Rerere",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "rerere",
+       "title": "Rerere"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rerere",
+       "type": "choice",
+       "origin": "review",
+       "title": "rerere 做什么",
+       "prompt": "启用 `rerere` 后，Git 能帮你做什么？",
+       "options": [
+        "记住冲突的解决方式，下次自动套用",
+        "合并前自动运行项目的测试",
+        "把重复的提交自动压缩成一个"
+       ],
+       "answer": 0,
+       "explain": "rerere 即 reuse recorded resolution。"
+      }
+     ]
+    },
+    {
+     "id": "debugging",
+     "kind": "lecture",
+     "title": "使用 Git 调试",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "debugging",
+       "title": "使用 Git 调试"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-blame",
+       "type": "choice",
+       "origin": "review",
+       "title": "逐行追查",
+       "prompt": "想知道 `main.c` 第 12 到 22 行分别是哪次提交最后修改的，用哪条？",
+       "options": [
+        "`git log -p -12 main.c`",
+        "`git bisect 12 22 main.c`",
+        "`git blame -L 12,22 main.c`"
+       ],
+       "answer": 2,
+       "explain": "`git blame` 给每一行标注提交和作者。"
+      },
+      {
+       "id": "q-bisect",
+       "type": "choice",
+       "origin": "review",
+       "title": "二分查找",
+       "prompt": "某个版本之后程序坏了，中间有 100 次提交。用 `git bisect` 大约需要测试几次能定位？",
+       "options": [
+        "约 50 次",
+        "约 7 次",
+        "约 100 次",
+        "约 2 次"
+       ],
+       "answer": 1,
+       "explain": "二分查找每次排除一半，2 的 7 次方是 128。"
+      }
+     ]
+    },
+    {
+     "id": "submodules",
+     "kind": "lecture",
+     "title": "子模块",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "submodules",
+       "title": "子模块"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-clone-sub",
+       "type": "choice",
+       "origin": "review",
+       "title": "子模块是空的",
+       "prompt": "克隆带子模块的项目后，子模块目录是空的。应该运行什么？",
+       "options": [
+        "`git pull --all --recurse-submodules=no`",
+        "`git submodule update --init --recursive`",
+        "`git checkout -- .`"
+       ],
+       "answer": 1,
+       "explain": "普通克隆只记录子模块位置；也可以克隆时直接加 `--recurse-submodules`。"
+      },
+      {
+       "id": "q-sub-record",
+       "type": "choice",
+       "origin": "review",
+       "title": "记录了什么",
+       "prompt": "主项目对子模块记录的是什么？",
+       "options": [
+        "子模块最新分支的名字",
+        "子模块全部文件的副本",
+        "子模块仓库里某个确定的提交"
+       ],
+       "answer": 2,
+       "explain": "所以子模块更新后，主项目要提交一次新的指向。"
+      }
+     ]
+    },
+    {
+     "id": "bundling",
+     "kind": "lecture",
+     "title": "打包",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bundling",
+       "title": "打包"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bundle",
+       "type": "choice",
+       "origin": "review",
+       "title": "没有网络",
+       "prompt": "两台机器之间没有网络，要用 U 盘传递提交历史，用什么？",
+       "options": [
+        "`git archive`",
+        "`git bundle create`",
+        "`git stash push`"
+       ],
+       "answer": 1,
+       "explain": "打包文件可以像仓库一样被克隆或抓取；`git archive` 只导出文件快照。"
+      }
+     ]
+    },
+    {
+     "id": "replace",
+     "kind": "lecture",
+     "title": "替换",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "replace",
+       "title": "替换"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-replace",
+       "type": "choice",
+       "origin": "review",
+       "title": "replace 的作用",
+       "prompt": "`git replace` 做的是什么？",
+       "options": [
+        "直接改写原提交对象的内容",
+        "把一个分支里的提交整体换成另一个分支的",
+        "让 Git 读某对象时改读另一个对象"
+       ],
+       "answer": 2,
+       "explain": "原对象不变，SHA-1 也不变，只是查看时用替换对象。"
+      }
+     ]
+    },
+    {
+     "id": "credentials",
+     "kind": "lecture",
+     "title": "凭证存储",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "credentials",
+       "title": "凭证存储"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cache",
+       "type": "choice",
+       "origin": "review",
+       "title": "记住密码",
+       "prompt": "HTTPS 推送时不想每次输入凭证，但也不想存到磁盘上，用哪个助手？",
+       "options": [
+        "`credential.helper store`",
+        "`credential.helper cache`",
+        "`credential.helper none`"
+       ],
+       "answer": 1,
+       "explain": "`cache` 只在内存中保存一段时间；`store` 以明文写入磁盘文件。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch8",
+   "title": "第 8 章：自定义 Git（选学）",
+   "items": [
+    {
+     "id": "git-config",
+     "kind": "lecture",
+     "title": "配置 Git",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-config",
+       "title": "配置 Git"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-autocrlf",
+       "type": "choice",
+       "origin": "review",
+       "title": "换行符",
+       "prompt": "在 Windows 上开发、仓库里统一用 LF，`core.autocrlf` 通常设为？",
+       "options": [
+        "`true`",
+        "`input`",
+        "`false`"
+       ],
+       "answer": 0,
+       "explain": "`true` 在检出时转成 CRLF、提交时转回 LF；`input` 只在提交时转换，适合 Linux 和 macOS。"
+      },
+      {
+       "id": "q-excludes",
+       "type": "choice",
+       "origin": "review",
+       "title": "全局忽略",
+       "prompt": "想让所有仓库都忽略编辑器临时文件，用哪个配置项？",
+       "options": [
+        "`core.editor`",
+        "`core.excludesfile`",
+        "`commit.template`"
+       ],
+       "answer": 1,
+       "explain": "`core.excludesfile` 指向一个全局生效的忽略规则文件。"
+      }
+     ]
+    },
+    {
+     "id": "git-attributes",
+     "kind": "lecture",
+     "title": "Git 属性",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-attributes",
+       "title": "Git 属性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-attr",
+       "type": "choice",
+       "origin": "review",
+       "title": "按路径设置",
+       "prompt": "想让 Git 把某类文件当二进制处理、不做换行转换，应写在哪个文件？",
+       "options": [
+        "`.gitignore`",
+        "`.gitmodules`",
+        "`.gitattributes`"
+       ],
+       "answer": 2,
+       "explain": "`.gitattributes` 按路径指定属性；`.gitignore` 只决定哪些文件不跟踪。"
+      }
+     ]
+    },
+    {
+     "id": "git-hooks",
+     "kind": "lecture",
+     "title": "Git 钩子",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "git-hooks",
+       "title": "Git 钩子"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-precommit",
+       "type": "choice",
+       "origin": "review",
+       "title": "提交前检查",
+       "prompt": "想在每次提交前自动运行代码检查，不通过就中止提交，用哪个钩子？",
+       "options": [
+        "`pre-commit`",
+        "`post-commit`",
+        "`pre-receive`"
+       ],
+       "answer": 0,
+       "explain": "`pre-commit` 以非零值退出会中止提交；`post-commit` 在提交完成后才运行。"
+      },
+      {
+       "id": "q-clone-hooks",
+       "type": "choice",
+       "origin": "review",
+       "title": "钩子会被克隆吗",
+       "prompt": "同学克隆你的仓库后，你本地 `.git/hooks` 里的脚本会自动在他那边生效吗？",
+       "options": [
+        "会，钩子和提交一起传输",
+        "不会，客户端钩子不随克隆复制",
+        "只有 `pre-push` 会生效"
+       ],
+       "answer": 1,
+       "explain": "要强制执行的规则应放在服务器端钩子上。"
+      }
+     ]
+    },
+    {
+     "id": "policy-example",
+     "kind": "lecture",
+     "title": "使用强制策略的一个例子",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "policy-example",
+       "title": "使用强制策略的一个例子"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-enforce",
+       "type": "choice",
+       "origin": "review",
+       "title": "在哪里强制",
+       "prompt": "要保证不符合格式的提交说明无法进入共享仓库，检查应放在哪里？",
+       "options": [
+        "每个人本地的 `commit-msg` 钩子",
+        "每个人克隆下来的仓库的 `pre-commit` 钩子",
+        "服务器端的 `update` 或 `pre-receive` 钩子"
+       ],
+       "answer": 2,
+       "explain": "本地钩子可以被跳过或根本没装，只有服务器端能强制。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "第 10 章：Git 内部原理",
+   "items": [
+    {
+     "id": "plumbing-porcelain",
+     "kind": "lecture",
+     "title": "底层命令与上层命令",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "plumbing-porcelain",
+       "title": "底层命令与上层命令"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gitdir",
+       "type": "choice",
+       "origin": "review",
+       "title": ".git 里有什么",
+       "prompt": "下面哪一项是 `.git` 目录中保存实际数据内容的地方？",
+       "options": [
+        "`HEAD` 文件",
+        "`objects` 目录",
+        "`hooks` 目录"
+       ],
+       "answer": 1,
+       "explain": "`objects` 是对象数据库；`HEAD` 指出当前分支；`hooks` 放钩子脚本。"
+      },
+      {
+       "id": "q-porcelain",
+       "type": "text",
+       "origin": "review",
+       "title": "两类命令",
+       "prompt": "`hash-object`、`cat-file` 这类为脚本和内部使用设计的命令，叫作底层命令还是上层命令？填四个字。",
+       "answer": [
+        "底层命令"
+       ],
+       "explain": "底层命令（plumbing）做基础工作；`add`、`commit` 等是上层命令（porcelain）。"
+      }
+     ]
+    },
+    {
+     "id": "git-objects",
+     "kind": "lecture",
+     "title": "Git 对象",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "git-objects",
+       "title": "Git 对象"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-types",
+       "type": "choice",
+       "origin": "review",
+       "title": "对象类型",
+       "prompt": "保存「目录里有哪些文件、各叫什么名字」的是哪种对象？",
+       "options": [
+        "数据对象（blob）",
+        "提交对象",
+        "树对象"
+       ],
+       "answer": 2,
+       "explain": "blob 只存文件内容，不存文件名；树对象记录名字、模式和指向的对象。"
+      },
+      {
+       "id": "q-same",
+       "type": "choice",
+       "origin": "review",
+       "title": "相同内容",
+       "prompt": "两个文件名不同、内容完全相同的文件，暂存后对象库里新增几个 blob？",
+       "options": [
+        "1 个",
+        "2 个",
+        "0 个"
+       ],
+       "answer": 0,
+       "explain": "blob 的 SHA-1 只由内容（加类型和长度的头部）决定，相同内容只存一份。"
+      },
+      {
+       "id": "q-blob-sha",
+       "type": "code",
+       "origin": "review",
+       "title": "计算 blob 哈希",
+       "lang": "python",
+       "prompt": "Git 数据对象的 SHA-1 是对「`blob` + 空格 + 内容字节数 + 一个空字节 + 内容」计算的。\n\n从标准输入读入全部内容（按字节读，含换行符），输出它作为 blob 对象的 40 位十六进制 SHA-1。\n\n样例输入（`what is up, doc?`，末尾**没有**换行）的输出：`bd9dbf5aae1a3862dd1526723246b20206e5fc37`",
+       "starter": "import hashlib\nimport sys\n\ndata = sys.stdin.buffer.read()\n\n# TODO: 拼上头部再计算\nprint(hashlib.sha1(data).hexdigest())\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "what is up, doc?",
+         "stdout": "bd9dbf5aae1a3862dd1526723246b20206e5fc37\n"
+        },
+        {
+         "name": "带换行",
+         "stdin": "test content\n",
+         "stdout": "d670460b4b4aece5915caf5c68d12f560a9fe3e4\n"
+        },
+        {
+         "name": "空内容",
+         "stdin": "",
+         "stdout": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\n"
+        },
+        {
+         "name": "中文按字节数",
+         "stdin": "版本\n",
+         "stdout": "36589698539b535879cb2bca1a2b22268616e9cd\n"
+        }
+       ],
+       "hint": "头部是 `b\"blob %d\\0\" % len(data)`，长度是字节数而不是字符数。",
+       "explain": "Git 在内容前拼接类型、长度和空字节后再做 SHA-1，所以它和直接对文件做 `sha1sum` 的结果不同。"
+      }
+     ]
+    },
+    {
+     "id": "git-references",
+     "kind": "lecture",
+     "title": "Git 引用",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "git-references",
+       "title": "Git 引用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-headfile",
+       "type": "choice",
+       "origin": "review",
+       "title": "HEAD 文件",
+       "prompt": "在 `master` 分支上查看 `.git/HEAD`，内容是什么样的？",
+       "options": [
+        "最新提交的 40 位 SHA-1",
+        "`refs/remotes/origin/HEAD`",
+        "`ref: refs/heads/master`"
+       ],
+       "answer": 2,
+       "explain": "`HEAD` 通常是指向分支引用的符号引用；分离头指针时才直接存 SHA-1。"
+      },
+      {
+       "id": "q-branchfile",
+       "type": "choice",
+       "origin": "review",
+       "title": "分支文件",
+       "prompt": "`.git/refs/heads/test` 这个引用里保存的是什么？",
+       "options": [
+        "一个提交对象的 SHA-1",
+        "该分支全部提交的列表",
+        "分支创建时的工作目录快照"
+       ],
+       "answer": 0,
+       "explain": "一个分支就是指向某个提交的引用。"
+      }
+     ]
+    },
+    {
+     "id": "packfiles",
+     "kind": "lecture",
+     "title": "包文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "packfiles",
+       "title": "包文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pack",
+       "type": "choice",
+       "origin": "review",
+       "title": "包文件",
+       "prompt": "大文件只改了几行，松散对象会存两份完整内容。运行 `git gc` 打包后会怎样？",
+       "options": [
+        "一份完整保存，另一份存成差异",
+        "两份合并，旧版本不再能取回",
+        "两份各自压缩，体积基本不变"
+       ],
+       "answer": 0,
+       "explain": "包文件对相似对象做增量压缩，通常保留较新版本的完整内容。"
+      }
+     ]
+    },
+    {
+     "id": "refspec",
+     "kind": "lecture",
+     "title": "引用规范",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "refspec",
+       "title": "引用规范"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-refspec",
+       "type": "choice",
+       "origin": "review",
+       "title": "引用规范",
+       "prompt": "`+refs/heads/*:refs/remotes/origin/*` 中开头的 `+` 表示什么？",
+       "options": [
+        "抓取后自动合并到当前分支",
+        "同时删除远程已不存在的分支",
+        "即使不能快进也更新引用"
+       ],
+       "answer": 2,
+       "explain": "格式是 `+<源>:<目标>`，`+` 允许非快进更新。"
+      }
+     ]
+    },
+    {
+     "id": "transfer-protocols",
+     "kind": "lecture",
+     "title": "传输协议",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "transfer-protocols",
+       "title": "传输协议"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-smartdumb",
+       "type": "choice",
+       "origin": "review",
+       "title": "智能协议",
+       "prompt": "智能传输协议相比哑协议多了什么？",
+       "options": [
+        "客户端直接读取服务器上的静态文件",
+        "传输时不再使用包文件",
+        "服务器端有进程与客户端协商要传哪些对象"
+       ],
+       "answer": 2,
+       "explain": "智能协议两端各有进程交换信息，只发送对方缺少的数据。"
+      }
+     ]
+    },
+    {
+     "id": "maintenance-recovery",
+     "kind": "lecture",
+     "title": "维护与数据恢复",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "maintenance-recovery",
+       "title": "维护与数据恢复"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-recover",
+       "type": "choice",
+       "origin": "review",
+       "title": "找回提交",
+       "prompt": "误执行 `git reset --hard HEAD~2` 丢了两个提交，最直接的找回办法是？",
+       "options": [
+        "重新克隆远程仓库覆盖本地目录",
+        "用 `git reflog` 找到原提交，在上面建分支",
+        "运行 `git gc` 让 Git 自动修复"
+       ],
+       "answer": 1,
+       "explain": "提交过的对象通常还在，引用日志记着原来的位置。`git gc` 反而可能清理掉不可达对象。"
+      },
+      {
+       "id": "q-bigfile",
+       "type": "choice",
+       "origin": "review",
+       "title": "删掉大文件",
+       "prompt": "提交过一个大文件，下一次提交里删掉了它。仓库体积会明显变小吗？",
+       "options": [
+        "会，删除提交会同时清掉旧对象",
+        "会，下次推送时自动丢弃",
+        "不会，历史提交仍引用着它"
+       ],
+       "answer": 2,
+       "explain": "只要历史里还有提交指向它，每次克隆都会带上；要彻底去掉需要改写历史。"
+      }
+     ]
+    },
+    {
+     "id": "environment-variables",
+     "kind": "lecture",
+     "title": "环境变量",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "environment-variables",
+       "title": "环境变量"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gitdir",
+       "type": "text",
+       "origin": "review",
+       "title": "仓库位置",
+       "prompt": "指定 `.git` 目录位置的环境变量是什么？",
+       "answer": [
+        "GIT_DIR"
+       ],
+       "explain": "未设置时 Git 从当前目录向上逐级查找 `.git`。"
+      },
+      {
+       "id": "q-author",
+       "type": "choice",
+       "origin": "review",
+       "title": "作者信息",
+       "prompt": "哪个环境变量可以临时覆盖提交的作者名字？",
+       "options": [
+        "`GIT_AUTHOR_NAME`",
+        "`GIT_EDITOR`",
+        "`GIT_PAGER`"
+       ],
+       "answer": 0,
+       "explain": "这些变量优先于配置文件中的 `user.name`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录：参考阅读",
+   "items": [
+    {
+     "id": "commands",
+     "kind": "reading",
+     "title": "Git 常用命令速查",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "commands",
+       "title": "Git 常用命令速查"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

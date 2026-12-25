@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import type { ApiError } from "./api";
 import { Icon } from "./icons";
+import { motionMs, useLeave } from "./leave";
 
 /* ---------- 分段选择：选中的胶囊滑过去 ---------- */
 
@@ -106,7 +107,7 @@ export function Ring({ ratio, size = 96, stroke = 9, label, children }: { ratio:
         strokeLinecap="round"
         strokeDasharray={`${(c * pct).toFixed(1)} ${c.toFixed(1)}`}
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        style={{ transition: "stroke-dasharray 520ms var(--ease)" }}
+        style={{ transition: "stroke-dasharray var(--m-ct) var(--m-std)" }}
       />
       {children}
     </svg>
@@ -128,9 +129,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const seq = useRef(0);
   const show = useCallback((text: string, kind: "info" | "error" = "info") => {
     const id = ++seq.current;
-    setItems((xs) => [...xs.slice(-2), { id, text, kind }]);
-    setTimeout(() => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, leaving: true } : x))), kind === "error" ? 4200 : 2800);
-    setTimeout(() => setItems((xs) => xs.filter((x) => x.id !== id)), kind === "error" ? 4400 : 3000);
+    // 一次只留一条：新的滑进来，前面的同时淡出
+    const gone = (hit: (x: ToastItem) => boolean) => {
+      setItems((xs) => xs.map((x) => (hit(x) ? { ...x, leaving: true } : x)));
+      setTimeout(() => setItems((xs) => xs.filter((x) => !hit(x))), motionMs("--m-medium"));
+    };
+    gone((x) => x.id < id);
+    setItems((xs) => [...xs, { id, text, kind }]);
+    setTimeout(() => gone((x) => x.id === id), kind === "error" ? 4200 : 2800);
   }, []);
   return (
     <ToastContext.Provider value={show}>
@@ -168,13 +174,9 @@ export function Dialog({
   wide?: boolean;
   labelledBy?: string;
 }) {
-  const [leaving, setLeaving] = useState(false);
+  const { leaving, leave: close } = useLeave(onClose);
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
-  const close = useCallback(() => {
-    setLeaving(true);
-    setTimeout(onClose, 320);
-  }, [onClose]);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     const first = ref.current?.querySelector<HTMLElement>("input, textarea, select, button:not([data-close])");

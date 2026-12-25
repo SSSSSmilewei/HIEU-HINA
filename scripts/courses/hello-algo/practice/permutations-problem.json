@@ -1,0 +1,71 @@
+[
+ {
+  "id": "q-perm-count",
+  "type": "choice",
+  "origin": "review",
+  "title": "重复元素的排列数",
+  "prompt": "数组 `[1, 1, 2]` 的**不重复**全排列有几个？",
+  "options": [
+   "3",
+   "6",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "explain": "只有 `112、121、211` 三种。直接套无重复版本会得到 6 个结果，需要在同一轮内跳过相同的值。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-selected-vs-dup",
+  "type": "choice",
+  "origin": "review",
+  "title": "两种剪枝的区别",
+  "prompt": "全排列代码里的 `duplicated` 集合记录什么？",
+  "options": [
+   "本轮循环中已经尝试过的元素值",
+   "当前路径里已经选过的元素位置",
+   "所有已经生成的完整排列结果",
+   "整个搜索过程中被剪掉的分支数"
+  ],
+  "answer": 0,
+  "explain": "每层调用各有一个 `duplicated`，防止同一位置上两次放相等的值。记录「路径里选过谁」的是 `selected`。"
+ },
+ {
+  "id": "q-permutations-order",
+  "type": "code",
+  "origin": "review",
+  "title": "按序输出全排列",
+  "prompt": "输入若干互不相同的整数（已从小到大排列），用回溯按字典序输出全部排列，每行一个。\n\n样例输入：\n\n```\n1 2 3\n```\n\n样例输出：\n\n```\n1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1\n```",
+  "lang": "python",
+  "starter": "def backtrack(path, used):\n    if len(path) == len(nums):\n        print(*path)\n        return\n    for i in range(len(nums)):\n        # 跳过用过的元素；选择、递归、撤销\n        pass\n\nnums = list(map(int, input().split()))\nbacktrack([], [False] * len(nums))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 2 3\n",
+    "stdout": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1\n"
+   },
+   {
+    "name": "单个元素",
+    "stdin": "5\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "两个元素",
+    "stdin": "1 2\n",
+    "stdout": "1 2\n2 1\n"
+   },
+   {
+    "name": "四个元素",
+    "stdin": "1 2 3 4\n",
+    "stdout": "1 2 3 4\n1 2 4 3\n1 3 2 4\n1 3 4 2\n1 4 2 3\n1 4 3 2\n2 1 3 4\n2 1 4 3\n2 3 1 4\n2 3 4 1\n2 4 1 3\n2 4 3 1\n3 1 2 4\n3 1 4 2\n3 2 1 4\n3 2 4 1\n3 4 1 2\n3 4 2 1\n4 1 2 3\n4 1 3 2\n4 2 1 3\n4 2 3 1\n4 3 1 2\n4 3 2 1\n"
+   },
+   {
+    "name": "含负数",
+    "stdin": "-1 0 9\n",
+    "stdout": "-1 0 9\n-1 9 0\n0 -1 9\n0 9 -1\n9 -1 0\n9 0 -1\n"
+   }
+  ],
+  "hint": "`used[i] = True`，递归，再恢复。",
+  "explain": "递归返回后要同时 `path.pop()` 和把 `used[i]` 改回 `False`；漏掉后者只能得到第一个排列。"
+ }
+]

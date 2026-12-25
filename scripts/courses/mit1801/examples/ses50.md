@@ -23,7 +23,7 @@ $$
 \frac{\int_1^5 \frac1x\,dx}{5 - 1} = \frac1c.
 $$
 
-换句话说，对 $(1, 5)$ 中的某个 $c$，$\displaystyle\int_1^5 \frac1x\,dx = \frac4c$。
+换句话说，存在 $(1, 5)$ 中的某个 $c$，使得 $\displaystyle\int_1^5 \frac1x\,dx = \frac4c$。
 
 在 1 和 5 之间的区间上，$F'(x) = \frac1x$ 在 $x = 1$ 处最大，在 $x = 5$ 处最小。函数 $F'(x)$ 在从 1 到 5 的整个区间上递减，所以对任何满足 $1 < c < 5$ 的 $c$，有 $1 > \frac1c > \frac15$。由此得到 $4 > \displaystyle\int_1^5 \frac1x\,dx > \frac45$，或者等价地，
 

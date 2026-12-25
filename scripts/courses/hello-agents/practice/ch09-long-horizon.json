@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-combine",
+  "type": "choice",
+  "origin": "review",
+  "title": "各司其职",
+  "prompt": "代码库维护助手里，「让第二天的会话知道第一天发现了哪些问题」主要靠哪个组件？",
+  "options": [
+   "NoteTool",
+   "TerminalTool",
+   "模型自身的参数",
+   "Gather 阶段的超时设置"
+  ],
+  "answer": 0,
+  "explain": "跨会话的持久信息要写到上下文之外；TerminalTool 负责现场查看代码。"
+ }
+]

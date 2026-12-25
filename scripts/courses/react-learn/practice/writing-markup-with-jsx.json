@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q-jsx-valid",
+  "type": "choice",
+  "origin": "review",
+  "title": "合法的返回值",
+  "prompt": "下面哪个组件返回值是合法的 JSX？",
+  "options": [
+   "`<><h1 className=\"t\">标题</h1><img src=\"a.png\" /></>`",
+   "`<h1 className=\"t\">标题</h1><img src=\"a.png\" />`",
+   "`<div><h1 class=\"t\">标题</h1><img src=\"a.png\"></div>`",
+   "`<div><h1 className=\"t\">标题</h1><br></div>`"
+  ],
+  "answer": 0,
+  "explain": "JSX 要求单一根元素（可用空标签 `<>…</>`），所有标签要闭合，并用 `className`。"
+ },
+ {
+  "id": "q-classname",
+  "type": "text",
+  "origin": "official",
+  "title": "class 的写法",
+  "prompt": "在 JSX 中给元素设置 CSS 类名，应使用哪个属性名？",
+  "answer": [
+   "className"
+  ],
+  "explain": "`class` 是 JavaScript 保留字，JSX 属性对应 DOM 属性名 `className`。"
+ }
+]

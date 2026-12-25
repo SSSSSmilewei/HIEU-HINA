@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-padeos",
+  "type": "choice",
+  "origin": "review",
+  "title": "填充符用的是谁",
+  "prompt": "本页的 `tokenizer_config.json` 中，`pad_token` 设成了哪个 token？",
+  "options": [
+   "`<|im_end|>`，与 `eos_token` 相同",
+   "单独向词表中新增的 `<pad>` 特殊 token",
+   "`<|im_start|>`",
+   "单独新增的 `<pad>`"
+  ],
+  "answer": 0,
+  "explain": "`eos_token` 和 `pad_token` 都是 `<|im_end|>`。这一点在后面的 SFT 损失掩码里需要特别处理。"
+ },
+ {
+  "id": "q-imid",
+  "type": "text",
+  "origin": "review",
+  "title": "特殊 token 的编号",
+  "prompt": "训练时 `special_tokens` 依次为 `<unk>`、`<s>`、`</s>`、`<|im_start|>`、`<|im_end|>`，编号从 0 开始。`<|im_end|>` 的 ID 是多少？",
+  "answer": [
+   "4"
+  ],
+  "explain": "按列表顺序编号：0、1、2、3、4。"
+ },
+ {
+  "id": "q-roundtrip",
+  "type": "choice",
+  "origin": "review",
+  "title": "解码和原文不一样",
+  "prompt": "本页测试输出中，`<|im_start|>user\\nHello<|im_end|>` 解码后变成了什么样的差异？",
+  "options": [
+   "`<|im_start|>` 和 `user` 之间多了一个空格",
+   "所有特殊 token 在解码时都被丢掉了，只剩下纯文本内容",
+   "中文变成了字节编号",
+   "换行符变成了两个特殊 token"
+  ],
+  "answer": 0,
+  "explain": "输出为 `<|im_start|> user`，因此「特殊 token 是否原样保留」的检查结果是 `False`。"
+ }
+]

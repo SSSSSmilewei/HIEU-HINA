@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-render-tree",
+  "type": "choice",
+  "origin": "official",
+  "title": "渲染树的节点",
+  "prompt": "React 渲染树里的节点代表什么？",
+  "options": [
+   "React 组件",
+   "每一个 HTML 标签",
+   "每一个源码文件",
+   "每一次用户操作"
+  ],
+  "answer": 0,
+  "explain": "渲染树只由组件构成。由文件导入关系组成的是模块依赖树。"
+ },
+ {
+  "id": "q-module-tree",
+  "type": "choice",
+  "origin": "official",
+  "title": "打包相关",
+  "prompt": "打包工具决定要把哪些代码发给浏览器时，参考的是哪棵树？",
+  "options": [
+   "模块依赖树",
+   "渲染树",
+   "DOM 树",
+   "state 树"
+  ],
+  "answer": 0,
+  "explain": "打包器沿着 `import` 关系收集模块；渲染树反映的是某次渲染时的组件父子关系。"
+ }
+]

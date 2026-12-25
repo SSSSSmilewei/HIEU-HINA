@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-recursive",
+  "type": "choice",
+  "origin": "review",
+  "title": "递归类型",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nenum List {\n    Cons(i32, List),\n    Nil,\n}\n\nfn main() {\n    let _x = List::Nil;\n}\n```",
+  "options": [
+   "不能：`List` 的大小无法在编译时确定",
+   "能，编译器会自动把递归的部分放到堆上",
+   "能，但运行时会栈溢出"
+  ],
+  "answer": 0,
+  "explain": "类型直接包含自身会无限大，用 `Box<List>` 间接引用即可。"
+ },
+ {
+  "id": "q-box",
+  "type": "choice",
+  "origin": "review",
+  "title": "Box",
+  "prompt": "`Box<T>` 的基本作用是什么？",
+  "options": [
+   "把数据放在堆上，栈上留一个指向它的指针",
+   "让多个变量共同拥有数据",
+   "允许通过不可变引用修改里面保存的数据"
+  ],
+  "answer": 0,
+  "explain": "多所有者用 `Rc<T>`，内部可变性用 `RefCell<T>`。"
+ }
+]

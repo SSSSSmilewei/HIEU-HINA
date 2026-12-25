@@ -82,7 +82,7 @@ http-server running on LINK
 
 - 包含至少四个不同的 `.html` 页面，其中至少有一个是 `index.html`（网站的主页面），并且应该可以通过点击一个或多个超链接，从网站的任何一个页面到达任何其他页面。
 - 除了 `<html>`、`<head>`、`<body>` 和 `<title>` 之外，至少使用十（10）种不同的 HTML 标签。同一个标签（例如 `<p>`）使用多次，仍然只算这十种中的一（1）种！
-- 在网站中集成 Bootstrap 的一项或多项功能。Bootstrap 是一个很流行的库（自带大量 CSS 类等内容），可以用来美化你的网站。请参阅 [Bootstrap 的文档](https://getbootstrap.com/docs/5.3/)入门。尤其是，你可能会对 [Bootstrap 的组件](https://getbootstrap.com/docs/5.3/components/)感兴趣。要把 Bootstrap 添加到你的网站，只需在页面的 `<head>` 中加入
+- 在网站中集成 Bootstrap 的一项或多项功能。Bootstrap 是一个很流行的库（自带大量 CSS 类等内容），可以用来美化你的网站。请参阅 [Bootstrap 的文档](https://getbootstrap.com/docs/5.3/)入门。尤其是，你可能会对 [Bootstrap 的组件](https://getbootstrap.com/docs/5.3/components/)感兴趣。要把 Bootstrap 添加到你的网站，只需加入
   
   ```
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -90,7 +90,7 @@ http-server running on LINK
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   ```
   
-  即可。在这几行下面，你还可以加入
+  到页面的 `<head>` 中即可。在这几行下面，你还可以加入
   
   ```
   <link href="styles.css" rel="stylesheet">

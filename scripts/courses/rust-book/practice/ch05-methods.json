@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-self",
+  "type": "choice",
+  "origin": "review",
+  "title": "self 参数",
+  "prompt": "方法只需要读取实例的字段，第一个参数一般写什么？",
+  "options": [
+   "`&self`",
+   "`self`",
+   "`&mut self`"
+  ],
+  "answer": 0,
+  "explain": "`&self` 只读借用；`self` 会拿走所有权，调用后实例不能再用；要修改才用 `&mut self`。"
+ },
+ {
+  "id": "q-assoc",
+  "type": "choice",
+  "origin": "review",
+  "title": "关联函数",
+  "prompt": "`impl Rectangle` 里有一个没有 `self` 参数的函数 `square`，怎么调用？",
+  "options": [
+   "`Rectangle::square(3)`",
+   "先创建实例，再写 `rect.square(3)`",
+   "`square(3)`"
+  ],
+  "answer": 0,
+  "explain": "没有 `self` 的关联函数用 `类型名::函数名` 调用，常用来当构造函数。"
+ },
+ {
+  "id": "q-mut-method",
+  "type": "text",
+  "origin": "review",
+  "title": "可变方法",
+  "prompt": "下面的程序输出什么？\n\n```rust\nstruct Counter {\n    n: u32,\n}\n\nimpl Counter {\n    fn inc(&mut self) {\n        self.n += 1;\n    }\n}\n\nfn main() {\n    let mut c = Counter { n: 0 };\n    c.inc();\n    c.inc();\n    println!(\"{}\", c.n);\n}\n```",
+  "answer": [
+   "2"
+  ],
+  "explain": "`inc` 借用 `&mut self`，两次调用都修改同一个实例。"
+ }
+]

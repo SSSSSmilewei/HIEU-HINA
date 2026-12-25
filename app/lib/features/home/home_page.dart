@@ -55,7 +55,7 @@ class HomePage extends ConsumerWidget {
       onRefresh: () async {
         ref.invalidate(calendarProvider);
         ref.invalidate(noticesProvider);
-        ref.invalidate(certificatesProvider);
+        ref.invalidate(cs50DoneProvider);
         ref.invalidate(courseProvider('cs50x'));
         refreshLearning(ref);
         if (campus) {
@@ -438,25 +438,17 @@ class _CheckinCard extends StatelessWidget {
       PhaseLater(:final opensAt) => (
         top(HxTag('今晚有晚自习'), window),
         '${hhmm(opensAt)} 起可以签到',
-        '在大创场地学习的话，现在就可以签场地。',
-        HxButton(
-          '场地签到',
-          kind: HxButtonKind.ghost,
-          onTap: () => openCheckin('venue'),
-        ),
+        '${s.evening.windowStart} – ${s.evening.windowEnd}',
+        null,
       ),
       PhaseNone(:final next) => (
         top(
           HxTag('今天没有晚自习'),
-          next == null ? '' : '下次：$next ${s.evening.windowStart}',
+          '',
         ),
-        '去大创场地学一会儿？',
-        '进场拍照签到，离开拍照签退。',
-        HxButton(
-          '场地签到',
-          icon: HxIcon.camera,
-          onTap: () => openCheckin('venue'),
-        ),
+        next == null ? '近期没有晚自习' : '下次晚自习：$next',
+        next == null ? '' : '${s.evening.windowStart} – ${s.evening.windowEnd}',
+        null,
       ),
     };
     return Column(

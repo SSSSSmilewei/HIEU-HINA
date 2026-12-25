@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q-avoid",
+  "type": "choice",
+  "origin": "official",
+  "title": "会改原数组的方法",
+  "prompt": "下面哪个方法会直接修改原数组，因此不应直接用在 state 数组上？",
+  "options": [
+   "`splice`",
+   "`slice`",
+   "`filter`",
+   "`concat`"
+  ],
+  "answer": 0,
+  "explain": "`splice` 原地增删；`slice`、`filter`、`concat` 都返回新数组。"
+ },
+ {
+  "id": "q-copy-shallow",
+  "type": "choice",
+  "origin": "official",
+  "title": "浅拷贝的坑",
+  "prompt": "`const next = [...list]; next[0].seen = true; setList(next);` 问题在哪里？",
+  "options": [
+   "`next[0]` 和 `list[0]` 是同一个对象，旧 state 也被改了",
+   "对象展开语法不能用于数组，这一行在运行时就会抛出类型错误",
+   "`setList` 只接受更新函数",
+   "`next` 和 `list` 是同一个数组，什么都不会渲染"
+  ],
+  "answer": 0,
+  "explain": "数组复制是浅的。要改元素，应用 `map` 为那一项生成新对象。"
+ },
+ {
+  "id": "q-toggle",
+  "type": "code",
+  "lang": "javascript",
+  "origin": "review",
+  "title": "切换待办完成状态",
+  "prompt": "实现 `toggle(todos, id)`：返回新数组，把指定 `id` 的那一项的 `done` 取反，其他项**原样返回同一个对象**，原数组和原对象不能被修改。\n\n输入两行：待办数组的 JSON、要切换的 `id`。程序输出三行：新数组、原数组、和原数组中保持同一引用的项数。\n\n样例输入：\n\n```\n[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1\n```\n\n输出：\n\n```\n[{\"id\":1,\"done\":true},{\"id\":2,\"done\":true}]\n[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1\n```",
+  "starter": "function toggle(todos, id) {\n  // 在这里实现\n  return todos;\n}\n\nconst todos = JSON.parse(readLine());\nconst id = Number(readLine());\nconst next = toggle(todos, id);\nconsole.log(JSON.stringify(next));\nconsole.log(JSON.stringify(todos));\nconsole.log(next.filter((t, i) => t === todos[i]).length);\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1\n",
+    "stdout": "[{\"id\":1,\"done\":true},{\"id\":2,\"done\":true}]\n[{\"id\":1,\"done\":false},{\"id\":2,\"done\":true}]\n1"
+   },
+   {
+    "name": "取消完成",
+    "stdin": "[{\"id\":5,\"done\":true},{\"id\":6,\"done\":false},{\"id\":7,\"done\":false}]\n5\n",
+    "stdout": "[{\"id\":5,\"done\":false},{\"id\":6,\"done\":false},{\"id\":7,\"done\":false}]\n[{\"id\":5,\"done\":true},{\"id\":6,\"done\":false},{\"id\":7,\"done\":false}]\n2"
+   },
+   {
+    "name": "id 不存在",
+    "stdin": "[{\"id\":1,\"done\":false}]\n9\n",
+    "stdout": "[{\"id\":1,\"done\":false}]\n[{\"id\":1,\"done\":false}]\n1"
+   }
+  ],
+  "hint": "用 `map`；匹配的项返回 `{ ...t, done: !t.done }`，其余返回 `t`。",
+  "explain": "`map` 生成新数组，只为改动的项创建新对象，这是更新数组里对象的标准写法。"
+ }
+]

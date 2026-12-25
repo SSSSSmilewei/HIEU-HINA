@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-vsgrpo",
+  "type": "choice",
+  "origin": "review",
+  "title": "OPD 的 advantage 粒度",
+  "prompt": "OPD 与 GRPO 的 Datum 结构相同，差别主要在哪里？",
+  "options": [
+   "OPD 给每个 completion token 独立的 advantage，GRPO 整条回答共用一个",
+   "OPD 的 Datum 里不需要记录旧策略的 logprob，只需要记录 Teacher 一侧的 logprob 就可以完成更新",
+   "OPD 的输入不包含 prompt",
+   "OPD 改用交叉熵对标准答案打分"
+  ],
+  "answer": 0,
+  "explain": "OPD 的信号来自逐 token 的概率差，也不做组内中心化。"
+ },
+ {
+  "id": "q-teacherfix",
+  "type": "choice",
+  "origin": "review",
+  "title": "Teacher 的参数",
+  "prompt": "训练过程中 Teacher 的权重会怎样？",
+  "options": [
+   "保持固定，只做前向计算",
+   "每一步跟随 Student 更新",
+   "每个 epoch 结束后复制 Student 的权重",
+   "与 Student 共享同一套 LoRA"
+  ],
+  "answer": 0,
+  "explain": "Teacher 使用 sampling client，不调用 `forward_backward()` 和 `optim_step()`。"
+ },
+ {
+  "id": "q-kl",
+  "type": "choice",
+  "origin": "review",
+  "title": "reverse KL 下降说明什么",
+  "prompt": "训练日志里 `opd/reverse_kl_mean` 持续下降，可以得出什么结论？",
+  "options": [
+   "Student 的分布在接近 Teacher，任务能力仍需独立评测确认",
+   "任务正确率一定会以相同的幅度同步提高，因此不需要再单独做任何评测",
+   "Teacher 的能力变弱了",
+   "训练已经出现梯度消失"
+  ],
+  "answer": 0,
+  "explain": "分布接近不等于做题更准，要用固定的 held-out 数据评测。"
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-hidden",
+  "type": "text",
+  "origin": "review",
+  "title": "MLP 隐藏层多宽",
+  "prompt": "`dim = 768`，`hidden_dim` 未指定，`multiple_of = 64`。按 `MLP` 的代码（先乘 4，再取 2/3，再向上凑成 64 的倍数），`hidden_dim` 是多少？（只填数字）",
+  "answer": [
+   "2048"
+  ],
+  "explain": "768×4 = 3072，3072×2/3 = 2048，已经是 64 的倍数。"
+ },
+ {
+  "id": "q-swiglu",
+  "type": "choice",
+  "origin": "review",
+  "title": "MLP 的前向公式",
+  "prompt": "本页 LLaMA2 `MLP` 的 `forward` 对应哪个式子？",
+  "options": [
+   "`w2(silu(w1(x)) * w3(x))`",
+   "`w2(relu(w1(x))) + w3(x)`",
+   "`w3(w2(w1(x)))`",
+   "`silu(w1(x) + w2(x) + w3(x))`"
+  ],
+  "answer": 0,
+  "explain": "`w1` 的输出经过 SiLU 后与 `w3` 的输出逐元素相乘，起门控作用，再由 `w2` 映射回 `dim`。"
+ },
+ {
+  "id": "q-layerorder",
+  "type": "choice",
+  "origin": "review",
+  "title": "解码层的顺序",
+  "prompt": "`DecoderLayer.forward` 中，数据依次经过什么？",
+  "options": [
+   "归一化 → 注意力 → 残差相加 → 归一化 → MLP → 残差相加",
+   "注意力 → 归一化 → MLP → 归一化，没有残差连接",
+   "归一化 → MLP → 残差相加 → 归一化 → 注意力 → 残差相加",
+   "注意力与 MLP 并行计算后相加，再归一化"
+  ],
+  "answer": 0,
+  "explain": "是 Pre-Norm 结构：每个子层先归一化，输出与输入相加。"
+ }
+]

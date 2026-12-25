@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-macro-fn",
+  "type": "choice",
+  "origin": "review",
+  "title": "宏与函数",
+  "prompt": "宏能做而函数做不到的是什么？",
+  "options": [
+   "接收数量不固定的参数并在编译期生成代码",
+   "把计算结果作为返回值交给调用它的代码",
+   "调用其他函数"
+  ],
+  "answer": 0,
+  "explain": "`println!`、`vec!` 就是例子。代价是宏的定义更难读。"
+ },
+ {
+  "id": "q-derive",
+  "type": "choice",
+  "origin": "review",
+  "title": "派生宏",
+  "prompt": "`#[derive(Debug)]` 属于哪种宏？",
+  "options": [
+   "过程宏",
+   "`macro_rules!` 声明宏",
+   "内置函数"
+  ],
+  "answer": 0,
+  "explain": "过程宏接收代码的记号流并生成新代码，包括派生、类属性、类函数三种。"
+ }
+]

@@ -1,0 +1,358 @@
+{
+ "format": "hiana-exam@1",
+ "id": "progit-final",
+ "course": "progit",
+ "item": "exam-final",
+ "title": "Pro Git 结课限时考核",
+ "source": "海纳协会依据本课内容自编",
+ "license": "考题与讲解由海纳协会编写；所依据的正文《Pro Git》© Scott Chacon、Ben Straub 及贡献者，CC BY-NC-SA 3.0",
+ "minutes": 60,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "共 22 题、100 分，限时 60 分钟。多选题全选对才得分；填空题照命令原样输入。",
+ "sections": [
+  {
+   "title": "第一部分：基本操作",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-untracked",
+     "type": "choice",
+     "points": 4,
+     "prompt": "在仓库里新建了 `ans.py`，还没有运行任何 Git 命令。`git status` 会把它列在哪里？",
+     "choices": [
+      "Changes to be committed",
+      "Changes not staged for commit",
+      "Untracked files",
+      "不会列出"
+     ],
+     "answer": 2,
+     "explain": "从未 `git add` 过的文件是未跟踪文件。"
+    },
+    {
+     "id": "e-clone",
+     "type": "text",
+     "points": 4,
+     "prompt": "写出把远程仓库 `https://example.com/a/b.git` 复制到本地的命令（目录名用默认值）。",
+     "accept": [
+      "git clone https://example.com/a/b.git"
+     ],
+     "explain": "`git clone <url>` 会建立目录、取回历史并检出默认分支。"
+    },
+    {
+     "id": "e-local",
+     "type": "choice",
+     "points": 4,
+     "prompt": "下面哪个操作**必须**联网访问远程服务器？",
+     "choices": [
+      "`git commit`",
+      "`git push`",
+      "`git log`",
+      "`git branch dev`"
+     ],
+     "answer": 1,
+     "explain": "提交、查看历史和建分支都只操作本地仓库。"
+    },
+    {
+     "id": "e-ignore",
+     "type": "choice",
+     "points": 4,
+     "prompt": "想让仓库忽略所有扩展名为 `.log` 的文件，应在 `.gitignore` 里写什么？",
+     "choices": [
+      "`!*.log`",
+      "`log/`",
+      "`.log/*`",
+      "`*.log`"
+     ],
+     "answer": 3,
+     "explain": "`*.log` 匹配任意名字加 `.log`；`!` 表示取反，`log/` 只忽略名为 log 的目录。"
+    },
+    {
+     "id": "e-staged-snapshot",
+     "type": "choice",
+     "points": 4,
+     "prompt": "工作目录干净时，依次执行：改 `a.txt`、`git add a.txt`、改 `b.txt`（已跟踪）、`git commit -m x`。提交之后 `git status` 显示什么？",
+     "choices": [
+      "只有 `b.txt` 有未暂存的修改",
+      "工作目录干净",
+      "只有 `a.txt` 有已暂存的修改",
+      "两个文件都有未暂存的修改"
+     ],
+     "answer": 0,
+     "explain": "提交的是暂存区；`b.txt` 没有 `add`，改动仍留在工作目录。"
+    }
+   ]
+  },
+  {
+   "title": "第二部分：分支与合并",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-switch",
+     "type": "multi",
+     "points": 4,
+     "prompt": "下面哪些做法能新建分支 `feat` **并切换过去**？（多选）",
+     "choices": [
+      "`git checkout -b feat`",
+      "`git switch -c feat`",
+      "`git branch feat`",
+      "`git branch feat` 后 `git checkout feat`"
+     ],
+     "answers": [
+      0,
+      1,
+      3
+     ],
+     "explain": "单独的 `git branch feat` 只创建、不切换。"
+    },
+    {
+     "id": "e-merge-graph",
+     "type": "choice",
+     "points": 4,
+     "prompt": "`master` 在 C2。执行 `git checkout -b fix`、提交 C3、`git checkout master`、提交 C4、`git merge fix`（无冲突）。现在 `master` 指向的提交有几个父提交？",
+     "choices": [
+      "1 个",
+      "0 个",
+      "2 个",
+      "3 个"
+     ],
+     "answer": 2,
+     "explain": "两条分支分叉后各有提交，三方合并生成有两个父提交（C4 和 C3）的合并提交。"
+    },
+    {
+     "id": "e-after-merge",
+     "type": "choice",
+     "points": 4,
+     "prompt": "接上题，`fix` 分支现在指向哪里？",
+     "choices": [
+      "新的合并提交",
+      "仍指向 C3",
+      "C4",
+      "C2"
+     ],
+     "answer": 1,
+     "explain": "合并只移动当前分支，被合并的分支不动。"
+    },
+    {
+     "id": "e-rebase-merge",
+     "type": "choice",
+     "points": 4,
+     "prompt": "关于 `merge` 和 `rebase`，哪一项正确？",
+     "choices": [
+      "`rebase` 会保留原提交的 SHA-1",
+      "`merge` 会改写已有的提交",
+      "`rebase` 只能用于 `master` 分支",
+      "两者最终快照可以相同，区别在提交历史"
+     ],
+     "answer": 3,
+     "explain": "变基生成新提交，历史成一条直线；合并保留分叉并新增合并提交。"
+    },
+    {
+     "id": "e-force",
+     "type": "choice",
+     "points": 7,
+     "prompt": "你把主题分支推送后，同学已基于它开发。此时你想整理提交，最合适的做法是？",
+     "choices": [
+      "不改写已推送的提交，需要修正就追加新提交",
+      "变基后用 `git push --force` 覆盖",
+      "删除远程分支，再推送变基后的版本",
+      "在本地改写后让同学自己想办法合并"
+     ],
+     "answer": 0,
+     "explain": "别人可能基于这些提交工作时，不要变基。"
+    }
+   ]
+  },
+  {
+   "title": "第三部分：协作与 GitHub",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-push-reject",
+     "type": "choice",
+     "points": 4,
+     "prompt": "`git push` 被拒绝，提示远程包含你本地没有的工作。下一步应当？",
+     "choices": [
+      "`git push --force`",
+      "`git reset --hard` 后再推送",
+      "`git pull`（解决可能的冲突）后再推送",
+      "删掉本地仓库重新做"
+     ],
+     "answer": 2,
+     "explain": "先把远程的提交整合进来。另外几种做法会丢掉别人或自己的工作。"
+    },
+    {
+     "id": "e-tracking",
+     "type": "choice",
+     "points": 4,
+     "prompt": "`origin/main` 是什么？",
+     "choices": [
+      "服务器上 `main` 分支本身",
+      "本地记录的、上次通信时远程 `main` 的位置",
+      "你在本地创建的另一个可提交分支",
+      "远程仓库的网址简写"
+     ],
+     "answer": 1,
+     "explain": "它是远程跟踪分支，只在网络通信时移动；网址简写是 `origin`。"
+    },
+    {
+     "id": "e-pr-flow",
+     "type": "multi",
+     "points": 4,
+     "prompt": "下列哪些是给没有推送权限的开源项目贡献代码时的常规步骤？（多选）",
+     "choices": [
+      "分叉项目",
+      "在主题分支上提交并推送到自己的副本",
+      "发起拉取请求",
+      "向维护者索要他的账号密码"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ],
+     "explain": "分叉、建分支、推送、发起请求、按评审意见追加提交。"
+    },
+    {
+     "id": "e-commit-good",
+     "type": "choice",
+     "points": 4,
+     "prompt": "两个无关的改动在同一个文件里。想分成两次提交，应当？",
+     "choices": [
+      "只能合并成一次提交",
+      "删掉其中一处，提交后重新手敲",
+      "用 `git commit -a` 提交两次",
+      "用 `git add -p` 分块暂存、分两次提交"
+     ],
+     "answer": 3,
+     "explain": "部分暂存让同一文件的不同改动进入不同提交。"
+    }
+   ]
+  },
+  {
+   "title": "第四部分：Git 工具",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-amend",
+     "type": "text",
+     "points": 4,
+     "prompt": "刚刚的提交说明写错了（还没推送）。写出修改最后一次提交的命令（以 `git commit` 开头，只带一个选项）。",
+     "accept": [
+      "git commit --amend"
+     ],
+     "explain": "`--amend` 用新提交替换最后一次提交。"
+    },
+    {
+     "id": "e-stash",
+     "type": "choice",
+     "points": 4,
+     "prompt": "执行 `git stash` 之后，工作目录和暂存区会怎样？",
+     "choices": [
+      "回到与 `HEAD` 一致的状态，改动另行保存",
+      "保持原样，只多了一份备份",
+      "改动被提交到当前分支",
+      "改动被永久删除"
+     ],
+     "answer": 0,
+     "explain": "贮藏把未提交的改动存到一个栈里并清理现场。"
+    },
+    {
+     "id": "e-reset-three",
+     "type": "multi",
+     "points": 7,
+     "prompt": "从提交 v1、v2、v3（当前在 v3，工作目录干净）执行 `git reset --hard HEAD~2`，哪些说法正确？（多选）",
+     "choices": [
+      "当前分支指向 v1",
+      "暂存区是 v1 的内容",
+      "工作目录仍是 v3 的内容",
+      "原来的 v3 可以通过 `git reflog` 找到"
+     ],
+     "answers": [
+      0,
+      1,
+      3
+     ],
+     "explain": "`--hard` 让分支、暂存区和工作目录都回到 v1；提交过的 v3 仍能从引用日志找回。"
+    },
+    {
+     "id": "e-undo-public",
+     "type": "choice",
+     "points": 7,
+     "prompt": "一个有问题的普通提交已经推送到共享分支，要撤销它的改动又不改写历史，用什么？",
+     "choices": [
+      "`git reset --hard HEAD~`",
+      "`git commit --amend`",
+      "`git revert <提交>`",
+      "`git rebase -i` 删掉它"
+     ],
+     "answer": 2,
+     "explain": "`revert` 新增一个抵消改动的提交。其余三种都会改写历史。"
+    }
+   ]
+  },
+  {
+   "title": "第五部分：内部原理",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-obj-tree",
+     "type": "multi",
+     "points": 4,
+     "prompt": "一次提交对象里**直接**记录了下面哪些内容？（多选）",
+     "choices": [
+      "顶层树对象",
+      "父提交（首次提交除外）",
+      "作者、提交者和说明",
+      "每个文件的完整内容"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ],
+     "explain": "文件内容在 blob 里，由树对象引用。"
+    },
+    {
+     "id": "e-ref",
+     "type": "choice",
+     "points": 4,
+     "prompt": "从内部看，删除一个分支（未做其他清理）时发生了什么？",
+     "choices": [
+      "分支上的所有提交对象被立即删除",
+      "删掉了指向提交的引用，对象暂时还在",
+      "工作目录中的对应文件被删除",
+      "提交对象的 SHA-1 被重新计算"
+     ],
+     "answer": 1,
+     "explain": "分支只是引用；不可达对象要到以后的垃圾回收才可能清理。"
+    },
+    {
+     "id": "e-head",
+     "type": "text",
+     "points": 4,
+     "prompt": "`.git` 目录里哪个文件记录了「当前在哪个分支」？写文件名。",
+     "accept": [
+      "HEAD",
+      ".git/HEAD"
+     ],
+     "explain": "`HEAD` 文件里通常是 `ref: refs/heads/<分支>`。"
+    },
+    {
+     "id": "e-dedupe",
+     "type": "choice",
+     "points": 7,
+     "prompt": "仓库里有 100 个提交，某个 1 MB 的文件从未改过。对象库里这个文件内容的 blob 有几份？",
+     "choices": [
+      "100 份",
+      "2 份",
+      "每个分支 1 份",
+      "1 份"
+     ],
+     "answer": 3,
+     "explain": "相同内容的 SHA-1 相同，各个树对象指向同一个 blob。"
+    }
+   ]
+  }
+ ]
+}

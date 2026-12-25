@@ -12,13 +12,13 @@
 
 作为计算机科学家，我们都知道计算机擅长处理重复性任务。但我们往往忽略了一点：<strong>这个优势同样适用于我们使用计算机本身，而不仅仅是程序执行的计算过程</strong>。我们手头有大量强大的工具，能显著提升工作效率、帮助解决更复杂的问题。可惜的是，大多数人只用到了冰山一角——我们往往只记住几个「魔法咒语」勉强应付，一旦卡住就盲目地从网上复制粘贴命令。
 
-本课程致力于 [解决这个问题](https://missing-semester-cn.github.io/about/) 。
+本课程致力于 [解决这个问题](https://missing.csail.mit.edu/about/) 。
 
 我们想教你如何用好已经熟悉的工具，介绍新工具来丰富你的工具箱，并激发你进一步探索（甚至自己开发）更多工具的热情。这正是我们认为大多数计算机科学课程中缺失的内容。
 
 ## 课程结构
 
-本课程是一门免学分课程，包含九场 1 小时的讲座，每场围绕一个 [特定主题](https://missing-semester-cn.github.io/2026/) 展开。各讲座之间基本独立，但随着课程推进，我们会假定你已经熟悉前面讲座的内容。我们提供在线讲义，但课堂上可能涵盖讲义中没有的内容（如演示等）。与往年一样，讲座会录制并 [在线发布](https://www.youtube.com/@MissingSemester)。
+本课程是一门免学分课程，包含九场 1 小时的讲座，每场围绕一个 [特定主题](https://missing.csail.mit.edu/2026/) 展开。各讲座之间基本独立，但随着课程推进，我们会假定你已经熟悉前面讲座的内容。我们提供在线讲义，但课堂上可能涵盖讲义中没有的内容（如演示等）。与往年一样，讲座会录制并 [在线发布](https://www.youtube.com/@MissingSemester)。
 
 仅用几场 1 小时讲座要涵盖这么多内容，信息密度自然很高。为了让你有时间按自己的节奏消化，每场讲座都附有习题，帮助你掌握核心知识点。我们不设专门的答疑时间，但欢迎你在 [OSSU Discord](https://ossu.dev/#community) 的 `#missing-semester-forum` 频道或通过邮件 [missing-semester@mit.edu](mailto:missing-semester@mit.edu) 提问。
 
@@ -36,11 +36,11 @@
 
 要打开 Shell 的<strong>提示符</strong>（即输入命令的地方），首先需要一个<strong>终端</strong>——它是与 Shell 交互的图形界面。你的设备很可能已预装了终端，如果没有也可以安装一个：
 
-- <strong>Linux：</strong>按下 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>（适用于大多数发行版），或者在应用菜单中搜索「终端（Terminal）」。
-- <strong>Windows：</strong>按下 <kbd>Win</kbd> + <kbd>R</kbd> ，输入 `cmd` 或 `powershell` ，然后按下 <kbd>Enter</kbd> 。也可以在开始菜单中搜索「终端（Terminal）」或「命令提示符（Command Prompt）」。
-- <strong>macOS：</strong>按下 <kbd>⌘ Cmd</kbd> + <kbd>Space</kbd> 打开 「聚焦（Spotlight）」，输入「终端（Terminal）」，然后按下 <kbd>Enter</kbd> 。还可以在「应用程序」→「实用工具」→「终端」中找到它。
+- <strong>Linux：</strong>按下 `Ctrl + Alt + T`（适用于大多数发行版），或者在应用菜单中搜索「终端（Terminal）」。
+- <strong>Windows：</strong>按下 `Win + R`，输入 `cmd` 或 `powershell` ，然后按下 <kbd>Enter</kbd> 。也可以在开始菜单中搜索「终端（Terminal）」或「命令提示符（Command Prompt）」。
+- <strong>macOS：</strong>按下 `Cmd + Space` 打开「聚焦（Spotlight）」，输入「终端（Terminal）」，然后按下 <kbd>Enter</kbd> 。还可以在「应用程序」→「实用工具」→「终端」中找到它。
 
-在 Linux 和 macOS 上，这通常会打开 Bourne Again Shell，简称 bash。它是最广泛使用的 Shell 之一，语法与许多其他 Shell 类似。在 Windows 上，你可能会看到批处理（batch）或 PowerShell，具体取决于你运行的命令。这些是 Windows 特有的，本课程不会重点涉及，尽管大多数我们教的内容都有对应的实现。你可以考虑使用 [适用于 Linux 的 Windows 子系统（WSL）](https://learn.microsoft.com/zh-cn/windows/wsl/) 或 Linux 虚拟机。
+在 Linux 和 macOS 上，这通常会打开 Bourne Again Shell，简称 bash。它是最广泛使用的 Shell 之一，语法与许多其他 Shell 类似。在 Windows 上，你可能会看到批处理（batch）或 PowerShell，具体取决于你运行的命令。这些是 Windows 特有的，本课程不会重点涉及，尽管大多数我们教的内容都有对应的实现。你可以考虑使用 [适用于 Linux 的 Windows 子系统（WSL）](https://docs.microsoft.com/en-us/windows/wsl/) 或 Linux 虚拟机。
 
 还有一些 Shell 在使用体验上对 bash 做了不少改进（例如 fish 和 zsh 是最常见的）。虽然它们很流行（授课教师们都在使用其中之一），但普及程度远不及 bash，而且依赖的许多概念也与 bash 相同，因此本讲不做重点介绍。
 
@@ -95,7 +95,7 @@ missing:/$ cd ~
 missing:~$
 ```
 
-> 需要注意的是，Shell 通常自带自动补全功能，所以按下 <kbd>Tab</kbd> 往往能更快地补全路径。
+> 需要注意的是，Shell 通常自带自动补全功能，所以按下 `<TAB>` 往往能更快地补全路径。
 
 许多命令在未指定路径时，默认作用于当前工作目录。如果不确定自己在哪个目录，可以运行 `pwd`（print working directory，打印当前工作目录），或者查看 `$PWD` 环境变量（如 `echo $PWD`）。两者都会输出当前路径。
 
@@ -241,7 +241,7 @@ postgres,mysql,oracle,dell,ubuntu,inspur,test,admin,user,root
 
 事实上，大多数 Shell（如 bash）本身都实现了一套完整的编程语言，就像 Python 或 Ruby 一样。它有变量、条件判断、循环和函数。你在 Shell 中执行命令时，本质上就是在编写一小段由 Shell 解释执行的代码。今天不会系统讲完 bash，但有几部分你会经常用到：
 
-先说重定向：`> file` 把程序的标准输出写入 `file` 而不是显示在终端，方便后续分析。`>> file` 追加到 `file` 而不是覆盖。`< file` 让程序从 `file` 读取输入而不是从键盘。
+先说重定向：`>file` 把程序的标准输出写入 `file` 而不是显示在终端，方便后续分析。`>>file` 追加到 `file` 而不是覆盖。`<file` 让程序从 `file` 读取输入而不是从键盘。
 
 > 这里正好提一下 `tee` 程序。`tee` 会把标准输入原样输出到标准输出（和 `cat` 一样），但<strong>同时也会把内容写入文件</strong>。所以像 `verbose cmd | tee verbose.log | grep CRITICAL` 这样的命令，既能把完整的详细日志保存到文件里，又能让终端里只保留筛选后的关键信息，保持终端整洁。
 
@@ -293,7 +293,7 @@ echo "Full log: $LOGFILE"
 值得特别看一下这个程序的前两行。<br>
 第一行是「解释器指示行（shebang）」，你在很多脚本文件开头都会看到。
 当以 `#!/path` 开头的文件被执行时，Shell 会启动 `/path` 指向的程序，把文件内容作为输入传给它。
-对 Shell 脚本来说，就是把脚本内容交给 bash；但你也可以写 Python 脚本，用 `/usr/bin/python` 作为 shebang。
+对 Shell 脚本来说，就是把脚本内容交给 `/bin/bash`；但你也可以写 Python 脚本，用 `/usr/bin/python` 作为 shebang。
 
 第二行让 bash 以更「严格」的模式运行，可以避免很多 Shell 脚本中常见的陷阱。`set` 接受很多参数，简单说：`-e` 表示任何命令失败时脚本立即退出；`-u` 表示使用未定义变量时直接报错，而不是默默当作空字符串；`-o pipefail` 表示在 `|` 管道序列中，只要有程序失败，整个脚本也会尽早退出。
 
@@ -319,7 +319,7 @@ echo "Full log: $LOGFILE"
 
 3. 在命令 `find ~/Downloads -type f -name "*.zip" -mtime +30` 中，`*.zip` 是一个 「glob」。什么是 glob ？新建一个测试目录并创建一些文件，试试 `ls *.txt` 、`ls file?.txt` 、`ls {a,b,c}.txt` 等模式。参见 Bash 手册中的 [Pattern Matching](https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html) 。
 
-4. ``'单引号'``、``"双引号"`` 和 ``$'ANSI 引号'`` 有什么区别？写一条命令，输出一个同时包含字面量 `$` 、`!` 和换行符的字符串。参见 [Quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html) 。
+4. `'single quotes'`（单引号）、`"double quotes"`（双引号）和 `$'ANSI quotes'`（ANSI 引号） 有什么区别？写一条命令，输出一个同时包含字面量 `$` 、`!` 和换行符的字符串。参见 [Quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html) 。
 
 5. Shell 有三条标准流：stdin（0）、stdout（1）、stderr（2）。运行 `ls /nonexistent /tmp` ，把 stdout 和 stderr 分别重定向到两个文件。你将如何把两者都重定向到同一个文件？参见 [Redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) 。
 

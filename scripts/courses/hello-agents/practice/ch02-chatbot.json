@@ -1,0 +1,50 @@
+[
+ {
+  "id": "q-not",
+  "type": "choice",
+  "origin": "review",
+  "title": "我不高兴",
+  "prompt": "ELIZA 的规则里有 `I am (.*)` → `Why are you {0}?`。输入 `I am not happy` 时会怎样？",
+  "options": [
+   "机械地套用规则，回应里带着 `not happy`，并不理解否定",
+   "识别出句子里的否定词 `not`，自动改用安慰类的另一组回应模板来答复",
+   "匹配失败，因为规则要求 `am` 后面只能跟一个单词",
+   "结合之前几轮对话判断用户情绪，再决定是否套用规则"
+  ],
+  "answer": 0,
+  "explain": "规则系统只做字符串匹配和替换，没有语义理解，也没有上下文记忆。"
+ },
+ {
+  "id": "c-pronoun",
+  "type": "code",
+  "origin": "review",
+  "title": "代词转换",
+  "prompt": "按 ELIZA 的做法做代词转换。输入一行小写英文单词（空格分隔），按下表逐词替换后输出：`i→you`、`my→your`、`am→are`、`you→i`、`your→my`。其他单词不变。\n\n样例输入 `i am sad about my exam`，输出 `you are sad about your exam`。",
+  "lang": "python",
+  "starter": "swap = {\"i\": \"you\", \"my\": \"your\"}\nwords = input().split()\nprint(\" \".join(words))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "i am sad about my exam\n",
+    "stdout": "you are sad about your exam\n"
+   },
+   {
+    "name": "双向",
+    "stdin": "you like my cat and i like your dog\n",
+    "stdout": "i like your cat and you like my dog\n"
+   },
+   {
+    "name": "无代词",
+    "stdin": "the sky is blue\n",
+    "stdout": "the sky is blue\n"
+   },
+   {
+    "name": "子串不替换",
+    "stdin": "mysterious island\n",
+    "stdout": "mysterious island\n"
+   }
+  ],
+  "hint": "`dict.get(w, w)`：查不到就保留原词。要一次性逐词替换，不要连续用 `str.replace`。",
+  "explain": "连续整串替换会把 `i→you` 的结果又换回 `i`，还会改到单词内部。"
+ }
+]

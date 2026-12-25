@@ -74,7 +74,7 @@ Our goal for this chapter is to design a **single-cycle processor** that **execu
 
 #### The Processor as a State Machine?
 
-Theoretically, to design our CPU we could implement something like fig-monolithic-datapath. We could make a "finite" state machine that considers every instruction as a separate state, then specifies combinational logic for transitioning to every other possible instruction.
+Theoretically, to design our CPU we could implement something like the figure below. We could make a "finite" state machine that considers every instruction as a separate state, then specifies combinational logic for transitioning to every other possible instruction.
 
 ![Strawman monolithic CPU datapath drawn as one bulky logic blob connected to state elements, illustrating why per-instruction hardware duplication is impractical.](https://notes.cs61c.org/content/datapath/images/monolithic-datapath.png)
 
@@ -114,13 +114,13 @@ In the single-cycle datapath, all phases of one RV32I instruction will execute w
 
 [^wb-phase]: For our single-cycle datapath, it is more accurate to say that during `WB`, we set up the value to write back to the Register File by ensuring that the input D of register `rd` is stable at setup time, before the next rising edge of the clock. Then, on the rising edge, the register `rd` takes this value, then after a clk-to-q delay, has the correct value on its output Q. See more: [RegFile](#sec-element-regfile)
 
-In the next section, we introduce the key elements of a RISC-V **datapath**. For now, we share fig-five-step-single-cycle-datapath and let you guess at the meaning of each hardware block.
+In the next section, we introduce the key elements of a RISC-V **datapath**. For now, we share the figure below and let you guess at the meaning of each hardware block.
 
 ![Single-cycle datapath overview labeled by IF, ID, EX, MEM, and WB showing state elements, ALU and mux paths across one instruction cycle.](https://notes.cs61c.org/content/datapath/images/five-step-single-cycle-datapath.png)
 
 *Five steps of a single-cycle datapath. See [this section](#sec-state-elements) for descriptions of each hardware block.*
 
-We emphasize the layer of abstraction between datapath and control with fig-five-step-single-cycle-control below. The control logic selects "needed" datapath lines based on the instruction. The control logic specifies if data needs to be written to memory or registers, which arithmetic or logical operation to execute, selectors for MUXes, etc.
+We emphasize the layer of abstraction between datapath and control with the figure below. The control logic selects "needed" datapath lines based on the instruction. The control logic specifies if data needs to be written to memory or registers, which arithmetic or logical operation to execute, selectors for MUXes, etc.
 
 ![Same five-step datapath annotated with control influence, highlighting how control signals select active data paths for each instruction.](https://notes.cs61c.org/content/datapath/images/five-step-single-cycle-control.png)
 
@@ -170,7 +170,7 @@ In this section, we discuss the **state elements** needed in a RISC-V processor.
 
 #### Program Counter
 
-The Program Counter (PC) is a 32-bit register in fig-element-pc and holds the value of the **current instruction**, i.e., instruction to execute in the current clock cycle.
+The Program Counter (PC) is a 32-bit register in the figure below and holds the value of the **current instruction**, i.e., instruction to execute in the current clock cycle.
 
 ![Program counter block: one N-bit register with data-in, write-enable, clock input, and N-bit data output.](https://notes.cs61c.org/content/datapath/images/element-pc.png)
 
@@ -333,20 +333,11 @@ Other state elements:
 
 ![Datapath variant for add-only execution with IMEM, PC, RegFile, and ALU active while DMEM is disconnected and unused.](https://notes.cs61c.org/content/datapath/images/add-no-dmem.png)
 
-*For now, we disconnect DMEM since it is unused for `add` (fig-add-no-dmem). We will add it back when we discuss [loads and stores](#sec-datapath-load-store).*
+*For now, we disconnect DMEM since it is unused for `add` (see the figure above). We will add it back when we discuss [loads and stores](#sec-datapath-load-store).*
 
 ### Tracing the `add` Datapath
 
 Given the above analysis, we can now connect wires between key elements of our processor.
-
-<!-- ::::{figure}
-:label: anim-datapath-add
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-add.pptx
-:width: 100%
-:title: "Slides tracing through the `add` Datapath."
-:::
-The `add` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 Official lecture video (YouTube): “Slides tracing through the `add` Datapath.”<https://docs.google.com/presentation/d/e/2PACX-1vTjoG1_5TXfFBOQnHyRBwkrcRobHXJH4WCXyt57uABZuIpE3eBShew6e1ma0qVJ3A/pubembed?start=false&loop=false>
 
@@ -363,7 +354,7 @@ The `add` datapath. Use the menu bar to trace through the animation or download 
 
     After some delay, the RegFile updates the `rdata1` and `rdata2` signals to the values of `R[rs1]` and `R[rs2]`, where `rs1` and `rs2` are determined from the instruction `inst`.
 
-1. **Execute**: Our ALU (see [below](#sec-datapath-alu)) should perform the *Addition* operation. For now, we just mark this block as an Adder. Feed in the two RegFile output signals into the `A` and `B` inputs of the "ALU" (marked as an Add block in anim-datapath-add). After some delay, the block's output signal is updated to the *sum* of the two input values.
+1. **Execute**: Our ALU (see [below](#sec-datapath-alu)) should perform the *Addition* operation. For now, we just mark this block as an Adder. Feed in the two RegFile output signals into the `A` and `B` inputs of the "ALU" (marked as an Add block in the animation above). After some delay, the block's output signal is updated to the *sum* of the two input values.
 
 1. **Memory**: (We don't access memory, so skip this.)
 
@@ -387,7 +378,7 @@ Let's again consider the state elements changed by this instruction's operations
 * RegFile: We still **read** two registers `rs1` and `rs2` and write one register `rd`. But now the value to write is the **difference** between the two read register values, `R[rs1] - R[rs2]`.
 * PC: We **read** from and **write** to the PC register. The value to write is `pc + 4`.
 
-`sub` is almost the same as `add`, except now the ALU subtracts. We implement the support for both `add` and `sub` by assuming more complexity in the Control Logic "block" (fig-sub-datapath).
+`sub` is almost the same as `add`, except now the ALU subtracts. We implement the support for both `add` and `sub` by assuming more complexity in the Control Logic "block" (see the figure below).
 
 ![Datapath for add and sub where control logic decodes instruction bits and drives ALUSel while register and PC paths remain the same.](https://notes.cs61c.org/content/datapath/images/sub-datapath.png)
 
@@ -412,7 +403,7 @@ We can extend our reasoning above to build a processor that implements all [R-Ty
 
 We encourage revisiting this section after reading a few more example datapath traces.
 
-In the [previous chapter](#sec-alu) we implemented a basic four-operation ALU. As shown in fig-element-alu and tab-alu-signals, the RISC-V ALU takes the same input and output, but the control signal `ALUSel` is much wider to accommodate the functionality needed for the full RISC-V datapath.
+In the [previous chapter](#sec-alu) we implemented a basic four-operation ALU. As shown in the figure below and the table below, the RISC-V ALU takes the same input and output, but the control signal `ALUSel` is much wider to accommodate the functionality needed for the full RISC-V datapath.
 
 ![ALU block symbol with inputs A, B, and ALUSel and output ALUResult, representing arithmetic and logic operations used across instruction types.](https://notes.cs61c.org/content/datapath/images/element-alu.png)
 
@@ -422,10 +413,10 @@ In the [previous chapter](#sec-alu) we implemented a basic four-operation ALU. A
 | :-- | :-- | :-- | :-- |
 | `A` | Input | 32  | Data to use for Input A in the ALU operation |
 | `B` | Input | 32  | Data to use for Input B in the ALU operation |
-| `ALUSel` | Input | 4 | Selects which operation the ALU should perform (see tab-alu-operations) |
+| `ALUSel` | Input | 4 | Selects which operation the ALU should perform (see the table above) |
 | `ALUResult` | Output | 32 | Result of the ALU operation |
 
-In the full RISC-V implementation, our ALU (fig-element-alu) must perform arithmetic for many signals:
+In the full RISC-V implementation, our ALU (see the figure above) must perform arithmetic for many signals:
 
 * Register-register arithmetic and logical operations for R-Type instructions
 * Register-immediate arithmetic and logical operations for [I-Type](#sec-datapath-i-type) instructions
@@ -439,7 +430,7 @@ Below, we detail the ALU operations that must be implemented for the **course pr
 
 > **Note:** Course Project vs. RISC-V ISA
 >
-> Note that the implementation of functional units like the ALU are **intentionally unspecified** in the ISA. In general, you cannot/should not expect all RISC-V architectures to follow any of the specifications in tab-alu-signals, including but not limited to:
+> Note that the implementation of functional units like the ALU are **intentionally unspecified** in the ISA. In general, you cannot/should not expect all RISC-V architectures to follow any of the specifications in the table below, including but not limited to:
 >
 > * The specified `ALUSel` values (e.g., that add has `ALUSel=0`)
 > * Support for general multiplication (not in the Base RV32I ISA)
@@ -507,7 +498,7 @@ Let's extend our R-Type datapath to support I-Type arithmetic and logical instru
 
 The `addi` instruction updates the same two states as R-Type instructions. But we now need to build an immediate `imm`!
 
-To do so, we **reuse** what already exists in our R-Type datapath, then consider what additional blocks we need to add. In fig-addi-cloud, we notice:
+To do so, we **reuse** what already exists in our R-Type datapath, then consider what additional blocks we need to add. In the figure below, we notice:
 
 * We can leave the `PC = PC + 4` portion of the datapath unchanged.
 * We can reuse much of the read/writing of the RegFile portion of the datapath. We still want to read `R[rs1]` and write `R[rd]`.
@@ -519,7 +510,7 @@ To do so, we **reuse** what already exists in our R-Type datapath, then consider
 
 *`addi`: Reuse `PC = PC + 4` loop and ideally the "add" operation in the ALU.*
 
-We therefore need **additional logic** that, for I-Type instructions, feeds in an immediate `imm` to ALU input `B` (instead of `R[rs2]`, used for R-Type). fig-addi-new-blocks introduces the two new blocks and wires them to our existing datapath:
+We therefore need **additional logic** that, for I-Type instructions, feeds in an immediate `imm` to ALU input `B` (instead of `R[rs2]`, used for R-Type). The figure below introduces the two new blocks and wires them to our existing datapath:
 
 1. A new **mux** selects the ALU input `B` based on a new control signal `BSel`. Read about muxes/multiplexors in a [previous section](#sec-mux).
     * Set `BSel` to `1` to pass in the immediate `imm`.
@@ -533,16 +524,6 @@ We therefore need **additional logic** that, for I-Type instructions, feeds in a
 ### Tracing the `addi` Datapath
 
 Let's walk through the `addi` datapath with this new knowledge.
-
-<!-- ::::{figure}
-:label: anim-datapath-addi
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-addi.pptx
-:width: 100%
-:alt: "Addi datapath trace slide showing control choices and data flow from IMEM and RegFile through ALU to writeback."
-:title: "Slides walking through the `addi` Datapath."
-:::
-The `addi` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
 
 > 🎥 Official lecture video (YouTube): “Slides tracing through the `addi` Datapath.”<https://docs.google.com/presentation/d/e/2PACX-1vTd4As46cq50NW45y6rUi3eNLajyd-yaaiO2hky-fUgX5G5i5vQCgvdo0hQ78c2Bg/pubembed?start=false&loop=false>
 
@@ -586,7 +567,7 @@ We encourage revisiting this section after reading a few more example datapath t
 
 > **Note:** The Immediate Generator is combinational logic
 >
-> In the full RISC-V implementation, our Immediate Generator (fig-element-immgen) generates 32-bit values for all instruction formats that have immediates. The precise 32-bit output `imm` depends on the instruction `inst`, which specifies:
+> In the full RISC-V implementation, our Immediate Generator (see the figure below) generates 32-bit values for all instruction formats that have immediates. The precise 32-bit output `imm` depends on the instruction `inst`, which specifies:
 >
 > * The immediate "type," based on the instruction format type: I-, S-, B-, J-, and U-Type.
 > * The immediate bits in the instruction, which depends on the instruction type.
@@ -606,7 +587,7 @@ We encourage revisiting this section after reading a few more example datapath t
 
 Recall that the bits of the immediate are stored in different bits of the instruction, depending on the type of the instruction. The `ImmSel` signal, which is implemented in the control logic, will determine which type of immediate this subcircuit should generate.
 
-The immediate storage formats are listed below in tab-immgen-types.
+The immediate storage formats are listed below in the table below.
 
 <table style="border: 1px solid black; border-collapse: collapse; font-family: monospace; width: 100%;">
   <thead>
@@ -665,14 +646,14 @@ The immediate storage formats are listed below in tab-immgen-types.
 Observations/reminders:
 
 * You should treat I*-type immediates as I-type immediates, since the ALU should only use the lowest 5 bits of the B input when computing shifts.
-* Recall that all immediates are 32 bits and **sign-extended**. Sign extension is shown in tab-immgen-types as `inst[31]` repeated in the upper bits.
+* Recall that all immediates are 32 bits and **sign-extended**. Sign extension is shown in the table above as `inst[31]` repeated in the upper bits.
 * U-type instructions require left-shifting the immediate by 12 bits (e.g. `lui` is written as `rd = imm << 12` on the reference card). This should be done in the immediate generator so that the datapath doesn't need to perform any extra shifting.
 
 In the following subsections, we "iteratively" build the immediate generator to support I-Type, then S-Type, then B-Type. We leave the implementation of J-Type and U-Type immediates to you and the course project.
 
 #### I-Type
 
-First, suppose our datapath only supported immediates from I-Type instructions. In this case, the immediate generator would perform two operations as shown in fig-immgen-i-type.
+First, suppose our datapath only supported immediates from I-Type instructions. In this case, the immediate generator would perform two operations as shown in the figure below.
 
 ![Depiction of ImmGen for I-type and S-type using a mux to select low immediate bits while sharing sign extension and mid-bit wiring.](https://notes.cs61c.org/content/datapath/images/immgen-i-type.png)
 
@@ -686,7 +667,7 @@ First, suppose our datapath only supported immediates from I-Type instructions. 
 
 #### I-Type, S-Type
 
-Next, suppose our datapath supported immediates from both I-Type and S-Type instructions. The immediate generator must set the lower bits `imm[4:0]` based on the immediate type. In fig-immgen-i-s-type, we implement this selection with a MUX.
+Next, suppose our datapath supported immediates from both I-Type and S-Type instructions. The immediate generator must set the lower bits `imm[4:0]` based on the immediate type. In the figure below, we implement this selection with a MUX.
 
 ![ImmGen for I-type and S-type with a mux routing scattered instruction bits and shared sign extension.](https://notes.cs61c.org/content/datapath/images/immgen-i-s-type.png)
 
@@ -700,7 +681,7 @@ Next, suppose our datapath supported immediates from both I-Type and S-Type inst
 
 #### I-Type, S-Type, B-Type
 
-Finally, suppose our datapath supports I-Type, S-Type, and B-Type instructions. The immediate generator design is shown in fig-immgen-i-s-b-type, now with even more MUXes.
+Finally, suppose our datapath supports I-Type, S-Type, and B-Type instructions. The immediate generator design is shown in the figure below, now with even more MUXes.
 
 ![ImmGen for I-type, S-type, and B-type with multiple muxes routing scattered instruction bits, sign extension, and implicit zero placement.](https://notes.cs61c.org/content/datapath/images/immgen-i-s-b-type.png)
 

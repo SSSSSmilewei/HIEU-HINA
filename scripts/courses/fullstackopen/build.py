@@ -1,23 +1,13 @@
 # -*- coding: utf-8 -*-
-"""生成 content/courses/fullstackopen/（赫尔辛基大学 Full Stack Open，Part 0–13）。
+"""生成 content/courses/fullstackopen/course.json（赫尔辛基大学 Full Stack Open，Part 0–13）。
 
 用法（仓库根目录）：python3 scripts/courses/fullstackopen/build.py
 
-数据来源（不进仓库）：
-- .staging/fso-repo        官方内容仓库（分支 source），src/content/<part>/{zh,en}/part<N><字母>.md
-- .staging/fso-cache/vintage_map.json  每个章节中文翻译对应的英文版本（head 或 git 历史 commit）；
-  缺失或不全时自动重跑 .staging/fso-cache/match_vintages.py 补齐（约 10 分钟）。
+正文页 fso-*.md / .en.md、guide、closing 是人工维护的数据（英文=上游现行英文原文，中文=协会机器辅助翻译），
+本脚本只读不写；配图另见同目录 images.mjs。练手题来自 practice/p<N>.json。
 
-产物（content/courses/fullstackopen/）：
-- fso-<N><字母>.md / .en.md   58 个章节的中英双语页（中文=官方中文翻译，英文=对应版本的官方英文原文），
-  顶部各带一行来源说明引用块；清洗规则：去 frontmatter、去 <div class="content"/"intro"> 包装、
-  中文去全部 <!-- --> 英文注释、图片改 jsdelivr CDN 绝对链接、站内相对链接改官方站绝对链接。
-- guide.md / guide.en.md、closing.md / closing.en.md   自编双语页（人工维护，本脚本校验对齐）。
-- course.json（hiana-course@1）：start + part-0..part-13 + finish 共 16 个模块，
-  练手题挂在各部分第一个（或对应）阅读条目上，来自 practice/p<N>.json。
-
-校验：中英结构对齐统计（标题/代码块/列表/段落）；练手题 JSON 有效性；代码题用 node 按站内
-浏览器判题的口径（new Function + console.log/readLine/input，stdout 逐行去尾空白比对）实跑验证。
+校验：每章中英两页都在；guide / closing 中英结构对齐；练手题 JSON 有效性；代码题用 node 按站内
+浏览器判题的口径实跑验证。
 """
 import json
 import os
@@ -27,68 +17,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
-REPO = os.path.join(ROOT, ".staging/fso-repo")
-CACHE = os.path.join(ROOT, ".staging/fso-cache")
-VINTAGE = os.path.join(CACHE, "vintage_map.json")
 OUT = os.path.join(ROOT, "content/courses/fullstackopen")
 
-CDN = "https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source"
 SITE = "https://fullstackopen.com"
-
-# 官方中文翻译落后于英文新版的两处补丁：补译缺失段落，让 alignBilingualBlocks 能逐段配对。
-# clean_md 之后、写盘之前按精确锚点替换；官方上游更新导致锚点失效时会报错而不是静默丢补丁。
-ZH_PATCHES = {
-    # part5b：英文新版新增「更新后的全栈开发者誓言」一节，官方中文缺失；练习编号也落后一节
-    "5b": [(
-        '<div class="tasks">\n\n### Exercises 5.5.-5.10.\n',
-        '### 更新后的全栈开发者誓言\n\n'
-        '需要协调的部件数量在增加，与此同时，「在一个错误的地方找 bug」这种情况出现的概率也在上升。'
-        '所以我们要更加系统化。\n\n'
-        '所以我们应当再一次扩展我们的誓言：\n\n'
-        '全栈开发<i>极其困难</i>，因此我要使用一切可能的手段让它变得简单\n\n'
-        '- 我会始终让浏览器的开发者控制台保持打开\n'
-        '- 我会使用浏览器开发者工具的网络标签页，确保前端和后端按照我的预期进行通信\n'
-        '- 我会时刻关注服务器的状态，确保前端发送的数据按照我的预期被保存\n'
-        '- 我会时刻关注数据库：后端是否以正确的格式把数据保存在那里\n'
-        '- 我会以小步前进\n'
-        '- <i>当我怀疑前端有 bug 时，我会先确认后端工作正常</i>\n'
-        '- <i>当我怀疑后端有 bug 时，我会先确认前端工作正常</i>\n'
-        '- 我会写很多 _console.log_ 语句，确保我理解代码和测试的行为，并帮助定位问题\n'
-        '- 如果我的代码不能工作，我不会继续写更多代码，而是开始删代码，直到它能工作，'
-        '或者回退到一切正常的那个状态\n'
-        '- 如果某个测试没有通过，我会先确认被测试的功能在应用中工作正常\n'
-        '- 当我在课程 Discord 频道或其他地方寻求帮助时，我会好好组织我的问题，'
-        '参见[这里](https://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord)\n\n'
-        '<div class="tasks">\n\n### Exercises 5.5.-5.11.\n',
-    )],
-    # part8a：英文新版把「运行脚本」段落挪进 Apollo Studio Explorer 一节，官方中文还留在旧位置
-    "8a": [(
-        '() => persons\n```\n\n通过在终端运行`node index.js`来启动服务器。\n\n### Apollo Studio Explorer\n',
-        '() => persons\n```\n\n### Apollo Studio Explorer\n\n'
-        '让我们在<i>package.json</i>中添加以下脚本来运行应用：\n\n'
-        '```json\n'
-        '{\n'
-        '  //...\n'
-        '  "scripts": {\n'
-        '    "start": "node index.js", // highlight-line\n'
-        '    "dev": "node --watch index.js", // highlight-line\n'
-        '    // ...\n'
-        '  }\n'
-        '}\n'
-        '```\n',
-    )],
-}
-
-ZH_NOTE = ("> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）"
-           "对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；"
-           "右侧/下方英文为同一章节的官方英文原文。\n\n")
-EN_NOTE = ("> This page is the official Chinese translation of the corresponding chapter of the "
-           "Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), "
-           "reproduced as-is for non-commercial study within our school only; "
-           "the English shown beside/below is the official English original of the same chapter.\n\n")
-
-# 官方已废弃（part 6e）或英文独有（part 9e，无中文）的章节不收录
-SKIP = {"6e"}
 
 # 每章：字母、标题、预计课时（1 period = 45 分钟）。标题取自该章官方小节标题。
 SECTIONS = {
@@ -102,19 +33,27 @@ SECTIONS = {
           ("c", "调试与 MongoDB", 4), ("d", "生产部署与 lint", 2)],
     "4": [("a", "项目结构与测试起步", 3), ("b", "单元与集成测试", 4),
           ("c", "集合关联与用户", 3), ("d", "登录与令牌认证", 3)],
-    "5": [("a", "登录表单与令牌", 3), ("b", "组件进阶与表单状态", 3),
-          ("c", "React 组件测试", 4), ("d", "Playwright 端到端测试", 3),
-          ("e", "Cypress 端到端测试", 2)],
-    "6": [("a", "Flux 架构与 Redux", 3), ("b", "Redux Toolkit 进阶", 3),
-          ("c", "异步操作与 redux-thunk", 3), ("d", "React Query 数据管理", 3)],
-    "7": [("a", "React Router 路由", 3), ("b", "自定义 Hook", 3),
-          ("c", "UI 组件库", 2), ("d", "Webpack 与打包", 3),
-          ("e", "类组件与虚拟 DOM", 2), ("f", "综合练习 7.9–7.21", 2)],
+    "5": [("a", "登录表单与令牌", 3),
+          ("b", "组件进阶与表单状态", 3),
+          ("c", "React 组件测试", 4),
+          ("d", "Playwright 端到端测试", 3),
+          ("e", "React Router 与 UI 库", 3)],
+    "6": [("a", "Flux 架构与 Zustand", 3),
+          ("b", "Zustand 进阶与测试", 3),
+          ("c", "TanStack Query 与 Context", 3),
+          ("d", "Redux（旧版教材，已移出主线）", 3)],
+    "7": [("a", "React Hook 进阶", 3),
+          ("b", "打包工具：Vite 与 esbuild", 3),
+          ("c", "类组件与其他专题", 2),
+          ("d", "扩展 BlogList 练习", 2)],
     "8": [("a", "GraphQL 与 Apollo Server", 3), ("b", "Apollo Client 与缓存", 3),
           ("c", "GraphQL 后端与用户", 3), ("d", "登录与缓存更新", 2),
           ("e", "Fragments 与订阅", 3)],
-    "9": [("a", "TypeScript 核心概念", 2), ("b", "类型系统入门", 3),
-          ("c", "类型进阶与工具链", 3), ("d", "React 与 TypeScript", 3)],
+    "9": [("a", "TypeScript 核心概念", 2),
+          ("b", "类型系统入门", 3),
+          ("c", "类型进阶与工具链", 3),
+          ("d", "React 与 TypeScript", 3),
+          ("e", "在现有代码库上工作", 3)],
     "10": [("a", "React Native 入门", 3), ("b", "核心组件与样式", 3),
            ("c", "网络请求与 GraphQL", 2), ("d", "测试与扩展", 2)],
     "11": [("a", "持续集成概念", 2), ("b", "GitHub Actions 入门", 3),
@@ -143,13 +82,12 @@ PARTS = {
     "4": ("后端测试与用户认证",
           "我们继续后端的工作：第一大主题是为后端编写单元测试与集成测试，"
           "之后实现用户的认证（authentication）与授权（authorization）。"),
-    "5": ("React 测试与登录",
-          "我们回到前端：学习测试 React 代码的不同方式，并实现基于令牌的认证，让用户可以登录我们的应用。"),
-    "6": ("Redux 状态管理",
-          "应用变大后，状态管理应该移出 React 组件。这一部分介绍目前最流行的 React 应用状态管理方案 Redux。"),
-    "7": ("路由、样式与打包",
-          "这一部分涉及几个主题：React Router 与应用导航、更多添加 CSS 样式的办法、"
-          "Webpack 打包原理，以及钩子函数与自定义 Hook。"),
+    "5": ("React 测试、登录与路由",
+          "我们回到前端：实现基于令牌的登录，学习测试 React 代码的不同方式，并用 React Router 和 UI 库完善应用的界面。"),
+    "6": ("状态管理",
+          "应用变大后，状态管理应该移出 React 组件。这一部分介绍 Zustand、TanStack Query 和 Context；旧版的 Redux 教材保留在最后一章供查阅。"),
+    "7": ("Hook、打包与扩展专题",
+          "这一部分涉及几个主题：React 的更多 Hook 与自定义 Hook、打包工具 Vite 和 esbuild、类组件等扩展话题，以及继续完善 BlogList 应用的练习。"),
     "8": ("GraphQL",
           "这部分课程介绍 GraphQL：浏览器与服务器通信中 REST 的替代方案。"),
     "9": ("TypeScript",
@@ -168,151 +106,6 @@ PARTS = {
            "课程前几部分用的是 MongoDB 这类 NoSQL 文档数据库。这一部分回到关系型数据库，"
            "用 Node.js 配合开源世界第一的 PostgreSQL，并重点使用 Sequelize 库。"),
 }
-
-
-# ---------- vintage map ----------
-
-def ensure_vintage_map():
-    expected = 59  # 官方仓库 zh 全部章节（含 6e、7e、7f）
-    if os.path.exists(VINTAGE):
-        try:
-            if len(json.load(open(VINTAGE, encoding="utf8"))) >= expected:
-                return
-        except Exception:
-            pass
-    script = os.path.join(CACHE, "match_vintages.py")
-    if not os.path.exists(script):
-        sys.exit(f"缺 {VINTAGE}，也找不到 {script}，先按任务说明把匹配脚本放好")
-    print("vintage_map 不全，重跑匹配脚本（约 10 分钟）……", flush=True)
-    subprocess.run([sys.executable, "-u", script], check=True,
-                   stdout=open(os.path.join(CACHE, "match.log"), "w"),
-                   stderr=subprocess.STDOUT)
-
-
-# ---------- 清洗 ----------
-
-FENCE_RE = re.compile(r"^ {0,3}(```+|~~~+)")
-
-
-def strip_frontmatter(t):
-    return re.sub(r"\A---\n.*?\n---\n", "", t.strip(), count=1, flags=re.S)
-
-
-def split_fences(t):
-    """把文本拆成 [(is_fence, text), ...]，注释/包装处理只作用于非围栏段。"""
-    out, buf, fence = [], [], False
-    for line in t.split("\n"):
-        if FENCE_RE.match(line):
-            if fence:
-                out.append((False, "\n".join(buf)))
-                out.append((True, line))
-                buf, fence = [], False
-            else:
-                out.append((False, "\n".join(buf)))
-                out.append((True, line))
-                buf, fence = [], True
-        else:
-            buf.append(line)
-    out.append((False, "\n".join(buf)))
-    return out
-
-
-def remove_comments(t):
-    """去掉全部 <!-- ... --> HTML 注释（中文里是英文底稿，英文里按原样没有）。"""
-    return re.sub(r"<!--.*?-->", "", t, flags=re.S)
-
-
-def strip_wrappers(t):
-    """去掉页面外层包装 div（content/intro），保留语义块（tasks 等练习框）。围栏内不碰。"""
-    lines = t.split("\n")
-    stack, out, dropped = [], [], 0
-    fence = False
-    for line in lines:
-        if FENCE_RE.match(line):
-            fence = not fence
-            out.append(line)
-            continue
-        if fence:
-            out.append(line)
-            continue
-        s = line.strip()
-        if re.fullmatch(r'<div class="(content|intro)">', s):
-            stack.append(s)
-            dropped += 1
-            continue
-        if re.fullmatch(r'<div class="tasks">', s):
-            stack.append(s)
-            out.append(line)
-            continue
-        if s == "</div>" and stack:
-            kind = stack.pop()
-            if "tasks" in kind:
-                out.append(line)
-            else:
-                dropped += 1
-            continue
-        # 注释删掉后剩下的空标题（“### ”）一并去掉
-        if re.fullmatch(r"#{1,6}\s*", s):
-            continue
-        # 官方中文行首常带一个空格，去掉它（围栏外）
-        if line.startswith(" ") and not line.startswith("  "):
-            line = line[1:]
-        out.append(line)
-    return "\n".join(out), (len(stack), dropped)
-
-
-def fix_images(t):
-    def repl(m):
-        path = m.group(1)
-        base = "src/images/" if path.startswith("part-") else "src/content/images/"
-        return f"]({CDN}/{base}{path})"
-    t = re.sub(r"\]\((?:\.\./)+images/([^)\s]+)\)", repl, t)
-    # ../../assets/teht/44.png 这类练习图，在官方仓库 src/content/assets/ 下
-    t = re.sub(r"\]\((?:\.\./)+assets/([^)\s]+)\)",
-               lambda m: f"]({CDN}/src/content/assets/{m.group(1)})", t)
-    t = re.sub(r'src="(?:\.\./)+images/([^"]+)"',
-               lambda m: f'src="{CDN}/src/content/images/{m.group(1)}"', t)
-    return t
-
-
-def fix_links(t, lang):
-    """站内相对链接 → 官方站绝对链接（否则在本站会 404）。"""
-    def repl(m):
-        url = m.group(2)
-        if url.startswith("/zh/") or url.startswith("/en/"):
-            return f"]({SITE}{url}"
-        return f"]({SITE}/{'zh' if lang == 'zh' else 'en'}{url}"
-    t = re.sub(r"(\]\()(/[^)#\s]*)", repl, t)
-    # ](../part2) 这种指向前后一部分页面的相对链接
-    lang_seg = "zh" if lang == "zh" else "en"
-    t = re.sub(r"(\]\()((?:\.\./)+)((?:zh/|en/)?part\d[^)#\s]*)",
-               lambda m: f"]({SITE}/{lang_seg}/{m.group(3)}", t)
-    return t
-
-
-def clean_md(src, lang):
-    t = strip_frontmatter(src)
-    # 1) 注释删除按围栏分段做（不碰代码示例）
-    texts = []
-    for is_fence, seg in split_fences(t):
-        texts.append(seg if is_fence else remove_comments(seg))
-    t = "\n".join(texts)
-    # 2) 包装 div 剥除要通篇做（开标签和闭标签可能隔着代码围栏）
-    t, (unclosed, dropped) = strip_wrappers(t)
-    t = fix_images(t)
-    t = fix_links(t, lang)
-    t = re.sub(r"\n{3,}", "\n\n", t)  # 连续空行压成一个
-    return t.strip() + "\n", unclosed, dropped
-
-
-def en_text(part, letter, entry):
-    path = f"src/content/{part}/en/part{part}{letter}.md"
-    if entry["mode"] == "head":
-        with open(os.path.join(REPO, path), encoding="utf8") as f:
-            return f.read()
-    r = subprocess.run(["git", "-C", REPO, "show", f"{entry['commit']}:{path}"],
-                       capture_output=True, text=True, check=True)
-    return r.stdout
 
 
 # ---------- 结构对齐检查（软性：统计 + 超阈值报警，不中止） ----------
@@ -528,52 +321,24 @@ def official_links(part):
 
 
 def build():
-    errors, warns, stats = [], [], []
+    errors = []
     os.makedirs(OUT, exist_ok=True)
-    ensure_vintage_map()
-    vintage = json.load(open(VINTAGE, encoding="utf8"))
     practice, perr = load_practice()
     errors += perr
     n_code = verify_code_practice(practice)  # 先用 node 实跑验证，再写 course.json
 
-    # 1. 章节页
-    n_pages, para_equal = 0, 0
+    # 1. 章节页（只核对在不在，正文不改）
     used_items = []
     for part, sections in SECTIONS.items():
         for letter, title, periods in sections:
-            key = f"{part}{letter}"
-            if key in SKIP:
-                continue
-            if key not in vintage:
-                errors.append(f"{key}：vintage_map 里没有（先跑 match_vintages.py）")
-                continue
-            entry = vintage[key]
             pid = f"fso-{part}{letter}"
-            zh_src = open(os.path.join(REPO, f"src/content/{part}/zh/part{part}{letter}.md"), encoding="utf8").read()
-            zh, zh_u, _ = clean_md(zh_src, "zh")
-            # 官方中文翻译落后于英文新版的两处：由我们补译，保证逐段对齐（锚点失效时报错，不静默）
-            for old, new in ZH_PATCHES.get(key, []):
-                if old not in zh:
-                    errors.append(f"{pid}：ZH_PATCH 锚点没找到，补丁没法应用")
-                else:
-                    zh = zh.replace(old, new, 1)
-            en_src = en_text(part, letter, entry)
-            en, en_u, _ = clean_md(en_src, "en")
-            if zh_u or en_u:
-                warns.append(f"{pid}：包装 div 未配平（zh {zh_u} / en {en_u}）")
-            open(os.path.join(OUT, pid + ".md"), "w", encoding="utf8").write(ZH_NOTE + zh)
-            open(os.path.join(OUT, pid + ".en.md"), "w", encoding="utf8").write(EN_NOTE + en)
-            st = compare_structure(EN_NOTE + en, ZH_NOTE + zh)
-            stats.append((pid, entry["mode"], entry["score"], st))
-            if st["paras"][0] == st["paras"][1]:
-                para_equal += 1
-            elif st["paras"][2] > 0.10:
-                warns.append(f"{pid}：中英段落数偏差 >10%（en {st['paras'][0]} / zh {st['paras'][1]}）")
-            if st["headings"][0] != st["headings"][1] or not st["headings"][2]:
-                warns.append(f"{pid}：标题数或层级不一致（en {st['headings'][0]} / zh {st['headings'][1]}）")
-            used_items.append({"id": pid, "part": part, "letter": letter, "title": title,
-                               "periods": periods})
-            n_pages += 1
+            for suffix in (".md", ".en.md"):
+                if not os.path.exists(os.path.join(OUT, pid + suffix)):
+                    errors.append(f"{pid}：缺页面 {pid}{suffix}")
+            used_items.append({"id": pid, "part": part, "letter": letter, "title": title, "periods": periods})
+    for item_id in practice:
+        if item_id not in {u["id"] for u in used_items}:
+            errors.append(f"练手题挂在不存在的条目上：{item_id}")
 
     # 2. 自编双语页（guide / closing）
     for pid, title in [("guide", "学习指南"), ("closing", "结课指引")]:
@@ -593,7 +358,7 @@ def build():
     old = json.load(open(os.path.join(OUT, "course.json"), encoding="utf8"))
     modules = [{
         "id": "start", "title": "开始之前",
-        "summary": "官方双语课程怎么在站内学、练习怎么做、证书怎么拿，先看这一页。",
+        "summary": "双语课程怎么在站内学、练习怎么做、证书怎么拿，先看这一页。",
         "items": [{
             "id": "guide", "kind": "reading", "title": "开始之前：这门课怎么学", "periods": 1,
             "pages": [{"id": "guide", "title": "学习指南"}], "videos": [],
@@ -654,8 +419,8 @@ def build():
         "hours": f"约 {round(total_periods * 45 / 60)} 小时",
         "summary": old.get("summary", ""),
         "tags": old.get("tags", []),
-        "license": ("教材正文为 Full Stack Open 官方内容（© University of Helsinki，CC BY-NC-SA 3.0），"
-                    "官方中文翻译与官方英文原文均按原样收录，仅供校内非商业学习交流；"
+        "license": ("教材正文为 Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0，见官方内容仓库的 LICENSE）；"
+                    "中文为海纳协会机器辅助翻译的非官方译文，按同一协议共享，仅供非商业学习；配图来自官方内容仓库（转为 WebP）；"
                     "导览与练习题 © 海纳协会。"),
         "intro": old.get("intro", {}),
         "links": [
@@ -677,8 +442,13 @@ def build():
             print("  -", e, file=sys.stderr)
         sys.exit(1)
 
+    for m in course["modules"]:
+        for it in m["items"]:
+            if it["id"] == "fso-6d":
+                it["optional"] = True  # 上游已移出课程的旧教材
     with open(os.path.join(OUT, "course.json"), "w", encoding="utf8") as f:
-        json.dump(course, f, ensure_ascii=False, indent=1)
+        json.dump(course, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
     # 4. 汇报统计
     n_items = sum(len(m["items"]) for m in modules)
@@ -686,18 +456,7 @@ def build():
     n_q = sum(len(it["practice"]) for m in modules for it in m["items"])
     print(f"course.json：{len(modules)} 个模块、{n_items} 个条目、{n_all_pages} 个页面；"
           f"练手题 {n_q} 道（其中代码题 {n_code} 道，node 实跑通过）")
-    print(f"章节页：{n_pages} 章双语；条目 periods 合计 {total_periods}（{round(total_periods * 45 / 60)} 小时）")
-    print(f"中英段落数一致的章节：{para_equal}/{n_pages}")
-    if warns:
-        print(f"警告 {len(warns)} 条：")
-        for w in warns:
-            print("  -", w)
-    # 每部分章节数
-    by_part = {}
-    for it in used_items:
-        by_part.setdefault(it["part"], []).append(it["letter"])
-    print("各部分章节：", {p: "".join(ls) for p, ls in sorted(by_part.items(), key=lambda x: int(x[0]))})
-    return stats
+    print(f"章节页：{len(used_items)} 章双语；条目 periods 合计 {total_periods}（{round(total_periods * 45 / 60)} 小时）")
 
 
 if __name__ == "__main__":

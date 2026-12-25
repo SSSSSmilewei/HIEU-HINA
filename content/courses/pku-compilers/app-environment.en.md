@@ -214,7 +214,7 @@ Then install `gdb-multiarch` inside the container—for debugging a RISC-V progr
 apt install gdb-multiarch
 ```
 
-?> Considering that you have installed additional software in this container, you can remove the `--rm` option when starting the container, in case you accidentally exit the container and all changes in the container are lost.
+> **Note:** Considering that you have installed additional software in this container, you can remove the `--rm` option when starting the container, in case you accidentally exit the container and all changes in the container are lost.
 
 After that, you need to use your compiler to generate RISC-V assembly, and then, using the method mentioned earlier, use `clang` and `ld.lld` to generate a RISC-V ELF executable. After that, run this program as follows (assuming the generated RISC-V program is called `hello`):
 

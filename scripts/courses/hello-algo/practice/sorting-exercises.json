@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-selection-unstable",
+  "type": "choice",
+  "origin": "official",
+  "title": "相等元素会换位吗",
+  "prompt": "数组 `[2a, 2b, 1]`（`2a`、`2b` 数值都是 2），选择排序第一轮结束后是？",
+  "options": [
+   "`[1, 2b, 2a]`",
+   "`[1, 2a, 2b]`",
+   "`[2a, 1, 2b]`",
+   "`[2a, 2b, 1]`"
+  ],
+  "answer": 0,
+  "explain": "最小值 1 和首位的 `2a` 直接交换，`2a` 越过了 `2b`，说明选择排序不稳定。"
+ },
+ {
+  "id": "q-merge-sort",
+  "type": "code",
+  "origin": "official",
+  "title": "实现归并排序",
+  "prompt": "输入一行整数，用归并排序从小到大排列后输出（空格分隔）。不要调用 `sorted` 或 `sort`。\n\n样例输入：\n\n```\n5 2 4 1 3\n```\n\n样例输出：\n\n```\n1 2 3 4 5\n```",
+  "lang": "python",
+  "starter": "def merge_sort(a):\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    left = merge_sort(a[:mid])\n    right = merge_sort(a[mid:])\n    # 用两个指针合并 left 和 right\n    return a\n\nprint(*merge_sort(list(map(int, input().split()))))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "5 2 4 1 3\n",
+    "stdout": "1 2 3 4 5\n"
+   },
+   {
+    "name": "单个元素",
+    "stdin": "8\n",
+    "stdout": "8\n"
+   },
+   {
+    "name": "倒序",
+    "stdin": "9 7 5 3 1\n",
+    "stdout": "1 3 5 7 9\n"
+   },
+   {
+    "name": "有重复",
+    "stdin": "2 2 1 1 3 3\n",
+    "stdout": "1 1 2 2 3 3\n"
+   },
+   {
+    "name": "含负数",
+    "stdin": "0 -10 7 -3 7\n",
+    "stdout": "-10 -3 0 7 7\n"
+   }
+  ],
+  "hint": "`res += left[i:]` 和 `res += right[j:]`。",
+  "explain": "取两段当前较小者放入结果，一段用完后把另一段剩余部分整个接上。忘记接剩余部分会丢元素。"
+ },
+ {
+  "id": "q-counting-sort",
+  "type": "code",
+  "origin": "official",
+  "title": "实现计数排序",
+  "prompt": "第一行输入 `K`，第二行输入若干个 `0` 到 `K` 之间的整数。用计数排序从小到大输出（空格分隔），不要比较元素大小，也不要调用排序函数。\n\n样例输入：\n\n```\n5\n3 1 5 1 0\n```\n\n样例输出：\n\n```\n0 1 1 3 5\n```",
+  "lang": "python",
+  "starter": "k = int(input())\nnums = list(map(int, input().split()))\n\ncounter = [0] * (k + 1)\n# 第一遍计数，第二遍按下标从小到大写回\n\nprint(*nums)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "5\n3 1 5 1 0\n",
+    "stdout": "0 1 1 3 5\n"
+   },
+   {
+    "name": "K = 0",
+    "stdin": "0\n0 0 0\n",
+    "stdout": "0 0 0\n"
+   },
+   {
+    "name": "有空缺的值",
+    "stdin": "10\n10 0 10 5\n",
+    "stdout": "0 5 10 10\n"
+   },
+   {
+    "name": "单个元素",
+    "stdin": "3\n2\n",
+    "stdout": "2\n"
+   },
+   {
+    "name": "大量重复",
+    "stdin": "2\n2 1 0 2 1 0 2\n",
+    "stdout": "0 0 1 1 2 2 2\n"
+   }
+  ],
+  "hint": "写回时可用 `nums[i:i+c] = [v] * c`，或者新建一个结果列表。",
+  "explain": "元素值直接做下标；按 0～K 扫描计数数组，出现几次就写几个。计数数组长度要开 `K + 1`。"
+ }
+]

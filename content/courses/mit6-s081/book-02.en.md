@@ -96,7 +96,7 @@ Xv6 is implemented as a monolithic kernel, like most Unix operating systems. Thu
 |  | spinlock.c | Locks that don't yield the CPU. |
 |  | string.c | C string and byte-array library. |
 
-*Figure 3: Xv6 kernel source files.*
+*Figure 2.2: Xv6 kernel source files.*
 
 The xv6 kernel source is in the `kernel/` sub-directory. Figure 2.2 lists the files, divided into the major areas of kernel responsibility: starting the system (booting), creating and controlling processes, handling traps (interrupts and system calls), allocating memory and configuring virtual addresses, controlling devices, and managing the file-system.
 
@@ -160,5 +160,4 @@ Most operating systems have adopted the process concept, and most processes look
 
 ### 2.9 Exercises
 
-- Add a system call to xv6
-- that returns the amount of free memory available.
+- Add a system call to xv6 that returns the amount of free memory available.

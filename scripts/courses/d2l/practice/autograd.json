@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "梯度累积",
+  "prompt": "连续两次对同一个参数做反向传播而不清零，`x.grad` 里是什么？",
+  "options": [
+   "两次梯度之和",
+   "只有第二次的梯度",
+   "只有第一次的梯度",
+   "两次梯度的平均值"
+  ],
+  "answer": 0,
+  "explain": "PyTorch 默认累积梯度，所以训练循环里要调用 `zero_()` 或 `zero_grad()`。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "手算梯度",
+  "prompt": "`y = 2 * torch.dot(x, x)`，`x = [0., 1., 2.]`。反向传播后 `x.grad` 的最后一个元素是多少？",
+  "answer": [
+   "8",
+   "8.0"
+  ],
+  "explain": "$y=2\\mathbf{x}^\\top\\mathbf{x}$，梯度是 $4\\mathbf{x}$，最后一个元素是 $4\\times 2=8$。"
+ }
+]

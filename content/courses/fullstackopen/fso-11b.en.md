@@ -1,8 +1,8 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 Before we start playing with GitHub Actions, let's have a look at what they are and how do they work.
 
-GitHub Actions work on a basis of [workflows](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/introduction-to-github-actions#workflows). A workflow is a series of [jobs](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/introduction-to-github-actions#jobs) that are run when a certain triggering [event](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/introduction-to-github-actions#events) happens. The jobs that are run then themselves contain instructions for what GitHub Actions should do.
+GitHub Actions operate on [workflows](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/introduction-to-github-actions#workflows). A workflow is a series of [jobs](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/introduction-to-github-actions#jobs) that run when a specific [event](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/introduction-to-github-actions#events) triggers them. Each job contains its own set of instructions that tell GitHub Actions what to do.
 
 A typical execution of a workflow looks like this:
 
@@ -17,20 +17,20 @@ In general, to have CI operate on a repository, we need a few things:
 - A repository (obviously)
 - Some definition of what the CI needs to do:
   This can be in the form of a specific file inside the repository or it can be defined in the CI system
-- The CI needs to be aware that the repository (and the file within it) exist
+- The CI needs to be aware that the repository (and the configuration file within it) exist
 - The CI needs to be able to access the repository
 - The CI needs permissions to perform the actions it is supposed to be able to do:
   For example, if the CI needs to be able to deploy to a production environment, it needs <i>credentials</i> for that environment.
 
 That's the traditional model at least, we'll see in a minute how GitHub Actions short-circuit some of these steps or rather make it such that you don't have to worry about them!
 
-GitHub Actions have a great advantage over self-hosted solutions: the repository is hosted with the CI provider. In other words, Github provides both the repository and the CI platform. This means that if we've enabled actions for a repository, GitHub is already aware of the fact that we have workflows defined and what those definitions look like.
+GitHub Actions have a great advantage over self-hosted solutions: the repository is hosted with the CI provider. In other words, GitHub provides both the repository and the CI platform. This means that if we've enabled actions for a repository, GitHub is already aware of the fact that we have workflows defined and what those definitions look like.
 
 <div class="tasks">
 
 ### Exercise 11.2.
 
-In most exercises of this part, we are building a CI/CD pipeline for a small project found in [this example project repository](https://github.com/smartlyio/fullstackopen-cicd).
+In most exercises of this part, we are building a CI/CD pipeline for a small project found in [this example project repository](https://github.com/fullstack-hy2020/full-stack-open-pokedex).
 
 #### 11.2 The example project
 
@@ -38,15 +38,17 @@ The first thing you'll want to do is to fork the example repository under your n
 
 To fork the repository, you can click on the Fork button in the top-right area of the repository view next to the Star button:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/1.png)
+![](/learn/fullstackopen/img/i-11-1.webp)
 
 Once you've clicked on the Fork button, GitHub will start the creation of a new repository called <code>{github_username}/full-stack-open-pokedex</code>.
 
-Once the process has been finished, you should be redirected to your brand new repository:
+Once the process has been finished, you should be redirected to your brand-new repository:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/2.png)
+![](/learn/fullstackopen/img/i-11-2.webp)
 
 Clone the project now to your machine. As always, when starting with a new code, the most obvious place to look first is the file <code>package.json</code> 
+
+<i>**NOTE** since the project is already a bit old, you need Node 16 to work with it!</i>
 
 Try now the following:
 - install dependencies (by running <code>npm install</code>)
@@ -54,7 +56,9 @@ Try now the following:
 - run tests
 - lint the code 
 
-You might notice that project contains some broken tests and linting errors. **Just leave them as they are for now.** We will get around those later in the exercises.
+You might notice that the project contains some broken tests and linting errors. **Just leave them as they are for now.** We will get around those later in the exercises.
+
+**NOTE** the tests of the project have been made with [Jest](https://jestjs.io/). The course material in [part 5](https://fullstackopen.com/en/part5/testing_react_apps) uses [Vitest](https://vitest.dev/guide/). From the usage point of view, the libraries have barely any difference. 
 
 As you might remember from [part 3](https://fullstackopen.com/en/part3/deploying_app_to_internet#frontend-production-build), the React code <i>should not</i> be run in development mode once it is deployed in production. Try now the following
 - create a production <i>build</i> of the project
@@ -62,9 +66,9 @@ As you might remember from [part 3](https://fullstackopen.com/en/part3/deploying
 
 Also for these two tasks, there are ready-made npm scripts in the project!
 
-Study the structure of the project for a while. As you notice both the frontend and the backend code is now [in the same repository](https://fullstackopen.com/en/part7/class_components_miscellaneous#frontend-and-backend-in-the-same-repository). In earlier parts of the course we had a separate repository for both, but having those in the same repository makes things much simpler when setting up a CI environment. 
+Study the structure of the project for a while. As you notice both the frontend and the backend code are now [in the same repository](https://fullstackopen.com/en/part7/class_components_miscellaneous#frontend-and-backend-in-the-same-repository). In earlier parts of the course we had a separate repository for both, but having those in the same repository makes things much simpler when setting up a CI environment. 
 
-In contrast to most projects in this course, the frontend code <i>does not use</i> create-react-app, but it has a relatively simple [webpack](https://fullstackopen.com/en/part7/webpack) configuration that takes care of creating the development environment and creating the production bundle.
+In contrast to most projects in this course, the frontend code <i>does not use</i> Vite but it has a relatively simple [Webpack](https://fullstackopen.com/en/part7/webpack) configuration that takes care of creating the development environment and creating the production bundle.
 
 </div>
 
@@ -104,24 +108,23 @@ name: Hello World!
 on:
   push:
     branches:
-      - master
-      # note that your "main" branch might be called main instead of master
+      - main
 
 jobs:
   hello_world_job:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
       - name: Say hello
         run: |
           echo "Hello World!"
 ```
 
-In this example, the trigger is a push to the main branch, which in our project is called <i>master</i>. (Your main branch could be called <i>main</i> or <i>master</i>).  There is one job named <i>hello\_world\_job</i>, it will be run in a virtual environment with Ubuntu 20.04. The job has just one step named "Say hello", which will run the <code>echo "Hello World!"</code> command in the shell.
+There is one job named <i>hello\_world\_job</i>, it will be run in a virtual environment with Ubuntu 20.04. The job has just one step named "Say hello", which will run the <code>echo "Hello World!"</code> command in the shell.
 
 So you may ask, when does GitHub trigger a workflow to be started? There are plenty of [options](https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows) to choose from, but generally speaking, you can configure a workflow to start once:
 
 - An <i>event on GitHub</i> occurs such as when someone pushes a commit to a repository or when an issue or pull request is created
-- A <i>scheduled event</i>, that is specified using the [cron]( https://en.wikipedia.org/wiki/Cron)-syntax, happens
+- A <i>scheduled event</i>, that is specified using the [cron](https://en.wikipedia.org/wiki/Cron)-syntax, happens
 - An <i>external event</i> occurs, for example, a command is performed in an external application such as [Slack](https://slack.com/) or [Discord](https://discord.com/) messaging app
 
 To learn more about which events can be used to trigger workflows, please refer to GitHub Action's [documentation](https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows).
@@ -130,31 +133,31 @@ To learn more about which events can be used to trigger workflows, please refer 
 
 ### Exercises 11.3-11.4.
 
-To tie this all together, let us now get Github Actions up and running in the example project!
+To tie this all together, let us now get GitHub Actions up and running in the example project!
 
 #### 11.3 Hello world!
 
-Create a new Workflow which outputs "Hello World!" to the user. For the setup, you should create the directory <code>.github/workflows</code> and a file <code>hello.yml</code> to your repository.
+Create a new Workflow that outputs "Hello World!" to the user. For the setup, you should create the directory <code>.github/workflows</code> and a file <code>hello.yml</code> to your repository.
 
 To see what your GitHub Action workflow has done, you can navigate to the **Actions** tab in GitHub where you should see the workflows in your repository and the steps they implement. The output of your Hello World workflow should look something like this with a properly configured workflow.
 
-![A properly configured Hello World workflow](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/3.png)
+![A properly configured Hello World workflow](/learn/fullstackopen/img/i-11-3.webp)
 
 You should see the "Hello World!" message as an output. If that's the case then you have successfully gone through all the necessary steps. You have your first GitHub Actions workflow active! 
 
-Note that GitHub Actions also gives you information what is the exact environment (operating system, and it's [setup](https://github.com/actions/virtual-environments/blob/ubuntu18/20201129.1/images/linux/Ubuntu1804-README.md)) where your workflow is run. This is important since if something surprising happens, it makes debugging so much easier if you can reproduce all the steps in your machine!
+Note that GitHub Actions also informs you on the exact environment (operating system, and its [setup](https://github.com/actions/virtual-environments/blob/ubuntu18/20201129.1/images/linux/Ubuntu1804-README.md)) where your workflow is run. This is important since if something surprising happens, it makes debugging so much easier if you can reproduce all the steps in your machine!
 
 #### 11.4 Date and directory contents
 
-Extend the workflow with steps that print the date and current directory content in long format. 
+Extend the workflow with steps that print the date and current directory content in the long format. 
 
 Both of these are easy steps, and just running commands [date](https://man7.org/linux/man-pages/man1/date.1.html) and [ls](https://man7.org/linux/man-pages/man1/ls.1.html) will do the trick.
 
 Your workflow should now look like this
 
-![Date and dir content in workflow](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/4.png)
+![Date and dir content in the workflow](/learn/fullstackopen/img/i-11-4.webp)
 
-As the output of command <code>ls -l</code> shows, by default, the virtual environment that runs our workflow <i>does not</i> have any code!
+As the output of the command <code>ls -l</code> shows, by default, the virtual environment that runs our workflow <i>does not</i> have any code!
 
 </div>
 
@@ -162,9 +165,9 @@ As the output of command <code>ls -l</code> shows, by default, the virtual envir
 
 After completing the first exercises, you should have a simple but pretty useless workflow set up. Let's make our workflow do something useful.
 
-Let's implement a Github Action that will lint the code. If the checks don't pass, Github Actions will show a red status. 
+Let's implement a GitHub Action that will lint the code. If the checks don't pass, GitHub Actions will show a red status. 
 
-At start, the workflow that we will save to file <code>pipeline.yml</code> looks like this:
+At the start, the workflow that we will save to file <code>pipeline.yml</code> looks like this:
 
 ```yml
 name: Deployment pipeline
@@ -172,8 +175,7 @@ name: Deployment pipeline
 on:
   push:
     branches:
-      - master
-      # note that your "main" branch might be called main instead of master
+      - main
 
 jobs:
 ```
@@ -182,7 +184,7 @@ Before we can run a command to lint the code, we have to perform a couple of act
 
 #### Setting up the environment
 
-Setting up the environment is an important task while configuring a pipeline. We're going to use an <code>ubuntu-20.04</code> virtual environment because this is the version of Ubuntu we're going to be running in production. 
+Setting up the environment is an important task while configuring a pipeline. We're going to use an <code>ubuntu-latest</code> virtual environment because this is the version of Ubuntu we're going to be running in production. 
 
 It is important to replicate the same environment in CI as in production as closely as possible, to avoid situations where the same code works differently in CI and production, which would effectively defeat the purpose of using CI.
 
@@ -196,32 +198,32 @@ name: Deployment pipeline
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   simple_deployment_pipeline: # highlight-line
-    runs-on: ubuntu-20.04 # highlight-line
+    runs-on: ubuntu-latest # highlight-line
     steps: # highlight-line
-      - uses: actions/checkout@v3 # highlight-line
+      - uses: actions/checkout@v4 # highlight-line
 ```
 
 The [uses](https://docs.github.com/en/free-pro-team@latest/actions/reference/workflow-syntax-for-github-actions#jobsjob_idstepsuses) keyword tells the workflow to run a specific <i>action</i>. An action is a reusable piece of code, like a function. Actions can be defined in your repository in a separate file or you can use the ones available in public repositories. 
 
-Here we're using a public action [actions/checkout](https://github.com/actions/checkout) and we specify a version (<code>@v3</code>) to avoid potential breaking changes if the action gets updated. The <code>checkout</code> action does what the name implies: it checkouts the project source code from git.
+Here we're using a public action [actions/checkout](https://github.com/actions/checkout) and we specify a version (<code>@v4</code>) to avoid potential breaking changes if the action gets updated. The <code>checkout</code> action does what the name implies: it checkouts the project source code from Git.
 
-Secondly, as the application is written in JavaScript, Node.js must be set up to be able to utilize the commands that are specified in <code>package.json</code>. To set up Node.js, [actions/setup-node](https://github.com/actions/setup-node) action can be used. Version <code>16</code> is selected because it is the version the application is using in the production environment.
+Secondly, as the application is written in JavaScript, Node.js must be set up to be able to utilize the commands that are specified in <code>package.json</code>. To set up Node.js, [actions/setup-node](https://github.com/actions/setup-node) action can be used. Version <code>20</code> is selected because it is the version the application is using in the production environment.
 
 ```yml
 # name and trigger not shown anymore...
 
 jobs:
   simple_deployment_pipeline:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3 # highlight-line
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4 # highlight-line
         with: # highlight-line
-          node-version: '16' # highlight-line
+          node-version: '20' # highlight-line
 ```
 
 As we can see, the [with](https://docs.github.com/en/free-pro-team@latest/actions/reference/workflow-syntax-for-github-actions#jobsjob_idstepswith) keyword is used to give a "parameter" to the action. Here the parameter specifies the version of Node.js we want to use.
@@ -231,13 +233,13 @@ Lastly, the dependencies of the application must be installed. Just like on your
 ```yml
 jobs:
   simple_deployment_pipeline:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '16'
-      - name: npm install # highlight-line
+          node-version: '20'
+      - name: Install dependencies # highlight-line
         run: npm install # highlight-line
 ```
 
@@ -250,17 +252,25 @@ After the environment has been set up we can run all the scripts from <code>pack
 ```yml
 jobs:
   simple_deployment_pipeline:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '16'
-      - name: npm install 
+          node-version: '20'
+      - name: Install dependencies 
         run: npm install  
-      - name: lint  # highlight-line
+      - name: Check style  # highlight-line
         run: npm run eslint # highlight-line
 ```
+
+Note that the _name_ of a step is optional, if you define a step as follows
+
+```yml
+- run: npm run eslint
+```
+
+the command that is run is used as the default name.
 
 <div class="tasks">
 
@@ -272,7 +282,7 @@ Implement or <i>copy-paste</i> the "Lint" workflow and commit it to the reposito
 
 Push your code and navigate to "Actions" tab and click on your newly created workflow on the left. You should see that the workflow run has failed:
 
-![Linting to workflow](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/5.png)
+![Linting to workflow](/learn/fullstackopen/img/i-11-5.webp)
 
 #### 11.6 Fix the code
 
@@ -282,13 +292,13 @@ A couple of hints. One of the errors is best to be fixed by specifying proper <i
 
 Make the necessary changes to the source code so that the lint workflow passes. Once you commit new code the workflow will run again and you will see updated output where all is green again:
 
-![Lint error fixed](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/6.png)
+![Lint error fixed](/learn/fullstackopen/img/i-11-6.webp)
 
 #### 11.7 Building and testing
 
 Let's expand on the previous workflow that currently does the linting of the code. Edit the workflow and similarly to the lint command add commands for build and test. After this step outcome should look like this
 
-![tests fail...](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/7.png)
+![tests fail...](/learn/fullstackopen/img/i-11-7.webp)
 
 As you might have guessed, there are some problems in code...
 
@@ -298,15 +308,57 @@ Investigate which test fails and fix the issue in the code (do not change the te
 
 Once you have fixed all the issues and the Pokedex is bug-free, the workflow run will succeed and show green!
 
-![tests fixed](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/8.png)
+![tests fixed](/learn/fullstackopen/img/i-11-8.webp)
 
-#### 11.9 Simple end to end -tests
+#### 11.9 Simple end-to-end tests
 
-The current set of tests use [Jest](https://jestjs.io/) to ensure that the React components work as intended. This is exactly the same thing that is done in section [Testing React apps](https://fullstackopen.com/en/part5/testing_react_apps) of part 5. 
+The current set of tests uses [Jest](https://jestjs.io/) to ensure that the React components work as intended. This is essentially the same thing that is done in the section [Testing React apps](https://fullstackopen.com/en/part5/testing_react_apps) of part 5 with [Vitest](https://vitest.dev/). 
 
-Testing components in isolation is quite useful but that still does not ensure that the system as a whole works as we wish. To have more confidence about this, let us write a couple of really simple end to end -tests with the [Cypress](https://www.cypress.io/) library similarly what we do in section [End to end testing](https://fullstackopen.com/en/part5/end_to_end_testing) of part 5. 
+Testing components in isolation is quite useful but that still does not ensure that the system as a whole works as we wish. To have more confidence about this, let us write a couple of really simple end-to-end tests similarly we did in section [part 5](https://fullstackopen.com/en/part5/). You could use [Playwright](https://playwright.dev/) or [Cypress](https://www.cypress.io/) for the tests.
 
-So, setup Cypress (you'll find [here](https://fullstackopen.com/en/part5/end_to_end_testing/) all info you need) and use this test at first:
+No matter which you choose, you should extend Jest-definition in package.json to prevent Jest from trying to run the e2e-tests. Assuming that directory _e2e-tests_ is used for e2e-tests, the definition is:
+
+```json
+{
+  // ...
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testPathIgnorePatterns": ["e2e-tests"] // highlight-line
+  }
+}
+```
+
+**Playwright**
+
+Set Playwright up (you'll find [here](https://fullstackopen.com/en/part5/end_to_end_testing_playwright) all the info you need) to your repository. Note that in contrast to part 5, you should now install Playwright to the same project with the rest of the code!
+
+Use this test first:
+
+```js
+const { test, describe, expect, beforeEach } = require('@playwright/test')
+
+describe('Pokedex', () => {
+  test('front page can be opened', async ({ page }) => {
+     await page.goto('')
+    await expect(page.getByText('ivysaur')).toBeVisible()
+    await expect(page.getByText('Pokémon and Pokémon character names are trademarks of Nintendo.')).toBeVisible()
+  })
+})
+```
+
+**Note** is that although the page renders the Pokemon names with an initial capital letter, the names are actually written with lowercase letters in the source, so you should test for <code>ivysaur</code> instead of <code>Ivysaur</code>!
+
+Define a npm script <code>test:e2e</code> for running the e2e tests from the command line.
+
+Remember that the Playwright tests <i>assume that the application is up and running</i> when you run the test! Instead of starting the app manually, you should now configure a <i>Playwright development server</i> to start the app while tests are executed, see [here](https://playwright.dev/docs/next/api/class-testconfig#test-config-web-server) how that can be done.
+
+Ensure that the test passes locally. 
+
+Once the end-to-end test works in your machine, include it in the GitHub Action workflow. That should be pretty easy by following [this](https://playwright.dev/docs/ci-intro#on-pushpull_request).
+
+**Cypress**
+
+Set Cypress up (you'll find [here](https://fullstackopen.com/en/part5/end_to_end_testing_cypress) all the info you need) and use this test first:
 
 ```js
 describe('Pokedex', function() {
@@ -320,58 +372,35 @@ describe('Pokedex', function() {
 
 Define a npm script <code>test:e2e</code> for running the e2e tests from the command line.
 
-**Note** do not include the word <i>spec</i> in the Cypress test file name, that would cause also Jest to run it, and it might cause problems. 
+**Note** is that although the page renders the Pokemon names with an initial capital letter, the names are actually written with lowercase letters in the source, so you should test for <code>ivysaur</code> instead of <code>Ivysaur</code>!
 
-**Note2** end to end tests are pretty slow and than can cause problems when run with the GitHub Actions. Slowness can be remedied by changing <i>App.jsx</i> to fetch a bit less Pokemons, eg. 50 works fine:
+Ensure that the test passes locally. Remember that the Cypress tests _assume that the application is up and running_ when you run the test! If you have forgotten the details, please see [part 5](https://fullstackopen.com/en/part5/end_to_end_testing) how to get up and running with Cypress.
 
-```js
-const { 
-  data: pokemonList, error, isLoading 
-} = useApi('https://pokeapi.co/api/v2/pokemon/?limit=50', mapResults) // highlight-line
-```
-
-The same change must be done in the test file <i>App.jest.spec.jsx</i>
-
-The change is now (16th September 2022) done in the repository, but if you have fetched the code earlier, there might still be a bigger number. 
-
-**Another thing to note** is that despite the page renders the Pokemon names by starting with a capital letter, the names are actually written with lower case letters in the source, so it is <code>ivysaur</code> instead of <code>Ivysaur</code>!
-
-Ensure that the test passes locally. Remember that the Cypress tests _assume that the application is up and running_ when you run the test! If you have forgotten the details (that happened to me too!), please see [part 5](https://fullstackopen.com/en/part5/end_to_end_testing) how to get up and running with Cypress.
-
-Once the end to end test works in your machine, include it in the GitHub Action workflow. By far the easiest way to do that is to use the ready-made action [cypress-io/github-action](https://github.com/cypress-io/github-action). The step that suits us is the following:
+Once the end-to-end test works in your machine, include it in the GitHub Action workflow. By far the easiest way to do that is to use the ready-made action [cypress-io/github-action](https://github.com/cypress-io/github-action). The step that suits us is the following:
 
 ```js
 - name: e2e tests
-  uses: cypress-io/github-action@v2
+  uses: cypress-io/github-action@v5
   with:
     command: npm run test:e2e
     start: npm run start-prod
     wait-on: http://localhost:5000
 ```
 
-Three options are used. [command](https://github.com/cypress-io/github-action#custom-test-command) specifies how to run Cypress tests. [start](https://github.com/cypress-io/github-action#start-server) gives npm script that starts the server and [wait-on](https://github.com/cypress-io/github-action#wait-on) says that before the tests are run, the server should have started in url <http://localhost:5000>.
+Three options are used: [command](https://github.com/cypress-io/github-action#custom-test-command) specifies how to run Cypress tests, [start](https://github.com/cypress-io/github-action#start-server) gives npm script that starts the server, and [wait-on](https://github.com/cypress-io/github-action#wait-on) says that before the tests are run, the server should have started on url <http://localhost:5000>.
 
-If you are using Cypress 10.X, you may need to revise the steps as follows:
-  
-```js
-- name: e2e tests
-  uses: cypress-io/github-action@v4
-  with:
-     build: npm run build
-     start: npm run start-prod
-     wait-on: http://localhost:5000
-```  
-  
-Once you are sure that the pipeline works, write another test that ensures that one can navigate from the main page to the page of a particular Pokemon, e.g. <i>ivysaur</i>. The test does not need to be a complex one, just check that when you navigate a link, the page has some right content, such as the string <i>chlorophyll</i> in the case of <i>ivysaur</i>.
+Note that you need to build the app in GitHub Actions before it can be started in production mode!
 
-**Note** also the Pokemon abilities are written with lower case letters, the capitalization is done in CSS, so <i>do not</i> search eg. for <i>Chlorophyll</i> but <i>chlorophyll</i>.
+**Once the pipeline works...**
 
-**Note2** that you should not try <i>bulbasaur</i>, for some reason the page of that particular Pokemon does not work properly...
+Once you are sure that the pipeline works, <i>write another test</i> that ensures that one can navigate from the main page to the page of a particular Pokemon, e.g. <i>ivysaur</i>. The test does not need to be a complex one, just check that when you navigate to a link, the page has some proper content, such as the string <i>chlorophyll</i> in the case of <i>ivysaur</i>.
+
+**Note** the Pokemon abilities are written with lowercase letters in the source code (the capitalization is done in CSS), so <i>do not</i> test for <i>Chlorophyll</i> but rather <i>chlorophyll</i>.
 
 The end result should be something like this
 
-![e2e tests](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/9.png)
+![e2e tests](/learn/fullstackopen/img/i-11-9.webp)
 
-End to end -tests are nice since they give us confidence that software works from the end user's perspective. The price we have to pay is the slower feedback time. Now executing the whole workflow takes quite much longer.
+End-to-end tests are nice since they give us confidence that software works from the end user's perspective. The price we have to pay is the slower feedback time. Now executing the whole workflow takes quite much longer.
 
 </div>

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-key-random",
+  "type": "choice",
+  "origin": "official",
+  "title": "随机数当 key",
+  "prompt": "列表项写成 `<li key={Math.random()}>`，会发生什么？",
+  "options": [
+   "每次渲染 `key` 都变，列表项全部重建，输入内容丢失",
+   "列表渲染的性能会更好，因为随机生成的 `key` 几乎绝对不会出现重复",
+   "只有第一次渲染正常，之后 React 拒绝更新",
+   "和用数据库 id 的效果完全一样"
+  ],
+  "answer": 0,
+  "explain": "`key` 的作用是在多次渲染间认出同一项，必须稳定。应使用数据自带的 id。"
+ },
+ {
+  "id": "q-arrow-brace",
+  "type": "choice",
+  "origin": "review",
+  "title": "箭头函数返回",
+  "prompt": "下面的代码为什么什么都没显示？\n\n```js\nconst items = people.map(p => {\n  <li key={p.id}>{p.name}</li>\n});\n```",
+  "options": [
+   "箭头函数用了花括号却没有写 `return`",
+   "`map` 不能返回 JSX",
+   "`key` 应该写在外层的 `<ul>` 标签上，写在 `<li>` 上会让整个列表被忽略",
+   "`people` 必须先用 `filter` 处理"
+  ],
+  "answer": 0,
+  "explain": "`=> {}` 是函数体，需要显式 `return`；`=> ()` 或 `=> <li/>` 才会隐式返回。"
+ },
+ {
+  "id": "q-filter-map",
+  "type": "code",
+  "lang": "javascript",
+  "origin": "review",
+  "title": "过滤再映射",
+  "prompt": "实现 `chemists(people)`：从人员数组中挑出 `profession` 为 `\"chemist\"` 的人，按原顺序返回他们的名字数组，**不能修改原数组**。\n\n输入：一行 JSON 数组。输出：结果数组的 JSON。\n\n样例输入 `[{\"name\":\"Ada\",\"profession\":\"mathematician\"},{\"name\":\"Mario\",\"profession\":\"chemist\"}]`，输出 `[\"Mario\"]`。",
+  "starter": "function chemists(people) {\n  // 在这里实现\n  return [];\n}\n\nconst people = JSON.parse(readLine());\nconsole.log(JSON.stringify(chemists(people)));\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "[{\"name\":\"Ada\",\"profession\":\"mathematician\"},{\"name\":\"Mario\",\"profession\":\"chemist\"}]\n",
+    "stdout": "[\"Mario\"]"
+   },
+   {
+    "name": "多个",
+    "stdin": "[{\"name\":\"A\",\"profession\":\"chemist\"},{\"name\":\"B\",\"profession\":\"poet\"},{\"name\":\"C\",\"profession\":\"chemist\"}]\n",
+    "stdout": "[\"A\",\"C\"]"
+   },
+   {
+    "name": "空数组",
+    "stdin": "[]\n",
+    "stdout": "[]"
+   },
+   {
+    "name": "无匹配",
+    "stdin": "[{\"name\":\"A\",\"profession\":\"poet\"}]\n",
+    "stdout": "[]"
+   }
+  ],
+  "hint": "先用 `filter`，再用 `map`。",
+  "explain": "`filter` 和 `map` 都返回新数组，这正是渲染列表时的常用组合。"
+ }
+]

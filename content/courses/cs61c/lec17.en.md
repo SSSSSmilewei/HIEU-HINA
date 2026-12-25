@@ -40,7 +40,9 @@ The simplest logic gates are **binary** or **unary** operators that take as inpu
 
 ![Cartoon AND gate symbol shaped like the letter D in AND, used as a mnemonic linking the gate outline to the word AND.](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate-mnemonic.png)
 
-*3. Graphical Representation[^mnemonic] [^mnemonic]: Mnemonic: The AND gate is shaped like the "D" in AN**D**.*
+*3. Graphical Representation[^mnemonic]*
+
+[^mnemonic]: Mnemonic: The AND gate is shaped like the "D" in AN**D**.
 
 >
 
@@ -63,8 +65,6 @@ The simplest logic gates are **binary** or **unary** operators that take as inpu
 ### Common Logic Gates
 
 Here are some common logic gates, many of which you have already seen as [C bitwise operations](#sec-c-bitwise-ops). For each we define its name, a graphical representation, and a truth table that defines its function.
-
-<!-- begin grid -->
 
 **[Gate]**
 
@@ -123,8 +123,6 @@ Here are some common logic gates, many of which you have already seen as [C bitw
 **[Truth Table]**
 
 ![Truth table for two-input XOR with rows for each binary pattern of a and b and the resulting output y.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-xor)
-
-<!-- end grid -->
 
 > **Note:** Check the Truth Tables
 >
@@ -275,7 +273,7 @@ Along with Boolean algebra comes a collection of laws that apply to Boolean expr
 are simple algebraic equalities that are known to be true. We can
 manipulate other Boolean expressions through successive application of these laws.
 
-tab-boolean-laws lists the
+The table below lists the
 most important of the common Boolean laws.
 
 | AND Form | OR Form | |
@@ -319,8 +317,6 @@ Analyze the proofs below, which fall into two categories:
 > | 1 | 1 |
 > 
 
-<!-- note -->
-
 >
 
 > **Note:** Distributivity
@@ -338,8 +334,6 @@ $$
 
 > 
 
-<!-- note -->
-
 >
 
 > **Note:** Idempotence
@@ -352,8 +346,6 @@ $$
 > | 0 | 0 |
 > | 1 | 1 |
 > 
-
-<!-- note -->
 
 >
 
@@ -374,8 +366,6 @@ $$
 > | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
 > | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 > 
-
-<!-- note -->
 
 >
 > ### Example, revisited
@@ -412,7 +402,7 @@ Our goal this lecture is to build combinational logic blocks. We can summarize t
 
 *The three representations of a combinational logic block: truth table, Boolean expression, and gate diagram. We can translate between different representations.*
 
-fig-cl-block-representation shows the three possible representations for a combinational logic block.
+The figure above shows the three possible representations for a combinational logic block.
 
 * The **truth table** form is unique—for every combinational logic block, there is only one truth table. The uniqueness of the truth table makes it a useful way to clearly define the function of a combinational logic block.
 * There are multiple **Boolean expressions** possible for any combinational logic block. Boolean expressions are useful for algebraic manipulation, particularly simplification.
@@ -433,7 +423,7 @@ $$
 y = ab + bc + ac
 $$
 
-Equation eq-majority-circuit has the corresponding truth table
+The equation above has the corresponding truth table
 
 | a | b | c | y |
 | :---: | :---: | :---: | :---: |
@@ -452,7 +442,7 @@ and has the corresponding gate circuit
 
 *Circuit corresponding to $y = ab + bc + ac$.*
 
-The equation says that the output y is the OR ($+$) of three terms, where each term is the AND of two input variables ($\cdot$ or concatenation). The correspondence between eq-majority-circuit and the circuit in fig-majority-circuit should be clear. The three product terms are implemented using AND gates and the final sum by the three input OR gate.
+The equation says that the output y is the OR ($+$) of three terms, where each term is the AND of two input variables ($\cdot$ or concatenation). The correspondence between the equation above and the circuit in the figure above should be clear. The three product terms are implemented using AND gates and the final sum by the three input OR gate.
 
 ### Canonical Form
 
@@ -625,13 +615,13 @@ We would like to a circuit that **compares two 32-bit values**; this 32-bit comp
 >
 > If truth tables are too big to construct, decompose by defining smaller circuits first, then compose the larger circuit with these smaller circuit blocks. This is the power of **modular design**.
 
-We'd therefore like to use the 2-bit compare circuit we built in [a previous example](#sec-compare-2). We represent the circuit as a **combinational logic block**, as below. This block helps abstraction; any time you see the block in fig-compare-2-block, know it is implemented as the circuit in fig-compare-2-circuit.
+We'd therefore like to use the 2-bit compare circuit we built in [a previous example](#sec-compare-2). We represent the circuit as a **combinational logic block**, as below. This block helps abstraction; any time you see the block in the figure below, know it is implemented as the circuit in the figure below.
 
 ![Rectangular block with single-bit inputs a and b on top and output y below. An equals subscript of one with a question mark inside the block denotes a one-bit compare that checks for equality.](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-2-block.png)
 
-*Bitwise compare circuit; a block representation of the mystery circuit in fig-compare-2-circuit.*
+*Bitwise compare circuit; a block representation of the mystery circuit in the figure below.*
 
-By way of comparison, for the 32-bit compare circuit(fig-compare-32-block):
+By way of comparison, for the 32-bit compare circuit(see the figure above):
 
 * The value `A` is a 32-bit value, because of the **wire bundle** (the wire is marked with a notch). Similarly, value `B` is 32-bits.
 * The value `z` is a 1-bit value.
@@ -650,7 +640,7 @@ Our goal this lecture was to build combinational logic blocks. We can summarize 
 
 ![Diagram with three bubbles describing three representations of combinational logic: Truth Table, Boolean Expression, and Gate Diagram. The representations are connected with curved arrows showing conversions between them.](https://notes.cs61c.org/content/sds-combinational-logic/#fig-cl-block-representation)
 
-*fig-cl-block-representation in [previous section](#sec-cl-practice).*
+*The figure above in [previous section](#sec-cl-practice).*
 
 We discussed how to convert among these three representations, as represented by the arcs in the diagram. Here is a summary:
 
@@ -667,7 +657,7 @@ We can simplify expressions using the nine key laws of Boolean algebra:
 
 ![Reprint of the nine fundamental Boolean algebra laws table with expressions for identity, null, idempotent, inverse, commutative, associative, distributive, absorption, and De Morgan properties.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-boolean-laws)
 
-*Laws of Boolean Algebra (reprint of tab-boolean-laws from [this section](#sec-boolean-algebra)).*
+*Laws of Boolean Algebra (reprint of the table above from [this section](#sec-boolean-algebra)).*
 
 Additionally, we have many boolean functions which take boolean signals (0 or 1) as input and output a boolean result (0 or 1). When designing digital systems, boolean functions are represented as logic gates. Common logic gates can be found in [this section](#sec-common-logic-gates)
 
@@ -688,7 +678,7 @@ P&H A.3-A.6
 
 These notes would not be possible without Professor John Wawrzynek's CS 61C handouts:
 
-* [Boolean Handout](../resources/boolean.pdf)
+* Boolean Handout
 
 ### Exercises
 

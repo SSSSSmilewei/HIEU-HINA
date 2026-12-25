@@ -40,7 +40,7 @@
 
 ### 交通类比
 
-考虑两辆车：一辆跑车和一辆公交车，其特性见 tab-transportation-params。
+考虑两辆车：一辆跑车和一辆公交车，其特性见下表。
 
 | 类别 | 跑车 | 公交车 |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@
 
 [^round-trip]: 假设为 50 英里往返，或 50 英里单程，其中车辆在每次行程完成后立即瞬移返回。还假设乘客上下车、加油、交通等造成的延迟均可忽略。
 
-接下来，让我们考虑这两种交通工具在 tab-transportation-measures 中若干不同性能指标下完成此任务的表现：
+接下来，让我们考虑这两种交通工具在下表中若干不同性能指标下完成此任务的表现：
 
 | 指标 | 跑车 | 公交车 |
 | :--- | :--- | :--- |
@@ -65,7 +65,7 @@
 
 跑车必须跑很多趟，尽管每次单独行程的时间很短。相比之下，公交车由于容量更大，能更快且以更少能量完成整体任务。虽然跑车每次行程的延迟表现更好，但公交车的吞吐量高得多，且每乘客能效也好得多。
 
-让我们在 tab-performance-compare 中把这个类比转换回计算机世界。
+让我们在下表中把这个类比转换回计算机世界。
 
 | 交通类比 | 指标 | 在计算机中 |
 | :--- | :--- | :--- |
@@ -96,7 +96,7 @@
 
 >
 
-**流水线**的概念将提高我们的计算吞吐量。在进入 RISC-V 流水线之前，让我们先从一个现实生活中的洗衣例子开始。任何洗过大量衣服的人都已经直觉地使用了流水线。洗衣的四个步骤如图 fig-laundry-setup 所示：
+**流水线**的概念将提高我们的计算吞吐量。在进入 RISC-V 流水线之前，让我们先从一个现实生活中的洗衣例子开始。任何洗过大量衣服的人都已经直觉地使用了流水线。洗衣的四个步骤如下图所示：
 
 ![洗衣房布置示意图，将洗衣机、烘干机和折叠任务映射到流水线式阶段，其中每个阶段依次耗时 30 minutes。](https://notes.cs61c.org/content/pipeline/images/laundry-setup.png)
 
@@ -107,13 +107,13 @@
 1. **“折叠”阶段**（30 minutes）。烘干机完成后，将干衣物放在桌子上并折叠。
 1. **“收纳”阶段**（30 minutes）。折叠完成后，将衣服放入抽屉。
 
-假设我们的洗衣**基准测试任务**涉及自助洗衣店或共用洗衣房[^laundry-assumptions]中的四个人，他们都需要在周日晚上洗衣服。在 fig-laundry-setup 中，每个人用标有其编号（1 到 4）的洗衣袋表示。
+假设我们的洗衣**基准测试任务**涉及自助洗衣店或共用洗衣房[^laundry-assumptions]中的四个人，他们都需要在周日晚上洗衣服。在上图中，每个人用标有其编号（1 到 4）的洗衣袋表示。
 
 [^laundry-assumptions]: 共用洗衣房有一台洗衣机、一台烘干机、一个折叠台，以及一组神秘地位于房间内、数量无限但唯一的抽屉。
 
 ### 顺序洗衣
 
-考虑一种使用洗衣房的**顺序**方式，其中同一时间只能有一个人使用房间，[^sequential-assumptions]如图 fig-laundry-sequential 所示。
+考虑一种使用洗衣房的**顺序**方式，其中同一时间只能有一个人使用房间，[^sequential-assumptions]如下图所示。
 第 1 个人下午 6 点开始，晚上 8 点完成全部四个步骤；然后，第 2 个人晚上 8 点开始、10 点完成，接着是第 3 个人，最后是第 4 个人，直到凌晨 2 点才完成。
 
 [^sequential-assumptions]: 想象共用洗衣房只有一把钥匙。在洗涤阶段开始时，你会瞬间取得钥匙，打开房间并进入，然后重新锁上房间，使其他人无法进入。然后就在折叠阶段结束时，你瞬间打开房间，出去并重新锁上，然后放回钥匙。
@@ -128,7 +128,7 @@
 
 ### 流水线洗衣
 
-现在考虑一种使用洗衣房的**流水线**方式，[^pipelined-assumptions]其中第 1 个人一用完洗衣机并取出湿衣服送去烘干机，第 2 个人就可以把自己的脏衣服放进洗衣机，依此类推。在 fig-laundry-parallel 中，第 1 个人仍然下午 6 点开始、晚上 8 点完成，但现在第 4 个人可以早得多地在晚上 7:30 开始，并在晚上 9:30 前完成。呼！
+现在考虑一种使用洗衣房的**流水线**方式，[^pipelined-assumptions]其中第 1 个人一用完洗衣机并取出湿衣服送去烘干机，第 2 个人就可以把自己的脏衣服放进洗衣机，依此类推。在下图中，第 1 个人仍然下午 6 点开始、晚上 8 点完成，但现在第 4 个人可以早得多地在晚上 7:30 开始，并在晚上 9:30 前完成。呼！
 
 [^pipelined-assumptions]: 假设现在门未上锁。自助洗衣店老板已经弄明白了。
 
@@ -136,7 +136,7 @@
 
 *流水线洗衣的时间线。*
 
-这种实现对于同样的 **4 loads** 衣物只花费 **3.5 hours**。在不同的 30-minute 间隔内，顾客共享这四个资源，因为他们正在完成洗衣流程的不同步骤（fig-different-phases）。在 7:30-8pm，四个资源都被顾客占用。
+这种实现对于同样的 **4 loads** 衣物只花费 **3.5 hours**。在不同的 30-minute 间隔内，顾客共享这四个资源，因为他们正在完成洗衣流程的不同步骤（下图）。在 7:30-8pm，四个资源都被顾客占用。
 
 ![流水线洗衣的两个同步视图：左侧是一个时间线，显示四位顾客各自在前面的人开始烘干阶段后立即开始自己的洗衣机阶段；右侧是给定 30 minute 增量内按顺序排列的洗衣阶段聚焦推进过程，显示该 30 minutes 内每个阶段如何由不同顾客使用。](https://notes.cs61c.org/content/pipeline/images/customers-different-phases.png)
 
@@ -148,7 +148,7 @@
 
 流水线的悖论在于：从把一只脏袜子放进洗衣机，到它被烘干、折叠并收好，这段时间并不会因为流水线而缩短；对于许多批衣物来说流水线更快，原因是所有环节都在并行工作，因此每小时能完成更多批衣物。流水线提高了我们洗衣系统的\*吞吐量\*。因此，流水线不会减少完成一批衣物所需的时间，但当我们有许多批衣物要洗时，吞吐量的提升会减少完成这些工作的总时间。
 
-tab-laundry-compare 展示了我们洗衣基准任务上的性能指标：
+下表展示了我们洗衣基准任务上的性能指标：
 
 | 指标 | 洗衣类比 | 顺序 | 流水线 |
 | :--- | :--- | :--- | :--- |
@@ -156,25 +156,15 @@ tab-laundry-compare 展示了我们洗衣基准任务上的性能指标：
 | 指令延迟 | 完成单批衣物的时间 | 2 小时 | 2 小时 |
 | 指令吞吐量 | 每 30 分钟平均\*批衣物数 | 0.25 | 1\*|
 
-注（\*）：对于我们这个只有 4 位顾客的小任务，吞吐量是近似值。在这种情况下，4 批衣物在七个 30 分钟间隔内完成，即每个 30 分钟间隔约完成 0.57 批衣物。不过，如果我们有许多顾客，流水线就会完全“填满”，此时每 30 分钟恰好有 1 位顾客完成。我们在 tab-laundry-compare 中报告这一稳态。
-
-<!--
-:::{figure} images/ipc-timeline.png
-:label: fig-ipc-timeline
-:width: 100%
-:alt: "IPC-style timeline showing one completed customer per cycle after initial pipeline fill."
-
-IPC Timeline diagram showing one customer per "cycle" in laundry analogy.
-:::
--->
+注（\*）：对于我们这个只有 4 位顾客的小任务，吞吐量是近似值。在这种情况下，4 批衣物在七个 30 分钟间隔内完成，即每个 30 分钟间隔约完成 0.57 批衣物。不过，如果我们有许多顾客，流水线就会完全“填满”，此时每 30 分钟恰好有 1 位顾客完成。我们在上表中报告这一稳态。
 
 ### RISC-V 处理器：顺序与流水线
 
 让我们把这个洗衣类比转回我们的 RISC-V 处理器。
 
-考虑像 `add t0 t1 t2` 这样的指令在**单周期处理器**中如何访问硬件。就像我们计算[指令时序](#sec-instruction-timing)时那样，fig-single-cycle-processor-hl 用其[主要硬件单元](#tab-timing-steps)表示五个阶段[^pedantic]。
+考虑像 `add t0 t1 t2` 这样的指令在**单周期处理器**中如何访问硬件。就像我们计算[指令时序](#sec-instruction-timing)时那样，下图用其[主要硬件单元](#tab-timing-steps)表示五个阶段[^pedantic]。
 
-[^pedantic]: Steps? Phases? Stages? See this [note](#sec-phases-stages) from when we discussed the five steps to a RISC-V instruction.
+[^pedantic]: 步骤？阶段？级？参见我们讨论 RISC-V 指令五个步骤时的这条[说明](#sec-phases-stages)。
 
 ![单周期处理器执行一条 add 指令的阶段图标，按硬件资源显示读/写阴影。这些阶段包括 IF 与 IMEM 块、ID 与 Reg 块、EX 与 ALU、MEM 与 DMEM 块，以及 WB 与 Reg 块。](https://notes.cs61c.org/content/pipeline/images/single-cycle-processor-hl.png)
 
@@ -188,23 +178,23 @@ or  t3 t4 t5
 lw  t6 8(t7)
 ```
 
-在我们的**单周期 CPU**中，_在一个时钟周期内，按顺序只能有一条指令访问任何资源_。如 fig-sequential-processor 所示，执行这三条指令将花费 $3 \cdot t_{cycle}$ 时间，其中 $t_{instruction} = t_{cycle}$。
+在我们的**单周期 CPU**中，_在一个时钟周期内，按顺序只能有一条指令访问任何资源_。如下图所示，执行这三条指令将花费 $3 \cdot t_{cycle}$ 时间，其中 $t_{instruction} = t_{cycle}$。
 
 ![三条指令的单周期处理器时间线，每条指令占用整个周期，并等待前一条指令完成所有阶段后才开始。](https://notes.cs61c.org/content/pipeline/images/sequential-processor.png)
 
 *三条指令的单周期处理器使用情况。指令时间 $t_{instruction}$ 等于一个时钟周期的长度，$t_{cycle}$。*
 
-另一方面，在**流水线**处理器中，多条指令可以在单个周期内访问不同资源。沿用我们的洗衣类比，我们希望设计一个流水线处理器，使其能够产生 fig-pipelined-processor 中的以下时间线。
+另一方面，在**流水线**处理器中，多条指令可以在单个周期内访问不同资源。沿用我们的洗衣类比，我们希望设计一个流水线处理器，使其能够产生下图中的以下时间线。
 
 ![五级流水线处理器时间线，展示三条指令在 IF 到 WB 各阶段重叠。](https://notes.cs61c.org/content/pipeline/images/pipelined-processor.png)
 
 *三条指令的流水线 RISC-V 处理器使用情况。在第一个周期，`add` 处于 `IF` 阶段。在第二个周期，`or` 处于 `IF` 阶段，而 `add` 已进入 `ID` 阶段。在第三个周期，`lw` 处于 `IF` 阶段，而 `or` 和 `add` 已分别进入 `ID` 和 `EX` 阶段。现在每条指令需要 **五个周期** 执行，但时钟周期可以按最长阶段的持续时间来定时。*
 
-如果我们考察 `add t0 t1 t2` 指令以及它如何访问 _流水线_ 处理器，就会观察到类似 fig-pipelined-processor-hl 的情况。
+如果我们考察 `add t0 t1 t2` 指令以及它如何访问 _流水线_ 处理器，就会观察到类似下图的情况。
 
 ![add 指令的高层流水线处理器资源使用图，展示逐阶段的硬件活动。](https://notes.cs61c.org/content/pipeline/images/pipelined-processor-hl.png)
 
-*流水线处理器执行指令 `add t0 t1 t2` 的高层图。阴影的含义在 fig-single-cycle-processor-hl 的图注中描述。*
+*流水线处理器执行指令 `add t0 t1 t2` 的高层图。阴影的含义在上图的图注中描述。*
 
 注：
 
@@ -217,7 +207,7 @@ lw  t6 8(t7)
 >
 > 在流水线处理器中，**仍然只有一个时钟**，它用于所有阶段。时钟周期受 _最慢_ 阶段的持续时间限制。
 
-流水线处理器中的所有阶段都采用_相同_的长度。让我们假设采用单周期处理器中相同的阶段时长，即我们[指令时序](#sec-instruction-timing)中的 tab-timing-steps。在流水线中，尽管 `ID` 和 `WB` 阶段中的硬件可能更快地计算出值，但单一时钟意味着它们将花费与其他阶段一样长的时间。
+流水线处理器中的所有阶段都采用_相同_的长度。让我们假设采用单周期处理器中相同的阶段时长，即我们[指令时序](#sec-instruction-timing)中的下表。在流水线中，尽管 `ID` 和 `WB` 阶段中的硬件可能更快地计算出值，但单一时钟意味着它们将花费与其他阶段一样长的时间。
 
 | 步骤 | 操作时间 | 单周期阶段时长 | 流水线阶段时长 |
 | :-- | :-- | :-- | :-- |
@@ -227,19 +217,19 @@ lw  t6 8(t7)
 | 访存（`MEM`） | 200ps | 200 ps | 200 ps |
 | 写回（`WB`） | 100ps | 100 ps | 200 ps |
 
-让我们在 tab-processor-compare 中比较这一性能。
+让我们在下表中比较这一性能。
 
 | 比较 | 顺序 | 流水线 |
 | :--- | :--- | :--- |
 | 高层示意图 | INSERT | INSERT |
-| 步骤时序 | （见 tab-timing-steps-compare）<br/> 200 ps（`IF`、`EX`、`MEM`）；100 ps（`ID`、`WB`） | 200 ps（所有阶段长度相同） |
+| 步骤时序 | （见上表）<br/> 200 ps（`IF`、`EX`、`MEM`）；100 ps（`ID`、`WB`） | 200 ps（所有阶段长度相同） |
 | 时钟周期，$t_{cycle}$ | 200 + 100 + 200 + 200 + 100 = 800 ps | 200 ps |
 | 指令延迟<br/>$t_{instruction}$ | $t_{cycle}$ = 800 ps | $5 \cdot t_{cycle}$ = 1000 ps |
 | 时钟频率 | 1/800 ps = 1.25 GHz | 1/200 ps = 5 GHz |
 
 #### 流水线加速比
 
-基于 tab-processor-compare，我们的**吞吐量增益**（也就是流水线加速比）接近指令间时间之比。一种方法是使用例如 1 million 条 `lw` 指令的基准程序，对单周期处理器和流水线处理器进行计时[^no-hazards]：
+基于上表，我们的**吞吐量增益**（也就是流水线加速比）接近指令间时间之比。一种方法是使用例如 1 million 条 `lw` 指令的基准程序，对单周期处理器和流水线处理器进行计时[^no-hazards]：
 
 [^no-hazards]: 我们假设该程序中不存在[加载数据冒险](#sec-data-hazards-load)。
 
@@ -265,7 +255,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 #### 瀑布图
 
-我们不再像 fig-pipelined-processor 中那样反复绘制同样的小图，而是使用 tab-pipelined-waterfall 来说明流水线处理器中的指令执行。这个**瀑布图**应从左到右阅读：最左列是 RISC-V 指令；其余所有列都按其时间步（时钟周期，从 1 开始）索引。对于每一行，某个时间步列中的条目表示该指令当前正在执行的阶段，否则为空白。为简单起见，我们将 `MEM` 写作 M。
+我们不再像上图中那样反复绘制同样的小图，而是使用流水线瀑布图来说明流水线处理器中的指令执行。这个**瀑布图**应从左到右阅读：最左列是 RISC-V 指令；其余所有列都按其时间步（时钟周期，从 1 开始）索引。对于每一行，某个时间步列中的条目表示该指令当前正在执行的阶段，否则为空白。为简单起见，我们将 `MEM` 写作 M。
 
 ## RISC-V 5 级流水线
 
@@ -323,7 +313,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 >
 > 从右向左流动的数据不会影响当前指令；这些反向的数据移动只影响流水线中较晚的指令。注意，第一个从右到左的数据流可能导致数据冒险，第二个则导致控制冒险。[^hazards]
 
-[^hazards]: We discuss [hazards](#sec-pipeline-hazards) in a later section of this chapter.
+[^hazards]: 我们将在本章后面的章节讨论[冒险](#sec-pipeline-hazards)。
 
 我们根据流水线寄存器插入其间的两个阶段来定义它们，例如，`IF/ID` 流水线寄存器指的是 `IF` 和 `ID` 阶段之间的寄存器。摘自 P&H 4.7：
 
@@ -331,7 +321,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 ### RISC-V 流水线处理器的五个阶段
 
-我们现在结合 fig-five-stage-pipeline 中新的五级流水线数据通路，重新审视 [RISC-V 指令的五个步骤](#sec-five-steps)。以下是这五个步骤。
+我们现在结合上图中新的五级流水线数据通路，重新审视 [RISC-V 指令的五个步骤](#sec-five-steps)。以下是这五个步骤。
 
 > 此处官方笔记嵌入了另一节的内容（#sec-five-steps），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/pipeline/>
 
@@ -363,11 +353,11 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 ### 5 级数据通路中的流水线寄存器
 
-下面，我们从 _送入_ 每组流水线寄存器的内容这一角度来解释 fig-five-stage-pipeline-registers。例如，在讨论 `IF/ID` 寄存器时，我们描述当前正在 `IF` 阶段执行的指令。
+下面，我们从 _送入_ 每组流水线寄存器的内容这一角度来解释下方动画。例如，在讨论 `IF/ID` 寄存器时，我们描述当前正在 `IF` 阶段执行的指令。
 
 > 🎥 官方讲座视频（YouTube）：《逐步演示五级数据通路中的流水线寄存器（包括送入每组寄存器的内容）的动画，如本节所述。访问 [原始 Google Slides](https://docs.google.com/presentation/d/1U2q6p5iPYqNPFLD4cDYgE2T4o7FA0dfSVsiAt0qBCsA/edit?usp=sharing)》<https://docs.google.com/presentation/d/e/2PACX-1vSMgaBei-28IrooFMzb-ygC5ZURZV2WCwkfozWm8e6q74JxnLWYUySPoWurEwVVUgAL7rDPgbnxmULt/pubembed?start=false&loop=false>
 
-*逐步演示本节中逐条列举文本的动画。访问 [原始 Google Slides](https://docs.google.com/presentation/d/1U2q6p5iPYqNPFLD4cDYgE2T4o7FA0dfSVsiAt0qBCsA/edit?usp=sharing)。更完整的图见 fig-five-stage-summary。*
+*逐步演示本节中逐条列举文本的动画。访问 [原始 Google Slides](https://docs.google.com/presentation/d/1U2q6p5iPYqNPFLD4cDYgE2T4o7FA0dfSVsiAt0qBCsA/edit?usp=sharing)。更完整的图见下图。*
 
 > **注**：`IF/ID`：显示解释
 >
@@ -407,7 +397,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 ### 流水线控制
 
-由于对数据通路进行流水线化不会改变控制线的含义，我们可以使用相同的控制值，但现在按流水线阶段将控制信号分组，如 tab-controller-signals-pipeline 和 fig-five-stage-control 所示。
+由于对数据通路进行流水线化不会改变控制线的含义，我们可以使用相同的控制值，但现在按流水线阶段将控制信号分组，如下表和下图所示。
 
 | 名称 | 阶段 |
 | :-- | :-- |
@@ -432,7 +422,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 >
 > 这个问题有意使用口语化表述：CPU“知道条件分支是否跳转”是什么意思？
 >
-> 这通常属于 *控制* 的范畴——而不是数据。按照这个定义，我们不妨假设把“跳转/不跳转”定义为当我们知道要写入 PC 的是哪个值（即 `PCSel` 的值）的时刻。如 fig-five-stage-control 所示，`PCSel` 信号在 **`MEM` 阶段** 确定。
+> 这通常属于 *控制* 的范畴——而不是数据。按照这个定义，我们不妨假设把“跳转/不跳转”定义为当我们知道要写入 PC 的是哪个值（即 `PCSel` 的值）的时刻。如下图所示，`PCSel` 信号在 **`MEM` 阶段** 确定。
 >
 > 控制逻辑在 `MEM` 阶段计算 `PCSel` 的结果——但分支比较器的输出在 `EX` 阶段才可用。
 >  因此，*数据* 比相应的 *控制* 信号早一个阶段就绪！关于利用这一发现的另一种设计，请参见 CS 152。
@@ -446,11 +436,11 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 实现控制意味着为每条指令在每个阶段将这些控制线设置为正确的值。
 
-上面的 fig-five-stage-control 展示了**一种**方法。现在每个阶段都有一个单独的控制单元，它根据该阶段当前正在执行的指令来确定控制信号。不同控制信号组的输入说明了这一点：`inst (ID)`、`inst (EX)`、`inst (M)` 和 `inst (WB)`。
+上面的图展示了**一种**方法。现在每个阶段都有一个单独的控制单元，它根据该阶段当前正在执行的指令来确定控制信号。不同控制信号组的输入说明了这一点：`inst (ID)`、`inst (EX)`、`inst (M)` 和 `inst (WB)`。
 
 > **注**：点击显示第二种方法。
 >
-> 另一种方法在指令译码期间（`ID`）尽可能多地计算控制信号，因为除 `PCSel` 之外的所有控制信号都可以从指令推导出来。如 fig-pipelined-control 所示，这种方法扩展了流水线寄存器，使其包含控制信息，从而在阶段之间流水线传递控制“字”。这种方法复用了单周期处理器中的大量控制电路，但它打破了 tab-controller-signals-pipeline 中的分组。
+> 另一种方法在指令译码期间（`ID`）尽可能多地计算控制信号，因为除 `PCSel` 之外的所有控制信号都可以从指令推导出来。如下图所示，这种方法扩展了流水线寄存器，使其包含控制信息，从而在阶段之间流水线传递控制“字”。这种方法复用了单周期处理器中的大量控制电路，但它打破了上表中的分组。
 >
 
 ![新增的流水线寄存器字段，用于承载在阶段之间与数据通路值一起流动的控制位。](https://notes.cs61c.org/content/pipeline/images/pipelined-control.png)
@@ -461,7 +451,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 ### 总结
 
-完整的五级流水线处理器如图 fig-five-stage-summary 所示；这也出现在课程参考卡上。
+完整的五级流水线处理器如下图所示；这也出现在课程参考卡上。
 
 ![五级数据通路及相关流水线控制路径的组合汇总图。](https://notes.cs61c.org/content/pipeline/images/five-stage-summary.png)
 
@@ -484,7 +474,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 衡量处理器性能的主要指标之一是执行程序所需的时间，也称为**程序执行时间**。然而，通常有许多参数会影响这一性能指标。
 
-为了厘清这些参数，我们将它们分解为所谓的处理器性能**“铁律”**。公式 eq-iron-law 给出了这个经典的 CPU 性能公式：
+为了厘清这些参数，我们将它们分解为所谓的处理器性能**“铁律”**。下方公式给出了这个经典的 CPU 性能公式：
 
 $$
 \frac{\text{time}}{\text{program}} = \frac{\text{instructions}}{\text{program}} \cdot \frac{\text{cycles}}{\text{instructions}} \cdot \frac{\text{time}}{\text{cycles}}
@@ -498,10 +488,10 @@ $$
 
 $$\frac{\text{instructions}}{\text{program}}$$
 
-公式 eq-iron-law 的第一个组成部分是**程序基准测试**中的指令数量。程序基准测试由以下因素决定：
+上方公式的第一个组成部分是**程序基准测试**中的指令数量。程序基准测试由以下因素决定：
 
 * 任务规范。例如，执行图像压缩与尝试下围棋非常不同。
-* 算法及其运行时间，例如 O(N{sup}`2`) 或 O(N)[^big-o]。
+* 算法及其运行时间，例如 O(N<sup>2</sup>) 或 O(N)[^big-o]。
 * 编程语言。高级语言提供了任务的紧凑描述，但可能“膨胀”成非常多的汇编指令；用汇编编写代码可能更高效，但我们已经看到用汇编编写代码很繁琐。
 * 编译器，与编程语言紧密耦合。某些编译器（或编译器选项）会生成具有最少指令集的汇编代码，或生成具有最少潜在控制冒险或数据冒险的汇编代码。
 * 指令集架构（ISA）。大多数 RISC 架构比 CISC 型处理器需要更多的汇编级指令，不过孤立地看，这不能成为“固定”的预期。
@@ -512,7 +502,7 @@ $$\frac{\text{instructions}}{\text{program}}$$
 
 $$\frac{\text{cycles}}{\text{instructions}}$$
 
-公式 eq-iron-law 中的第二个组成部分是**每条指令的周期数**，即 CPI。摘自 P&H 1.6：
+上方公式中的第二个组成部分是**每条指令的周期数**，即 CPI。摘自 P&H 1.6：
 
 > 由于不同指令根据其执行内容可能花费不同的时间，CPI 是程序中执行的所有指令的平均值。
 
@@ -561,7 +551,7 @@ $$
 \end{aligned}
 $$
 
-我们注意到，指令吞吐量以公式 eq-iron-law 最后两个组件的倒数之积的形式嵌入 Iron Law 中：
+我们注意到，指令吞吐量以上方公式最后两个组件的倒数之积的形式嵌入 Iron Law 中：
 
 $$
 \begin{aligned}
@@ -588,9 +578,7 @@ $$
 <details>
 <summary>官方解答</summary>
 
-
 尽管执行的指令更多且时钟频率更低，**处理器 B 在此任务上更快**！处理器 B 明显更好的 CPI 帮助它克服了其他劣势。
-
 
 | 指标 | 处理器 A | 处理器 B |
 | :--- | :--- | :--- |
@@ -607,7 +595,6 @@ $$10^6 \times 2.5 \times 1/(2.5 \times 10^9) = 1 \times 10^{-3} = 1 \text{ms}$$
 处理器 B 的程序执行时间：
 $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0.75 \text{ms}$$
 
-
 </details>
 
 **官方练习（先自己想一想，再展开解答对照）**
@@ -620,7 +607,6 @@ $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0
 
 <details>
 <summary>官方解答</summary>
-
 
 1. 正确
 1. 正确
@@ -658,16 +644,6 @@ $$(1.5 \times 10^6 )\times 1 \times 1/(2 \times 10^9) = 1.5/2 \times 10^{-3} = 0
 
 超标量处理器每个时钟周期启动多条指令。在我们的[处理器性能铁律](#sec-iron-law)中，超标量处理器的平均 CPI < 1，因为 IPC > 1（每个时钟周期完成多条指令）。
 
-<!-- reprint of iron-law -->
-
-
-
-
-<!-- ```{math} :label: superscalar-law
-\frac{\text{time}}{\text{program}} = \frac{\text{instructions}}{\text{program}} * \frac{\text{cycles}}{\text{instructions}} * \frac{\text{time}}{\text{cycles}}
-
-``` -->
-
 ![ARM Cortex-A53 基准测试图，y 轴为 CPI，并在 CPI 等于 1 处标出水平参考线。](https://notes.cs61c.org/content/pipeline/images/arm-a53-benchmark.png)
 
 *ARM A53 基准测试（黄色水平线处 $\text{CPI}=1$）。*
@@ -698,43 +674,6 @@ $$
 $$
 
 观看视频以了解更多信息！
-
-<!--
-
-### Visuals
-
-:::{figure} images/processor-perf-trends.png
-:label: fig-processor-trends
-:width: 70%
-:alt: "Historical processor performance trend chart spanning decades with an overall growth curve over time."
-
-48 years of processor performance trends.
-:::
-
-:::{figure} images/inv-symbol.png
-:label: fig-inv-symbol
-:width: 35%
-:alt: "Logic symbol for an inverter gate with one input and one inverted output."
-
-Inverter (INV) symbol.
-:::
-
-:::{figure} images/inv-schematic.png
-:label: fig-inv-schematic
-:width: 35%
-:alt: "Transistor-level schematic of an inverter showing complementary pull-up and pull-down devices."
-
-Inverter (INV) schematic.
-:::
-
-:::{figure} images/clock-rate-power-trends.png
-:label: fig-power-trends
-:width: 70%
-:alt: "Clock-rate and power trend chart over time illustrating frequency growth and power limits."
-
-36 years of clock rate and power trends.
-:::
--->
 
 ## 总结
 

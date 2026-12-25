@@ -108,7 +108,7 @@ char *s2 = "61C";
 swap_string(&s1, &s2);
 ```
 
-fig-swap-string-before illustrates a toy example of memory at the start of the call to `swap_string`; fig-swap-string-after illustrates the memory right before the call returns.
+The first figure below illustrates a toy example of memory at the start of the call to `swap_string`; the second figure below illustrates the memory right before the call returns.
 
 ![Initial swap_string state: ptr1 and ptr2 point to variables s1 and s2, where s1 stores address 0x0FACE0 for string CS and s2 stores address 0x0ABBA0 for string 61C, both with a null terminator.](https://notes.cs61c.org/content/c-generics/images/swap-string-before.png)
 
@@ -118,17 +118,17 @@ fig-swap-string-before illustrates a toy example of memory at the start of the c
 
 *Right before `swap_string` call returns.*
 
-Click below to show the explanation of fig-swap-string-before and fig-swap-string-after.
+Click below to show the explanation of the two figures above.
 
 > **Note:** Explanation
 >
-> fig-swap-string-before:
+> Before the swap:
 >
 > * [Function call](#code-swap-string-main): The _addresses_ of the variables `s1` and `s2` are passed to the `swap_string` function call as `ptr1` and `ptr2`, respectively. The variables are of type `char *`, therefore pointers to these variables are of type `char **`. `ptr1` stores address `0x7F...F0`; `ptr2` stores address `0x7F...F4`.
 > * `s1` is a pointer to a string located at `0x0FACE0`. `s1` stores the value `0x0FACE0` at address `0x7F...F0`.
 > * `s2` is a pointer to a string located at `0x0ABBA0`. `s2` stores the value `0x0ABBA0` at address `0x7F...F4`.
 >
-> fig-swap-string-after:
+> After the swap:
 >
 > * [Line 2](#code-swap-string): The local variable `temp` makes a copy of the value at `ptr1`, which is `0x0FACE0`.
 > * [Line 3](#code-swap-string): Set the value at `ptr1` to a copy of the value at `ptr2`. The right-hand side, `*ptr2`, dereferences `ptr2` and evaluates to `0x0ABBA0` (because those are the bytes at the address `0x7F...F4`). The left-hand side, `*ptr1`, denotes the target location–the bytes at address `0x7F...F0`.
@@ -334,7 +334,7 @@ Finally, let’s consider generics that operate on a generic array of values. We
 
 We would like to use the `swap` function to write a function `swap_ends`, that swaps the first and last elements in an array.
 
-The [code below](#code-swap-ends-main) will update the array `arr` as shown in fig-swap-ends:
+The [code below](#code-swap-ends-main) will update the array `arr` as shown in the figure below:
 
 ```c
 int main() {
@@ -381,7 +381,7 @@ void swap_ends(void *arr, size_t nelems, size_t nbytes) {
 > * **E.**  Something else
 >
 
-**Answer**: Let's consider what `swap` does. It takes two pointers and swaps `nbytes` at those positions. To swap the ends of the array in fig-swap-ends, we would like to pass in `0x100` and `0x110` to swap.
+**Answer**: Let's consider what `swap` does. It takes two pointers and swaps `nbytes` at those positions. To swap the ends of the array in the figure above, we would like to pass in `0x100` and `0x110` to swap.
 
 Option C does this explicitly:
 
@@ -573,7 +573,7 @@ This short reference introduces prefixes for numbers in powers of ten and two Th
 
 #### Base-10 Prefixes
 
-We will find it very convenient to use prefixes like "kilo", "giga", etc. to refer to large base-10 numbers.  tab-base-10-prefixes describes the base-10 prefixes commonly used in this class.
+We will find it very convenient to use prefixes like "kilo", "giga", etc. to refer to large base-10 numbers.  The table below describes the base-10 prefixes commonly used in this class.
 
 | Prefix | Abbreviation | Power |Value |
 | :--- | :--- | :--- | :--- |
@@ -600,7 +600,7 @@ These "Common-use prefixes" are close to those used by SI (the [International Sy
 
 ### IEC (Binary) prefixes
 
-The IEC (International Electrotechnical Commission) defined binary prefixes like "kibi", "mebi", etc., to describe large binary numbers. tab-binary-prefixes describes the binary prefixes commonly used in this class.
+The IEC (International Electrotechnical Commission) defined binary prefixes like "kibi", "mebi", etc., to describe large binary numbers. The table below describes the binary prefixes commonly used in this class.
 
 | Prefix | Abbreviation | Power | Numeric Value |
 | :--- | :--- | :--- | :--- |
@@ -659,10 +659,12 @@ Knowing your prefix conversions helps identify the amount of memory or storage y
 >
 > 2.5 TiB is:
 >
+> $$
 > \begin{align}
 > 2.5 \times 2^{40} &= 2^{40+x} \\
 > &= 2^x \times 2^{40}
 > \end{align}
+> $$
 >
 > The total number of bits we need is the sum of the following:
 >
@@ -692,7 +694,7 @@ Operating Systems alternate between the two but seem to have settled on base-10.
 
 Aside: Remember, base-10 numbers are smaller than their binary counterparts, e.g., 1TB is about 90% of 1TiB. This numeric difference has been the subject of numerous lawsuits against storage manufacturers accusing them of [false advertising](https://en.wikipedia.org/wiki/Vroegh_v._Eastman_Kodak_Co.), among other things.
 
-In this course, we will specify numbers with the abbreviations in tab-base-10-prefixes and tab-binary-prefixes.
+In this course, we will specify numbers with the abbreviations in the two tables above.
 
 ### Short Exercises
 

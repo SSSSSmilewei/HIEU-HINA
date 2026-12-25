@@ -1,948 +1,269 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-到目前为止，我们一直遵循React推荐的状态管理约定。我们把状态和处理状态的方法放到了应用的[根组件](https://reactjs.org/docs/lifting-state-up.html)。然后，状态和它的处理方法被用prop传递给其他组件。这在一定程度上是可行的，但当应用越来越大时，状态管理就变得很有挑战性。
+此前我们一直按 React 推荐的做法管理应用状态：把多个组件需要的状态以及处理它们的函数，定义在组件层次结构的[顶层](https://reactjs.org/docs/lifting-state-up.html)组件里。通常大部分状态和处理函数都直接定义在根组件中，再通过 props 传给需要它们的组件。这种做法在一定程度上行得通，但随着应用变大，状态管理会变得很棘手。
 
-### Flux-architecture
+### Flux 架构
 
-Facebook开发了[Flux](https://facebookarchive.github.io/flux/docs/in-depth-overview//)-架构，使状态管理更容易。在Flux中，状态被完全从React组件中分离出来，进入它自己的<i>存储</i>。
+在 React 发展的早期，Facebook 开发了 [Flux](https://facebookarchive.github.io/flux/docs/in-depth-overview) 架构来缓解状态管理的难题。在 Flux 中，应用状态的管理完全从 React 组件中分离出来，放到外部的 <i>store</i> 里。store 中的状态不能直接修改，只能通过专门为此创建的 <i>action</i> 来修改。
 
-存储器中的状态不是直接改变的，而是通过不同的<i>动作</i>改变的。
+当某个 action 改变了 store 的状态，视图就会重新渲染：
 
-当一个动作改变了商店的状态时，视图会被重新渲染。
+![Action -> Dispatcher -> Store -> View](/learn/fullstackopen/img/i-6-flux1.webp)
 
-![](https://facebookarchive.github.io/flux/img/overview/flux-simple-f8-diagram-1300w.png)
+如果使用应用的过程（例如按下一个按钮）需要改变状态，就通过 action 来完成修改，这又会使视图重新渲染：
 
-如果应用上的某些动作，例如按下一个按钮，导致需要改变状态，则用一个动作进行改变。
+![Action -> Dispatcher -> Store -> View -> Action -> Dispatcher -> View](/learn/fullstackopen/img/i-6-flux2.webp)
 
-这将导致再次重新渲染视图。
-
-![](https://facebookarchive.github.io/flux/img/overview/flux-simple-f8-diagram-with-client-action-1300w.png)
-
-Flux为应用的状态如何保存、在哪里保存以及如何修改提供了一个标准的方法。
+可见，Flux 为应用状态放在哪里、怎样放以及如何修改状态提供了一套标准做法。
 
 ### Redux
 
-Facebook有一个Flux的实现，但我们将使用[Redux](https://redux.js.org) - 库。它的工作原理是一样的，但要简单一些。Facebook现在也使用Redux，而不是他们原来的Flux。
+遵循 Flux 架构的 [Redux](https://redux.js.org) 在将近十年里一直是 React 应用状态管理的主流方案。本课程直到 2026 年春季也还在使用 Redux。Redux 一直受困于复杂度高和样板代码多。[Redux Toolkit](https://redux-toolkit.js.org/) 推出后情况大为改善，但社区仍在不断开发其他状态管理方案，例如 [MobX](https://mobx.js.org/)、[Recoil](https://recoiljs.org/) 和 [Jotai](https://www.npmjs.com/package/jotai)。它们的受欢迎程度各有起伏。
 
-我们将再次通过实现一个计数器应用来了解Redux。
+在这些后起之秀中，最有意思、也毫无疑问最流行的是 [Zustand](https://zustand.docs.pmnd.rs/)，我们也选它作为状态管理方案。Zustand 的流行度看起来已经赶上了 Redux：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/1.png)
+![](/learn/fullstackopen/img/i-6-redux-vs-rest.webp)
 
-创建一个新的create-react-app-application并安装<i>redux</i>，命令如下
+### Zustand
+
+我们再实现一次计数器应用，借此熟悉 Zustand：
+
+![渲染出的整数和三个按钮：加号、减号和清零](/learn/fullstackopen/img/i-6-1.webp)
+
+创建一个新的 Vite 应用并安装 <i>Zustand</i>：
 
 ```bash
-npm install redux
+npm install zustand
 ```
 
-和Flux一样，在Redux中，状态也被存储在一个[存储](https://redux.js.org/basics/store)中。
+第一个版本只实现了计数器加一，代码如下：
 
-应用的整个状态被存储在商店的<i>一个</i>JavaScript-object中。因为我们的应用只需要计数器的值，所以我们将直接把它保存到存储区。如果状态更复杂，状态中的不同事物将被保存为对象的独立字段。
+```bash
+import { create } from 'zustand'
 
-存储器的状态是通过[动作](https://redux.js.org/basics/actions)改变的。行动是对象，它至少有一个字段决定行动的<i>类型</i>。
-
-例如，我们的应用需要以下动作。
-
-```js
-{
-  type: 'INCREMENT'
-}
-```
-
-如果行动中涉及到数据，可以根据需要声明其他字段。  然而，我们的计数应用非常简单，动作只需要类型字段就可以了。
-
-动作对应用状态的影响是用一个[reducer](https://redux.js.org/basics/reducers)来定义的。在实践中，还原器是一个函数，它被赋予当前状态和一个动作作为参数。它<i>返回</i>一个新的状态。
-
-现在让我们为我们的应用定义一个还原器。
-
-```js
-const counterReducer = (state, action) => {
-  if (action.type === 'INCREMENT') {
-    return state + 1
-  } else if (action.type === 'DECREMENT') {
-    return state - 1
-  } else if (action.type === 'ZERO') {
-    return 0
-  }
-
-  return state
-}
-```
-
-第一个参数是商店里的<i>状态</i>。还原器根据动作类型返回一个<i>新状态</i>。
-
-让我们改变一下代码。习惯上，在还原器中使用[switch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) -命令而不是ifs。
-
-我们也为参数<i>state</i>定义一个[默认值](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters)为0。现在，即使商店的状态还没有被引出，还原器也能工作。
-
-```js
-const counterReducer = (state = 0, action) => {
-  switch (action.type) {
-    case 'INCREMENT':
-      return state + 1
-    case 'DECREMENT':
-      return state - 1
-    case 'ZERO':
-      return 0
-    default: // if none of the above matches, code comes here
-      return state
-  }
-}
-```
-
-Reducer不应该从应用代码中直接调用。还原器只是作为创建存储的_createStore_函数的一个参数。
-
-```js
-import { createStore } from 'redux'
-
-const counterReducer = (state = 0, action) => {
-  // ...
-}
-
-const store = createStore(counterReducer)
-```
-
-存储器现在使用还原器来处理<i>操作</i>，这些操作被<i>分派</i>或"发送"到存储器的[dispatch](https://redux.js.org/api/store#dispatchaction)-方法。
-
-```js
-store.dispatch({type: 'INCREMENT'})
-```
-
-你可以用[getState](https://redux.js.org/api/store#getstate)方法找出商店的状态。
-
-例如，下面的代码。
-
-```js
-const store = createStore(counterReducer)
-console.log(store.getState())
-store.dispatch({type: 'INCREMENT'})
-store.dispatch({type: 'INCREMENT'})
-store.dispatch({type: 'INCREMENT'})
-console.log(store.getState())
-store.dispatch({type: 'ZERO'})
-store.dispatch({type: 'DECREMENT'})
-console.log(store.getState())
-```
-
-会在控制台中打印以下内容
-
-```
-0
-3
--1
-```
-
-因为一开始商店的状态是0，经过三个<i>INCREMENT</i>动作后，状态是3。 最后，经过<i>ZERO</i>和<i>DECREMENT</i>动作，状态是-1。
-
-存储器的第三个重要方法是[subscribe](https://redux.js.org/api/store#subscribelistener)，它被用来创建存储器在其状态改变时调用的回调函数。
-
-例如，如果我们将添加以下函数到subscribe，<i>商店的每一个变化</i>将被打印到控制台。
-
-```js
-store.subscribe(() => {
-  const storeNow = store.getState()
-  console.log(storeNow)
-})
-```
-
-所以代码
-
-```js
-const store = createStore(counterReducer)
-
-store.subscribe(() => {
-  const storeNow = store.getState()
-  console.log(storeNow)
-})
-
-store.dispatch({ type: 'INCREMENT' })
-store.dispatch({ type: 'INCREMENT' })
-store.dispatch({ type: 'INCREMENT' })
-store.dispatch({ type: 'ZERO' })
-store.dispatch({ type: 'DECREMENT' })
-```
-
-将导致以下内容被打印出来
-
-```
-1
-2
-3
-0
--1
-```
-
-我们的计数器应用的代码如下。所有的代码都写在同一个文件中，所以<i>store</i>对React代码来说是直接可用的。我们以后会了解到更好的结构React/Redux代码的方法。
-
-```js
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-
-import { createStore } from 'redux'
-
-const counterReducer = (state = 0, action) => {
-  switch (action.type) {
-    case 'INCREMENT':
-      return state + 1
-    case 'DECREMENT':
-      return state - 1
-    case 'ZERO':
-      return 0
-    default:
-      return state
-  }
-}
-
-const store = createStore(counterReducer)
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+}))
 
 const App = () => {
+  const counter = useCounterStore(state => state.counter)
+  const increment = useCounterStore(state => state.increment)
+
   return (
     <div>
+      <div>{counter}</div>
       <div>
-        {store.getState()}
+        <button onClick={increment}>plus</button>
+        <button>minus</button>
+        <button>zero</button>
       </div>
-      <button
-        onClick={e => store.dispatch({ type: 'INCREMENT' })}
-      >
-        plus
-      </button>
-      <button
-        onClick={e => store.dispatch({ type: 'DECREMENT' })}
-      >
-        minus
-      </button>
-      <button
-        onClick={e => store.dispatch({ type: 'ZERO' })}
-      >
-        zero
-      </button>
-    </div>
-  )
-}
-
-const renderApp = () => {
-  ReactDOM.createRoot(document.getElementById('root')).render(<App />)
-}
-
-renderApp()
-store.subscribe(renderApp)
-```
-
-代码中有几个值得注意的地方。
-<i>App</i> renders the value of the counter by asking it from the store with the method _store.getState()_. The actionhandlers of the buttons <i>dispatch</i> the right actions to the store.
-
-当商店里的状态改变时，React不能自动重新渲染应用。因此，我们注册了一个函数_renderApp_，它渲染了整个应用，用_store.subscribe_方法来监听商店的变化。请注意，我们必须立即调用_renderApp_方法。没有这个调用，应用的第一次渲染就不会发生。
-
-### Redux-notes
-
-我们的目的是修改我们的笔记应用，以使用Redux进行状态管理。然而，让我们先通过一个简化的笔记应用来介绍一些关键的概念。
-
-我们应用的第一个版本是这样的
-
-```js
-const noteReducer = (state = [], action) => {
-  if (action.type === 'NEW_NOTE') {
-    state.push(action.data)
-    return state
-  }
-
-  return state
-}
-
-const store = createStore(noteReducer)
-
-store.dispatch({
-  type: 'NEW_NOTE',
-  data: {
-    content: 'the app state is in redux store',
-    important: true,
-    id: 1
-  }
-})
-
-store.dispatch({
-  type: 'NEW_NOTE',
-  data: {
-    content: 'state changes are made with actions',
-    important: false,
-    id: 2
-  }
-})
-
-const App = () => {
-  return(
-    <div>
-      <ul>
-        {store.getState().map(note=>
-          <li key={note.id}>
-            {note.content} <strong>{note.important ? 'important' : ''}</strong>
-          </li>
-        )}
-        </ul>
+      
     </div>
   )
 }
 ```
 
-到目前为止，这个应用还没有添加新笔记的功能，尽管可以通过调度<i>NEW\_NOTE</i>动作来实现。
-
-现在行动有一个类型和一个字段<i>data</i>，它包含要添加的笔记。
-
-```js
-{
-  type: 'NEW_NOTE',
-  data: {
-    content: 'state changes are made with actions',
-    important: false,
-    id: 2
-  }
-}
-```
-
-### Pure functions, immutable
-
-减速器的初始版本非常简单。
-
-```js
-const noteReducer = (state = [], action) => {
-  if (action.type === 'NEW_NOTE') {
-    state.push(action.data)
-    return state
-  }
-
-  return state
-}
-```
-
-现在的状态是一个数组。<i>NEW\_NOTE</i>-类型的动作导致一个新的笔记被添加到[push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)方法的状态。
-
-应用似乎在工作，但我们所声明的还原器是坏的。它打破了Redux减速器的[基本假设](https://redux.js.org/tutorials/essentials/part-1-overview-concepts#reducers)，即减速器必须是[纯函数](https://en.wikipedia.org/wiki/Pure_function)。
-
-纯函数是这样的，它们<i>不会引起任何副作用</i>，而且当用同样的参数调用时，它们必须总是返回同样的响应。
-
-我们用_state.push(action.data)_方法给状态添加了一个新的注释，该方法<i>改变了</i>状态对象的状态。这是不允许的。这个问题可以通过使用[concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat)方法轻松解决，该方法会创建一个<i>新数组</i>，其中包含旧数组的所有元素和新元素。
-
-```js
-const noteReducer = (state = [], action) => {
-  if (action.type === 'NEW_NOTE') {
-    return state.concat(action.data)
-  }
-
-  return state
-}
-```
-
-一个还原器的状态必须由[immutable](https://en.wikipedia.org/wiki/Immutable_object)对象组成。如果状态有变化，旧的对象不会被改变，但它会被一个新的、改变了的对象所取代</i>。这正是我们对新的还原器所做的：旧的数组被新的数组所取代。
-
-让我们扩展我们的还原器，使其能够处理笔记重要性的变化。
-
-```js
-{
-  type: 'TOGGLE_IMPORTANCE',
-  data: {
-    id: 2
-  }
-}
-```
-
-由于我们还没有任何使用这个功能的代码，我们以"测试驱动"的方式来扩展减速器。
-
-让我们先创建一个测试来处理<i>NEW\_NOTE</i>动作。
-
-为了使测试更容易，我们首先将减速器的代码移到它自己的模块中，即文件<i>src/reducers/noteReducer.js</i>。我们还将添加库[deep-freeze](https://www.npmjs.com/package/deep-freeze)，它可以用来确保减速器被正确地定义为一个不可变的函数。
-
-让我们把这个库作为开发依赖项来安装
-
-```js
-npm install --save-dev deep-freeze
-```
-
-我们在文件<i>src/reducers/noteReducer.test.js</i>中定义的测试，有以下内容。
-
-```js
-import noteReducer from './noteReducer'
-import deepFreeze from 'deep-freeze'
-
-describe('noteReducer', () => {
-  test('returns new state with action NEW_NOTE', () => {
-    const state = []
-    const action = {
-      type: 'NEW_NOTE',
-      data: {
-        content: 'the app state is in redux store',
-        important: true,
-        id: 1
-      }
-    }
-
-    deepFreeze(state)
-    const newState = noteReducer(state, action)
-
-    expect(newState).toHaveLength(1)
-    expect(newState).toContainEqual(action.data)
-  })
-})
-```
-
-<i>deepFreeze(state)</i> 命令确保了还原器不会改变作为参数给它的存储的状态。如果reducer使用_push_命令来操作状态，测试将不会通过
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/2.png)
-
-现在我们要为<i>TOGGLE\_IMPORTANCE</i>动作创建一个测试。
-
-```js
-test('returns new state with action TOGGLE_IMPORTANCE', () => {
-  const state = [
-    {
-      content: 'the app state is in redux store',
-      important: true,
-      id: 1
-    },
-    {
-      content: 'state changes are made with actions',
-      important: false,
-      id: 2
-    }]
-
-  const action = {
-    type: 'TOGGLE_IMPORTANCE',
-    data: {
-      id: 2
-    }
-  }
-
-  deepFreeze(state)
-  const newState = noteReducer(state, action)
-
-  expect(newState).toHaveLength(2)
-
-  expect(newState).toContainEqual(state[0])
-
-  expect(newState).toContainEqual({
-    content: 'state changes are made with actions',
-    important: true,
-    id: 2
-  })
-})
-```
-
-所以下面的动作
-
-```js
-{
-  type: 'TOGGLE_IMPORTANCE',
-  data: {
-    id: 2
-  }
-}
-```
-
-必须改变id为2的笔记的重要性。
-
-减速器的扩展如下
-
-```js
-const noteReducer = (state = [], action) => {
-  switch(action.type) {
-    case 'NEW_NOTE':
-      return state.concat(action.data)
-    case 'TOGGLE_IMPORTANCE': {
-      const id = action.data.id
-      const noteToChange = state.find(n => n.id === id)
-      const changedNote = {
-        ...noteToChange,
-        important: !noteToChange.important
-      }
-      return state.map(note =>
-        note.id !== id ? note : changedNote
-      )
-     }
-    default:
-      return state
-  }
-}
-```
-
-我们用[熟悉的第二章节](https://fullstackopen.com/en/part2/altering_data_in_server#changing-the-importance-of-notes)的语法创建一个重要性已经改变的笔记的副本，并用一个包含所有没有改变的笔记和改变的笔记<i>changedNote</i>的副本的新状态取代该状态。
-
-让我们回顾一下代码中的内容。首先，我们搜索一个特定的笔记对象，我们想改变它的重要性。
-
-```js
-const noteToChange = state.find(n => n.id === id)
-```
-
-然后我们创建一个新的对象，它是原始笔记的<i>拷贝</i>，只是<i>重要</i>字段的值被改成了与原来相反的。
-
-```js
-const changedNote = {
-  ...noteToChange,
-  important: !noteToChange.important
-}
-```
-
-然后一个新的状态被返回。我们通过从旧状态中提取所有的笔记来创建它，除了所需的笔记，我们用它的略微改动的副本来替换它。
-
-```js
-state.map(note =>
-  note.id !== id ? note : changedNote
-)
-```
-
-### Array spread syntax
-
-因为我们现在对还原器有很好的测试，我们可以安全地重构代码。
-
-添加一个新的注释，用Arrays _concat_-function创建它返回的状态。让我们来看看我们如何通过使用JavaScript [array spread](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator) -语法来实现同样的效果。
-
-```js
-const noteReducer = (state = [], action) => {
-  switch(action.type) {
-    case 'NEW_NOTE':
-      return [...state, action.data]
-    case 'TOGGLE_IMPORTANCE':
-      // ...
-    default:
-    return state
-  }
-}
-```
-
-传播-语法的工作原理如下。如果我们声明
-
-```js
-const numbers = [1, 2, 3]
-```
-
-<code>...numbers</code> breaks the array up into individual elements, which can be placed in another array.
-
-```js
-[...numbers, 4, 5]
-```
-
-结果是一个数组`[1, 2, 3, 4, 5]'。
-
-如果我们将这个数组放置在另一个数组中，而不使用spread
-
-```js
-[numbers, 4, 5]
-```
-
-结果会是`[[1, 2, 3], 4, 5]`。
-
-当我们通过[解构](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)从一个数组中取出元素时，一个看起来类似的语法被用来<i>收集</i>其余的元素。
-
-```js
-const numbers = [1, 2, 3, 4, 5, 6]
-
-const [first, second, ...rest] = numbers
-
-console.log(first)     // prints 1
-console.log(second)   // prints 2
-console.log(rest)     // prints [3, 4, 5, 6]
-```
-
-<div class="tasks">
-
-### Exercises 6.1.-6.2.
-
-让我们做一个第一章节的unicafe练习的简化版。让我们用Redux来处理状态管理。
-
-你可以把这个仓库的项目 https://github.com/fullstack-hy2020/unicafe-redux ，作为你项目的基础。
-
-<i>Start by removing the git-configuration of the cloned repository, and by installing dependencies</i>
+应用首先用 Zustand 的 [create](https://zustand.docs.pmnd.rs/reference/apis/create) 函数创建 <i>store</i>，也就是全局状态：
 
 ```bash
-cd unicafe-redux   // go to the directory of cloned repository
-rm -rf .git
-npm install
+import { create } from 'zustand'
+
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+}))
 ```
 
-#### 6.1: unicafe revisited, step1
-
-在实现用户界面的功能之前，让我们先实现商店所需的功能。
-
-我们要把每种反馈的数量保存到商店里，所以商店里的状态的形式是。
+这个函数接收一个<i>函数</i>作为参数，该函数返回要为应用定义的状态。因此这个参数就是下面这部分：
 
 ```js
-{
-  good: 5,
-  ok: 4,
-  bad: 2
-}
-```
-
-该项目有以下的还原器基础。
-
-```js
-const initialState = {
-  good: 0,
-  ok: 0,
-  bad: 0
-}
-
-const counterReducer = (state = initialState, action) => {
-  console.log(action)
-  switch (action.type) {
-    case 'GOOD':
-      return state
-    case 'OK':
-      return state
-    case 'BAD':
-      return state
-    case 'ZERO':
-      return state
-  }
-  return state
-}
-
-export default counterReducer
-```
-
-及其测试的基础
-
-```js
-import deepFreeze from 'deep-freeze'
-import counterReducer from './reducer'
-
-describe('unicafe reducer', () => {
-  const initialState = {
-    good: 0,
-    ok: 0,
-    bad: 0
-  }
-
-  test('should return a proper initial state when called with undefined state', () => {
-    const state = {}
-    const action = {
-      type: 'DO_NOTHING'
-    }
-
-    const newState = counterReducer(undefined, action)
-    expect(newState).toEqual(initialState)
-  })
-
-  test('good is incremented', () => {
-    const action = {
-      type: 'GOOD'
-    }
-    const state = initialState
-
-    deepFreeze(state)
-    const newState = counterReducer(state, action)
-    expect(newState).toEqual({
-      good: 1,
-      ok: 0,
-      bad: 0
-    })
-  })
+set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
 })
 ```
 
-**实现减速器和其测试**。
+于是状态里定义了值为零的 <i>counter</i>，以及一个函数 <i>increment</i>。
 
-在测试中，确保减速器是一个使用<i>deep-freeze</i>-library的<i>immutable function</i>。
-
-确保所提供的第一个测试通过，因为Redux期望还原器在被调用时返回一个合理的原始状态，这样代表先前状态的第一个参数<i>state</i>就是
-<i>undefined</i>.
-
-从扩展还原器开始，使两个测试都能通过。然后加入其余的测试，最后加入它们所测试的功能。
-
-一个好的还原器模型是[redux-notes](https://fullstackopen.com/en/part6/flux_architecture_and_redux#pure-function-immutable)
-
-上面的例子。
-
-#### 6.2: unicafe revisited, step2
-
-现在实现应用的实际功能。
-
-注意，由于所有的代码都在文件<i>index.js</i>中，而且你可能需要在每次改变后手动重新加载页面，因为浏览器内容的自动重载并不总是对该文件起作用!
-
-</div>
-
-### Uncontrolled form
-
-让我们添加添加新笔记和改变其重要性的功能。
+应用的组件可以通过 <i>useCounterStore</i> 函数访问状态中定义的值和函数，这个函数是用 Zustand 的 <i>create</i> 定义的。<i>App</i> 组件使用<i>选择器（selector）</i>从状态中取出 <i>counter</i> 的值和 <i>increment</i> 函数：
 
 ```js
-const generateId = () =>
-  Number((Math.random() * 1000000).toFixed(0))
-
 const App = () => {
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    store.dispatch({
-      type: 'NEW_NOTE',
-      data: {
-        content,
-        important: false,
-        id: generateId()
-      }
-    })
-  }
-
-  const toggleImportance = (id) => {
-    store.dispatch({
-      type: 'TOGGLE_IMPORTANCE',
-      data: { id }
-    })
-  }
+  // highlight-start
+  // using selector to pick right part of the store state
+  const counter = useCounterStore(state => state.counter)
+  const increment = useCounterStore(state => state.increment)
+  // highlight-end
 
   return (
     <div>
-      <form onSubmit={addNote}>
-        <input name="note" />
-        <button type="submit">add</button>
-      </form>
-      <ul>
-        {store.getState().map(note =>
-          <li
-            key={note.id}
-            onClick={() => toggleImportance(note.id)}
-          >
-            {note.content} <strong>{note.important ? 'important' : ''}</strong>
-          </li>
-        )}
-      </ul>
+      <div>{counter}</div> // highlight-line
+      <div>
+        <button onClick={increment}>plus</button>  // highlight-line
+        <button>minus</button>
+        <button>zero</button>
+      </div>
+      
     </div>
   )
 }
 ```
 
-这两个功能的实现都很简单。值得注意的是，我们没有像之前那样将表单字段的状态与<i>App</i>组件的状态绑定。React称这种表单为[uncontrolled](https://reactjs.org/docs/uncontrolled-components.html)。
-
->不受控制的表单有一定的限制（例如，动态错误信息或根据输入禁用提交按钮是不可能的）。但是它们适合我们目前的需要。
-
-你可以阅读更多关于不受控制的表单[这里](https://goshakkk.name/controlled-vs-uncontrolled-inputs-react/)。
-
-处理添加新笔记的方法很简单，它只是分派添加笔记的动作。
+代码像下面这样把 store 中的计数器值存入一个变量：
 
 ```js
-addNote = (event) => {
-  event.preventDefault()
-  const content = event.target.note.value  // highlight-line
-  event.target.note.value = ''
-  store.dispatch({
-    type: 'NEW_NOTE',
-    data: {
-      content,
-      important: false,
-      id: generateId()
-    }
-  })
+const counter = useCounterStore(state => state.counter)
+```
+
+这里用到了选择器函数 <i>state => state.counter</i>，它决定从 store 的内容中返回什么。同样，store 中存放的函数也被取出来存入变量 <i>increment</i>。
+
+状态函数 <i>increment</i> 定义如下，它被用作「plus」按钮的点击处理函数：
+
+```js
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })), // highlight-line
+}))
+```
+
+单独看一下这个函数的定义：
+
+```js
+() => set(state => ({ counter: state.counter + 1 }))
+```
+
+这个函数调用了 [set](https://zustand.docs.pmnd.rs/learn/guides/updating-state) 函数，并把另一个函数作为参数传给它。这个作为参数传入的函数定义了状态如何变化：
+
+```js
+state => ({ counter: state.counter + 1 })
+```
+
+它是下面写法的简写：
+
+```js
+state => {
+  return { counter: state.counter + 1 }
 }
 ```
 
-我们可以直接从表单字段中获取新注释的内容。因为这个字段有一个名字，我们可以通过事件对象<i>event.target.note.value</i>来访问其内容。
+这个函数返回一个新状态，新状态是根据旧状态计算出来的，旧状态可以通过参数 <i>state</i> 访问。例如，如果旧状态是：
 
 ```js
-<form onSubmit={addNote}>
-  <input name="note" /> // highlight-line
-  <button type="submit">add</button>
-</form>
-```
-
-一个笔记的重要性可以通过点击它的名字来改变。该事件处理程序非常简单。
-
-```js
-toggleImportance = (id) => {
-  store.dispatch({
-    type: 'TOGGLE_IMPORTANCE',
-    data: { id }
-  })
+{
+  counter: 1,
+  increment: // function definition
 }
 ```
-### Action creators
 
-我们开始注意到，即使在像我们这样简单的应用中，使用Redux可以简化前端的代码。然而，我们可以做得更好。
-
-实际上，React组件没有必要知道Redux的动作类型和形式。
-
-让我们把创建动作分离到他们自己的函数中。
+那么新状态就变成：
 
 ```js
-const createNote = (content) => {
+{
+  counter: 2,
+  increment: // function definition
+}
+```
+
+状态里也始终包含修改状态的函数 <i>increment</i>。
+
+状态转换函数
+
+```js
+state => ({ counter: state.counter + 1 })
+```
+
+只影响状态中 <i>counter</i> 的值。
+
+没有什么能阻止我们在状态转换函数里改掉状态中的函数。例如，如果这样定义它：
+
+```js
+state => {
   return {
-    type: 'NEW_NOTE',
-    data: {
-      content,
-      important: false,
-      id: generateId()
-    }
-  }
-}
-
-const toggleImportanceOf = (id) => {
-  return {
-    type: 'TOGGLE_IMPORTANCE',
-    data: { id }
+    counter: state.counter + 1 ,
+    increment: console.log('increment broken')
   }
 }
 ```
 
-创建动作的函数被称为[动作创建者](https://redux.js.org/advanced/async-actions#synchronous-action-creators)。
+那么加一按钮只有第一次有效，之后再按按钮只会向控制台打印内容。
 
-<i>App</i>组件不必再知道任何关于动作的内部表示，它只是通过调用创建者函数来获得正确的动作。
-
-```js
-const App = () => {
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    store.dispatch(createNote(content)) // highlight-line
-
-  }
-
-  const toggleImportance = (id) => {
-    store.dispatch(toggleImportanceOf(id))// highlight-line
-  }
-
-  // ...
-}
-```
-
-### Forwarding Redux-Store to various components
-
-除了还原器之外，我们的应用是在一个文件中。这当然是不理智的，我们应该把<i>App</i>分成自己的模块。
-
-现在的问题是，移动之后，<i>App</i>如何访问存储空间？而且更广泛地说，当一个组件由许多小的组件组成时，必须有一种方法让所有的组件都能访问存储空间。
-
-有多种方法可以与组件共享redux-store。首先我们将研究最新的，也可能是最简单的方法，使用[react-redux](https://react-redux.js.org/)库的[hooks](https://react-redux.js.org/api/hooks)-api。
-
-首先我们安装 react-redux
-
-```bash
-npm install react-redux
-```
-
-接下来我们把_App_组件移到它自己的文件_App.js_中。让我们看看这对其他的应用文件有什么影响。
-
-_index.js_变成。
+当这样设置新状态时：
 
 ```js
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-
-import App from './App'
-
-import { createStore } from 'redux'
-import { Provider } from 'react-redux' // highlight-line
-import App from './App'
-import noteReducer from './reducers/noteReducer'
-
-const store = createStore(noteReducer)
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <Provider store={store}>  // highlight-line
-    <App />
-  </Provider>,  // highlight-line
-  document.getElementById('root')
-)
+state => ({ counter: state.counter + 1 })
 ```
 
-注意，应用现在被定义为由react redux库提供的[Provider](https://react-redux.js.org/api/provider)-组件的一个子组件。
-
-应用的存储被赋予给Provider，作为其属性<i></i>。
-
-store</i>。
-
-定义动作创建者已被移到文件<i>reducers/noteReducer.js</i>，其中定义了还原器。文件如下所示：
+状态中只有 <i>counter</i> 键的值会更新；新状态是把旧状态与状态修改函数的返回值合并得到的。正因如此，下面这个状态转换函数：
 
 ```js
-const noteReducer = (state = [], action) => {
-  // ...
-}
-
-const generateId = () =>
-  Number((Math.random() * 1000000).toFixed(0))
-
-export const createNote = (content) => { // highlight-line
-  return {
-    type: 'NEW_NOTE',
-    data: {
-      content,
-      important: false,
-      id: generateId()
-    }
-  }
-}
-
-export const toggleImportanceOf = (id) => { // highlight-line
-  return {
-    type: 'TOGGLE_IMPORTANCE',
-    data: { id }
-  }
-}
-
-export default noteReducer
+state => ({})
 ```
 
-如果应用有许多需要存储的组件，<i>App</i>-组件必须将<i>store</i>作为prop传递给所有这些组件。
+对状态完全没有影响。
 
-该模块现在有多个[export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)命令。
-
-减速器函数仍然用<i>export default</i>命令返回，所以减速器可以用通常的方式被导入。
+我们把剩下几个按钮的功能也补全：
 
 ```js
-import noteReducer from './reducers/noteReducer'
-```
-
-一个模块只能有<i>一个默认导出</i>，但有多个 "正常 "导出
-
-```js
-export const createNote = (content) => {
-  // ...
-}
-
-export const toggleImportanceOf = (id) => {
-  // ...
-}
-```
-
-通常（不是作为默认）导出的函数可以用大括号语法导入。
-
-```js
-import { createNote } from './../reducers/noteReducer'
-```
-
-<i>App</i>组件的代码</i>组件的代码
-
-```js
-import { createNote, toggleImportanceOf } from './reducers/noteReducer' // highlight-line
-import { useSelector, useDispatch } from 'react-redux'  // highlight-line
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+  decrement: () => set(state => ({ counter: state.counter - 1 })),
+  zero: () => set(() => ({ counter: 0 })),  
+}))
 
 const App = () => {
-  const dispatch = useDispatch()  // highlight-line
-  const notes = useSelector(state => state)  // highlight-line
-
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    dispatch(createNote(content))  // highlight-line
-  }
-
-  const toggleImportance = (id) => {
-    dispatch(toggleImportanceOf(id)) // highlight-line
-  }
+  const counter = useCounterStore(state => state.counter)
+  const increment = useCounterStore(state => state.increment)
+  const decrement = useCounterStore(state => state.decrement)
+  const zero = useCounterStore(state => state.zero)
 
   return (
     <div>
-      <form onSubmit={addNote}>
-        <input name="note" />
-        <button type="submit">add</button>
-      </form>
-      <ul>
-        {notes.map(note =>  // highlight-line
-          <li
-            key={note.id}
-            onClick={() => toggleImportance(note.id)}
-          >
-            {note.content} <strong>{note.important ? 'important' : ''}</strong>
-          </li>
-        )}
-      </ul>
+      <div>{counter}</div>
+      <div>
+        <button onClick={increment}>plus</button>
+        <button onClick={decrement}>minus</button>
+        <button onClick={zero}>zero</button>
+      </div>
+      
+    </div>
+  )
+}
+```
+
+> #### set 和 state 是从哪里来的？
+>
+> <i>set</i> 从哪里来？它是 Zustand 的 <i>create</i> 函数提供的辅助函数，用来更新状态。<i>create</i> 会调用它收到的参数函数，并自动把 <i>set</i> 传给它。你不需要自己调用或导入它，Zustand 会处理好。
+>
+> <i>state</i> 又从哪里来？当传给 <i>set</i> 的参数是一个函数（而不是直接传一个新的状态对象）时，Zustand 会以 store 的当前状态为实参调用这个函数。这样，更新状态的函数就能读到旧状态，从而计算出新状态。
+
+### 在不同组件中使用状态
+
+我们重构应用：把 store 的定义移到单独的文件 <i>store.js</i>，并把视图拆成多个组件，每个组件定义在各自的文件里。
+
+<i>store.js</i> 的内容很直白：
+
+```js
+export const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+  decrement: () => set(state => ({ counter: state.counter - 1 })),
+  zero: () => set(() => ({ counter: 0 })),  
+}))
+```
+
+<i>App</i> 组件简化为：
+
+```js
+import Display from './Display'
+import Controls from './Controls'
+
+const App = () => {
+  return (
+    <div>
+      <Display />
+      <Controls />
     </div>
   )
 }
@@ -950,215 +271,565 @@ const App = () => {
 export default App
 ```
 
-在代码中，有几件事需要注意。以前，代码通过调用redux-store的dispatch方法来分配动作。
+值得注意的是，<i>App</i> 组件不再向子组件传递状态。事实上，这个组件完全不接触状态，store 的定义已经彻底分离到组件之外。
+
+渲染计数器值的组件很简单：
 
 ```js
-store.dispatch({
-  type: 'TOGGLE_IMPORTANCE',
-  data: { id }
-})
-```
+import { useCounterStore } from './store'
 
-现在它通过[useDispatch](https://react-redux.js.org/api/hooks#usedispatch) -hook的<i>dispatch</i>-函数来做。
-
-```js
-import { useSelector, useDispatch } from 'react-redux'  // highlight-line
-
-const App = () => {
-  const dispatch = useDispatch()  // highlight-line
-  // ...
-
-  const toggleImportance = (id) => {
-    dispatch(toggleImportanceOf(id)) // highlight-line
-  }
-
-  // ...
-}
-```
-
-<i>useDispatch</i>-hook为任何React组件提供了对<i>index.js</i>中定义的redux-store的dispatch-function的访问。
-
-这允许所有组件对redux-store的状态进行更改。
-
-组件可以通过react-redux库的[useSelector](https://react-redux.js.org/api/hooks#useselector)-hook访问存储在商店中的笔记。
-
-```js
-import { useSelector, useDispatch } from 'react-redux'  // highlight-line
-
-const App = () => {
-  // ...
-  const notes = useSelector(state => state)  // highlight-line
-  // ...
-}
-```
-
-<i>useSelector</i> receives a function as a parameter. The function either searches for or selects data from the redux-store.
-
-这里我们需要所有的笔记，所以我们的选择器函数返回整个状态。
-
-```js
-state => state
-```
-
-这是对以下内容的简写
-
-```js
-(state) => {
-  return state
-}
-```
-
-通常选择器函数会更有趣一些，它只返回redux-store内容中的选定部分。
-
-例如，我们可以只返回标记为重要的笔记。
-
-```js
-const importantNotes = useSelector(state => state.filter(note => note.important))
-```
-
-### More components
-
-让我们把创建一个新的笔记分离成自己的组件。
-
-```js
-import { useDispatch } from 'react-redux' // highlight-line
-import { createNote } from '../reducers/noteReducer' // highlight-line
-
-const NewNote = (props) => {
-  const dispatch = useDispatch() // highlight-line
-
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    dispatch(createNote(content)) // highlight-line
-  }
+const Display = () => {
+  const counter = useCounterStore(state => state.counter)
 
   return (
-    <form onSubmit={addNote}>
-      <input name="note" />
-      <button type="submit">add</button>
-    </form>
+    <div>{counter}</div>
   )
 }
 
-export default NewNote
+export default Display
 ```
 
-与我们不使用Redux的React代码不同，改变应用状态的事件处理程序（现在住在Redux中）已经从<i>App</i>移到了一个子组件。Redux中改变状态的逻辑仍然与整个应用的React部分整齐地分开。
+这个组件通过定义 store 的 <i>useCounterStore</i> 函数访问计数器的值。这在很多方面都很方便，例如不需要再通过 props 把状态传给组件。
 
-我们还将把笔记列表和显示单个笔记分离成各自的组件（这两个组件都将被放在<i>Notes.js</i>文件中）。
-
-```js
-import { useDispatch, useSelector } from 'react-redux' // highlight-line
-import { toggleImportanceOf } from '../reducers/noteReducer' // highlight-line
-
-const Note = ({ note, handleClick }) => {
-  return(
-    <li onClick={handleClick}>
-      {note.content}
-      <strong> {note.important ? 'important' : ''}</strong>
-    </li>
-  )
-}
-
-const Notes = () => {
-  const dispatch = useDispatch() // highlight-line
-  const notes = useSelector(state => state) // highlight-line
-
-  return(
-    <ul>
-      {notes.map(note =>
-        <Note
-          key={note.id}
-          note={note}
-          handleClick={() =>
-            dispatch(toggleImportanceOf(note.id))
-          }
-        />
-      )}
-    </ul>
-  )
-}
-
-export default Notes
-```
-
-改变一个笔记的重要性的逻辑现在在管理笔记列表的组件中。
-
-在<i>App</i>中已经没有多少代码了。
+定义按钮的组件如下：
 
 ```js
-const App = () => {
+import { useCounterStore } from './store'
+
+const Controls = () => {
+  const increment = useCounterStore(state => state.increment)
+  const decrement = useCounterStore(state => state.decrement)
+  const zero = useCounterStore(state => state.zero)
 
   return (
     <div>
-      <NewNote />
-      <Notes />
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
+    </div>
+  )
+}
+
+export default Controls
+```
+
+<i>useCounterStore</i> 函数接收一个选择器函数作为参数，由它决定使用状态的哪一部分。例如：
+
+```js
+  const increment = useCounterStore(state => state.increment)
+```
+
+这里选择器函数 <i>state => state.increment</i> 从状态中挑出 <i>increment</i> 键的值（也就是让计数器加一的函数），并存入变量 <i>increment</i>。
+
+我们也可以像下面这样访问整个状态：
+
+```js
+  const state = useCounterStore()
+  // does the same as useCounterStore(state => state), i.e., selects the entire state
+```
+
+然后就可以用点号写法引用计数器的值和那些函数，即 <i>state.counter</i> 和 <i>state.increment</i>。
+
+自然会有一个问题：能不能用解构一次取出状态的多个部分：
+
+```js
+import { useCounterStore } from './store'
+
+const Controls = () => {
+  const { increment, decrement, zero } = useCounterStore() // highlight-line
+
+  return (
+    <div>
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
+    </div>
+  )
+}
+
+export default Controls
+```
+
+这样写能用，但有一个明显的缺点。解构会导致每次计数器值变化时 <i>Controls</i> 组件都重新渲染，尽管它只显示按钮，并不显示数值本身。
+
+因此 Zustand 的最佳实践是：只从状态中选取当前组件真正需要的那些部分。组件只有在自己选取的那部分状态变化时才会重新渲染。如果改成这样写：
+
+```js
+  const increment = useCounterStore((state) => state.increment)
+  const decrement = useCounterStore((state) => state.decrement)
+  const zero = useCounterStore((state) => state.zero) 
+```
+
+组件就不再对计数器值的变化做出反应，因为它没有从状态中选取这个值。
+
+### 重新组织状态
+
+不过，只要像下面这样重新组织状态，就能得到一个相当漂亮的方案：
+
+```js
+export const useCounterStore = create(set => ({
+  counter: 0,
+  actions: {
+    increment: () => set(state => ({ counter: state.counter + 1 })),
+    decrement: () => set(state => ({ counter: state.counter - 1 })),
+    zero: () => set(() => ({ counter: 0 })),
+  }  
+}))
+```
+
+修改状态的函数现在归到了单独的键 <i>actions</i> 下，可以整体选取再解构：
+
+```js
+const Controls = () => {
+  
+  const { increment, decrement, zero } = useCounterStore(state => state.actions)
+
+  return (
+    <div>
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
     </div>
   )
 }
 ```
 
-<i>Note</i>, responsible for rendering a single note, is very simple, and is not aware that the event handler it gets as props dispatches an action. These kind of components are called [presentational](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) in React terminology.
+现在不会发生重新渲染了，因为从状态中只选取了函数，而它们在 store 的整个生命周期内保持不变。
 
-<i>Notes</i>, on the other hand, is a [container](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) component, as it contains some application logic: it defines what the event handlers of the <i>Note</i> components do and coordinates the configuration of <i>presentational</i> components, that is, the <i>Note</i>s.
+按照一些[最佳实践](https://tkdodo.eu/blog/working-with-zustand#only-export-custom-hooks)，不建议把定义整个状态的函数导出给整个应用使用。应当基于它创建若干更小的视图，只暴露状态中必要的部分。我们把 <i>store.js</i> 修改如下：
 
-我们将在本章节的后面回到渲染/容器的划分。
+```js
+import { create } from 'zustand'
 
-Redux应用的代码可以在[Github](https://github.com/fullstack-hy2020/redux-notes/tree/part6-1)找到，分支<i>part6-1</i>。
+const useCounterStore = create(set => ({
+  counter: 0,
+  actions: {
+    increment: () => set(state => ({ counter: state.counter + 1 })),
+    decrement: () => set(state => ({ counter: state.counter - 1 })),
+    zero: () => set(() => ({ counter: 0 })),
+  }  
+}))
+
+// the hook functions that are used elsewhere in app
+export const useCounter = () => useCounterStore(state => state.counter)
+export const useCounterControls = () => useCounterStore(state => state.actions)
+```
+
+现在，在定义状态的模块之外可以使用两个函数：调用后返回计数器值的 <i>useCounter</i>，以及返回修改计数器值的函数的 <i>useCounterControls</i>。用法略有变化：
+
+```js
+import { useCounter } from './store' // highlight-line
+
+const Display = () => {
+  const counter = useCounter() // highlight-line
+
+  return (
+    <div>{counter}</div>
+  )
+}
+```
+
+```js
+import { useCounterControls } from './store' // highlight-line
+
+const Controls = () => {
+  const { increment, decrement, zero } = useCounterControls() // highlight-line
+
+  return (
+    <div>
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
+    </div>
+  )
+}
+```
+
+这样使用状态时，就不再需要写选择器函数了，因为它们已经藏在新辅助函数的定义里。
+
+细心的读者可能注意到了，与 Zustand 相关的函数名字都以 <i>use</i> 开头。原因是 Zustand 的 <i>create</i> 函数返回的函数（本例中的 <i>useCounterStore</i>）是一个 React [自定义 hook（custom hook）](https://react.dev/learn/reusing-logic-with-custom-hooks)函数。我们自己写的辅助函数 <i>useCounter</i> 和 <i>useCounterControls</i> 本质上也是自定义 hook，因为它们内部封装了对自定义 hook <i>useCounterStore</i> 的使用。
+
+自定义 hook 有一套规则，例如名字应当总是以 <i>use</i> 开头。[第 1 部分](https://fullstackopen.com/en/part1/a_more_complex_state_debugging_react_apps#rules-of-hooks)讲过的 [hook 规则](https://react.dev/warnings/invalid-hook-call-warning)同样适用于自定义 hook！
 
 <div class="tasks">
 
-### Exercises 6.3.-6.8.
+### 提交用仓库
 
-让我们为第一章节中的名言警句投票应用制作一个新版本。从这个仓库中获取项目 https://github.com/fullstack-hy2020/redux-anecdotes ，作为你的解决方案的基础。
+与课程之前的部分不同，本部分的练习在一个单独的仓库里完成。
 
-如果你把项目克隆到一个现有的git-repository中，<i>删除克隆的应用的git-configuration：</i>。
+现在新建一个仓库，把这个仓库 https://github.com/fullstack-hy2020/fs-statemanagement 的内容复制进去
+
+仓库里的全部内容（.git 目录除外）都必须复制到你仓库的根目录。因此，你的提交仓库根目录的内容应当正好如下：
 
 ```bash
-cd redux-anecdotes  // go to the cloned repository
-rm -rf .git
+.git 
+.github
+.gitignore
+unicafe
+unicafe-tests
+anecdotes
+anecdotes-tests
+query-anecdotes
+query-anecdotes-tests
 ```
 
-应用可以像往常一样启动，但你必须先安装依赖性。
+本部分练习中开发的所有应用还配有自动化测试。
+
+**从 9 月 21 日起，提交的作业必须通过测试**
+
+### 练习 1
+
+#### 6.1：重做 Unicafe
+
+第一个练习：现在请你写一个第 1 部分 Unicafe 练习的新版本，应用的状态管理要使用 Zustand。
+
+在 unicafe 目录中实现该应用原有的全部功能。
+
+你的应用在外观和功能上应当与第 1 部分相同：
+
+![](/learn/fullstackopen/img/i-1-16e.webp)
+
+#### 附加：Unicafe 测试
+
+**从 9 月 21 日起，提交的作业必须通过测试**
+
+练习仓库 https://github.com/fullstack-hy2020/fs-statemanagement 中包含本部分练习所开发的全部应用的测试。现在在本地运行上一个练习的测试：
 
 ```bash
+cd unicafe-tests
 npm install
-npm run dev
+npx playwright install chromium
+npm test
 ```
 
-完成这些练习后，你的应用应该是这样的。
+所有测试都应该通过，如果没有，请修改你的代码。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/3.png)
+文件 .github/workflows/unicafe-tests.yaml 定义了一个 GitHub Actions 工作流，当你把代码推送到 GitHub 时，它会在那里运行测试。
 
-#### 6.3: anecdotes, step1
+像下面这样修改该文件，启用测试：
 
-实现投票名言警句的功能。投票的数量必须被保存到Redux-store中。
+```bash
+name: Unicafe tests
 
-#### 6.4: anecdotes, step2
+on:
+  push:
+  // highlight-start
+    branches: [main] 
+      // highlight-end
+```
 
-实现添加新名言警句的功能。
+把代码推送到 GitHub，并确认测试通过：
 
-你可以保持表单不受控制，就像我们[之前]做的那样(/en/part6/flux_architecture_and_redux#uncontrolled-form)。
+![](/learn/fullstackopen/img/i-6-tests1.webp)
 
-#### 6.5: anecdotes, step3
+</div>
 
-确保名言警句是按投票数排序的。
+### Zustand 版笔记应用
 
-#### 6.6: anecdotes, step4
+我们的目标是为熟悉的笔记应用做一个基于 Zustand 的版本。
 
-如果你还没有这样做，把行动对象的创建分离到[行动创造者](https://read.reduxbook.com/markdown/part1/04-action-creators.html)函数中，并把它们放在<i>src/reducers/anecdoteReducer.js</i>文件中，这样做就像我们从[行动创造者](https://fullstackopen.com/en/part6/flux_architecture_and_redux#action-creators)这一章中一直做的。
+应用的第一个版本如下。<i>App</i> 组件：
 
-#### 6.7: anecdotes, step5
+```js
+import { useNotes } from './store'
 
-将创建新的名言警句分离到自己的组件中，称为<i>AnecdoteForm</i>。将所有创建新名言警句的逻辑移到这个新组件中。
+const App = () => {
+  const notes = useNotes()
 
-#### 6.8: anecdotes, step6
+  return (
+    <div>
+      <ul>
+        {notes.map(note => (
+          <li key={note.id}>
+            {note.important ? <strong>{note.content}</strong> : note.content}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+export default App
+```
 
-将名言警句列表的渲染分离到自己的组件中，称为<i>AnecdoteList</i>。将所有与投票给名言警句有关的逻辑移到这个新组件中。
+store 最初的定义如下：
 
-现在，<i>App</i>组件应该如下所示：
+```js
+import { create } from 'zustand'
+
+const useNoteStore = create(set => ({
+  notes: [
+    {
+      id: 1,
+      content: 'Zustand is less complex than Redux',
+      important: true,
+    },
+  ],
+}))
+
+export const useNotes = () => useNoteStore(state => state.notes)
+```
+
+目前应用还没有添加新笔记的功能，store 也还不支持。状态在初始化时已经放入了一条笔记，好让我们验证应用能成功渲染状态。
+
+### 纯函数与不可变对象
+
+添加笔记的 action，第一次尝试如下：
+
+```js
+note => set(
+          state => {
+            state.notes.push(note)
+            return state
+          }
+        )
+```
+
+这个函数接收一条笔记作为参数，返回一个在旧状态 <i>state</i> 上添加了新笔记的状态。
+
+可是这个写法违反了规则。Zustand 的[文档](https://zustand.docs.pmnd.rs/learn/guides/immutable-state-and-merging)指出：<i>和 React 的 useState 一样，我们需要以不可变的方式更新状态</i>。我们知道，<i>state.notes.push</i> 会直接修改（mutate）状态对象，所以必须换一种写法。
+
+正确的做法是使用例如 [Array.concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) 函数，它不会修改现有状态，而是创建一个添加了新笔记的新副本：
+
+```js
+note => set(
+          state => {
+            return { notes: state.notes.concat(note) }
+          }
+        )
+```
+
+现在 store 的定义如下：
+
+```js
+import { create } from 'zustand'
+
+const useNoteStore = create(set => ({
+  notes: [],
+  actions: {
+    add: note => set(
+      state => ({ notes: state.notes.concat(note) })
+    )
+  }
+}))
+
+export const useNotes = () => useNoteStore(state => state.notes)
+export const useNoteActions = () => useNoteStore(state => state.actions)
+```
+
+> #### 数组展开语法
+>
+> 另一种常见的等价写法是使用数组[展开](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)语法：
+>
+> ```js
+> state => ({ notes: [...state.notes, note] })
+> ```
+>
+> 这里用展开语法把 <i>state.notes</i> 数组的每个元素展开，组成一个新数组，再把新笔记追加到末尾。用展开语法还是 <i>concat</i> 函数，看个人喜好。
+
+严格地说，用 Zustand 创建的状态是[不可变的（immutable）](https://developer.mozilla.org/en-US/docs/Glossary/Immutable)，修改状态的 action 函数必须是[纯函数（pure function）](https://en.wikipedia.org/wiki/Pure_function)。
+
+纯函数是指<i>不产生副作用</i>、并且用相同参数调用时总是返回相同结果的函数。
+
+### 非受控表单
+
+给应用加上创建新笔记的功能：
+
+```js
+import { useNotes, useNoteActions } from './store'
+
+const App = () => {
+  const notes = useNotes()
+  const { add } = useNoteActions() // highlight-line
+
+  const generateId = () => Number((Math.random() * 1000000).toFixed(0))  // highlight-line
+
+ // highlight-start
+  const addNote = (e) => {
+    e.preventDefault()
+    const content = e.target.note.value
+    add({ id: generateId(), content, important: false })
+    e.target.reset()
+  }
+   // highlight-end
+
+  return (
+    <div>
+     // highlight-start
+      <form onSubmit={addNote}>
+        <input name="note" />
+        <button type="submit">add</button>
+      </form>
+       // highlight-end
+      <ul>
+        {notes.map(note => (
+          <li key={note.id}>
+            {note.important ? <strong>{note.content}</strong> : note.content}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+```
+
+实现相当直接。添加新笔记这一处值得注意的是：与之前用 React 实现的表单不同，我们<i>没有</i>把表单字段的值绑定到 <i>App</i> 组件的状态上。React 把这类表单称为[非受控（uncontrolled）](https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components)表单。
+
+> 非受控表单有一些局限。例如，它无法做到即时显示校验提示、根据内容禁用提交按钮等等。不过对我们这次的用途来说它很合适。
+如果你愿意，可以在[这里](https://goshakkk.name/controlled-vs-uncontrolled-inputs-react/)进一步了解这个话题。
+
+表单非常简单：
+
+```js
+<form onSubmit={addNote}>
+  <input name="note" />
+  <button type="submit">add</button>
+</form>
+```
+
+这个表单值得注意的一点是输入框带有 name 属性，这样处理函数就能访问该字段的值。
+
+添加笔记的处理函数同样很直白：
+
+```js
+  const addNote = (e) => {
+    e.preventDefault()
+    const content = e.target.note.value
+    add({ id: generateId(), content, important: false })
+    e.target.reset()
+  }
+```
+
+内容通过 <i>e.target.note.value</i> 从表单的文本框中取出并存入一个变量，再作为参数传给添加笔记的函数 <i>add</i>。
+
+最后一行 <i>e.target.reset()</i> 清空表单。
+
+应用当前的完整代码见 [GitHub](https://github.com/fullstack-hy2020/zustand-notes/tree/part6-1) 的 <i>part6-1</i> 分支。
+
+### 更多组件和功能
+
+我们把应用拆成更多组件：创建新笔记、笔记列表和单条笔记的显示，分别放进各自的组件。
+
+修改后的 <i>App</i> 组件很简单：
+
+```js
+const App = () => (
+  <div>
+    <NoteForm />
+    <NoteList />
+  </div>
+)
+```
+
+创建笔记的部分，即 <i>NoteForm</i>，没有什么特别之处，这里就不展示代码了。
+
+负责列出笔记的组件 <i>NoteList</i> 如下：
+
+```js
+import { useNotes } from './store'
+import Note from './Note'
+
+const NoteList = () => {
+  const notes = useNotes()
+
+  return (
+    <ul>
+      {notes.map(note => (
+        <Note key={note.id} note={note} />
+      ))}
+    </ul>
+  )
+}
+```
+
+这个组件从 store 中取出笔记列表，为每条笔记创建一个对应的 <i>Note</i> 组件，并把笔记数据作为 props 传入：
+
+```js
+const Note = ({ note }) => (
+  <li>
+    {note.important ? <strong>{note.content}</strong> : note.content}
+  </li>
+)
+```
+
+我们再加上切换笔记重要性的功能。修改后的组件如下：
+
+```js
+import { useNoteActions } from './store'
+
+const Note = ({ note }) => {
+  const { toggleImportance } = useNoteActions() // highlight-line
+
+  return (
+    <li>
+      {note.important ? <strong>{note.content}</strong> : note.content}
+      // highlight-start
+      <button onClick={() => toggleImportance(note.id)}>
+        {note.important ? 'make not important' : 'make important'}
+      </button>
+      // highlight-end
+    </li>
+  )
+}
+```
+
+组件从 <i>useNoteActions</i> 的返回值中解构出切换重要性的函数，并在点击切换按钮时调用它。
+
+切换重要性的函数实现如下：
+
+```js
+import { create } from 'zustand'
+
+const useNoteStore = create(set => ({
+  notes: [],
+  actions: {
+    add: note => set(
+      state => ({ notes: state.notes.concat(note) })
+    ),
+    // highlight-start
+    toggleImportance: id => set(
+      state => ({
+        notes: state.notes.map(note =>
+          note.id === id ? { ...note, important: !note.important } : note
+        )
+      })
+    )
+     // highlight-end
+  }
+}))
+
+```
+
+这个函数接收要修改的笔记的 id 作为参数。新状态是用 <i>map</i> 函数从旧状态生成的：其余旧笔记原样保留，只有要修改的那条笔记生成一个重要性取反的版本：
+
+```js
+{ ...note, important: !note.important } 
+```
+
+应用当前的完整代码见 [GitHub](https://github.com/fullstack-hy2020/zustand-notes/tree/part6-2) 的 <i>part6-2</i> 分支。
+
+<div class="tasks">
+
+### 练习 6.2.-6.5.
+
+我们来实现第 1 部分那个名言投票应用的新版本。
+
+以提交仓库中 *anecdotes* 目录里的项目为基础完成你的解答。
+
+#### 6.2：名言应用，第 1 步
+
+实现给名言投票的功能。票数必须存放在 Zustand 的 store 中。
+
+#### 6.3：名言应用，第 2 步
+
+给应用加上添加新名言的功能。
+
+添加表单可以像前面的示例那样保持[非受控](https://fullstackopen.com/en/part6/flux_architecture_and_zustand#uncontrolled-form)。
+
+#### 6.4：名言应用，第 3 步
+
+把创建新名言的部分拆到单独的组件 <i>AnecdoteForm</i> 中，把名言列表的显示拆到单独的组件 <i>AnecdoteList</i> 中。
+
+完成本练习后，<i>App</i> 组件应当如下所示：
 
 ```js
 import AnecdoteForm from './components/AnecdoteForm'
@@ -1168,12 +839,23 @@ const App = () => {
   return (
     <div>
       <h2>Anecdotes</h2>
-      <AnecdoteForm />
       <AnecdoteList />
+      <AnecdoteForm />
     </div>
   )
 }
 
 export default App
 ```
+
+#### 6.5：名言应用，第 4 步
+
+确保名言按票数从高到低排列。
+
+**注意**：本练习建议使用 [Array.toSorted](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted) 函数，它不会对原数组排序，而是创建一个排好序的副本。这是因为 Zustand 的状态不允许直接修改！
+
+完成前面这些练习后，应用应当是这样的：
+
+![应用渲染出多条名言，每条还显示得票数和一个投票按钮](/learn/fullstackopen/img/i-6-u2.webp)
+
 </div>

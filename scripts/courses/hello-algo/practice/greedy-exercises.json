@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-frac-ab",
+  "type": "choice",
+  "origin": "official",
+  "title": "先装哪件",
+  "prompt": "容量 4。物品 A 重 4 价值 20，物品 B 重 3 价值 18，可切分。最大价值是？",
+  "options": [
+   "23",
+   "20",
+   "18",
+   "38"
+  ],
+  "answer": 0,
+  "explain": "单位价值 B 为 6、A 为 5。装全部 B（18），再装 1 千克 A（5），共 23。"
+ },
+ {
+  "id": "q-fractional-knapsack",
+  "type": "code",
+  "origin": "official",
+  "title": "分数背包",
+  "prompt": "第一行容量 `cap`，第二行各物品重量，第三行价值。物品可切分，输出最大总价值，保留两位小数。\n\n样例输入：\n\n```\n4\n4 3\n20 18\n```\n\n样例输出：\n\n```\n23.00\n```",
+  "lang": "python",
+  "starter": "cap = int(input())\nwgt = list(map(int, input().split()))\nval = list(map(int, input().split()))\nitems = list(zip(wgt, val))\n# 按单位价值从高到低排序后依次装入\ntotal = 0\nprint(f\"{total:.2f}\")\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "4\n4 3\n20 18\n",
+    "stdout": "23.00\n"
+   },
+   {
+    "name": "全部装得下",
+    "stdin": "100\n10 20\n5 6\n",
+    "stdout": "11.00\n"
+   },
+   {
+    "name": "只装一部分",
+    "stdin": "1\n4 8\n3 4\n",
+    "stdout": "0.75\n"
+   },
+   {
+    "name": "容量为 0",
+    "stdin": "0\n1\n9\n",
+    "stdout": "0.00\n"
+   },
+   {
+    "name": "顺序打乱",
+    "stdin": "50\n30 10 20\n120 60 100\n",
+    "stdout": "240.00\n"
+   }
+  ],
+  "hint": "`items.sort(key=lambda x: x[1] / x[0], reverse=True)`。",
+  "explain": "按 `val/wgt` 降序装，装不下时取比例部分后结束。用整数除法 `//` 会丢掉小数。"
+ },
+ {
+  "id": "q-max-capacity",
+  "type": "code",
+  "origin": "review",
+  "title": "最大容量",
+  "prompt": "输入一行隔板高度（至少 2 个）。选两块使 `较短高度 × 下标差` 最大并输出。请用双指针，时间 $O(n)$。\n\n样例输入：\n\n```\n3 8 5 2 7 6\n```\n\n样例输出：\n\n```\n24\n```",
+  "lang": "python",
+  "starter": "ht = list(map(int, input().split()))\ni, j = 0, len(ht) - 1\nres = 0\n# 每次计算容量，然后移动短板\nprint(res)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 8 5 2 7 6\n",
+    "stdout": "24\n"
+   },
+   {
+    "name": "两块",
+    "stdin": "4 9\n",
+    "stdout": "4\n"
+   },
+   {
+    "name": "高度相同",
+    "stdin": "5 5 5 5\n",
+    "stdout": "15\n"
+   },
+   {
+    "name": "中间高两端低",
+    "stdin": "1 9 9 1\n",
+    "stdout": "9\n"
+   },
+   {
+    "name": "递增",
+    "stdin": "1 2 3 4 5 6\n",
+    "stdout": "9\n"
+   }
+  ],
+  "hint": "`if ht[i] < ht[j]: i += 1` 否则 `j -= 1`。",
+  "explain": "循环 `while i < j`，更新 `res` 后移动较短的一侧。移动长板会错过最优解。"
+ }
+]

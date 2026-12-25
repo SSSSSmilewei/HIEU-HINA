@@ -1,0 +1,2413 @@
+{
+ "format": "hiana-course@1",
+ "slug": "easy-rl",
+ "title": "Easy RL：强化学习教程（蘑菇书）",
+ "titleEn": "Easy RL",
+ "category": "人工智能",
+ "provider": "Datawhale",
+ "instructors": [
+  "王琦",
+  "杨毅远",
+  "江季"
+ ],
+ "language": "Python",
+ "prerequisites": "会写 Python；学过概率（期望、条件概率）和导数；了解神经网络的基本概念",
+ "difficulty": 3,
+ "hours": "约 60 小时",
+ "summary": "Datawhale 开源的中文强化学习教程（蘑菇书）：从马尔可夫决策过程、Q 学习与 Sarsa 讲到策略梯度、PPO、深度 Q 网络、演员-评论员算法和 DDPG。",
+ "tags": [
+  "强化学习",
+  "机器学习",
+  "Python"
+ ],
+ "license": "正文与插图 © Easy RL 作者王琦、杨毅远、江季与 Datawhale 社区，CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）；站内排版转换、学习指南、自编练手题与考核 海纳协会，按同一协议共享",
+ "intro": {
+  "community": "《Easy RL：强化学习教程》是 Datawhale 社区开源的中文强化学习教程，因封面昵称「蘑菇书」而为人熟知，纸质版由人民邮电出版社出版。它以李宏毅老师的深度强化学习课程为主线，并参考周博磊、李科浇等人的公开课整理而成，公式推导写得较细。\n\n**适合谁**\n\n- 会写 Python、学过一点概率和微积分，想系统入门强化学习的同学；\n- 用过深度学习框架，想弄清 Q 学习、策略梯度、PPO 到底在算什么的人。\n\n第 10、11、13 章和三个实践项目在本站设为选学。站内只收中文版。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "datawhalechina/easy-rl",
+   "url": "https://github.com/datawhalechina/easy-rl"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "官方在线阅读",
+   "url": "https://datawhalechina.github.io/easy-rl/"
+  },
+  {
+   "kind": "repo",
+   "label": "源码仓库（含配套代码）",
+   "url": "https://github.com/datawhalechina/easy-rl"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch01",
+   "title": "第 1 章：强化学习基础",
+   "group": "第一部分：基础与表格型方法",
+   "items": [
+    {
+     "id": "ch01-overview",
+     "kind": "lecture",
+     "title": "强化学习概述",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch01-overview",
+       "title": "强化学习概述"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-vs-supervised",
+       "type": "choice",
+       "origin": "review",
+       "title": "与监督学习的区别",
+       "prompt": "智能体学打乒乓球时，每拨动一次球拍并不会立刻知道这一步对不对，只有一局结束才知道输赢。这体现了强化学习与监督学习的哪一点不同？",
+       "options": [
+        "奖励是延迟的，训练时没有逐步给出的正确标签",
+        "样本彼此独立同分布，可以任意打乱顺序训练",
+        "每一步都有监督者给出正确动作，只是给得较慢",
+        "环境不会受智能体动作影响，数据事先就固定了"
+       ],
+       "answer": 0,
+       "explain": "强化学习拿到的是评价性的奖励，而且往往滞后，需要自己判断是哪些动作带来了结果。独立同分布、有标准答案、数据固定，恰好都是监督学习的设定。"
+      },
+      {
+       "id": "q-explore",
+       "type": "choice",
+       "origin": "review",
+       "title": "探索与利用",
+       "prompt": "每次午饭都去评价最好的那家熟悉的餐馆，从不尝试新开的店。按强化学习的说法，这种做法偏向什么？",
+       "options": [
+        "只做探索，每次都在冒险尝试未知动作",
+        "只做利用，可能错过奖励更高的选择",
+        "属于免模型学习，因此不存在探索问题",
+        "探索与利用兼顾，是长期收益最高的做法"
+       ],
+       "answer": 1,
+       "explain": "利用是执行当前已知最好的动作，探索是尝试未知动作。一直利用，就没有机会发现更好的选项。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-sequential",
+     "kind": "lecture",
+     "title": "序列决策与动作空间",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-sequential",
+       "title": "序列决策与动作空间"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-history",
+       "type": "choice",
+       "origin": "review",
+       "title": "观测与状态",
+       "prompt": "智能体只能看到牌桌上公开的牌，看不到对手手里的牌。这种环境应当怎样建模？",
+       "options": [
+        "部分可观测马尔可夫决策过程（POMDP）",
+        "完全可观测的马尔可夫决策过程（MDP）",
+        "不含动作的马尔可夫奖励过程（MRP）",
+        "只需监督学习即可的独立分类问题"
+       ],
+       "answer": 0,
+       "explain": "观测只包含状态的一部分信息时称为部分可观测。智能体仍要做决策，所以不是马尔可夫奖励过程。"
+      },
+      {
+       "id": "t-rollout",
+       "type": "text",
+       "origin": "review",
+       "title": "过程名称",
+       "prompt": "智能体与环境交互，得到一连串观测、动作和奖励，从开始到结束的这样一段序列叫作一个____（两个汉字或英文单词）。",
+       "answer": [
+        "回合",
+        "轨迹",
+        "episode",
+        "trajectory"
+       ],
+       "explain": "一局游戏从开始到终止称为一个回合（episode），其中状态与动作的序列也称轨迹（trajectory）。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-agent",
+     "kind": "lecture",
+     "title": "智能体的组成部分和类型",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-agent",
+       "title": "智能体的组成部分和类型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-policy",
+       "type": "choice",
+       "origin": "review",
+       "title": "随机性策略",
+       "prompt": "某策略在状态 `s` 下给出 `π(左|s)=0.7`、`π(右|s)=0.3`。关于执行时的动作，哪种说法正确？",
+       "options": [
+        "按这个概率分布采样，两个动作都可能出现",
+        "固定执行向左，因为概率大的动作总是应当优先被执行",
+        "向左和向右轮流执行，比例保持七比三",
+        "先执行向左七步，再执行向右三步"
+       ],
+       "answer": 0,
+       "explain": "随机性策略输出动作的概率分布，执行时按分布采样。总是取概率最大的动作就变成了确定性策略。"
+      },
+      {
+       "id": "q-types",
+       "type": "choice",
+       "origin": "review",
+       "title": "三类智能体",
+       "prompt": "一个智能体既学习策略函数，又学习价值函数，用后者评价前者选出的动作。它属于哪一类？",
+       "options": [
+        "只基于价值的智能体",
+        "演员-评论员智能体",
+        "有模型的动态规划智能体",
+        "只基于策略的智能体"
+       ],
+       "answer": 1,
+       "explain": "演员负责给出动作（策略），评论员负责打分（价值函数），两者结合就是演员-评论员。"
+      },
+      {
+       "id": "q-model",
+       "type": "choice",
+       "origin": "review",
+       "title": "模型包含什么",
+       "prompt": "在原书的定义中，「模型」描述环境如何运转。下列哪些内容属于模型？（多选）",
+       "options": [
+        "奖励函数：在某状态采取某动作能得到的奖励",
+        "状态转移概率：采取某动作后到达各状态的概率",
+        "策略函数：在每个状态下应当选择哪个动作",
+        "价值函数：按某策略走下去能拿到的期望回报"
+       ],
+       "answer": [
+        0,
+        1
+       ],
+       "explain": "模型由状态转移和奖励两部分组成。价值函数与策略函数是智能体内部的另外两个组成部分。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-explore",
+     "kind": "lecture",
+     "title": "学习与规划、探索和利用",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-explore",
+       "title": "学习与规划、探索和利用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bandit",
+       "type": "choice",
+       "origin": "review",
+       "title": "多臂赌博机",
+       "prompt": "多臂赌博机上，你把全部剩余次数都投给目前平均奖励最高的那根拉杆。这样做最主要的风险是什么？",
+       "options": [
+        "平均奖励最高的拉杆之后一定会变成最差的",
+        "拉杆之间会发生状态转移，使估计完全失效",
+        "早期估计有偏差时，可能一直错过真正最好的拉杆",
+        "每根拉杆被拉到的次数过于平均，把大量机会浪费在差的选项上"
+       ],
+       "answer": 2,
+       "explain": "纯利用依赖当前估计。如果最好的拉杆最初运气不好、估计偏低，就再也得不到纠正。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-gym",
+     "kind": "lecture",
+     "title": "强化学习实验与 Gym",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-gym",
+       "title": "强化学习实验与 Gym"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-step",
+       "type": "text",
+       "origin": "review",
+       "title": "env.step 返回值",
+       "prompt": "在本页使用的旧版 Gym 接口中，`env.step(action)` 返回四个值：`observation`、`____`、`done`、`info`。填写第二个。",
+       "answer": [
+        "reward"
+       ],
+       "explain": "依次是新的观测、本步奖励、回合是否结束以及调试信息。"
+      },
+      {
+       "id": "q-space",
+       "type": "choice",
+       "origin": "review",
+       "title": "查看动作空间",
+       "prompt": "`CartPole-v0` 的动作空间是离散的。下面哪一行代码能从中随机取一个合法动作？",
+       "options": [
+        "`env.step(env.action_space)`",
+        "`env.reset(env.action_space.n)`",
+        "`env.action_space.sample()`",
+        "`env.observation_space.sample()`"
+       ],
+       "answer": 2,
+       "explain": "`action_space.sample()` 从动作空间均匀采样。`observation_space` 采到的是观测而不是动作，`step` 需要传入具体动作。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-review",
+     "kind": "reading",
+     "title": "第 1 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-review",
+       "title": "第 1 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "第 2 章：马尔可夫决策过程",
+   "group": "第一部分：基础与表格型方法",
+   "items": [
+    {
+     "id": "ch02-markov",
+     "kind": "lecture",
+     "title": "马尔可夫过程",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-markov",
+       "title": "马尔可夫过程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-chain",
+       "type": "text",
+       "origin": "review",
+       "title": "两步转移概率",
+       "prompt": "马尔可夫链中，从 `s1` 出发一步：到 `s1` 的概率 0.1，到 `s2` 的概率 0.2，到 `s4` 的概率 0.7。从 `s4` 出发一步：到 `s2` 0.3，到 `s3` 0.2，到 `s4` 0.5。求轨迹 `s1 → s4 → s3` 出现的概率（用小数）。",
+       "answer": [
+        "0.14",
+        ".14"
+       ],
+       "explain": "马尔可夫链中每一步只取决于当前状态，所以把两步概率相乘：0.7 × 0.2 = 0.14。"
+      },
+      {
+       "id": "q-property",
+       "type": "choice",
+       "origin": "review",
+       "title": "马尔可夫性质",
+       "prompt": "下列哪一句正确描述了马尔可夫性质？",
+       "options": [
+        "只要给定全部历史信息，下一状态就与当前所处状态没有任何关系",
+        "每个状态被访问的概率在任何时刻都完全相同",
+        "下一状态由当前状态唯一确定，没有任何随机性",
+        "给定当前状态，下一状态的分布与更早的历史无关"
+       ],
+       "answer": 3,
+       "explain": "马尔可夫性质说的是「未来只通过现在依赖过去」。转移仍然可以是随机的。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-mrp",
+     "kind": "lecture",
+     "title": "马尔可夫奖励过程与贝尔曼方程",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch02-mrp",
+       "title": "马尔可夫奖励过程与贝尔曼方程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-return",
+       "type": "text",
+       "origin": "review",
+       "title": "折扣回报",
+       "prompt": "某条轨迹之后依次得到奖励 `r1=2`、`r2=0`、`r3=4`、`r4=8`，然后结束。取 `γ=0.5`，按 `G_t = r_{t+1} + γ r_{t+2} + γ² r_{t+3} + …` 计算起点的回报。",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "2 + 0.5×0 + 0.25×4 + 0.125×8 = 4。也可以从末尾用 `G_t = r_{t+1} + γ G_{t+1}` 倒推。"
+      },
+      {
+       "id": "q-gamma-zero",
+       "type": "choice",
+       "origin": "review",
+       "title": "γ 等于 0",
+       "prompt": "奖励过程中把折扣因子取为 `γ=0`，各状态的价值会变成什么？",
+       "options": [
+        "所有状态的价值都变成 0",
+        "等于该状态的即时奖励",
+        "等于各状态奖励的平均值",
+        "等于未来所有奖励的总和"
+       ],
+       "answer": 1,
+       "explain": "由贝尔曼方程 `V = R + γPV`，`γ=0` 时只剩即时奖励 `R`。"
+      },
+      {
+       "id": "c-return",
+       "type": "code",
+       "origin": "review",
+       "title": "倒推计算回报",
+       "prompt": "第一行是折扣因子 `γ`，第二行是一个回合中依次得到的奖励（空格分隔）。请输出每个时间步的回报 `G`，从第一步到最后一步，保留 3 位小数，空格分隔。\n\n样例输入：\n```\n0.5\n1 2 4\n```\n样例输出：\n```\n3.000 4.000 4.000\n```",
+       "lang": "python",
+       "starter": "gamma = float(input())\nrewards = list(map(float, input().split()))\n\n# TODO: 计算每一步的回报\nreturns = rewards\n\nprint(' '.join(f'{g:.3f}' for g in returns))\n",
+       "tests": [
+        {
+         "name": "三步",
+         "stdin": "0.5\n1 2 4\n",
+         "stdout": "3.000 4.000 4.000\n"
+        },
+        {
+         "name": "折扣为零",
+         "stdin": "0\n3 -1 2 5\n",
+         "stdout": "3.000 -1.000 2.000 5.000\n"
+        },
+        {
+         "name": "不打折",
+         "stdin": "1\n-1 -1 -1 10\n",
+         "stdout": "7.000 8.000 9.000 10.000\n"
+        },
+        {
+         "name": "只有一步",
+         "stdin": "0.9\n7\n",
+         "stdout": "7.000\n"
+        }
+       ],
+       "hint": "从最后一步向前算：`G = r + γ * G`。",
+       "explain": "倒序遍历只需扫描一遍。正序为每一步重新求和也能得到结果，但重复计算很多。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-mdp",
+     "kind": "lecture",
+     "title": "马尔可夫决策过程与价值函数",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-mdp",
+       "title": "马尔可夫决策过程与价值函数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-q",
+       "type": "text",
+       "origin": "review",
+       "title": "由 V 求 Q",
+       "prompt": "在状态 `s` 执行动作 `a`，即时奖励为 2；以 0.6 的概率到达价值为 10 的状态，以 0.4 的概率到达价值为 5 的状态。取 `γ=0.9`，求 `Q(s,a)`。",
+       "answer": [
+        "9.2",
+        "9.20"
+       ],
+       "explain": "`Q = R + γ Σ p V = 2 + 0.9 × (0.6×10 + 0.4×5) = 9.2`。"
+      },
+      {
+       "id": "t-v",
+       "type": "text",
+       "origin": "review",
+       "title": "由 Q 求 V",
+       "prompt": "某状态有两个动作，`Q(s,a1)=4`、`Q(s,a2)=8`，当前策略以 0.25 的概率选 `a1`，以 0.75 的概率选 `a2`。求 `V(s)`。",
+       "answer": [
+        "7",
+        "7.0"
+       ],
+       "explain": "状态价值是动作价值按策略概率的加权平均：0.25×4 + 0.75×8 = 7，而不是取最大值 8。"
+      },
+      {
+       "id": "q-reduce",
+       "type": "choice",
+       "origin": "review",
+       "title": "固定策略之后",
+       "prompt": "马尔可夫决策过程中一旦给定策略 `π`，对各动作按策略概率求和，可以把它化成什么？",
+       "options": [
+        "多臂赌博机问题",
+        "部分可观测马尔可夫决策过程",
+        "不含奖励的马尔可夫链，且价值为零",
+        "马尔可夫奖励过程"
+       ],
+       "answer": 3,
+       "explain": "得到新的转移 `P_π(s'|s) = Σ π(a|s) p(s'|s,a)` 和奖励 `r_π`，动作被边缘化掉，剩下的就是奖励过程。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-evaluation",
+     "kind": "lecture",
+     "title": "策略评估、预测与控制",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch02-evaluation",
+       "title": "策略评估、预测与控制"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pred-control",
+       "type": "choice",
+       "origin": "review",
+       "title": "预测与控制",
+       "prompt": "给定一个固定的策略，要求计算它在每个状态下的价值。这在原书里属于哪类问题？",
+       "options": [
+        "逆强化学习",
+        "探索与利用的权衡",
+        "控制（寻找最优策略）",
+        "预测（策略评估）"
+       ],
+       "answer": 3,
+       "explain": "预测是输入马尔可夫决策过程和策略，输出价值函数。控制才是要找出最优策略。"
+      },
+      {
+       "id": "q-grid-sweep",
+       "type": "choice",
+       "origin": "review",
+       "title": "第二次迭代",
+       "prompt": "网格世界中每走一步奖励为 −1，`γ=1`，策略为四个方向各 0.25 的随机策略，价值初值全为 0，终止状态价值恒为 0，用同步备份迭代。某状态紧邻一个终止状态，其余三个方向都通向非终止状态（不考虑撞墙）。第 2 次迭代后它的价值是多少？",
+       "options": [
+        "−2",
+        "−1.75",
+        "−1.5",
+        "−1"
+       ],
+       "answer": 1,
+       "explain": "第 1 次迭代后非终止状态都是 −1。第 2 次：0.25×(−1+0) + 0.75×(−1−1) = −1.75。−2 是忘记了终止状态价值为 0。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-iteration",
+     "kind": "lecture",
+     "title": "策略迭代与价值迭代",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-iteration",
+       "title": "策略迭代与价值迭代"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-vi",
+       "type": "text",
+       "origin": "review",
+       "title": "一次价值迭代",
+       "prompt": "状态 `s` 有两个动作，转移都是确定的：动作甲奖励 1，到达价值为 2 的状态；动作乙奖励 0，到达价值为 5 的状态。取 `γ=0.9`，做一次价值迭代备份后 `V(s)` 是多少？",
+       "answer": [
+        "4.5",
+        "4.50"
+       ],
+       "explain": "分别得到 1+0.9×2=2.8 和 0+0.9×5=4.5，取最大值 4.5。"
+      },
+      {
+       "id": "q-pi-vi",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种算法的区别",
+       "prompt": "关于策略迭代与价值迭代，哪一项说法正确？",
+       "options": [
+        "价值迭代每一轮都必须先把当前策略评估到完全收敛才能继续",
+        "策略迭代的策略改进步骤要对所有动作取平均",
+        "价值迭代在迭代过程中不维护显式策略，最后再提取",
+        "策略迭代不需要知道环境的状态转移和奖励函数"
+       ],
+       "answer": 2,
+       "explain": "两者都是动态规划，需要已知模型。价值迭代直接反复用最优备份，结束后按贪心取策略。"
+      },
+      {
+       "id": "q-count",
+       "type": "choice",
+       "origin": "review",
+       "title": "确定性策略的数量",
+       "prompt": "一个马尔可夫决策过程有 3 个状态、每个状态 4 个动作。不同的确定性策略一共有多少个？",
+       "options": [
+        "81",
+        "7",
+        "64",
+        "12"
+       ],
+       "answer": 2,
+       "explain": "每个状态独立地从 4 个动作里选一个，共 4³ = 64 种。81 是把底数和指数弄反了。"
+      },
+      {
+       "id": "c-vi",
+       "type": "code",
+       "origin": "review",
+       "title": "链式世界的价值迭代",
+       "prompt": "有 `n` 个格子排成一排，编号 0 到 `n-1`，最右边的格子是终点（价值恒为 0）。非终点格子可以向左或向右走一步（在最左端向左走则原地不动），每步奖励 −1，转移是确定的。从全 0 开始做同步价值迭代 `k` 次。输入一行：`n k γ`。输出 `k` 次后各格子的价值，保留 2 位小数，空格分隔。\n\n样例输入：\n```\n4 3 1\n```\n样例输出：\n```\n-3.00 -2.00 -1.00 0.00\n```",
+       "lang": "python",
+       "starter": "n, k, gamma = input().split()\nn, k, gamma = int(n), int(k), float(gamma)\nV = [0.0] * n\n\nfor _ in range(k):\n    new = V[:]\n    # TODO: 更新每个非终点格子\n    V = new\n\nprint(' '.join(f'{v:.2f}' for v in V))\n",
+       "tests": [
+        {
+         "name": "四格三次",
+         "stdin": "4 3 1\n",
+         "stdout": "-3.00 -2.00 -1.00 0.00\n"
+        },
+        {
+         "name": "只迭代一次",
+         "stdin": "5 1 0.9\n",
+         "stdout": "-1.00 -1.00 -1.00 -1.00 0.00\n"
+        },
+        {
+         "name": "带折扣",
+         "stdin": "5 10 0.5\n",
+         "stdout": "-1.88 -1.75 -1.50 -1.00 0.00\n"
+        },
+        {
+         "name": "两格",
+         "stdin": "2 4 0.9\n",
+         "stdout": "-1.00 0.00\n"
+        }
+       ],
+       "hint": "新值要全部用上一轮的 `V` 计算，这就是同步备份。",
+       "explain": "每个格子取两个动作中较大的 `-1 + γ V[下一格]`。原地修改 `V` 会变成异步备份，前几轮的结果会不同。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-review",
+     "kind": "reading",
+     "title": "第 2 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-review",
+       "title": "第 2 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "第 3 章：表格型方法",
+   "group": "第一部分：基础与表格型方法",
+   "items": [
+    {
+     "id": "ch03-q-table",
+     "kind": "lecture",
+     "title": "有模型、免模型与 Q 表格",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-q-table",
+       "title": "有模型、免模型与 Q 表格"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-cliff",
+       "type": "text",
+       "origin": "review",
+       "title": "倒推回报",
+       "prompt": "悬崖行走中每步奖励 −1，取 `γ=0.6`。到达目标时回报记为 0。距离目标还有 3 步的格子，沿该路线的回报是多少？",
+       "answer": [
+        "-1.96",
+        "−1.96"
+       ],
+       "explain": "依次倒推：−1，−1+0.6×(−1)=−1.6，−1+0.6×(−1.6)=−1.96。"
+      },
+      {
+       "id": "q-model-free",
+       "type": "choice",
+       "origin": "review",
+       "title": "免模型的含义",
+       "prompt": "说某个强化学习方法是「免模型」的，指的是什么？",
+       "options": [
+        "不使用任何神经网络或表格来保存学到的内容",
+        "不使用环境的状态转移和奖励函数，靠交互采样来学习",
+        "不考虑长期回报，只根据即时奖励做决定",
+        "完全不需要和环境进行交互，只靠公式推导就能得到最优策略"
+       ],
+       "answer": 1,
+       "explain": "免模型指不知道或不使用 `p(s',r|s,a)`。仍然可以用 Q 表格，也必须和环境交互。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-prediction",
+     "kind": "lecture",
+     "title": "免模型预测：蒙特卡洛与时序差分",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-prediction",
+       "title": "免模型预测：蒙特卡洛与时序差分"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-incmc",
+       "type": "text",
+       "origin": "review",
+       "title": "增量蒙特卡洛",
+       "prompt": "状态 `s` 此前被访问过 3 次，估计值 `V(s)=2`。本回合第 4 次访问后算得回报 `G=8`。用增量式蒙特卡洛更新，新的 `V(s)` 是多少？",
+       "answer": [
+        "3.5",
+        "3.50"
+       ],
+       "explain": "访问数变为 4，`V = 2 + (8 − 2)/4 = 3.5`。"
+      },
+      {
+       "id": "t-td0",
+       "type": "text",
+       "origin": "review",
+       "title": "TD(0) 更新",
+       "prompt": "`V(s_t)=5`、`V(s_{t+1})=10`，走一步得到奖励 1。取 `α=0.1`、`γ=0.9`，按 TD(0) 更新后的 `V(s_t)` 是多少？",
+       "answer": [
+        "5.5",
+        "5.50"
+       ],
+       "explain": "TD 目标是 1+0.9×10=10，误差是 5，更新为 5+0.1×5=5.5。"
+      },
+      {
+       "id": "q-bootstrap",
+       "type": "choice",
+       "origin": "review",
+       "title": "采样与自举",
+       "prompt": "下列哪种方法既使用采样，又使用自举？",
+       "options": [
+        "动态规划",
+        "穷举搜索",
+        "时序差分",
+        "蒙特卡洛"
+       ],
+       "answer": 2,
+       "explain": "蒙特卡洛只采样、不自举；动态规划只自举、直接求期望；时序差分的目标里既有采样到的奖励，又有下一状态的估计值。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-control",
+     "kind": "lecture",
+     "title": "免模型控制：Sarsa 与 Q 学习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-control",
+       "title": "免模型控制：Sarsa 与 Q 学习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-sarsa",
+       "type": "text",
+       "origin": "review",
+       "title": "Sarsa 单步更新",
+       "prompt": "已知 `Q(s,a)=2`；执行 `a` 后得到奖励 −1 到达 `s'`。在 `s'` 上 `Q(s',左)=4`、`Q(s',右)=10`，而 ε-贪心实际选中的下一个动作是「左」。取 `α=0.5`、`γ=0.9`。按 Sarsa 更新后的 `Q(s,a)` 是多少？",
+       "answer": [
+        "2.3",
+        "2.30"
+       ],
+       "explain": "Sarsa 用实际要执行的动作：2 + 0.5×(−1 + 0.9×4 − 2) = 2.3。"
+      },
+      {
+       "id": "t-qlearning",
+       "type": "text",
+       "origin": "review",
+       "title": "Q 学习单步更新",
+       "prompt": "已知 `Q(s,a)=2`；执行 `a` 后得到奖励 −1 到达 `s'`。在 `s'` 上 `Q(s',左)=4`、`Q(s',右)=10`，而 ε-贪心实际选中的下一个动作是「左」。取 `α=0.5`、`γ=0.9`。按 Q 学习更新后的 `Q(s,a)` 是多少？",
+       "answer": [
+        "5",
+        "5.0"
+       ],
+       "explain": "Q 学习取下一状态的最大值，与实际选哪个动作无关：2 + 0.5×(−1 + 0.9×10 − 2) = 5。"
+      },
+      {
+       "id": "q-cliff-safe",
+       "type": "choice",
+       "origin": "review",
+       "title": "悬崖边的路线",
+       "prompt": "在悬崖行走中用 ε-贪心探索训练，Sarsa 常比 Q 学习选择离悬崖更远的路线。原因是什么？",
+       "options": [
+        "Sarsa 的目标用实际执行的动作，会把探索掉崖的风险算进去",
+        "Sarsa 的学习率天然比 Q 学习小，因此每次更新都更保守，不敢靠近悬崖",
+        "Q 学习不做任何探索，所以只能沿着悬崖边走",
+        "Sarsa 知道环境模型，能提前算出悬崖所在的位置"
+       ],
+       "answer": 0,
+       "explain": "Sarsa 是同策略方法，评价的就是带探索的当前策略；Q 学习评价的是贪心目标策略，不计探索带来的风险。两者都是免模型方法。"
+      },
+      {
+       "id": "c-qlearning",
+       "type": "code",
+       "origin": "review",
+       "title": "更新 Q 表格",
+       "prompt": "第一行：状态数 `n`、动作数 `m`、学习率 `α`、折扣因子 `γ`。Q 表格初值全为 0。第二行是经验条数 `k`，之后每行一条经验 `s a r s2 done`（`done` 为 1 表示 `s2` 是终止状态，此时目标就是 `r`）。按顺序做 Q 学习更新，最后逐行输出 Q 表格，保留 3 位小数。\n\n样例输入：\n```\n3 2 0.5 0.9\n3\n1 1 10 2 1\n0 0 -1 1 0\n1 1 10 2 1\n```\n样例输出：\n```\n1.750 0.000\n0.000 7.500\n0.000 0.000\n```",
+       "lang": "python",
+       "starter": "n, m, alpha, gamma = input().split()\nn, m, alpha, gamma = int(n), int(m), float(alpha), float(gamma)\nQ = [[0.0] * m for _ in range(n)]\n\nfor _ in range(int(input())):\n    s, a, r, s2, done = input().split()\n    s, a, s2, done = int(s), int(a), int(s2), int(done)\n    r = float(r)\n    # TODO: Q 学习更新\n\nfor row in Q:\n    print(' '.join(f'{v:.3f}' for v in row))\n",
+       "tests": [
+        {
+         "name": "两步到终点",
+         "stdin": "3 2 0.5 0.9\n3\n1 1 10 2 1\n0 0 -1 1 0\n1 1 10 2 1\n",
+         "stdout": "1.750 0.000\n0.000 7.500\n0.000 0.000\n"
+        },
+        {
+         "name": "重复同一经验",
+         "stdin": "2 2 0.1 0.9\n3\n0 1 5 1 1\n0 1 5 1 1\n0 1 5 1 1\n",
+         "stdout": "0.000 1.355\n0.000 0.000\n"
+        },
+        {
+         "name": "自环",
+         "stdin": "1 2 1 0.5\n3\n0 0 1 0 0\n0 1 1 0 0\n0 0 1 0 0\n",
+         "stdout": "1.750 1.500\n"
+        },
+        {
+         "name": "终止状态不自举",
+         "stdin": "2 1 0.5 1\n3\n1 0 8 1 0\n0 0 0 1 1\n0 0 2 1 0\n",
+         "stdout": "3.000\n4.000\n"
+        }
+       ],
+       "hint": "目标是 `r + γ * max(Q[s2])`；终止时只有 `r`。",
+       "explain": "终止状态之后没有后续回报，不能再加上下一状态的最大 Q 值。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-review",
+     "kind": "reading",
+     "title": "第 3 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-review",
+       "title": "第 3 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "ch03-project",
+     "kind": "reading",
+     "title": "项目一：用 Q 学习解决悬崖寻路问题",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch03-project",
+       "title": "项目一：用 Q 学习解决悬崖寻路问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "第 4 章：策略梯度",
+   "group": "第二部分：策略梯度与深度 Q 网络",
+   "items": [
+    {
+     "id": "ch04-policy-gradient",
+     "kind": "lecture",
+     "title": "策略梯度算法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch04-policy-gradient",
+       "title": "策略梯度算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-env-grad",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪些项没有梯度",
+       "prompt": "轨迹概率由初始状态分布、策略和状态转移相乘得到。对策略参数 `θ` 求 `log p_θ(τ)` 的梯度时，哪些项会保留下来？",
+       "options": [
+        "初始状态、策略和状态转移三类项全部保留",
+        "只有各时间步的状态转移 `log p(s_{t+1}|s_t,a_t)`",
+        "只有初始状态分布 `log p(s_1)`",
+        "只有各时间步的 `log p_θ(a_t|s_t)`"
+       ],
+       "answer": 3,
+       "explain": "初始状态分布和状态转移由环境决定，与 `θ` 无关，梯度为 0。"
+      },
+      {
+       "id": "q-on-policy",
+       "type": "choice",
+       "origin": "review",
+       "title": "数据能用几次",
+       "prompt": "基本的策略梯度算法用当前参数采样一批轨迹、更新一次参数之后，这批数据通常怎样处理？",
+       "options": [
+        "放进回放缓冲区反复随机抽样使用",
+        "丢弃，用更新后的策略重新采样",
+        "只留下总奖励为正的轨迹继续使用",
+        "一直保留，和新数据按时间混合训练"
+       ],
+       "answer": 1,
+       "explain": "梯度公式里的期望是在当前策略的轨迹分布上取的。参数一变，分布就变了，旧数据不能直接再用。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-tricks",
+     "kind": "lecture",
+     "title": "实现技巧：基线与分数分配",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-tricks",
+       "title": "实现技巧：基线与分数分配"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-credit",
+       "type": "text",
+       "origin": "review",
+       "title": "动作的分数",
+       "prompt": "某回合从第 `t` 步起依次得到 +1、+3、−5，然后结束。取 `γ=0.9`，不减基线，第 `t` 步动作的权重是多少？",
+       "answer": [
+        "-0.35",
+        "−0.35"
+       ],
+       "explain": "1 + 0.9×3 + 0.81×(−5) = −0.35。"
+      },
+      {
+       "id": "q-baseline",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么减基线",
+       "prompt": "某游戏的分数总是非负。在策略梯度里给回报减去基线 `b`，主要是为了什么？",
+       "options": [
+        "让那些本回合没有被采样到的动作也能得到真实的奖励数值",
+        "让环境给出的奖励变得可微分，便于反向传播",
+        "让每个回合的总奖励变得完全相同，便于比较",
+        "让权重有正有负，低于平均表现的动作概率会下降"
+       ],
+       "answer": 3,
+       "explain": "权重全为正时，只要被采到的动作都会被鼓励。减去大致等于平均回报的基线后，相对较差的动作会得到负权重。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-reinforce",
+     "kind": "lecture",
+     "title": "REINFORCE 算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-reinforce",
+       "title": "REINFORCE 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gt",
+       "type": "choice",
+       "origin": "review",
+       "title": "各步的回报",
+       "prompt": "一个回合三步，奖励依次为 0、0、1，`γ=0.9`。三个时间步的回报 `G` 依次是多少？",
+       "options": [
+        "0.81、0.9、1",
+        "1、0.9、0.81",
+        "0、0、1",
+        "0.729、0.81、0.9"
+       ],
+       "answer": 0,
+       "explain": "从末尾倒推：最后一步 1，往前依次乘 0.9。离奖励越远，回报越小。"
+      },
+      {
+       "id": "q-loss",
+       "type": "choice",
+       "origin": "review",
+       "title": "损失怎样构造",
+       "prompt": "用 PyTorch 实现 REINFORCE 时，通常最小化下面哪个量？",
+       "options": [
+        "所选动作的对数概率乘以回报，再取负号",
+        "所选动作的概率与回报之差的平方",
+        "所有动作概率的和乘以回报",
+        "状态价值与下一状态价值之差"
+       ],
+       "answer": 0,
+       "explain": "优化器做梯度下降，而目标是最大化 `G·log π`，所以加负号。形式上等同于用回报加权的交叉熵。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-review",
+     "kind": "reading",
+     "title": "第 4 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-review",
+       "title": "第 4 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "第 5 章：近端策略优化（PPO）",
+   "group": "第二部分：策略梯度与深度 Q 网络",
+   "items": [
+    {
+     "id": "ch05-importance-sampling",
+     "kind": "lecture",
+     "title": "重要性采样",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch05-importance-sampling",
+       "title": "重要性采样"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-weight",
+       "type": "text",
+       "origin": "review",
+       "title": "重要性权重",
+       "prompt": "目标分布下某样本的概率 `p(x)=0.6`，实际采样分布下 `q(x)=0.2`。这个样本的重要性权重是多少？",
+       "answer": [
+        "3",
+        "3.0"
+       ],
+       "explain": "权重是 `p(x)/q(x)` = 0.6/0.2 = 3。"
+      },
+      {
+       "id": "t-is-exp",
+       "type": "text",
+       "origin": "review",
+       "title": "重要性采样求期望",
+       "prompt": "`x` 只取 A、B 两值，`f(A)=10`、`f(B)=0`。目标分布 `p(A)=0.2`。实际从 `q(A)=0.5` 的分布采样。样本是 A 时，`f(x)·p(x)/q(x)` 等于多少？",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "10 × 0.2/0.5 = 4。对 `q` 求期望为 0.5×4 = 2，恰好等于目标期望 0.2×10。"
+      },
+      {
+       "id": "q-variance",
+       "type": "choice",
+       "origin": "review",
+       "title": "分布相差太大",
+       "prompt": "重要性采样在期望上是无偏的，为什么两个分布相差太大时仍然不好用？",
+       "options": [
+        "权重会全部等于 1，修正完全不起作用",
+        "只要分布不同，公式在数学上就不再成立",
+        "方差很大，采样次数有限时估计可能偏离很远",
+        "估计的期望值会系统性地偏高，即使采样再多也无法纠正"
+       ],
+       "answer": 2,
+       "explain": "均值相同不代表方差相同。少数样本带着极大的权重，有限采样下结果很不稳定。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-ppo",
+     "kind": "lecture",
+     "title": "PPO-惩罚与 PPO-裁剪",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-ppo",
+       "title": "PPO-惩罚与 PPO-裁剪"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-clip",
+       "type": "text",
+       "origin": "review",
+       "title": "裁剪目标的取值",
+       "prompt": "PPO-clip 中取 `ε=0.2`。某样本的概率比 `p_θ/p_θk = 1.5`，优势 `A=2`。该样本在目标函数中的取值是多少？",
+       "answer": [
+        "2.4",
+        "2.40"
+       ],
+       "explain": "裁剪后的比值是 1.2；`min(1.5×2, 1.2×2) = 2.4`。"
+      },
+      {
+       "id": "t-clip-neg",
+       "type": "text",
+       "origin": "review",
+       "title": "优势为负时",
+       "prompt": "PPO-clip 中取 `ε=0.2`。某样本的概率比为 0.5，优势 `A=−2`。该样本在目标函数中的取值是多少？",
+       "answer": [
+        "-1.6",
+        "−1.6"
+       ],
+       "explain": "裁剪后的比值是 0.8；`min(0.5×(−2), 0.8×(−2)) = min(−1, −1.6) = −1.6`。"
+      },
+      {
+       "id": "q-beta",
+       "type": "choice",
+       "origin": "review",
+       "title": "自适应惩罚系数",
+       "prompt": "PPO-penalty 优化完成后发现 KL 散度大于设定的上限，应当怎样调整 `β`？",
+       "options": [
+        "增大 `β`，加强对策略变化的惩罚",
+        "减小 `β`，放松对策略变化的惩罚",
+        "保持 `β` 不变，改为增大裁剪范围",
+        "把 `β` 设为 0，只优化重要性采样项"
+       ],
+       "answer": 0,
+       "explain": "KL 太大说明惩罚力度不够，新策略离采样策略太远。"
+      },
+      {
+       "id": "c-clip",
+       "type": "code",
+       "origin": "review",
+       "title": "计算裁剪目标",
+       "prompt": "第一行是 `ε`，第二行是样本数 `n`，之后每行两个数：概率比 `ratio` 和优势 `A`。输出所有样本的 PPO-clip 目标值之和，保留 3 位小数。\n\n样例输入：\n```\n0.2\n2\n1.5 2\n0.5 -2\n```\n样例输出：\n```\n0.800\n```",
+       "lang": "python",
+       "starter": "eps = float(input())\ntotal = 0.0\nfor _ in range(int(input())):\n    ratio, adv = map(float, input().split())\n    # TODO: 使用裁剪后的目标\n    total += ratio * adv\nprint(f'{total:.3f}')\n",
+       "tests": [
+        {
+         "name": "正负各一",
+         "stdin": "0.2\n2\n1.5 2\n0.5 -2\n",
+         "stdout": "0.800\n"
+        },
+        {
+         "name": "区间内不裁剪",
+         "stdin": "0.2\n2\n1.1 3\n0.9 -1\n",
+         "stdout": "2.400\n"
+        },
+        {
+         "name": "另外两种情形",
+         "stdin": "0.2\n2\n0.5 2\n1.5 -2\n",
+         "stdout": "-2.000\n"
+        },
+        {
+         "name": "范围更窄",
+         "stdin": "0.1\n1\n2.0 1\n",
+         "stdout": "1.100\n"
+        }
+       ],
+       "hint": "先把 `ratio` 限制在 `[1-ε, 1+ε]`，再和未裁剪的项取较小者。",
+       "explain": "只做裁剪而不取 `min` 是常见错误：比值 0.5 且优势为正时，应当保留 0.5×A。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-review",
+     "kind": "reading",
+     "title": "第 5 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-review",
+       "title": "第 5 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "第 6 章：深度 Q 网络",
+   "group": "第二部分：策略梯度与深度 Q 网络",
+   "items": [
+    {
+     "id": "ch06-state-value",
+     "kind": "lecture",
+     "title": "状态价值函数的估计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-state-value",
+       "title": "状态价值函数的估计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-critic",
+       "type": "choice",
+       "origin": "review",
+       "title": "评论员评价什么",
+       "prompt": "关于状态价值函数 `V_π(s)`，哪一项说法正确？",
+       "options": [
+        "它的输出是应当在该状态执行的最优动作",
+        "它只衡量进入状态时得到的那一个即时奖励",
+        "它完全由状态本身决定，与之后采用什么策略没有任何关系",
+        "它依赖于策略，同一状态换个策略价值可能不同"
+       ],
+       "answer": 3,
+       "explain": "评论员总是绑定一个演员：价值是按该策略继续走下去的期望累积奖励。"
+      },
+      {
+       "id": "t-mctd",
+       "type": "text",
+       "origin": "official",
+       "title": "两种估计的差别",
+       "prompt": "观察到 8 个回合：1 个回合是 `s_a` 奖励 0 后到 `s_b`、奖励 0 结束；6 个回合从 `s_b` 开始、奖励 1 结束；1 个回合从 `s_b` 开始、奖励 0 结束。`γ=1`。用时序差分的思路估计 `V(s_a)`（写成分数或小数）。",
+       "answer": [
+        "3/4",
+        "0.75",
+        "6/8"
+       ],
+       "explain": "`V(s_b)` 在 8 次访问中有 6 次回报 1，即 3/4；时序差分按 `V(s_a)=r+V(s_b)=0+3/4`。蒙特卡洛只看 `s_a` 自己的回报，得到 0。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-action-value",
+     "kind": "lecture",
+     "title": "动作价值函数与策略改进",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-action-value",
+       "title": "动作价值函数与策略改进"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-qdef",
+       "type": "choice",
+       "origin": "review",
+       "title": "Q 函数的定义",
+       "prompt": "`Q_π(s,a)` 的含义是什么？",
+       "options": [
+        "在 `s` 强制执行 `a`，之后按 `π` 行动的期望累积奖励",
+        "从 `s` 开始往后每一步都重复执行动作 `a` 所得到的期望累积奖励",
+        "策略 `π` 在 `s` 处选中动作 `a` 的概率",
+        "在 `s` 执行 `a` 之后立刻得到的即时奖励"
+       ],
+       "answer": 0,
+       "explain": "只有第一步被指定为 `a`，以后交给策略 `π`。"
+      },
+      {
+       "id": "q-argmax",
+       "type": "choice",
+       "origin": "review",
+       "title": "连续动作的困难",
+       "prompt": "用 `π'(s) = argmax_a Q(s,a)` 做策略改进，在哪种情形下最难直接实现？",
+       "options": [
+        "动作是连续向量，无法逐一穷举",
+        "动作只有左、右两种",
+        "状态是图像而动作只有 4 种",
+        "奖励全部为非负数"
+       ],
+       "answer": 0,
+       "explain": "离散动作只要把每个动作代入比较即可；连续动作有无穷多个，需要另想办法。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-target-explore",
+     "kind": "lecture",
+     "title": "目标网络与探索",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-target-explore",
+       "title": "目标网络与探索"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-target-net",
+       "type": "choice",
+       "origin": "review",
+       "title": "目标网络的作用",
+       "prompt": "深度 Q 网络中引入目标网络并隔一段时间才同步，主要解决什么问题？",
+       "options": [
+        "动作总选当前最大值，导致探索不足",
+        "连续动作空间中无法求出最大值",
+        "回归目标随参数一起变动，训练不稳定",
+        "经验之间相关性太强，批量缺少多样性"
+       ],
+       "answer": 2,
+       "explain": "固定目标网络后，一段时间内问题变成普通的回归。经验相关性由经验回放缓解，探索不足由 ε-贪心等缓解。"
+      },
+      {
+       "id": "t-eps",
+       "type": "text",
+       "origin": "review",
+       "title": "贪心动作的概率",
+       "prompt": "ε-贪心中「随机」一支在全部 4 个动作上均匀抽取（也可能抽到贪心动作）。`ε=0.1` 时贪心动作被执行的总概率是多少？",
+       "answer": [
+        "0.925",
+        "92.5%"
+       ],
+       "explain": "0.9 + 0.1/4 = 0.925。"
+      },
+      {
+       "id": "q-temp",
+       "type": "choice",
+       "origin": "review",
+       "title": "玻尔兹曼探索的温度",
+       "prompt": "玻尔兹曼探索中温度 `T` 变得非常大时，动作选择会怎样？",
+       "options": [
+        "几乎只选 Q 值最大的动作",
+        "各动作的概率趋于相等",
+        "所有动作的概率都趋于 0",
+        "几乎只选 Q 值最小的动作"
+       ],
+       "answer": 1,
+       "explain": "`Q/T` 都趋于 0，指数项都接近 1，归一化后近似均匀。`T` 趋于 0 时才只选最优动作。"
+      },
+      {
+       "id": "c-eps",
+       "type": "code",
+       "origin": "review",
+       "title": "ε-贪心的概率分布",
+       "prompt": "第一行是 `ε`，第二行是各动作的 Q 值。随机一支在全部动作上均匀抽取；贪心一支选 Q 值最大的动作，若有并列最大，则由并列者平分。按顺序输出每个动作被选中的概率，保留 4 位小数，空格分隔。\n\n样例输入：\n```\n0.1\n1 3 2 0\n```\n样例输出：\n```\n0.0250 0.9250 0.0250 0.0250\n```",
+       "lang": "python",
+       "starter": "eps = float(input())\nq = list(map(float, input().split()))\nn = len(q)\n\n# TODO: 计算每个动作的概率\nprobs = [1 / n] * n\n\nprint(' '.join(f'{p:.4f}' for p in probs))\n",
+       "tests": [
+        {
+         "name": "唯一最大",
+         "stdin": "0.1\n1 3 2 0\n",
+         "stdout": "0.0250 0.9250 0.0250 0.0250\n"
+        },
+        {
+         "name": "并列最大",
+         "stdin": "0.2\n5 5 1\n",
+         "stdout": "0.4667 0.4667 0.0667\n"
+        },
+        {
+         "name": "纯贪心",
+         "stdin": "0\n-3 -1 -2\n",
+         "stdout": "0.0000 1.0000 0.0000\n"
+        },
+        {
+         "name": "纯随机",
+         "stdin": "1\n9 0\n",
+         "stdout": "0.5000 0.5000\n"
+        }
+       ],
+       "hint": "每个动作先分到 `ε/n`，剩下的 `1-ε` 给最大值动作。",
+       "explain": "并列时若总是取第一个下标，其余并列动作会被系统性忽略。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-replay",
+     "kind": "lecture",
+     "title": "经验回放与深度 Q 网络算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-replay",
+       "title": "经验回放与深度 Q 网络算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-target",
+       "type": "text",
+       "origin": "review",
+       "title": "计算 DQN 目标",
+       "prompt": "回放缓冲区抽到一条经验，奖励 `r=1`。目标网络在下一状态给出三个动作的值 2、7、4，在线网络给出 9、3、5。按本页的深度 Q 网络算法（不计折扣），目标 `y` 是多少？",
+       "answer": [
+        "8",
+        "8.0"
+       ],
+       "explain": "目标用目标网络的最大值：1+7=8。在线网络的数值用于估计当前 `Q(s,a)`，不用于这个目标。"
+      },
+      {
+       "id": "q-replay",
+       "type": "choice",
+       "origin": "review",
+       "title": "经验回放的好处",
+       "prompt": "下列哪些是经验回放带来的好处？（多选）",
+       "options": [
+        "保证缓冲区里的经验全部来自当前最新策略",
+        "使目标网络的参数不再需要进行任何同步",
+        "一条经验可以多次使用，减少与环境交互的次数",
+        "批量中的数据来自不同时期，样本更多样"
+       ],
+       "answer": [
+        2,
+        3
+       ],
+       "explain": "缓冲区里混有旧策略的经验，这正是使用回放后算法属于异策略的原因；目标网络仍要定期同步。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-review",
+     "kind": "reading",
+     "title": "第 6 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-review",
+       "title": "第 6 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "第 7 章：深度 Q 网络进阶技巧",
+   "group": "第二部分：策略梯度与深度 Q 网络",
+   "items": [
+    {
+     "id": "ch07-double-dueling",
+     "kind": "lecture",
+     "title": "双深度 Q 网络与竞争深度 Q 网络",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-double-dueling",
+       "title": "双深度 Q 网络与竞争深度 Q 网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-ddqn",
+       "type": "text",
+       "origin": "review",
+       "title": "双深度 Q 网络的目标",
+       "prompt": "某条经验奖励 `r=1`。下一状态三个动作上，会更新的 Q 网络给出 `[5, 9, 7]`，目标网络给出 `[6, 4, 8]`，不计折扣。DDQN 的目标值是多少？",
+       "answer": [
+        "5",
+        "5.0"
+       ],
+       "explain": "由会更新的网络选动作（第二个，值 9），再用目标网络取该动作的值 4，目标是 1+4=5。普通深度 Q 网络则是 1+8=9。"
+      },
+      {
+       "id": "t-dueling",
+       "type": "text",
+       "origin": "review",
+       "title": "零均值化后的 Q",
+       "prompt": "竞争深度 Q 网络输出 `V(s)=2`，优势向量原始值 `[4, 1, 1]`。先做零均值化再相加，第一个动作的 Q 值是多少？",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "均值是 2，零均值化为 `[2, −1, −1]`，再加 `V=2`，第一个动作为 4。"
+      },
+      {
+       "id": "q-overestimate",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么会高估",
+       "prompt": "深度 Q 网络的目标值容易偏高，原因是什么？",
+       "options": [
+        "ε-贪心的随机动作总能带来更高奖励",
+        "经验回放只保留奖励为正的经验",
+        "目标网络的参数更新得太频繁，使同一份奖励被反复累加",
+        "对带误差的估计取最大值，容易挑中被高估的动作"
+       ],
+       "answer": 3,
+       "explain": "各动作的估计都有噪声，`max` 倾向于选中误差为正的那个。把选动作和取值分给两个网络可以缓解。"
+      },
+      {
+       "id": "c-ddqn",
+       "type": "code",
+       "origin": "review",
+       "title": "比较两种目标",
+       "prompt": "第一行是 `r`、`γ`、`done`（0 或 1）。第二行是在线网络对下一状态各动作的估计，第三行是目标网络的估计。输出普通 DQN 目标和 Double DQN 目标，保留 2 位小数，空格分隔。`done=1` 时两者都等于 `r`。在线网络有并列最大时取下标最小者。\n\n样例输入：\n```\n1 1 0\n5 9 7\n6 4 8\n```\n样例输出：\n```\n9.00 5.00\n```",
+       "lang": "python",
+       "starter": "r, gamma, done = input().split()\nr, gamma, done = float(r), float(gamma), int(done)\nonline = list(map(float, input().split()))\ntarget = list(map(float, input().split()))\n\n# TODO\ndqn = r\nddqn = r\n\nprint(f'{dqn:.2f} {ddqn:.2f}')\n",
+       "tests": [
+        {
+         "name": "两者不同",
+         "stdin": "1 1 0\n5 9 7\n6 4 8\n",
+         "stdout": "9.00 5.00\n"
+        },
+        {
+         "name": "带折扣",
+         "stdin": "0 0.9 0\n1 2\n10 5\n",
+         "stdout": "9.00 4.50\n"
+        },
+        {
+         "name": "终止",
+         "stdin": "-1 0.9 1\n3 4\n5 6\n",
+         "stdout": "-1.00 -1.00\n"
+        },
+        {
+         "name": "并列",
+         "stdin": "2 0.5 0\n7 7 1\n2 8 100\n",
+         "stdout": "52.00 3.00\n"
+        }
+       ],
+       "hint": "DDQN 用 `online` 选下标，用 `target` 取值。",
+       "explain": "两种目标都用目标网络取值，区别只在由谁来选动作。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-multistep",
+     "kind": "lecture",
+     "title": "优先级回放、多步学习与噪声网络",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-multistep",
+       "title": "优先级回放、多步学习与噪声网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-nstep",
+       "type": "choice",
+       "origin": "review",
+       "title": "步数变大的代价",
+       "prompt": "多步方法把目标里的真实奖励步数 `N` 调大，一般会带来什么变化？",
+       "options": [
+        "估计值的影响和目标方差同时变小",
+        "只改变采样速度，对目标没有影响",
+        "估计值的影响变小，但目标的方差变大",
+        "估计值的影响变大，但目标的方差变小"
+       ],
+       "answer": 2,
+       "explain": "更多真实奖励意味着更少依赖不准的 Q 估计，但多个随机奖励相加使方差增大。"
+      },
+      {
+       "id": "q-noisy",
+       "type": "choice",
+       "origin": "review",
+       "title": "噪声加在哪里",
+       "prompt": "噪声网络与 ε-贪心探索的做法有什么区别？",
+       "options": [
+        "噪声加在网络参数上，并在一个回合内保持不变",
+        "噪声加在环境返回的奖励数值上，并且每一步都重新抽取",
+        "噪声加在动作上，每一步都独立随机选取",
+        "噪声加在回放缓冲区上，随机删掉旧数据"
+       ],
+       "answer": 0,
+       "explain": "参数固定后，同一回合内相同状态得到相同动作，探索是随状态、成系统的。"
+      },
+      {
+       "id": "q-per",
+       "type": "choice",
+       "origin": "review",
+       "title": "优先级回放",
+       "prompt": "优先级经验回放倾向于更频繁地抽到哪类数据？",
+       "options": [
+        "已经被抽到次数最多的数据",
+        "奖励恰好为 0 的数据",
+        "最早放进缓冲区的数据",
+        "时序差分误差较大的数据"
+       ],
+       "answer": 3,
+       "explain": "误差大说明网络在这些数据上还没学好。改变采样分布后，参数更新方式也要相应调整。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-rainbow",
+     "kind": "lecture",
+     "title": "分布式 Q 函数与彩虹",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-rainbow",
+       "title": "分布式 Q 函数与彩虹"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-distributional",
+       "type": "choice",
+       "origin": "review",
+       "title": "分布式 Q 函数",
+       "prompt": "分布式 Q 函数相比普通 Q 函数多提供了什么？",
+       "options": [
+        "每个动作的确定性回报上限",
+        "不需要训练的现成最优策略",
+        "回报的分布信息，例如可据此考虑风险",
+        "对环境状态转移概率的更准确估计结果"
+       ],
+       "answer": 2,
+       "explain": "普通 Q 值只是期望，期望相同的两个动作可能一个稳定、一个波动很大。"
+      },
+      {
+       "id": "q-ablation",
+       "type": "choice",
+       "origin": "review",
+       "title": "消融实验结论",
+       "prompt": "在本页彩虹方法的消融实验中，去掉哪一项对性能影响很小？",
+       "options": [
+        "多步方法",
+        "双深度 Q 网络",
+        "分布式 Q 函数",
+        "优先级经验回放"
+       ],
+       "answer": 1,
+       "explain": "原书解释：使用分布式 Q 函数后高估问题已不明显，DDQN 的作用被抵消。去掉多步、优先级回放或分布都会明显下降。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-review",
+     "kind": "reading",
+     "title": "第 7 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-review",
+       "title": "第 7 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "ch07-project",
+     "kind": "reading",
+     "title": "项目二：用深度 Q 网络解决 CartPole-v0",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch07-project",
+       "title": "项目二：用深度 Q 网络解决 CartPole-v0"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "第 8 章：针对连续动作的深度 Q 网络",
+   "group": "第二部分：策略梯度与深度 Q 网络",
+   "items": [
+    {
+     "id": "ch08-continuous",
+     "kind": "lecture",
+     "title": "连续动作的四种方案",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-continuous",
+       "title": "连续动作的四种方案"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-naf",
+       "type": "text",
+       "origin": "review",
+       "title": "二次型 Q 函数",
+       "prompt": "方案 3 中 `Q(s,a) = −(a−μ)ᵀΣ(a−μ) + V(s)`。某状态下 `μ=(3,1)`，`Σ` 是对角线为 1、2 的对角矩阵，`V=5`。动作 `a=(2,1)` 的 Q 值是多少？",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "`a−μ=(−1,0)`，二次型为 1，Q = −1+5 = 4。取 `a=μ` 时达到最大值 5。"
+      },
+      {
+       "id": "q-four",
+       "type": "choice",
+       "origin": "review",
+       "title": "连续动作的方案",
+       "prompt": "下列哪一项**不是**本页给出的处理连续动作的方案？",
+       "options": [
+        "把各维动作固定为常数，只学习状态价值",
+        "设计特殊的网络结构，使最大值容易求出",
+        "把动作当作参数，用梯度上升最大化 Q",
+        "采样若干候选动作，挑 Q 值最大的一个"
+       ],
+       "answer": 0,
+       "explain": "四种方案是采样、梯度上升、设计网络架构，以及改用演员-评论员一类方法。固定动作等于放弃决策。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-review",
+     "kind": "reading",
+     "title": "第 8 章习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-review",
+       "title": "第 8 章习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "第 9 章：演员-评论员算法",
+   "group": "第二部分：策略梯度与深度 Q 网络",
+   "items": [
+    {
+     "id": "ch09-review-pg",
+     "kind": "lecture",
+     "title": "策略梯度与深度 Q 网络回顾",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-review-pg",
+       "title": "策略梯度与深度 Q 网络回顾"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gvar",
+       "type": "choice",
+       "origin": "review",
+       "title": "回报的波动",
+       "prompt": "策略梯度直接用采样得到的累积奖励 `G` 作权重，主要缺点是什么？",
+       "options": [
+        "`G` 只包含即时奖励，看不到长期影响",
+        "`G` 恒为正数，因此无法计算梯度",
+        "`G` 的方差大，少量采样下更新很不稳定",
+        "`G` 的计算依赖环境的状态转移模型，免模型时无法获得"
+       ],
+       "answer": 2,
+       "explain": "同一状态动作之后的过程是随机的，每次得到的总奖励可能差很多。评论员用期望值来代替单次采样。"
+      },
+      {
+       "id": "q-ac",
+       "type": "choice",
+       "origin": "review",
+       "title": "两个角色",
+       "prompt": "演员-评论员算法中，评论员的任务是什么？",
+       "options": [
+        "直接输出智能体要在环境里执行的具体动作",
+        "估计价值函数，评价演员当前的策略",
+        "保存专家示范供演员模仿",
+        "生成环境的下一个状态和奖励"
+       ],
+       "answer": 1,
+       "explain": "演员是策略，评论员是价值函数。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-a2c",
+     "kind": "lecture",
+     "title": "A2C 与 A3C",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-a2c",
+       "title": "A2C 与 A3C"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-adv",
+       "type": "text",
+       "origin": "review",
+       "title": "优势的单步估计",
+       "prompt": "某步得到奖励 `r=2`，评论员给出 `V(s_t)=7`、`V(s_{t+1})=6`，不计折扣。这一步的优势估计是多少？",
+       "answer": [
+        "1",
+        "1.0",
+        "+1"
+       ],
+       "explain": "优势 ≈ `r + V(s_{t+1}) − V(s_t)` = 2+6−7 = 1，为正，应提高该动作概率。"
+      },
+      {
+       "id": "q-only-v",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么只估计 V",
+       "prompt": "优势原本定义为 `Q − V`。实践中常只训练 `V` 网络，这是因为什么？",
+       "options": [
+        "`Q` 可用 `r + V(下一状态)` 近似，少估计一个网络",
+        "对任意状态和动作，`V` 与 `Q` 都恒等，两个网络的输出本来就完全相同",
+        "`Q` 只在连续动作空间中才有定义",
+        "只训练 `V` 可以让奖励不再带随机性"
+       ],
+       "answer": 0,
+       "explain": "这样少了一个需要估准的网络，代价是引入单步奖励的随机性，但它比整段回报的方差小得多。"
+      },
+      {
+       "id": "q-a3c",
+       "type": "choice",
+       "origin": "review",
+       "title": "异步体现在哪里",
+       "prompt": "异步优势演员-评论员（A3C）的「异步」指什么？",
+       "options": [
+        "奖励要延迟若干回合之后才用来更新网络",
+        "所有进程必须全部算完梯度才统一更新一次",
+        "多个进程各自采样算梯度，互不等待地更新全局网络",
+        "演员网络和评论员网络轮流训练，其中一方更新时另一方保持冻结"
+       ],
+       "answer": 2,
+       "explain": "每个进程复制全局参数后独立工作，算出梯度就传回去，即使全局参数此时已被别人改过。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-pathwise",
+     "kind": "lecture",
+     "title": "路径衍生策略梯度",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-pathwise",
+       "title": "路径衍生策略梯度"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pathwise",
+       "type": "choice",
+       "origin": "review",
+       "title": "评论员给出什么",
+       "prompt": "路径衍生策略梯度中训练演员时，怎样更新？",
+       "options": [
+        "固定演员的参数，反过来调整 Q 网络的参数，使它的输出变大",
+        "固定 Q 网络参数，调整演员使 Q 的输出变大",
+        "同时调整两者使 Q 的输出变小",
+        "让演员直接拟合环境给出的即时奖励"
+       ],
+       "answer": 1,
+       "explain": "演员相当于一个求解 `argmax_a Q(s,a)` 的网络，梯度穿过 Q 传到演员。"
+      },
+      {
+       "id": "q-gan",
+       "type": "choice",
+       "origin": "review",
+       "title": "与生成对抗网络对应",
+       "prompt": "把路径衍生策略梯度类比为生成对抗网络时，评论员 Q 对应哪一部分？",
+       "options": [
+        "训练数据集",
+        "输入噪声",
+        "判别器",
+        "生成器"
+       ],
+       "answer": 2,
+       "explain": "Q 给动作打分，相当于判别器；演员负责生成动作，相当于生成器。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-review",
+     "kind": "reading",
+     "title": "第 9 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-review",
+       "title": "第 9 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "第 10 章：稀疏奖励",
+   "group": "第三部分：进阶专题",
+   "items": [
+    {
+     "id": "ch10-curiosity",
+     "kind": "lecture",
+     "title": "奖励设计与好奇心",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch10-curiosity",
+       "title": "奖励设计与好奇心"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-curiosity",
+       "type": "choice",
+       "origin": "review",
+       "title": "好奇心奖励",
+       "prompt": "内在好奇心模块在什么情况下给出较大的内在奖励？",
+       "options": [
+        "智能体在同一个位置长时间停留不动",
+        "环境给出的外在奖励很大",
+        "下一状态与预测几乎完全一致",
+        "下一状态的实际情况与预测差别大"
+       ],
+       "answer": 3,
+       "explain": "越难预测，内在奖励越大，从而鼓励探索。"
+      },
+      {
+       "id": "q-feature",
+       "type": "choice",
+       "origin": "review",
+       "title": "特征提取器",
+       "prompt": "为什么好奇心模块还要训练一个「由前后两个状态特征预测动作」的网络？",
+       "options": [
+        "让智能体不再需要执行任何动作",
+        "保证提取出的特征与原始画面逐像素完全相同，不丢任何信息",
+        "使特征忽略与动作无关的干扰，例如飘动的树叶",
+        "使环境的外在奖励变得更密集"
+       ],
+       "answer": 2,
+       "explain": "否则智能体可能一直盯着不可预测但无关紧要的事物。能帮助预测动作的特征才会被保留。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-curriculum",
+     "kind": "lecture",
+     "title": "课程学习与分层强化学习",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch10-curriculum",
+       "title": "课程学习与分层强化学习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-reverse",
+       "type": "choice",
+       "origin": "review",
+       "title": "逆向课程生成",
+       "prompt": "逆向课程生成中，新的起始状态是怎样得到的？",
+       "options": [
+        "从目标状态出发采样邻近状态，再逐步向外扩展",
+        "先从离目标最远的状态开始训练，然后逐步向目标靠近",
+        "在整个状态空间中均匀随机抽取起点",
+        "只使用专家示范轨迹的第一个状态"
+       ],
+       "answer": 0,
+       "explain": "先学从目标附近到达目标，奖励适中的状态被保留并继续向外扩展。"
+      },
+      {
+       "id": "q-hrl",
+       "type": "choice",
+       "origin": "review",
+       "title": "分层强化学习",
+       "prompt": "分层强化学习中，上层智能体主要做什么？",
+       "options": [
+        "提出子目标，交给下层智能体去完成",
+        "直接输出机器人身上每个关节的底层控制量",
+        "替环境生成下一步的观测画面",
+        "删除下层智能体采集到的数据"
+       ],
+       "answer": 0,
+       "explain": "复杂任务被拆成多个子问题，上层决定目标，下层负责执行。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-review",
+     "kind": "reading",
+     "title": "第 10 章关键词、习题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch10-review",
+       "title": "第 10 章关键词、习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "第 11 章：模仿学习",
+   "group": "第三部分：进阶专题",
+   "items": [
+    {
+     "id": "ch11-cloning",
+     "kind": "lecture",
+     "title": "行为克隆",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-cloning",
+       "title": "行为克隆"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bc-problem",
+       "type": "choice",
+       "origin": "review",
+       "title": "行为克隆的局限",
+       "prompt": "只用优秀司机的行车记录做行为克隆，车辆一旦偏到路边就不知所措。主要原因是什么？",
+       "options": [
+        "环境奖励过于密集干扰了训练",
+        "专家动作向量的维度远远高于网络能够输出的维度",
+        "监督学习无法处理图像作为输入",
+        "训练数据里几乎没有偏离正轨的状态"
+       ],
+       "answer": 3,
+       "explain": "专家很少犯错，这些状态没有样本；而小误差会改变之后的状态分布，使偏差越来越大。"
+      },
+      {
+       "id": "q-dagger",
+       "type": "choice",
+       "origin": "review",
+       "title": "数据集聚合",
+       "prompt": "数据集聚合（DAgger）的关键做法是什么？",
+       "options": [
+        "把与专家动作不一致的样本全部删去，然后重新训练网络",
+        "用随机策略采集数据并以奖励作为标签",
+        "让学习者自己行动，由专家对它遇到的状态给出动作",
+        "让专家反复示范同一条完美路线以增加数据量"
+       ],
+       "answer": 2,
+       "explain": "这样能收集到学习者实际会遇到的状态上的专家标注。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-irl",
+     "kind": "lecture",
+     "title": "逆强化学习及其应用",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-irl",
+       "title": "逆强化学习及其应用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-irl",
+       "type": "choice",
+       "origin": "review",
+       "title": "逆强化学习的产物",
+       "prompt": "逆强化学习从专家示范和环境交互中首先要推断什么？",
+       "options": [
+        "专家网络的参数",
+        "观测的像素大小",
+        "奖励函数",
+        "状态转移函数"
+       ],
+       "answer": 2,
+       "explain": "先推断出能解释专家行为的奖励函数，再用普通强化学习找最优演员。"
+      },
+      {
+       "id": "q-irl-gan",
+       "type": "choice",
+       "origin": "review",
+       "title": "与 GAN 的对应",
+       "prompt": "把逆强化学习与生成对抗网络对照时，奖励函数扮演什么角色？",
+       "options": [
+        "随机噪声",
+        "训练样本",
+        "生成器",
+        "判别器"
+       ],
+       "answer": 3,
+       "explain": "奖励函数给专家轨迹打高分、给演员轨迹打低分，演员（生成器）再设法拿高分。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-review",
+     "kind": "reading",
+     "title": "第 11 章关键词、习题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-review",
+       "title": "第 11 章关键词、习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "第 12 章：深度确定性策略梯度（DDPG）",
+   "group": "第三部分：进阶专题",
+   "items": [
+    {
+     "id": "ch12-ddpg",
+     "kind": "lecture",
+     "title": "连续动作与 DDPG",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-ddpg",
+       "title": "连续动作与 DDPG"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-scale",
+       "type": "text",
+       "origin": "review",
+       "title": "动作缩放",
+       "prompt": "策略网络经 `tanh` 后输出 −0.5，环境要求推力范围是 [−4, 4]。按比例缩放后实际输出多少？",
+       "answer": [
+        "-2",
+        "−2",
+        "-2.0"
+       ],
+       "explain": "[−1, 1] 到 [−4, 4] 放大 4 倍，−0.5×4 = −2。"
+      },
+      {
+       "id": "q-ddpg",
+       "type": "choice",
+       "origin": "review",
+       "title": "DDPG 的组成",
+       "prompt": "DDPG 中共有几个神经网络？",
+       "options": [
+        "2 个",
+        "4 个",
+        "1 个",
+        "3 个"
+       ],
+       "answer": 1,
+       "explain": "Q 网络、策略网络，以及它们各自的目标网络。"
+      },
+      {
+       "id": "q-ddpg-explore",
+       "type": "choice",
+       "origin": "review",
+       "title": "DDPG 怎样探索",
+       "prompt": "DDPG 学到的是确定性策略，训练时怎样保证探索？",
+       "options": [
+        "在测试阶段逐渐加大噪声",
+        "每一步从 Q 表格中随机取动作",
+        "改用 softmax 层后按概率采样",
+        "在输出的动作上加噪声"
+       ],
+       "answer": 3,
+       "explain": "确定性策略对同一状态总给同一动作，需要在动作上加噪声；测试时不加。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-td3",
+     "kind": "lecture",
+     "title": "双延迟深度确定性策略梯度（TD3）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-td3",
+       "title": "双延迟深度确定性策略梯度（TD3）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-td3",
+       "type": "text",
+       "origin": "review",
+       "title": "TD3 的目标值",
+       "prompt": "TD3 中 `r=1`、`γ=0.9`、回合未结束。两个目标 Q 网络在下一状态分别给出 10 和 8。目标值 `y` 是多少？",
+       "answer": [
+        "8.2",
+        "8.20"
+       ],
+       "explain": "取较小的 8：1 + 0.9×8 = 8.2。"
+      },
+      {
+       "id": "q-td3-tricks",
+       "type": "choice",
+       "origin": "review",
+       "title": "三个关键技巧",
+       "prompt": "下列哪些属于 TD3 的关键技巧？（多选）",
+       "options": [
+        "在目标动作上加入截断的噪声",
+        "用优势函数替换掉全部的 Q 网络",
+        "用两个 Q 网络中较小的值构造目标",
+        "策略网络的更新频率低于 Q 网络"
+       ],
+       "answer": [
+        0,
+        2,
+        3
+       ],
+       "explain": "这三项分别是截断的双 Q 学习、延迟策略更新和目标策略平滑。TD3 仍然依靠 Q 网络。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-review",
+     "kind": "reading",
+     "title": "第 12 章关键词、习题、面试题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch12-review",
+       "title": "第 12 章关键词、习题、面试题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "ch12-project",
+     "kind": "reading",
+     "title": "项目三：用基于策略的方法解决 Pendulum-v0",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch12-project",
+       "title": "项目三：用基于策略的方法解决 Pendulum-v0"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "title": "第 13 章：AlphaStar 论文解读",
+   "group": "第三部分：进阶专题",
+   "items": [
+    {
+     "id": "ch13-design",
+     "kind": "lecture",
+     "title": "环境设计与网络结构",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch13-design",
+       "title": "环境设计与网络结构"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-encoder",
+       "type": "choice",
+       "origin": "review",
+       "title": "不同输入的编码",
+       "prompt": "AlphaStar 对数量不固定的实体信息使用什么结构编码？",
+       "options": [
+        "Transformer",
+        "ResNet",
+        "普通多层感知机",
+        "反卷积残差网络"
+       ],
+       "answer": 0,
+       "explain": "标量特征用多层感知机，实体用 Transformer，小地图用 ResNet；反卷积用于输出地图上的目标位置。"
+      },
+      {
+       "id": "q-pointer",
+       "type": "choice",
+       "origin": "review",
+       "title": "指针网络",
+       "prompt": "AlphaStar 在哪个输出部分使用指针网络？",
+       "options": [
+        "估计当前局面的胜率",
+        "决定两次操作之间的延时",
+        "决定下一次动作的类型",
+        "从实体序列中选择要操控的单元"
+       ],
+       "answer": 3,
+       "explain": "指针网络的输出元素来自输入序列，适合从现有实体里挑选单元。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-training",
+     "kind": "lecture",
+     "title": "学习算法与实验结果",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch13-training",
+       "title": "学习算法与实验结果"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "t-vtrace",
+       "type": "text",
+       "origin": "review",
+       "title": "截断重要性系数",
+       "prompt": "本页的 V-trace 做法中，`ρ = min(π_θ/π_μ, 1)`。若 `π_θ(a|s)=0.5`、`π_μ(a|s)=0.2`，`ρ` 是多少？",
+       "answer": [
+        "1",
+        "1.0"
+       ],
+       "explain": "比值是 2.5，被截断到 1。"
+      },
+      {
+       "id": "q-init",
+       "type": "choice",
+       "origin": "review",
+       "title": "训练的起点",
+       "prompt": "AlphaStar 在开始强化学习之前先做了什么？",
+       "options": [
+        "手工写好全部战术规则再微调",
+        "只在单一种族的对局上做消融实验",
+        "用人类对局数据做监督学习初始化",
+        "从完全随机的参数直接开始自学习"
+       ],
+       "answer": 2,
+       "explain": "先让网络的动作分布接近人类，再进行强化学习。动作空间太大，从零探索很难。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

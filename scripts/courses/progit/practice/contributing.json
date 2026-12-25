@@ -1,0 +1,73 @@
+[
+ {
+  "id": "q-commit-msg",
+  "type": "choice",
+  "origin": "review",
+  "title": "提交说明",
+  "prompt": "按书中建议，哪一种提交说明最合适？",
+  "options": [
+   "首行简短概括，空一行后再写详细说明",
+   "把所有改动细节挤在很长的一行里",
+   "每次都写 `update`，细节看差异即可"
+  ],
+  "answer": 0,
+  "explain": "首行控制在 50 个字符左右，正文与首行之间空一行，这样各种工具显示都正常。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-check",
+  "type": "text",
+  "origin": "review",
+  "title": "空白错误",
+  "prompt": "提交前检查改动里有没有多余空白的命令是 `git diff ____`。",
+  "answer": [
+   "--check"
+  ],
+  "explain": "`git diff --check` 会列出可能的空白错误，避免无意义的差异。"
+ },
+ {
+  "id": "q-logical",
+  "type": "choice",
+  "origin": "review",
+  "title": "拆分提交",
+  "prompt": "周末修了两个无关的 bug，改在不同文件里，推荐怎么提交？",
+  "options": [
+   "合成一次提交，说明里写「周末工作」",
+   "每个问题单独暂存、单独提交",
+   "全部做完一周后再统一提交"
+  ],
+  "answer": 1,
+  "explain": "每个提交是一个逻辑上独立的改动，日后审查或撤销都更容易。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-range",
+  "type": "choice",
+  "origin": "review",
+  "title": "两点语法",
+  "prompt": "`git log --no-merges issue54..origin/master` 列出的是哪些提交？",
+  "options": [
+   "在 `issue54` 上、但不在 `origin/master` 上的",
+   "两个分支共同拥有的",
+   "在 `origin/master` 上、但不在 `issue54` 上的"
+  ],
+  "answer": 2,
+  "explain": "`A..B` 表示能从 B 到达但不能从 A 到达的提交。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-squash",
+  "type": "choice",
+  "origin": "review",
+  "title": "压缩合并",
+  "prompt": "维护者执行 `git merge --squash featureB` 后，还需做什么、结果如何？",
+  "options": [
+   "再提交一次，得到只有一个父提交的提交",
+   "无需操作，已生成带两个父的合并提交",
+   "执行变基，`featureB` 会被自动删除"
+  ],
+  "answer": 0,
+  "explain": "`--squash` 把改动放进工作目录和暂存区，但不生成合并提交。",
+  "keepOrder": true
+ }
+]

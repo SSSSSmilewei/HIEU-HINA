@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 We will now start getting familiar with probably the most important topic of this course, namely the [React](https://react.dev/) library. Let's start by making a simple React application as well as getting to know the core concepts of React.
 
@@ -12,7 +12,7 @@ npm create vite@latest
 
 Let's answer the questions presented by the tool as follows:
 
-![create-vite tool selection view, where the project is named part1, the framework is React, the variant is JavaScript, and all other questions are answered with No](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-create-vite.png)
+![create-vite tool selection view, where the project is named part1, the framework is React, the variant is JavaScript, and all other questions are answered with No](/learn/fullstackopen/img/i-1-1-create-vite.webp)
 
 We have now created an application named <i>part1</i>. The tool could have also installed the required dependencies and started the application automatically if we had answered "Yes" to the question "Install with npm and start now?" However, we will perform these steps manually so we can see how they are done.
 
@@ -31,13 +31,13 @@ npm run dev
 
 The console says that the application has started on localhost port 5173, i.e. the address <http://localhost:5173/>:
 
-![screenshot of the console running vite on localhost 5173](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite1.png)
+![screenshot of the console running vite on localhost 5173](/learn/fullstackopen/img/i-1-1-vite1.webp)
 
 Vite starts the application [by default](https://vitejs.dev/config/server-options.html#server-port) on port 5173. If it is not free, Vite uses the next free port number.
 
 Open the browser and a text editor so that you can view the code as well as the webpage at the same time on the screen:
 
-![screenshot of vite initial webpage and file structure on vs code](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite4.png)
+![screenshot of vite initial webpage and file structure on vs code](/learn/fullstackopen/img/i-1-1-vite4.webp)
 
 The code of the application resides in the <i>src</i> folder. Let's simplify the default code such that the contents of the file main.jsx looks like this:
 
@@ -156,7 +156,7 @@ export default App
 
 and observe what happens in the browser console
 
-![browser console showing console log with arrow to "Hello from component"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/30.png)
+![browser console showing console log with arrow to "Hello from component"](/learn/fullstackopen/img/i-1-30.webp)
 
 The first rule of frontend web development:
 
@@ -364,7 +364,7 @@ Software development is hard. It gets even harder if one is not using all the po
 
 If your project has React version 18 or earlier installed, you may receive the following error message at this point:
 
-![screenshot of vs code showing eslint error: "name is missing in props validation"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite5.png)
+![screenshot of vs code showing eslint error: "name is missing in props validation"](/learn/fullstackopen/img/i-1-1-vite5.webp)
 
 It's not an actual error, but a warning caused by the [ESLint](https://eslint.org/) tool. You can silence the warning [react/prop-types](https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/prop-types.md) by adding to the file <i>eslint.config.js</i> the next line
 
@@ -412,7 +412,7 @@ React has been configured to generate quite clear error messages. Despite this, 
 
 **The console should always be open**. If the browser reports errors, it is not advisable to continue writing more code, hoping for miracles. You should instead try to understand the cause of the error and, for example, go back to the previous working state:
 
-![screenshot of undefined prop error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite6.png)
+![screenshot of undefined prop error](/learn/fullstackopen/img/i-1-1-vite6.webp)
 
 As we already mentioned, when programming with React, it is possible and worthwhile to write <em>console.log()</em> commands (which print to the console) within your code.
 
@@ -458,7 +458,7 @@ const App = () => {
 
 the result is an error message.
 
-![multiple root elements error screenshot](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite7.png)
+![multiple root elements error screenshot](/learn/fullstackopen/img/i-1-1-vite7.webp)
 
 Using a root element is not the only working option. An <i>array</i> of components is also a valid solution:
 
@@ -524,7 +524,7 @@ I finally remember the promise we made
 
 The console screams in red:
 
-![devtools showing error with highlight around "Objects are not valid as a React child"](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/34new.png)
+![devtools showing error with highlight around "Objects are not valid as a React child"](/learn/fullstackopen/img/i-1-34new.webp)
 
 The core of the problem is <i>Objects are not valid as a React child</i>, i.e. the application tries to render <i>objects</i> and it fails again.
 

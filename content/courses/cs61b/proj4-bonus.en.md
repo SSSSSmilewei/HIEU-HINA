@@ -4,7 +4,7 @@
 
 If you’re reading this, we’re assuming you’ve already implemented the Hypohist button. For this final part of the project, we encourage you to use LLMs to try to build something even bigger.
 
-**Do not use LLM generated code for any portion of 4c and 4d. LLM generated code is only allowed for your own chosen “above and beyond” features!** (Translator’s note: the original sentence ends with a stray “**” left over from the official page’s formatting; it is rendered here in bold according to its intended style.)
+**Do not use LLM generated code for any portion of 4c and 4d. LLM generated code is only allowed for your own chosen “above and beyond” features!** (Translator’s note: the original sentence ends with a stray “`**`” left over from the official page’s formatting; it is rendered here in bold according to its intended style.)
 
 Some possibilities:
 

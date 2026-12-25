@@ -57,7 +57,7 @@ _进一步阅读：_ [OWASP CSRF 速查表](https://owasp.org/www-community/atta
 - [2023 年秋季期末第 7 题：Unscramble](https://assets.cs161.org/exams/fa23/fa23final.pdf#page=13)
 - [2023 年春季期末第 7 题：Botgram](https://assets.cs161.org/exams/sp23/sp23final.pdf#page=12)
 
-[^1]：是的，“Referer”字段代表的是大约三十年前对 referrer 的拼写错误。这是一个可笑的例子，说明“遗留”（即旧的设计决策）如何在几十年后仍然产生影响，因为要改变这些东西可能非常困难
+[^1]: 是的，“Referer”字段代表的是大约三十年前对 referrer 的拼写错误。这是一个可笑的例子，说明“遗留”（即旧的设计决策）如何在几十年后仍然产生影响，因为要改变这些东西可能非常困难
 
 ## 21.4. 防御：SameSite Cookie 属性
 

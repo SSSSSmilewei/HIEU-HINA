@@ -215,7 +215,8 @@ export function OjBankPage() {
                           <a className="oj-title" href={`/oj/p/${p.id}`} onClick={(e) => (e.preventDefault(), e.stopPropagation(), navigate(`/oj/p/${p.id}`, { src: e.currentTarget.closest("tr") }))}>
                             {p.title}
                           </a>
-                          <span className="oj-langs">{p.languages.map((l) => LANG_TEXT[l] ?? l).join(" · ")}</span>
+                          {/* 只有限定语言的题才写明；大多数题二十来种语言都能用，每行重复一遍只会挡住标题 */}
+                          {p.languages.length < 8 && <span className="oj-langs">{p.languages.map((l) => LANG_TEXT[l] ?? l).join(" · ")}</span>}
                         </td>
                         <td>{p.difficulty ? <span className={`oj-diff oj-diff-${p.difficulty}`}>{DIFFICULTY_TEXT[p.difficulty]}</span> : <span className="ide-muted">—</span>}</td>
                         <td className="num" title={st ? `${st.solved} 人通过 / ${st.tried} 人提交过` : "还没有人提交过"}>

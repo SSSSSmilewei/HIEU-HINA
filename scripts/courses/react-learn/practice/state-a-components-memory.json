@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-hook-rule",
+  "type": "choice",
+  "origin": "official",
+  "title": "Hook 的调用位置",
+  "prompt": "下面哪种写法违反了 Hook 的使用规则？",
+  "options": [
+   "在 `if (show)` 代码块里调用 `useState`",
+   "在组件顶层连续调用两次 `useState`",
+   "在自定义 Hook 的顶层调用 `useState`",
+   "在组件顶层先调用 `useState`，再写 `if`"
+  ],
+  "answer": 0,
+  "explain": "React 靠调用顺序区分各个 state，所以 Hook 只能在组件或自定义 Hook 的顶层调用。"
+ },
+ {
+  "id": "q-isolated",
+  "type": "choice",
+  "origin": "review",
+  "title": "state 是私有的",
+  "prompt": "页面上渲染了两个 `<Gallery />`，在第一个里点「下一张」，第二个会怎样？",
+  "options": [
+   "不受影响",
+   "同步翻到下一张",
+   "回到第一张",
+   "先变化，再被第一个覆盖"
+  ],
+  "answer": 0,
+  "explain": "state 属于组件实例，彼此隔离。"
+ }
+]

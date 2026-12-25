@@ -244,6 +244,18 @@ for (const slug of targets) {
       const hasZh = existsSync(zhP), hasEn = existsSync(enP);
       if (!hasZh) { row.missZh++; add("ERR", "页面", `${p.id}：缺中文正文 ${p.id}.md`); }
       if (bilingual && !hasEn) { row.missEn++; add("ERR", "页面", `${p.id}：缺英文对照 ${p.id}.en.md`); }
+      for (const [f, ok] of [[zhP, hasZh], [enP, hasEn]] as const) {
+        if (!ok) continue;
+        // 正文图片：站内图只认 /learn/<课>/…（相对路径在讲义页会指到 /courses/… 下，显示不出来），并且文件要在
+        const body = stripCode(readFileSync(f, "utf8").replace(/```[\s\S]*?```/g, ""));
+        for (const m of body.matchAll(/!\[[^\]]*\]\(\s*([^)\s]+)|<img[^>]*\ssrc="([^"]+)"/g)) {
+          const u = (m[1] ?? m[2])!.replace(/^<|>$/g, "");
+          if (/^(https?:|data:)/.test(u)) continue;
+          const own = u.match(/^\/learn\/([^/]+)\/(.+)$/);
+          if (!u.startsWith("/")) { add("ERR", "图片", `${p.id}：图片用了相对路径 ${u}，要写成 /learn/${slug}/${u}`); break; }
+          if (own && !existsSync(join(dir, "..", own[1]!, decodeURIComponent(own[2]!)))) { add("ERR", "图片", `${p.id}：图片文件不存在 ${u}`); break; }
+        }
+      }
       if (!hasZh) continue;
       const zh = readFileSync(zhP, "utf8");
       const bytes = statSync(zhP).size;
@@ -277,10 +289,8 @@ for (const slug of targets) {
       if (structBad) {
         row.struct++;
         if (kz !== ke) add("WARN", "双语", `${p.id}：块类型序列不一致（中 ${zb.length} 块 / 英 ${eb.length} 块，对齐器靠比例兜底）`);
-        else {
-          const i = vz.findIndex((c, k) => c !== ve[k]);
-          add("WARN", "双语", `${p.id}：第 ${i + 1} 个代码/公式块两侧不逐字相同（对照模式会显示两遍），中「${short(vz[i] ?? "", 30)}」`);
-        }
+        const twice = rowsBi.filter((r) => r.kind === "pair" && /^ {0,3}(```|~~~)/.test(r.en) && /^ {0,3}(```|~~~)/.test(r.zh));
+        if (twice.length) add("WARN", "双语", `${p.id}：${twice.length} 段代码中英不同，对照模式会各显示一遍，首个「${short((twice[0] as { zh: string }).zh, 30)}」`);
       }
       // 页首声明引用块可以带「海纳协会」这类中文专名，不算残留
       const cjkProse = eb.filter((b, k) => b.kind !== "code" && b.kind !== "math" && !(k < 3 && b.kind === "quote") && !isComment(b.text) && CJK.test(b.text));

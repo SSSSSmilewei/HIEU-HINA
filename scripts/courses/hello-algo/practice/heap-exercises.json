@@ -1,0 +1,66 @@
+[
+ {
+  "id": "q-push-ten",
+  "type": "text",
+  "origin": "official",
+  "title": "入堆交换几次",
+  "prompt": "大顶堆 `[9, 7, 8, 3, 5]` 中插入 10，向上堆化一共交换几次？（填整数）",
+  "answer": [
+   "2"
+  ],
+  "explain": "10 放在下标 5，父节点下标 2 的值为 8，交换；再与根 9 交换，到达堆顶。"
+ },
+ {
+  "id": "q-minheap-fix",
+  "type": "choice",
+  "origin": "official",
+  "title": "哪里违反小顶堆",
+  "prompt": "小顶堆检查：`[1, 4, 3, 7, 6, 2]`。应交换哪两个值才能满足规则？",
+  "options": [
+   "3 和 2",
+   "1 和 2",
+   "4 和 3",
+   "6 和 2"
+  ],
+  "answer": 0,
+  "explain": "下标 2 的值 3 大于它的孩子（下标 5 的 2），交换后 `[1, 4, 2, 7, 6, 3]` 所有父子关系成立。"
+ },
+ {
+  "id": "q-kth-largest",
+  "type": "code",
+  "origin": "official",
+  "title": "第 k 大的元素",
+  "prompt": "第一行输入整数数组（空格分隔），第二行输入 `k`。输出从大到小排列后第 `k` 个元素（重复元素分别计数）。请用大小不超过 `k` 的小顶堆完成。\n\n样例输入：\n\n```\n3 2 1 5 6 4\n2\n```\n\n样例输出：\n\n```\n5\n```",
+  "lang": "python",
+  "starter": "import heapq\n\nnums = list(map(int, input().split()))\nk = int(input())\nheap = []\n# 依次入堆，超过 k 个就弹出最小值\nprint(0)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 2 1 5 6 4\n2\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "有重复",
+    "stdin": "5 5 2\n2\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "k = 1",
+    "stdin": "-4 -9 -1 -7\n1\n",
+    "stdout": "-1\n"
+   },
+   {
+    "name": "k = n",
+    "stdin": "8 3 6\n3\n",
+    "stdout": "3\n"
+   },
+   {
+    "name": "长一些",
+    "stdin": "3 2 3 1 2 4 5 5 6\n4\n",
+    "stdout": "4\n"
+   }
+  ],
+  "hint": "`heapq.heappush` 后若 `len(heap) > k` 就 `heapq.heappop`，最后看 `heap[0]`。",
+  "explain": "堆里始终是目前最大的 `k` 个数，堆顶是其中最小者，正是第 `k` 大。用 `set` 去重会算错重复元素的名次。"
+ }
+]

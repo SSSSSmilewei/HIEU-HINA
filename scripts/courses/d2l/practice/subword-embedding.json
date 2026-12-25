@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "fastText",
+  "prompt": "fastText 怎样表示一个中心词？",
+  "options": [
+   "其子词向量之和",
+   "单个独立的独热向量",
+   "首字母的向量",
+   "词频的倒数"
+  ],
+  "answer": 0,
+  "explain": "因此罕见词和词表外的词也能从子词得到表示。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "BPE 合并",
+  "prompt": "字符序列中相邻对出现次数为：`t a` 5 次、`a s` 3 次、`s t` 4 次。字节对编码第一步合并哪一对？（按 `x y` 格式填）",
+  "answer": [
+   "t a",
+   "ta"
+  ],
+  "explain": "贪心地合并最频繁的连续符号对。"
+ }
+]

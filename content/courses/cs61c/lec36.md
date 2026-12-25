@@ -44,23 +44,21 @@
 
 **【动机 1：有限的内存】**
 
-虚拟内存消除了主存容量小且有限所带来的编程负担。如果没有虚拟内存，我们就会遇到 fig-physical-mem-too-small 这样的情况。
+虚拟内存消除了主存容量小且有限所带来的编程负担。如果没有虚拟内存，我们就会遇到下图这样的情况。
 
 ![](https://notes.cs61c.org/content/vm/images/physical-mem-too-small.png)
 
 *如果物理内存太小会发生什么？*
 
-在 fig-physical-mem-too-small 中，主存为 1 GiB = $2^{30}$ bytes，小于 RV32I 的程序地址空间（一种 32-bit 架构，意味着 $2^{32}$ bytes = 4 GiB 的可寻址内存）。我们考虑这样一种场景：将地址空间中较低的 $2^{30}$ bytes 映射到物理 RAM 中可用的 $2^{30}$ bytes 上。然而，对地址空间较高部分（高于 `0x0FFFFFFF` 的地址）的访问会崩溃，因为它们引用了不存在的位置。
+在上图中，主存为 1 GiB = $2^{30}$ bytes，小于 RV32I 的程序地址空间（一种 32-bit 架构，意味着 $2^{32}$ bytes = 4 GiB 的可寻址内存）。我们考虑这样一种场景：将地址空间中较低的 $2^{30}$ bytes 映射到物理 RAM 中可用的 $2^{30}$ bytes 上。然而，对地址空间较高部分（高于 `0x0FFFFFFF` 的地址）的访问会崩溃，因为它们引用了不存在的位置。
 
 **【动机 2：共享内存】**
 
-虚拟内存允许多个程序之间高效且安全地共享内存。如果没有虚拟内存，我们就会遇到 fig-two-programs-same-mem 这样的情况。
+虚拟内存允许多个程序之间高效且安全地共享内存。如果没有虚拟内存，我们就会遇到下图这样的情况。
 
 ![两个独立程序 Program 1 和 Program 2 的示意图，它们各自对单个共享物理内存中的同一地址 0x400 发起内存访问，说明在没有虚拟内存保护时，一个程序的数据可能会覆盖另一个程序的数据。](https://notes.cs61c.org/content/vm/images/two-programs-same-mem.png)
 
 *两个程序如何共享同一内存？ 
-
-<!-- TODO make these diagrams better. kind of light coloring-->
 
 *
 
@@ -87,7 +85,7 @@
 * **物理地址空间**是映射到主存中实际物理位置的地址集合。
 * 我们将主存称为**物理内存**，以将其与虚拟内存区分开。
 
-虚拟内存意味着，运行时，32 位程序都将使用相同的 4GiB 地址空间（地址 `0x00000000` 到 `0xFFFFFFFF`），如 fig-illusion-of-virtual-address-space 所示。这意味着不同进程使用的虚拟地址可能冲突和重叠（即，三个独立进程可能尝试写入虚拟地址 `0x50000000`）。
+虚拟内存意味着，运行时，32 位程序都将使用相同的 4GiB 地址空间（地址 `0x00000000` 到 `0xFFFFFFFF`），如下图所示。这意味着不同进程使用的虚拟地址可能冲突和重叠（即，三个独立进程可能尝试写入虚拟地址 `0x50000000`）。
 
 ![若干独立 32 位进程的示意图，每个进程都绘制有各自相同的 0x00000000 到 0xFFFFFFFF 虚拟地址空间，说明不同进程使用的重叠虚拟地址是一种由地址转换解决的假象。](https://notes.cs61c.org/content/vm/images/illusion-of-virtual-address-space.png)
 
@@ -95,9 +93,9 @@
 
 **地址转换**支持进程之间的保护（动机 2）。当进程提供虚拟地址时，“内存管理器”[^memory-manager]将其转换为**物理地址**，然后可用该物理地址访问主存中某个物理位置的数据。这样，三个独立进程的虚拟地址 `0x50000000` 将映射到物理内存中的三个不同位置。
 
-[^memory-manager]: fig-translate-to-physical-address 中所示的“内存管理器”云由硬件（内存控制器）和软件（操作系统）组合实现。我们将在[下一节](#sec-memory-manager)中进一步讨论。
+[^memory-manager]:下图中所示的“内存管理器”云由硬件（内存控制器）和软件（操作系统）组合实现。我们将在[下一节](#sec-memory-manager)中进一步讨论。
 
-地址转换是将不同进程的虚拟地址空间映射到物理内存所提供的单一物理地址空间的关键，如 fig-translate-to-physical-address 所示。
+地址转换是将不同进程的虚拟地址空间映射到物理内存所提供的单一物理地址空间的关键，如下图所示。
 
 ![](https://notes.cs61c.org/content/vm/images/translate-to-physical-address.png)
 
@@ -144,7 +142,7 @@ $ getconf PAGESIZE
 
 [^why-48-bit]: 为什么虚拟地址是 48 位？课程 hive 机器是 Intel x86-64，这应意味着 64 位宽的虚拟地址。简单来说，64 位非常大，而 48 位已经足够（地址空间为 256 TiB）。当使用 64 位指针时，CPU 只读取低 48 位。更多内容请阅读 [StackOverflow](https://stackoverflow.com/questions/6716946/why-do-x86-64-systems-have-only-a-48-bit-virtual-address-space)。
 
-内存转换将虚拟页号（VPN）映射到物理页号（PPN）。fig-vpn-to-ppn 展示了 32 位虚拟地址到 48 位物理地址的转换，其中页大小为 4 KiB（$= 2^{12}$ B）。
+内存转换将虚拟页号（VPN）映射到物理页号（PPN）。下图展示了 32 位虚拟地址到 48 位物理地址的转换，其中页大小为 4 KiB（$= 2^{12}$ B）。
 
 ![](https://notes.cs61c.org/content/vm/images/vpn-to-ppn.png)
 
@@ -152,7 +150,7 @@ $ getconf PAGESIZE
 
 * 虚拟地址被分解为**虚拟页号（VPN）**和**页偏移量**。对于使用 4 KiB 页的 32-bit 虚拟地址，VPN 是高 20 bits，页偏移量是低 12 bits。
 * 物理地址被分解为**物理页号（PPN）**和**页偏移量**。对于使用 4 KiB 页的 48-bit 物理地址，PPN 是高 28 bits，页偏移量是低 12 bits。
-* 如 fig-vpn-to-ppn 所示，虚拟内存的地址转换机制无论物理内存比虚拟地址空间容量更小 _还是_ 更大都能工作。
+* 如上图所示，虚拟内存的地址转换机制无论物理内存比虚拟地址空间容量更小 _还是_ 更大都能工作。
 
 > **提示**：快速检查
 >
@@ -234,13 +232,13 @@ $ getconf PAGESIZE
 
 #### 情形 I：页在内存中
 
-考虑这样一个场景：一个进程具有 32 位虚拟地址空间，物理内存为 16 KiB，并被分页为四个 4 KiB 页。地址转换有四个步骤，如 fig-address-translation-i 的动画所示。目前，从概念上讲，如果页表项具有物理页号（PPN），则它是有效的；如果它被标记为“disk”，则它是无效的。
+考虑这样一个场景：一个进程具有 32 位虚拟地址空间，物理内存为 16 KiB，并被分页为四个 4 KiB 页。地址转换有四个步骤，如上方动画所示。目前，从概念上讲，如果页表项具有物理页号（PPN），则它是有效的；如果它被标记为“disk”，则它是无效的。
 
 > 🎥 官方讲座视频（YouTube）：《逐步演示本节中关于地址转换的枚举文本的动画。访问[原始 Google Slides](https://docs.google.com/presentation/d/1GtFuG_Oyo6V_ZrY37R5UM7arrzluN5nnuiUuSus-RLE/edit?usp=sharing)》<https://docs.google.com/presentation/d/e/2PACX-1vQOMr3azgvCiLNd6mZyisZqT4gs0-P6I7phPyt7o5KNOE3fJCqPJ-yiyyKixNPxbyMF0CjazcKaAxEH/pubembed?start=false&loop=false>
 
 *地址转换，情形 I：目标页在内存中。*
 
-> **注**：对 fig-address-translation-i 的说明
+> **注**：对上图的说明
 >
 > 1. **程序请求在虚拟地址（VA）处进行内存访问。** 这里，将地址 `0xFFFF F004` 处的字节加载到寄存器 `t0`。值 `0xFFFF F004` 是一个虚拟地址（VA）。
 > 2. **将虚拟地址转换为物理地址**（即内存中的位置）。
@@ -252,13 +250,13 @@ $ getconf PAGESIZE
 
 #### 情形 II：缺页
 
-我们继续使用同一进程的场景。现在，假设下一次内存访问触发缺页，如 fig-address-translation-ii 的动画所示。
+我们继续使用同一进程的场景。现在，假设下一次内存访问触发缺页，如下方动画所示。
 
 > 🎥 官方讲座视频（YouTube）：《逐步演示本节中关于地址转换的枚举文本的动画。访问[原始 Google Slides](https://docs.google.com/presentation/d/1F5Y4renut4fcXZh05XArHGSJY4t_0QqvAhba5kAW8No/edit?usp=sharing)》<https://docs.google.com/presentation/d/e/2PACX-1vTbLQECEMErmE2XPTIZjqwzMUdTYvmZWxYvMa1yvFqvBQ7ZG645I9nZdE2N8S8LLmkNUP16f2174XRQ/pubembed?start=false&loop=false>
 
 *地址转换，情形 II：目标页不在内存中，触发缺页。使用按需分页时，缺页意味着从磁盘获取该页。*
 
-> **注**：图 fig-address-translation-ii 的说明
+> **注**：上图的说明
 >
 > 1. **程序请求访问一个虚拟地址（VA）处的内存。** 这里，load byte @ 地址 `0x6000 0030` 到寄存器 `t0`。值 `0x6000 0030` 是一个虚拟地址（VA）。
 > 2. **将虚拟地址转换为物理地址**（即内存中的位置）。

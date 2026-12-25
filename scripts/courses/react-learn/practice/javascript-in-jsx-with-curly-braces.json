@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-double-brace",
+  "type": "choice",
+  "origin": "review",
+  "title": "双花括号",
+  "prompt": "`<ul style={{ color: 'pink' }}>` 里的两层花括号分别是什么？",
+  "options": [
+   "外层进入 JavaScript，内层是一个对象字面量",
+   "两层都是 JSX 的专用样式语法",
+   "外层是对象，内层是字符串模板",
+   "外层是代码块，内层是数组"
+  ],
+  "answer": 0,
+  "explain": "没有特殊语法：花括号里放表达式，这个表达式恰好是对象。"
+ },
+ {
+  "id": "q-obj-render",
+  "type": "choice",
+  "origin": "official",
+  "title": "渲染对象",
+  "prompt": "`const person = { name: '小林' };`，下面哪个会让渲染报错？",
+  "options": [
+   "`<h1>{person} 的待办</h1>`",
+   "`<h1>{person.name} 的待办</h1>`",
+   "`<img alt={person.name} />`",
+   "`<h1>{'待办：' + person.name}</h1>`"
+  ],
+  "answer": 0,
+  "explain": "对象不能直接作为文本子节点渲染，要取出其中的字符串或数字字段。"
+ },
+ {
+  "id": "q-attr-str",
+  "type": "choice",
+  "origin": "review",
+  "title": "属性里引用变量",
+  "prompt": "`const url = 'a.png';`。写成 `<img src=\"{url}\" />` 时，`src` 的值是什么？",
+  "options": [
+   "字面字符串 `{url}`",
+   "字符串 `a.png`",
+   "`undefined`",
+   "一个包含 url 的对象"
+  ],
+  "answer": 0,
+  "explain": "引号里的内容是纯字符串。引用变量要写成 `src={url}`，不加引号。"
+ }
+]

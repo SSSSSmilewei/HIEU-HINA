@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-maxstep",
+  "type": "choice",
+  "origin": "review",
+  "title": "max_steps",
+  "prompt": "框架版 `ReActAgent` 的 `max_steps` 参数用来做什么？",
+  "options": [
+   "限制思考与行动循环的次数，防止无限循环",
+   "限制模型每一次回答里最多可以包含多少个汉字",
+   "规定最少调用几次工具才能结束",
+   "决定系统提示词里写几条规则"
+  ],
+  "answer": 0,
+  "explain": "模型可能一直给不出结束动作，步数上限是必要的保护。"
+ },
+ {
+  "id": "q-planlist",
+  "type": "choice",
+  "origin": "review",
+  "title": "计划格式",
+  "prompt": "框架版要求 Planner 以 Python 列表格式输出计划，好处是什么？",
+  "options": [
+   "程序能稳定解析出每个步骤并依次执行",
+   "模型生成计划时不再消耗任何 token",
+   "执行器可以跳过对原始问题的理解",
+   "计划中的每一步一定是正确的"
+  ],
+  "answer": 0,
+  "explain": "固定格式解决的是解析问题，计划内容仍可能有错，需要异常处理。"
+ }
+]

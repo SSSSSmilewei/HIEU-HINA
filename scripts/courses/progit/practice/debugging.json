@@ -1,0 +1,33 @@
+[
+ {
+  "id": "q-blame",
+  "type": "choice",
+  "origin": "review",
+  "title": "逐行追查",
+  "prompt": "想知道 `main.c` 第 12 到 22 行分别是哪次提交最后修改的，用哪条？",
+  "options": [
+   "`git log -p -12 main.c`",
+   "`git bisect 12 22 main.c`",
+   "`git blame -L 12,22 main.c`"
+  ],
+  "answer": 2,
+  "explain": "`git blame` 给每一行标注提交和作者。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-bisect",
+  "type": "choice",
+  "origin": "review",
+  "title": "二分查找",
+  "prompt": "某个版本之后程序坏了，中间有 100 次提交。用 `git bisect` 大约需要测试几次能定位？",
+  "options": [
+   "约 50 次",
+   "约 7 次",
+   "约 100 次",
+   "约 2 次"
+  ],
+  "answer": 1,
+  "explain": "二分查找每次排除一半，2 的 7 次方是 128。",
+  "keepOrder": true
+ }
+]

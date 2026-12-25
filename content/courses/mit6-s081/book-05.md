@@ -20,15 +20,15 @@ xv6 的*惰性分配*（lazy allocation）分两部分。第一，当应用程�
 
 ### 5.2 代码
 
-系统调用 `sbrk(n)` 把进程的内存大小增长 `n` 字节（若 `n` 为负则收缩），并返回新分配区域的起始地址（即原来的大小）。内核中的实现是 `sys_sbrk`（`kernel/sysproc.c`）。
+系统调用 `sbrk(n)` 把进程的内存大小增长 `n` 字节（若 `n` 为负则收缩），并返回新分配区域的起始地址（即原来的大小）。内核中的实现是 `sys_sbrk`（`kernel/sysproc.c:40`）。
 
-如果应用程序指定 `SBRK_EAGER`，这个系统调用由函数 `growproc`（`kernel/proc.c`）实现。`growproc` 调用 `uvmalloc`；`uvmalloc`（`kernel/vm.c`）用 `kalloc` 分配物理内存，把分配到的内存清零，并用 `mappages` 把 PTE 加入用户页表。
+如果应用程序指定 `SBRK_EAGER`，这个系统调用由函数 `growproc`（`kernel/proc.c:236`）实现。`growproc` 调用 `uvmalloc`；`uvmalloc`（`kernel/vm.c:218`）用 `kalloc` 分配物理内存，把分配到的内存清零，并用 `mappages` 把 PTE 加入用户页表。
 
 如果应用程序做惰性分配，`sys_sbrk` 只把进程的大小（`myproc()->sz`）增加 `n` 并返回旧的大小；它既不分配物理内存，也不向进程的页表添加 PTE。
 
-当进程对一个没有有效页表映射的虚拟地址做 load 或 store 时，CPU 会引发*缺页异常*。`usertrap` 检查这种情况（`kernel/trap.c`），并调用 `vmfault`（`kernel/vm.c`）来处理缺页。`vmfault` 检查出错的地址位于 `sbrk` 先前授予的范围之内，用 `kalloc` 分配一页物理内存，把该页清零，并用 `mappages` 把一个 PTE 加入用户页表。xv6 为新页的 PTE 设置 `PTE_W`、`PTE_R`、`PTE_U` 和 `PTE_V` 标志。然后 `usertrap` 让进程从引发缺页的那条指令恢复执行。由于 PTE 现在有效，重新执行的 load 或 store 指令将不再缺页。
+当进程对一个没有有效页表映射的虚拟地址做 load 或 store 时，CPU 会引发*缺页异常*。`usertrap` 检查这种情况（`kernel/trap.c:74`），并调用 `vmfault`（`kernel/vm.c:459`）来处理缺页。`vmfault` 检查出错的地址位于 `sbrk` 先前授予的范围之内，用 `kalloc` 分配一页物理内存，把该页清零，并用 `mappages` 把一个 PTE 加入用户页表。xv6 为新页的 PTE 设置 `PTE_W`、`PTE_R`、`PTE_U` 和 `PTE_V` 标志。然后 `usertrap` 让进程从引发缺页的那条指令恢复执行。由于 PTE 现在有效，重新执行的 load 或 store 指令将不再缺页。
 
-如果应用程序带负的 `n` 调用 `sbrk` 释放内存，`sys_sbrk` 就调用 `growproc`，后者调用 `uvmdealloc`。真正的工作由 `uvmunmap`（`kernel/vm.c`）完成，它用 `walk` 找到各个 PTE。由于有些页可能从未被进程使用过、从而从未被 `vmfault` 分配，`uvmunmap` 会跳过不带 `PTE_V` 标志的 PTE。如果某个 PTE 的映射有效，`uvmunmap` 就调用 `kfree` 释放它指向的物理内存。
+如果应用程序带负的 `n` 调用 `sbrk` 释放内存，`sys_sbrk` 就调用 `growproc`，后者调用 `uvmdealloc`。真正的工作由 `uvmunmap`（`kernel/vm.c:194`）完成，它用 `walk` 找到各个 PTE。由于有些页可能从未被进程使用过、从而从未被 `vmfault` 分配，`uvmunmap` 会跳过不带 `PTE_V` 标志的 PTE。如果某个 PTE 的映射有效，`uvmunmap` 就调用 `kfree` 释放它指向的物理内存。
 
 注意，xv6 使用进程的页表不仅是为了告诉硬件如何映射用户虚拟地址，还把它作为「哪些物理内存页分配给了该进程」的唯一记录。这就是为什么释放用户内存（在 `uvmunmap` 中）需要检查用户页表。
 
@@ -60,15 +60,6 @@ xv6 的*惰性分配*（lazy allocation）分两部分。第一，当应用程�
 
 ### 5.6 练习
 
-- 编写一个用户程序，通过调用
-- `sbrk(1)` 使其地址空间增长一个字节。
-- 运行该程序，考察该程序的页表：先看调用
-- `sbrk`
-- 之前，再看调用
-- `sbrk`
-- 之后。
-- 内核分配了多少空间？新内存的
-- PTE
-- 中包含什么？
+- 编写一个用户程序，通过调用 `sbrk(1)` 使其地址空间增长一个字节。运行该程序，考察调用 `sbrk` 之前和之后该程序的页表。内核分配了多少空间？新内存的 PTE 中包含什么？
 - 实现写时复制（COW）fork。
 - 实现 `mmap`。

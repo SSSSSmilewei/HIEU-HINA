@@ -1,0 +1,5687 @@
+{
+ "format": "hiana-course@1",
+ "slug": "d2l",
+ "title": "动手学深度学习（PyTorch 版）",
+ "titleEn": "Dive into Deep Learning",
+ "category": "深度学习",
+ "provider": "开源社区",
+ "instructors": [
+  "阿斯顿·张",
+  "扎卡里·立顿",
+  "李沐",
+  "亚历山大·斯莫拉"
+ ],
+ "language": "Python（PyTorch）",
+ "prerequisites": "会写 Python 的函数和类；大一微积分（导数、链式法则）、线性代数（矩阵乘法）、概率（条件概率、期望）",
+ "difficulty": 3,
+ "hours": "约 120 小时",
+ "summary": "开源的中文深度学习教材：公式、图和可运行的 PyTorch 代码放在一起，从线性回归讲到注意力机制与 Transformer，再到计算机视觉和自然语言处理。",
+ "tags": [
+  "深度学习",
+  "PyTorch",
+  "中文原著"
+ ],
+ "license": "正文、插图与代码 © d2l-ai 作者与贡献者，仓库 LICENSE 为 Apache-2.0，config.ini 另注明 CC BY-SA 4.0（正文）与 MIT-0（代码）；本站改动为排版转换、只保留 PyTorch；学习指南与练手题 海纳协会自编，以 CC BY-SA 4.0 共享",
+ "intro": {
+  "community": "《动手学深度学习》是阿斯顿·张、扎卡里·立顿、李沐、亚历山大·斯莫拉写的开源教材。它的写法是把**数学、图和能运行的代码**放在同一页：每个模型先讲为什么，再从零实现一遍，然后用 PyTorch 的现成接口写一遍。\n\n**适合谁**\n\n- 学过 Python，也学过（或正在学）微积分、线性代数和概率的本科生；\n- 听过神经网络、想真正把它写出来的人。\n\n**要知道的限制**：站内只能阅读和做练手题，书里的 PyTorch 代码要在自己电脑或 Colab 上运行，安装方法见学习指南。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "d2l-ai/d2l-zh",
+   "url": "https://github.com/d2l-ai/d2l-zh"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "在线阅读（官方网站）",
+   "url": "https://zh.d2l.ai"
+  },
+  {
+   "kind": "repo",
+   "label": "源码仓库 d2l-ai/d2l-zh",
+   "url": "https://github.com/d2l-ai/d2l-zh"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "preface",
+   "title": "前言",
+   "items": [
+    {
+     "id": "preface",
+     "kind": "reading",
+     "title": "前言",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "preface",
+       "title": "前言"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "本书的组织方式",
+       "prompt": "这本书讲一个模型时，通常怎样安排内容？",
+       "options": [
+        "公式、图和可运行的代码放在一起讲",
+        "先用半本书讲完全部数学再写代码",
+        "只给可运行代码，原理请读者查论文",
+        "只讲数学推导，不依赖任何编程框架"
+       ],
+       "answer": 0,
+       "explain": "本书强调「在实践中学习」：概念在用到时讲，并配能运行的代码。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种实现",
+       "prompt": "基础章节里常给一个模型写两个版本，分别是什么？",
+       "options": [
+        "Python 实现，以及 C++ 实现",
+        "训练用的实现，以及部署用的实现",
+        "CPU 版本实现，以及 GPU 版本实现",
+        "从零实现，以及用框架高级接口实现"
+       ],
+       "answer": 3,
+       "explain": "从零实现是为了看清层和优化器内部发生了什么，之后用高级接口写简洁版本。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "introduction",
+   "title": "第 1 章：引言",
+   "items": [
+    {
+     "id": "introduction",
+     "kind": "lecture",
+     "title": "引言（一）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "introduction",
+       "title": "引言（一）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "关键组件",
+       "prompt": "下面哪一组是书中说的机器学习问题的关键组件？",
+       "options": [
+        "编译器、解释器、链接器、调试器",
+        "显卡、内存、硬盘、网络带宽",
+        "数据、模型、目标函数、优化算法",
+        "数据库、前端、后端、缓存系统"
+       ],
+       "answer": 2,
+       "explain": "数据提供经验，模型做变换，目标函数衡量好坏，优化算法调整参数。后几组是软件或硬件部件。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "机器学习的做法",
+       "prompt": "要做唤醒词识别，机器学习的做法是什么？",
+       "options": [
+        "由程序员逐条写出识别声音的全部规则",
+        "用大量带标注的录音调整模型参数",
+        "让用户每次说话后手动改写程序代码",
+        "把每个人可能的发音全部存进一张表"
+       ],
+       "answer": 1,
+       "explain": "这类任务很难直接写出规则，于是用数据来确定模型参数。"
+      }
+     ]
+    },
+    {
+     "id": "introduction-2",
+     "kind": "lecture",
+     "title": "引言（二）",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "introduction-2",
+       "title": "引言（二）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "判断任务类型",
+       "prompt": "根据房屋面积、房龄预测成交价（一个实数），属于哪类问题？",
+       "options": [
+        "分类",
+        "回归",
+        "序列标注",
+        "聚类"
+       ],
+       "answer": 1,
+       "explain": "输出是连续数值的监督学习问题是回归；分类的输出是离散类别。聚类没有标签。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "无监督学习",
+       "prompt": "只有一批用户的浏览记录、没有任何标签，想把行为相似的用户分组，这是什么任务？",
+       "options": [
+        "监督分类",
+        "强化学习",
+        "聚类",
+        "回归"
+       ],
+       "answer": 2,
+       "explain": "没有标签、按相似性分组是无监督学习里的聚类。强化学习要有与环境交互得到的奖励。"
+      }
+     ]
+    },
+    {
+     "id": "introduction-3",
+     "kind": "lecture",
+     "title": "引言（三）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "introduction-3",
+       "title": "引言（三）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "深度的含义",
+       "prompt": "深度学习中的「深度」主要指什么？",
+       "options": [
+        "训练集包含的样本数量非常巨大",
+        "对问题背后的原理理解得很透彻",
+        "通过多层变换逐级学习数据的表示",
+        "对同一个数据集反复训练非常非常多轮"
+       ],
+       "answer": 2,
+       "explain": "深度指表示变换的层数。训练轮数和数据量与这个词无关。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "兴起原因",
+       "prompt": "近年深度学习进展的主要推动力是什么？",
+       "options": [
+        "神经网络这个想法直到最近几年才第一次出现",
+        "大量数据与 GPU 带来的算力提升",
+        "传统统计学方法被证明全部是错的",
+        "人工设计特征的方法变得越来越精细"
+       ],
+       "answer": 1,
+       "explain": "神经网络的想法很早就有；廉价传感器、互联网数据和 GPU 让它变得可行，并减少了人工特征工程。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preliminaries",
+   "title": "第 2 章：预备知识",
+   "items": [
+    {
+     "id": "ndarray",
+     "kind": "lecture",
+     "title": "数据操作",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ndarray",
+       "title": "数据操作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "广播后的形状",
+       "prompt": "`a` 的形状是 `(3, 1)`，`b` 的形状是 `(1, 2)`。`a + b` 的结果有多少个元素？",
+       "answer": [
+        "6"
+       ],
+       "explain": "两个张量分别沿长度为 1 的轴复制，得到 `(3, 2)`，共 6 个元素。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "节省内存",
+       "prompt": "已有张量 `X`、`Y`，哪种写法会把结果写回 `X` 原来的内存？",
+       "options": [
+        "`X[:] = X + Y`",
+        "`X = X + Y`",
+        "`Z = X + Y`",
+        "`X = Y + X.clone()`"
+       ],
+       "answer": 0,
+       "explain": "`X = X + Y` 会新分配内存再让名字指向它；切片赋值或 `X += Y` 才是原地更新。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "手写广播加法",
+       "prompt": "给定长度为 `m` 的列向量和长度为 `n` 的行向量，按广播规则输出它们相加得到的 `m × n` 矩阵。\n\n输入两行整数，分别是列向量和行向量。输出 `m` 行，每行 `n` 个整数，空格分隔。\n\n样例输入：\n\n```text\n0 1 2\n0 1\n```\n\n输出：\n\n```text\n0 1\n1 2\n2 3\n```",
+       "starter": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\n# 输出 m 行 n 列\n",
+       "hint": "第 i 行第 j 列是 a[i] + b[j]。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0 1 2\n0 1\n",
+         "stdout": "0 1\n1 2\n2 3\n"
+        },
+        {
+         "name": "单个元素",
+         "stdin": "5\n-5\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "一行多列",
+         "stdin": "1\n10 20 30\n",
+         "stdout": "11 21 31\n"
+        }
+       ],
+       "explain": "对 m 个列元素做外层循环、n 个行元素做内层循环，就是广播把两个向量各复制一遍再相加。常见错误是只把同下标的元素相加。"
+      }
+     ]
+    },
+    {
+     "id": "pandas",
+     "kind": "lecture",
+     "title": "数据预处理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "pandas",
+       "title": "数据预处理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "均值插补",
+       "prompt": "某数值列为 `[NaN, 2, NaN, 4]`，用该列已有值的均值填补缺失值，第一个位置填什么数？",
+       "answer": [
+        "3",
+        "3.0"
+       ],
+       "explain": "均值只按非缺失值计算：$(2+4)/2=3$。把缺失当 0 会错算成 1.5。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "类别特征",
+       "prompt": "某列取值为 `Pave` 或缺失，想把它变成数值且保留「缺失」这一信息，常用做法是什么？",
+       "options": [
+        "把缺失也当作一类，做独热编码",
+        "直接删除整张表中含缺失值的行",
+        "用字符串的长度来代替原来的取值",
+        "一律填成 0，再忽略这个特征列"
+       ],
+       "answer": 0,
+       "explain": "`get_dummies(..., dummy_na=True)` 为「缺失」单开一列。删行会丢掉其他列的信息。"
+      }
+     ]
+    },
+    {
+     "id": "linear-algebra",
+     "kind": "lecture",
+     "title": "线性代数",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "linear-algebra",
+       "title": "线性代数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "矩阵乘法形状",
+       "prompt": "$\\mathbf{A}$ 的形状是 $5\\times 4$，$\\mathbf{B}$ 的形状是 $4\\times 3$。$\\mathbf{AB}$ 有多少个元素？",
+       "answer": [
+        "15"
+       ],
+       "explain": "结果形状是 $5\\times 3$，即 15 个元素。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "范数",
+       "prompt": "向量 $(3,-4)$ 的 $L_2$ 范数是多少？",
+       "answer": [
+        "5",
+        "5.0"
+       ],
+       "explain": "$\\sqrt{3^2+(-4)^2}=5$。$L_1$ 范数才是 $3+4=7$。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "矩阵乘向量",
+       "prompt": "计算 $\\mathbf{y}=\\mathbf{Ax}$。\n\n第一行是两个整数 `m n`；接下来 `m` 行是矩阵的各行；最后一行是长度为 `n` 的向量。输出一行 `m` 个整数。\n\n样例输入：\n\n```text\n2 3\n1 2 3\n4 5 6\n1 0 -1\n```\n\n输出：`-2 -2`",
+       "starter": "m, n = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(m)]\nx = list(map(int, input().split()))\n# 计算并输出 y\n",
+       "hint": "y 的第 i 个元素是 A 第 i 行与 x 的点积。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2 3\n1 2 3\n4 5 6\n1 0 -1\n",
+         "stdout": "-2 -2\n"
+        },
+        {
+         "name": "1×1",
+         "stdin": "1 1\n7\n6\n",
+         "stdout": "42\n"
+        },
+        {
+         "name": "三行一列",
+         "stdin": "3 1\n1\n2\n3\n2\n",
+         "stdout": "2 4 6\n"
+        }
+       ],
+       "explain": "矩阵乘向量的结果长度等于矩阵的行数。常见错误是按列求点积，相当于乘了转置。"
+      }
+     ]
+    },
+    {
+     "id": "calculus",
+     "kind": "lecture",
+     "title": "微积分",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "calculus",
+       "title": "微积分"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "偏导数",
+       "prompt": "$f(x_1,x_2)=3x_1^2+x_1x_2$。在 $(1,2)$ 处 $\\partial f/\\partial x_1$ 等于多少？",
+       "answer": [
+        "8"
+       ],
+       "explain": "$\\partial f/\\partial x_1=6x_1+x_2=6+2=8$。求偏导时把 $x_2$ 当常数。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "链式法则",
+       "prompt": "$y=u^3$，$u=2x+1$。$dy/dx$ 是什么？",
+       "options": [
+        "$3(2x+1)^2$",
+        "$6(2x+1)^2$",
+        "$6x^2+1$",
+        "$2(2x+1)^3$"
+       ],
+       "answer": 1,
+       "explain": "外层导数 $3u^2$ 乘内层导数 2。漏乘内层导数会得到 $3(2x+1)^2$。"
+      }
+     ]
+    },
+    {
+     "id": "autograd",
+     "kind": "lecture",
+     "title": "自动微分",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "autograd",
+       "title": "自动微分"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "梯度累积",
+       "prompt": "连续两次对同一个参数做反向传播而不清零，`x.grad` 里是什么？",
+       "options": [
+        "只有第二次的梯度",
+        "两次梯度之和",
+        "两次梯度的平均值",
+        "只有第一次的梯度"
+       ],
+       "answer": 1,
+       "explain": "PyTorch 默认累积梯度，所以训练循环里要调用 `zero_()` 或 `zero_grad()`。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "手算梯度",
+       "prompt": "`y = 2 * torch.dot(x, x)`，`x = [0., 1., 2.]`。反向传播后 `x.grad` 的最后一个元素是多少？",
+       "answer": [
+        "8",
+        "8.0"
+       ],
+       "explain": "$y=2\\mathbf{x}^\\top\\mathbf{x}$，梯度是 $4\\mathbf{x}$，最后一个元素是 $4\\times 2=8$。"
+      }
+     ]
+    },
+    {
+     "id": "probability",
+     "kind": "lecture",
+     "title": "概率",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "probability",
+       "title": "概率"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "条件概率",
+       "prompt": "某病患病率是 1%。检测对患者必为阳性，对健康人有 9% 的概率误报阳性。检测阳性者确实患病的概率约为百分之几？（四舍五入到整数）",
+       "answer": [
+        "10",
+        "10%"
+       ],
+       "explain": "$0.01/(0.01+0.99\\times0.09)=0.01/0.0991\\approx10\\%$。不能只看「对患者必为阳性」。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "期望",
+       "prompt": "随机变量 $X$ 以 0.5 的概率取 0，以 0.5 的概率取 4。$\\mathrm{Var}[X]$ 是多少？",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "$E[X]=2$，$E[X^2]=8$，方差 $8-4=4$。"
+      }
+     ]
+    },
+    {
+     "id": "lookup-api",
+     "kind": "reading",
+     "title": "查阅文档",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "lookup-api",
+       "title": "查阅文档"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "查看用法",
+       "prompt": "想看 `torch.ones` 这个函数的参数和说明，应调用什么？",
+       "options": [
+        "`dir(torch.ones)`",
+        "`help(torch.ones)`",
+        "`len(torch.ones)`",
+        "`type(torch.ones)`"
+       ],
+       "answer": 1,
+       "explain": "`help` 打印文档；`dir` 列出对象里有哪些名字。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linear-networks",
+   "title": "第 3 章：线性神经网络",
+   "items": [
+    {
+     "id": "linear-regression",
+     "kind": "lecture",
+     "title": "线性回归",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "linear-regression",
+       "title": "线性回归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "平方损失",
+       "prompt": "预测值 $\\hat y=5$，真实值 $y=2$。按本书定义的平方损失，损失是多少？",
+       "answer": [
+        "4.5",
+        "9/2"
+       ],
+       "explain": "$\\frac12(5-2)^2=4.5$。本书的定义带 $\\frac12$，忘掉它会得到 9。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "噪声假设",
+       "prompt": "假设观测噪声服从高斯分布时，最大似然估计等价于什么？",
+       "options": [
+        "最大化分类准确率",
+        "最小化参数的个数",
+        "最小化均方误差",
+        "最小化绝对值误差"
+       ],
+       "answer": 2,
+       "explain": "高斯噪声的负对数似然除去常数后就是平方误差之和。绝对值误差对应拉普拉斯噪声。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "一步梯度下降",
+       "prompt": "模型 $\\hat y = wx+b$，一个批量上的损失是各样本 $\\frac12(\\hat y-y)^2$ 的平均值。给定当前 `w`、`b`、学习率和一批样本，做**一步**梯度下降。\n\n第一行是 `w b lr`；第二行是样本数 `n`；接下来 `n` 行每行 `x y`。输出更新后的 `w` 和 `b`，保留 4 位小数。\n\n样例输入：\n\n```text\n0 0 0.1\n2\n1 2\n2 4\n```\n\n输出：`0.5000 0.3000`",
+       "starter": "w, b, lr = map(float, input().split())\nn = int(input())\ndata = [tuple(map(float, input().split())) for _ in range(n)]\n# 更新 w 和 b\nprint(f\"{w:.4f} {b:.4f}\")\n",
+       "hint": "对 w 的梯度是 (预测-真实)*x 的平均，对 b 是 (预测-真实) 的平均；两个梯度都用更新前的参数算。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0 0 0.1\n2\n1 2\n2 4\n",
+         "stdout": "0.5000 0.3000\n"
+        },
+        {
+         "name": "已经最优",
+         "stdin": "2 1 0.5\n1\n3 7\n",
+         "stdout": "2.0000 1.0000\n"
+        },
+        {
+         "name": "单样本",
+         "stdin": "1 0 0.1\n1\n2 0\n",
+         "stdout": "0.6000 -0.2000\n"
+        }
+       ],
+       "explain": "两个梯度都要按批量求平均，并且用更新前的 w、b 计算；先改 w 再用新 w 算 b 的梯度会得到不同结果。"
+      }
+     ]
+    },
+    {
+     "id": "linear-regression-scratch",
+     "kind": "lecture",
+     "title": "线性回归的从零开始实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "linear-regression-scratch",
+       "title": "线性回归的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "迭代次数",
+       "prompt": "数据集有 1000 个样本，批量大小 10，训练 3 个迭代周期。参数一共更新多少次？",
+       "answer": [
+        "300"
+       ],
+       "explain": "每个周期 $1000/10=100$ 个小批量，每个批量更新一次。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么清零",
+       "prompt": "`sgd` 函数里更新参数后调用 `param.grad.zero_()`，目的是什么？",
+       "options": [
+        "避免下一批的梯度累加在旧梯度上",
+        "让学习率在下一步自动变小",
+        "释放参数张量占用的全部显存",
+        "把刚刚更新好的参数全部重新置为零"
+       ],
+       "answer": 0,
+       "explain": "清的是梯度缓冲区，不是参数。"
+      }
+     ]
+    },
+    {
+     "id": "linear-regression-concise",
+     "kind": "lecture",
+     "title": "线性回归的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "linear-regression-concise",
+       "title": "线性回归的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "全连接层",
+       "prompt": "`nn.Linear(2, 1)` 有多少个可学习的标量参数？",
+       "options": [
+        "3 个",
+        "2 个",
+        "1 个",
+        "4 个"
+       ],
+       "answer": 0,
+       "explain": "2 个权重加 1 个偏置。容易漏掉偏置。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "训练循环顺序",
+       "prompt": "用优化器训练时，每个小批量内的正确顺序是哪一个？",
+       "options": [
+        "清梯度、更新、算损失、反向传播",
+        "反向传播、算损失、清梯度、更新",
+        "算损失、更新、反向传播、清梯度",
+        "清梯度、算损失、反向传播、更新"
+       ],
+       "answer": 3,
+       "explain": "先有损失才能反向传播，有了梯度才能 `step()`；清零要在下一次反向传播之前。"
+      }
+     ]
+    },
+    {
+     "id": "softmax-regression",
+     "kind": "lecture",
+     "title": "softmax 回归",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "softmax-regression",
+       "title": "softmax 回归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "softmax 的性质",
+       "prompt": "给所有未规范化分数（logits）同时加上常数 5，softmax 输出会怎样？",
+       "options": [
+        "最大值更接近 1",
+        "所有值趋于相等",
+        "完全不变",
+        "每个值加 5"
+       ],
+       "answer": 2,
+       "explain": "分子分母同乘 $e^5$，约掉了。放大倍数（而不是平移）才会让分布更尖。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "交叉熵",
+       "prompt": "模型对三个类别输出概率 $[0.25, 0.5, 0.25]$，真实类别是第二类。以 2 为底计算交叉熵，结果是多少？",
+       "answer": [
+        "1"
+       ],
+       "explain": "只看真实类别的概率：$-\\log_2 0.5=1$。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "实现 softmax",
+       "prompt": "读入一行实数作为 logits，输出 softmax 结果，保留 4 位小数，空格分隔。要求数值很大时（例如 1000）也不能溢出。\n\n样例输入：`0 0`，输出：`0.5000 0.5000`",
+       "starter": "import math\n\no = list(map(float, input().split()))\n# 计算 softmax\n",
+       "hint": "先让每个数减去最大值再取指数，结果不变。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0 0\n",
+         "stdout": "0.5000 0.5000\n"
+        },
+        {
+         "name": "很大的数",
+         "stdin": "1000 1000 1000 1000\n",
+         "stdout": "0.2500 0.2500 0.2500 0.2500\n"
+        },
+        {
+         "name": "一般情形",
+         "stdin": "1 2 3\n",
+         "stdout": "0.0900 0.2447 0.6652\n"
+        }
+       ],
+       "explain": "减去最大值后指数项都不超过 1，不会上溢，而分子分母同乘一个常数不改变结果。"
+      }
+     ]
+    },
+    {
+     "id": "image-classification-dataset",
+     "kind": "lecture",
+     "title": "图像分类数据集",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "image-classification-dataset",
+       "title": "图像分类数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "展平后的长度",
+       "prompt": "Fashion-MNIST 的一张图片是 $28\\times28$ 的单通道图像。展平成向量后长度是多少？",
+       "answer": [
+        "784"
+       ],
+       "explain": "$28\\times 28=784$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "打乱顺序",
+       "prompt": "数据迭代器里，训练集通常打乱而测试集不打乱，原因是什么？",
+       "options": [
+        "避免模型受样本排列顺序影响，测试则与顺序无关",
+        "测试集打乱后，里面的标签会与图片对不上",
+        "打乱之后可以凭空增加训练集里的样本总数",
+        "不打乱的话，训练时无法使用小批量"
+       ],
+       "answer": 0,
+       "explain": "打乱让每个小批量更有代表性；评估指标对顺序不敏感。"
+      }
+     ]
+    },
+    {
+     "id": "softmax-regression-scratch",
+     "kind": "lecture",
+     "title": "softmax 回归的从零开始实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "softmax-regression-scratch",
+       "title": "softmax 回归的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "参数个数",
+       "prompt": "输入是 784 维向量，输出 10 类的 softmax 回归，权重和偏置一共多少个参数？",
+       "answer": [
+        "7850"
+       ],
+       "explain": "权重 $784\\times10=7840$，偏置 10 个。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "分类精度",
+       "prompt": "`y_hat` 两行为 `[0.1, 0.3, 0.6]` 和 `[0.3, 0.2, 0.5]`，标签是 `[2, 0]`。精度是多少？",
+       "options": [
+        "1",
+        "0.6",
+        "0.5",
+        "0"
+       ],
+       "answer": 2,
+       "explain": "两行的预测类别都是 2，只有第一行对。精度按类别是否命中算，不是按概率值算。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "交叉熵与精度",
+       "prompt": "读入样本数 `n`，接下来 `n` 行，每行是若干个类别概率，最后一个整数是真实类别下标（从 0 起）。输出两行：平均交叉熵（自然对数，4 位小数）和分类精度（2 位小数）。预测类别取概率最大者。\n\n样例输入：\n\n```text\n2\n0.1 0.3 0.6 0\n0.3 0.2 0.5 2\n```\n\n输出：\n\n```text\n1.4979\n0.50\n```",
+       "starter": "import math\n\nn = int(input())\nfor _ in range(n):\n    parts = input().split()\n    p = list(map(float, parts[:-1]))\n    y = int(parts[-1])\n    # 累加损失和正确个数\n",
+       "hint": "单个样本的损失是 -log(p[y])。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2\n0.1 0.3 0.6 0\n0.3 0.2 0.5 2\n",
+         "stdout": "1.4979\n0.50\n"
+        },
+        {
+         "name": "全对",
+         "stdin": "1\n0.5 0.5 0.0 0\n",
+         "stdout": "0.6931\n1.00\n"
+        },
+        {
+         "name": "两类",
+         "stdin": "3\n0.9 0.1 0\n0.2 0.8 1\n0.6 0.4 1\n",
+         "stdout": "0.4149\n0.67\n"
+        }
+       ],
+       "explain": "损失只取真实类别的概率；精度比较的是概率最大的下标与标签。两者都要除以样本数。"
+      }
+     ]
+    },
+    {
+     "id": "softmax-regression-concise",
+     "kind": "lecture",
+     "title": "softmax 回归的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "softmax-regression-concise",
+       "title": "softmax 回归的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "损失函数的输入",
+       "prompt": "使用 `nn.CrossEntropyLoss` 时，网络最后应输出什么？",
+       "options": [
+        "只含类别下标的整数",
+        "先做 softmax 再对概率取对数的结果",
+        "softmax 之后的类别概率",
+        "未经 softmax 的原始分数"
+       ],
+       "answer": 3,
+       "explain": "该损失内部会做数值稳定的 log-softmax，再做一次 softmax 是重复。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "数值问题",
+       "prompt": "直接计算 $\\exp(o_j)/\\sum_k\\exp(o_k)$，当某个 $o_k$ 很大时会出什么问题？",
+       "options": [
+        "指数上溢，结果变成 `inf` 或 `nan`",
+        "结果恒为 0.5，与输入无关",
+        "计算时间随数值大小急剧增加",
+        "梯度自动变为 0，但输出正确"
+       ],
+       "answer": 0,
+       "explain": "常见处理是先减去最大值，或把 softmax 和取对数合在一起算。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mlp",
+   "title": "第 4 章：多层感知机",
+   "items": [
+    {
+     "id": "mlp",
+     "kind": "lecture",
+     "title": "多层感知机",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "mlp",
+       "title": "多层感知机"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么需要激活函数",
+       "prompt": "如果多层感知机的隐藏层后面不加非线性激活函数，会怎样？",
+       "options": [
+        "输出只能取 0 和 1 两个值",
+        "网络的参数个数会自动减少到零",
+        "网络无法进行反向传播，训练一开始就会报错停止",
+        "整个网络等价于一个单层线性（仿射）模型"
+       ],
+       "answer": 3,
+       "explain": "仿射变换的复合仍是仿射变换，多叠几层不增加表达能力。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "ReLU",
+       "prompt": "$\\mathrm{ReLU}$ 作用在向量 $(-2, 0, 3)$ 上，三个输出之和是多少？",
+       "answer": [
+        "3"
+       ],
+       "explain": "输出是 $(0,0,3)$。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "单隐藏层前向",
+       "prompt": "输入是 2 维向量 `x`，隐藏层有 `h` 个单元，激活函数是 ReLU，输出是一个数：$o=\\sum_j v_j\\,\\mathrm{ReLU}(w_{j1}x_1+w_{j2}x_2+b_j)+c$。\n\n第一行 `x1 x2`；第二行 `h`；接下来 `h` 行每行 `w1 w2 b v`；最后一行 `c`。全部是整数，输出一个整数。\n\n样例输入：\n\n```text\n1 1\n2\n1 1 0 1\n1 1 -1 -2\n0\n```\n\n输出：`0`",
+       "starter": "x1, x2 = map(int, input().split())\nh = int(input())\nunits = [list(map(int, input().split())) for _ in range(h)]\nc = int(input())\n# 计算输出 o\n",
+       "hint": "ReLU(z) 就是 max(z, 0)。样例实现的是异或。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 1\n2\n1 1 0 1\n1 1 -1 -2\n0\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "异或 (1,0)",
+         "stdin": "1 0\n2\n1 1 0 1\n1 1 -1 -2\n0\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "负值被截断",
+         "stdin": "-3 0\n1\n1 0 0 5\n7\n",
+         "stdout": "7\n"
+        }
+       ],
+       "explain": "ReLU 作用在每个隐藏单元的加权和上，之后才乘输出权重。漏掉 ReLU 时整个网络退化成线性函数。"
+      }
+     ]
+    },
+    {
+     "id": "mlp-scratch",
+     "kind": "lecture",
+     "title": "多层感知机的从零开始实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "mlp-scratch",
+       "title": "多层感知机的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "参数个数",
+       "prompt": "输入 784 维、一个 256 单元的隐藏层、输出 10 类。所有权重和偏置共多少个？",
+       "answer": [
+        "203530"
+       ],
+       "explain": "$784\\times256+256+256\\times10+10=203530$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "初始化",
+       "prompt": "把隐藏层所有权重初始化为同一个常数，主要问题是什么？",
+       "options": [
+        "前向传播的结果会全部为负数",
+        "显存占用会随单元数平方增长",
+        "损失函数会变得完全不可导",
+        "各隐藏单元始终做相同计算，无法分化"
+       ],
+       "answer": 3,
+       "explain": "对称性没有被打破：同一层的单元收到相同梯度。"
+      }
+     ]
+    },
+    {
+     "id": "mlp-concise",
+     "kind": "lecture",
+     "title": "多层感知机的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "mlp-concise",
+       "title": "多层感知机的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "与 softmax 回归相比",
+       "prompt": "用高级接口写多层感知机，和写 softmax 回归相比，主要改了哪里？",
+       "options": [
+        "损失函数要改成平方损失",
+        "优化器不能再用随机梯度下降",
+        "网络里增加了带激活函数的隐藏层",
+        "必须为每一层自己手写反向传播函数"
+       ],
+       "answer": 2,
+       "explain": "训练代码基本原样复用，只是模型定义多了层。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "层的形状",
+       "prompt": "`nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 3))` 输入形状 `(5, 4)`，输出有多少个元素？",
+       "answer": [
+        "15"
+       ],
+       "explain": "输出形状 `(5, 3)`：5 是批量大小。"
+      }
+     ]
+    },
+    {
+     "id": "underfit-overfit",
+     "kind": "lecture",
+     "title": "模型选择、欠拟合和过拟合",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "underfit-overfit",
+       "title": "模型选择、欠拟合和过拟合"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "诊断",
+       "prompt": "训练误差很低，验证误差明显高很多。最可能是什么情况？",
+       "options": [
+        "数据已被充分利用，无需处理",
+        "学习率为零",
+        "欠拟合",
+        "过拟合"
+       ],
+       "answer": 3,
+       "explain": "泛化差距大是过拟合的信号；欠拟合时训练误差本身就高。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "K 折交叉验证",
+       "prompt": "对 1000 个样本做 5 折交叉验证，每一次训练用多少个样本？",
+       "answer": [
+        "800"
+       ],
+       "explain": "留 1 折 200 个做验证，其余 800 个训练。"
+      }
+     ]
+    },
+    {
+     "id": "weight-decay",
+     "kind": "lecture",
+     "title": "权重衰减",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "weight-decay",
+       "title": "权重衰减"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "权重衰减的作用",
+       "prompt": "在损失里加上 $\\frac{\\lambda}{2}\\|\\mathbf w\\|^2$ 并增大 $\\lambda$，通常会怎样？",
+       "options": [
+        "权重的范数随之变大，模型拟合能力更强",
+        "权重的范数变小，模型受到更强约束",
+        "训练误差一定降到零",
+        "模型的层数随之减少"
+       ],
+       "answer": 1,
+       "explain": "惩罚项推着权重往小处走；过大的 $\\lambda$ 会导致欠拟合。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "更新公式",
+       "prompt": "只考虑惩罚项（数据梯度为 0），$w=10$，学习率 $\\eta=0.1$，$\\lambda=2$。按 $w\\leftarrow(1-\\eta\\lambda)w$ 更新一步后 $w$ 是多少？",
+       "answer": [
+        "8",
+        "8.0"
+       ],
+       "explain": "$(1-0.2)\\times 10=8$。"
+      }
+     ]
+    },
+    {
+     "id": "dropout",
+     "kind": "lecture",
+     "title": "暂退法（Dropout）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "dropout",
+       "title": "暂退法（Dropout）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "保持期望",
+       "prompt": "暂退概率 $p=0.5$，某个活性值 $h=3$ 在训练时被保留下来。按本书的做法，它变成多少？",
+       "answer": [
+        "6",
+        "6.0"
+       ],
+       "explain": "保留时除以 $1-p$，使期望仍为 $h$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "测试阶段",
+       "prompt": "标准暂退法在预测（测试）时怎么做？",
+       "options": [
+        "不丢弃任何单元",
+        "按同样的概率继续丢弃",
+        "丢弃一半权重后固定下来",
+        "只丢弃输出层的单元"
+       ],
+       "answer": 0,
+       "explain": "暂退只在训练时使用；因为训练时已经放大过，测试时无需再缩放。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "倒置暂退法",
+       "prompt": "给定暂退概率 `p`、一层活性值 `h` 和一组 $[0,1)$ 上的随机数 `r`。规则：`r[i] > p` 时保留并除以 `1-p`，否则置 0。`p = 1` 时全部置 0。\n\n三行依次是 `p`、`h`、`r`。输出结果，保留 2 位小数。\n\n样例输入：\n\n```text\n0.5\n1 2 3\n0.9 0.1 0.6\n```\n\n输出：`2.00 0.00 6.00`",
+       "starter": "p = float(input())\nh = list(map(float, input().split()))\nr = list(map(float, input().split()))\n# 输出处理后的活性值\n",
+       "hint": "先单独处理 p == 1，避免除以零。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0.5\n1 2 3\n0.9 0.1 0.6\n",
+         "stdout": "2.00 0.00 6.00\n"
+        },
+        {
+         "name": "不暂退",
+         "stdin": "0\n4 5\n0.5 0.01\n",
+         "stdout": "4.00 5.00\n"
+        },
+        {
+         "name": "全部暂退",
+         "stdin": "1\n4 5\n0.5 0.9\n",
+         "stdout": "0.00 0.00\n"
+        }
+       ],
+       "explain": "保留的值要除以 1-p 使期望不变；p 等于 1 时需单独处理，否则除以零。"
+      }
+     ]
+    },
+    {
+     "id": "backprop",
+     "kind": "lecture",
+     "title": "前向传播、反向传播和计算图",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "backprop",
+       "title": "前向传播、反向传播和计算图"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "计算顺序",
+       "prompt": "反向传播按什么顺序计算梯度？",
+       "options": [
+        "从输出层向输入层",
+        "从输入层向输出层",
+        "按参数数量从多到少",
+        "各层随机顺序同时进行"
+       ],
+       "answer": 0,
+       "explain": "链式法则从损失开始逐层向回传，前向传播的顺序相反。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "手算",
+       "prompt": "$z=wx$，$L=(z-y)^2$，取 $w=2$、$x=3$、$y=4$。$\\partial L/\\partial w$ 等于多少？",
+       "answer": [
+        "12"
+       ],
+       "explain": "$\\partial L/\\partial z=2(6-4)=4$，再乘 $x=3$ 得 12。"
+      }
+     ]
+    },
+    {
+     "id": "numerical-stability-and-init",
+     "kind": "lecture",
+     "title": "数值稳定性和模型初始化",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "numerical-stability-and-init",
+       "title": "数值稳定性和模型初始化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "梯度消失",
+       "prompt": "很深的网络使用 sigmoid 激活时容易梯度消失，原因是什么？",
+       "options": [
+        "sigmoid 让参数个数急剧减少",
+        "sigmoid 函数在大部分点不可导",
+        "sigmoid 的输出总是大于 1",
+        "sigmoid 导数最大只有 0.25，连乘后很小"
+       ],
+       "answer": 3,
+       "explain": "反向传播要把各层导数相乘；ReLU 在正半轴导数为 1，能缓解。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "Xavier 初始化",
+       "prompt": "某层输入单元 $n_\\text{in}=30$，输出单元 $n_\\text{out}=70$。Xavier 高斯初始化的方差 $2/(n_\\text{in}+n_\\text{out})$ 是多少？",
+       "answer": [
+        "0.02",
+        "1/50"
+       ],
+       "explain": "$2/100=0.02$。注意问的是方差，不是标准差。"
+      }
+     ]
+    },
+    {
+     "id": "environment",
+     "kind": "lecture",
+     "title": "环境和分布偏移",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "environment",
+       "title": "环境和分布偏移"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "分布偏移类型",
+       "prompt": "输入的分布变了（例如训练用真实照片、测试用卡通图），但给定输入的标签规则不变。这叫什么？",
+       "options": [
+        "标签偏移",
+        "协变量偏移",
+        "过拟合",
+        "概念偏移"
+       ],
+       "answer": 1,
+       "explain": "变的是 $p(\\mathbf x)$。标签偏移是 $p(y)$ 变，概念偏移是 $p(y\\mid\\mathbf x)$ 的含义变了。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "经验风险",
+       "prompt": "经验风险指的是什么？",
+       "options": [
+        "模型上线后造成的业务损失",
+        "测试集上最大的单样本损失",
+        "训练数据上的平均损失",
+        "整个真实分布上的期望损失"
+       ],
+       "answer": 2,
+       "explain": "真实风险是总体期望，一般算不出，用训练数据的平均来近似。"
+      }
+     ]
+    },
+    {
+     "id": "kaggle-house-price",
+     "kind": "lecture",
+     "title": "实战 Kaggle 比赛：预测房价",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "kaggle-house-price",
+       "title": "实战 Kaggle 比赛：预测房价"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "标准化",
+       "prompt": "某数值特征取值为 2、4、6，均值 4。做零均值标准化时，取值 4 变成多少？",
+       "answer": [
+        "0",
+        "0.0"
+       ],
+       "explain": "减去均值得 0，再除以标准差仍是 0。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "对数误差",
+       "prompt": "房价预测用对数价格的均方根误差来评价，主要好处是什么？",
+       "options": [
+        "让模型不再需要任何训练数据",
+        "关注相对误差，贵房和便宜房权重更均衡",
+        "使训练过程不需要梯度",
+        "保证预测价格一定是整数"
+       ],
+       "answer": 1,
+       "explain": "差 10 万元对 100 万和 1000 万的房子意义不同；取对数后比较的是比例。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computation",
+   "title": "第 5 章：深度学习计算",
+   "items": [
+    {
+     "id": "model-construction",
+     "kind": "lecture",
+     "title": "层和块",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "model-construction",
+       "title": "层和块"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "自定义块",
+       "prompt": "继承 `nn.Module` 写自己的块时，一般要实现哪两个方法？",
+       "options": [
+        "`train` 和 `eval`",
+        "`forward` 和 `step`",
+        "`__init__` 和 `backward`",
+        "`__init__` 和 `forward`"
+       ],
+       "answer": 3,
+       "explain": "反向传播由自动微分完成，不用自己写。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "层的登记",
+       "prompt": "把子层存放在普通 Python 列表里赋给属性，会有什么后果？",
+       "options": [
+        "其参数不会被模型登记，优化器看不到",
+        "程序在定义时立即报语法错误",
+        "这些层会自动共享同一套参数",
+        "前向传播会重复执行两次"
+       ],
+       "answer": 0,
+       "explain": "应使用 `nn.Sequential`、`nn.ModuleList` 或 `add_module`。"
+      }
+     ]
+    },
+    {
+     "id": "parameters",
+     "kind": "lecture",
+     "title": "参数管理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "parameters",
+       "title": "参数管理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "参数绑定",
+       "prompt": "同一个 `nn.Linear` 对象在 `Sequential` 里出现两次，它的参数如何？",
+       "options": [
+        "第二处的参数被冻结不更新",
+        "运行时会因重名而报错",
+        "两处是同一份参数，梯度会累加",
+        "两份互相独立的参数，只是初值相同"
+       ],
+       "answer": 2,
+       "explain": "绑定的是同一个对象，反向传播时两处的梯度加在一起。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "参数个数",
+       "prompt": "`nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 1))` 一共有多少个标量参数？",
+       "answer": [
+        "49"
+       ],
+       "explain": "$(4\\times8+8)+(8\\times1+1)=49$。"
+      }
+     ]
+    },
+    {
+     "id": "deferred-init",
+     "kind": "lecture",
+     "title": "延后初始化",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "deferred-init",
+       "title": "延后初始化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "延后初始化",
+       "prompt": "`nn.LazyLinear` 或延后初始化的作用是什么？",
+       "options": [
+        "首次见到输入时才推断输入维度",
+        "把整个训练过程推迟到显卡空闲时再进行",
+        "让参数永远不需要初始化",
+        "自动决定网络应该有几层"
+       ],
+       "answer": 0,
+       "explain": "不必手算每层的输入大小，数据第一次通过时确定形状。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "何时确定形状",
+       "prompt": "使用延后初始化的网络，什么时候权重形状才确定？",
+       "options": [
+        "保存模型参数到文件时",
+        "第一次调用优化器时",
+        "定义网络对象的那一刻",
+        "第一次用数据做前向传播时"
+       ],
+       "answer": 3,
+       "explain": "在那之前输入维度未知。"
+      }
+     ]
+    },
+    {
+     "id": "custom-layer",
+     "kind": "lecture",
+     "title": "自定义层",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "custom-layer",
+       "title": "自定义层"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "带参数的层",
+       "prompt": "自定义层中想让一个张量作为可学习参数，应怎样声明？",
+       "options": [
+        "直接把一个普通的浮点张量赋给某个属性",
+        "用 `nn.Parameter` 包装后赋给属性",
+        "用全局变量保存这个张量",
+        "在 `forward` 里每次都重新新建一个随机张量"
+       ],
+       "answer": 1,
+       "explain": "只有 `nn.Parameter` 会被登记进 `parameters()`。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "减均值层",
+       "prompt": "一个「减去均值」的层输入 `[1., 2., 6.]`，输出的第三个元素是多少？",
+       "answer": [
+        "3",
+        "3.0"
+       ],
+       "explain": "均值是 3，$6-3=3$。"
+      }
+     ]
+    },
+    {
+     "id": "read-write",
+     "kind": "lecture",
+     "title": "读写文件",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "read-write",
+       "title": "读写文件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "保存内容",
+       "prompt": "`torch.save(net.state_dict(), 'p.params')` 保存了什么？",
+       "options": [
+        "模型的参数，不含网络结构代码",
+        "完整的网络结构和训练数据",
+        "优化器的全部训练日志",
+        "Python 源代码文件本身"
+       ],
+       "answer": 0,
+       "explain": "加载时要先用代码建出同样结构的网络，再 `load_state_dict`。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "切换模式",
+       "prompt": "加载参数后只做预测，为什么常调用 `net.eval()`？",
+       "options": [
+        "把网络层数减少一半",
+        "禁止程序使用显卡",
+        "把参数从磁盘重新读一遍",
+        "让暂退和批量规范化按预测方式工作"
+       ],
+       "answer": 3,
+       "explain": "`eval()` 切换层的行为；它本身不关闭梯度记录。"
+      }
+     ]
+    },
+    {
+     "id": "use-gpu",
+     "kind": "lecture",
+     "title": "GPU",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "use-gpu",
+       "title": "GPU"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "设备要求",
+       "prompt": "一个张量在 CPU、另一个在 GPU，直接相加会怎样？",
+       "options": [
+        "报错，需先移到同一设备",
+        "自动在 CPU 上计算",
+        "自动在 GPU 上计算",
+        "结果被静默置为零"
+       ],
+       "answer": 0,
+       "explain": "框架要求参与运算的数据在同一设备，避免隐式的昂贵传输。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "性能陷阱",
+       "prompt": "训练时每个小批量都把 GPU 上的损失打印成 Python 数值，会有什么影响？",
+       "options": [
+        "梯度计算结果会出错",
+        "显存立刻被全部清空",
+        "模型在测试集上的精度会明显下降",
+        "频繁同步和传输，拖慢训练"
+       ],
+       "answer": 3,
+       "explain": "取数值要等待 GPU 算完并拷回主存；应在 GPU 上累积，隔一段时间再取。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnn",
+   "title": "第 6 章：卷积神经网络",
+   "items": [
+    {
+     "id": "why-conv",
+     "kind": "lecture",
+     "title": "从全连接层到卷积",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "why-conv",
+       "title": "从全连接层到卷积"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "两条原则",
+       "prompt": "从全连接层推出卷积层，依靠的两条假设是什么？",
+       "options": [
+        "稀疏性和可解释性",
+        "平移不变性和局部性",
+        "时间因果和马尔可夫性",
+        "线性可分和独立同分布"
+       ],
+       "answer": 1,
+       "explain": "同一个检测器在各位置共享（平移不变），只看邻近像素（局部）。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "参数量",
+       "prompt": "一张 100 万像素的图接一个 1000 单元的全连接层，仅权重就有 $10$ 的几次方个？（填指数）",
+       "answer": [
+        "9"
+       ],
+       "explain": "$10^6\\times10^3=10^9$。"
+      }
+     ]
+    },
+    {
+     "id": "conv-layer",
+     "kind": "lecture",
+     "title": "图像卷积",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "conv-layer",
+       "title": "图像卷积"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "手算互相关",
+       "prompt": "输入为 `[[0,1,2],[3,4,5],[6,7,8]]`，核为 `[[0,1],[2,3]]`。输出左上角元素是多少？",
+       "answer": [
+        "19"
+       ],
+       "explain": "$0\\times0+1\\times1+3\\times2+4\\times3=19$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "边缘检测",
+       "prompt": "用核 `[[1, -1]]` 做互相关，哪种区域的输出为 0？",
+       "options": [
+        "像素值全部大于 1 的任何区域",
+        "水平方向由暗变亮的边界",
+        "水平方向由亮变暗的边界",
+        "水平方向相邻像素相同的区域"
+       ],
+       "answer": 3,
+       "explain": "输出是左像素减右像素，相同则为 0；边界处非零。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "二维互相关",
+       "prompt": "实现二维互相关运算（不填充，步幅 1）。\n\n第一行 `h w kh kw`；接下来 `h` 行输入矩阵，再接 `kh` 行卷积核。全部是整数。按行输出结果矩阵。\n\n样例输入：\n\n```text\n3 3 2 2\n0 1 2\n3 4 5\n6 7 8\n0 1\n2 3\n```\n\n输出：\n\n```text\n19 25\n37 43\n```",
+       "starter": "h, w, kh, kw = map(int, input().split())\nX = [list(map(int, input().split())) for _ in range(h)]\nK = [list(map(int, input().split())) for _ in range(kh)]\n# 计算并按行输出\n",
+       "hint": "输出大小是 (h-kh+1) × (w-kw+1)，注意不要翻转卷积核。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 3 2 2\n0 1 2\n3 4 5\n6 7 8\n0 1\n2 3\n",
+         "stdout": "19 25\n37 43\n"
+        },
+        {
+         "name": "核与输入同大",
+         "stdin": "2 2 2 2\n1 2\n3 4\n1 0\n0 1\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "边缘检测",
+         "stdin": "1 4 1 2\n1 1 0 0\n1 -1\n",
+         "stdout": "0 1 0\n"
+        }
+       ],
+       "explain": "深度学习里的卷积层实际做互相关，核不翻转；每个输出是窗口与核按元素相乘后求和。"
+      }
+     ]
+    },
+    {
+     "id": "padding-and-strides",
+     "kind": "lecture",
+     "title": "填充和步幅",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "padding-and-strides",
+       "title": "填充和步幅"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "输出尺寸",
+       "prompt": "输入 $8\\times8$，核 $3\\times3$，上下左右各填充 1，步幅 2。输出的高是多少？",
+       "answer": [
+        "4"
+       ],
+       "explain": "$\\lfloor(8-3+2+2)/2\\rfloor=4$。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "保持尺寸",
+       "prompt": "步幅为 1、核大小 $5\\times5$，要让输出与输入同高同宽，每一侧应填充几行？",
+       "answer": [
+        "2"
+       ],
+       "explain": "总填充 $k-1=4$，每侧 2。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "计算输出形状",
+       "prompt": "给定输入高宽、核高宽、每侧填充、步幅，输出卷积结果的高和宽。\n\n一行八个整数：`nh nw kh kw ph pw sh sw`，其中 `ph`、`pw` 是**每一侧**的填充数。\n\n样例输入：`8 8 3 3 1 1 2 2`，输出：`4 4`",
+       "starter": "nh, nw, kh, kw, ph, pw, sh, sw = map(int, input().split())\n# 输出高和宽\n",
+       "hint": "每个方向是 (n - k + 2p) // s + 1。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "8 8 3 3 1 1 2 2\n",
+         "stdout": "4 4\n"
+        },
+        {
+         "name": "高宽不同",
+         "stdin": "8 8 5 3 2 1 1 1\n",
+         "stdout": "8 8\n"
+        },
+        {
+         "name": "大步幅",
+         "stdin": "8 8 3 5 0 1 3 4\n",
+         "stdout": "2 2\n"
+        }
+       ],
+       "explain": "高和宽分别套用同一公式，除法向下取整。注意这里的填充是每一侧的数量，总填充是它的两倍。"
+      }
+     ]
+    },
+    {
+     "id": "channels",
+     "kind": "lecture",
+     "title": "多输入多输出通道",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "channels",
+       "title": "多输入多输出通道"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "卷积层参数",
+       "prompt": "输入 3 通道，输出 8 通道，核 $3\\times3$，带偏置。参数一共多少个？",
+       "answer": [
+        "224"
+       ],
+       "explain": "$8\\times3\\times3\\times3+8=224$。每个输出通道有自己的一组 3 通道核。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "1×1 卷积",
+       "prompt": "$1\\times1$ 卷积层的主要用途是什么？",
+       "options": [
+        "扩大每个输出元素在高和宽两个方向上的感受野",
+        "逐像素地在通道间做线性组合、调整通道数",
+        "在相邻像素之间取最大值",
+        "把特征图的高和宽各缩小一半"
+       ],
+       "answer": 1,
+       "explain": "它不看邻近像素，相当于对每个像素位置做一次全连接。"
+      }
+     ]
+    },
+    {
+     "id": "pooling",
+     "kind": "lecture",
+     "title": "汇聚层",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "pooling",
+       "title": "汇聚层"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "最大汇聚",
+       "prompt": "对 `[[0,1,2],[3,4,5],[6,7,8]]` 做 $2\\times2$、步幅 1 的最大汇聚，输出四个数之和是多少？",
+       "answer": [
+        "24"
+       ],
+       "explain": "输出是 `[[4,5],[7,8]]`。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "通道数",
+       "prompt": "对 64 通道的特征图做汇聚，输出有几个通道？",
+       "options": [
+        "1 个",
+        "64 个",
+        "128 个",
+        "32 个"
+       ],
+       "answer": 1,
+       "explain": "汇聚在每个通道上单独进行，不像卷积那样跨通道求和。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "二维最大汇聚",
+       "prompt": "窗口 $p\\times p$，步幅等于 `p`，不填充（边缘放不下的部分丢弃）。\n\n第一行 `h w p`，接下来 `h` 行整数矩阵。按行输出结果。\n\n样例输入：\n\n```text\n2 4 2\n1 3 2 0\n4 2 9 1\n```\n\n输出：`4 9`",
+       "starter": "h, w, p = map(int, input().split())\nX = [list(map(int, input().split())) for _ in range(h)]\n# 按行输出\n",
+       "hint": "窗口左上角的行号、列号都以 p 为步长。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2 4 2\n1 3 2 0\n4 2 9 1\n",
+         "stdout": "4 9\n"
+        },
+        {
+         "name": "边缘丢弃",
+         "stdin": "3 3 2\n1 2 3\n4 5 6\n7 8 9\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "全是负数",
+         "stdin": "2 2 2\n-5 -3\n-4 -9\n",
+         "stdout": "-3\n"
+        }
+       ],
+       "explain": "步幅等于窗口大小时窗口互不重叠。取最大值的初值不能写 0，否则全负数的输入会出错。"
+      }
+     ]
+    },
+    {
+     "id": "lenet",
+     "kind": "lecture",
+     "title": "卷积神经网络（LeNet）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "lenet",
+       "title": "卷积神经网络（LeNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "结构特点",
+       "prompt": "LeNet 从前往后，特征图的变化趋势是什么？",
+       "options": [
+        "高宽和通道数自始至终保持不变",
+        "高宽和通道数同时逐层翻倍",
+        "高宽逐渐减小，通道数逐渐增多",
+        "高宽逐渐增大，通道数逐渐减少"
+       ],
+       "answer": 2,
+       "explain": "用汇聚降分辨率，用更多通道保存不同模式。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "形状追踪",
+       "prompt": "$28\\times28$ 的图经过 $5\\times5$、填充 2 的卷积，再经 $2\\times2$、步幅 2 的汇聚，边长是多少？",
+       "answer": [
+        "14"
+       ],
+       "explain": "卷积后仍是 28，汇聚后 14。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modern-cnn",
+   "title": "第 7 章：现代卷积神经网络",
+   "items": [
+    {
+     "id": "alexnet",
+     "kind": "lecture",
+     "title": "深度卷积神经网络（AlexNet）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "alexnet",
+       "title": "深度卷积神经网络（AlexNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "与 LeNet 相比",
+       "prompt": "下面哪一项是 AlexNet 相对 LeNet 的改变？",
+       "options": [
+        "把网络层数从多层减为单层",
+        "用平均汇聚代替了所有最大汇聚",
+        "去掉全部卷积层，只保留全连接层",
+        "用 ReLU 代替 sigmoid，并使用暂退法"
+       ],
+       "answer": 3,
+       "explain": "它更深更宽，用 ReLU、最大汇聚、暂退法和图像增广。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "历史条件",
+       "prompt": "早年深层网络难以成功，书中强调缺少的两样东西是什么？",
+       "options": [
+        "大规模数据和足够的硬件算力",
+        "可导的函数和矩阵乘法",
+        "编程语言和操作系统",
+        "损失函数和优化目标"
+       ],
+       "answer": 0,
+       "explain": "ImageNet 和 GPU 补上了这两个缺口。"
+      }
+     ]
+    },
+    {
+     "id": "vgg",
+     "kind": "lecture",
+     "title": "使用块的网络（VGG）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "vgg",
+       "title": "使用块的网络（VGG）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "感受野",
+       "prompt": "连续两个 $3\\times3$（步幅 1）卷积层，输出的一个元素能看到输入中多大的正方形区域？填边长。",
+       "answer": [
+        "5"
+       ],
+       "explain": "每多一层 $3\\times3$ 边长增加 2：$3+2=5$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "VGG 块",
+       "prompt": "一个 VGG 块由什么组成？",
+       "options": [
+        "两个卷积层加上一条恒等的跨层连接",
+        "四条并行路径，最后在通道维上连结",
+        "一个 11×11 卷积层，后接三个全连接层",
+        "若干个带 ReLU 的 3×3 卷积层，后接最大汇聚层"
+       ],
+       "answer": 3,
+       "explain": "其余描述分别对应 AlexNet 开头、Inception 块和残差块。"
+      }
+     ]
+    },
+    {
+     "id": "nin",
+     "kind": "lecture",
+     "title": "网络中的网络（NiN）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "nin",
+       "title": "网络中的网络（NiN）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "替换全连接层",
+       "prompt": "NiN 在网络末尾用什么代替了大的全连接层？",
+       "options": [
+        "更大的卷积核",
+        "全局平均汇聚层",
+        "循环层",
+        "暂退概率为 1 的层"
+       ],
+       "answer": 1,
+       "explain": "让最后的通道数等于类别数，再对每个通道整体求平均。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "参数量",
+       "prompt": "对 10 个 $5\\times5$ 的特征图做全局平均汇聚，输出是长度为多少的向量？",
+       "answer": [
+        "10"
+       ],
+       "explain": "每个通道得到一个数，且没有参数。"
+      }
+     ]
+    },
+    {
+     "id": "googlenet",
+     "kind": "lecture",
+     "title": "含并行连结的网络（GoogLeNet）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "googlenet",
+       "title": "含并行连结的网络（GoogLeNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "Inception 块",
+       "prompt": "Inception 块的几条并行路径最后怎样合并？",
+       "options": [
+        "逐元素相乘",
+        "只保留激活最大的一条",
+        "在通道维上连结",
+        "逐元素相加"
+       ],
+       "answer": 2,
+       "explain": "各路径保持相同的高宽，拼接通道。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "输出通道",
+       "prompt": "某 Inception 块四条路径的输出通道数分别是 64、128、32、32，合并后通道数是多少？",
+       "answer": [
+        "256"
+       ],
+       "explain": "$64+128+32+32=256$。"
+      }
+     ]
+    },
+    {
+     "id": "batch-norm",
+     "kind": "lecture",
+     "title": "批量规范化",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "batch-norm",
+       "title": "批量规范化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "手算标准化",
+       "prompt": "一个小批量中某个特征的取值是 1 和 5。减均值、除标准差（分母用批量大小，忽略 $\\epsilon$ 和缩放偏移）后，取值 5 变成多少？",
+       "answer": [
+        "1",
+        "1.0"
+       ],
+       "explain": "均值 3，方差 4，标准差 2，$(5-3)/2=1$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "训练与预测",
+       "prompt": "批量规范化在预测阶段使用什么统计量？",
+       "options": [
+        "训练中累积估计的均值和方差",
+        "当前这一个样本自身的均值",
+        "固定的 0 均值和 0 方差",
+        "测试标签的均值和方差"
+       ],
+       "answer": 0,
+       "explain": "预测时输出不应依赖同一批里还有哪些样本。"
+      }
+     ]
+    },
+    {
+     "id": "resnet",
+     "kind": "lecture",
+     "title": "残差网络（ResNet）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "resnet",
+       "title": "残差网络（ResNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "残差块",
+       "prompt": "残差块让中间的层去拟合什么？（设理想映射为 $f(x)$）",
+       "options": [
+        "$f(f(x))$",
+        "$x/f(x)$",
+        "$f(x)+x$",
+        "$f(x)-x$"
+       ],
+       "answer": 3,
+       "explain": "输出为 $g(x)+x$，所以层学的是残差 $g(x)=f(x)-x$；恒等映射只需把它学成 0。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "形状不一致",
+       "prompt": "残差块改变了通道数或步幅时，跨层连接要怎样处理？",
+       "options": [
+        "用 1×1 卷积把输入变到相同形状",
+        "直接相加，由框架自动补零",
+        "取消这个残差块的全部卷积层",
+        "把输出裁剪成输入的通道数"
+       ],
+       "answer": 0,
+       "explain": "相加要求形状一致。"
+      }
+     ]
+    },
+    {
+     "id": "densenet",
+     "kind": "lecture",
+     "title": "稠密连接网络（DenseNet）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "densenet",
+       "title": "稠密连接网络（DenseNet）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "通道增长",
+       "prompt": "稠密块输入 3 通道，含 2 个卷积块，增长率为 10。输出通道数是多少？",
+       "answer": [
+        "23"
+       ],
+       "explain": "每块的输出与输入连结：$3+2\\times10=23$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "过渡层",
+       "prompt": "DenseNet 的过渡层起什么作用？",
+       "options": [
+        "将灰度图转换为彩色图",
+        "增加网络中全连接层的数量",
+        "把连结操作改成逐元素相加",
+        "减少通道数并缩小高宽，控制复杂度"
+       ],
+       "answer": 3,
+       "explain": "通道不断连结会膨胀，过渡层用 1×1 卷积和汇聚压缩。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rnn",
+   "title": "第 8 章：循环神经网络",
+   "items": [
+    {
+     "id": "sequence",
+     "kind": "lecture",
+     "title": "序列模型",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "sequence",
+       "title": "序列模型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "自回归",
+       "prompt": "模型 $x_t=0.5x_{t-1}+x_{t-2}$，已知 $x_1=2$，$x_2=4$。$x_4$ 是多少？",
+       "answer": [
+        "6",
+        "6.0"
+       ],
+       "explain": "$x_3=0.5\\times4+2=4$，$x_4=0.5\\times4+4=6$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "多步预测",
+       "prompt": "用模型的预测值继续预测后面很多步，通常会怎样？",
+       "options": [
+        "误差累积，预测质量很快下降",
+        "误差相互抵消，越远越准",
+        "与单步预测的误差完全相同",
+        "模型参数随之自动更新"
+       ],
+       "answer": 0,
+       "explain": "每一步的误差会进入下一步的输入。"
+      }
+     ]
+    },
+    {
+     "id": "text-preprocessing",
+     "kind": "lecture",
+     "title": "文本预处理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "text-preprocessing",
+       "title": "文本预处理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "词表的作用",
+       "prompt": "词表（vocabulary）做什么？",
+       "options": [
+        "删除文本里的所有名词",
+        "计算每个句子的情感分数",
+        "把词元和数字索引相互对应",
+        "把整个句子翻译成另一种自然语言"
+       ],
+       "answer": 2,
+       "explain": "模型处理数字，词表负责字符串到整数的映射。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "词元个数",
+       "prompt": "按字符词元化字符串 `to be`（含中间空格），得到几个词元？",
+       "answer": [
+        "5"
+       ],
+       "explain": "`t`、`o`、空格、`b`、`e`。"
+      }
+     ]
+    },
+    {
+     "id": "language-models-and-dataset",
+     "kind": "lecture",
+     "title": "语言模型和数据集",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "language-models-and-dataset",
+       "title": "语言模型和数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "二元语法",
+       "prompt": "语料为 `a b a b a c`（按空格分词）。用频数估计，$P(b\\mid a)$ 是多少？（填小数，保留两位）",
+       "answer": [
+        "0.67",
+        "2/3"
+       ],
+       "explain": "`a` 后面出现过 `b`、`b`、`c`，共 3 次，其中 `b` 两次。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "齐普夫定律",
+       "prompt": "齐普夫定律描述的现象是什么？",
+       "options": [
+        "句子长度服从均匀分布",
+        "词频大致随排名按幂律衰减",
+        "词表大小与语料长度无关",
+        "每个词出现的次数大致相同"
+       ],
+       "answer": 1,
+       "explain": "少数高频词占大量出现次数，大量词很罕见，所以长 n 元组很稀疏。"
+      }
+     ]
+    },
+    {
+     "id": "rnn",
+     "kind": "lecture",
+     "title": "循环神经网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rnn",
+       "title": "循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "参数与时间步",
+       "prompt": "序列从 10 步加长到 1000 步，循环神经网络的参数个数如何变化？",
+       "options": [
+        "变为 10 倍",
+        "按平方增长",
+        "不变",
+        "变为 100 倍"
+       ],
+       "answer": 2,
+       "explain": "各时间步共享同一组参数。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "困惑度",
+       "prompt": "语言模型对每个正确词元都给出概率 0.25，困惑度是多少？",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "困惑度是平均交叉熵的指数：$\\exp(-\\ln 0.25)=4$。"
+      }
+     ]
+    },
+    {
+     "id": "rnn-scratch",
+     "kind": "lecture",
+     "title": "循环神经网络的从零开始实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "rnn-scratch",
+       "title": "循环神经网络的从零开始实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "梯度裁剪",
+       "prompt": "梯度为 $(6,8)$，阈值 $\\theta=5$。按 $\\min(1,\\theta/\\|g\\|)\\,g$ 裁剪后第一个分量是多少？",
+       "answer": [
+        "3",
+        "3.0"
+       ],
+       "explain": "范数为 10，缩放 0.5，得 $(3,4)$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "独热编码",
+       "prompt": "词表大小为 28 时，索引 2 的独热向量有什么特点？",
+       "options": [
+        "长度为 28，并且前两个位置的元素都是 1",
+        "长度 1，元素值等于 2",
+        "长度 28，只有下标 2 处为 1",
+        "长度 2，两个元素都是 1"
+       ],
+       "answer": 2,
+       "explain": "独热向量长度等于词表大小。"
+      }
+     ]
+    },
+    {
+     "id": "rnn-concise",
+     "kind": "lecture",
+     "title": "循环神经网络的简洁实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "rnn-concise",
+       "title": "循环神经网络的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "RNN 层的返回值",
+       "prompt": "PyTorch 的 `nn.RNN` 前向计算返回什么？",
+       "options": [
+        "解码得到的字符串",
+        "只有损失函数的值",
+        "已经过 softmax 的词元概率",
+        "各时间步的隐状态输出和最终隐状态"
+       ],
+       "answer": 3,
+       "explain": "输出层要自己另接一个线性层。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "输出形状",
+       "prompt": "`nn.RNN(28, 256)` 处理形状为 `(35, 32, 28)`（步数、批量、词表）的输入，输出张量最后一维是多少？",
+       "answer": [
+        "256"
+       ],
+       "explain": "最后一维是隐藏单元数，不是词表大小。"
+      }
+     ]
+    },
+    {
+     "id": "bptt",
+     "kind": "lecture",
+     "title": "通过时间反向传播",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bptt",
+       "title": "通过时间反向传播"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "梯度问题",
+       "prompt": "长序列反向传播出现梯度爆炸或消失，根源是什么？",
+       "options": [
+        "梯度里含同一矩阵的高次幂",
+        "词表里收录的词元数量实在太少",
+        "损失函数不含任何对数",
+        "批量大小总是固定不变"
+       ],
+       "answer": 0,
+       "explain": "沿时间连乘，特征值大于 1 会爆炸，小于 1 会消失。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "截断",
+       "prompt": "截断时间步（只回传若干步）的效果是什么？",
+       "options": [
+        "使参数个数随之减少一半",
+        "让模型可以看到未来的数据",
+        "得到比完整回传更精确的梯度",
+        "节省计算，偏向学习短期依赖"
+       ],
+       "answer": 3,
+       "explain": "它是对真实梯度的近似。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modern-rnn",
+   "title": "第 9 章：现代循环神经网络",
+   "items": [
+    {
+     "id": "gru",
+     "kind": "lecture",
+     "title": "门控循环单元（GRU）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "gru",
+       "title": "门控循环单元（GRU）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "更新门",
+       "prompt": "GRU 中更新门接近 1（按本书公式）时，隐状态会怎样？",
+       "options": [
+        "几乎保留上一时间步的隐状态",
+        "完全丢弃历史信息",
+        "变为全零向量",
+        "只由当前输入决定"
+       ],
+       "answer": 0,
+       "explain": "本书公式为 $H_t=Z_t\\odot H_{t-1}+(1-Z_t)\\odot\\tilde H_t$，$Z_t=1$ 时沿用旧状态。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "门的数量",
+       "prompt": "GRU 有几个门？",
+       "answer": [
+        "2"
+       ],
+       "explain": "重置门和更新门。"
+      }
+     ]
+    },
+    {
+     "id": "lstm",
+     "kind": "lecture",
+     "title": "长短期记忆网络（LSTM）",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "lstm",
+       "title": "长短期记忆网络（LSTM）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "记忆元更新",
+       "prompt": "标量情形：$C_{t-1}=10$，遗忘门 $F=0.5$，输入门 $I=1$，候选记忆元 $\\tilde C=2$。$C_t$ 是多少？",
+       "answer": [
+        "7",
+        "7.0"
+       ],
+       "explain": "$C_t=F C_{t-1}+I\\tilde C=5+2=7$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "对外传递",
+       "prompt": "LSTM 中哪个量会传给输出层？",
+       "options": [
+        "候选记忆元",
+        "遗忘门",
+        "记忆元",
+        "隐状态"
+       ],
+       "answer": 3,
+       "explain": "记忆元是内部信息，经输出门过滤后形成隐状态。"
+      }
+     ]
+    },
+    {
+     "id": "deep-rnn",
+     "kind": "lecture",
+     "title": "深度循环神经网络",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "deep-rnn",
+       "title": "深度循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "隐状态的去向",
+       "prompt": "深度循环网络中，某层某时间步的隐状态传给谁？",
+       "options": [
+        "同层上一时间步和第一层",
+        "只传给最后的输出层",
+        "只传给同层的下一时间步",
+        "同层下一时间步和下一层当前时间步"
+       ],
+       "answer": 3,
+       "explain": "信息沿时间和层两个方向流动。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "状态形状",
+       "prompt": "2 层 GRU，批量 4，隐藏单元 256，单向。最终隐状态张量第一维是多少？",
+       "answer": [
+        "2"
+       ],
+       "explain": "形状是（层数, 批量, 隐藏单元数）。"
+      }
+     ]
+    },
+    {
+     "id": "bi-rnn",
+     "kind": "lecture",
+     "title": "双向循环神经网络",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "bi-rnn",
+       "title": "双向循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "适用场景",
+       "prompt": "下面哪个任务**不**适合直接用双向循环神经网络？",
+       "options": [
+        "根据前文实时预测下一个词",
+        "补全句子中间被挖掉的词",
+        "给整句话中的每个词标词性",
+        "判断一整段影评的情感"
+       ],
+       "answer": 0,
+       "explain": "预测下一个词时看不到未来；训练时用了反向信息，预测时却没有。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "连结后宽度",
+       "prompt": "双向 RNN 每个方向 256 个隐藏单元，连结后的隐状态长度是多少？",
+       "answer": [
+        "512"
+       ],
+       "explain": "前向与后向拼接。"
+      }
+     ]
+    },
+    {
+     "id": "machine-translation-and-dataset",
+     "kind": "lecture",
+     "title": "机器翻译与数据集",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "machine-translation-and-dataset",
+       "title": "机器翻译与数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "截断与填充",
+       "prompt": "翻译数据里把序列截断或填充到固定长度，主要为了什么？",
+       "options": [
+        "提高低频词出现的次数",
+        "保证译文与原文逐词对应",
+        "能组成小批量张量一起计算",
+        "让两种语言的词表完全相同"
+       ],
+       "answer": 2,
+       "explain": "同一批内的序列长度必须一致。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "有效长度",
+       "prompt": "序列 `[5, 8, 2, <eos>]` 填充到长度 6，有效长度是多少？（`<eos>` 计入）",
+       "answer": [
+        "4"
+       ],
+       "explain": "填充词元不计入有效长度。"
+      }
+     ]
+    },
+    {
+     "id": "encoder-decoder",
+     "kind": "lecture",
+     "title": "编码器-解码器架构",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "encoder-decoder",
+       "title": "编码器-解码器架构"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "编码器的职责",
+       "prompt": "编码器-解码器架构中，编码器做什么？",
+       "options": [
+        "直接生成目标语言的每个词",
+        "把变长输入变成固定形状的状态",
+        "删除输入中的低频词",
+        "计算训练集上的 BLEU 分数"
+       ],
+       "answer": 1,
+       "explain": "解码器再由该状态生成变长输出。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "适用问题",
+       "prompt": "这一架构特别适合哪类问题？",
+       "options": [
+        "没有任何输入的随机采样",
+        "只需要对图片做缩放",
+        "输入输出都是长度可变的序列",
+        "输入固定、输出一个类别"
+       ],
+       "answer": 2,
+       "explain": "典型例子是机器翻译。"
+      }
+     ]
+    },
+    {
+     "id": "seq2seq",
+     "kind": "lecture",
+     "title": "序列到序列学习（seq2seq）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "seq2seq",
+       "title": "序列到序列学习（seq2seq）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "强制教学",
+       "prompt": "训练时的强制教学（teacher forcing）是指解码器的输入使用什么？",
+       "options": [
+        "编码器的原始输入序列",
+        "随机抽取的词表词元",
+        "真实的目标序列（右移一位）",
+        "解码器在上一个时间步自己预测出的词元"
+       ],
+       "answer": 2,
+       "explain": "预测时没有真实目标，才用自己上一步的输出。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "遮蔽",
+       "prompt": "计算损失时遮蔽填充位置，目的是什么？",
+       "options": [
+        "让模型看不到任何输入词元",
+        "让填充词元不影响损失和梯度",
+        "防止词表大小超过上限",
+        "把有效词元替换成填充词元"
+       ],
+       "answer": 1,
+       "explain": "填充只是为了对齐形状，没有语义。"
+      }
+     ]
+    },
+    {
+     "id": "beam-search",
+     "kind": "lecture",
+     "title": "束搜索",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "beam-search",
+       "title": "束搜索"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "候选数",
+       "prompt": "束宽为 2、词表大小 10。从第 2 步起，每一步要评估多少个候选序列？",
+       "answer": [
+        "20"
+       ],
+       "explain": "保留的 2 个序列各扩展 10 个词元。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "束宽为 1",
+       "prompt": "束宽取 1 时，束搜索变成什么？",
+       "options": [
+        "穷举搜索",
+        "贪心搜索",
+        "动态规划",
+        "随机采样"
+       ],
+       "answer": 1,
+       "explain": "每步只保留概率最高的一个。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attention",
+   "title": "第 10 章：注意力机制",
+   "items": [
+    {
+     "id": "attention-cues",
+     "kind": "lecture",
+     "title": "注意力提示",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "attention-cues",
+       "title": "注意力提示"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "区分提示",
+       "prompt": "带着「我想读书」的目的在桌上找到一本书。这一目的属于什么？",
+       "options": [
+        "注意力权重",
+        "感官输入（值）",
+        "非自主性提示（键）",
+        "自主性提示（查询）"
+       ],
+       "answer": 3,
+       "explain": "由意识主动发出的是查询；物体本身的显眼特征对应非自主性提示。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "权重之和",
+       "prompt": "某查询对三个键的注意力权重中有两个是 0.2 和 0.5，权重经过 softmax，第三个是多少？",
+       "answer": [
+        "0.3"
+       ],
+       "explain": "softmax 权重之和为 1。"
+      }
+     ]
+    },
+    {
+     "id": "nadaraya-waston",
+     "kind": "lecture",
+     "title": "注意力汇聚：Nadaraya-Watson 核回归",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "nadaraya-waston",
+       "title": "注意力汇聚：Nadaraya-Watson 核回归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "平均汇聚",
+       "prompt": "训练标签为 2、4、9。平均汇聚对任意查询的预测值是多少？",
+       "answer": [
+        "5",
+        "5.0"
+       ],
+       "explain": "它完全不看查询与键，直接取均值。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "高斯核",
+       "prompt": "高斯核 Nadaraya-Watson 回归中，离查询越近的键怎样？",
+       "options": [
+        "对应的值权重越小",
+        "对应的值权重越大",
+        "对应的值被丢弃",
+        "权重与距离无关"
+       ],
+       "answer": 1,
+       "explain": "权重是对负距离平方做 softmax。"
+      }
+     ]
+    },
+    {
+     "id": "attention-scoring-functions",
+     "kind": "lecture",
+     "title": "注意力评分函数",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "attention-scoring-functions",
+       "title": "注意力评分函数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "缩放",
+       "prompt": "查询和键的长度都是 64。缩放点积注意力要把点积除以多少？",
+       "answer": [
+        "8"
+       ],
+       "explain": "除以 $\\sqrt{d}=8$，让分数方差不随维度增大。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "掩蔽 softmax",
+       "prompt": "掩蔽 softmax 把超出有效长度的位置分数设成很大的负数，效果是什么？",
+       "options": [
+        "这些位置的权重几乎为 1",
+        "这些位置的权重几乎为 0",
+        "整行权重之和变为 0",
+        "所有位置的权重变得相等"
+       ],
+       "answer": 1,
+       "explain": "$e^{-10^6}\\approx0$，其余位置仍归一化到 1。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "点积注意力",
+       "prompt": "给定查询 `q` 和若干「键 值」对，计算缩放点积注意力的输出：分数 $=q\\cdot k/\\sqrt d$，权重为分数的 softmax，输出为值的加权和。\n\n第一行是查询（`d` 个数）；第二行是键值对个数 `m`；接下来 `m` 行，每行 `d` 个键分量后跟 1 个值。输出保留 4 位小数。\n\n样例输入：\n\n```text\n1 0\n2\n0 1 2\n0 -1 4\n```\n\n输出：`3.0000`",
+       "starter": "import math\n\nq = list(map(float, input().split()))\nm = int(input())\nrows = [list(map(float, input().split())) for _ in range(m)]\n# 计算注意力输出\n",
+       "hint": "每行前 d 个数是键，最后一个是值。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 0\n2\n0 1 2\n0 -1 4\n",
+         "stdout": "3.0000\n"
+        },
+        {
+         "name": "只有一对",
+         "stdin": "3 4\n1\n1 1 7\n",
+         "stdout": "7.0000\n"
+        },
+        {
+         "name": "偏向相似键",
+         "stdin": "2\n2\n1 10\n0 0\n",
+         "stdout": "8.8080\n"
+        }
+       ],
+       "explain": "分数除以根号 d 后做 softmax，再对值加权求和。常见错误是对键加权，或忘了归一化。"
+      }
+     ]
+    },
+    {
+     "id": "bahdanau-attention",
+     "kind": "lecture",
+     "title": "Bahdanau 注意力",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "bahdanau-attention",
+       "title": "Bahdanau 注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "查询是谁",
+       "prompt": "Bahdanau 注意力中，查询来自哪里？",
+       "options": [
+        "编码器最后一步的输出词元",
+        "解码器上一时间步的隐状态",
+        "词嵌入矩阵的第一行",
+        "训练集里的目标句子长度"
+       ],
+       "answer": 1,
+       "explain": "编码器各时间步的隐状态同时作键和值。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "解决的问题",
+       "prompt": "相比基本的 seq2seq，这种注意力带来了什么？",
+       "options": [
+        "解码器一次输出整个句子",
+        "模型不再需要任何训练",
+        "每个解码步使用不同的上下文向量",
+        "编码器不再需要读取输入序列"
+       ],
+       "answer": 2,
+       "explain": "基本模型里所有解码步共用同一个固定向量。"
+      }
+     ]
+    },
+    {
+     "id": "multihead-attention",
+     "kind": "lecture",
+     "title": "多头注意力",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "multihead-attention",
+       "title": "多头注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "每个头的维度",
+       "prompt": "`num_hiddens=100`，5 个头，按本书实现，每个头的维度是多少？",
+       "answer": [
+        "20"
+       ],
+       "explain": "$100/5=20$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "多个头",
+       "prompt": "多头注意力相比单头的设计意图是什么？",
+       "options": [
+        "使模型无法并行计算",
+        "只为了减少参数到原来的十分之一",
+        "让注意力权重之和变为头数",
+        "在不同表示子空间里学习不同依赖"
+       ],
+       "answer": 3,
+       "explain": "各头先用不同的线性投影，再并行做注意力，最后拼接。"
+      }
+     ]
+    },
+    {
+     "id": "self-attention-and-positional-encoding",
+     "kind": "lecture",
+     "title": "自注意力和位置编码",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "self-attention-and-positional-encoding",
+       "title": "自注意力和位置编码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么加位置编码",
+       "prompt": "自注意力模型为什么要加位置编码？",
+       "options": [
+        "它的参数全部固定不可训练",
+        "它只能在卷积层之后使用",
+        "它本身不区分输入词元的先后顺序",
+        "它无法处理长度超过 2 的序列"
+       ],
+       "answer": 2,
+       "explain": "打乱输入顺序，输出只是跟着打乱，需要显式注入顺序信息。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "计算复杂度",
+       "prompt": "序列长度加倍，自注意力的计算量大约变为几倍？",
+       "options": [
+        "2 倍",
+        "4 倍",
+        "不变",
+        "8 倍"
+       ],
+       "answer": 1,
+       "explain": "每个位置要和所有位置交互，对长度是二次的。"
+      }
+     ]
+    },
+    {
+     "id": "transformer",
+     "kind": "lecture",
+     "title": "Transformer",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "transformer",
+       "title": "Transformer"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "解码器掩蔽",
+       "prompt": "训练时解码器自注意力要做掩蔽，原因是什么？",
+       "options": [
+        "防止不同批量的样本长度相同",
+        "掩蔽可以让词表大小减少一半",
+        "编码器的输出在任何时候都不允许被解码器读取",
+        "第 t 个位置不能看到后面的词元"
+       ],
+       "answer": 3,
+       "explain": "保持自回归性质：预测时后面的词还不存在。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "层规范化",
+       "prompt": "层规范化是在什么范围内求均值和方差？",
+       "options": [
+        "单个样本的特征维度上",
+        "整个小批量的同一特征上",
+        "整个训练集的全部样本上",
+        "不同注意力头的权重上"
+       ],
+       "answer": 0,
+       "explain": "批量规范化才是跨样本；层规范化与批量大小无关。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optimization",
+   "title": "第 11 章：优化算法",
+   "items": [
+    {
+     "id": "optimization-intro",
+     "kind": "lecture",
+     "title": "优化和深度学习",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "optimization-intro",
+       "title": "优化和深度学习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "优化与泛化",
+       "prompt": "关于优化和深度学习的目标，哪句正确？",
+       "options": [
+        "训练损失最小不保证泛化误差最小",
+        "训练损失最小时泛化误差必然最小",
+        "优化算法直接最小化测试集损失",
+        "两者的目标在任何时候都一致"
+       ],
+       "answer": 0,
+       "explain": "优化针对训练数据，深度学习关心没见过的数据。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "鞍点",
+       "prompt": "$f(x,y)=x^2-y^2$ 在原点是什么点？",
+       "options": [
+        "不可导点",
+        "局部最大值",
+        "局部最小值",
+        "鞍点"
+       ],
+       "answer": 3,
+       "explain": "沿 $x$ 方向是极小，沿 $y$ 方向是极大，梯度为 0。"
+      }
+     ]
+    },
+    {
+     "id": "convexity",
+     "kind": "lecture",
+     "title": "凸性",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "convexity",
+       "title": "凸性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "凸函数",
+       "prompt": "下面哪个函数在整个实数轴上是凸的？",
+       "options": [
+        "$-x^2$",
+        "$x^2$",
+        "$\\sin x$",
+        "$x^3$"
+       ],
+       "answer": 1,
+       "explain": "凸函数任意两点的连线在图像上方。$x^3$ 在负半轴上是凹的。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "凸的意义",
+       "prompt": "对定义在凸集上的凸函数，局部极小值有什么性质？",
+       "options": [
+        "它一定是鞍点",
+        "它只能出现在边界",
+        "它同时是全局极小值",
+        "它一定不存在"
+       ],
+       "answer": 2,
+       "explain": "否则沿着通向更小值的线段，局部处就能继续下降。"
+      }
+     ]
+    },
+    {
+     "id": "gd",
+     "kind": "lecture",
+     "title": "梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "gd",
+       "title": "梯度下降"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "一步下降",
+       "prompt": "$f(x)=x^2$，从 $x=10$ 出发，学习率 0.2，做一步梯度下降后 $x$ 是多少？",
+       "answer": [
+        "6",
+        "6.0"
+       ],
+       "explain": "$10-0.2\\times20=6$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "学习率过大",
+       "prompt": "对 $f(x)=x^2$ 用学习率 1.1 做梯度下降，会怎样？",
+       "options": [
+        "单调缓慢地接近最小值",
+        "停在初始点不动",
+        "在最小值两侧来回且越来越远",
+        "从任何起点出发都一步就到达最小值"
+       ],
+       "answer": 2,
+       "explain": "更新是 $x\\leftarrow(1-2.2)x=-1.2x$，绝对值每步放大。"
+      }
+     ]
+    },
+    {
+     "id": "sgd",
+     "kind": "lecture",
+     "title": "随机梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sgd",
+       "title": "随机梯度下降"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "与全量梯度",
+       "prompt": "随机梯度下降每次用一个样本的梯度，它与全量梯度的关系是什么？",
+       "options": [
+        "方向总是与全量梯度相反",
+        "与数据集毫无关系",
+        "期望上是全量梯度的无偏估计",
+        "每一步都与全量梯度完全相等"
+       ],
+       "answer": 2,
+       "explain": "均匀随机抽样时期望相等，但单步有噪声。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "学习率衰减",
+       "prompt": "带噪声的随机梯度下降为什么常让学习率逐渐变小？",
+       "options": [
+        "让每一步计算更快",
+        "减小在最优点附近的波动",
+        "避免使用梯度信息",
+        "增加训练样本数量"
+       ],
+       "answer": 1,
+       "explain": "固定学习率下噪声使参数在最优点附近持续抖动。"
+      }
+     ]
+    },
+    {
+     "id": "minibatch-sgd",
+     "kind": "lecture",
+     "title": "小批量随机梯度下降",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "minibatch-sgd",
+       "title": "小批量随机梯度下降"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "更新次数",
+       "prompt": "60000 个样本、批量大小 256，一个迭代周期内更新多少次？（最后不足一批的也算一次）",
+       "answer": [
+        "235"
+       ],
+       "explain": "$60000/256=234.375$，向上取整 235。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么用小批量",
+       "prompt": "小批量相比逐样本计算的好处是什么？",
+       "options": [
+        "梯度里完全没有噪声",
+        "利用矢量化和缓存，计算效率高",
+        "显存占用变为零",
+        "可以不再需要学习率"
+       ],
+       "answer": 1,
+       "explain": "它在统计效率和计算效率之间取折中。"
+      }
+     ]
+    },
+    {
+     "id": "momentum",
+     "kind": "lecture",
+     "title": "动量法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "momentum",
+       "title": "动量法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "动量两步",
+       "prompt": "$v\\leftarrow\\beta v+g$，$\\beta=0.5$，初始 $v=0$，两步梯度都是 4。第二步后 $v$ 是多少？",
+       "answer": [
+        "6",
+        "6.0"
+       ],
+       "explain": "第一步 4，第二步 $0.5\\times4+4=6$。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "有效窗口",
+       "prompt": "$\\beta=0.9$ 时，$1/(1-\\beta)$ 表示大约对多少步梯度做加权？",
+       "answer": [
+        "10"
+       ],
+       "explain": "指数衰减权重之和为 $1/(1-\\beta)$。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "动量法更新",
+       "prompt": "最小化 $f(x)=\\frac{a}{2}x^2$（梯度是 $ax$）。按 $v\\leftarrow\\beta v+g$、$x\\leftarrow x-\\eta v$ 迭代 `T` 步，$v$ 初始为 0。\n\n一行：`a x eta beta T`（`T` 是整数）。输出最终的 `x`，保留 4 位小数。\n\n样例输入：`1 10 0.1 0.5 2`，输出：`7.6000`",
+       "starter": "a, x, eta, beta, T = input().split()\na, x, eta, beta, T = float(a), float(x), float(eta), float(beta), int(T)\n# 迭代 T 步\nprint(f\"{x:.4f}\")\n",
+       "hint": "每步先用当前 x 算梯度，再更新 v，最后更新 x。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 10 0.1 0.5 2\n",
+         "stdout": "7.6000\n"
+        },
+        {
+         "name": "零步",
+         "stdin": "2 3 0.1 0.9 0\n",
+         "stdout": "3.0000\n"
+        },
+        {
+         "name": "无动量",
+         "stdin": "2 5 0.1 0 2\n",
+         "stdout": "3.2000\n"
+        }
+       ],
+       "explain": "梯度用更新前的 x 计算，速度累积历史梯度。beta 为 0 时退化成普通梯度下降。"
+      }
+     ]
+    },
+    {
+     "id": "adagrad",
+     "kind": "lecture",
+     "title": "AdaGrad 算法",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "adagrad",
+       "title": "AdaGrad 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "累积平方梯度",
+       "prompt": "某坐标前两步梯度是 3 和 4。AdaGrad 的状态 $s$ 是多少？",
+       "answer": [
+        "25"
+       ],
+       "explain": "$9+16=25$。更新时除以 $\\sqrt{s+\\epsilon}$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "主要缺点",
+       "prompt": "AdaGrad 在深度学习中的一个问题是什么？",
+       "options": [
+        "无法处理稀疏特征",
+        "所有坐标必须用同一学习率",
+        "学习率随训练步数不断增大",
+        "累积量只增不减，学习率可能衰减过快"
+       ],
+       "answer": 3,
+       "explain": "它恰恰对稀疏特征有利；问题在于 $s$ 单调增长。"
+      }
+     ]
+    },
+    {
+     "id": "rmsprop",
+     "kind": "lecture",
+     "title": "RMSProp 算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "rmsprop",
+       "title": "RMSProp 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "泄漏平均",
+       "prompt": "$s\\leftarrow\\gamma s+(1-\\gamma)g^2$，$\\gamma=0.9$，$s=10$，$g=0$。更新后 $s$ 是多少？",
+       "answer": [
+        "9",
+        "9.0"
+       ],
+       "explain": "$0.9\\times10=9$。旧信息会逐渐遗忘。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "对 AdaGrad 的改进",
+       "prompt": "RMSProp 相对 AdaGrad 改了什么？",
+       "options": [
+        "用指数加权平均代替平方梯度累加",
+        "取消了按坐标缩放学习率",
+        "改用二阶导数矩阵更新",
+        "不再使用学习率超参数"
+       ],
+       "answer": 0,
+       "explain": "这样分母不会无限增长。"
+      }
+     ]
+    },
+    {
+     "id": "adadelta",
+     "kind": "lecture",
+     "title": "Adadelta",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "adadelta",
+       "title": "Adadelta"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "超参数特点",
+       "prompt": "按本书描述，Adadelta 与同类算法相比有什么特点？",
+       "options": [
+        "没有学习率参数",
+        "没有任何状态变量",
+        "不需要计算梯度",
+        "只能用于凸函数"
+       ],
+       "answer": 0,
+       "explain": "它用参数变化量的历史来确定步长。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "状态个数",
+       "prompt": "Adadelta 对每个参数维护几个状态变量？",
+       "answer": [
+        "2"
+       ],
+       "explain": "梯度平方和参数变化平方各一个泄漏平均。"
+      }
+     ]
+    },
+    {
+     "id": "adam",
+     "kind": "lecture",
+     "title": "Adam 算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "adam",
+       "title": "Adam 算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "组合思想",
+       "prompt": "Adam 主要结合了哪两种想法？",
+       "options": [
+        "二阶的牛顿法和每步一次的线搜索",
+        "动量和按坐标自适应缩放",
+        "束搜索和贪心搜索",
+        "暂退法和权重衰减"
+       ],
+       "answer": 1,
+       "explain": "一阶矩像动量，二阶矩像 RMSProp。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "偏差校正",
+       "prompt": "$\\beta_1=0.9$，$v_0=0$，第一步梯度 $g=2$。校正后的 $\\hat v_1=v_1/(1-\\beta_1)$ 是多少？",
+       "answer": [
+        "2",
+        "2.0"
+       ],
+       "explain": "$v_1=0.1\\times2=0.2$，除以 0.1 得 2，抵消了零初始化的偏小。"
+      }
+     ]
+    },
+    {
+     "id": "lr-scheduler",
+     "kind": "lecture",
+     "title": "学习率调度器",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "lr-scheduler",
+       "title": "学习率调度器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "单因子调度",
+       "prompt": "初始学习率 0.8，每个周期乘 0.5。经过 3 个周期后是多少？",
+       "answer": [
+        "0.1"
+       ],
+       "explain": "$0.8\\times0.5^3=0.1$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "预热",
+       "prompt": "学习率预热（warmup）的做法和目的是什么？",
+       "options": [
+        "训练结束后再放大一次",
+        "每步随机取值，增加噪声",
+        "从大值直接降到零，节省时间",
+        "从小值逐步升高，避免初期发散"
+       ],
+       "answer": 3,
+       "explain": "训练初期参数是随机的，大步长容易不稳定。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "title": "第 12 章：计算性能（选学）",
+   "items": [
+    {
+     "id": "hybridize",
+     "kind": "lecture",
+     "title": "编译器和解释器",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hybridize",
+       "title": "编译器和解释器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种编程方式",
+       "prompt": "符号式编程相对命令式编程的主要优势是什么？",
+       "options": [
+        "可对整个计算图编译优化",
+        "调试时能逐行查看中间值",
+        "写法更接近普通 Python",
+        "不需要事先定义任何计算"
+       ],
+       "answer": 0,
+       "explain": "知道全部计算后可以融合运算、释放内存；代价是灵活性和调试便利。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "混合使用",
+       "prompt": "想兼顾开发方便和部署性能，书中的做法是什么？",
+       "options": [
+        "为每层单独开一个进程",
+        "只用解释执行，放弃优化",
+        "全程手写汇编语言",
+        "用命令式写和调试，再转成计算图"
+       ],
+       "answer": 3,
+       "explain": "PyTorch 中用 `torch.jit.script`。"
+      }
+     ]
+    },
+    {
+     "id": "async-computation",
+     "kind": "lecture",
+     "title": "异步计算",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "async-computation",
+       "title": "异步计算"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "异步执行",
+       "prompt": "PyTorch 在 GPU 上的运算默认怎样执行？",
+       "options": [
+        "全部运算推迟到程序退出时",
+        "只在打印语句处执行一次",
+        "前端发出指令后不等结果就继续",
+        "每条指令算完才返回 Python"
+       ],
+       "answer": 2,
+       "explain": "指令排队给后端，需要结果时才阻塞等待。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "正确计时",
+       "prompt": "测量 GPU 运算耗时，停止计时前应做什么？",
+       "options": [
+        "调用 `net.eval()`",
+        "调用 `torch.cuda.synchronize`",
+        "重新初始化网络",
+        "清空梯度缓冲区"
+       ],
+       "answer": 1,
+       "explain": "不同步的话量到的只是下发指令的时间。"
+      }
+     ]
+    },
+    {
+     "id": "auto-parallelism",
+     "kind": "lecture",
+     "title": "自动并行",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "auto-parallelism",
+       "title": "自动并行"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "并行的前提",
+       "prompt": "后端能自动把两个运算并行执行，需要什么条件？",
+       "options": [
+        "后者要用前者的结果",
+        "两者的形状完全相同",
+        "它们之间没有数据依赖",
+        "它们都要写入同一块内存区域"
+       ],
+       "answer": 2,
+       "explain": "依赖图上互不依赖的节点可以同时跑。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "耗时估计",
+       "prompt": "两项互不依赖的计算各需 3 秒和 5 秒，分别在两块 GPU 上完全并行，总耗时约多少秒？",
+       "answer": [
+        "5"
+       ],
+       "explain": "取决于较慢者。"
+      }
+     ]
+    },
+    {
+     "id": "hardware",
+     "kind": "lecture",
+     "title": "硬件",
+     "periods": 4,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hardware",
+       "title": "硬件"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "传输方式",
+       "prompt": "总量相同，传很多个小包和传少数几个大包，哪个通常更快？",
+       "options": [
+        "两者必然一样",
+        "取决于数据内容是否为零",
+        "传少数大包",
+        "传很多小包"
+       ],
+       "answer": 2,
+       "explain": "每次传输都有固定开销。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "速度层次",
+       "prompt": "下面哪一个访问速度最快？",
+       "options": [
+        "主内存",
+        "CPU 一级缓存",
+        "机械硬盘",
+        "固态硬盘"
+       ],
+       "answer": 1,
+       "explain": "越靠近运算单元越快、容量越小。"
+      }
+     ]
+    },
+    {
+     "id": "multiple-gpus",
+     "kind": "lecture",
+     "title": "多 GPU 训练",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "multiple-gpus",
+       "title": "多 GPU 训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "批量拆分",
+       "prompt": "数据并行中，4 块 GPU 处理总批量 256，每块处理多少个样本？",
+       "answer": [
+        "64"
+       ],
+       "explain": "均分到各设备。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "梯度处理",
+       "prompt": "数据并行里各 GPU 算出梯度后要做什么？",
+       "options": [
+        "把梯度丢弃后重新前向",
+        "只保留第一块 GPU 的梯度",
+        "各自用自己的梯度独立更新",
+        "汇总后让各设备用相同梯度更新"
+       ],
+       "answer": 3,
+       "explain": "这样各份参数保持一致。"
+      }
+     ]
+    },
+    {
+     "id": "multiple-gpus-concise",
+     "kind": "lecture",
+     "title": "多 GPU 的简洁实现",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "multiple-gpus-concise",
+       "title": "多 GPU 的简洁实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "简洁写法",
+       "prompt": "书中用哪个类让网络在多块 GPU 上做数据并行？",
+       "options": [
+        "`nn.Sequential`",
+        "`nn.DataParallel`",
+        "`nn.Embedding`",
+        "`nn.BatchNorm2d`"
+       ],
+       "answer": 1,
+       "explain": "它拆分输入、复制模型、汇总结果。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "学习率",
+       "prompt": "多 GPU 下增大总批量时，学习率通常怎样调整？",
+       "options": [
+        "缩小到万分之一",
+        "与批量无关，禁止改动",
+        "适当增大",
+        "固定设为零"
+       ],
+       "answer": 2,
+       "explain": "每个周期的更新次数变少，需要稍大的步长。"
+      }
+     ]
+    },
+    {
+     "id": "parameterserver",
+     "kind": "lecture",
+     "title": "参数服务器",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "parameterserver",
+       "title": "参数服务器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "角色",
+       "prompt": "参数服务器架构中，服务器节点主要做什么？",
+       "options": [
+        "汇总梯度并下发参数",
+        "为每个样本打标签",
+        "把图片缩放到统一大小",
+        "生成随机的训练数据"
+       ],
+       "answer": 0,
+       "explain": "工作节点算梯度，服务器聚合与分发。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "分片",
+       "prompt": "参数均分到 $n$ 个服务器上，原本单服务器需传 $m$ 字节，理想情况下每个服务器传 $m$ 除以什么？",
+       "answer": [
+        "n",
+        "$n$"
+       ],
+       "explain": "分片让通信带宽随服务器数扩展。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-vision",
+   "title": "第 13 章：计算机视觉",
+   "items": [
+    {
+     "id": "image-augmentation",
+     "kind": "lecture",
+     "title": "图像增广",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "image-augmentation",
+       "title": "图像增广"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "目的",
+       "prompt": "图像增广的主要目的是什么？",
+       "options": [
+        "让测试结果带随机性",
+        "把分类问题变成回归",
+        "提高模型的泛化能力",
+        "减少模型的参数个数"
+       ],
+       "answer": 2,
+       "explain": "对训练图像做随机变换，减少对位置、颜色等偶然特征的依赖。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "何时使用",
+       "prompt": "带随机操作的增广通常用在哪个阶段？",
+       "options": [
+        "只用于预测",
+        "只用于训练",
+        "训练和预测都必须用",
+        "只用于保存模型"
+       ],
+       "answer": 1,
+       "explain": "预测需要确定的结果。"
+      }
+     ]
+    },
+    {
+     "id": "fine-tuning",
+     "kind": "lecture",
+     "title": "微调",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "fine-tuning",
+       "title": "微调"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "复制哪些层",
+       "prompt": "微调时，目标模型从源模型复制什么？",
+       "options": [
+        "只复制网络结构不要参数",
+        "全部层连同输出层原样复制",
+        "输出层以外的结构和参数",
+        "只复制输出层的参数"
+       ],
+       "answer": 2,
+       "explain": "类别不同，输出层要重新初始化。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "学习率",
+       "prompt": "微调时预训练层与新输出层的学习率通常怎样设？",
+       "options": [
+        "预训练层大，新输出层小",
+        "预训练层小，新输出层大",
+        "两者必须完全相同",
+        "两者都设为零"
+       ],
+       "answer": 1,
+       "explain": "预训练参数已经较好，只需小改。"
+      }
+     ]
+    },
+    {
+     "id": "bounding-box",
+     "kind": "lecture",
+     "title": "目标检测和边界框",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "bounding-box",
+       "title": "目标检测和边界框"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "格式转换",
+       "prompt": "边界框左上角 $(10,20)$、右下角 $(50,80)$。按（中心 x, 中心 y, 宽, 高）表示，中心 y 是多少？",
+       "answer": [
+        "50",
+        "50.0"
+       ],
+       "explain": "$(20+80)/2=50$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "检测与分类",
+       "prompt": "目标检测比图像分类多给出什么？",
+       "options": [
+        "图像的拍摄时间",
+        "每个目标的位置",
+        "整图的平均亮度",
+        "模型的训练轮数"
+       ],
+       "answer": 1,
+       "explain": "检测要同时回答是什么和在哪里。"
+      }
+     ]
+    },
+    {
+     "id": "anchor",
+     "kind": "lecture",
+     "title": "锚框",
+     "periods": 4,
+     "pages": [
+      {
+       "id": "anchor",
+       "title": "锚框"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "交并比",
+       "prompt": "两个 $2\\times2$ 的框，水平方向重叠一半（重叠区 $1\\times2$）。IoU 是多少？（分数或两位小数）",
+       "answer": [
+        "1/3",
+        "0.33"
+       ],
+       "explain": "交 2，并 $4+4-2=6$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "非极大值抑制",
+       "prompt": "非极大值抑制做什么？",
+       "options": [
+        "删去与高分框高度重叠的同类框",
+        "把所有框合并成整张图",
+        "挑出置信度最低的那个框并且只保留它",
+        "增加更多形状的锚框"
+       ],
+       "answer": 0,
+       "explain": "避免同一目标输出多个框。"
+      },
+      {
+       "id": "q3",
+       "type": "code",
+       "lang": "python",
+       "origin": "review",
+       "title": "计算 IoU",
+       "prompt": "每个框用 `x1 y1 x2 y2`（左上角、右下角）表示。两行输入两个框，输出它们的交并比，保留 4 位小数。\n\n样例输入：\n\n```text\n0 0 2 2\n1 0 3 2\n```\n\n输出：`0.3333`",
+       "starter": "a = list(map(float, input().split()))\nb = list(map(float, input().split()))\n# 计算 IoU\n",
+       "hint": "交集的宽是 min(右) - max(左)，小于 0 时按 0 算。",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0 0 2 2\n1 0 3 2\n",
+         "stdout": "0.3333\n"
+        },
+        {
+         "name": "不相交",
+         "stdin": "0 0 1 1\n2 2 3 3\n",
+         "stdout": "0.0000\n"
+        },
+        {
+         "name": "包含",
+         "stdin": "0 0 4 4\n1 1 3 3\n",
+         "stdout": "0.2500\n"
+        }
+       ],
+       "explain": "并集等于两框面积之和减去交集。宽或高算出负数时必须截成 0，否则不相交的框会得到错误的交集。"
+      }
+     ]
+    },
+    {
+     "id": "multiscale-object-detection",
+     "kind": "lecture",
+     "title": "多尺度目标检测",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "multiscale-object-detection",
+       "title": "多尺度目标检测"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "不同尺度",
+       "prompt": "检测小目标应更多依靠什么样的特征图？",
+       "options": [
+        "分辨率最低的最深层特征图",
+        "分辨率较高的浅层特征图",
+        "与输入无关的常数图",
+        "全局平均汇聚后的向量"
+       ],
+       "answer": 1,
+       "explain": "高分辨率图上锚框中心更密、感受野更小。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "锚框总数",
+       "prompt": "$4\\times4$ 的特征图，每个位置生成 3 个锚框，一共多少个？",
+       "answer": [
+        "48"
+       ],
+       "explain": "$16\\times3=48$。"
+      }
+     ]
+    },
+    {
+     "id": "object-detection-dataset",
+     "kind": "lecture",
+     "title": "目标检测数据集",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "object-detection-dataset",
+       "title": "目标检测数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "标签内容",
+       "prompt": "目标检测数据集的标签比分类标签多什么？",
+       "options": [
+        "像素的平均值",
+        "模型的预测分数",
+        "边界框坐标",
+        "图像文件大小"
+       ],
+       "answer": 2,
+       "explain": "每个目标给出类别和框。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "标签形状",
+       "prompt": "批量 32，每张图最多 1 个目标，每个目标用 5 个数（类别和 4 个坐标）。标签张量共多少个元素？",
+       "answer": [
+        "160"
+       ],
+       "explain": "形状 `(32, 1, 5)`。"
+      }
+     ]
+    },
+    {
+     "id": "ssd",
+     "kind": "lecture",
+     "title": "单发多框检测（SSD）",
+     "periods": 3,
+     "pages": [
+      {
+       "id": "ssd",
+       "title": "单发多框检测（SSD）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "类别预测通道",
+       "prompt": "每个像素有 4 个锚框，目标类别有 2 种。类别预测层（含背景类）每个像素要输出多少个值？",
+       "answer": [
+        "12"
+       ],
+       "explain": "$4\\times(2+1)=12$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "损失组成",
+       "prompt": "SSD 的损失由哪两部分组成？",
+       "options": [
+        "内容损失和风格损失",
+        "类别损失和偏移量损失",
+        "生成损失和判别损失",
+        "重构损失和对比损失"
+       ],
+       "answer": 1,
+       "explain": "每个锚框既要分类又要回归偏移。"
+      }
+     ]
+    },
+    {
+     "id": "rcnn",
+     "kind": "lecture",
+     "title": "区域卷积神经网络（R-CNN）系列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "rcnn",
+       "title": "区域卷积神经网络（R-CNN）系列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "Fast R-CNN",
+       "prompt": "Fast R-CNN 相对 R-CNN 的主要改进是什么？",
+       "options": [
+        "从此完全不再使用任何提议区域",
+        "整张图只做一次卷积前向传播",
+        "取消了边界框回归",
+        "把卷积层全部换成循环层"
+       ],
+       "answer": 1,
+       "explain": "R-CNN 对每个提议区域单独过一遍卷积网络，计算重复。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "Faster R-CNN",
+       "prompt": "Faster R-CNN 用什么替换了选择性搜索？",
+       "options": [
+        "双线性插值",
+        "全局平均汇聚",
+        "区域提议网络",
+        "非极大值抑制"
+       ],
+       "answer": 2,
+       "explain": "提议区域由可训练的网络产生。"
+      }
+     ]
+    },
+    {
+     "id": "semantic-segmentation-and-dataset",
+     "kind": "lecture",
+     "title": "语义分割和数据集",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "semantic-segmentation-and-dataset",
+       "title": "语义分割和数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "语义与实例",
+       "prompt": "图中有两只狗，语义分割会怎样标记它们的像素？",
+       "options": [
+        "都标为同一个「狗」类",
+        "分别标为两个不同个体",
+        "只标出较大的那一只",
+        "只给整张图一个标签"
+       ],
+       "answer": 0,
+       "explain": "区分个体是实例分割。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "裁剪而非缩放",
+       "prompt": "处理分割数据时用随机裁剪而不是缩放，原因是什么？",
+       "options": [
+        "裁剪后就不需要标签",
+        "缩放会让图片变成黑白",
+        "裁剪可以增加类别的种类",
+        "缩放后类别标签难以和像素精确对应"
+       ],
+       "answer": 3,
+       "explain": "标签是逐像素的类别号，插值会产生错误的类别。"
+      }
+     ]
+    },
+    {
+     "id": "transposed-conv",
+     "kind": "lecture",
+     "title": "转置卷积",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "transposed-conv",
+       "title": "转置卷积"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "输出尺寸",
+       "prompt": "$2\\times2$ 输入、$2\\times2$ 核、步幅 1、无填充的转置卷积，输出边长是多少？",
+       "answer": [
+        "3"
+       ],
+       "explain": "$2+2-1=3$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "常见用途",
+       "prompt": "转置卷积常用来做什么？",
+       "options": [
+        "对序列做词元化",
+        "增大特征图的高和宽",
+        "减少训练集样本数",
+        "把概率变成类别下标"
+       ],
+       "answer": 1,
+       "explain": "用于分割等需要上采样的任务。"
+      }
+     ]
+    },
+    {
+     "id": "fcn",
+     "kind": "lecture",
+     "title": "全卷积网络",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "fcn",
+       "title": "全卷积网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "结构顺序",
+       "prompt": "全卷积网络的处理顺序是哪个？",
+       "options": [
+        "抽特征、全局汇聚、输出单个类别",
+        "循环层编码、束搜索解码、再做汇聚",
+        "先用转置卷积放大、再全连接分类、最后抽特征",
+        "抽特征、1×1 卷积改通道、转置卷积放大"
+       ],
+       "answer": 3,
+       "explain": "输出与输入同高宽，每个像素一个类别分数向量。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "输出通道",
+       "prompt": "数据集有 21 个类别（含背景），FCN 最终输出有几个通道？",
+       "answer": [
+        "21"
+       ],
+       "explain": "每个类别一个通道。"
+      }
+     ]
+    },
+    {
+     "id": "neural-style",
+     "kind": "lecture",
+     "title": "风格迁移",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "neural-style",
+       "title": "风格迁移"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么在更新",
+       "prompt": "风格迁移训练中，被优化更新的是什么？",
+       "options": [
+        "预训练网络的权重",
+        "合成图像的像素",
+        "内容图像的标签",
+        "风格图像的像素"
+       ],
+       "answer": 1,
+       "explain": "预训练网络只用来抽特征，参数固定。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "格拉姆矩阵",
+       "prompt": "格拉姆矩阵用来刻画什么？",
+       "options": [
+        "图像的文件格式",
+        "相邻像素的噪声",
+        "风格（通道间的相关性）",
+        "内容（目标的精确位置）"
+       ],
+       "answer": 2,
+       "explain": "全变分损失才是针对噪点的。"
+      }
+     ]
+    },
+    {
+     "id": "kaggle-cifar10",
+     "kind": "lecture",
+     "title": "实战 Kaggle 比赛：图像分类 (CIFAR-10)",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "kaggle-cifar10",
+       "title": "实战 Kaggle 比赛：图像分类 (CIFAR-10)"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "类别数",
+       "prompt": "CIFAR-10 有几个类别？",
+       "answer": [
+        "10"
+       ],
+       "explain": "名称里的 10 就是类别数。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "验证集",
+       "prompt": "比赛中从训练数据里分出验证集，用途是什么？",
+       "options": [
+        "直接当作最终排名依据",
+        "选择超参数和比较模型",
+        "代替 Kaggle 的测试标签",
+        "增加可用于训练的样本"
+       ],
+       "answer": 1,
+       "explain": "测试标签拿不到，需要自己留一份数据评估。"
+      }
+     ]
+    },
+    {
+     "id": "kaggle-dog",
+     "kind": "lecture",
+     "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "kaggle-dog",
+       "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "迁移学习",
+       "prompt": "这一节训练时的做法是什么？",
+       "options": [
+        "用预训练模型抽特征，只训自定义输出层",
+        "从随机初始化开始训练全部层",
+        "只用线性回归直接拟合像素",
+        "不训练任何参数直接提交"
+       ],
+       "answer": 0,
+       "explain": "数据来自 ImageNet 子集，预训练特征很合适，也省计算。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "品种数",
+       "prompt": "该比赛要识别多少个犬种？（书中给出的类别数）",
+       "answer": [
+        "120"
+       ],
+       "explain": "ImageNet Dogs 子集共 120 类。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nlp-pretraining",
+   "title": "第 14 章：自然语言处理预训练（选学）",
+   "items": [
+    {
+     "id": "word2vec",
+     "kind": "lecture",
+     "title": "词嵌入（word2vec）",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "word2vec",
+       "title": "词嵌入（word2vec）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "跳元模型",
+       "prompt": "跳元模型（Skip-Gram）的预测方向是什么？",
+       "options": [
+        "用句子预测情感类别",
+        "用词的长度预测词频",
+        "用中心词预测周围的上下文词",
+        "用周围的全部上下文词预测中心词"
+       ],
+       "answer": 2,
+       "explain": "连续词袋模型才是用上下文预测中心词。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "独热向量的问题",
+       "prompt": "为什么不直接用独热向量表示词义？",
+       "options": [
+        "独热向量无法放进计算机",
+        "任意两个不同词的余弦相似度都是 0",
+        "独热向量只能表示动词",
+        "独热向量长度总是等于 1"
+       ],
+       "answer": 1,
+       "explain": "它不能表达词与词的相近程度。"
+      }
+     ]
+    },
+    {
+     "id": "approx-training",
+     "kind": "lecture",
+     "title": "近似训练",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "approx-training",
+       "title": "近似训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么近似",
+       "prompt": "负采样和分层 softmax 要解决什么问题？",
+       "options": [
+        "词表太小导致无法计算梯度",
+        "完整 softmax 要对整个词表求和，代价高",
+        "词向量无法进行点积",
+        "句子长度超过了显存"
+       ],
+       "answer": 1,
+       "explain": "词表常有几十万词。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "树高",
+       "prompt": "词表有 1024 个词，用完全二叉树做分层 softmax，从根到叶要做多少次二分决策？",
+       "answer": [
+        "10"
+       ],
+       "explain": "$\\log_2 1024=10$。"
+      }
+     ]
+    },
+    {
+     "id": "word-embedding-dataset",
+     "kind": "lecture",
+     "title": "用于预训练词嵌入的数据集",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "word-embedding-dataset",
+       "title": "用于预训练词嵌入的数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "下采样",
+       "prompt": "对高频词做下采样的理由是什么？",
+       "options": [
+        "低频词完全没有用处",
+        "高频词会让词向量变成负数",
+        "高频词在词表中找不到索引",
+        "如 the 之类的词提供的信息少且占比大"
+       ],
+       "answer": 3,
+       "explain": "丢弃部分高频词能加快训练。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "上下文词",
+       "prompt": "句子 `a b c d e`，中心词 `c`，窗口大小 2。上下文词有几个？",
+       "answer": [
+        "4"
+       ],
+       "explain": "左右各 2 个。"
+      }
+     ]
+    },
+    {
+     "id": "word2vec-pretraining",
+     "kind": "lecture",
+     "title": "预训练 word2vec",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "word2vec-pretraining",
+       "title": "预训练 word2vec"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "嵌入参数",
+       "prompt": "词表大小 20、词向量维度 4 的嵌入层，权重有多少个元素？",
+       "answer": [
+        "80"
+       ],
+       "explain": "形状 `(20, 4)`。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "相似词",
+       "prompt": "训练后怎样找与某词语义相近的词？",
+       "options": [
+        "比较首字母是否相同",
+        "比较在词表里的序号差",
+        "比较两个词的拼写长度",
+        "比较词向量的余弦相似度"
+       ],
+       "answer": 3,
+       "explain": "向量方向越接近，用法越相似。"
+      }
+     ]
+    },
+    {
+     "id": "glove",
+     "kind": "lecture",
+     "title": "全局向量的词嵌入（GloVe）",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "glove",
+       "title": "全局向量的词嵌入（GloVe）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "损失函数",
+       "prompt": "GloVe 用什么损失来拟合全局共现统计？",
+       "options": [
+        "交叉熵损失",
+        "平方损失",
+        "零一损失",
+        "合页损失"
+       ],
+       "answer": 1,
+       "explain": "拟合共现次数的对数，避免交叉熵对稀有事件的问题。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "对称性",
+       "prompt": "GloVe 中一个词的中心词向量和上下文词向量有什么关系？",
+       "options": [
+        "互为相反数",
+        "维度必须不同",
+        "数学上等价",
+        "一个恒为零"
+       ],
+       "answer": 2,
+       "explain": "共现矩阵对称；实践中常取两者之和。"
+      }
+     ]
+    },
+    {
+     "id": "subword-embedding",
+     "kind": "lecture",
+     "title": "子词嵌入",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "subword-embedding",
+       "title": "子词嵌入"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "fastText",
+       "prompt": "fastText 怎样表示一个中心词？",
+       "options": [
+        "首字母的向量",
+        "词频的倒数",
+        "其子词向量之和",
+        "单个独立的独热向量"
+       ],
+       "answer": 2,
+       "explain": "因此罕见词和词表外的词也能从子词得到表示。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "BPE 合并",
+       "prompt": "字符序列中相邻对出现次数为：`t a` 5 次、`a s` 3 次、`s t` 4 次。字节对编码第一步合并哪一对？（按 `x y` 格式填）",
+       "answer": [
+        "t a",
+        "ta"
+       ],
+       "explain": "贪心地合并最频繁的连续符号对。"
+      }
+     ]
+    },
+    {
+     "id": "similarity-analogy",
+     "kind": "lecture",
+     "title": "词的相似性和类比任务",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "similarity-analogy",
+       "title": "词的相似性和类比任务"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "类比",
+       "prompt": "用词向量解「man 对 woman 如同 son 对 ？」，应找与哪个向量最接近的词？",
+       "options": [
+        "man − son − woman",
+        "son − woman − man",
+        "man + woman + son",
+        "son + woman − man"
+       ],
+       "answer": 3,
+       "explain": "把「男到女」的差向量加到 son 上。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "余弦相似度",
+       "prompt": "向量 $(1,0)$ 与 $(0,3)$ 的余弦相似度是多少？",
+       "answer": [
+        "0",
+        "0.0"
+       ],
+       "explain": "点积为 0。"
+      }
+     ]
+    },
+    {
+     "id": "bert",
+     "kind": "lecture",
+     "title": "BERT：双向编码器表示",
+     "periods": 3,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bert",
+       "title": "BERT：双向编码器表示"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "嵌入组成",
+       "prompt": "BERT 的输入嵌入是几种嵌入之和？",
+       "answer": [
+        "3"
+       ],
+       "explain": "词元嵌入、片段嵌入和位置嵌入。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "上下文敏感",
+       "prompt": "BERT 与 word2vec 表示的关键区别是什么？",
+       "options": [
+        "BERT 只能从左向右读取",
+        "BERT 不使用注意力机制",
+        "同一个词在不同句子里表示不同",
+        "每个词永远只有一个固定向量"
+       ],
+       "answer": 2,
+       "explain": "BERT 用 Transformer 编码器做双向编码。"
+      }
+     ]
+    },
+    {
+     "id": "bert-dataset",
+     "kind": "lecture",
+     "title": "用于预训练 BERT 的数据集",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bert-dataset",
+       "title": "用于预训练 BERT 的数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "两个任务",
+       "prompt": "BERT 预训练数据要为哪两个任务生成样本？",
+       "options": [
+        "掩蔽语言模型和下一句预测",
+        "多语言的机器翻译和端到端语音识别",
+        "目标检测和语义分割",
+        "情感分析和问答"
+       ],
+       "answer": 0,
+       "explain": "后几项是下游任务或其他领域。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "掩蔽数量",
+       "prompt": "书中按词元数的 15% 做掩蔽预测。一个长 20 的序列预测几个词元？",
+       "answer": [
+        "3"
+       ],
+       "explain": "$20\\times15\\%=3$。"
+      }
+     ]
+    },
+    {
+     "id": "bert-pretraining",
+     "kind": "lecture",
+     "title": "预训练 BERT",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "bert-pretraining",
+       "title": "预训练 BERT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "总损失",
+       "prompt": "预训练时的总损失是什么？",
+       "options": [
+        "下游任务的分类损失",
+        "只有词向量的范数",
+        "只有下一句预测这一个任务的损失",
+        "两个预训练任务损失之和"
+       ],
+       "answer": 3,
+       "explain": "掩蔽语言模型和下一句预测同时训练。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "同词异义",
+       "prompt": "用预训练 BERT 表示两个句子里的 `crane`（鹤 / 起重机），向量会怎样？",
+       "options": [
+        "两个向量不同",
+        "两个向量必然相同",
+        "两个向量都为零",
+        "后者是前者的相反数"
+       ],
+       "answer": 0,
+       "explain": "表示依赖上下文。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nlp-applications",
+   "title": "第 15 章：自然语言处理应用（选学）",
+   "items": [
+    {
+     "id": "sentiment-analysis-and-dataset",
+     "kind": "lecture",
+     "title": "情感分析及数据集",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sentiment-analysis-and-dataset",
+       "title": "情感分析及数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "任务类型",
+       "prompt": "书中的影评情感分析属于什么任务？",
+       "options": [
+        "文本对之间的关系判断",
+        "单个文本序列的分类",
+        "图像分类",
+        "逐词元打标签"
+       ],
+       "answer": 1,
+       "explain": "把变长文本映射到固定类别。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "截断",
+       "prompt": "长度 620 个词元的评论按 `num_steps=500` 处理后长度是多少？",
+       "answer": [
+        "500"
+       ],
+       "explain": "超出部分截断，不足的填充。"
+      }
+     ]
+    },
+    {
+     "id": "sentiment-analysis-rnn",
+     "kind": "lecture",
+     "title": "情感分析：使用循环神经网络",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sentiment-analysis-rnn",
+       "title": "情感分析：使用循环神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "文本表示",
+       "prompt": "书中怎样从双向循环网络得到整段文本的表示？",
+       "options": [
+        "取词表里最常见的词",
+        "把所有词元索引相加",
+        "只取第一个词的词向量",
+        "连结初始和最终时间步的隐状态"
+       ],
+       "answer": 3,
+       "explain": "再接全连接层分类。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "冻结词向量",
+       "prompt": "加载预训练词向量后训练时不更新它们，做法是什么？",
+       "options": [
+        "把其权重的 `requires_grad` 设为 False",
+        "把学习率设为负数",
+        "删除嵌入层",
+        "把词向量全部置零"
+       ],
+       "answer": 0,
+       "explain": "不需要梯度就不会被更新。"
+      }
+     ]
+    },
+    {
+     "id": "sentiment-analysis-cnn",
+     "kind": "lecture",
+     "title": "情感分析：使用卷积神经网络",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "sentiment-analysis-cnn",
+       "title": "情感分析：使用卷积神经网络"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "text",
+       "origin": "review",
+       "title": "一维互相关",
+       "prompt": "输入 `[0,1,2,3]`，核 `[1,2]`。输出的最后一个元素是多少？",
+       "answer": [
+        "8"
+       ],
+       "explain": "$2\\times1+3\\times2=8$。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "最大时间汇聚",
+       "prompt": "最大时间汇聚层的作用是什么？",
+       "options": [
+        "让序列长度加倍",
+        "在词表维度做归一化",
+        "把序列按时间倒序排列",
+        "每个通道在时间维取最大值"
+       ],
+       "answer": 3,
+       "explain": "因此各通道可以有不同的时间步数。"
+      }
+     ]
+    },
+    {
+     "id": "natural-language-inference-and-dataset",
+     "kind": "lecture",
+     "title": "自然语言推断与数据集",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "natural-language-inference-and-dataset",
+       "title": "自然语言推断与数据集"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "判断关系",
+       "prompt": "前提「两个人在拥抱」，假设「两个人在表达好感」。关系是什么？",
+       "options": [
+        "无法归类到任何一种",
+        "中性",
+        "矛盾",
+        "蕴涵"
+       ],
+       "answer": 3,
+       "explain": "假设可以从前提推断出来。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "类别数",
+       "prompt": "自然语言推断的关系分几类？",
+       "answer": [
+        "3"
+       ],
+       "explain": "蕴涵、矛盾、中性。"
+      }
+     ]
+    },
+    {
+     "id": "natural-language-inference-attention",
+     "kind": "lecture",
+     "title": "自然语言推断：使用注意力",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "natural-language-inference-attention",
+       "title": "自然语言推断：使用注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "三个步骤",
+       "prompt": "可分解注意力模型的三步依次是什么？",
+       "options": [
+        "编码、解码、搜索",
+        "注意、比较、聚合",
+        "采样、掩蔽、重排",
+        "卷积、汇聚、分类"
+       ],
+       "answer": 1,
+       "explain": "先软对齐词元，再逐对比较，最后汇总判断。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "软对齐",
+       "prompt": "这里的「软对齐」是什么意思？",
+       "options": [
+        "删去两句中相同的词",
+        "按词的拼音排序",
+        "用注意力权重做加权平均来对应词元",
+        "要求两句话逐词一一对应"
+       ],
+       "answer": 2,
+       "explain": "权重大的词元被认为更相关。"
+      }
+     ]
+    },
+    {
+     "id": "finetuning-bert",
+     "kind": "lecture",
+     "title": "微调 BERT：序列级与词元级应用",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "finetuning-bert",
+       "title": "微调 BERT：序列级与词元级应用"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "单文本分类",
+       "prompt": "用 BERT 做单文本分类时，用哪个位置的表示接全连接层？",
+       "options": [
+        "`<mask>` 词元",
+        "每个标点符号",
+        "最后一个 `<pad>`",
+        "`<cls>` 词元"
+       ],
+       "answer": 3,
+       "explain": "该位置汇总整个输入。"
+      },
+      {
+       "id": "q2",
+       "type": "choice",
+       "origin": "review",
+       "title": "问答",
+       "prompt": "书中问答任务让 BERT 预测什么？",
+       "options": [
+        "答案片段的开始和结束位置",
+        "逐字生成一段新的回答",
+        "问题的情感极性",
+        "段落的词数"
+       ],
+       "answer": 0,
+       "explain": "答案是段落中的一段文本。"
+      }
+     ]
+    },
+    {
+     "id": "natural-language-inference-bert",
+     "kind": "lecture",
+     "title": "自然语言推断：微调 BERT",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "natural-language-inference-bert",
+       "title": "自然语言推断：微调 BERT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q1",
+       "type": "choice",
+       "origin": "review",
+       "title": "参数更新",
+       "prompt": "微调 BERT 做推断任务时参数如何更新？",
+       "options": [
+        "预训练参数微调，新增输出层从头学",
+        "所有参数都重新随机初始化",
+        "只更新词表，不更新权重",
+        "全部冻结，不做任何更新"
+       ],
+       "answer": 0,
+       "explain": "仅与预训练损失相关的参数不会更新。"
+      },
+      {
+       "id": "q2",
+       "type": "text",
+       "origin": "review",
+       "title": "特殊词元",
+       "prompt": "前提和假设拼成一个 BERT 输入时，`<cls>` 和 `<sep>` 一共要预留几个位置？",
+       "answer": [
+        "3"
+       ],
+       "explain": "1 个 `<cls>` 和 2 个 `<sep>`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

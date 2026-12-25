@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "感受野",
+  "prompt": "连续两个 $3\\times3$（步幅 1）卷积层，输出的一个元素能看到输入中多大的正方形区域？填边长。",
+  "answer": [
+   "5"
+  ],
+  "explain": "每多一层 $3\\times3$ 边长增加 2：$3+2=5$。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "VGG 块",
+  "prompt": "一个 VGG 块由什么组成？",
+  "options": [
+   "若干个带 ReLU 的 3×3 卷积层，后接最大汇聚层",
+   "一个 11×11 卷积层，后接三个全连接层",
+   "四条并行路径，最后在通道维上连结",
+   "两个卷积层加上一条恒等的跨层连接"
+  ],
+  "answer": 0,
+  "explain": "其余描述分别对应 AlexNet 开头、Inception 块和残差块。"
+ }
+]

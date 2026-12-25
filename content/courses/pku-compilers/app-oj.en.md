@@ -18,9 +18,9 @@ The online judge system is used in a way similar to other Online Judging systems
 
 You can use the issued account to log in to the code hosting platform of the online judge platform ([eduxiji.gitlab.net](https://gitlab.eduxiji.net)), and then create a new repo. After that, you can submit code to the code hosting platform following the general Git workflow.
 
-!> **Warning:** Please be sure to set the visibility of the repo you create to “Private”, otherwise everyone will be able to see the code you submit on the platform!
-<br><br>
-In addition, the platform's GitLab **does not support SSH login**. When cloning repositories from the platform or submitting code to the platform, please be sure to use HTTPS.
+> **Warning:** Please be sure to set the visibility of the repo you create to “Private”, otherwise everyone will be able to see the code you submit on the platform!
+>
+> In addition, the platform's GitLab **does not support SSH login**. When cloning repositories from the platform or submitting code to the platform, please be sure to use HTTPS.
 
 ## Logging In to the Online Judge System
 

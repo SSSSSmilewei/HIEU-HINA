@@ -1,0 +1,36 @@
+[
+ {
+  "id": "q-room",
+  "type": "choice",
+  "origin": "official",
+  "title": "依赖变化的顺序",
+  "prompt": "`roomId` 从 `'general'` 变为 `'travel'`，依赖为 `[roomId]` 的聊天 Effect 会怎样？",
+  "options": [
+   "先用旧值清理（断开 general），再用新值执行（连接 travel）",
+   "先连接 travel，再断开 general",
+   "只连接 travel，不断开旧连接",
+   "整个组件卸载后重新挂载"
+  ],
+  "answer": 0,
+  "explain": "每次重新同步都先停止上一次，再开始新的。"
+ },
+ {
+  "id": "q-reactive",
+  "type": "choice",
+  "origin": "official",
+  "title": "哪些是依赖",
+  "prompt": "组件内有下面这些值，都在 Effect 里使用。哪些是响应式值，必须写进依赖？（多选）",
+  "options": [
+   "作为 prop 传入的 `roomId`",
+   "用 `useState` 声明的 `message`",
+   "组件体内由 prop 算出的 `url`",
+   "组件外声明的常量 `SERVER`"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "props、state 以及组件体内由它们算出的值都可能在重新渲染时变化；组件外的常量不会。"
+ }
+]

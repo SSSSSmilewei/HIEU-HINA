@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-hatch",
+  "type": "choice",
+  "origin": "review",
+  "title": "何时用 Effect",
+  "prompt": "下面哪件事属于需要 Effect 的场景？",
+  "options": [
+   "组件出现后连接聊天服务器，消失时断开",
+   "根据 `firstName` 和 `lastName` 算全名",
+   "用户点击「购买」时发送订单请求",
+   "根据搜索词过滤一个已有数组"
+  ],
+  "answer": 0,
+  "explain": "Effect 用于与外部系统同步。计算放渲染里，用户操作引起的事放事件处理函数里。"
+ }
+]

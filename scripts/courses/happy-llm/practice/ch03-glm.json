@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-glmtask",
+  "type": "choice",
+  "origin": "review",
+  "title": "GLM 的遮蔽方式",
+  "prompt": "GLM 预训练任务与 BERT 的 MLM 相比，关键区别是什么？",
+  "options": [
+   "一次遮住连续的一段，并在段内按顺序逐个生成",
+   "一次只遮住一个 token，且不利用下文",
+   "完全不遮蔽，只判断句子顺序",
+   "遮住整篇文档后要求模型翻译"
+  ],
+  "answer": 0,
+  "explain": "它把完形填空（利用上下文）与自回归（按顺序生成）结合起来。"
+ },
+ {
+  "id": "q-postnorm",
+  "type": "choice",
+  "origin": "review",
+  "title": "GLM 用哪种归一化位置",
+  "prompt": "本页列出的 GLM 与 GPT 的差异中，归一化方面是哪一条？",
+  "options": [
+   "GLM 使用 Post Norm，即先做残差相加再做 LayerNorm",
+   "GLM 使用 Pre Norm，即先做 LayerNorm 再进子层",
+   "GLM 完全去掉了归一化层",
+   "GLM 把 LayerNorm 换成 Batch Norm"
+  ],
+  "answer": 0,
+  "explain": "GPT、LLaMA 采用 Pre Norm，GLM 论文选择 Post Norm。"
+ },
+ {
+  "id": "q-glm2",
+  "type": "choice",
+  "origin": "review",
+  "title": "ChatGLM2 的选择",
+  "prompt": "从 ChatGLM2 起，预训练任务有什么变化？",
+  "options": [
+   "回到传统的因果语言模型（CLM）任务",
+   "全面改用下一句预测（NSP）任务，让模型判断两段文本是否相连",
+   "只用 MLM，放弃自回归",
+   "不再做预训练，直接微调"
+  ],
+  "answer": 0,
+  "explain": "超大规模预训练下 CLM 优势明显，GLM 任务只在第一代使用。"
+ }
+]

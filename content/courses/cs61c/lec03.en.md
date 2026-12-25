@@ -23,7 +23,7 @@ Let's understand a little bit about the basics of computer organization. One of 
 
 The ENIAC was the first electronic general-purpose computer. Following World War II, it was often used to compute trajectories of ballistics. It multiplied in 2.8 milliseconds! The problem is, it took two or three days to program.
 
-Note the patch cords in fig-eniac; after reading the schematic, a human would write the patch cords. Not to mention—vacuum tubes were breaking all the time.
+Note the patch cords in the figure above; after reading the schematic, a human would write the patch cords. Not to mention—vacuum tubes were breaking all the time.
 
 Let's take a moment to also recognize the folks you see in the picture. Many of the first programmers were **computers**:
 
@@ -40,7 +40,7 @@ Next, the **EDSAC** at Cambridge (1949) was the first general **stored-program**
 
 *The EDSAC (Electronic Delay Storage Automatic Calculator) was one of the first general stored-program computers, completed in 1949. [Wikipedia](https://en.wikipedia.org/wiki/EDSAC)*
 
-Notice that fig-edsac no longer has patch cords. The EDSAC was designed around an astounding concept: the **stored program**, meaning that data doesn't just have to represent numbers; it can represent the program itself. It meant that bits can be bits, and bits can be a program, too. Nowadays, we take this concept for granted; we download an app on our phone and we don't even think about it.
+Notice that the figure above no longer has patch cords. The EDSAC was designed around an astounding concept: the **stored program**, meaning that data doesn't just have to represent numbers; it can represent the program itself. It meant that bits can be bits, and bits can be a program, too. Nowadays, we take this concept for granted; we download an app on our phone and we don't even think about it.
 
 Side note: At the time, the notion of the 8-bit byte was less standard. The EDSAC used 35-bit binary two’s complement **words** to represent a range of information, from integers to program instructions.
 
@@ -48,7 +48,7 @@ Side note: At the time, the notion of the 8-bit byte was less standard. The EDSA
 
 > Abstraction. Anything can be a number: data, numbers, instructions, etc.
 
-Throughout this course, we will see how all of the layers in fig-great-idea-abstraction are tied together by this idea.
+Throughout this course, we will see how all of the layers in the figure below are tied together by this idea.
 
 ![Hierarchical diagram of computer abstraction with five stacked levels from top to bottom: a high-level language program (C code snippet), RISC-V assembly, binary machine language, a hardware architecture block diagram of the processor datapath and memory interfaces, and a logic-circuit level with gate-level schematics. Arrows or grouping show that each upper layer compiles or refines into the next, ending at physical gates that implement the ISA.](https://notes.cs61c.org/content/c-basics/images/great-idea-abstraction.png)
 
@@ -56,7 +56,7 @@ Throughout this course, we will see how all of the layers in fig-great-idea-abst
 
 ### High-level programming languages
 
-In fig-great-idea-abstraction, we refer to C as a high-level language. This will seem ridiculous to you: After all, Python is high-level, and C is low-level. A **high-level programming language** is a language that often deals with variables, loops, etc., instead of the specifics of processor architecture.
+In the figure above, we refer to C as a high-level language. This will seem ridiculous to you: After all, Python is high-level, and C is low-level. A **high-level programming language** is a language that often deals with variables, loops, etc., instead of the specifics of processor architecture.
 
 High-level language code compiles down to **assembly code**, which then is then assembled into **machine code** (i.e., bits). We will revisit these two low-level program representations very soon.
 
@@ -270,7 +270,7 @@ $ gdb hello_world
 
 ### C vs. Java
 
-tab-c-vs-java below is adapted from the [C Programming vs. Java Programming](https://introcs.cs.princeton.edu/java/faq/c2java.html) table, created for Princeton University's introductory CS sequence. Hover over the footnote for more information about each row.
+The table below is adapted from the [C Programming vs. Java Programming](https://introcs.cs.princeton.edu/java/faq/c2java.html) table, created for Princeton University's introductory CS sequence. Hover over the footnote for more information about each row.
 
 | Feature | C | Java |
 | :--- | :--- | :--- |
@@ -413,7 +413,7 @@ A variable's type is fixed at compile-time and cannot change for the duration of
 > `sizeof(arg)` is **not a function call**! Instead, the C compiler resolves every `sizeof(arg)` value to the size of a data type or variable `arg`, in **bytes** and continues compiling the resulting program.
 >
 
-While types of variables can't change, you can typecast values and define new variable types. This is discussed in the [laundry list](sec-laundry-list=).
+While types of variables can't change, you can typecast values and define new variable types. This is discussed in the [laundry list](#sec-laundry-list).
 
 #### Sizes of Integer Types
 
@@ -734,11 +734,6 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **False.** Reasonable compilation time, excellent run-time performance. It optimizes for a given processor type and operating system.
-
-
-
-<!--See: [Lecture 3 Slide 18](https://docs.google.com/presentation/d/1Wx65MzIzJa-dJvrE2IwTm7EGNP0DmiXi1haFtBj69No/edit?slide=id.g32e1ad37bb7_0_314#slide=id.g32e1ad37bb7_0_314)-->
 
 </details>

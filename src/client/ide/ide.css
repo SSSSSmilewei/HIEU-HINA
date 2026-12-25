@@ -1875,7 +1875,7 @@ html.ide-dragging * {
   border-color: var(--ide-accent);
   color: var(--ide-accent);
 }
-@media (max-width: 720px) {
+@media (max-width: 899px) {
   .oj-bank {
     flex-direction: column;
     gap: 12px;
@@ -1898,6 +1898,8 @@ html.ide-dragging * {
   .oj-list-item.on {
     border-bottom-color: var(--ide-accent);
   }
+}
+@media (max-width: 720px) {
   .oj-col-tags,
   .oj-id {
     display: none;

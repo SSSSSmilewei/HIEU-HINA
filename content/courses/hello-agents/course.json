@@ -1,0 +1,3890 @@
+{
+ "format": "hiana-course@1",
+ "slug": "hello-agents",
+ "title": "Hello-Agents：从零开始构建智能体",
+ "titleEn": "Hello-Agents",
+ "category": "人工智能",
+ "provider": "Datawhale",
+ "instructors": [
+  "陈思州",
+  "孙韬",
+  "姜舒凡",
+  "Datawhale 开源社区"
+ ],
+ "language": "Python",
+ "prerequisites": "会写 Python（函数、类、装包）；调用过一次大模型 API",
+ "difficulty": 3,
+ "hours": "约 60 小时",
+ "summary": "Datawhale 开源的中文智能体教程：从概念和经典范式（ReAct、Plan-and-Solve、Reflection）讲到自己动手写框架、记忆与检索、上下文工程、通信协议和三个综合项目。",
+ "tags": [
+  "大模型",
+  "智能体",
+  "Python"
+ ],
+ "license": "正文、插图与代码 © Hello-Agents 作者与 Datawhale 社区，CC BY-NC-SA 4.0；站内排版转换、学习指南与自编练手题 海纳协会，按同一协议共享",
+ "intro": {
+  "community": "《Hello-Agents》是 Datawhale 社区开源的智能体教程，中文原著。它关注 AI 原生的智能体：先把智能体的原理和经典范式讲清楚，再带你基于 OpenAI 兼容接口写一个自己的框架，最后做旅行助手、深度研究、赛博小镇等综合项目。\n\n**适合谁**\n\n- 会写 Python、调用过大模型 API，想弄明白智能体到底怎么工作的同学；\n- 用过一些智能体框架，想知道框架里面在做什么的人。\n\n第 5 章（低代码平台）、第 11 章（强化学习训练）、第 12 章（评估）、第 15 章（赛博小镇）在本站设为选学。站内只收中文版。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "datawhalechina/hello-agents",
+   "url": "https://github.com/datawhalechina/hello-agents"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "官方在线阅读",
+   "url": "https://datawhalechina.github.io/hello-agents/"
+  },
+  {
+   "kind": "repo",
+   "label": "源码仓库（含各章配套代码）",
+   "url": "https://github.com/datawhalechina/hello-agents"
+  },
+  {
+   "kind": "textbook",
+   "label": "PDF 下载（官方 Releases）",
+   "url": "https://github.com/datawhalechina/hello-agents/releases"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "preface",
+     "kind": "reading",
+     "title": "原书前言",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "preface",
+       "title": "原书前言"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch01",
+   "title": "第 1 章：初识智能体",
+   "group": "第一部分：智能体与语言模型基础",
+   "items": [
+    {
+     "id": "ch01-agent",
+     "kind": "lecture",
+     "title": "1.1 什么是智能体？",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-agent",
+       "title": "1.1 什么是智能体？"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-reflex",
+       "type": "choice",
+       "origin": "review",
+       "title": "恒温器属于哪类",
+       "prompt": "一个恒温器只按「当前室温高于设定值就开制冷」工作，不记录任何过去的读数。它属于哪一类智能体？",
+       "options": [
+        "简单反射智能体",
+        "基于模型的反射智能体",
+        "基于目标的智能体",
+        "学习型智能体"
+       ],
+       "answer": 0,
+       "explain": "它只看当前感知、按固定规则动作，没有内部状态。基于模型的智能体会维护对看不见部分的估计，学习型智能体会根据结果改自己的规则。"
+      },
+      {
+       "id": "q-utility",
+       "type": "choice",
+       "origin": "review",
+       "title": "多个目标要权衡",
+       "prompt": "导航系统既要时间短，又要省油，还要避开拥堵，需要在几条路线之间权衡。最贴切的描述是哪一类？",
+       "options": [
+        "简单反射智能体：遇到红色路段就按固定规则换一条",
+        "基于模型的反射智能体：记住路况之后照原路走",
+        "基于效用的智能体：给每种结果打分，选期望分数最高的",
+        "基于目标的智能体：只要路线能到达终点，选哪条都一样"
+       ],
+       "answer": 2,
+       "explain": "目标只回答「到没到」，不能比较两条都能到达的路线；效用给出好坏的程度，才能做权衡。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-loop",
+     "kind": "lecture",
+     "title": "1.2 智能体的构成与运行原理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-loop",
+       "title": "1.2 智能体的构成与运行原理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-peas",
+       "type": "text",
+       "origin": "review",
+       "title": "PEAS 里的 A",
+       "prompt": "用 PEAS 模型描述任务环境时，字母 A 指什么？填中文。",
+       "answer": [
+        "执行器"
+       ],
+       "explain": "PEAS 依次是性能度量（Performance）、环境（Environment）、执行器（Actuators）、传感器（Sensors）。A 不是 Action。"
+      },
+      {
+       "id": "q-obs",
+       "type": "choice",
+       "origin": "review",
+       "title": "工具返回之后",
+       "prompt": "智能体输出 `Action: get_weather(city=\"北京\")`，解析器调用函数，拿到一段天气 JSON。下一步通常应该做什么？",
+       "options": [
+        "把原始 JSON 不加处理地当作最终答案返回给用户，然后立即结束整个循环",
+        "把结果整理成 Observation 文本，交回给模型进行下一轮思考",
+        "让模型自己想象天气数据，和返回结果对照后取平均",
+        "丢掉结果，用同样的提示词让模型重新生成一次 Action"
+       ],
+       "answer": 1,
+       "explain": "行动改变环境后要有观察反馈，模型下一轮的思考依赖这个观察。没有 Observation，循环就断了。"
+      },
+      {
+       "id": "c-action",
+       "type": "code",
+       "origin": "review",
+       "title": "解析 Action 行",
+       "prompt": "从模型输出里找出第一行以 `Action:` 开头的内容并解析。输入是任意多行文本。\n\n- 若是 `Action: Finish[答案]`，输出 `FINISH 答案`；\n- 若是 `Action: 函数名(k=\"v\", ...)`，输出 `CALL 函数名`，再按出现顺序每行输出一个 `k=v`；\n- 没有 `Action:` 行，输出 `ERROR`。\n\n样例输入：\n```\nThought: 先查天气。\nAction: get_weather(city=\"北京\")\n```\n样例输出：\n```\nCALL get_weather\ncity=北京\n```",
+       "lang": "python",
+       "starter": "import sys, re\n\ntext = sys.stdin.read()\n# 在这里解析\nprint(\"ERROR\")\n",
+       "tests": [
+        {
+         "name": "调用工具",
+         "stdin": "Thought: 先查天气。\nAction: get_weather(city=\"北京\")\n",
+         "stdout": "CALL get_weather\ncity=北京\n"
+        },
+        {
+         "name": "两个参数",
+         "stdin": "Action: get_attraction(city=\"北京\", weather=\"Sunny\")\n",
+         "stdout": "CALL get_attraction\ncity=北京\nweather=Sunny\n"
+        },
+        {
+         "name": "结束",
+         "stdin": "Thought: 够了。\nAction: Finish[推荐颐和园]\n",
+         "stdout": "FINISH 推荐颐和园\n"
+        },
+        {
+         "name": "没有 Action",
+         "stdin": "我觉得今天天气不错。\n",
+         "stdout": "ERROR\n"
+        }
+       ],
+       "hint": "用 `re.search(..., re.M)` 找行首的 `Action:`，再分两种情况匹配。",
+       "explain": "解析模型输出时一定要处理格式不对的情况，模型不保证每次都照做。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-first-agent",
+     "kind": "lecture",
+     "title": "1.3 动手体验：5 分钟实现第一个智能体",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-first-agent",
+       "title": "1.3 动手体验：5 分钟实现第一个智能体"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-history",
+       "type": "choice",
+       "origin": "review",
+       "title": "prompt_history 的作用",
+       "prompt": "主循环里把每轮的模型输出和 `Observation` 都追加进 `prompt_history`，下一轮拼成完整提示词。如果删掉追加 `Observation` 的那一行，最可能发生什么？",
+       "options": [
+        "模型会自动记住上一次请求里的结果，运行不受影响",
+        "工具函数不会再被执行，因为解析器读不到 Action",
+        "模型调用接口时会直接抛出异常，循环立刻停止",
+        "模型看不到工具结果，可能反复调用同一个工具"
+       ],
+       "answer": 3,
+       "explain": "这类接口调用是无状态的，模型只知道这次请求里给它的内容。结果没写进历史，它就以为还没查过。"
+      },
+      {
+       "id": "q-maxloop",
+       "type": "choice",
+       "origin": "review",
+       "title": "for i in range(5)",
+       "prompt": "示例主循环写成 `for i in range(5)`，而不是 `while True`。主要为了什么？",
+       "options": [
+        "让输出固定分成五段，方便用正则表达式逐段解析",
+        "因为大语言模型接口规定同一段对话最多只能请求五次",
+        "保证列表里的每个工具恰好都被调用五次，让观察结果攒得足够多以后再回答",
+        "限制最大步数，避免模型一直不给出 Finish 时无限调用、持续花钱"
+       ],
+       "answer": 3,
+       "explain": "模型不保证会收敛。步数上限是最基本的保险，费用和时间都和调用次数直接相关。"
+      },
+      {
+       "id": "c-truncate",
+       "type": "code",
+       "origin": "review",
+       "title": "只保留第一对",
+       "prompt": "模型有时一次生成多对 Thought / Action，甚至自己编出 Observation。读入全部文本，只保留从开头到第一个 `Action:` 行（含）为止的内容并原样输出。如果没有 `Action:` 行，输出全部内容。行首判断即可。\n\n样例输入：\n```\nThought: a\nAction: f()\nObservation: 编的\n```\n样例输出：\n```\nThought: a\nAction: f()\n```",
+       "lang": "python",
+       "starter": "import sys\n\nlines = sys.stdin.read().splitlines()\nfor line in lines:\n    print(line)\n",
+       "tests": [
+        {
+         "name": "编造观察",
+         "stdin": "Thought: a\nAction: f()\nObservation: 编的\n",
+         "stdout": "Thought: a\nAction: f()\n"
+        },
+        {
+         "name": "两对",
+         "stdin": "Thought: a\nAction: f()\nThought: b\nAction: g()\n",
+         "stdout": "Thought: a\nAction: f()\n"
+        },
+        {
+         "name": "多行思考",
+         "stdin": "Thought: a\n还在想\nAction: f()\n",
+         "stdout": "Thought: a\n还在想\nAction: f()\n"
+        },
+        {
+         "name": "没有 Action",
+         "stdin": "Thought: a\n继续想\n",
+         "stdout": "Thought: a\n继续想\n"
+        }
+       ],
+       "hint": "逐行输出，遇到以 `Action:` 开头的行输出后停止。",
+       "explain": "环境的观察只能来自真实的工具调用，模型自己续写的部分必须截掉。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-collaboration",
+     "kind": "lecture",
+     "title": "1.4 智能体应用的协作模式",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-collaboration",
+       "title": "1.4 智能体应用的协作模式"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-workflow",
+       "type": "choice",
+       "origin": "review",
+       "title": "Workflow 与 Agent",
+       "prompt": "下面哪个做法是 Workflow 而不是 Agent？",
+       "options": [
+        "模型看到天气结果之后，自己决定推荐什么，以及是否还要再查别的信息",
+        "程序写死：先查天气，若返回「晴」就推荐公园，否则推荐博物馆",
+        "工具调用失败后，模型分析报错信息并改用另一种办法",
+        "用户只给出目标，模型自己拆分步骤并选择要调用的工具"
+       ],
+       "answer": 1,
+       "explain": "Workflow 的步骤和分支由人事先定义好；Agent 由模型根据观察动态决定下一步。用不用大模型不是区别所在。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-summary",
+     "kind": "reading",
+     "title": "第 1 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-summary",
+       "title": "第 1 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "第 2 章：智能体发展史",
+   "group": "第一部分：智能体与语言模型基础",
+   "items": [
+    {
+     "id": "ch02-symbolic",
+     "kind": "lecture",
+     "title": "2.1 基于符号与逻辑的早期智能体",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-symbolic",
+       "title": "2.1 基于符号与逻辑的早期智能体"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-chaining",
+       "type": "choice",
+       "origin": "review",
+       "title": "从假设往回推",
+       "prompt": "专家系统先假设「病人患有肺炎」，再找能推出它的规则，把规则的条件当作新的子目标。这种推理方式叫什么？",
+       "options": [
+        "正向链",
+        "反向链",
+        "上下文学习",
+        "自我对弈"
+       ],
+       "answer": 1,
+       "explain": "正向链从已知事实出发不断推出新结论；反向链从要验证的结论出发往回找依据。"
+      },
+      {
+       "id": "q-pssh",
+       "type": "choice",
+       "origin": "review",
+       "title": "物理符号系统假说",
+       "prompt": "物理符号系统假说的「必要性论断」说的是什么？",
+       "options": [
+        "智能只能从大量神经元的连接权重中学习得到",
+        "智能行为必须由多个简单智能体协作才能出现",
+        "能展现通用智能行为的系统，本质上一定是物理符号系统",
+        "任何一个物理符号系统，都拥有产生通用智能行为的充分手段"
+       ],
+       "answer": 2,
+       "explain": "另一条是充分性论断：有了符号系统就足以产生智能。必要性是反方向：有智能就一定是符号系统。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-chatbot",
+     "kind": "lecture",
+     "title": "2.2 构建基于规则的聊天机器人",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-chatbot",
+       "title": "2.2 构建基于规则的聊天机器人"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-not",
+       "type": "choice",
+       "origin": "review",
+       "title": "我不高兴",
+       "prompt": "ELIZA 的规则里有 `I am (.*)` → `Why are you {0}?`。输入 `I am not happy` 时会怎样？",
+       "options": [
+        "机械地套用规则，回应里带着 `not happy`，并不理解否定",
+        "识别出句子里的否定词 `not`，自动改用安慰类的另一组回应模板来答复",
+        "匹配失败，因为规则要求 `am` 后面只能跟一个单词",
+        "结合之前几轮对话判断用户情绪，再决定是否套用规则"
+       ],
+       "answer": 0,
+       "explain": "规则系统只做字符串匹配和替换，没有语义理解，也没有上下文记忆。"
+      },
+      {
+       "id": "c-pronoun",
+       "type": "code",
+       "origin": "review",
+       "title": "代词转换",
+       "prompt": "按 ELIZA 的做法做代词转换。输入一行小写英文单词（空格分隔），按下表逐词替换后输出：`i→you`、`my→your`、`am→are`、`you→i`、`your→my`。其他单词不变。\n\n样例输入 `i am sad about my exam`，输出 `you are sad about your exam`。",
+       "lang": "python",
+       "starter": "swap = {\"i\": \"you\", \"my\": \"your\"}\nwords = input().split()\nprint(\" \".join(words))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "i am sad about my exam\n",
+         "stdout": "you are sad about your exam\n"
+        },
+        {
+         "name": "双向",
+         "stdin": "you like my cat and i like your dog\n",
+         "stdout": "i like your cat and you like my dog\n"
+        },
+        {
+         "name": "无代词",
+         "stdin": "the sky is blue\n",
+         "stdout": "the sky is blue\n"
+        },
+        {
+         "name": "子串不替换",
+         "stdin": "mysterious island\n",
+         "stdout": "mysterious island\n"
+        }
+       ],
+       "hint": "`dict.get(w, w)`：查不到就保留原词。要一次性逐词替换，不要连续用 `str.replace`。",
+       "explain": "连续整串替换会把 `i→you` 的结果又换回 `i`，还会改到单词内部。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-society-of-mind",
+     "kind": "lecture",
+     "title": "2.3 马文·明斯基的心智社会",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-society-of-mind",
+       "title": "2.3 马文·明斯基的心智社会"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-emergence",
+       "type": "choice",
+       "origin": "review",
+       "title": "复杂行为从哪来",
+       "prompt": "在「心智社会」的搭积木例子里，「会搭塔」这个能力是怎么来的？",
+       "options": [
+        "大量只会做一件小事的单元相互激活，整体上涌现出来",
+        "由一个掌握全局计划的中央智能体逐步指挥完成",
+        "由最底层的 GRASP 单元学会了整个任务的目标",
+        "由事先写好的一条长规则一次匹配得到"
+       ],
+       "answer": 0,
+       "explain": "每个机构只知道自己那一小步，没有任何一个单元掌握全局，目的性行为来自局部交互。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-learning",
+     "kind": "lecture",
+     "title": "2.4 学习范式的演进与现代智能体",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-learning",
+       "title": "2.4 学习范式的演进与现代智能体"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-reward",
+       "type": "text",
+       "origin": "review",
+       "title": "强化学习的反馈",
+       "prompt": "强化学习中，智能体执行动作后，环境返回的、用来评价这个动作好坏的标量信号叫什么？填两个汉字。",
+       "answer": [
+        "奖励"
+       ],
+       "explain": "智能体的目标是让累积奖励最大，而不是只看当下这一步。"
+      },
+      {
+       "id": "q-pretrain",
+       "type": "choice",
+       "origin": "review",
+       "title": "预训练加微调",
+       "prompt": "「预训练 + 微调」相比「每个任务从零训练一个模型」，主要好处是什么？",
+       "options": [
+        "微调阶段需要的标注数据量，反而比预训练时使用的语料还要多得多",
+        "大部分通用知识只学一次，新任务用少量标注数据就能适配",
+        "每个下游任务都不再需要任何评估和测试",
+        "预训练之后模型不会再产生任何事实错误"
+       ],
+       "answer": 1,
+       "explain": "预训练在海量无标注文本上做自监督学习，微调只需少量任务数据。它不能消除幻觉，也不能代替评估。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-summary",
+     "kind": "reading",
+     "title": "第 2 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-summary",
+       "title": "第 2 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "第 3 章：大语言模型基础",
+   "group": "第一部分：智能体与语言模型基础",
+   "items": [
+    {
+     "id": "ch03-transformer",
+     "kind": "lecture",
+     "title": "3.1 语言模型与 Transformer 架构",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-transformer",
+       "title": "3.1 语言模型与 Transformer 架构"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bigram",
+       "type": "text",
+       "origin": "review",
+       "title": "手算 Bigram",
+       "prompt": "语料只有两句：`datawhale agent learns` 和 `datawhale agent works`。按 Bigram 的最大似然估计，$P(\\text{works}\\mid\\text{agent})$ 是多少？填小数。",
+       "answer": [
+        "0.5",
+        ".5",
+        "1/2"
+       ],
+       "explain": "`agent` 出现 2 次，其中 1 次后面接 `works`，所以是 $1/2$。"
+      },
+      {
+       "id": "q-sparse",
+       "type": "choice",
+       "origin": "review",
+       "title": "概率变成 0",
+       "prompt": "N-gram 模型遇到语料里从没出现过的词对时，最大似然估计的概率是多少、问题出在哪？",
+       "options": [
+        "是平均值，模型会自动借用近义词的计数",
+        "无法计算，因为链式法则只适用于见过的句子",
+        "是 0，整句概率随之为 0，这就是数据稀疏问题",
+        "是 1，因为语料里找不到任何反例可以用来否定这个词对"
+       ],
+       "answer": 2,
+       "explain": "计数为 0 使连乘结果为 0。N-gram 也不理解词义，不能从相近的词上借经验。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-llm",
+     "kind": "lecture",
+     "title": "3.2 与大语言模型交互",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-llm",
+       "title": "3.2 与大语言模型交互"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-temp",
+       "type": "choice",
+       "origin": "review",
+       "title": "温度调低",
+       "prompt": "把 `temperature` 从 1.2 调到 0.1，输出通常会怎样变化？",
+       "options": [
+        "概率分布更陡，结果更确定、重复性更高",
+        "概率分布更平，结果更发散、更有想象力",
+        "候选词的数量变成 1，但概率保持不变",
+        "每次回答的长度缩短到原来的十分之一"
+       ],
+       "answer": 0,
+       "explain": "温度低时高概率词的权重被进一步放大。温度影响分布形状，不直接改变长度。"
+      },
+      {
+       "id": "q-fewshot",
+       "type": "choice",
+       "origin": "review",
+       "title": "零样本还是少样本",
+       "prompt": "提示词里先给出三条「评论 → 情感」的例子，再让模型判断第四条。这叫什么？",
+       "options": [
+        "少样本提示",
+        "零样本提示",
+        "单样本提示",
+        "指令调优"
+       ],
+       "answer": 0,
+       "explain": "提供多个示例是少样本；一个是单样本；不给示例是零样本。指令调优是训练阶段的微调，不是写提示词。"
+      },
+      {
+       "id": "c-topp",
+       "type": "code",
+       "origin": "review",
+       "title": "Top-p 截断",
+       "prompt": "第一行是阈值 $p$，第二行是若干个概率（和为 1）。按概率从大到小累加，直到累积和首次达到或超过 $p$，输出保留下来的候选个数。累加时允许 `1e-9` 的浮点误差。\n\n样例：`0.8` 与 `0.5 0.3 0.1 0.1`，输出 `2`。",
+       "lang": "python",
+       "starter": "p = float(input())\nprobs = [float(x) for x in input().split()]\nprint(len(probs))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0.8\n0.5 0.3 0.1 0.1\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "需排序",
+         "stdin": "0.7\n0.1 0.6 0.3\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "只要一个",
+         "stdin": "0.4\n0.2 0.5 0.3\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "全部",
+         "stdin": "1.0\n0.25 0.25 0.25 0.25\n",
+         "stdout": "4\n"
+        }
+       ],
+       "hint": "先 `sorted(..., reverse=True)`。",
+       "explain": "Top-p 的候选数随分布形状变化，这是它和固定个数的 Top-k 的区别。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-limits",
+     "kind": "lecture",
+     "title": "3.3 大语言模型的缩放法则与局限性",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-limits",
+       "title": "3.3 大语言模型的缩放法则与局限性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-hallu",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪种幻觉",
+       "prompt": "让模型总结一篇文章，原文说「销量下降了」，摘要写成「销量上升了」。按本节分类，这首先属于哪类问题？",
+       "options": [
+        "知识时效性问题：模型的训练数据截止得太早，不知道新情况",
+        "忠实性幻觉：生成内容没有如实反映源文本",
+        "分词错误：词表里缺少「下降」这个词",
+        "缩放法则失效：模型参数量还不够大"
+       ],
+       "answer": 1,
+       "explain": "摘要、翻译里偏离原文是忠实性幻觉；与现实世界事实不符是事实性幻觉。"
+      },
+      {
+       "id": "q-rag",
+       "type": "choice",
+       "origin": "review",
+       "title": "缓解幻觉",
+       "prompt": "下面哪一项是在推理阶段缓解幻觉的常见办法？",
+       "options": [
+        "先检索相关资料放进提示词，再让模型依据资料回答",
+        "把同一问题问一次就直接采用，不做任何核对",
+        "删掉提示词里的资料，避免模型被外部内容干扰",
+        "把温度调到最高，让模型给出更多不同的说法"
+       ],
+       "answer": 0,
+       "explain": "检索增强生成给模型提供可核对的依据。高温度会让输出更发散，幻觉更不容易控制。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-summary",
+     "kind": "reading",
+     "title": "第 3 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-summary",
+       "title": "第 3 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "第 4 章：智能体经典范式构建",
+   "group": "第二部分：构建大语言模型智能体",
+   "items": [
+    {
+     "id": "ch04-setup",
+     "kind": "lecture",
+     "title": "4.1 环境准备与基础工具定义",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-setup",
+       "title": "4.1 环境准备与基础工具定义"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-env",
+       "type": "choice",
+       "origin": "review",
+       "title": "密钥放在哪",
+       "prompt": "本节把模型 ID、API 密钥和服务地址放进 `.env` 文件。下面哪个做法是对的？",
+       "options": [
+        "把密钥改写成代码里的常量，省去读取文件的步骤",
+        "把密钥打印到日志里，方便确认程序用的是哪一个",
+        "把 `.env` 写进 `.gitignore`，代码里从环境变量读取",
+        "把 `.env` 和代码一起提交到公开仓库，方便别人克隆下来以后直接运行"
+       ],
+       "answer": 2,
+       "explain": "公开仓库里的密钥会被自动扫描到并盗用。提交记录里删掉文件也还能翻出来，泄露后要立即作废密钥。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-react",
+     "kind": "lecture",
+     "title": "4.2 ReAct",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch04-react",
+       "title": "4.2 ReAct"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-react",
+       "type": "choice",
+       "origin": "review",
+       "title": "ReAct 的适用场景",
+       "prompt": "下面哪个任务最需要 ReAct 这种「边想边调用工具」的方式？",
+       "options": [
+        "查出今天的股价，再据此计算持仓市值",
+        "把一段给定的中文说明文逐句翻译成英文",
+        "给一首五言绝句分析押韵",
+        "解释什么是递归"
+       ],
+       "answer": 0,
+       "explain": "需要实时外部信息和精确计算时，思考要根据观察结果调整。其余几项模型靠给定文本就能处理。"
+      },
+      {
+       "id": "q-desc",
+       "type": "choice",
+       "origin": "review",
+       "title": "工具描述",
+       "prompt": "`ToolExecutor` 里每个工具都有名称、描述和执行函数。模型决定要不要用某个工具，主要依据什么？",
+       "options": [
+        "写进提示词的工具名称和描述",
+        "执行函数内部的 Python 源代码",
+        "工具在字典里的注册先后顺序",
+        "函数运行一次所花费的时间"
+       ],
+       "answer": 0,
+       "explain": "模型只能看到提示词里的文字。描述含糊，模型就容易选错或不用。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-plan-solve",
+     "kind": "lecture",
+     "title": "4.3 Plan-and-Solve",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-plan-solve",
+       "title": "4.3 Plan-and-Solve"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-diff",
+       "type": "choice",
+       "origin": "review",
+       "title": "与 ReAct 的区别",
+       "prompt": "Plan-and-Solve 与 ReAct 最主要的区别是什么？",
+       "options": [
+        "执行完以后再让另一个角色挑错",
+        "不需要大语言模型参与规划",
+        "先生成完整计划，再按步骤依次执行",
+        "在每一步动手之前，都先调用一次搜索工具再思考"
+       ],
+       "answer": 2,
+       "explain": "它把规划和执行分成两个阶段。事后挑错是 Reflection 的做法。"
+      },
+      {
+       "id": "q-context",
+       "type": "choice",
+       "origin": "review",
+       "title": "执行器要带什么",
+       "prompt": "执行计划的第 3 步时，执行器提示词应当包含哪些信息？",
+       "options": [
+        "原始问题、完整计划、前两步的结果和当前步骤",
+        "只要当前步骤的文字，避免模型被其他内容干扰",
+        "只要原始问题，让模型每次从头解一遍",
+        "只要上一步的结果，原始问题可以省略"
+       ],
+       "answer": 0,
+       "explain": "模型无状态。缺了历史结果就没法接着算，缺了原始问题容易偏离最终目标。"
+      },
+      {
+       "id": "c-plan",
+       "type": "code",
+       "origin": "review",
+       "title": "取出计划列表",
+       "prompt": "规划器的回复里有一个 Python 列表，前后可能有说明文字。读入全部文本，取出从第一个 `[` 到最后一个 `]` 的部分并解析，按 `序号. 步骤` 每行输出。找不到列表或解析失败时输出 `ERROR`。\n\n样例输入：\n```\n计划如下：\n[\"算周二销量\", \"算总和\"]\n```\n样例输出：\n```\n1. 算周二销量\n2. 算总和\n```",
+       "lang": "python",
+       "starter": "import sys, ast\n\ntext = sys.stdin.read()\n# 在这里取出并解析列表\nprint(\"ERROR\")\n",
+       "tests": [
+        {
+         "name": "带说明",
+         "stdin": "计划如下：\n[\"算周二销量\", \"算总和\"]\n",
+         "stdout": "1. 算周二销量\n2. 算总和\n"
+        },
+        {
+         "name": "代码块包裹",
+         "stdin": "```python\n['查资料', '写提纲', '成文']\n```\n",
+         "stdout": "1. 查资料\n2. 写提纲\n3. 成文\n"
+        },
+        {
+         "name": "没有列表",
+         "stdin": "我先想一想。\n",
+         "stdout": "ERROR\n"
+        },
+        {
+         "name": "格式错误",
+         "stdin": "[步骤一, \"步骤二\"]\n",
+         "stdout": "ERROR\n"
+        }
+       ],
+       "hint": "用 `ast.literal_eval`，不要用 `eval`。",
+       "explain": "`literal_eval` 只解析字面量，不会执行模型生成的代码。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-reflection",
+     "kind": "lecture",
+     "title": "4.4 Reflection",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-reflection",
+       "title": "4.4 Reflection"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "三个阶段",
+       "prompt": "Reflection 的一轮流程是哪个顺序？",
+       "options": [
+        "规划 → 执行 → 汇总",
+        "执行 → 反思 → 优化",
+        "检索 → 增强 → 生成",
+        "反思 → 规划 → 执行"
+       ],
+       "answer": 1,
+       "explain": "先出初稿，再以评审者身份给反馈，最后依据反馈修改。检索、增强、生成是 RAG。"
+      },
+      {
+       "id": "q-cost",
+       "type": "choice",
+       "origin": "review",
+       "title": "代价",
+       "prompt": "让 Reflection 多迭代几轮，一定要付出的代价是什么？",
+       "options": [
+        "更多次模型调用，时间和费用都增加",
+        "可用工具的数量必须跟着迭代次数一起增加",
+        "模型的参数量随迭代次数变大",
+        "之前的记忆必须全部清空"
+       ],
+       "answer": 0,
+       "explain": "每轮都要多调用反思和优化两次。所以要设最大迭代次数，简单任务不必用。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-summary",
+     "kind": "reading",
+     "title": "第 4 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-summary",
+       "title": "第 4 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "第 5 章：基于低代码平台的智能体搭建",
+   "group": "第二部分：构建大语言模型智能体",
+   "items": [
+    {
+     "id": "ch05-platforms",
+     "kind": "lecture",
+     "title": "5.1 平台化构建的兴起",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-platforms",
+       "title": "5.1 平台化构建的兴起"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pick",
+       "type": "choice",
+       "origin": "review",
+       "title": "选哪个平台",
+       "prompt": "团队主要需求是「把 Gmail、数据库和几个业务系统串起来自动处理，中间用一下大模型」。按本节的定位，最合适的是哪个？",
+       "options": [
+        "n8n",
+        "Coze",
+        "FastGPT",
+        "一个纯聊天机器人"
+       ],
+       "answer": 0,
+       "explain": "n8n 本质是工作流自动化工具，强项是连接各种服务；FastGPT 侧重知识库问答，Coze 侧重零代码搭建智能体。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-coze",
+     "kind": "lecture",
+     "title": "5.2 平台一：Coze",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-coze",
+       "title": "5.2 平台一：Coze"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-plugin",
+       "type": "choice",
+       "origin": "review",
+       "title": "插件做什么",
+       "prompt": "「每日 AI 简报」案例里，RSS、GitHub、arXiv 这些插件在工作流中的作用是什么？",
+       "options": [
+        "代替大模型节点，直接完成筛选、概括并写出最终简报",
+        "作为数据输入节点，抓取内容交给大模型整理",
+        "负责把密钥保存到公开页面",
+        "用来训练一个新的专用模型"
+       ],
+       "answer": 1,
+       "explain": "插件负责取数据，筛选、概括和排版由大模型节点按提示词完成。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-dify",
+     "kind": "lecture",
+     "title": "5.3 平台二：Dify",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-dify",
+       "title": "5.3 平台二：Dify"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-router",
+       "type": "choice",
+       "origin": "review",
+       "title": "问题分类器",
+       "prompt": "Dify 案例里用问题分类器做什么？",
+       "options": [
+        "把数据库里的表按字段类型重新分类",
+        "在回答发出前替换掉其中的敏感词",
+        "判断用户请求属于哪一类，分发给对应的处理模块",
+        "统计每个用户一天之内提了多少个问题，用作计费的依据"
+       ],
+       "answer": 2,
+       "explain": "多模块的智能体需要路由。每个分类要写清任务范围，否则容易分错。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-fastgpt",
+     "kind": "lecture",
+     "title": "5.4 平台三：FastGPT",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-fastgpt",
+       "title": "5.4 平台三：FastGPT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-chunk",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么分块",
+       "prompt": "知识库上传长文档时要先分块，再建立索引。主要目的是什么？",
+       "options": [
+        "让模型把整本书背进参数里",
+        "防止用户下载到完整的原始文件",
+        "让文件占用的磁盘空间缩小到原来的一半",
+        "检索时只取出相关的几段放进上下文"
+       ],
+       "answer": 3,
+       "explain": "RAG 不改模型参数。分块是为了精确检索，并控制放进上下文的长度。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-n8n",
+     "kind": "lecture",
+     "title": "5.5 平台四：n8n",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-n8n",
+       "title": "5.5 平台四：n8n"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-trigger",
+       "type": "text",
+       "origin": "review",
+       "title": "起点节点",
+       "prompt": "n8n 工作流里负责启动整个流程的节点叫什么节点？例如「收到新邮件时」。填两个汉字。",
+       "answer": [
+        "触发"
+       ],
+       "explain": "触发节点（Trigger Node）是起点，其后的常规节点处理数据和逻辑。"
+      },
+      {
+       "id": "q-memstore",
+       "type": "choice",
+       "origin": "review",
+       "title": "内存向量库",
+       "prompt": "案例用 `Simple Vector Store` 在内存中建知识库。要注意什么？",
+       "options": [
+        "它不需要先把文本转换成向量就能检索",
+        "数据不落盘，服务重启后需要重新加载",
+        "它会自动把数据同步到所有用户的电脑",
+        "它只能存数字，不能存任何文字内容"
+       ],
+       "answer": 1,
+       "explain": "内存存储适合演示和快速试验。写入前仍要用 Embeddings 节点把文本向量化。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-summary",
+     "kind": "reading",
+     "title": "第 5 章小结与习题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-summary",
+       "title": "第 5 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "第 6 章：框架开发实践",
+   "group": "第二部分：构建大语言模型智能体",
+   "items": [
+    {
+     "id": "ch06-frameworks",
+     "kind": "lecture",
+     "title": "6.1 从手动实现到框架开发",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-frameworks",
+       "title": "6.1 从手动实现到框架开发"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-value",
+       "type": "choice",
+       "origin": "review",
+       "title": "框架解决什么",
+       "prompt": "下面哪一项不是使用智能体框架能直接带来的好处？",
+       "options": [
+        "保证模型不再产生任何幻觉",
+        "复用主循环、工具调用等通用代码",
+        "模型层、工具层、记忆层可以分别替换",
+        "统一记录运行过程，便于调试"
+       ],
+       "answer": 0,
+       "explain": "框架规范的是工程结构，模型本身的错误仍然要靠检索、校验和评估来控制。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-autogen",
+     "kind": "lecture",
+     "title": "6.2 框架一：AutoGen",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-autogen",
+       "title": "6.2 框架一：AutoGen"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rr",
+       "type": "choice",
+       "origin": "review",
+       "title": "轮到谁发言",
+       "prompt": "`RoundRobinGroupChat` 的参与者依次是产品经理、工程师、代码审查员、用户代理。第 6 条智能体回复由谁给出？",
+       "options": [
+        "产品经理",
+        "工程师",
+        "用户代理",
+        "代码审查员"
+       ],
+       "answer": 1,
+       "explain": "按固定顺序循环：第 5 条回到产品经理，第 6 条是工程师。"
+      },
+      {
+       "id": "q-stop",
+       "type": "choice",
+       "origin": "review",
+       "title": "怎么停下来",
+       "prompt": "群聊会一直轮流发言。要让它结束，应该靠什么？",
+       "options": [
+        "等模型把上下文窗口用满",
+        "设置最大轮次或终止条件",
+        "把异步调用改回同步调用",
+        "删掉其中一个智能体的系统消息"
+       ],
+       "answer": 1,
+       "explain": "没有终止条件的多智能体对话可能无限进行，费用随轮次增加。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-agentscope",
+     "kind": "lecture",
+     "title": "6.3 框架二：AgentScope",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-agentscope",
+       "title": "6.3 框架二：AgentScope"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-msghub",
+       "type": "choice",
+       "origin": "review",
+       "title": "狼人私聊",
+       "prompt": "狼人阶段用 `MsgHub` 临时建立只含狼人的频道。这样做解决了什么问题？",
+       "options": [
+        "游戏状态不再需要任何记录",
+        "所有玩家能同时看到彼此的身份",
+        "狼人可以不调用大模型就完成发言",
+        "其他玩家收不到狼人之间的讨论内容"
+       ],
+       "answer": 3,
+       "explain": "消息频道决定谁能看到什么。信息隔离是靠控制消息的接收者实现的。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-camel",
+     "kind": "lecture",
+     "title": "6.4 框架三：CAMEL",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-camel",
+       "title": "6.4 框架三：CAMEL"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-inception",
+       "type": "choice",
+       "origin": "review",
+       "title": "引导性提示",
+       "prompt": "CAMEL 的引导性提示不包括下面哪一项？",
+       "options": [
+        "说明自己的角色和对方的角色",
+        "给两个模型重新训练一套专用参数",
+        "约定沟通规则，例如一次只提一个步骤",
+        "写明双方共同要完成的目标"
+       ],
+       "answer": 1,
+       "explain": "引导性提示只是精心设计的系统提示，不涉及训练。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-langgraph",
+     "kind": "lecture",
+     "title": "6.5 框架四：LangGraph",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-langgraph",
+       "title": "6.5 框架四：LangGraph"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-node",
+       "type": "choice",
+       "origin": "review",
+       "title": "节点函数",
+       "prompt": "LangGraph 里一个节点函数通常怎样工作？",
+       "options": [
+        "只负责决定下一个节点，不能修改状态",
+        "每次运行前清空全局状态再重新构造",
+        "接收当前状态，返回要更新到状态里的内容",
+        "接收用户输入，直接打印结果后丢弃状态"
+       ],
+       "answer": 2,
+       "explain": "状态在节点之间传递并累积；决定下一步走向的是边（包括条件边）。"
+      },
+      {
+       "id": "q-graph",
+       "type": "text",
+       "origin": "review",
+       "title": "三要素",
+       "prompt": "LangGraph 的三个基本构成要素是状态、节点和什么？填一个汉字。",
+       "answer": [
+        "边"
+       ],
+       "explain": "边连接节点、定义流向，条件边让图可以分支和循环。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-summary",
+     "kind": "reading",
+     "title": "第 6 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-summary",
+       "title": "第 6 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "第 7 章：构建你的 Agent 框架",
+   "group": "第二部分：构建大语言模型智能体",
+   "items": [
+    {
+     "id": "ch07-architecture",
+     "kind": "lecture",
+     "title": "7.1 框架整体架构设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-architecture",
+       "title": "7.1 框架整体架构设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-tools",
+       "type": "choice",
+       "origin": "review",
+       "title": "万物皆为工具",
+       "prompt": "HelloAgents 的设计里，「除了核心的 Agent 类，一切皆为 Tools」意味着什么？",
+       "options": [
+        "所有功能都写进一个超长的系统提示词",
+        "框架里不允许直接调用大语言模型",
+        "每一个工具的内部，都必须再包含一个带独立记忆的完整智能体",
+        "记忆、检索等能力都通过统一的工具接口提供给智能体"
+       ],
+       "answer": 3,
+       "explain": "统一抽象减少了需要学习的概念数量。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-llm",
+     "kind": "lecture",
+     "title": "7.2 HelloAgentsLLM扩展",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-llm",
+       "title": "7.2 HelloAgentsLLM扩展"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-super",
+       "type": "choice",
+       "origin": "review",
+       "title": "继承与交还",
+       "prompt": "`MyLLM.__init__` 中，当 `provider` 不是 `\"modelscope\"` 时调用 `super().__init__(...)`。目的是什么？",
+       "options": [
+        "让子类不再能被实例化",
+        "保证每次都同时连接两个服务商",
+        "让父类的默认值覆盖掉子类刚刚读到的那些环境变量",
+        "其他情况沿用父类原有逻辑，不必改库的源码"
+       ],
+       "answer": 3,
+       "explain": "子类只处理新增的情况，其余交给父类，这是扩展而非修改。"
+      },
+      {
+       "id": "q-local",
+       "type": "choice",
+       "origin": "review",
+       "title": "本地服务地址",
+       "prompt": "用 Ollama 在本机启动模型后，让 `HelloAgentsLLM` 连它，主要需要改什么？",
+       "options": [
+        "把所有提示词翻译成另一种格式",
+        "把智能体的主循环改成同步写法",
+        "放弃兼容接口，重新编写一个完全不使用 HTTP 协议的专用客户端类",
+        "把 `base_url` 指向本机的 OpenAI 兼容地址"
+       ],
+       "answer": 3,
+       "explain": "VLLM、Ollama 都提供兼容 OpenAI 的接口，例如 `http://localhost:11434/v1`。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-interface",
+     "kind": "lecture",
+     "title": "7.3 框架接口实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-interface",
+       "title": "7.3 框架接口实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-abc",
+       "type": "choice",
+       "origin": "review",
+       "title": "抽象基类",
+       "prompt": "`Agent` 继承 `ABC` 并声明了抽象方法 `run`。下面哪种写法会报错？",
+       "options": [
+        "在子类里调用 `add_message`",
+        "在子类里读取配置对象",
+        "直接执行 `Agent(...)` 创建实例",
+        "定义子类并实现 `run` 后再实例化"
+       ],
+       "answer": 2,
+       "explain": "含抽象方法的类不能实例化，必须由子类实现之后使用。"
+      },
+      {
+       "id": "q-role",
+       "type": "text",
+       "origin": "review",
+       "title": "消息角色",
+       "prompt": "本节 `Message` 类的 `role` 只允许四个值：`user`、`assistant`、`system` 和哪一个？",
+       "answer": [
+        "tool",
+        "\"tool\""
+       ],
+       "explain": "限定取值能尽早发现拼写错误，四个值与 OpenAI 接口的消息角色对应。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-paradigms",
+     "kind": "lecture",
+     "title": "7.4 Agent范式的框架化实现",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch07-paradigms",
+       "title": "7.4 Agent范式的框架化实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-maxstep",
+       "type": "choice",
+       "origin": "review",
+       "title": "max_steps",
+       "prompt": "框架版 `ReActAgent` 的 `max_steps` 参数用来做什么？",
+       "options": [
+        "限制模型每一次回答里最多可以包含多少个汉字",
+        "限制思考与行动循环的次数，防止无限循环",
+        "决定系统提示词里写几条规则",
+        "规定最少调用几次工具才能结束"
+       ],
+       "answer": 1,
+       "explain": "模型可能一直给不出结束动作，步数上限是必要的保护。"
+      },
+      {
+       "id": "q-planlist",
+       "type": "choice",
+       "origin": "review",
+       "title": "计划格式",
+       "prompt": "框架版要求 Planner 以 Python 列表格式输出计划，好处是什么？",
+       "options": [
+        "执行器可以跳过对原始问题的理解",
+        "计划中的每一步一定是正确的",
+        "程序能稳定解析出每个步骤并依次执行",
+        "模型生成计划时不再消耗任何 token"
+       ],
+       "answer": 2,
+       "explain": "固定格式解决的是解析问题，计划内容仍可能有错，需要异常处理。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-tools",
+     "kind": "lecture",
+     "title": "7.5 工具系统",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch07-tools",
+       "title": "7.5 工具系统"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-base",
+       "type": "choice",
+       "origin": "review",
+       "title": "Tool 基类",
+       "prompt": "按本节的 `Tool` 基类，一个自定义工具子类必须实现哪两个方法？",
+       "options": [
+        "`__str__` 和 `to_dict`",
+        "`run` 和 `get_parameters`",
+        "`register` 和 `unregister`",
+        "`think` 和 `reflect`"
+       ],
+       "answer": 1,
+       "explain": "`run` 执行工具，`get_parameters` 描述参数。名称和描述在初始化时给出。"
+      },
+      {
+       "id": "q-eval",
+       "type": "choice",
+       "origin": "review",
+       "title": "计算器与 eval",
+       "prompt": "计算器工具没有直接用 `eval(expression)`，而是解析语法树、只放行允许的运算。主要原因是什么？",
+       "options": [
+        "表达式来自模型输出，直接执行可能运行任意代码",
+        "内置的 `eval` 函数并不支持加减乘除这样的四则运算",
+        "语法树解析得到的结果精度更高",
+        "`eval` 只能在交互式环境里使用"
+       ],
+       "answer": 0,
+       "explain": "模型输出是不可信输入。提示注入可能让它生成删除文件之类的代码。"
+      },
+      {
+       "id": "c-toolcall",
+       "type": "code",
+       "origin": "review",
+       "title": "解析工具调用标记",
+       "prompt": "文本中可能出现若干个形如 `[TOOL_CALL:工具名:k1=v1,k2=v2]` 的标记。按出现顺序，每个标记输出一行：`工具名 k1=v1 k2=v2`（参数按原顺序，去掉首尾空格）。值里不含逗号和 `]`。一个也没有时输出 `NONE`。\n\n样例输入 `查一下 [TOOL_CALL:search:keywords=景点,city=北京]`，输出 `search keywords=景点 city=北京`。",
+       "lang": "python",
+       "starter": "import sys, re\n\ntext = sys.stdin.read()\nprint(\"NONE\")\n",
+       "tests": [
+        {
+         "name": "单个",
+         "stdin": "查一下 [TOOL_CALL:search:keywords=景点,city=北京]\n",
+         "stdout": "search keywords=景点 city=北京\n"
+        },
+        {
+         "name": "两个",
+         "stdin": "[TOOL_CALL:weather:city=上海] 然后 [TOOL_CALL:hotel:city=上海, type=经济型]\n",
+         "stdout": "weather city=上海\nhotel city=上海 type=经济型\n"
+        },
+        {
+         "name": "没有",
+         "stdin": "直接回答即可。\n",
+         "stdout": "NONE\n"
+        },
+        {
+         "name": "跨行",
+         "stdin": "好的\n[TOOL_CALL:calc:expr=1+2]\n完成\n",
+         "stdout": "calc expr=1+2\n"
+        }
+       ],
+       "hint": "`re.findall` 配合两个分组：工具名和参数串。",
+       "explain": "框架就是这样从模型的纯文本里认出工具调用的。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-summary",
+     "kind": "reading",
+     "title": "第 7 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-summary",
+       "title": "第 7 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "第 8 章：记忆与检索",
+   "group": "第三部分：高级知识扩展",
+   "items": [
+    {
+     "id": "ch08-cognition",
+     "kind": "lecture",
+     "title": "8.1 从认知科学到智能体记忆",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-cognition",
+       "title": "8.1 从认知科学到智能体记忆"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stateless",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么忘了",
+       "prompt": "用同一个接口连续发两次独立请求，第二次问「我刚才说我叫什么」，模型答不出。根本原因是什么？",
+       "options": [
+        "模型本身无状态，历史要由程序放进请求里",
+        "模型的参数在两次请求之间被重置了",
+        "用户的名字超出了词表范围",
+        "接口规定不能在提示里出现人名"
+       ],
+       "answer": 0,
+       "explain": "每次调用独立。对话记忆是应用层保存历史、再次发送实现的。"
+      },
+      {
+       "id": "q-episodic",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪种记忆",
+       "prompt": "按认知科学的分类，「昨天那场会议讨论了什么」属于哪种记忆？",
+       "options": [
+        "程序性记忆",
+        "感觉记忆",
+        "情景记忆",
+        "语义记忆"
+       ],
+       "answer": 2,
+       "explain": "带时间和场景的个人经历是情景记忆；一般知识是语义记忆；技能是程序性记忆。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-memory",
+     "kind": "lecture",
+     "title": "8.2 记忆系统：让智能体拥有记忆",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch08-memory",
+       "title": "8.2 记忆系统：让智能体拥有记忆"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-consol",
+       "type": "choice",
+       "origin": "review",
+       "title": "consolidate",
+       "prompt": "记忆工具的 `consolidate` 操作做什么？",
+       "options": [
+        "把记忆内容翻译成另一种语言",
+        "按时间删除最早的那些记忆",
+        "把所有记忆合并成一条字符串",
+        "把重要的短期记忆转为长期记忆"
+       ],
+       "answer": 3,
+       "explain": "这是模仿「记忆固化」；删除是 `forget` 的工作。"
+      },
+      {
+       "id": "q-forget",
+       "type": "choice",
+       "origin": "review",
+       "title": "遗忘策略",
+       "prompt": "本节的 `forget` 支持哪几种策略？（多选）",
+       "options": [
+        "基于容量",
+        "基于字数奇偶",
+        "基于重要性",
+        "基于时间"
+       ],
+       "answer": [
+        0,
+        2,
+        3
+       ],
+       "explain": "三种：删不重要的、删过时的、接近容量上限时删最不重要的。"
+      },
+      {
+       "id": "c-forget",
+       "type": "code",
+       "origin": "review",
+       "title": "按重要性遗忘",
+       "prompt": "第一行是阈值，之后每行是一条记忆：`重要性 内容`。删掉重要性**低于**阈值的记忆，剩下的按原顺序输出内容；全被删掉则输出 `EMPTY`。\n\n样例：阈值 `0.5`，记忆 `0.9 用户叫小明`、`0.2 天气闲聊`，输出 `用户叫小明`。",
+       "lang": "python",
+       "starter": "import sys\n\nlines = sys.stdin.read().splitlines()\nthreshold = float(lines[0])\nfor line in lines[1:]:\n    print(line)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "0.5\n0.9 用户叫小明\n0.2 天气闲聊\n",
+         "stdout": "用户叫小明\n"
+        },
+        {
+         "name": "等于阈值保留",
+         "stdin": "0.5\n0.5 喜欢 Python\n0.49 打了个招呼\n",
+         "stdout": "喜欢 Python\n"
+        },
+        {
+         "name": "全删",
+         "stdin": "0.8\n0.1 嗯\n",
+         "stdout": "EMPTY\n"
+        },
+        {
+         "name": "内容带空格",
+         "stdin": "0.3\n0.7 project deadline is Friday\n",
+         "stdout": "project deadline is Friday\n"
+        }
+       ],
+       "hint": "`line.split(\" \", 1)` 只切第一个空格。",
+       "explain": "注意边界：「低于阈值」不包括等于。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-rag",
+     "kind": "lecture",
+     "title": "8.3 RAG系统：知识检索增强",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch08-rag",
+       "title": "8.3 RAG系统：知识检索增强"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-flow",
+       "type": "choice",
+       "origin": "review",
+       "title": "两个阶段",
+       "prompt": "下面哪一步属于 RAG 的数据准备阶段，而不是查询阶段？",
+       "options": [
+        "把检索到的片段拼进提示词",
+        "让模型依据提示生成回答",
+        "把文档切块、向量化后存入数据库",
+        "根据问题的向量找出最相近的片段"
+       ],
+       "answer": 2,
+       "explain": "数据准备离线做一次；检索、增强、生成在每次提问时做。"
+      },
+      {
+       "id": "q-mqe",
+       "type": "choice",
+       "origin": "review",
+       "title": "多查询扩展",
+       "prompt": "多查询扩展（MQE）想解决什么问题？",
+       "options": [
+        "原始文档写得太短，切块之后得不到任何可以用来检索的内容",
+        "用户的问法和文档用词不同，导致相关内容检索不到",
+        "模型回答太长，需要分多次发送",
+        "向量数据库不能同时保存多条记录"
+       ],
+       "answer": 1,
+       "explain": "生成几种语义相近的问法分别检索，提高召回率，代价是多调用模型。"
+      },
+      {
+       "id": "c-topk",
+       "type": "code",
+       "origin": "review",
+       "title": "按相似度取 top-k",
+       "prompt": "第一行是 `k`，第二行是查询向量，之后每行 `名称 向量各分量`。按余弦相似度从高到低输出前 `k` 个名称（每行一个）；相似度相同按输入顺序。向量都不是零向量。\n\n样例输入：\n```\n1\n1 0\na 0 1\nb 2 0\n```\n样例输出 `b`。",
+       "lang": "python",
+       "starter": "import sys, math\n\nlines = sys.stdin.read().split(\"\\n\")\nk = int(lines[0])\nq = [float(x) for x in lines[1].split()]\nfor line in lines[2:2 + k]:\n    print(line.split()[0])\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1\n1 0\na 0 1\nb 2 0\n",
+         "stdout": "b\n"
+        },
+        {
+         "name": "长度不影响",
+         "stdin": "2\n1 1\nbig 100 0\nsame 1 1\nneg -1 -1\n",
+         "stdout": "same\nbig\n"
+        },
+        {
+         "name": "并列",
+         "stdin": "2\n1 0\nx 3 0\ny 5 0\nz 1 1\n",
+         "stdout": "x\ny\n"
+        },
+        {
+         "name": "k 大于文档数",
+         "stdin": "5\n0 1\nm 1 1\nn 0 2\n",
+         "stdout": "n\nm\n"
+        }
+       ],
+       "hint": "余弦相似度 = 点积 ÷ 两个长度的乘积；`sorted` 是稳定排序。",
+       "explain": "只算点积会偏向长向量，余弦相似度只看方向。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-assistant",
+     "kind": "lecture",
+     "title": "8.4 构建智能文档问答助手",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-assistant",
+       "title": "8.4 构建智能文档问答助手"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-namespace",
+       "type": "choice",
+       "origin": "review",
+       "title": "命名空间",
+       "prompt": "问答助手给每个用户设置独立的 `rag_namespace` 和 `user_id`，目的是什么？",
+       "options": [
+        "让向量的维度随着注册用户数量的增加而增加",
+        "不同用户的文档和学习记忆互不串用",
+        "让同一文件只能加载一次",
+        "使检索时忽略文档内容"
+       ],
+       "answer": 1,
+       "explain": "多用户应用里，数据隔离是最基本的要求。"
+      },
+      {
+       "id": "q-which",
+       "type": "choice",
+       "origin": "review",
+       "title": "记成哪种",
+       "prompt": "「用户在本次会话加载了一个 PDF」这件事，案例把它记入哪种记忆？",
+       "options": [
+        "工作流节点",
+        "感觉记忆",
+        "语义记忆",
+        "情景记忆"
+       ],
+       "answer": 3,
+       "explain": "它是有时间戳的具体事件，便于以后回顾；概念知识才放语义记忆。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-summary",
+     "kind": "reading",
+     "title": "第 8 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch08-summary",
+       "title": "第 8 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "第 9 章：上下文工程",
+   "group": "第三部分：高级知识扩展",
+   "items": [
+    {
+     "id": "ch09-concept",
+     "kind": "lecture",
+     "title": "9.1 什么是上下文工程",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-concept",
+       "title": "9.1 什么是上下文工程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-vs",
+       "type": "choice",
+       "origin": "review",
+       "title": "与提示工程",
+       "prompt": "上下文工程比提示工程多关注什么？",
+       "options": [
+        "怎样把提示词写得尽量长、尽量全",
+        "怎样让模型在没有输入时自己回答",
+        "推理过程中怎样挑选和维护进入上下文的全部信息",
+        "怎样准备语料，从零开始预训练出一个全新的大型语言模型"
+       ],
+       "answer": 2,
+       "explain": "智能体在循环中不断产生新信息，要持续决定哪些进、哪些出，而不只是写好一条指令。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-why",
+     "kind": "lecture",
+     "title": "9.2 为什么上下文工程重要",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-why",
+       "title": "9.2 为什么上下文工程重要"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-budget",
+       "type": "choice",
+       "origin": "review",
+       "title": "上下文越长越好吗",
+       "prompt": "关于上下文长度，本节的观点是什么？",
+       "options": [
+        "长度只影响费用，对回答质量没有任何影响",
+        "越靠前的内容越不需要计算注意力",
+        "它是有限资源，塞得越多，每条信息得到的注意力越少",
+        "只要窗口足够大，就应当把能找到的资料全部放进上下文"
+       ],
+       "answer": 2,
+       "explain": "要用尽量少但信号密度高的 token。无关内容会让模型「走神」。"
+      },
+      {
+       "id": "q-subagent",
+       "type": "choice",
+       "origin": "review",
+       "title": "子代理",
+       "prompt": "长任务里让子代理去做大量搜索，只向主代理返回简短摘要，主要好处是什么？",
+       "options": [
+        "搜索产生的杂乱内容不占用主代理的上下文",
+        "子代理运行在独立窗口里，因此不消耗任何 token",
+        "主代理不再需要调用模型",
+        "摘要一定比原文包含更多细节"
+       ],
+       "answer": 0,
+       "explain": "这是分离关注点。子代理同样花钱，摘要也会丢细节，需要说明要回传什么。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-context-builder",
+     "kind": "lecture",
+     "title": "9.3 在 Hello-Agents 中的实践：ContextBuilder",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch09-context-builder",
+       "title": "9.3 在 Hello-Agents 中的实践：ContextBuilder"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gssc",
+       "type": "text",
+       "origin": "review",
+       "title": "四个阶段",
+       "prompt": "GSSC 流水线依次是 Gather、Select、Structure 和哪个英文单词？",
+       "answer": [
+        "compress",
+        "Compress"
+       ],
+       "explain": "汇集、选择、结构化、压缩。压缩是超出预算时的兜底手段。"
+      },
+      {
+       "id": "q-score",
+       "type": "choice",
+       "origin": "review",
+       "title": "怎样挑信息",
+       "prompt": "Select 阶段在 token 预算内怎样挑选信息？",
+       "options": [
+        "不看内容是否相关，单纯按文本长度从长到短依次装入上下文",
+        "按进入系统的先后顺序全部装入",
+        "随机抽取，保证每个来源比例相同",
+        "按相关性和新近性打分，从高到低装入直到预算用完"
+       ],
+       "answer": 3,
+       "explain": "贪心填充；相关性过低的会先被过滤掉，系统指令优先保留。"
+      },
+      {
+       "id": "c-window",
+       "type": "code",
+       "origin": "review",
+       "title": "滑动窗口截断历史",
+       "prompt": "第一行是 token 预算。第二行起每行一条消息：`角色 token数`，第一条一定是 `system`。规则：`system` 一定保留；其余从**最新**往回装，装不下就停止（不再看更早的）。按原顺序输出保留消息的行号（`system` 记为 1），空格分隔。预算一定不小于 system。\n\n样例：预算 `100`，消息 `system 20`、`user 50`、`assistant 40`、`user 30`，输出 `1 3 4`。",
+       "lang": "python",
+       "starter": "import sys\n\nlines = sys.stdin.read().split(\"\\n\")\nbudget = int(lines[0])\nmsgs = [l.split() for l in lines[1:] if l]\nprint(\" \".join(str(i + 1) for i in range(len(msgs))))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "100\nsystem 20\nuser 50\nassistant 40\nuser 30\n",
+         "stdout": "1 3 4\n"
+        },
+        {
+         "name": "全部放下",
+         "stdin": "200\nsystem 20\nuser 50\nassistant 40\n",
+         "stdout": "1 2 3\n"
+        },
+        {
+         "name": "遇大消息即停",
+         "stdin": "100\nsystem 10\nuser 5\nassistant 90\nuser 30\n",
+         "stdout": "1 4\n"
+        },
+        {
+         "name": "只剩 system",
+         "stdin": "30\nsystem 30\nuser 1\n",
+         "stdout": "1\n"
+        }
+       ],
+       "hint": "从后往前遍历，超出剩余预算就 `break`。",
+       "explain": "遇到放不下的就停，保证保留的历史是连续的，不会缺中间一段。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-note-tool",
+     "kind": "lecture",
+     "title": "9.4 NoteTool：结构化笔记",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch09-note-tool",
+       "title": "9.4 NoteTool：结构化笔记"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-format",
+       "type": "choice",
+       "origin": "review",
+       "title": "笔记格式",
+       "prompt": "NoteTool 的每条笔记用什么格式保存？",
+       "options": [
+        "全部追加在同一行纯文本里",
+        "只能由程序读取的二进制文件",
+        "存进关系数据库，每一条笔记单独建立一张带固定字段的数据表",
+        "带 YAML 元数据头的 Markdown 文件"
+       ],
+       "answer": 3,
+       "explain": "人能直接看和改，机器能解析元数据，也适合用 Git 管版本。"
+      },
+      {
+       "id": "q-type",
+       "type": "choice",
+       "origin": "review",
+       "title": "记成什么类型",
+       "prompt": "重构任务中发现「缺少测试数据库，迁移脚本没法验证」。按本节分类最适合记成哪种类型？",
+       "options": [
+        "`reference`",
+        "`task_state`",
+        "`blocker`",
+        "`conclusion`"
+       ],
+       "answer": 2,
+       "explain": "`blocker` 记录阻塞问题；`conclusion` 是结论，`action` 是下一步行动。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-terminal-tool",
+     "kind": "lecture",
+     "title": "9.5 TerminalTool：即时文件系统访问",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-terminal-tool",
+       "title": "9.5 TerminalTool：即时文件系统访问"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-safe",
+       "type": "choice",
+       "origin": "review",
+       "title": "安全机制",
+       "prompt": "`TerminalTool` 用了哪些安全措施？（多选）",
+       "options": [
+        "限制在指定工作目录",
+        "命令白名单",
+        "让模型自己保证不做危险操作",
+        "执行超时和输出大小限制"
+       ],
+       "answer": [
+        0,
+        1,
+        3
+       ],
+       "explain": "安全不能靠模型自觉，要在程序里强制限制。"
+      },
+      {
+       "id": "q-jit",
+       "type": "choice",
+       "origin": "review",
+       "title": "即时检索",
+       "prompt": "相比事先把整个代码库建成向量索引，用终端工具按需查看文件的优点是什么？",
+       "options": [
+        "不需要任何权限控制",
+        "完全不占用上下文窗口",
+        "每一次读取文件的速度，都比查询现成索引快得多",
+        "看到的是当前最新内容，且不用提前建索引"
+       ],
+       "answer": 3,
+       "explain": "代价是运行时探索通常更慢，读到的内容同样占上下文。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-long-horizon",
+     "kind": "lecture",
+     "title": "9.6 长程智能体实战：代码库维护助手",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch09-long-horizon",
+       "title": "9.6 长程智能体实战：代码库维护助手"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-combine",
+       "type": "choice",
+       "origin": "review",
+       "title": "各司其职",
+       "prompt": "代码库维护助手里，「让第二天的会话知道第一天发现了哪些问题」主要靠哪个组件？",
+       "options": [
+        "模型自身的参数",
+        "Gather 阶段的超时设置",
+        "NoteTool",
+        "TerminalTool"
+       ],
+       "answer": 2,
+       "explain": "跨会话的持久信息要写到上下文之外；TerminalTool 负责现场查看代码。"
+      }
+     ]
+    },
+    {
+     "id": "ch09-summary",
+     "kind": "reading",
+     "title": "第 9 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch09-summary",
+       "title": "第 9 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "第 10 章：智能体通信协议",
+   "group": "第三部分：高级知识扩展",
+   "items": [
+    {
+     "id": "ch10-protocols",
+     "kind": "lecture",
+     "title": "10.1 智能体通信协议基础",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-protocols",
+       "title": "10.1 智能体通信协议基础"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pick",
+       "type": "choice",
+       "origin": "review",
+       "title": "选协议",
+       "prompt": "要让智能体读取本地文件和查询数据库，首选哪个协议？",
+       "options": [
+        "SMTP",
+        "ANP",
+        "A2A",
+        "MCP"
+       ],
+       "answer": 3,
+       "explain": "MCP 管智能体与工具；A2A 管智能体之间协作；ANP 面向大规模网络中的服务发现。"
+      },
+      {
+       "id": "q-why",
+       "type": "choice",
+       "origin": "review",
+       "title": "协议的价值",
+       "prompt": "不用协议、每接一个服务就手写一个 `Tool` 类，主要问题是什么？",
+       "options": [
+        "模型无法调用任何手写的函数",
+        "手写代码不能发起网络请求",
+        "重复开发且难复用，接口一变就要逐个修改",
+        "Python 不允许定义多个工具类"
+       ],
+       "answer": 2,
+       "explain": "标准接口让别人写好的服务可以直接接入。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-mcp",
+     "kind": "lecture",
+     "title": "10.2 MCP 协议实战",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch10-mcp",
+       "title": "10.2 MCP 协议实战"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-three",
+       "type": "choice",
+       "origin": "review",
+       "title": "三种能力",
+       "prompt": "MCP 服务器提供「按模板生成代码审查提示」的功能，它属于哪类能力？",
+       "options": [
+        "Transports",
+        "Resources",
+        "Tools",
+        "Prompts"
+       ],
+       "answer": 3,
+       "explain": "Tools 执行操作，Resources 提供数据，Prompts 提供提示模板。"
+      },
+      {
+       "id": "q-select",
+       "type": "choice",
+       "origin": "review",
+       "title": "谁决定用工具",
+       "prompt": "在 MCP 的工作流程中，决定「调用哪个工具」的是谁？",
+       "options": [
+        "MCP Server，依据磁盘上的文件数量",
+        "大语言模型，依据工具列表里的名称和描述",
+        "用户，必须手动写出函数调用",
+        "传输层，依据网络延迟"
+       ],
+       "answer": 1,
+       "explain": "Client 先 `list_tools()`，把描述放进上下文，由模型选择，Server 只负责执行。"
+      },
+      {
+       "id": "q-host",
+       "type": "text",
+       "origin": "review",
+       "title": "三层架构",
+       "prompt": "MCP 的三层架构是 Host、Server 和哪一层？填英文。",
+       "answer": [
+        "client",
+        "Client"
+       ],
+       "explain": "Host 面向用户，Client 处理协议通信，Server 实现具体功能。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-a2a",
+     "kind": "lecture",
+     "title": "10.3 A2A 协议实战",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-a2a",
+       "title": "10.3 A2A 协议实战"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-p2p",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么点对点",
+       "prompt": "相比中央协调器的星型结构，A2A 的点对点通信主要避免了什么？",
+       "options": [
+        "不同智能体具有不同的能力",
+        "任务需要记录当前所处的状态",
+        "智能体彼此之间需要发送和接收任何形式的任务消息",
+        "协调器一坏整个系统就瘫痪，以及所有消息挤在中心"
+       ],
+       "answer": 3,
+       "explain": "星型结构有单点故障和瓶颈。点对点仍需要任务生命周期管理。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-anp",
+     "kind": "lecture",
+     "title": "10.4 ANP 协议实战",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-anp",
+       "title": "10.4 ANP 协议实战"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-disc",
+       "type": "choice",
+       "origin": "review",
+       "title": "ANP 做什么",
+       "prompt": "ANP 主要关注下面哪个问题？",
+       "options": [
+        "给网页前端渲染 Markdown",
+        "把单个模型量化以节省显存",
+        "读取一个本地文本文件",
+        "在大量智能体中发现并路由到合适的那一个"
+       ],
+       "answer": 3,
+       "explain": "ANP 面向开放网络的服务发现、身份和路由；书中说明它目前仍是概念性的协议框架。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-mcp-server",
+     "kind": "lecture",
+     "title": "10.5 构建自定义 MCP 服务器",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-mcp-server",
+       "title": "10.5 构建自定义 MCP 服务器"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-docstr",
+       "type": "choice",
+       "origin": "review",
+       "title": "自建服务器",
+       "prompt": "要把公司内部订单查询开放给智能体，写成 MCP 服务器时最需要注意什么？",
+       "options": [
+        "让工具接受任意 SQL 并直接执行",
+        "发布到公开市场时附上内部密钥",
+        "工具说明和参数写清楚，并限制能访问的数据",
+        "把数据库账号和密码直接写进工具描述里，方便模型使用"
+       ],
+       "answer": 2,
+       "explain": "描述决定模型能否正确使用；权限和密钥必须由服务器端控制。"
+      }
+     ]
+    },
+    {
+     "id": "ch10-summary",
+     "kind": "reading",
+     "title": "第 10 章小结与习题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch10-summary",
+       "title": "第 10 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "第 11 章：Agentic-RL",
+   "group": "第三部分：高级知识扩展",
+   "items": [
+    {
+     "id": "ch11-agentic-rl",
+     "kind": "lecture",
+     "title": "11.1 从 LLM 训练到 Agentic RL",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-agentic-rl",
+       "title": "11.1 从 LLM 训练到 Agentic RL"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stage",
+       "type": "choice",
+       "origin": "review",
+       "title": "训练顺序",
+       "prompt": "本节所说的后训练通常按什么顺序进行？",
+       "options": [
+        "监督微调 → 奖励建模 → 强化学习微调",
+        "强化学习微调 → 预训练 → 监督微调",
+        "奖励建模 → 预训练 → 分词",
+        "监督微调 → 预训练 → 部署"
+       ],
+       "answer": 0,
+       "explain": "预训练在前，后训练先教会格式和指令，再训练打分模型，最后用强化学习优化。"
+      },
+      {
+       "id": "q-diff",
+       "type": "choice",
+       "origin": "review",
+       "title": "多步与单步",
+       "prompt": "与只对单次回答打分的训练相比，Agentic RL 的状态有什么不同？",
+       "options": [
+        "每一步都清空之前的内容",
+        "只记录模型的参数，不记录对话",
+        "自始至终只等于用户最初输入的那一段提示",
+        "包含历史观察，随着每一步行动不断变化"
+       ],
+       "answer": 3,
+       "explain": "智能体任务是多步的：调用工具后，结果进入状态，奖励也可以分步给。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-dataset-reward",
+     "kind": "lecture",
+     "title": "11.2 数据集与奖励函数",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-dataset-reward",
+       "title": "11.2 数据集与奖励函数"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-length",
+       "type": "text",
+       "origin": "review",
+       "title": "算长度惩罚",
+       "prompt": "长度惩罚奖励为 $r_{acc}-\\alpha\\cdot\\max(0,\\,l-l_{target})$，$\\alpha=0.001$，目标长度 200。一个正确答案长 700，奖励是多少？",
+       "answer": [
+        "0.5",
+        ".5"
+       ],
+       "explain": "$1-0.001\\times500=0.5$。"
+      },
+      {
+       "id": "q-rlfmt",
+       "type": "choice",
+       "origin": "review",
+       "title": "RL 数据格式",
+       "prompt": "GSM8K 转成强化学习用的格式时，`ground_truth` 里放什么？",
+       "options": [
+        "题目的中文翻译",
+        "模型上一轮生成的全部内容",
+        "完整的解题步骤，供模型逐字模仿",
+        "只放最终答案，用来计算奖励"
+       ],
+       "answer": 3,
+       "explain": "带完整步骤的是 SFT 格式。RL 格式让模型自己生成推理过程。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-sft",
+     "kind": "lecture",
+     "title": "11.3 SFT 训练",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-sft",
+       "title": "11.3 SFT 训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-lora",
+       "type": "text",
+       "origin": "review",
+       "title": "LoRA 参数量",
+       "prompt": "权重矩阵为 $1000\\times1000$，LoRA 的秩 $r=8$。需要训练的新增参数有多少个？填整数。",
+       "answer": [
+        "16000",
+        "16,000"
+       ],
+       "explain": "$r(d+k)=8\\times2000=16000$，而原矩阵有 100 万个参数。"
+      },
+      {
+       "id": "q-freeze",
+       "type": "choice",
+       "origin": "review",
+       "title": "冻结什么",
+       "prompt": "使用 LoRA 微调时，原模型的权重 $W$ 怎样处理？",
+       "options": [
+        "保持冻结，只训练新增的两个小矩阵",
+        "全部重新随机初始化后再训练",
+        "每一步都和小矩阵一起更新",
+        "训练前先删除一半的参数"
+       ],
+       "answer": 0,
+       "explain": "$W'=W+BA$，只更新 $B$ 和 $A$，所以省显存。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-grpo",
+     "kind": "lecture",
+     "title": "11.4 GRPO 训练",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-grpo",
+       "title": "11.4 GRPO 训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-group",
+       "type": "text",
+       "origin": "review",
+       "title": "组内相对奖励",
+       "prompt": "同一题生成 4 个答案，奖励为 `1, 0, 0, 0`。第一个答案的相对奖励是多少？填小数。",
+       "answer": [
+        "0.75",
+        ".75",
+        "3/4"
+       ],
+       "explain": "组内平均 0.25，相对奖励 $1-0.25=0.75$。"
+      },
+      {
+       "id": "q-kl",
+       "type": "choice",
+       "origin": "review",
+       "title": "KL 惩罚",
+       "prompt": "GRPO 里加入 KL 散度惩罚是为了什么？",
+       "options": [
+        "让生成的答案越长越好",
+        "防止新策略偏离参考模型太远",
+        "扩大词表大小",
+        "省掉奖励函数"
+       ],
+       "answer": 1,
+       "explain": "`kl_coef` 过小可能跑偏，过大则学不动。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-evaluation",
+     "kind": "lecture",
+     "title": "11.5 模型评估与分析",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-evaluation",
+       "title": "11.5 模型评估与分析"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-atk",
+       "type": "choice",
+       "origin": "review",
+       "title": "Accuracy@K",
+       "prompt": "每题生成 5 个答案，只要有一个正确就算答对。这个指标反映什么？",
+       "options": [
+        "多次采样时能否找到正确答案的潜力",
+        "模型生成每一次回答平均需要花费的时间",
+        "答案格式是否符合要求",
+        "模型第一次回答的正确率"
+       ],
+       "answer": 0,
+       "explain": "它比单次准确率宽松，不能代表用户只看一次回答时的体验。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-pipeline",
+     "kind": "lecture",
+     "title": "11.6 完整训练流程实战",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-pipeline",
+       "title": "11.6 完整训练流程实战"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-scale",
+       "type": "choice",
+       "origin": "review",
+       "title": "从小开始",
+       "prompt": "第一次跑完整训练流程时，比较稳妥的做法是什么？",
+       "options": [
+        "先用几百条样本验证流程，再扩大规模",
+        "直接用全部数据和最多的训练轮数",
+        "跳过评估，训练完立即部署",
+        "同时改所有超参数，看哪次最好"
+       ],
+       "answer": 0,
+       "explain": "小规模能快速发现格式、显存和代码问题。一次改太多就不知道是哪个起作用。"
+      },
+      {
+       "id": "q-grid",
+       "type": "choice",
+       "origin": "review",
+       "title": "网格搜索代价",
+       "prompt": "学习率试 3 个值、批大小试 3 个值、LoRA 秩试 4 个值，网格搜索要训练几次？",
+       "options": [
+        "12 次",
+        "64 次",
+        "36 次",
+        "10 次"
+       ],
+       "answer": 2,
+       "explain": "网格搜索遍历所有组合：$3\\times3\\times4=36$。参数一多就要改用随机搜索或贝叶斯优化。"
+      }
+     ]
+    },
+    {
+     "id": "ch11-summary",
+     "kind": "reading",
+     "title": "第 11 章小结与习题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch11-summary",
+       "title": "第 11 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "第 12 章：智能体性能评估",
+   "group": "第三部分：高级知识扩展",
+   "items": [
+    {
+     "id": "ch12-basics",
+     "kind": "lecture",
+     "title": "12.1 智能体评估基础",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch12-basics",
+       "title": "12.1 智能体评估基础"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bench",
+       "type": "choice",
+       "origin": "review",
+       "title": "选基准",
+       "prompt": "要评估智能体「能不能选对函数、填对参数」，应选哪个基准？",
+       "options": [
+        "AgentBench 的全部任务",
+        "人工打分的写作比赛",
+        "BFCL",
+        "GAIA"
+       ],
+       "answer": 2,
+       "explain": "BFCL 专门评估工具调用；GAIA 评估综合解决问题的能力。"
+      },
+      {
+       "id": "q-why",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么要基准",
+       "prompt": "换了提示词后，想知道智能体是否真的变好，应该怎么做？",
+       "options": [
+        "问模型自己觉得有没有进步",
+        "看代码行数是否变少",
+        "在同一批测试样本上比较改动前后的指标",
+        "挑一个回答得好的例子展示给别人"
+       ],
+       "answer": 2,
+       "explain": "输出有随机性，单个例子说明不了问题。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-bfcl",
+     "kind": "lecture",
+     "title": "12.2 BFCL：工具调用能力评估",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch12-bfcl",
+       "title": "12.2 BFCL：工具调用能力评估"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ast",
+       "type": "choice",
+       "origin": "review",
+       "title": "AST 匹配",
+       "prompt": "标准答案是 `area(base=10, height=5)`。按 AST 匹配的规则，下面哪个预测算正确？",
+       "options": [
+        "`area(height=5, base=10)`",
+        "`Area(base=10, height=5)`",
+        "`area(base=10)`",
+        "`area(base=10, height=6)`"
+       ],
+       "answer": 0,
+       "explain": "参数顺序可以不同；函数名要完全一致，参数集合和值要相同。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-gaia",
+     "kind": "lecture",
+     "title": "12.3 GAIA：通用 AI 助手能力评估",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch12-gaia",
+       "title": "12.3 GAIA：通用 AI 助手能力评估"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-norm",
+       "type": "text",
+       "origin": "review",
+       "title": "归一化",
+       "prompt": "按本节数字归一化规则（去掉逗号和单位符号），`$1,000` 归一化后是什么？",
+       "answer": [
+        "1000"
+       ],
+       "explain": "去掉货币符号和千位分隔符后再比较。"
+      },
+      {
+       "id": "q-drop",
+       "type": "choice",
+       "origin": "review",
+       "title": "下降率",
+       "prompt": "Level 1 准确率 0.8，Level 2 为 0.6。从 1 到 2 的难度递进下降率是多少？",
+       "options": [
+        "0.33",
+        "0.75",
+        "0.25",
+        "0.20"
+       ],
+       "answer": 2,
+       "explain": "$(0.8-0.6)/0.8=0.25$。分母是较易级别的准确率。"
+      },
+      {
+       "id": "c-norm",
+       "type": "code",
+       "origin": "review",
+       "title": "准精确匹配",
+       "prompt": "每行是 `预测答案|标准答案`。归一化规则：转小写、去首尾空格、删掉 `,`、`$`、`%`。归一化后相等算对。输出准确率，保留两位小数。\n\n样例输入 `$1,000|1000` 与 `Paris|London`，输出 `0.50`。",
+       "lang": "python",
+       "starter": "import sys\n\nrows = [l.split(\"|\") for l in sys.stdin.read().splitlines() if l]\nright = sum(a == b for a, b in rows)\nprint(f\"{right / len(rows):.2f}\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "$1,000|1000\nParis|London\n",
+         "stdout": "0.50\n"
+        },
+        {
+         "name": "大小写与空格",
+         "stdin": " Hello |hello\n50%|50\n",
+         "stdout": "1.00\n"
+        },
+        {
+         "name": "三题",
+         "stdin": "a|b\nc|c\nd|e\n",
+         "stdout": "0.33\n"
+        },
+        {
+         "name": "全错",
+         "stdin": "1|2\n",
+         "stdout": "0.00\n"
+        }
+       ],
+       "hint": "写一个 `normalize` 函数，两边都过一遍。",
+       "explain": "评估时先归一化，否则格式差异会被算成答错。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-data-quality",
+     "kind": "lecture",
+     "title": "12.4 数据生成质量评估",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch12-data-quality",
+       "title": "12.4 数据生成质量评估"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-winrate",
+       "type": "choice",
+       "origin": "review",
+       "title": "胜率多少合适",
+       "prompt": "生成题与真题两两对比，「理想结果」的胜率大约是多少、说明什么？",
+       "options": [
+        "约 100%，说明生成题全面超过真题",
+        "约 50%，说明生成题质量接近真题",
+        "约 10%，说明题目足够难",
+        "约 0%，说明评审很严格"
+       ],
+       "answer": 1,
+       "explain": "远低于 50% 说明不如真题；远高于 50% 也要检查评审是否有偏差。"
+      },
+      {
+       "id": "q-human",
+       "type": "choice",
+       "origin": "review",
+       "title": "为何还要人工",
+       "prompt": "已经有 LLM Judge 打分，数学题为什么还要人工验证？",
+       "options": [
+        "LLM Judge 只能给 0 分或 5 分",
+        "人工验证不需要任何标准",
+        "评审模型也可能判错推理和答案",
+        "人工打分比模型快得多"
+       ],
+       "answer": 2,
+       "explain": "自动评估用于批量筛选，关键样本要人核对。"
+      }
+     ]
+    },
+    {
+     "id": "ch12-summary",
+     "kind": "reading",
+     "title": "第 12 章小结与习题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch12-summary",
+       "title": "第 12 章小结与习题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "title": "第 13 章：智能旅行助手",
+   "group": "第四部分：综合案例进阶",
+   "items": [
+    {
+     "id": "ch13-overview",
+     "kind": "lecture",
+     "title": "13.1 项目概述与架构设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-overview",
+       "title": "13.1 项目概述与架构设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-layer",
+       "type": "choice",
+       "origin": "review",
+       "title": "四层架构",
+       "prompt": "旅行助手中，「向高德地图查询景点」属于哪一层提供的能力？",
+       "options": [
+        "外部服务层",
+        "前端层",
+        "数据模型层之外的浏览器缓存",
+        "路由配置文件"
+       ],
+       "answer": 0,
+       "explain": "架构是前端、后端、智能体、外部服务四层。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-data-model",
+     "kind": "lecture",
+     "title": "13.2 数据模型设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-data-model",
+       "title": "13.2 数据模型设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-pydantic",
+       "type": "choice",
+       "origin": "review",
+       "title": "类型不对",
+       "prompt": "`ticket_price: int` 的 Pydantic 模型收到字符串 `\"abc\"`，会怎样？",
+       "options": [
+        "创建对象时就抛出校验异常，指出出错字段",
+        "不做任何检查地存成字符串，等到求和时才出错",
+        "自动把它改成 0",
+        "把整个字段删掉"
+       ],
+       "answer": 0,
+       "explain": "在数据入口处校验，错误能尽早暴露。能无歧义转换的值（如 `\"60\"`）默认会被转换。"
+      },
+      {
+       "id": "q-factory",
+       "type": "choice",
+       "origin": "review",
+       "title": "默认空列表",
+       "prompt": "模型里写 `attractions: List[Attraction] = Field(default_factory=list)`，含义是什么？",
+       "options": [
+        "没有提供时，默认值是一个新的空列表",
+        "这个字段必须提供，否则报错",
+        "所有对象永远共用一个固定长度的列表",
+        "列表里只能放一个景点"
+       ],
+       "answer": 0,
+       "explain": "`default_factory` 每次生成一个新的默认值。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-multi-agent",
+     "kind": "lecture",
+     "title": "13.3 多智能体协作设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-multi-agent",
+       "title": "13.3 多智能体协作设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-split",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么拆",
+       "prompt": "把旅行规划拆成四个智能体，主要理由是什么？",
+       "options": [
+        "拆分能让模型调用变成免费",
+        "拆分后完全不需要调用工具",
+        "因为大语言模型每一次请求最多只能处理一个汉字的输入",
+        "单个智能体要背过长的提示词，难维护也难调试"
+       ],
+       "answer": 3,
+       "explain": "各司其职，出问题容易定位。代价是调用次数更多。"
+      },
+      {
+       "id": "q-planner",
+       "type": "choice",
+       "origin": "review",
+       "title": "谁整合",
+       "prompt": "哪个智能体负责根据前三者的结果生成最终行程？",
+       "options": [
+        "AttractionSearchAgent",
+        "WeatherQueryAgent",
+        "HotelAgent",
+        "PlannerAgent"
+       ],
+       "answer": 3,
+       "explain": "前三个各查一类信息，PlannerAgent 整合成 JSON 行程。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-mcp",
+     "kind": "lecture",
+     "title": "13.4 MCP 工具集成详解",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-mcp",
+       "title": "13.4 MCP 工具集成详解"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-share",
+       "type": "choice",
+       "origin": "review",
+       "title": "共享实例",
+       "prompt": "三个智能体共享同一个 `MCPTool` 实例，好处是什么？",
+       "options": [
+        "三个智能体从此都可以不配置任何接口密钥",
+        "只需启动一个 MCP 服务器进程",
+        "外部接口的调用次数归零",
+        "工具返回结果不再需要解析"
+       ],
+       "answer": 1,
+       "explain": "各建实例会启动三个进程，浪费资源。接口调用量并不会因此消失。"
+      },
+      {
+       "id": "q-expand",
+       "type": "choice",
+       "origin": "review",
+       "title": "auto_expand",
+       "prompt": "`MCPTool(..., auto_expand=True)` 做什么？",
+       "options": [
+        "查询服务器提供的工具，并逐个生成可调用的工具对象",
+        "把模型给出的每一段回答自动扩写到原来两倍的长度，让内容更详细",
+        "自动申请更高的接口限额",
+        "把超时时间延长一倍"
+       ],
+       "answer": 0,
+       "explain": "智能体因此能看到每个具体工具的名称和参数。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-frontend",
+     "kind": "lecture",
+     "title": "13.5 前端开发详解",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-frontend",
+       "title": "13.5 前端开发详解"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-type",
+       "type": "choice",
+       "origin": "review",
+       "title": "类型对应",
+       "prompt": "前端用 TypeScript `interface` 定义与后端模型对应的类型，主要作用是什么？",
+       "options": [
+        "让接口响应速度变快",
+        "自动生成后端的数据库",
+        "编写和编译时发现字段名或类型用错",
+        "在运行时替代后端的数据校验"
+       ],
+       "answer": 2,
+       "explain": "TypeScript 类型在编译后消失，后端校验仍然必需。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-features",
+     "kind": "lecture",
+     "title": "13.6 功能实现详解",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-features",
+       "title": "13.6 功能实现详解"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-swap",
+       "type": "choice",
+       "origin": "review",
+       "title": "交换景点",
+       "prompt": "`[a[i], a[i-1]] = [a[i-1], a[i]]` 在行程编辑里实现什么？",
+       "options": [
+        "把第 i 个景点上移一位",
+        "删除第 i 个景点",
+        "复制第 i 个景点",
+        "把列表整个倒序"
+       ],
+       "answer": 0,
+       "explain": "解构赋值交换相邻两个元素，不需要临时变量。"
+      },
+      {
+       "id": "q-optional",
+       "type": "choice",
+       "origin": "review",
+       "title": "没有预算",
+       "prompt": "模板里写 `v-if=\"tripPlan.budget\"` 的原因是什么？",
+       "options": [
+        "这张预算卡片按设计只允许在打印或导出时显示出来",
+        "预算字段是可选的，模型没生成时不显示卡片",
+        "保证预算永远大于零",
+        "让预算数字自动四舍五入"
+       ],
+       "answer": 1,
+       "explain": "模型输出可能缺字段，界面要能应付。"
+      }
+     ]
+    },
+    {
+     "id": "ch13-summary",
+     "kind": "reading",
+     "title": "第 13 章小结",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch13-summary",
+       "title": "第 13 章小结"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch14",
+   "title": "第 14 章：自动化深度研究智能体",
+   "group": "第四部分：综合案例进阶",
+   "items": [
+    {
+     "id": "ch14-overview",
+     "kind": "lecture",
+     "title": "14.1 项目概述与架构设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-overview",
+       "title": "14.1 项目概述与架构设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-flow",
+       "type": "choice",
+       "origin": "review",
+       "title": "研究流程",
+       "prompt": "深度研究助手收到主题后，第一步做什么？",
+       "options": [
+        "把搜索引擎返回的网页原样展示",
+        "先训练一个新模型",
+        "让规划智能体把主题分解成几个子任务",
+        "直接让模型写出最终报告"
+       ],
+       "answer": 2,
+       "explain": "先规划，再逐个搜索和总结，最后汇总成报告。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-todo",
+     "kind": "lecture",
+     "title": "14.2 TODO 驱动的研究范式",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-todo",
+       "title": "14.2 TODO 驱动的研究范式"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-num",
+       "type": "choice",
+       "origin": "review",
+       "title": "子任务数量",
+       "prompt": "本节建议把研究主题分解为几个子任务？",
+       "options": [
+        "越多越好",
+        "至少 20 个",
+        "固定 1 个",
+        "3 到 5 个"
+       ],
+       "answer": 3,
+       "explain": "太少覆盖不全，太多冗余，且每个子任务都要花搜索和模型费用。"
+      },
+      {
+       "id": "q-source",
+       "type": "choice",
+       "origin": "review",
+       "title": "来源引用",
+       "prompt": "为什么要给每个观点保留来源链接？",
+       "options": [
+        "有链接就保证内容一定正确",
+        "搜索引擎要求必须显示才返回结果",
+        "读者可以回到原文核对，发现模型的误述",
+        "链接能让模型回答得更长"
+       ],
+       "answer": 2,
+       "explain": "有引用不等于正确，但能核对。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-agents",
+     "kind": "lecture",
+     "title": "14.3 智能体系统设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-agents",
+       "title": "14.3 智能体系统设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-listener",
+       "type": "choice",
+       "origin": "review",
+       "title": "监听工具调用",
+       "prompt": "`ToolAwareSimpleAgent` 比 `SimpleAgent` 多了什么？",
+       "options": [
+        "对话历史永远不会增长",
+        "工具调用失败时自动换一个模型",
+        "可以不通过模型直接写报告",
+        "每次工具调用时会执行一个回调函数"
+       ],
+       "answer": 3,
+       "explain": "回调用于调试、记日志和向前端推送进度。"
+      },
+      {
+       "id": "q-date",
+       "type": "choice",
+       "origin": "review",
+       "title": "提示里的日期",
+       "prompt": "规划智能体的提示词里写入当前日期，为什么？",
+       "options": [
+        "让搜索结果按字母顺序排列",
+        "用日期来决定返回几个子任务",
+        "因为规划结果的 JSON 格式要求必须带一个固定的日期字段",
+        "模型不知道现在是何时，需要它才能查到最新资料"
+       ],
+       "answer": 3,
+       "explain": "模型的知识停在训练数据截止处。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-tools",
+     "kind": "lecture",
+     "title": "14.4 工具系统集成",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-tools",
+       "title": "14.4 工具系统集成"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dedup",
+       "type": "choice",
+       "origin": "review",
+       "title": "结果去重",
+       "prompt": "多次搜索后按 URL 去重，主要是为了什么？",
+       "options": [
+        "减少浏览器里的历史记录",
+        "保证结果数量恰好是偶数",
+        "避免同一来源重复占用上下文、被重复引用",
+        "通过反复比对，让每一个网页本身的内容变得更加准确"
+       ],
+       "answer": 2,
+       "explain": "同时还要限制每个来源的 token 数。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-services",
+     "kind": "lecture",
+     "title": "14.5 服务层实现",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-services",
+       "title": "14.5 服务层实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-json",
+       "type": "choice",
+       "origin": "review",
+       "title": "解析容错",
+       "prompt": "规划智能体返回「好的，以下是任务：[...] 希望有帮助」。解析代码应当怎么做？",
+       "options": [
+        "忽略内容，固定返回三个任务",
+        "把整段当作一个任务标题",
+        "把整段文字直接交给 `json.loads`",
+        "先提取出 JSON 数组部分，解析后检查必需字段"
+       ],
+       "answer": 3,
+       "explain": "模型常在 JSON 前后加说明。解析失败和缺字段都要处理。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-frontend",
+     "kind": "lecture",
+     "title": "14.6 前端交互设计",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-frontend",
+       "title": "14.6 前端交互设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-sse",
+       "type": "text",
+       "origin": "review",
+       "title": "服务器推送",
+       "prompt": "前端实时显示研究进度，用的是哪种服务器单向推送技术？填英文缩写。",
+       "answer": [
+        "sse",
+        "SSE"
+       ],
+       "explain": "SSE（Server-Sent Events）以 `text/event-stream` 持续推送事件。"
+      }
+     ]
+    },
+    {
+     "id": "ch14-summary",
+     "kind": "reading",
+     "title": "第 14 章小结",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch14-summary",
+       "title": "第 14 章小结"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch15",
+   "title": "第 15 章：构建赛博小镇",
+   "group": "第四部分：综合案例进阶",
+   "items": [
+    {
+     "id": "ch15-overview",
+     "kind": "lecture",
+     "title": "15.1 项目概述与架构设计",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-overview",
+       "title": "15.1 项目概述与架构设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-arch",
+       "type": "choice",
+       "origin": "review",
+       "title": "分工",
+       "prompt": "赛博小镇里，NPC 的回复内容由哪一侧生成？",
+       "options": [
+        "由玩家自己填写",
+        "显卡渲染引擎生成",
+        "Godot 前端用固定对话树生成",
+        "FastAPI 后端调用智能体生成"
+       ],
+       "answer": 3,
+       "explain": "Godot 负责画面和交互，通过 HTTP 把消息发给后端。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-npc",
+     "kind": "lecture",
+     "title": "15.2 NPC 智能体系统",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-npc",
+       "title": "15.2 NPC 智能体系统"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-batch",
+       "type": "choice",
+       "origin": "review",
+       "title": "批量生成",
+       "prompt": "把三个 NPC 的背景对话合并成一次模型调用，主要好处和适用场合是什么？",
+       "options": [
+        "回复不需要解析，适合保存好感度",
+        "完全不需要提示词，适合任何场合",
+        "让每个回复更个性化，适合玩家的直接提问",
+        "减少调用次数和费用，适合非直接交互的背景对话"
+       ],
+       "answer": 3,
+       "explain": "玩家直接交互时仍调用该 NPC 自己的智能体，结合记忆和好感度回复。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-affection",
+     "kind": "lecture",
+     "title": "15.3 好感度系统设计",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-affection",
+       "title": "15.3 好感度系统设计"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-level",
+       "type": "text",
+       "origin": "review",
+       "title": "好感度等级",
+       "prompt": "五级好感度为：陌生 0–20、熟悉 21–40、友好 41–60、亲密 61–80、挚友 81–100。分数 61 是哪一级？填两个汉字。",
+       "answer": [
+        "亲密"
+       ],
+       "explain": "61 落在 61–80 区间。边界值最容易写错。"
+      },
+      {
+       "id": "q-affect",
+       "type": "choice",
+       "origin": "review",
+       "title": "怎样影响对话",
+       "prompt": "好感度怎样改变 NPC 的说话方式？",
+       "options": [
+        "把当前等级对应的态度要求写进系统提示词",
+        "根据分数重新训练这个 NPC 所使用的语言模型",
+        "更换玩家的输入法",
+        "调整游戏画面的帧率"
+       ],
+       "answer": 0,
+       "explain": "行为变化靠提示词实现，不需要训练。"
+      },
+      {
+       "id": "c-affinity",
+       "type": "code",
+       "origin": "review",
+       "title": "更新好感度",
+       "prompt": "第一行是初始分数，第二行是一串态度：`+` 友好（+5）、`0` 中立（+2）、`-` 不友好（-3），按顺序更新。每次更新后分数限制在 0 到 100。输出最终分数和等级（陌生 0–20、熟悉 21–40、友好 41–60、亲密 61–80、挚友 81–100），空格分隔。\n\n样例：`18` 与 `+`，输出 `23 熟悉`。",
+       "lang": "python",
+       "starter": "score = int(input())\nfor c in input().strip():\n    pass\nprint(score, \"陌生\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "18\n+\n",
+         "stdout": "23 熟悉\n"
+        },
+        {
+         "name": "上限",
+         "stdin": "98\n++-\n",
+         "stdout": "97 挚友\n"
+        },
+        {
+         "name": "下限",
+         "stdin": "2\n--0\n",
+         "stdout": "2 陌生\n"
+        },
+        {
+         "name": "区间边界",
+         "stdin": "35\n+\n",
+         "stdout": "40 熟悉\n"
+        }
+       ],
+       "hint": "每一步都用 `max(0, min(100, x))` 限制范围。",
+       "explain": "只在最后限制范围是错的：中途超过 100 再扣分，结果会偏高。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-backend",
+     "kind": "lecture",
+     "title": "15.4 后端服务实现",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-backend",
+       "title": "15.4 后端服务实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-busy",
+       "type": "choice",
+       "origin": "review",
+       "title": "忙碌状态",
+       "prompt": "状态管理器记录 NPC「是否忙碌」，用来防止什么？",
+       "options": [
+        "NPC 在与玩家说话时还能在地图上继续自由移动",
+        "一个 NPC 同时处理多个玩家的对话而串话",
+        "后端允许跨域请求",
+        "日志文件按天分开保存"
+       ],
+       "answer": 1,
+       "explain": "并发请求共享同一份记忆和状态时需要协调。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-godot",
+     "kind": "lecture",
+     "title": "15.5 Godot 游戏场景构建",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-godot",
+       "title": "15.5 Godot 游戏场景构建"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-instance",
+       "type": "choice",
+       "origin": "review",
+       "title": "场景实例",
+       "prompt": "三个 NPC 都由 `NPC.tscn` 实例化。要给所有 NPC 加头顶气泡，应该改哪里？",
+       "options": [
+        "改后端的好感度分数",
+        "改日志系统的文件名",
+        "改 `NPC.tscn` 场景本身",
+        "分别打开三个场景实例，手工逐一修改"
+       ],
+       "answer": 2,
+       "explain": "实例继承场景的结构，改一次全部生效。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-communication",
+     "kind": "lecture",
+     "title": "15.6 前后端通信实现",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-communication",
+       "title": "15.6 前后端通信实现"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-autoload",
+       "type": "choice",
+       "origin": "review",
+       "title": "AutoLoad",
+       "prompt": "把 `api_client.gd` 设为 AutoLoad 单例是为了什么？",
+       "options": [
+        "使对话框自动隐藏",
+        "让脚本只在编辑器里运行",
+        "让请求不经过网络就返回结果",
+        "任何场景脚本都能访问同一个接口客户端"
+       ],
+       "answer": 3,
+       "explain": "单例常用于全局服务。请求仍然是异步的，结果通过信号返回。"
+      }
+     ]
+    },
+    {
+     "id": "ch15-summary",
+     "kind": "reading",
+     "title": "第 15 章小结",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch15-summary",
+       "title": "第 15 章小结"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch16",
+   "title": "第 16 章：毕业设计",
+   "group": "第五部分：毕业设计及未来展望",
+   "items": [
+    {
+     "id": "ch16-meaning",
+     "kind": "project",
+     "title": "16.1 毕业设计的意义",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-meaning",
+       "title": "16.1 毕业设计的意义"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-form",
+       "type": "choice",
+       "origin": "review",
+       "title": "作品要求",
+       "prompt": "下面哪一项是本节要求毕业设计必须包含的？",
+       "options": [
+        "自己训练的模型权重",
+        "大型数据集",
+        "清晰的 README 和依赖列表",
+        "演示视频"
+       ],
+       "answer": 2,
+       "explain": "必需项是可运行的代码、`requirements.txt` 和 `README.md`；演示视频和数据集是可选项。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-topics",
+     "kind": "project",
+     "title": "16.2 项目选题指南",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-topics",
+       "title": "16.2 项目选题指南"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-topic",
+       "type": "choice",
+       "origin": "review",
+       "title": "选题",
+       "prompt": "下面哪个选题最符合本节的选题原则？",
+       "options": [
+        "解决一个具体问题、有限时间内能做完并演示",
+        "做一个什么领域都能处理、无所不能的通用超级智能体",
+        "只为用上尽可能多的技术名词",
+        "需要数月数据采集才能开始"
+       ],
+       "answer": 0,
+       "explain": "实用、可完成、能展示能力。范围过大通常做不完。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-environment",
+     "kind": "project",
+     "title": "16.3 开发环境准备",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-environment",
+       "title": "16.3 开发环境准备"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-branch",
+       "type": "choice",
+       "origin": "review",
+       "title": "开发分支",
+       "prompt": "Fork 并克隆仓库后，开始写代码前本节建议做什么？",
+       "options": [
+        "删除原有的项目目录",
+        "把密钥写进 README",
+        "新建一个开发分支",
+        "直接在上游仓库的主分支修改"
+       ],
+       "answer": 2,
+       "explain": "在独立分支上开发，便于提交和修改。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-development",
+     "kind": "project",
+     "title": "16.4 项目开发指南",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-development",
+       "title": "16.4 项目开发指南"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-large",
+       "type": "choice",
+       "origin": "review",
+       "title": "大文件",
+       "prompt": "项目需要一个 500 MB 的模型文件，按本节规范怎么处理？",
+       "options": [
+        "改扩展名为 `.txt` 后提交",
+        "拆成一百个小文件提交",
+        "不做任何处理，直接把模型文件提交进主仓库",
+        "放到外部平台，在 README 里给下载说明"
+       ],
+       "answer": 3,
+       "explain": "主仓库要求项目总大小不超过 5MB，禁止直接提交模型和视频。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-showcase",
+     "kind": "project",
+     "title": "16.6 示例项目展示",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-showcase",
+       "title": "16.6 示例项目展示"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-envex",
+       "type": "choice",
+       "origin": "review",
+       "title": "示例文件",
+       "prompt": "示例项目里的 `.env.example` 应当放什么？",
+       "options": [
+        "需要哪些变量的示例，不含真实密钥",
+        "作者本人的真实密钥，方便复现",
+        "全部运行日志",
+        "编译后的缓存文件"
+       ],
+       "answer": 0,
+       "explain": "使用者复制成 `.env` 后填自己的密钥。"
+      }
+     ]
+    },
+    {
+     "id": "ch16-summary",
+     "kind": "project",
+     "title": "第 16 章小结",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch16-summary",
+       "title": "第 16 章小结"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

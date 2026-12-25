@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-borrow-panic",
+  "type": "choice",
+  "origin": "review",
+  "title": "运行时借用检查",
+  "prompt": "下面的程序会怎样？\n\n```rust\nuse std::cell::RefCell;\n\nfn main() {\n    let c = RefCell::new(1);\n    let _a = c.borrow_mut();\n    let _b = c.borrow_mut();\n}\n```",
+  "options": [
+   "编译通过，运行时 panic",
+   "编译失败",
+   "正常运行，什么都不输出"
+  ],
+  "answer": 0,
+  "explain": "`RefCell<T>` 把借用规则推迟到运行时检查：同时两个可变借用会 panic。"
+ },
+ {
+  "id": "q-interior",
+  "type": "choice",
+  "origin": "review",
+  "title": "内部可变性",
+  "prompt": "`Rc<RefCell<i32>>` 能做到什么？",
+  "options": [
+   "多个所有者都能修改同一个值",
+   "多个线程安全地修改同一个值",
+   "在编译期保证不会借用冲突"
+  ],
+  "answer": 0,
+  "explain": "跨线程要用 `Arc<Mutex<T>>`。"
+ }
+]

@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 Next, let's connect the frontend we made in [part 2](https://fullstackopen.com/en/part2) to the Express backend we built in part 3a.
 
@@ -20,7 +20,7 @@ export default { getAll, create, update }
 
 Now frontend's GET request to <http://localhost:3001/api/notes> does not work for some reason:
 
-![Get request showing error in dev tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/3ae.png)
+![Get request showing error in dev tools](/learn/fullstackopen/img/i-3-3ae.webp)
 
 What's going on here? We can access the backend from a browser and from postman without any problems.
 
@@ -73,7 +73,7 @@ You can read more about CORS from [Mozilla's page](https://developer.mozilla.org
 
 The setup of our app now looks as follows:
 
-![diagram of react app and browser](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/100_25.png)
+![diagram of react app and browser](/learn/fullstackopen/img/i-3-100-25.webp)
 
 The react app running in the browser now fetches the data from node/express-server that runs in localhost:3001.
 
@@ -201,31 +201,31 @@ The following assumes that the [sign in](https://dashboard.render.com/) has been
 
 After signing in, let us create a new "web service":
 
-![Image showing the option to create a new Web Service](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r1.png)
+![Image showing the option to create a new Web Service](/learn/fullstackopen/img/i-3-r1.webp)
 
 The app repository is then connected to Render:
 
-![Image showing the application repository on Render.](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r2.png)
+![Image showing the application repository on Render.](/learn/fullstackopen/img/i-3-r2.webp)
 
 The connection seems to require that the app repository is public.
 
 Next we will define the basic configurations. If the app is <i>not</i> at the root of the repository the <i>Root directory</i> needs to be given a proper value:
 
-![image showing the Root Directory field as optional](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r3.png)
+![image showing the Root Directory field as optional](/learn/fullstackopen/img/i-3-r3.webp)
 
 After this, the app starts up in the Render. The dashboard tells us the app state and the url where the app is running:
 
-![The top left corner of the image shows the status of the application and its URL](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r4.png)
+![The top left corner of the image shows the status of the application and its URL](/learn/fullstackopen/img/i-3-r4.webp)
 
 According to the [documentation](https://render.com/docs/deploys) every commit to GitHub should redeploy the app. For some reason this is not always working.
 
 Fortunately, it is also possible to manually redeploy the app:
 
-![Menu with the option to deploy latest commit highlighted](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r5.png)
+![Menu with the option to deploy latest commit highlighted](/learn/fullstackopen/img/i-3-r5.webp)
 
 Also, the app logs can be seen in the dashboard:
 
-![Image with the logs tab highlighted on the left corner. On the right side, the application logs](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r7.png)
+![Image with the logs tab highlighted on the left corner. On the right side, the application logs](/learn/fullstackopen/img/i-3-r7.webp)
 
 We notice now from the logs that the app has been started in the port 10000. The app code gets the right port through the environment variable PORT so it is essential that the file <i>index.js</i> has been updated in the backend as follows:
 
@@ -268,7 +268,7 @@ If you are using a Windows computer, you may use either [copy](https://www.windo
 
 The backend directory should now look as follows:
 
-![bash screenshot of ls showing dist directory](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/27v.png)
+![bash screenshot of ls showing dist directory](/learn/fullstackopen/img/i-3-27v.webp)
 
 To make Express show <i>static content</i>, the page <i>index.html</i> and the JavaScript, etc., it fetches, we need a built-in middleware from Express called [static](http://expressjs.com/en/starter/static-files.html).
 
@@ -300,7 +300,7 @@ After the change, we have to create a new production build of the frontend and c
 
 The application can now be used from the <i>backend</i> address <http://localhost:3001>:
 
-![Notes application in localhost:3001](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/28new.png)
+![Notes application in localhost:3001](/learn/fullstackopen/img/i-3-28new.webp)
 
 Our application now works exactly like the [single-page app](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#single-page-app) example application we studied in part 0.
 
@@ -329,11 +329,11 @@ The file contains instructions to fetch a CSS stylesheet defining the styles of 
 
 The React code fetches notes from the server address <http://localhost:3001/api/notes> and renders them to the screen. The communication between the server and the browser can be seen in the <i>Network</i> tab of the developer console:
 
-![Network tab of notes application on backend](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/29new.png)
+![Network tab of notes application on backend](/learn/fullstackopen/img/i-3-29new.webp)
 
 The setup that is ready for a product deployment looks as follows:
 
-![diagram of deployment ready react app](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/101.png)
+![diagram of deployment ready react app](/learn/fullstackopen/img/i-3-101.webp)
 
 Unlike when running the app in a development environment, everything is now in the same node/express-backend that runs in localhost:3001. When the browser goes to the page, the file <i>index.html</i> is rendered. That causes the browser to fetch the production version of the React app. Once it starts to run, it fetches the json-data from the address localhost:3001/api/notes.
 
@@ -352,7 +352,7 @@ fly deploy
 
 The application works perfectly, except we haven't added the functionality for changing the importance of a note to the backend yet.
 
-![screenshot of notes application](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/30new.png)
+![screenshot of notes application](/learn/fullstackopen/img/i-3-30new.webp)
 
 <i>**NOTE:** changing the importance DOES NOT work yet since the backend has no implementation for it yet.</i>
 
@@ -362,7 +362,7 @@ The application needs a database. Before we introduce one, let's go through a fe
 
 The setup now looks like as follows:
 
-![diagram of react app on fly.io](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/102.png)
+![diagram of react app on fly.io](/learn/fullstackopen/img/i-3-102.webp)
 
 The node/express-backend now resides in the Fly.io/Render server. When the root address is accessed, the browser loads and executes the React app that fetches the json-data from the Fly.io/Render server.
 
@@ -436,7 +436,7 @@ Another option is the use of [shx](https://www.npmjs.com/package/shx).
 
 Changes on the frontend have caused it to no longer work in development mode (when started with command _npm run dev_), as the connection to the backend does not work.
 
-![Network dev tools showing a 404 on getting notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/32new.png)
+![Network dev tools showing a 404 on getting notes](/learn/fullstackopen/img/i-3-32new.webp)
 
 This is due to changing the backend address to a relative URL:
 

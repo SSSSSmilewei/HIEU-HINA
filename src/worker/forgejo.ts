@@ -12,8 +12,11 @@ import { VERDICT_TEXT, type Verdict } from "../shared/judge";
 
 export const PRACTICE_REPO = "oj-practice";
 const TIMEOUT_MS = 8_000;
-/** 重试：第 n 次失败后等 2^n 分钟，最多试这么多次 */
+/** 重试：第 n 次失败后等 2^n 分钟；试过这么多次以后改成每天试一次，仓库服务修好了会自己补上 */
 const MAX_ATTEMPTS = 8;
+const DAY_MS = 86_400_000;
+/** 提交代码时，等仓库服务的总时间；超过就排队，不让同学一直等 */
+const SYNC_BUDGET_MS = 12_000;
 const MINUTE_MS = 60_000;
 const QUEUE_BATCH = 20;
 
@@ -30,12 +33,27 @@ export class ForgejoError extends Error {
   }
 }
 
+/** 带总时间预算的 env：里面的每次请求都不会超过截止时间 */
+const deadlines = new WeakMap<object, number>();
+function withBudget(env: Env, ms: number): Env {
+  const e = Object.create(env) as Env;
+  deadlines.set(e, Date.now() + ms);
+  return e;
+}
+function timeLeft(env: Env): number {
+  const end = deadlines.get(env);
+  if (end === undefined) return TIMEOUT_MS;
+  const left = end - Date.now();
+  if (left <= 0) throw new ForgejoError(504, "仓库服务太慢，改为排队");
+  return Math.min(TIMEOUT_MS, left);
+}
+
 export async function call<T>(env: Env, method: string, path: string, body?: unknown, okStatus: number[] = []): Promise<{ status: number; data: T | null; headers: Headers }> {
   const res = await fetch(`${env.FORGEJO_URL!.replace(/\/$/, "")}/api/v1${path}`, {
     method,
     headers: { authorization: `token ${env.FORGEJO_TOKEN}`, "content-type": "application/json", accept: "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeLeft(env)),
   });
   if (!res.ok && !okStatus.includes(res.status)) throw new ForgejoError(res.status, `Forgejo ${method} ${path} → ${res.status}：${(await res.text()).slice(0, 200)}`);
   const text = await res.text();
@@ -281,7 +299,7 @@ export async function syncOrQueue(env: Env, s: SubmissionSync): Promise<"done" |
   if (!forgejoEnabled(env)) return "off";
   if (s.verdict !== "AC") return "skipped";
   try {
-    await syncSubmission(env, s);
+    await syncSubmission(withBudget(env, SYNC_BUDGET_MS), s);
     return "done";
   } catch (e) {
     await env.DB.prepare("INSERT INTO forgejo_queue (id, user_id, payload, attempts, next_at, last_error, created_at) VALUES (?, ?, ?, 0, ?, ?, ?)")
@@ -294,6 +312,8 @@ export async function syncOrQueue(env: Env, s: SubmissionSync): Promise<"done" |
 /** 定时任务：重试排队的提交。按排队顺序，同一个人的先后不乱。 */
 export async function drainQueue(env: Env, now = Date.now()): Promise<number> {
   if (!forgejoEnabled(env)) return 0;
+  // 旧版试满次数后把 next_at 设成最大整数，永远不再试；拉回来继续
+  await env.DB.prepare("UPDATE forgejo_queue SET next_at = ? WHERE next_at = ?").bind(now, Number.MAX_SAFE_INTEGER).run();
   const rows = await env.DB.prepare("SELECT id, payload, attempts FROM forgejo_queue WHERE next_at <= ? ORDER BY created_at LIMIT ?").bind(now, QUEUE_BATCH).all<{ id: string; payload: string; attempts: number }>();
   let done = 0;
   for (const r of rows.results) {
@@ -303,8 +323,8 @@ export async function drainQueue(env: Env, now = Date.now()): Promise<number> {
       done++;
     } catch (e) {
       const attempts = r.attempts + 1;
-      if (attempts >= MAX_ATTEMPTS) await env.DB.prepare("UPDATE forgejo_queue SET attempts = ?, next_at = ?, last_error = ? WHERE id = ?").bind(attempts, Number.MAX_SAFE_INTEGER, String((e as Error).message).slice(0, 500), r.id).run();
-      else await env.DB.prepare("UPDATE forgejo_queue SET attempts = ?, next_at = ?, last_error = ? WHERE id = ?").bind(attempts, now + 2 ** attempts * MINUTE_MS, String((e as Error).message).slice(0, 500), r.id).run();
+      const wait = attempts >= MAX_ATTEMPTS ? DAY_MS : 2 ** attempts * MINUTE_MS;
+      await env.DB.prepare("UPDATE forgejo_queue SET attempts = ?, next_at = ?, last_error = ? WHERE id = ?").bind(attempts, now + wait, String((e as Error).message).slice(0, 500), r.id).run();
     }
   }
   return done;

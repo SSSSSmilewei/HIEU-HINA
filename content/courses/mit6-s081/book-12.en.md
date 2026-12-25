@@ -46,8 +46,6 @@ The locking scheme in each of the above examples sacrifices parallel performance
 
 ### 12.5 Exercises
 
-- Modify xv6's pipe implementation to allow a read and
-- a write to the same pipe to proceed in parallel on different CPUs.
-- Modify xv6's `scheduler()` to reduce lock contention
-- when different CPUs are looking for runnable processes at the same time.
+- Modify xv6's pipe implementation to allow a read and a write to the same pipe to proceed in parallel on different CPUs.
+- Modify xv6's `scheduler()` to reduce lock contention when different CPUs are looking for runnable processes at the same time.
 - Eliminate some of the serialization in xv6's `fork()`.

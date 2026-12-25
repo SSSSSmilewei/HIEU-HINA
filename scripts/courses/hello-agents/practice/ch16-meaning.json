@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-form",
+  "type": "choice",
+  "origin": "review",
+  "title": "作品要求",
+  "prompt": "下面哪一项是本节要求毕业设计必须包含的？",
+  "options": [
+   "清晰的 README 和依赖列表",
+   "演示视频",
+   "自己训练的模型权重",
+   "大型数据集"
+  ],
+  "answer": 0,
+  "explain": "必需项是可运行的代码、`requirements.txt` 和 `README.md`；演示视频和数据集是可选项。"
+ }
+]

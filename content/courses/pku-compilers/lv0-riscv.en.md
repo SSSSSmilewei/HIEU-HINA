@@ -2,9 +2,9 @@
 
 # Lv0.3. Introduction to RISC-V
 
-?> This section will give you a general understanding of the RISC-V instruction set. In subsequent chapters, combined with the practical content, we will introduce in detail the characteristics of the corresponding parts of the RISC-V instruction set.
-<br><br>
-For more information about RISC-V, please refer to the [RISC-V official website](https://riscv.org/). For relevant definitions of instructions in RISC-V, please refer to the [RISC-V instruction quick reference](https://pku-minic.github.io/online-doc/#/misc-app-ref/riscv-insts).
+> **Note:** This section will give you a general understanding of the RISC-V instruction set. In subsequent chapters, combined with the practical content, we will introduce in detail the characteristics of the corresponding parts of the RISC-V instruction set.
+>
+> For more information about RISC-V, please refer to the [RISC-V official website](https://riscv.org/). For relevant definitions of instructions in RISC-V, please refer to the [RISC-V instruction quick reference](https://pku-minic.github.io/online-doc/#/misc-app-ref/riscv-insts).
 
 ## What Is RISC-V
 

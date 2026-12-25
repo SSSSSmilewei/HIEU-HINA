@@ -39,7 +39,7 @@ $$
 
 ## 习题 21.2
 
-（教材第 6.1 节第 29 题）求下面三个矩阵的特征值：
+（教材第 6.1 节第 29 题）求下面三个矩阵 $A$、$B$、$C$ 的特征值：
 
 $$
 A = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{bmatrix}, \quad B = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 2 & 0 \\ 3 & 0 & 0 \end{bmatrix}, \quad C = \begin{bmatrix} 2 & 2 & 2 \\ 2 & 2 & 2 \\ 2 & 2 & 2 \end{bmatrix}.

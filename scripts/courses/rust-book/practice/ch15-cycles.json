@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-weak",
+  "type": "choice",
+  "origin": "review",
+  "title": "弱引用",
+  "prompt": "树结构里子节点指向父节点时为什么用 `Weak<T>`？",
+  "options": [
+   "避免相互持有强引用形成环，导致内存泄漏",
+   "让访问父节点更快",
+   "让子节点可以安全地在多个线程之间传递"
+  ],
+  "answer": 0,
+  "explain": "弱引用不增加强引用计数；访问时用 `upgrade()` 得到 `Option`。"
+ },
+ {
+  "id": "q-leak",
+  "type": "choice",
+  "origin": "review",
+  "title": "内存泄漏",
+  "prompt": "关于引用循环，哪一项正确？",
+  "options": [
+   "用 `Rc<T>` 和 `RefCell<T>` 可能造成内存泄漏，但仍属于内存安全",
+   "只要不写 `unsafe`，就绝对不可能发生内存泄漏，这一点由编译器保证",
+   "引用循环会导致编译失败"
+  ],
+  "answer": 0,
+  "explain": "Rust 保证没有悬垂引用等问题，但不保证不泄漏。"
+ }
+]

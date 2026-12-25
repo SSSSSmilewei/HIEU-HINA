@@ -1030,7 +1030,7 @@ typedef int koopa_raw_file_t;
 - **构建**: 构建易于分析的 raw program 结构.
 - **导出**: 将程序对象导出为 Koopa IR 文本或 LLVM IR 文本.
 
-!> 所有由 `libkoopa` 返回的对象 (如 `program`, `builder`) 都必须使用对应的 `_delete` 函数手动释放.
+> **警告：**所有由 `libkoopa` 返回的对象 (如 `program`, `builder`) 都必须使用对应的 `_delete` 函数手动释放.
 
 ### koopa_parse_from_file
 
@@ -1192,7 +1192,7 @@ koopa_parse_from_string("...", &program);
 koopa_delete_program(program);
 ```
 
-?> 如果你正在用 C++ 调用 `libkoopa`, 又担心自己忘记释放内存, 或者觉得手动释放内存很麻烦: 你可以把 Koopa 构造程序对象的过程封装进一个 C++ 类, 或用 `unique_ptr` 来管理 (其支持自定义 deleter 函数), 从而利用 RAII 自动释放内存.
+> **提示：**如果你正在用 C++ 调用 `libkoopa`, 又担心自己忘记释放内存, 或者觉得手动释放内存很麻烦: 你可以把 Koopa 构造程序对象的过程封装进一个 C++ 类, 或用 `unique_ptr` 来管理 (其支持自定义 deleter 函数), 从而利用 RAII 自动释放内存.
 
 ### koopa_dump_to_file
 

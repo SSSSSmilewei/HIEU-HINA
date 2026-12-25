@@ -175,6 +175,11 @@ Bun.serve({
   port: PORT,
   hostname: process.env.HOST ?? "127.0.0.1",
   maxRequestBodySize: MAX_SUBMIT_BYTES + 4096,
+  // 兜底：没料到的错误也回 JSON，不漏出堆栈
+  error(e) {
+    console.error("unhandled:", e);
+    return json({ error: "判题服务内部出错" }, 500);
+  },
   async fetch(req) {
     const { pathname } = new URL(req.url);
     if (pathname === "/v1/health") {

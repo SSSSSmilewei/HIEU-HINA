@@ -1,0 +1,387 @@
+{
+ "format": "hiana-exam@1",
+ "id": "react-learn-final",
+ "course": "react-learn",
+ "item": "exam-final",
+ "title": "React 官方教程结课限时考核",
+ "source": "海纳协会依据本课内容自编",
+ "license": "题目由海纳协会依据 React 官方文档课程内容编写，按知识共享署名 4.0（CC BY 4.0）发布。",
+ "minutes": 60,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "共 24 题、100 分，限时 60 分钟，及格线 70 分。多选题全部选对才得分。",
+ "sections": [
+  {
+   "title": "第一部分：组件与 JSX",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-braces",
+     "type": "choice",
+     "prompt": "`const size = 40;`，下面哪种写法能让 `<img>` 的宽度取到变量值 40？",
+     "points": 4,
+     "explain": "引用变量用花括号且不加引号；引号里是字面字符串。",
+     "choices": [
+      "`<img width=\"size\" />`",
+      "`<img width=\"{size}\" />`",
+      "`<img width={size} />`",
+      "`<img width=size />`"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-spread",
+     "type": "choice",
+     "prompt": "下面的 `Profile` 收到 `person` 和 `size` 两个 prop。`Avatar` 会收到什么？\n\n```js\nfunction Profile(props) {\n  return <Avatar {...props} />;\n}\n```",
+     "points": 4,
+     "explain": "展开语法把对象的每个字段分别作为 prop 传下去。",
+     "choices": [
+      "`person` 和 `size` 两个 prop",
+      "一个名为 `props` 的 prop",
+      "只有 `children`",
+      "什么都收不到"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-export",
+     "type": "text",
+     "prompt": "`import Button from './Button.js';` 这种不带花括号的导入，对应 `Button.js` 中哪一种导出？填两个汉字或英文单词。",
+     "points": 4,
+     "explain": "不带花括号导入的是默认导出。",
+     "accept": [
+      "默认",
+      "默认导出",
+      "default",
+      "export default"
+     ]
+    },
+    {
+     "id": "e-list-bug",
+     "type": "choice",
+     "prompt": "下面代码渲染出的列表项个数是？\n\n```js\nconst nums = [3, 0, 5, 8];\nreturn <ul>{nums.filter(n => n > 2).map(n => <li key={n}>{n}</li>)}</ul>;\n```",
+     "points": 4,
+     "explain": "大于 2 的有 3、5、8。",
+     "choices": [
+      "4 个",
+      "2 个",
+      "1 个",
+      "3 个"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-pure",
+     "type": "choice",
+     "prompt": "下面哪个组件是纯的（相同 props 总得到相同 JSX，且不改动外部数据）？",
+     "points": 6,
+     "explain": "`sort`、`push` 会改动传入的数组；先复制再排序只动了本次渲染自己创建的数据。",
+     "choices": [
+      "`function T({ items }) { items.sort(); return <p>{items.join()}</p>; }`",
+      "`function T({ items }) { const copy = [...items].sort(); return <p>{copy.join()}</p>; }`",
+      "`function T({ items }) { items.push('x'); return <p>{items.length}</p>; }`",
+      "`function T() { window.count += 1; return <p>{window.count}</p>; }`"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第二部分：交互与 state",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-handler",
+     "type": "choice",
+     "prompt": "列表里每个按钮点击时要删除自己那一项。哪种写法正确？",
+     "points": 4,
+     "explain": "需要传参时用箭头函数包一层，否则渲染时就会调用。",
+     "choices": [
+      "`<button onClick={remove(item.id)}>`",
+      "`<button onClick=\"remove(item.id)\">`",
+      "`<button onClick={() => remove(item.id)}>`",
+      "`<button onClick={remove.id(item)}>`"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-snapshot",
+     "type": "choice",
+     "prompt": "`n` 初始为 1。点击一次后，界面上的 `n` 是几？\n\n```js\nfunction onClick() {\n  setN(n * 2);\n  setN(n => n + 3);\n}\n```",
+     "points": 6,
+     "explain": "先替换为 1×2=2，再由更新函数加 3 得 5。",
+     "choices": [
+      "2",
+      "5",
+      "8",
+      "4"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-snapshot-log",
+     "type": "choice",
+     "prompt": "`count` 为 0 时执行下面两行，控制台打印什么？\n\n```js\nsetCount(count + 1);\nconsole.log(count);\n```",
+     "points": 4,
+     "explain": "本次渲染中的 `count` 不会改变，新值在下一次渲染才能读到。",
+     "choices": [
+      "1",
+      "`undefined`",
+      "2",
+      "0"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-state-first",
+     "type": "choice",
+     "prompt": "一个组件在事件处理函数里只修改了普通变量、没有调用任何 setter，会发生什么？",
+     "points": 4,
+     "explain": "重新渲染由初次挂载或 state 更新触发。",
+     "choices": [
+      "React 不会重新渲染这个组件",
+      "React 会在浏览器的下一帧自动重新渲染它",
+      "整个应用重新挂载",
+      "浏览器刷新页面"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-array-insert",
+     "type": "choice",
+     "prompt": "要在 `artists` 的第 `i` 个位置插入新元素，且不修改原数组，哪种写法正确？",
+     "points": 4,
+     "explain": "`splice` 改原数组；不展开两段切片会得到嵌套数组。",
+     "choices": [
+      "`artists.splice(i, 0, item)`",
+      "`[...artists.slice(0, i), item, ...artists.slice(i)]`",
+      "`[...artists, item].slice(0, i)`",
+      "`[artists.slice(0, i), item, artists.slice(i)]`"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第三部分：状态管理",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-derive",
+     "type": "choice",
+     "prompt": "购物车 state 是商品数组 `items`，页面要显示总价。哪种做法最好？",
+     "points": 4,
+     "explain": "可以由现有 state 计算的值不应再存一份。",
+     "choices": [
+      "另设一个 `total` state，在每个修改商品的地方都同时更新它",
+      "用 Effect 监听 `items` 并写入 `total`",
+      "用 ref 保存总价并在渲染时读取",
+      "渲染时用 `items.reduce(...)` 算出总价"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-structure",
+     "type": "multi",
+     "prompt": "下列哪些属于本课给出的 state 结构原则？（多选）",
+     "points": 4,
+     "explain": "复制 prop 会造成两份数据源，属于应避免的做法。",
+     "choices": [
+      "合并总是一起更新的 state",
+      "避免相互矛盾的 state",
+      "避免深层嵌套的 state",
+      "尽量把每个 prop 都复制进 state"
+     ],
+     "answers": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "e-reset",
+     "type": "choice",
+     "prompt": "同一位置渲染 `<Counter />`，先被条件移除，之后又显示出来。计数是多少？",
+     "points": 4,
+     "explain": "组件从树上移除时，它的 state 被销毁。",
+     "choices": [
+      "保持移除前的值",
+      "是移除前的两倍",
+      "回到初始值",
+      "是 `undefined`"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-reducer-result",
+     "type": "choice",
+     "prompt": "下面的 reducer，从 `0` 开始依次处理 `inc`、`inc`、`double`、`unknown`（默认分支返回原 state），结果是？\n\n```js\nfunction reducer(s, a) {\n  switch (a.type) {\n    case 'inc': return s + 1;\n    case 'double': return s * 2;\n    default: return s;\n  }\n}\n```",
+     "points": 4,
+     "explain": "0→1→2→4，未知类型保持 4。",
+     "choices": [
+      "4",
+      "2",
+      "8",
+      "5"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-context",
+     "type": "choice",
+     "prompt": "context 主要解决什么问题？",
+     "points": 4,
+     "explain": "context 是让父组件向整个子树提供数据的方式。",
+     "choices": [
+      "让两个兄弟组件可以直接读取并修改对方内部的局部 state 变量",
+      "让深层组件读取祖先提供的值，不必逐层传 props",
+      "让 state 在页面刷新后仍然保留",
+      "自动缓存所有组件的渲染结果"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "title": "第四部分：ref 与 Effect",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-ref-use",
+     "type": "multi",
+     "prompt": "下列哪些信息适合放在 ref 里？（多选）",
+     "points": 4,
+     "explain": "影响渲染结果的数据应放 state 或在渲染时计算；定时器 id 和 DOM 节点适合 ref。",
+     "choices": [
+      "超时定时器的 id",
+      "需要调用 `play()` 的视频 DOM 节点",
+      "显示在页面上的点赞数",
+      "输入框当前显示的过滤结果"
+     ],
+     "answers": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "e-cleanup",
+     "type": "choice",
+     "prompt": "下面的 Effect 缺少什么？\n\n```js\nuseEffect(() => {\n  window.addEventListener('scroll', handleScroll);\n}, []);\n```",
+     "points": 4,
+     "explain": "订阅类 Effect 应在清理函数里取消订阅，否则重新挂载后监听会重复。",
+     "choices": [
+      "在依赖数组中加入 `window`",
+      "在渲染函数里再注册一次",
+      "把依赖数组删掉",
+      "返回清理函数，移除事件监听"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-no-effect",
+     "type": "choice",
+     "prompt": "下面代码应如何改进？\n\n```js\nconst [fullName, setFullName] = useState('');\nuseEffect(() => {\n  setFullName(first + ' ' + last);\n}, [first, last]);\n```",
+     "points": 4,
+     "explain": "派生数据在渲染时计算，省掉一次多余的渲染。",
+     "choices": [
+      "保留 Effect，只把它的依赖数组改成空数组，让它只在挂载时执行一次",
+      "把 `fullName` 加进依赖数组",
+      "删掉 state 和 Effect，直接 `const fullName = first + ' ' + last;`",
+      "把 `setFullName` 换成给 ref 赋值"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-ref-timing",
+     "type": "choice",
+     "prompt": "首次渲染完成后要让视频节点开始播放，`videoRef.current.play()` 应写在哪里？",
+     "points": 4,
+     "explain": "渲染期间节点可能还不存在；提交之后运行的 Effect 里才能安全访问。",
+     "choices": [
+      "组件函数体的最上面一行",
+      "`useState` 的初始值里",
+      "JSX 的 `src` 属性里",
+      "依赖合适的 Effect 里"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-race",
+     "type": "choice",
+     "prompt": "Effect 按 `query` 请求数据，快速输入时旧请求可能后返回并覆盖新结果。常用的处理办法是？",
+     "points": 4,
+     "explain": "清理函数里置 `ignore = true`，过期响应就不会写入 state。",
+     "choices": [
+      "在清理函数里设置标志，忽略过期请求的结果",
+      "把请求代码从 Effect 移到组件函数体里，让每次渲染都发起一次请求",
+      "去掉依赖数组里的 `query`",
+      "用 `alert` 让用户等待上一次请求"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "title": "第五部分：综合",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-dep-func",
+     "type": "choice",
+     "prompt": "组件体内声明的 `createOptions` 函数被 Effect 调用并列在依赖里，导致每次渲染都重新同步。较好的修法是？",
+     "points": 4,
+     "explain": "组件体内的函数每次渲染都是新的；移走后就不再是依赖。",
+     "choices": [
+      "从依赖数组里直接删掉这个函数，再加一行注释让 lint 忽略",
+      "把这个函数移到 Effect 内部（或组件外部）",
+      "用 `alert` 包裹调用",
+      "把它改成 state 并在渲染时设置"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-custom-hook",
+     "type": "choice",
+     "prompt": "把联网状态监听提取为 `useOnlineStatus()` 的主要收益是？",
+     "points": 4,
+     "explain": "自定义 Hook 复用的是逻辑；每次调用相互独立，内部的清理仍然需要。",
+     "choices": [
+      "所有调用方共享同一个 state 变量",
+      "可以在条件语句里调用它",
+      "组件只表达意图，订阅细节可以复用",
+      "不再需要清理事件监听"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-lift-design",
+     "type": "choice",
+     "prompt": "温度输入框有摄氏和华氏两个，改任意一个另一个要跟着变。合适的 state 设计是？",
+     "points": 4,
+     "explain": "单一数据源加派生值，避免不同步和循环更新。",
+     "choices": [
+      "两个输入框各自保存自己的 state，改动时互相调用对方的 setter",
+      "父组件保存两份 state，用 Effect 互相同步",
+      "把两个值都存进 ref",
+      "父组件保存一份温度和单位，两个值由它算出"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-phases",
+     "type": "choice",
+     "prompt": "关于渲染与提交，哪种说法正确？",
+     "points": 4,
+     "explain": "重新渲染后 React 只提交有差异的部分。",
+     "choices": [
+      "渲染是调用组件算出界面，提交才修改 DOM",
+      "渲染阶段直接改 DOM，提交阶段调用组件",
+      "每次渲染都会重建全部 DOM 节点",
+      "提交只在初次渲染时发生"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

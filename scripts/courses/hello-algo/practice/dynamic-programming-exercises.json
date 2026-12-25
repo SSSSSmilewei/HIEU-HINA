@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-dp-or-not",
+  "type": "choice",
+  "origin": "official",
+  "title": "该不该用 DP",
+  "prompt": "「求 $1 + 2 + \\dots + n$」能写出递推式 `S(i) = S(i-1) + i`。需要用动态规划建 `dp` 表吗？",
+  "options": [
+   "不需要，没有重复子问题，循环或公式即可",
+   "需要，只要能写递推式就必须建表",
+   "需要，否则时间复杂度是指数级",
+   "不需要，因为它其实是回溯问题"
+  ],
+  "answer": 0,
+  "explain": "每个部分和只算一次，没有重叠子问题，一个变量就够了。"
+ },
+ {
+  "id": "q-climb-stairs",
+  "type": "code",
+  "origin": "official",
+  "title": "爬楼梯",
+  "prompt": "输入阶数 `n`（`1 ≤ n ≤ 80`），每次走 1 阶或 2 阶，输出走到第 `n` 阶的走法数。请用 `dp` 数组完成。\n\n样例输入：\n\n```\n5\n```\n\n样例输出：\n\n```\n8\n```",
+  "lang": "python",
+  "starter": "n = int(input())\ndp = [0] * (n + 1)\n# 先设好 n = 1、2 的值，再从第 3 阶填表\nprint(dp[n])\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "5\n",
+    "stdout": "8\n"
+   },
+   {
+    "name": "n = 1",
+    "stdin": "1\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "n = 2",
+    "stdin": "2\n",
+    "stdout": "2\n"
+   },
+   {
+    "name": "n = 10",
+    "stdin": "10\n",
+    "stdout": "89\n"
+   },
+   {
+    "name": "较大的 n",
+    "stdin": "80\n",
+    "stdout": "37889062373143906\n"
+   }
+  ],
+  "hint": "可先写 `if n <= 2: print(n)`。",
+  "explain": "`dp[i] = dp[i-1] + dp[i-2]`。`n = 1` 时数组长度只有 2，直接写 `dp[2]` 会越界。直接递归在大 `n` 时会超时。"
+ },
+ {
+  "id": "q-knapsack-01",
+  "type": "code",
+  "origin": "official",
+  "title": "0-1 背包",
+  "prompt": "第一行背包容量 `cap`，第二行各物品重量，第三行对应价值。每件最多选一次，输出最大总价值。请用一维 `dp`。\n\n样例输入：\n\n```\n4\n1 2 3\n5 11 15\n```\n\n样例输出：\n\n```\n20\n```",
+  "lang": "python",
+  "starter": "cap = int(input())\nwgt = list(map(int, input().split()))\nval = list(map(int, input().split()))\ndp = [0] * (cap + 1)\nfor w, v in zip(wgt, val):\n    # 注意容量的遍历顺序\n    pass\nprint(dp[cap])\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "4\n1 2 3\n5 11 15\n",
+    "stdout": "20\n"
+   },
+   {
+    "name": "容量为 0",
+    "stdin": "0\n1 2\n5 6\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "放不下任何物品",
+    "stdin": "1\n2 3\n10 20\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "不能重复选",
+    "stdin": "4\n2\n5\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "贪心会错",
+    "stdin": "50\n10 20 30\n60 100 120\n",
+    "stdout": "220\n"
+   }
+  ],
+  "hint": "`for c in range(cap, w - 1, -1):`。",
+  "explain": "容量从 `cap` 倒序到 `w`：`dp[c] = max(dp[c], dp[c-w] + v)`。正序会让同一物品被选多次（「不能重复选」会输出 10）。"
+ }
+]

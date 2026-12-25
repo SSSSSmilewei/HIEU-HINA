@@ -178,11 +178,11 @@ for &func in program.func_layout() {
 
 However, note that in the in-memory form of Koopa IR, "the data of the IR" and "the layout of the IR" are represented separately from each other.
 
-?> If translated literally, “Layout” means “layout”. This word is not easy to explain in Chinese, although I did write the relevant Koopa IR code, and I am indeed a netizen from northern mainland China who usually speaks Chinese.
-<br><br>
-For example, consider the instruction list of a basic block: the instruction data is not stored directly in the list in the order in which the instructions appear. The instruction data is stored uniformly in a structure called `DataFlowGraph` within the function, and each instruction has an instruction ID (or handle), through which you can retrieve the corresponding instruction from this structure. What is actually stored in the instruction list is the instruction ID.
-<br><br>
-This seems to add an extra layer of indirection, but in fact, the correspondence between “instruction ID” and “instruction data” is like the correspondence between “pointer” and “the memory pointed to by the pointer” in C/C++, and it is not complicated to understand. As for why not put the data directly in the list? Why not use pointers or references instead of “instruction ID”? If you have some understanding of Rust, you should know the consequences of doing so...
+> **Note:** If translated literally, “Layout” means “layout”. This word is not easy to explain in Chinese, although I did write the relevant Koopa IR code, and I am indeed a netizen from northern mainland China who usually speaks Chinese.
+>
+> For example, consider the instruction list of a basic block: the instruction data is not stored directly in the list in the order in which the instructions appear. The instruction data is stored uniformly in a structure called `DataFlowGraph` within the function, and each instruction has an instruction ID (or handle), through which you can retrieve the corresponding instruction from this structure. What is actually stored in the instruction list is the instruction ID.
+>
+> This seems to add an extra layer of indirection, but in fact, the correspondence between “instruction ID” and “instruction data” is like the correspondence between “pointer” and “the memory pointed to by the pointer” in C/C++, and it is not complicated to understand. As for why not put the data directly in the list? Why not use pointers or references instead of “instruction ID”? If you have some understanding of Rust, you should know the consequences of doing so...
 
 So, here you can traverse `func_layout` to obtain function IDs in the order in which functions appear in the program, and then use them to get the function data from the program for subsequent access:
 

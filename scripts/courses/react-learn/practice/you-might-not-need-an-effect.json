@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-filter",
+  "type": "choice",
+  "origin": "official",
+  "title": "过滤列表",
+  "prompt": "`todos` 和 `filter` 已经在手，要显示过滤后的列表。最佳做法是？",
+  "options": [
+   "渲染时直接计算，开销大时再用 `useMemo` 缓存",
+   "写一个依赖二者的 Effect，过滤后把结果存进另一个 state 再渲染",
+   "用 ref 保存结果，渲染时读取",
+   "在每个事件处理函数里手动更新一份副本"
+  ],
+  "answer": 0,
+  "explain": "用 Effect 会先用旧值渲染一遍，再触发第二次渲染。"
+ },
+ {
+  "id": "q-buy",
+  "type": "choice",
+  "origin": "official",
+  "title": "购买通知放哪",
+  "prompt": "用户点击「购买」后要发请求并弹出通知，代码应放在哪里？",
+  "options": [
+   "点击事件处理函数",
+   "依赖购物车的 Effect",
+   "组件函数体顶层",
+   "reducer 内部"
+  ],
+  "answer": 0,
+  "explain": "由特定交互引起的逻辑放事件处理函数；放在 Effect 里，刷新页面时可能再次弹出。"
+ }
+]

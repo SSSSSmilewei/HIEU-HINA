@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-gsm",
+  "type": "choice",
+  "origin": "review",
+  "title": "挑对评测集",
+  "prompt": "想知道模型解小学应用题的数学推理能力，最直接的评测集是哪个？",
+  "options": [
+   "GSM8K",
+   "MMLU",
+   "HellaSwag",
+   "BFCL"
+  ],
+  "answer": 0,
+  "explain": "GSM8K 是小学数学题；MMLU 是多学科知识，HellaSwag 考语境续写，BFCL 考工具调用。"
+ },
+ {
+  "id": "q-arena",
+  "type": "choice",
+  "origin": "review",
+  "title": "靠真人对话打分的榜单",
+  "prompt": "哪个榜单采用真实用户与模型交互的方式评测对话质量？",
+  "options": [
+   "Lmsys Chatbot Arena Leaderboard",
+   "Hugging Face 的 Open LLM Leaderboard 榜单",
+   "OpenCompass",
+   "金融领域的 CFBenchmark"
+  ],
+  "answer": 0,
+  "explain": "Chatbot Arena 依靠用户实际对话中的评价。"
+ },
+ {
+  "id": "q-multi",
+  "type": "choice",
+  "origin": "review",
+  "title": "考多语言数学",
+  "prompt": "要考察模型用不同语言解数学题的能力，应选哪个评测集？",
+  "options": [
+   "MGSM",
+   "MATH",
+   "ARC Challenge",
+   "GPQA"
+  ],
+  "answer": 0,
+  "explain": "MGSM 是多语言版本的数学题评测；MATH 侧重更难的代数和几何题。"
+ }
+]

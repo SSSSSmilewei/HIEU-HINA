@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-poll",
+  "type": "choice",
+  "origin": "review",
+  "title": "poll",
+  "prompt": "`Future::poll` 返回 `Poll::Pending` 表示什么？",
+  "options": [
+   "还没完成，之后需要再次轮询",
+   "执行出错",
+   "已经执行完成，只是这次没有任何返回值"
+  ],
+  "answer": 0,
+  "explain": "完成时返回 `Poll::Ready(值)`。"
+ },
+ {
+  "id": "q-pin",
+  "type": "choice",
+  "origin": "review",
+  "title": "Pin",
+  "prompt": "`Pin` 主要用来解决什么问题？",
+  "options": [
+   "防止自引用的数据被移动后引用失效",
+   "固定线程在某个 CPU 上",
+   "让变量不可修改"
+  ],
+  "answer": 0,
+  "explain": "很多 async 代码生成的状态机含有自引用。"
+ }
+]

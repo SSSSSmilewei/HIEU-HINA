@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "嵌入组成",
+  "prompt": "BERT 的输入嵌入是几种嵌入之和？",
+  "answer": [
+   "3"
+  ],
+  "explain": "词元嵌入、片段嵌入和位置嵌入。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "上下文敏感",
+  "prompt": "BERT 与 word2vec 表示的关键区别是什么？",
+  "options": [
+   "同一个词在不同句子里表示不同",
+   "每个词永远只有一个固定向量",
+   "BERT 只能从左向右读取",
+   "BERT 不使用注意力机制"
+  ],
+  "answer": 0,
+  "explain": "BERT 用 Transformer 编码器做双向编码。"
+ }
+]

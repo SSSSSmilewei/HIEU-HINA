@@ -11,16 +11,6 @@
 >
 > 🎥 官方讲座视频（YouTube）：《[CS61C FA20] 第 35.1 讲 - 线程级并行 III：硬件同步》<https://www.youtube.com/embed/tJ9dqPYGb4E>
 
-<!-- TODO: find timestamps and break up this section.
-atomic operations
-RISC-V critical section
-openMP critical section
-openMP locks
-openMP for loop
-deadlock
-openMP timing
--->
-
 正如[之前](#sec-thread-state)所讨论的，线程在共享内存模型下运行，其中不同线程可以读取和写入内存中的同一位置。
 
 考虑下面的程序。使用 **四个** OpenMP 线程运行该程序后，`x` 的可能值是什么？
@@ -261,13 +251,13 @@ Final value of x: 12
 
 [^sap]: 鉴于共享地址空间，对共享内存多处理器更准确的称呼可能是共享-_地址_多处理器。你可能还会看到对称多处理器这个术语，但我们跑题了。
 
-基于我们对 [memory hierarchy](#fig-3-memory-hierarchy) 的理解以及 Jim Gray 对 [locality](#fig-3-locality) 的时空类比，即使只有一个处理器，内存也是性能瓶颈。共享内存多处理器使用缓存来降低主内存上的带宽需求，如图 fig-smp 所示。
+基于我们对 [memory hierarchy](#fig-3-memory-hierarchy) 的理解以及 Jim Gray 对 [locality](#fig-3-locality) 的时空类比，即使只有一个处理器，内存也是性能瓶颈。共享内存多处理器使用缓存来降低主内存上的带宽需求，如下图所示。
 
 ![共享内存多处理器示意图：若干核心或插槽通过总线连接到统一的物理内存，并可选地连接共享末级缓存。所有处理器可见同一个物理地址空间。](https://notes.cs61c.org/content/parallel-tlp/images/smp.png)
 
 *具有多个核心和单一一致内存的共享内存多处理器（SMP）。*
 
-关于 fig-smp 的说明：
+关于上图的说明：
 
 * 每个 CPU 都有自己的缓存，例如 L1 缓存。
 * 所有 CPU 通过通信**总线**彼此通信并与内存通信。
@@ -283,13 +273,13 @@ Final value of x: 12
 1. CPU 2 **读取**地址 `0x5000` 处的字。
 1. CPU 1 **写入**字 `40` 到地址 `0x5000`
 
-fig-cache-coherence-1 表明，访问 1 和访问 2 都是读操作，它们会在 CPU 1 和 CPU 2 的缓存中都触发强制性缓存缺失。两个缓存必须通过通信总线从内存请求相应的缓存块。每个处理器都会获得该块的一个副本（因此也获得地址 `0x5000` 处字的一个副本），并将该块存储到自己的缓存中。
+下图表明，访问 1 和访问 2 都是读操作，它们会在 CPU 1 和 CPU 2 的缓存中都触发强制性缓存缺失。两个缓存必须通过通信总线从内存请求相应的缓存块。每个处理器都会获得该块的一个副本（因此也获得地址 `0x5000` 处字的一个副本），并将该块存储到自己的缓存中。
 
 ![双核 SMP 系统的可视化描述。SMP 系统图展示了若干核心或插槽通过共享总线连接到统一的物理内存以及 I/O。每个 CPU 的缓存与共享内存单元之间有四个有向箭头，用于展示这两次内存访问的总线访问：（1）CPU 1 **读取**地址 `0x5000` 处的字，以及（2）CPU 2 **读取**地址 `0x5000` 处的字。一组箭头标记为 request（缓存经总线到内存）；另一组标记为 response（内存经总线到缓存）。每个 CPU 缓存都有一份位于内存地址 `0x5000` 处的字 `20` 的副本。](https://notes.cs61c.org/content/parallel-tlp/images/cache-coherence-1.png)
 
 *CPU 1 和 CPU 2 都读取地址 `0x5000` 处的字。如果两个缓存都是冷的，这两次内存访问就是强制性缓存缺失，必须通过共享总线从共享内存中取回该值。*
 
-这个问题在 fig-cache-coherence-2 中显现出来，它展示了访问 3，即一次写操作。当 CPU 1 执行写操作时，CPU 1 的缓存是最新的，但 CPU 2 的缓存现在已过时，而它并不知道。
+这个问题在下图中显现出来，它展示了访问 3，即一次写操作。当 CPU 1 执行写操作时，CPU 1 的缓存是最新的，但 CPU 2 的缓存现在已过时，而它并不知道。
 
 ![双核 SMP 系统（续）。接下来，CPU 1 对地址 `0x5000` 处的字 `40` 执行一次内存写。现在，CPU 1 的缓存中保存了内存地址 `0x5000` 处字 `40` 的副本，但 CPU 2 的缓存中仍然保存着内存地址 `0x5000` 处字 `20` 的副本。](https://notes.cs61c.org/content/parallel-tlp/images/cache-coherence-2.png)
 
@@ -374,16 +364,6 @@ UC Berkeley 已经探索了各种监听[^snoopy]协议；如需了解更多信�
 >
 > 🎥 官方讲座视频（YouTube）：《[CS61C FA20] Lecture 35.1 - Thread-Level Parallelism III: Hardware Synchronization》<https://www.youtube.com/embed/tJ9dqPYGb4E>
 
-<!-- TODO: find timestamps and break up this section.
-atomic operations
-RISC-V critical section
-openMP critical section
-openMP locks
-openMP for loop
-deadlock
-openMP timing
--->
-
 同步的核心挑战是对**共享资源**的争用，例如内存中的某个特定位置、一个 I/O 设备，或（一般而言）某种状态。临界区指定了在任意给定时刻最多只能由一个线程独占访问的代码段。在实践中，这种对一段汇编指令的独占访问从而实现了对共享状态的独占访问。但这些“独占访问”汇编指令可能是什么样子呢？
 
 在本节中，我们首先介绍**锁**[^spinlocks]的概念，它是一种用于实现对共享状态独占访问的概念性机制。然后，我们描述 RISC-V 中的一些**原子**汇编指令。
@@ -439,7 +419,7 @@ if note not on fridge:
 
 一种解决方案是使用**锁**来授予线程（这里指你或你的室友）对共享资源的独占访问权。每个线程（好吧，你或你的室友）都可以尝试“获取”锁，但在任意给定时刻只有一个线程能持有该锁。
 
-形式上，锁有两种操作：[^spinlock]
+形式上，锁有两种操作：
 
 * **获取**：尝试获取锁。如果成功，就继续执行。否则，稍等一会儿再重试。
 * **释放**：解锁并继续（仅当我们原本持有该锁时才有效）。

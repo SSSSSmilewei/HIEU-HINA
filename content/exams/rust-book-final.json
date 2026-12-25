@@ -1,0 +1,375 @@
+{
+ "format": "hiana-exam@1",
+ "id": "rust-book-final",
+ "course": "rust-book",
+ "item": "exam-final",
+ "title": "Rust 程序设计语言结课限时考核",
+ "source": "海纳协会依据本课内容自编",
+ "license": "题目由海纳协会依据本课内容编写，按 MIT 许可发布；课程正文为 MIT 或 Apache-2.0。",
+ "minutes": 60,
+ "pass": 0.7,
+ "certificate": true,
+ "intro": "共 25 题、100 分，限时 60 分钟，及格线 70 分。多选题全部选对才得分。填空题按程序输出原样填写。",
+ "sections": [
+  {
+   "title": "第一部分：基本语法（第 1–3 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-cargo-run",
+     "type": "choice",
+     "prompt": "在 Cargo 项目目录里想「有改动就先编译、然后运行」，用哪条命令最直接？",
+     "points": 4,
+     "explain": "`cargo run` 会按需编译后运行；`cargo check` 不生成可执行文件。",
+     "choices": [
+      "`cargo check`",
+      "`rustc Cargo.toml && ./main`",
+      "`cargo new`",
+      "`cargo run`"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-shadow",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let spaces = \"     \";\n    let spaces = spaces.len();\n    println!(\"{spaces}\");\n}\n```",
+     "points": 4,
+     "explain": "第二个 `let` 用字符串长度遮蔽了原来的 `spaces`，类型可以从字符串变成数字。",
+     "accept": [
+      "5"
+     ]
+    },
+    {
+     "id": "e-immut",
+     "type": "multi",
+     "prompt": "关于变量和常量，下列说法正确的有哪些？（多选）",
+     "points": 4,
+     "explain": "`mut` 允许改值，不允许改类型。",
+     "choices": [
+      "遮蔽可以改变同名变量的类型",
+      "`mut` 变量可以改变自身的类型",
+      "`const` 必须写出类型",
+      "`let` 绑定默认不可变"
+     ],
+     "answers": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "e-if-expr",
+     "type": "choice",
+     "prompt": "下面的代码编译结果如何？\n\n```rust\nfn main() {\n    let flag = true;\n    let n = if flag { 5 } else { \"six\" };\n    println!(\"{n}\");\n}\n```",
+     "points": 4,
+     "explain": "`if` 作为表达式时，各分支的值必须是同一类型。",
+     "choices": [
+      "编译通过，`n` 的类型到运行时才确定",
+      "输出 6",
+      "输出 5",
+      "编译错误：两个分支类型不同"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-loop",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let a = [1, 2, 3];\n    let mut sum = 0;\n    for x in a {\n        sum += x;\n    }\n    println!(\"{sum}\");\n}\n```",
+     "points": 4,
+     "explain": "依次累加数组里的三个元素。",
+     "accept": [
+      "6"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第二部分：所有权、结构体与枚举（第 4–6 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-return-own",
+     "type": "choice",
+     "prompt": "下面的程序结果是什么？\n\n```rust\nfn add_mark(mut s: String) -> String {\n    s.push('!');\n    s\n}\n\nfn main() {\n    let s = String::from(\"yo\");\n    let t = add_mark(s);\n    println!(\"{t}\");\n}\n```",
+     "points": 4,
+     "explain": "`s` 被移进函数，函数把它返回，`main` 用新的绑定接住，所以没有问题。",
+     "choices": [
+      "运行时 panic",
+      "输出 yo!",
+      "输出 yo",
+      "编译错误：`s` 已被移动"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-borrow-immut",
+     "type": "choice",
+     "prompt": "下面的代码有什么问题？\n\n```rust\nfn change(s: &String) {\n    s.push_str(\", world\");\n}\n\nfn main() {\n    let s = String::from(\"hello\");\n    change(&s);\n}\n```",
+     "points": 4,
+     "explain": "要改为 `&mut String`，实参写 `&mut s`，且 `s` 声明为 `mut`。",
+     "choices": [
+      "`push_str` 只能用于字符串字面值，不能用于 `String`",
+      "没有问题，能正常运行",
+      "`s` 在调用时被移动了",
+      "`change` 拿到的是不可变引用，不能修改"
+     ],
+     "answer": 3
+    },
+    {
+     "id": "e-rules",
+     "type": "multi",
+     "prompt": "关于引用，下列说法正确的有哪些？（多选）",
+     "points": 4,
+     "explain": "引用只是借用，不取得所有权。",
+     "choices": [
+      "可以同时存在多个不可变引用",
+      "引用必须总是指向有效的数据",
+      "函数用引用接收参数时会取得所有权",
+      "可变引用存在期间不能再有别的引用在使用"
+     ],
+     "answers": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "e-method",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nstruct R {\n    w: u32,\n    h: u32,\n}\n\nimpl R {\n    fn can_hold(&self, o: &R) -> bool {\n        self.w > o.w && self.h > o.h\n    }\n}\n\nfn main() {\n    let a = R { w: 30, h: 50 };\n    let b = R { w: 10, h: 40 };\n    let c = R { w: 60, h: 45 };\n    println!(\"{} {}\", a.can_hold(&b), a.can_hold(&c));\n}\n```",
+     "points": 4,
+     "explain": "`can_hold` 要求宽和高都更大。",
+     "accept": [
+      "true false"
+     ]
+    },
+    {
+     "id": "e-match-option",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nfn plus_one(x: Option<i32>) -> i32 {\n    match x {\n        Some(i) => i + 1,\n        None => -1,\n    }\n}\n\nfn main() {\n    println!(\"{} {}\", plus_one(Some(5)), plus_one(None));\n}\n```",
+     "points": 4,
+     "explain": "`Some(5)` 加一得 6；`None` 分支返回 -1。",
+     "accept": [
+      "6 -1"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第三部分：模块、集合与错误处理（第 7–9 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-pub-mod",
+     "type": "choice",
+     "prompt": "下面的代码能否编译？\n\n```rust\nmod outer {\n    pub fn g() {}\n    mod inner {\n        pub fn f() {\n            println!(\"ok\");\n        }\n    }\n}\n\nfn main() {\n    outer::inner::f();\n}\n```",
+     "points": 4,
+     "explain": "路径上的每一层都要可见：`f` 公开了，但 `inner` 本身没有 `pub`。",
+     "choices": [
+      "能，输出 ok",
+      "不能：模块 `inner` 是私有的",
+      "不能：缺少 `use`",
+      "能，因为 `f` 是 `pub`"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-enum-vec",
+     "type": "choice",
+     "prompt": "想在一个 `Vec` 里同时保存整数和字符串，事先知道只有这两种，常用什么办法？",
+     "points": 4,
+     "explain": "`Vec` 的元素必须同一类型，枚举的不同变体属于同一类型。",
+     "choices": [
+      "定义一个带两个变体的枚举作为元素类型",
+      "直接写 `vec![1, \"a\"]`，编译器会自动推断出混合类型",
+      "用两个下标交错的数组",
+      "把整数强制转换成指针"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-utf8",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let s = \"程序设计\";\n    println!(\"{}\", s.len());\n}\n```",
+     "points": 4,
+     "explain": "每个汉字在 UTF-8 中占 3 字节，4 个字共 12 字节。",
+     "accept": [
+      "12"
+     ]
+    },
+    {
+     "id": "e-hashmap-own",
+     "type": "choice",
+     "prompt": "把两个 `String` 变量 `k`、`v` 用 `map.insert(k, v)` 插入后，还能使用 `k` 吗？",
+     "points": 4,
+     "explain": "拥有所有权的值插入后归 map 所有；`i32` 这类 `Copy` 类型则是复制。",
+     "choices": [
+      "不能，它的所有权移进了 map",
+      "能，插入时自动复制",
+      "只有 `v` 不能用",
+      "能，map 只保存指向 `k` 和 `v` 的引用，原变量不受影响"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-errors",
+     "type": "multi",
+     "prompt": "下列关于错误处理的说法正确的有哪些？（多选）",
+     "points": 4,
+     "explain": "panic 默认展开调用栈并结束线程，不会继续往下执行。",
+     "choices": [
+      "可恢复的错误通常用 `Result<T, E>` 表示",
+      "`panic!` 之后函数会返回默认值继续执行",
+      "`?` 可以在返回 `Result` 的函数里提前返回错误",
+      "`unwrap` 遇到 `Err` 会 panic"
+     ],
+     "answers": [
+      0,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "第四部分：泛型、trait、生命周期与测试（第 10–12 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-trait-bound",
+     "type": "choice",
+     "prompt": "函数签名 `fn show<T: Display>(x: T)` 中 `T: Display` 表示什么？",
+     "points": 4,
+     "explain": "这是 trait 约束，在编译期检查。",
+     "choices": [
+      "只接受实现了 `Display` 的类型",
+      "`x` 会在运行时转换成字符串",
+      "`T` 必须是 `String` 或者能隐式转换成 `String` 的类型",
+      "`T` 继承自 `Display` 结构体"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-generic",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nfn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut max = list[0];\n    for &x in list {\n        if x > max {\n            max = x;\n        }\n    }\n    max\n}\n\nfn main() {\n    println!(\"{} {}\", largest(&[3, 9, 2]), largest(&['a', 'c', 'b']));\n}\n```",
+     "points": 4,
+     "explain": "同一个泛型函数分别用于整数切片和字符切片。",
+     "accept": [
+      "9 c"
+     ]
+    },
+    {
+     "id": "e-lifetime",
+     "type": "choice",
+     "prompt": "下面的代码为什么不能编译？\n\n```rust\nfn main() {\n    let r;\n    {\n        let x = 5;\n        r = &x;\n    }\n    println!(\"{r}\");\n}\n```",
+     "points": 4,
+     "explain": "借用检查器发现引用比数据活得久。",
+     "choices": [
+      "`r` 声明时没有写类型，也没有立刻赋初值",
+      "`r` 引用的 `x` 在使用前已经离开作用域",
+      "整数不能被引用",
+      "`x` 是不可变变量"
+     ],
+     "answer": 1
+    },
+    {
+     "id": "e-should-panic",
+     "type": "choice",
+     "prompt": "要测试「传入非法参数时函数会 panic」，应给测试加什么属性？",
+     "points": 4,
+     "explain": "可以用 `expected = \"…\"` 进一步检查 panic 信息。",
+     "choices": [
+      "`#[should_panic]`",
+      "`#[cfg(panic)]`",
+      "`#[test_fail]`",
+      "`#[ignore]`"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "e-test-filter",
+     "type": "choice",
+     "prompt": "运行 `cargo test add` 会执行哪些测试？",
+     "points": 4,
+     "explain": "`cargo test` 后面的参数按测试名称做子串过滤。",
+     "choices": [
+      "只执行名字恰好等于 `add` 的那一个测试函数",
+      "`add.rs` 这个文件里写的所有测试",
+      "名字里包含 `add` 的测试",
+      "全部测试，并把结果写进名为 `add` 的文件"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "title": "第五部分：闭包、智能指针与并发（第 13–16 章）",
+   "intro": "",
+   "questions": [
+    {
+     "id": "e-closure",
+     "type": "text",
+     "prompt": "下面的程序输出什么？（用一个空格隔开）\n\n```rust\nfn main() {\n    let limit = 15;\n    let v = vec![10, 20, 30];\n    let big: Vec<i32> = v.into_iter().filter(|x| *x > limit).collect();\n    println!(\"{:?} {}\", big, big.len());\n}\n```",
+     "points": 4,
+     "explain": "闭包按引用捕获了 `limit`；过滤出大于 15 的元素。",
+     "accept": [
+      "[20, 30] 2"
+     ]
+    },
+    {
+     "id": "e-rc-mutate",
+     "type": "choice",
+     "prompt": "下面哪种类型适合「单线程里多个所有者，并且都能修改同一数据」？",
+     "points": 4,
+     "explain": "`Rc` 提供多所有者，`RefCell` 提供内部可变性。",
+     "choices": [
+      "`Rc<T>`",
+      "`Box<T>`",
+      "`Rc<RefCell<T>>`",
+      "`Box<&mut Vec<T>>`"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-drop",
+     "type": "choice",
+     "prompt": "关于 `Drop` trait，哪一项正确？",
+     "points": 4,
+     "explain": "变量按声明的相反顺序丢弃；提前释放用 `drop(x)`。",
+     "choices": [
+      "只有放在堆上的值才能实现它",
+      "它按声明顺序依次丢弃变量",
+      "值离开作用域时其 `drop` 方法自动运行",
+      "必须手动调用 `x.drop()` 才会释放"
+     ],
+     "answer": 2
+    },
+    {
+     "id": "e-mutex",
+     "type": "text",
+     "prompt": "下面的程序输出什么？\n\n```rust\nuse std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    let c = Arc::new(Mutex::new(0));\n    let mut hs = vec![];\n    for _ in 0..10 {\n        let c = Arc::clone(&c);\n        hs.push(thread::spawn(move || *c.lock().unwrap() += 1));\n    }\n    for h in hs {\n        h.join().unwrap();\n    }\n    println!(\"{}\", *c.lock().unwrap());\n}\n```",
+     "points": 4,
+     "explain": "10 个线程各加 1，`Mutex` 保证不丢失更新，全部 `join` 后读取。",
+     "accept": [
+      "10"
+     ]
+    },
+    {
+     "id": "e-rc-thread",
+     "type": "choice",
+     "prompt": "把 `Rc<i32>` 移进 `thread::spawn` 的闭包里，结果是什么？\n\n```rust\nuse std::rc::Rc;\nuse std::thread;\n\nfn main() {\n    let a = Rc::new(1);\n    thread::spawn(move || println!(\"{a}\")).join().unwrap();\n}\n```",
+     "points": 4,
+     "explain": "`Rc` 没有实现 `Send`；跨线程用 `Arc`。",
+     "choices": [
+      "编译通过但有警告",
+      "编译错误：`Rc<i32>` 不能安全地在线程间传递",
+      "编译通过，但运行时引用计数偶尔出错导致程序崩溃",
+      "正常运行，计数自动加锁"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

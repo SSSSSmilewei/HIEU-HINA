@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "类比",
+  "prompt": "用词向量解「man 对 woman 如同 son 对 ？」，应找与哪个向量最接近的词？",
+  "options": [
+   "son + woman − man",
+   "man + woman + son",
+   "son − woman − man",
+   "man − son − woman"
+  ],
+  "answer": 0,
+  "explain": "把「男到女」的差向量加到 son 上。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "余弦相似度",
+  "prompt": "向量 $(1,0)$ 与 $(0,3)$ 的余弦相似度是多少？",
+  "answer": [
+   "0",
+   "0.0"
+  ],
+  "explain": "点积为 0。"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-pydantic",
+  "type": "choice",
+  "origin": "review",
+  "title": "类型不对",
+  "prompt": "`ticket_price: int` 的 Pydantic 模型收到字符串 `\"abc\"`，会怎样？",
+  "options": [
+   "创建对象时就抛出校验异常，指出出错字段",
+   "不做任何检查地存成字符串，等到求和时才出错",
+   "自动把它改成 0",
+   "把整个字段删掉"
+  ],
+  "answer": 0,
+  "explain": "在数据入口处校验，错误能尽早暴露。能无歧义转换的值（如 `\"60\"`）默认会被转换。"
+ },
+ {
+  "id": "q-factory",
+  "type": "choice",
+  "origin": "review",
+  "title": "默认空列表",
+  "prompt": "模型里写 `attractions: List[Attraction] = Field(default_factory=list)`，含义是什么？",
+  "options": [
+   "没有提供时，默认值是一个新的空列表",
+   "这个字段必须提供，否则报错",
+   "所有对象永远共用一个固定长度的列表",
+   "列表里只能放一个景点"
+  ],
+  "answer": 0,
+  "explain": "`default_factory` 每次生成一个新的默认值。"
+ }
+]

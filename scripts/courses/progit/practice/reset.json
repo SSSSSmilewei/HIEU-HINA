@@ -1,0 +1,63 @@
+[
+ {
+  "id": "q-soft",
+  "type": "choice",
+  "origin": "review",
+  "title": "--soft 之后",
+  "prompt": "分支上最新两次提交是 v2、v3，工作目录干净。执行 `git reset --soft HEAD~` 后，状态是什么？",
+  "options": [
+   "分支指向 v2，改动在工作目录但未暂存",
+   "分支指向 v2，v3 的改动彻底消失",
+   "分支仍指向 v3，只有暂存区被清空",
+   "分支指向 v2，v3 的改动在暂存区"
+  ],
+  "answer": 3,
+  "explain": "`--soft` 只移动分支指针，暂存区和工作目录不动。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-mixed",
+  "type": "choice",
+  "origin": "review",
+  "title": "默认模式",
+  "prompt": "同样的初始状态，执行不带选项的 `git reset HEAD~`，结果是什么？",
+  "options": [
+   "暂存区和工作目录都回到 v2",
+   "只有工作目录回到 v2，暂存区仍是 v3",
+   "暂存区回到 v2，工作目录仍是 v3 内容"
+  ],
+  "answer": 2,
+  "explain": "默认是 `--mixed`：移动分支并用它更新暂存区，不碰工作目录。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-hard",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪种会丢东西",
+  "prompt": "下面哪条命令会覆盖工作目录，使未提交的修改无法找回？",
+  "options": [
+   "`git reset --hard HEAD`",
+   "`git reset --soft HEAD~`",
+   "`git reset HEAD a.txt`"
+  ],
+  "answer": 0,
+  "explain": "只有 `--hard` 会改写工作目录。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-reset-checkout",
+  "type": "choice",
+  "origin": "review",
+  "title": "reset 与 checkout",
+  "prompt": "当前在 `develop`，执行 `git reset master` 与 `git checkout master` 的区别是？",
+  "options": [
+   "前者移动 `master`，后者移动 `develop`",
+   "前者移动 `develop` 指向 master 的提交，后者只移动 `HEAD`",
+   "两者都只移动 `HEAD`，让它指向 `master` 这个分支"
+  ],
+  "answer": 1,
+  "explain": "`reset` 移动 `HEAD` 所指的分支；`checkout` 移动 `HEAD` 本身。",
+  "keepOrder": true
+ }
+]

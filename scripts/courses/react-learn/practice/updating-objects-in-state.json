@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q-mutate",
+  "type": "choice",
+  "origin": "official",
+  "title": "直接改对象",
+  "prompt": "`position` 是 state。执行 `position.x = 100;` 且不调用任何 setter，会怎样？",
+  "options": [
+   "不会触发重新渲染，屏幕保持原样",
+   "React 监听到属性被赋值，屏幕会立刻更新到新的位置上",
+   "React 抛出运行时异常并停止",
+   "下一行代码读到的 `position.x` 仍是旧值"
+  ],
+  "answer": 0,
+  "explain": "对象本身确实被改了，但 React 不知道。应 `setPosition({ x: 100, y: position.y })`。"
+ },
+ {
+  "id": "q-nested",
+  "type": "choice",
+  "origin": "review",
+  "title": "嵌套对象更新",
+  "prompt": "`person` 形如 `{ name, artwork: { city, title } }`。只把城市改为新德里，哪种写法正确？",
+  "options": [
+   "`setPerson({ ...person, artwork: { ...person.artwork, city: '新德里' } })`",
+   "`setPerson({ ...person, city: '新德里' })`",
+   "`setPerson({ ...person, artwork: { city: '新德里' } })`",
+   "`person.artwork.city = '新德里'; setPerson(person)`"
+  ],
+  "answer": 0,
+  "explain": "每一层都要复制。只展开外层再覆盖 `artwork` 会丢掉 `title`；传回同一个对象 React 认为没变。"
+ },
+ {
+  "id": "q-update-nested",
+  "type": "code",
+  "lang": "javascript",
+  "origin": "review",
+  "title": "不可变地改嵌套字段",
+  "prompt": "实现 `moveCity(person, city)`：返回一个**新对象**，把 `person.artwork.city` 改成 `city`，其他字段保持不变，**原对象不能被修改**。\n\n输入两行：第一行是 `person` 的 JSON，第二行是新城市名。程序会依次输出新对象和原对象的 JSON。\n\n样例输入：\n\n```\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}\nB\n```\n\n输出：\n\n```\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"B\"}}\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}\n```",
+  "starter": "function moveCity(person, city) {\n  // 在这里实现\n  return person;\n}\n\nconst person = JSON.parse(readLine());\nconst city = readLine();\nconst next = moveCity(person, city);\nconsole.log(JSON.stringify(next));\nconsole.log(JSON.stringify(person));\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}\nB\n",
+    "stdout": "{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"B\"}}\n{\"name\":\"N\",\"artwork\":{\"title\":\"T\",\"city\":\"A\"}}"
+   },
+   {
+    "name": "多余字段保留",
+    "stdin": "{\"name\":\"X\",\"age\":3,\"artwork\":{\"title\":\"Q\",\"city\":\"汉堡\",\"image\":\"i\"}}\n成都\n",
+    "stdout": "{\"name\":\"X\",\"age\":3,\"artwork\":{\"title\":\"Q\",\"city\":\"成都\",\"image\":\"i\"}}\n{\"name\":\"X\",\"age\":3,\"artwork\":{\"title\":\"Q\",\"city\":\"汉堡\",\"image\":\"i\"}}"
+   },
+   {
+    "name": "城市不变",
+    "stdin": "{\"artwork\":{\"city\":\"A\"}}\nA\n",
+    "stdout": "{\"artwork\":{\"city\":\"A\"}}\n{\"artwork\":{\"city\":\"A\"}}"
+   }
+  ],
+  "hint": "两层都要用展开语法 `...`。",
+  "explain": "外层和 `artwork` 各复制一次；字段顺序会保持原样。"
+ }
+]

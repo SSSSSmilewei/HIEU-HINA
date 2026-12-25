@@ -41,7 +41,7 @@ You might find one or more functions declared in `ctype.h` to be helpful, per [m
 check50 cs50/problems/2026/x/substitution
 ```
 
-<details markdown="1"><summary>How to Use `debug50`</summary>
+<details markdown="1"><summary>How to Use <code>debug50</code></summary>
 
 Looking to run `debug50`? You can do so as follows, after compiling your code successfully with `make`,
 

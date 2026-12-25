@@ -201,7 +201,7 @@ export function App() {
   else if (path === "/me") page = me.member?.username ? <Redirect to={`/u/${me.member.username}`} /> : <Redirect to="/settings#username-form" />;
   else if (path === "/settings") page = <ProfilePage me={me} onLogout={loggedOut} />;
   else if (userPage) page = <UserPage username={userPage.username} />;
-  else page = <Empty title="没有这个页面" />;
+  else page = <Empty title="没有这个页面" action={<a className="btn btn-soft" href="/">返回首页</a>}>地址可能输错了，或者页面已经移动。</Empty>;
 
   // 做题界面是全屏的 IDE，不套侧边栏
   const ojProblem = matchPath("/oj/p/:id", path);

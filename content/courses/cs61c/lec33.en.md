@@ -11,16 +11,6 @@
 >
 > 🎥 Official Lecture Video (YouTube): "[CS61C FA20] Lecture 35.1 - Thread-Level Parallelism III: Hardware Synchronization" <https://www.youtube.com/embed/tJ9dqPYGb4E>
 
-<!-- TODO: find timestamps and break up this section.
-atomic operations
-RISC-V critical section
-openMP critical section
-openMP locks
-openMP for loop
-deadlock
-openMP timing
--->
-
 As discussed [earlier](#sec-thread-state), threads operate under a shared memory model, where different threads can read from and write to the same locations in memory.
 
 Consider the below program. What are possible values of `x` after running this program with **four** OpenMP threads?
@@ -261,13 +251,13 @@ Recall that in our [multicore processor architecture](#sec-mimd) we assume a sha
 
 [^sap]: Given the shared address space, a more accurate term for shared memory multiprocessor might be shared-_address_ multiprocessor. You may also see the term symmetric multiprocessor, but we digress.
 
-Given our understanding of the [memory hierarchy](#fig-3-memory-hierarchy) and Jim Gray's space-time analogy of [locality](#fig-3-locality), memory is a performance bottleneck even with one processor. Shared memory multiprocessors use caches to reduce bandwidths on main memory, as shown in fig-smp.
+Given our understanding of the [memory hierarchy](#fig-3-memory-hierarchy) and Jim Gray's space-time analogy of [locality](#fig-3-locality), memory is a performance bottleneck even with one processor. Shared memory multiprocessors use caches to reduce bandwidths on main memory, as shown in the figure below.
 
 ![Shared memory multiprocessor diagram: several cores or sockets connect through a bus to a unified physical memory and optionally a shared last-level cache. One physical address space visible to all processors.](https://notes.cs61c.org/content/parallel-tlp/images/smp.png)
 
 *Shared-memory Multiprocessor (SMP) with multiple cores and a single, coherent memory.*
 
-Notes about fig-smp:
+Notes about the figure above:
 
 * Each CPU has its own cache(s), e.g., an L1 cache.
 * All CPUs communicate with each other and memory through a communication **bus**.
@@ -283,13 +273,13 @@ Consider three example memory accesses on a dual-core system. Assume the word `2
 1. CPU 2 **reads** word @ address `0x5000`.
 1. CPU 1 **writes** word `40` @ address `0x5000`
 
-fig-cache-coherence-1 shows that accesses 1 and 2, which are reads, trigger compulsory cache misses in both CPU 1's and CPU 2's caches. The two caches must request the corresponding block from memory, via the communication bus. Each processor gets a copy of this block (and therefore a copy of the word @ address `0x5000`) and stores the block on their own cache.
+The figure below shows that accesses 1 and 2, which are reads, trigger compulsory cache misses in both CPU 1's and CPU 2's caches. The two caches must request the corresponding block from memory, via the communication bus. Each processor gets a copy of this block (and therefore a copy of the word @ address `0x5000`) and stores the block on their own cache.
 
 ![Visual description of a dual-core SMP system. The SMP system diagram illustrates several cores or sockets connect through a shared bus to a unified physical memory and to I/O. There are four directed arrows between each CPU's cache and the shared memory unit to show the bus access for the two memory accesses: (1) CPU 1 **reads** word @ address `0x5000`, and (2) CPU 2 **reads** word @ address `0x5000`. One set of arrows is labeled request (cache via bus to memory); the other set is labeled response (memory via bus to cache). Each CPU cache has a copy of the word `20` at memory address `0x5000`.](https://notes.cs61c.org/content/parallel-tlp/images/cache-coherence-1.png)
 
 *CPU 1 and CPU 2 both read a word @ address `0x5000`. If both caches are cold, these two memory accesses are compulsory cache misses, and the value must be retrieved from shared memory via the shared bus.*
 
-The issue is revealed with fig-cache-coherence-2, which illustrates access 3, which is a write. When CPU 1 performed a write, CPU 1’s cache was up-to-date, but CPU 2’s cache is now stale, and it doesn’t know.
+The issue is revealed with the figure below, which illustrates access 3, which is a write. When CPU 1 performed a write, CPU 1’s cache was up-to-date, but CPU 2’s cache is now stale, and it doesn’t know.
 
 ![Dual-core SMP system, continued. Next, CPU 1 performs a memory write to word `40` @ address `0x5000`. Now, CPU 1's cache has a copy of the word `40` at memory address `0x5000`, but CPU 2's cache still has the word `20` at memory address `0x5000`.](https://notes.cs61c.org/content/parallel-tlp/images/cache-coherence-2.png)
 
@@ -374,16 +364,6 @@ UC Berkeley has explored various snooping[^snoopy] protocols; see an advanced co
 >
 > 🎥 Official lecture video (YouTube): “[CS61C FA20] Lecture 35.1 - Thread-Level Parallelism III: Hardware Synchronization”<https://www.youtube.com/embed/tJ9dqPYGb4E>
 
-<!-- TODO: find timestamps and break up this section.
-atomic operations
-RISC-V critical section
-openMP critical section
-openMP locks
-openMP for loop
-deadlock
-openMP timing
--->
-
 The core challenge to synchronization is contesting over **shared resources**, e.g., a specific location in memory, an I/O device, or (in general) some state. Critical sections specify sections of codes that must be exclusively accessed by at most one single thread at any given time. In practice, this exclusive access to a section of assembly instructions thereby enables exclusive access to shared state. But what might these "exclusive access" assembly instructions look like?
 
 In this section, we first introduce the concept of **locks**[^spinlocks], which is a conceptual mechanism to implement exclusive access to shared state. Then, we describe some **atomic** assembly instructions in RISC-V.
@@ -439,7 +419,7 @@ We could continue down this path—adding more messages and more notes—but the
 
 One solution is to use a **lock** to grant a thread (here, you or your roommate) exclusive access to a shared resource. Each thread (well, you or your roommate) can try to "acquire" the lock, but only one thread can have the lock at a given time.
 
-Formally, there are two operations with a lock:[^spinlock]
+Formally, there are two operations with a lock:
 
 * **Acquire**: Try to acquire the lock. If successful, keep going. Otherwise, wait a bit and try again later.
 * **Release**: Unlock the lock and continue (only works if we originally had the lock).

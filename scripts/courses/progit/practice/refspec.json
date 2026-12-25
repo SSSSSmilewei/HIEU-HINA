@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-refspec",
+  "type": "choice",
+  "origin": "review",
+  "title": "引用规范",
+  "prompt": "`+refs/heads/*:refs/remotes/origin/*` 中开头的 `+` 表示什么？",
+  "options": [
+   "抓取后自动合并到当前分支",
+   "同时删除远程已不存在的分支",
+   "即使不能快进也更新引用"
+  ],
+  "answer": 2,
+  "explain": "格式是 `+<源>:<目标>`，`+` 允许非快进更新。",
+  "keepOrder": true
+ }
+]

@@ -56,7 +56,7 @@
 
 换句话说，在我们当前的五级处理器中，**结构冒险不是问题**，除非对流水线进行更改。_可能_存在的结构冒险由 RV32I 的硬件要求所防止。
 
-假设如下五条指令如 fig-structural-pipeline 所示，在我们的五级流水线中同时执行。
+假设如下五条指令如下图所示，在我们的五级流水线中同时执行。
 
 ![流水线占用图，带有五个流水线阶段各自的符号。阶段下方的标签显示五条不同指令同时分别处于 IF、ID、EX、MEM 和 WB 阶段。指令 1 处于写回阶段，同时指令 2 处于 MEM 阶段，指令 3 处于 EX 阶段，指令 4 处于 ID 阶段，指令 5 处于 IF 阶段。](https://notes.cs61c.org/content/pipeline-hazards/images/structural-pipeline.png)
 
@@ -76,11 +76,9 @@
 
 *另一种 RegFile 设计*
 
-<!-- grid -->
+在上图中，寄存器堆同时被 `inst4` 在 `ID` 阶段访问（以读取两个寄存器），并被 `inst1` 在 `WB` 阶段访问（以写入一个寄存器）。上图中的 RV32I RegFile 设计意味着 `inst1` 和 `inst4` 可以分别同时对 RegFile 执行写和读，而不会导致结构冒险。
 
-在 fig-structural-pipeline 中，寄存器堆同时被 `inst4` 在 `ID` 阶段访问（以读取两个寄存器），并被 `inst1` 在 `WB` 阶段访问（以写入一个寄存器）。fig-regfile-no-hazard 中的 RV32I RegFile 设计意味着 `inst1` 和 `inst4` 可以分别同时对 RegFile 执行写和读，而不会导致结构冒险。
-
-相比之下，fig-regfile-hazard 中的另一种 RegFile 设计可能导致结构冒险。`RegWEn` 指定该周期内 RegFile 将用于读还是写，而端口 `rs` 指定用于读或写的 5 位宽寄存器值。然而，这种 RegFile 设计不支持同时读/写，因此尝试在同一周期执行 `inst1` 和 `inst4` 将导致结构冒险。
+相比之下，上图中的另一种 RegFile 设计可能导致结构冒险。`RegWEn` 指定该周期内 RegFile 将用于读还是写，而端口 `rs` 指定用于读或写的 5 位宽寄存器值。然而，这种 RegFile 设计不支持同时读/写，因此尝试在同一周期执行 `inst1` 和 `inst4` 将导致结构冒险。
 
 #### 存储器
 
@@ -90,11 +88,11 @@
 
 *RV32I IMEM 和 DMEM 是两个独立的硬件单元。*
 
-在 fig-structural-pipeline 中，存储器被 `inst5` 在 `IF` 阶段访问（以从 IMEM 读取指令），并被 `inst2` 在 `MEM` 阶段访问（以从 DMEM 读取数据）。fig-separate-mem 中独立的 IMEM 和 DMEM 不会导致结构冒险，因为 `inst5` 和 `inst2` 可以同时访问存储器。
+在上图中，存储器被 `inst5` 在 `IF` 阶段访问（以从 IMEM 读取指令），并被 `inst2` 在 `MEM` 阶段访问（以从 DMEM 读取数据）。上图中独立的 IMEM 和 DMEM 不会导致结构冒险，因为 `inst5` 和 `inst2` 可以同时访问存储器。
 
 相比之下，如果我们使用单个存储器块（例如，简单称为“MEM”），它一次只能支持一次读/写（对存储器的任何部分——指令或数据），那么 `inst5` 和 `inst2` 尝试在同一周期访问存储器将导致结构冒险。
 
-我们稍后会讨论这一点，但在底层，IMEM 和 DMEM 实际上是主存的缓存，如 fig-separate-onchip-mem 所示。这种设计使它们能够更靠近处理器，从而保持存储器访问速度很快。
+我们稍后会讨论这一点，但在底层，IMEM 和 DMEM 实际上是主存的缓存，如下图所示。这种设计使它们能够更靠近处理器，从而保持存储器访问速度很快。
 
 ![处理器-存储器示意图，显示不同的片上指令存储器和数据存储器分别连接到处理器数据通路。](https://notes.cs61c.org/content/pipeline-hazards/images/separate-onchip-mem.png)
 
@@ -142,7 +140,7 @@
 
 为了解决 [示例 1](#data-hazard-1) 中的数据冒险，我们可以**停顿**流水线，直到资源“就绪”，即 `add` 已将正确的值写入寄存器 `s0`。流水线停顿，或称**气泡**，实际上就是“空操作”（nop），受影响的流水线在其中不做任何事情。
 
-下图展示了一个三次停顿的解决方案。在 tab-data-hazard-1-stall 中，到第 6 个周期结束时，`sub` 必定会读取到寄存器 `s0` 正确更新后的值。
+下图展示了一个三次停顿的解决方案。在相应的流水线瀑布图（见官方笔记）中，到第 6 个周期结束时，`sub` 必定会读取到寄存器 `s0` 正确更新后的值。
 
 由于停顿会损害性能，我们将讨论在可能的情况下避免停顿的方法（尽管它始终是一个不错的最后手段）。
 
@@ -155,7 +153,7 @@
 
 P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该检测单元可以在 `ID` 级中实现，以判断该指令的源寄存器是否依赖于仍在流水线中的寄存器的目标寄存器。[^stall-pipeline-regs] 为了停顿一条指令，我们可以撤销所有控制信号（将它们设为 0[^control-note]），这样当该指令经过后续流水级时，这些流水级实际上不做任何事情。[^stall-instruction]
 
-我们在 tab-data-hazard-1-stall 中说明了这一点：在第 2 个周期，冒险检测单元检测到 `ID` 级中的指令 `sub` 有一个源寄存器依赖于 `add` 指令。随后，冒险检测单元通过流水线注入空操作气泡，并保留 `sub` 指令，直到它可以安全完成。[^stall-stages]
+我们在相应的流水线瀑布图（见官方笔记）中说明了这一点：在第 2 个周期，冒险检测单元检测到 `ID` 级中的指令 `sub` 有一个源寄存器依赖于 `add` 指令。随后，冒险检测单元通过流水线注入空操作气泡，并保留 `sub` 指令，直到它可以安全完成。[^stall-stages]
 
 [^stall-pipeline-regs]: 我们如何检查目标寄存器？冒险检测单元检查流水线寄存器。例如，如果 `ID/EX` 流水线寄存器中指定的寄存器 `rd` 是 `ID` 级中指令的源寄存器之一，则停顿 `ID` 级中的指令。
 
@@ -163,13 +161,13 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 
 [^stall-instruction]: 如果 `ID` 级中的指令被停顿，那么 `IF` 级中的指令也必须被停顿，依此类推。我们可以通过以下方式实现：(1) 阻止 PC 寄存器递增，(2) 阻止 `IF/ID` 流水线寄存器发生变化。摘自 P&H 4.8：“这就像你用同样的衣服重新启动洗衣机，而让烘干机继续空转。当然，和烘干机一样，从 EX 级开始的流水线后半部分必须做点什么；它正在执行的是没有效果的指令：nop。”
 
-[^stall-stages]: 我们注意到，在 tab-data-hazard-1-stall 中，`sub` 指令实际上在第 2 和第 3 个周期被取指和译码，但它的 `EX` 级被延迟到第 7 个周期。同样，`or` 指令在第 3 个时钟周期被取指，但它的 `ID` 级被延迟到第 7 个周期。
+[^stall-stages]: 我们注意到，在相应的流水线瀑布图（见官方笔记）中，`sub` 指令实际上在第 2 和第 3 个周期被取指和译码，但它的 `EX` 级被延迟到第 7 个周期。同样，`or` 指令在第 3 个时钟周期被取指，但它的 `ID` 级被延迟到第 7 个周期。
 
 ### RegFile：先写后读
 
 #### 示例 2
 
-考虑另一个示例，如 tab-data-hazard-2 中的瀑布图所示。`add` 与 `sw` 之间的依赖关系会导致数据冒险吗？
+考虑另一个示例，如相应的流水线瀑布图（见官方笔记）所示。`add` 与 `sw` 之间的依赖关系会导致数据冒险吗？
 
 周期 5 发生了什么？如果我们假设采用[原始 RegFile 设计](#sec-element-regfile)，那么处于 `WB` 阶段的 `add` 指令只会设置 MUX，因此对 `t0` 的写入会在_下一个_上升时钟沿或周期 6 发生。这意味着在同一个周期 5 中，处于 `ID` 阶段的 `sw` 指令确实会读取到旧值，从而导致数据冒险。[^not-structural]
 
@@ -207,7 +205,7 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 >
 
 > **注**：显示答案
-> 我们只需停顿 _两_ 个周期，如 tab-data-hazard-1-stall-fast 所示。在第 5 个周期的前半段，`add` 指令写入寄存器 `s0`；在后半段，`sub` 指令读取 `s0`。
+> 我们只需停顿 _两_ 个周期，如相应的流水线瀑布图（见官方笔记）所示。在第 5 个周期的前半段，`add` 指令写入寄存器 `s0`；在后半段，`sub` 指令读取 `s0`。
 >
 
 ### 转发
@@ -218,7 +216,7 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 
 #### 示例 3
 
-考虑 tab-data-hazard-3 中的示例，它有两个数据冒险，因为 `sub` 和 `or` 指令依赖于 `add` 指令写入寄存器 `s0` 的结果。 
+考虑下表中的示例，它有两个数据冒险，因为 `sub` 和 `or` 指令依赖于 `add` 指令写入寄存器 `s0` 的结果。 
 
 *示例 3。*
 
@@ -237,7 +235,7 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 
 [^forwarding-bypassing]: 摘自 P&H 4.6：“_转发_ 这个名称来自这样的想法：结果从前一条指令向前传递给后一条指令。_旁路_ 则来自将结果绕过寄存器堆传递到所需单元。”
 
-我们使用 fig-forwarding-hl 在高层次上描述转发哪些数据。
+我们使用下图在高层次上描述转发哪些数据。
 
 ![高层五级流水线可视化，三条指令在途：ADD 写 s0，SUB 使用 s0，OR 也使用 s0。彩色旁路箭头显示 ADD 的 ALU 结果从 EX/MEM 边界直接转发到 SUB 的 EX 级操作数多路选择器，第二条旁路从 MEM/WB 进入 OR 的 EX 级多路选择器，因此两条相关指令都不必等待寄存器堆写回。IF 到 WB 的阶段标签括住每条指令行，使读者能看到周期对齐。](https://notes.cs61c.org/content/pipeline-hazards/images/forwarding-hl.png)
 
@@ -254,7 +252,7 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 
 > **提示**：从流水线寄存器转发数据
 >
-> 在本课程中，我们讨论从流水线寄存器到两个 ALU 输入中的**每一个**的**两种**转发路径（即旁路），如 fig-forwarding-all-hl 所述。
+> 在本课程中，我们讨论从流水线寄存器到两个 ALU 输入中的**每一个**的**两种**转发路径（即旁路），如下图所述。
 >
 > 1. **`MEM` 到 `EX` 转发**。从 `EX/MEM` 流水线寄存器转发数据到 ALU 输入（例如，在[示例 3](#data-hazard-3) 中，用于解决 `add`/`sub` 数据冒险）。
 > 1. **`WB` 到 `EX` 转发**。从 `MEM/WB` 流水线寄存器转发数据到 ALU 输入（例如，在[示例 3](#data-hazard-3) 中，用于解决 `add`/`or` 数据冒险）。  
@@ -264,7 +262,7 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 
 *用于 ALU 的 B 输入信号的转发旁路。为简单起见，我们没有画出 A 输入信号的旁路，尽管它们确实需要。除 PC 外，各阶段之间的寄存器都是流水线寄存器。改编自 Spring 2026 CS 152。[^cs152-diagram]*
 
-[^cs152-diagram]: [原始图](https://inst.eecs.berkeley.edu/~cs152/exams/pdfs/mt1/sp26-mt1-sols.pdf) 由 Wen Cao（Spring 2026 CS 152/252 助教）绘制。CS 152/252 的图用于不同的流水线数据通路，具有不同的转发路径（例如，参见进入 ID/EX 流水线寄存器的 MUX）。本课程请使用 fig-forwarding-all-hl。
+[^cs152-diagram]: [原始图](https://inst.eecs.berkeley.edu/~cs152/exams/pdfs/mt1/sp26-mt1-sols.pdf) 由 Wen Cao（Spring 2026 CS 152/252 助教）绘制。CS 152/252 的图用于不同的流水线数据通路，具有不同的转发路径（例如，参见进入 ID/EX 流水线寄存器的 MUX）。本课程请使用上图。
 
 > **提示**：快速检查
 > 让我们回到之前的[示例 1](#data-hazard-1)。
@@ -284,13 +282,13 @@ P&H 4.8 中描述的一种方法是冒险检测单元。对于数据冒险，该
 
 转发通过以下方式实现：在流水线寄存器与其他组件之间添加旁路连线、插入多路选择器，并加入额外的控制逻辑。
 
-fig-forwarding-ex-mem 展示了 `MEM` 到 `EX` 转发路径的一种实现。该转发路径（例如 **旁路**）将 `EX/MEM` 流水线寄存器中 ALU 的输出连接到 ALU 输入多路选择器。这两个多路选择器现在更宽，以容纳额外的旁路选项。控制信号 `ASel` 和 `BSel` 现在还必须使用指令位来确定是否应对 ALU 的任一输入使用旁路。
+下图展示了 `MEM` 到 `EX` 转发路径的一种实现。该转发路径（例如 **旁路**）将 `EX/MEM` 流水线寄存器中 ALU 的输出连接到 ALU 输入多路选择器。这两个多路选择器现在更宽，以容纳额外的旁路选项。控制信号 `ASel` 和 `BSel` 现在还必须使用指令位来确定是否应对 ALU 的任一输入使用旁路。
 
 ![带有标注阶段、突出显示 EX-MEM 转发情形的完整五级流水线图。黄色路径表示从 EX 阶段流水线寄存器输出的值返回到执行（Execute）阶段内的多路选择器所经过的转发路径，供后续指令在其 EX 阶段使用，以解决写后读依赖。](https://notes.cs61c.org/content/pipeline-hazards/images/forwarding-ex-mem.png)
 
 *实现：`MEM` 到 `EX` 转发路径。*
 
-fig-forwarding-ex-mem 实现了 fig-forwarding-all-hl 中所述两条转发路径之一。我们省略了 `WB` 到 `EX` 路径的完整转发电路，留给你自行推导。
+上图实现了前面总览图中所述两条转发路径之一。我们省略了 `WB` 到 `EX` 路径的完整转发电路，留给你自行推导。
 
 > **提示**：快速检查：示例 4
 >
@@ -377,38 +375,6 @@ sw  t2 12(a0)
 add t4 t0 t3
 sw  t4 16(a0)
 ```
-
-<!-- :::{figure} images/read-write-data-hazard.png
-:label: fig-data-hazard
-:width: 100%
-:alt: "Pipeline waterfall diagram table with 5 instructions in the first column. The sequence of instructions illustrates a read-after-write data hazard between dependent instructions 1 and 4."
-
-Waterfall diagram for read-write data hazard.
-:::
-
-:::{figure} images/alu-hazard-result.png
-:label: fig-alu-hazard
-:width: 100%
-:alt: "ALU-result hazard waterfall diagram table showing three sequential instructions that rely on the ALU output of dependent combinations of registers. The second and third instructions need the updated value of register s0, which is the destination register of the add operation in instruction 1, before the normal write-back stage of instruction 1 is complete."
-
-Waterfall diagram for ALU problem: WB in `inst1` must happen before EX in `inst2`.
-:::
-
-:::{figure} images/stalling.png
-:label: fig-stalling
-:width: 100%
-:alt: "Waterfall diagram table illustrating stalling. This solution inserts two nop instructions between two dependent instructions to delay the second instruction until data from the first is ready."
-
-Solution 1: Stalling pipeline with `nop`.
-:::
-
-:::{figure} images/forwarding-pipeline-table.png
-:label: fig-forwarding-table
-:width: 100%
-:alt: "Forwarding pipeline table showing hazard resolution by bypassing values instead of stalling. The EX stages of both instructions in the table are highlighted, and the output of the EX stage of instruction 1 is connected to the input of the EX stage of instruction 2 via a vertical arrow."
-
-Waterfall diagram for forwarding with EX hazard.
-::: -->
 
 ### 总结：检测数据冒险并实现转发
 

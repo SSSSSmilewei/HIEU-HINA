@@ -53,7 +53,7 @@ An xv6 process consists of user-space memory (instructions, data, and stack) and
 | int unlink(char *file) | Remove a file. |
 | int sync() | Wait until earlier file system modifications are on disk. |
 
-*Figure 2: Xv6 system calls. If not otherwise stated, these calls return
+*Figure 1.2: Xv6 system calls. If not otherwise stated, these calls return
 0 for no error, and -1 if there's an error.*
 
 A process may create a new process using the `fork` system call. `fork` gives the new process an exact copy of the calling process's memory: `fork` copies the instructions, data, and stack of the calling process into the new process's memory. `fork` returns in both the original and new processes. In the original process, `fork` returns the new process's PID. In the new process, `fork` returns zero. The original and new processes are often called the *parent* and *child*.
@@ -328,7 +328,4 @@ This book examines how xv6 implements its Unix-like interface, but the ideas and
 
 ### 1.6 Exercises
 
-- Write a program that uses UNIX system calls to
-- “ping-pong” a byte between two processes over a pair
-- of pipes, one for each direction. Measure the
-- program's performance, in exchanges per second.
+- Write a program that uses UNIX system calls to “ping-pong” a byte between two processes over a pair of pipes, one for each direction. Measure the program's performance, in exchanges per second.

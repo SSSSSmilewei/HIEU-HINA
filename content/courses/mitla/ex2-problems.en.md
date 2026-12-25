@@ -8,11 +8,11 @@
 
 Suppose $q_1, q_2, q_3$ are orthonormal vectors in $\mathbb{R}^3$. Find all possible values for these 3 by 3 determinants and explain your thinking in 1 sentence each.
 
-(a) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix} = $
+(a) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix} =$
 
-(b) $\det\begin{bmatrix} q_1 + q_2 & q_2 + q_3 & q_3 + q_1 \end{bmatrix} = $
+(b) $\det\begin{bmatrix} q_1 + q_2 & q_2 + q_3 & q_3 + q_1 \end{bmatrix} =$
 
-(c) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix}$ times $\det\begin{bmatrix} q_2 & q_3 & q_1 \end{bmatrix} = $
+(c) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix}$ times $\det\begin{bmatrix} q_2 & q_3 & q_1 \end{bmatrix} =$
 
 <details>
 <summary>Solution</summary>

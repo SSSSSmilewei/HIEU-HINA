@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-diff",
+  "type": "choice",
+  "origin": "review",
+  "title": "Pretrain 和 SFT 差在哪",
+  "prompt": "就训练实现而言，本页认为 SFT 相对 Pretrain 主要改了什么？",
+  "options": [
+   "数据处理：构造指令对话样本，只对回复部分计算损失",
+   "模型结构：换成 Encoder-Decoder",
+   "训练任务：从 CLM 换成 MLM",
+   "训练框架：必须放弃 Trainer"
+  ],
+  "answer": 0,
+  "explain": "两者都是 CLM，其余训练逻辑基本一致。"
+ },
+ {
+  "id": "q-template",
+  "type": "choice",
+  "origin": "review",
+  "title": "推理时的对话模板",
+  "prompt": "使用别人做过 SFT 的模型继续微调时，为什么要查看并适配它的 Chat Template？",
+  "options": [
+   "格式不一致会损害它在 SFT 中学到的指令遵循能力",
+   "对话模板会改变模型的参数量，不适配时权重文件的张量形状对不上",
+   "不适配就无法加载权重文件",
+   "模板只影响日志的显示样式"
+  ],
+  "answer": 0,
+  "explain": "模型学到的是特定格式下的对话，换格式相当于换了一种它没见过的写法。"
+ },
+ {
+  "id": "q-ignoreval",
+  "type": "choice",
+  "origin": "review",
+  "title": "忽略标签的常用值",
+  "prompt": "本页指出，目前主流 LLM 一般把不计算损失的标签设为多少？",
+  "options": [
+   "-100",
+   "0",
+   "-1",
+   "词表大小"
+  ],
+  "answer": 0,
+  "explain": "`-100` 是交叉熵默认忽略的值。如果误用填充符 ID 之类的值，这些位置仍会计入损失。"
+ }
+]

@@ -49,7 +49,7 @@ $$\mathrm{MPA}(Y \mid \mathbf{e}) = \arg\max_{\mathbf{y} \in \mathcal{Y}} P(\mat
 
 ### 因子乘法与边缘化
 
-**因子乘法（factor product）**：$\phi_A$ 与 $\phi_B$ 的乘积的辖域是两者辖域的并，取值为两边按限制逐点相乘：
+**因子乘法（factor product）**：乘积 $\phi_A \times \phi_B$ 的辖域是两者辖域的并，取值为两边按限制逐点相乘：
 
 $$(\phi_A \times \phi_B)(\mathbf{x}) = \phi_A(\mathbf{x}_A)\, \phi_B(\mathbf{x}_B)$$
 

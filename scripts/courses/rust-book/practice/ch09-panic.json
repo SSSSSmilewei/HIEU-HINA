@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-backtrace",
+  "type": "choice",
+  "origin": "review",
+  "title": "查看调用栈",
+  "prompt": "程序 panic 后想看调用栈，应该怎么做？",
+  "options": [
+   "设置环境变量 `RUST_BACKTRACE=1` 再运行",
+   "加 `--release` 重新编译",
+   "运行 `cargo check`"
+  ],
+  "answer": 0,
+  "explain": "错误信息里也会提示这个环境变量。调试构建保留的符号让调用栈更好读。"
+ },
+ {
+  "id": "q-unrecoverable",
+  "type": "choice",
+  "origin": "review",
+  "title": "两类错误",
+  "prompt": "下面哪种情况最适合直接 `panic!`？",
+  "options": [
+   "程序进入了按设计不可能出现的状态",
+   "用户在命令行里输入了一个并不存在的文件名",
+   "网络请求暂时超时"
+  ],
+  "answer": 0,
+  "explain": "可以预料、能恢复的失败用 `Result`；违反程序自身假设才 panic。"
+ }
+]

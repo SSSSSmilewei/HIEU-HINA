@@ -71,7 +71,7 @@ In digital circuits, each wire can take on one of two values via a binary repres
 
 *Low voltage is `0`; high voltage is `1`.*
 
-For digital circuits, we keep signals **simple** (i.e., binary values only) and push complexity later into how we combine signals. **Bundles** of wires represent multi-bit variables (fig-bin-rep-signals).
+For digital circuits, we keep signals **simple** (i.e., binary values only) and push complexity later into how we combine signals. **Bundles** of wires represent multi-bit variables (see the figure below).
 
 ![Eight parallel wires labeled x7 through x0 are shown equivalent to a single thick wire labeled X with a slash, denoting one 8-bit bus as shorthand for eight single-bit wires.](https://notes.cs61c.org/content/sds-intro/images/binary-rep-signals.png)
 
@@ -115,7 +115,7 @@ Consider NAND, which takes two binary inputs and produces a binary output that i
 
 *NAND gate. We will mostly use the representations on the right-hand-side.*
 
-There are five NAND representations shown in fig-equivalence-nand. In this course, we focus on the four rightmost representations.
+There are five NAND representations shown in the figure above. In this course, we focus on the four rightmost representations.
 
 * (leftmost): Transistor circuit diagram of a NAND gate with inputs `a` and `b` and output `c`
 * (immediately left of arrow): Block diagram of NAND, again with inputs `a` and `b` and output `c`
@@ -203,73 +203,13 @@ Relevant slides:
 
 > 🎥 Official Lecture Video (YouTube): "Animation that steps through the background and details of switches and transistors, as shown in the videos in this section. Access [original Google Slides](https://docs.google.com/presentation/d/1qe4xrtkAFFO6dUE7RPB5main2ESWy51Q-_-6_RjboqQ/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vRnOm001_KVT3IhaHdSJ_6GxXhB5wQAtLrV0c60tdlgD35vtewNsprWXJ9sX-TurxiyCmlE-QHuF7Aj/pubembed?start=false&loop=false>
 
-<!--
-:::{figure} images/n-channel-mos.png
-:label: fig-n-mos
-:width: 100%
-:alt: "n-channel MOSFET schematic with terminals labeled drain, gate, and source and the channel type indicated for NMOS."
-
-Diagram of drain, gate, source for n-channel CMOS.
-:::
-
-:::{figure} images/p-channel-mos.png
-:label: fig-p-mos
-:width: 100%
-:alt: "p-channel MOSFET schematic with terminals labeled drain, gate, and source and the channel type indicated for PMOS."
-
-Diagram of drain, gate, source for p-channel CMOS.
-:::
-
-:::{figure} images/mos-network.png
-:label: fig-mos-network
-:width: 100%
-:alt: "Flowchart-style diagram relating MOS transistor networks to logic gates and higher-level digital building blocks."
-
-Flow chart of MOS Network and gates.
-:::
-
-:::{figure} images/switch-open.png
-:label: fig-switch-open
-:width: 100%
-:alt: "Simple circuit with a voltage source, load, and an open switch so the path is broken and current does not flow."
-
-Diagram of circuit with open switch.
-:::
-
-:::{figure} images/switch-closed.png
-:label: fig-switch-closed
-:width: 100%
-:alt: "Same style of circuit with the switch closed so the conducting path completes and current can flow."
-
-Diagram of circuit with closed switch.
-:::
-
-:::{figure} images/switch-series.png
-:label: fig-switch-series
-:width: 100%
-:alt: "Two switches wired in series between source and output so the output is energized only when both switches are on."
-
-Diagram of circuit with two switches in series.
-:::
-
-:::{figure} images/switch-parallel.png
-:label: fig-switch-parallel
-:width: 100%
-:alt: "Two switches wired in parallel so the output is energized when either switch provides a conducting path."
-
-Diagram of circuit with two switches in parallel.
-:::
--->
-
 ## Summary
 
 ### And in Conclusion$\dots$
-
-<!-- ## Textbook Readings -->
 
 ### Additional References
 
 These notes would not be possible without Professor John Wawrzynek's CS 61C handouts:
 
-* [SDS Handout](../resources/sds.pdf)
-* [Boolean Handout](../resources/boolean.pdf)
+* SDS Handout
+* Boolean Handout

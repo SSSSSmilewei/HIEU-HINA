@@ -16,7 +16,7 @@
 
 ### Memory Is Like a Byte-Addressable Array
 
-For now, imagine all your memory as one really big, infinitely large array starting at zero, as shown in fig-c-mem-byte-array.
+For now, imagine all your memory as one really big, infinitely large array starting at zero, as shown in the figure below.
 
 ![Memory is drawn as a long byte-addressed array with addresses increasing left to right. The diagram shows variable x occupying four bytes with value 0x12345678 starting at address 0x100, a character array c holding b, y, e, and the null terminator starting at address 0x104, and pointer p storing address 0x00000100 starting at memory address 0x108.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/c-mem-byte-array.png)
 
@@ -26,7 +26,7 @@ Think of this array as a very, very, very long street with lots of houses. Each 
 
 In this analogy, each cell of the array is **one byte wide**. Each byte, then, has an **address** associated with it, and the byte itself is has a **value**. For example, the byte at address `0x00000104` (i.e., "@" `0x104`) is the 8-bit pattern for the ASCII character `'b'`, or `0b01100010`.
 
-Variable names can often refer to memory locations–specifically, blocks of memory. In fig-c-mem-byte-array, the variable `x` is (say) an unsigned 32-bit integer. The variable `x` has value `0x12345678`. Its **address**, by convention, is the address of the _first_ byte of the memory block, also known as the **lowest** address of the block. In the diagram, the address of `x` is `0x00000100`.[^endianness]
+Variable names can often refer to memory locations–specifically, blocks of memory. In the figure above, the variable `x` is (say) an unsigned 32-bit integer. The variable `x` has value `0x12345678`. Its **address**, by convention, is the address of the _first_ byte of the memory block, also known as the **lowest** address of the block. In the diagram, the address of `x` is `0x00000100`.[^endianness]
 
 [^endianness]: Which byte of `x` is stored at the lowest address? Depends on your architecture. Read about endianness in [another section](#sec-endianness).
 
@@ -40,19 +40,19 @@ You may have heard through the grapevine about pointers. You may be scared of po
 
 In other words, it “points” to a memory location. This "pointing" analogy is somewhat confusing at first glance, so let's demystify.
 
-In fig-c-mem-byte-array-ptr, the pointer `p` "points to" `x`. But everything in C is bits under the hood, what this _actually_ means is that p is a variable that stores the address of `x`, or `0x00000100`. While `x` is (for example) an unsigned integer that occupies 32 bits, the value of `p` is the address of the **lowest** byte of `x`.
+In the figure below, the pointer `p` "points to" `x`. But everything in C is bits under the hood, what this _actually_ means is that p is a variable that stores the address of `x`, or `0x00000100`. While `x` is (for example) an unsigned integer that occupies 32 bits, the value of `p` is the address of the **lowest** byte of `x`.
 
 ![The same byte-addressed memory layout is shown with a blue arrow from pointer p to variable x. This visual indicates that p stores x's starting address, 0x00000100.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/c-mem-byte-array-ptr.png)
 
 *The pointer `p` "points" to the location of `x` in memory. See the blue arrow.*
 
-Because pointers themselves are also variables, they can also have addresses. In fig-c-mem-byte-array-ptr, `p` is stored at address `0x00000108`.
+Because pointers themselves are also variables, they can also have addresses. In the figure above, `p` is stored at address `0x00000108`.
 
 Another phrasing you will hear is that you can "**follow**" pointers, meaning, we access the value that a pointer points to (a process we will formally call **dereferencing**). In this case, if we "follow" pointer `p`, we should get the value of `x`, which is `0x12345678`.
 
 To do so, C requires that all pointers are **typed**. If we knew that `p` was a pointer to a 32-bit unsigned integer, then we know that following the pointer `p` should get the 4 bytes **starting at** `0x00000100`, not just the byte at `0x00000100` itself. We discuss this syntax in the next chapter.
 
-> **Note:** Summarizing fig-c-mem-byte-array-ptr
+> **Note:** Summarizing the figure above
 >
 > * `x` is a 4-byte-wide variable. We assume that `x` is an  32-bit unsigned integer. The variable `x` is located at address `0x100`, and its value is `0x12345678`.
 > * `p` is a variable, also 4-bytes wide. Because the diagram shows that `p` points to `x`, we can conclude that `p` is a pointer to an unsigned 32-bit integer. The pointer `p` is located at address `0x00000108`, and its value is `0x00000100` because it points to `x`.
@@ -96,7 +96,7 @@ To declare a pointer, use the syntax:
 int *p;
 ```
 
-This line tells the compiler that the variable `p` is the address of an `int`. Like with all C variables, uninitialized variables contain garbage, as represented with question marks in fig-ptr-syntax-line1.
+This line tells the compiler that the variable `p` is the address of an `int`. Like with all C variables, uninitialized variables contain garbage, as represented with question marks in the figure below.
 
 ![Initial state after declaration: pointer variable p exists at address 0x100 but holds an uninitialized unknown value, while integer x at 0x104 is set to 3.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line1.png)
 
@@ -112,7 +112,7 @@ p = &x;
 
 The ampersand (`&`) is the **address operator**. Colloquially, we can describe Line 3 as "set `p` to point to `x`" or "set `p` equal to the address of `x`."
 
-In fig-ptr-syntax-line4, two visual cues show this assignment. First, there is a blue arrow going from the box for the variable `p` and pointing at the box for the variable `x`. Second, because diagram arrows don't particularly translate well into bits, the value of `p` has been updated to the address of `x`, or `0x104`.
+In the figure below, two visual cues show this assignment. First, there is a blue arrow going from the box for the variable `p` and pointing at the box for the variable `x`. Second, because diagram arrows don't particularly translate well into bits, the value of `p` has been updated to the address of `x`, or `0x104`.
 
 ![After assignment p = &x, pointer p stores address 0x104 and points to x.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line3.png)
 
@@ -128,7 +128,7 @@ printf("p points to %d\n", *p);
 
 We haven't discussed format strings in much detail. Briefly, `%d` marks an integer placeholder in the format string. `printf` then interprets the first parameter as an integer to put into the placeholder, then prints the updated string to stdout.
 
-The star (`*`) is ([also](#deref-two-ways)) the **dereference operator**. Colloquially, dereferencing means that we follow the pointer and get the value it points to. As shown in fig-ptr-syntax-line4, dereferencing `p` gets the integer value at `0x104`, which is the integer `3`.
+The star (`*`) is ([also](#deref-two-ways)) the **dereference operator**. Colloquially, dereferencing means that we follow the pointer and get the value it points to. As shown in the figure below, dereferencing `p` gets the integer value at `0x104`, which is the integer `3`.
 
 ![A black arrow between pointer p and x shows that dereferencing p follows address 0x104 to the integer x and reads value 3.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line4.png)
 
@@ -148,7 +148,7 @@ The final line:
 *p = 5;
 ```
 
-This syntax also uses the star `*` to dereference. Here, because it is on the left-hand-side of an assignment statement (`=`), C interprets Line 5 as **setting** the value that `p` points to. As shown in fig-ptr-syntax-line5, this updates the value at `0x104` to the integer `5`.
+This syntax also uses the star `*` to dereference. Here, because it is on the left-hand-side of an assignment statement (`=`), C interprets Line 5 as **setting** the value that `p` points to. As shown in the figure below, this updates the value at `0x104` to the integer `5`.
 
 ![A new value for x demonstrates assignment through a pointer update: *p = 5 overwrites x from 3 to 5 while p still stores 0x104.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line5.png)
 
@@ -234,7 +234,7 @@ While pointers can often allow cleaner, more compact code, they are often the si
 
 Here's one example. Like all local variables in C, declaring a local pointer variable **does not initialize it**. It just allocates space to hold the pointer!
 
-The example in fig-garbage-addresses shows code that will compile (albeit with a few warnings). In this case, `ptr` is allocated to space that should be interpreted as an `int *`, or as an address that has an `int`. Whatever bytes are there at the time of declaration are then interpreted as the address to store the value `5` in. Your program then exhibits undefined behavior. Wacko!
+The example in the figure below shows code that will compile (albeit with a few warnings). In this case, `ptr` is allocated to space that should be interpreted as an `int *`, or as an address that has an `int`. Whatever bytes are there at the time of declaration are then interpreted as the address to store the value `5` in. Your program then exhibits undefined behavior. Wacko!
 
 ![Code sketch with uninitialized int pointer ptr and statement *ptr = 5, alongside a box of unknown bits for ptr and an arrow to an unknown location. The figure illustrates undefined behavior from writing through a garbage address.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/garbage-addresses.png)
 
@@ -343,7 +343,7 @@ k = ptr1->x;  // equivalent
 
 > **Tip:** Quick Check
 >
-> Suppose that we start with the variable state shown in fig-struct-pointers-q. What is the state after executing the below (compilable) code?
+> Suppose that we start with the variable state shown in the figure below. What is the state after executing the below (compilable) code?
 >
 
 ```c
@@ -361,7 +361,7 @@ ptr1 = ptr2;
 
 > **Note:** Show Answer
 >
-> The state is updated to fig-struct-pointers-choiceb. Colloquially, pointers `ptr1` and `ptr2` now point to the same struct in memory @ address `0x100`.
+> The state is updated to the figure below. Colloquially, pointers `ptr1` and `ptr2` now point to the same struct in memory @ address `0x100`.
 >
 
 ![State after ptr1 = ptr2: both ptr1 and ptr2 store 0x100 and point to the same struct with fields x = 3 and y = 4.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/struct-pointers-choiceb.png)
@@ -376,7 +376,7 @@ ptr1 = ptr2;
 
 How might a function change the value of a **pointer**? Let's see a (natural but) faulty approach before a solution.
 
-**A strawman[^strawman] approach**: Consider code-pointer-handles-fail. Suppose that when compiled, the memory layout _before Line 10_ is in fig-ptr-indexing.
+**A strawman[^strawman] approach**: Consider the code below. Suppose that when compiled, the memory layout _before Line 10_ is in the figure below.
 
 [^strawman]: Wikipedia: [Straw Man](https://en.wikipedia.org/wiki/Straw_man)
 
@@ -398,14 +398,14 @@ int main() {
 
 ![Memory layout before calling increment_ptr in the failing single-pointer version: arr holds 50, 60, and 70, and pointer q, located at memory address 0x120, stores 0x100 pointing to arr[0].](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-indexing.png)
 
-*Memory layout before executing Line 10 in code-pointer-handles-fail. We discuss arrays [later in this chapter](#sec-array).*
+*Memory layout before executing Line 10 in the code below. We discuss arrays [later in this chapter](#sec-array).*
 
 Print output: `*q is 50`
 
-> **Note:** Faulty: code-pointer-handles-fail does not update `q`
+> **Note:** Faulty: the code below does not update `q`
 > Remember–C is **pass-by-value**. When we call `increment_ptr(q)`, the value of `q` gets passed in. As shown in the below diagram, this means that the parameter `p` gets a copy of q's value (the **address** `0x100`), then `p` gets updated to `0x104`. When the function returns, however, `q` remains unchanged.
 
-**A better approach**. The code in code-pointer-handles-success fixes this issue by passing in a _pointer to a pointer_, also known as a **double pointer** or a **handle**. Running the below code will print: `*q is 60`.
+**A better approach**. The code in the code below fixes this issue by passing in a _pointer to a pointer_, also known as a **double pointer** or a **handle**. Running the below code will print: `*q is 60`.
 
 ```c
 #include <stdio.h>
@@ -425,20 +425,20 @@ int main() {
 
 ![Two-panel handle example: during the call, double pointer h stores address 0x120 of pointer q, which points to arr[0] (value 50). After an update to pointer q from 0x100 to 0x104, q now points to arr[1] (value 60).](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pointer-handles-success.png)
 
-*code-pointer-handles-success: Memory layout (top) during `increment_ptr` call and (bottom) after returning to `main`.*
+*The code above: Memory layout (top) during `increment_ptr` call and (bottom) after returning to `main`.*
 
 > **Note:** Show Explanation
 >
-> Success: code-pointer-handles-success updates `q` with a double pointer
+> Success: the code above updates `q` with a double pointer
 >
-> * Line 10, function call (fig-pointer-handles-success, top): `&q` passes in the **address** of `q`, `0x120`, as the argument to `increment_ptr`.
+> * Line 10, function call (the figure above, top): `&q` passes in the **address** of `q`, `0x120`, as the argument to `increment_ptr`.
 > * Line 3: The parameter `h` is assigned to `0x120`. `h` is a **double pointer**, meaning that following it twice should get us to a 32-bit unsigned integer:
 >   * `h` is the value `0x120`.
 >   * ("follow once") `*h` accesses the value at address `0x120`, which is itself an address, `0x100`.
 >   * ("follow twice") `**h` is `*(*h)`, which access the value at address `0x100`, which is the 32-bit unsigned integer `50`.
 > * Line 4, right-hand-side: `*h + 1` increments `0x100`, which is _typed_: it has an address of a 32-bit unsigned integer. Incrementing `0x100` therefore gives the next address of such a value, which is `0x104`.
 > * Line 4, left-hand-side: Assign the value `0x104` to whatever `h` points to, which is the value at `0x120`. In other words, the value at memory address `0x120` gets updated to `0x104`.
-> * Line 10, return (fig-pointer-handles-success, bottom): The update in memory persists!
+> * Line 10, return (the figure above, bottom): The update in memory persists!
 
 ## Arrays
 
@@ -501,7 +501,7 @@ The expression `arr[i]` is **equivalent** to the expression `*(arr+i)`. The latt
 
 #### Example
 
-Suppose that when compiled, code-array-indexing below produces the memory layout in fig-array-indexing. `q` is a pointer to a 32-bit unsigned integer, while `arr` is an array, i.e., a 24-byte contiguous block of 32-bit unsigned integers.
+Suppose that when compiled, the code below produces the memory layout in the figure below. `q` is a pointer to a 32-bit unsigned integer, while `arr` is an array, i.e., a 24-byte contiguous block of 32-bit unsigned integers.
 
 ```c
 #include <stdio.h>
@@ -519,7 +519,7 @@ int main () {
 
 ![Memory layout for pointer q and array arr, where arr contains 50, 60, and 70 in consecutive words at 0x100, 0x104, and 0x108. Pointer q stores 0x100, so q[0] and *q read 50, q[1] and *(q+1) read 60, and q[-1] refers to the preceding unknown word.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-indexing.png)
 
-*Memory layout for code-array-indexing.*
+*Memory layout for the code above.*
 
 Because square-indexing is syntactic sugar for pointer arithmetic and dereference:
 
@@ -538,7 +538,7 @@ Also from K&R:
 > The name of an array is a synonym for the location of the
 initial element.
 
-Pointers and arrays therefore differ in how they behave with the address operator, `&`. Consider code-array-addressing:[^fstring]
+Pointers and arrays therefore differ in how they behave with the address operator, `&`. Consider the code below:[^fstring]
 
 [^fstring]: `%d`: signed decimal, `%x`: hex. [Wikipedia](https://en.wikipedia.org/wiki/Printf)
 
@@ -560,7 +560,7 @@ printf("*a:%d, a:%x, &a:%x\n", *a, a, &a);
 
 ```
 
-With the memory layout in fig-array-addressing, the output is:
+With the memory layout in the figure below, the output is:
 
 ```
 *p:1, p:108, &p:100
@@ -570,7 +570,7 @@ With the memory layout in fig-array-addressing, the output is:
 
 ![Memory layout for pointers p and q, scalar x, and array a, showing addresses used in the printf examples. It illustrates that p and q are pointer variables with their own addresses, while a names a contiguous block whose first element is set to 3 at 0x10c and whose second element is set to 2 at 0x110.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-addressing.png)
 
-*Memory layout for code-array-addressing.*
+*Memory layout for the code above.*
 
 The address of the array `a` is the address of the array itself, i.e., the address of the large contiguous memory block of `int`s!
 
@@ -600,7 +600,7 @@ The address of the array `a` is the address of the array itself, i.e., the addre
 
 ### Array names "decay" with functions
 
-When used with functions, arrays **decay** to pointers in two ways. We use code-decay below as an example.
+When used with functions, arrays **decay** to pointers in two ways. We use the code below as an example.
 
 ```c
 int bar(int arr[], size_t nelems){
@@ -614,18 +614,18 @@ int main(void) {
 }
 ```
 
-**1. When used as formal parameters for function definitions.** On Line 2 of code-decay, the definition `int arr[]` is syntactic sugar for the definition `int *arr`. We recommend using the latter where possible to avoid confusion.
+**1. When used as formal parameters for function definitions.** On Line 2 of the code above, the definition `int arr[]` is syntactic sugar for the definition `int *arr`. We recommend using the latter where possible to avoid confusion.
 
-**2. When passed in as arguments to function calls**. On Line 7 of code-decay, the argument `a` is an array but decays to a pointer when the function is called. This decay effectively passes in the address of `a` as the first argument of `bar`.
+**2. When passed in as arguments to function calls**. On Line 7 of the code above, the argument `a` is an array but decays to a pointer when the function is called. This decay effectively passes in the address of `a` as the first argument of `bar`.
 
 > **Note:** Always pass in array lengths
 >
 > Called functions will never know the bounds of arrays passed in as arguments. In fact, they won't even know that their pointer parameters are decayed arrays.
-> A pointer itself is not enough to deduce the length of the array, so if you need to keep track of the length of an array, you must use another variable or parameter (see Line 1 of code-decay).
+> A pointer itself is not enough to deduce the length of the array, so if you need to keep track of the length of an array, you must use another variable or parameter (see Line 1 of the code above).
 
 ### `sizeof` with arrays
 
-We've discussed `sizeof` many times. For arrays, the compile-time operator will evaluate to the size of the array, in bytes.[^address-of-sizeof] This observation informs the behavior of code-array-sizeof:
+We've discussed `sizeof` many times. For arrays, the compile-time operator will evaluate to the size of the array, in bytes.[^address-of-sizeof] This observation informs the behavior of the code below:
 
 ```c
 void mystery(short arr[], int len) {
@@ -642,7 +642,7 @@ int main() {
 ```
 
 > **Tip:** "Quick" check
-> Assume a 64-bit architecture where `short`s are 16 bits. When code-array-sizeof is run, what gets printed? 
+> Assume a 64-bit architecture where `short`s are 16 bits. When the code above is run, what gets printed? 
 
 > **Note:** Show Answer
 >
@@ -714,7 +714,7 @@ for(i = 0; i <= N; ++i) {
 
 > **Warning:** Reminder 4
 >
-> Always pass in array lengths. See sec-array-decay.
+> Always pass in array lengths. See [array decay](#sec-array-decay).
 
 ## C Strings
 
@@ -801,7 +801,7 @@ int strlen(char s[]) {
 >     * Increment the value of `s` by one. Before doing that, dereference `s` to get the current character.[^post-increment] The value of the expression is the current character.
 >     * Evaluate to `true` if the current character is not the null character (`'\0'` has binary value `0`).
 >
-> [^post-increment]: `*(s++)` uses **post-**increment: first dereference `s` to read the current character, then increment `s` by one. C also supports the **pre-**increment (and -decrement) operator `(++s)` (and `(--s)`), which evaluates to the value after the operation completes. The differences are out of scope for this course.
+> [^post-increment]: `*(s++)` uses **post**-increment: first dereference `s` to read the current character, then increment `s` by one. C also supports the **pre**-increment (and -decrement) operator `(++s)` (and `(--s)`), which evaluates to the value after the operation completes. The differences are out of scope for this course.
 
 ### String literals
 
@@ -860,12 +860,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **False.** The correct way is `char array[]`.
-
-
-
-<!--See: [Lecture 4 Slide 20](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32c0b5df322_0_692#slide=id.g32c0b5df322_0_692)-->
 
 </details>
 
@@ -876,12 +871,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **True.** If you want to pass a reference to anything, you should use a pointer.
-
-
-
-<!--See: [Lecture 4 Slide 5](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32af6a99fd0_0_10#slide=id.g32af6a99fd0_0_10)-->
 
 </details>
 
@@ -892,12 +882,7 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 As we like to say, "everything is just bits." A pointer is just a sequence of bits, interpreted as a memory address. An array acts like a pointer to the first element in the allocated memory for that array. However, an array name is not a variable; that is, `&arr` is `arr`, whereas `&ptr` is not `ptr` unless some magic happens (what does that mean?).
-
-
-
-<!--See: [Lecture 4 Slide 5](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32af6a99fd0_0_10#slide=id.g32af6a99fd0_0_10)-->
 
 </details>
 
@@ -908,11 +893,6 @@ As we like to say, "everything is just bits." A pointer is just a sequence of bi
 <details>
 <summary>Official Solution</summary>
 
-
 It will treat that variable's underlying bits as if they were a pointer and attempt to access the data there. C will allow you to do almost anything you want, though if you attempt to access an "illegal" memory address, it will segfault for reasons we will learn later in the course. It's why C is not considered "memory safe": you can shoot yourself in the foot if you're not careful. If you free a variable that either has been freed before or was not malloced/calloced/realloced, bad things happen. The behavior is undefined and terminates execution, resulting in an "invalid free" error.
-
-
-
-<!--See: [Lecture 4 Slide 18](https://docs.google.com/presentation/d/1qSZZ1_rcPgtix08uJtxgkueccjWzwiCRrr4fhsGueJw/edit?slide=id.g32a3dfb97c2_1_32#slide=id.g32a3dfb97c2_1_32)-->
 
 </details>

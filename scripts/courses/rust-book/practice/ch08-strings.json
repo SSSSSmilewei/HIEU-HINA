@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-index",
+  "type": "choice",
+  "origin": "review",
+  "title": "按下标取字符",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let s = String::from(\"hello\");\n    println!(\"{}\", s[0]);\n}\n```",
+  "options": [
+   "不能：`String` 不支持用整数下标",
+   "能，输出 h",
+   "能，输出第一个字节的数值 104"
+  ],
+  "answer": 0,
+  "explain": "`String` 按 UTF-8 存储，一个字符可能占多个字节，所以不提供下标访问。用 `chars()` 或 `bytes()`。"
+ },
+ {
+  "id": "q-len",
+  "type": "text",
+  "origin": "review",
+  "title": "长度",
+  "prompt": "下面的程序输出什么？（两个数字用空格隔开）\n\n```rust\nfn main() {\n    let t = String::from(\"中文\");\n    println!(\"{} {}\", t.len(), t.chars().count());\n}\n```",
+  "answer": [
+   "6 2"
+  ],
+  "explain": "`len` 是字节数，这两个汉字在 UTF-8 里各占 3 字节；`chars().count()` 是字符（标量值）个数。"
+ },
+ {
+  "id": "q-plus",
+  "type": "choice",
+  "origin": "review",
+  "title": "加号拼接",
+  "prompt": "`let s3 = s1 + &s2;`（两者都是 `String`）之后，哪个变量不能再用？",
+  "options": [
+   "`s1`",
+   "`s2`",
+   "两个都还能用"
+  ],
+  "answer": 0,
+  "explain": "`+` 拿走左边的所有权，右边只是借用。想都保留可以用 `format!`。"
+ }
+]

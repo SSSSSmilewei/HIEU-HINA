@@ -1,0 +1,74 @@
+[
+ {
+  "id": "t-ddqn",
+  "type": "text",
+  "origin": "review",
+  "title": "双深度 Q 网络的目标",
+  "prompt": "某条经验奖励 `r=1`。下一状态三个动作上，会更新的 Q 网络给出 `[5, 9, 7]`，目标网络给出 `[6, 4, 8]`，不计折扣。DDQN 的目标值是多少？",
+  "answer": [
+   "5",
+   "5.0"
+  ],
+  "explain": "由会更新的网络选动作（第二个，值 9），再用目标网络取该动作的值 4，目标是 1+4=5。普通深度 Q 网络则是 1+8=9。"
+ },
+ {
+  "id": "t-dueling",
+  "type": "text",
+  "origin": "review",
+  "title": "零均值化后的 Q",
+  "prompt": "竞争深度 Q 网络输出 `V(s)=2`，优势向量原始值 `[4, 1, 1]`。先做零均值化再相加，第一个动作的 Q 值是多少？",
+  "answer": [
+   "4",
+   "4.0"
+  ],
+  "explain": "均值是 2，零均值化为 `[2, −1, −1]`，再加 `V=2`，第一个动作为 4。"
+ },
+ {
+  "id": "q-overestimate",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么会高估",
+  "prompt": "深度 Q 网络的目标值容易偏高，原因是什么？",
+  "options": [
+   "对带误差的估计取最大值，容易挑中被高估的动作",
+   "目标网络的参数更新得太频繁，使同一份奖励被反复累加",
+   "经验回放只保留奖励为正的经验",
+   "ε-贪心的随机动作总能带来更高奖励"
+  ],
+  "answer": 0,
+  "explain": "各动作的估计都有噪声，`max` 倾向于选中误差为正的那个。把选动作和取值分给两个网络可以缓解。"
+ },
+ {
+  "id": "c-ddqn",
+  "type": "code",
+  "origin": "review",
+  "title": "比较两种目标",
+  "prompt": "第一行是 `r`、`γ`、`done`（0 或 1）。第二行是在线网络对下一状态各动作的估计，第三行是目标网络的估计。输出普通 DQN 目标和 Double DQN 目标，保留 2 位小数，空格分隔。`done=1` 时两者都等于 `r`。在线网络有并列最大时取下标最小者。\n\n样例输入：\n```\n1 1 0\n5 9 7\n6 4 8\n```\n样例输出：\n```\n9.00 5.00\n```",
+  "lang": "python",
+  "starter": "r, gamma, done = input().split()\nr, gamma, done = float(r), float(gamma), int(done)\nonline = list(map(float, input().split()))\ntarget = list(map(float, input().split()))\n\n# TODO\ndqn = r\nddqn = r\n\nprint(f'{dqn:.2f} {ddqn:.2f}')\n",
+  "tests": [
+   {
+    "name": "两者不同",
+    "stdin": "1 1 0\n5 9 7\n6 4 8\n",
+    "stdout": "9.00 5.00\n"
+   },
+   {
+    "name": "带折扣",
+    "stdin": "0 0.9 0\n1 2\n10 5\n",
+    "stdout": "9.00 4.50\n"
+   },
+   {
+    "name": "终止",
+    "stdin": "-1 0.9 1\n3 4\n5 6\n",
+    "stdout": "-1.00 -1.00\n"
+   },
+   {
+    "name": "并列",
+    "stdin": "2 0.5 0\n7 7 1\n2 8 100\n",
+    "stdout": "52.00 3.00\n"
+   }
+  ],
+  "hint": "DDQN 用 `online` 选下标，用 `target` 取值。",
+  "explain": "两种目标都用目标网络取值，区别只在由谁来选动作。"
+ }
+]

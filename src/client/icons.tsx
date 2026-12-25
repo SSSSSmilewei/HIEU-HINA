@@ -108,7 +108,7 @@ export function Icon({ name, size = 20, stroke = 1.8, className, style }: { name
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
-      style={style}
+      style={{ flexShrink: 0, ...style }}
     >
       {PATHS[name]}
     </svg>

@@ -6,21 +6,10 @@ The purpose of a file system is to organize and store data. File systems typical
 
 The xv6 file system provides Unix-like files, directories, and pathnames (see Chapter 1), and stores its data on a disk for persistence. The file system addresses several challenges:
 
-- The file system needs on-disk data structures to represent the tree
-- of named directories and files, to record the identities of the
-- blocks that hold each file's content, and to record which areas
-- of the disk are free.
-- Different processes may operate on the file system at the same time,
-- so the file-system code must coordinate to maintain invariants.
-- Accessing a disk is orders of magnitude slower than accessing
-- memory, so the file system must maintain an in-memory cache of
-- popular blocks.
-- The file system must support
-- *crash recovery*.
-- That is, if a crash (e.g., power failure) occurs, the file system must
-- still work correctly after a restart. The risk is that a crash might
-- interrupt a sequence of updates and leave inconsistent on-disk data
-- structures (e.g., a block that is both used in a file and marked free).
+- The file system needs on-disk data structures to represent the tree of named directories and files, to record the identities of the blocks that hold each file's content, and to record which areas of the disk are free.
+- Different processes may operate on the file system at the same time, so the file-system code must coordinate to maintain invariants.
+- Accessing a disk is orders of magnitude slower than accessing memory, so the file system must maintain an in-memory cache of popular blocks.
+- The file system must support *crash recovery*. That is, if a crash (e.g., power failure) occurs, the file system must still work correctly after a restart. The risk is that a crash might interrupt a sequence of updates and leave inconsistent on-disk data structures (e.g., a block that is both used in a file and marked free).
 
 The rest of this chapter explains how xv6 addresses the first three challenges, while Chapter 11 focuses on crash recovery.
 
@@ -206,75 +195,14 @@ Modern Unix systems allow many kinds of resources to be accessed with the same s
 
 ### 10.13 Exercises
 
-- Why panic in
-- `balloc` ?
-- Can xv6 recover?
-- Why panic in
-- `ialloc` ?
-- Can xv6 recover?
-- Why doesn't
-- `filealloc`
-- panic when it runs out of files?
-- Why is this more common and therefore worth handling?
-- Suppose the file corresponding to
-- `ip`
-- gets unlinked by another process
-- between
-- `sys_link` 's
-- calls to
-- `iunlock(ip)`
-- and
-- `dirlink`.
-- Will the link be created correctly?
-- Why or why not?
-- `create`
-- makes four function calls (one to
-- `ialloc`
-- and three to
-- `dirlink`)
-- that it requires to succeed.
-- If any doesn't,
-- `create`
-- calls
-- `panic`.
-- Why is this acceptable?
-- Why can't any of those four calls fail?
-- `sys_chdir`
-- calls
-- `iunlock(ip)`
-- before
-- `iput(cp->cwd)`,
-- which might try to lock
-- `cp->cwd`,
-- yet postponing
-- `iunlock(ip)`
-- until after the
-- `iput`
-- would not cause deadlocks.
-- Why not?
-- Implement the
-- `lseek`
-- system call. Supporting
-- `lseek`
-- will also require that you modify
-- `filewrite`
-- to fill holes in the file with zero if
-- `lseek`
-- sets
-- `off`
-- beyond
-- `f->ip->size.`
-- Add
-- `O_TRUNC`
-- and
-- `O_APPEND`
-- to
-- `open`,
-- so that
-- `>`
-- and
-- `>>`
-- operators work in the shell.
+- Why panic in `balloc` ? Can xv6 recover?
+- Why panic in `ialloc` ? Can xv6 recover?
+- Why doesn't `filealloc` panic when it runs out of files? Why is this more common and therefore worth handling?
+- Suppose the file corresponding to `ip` gets unlinked by another process between `sys_link`'s calls to `iunlock(ip)` and `dirlink`. Will the link be created correctly? Why or why not?
+- `create` makes four function calls (one to `ialloc` and three to `dirlink`) that it requires to succeed. If any doesn't, `create` calls `panic`. Why is this acceptable? Why can't any of those four calls fail?
+- `sys_chdir` calls `iunlock(ip)` before `iput(cp->cwd)`, which might try to lock `cp->cwd`, yet postponing `iunlock(ip)` until after the `iput` would not cause deadlocks. Why not?
+- Implement the `lseek` system call. Supporting `lseek` will also require that you modify `filewrite` to fill holes in the file with zero if `lseek` sets `off` beyond `f->ip->size.`
+- Add `O_TRUNC` and `O_APPEND` to `open`, so that `>` and `>>` operators work in the shell.
 - Modify the file system to support symbolic links.
 - Modify the file system to support named pipes.
 - Modify the file and VM system to support memory-mapped files.

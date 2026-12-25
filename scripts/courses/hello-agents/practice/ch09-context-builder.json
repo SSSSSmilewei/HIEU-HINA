@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q-gssc",
+  "type": "text",
+  "origin": "review",
+  "title": "四个阶段",
+  "prompt": "GSSC 流水线依次是 Gather、Select、Structure 和哪个英文单词？",
+  "answer": [
+   "compress",
+   "Compress"
+  ],
+  "explain": "汇集、选择、结构化、压缩。压缩是超出预算时的兜底手段。"
+ },
+ {
+  "id": "q-score",
+  "type": "choice",
+  "origin": "review",
+  "title": "怎样挑信息",
+  "prompt": "Select 阶段在 token 预算内怎样挑选信息？",
+  "options": [
+   "按相关性和新近性打分，从高到低装入直到预算用完",
+   "不看内容是否相关，单纯按文本长度从长到短依次装入上下文",
+   "按进入系统的先后顺序全部装入",
+   "随机抽取，保证每个来源比例相同"
+  ],
+  "answer": 0,
+  "explain": "贪心填充；相关性过低的会先被过滤掉，系统指令优先保留。"
+ },
+ {
+  "id": "c-window",
+  "type": "code",
+  "origin": "review",
+  "title": "滑动窗口截断历史",
+  "prompt": "第一行是 token 预算。第二行起每行一条消息：`角色 token数`，第一条一定是 `system`。规则：`system` 一定保留；其余从**最新**往回装，装不下就停止（不再看更早的）。按原顺序输出保留消息的行号（`system` 记为 1），空格分隔。预算一定不小于 system。\n\n样例：预算 `100`，消息 `system 20`、`user 50`、`assistant 40`、`user 30`，输出 `1 3 4`。",
+  "lang": "python",
+  "starter": "import sys\n\nlines = sys.stdin.read().split(\"\\n\")\nbudget = int(lines[0])\nmsgs = [l.split() for l in lines[1:] if l]\nprint(\" \".join(str(i + 1) for i in range(len(msgs))))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "100\nsystem 20\nuser 50\nassistant 40\nuser 30\n",
+    "stdout": "1 3 4\n"
+   },
+   {
+    "name": "全部放下",
+    "stdin": "200\nsystem 20\nuser 50\nassistant 40\n",
+    "stdout": "1 2 3\n"
+   },
+   {
+    "name": "遇大消息即停",
+    "stdin": "100\nsystem 10\nuser 5\nassistant 90\nuser 30\n",
+    "stdout": "1 4\n"
+   },
+   {
+    "name": "只剩 system",
+    "stdin": "30\nsystem 30\nuser 1\n",
+    "stdout": "1\n"
+   }
+  ],
+  "hint": "从后往前遍历，超出剩余预算就 `break`。",
+  "explain": "遇到放不下的就停，保证保留的历史是连续的，不会缺中间一段。"
+ }
+]

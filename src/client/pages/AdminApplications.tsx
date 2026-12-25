@@ -211,7 +211,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
     void navigator.clipboard
       ?.writeText(text)
       .then(() => toast(`${label}复制好了`))
-      .catch(() => toast("没能复制，长按手动选一下", "error"));
+      .catch(() => toast("复制失败，请手动选中后复制", "error"));
 
   return (
     <div className="card stack app-detail-card" style={{ gap: 18 }}>
@@ -245,7 +245,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
             <div>
               <dt className="sub">手机号</dt>
               <dd>
-                <button type="button" className="copy-chip mono" onClick={() => copy(data.phone, "手机号")} title="点一下复制">
+                <button type="button" className="copy-chip mono" onClick={() => copy(data.phone, "手机号")} title="点击复制">
                   {data.phone}
                   <span className="xsmall sub">复制</span>
                 </button>
@@ -254,7 +254,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
             <div>
               <dt className="sub">QQ</dt>
               <dd>
-                <button type="button" className="copy-chip mono" onClick={() => copy(data.qq, "QQ 号")} title="点一下复制">
+                <button type="button" className="copy-chip mono" onClick={() => copy(data.qq, "QQ 号")} title="点击复制">
                   {data.qq}
                   <span className="xsmall sub">复制</span>
                 </button>

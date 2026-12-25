@@ -17,13 +17,17 @@ Our task is to find the values of $a$ and $b$ that guarantee that, however the l
 
 $$
 \lim_{\Delta x \to 0} \frac{f(\Delta x) - f(0)}{\Delta x}
-$$ has a definite value.
+$$
+
+has a definite value.
 
 First make $f(x)$ continuous by choosing suitable $a$ and $b$:
 
 $$
 \lim_{x \to 0^-} f(x) = \lim_{x \to 0^-} (ax^2 + bx + 6) = 6, \qquad \lim_{x \to 0^+} f(x) = \lim_{x \to 0^+} (2x^5 + 3x^4 + 4x^2 + 5x + 6) = 6.
-$$For all $a$ and $b$, $f(x)$ is continuous at $x = 0$.
+$$
+
+For all $a$ and $b$, $f(x)$ is continuous at $x = 0$.
 
 Next, differentiate $f(x)$ where the derivative exists:
 

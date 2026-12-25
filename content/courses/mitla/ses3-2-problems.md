@@ -19,13 +19,13 @@ $$
 
 ## 习题 26.2
 
-求分解
+求下面这个分解式中用到的矩阵 $D$ 和 $P$：
 
 $$
 F_4 = \begin{bmatrix} I & D \\ I & -D \end{bmatrix} \begin{bmatrix} F_2 & \\ & F_2 \end{bmatrix} P
 $$
 
-中用到的矩阵 $D$ 和 $P$。提示：$D$ 是用 1 的四次方根（而不是平方根）构造的。用乘法检验你的答案。
+提示：$D$ 是用 1 的四次方根（而不是平方根）构造的。用乘法检验你的答案。
 
 <details>
 <summary>解答</summary>

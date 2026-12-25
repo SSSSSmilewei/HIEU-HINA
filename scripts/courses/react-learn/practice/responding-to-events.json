@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-propagation",
+  "type": "choice",
+  "origin": "review",
+  "title": "事件传播",
+  "prompt": "点击里层按钮时，控制台依次输出什么？\n\n```js\n<div onClick={() => console.log('div')}>\n  <button onClick={() => console.log('button')}>ok</button>\n</div>\n```",
+  "options": [
+   "`button` 然后 `div`",
+   "`div` 然后 `button`",
+   "只有 `button`",
+   "只有 `div`"
+  ],
+  "answer": 0,
+  "explain": "事件先在目标元素上触发，再向父元素冒泡。要阻止冒泡需调用 `e.stopPropagation()`。"
+ },
+ {
+  "id": "q-prevent",
+  "type": "choice",
+  "origin": "review",
+  "title": "表单刷新",
+  "prompt": "提交表单时页面整个刷新了。在 `onSubmit` 处理函数里应调用什么？",
+  "options": [
+   "`e.preventDefault()`",
+   "`e.stopPropagation()`",
+   "`e.stopImmediatePropagation()`",
+   "`return true`"
+  ],
+  "answer": 0,
+  "explain": "阻止浏览器默认行为用 `preventDefault`；`stopPropagation` 只阻止事件继续向外层传。"
+ },
+ {
+  "id": "q-side-effect",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪里放副作用",
+  "prompt": "关于事件处理函数，哪种说法正确？",
+  "options": [
+   "它不需要是纯函数，适合做修改数据、发请求之类的事",
+   "它必须是纯函数，和组件渲染函数要求相同",
+   "它只能读取 props，不能调用任何 setter",
+   "它在每次渲染时都会自动执行一次"
+  ],
+  "answer": 0,
+  "explain": "副作用最自然的归处就是事件处理函数；它只在事件发生时执行。"
+ }
+]

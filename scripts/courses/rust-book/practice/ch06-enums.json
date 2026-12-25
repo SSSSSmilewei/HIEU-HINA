@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-option-add",
+  "type": "choice",
+  "origin": "review",
+  "title": "Option 与整数",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x: i8 = 5;\n    let y: Option<i8> = Some(5);\n    println!(\"{:?}\", x + y);\n}\n```",
+  "options": [
+   "不能：`i8` 和 `Option<i8>` 是不同类型",
+   "能，输出 10",
+   "能，`x` 会自动包装成 `Some`，输出 Some(10)"
+  ],
+  "answer": 0,
+  "explain": "必须先处理可能为 `None` 的情况，取出里面的值才能运算。这就是 Rust 代替空指针的方式。"
+ },
+ {
+  "id": "q-variant",
+  "type": "choice",
+  "origin": "review",
+  "title": "携带数据的变体",
+  "prompt": "下面哪项对枚举变体的描述正确？",
+  "options": [
+   "不同变体可以携带不同类型、不同数量的数据",
+   "所有变体必须携带同一种类型、同样数量的数据",
+   "变体只能是名字，不能携带数据"
+  ],
+  "answer": 0,
+  "explain": "例如 `Quit`、`Move { x, y }`、`Write(String)` 可以在同一个枚举里。"
+ }
+]

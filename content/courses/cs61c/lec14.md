@@ -65,13 +65,13 @@ End:
 
 **1.** `beq x19 x10 End`，**如果分支不跳转。** 在这种情况下，PC 更新为下一条顺序指令。PC 相对偏移量为 **$+4$**。
 
-**2.** `beq x19 x10 End`，**如果分支跳转**。在这种情况下，PC 更新为带有 `End` 标签的指令。考虑 fig-offsets，它为上述汇编中的每条指令分配了示例地址。这里，`pc` 从 `beq`（地址为 `0x0C`）更新为 `End` 的指令（地址为 `0x1C`）。这个差值为 `0x10`，即 **+16**。这对应于 `beq` _之后_ 的第四条指令。
+**2.** `beq x19 x10 End`，**如果分支跳转**。在这种情况下，PC 更新为带有 `End` 标签的指令。考虑下图，它为上述汇编中的每条指令分配了示例地址。这里，`pc` 从 `beq`（地址为 `0x0C`）更新为 `End` 的指令（地址为 `0x1C`）。这个差值为 `0x10`，即 **+16**。这对应于 `beq` _之后_ 的第四条指令。
 
 ![内存地址 0x0c–0x1c 处的汇编：Loop beq x19 x10 End，然后是 add 和 addi 指令、一条无条件 j Loop 指令，以及用于目标指令的 End 标签；弯曲箭头显示从 beq 到 End 的前向分支，以及从 j Loop 到 Loop 的后向跳转。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/offsets.png)
 
 *带有跳转操作的代码示例。*
 
-**3.** `j Loop`。在这种情况下，PC 更新为带有 `Loop` 标签的指令（这里是 `beq`）。仍然考虑 fig-offsets，`pc` 从 `j`（地址为 `0x18`）更新为 `Loop` 的指令（地址为 `0x0C`）。这个差值为 **$-12$**。这对应于 `j` _之前_ 的三条指令。
+**3.** `j Loop`。在这种情况下，PC 更新为带有 `Loop` 标签的指令（这里是 `beq`）。仍然考虑上图，`pc` 从 `j`（地址为 `0x18`）更新为 `Loop` 的指令（地址为 `0x0C`）。这个差值为 **$-12$**。这对应于 `j` _之前_ 的三条指令。
 
 #### 绝对寻址
 
@@ -121,7 +121,7 @@ RV32、RV64、RV128 的 RISC-V 基础 ISA 都具有 32 位宽的指令。“基�
 
 回顾 RISC-V 设计的一个核心组成部分是尽可能保持各指令格式中的字段一致。我们已经看到源/目标寄存器字段 `rs1`、`rs2` 和 `rd` 在各格式中如何保持一致，从而更清晰地统一哪些寄存器要**读取**、哪些要**写入**。
 
-RISC-V 还试图保持立即数的位位置一致。fig-ISB-type-comparison 中立即数位的“**旋转**”实际上简化了硬件设计！
+RISC-V 还试图保持立即数的位位置一致。下图中立即数位的“**旋转**”实际上简化了硬件设计！
 
 ![I-type、S-type 和 B-type 指令格式的并排比较，展示相同的立即数位如何打包进每种格式，以及 B-type 指令相对于 I-type 和 S-type 如何重新排列第 11 位和第 12 位，同时保持 rs1、rs2、funct3 和 opcode 字段的位位置对齐。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/ISB-type-comparison.png)
 
@@ -134,67 +134,6 @@ RISC-V 还试图保持立即数的位位置一致。fig-ISB-type-comparison 中�
 * S-Type、B-Type 指令格式**只有两位的含义会改变**：
   * 指令位 `inst[31]` 在 S-Type 中是立即数位 `imm[11]`，在 B-Type 中是 `imm[12]`。
   * 指令位 `inst[7]` 在 S-Type 中是立即数位 `imm[0]`，在 B-Type 中是 `imm[11]`。
-
-<!--
-
-:::{tip} Quick Check
-
-RV32I: For 32-bit instructions, imm[1] = imm[0] = 0.
-
-:::
-
-### Visuals
-
-:::{figure} images/branch-isa-register.png
-:label: fig-branch-isa-register
-:width: 100%
-:alt: "B-type instruction format layout: branchop rs1 rs2 Label with fields imm[12|10:5], rs2, rs1, funct3, imm[4:1|11], and opcode; brackets label rs1 and rs2 as the two source registers compared by the branch."
-
-Branch operation instruction format with registers.
-:::
-
-:::{figure} images/branch-isa-offset.png
-:label: fig-branch-isa-offset
-:width: 100%
-:alt: "B-type encoding plus a second bar reconstructing the 13-bit signed branch offset: instruction bits map to offset bits 12:1, with an implied 0 in the least significant bit 0 position for instruction alignment."
-
-Branch operation instruction format with labeled offset.
-:::
-
-:::{figure} images/practice-beq.png
-:label: fig-practice-beq
-:width: 100%
-:alt: "Compact B-type field table with binary values: imm[12|10:5] as 0b0000000, rs2 as 0b01010, rs1 as 0b10011, funct3 as 0b000, imm[4:1|11] as 0b10000, and opcode as 0b1100011, consistent with the instruction beq."
-
-Branch operation instruction example.
-:::
-
-:::{figure} images/branch-example.png
-:label: fig-branch-example
-:width: 100%
-:alt: "Annotated encoding of beq x19 x10 End: brackets map rs1 to x19 and rs2 to x10, an arrow ties beq to funct3 000, the opcode field is labeled B-type, and the branch offset is split across imm[12|10:5] and imm[4:1|11] with an implicit bit zero for imm[0]."
-
-Branch operation instruction example.
-:::
-
-:::{figure} images/branch-example-sol.png
-:label: fig-branch-example-sol
-:width: 100%
-:alt: "Same beq machine word as above with a second diagram assembling the immediate into a 13-bit signed byte offset 16 (four instructions), matching a forward branch to the End label."
-
-Branch operation instruction example solution.
-:::
-
-|   |   |   | funct3 |   | opcode |   |
-| :-- | -- | -- | -- | -- | -- | --: |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `000` | `imm[4:1\|11]` | `1100011` | `beq` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `001` | `imm[4:1\|11]` | `1100011` | `bne` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `100` | `imm[4:1\|11]` | `1100011` | `blt` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `110` | `imm[4:1\|11]` | `1100011` | `bltu` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `101` | `imm[4:1\|11]` | `1100011` | `bge` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `111` | `imm[4:1\|11]` | `1100011` | `bgeu` |
-
--->
 
 ## J-Type
 
@@ -249,53 +188,16 @@ lui  ra <hi20bits*>
 jalr ra ra <lo12bits>
 ```
 
-[^simultaneous]: The `jalr` instruction will save the jump address to the PC and save the current `PC + 4` to the `ra` in the same cycle (effectively, "simultaneously")
+[^simultaneous]: `jalr` 指令会在同一周期内把跳转地址存入 PC，并把当前的 `PC + 4` 存入 `ra`（实际上就是“同时”）。
 
-* To break out of loops using absolute addressing, instead of `j Label` (e.g., `jal x0 Label`):
+* 要用绝对寻址跳出循环，代替 `j Label`（例如 `jal x0 Label`）：
 
 ```bash
 auipc ra <hi20bits*>
 jalr  x0 ra <lo12bits>
 ```
 
-See the discussion of [U-Type instructions](#sec-u-type) `lui` and `auipc`. Just like with resolving [`li` pseudoinstructions](#sec-li-lui), `jalr` sign-extends immediates. So if `lo12bits` has sign bit set, increment `hi20bits` by 1.
-
-
-
-<!--
-
-### Visuals
-
-
-
-:::{figure} images/jal-isa.png
-:label: fig-jal-isa
-:width: 100%
-:alt: "J-type jal instruction format: syntax jal rd Label with bits 31–12 holding the scrambled 20-bit immediate, rd in bits 11–7 holding the destination register, and opcode as 0b1101111 in bits 6–0 for jal instruction; text explains a 21-bit signed PC-relative byte offset with implicit lsb zero and destination register rd loaded with PC plus four."
-
-jal instruction format.
-:::
-
-|   |   | opcode |   |
-| :-- | -- | -- | --: |
-| `imm[20\|10:1\|11\|19:12]` | `rd` | `1101111` | `jal` |
-
----
-title: "A Bit About Machine Program"
-subtitle: TODO
----
-
-### Learning Outcomes
-
-* TODO
-* TODO
-
-
-TODO: unconditional branch "definition" -- include this later when we discuss instruction formats
-
-You might wonder if you can just make an unconditional branch using a conditional one, like beq x0, x0, label. While that would always jump, there is a catch: the range of a branch is shorter. Because RISC-V uses 32-bit instructions, we have to fit the instruction type, the registers being compared, and the label (an immediate value) into those 32 bits. A dedicated jump instruction doesn't need to specify registers to compare, so its immediate value can be larger, allowing it to reach farther in the program.
-
--->
+参见对 [U-Type 指令](#sec-u-type) `lui` 和 `auipc` 的讨论。和处理 [`li` 伪指令](#sec-li-lui)时一样，`jalr` 会对立即数做符号扩展。因此，如果 `lo12bits` 的符号位为 1，就要把 `hi20bits` 加 1。
 
 ## U-Type
 
@@ -319,19 +221,19 @@ RISC-V 按如下方式实现宽立即数：
 
 有两条 U-Type 指令：`lui` 和 `auipc`。它们位于 [RISC-V green card](#tab-rv32i-other) 的“Other”部分。
 
-### Load Upper Immediate (`lui`)
+### 高位立即数加载（Load Upper Immediate，`lui`）
 
 在 P&H 教材（第 2.10 章）中，其中一条这样的指令 `lui` 是 **L**oad **U**pper **I**mmediate：
 
 > ……将一个 20 位常量加载到寄存器的第 12 位到第 31 位。最右边的 12 位用零填充。
 
-在 tab-lui 中，我们将这个高位立即数称为 `immu`，将 32 位立即数称为 `imm`。
+在下表中，我们将这个高位立即数称为 `immu`，将 32 位立即数称为 `imm`。
 
 | 指令 | 名称 | 描述 |
 | :--- | :--- | :--- |
 | `lui rd immu` | Load Upper Immediate | `imm = immu << 12`<br/>`R[rd] = imm` |
 
-如 fig-u-type-immu 所示，`imm = immu << 12`；随后将这个 32 位数值常量 `imm` 写入寄存器 `rd`。
+如下图所示，`imm = immu << 12`；随后将这个 32 位数值常量 `imm` 写入寄存器 `rd`。
 
 ![32 位 U-Type 指令格式：20 位字段 immu 位于第 31–12 位，第 11–0 位为零，完整立即数 imm 由 immu 与最低有效位位置上的十二个零拼接而成。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/u-type-immu.png)
 
@@ -339,9 +241,9 @@ RISC-V 按如下方式实现宽立即数：
 
 #### Load Immediate 伪指令
 
-有了这条新指令，我们现在可以回到翻译 `li` 伪指令 Load Immediate 的工作。当我们[引入](#sec-pseudoinstructions) load immediate 时，你可能已经注意到 tab-mv-li 中有一个脚注：
+有了这条新指令，我们现在可以回到翻译 `li` 伪指令 Load Immediate 的工作。当我们[引入](#sec-pseudoinstructions) load immediate 时，你可能已经注意到下表中有一个脚注：
 
-> 考虑到 `imm` 在 `addi` 中的范围，这个描述并不完整。参见 [green-card](tab-rv32i-pseudoinstructions) 和[后面的章节](#sec-li-lui)，以了解 load immediate 的完整翻译。
+> 考虑到 `imm` 在 `addi` 中的范围，这个描述并不完整。参见 [green-card](#tab-rv32i-pseudoinstructions) 和[后面的章节](#sec-li-lui)，以了解 load immediate 的完整翻译。
 
 换句话说，当 `li` 必须使用比 I-Type `addi` 的 `imm` 字段所能容纳的 12 bits 更宽的数字常量时，它会翻译成 **两条** 指令：`lui` 和 `addi`。
 
@@ -418,7 +320,7 @@ addi x10 x10 0xAFE
 > 1. `lui` 将 `x10` 设置为 `0xB0BAC000`。
 > 2. `addi` 将 `x10` 设置为 `0xB0BAC000 + 0xFFFFFAFE`，因为 12 位立即数 `0xAFE` 是一个补码负数。随后 `x10` 被设置为 `0xB0BABAFE`。
 >
-> fig-li-lui-strawman “可爱地”[^pain] 用十六进制运算和代数性质说明了这种“减一”。
+>下图“可爱地”[^pain] 用十六进制运算和代数性质说明了这种“减一”。
 >
 > [^pain]: 对“可爱”的某种定义而言；这里指“酷炫数学”
 
@@ -453,13 +355,13 @@ U-Type 指令格式仅被 `lui` 和 `auipc` 使用，并且它是 [RISC-V 绿卡
 
 *U 型指令格式。*
 
-U 型指令只有三个字段（fig-u-type）：
+U 型指令只有三个字段（上图）：
 
 * **寄存器操作数**：U 型字段 `rd` 是用于存放立即数的目标寄存器。
 
-* **操作码**：U 型字段 `opcode` 指定操作：`auipc` 或 `lui`（tab-u-type）。
+* **操作码**：U 型字段 `opcode` 指定操作：`auipc` 或 `lui`（下表）。
 
-* **常量操作数**：**高位立即数字段**（我们称之为 `immu`）指定一个 20 位立即数值。`immu` 被**左移** 12 位，以构成 32 位数值常量的高 20 位 `imm`（fig-u-type-immu）。
+* **常量操作数**：**高位立即数字段**（我们称之为 `immu`）指定一个 20 位立即数值。`immu` 被**左移** 12 位，以构成 32 位数值常量的高 20 位 `imm`（上图）。
 
 | 指令 | imm[31:12] ("immu") | rd | opcode |
 | :-- | :-- | :-- | :-- |
@@ -510,8 +412,6 @@ U 型指令只有三个字段（fig-u-type）：
 
 P&H 2.5, 2.10
 
-<!-- ## Additional References -->
-
 ### 练习
 
 检验你的知识！
@@ -525,7 +425,6 @@ P&H 2.5, 2.10
 <details>
 <summary>官方解答</summary>
 
-
 **正确。** 指令的操作码字段唯一标识指令类型，并使我们能够识别正在处理的指令格式。操作码位于机器指令的最低 7 位（第 0-6 位）。
 
 </details>
@@ -537,7 +436,6 @@ P&H 2.5, 2.10
 <details>
 <summary>官方解答</summary>
 
-
 **错误。** 这有点像一个陷阱题。确实，RISC-V 中的每条常规指令总是会被编码为 32-bits。然而，`li` 实际上是一条伪指令！回想一下，伪指令可以转换为一条或多条 RISC-V 指令。在这种情况下，li 会被转换为一条 `addi` 指令和一条 `lui` 指令。因此，`li x5 0x44331416` 实际上会被编码为 64-bits，因为它表示两条 RISC-V 指令。
 
 </details>
@@ -548,7 +446,6 @@ P&H 2.5, 2.10
 
 <details>
 <summary>官方解答</summary>
-
 
 **错误。** 分支指令的偏移量以隐含的零作为最低有效位，因此我们只能按能被 2 整除的偏移量移动 PC（关于为什么会这样，请回看[本节](#sec-j-type)中的解释！）。分支指令的完整偏移量将是 13-bit 偏移量 `{imm[12:1], 0}`，其中我们从指令的二进制编码中取出立即数位，并加上隐含的零。
 

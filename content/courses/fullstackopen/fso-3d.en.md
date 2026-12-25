@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 There are usually constraints that we want to apply to the data that is stored in our application's database. Our application shouldn't accept notes that have a missing or empty <i>content</i> property. The validity of the note is checked in the route handler:
 
@@ -75,7 +75,7 @@ const errorHandler = (error, request, response, next) => {
 
 When validating an object fails, we return the following default error message from Mongoose:
 
-![postman showing error message](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/50.png)
+![postman showing error message](/learn/fullstackopen/img/i-3-50.webp)
 
 ### Deploying the database backend to production
 
@@ -93,7 +93,7 @@ fly secrets set MONGODB_URI='mongodb+srv://fullstack:thepasswordishere@cluster0.
 
 When the app is being developed, it is more than likely that something fails. Eg. when I deployed my app for the first time with the database, not a single note was seen:
 
-![browser showing no notes appearing](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/fly-problem1.png)
+![browser showing no notes appearing](/learn/fullstackopen/img/i-3-fly-problem1.webp)
 
 The network tab of the browser console revealed that fetching the notes did not succeed, the request just remained for a long time in the _pending_ state until it failed with status code 502.
 
@@ -101,7 +101,7 @@ The browser console has to be open <i>all the time!</i>
 
 It is also vital to follow continuously the server logs. The problem became obvious when the logs were opened with  _fly logs_:
 
-![fly.io server log showing connecting to undefined](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/fly-problem3.png)
+![fly.io server log showing connecting to undefined](/learn/fullstackopen/img/i-3-fly-problem3.webp)
 
 The database url was _undefined_, so the command *fly secrets set MONGODB\_URI* was forgotten.
 
@@ -111,11 +111,11 @@ Sadly, fly.io does not provide you a dedicated IPv4 address for your app, so you
 
 When using Render, the database url is given by defining the proper env in the dashboard:
 
-![render dashboard showing the MONGODB_URI env variable](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/render-env.png)
+![render dashboard showing the MONGODB_URI env variable](/learn/fullstackopen/img/i-3-render-env.webp)
 
 The Render Dashboard shows the server logs:
 
-![render dashboard with arrow pointing to server running on port 10000](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/r7.png)
+![render dashboard with arrow pointing to server running on port 10000](/learn/fullstackopen/img/i-3-r7.webp)
 
 You can find the code for our current application in its entirety in the <i>part3-6</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part3-6).
 
@@ -143,7 +143,7 @@ personService
 
 You can display the default error message returned by Mongoose, even though they are not as readable as they could be:
 
-![phonebook screenshot showing person validation failure](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/56e.png)
+![phonebook screenshot showing person validation failure](/learn/fullstackopen/img/i-3-56e.webp)
 
 **NB:** On update operations, mongoose validators are off by default. [Read the documentation](https://mongoosejs.com/docs/validation.html) to determine how to enable them.
 
@@ -215,7 +215,7 @@ npx eslint --init
 
 We will answer all of the questions:
 
-![terminal output from ESLint init](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/lint1.png)
+![terminal output from ESLint init](/learn/fullstackopen/img/i-3-lint1.webp)
 
 The configuration will be saved in the generated _eslint.config.mjs_ file.
 
@@ -238,7 +238,7 @@ export default [
 ]
 ```
 
-So far, our ESLint configuration file defines the _files_ option with _["\*\*/\*.js"]_, which tells ESLint to look at all JavaScript files in our project folder. The _languageOptions_ property specifies options related to language features that ESLint should expect, in which we defined the _sourceType_ option as "commonjs". This indicates that the JavaScript code in our project uses the CommonJS module system, allowing ESLint to parse the code accordingly.  
+So far, our ESLint configuration file defines the _files_ option with `["**/*.js"]`, which tells ESLint to look at all JavaScript files in our project folder. The _languageOptions_ property specifies options related to language features that ESLint should expect, in which we defined the _sourceType_ option as "commonjs". This indicates that the JavaScript code in our project uses the CommonJS module system, allowing ESLint to parse the code accordingly.  
 
 The _globals_ property specifies global variables that are predefined. The spread operator applied here tells ESLint to include all global variables defined in the _globals.node_ settings such as the _process_. In the case of browser code we would define here _globals.browser_ to allow browser specific global variables like _window_, and _document_.
 
@@ -344,13 +344,13 @@ This causes the entire <em>dist</em> directory to not be checked by ESLint.
 
 Lint has quite a lot to say about our code:
 
-![terminal output of ESLint errors](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/53ea.png)
+![terminal output of ESLint errors](/learn/fullstackopen/img/i-3-53ea.webp)
 
 A better alternative to executing the linter from the command line is to configure an _eslint-plugin_ to the editor, that runs the linter continuously. By using the plugin you will see errors in your code immediately. You can find more information about the Visual Studio ESLint plugin [here](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint).
 
 The VS Code ESLint plugin will underline style violations with a red line:
 
-![Screenshot of vscode ESLint plugin showing errors](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/54a.png)
+![Screenshot of vscode ESLint plugin showing errors](/learn/fullstackopen/img/i-3-54a.webp)
 
 This makes errors easy to spot and fix right away.
 
@@ -458,7 +458,7 @@ export default [
 
 **NB** when you make changes to the _eslint.config.mjs_ file, it is recommended to run the linter from the command line. This will verify that the configuration file is correctly formatted:
 
-![terminal output from npm run lint](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/lint2.png)
+![terminal output from npm run lint](/learn/fullstackopen/img/i-3-lint2.webp)
 
 If there is something wrong in your configuration file, the lint plugin can behave quite erratically.
 

@@ -66,18 +66,4 @@ xv6 的日志系统效率不高。提交不能与文件系统系统调用同时�
 
 ### 11.4 习题
 
-- 为了理解日志是如何使用的，在 `kernel/fs.c` 的
-- `writei()` 函数中、`log_write` 语句之前
-- 插入下面这行代码：
-- `printk("log write %d: %d %d %d\n", addr, bp->blockno, off, n);`
-- 运行 make clean 和 make qemu，然后在 xv6 的 shell 提示符下运行以下命令：
-- `$ echo hi > f`
-- 你会看到类似下面的输出：
-- `log write 47: 47 368 16` / `log write 936: 936 0 2` / `log write 936: 936 2 1`
-- 输出表明这条 shell 命令
-- 触发了三次 `log_write`。为什么 `log_write` 被调用了 3 次？每次
-- `log_write` 写的是什么？上面的第一次写是否对应
-- 更新根目录，而另外两次写对应
-- 写入文件 f？参考图 10.2 可能会有帮助，也欢迎
-- 添加更多 `printk` 语句来帮助你回答
-- 这个问题。
+- 为了理解日志是如何使用的，在 `kernel/fs.c` 的 `writei()` 函数中、`log_write` 语句之前插入下面这行代码：`printk("log write %d: %d %d %d\n", addr, bp->blockno, off, n);` 运行 make clean 和 make qemu，然后在 xv6 的 shell 提示符下运行以下命令：`$ echo hi > f` 你会看到类似下面的输出：`log write 47: 47 368 16` / `log write 936: 936 0 2` / `log write 936: 936 2 1` 输出表明这条 shell 命令触发了三次 `log_write`。为什么 `log_write` 被调用了 3 次？每次 `log_write` 写的是什么？上面的第一次写是否对应更新根目录，而另外两次写对应写入文件 f？参考图 10.2 可能会有帮助，也欢迎添加更多 `printk` 语句来帮助你回答这个问题。

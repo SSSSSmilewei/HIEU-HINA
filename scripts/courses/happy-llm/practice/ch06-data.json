@@ -1,0 +1,39 @@
+[
+ {
+  "id": "q-blocks",
+  "type": "text",
+  "origin": "review",
+  "title": "能切出几块",
+  "prompt": "`block_size = 2048`。一批文本拼接后总长 5000 个 token，按本页 `group_texts` 能得到几个长度为 2048 的块？（只填数字）",
+  "answer": [
+   "2"
+  ],
+  "explain": "`5000 // 2048 = 2`，先把总长截到 4096，余下的 904 个 token 被丢弃。"
+ },
+ {
+  "id": "q-effbs",
+  "type": "text",
+  "origin": "review",
+  "title": "实际批大小",
+  "prompt": "`per_device_train_batch_size=4`，`gradient_accumulation_steps=4`，单卡训练。每次更新参数相当于用了多少条样本？（只填数字）",
+  "answer": [
+   "16"
+  ],
+  "explain": "梯度累积 4 次再更新，等效批大小 4 × 4 = 16。"
+ },
+ {
+  "id": "q-labels",
+  "type": "choice",
+  "origin": "review",
+  "title": "CLM 的标签",
+  "prompt": "`group_texts` 中 `result[\"labels\"]` 是怎样得到的？",
+  "options": [
+   "直接复制 `input_ids`",
+   "复制 `attention_mask`",
+   "把 `input_ids` 随机遮蔽 15%",
+   "全部填成 `-100`"
+  ],
+  "answer": 0,
+  "explain": "代码注释写明 CLM 任务标签和输入相同，预测下一个 token 所需的错位由模型内部完成。"
+ }
+]

@@ -60,7 +60,7 @@ int main(void) {
 
 pthread_create() 的四个参数：线程 id 的地址、属性（NULL 取默认）、线程函数、传给线程函数的唯一参数。线程函数的原型固定为 void *(void *)——一个进一个出，都用指针表达。传参是新手坑的重灾区：参数只有一个 void *，而线程可能同时创建多个，绝不能在循环里把循环变量 i 的地址传给每个线程——i 随时在变，线程们会读到同一个最终值。惯用法要么像上面那样把值装进专门的变量传地址，要么干脆把整数本身强转成指针传值：pthread_create(&tid, NULL, routine, (void *)(long)i)，线程里再 (long)vargp 取回来。
 
-一个线程有三种归宿：pthread_join(tid, &ret) 让主线程阻塞等它结束并接收返回值（第二个参数是 void **，传出线程函数 return 的那个指针）；线程函数内部 return 或调 pthread_exit(ret) 结束自己；pthread_detach(tid) 把线程置为分离状态——结束后资源由内核自动回收，不需要也不可能再 join。上一讲线程服务器里线程自己调 pthread_detach(pthread_self())，用的正是这个语义。不 join 也不 detach 的线程在结束后会成为「僵尸线程」，资源一直不释放。
+一个线程有三种归宿：pthread_join(tid, &ret) 让主线程阻塞等它结束并接收返回值（第二个参数是 `void **`，传出线程函数 return 的那个指针）；线程函数内部 return 或调 pthread_exit(ret) 结束自己；pthread_detach(tid) 把线程置为分离状态——结束后资源由内核自动回收，不需要也不可能再 join。上一讲线程服务器里线程自己调 pthread_detach(pthread_self())，用的正是这个语义。不 join 也不 detach 的线程在结束后会成为「僵尸线程」，资源一直不释放。
 
 与返回值配套还有一个经典坑：线程函数 return 的地址必须是还活着的内存——绝不能返回线程栈上局部变量的地址，栈随线程结束被回收，主线程拿到的就是悬空指针。要传值就把值强转成指针，要传结构就放堆或全局区，把地址传回去。
 

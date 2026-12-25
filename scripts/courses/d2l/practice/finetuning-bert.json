@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "单文本分类",
+  "prompt": "用 BERT 做单文本分类时，用哪个位置的表示接全连接层？",
+  "options": [
+   "`<cls>` 词元",
+   "最后一个 `<pad>`",
+   "每个标点符号",
+   "`<mask>` 词元"
+  ],
+  "answer": 0,
+  "explain": "该位置汇总整个输入。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "问答",
+  "prompt": "书中问答任务让 BERT 预测什么？",
+  "options": [
+   "答案片段的开始和结束位置",
+   "逐字生成一段新的回答",
+   "问题的情感极性",
+   "段落的词数"
+  ],
+  "answer": 0,
+  "explain": "答案是段落中的一段文本。"
+ }
+]

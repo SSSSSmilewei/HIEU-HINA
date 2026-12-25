@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 We will now start writing tests for the backend. Since the backend does not contain any complicated logic, it doesn't make sense to write [unit tests](https://en.wikipedia.org/wiki/Unit_testing) for it. The only potential thing we could unit test is the _toJSON_ method that is used for formatting notes.
 
@@ -23,12 +23,8 @@ Next, let's change the scripts in our notes application <i>package.json</i> file
     "start": "NODE_ENV=production node index.js", // highlight-line
     "dev": "NODE_ENV=development node --watch index.js", // highlight-line
     "test": "NODE_ENV=test node --test", // highlight-line
-    "build:ui": "rm -rf build && cd ../frontend/ && npm run build && cp -r build ../backend",
-    "deploy": "fly deploy",
-    "deploy:full": "npm run build:ui && npm run deploy",
-    "logs:prod": "fly logs",
-    "lint": "eslint .",
-  },
+    "lint": "eslint ."
+  }
   // ...
 }
 ```
@@ -47,10 +43,10 @@ We can then achieve cross-platform compatibility by using the cross-env library 
 {
   // ...
   "scripts": {
-    "start": "cross-env NODE_ENV=production node index.js",
-    "dev": "cross-env NODE_ENV=development node --watch index.js",
-    "test": "cross-env  NODE_ENV=test node --test",
-    // ...
+    "start": "cross-env NODE_ENV=production node index.js", // highlight-line
+    "dev": "cross-env NODE_ENV=development node --watch index.js", // highlight-line
+    "test": "cross-env  NODE_ENV=test node --test", // highlight-line
+    "lint": "eslint ."
   },
   // ...
 }
@@ -84,11 +80,11 @@ module.exports = {
 The <i>.env</i> file has <i>separate variables</i> for the database addresses of the development and test databases:
 
 ```bash
-MONGODB_URI=mongodb+srv://fullstack:thepasswordishere@cluster0.o1opl.mongodb.net/noteApp?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://fullstack:thepasswordishere@cluster0.a5qfl.mongodb.net/noteApp?retryWrites=true&w=majority&appName=Cluster0
 PORT=3001
 
 // highlight-start
-TEST_MONGODB_URI=mongodb+srv://fullstack:thepasswordishere@cluster0.o1opl.mongodb.net/testNoteApp?retryWrites=true&w=majority
+TEST_MONGODB_URI=mongodb+srv://fullstack:thepasswordishere@cluster0.a5qfl.mongodb.net/testNoteApp?retryWrites=true&w=majority&appName=Cluster0
 // highlight-end
 ```
 
@@ -152,7 +148,7 @@ The problem here, however, is that when using a string, the value of the header 
 
 The test contains some details that we will explore [a bit later on](https://fullstackopen.com/en/part4/testing_the_backend#async-await). The arrow function that defines the test is preceded by the <i>async</i> keyword and the method call for the <i>api</i> object is preceded by the <i>await</i> keyword. We will write a few tests and then take a closer look at this async/await magic. Do not concern yourself with them for now, just be assured that the example tests work correctly. The async/await syntax is related to the fact that making a request to the API is an <i>asynchronous</i> operation. The async/await syntax can be used for writing asynchronous code with the appearance of synchronous code.
 
-Once all the tests (there is currently only one) have finished running we have to close the database connection used by Mongoose. This can be easily achieved with the [after](https://nodejs.org/api/test.html#afterfn-options) method:
+Once all the tests (there is currently only one) have finished running we have to close the database connection used by Mongoose. Without this, the test program will not terminate. This can be easily achieved with the [after](https://nodejs.org/api/test.html#afterfn-options) method:
 
 ```js
 after(async () => {
@@ -188,25 +184,30 @@ The documentation for supertest says the following:
 
 > <i>if the server is not already listening for connections then it is bound to an ephemeral port for you so there is no need to keep track of ports.</i>
 
-In other words, supertest takes care that the application being tested is started at the port that it uses internally.
+In other words, supertest takes care that the application being tested is started at the port that it uses internally. This is one of the reasons why we are going with supertest instead of something like axios, as we do not need to run another instance of the server separately before beginning to test. The other reason is that supertest provides functions like <code>expect()</code>, which makes testing easier.
 
 Let's add two notes to the test database using the _mongo.js_ program (here we must remember to switch to the correct database url).
 
 Let's write a few more tests:
 
 ```js
-test('there are two notes', async () => {
+const assert = require('node:assert')
+// ...
+
+test('all notes are returned', async () => {
   const response = await api.get('/api/notes')
 
   assert.strictEqual(response.body.length, 2)
 })
 
-test('the first note is about HTTP methods', async () => {
+test('a specific note is within the returned notes', async () => {
   const response = await api.get('/api/notes')
 
   const contents = response.body.map(e => e.content)
   assert.strictEqual(contents.includes('HTML is easy'), true)
 })
+
+// ...
 ```
 
 Both tests store the response of the request to the _response_ variable, and unlike the previous test that used the methods provided by _supertest_ for verifying the status code and headers, this time we are inspecting the response data stored in <i>response.body</i> property. Our tests verify the format and content of the response data with the method [strictEqual](https://nodejs.org/docs/latest/api/assert.html#assertstrictequalactual-expected-message) of the assert-library.
@@ -214,11 +215,10 @@ Both tests store the response of the request to the _response_ variable, and unl
 We could simplify the second test a bit, and use the [assert](https://nodejs.org/docs/latest/api/assert.html#assertokvalue-message) itself to verify that the note is among the returned ones:
 
 ```js
-test('the first note is about HTTP methods', async () => {
+test('a specific note is within the returned notes', async () => {
   const response = await api.get('/api/notes')
 
   const contents = response.body.map(e => e.content)
-  // is the argument truthy
   assert(contents.includes('HTML is easy'))
 })
 ```
@@ -259,17 +259,22 @@ module.exports = {
 
 ### Initializing the database before tests
 
-Testing appears to be easy and our tests are currently passing. However, our tests are bad as they are dependent on the state of the database, that now  happens to have two notes. To make them more robust, we have to reset the database and generate the needed test data in a controlled manner before we run the tests.
+Currently, our tests have an issue where their success depends on the state of the database. The tests pass if the test database happens to contain two notes, one of which has the content <i>'HTML is easy'</i>. To make them more robust, we have to reset the database and generate the needed test data in a controlled manner before we run the tests.
 
 Our tests are already using the [after](https://nodejs.org/api/test.html#afterfn-options) function to close the connection to the database after the tests are finished executing. The library node:test offers many other functions that can be used for executing operations once before any test is run or every time before a test is run.
 
 Let's initialize the database <i>before every test</i> with the [beforeEach](https://nodejs.org/api/test.html#beforeeachfn-options) function:
 
 ```js
-// highlight-start
-const { test, after, beforeEach } = require('node:test')
-const Note = require('../models/note')
-// highlight-end
+
+const assert = require('node:assert')
+const { test, after, beforeEach } = require('node:test') // highlight-line
+const mongoose = require('mongoose')
+const supertest = require('supertest')
+const app = require('../app')
+const Note = require('../models/note') // highlight-line
+
+const api = supertest(app)
 
 // highlight-start
 const initialNotes = [
@@ -284,8 +289,6 @@ const initialNotes = [
 ]
 // highlight-end
 
-// ...
-
 // highlight-start
 beforeEach(async () => {
   await Note.deleteMany({})
@@ -297,27 +300,28 @@ beforeEach(async () => {
   await noteObject.save()
 })
 // highlight-end
+
 // ...
 ```
 
 The database is cleared out at the beginning, and after that, we save the two notes stored in the _initialNotes_ array to the database. By doing this, we ensure that the database is in the same state before every test is run.
 
-Let's also make the following changes to the last two tests:
+Let's modify the test that checks the number of notes as follows:
 
 ```js
-test('there are two notes', async () => {
+// ...
+
+test('all notes are returned', async () => {
   const response = await api.get('/api/notes')
 
-  assert.strictEqual(response.body.length, initialNotes.length)
+  assert.strictEqual(response.body.length, initialNotes.length) // highlight-line
 })
 
-test('the first note is about HTTP methods', async () => {
-  const response = await api.get('/api/notes')
+// ...
 
-  const contents = response.body.map(e => e.content)
-  assert(contents.includes('HTML is easy'))
-})
 ```
+
+You can find the code for our current application in its entirety in the <i>part4-3</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-3).
 
 ### Running tests one by one
 
@@ -333,7 +337,7 @@ test.only('notes are returned as json', async () => {
     .expect('Content-Type', /application\/json/)
 })
 
-test.only('there are two notes', async () => {
+test.only('all notes are returned', async () => {
   const response = await api.get('/api/notes')
 
   assert.strictEqual(response.body.length, 2)
@@ -358,10 +362,10 @@ The following command only runs the tests found in the <i>tests/note_api.test.js
 npm test -- tests/note_api.test.js
 ```
 
-The [--tests-by-name-pattern](https://nodejs.org/api/test.html#filtering-tests-by-name) option can be used for running tests with a specific name:
+The [--test-name-pattern](https://nodejs.org/api/test.html#filtering-tests-by-name) option can be used for running tests with a specific name:
 
 ```js
-npm test -- --test-name-pattern="the first note is about HTTP methods"
+npm test -- --test-name-pattern="a specific note is within the returned notes"
 ```
 
 The provided argument can refer to the name of the test or the describe block. It can also contain just a part of the name. The following command will run all of the tests that contain <i>notes</i> in their name:
@@ -386,7 +390,7 @@ Note.find({}).then(notes => {
 
 The _Note.find()_ method returns a promise and we can access the result of the operation by registering a callback function with the _then_ method.
 
-All of the code we want to execute once the operation finishes is written in the callback function. If we wanted to make several asynchronous function calls in sequence, the situation would soon become painful. The asynchronous calls would have to be made in the callback. This would likely lead to complicated code and could potentially give birth to a so-called [callback hell](http://callbackhell.com/).
+All of the code we want to execute once the operation finishes is written in the callback function. If we wanted to make several asynchronous function calls in sequence, the situation would soon become painful. The asynchronous calls would have to be made in the callback. This would likely lead to complicated code and could potentially give birth to a so-called [callback hell](https://stackoverflow.com/a/25098230).
 
 By [chaining promises](https://javascript.info/promise-chaining) we could keep the situation somewhat under control, and avoid callback hell by creating a fairly clean chain of _then_ method calls. We have seen a few of these during the course. To illustrate this, you can view an artificial example of a function that fetches all notes and then deletes the first one:
 
@@ -448,9 +452,19 @@ The code declares that the function assigned to _main_ is asynchronous. After th
 
 ### async/await in the backend
 
-Let's start to change the backend to async and await. As all of the asynchronous operations are currently done inside of a function, it is enough to change the route handler functions into async functions.
+Let's start to change the backend to async and await. Let's start with the route responsible for fetching all notes.
 
-The route for fetching all notes gets changed to the following:
+As all of the asynchronous operations are currently done inside of a function, it is enough to change the route handler functions into async functions. The route for fetching all notes 
+
+```js
+notesRouter.get('/', (request, response) => {
+  Note.find({}).then((notes) => {
+    response.json(notes)
+  })
+})
+```
+
+gets changed to the following:
 
 ```js
 notesRouter.get('/', async (request, response) => { 
@@ -461,9 +475,7 @@ notesRouter.get('/', async (request, response) => {
 
 We can verify that our refactoring was successful by testing the endpoint through the browser and by running the tests that we wrote earlier.
 
-You can find the code for our current application in its entirety in the <i>part4-3</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-3).
-
-### More tests and refactoring the backend
+### Refactoring the route responsible for adding a note
 
 When code gets refactored, there is always the risk of [regression](https://en.wikipedia.org/wiki/Regression_testing), meaning that existing functionality may break. Let's refactor the remaining operations by first writing a test for each route of the API.
 
@@ -575,15 +587,15 @@ The module defines the _notesInDb_ function that can be used for checking the no
 Our tests can now use the helper module and be changed like this:
 
 ```js
-const { test, after, beforeEach } = require('node:test')
 const assert = require('node:assert')
-const supertest = require('supertest')
+const { test, after, beforeEach } = require('node:test')
 const mongoose = require('mongoose')
-const helper = require('./test_helper') // highlight-line
+const supertest = require('supertest')
 const app = require('../app')
-const api = supertest(app)
-
+const helper = require('./test_helper') // highlight-line
 const Note = require('../models/note')
+
+const api = supertest(app)
 
 beforeEach(async () => {
   await Note.deleteMany({})
@@ -605,15 +617,14 @@ test('notes are returned as json', async () => {
 test('all notes are returned', async () => {
   const response = await api.get('/api/notes')
 
-   assert.strictEqual(response.body.length, helper.initialNotes.length) // highlight-line
+  assert.strictEqual(response.body.length, helper.initialNotes.length) // highlight-line
 })
 
 test('a specific note is within the returned notes', async () => {
   const response = await api.get('/api/notes')
 
-  const contents = response.body.map(r => r.content)
-
-  assert(contents.includes('Browser can execute only JavaScript'))
+  const contents = response.body.map(e => e.content)
+  assert(contents.includes('HTML is easy'))
 })
 
 test('a valid note can be added ', async () => {
@@ -657,10 +668,10 @@ after(async () => {
 
 The code using promises works and the tests pass. We are ready to refactor our code to use the async/await syntax.
 
-We make the following changes to the code that takes care of adding a new note (notice that the route handler definition is preceded by the _async_ keyword):
+The route responsible for adding a new note
 
 ```js
-notesRouter.post('/', async (request, response, next) => {
+notesRouter.post('/', (request, response, next) => {
   const body = request.body
 
   const note = new Note({
@@ -668,52 +679,61 @@ notesRouter.post('/', async (request, response, next) => {
     important: body.important || false,
   })
 
-  const savedNote = await note.save()
-  response.status(201).json(savedNote)
+  note
+    .save()
+    .then((savedNote) => {
+      response.status(201).json(savedNote)
+    })
+    .catch((error) => next(error))
 })
 ```
 
-There's a slight problem with our code: we don't handle error situations. How should we deal with them?
-
-### Error handling and async/await
-
-If there's an exception while handling the POST request we end up in a familiar situation:
-
-![terminal showing unhandled promise rejection warning](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/6.png)
-
-In other words, we end up with an unhandled promise rejection, and the request never receives a response.
-
-With async/await the recommended way of dealing with exceptions is the old and familiar _try/catch_ mechanism:
+changes as follows:
 
 ```js
-notesRouter.post('/', async (request, response, next) => {
+notesRouter.post('/', async (request, response) => { // highlight-line
   const body = request.body
 
   const note = new Note({
     content: body.content,
     important: body.important || false,
   })
+
   // highlight-start
-  try {
-    const savedNote = await note.save()
-    response.status(201).json(savedNote)
-  } catch(exception) {
-    next(exception)
-  }
+  const savedNote = await note.save()
+  response.status(201).json(savedNote)
   // highlight-end
 })
 ```
 
-The catch block simply calls the _next_ function, which passes the request handling to the error handling middleware.
+You need to add the _async_ keyword at the beginning of the handler to enable the use of _async/await_ syntax. The code becomes much simpler.
 
-After making the change, all of our tests will pass once again.
+Notably, possible errors no longer need to be forwarded separately for handling. In code using promises, a possible error was passed to the error-handling middleware like this:
 
-Next, let's write tests for fetching and removing an individual note:
+```js
+  note
+    .save()
+    .then((savedNote) => {
+      response.json(savedNote)
+    })
+    .catch((error) => next(error)) // highlight-line
+```
+
+When using _async/await_ syntax, Express will [automatically call](https://expressjs.com/en/guide/error-handling.html) the error-handling middleware if an await statement throws an error or the awaited promise is rejected. This makes the final code even cleaner.
+
+**Note:** This feature is available starting from Express version 5. If you installed Express as a dependency before March 31, 2025, you might still be using version 4. You can check your project's Express version in the _package.json_ file. If you have an older version, update to version 5 with the following command:
+
+ ```bash
+ npm install express@5 
+ ```
+
+### Refactoring the route responsible for fetching a single note
+
+Next, let's write a test for viewing the details of a single note. The code highlights the actual API operation being performed:
 
 ```js
 test('a specific note can be viewed', async () => {
   const notesAtStart = await helper.notesInDb()
-
   const noteToView = notesAtStart[0]
 
 // highlight-start
@@ -725,147 +745,21 @@ test('a specific note can be viewed', async () => {
 
   assert.deepStrictEqual(resultNote.body, noteToView)
 })
-
-test('a note can be deleted', async () => {
-  const notesAtStart = await helper.notesInDb()
-  const noteToDelete = notesAtStart[0]
-
-// highlight-start
-  await api
-    .delete(`/api/notes/${noteToDelete.id}`)
-    .expect(204)
-// highlight-end
-
-  const notesAtEnd = await helper.notesInDb()
-
-  const contents = notesAtEnd.map(r => r.content)
-  assert(!contents.includes(noteToDelete.content))
-
-  assert.strictEqual(notesAtEnd.length, helper.initialNotes.length - 1)
-})
 ```
 
-Both tests share a similar structure. In the initialization phase, they fetch a note from the database. After this, the tests call the actual operation being tested, which is highlighted in the code block. Lastly, the tests verify that the outcome of the operation is as expected.
+First, the test fetches a single note from the database. Then, it checks that the specific note can be retrieved through the API. Finally, it verifies that the content of the fetched note is as expected.
 
-There is one point worth noting in the first test. Instead of the previously used method [strictEqual](https://nodejs.org/api/assert.html#assertstrictequalactual-expected-message), the method [deepStrictEqual](https://nodejs.org/api/assert.html#assertdeepstrictequalactual-expected-message) is used:
+There is one point worth noting in the test. Instead of the previously used method [strictEqual](https://nodejs.org/api/assert.html#assertstrictequalactual-expected-message), the method [deepStrictEqual](https://nodejs.org/api/assert.html#assertdeepstrictequalactual-expected-message) is used:
 
 ```js
 assert.deepStrictEqual(resultNote.body, noteToView)
 ```
 
-The reason for this is that _strictEqual_ uses the method [Object.is](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) to compare similarity, i.e. it compares whether the objects are the same. In our case, it is enough to check that the contents of the objects, i.e. the values of their fields, are the same. For this purpose _deepStrictEqual_ is suitable.
+The reason for this is that _strictEqual_ uses the method [Object.is](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) to compare similarity, i.e. it compares whether the objects are the same. In our case, we want to check that the contents of the objects, i.e. the values of their fields, are the same. For this purpose _deepStrictEqual_ is suitable.
 
-The tests pass and we can safely refactor the tested routes to use async/await:
-
-```js
-notesRouter.get('/:id', async (request, response, next) => {
-  try {
-    const note = await Note.findById(request.params.id)
-    if (note) {
-      response.json(note)
-    } else {
-      response.status(404).end()
-    }
-  } catch(exception) {
-    next(exception)
-  }
-})
-
-notesRouter.delete('/:id', async (request, response, next) => {
-  try {
-    await Note.findByIdAndDelete(request.params.id)
-    response.status(204).end()
-  } catch(exception) {
-    next(exception)
-  }
-})
-```
-
-You can find the code for our current application in its entirety in the <i>part4-4</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-4).
-
-### Eliminating the try-catch
-
-Async/await unclutters the code a bit, but the 'price' is the <i>try/catch</i> structure required for catching exceptions.
-All of the route handlers follow the same structure
+The tests pass and we can safely refactor the tested route to use async/await:
 
 ```js
-try {
-  // do the async operations here
-} catch(exception) {
-  next(exception)
-}
-```
-
-One starts to wonder if it would be possible to refactor the code to eliminate the <i>catch</i> from the methods?
-
-The [express-async-errors](https://github.com/davidbanham/express-async-errors) library has a solution for this.
-
-Let's install the library
-
-```bash
-npm install express-async-errors
-```
-
-Using the library is <i>very</i> easy.
-You introduce the library in <i>app.js</i>, _before_ you import your routes:
-
-```js
-const config = require('./utils/config')
-const express = require('express')
-require('express-async-errors') // highlight-line
-const app = express()
-const cors = require('cors')
-const notesRouter = require('./controllers/notes')
-const middleware = require('./utils/middleware')
-const logger = require('./utils/logger')
-const mongoose = require('mongoose')
-
-// ...
-
-module.exports = app
-```
-
-The 'magic' of the library allows us to eliminate the try-catch blocks completely.
-For example the route for deleting a note
-
-```js
-notesRouter.delete('/:id', async (request, response, next) => {
-  try {
-    await Note.findByIdAndDelete(request.params.id)
-    response.status(204).end()
-  } catch (exception) {
-    next(exception)
-  }
-})
-```
-
-becomes
-
-```js
-notesRouter.delete('/:id', async (request, response) => {
-  await Note.findByIdAndDelete(request.params.id)
-  response.status(204).end()
-})
-```
-
-Because of the library, we do not need the _next(exception)_ call anymore.
-The library handles everything under the hood. If an exception occurs in an <i>async</i> route, the execution is automatically passed to the error-handling middleware.
-
-The other routes become:
-
-```js
-notesRouter.post('/', async (request, response) => {
-  const body = request.body
-
-  const note = new Note({
-    content: body.content,
-    important: body.important || false,
-  })
-
-  const savedNote = await note.save()
-  response.status(201).json(savedNote)
-})
-
 notesRouter.get('/:id', async (request, response) => {
   const note = await Note.findById(request.params.id)
   if (note) {
@@ -875,6 +769,41 @@ notesRouter.get('/:id', async (request, response) => {
   }
 })
 ```
+
+### Refactoring the route responsible for deleting a note
+
+Let's also add a test for the route that handles deleting a note:
+
+```js
+test('a note can be deleted', async () => {
+  const notesAtStart = await helper.notesInDb()
+  const noteToDelete = notesAtStart[0]
+
+  await api
+    .delete(`/api/notes/${noteToDelete.id}`)
+    .expect(204)
+
+  const notesAtEnd = await helper.notesInDb()
+
+  const ids = notesAtEnd.map(n => n.id)
+  assert(!ids.includes(noteToDelete.id))
+
+  assert.strictEqual(notesAtEnd.length, helper.initialNotes.length - 1)
+})
+```
+
+The test is structured similarly to the one that checks viewing a single note. First, a single note is fetched from the database, then its deletion via the API is tested. Finally, it is verified that the note no longer exists in the database and that the total number of notes has decreased by one.
+
+The tests still pass, so we can safely proceed with refactoring the route:
+
+```js
+notesRouter.delete('/:id', async (request, response) => {
+  await Note.findByIdAndDelete(request.params.id)
+  response.status(204).end()
+})
+```
+
+You can find the code for our current application in its entirety in the <i>part4-4</i> branch of [this GitHub repository](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-4).
 
 ### Optimizing the beforeEach function
 
@@ -917,17 +846,17 @@ We save the notes stored in the array into the database inside of a _forEach_ lo
 
 The console displays the following output:
 
-<pre>
+```
 cleared
 done
 entered test
 saved
 saved
-</pre>
+```
 
 Despite our use of the async/await syntax, our solution does not work as we expected it to. The test execution begins before the database is initialized!
 
-The problem is that every iteration of the forEach loop generates an asynchronous operation, and _beforeEach_ won't wait for them to finish executing. In other words, the _await_ commands defined inside of the _forEach_ loop are not in the _beforeEach_ function, but in separate functions that _beforeEach_ will not wait for.
+The problem is that each iteration of the _forEach_ loop generates its own asynchronous operation, and the _beforeEach_ function does not wait for their completion. In other words, the await commands inside the _forEach_ loop are not part of the _beforeEach_ function but are instead in separate functions, which _beforeEach_ does not wait for. Additionally, [the _forEach_ method expects a synchronous function as its parameter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach#description), so the _async/await_ structure does not work correctly within it.
 
 Since the execution of tests begins immediately after _beforeEach_ has finished executing, the execution of tests begins before the database state is initialized.
 
@@ -950,20 +879,29 @@ The [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refere
 
 > The returned values of each promise in the array can still be accessed when using the Promise.all method. If we wait for the promises to be resolved with the _await_ syntax <em>const results = await Promise.all(promiseArray)</em>, the operation will return an array that contains the resolved values for each promise in the _promiseArray_, and they appear in the same order as the promises in the array.
 
-Promise.all executes the promises it receives in parallel. If the promises need to be executed in a particular order, this will be problematic. In situations like this, the operations can be executed inside of a [for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) block, that guarantees a specific execution order.
+`Promise.all` waits for the promises it receives to settle concurrently. If the operations need to happen in a particular order, this would be problematic. In situations like this, the operations can be executed in a [for...of loop](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) using the `await` operator, which ensures that each operation completes before the next one starts.
 
 ```js
 beforeEach(async () => {
   await Note.deleteMany({})
 
-  for (let note of helper.initialNotes) {
-    let noteObject = new Note(note)
+  for (const note of helper.initialNotes) {
+    const noteObject = new Note(note)
     await noteObject.save()
   }
 })
 ```
 
 The asynchronous nature of JavaScript can lead to surprising behavior, and for this reason, it is important to pay careful attention when using the async/await syntax. Even though the syntax makes it easier to deal with promises, it is still necessary to understand how promises work!
+
+However, there is an even simpler way to implement the _beforeEach_ function. The easiest way to handle the situation is by utilizing Mongoose's built-in method _insertMany_:
+
+```js
+beforeEach(async () => {
+  await Note.deleteMany({})
+  await Note.insertMany(helper.initialNotes) // highlight-line
+})
+```
 
 The code for our application can be found on [GitHub](https://github.com/fullstack-hy2020/part3-notes-backend/tree/part4-5), branch <i>part4-5</i>.
 
@@ -983,7 +921,7 @@ Full stack development is <i> extremely hard</i>, that is why I will use all the
 - <i>I will write lots of _console.log_ statements to make sure I understand how the code and the tests behave and to help pinpoint problems</i>
 - If my code does not work, I will not write more code. Instead, I start deleting the code until it works or just return to a state when everything is still working
 - <i>If a test does not pass, I make sure that the tested functionality for sure works in the application</i>
-- When I ask for help in the course Discord channel or elsewhere I formulate my questions properly, see [here](https://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord) how to ask for help
+- When I ask for help in the course Discord channel or elsewhere I formulate my questions properly, see [how to ask for help](https://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord)
 
 <div class="tasks">
 
@@ -1034,18 +972,17 @@ Our test coverage is currently lacking. Some requests like <i>GET /api/notes/:id
 Below is an example of the test file after making some minor improvements:
 
 ```js
-const { test, after, beforeEach, describe } = require('node:test')
 const assert = require('node:assert')
+const { test, after, beforeEach, describe } = require('node:test')
 const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
-const api = supertest(app)
-
 const helper = require('./test_helper')
-
 const Note = require('../models/note')
 
-describe('when there are some notes saved initially', () => {
+const api = supertest(app)
+
+describe('when there is initially some notes saved', () => {
   beforeEach(async () => {
     await Note.deleteMany({})
     await Note.insertMany(helper.initialNotes)
@@ -1067,15 +1004,13 @@ describe('when there are some notes saved initially', () => {
   test('a specific note is within the returned notes', async () => {
     const response = await api.get('/api/notes')
 
-    const contents = response.body.map(r => r.content)
-    assert(contents.includes('Browser can execute only JavaScript'))
+    const contents = response.body.map(e => e.content)
+    assert(contents.includes('HTML is easy'))
   })
 
   describe('viewing a specific note', () => {
-
     test('succeeds with a valid id', async () => {
       const notesAtStart = await helper.notesInDb()
-
       const noteToView = notesAtStart[0]
 
       const resultNote = await api
@@ -1089,17 +1024,13 @@ describe('when there are some notes saved initially', () => {
     test('fails with statuscode 404 if note does not exist', async () => {
       const validNonexistingId = await helper.nonExistingId()
 
-      await api
-        .get(`/api/notes/${validNonexistingId}`)
-        .expect(404)
+      await api.get(`/api/notes/${validNonexistingId}`).expect(404)
     })
 
     test('fails with statuscode 400 id is invalid', async () => {
       const invalidId = '5a3d5da59070081a82a3445'
 
-      await api
-        .get(`/api/notes/${invalidId}`)
-        .expect(400)
+      await api.get(`/api/notes/${invalidId}`).expect(400)
     })
   })
 
@@ -1124,14 +1055,9 @@ describe('when there are some notes saved initially', () => {
     })
 
     test('fails with status code 400 if data invalid', async () => {
-      const newNote = {
-        important: true
-      }
+      const newNote = { important: true }
 
-      await api
-        .post('/api/notes')
-        .send(newNote)
-        .expect(400)
+      await api.post('/api/notes').send(newNote).expect(400)
 
       const notesAtEnd = await helper.notesInDb()
 
@@ -1144,16 +1070,14 @@ describe('when there are some notes saved initially', () => {
       const notesAtStart = await helper.notesInDb()
       const noteToDelete = notesAtStart[0]
 
-      await api
-        .delete(`/api/notes/${noteToDelete.id}`)
-        .expect(204)
+      await api.delete(`/api/notes/${noteToDelete.id}`).expect(204)
 
       const notesAtEnd = await helper.notesInDb()
 
-      assert.strictEqual(notesAtEnd.length, helper.initialNotes.length - 1)
+      const ids = notesAtEnd.map(n => n.id)
+      assert(!ids.includes(noteToDelete.id))
 
-      const contents = notesAtEnd.map(r => r.content)
-      assert(!contents.includes(noteToDelete.content))
+      assert.strictEqual(notesAtEnd.length, helper.initialNotes.length - 1)
     })
   })
 })
@@ -1165,7 +1089,7 @@ after(async () => {
 
 The test output in the console is grouped according to the <i>describe</i> blocks:
 
-![node:test output showing grouped describe blocks](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/7new.png)
+![node:test output showing grouped describe blocks](/learn/fullstackopen/img/i-4-7new.webp)
 
 There is still room for improvement, but it is time to move forward.
 

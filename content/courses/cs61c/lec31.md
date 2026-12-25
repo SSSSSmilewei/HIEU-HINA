@@ -19,9 +19,9 @@
 
 ### 并行：软件 vs. 硬件
 
-由于处理器设计突然转向并行，涉及并行时会出现非常多密切相关的术语。tab-hw-sw-parallelism 改编自 P&H 6.1，用于澄清软件与硬件中所用术语的区别。最大的困惑通常是 **并发** 与 **并行** 之间的区别。[^stackoverflow]
+由于处理器设计突然转向并行，涉及并行时会出现非常多密切相关的术语。下表改编自 P&H 6.1，用于澄清软件与硬件中所用术语的区别。最大的困惑通常是 **并发** 与 **并行** 之间的区别。[^stackoverflow]
 
-[^stackoverflow]: For more about concurrency and parallelism, see [StackOverflow](https://stackoverflow.com/questions/1050222/what-is-the-difference-between-concurrency-and-parallelism).
+[^stackoverflow]: 关于并发与并行的更多内容，见 [StackOverflow](https://stackoverflow.com/questions/1050222/what-is-the-difference-between-concurrency-and-parallelism)。
 
 <style>
     .hwsw-table {
@@ -44,24 +44,24 @@
     <thead>
         <tr>
             <th></th>
-            <th colspan="2">Software</th>
+            <th colspan="2">软件</th>
         </tr>
         <tr>
-            <th class="label-cell">Hardware</th>
-            <th>Sequential</th>
-            <th>Concurrent</th>
+            <th class="label-cell">硬件</th>
+            <th>顺序</th>
+            <th>并发</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td class="label-cell"><b>Serial</b></td>
-            <td>Basic matrix multiply running on single-core system</td>
-            <td>Operating System running on single-core system</td>
+            <td class="label-cell"><b>串行</b></td>
+            <td>在单核系统上运行的基本矩阵乘法</td>
+            <td>在单核系统上运行的操作系统</td>
         </tr>
         <tr>
-            <td class="label-cell"><b>Parallel</b></td>
-            <td>Basic matrix multiply running on modern laptop</td>
-            <td>Operating System running on modern laptop</td>
+            <td class="label-cell"><b>并行</b></td>
+            <td>在现代笔记本电脑上运行的基本矩阵乘法</td>
+            <td>在现代笔记本电脑上运行的操作系统</td>
         </tr>
     </tbody>
 </table>
@@ -77,9 +77,9 @@
 
 ### Flynn 分类法
 
-现在让我们转向使用 **Flynn's Taxonomy** 对串行和并行 **硬件** 进行分类。[^flynn] tab-flynn-taxonomy 中有四个条目，它们基于 **数据流** 和 **指令流** 对不同级别的并行性进行分类。
+现在让我们转向使用 **Flynn's Taxonomy** 对串行和并行 **硬件** 进行分类。[^flynn]下表中有四个条目，它们基于 **数据流** 和 **指令流** 对不同级别的并行性进行分类。
 
-[^flynn]: Professor Michael J. Flynn was Professor Emeritus at Stanford University. In 1962, he proposed a taxonomy of computer architectures. Flynn's taxonomy is still used today to describe modern processors. [Wikipedia](https://en.wikipedia.org/wiki/Flynn%27s_taxonomy)
+[^flynn]: Michael J. Flynn 教授曾任斯坦福大学荣休教授。他于 1962 年提出了一种计算机体系结构分类法，这一 Flynn 分类法至今仍用于描述现代处理器。[Wikipedia](https://en.wikipedia.org/wiki/Flynn%27s_taxonomy)
 
 <style>
     .flynn-table {
@@ -102,22 +102,22 @@
     <thead>
         <tr>
             <th></th>
-            <th colspan="2">Data Streams</th>
+            <th colspan="2">数据流</th>
         </tr>
         <tr>
-            <th class="label-cell">Instruction Streams</th>
-            <th>Single</th>
-            <th>Multiple</th>
+            <th class="label-cell">指令流</th>
+            <th>单</th>
+            <th>多</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td class="label-cell"><b>Single</b></td>
+            <td class="label-cell"><b>单</b></td>
             <td>SISD</td>
             <td>SIMD</td>
         </tr>
         <tr>
-            <td class="label-cell"><b>Multiple</b></td>
+            <td class="label-cell"><b>多</b></td>
             <td>MISD</td>
             <td>MIMD</td>
         </tr>
@@ -130,8 +130,6 @@
 * [MIMD](#fig-mimd)（**Multiple Instruction, Multiple Data**，读作“MIM-dee”）：多个自主处理器同时在不同数据上执行不同指令。
 
 切换下面的标签页，以查看每种体系结构的示例。
-
-<!-- start grid -->
 
 **【SISD】**
 
@@ -159,7 +157,7 @@
 * Intel SIMD 指令扩展（参见后面关于 [Intel intrinsics](#sec-intrinsics) 的章节）
 * NVIDIA 图形处理器（GPU）[^nvidia]
 
-[^nvidia]: See [NVIDIA Graphics Cards](https://www.nvidia.com/en-us/geforce/graphics-cards/).
+[^nvidia]: 参见 [NVIDIA 显卡](https://www.nvidia.com/en-us/geforce/graphics-cards/)。
 
 **【MISD】**
 
@@ -187,15 +185,13 @@
 * 多核处理器（例如现代笔记本电脑）
 * 仓库级计算机（例如数据中心）
 
-<!-- end grid -->
-
 (#sec-spmd)=
 
 > **注**：最常见的是什么？
 >
 > SISD 是我们在 CS 61C 中到目前为止所做的内容。然而，在现代体系结构中，**SIMD 和 MIMD** 是当今最常见的——通常二者同时存在于同一系统中。[^spmd]
 
-[^spmd]: For what it's worth, most programs written today assume a SPMD (single program, multiple data) model. With SPMD, we write a single program that uses multiple degrees of parallelism across processors of a MIMD computer with some cross-processor coordination.
+[^spmd]: 顺带一提，如今编写的大多数程序都采用 SPMD（单程序多数据）模型。在 SPMD 中，我们编写一个程序，它在 MIMD 计算机的多个处理器上利用多层次的并行性，并进行一定的跨处理器协调。
 
 在接下来的几讲中，我们将探索这些体系结构，并编写利用可用硬件并行的程序。敬请期待！！！
 
@@ -218,13 +214,13 @@
 
 SIMD 架构利用**数据级并行**（Data-Level Parallelism，DLP），同时操作多个数据流。SIMD 指令不是一次对一个数进行运算，而是一次在单个时钟周期内对多个数进行运算。
 
-**SIMD 加法**：fig-simd-add 将 SIMD 加法与标量加法进行比较。在标量一侧，我们取一条 `add` 指令，并将其应用于一对操作数 `A` 和 `B`。在 SIMD 一侧，我们执行**向量加法**：我们仍然取一条 `add` 指令，但现在我们对向量 `A` 和 `B` 逐元素执行向量加法。对于 fig-simd-add 中的八元素**向量**，向量加法因此对*八*对操作数（“多数据”）执行*一次*加法（“单指令”）。
+**SIMD 加法**：下图将 SIMD 加法与标量加法进行比较。在标量一侧，我们取一条 `add` 指令，并将其应用于一对操作数 `A` 和 `B`。在 SIMD 一侧，我们执行**向量加法**：我们仍然取一条 `add` 指令，但现在我们对向量 `A` 和 `B` 逐元素执行向量加法。对于下图中的八元素**向量**，向量加法因此对*八*对操作数（“多数据”）执行*一次*加法（“单指令”）。
 
 ![SIMD 与标量加法的并排比较。左侧：八条并行通道绘制为成对分段，因此一条加法指令可同时更新八个独立和。右侧：单次加法对一个 A 操作数和一个 B 操作数进行运算，产生一个结果。标签和通道分组清楚表明，SIMD 在许多数据元素上分摊译码和发射成本，而标量每条指令只发出一个结果。](https://notes.cs61c.org/content/parallel-dlp/images/simd-add.png)
 
 *(左) SIMD 加法；(右) 标量加法。*
 
-**SIMD 乘法**：一种常见的向量操作是将某个系数向量 `c` 与某个数据向量 `x` 逐元素相乘。虽然这可以在标量模式下用循环完成（fig-simd-mul），但向量乘法同样会加载一条乘法指令并将其应用于向量内的多对操作数。
+**SIMD 乘法**：一种常见的向量操作是将某个系数向量 `c` 与某个数据向量 `x` 逐元素相乘。虽然这可以在标量模式下用循环完成（下图），但向量乘法同样会加载一条乘法指令并将其应用于向量内的多对操作数。
 
 ![上半部分：Python、C 和 Snap! 中的简短代码片段，展示向量化乘法惯用法。下半部分：示意图，其中四条并排的操作数通道送入逐元素乘法，这些乘法合并为一个四宽结果寄存器块。这种并置突出表明，一次向量化乘法映射为多个一起执行的标量乘积。](https://notes.cs61c.org/content/parallel-dlp/images/simd-mul.png)
 
@@ -233,7 +229,7 @@ SIMD 架构利用**数据级并行**（Data-Level Parallelism，DLP），同时�
 > **注**：SIMD 性能提升
 >
 > * 我们不再多次取指并译码同一条指令，而是只取指并译码该指令一次。
-> * 向量操作（例如逐元素加法、逐元素乘法）在不同数据流之间是相互独立的。在 fig-simd-mul 中，一对操作数相乘的结果不会影响同一向量中另一对操作数相乘的结果。
+> * 向量操作（例如逐元素加法、逐元素乘法）在不同数据流之间是相互独立的。在上图中，一对操作数相乘的结果不会影响同一向量中另一对操作数相乘的结果。
 > * 由于空间局部性，内存访问可以流水线化/并发进行。我们可以从内存层次结构中加载一块数据，并行地对这块数据进行操作，然后一次性将这块数据存回内存层次结构。
 >
 
@@ -243,7 +239,7 @@ SIMD 架构利用**数据级并行**（Data-Level Parallelism，DLP），同时�
 
 [^vector-vs-simd]: SIMD 体系结构和向量体系结构不同，但这种区别超出了本课程的范围。对于好奇的读者，大多数现代向量体系结构支持“reduce-add”操作，该操作将向量的元素求和为一个标量结果。SIMD 体系结构不支持这种标量结果操作。来自 [Wikipedia](https://en.wikipedia.org/wiki/Vector_processor)：“纯（固定宽度、无谓词执行）SIMD 常被错误地称为‘vector’（因为 SIMD 处理的数据恰好是向量）。”
 
-[^bits]: Remember, standardized bytes/words wasn't around back then.
+[^bits]: 别忘了，那时候还没有标准化的字节和字。
 
 ![合成幻灯片，其中包含早期 SIMD 相关系统的水平时间线（包括 MIT Lincoln Lab TX-2 里程碑），旁边是一个小表格，概述了与这些系统共存的寄存器宽度或内建寄存器系列。时间线刻度和表头足够清晰，可在硬件能力旁传达时间顺序进展。](https://notes.cs61c.org/content/parallel-dlp/images/simd-ext.png)
 
@@ -257,11 +253,11 @@ SIMD 架构利用**数据级并行**（Data-Level Parallelism，DLP），同时�
 
 SIMD 架构在 20 世纪 90 年代末被引入 Intel 计算机时获得了广泛的商业应用。[^intel] 当时，越来越多的消费者在 PC 上运行越来越多的多媒体应用。[^pc] 这些音频和视频应用需要媒体应用，而媒体应用通常涉及一维向量或二维矩阵。
 
-因此，实现了执行如图 fig-simd-ops 所示操作的 SIMD 架构。这些操作会在宽寄存器中有两个源操作数，对这些宽寄存器应用该操作，然后将结果写入目标宽寄存器。
+因此，实现了执行如下图所示操作的 SIMD 架构。这些操作会在宽寄存器中有两个源操作数，对这些宽寄存器应用该操作，然后将结果写入目标宽寄存器。
 
-[^pc]: Personal Computers, not program counters.
+[^pc]: 这里指个人计算机（Personal Computer），不是程序计数器。
 
-[^intel]: See: Intel [Advanced Digtal Media Boost](https://intelmicrotech.blogspot.com/2009/11/intel-advanced-digital-media-boost.html) from 2009.
+[^intel]: 参见 Intel 2009 年的 [Advanced Digtal Media Boost](https://intelmicrotech.blogspot.com/2009/11/intel-advanced-digital-media-boost.html)。
 
 ![SIMD 算术指令的框图，具有四个并行通道。两个源 SIMD 寄存器分别标记为 X3 到 X0 和 Y3 到 Y0；每个通道馈入一个专用运算符气泡（加法、乘法或其他 OP），绘制在源下方。右侧的目标 SIMD 寄存器收集通道输出 X3 OP Y3 到 X0 OP Y0，强调各通道具有相同的操作码语义。](https://notes.cs61c.org/content/parallel-dlp/images/simd-ops.png)
 
@@ -271,7 +267,7 @@ SIMD 架构在 20 世纪 90 年代末被引入 Intel 计算机时获得了广泛
 
 Intel SIMD 指令集架构（ISA）是基础 Intel x86/x87 架构的**扩展**。Intel SIMD 扩展的命名随着功能变化而变化。每隔几年，就会出现新指令、更宽的寄存器和更多并行性。
 
-fig-intel-evolution 展示了不同 Intel SIMD ISA 随时间的变化。
+下图展示了不同 Intel SIMD ISA 随时间的变化。
 
 * MMX（Multimedia Extension）是 Intel Pentium 2 处理器（1997）中首个基于 64 位寄存器的 SIMD 扩展。
 * SSE（Streaming SIMD Extension）使用 128 位寄存器，首次出现在 Pentium 3 和 4（1999-2000）。
@@ -318,11 +314,13 @@ fig-intel-evolution 展示了不同 Intel SIMD ISA 随时间的变化。
 
 ### DGEMM 7：朴素 SIMD DGEMM
 
-有了执行 SIMD 乘法的能力，我们很容易想用新的 256 位宽寄存器加载 A 的行块和 B 的列块，以进行点积所需的逐元素乘法，如图 fig-dgemm-simd-naive 所示。
+有了执行 SIMD 乘法的能力，我们很容易想用新的 256 位宽寄存器加载 A 的行块和 B 的列块，以进行点积所需的逐元素乘法，如下图所示。
 
 ![使用三个分别标记为 A、B 和 C 的矩阵面板展示朴素 SIMD DGEMM 的示意图。A 的第 0 行和 B 的若干列被勾勒或加阴影，以显示在一步点积中哪些操作数会加载到宽 SIMD 寄存器中；元素 C[0,0] 被强调为累加器槽位。该图展示了将同一点积中的若干独立乘法打包到一个 SIMD 指令流中，然后再求和到 C 中。](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-naive.png)
 
-*“朴素”SIMD DGEMM 利用 SIMD 架构寄存器在单个点积_内部_并行化乘法。勾勒出的方框表示哪些值被加载到 256 位宽寄存器中。[^block-assumption] [^block-assumption]: 在 fig-dgemm-simd-naive 中，我们假设缓存具有 256 位块。这延续了我们[缓存分块讨论](#sec-cache-blocking)中的缓存假设。*
+*“朴素”SIMD DGEMM 利用 SIMD 架构寄存器在单个点积_内部_并行化乘法。勾勒出的方框表示哪些值被加载到 256 位宽寄存器中。[^block-assumption]*
+
+[^block-assumption]: 在上图中，我们假设缓存具有 256 位块。这延续了我们[缓存分块讨论](#sec-cache-blocking)中的缓存假设。
 
 这种朴素 SIMD 实现比我们的朴素 DGEMM 表现更好，但比在 C 中使用 `register` 关键字指定窄寄存器更差：
 
@@ -355,19 +353,28 @@ simd,transpose: 0.275622 seconds
 
 回想一下，cache 分块是对我们的算法进行任何重新设计以调整内存访问。[之前](#sec-cache-blocking-tiling)，我们讨论了矩阵乘法的子矩阵分块方法——其中我们用当前的一组 A 的行和一组 B 的列来计算 C 的多个元素。
 
-在图 fig-dgemm-simd-block 中，我们假设标量与向量的乘积可以作为一个向量运算来计算，前提是将该标量复制到长度相同的向量的每个元素中。
+在下图中，我们假设标量与向量的乘积可以作为一个向量运算来计算，前提是将该标量复制到长度相同的向量的每个元素中。
 
 ![分块 SIMD 矩阵乘法示意图，分为左右两个区域。左：C 的一行，从 C[i,j] 开始并行累加四个相邻元素。右：云状分组，其中 B 第 k 行的四个元素由标量 A[i,k] 缩放，并在各次 k 迭代中求和；箭头或索引表示内层 k 循环。两个面板共同展示了一个分块如何在每一步更新 C 条目的短向量时复用 A 和 B 数据。](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-block.png)
 
 *通过迭代地将 B 的第 $k$ 行中四个元素（从 $B_{kj}$ 开始）用 $A_{ik}$ 缩放后的结果相加，计算 C 的四个元素（从 $C_{ij}$ 开始）。*
 
-我们可以将这一思路扩展为图 fig-simd-dgemm-animate 所示的分块 SIMD 方法。
+我们可以将这一思路扩展为上图所示的分块 SIMD 方法。
 
 > 🎥 官方讲座视频（YouTube）：《逐步讲解分块 SIMD `dgemm` 矩阵乘法的幻灯片，如本节所述。》<https://docs.google.com/presentation/d/e/2PACX-1vQmMcdwMl4VdgEpOtv6WFcddT58fZmS6APz_ZPHzDX4LasA6KPpDdgOZGdtShY4J4cdS3htIpi4wSZz/pubembed?start=false&loop=false>
 
 *SIMD `dgemm` 分块矩阵乘法。带轮廓的方框表示哪些值被加载到 256 位宽的寄存器中。使用菜单栏逐步浏览动画，或访问[原始 Google Slides](https://docs.google.com/presentation/d/1luqaX7cXBd158mvN9ZJDBcNa5O2MK4aWIZcrm1wsXeo/edit?usp=sharing)。*
 
-
+> **注**：查看讲解
+>
+> 上图展示了一个 8×8 矩阵乘法。
+>
+> 1. `i = 0`。计算 $j = 0, 1, 2, 3$ 时的元素 $C_{0j}$，记为 $\vec{c}$。记 $\vec{b}$ 为 $B$ 第 $k$ 行的对应部分。
+>
+>     1a 到 1h：循环遍历 $k = 0, ..., 7$。计算 $A_{ik} \cdot \vec{b}$ 的结果，并累加到 $\vec{c}$ 的四个元素上。
+> 1. 仍是 `i = 0`。接下来计算 $j = 4, 5, 6, 7$ 时的元素 $C_{0j}$，记为 $\vec{c}$。记 $\vec{b}$ 为 $B$ 第 $k$ 行的对应部分。同样，遍历下标 $k$，把得到的标量乘向量结果累加到 $\vec{c}$ 的元素上。
+> 1. `i = 1`。计算 $j = 0, 1, 2, 3$ 时的元素 $C_{1j}$。
+> 1. `i = 1`。计算 $j = 4, 5, 6, 7$ 时的元素 $C_{1j}$。
 
 “分块（tiled）”缓存分块 SIMD 方法的性能略差于转置 SIMD 方法。
 
@@ -381,7 +388,7 @@ simd,tiled:     0.356344 seconds
 
 ### DGEMM 10：GCC 优化
 
-最后，让我们使用不同的 `gcc` 优化标志进行编译。在 tab-dgemm-gcc-simd 中可以看到，即使使用像 `-O1` 这样温和的 `gcc` 优化，SIMD 也远远优于任何 SISD 方法。
+最后，让我们使用不同的 `gcc` 优化标志进行编译。在下表中可以看到，即使使用像 `-O1` 这样温和的 `gcc` 优化，SIMD 也远远优于任何 SISD 方法。
 
 *不同优化标志下的 DGEMM SIMD 运行时间（秒）。*
 
@@ -526,28 +533,6 @@ static inline avx256_t avx_mul_add(avx256_t A, avx256_t B, avx256_t C) {
 }
 ```
 
-<!-- 
-
-:::{figure} images/simd-col-major.png
-:label: fig-simd-col-major
-:width: 100%
-:alt: "On the left: cloud symbol encompassing a 4-element column vector times a single element. On the right, two column vectors multiplied together, the first identical to the original column vector, and the second is a new 4-element column vector set with four copies of the original single element. A right-pointing arrow connects the two sides and is labeled vec_setnum."
-
-SIMD Scalar `dgemm` Matrix Multiplication - result stored in column major order.
-:::
-
-:::{table} SIMD Pseudo Functions and their Descriptions
-:label: tab-simd-funcs
-
-| SIMD Pseudo Functions | Description |
-| :--- | :--- |
-| `vector vec_load(double *A);` | Loads four doubles at memory address A into a vector. | 
-| `void vec_store(double *dst, vector src);` | Stores `src` to `dst`. |
-| `vector vec_setnum(double num);` | Creates a vector where every element is equal to `num`. |
-| `vector vec_add(vector A, vector B);` | Returns the result of adding A and B element-wise. |
-
-::: -->
-
 ## Intel Intrinsics
 
 ### 学习成果
@@ -570,13 +555,13 @@ SIMD 指令作为基础指令集的扩展，不同系统支持不同的 SIMD 指
 
 #### Intel SIMD 寄存器
 
-Intel SIMD 架构使用的“宽”寄存器与 x86/x87 中使用的通用寄存器和浮点寄存器是分开的。例如，SSE2 扩展具有 128-bit 寄存器。如图 fig-intel-simd-regs 所示，这些 128-bit 宽的寄存器可以按不同方式解释为**打包**的值：两个 64-bit 字、四个 32-bit 字，等等。
+Intel SIMD 架构使用的“宽”寄存器与 x86/x87 中使用的通用寄存器和浮点寄存器是分开的。例如，SSE2 扩展具有 128-bit 寄存器。如下图所示，这些 128-bit 宽的寄存器可以按不同方式解释为**打包**的值：两个 64-bit 字、四个 32-bit 字，等等。
 
 ![图：比较相同的物理寄存器位在 SSE 与 AVX 下如何被解释。上方图示：128 位 XMM 通道以堆叠矩形展示，列举了诸如四个单精度浮点数、两个双精度浮点数、十六个字节、八个 16 位字、四个 32 位双字、两个 64 位四字或一个 128 位块的打包方式。下方图示：256 位 YMM 通道展示了并排打包的八个浮点数或四个双精度浮点数。标签标明每个通道的位宽，以便读者将内建类型映射到寄存器图示。](https://notes.cs61c.org/content/parallel-dlp/images/intel-simd-regs.png)
 
 *Intel SSE/AVX-128 的 128-bit-wide 寄存器和 AVX 的 256-bit-wide 寄存器可打包不同数量的数据类型。在 Intel 架构中，字是 16-bits，因此单精度浮点数是双字（32bit），双精度浮点数是四字（64-bit）。*
 
-作为附注，来自旧扩展的寄存器作用于现代扩展的低位，如图 fig-intel-simd-regs-compatible 所示。
+作为附注，来自旧扩展的寄存器作用于现代扩展的低位，如下图所示。
 
 ![AVX YMM 与旧版 XMM 寄存器的兼容性示意图。前景：三个宽 YMM 寄存器块（圆点暗示更大的物理寄存器堆），每个跨越 256 bits。背景：淡淡的半宽 XMM 覆盖层仅占据每个 YMM 的低 128 bits，表明 SSE 指令仍针对较低通道，而 AVX 指令可使用完整宽度。箭头或阴影阐明 XMM 与 YMM 名称之间的别名关系。](https://notes.cs61c.org/content/parallel-dlp/images/intel-simd-regs-compatible.png)
 
@@ -664,7 +649,7 @@ C 具有带类型的变量（与汇编不同，汇编只有存储位的硬件寄
 
 ### 理解 Intel Intrinsics 格式
 
-幸运的是，大多数 Intel intrinsic 过程和数据类型都采用类似的格式。fig-intrinsics-format 提供了一个指南。
+幸运的是，大多数 Intel intrinsic 过程和数据类型都采用类似的格式。下图提供了一个指南。
 
 ![关于 Intel intrinsic 命名约定的教学海报，包含三个堆叠面板。顶部：通用模板字符串 _mm<width>_<operation>_<element type>，并解释每个以下划线分隔的字段。中部：示例 _mm256_add_epi32，展示 256 位向量内的八个 32 位有符号整数通道，以及该助记符如何编码宽度、add 和打包的 32 位整数。底部：加载示例，目标是一个包含四个 32 位浮点数的 128 位寄存器，包括由 intrinsic 后缀隐含的内存对齐提示。](https://notes.cs61c.org/content/parallel-dlp/images/intrinsics-format.png)
 
@@ -672,7 +657,7 @@ C 具有带类型的变量（与汇编不同，汇编只有存储位的硬件寄
 
 > **注**：显示解释
 >
-> 在 fig-intrinsics-format 中，我们看到 intrinsic 签名遵循以下形式：`_mm<register_width>_<instruction>_<datatype>`。[^epi]
+> 在上图中，我们看到 intrinsic 签名遵循以下形式：`_mm<register_width>_<instruction>_<datatype>`。[^epi]
 >
 > [^epi]: `p` 在 `epi32` 和 `ps` 中表示“packed”。`e` 在 `epi32` 中很可能表示“extended”（例如，从 MMX 到 SSE），而 `s` 在 `si64` 中很可能表示“scalar”。[Stack Overflow](https://stackoverflow.com/questions/70911872/what-are-the-names-and-meanings-of-the-intrinsic-vector-element-types-like-epi6)
 >
@@ -686,7 +671,7 @@ C 具有带类型的变量（与汇编不同，汇编只有存储位的硬件寄
 
 > **提示**：阅读 Intel Intrinsics 文档
 >
-> 熟悉 Intel Intrinsics 的最佳方式是理解 fig-intrinsics-format，并随时备好文档：[Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
+> 熟悉 Intel Intrinsics 的最佳方式是理解上图，并随时备好文档：[Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
 >
 
 ### 示例
@@ -796,7 +781,7 @@ int simd_example_sse() {
 >
 > 换句话说，`_mm_loadu_si128` 更灵活，允许加载未在内存中对齐到（Intel 字）边界的打包值。`_mm_loadu_si128` 比 `_mm_load_si128` 慢。
 
-tab-simd-intel 描述了一些更常见的操作。注意，我们这里使用 `vector` 伪代码；这与许多期末考试示例一致。
+下表描述了一些更常见的操作。注意，我们这里使用 `vector` 伪代码；这与许多期末考试示例一致。
 
 | SIMD 伪代码 | Intel Intrinsic（SSE 或 AVX） | 描述 |
 | :--- | :--- | :--- |
@@ -814,8 +799,6 @@ tab-simd-intel 描述了一些更常见的操作。注意，我们这里使用 `
 * 尝试对未对齐地址使用 `_mm_load` 或 `_mm_store`
   * 如果必须这样做，请使用 `loadu` 或 `storeu`，或者尝试让你的地址对齐。
   * 对于 `malloc`s，`aligned_alloc`（来自 C `<stdlib.h>`，C11 或更高版本）会给你一个对齐的地址。
-
-<!-- * For local variables, you can set an attribute. -->
 
 * 忘记“尾部”情况
   * 如果你的数据不是长度为你 SIMD 寄存器大小（例如 4）的倍数的数组，你需要逐个处理数据集的最后几次迭代，而不是例如一次处理 4 个。

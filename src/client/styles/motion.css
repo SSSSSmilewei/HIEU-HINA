@@ -19,6 +19,16 @@
   --m-spring-d: 300ms;
   --m-effect: linear(0, 0.0698, 0.2129, 0.3696, 0.5129, 0.6331, 0.7287, 0.8023, 0.8576, 0.8984, 0.9281, 0.9494, 0.9646, 0.9754, 0.9829, 0.9882, 0.9919, 0.9944, 0.9962, 0.9974, 1);
   --m-effect-d: 215ms;
+  /* 循环的加载和提示动画：转一圈、闪一次、呼吸一次 */
+  --m-loop-spin: 700ms;
+  --m-loop-loader: 1.6s;
+  --m-loop-shimmer: 1.4s;
+  --m-loop-breathe: 1.6s;
+  --m-loop-pulse: 2.4s;
+  /* 「完成时刻」：打勾描边、圆环走满、签到成功页；错开进场每格相差一步 */
+  --m-loop-deco: 40s;
+  --m-draw: 900ms;
+  --m-step: 40ms;
 }
 
 /* 页内标签的内容区（components/TabSlide.tsx）：不改变原来的排版 */
@@ -186,5 +196,7 @@
     --m-spring-fast-d: 0ms;
     --m-spring-d: 0ms;
     --m-effect-d: 0ms;
+    --m-draw: 0ms;
+    --m-step: 0ms;
   }
 }

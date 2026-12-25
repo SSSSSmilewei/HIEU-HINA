@@ -112,7 +112,7 @@ $$
 \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & i & -1 & -i \\ 1 & -1 & 1 & -1 \\ 1 & -i & -1 & i \end{bmatrix} \begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 4 \\ 0 \\ 0 \\ 0 \end{bmatrix} = 4\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix}.
 $$
 
-因为 $\frac{1}{\sqrt{n}}F_n$ 是酉矩阵，乘以 $F_n$（准确地说是 $F_n^H$）再除以数 $n$，就能把变换逆转回来。（这个例子里的向量都是实的，所以乘 $F_n$ 和乘 $F_n^H$ 结果相同。）
+因为 $\frac{1}{\sqrt{n}}F_n$ 是酉矩阵，乘以 $F_n$ 再除以数 $n$，就能把变换逆转回来。（译注：准确地说应乘以 $F_n^H$；这个例子里的向量都是实的，所以乘 $F_n$ 和乘 $F_n^H$ 结果相同。）
 
 ## 快速傅里叶变换
 

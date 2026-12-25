@@ -6,9 +6,9 @@ If you have already finished reading the first four sections, you can smoothly o
 
 ## Local testing
 
-!> Local testing is very important! Please be sure to complete it carefully.
-<br><br>
-Compiler practice is different from other courses that also use an OJ: what you submit to the OJ is not a single code file, but a complete compiler project. If you do not test/debug in advance in the local lab environment, after submitting to the online judge, you may encounter many problems that leave you at a loss.
+> **Warning:** Local testing is very important! Please be sure to complete it carefully.
+>
+> Compiler practice is different from other courses that also use an OJ: what you submit to the OJ is not a single code file, but a complete compiler project. If you do not test/debug in advance in the local lab environment, after submitting to the online judge, you may encounter many problems that leave you at a loss.
 
 Assuming you have completed [Docker configuration](https://pku-minic.github.io/online-doc/#/lv0-env-config/docker), you can run:
 
@@ -35,9 +35,9 @@ At the beginning of the semester, we will send accounts for the online evaluatio
 
 You can use the issued account to log in to the code hosting platform of the evaluation platform ([eduxiji.gitlab.net](https://gitlab.eduxiji.net)), and then create a new repo. After that, you can submit code to the code hosting platform following the general Git workflow.
 
-!> **Warning:** Be sure to set the visibility of the repo you create to “Private”, otherwise everyone will be able to see the code you submit on the platform!
-<br><br>
-In addition, the platform's GitLab **does not support SSH login**. When cloning repositories from the platform or submitting code to the platform, please be sure to use HTTPS.
+> **Warning:** Be sure to set the visibility of the repo you create to “Private”, otherwise everyone will be able to see the code you submit on the platform!
+>
+> In addition, the platform's GitLab **does not support SSH login**. When cloning repositories from the platform or submitting code to the platform, please be sure to use HTTPS.
 
 ## Online Evaluation
 

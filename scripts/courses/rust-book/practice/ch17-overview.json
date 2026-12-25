@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-conc-par",
+  "type": "choice",
+  "origin": "review",
+  "title": "并发与并行",
+  "prompt": "一个人在两项任务之间来回切换，属于什么？",
+  "options": [
+   "并发（concurrency）",
+   "并行（parallelism）",
+   "两者都不是"
+  ],
+  "answer": 0,
+  "explain": "并行需要多个执行者同时推进；并发是交替推进。"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-stable-def",
+  "type": "choice",
+  "origin": "review",
+  "title": "什么是稳定",
+  "prompt": "按年龄对 `(A,19)、(B,18)、(C,21)、(D,19)` 做**稳定**排序，结果是？",
+  "options": [
+   "B、A、D、C",
+   "B、D、A、C",
+   "A、B、C、D",
+   "C、A、D、B"
+  ],
+  "answer": 0,
+  "explain": "稳定排序保持相等元素原来的先后：A 原本在 D 前面，排序后仍在前面。"
+ },
+ {
+  "id": "q-compare-bound",
+  "type": "choice",
+  "origin": "review",
+  "title": "比较排序下界",
+  "prompt": "基于比较的排序算法，最坏时间复杂度的下界是？",
+  "options": [
+   "$\\Omega(n \\log n)$",
+   "$\\Omega(n)$",
+   "$\\Omega(n^2)$",
+   "$\\Omega(\\log n)$"
+  ],
+  "answer": 0,
+  "explain": "只靠两两比较，最坏情况至少需要约 $n\\log n$ 次。计数排序能到线性，是因为它不靠比较。"
+ }
+]

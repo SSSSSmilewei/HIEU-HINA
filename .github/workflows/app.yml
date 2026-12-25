@@ -93,6 +93,27 @@ jobs:
       # 联网、安装更新的权限和应用名等平台配置（tool/platform_setup.sh）
       - run: bash tool/platform_setup.sh
       - run: flutter pub get
+      # 安卓只允许同一个证书签的新版覆盖旧版，所以正式发布必须用仓库密钥里那个固定证书（生成和保存办法见 docs/app.md）。
+      # 没配密钥时：试用包照常打（调试证书），要发布 Release 就直接失败，免得又发出一个没法升级的安装包。
+      - name: 准备签名证书
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          RELEASING: ${{ startsWith(github.ref, 'refs/tags/app-v') || (github.event_name == 'workflow_dispatch' && inputs.release) }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/hiana.jks"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/hiana.jks"
+              echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "ANDROID_KEY_ALIAS=hiana"
+            } >> "$GITHUB_ENV"
+          elif [ "$RELEASING" = "true" ]; then
+            echo "::error::没有配置 ANDROID_KEYSTORE_BASE64 和 ANDROID_KEYSTORE_PASSWORD，不能发布安卓安装包（见 docs/app.md「签名证书」）"
+            exit 1
+          else
+            echo "::warning::没有配置签名证书，这次的 APK 用临时调试证书，只能自己试用，装过别的版本要先卸载"
+          fi
       # 先打通用包（所有手机都能装，App 内升级和 /api/app/apk 默认用它），再打按芯片分的小包；
       # 每打完一次就复制到 apk/，免得第二次构建清掉第一次的产物
       - name: 构建 APK（通用包 + 按芯片分的包）
@@ -109,14 +130,14 @@ jobs:
         with:
           name: hiana-app-apk
           path: app/apk/*.apk
-      # main 上（或打 app-v* 标签时）把 APK 发布到 GitHub Releases，版本号取 pubspec.yaml。
+      # 打 app-v* 标签（或手动运行并勾选 release）时把 APK 发布到 GitHub Releases，版本号取 pubspec.yaml。
       # 同一版本号再推一次会覆盖那个版本的安装包；要出新版就改 pubspec 里的 version。
       - name: 读版本号
         id: ver
         run: |
           echo "v=$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')" >> "$GITHUB_OUTPUT"
       - name: 发布到 Releases
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/app-v')
+        if: startsWith(github.ref, 'refs/tags/app-v') || (github.event_name == 'workflow_dispatch' && inputs.release)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('app-v{0}', steps.ver.outputs.v) }}

@@ -34,7 +34,7 @@ From the kernel's point of view, a page table is data stored in memory, and the 
 A few notes about terms used in this book. *Physical memory* refers to storage cells in RAM. A byte of physical memory has an address, called a *physical address*. Instructions that dereference addresses (such as loads, stores, jumps, and function calls) use only virtual addresses, which the paging hardware translates to physical addresses, and then sends to the RAM hardware to read or write storage. An *address space* is the set of virtual addresses that are valid in a given page table; each xv6 process has a separate user address space, and the xv6 kernel has its own address space as well. *User memory* refers to a process's user address space plus the physical memory that the page table allows the process to access. *Virtual memory* refers to the ideas and techniques associated with managing page tables and using them to achieve goals such as isolation.
 
 *(Figure: On the left, xv6's kernel virtual address space.
-{\sf RWX}
+`RWX`
 refer to PTE read, write, and execute permissions.
 On the right, the RISC-V physical address space that
 xv6 expects to see. The original diagram is omitted here; see the official textbook PDF.)*
@@ -49,20 +49,8 @@ The kernel maps all physical RAM and device registers at virtual addresses equal
 
 There are a couple of kernel virtual addresses that aren't direct-mapped:
 
-- The trampoline page. It is mapped at the top of the virtual
-- address space; user page tables have this same mapping.
-- Chapter 4 discusses the role of the trampoline
-- page, but we see here an interesting use case of page tables; a
-- physical page (holding the trampoline code) is mapped twice in the
-- virtual address space of the kernel: once at the top of the virtual
-- address space and once with a direct mapping.
-- The kernel stack pages. Each process has its own kernel stack,
-- which is mapped at a high kernel virtual address
-- so that below it xv6 can leave an unmapped *guard page*. The guard page's PTE is invalid (i.e.,
-- `PTE_V` is not set), so that if the kernel overflows
-- a kernel stack, it will likely cause a page fault and the kernel will panic.
-- Without a guard page an overflowing stack would overwrite other kernel memory,
-- resulting in incorrect operation. A panic crash is preferable.
+- The trampoline page. It is mapped at the top of the virtual address space; user page tables have this same mapping. Chapter 4 discusses the role of the trampoline page, but we see here an interesting use case of page tables; a physical page (holding the trampoline code) is mapped twice in the virtual address space of the kernel: once at the top of the virtual address space and once with a direct mapping.
+- The kernel stack pages. Each process has its own kernel stack, which is mapped at a high kernel virtual address so that below it xv6 can leave an unmapped *guard page*. The guard page's PTE is invalid (i.e., `PTE_V` is not set), so that if the kernel overflows a kernel stack, it will likely cause a page fault and the kernel will panic. Without a guard page an overflowing stack would overwrite other kernel memory, resulting in incorrect operation. A panic crash is preferable.
 
 While the kernel uses its stacks via the high-memory mappings, each is also accessible to the kernel through a direct-mapped address. An alternate design might have just the direct mapping, and use the stacks at the direct-mapped address. In that arrangement, however, providing guard pages would involve unmapping virtual addresses that would otherwise refer to physical memory, which would then be hard to use.
 
@@ -134,7 +122,7 @@ Please read `kernel/exec.c` and `kernel/vm.c` starting at `uvmcreate()`.
 
 `exec` is a system call that replaces a process's user address space with data read from a file, called a binary or executable file. A binary is typically the output of the compiler and linker, and holds machine instructions and program data. `kexec` (`kernel/exec.c:28`), the kernel's internal implementation of `exec`, opens the named binary `path` using `namei` (`kernel/exec.c:42`), which is explained in Chapter 10. Then, it reads the ELF header. Xv6 binaries are formatted in the widely-used *ELF format*, defined in `kernel/elf.h`. An ELF binary consists of an ELF header, `struct elfhdr` (`kernel/elf.h:6`), followed by a sequence of program section headers, `struct proghdr` (`kernel/elf.h:25`). Each `proghdr` describes a section of the application that must be loaded into memory; xv6 programs have two program section headers: one for instructions and one for data.
 
-The first step is a quick check that the file probably contains an ELF binary. An ELF binary starts with the four-byte “magic number” `0x7F`, “E'`, “L'`, “F'`, or `ELF_MAGIC` (`kernel/elf.h:3`). If the ELF header has the right magic number, `kexec` assumes that the binary is well-formed.
+The first step is a quick check that the file probably contains an ELF binary. An ELF binary starts with the four-byte “magic number” `0x7F`, `'E'`, `'L'`, `'F'`, or `ELF_MAGIC` (`kernel/elf.h:3`). If the ELF header has the right magic number, `kexec` assumes that the binary is well-formed.
 
 `kexec` allocates a new page table with no user mappings with `proc_pagetable` (`kernel/exec.c:56`), allocates memory for each ELF segment with `uvmalloc` (`kernel/exec.c:72`), and loads each segment into memory with `loadseg` (`kernel/exec.c:76`). `loadseg` uses `walkaddr` to find the physical address of the allocated memory at which to write each page of the ELF segment, and `readi` to read from the file.
 
@@ -194,36 +182,9 @@ Memory allocation is a perennial hot topic, the basic problems being efficient u
 
 ### 3.9 Exercises
 
-- Parse RISC-V's device tree to find the amount of physical memory
-- the computer has.
-- The functions `copyin` and `copyinstr` walk the user
-- page table in software. Set up the kernel page table so that the
-- kernel has the user program mapped, and `copyin` and `- copyinstr` can use `memcpy` to copy system call arguments into
-- kernel space, relying on the hardware to do the page table walk.
+- Parse RISC-V's device tree to find the amount of physical memory the computer has.
+- The functions `copyin` and `copyinstr` walk the user page table in software. Set up the kernel page table so that the kernel has the user program mapped, and `copyin` and `copyinstr` can use `memcpy` to copy system call arguments into kernel space, relying on the hardware to do the page table walk.
 - Modify xv6 to use super pages for the kernel.
-- Unix implementations of
-- `exec`
-- traditionally include special handling for shell scripts.
-- If the file to execute begins with the text
-- `#!`,
-- then the first line is taken to be a program
-- to run to interpret the file.
-- For example, if
-- `exec`
-- is called to run
-- `myprog`
-- `arg1`
-- and
-- `myprog` 's
-- first line is
-- `#!/interp`,
-- then
-- `exec`
-- runs
-- `/interp`
-- with command line
-- `/interp`
-- `myprog`
-- `arg1`.
+- Unix implementations of `exec` traditionally include special handling for shell scripts. If the file to execute begins with the text `#!`, then the first line is taken to be a program to run to interpret the file. For example, if `exec` is called to run `myprog` `arg1` and `myprog`'s first line is `#!/interp`, then `exec` runs `/interp` with command line `/interp` `myprog` `arg1`.
 - Implement support for this convention in xv6.
 - Implement address space layout randomization for the kernel.

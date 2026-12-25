@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "Inception 块",
+  "prompt": "Inception 块的几条并行路径最后怎样合并？",
+  "options": [
+   "在通道维上连结",
+   "逐元素相加",
+   "逐元素相乘",
+   "只保留激活最大的一条"
+  ],
+  "answer": 0,
+  "explain": "各路径保持相同的高宽，拼接通道。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "输出通道",
+  "prompt": "某 Inception 块四条路径的输出通道数分别是 64、128、32、32，合并后通道数是多少？",
+  "answer": [
+   "256"
+  ],
+  "explain": "$64+128+32+32=256$。"
+ }
+]

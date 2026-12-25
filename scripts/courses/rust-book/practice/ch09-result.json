@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-question",
+  "type": "choice",
+  "origin": "review",
+  "title": "问号运算符",
+  "prompt": "`?` 作用在一个值为 `Err(e)` 的 `Result` 上时会怎样？",
+  "options": [
+   "当前函数立即返回这个错误",
+   "程序立即 panic 并打印调用栈信息",
+   "错误被忽略，继续执行"
+  ],
+  "answer": 0,
+  "explain": "成功时取出值继续；失败时提前返回，错误类型会经 `From` 转换。"
+ },
+ {
+  "id": "q-question-main",
+  "type": "choice",
+  "origin": "review",
+  "title": "返回类型",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nuse std::fs::File;\n\nfn main() {\n    let _f = File::open(\"a.txt\")?;\n}\n```",
+  "options": [
+   "不能：`main` 返回 `()`，不能在里面用 `?`",
+   "能，打开失败时错误被自动忽略，程序正常结束",
+   "能，文件不存在时 panic"
+  ],
+  "answer": 0,
+  "explain": "`?` 只能用在返回类型兼容的函数里。可以把 `main` 改成返回 `Result<(), Box<dyn Error>>`。"
+ },
+ {
+  "id": "q-expect",
+  "type": "choice",
+  "origin": "review",
+  "title": "unwrap 与 expect",
+  "prompt": "`expect` 和 `unwrap` 的区别是什么？",
+  "options": [
+   "`expect` 可以自定义 panic 时的提示信息",
+   "`expect` 出错时不会 panic",
+   "`unwrap` 只能用于 `Option`"
+  ],
+  "answer": 0,
+  "explain": "两者在失败时都 panic；写明期望能让排错更快。"
+ }
+]

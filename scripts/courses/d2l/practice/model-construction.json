@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "自定义块",
+  "prompt": "继承 `nn.Module` 写自己的块时，一般要实现哪两个方法？",
+  "options": [
+   "`__init__` 和 `forward`",
+   "`__init__` 和 `backward`",
+   "`forward` 和 `step`",
+   "`train` 和 `eval`"
+  ],
+  "answer": 0,
+  "explain": "反向传播由自动微分完成，不用自己写。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "层的登记",
+  "prompt": "把子层存放在普通 Python 列表里赋给属性，会有什么后果？",
+  "options": [
+   "其参数不会被模型登记，优化器看不到",
+   "程序在定义时立即报语法错误",
+   "这些层会自动共享同一套参数",
+   "前向传播会重复执行两次"
+  ],
+  "answer": 0,
+  "explain": "应使用 `nn.Sequential`、`nn.ModuleList` 或 `add_module`。"
+ }
+]

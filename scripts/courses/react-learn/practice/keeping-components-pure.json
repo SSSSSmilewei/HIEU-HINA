@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-guest",
+  "type": "choice",
+  "origin": "review",
+  "title": "计数器组件的输出",
+  "prompt": "严格模式关闭时，下面渲染三个 `<Cup />`，依次显示的编号是什么？\n\n```js\nlet guest = 0;\nfunction Cup() {\n  guest = guest + 1;\n  return <h2>Guest #{guest}</h2>;\n}\n```",
+  "options": [
+   "1、2、3，但结果取决于渲染次数和顺序，并不可靠",
+   "1、1、1，因为每个组件各有一个 `guest`",
+   "3、3、3，因为最后统一读取",
+   "报错，组件里不能读取外部变量"
+  ],
+  "answer": 0,
+  "explain": "读外部变量语法上没问题，但渲染时修改它使组件不纯；开发环境的严格模式会调用两次，编号就变成 2、4、6。应改为用 prop 传入编号。"
+ },
+ {
+  "id": "q-pure-ok",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪种改动是安全的",
+  "prompt": "渲染过程中，下面哪种操作不破坏组件的纯粹性？",
+  "options": [
+   "创建一个局部数组并往里 `push` 元素",
+   "修改一个在组件函数外部定义、多个组件实例共用的计数变量",
+   "直接修改传入的 `props.list`",
+   "调用 `document.getElementById(...).textContent = 'x'`"
+  ],
+  "answer": 0,
+  "explain": "本次渲染中自己新建的对象怎么改都行（局部 mutation）。改渲染前就存在的东西或直接改 DOM 都是副作用。"
+ }
+]

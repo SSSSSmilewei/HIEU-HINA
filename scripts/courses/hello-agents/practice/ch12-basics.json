@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-bench",
+  "type": "choice",
+  "origin": "review",
+  "title": "选基准",
+  "prompt": "要评估智能体「能不能选对函数、填对参数」，应选哪个基准？",
+  "options": [
+   "BFCL",
+   "GAIA",
+   "AgentBench 的全部任务",
+   "人工打分的写作比赛"
+  ],
+  "answer": 0,
+  "explain": "BFCL 专门评估工具调用；GAIA 评估综合解决问题的能力。"
+ },
+ {
+  "id": "q-why",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么要基准",
+  "prompt": "换了提示词后，想知道智能体是否真的变好，应该怎么做？",
+  "options": [
+   "在同一批测试样本上比较改动前后的指标",
+   "挑一个回答得好的例子展示给别人",
+   "问模型自己觉得有没有进步",
+   "看代码行数是否变少"
+  ],
+  "answer": 0,
+  "explain": "输出有随机性，单个例子说明不了问题。"
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "t-sarsa",
+  "type": "text",
+  "origin": "review",
+  "title": "Sarsa 单步更新",
+  "prompt": "已知 `Q(s,a)=2`；执行 `a` 后得到奖励 −1 到达 `s'`。在 `s'` 上 `Q(s',左)=4`、`Q(s',右)=10`，而 ε-贪心实际选中的下一个动作是「左」。取 `α=0.5`、`γ=0.9`。按 Sarsa 更新后的 `Q(s,a)` 是多少？",
+  "answer": [
+   "2.3",
+   "2.30"
+  ],
+  "explain": "Sarsa 用实际要执行的动作：2 + 0.5×(−1 + 0.9×4 − 2) = 2.3。"
+ },
+ {
+  "id": "t-qlearning",
+  "type": "text",
+  "origin": "review",
+  "title": "Q 学习单步更新",
+  "prompt": "已知 `Q(s,a)=2`；执行 `a` 后得到奖励 −1 到达 `s'`。在 `s'` 上 `Q(s',左)=4`、`Q(s',右)=10`，而 ε-贪心实际选中的下一个动作是「左」。取 `α=0.5`、`γ=0.9`。按 Q 学习更新后的 `Q(s,a)` 是多少？",
+  "answer": [
+   "5",
+   "5.0"
+  ],
+  "explain": "Q 学习取下一状态的最大值，与实际选哪个动作无关：2 + 0.5×(−1 + 0.9×10 − 2) = 5。"
+ },
+ {
+  "id": "q-cliff-safe",
+  "type": "choice",
+  "origin": "review",
+  "title": "悬崖边的路线",
+  "prompt": "在悬崖行走中用 ε-贪心探索训练，Sarsa 常比 Q 学习选择离悬崖更远的路线。原因是什么？",
+  "options": [
+   "Sarsa 的目标用实际执行的动作，会把探索掉崖的风险算进去",
+   "Sarsa 的学习率天然比 Q 学习小，因此每次更新都更保守，不敢靠近悬崖",
+   "Q 学习不做任何探索，所以只能沿着悬崖边走",
+   "Sarsa 知道环境模型，能提前算出悬崖所在的位置"
+  ],
+  "answer": 0,
+  "explain": "Sarsa 是同策略方法，评价的就是带探索的当前策略；Q 学习评价的是贪心目标策略，不计探索带来的风险。两者都是免模型方法。"
+ },
+ {
+  "id": "c-qlearning",
+  "type": "code",
+  "origin": "review",
+  "title": "更新 Q 表格",
+  "prompt": "第一行：状态数 `n`、动作数 `m`、学习率 `α`、折扣因子 `γ`。Q 表格初值全为 0。第二行是经验条数 `k`，之后每行一条经验 `s a r s2 done`（`done` 为 1 表示 `s2` 是终止状态，此时目标就是 `r`）。按顺序做 Q 学习更新，最后逐行输出 Q 表格，保留 3 位小数。\n\n样例输入：\n```\n3 2 0.5 0.9\n3\n1 1 10 2 1\n0 0 -1 1 0\n1 1 10 2 1\n```\n样例输出：\n```\n1.750 0.000\n0.000 7.500\n0.000 0.000\n```",
+  "lang": "python",
+  "starter": "n, m, alpha, gamma = input().split()\nn, m, alpha, gamma = int(n), int(m), float(alpha), float(gamma)\nQ = [[0.0] * m for _ in range(n)]\n\nfor _ in range(int(input())):\n    s, a, r, s2, done = input().split()\n    s, a, s2, done = int(s), int(a), int(s2), int(done)\n    r = float(r)\n    # TODO: Q 学习更新\n\nfor row in Q:\n    print(' '.join(f'{v:.3f}' for v in row))\n",
+  "tests": [
+   {
+    "name": "两步到终点",
+    "stdin": "3 2 0.5 0.9\n3\n1 1 10 2 1\n0 0 -1 1 0\n1 1 10 2 1\n",
+    "stdout": "1.750 0.000\n0.000 7.500\n0.000 0.000\n"
+   },
+   {
+    "name": "重复同一经验",
+    "stdin": "2 2 0.1 0.9\n3\n0 1 5 1 1\n0 1 5 1 1\n0 1 5 1 1\n",
+    "stdout": "0.000 1.355\n0.000 0.000\n"
+   },
+   {
+    "name": "自环",
+    "stdin": "1 2 1 0.5\n3\n0 0 1 0 0\n0 1 1 0 0\n0 0 1 0 0\n",
+    "stdout": "1.750 1.500\n"
+   },
+   {
+    "name": "终止状态不自举",
+    "stdin": "2 1 0.5 1\n3\n1 0 8 1 0\n0 0 0 1 1\n0 0 2 1 0\n",
+    "stdout": "3.000\n4.000\n"
+   }
+  ],
+  "hint": "目标是 `r + γ * max(Q[s2])`；终止时只有 `r`。",
+  "explain": "终止状态之后没有后续回报，不能再加上下一状态的最大 Q 值。"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "q-clm",
+  "type": "choice",
+  "origin": "review",
+  "title": "CLM 怎样出题",
+  "prompt": "按因果语言模型（CLM）任务，当输入是「今天天气」时，训练目标是什么？",
+  "options": [
+   "接着预测下一个字，得到「今天天气很」",
+   "预测其中被随机遮住的「天」",
+   "判断下一句是否与本句连续",
+   "把整句翻译成英文"
+  ],
+  "answer": 0,
+  "explain": "CLM 只根据前文预测下一个 token，与生成时的用法完全一致。"
+ },
+ {
+  "id": "q-gptdec",
+  "type": "choice",
+  "origin": "review",
+  "title": "少了哪个注意力层",
+  "prompt": "GPT 的 Decoder 层和原始 Transformer 的 Decoder 层相比，最主要的不同是什么？",
+  "options": [
+   "只保留带掩码的自注意力层，没有读取 Encoder 输出的那一层",
+   "只保留读取 Encoder 输出的交叉注意力层，去掉了带掩码的自注意力层",
+   "去掉了掩码，可以看到后面的词",
+   "去掉了前馈网络，只剩注意力"
+  ],
+  "answer": 0,
+  "explain": "Decoder-Only 模型没有 Encoder，自然不需要交叉注意力。"
+ },
+ {
+  "id": "q-steps",
+  "type": "text",
+  "origin": "review",
+  "title": "要算多少次",
+  "prompt": "一个模型根据长 256 的输入逐个生成 256 个 token。按本页描述，一共要做多少次「预测下一个 token」的计算？（只填数字）",
+  "answer": [
+   "256"
+  ],
+  "explain": "每次前向只新增一个 token，生成 256 个就需要 256 次，序列最终长 512。"
+ },
+ {
+  "id": "q-fewshot",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪个是 few-shot",
+  "prompt": "下面哪种做法属于 few-shot（上下文学习）？",
+  "options": [
+   "在提示里写几条带答案的示例，不更新模型参数",
+   "收集几千条人工标注数据，在下游任务上对模型参数做一次微调",
+   "只描述任务，一个示例也不给",
+   "把模型层数加倍后重新预训练"
+  ],
+  "answer": 0,
+  "explain": "few-shot 的示例放在输入里，模型权重不变。只给任务描述是 zero-shot。"
+ }
+]

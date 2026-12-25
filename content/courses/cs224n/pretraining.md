@@ -82,7 +82,7 @@ $$
 
 ## BERT：掩码语言模型与下一句预测
 
-编码器拿得到双向上下文、能看见未来词，所以压根没法做语言建模——未来会把答案漏出来。Devlin et al., 2018（Devlin et al., 2018）的提案是掩码语言模型（Masked LM）：把输入里随机约 15% 的 token「掩掉」，让模型把它们预测回来。记被掩码版输入为 $\tilde{x}$，我们学的是 $p_\theta(x_i \mid \tilde{x})$，损失只加在被掩掉的位置上：
+编码器拿得到双向上下文、能看见未来词，所以压根没法做语言建模——未来会把答案漏出来。Devlin et al., 2018 的提案是掩码语言模型（Masked LM）：把输入里随机约 15% 的 token「掩掉」，让模型把它们预测回来。记输入 $x$ 的掩码版本为 $\tilde{x}$，我们学的是 $p_\theta(x_i \mid \tilde{x})$，损失只加在被掩掉的位置上：
 
 $$
 h_1, \dots, h_T = \text{Encoder}_\theta\big(\tilde{x}_1, \dots, \tilde{x}_T\big)

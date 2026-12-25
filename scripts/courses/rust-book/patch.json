@@ -1,0 +1,42 @@
+[
+ {
+  "page": "ch15-drop",
+  "find": "并打印出了 `CustomSmartPointer created.`。",
+  "replace": "并打印出了 `CustomSmartPointers created`。"
+ },
+ {
+  "page": "ch15-drop",
+  "find": "会出现在 `CustomSmartPointer created.` 和 `CustomSmartPointer dropped before the end of main.` 之间",
+  "replace": "会出现在 `CustomSmartPointer created` 和 `CustomSmartPointer dropped before the end of main` 之间"
+ },
+ {
+  "page": "ch21-single-threaded",
+  "find": "给 `filename` 和 `header` 赋值",
+  "replace": "给 `status_line` 和 `filename` 赋值"
+ },
+ {
+  "page": "ch18-patterns",
+  "find": "现在示例 18-11 中直到 10 行的代码是可以执行的！",
+  "replace": "现在示例 18-11 中直到第二个 `assert_eq!` 调用之前（含该调用）的代码都可以通过了！"
+ },
+ {
+  "page": "intro",
+  "find": "Ferris 也会帮助你区分那些本就不是为了正常工作的代码：",
+  "replace": "原书用螃蟹吉祥物 Ferris 的图标区分那些本就不是为了正常工作的代码，本站改为代码块第一行的注释："
+ },
+ {
+  "page": "ch04-ownership",
+  "find": "会讲到模块的命名空间。",
+  "replace": "会讲到模块的命名空间。\n\n这种字符串**可以**修改："
+ },
+ {
+  "page": "ch21-shutdown",
+  "find": "进入一种不够优雅的关闭方式。",
+  "replace": "进入一种不够优雅的关闭方式。\n\n编译这段代码会得到如下错误："
+ },
+ {
+  "page": "ch03-data-types",
+  "find": "Rust 也有两个原生的 **浮点数**（*floating-point numbers*）类型，它们是带小数点的数字。Rust 的浮点数类型是 `f32` 和 `f64`，分别占 32 位和 64 位。默认类型是 `f64`，因为在现代 CPU 中，它与 `f32` 速度几乎一样，不过精度更高。所有的浮点型都是有符号的。",
+  "replace": "Rust 也有两个原生的 **浮点数**（*floating-point numbers*）类型，它们是带小数点的数字。Rust 的浮点数类型是 `f32` 和 `f64`，分别占 32 位和 64 位。默认类型是 `f64`，因为在现代 CPU 中，它与 `f32` 速度几乎一样，不过精度更高。所有的浮点型都是有符号的。\n\n下面的例子演示了浮点数的用法："
+ }
+]

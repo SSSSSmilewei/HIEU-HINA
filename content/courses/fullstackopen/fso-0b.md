@@ -1,86 +1,86 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-在我们正式开始编程之前，先简单看一个样例应用<https://studies.cs.helsinki.fi/exampleapp>，了解一些 Web 开发的原则。
+开始编程之前，我们先通过考察一个示例应用 <https://studies.cs.helsinki.fi/exampleapp>，过一遍 Web 开发的一些原理。
 
-这个应用只是为了演示课程的一些基本概念，绝不是一个现代 Web 应用应有的样子。
+这个应用只是用来演示课程的一些基本概念，绝不是现代 Web 应用<i>应该怎么写</i>的范例。恰恰相反，它演示了一些 Web 开发的老技术，这些做法在今天甚至可以算作<i>不良实践</i>。
 
-相反，它展示了一些老旧的网络开发技术，这些技术在今天甚至可以被视作是<i>糟糕的实践</i>。
+从[第 1 部分](https://fullstackopen.com/en/part1)开始，代码会遵循当代的最佳实践。
 
-从[第一章节](https://fullstackopen.com/en/part1)开始，代码将符合现代开发的最佳实践。
+在浏览器中打开[示例应用](https://studies.cs.helsinki.fi/exampleapp)。有时需要等一会儿。
 
-在浏览器中打开[示例应用](https://studies.cs.helsinki.fi/exampleapp)。有时打开需要等一会儿。
+课程教材是用 Chrome 浏览器制作的，也是针对它编写的。
 
-**Web 开发的第一原则**。始终打开你的网络浏览器上的开发者控制台。在macOS上，通过_F12_或同时按下_option-cmd-i_来打开控制台。  在Windows或Linux上，通过_F12_或同时按_ctrl-shift-i_来打开控制台。控制台也可以通过[上下文菜单](https://en.wikipedia.org/wiki/Menu_key)打开。
+**Web 开发第一法则**：始终让浏览器的开发者控制台（Developer Console）开着。在 macOS 上，同时按 _fn_-_F12_ 或 _option-cmd-i_ 打开控制台。在 Windows 或 Linux 上，同时按 _Fn_-_F12_ 或 _ctrl-shift-i_ 打开控制台。也可以通过[右键菜单](https://en.wikipedia.org/wiki/Menu_key)打开。
 
-在开发 Web 应用时，请记住<i>始终</i>保持打开开发者控制台。
+开发 Web 应用时，记得<i>始终</i>让开发者控制台开着。
 
-开发者控制台如下图所示：
+控制台长这样：
 
-![A screenshot of the developer tools open in a browser](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/1e.png)
+![浏览器中打开开发者工具的截图](/learn/fullstackopen/img/i-0-1e.webp)
 
-确保<i>Network（网络）</i>标签打开，并选中<i>Disable cache（禁用缓存）</i>选项，如图。<i>Preserve log（保存日志）</i>也很有用：它可以在重新加载页面时保存应用打印的日志。
+确认打开了 <i>Network</i> 标签页，并像图中那样勾选 <i>Disable cache</i> 选项。<i>Preserve log</i> 也很有用（页面重新加载时，它会保留应用打印的日志），还有 "Hide extension URLs"（隐藏浏览器中已安装扩展发出的请求，上图里没有显示）。
 
-**NB:**在开发中，最重要的标签是<i>Console（控制台）</i>标签。然而，在这个介绍中，我们将大量使用<i>Network</i>标签。
+**注意：**最重要的标签页是 <i>Console</i>。不过在这篇导论里，我们会经常用到 <i>Network</i> 标签页。
 
 ### HTTP GET
 
-服务器和 Web 浏览器使用[HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP)协议相互通信。<i>Network（网络）</i>标签显示了浏览器和服务器的通信方式。
+服务器和浏览器用 [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) 协议互相通信。<i>Network</i> 标签页显示浏览器和服务器是怎么通信的。
 
-当你重新加载页面时（按F5键或浏览器上的&#8635;符号），控制台将显示有两个事件发生：
+重新加载页面时（刷新网页，在 Windows 上按 _Fn_-_F5_，在 macOS 上按 _command_-_R_，或者点浏览器上的 &#8635; 符号），控制台会显示发生了两个事件：
 
-- 浏览器已经从服务器获取了<i>studies.cs.helsinki.fi/exampleapp</i>页面的内容
+- 浏览器从服务器获取了页面 <i>studies.cs.helsinki.fi/exampleapp</i> 的内容
+- 并且下载了图片 <i>kuva.png</i>
 
-- 并已下载了图片<i>kuva.png</i>。
+![开发者控制台中显示这两个事件的截图](/learn/fullstackopen/img/i-0-2e.webp)
 
-![Screenshot of the developer console showing these two events](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/2e.png)
+屏幕较小时，可能需要把控制台窗口拉宽才能看到它们。
 
-在小屏幕上，你可能要放大控制台窗口才能看到这些。
+点击第一个事件，可以看到更详细的信息：
 
-点击第一个事件可以看到更多关于本次请求的细节。
+![单个事件的详细视图](/learn/fullstackopen/img/i-0-3e.webp)
 
-![Detail view of a single event](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/3e.png)
+上面的 <i>General</i> 部分显示，浏览器用 [GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) 方法请求了地址 <i><https://studies.cs.helsinki.fi/exampleapp></i>（不过截图之后地址略有变化），并且请求成功了，因为服务器响应的[状态码（Status code）](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)是 200。
 
-上半部分，<i>General中的内容</i>，显示浏览器使用[GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET)方法向地址<i>https://studies.cs.helsinki.fi/exampleapp</i>发送了一个请求(地址是截图时的，现在已经略有改变)，并且请求是成功的，因为服务器的响应[状态代码](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) 为200。
+请求和服务器响应都带有若干[标头（header）](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)：
 
-浏览器的请求（request）和服务器的响应（response）有几个[头信息](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)。
+![响应标头的截图](/learn/fullstackopen/img/i-0-4e.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/4e.png)
+上方的 <i>Response headers</i> 告诉我们响应的字节数、响应的确切时间等信息。一个重要的标头 [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) 告诉我们，响应是一个 [utf-8](https://en.wikipedia.org/wiki/UTF-8) 格式的文本文件，内容用 HTML 编排。这样浏览器就知道响应是一个普通的 [HTML](https://en.wikipedia.org/wiki/HTML) 页面，要「像网页一样」把它渲染到浏览器里。
 
-上面的<i>响应头Response headers</i>告诉我们，例如，响应的字节大小，以及响应的确切时间。一个重要的头信息[Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)告诉我们，响应是一个[utf-8](https://en.wikipedia.org/wiki/UTF-8)格式的文本文件，其内容已经用HTML格式化。这样，浏览器就知道这个响应是一个普通的[HTML](https://en.wikipedia.org/wiki/HTML)页面，并将其 "像一个网页一样" 渲染到浏览器。
+<i>Response</i> 标签页显示响应数据，就是一个普通的 HTML 页面。<i>body</i> 部分决定了渲染到屏幕上的页面结构：
 
-<i>Response</i>标签显示了响应数据，是一个普通的HTML页面。<i>body</i>部分决定了渲染到屏幕上的页面的结构。
+![响应标签页的截图](/learn/fullstackopen/img/i-0-5e.webp)
 
-![Screenshot of the response tab](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/5e.png)
+页面包含一个 [div](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div) 元素，里面又有一个标题、一个指向 <i>notes</i> 页面的链接和一个 [img](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img) 标签，并显示已创建的笔记数量。
 
-这个页面包含一个[div](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)元素，它又包含一个标题，一个指向页面<i>notes</i>的链接，以及一个[img](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img)标签，并显示创建的笔记数量。
+由于有 img 标签，浏览器又发出了第二个 <i>HTTP 请求</i>，从服务器获取图片 <i>kuva.png</i>。请求的详情如下：
 
-因为有了img标签，浏览器又做了一次<i>HTTP-request</i>，从服务器上获取图片<i>kuva.png</i>。该请求的细节如下。
+![第二个事件的详细视图](/learn/fullstackopen/img/i-0-6e.webp)
 
-![Detail view of the second event](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/6e.png)
+这个请求发往地址 <https://studies.cs.helsinki.fi/exampleapp/kuva.png>，类型是 HTTP GET。响应标头告诉我们，响应大小是 89350 字节，它的 [Content-type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) 是 <i>image/png</i>，也就是一张 png 图片。浏览器据此把图片正确地渲染到屏幕上。
 
-该请求是向地址<https://studies.cs.helsinki.fi/exampleapp/kuva.png>发出的，方法类型是HTTP GET。响应头告诉我们，响应大小为89350字节，其[内容类型](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)为<i>image/png</i>，所以它是一个png图像。浏览器利用这些信息将图像正确地渲染在屏幕上。
+在浏览器中打开页面 <https://studies.cs.helsinki.fi/exampleapp> 引发的一连串事件，可以画成下面这张[时序图](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/)：
 
-在浏览器上打开网页<https://studies.cs.helsinki.fi/exampleap>，所引起的一系列事件构成了以下[时序图](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/)。
+![上述流程的时序图](/learn/fullstackopen/img/i-0-7m.webp)
 
-![Sequence diagram of the flow covered above](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/7e.png)
+时序图把浏览器和服务器随时间通信的过程画了出来。图中时间从上往下流动，所以图从浏览器向服务器发出的第一个请求开始，接着是响应。
 
-首先，浏览器向服务器发送一个HTTP GET请求，以获取该网页的HTML代码。HTML中的<i>img</i>标签提示浏览器获取图片<i>kuva.png</i>。浏览器将HTML页面和图像渲染到屏幕上。
+首先，浏览器向服务器发送一个 HTTP GET 请求，获取页面的 HTML 代码。HTML 里的 <i>img</i> 标签促使浏览器去获取图片 <i>kuva.png</i>。浏览器把 HTML 页面和图片渲染到屏幕上。
 
-尽管很难注意到，但在图像从服务器上获取之前，HTML页面就已经开始渲染了。
+虽然很难察觉，但 HTML 页面在图片从服务器取回之前就开始渲染了。
 
-### Traditional web applications
+### 传统 Web 应用
 
-示例应用的主页运行模式类似<i>传统的Web应用</i>。当进入该页面时，浏览器从服务器上获取描述页面结构的HTML文档，以及文本内容。
+示例应用的首页像<i>传统 Web 应用</i>一样工作。进入页面时，浏览器从服务器获取 HTML 文档，它描述了页面的结构和文字内容。
 
-服务器以某种方式生成了这个文档。该文档可以是一个保存在服务器目录中的<i>静态</i>文本文件。服务器也可以根据应用代码，例如使用数据库中的数据，动态地形成HTML文档。
+服务器用某种方式生成了这个文档。文档可以是保存在服务器目录里的<i>静态</i>文本文件。服务器也可以按照应用的代码<i>动态</i>生成 HTML 文档，比如使用数据库里的数据。
+示例应用的 HTML 代码是动态生成的，因为它包含已创建笔记数量的信息。
 
-示例应用的HTML代码是动态形成的，因为它包含了关于已创建的笔记数量的信息。
-
-主页的HTML代码如下：
+首页的 HTML 代码在服务器上按如下方式动态生成：
 
 ```js
-const getFrontPageHtml = (noteCount) => {
-  return(`
+const getFrontPageHtml = noteCount => {
+  return `
     <!DOCTYPE html>
     <html>
       <head>
@@ -94,7 +94,7 @@ const getFrontPageHtml = (noteCount) => {
         </div>
       </body>
     </html>
-`)
+`
 }
 
 app.get('/', (req, res) => {
@@ -103,35 +103,31 @@ app.get('/', (req, res) => {
 })
 ```
 
-你还不需要理解这些代码。
+现在还不需要看懂这段代码。
 
-HTML页面的内容已被保存为一个模板字符串，或一个能够运行的字符串，例如，在它中间包含变量。主页中动态变化的部分，即保存的笔记数量（即代码中的<em>notesCount</em>），被模板字符串中的当前笔记数量（即代码中的<em>notes.length</em>）所取代。
+HTML 页面的内容保存为一个模板字符串（template string），也就是允许在字符串中间对变量（比如 <em>noteCount</em>）等求值的字符串。首页中动态变化的部分，即已保存的笔记数量（代码里的 <em>noteCount</em>），在模板字符串中会被当前的笔记数量（代码里的 <em>notes.length</em>）替换。
 
-在代码中间编写 HTML 当然不是明智的做法，但对于老派的 PHP 程序员来说，这是一种常规操作。
+在代码里直接写 HTML 当然不太高明，但对老派的 PHP 程序员来说，这是家常便饭。
 
-在传统的 web 应用中，浏览器是个“憨憨”。它只从服务器上获取HTML数据，而所有的应用逻辑都在服务器上。服务器可以用Java Spring（如赫尔辛基大学的课程[Web-palvelinohjelmointi](https://courses.helsinki.fi/fi/tkt21007/119558639)）、Python Flask（如课程[tietokantasovellus](https://materiaalit.github.io/tsoha-18/)）或用[Ruby on Rails](http://rubyonrails.org/)来创建，仅举几个例子。
+在传统 Web 应用里，浏览器是「哑」的。它只从服务器获取 HTML 数据，应用逻辑全部在服务器上。创建服务器可以用 [Java Spring](https://spring.io/projects/spring-framework)、[Python Flask](https://flask.palletsprojects.com/en/2.2.x/) 或 [Ruby on Rails](http://rubyonrails.org/) 等等，这里只举几个例子。
 
-这个例子使用了Node.js的[Express](https://expressjs.com/)。
+这个示例使用 Node.js 上的 [Express](https://expressjs.com/) 库。本课程会用 Node.js 和 Express 创建 Web 服务器。
 
-本课程将使用Node.js和Express来创建网络服务器。
+### 在浏览器中运行应用逻辑
 
-### Running application logic in the browser
+让开发者控制台保持打开。点击 🚫 符号，或在控制台输入 clear()，清空控制台。
+现在访问 [notes](https://studies.cs.helsinki.fi/exampleapp/notes) 页面，浏览器会发出 4 个 HTTP 请求：
 
-保持开发者控制台打开。通过点击🚫符号清空控制台，或者在控制台中输入clear()。
+![开发者控制台中可以看到 4 个请求的截图](/learn/fullstackopen/img/i-0-8e.webp)
 
-现在当你进入[notes](https://studies.cs.helsinki.fi/exampleapp/notes)页面时，浏览器会做4个HTTP请求。
+这些请求的类型<i>各不相同</i>。第一个请求的类型是 <i>document</i>。它是页面的 HTML 代码，内容如下：
 
-![Screenshot of the developer console with the 4 requests visible](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/8e.png)
+![第一个请求的详细视图](/learn/fullstackopen/img/i-0-9e.webp)
 
-所有的请求都有<i>不同的</i>类型。第一个请求的类型是<i>document</i>。它是页面的HTML代码，看起来如下：
+把浏览器上显示的页面和服务器返回的 HTML 代码对比一下就会发现，代码里并没有笔记列表。
+HTML 的 [head](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/head) 部分包含一个 [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script) 标签，它让浏览器去获取一个叫 <i>main.js</i> 的 JavaScript 文件。
 
-![Detail view of the first request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/9e.png)
-
-当我们比较浏览器上显示的页面和服务器返回的HTML代码时，我们注意到代码中不包含笔记的列表。
-
-HTML的[head](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/head)部分包含一个[script](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script)标签，它使浏览器获取了一个名为<i>main.js</i>的JavaScript文件。
-
-该JavaScript代码看起来如下。
+JavaScript 代码如下：
 
 ```js
 var xhttp = new XMLHttpRequest()
@@ -159,32 +155,32 @@ xhttp.open('GET', '/data.json', true)
 xhttp.send()
 ```
 
-代码的细节现在并不重要，穿插一些代码，是为了增加图像与文本的趣味性。我们将在[第一章](https://fullstackopen.com/en/part1)中正确地开始编码。这一章节的示例代码实际上与本课程的编码技术完全不相关。
+代码细节现在并不重要，里面还加了一些代码让图片和文字更生动。我们会在[第 1 部分](https://fullstackopen.com/en/part1)正式开始写代码。本部分的示例代码其实和本课程的编码技术毫无关系。
 
-> 有些人可能想问为什么要使用 xhttp 对象而不是使用现代的fetch方法。 这是因为我们不想引入 promise 的概念，而且代码在这一章节只是二等公民。 在第 2 章节中，我们将回过头来用更加现代的方式来向服务器发送请求。
+> 有人可能会奇怪，为什么用 xhttp 对象而不用现代的 fetch。这是因为我们暂时完全不想涉及 Promise，而且代码在本部分只是配角。[第 2 部分](https://fullstackopen.com/en/part2)会回过头来讲向服务器发请求的现代方法。
 
-在获取了<i>script</i>标签后，浏览器立即开始执行代码。
+浏览器获取到 <i>script</i> 标签引用的文件后，会立即开始执行代码。
 
-最后两行指示浏览器对服务器的地址<i>/data.json</i>进行HTTP GET请求。
+最后两行指示浏览器向服务器地址 <i>/data.json</i> 发送 HTTP GET 请求：
 
 ```js
 xhttp.open('GET', '/data.json', true)
 xhttp.send()
 ```
 
-这是“Network”选项卡上显示的最下面的请求。
+这就是 Network 标签页里最下面的那个请求。
 
-我们可以尝试从浏览器直接访问地址<https://studies.cs.helsinki.fi/exampleapp/data.json>。
+我们可以直接在浏览器里访问地址 <https://studies.cs.helsinki.fi/exampleapp/data.json> 试试：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/10e.png)
+![原始 JSON 数据](/learn/fullstackopen/img/i-0-10e.webp)
 
-在那里我们找到了[JSON](https://en.wikipedia.org/wiki/JSON) "原始数据 "中的笔记。默认情况下，基于Chromium的浏览器在显示JSON数据方面不是太好。可以使用插件来处理格式化问题。例如，在Chrome上安装[JSONVue](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc)，然后重新加载页面。现在数据已经被很好地格式化了：
+在这里可以看到 [JSON](https://en.wikipedia.org/wiki/JSON)「原始数据」形式的笔记。基于 Chromium 的浏览器默认不太擅长显示 JSON 数据，可以用插件来处理格式。比如在 Chrome 上安装 [JSONView](https://chromewebstore.google.com/detail/gmegofmjomhknnokphhckolhcffdaihd)，然后重新加载页面，数据就排版得很漂亮了：
 
-![Formatted JSON output](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/11e.png)
+![格式化后的 JSON 输出](/learn/fullstackopen/img/i-0-11e.webp)
 
-因此，上面的笔记页面的JavaScript代码下载了包含笔记的JSON数据，并从笔记内容中形成了一个符号列表。
+也就是说，上面笔记页面的 JavaScript 代码下载包含笔记的 JSON 数据，再用笔记内容组成一个项目符号列表：
 
-这是由以下代码完成的：
+这是由下面这段代码完成的：
 
 ```js
 const data = JSON.parse(this.responseText)
@@ -203,14 +199,14 @@ data.forEach(function(note) {
 document.getElementById('notes').appendChild(ul)
 ```
 
-该代码首先创建了一个带有[ul](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul)标签的无序列表...
+代码先用 [ul](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul) 标签创建一个无序列表……
 
 ```js
 var ul = document.createElement('ul')
 ul.setAttribute('class', 'notes')
 ```
 
-...然后再为每个 Note 加上一个 li-标签。仅将每个 Note 的 content 字段变成了 li-标签 的内容，而原始数据的 timestamps 时间戳在这里并没派上用场。
+……然后为每条笔记添加一个 [li](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li) 标签。只有每条笔记的 <i>content</i> 字段成为 li 标签的内容。原始数据里的时间戳在这里没有任何用处。
 
 ```js
 data.forEach(function(note) {
@@ -221,28 +217,28 @@ data.forEach(function(note) {
 })
 ```
 
-现在在你的开发者控制台打开<i>Console</i>标签。
+现在打开开发者控制台的 <i>Console</i> 标签页：
 
-![Screenshot of the console tab on the developer console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/12e.png)
+![开发者控制台中 console 标签页的截图](/learn/fullstackopen/img/i-0-12e.webp)
 
-通过单击行首的小三角形，可以展开控制台上的文本。
+点击行首的小三角，可以展开控制台上的文本。
 
-![Screenshot of one of the previously collapsed entries expanded](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/13e.png)
+![其中一条原先折叠的记录展开后的截图](/learn/fullstackopen/img/i-0-13e.webp)
 
-控制台上的这个输出是由代码中的<em>console.log</em>命令引起的：
+控制台上的这些输出来自代码里的 <em>console.log</em> 命令：
 
 ```js
 const data = JSON.parse(this.responseText)
 console.log(data)
 ```
 
-因此，在从服务器接收到数据之后，代码将其打印到了控制台。
+也就是说，代码从服务器收到数据后，把它打印到控制台。
 
-在整个课程中，你会经常用到  <i>Console</i> 选项卡和 <em>console.log</em> 命令。
+在本课程中，你会对 <i>Console</i> 标签页和 <em>console.log</em> 命令非常熟悉。
 
-### Event handlers and Callback functions
+### 事件处理函数与回调函数
 
-这段代码的结构有点奇怪。
+这段代码的结构有点奇怪：
 
 ```js
 var xhttp = new XMLHttpRequest()
@@ -255,13 +251,13 @@ xhttp.open('GET', '/data.json', true)
 xhttp.send()
 ```
 
-发送到服务器的请求放在了最后一行，但是处理响应的代码却在上面定义了。这是怎么回事？
+向服务器发请求的代码在最后一行，而处理响应的代码却在前面。这是怎么回事？
 
 ```js
 xhttp.onreadystatechange = function () {
 ```
 
-这一行，为进行请求的<em>xhttp</em>对象定义了<i>onreadystatechange</i>事件的<i>event handler</i>。当该对象的状态发生变化时，浏览器会调用事件处理函数。该函数代码检查[readyState](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState)是否等于4（描述了<i>操作已经完成</i>的情况），以及响应的HTTP状态代码是否为200。
+这一行为发请求的 <em>xhttp</em> 对象定义了一个 <i>onreadystatechange</i> 事件的<i>事件处理函数</i>（event handler）。当对象状态改变时，浏览器就调用这个事件处理函数。函数代码检查 [readyState](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState) 是否等于 4（表示<i>操作已完成</i>），以及响应的 HTTP 状态码是否为 200。
 
 ```js
 xhttp.onreadystatechange = function() {
@@ -271,11 +267,11 @@ xhttp.onreadystatechange = function() {
 }
 ```
 
-调用事件处理程序的机制在JavaScript中非常常见。事件处理函数被称为[回调](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)函数。应用代码本身并不调用这些函数，但是运行时环境--即浏览器，在适当的时候，即<i>事件</i>发生时，会调用该函数。
+调用事件处理函数的这套机制在 JavaScript 中非常常见。事件处理函数被称为[回调函数（callback）](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)。应用代码并不自己调用这些函数，而是由运行时环境（即浏览器）在<i>事件</i>发生后的适当时机调用它们。
 
-### Document Object Model or DOM
+### 文档对象模型（DOM）
 
-我们可以将 html 页面看作隐式树结构。
+我们可以把 HTML 页面看作隐含的树形结构。
 
 ```
 html
@@ -295,17 +291,17 @@ html
         input
 ```
 
-同样的树状结构可以在控制台的<i>Elements元素</i>选项卡上看到。
+在控制台的 <i>Elements</i> 标签页上也能看到同样的树状结构。
 
-![A screenshot of the Elements tab of the developer console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/14e.png)
+![开发者控制台 Elements 标签页的截图](/learn/fullstackopen/img/i-0-14e.webp)
 
-浏览器的工作，就是基于将HTML元素描绘成一棵树。
+浏览器的工作方式就建立在把 HTML 元素表示成一棵树的思路上。
 
-文档对象模型Document Object Model，或[DOM](https://en.wikipedia.org/wiki/Document_Object_Model)，是一个应用编程接口(<i>API</i>)，它能够对与网页相对应的<i>元素树</i>进行程序化修改。
+文档对象模型（Document Object Model，[DOM](https://en.wikipedia.org/wiki/Document_Object_Model)）是一套应用程序编程接口（<i>API</i>），让程序可以修改网页对应的<i>元素树</i>。
 
-上一章介绍的JavaScript代码就是使用DOM-API在页面中添加了一个笔记列表。
+上一节介绍的 JavaScript 代码，就是用 DOM API 把笔记列表添加到页面上的。
 
-下面的代码为变量<em>ul</em>创建了一个新节点，并为其添加了一些子节点。
+下面的代码创建一个新节点，把它赋给变量 <em>ul</em>，并给它添加一些子节点：
 
 ```js
 var ul = document.createElement('ul')
@@ -318,50 +314,50 @@ data.forEach(function(note) {
 })
 ```
 
-最后，变量<em>ul</em>的树枝被连接到整个页面的HTML树中的适当位置。
+最后，把变量 <em>ul</em> 这根树枝接到整个页面 HTML 树上的合适位置：
 
 ```js
 document.getElementById('notes').appendChild(ul)
 ```
 
-### Manipulating the document-object from console
+### 在控制台操作 document 对象
 
-一个HTML文档的DOM树的最顶端节点被称为<em>document</em>对象。我们可以使用DOM-API在网页上执行各种操作。你可以通过在控制台标签中输入<em>document</em>来访问<em>document</em>对象。
+HTML 文档 DOM 树最顶端的节点叫 <em>document</em> 对象。我们可以用 DOM API 对网页做各种操作。在 Console 标签页里输入 <em>document</em>，就可以访问 <em>document</em> 对象：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/15e.png)
+![开发者工具 console 标签页中的 document](/learn/fullstackopen/img/i-0-15e.webp)
 
-让我们从控制台向页面添加一个新的笔记。
+我们来从控制台给页面添加一条新笔记。
 
-首先，我们要从页面上获得笔记的列表。列表在页面的第一个ul-元素中。
+首先从页面上拿到笔记列表。列表是页面上的第一个 ul 元素：
 
 ```js
 list = document.getElementsByTagName('ul')[0]
 ```
 
-然后创建一个新的li-元素，并在其中添加一些文本内容。
+然后创建一个新的 li 元素，并给它添加一些文本内容：
 
 ```js
 newElement = document.createElement('li')
 newElement.textContent = 'Page manipulation from console is easy'
 ```
 
-然后将新的li-元素加入到列表中。
+再把新的 li 元素添加到列表里：
 
 ```js
 list.appendChild(newElement)
 ```
 
-![Screenshot of the page with the new note added to the list](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/16e.png)
+![页面截图，新笔记已添加到列表中](/learn/fullstackopen/img/i-0-16e.webp)
 
-虽然页面在你的浏览器上更新，这些变化也不是永久性的。如果页面被重新加载，新的笔记将会消失，因为这些变化没有被推送到服务器上。浏览器获取的JavaScript代码将始终基于来自地址<https://studies.cs.helsinki.fi/exampleapp/data.json>的JSON-数据，来创建笔记列表。
+虽然浏览器上的页面更新了，但改动并不会保留。重新加载页面后，新笔记就会消失，因为改动没有推送到服务器。浏览器获取的 JavaScript 代码总是根据地址 <https://studies.cs.helsinki.fi/exampleapp/data.json> 返回的 JSON 数据来创建笔记列表。
 
 ### CSS
 
-笔记页面的HTML代码中的<i>head</i>元素包含一个[link](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link)标签，它决定了浏览器必须从地址[main.css](https://studies.cs.helsinki.fi/exampleapp/main.css)获取一个[CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)样式表。
+Notes 页面 HTML 代码的 <i>head</i> 元素里有一个 [link](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link) 标签，规定浏览器必须从地址 [main.css](https://studies.cs.helsinki.fi/exampleapp/main.css) 获取一份 [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) 样式表。
 
-层叠样式表Cascading Style Sheets，或称CSS，是一种用来决定网页外观的样式表语言。
+层叠样式表（Cascading Style Sheets，CSS）是一种样式表语言，用来决定网页的外观。
 
-获取到的CSS文件看起来如下所示：
+获取到的 CSS 文件内容如下：
 
 ```css
 .container {
@@ -374,81 +370,72 @@ list.appendChild(newElement)
 }
 ```
 
-该文件定义了两个[class selectors类选择器](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)。这两个选择器用于选择页面的某些部分，并对它们定义样式规则，来装饰它们。
+这个文件定义了两个[类选择器（class selector）](https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors)。它们用来选中页面上的某些部分，并定义这些部分的样式规则。
 
-一个类选择器的定义总是以句号开始，并包含类的名称。
+类选择器的定义总是以点号开头，后面跟类名。
 
-这些类是[属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/class)，它可以被添加到HTML元素中。
+类（class）是可以添加到 HTML 元素上的[属性（attribute）](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/class)。
 
-CSS属性可以在控制台的<i>Elements</i>标签中检查。
+可以在控制台的 <i>Elements</i> 标签页里查看 CSS 属性：
 
-![Screenshot of the Elements tab on the developer console](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/17e.png)
+![开发者控制台 Elements 标签页的截图](/learn/fullstackopen/img/i-0-17e.webp)
 
-最外层的<i>div</i>元素有<i>container</i>类。包含笔记列表的<i>ul</i>元素有<i>notes</i>类。
+最外层的 <i>div</i> 元素带有类 <i>container</i>。包含笔记列表的 <i>ul</i> 元素带有类 <i>notes</i>。
 
-该CSS规则定义了带有<i>container</i>类的元素，将勾勒出一个1像素宽的[边框](https://developer.mozilla.org/en-US/docs/Web/CSS/border)。它还在元素上设置了10像素的[padding](https://developer.mozilla.org/en-US/docs/Web/CSS/padding)，这在元素的内容和边框之间增加了一些空隙。
+CSS 规则规定，带 <i>container</i> 类的元素要用 1 像素宽的[边框（border）](https://developer.mozilla.org/en-US/docs/Web/CSS/border)框起来。它还给元素设置了 10 像素的[内边距（padding）](https://developer.mozilla.org/en-US/docs/Web/CSS/padding)，在元素内容和边框之间留出一些空白。
 
-第二条CSS规则将笔记的文本颜色设置为蓝色。
+第二条 CSS 规则把 <i>notes</i> 类的文字颜色设为蓝色。
 
-除了类之外，HTML元素还可以有其他属性。包含笔记的<i>div</i>元素有一个[id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id)属性。JavaScript代码使用这个id来寻找这个元素。
+除了类以外，HTML 元素还可以有其他属性。包含笔记的 <i>div</i> 元素有一个 [id](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) 属性。JavaScript 代码用这个 id 找到该元素。
 
-控制台的<i>Elements</i>标签可以用来改变元素的样式。
+控制台的 <i>Elements</i> 标签页可以用来修改元素的样式。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/18e.png)
+![开发者工具 elements 标签页显示应用于 container 类的 CSS 规则](/learn/fullstackopen/img/i-0-18e.webp)
 
-在控制台中所作的改变也不会是永久性的。如果你想做永久的改变，必须把它们保存到服务器上的CSS样式表中。
+在控制台上做的修改不会保留。如果想让改动永久生效，必须把它保存到服务器上的 CSS 样式表里。
 
-### Loading a page containing JavaScript - review
+### 回顾：加载一个包含 JavaScript 的页面
 
-让我们回顾一下在浏览器上打开 https://studies.cs.helsinki.fi/exampleapp/notes ，会发生什么。
+我们回顾一下在浏览器中打开页面 <https://studies.cs.helsinki.fi/exampleapp/notes> 时发生了什么。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/19e.png)
+![浏览器与服务器交互的时序图](/learn/fullstackopen/img/i-0-19m.webp)
 
-- 浏览器使用HTTP GET请求从服务器上获取定义页面内容和结构的HTML代码。
+- 浏览器用 HTTP GET 请求从服务器获取定义页面内容和结构的 HTML 代码。
+- HTML 代码里的链接让浏览器还要获取 CSS 样式表 <i>main.css</i>……
+- ……以及 JavaScript 代码文件 <i>main.js</i>
+- 浏览器执行 JavaScript 代码。代码向地址 <https://studies.cs.helsinki.fi/exampleapp/data.json> 发出 HTTP GET 请求，该地址以 JSON 数据的形式返回笔记。
+- 数据取回后，浏览器执行一个<i>事件处理函数</i>，它用 DOM API 把笔记渲染到页面上。
 
-- HTML代码中的链接使浏览器也获取了CSS样式表<i>main.css</i>...
+### 表单与 HTTP POST
 
-- ...和一个JavaScript代码文件<i>main.js</i>。
+接下来看看添加新笔记是怎么完成的。
 
-- 浏览器执行该JavaScript代码。该代码向地址https://studies.cs.helsinki.fi/exampleapp/data.json 发出HTTP GET请求，该地址
+Notes 页面包含一个[表单元素（form）](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Your_first_HTML_form)。
 
-以JSON数据形式返回笔记。
+![网页和开发者工具中高亮显示的 form 元素](/learn/fullstackopen/img/i-0-20e.webp)
 
-- 当数据被获取后，浏览器执行一个<i>事件处理程序</i>，它使用DOM-API将笔记渲染到页面上。
+点击表单上的按钮时，浏览器会把用户输入发送给服务器。打开 <i>Network</i> 标签页，看看提交表单是什么样子：
 
-### Forms and HTTP POST
+![Network 标签页截图，显示提交表单产生的事件](/learn/fullstackopen/img/i-0-21e.webp)
 
-接下来让我们来看看如何添加一个新的笔记。
+出人意料的是，提交表单竟然引发了整整<i>五个</i> HTTP 请求。
+第一个是表单提交事件。我们放大看看：
 
-笔记页面包含一个[form表单元素](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Your_first_HTML_form)。
+![第一个请求的详细视图](/learn/fullstackopen/img/i-0-22e.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/20e.png)
+它是一个发往服务器地址 <i>new\_note</i> 的 [HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST) 请求。服务器以 HTTP 状态码 302 响应。这是一个 [URL 重定向](https://en.wikipedia.org/wiki/URL\_redirection)，服务器借此要求浏览器向响应标头 <i>Location</i> 中指定的地址（即 <i>notes</i>）发出一个新的 HTTP GET 请求。
 
-当表单上的按钮被点击时，浏览器将把用户的输入发送到服务器上。让我们打开<i>网络</i>标签，看看提交表单是什么样子。
+于是浏览器重新加载 Notes 页面。重新加载又引发三个 HTTP 请求：获取样式表（main.css）、JavaScript 代码（main.js）和笔记的原始数据（data.json）。
 
-![Screenshot of the Network tab where the events for submitting the form are shown](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/21e.png)
+Network 标签页还会显示随表单提交的数据。先选中请求名称，再查看 Payload 标签页，就能看到数据：
 
-很惊奇吧，提交表单会引起至少<i>5</i>个HTTP请求。
+![开发者工具中的表单数据下拉项](/learn/fullstackopen/img/i-0-23g.webp)
 
-第一个是表单提交事件。 让我们放大一下:
+Form 标签有 <i>action</i> 和 <i>method</i> 两个属性，规定提交表单时向地址 <i>new\_note</i> 发送 HTTP POST 请求。
 
-![Detail view of the first request](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/22e.png)
+![高亮显示 action 和 method](/learn/fullstackopen/img/i-0-24e.webp)
 
-这是一个[HTTP POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST)请求，指向服务器地址<i>new\_note</i>。服务器回应的是HTTP状态代码302。这是一个[URL重定向](https://en.wikipedia.org/wiki/URL_redirection)，服务器要求浏览器对头信息<i>Location</i>中定义的地址--即地址<i>notes</i>做一个新的HTTP GET请求。
-
-于是，浏览器重新加载了笔记页面。重载又引起了三个HTTP请求：获取样式表（main.css）、JavaScript代码（main.js）和笔记的原始数据（data.json）。
-
-Network选项卡还显示了随表单提交的数据。
-
-注意：对于新版Chrome，Form Data下拉菜单在新的标签Payload内，Payload标签位于Headers标签的右侧。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/23g.png)
-
-表单标签有属性<i>action</i>和<i>method</i>，它们定义了提交表单是以HTTP POST请求的方式完成的，地址为<i>new\_note</i>。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/24e.png)
-
-服务器上负责POST请求的代码非常简单（注意：这个代码在服务器上，而不是在浏览器获取的JavaScript代码上）。
+服务器上处理这个 POST 请求的代码相当简单（注意：这段代码在服务器上，不在浏览器获取的 JavaScript 代码里）：
 
 ```js
 app.post('/new_note', (req, res) => {
@@ -461,11 +448,11 @@ app.post('/new_note', (req, res) => {
 })
 ```
 
-数据被作为POST请求的[body](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST)发送。
+数据作为 POST 请求的[请求体（body）](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST)发送。
 
-服务器可以通过访问请求对象<em>req</em>的<em>req.body</em>字段来访问这些数据。
+服务器通过访问请求对象 <em>req</em> 的 <em>req.body</em> 字段来读取数据。
 
-服务器创建一个新的Note对象，并将其添加到一个名为<em>notes</em>的数组中。
+服务器创建一个新的笔记对象，并把它添加到名为 <em>notes</em> 的数组里。
 
 ```js
 notes.push({
@@ -474,53 +461,49 @@ notes.push({
 })
 ```
 
-笔记对象有两个字段。<i>content</i>字段包含笔记的实际内容，和<i>date</i>字段包含笔记创建的日期和时间。
+每个笔记对象有两个字段：<i>content</i> 是笔记的实际内容，<i>date</i> 是笔记的创建日期和时间。
 
-服务器不会将新的笔记保存到数据库中，所以当服务器重新启动时，新的笔记会消失。
+服务器不会把新笔记保存到数据库，所以服务器重启后新笔记就没了。
 
 ### AJAX
 
-应用的笔记页面遵循九十年代早期的网络开发风格，"使用Ajax"，它处于2000年初网络技术浪潮的顶峰上。
+应用的 Notes 页面采用的是九十年代初风格的 Web 开发，并使用了「Ajax」。这么说来，它正站在 2000 年代初 Web 技术浪潮的浪尖上。
 
-[AJAX](<https://en.wikipedia.org/wiki/Ajax_（编程）>)(Asynchronous JavaScript and XML)是2005年2月在浏览器技术进步的背景下引入的一个术语，用来描述一种新的革命性的方法，它能够使用包含在HTML中的JavaScript来获取网页内容，而不需要重新渲染网页。
+[AJAX](<https://en.wikipedia.org/wiki/Ajax_(programming)>)（Asynchronous JavaScript and XML，异步 JavaScript 与 XML）这个术语是在浏览器技术进步的背景下于 2005 年 2 月提出的，用来描述一种革命性的新做法：用 HTML 中包含的 JavaScript 把内容获取到网页上，而不必重新渲染整个页面。
 
-在AJAX时代之前，所有的网页都像我们在本章前面看到的[传统网络应用](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#traditional-web-applications)那样工作。
+在 AJAX 时代之前，所有网页都像本章前面看到的[传统 Web 应用](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#traditional-web-applications)那样工作。
+页面上显示的所有数据都随服务器生成的 HTML 代码一起获取。
 
-页面上显示的所有数据都是通过服务器生成的HTML代码获取的。
+Notes 页面用 AJAX 获取笔记数据。提交表单仍然使用传统的 Web 表单提交机制。
 
-笔记页面使用AJAX来获取笔记数据。提交表单仍然使用传统的提交网络表单的机制。
+应用的 URL 反映出那个无忧无虑的旧时代。JSON 数据从 URL <https://studies.cs.helsinki.fi/exampleapp/data.json> 获取，新笔记发送到 URL <https://studies.cs.helsinki.fi/exampleapp/new_note>。
+如今这样的 URL 是不会被接受的，因为它们不遵循公认的 [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer#Applied_to_web_services) API 约定，[第 3 部分](https://fullstackopen.com/en/part3)会进一步讲这个。
 
-应用的URL反映了古老的、无忧无虑的时代。JSON数据从URL <https://studies.cs.helsinki.fi/exampleapp/data.json>中获取，新的笔记被发送到URL <https://studies.cs.helsinki.fi/exampleapp/new_note>中。
+被称为 AJAX 的东西如今太普遍了，人们觉得它理所当然。这个术语已经被遗忘，新一代开发者甚至从没听说过它。
 
-现在像这样的URL是不会被接受的，因为它们不遵循公认的[RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer#Applied_to_Web_services)API的惯例，我们将在[第三章](https://fullstackopen.com/en/part3)中进一步研究。
+### 单页应用
 
-称为AJAX的东西现在已经非常普遍，以至于被认为是理所当然的。这个词已经被遗忘了，新生代甚至没有听说过它。
+在我们的示例应用里，首页像传统网页一样工作：所有逻辑都在服务器上，浏览器只是按指示渲染 HTML。
 
-### Single page app
+Notes 页面把一部分职责交给了浏览器，也就是为已有笔记生成 HTML 代码。浏览器执行从服务器获取的 JavaScript 代码来完成这项任务。代码以 JSON 数据的形式从服务器获取笔记，再用 [DOM API](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#document-object-model-or-dom) 添加用于显示笔记的 HTML 元素。
 
-在我们的示例应用中，主页的工作方式与传统的网页一样。所有的逻辑都在服务器上，而浏览器只按照指示渲染HTML。
+近年来出现了以[单页应用](https://en.wikipedia.org/wiki/Single-page_application)（Single-page application，SPA）风格构建 Web 应用的做法。SPA 风格的网站不像我们的示例应用那样逐个从服务器获取页面，而是只由从服务器获取的一个 HTML 页面组成，页面内容由浏览器中执行的 JavaScript 来操作。
 
-笔记页面把生成现有笔记的HTML代码的部分责任交给了浏览器。浏览器通过执行从服务器上获取的JavaScript代码来完成这项任务。这些代码从服务器上获取JSON数据，并使用[DOM-API](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#document-object-model-or-dom)在页面上添加显示笔记的HTML元素。
+我们应用的 Notes 页面和 SPA 风格的应用有些相似，但还差一点。虽然渲染笔记的逻辑在浏览器上运行，页面添加新笔记用的仍是传统方式。数据通过表单提交发送到服务器，服务器再用<i>重定向</i>指示浏览器重新加载 Notes 页面。
 
-近年来，出现了创建网络应用的[单页应用](https://en.wikipedia.org/wiki/Single-page_application) (SPA)风格。SPA风格的网站并不像我们的样例应用那样从服务器上单独获取所有的页面，而是只由一个从服务器上获取的HTML页面组成，其内容由在浏览器中执行的JavaScript来操作。
+示例应用的单页应用版本在 <https://studies.cs.helsinki.fi/exampleapp/spa>。
+乍一看，它和前一个应用一模一样。
+HTML 代码几乎相同，但 JavaScript 文件不同（<i>spa.js</i>），form 标签的定义方式也有一点小改动：
 
-我们应用的笔记页面与SPA风格的应用有一些相似之处，但还没有完全达到目的。尽管渲染笔记的逻辑是在浏览器上运行的，但该页面仍然使用传统的方式来添加新的笔记。数据通过表单提交被发送到服务器，服务器通过<i>redirect</i>指示浏览器重新加载笔记页面。
+![缺少 action 和 method 的表单](/learn/fullstackopen/img/i-0-25e.webp)
 
-我们的例子应用的单页应用版本可以在<https://studies.cs.helsinki.fi/exampleapp/spa>找到。
+这个表单没有 <i>action</i> 或 <i>method</i> 属性来规定把输入数据发到哪里、怎么发。
 
-乍看之下，这个应用与之前的应用完全一样。
+打开 <i>Network</i> 标签页并清空。现在创建一条新笔记，你会发现浏览器只向服务器发了一个请求。
 
-HTML代码几乎相同，但JavaScript文件不同（<i>spa.js</i>），而且在定义form-tag的方式上有一点变化。
+![Network 标签页显示发往 new_note_spa 的一个 POST 请求](/learn/fullstackopen/img/i-0-26e.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/25e.png)
-
-这个表单没有<i>action</i>或<i>method</i>属性来定义如何和往哪里发送输入数据。
-
-打开<i>网络</i>-标签并清空它。当你现在创建一个新的笔记时，你会发现浏览器只向服务器发送了一个请求。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/26e.png)
-
-发送到地址<i>new\_note\_spa</i>的POST请求包含了新笔记的JSON数据，包含了笔记的内容（<i>content</i>）和时间戳（<i>date</i>）。
+发往地址 <i>new\_note\_spa</i> 的 POST 请求以 JSON 数据的形式携带新笔记，其中包含笔记内容（<i>content</i>）和时间戳（<i>date</i>）：
 
 ```js
 {
@@ -529,17 +512,16 @@ HTML代码几乎相同，但JavaScript文件不同（<i>spa.js</i>），而且�
 }
 ```
 
-请求的<i>Content-Type</i>头告诉服务器，包含的数据是以JSON格式表示的。
+请求的 <i>Content-Type</i> 标头告诉服务器，附带的数据是 JSON 格式。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/0/27e.png)
+![高亮显示值为 application/json 的 Content-type 标头](/learn/fullstackopen/img/i-0-27e.webp)
 
-如果没有这个头，服务器将不知道如何正确解析数据。
+没有这个标头，服务器就不知道该怎样正确解析数据。
 
-服务器以状态代码[201 Created](https://httpstatuses.com/201)进行响应。这一次服务器没有要求重定向，浏览器停留在同一个页面上，并且没有再发送HTTP请求。
+服务器以状态码 [201 created](https://httpstatuses.com/201) 响应。这次服务器没有要求重定向，浏览器停留在原页面，也没有再发出任何 HTTP 请求。
 
-应用的SPA版本没有以传统方式发送表单数据，而是使用了它从服务器上获取的JavaScript代码。
-
-我们将研究一下这段代码，尽管现在了解它的所有细节并不重要。
+应用的 SPA 版本不按传统方式发送表单数据，而是使用它从服务器获取的 JavaScript 代码。
+我们稍微看一下这段代码，不过现在还不必弄懂它的所有细节。
 
 ```js
 var form = document.getElementById('notes_form')
@@ -558,11 +540,11 @@ form.onsubmit = function(e) {
 }
 ```
 
-命令<em>document.getElementById('notes\_form')</em>指示代码从页面上获取表单元素，并注册一个<i>事件处理程序</i>来处理表单提交事件。该事件处理程序立即调用方法<em>e.preventDefault()</em>来阻止表单提交的默认处理。默认方法会将数据发送到服务器并导致一个新的GET请求，这是我们不希望发生的。
+命令 <em>document.getElementById('notes\_form')</em> 让代码获取页面上 ID 为 "notes\_form" 的 HTML 表单元素的引用，并注册一个<i>事件处理函数</i>来处理表单的提交事件。事件处理函数立即调用 <em>e.preventDefault()</em> 方法，阻止表单提交的默认处理。默认行为会把数据发给服务器并引发一个新的 GET 请求，而我们不希望发生这种事。
 
-然后事件处理函数创建了一个新的笔记，用<em>notes.push(note)</em>命令将其添加到笔记列表中，重新渲染页面上的笔记列表，并将新笔记发送到服务器。
+接着，事件处理函数创建一条新笔记，用命令 <em>notes.push(note)</em> 把它添加到笔记列表，重新渲染页面上的笔记列表，并把新笔记发送给服务器。
 
-发送笔记到服务器的代码如下。
+把笔记发送给服务器的代码如下：
 
 ```js
 var sendToServer = function(note) {
@@ -570,70 +552,65 @@ var sendToServer = function(note) {
   // ...
 
   xhttpForPost.open('POST', '/new_note_spa', true)
-  xhttpForPost.setRequestHeader(
-    'Content-type', 'application/json'
-  )
+  xhttpForPost.setRequestHeader('Content-type', 'application/json')
   xhttpForPost.send(JSON.stringify(note))
 }
 ```
 
-该代码确定数据将以HTTP POST请求发送，数据类型为JSON。数据类型由<i>Content-type</i>头决定。然后，数据被作为JSON-字符串发送。
+这段代码规定数据用 HTTP POST 请求发送，数据类型是 JSON。数据类型由 <i>Content-type</i> 标头指定。然后数据以 JSON 字符串的形式发出。
 
-应用代码可在<https://github.com/mluukkai/example_app>中找到。
+应用的代码在 <https://github.com/mluukkai/example_app>。
+要记住，这个应用只是用来演示课程概念的。代码在某些方面遵循的是糟糕的开发风格，你在编写自己的应用时不应该拿它当范例。所用的 URL 也一样。新笔记发往的 URL <i>new\_note\_spa</i> 并不符合当前的最佳实践。
 
-值得记住的是，这个应用只是为了演示课程的概念。代码在某种程度上遵循了不良的开发风格，在创建你自己的应用时，不应作为一个例子来使用。所用的URL也是如此。发送新笔记的URL <i>new\_note\_spa</i>并不符合当前的最佳实践。
+### JavaScript 库
 
-### JavaScript-libraries
+示例应用是用所谓的[原生 JavaScript（vanilla JavaScript）](https://www.freecodecamp.org/news/is-vanilla-javascript-worth-learning-absolutely-c2c67140ac34/)写的，只用 DOM API 和 JavaScript 来操作页面结构。
 
-这个示例应用是用所谓的[vanilla JavaScript](https://www.freecodecamp.org/news/is-vanilla-javascript-worth-learning-absolutely-c2c67140ac34/)完成的，只使用DOM-API和JavaScript来操作页面的结构。
+人们通常不只用 JavaScript 和 DOM API，而是借助各种库来操作页面，这些库里的工具比 DOM API 好用。其中一个就是长盛不衰的 [jQuery](https://jquery.com/)。
 
-与其只使用JavaScript和DOM-API，不如使用包含更简易工具的库，与DOM-API相比更容易操作，通常用于操作页面。这些库中一个一直很流行的是[jQuery](https://jquery.com/)。
+jQuery 诞生时，Web 应用主要还是传统风格：服务器生成 HTML 页面，再在浏览器端用基于 jQuery 编写的 JavaScript 增强功能。jQuery 成功的原因之一是它所谓的跨浏览器兼容性。不管是什么浏览器、哪家公司做的，这个库都能工作，因此不需要针对特定浏览器写解决方案。如今 JavaScript 进步了，最流行的浏览器大多很好地支持基本功能，使用 jQuery 的理由就没那么充分了。
 
-jQuery是早在网络应用主要遵循服务器生成HTML页面的传统风格时开发的，这种风格的功能通过在浏览器端使用 JavaScript 搭配使用 jQuery 来增强。jQuery成功的原因之一是其所谓的跨浏览器兼容性。这个库无论在哪种浏览器或制造它的公司都能工作，所以不需要针对浏览器的解决方案。如今，考虑到JavaScript的发展，使用jQuery就不那么合理了，最流行的浏览器一般都能很好地支持基本功能。
+单页应用的兴起带来了好几种比 jQuery 更「现代」的 Web 开发方式。第一波开发者的最爱是 [BackboneJS](http://backbonejs.org/)。Google 的 [AngularJS](https://angularjs.org/) 在 2012 年[发布](https://github.com/angular/angular.js/blob/master/CHANGELOG.md#100rc1-moir%C3%A9-vision-2012-03-13)后，很快几乎成了现代 Web 开发的事实标准。
 
-单页应用的兴起带来了几种比jQuery更 "现代 "的网页开发方式。第一波开发者的最爱是[BackboneJS](http://backbonejs.org/)。之后，2012年谷歌[推出](https://github.com/angular/angular.js/blob/master/CHANGELOG.md#100-temporal-domination-2012-06-13)的[AngularJS](https://angularjs.org/)，迅速成为现代网页开发的事实标准。
+然而，2014 年 10 月 [Angular 团队宣布版本 1 的支持即将结束](https://web.archive.org/web/20151208002550/https://jaxenter.com/angular-2-0-announcement-backfires-112127.html)，并且 Angular 2 不向后兼容第一版，此后 Angular 的人气一落千丈。Angular 2 及更新的版本并没有受到多热烈的欢迎。
 
-然而，2014年10月，在[Angular团队宣布对第一版的支持将结束](https://jaxenter.com/angular-2-0-announcement-backfires-112127.html)且Angular 2将不会向后兼容第一版后，Angular的人气骤降。Angular 2和较新的版本并没有得到太热烈的欢迎。
+目前，实现 Web 应用浏览器端逻辑最流行的工具是 Facebook 的 [React](https://react.dev/) 库。
+本课程中，我们会熟悉 React 和 [Zustand](https://github.com/pmndrs/zustand) 库，这两者经常搭配使用。
 
-目前最流行的实现网络应用逻辑的浏览器端的工具是Facebook's [React](https://reactjs.org/)库。
+React 的地位看起来很稳固，但 JavaScript 的世界瞬息万变。比如最近，一个新秀 [VueJS](https://vuejs.org/) 就引起了一些关注。
 
-在本课程中，我们将熟悉React和[Redux](https://github.com/reactjs/redux)库，它们经常被一起使用。
+### 全栈 Web 开发
 
-React的地位似乎很强大，但JavaScript的世界是不断变化的。例如，最近一个新来者--[VueJS](https://vuejs.org/)--已经吸引了一些人的兴趣。
+课程名称里的<i>全栈 Web 开发</i>（Full stack web development）是什么意思？全栈是个人人都在谈、却没人知道是什么意思的流行词。或者至少可以说，这个术语没有公认的定义。
 
-### Full stack web development
+实际上所有 Web 应用都有（至少）两「层」：更靠近最终用户的浏览器是上层，服务器是底层。服务器下面往往还有一个数据库层。因此我们可以把 Web 应用的<i>架构</i>看作由若干层叠成的<i>栈（stack）</i>。
 
-课程名称里的<i>全栈网络开发</i>是什么意思？全栈是一个人人都在谈论的流行语，而没有人真正知道它的含义。或者说，至少对这个词没有一个公认的定义。
+我们也常常说[前端和后端](https://en.wikipedia.org/wiki/Front_and_back_ends)。浏览器是前端，在浏览器上运行的 JavaScript 是前端代码。服务器则是后端。
 
-实际上，所有的网络应用都有（至少）两个 "层"：浏览器更接近最终用户，是最上面的一层，而服务器是下面的一层。在服务器下面通常还有一个数据库层。因此，我们可以把网络应用的<i>架构</i>看作是一种层的<i>堆栈</i>。
+在本课程语境下，全栈 Web 开发的意思是我们关注应用的所有部分：前端、后端和数据库。有时服务器上的软件及其操作系统也算作栈的一部分，但我们不会涉及它们。
 
-通常，我们还谈论[前端和后端](https://en.wikipedia.org/wiki/Front_and_back_ends)。浏览器是前端，在浏览器上运行的JavaScript是前端代码。另一边，服务器则是后端。
+我们用 JavaScript 编写后端，使用 [Node.js](https://nodejs.org/en/) 运行时环境。在栈的多个层次上使用同一种编程语言，让全栈 Web 开发进入了一个全新的维度。不过，全栈 Web 开发并不要求栈的所有层都使用同一种编程语言（JavaScript）。
 
-在本课程中，全栈网络开发意味着我们关注应用的所有部分：前端、后端和数据库。有时，服务器上的软件和它的操作系统也被看作是堆栈的一部分，但我们不会去研究这些。
+过去开发者更常专攻栈中的某一层，比如后端。后端和前端的技术差别很大。随着全栈潮流的兴起，开发者精通应用的所有层和数据库已经很常见。全栈开发者往往还必须具备足够的配置和运维技能，才能运营自己的应用，比如在云上运行。
 
-我们将使用[Node.js](https://nodejs.org/en/)运行环境，用JavaScript做后端编码。在堆栈的多个层上使用相同的编程语言给全栈网络开发带来了一个全新的维度。然而，全栈网络开发并不要求所有的栈都使用相同的编程语言（JavaScript）。
+### JavaScript 疲劳
 
-过去，开发人员专门从事堆栈的某一层，例如后端，是比较常见的。后端和前端的技术是完全不同的。随着全栈趋势的发展，开发人员熟练掌握应用和数据库的所有层已经成为普遍现象。通常情况下，全栈开发人员还必须有足够的配置和管理技能来操作他们的应用，例如上云。
+全栈 Web 开发在很多方面都很有挑战性。事情同时在很多地方发生，调试比普通的桌面应用难得多。JavaScript 的行为并不总如你所料（和很多其他语言相比），它的运行时环境以异步方式工作，这会带来各种各样的难题。在 Web 上通信需要了解 HTTP 协议。还得处理数据库以及服务器的管理和配置。最好还懂点 CSS，让应用至少能看得过去。
 
-### JavaScript fatigue
+JavaScript 的世界发展很快，这本身又带来一系列挑战。工具、库和语言本身都在不断演进。有些人开始厌倦这种没完没了的变化，还给它起了个名字：<em>JavaScript 疲劳</em>（JavaScript fatigue）。参见 [auth0 上的《How to Manage JavaScript Fatigue》](https://auth0.com/blog/how-to-manage-javascript-fatigue/)或 [Medium 上的《JavaScript fatigue》](https://medium.com/@ericclemmons/javascript-fatigue-48d4011b6fc4)。
 
-全栈网络开发在许多方面都具有挑战性。在许多地方会有突发情况，并且调试起来比普通桌面应用要困难得多。JavaScript (与许多其他语言相比) 并不总是像你期望的那样工作，其运行时环境的异步工作方式带来了各种各样的挑战。网络中的通信要求对 HTTP 协议的知识储备。另外，还必须处理数据库、服务器管理和配置。了解足够的 CSS 至少在一定程度上能够使应用显得好看。
-
-JavaScript的世界发展迅速，这给它自身带来了一系列的挑战。工具、库和语言本身都在不断发展。有些人开始对这种不断的变化感到厌倦，并为此创造了一个术语：<em>JavaScript疲劳</em>。可以阅读[auth0上的如何管理JavaScript疲劳](https://auth0.com/blog/how-to-manage-javascript-fatigue/) 或[Medium上的JavaScript疲劳](https://medium.com/@ericclemmons/javascript-fatigue-48d4011b6fc4)。
-
-在这个课程中，你自己也会遭受到JavaScript的疲劳。幸运的是，有一些方法可以使学习曲线变得平滑，我们可以从编码而不是配置开始。我们不能完全避免配置，但我们可以在接下来的几周里愉快地推进，同时避开最糟糕的配置地狱。
+在本课程中，你自己也会尝到 JavaScript 疲劳的滋味。幸运的是，有几种办法能让学习曲线平缓一些，我们可以从写代码而不是搞配置开始。配置没法完全避开，但接下来几周我们可以绕开最糟的配置地狱，愉快地向前推进。
 
 <div class="tasks">
+  <h3>练习 0.1.-0.6.</h3>
 
-<h3>练习0.1.-0.6.</h3>
+练习通过 GitHub 提交，并在[提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的「my submissions」标签页中把练习标记为已完成。
 
-练习通过GitHub提交，并在[提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中标记练习完成。
+你可以把所有练习提交到同一个仓库，也可以用多个不同的仓库。如果把不同部分的练习提交到同一个仓库，请给目录起好名字。如果用私有仓库提交练习，请把 _mattiluukkainen_ 添加为协作者。
 
-你可以将所有的练习提交到同一个仓库，或者使用多个不同的仓库。如果你将不同部分的练习提交到同一个仓库中，请将你的目录命名好。如果你使用一个私人仓库来提交练习，把_mattiluukkainen_作为合作者加入其中。
+给提交仓库里的目录命名，一种好办法如下：
 
-在你的提交仓库中命名目录的一个好方法如下：
-
-```
+```text
 part0
 part1
   courseinfo
@@ -645,74 +622,83 @@ part2
   countries
 ```
 
-也就是，每个章节都有自己的目录，其中包含每个练习集的目录（如第一章节的unicafe练习）。
+也就是说，每个部分有自己的目录，里面为每组练习（比如第 1 部分的 unicafe 练习）各建一个目录。
 
-练习是**一次提交一个章节的**。当你提交了一个章节的练习，你就不能再提交该章节任何遗漏的练习。
+练习**一次提交一个部分**。某个部分的练习一旦提交，就不能再补交该部分漏掉的练习。
 
 <h4>0.1: HTML</h4>
 
-通过阅读Mozilla的这个教程来复习HTML的基础知识：[HTML教程](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics)。
+阅读 Mozilla 的这篇教程，复习 HTML 基础：[HTML 教程](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics)。
 
-这个练习不用提交GitHub，仅仅阅读教程即可。
+<i>本练习不用提交到 GitHub，读完教程就够了</i>
 
-<h4>0.2: CSS</h4> 
+<h4>0.2: CSS</h4>
 
-通过阅读Mozilla的这个教程来复习CSS的基础知识：[CSS教程](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics)。
+阅读 Mozilla 的这篇教程，复习 CSS 基础：[CSS 教程](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics)。
 
-这个练习不用提交GitHub，仅仅阅读教程即可。
+<i>本练习不用提交到 GitHub，读完教程就够了</i>
 
-<h4>0.3: HTML表单</h4> 
+<h4>0.3: HTML 表单</h4>
 
-通过阅读Mozilla的教程[你的第一个表单](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Your_first_HTML_form)来了解HTML表单的基础知识。
+阅读 Mozilla 的教程 [Your first form](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Your_first_HTML_form)，学习 HTML 表单的基础知识。
 
-这个练习不用提交GitHub，仅仅阅读教程即可。
+<i>本练习不用提交到 GitHub，读完教程就够了</i>
 
-<h4>0.4: 新的笔记</h4>
+<h4>0.4: 新笔记流程图</h4>
 
-在[加载含有JavaScript的页面-回顾](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#loading-a-page-containing-java-script-review)一章中，打开页面<https://studies.cs.helsinki.fi/exampleapp/notes>所引起的事件链被描绘成一个[时序图](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/)。
+在[回顾：加载一个包含 JavaScript 的页面](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#loading-a-page-containing-java-script-review)一节中，打开页面 <https://studies.cs.helsinki.fi/exampleapp/notes> 引发的一连串事件画成了一张[时序图](https://www.geeksforgeeks.org/unified-modeling-language-uml-sequence-diagrams/)
 
-该图是使用[websequencediagrams](https://www.websequencediagrams.com)服务制作的，如下：
+这张图是用 [Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) 语法写成的 GitHub Markdown 文件，如下：
 
+```text
+sequenceDiagram
+    participant browser
+    participant server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
+    activate server
+    server-->>browser: HTML document
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
+    activate server
+    server-->>browser: the css file
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.js
+    activate server
+    server-->>browser: the JavaScript file
+    deactivate server
+
+    Note right of browser: The browser starts executing the JavaScript code that fetches the JSON from the server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    activate server
+    server-->>browser: [{ "content": "HTML is easy", "date": "2023-1-1" }, ... ]
+    deactivate server
+
+    Note right of browser: The browser executes the callback function that renders the notes
 ```
-browser->server: HTTP GET https://studies.cs.helsinki.fi/exampleapp/notes
-server-->browser: HTML-code
-browser->server: HTTP GET https://studies.cs.helsinki.fi/exampleapp/main.css
-server-->browser: main.css
-browser->server: HTTP GET https://studies.cs.helsinki.fi/exampleapp/main.js
-server-->browser: main.js
 
-note over browser:
-browser starts executing js-code
-that requests JSON data from server
-end note
+**画一张类似的图**，描述用户在页面 <https://studies.cs.helsinki.fi/exampleapp/notes> 上往文本框里写点内容、点击 <i>Save</i> 按钮创建新笔记的情形。
 
-browser->server: HTTP GET https://studies.cs.helsinki.fi/exampleapp/data.json
-server-->browser: [{ content: "HTML is easy", date: "2019-05-23" }, ...]
+如有需要，用注释在图上标出浏览器或服务器上的操作。
 
-note over browser:
-browser executes the event handler
-that renders notes to display
-end note
-```
+不一定要画时序图。只要能合理地呈现这些事件，什么形式都可以。
 
-**创建一个类似的图**，描述当用户通过文本框输入一些内容并点击<i>submit</i>按钮后在<https://studies.cs.helsinki.fi/exampleapp/notes>页面上创建一个新笔记的情况。
+完成本题和后面两题所需的全部信息，都能在[这一节](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#forms-and-http-post)的正文里找到。
+这些练习的用意是让你把正文再读一遍，想清楚其中发生了什么。不必去读应用的[代码](https://github.com/mluukkai/example_app)，当然想读也可以。
 
-如果有必要，将浏览器或服务器上的操作显示为图中的注释。
+画图用什么程序都行，不过最简单、最好的办法大概是用 [Mermaid](https://github.com/mermaid-js/mermaid#sequence-diagram-docs---live-editor) 语法，现在 [GitHub](https://github.blog/2022-02-14-include-diagrams-markdown-files-mermaid/) 的 Markdown 页面已经支持它了！
 
-该图不一定是一个时序图，任何合理的呈现事件的方式都是可以的。
+<h4>0.5: 单页应用流程图</h4>
 
-做这个练习以及接下来的另外两个练习所必要的信息都可以从[本章](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#forms-and-http-post)的正文中找到。
+画一张图，描述用户访问笔记应用的[单页应用](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#single-page-app)版本 <https://studies.cs.helsinki.fi/exampleapp/spa> 时的情形。
 
-这些练习的目的是再一次通读文本，并思考其中的内容。阅读应用的[代码](https://github.com/mluukkai/example_app)不是必须的，但当然也可以。
+<h4>0.6: 单页应用中新建笔记流程图</h4>
 
-<h4>0.5: 单页应用</h4>
+画一张图，描述用户用单页版应用创建新笔记的情形。
 
-创建一个图表，描述用户进入[单页应用](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#single-page-app)版本的笔记应用的情况，网址为<https://studies.cs.helsinki.fi/exampleapp/spa>。
-
-<h4>0.6: 新的笔记</h4>
-
-创建一个图表，描述用户使用单页版应用创建新笔记的情况。
-
-这是最后一个练习，是时候把你的答案推送到GitHub，并在[提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中标记练习完成。
+这是最后一道练习，现在该把答案推送到 GitHub，并在[提交系统](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)中把练习标记为已完成了。
 
 </div>

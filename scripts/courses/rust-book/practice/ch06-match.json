@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-exhaustive",
+  "type": "choice",
+  "origin": "review",
+  "title": "穷尽匹配",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let x: Option<i32> = Some(1);\n    match x {\n        Some(n) => println!(\"{n}\"),\n    }\n}\n```",
+  "options": [
+   "不能：`match` 没有处理 `None`",
+   "能，运行时 `x` 是 `Some`，走不到别的情况",
+   "能，`None` 会被默认忽略"
+  ],
+  "answer": 0,
+  "explain": "`match` 必须覆盖所有可能，和运行时的实际值无关。"
+ },
+ {
+  "id": "q-match-order",
+  "type": "text",
+  "origin": "review",
+  "title": "匹配分支",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let roll = 7;\n    match roll {\n        3 => println!(\"hat\"),\n        1 => println!(\"lose\"),\n        other => println!(\"other {other}\"),\n    }\n}\n```",
+  "answer": [
+   "other 7"
+  ],
+  "explain": "7 不匹配前两个分支，落到用变量名 `other` 写的通配分支。"
+ },
+ {
+  "id": "q-underscore",
+  "type": "choice",
+  "origin": "review",
+  "title": "忽略值",
+  "prompt": "`_ => ()` 这个分支表示什么？",
+  "options": [
+   "匹配其余所有值，并且什么都不做",
+   "匹配空值 `None`",
+   "让程序遇到其余任何值时直接结束运行"
+  ],
+  "answer": 0,
+  "explain": "`_` 匹配任意值且不绑定，`()` 是空操作。"
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-fnptr",
+  "type": "text",
+  "origin": "review",
+  "title": "函数指针",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn add_one(x: i32) -> i32 {\n    x + 1\n}\n\nfn twice(f: fn(i32) -> i32, v: i32) -> i32 {\n    f(v) + f(v)\n}\n\nfn main() {\n    println!(\"{}\", twice(add_one, 5));\n}\n```",
+  "answer": [
+   "12"
+  ],
+  "explain": "`f` 被调用两次：(5 + 1) + (5 + 1) = 12。"
+ },
+ {
+  "id": "q-ret-closure",
+  "type": "choice",
+  "origin": "review",
+  "title": "返回闭包",
+  "prompt": "函数要返回一个闭包，可以怎样写返回类型？",
+  "options": [
+   "`impl Fn(i32) -> i32`",
+   "`fn` 闭包名",
+   "`closure<i32>`"
+  ],
+  "answer": 0,
+  "explain": "每个闭包有自己的匿名类型；需要混放多种时用 `Box<dyn Fn(i32) -> i32>`。"
+ }
+]

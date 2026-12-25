@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-object-dep",
+  "type": "choice",
+  "origin": "official",
+  "title": "对象依赖",
+  "prompt": "`const options = { serverUrl, roomId };` 写在组件体内并作为 Effect 依赖。输入框每敲一个字都重连，原因是？",
+  "options": [
+   "每次渲染都创建新对象，依赖比较总认为它变了",
+   "对象不能放进依赖数组，React 会忽略它",
+   "`serverUrl` 是字符串，会随渲染改变",
+   "输入框事件会直接触发所有 Effect"
+  ],
+  "answer": 0,
+  "explain": "对象和函数按引用比较。把对象移进 Effect 内部，依赖改为 `roomId`、`serverUrl`。"
+ },
+ {
+  "id": "q-updater-dep",
+  "type": "choice",
+  "origin": "official",
+  "title": "去掉 messages 依赖",
+  "prompt": "聊天 Effect 里写 `setMessages([...messages, msg])`，导致每收到消息就重连。怎样改能去掉 `messages` 依赖？",
+  "options": [
+   "改为 `setMessages(msgs => [...msgs, msg])`",
+   "改为 `messages.push(msg)`",
+   "直接从依赖数组删掉 `messages`",
+   "把 `messages` 改成 prop"
+  ],
+  "answer": 0,
+  "explain": "更新函数从队列拿到最新值，Effect 不再需要读取 `messages`。"
+ }
+]

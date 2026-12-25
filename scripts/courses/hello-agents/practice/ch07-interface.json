@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q-abc",
+  "type": "choice",
+  "origin": "review",
+  "title": "抽象基类",
+  "prompt": "`Agent` 继承 `ABC` 并声明了抽象方法 `run`。下面哪种写法会报错？",
+  "options": [
+   "直接执行 `Agent(...)` 创建实例",
+   "定义子类并实现 `run` 后再实例化",
+   "在子类里调用 `add_message`",
+   "在子类里读取配置对象"
+  ],
+  "answer": 0,
+  "explain": "含抽象方法的类不能实例化，必须由子类实现之后使用。"
+ },
+ {
+  "id": "q-role",
+  "type": "text",
+  "origin": "review",
+  "title": "消息角色",
+  "prompt": "本节 `Message` 类的 `role` 只允许四个值：`user`、`assistant`、`system` 和哪一个？",
+  "answer": [
+   "tool",
+   "\"tool\""
+  ],
+  "explain": "限定取值能尽早发现拼写错误，四个值与 OpenAI 接口的消息角色对应。"
+ }
+]

@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-knapsack-reverse",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么倒序",
+  "prompt": "0-1 背包用一维数组时，容量为什么要从大到小遍历？",
+  "options": [
+   "保证读到的 `dp[c-w]` 还是处理当前物品前的值",
+   "保证重量大的物品总是优先被放进背包",
+   "因为从小到大遍历会导致数组下标越界",
+   "让时间复杂度比正序遍历低一个数量级"
+  ],
+  "answer": 0,
+  "explain": "正序时 `dp[c-w]` 可能已经包含当前物品，导致它被放入两次。"
+ },
+ {
+  "id": "q-knapsack-cell",
+  "type": "text",
+  "origin": "review",
+  "title": "算一个格子",
+  "prompt": "物品重量 `[1, 2, 3]`、价值 `[5, 11, 15]`，容量 5，0-1 背包的最大价值是多少？（填整数）",
+  "answer": [
+   "26"
+  ],
+  "explain": "选第 2、3 件：重量 5，价值 26。第 1、3 件只有 20，按单位价值装 1、2 件只有 16。"
+ },
+ {
+  "id": "q-knapsack-complexity",
+  "type": "choice",
+  "origin": "review",
+  "title": "记忆化复杂度",
+  "prompt": "0-1 背包有 `n` 件物品、容量 `cap`，用 `dp` 表求解的时间复杂度是？",
+  "options": [
+   "$O(n \\times cap)$",
+   "$O(2^n)$",
+   "$O(n + cap)$",
+   "$O(n^2)$"
+  ],
+  "answer": 0,
+  "explain": "状态数为 $(n+1)(cap+1)$，每个状态做常数次操作。$O(2^n)$ 是暴力搜索。"
+ }
+]

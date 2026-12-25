@@ -23,14 +23,15 @@ Future<String?> capturePhotoBase64() async {
   return pickImageFileBase64();
 }
 
-/// 选一张图片（后台公告插图；桌面端签到也用它）。
-Future<String?> pickImageFileBase64({int maxBytes = 8 * 1024 * 1024}) async {
+/// 选一张图片（后台公告插图、请假的证明材料；桌面端签到也用它）。
+/// 手机上按 [maxWidth]、[quality] 压缩；桌面端不压缩，超过 [maxBytes] 就报错。
+Future<String?> pickImageFileBase64({int maxBytes = 8 * 1024 * 1024, double maxWidth = 1600, int quality = 85}) async {
   if (hasCamera) {
     // 手机：相册选图并压缩（最长边 1600、质量 85）
     final x = await ImagePicker().pickImage(
       source: ImageSource.gallery,
-      maxWidth: 1600,
-      imageQuality: 85,
+      maxWidth: maxWidth,
+      imageQuality: quality,
     );
     return x == null ? null : base64Encode(await x.readAsBytes());
   }

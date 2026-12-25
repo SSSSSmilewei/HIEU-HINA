@@ -4,7 +4,7 @@
 
 ## Checking your completion
 
-This course **does not have an in-site timed final exam**; mastery is tracked through the 42 in-site comprehension checks and your completed exercise counts in the official submission system:
+This course **does not have an in-site timed final exam**; mastery is tracked through the 44 in-site comprehension checks and your completed exercise counts in the official submission system:
 
 - Core Parts 0–5: 72 non-starred exercises for a passing grade (1 credit), 116 for full marks (5 credits); starred exercises count towards the grade.
 - Part 6 onwards: each part grants its own credits, following that part's official exercise requirements.

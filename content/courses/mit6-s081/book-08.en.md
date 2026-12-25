@@ -84,9 +84,4 @@ The xv6 scheduler implements a simple scheduling policy that runs each process i
 
 ### 8.7 Exercises
 
-- Modify xv6 to use only one context switch when switching from
-- one process's kernel thread to another, rather than switching
-- through the scheduler thread. The yielding thread will need to select
-- the next thread itself and call `swtch`. The challenges will
-- be to prevent multiple CPUs from executing the same thread accidentally;
-- to get the locking right; and to avoid deadlocks.
+- Modify xv6 to use only one context switch when switching from one process's kernel thread to another, rather than switching through the scheduler thread. The yielding thread will need to select the next thread itself and call `swtch`. The challenges will be to prevent multiple CPUs from executing the same thread accidentally; to get the locking right; and to avoid deadlocks.

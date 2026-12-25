@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-instance",
+  "type": "choice",
+  "origin": "review",
+  "title": "场景实例",
+  "prompt": "三个 NPC 都由 `NPC.tscn` 实例化。要给所有 NPC 加头顶气泡，应该改哪里？",
+  "options": [
+   "改 `NPC.tscn` 场景本身",
+   "分别打开三个场景实例，手工逐一修改",
+   "改后端的好感度分数",
+   "改日志系统的文件名"
+  ],
+  "answer": 0,
+  "explain": "实例继承场景的结构，改一次全部生效。"
+ }
+]

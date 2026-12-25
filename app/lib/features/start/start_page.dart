@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_miuix/miuix.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -18,7 +17,7 @@ import '../courses/lesson_page.dart';
 
 /// 新生任务：协会每位新成员都要完成的三项任务（对照网页 src/client/pages/Start.tsx）。
 ///  1. 阅读前言：CSDIY 前言 +《我的一些小想法》（写给同学的一段话，Across the Deep Sea 的第一篇）
-///  2. CS50x：取得哈佛大学的课程证书（提交证书链接，管理员确认后才算完成）
+///  2. CS50x：学完后本人点「我已完成」
 ///  3. Across the Deep Sea：协会自己编写的课程，正在筹备，没有“完成”状态
 /// 首页最上方是 [StartCard]，[StartPage] 是完整的页面。
 
@@ -29,9 +28,10 @@ const _prefaces = [
 ];
 const _stepTitles = ['阅读前言', 'CS50x：哈佛大学计算机科学导论', 'Across the Deep Sea'];
 
-final certificatesProvider = FutureProvider<List<Certificate>>((ref) {
+/// CS50x 是否已完成；self 表示是不是本人点的（只有这种能撤销）
+final cs50DoneProvider = FutureProvider<({bool done, bool self})>((ref) {
   ref.watch(sessionProvider.select((s) => s.valueOrNull?.member?.id));
-  return ref.read(apiProvider).myCertificates();
+  return ref.read(apiProvider).cs50Done();
 });
 
 class _StartState {
@@ -39,17 +39,17 @@ class _StartState {
     required this.guest,
     required this.prefaceDone,
     required this.cs50,
-    required this.cert,
+    required this.finished,
   });
   final bool guest;
   final List<bool> prefaceDone;
   final CourseDetail cs50;
-  final Certificate? cert;
+  final ({bool done, bool self}) finished;
 
   /// 当前进行到第几项（0–2）；前两项都完成后停在第 3 项
   int get current => !prefaceDone.every((x) => x)
       ? 0
-      : !(cert?.approved ?? false)
+      : !finished.done
       ? 1
       : 2;
 
@@ -63,15 +63,14 @@ AsyncValue<_StartState> _watchStart(WidgetRef ref) {
   final csdiy = ref.watch(courseProvider('csdiy'));
   final deep = ref.watch(courseProvider(kDeepSea));
   final cs50 = ref.watch(courseProvider('cs50x'));
-  final certs = guest
-      ? const AsyncValue<List<Certificate>>.data([])
-      : ref.watch(certificatesProvider);
-  final all = <AsyncValue<Object>>[csdiy, deep, cs50, certs];
+  final finished = guest
+      ? const AsyncValue.data((done: false, self: false))
+      : ref.watch(cs50DoneProvider);
+  final all = <AsyncValue<Object>>[csdiy, deep, cs50, finished];
   for (final a in all) {
     if (a.hasError) return AsyncValue.error(a.error!, a.stackTrace!);
   }
   if (all.any((a) => !a.hasValue)) return const AsyncValue.loading();
-  final cert = certs.value!.where((c) => c.course == 'cs50x').firstOrNull;
   return AsyncValue.data(
     _StartState(
       guest: guest,
@@ -80,7 +79,7 @@ AsyncValue<_StartState> _watchStart(WidgetRef ref) {
         deep.value!.done.contains('preface'),
       ],
       cs50: cs50.value!,
-      cert: cert,
+      finished: finished.value!,
     ),
   );
 }
@@ -89,7 +88,7 @@ void _refreshStart(WidgetRef ref) {
   ref.invalidate(courseProvider('csdiy'));
   ref.invalidate(courseProvider(kDeepSea));
   ref.invalidate(courseProvider('cs50x'));
-  ref.invalidate(certificatesProvider);
+  ref.invalidate(cs50DoneProvider);
 }
 
 /// 首页最上方的卡片：当前任务和“继续”按钮。前两项完成后缩成一行。
@@ -138,14 +137,12 @@ class StartCard extends ConsumerWidget {
         if (!s.prefaceDone[i]) _prefaces[i].$3,
     ];
     final sub = s.guest
-        ? '协会新成员的入门任务共三项：阅读前言，完成 CS50x 课程并取得证书，学习协会课程 Across the Deep Sea。'
+        ? '协会新成员的入门任务共三项：阅读前言，完成 CS50x 课程，学习协会课程 Across the Deep Sea。'
         : n == 0
         ? '尚未阅读：${unread.join('、')}'
-        : s.cert?.pending ?? false
-        ? '证书已提交，等待管理员确认'
         : next != null
         ? '下一项：${next.title}'
-        : '站内内容已全部完成，请在 cs50.me 领取证书并提交链接';
+        : '站内内容已全部完成，请点击「我已完成」';
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       child: HxCard(
@@ -266,7 +263,7 @@ class StartPage extends ConsumerWidget {
               s: s,
               children: [
                 const _Para(
-                  'CS50x（CS50\'s Introduction to Computer Science，哈佛大学计算机科学导论）是协会全体成员的第一门课程。完成全部习题集和期末项目后，可以在 cs50.me 领取哈佛大学颁发的课程证书。提交证书链接并经管理员确认后，本项任务完成。',
+                  'CS50x（CS50\'s Introduction to Computer Science，哈佛大学计算机科学导论）是协会全体成员的第一门课程。请完成全部讲座和习题集；完成后点击「我已完成」，本项任务即告完成。如果希望取得哈佛大学颁发的课程证书，可以按照 CS50x 官方网站的要求提交作业，这一步不作强制要求。',
                 ),
                 const SizedBox(height: 12),
                 if (!s.guest) ...[
@@ -303,23 +300,23 @@ class StartPage extends ConsumerWidget {
                   },
                 ),
                 _LinkLine(
-                  text: '在 cs50.me 领取证书',
+                  text: 'CS50x 官方网站',
                   external: true,
                   onTap: () => launchUrl(
-                    Uri.parse('https://cs50.me/cs50x'),
+                    Uri.parse('https://cs50.harvard.edu/x/'),
                     mode: LaunchMode.externalApplication,
                   ),
                 ),
                 const SizedBox(height: 8),
                 if (s.guest)
                   HxButton(
-                    '登录后提交证书',
+                    '登录后记录进度',
                     kind: HxButtonKind.soft,
                     height: 40,
                     onTap: () => requireLogin(context, ref),
                   )
                 else
-                  _CertForm(cert: s.cert),
+                  _Cs50Done(done: s.finished.done, self: s.finished.self),
               ],
             ),
             _Step(
@@ -526,110 +523,43 @@ class _LinkLine extends StatelessWidget {
   }
 }
 
-/// 证书：没交或被退回时显示输入框；交了显示状态和“查看证书”。
-class _CertForm extends ConsumerStatefulWidget {
-  const _CertForm({required this.cert});
-  final Certificate? cert;
+/// CS50x 学完后本人点「我已完成」。点错了可以撤销；管理员以前确认过的不能撤销。
+class _Cs50Done extends ConsumerStatefulWidget {
+  const _Cs50Done({required this.done, required this.self});
+  final bool done;
+  final bool self;
 
   @override
-  ConsumerState<_CertForm> createState() => _CertFormState();
+  ConsumerState<_Cs50Done> createState() => _Cs50DoneState();
 }
 
-class _CertFormState extends ConsumerState<_CertForm> {
-  late final _url = TextEditingController(
-    text: widget.cert?.rejected ?? false ? widget.cert!.url : '',
-  );
+class _Cs50DoneState extends ConsumerState<_Cs50Done> {
   bool _busy = false;
-  String? _error;
 
-  @override
-  void dispose() {
-    _url.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    final url = _url.text.trim();
-    if (url.isEmpty) {
-      setState(() => _error = '请填写证书链接');
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
+  Future<void> _set(bool done) async {
+    setState(() => _busy = true);
     try {
-      await ref.read(apiProvider).submitCertificate('cs50x', url);
-      ref.invalidate(certificatesProvider);
-      if (mounted) showHxToast(context, '证书已提交，等待管理员确认');
+      await ref.read(apiProvider).setCs50Done(done);
+      if (!mounted) return;
+      ref.invalidate(cs50DoneProvider);
+      showHxToast(context, done ? '已记录：CS50x 已完成' : '已撤销完成记录');
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) showHxToast(context, e.message, error: true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final h = Hx.of(context);
-    final cert = widget.cert;
-    if (cert != null && !cert.rejected) {
-      return Row(
-        children: [
-          StateTag(cert.statusLabel, tone: cert.approved ? 'ok' : 'accent'),
-          const SizedBox(width: 10),
-          Pressable(
-            onTap: () => launchUrl(
-              Uri.parse(cert.url),
-              mode: LaunchMode.externalApplication,
-            ),
-            child: Text(
-              '查看证书',
-              style: TextStyle(fontSize: 13, color: h.accentText),
-            ),
-          ),
-        ],
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (cert?.rejected ?? false) ...[
-          Row(
-            children: [
-              const StateTag('未通过确认', tone: 'bad'),
+  Widget build(BuildContext context) => Row(
+    children: widget.done
+        ? [
+            const StateTag('已完成', tone: 'ok'),
+            if (widget.self) ...[
               const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  cert!.note != null && cert.note!.isNotEmpty
-                      ? '原因：${cert.note}。请修改后重新提交。'
-                      : '请修改后重新提交。',
-                  style: TextStyle(fontSize: 13, color: h.ink),
-                ),
-              ),
+              HxButton('撤销', kind: HxButtonKind.quiet, height: 36, busy: _busy, onTap: () => _set(false)),
             ],
-          ),
-          const SizedBox(height: 10),
-        ],
-        MiuixTextField(
-          controller: _url,
-          label: '证书链接（https://）',
-          useLabelAsPlaceholder: true,
-          singleLine: true,
-          keyboardType: TextInputType.url,
-        ),
-        const SizedBox(height: 6),
-        Text(
-          '在 cs50.me 打开课程证书页面，复制该页面的链接。',
-          style: TextStyle(fontSize: 12, color: h.sub),
-        ),
-        if (_error != null) ...[
-          const SizedBox(height: 8),
-          Text(_error!, style: TextStyle(fontSize: 13, color: h.badInk)),
-        ],
-        const SizedBox(height: 12),
-        HxButton('提交证书', busy: _busy, enabled: !_busy, onTap: _submit),
-      ],
-    );
-  }
+          ]
+        : [HxButton('我已完成', height: 42, busy: _busy, onTap: () => _set(true))],
+  );
 }
