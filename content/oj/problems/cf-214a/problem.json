@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-214a",
-  "title": "System of Equations",
+  "title": "方程组",
+  "titleEn": "System of Equations",
   "kind": "io",
   "languages": [
     "c",

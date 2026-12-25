@@ -31,6 +31,8 @@ export function buildCourses(root, out, courses = readCourses(root)) {
     const dst = join(out, "learn", c.slug);
     mkdirSync(dst, { recursive: true });
     for (const f of readdirSync(src)) if (f.endsWith(".md")) cpSync(join(src, f), join(dst, f));
+    // 讲义里的图片：放课程目录 assets/，链接写 /learn/<课程>/assets/<文件>
+    if (existsSync(join(src, "assets"))) cpSync(join(src, "assets"), join(dst, "assets"), { recursive: true });
     const meta = structuredClone(c);
     const full = structuredClone(c);
     for (let mi = 0; mi < (full.modules?.length ?? 0); mi++) {

@@ -568,6 +568,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "Smeke has decided to participate in AtCoder Beginner $Contest (ABC) if$ his current rating is less than 1200, and participate in AtCoder Regular $Contest (ARC) otherwise$.\n\nYou are given Smeke's current rating, x. Print `ABC` if Smeke will participate in ABC, and print `ARC` otherwise.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nx\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1000\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\n2000\n\nOutput:\nARC\n```\n\n### Note\n\n## Constraints\n\n* 1 ≦ x ≦ 3{,}000\n* x is an integer.\n",
+  "statementEn": "Smeke has decided to participate in AtCoder Beginner Contest (ABC) if his current rating is less than 1200, and participate in AtCoder Regular Contest (ARC) otherwise.\n\nYou are given Smeke's current rating, x. Print `ABC` if Smeke will participate in ABC, and print `ARC` otherwise.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nx\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1000\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\n2000\n\nOutput:\nARC\n```\n\n### Note\n\n## Constraints\n\n* 1 ≦ x ≦ 3{,}000\n* x is an integer.\n",
   "rating": 600
 }

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1214a",
-  "title": "Optimal Currency Exchange",
+  "title": "最优货币兑换",
+  "titleEn": "Optimal Currency Exchange",
   "kind": "io",
   "languages": [
     "c",

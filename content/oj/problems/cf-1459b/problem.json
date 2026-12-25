@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1459b",
-  "title": "Move and Turn",
+  "title": "移动与转向",
+  "titleEn": "Move and Turn",
   "kind": "io",
   "languages": [
     "c",

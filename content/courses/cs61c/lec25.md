@@ -13,7 +13,7 @@
 
 >
 
-来自[之前](#sec-pipeline-hazards)：
+来自[之前](/courses/cs61c/learn/lec24#学习成果)：
 
 > 此处官方笔记嵌入了另一节的内容（#block-def-hazard-control），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/pipeline-hazards/>
 
@@ -27,7 +27,7 @@
 
 > **注**：显示答案
 >
-> 这个快速检查已在前面一节中讲过：[流水线控制](#sec-pipeline-control)。此外，请复习[五个阶段部分](#sec-five-stages)中的`MEM`。
+> 这个快速检查已在前面一节中讲过：[流水线控制](/courses/cs61c/learn/lec23#流水线控制)。此外，请复习[五个阶段部分](/courses/cs61c/learn/lec23#risc-v-流水线处理器的五个阶段)中的`MEM`。
 >
 
 我们在 tab-waterfall-branch 中用 B 型指令演示控制冒险。我们在 `MEM` 阶段采取分支，_在_我们知道来自 `EX` 阶段的 `ALU` 和分支比较器的结果_之后_。否则，如果我们不采取分支，就继续选择下一条指令为 `PC + 4`。

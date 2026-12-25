@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-714a",
-  "title": "Meeting of Old Friends",
+  "title": "老朋友的相会",
+  "titleEn": "Meeting of Old Friends",
   "kind": "io",
   "languages": [
     "c",

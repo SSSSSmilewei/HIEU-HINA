@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc119a",
-  "title": "Still TBD",
+  "title": "仍待定",
+  "titleEn": "Still TBD",
   "kind": "io",
   "languages": [
     "c",

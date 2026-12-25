@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1178c",
-  "title": "Tiles",
+  "title": "瓷砖",
+  "titleEn": "Tiles",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc139b",
-  "title": "Power Socket",
+  "title": "电源插座",
+  "titleEn": "Power Socket",
   "kind": "io",
   "languages": [
     "c",

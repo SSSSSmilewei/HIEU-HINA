@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc161c",
-  "title": "Replacing Integer",
+  "title": "替换整数",
+  "titleEn": "Replacing Integer",
   "kind": "io",
   "languages": [
     "c",

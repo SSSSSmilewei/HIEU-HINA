@@ -2501,8 +2501,8 @@ a.unit-title:hover {
   color: var(--ink);
 }
 .lang-btn.on {
-  background: var(--accent);
-  color: var(--on-accent, #fff);
+  background: var(--cta);
+  color: var(--cta-ink);
   font-weight: 500;
 }
 .prose .bi-pair {

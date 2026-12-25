@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-371c",
-  "title": "Hamburgers",
+  "title": "汉堡包",
+  "titleEn": "Hamburgers",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-116b",
-  "title": "Little Pigs and Wolves",
+  "title": "小猪与狼",
+  "titleEn": "Little Pigs and Wolves",
   "kind": "io",
   "languages": [
     "c",

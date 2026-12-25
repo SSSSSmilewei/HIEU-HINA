@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-721a",
-  "title": "One-dimensional Japanese Crossword",
+  "title": "一维日式填字游戏",
+  "titleEn": "One-dimensional Japanese Crossword",
   "kind": "io",
   "languages": [
     "c",

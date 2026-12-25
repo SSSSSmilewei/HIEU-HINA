@@ -13,13 +13,13 @@
 >
 > We sincerely thank Adelson Chua for recording this video; he was one of the course staff for our Fall 2022 CS 61C course.
 
-So far, we have learned arithmetic operations involving [binary numbers](#sec-integer-reps). In this section, we will learn **bitwise operations**.
+So far, we have learned arithmetic operations involving [binary numbers](/courses/cs61c/learn/lec02#learning-outcomes-2). In this section, we will learn **bitwise operations**.
 
 ### Bitwise Operations
 
 We denote the bitwise operations AND, OR, XOR, and NOT by the operators `&`, `|`, `^`, and `~`, respectively. Suppose `a` and `b` are single-bit values; the following **truth table** specifies the result `y` of each operation.[^bool-logic]
 
-[^bool-logic]: The name “truth table” comes from Boolean logic itself. We will discuss logic design in a [later chapter](#sec-logic-gates), where we will explain when it is useful to represent signals as “high” or “low”.
+[^bool-logic]: The name “truth table” comes from Boolean logic itself. We will discuss logic design in a [later chapter](/courses/cs61c/learn/lec17#learning-outcomes), where we will explain when it is useful to represent signals as “high” or “low”.
 
 tab-and is bitwise AND. `a & b` is `1` only when **both** `a` **and** `b` are 1. Otherwise, it is `0`.
 
@@ -68,7 +68,7 @@ The following properties in tab-bitwise-props hold for single-bit values `x`. Th
 | XOR | `x ^ 0` | `x` | Preserve/pass through |
 | XOR | `x ^ 1` | `~x` | Flip/invert |
 
-Because of its behavior, we also call XOR a “conditional inverter.” We will discuss this further when designing logic gates (see [later section](#sec-adder-subtractor)).
+Because of its behavior, we also call XOR a “conditional inverter.” We will discuss this further when designing logic gates (see [later section](/courses/cs61c/learn/lec19#learning-outcomes-1)).
 
 ### C: Bitwise and Logical Operations
 
@@ -100,7 +100,7 @@ This is our first encounter with bitwise operations. Why do we care about it?
 
 Remember, `n` bits can represent $2^n$ things, and we often want to use bits to represent many things far beyond numbers. Suppose we want to use bit patterns to represent whether `n` things exist. Then we can use each of our `n` bits to represent whether each thing exists (`1`) or not `0`.
 
-Using bitwise operations (and [the properties of such bitwise operations](#sec-bitwise-props)), it is very convenient to update state using bit patterns known as **bitmasks**.
+Using bitwise operations (and [the properties of such bitwise operations](#properties-of-bitwise-operations)), it is very convenient to update state using bit patterns known as **bitmasks**.
 
 > **Note**: Example 1
 >
@@ -179,7 +179,7 @@ uint32_t y = N & ((N << 0x10) >> 0x8);
 > * `N & (N << 0x10) >> 0x8` is `0x0000 3400`, as shown in fig-bit-shift. Note that both `0x34 & 0x00` and `0xFF & 0x00` are zero, because bitwise ANDing any value with 0 sets all bits to zero.
 >
 
-![Bitwise AND operation between 0x000034FF and 0x0034FF00, with the result 0x00003400. The middle byte is highlighted to show the bitwise AND between bytes 0x34 and 0xFF, where only the overlapping 1 bits are retained.](https://notes.cs61c.org/content/c-odds-and-ends/images/bit-shift.png)
+![Bitwise AND operation between 0x000034FF and 0x0034FF00, with the result 0x00003400. The middle byte is highlighted to show the bitwise AND between bytes 0x34 and 0xFF, where only the overlapping 1 bits are retained.](/learn/cs61c/assets/c-odds-and-ends-bit-shift.webp)
 
 *the result of `N & (N << 0x10) >> 0x8`, namely `0x000034FF & 0x0034 FF00`*
 
@@ -202,9 +202,9 @@ uint32_t y = N & ((N << 0x10) >> 0x8);
 
 What is in a word? In computer architecture, a hardware **word** is an important unit of data. Word size determines many aspects of computer structure and operation, from how the computer accesses memory to how the compiler translates a single C arithmetic operation into multiple assembly instructions. A 32-bit architecture has a word size of 32 bits, or 4 bytes. A 64-bit architecture has a word size of 64 bits, or 8 bytes.
 
-In most modern architectures, word size usually determines (among other factors[^word]) the **maximum possible address**, and therefore the size of C pointers (see [Address Space](#sec-address-space). A 32-bit architecture has 4-byte pointers; a 64-bit architecture has 8-byte pointers. Word size also usually determines the **smallest addressable or most efficiently addressable unit of memory**. On a 32-bit architecture, memory reads and writes are usually in units of 4 bytes; on a 64-bit architecture, in units of 8 bytes.
+In most modern architectures, word size usually determines (among other factors[^word]) the **maximum possible address**, and therefore the size of C pointers (see [Address Space](#words-endianness). A 32-bit architecture has 4-byte pointers; a 64-bit architecture has 8-byte pointers. Word size also usually determines the **smallest addressable or most efficiently addressable unit of memory**. On a 32-bit architecture, memory reads and writes are usually in units of 4 bytes; on a 64-bit architecture, in units of 8 bytes.
 
-[^word]: Hardware word size is the natural unit of access in a computer and corresponds to the hardware register size (discussed in [later chapters](#sec-reg-size)). Accordingly, this register size determines the smallest addressable unit of memory, the size of addresses, and so on.
+[^word]: Hardware word size is the natural unit of access in a computer and corresponds to the hardware register size (discussed in [later chapters](/courses/cs61c/learn/lec09#register-size)). Accordingly, this register size determines the smallest addressable unit of memory, the size of addresses, and so on.
 
 We will discuss hardware words in more detail when we study instruction set architectures. For now, we use the concept of a word to remind ourselves that the memory layout produced by a compiled C program is *architecture-dependent*. Below, we discuss several architecture-dependent features of compiled programs.
 
@@ -224,7 +224,7 @@ We will discuss hardware words in more detail when we study instruction set arch
 >
 > Therefore, all pointers on a 32-bit architecture must be 4 bytes wide[^why-not-larger], so `sizeof(int *)` is `sizeof(char *)` is `sizeof(int **)` is 4.
 >
-> [^why-not-larger]: Why don't we make pointers on a 32-bit architecture larger than 4 bytes? The primary reason is storage efficiency; if a pointer address will never be larger than 4 bytes, don't waste space by allocating extra bytes. The secondary reason is convention; by definition, a 32-bit architecture defines [word size](sec-words), and word size defines pointer size.
+> [^why-not-larger]: Why don't we make pointers on a 32-bit architecture larger than 4 bytes? The primary reason is storage efficiency; if a pointer address will never be larger than 4 bytes, don't waste space by allocating extra bytes. The secondary reason is convention; by definition, a 32-bit architecture defines [word size](#words-endianness), and word size defines pointer size.
 
 ### Another View of the Address Space
 
@@ -416,14 +416,14 @@ Ultimately, the `struct` declaration is just a guideline for how to arrange a bu
 * Practice using `malloc` to allocate memory on the heap
 * Write code that uses functions with double pointers.
 
-In this section and the [next section](#sec-ll-full), we will see an example that uses structs, pointers, and dynamic memory (the heap) to implement a linked list of C strings.
+In this section and the [next section](https://notes.cs61c.org/content/c-odds-and-ends/ll-full#sec-ll-full), we will see an example that uses structs, pointers, and dynamic memory (the heap) to implement a linked list of C strings.
 
 > **Warning:** Different code, different learning objectives
 >
-> The code in this section and the [next section](#sec-ll-full) differs in the declaration of the linked list head. This is intentional, to focus on different learning outcomes:
+> The code in this section and the [next section](https://notes.cs61c.org/content/c-odds-and-ends/ll-full#sec-ll-full) differs in the declaration of the linked list head. This is intentional, to focus on different learning outcomes:
 >
 > * This section practices double pointers.
-> * The [next section](#sec-ll-full) intentionally abstracts the definition of the linked list interface from its implementation.
+> * The [next section](https://notes.cs61c.org/content/c-odds-and-ends/ll-full#sec-ll-full) intentionally abstracts the definition of the linked list interface from its implementation.
 
 > **Note:** 🎥 Lecture Video
 >
@@ -438,7 +438,7 @@ The code discussed in these course notes differs slightly from the lecture video
 
 ### `node_t` Struct
 
-**A linked list** is a data structure that can be described recursively, whose definition is given in [the following](#code-ll-def):
+**A linked list** is a data structure that can be described recursively, whose definition is given in [the following](#linked-list-add_front):
 
 ```c
 typedef struct _node node_t;
@@ -458,7 +458,7 @@ To make the code more concise, we use `typedef`. Line 1 declares `node_t` as an 
 
 Let's look at the code for adding a string to an existing linked list.
 
-In the code [below](#code-ll-add), `head` is defined as a pointer to the first node in the linked list. The linked list starts out empty, i.e., `head` points to nothing (`NULL`). Then, line 4 calls `add_to_front`. After returning from this call, we expect that `head` should now point to a node containing a *copy* of the passed-in string.[^ll-str-malloc]
+In the code [below](#linked-list-code-add_to_front), `head` is defined as a pointer to the first node in the linked list. The linked list starts out empty, i.e., `head` points to nothing (`NULL`). Then, line 4 calls `add_to_front`. After returning from this call, we expect that `head` should now point to a node containing a *copy* of the passed-in string.[^ll-str-malloc]
 
 [^ll-str-malloc]: Students often ask why `add_to_front` creates a node pointing to a _copy_ of the string. After all, the string already exists, so why not just point to it? My view is: `add_to_front` is creating a new node, and ideally the node's data should be controlled by the node itself. If we push allocation/deallocation of node memory to the node function, we can reduce the risk of the node's data containing a dangling pointer. Finally, most linked-list applications modify node data; we first copy string constants into dynamic memory so that they can be modified.
 
@@ -485,23 +485,23 @@ Recall that pointers are a lightweight way to pass data into a function, even wh
 
 But why use a double pointer? We will discuss this after tracing through the code line by line.
 
-#### [Line 4](#code-ll-add): `main`
+#### [Line 4](#linked-list-code-add_to_front): `main`
 
 The first argument passed in is an address (`&head`); in other words, `head_ptr` is a **pointer** to `head`. The second argument passed in is a string constant (i.e., a read-only array). Although C is pass-by-value, array arguments decay to a pointer to the first element, so `data` is a pointer to the first character in that string constant.
 
-![Argument binding for add_to_front: head_ptr receives the address of head, head's current value is NULL, data points to the string constant abc, and the string ends with a terminating null byte.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line04.png)
+![Argument binding for add_to_front: head_ptr receives the address of head, head's current value is NULL, data points to the string constant abc, and the string ends with a terminating null byte.](/learn/cs61c/assets/c-odds-and-ends-ll-line04.webp)
 
 *`add_to_front` Parameter Assignment*
 
-#### [Line 9](#code-ll-add): Allocate heap space for the new node
+#### [Line 9](#linked-list-code-add_to_front): Allocate heap space for the new node
 
 This `malloc` call creates a new `node_t` struct in dynamic memory (i.e., the heap). In the diagram, `node` points to the newly allocated `node_t` at heap address `0x300`. At this point, the node's contents—including the `data` and `next` fields—are just garbage values, because C does not initialize them for you.
 
-![After the node is allocated, the local pointer node holds the heap address 0x300 of the new node_t, and the data and next fields of that node_t are still uninitialized.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line09.png)
+![After the node is allocated, the local pointer node holds the heap address 0x300 of the new node_t, and the data and next fields of that node_t are still uninitialized.](/learn/cs61c/assets/c-odds-and-ends-ll-line09.webp)
 
 *Line 9*
 
-#### [Line 10](#code-ll-add): Allocate heap space for the new node's string
+#### [Line 10](#linked-list-code-add_to_front): Allocate heap space for the new node's string
 
 Right side: This `malloc` call creates a new character array in dynamic memory. Before copying the string, we make space for it on the heap[^ll-str-malloc].
 
@@ -509,41 +509,41 @@ A string is defined as a null-terminated character array; therefore, allocating 
 
 Left side: the pointer returned by `malloc` is then set, using arrow notation (`node->data`), to the `data` field of `node`; arrow notation is a pointer-based way to follow `node` to find its `data` field.
 
-![After allocating storage space for the string, node->data is set to heap address 0x350, which points to four uninitialized bytes reserved for abc and the null terminator.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line10.png)
+![After allocating storage space for the string, node->data is set to heap address 0x350, which points to four uninitialized bytes reserved for abc and the null terminator.](/learn/cs61c/assets/c-odds-and-ends-ll-line10.webp)
 
 *Line 10*
 
-#### [Line 11](#code-ll-add): `strcpy` string data
+#### [Line 11](#linked-list-code-add_to_front): `strcpy` string data
 
 Once we have reserved that uninitialized space, we call `strcpy` (string copy) to copy the value over. This copies the characters `'a'`, `'b'`, `'c'`, and a null terminator into our newly allocated space.[^ll-str-strcpy]
 
 [^ll-str-strcpy]: `strcpy` is a scary function. From the `man` page: “`strcpy(dst, src)` copies the string pointed to by `src` into the string at the buffer pointed to by `dst`. The programmer is responsible for allocating a destination buffer large enough, that is, `strlen(src) + 1`.”
 
-![After strcpy is executed, the heap bytes at node->data contain a, b, c, and the null terminator, while node->next is still uninitialized.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line11.png)
+![After strcpy is executed, the heap bytes at node->data contain a, b, c, and the null terminator, while node->next is still uninitialized.](/learn/cs61c/assets/c-odds-and-ends-ll-line11.webp)
 
 *Line 11*
 
-#### [Line 12](#code-ll-add): Update the new node's next pointer
+#### [Line 12](#linked-list-code-add_to_front): Update the new node's next pointer
 
 Next, we set the `next` field of `node`. This is a good example of sharing; the new node's next pointer now points to the original head of the linked list. Note that we use `*head_ptr` (a pointer to a pointer to a node) to dereference. In this case, `head_ptr` _points to_ `NULL`, so dereferencing `head_ptr` yields the address `NULL`, which we copy into the struct.
 
-![Setting node->next to *head_ptr stores NULL in the next field, making the new node the tail node of a single-node linked list.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line12.png)
+![Setting node->next to *head_ptr stores NULL in the next field, making the new node the tail node of a single-node linked list.](/learn/cs61c/assets/c-odds-and-ends-ll-line12.webp)
 
 *Line 12*
 
-#### [Line 13](#code-ll-add): Update the linked list head
+#### [Line 13](#linked-list-code-add_to_front): Update the linked list head
 
 Finally, we must update the head of the linked list, which is defined as a pointer to the first node in the linked list. “head” is currently `NULL`, but should be updated to `0x300`, which is the address of the struct we just created, and by definition is what `node` points to. Therefore, we just need to set `*head_ptr` (the value pointed to by `head_ptr`) to `node` (0x300).
 
-![Updating *head_ptr to node writes 0x300 into head, so the linked list head now points to the newly allocated node, whose data points to abc.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line13.png)
+![Updating *head_ptr to node writes 0x300 into head, so the linked list head now points to the newly allocated node, whose data points to abc.](/learn/cs61c/assets/c-odds-and-ends-ll-line13.webp)
 
 *Line 13*
 
-#### [Line 4](#code-ll-add) Return after function call `main`
+#### [Line 4](#linked-list-code-add_to_front) Return after function call `main`
 
 Recall that variables declared in a function are reclaimed by the stack after the function exits. The heap-allocated `node_t` struct and string will remain, but the local pointer `node` will disappear. However, we can still keep track of the nodes we created because the double pointer lets us directly update the value of our `head` variable.
 
-![State after returning to main: the local variable node has disappeared, but head now stores 0x300 and can still reach the heap node and the copied string abc.](https://notes.cs61c.org/content/c-odds-and-ends/images/ll-line05.png)
+![State after returning to main: the local variable node has disappeared, but head now stores 0x300 and can still reach the heap node and the copied string abc.](/learn/cs61c/assets/c-odds-and-ends-ll-line05.webp)
 
 *Returning from the function call on line 4*
 
@@ -558,13 +558,13 @@ This example shows how to skillfully use structs and pointers in C. We will cont
 * Implement a linked list data structure in C.
 * Use a header file (`.h`) to abstractly separate the linked list interface from the linked list implementation.
 
-Building on [the previous section](#sec-ll-add-front), we implement a complete set of functionality for the linked list.
+Building on [the previous section](#linked-list-add_front), we implement a complete set of functionality for the linked list.
 
 > **Warning**: Different code, different learning objectives
 >
-> The code in this section differs from the code in [the previous section](#sec-ll-add-front) in the declaration of the linked list head. This is intentional, to focus on different learning outcomes:
+> The code in this section differs from the code in [the previous section](#linked-list-add_front) in the declaration of the linked list head. This is intentional, to focus on different learning outcomes:
 >
-> * [the previous section](#sec-ll-add-front) is an exercise in double pointers.
+> * [the previous section](#linked-list-add_front) is an exercise in double pointers.
 > * This section intentionally abstracts the linked list definition away from its implementation.
 >
 > The main takeaway of this section is the separation of header files and source files. At least as of Spring 2026, this course does not expect you to need to define your own header files.[^temperature]
@@ -690,7 +690,7 @@ void list_free(linked_list_t *list) {
 **Note:**
 
 * Lines 6-13: Because the header file has already defined `typedef`, we can use `typedef` directly in function declarations. However, the definitions of `struct _node` and `struct _linked_list` must still use their opaque `struct` names.
-* Line 31: As mentioned earlier, this implementation differs slightly from `add_to_front` in [the previous section](#sec-ll-add-front).
+* Line 31: As mentioned earlier, this implementation differs slightly from `add_to_front` in [the previous section](#linked-list-add_front).
 * Lines 49-50: We must free the heap-allocated `data` string before freeing the node `current` itself, not the other way around. Doing so prevents us from using `current` after it has been freed.
 
 ### Usage: `list_demo.c`

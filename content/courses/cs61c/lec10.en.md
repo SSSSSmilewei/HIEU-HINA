@@ -12,7 +12,7 @@
 > 🎥 Official Lecture Video (YouTube): "[CS61C FA20] Lecture 08.1 - RISC-V lw, sw, Decisions I: Storing in Memory" <https://www.youtube.com/embed/wXGhuhLKkqg>
 
 >
-> Until 7:33[^egg-test]. Beyond that, there is a useful review of endianness, which we have covered in an [earlier section](#sec-endianness).
+> Until 7:33[^egg-test]. Beyond that, there is a useful review of endianness, which we have covered in an [earlier section](/courses/cs61c/learn/lec06#learning-outcomes-1).
 >
 > [^egg-test]: This lecture video starts with an amusing egg test. I personally believe it will help you grasp the concepts of the P&H textbook, but I haven't tried it out yet.
 >
@@ -35,7 +35,7 @@ Recall our basic computer layout (fig-von-neumann). The processor communicates w
 
 RISC-V is known as a [load-store architecture](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture)[^load-store]—referring to how it defines memory access and operations on data (fig-rv-load-store).
 
-![Processor-centric diagram: register x4 faces a four-byte word in memory at 0x100 with byte offsets plus zero through plus three. A purple arrow labeled load from points memory to the register; a green arrow labeled store points from the register to memory, demonstrating how the load and store operations work.](https://notes.cs61c.org/content/rv-data-transfer/images/load-store.png)
+![Processor-centric diagram: register x4 faces a four-byte word in memory at 0x100 with byte offsets plus zero through plus three. A purple arrow labeled load from points memory to the register; a green arrow labeled store points from the register to memory, demonstrating how the load and store operations work.](/learn/cs61c/assets/rv-data-transfer-load-store.webp)
 
 *Load and store between register and memory.*
 
@@ -90,7 +90,7 @@ The memory address is computed with register and immediate arithmetic. `rs1` is 
 >
 > You may be wondering why the RISC-V ISA decided to format memory instructions to involve an arithmetic computation of the address (base register plus offset), then some memory access. The intuition comes from array accesses in high-level languages.
 >
-> Remember C arrays? In C, [square-bracket indexing](#sec-array-indexing) was syntactic sugar for **pointer arithmetic**, then dereference (i.e., memory access). With the design of `lw`, we can translate array access with one instruction: the base register `rs1` functions like a pointer to the start of the array, and the offset is the (byte-wise) stride. Wow!!!
+> Remember C arrays? In C, [square-bracket indexing](/courses/cs61c/learn/lec04#array-indexing-uses-pointer-arithmetic) was syntactic sugar for **pointer arithmetic**, then dereference (i.e., memory access). With the design of `lw`, we can translate array access with one instruction: the base register `rs1` functions like a pointer to the start of the array, and the offset is the (byte-wise) stride. Wow!!!
 
 Let's look at an example:
 
@@ -100,7 +100,7 @@ lw x10 12(x5)
 
 In fig-lw-example, executing this `lw` instruction loads the word `0x00564253` from memory (at address `0x10C`) into register `x10`.
 
-![Load-word example: x5 holds base 0x100; the assembled little-endian word at 0x10C in memory is highlighted and loaded into register x10 as 0x00564253, with a purple load-from arrow from memory to x10.](https://notes.cs61c.org/content/rv-data-transfer/images/lw-example.png)
+![Load-word example: x5 holds base 0x100; the assembled little-endian word at 0x10C in memory is highlighted and loaded into register x10 as 0x00564253, with a purple load-from arrow from memory to x10.](/learn/cs61c/assets/rv-data-transfer-lw-example.webp)
 
 *Illustration of `lw x10 12(x5)`.*
 
@@ -113,7 +113,7 @@ In fig-lw-example, executing this `lw` instruction loads the word `0x00564253` f
 > * Offset: the immediate `12`
 > * Destination register: `x10`.
 >
-> Read an [earlier section](#sec-address-space) for how to read the little endian memory layout.
+> Read an [earlier section](/courses/cs61c/learn/lec06#words-endianness) for how to read the little endian memory layout.
 >
 > 1. Compute address: `0x100 + 12` is `0x10C`.
 > 2. Read the word at address `0x10C`. Starting from this address, the bytes are `0x53`, `0x42`, `0x56`, and `0x00`.
@@ -135,7 +135,7 @@ sw x10 0(x5)
 
 In fig-sw-example, executing this `sw` instruction stores the word `0x12345678` in register `x10` to memory (at address `0x100`).
 
-![Store-word example: x10 holds 0x12345678 and x5 holds 0x100; a green store-to arrow shows the word in register x10 written in little-endian into four bytes of memory starting at address 0x100.](https://notes.cs61c.org/content/rv-data-transfer/images/sw-example.png)
+![Store-word example: x10 holds 0x12345678 and x5 holds 0x100; a green store-to arrow shows the word in register x10 written in little-endian into four bytes of memory starting at address 0x100.](/learn/cs61c/assets/rv-data-transfer-sw-example.webp)
 
 *Illustration of `sw x10 0(x5)`.*
 
@@ -148,7 +148,7 @@ In fig-sw-example, executing this `sw` instruction stores the word `0x12345678` 
 > * Source register: `x10`.
 > * Offset: the immediate `0`
 >
-> Read an [earlier section](#sec-address-space) for how to read the little endian memory layout.
+> Read an [earlier section](/courses/cs61c/learn/lec06#words-endianness) for how to read the little endian memory layout.
 >
 > 1. Compute address: `0x100 + 0` is `0x100`.
 > 2. The word in register `x10` is `0x12345678`.
@@ -206,7 +206,7 @@ sb x10 0(x5)
 
 As shown in fig-rv-storebyte, this store byte instruction then ignores the upper bytes in the source register `x10` and only considers the **least significant byte** `R[x10][7:0]` (the value `0xEF`). This single byte is then stored to memory at address `0x100`.
 
-![Store-byte example for sb x10 0(x5): only the least significant byte 0xEF of the contents of register x10 is written to address 0x100 (held in register x5), leaving other bytes in the word unchanged.](https://notes.cs61c.org/content/rv-data-transfer/images/storebyte.png)
+![Store-byte example for sb x10 0(x5): only the least significant byte 0xEF of the contents of register x10 is written to address 0x100 (held in register x5), leaving other bytes in the word unchanged.](/learn/cs61c/assets/rv-data-transfer-storebyte.webp)
 
 *Example store byte instruction in memory.*
 
@@ -214,7 +214,7 @@ As shown in fig-rv-storebyte, this store byte instruction then ignores the upper
 
 The Load Byte instruction `lb` plucks a single byte from memory and (analogous to `sb`) places the byte in `R[rd][7:0]`, the lowest byte position of the destination register `rd`. However, unlike `store`s, `load`s of sub-word widths must consider what to put in the upper bits, or `R[rd][31:8]` (see `x10` in fig-rv-loadbyte).
 
-![Load-byte example for lb x10 0(x5): byte EF at address 0x100 is placed in the low byte of x10 while the upper three bytes are filled by sign extension, shown as question marks before 0xEF in the updated register x10.](https://notes.cs61c.org/content/rv-data-transfer/images/loadbyte.png)
+![Load-byte example for lb x10 0(x5): byte EF at address 0x100 is placed in the low byte of x10 while the upper three bytes are filled by sign extension, shown as question marks before 0xEF in the updated register x10.](/learn/cs61c/assets/rv-data-transfer-loadbyte.webp)
 
 *Example load byte instruction in memory. `lb x10 0(x5)` loads in `0xEF` but _also_ must determine how to fill the upper 24 bits of `x10`.*
 
@@ -247,7 +247,7 @@ Because assembly _operations_ determine how to interpret operands, we therefore 
 * Practice loads and stores.
 * Translate array accesses in C code into assembly instructions (see Long Example).
 
-No video. We recommend pulling up the [memory section](#tab-rv32i-memory) of the [RISC-V Green Card](#sec-green-card).
+No video. We recommend pulling up the [memory section](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-memory) of the [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).
 
 ### Example 1
 
@@ -261,11 +261,11 @@ lb x12 1(x5)
 
 Suppose that the memory layout starts as in fig-rv-example-x12. After executing these instructions, what is in `x12`?
 
-![Initial state: registers x5, x11, and x12 hold 0x100, 0xABCDEFAB, and 0xCDEFABCD beside a little-endian memory grid from 0x100 through 0x10C with associated byte values.](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12.png)
+![Initial state: registers x5, x11, and x12 hold 0x100, 0xABCDEFAB, and 0xCDEFABCD beside a little-endian memory grid from 0x100 through 0x10C with associated byte values.](/learn/cs61c/assets/rv-data-transfer-examplex12.webp)
 
-*Starting memory layout for [Example 1](#code-data-ex1).*
+*Starting memory layout for [Example 1](#example-1).*
 
-_Hint_: See the section on [pseudoinstructions](#sec-pseudoinstructions) like `li`.
+_Hint_: See the section on [pseudoinstructions](/courses/cs61c/learn/lec09#pseudoinstructions) like `li`.
 
 > **Note:** Show Answer
 >
@@ -277,9 +277,9 @@ _Hint_: See the section on [pseudoinstructions](#sec-pseudoinstructions) like `l
 > Load Immediate (`li rd imm`) is `addi rd x0 0x93F5`. The pseudoinstruction therefore maps to `addi x11 x0 0x93F5`, so set `R[x11]` (the value of register `x11`) to the bits `0x000093F5`.
 >
 
-![After load immediate: x11 updates to 0x000093F5 while x5 and x12 are unchanged and memory still shows the original byte grid.](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12-sol1.png)
+![After load immediate: x11 updates to 0x000093F5 while x5 and x12 are unchanged and memory still shows the original byte grid.](/learn/cs61c/assets/rv-data-transfer-examplex12-sol1.webp)
 
-*Solution (1/3) for [Example 1](#code-data-ex1).*
+*Solution (1/3) for [Example 1](#example-1).*
 
 >
 
@@ -288,9 +288,9 @@ _Hint_: See the section on [pseudoinstructions](#sec-pseudoinstructions) like `l
 > Compute memory address as base register + offset, or `R[x5] + 0` = `0x100 + 0` = `0x100`. Store `R[x11]` (the value of `x11`) to memory at address `0x100`. On this (assumed) little endian architecture, `0xF5` gets stored at the lowest byte `0x100`.
 >
 
-![After store word: the word at 0x100 is highlighted in green as 0x000093F5 in little-endian, matching the updated value of x11, with other addresses of memory unchanged.](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12-sol2.png)
+![After store word: the word at 0x100 is highlighted in green as 0x000093F5 in little-endian, matching the updated value of x11, with other addresses of memory unchanged.](/learn/cs61c/assets/rv-data-transfer-examplex12-sol2.webp)
 
-*Solution (2/3) for [Example 1](#code-data-ex1).*
+*Solution (2/3) for [Example 1](#example-1).*
 
 >
 
@@ -309,9 +309,9 @@ _Hint_: See the section on [pseudoinstructions](#sec-pseudoinstructions) like `l
 
 >
 
-![After load byte: byte 0x93 at offset plus one from 0x100 is highlighted and x12 holds an updated sign-extended value 0xFFFFFF93 while x5 and x11 retain prior values.](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12-sol3.png)
+![After load byte: byte 0x93 at offset plus one from 0x100 is highlighted and x12 holds an updated sign-extended value 0xFFFFFF93 while x5 and x11 retain prior values.](/learn/cs61c/assets/rv-data-transfer-examplex12-sol3.webp)
 
-*Solution (3/3) for [Example 1](#code-data-ex1).*
+*Solution (3/3) for [Example 1](#example-1).*
 
 >
 > **Solution**: `R[x11]` (the value in `x11`) is `0xFFFFFF93`.
@@ -356,7 +356,7 @@ And consider the following choices:
 * Translate array accesses in C code into assembly instructions.
 * Identify one register convention by name: the stack pointer `sp` is register `x2`.
 
-No video. We recommend pulling up the [memory section](#tab-rv32i-memory) of the [RISC-V Green Card](#sec-green-card).
+No video. We recommend pulling up the [memory section](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-memory) of the [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).
 
 ### Local variables on the stack
 
@@ -364,7 +364,7 @@ So far, we have been able to translate very tiny amounts of C code to fit into r
 
 ### Register Conventions and Register Names
 
-As mentioned [earlier](#sec-register-names), a register can also be referred to by its **register name**. Register names define **convention**—that is, specifying how assembly instructions should use specific registers for specific common functions. These restrictions help build "agreement" upon how to translate separate components of a program so that the assembly instructions slot together.
+As mentioned [earlier](/courses/cs61c/learn/lec09#register-names-and-numbers), a register can also be referred to by its **register name**. Register names define **convention**—that is, specifying how assembly instructions should use specific registers for specific common functions. These restrictions help build "agreement" upon how to translate separate components of a program so that the assembly instructions slot together.
 
 > **Note:** The stack pointer `sp`
 >
@@ -373,7 +373,7 @@ As mentioned [earlier](#sec-register-names), a register can also be referred to 
 > A **register convention** means that all assembly instructions should respect the convention. In an assembly instruction, writing `sp` is _equivalent_ to writing `x2`! It is therefore important that no rogue instructions use `x2` as, say, temporary storage and accidentally overwrite `sp`. Doing so may cause other instructions that use `sp` to inadvertently read and write memory at other addresses other than the stack!
 >
 
-The RISC-V green card lists all [register names](#tab-calling-convention); we begin introducing and using them in this example.
+The RISC-V green card lists all [register names](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention); we begin introducing and using them in this example.
 
 ### Problem Description
 
@@ -404,7 +404,7 @@ The exact addresses of these local variables don't matter, so long as we're cons
 
 ### Solution
 
-Here is the full assembly translation of the [original C code](#code-sp-example):
+Here is the full assembly translation of the [original C code](#problem-description):
 
 ```bash
 li t0 5            # R[t0] = 5
@@ -436,9 +436,9 @@ li t0 5            # R[t0] = 5
 sw t0 0(sp)        # store int a on stack
 ```
 
-![Slide for int a = 5: assembly li and sw store 0x00000005 at 0(sp) on the stack; higher stack words show placeholder garbage with a map linking a, b, c, and d to sp offsets.](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-1.png)
+![Slide for int a = 5: assembly li and sw store 0x00000005 at 0(sp) on the stack; higher stack words show placeholder garbage with a map linking a, b, c, and d to sp offsets.](/learn/cs61c/assets/rv-data-transfer-sp-example-1.webp)
 
-*Line 1 of [Stack Pointer Example](#code-sp-example).*
+*Line 1 of [Stack Pointer Example](#problem-description).*
 
 > **Note:** Show Explanation
 >
@@ -467,9 +467,9 @@ sb t0 9(sp)
 sb x0 10(sp)
 ```
 
-![Byte-by-byte string setup: repeated li and sb instructions place ASCII for string plus a null at 4(sp) through 10(sp); associated stack diagram highlights stored characters in red against garbage elsewhere.](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-2-costly.png)
+![Byte-by-byte string setup: repeated li and sb instructions place ASCII for string plus a null at 4(sp) through 10(sp); associated stack diagram highlights stored characters in red against garbage elsewhere.](/learn/cs61c/assets/rv-data-transfer-sp-example-2-costly.webp)
 
-*Line 2 of [Stack Pointer Example](#code-sp-example).*
+*Line 2 of [Stack Pointer Example](#problem-description).*
 
 > **Note:** Show Explanation
 > The char bytes of `"string"` are `{0x73, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x00}` as per ASCII. Use `li` and `sb` repeatedly to store these bytes at addresses `4(sp)`, `5(sp)`, etc. Detail: We don't `li` for the null terminator and instead directly store `x0`, the hardwired `0`, for the null terminator `'\0'`  (which has ASCII value `0x00`).
@@ -483,9 +483,9 @@ li t1 0x0000676E   # load rest of string
 sw t1 8(sp)        # store rest of string
 ```
 
-![Concise string setup: two immediates pack stri and ng with padding, then sw at 4(sp) and 8(sp) lay out little-endian words; registers t0 and t1 hold the packed constants.](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-2-concise.png)
+![Concise string setup: two immediates pack stri and ng with padding, then sw at 4(sp) and 8(sp) lay out little-endian words; registers t0 and t1 hold the packed constants.](/learn/cs61c/assets/rv-data-transfer-sp-example-2-concise.webp)
 
-*Line 2 of [Stack Pointer Example](#code-sp-example), concise version.*
+*Line 2 of [Stack Pointer Example](#problem-description), concise version.*
 
 > **Note:** Show Explanation
 >
@@ -509,9 +509,9 @@ sw t1 8(sp)        # store rest of string
 
 No instructions needed.
 
-![Uninitialized int c[10]: slide notes no instructions run; stack shows int a and string data unchanged while 12(sp) onward remains labeled random garbage for c’s reserved space.](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-3.png)
+![Uninitialized int c[10]: slide notes no instructions run; stack shows int a and string data unchanged while 12(sp) onward remains labeled random garbage for c’s reserved space.](/learn/cs61c/assets/rv-data-transfer-sp-example-3.webp)
 
-*Line 3 of [Stack Pointer Example](#code-sp-example).*
+*Line 3 of [Stack Pointer Example](#problem-description).*
 
 > **Note:** Show Explanation
 >
@@ -524,9 +524,9 @@ lb t0 7(sp)        # 4(sp) from b, 3(sp) from [3]
 sb t0 52(sp)       # store into d
 ```
 
-![uint8_t d = b[3]: lb from 7(sp) loads byte 0x69 into t0, then sb writes that byte to 52(sp); memory highlights the indexed character and d’s low byte.](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-4.png)
+![uint8_t d = b[3]: lb from 7(sp) loads byte 0x69 into t0, then sb writes that byte to 52(sp); memory highlights the indexed character and d’s low byte.](/learn/cs61c/assets/rv-data-transfer-sp-example-4.webp)
 
-*Line 4 of [Stack Pointer Example](#code-sp-example).*
+*Line 4 of [Stack Pointer Example](#problem-description).*
 
 > **Note:** Show Explanation
 >
@@ -541,9 +541,9 @@ add t2 t0 t1       # R[t2] = a+d
 sw t2 28(sp)       # 12(sp) from c, 16(sp) from [4] 
 ```
 
-![c[4] = a + d example: lw and lbu bring int a and uint8_t d into t0 and t1, add puts the sum in t2, and sw stores it at 28(sp); a diagram lists word offsets 12 through 32 for c[0] through c[5].](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-5.png)
+![c[4] = a + d example: lw and lbu bring int a and uint8_t d into t0 and t1, add puts the sum in t2, and sw stores it at 28(sp); a diagram lists word offsets 12 through 32 for c[0] through c[5].](/learn/cs61c/assets/rv-data-transfer-sp-example-5.webp)
 
-*Line 5 of [Stack Pointer Example](#code-sp-example).*
+*Line 5 of [Stack Pointer Example](#problem-description).*
 
 > **Note:** Show Explanation
 >
@@ -577,7 +577,7 @@ sw t0 0(t1)        # c[a] = 20
 >
 >   * **Line 2.** Load in `a` to `t1`.
 >
->   * **Line 3.** Multiply `a` by `4`. This is equivalent to bitshifting left by 2. We haven't covered `slli` explicitly in lecture, but looking this up in our [refcard](#tab-rv32i-arithmetic) we see that `slli` is shift left logical immediate.
+>   * **Line 3.** Multiply `a` by `4`. This is equivalent to bitshifting left by 2. We haven't covered `slli` explicitly in lecture, but looking this up in our [refcard](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic) we see that `slli` is shift left logical immediate.
 >
     ```
     0x5 = 0b101     # a
@@ -600,7 +600,7 @@ sw t0 0(t1)        # c[a] = 20
 
 > **Tip:** Quick Check 1
 >
-> Consider Line 18 from [the assembly translation](#code-sp-example-rv). As discussed in our explanation of [C line 6](#sec-sp-example-line-6), this is:
+> Consider Line 18 from [the assembly translation](#solution). As discussed in our explanation of [C line 6](#line-6-variable-array-indexing-ca-20), this is:
 >
 
 ```bash
@@ -620,7 +620,7 @@ sw t0 0(t1)        # c[a] = 20
 
 > **Note:** Show Answer
 >
-> **E.** `&c[a]`. Register `t1` originally held the value of `a` (loaded in [Line 14](#code-sp-example-rv)), then got overwritten in Lines 15-17 to compute `(a * 4) + 12 + R[sp]`. The register value `R[t1]` is used as an address–it is the memory location to which we store the word `R[t0]`.
+> **E.** `&c[a]`. Register `t1` originally held the value of `a` (loaded in [Line 14](#solution)), then got overwritten in Lines 15-17 to compute `(a * 4) + 12 + R[sp]`. The register value `R[t1]` is used as an address–it is the memory location to which we store the word `R[t0]`.
 >
 > Note: The value in register `t1` is written symbolically (with Verilog syntax) as `R[t1]`. 
 >
@@ -635,7 +635,7 @@ c[a] = 20;
 ```
 
 >
-> Why translate into the six lines discussed in our explanation of [C line 6](#sec-sp-example-line-6)? Why might a compiler NOT simply translate this C statement to a single `sw` instruction like `sw t0 20(sp)`?
+> Why translate into the six lines discussed in our explanation of [C line 6](#line-6-variable-array-indexing-ca-20)? Why might a compiler NOT simply translate this C statement to a single `sw` instruction like `sw t0 20(sp)`?
 >
 
 > **Note:** Show Answer
@@ -657,13 +657,13 @@ The below are abbreviations that will be used in the table:
 * `R[register]`: Value contained in register
 * `inst`: One of the instructions in the table
 
-![Reprint of the RV32I load instruction reference table with opcode, funct3, assembly forms, and semantic descriptions from the data transfer section.](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-load)
+[See: Reprint of the RV32I load instruction reference table with opcode, funct3, assembly forms, and semantic descriptions from the data transfer section.](#load)
 
-*Load Instructions (reprint of tab-rv32i-load from [this section](#sec-data-transfer)).*
+*Load Instructions (reprint of tab-rv32i-load from [this section](#learning-outcomes-1)).*
 
-![Reprint of the RV32I store instruction reference table with opcode, funct3, assembly forms, and semantic descriptions from the data transfer section.](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-store)
+[See: Reprint of the RV32I store instruction reference table with opcode, funct3, assembly forms, and semantic descriptions from the data transfer section.](#store)
 
-*Store Instructions (reprint of tab-rv32i-store from [this section](#sec-data-transfer)).*
+*Store Instructions (reprint of tab-rv32i-store from [this section](#learning-outcomes-1)).*
 
 ### Textbook Readings
 
@@ -671,4 +671,4 @@ P&H 2.6, 2.7, 2.9, 2.10, 3.2
 
 ### Additional References
 
-See the RISC-V manual links on our [RISC-V green card page](#sec-green-card).
+See the RISC-V manual links on our [RISC-V green card page](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).

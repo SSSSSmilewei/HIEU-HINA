@@ -25,8 +25,8 @@
 >
 > We have defined the memory hierarchy across two sections so far:
 >
-> * [Registers and Memory](#sec-memory-hierarchy-early): Assumes the CPU (with registers) accesses memory (primary storage) directly.
-> * [Memory Hierarchy, Revisited](#sec-memory-hierarchy): Inserts caches into the hierarchy, between the CPU and memory.
+> * [Registers and Memory](/courses/cs61c/learn/lec09#memory-hierarchy): Assumes the CPU (with registers) accesses memory (primary storage) directly.
+> * [Memory Hierarchy, Revisited](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy): Inserts caches into the hierarchy, between the CPU and memory.
 >
 
 In earlier sections, we have seen that caches provide fast access to recently-used portions of a program code and data. The main memory can similarly act as a "cache" for secondary storage, or lower layers of the memory hierarchy like disk (nowadays, SSD). This concept is **virtual memory**: a means of giving each process[^process] the _illusion_ of access to a full memory address space that it has completely for itself.
@@ -46,7 +46,7 @@ There are two major motivations for virtual memory, which was conceived in the 1
 
 Virtual memory removes programming burdens of a small, limited amount of main memory. Without virtual memory, we run into situations like fig-physical-mem-too-small.
 
-![](https://notes.cs61c.org/content/vm/images/physical-mem-too-small.png)
+![](/learn/cs61c/assets/vm-physical-mem-too-small.webp)
 
 *What happens if physical memory is too small?*
 
@@ -56,7 +56,7 @@ In fig-physical-mem-too-small, main memory is 1 GiB = $2^{30}$ bytes, which is s
 
 Virtual memory allows for efficient and safe sharing of memory among several programs. Without virtual memory, we run into situations like fig-two-programs-same-mem.
 
-![Diagram of two separate programs, Program 1 and Program 2, each issuing a memory access to the same address 0x400 in a single shared physical memory, illustrating the risk of one program's data overwriting the other's without virtual memory protection.](https://notes.cs61c.org/content/vm/images/two-programs-same-mem.png)
+![Diagram of two separate programs, Program 1 and Program 2, each issuing a memory access to the same address 0x400 in a single shared physical memory, illustrating the risk of one program's data overwriting the other's without virtual memory protection.](/learn/cs61c/assets/vm-two-programs-same-mem.webp)
 
 *How do two programs share the same memory? 
 
@@ -72,16 +72,16 @@ This section defines important terminology for virtual memory.
 
 > **Note:** Assume no caches for now
 >
-> Virtual memory is much easier to understand if we assume there are no caches in the memory hierarchy. This means there are at most two copies of data in the memory hierarchy: in **main memory** (primary storage) and on **disk** (secondary storage). We will reintroduce caches in a [later section](#sec-tlb).
+> Virtual memory is much easier to understand if we assume there are no caches in the memory hierarchy. This means there are at most two copies of data in the memory hierarchy: in **main memory** (primary storage) and on **disk** (secondary storage). We will reintroduce caches in a [later section](/courses/cs61c/learn/lec37#learning-outcomes-1).
 >
 
-![Simplified memory hierarchy diagram showing the CPU connected directly to main memory and disk, with no cache layer drawn in between, to simplify the initial discussion of virtual memory.](https://notes.cs61c.org/content/vm/images/ignore-caches-in-hierarchy.png)
+![Simplified memory hierarchy diagram showing the CPU connected directly to main memory and disk, with no cache layer drawn in between, to simplify the initial discussion of virtual memory.](/learn/cs61c/assets/vm-ignore-caches-in-hierarchy.webp)
 
 *For now, assume we have no caches between the CPU and memory.*
 
 >
 
-In a [previous section](#sec-address-space), we have defined the **address space** as the hypothetical range of addressable memory locations on a particular machine. Now, we update this definition to differentiate between **virtual addresses** and **physical addresses**.
+In a [previous section](/courses/cs61c/learn/lec06#words-endianness), we have defined the **address space** as the hypothetical range of addressable memory locations on a particular machine. Now, we update this definition to differentiate between **virtual addresses** and **physical addresses**.
 
 * A **virtual address space** is the address space that a program uses for their memory access instructions (loads, stores, and instruction-fetching). It is the set of addresses that a user program knows about.
 * The **physical address space** is the set of addresses that map to actual physical locations in main memory.
@@ -89,17 +89,17 @@ In a [previous section](#sec-address-space), we have defined the **address space
 
 Virtual memory means that when run, 32-bit programs will all use the same 4GiB address space (addresses `0x00000000` to `0xFFFFFFFF`), as shown in fig-illusion-of-virtual-address-space. This means that virtual addresses used by separate processes may conflict and overlap (i.e., three separate processes may try to write to the virtual address `0x50000000`).
 
-![Diagram of several separate 32-bit processes, each drawn with its own identical 0x00000000-to-0xFFFFFFFF virtual address space, illustrating that overlapping virtual addresses used by different processes are an illusion resolved by address translation.](https://notes.cs61c.org/content/vm/images/illusion-of-virtual-address-space.png)
+![Diagram of several separate 32-bit processes, each drawn with its own identical 0x00000000-to-0xFFFFFFFF virtual address space, illustrating that overlapping virtual addresses used by different processes are an illusion resolved by address translation.](/learn/cs61c/assets/vm-illusion-of-virtual-address-space.webp)
 
 *Each 32-bit process uses **virtual addresses** to address a 32-bit **virtual address space**.*
 
 **Address translation** supports protection between processes (Motivation 2). When a process provides a virtual address, a "memory manager"[^memory-manager] translates it into a **physical address**, which can then be used to access the data at a physical location in main memory. In this way, the virtual address `0x50000000` for three separate processes will map to three separate locations in physical memory.
 
-[^memory-manager]: The "memory manager" cloud shown in fig-translate-to-physical-address is implemented with a combination of hardware (memory controller) and software (operating system). We discuss this more in the [next section](#sec-memory-manager).
+[^memory-manager]: The "memory manager" cloud shown in fig-translate-to-physical-address is implemented with a combination of hardware (memory controller) and software (operating system). We discuss this more in the [next section](#learning-outcomes-2).
 
 Address translation is the key to mapping virtual address spaces from different processes to the singular physical address space provided by physical memory, as shown in fig-translate-to-physical-address.
 
-![](https://notes.cs61c.org/content/vm/images/translate-to-physical-address.png)
+![](/learn/cs61c/assets/vm-translate-to-physical-address.webp)
 
 ***Physical addresses** are used for the **physical address space** available on memory. For a processor to access a location in memory, a memory manager[^memory-manager] translates virtual addresses to physical addresses.*
 
@@ -107,13 +107,13 @@ Address translation is the key to mapping virtual address spaces from different 
 
 To run programs larger than main memory (Motivation 1), most of the data needed for a program must live somewhere other than main memory. The address space needed to run a program is therefore stored across two layers of the memory hierarchy: **main memory** and **disk**.
 
-Recall Jim Gray's space-time analogy of [locality](#fig-3-locality). Accessing disk is four orders of magnitude slower than accessing memory (1 ms vs. 100 ns). Any reasonable virtual memory implementation should use main memory to store temporally or spatially local data, then fetch from disk as frequently as possible. Furthermore, when disk access is needed, a sizeable chunk of data is transferred in order to reduce repeated expensive disk accesses.
+Recall Jim Gray's space-time analogy of [locality](/courses/cs61c/learn/lec09#registers). Accessing disk is four orders of magnitude slower than accessing memory (1 ms vs. 100 ns). Any reasonable virtual memory implementation should use main memory to store temporally or spatially local data, then fetch from disk as frequently as possible. Furthermore, when disk access is needed, a sizeable chunk of data is transferred in order to reduce repeated expensive disk accesses.
 
 The concept of **paged memory** dominates. A disk access loads an entire page into memory. The _size_ of a page should be large enough to amortize high access time (i.e., much larger than the ~128 B cache blocks and 4-8 B words). A typical page size ranges from 4-16 KiB.
 
 There is one page size per system; this page size is used to break up both physical memory and virtual memory into pages.
 
-![](https://notes.cs61c.org/content/vm/images/paged-memory.png)
+![](/learn/cs61c/assets/vm-paged-memory.webp)
 
 *The virtual address space is broken up into pages. Each virtual page has a **virtual** page number, indexed from low to high.*
 
@@ -146,7 +146,7 @@ $ getconf PAGESIZE
 
 Memory translation maps a Virtual Page Number (VPN) to a Physical Page Number (PPN). fig-vpn-to-ppn illustrates the translation of 32-bit virtual addresses to 48-bit physical addresses, where the page size is 4 KiB ($= 2^{12}$ B).
 
-![](https://notes.cs61c.org/content/vm/images/vpn-to-ppn.png)
+![](/learn/cs61c/assets/vm-vpn-to-ppn.webp)
 
 *Each VPN maps to a PPN. Virtual pages and physical pages are the same size, so the page offset is the same.*
 
@@ -194,7 +194,7 @@ Memory translation maps a Virtual Page Number (VPN) to a Physical Page Number (P
 > On a given machine, virtual pages and physical pages are the **same size**. For a given virtual-physical address mapping, the virtual page number and physical page numbers may be different, but the virtual page offset and physical page offset are **identical**.
 >
 
-We discuss this virtual-to-physical address translation in the [next section](#sec-vm-address-translation).
+We discuss this virtual-to-physical address translation in the [next section](#learning-outcomes-1).
 
 ## Address Translation
 
@@ -205,7 +205,7 @@ We discuss this virtual-to-physical address translation in the [next section](#s
 
 > **Note:** Accessing memory
 >
-> A "memory manager" (see [this section](#sec-memory-manager)) retrieves data by translating virtual addresses to physical addresses as follows:
+> A "memory manager" (see [this section](#learning-outcomes-2)) retrieves data by translating virtual addresses to physical addresses as follows:
 >
 > 1. A process requests a memory access at a given virtual address (VA).
 > 1. Translate the virtual address to the physical address:
@@ -224,11 +224,11 @@ In this section we discuss:
 * How to do address translation when the data requested is in memory, i.e., no page fault occurs.
 * How to do address translation when the data requested is **not** in memory, i.e., a page fault occurs.
 
-We leave the description of the system performs address translation to [this section](#sec-memory-manager).
+We leave the description of the system performs address translation to [this section](#learning-outcomes-2).
 
 > Here the official notes embed content from another section (#block-page-table); it is not duplicated on this site—see the original course notes: <https://notes.cs61c.org/content/vm/>
 
-We discuss the fine-grained details of page tables in [another section](#sec-page-table).
+We discuss the fine-grained details of page tables in [another section](/courses/cs61c/learn/lec37#learning-outcomes).
 
 ### Address Translation, Conceptually
 
@@ -265,23 +265,23 @@ We continue our scenario with the same process. Now, suppose that the next memor
 >     * Extract the virtual page number (VPN) from the VA. The lower 12 bits of each address are reserved for the page offset (4 KiB pages = $2^{12}$ B pages), so the VPN is the upper 20 bits of VA, or `0x60000`.
 > 3. **Construct the physical address (PA).**
 >     * The entry associated with VPN `0x60000` does _not_ have a valid page table entry. An _invalid_ page table entry means that the physical page is not in memory.
->     * Ask the OS to perform an interrupt to request the page from disk (see details in [this section](#sec-memory-manager)).
+>     * Ask the OS to perform an interrupt to request the page from disk (see details in [this section](#learning-outcomes-2)).
 >     * Once the page is loaded from disk into memory (about a million cycles later[^jim-gray]), resume the address translation.
 >     * The entry associated with VPN `0x60000` (now) has a valid page table entry. Access the entry for the physical page number (PPN, `0x2`) and concatenate it with offset `0x030` to construct physical address `0x2030`.
 > 4. **Access memory at the physical address in memory and return to the process.** Here, the byte @ address `0x2030` is read and returned to the process.
 >
-> [^jim-gray]: Jim Gray's [analogy figure](#fig-3-locality) for your reference.
+> [^jim-gray]: Jim Gray's [analogy figure](/courses/cs61c/learn/lec09#registers) for your reference.
 >
 
 #### Revisiting the Library Analogy
 
-Let's understand virtual memory using our [library analogy](#sec-library) of the memory hierarchy.
+Let's understand virtual memory using our [library analogy](/courses/cs61c/learn/lec26#learning-outcomes) of the memory hierarchy.
 
 * The book title is like a virtual address, and the [Library of Congress call number](https://ask.loc.gov/faq/396298) is like a physical address. We usually remember a book by its title (VA), and not its call number (PA).
 * The card catalog is like a page table, which maps from book title to call number. If we went straight to the bookshelves to find a book number _without_ the call number, we likely wouldn't find the book. So the card catalog (page table) is important.
 * The corresponding card entry in the catalog has useful information:
   * Valid bit: Does the book exist in this library? (Is the page in memory?) Or do you need to request a hold and be notified when the book is available in the library? (Trigger a page fault and notify when page is loaded from disk into memory?)
-  * Access bit: Can you check out this book, or is it reference-only? (We discuss memory page access rights more in [this section](#sec-page-table).)
+  * Access bit: Can you check out this book, or is it reference-only? (We discuss memory page access rights more in [this section](/courses/cs61c/learn/lec37#learning-outcomes).)
 
 This analogy breaks down slightly because the page table is a **page number** lookup, not an address lookup. But we hope the weak analogy helps.
 
@@ -314,15 +314,15 @@ This analogy breaks down slightly because the page table is a **page number** lo
 >
 > Most of the details of the operating system (OS) are out of scope for this course. Here are the sections that describe the key OS functions you should know:
 >
-> * [Loader](#sec-loader)
-> * [Heap Memory Management](#sec-heap-allocator)
-> * [Context Switches](#sec-context-switch)
-> * [Virtual Memory Management](#sec-memory-manager)
+> * [Loader](/courses/cs61c/learn/lec15#loader)
+> * [Heap Memory Management](/courses/cs61c/learn/lec05#learning-outcomes-3)
+> * [Context Switches](/courses/cs61c/learn/lec32#the-os-thread-context-switch)
+> * [Virtual Memory Management](#learning-outcomes-2)
 >
 > We hope a future version of these course notes will discuss the operating system in more detail. To learn more about the OS, please check out [CS 61C Spring 2025 slides](https://docs.google.com/presentation/d/1sh0iTDWdZiH3dxVoeOs4Yxb4Kt369x80Sj3Y7Nnluwk/edit?usp=drive_link) and [the CS 61C Fall 2020 YouTube playlist](https://youtube.com/playlist?list=PLnvUoC1Ghb7ziIlgNnQ24Gb6HBmLQO4T4&si=fJiBnfbzKuOouZ8F).
 >
 
-> **Note:** Text from an [earlier section](#sec-memory-hierarchy)
+> **Note:** Text from an [earlier section](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy)
 
 > Here the official notes embed the content of another section (#block-hierarchy-management); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/vm/>
 >
@@ -359,23 +359,23 @@ Upon this page fault exception, control is transferred to the **page fault excep
 
 #### Process Context Switches
 
-Earlier, we described [_thread_ context switches](#sec-context-switch). To switch between _processes_, update state as follows:
+Earlier, we described [_thread_ context switches](/courses/cs61c/learn/lec32#the-os-thread-context-switch). To switch between _processes_, update state as follows:
 
-* Save the outgoing process's state: register values, program counter, [page table base register](#block-ptbr), stack pointer, etc.
+* Save the outgoing process's state: register values, program counter, [page table base register](/courses/cs61c/learn/lec37#implementing-protection-with-virtual-memory), stack pointer, etc.
 * Load in the incoming process's state.
-* **Update the virtual memory space to the incoming process.** Do this by invalidating memory caches and [the translation lookaside buffer](#block-tlb-flush).
+* **Update the virtual memory space to the incoming process.** Do this by invalidating memory caches and [the translation lookaside buffer](/courses/cs61c/learn/lec37#the-translation-lookaside-buffer-1).
 
 We don't do the last of these with thread context switches, because threads from the same process share the same virtual address space.
 
 ### Demand Paging
 
-As mentioned in an [earlier section](#sec-loader), the OS also performs the **load** part of [CALL](#sec-call)—meaning, the OS loads a program into a new virtual address space and runs it. Upon starting this new process, what is its memory footprint? No matter what, the OS must allocate enough space in memory for a new page table for this process. But what about memory pages corresponding to data and instructions?
+As mentioned in an [earlier section](/courses/cs61c/learn/lec15#loader), the OS also performs the **load** part of [CALL](/courses/cs61c/learn/lec15#learning-outcomes)—meaning, the OS loads a program into a new virtual address space and runs it. Upon starting this new process, what is its memory footprint? No matter what, the OS must allocate enough space in memory for a new page table for this process. But what about memory pages corresponding to data and instructions?
 
 Preloading in numerous pages for every new process is wasteful. For example, with tiny programs like "Hello World", most pages are never used, so allocating the full virtual address space to memory at startup (i.e., assign every virtual page to a physical page in memory) seems nonsensical.
 
 In a system that uses **demand paging**,[^demand-paging] a process begins execution with none of its pages in physical memory. In other words, all of its page table entries are invalid. Then, when a page is actually requested, load the page from disk into memory.
 
-![](https://notes.cs61c.org/content/vm/images/demand-paging.png)
+![](/learn/cs61c/assets/vm-demand-paging.webp)
 
 *Our VM abstraction allows a program to use the full virtual address space, but some programs use only a tiny amount of memory. **Demand paging** means that new processes have page tables that start with entries that are all invalid.*
 
@@ -383,4 +383,4 @@ Demand paging prevents over-allocating memory to a process (and thereby supports
 
 [^demand-paging]: Read more on Wikipedia about [demand paging](https://en.wikipedia.org/wiki/Demand_paging) and its counterpart, [anticipatory paging](https://en.wikipedia.org/wiki/Memory_paging#Anticipatory_paging).
 
-[^jim-gray]: Jim Gray's [analogy figure](#fig-3-locality) for your reference.
+[^jim-gray]: Jim Gray's [analogy figure](/courses/cs61c/learn/lec09#registers) for your reference.

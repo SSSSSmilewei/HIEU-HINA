@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-58a",
-  "title": "Chat room",
+  "title": "聊天室",
+  "titleEn": "Chat room",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-987b",
-  "title": "High School: Become Human",
+  "title": "高中：变人",
+  "titleEn": "High School: Become Human",
   "kind": "io",
   "languages": [
     "c",

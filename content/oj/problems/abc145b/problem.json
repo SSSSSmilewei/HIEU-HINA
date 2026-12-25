@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc145b",
-  "title": "Echo",
+  "title": "回声",
+  "titleEn": "Echo",
   "kind": "io",
   "languages": [
     "c",
@@ -25,7 +26,7 @@
   "difficulty": "easy",
   "source": "https://atcoder.jp/contests/abc145/tasks/abc145_b",
   "license": "题面 © AtCoder 及原出题人，中文翻译来自洛谷社区；数据来自 DeepMind code_contests 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
-  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n给定一个正整数 $N$，以及一个长度为 $N$ 的由小写英文字母组成的字符串 $S$。\n\n请判断该字符串是否可以表示为某个字符串重复两次的结果。也就是说，是否存在一个字符串 $T$，使得 $S = T + T$。\n\n### 输入格式\n\n输入以以下格式从标准输入读入。\n\n> $N$ $S$\n\n### 输出格式\n\n如果 $S$ 可以表示为某个字符串重复两次的结果，则输出 `Yes`，否则输出 `No`。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n6\nabcabc\n\n输出：\nYes\n```\n\n**样例 2**\n\n```text\n输入：\n6\nabcadc\n\n输出：\nNo\n```\n\n**样例 3**\n\n```text\n输入：\n1\nz\n\n输出：\nNo\n```\n\n### 说明/提示\n\n### 限制条件\n\n- $1 \\leq N \\leq 100$\n- $S$ 由小写英文字母组成\n- $|S| = N$\n\n### 样例解释 1\n\n令 $T = $ `abc`，则 $S = T + T$。\n\n由 ChatGPT 4.1 翻译\n",
+  "statement": "> 中文题面来自洛谷社区翻译，仅供校内学习使用；如有出入，以英文原题为准。\n\n给定一个正整数 $N$，以及一个长度为 $N$ 的由小写英文字母组成的字符串 $S$。\n\n请判断该字符串是否可以表示为某个字符串重复两次的结果。也就是说，是否存在一个字符串 $T$，使得 $S = T + T$。\n\n### 输入格式\n\n输入以以下格式从标准输入读入。\n\n> $N$ $S$\n\n### 输出格式\n\n如果 $S$ 可以表示为某个字符串重复两次的结果，则输出 `Yes`，否则输出 `No`。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\n6\nabcabc\n\n输出：\nYes\n```\n\n**样例 2**\n\n```text\n输入：\n6\nabcadc\n\n输出：\nNo\n```\n\n**样例 3**\n\n```text\n输入：\n1\nz\n\n输出：\nNo\n```\n\n### 说明/提示\n\n### 限制条件\n\n- $1 \\leq N \\leq 100$\n- $S$ 由小写英文字母组成\n- $|S| = N$\n\n### 样例解释 1\n\n令 $T =$ `abc`，则 $S = T + T$。\n\n由 ChatGPT 4.1 翻译\n",
   "editable": [
     "Main.java",
     "main.asm",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-150b",
-  "title": "Quantity of Strings",
+  "title": "字符串的数量",
+  "titleEn": "Quantity of Strings",
   "kind": "io",
   "languages": [
     "c",

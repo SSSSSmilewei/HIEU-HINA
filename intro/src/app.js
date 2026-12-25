@@ -611,10 +611,14 @@
     }
     if (line.i >= line.text.length) line.finish();
   }
+  let wallTalk = false; // 正在说开场那两句（要点屏幕才往下走）
   function syncBack() {
     const can = (phase === "tour" || phase === "end") && K >= 1;
     $("back").disabled = !can;
-    dlg.classList.toggle("hinting", phase === "tour" && K >= 1 && K <= 4);
+    // 开场那两句也要提示：第一次来的人不知道点屏幕才会继续
+    const opening = phase === "wall" && !knock && wallTalk;
+    $("hint").textContent = opening ? "点击屏幕任意处继续" : "点屏幕继续 · 右滑或 ← 返回";
+    dlg.classList.toggle("hinting", opening || (phase === "tour" && K >= 1 && K <= 4));
   }
 
   /* ================= 引导的小螃蟹（住在地图上） ================= */
@@ -1889,8 +1893,10 @@
       placeSpot();
       await wait(900);
       spot.classList.add("on");
+      wallTalk = true;
       await say("咚、咚……外面有人吗？", { who: "wall" }); await awaitTap();
       await say("这面墙太厚了，我一个人凿不开。", { who: "wall" }); await awaitTap();
+      wallTalk = false;
       await say("帮我一把：敲一下发光的地方。", { who: "wall", ready: false });
     } else {
       placeSpot();
@@ -1945,19 +1951,21 @@
   /* ================= 接入网站 =================
      /intro/            第一次打开首页的游客，从头播开场
      /intro/?view=map   从网站的“协会介绍”进来：不播开场，直接停在结尾的地图上
+     /intro/?view=form  从网站登录页的“填写报名表”进来：停在地图上，直接打开报名表
      &from=/about       “回到平台”回到哪一页（只认站内路径），没有就回首页 */
   const QS = new URLSearchParams(location.search);
-  const VIEW_MAP = QS.get("view") === "map";
+  const VIEW_FORM = QS.get("view") === "form";
+  const VIEW_MAP = QS.get("view") === "map" || VIEW_FORM;
   const BACK_TO = (() => { const f = QS.get("from") || "/"; return /^\/(?![\/\\])/.test(f) ? f : "/"; })();
   // 和网站 src/client/intro.ts 的 INTRO_SEEN_KEY 一致：来过这一页，首页就不再自动跳过来。隐私模式下读写会报错，不管它
   try { localStorage.setItem("hiana.intro.seen", "1"); } catch (e) {}
   // 已登录的成员：不显示“新生报名”；招新关闭：不显示“新生报名”，面板上写关闭的提示
   let member = false, closedMsg = null;
-  fetch("/api/auth/me", { credentials: "same-origin" }).then((r) => r.json()).then((d) => { member = !!(d && d.role); if (phase === "end") syncCTA(); }).catch(() => {});
-  fetch("/api/applications/status").then((r) => r.json()).then((d) => { if (d && d.open === false) { closedMsg = d.message || "本轮招新已结束"; if (phase === "end") syncCTA(); } }).catch(() => {});
+  const gotMe = fetch("/api/auth/me", { credentials: "same-origin" }).then((r) => r.json()).then((d) => { member = !!(d && d.role); if (phase === "end") syncCTA(); }).catch(() => {});
+  const gotStatus = fetch("/api/applications/status").then((r) => r.json()).then((d) => { if (d && d.open === false) { closedMsg = d.message || "本轮招新已结束"; if (phase === "end") syncCTA(); } }).catch(() => {});
 
   // 面板上的字：第一次看完是“报名”；从网站的“协会介绍”进来是“协会介绍”。报名只给校内新生
-  let fromSite = VIEW_MAP, draft = false;
+  let fromSite = VIEW_MAP && !VIEW_FORM, draft = false;
   const pill = $("formPill");
   $("idx").innerHTML = OWNERS.slice(1).map((st) => `<button class="ix" type="button" data-k="${st.key}"><b>${st.tag}</b>${st.name}</button>`).join("");
   $("idx").addEventListener("click", (e) => {
@@ -2369,7 +2377,7 @@
     const v = (id) => $(id).value.trim();
     if (!v("f-name")) ok = bad("f-name", "名字还没填");
     if (!v("f-class")) ok = bad("f-class", "班级还没填");
-    if (!/^\d{6,15}$/.test(v("f-sid"))) ok = bad("f-sid", "学号是 6 到 15 位数字");
+    if (!/^\d{9}$/.test(v("f-sid"))) ok = bad("f-sid", "学号是 9 位数字");
     if (!/^1\d{10}$/.test(v("f-phone"))) ok = bad("f-phone", "手机号是 1 开头的 11 位数字");
     if (!/^\d{5,11}$/.test(v("f-qq"))) ok = bad("f-qq", "QQ 号是 5 到 11 位数字");
     if (!$("f-fresh").checked) ok = bad("f-fresh", "报名表只给校内新生填写");
@@ -2490,6 +2498,11 @@
   fontReady.then(() => {
     if (phase !== "boot") return;
     if (VIEW_MAP) skip(); // 看过一遍之后的样子：墙拆掉、卡片搭好，停在结尾的地图
+    // 报名表只给还没登录的新生；招新关闭、已登录时就停在地图上，面板上有说明
+    if (VIEW_FORM) Promise.all([gotMe, gotStatus]).then(async () => {
+      while (phase !== "end") { if (phase === "form" || phase === "home") return; await sleep(80); }
+      if (!$("toForm").hidden) { hideCTA(); openForm(); }
+    });
     else soft(wallScene(false));
   });
 })();

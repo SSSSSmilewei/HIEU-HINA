@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-122a",
-  "title": "Lucky Division",
+  "title": "幸运整除",
+  "titleEn": "Lucky Division",
   "kind": "io",
   "languages": [
     "c",

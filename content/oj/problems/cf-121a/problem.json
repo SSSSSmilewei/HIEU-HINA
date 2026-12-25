@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-121a",
-  "title": "Lucky Sum",
+  "title": "幸运数之和",
+  "titleEn": "Lucky Sum",
   "kind": "io",
   "languages": [
     "c",

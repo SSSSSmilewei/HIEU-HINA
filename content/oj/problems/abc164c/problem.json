@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc164c",
-  "title": "gacha",
+  "title": "扭蛋",
+  "titleEn": "gacha",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "sortings",
     "strings"
   ],
-  "statementEn": "You drew lottery N times. In the $i-th$ draw, you got an item of the kind represented by a string S_i.\n\nHow many kinds of items did you get?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nS_1\n:\nS_N\n\n### Output\n\nPrint the number of kinds of items you got.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\napple\norange\napple\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5\ngrape\ngrape\ngrape\ngrape\ngrape\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n4\naaaa\na\naaa\naa\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 2\\times$ 10^5\n* S_i consists of lowercase English letters and has a length between 1 and $10 (inclusive)$.\n",
+  "statementEn": "You drew lottery N times. In the i-th draw, you got an item of the kind represented by a string $S_i$.\n\nHow many kinds of items did you get?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nS_1\n:\nS_N\n\n### Output\n\nPrint the number of kinds of items you got.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\napple\norange\napple\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5\ngrape\ngrape\ngrape\ngrape\ngrape\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n4\naaaa\na\naaa\naa\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 2\\times$ 10^5\n* $S_i$ consists of lowercase English letters and has a length between 1 and 10 (inclusive).\n",
   "rating": 600
 }

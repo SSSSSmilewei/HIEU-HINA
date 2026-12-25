@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-370a",
-  "title": "Rook, Bishop and King",
+  "title": "车、象与王",
+  "titleEn": "Rook, Bishop and King",
   "kind": "io",
   "languages": [
     "c",

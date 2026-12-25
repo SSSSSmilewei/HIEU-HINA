@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc074a",
-  "title": "Bichrome Cells",
+  "title": "双色方格",
+  "titleEn": "Bichrome Cells",
   "kind": "io",
   "languages": [
     "c",

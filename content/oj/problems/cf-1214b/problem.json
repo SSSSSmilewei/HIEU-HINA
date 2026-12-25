@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1214b",
-  "title": "Badges",
+  "title": "徽章",
+  "titleEn": "Badges",
   "kind": "io",
   "languages": [
     "c",

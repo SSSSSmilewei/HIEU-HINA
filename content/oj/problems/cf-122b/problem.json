@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-122b",
-  "title": "Lucky Substring",
+  "title": "幸运子串",
+  "titleEn": "Lucky Substring",
   "kind": "io",
   "languages": [
     "c",

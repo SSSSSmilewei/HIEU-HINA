@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-94b",
-  "title": "Friends",
+  "title": "朋友",
+  "titleEn": "Friends",
   "kind": "io",
   "languages": [
     "c",

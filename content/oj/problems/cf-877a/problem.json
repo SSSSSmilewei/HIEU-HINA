@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-877a",
-  "title": "Alex and broken contest",
+  "title": "Alex 与损坏的比赛",
+  "titleEn": "Alex and broken contest",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1080a",
-  "title": "Petya and Origami",
+  "title": "Petya 与折纸",
+  "titleEn": "Petya and Origami",
   "kind": "io",
   "languages": [
     "c",

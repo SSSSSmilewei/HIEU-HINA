@@ -77,7 +77,7 @@
 #### 示例
 
 让我们比较几种缓存类型的命中模式。
-下图展示了各种缓存在运行 [矩阵乘法](#sec-cache-blocking) 示例时的命中/缺失模式。
+下图展示了各种缓存在运行 [矩阵乘法](/courses/cs61c/learn/lec29#学习成果) 示例时的命中/缺失模式。
 
 1. FA 1M（全相联，100 万个块。这是我们拥有尽可能多命中的“无限”缓存）
 1. FA 4 blocks（全相联）
@@ -86,7 +86,7 @@
 
 fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每一列在四个缓存中的每一个里都是一次命中或缺失。
 
-![缓存访问序列图，用红色标记缺失、用白色标记命中，以对比具有 1M 个块的全相联缓存、具有 4 个块的全相联缓存、具有 4 个块的 2 路组相联缓存以及具有 4 个块的直接映射缓存的缺失类别。](https://notes.cs61c.org/content/caches-iii/images/cache-pedantic-misses.png)
+![缓存访问序列图，用红色标记缺失、用白色标记命中，以对比具有 1M 个块的全相联缓存、具有 4 个块的全相联缓存、具有 4 个块的 2 路组相联缓存以及具有 4 个块的直接映射缓存的缺失类别。](/learn/cs61c/assets/caches-iii-cache-pedantic-misses.webp)
 
 *缓存缺失用红色表示，缓存命中是透明的（白色）。*
 
@@ -108,7 +108,7 @@ fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每
 * 该定义并不取决于任何给定内存访问的缺失，而是取决于我们的程序基准测试在不同缓存设计下产生的聚合缺失。
 * 该定义真正刻画了我们关心的内容：**相联度如何通过缓存缺失影响缓存性能**：不是因为冷缓存造成的缺失，也不是因为我们已达到最大相联度而造成的缺失。
 
-有关一些示例，请参见我们关于[缓存优化](#sec-cache-optimizations)的章节。
+有关一些示例，请参见我们关于[缓存优化](#学习目标-1)的章节。
 
 #### 可能的重新定义
 
@@ -153,7 +153,7 @@ fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每
 
 [^later]: 阅读虚拟内存相关内容。即将推出。
 
-我们首先指出，在[缓存设计策略](#sec-cache-design-policy)中，[替换策略](#sec-cache-replacement-policy)和[写策略](#sec-cache-write-policy)不被视为常见的缓存优化。相反，在实践中，缓存几乎总是采用 LRU（或 FIFO）和写回策略来设计；其他替代方案被认为不合理。因此，我们在本节中的讨论将集中在其他设计原则以及缓存大小/容量上。
+我们首先指出，在[缓存设计策略](/courses/cs61c/learn/lec27#内存层次结构的四个问题)中，[替换策略](/courses/cs61c/learn/lec27#替换策略)和[写策略](/courses/cs61c/learn/lec27#写策略)不被视为常见的缓存优化。相反，在实践中，缓存几乎总是采用 LRU（或 FIFO）和写回策略来设计；其他替代方案被认为不合理。因此，我们在本节中的讨论将集中在其他设计原则以及缓存大小/容量上。
 
 ### 更大的块大小
 
@@ -163,13 +163,13 @@ fig-cache-pedantic-misses 将每次内存访问表示为从左到右的列。每
 * **缺失率**：起初，更大的缓存块会降低缺失率，因为它们改善了**空间局部性**。更大的缓存块会减少缓存中的块数，因此如果缓存较小，更大的缓存块可能增加冲突缺失，甚至容量缺失。换句话说，块数更少可能损害**时间局部性**，并且（在某个拐点之后）提高缺失率。
 * **AMAT**：由于 AMAT 同时包含这两个组成部分，将块大小增加到超过某一点可能会 _提高_ AMAT。
 
-![三张概念趋势图比较缺失代价、缺失率和 AMAT 随块大小的变化。缺失代价图随块大小上升，缺失率图先下降，然后在块更大时上升，而 AMAT 图先下降，随后再次上升。](https://notes.cs61c.org/content/caches-iii/images/figurative-block-size.png)
+![三张概念趋势图比较缺失代价、缺失率和 AMAT 随块大小的变化。缺失代价图随块大小上升，缺失率图先下降，然后在块更大时上升，而 AMAT 图先下降，随后再次上升。](/learn/cs61c/assets/caches-iii-figurative-block-size.webp)
 
 *虽然更大的缓存块起初可以因改善空间局部性而降低缺失率，但它们也会减少缓存中的块数，并可能损害时间局部性。超过某一点后，平均内存访问时间会随着块大小增加而增加。*
 
 fig-data-block-size 更详细地展示了缺失率权衡，这是在 2000 年代早期的一个基准测试上测得的。
 
-![多个缓存大小下的经验缺失率随块大小变化图。该图比较了 1KB、8KB、16KB、64KB 和 256KB 缓存。每条趋势线在块大小从 16 bytes 增加到 64 bytes 时下降，但随后在块大小从 64 bytes 进一步增加到 256 bytes 时上升。](https://notes.cs61c.org/content/caches-iii/images/data-block-size.png)
+![多个缓存大小下的经验缺失率随块大小变化图。该图比较了 1KB、8KB、16KB、64KB 和 256KB 缓存。每条趋势线在块大小从 16 bytes 增加到 64 bytes 时下降，但随后在块大小从 64 bytes 进一步增加到 256 bytes 时上升。](/learn/cs61c/assets/caches-iii-data-block-size.webp)
 
 *四种不同缓存的缺失率随块大小变化。注意，如果块大小相对于缓存大小过大，缺失率实际上会上升。改编自 _Computer Organization: A Quantitative Approach_ 的图 B.10 的调整版本。*
 
@@ -185,15 +185,15 @@ fig-data-block-size 更详细地展示了缺失率权衡，这是在 2000 年代
 
 ### 更高的相联度
 
-正如[之前](#sec-cache-misses)所讨论的，更高的相联度通过减少强制性缺失来降低缺失率。
+正如[之前](#学习目标)所讨论的，更高的相联度通过减少强制性缺失来降低缺失率。
 
 _Computer Organization: A Quantitative Approach_ 测量了不同大小和不同相联度的缓存上的缺失率，如图 fig-data-associativity 所示。直接映射缓存（1 路组相联）在所有缓存大小下都具有最高的缺失率。
 
-![不同缓存相联度下总缺失率随缓存大小变化的图。所有趋势线都显示，随着缓存大小（以 KB 计）增加，缺失率下降。](https://notes.cs61c.org/content/caches-iii/images/data-associativity.png)
+![不同缓存相联度下总缺失率随缓存大小变化的图。所有趋势线都显示，随着缓存大小（以 KB 计）增加，缺失率下降。](/learn/cs61c/assets/caches-iii-data-associativity.webp)
 
 *按相联度列出的每种大小缓存的总缺失率。注意，强制缺失和容量缺失（虚线）合在一起，按定义就是全相联缓存的缺失率。改编自 _Computer Organization: A Quantitative Approach_ 的图 B.9。*
 
-此外，正如前面所讨论的，[全相联缓存](#sec-fully-associative)会使硬件复杂化，因此可能增加命中时间。尽管如此，在现代处理器中，L1 缓存具有合理的相联度，例如 4 路或 8 路。[^associativity] [^apple-m1]
+此外，正如前面所讨论的，[全相联缓存](/courses/cs61c/learn/lec27#学习成果)会使硬件复杂化，因此可能增加命中时间。尽管如此，在现代处理器中，L1 缓存具有合理的相联度，例如 4 路或 8 路。[^associativity] [^apple-m1]
 
 [^associativity]: 我没有关于这一点的确切来源，但这里有一些片段：_Computer Organization: A Quantitative Approach_ 说：“在许多近期的处理器中，设计者选择更高的相联度，而不是更大的缓存”（第 2.2 节）。该节还提到 ARM Cortex-A8（2005）使用四路组相联缓存。
 
@@ -201,11 +201,11 @@ _Computer Organization: A Quantitative Approach_ 测量了不同大小和不同�
 
 ### 多级缓存
 
-> **注**：复习我们的 [AMAT 部分](#sec-amat)
+> **注**：复习我们的 [AMAT 部分](/courses/cs61c/learn/lec26#平均内存访问时间)
 >
 > 在上一节中，我们分析了添加 L2 缓存如何通过降低平均缺失代价来改善 AMAT。
 
-我们注意到，实现多级缓存会消耗硬件空间（参见 [较早章节](#sec-multi-level-caches)，关于 [Apple A14 Bionic Chip](#fig-apple-a14) 上的缓存空间。当我们介绍 [关键缓存术语](#sec-cache-terminology) 时，我们还在脚注中指出，Apple M1 芯片的 L1 缓存和 L2 缓存具有大小不同的块。这也使硬件复杂化。尽管如此，多级缓存被广泛用于处理各种应用的现代处理器中。
+我们注意到，实现多级缓存会消耗硬件空间（参见 [较早章节](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-multi-level-caches)，关于 [Apple A14 Bionic Chip](/courses/cs61c/learn/lec16#学习成果) 上的缓存空间。当我们介绍 [关键缓存术语](/courses/cs61c/learn/lec27#学习目标) 时，我们还在脚注中指出，Apple M1 芯片的 L1 缓存和 L2 缓存具有大小不同的块。这也使硬件复杂化。尽管如此，多级缓存被广泛用于处理各种应用的现代处理器中。
 
 ### 其他技术
 

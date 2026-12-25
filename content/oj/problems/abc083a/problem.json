@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc083a",
-  "title": "Libra",
+  "title": "天平",
+  "titleEn": "Libra",
   "kind": "io",
   "languages": [
     "c",

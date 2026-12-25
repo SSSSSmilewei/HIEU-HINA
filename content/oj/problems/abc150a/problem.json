@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc150a",
-  "title": "500 Yen Coins",
+  "title": "500 日元硬币",
+  "titleEn": "500 Yen Coins",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "Takahashi has K $500-yen$ coins. (Yen is the currency of Japan.) If these coins add up to X yen or more, print `Yes`; otherwise, print `No`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK X\n\n### Output\n\nIf the coins add up to X yen or more, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 900\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n1 501\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n4 2000\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq K \\leq 100$\n* $1 \\leq X \\leq 10^5$\n",
+  "statementEn": "Takahashi has K 500-yen coins. (Yen is the currency of Japan.) If these coins add up to X yen or more, print `Yes`; otherwise, print `No`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK X\n\n### Output\n\nIf the coins add up to X yen or more, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 900\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n1 501\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n4 2000\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq K \\leq 100$\n* $1 \\leq X \\leq 10^5$\n",
   "rating": 500
 }

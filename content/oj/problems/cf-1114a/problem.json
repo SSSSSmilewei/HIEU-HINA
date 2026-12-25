@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1114a",
-  "title": "Got Any Grapes?",
+  "title": "你有葡萄吗？",
+  "titleEn": "Got Any Grapes?",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-363a",
-  "title": "Soroban",
+  "title": "算盘",
+  "titleEn": "Soroban",
   "kind": "io",
   "languages": [
     "c",

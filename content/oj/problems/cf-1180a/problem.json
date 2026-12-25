@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1180a",
-  "title": "Alex and a Rhombus",
+  "title": "Alex 与菱形",
+  "titleEn": "Alex and a Rhombus",
   "kind": "io",
   "languages": [
     "c",

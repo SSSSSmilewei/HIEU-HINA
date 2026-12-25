@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-839a",
-  "title": "Arya and Bran",
+  "title": "艾莉亚与布兰",
+  "titleEn": "Arya and Bran",
   "kind": "io",
   "languages": [
     "c",

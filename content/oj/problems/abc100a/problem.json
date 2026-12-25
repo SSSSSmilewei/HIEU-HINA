@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc100a",
-  "title": "Happy Birthday!",
+  "title": "生日快乐！",
+  "titleEn": "Happy Birthday!",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "E869120's and square1001's $16-th$ birthday is coming soon.\nTakahashi from AtCoder Kingdom gave them a round cake cut into 16 equal $fan-shaped$ pieces.\n\nE869120 and square1001 were just about to eat A and B of those pieces, respectively,\nwhen they found a note attached to the cake saying that \"the same person should not take two adjacent pieces of cake\".\n\nCan both of them obey the instruction in the note and take desired numbers of pieces of cake?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nIf both E869120 and square1001 can obey the instruction in the note and take desired numbers of pieces of cake, print `Yay!`; otherwise, print `:(`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 4\n\nOutput:\nYay!\n```\n\n**Example 2**\n\n```text\nInput:\n8 8\n\nOutput:\nYay!\n```\n\n**Example 3**\n\n```text\nInput:\n11 4\n\nOutput:\n:(\n```\n\n### Note\n\n### Constraints\n\n* A and B are integers between 1 and $16 (inclusive)$.\n* $A+B$ is at most 16.\n",
+  "statementEn": "E869120's and square1001's 16-th birthday is coming soon.\nTakahashi from AtCoder Kingdom gave them a round cake cut into 16 equal fan-shaped pieces.\n\nE869120 and square1001 were just about to eat A and B of those pieces, respectively,\nwhen they found a note attached to the cake saying that \"the same person should not take two adjacent pieces of cake\".\n\nCan both of them obey the instruction in the note and take desired numbers of pieces of cake?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nIf both E869120 and square1001 can obey the instruction in the note and take desired numbers of pieces of cake, print `Yay!`; otherwise, print `:(`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 4\n\nOutput:\nYay!\n```\n\n**Example 2**\n\n```text\nInput:\n8 8\n\nOutput:\nYay!\n```\n\n**Example 3**\n\n```text\nInput:\n11 4\n\nOutput:\n:(\n```\n\n### Note\n\n### Constraints\n\n* A and B are integers between 1 and 16 (inclusive).\n* $A+B$ is at most 16.\n",
   "rating": 600
 }

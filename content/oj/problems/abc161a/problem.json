@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc161a",
-  "title": "ABC Swap",
+  "title": "ABC 交换",
+  "titleEn": "ABC Swap",
   "kind": "io",
   "languages": [
     "c",

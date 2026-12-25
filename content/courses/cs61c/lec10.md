@@ -12,7 +12,7 @@
 > 🎥 官方讲座视频（YouTube）：《[CS61C FA20] Lecture 08.1 - RISC-V lw, sw, Decisions I: Storing in Memory》<https://www.youtube.com/embed/wXGhuhLKkqg>
 
 >
-> 直到 7:33[^egg-test]。在那之后，有一段关于字节序的有用复习，我们已在[前面的章节](#sec-endianness)中讲过。
+> 直到 7:33[^egg-test]。在那之后，有一段关于字节序的有用复习，我们已在[前面的章节](/courses/cs61c/learn/lec06#学习成果-1)中讲过。
 >
 > [^egg-test]: 这个讲座视频以一个有趣的鸡蛋测试开始。我个人认为它会帮助你掌握 P&H 教材中的概念，但我还没有尝试过。
 >
@@ -35,7 +35,7 @@ RISC-V 定义了访问内存的指令。
 
 RISC-V 被称为[加载-存储架构](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture)[^load-store]——这一说法指的是它如何定义内存访问以及对数据的操作（fig-rv-load-store）。
 
-![以处理器为中心的示意图：寄存器 x4 面向内存中地址 0x100 处的四字节字，字节偏移量为 +0 到 +3。一条标有 load from 的紫色箭头从内存指向寄存器；一条标有 store 的绿色箭头从寄存器指向内存，展示加载和存储操作如何工作。](https://notes.cs61c.org/content/rv-data-transfer/images/load-store.png)
+![以处理器为中心的示意图：寄存器 x4 面向内存中地址 0x100 处的四字节字，字节偏移量为 +0 到 +3。一条标有 load from 的紫色箭头从内存指向寄存器；一条标有 store 的绿色箭头从寄存器指向内存，展示加载和存储操作如何工作。](/learn/cs61c/assets/rv-data-transfer-load-store.webp)
 
 *在寄存器与内存之间加载和存储。*
 
@@ -90,7 +90,7 @@ RISC-V 定义了一组 `load` 和 `store` 指令，用于在内存和寄存器�
 >
 > 你可能会想，为什么 RISC-V ISA 决定把内存指令设计成先对地址做一次算术运算（基址寄存器加偏移量），然后再进行某种内存访问。这个直觉来自高级语言中的数组访问。
 >
-> 还记得 C 数组吗？在 C 中，[方括号索引](#sec-array-indexing) 是**指针算术**的语法糖，随后再解引用（即内存访问）。借助 `lw` 的设计，我们可以用一条指令翻译数组访问：基址寄存器 `rs1` 的作用类似于指向数组起始位置的指针，而偏移量则是（按字节计的）步长。哇！！！
+> 还记得 C 数组吗？在 C 中，[方括号索引](/courses/cs61c/learn/lec04#数组索引使用指针运算) 是**指针算术**的语法糖，随后再解引用（即内存访问）。借助 `lw` 的设计，我们可以用一条指令翻译数组访问：基址寄存器 `rs1` 的作用类似于指向数组起始位置的指针，而偏移量则是（按字节计的）步长。哇！！！
 
 让我们看一个例子：
 
@@ -100,7 +100,7 @@ lw x10 12(x5)
 
 在图 fig-lw-example 中，执行这条 `lw` 指令会将字 `0x00564253` 从内存（地址为 `0x10C`）加载到寄存器 `x10` 中。
 
-![加载字示例：x5 保存基址 0x100；内存中 0x10C 处汇编后的小端字被高亮显示，并作为 0x00564253 加载到寄存器 x10 中，同时有一条从内存指向 x10 的紫色加载箭头。](https://notes.cs61c.org/content/rv-data-transfer/images/lw-example.png)
+![加载字示例：x5 保存基址 0x100；内存中 0x10C 处汇编后的小端字被高亮显示，并作为 0x00564253 加载到寄存器 x10 中，同时有一条从内存指向 x10 的紫色加载箭头。](/learn/cs61c/assets/rv-data-transfer-lw-example.webp)
 
 *`lw x10 12(x5)` 的图示。*
 
@@ -113,7 +113,7 @@ lw x10 12(x5)
 > * 偏移量：立即数 `12`
 > * 目标寄存器：`x10`。
 >
-> 阅读[前面的章节](#sec-address-space)，了解如何阅读小端内存布局。
+> 阅读[前面的章节](/courses/cs61c/learn/lec06#字字节序)，了解如何阅读小端内存布局。
 >
 > 1. 计算地址：`0x100 + 12` 为 `0x10C`。
 > 2. 读取地址 `0x10C` 处的字。从该地址开始，字节为 `0x53`、`0x42`、`0x56` 和 `0x00`。
@@ -135,7 +135,7 @@ sw x10 0(x5)
 
 在 fig-sw-example 中，执行这条 `sw` 指令会把寄存器 `x10` 中的字 `0x12345678` 存储到内存（地址为 `0x100`）。
 
-![存储字示例：x10 保存 0x12345678，x5 保存 0x100；一个绿色的“存储到”箭头表示寄存器 x10 中的字以小端格式写入从地址 0x100 开始的四个内存字节。](https://notes.cs61c.org/content/rv-data-transfer/images/sw-example.png)
+![存储字示例：x10 保存 0x12345678，x5 保存 0x100；一个绿色的“存储到”箭头表示寄存器 x10 中的字以小端格式写入从地址 0x100 开始的四个内存字节。](/learn/cs61c/assets/rv-data-transfer-sw-example.webp)
 
 *`sw x10 0(x5)` 的图示。*
 
@@ -148,7 +148,7 @@ sw x10 0(x5)
 > * 源寄存器：`x10`。
 > * 偏移量：立即数 `0`
 >
-> 阅读[前面的章节](#sec-address-space)，了解如何读取小端内存布局。
+> 阅读[前面的章节](/courses/cs61c/learn/lec06#字字节序)，了解如何读取小端内存布局。
 >
 > 1. 计算地址：`0x100 + 0` 为 `0x100`。
 > 2. 寄存器 `x10` 中的字为 `0x12345678`。
@@ -206,7 +206,7 @@ sb x10 0(x5)
 
 如 fig-rv-storebyte 所示，这条存储字节指令随后会忽略源寄存器 `x10` 中的高位字节，只考虑**最低有效字节** `R[x10][7:0]`（值 `0xEF`）。然后，这个单字节会被存储到地址 `0x100` 处的内存中。
 
-![sb x10 0(x5) 的存储字节示例：寄存器 x10 内容中只有最低有效字节 0xEF 被写入地址 0x100（该地址保存在寄存器 x5 中），字中的其他字节保持不变。](https://notes.cs61c.org/content/rv-data-transfer/images/storebyte.png)
+![sb x10 0(x5) 的存储字节示例：寄存器 x10 内容中只有最低有效字节 0xEF 被写入地址 0x100（该地址保存在寄存器 x5 中），字中的其他字节保持不变。](/learn/cs61c/assets/rv-data-transfer-storebyte.webp)
 
 *内存中的存储字节指令示例。*
 
@@ -214,7 +214,7 @@ sb x10 0(x5)
 
 Load Byte 指令 `lb` 从内存中取出单个字节，并（类似于 `sb`）将该字节放入 `R[rd][7:0]`，即目标寄存器 `rd` 的最低字节位置。然而，与 `store`s 不同，子字宽度的 `load`s 必须考虑在高位放入什么，即 `R[rd][31:8]`（参见 fig-rv-loadbyte 中的 `x10`）。
 
-![lb x10 0(x5) 的 Load-byte 示例：地址 0x100 处的字节 EF 被放入 x10 的低字节，而高三个字节通过符号扩展填充，在更新后的寄存器 x10 中显示为 0xEF 前的问号。](https://notes.cs61c.org/content/rv-data-transfer/images/loadbyte.png)
+![lb x10 0(x5) 的 Load-byte 示例：地址 0x100 处的字节 EF 被放入 x10 的低字节，而高三个字节通过符号扩展填充，在更新后的寄存器 x10 中显示为 0xEF 前的问号。](/learn/cs61c/assets/rv-data-transfer-loadbyte.webp)
 
 *内存中的 load byte 指令示例。`lb x10 0(x5)` 加载到 `0xEF`，但 _也_ 必须确定如何填充 `x10` 的高 24 位。*
 
@@ -247,7 +247,7 @@ Load Byte 指令 `lb` 从内存中取出单个字节，并（类似于 `sb`）�
 * 练习加载和存储。
 * 将 C 代码中的数组访问转换为汇编指令（见长示例）。
 
-没有视频。我们建议打开 [RISC-V Green Card](#sec-green-card) 的 [内存部分](#tab-rv32i-memory)。
+没有视频。我们建议打开 [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 的 [内存部分](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-memory)。
 
 ### 示例 1
 
@@ -261,11 +261,11 @@ lb x12 1(x5)
 
 假设内存布局如 fig-rv-example-x12 所示。执行这些指令后，`x12` 中是什么？
 
-![初始状态：寄存器 x5、x11 和 x12 分别保存 0x100、0xABCDEFAB 和 0xCDEFABCD，旁边是从 0x100 到 0x10C 的小端内存网格及其关联的字节值。](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12.png)
+![初始状态：寄存器 x5、x11 和 x12 分别保存 0x100、0xABCDEFAB 和 0xCDEFABCD，旁边是从 0x100 到 0x10C 的小端内存网格及其关联的字节值。](/learn/cs61c/assets/rv-data-transfer-examplex12.webp)
 
-*[示例 1](#code-data-ex1) 的起始内存布局。*
+*[示例 1](#示例-1) 的起始内存布局。*
 
-_提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 `li`。
+_提示_：参见关于 [伪指令](/courses/cs61c/learn/lec09#伪指令) 的部分，例如 `li`。
 
 > **注**：显示答案
 >
@@ -277,9 +277,9 @@ _提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 
 > Load Immediate（`li rd imm`）是 `addi rd x0 0x93F5`。因此该伪指令映射为 `addi x11 x0 0x93F5`，所以将 `R[x11]`（寄存器 `x11` 的值）设置为位 `0x000093F5`。
 >
 
-![执行 load immediate 后：x11 更新为 0x000093F5，而 x5 和 x12 保持不变，内存仍显示原始字节网格。](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12-sol1.png)
+![执行 load immediate 后：x11 更新为 0x000093F5，而 x5 和 x12 保持不变，内存仍显示原始字节网格。](/learn/cs61c/assets/rv-data-transfer-examplex12-sol1.webp)
 
-*[示例 1](#code-data-ex1) 的解答（1/3）。*
+*[示例 1](#示例-1) 的解答（1/3）。*
 
 >
 
@@ -288,9 +288,9 @@ _提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 
 > 将内存地址计算为基址寄存器 + 偏移量，即 `R[x5] + 0` = `0x100 + 0` = `0x100`。将 `R[x11]`（`x11` 的值）存储到地址 `0x100` 处的内存。在这个（假设的）小端架构上，`0xF5` 被存储到最低字节 `0x100` 处。
 >
 
-![执行 store word 后：地址 0x100 处的字以小端形式 0x000093F5 用绿色高亮显示，与 x11 更新后的值一致，内存的其他地址保持不变。](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12-sol2.png)
+![执行 store word 后：地址 0x100 处的字以小端形式 0x000093F5 用绿色高亮显示，与 x11 更新后的值一致，内存的其他地址保持不变。](/learn/cs61c/assets/rv-data-transfer-examplex12-sol2.webp)
 
-*[示例 1](#code-data-ex1) 的解答（2/3）。*
+*[示例 1](#示例-1) 的解答（2/3）。*
 
 >
 
@@ -308,9 +308,9 @@ _提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 
 
 >
 
-![加载字节后：从 0x100 起偏移量加一处的字节 0x93 被高亮显示，并且 x12 保存更新后的符号扩展值 0xFFFFFF93，而 x5 和 x11 保留先前的值。](https://notes.cs61c.org/content/rv-data-transfer/images/examplex12-sol3.png)
+![加载字节后：从 0x100 起偏移量加一处的字节 0x93 被高亮显示，并且 x12 保存更新后的符号扩展值 0xFFFFFF93，而 x5 和 x11 保留先前的值。](/learn/cs61c/assets/rv-data-transfer-examplex12-sol3.webp)
 
-*[示例 1](#code-data-ex1) 的解答（3/3）。*
+*[示例 1](#示例-1) 的解答（3/3）。*
 
 >
 > **解答**：`R[x11]`（`x11` 中的值）是 `0xFFFFFF93`。
@@ -355,7 +355,7 @@ _提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 
 * 将 C 代码中的数组访问翻译成汇编指令。
 * 按名称识别一个寄存器约定：栈指针 `sp` 是寄存器 `x2`。
 
-无视频。我们建议打开 [RISC-V Green Card](#sec-green-card) 的 [内存部分](#tab-rv32i-memory)。
+无视频。我们建议打开 [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 的 [内存部分](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-memory)。
 
 ### 栈上的局部变量
 
@@ -363,7 +363,7 @@ _提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 
 
 ### 寄存器约定与寄存器名称
 
-正如[之前](#sec-register-names)所提到的，寄存器也可以通过其**寄存器名称**来指代。寄存器名称定义了**约定**——也就是说，规定了汇编指令应如何将特定寄存器用于特定的常见功能。这些限制有助于就如何翻译程序的各个独立组成部分建立“共识”，从而使汇编指令能够相互衔接。
+正如[之前](/courses/cs61c/learn/lec09#寄存器名称和编号)所提到的，寄存器也可以通过其**寄存器名称**来指代。寄存器名称定义了**约定**——也就是说，规定了汇编指令应如何将特定寄存器用于特定的常见功能。这些限制有助于就如何翻译程序的各个独立组成部分建立“共识”，从而使汇编指令能够相互衔接。
 
 > **注意**：栈指针 `sp`
 >
@@ -372,7 +372,7 @@ _提示_：参见关于 [伪指令](#sec-pseudoinstructions) 的部分，例如 
 > **寄存器约定**意味着所有汇编指令都应遵守该约定。在汇编指令中，写 `sp` 与写 `x2` 是_等价的_！因此，重要的是，任何不受约束的指令都不能将 `x2` 用作（比如说）临时存储，并意外覆盖 `sp`。这样做可能会导致使用 `sp` 的其他指令无意中读写栈以外其他地址处的内存！
 >
 
-RISC-V Green Card 列出了所有 [寄存器名称](#tab-calling-convention)；我们将在本示例中开始介绍并使用它们。
+RISC-V Green Card 列出了所有 [寄存器名称](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention)；我们将在本示例中开始介绍并使用它们。
 
 ### 问题描述
 
@@ -403,7 +403,7 @@ c[a] = 20;
 
 ### 解答
 
-以下是 [原始 C 代码](#code-sp-example) 的完整汇编翻译：
+以下是 [原始 C 代码](#问题描述) 的完整汇编翻译：
 
 ```bash
 li t0 5            # R[t0] = 5
@@ -435,9 +435,9 @@ li t0 5            # R[t0] = 5
 sw t0 0(sp)        # store int a on stack
 ```
 
-![int a = 5 的幻灯片：汇编 li 和 sw 将 0x00000005 存储到栈上的 0(sp) 处；更高的栈字显示占位垃圾数据，并有一张将 a、b、c 和 d 映射到 sp 偏移量的图。](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-1.png)
+![int a = 5 的幻灯片：汇编 li 和 sw 将 0x00000005 存储到栈上的 0(sp) 处；更高的栈字显示占位垃圾数据，并有一张将 a、b、c 和 d 映射到 sp 偏移量的图。](/learn/cs61c/assets/rv-data-transfer-sp-example-1.webp)
 
-*[栈指针示例](#code-sp-example) 的第 1 行。*
+*[栈指针示例](#问题描述) 的第 1 行。*
 
 > **注**：显示解释
 >
@@ -466,9 +466,9 @@ sb t0 9(sp)
 sb x0 10(sp)
 ```
 
-![逐字节字符串设置：重复的 li 和 sb 指令将字符串的 ASCII 以及一个空字符放在 4(sp) 到 10(sp)；相关栈图用红色突出显示已存储字符，其余为垃圾数据。](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-2-costly.png)
+![逐字节字符串设置：重复的 li 和 sb 指令将字符串的 ASCII 以及一个空字符放在 4(sp) 到 10(sp)；相关栈图用红色突出显示已存储字符，其余为垃圾数据。](/learn/cs61c/assets/rv-data-transfer-sp-example-2-costly.webp)
 
-*[栈指针示例](#code-sp-example) 的第 2 行。*
+*[栈指针示例](#问题描述) 的第 2 行。*
 
 > **注**：显示解释
 > `"string"` 的字符字节按 ASCII 是 `{0x73, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x00}`。反复使用 `li` 和 `sb` 将这些字节存储到地址 `4(sp)`、`5(sp)` 等。细节：我们不为空字符终止符使用 `li`，而是直接存储 `x0`，即硬连线的 `0`，作为空字符终止符 `'\0'`（其 ASCII 值为 `0x00`）。
@@ -482,9 +482,9 @@ li t1 0x0000676E   # load rest of string
 sw t1 8(sp)        # store rest of string
 ```
 
-![简洁的字符串设置：两个立即数将 stri 和 ng 连同填充打包，然后 4(sp) 和 8(sp) 处的 sw 按小端字布局；寄存器 t0 和 t1 保存打包后的常量。](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-2-concise.png)
+![简洁的字符串设置：两个立即数将 stri 和 ng 连同填充打包，然后 4(sp) 和 8(sp) 处的 sw 按小端字布局；寄存器 t0 和 t1 保存打包后的常量。](/learn/cs61c/assets/rv-data-transfer-sp-example-2-concise.webp)
 
-*[栈指针示例](#code-sp-example) 的第 2 行，简洁版本。*
+*[栈指针示例](#问题描述) 的第 2 行，简洁版本。*
 
 > **注**：显示解释
 >
@@ -508,9 +508,9 @@ sw t1 8(sp)        # store rest of string
 
 不需要指令。
 
-![未初始化的 int c[10]：幻灯片注明没有指令运行；栈显示 int a 和字符串数据未改变，而从 12(sp) 起仍标记为 c 保留空间的随机垃圾数据。](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-3.png)
+![未初始化的 int c[10]：幻灯片注明没有指令运行；栈显示 int a 和字符串数据未改变，而从 12(sp) 起仍标记为 c 保留空间的随机垃圾数据。](/learn/cs61c/assets/rv-data-transfer-sp-example-3.webp)
 
-*[栈指针示例](#code-sp-example) 的第 3 行。*
+*[栈指针示例](#问题描述) 的第 3 行。*
 
 > **注**：显示解释
 >
@@ -523,9 +523,9 @@ lb t0 7(sp)        # 4(sp) from b, 3(sp) from [3]
 sb t0 52(sp)       # store into d
 ```
 
-![uint8_t d = b[3]：从 7(sp) 执行 lb 将字节 0x69 加载到 t0，然后 sb 将该字节写入 52(sp)；内存中高亮显示被索引的字符以及 d 的低字节。](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-4.png)
+![uint8_t d = b[3]：从 7(sp) 执行 lb 将字节 0x69 加载到 t0，然后 sb 将该字节写入 52(sp)；内存中高亮显示被索引的字符以及 d 的低字节。](/learn/cs61c/assets/rv-data-transfer-sp-example-4.webp)
 
-*[栈指针示例](#code-sp-example) 的第 4 行。*
+*[栈指针示例](#问题描述) 的第 4 行。*
 
 > **注**：显示解释
 >
@@ -540,9 +540,9 @@ add t2 t0 t1       # R[t2] = a+d
 sw t2 28(sp)       # 12(sp) from c, 16(sp) from [4] 
 ```
 
-![c[4] = a + d 示例：lw 和 lbu 将 int a 和 uint8_t d 分别送入 t0 和 t1，add 将和放入 t2，sw 将其存储到 28(sp)；图中列出了 c[0] 到 c[5] 的字偏移量 12 到 32。](https://notes.cs61c.org/content/rv-data-transfer/images/sp-example-5.png)
+![c[4] = a + d 示例：lw 和 lbu 将 int a 和 uint8_t d 分别送入 t0 和 t1，add 将和放入 t2，sw 将其存储到 28(sp)；图中列出了 c[0] 到 c[5] 的字偏移量 12 到 32。](/learn/cs61c/assets/rv-data-transfer-sp-example-5.webp)
 
-*[栈指针示例](#code-sp-example) 的第 5 行。*
+*[栈指针示例](#问题描述) 的第 5 行。*
 
 > **注**：显示解释
 >
@@ -576,7 +576,7 @@ sw t0 0(t1)        # c[a] = 20
 >
 >   * **第 2 行。** 将 `a` 加载到 `t1`。
 >
->   * **第 3 行。** 将 `a` 乘以 `4`。这等价于左移 2 位。我们在课堂上没有明确讲过 `slli`，但在我们的[参考卡](#tab-rv32i-arithmetic)中查找可知，`slli` 是立即数逻辑左移。
+>   * **第 3 行。** 将 `a` 乘以 `4`。这等价于左移 2 位。我们在课堂上没有明确讲过 `slli`，但在我们的[参考卡](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic)中查找可知，`slli` 是立即数逻辑左移。
 >
     ```
     0x5 = 0b101     # a
@@ -599,7 +599,7 @@ sw t0 0(t1)        # c[a] = 20
 
 > **提示**：快速检查 1
 >
-> 考虑来自[汇编翻译](#code-sp-example-rv)的第 18 行。正如我们在对[C 第 6 行](#sec-sp-example-line-6)的解释中所讨论的，这是：
+> 考虑来自[汇编翻译](#解答)的第 18 行。正如我们在对[C 第 6 行](#第-6-行变量数组索引-ca-20)的解释中所讨论的，这是：
 >
 
 ```bash
@@ -619,7 +619,7 @@ sw t0 0(t1)        # c[a] = 20
 
 > **注**：显示答案
 >
-> **E.** `&c[a]`。寄存器 `t1` 最初保存 `a` 的值（在[第 14 行](#code-sp-example-rv)中加载），然后在第 15-17 行被覆盖以计算 `(a * 4) + 12 + R[sp]`。寄存器值 `R[t1]` 被用作地址——它是我们将字 `R[t0]` 存储到的内存位置。
+> **E.** `&c[a]`。寄存器 `t1` 最初保存 `a` 的值（在[第 14 行](#解答)中加载），然后在第 15-17 行被覆盖以计算 `(a * 4) + 12 + R[sp]`。寄存器值 `R[t1]` 被用作地址——它是我们将字 `R[t0]` 存储到的内存位置。
 >
 > 注：寄存器 `t1` 中的值以符号形式（使用 Verilog 语法）写为 `R[t1]`。 
 >
@@ -634,7 +634,7 @@ c[a] = 20;
 ```
 
 >
-> 为什么要翻译成我们在对[C 第 6 行](#sec-sp-example-line-6)的解释中讨论的那六行？为什么编译器可能不会简单地把这条 C 语句翻译成一条像 `sw t0 20(sp)` 那样的 `sw` 指令？
+> 为什么要翻译成我们在对[C 第 6 行](#第-6-行变量数组索引-ca-20)的解释中讨论的那六行？为什么编译器可能不会简单地把这条 C 语句翻译成一条像 `sw t0 20(sp)` 那样的 `sw` 指令？
 >
 
 > **注**：显示答案
@@ -656,13 +656,13 @@ c[a] = 20;
 * `R[register]`：寄存器中包含的值
 * `inst`：表中的一条指令
 
-![RV32I 加载指令参考表的重印，包含操作码、funct3、汇编形式和来自数据传输部分的语义描述。](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-load)
+[图表见：RV32I 加载指令参考表的重印，包含操作码、funct3、汇编形式和来自数据传输部分的语义描述。](#加载)
 
-*加载指令（重印自[本节](#sec-data-transfer)中的 tab-rv32i-load）。*
+*加载指令（重印自[本节](#学习成果-1)中的 tab-rv32i-load）。*
 
-![RV32I 存储指令参考表的重印，包含操作码、funct3、汇编形式和来自数据传输部分的语义描述。](https://notes.cs61c.org/content/rv-data-transfer/#tab-rv32i-store)
+[图表见：RV32I 存储指令参考表的重印，包含操作码、funct3、汇编形式和来自数据传输部分的语义描述。](#存储)
 
-*存储指令（重印自[本节](#sec-data-transfer)中的 tab-rv32i-store）。*
+*存储指令（重印自[本节](#学习成果-1)中的 tab-rv32i-store）。*
 
 ### 教材阅读
 
@@ -670,4 +670,4 @@ P&H 2.6, 2.7, 2.9, 2.10, 3.2
 
 ### 补充参考资料
 
-请参阅我们的 [RISC-V 绿卡页面](#sec-green-card) 上的 RISC-V 手册链接。
+请参阅我们的 [RISC-V 绿卡页面](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 上的 RISC-V 手册链接。

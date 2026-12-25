@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc148c",
-  "title": "Snack",
+  "title": "零食",
+  "titleEn": "Snack",
   "kind": "io",
   "languages": [
     "c",

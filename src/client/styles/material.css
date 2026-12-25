@@ -155,6 +155,10 @@
   background: var(--md-surface);
   color: var(--md-on-surface);
 }
+/* 继承来的字色在 body 上就算好了，深色子树里要重新取一次，否则侧栏里没写颜色的字（姓名、「游客」）是深底深字 */
+:root[data-skin="material"] .md-force-dark {
+  color: var(--md-on-surface);
+}
 
 /* 键盘聚焦：3px secondary 色焦点环，外移 2px */
 :root[data-skin="material"] :focus-visible {
@@ -1321,6 +1325,7 @@
   padding: 3px 10px;
   font-size: 12px;
 }
+:root[data-skin="material"] .ide .ide-stmt-lang .ide-chip.on,
 :root[data-skin="material"] .ide .oj-tag.on {
   border-color: transparent;
   background: var(--md-secondary-container);

@@ -33,7 +33,7 @@ interface Report {
   records: ReportRecord[];
   people: { studentNo: string; name: string; className: string; evening: number; venue: number; minutes: number; leave?: number }[];
   /** names：缺勤；leave：没来但请假已批准（2026-11-30 起） */
-  absent: { day: string; names: string[]; leave?: string[] }[];
+  absent: { day: string; names: string[]; leave?: string[]; expected?: number }[];
 }
 
 const KIND = { evening: "晚自习", venue: "大创场地" };
@@ -199,7 +199,7 @@ export function ReportPage() {
                 {data.absent.map((a) => (
                   <tr key={a.day}>
                     <td style={{ whiteSpace: "nowrap" }}>{dayLabel(a.day)}</td>
-                    <td>{a.names.length ? a.names.join("、") : a.leave?.length ? "无" : "全部签到"}</td>
+                    <td>{a.names.length ? a.names.join("、") : a.leave?.length ? "无" : a.expected === 0 ? "无应到成员" : "全部签到"}</td>
                     <td>{a.leave?.length ? a.leave.join("、") : "—"}</td>
                   </tr>
                 ))}

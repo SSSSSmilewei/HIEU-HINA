@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-748a",
-  "title": "Santa Claus and a Place in a Class",
+  "title": "圣诞老人与教室座位",
+  "titleEn": "Santa Claus and a Place in a Class",
   "kind": "io",
   "languages": [
     "c",

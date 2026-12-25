@@ -120,7 +120,7 @@ describe("新生报名", () => {
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM applications").first<{ n: number }>();
     expect(n?.n).toBe(0);
     // 边界值能过
-    const ok = await call("guest", "POST", "/api/applications", { ...FORM, name: "名".repeat(20), className: "班".repeat(30), studentId: "123456", qq: "12345", q1: "字".repeat(2000) });
+    const ok = await call("guest", "POST", "/api/applications", { ...FORM, name: "名".repeat(20), className: "班".repeat(30), studentId: "123456789", qq: "12345", q1: "字".repeat(2000) });
     expect(ok.status).toBe(200);
   });
 

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-633a",
-  "title": "Ebony and Ivory",
+  "title": "黑檀与象牙",
+  "titleEn": "Ebony and Ivory",
   "kind": "io",
   "languages": [
     "c",

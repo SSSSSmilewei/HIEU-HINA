@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1097b",
-  "title": "Petr and a Combination Lock",
+  "title": "Petr 与密码锁",
+  "titleEn": "Petr and a Combination Lock",
   "kind": "io",
   "languages": [
     "c",

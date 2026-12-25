@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc178b",
-  "title": "Product Max",
+  "title": "乘积最大",
+  "titleEn": "Product Max",
   "kind": "io",
   "languages": [
     "c",

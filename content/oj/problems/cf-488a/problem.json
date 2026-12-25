@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-488a",
-  "title": "Giga Tower",
+  "title": "千兆塔",
+  "titleEn": "Giga Tower",
   "kind": "io",
   "languages": [
     "c",

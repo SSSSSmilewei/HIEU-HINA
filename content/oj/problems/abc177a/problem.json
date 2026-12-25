@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc177a",
-  "title": "Don't be late",
+  "title": "别迟到",
+  "titleEn": "Don't be late",
   "kind": "io",
   "languages": [
     "c",

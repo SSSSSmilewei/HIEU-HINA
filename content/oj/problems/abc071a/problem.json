@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc071a",
-  "title": "Meal Delivery",
+  "title": "外卖配送",
+  "titleEn": "Meal Delivery",
   "kind": "io",
   "languages": [
     "c",

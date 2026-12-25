@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc046a",
-  "title": "AtCoDeer and Paint Cans",
+  "title": "AtCoDeer 与油漆罐",
+  "titleEn": "AtCoDeer and Paint Cans",
   "kind": "io",
   "languages": [
     "c",

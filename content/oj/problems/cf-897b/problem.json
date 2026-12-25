@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-897b",
-  "title": "Chtholly's request",
+  "title": "Chtholly 的请求",
+  "titleEn": "Chtholly's request",
   "kind": "io",
   "languages": [
     "c",

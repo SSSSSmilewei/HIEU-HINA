@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1186a",
-  "title": "Vus the Cossack and a Contest",
+  "title": "Vus 哥萨克与比赛",
+  "titleEn": "Vus the Cossack and a Contest",
   "kind": "io",
   "languages": [
     "c",

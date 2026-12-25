@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-992c",
-  "title": "Nastya and a Wardrobe",
+  "title": "Nastya 与衣柜",
+  "titleEn": "Nastya and a Wardrobe",
   "kind": "io",
   "languages": [
     "c",

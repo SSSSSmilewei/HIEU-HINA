@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-485a",
-  "title": "Factory",
+  "title": "工厂",
+  "titleEn": "Factory",
   "kind": "io",
   "languages": [
     "c",

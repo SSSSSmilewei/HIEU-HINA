@@ -13,11 +13,11 @@
 
 >
 
-在[上一章](#sec-intro-sds)中，我们讨论了一个芯片，它由导线和晶体管（以及其他元件）组成：
+在[上一章](/courses/cs61c/learn/lec16#学习成果)中，我们讨论了一个芯片，它由导线和晶体管（以及其他元件）组成：
 
-![带有标注的片上系统裸片照片：用轮廓标出了 GPU、系统缓存、带 L2 缓存的 CPU 集群、神经网络引擎，以及沿裸片边缘的 DDR 内存接口等主要区域。](https://notes.cs61c.org/content/sds-state/#fig-apple-a14)
+![带有标注的片上系统裸片照片：用轮廓标出了 GPU、系统缓存、带 L2 缓存的 CPU 集群、神经网络引擎，以及沿裸片边缘的 DDR 内存接口等主要区域。](/learn/cs61c/assets/sds-intro-apple-a14.webp)
 
-*Apple A14 Bionic 芯片（来源：[Wikipedia](https://en.wikipedia.org/wiki/Apple_A14)、[TechInsights](https://www.techinsights.com/blog/two-new-apple-socs-two-market-events-apple-a14-and-m1)。fig-apple-a14 见 [SDS 导论](#sec-intro-sds)。）*
+*Apple A14 Bionic 芯片（来源：[Wikipedia](https://en.wikipedia.org/wiki/Apple_A14)、[TechInsights](https://www.techinsights.com/blog/two-new-apple-socs-two-market-events-apple-a14-and-m1)。fig-apple-a14 见 [SDS 导论](/courses/cs61c/learn/lec16#学习成果)。）*
 
 围绕芯片内部——核心——的是一组与外部世界的连接。通常这些连接通过塑料或陶瓷封装中的一些导线连接到印刷电路板（PCB）。在大多数计算机中，这块 PCB 就是主板。其中一些连接通向主存储器和系统总线。相当多的引脚用于连接电源。电源从墙壁插座（由 PG&E 提供）获取 110 Volt AC，并将其转换为低压 DC（通常大约在 1 to 5 volts 范围内，具体取决于所使用的芯片）。DC 电压相对于地电位（GND）测量。从电源到芯片的电源连接有两种类型：GND 和 DC 电压（标记为 "Vdd"）。
 
@@ -27,7 +27,7 @@
 
 与芯片的另一个特殊连接是 **时钟输入信号**[^sds-handout]。时钟信号在主板上生成并发送到芯片，在芯片内部通过内部导线分布到整个处理器。
 
-[^sds-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[SDS Handout](../resources/sds.pdf)。
+[^sds-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf)。
 
 > **提示**：时钟信号是**系统的心跳**。
 >
@@ -36,7 +36,7 @@
 如果我们有一个非常小的探针，就可以通过观察导线上的电压电平来检查时钟导线上的信号。
 我们会看到一片模糊，因为时钟信号以非常高的频率振荡（如今大约为 **1 billion cycles/second or 1GHz**）。如果我们能在短暂瞬间记录它并绘制出来，就会看到类似 fig-clock-waveform 的情况。
 
-![理想方波时钟波形：交替的低电平和高电平平台，周期为 T，具有陡峭的上升沿和下降沿。](https://notes.cs61c.org/content/sds-state/images/clock-waveform.png)
+![理想方波时钟波形：交替的低电平和高电平平台，周期为 T，具有陡峭的上升沿和下降沿。](/learn/cs61c/assets/sds-state-clock-waveform.webp)
 
 *记录并绘制随时间变化的时钟信号所得到的波形。*
 
@@ -54,9 +54,9 @@
 
 与时钟信号类似，我们可以观察电路中的其他信号。例如，假设我们发现了一个加法器电路。我们怎么知道它是加法器电路呢？我们可以在其输入端放置一个记录探头，并观察像 fig-adder-waveform 那样的波形[^sds-handout]。
 
-[^sds-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[SDS Handout](../resources/sds.pdf)。
+[^sds-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf)。
 
-![顶部描绘了一个表示加法器电路的方块，具有许多单比特输入和许多输出。底部描绘了一个时钟波形，显示加法器输入位在跳变之间保持稳定电平，并相对于时钟边沿发生变化。](https://notes.cs61c.org/content/sds-state/images/adder-waveform.png)
+![顶部描绘了一个表示加法器电路的方块，具有许多单比特输入和许多输出。底部描绘了一个时钟波形，显示加法器输入位在跳变之间保持稳定电平，并相对于时钟边沿发生变化。](/learn/cs61c/assets/sds-state-adder-waveform.webp)
 
 *加法器电路中信号随时间记录并绘制出的波形。*
 
@@ -86,7 +86,7 @@
 
 信号线通常会被组合在一起以传输数据字，如图 fig-sig-wires 所示。该图展示了一组用于传输 4 位字的 4 条线。波形显示了这些线上的信号可能如何随时间变化。小写字母用于标记各条单独的线和信号。对应的大写字母用于标记这组线（有时称为*总线*）。绘制一条能表示总线上所有信号的单一波形很困难，因为在任意时刻，每条线都可能具有不同的值。如果我们需要展示总线上信号变化的时序，可以绘制像 fig-sig-wires 这样的波形。在这里，我们将总线信号绘制为同时处于高电平和低电平电压，并用该时刻总线上的值标记每个闭合区间。除了总线上的值之外，变化的时序也是我们可以从这类波形中观察到的重要信息。
 
-![x3、x2、x1 和 x0 的四条单独信号波形，以及一条用交叉过渡带绘制的总线波形，并在每个稳定区间标注总线上保持的 4 位值。](https://notes.cs61c.org/content/sds-state/images/signal-wires.png)
+![x3、x2、x1 和 x0 的四条单独信号波形，以及一条用交叉过渡带绘制的总线波形，并在每个稳定区间标注总线上保持的 4 位值。](/learn/cs61c/assets/sds-state-signal-wires.webp)
 
 *沿 4 条线的信号随时间变化的波形图。*
 
@@ -96,13 +96,13 @@
 >
 > 一般而言，从输入到输出的延迟度量称为**传播延迟**。传播延迟存在于所有电路中，包括组合逻辑电路。
 >
-> 然而，像加法器这样的电路，其传播延迟总是小于时钟周期。我们会在[后面的章节](#sec-critical-path)中进一步讨论。
+> 然而，像加法器这样的电路，其传播延迟总是小于时钟周期。我们会在[后面的章节](#计算最大时钟频率)中进一步讨论。
 
 ### 总结：同步数字系统
 
 fig-general-model-sds 展示了同步系统的一般模型：
 
-![同步系统示意图：组合逻辑块与寄存器交错排列，可选反馈，以及仅连接到寄存器时钟引脚的时钟分配。](https://notes.cs61c.org/content/sds-state/images/general-model-sds.png)
+![同步系统示意图：组合逻辑块与寄存器交错排列，可选反馈，以及仅连接到寄存器时钟引脚的时钟分配。](/learn/cs61c/assets/sds-state-general-model-sds.webp)
 
 *SDS 的通用模型。*
 
@@ -126,11 +126,11 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 >
 
-正如我们在[上一节](#sec-cl-practice)中看到的，组合逻辑电路提供了执行指令所需的所有必要功能，包括所有算术和逻辑运算、递增程序计数器值、确定何时分支、计算新的 PC 目标值等，但它们不会记住之前的输入或输出。**存储电路**[^sds-handout] 是用于构建处理器且能记住其输入的另一类电路的一个例子。该存储电路用于实现通用寄存器，如图 fig-reg-circuit 所示。
+正如我们在[上一节](/courses/cs61c/learn/lec17#学习成果-2)中看到的，组合逻辑电路提供了执行指令所需的所有必要功能，包括所有算术和逻辑运算、递增程序计数器值、确定何时分支、计算新的 PC 目标值等，但它们不会记住之前的输入或输出。**存储电路**[^sds-handout] 是用于构建处理器且能记住其输入的另一类电路的一个例子。该存储电路用于实现通用寄存器，如图 fig-reg-circuit 所示。
 
-[^sds-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[SDS Handout](../resources/sds.pdf)。
+[^sds-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf)。
 
-![寄存器符号，具有 n 位数据输入 D、存储的 n 位输出 Q，以及决定何时捕获新值的 LOAD 控制。](https://notes.cs61c.org/content/sds-state/images/register-circuit.png)
+![寄存器符号，具有 n 位数据输入 D、存储的 n 位输出 Q，以及决定何时捕获新值的 LOAD 控制。](/learn/cs61c/assets/sds-state-register-circuit.webp)
 
 *通过存储电路实现的寄存器示意图。*
 
@@ -138,9 +138,9 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 在称为 **LOAD** 的特殊输入控制下，寄存器会捕获输入信号的值，并将其无限期保持，直到加载另一个值。寄存器存储的值会出现在寄存器的输出端（在它被加载后非常短的时间内）。如果处理器在某个时刻将某个值加载到寄存器中，它之后可以回来读回同一个值。即使在此期间寄存器的输入端出现不同的值，除非通过 **LOAD** 输入发出信号指示这样做，否则寄存器的输出值不会改变。因此，只要处理器能够控制 **LOAD** 输入的信号，它就能完全控制保存什么以及何时保存。
 
-系统时钟信号 **CLK**（见[时钟](#sec-clock)）常被用作寄存器上的 LOAD 信号，如图 fig-clk-reg 所示。这种配置意味着，对于该寄存器，每个时钟周期都会加载一个新值。这是一种有价值的配置，我们将在[后续章节](#sec-use-register)中探讨。
+系统时钟信号 **CLK**（见[时钟](#时钟)）常被用作寄存器上的 LOAD 信号，如图 fig-clk-reg 所示。这种配置意味着，对于该寄存器，每个时钟周期都会加载一个新值。这是一种有价值的配置，我们将在[后续章节](#使用寄存器)中探讨。
 
-![受时钟控制的寄存器，其捕获由 CLK 而非显式 LOAD 线决定，在每个有效时钟边沿将存储的 n 位输入更新为 n 位输出。](https://notes.cs61c.org/content/sds-state/images/clocked-register.png)
+![受时钟控制的寄存器，其捕获由 CLK 而非显式 LOAD 线决定，在每个有效时钟边沿将存储的 n 位输入更新为 n 位输出。](/learn/cs61c/assets/sds-state-clocked-register.webp)
 
 *通过存储电路实现的时钟寄存器示意图。*
 
@@ -148,9 +148,9 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 如 fig-reg-comps 所示，一个 `n` 位宽的寄存器不过是 `n` 个更简单电路的实例[^state-handout]。
 
-[^state-handout]：这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](../resources/state.pdf)。
+[^state-handout]：这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf)。
 
-![n 位寄存器绘制为 n 个并联的 D 触发器，共享一个公共时钟并产生捆绑的 n 位 Q 输出。](https://notes.cs61c.org/content/sds-state/images/register-components.png)
+![n 位寄存器绘制为 n 个并联的 D 触发器，共享一个公共时钟并产生捆绑的 n 位 Q 输出。](/learn/cs61c/assets/sds-state-register-components.webp)
 
 *由 `n` 个称为**触发器**的更简单电路实例构成的寄存器示意图。*
 
@@ -160,7 +160,7 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 最常见的 FF 类型称为 **边沿触发的 D 型触发器**。在内部，每个 FF 由大约 10 个晶体管组成。FF 的操作在 fig-ff-waveform 中以波形图说明。该图展示了 **正**边沿触发的 D 型触发器的操作，它是两种边沿触发的 D 型触发器之一。另一种是 _负_ 边沿触发的 D 型触发器——但对于 CS 61C，我们将重点关注正边沿触发器。
 
-![D 触发器的时钟、数据 d 和输出 q 波形，显示输出 q 仅在时钟上升沿之后更新以匹配输入 d。](https://notes.cs61c.org/content/sds-state/images/ff-waveform.png)
+![D 触发器的时钟、数据 d 和输出 q 波形，显示输出 q 仅在时钟上升沿之后更新以匹配输入 d。](/learn/cs61c/assets/sds-state-ff-waveform.webp)
 
 *边沿触发的 D 型 FF 操作的波形图。*
 
@@ -177,7 +177,7 @@ fig-general-model-sds 展示了同步系统的一般模型：
 > **注**：点击查看示例模拟器波形图！
 >
 
-![通过数字工具生成的示例波形图，描绘 clk、d 和 q 的时序轨道，显示与 Verilog 或模拟器轨迹一致的边沿触发采样。](https://notes.cs61c.org/content/sds-state/images/waveform-diagram.png)
+![通过数字工具生成的示例波形图，描绘 clk、d 和 q 的时序轨道，显示与 Verilog 或模拟器轨迹一致的边沿触发采样。](/learn/cs61c/assets/sds-state-waveform-diagram.webp)
 
 *正边沿 d 型触发器的仿真器波形图。*
 
@@ -185,7 +185,7 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 正边沿触发的 d 型触发器的详细触发器时序图如 fig-ff-timing 所示。与组合逻辑电路一样，触发器不能瞬时改变其输出。此外，在内部传输输入也需要时间。因此，`d` 输入必须在时钟上升沿之前的一小段时间内保持稳定（称为**建立时间**），并在该沿之后的一小段时间内保持稳定（称为**保持时间**）。建立时间和保持时间共同形成一个时间窗口，在此期间 `d` 输入不能变化。如果它在该窗口内变化，触发器将无法可靠地捕获新输入。注意，一旦触发器响应时钟上升沿捕获新输入，它也需要少量时间将新值传输到输出（称为 **clk-to-q 延迟**）[^hold-time-clk-to-q]。
 
-![聚焦于 CLK 上升时钟沿的带注释时序图。该图标注了上升时钟沿周围的区间：沿之前的建立时间（A）、沿之后的保持时间（B），以及沿之后直到输出 q 稳定的 clk-to-q 延迟（C）；d 必须在整个建立-保持窗口内保持稳定。](https://notes.cs61c.org/content/sds-state/images/timing-diagram.png)
+![聚焦于 CLK 上升时钟沿的带注释时序图。该图标注了上升时钟沿周围的区间：沿之前的建立时间（A）、沿之后的保持时间（B），以及沿之后直到输出 q 稳定的 clk-to-q 延迟（C）；d 必须在整个建立-保持窗口内保持稳定。](/learn/cs61c/assets/sds-state-timing-diagram.webp)
 
 *正边沿触发的 d 型触发器的时序图。*
 
@@ -229,13 +229,13 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 > **提示**：寄存器可用于提高可达到的时钟频率。
 >
-> 借助流水线寄存器的概念，我们可以向电路中添加寄存器，从而真正提升性能。我们将在[下一节](#sec-pipelining-circuits)讨论这一想法。
+> 借助流水线寄存器的概念，我们可以向电路中添加寄存器，从而真正提升性能。我们将在[下一节](#学习成果-1)讨论这一想法。
 
 ### 累加器示例
 
 考虑一个电路的设计，其任务是求一个整数列表的和，$X_0, X_1, X_2, \dots, X_{n-1}$。假设另一个电路每次一个、每个时钟周期一个地将列表中的数字输入。下面是我们用于求和的电路抽象的图形化表示——我们将这个模块称为“sum”。每个周期输入一个 $X$ 值，经过  $n$ 个周期后，和出现在输出 S 处。
 
-![抽象累加器方框符号，输入 x_i 被施加并在和 S 中累加，经过 n 个时钟周期后可用。](https://notes.cs61c.org/content/sds-state/images/accumulator-block.png)
+![抽象累加器方框符号，输入 x_i 被施加并在和 S 中累加，经过 n 个时钟周期后可用。](/learn/cs61c/assets/sds-state-accumulator-block.webp)
 
 *累加器的框图。*
 
@@ -245,7 +245,7 @@ fig-general-model-sds 展示了同步系统的一般模型：
 
 fig-accumulator-circuit-unstable 是我们的第一次尝试：
 
-![缺少寄存器的稻草人加法器，其和输出直接反馈到加法器输入，因此和会在一个周期内竞速并过度计数。](https://notes.cs61c.org/content/sds-state/images/accumulator-circuit-unstable.png)
+![缺少寄存器的稻草人加法器，其和输出直接反馈到加法器输入，因此和会在一个周期内竞速并过度计数。](/learn/cs61c/assets/sds-state-accumulator-circuit-unstable.webp)
 
 *累加器的电路图。*
 
@@ -258,13 +258,13 @@ fig-accumulator-circuit-unstable 是我们的第一次尝试：
 
 控制计算的方法是在**反馈路径**（从加法器输出到其输入的连接）中放置一个寄存器，如图 fig-accumulator-circuit-register 所示。
 
-![带有通过带复位时钟寄存器的反馈路径的加法器电路，在 X 更新之间保持部分和稳定。](https://notes.cs61c.org/content/sds-state/images/accumulator-circuit-register.png)
+![带有通过带复位时钟寄存器的反馈路径的加法器电路，在 X 更新之间保持部分和稳定。](/learn/cs61c/assets/sds-state-accumulator-circuit-register.webp)
 
 *带复位的累加器电路图。*
 
 寄存器保存 $S$ 的当前值，同时下一个值正在形成。当我们对下一个 $S$ 满意后，将其加载到寄存器中并应用新的 $X$ 值，然后等待新的 $S$ 出现在加法器的输出端。对所有 $n$ $X$ 值重复该过程。
 
-**复位信号**是寄存器电路的常见特性。在[电路图](#fig-accumulator-circuit-register)中，这是寄存器的“reset”输入信号。该信号可用于清除寄存器值，从而为我们提供一种初始化电路的方法。
+**复位信号**是寄存器电路的常见特性。在[电路图](#使用寄存器)中，这是寄存器的“reset”输入信号。该信号可用于清除寄存器值，从而为我们提供一种初始化电路的方法。
 
 > **注**：关于复位信号的更多内容
 >
@@ -274,12 +274,12 @@ fig-accumulator-circuit-unstable 是我们的第一次尝试：
 
 #### 波形图
 
-fig-accumulator-timing 展示了波形，用以说明[累加器电路](#fig-accumulator-circuit-register)在若干次迭代中的**粗略**运行情况。结果会一次一个地顺利生成。在此示例中，寄存器用于延迟数据在电路中从
+fig-accumulator-timing 展示了波形，用以说明[累加器电路](#使用寄存器)在若干次迭代中的**粗略**运行情况。结果会一次一个地顺利生成。在此示例中，寄存器用于延迟数据在电路中从
 一处到另一处的传输。
 
 电路的输出标记为 $S_i$，寄存器的输出标记为 $S_{i-1}$，以提醒我们寄存器将信号延迟 1 个周期。因此，如果电路的输出保存的是第 i{sup}`th` 次迭代的结果，那么寄存器保存的是第 (i − 1){sup}`th` 次迭代的结果。
 
-![时钟、输入 X、加法器输出 S_i 以及延迟一个周期的寄存器输出 S_i-1 的对齐波形时序图，显示该电路中每个周期进行一次累加。](https://notes.cs61c.org/content/sds-state/images/accumulator-timing.png)
+![时钟、输入 X、加法器输出 S_i 以及延迟一个周期的寄存器输出 S_i-1 的对齐波形时序图，显示该电路中每个周期进行一次累加。](/learn/cs61c/assets/sds-state-accumulator-timing.webp)
 
 *累加器的粗略时序图，现在包含寄存器输出 $S_{i-1}$ 的波形。*
 
@@ -291,7 +291,7 @@ fig-accumulator-timing 展示了波形，用以说明[累加器电路](#fig-accu
 
 在实际中，$X_i$ 不一定与反馈值 $S_{i−1}$ 同时到达。下面 fig-accumulator-timing-realistic 中的波形显示，$X$ 比 $S_{i−1}$ **稍晚一点** 到达。
 
-![与理想情况类似的累加器时序图，但 X 在 S_i-1 之后稍晚切换，因此当输入不稳定时加法器输出会短暂变为未定义，然后在下一个采样边沿之前稳定下来。](https://notes.cs61c.org/content/sds-state/images/accumulator-timing-realistic.png)
+![与理想情况类似的累加器时序图，但 X 在 S_i-1 之后稍晚切换，因此当输入不稳定时加法器输出会短暂变为未定义，然后在下一个采样边沿之前稳定下来。](/learn/cs61c/assets/sds-state-accumulator-timing-realistic.webp)
 
 *即使 $X_i$ 和 $S_{i-1}$ 在不同时刻到达累加器，时钟周期也足够长，使得 $S_i$ 在下一个时钟上升沿之前保持稳定。*
 
@@ -320,7 +320,7 @@ fig-accumulator-timing 展示了波形，用以说明[累加器电路](#fig-accu
 
 fig-critical-path 展示了一个典型电路。
 
-![模板寄存器到寄存器路径：clk-to-q（蓝色箭头）、组合逻辑延迟（粉色箭头）和建立时间（绿色箭头）预算展示了路径中哪些因素决定最小时钟周期。](https://notes.cs61c.org/content/sds-state/images/critical-path.png)
+![模板寄存器到寄存器路径：clk-to-q（蓝色箭头）、组合逻辑延迟（粉色箭头）和建立时间（绿色箭头）预算展示了路径中哪些因素决定最小时钟周期。](/learn/cs61c/assets/sds-state-critical-path.webp)
 
 *要确定最小时钟周期，请计算关键路径上的延迟。*
 
@@ -344,7 +344,7 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 > 假设所有寄存器的 clk-to-q 延迟、建立时间和保持时间均为 1 ns；AND 门的传播延迟为 1 ns；所有未连接的输入都来自寄存器。
 >
 
-![练习组合逻辑图，包含若干个 2 输入 AND 门和一个触发器。关键路径延迟目前未标注，留作练习。](https://notes.cs61c.org/content/sds-state/images/critical-path-practice.png)
+![练习组合逻辑图，包含若干个 2 输入 AND 门和一个触发器。关键路径延迟目前未标注，留作练习。](/learn/cs61c/assets/sds-state-critical-path-practice.webp)
 
 *示例电路。*
 
@@ -355,7 +355,7 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 > 关键路径在 fig-critical-path-answer 中高亮显示。
 >
 
-![相同的 AND 链电路，其中最长的寄存器到寄存器关键路径以黄色高亮显示。该关键路径经过四个 AND 门中的三个。](https://notes.cs61c.org/content/sds-state/images/critical-path-answer.png)
+![相同的 AND 链电路，其中最长的寄存器到寄存器关键路径以黄色高亮显示。该关键路径经过四个 AND 门中的三个。](/learn/cs61c/assets/sds-state-critical-path-answer.webp)
 
 *示例电路，带有高亮显示的关键路径。*
 
@@ -376,11 +376,11 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 上文所述，关键路径决定了我们可用于确保寄存器元件输入稳定的最大时钟频率。接下来我们介绍另一个问题：**保持时间违例**。
 
-回顾[前文](#sec-registers)可知，**保持时间**是寄存器的输入 d 在时钟上升沿_之后_必须保持稳定的持续时间。在某些情况下，数据通过电路传播得太快，以至于寄存器的输入在保持时间期间变得不稳定。
+回顾[前文](#学习目标-1)可知，**保持时间**是寄存器的输入 d 在时钟上升沿_之后_必须保持稳定的持续时间。在某些情况下，数据通过电路传播得太快，以至于寄存器的输入在保持时间期间变得不稳定。
 
 虽然这种情况很少见[^hold-time-violation]，但如果时钟控制元件之间的_最佳情况_延迟_短于_保持时间，就可能发生。为缓解此问题，我们可以向电路的组合逻辑添加任意延迟，以增加最佳情况延迟。
 
-[^hold-time-violation]: 参见[上一节](#sec-registers)中的相关脚注。
+[^hold-time-violation]: 参见[上一节](#学习目标-1)中的相关脚注。
 
 ## 有限状态机
 
@@ -399,13 +399,13 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 有限状态机（FSM）[^state-handout] 是对许多类型的计算任务而言一种有用的抽象。它们出现在计算机科学的许多领域，并且常用于硬件设计。例如，在处理器设计中，对于由硬件控制的 cache，会使用 FSM 来控制与处理来自处理器的加载和存储请求相关的一组动作。它会经历一系列“状态”来响应来自处理器的请求，同时有时需要访问主存并将新数据放入 cache。我们可以想象将 cache 行为描述为算法或程序，而这个算法会用 FSM 在硬件中实现！
 
-[^state-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](../resources/state.pdf)。
+[^state-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf)。
 
 ### 有限状态机
 
 一个 FSM 有一组**输入**、一组**输出**以及有限的**状态**集合。在任何时刻，机器处于其中一个状态。每个状态可以有一条或多条弧，当出现某些输入值时，这些弧会将机器从当前状态带到新状态。输出值与弧相关联，这意味着当机器离开一个状态时，它可以根据要转换到哪个新状态以及看到了哪个输入值来改变其输出值。FSM 状态被赋予唯一名称，并且按照惯例，弧会用其关联的输入值和输出值标注，如图 fig-fsm 所示。
 
-![三状态气泡与弧线图，状态之间有双向转移，中间状态有一个自环。](https://notes.cs61c.org/content/sds-state/images/fsm.png)
+![三状态气泡与弧线图，状态之间有双向转移，中间状态有一个自环。](/learn/cs61c/assets/sds-state-fsm.webp)
 
 *三状态 FSM 图，包含状态转移弧和一个自环。*
 
@@ -421,7 +421,7 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 在该电路中，我们假设每个周期向 FSM 的输入施加一个单比特值，如图 fig-three1s-timing 中的时序图所示。在三个 1 组成的串中的第三个 1 出现在 FSM 输入端的那个周期，机器的输出变为 1 并持续一个周期。之后，输出返回 0，直到 FSM 检测到另一个由三个 1 组成的串。
 
-![序列检测器 FSM 的输入和输出时序图，其中当输入中第三个连续的 1 到达时，输出有效一个周期。](https://notes.cs61c.org/content/sds-state/images/three1s-timing.png)
+![序列检测器 FSM 的输入和输出时序图，其中当输入中第三个连续的 1 到达时，输出有效一个周期。](/learn/cs61c/assets/sds-state-three1s-timing.webp)
 
 *用于检测三个连续 1 位的电路的输入和输出时序图。*
 
@@ -441,7 +441,7 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 使用上面确定的状态和状态转移，我们可以绘制有限状态机状态图（fig-three1s-fsm），其中状态和转移弧都带有标签。
 
-![有限状态机图，包含状态 S0、S1 和 S2，用于计数输入 1 的连续长度，在输入 0 时复位，并在离开状态 S2 时将输出置高一个周期。](https://notes.cs61c.org/content/sds-state/images/three1s-fsm.png)
+![有限状态机图，包含状态 S0、S1 和 S2，用于计数输入 1 的连续长度，在输入 0 时复位，并在离开状态 S2 时将输出置高一个周期。](/learn/cs61c/assets/sds-state-three1s-fsm.webp)
 
 *检测三个连续 `1` 位的三状态电路的完整 FSM 状态图。*
 
@@ -474,17 +474,17 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 接下来，我们需要设计一个电路，实现将输入和现态映射到次态和输出的函数，如 tab-three1s-tt 中的真值表所示。我们可以使用组合逻辑电路（fig-three1s-cl），因为该电路本身不需要记住任何内容。
 
-![用于序列检测器的现态寄存器块，保存编码后的状态位并按时钟更新。](https://notes.cs61c.org/content/sds-state/images/three1s-register.png)
+![用于序列检测器的现态寄存器块，保存编码后的状态位并按时钟更新。](/learn/cs61c/assets/sds-state-three1s-register.webp)
 
 *1. 现态（PS）的寄存器设计。*
 
-![将现态和外部输入映射到次态位和输出的组合逻辑块。](https://notes.cs61c.org/content/sds-state/images/three1s-cl.png)
+![将现态和外部输入映射到次态位和输出的组合逻辑块。](/learn/cs61c/assets/sds-state-three1s-cl.webp)
 
 *2. 用于 PS/INPUT $\rightarrow$ NS/OUTPUT 的 CL 设计。*
 
 回想一下，每个时钟周期向 FSM 施加一个输入位。因此，我们希望在每个时钟周期强制进行一次状态转换，并且可以将组合逻辑块与状态寄存器构成环路，如 fig-three1s-circuit 所示。
 
-![闭环数据通路：状态寄存器馈入下一状态逻辑，其输出在公共时钟下回环到寄存器输入。](https://notes.cs61c.org/content/sds-state/images/three1s-circuit.png)
+![闭环数据通路：状态寄存器馈入下一状态逻辑，其输出在公共时钟下回环到寄存器输入。](/learn/cs61c/assets/sds-state-three1s-circuit.webp)
 
 *示例序列检测器电路的状态寄存器与组合逻辑实现。*
 
@@ -496,10 +496,10 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 >
 > 此示例序列检测器电路的 CL 如 fig-three1s-cl-gates 所示。
 >
-> 有关常见逻辑门以及如何将真值表转换为组合逻辑的更多细节，请参见 [逻辑门](#sec-logic-gates) 和 [布尔代数](#sec-boolean-algebra)！
+> 有关常见逻辑门以及如何将真值表转换为组合逻辑的更多细节，请参见 [逻辑门](/courses/cs61c/learn/lec17#学习成果) 和 [布尔代数](/courses/cs61c/learn/lec17#学习成果-1)！
 >
 
-![由三个 1 的序列检测器真值表推导出的下一状态与输出逻辑的门级原理图。](https://notes.cs61c.org/content/sds-state/images/three1s-cl-gates.png)
+![由三个 1 的序列检测器真值表推导出的下一状态与输出逻辑的门级原理图。](/learn/cs61c/assets/sds-state-three1s-cl-gates.webp)
 
 *示例序列检测器电路的组合逻辑。*
 
@@ -507,7 +507,7 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 > **注意**：本内容不在期中考试范围内。
 >
-> 本内容会在讨论 [五级 RISC-V 数据通路](#sec-five-stage-pipeline) 中的流水线时涉及。
+> 本内容会在讨论 [五级 RISC-V 数据通路](/courses/cs61c/learn/lec23#学习成果-1) 中的流水线时涉及。
 
 ### 学习成果
 
@@ -520,15 +520,15 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 >
 
-在[上一节](#sec-use-register)中，我们看到了一个需要寄存器来确保电路行为正确的例子。现在，我们将看到寄存器如何也可用于提高可达到的时钟频率，并因此通过流水线提高电路性能 [^state-handout]。
+在[上一节](#使用寄存器)中，我们看到了一个需要寄存器来确保电路行为正确的例子。现在，我们将看到寄存器如何也可用于提高可达到的时钟频率，并因此通过流水线提高电路性能 [^state-handout]。
 
-[^state-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](../resources/state.pdf)。
+[^state-handout]: 这些笔记改编自 John Wawrzynek 教授的笔记：[State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf)。
 
 ### 非流水线电路
 
 假设我们需要级联两个组合逻辑电路：一个加法器和一个移位器。该电路的思想是，当输入值到达时，将它们相加，然后移位某个量。我们可以想象这种电路组合是处理器的一部分。fig-non-pipelined-adder 展示了左侧的示例电路和右侧的时序图。
 
-![左侧是一个非流水线加法器，由寄存器、加法器逻辑、移位器和第二个寄存器组成。右侧是时序图，展示了公共时钟以及输入值和移位器输出值如何变化，从而每个时钟周期完成一次完整的先加后移位。](https://notes.cs61c.org/content/sds-state/images/non-pipelined-adder.png)
+![左侧是一个非流水线加法器，由寄存器、加法器逻辑、移位器和第二个寄存器组成。右侧是时序图，展示了公共时钟以及输入值和移位器输出值如何变化，从而每个时钟周期完成一次完整的先加后移位。](/learn/cs61c/assets/sds-state-non-pipelined-adder.webp)
 
 *示意图：*非流水线* add/shift 电路及相应的时序图。*
 
@@ -540,7 +540,7 @@ $$\text{critical path} = \text{clk-to-q delay} + \text{CL delay} + \text{setup t
 
 如果我们认为正常工作的电路的时钟周期太长，我们可以选择将加/移位操作拆分成两个周期，在第一个周期执行 *加* 操作，在第二个周期执行 *移位* 操作。我们可以通过在两个块之间引入一个新寄存器来实现这一想法，如 fig-pipelined-adder 左侧所示。
 
-![左侧是一个流水线加法器，由寄存器、加法器逻辑、额外的流水线寄存器、移位器和第三个寄存器组成。右侧是时序图，展示了公共时钟以及输入和所有中间输出值如何变化，从而形成两级重叠，使每个阶段都能以更短的周期在每个时钟周期工作。](https://notes.cs61c.org/content/sds-state/images/pipelined-adder.png)
+![左侧是一个流水线加法器，由寄存器、加法器逻辑、额外的流水线寄存器、移位器和第三个寄存器组成。右侧是时序图，展示了公共时钟以及输入和所有中间输出值如何变化，从而形成两级重叠，使每个阶段都能以更短的周期在每个时钟周期工作。](/learn/cs61c/assets/sds-state-pipelined-adder.webp)
 
 *示意图：*流水线* add/shift 电路及相应的时序图。*
 
@@ -577,7 +577,7 @@ $$
 :width: 100%
 :alt: "Synchronous system sketch: combinational logic blocks interleaved with registers, optional feedback, and a clock distribution that connects only to register clock pins."
 
-General model for SDS. @fig-general-model-sds in [a previous section](#sec-signal-waveform-clock).
+General model for SDS. @fig-general-model-sds in [a previous section](#学习目标).
 :::
 
 :::{figure} images/general-model-sds-pipeline.png
@@ -600,7 +600,7 @@ Example diagram of pipelined general SDS model.
 该机器从状态 0 开始。当输入为 0 时，它保持当前状态并输出 0。当输入为 1 时，它切换到另一个状态并输出 1。当处于状态 1 时，机器行为相同：当
 输入为 0 时，它保持在状态 1 并输出 0；当输入为 1 时，它切换回状态 0 并输出 1。
 
-![具有状态圆圈 0 和 1 的两状态机器：在任一状态下输入 0 都会产生输出 0 的自环，而在任一状态下输入 1 都会改变状态并产生输出 1。起始状态在左侧标出，并直接指向状态 0。](https://notes.cs61c.org/content/sds-state/images/FSM_Precheck_Disc8.png)
+![具有状态圆圈 0 和 1 的两状态机器：在任一状态下输入 0 都会产生输出 0 的自环，而在任一状态下输入 1 都会改变状态并产生输出 1。起始状态在左侧标出，并直接指向状态 0。](/learn/cs61c/assets/sds-state-FSM_Precheck_Disc8.webp)
 
 *上述描述的 FSM 图。*
 
@@ -610,7 +610,7 @@ Example diagram of pipelined general SDS model.
 
 从逻辑上讲，clk-to-q ≥ 保持时间这一事实是合理的，因为复制该值只需要 clk-to-q 秒，因此没有必要再让该值继续输入到寄存器中。查看 fig-reg-circuit-ex-disc8 中的寄存器电路，并假设 **建立**时间为 2.5ps，**保持**时间为 1.5ps，**clk-to-q** 时间为 1.5ps。时钟信号的周期为 13ps。
 
-![左侧是寄存器框图，旁边是包含时钟、数据和输出波形的时序图，展示了建立时间、保持时间和 clk-to-q 时间。该时序图还描绘了一个阴影表示的不稳定区间，直到第一个时钟上升沿的 clk-to-q 时间之后（此时第一个输出稳定下来）。](https://notes.cs61c.org/content/sds-state/images/register_circuit_example.png)
+![左侧是寄存器框图，旁边是包含时钟、数据和输出波形的时序图，展示了建立时间、保持时间和 clk-to-q 时间。该时序图还描绘了一个阴影表示的不稳定区间，直到第一个时钟上升沿的 clk-to-q 时间之后（此时第一个输出稳定下来）。](/learn/cs61c/assets/sds-state-register_circuit_example.webp)
 
 *带时序图的示例寄存器电路。*
 
@@ -634,8 +634,8 @@ P&H A.3-A.6
 
 ### 补充参考资料
 
-* [SDS 入门讲义](../resources/sds.pdf) - 时钟、延迟
-* [状态讲义](../resources/state.pdf) - 寄存器、FSM
+* [SDS 入门讲义](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf) - 时钟、延迟
+* [状态讲义](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf) - 寄存器、FSM
 
 ### 练习
 

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc138a",
-  "title": "Red or Not",
+  "title": "红或不红",
+  "titleEn": "Red or Not",
   "kind": "io",
   "languages": [
     "c",
@@ -573,6 +574,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "You will be given an integer a and a string s consisting of lowercase English letters as input.\n\nWrite a program that prints s if a is not less than 3200 and prints `red` if a is less than 3200.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na\ns\n\n### Output\n\nIf a is not less than 3200, print s; if a is less than 3200, print `red`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3200\npink\n\nOutput:\npink\n```\n\n**Example 2**\n\n```text\nInput:\n3199\npink\n\nOutput:\nred\n```\n\n**Example 3**\n\n```text\nInput:\n4049\nred\n\nOutput:\nred\n```\n\n### Note\n\n## Constraints\n\n* $2800 \\leq a < 5000$\n* s is a string of length between 1 and $10 (inclusive)$.\n* Each character of s is a lowercase English letter.\n",
+  "statementEn": "You will be given an integer a and a string s consisting of lowercase English letters as input.\n\nWrite a program that prints s if a is not less than 3200 and prints `red` if a is less than 3200.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na\ns\n\n### Output\n\nIf a is not less than 3200, print s; if a is less than 3200, print `red`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3200\npink\n\nOutput:\npink\n```\n\n**Example 2**\n\n```text\nInput:\n3199\npink\n\nOutput:\nred\n```\n\n**Example 3**\n\n```text\nInput:\n4049\nred\n\nOutput:\nred\n```\n\n### Note\n\n## Constraints\n\n* $2800 \\leq a < 5000$\n* s is a string of length between 1 and 10 (inclusive).\n* Each character of s is a lowercase English letter.\n",
   "rating": 500
 }

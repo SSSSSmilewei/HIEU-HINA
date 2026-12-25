@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-209a",
-  "title": "Multicolored Marbles",
+  "title": "多色弹珠",
+  "titleEn": "Multicolored Marbles",
   "kind": "io",
   "languages": [
     "c",

@@ -22,9 +22,9 @@
 
 ### Building a Processor with DMEM access
 
-Loads and stores participate in the `MEM` phase of [the five step process](#sec-five-steps). We therefore introduce additional logic connecting DMEM to the ALU and the RegFile. fig-lw-new-blocks describes DMEM access for load instructions.
+Loads and stores participate in the `MEM` phase of [the five step process](/courses/cs61c/learn/lec03#introduction). We therefore introduce additional logic connecting DMEM to the ALU and the RegFile. fig-lw-new-blocks describes DMEM access for load instructions.
 
-![Load datapath additions: DMEM connected to the ALU-computed address and a writeback mux selecting between ALU result and memory data.](https://notes.cs61c.org/content/datapath/images/lw-new-blocks.png)
+![Load datapath additions: DMEM connected to the ALU-computed address and a writeback mux selecting between ALU result and memory data.](/learn/cs61c/assets/datapath-lw-new-blocks.webp)
 
 *For the `MEM` phase of a load instruction, connect DMEM to the ALU and use a mux before `WB` (Write Back) phase.*
 
@@ -46,7 +46,7 @@ The `lw` datapath. Use the menu bar to trace through the animation or download a
 
 ### Tracing the Load Datapath
 
-Recall that [load](#sec-load-word) instructions are [I-Type](#sec-rv-load) because they read a register, have an immediate, and write to a register a 32-bit value read from memory. 
+Recall that [load](/courses/cs61c/learn/lec10#load-word) instructions are [I-Type](/courses/cs61c/learn/lec13#load-instructions) because they read a register, have an immediate, and write to a register a 32-bit value read from memory. 
 
 For `lw`, we use a similar datapath to `addi`, but we use the ALU to compute an address to pass into DMEM. State updates:
 
@@ -58,9 +58,9 @@ For `lw`, we use a similar datapath to `addi`, but we use the ALU to compute an 
 
 *The `lw` datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/1UahZFjwYvnpvTWXY9JrPKPvzLzPE00Jg/edit?usp=sharing).*
 
-1. **Instruction Fetch**: Increment PC to next instruction (see [R-Type datapath](#sec-datapath-add)). Read the instruction `inst` from IMEM.
+1. **Instruction Fetch**: Increment PC to next instruction (see [R-Type datapath](/courses/cs61c/learn/lec20#tracing-the-add-datapath)). Read the instruction `inst` from IMEM.
 
-1. **Instruction Decode**: Fetch `R[rs1]` from RegFile, build the immediate `imm` for [I-Type instructions](#tab-i-type) (see [I-Type datapath](#sec-datapath-i-type)). Also configure control logic:
+1. **Instruction Decode**: Fetch `R[rs1]` from RegFile, build the immediate `imm` for [I-Type instructions](/courses/cs61c/learn/lec13#design-decisions-for-i-type) (see [I-Type datapath](/courses/cs61c/learn/lec20#learning-outcomes-3)). Also configure control logic:
     * Configure `ImmSel` to `I`-type immediates.
     * Set `RegWEn` to `1`.
     * Set `BSel` to `1`.
@@ -80,18 +80,18 @@ For `lw`, we use a similar datapath to `addi`, but we use the ALU to compute an 
 
 ### Tracing the Store Datapath
 
-By contrast, [store](#sec-store-word) instructions, by contrast, are [S-Type](#sec-s-type) because they read two registers, have an immediate, and write to memory. Stores do not write data to registers.
+By contrast, [store](/courses/cs61c/learn/lec10#store-word) instructions, by contrast, are [S-Type](/courses/cs61c/learn/lec13#learning-outcomes-3) because they read two registers, have an immediate, and write to memory. Stores do not write data to registers.
 
 We **do not** need to add additional blocks for stores, but we will need to:
 
-* Upgrade the Immediate Generator to support immediates in S-Type instructions; we encourage you to read [that section](#sec-datapath-immgen) afterwards.
+* Upgrade the Immediate Generator to support immediates in S-Type instructions; we encourage you to read [that section](/courses/cs61c/learn/lec20#immediate-generator-block) afterwards.
 * Wire `R[rs2]` to `wdata` (DMEM input signal).
 
 > 🎥 Official Lecture Video (YouTube): "Slides tracing through the `sw` Datapath." <https://docs.google.com/presentation/d/e/2PACX-1vRiHxdtVBLJ-3cMkMSg7t09c_DM0b4oXInmUggpSThdg0P3Cp4O7gh4ojtZhFfd8g/pubembed?start=false&loop=false>
 
 *The `sw` datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/1QO1RMuVSP-5Y_18RVc8Oy_QMXSK0JYqN/edit?usp=sharing).*
 
-1. **Instruction Fetch**: Increment PC to next instruction (see [R-Type datapath](#sec-datapath-add)).
+1. **Instruction Fetch**: Increment PC to next instruction (see [R-Type datapath](/courses/cs61c/learn/lec20#tracing-the-add-datapath)).
 
 1. **Instruction Decode**: Fetch `R[rs1]` and `R[rs2]` from RegFile, and build the immediate `imm` for S-Type instructions. Also configure control logic (see below).
 
@@ -121,20 +121,20 @@ This section discusses how to implement partial loads and stores. The details in
 
 > **Note:** Review Partial Loads and Stores
 >
-> We recommend you review a [previous section](#sec-partial-load-store) on partial loads and stores before continuing.
+> We recommend you review a [previous section](/courses/cs61c/learn/lec10#partial-loads-and-stores) on partial loads and stores before continuing.
 
-Recall from an [earlier section](#sec-rv-aligned) that according to the RISC-V standard, loads and stores of words should specify word-aligned addresses. DMEM memory accesses in this course (and in the course project) therefore follow the following conventions:
+Recall from an [earlier section](/courses/cs61c/learn/lec10#endianness-and-alignment) that according to the RISC-V standard, loads and stores of words should specify word-aligned addresses. DMEM memory accesses in this course (and in the course project) therefore follow the following conventions:
 
 * All DMEM memory accesses are **word** accesses. Addresses must be 32-bits wide and a **multiple of 4**.
 * Loads read a word (4 bytes) at a time.
-* Stores write at most 4 bytes at a time, specified by a [bitmask](#sec-bitmasks).
+* Stores write at most 4 bytes at a time, specified by a [bitmask](/courses/cs61c/learn/lec06#c-bitwise-operations).
 
 Consider fig-aligned-memory, which shows each byte in memory, referred to by its 32-bit address.
 
 * In a single access, DMEM can access a set of 4 bytes in one of the red boxes in the diagram, e.g., bytes at memory addresses `0-1-2-3` or `12-13-14-15`.
 * In a single access, DMEM cannot access a set of 4 bytes across two red boxes in the diagram, e.g., bytes at memory addresses `13-14-15-16`. This would take two accesses.
 
-![Byte-addressed memory drawn in rows with red boxes around each aligned 4-byte word boundary to illustrate valid word accesses.](https://notes.cs61c.org/content/datapath/images/aligned-memory.svg)
+![Byte-addressed memory drawn in rows with red boxes around each aligned 4-byte word boundary to illustrate valid word accesses.](/learn/cs61c/assets/datapath-aligned-memory.svg)
 
 *Diagram of aligned memory (Red boxes around every 4 bytes).*
 
@@ -260,7 +260,7 @@ Tips/reminders for the course project:
 
 >
 
-To support [branch instructions](#sec-b-type) like `beq` we must consider **state element updates**, **arithmetic operations**, and **data selectors**.
+To support [branch instructions](/courses/cs61c/learn/lec14#learning-outcomes-1) like `beq` we must consider **state element updates**, **arithmetic operations**, and **data selectors**.
 
 _State element updates_:
 
@@ -280,11 +280,11 @@ There are **three** arithmetic operations that branch instructions must (proacti
 1. `pc + imm`.
 1. Compare `R[rs1]` and `R[rs2]`.
 
-We only have one general-purpose [ALU](#fig-element-alu) available during the `EX` phase of our single-cycle datapath. We use this ALU to compute `pc + imm`. We discuss details [below](#sec-datapath-asel)
+We only have one general-purpose [ALU](/courses/cs61c/learn/lec20#arithmetic-logic-unit-alu) available during the `EX` phase of our single-cycle datapath. We use this ALU to compute `pc + imm`. We discuss details [below](#mux-for-alu-input)
 
-Since this ALU is now busy, we must introduce additional combinational logic to compute a comparison of `R[rs1]` and `R[rs2]` within the same clock cycle. We call this new combinational logic block the [**branch comparator**](#sec-datapath-branch-comparator).
+Since this ALU is now busy, we must introduce additional combinational logic to compute a comparison of `R[rs1]` and `R[rs2]` within the same clock cycle. We call this new combinational logic block the [**branch comparator**](#branch-comparator-block).
 
-We discuss the details of the branch comparator at the [end of this section](#sec-datapath-branch-comparator).
+We discuss the details of the branch comparator at the [end of this section](#branch-comparator-block).
 
 #### MUX for PC input
 
@@ -292,7 +292,7 @@ To conditionally update the input to the `PC` element, we introduce a new **mux*
 
 These two new blocks are shown in fig-branch-new-blocks. The branch comparator performs a logical operation to compare `R[rs1]` and `R[rs2]` and feeds two 1-bit-wide signals, `BrEq` and `BrLT`, into control logic. The new mux uses `PCSel` to update `PC` based on the branch result.
 
-![Branch datapath additions: branch comparator output into control logic and a PCSel mux choosing between PC plus four and branch target.](https://notes.cs61c.org/content/datapath/images/branch-new-blocks.png)
+![Branch datapath additions: branch comparator output into control logic and a PCSel mux choosing between PC plus four and branch target.](/learn/cs61c/assets/datapath-branch-new-blocks.webp)
 
 *The branch comparator block and the `PCSel` mux, with `PCSel` control signal.*
 
@@ -303,13 +303,13 @@ We need **one more mux** in our datapath to compute `PC + imm` with our existing
 * Set `ASel` to `1` to pass in the program counter value `pc`.
 * Set `ASel` to `0` to pass in the register value `R[rs1]`.
 
-![Datapath showing additional ASel mux before the ALU which selects either register data or PC so branches can compute PC plus immediate.](https://notes.cs61c.org/content/datapath/images/branch-new-blocks-asel.png)
+![Datapath showing additional ASel mux before the ALU which selects either register data or PC so branches can compute PC plus immediate.](/learn/cs61c/assets/datapath-branch-new-blocks-asel.webp)
 
 *Branches require two muxes with two control signals: `PCSel` and `ASel`. The latter determines one of the inputs to our ALU.*
 
 #### Immediate Generator Block
 
-We must also update the Immediate Generator block, `ImmGen`. Immediates in B-Type are [different from I-Type and S-Type](#sec-imm-swirl) and have an [implicit trailing zero](#sec-implicit-zero-b-type). Read more in the [Immediate Generator section](#sec-immgen-b-type).
+We must also update the Immediate Generator block, `ImmGen`. Immediates in B-Type are [different from I-Type and S-Type](/courses/cs61c/learn/lec14#b-type-vs-i-type-s-type-immediate-formats) and have an [implicit trailing zero](/courses/cs61c/learn/lec14#risc-v-extension-16-bit-instructions). Read more in the [Immediate Generator section](/courses/cs61c/learn/lec20#i-type-s-type-b-type).
 
 ### Tracing the Branch Datapath
 
@@ -329,7 +329,7 @@ Let's walk through the updated datapath for branch instructions (B-Type):
 
     The branch comparator compares `R[rs1]` and `R[rs2]` (doing an unsigned comparison if `BrUn=1`) and outputs two signals, `BrEq` and `BrLT`, to the control logic.
 
-    After some delay, the output of the ALU is stable at the mux controlled by `PCSel`. Additionally, the control signal `PCSel` is stable after the control logic uses the `BrEq` and `BrLT` signals to determine whether to take the branch (see details [below](#sec-control-pcsel)).
+    After some delay, the output of the ALU is stable at the mux controlled by `PCSel`. Additionally, the control signal `PCSel` is stable after the control logic uses the `BrEq` and `BrLT` signals to determine whether to take the branch (see details [below](#set-pcsel)).
 
 1. **Memory**: (We don't access DMEM, so skip this.)
 
@@ -345,16 +345,16 @@ Let's walk through the updated datapath for branch instructions (B-Type):
 > * Set `ALUSel` to `Add`.
 > * Set `MemRW` to `Read`. This means **no** write to `DMEM`.
 > * Set `WBSel` to _don't care_ (*)[^dont-care]
-> * Set `PCSel` to `taken` if `BrEq` and `BrLT` signals indicate the branch should be taken. Set `not taken` otherwise. See [below](#sec-control-pcsel).
+> * Set `PCSel` to `taken` if `BrEq` and `BrLT` signals indicate the branch should be taken. Set `not taken` otherwise. See [below](#set-pcsel).
 >
-> [^dont-care]: Review [Control Signals for Stores](#sec-control-store) for an explanation of "don't care."
+> [^dont-care]: Review [Control Signals for Stores](#tracing-the-store-datapath) for an explanation of "don't care."
 >
 
 ### Branch Comparator Block
 
 The Branch Comparator Block in fig-element-branch-comparator takes two data inputs and a control input, then outputs the result of comparing the two inputs. 
 
-![Branch comparator block with inputs A and B, select signal BrUn, and outputs BrEq and BrLT for signed or unsigned branch decisions.](https://notes.cs61c.org/content/datapath/images/element-branch-comparator.png)
+![Branch comparator block with inputs A and B, select signal BrUn, and outputs BrEq and BrLT for signed or unsigned branch decisions.](/learn/cs61c/assets/datapath-element-branch-comparator.webp)
 
 *Branch Comparator Block*
 
@@ -368,11 +368,11 @@ The Branch Comparator Block in fig-element-branch-comparator takes two data inpu
 
 > **Note:** How does this branch comparator compute branch "taken"?
 >
-> Review [B-Type instructions](#tab-rv32i-control): `beq`, `bne`, `blt`, `bltu`, `bge`, `bgeu`. Remember that all other branch comparisons are pseudoinstructions.
+> Review [B-Type instructions](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-control): `beq`, `bne`, `blt`, `bltu`, `bge`, `bgeu`. Remember that all other branch comparisons are pseudoinstructions.
 
 This branch block is used to implement branches on the datapath with logic shown in fig-branch-branch-comparator:
 
-![Datapath diagram with a branch comparator taking values from two registers, using the BrUn flag as a select input, and outputting BrEq and BrLT signals to the control-logic block. The control-logic block also determines PCSel for whether the branch is taken, and receives inst[31:0].](https://notes.cs61c.org/content/datapath/images/branch-branch-comparator.png)
+![Datapath diagram with a branch comparator taking values from two registers, using the BrUn flag as a select input, and outputting BrEq and BrLT signals to the control-logic block. The control-logic block also determines PCSel for whether the branch is taken, and receives inst[31:0].](/learn/cs61c/assets/datapath-branch-branch-comparator.webp)
 
 The control logic sets two control signals:
 
@@ -389,7 +389,7 @@ Note that the two output signals `BrLT` and `BrEq` are sufficient for determinin
 * `blt` (and `bltu`): If `BrLT=1`, then `PCSel=taken`.
 * `bge` (and `bgeu`): If `BrLT=0`, then `PCSel=taken`. For integers $A$ and $B$, checking $A \geq B$ is equivalent to checking $A \nless B$.
 
-[^control-logic]: See a [later section](#sec-datapath-control) for more details.
+[^control-logic]: See a [later section](/courses/cs61c/learn/lec22#learning-outcomes) for more details.
 
 ## Supporting Jumps
 
@@ -414,10 +414,10 @@ Note that the two output signals `BrLT` and `BrEq` are sufficient for determinin
 > **Note:** Review jump instructions
 >
 > RISC-V has two unconditional jump instructions. 
-> For a general overview of unconditional jumps, review [this section](#sec-jumps).
+> For a general overview of unconditional jumps, review [this section](/courses/cs61c/learn/lec12#jump-instructions).
 >
-> * `jal` (Jump and link): The sole J-Type instruction; review [J-Type details](#sec-j-type).
-> * `jalr` (Jump and link register): An I-Type instruction; review [`jalr` instruction format details](#sec-jalr-itype).
+> * `jal` (Jump and link): The sole J-Type instruction; review [J-Type details](/courses/cs61c/learn/lec14#learning-outcomes-2).
+> * `jalr` (Jump and link register): An I-Type instruction; review [`jalr` instruction format details](/courses/cs61c/learn/lec13#jalr-i-type).
 >
 
 ### Datapath updates for `jal`
@@ -429,11 +429,11 @@ To support `jal`:
 
 We can reuse many components of our R-, I-, S-, and B-Type datapath. We will need to **update** two blocks, shown in fig-jal-new-blocks.
 
-![Depiction of jump datapath updates: immediate generator extended for J-type and writeback mux widened to include the PC plus four link value.](https://notes.cs61c.org/content/datapath/images/jal-new-blocks.png)
+![Depiction of jump datapath updates: immediate generator extended for J-type and writeback mux widened to include the PC plus four link value.](/learn/cs61c/assets/datapath-jal-new-blocks.webp)
 
 *Update the Immediate Generator block and the `WBSel` mux.*
 
-**Immediate Generator**: Upgrade the [Immediate Generator](#sec-datapath-immgen) to support immediates in J-Type instructions.
+**Immediate Generator**: Upgrade the [Immediate Generator](/courses/cs61c/learn/lec20#immediate-generator-block) to support immediates in J-Type instructions.
 
 **Mux**: The `WBSel` mux must now select between **three values** for `wdata` (the data to write to `R[rd]`):
 
@@ -482,7 +482,7 @@ The `jal` datapath. Use the menu bar to trace through the animation or download 
 > * Set `WBSel` to `2` (to select `pc + 4` in anim-datapath-jal).
 > * Set `PCSel` to `taken`.
 >
-> [^dont-care]: Review [Control Signals for Stores](#sec-control-store) for an explanation of "don't care."
+> [^dont-care]: Review [Control Signals for Stores](#tracing-the-store-datapath) for an explanation of "don't care."
 >
 
 ### Datapath updates for `jalr`
@@ -549,7 +549,7 @@ The `jalr` datapath. Use the menu bar to trace through the animation or download
 
 >
 
-At this point, we have a datapath that can support R-, I-, S-, B-, and J-Type instructions. There is just one instruction format left: the **U-Type** (**upper immediate**) instruction. Review [U-Type instructions](#sec-u-type) before continuing.
+At this point, we have a datapath that can support R-, I-, S-, B-, and J-Type instructions. There is just one instruction format left: the **U-Type** (**upper immediate**) instruction. Review [U-Type instructions](/courses/cs61c/learn/lec14#learning-outcomes-4) before continuing.
 
 ### Updates needed for U-Type
 
@@ -560,8 +560,8 @@ To support U-Type:
 
 There are **two** updates we need to make:
 
-* The [**immediate generator**](#sec-datapath-immgen) must now support immediates in U-Type instructions.
-* The [ALU](#sec-datapath-alu) must support passing the immediate through (i.e., select only ALU input `B` and ignore input `A`). This operation is needed for the `lui` instruction.
+* The [**immediate generator**](/courses/cs61c/learn/lec20#immediate-generator-block) must now support immediates in U-Type instructions.
+* The [ALU](/courses/cs61c/learn/lec20#arithmetic-logic-unit-alu) must support passing the immediate through (i.e., select only ALU input `B` and ignore input `A`). This operation is needed for the `lui` instruction.
 
 ### Tracing the `lui` Datapath
 
@@ -604,7 +604,7 @@ The `lui` datapath. Use the menu bar to trace through the animation or download 
 > * Set `WBSel` to `1` (to select `alu` output in anim-datapath-lui).
 > * Set `PCSel` to `not taken`.
 >
-> [^dont-care]: Review [Control Signals for Stores](#sec-control-store) for an explanation of "don't care."
+> [^dont-care]: Review [Control Signals for Stores](#tracing-the-store-datapath) for an explanation of "don't care."
 >
 
 ### Tracing the `auipc` Datapath

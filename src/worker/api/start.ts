@@ -1,10 +1,11 @@
 import { nextItem, progress } from "../../shared/courses";
+import { START_PREFACES } from "../../shared/start";
 import { getCourse } from "../catalog";
 import { HttpError, type Router, json } from "../http";
 import { memberId, requireAdmin } from "./common";
 
 /**
- * 新生任务（网页 /start、首页卡片）。三项：
+ * 新生任务（网页 /start、首页入口）。前两项计入进度，第三项即将推出、不计入：
  *  1. 阅读前言：CSDIY 前言 +《我的一些小想法》，在讲义页标记完成
  *  2. CS50x：成员学完后自己点「我已完成」
  *  3. Across the Deep Sea：协会自己编写的课程，筹备中，没有“完成”状态
@@ -14,10 +15,7 @@ import { memberId, requireAdmin } from "./common";
  * 管理员以前确认过的证书照样算完成。证书相关的旧接口保留路径，只回一句提示（旧版 App 还会调用）。
  */
 export const DEEP_SEA = "across-the-deep-sea";
-export const PREFACES = [
-  { course: "csdiy", item: "preface" },
-  { course: DEEP_SEA, item: "preface" },
-] as const;
+export const PREFACES = START_PREFACES;
 const CS50X = "cs50x";
 
 /** 旧版 App 提交证书、管理员确认证书时的回复 */

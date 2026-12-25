@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc065b",
-  "title": "Trained?",
+  "title": "训练好了吗？",
+  "titleEn": "Trained?",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "graphs",
     "implementation"
   ],
-  "statementEn": "Takahashi wants to gain muscle, and decides to work out at AtCoder Gym.\n\nThe exercise machine at the gym has N buttons, and exactly one of the buttons is lighten up. These buttons are numbered 1 through N. When Button i is lighten up and you press it, the light is turned off, and then Button a_i will be lighten up. It is possible that $i=a_i$. When Button i is not lighten up, nothing will happen by pressing it.\n\nInitially, Button 1 is lighten up. Takahashi wants to quit pressing buttons when Button 2 is lighten up.\n\nDetermine whether this is possible. If the answer is positive, find the minimum number of times he needs to press buttons.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\na_1\na_2\n:\na_N\n\n### Output\n\n$Print -1$ if it is impossible to lighten up Button 2. Otherwise, print the minimum number of times we need to press buttons in order to lighten up Button 2.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n3\n1\n2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4\n3\n4\n1\n2\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n5\n3\n3\n4\n2\n4\n\nOutput:\n3\n```\n\n### Note\n\n## Constraints\n\n* 2 ≤ N ≤ 10^5\n* 1 ≤ a_i ≤ N\n",
+  "statementEn": "Takahashi wants to gain muscle, and decides to work out at AtCoder Gym.\n\nThe exercise machine at the gym has N buttons, and exactly one of the buttons is lighten up. These buttons are numbered 1 through N. When Button i is lighten up and you press it, the light is turned off, and then Button a_i will be lighten up. It is possible that $i=a_i$. When Button i is not lighten up, nothing will happen by pressing it.\n\nInitially, Button 1 is lighten up. Takahashi wants to quit pressing buttons when Button 2 is lighten up.\n\nDetermine whether this is possible. If the answer is positive, find the minimum number of times he needs to press buttons.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\na_1\na_2\n:\na_N\n\n### Output\n\nPrint -1 if it is impossible to lighten up Button 2. Otherwise, print the minimum number of times we need to press buttons in order to lighten up Button 2.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n3\n1\n2\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4\n3\n4\n1\n2\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n5\n3\n3\n4\n2\n4\n\nOutput:\n3\n```\n\n### Note\n\n## Constraints\n\n* 2 ≤ N ≤ 10^5\n* 1 ≤ a_i ≤ N\n",
   "rating": 900
 }

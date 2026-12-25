@@ -8,11 +8,11 @@
 
 In this lecture, we will learn how to run a program. We will give more details to our **colloquial** definition of compiling C code to a binary executable:
 
-![Two-panel figure comparing informal versus concrete views of translation. Left panel: schematic flow from source file foo.c through a colloquially labeled compile step to executable a.out, then loading into memory. Right panel: vertical list naming C source, assembly, and machine code as successive textual representations of one program. A large question mark between panels emphasizes that the left story is conceptual while the right enumerates actual artifacts students must relate to that story.](https://notes.cs61c.org/content/call/images/compile-high-level.png)
+![Two-panel figure comparing informal versus concrete views of translation. Left panel: schematic flow from source file foo.c through a colloquially labeled compile step to executable a.out, then loading into memory. Right panel: vertical list naming C source, assembly, and machine code as successive textual representations of one program. A large question mark between panels emphasizes that the left story is conceptual while the right enumerates actual artifacts students must relate to that story.](/learn/cs61c/assets/call-compile-high-level.webp)
 
 *Colloquially, "compiling C code" has translated a program `foo.c` to some executable `a.out`. But how and where does assembly get involved?*
 
-Let's come back to [The Great Idea of Abstraction](#fig-great-idea-1). Today, we will discuss everything **above** the orange ISA line–how to go from a high-level language like C to a lower-level assembly language, and then finally to the lowest-level machine code.
+Let's come back to [The Great Idea of Abstraction](/courses/cs61c/learn/lec03#learning-outcomes). Today, we will discuss everything **above** the orange ISA line–how to go from a high-level language like C to a lower-level assembly language, and then finally to the lowest-level machine code.
 
 ### Translate and Run a Program
 
@@ -20,7 +20,7 @@ We will spend today discussing fig-call-flow.
 
 The process of **translating** a C program `foo.c` from the high-level C code to a machine executable `a.out` is actually three steps (Compile, Assemble, Link), plus an additional step for running the program (Load). Notably, the first three steps spell CAL–Go Bears!!!
 
-![Vertical flowchart of the translation and load pipeline: C source foo.c is compiled to assembly foo.s, assembled to object file foo.o, linked with lib.o to produce executable a.out, then loaded into memory. Each stage appears as a color-coded box with arrows showing inputs and outputs between files and the Compiler, Assembler, Linker, and Loader.](https://notes.cs61c.org/content/call/images/call-flow.png)
+![Vertical flowchart of the translation and load pipeline: C source foo.c is compiled to assembly foo.s, assembled to object file foo.o, linked with lib.o to produce executable a.out, then loaded into memory. Each stage appears as a color-coded box with arrows showing inputs and outputs between files and the Compiler, Assembler, Linker, and Loader.](/learn/cs61c/assets/call-call-flow.webp)
 
 *Flow chart for steps for compiling and running a C program.*
 
@@ -28,10 +28,10 @@ The high-level details are shown in tab-call-flow:
 
 | Step | Input | Output | Notes |
 | :-- | :-- | :-- | :-- |
-| [**Compiler**](#sec-compiler) | High-level Language Code (e.g., `foo.c`) | Assembly Language Code (e.g., `foo.s`) | Output may contain pseudoinstructions (`mv`, `li`, `j`, etc.) |
-| [**Assembler**](#sec-assembler) | Assembly Language Code (e.g., `foo.s`) | Machine Language Module object file (e.g., `foo.o`) | Replace pseudoinstructions with true assembly instructions; produce an object file (module). |
-| [**Linker**](#sec-linker) | Object files (e.g., `foo.o`, `lib.o`) | Executable machine code (e.g., `a.out`) | The Linker enables separate compilation of files. Changes to one file does not require recompilation of the entire program.|
-| [**Loader**](#sec-loader) | Executable Code (e.g., `a.out`) | (program is run) | When an executable is run, the loader first loads the executable file from disk into memory and then runs the executable. |
+| [**Compiler**](#compiler) | High-level Language Code (e.g., `foo.c`) | Assembly Language Code (e.g., `foo.s`) | Output may contain pseudoinstructions (`mv`, `li`, `j`, etc.) |
+| [**Assembler**](#assembler) | Assembly Language Code (e.g., `foo.s`) | Machine Language Module object file (e.g., `foo.o`) | Replace pseudoinstructions with true assembly instructions; produce an object file (module). |
+| [**Linker**](#linker) | Object files (e.g., `foo.o`, `lib.o`) | Executable machine code (e.g., `a.out`) | The Linker enables separate compilation of files. Changes to one file does not require recompilation of the entire program.|
+| [**Loader**](#loader) | Executable Code (e.g., `a.out`) | (program is run) | When an executable is run, the loader first loads the executable file from disk into memory and then runs the executable. |
 
 #### Compiler
 
@@ -43,11 +43,11 @@ The high-level details are shown in tab-call-flow:
 
 The compiler translates C code to assembly code. Generally, we use a program like `gcc` to **compile** programs for us. In this class, we've practiced **hand-authoring** RISC-V with the Venus simulator.
 
-Importantly, the compiler assembly output can include **pseudo-instructions**. As mentioned in an [earlier section](#sec-pseudoinstructions), pseudoinstructions (e.g., `mv t1 t2`) make it much easier to write and think about assembly-level programs. Downstream, the [assembler](#sec-assembler) then translates these pseudoinstructions into real instructions (e.g., `addi t1 t2 0`) in the ISA.
+Importantly, the compiler assembly output can include **pseudo-instructions**. As mentioned in an [earlier section](/courses/cs61c/learn/lec09#pseudoinstructions), pseudoinstructions (e.g., `mv t1 t2`) make it much easier to write and think about assembly-level programs. Downstream, the [assembler](#assembler) then translates these pseudoinstructions into real instructions (e.g., `addi t1 t2 0`) in the ISA.
 
 > **Tip:** Assembly Directives
 >
-> Directives give directions to the assembler and are generated by the compiler. Directives do not produce **machine instructions**! Rather, they inform for downstream how to build parts of the output object file. See our [example](#code-hello-s).
+> Directives give directions to the assembler and are generated by the compiler. Directives do not produce **machine instructions**! Rather, they inform for downstream how to build parts of the output object file. See our [example](#compiler-helloc-hellos).
 >
 
 #### Assembler
@@ -64,11 +64,11 @@ The assembler translates assembly code to machine modules. It translates **pseud
 
 > **Tip:** Read more about how the assembler builds an object file
 >
-> Remember assembly instruction [labels](#sec-labels)? The assembler can resolve some labels (i.e., translate into machine code) if they involve **PC-relative addressing** within the same module.
+> Remember assembly instruction [labels](/courses/cs61c/learn/lec11#branches-and-jumps)? The assembler can resolve some labels (i.e., translate into machine code) if they involve **PC-relative addressing** within the same module.
 >
 > However, the assembler doesn’t know where headers are located (e.g., C standard libraries); it delegates this resolution to the Linker, downstream. The output of an assembler is therefore typically not a full executable; instead, the **object file** is a **machine language module** that contains both this module’s instructions and information for downstream steps (e.g., linking) and debugging.
 >
-> We provide more details for creating the object file in a [later section](#sec-assembler-details).
+> We provide more details for creating the object file in a [later section](#learning-outcomes-1).
 
 #### Linker
 
@@ -85,13 +85,13 @@ The linker patches together multiple object modules to produce an executable. It
 1. Put together data segments from each `.o` file, then concatenate this onto the end of Step 1’s segment.
 1. Resolve references, i.e., addresses that the assembler wasn't able to resolve.
 
-![Linker combination diagram: object modules file1.o and file2.o are drawn as rectangles each subdivided into text, data, and auxiliary information segments; arrows from both modules enter a central Linker block. A single outgoing path shows one merged executable a.out whose text and data segments contain relocated addresses from both inputs, with relocation and symbol tables folded together so the loader receives one coherent image rather than two independent objects.](https://notes.cs61c.org/content/call/images/linker-flow.png)
+![Linker combination diagram: object modules file1.o and file2.o are drawn as rectangles each subdivided into text, data, and auxiliary information segments; arrows from both modules enter a central Linker block. A single outgoing path shows one merged executable a.out whose text and data segments contain relocated addresses from both inputs, with relocation and symbol tables folded together so the loader receives one coherent image rather than two independent objects.](/learn/cs61c/assets/call-linker-flow.webp)
 
 The linker enables **separate compilation** of different parts of the program. Importantly, it supports not _recompiling_ larger libraries. For example, C standard libraries (e.g., `stdio`) are part of the Linux source, which is over 20 million lines of code. Because of the linker, recompiling a simple `foo.c` does not require recompiling `stdio` :-)
 
 > **Tip:** Read more about how the linker resolves references
 >
-> The linker updates **absolute addresses** because it knows the full size of the executable's text and data segments. Read more in a [later section](#sec-linker-details). This section also talks about statically linked and dynamically linked libraries.
+> The linker updates **absolute addresses** because it knows the full size of the executable's text and data segments. Read more in a [later section](#learning-outcomes-2). This section also talks about statically linked and dynamically linked libraries.
 >
 
 > **Tip:** What's in an executable?
@@ -111,7 +111,7 @@ The loader does several things to run a program. To learn more, we strongly reco
 
 **1. Load program into a newly created address space** in memory.[^vm]
 
-[^vm]: We discuss virtual memory in a [later chapter](#sec-virtual-memory).
+[^vm]: We discuss virtual memory in a [later chapter](/courses/cs61c/learn/lec36#learning-outcomes).
 
 * Read `a.out` file header for sizes of text, data segments.
 * Create new address space for program large enough to hold **text and data segments**, along with a stack segment.
@@ -141,7 +141,7 @@ Copy program arguments from stack to registers, set program counter `pc`.
 > 1:26 onwards
 >
 
-From [our overview](#sec-assembler):
+From [our overview](#assembler):
 
 > The assembler translates assembly code to machine modules. It translates **pseudoinstructions** to real instructions and produces an **object file**. The assembler uses assembly **directives** to produce the object file, which contains portions of an executable's **text segment**, **data segment**, and more.
 
@@ -156,13 +156,13 @@ The final `.o` object file is a machine module, which is in **binary**:
 5. **Relocation Table:** Lines of code to fix later (by Linker)
 6. Debugging Information.
 
-The Text Segment and Data Segment (recall [program memory layout](#fig-c-mem-layout)) translates into machine code where possible. The last three items (Symbol Table, Relocation Table, Debugging Information) are used for the downstream Linker to resolve everything and create a single executable.
+The Text Segment and Data Segment (recall [program memory layout](/courses/cs61c/learn/lec03#introduction)) translates into machine code where possible. The last three items (Symbol Table, Relocation Table, Debugging Information) are used for the downstream Linker to resolve everything and create a single executable.
 
-We highly recommend reading this section and then seeing the [example](#sec-call-example) at the end of this chapter.
+We highly recommend reading this section and then seeing the [example](#learning-outcomes-3) at the end of this chapter.
 
 ### Text Segment
 
-An [example text segment](#code-hello-o) is discussed in the [example](#sec-call-example) at the end of this chapter.
+An [example text segment](#text-segment-1) is discussed in the [example](#learning-outcomes-3) at the end of this chapter.
 
 **Arithmetic, Logical Instructions**: For simple cases like `add` or `sub`, the 32-bit instruction contains all the information needed to build the machine code. This encompasses R-Format and some I-Format instructions.
 
@@ -190,10 +190,10 @@ The **symbol table** is a list of labels (procedures) and data (like global arra
 
 * **Instruction labels**: Used to compute machine code for PC-relative addressing in branches, function calling, etc.
   * If you want to call a function like `printf` from a library, the linker will eventually need this symbol (additionally, see the relocation table below).
-  * Can use .globl [directive](#sec-directives) to allow labels to be referenced by other files.
+  * Can use .globl [directive](#compiler) to allow labels to be referenced by other files.
 * **Data segment**: anything in section marked by the `.data` directive. Recall that the data segment has global variables that may be accessed/used by other files.
 
-An [example symbol table](#tab-hello-symbol-table) is discussed in the [example](#sec-call-example) at the end of this chapter.
+An [example symbol table](#symbol-table-1) is discussed in the [example](#learning-outcomes-3) at the end of this chapter.
 
 ### Relocation Table
 
@@ -202,7 +202,7 @@ The **relocation table** is a "to-do list" of things to fix later (by the downst
 * **Absolute addresses for any external label** used by a jump, e.g., in lib files, `jal ext_label`
 * **Absolute addresses for any data located in data segment**. e.g., static variables from the `la` load address instruction. The assembler doesn't know where the static section or the "final resting place" is; it delegates this "final resting place" resolution to the **linker**.
 
-An [example relocation table](#tab-hello-relocation-table) is discussed in the [example](#sec-call-example) at the end of this chapter.
+An [example relocation table](#relocation-table-1) is discussed in the [example](#learning-outcomes-3) at the end of this chapter.
 
 ## 6.3 Linker: Resolve References
 
@@ -219,13 +219,13 @@ An [example relocation table](#tab-hello-relocation-table) is discussed in the [
 >
 > 1:38 onwards
 
-At this point, the compiler has finished and given you a `.s` file, and the assembler has finished to produce a `.o` file (object file). You might have a lot of `.o `files, plus library files like `.a` files—which are just big packages of `.o` files wrapped together (see [earlier figure](#fig-call-flow)). The linker’s job[^link-editor] is to gather all of these together at the table and produce an `a.out` executable file.
+At this point, the compiler has finished and given you a `.s` file, and the assembler has finished to produce a `.o` file (object file). You might have a lot of `.o `files, plus library files like `.a` files—which are just big packages of `.o` files wrapped together (see [earlier figure](#translate-and-run-a-program)). The linker’s job[^link-editor] is to gather all of these together at the table and produce an `a.out` executable file.
 
 [^link-editor]: The linker is also historically called the "link editor" because it "edits" or fixes all the links on the relocation table.
 
 Again, we like that the linker enables separate compilation of different parts of our program. We discuss some tradeoffs later in this section.
 
-From [our overview](#sec-linker):
+From [our overview](#linker):
 
 > The linker patches together multiple object modules to produce an executable. It resolves all the assembler's "TODO items," including **relocating** everything for the final executable:
 > 
@@ -233,7 +233,7 @@ From [our overview](#sec-linker):
 > 1. Put together data segments from each `.o` file, then  concatenate this onto the end of Step 1’s segment.
 > 1. Resolve references, i.e., addresses that the assembler wasn't able to resolve.
 
-![Two object modules, file1.o and file2.o, are each drawn as rectangles with text, data, and info segments; arrows feed both into a central Linker box. The diagram shows the single output executable a.out as relocated text and data segments from both modules plus aggregated relocation information, illustrating how the linker combines object files into one executable.](https://notes.cs61c.org/content/call/images/linker-flow.png)
+![Two object modules, file1.o and file2.o, are each drawn as rectangles with text, data, and info segments; arrows feed both into a central Linker box. The diagram shows the single output executable a.out as relocated text and data segments from both modules plus aggregated relocation information, illustrating how the linker combines object files into one executable.](/learn/cs61c/assets/call-linker-flow.webp)
 
 *Flow chart for linker components.*
 
@@ -264,12 +264,12 @@ From [our overview](#sec-linker):
 > * Loads/stores that access `.data` variables[^gp]
 >
 > [^gp]: Global pointer (`gp`) is a pointer to the data (static) segment. Out of scope for this course
-> [^la]: See [example](#sec-call-example) for more details about load address pseudoinstruction `la`.
+> [^la]: See [example](#learning-outcomes-3) for more details about load address pseudoinstruction `la`.
 >
 > (again, B-Type don’t need editing, because such conditional jumps are within each module)
 >
 
-![Instruction-format diagram comparing J/U-type, I-type, and S-type bit fields, with highlighted placeholder regions in J/U and S formats where relocation updates are written. The figure emphasizes which encoded fields the linker edits when resolving external references and data addresses.](https://notes.cs61c.org/content/call/images/linker-instructions.png)
+![Instruction-format diagram comparing J/U-type, I-type, and S-type bit fields, with highlighted placeholder regions in J/U and S formats where relocation updates are written. The figure emphasizes which encoded fields the linker edits when resolving external references and data addresses.](/learn/cs61c/assets/call-linker-instructions.webp)
 
 *The linker "resolves references" by replacing the appropriate placeholders in machine code instructions.*
 
@@ -302,7 +302,7 @@ Tradeoffs:
 
 Overall dynamic linking adds complexity to compiler, linker and OS. However, its benefits outweigh its complexities.
 
-![xkcd comic showing two office workers near a doorway: one exclaims they are compiling as an excuse to avoid work, prompting another voice to respond to carry on. The joke highlights long compile times as a familiar delay in programming.](https://notes.cs61c.org/content/call/images/compile-xkcd.jpg)
+![xkcd comic showing two office workers near a doorway: one exclaims they are compiling as an excuse to avoid work, prompting another voice to respond to carry on. The joke highlights long compile times as a familiar delay in programming.](/learn/cs61c/assets/call-compile-xkcd.webp)
 
 *Compilation is a slow process. [xkcd](https://xkcd.com/303/), [explainxkcd](https://www.explainxkcd.com/wiki/index.php/303:_Compiling)*
 
@@ -386,7 +386,7 @@ Note the many **pseudoinstructions**: `la`, `call`, `li`, `ret`, etc.
 >   * Line 17, `.string`: null-terminated string
 >   * Line 19, `.string`: null-terminated string
 >
-> More [directives](#sec-directives):
+> More [directives](#compiler):
 >
 > | Directive | Description |
 > | :--- | :--- |
@@ -415,7 +415,7 @@ The assembler output is an object file in binary:
 
 #### Text segment
 
-This is not very readable, so we describe some components in more detail. Below is the text segment translating the `main` portion of `hello.o`. Refer to [`hello.s`](#code-hello-s) as needed.
+This is not very readable, so we describe some components in more detail. Below is the text segment translating the `main` portion of `hello.o`. Refer to [`hello.s`](#compiler-helloc-hellos) as needed.
 
 ```bash
 00000000 <main>:
@@ -491,7 +491,7 @@ A portion of the `a.out` executable is shown:
 * Update in symbol table
 * For each entry in the relocation table:
   * Replace placeholders with the actual address
-  * Update machine code. Note that the `lui` upper immediate is incremented by 1; refer to an [earlier section](#sec-li-lui) about U-Type instruction formats and the `li` pseudoinstruction.
+  * Update machine code. Note that the `lui` upper immediate is incremented by 1; refer to an [earlier section](/courses/cs61c/learn/lec14#load-immediate-pseudoinstruction) about U-Type instruction formats and the `li` pseudoinstruction.
 
 ## 6.5 Interpretation vs Translation
 
@@ -516,20 +516,20 @@ In general, we **interpret** a high-level language when efficiency is not critic
 
 Consider fig-language-continuum. On the left are higher-level languages; on the right are lower-level languages.
 
-![Horizontal continuum placing languages from left to right as Python, Java, C++, C, Java bytecode, Assembly, and Machine code. The left side of the continuum is labeled easy to program but inefficient to interpret, and the right side of the continuum is labeled difficult to program but efficient to interpret.](https://notes.cs61c.org/content/call/images/language-continuum.png)
+![Horizontal continuum placing languages from left to right as Python, Java, C++, C, Java bytecode, Assembly, and Machine code. The left side of the continuum is labeled easy to program but inefficient to interpret, and the right side of the continuum is labeled difficult to program but efficient to interpret.](/learn/cs61c/assets/call-language-continuum.webp)
 
 *Language execution continuum.*
 
 * **Python**: On the far left, Python is incredibly easy to write in but is fully interpreted and therefore the slowest.
 * **Java**: This is a bit harder to write than Python. Java isn't a fully interpreted language; you compile it down to bytecode and then interpret that bytecode, allowing it to run on many machines.
 * **C**: Somewhere in the middle. C is considered a high-level language but is not as easy to work with as others (as we have seen); nevertheless, when compiled down it is much faster.
-* **Assembly and Machine Code**: On the far right, is machine code–what people had to work in back in the early days of the computer (see the [EDSAC](#sec-stored-program)). [As we have seen](#sec-machine-instructions), machine code is hard to write by hand but very easy to interpret–because there is pretty much no interpretation! Machine code can be executed directly on the hardware.
+* **Assembly and Machine Code**: On the far right, is machine code–what people had to work in back in the early days of the computer (see the [EDSAC](/courses/cs61c/learn/lec03#the-stored-program-computer)). [As we have seen](/courses/cs61c/learn/lec13#learning-outcomes), machine code is hard to write by hand but very easy to interpret–because there is pretty much no interpretation! Machine code can be executed directly on the hardware.
 
 #### Interpretation
 
 You may be familiar with Python, which is a high-level interpreted language. The Python interpreter is just a program that reads a Python program `foo.py` and performs the functions of that Python program, generating output as needed.
 
-![Simple pipeline diagram where Python program foo.py flows into a box labeled Python Interpreter, and an arrow from that box points to Memory. The figure shows that the interpreter directly executes the source program rather than producing a separate machine-code executable.](https://notes.cs61c.org/content/call/images/python-interpreter.png)
+![Simple pipeline diagram where Python program foo.py flows into a box labeled Python Interpreter, and an arrow from that box points to Memory. The figure shows that the interpreter directly executes the source program rather than producing a separate machine-code executable.](/learn/cs61c/assets/call-python-interpreter.webp)
 
 *Python interpreter.*
 
@@ -555,19 +555,19 @@ From the point of view of the program, it doesn't know—and doesn't care—whet
 
 ### And in Conclusion$\dots$
 
-We spent one chapter covering [one figure](#fig-call-flow):
+We spent one chapter covering [one figure](#translate-and-run-a-program):
 
-![Vertical flowchart of the translation and load pipeline: C source foo.c is compiled to assembly foo.s, assembled to object file foo.o, linked with lib.o to produce executable a.out, then loaded into memory. Each stage appears as a color-coded box with arrows showing inputs and outputs between files and the Compiler, Assembler, Linker, and Loader.](https://notes.cs61c.org/content/call/images/call-flow.png)
+![Vertical flowchart of the translation and load pipeline: C source foo.c is compiled to assembly foo.s, assembled to object file foo.o, linked with lib.o to produce executable a.out, then loaded into memory. Each stage appears as a color-coded box with arrows showing inputs and outputs between files and the Compiler, Assembler, Linker, and Loader.](/learn/cs61c/assets/call-call-flow.webp)
 
 *Flow chart for steps for compiling and running a C program.*
 
-* The [Compiler](#sec-compiler) converts a single high-level language file into a single assembly language file.
-* The [Assembler](#sec-assembler) removes pseudoinstructions, converts what it can to machine language, creates checklist for the linker (relocation table).
-  * These details are stored in an [object file](#sec-assembler-details).
+* The [Compiler](#compiler) converts a single high-level language file into a single assembly language file.
+* The [Assembler](#assembler) removes pseudoinstructions, converts what it can to machine language, creates checklist for the linker (relocation table).
+  * These details are stored in an [object file](#learning-outcomes-1).
   * The assembler does 2 passes to resolve addresses in the text segment, handling internal references to position-independent code.
-* The [Linker](#sec-linker) combines several `.o` files and resolves absolute addresses.
-  * The linker enables separate compilation, libraries that need not be compiled, and resolves remaining addresses ([more details](#sec-linker-details))
-* The [Loader](#sec-loader) loads executable into memory and begins execution.
+* The [Linker](#linker) combines several `.o` files and resolves absolute addresses.
+  * The linker enables separate compilation, libraries that need not be compiled, and resolves remaining addresses ([more details](#learning-outcomes-2))
+* The [Loader](#loader) loads executable into memory and begins execution.
 
 ### Textbook Readings
 

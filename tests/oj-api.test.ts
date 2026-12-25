@@ -83,6 +83,11 @@ describe("OJ 判题接口", () => {
     expect(list.data.submissions).toHaveLength(2);
     expect(list.data.submissions[0]).toMatchObject({ verdict: "AC", passed: 3, total: 3, language: "python" });
 
+    // 按作业查：换设备时恢复代码用
+    expect((await call("admin", "GET", "/api/oj/submissions?prefix=cs61a/lab01/")).data.submissions).toHaveLength(2);
+    expect((await call("admin", "GET", "/api/oj/submissions?prefix=cs61a/lab02/")).data.submissions).toHaveLength(0);
+    expect((await call("admin", "GET", "/api/oj/submissions?prefix=%25")).status).toBe(400);
+
     const one = await call("admin", "GET", `/api/oj/submissions/${first.data.id}`);
     expect(one.data.submission.files).toEqual(req.files);
 

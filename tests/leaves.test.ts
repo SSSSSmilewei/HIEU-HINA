@@ -120,6 +120,26 @@ describe("请假接口", () => {
     expect(report.data.people.find((p: { studentNo: string }) => p.studentNo === "250101001").leave).toBe(3);
   });
 
+  test("今晚已经签到的不能再请今天的假；先请假后签到的，审批页能看到", async () => {
+    const { env, call } = await setup();
+    const today = cnDate(Date.now());
+    const sign = async (no: string) =>
+      env.DB.prepare("INSERT INTO attendance (id, user_id, kind, day, in_at, status) SELECT 'a-' || id, id, 'evening', ?, 0, 'closed' FROM users WHERE student_no = ?").bind(today, no).run();
+    await sign("250101001");
+    expect((await call("lin", "GET", "/api/leaves")).data.signedToday).toBe(true);
+    const bad = await call("lin", "POST", "/api/leaves", { from: today, to: addDays(today, 1), reason: "身体不适" });
+    expect(bad.status).toBe(409);
+    expect(bad.data.error).toContain("已经签到");
+    expect((await call("lin", "POST", "/api/leaves", { from: addDays(today, 1), to: addDays(today, 1), reason: "身体不适" })).status).toBe(200);
+
+    expect((await call("chen", "GET", "/api/leaves")).data.signedToday).toBe(false);
+    expect((await call("chen", "POST", "/api/leaves", { from: today, to: today, reason: "身体不适" })).status).toBe(200);
+    await sign("250101002");
+    const rows = (await call("boss", "GET", "/api/admin/leaves")).data.leaves as { name: string; attended: string[] }[];
+    expect(rows.find((l) => l.name === "陈同学")!.attended).toEqual([today]);
+    expect(rows.find((l) => l.name === "林同学")!.attended).toEqual([]);
+  });
+
   test("驳回后同学看到说明；待审批的能撤回", async () => {
     const { call } = await setup();
     const today = cnDate(Date.now());

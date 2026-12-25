@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc049c",
-  "title": "Daydream",
+  "title": "白日梦",
+  "titleEn": "Daydream",
   "kind": "io",
   "languages": [
     "c",

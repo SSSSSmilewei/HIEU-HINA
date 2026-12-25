@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-519c",
-  "title": "A and B and Team Training",
+  "title": "A、B 与团队训练",
+  "titleEn": "A and B and Team Training",
   "kind": "io",
   "languages": [
     "c",

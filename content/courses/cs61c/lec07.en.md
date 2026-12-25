@@ -3,7 +3,7 @@
 ## Introduction
 
 > **Note:** ⚠️⚠️⚠️ Looking for IEC Prefixes?
-> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#sec-iec-prefixes).
+> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#learning-outcomes-3).
 
 ### Learning Outcomes
 
@@ -12,7 +12,7 @@
 
 In this chapter, we practice our C memory skills with two more concepts involving pointers.
 
-As mentioned in a [previous chapter](#sec-pointers), normally pointers can only point to one type. Declaring `int *p;` tells us that `p` should point to an `int` value, and it also determines `p`'s operation with operators like pointer arithmetic (what byte stride to adjust by) and dereferencing (how many bytes to read).
+As mentioned in a [previous chapter](/courses/cs61c/learn/lec04#learning-outcomes-1), normally pointers can only point to one type. Declaring `int *p;` tells us that `p` should point to an `int` value, and it also determines `p`'s operation with operators like pointer arithmetic (what byte stride to adjust by) and dereferencing (how many bytes to read).
 
 In this section, we discuss the `void *` pointer, a **generic pointers** that can point to anything. Generics support general-purpose code by reducing **code duplication**. Generics are used throughout C to sort an array of any type, search an array of any type, free memory containing data of any type, and more.
 
@@ -23,7 +23,7 @@ We have two goals for generics:
 1. Generics should generally regardless of argument type.
 1. Generics should work by accessing blocks of memory, regardless of the data type stored in those blocks.
 
-The first of these is self-evident; the second will become clear [later](#sec-generic-swap).
+The first of these is self-evident; the second will become clear [later](#learning-outcomes-1).
 
 ### Generic functions in standard C libraries
 
@@ -33,7 +33,7 @@ While we said that we would use generics sparingly to avoid program bugs, you ha
 * `void free(void *ptr)`
 * `void *realloc(void *ptr, size_t size)`
 
-These functions are **generic functions** (or **generics**[^java] for short) because they do not assume anything about the type of the memory being allocated or freed. As described in a [previous section](#sec-heap), we cast the return values of `malloc` and `realloc` calls to the appropriate pointer types and use them in local, typed pointer variables.
+These functions are **generic functions** (or **generics**[^java] for short) because they do not assume anything about the type of the memory being allocated or freed. As described in a [previous section](/courses/cs61c/learn/lec05#learning-outcomes-2), we cast the return values of `malloc` and `realloc` calls to the appropriate pointer types and use them in local, typed pointer variables.
 
 [^java]: Java also supports generics to (among other things) support the creation of data structures that can hold any reference type, e.g.,  `DataStructure<T>`
 
@@ -70,9 +70,9 @@ Click below to show the explanation of the animation.
 > The function `swap_int` leverages pointer dereferencing and its own `temp` local variable to update the correct values in memory.
 >
 > * Function call: The _addresses_ of the local variables `x` and `y` are passed to the `swap_int` function call as `ptr1` and `ptr2`, respectively. `ptr1` stores address `0x100`, and `ptr2` stores address `0x104`.
-> * [Line 2](#code-swap-int): The local variable `temp` makes a copy of the value at `ptr1`, which is `2` (currently stored at address `0x100`).
-> * [Line 3](#code-swap-int): Set the value at `ptr1` to a copy of the value at `ptr2`. The right-hand side, `*ptr2`, dereferences `ptr2` and evaluates to `5` (because those are the `int` bytes at the address `0x104`). The left-hand side, `*ptr1`, denotes the target location—the integer bytes at address `0x100`.
-> * [Line 4](#code-swap-int): Set the value at `ptr2` to a copy of `temp`. The right-hand side evaluates to an `int`—the value `2`. The left-hand side, `*ptr2`, denotes the target location to store these bytes—at address `0x104`.
+> * [Line 2](#swap_int): The local variable `temp` makes a copy of the value at `ptr1`, which is `2` (currently stored at address `0x100`).
+> * [Line 3](#swap_int): Set the value at `ptr1` to a copy of the value at `ptr2`. The right-hand side, `*ptr2`, dereferences `ptr2` and evaluates to `5` (because those are the `int` bytes at the address `0x104`). The left-hand side, `*ptr1`, denotes the target location—the integer bytes at address `0x100`.
+> * [Line 4](#swap_int): Set the value at `ptr2` to a copy of `temp`. The right-hand side evaluates to an `int`—the value `2`. The left-hand side, `*ptr2`, denotes the target location to store these bytes—at address `0x104`.
 
 #### `swap_short`
 
@@ -110,11 +110,11 @@ swap_string(&s1, &s2);
 
 fig-swap-string-before illustrates a toy example of memory at the start of the call to `swap_string`; fig-swap-string-after illustrates the memory right before the call returns.
 
-![Initial swap_string state: ptr1 and ptr2 point to variables s1 and s2, where s1 stores address 0x0FACE0 for string CS and s2 stores address 0x0ABBA0 for string 61C, both with a null terminator.](https://notes.cs61c.org/content/c-generics/images/swap-string-before.png)
+![Initial swap_string state: ptr1 and ptr2 point to variables s1 and s2, where s1 stores address 0x0FACE0 for string CS and s2 stores address 0x0ABBA0 for string 61C, both with a null terminator.](/learn/cs61c/assets/c-generics-swap-string-before.webp)
 
 *`swap_string` is called.*
 
-![Final swap_string state before return: s1 now stores 0x0ABBA0 and points to string 61C, while s2 stores 0x0FACE0 and points to string CS; the string data in memory is unchanged.](https://notes.cs61c.org/content/c-generics/images/swap-string-after.png)
+![Final swap_string state before return: s1 now stores 0x0ABBA0 and points to string 61C, while s2 stores 0x0FACE0 and points to string CS; the string data in memory is unchanged.](/learn/cs61c/assets/c-generics-swap-string-after.webp)
 
 *Right before `swap_string` call returns.*
 
@@ -124,15 +124,15 @@ Click below to show the explanation of fig-swap-string-before and fig-swap-strin
 >
 > fig-swap-string-before:
 >
-> * [Function call](#code-swap-string-main): The _addresses_ of the variables `s1` and `s2` are passed to the `swap_string` function call as `ptr1` and `ptr2`, respectively. The variables are of type `char *`, therefore pointers to these variables are of type `char **`. `ptr1` stores address `0x7F...F0`; `ptr2` stores address `0x7F...F4`.
+> * [Function call](#swap_string): The _addresses_ of the variables `s1` and `s2` are passed to the `swap_string` function call as `ptr1` and `ptr2`, respectively. The variables are of type `char *`, therefore pointers to these variables are of type `char **`. `ptr1` stores address `0x7F...F0`; `ptr2` stores address `0x7F...F4`.
 > * `s1` is a pointer to a string located at `0x0FACE0`. `s1` stores the value `0x0FACE0` at address `0x7F...F0`.
 > * `s2` is a pointer to a string located at `0x0ABBA0`. `s2` stores the value `0x0ABBA0` at address `0x7F...F4`.
 >
 > fig-swap-string-after:
 >
-> * [Line 2](#code-swap-string): The local variable `temp` makes a copy of the value at `ptr1`, which is `0x0FACE0`.
-> * [Line 3](#code-swap-string): Set the value at `ptr1` to a copy of the value at `ptr2`. The right-hand side, `*ptr2`, dereferences `ptr2` and evaluates to `0x0ABBA0` (because those are the bytes at the address `0x7F...F4`). The left-hand side, `*ptr1`, denotes the target location–the bytes at address `0x7F...F0`.
-> * [Line 4](#code-swap-string): Set the value at `ptr2` to a copy of `temp`. The right-hand side evaluates to the value `0x0FACE0`. The left-hand side, `*ptr2`, denotes the target location to store these bytes–at address `0x7F...F4`.
+> * [Line 2](#swap_string): The local variable `temp` makes a copy of the value at `ptr1`, which is `0x0FACE0`.
+> * [Line 3](#swap_string): Set the value at `ptr1` to a copy of the value at `ptr2`. The right-hand side, `*ptr2`, dereferences `ptr2` and evaluates to `0x0ABBA0` (because those are the bytes at the address `0x7F...F4`). The left-hand side, `*ptr1`, denotes the target location–the bytes at address `0x7F...F0`.
+> * [Line 4](#swap_string): Set the value at `ptr2` to a copy of `temp`. The right-hand side evaluates to the value `0x0FACE0`. The left-hand side, `*ptr2`, denotes the target location to store these bytes–at address `0x7F...F4`.
 >
 
 #### Can we write a generic swap?
@@ -142,14 +142,14 @@ These three functions demonstrate that at a high level, swapping two values of t
 ## Generics
 
 > **Note:** ⚠️⚠️⚠️ Looking for IEC Prefixes?
-> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#sec-iec-prefixes).
+> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#learning-outcomes-3).
 
 ### Learning Outcomes
 
 * Understand why generic pointers (`void *`) cannot be dereferenced
 * Use `memcpy` and `memmove` to access memory in generic functions
 
-In this section, we focus on implementing **generic** swap. Recall our goals for generic functions from the [introduction](#sec-generics):
+In this section, we focus on implementing **generic** swap. Recall our goals for generic functions from the [introduction](#learning-outcomes):
 
 1. Generics should work regardless of argument type.
 1. Generics should work by accessing blocks of memory, regardless of the data type stored in those blocks.
@@ -168,11 +168,11 @@ void swap(void *ptr1, void *ptr2) {
 
 The above parameters approximately achieve the first of our goals for generic functions. By declaring `ptr1` and `ptr2` as generic pointers with `void *`, we effectively assume there is some data at the locations that `ptr1` and `ptr2` point to that need to be swapped. (We will see later that some adjustments to this function signature are necessary.)
 
-What about the function body? Our [`swap_int` function](#code-swap-int) function from earlier uses the dereference operator (`*`) to read and write data to and from the memory pointed to by `ptr1` and `ptr2`. We will see in this section that dereferencing generic pointers _will not work_, and we must use explore other operations for accessing memory.
+What about the function body? Our [`swap_int` function](#swap_int) function from earlier uses the dereference operator (`*`) to read and write data to and from the memory pointed to by `ptr1` and `ptr2`. We will see in this section that dereferencing generic pointers _will not work_, and we must use explore other operations for accessing memory.
 
 ### You cannot dereference `void *`
 
-It is natural to want to write a generic swap function following the pattern of `swap_int`, `swap_short`, and `swap_string` from [earlier](#sec-swap-motivation). However, the following code will _not_ work:
+It is natural to want to write a generic swap function following the pattern of `swap_int`, `swap_short`, and `swap_string` from [earlier](#motivation-swap_int-swap_short-swap_string). However, the following code will _not_ work:
 
 ```c
 /* produces compiler errors */
@@ -259,7 +259,7 @@ These `string.h` generic functions **copy** `n` bytes from memory area `src` to 
 
 ### Generic Swap
 
-Let's consider how the generic `memcpy` will replace dereferencing in one of the statements in our [`swap_int` function](#code-swap-int) function:
+Let's consider how the generic `memcpy` will replace dereferencing in one of the statements in our [`swap_int` function](#swap_int) function:
 
 ```c
 // in swap_int:
@@ -274,7 +274,7 @@ This statement is simply a `memcpy`—it copies the bytes of the `int` at `ptr2`
 memcpy(ptr1, ptr2, sizeof(int));
 ```
 
-`memcpy` requires knowing how many bytes to copy from a source to a destination. Recall from [an earlier chapter](#sec-array-decay) that with pointer parameters, functions _will not know_ how much data is pointed to. We must therefore update our [pseudocode](#code-swap-pseudo) to add an additional size parameter:
+`memcpy` requires knowing how many bytes to copy from a source to a destination. Recall from [an earlier chapter](/courses/cs61c/learn/lec04#array-names-decay-with-functions) that with pointer parameters, functions _will not know_ how much data is pointed to. We must therefore update our [pseudocode](#learning-outcomes-1) to add an additional size parameter:
 
 ```c
 void swap(void *ptr1, void *ptr2, size_t nbytes) {
@@ -310,7 +310,7 @@ The `swap` function above uses `memcpy` and therefore assumes that `ptr1` points
 
 > **Note:** What's up with that `char temp[nbytes]` declaration?
 >
-> Our non-generic [`swap_int` function](#code-swap-int) declared `temp` to be a local variable large enough to hold `sizeof(int)` bytes. To do the same in a generic function, we must declare a similar temporary "generic" storage.
+> Our non-generic [`swap_int` function](#swap_int) declared `temp` to be a local variable large enough to hold `sizeof(int)` bytes. To do the same in a generic function, we must declare a similar temporary "generic" storage.
 >
 > Because `sizeof(char)` is defined as one byte in C, we can achieve this generic storage by declaring a local `char` array, i.e., a **buffer**.
 
@@ -322,7 +322,7 @@ int data2 = 61;
 swap(&data1, &data2, sizeof(data1));
 ```
 
-The function call looks near-identical to [our non-generic call to `swap_int`](#code-swap-int-main)! Just like before, we pass in the locations of the two values we want to swap. The only modification is that we now additionally pass in the size of the value(s), which we assume to be identical.
+The function call looks near-identical to [our non-generic call to `swap_int`](#swap_int)! Just like before, we pass in the locations of the two values we want to swap. The only modification is that we now additionally pass in the size of the value(s), which we assume to be identical.
 
 The below slidedeck traces through `swap` in action using a toy example. Initially, `data1` stores `22` at address `0x100`, and `data2` stores `61` at address `0x104`. Assume `sizeof(int)` is 4.
 
@@ -334,7 +334,7 @@ Finally, let’s consider generics that operate on a generic array of values. We
 
 We would like to use the `swap` function to write a function `swap_ends`, that swaps the first and last elements in an array.
 
-The [code below](#code-swap-ends-main) will update the array `arr` as shown in fig-swap-ends:
+The [code below](#application-swap_ends) will update the array `arr` as shown in fig-swap-ends:
 
 ```c
 int main() {
@@ -346,7 +346,7 @@ int main() {
 }
 ```
 
-![Array example after swap_ends: five consecutive integers at addresses 0x100 through 0x110 now read 5, 2, 3, 4, 1, showing that the first and last elements were exchanged.](https://notes.cs61c.org/content/c-generics/images/swap-ends.png)
+![Array example after swap_ends: five consecutive integers at addresses 0x100 through 0x110 now read 5, 2, 3, 4, 1, showing that the first and last elements were exchanged.](/learn/cs61c/assets/c-generics-swap-ends.webp)
 
 *`swap_ends` swaps the elements `1` and `5` in the `arr` array.*
 
@@ -445,7 +445,7 @@ char *strncpy(char *dest, const char *src, size_t n) {
 ## Function Pointers
 
 > **Note:** ⚠️⚠️⚠️ Looking for IEC Prefixes?
-> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#sec-iec-prefixes).
+> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#learning-outcomes-3).
 
 ### Learning Outcomes
 
@@ -458,7 +458,7 @@ char *strncpy(char *dest, const char *src, size_t n) {
 
 #### Function Pointers
 
-In a [previous chapter](#sec-pointers) we briefly mentioned **function pointers**.
+In a [previous chapter](/courses/cs61c/learn/lec04#learning-outcomes-1) we briefly mentioned **function pointers**.
 
 ```c
 int (*fn) (void *, void *) = &foo;
@@ -469,7 +469,7 @@ In the first line, `fn` is a function that accepts two `void *` pointers and ret
 
 Function pointers allow us to define **higher-order functions**, such as map, filter, and generic sort.
 
-Normally a pointer can only point to one type. In a [future chapter](#sec-generics) we discuss the `void *` pointer, a **generic pointer** that can point to anything. In this course we will use the generic pointer sparingly to help avoid program bugs...and security issues...and other things... That being said, we will encounter generic pointers when working with memory management functions in the C standard library (`stdlib`).
+Normally a pointer can only point to one type. In a [future chapter](#learning-outcomes) we discuss the `void *` pointer, a **generic pointer** that can point to anything. In this course we will use the generic pointer sparingly to help avoid program bugs...and security issues...and other things... That being said, we will encounter generic pointers when working with memory management functions in the C standard library (`stdlib`).
 
 ### Example Code and Output
 
@@ -534,7 +534,7 @@ $ ./map_func
 ## Summary
 
 > **Note:** ⚠️⚠️⚠️ Looking for IEC Prefixes?
-> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#sec-iec-prefixes).
+> IEC Prefixes like MiB, GiB are not technically C material but were covered in this lecture. They are linked in the sidebar at the bottom: [IEC and Base-10 Prefixes](#learning-outcomes-3).
 
 ### And in Conclusion$\dots$
 

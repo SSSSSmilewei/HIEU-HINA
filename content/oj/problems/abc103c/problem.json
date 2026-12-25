@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc103c",
-  "title": "Modulo Summation",
+  "title": "取模求和",
+  "titleEn": "Modulo Summation",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "math",
     "number theory"
   ],
-  "statementEn": "You are given N positive integers a_1, a_2, ..., a_N.\n\nFor a $non-negative$ integer m, let $f(m) = (m\\$ mod\\ $a_1) + (m\\$ mod\\ $a_2) + $... + (m\\ mod\\ $a_N)$.\n\nHere, X\\ mod\\ Y denotes the remainder of the division of X by Y.\n\nFind the maximum value of f.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\na_1 a_2 ... a_N\n\n### Output\n\nPrint the maximum value of f.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n3 4 6\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n5\n7 46 11 20 11\n\nOutput:\n90\n```\n\n**Example 3**\n\n```text\nInput:\n7\n994 518 941 851 647 2 581\n\nOutput:\n4527\n```\n\n### Note\n\n### Constraints\n\n* All values in input are integers.\n* $2 \\leq N \\leq 3000$\n* $2 \\leq a_i \\leq 10^5$\n",
+  "statementEn": "You are given N positive integers a_1, a_2, ..., a_N.\n\nFor a non-negative integer m, let f(m) = ($m\\ $ mod$\\ a_1$) + ($m\\ $ mod$\\ a_2$) +... + ($m\\ $mod$\\ a_N$).\n\nHere, X\\ mod\\ Y denotes the remainder of the division of X by Y.\n\nFind the maximum value of f.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\na_1 a_2 ... a_N\n\n### Output\n\nPrint the maximum value of f.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n3 4 6\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n5\n7 46 11 20 11\n\nOutput:\n90\n```\n\n**Example 3**\n\n```text\nInput:\n7\n994 518 941 851 647 2 581\n\nOutput:\n4527\n```\n\n### Note\n\n### Constraints\n\n* All values in input are integers.\n* $2 \\leq N \\leq 3000$\n* $2 \\leq a_i \\leq 10^5$\n",
   "rating": 900
 }

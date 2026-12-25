@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-106a",
-  "title": "Card Game",
+  "title": "纸牌游戏",
+  "titleEn": "Card Game",
   "kind": "io",
   "languages": [
     "c",

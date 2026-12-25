@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-510a",
-  "title": "Fox And Snake",
+  "title": "狐狸与蛇",
+  "titleEn": "Fox And Snake",
   "kind": "io",
   "languages": [
     "c",

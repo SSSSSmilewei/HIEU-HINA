@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-125c",
-  "title": "Hobbits' Party",
+  "title": "霍比特人的聚会",
+  "titleEn": "Hobbits' Party",
   "kind": "io",
   "languages": [
     "c",

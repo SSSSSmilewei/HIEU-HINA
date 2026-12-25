@@ -17,18 +17,18 @@ One of the costs of pipelining is that it introduces **pipeline hazards**. A pip
 There are three types of hazards:
 
 +++ {"label": "block-def-hazard-structural"}
-[**Structural hazard**](#sec-structural-hazards): The hardware in the processor cannot support the combination of instructions that we want to execute in the same clock cycle.
+[**Structural hazard**](#learning-outcomes-1): The hardware in the processor cannot support the combination of instructions that we want to execute in the same clock cycle.
 +++ {"label": "block-def-hazard-data"}
-[**Data hazard**](#sec-data-hazards): Instructions have data dependencies, and some instructions must wait for previous instructions to complete—otherwise outdated values would be used in computation.
+[**Data hazard**](#learning-outcomes-2): Instructions have data dependencies, and some instructions must wait for previous instructions to complete—otherwise outdated values would be used in computation.
 +++ {"label": "block-def-hazard-control"}
-[**Control hazard**](#sec-control-hazards): The flow of execution depends on previous instructions. The wrong instructions are executed.
+[**Control hazard**](/courses/cs61c/learn/lec25#learning-outcomes): The flow of execution depends on previous instructions. The wrong instructions are executed.
 +++
 
 We discuss how to resolve hazards through various solutions in hardware, during execution time, or in the program code:
 
-* **Stalling** is one inefficient solution to resolving any type of hazard, where we delay instructions until we can execute them without incurring hazards. Because performance suffers with stalling, we will discuss ways to avoid stalling where possible (though it is always a good last resort). See [this section](#sec-data-hazards-stall).
+* **Stalling** is one inefficient solution to resolving any type of hazard, where we delay instructions until we can execute them without incurring hazards. Because performance suffers with stalling, we will discuss ways to avoid stalling where possible (though it is always a good last resort). See [this section](#stalling).
 * Specify **hardware requirements**, i.e., on specific hardware units within the pipeline.
-* **Forwarding**, also known as bypassing, is when we wire more connections in the datapath and instead use results when computed. See [this section](#sec-data-hazards-forward).
+* **Forwarding**, also known as bypassing, is when we wire more connections in the datapath and instead use results when computed. See [this section](#forwarding).
 * **Code scheduling**, where we rearrange instructions at compile-time to avoid hazards.
 
 In practice, computers use a combination of the above techniques to maximize throughput and maintain the benefits of **instruction-level parallelism** that pipelining provides.
@@ -59,7 +59,7 @@ In other words, in our current five-stage processor, **structural hazards are no
 
 Suppose we had the following five instructions simultaneously executing in our five-stage pipeline as in fig-structural-pipeline.
 
-![Pipeline occupancy diagram with symbols for each of the five pipeline stages. Labels under the stages show five distinct instructions simultaneously in each of the IF, ID, EX, MEM, and WB stages. Instruction 1 is in the write-back stage, at the same time that instruction 2 is in the MEM stage, instruction 3 is in the EX stage, instruction 4 is in the ID stage, and instruction 5 is in the IF stage.](https://notes.cs61c.org/content/pipeline-hazards/images/structural-pipeline.png)
+![Pipeline occupancy diagram with symbols for each of the five pipeline stages. Labels under the stages show five distinct instructions simultaneously in each of the IF, ID, EX, MEM, and WB stages. Instruction 1 is in the write-back stage, at the same time that instruction 2 is in the MEM stage, instruction 3 is in the EX stage, instruction 4 is in the ID stage, and instruction 5 is in the IF stage.](/learn/cs61c/assets/pipeline-hazards-structural-pipeline.webp)
 
 *The five instructions `inst1`, `inst2`, `inst3`, `inst4`, `inst5` are executing in order and occupying all five stages of our pipeline in the same clock cycle.*
 
@@ -67,13 +67,13 @@ If we changed the major hardware components of our pipeline, how might these cha
 
 #### RegFile
 
-The [register file](#sec-element-regfile) (RegFile) used in our processor supports simultaneous read and write by two different instructions.
+The [register file](/courses/cs61c/learn/lec20#register-file-regfile) (RegFile) used in our processor supports simultaneous read and write by two different instructions.
 
-![Register file rectangular symbol showing wdata, rd, rs1, and rs2 inputs, control signal RegWEn, and outputs rdata1 and rdata2. This depicts the separate read and write access pattern avoiding structural conflicts.](https://notes.cs61c.org/content/pipeline-hazards/images/regfile-no-structural-hazard.png)
+![Register file rectangular symbol showing wdata, rd, rs1, and rs2 inputs, control signal RegWEn, and outputs rdata1 and rdata2. This depicts the separate read and write access pattern avoiding structural conflicts.](/learn/cs61c/assets/pipeline-hazards-regfile-no-structural-hazard.webp)
 
 *RISC-V RegFile design*
 
-![Alternate register-file block symbol with only wdata and rs inputs, the same RegWEn control signal, and one rdata output. This organization causes a read-write resource conflict if trying to read and write from the RegFile in the same cycle.](https://notes.cs61c.org/content/pipeline-hazards/images/regfile-structural-hazard.png)
+![Alternate register-file block symbol with only wdata and rs inputs, the same RegWEn control signal, and one rdata output. This organization causes a read-write resource conflict if trying to read and write from the RegFile in the same cycle.](/learn/cs61c/assets/pipeline-hazards-regfile-structural-hazard.webp)
 
 *Alternate RegFile design*
 
@@ -85,9 +85,9 @@ By contrast, the alternate RegFile design in fig-regfile-hazard can cause struct
 
 #### Memory
 
-The [instruction memory](#sec-element-imem) (IMEM) and [data memory](#sec-element-dmem) (DMEM) used in our processor are separate hardware elements.
+The [instruction memory](/courses/cs61c/learn/lec20#imem-instruction-memory) (IMEM) and [data memory](/courses/cs61c/learn/lec20#dmem-data-memory) (DMEM) used in our processor are separate hardware elements.
 
-![On the left, a rectangular symbol for the IMEM with address input and instruction output. On the right, a rectangular symbol for the separate DMEM with address and wdata input, MemRW control signal, and rdata output. This separate memory design avoids instruction-data memory hazards.](https://notes.cs61c.org/content/pipeline-hazards/images/separate-mem.png)
+![On the left, a rectangular symbol for the IMEM with address input and instruction output. On the right, a rectangular symbol for the separate DMEM with address and wdata input, MemRW control signal, and rdata output. This separate memory design avoids instruction-data memory hazards.](/learn/cs61c/assets/pipeline-hazards-separate-mem.webp)
 
 *RV32I IMEM and DMEM are two separate hardware units.*
 
@@ -97,7 +97,7 @@ By contrast, if we used a single memory block (e.g., simply called "MEM") that c
 
 We will discuss this later, but under the hood, IMEM and DMEM are actually caches of main memory, as shown in fig-separate-onchip-mem. This design allows them to be much closer to the processor to keep memory access fast.
 
-![Processor-memory diagram showing distinct on-chip instruction and data memories connected separately to the processor datapath.](https://notes.cs61c.org/content/pipeline-hazards/images/separate-onchip-mem.png)
+![Processor-memory diagram showing distinct on-chip instruction and data memories connected separately to the processor datapath.](/learn/cs61c/assets/pipeline-hazards-separate-onchip-mem.webp)
 
 *Processor and Memory diagram of separate IMEM/DMEM in memory.*
 
@@ -123,7 +123,7 @@ We will discuss this later, but under the hood, IMEM and DMEM are actually cache
 
 >
 
-From [earlier](#sec-pipeline-hazards):
+From [earlier](#learning-outcomes):
 
 > Here the official notes embed content from another section (#block-def-hazard-data), which is not duplicated on this site; see the original course notes:<https://notes.cs61c.org/content/pipeline-hazards/>
 
@@ -135,13 +135,13 @@ In this section, we discuss how the five-stage pipelined processor can be modifi
 
 #### Example 1
 
-Consider the following [waterfall diagram](#sec-waterfall) below. The `add` and `sub` instructions have a data hazard because the former writes to _and_ the latter reads from register `s0`. 
+Consider the following [waterfall diagram](/courses/cs61c/learn/lec23#waterfall-diagrams) below. The `add` and `sub` instructions have a data hazard because the former writes to _and_ the latter reads from register `s0`. 
 
 The `sub` instruction must read the updated value of `s0` after the `add` instruction completes. In cycle 5, the `add` instruction writes to register `s0`. However, in cycle 3, `sub` reads from register `s0`, which gets the stale value of `s0`, before `add` has updated it. Then `sub` performs the incorrect subtraction of this stale value before writing the incorrect result.
 
 ### Stalling
 
-To resolve the data hazard in [Example 1](#data-hazard-1), we can **stall** the pipeline until resources are "ready," i.e., `add` has written the correct value to register `s0`. Pipeline stalls, or **bubbles**, are effectively "no-ops" (nops) where affected pipelines do nothing.
+To resolve the data hazard in [Example 1](#example-1), we can **stall** the pipeline until resources are "ready," i.e., `add` has written the correct value to register `s0`. Pipeline stalls, or **bubbles**, are effectively "no-ops" (nops) where affected pipelines do nothing.
 
 The below diagram illustrates a three-stall solution. In tab-data-hazard-1-stall, `sub` will most certainly read the correctly updated value of register `s0` by the end of cycle 6.
 
@@ -172,9 +172,9 @@ We illustrate this in tab-data-hazard-1-stall, where in cycle 2, the hazard dete
 
 Consider another example, illustrated by the waterfall diagram in tab-data-hazard-2. Does the dependency between `add` and `sw` incur a data hazard?
 
-What is happening in cycle 5? If we are assuming our [original RegFile design](#sec-element-regfile), then the `add` instruction in the `WB` stage only sets up the MUX, so that the write to `t0` occurs at the _next_ rising clock, edge, or cycle 6. This would mean that in the same cycle 5, the `sw` instruction in the `ID` stage would indeed read a stale value, causing a data hazard.[^not-structural]
+What is happening in cycle 5? If we are assuming our [original RegFile design](/courses/cs61c/learn/lec20#register-file-regfile), then the `add` instruction in the `WB` stage only sets up the MUX, so that the write to `t0` occurs at the _next_ rising clock, edge, or cycle 6. This would mean that in the same cycle 5, the `sw` instruction in the `ID` stage would indeed read a stale value, causing a data hazard.[^not-structural]
 
-[^not-structural]: We note this hazard is **not a structural hazard**. After all, the [RegFile design](#sec-element-regfile) _does not prevent_ `add` and `sw` from reading/writing to the same register in the same cycle, because there are sufficient input ports. However, what is concerning is that the _value_ `sw` reads must be the correct value that `add` writes.
+[^not-structural]: We note this hazard is **not a structural hazard**. After all, the [RegFile design](/courses/cs61c/learn/lec20#register-file-regfile) _does not prevent_ `add` and `sw` from reading/writing to the same register in the same cycle, because there are sufficient input ports. However, what is concerning is that the _value_ `sw` reads must be the correct value that `add` writes.
 
 #### Hardware requirements
 
@@ -185,12 +185,12 @@ The RISC-V five-stage pipeline therefore "ups" the **hardware requirement** on t
 
 > **Tip:** New hardware assumption: RegFile is write-then-read
 >
-> This assumption is further illustrated by the shading of the `ID` and `WB` stages in the high-level pipeline processor diagram discussed in an [earlier section](#sec-processor-hl):
+> This assumption is further illustrated by the shading of the `ID` and `WB` stages in the high-level pipeline processor diagram discussed in an [earlier section](/courses/cs61c/learn/lec23#risc-v-processor-sequential-and-pipelined):
 >
 
-![Reprint of the high-level pipelined processor diagram: WB stage left half shaded for register-file write in the first half-cycle and ID stage right half shaded for register read in the second half, illustrating write-then-read timing.](https://notes.cs61c.org/content/pipeline-hazards/#fig-pipelined-processor-hl)
+![Reprint of the high-level pipelined processor diagram: WB stage left half shaded for register-file write in the first half-cycle and ID stage right half shaded for register read in the second half, illustrating write-then-read timing.](/learn/cs61c/assets/pipeline-pipelined-processor-hl.webp)
 
-*The left half of the `WB` stage is shaded, indicating that the RegFile is written in the first half of the clock cycle. Similarly, the right half of the `ID` stage is shaded, indicating that the RegFile is read in the second half of the clock cycle. Reprinted from an [earlier section](#sec-processor-hl).*
+*The left half of the `WB` stage is shaded, indicating that the RegFile is written in the first half of the clock cycle. Similarly, the right half of the `ID` stage is shaded, indicating that the RegFile is read in the second half of the clock cycle. Reprinted from an [earlier section](/courses/cs61c/learn/lec23#risc-v-processor-sequential-and-pipelined).*
 
 >
 > Note that it **might not always be possible** to support a register file with write-then-read capabilities, especially in high-frequency designs. Always check processor design assumptions beforehand, particularly when answering homework questions.
@@ -198,10 +198,10 @@ The RISC-V five-stage pipeline therefore "ups" the **hardware requirement** on t
 If we assume our RegFile supports write-then-read, then in cycle 5, the read of the `sw` instruction in the `ID` stage delivers what is written by the `add` instruction in the `WB` stage, so there is **no data hazard**.
 
 > **Tip**: Quick Check
-> Let's revisit [Example 1](#data-hazard-1).
+> Let's revisit [Example 1](#example-1).
 >
 
-![Reprint of the pipeline diagram table for the simple add then dependent instructions example, showing IF through WB stage occupancy per cycle before stalls are applied.](https://notes.cs61c.org/content/pipeline-hazards/#tab-data-hazard-1)
+[See: Reprint of the pipeline diagram table for the simple add then dependent instructions example, showing IF through WB stage occupancy per cycle before stalls are applied.](#example-1)
 
 >
 > If we assume the RegFile supports write-then-read, how many cycles do we need to stall to avoid data hazards?
@@ -240,16 +240,16 @@ Wiring more connections in the datapath to use results when computed is a proces
 
 We use fig-forwarding-hl to describe at a high-level what data is forwarded.
 
-![High-level five-stage pipeline visual with three instructions in flight: ADD writing s0, SUB consuming s0, and OR also consuming s0. Colored bypass arrows show the ADD’s ALU result forwarded from the EX/MEM boundary straight into the SUB’s EX-stage operand mux, and a second bypass from MEM/WB into the OR’s EX-stage mux so neither dependent instruction waits for register file write-back. Stage labels IF through WB bracket each instruction row so viewers can see cycle alignment.](https://notes.cs61c.org/content/pipeline-hazards/images/forwarding-hl.png)
+![High-level five-stage pipeline visual with three instructions in flight: ADD writing s0, SUB consuming s0, and OR also consuming s0. Colored bypass arrows show the ADD’s ALU result forwarded from the EX/MEM boundary straight into the SUB’s EX-stage operand mux, and a second bypass from MEM/WB into the OR’s EX-stage mux so neither dependent instruction waits for register file write-back. Stage labels IF through WB bracket each instruction row so viewers can see cycle alignment.](/learn/cs61c/assets/pipeline-hazards-forwarding-hl.webp)
 
-*Forwarding adds extra connections between [pipeline registers](#sec-pipeline-registers) and other components in the datapath.*
+*Forwarding adds extra connections between [pipeline registers](/courses/cs61c/learn/lec23#pipeline-registers-in-the-5-stage-datapath) and other components in the datapath.*
 
 Notes:
 
 * At the beginning of cycle 4, the ALU result from the `add` instruction is forwarded from its `EX/MEM` pipeline register directly to the ALU (for the `sub` instruction's `EX` stage).
 * At the beginning of cycle 5, the ALU result from the `add` instruction is forwarded from its `MEM/WB` pipeline register directly to the ALU (for the `or` instruction's `EX` stage).
 * The value of register `s0` is still updated in cycle 5, from the stale value 5 to the new value 9. The `ID` stages of the `sub` and `or` instructions still read the stale value of register `s0` in cycles 2 and 3, respectively. What matters is that the correct operands are fed into ALU during the `EX` stage for both of these instructions.
-* Note that with hardware forwarding, we **do not need** to update the waterfall diagram in [Example 3](#data-hazard-3)  because no stalls occur.
+* Note that with hardware forwarding, we **do not need** to update the waterfall diagram in [Example 3](#example-3)  because no stalls occur.
 
 #### Forwarding Paths
 
@@ -257,21 +257,21 @@ Notes:
 >
 > In this course, we discuss **two** types of forwarding paths (i.e., bypasses) from pipeline registers to **each** of the two ALU inputs, as described in fig-forwarding-all-hl.
 >
-> 1. **`MEM` to `EX` forwarding**. Forward data from the `EX/MEM` pipeline registers to ALU input (e.g., in [Example 3](#data-hazard-3), to resolve the `add`/`sub` data hazard).
-> 1. **`WB` to `EX` forwarding**. Forward data from the `MEM/WB` pipeline registers to ALU input (e.g., in [Example 3](#data-hazard-3), to resolve the `add`/`or` data hazard).  
+> 1. **`MEM` to `EX` forwarding**. Forward data from the `EX/MEM` pipeline registers to ALU input (e.g., in [Example 3](#example-3), to resolve the `add`/`sub` data hazard).
+> 1. **`WB` to `EX` forwarding**. Forward data from the `MEM/WB` pipeline registers to ALU input (e.g., in [Example 3](#example-3), to resolve the `add`/`or` data hazard).  
 >
 
-![Expanded forwarding schematic with every pipeline stage labeled and two highlighted bypass nets. Purple path: from the register after MEM/WB back to the ALU mux feeding operand B, annotated as WB-to-EX forwarding. Pink path: from the register after EX/MEM to the same mux, annotated as MEM-to-EX forwarding. Pipeline registers between stages are drawn explicitly so students can trace where forwarded values are tapped relative to the register file read ports.](https://notes.cs61c.org/content/pipeline-hazards/images/forwarding-all-hl.png)
+![Expanded forwarding schematic with every pipeline stage labeled and two highlighted bypass nets. Purple path: from the register after MEM/WB back to the ALU mux feeding operand B, annotated as WB-to-EX forwarding. Pink path: from the register after EX/MEM to the same mux, annotated as MEM-to-EX forwarding. Pipeline registers between stages are drawn explicitly so students can trace where forwarded values are tapped relative to the register file read ports.](/learn/cs61c/assets/pipeline-hazards-forwarding-all-hl.webp)
 
 *Forwarding bypasses for the ALU's B input signal. For simplicity, we do not draw the bypasses for the A input signal, though they are certainly needed. With the exception of the PC, registers between stages are pipeline registers. Adapted from Spring 2026 CS 152.[^cs152-diagram]*
 
 [^cs152-diagram]: [Original diagram](https://inst.eecs.berkeley.edu/~cs152/exams/pdfs/mt1/sp26-mt1-sols.pdf) by Wen Cao, Spring 2026 CS 152/252 TA. The CS 152/252 diagram is for a different pipelined datapath with different forwarding paths (e.g., see the MUX into the ID/EX pipeline register). Please use fig-forwarding-all-hl for this course.
 
 > **Tip:** Quick Check
-> Let's visit our earlier [Example 1](#data-hazard-1).
+> Let's visit our earlier [Example 1](#example-1).
 >
 
-![Reprint of the pipeline diagram table for the simple add then dependent instructions example, showing IF through WB stage occupancy per cycle before stalls are applied.](https://notes.cs61c.org/content/pipeline-hazards/#tab-data-hazard-1)
+[See: Reprint of the pipeline diagram table for the simple add then dependent instructions example, showing IF through WB stage occupancy per cycle before stalls are applied.](#example-1)
 
 >
 > Suppose the RegFile supports write-then-read, _and_ we implement the described forwarding paths from `MEM` to `EX` and from `WB` to `EX`. How many cycles do we need to stall to avoid data hazards?
@@ -287,7 +287,7 @@ Forwarding is implemented by adding bypass wires between pipeline registers and 
 
 fig-forwarding-ex-mem shows an implementation of the `MEM` to `EX` forwarding path. The forwarding path (e.g., **bypass**) connects the output of the ALU from the `EX/MEM` pipeline register to the ALU input muxes. These two muxes are now wider to account for the additional bypass option. The control signals `ASel` and `BSel` now must also use the instruction bits to determine if the bypass should be used for either input to the ALU.
 
-![Full five-stage pipeline diagram with labeled stages showing the highlighted EX-MEM forwarding case. The yellow path indicates the forwarding path taken by values output from the EX stage pipeline registers, back into the muxes within the Execute stage for the following instruction to use during its EX stage to resolve a read-after-write dependency.](https://notes.cs61c.org/content/pipeline-hazards/images/forwarding-ex-mem.png)
+![Full five-stage pipeline diagram with labeled stages showing the highlighted EX-MEM forwarding case. The yellow path indicates the forwarding path taken by values output from the EX stage pipeline registers, back into the muxes within the Execute stage for the following instruction to use during its EX stage to resolve a read-after-write dependency.](/learn/cs61c/assets/pipeline-hazards-forwarding-ex-mem.webp)
 
 *Implementation: `MEM` to `EX` forwarding path.*
 
@@ -315,7 +315,7 @@ fig-forwarding-ex-mem implements one of the two forwarding paths described in fi
 
 ### Load Data Hazards
 
-The `lw`-`or` data hazard described [above](#data-hazard-4) is an example of a **load-use data hazard**. The hazard stems from an instruction's `EX` stage depending on a memory read from an immediately preceding load instruction's `MEM` stage **in the same clock cycle**.
+The `lw`-`or` data hazard described [above](#forwarding-implementation) is an example of a **load-use data hazard**. The hazard stems from an instruction's `EX` stage depending on a memory read from an immediately preceding load instruction's `MEM` stage **in the same clock cycle**.
 
 #### Approach 1: Stall
 
@@ -323,9 +323,9 @@ The `lw`-`or` data hazard described [above](#data-hazard-4) is an example of a *
 >
 > If an instruction immediately after a load instruction (i.e., in the **load delay slot**) uses the result of the load, the hardware must **stall for one cycle** _and_ leverage the `WB` to `EX` forwarding.
 
-Consider the instruction sequence in [Example 4](#data-hazard-4) (the previous Quick Check). The pipeline must stall for one cycle to avoid the `lw`-`or` data hazard:
+Consider the instruction sequence in [Example 4](#forwarding-implementation) (the previous Quick Check). The pipeline must stall for one cycle to avoid the `lw`-`or` data hazard:
 
-*[Example 4](#data-hazard-4): With a hazard detection unit in the ID stage, a bubble is inserted beginning in cycle 5, changing the `or` instruction to a nop. The `or` instruction is fetched and decoded in cycles 3 and 4, but its `EX` stage is delayed until clock cycle 6.*
+*[Example 4](#forwarding-implementation): With a hazard detection unit in the ID stage, a bubble is inserted beginning in cycle 5, changing the `or` instruction to a nop. The `or` instruction is fetched and decoded in cycles 3 and 4, but its `EX` stage is delayed until clock cycle 6.*
 
 |  |  |  |  |  |  |  |  |  |  |
 |---|---|---|---|---|---|---|---|---|---|
@@ -338,7 +338,7 @@ Consider the instruction sequence in [Example 4](#data-hazard-4) (the previous Q
 
 #### Approach 2: Code scheduling
 
-Consider the [instruction sequence](#tab-data-hazard-4) in the previous Quick Check. We observe that if the `or` and `sll` instructions were switched, we could avoid the inevitable stall due to the potential `lw`-`or` data hazard.
+Consider the [instruction sequence](#forwarding-implementation) in the previous Quick Check. We observe that if the `or` and `sll` instructions were switched, we could avoid the inevitable stall due to the potential `lw`-`or` data hazard.
 
 From P&H 4.8:
 

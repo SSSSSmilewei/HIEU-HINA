@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1013a",
-  "title": "Piles With Stones",
+  "title": "石子堆",
+  "titleEn": "Piles With Stones",
   "kind": "io",
   "languages": [
     "c",

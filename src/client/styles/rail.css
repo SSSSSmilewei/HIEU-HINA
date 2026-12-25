@@ -28,7 +28,15 @@
 
 /* ---------- 里面的东西（各种宽度都一样） ---------- */
 
+/* 上面是能滚动的菜单，下面的头像卡固定，屏幕矮时也看得到头像和设置 */
+:root .has-rail .sidebar-inner {
+  display: flex;
+  flex-direction: column;
+}
 :root .has-rail .sidebar-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
   width: var(--rail-full);
   padding: 12px 0 16px;
   gap: 0;
@@ -221,7 +229,9 @@
 }
 :root .has-rail .me-card {
   flex: none;
-  margin: auto 12px 0;
+  box-sizing: border-box;
+  width: calc(var(--rail-full) - 24px);
+  margin: 8px 12px 12px;
   min-height: 56px;
   overflow: hidden;
   transition:

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-131c",
-  "title": "The World is a Theatre",
+  "title": "世界是一个剧场",
+  "titleEn": "The World is a Theatre",
   "kind": "io",
   "languages": [
     "c",

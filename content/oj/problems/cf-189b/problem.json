@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-189b",
-  "title": "Counting Rhombi",
+  "title": "数菱形",
+  "titleEn": "Counting Rhombi",
   "kind": "io",
   "languages": [
     "c",

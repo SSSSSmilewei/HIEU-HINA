@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc111b",
-  "title": "AtCoder Beginner Contest 111",
+  "title": "AtCoder 初学者竞赛 111",
+  "titleEn": "AtCoder Beginner Contest 111",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "Kurohashi has never participated in AtCoder Beginner $Contest (ABC)$.\n\nThe next ABC to be held is ABC $N (the$ $N-th$ ABC ever $held)$. Kurohashi wants to make his debut in some ABC x such that all the digits of x in base ten are the same.\n\nWhat is the earliest ABC where Kurohashi can make his debut?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf the earliest ABC where Kurohashi can make his debut is ABC n, print n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n111\n\nOutput:\n111\n```\n\n**Example 2**\n\n```text\nInput:\n112\n\nOutput:\n222\n```\n\n**Example 3**\n\n```text\nInput:\n750\n\nOutput:\n777\n```\n\n### Note\n\n## Constraints\n\n* $100 \\leq N \\leq 999$\n* N is an integer.\n",
+  "statementEn": "Kurohashi has never participated in AtCoder Beginner Contest (ABC).\n\nThe next ABC to be held is ABC N (the N-th ABC ever held). Kurohashi wants to make his debut in some ABC x such that all the digits of x in base ten are the same.\n\nWhat is the earliest ABC where Kurohashi can make his debut?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf the earliest ABC where Kurohashi can make his debut is ABC n, print n.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n111\n\nOutput:\n111\n```\n\n**Example 2**\n\n```text\nInput:\n112\n\nOutput:\n222\n```\n\n**Example 3**\n\n```text\nInput:\n750\n\nOutput:\n777\n```\n\n### Note\n\n## Constraints\n\n* $100 \\leq N \\leq 999$\n* N is an integer.\n",
   "rating": 600
 }

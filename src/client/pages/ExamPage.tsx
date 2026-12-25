@@ -3,6 +3,7 @@ import { api, ApiError } from "../api";
 import { navigate } from "../router";
 import { loginHref, useMe } from "../session";
 import type { Exam, ExamAnswer, ExamAnswers, ExamQuestion, PublicExam } from "../../shared/exam";
+import { useConfirm } from "../ui";
 import "../ide/ide.css";
 import { ideClass, useIdeTheme } from "../ide/ideTheme";
 
@@ -70,6 +71,7 @@ const fmt = (ms: number) => {
 export function ExamPage({ course, id }: { course: string; id: string }) {
   const theme = useIdeTheme();
   const { me } = useMe();
+  const ask = useConfirm();
   const [meta, setMeta] = useState<Meta | null>(null);
   const [paper, setPaper] = useState<Paper | null>(null);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -107,7 +109,7 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
   const submit = useCallback(
     async (auto = false) => {
       if (!attempt || busy) return;
-      if (!auto && !confirm("确定交卷？交卷后不能再改。")) return;
+      if (!auto && !(await ask({ title: "确定交卷？", body: "交卷后不能再修改答案，会立即显示得分和讲解。", ok: "交卷" }))) return;
       setBusy(true);
       try {
         const r = await api<{ attempt: Attempt; paper: Exam }>(`/api/exams/${id}/submit`, { body: { attempt: attempt.id, answers: answersRef.current } });
@@ -121,7 +123,7 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
         setBusy(false);
       }
     },
-    [attempt, busy, id, load],
+    [attempt, busy, id, load, ask],
   );
 
   // 倒计时；到点自动交卷
@@ -179,7 +181,11 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
   };
 
   const results = useMemo(() => new Map((attempt?.detail ?? []).map((d) => [d.id, d])), [attempt]);
-  const back = `/courses/${course}`;
+  const back = `/courses/${course}?tab=content`;
+  const goBack = async () => {
+    if (active && !(await ask({ title: "测验还在计时，确定离开？", body: "离开页面后倒计时不会暂停，到时间会自动交卷。已经保存的答案不会丢，时间到之前可以回来继续。", ok: "离开" }))) return;
+    navigate(back);
+  };
 
   if (!meta)
     return (
@@ -191,9 +197,8 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
   return (
     <div className={ideClass(theme)} data-ide-theme={theme}>
       <header className="ide-top">
-        <a className="ide-brand" href={back} onClick={(e) => (e.preventDefault(), (!active || confirm("测验还在计时，离开页面不会暂停。确定离开？")) && navigate(back))} title="返回课程">
-          <span className="ide-brand-mark">HI·NA</span>
-          <span className="ide-brand-sub">测验</span>
+        <a className="ide-back" href={back} onClick={(e) => (e.preventDefault(), void goBack())}>
+          <span aria-hidden="true">‹</span> 返回课程
         </a>
         <nav className="ide-crumbs">
           <span>{meta.title}</span>
@@ -227,6 +232,9 @@ export function ExamPage({ course, id }: { course: string; id: string }) {
             </span>
             <button className="ide-btn" onClick={() => void start()} disabled={busy}>
               再考一次
+            </button>
+            <button className="ide-btn ide-btn-primary" onClick={() => navigate(back)}>
+              回到课程
             </button>
           </section>
         )}

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc050a",
-  "title": "Addition and Subtraction Easy",
+  "title": "加法与减法（简单版）",
+  "titleEn": "Addition and Subtraction Easy",
   "kind": "io",
   "languages": [
     "c",

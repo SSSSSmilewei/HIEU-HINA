@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc052a",
-  "title": "Two Rectangles",
+  "title": "两个长方形",
+  "titleEn": "Two Rectangles",
   "kind": "io",
   "languages": [
     "c",

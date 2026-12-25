@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc115c",
-  "title": "Christmas Eve",
+  "title": "圣诞前夜",
+  "titleEn": "Christmas Eve",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "sortings",
     "greedy"
   ],
-  "statementEn": "In some other world, today is Christmas Eve.\n\nThere are N trees planted in Mr. Takaha's garden. The height of the $i-th$ $tree (1 \\leq i \\leq N) is$ h_i meters.\n\nHe decides to choose K trees from these trees and decorate them with electric lights. To make the scenery more beautiful, the heights of the decorated trees should be as close to each other as possible.\n\nMore specifically, let the height of the tallest decorated tree be h_{max} meters, and the height of the shortest decorated tree be h_{min} meters. The smaller the value $h_{max} - h_{min}$ is, the better. What is the minimum possible value of $h_{max} - h_{min}$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nh_1\nh_2\n:\nh_N\n\n### Output\n\nPrint the minimum possible value of $h_{max} - h_{min}$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3\n10\n15\n11\n14\n12\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5 3\n5\n7\n5\n7\n7\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq K < N \\leq 10^5$\n* $1 \\leq h_i \\leq 10^9$\n* h_i is an integer.\n",
+  "statementEn": "In some other world, today is Christmas Eve.\n\nThere are N trees planted in Mr. Takaha's garden. The height of the i-th tree $(1 \\leq i \\leq N)$ is $h_i$ meters.\n\nHe decides to choose K trees from these trees and decorate them with electric lights. To make the scenery more beautiful, the heights of the decorated trees should be as close to each other as possible.\n\nMore specifically, let the height of the tallest decorated tree be h_{max} meters, and the height of the shortest decorated tree be h_{min} meters. The smaller the value $h_{max} - h_{min}$ is, the better. What is the minimum possible value of $h_{max} - h_{min}$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nh_1\nh_2\n:\nh_N\n\n### Output\n\nPrint the minimum possible value of $h_{max} - h_{min}$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3\n10\n15\n11\n14\n12\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n5 3\n5\n7\n5\n7\n7\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq K < N \\leq 10^5$\n* $1 \\leq h_i \\leq 10^9$\n* h_i is an integer.\n",
   "rating": 800
 }

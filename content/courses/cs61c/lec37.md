@@ -16,11 +16,11 @@
 
 ### 虚拟内存系统设计
 
-回想一下，当我们在[前面的章节](#sec-cache-terminology)中介绍 cache 时，我们广泛讨论了设计权衡。物理内存只是内存层次结构中的另一层——现在，内存是磁盘的“cache”。因此，我们下面重新审视这些设计问题，这次是针对我们的虚拟内存系统：
+回想一下，当我们在[前面的章节](/courses/cs61c/learn/lec27#学习目标)中介绍 cache 时，我们广泛讨论了设计权衡。物理内存只是内存层次结构中的另一层——现在，内存是磁盘的“cache”。因此，我们下面重新审视这些设计问题，这次是针对我们的虚拟内存系统：
 
 > **注**：虚拟内存设计策略
 >
-> 我们用虚拟内存的术语更新下面的[cache 设计问题](#sec-cache-design-policy)。
+> 我们用虚拟内存的术语更新下面的[cache 设计问题](/courses/cs61c/learn/lec27#内存层次结构的四个问题)。
 >
 > 1. **放置策略**：一个 {del}`block` _页_ 可以放置在 {del}`the cache` _内存_ 中的哪里？哪个 {del}`cache entry` _物理页号_ 可以与此 {del}`block` _页_ 关联？
 > 1. **标识**：如果一个 {del}`block` _页_ 位于 {del}`the cache` _内存_ 中，如何找到它？{del}`Identification is closely tied with placement policy.`
@@ -38,9 +38,9 @@
 >
 > 复习缓存的设计权衡：
 >
-> * [相联度](#sec-cache-associativity)（放置策略）
-> * [替换策略](#tab-cache-replacement)
-> * [写策略](#tab-cache-write)
+> * [相联度](/courses/cs61c/learn/lec27#相联度讨论)（放置策略）
+> * [替换策略](/courses/cs61c/learn/lec27#替换策略)
+> * [写策略](/courses/cs61c/learn/lec27#写策略)
 >
 > 然后，展开下面的解释。
 >
@@ -48,7 +48,7 @@
 > **注**：页放置策略
 > 大多数虚拟内存系统选择最小化这一代价，因此允许页被放置在主存中的_任意位置_。
 >
-> 使用[缓存相联度](#sec-cache-associativity)的术语来说，这种页放置策略是全相联的。与缺页的代价相比，该策略的代价极小，因为（1）磁盘访问在时间惩罚中占主导地位，并且（2）放置算法由软件而非硬件决定（见[“内存管理器”](#sec-memory-manager)）。
+> 使用[缓存相联度](/courses/cs61c/learn/lec27#相联度讨论)的术语来说，这种页放置策略是全相联的。与缺页的代价相比，该策略的代价极小，因为（1）磁盘访问在时间惩罚中占主导地位，并且（2）放置算法由软件而非硬件决定（见[“内存管理器”](/courses/cs61c/learn/lec36#学习成果-1)）。
 >
 
 > **注**：页标识
@@ -67,7 +67,7 @@
 
 ### 页表细节
 
-本节中，我们将进一步说明[前面一节](#sec-vm-address-translation)中关于地址转换的页表简要描述：
+本节中，我们将进一步说明[前面一节](/courses/cs61c/learn/lec36#学习成果)中关于地址转换的页表简要描述：
 
 > **注**：页表简述
 >
@@ -78,11 +78,11 @@
 >
 > 在本课程中，一个进程的页表中的表项数量等于该进程的虚拟页总数。[^hierarchical-pt]
 >
-> [^hierarchical-pt]：在本课程中，我们假设采用单级页表层次结构。在实践中，多级（层次化）页表用于减小页表的大小。更多内容请阅读[额外章节](#sec-hierarchical-page-table)。
+> [^hierarchical-pt]：在本课程中，我们假设采用单级页表层次结构。在实践中，多级（层次化）页表用于减小页表的大小。更多内容请阅读[额外章节](#层次化页表)。
 
 考虑 fig-page-table 中的页表布局。页表实际上是一个“巨大的数组”，其中**每个虚拟页号对应一个表项**。**有效**表项表示该页在内存中，并且每个有效表项都有一个物理页号，可在访问内存时用于构造物理地址。每个表项还有状态位，我们将在下面讨论。
 
-![](https://notes.cs61c.org/content/vm/images/page-table.png)
+![](/learn/cs61c/assets/vm-page-table.webp)
 
 *每个进程都有一个页表。*
 
@@ -100,7 +100,7 @@
 >
 > **错误**。页表是查找表，**不是**缓存。
 >
-> 回想[前面的章节](#sec-memory-hierarchy)：缓存包含来自内存层次结构中较低层的**一部分数据的副本**。页表不满足这个定义，原因有多个。
+> 回想[前面的章节](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy)：缓存包含来自内存层次结构中较低层的**一部分数据的副本**。页表不满足这个定义，原因有多个。
 >
 > * 页表中的一个表项包含**地址**转换；它**不**包含（程序）数据。
 > * 每个虚拟页号在页表中都有一个表项。页表本身就是所有可能转换的集合；它不是真子集。
@@ -126,21 +126,21 @@
 >
 > 页表的大小可能带来相当高的代价。在前面的例子中，一个 1 MiB 的页表会占据 64 个大小为 16 KiB 的页——即使进程刚刚启动，还没有加载任何数据页！
 >
-> 在实践中，使用**多级（层次化）页表**来减小页表的大小。更多内容请阅读[额外章节](#sec-hierarchical-page-table)。
+> 在实践中，使用**多级（层次化）页表**来减小页表的大小。更多内容请阅读[额外章节](#层次化页表)。
 
 ### 使用虚拟内存实现保护
 
 每个正在运行的进程都有一个专用页表。在 fig-page-table-process-share 中，有三个当前正在运行的进程（要么正在处理器上运行，要么等待运行并完成）。每个进程都有一个独立的页表，并且每个有效的页表项都将该进程的一个虚拟页映射到内存中的一个物理页。
 
-![](https://notes.cs61c.org/content/vm/images/page-table-process-share.png)
+![](/learn/cs61c/assets/vm-page-table-process-share.webp)
 
-*三个进程各有一个页表，其中页表中的有效项映射到物理内存中的不同页。进程可以使用[写保护](#sec-vm-write-protection)机制共享物理页。*
+*三个进程各有一个页表，其中页表中的有效项映射到物理内存中的不同页。进程可以使用[写保护](#写保护位)机制共享物理页。*
 
 请记住，虚拟内存的一个关键动机是允许多个进程**安全地**共享同一个主存。我们重点介绍内存保护的关键机制：[^wiki]
 
-1. 虚拟内存系统的灵活放置策略意味着，分配给进程的物理页不必在内存中按顺序分配。映射由“内存管理器”（即 [OS](#sec-memory-manager)）有意决定，它组织页表，使得所有在进程之间_不应_共享的虚拟页都映射到不相交的物理页。
-1. 我们还在 fig-page-table-process-share 中看到，某些进程可以共享物理页。页表项中的[写保护位](#sec-vm-write-protection)（写访问位）可以实现两个进程之间有限的数据共享。
-1. 物理内存的某些部分可以标记为_受保护_地址空间，只能由 [OS](#sec-memory-manager) 的超级用户模式访问。页表被放置在这个受保护的地址空间中，以确保用户进程不能修改任何页表（包括其自身的页表）。
+1. 虚拟内存系统的灵活放置策略意味着，分配给进程的物理页不必在内存中按顺序分配。映射由“内存管理器”（即 [OS](/courses/cs61c/learn/lec36#学习成果-1)）有意决定，它组织页表，使得所有在进程之间_不应_共享的虚拟页都映射到不相交的物理页。
+1. 我们还在 fig-page-table-process-share 中看到，某些进程可以共享物理页。页表项中的[写保护位](#写保护位)（写访问位）可以实现两个进程之间有限的数据共享。
+1. 物理内存的某些部分可以标记为_受保护_地址空间，只能由 [OS](/courses/cs61c/learn/lec36#学习成果-1) 的超级用户模式访问。页表被放置在这个受保护的地址空间中，以确保用户进程不能修改任何页表（包括其自身的页表）。
 
 [^wiki]: 在 [Wikipedia](https://en.wikipedia.org/wiki/Memory_protection) 上了解更多关于内存保护的内容。
 
@@ -160,7 +160,7 @@
 页表项使用一个 **有效位** 来指示该页是在内存（DRAM）中还是仅在磁盘上。每次内存访问时，首先检查页表项是否有效。
 
 * 如果有效位为 **置位**（开启），则该页在内存中。可以读取该项的物理页号，并将其用于地址转换。
-* 如果有效位 **未置位**（关闭），则该页在磁盘上。会触发 [缺页异常](#sec-memory-manager)。一段时间后，该页从磁盘复制到内存中。由于该页现在位于物理内存中，相应的页表项（针对该页的虚拟页号）会更新为物理页号并置位有效位。
+* 如果有效位 **未置位**（关闭），则该页在磁盘上。会触发 [缺页异常](/courses/cs61c/learn/lec36#学习成果-1)。一段时间后，该页从磁盘复制到内存中。由于该页现在位于物理内存中，相应的页表项（针对该页的虚拟页号）会更新为物理页号并置位有效位。
 
 #### 脏位
 
@@ -169,7 +169,7 @@
 * 如果脏位**已设置**，将换出的页面写回磁盘。
 * 如果脏位**未设置**，不执行磁盘写入。
 
-在[按需分页](#sec-demand-paging)系统中，新建的页表的所有有效位均未设置（关闭）。
+在[按需分页](/courses/cs61c/learn/lec36#按需分页)系统中，新建的页表的所有有效位均未设置（关闭）。
 
 #### 写保护位
 
@@ -179,7 +179,7 @@
 
 **写保护位**，也称为**写访问位**，可以保护页面不被写入。这使进程能够以有限的方式共享信息。摘自 P&H 5.7：“为了让另一个进程（例如 P1）读取进程 P2 拥有的页面，P2 会请求操作系统在 P1 的地址空间中为一个虚拟页面创建页表项，该页表项指向 P2 想要共享的同一个物理页面。如果这是 P2 的意愿，操作系统可以使用写保护位来阻止 P1 写入数据。”常见的写保护应用包括库代码、系统数据等。
 
-如果进程试图写入受保护的页面，从而违反写保护策略，就会触发操作系统异常。要详细了解“内存管理器”，请参阅[本节](#sec-memory-manager)。
+如果进程试图写入受保护的页面，从而违反写保护策略，就会触发操作系统异常。要详细了解“内存管理器”，请参阅[本节](/courses/cs61c/learn/lec36#学习成果-1)。
 
 ### 层次化页表
 
@@ -217,7 +217,7 @@
 
 >
 
-考虑[地址转换](#block-address-translation)，它曾在[更早的一节](#sec-vm-address-translation)中讨论过。如果我们有一个 1-MiB 的页表和 128-KiB 的 L1 缓存，那么页表必须存储在内存中，而不是缓存中。
+考虑[地址转换](/courses/cs61c/learn/lec36#学习成果)，它曾在[更早的一节](/courses/cs61c/learn/lec36#学习成果)中讨论过。如果我们有一个 1-MiB 的页表和 128-KiB 的 L1 缓存，那么页表必须存储在内存中，而不是缓存中。
 
 > **注意**：访问内存层次结构
 >
@@ -236,7 +236,7 @@
 
 [^page-table-walk]: “遍历”这一术语在多级页表中更有意义，因为在每次地址转换时都会访问多级页表。多级页表不在本课程范围内。
 
-![](https://notes.cs61c.org/content/vm/images/page-table-process-access.png)
+![](/learn/cs61c/assets/vm-page-table-process-access.webp)
 
 *在地址转换中，每条加载或存储指令都可能需要两次访问内存。*
 
@@ -245,7 +245,7 @@
 1. **地址转换**：为频繁使用或最近使用的页表项使用缓存。
 1. **数据访问**：将块从主存复制到缓存。
 
-为了解决后者，请参见我们关于[缓存](#sec-cache-terminology)的单元以及我们的[下一节](#sec-pipt)。为了解决前者，本节我们介绍**转换后备缓冲区**。
+为了解决后者，请参见我们关于[缓存](/courses/cs61c/learn/lec27#学习目标)的单元以及我们的[下一节](#学习成果-1)。为了解决前者，本节我们介绍**转换后备缓冲区**。
 
 ### 转换后备缓冲区
 
@@ -253,7 +253,7 @@
 
 如 fig-tlb-page-table 所示，TLB 存储当前进程页表的一部分地址转换。TLB 利用局部性，存储最近访问过的转换。
 
-![](https://notes.cs61c.org/content/vm/images/tlb-page-table.png)
+![](/learn/cs61c/assets/vm-tlb-page-table.webp)
 
 *转换后备缓冲器（TLB）存储地址转换的一个子集。*
 
@@ -276,14 +276,14 @@ $$
 如果 TLB“命中”，则不会发生页表遍历，这意味着我们在地址转换时避免访问内存。常见的 TLB 设计：
 
 * 32-128 个条目
-* [全相联](#sec-fully-associative-policy)，[^tlb-tio] 通过最小化冲突条目来增加 TLB Reach。
+* [全相联](/courses/cs61c/learn/lec27#放置策略)，[^tlb-tio] 通过最小化冲突条目来增加 TLB Reach。
 * FIFO 或随机替换策略
 
 [^tlb-tio]: 在本课程中，我们将假设 TLB 是全相联的。然而在实践中，一些 TLB 设计是组相联的。在这些情况下，虚拟页号被拆分为 TLB 标记和 TLB 组索引：后者用于确定组的索引；前者用于确定组内匹配的路。这种低相联度的 TLB 设计可以支持地址转换中的其他优化；详情请参见 P&H _Computer Architecture_ 和后续课程。
 
 > **注意**：每个核一个 TLB
 >
-> 每个核只有一个 TLB（“the” TLB），但每个进程有一个页表。回想一下，多个进程可以通过操作系统的[上下文切换](#sec-context-switch)并发运行。不同进程如何才能高效地使用 TLB？
+> 每个核只有一个 TLB（“the” TLB），但每个进程有一个页表。回想一下，多个进程可以通过操作系统的[上下文切换](/courses/cs61c/learn/lec32#the-os-thread-context-switch)并发运行。不同进程如何才能高效地使用 TLB？
 >
 > **简单**：当操作系统执行上下文切换以运行不同进程时，操作系统通过使 TLB 的所有项无效来冲刷整个 TLB。这种方法使 TLB 硬件保持简单。然而，在上下文切换之后，当前运行的进程将需要重新填充 TLB，这会因地址转换而产生缺失。
 >
@@ -295,7 +295,7 @@ $$
 
 让我们通过考虑 fig-tlb-case0-setup 中的玩具场景来关注地址转换的性能。注意，**没有内存缓存**，即所有数据访问都必须访问内存。
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case0-setup.png)
+![](/learn/cs61c/assets/vm-tlb-case0-setup.webp)
 
 *此场景的内存层次结构布局。两个进程（firefox 和 intellij）的页表以及一部分页存储在内存中。其他页在磁盘上。有一个 TLB。没有内存缓存。*
 
@@ -314,9 +314,9 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 
 1. 所请求的 VPN 在 TLB 中（例如，它最近被访问过），因此我们从 TLB 条目中取出 PPN，并转换得到的物理地址。
 
-地址转换只访问 TLB，几乎瞬间完成，[大约](#fig-3-locality)为一个时钟周期的量级。
+地址转换只访问 TLB，几乎瞬间完成，[大约](/courses/cs61c/learn/lec09#寄存器)为一个时钟周期的量级。
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case1-tlb-hit.png)
+![](/learn/cs61c/assets/vm-tlb-case1-tlb-hit.webp)
 
 *情况 1 是最佳情况：TLB 命中。因为对应的物理页在 TLB 中可用，所以地址转换不需要访问内存。*
 
@@ -328,11 +328,11 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 
 地址转换会访问 TLB 和内存，因此需要［大约］(#fig-3-locality)一百个时钟周期。
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case2-tlb-miss.png)
+![](/learn/cs61c/assets/vm-tlb-case2-tlb-miss.webp)
 
 *情况 2 是稍差的情形：TLB 缺失。不过，由于物理页面在内存中，页表项有效。地址转换需要访问主存。*
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case2-pt-walk.png)
+![](/learn/cs61c/assets/vm-tlb-case2-pt-walk.webp)
 
 *情况 2：在进入数据访问步骤之前，用最近的转换（即本次转换）更新 TLB。*
 
@@ -349,11 +349,11 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 
 地址转换会访问 TLB、内存和磁盘，因此大约需要 (#fig-3-locality) 一千个时钟周期。
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case3-page-fault.png)
+![](/learn/cs61c/assets/vm-tlb-case3-page-fault.webp)
 
 *情况 3 是最坏情况：缺页。物理页不在内存中，页表遍历不会得到有效的页表项，并且地址转换需要访问磁盘。*
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case3-update.png)
+![](/learn/cs61c/assets/vm-tlb-case3-update.webp)
 
 *情况 3：当磁盘从内存复制进来时，相应的页表项将用该转换更新。在进入数据访问步骤之前，用最新的转换（即这一个）更新 TLB。*
 
@@ -391,7 +391,7 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 
 我们终于，_终于_，准备好考虑对完整内存层次结构的访问了。这个内存层次结构如何提高性能？
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-full.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-full.webp)
 
 *完整的内存层次结构。现在，我们考虑对内存缓存、主存（主存储）和磁盘（二级存储）的访问。*
 
@@ -401,16 +401,16 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 
 为了将虚拟内存与缓存进行比较，让我们考虑图 fig-memory-hierarchy-horizontal 所示的内存层次结构的水平视图。
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-horizontal.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-horizontal.webp)
 
 *层次结构中左侧的层更靠近 CPU，访问速度更快；当我们向右移动时，模块离 CPU 越来越远，访问速度也慢得多。*
 
 **术语：内存单位**。块、页、字、字节都是内存层次结构中的单位。在上面的 fig-memory-hierarchy-horizontal 中：
 
-* **缓存**从主存复制 _块_（或行）。在[现代系统](#block-cache-size)上，块为 64B 或 128B。
-* **内存**被组织为 _页_。这些页从磁盘复制而来。在[现代](#code-hive-memory) [系统](#code-m4-memory)上，页为 4-16 KiB。
+* **缓存**从主存复制 _块_（或行）。在[现代系统](/courses/cs61c/learn/lec27#关键缓存术语)上，块为 64B 或 128B。
+* **内存**被组织为 _页_。这些页从磁盘复制而来。在[现代](/courses/cs61c/learn/lec36#分页内存) [系统](/courses/cs61c/learn/lec36#分页内存)上，页为 4-16 KiB。
 
-**数据的副本**。回想一下我们在[上一节](#sec-memory-hierarchy-copy)中首次探讨内存层次结构的其他层次时所学到的内容：
+**数据的副本**。回想一下我们在[上一节](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy-copy)中首次探讨内存层次结构的其他层次时所学到的内容：
 
 > 此处官方笔记嵌入了另一节的内容（#sec-memory-hierarchy-copy），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/vm/>
 
@@ -418,13 +418,13 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 * **主存**是磁盘上数据的“快速”访问副本。
 * 在 fig-memory-hierarchy-copy 中，
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-copy.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-copy.webp)
 
 *L1 缓存中的 🙂 数据也存在于 L2 缓存的一个块中、主存的一个物理页上，以及一个磁盘页上。*
 
-回想[较早的一节](#sec-page-table)，页表**不包含数据**；它们帮助转换地址并支持[按需分页](#sec-demand-paging)。
+回想[较早的一节](#学习目标)，页表**不包含数据**；它们帮助转换地址并支持[按需分页](/courses/cs61c/learn/lec36#按需分页)。
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-pt.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-pt.webp)
 
 *在按需分页中，磁盘上的页仅在进程需要时才加载到内存中。每个页的位置由页表中的状态位跟踪——这里，是每个页表项中的有效位，并结合物理页号（如果有效位被置位）。*
 
@@ -449,7 +449,7 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 * 我们应该在什么时候转换虚拟地址？
 * 在一次内存引用中，我们应该首先访问什么？
 
-![](https://notes.cs61c.org/content/vm/images/pipt-cloud.png)
+![](/learn/cs61c/assets/vm-pipt-cloud.webp)
 
 *综合起来：我们访问各项内容的顺序是什么？该场景假设只有一层缓存。*
 
@@ -457,7 +457,7 @@ Firefox，当前活动进程，请求地址 `0x00004ABC` 处的数据：
 
 [^tlb-tio]: 在低相联度 TLB 中，虚拟页号被拆分为 TLB 标记和 TLB 组索引；然后，TLB 通过这个“虚拟组索引”进行索引。
 
-![](https://notes.cs61c.org/content/vm/images/pipt.png)
+![](/learn/cs61c/assets/vm-pipt.webp)
 
 *物理索引、物理标记的缓存。*
 
@@ -466,7 +466,7 @@ PIPT 缓存设计决定了访问顺序，如 fig-pipt-full 所示：
 1. **地址转换**：首先将虚拟地址转换为物理地址。
 2. **数据访问**：使用物理地址访问内存层次结构中的数据。
 
-![](https://notes.cs61c.org/content/vm/images/pipt-full.png)
+![](/learn/cs61c/assets/vm-pipt-full.webp)
 
 *使用 PIPT 缓存时，地址转换会先发生。此内存场景假设只有一层缓存。*
 
@@ -501,7 +501,7 @@ PIPT 缓存设计决定了访问顺序，如 fig-pipt-full 所示：
 
 > **注**：复习 AMAT
 >
-> 复习我们关于[平均内存访问时间](#sec-amat)的一节。
+> 复习我们关于[平均内存访问时间](/courses/cs61c/learn/lec26#平均内存访问时间)的一节。
 >
 
 从高层来看，参见 tab-amat-cache-vm。

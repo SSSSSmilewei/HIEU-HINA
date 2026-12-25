@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc142b",
-  "title": "Roller Coaster",
+  "title": "过山车",
+  "titleEn": "Roller Coaster",
   "kind": "io",
   "languages": [
     "c",
@@ -573,6 +574,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "N friends of Takahashi has come to a theme park.\n\nTo ride the most popular roller coaster in the park, you must be at least K centimeters tall.\n\nThe $i-th$ friend is h_i centimeters tall.\n\nHow many of the Takahashi's friends can ride the roller coaster?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nh_1 $h_2 \\ldots h_N$\n\n### Output\n\nPrint the number of people among the Takahashi's friends who can ride the roller coaster.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 150\n150 140 100 200\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n1 500\n499\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n5 1\n100 200 300 400 500\n\nOutput:\n5\n```\n\n### Note\n\n### Constraints\n\n* $1 \\le N \\le 10^5$\n* $1 \\le K \\le 500$\n* $1 \\le h_i \\le 500$\n* All values in input are integers.\n",
+  "statementEn": "N friends of Takahashi has come to a theme park.\n\nTo ride the most popular roller coaster in the park, you must be at least K centimeters tall.\n\nThe i-th friend is $h_i$ centimeters tall.\n\nHow many of the Takahashi's friends can ride the roller coaster?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nh_1 $h_2 \\ldots h_N$\n\n### Output\n\nPrint the number of people among the Takahashi's friends who can ride the roller coaster.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 150\n150 140 100 200\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n1 500\n499\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\n5 1\n100 200 300 400 500\n\nOutput:\n5\n```\n\n### Note\n\n### Constraints\n\n* $1 \\le N \\le 10^5$\n* $1 \\le K \\le 500$\n* $1 \\le h_i \\le 500$\n* All values in input are integers.\n",
   "rating": 500
 }

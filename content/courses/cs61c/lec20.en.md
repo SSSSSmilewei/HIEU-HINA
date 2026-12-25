@@ -14,9 +14,9 @@
 
 >
 
-In this chapter, we will design a RISC-V processor and connect the software and hardware parts of our CS 61C story. In the [below figure](#fig-great-idea-1), this chapter designs the hardware that can actually execute RISC-V code. 
+In this chapter, we will design a RISC-V processor and connect the software and hardware parts of our CS 61C story. In the [below figure](#learning-outcomes), this chapter designs the hardware that can actually execute RISC-V code. 
 
-![Layered abstraction diagram: compiler, assembler, then machine code above an ISA line, with hardware architecture and logic circuits below. The right side shows matching examples from C and RISC-V assembly through binary, a processor block diagram, and NAND gate logic.](https://notes.cs61c.org/content/datapath/#fig-great-idea-1)
+![Layered abstraction diagram: compiler, assembler, then machine code above an ISA line, with hardware architecture and logic circuits below. The right side shows matching examples from C and RISC-V assembly through binary, a processor block diagram, and NAND gate logic.](/learn/cs61c/assets/great-ideas-1-abstraction.webp)
 
 *Great Idea #1: Abstraction.*
 
@@ -29,7 +29,7 @@ There are **many** such variations of RISC-V processor hardware; we will discuss
 > Before we continue, remember that we emphasize parallelism in this course. Even at the hardware level, all gates operate in parallel, and state elements are all synchronized to the same clock. This means that these functional units are all operating in parallel!
 >
 
-![Modern machine-structures stack highlighting parallelism: software layers above ISA, hardware organization below, with explicit multicore, vector, and accelerator-style parallel components.](https://notes.cs61c.org/content/datapath/../great-ideas/images/new-school-machine-structures.png)
+![Modern machine-structures stack highlighting parallelism: software layers above ISA, hardware organization below, with explicit multicore, vector, and accelerator-style parallel components.](/learn/cs61c/assets/great-ideas-new-school-machine-structures.webp)
 
 *"New-School" Machine Structures leverage parallelism in both software and hardware.*
 
@@ -37,7 +37,7 @@ If we execute a single instruction on a single clock cycle, combinational logic 
 
 ### Datapath vs. Control
 
-To build a processor, recall the basic computer layout below (from a [previous chapter](#sec-architecture-elements)). The processor on the left of the figure is the active part of the computer that does all the work. It accesses memory to read/write data, it executes instructions, and it makes decisions on which instruction to execute next.
+To build a processor, recall the basic computer layout below (from a [previous chapter](/courses/cs61c/learn/lec09#learning-outcomes-1)). The processor on the left of the figure is the active part of the computer that does all the work. It accesses memory to read/write data, it executes instructions, and it makes decisions on which instruction to execute next.
 
 > Here the official notes embed content from another section (#fig-von-neumann); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/datapath/>
 
@@ -52,20 +52,20 @@ Inside the processor, there are two main components:
 
 One analogy comes from the operation of the [International Space Station](https://en.wikipedia.org/wiki/International_Space_Station) (ISS). The space station is like the datapath that has all the hardware needed to perform operations in space. Mission control is on the Earth and, given some data from the space station, sends directions back to the ISS. Both the space station and mission control have computers (e.g., combinational logic) and state, and both are needed to ensure correct operation of the International Space Station as a system.
 
-![Photo of the International Space Station used as an analogy for the processor datapath as hardware that performs operations.](https://notes.cs61c.org/content/datapath/images/space-iss.jpg)
+![Photo of the International Space Station used as an analogy for the processor datapath as hardware that performs operations.](/learn/cs61c/assets/datapath-space-iss.webp)
 
 *The RISC-V datapath is like a space station.*
 
-![Photo of mission-control operators used as an analogy for control logic that directs datapath actions.](https://notes.cs61c.org/content/datapath/images/space-mission-control.jpg)
+![Photo of mission-control operators used as an analogy for control logic that directs datapath actions.](/learn/cs61c/assets/datapath-space-mission-control.webp)
 
 *The RISC-V control logic is like mission control.*
 
 ### Single-Cycle Processor
 
-A CPU is a complex digital logic system that updates state using combinational logic. It has two types of elements (discussed in the [next section](#sec-state-elements)):
+A CPU is a complex digital logic system that updates state using combinational logic. It has two types of elements (discussed in the [next section](#learning-outcomes-1)):
 
-* [State elements](#sec-state-elements) that contain state, e.g., registers, memory, etc.
-* Combinational Logic Blocks that operate on data values, e.g., [ALU](#sec-alu), [muxes](#sec-mux), combinational logic, etc.
+* [State elements](#learning-outcomes-1) that contain state, e.g., registers, memory, etc.
+* Combinational Logic Blocks that operate on data values, e.g., [ALU](/courses/cs61c/learn/lec19#learning-outcomes-2), [muxes](/courses/cs61c/learn/lec19#learning-outcomes), combinational logic, etc.
 
 Our goal for this chapter is to design a **single-cycle processor** that **executes one instruction each cycle**, starting from fetching the instruction all the way to updating the PC for the next instruction.
 
@@ -76,9 +76,9 @@ Our goal for this chapter is to design a **single-cycle processor** that **execu
 
 Theoretically, to design our CPU we could implement something like fig-monolithic-datapath. We could make a "finite" state machine that considers every instruction as a separate state, then specifies combinational logic for transitioning to every other possible instruction.
 
-![Strawman monolithic CPU datapath drawn as one bulky logic blob connected to state elements, illustrating why per-instruction hardware duplication is impractical.](https://notes.cs61c.org/content/datapath/images/monolithic-datapath.png)
+![Strawman monolithic CPU datapath drawn as one bulky logic blob connected to state elements, illustrating why per-instruction hardware duplication is impractical.](/learn/cs61c/assets/datapath-monolithic-datapath.webp)
 
-*A strawman, bulky approach to implementing our datapath. We discuss the state elements listed in the figure in the [next section](#sec-state-elements).*
+*A strawman, bulky approach to implementing our datapath. We discuss the state elements listed in the figure in the [next section](#learning-outcomes-1).*
 
 > **Note:** Problem: A single "monolithic" block would be bulky and inefficient
 >
@@ -95,34 +95,34 @@ The benefit of this approach is two-fold:
 
 > **Note:** Five steps to a RISC-V instruction
 >
-> 1. **Instruction Fetch (`IF`)**: Fetch the instruction from [memory](#sec-element-imem) and increment the [program counter](#sec-element-pc).
-> 1. **Instruction Decode (`ID`)**: Determine the operation from the bits of the instruction and read registers from the [register file](#sec-element-regfile).
-> 1. **Execute (`EX`)**: Use the [Arithmetic Logic Unit (ALU)](#sec-alu) to perform the operation.
-> 1. **Memory Access (`MEM`)**: Load data from [memory](#sec-element-dmem), or store data[^mem-phase] to memory.
-> 1. **Write Back (`WB`)**: Write back[^wb-phase] to the [register file](#sec-element-regfile).
+> 1. **Instruction Fetch (`IF`)**: Fetch the instruction from [memory](#imem-instruction-memory) and increment the [program counter](#program-counter).
+> 1. **Instruction Decode (`ID`)**: Determine the operation from the bits of the instruction and read registers from the [register file](#register-file-regfile).
+> 1. **Execute (`EX`)**: Use the [Arithmetic Logic Unit (ALU)](/courses/cs61c/learn/lec19#learning-outcomes-2) to perform the operation.
+> 1. **Memory Access (`MEM`)**: Load data from [memory](#dmem-data-memory), or store data[^mem-phase] to memory.
+> 1. **Write Back (`WB`)**: Write back[^wb-phase] to the [register file](#register-file-regfile).
 
 In the single-cycle datapath, all phases of one RV32I instruction will execute within the same cycle[^mem-phase][^wb-phase]: Instruction Fetch (`IF`) starts on the first rising edge of a clock, and Write Back (`WB`) finishes[^wb-phase] the final result on the next rising edge.
 
 > **Note:** Not all steps are needed for every instruction!
 >
-> For example, our [R-Type instructions](#sec-datapath-r-type), does not need memory access, and [stores](#sec-datapath-load-store) do not need to write back to the register file. Nevertheless, across the different RISC-V instruction formats, the actions are largely the same, regardless of the exact instruction. From P&H 4.1:
+> For example, our [R-Type instructions](#learning-outcomes-2), does not need memory access, and [stores](/courses/cs61c/learn/lec21#learning-outcomes) do not need to write back to the register file. Nevertheless, across the different RISC-V instruction formats, the actions are largely the same, regardless of the exact instruction. From P&H 4.1:
 >
 > > The simplicity and regularity of the RISC-V instruction set simplify the implementation by making the execution of many of the instruction classes similar.
 >
 
-[^mem-phase]: It is more accurate to say that during `MEM`, we setup the data to store back to `DMEM` by ensuring that the input to `DMEM` is stable before the next rising edge of the clock. Then, on the rising edge, `MEM` stores the correct value to memory. See more: [DMEM](#sec-element-dmem)
+[^mem-phase]: It is more accurate to say that during `MEM`, we setup the data to store back to `DMEM` by ensuring that the input to `DMEM` is stable before the next rising edge of the clock. Then, on the rising edge, `MEM` stores the correct value to memory. See more: [DMEM](#dmem-data-memory)
 
-[^wb-phase]: For our single-cycle datapath, it is more accurate to say that during `WB`, we set up the value to write back to the Register File by ensuring that the input D of register `rd` is stable at setup time, before the next rising edge of the clock. Then, on the rising edge, the register `rd` takes this value, then after a clk-to-q delay, has the correct value on its output Q. See more: [RegFile](#sec-element-regfile)
+[^wb-phase]: For our single-cycle datapath, it is more accurate to say that during `WB`, we set up the value to write back to the Register File by ensuring that the input D of register `rd` is stable at setup time, before the next rising edge of the clock. Then, on the rising edge, the register `rd` takes this value, then after a clk-to-q delay, has the correct value on its output Q. See more: [RegFile](#register-file-regfile)
 
 In the next section, we introduce the key elements of a RISC-V **datapath**. For now, we share fig-five-step-single-cycle-datapath and let you guess at the meaning of each hardware block.
 
-![Single-cycle datapath overview labeled by IF, ID, EX, MEM, and WB showing state elements, ALU and mux paths across one instruction cycle.](https://notes.cs61c.org/content/datapath/images/five-step-single-cycle-datapath.png)
+![Single-cycle datapath overview labeled by IF, ID, EX, MEM, and WB showing state elements, ALU and mux paths across one instruction cycle.](/learn/cs61c/assets/datapath-five-step-single-cycle-datapath.webp)
 
-*Five steps of a single-cycle datapath. See [this section](#sec-state-elements) for descriptions of each hardware block.*
+*Five steps of a single-cycle datapath. See [this section](#learning-outcomes-1) for descriptions of each hardware block.*
 
 We emphasize the layer of abstraction between datapath and control with fig-five-step-single-cycle-control below. The control logic selects "needed" datapath lines based on the instruction. The control logic specifies if data needs to be written to memory or registers, which arithmetic or logical operation to execute, selectors for MUXes, etc.
 
-![Same five-step datapath annotated with control influence, highlighting how control signals select active data paths for each instruction.](https://notes.cs61c.org/content/datapath/images/five-step-single-cycle-control.png)
+![Same five-step datapath annotated with control influence, highlighting how control signals select active data paths for each instruction.](/learn/cs61c/assets/datapath-five-step-single-cycle-control.webp)
 
 *As the datapath computes values, the control logic selects the necessary values needed to execute the instruction.*
 
@@ -163,8 +163,8 @@ Finally, we note that this single-cycle approach is not practical, since the clo
 
 As mentioned in the previous section, a CPU has two types of elements, reflecting the design of many digital logic systems.
 
-* [State elements](#sec-state-elements) that contain state: registers and memory
-* Combinational Logic Blocks that operate on data values: [ALU](#sec-alu), other combinational logic, etc.
+* [State elements](#learning-outcomes-1) that contain state: registers and memory
+* Combinational Logic Blocks that operate on data values: [ALU](/courses/cs61c/learn/lec19#learning-outcomes-2), other combinational logic, etc.
 
 In this section, we discuss the **state elements** needed in a RISC-V processor. We will discuss and introduce the combinational logic blocks as we build out the full datapath.
 
@@ -172,7 +172,7 @@ In this section, we discuss the **state elements** needed in a RISC-V processor.
 
 The Program Counter (PC) is a 32-bit register in fig-element-pc and holds the value of the **current instruction**, i.e., instruction to execute in the current clock cycle.
 
-![Program counter block: one N-bit register with data-in, write-enable, clock input, and N-bit data output.](https://notes.cs61c.org/content/datapath/images/element-pc.png)
+![Program counter block: one N-bit register with data-in, write-enable, clock input, and N-bit data output.](/learn/cs61c/assets/datapath-element-pc.webp)
 
 *The Program Counter, PC, is a single 32-bit register in the CPU.*
 
@@ -198,7 +198,7 @@ The Program Counter (PC) is a 32-bit register in fig-element-pc and holds the va
 
 The **Register File** (or RegFile) has 32 registers: register numbers `x0` to `x31`.
 
-![Register file block taking in a 32-bit wdata, 5-bit rd, 5-bit rs1 register value, and 5-bit rs2 register value inputs. The register block outputs two 32-bit rdata1 and rdata2 output values and is controlled by a RegWEn and clk signal.](https://notes.cs61c.org/content/datapath/images/element-regfile.png)
+![Register file block taking in a 32-bit wdata, 5-bit rd, 5-bit rs1 register value, and 5-bit rs2 register value inputs. The register block outputs two 32-bit rdata1 and rdata2 output values and is controlled by a RegWEn and clk signal.](/learn/cs61c/assets/datapath-element-regfile.webp)
 
 *The RegFile is symbolically written as RegFile and is composed of registers `x0` to `x31`.*
 
@@ -232,11 +232,11 @@ For this class, memory is "magic." Assume a 32-bit byte-addressed memory space, 
 
 For our single-cycle datapath, we must access memory **twice**: once during `IF` (Instruction Fetch) to read the instruction from memory, and once during `MEM` (Memory Access) if we load/store data from/to memory. We therefore need two memory blocks: IMEM and DMEM for instruction memory and data memory, respectively.[^imem-dmem-cache]
 
-[^imem-dmem-cache]: Under the hood, IMEM and DMEM are placeholders for L1 caches: `L1i`, `L1d`. See a [later section](#sec-multi-level-caches).
+[^imem-dmem-cache]: Under the hood, IMEM and DMEM are placeholders for L1 caches: `L1i`, `L1d`. See a [later section](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-multi-level-caches).
 
 The Data Memory block DMEM has edge-triggered writes, just like RegFile.
 
-![Data memory block with 32-bit address and 32-bit write-data inputs, MemRW and clk control signals, and 32-bit rdata output.](https://notes.cs61c.org/content/datapath/images/element-dmem.png)
+![Data memory block with 32-bit address and 32-bit write-data inputs, MemRW and clk control signals, and 32-bit rdata output.](/learn/cs61c/assets/datapath-element-dmem.webp)
 
 *The Data Memory block DMEM. Read operations behave like combinational logic, whereas write operations occur on the rising clock edge.*
 
@@ -255,7 +255,7 @@ The Data Memory block DMEM has edge-triggered writes, just like RegFile.
 
 > **Note:** Partial Loads and Stores
 >
-> We implement a more complicated DMEM block in our project; see the [Partial Loads and Stores section](#sec-datapath-partial-load-store).
+> We implement a more complicated DMEM block in our project; see the [Partial Loads and Stores section](/courses/cs61c/learn/lec21#partial-loads-and-stores-course-project-details).
 
 #### IMEM: Instruction Memory
 
@@ -263,7 +263,7 @@ The Instruction Memory block IMEM is a **read-only memory** that fetches instruc
 
 [^imem-foot]: We will need to write the instruction memory when we load the program, which we ignore for simplicity.
 
-![Instruction memory block with 32-bit address input and 32-bit instruction output, modeled as read-only combinational fetch logic. On the right, IMEM block signal.](https://notes.cs61c.org/content/datapath/images/element-imem.png)
+![Instruction memory block with 32-bit address input and 32-bit instruction output, modeled as read-only combinational fetch logic. On the right, IMEM block signal.](/learn/cs61c/assets/datapath-element-imem.webp)
 
 *In our CPU, the Instruction Memory block IMEM is read-only and behaves like combinational logic.*
 
@@ -294,7 +294,7 @@ The Instruction Memory block IMEM is a **read-only memory** that fetches instruc
 > 🎥 Official lecture video (YouTube): “[CS61C FA20] Lecture 18.3 - Single-Cycle CPU Datapath I: R-Type Add Datapath”<https://www.youtube.com/embed/f1cZGi4mZqo>
 
 >
-> Until 7:40. The add timing from 7:40 onwards is discussed in a [later section](#sec-instruction-timing).
+> Until 7:40. The add timing from 7:40 onwards is discussed in a [later section](/courses/cs61c/learn/lec22#learning-outcomes-1).
 
 > **Note**: 🎥 Lecture Video
 >
@@ -314,9 +314,9 @@ add ...
 
 > **Tip:** Review the `add` instruction
 >
-> * [The `add` instruction](#sec-rv-arithmetic)
-> * [R-Type instruction formats](#sec-r-type)
-> * [The Program Counter](#sec-rv-pc)
+> * [The `add` instruction](/courses/cs61c/learn/lec09#learning-outcomes-3)
+> * [R-Type instruction formats](/courses/cs61c/learn/lec13#learning-outcomes-1)
+> * [The Program Counter](/courses/cs61c/learn/lec11#learning-outcomes)
 
 In order to support `add` in our datapath, we consider the  two state elements changed by this instruction's operations:
 
@@ -326,14 +326,14 @@ In order to support `add` in our datapath, we consider the  two state elements c
 Other state elements:
 
 * IMEM: The processor must **read** the RV32I instruction from the read-only IMEM during the `IF` (Instruction Fetch) phase.
-* DMEM: The processor does not additionally access memory via a load or store. The `add` instruction does not participate in the `MEM` phase of [the five step process](#sec-five-steps).
+* DMEM: The processor does not additionally access memory via a load or store. The `add` instruction does not participate in the `MEM` phase of [the five step process](#5-steps-to-a-risc-v-instruction).
 
 > **Note:** Goal: Iteratively Build Processor
 > In these notes, we will iteratively build the processor, meaning we will introduce important combinational logic blocks as the processor supports more instructions. Some animations will therefore not include the entire datapath. For exercises involving the full datapath, see the end of this chapter.
 
-![Datapath variant for add-only execution with IMEM, PC, RegFile, and ALU active while DMEM is disconnected and unused.](https://notes.cs61c.org/content/datapath/images/add-no-dmem.png)
+![Datapath variant for add-only execution with IMEM, PC, RegFile, and ALU active while DMEM is disconnected and unused.](/learn/cs61c/assets/datapath-add-no-dmem.webp)
 
-*For now, we disconnect DMEM since it is unused for `add` (fig-add-no-dmem). We will add it back when we discuss [loads and stores](#sec-datapath-load-store).*
+*For now, we disconnect DMEM since it is unused for `add` (fig-add-no-dmem). We will add it back when we discuss [loads and stores](/courses/cs61c/learn/lec21#learning-outcomes).*
 
 ### Tracing the `add` Datapath
 
@@ -356,14 +356,14 @@ The `add` datapath. Use the menu bar to trace through the animation or download 
     * On the rising clock edge, the `pc` wire updates to the instruction to execute in this cycle. It feeds into IMEM which, after some delay, updates the `inst` output signal.
     * Increment the PC to the next instruction. The `pc` wire also feeds into a small adder that adds `4`. The output to this small adder is wired to the input of the `PC` register, set up and ready to update on the next rising clock edge.
 
-1. **Instruction Decode**: We only have one instruction, so decoding is simply decoding the specific bits to identify the registers. We use the green card and our [R-Type format](#tab-rv32i-types) to introduce a splitter on the `inst` signal to "index" into the RegFile as follows:
+1. **Instruction Decode**: We only have one instruction, so decoding is simply decoding the specific bits to identify the registers. We use the green card and our [R-Type format](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) to introduce a splitter on the `inst` signal to "index" into the RegFile as follows:
     * Wire `inst[7:11]` (bits 7 through 11, inclusive) to the `rd` input of RegFile.
     * Wire `inst[15:19]` to the `rs1` input of RegFile.
     * Wire `inst[20:24]` to the `rs2` input of RegFile.
 
     After some delay, the RegFile updates the `rdata1` and `rdata2` signals to the values of `R[rs1]` and `R[rs2]`, where `rs1` and `rs2` are determined from the instruction `inst`.
 
-1. **Execute**: Our ALU (see [below](#sec-datapath-alu)) should perform the *Addition* operation. For now, we just mark this block as an Adder. Feed in the two RegFile output signals into the `A` and `B` inputs of the "ALU" (marked as an Add block in anim-datapath-add). After some delay, the block's output signal is updated to the *sum* of the two input values.
+1. **Execute**: Our ALU (see [below](#arithmetic-logic-unit-alu)) should perform the *Addition* operation. For now, we just mark this block as an Adder. Feed in the two RegFile output signals into the `A` and `B` inputs of the "ALU" (marked as an Add block in anim-datapath-add). After some delay, the block's output signal is updated to the *sum* of the two input values.
 
 1. **Memory**: (We don't access memory, so skip this.)
 
@@ -389,7 +389,7 @@ Let's again consider the state elements changed by this instruction's operations
 
 `sub` is almost the same as `add`, except now the ALU subtracts. We implement the support for both `add` and `sub` by assuming more complexity in the Control Logic "block" (fig-sub-datapath).
 
-![Datapath for add and sub where control logic decodes instruction bits and drives ALUSel while register and PC paths remain the same.](https://notes.cs61c.org/content/datapath/images/sub-datapath.png)
+![Datapath for add and sub where control logic decodes instruction bits and drives ALUSel while register and PC paths remain the same.](/learn/cs61c/assets/datapath-sub-datapath.webp)
 
 *To implement `sub` and `add`, we update control logic.*
 
@@ -399,11 +399,11 @@ Let's again consider the state elements changed by this instruction's operations
 > * Outputs the `RegWEn` signal, connected to RegFile. Set as `1` to ensure we write `wdata` to `R[rd]`.
 > * Outputs `ALUSel` control signal, connected to ALU, which selects the ALU operation to output. Output an "add" or "sub" signal, depending on the instruction.
 
-How do we determine `add` or `sub`? Recall our discussion of [Design Decisions for R-Type](#tab-r-type): `add` and `sub` have the same `opcode` and `funct3` fields, but different `funct7` fields. Importantly, the `inst[30]` bit is `1` for `sub` and `0` for `add`.
+How do we determine `add` or `sub`? Recall our discussion of [Design Decisions for R-Type](/courses/cs61c/learn/lec13#design-decisions-for-r-type): `add` and `sub` have the same `opcode` and `funct3` fields, but different `funct7` fields. Importantly, the `inst[30]` bit is `1` for `sub` and `0` for `add`.
 
 ### Building an R-Type processor
 
-We can extend our reasoning above to build a processor that implements all [R-Type instructions](#tab-r-type):
+We can extend our reasoning above to build a processor that implements all [R-Type instructions](/courses/cs61c/learn/lec13#design-decisions-for-r-type):
 
 * Build an ALU that supports all R-Type arithmetic and logic operations on operands `R[rs1]` and `R[rs2]`.
 * Build a Control Logic block that use the instruction bits `inst` to select the appropriate ALU operations and set `ALUSel` accordingly.
@@ -412,9 +412,9 @@ We can extend our reasoning above to build a processor that implements all [R-Ty
 
 We encourage revisiting this section after reading a few more example datapath traces.
 
-In the [previous chapter](#sec-alu) we implemented a basic four-operation ALU. As shown in fig-element-alu and tab-alu-signals, the RISC-V ALU takes the same input and output, but the control signal `ALUSel` is much wider to accommodate the functionality needed for the full RISC-V datapath.
+In the [previous chapter](/courses/cs61c/learn/lec19#learning-outcomes-2) we implemented a basic four-operation ALU. As shown in fig-element-alu and tab-alu-signals, the RISC-V ALU takes the same input and output, but the control signal `ALUSel` is much wider to accommodate the functionality needed for the full RISC-V datapath.
 
-![ALU block symbol with inputs A, B, and ALUSel and output ALUResult, representing arithmetic and logic operations used across instruction types.](https://notes.cs61c.org/content/datapath/images/element-alu.png)
+![ALU block symbol with inputs A, B, and ALUSel and output ALUResult, representing arithmetic and logic operations used across instruction types.](/learn/cs61c/assets/datapath-element-alu.webp)
 
 *ALU Block.*
 
@@ -428,10 +428,10 @@ In the [previous chapter](#sec-alu) we implemented a basic four-operation ALU. A
 In the full RISC-V implementation, our ALU (fig-element-alu) must perform arithmetic for many signals:
 
 * Register-register arithmetic and logical operations for R-Type instructions
-* Register-immediate arithmetic and logical operations for [I-Type](#sec-datapath-i-type) instructions
-* Base + Immediate address computation for [loads and stores](#sec-datapath-load-store)
-* PC-relative address computation (See datapath for [Branches](#sec-datapath-b-type) and [Jumps](#sec-datapath-jump))
-* Upper immediate computation (see datapath for [U-Type](#sec-datapath-u-type))
+* Register-immediate arithmetic and logical operations for [I-Type](#learning-outcomes-3) instructions
+* Base + Immediate address computation for [loads and stores](/courses/cs61c/learn/lec21#learning-outcomes)
+* PC-relative address computation (See datapath for [Branches](/courses/cs61c/learn/lec21#learning-outcomes-1) and [Jumps](/courses/cs61c/learn/lec21#learning-outcomes-2))
+* Upper immediate computation (see datapath for [U-Type](/courses/cs61c/learn/lec21#learning-outcomes-3))
 
 #### Course Project Details
 
@@ -443,7 +443,7 @@ Below, we detail the ALU operations that must be implemented for the **course pr
 >
 > * The specified `ALUSel` values (e.g., that add has `ALUSel=0`)
 > * Support for general multiplication (not in the Base RV32I ISA)
-> * `bsel`, which is needed for our datapath's support for [U-Type](#sec-datapath-u-type).
+> * `bsel`, which is needed for our datapath's support for [U-Type](/courses/cs61c/learn/lec21#learning-outcomes-3).
 
 | `ALUSel` Value <br/>(for Project) | Operation | ALU Function |
 | :-- | :-- | :-- |
@@ -467,8 +467,8 @@ Below, we detail the ALU operations that must be implemented for the **course pr
 Observations/reminders:
 
 * When performing shifts, only the lower 5 bits of `B` are needed, because only shifts of up to 32 are supported.
-* The comparator component might be useful for implementing instructions that involve comparing inputs. See the [branch implementation](#sec-datapath-b-type) later in this chapter.
-* A multiplexer (MUX) might be useful when deciding between operation outputs (recall our [basic 4-operation ALU](#sec-alu)). Consider first processing the input for **all** operations first, and then outputting the one of your choice.
+* The comparator component might be useful for implementing instructions that involve comparing inputs. See the [branch implementation](/courses/cs61c/learn/lec21#learning-outcomes-1) later in this chapter.
+* A multiplexer (MUX) might be useful when deciding between operation outputs (recall our [basic 4-operation ALU](/courses/cs61c/learn/lec19#learning-outcomes-2)). Consider first processing the input for **all** operations first, and then outputting the one of your choice.
 * See general multiplication notes below.
 
 #### General Multiplication
@@ -515,18 +515,18 @@ To do so, we **reuse** what already exists in our R-Type datapath, then consider
   * We can keep the wire to ALU's input signal `A` unchanged.
   * We want to change the input signal `B` to be set to an immediate `imm` so that the ALU computes `alu = R[rs1] + imm`.
 
-![Datapath overlay for addi showing reused R-type paths and highlighted need for immediate generation and ALU input selection.](https://notes.cs61c.org/content/datapath/images/addi-cloud.png)
+![Datapath overlay for addi showing reused R-type paths and highlighted need for immediate generation and ALU input selection.](/learn/cs61c/assets/datapath-addi-cloud.webp)
 
 *`addi`: Reuse `PC = PC + 4` loop and ideally the "add" operation in the ALU.*
 
 We therefore need **additional logic** that, for I-Type instructions, feeds in an immediate `imm` to ALU input `B` (instead of `R[rs2]`, used for R-Type). fig-addi-new-blocks introduces the two new blocks and wires them to our existing datapath:
 
-1. A new **mux** selects the ALU input `B` based on a new control signal `BSel`. Read about muxes/multiplexors in a [previous section](#sec-mux).
+1. A new **mux** selects the ALU input `B` based on a new control signal `BSel`. Read about muxes/multiplexors in a [previous section](/courses/cs61c/learn/lec19#learning-outcomes).
     * Set `BSel` to `1` to pass in the immediate `imm`.
     * Set `Bsel` to `0` to pass in the register value `R[rs2]`.
 1. A new block, the **immediate generator**, generates a 32-bit value `imm` from the instruction bits `inst`.
 
-![Updated datapath introducing an ImmGen block and BSel mux feeding the ALU B input with either register data or immediate.](https://notes.cs61c.org/content/datapath/images/addi-new-blocks.png)
+![Updated datapath introducing an ImmGen block and BSel mux feeding the ALU B input with either register data or immediate.](/learn/cs61c/assets/datapath-addi-new-blocks.webp)
 
 *`addi`: Add the `BSel` mux and the `ImmGen` block.*
 
@@ -548,12 +548,12 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 
 *The `addi` datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/1P6cAJaZCHFy5jj-MFHh4L2hy7XHpCH47/edit?usp=sharing).*
 
-1. **Instruction Fetch**: Increment PC to next instruction (see [R-Type datapath](#sec-datapath-add)). Read the instruction `inst` from IMEM.
+1. **Instruction Fetch**: Increment PC to next instruction (see [R-Type datapath](#tracing-the-add-datapath)). Read the instruction `inst` from IMEM.
 
 1. **Instruction Decode**:
-    * Read `R[rs1]` from RegFile (see [R-Type](#sec-datapath-add)).
+    * Read `R[rs1]` from RegFile (see [R-Type](#tracing-the-add-datapath)).
     * Set up the destination register `rd` for writing.
-    * Build the immediate `imm`. For [I-Type instructions](#tab-i-type), wire the upper 12 bits of the instruction `inst[31:20]` to the input to the Immediate Generator block.
+    * Build the immediate `imm`. For [I-Type instructions](/courses/cs61c/learn/lec13#design-decisions-for-i-type), wire the upper 12 bits of the instruction `inst[31:20]` to the input to the Immediate Generator block.
     * Configure control logic.
         * Configure `ImmSel` to `I`-type immediates (for now, we only have one type of immediate).
         * Set `RegWEn` to `1`.
@@ -566,7 +566,7 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 
 1. **Memory**: (We don't access DMEM, so skip this.)
 
-1. **Write Back**: Write ALU output to the destination register by connecting `alu` to RegFile's `wdata` input (see [R-Type](#sec-datapath-add)).
+1. **Write Back**: Write ALU output to the destination register by connecting `alu` to RegFile's `wdata` input (see [R-Type](#tracing-the-add-datapath)).
 
     Around the next rising clock edge, `wdata`, `RegWEn`, and `rd` should be held stable through setup and hold time of RegFile.
 
@@ -591,10 +591,10 @@ We encourage revisiting this section after reading a few more example datapath t
 > * The immediate "type," based on the instruction format type: I-, S-, B-, J-, and U-Type.
 > * The immediate bits in the instruction, which depends on the instruction type.
 >
-> We recommend reviewing the "bit swirling" of immediates from a [previous section](#sec-imm-swirl).
+> We recommend reviewing the "bit swirling" of immediates from a [previous section](/courses/cs61c/learn/lec14#b-type-vs-i-type-s-type-immediate-formats).
 >
 
-![ImmGen block for I-type immediates: input is inst[31:20] and output is imm[31:0] using sign extension. Block is controlled by ImmSel control signal.](https://notes.cs61c.org/content/datapath/images/element-immgen.png)
+![ImmGen block for I-type immediates: input is inst[31:20] and output is imm[31:0] using sign extension. Block is controlled by ImmSel control signal.](/learn/cs61c/assets/datapath-element-immgen.webp)
 
 *Immediate Generator Block*
 
@@ -674,7 +674,7 @@ In the following subsections, we "iteratively" build the immediate generator to 
 
 First, suppose our datapath only supported immediates from I-Type instructions. In this case, the immediate generator would perform two operations as shown in fig-immgen-i-type.
 
-![Depiction of ImmGen for I-type and S-type using a mux to select low immediate bits while sharing sign extension and mid-bit wiring.](https://notes.cs61c.org/content/datapath/images/immgen-i-type.png)
+![Depiction of ImmGen for I-type and S-type using a mux to select low immediate bits while sharing sign extension and mid-bit wiring.](/learn/cs61c/assets/datapath-immgen-i-type.webp)
 
 *Immediate Generator Block: I-Type*
 
@@ -688,7 +688,7 @@ First, suppose our datapath only supported immediates from I-Type instructions. 
 
 Next, suppose our datapath supported immediates from both I-Type and S-Type instructions. The immediate generator must set the lower bits `imm[4:0]` based on the immediate type. In fig-immgen-i-s-type, we implement this selection with a MUX.
 
-![ImmGen for I-type and S-type with a mux routing scattered instruction bits and shared sign extension.](https://notes.cs61c.org/content/datapath/images/immgen-i-s-type.png)
+![ImmGen for I-type and S-type with a mux routing scattered instruction bits and shared sign extension.](/learn/cs61c/assets/datapath-immgen-i-s-type.webp)
 
 *Immediate Generator Block: I-Type, S-Type*
 
@@ -702,7 +702,7 @@ Next, suppose our datapath supported immediates from both I-Type and S-Type inst
 
 Finally, suppose our datapath supports I-Type, S-Type, and B-Type instructions. The immediate generator design is shown in fig-immgen-i-s-b-type, now with even more MUXes.
 
-![ImmGen for I-type, S-type, and B-type with multiple muxes routing scattered instruction bits, sign extension, and implicit zero placement.](https://notes.cs61c.org/content/datapath/images/immgen-i-s-b-type.png)
+![ImmGen for I-type, S-type, and B-type with multiple muxes routing scattered instruction bits, sign extension, and implicit zero placement.](/learn/cs61c/assets/datapath-immgen-i-s-b-type.webp)
 
 *Immediate Generator Block: I-Type, S-Type, B-Type*
 
@@ -712,7 +712,7 @@ Finally, suppose our datapath supports I-Type, S-Type, and B-Type instructions. 
 > 1. `imm[11]`: **Select** `inst[31]` if I-Type or S-Type, and `inst[7]` if B-Type.
 > 1. `imm[10:5]`: **Wire**. Directly connect the instruction bits `inst[30:25]` to the output `imm[10:5]`.
 > 1. `imm[4:1]`: **Select**. `inst[24:21]` if I-Type, and `inst[11:8]` if S- or B-Type.
-> 1. `imm[0]`: **Select**. `inst[20]` if I-Type, `inst[7]` if S-Type, and `0` ([implicit](#sec-implicit-zero-b-type)) if B-Type.
+> 1. `imm[0]`: **Select**. `inst[20]` if I-Type, `inst[7]` if S-Type, and `0` ([implicit](/courses/cs61c/learn/lec14#risc-v-extension-16-bit-instructions)) if B-Type.
 >
 
 #### Course Project Details

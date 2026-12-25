@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-373a",
-  "title": "Collecting Beats is Fun",
+  "title": "收集节拍真有趣",
+  "titleEn": "Collecting Beats is Fun",
   "kind": "io",
   "languages": [
     "c",

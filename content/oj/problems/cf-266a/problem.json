@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-266a",
-  "title": "Stones on the Table",
+  "title": "桌上的石头",
+  "titleEn": "Stones on the Table",
   "kind": "io",
   "languages": [
     "c",

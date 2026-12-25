@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-40b",
-  "title": "Repaintings",
+  "title": "重新涂色",
+  "titleEn": "Repaintings",
   "kind": "io",
   "languages": [
     "c",

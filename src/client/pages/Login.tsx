@@ -242,7 +242,9 @@ export function LoginPage({ onLogin }: { onLogin: (me: Me) => void }) {
         </form>
       ) : mode === "register" ? (
         closed ? (
-          <p className="small sub">当前未开放注册。</p>
+          <p className="small sub pretty">
+            当前未开放注册。想加入协会的本校新生，可以先<a href="/intro/?view=form">填写报名表</a>；其他情况请联系协会管理员。
+          </p>
         ) : (
           <form
             className="form"
@@ -273,6 +275,13 @@ export function LoginPage({ onLogin }: { onLogin: (me: Me) => void }) {
               <input className="input mono" value={invite} onChange={(e) => setInvite(e.target.value)} autoComplete="off" placeholder="xxxx-xxxx-xxxx" />
               <span className="hint xsmall">{kind === "campus" ? "本校同学，用学号注册" : "外校同学和老师，用用户名注册"}</span>
             </label>
+            {!invite.trim() && (
+              <p className="small sub pretty login-noinvite">
+                没有邀请码？{kind === "campus" ? "本校新生请先" : "邀请码由协会管理员发放，请向邀请你的同学或老师索取。本校新生请先"}
+                <a href="/intro/?view=form">填写报名表</a>
+                {kind === "campus" ? "，报名通过后，管理员会通过你填写的 QQ 或手机号联系你，并发送邀请码；已经加入协会的同学，请直接向管理员索取。" : "。"}
+              </p>
+            )}
             {registerFields}
             {newPasswordFields}
             <ErrorText error={error} />

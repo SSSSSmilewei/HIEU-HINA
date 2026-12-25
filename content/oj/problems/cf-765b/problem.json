@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-765b",
-  "title": "Code obfuscation",
+  "title": "代码混淆",
+  "titleEn": "Code obfuscation",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc103b",
-  "title": "String Rotation",
+  "title": "字符串旋转",
+  "titleEn": "String Rotation",
   "kind": "io",
   "languages": [
     "c",

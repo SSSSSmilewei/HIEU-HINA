@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-96b",
-  "title": "Lucky Numbers (easy)",
+  "title": "幸运数字（简单版）",
+  "titleEn": "Lucky Numbers (easy)",
   "kind": "io",
   "languages": [
     "c",

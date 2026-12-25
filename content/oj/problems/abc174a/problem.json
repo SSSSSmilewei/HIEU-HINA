@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc174a",
-  "title": "Air Conditioner",
+  "title": "空调",
+  "titleEn": "Air Conditioner",
   "kind": "io",
   "languages": [
     "c",

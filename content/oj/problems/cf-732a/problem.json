@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-732a",
-  "title": "Buy a Shovel",
+  "title": "购买铲子",
+  "titleEn": "Buy a Shovel",
   "kind": "io",
   "languages": [
     "c",

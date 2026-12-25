@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-139a",
-  "title": "Petr and Book",
+  "title": "Petr 与书",
+  "titleEn": "Petr and Book",
   "kind": "io",
   "languages": [
     "c",

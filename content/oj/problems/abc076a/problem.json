@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc076a",
-  "title": "Rating Goal",
+  "title": "评分目标",
+  "titleEn": "Rating Goal",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "Takahashi is a user of a site that hosts programming contests.\nWhen a user competes in a contest, the rating of the $user (not$ necessarily an $integer) changes$ according to the performance of the user, as follows:\n\n* Let the current rating of the user be a.\n* Suppose that the performance of the user in the contest is b.\n* Then, the new rating of the user will be the avarage of a and b.\n\nFor example, if a user with rating 1 competes in a contest and gives performance 1000, $his/her$ new rating will be 500.5, the average of 1 and 1000.\n\nTakahashi's current rating is R, and he wants his rating to be exactly G after the next contest.\nFind the performance required to achieve it.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nR\nG\n\n### Output\n\nPrint the performance required to achieve the objective.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2002\n2017\n\nOutput:\n2032\n```\n\n**Example 2**\n\n```text\nInput:\n4500\n0\n\nOutput:\n-4500\n```\n\n### Note\n\n### Constraints\n\n* $0 \\leq R$, $G \\leq 4500$\n* All input values are integers.\n",
+  "statementEn": "Takahashi is a user of a site that hosts programming contests.\nWhen a user competes in a contest, the rating of the user (not necessarily an integer) changes according to the performance of the user, as follows:\n\n* Let the current rating of the user be a.\n* Suppose that the performance of the user in the contest is b.\n* Then, the new rating of the user will be the avarage of a and b.\n\nFor example, if a user with rating 1 competes in a contest and gives performance 1000, his/her new rating will be 500.5, the average of 1 and 1000.\n\nTakahashi's current rating is R, and he wants his rating to be exactly G after the next contest.\nFind the performance required to achieve it.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nR\nG\n\n### Output\n\nPrint the performance required to achieve the objective.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2002\n2017\n\nOutput:\n2032\n```\n\n**Example 2**\n\n```text\nInput:\n4500\n0\n\nOutput:\n-4500\n```\n\n### Note\n\n### Constraints\n\n* $0 \\leq R$, $G \\leq 4500$\n* All input values are integers.\n",
   "rating": 600
 }

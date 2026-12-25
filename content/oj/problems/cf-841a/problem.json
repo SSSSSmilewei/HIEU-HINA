@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-841a",
-  "title": "Generous Kefa",
+  "title": "慷慨的 Kefa",
+  "titleEn": "Generous Kefa",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-166a",
-  "title": "Rank List",
+  "title": "排名表",
+  "titleEn": "Rank List",
   "kind": "io",
   "languages": [
     "c",

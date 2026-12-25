@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc130b",
-  "title": "Bounding",
+  "title": "弹跳",
+  "titleEn": "Bounding",
   "kind": "io",
   "languages": [
     "c",
@@ -568,6 +569,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "A ball will bounce along a number line, making $N + 1$ bounces. It will make the first bounce at coordinate $D_1 = 0$, and the $i-th$ $bounce (2 \\leq i \\leq N+1) at$ coordinate $D_i = D_{i-1} + L_{i-1}$.\n\nHow many times will the ball make a bounce where the coordinate is at most X?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN X\nL_1 L_2 ... $L_{N-1}$ L_N\n\n### Output\n\nPrint the number of times the ball will make a bounce where the coordinate is at most X.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 6\n3 4 5\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4 9\n3 3 3 3\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 100$\n* $1 \\leq L_i \\leq 100$\n* $1 \\leq X \\leq 10000$\n* All values in input are integers.\n",
+  "statementEn": "A ball will bounce along a number line, making $N + 1$ bounces. It will make the first bounce at coordinate $D_1 = 0$, and the i-th bounce $(2 \\leq i \\leq N+1)$ at coordinate $D_i = D_{i-1} + L_{i-1}$.\n\nHow many times will the ball make a bounce where the coordinate is at most X?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN X\nL_1 L_2 ... $L_{N-1}$ L_N\n\n### Output\n\nPrint the number of times the ball will make a bounce where the coordinate is at most X.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 6\n3 4 5\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n4 9\n3 3 3 3\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 100$\n* $1 \\leq L_i \\leq 100$\n* $1 \\leq X \\leq 10000$\n* All values in input are integers.\n",
   "rating": 600
 }

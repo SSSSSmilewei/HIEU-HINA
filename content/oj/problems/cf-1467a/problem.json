@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1467a",
-  "title": "Wizard of Orz",
+  "title": "Orz 巫师",
+  "titleEn": "Wizard of Orz",
   "kind": "io",
   "languages": [
     "c",

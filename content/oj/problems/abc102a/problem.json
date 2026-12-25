@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc102a",
-  "title": "Multiple of 2 and N",
+  "title": "2 与 N 的倍数",
+  "titleEn": "Multiple of 2 and N",
   "kind": "io",
   "languages": [
     "c",

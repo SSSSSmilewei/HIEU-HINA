@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1146a",
-  "title": "Love \"A\"",
+  "title": "喜欢 \"A\"",
+  "titleEn": "Love \"A\"",
   "kind": "io",
   "languages": [
     "c",

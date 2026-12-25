@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc048b",
-  "title": "Between a and b ...",
+  "title": "a 与 b 之间……",
+  "titleEn": "Between a and b ...",
   "kind": "io",
   "languages": [
     "c",
@@ -578,6 +579,6 @@
   "tags": [
     "math"
   ],
-  "statementEn": "You are given nonnegative integers a and $b (a$ ≤ $b)$, and a positive integer x. Among the integers between a and b, inclusive, how many are divisible by x?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\na b x\n\n### Output\n\nPrint the number of the integers between a and b, inclusive, that are divisible by x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 8 2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n0 5 1\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n9 9 2\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n1 1000000000000000000 3\n\nOutput:\n333333333333333333\n```\n\n### Note\n\n* 0 ≤ a ≤ b ≤ 10^{18}\n* 1 ≤ x ≤ 10^{18}\n",
+  "statementEn": "You are given nonnegative integers a and b $(a ≤ b)$, and a positive integer x. Among the integers between a and b, inclusive, how many are divisible by x?\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\na b x\n\n### Output\n\nPrint the number of the integers between a and b, inclusive, that are divisible by x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 8 2\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n0 5 1\n\nOutput:\n6\n```\n\n**Example 3**\n\n```text\nInput:\n9 9 2\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n1 1000000000000000000 3\n\nOutput:\n333333333333333333\n```\n\n### Note\n\n* 0 ≤ a ≤ b ≤ 10^{18}\n* 1 ≤ x ≤ 10^{18}\n",
   "rating": 1100
 }

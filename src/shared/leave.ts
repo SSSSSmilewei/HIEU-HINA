@@ -19,6 +19,8 @@ export const MAX_LEAVE_SPAN = 31;
 /** 最多提前多久申请 */
 export const LEAVE_AHEAD_DAYS = 60;
 export const LEAVE_REASON_MAX = 300;
+/** 今晚已经签到，又要请今天的假 */
+export const SIGNED_TODAY = "你今天的晚自习已经签到，不需要再请今天的假。请把开始日期改到明天或以后";
 
 /** 1 是周一，7 是周日 */
 export function weekdayOf(day: string): number {

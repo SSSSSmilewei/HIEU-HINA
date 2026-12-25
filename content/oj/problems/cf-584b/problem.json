@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-584b",
-  "title": "Kolya and Tanya",
+  "title": "Kolya 与 Tanya",
+  "titleEn": "Kolya and Tanya",
   "kind": "io",
   "languages": [
     "c",

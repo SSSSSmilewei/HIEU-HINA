@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-336a",
-  "title": "Vasily the Bear and Triangle",
+  "title": "熊 Vasily 与三角形",
+  "titleEn": "Vasily the Bear and Triangle",
   "kind": "io",
   "languages": [
     "c",

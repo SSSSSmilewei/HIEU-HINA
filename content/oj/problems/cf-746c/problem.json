@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-746c",
-  "title": "Tram",
+  "title": "有轨电车",
+  "titleEn": "Tram",
   "kind": "io",
   "languages": [
     "c",

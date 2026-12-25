@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-746a",
-  "title": "Compote",
+  "title": "果汁",
+  "titleEn": "Compote",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc096a",
-  "title": "Day of Takahashi",
+  "title": "高桥日",
+  "titleEn": "Day of Takahashi",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "In AtCoder Kingdom, Gregorian calendar is used, and dates are written in the \"$year-month-day$\" order, or the \"$month-day$\" order without the year.\nFor example, May 3, 2018 is written as $2018-5-3$, or $5-3$ without the year.\n\nIn this country, a date is called Takahashi when the month and the day are equal as numbers. For example, $5-5$ is Takahashi.\nHow many days from $2018-1-1$ through $2018-a-b$ are Takahashi?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b\n\n### Output\n\nPrint the number of days from $2018-1-1$ through $2018-a-b$ that are Takahashi.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 5\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n2 1\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n11 30\n\nOutput:\n11\n```\n\n### Note\n\n## Constraints\n\n* a is an integer between 1 and $12 (inclusive)$.\n* b is an integer between 1 and $31 (inclusive)$.\n* $2018-a-b$ is a valid date in Gregorian calendar.\n",
+  "statementEn": "In AtCoder Kingdom, Gregorian calendar is used, and dates are written in the \"year-month-day\" order, or the \"month-day\" order without the year.\nFor example, May 3, 2018 is written as $2018-5-3$, or $5-3$ without the year.\n\nIn this country, a date is called Takahashi when the month and the day are equal as numbers. For example, $5-5$ is Takahashi.\nHow many days from $2018-1-1$ through $2018-a-b$ are Takahashi?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b\n\n### Output\n\nPrint the number of days from $2018-1-1$ through $2018-a-b$ that are Takahashi.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 5\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n2 1\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n11 30\n\nOutput:\n11\n```\n\n### Note\n\n## Constraints\n\n* a is an integer between 1 and 12 (inclusive).\n* b is an integer between 1 and 31 (inclusive).\n* $2018-a-b$ is a valid date in Gregorian calendar.\n",
   "rating": 600
 }

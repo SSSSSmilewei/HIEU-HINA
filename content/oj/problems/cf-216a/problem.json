@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-216a",
-  "title": "Tiling with Hexagons",
+  "title": "六边形瓷砖",
+  "titleEn": "Tiling with Hexagons",
   "kind": "io",
   "languages": [
     "c",

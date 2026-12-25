@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-831a",
-  "title": "Unimodal Array",
+  "title": "单峰数组",
+  "titleEn": "Unimodal Array",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc128a",
-  "title": "Apple Pie",
+  "title": "苹果派",
+  "titleEn": "Apple Pie",
   "kind": "io",
   "languages": [
     "c",

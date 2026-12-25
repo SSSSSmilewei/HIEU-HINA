@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-452a",
-  "title": "Eevee",
+  "title": "伊布",
+  "titleEn": "Eevee",
   "kind": "io",
   "languages": [
     "c",

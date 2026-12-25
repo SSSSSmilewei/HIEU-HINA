@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1131a",
-  "title": "Sea Battle",
+  "title": "海战",
+  "titleEn": "Sea Battle",
   "kind": "io",
   "languages": [
     "c",

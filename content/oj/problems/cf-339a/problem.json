@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-339a",
-  "title": "Helpful Maths",
+  "title": "有用的数学",
+  "titleEn": "Helpful Maths",
   "kind": "io",
   "languages": [
     "c",

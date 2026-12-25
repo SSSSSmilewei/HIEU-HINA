@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-476a",
-  "title": "Dreamoon and Stairs",
+  "title": "Dreamoon 与楼梯",
+  "titleEn": "Dreamoon and Stairs",
   "kind": "io",
   "languages": [
     "c",

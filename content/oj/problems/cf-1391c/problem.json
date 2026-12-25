@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1391c",
-  "title": "Cyclic Permutations",
+  "title": "循环排列",
+  "titleEn": "Cyclic Permutations",
   "kind": "io",
   "languages": [
     "c",

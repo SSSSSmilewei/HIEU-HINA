@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1191a",
-  "title": "Tokitsukaze and Enhancement",
+  "title": "时津风与强化",
+  "titleEn": "Tokitsukaze and Enhancement",
   "kind": "io",
   "languages": [
     "c",

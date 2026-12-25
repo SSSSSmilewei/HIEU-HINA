@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-263a",
-  "title": "Beautiful Matrix",
+  "title": "美丽矩阵",
+  "titleEn": "Beautiful Matrix",
   "kind": "io",
   "languages": [
     "c",

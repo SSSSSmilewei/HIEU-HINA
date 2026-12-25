@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-940b",
-  "title": "Our Tanya is Crying Out Loud",
+  "title": "我们的 Tanya 在大声哭泣",
+  "titleEn": "Our Tanya is Crying Out Loud",
   "kind": "io",
   "languages": [
     "c",

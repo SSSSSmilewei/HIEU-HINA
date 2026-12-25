@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc162b",
-  "title": "FizzBuzz Sum",
+  "title": "FizzBuzz 之和",
+  "titleEn": "FizzBuzz Sum",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc059c",
-  "title": "Sequence",
+  "title": "序列",
+  "titleEn": "Sequence",
   "kind": "io",
   "languages": [
     "c",
@@ -573,6 +574,6 @@
   "tags": [
     "greedy"
   ],
-  "statementEn": "You are given an integer sequence of length N. The $i-th$ term in the sequence is a_i. In one operation, you can select a term and either increment or decrement it by one.\n\nAt least how many operations are necessary to satisfy the following conditions?\n\n* For every $i (1$≤i≤$n)$, the sum of the terms from the $1-st$ through $i-th$ term is not zero.\n* For every $i (1$≤i≤$n-1)$, the sign of the sum of the terms from the $1-st$ through $i-th$ term, is different from the sign of the sum of the terms from the $1-st$ $through (i+1)-th$ term.\n\nConstraints\n\n* 2 ≤ n ≤ 10^5\n* |a_i| ≤ 10^9\n* Each a_i is an integer.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nn\na_1 a_2 ... a_n\n\n\nOutput\n\nPrint the minimum necessary count of operations.\n\nExamples\n\nInput\n\n4\n$1 -3$ 1 0\n\n\nOutput\n\n4\n\n\nInput\n\n5\n$3 -6$ $4 -5$ 7\n\n\nOutput\n\n0\n\n\nInput\n\n6\n-1 4 3 $2 -5$ 4\n\n\nOutput\n\n8",
+  "statementEn": "You are given an integer sequence of length N. The i-th term in the sequence is $a_i$. In one operation, you can select a term and either increment or decrement it by one.\n\nAt least how many operations are necessary to satisfy the following conditions?\n\n* For every i $(1≤i≤n)$, the sum of the terms from the 1-st through i-th term is not zero.\n* For every i $(1≤i≤n-1)$, the sign of the sum of the terms from the 1-st through i-th term, is different from the sign of the sum of the terms from the 1-st through $(i+1)$-th term.\n\nConstraints\n\n* 2 ≤ n ≤ 10^5\n* |a_i| ≤ 10^9\n* Each a_i is an integer.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nn\na_1 a_2 ... a_n\n\n\nOutput\n\nPrint the minimum necessary count of operations.\n\nExamples\n\nInput\n\n4\n$1 -3$ 1 0\n\n\nOutput\n\n4\n\n\nInput\n\n5\n$3 -6$ $4 -5$ 7\n\n\nOutput\n\n0\n\n\nInput\n\n6\n-1 4 3 $2 -5$ 4\n\n\nOutput\n\n8",
   "rating": 1400
 }

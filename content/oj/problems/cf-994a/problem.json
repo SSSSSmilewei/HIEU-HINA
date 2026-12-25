@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-994a",
-  "title": "Fingerprints",
+  "title": "指纹",
+  "titleEn": "Fingerprints",
   "kind": "io",
   "languages": [
     "c",

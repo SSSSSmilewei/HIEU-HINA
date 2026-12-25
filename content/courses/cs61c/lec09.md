@@ -15,7 +15,7 @@
 
 我们将深入到下一个抽象层次，介绍 RISC-V 指令集架构和 RISC-V 汇编语言。在课程早期，我们讨论了抽象的伟大思想（fig-great-idea-1）：将不同层次的抽象分层，以表示复杂的计算系统。
 
-![分层抽象示意图：编译器、汇编器，然后是位于 ISA 线之上的机器码，下方是硬件架构和逻辑电路。右侧展示了从 C 和 RISC-V 汇编到二进制的对应示例、处理器框图以及 NAND 门逻辑。](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/1-abstraction.png)
+![分层抽象示意图：编译器、汇编器，然后是位于 ISA 线之上的机器码，下方是硬件架构和逻辑电路。右侧展示了从 C 和 RISC-V 汇编到二进制的对应示例、处理器框图以及 NAND 门逻辑。](/learn/cs61c/assets/great-ideas-1-abstraction.webp)
 
 *伟大思想 #1：抽象。*
 
@@ -25,7 +25,7 @@
 
 这些层之间始终存在_定义良好的接口_。在本单元中，我们重点关注**指令集架构（ISA）**，它定义了软件如何与硬件对接。
 
-![从应用程序和操作系统，经过编译器和汇编器，向下到指令集架构横条的软件栈，下方硬件层涵盖处理器、内存、I/O、数据通路、数字与电路设计、晶体管以及制造。中心区域从数字设计到操作系统被高亮为本课程的重点。](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/old-school-machine-structures.png)
+![从应用程序和操作系统，经过编译器和汇编器，向下到指令集架构横条的软件栈，下方硬件层涵盖处理器、内存、I/O、数据通路、数字与电路设计、晶体管以及制造。中心区域从数字设计到操作系统被高亮为本课程的重点。](/learn/cs61c/assets/great-ideas-old-school-machine-structures.webp)
 
 *伟大思想 #1：抽象。*
 
@@ -116,11 +116,11 @@ RISC-V 极其流行有两个主要原因：它是**开源**且**免许可**的�
 
 为了学习 ISA，我们必须首先理解 fig-von-neumann，它展示了计算机的概念布局：
 
-* 一个**处理器**（例如，**中央处理器**，或 CPU），负责计算。处理器内部有一个**控制单元**和一个**数据通路**。数据通路的主要元素是**寄存器**和执行单元，通常称为**算术逻辑单元**（ALU）。我们将[很快](#sec-single-cycle)讨论所有这些细节。
+* 一个**处理器**（例如，**中央处理器**，或 CPU），负责计算。处理器内部有一个**控制单元**和一个**数据通路**。数据通路的主要元素是**寄存器**和执行单元，通常称为**算术逻辑单元**（ALU）。我们将[很快](#学习目标)讨论所有这些细节。
 * **主存**，负责长期数据存储。
 * **I/O 设备**，即输入/输出设备，如键盘、显示器等。
 
-![冯·诺依曼式机器的框图：一个处理器框包含控制与数据通路，其中有 PC、寄存器和 ALU；主存存储字节；标有地址、读数据、写数据和读写控制的箭头连接处理器与内存，并有独立的输入和输出路径通向内存。](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/von-neumann.png)
+![冯·诺依曼式机器的框图：一个处理器框包含控制与数据通路，其中有 PC、寄存器和 ALU；主存存储字节；标有地址、读数据、写数据和读写控制的箭头连接处理器与内存，并有独立的输入和输出路径通向内存。](/learn/cs61c/assets/great-ideas-von-neumann.webp)
 
 *基本计算机布局（参见：[冯·诺依曼架构](https://en.wikipedia.org/wiki/Von_Neumann_architecture)）。*
 
@@ -137,17 +137,17 @@ RISC-V 极其流行有两个主要原因：它是**开源**且**免许可**的�
 
 [^memory-laptop]: 现代笔记本电脑有 2-64 GB 内存。
 
-![延迟类比图，将内存层级从寄存器、缓存、RAM、磁盘到磁带映射为逐渐增加的纳秒延迟，并配以人类尺度的时间和距离隐喻，例如头部与校园、萨克拉门托、冥王星和仙女座星系。](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/3-locality.png)
+![延迟类比图，将内存层级从寄存器、缓存、RAM、磁盘到磁带映射为逐渐增加的纳秒延迟，并配以人类尺度的时间和距离隐喻，例如头部与校园、萨克拉门托、冥王星和仙女座星系。](/learn/cs61c/assets/great-ideas-3-locality.webp)
 
 *伟大思想 3：局部性原理 / 内存层级*
 
 ### 内存层级
 
-每个 ISA 都规定预定数量的硬件寄存器，并定义每个寄存器应如何用于指令执行。RISC-V 定义了 32 个寄存器；更多内容请阅读[下一节](#sec-rv32i-registers)。
+每个 ISA 都规定预定数量的硬件寄存器，并定义每个寄存器应如何用于指令执行。RISC-V 定义了 32 个寄存器；更多内容请阅读[下一节](#rv32i-寄存器)。
 
 请记住 (fig-3-memory-hierarchy) 中主要内存层级的图：
 
-![存储层次结构金字塔：狭窄的顶部从 CPU 核心、寄存器和 L1 到 L3 缓存，中部是 DRAM 主存，底部较宽处是 SSD、闪存、磁盘和虚拟内存，每一层都标注了速度、成本和容量。](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/3-memory-hierarchy.png)
+![存储层次结构金字塔：狭窄的顶部从 CPU 核心、寄存器和 L1 到 L3 缓存，中部是 DRAM 主存，底部较宽处是 SSD、闪存、磁盘和虚拟内存，每一层都标注了速度、成本和容量。](/learn/cs61c/assets/great-ideas-3-memory-hierarchy.webp)
 
 *伟大思想 3：局部性原理 / 存储层次结构*
 
@@ -161,7 +161,7 @@ RISC-V 极其流行有两个主要原因：它是**开源**且**免许可**的�
 
 <!-- TODO -->
 
-我们只有少量寄存器——它们极快，并与处理器核心共享宝贵的空间，这使得它们极其昂贵。因此，设计一个 ISA（以及相关的体系结构）涉及一场谨慎（？）的探戈（？）：尽可能在寄存器中对数据执行操作，并间隔开有限但代价高昂的内存和磁盘访问。我们会在[后面的章节](#sec-memory-hierarchy-revisited)中重新审视这场谨慎的探戈。
+我们只有少量寄存器——它们极快，并与处理器核心共享宝贵的空间，这使得它们极其昂贵。因此，设计一个 ISA（以及相关的体系结构）涉及一场谨慎（？）的探戈（？）：尽可能在寄存器中对数据执行操作，并间隔开有限但代价高昂的内存和磁盘访问。我们会在[后面的章节](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy-revisited)中重新审视这场谨慎的探戈。
 
 ## RISC-V ISA
 
@@ -177,7 +177,7 @@ RISC-V 极其流行有两个主要原因：它是**开源**且**免许可**的�
 
 >
 
-回顾[之前](#sec-isa-note)的内容可知，ISA 规定了汇编语言指令、机器指令和基本架构特性。
+回顾[之前](#指令集架构)的内容可知，ISA 规定了汇编语言指令、机器指令和基本架构特性。
 
 ### 定义 RISC-V 指令集
 
@@ -214,11 +214,11 @@ add x1 x2 x3
 00000000001100010000000010110011
 ```
 
-这些机器码位规定了计算机架构应如何执行算术运算、读/写寄存器、访问内存、转移控制等。我们在[后续章节](#sec-machine-instructions)中讨论机器指令规范。
+这些机器码位规定了计算机架构应如何执行算术运算、读/写寄存器、访问内存、转移控制等。我们在[后续章节](/courses/cs61c/learn/lec13#学习成果)中讨论机器指令规范。
 
 ### RV32I 寄存器
 
-什么定义了“基本架构特性”？目前，我们介绍 **寄存器**；我们将[内存访问](#sec-load-store)和[指令执行](#sec-rv-pc)留到后续章节。
+什么定义了“基本架构特性”？目前，我们介绍 **寄存器**；我们将[内存访问](/courses/cs61c/learn/lec10#学习成果)和[指令执行](/courses/cs61c/learn/lec11#学习目标)留到后续章节。
 
 RISC-V ISA 规定了 **32 个寄存器**。
 
@@ -228,7 +228,7 @@ RISC-V ISA 规定了 **32 个寄存器**。
 
 #### 寄存器大小
 
-回忆一下我们在课程前面讨论过的一个概念：[硬件字](#sec-words)。字长也决定了**寄存器大小**。在 RV32I ISA 中，字长是 32 位，这意味着每个 RV32I 寄存器都是 **32 位宽**。
+回忆一下我们在课程前面讨论过的一个概念：[硬件字](/courses/cs61c/learn/lec06#字字节序)。字长也决定了**寄存器大小**。在 RV32I ISA 中，字长是 32 位，这意味着每个 RV32I 寄存器都是 **32 位宽**。
 
 [^goldilocks]: 出自[英国童话](https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears)：“这碗粥太烫了；这碗粥太冷了；这碗粥刚刚好。”
 
@@ -244,7 +244,7 @@ RISC-V ISA 规定了 **32 个寄存器**。
 
 ### 汇编语言与高级语言
 
-在看过一些汇编示例之后，你可能会觉得本节更有帮助[在下一节中](#sec-rv-arithmetic)。
+在看过一些汇编示例之后，你可能会觉得本节更有帮助[在下一节中](#学习目标-2)。
 
 编译器将 C 和 Java 等高级语言向下翻译成汇编，因此 RISC-V 指令通常与常见的高级语言操作**密切相关**。然而，高级语言会抽象掉体系结构的组成部分。tab-hll-vs-assembly 列出了关键区别。
 
@@ -294,7 +294,7 @@ x = 3 * x + *p + 4;
 
 通常，汇编指令具有非常固定的格式。考虑**算术和逻辑指令**，例如加法（`add`）、按位与（`and`）等，它们对两个寄存器进行运算，并将结果存入第三个寄存器。这些指令始终遵循 fig-r-type-arithmetic 中所示的相同固定语法：
 
-![R 型指令的语法模板：opname rd rs1 rs2，花括号标注操作、目标寄存器、第一个源寄存器和第二个源寄存器。](https://notes.cs61c.org/content/rv-intro/images/r-type-arithmetic.png)
+![R 型指令的语法模板：opname rd rs1 rs2，花括号标注操作、目标寄存器、第一个源寄存器和第二个源寄存器。](/learn/cs61c/assets/rv-intro-r-type-arithmetic.webp)
 
 *R 型指令（涉及两个源寄存器的算术和逻辑指令）。*
 
@@ -311,7 +311,7 @@ x = 3 * x + *p + 4;
 
 [^commas]: 从风格上讲，汇编指令可以包含逗号。在 RISC-V 中，逗号并非必需。本课程坚持只使用空格的约定。
 
-遵循 fig-r-type 中格式的完整指令集位于 [RISC-V green card](#sec-green-card-arithmetic) 上。目前，我们重点关注 tab-add-sub 中的两条指令：
+遵循 fig-r-type 中格式的完整指令集位于 [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card-arithmetic) 上。目前，我们重点关注 tab-add-sub 中的两条指令：
 
 | 指令 | 名称 | 描述[^verilog] |
 | :-- | :-- | :-- |
@@ -330,7 +330,7 @@ add x1, x2, x3
 
 [^signed-unsigned]: 你之后会看到，有符号和无符号的加法和减法都是用相同的硬件电路实现的。
 
-![将 RISC-V 的 add x1 x2 x3 与 C 的 a = b + c 配对的加法示例，箭头从 x1 指向 a、x2 指向 b、x3 指向 c。](https://notes.cs61c.org/content/rv-intro/images/rv32i-add.png)
+![将 RISC-V 的 add x1 x2 x3 与 C 的 a = b + c 配对的加法示例，箭头从 x1 指向 a、x2 指向 b、x3 指向 c。](/learn/cs61c/assets/rv-intro-rv32i-add.webp)
 
 *RISC-V 和 C 中的加法指令 `add`。*
 
@@ -340,7 +340,7 @@ add x1, x2, x3
 sub x4 x5 x6
 ```
 
-![减法示例，将 RISC-V sub x4 x5 x6 与 C d = e - f 配对，箭头将目标寄存器和源寄存器与变量关联，并注明操作数顺序很重要。](https://notes.cs61c.org/content/rv-intro/images/rv32i-sub.png)
+![减法示例，将 RISC-V sub x4 x5 x6 与 C d = e - f 配对，箭头将目标寄存器和源寄存器与变量关联，并注明操作数顺序很重要。](/learn/cs61c/assets/rv-intro-rv32i-sub.webp)
 
 *RISC-V 和 C 中的减法指令 `sub`。*
 
@@ -351,7 +351,7 @@ sub x4 x5 x6
 
 #### RISC 算术：示例
 
-正如[前面](#tab-hll-vs-assembly)所提到的，一行 C 代码可能会翻译成多行 RISC-V。考虑下面这条 C 整数算术语句：
+正如[前面](#汇编语言与高级语言)所提到的，一行 C 代码可能会翻译成多行 RISC-V。考虑下面这条 C 整数算术语句：
 
 ```c
 a = b + c + d - e;
@@ -376,7 +376,7 @@ f = (g + h) - (i + j);
 
 >
 
-![C 代码行 f = (g + h) - (i + j)，每个变量下方标有寄存器名：f 对应 x19，g 到 j 对应 x20 到 x23。](https://notes.cs61c.org/content/rv-intro/images/example-2.png)
+![C 代码行 f = (g + h) - (i + j)，每个变量下方标有寄存器名：f 对应 x19，g 到 j 对应 x20 到 x23。](/learn/cs61c/assets/rv-intro-example-2.webp)
 
 *C 变量到 RISC-V 寄存器的映射。*
 
@@ -416,18 +416,18 @@ sub x19 x19 x23
 
 立即数在代码中经常出现；因此，它们有单独的指令（fig-i-type-arithmetic）。
 
-![I 型算术或逻辑指令的语法模板：opname rd rs1 imm，花括号标注操作、目的寄存器、第一个源寄存器和立即数操作数。](https://notes.cs61c.org/content/rv-intro/images/i-type-arithmetic.png)
+![I 型算术或逻辑指令的语法模板：opname rd rs1 imm，花括号标注操作、目的寄存器、第一个源寄存器和立即数操作数。](/learn/cs61c/assets/rv-intro-i-type-arithmetic.webp)
 
 *涉及一个源寄存器和一个立即数的算术与逻辑 I 型指令。*
 
-与[之前](#fig-r-type)一样，各字段按顺序用空格分隔[^commas]：
+与[之前](/courses/cs61c/learn/lec13#r-type字段)一样，各字段按顺序用空格分隔[^commas]：
 
 * `opname`：操作名称
 * `rd`：目的寄存器，即我们存储操作结果的操作数。
 * `rs1`：“source1”寄存器，即该操作的第一个源操作数。
 * `imm`：立即数（数值常量）。
 
-遵循 fig-i-type-arithmetic 中格式的完整指令集位于 [RISC-V 绿卡](#sec-green-card-arithmetic) 上。
+遵循 fig-i-type-arithmetic 中格式的完整指令集位于 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card-arithmetic) 上。
 
 #### `addi` 指令
 
@@ -445,7 +445,7 @@ addi x3, x4, 10
 
 等价于 C 语句 `f = g + 10;`，其中 `f` 和 `g` 是 32 位整数（fig-rv32i-addi）。
 
-![加立即数示例：将 RISC-V addi x3 x4 10 与 C f = g + 10 配对，箭头从 x3 指向 f、从 x4 指向 g，并同样强调常量 10。](https://notes.cs61c.org/content/rv-intro/images/rv32i-addi.png)
+![加立即数示例：将 RISC-V addi x3 x4 10 与 C f = g + 10 配对，箭头从 x3 指向 f、从 x4 指向 g，并同样强调常量 10。](/learn/cs61c/assets/rv-intro-rv32i-addi.webp)
 
 *RISC-V 和 C 中的立即数加法指令。*
 
@@ -468,7 +468,7 @@ addi x3 x4 -10
 > 等价于 C 语句 `f = g - 10;`，其中 `f` 和 `g` 是 32 位整数（fig-rv32i-subi）。
 >
 
-![通过加立即数进行减法的示例，将 RISC-V addi x3 x4 -10 与 C f = g - 10 配对，展示负立即数作为被减去的常量。](https://notes.cs61c.org/content/rv-intro/images/rv32i-subi.png)
+![通过加立即数进行减法的示例，将 RISC-V addi x3 x4 -10 与 C f = g - 10 配对，展示负立即数作为被减去的常量。](/learn/cs61c/assets/rv-intro-rv32i-subi.webp)
 
 *RISC-V 和 C 中带负值的加立即数指令。*
 
@@ -476,14 +476,14 @@ addi x3 x4 -10
 
 ### 使用 `x0` 缩减我们的指令集
 
-我们[之前讨论过](#sec-x0)零寄存器 `x0`。将寄存器 `x0` 硬连线为零值，对于复用 `add` 和 `addi` 来完成非常常见的 C 操作极为有用。
+我们[之前讨论过](#零寄存器)零寄存器 `x0`。将寄存器 `x0` 硬连线为零值，对于复用 `add` 和 `addi` 来完成非常常见的 C 操作极为有用。
 两个简单示例展示在 fig-rv32i-x0-mv 和 fig-rv32i-x0-li 中：
 
-![寄存器移动惯用法，展示 RISC-V add x3 x4 x0 等价于 C f = g，其中 x0 被突出显示为零，并有从 x3 和 x4 指向 f 和 g 的箭头。](https://notes.cs61c.org/content/rv-intro/images/rv32i-x0-mv.png)
+![寄存器移动惯用法，展示 RISC-V add x3 x4 x0 等价于 C f = g，其中 x0 被突出显示为零，并有从 x3 和 x4 指向 f 和 g 的箭头。](/learn/cs61c/assets/rv-intro-rv32i-x0-mv.webp)
 
 *要将 C 整型变量 `f` 赋值为另一个整型变量 `g` 的值，我们 _可以_ 使用 `add`，并以 `x0` 作为源操作数（尽管实践中我们并不这样做[^mv]）。*
 
-![展示 RISC-V addi x3 x0 0xff 等价于 C 语言 f = 0xff 的加载立即数惯用法，箭头从目标寄存器 x3 指向变量 f，x0 作为值为零的源寄存器。](https://notes.cs61c.org/content/rv-intro/images/rv32i-x0-li.png)
+![展示 RISC-V addi x3 x0 0xff 等价于 C 语言 f = 0xff 的加载立即数惯用法，箭头从目标寄存器 x3 指向变量 f，x0 作为值为零的源寄存器。](/learn/cs61c/assets/rv-intro-rv32i-x0-li.webp)
 
 *要将变量 `f` 赋值为数值常量，请使用 `addi`，并将 `x0` 作为源寄存器操作数。*
 
@@ -493,7 +493,7 @@ addi x3 x4 -10
 
 **伪指令**是 RISC-V 中方便的指令。伪指令帮助编译器更直接地将高级语言代码转换为汇编指令（真的！），但它们本身并不是真正的指令。
 
-考虑下面的两个示例（完整集合见 [RISC-V green card](#tab-rv32i-pseudoinstructions)）。
+考虑下面的两个示例（完整集合见 [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-pseudoinstructions)）。
 
 | 伪指令 | 名称 | 描述 | 翻译 |
 | :--- | :--- | :--- | :--- |
@@ -502,7 +502,7 @@ addi x3 x4 -10
 | `nop` | No OPeration | 什么都不做[^nop] | `addi x0 x0 0` |
 
 [^mv]: 为什么使用带立即数 `0` 的 `addi`，而不是使用带 `x0` 的 `add`（如 fig-rv32i-x0-mv 中那样）？参见 [GitHub 上的 ASM 手册](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#pseudoinstructions)。
-[^lui]: 鉴于 `addi` 中 `imm` 的范围，这个描述并不完整。有关加载立即数的完整转换，请参见 [green-card](tab-rv32i-pseudoinstructions) 和[后面的章节](#sec-li-lui)。
+[^lui]: 鉴于 `addi` 中 `imm` 的范围，这个描述并不完整。有关加载立即数的完整转换，请参见 [green-card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-pseudoinstructions) 和[后面的章节](/courses/cs61c/learn/lec14#load-immediate-伪指令)。
 [^nop]: 我们稍后会看到“no-op”指令如何提高硬件性能（真的）。
 
 在汇编为机器指令时，汇编器会用其对应的真实指令替换伪指令。
@@ -520,20 +520,20 @@ addi x3 x4 -10
 
 >
 
-我们建议在继续之前先复习 [C 按位运算](#sec-c-bitwise-ops)。
+我们建议在继续之前先复习 [C 按位运算](/courses/cs61c/learn/lec06#学习成果)。
 
-我们[之前讨论过](#sec-hll-vs-assembly)，在 RISC-V 中，操作决定“类型”，即寄存器内容如何被处理（见[此表](#tab-hll-vs-assembly)）。接下来，我们将看到这一概念如何应用于 RISC-V 的按位运算指令集。
+我们[之前讨论过](#汇编语言与高级语言)，在 RISC-V 中，操作决定“类型”，即寄存器内容如何被处理（见[此表](#汇编语言与高级语言)）。接下来，我们将看到这一概念如何应用于 RISC-V 的按位运算指令集。
 
 ### 按位运算
 
-正如[之前](#sec-bitwise-ops-defined)所述，**按位运算**是对 n 位操作数**逐位**执行的。
+正如[之前](/courses/cs61c/learn/lec06#c-位运算)所述，**按位运算**是对 n 位操作数**逐位**执行的。
 
 RV32I ISA 为常见的按位运算提供了指令。[^green-card] tab-bitwise 表明，大多数按位运算对应两条指令：
 
 * **RISC-V：寄存器**。对两个寄存器操作数 `rs1` 和 `rs2` 执行按位运算，并将结果存入目标寄存器 `rd`。
 * **RISC-V：立即数**。对一个寄存器操作数 `rs1` 和一个立即数 `imm` 执行按位运算，并将结果存入目标寄存器 `rd`。
 
-[^green-card]: 在 [RISC-V green card](#sec-green-card) 上查看完整的算术指令集。
+[^green-card]: 在 [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 上查看完整的算术指令集。
 
 在下面的 tab-rv-bitwise 中，将鼠标悬停在每个脚注上，可跳转到本页对应章节。
 
@@ -546,15 +546,15 @@ RV32I ISA 为常见的按位运算提供了指令。[^green-card] tab-bitwise �
 | **左移**[^sll] | `sll rd rs1 rs2` | `slli rd rs1 imm` |
 | **右移**[^srl-sra] | `srl rd rs1 rs2` <br> `sra rd rs1 rs2` | `srli rd rs1 imm` <br> `srai rd rs1 imm` |
 
-[^not]: 参见 [`not` 伪指令](#sec-rv32i-not)。
+[^not]: 参见 [`not` 伪指令](#not-伪指令)。
 
-[^sll]: 参见[左移](#sec-rv32i-sll)。
+[^sll]: 参见[左移](#左移)。
 
-[^srl-sra]: 参见[右移](#sec-rv32i-srl-sra)。
+[^srl-sra]: 参见[右移](#右移)。
 
 #### `not` 伪指令
 
-在 RISC-V 中，按位 NOT 是一种[伪指令](#sec-pseudoinstructions)，对应于与立即数 `-1` 进行按位 XOR：
+在 RISC-V 中，按位 NOT 是一种[伪指令](#伪指令)，对应于与立即数 `-1` 进行按位 XOR：
 
 | 伪指令 | 名称 | 描述 | 转换 |
 | :--- | :--- | :--- | :--- |
@@ -563,12 +563,12 @@ RV32I ISA 为常见的按位运算提供了指令。[^green-card] tab-bitwise �
 说明：
 
 * 值 `R[rs1]` 的按位 NOT 定义为对寄存器 `rs1` 的全部 32 位进行按位取反。
-* 回顾我们在 [XOR 性质](#tab-bitwise-props) 中的讨论：对于单个位 `x`，表达式 `x XOR 1`（`x ^ 1`）会**取反** `x`。
+* 回顾我们在 [XOR 性质](/courses/cs61c/learn/lec06#按位运算的性质) 中的讨论：对于单个位 `x`，表达式 `x XOR 1`（`x ^ 1`）会**取反** `x`。
 * 立即数 `-1` 的 32 位补码有符号整数表示为 `0b 1111 1111 1111 1111 1111 1111 1111 1111`。
 
 这三条说明共同解释了下面的 fig-rv32i-not。
 
-![三个对齐的 32 位模式，分别标记为 rs1、负一和 rd，展示与全 1 立即数进行 XOR 运算如何翻转 rs1 的每一位，将末尾为 0111 的值在目标寄存器 rd 中变为末尾为 1000 的结果。](https://notes.cs61c.org/content/rv-intro/images/rv32i-not.png)
+![三个对齐的 32 位模式，分别标记为 rs1、负一和 rd，展示与全 1 立即数进行 XOR 运算如何翻转 rs1 的每一位，将末尾为 0111 的值在目标寄存器 rd 中变为末尾为 1000 的结果。](/learn/cs61c/assets/rv-intro-rv32i-not.webp)
 
 *按位 NOT 等价于与全 1 立即数进行 XOR。*
 
@@ -588,18 +588,18 @@ RV32I ISA 为常见的按位运算提供了指令。[^green-card] tab-bitwise �
 
 > **注意**：为什么没有 `sla` 指令？
 >
-> `sll` 代表 **S**hift **L**eft **L**ogical。关于逻辑左移与算术左移为何等价，参见[此说明](#sec-why-shift-left)。
+> `sll` 代表 **S**hift **L**eft **L**ogical。关于逻辑左移与算术左移为何等价，参见[此说明](/courses/cs61c/learn/lec06#c-位运算)。
 
 #### 右移
 
-回顾我们关于[右移操作](#sec-right-shift)的讨论：表达式 `x >> n` 将 `x` 的位向右移动 `n` 位，并用 0 或 1 填充 `n` 个低位。在 C 中，这由 `x` 的**类型**决定。在 RISC-V 中，由**指令**决定低位填充什么。
+回顾我们关于[右移操作](/courses/cs61c/learn/lec06#c-位运算)的讨论：表达式 `x >> n` 将 `x` 的位向右移动 `n` 位，并用 0 或 1 填充 `n` 个低位。在 C 中，这由 `x` 的**类型**决定。在 RISC-V 中，由**指令**决定低位填充什么。
 
-* `srl`，即 **S**hift **R**ight **L**ogical（立即数形式为 `srli`）。进行“零扩展”，并用 `0` 填充高位。该指令实际上将寄存器 `rs1` 的内容解释为无符号整数。更多内容请参阅[前面的章节](#sec-right-shift-logical)。
-* `sra`，即 **S**hift **R**ight **A**rithmetic（立即数形式为 `srai`）。用寄存器 `rs1` 的符号位填充高位。该指令实际上将寄存器 `rs1` 的内容解释为有符号整数。更多内容请参阅[前面的章节](#sec-right-shift-arithmetic)。
+* `srl`，即 **S**hift **R**ight **L**ogical（立即数形式为 `srli`）。进行“零扩展”，并用 `0` 填充高位。该指令实际上将寄存器 `rs1` 的内容解释为无符号整数。更多内容请参阅[前面的章节](/courses/cs61c/learn/lec06#c-位运算)。
+* `sra`，即 **S**hift **R**ight **A**rithmetic（立即数形式为 `srai`）。用寄存器 `rs1` 的符号位填充高位。该指令实际上将寄存器 `rs1` 的内容解释为有符号整数。更多内容请参阅[前面的章节](/courses/cs61c/learn/lec06#c-位运算)。
 
 ### 其他 RISC-V 算术指令
 
-通用乘法未包含在基础 RISC-V ISA 中，而是作为常见 RISC-V 扩展的一部分进行规定。请参阅 [RISC-V green card](#tab-rv32i-extension) 上的 `mul` 指令。
+通用乘法未包含在基础 RISC-V ISA 中，而是作为常见 RISC-V 扩展的一部分进行规定。请参阅 [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-extension) 上的 `mul` 指令。
 
 通用乘法的电路比上面讨论的按位左移和右移操作要复杂得多。出于类似原因，我们不讨论除法、取模和浮点运算。[^curious]
 
@@ -631,7 +631,7 @@ and   x12 x12 x10
 >
 > **B.** `0x3400`。
 >
-> 这些指令是我们在讨论 C 位运算时给出的 [C 练习示例](#sec-c-bitwise-practice) 的 RISC-V 翻译。建议先复习该示例。
+> 这些指令是我们在讨论 C 位运算时给出的 [C 练习示例](/courses/cs61c/learn/lec06#c-位运算) 的 RISC-V 翻译。建议先复习该示例。
 >
 > 逐行解释：
 >
@@ -641,7 +641,7 @@ and   x12 x12 x10
 >
 > 3. `R[x12] >> 0x8` 是 `0x0034FF00`，因为 `R[x12]` 的符号位最初是 `0`。
 >
-> 4. `R[x12] & R[x10]` 是 `0x000034FF & 0x0034FF00` 是 `0x00003400`。参见 [C 练习示例](#sec-c-bitwise-practice) 中的 fig-bit-shift。
+> 4. `R[x12] & R[x10]` 是 `0x000034FF & 0x0034FF00` 是 `0x00003400`。参见 [C 练习示例](/courses/cs61c/learn/lec06#c-位运算) 中的 fig-bit-shift。
 >
 
 ## 总结
@@ -672,13 +672,13 @@ sw t0, 4(s1)    // y[1] = x * x;
 * `R[register]`：寄存器中包含的值
 * `inst`：表中的一条指令
 
-![转载自 RISC-V 算术部分的 RV32I 基本算术 R 型和 I 型指令表，包括 add、sub 及立即数变体。](https://notes.cs61c.org/content/rv-intro/#tab-add-sub)
+[图表见：转载自 RISC-V 算术部分的 RV32I 基本算术 R 型和 I 型指令表，包括 add、sub 及立即数变体。](#add-与-sub-指令)
 
-*基本算术指令（转载自[本节](#sec-rv-arithmetic)的 tab-add-sub）。*
+*基本算术指令（转载自[本节](#学习目标-2)的 tab-add-sub）。*
 
-![转载自按位部分的 RV32I 按位逻辑和移位指令表，包含寄存器形式和立即数形式。](https://notes.cs61c.org/content/rv-intro/#tab-rv-bitwise)
+[图表见：转载自按位部分的 RV32I 按位逻辑和移位指令表，包含寄存器形式和立即数形式。](#按位运算)
 
-*基本按位指令（转载自[本节](#sec-rv-bitwise)的 tab-rv-bitwise）。*
+*基本按位指令（转载自[本节](#学习目标-3)的 tab-rv-bitwise）。*
 
 RISC-V 的“立即数”是任意数值常量。例如，`addi t0, t0, 20`、`sw a4, -8(sp)` 和 `lw a1, 0x44(t2)` 的立即数分别是 `20`、`-8` 和 `0x44`。注意，任何给定指令中立即数的大小（位数）都是有限制的（取决于指令类型，稍后会详细说明！）。你可能还会看到某些指令末尾有一个“i”，例如 `addi`、`slli` 等。这意味着 `rs2` 变成了“立即数”或整数，而不是寄存器。在使用偏移量的指令中也有立即数，例如 `sw` 和 `lw`。在编写 RISC-V 代码时，务必使用 [61C 参考卡](https://cs61c.org/sp26/pdfs/resources/reference-card.pdf) 查看每条指令的详细信息（参考卡是你的朋友）！
 
@@ -688,7 +688,7 @@ P&H 2.1-2.3
 
 ### 补充参考资料
 
-请参阅我们的 [RISC-V 绿卡页面](#sec-green-card) 上的 RISC-V 手册链接。
+请参阅我们的 [RISC-V 绿卡页面](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 上的 RISC-V 手册链接。
 
 ### 练习
 
@@ -717,7 +717,7 @@ P&H 2.1-2.3
 <summary>官方解答</summary>
 
 
-错误。我们已经见过[几个示例](#sec-arithmetic-examples)，关于如何将更长的等式拆分成更小的等式。
+错误。我们已经见过[几个示例](#risc-算术示例)，关于如何将更长的等式拆分成更小的等式。
 
 </details>
 

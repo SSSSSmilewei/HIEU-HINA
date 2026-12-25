@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-535a",
-  "title": "Tavas and Nafas",
+  "title": "Tavas 和 Nafas",
+  "titleEn": "Tavas and Nafas",
   "kind": "io",
   "languages": [
     "c",

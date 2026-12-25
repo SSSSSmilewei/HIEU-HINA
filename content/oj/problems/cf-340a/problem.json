@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-340a",
-  "title": "The Wall",
+  "title": "墙",
+  "titleEn": "The Wall",
   "kind": "io",
   "languages": [
     "c",

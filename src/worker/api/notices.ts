@@ -19,6 +19,7 @@ interface NoticeRow {
   deadline: string | null;
   tags: string | null;
   pinned: number;
+  must_confirm: number;
   author_id: string | null;
   created_at: number;
   updated_at: number;
@@ -37,6 +38,8 @@ const NoticeInput = z.object({
   deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "截止日期格式是 2026-11-30").optional().or(z.literal("")),
   tags: z.array(z.string().trim().min(1).max(12)).max(6).default([]),
   pinned: z.boolean().default(false),
+  /** 登录后弹窗，要每个人点「我已阅读」；不传（旧版客户端）时新建按不弹、编辑保持原样 */
+  mustConfirm: z.boolean().optional(),
 });
 
 function shape(
@@ -64,7 +67,9 @@ function shape(
     entries: r.kind === "competition" && uid ? mine.filter((e) => names || e.user_id === uid).map((e) => ({ name: e.name, team: e.team, contact: e.contact })) : [],
     entryCount: r.kind === "competition" ? mine.length : 0,
     joined: uid ? mine.some((e) => e.user_id === uid) : false,
-    confirmed: uid ? confirmed.has(r.id) : false,
+    mustConfirm: r.must_confirm === 1,
+    // 不要求确认的公告直接算确认过：旧版 App 只看 confirmed，这样它也不会弹
+    confirmed: uid ? r.must_confirm !== 1 || confirmed.has(r.id) : false,
   };
 }
 
@@ -148,12 +153,15 @@ export function noticeRoutes(api: Router) {
     const b = NoticeInput.parse(await c.body());
     const now = Date.now();
     const id = crypto.randomUUID();
+    const mustConfirm = b.kind === "notice" && !!b.mustConfirm;
     await c.env.DB.prepare(
-      `INSERT INTO notices (id, kind, title, body, doc_url, group_info, deadline, tags, pinned, author_id, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO notices (id, kind, title, body, doc_url, group_info, deadline, tags, pinned, must_confirm, author_id, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-      .bind(id, b.kind, b.title, b.body, b.docUrl || null, b.groupInfo || null, b.deadline || null, JSON.stringify(b.tags), b.pinned ? 1 : 0, userId, now, now)
+      .bind(id, b.kind, b.title, b.body, b.docUrl || null, b.groupInfo || null, b.deadline || null, JSON.stringify(b.tags), b.pinned ? 1 : 0, mustConfirm ? 1 : 0, userId, now, now)
       .run();
+    // 发布的人自己写的，不用再确认一遍
+    if (mustConfirm) await c.env.DB.prepare("INSERT OR IGNORE INTO notice_reads (notice_id, user_id, confirmed_at) VALUES (?, ?, ?)").bind(id, userId, now).run();
     if (b.kind === "competition") {
       await enqueue(c.env, { kind: "test", title: `新比赛：${b.title}`, body: b.deadline ? `截止 ${b.deadline}` : "在协会平台查看详情" });
     }
@@ -164,10 +172,10 @@ export function noticeRoutes(api: Router) {
     requireAdmin(c);
     const b = NoticeInput.parse(await c.body());
     const res = await c.env.DB.prepare(
-      `UPDATE notices SET kind = ?, title = ?, body = ?, doc_url = ?, group_info = ?, deadline = ?, tags = ?, pinned = ?, updated_at = ?
+      `UPDATE notices SET kind = ?, title = ?, body = ?, doc_url = ?, group_info = ?, deadline = ?, tags = ?, pinned = ?, must_confirm = COALESCE(?, must_confirm), updated_at = ?
        WHERE id = ? AND deleted_at IS NULL`,
     )
-      .bind(b.kind, b.title, b.body, b.docUrl || null, b.groupInfo || null, b.deadline || null, JSON.stringify(b.tags), b.pinned ? 1 : 0, Date.now(), c.params.id)
+      .bind(b.kind, b.title, b.body, b.docUrl || null, b.groupInfo || null, b.deadline || null, JSON.stringify(b.tags), b.pinned ? 1 : 0, b.kind === "competition" ? 0 : b.mustConfirm === undefined ? null : b.mustConfirm ? 1 : 0, Date.now(), c.params.id)
       .run();
     if (!res.meta.changes) throw new HttpError(404, "没有这条公告");
     return json({ ok: true });

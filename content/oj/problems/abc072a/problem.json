@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc072a",
-  "title": "Sandglass2",
+  "title": "沙漏 2",
+  "titleEn": "Sandglass2",
   "kind": "io",
   "languages": [
     "c",

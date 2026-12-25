@@ -19,21 +19,21 @@
 
 ### 存储程序再探
 
-在[前面的章节](#sec-stored-program)中，我们讨论了**存储程序**计算机的概念，如今所有通用计算机实际上都在使用这一概念：
+在[前面的章节](/courses/cs61c/learn/lec03#存储程序计算机)中，我们讨论了**存储程序**计算机的概念，如今所有通用计算机实际上都在使用这一概念：
 
 > 数据不必只表示数字；它也可以表示程序本身。
 
 回想一下，汇编语言通常由编译器生成。[^call] 然后由汇编器生成机器可读代码。通常，它被存储为可执行文件，随后被加载到内存的 **text** 段中：
 
-![C 地址空间示意图：text 位于最低地址，data 位于 text 之上，堆位于 data 之上并向上增长，栈从最高地址向下增长，堆与栈之间是未使用空间。](https://notes.cs61c.org/content/rv-decision-making/#fig-c-mem-layout)
+![C 地址空间示意图：text 位于最低地址，data 位于 text 之上，堆位于 data 之上并向上增长，栈从最高地址向下增长，堆与栈之间是未使用空间。](/learn/cs61c/assets/c-memory-management-c-mem-layout.webp)
 
-*(C 内存布局（重印自[本节](#sec-mem-layout)的 fig-c-mem-layout）。)*
+*(C 内存布局（重印自[本节](/courses/cs61c/learn/lec03#学习目标)的 fig-c-mem-layout）。)*
 
-[^call]: We expand on the compiler-assembler-linker-loader process in a [later section](#sec-call).
+[^call]: We expand on the compiler-assembler-linker-loader process in a [later section](/courses/cs61c/learn/lec15#学习目标).
 
 RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器码**，即位。每条汇编指令转换为一条 32 位机器指令（在 RV32I 中，我们的字长为 32 位）。例如，指令 `slli x12 x10 0x10` 转换为位 `0x01051613`。[^instruction-formats]。这些 32 位机器指令随后组成机器码可执行文件。
 
-机器码可执行文件太大，无法放入寄存器，因此它驻留在**内存**中（在 C 中，这将是 text 段）。程序本身本质上是一系列 RISC-V 指令，每条指令宽 32 位，这些指令通常按顺序执行，直到处理器遇到[分支或跳转](#sec-branches)。
+机器码可执行文件太大，无法放入寄存器，因此它驻留在**内存**中（在 C 中，这将是 text 段）。程序本身本质上是一系列 RISC-V 指令，每条指令宽 32 位，这些指令通常按顺序执行，直到处理器遇到[分支或跳转](#学习成果)。
 
 [^instruction-formats]: 我们稍后会看到如何进行这种转换。
 
@@ -49,9 +49,9 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 
 [^pc-name]: Intel 将程序计数器称为指令指针（IP）。Verilog 语法中是 PC，不过 [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html) 将其称为 `pc`。
 
-我们重新审视[之前](#sec-architecture-elements)的[概念计算机布局](#fig-von-neumann)，并重点关注 fig-program-counter 中的程序计数器。
+我们重新审视[之前](/courses/cs61c/learn/lec09#学习成果)的[概念计算机布局](/courses/cs61c/learn/lec09#计算机的概念布局)，并重点关注 fig-program-counter 中的程序计数器。
 
-![处理器与内存框图：数据通路包含程序计数器、寄存器和 ALU；一条标有“指令地址”的橙色箭头从 PC 指向内存中的程序区域，而“读取指令”返回控制单元。](https://notes.cs61c.org/content/rv-decision-making/images/program-counter.png)
+![处理器与内存框图：数据通路包含程序计数器、寄存器和 ALU；一条标有“指令地址”的橙色箭头从 PC 指向内存中的程序区域，而“读取指令”返回控制单元。](/learn/cs61c/assets/rv-decision-making-program-counter.webp)
 
 *程序计数器保存当前指令的地址。*
 
@@ -101,7 +101,7 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 >
 > 直到 8:50
 
-在过去的几章中，我们学习了如何将 RISC-V 用作计算器。我们学习了用于访问内存的[算术](#sec-rv-arithmetic)和[按位](#sec-rv-bitwise)操作以及[数据传输指令](#sec-data-transfer)。
+在过去的几章中，我们学习了如何将 RISC-V 用作计算器。我们学习了用于访问内存的[算术](/courses/cs61c/learn/lec09#学习目标-2)和[按位](/courses/cs61c/learn/lec09#学习目标-3)操作以及[数据传输指令](/courses/cs61c/learn/lec10#学习成果-1)。
 然而，为了支持现代编程语言，我们需要支持**决策**——也就是说，计算机应该能够根据其他指令的结果来_有条件地_执行某些指令。
 
 ### 回顾：控制流
@@ -116,7 +116,7 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 
 如果我们把处理器视为核心组件，我们就会将控制**转移**到后续语句以执行它们。控制流可以指定**有条件**或**无条件**转移到非顺序语句。考虑 fig-c-control-flow 中的 C 代码：
 
-![带行号的 C 代码片段，包含 foo 和 main：从 if 出发的绿色和黑色箭头显示了通往 then 分支体或在否则情况下越过该分支体的条件路径，而蓝色箭头显示无条件调用 foo 并返回到调用之后的代码行。](https://notes.cs61c.org/content/rv-decision-making/images/c-control-flow.png)
+![带行号的 C 代码片段，包含 foo 和 main：从 if 出发的绿色和黑色箭头显示了通往 then 分支体或在否则情况下越过该分支体的条件路径，而蓝色箭头显示无条件调用 foo 并返回到调用之后的代码行。](/learn/cs61c/assets/rv-decision-making-c-control-flow.webp)
 
 *无条件与条件控制流转移示意图。*
 
@@ -124,7 +124,7 @@ RISC-V 有类似的内存模型。每条 RISC-V 汇编指令都存储为**机器
 
 ### 分支与跳转
 
-RISC-V 通过改变代码中的执行顺序来实现控制流。具体来说，这类指令通过将[程序计数器](#sec-program-counter)更新为 _另一条_ 指令而不是默认的下一条指令来**转移控制**。RV32I 中这类指令有两类[^philosophy]：**无条件跳转**和**条件分支**。
+RISC-V 通过改变代码中的执行顺序来实现控制流。具体来说，这类指令通过将[程序计数器](#程序计数器pc)更新为 _另一条_ 指令而不是默认的下一条指令来**转移控制**。RV32I 中这类指令有两类[^philosophy]：**无条件跳转**和**条件分支**。
 
 [^philosophy]: If jumps are defined as unconditional, are there _conditional_ jumps? What about _unconditional_ branches? Both of these can probably be defined using the other, and you will see this overlap in terminology in lecture, in conversation, and in the literature. The [RISC-V ISA](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-6-control-transfer-instructions) is careful to refer to both "control transfer instructions" and, in almost all cases, associates the adjectives "unconditional" and "conditional" solely with "jump" and "branch," respectively.
 
@@ -238,7 +238,7 @@ End:   # …
 
 ### 分支指令总结
 
-tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-control) 的条件分支指令：
+tab-rv-branch 列出了来自 [RISC-V green card Control table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-control) 的条件分支指令：
 
 | 指令 | 名称/描述 |
 |:--- |:---|
@@ -257,7 +257,7 @@ tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-contr
 
 换句话说，`bgt`、`bgtu`、`ble`、`bleu` 是伪指令！我们把它们的翻译作为练习留给你 :-)
 
-我们还在 tab-rv-jump 中讨论了一条跳转**伪**指令。我们将在[未来的章节](#sec-jumps)中更详细地解释这条伪指令。
+我们还在 tab-rv-jump 中讨论了一条跳转**伪**指令。我们将在[未来的章节](/courses/cs61c/learn/lec12#跳转指令)中更详细地解释这条伪指令。
 
 | 指令 | 名称/描述 |
 |:--- |:---|
@@ -313,7 +313,7 @@ tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-contr
 ```
 
 >
-> 在汇编中实现循环类似于用 `goto` [语法](#sec-goto-warning) 编写循环。点击显示如何用 `goto` 和 [标签](#sec-labels) 重写上面的循环。
+> 在汇编中实现循环类似于用 `goto` [语法](#循环) 编写循环。点击显示如何用 `goto` 和 [标签](#分支与跳转) 重写上面的循环。
 >
 
 > **注**：点击显示 `goto` 循环
@@ -336,7 +336,7 @@ tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-contr
 >
 
 > **注意**：`goto` 不是好的 C 编程实践
-> 不要在实际 C 代码中写 `goto`！原因我们在本页的 [附录](#sec-appendix-goto) 中讨论。
+> 不要在实际 C 代码中写 `goto`！原因我们在本页的 [附录](#循环) 中讨论。
 
 >
 
@@ -344,7 +344,7 @@ tab-rv-branch 列出了来自 [RISC-V green card Control table](#tab-rv32i-contr
 >
 > ## RISC-V 翻译
 >
-> 以下是 [原始 C 代码](#code-c-for-loop) 的完整汇编翻译。
+> 以下是 [原始 C 代码](#循环) 的完整汇编翻译。
 >
 
 ```bash
@@ -369,9 +369,9 @@ End:
 
 > **提示**：快速检查
 >
-> 在跟踪代码时，尝试理解所用寄存器编号如何映射到[原始 C 代码](#code-c-for-loop)中的局部变量。
+> 在跟踪代码时，尝试理解所用寄存器编号如何映射到[原始 C 代码](#循环)中的局部变量。
 >
-> 阅读[上面的汇编](#code-for-loop-rv)，将左侧的寄存器与右侧的 C 表达式之一匹配。
+> 阅读[上面的汇编](#循环)，将左侧的寄存器与右侧的 C 表达式之一匹配。
 >
 > | 寄存器 | C 表达式 |
 > | :--: | :-- |
@@ -390,7 +390,7 @@ End:
 
 > **注**：显示答案
 >
-> 在查看答案时，请参考[上面的汇编](#code-for-loop-rv)。
+> 在查看答案时，请参考[上面的汇编](#循环)。
 >
 > 1. 寄存器 `x8` 保存 `&arr[0]`，即 `arr` 第一个元素的地址（等价地，是 `arr` 的地址）。
 > 1. 寄存器 `x11` 保存 `i`，即循环变量。提示来自紧挨着 `Loop` 之前的 `add x11 x0 x0` 指令，以及跳回 `Loop` 开头之前的 `addi x11 x11 1` 指令。
@@ -405,7 +405,7 @@ End:
 >
 > ### 逐行分析
 >
-> 再次给出汇编，现在带有注释。悬停可参考[原始 C 代码](#code-c-for-loop)。
+> 再次给出汇编，现在带有注释。悬停可参考[原始 C 代码](#循环)。
 >
 
 ```bash
@@ -514,7 +514,7 @@ print_int:
 >
 > ### `if` 条件语句
 >
-> 考虑下面的 C 代码。该代码归约利用 [示例 1](#sec-branch-ex1) 和 [示例 2](#sec-branch-ex2) 中所用的思路，通过 `goto` 语句翻转条件。
+> 考虑下面的 C 代码。该代码归约利用 [示例 1](#分支示例) 和 [示例 2](#分支示例) 中所用的思路，通过 `goto` 语句翻转条件。
 
 
 ```c
@@ -690,7 +690,7 @@ line3;
 > fig-goto-xkcd 给出了一个幽默（尽管是虚构的）理由，说明为什么我们不应在 C 编程中使用 `goto`。
 >
 
-![四格 xkcd 漫画：一名程序员选择 goto main_sub3 而不是重构，编译后，一只迅猛龙发动攻击；这个笑话警告不要粗心使用 goto。](https://notes.cs61c.org/content/rv-decision-making/images/goto-xkcd.png)
+![四格 xkcd 漫画：一名程序员选择 goto main_sub3 而不是重构，编译后，一只迅猛龙发动攻击；这个笑话警告不要粗心使用 goto。](/learn/cs61c/assets/rv-decision-making-goto-xkcd.webp)
 
 *使用 `goto` 可能导致迅猛龙攻击。（[xkcd](https://xkcd.com/292/)，[explainxkcd](https://www.explainxkcd.com/wiki/index.php/292:_goto)）*
 
@@ -761,9 +761,9 @@ ErrorA:    allocation_failed();
 * `R[register]`：寄存器中包含的值
 * `inst`：表中的一条指令
 
-![RV32I 分支指令参考表的重印，包含 B 型操作码、funct3 比较以及来自分支章节的 PC 相对分支语义。](https://notes.cs61c.org/content/rv-decision-making/#tab-rv-branch)
+[图表见：RV32I 分支指令参考表的重印，包含 B 型操作码、funct3 比较以及来自分支章节的 PC 相对分支语义。](#分支指令总结)
 
-*分支指令（转载自[本节](#sec-branches)的 tab-rv-branch）。*
+*分支指令（转载自[本节](#学习成果)的 tab-rv-branch）。*
 
 ### 教材阅读
 
@@ -771,4 +771,4 @@ P&H 2.6、2.7、3.2
 
 ### 补充参考资料
 
-请参阅我们的[RISC-V 绿卡页面](#sec-green-card)上的 RISC-V 手册链接。
+请参阅我们的[RISC-V 绿卡页面](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card)上的 RISC-V 手册链接。

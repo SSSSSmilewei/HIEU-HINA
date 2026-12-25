@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-519a",
-  "title": "A and B and Chess",
+  "title": "A 与 B 与国际象棋",
+  "titleEn": "A and B and Chess",
   "kind": "io",
   "languages": [
     "c",

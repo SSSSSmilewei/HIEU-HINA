@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1081a",
-  "title": "Definite Game",
+  "title": "确定的游戏",
+  "titleEn": "Definite Game",
   "kind": "io",
   "languages": [
     "c",

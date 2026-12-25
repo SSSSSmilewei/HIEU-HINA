@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-816a",
-  "title": "Karen and Morning",
+  "title": "可怜与早晨",
+  "titleEn": "Karen and Morning",
   "kind": "io",
   "languages": [
     "c",

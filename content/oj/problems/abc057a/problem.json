@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc057a",
-  "title": "Remaining Time",
+  "title": "剩余时间",
+  "titleEn": "Remaining Time",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "Dolphin loves programming contests. Today, he will take part in a contest in AtCoder.\nIn this country, $24-hour$ clock is used. For example, 9:00 p.m. is referred to as \"21 o'clock\".\nThe current time is A o'clock, and a contest will begin in exactly B hours. When will the contest begin? Answer in $24-hour$ time.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the hour of the starting time of the contest in $24-hour$ time.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n9 12\n\nOutput:\n21\n```\n\n**Example 2**\n\n```text\nInput:\n19 0\n\nOutput:\n19\n```\n\n**Example 3**\n\n```text\nInput:\n23 2\n\nOutput:\n1\n```\n\n### Note\n\n## Constraints\n\n* $0 \\leq A$,$B \\leq 23$\n* A and B are integers.\n",
+  "statementEn": "Dolphin loves programming contests. Today, he will take part in a contest in AtCoder.\nIn this country, 24-hour clock is used. For example, 9:00 p.m. is referred to as \"21 o'clock\".\nThe current time is A o'clock, and a contest will begin in exactly B hours. When will the contest begin? Answer in 24-hour time.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the hour of the starting time of the contest in 24-hour time.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n9 12\n\nOutput:\n21\n```\n\n**Example 2**\n\n```text\nInput:\n19 0\n\nOutput:\n19\n```\n\n**Example 3**\n\n```text\nInput:\n23 2\n\nOutput:\n1\n```\n\n### Note\n\n## Constraints\n\n* $0 \\leq A$,$B \\leq 23$\n* A and B are integers.\n",
   "rating": 500
 }

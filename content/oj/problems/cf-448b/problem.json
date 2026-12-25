@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-448b",
-  "title": "Suffix Structures",
+  "title": "后缀结构",
+  "titleEn": "Suffix Structures",
   "kind": "io",
   "languages": [
     "c",

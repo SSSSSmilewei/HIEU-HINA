@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1215a",
-  "title": "Yellow Cards",
+  "title": "黄牌",
+  "titleEn": "Yellow Cards",
   "kind": "io",
   "languages": [
     "c",

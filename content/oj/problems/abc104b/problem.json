@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc104b",
-  "title": "AcCepted",
+  "title": "通过",
+  "titleEn": "AcCepted",
   "kind": "io",
   "languages": [
     "c",
@@ -584,6 +585,6 @@
     "strings",
     "implementation"
   ],
-  "statementEn": "You are given a string S. Each character of S is uppercase or lowercase English letter. Determine if S satisfies all of the following conditions:\n\n* The initial character of S is an uppercase `A`.\n* There is exactly one occurrence of `C` between the third character from the beginning and the second to last $character (inclusive)$.\n* All letters except the `A` and `C` mentioned above are lowercase.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S satisfies all of the conditions in the problem statement, print `AC`; otherwise, print `WA`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nAtCoder\n\nOutput:\nAC\n```\n\n**Example 2**\n\n```text\nInput:\nACoder\n\nOutput:\nWA\n```\n\n**Example 3**\n\n```text\nInput:\nAcycliC\n\nOutput:\nWA\n```\n\n**Example 4**\n\n```text\nInput:\nAtCoCo\n\nOutput:\nWA\n```\n\n**Example 5**\n\n```text\nInput:\nAtcoder\n\nOutput:\nWA\n```\n\n### Note\n\n## Constraints\n\n* 4 ≤ |S| ≤ $10 ($|S| is the length of the string S.)\n* Each character of S is uppercase or lowercase English letter.\n",
+  "statementEn": "You are given a string S. Each character of S is uppercase or lowercase English letter. Determine if S satisfies all of the following conditions:\n\n* The initial character of S is an uppercase `A`.\n* There is exactly one occurrence of `C` between the third character from the beginning and the second to last character (inclusive).\n* All letters except the `A` and `C` mentioned above are lowercase.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S satisfies all of the conditions in the problem statement, print `AC`; otherwise, print `WA`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nAtCoder\n\nOutput:\nAC\n```\n\n**Example 2**\n\n```text\nInput:\nACoder\n\nOutput:\nWA\n```\n\n**Example 3**\n\n```text\nInput:\nAcycliC\n\nOutput:\nWA\n```\n\n**Example 4**\n\n```text\nInput:\nAtCoCo\n\nOutput:\nWA\n```\n\n**Example 5**\n\n```text\nInput:\nAtcoder\n\nOutput:\nWA\n```\n\n### Note\n\n## Constraints\n\n* 4 ≤ |S| ≤ 10 (|S| is the length of the string S.)\n* Each character of S is uppercase or lowercase English letter.\n",
   "rating": 800
 }

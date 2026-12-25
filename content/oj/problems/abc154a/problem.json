@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc154a",
-  "title": "Remaining Balls",
+  "title": "剩余的球",
+  "titleEn": "Remaining Balls",
   "kind": "io",
   "languages": [
     "c",

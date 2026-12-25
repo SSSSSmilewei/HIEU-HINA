@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1030c",
-  "title": "Vasya and Golden Ticket",
+  "title": "Vasya 与金票",
+  "titleEn": "Vasya and Golden Ticket",
   "kind": "io",
   "languages": [
     "c",

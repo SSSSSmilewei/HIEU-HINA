@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1321c",
-  "title": "Remove Adjacent",
+  "title": "删除相邻字符",
+  "titleEn": "Remove Adjacent",
   "kind": "io",
   "languages": [
     "c",

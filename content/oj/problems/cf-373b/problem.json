@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-373b",
-  "title": "Making Sequences is Fun",
+  "title": "构造序列很有趣",
+  "titleEn": "Making Sequences is Fun",
   "kind": "io",
   "languages": [
     "c",

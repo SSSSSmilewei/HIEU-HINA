@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-431b",
-  "title": "Shower Line",
+  "title": "淋浴排队",
+  "titleEn": "Shower Line",
   "kind": "io",
   "languages": [
     "c",

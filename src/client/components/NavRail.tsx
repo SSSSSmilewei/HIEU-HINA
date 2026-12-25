@@ -13,15 +13,21 @@ export function rememberOj(path: string) {
   }
 }
 
-export function lastOj(): string {
+function savedOj(): string | null {
   try {
     const p = localStorage.getItem(LAST_OJ);
     if (p && /^\/(oj|courses)\//.test(p)) return p;
   } catch {
-    /* 读不了就去题库 */
+    /* 读不了就当没有 */
   }
-  return "/oj";
+  return null;
 }
+
+/** 这台设备上有没有做过题 */
+export const hasLastOj = () => savedOj() !== null;
+
+/** 上次做题的地址；没做过就是题库 */
+export const lastOj = (): string => savedOj() ?? "/oj";
 
 /**
  * 做题界面（题库、做题、作业台、仓库）套一层：左边是和普通页面同一个导航栏（宽度 ≥ 600px 时），

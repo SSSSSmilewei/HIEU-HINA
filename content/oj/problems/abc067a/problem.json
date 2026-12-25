@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc067a",
-  "title": "Sharing Cookies",
+  "title": "分享饼干",
+  "titleEn": "Sharing Cookies",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "##### Problem Statement\n\nSnuke is giving cookies to his three goats.\n\nHe has two cookie tins. One contains A cookies, and the other contains B cookies. He can thus give A cookies, B cookies or $A+B$ cookies to his $goats (he$ cannot open the $tins)$.\n\nYour task is to determine whether Snuke can give cookies to his three goats so that each of them can have the same number of cookies.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nIf it is possible to give cookies so that each of the three goats can have the same number of cookies, print `Possible`; otherwise, print `Impossible`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 5\n\nOutput:\nPossible\n```\n\n**Example 2**\n\n```text\nInput:\n1 1\n\nOutput:\nImpossible\n```\n",
+  "statementEn": "##### Problem Statement\n\nSnuke is giving cookies to his three goats.\n\nHe has two cookie tins. One contains A cookies, and the other contains B cookies. He can thus give A cookies, B cookies or $A+B$ cookies to his goats (he cannot open the tins).\n\nYour task is to determine whether Snuke can give cookies to his three goats so that each of them can have the same number of cookies.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nIf it is possible to give cookies so that each of the three goats can have the same number of cookies, print `Possible`; otherwise, print `Impossible`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 5\n\nOutput:\nPossible\n```\n\n**Example 2**\n\n```text\nInput:\n1 1\n\nOutput:\nImpossible\n```\n",
   "rating": 600
 }

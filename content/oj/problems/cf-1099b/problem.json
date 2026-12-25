@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1099b",
-  "title": "Squares and Segments",
+  "title": "正方形与线段",
+  "titleEn": "Squares and Segments",
   "kind": "io",
   "languages": [
     "c",

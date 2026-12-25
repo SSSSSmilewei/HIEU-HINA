@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-224a",
-  "title": "Parallelepiped",
+  "title": "平行六面体",
+  "titleEn": "Parallelepiped",
   "kind": "io",
   "languages": [
     "c",

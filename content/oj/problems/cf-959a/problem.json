@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-959a",
-  "title": "Mahmoud and Ehab and the even-odd game",
+  "title": "Mahmoud 和 Ehab 的奇偶游戏",
+  "titleEn": "Mahmoud and Ehab and the even-odd game",
   "kind": "io",
   "languages": [
     "c",

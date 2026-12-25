@@ -23,9 +23,9 @@
 
 | 主题 | 前几章 | 本章 |
 | :-- | :--: | :--: |
-| 无条件跳转 | [在分支中的使用](#sec-branches) | [通用跳转指令](#sec-jumps) |
-| 栈帧 | [栈数组](#sec-example-sp) | [压入/弹出栈帧](#sec-rv-stack) | 
-| 寄存器约定 | [寄存器名称](#sec-register-names), <br/>[寄存器约定](#sec-register-conventions) | [调用约定](#sec-rv-calling-convention-top) |
+| 无条件跳转 | [在分支中的使用](/courses/cs61c/learn/lec11#学习成果) | [通用跳转指令](#跳转指令) |
+| 栈帧 | [栈数组](/courses/cs61c/learn/lec10#学习目标) | [压入/弹出栈帧](#risc-v-栈帧) | 
+| 寄存器约定 | [寄存器名称](/courses/cs61c/learn/lec09#寄存器名称和编号), <br/>[寄存器约定](/courses/cs61c/learn/lec10#寄存器约定与寄存器名称) | [调用约定](#学习目标) |
 
 最后，我们看一些 RISC-V 中递归过程的示例。
 
@@ -98,7 +98,7 @@ int mult(int mcand, int mlier) {
 > 1. [Callee] **尾声：将控制返回到起点**。使用 `jr` 指令：`jr ra`
 >
 
-我们将在[后续章节](#sec-rv-procedure-call-steps-revisited)中重新讨论这六个基本步骤。
+我们将在[后续章节](#重新审视基本步骤)中重新讨论这六个基本步骤。
 
 ## 跳转与栈帧
 
@@ -157,7 +157,7 @@ int mult(int mcand, int mlier) {
 
 **J**ump **a**nd **L**ink（`jal rd label`）。将**下一条指令**的地址 `PC + 4` 写入寄存器 `rd`。然后通过将 `PC` 设置为标号为 `label` 的指令的地址，执行一次到 `label` 的无条件跳转。**链接**意味着我们形成一条可用于返回调用者的链接。（在这方面，`jal` 实际上应该称为“Link and Jump”）。
 
-* 伪指令 `j label` 用于实现条件语句和循环，如[前面的章节](#sec-branches)所述。`jal x0 label` 实际上丢弃了链接/返回地址，因为寄存器 `x0` 硬连线为零。
+* 伪指令 `j label` 用于实现条件语句和循环，如[前面的章节](/courses/cs61c/learn/lec11#学习成果)所述。`jal x0 label` 实际上丢弃了链接/返回地址，因为寄存器 `x0` 硬连线为零。
 * 伪指令 `jal label` 展开为 `jal ra label`，其中寄存器名 `ra` 是**返回地址**或寄存器编号 `x1`。我们将在下面讨论这一推理。
 
 **J**ump **a**nd **L**ink **R**egister（`jalr rd rs1 imm`）。将“返回地址”（`PC + 4`）链接到寄存器 `rd`。然后通过将 `PC` 设置为 `R[rs1] + imm` 来执行无条件跳转。
@@ -184,13 +184,13 @@ int mult(int mcand, int mlier) {
 
 ### RISC-V 栈帧
 
-在[上一节](#sec-example-sp)中，我们已经看到了如何将数组存入栈以及从栈中加载数组。**栈指针**保存栈顶的地址。在本节中，我们讨论在**函数调用**之间如何分配和释放栈帧。
+在[上一节](/courses/cs61c/learn/lec10#学习目标)中，我们已经看到了如何将数组存入栈以及从栈中加载数组。**栈指针**保存栈顶的地址。在本节中，我们讨论在**函数调用**之间如何分配和释放栈帧。
 
-当我们讨论[C 栈](#sec-stack)时，我们看到一个[动画](#fig-c-stack-anim)，它在函数调用之间压入和弹出栈帧。重要的是：
+当我们讨论[C 栈](/courses/cs61c/learn/lec05#学习成果)时，我们看到一个[动画](/courses/cs61c/learn/lec05#栈的工作原理)，它在函数调用之间压入和弹出栈帧。重要的是：
 
 > 栈向下增长。栈指针（`sp`）指向栈顶，即当前栈帧的地址。
 
-RISC-V 栈帧（大多数情况下）像 C 栈帧一样工作。根据[RV32I 寄存器约定](#sec-register-conventions)，栈指针存储在 **`sp` 寄存器**中，其寄存器编号为 `x2`。
+RISC-V 栈帧（大多数情况下）像 C 栈帧一样工作。根据[RV32I 寄存器约定](/courses/cs61c/learn/lec10#寄存器约定与寄存器名称)，栈指针存储在 **`sp` 寄存器**中，其寄存器编号为 `x2`。
 
 RISC-V 过程可以通过操作 sp 来选择使用栈帧：
 
@@ -211,13 +211,13 @@ fig-rv-stack-anim 中的幻灯片通过栈指针演示了栈上的分配和释�
 > 1. 在 `fooA` 的尾声中，它通过将 `sp` 递增 `8` 来释放同样的 8B 空间。在使用 `jr ra` 返回之前，`fooA`（作为被调用者）已将 `main` 的栈指针恢复为 `0xFFFFFFD4`。
 > 1. 当 `main` 重新获得“控制权”时，它看到正确的栈指针 `0xFFFFFFD4`。
 >
-> 在函数调用过程中，调用者 `main` 的栈指针保持不变。我们在[另一节](#sec-rv-calling-convention) 中讨论这种寄存器调用约定。
+> 在函数调用过程中，调用者 `main` 的栈指针保持不变。我们在[另一节](#寄存器调用约定) 中讨论这种寄存器调用约定。
 
 > **注意**：并非所有 RISC-V 过程都需要栈空间！
 >
-> 有些过程的本地存储占用很小；也许它们对应的 C 代码只使用几个 32 位变量。在翻译这些过程时，我们可以避免昂贵的加载/存储内存操作，并使用[寄存器约定](#tab-calling-convention) 将逻辑限制在易失/临时寄存器中。
+> 有些过程的本地存储占用很小；也许它们对应的 C 代码只使用几个 32 位变量。在翻译这些过程时，我们可以避免昂贵的加载/存储内存操作，并使用[寄存器约定](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention) 将逻辑限制在易失/临时寄存器中。
 
-与 C 中一样，压入和弹出栈帧只是对应于递减和递增栈指针。因此，先前被调用者的数据可能仍留在被标记为“空闲”的内存中，供下一个被调用者随意覆盖。有关潜在安全问题，请参阅 [C 栈讨论](#sec-stack)。
+与 C 中一样，压入和弹出栈帧只是对应于递减和递增栈指针。因此，先前被调用者的数据可能仍留在被标记为“空闲”的内存中，供下一个被调用者随意覆盖。有关潜在安全问题，请参阅 [C 栈讨论](/courses/cs61c/learn/lec05#学习成果)。
 
 ## 调用约定
 
@@ -235,11 +235,11 @@ fig-rv-stack-anim 中的幻灯片通过栈指针演示了栈上的分配和释�
 
 >
 
-我们之前已经讨论过[寄存器名称](#sec-register-names)和[寄存器约定](#sec-register-conventions)：
+我们之前已经讨论过[寄存器名称](/courses/cs61c/learn/lec09#寄存器名称和编号)和[寄存器约定](/courses/cs61c/learn/lec10#寄存器约定与寄存器名称)：
 
 > 寄存器名称定义了**约定**——也就是说，规定了汇编指令应如何为特定的常见功能使用特定寄存器。这些限制有助于就如何转换程序的各个独立组成部分建立“一致意见”，从而使汇编指令能够相互衔接。
 
-考虑 RISC-V 绿卡上的[寄存器约定表](#tab-calling-convention)。到目前为止，我们只讨论了几条寄存器约定——即栈指针 `sp` 和返回地址 `ra`。
+考虑 RISC-V 绿卡上的[寄存器约定表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention)。到目前为止，我们只讨论了几条寄存器约定——即栈指针 `sp` 和返回地址 `ra`。
 
 本课程中我们将讨论的其余寄存器约定[^gp-tp]涉及如何在**过程调用**之间使用寄存器。
 
@@ -269,11 +269,11 @@ int sum_square(int x, int y) {
 }
 ```
 
-正如我们在[上一节](#sec-rv-procedure-calls)中讨论的那样，`jal ra Label` 和 `jr ra` 是一对常见指令，它们将返回地址保存到寄存器 `ra` 中。寄存器命名约定意味着，在这两条指令中，`ra` 都指同一个寄存器编号 `x1`。然而，`sum_square` 必然希望跳回某个 `ra`，但这个返回地址会被对 `mult` 的两次调用覆盖。因此，我们需要在调用 `mult` 之前把 `sum_square` 的返回地址保存到某个地方——让我们使用栈吧！
+正如我们在[上一节](#学习成果)中讨论的那样，`jal ra Label` 和 `jr ra` 是一对常见指令，它们将返回地址保存到寄存器 `ra` 中。寄存器命名约定意味着，在这两条指令中，`ra` 都指同一个寄存器编号 `x1`。然而，`sum_square` 必然希望跳回某个 `ra`，但这个返回地址会被对 `mult` 的两次调用覆盖。因此，我们需要在调用 `mult` 之前把 `sum_square` 的返回地址保存到某个地方——让我们使用栈吧！
 
 > **提示**：快速检查
 >
-> 假设我们没有使用栈来存储寄存器的值。根据 RISC-V 绿卡中的[寄存器约定](#tab-calling-convention)，我们知道：
+> 假设我们没有使用栈来存储寄存器的值。根据 RISC-V 绿卡中的[寄存器约定](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention)，我们知道：
 >
 > * 寄存器 `ra` 是寄存器 `x1`，其中保存着被调用者返回调用者时应使用的返回地址。
 > * 寄存器 `a0` 是寄存器 `x10`，并且是被调用者的第零个参数。
@@ -295,7 +295,7 @@ int factorial(int n) {
 
 > **注**：显示解释
 >
-> 使用前面章节讨论过的[过程调用的基本步骤](#sec-rv-procedure-call-steps)，我们说明从 **调用者** `factorial(2)` 的角度会发生什么。
+> 使用前面章节讨论过的[过程调用的基本步骤](#基本步骤)，我们说明从 **调用者** `factorial(2)` 的角度会发生什么。
 >
 > 1. `factorial(2)` 通过将参数 `1` 放入寄存器 `a0` 来为 **被调用者** `factorial(1)` 做准备。
 > 1. 通过执行一条 `jal ra factorial` 指令，将控制权转移给被调用者 `factorial(1)`。
@@ -310,7 +310,7 @@ int factorial(int n) {
 
 ### 寄存器调用约定
 
-考虑[函数调用的基本步骤](#sec-rv-procedure-call-steps)。作为第 2 步（调用者将控制权和执行权转移给被调用者）的一部分，调用者可能如何“保存”其当前寄存器？
+考虑[函数调用的基本步骤](#基本步骤)。作为第 2 步（调用者将控制权和执行权转移给被调用者）的一部分，调用者可能如何“保存”其当前寄存器？
 
 > **注意**：稻草人方案
 >
@@ -335,7 +335,7 @@ int factorial(int n) {
 有多种方式可以说明这一约定。[ASM Manual](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#general-registers) 将该约定说明为寄存器在过程调用期间是否保留（“是”或“否”）。tab-calling-convention-copy 中的约定说明了谁必须**保存**寄存器值（“调用者”或“被调用者”）。
 
 * **调用者保存的易失寄存器**。调用者负责在调用被调用者之前为自身保存这些寄存器值。被调用者返回后，调用者随后可以在需要时恢复这些值。
-* **被调用者保存的保存寄存器**。被调用者负责保存和恢复这些寄存器值。这两个步骤通常分别在[序言和尾声](#sec-rv-procedure-call-steps)中执行。
+* **被调用者保存的保存寄存器**。被调用者负责保存和恢复这些寄存器值。这两个步骤通常分别在[序言和尾声](#基本步骤)中执行。
 
 | 寄存器 | 名称 | 描述 | 保存者 |
 | :--- | :--- | :--- | :---: |
@@ -366,7 +366,7 @@ int factorial(int n) {
 
 ### 重新审视基本步骤
 
-鉴于调用约定，我们更详细地重新审视来自[上一节](#sec-rv-procedure-calls)的[过程调用的六个基本步骤](#sec-rv-procedure-call-steps)：
+鉴于调用约定，我们更详细地重新审视来自[上一节](#学习成果)的[过程调用的六个基本步骤](#基本步骤)：
 
 > **注**：过程调用的六个基本步骤（重访）
 >
@@ -388,7 +388,7 @@ int factorial(int n) {
 * 以递归过程为例，练习过程调用。
 * 识别无条件跳转指令和伪指令的使用场景——特别是，知道如何跳转到过程以及从过程返回。
 
-我们建议打开 [寄存器约定部分](#tab-calling-convention) 的 [RISC-V Green Card](#sec-green-card)。我们还建议参考过程调用的 [基本步骤](#sec-rv-procedure-call-steps)（[重访版本](#sec-rv-procedure-call-steps-revisited)）。
+我们建议打开 [寄存器约定部分](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention) 的 [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card)。我们还建议参考过程调用的 [基本步骤](#基本步骤)（[重访版本](#重新审视基本步骤)）。
 
 > 此处官方笔记嵌入了另一节的内容（#sec-rv-procedure-call-steps-revisited），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/rv-procs/>
 
@@ -432,7 +432,7 @@ epilogue:
 
 #### 讨论问题
 
-[将鼠标悬停在此处](#code-factorial-recursive)以查看 RISC-V 汇编。
+[将鼠标悬停在此处](#递归示例factorial)以查看 RISC-V 汇编。
 
 > **注**：展开以查看等效的 C 代码
 
@@ -456,17 +456,17 @@ int factorial(int n) {
 > 1. 我们自己的 `ra`，因为我们（可能）会进行递归函数调用。我们调用者的 `s0`
 
 > **提示**：递归调用
-> [Line 16](#code-factorial-recursive)：作为调用者，为什么我们在进行递归调用之前保存 `s0`？
+> [Line 16](#递归示例factorial)：作为调用者，为什么我们在进行递归调用之前保存 `s0`？
 
 > **注**：显示答案
 >
 > 递归阶乘（对于正数）计算 $\text{factorial}(n) = n! = n \cdot (n - 1)!$，对于 $n > 1$。$\text{factorial}(1) = 1! = 1.$
 >
-> [调用约定](#sec-rv-calling-convention) 意味着像 `s0` 这样的保存寄存器在递归调用期间会被保留，因此将参数 `a0`（$n$）复制到保存寄存器 `s0`，以便在递归调用 $(n-1)!$ 完成后我们仍能使用这个值。
+> [调用约定](#寄存器调用约定) 意味着像 `s0` 这样的保存寄存器在递归调用期间会被保留，因此将参数 `a0`（$n$）复制到保存寄存器 `s0`，以便在递归调用 $(n-1)!$ 完成后我们仍能使用这个值。
 >
 
 > **提示**：临时寄存器
-> [Lines 10-11](#code-factorial-recursive)：为什么我们使用临时寄存器 `t0`？
+> [Lines 10-11](#递归示例factorial)：为什么我们使用临时寄存器 `t0`？
 
 > **注**：显示答案
 >
@@ -476,13 +476,13 @@ int factorial(int n) {
 > [^base-case-zero]: 阶乘在所有非负数上都有[数学定义](https://en.wikipedia.org/wiki/Factorial)，包括 $0!= 1$。课堂代码出于教学目的选择忽略零的情况，以向你展示具有两个非零寄存器值的 `bne`。
 
 > **提示**：尾声
-> [Lines 18-22](#code-factorial-recursive) 我们先恢复寄存器还是先弹出栈帧？
+> [Lines 18-22](#递归示例factorial) 我们先恢复寄存器还是先弹出栈帧？
 
 > **注**：显示答案
 >
 > 首先恢复寄存器，其值存储在栈上。然后，就在返回调用者之前，弹出栈帧。
 
-> **提示**：[Line 13](#code-factorial-recursive)
+> **提示**：[Line 13](#递归示例factorial)
 > 为什么是 `j epilogue`？为什么不是 `jr ra`？
 
 > **注**：显示答案

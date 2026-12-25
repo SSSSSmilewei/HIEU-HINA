@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-319a",
-  "title": "Malek Dance Club",
+  "title": "Malek 舞蹈俱乐部",
+  "titleEn": "Malek Dance Club",
   "kind": "io",
   "languages": [
     "c",

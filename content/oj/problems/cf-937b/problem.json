@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-937b",
-  "title": "Vile Grasshoppers",
+  "title": "讨厌的蚱蜢",
+  "titleEn": "Vile Grasshoppers",
   "kind": "io",
   "languages": [
     "c",

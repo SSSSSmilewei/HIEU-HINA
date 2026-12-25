@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-284a",
-  "title": "Cows and Primitive Roots",
+  "title": "奶牛与原根",
+  "titleEn": "Cows and Primitive Roots",
   "kind": "io",
   "languages": [
     "c",

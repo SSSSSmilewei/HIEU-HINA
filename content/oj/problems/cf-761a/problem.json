@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-761a",
-  "title": "Dasha and Stairs",
+  "title": "Dasha 与楼梯",
+  "titleEn": "Dasha and Stairs",
   "kind": "io",
   "languages": [
     "c",

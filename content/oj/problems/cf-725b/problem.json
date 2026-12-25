@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-725b",
-  "title": "Food on the Plane",
+  "title": "飞机上的食物",
+  "titleEn": "Food on the Plane",
   "kind": "io",
   "languages": [
     "c",

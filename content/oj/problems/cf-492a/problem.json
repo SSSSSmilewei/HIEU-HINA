@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-492a",
-  "title": "Vanya and Cubes",
+  "title": "Vanya 与立方体",
+  "titleEn": "Vanya and Cubes",
   "kind": "io",
   "languages": [
     "c",

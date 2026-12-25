@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1011b",
-  "title": "Planning The Expedition",
+  "title": "策划探险",
+  "titleEn": "Planning The Expedition",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-501a",
-  "title": "Contest",
+  "title": "比赛",
+  "titleEn": "Contest",
   "kind": "io",
   "languages": [
     "c",

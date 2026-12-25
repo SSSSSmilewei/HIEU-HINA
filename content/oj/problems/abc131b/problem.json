@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc131b",
-  "title": "Bite Eating",
+  "title": "吃一口",
+  "titleEn": "Bite Eating",
   "kind": "io",
   "languages": [
     "c",

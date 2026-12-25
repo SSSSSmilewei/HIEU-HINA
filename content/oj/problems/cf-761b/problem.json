@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-761b",
-  "title": "Dasha and friends",
+  "title": "Dasha 与朋友",
+  "titleEn": "Dasha and friends",
   "kind": "io",
   "languages": [
     "c",

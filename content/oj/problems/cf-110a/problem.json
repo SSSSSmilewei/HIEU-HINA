@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-110a",
-  "title": "Nearly Lucky Number",
+  "title": "近似幸运数",
+  "titleEn": "Nearly Lucky Number",
   "kind": "io",
   "languages": [
     "c",

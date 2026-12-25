@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-80a",
-  "title": "Panoramix's Prediction",
+  "title": "Panoramix 的预言",
+  "titleEn": "Panoramix's Prediction",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc166b",
-  "title": "Trick or Treat",
+  "title": "不给糖就捣乱",
+  "titleEn": "Trick or Treat",
   "kind": "io",
   "languages": [
     "c",
@@ -568,6 +569,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "N Snukes called Snuke 1, Snuke 2, ..., Snuke N live in a town.\n\nThere are K kinds of snacks sold in this town, called Snack 1, Snack 2, ..., Snack K. The following d_i Snukes have Snack i: Snuke A_{i, 1}, A_{i, 2}, \\cdots, A_{i, {d_i}}.\n\nTakahashi will walk around this town and make mischief on the Snukes who have no snacks. How many Snukes will fall victim to Takahashi's mischief?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nd_1\nA_{1, $1} \\cdots$ A_{1, d_1}\n\\vdots\nd_K\nA_{K, $1} \\cdots$ A_{K, d_K}\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 2\n2\n1 3\n1\n3\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 3\n1\n3\n1\n3\n1\n3\n\nOutput:\n2\n```\n\n### Note\n\n### Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 100$\n* $1 \\leq K \\leq 100$\n* $1 \\leq d_i \\leq N$\n* $1 \\leq A_{i$, $1} < \\cdots < A_{i$, $d_i} \\leq N$\n",
+  "statementEn": "N Snukes called Snuke 1, Snuke 2, ..., Snuke N live in a town.\n\nThere are K kinds of snacks sold in this town, called Snack 1, Snack 2, ..., Snack K. The following d_i Snukes have Snack i: Snuke A_{i, 1}, A_{i, 2}, \\cdots, A_{i, {d_i}}.\n\nTakahashi will walk around this town and make mischief on the Snukes who have no snacks. How many Snukes will fall victim to Takahashi's mischief?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nd_1\n$A_{1, 1} \\cdots$ $A_{1, d_1}$\n\\vdots\nd_K\n$A_{K, 1} \\cdots$ $A_{K, d_K}$\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3 2\n2\n1 3\n1\n3\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n3 3\n1\n3\n1\n3\n1\n3\n\nOutput:\n2\n```\n\n### Note\n\n### Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 100$\n* $1 \\leq K \\leq 100$\n* $1 \\leq d_i \\leq N$\n* $1 \\leq A_{i, 1} < \\cdots < A_{i, d_i} \\leq N$\n",
   "rating": 600
 }

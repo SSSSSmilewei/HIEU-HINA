@@ -10,7 +10,7 @@ import { DeviceLinkPage, LoginPage, PasswordPage } from "./pages/Login";
 import { Onboarding, needsOnboarding } from "./components/Onboarding";
 import { NoticeGate } from "./components/NoticeGate";
 import { shouldPlayIntro } from "./intro";
-import { matchPath, navigate, setPrefetcher, useLocation } from "./router";
+import { Link, matchPath, navigate, setPrefetcher, useLocation } from "./router";
 import { MeContext, loginHref, safeNext } from "./session";
 import type { Me } from "./types";
 import { Empty } from "./ui";
@@ -88,10 +88,15 @@ function Redirect({ to }: { to: string }) {
   return null;
 }
 
-/** 游客也能看的页面；其余页面要登录。 */
-function guestCanSee(path: string): boolean {
-  return path === "/" || path === "/about" || path === "/download" || path === "/honors" || path.startsWith("/courses") || path.startsWith("/blocks") || path === "/notices" || path === "/start" || path.startsWith("/oj") || path === "/rank" || path === "/vocab" || path.startsWith("/u/");
-}
+/** 要登录才能看的页面。其余的游客也能看；网址写错了就显示「没有这个页面」，不带去登录。 */
+const MEMBER_ONLY = ["/admin", "/checkin", "/link", "/me", "/notes", "/password", "/repos", "/settings"];
+const needsLogin = (path: string) => MEMBER_ONLY.some((p) => path === p || path.startsWith(`${p}/`));
+
+const homeButton = (
+  <Link to="/" className="btn btn-primary">
+    回到首页
+  </Link>
+);
 
 export function App() {
   const { path, search } = useLocation();
@@ -152,8 +157,8 @@ export function App() {
     return <LoginPage onLogin={(m) => (setMe(m), navigate(next, { replace: true }))} />;
   }
 
-  // 游客：只能看首页、协会、课程、公告；其余页面先去登录，登录完回来
-  if (!me.role && !guestCanSee(path)) return <Redirect to={loginHref(path + search)} />;
+  // 游客打开要登录的页面：先去登录，登录完回来
+  if (!me.role && needsLogin(path)) return <Redirect to={loginHref(path + search)} />;
   if (path === "/password" && me.role) return <PasswordPage me={me} />;
   if (path === "/link" && me.role) return <DeviceLinkPage me={me} />;
 
@@ -167,7 +172,7 @@ export function App() {
   const userPage = matchPath("/u/:username", path);
   const levelPage = matchPath("/courses/:slug/levels/:chapter/:level", path);
   if (path.startsWith("/admin")) {
-    if (!isAdmin) page = <Empty title="这里需要管理员账号" />;
+    if (!isAdmin) page = <Empty title="这里需要管理员账号" action={homeButton}>你的账号没有管理权限。如果需要，请联系会长开通。</Empty>;
     else if (path === "/admin") page = <AdminTodayPage />;
     else if (path === "/admin/members") page = <AdminMembersPage selfId={me.member?.id ?? null} />;
     else if (path === "/admin/notices") page = <AdminNoticesPage />;
@@ -191,7 +196,7 @@ export function App() {
   else if (levelPage) page = <LevelPage key={`${levelPage.chapter}/${levelPage.level}`} slug={levelPage.slug} chapter={levelPage.chapter} level={levelPage.level} />;
   else if (course) page = <CoursePage key={course.slug} slug={course.slug} />;
   else if (lesson) page = <LessonPage key={lesson.slug} slug={lesson.slug} page={lesson.page} />;
-  else if (path === "/checkin") page = me.member?.kind === "external" ? <Empty title="校外账号不用签到" /> : <AttendancePage />;
+  else if (path === "/checkin") page = me.member?.kind === "external" ? <Empty title="校外账号不用签到" action={homeButton}>签到只面向校内成员，你可以直接开始学习。</Empty> : <AttendancePage />;
   else if (path === "/download") page = <DownloadPage />;
   else if (path === "/notices") page = <NoticesPage />;
   else if (path === "/rank") page = <RankingPage />;
@@ -201,7 +206,7 @@ export function App() {
   else if (path === "/me") page = me.member?.username ? <Redirect to={`/u/${me.member.username}`} /> : <Redirect to="/settings#username-form" />;
   else if (path === "/settings") page = <ProfilePage me={me} onLogout={loggedOut} />;
   else if (userPage) page = <UserPage username={userPage.username} />;
-  else page = <Empty title="没有这个页面" />;
+  else page = <Empty title="没有这个页面" action={homeButton}>网址可能写错了，或者这个页面已经搬走。</Empty>;
 
   // 做题界面是全屏的 IDE，不套侧边栏
   const ojProblem = matchPath("/oj/p/:id", path);
@@ -251,7 +256,7 @@ export function App() {
     );
   }
   if (ojProblem || hw) {
-    rememberOj(path);
+    rememberOj(path + search);
     return (
       <MeContext.Provider value={ctx}>
         <PageContent key={path.split("/").slice(0, 5).join("/")} fallback={<Boot />}>

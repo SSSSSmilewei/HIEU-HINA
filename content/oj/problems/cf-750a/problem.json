@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-750a",
-  "title": "New Year and Hurry",
+  "title": "新年与赶时间",
+  "titleEn": "New Year and Hurry",
   "kind": "io",
   "languages": [
     "c",

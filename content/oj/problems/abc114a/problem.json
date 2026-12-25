@@ -568,6 +568,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "$Shichi-Go-San (literally$ \"$Seven-Five-Three$\") is a traditional event in a certain country to celebrate the growth of $seven-$, $five- and$ $three-year-old$ children.\n\nTakahashi is now X years old. Will his growth be celebrated in $Shichi-Go-San$ this time?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nIf Takahashi's growth will be celebrated, print `YES`; if it will not, print `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n6\n\nOutput:\nNO\n```\n",
+  "statementEn": "Shichi-Go-San (literally \"Seven-Five-Three\") is a traditional event in a certain country to celebrate the growth of seven-, five- and three-year-old children.\n\nTakahashi is now X years old. Will his growth be celebrated in Shichi-Go-San this time?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nX\n\n### Output\n\nIf Takahashi's growth will be celebrated, print `YES`; if it will not, print `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n6\n\nOutput:\nNO\n```\n",
   "rating": 500
 }

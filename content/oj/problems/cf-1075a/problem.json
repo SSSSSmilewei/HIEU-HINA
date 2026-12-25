@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1075a",
-  "title": "The King's Race",
+  "title": "国王的竞赛",
+  "titleEn": "The King's Race",
   "kind": "io",
   "languages": [
     "c",

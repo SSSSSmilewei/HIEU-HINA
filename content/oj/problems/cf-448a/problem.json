@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-448a",
-  "title": "Rewards",
+  "title": "奖品",
+  "titleEn": "Rewards",
   "kind": "io",
   "languages": [
     "c",

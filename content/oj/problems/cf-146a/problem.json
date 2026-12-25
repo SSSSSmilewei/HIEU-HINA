@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-146a",
-  "title": "Lucky Ticket",
+  "title": "幸运车票",
+  "titleEn": "Lucky Ticket",
   "kind": "io",
   "languages": [
     "c",

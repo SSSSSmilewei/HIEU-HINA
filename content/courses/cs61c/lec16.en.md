@@ -18,7 +18,7 @@
 
 Now, we move **below** the orange line of our Great Idea #1. **How do we design the hardware needed to execute machine code?** In the next part of this course, we will implement a RISC-V processor as a **synchronous digital system**, which should have the capabilities to execute RISC-V instructions.
 
-![Layered abstraction diagram: compiler, assembler, then machine code above an ISA line, with hardware architecture and logic circuits below. The right side shows matching examples from C and RISC-V assembly through binary, a processor block diagram, and NAND gate logic.](https://notes.cs61c.org/content/sds-intro/#fig-great-idea-1)
+![Layered abstraction diagram: compiler, assembler, then machine code above an ISA line, with hardware architecture and logic circuits below. The right side shows matching examples from C and RISC-V assembly through binary, a processor block diagram, and NAND gate logic.](/learn/cs61c/assets/great-ideas-1-abstraction.webp)
 
 *Great Idea #1: Abstraction.*
 
@@ -33,9 +33,9 @@ Now, we move **below** the orange line of our Great Idea #1. **How do we design 
 >
 > The principles we teach in CS 61C will likely still apply in 30 years, even if and when the base technology changes. To learn about advanced, modern hardware, take in-depth upper-division courses like EECS 151: Digital Logic Design and CS 152: Computer Architecture.
 
-Core (heh) to the modern computer are many types of **integrated circuits**, which themselves are composed of many interconnected synchronous digital systems (among other things). For example, the [Apple A14 Bionic chip](#fig-apple-a14) is used in many of Apple's iPad and iPhone devices in the early 2020s.
+Core (heh) to the modern computer are many types of **integrated circuits**, which themselves are composed of many interconnected synchronous digital systems (among other things). For example, the [Apple A14 Bionic chip](#learning-outcomes) is used in many of Apple's iPad and iPhone devices in the early 2020s.
 
-![Labeled die photograph of a system-on-chip: major regions outlined for GPU, system cache, CPU clusters with L2 caches, neural engine, and DDR memory interfaces along the die edges.](https://notes.cs61c.org/content/sds-intro/images/apple-a14.jpg)
+![Labeled die photograph of a system-on-chip: major regions outlined for GPU, system cache, CPU clusters with L2 caches, neural engine, and DDR memory interfaces along the die edges.](/learn/cs61c/assets/sds-intro-apple-a14.webp)
 
 *Apple A14 Bionic Chip (sources: [Wikipedia](https://en.wikipedia.org/wiki/Apple_A14), [TechInsights](https://www.techinsights.com/blog/two-new-apple-socs-two-market-events-apple-a14-and-m1))*
 
@@ -51,7 +51,7 @@ Notice the various blocks labeled on the photograph. We will be discussing these
 * AMX matrix scalar multiplication accelerators
 * L2 cache: 4-8MB
 
-In this class, we focus on the **central processing unit** (CPU), or processor (the left side of our [computer layout figure](#fig-von-neumann)). To understand how a modern processor is built, we start with definitions of the basic building blocks.
+In this class, we focus on the **central processing unit** (CPU), or processor (the left side of our [computer layout figure](/courses/cs61c/learn/lec09#conceptual-layout-of-a-computer)). To understand how a modern processor is built, we start with definitions of the basic building blocks.
 
 ### Wires and Transistors
 
@@ -67,13 +67,13 @@ All circuits are made from
 
 In digital circuits, each wire can take on one of two values via a binary representation of voltage levels to signal `0` or `1`. At a high-level, wires that have ample current running through them will be pulled to a "high" voltage and represent `1`; wires pulled to "low" voltage represent `0`.
 
-![Voltage-axis diagram: separate shaded bands for the 0 range and 1 range with ideal level lines, and a middle gap labeled as an intermediate undefined region between valid binary levels.](https://notes.cs61c.org/content/sds-intro/images/bin-wire.jpg)
+![Voltage-axis diagram: separate shaded bands for the 0 range and 1 range with ideal level lines, and a middle gap labeled as an intermediate undefined region between valid binary levels.](/learn/cs61c/assets/sds-intro-bin-wire.webp)
 
 *Low voltage is `0`; high voltage is `1`.*
 
 For digital circuits, we keep signals **simple** (i.e., binary values only) and push complexity later into how we combine signals. **Bundles** of wires represent multi-bit variables (fig-bin-rep-signals).
 
-![Eight parallel wires labeled x7 through x0 are shown equivalent to a single thick wire labeled X with a slash, denoting one 8-bit bus as shorthand for eight single-bit wires.](https://notes.cs61c.org/content/sds-intro/images/binary-rep-signals.png)
+![Eight parallel wires labeled x7 through x0 are shown equivalent to a single thick wire labeled X with a slash, denoting one 8-bit bus as shorthand for eight single-bit wires.](/learn/cs61c/assets/sds-intro-binary-rep-signals.webp)
 
 *(left) eight wires, each representing binary variables $x_0$ to $x_7$; (right) one bundle of wires representing an 8-bit variable $X$.*
 
@@ -89,9 +89,9 @@ A wire can take different (binary) values at different points in time. Wires are
 #### Transistors, briefly
 
 Transistors are in all modern electronics: **integrated circuits** and **microprocessors**.
-The evolution and design of the transistor is discussed in [Great Idea #2: Moore's Law](#fig-great-idea-2), which shows the growth over time of (micro)processor transistor density. 
+The evolution and design of the transistor is discussed in [Great Idea #2: Moore's Law](#transistors-briefly), which shows the growth over time of (micro)processor transistor density. 
 
-![Log-scale line graph of transistors per die versus year from 1960 to 2010, comparing Moore’s 1965 data, memory chips, and Intel microprocessors, with inset die photos for early and mid-1990s processors.](https://notes.cs61c.org/content/sds-intro/../great-ideas/images/2-moores-law.png)
+![Log-scale line graph of transistors per die versus year from 1960 to 2010, comparing Moore’s 1965 data, memory chips, and Intel microprocessors, with inset die photos for early and mid-1990s processors.](/learn/cs61c/assets/great-ideas-2-moores-law.webp)
 
 *Visual of Moore's Law over time.*
 
@@ -103,7 +103,7 @@ Intel Cofounder Gordon Moore[^go-bears]:
 
 [^go-bears]: B.S. Cal 1950!
 
-Understanding the transistor is beyond the scope of our course. For those curious, we have included a [bonus section](#sec-transistors) on transistors and switches, though we recommend you take advanced coursework like EE 105: Microelectronic Devices and Circuits.
+Understanding the transistor is beyond the scope of our course. For those curious, we have included a [bonus section](#learning-outcomes-1) on transistors and switches, though we recommend you take advanced coursework like EE 105: Microelectronic Devices and Circuits.
 
 We will focus on remembering that transistors are critical to composing _building blocks_ used for designing processor logic.  Because of their switching and amplifying behavior, they can be composed together to design circuits that perform **logic** on binary variables (again, wires) and store **state** of specific binary values.
 
@@ -111,7 +111,7 @@ We will focus on remembering that transistors are critical to composing _buildin
 
 Consider NAND, which takes two binary inputs and produces a binary output that is `0` (low) only if both the two inputs are high (`1`).
 
-![Five equivalent NAND depictions in a row: CMOS transistor schematic, NAND block, logical definition y equals NAND of a and b, standard NAND gate symbol, and a two-input truth table.](https://notes.cs61c.org/content/sds-intro/images/equivalence-nand.png)
+![Five equivalent NAND depictions in a row: CMOS transistor schematic, NAND block, logical definition y equals NAND of a and b, standard NAND gate symbol, and a two-input truth table.](/learn/cs61c/assets/sds-intro-equivalence-nand.webp)
 
 *NAND gate. We will mostly use the representations on the right-hand-side.*
 
@@ -271,5 +271,5 @@ Diagram of circuit with two switches in parallel.
 
 These notes would not be possible without Professor John Wawrzynek's CS 61C handouts:
 
-* [SDS Handout](../resources/sds.pdf)
-* [Boolean Handout](../resources/boolean.pdf)
+* [SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf)
+* [Boolean Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/boolean.pdf)

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-386b",
-  "title": "Fly, freebies, fly!",
+  "title": "飞吧，白嫖，飞吧！",
+  "titleEn": "Fly, freebies, fly!",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc140b",
-  "title": "Buffet",
+  "title": "自助餐",
+  "titleEn": "Buffet",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1037a",
-  "title": "Packets",
+  "title": "小包裹",
+  "titleEn": "Packets",
   "kind": "io",
   "languages": [
     "c",

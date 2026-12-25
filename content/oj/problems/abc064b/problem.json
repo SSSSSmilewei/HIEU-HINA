@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc064b",
-  "title": "Traveling AtCoDeer Problem",
+  "title": "AtCoDeer 的旅行问题",
+  "titleEn": "Traveling AtCoDeer Problem",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "It is only six months until Christmas, and AtCoDeer the reindeer is now planning his travel to deliver gifts.\nThere are N houses along TopCoDeer street. The $i-th$ house is located at coordinate a_i. He has decided to deliver gifts to all these houses.\nFind the minimum distance to be traveled when AtCoDeer can start and end his travel at any positions.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\na_1 a_2 ... a_N\n\n### Output\n\nPrint the minimum distance to be traveled.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n2 3 7 9\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n8\n3 1 4 1 5 9 2 6\n\nOutput:\n8\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ N ≤ 100\n* 0 ≤ a_i ≤ 1000\n* a_i is an integer.\n",
+  "statementEn": "It is only six months until Christmas, and AtCoDeer the reindeer is now planning his travel to deliver gifts.\nThere are N houses along TopCoDeer street. The i-th house is located at coordinate $a_i$. He has decided to deliver gifts to all these houses.\nFind the minimum distance to be traveled when AtCoDeer can start and end his travel at any positions.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\na_1 a_2 ... a_N\n\n### Output\n\nPrint the minimum distance to be traveled.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n2 3 7 9\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n8\n3 1 4 1 5 9 2 6\n\nOutput:\n8\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ N ≤ 100\n* 0 ≤ a_i ≤ 1000\n* a_i is an integer.\n",
   "rating": 600
 }

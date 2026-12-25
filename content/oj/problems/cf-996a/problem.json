@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-996a",
-  "title": "Hit the Lottery",
+  "title": "中彩票",
+  "titleEn": "Hit the Lottery",
   "kind": "io",
   "languages": [
     "c",

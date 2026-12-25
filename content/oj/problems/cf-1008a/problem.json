@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1008a",
-  "title": "Romaji",
+  "title": "罗马字",
+  "titleEn": "Romaji",
   "kind": "io",
   "languages": [
     "c",

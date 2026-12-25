@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc082b",
-  "title": "Two Anagrams",
+  "title": "两个变位词",
+  "titleEn": "Two Anagrams",
   "kind": "io",
   "languages": [
     "c",
@@ -585,6 +586,6 @@
     "sortings",
     "greedy"
   ],
-  "statementEn": "You are given strings s and t, consisting of lowercase English letters. You will create a string s' by freely rearranging the characters in s. You will also create a string t' by freely rearranging the characters in t. Determine whether it is possible to satisfy s' < t' for the lexicographic order.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\ns\nt\n\n### Output\n\nIf it is possible to satisfy s' < t', print `Yes`; if it is not, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nyx\naxy\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nratcode\natlas\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\ncd\nabc\n\nOutput:\nNo\n```\n\n**Example 4**\n\n```text\nInput:\nw\nww\n\nOutput:\nYes\n```\n\n**Example 5**\n\n```text\nInput:\nzzz\nzzz\n\nOutput:\nNo\n```\n\n### Note\n\n## Note\n\n## Constraints\n\n* The lengths of s and t are between 1 and $100 (inclusive)$.\n* s and t consists of lowercase English letters.\n",
+  "statementEn": "You are given strings s and t, consisting of lowercase English letters. You will create a string s' by freely rearranging the characters in s. You will also create a string t' by freely rearranging the characters in t. Determine whether it is possible to satisfy s' < t' for the lexicographic order.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\ns\nt\n\n### Output\n\nIf it is possible to satisfy s' < t', print `Yes`; if it is not, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nyx\naxy\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\nratcode\natlas\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\ncd\nabc\n\nOutput:\nNo\n```\n\n**Example 4**\n\n```text\nInput:\nw\nww\n\nOutput:\nYes\n```\n\n**Example 5**\n\n```text\nInput:\nzzz\nzzz\n\nOutput:\nNo\n```\n\n### Note\n\n## Note\n\n## Constraints\n\n* The lengths of s and t are between 1 and 100 (inclusive).\n* s and t consists of lowercase English letters.\n",
   "rating": 900
 }

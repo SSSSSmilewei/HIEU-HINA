@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc159a",
-  "title": "The Number of Even Pairs",
+  "title": "偶数对的数量",
+  "titleEn": "The Number of Even Pairs",
   "kind": "io",
   "languages": [
     "c",
@@ -584,6 +585,6 @@
     "math",
     "combinatorics"
   ],
-  "statementEn": "We have $N+M$ balls, each of which has an integer written on it.\nIt is known that:\n\n* The numbers written on N of the balls are even.\n* The numbers written on M of the balls are odd.\n\nFind the number of ways to choose two of the $N+M$ $balls (disregarding$ $order) so$ that the sum of the numbers written on them is even.\nIt can be shown that this count does not depend on the actual values written on the balls.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN M\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 1\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n4 3\n\nOutput:\n9\n```\n\n**Example 3**\n\n```text\nInput:\n1 1\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n13 3\n\nOutput:\n81\n```\n\n**Example 5**\n\n```text\nInput:\n0 3\n\nOutput:\n3\n```\n\n### Note\n\n* $0 \\leq N$,$M \\leq 100$\n* $2 \\leq N+M$\n* All values in input are integers.\n",
+  "statementEn": "We have $N+M$ balls, each of which has an integer written on it.\nIt is known that:\n\n* The numbers written on N of the balls are even.\n* The numbers written on M of the balls are odd.\n\nFind the number of ways to choose two of the $N+M$ balls (disregarding order) so that the sum of the numbers written on them is even.\nIt can be shown that this count does not depend on the actual values written on the balls.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN M\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 1\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n4 3\n\nOutput:\n9\n```\n\n**Example 3**\n\n```text\nInput:\n1 1\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n13 3\n\nOutput:\n81\n```\n\n**Example 5**\n\n```text\nInput:\n0 3\n\nOutput:\n3\n```\n\n### Note\n\n* $0 \\leq N$,$M \\leq 100$\n* $2 \\leq N+M$\n* All values in input are integers.\n",
   "rating": 500
 }

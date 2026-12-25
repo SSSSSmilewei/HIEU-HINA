@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc177b",
-  "title": "Substring",
+  "title": "子串",
+  "titleEn": "Substring",
   "kind": "io",
   "languages": [
     "c",

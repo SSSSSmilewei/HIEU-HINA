@@ -32,19 +32,19 @@
 
 >
 
-![二输入 AND 的真值表，列出输入 a 和 b 的所有组合及输出 y，转载自组合逻辑参考资料。](https://notes.cs61c.org/content/sds-combinational-logic/#tab-and)
+[图表见：二输入 AND 的真值表，列出输入 a 和 b 的所有组合及输出 y，转载自组合逻辑参考资料。](/courses/cs61c/learn/lec06#位运算)
 
 *2. 真值表*
 
 >
 
-![卡通 AND 门符号，形状像 AND 中的字母 D，用作将门轮廓与单词 AND 联系起来的助记符。](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate-mnemonic.png)
+![卡通 AND 门符号，形状像 AND 中的字母 D，用作将门轮廓与单词 AND 联系起来的助记符。](/learn/cs61c/assets/sds-combinational-logic-and-gate-mnemonic.webp)
 
 *3. 图形表示[^mnemonic] [^mnemonic]: 助记法：AND 门的形状像 AN**D** 中的“D”。*
 
 >
 
-![二输入 AND 门的 CMOS 晶体管级原理图，展示实现 AND 真值函数的互补上拉和下拉网络。](https://notes.cs61c.org/content/sds-combinational-logic/images/and-transistor.png)
+![二输入 AND 门的 CMOS 晶体管级原理图，展示实现 AND 真值函数的互补上拉和下拉网络。](/learn/cs61c/assets/sds-combinational-logic-and-transistor.webp)
 
 *4. 晶体管电路*
 
@@ -62,37 +62,37 @@
 
 ### 常见逻辑门
 
-这里列出一些常见逻辑门，其中许多你已经见过，形式为 [C 按位运算](#sec-c-bitwise-ops)。对于每个逻辑门，我们定义其名称、图形表示，以及定义其功能的真值表。
+这里列出一些常见逻辑门，其中许多你已经见过，形式为 [C 按位运算](/courses/cs61c/learn/lec06#学习成果)。对于每个逻辑门，我们定义其名称、图形表示，以及定义其功能的真值表。
 
 <!-- begin grid -->
 
 **【门】**
 
-![二输入与门符号：左侧为平直边缘，输入为 a 和 b；右侧为圆润边缘，输出为 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate.png)
+![二输入与门符号：左侧为平直边缘，输入为 a 和 b；右侧为圆润边缘，输出为 y。](/learn/cs61c/assets/sds-combinational-logic-and-gate.webp)
 
 **【真值表】**
 
-![二输入与门的真值表，包含 a 和 b 的每种二进制组合对应的行以及所得输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/#tab-and)
+[图表见：二输入与门的真值表，包含 a 和 b 的每种二进制组合对应的行以及所得输出 y。](/courses/cs61c/learn/lec06#位运算)
 
 **【门】**
 
-![二输入或门符号：输入侧边缘呈弧形，输入为 a 和 b；输出侧边缘呈尖角，输出为 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/or-gate.png)
+![二输入或门符号：输入侧边缘呈弧形，输入为 a 和 b；输出侧边缘呈尖角，输出为 y。](/learn/cs61c/assets/sds-combinational-logic-or-gate.webp)
 
 **【真值表】**
 
-![二输入或门的真值表，包含 a 和 b 的每种二进制组合对应的行以及所得输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/#tab-or)
+[图表见：二输入或门的真值表，包含 a 和 b 的每种二进制组合对应的行以及所得输出 y。](/courses/cs61c/learn/lec06#位运算)
 
 **【门】**
 
-![NOT 门符号：指向右侧的三角形，尖端带反相气泡，输入 a，输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/not-gate.png)
+![NOT 门符号：指向右侧的三角形，尖端带反相气泡，输入 a，输出 y。](/learn/cs61c/assets/sds-combinational-logic-not-gate.webp)
 
 **【真值表】**
 
-![一元 NOT 的真值表，显示输入 a 和两种逻辑电平下反相后的输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/#tab-not)
+[图表见：一元 NOT 的真值表，显示输入 a 和两种逻辑电平下反相后的输出 y。](/courses/cs61c/learn/lec06#位运算)
 
 **【逻辑门】**
 
-![二输入 NAND 门符号：AND 形状，输出侧带反相气泡，输入 a 和 b，输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/nand-gate.png)
+![二输入 NAND 门符号：AND 形状，输出侧带反相气泡，输入 a 和 b，输出 y。](/learn/cs61c/assets/sds-combinational-logic-nand-gate.webp)
 
 **【真值表】**
 
@@ -105,7 +105,7 @@
 
 **【逻辑门】**
 
-![二输入 NOR 门符号：OR 形状，输出侧带反相气泡，输入为 a 和 b，输出为 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/nor-gate.png)
+![二输入 NOR 门符号：OR 形状，输出侧带反相气泡，输入为 a 和 b，输出为 y。](/learn/cs61c/assets/sds-combinational-logic-nor-gate.webp)
 
 **【真值表】**
 
@@ -118,11 +118,11 @@
 
 **【逻辑门】**
 
-![二输入 XOR 门符号：OR 轮廓，输入侧带额外弧线，输入为 a 和 b，输出为 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/xor-gate.png)
+![二输入 XOR 门符号：OR 轮廓，输入侧带额外弧线，输入为 a 和 b，输出为 y。](/learn/cs61c/assets/sds-combinational-logic-xor-gate.webp)
 
 **【真值表】**
 
-![二输入 XOR 的真值表，包含 a 和 b 的每种二进制组合对应的行以及结果输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/#tab-xor)
+[图表见：二输入 XOR 的真值表，包含 a 和 b 的每种二进制组合对应的行以及结果输出 y。](/courses/cs61c/learn/lec06#位运算)
 
 <!-- end grid -->
 
@@ -134,10 +134,10 @@
 
 注：
 
-* [AND](#fig-and-gate)、[OR](#fig-or-gate)、[NOT](#fig-not-gate) 和 [XOR](#fig-xor-gate) 可由你之前学过的 C 位运算推出。
+* [AND](#常见逻辑门)、[OR](#常见逻辑门)、[NOT](#常见逻辑门) 和 [XOR](#常见逻辑门) 可由你之前学过的 C 位运算推出。
   * NOT 门通常称为**反相器**。注意“气泡”（圆圈）。
-* [NAND](#fig-nand-gate) 是“NOT” AND。注意其输出端的气泡。
-* [NOR](#fig-nor-gate) 是“NOT” OR。同样，注意气泡。
+* [NAND](#常见逻辑门) 是“NOT” AND。注意其输出端的气泡。
+* [NOR](#常见逻辑门) 是“NOT” OR。同样，注意气泡。
 
 > **提示**：组合逻辑门以构建电路
 >
@@ -150,27 +150,27 @@
 > * 仅使用 OR 和 NOT 这一组
 > * 仅使用 NAND 门（NAND 被称为**通用门**）
 > * 仅使用 NOR 门（同样，也是通用门）
-> * **AND、OR 和 NOT** 特别有用；我们将在[后面的章节](#sec-boolean-algebra)讨论布尔代数时看到原因。
+> * **AND、OR 和 NOT** 特别有用；我们将在[后面的章节](#学习成果-1)讨论布尔代数时看到原因。
 
 ### N 输入逻辑门
 
 除了 NOT（它是一元运算符）之外，我们展示的是这些常见门的 2 输入版本。也存在输入多于两个的这些门版本。出于性能原因，逻辑门的输入数量通常限制在最多四个左右。
 
-![四输入 AND 门符号：左侧为堆叠的输入 a、b、c 和 d，右侧曲边为单个输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate-n.png)
+![四输入 AND 门符号：左侧为堆叠的输入 a、b、c 和 d，右侧曲边为单个输出 y。](/learn/cs61c/assets/sds-combinational-logic-and-gate-n.webp)
 
 *4 输入 AND 门。输出 `y` 为 `1` 当且仅当 `a`、`b`、`c` 和 `d` 全为 `1`。*
 
 这些输入多于两个的门的功能通常不言自明，并且可以通过反复组合等效的 2 输入门来确定。例如，`AND(a, b, c, d) = AND(a, AND(b, AND(c, d))) = AND(AND(a, b), AND(c, d))` 等。也有少数例外，例如异或门；让我们通过一些快速检查来检验你的推理。
 
-> **提示**：什么是 N 输入 [NAND](#fig-nand-gate)？
+> **提示**：什么是 N 输入 [NAND](#常见逻辑门)？
 >
 > 一个 N 输入 NAND 就是（N 输入 AND）的 NOT。
 
-> **提示**：什么是 N 输入 [NOR](#fig-nor-gate)？
+> **提示**：什么是 N 输入 [NOR](#常见逻辑门)？
 >
 > 一个 N 输入 NOR 就是（N 输入 OR）的 NOT。
 
-> **提示**：[重要] 什么是 N 输入 [XOR](#fig-xor-gate)？
+> **提示**：[重要] 什么是 N 输入 [XOR](#常见逻辑门)？
 >
 > 一个 N 输入 XOR 在所有输入中 1 的个数为**奇数**时输出 1。
 >
@@ -213,11 +213,11 @@
 
 >
 
-在[上一节](#sec-logic-gates)中，我们解释了如何根据给定电路生成真值表（只需针对输入组合对其求值）。关键问题是：我们如何_反向_进行？如何从真值表推导出由逻辑门组成的电路？
+在[上一节](#学习成果)中，我们解释了如何根据给定电路生成真值表（只需针对输入组合对其求值）。关键问题是：我们如何_反向_进行？如何从真值表推导出由逻辑门组成的电路？
 
 > **提示**：由 AND、OR、NOT 逻辑门组成的电路与布尔代数方程之间存在一一对应关系。
 >
-> **布尔代数**的基本运算（即原始函数）同样是 AND、OR 和 NOT——其定义采用我们在[逻辑门部分](#sec-common-logic-gates)中看到的完全相同的真值表。布尔代数是一个包含定理和方程的数学系统（即代数）。借助布尔代数，我们可以运用数学为硬件设计、最小化等提供理论。
+> **布尔代数**的基本运算（即原始函数）同样是 AND、OR 和 NOT——其定义采用我们在[逻辑门部分](#常见逻辑门)中看到的完全相同的真值表。布尔代数是一个包含定理和方程的数学系统（即代数）。借助布尔代数，我们可以运用数学为硬件设计、最小化等提供理论。
 
 > **注**：历史：George Boole 与 Claude Shannon
 >
@@ -255,13 +255,13 @@
 
 #### 示例
 
-我们可以使用布尔代数来验证下面的简化。[第一个电路](#fig-equivalent-circuit)（$y = ab + a + c$）使用三个逻辑门，它**等价**于[第二个电路](#fig-equivalent-circuit-or)（$y = a + c$），后者仅使用一个 OR 门。我们在[本节末尾](#sec-or-simplify-proof)描述这种方法。
+我们可以使用布尔代数来验证下面的简化。[第一个电路](#示例)（$y = ab + a + c$）使用三个逻辑门，它**等价**于[第二个电路](#示例)（$y = a + c$），后者仅使用一个 OR 门。我们在[本节末尾](#布尔代数)描述这种方法。
 
-![将 b 和 a 的 AND 级联到与 a 的 OR，然后再与 c 进行 OR 以输出 y，等价于简化后的 y 等于 a OR c。](https://notes.cs61c.org/content/sds-combinational-logic/images/equivalent-circuit.png)
+![将 b 和 a 的 AND 级联到与 a 的 OR，然后再与 c 进行 OR 以输出 y，等价于简化后的 y 等于 a OR c。](/learn/cs61c/assets/sds-combinational-logic-equivalent-circuit.webp)
 
 *第一个电路：$y = ab + a + c$。*
 
-![等效的单个双输入 OR 门，输入为 a 和 c，输出为 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/equivalent-circuit-or.png)
+![等效的单个双输入 OR 门，输入为 a 和 c，输出为 y。](/learn/cs61c/assets/sds-combinational-logic-equivalent-circuit-or.webp)
 
 *第二个等效电路：$y = a + c$。*
 
@@ -372,7 +372,7 @@ $$
 >
 > ### 示例回顾
 >
-> 让我们回到[上文](#sec-or-simplify-setup)描述的示例，并证明[第一个电路](#fig-equivalent-circuit)与[第二个电路](#fig-equivalent-circuit-or)等价。
+> 让我们回到[上文](#示例)描述的示例，并证明[第一个电路](#示例)与[第二个电路](#示例)等价。
 >
 $$
 \begin{aligned}
@@ -400,7 +400,7 @@ $$
 
 本节课的目标是构建组合逻辑块。我们可以用下图总结这一方法：
 
-![描述组合逻辑三种表示形式的三个气泡图：真值表、布尔表达式和门级图。这些表示形式之间用弯曲箭头连接，表示它们之间的转换。](https://notes.cs61c.org/content/sds-combinational-logic/images/cl-block-representation.png)
+![描述组合逻辑三种表示形式的三个气泡图：真值表、布尔表达式和门级图。这些表示形式之间用弯曲箭头连接，表示它们之间的转换。](/learn/cs61c/assets/sds-combinational-logic-cl-block-representation.webp)
 
 *组合逻辑块的三种表示形式：真值表、布尔表达式和门级图。我们可以在不同表示形式之间进行转换。*
 
@@ -439,7 +439,7 @@ $$
 
 并且有对应的门电路
 
-![三个二输入 AND 门分别作用于 a、b 和 c 的两两组合，馈入一个三输入 OR 门以输出 y，实现多数函数，并附有关于导线连接点的说明。](https://notes.cs61c.org/content/sds-combinational-logic/images/majority-circuit.png)
+![三个二输入 AND 门分别作用于 a、b 和 c 的两两组合，馈入一个三输入 OR 门以输出 y，实现多数函数，并附有关于导线连接点的说明。](/learn/cs61c/assets/sds-combinational-logic-majority-circuit.webp)
 
 *对应于 $y = ab + bc + ac$ 的电路。*
 
@@ -512,9 +512,9 @@ $$
 
 **3. 画出逻辑门图。** 由规范形式指定的电路是实现原始三输入函数的众多电路之一。
 
-![乘积项之和式电路：a、b 和 c 上各有 NOT 门；一个 AND 门将 NOT a 与 NOT b 组合，另一个 AND 门将 a 与 NOT c 组合；两个输出驱动一个 OR 门以输出 y。](https://notes.cs61c.org/content/sds-combinational-logic/images/sum-product-example.png)
+![乘积项之和式电路：a、b 和 c 上各有 NOT 门；一个 AND 门将 NOT a 与 NOT b 组合，另一个 AND 门将 a 与 NOT c 组合；两个输出驱动一个 OR 门以输出 y。](/learn/cs61c/assets/sds-combinational-logic-sum-product-example.webp)
 
-*由 [示例](#sec-sum-product-example) 中的规范形式指定的电路。*
+*由 [示例](#示例真值表-布尔表达式-逻辑门图) 中的规范形式指定的电路。*
 
 > **提示**：后续
 > 尝试仅用 NOR 门设计该电路。
@@ -523,14 +523,14 @@ $$
 
 化简电路的过程是：取一个门电路图，写出其布尔表达式，化简该表达式，然后再转换回门电路图。
 
-> **提示**：参见[上一节](#sec-boolean-algebra)中的电路化简。
+> **提示**：参见[上一节](#学习成果-1)中的电路化简。
 >
-> * [设置](#sec-or-simplify-setup)
-> * [证明](#sec-or-simplify-proof)
+> * [设置](#示例)
+> * [证明](#布尔代数)
 
 ### 示例：验证电路（多数电路，重温）
 
-在我们的[三输入多数电路](#sec-majority-circuit)中，我们可以使用真值表来构建规范形式：
+在我们的[三输入多数电路](#示例多数电路)中，我们可以使用真值表来构建规范形式：
 
 $$y = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc$$
 
@@ -549,7 +549,7 @@ $$y = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc$$
 > | 1 | 1 | 1 | 1 | $a \cdot b \cdot c$ |
 >
 
-然后我们可以使用布尔代数验证规范形式等价于直观的[多数电路方程](#eq-majority-circuit)：
+然后我们可以使用布尔代数验证规范形式等价于直观的[多数电路方程](#示例多数电路)：
 
 $$
 \begin{aligned}
@@ -572,7 +572,7 @@ $$
 > **提示**：下面电路的真值表是什么？
 >
 
-![一位相等电路：a 和 b 的 AND 与 NOT a 和 NOT b 的 AND 并联，两个输出都送入一个 OR 门以输出 y，表示当两位匹配时 y 为高的逻辑。](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-2-circuit.png)
+![一位相等电路：a 和 b 的 AND 与 NOT a 和 NOT b 的 AND 并联，两个输出都送入一个 OR 门以输出 y，表示当两位匹配时 y 为高的逻辑。](/learn/cs61c/assets/sds-combinational-logic-compare-2-circuit.webp)
 
 *2 位比较模块的电路。*
 
@@ -597,7 +597,7 @@ $$
 
 #### 2 位比较
 
-经过一番思考，你可能已经意识到，这个组合逻辑电路可以描述为一个**比较**：接收两个输入，如果两个输入相等则返回 `1`，否则返回 `0`。我们在[后面的示例](#sec-compose-circuits)中使用了这一功能。[^compare-xor]
+经过一番思考，你可能已经意识到，这个组合逻辑电路可以描述为一个**比较**：接收两个输入，如果两个输入相等则返回 `1`，否则返回 `0`。我们在[后面的示例](#组合电路32-位比较器)中使用了这一功能。[^compare-xor]
 
 [^compare-xor]: 我们注意到，两个 AND 门的输出永远不会 _同时_ 为 `1`，因此我们本可以把 OR 门替换为 XOR 门。
 
@@ -605,7 +605,7 @@ $$
 
 我们想要一个**比较两个 32 位值**的电路；这个 32 位比较电路可用于我们的处理器中，为 RV32I 指令 `beq rs1 rs2 Label` 实现相等比较。
 
-![块符号，A 和 B 的 32 位斜线总线从块顶部进入。该块产生单个输出 Z；块内部显示带下标 32 的等号和问号，表示组合逻辑检查是否相等。](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-32-block.png)
+![块符号，A 和 B 的 32 位斜线总线从块顶部进入。该块产生单个输出 Z；块内部显示带下标 32 的等号和问号，表示组合逻辑检查是否相等。](/learn/cs61c/assets/sds-combinational-logic-compare-32-block.webp)
 
 *32 位比较电路。*
 
@@ -615,9 +615,9 @@ $$
 >
 > 如果真值表太大而无法构建，可以先定义较小的电路进行分解，然后用这些较小的电路块组合成较大的电路。这就是**模块化设计**的力量。
 
-因此，我们希望使用在[之前的示例](#sec-compare-2)中构建的 2 位比较电路。我们将该电路表示为一个**组合逻辑块**，如下所示。这个块有助于抽象；每当你看到 fig-compare-2-block 中的块时，要知道它是用 fig-compare-2-circuit 中的电路实现的。
+因此，我们希望使用在[之前的示例](#2-位比较)中构建的 2 位比较电路。我们将该电路表示为一个**组合逻辑块**，如下所示。这个块有助于抽象；每当你看到 fig-compare-2-block 中的块时，要知道它是用 fig-compare-2-circuit 中的电路实现的。
 
-![矩形块，顶部有单比特输入 a 和 b，下方有输出 y。块内部有一个带下标 1 的等号和一个问号，表示检查是否相等的 1 位比较。](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-2-block.png)
+![矩形块，顶部有单比特输入 a 和 b，下方有输出 y。块内部有一个带下标 1 的等号和一个问号，表示检查是否相等的 1 位比较。](/learn/cs61c/assets/sds-combinational-logic-compare-2-block.webp)
 
 *按位比较电路；fig-compare-2-circuit 中神秘电路的块表示。*
 
@@ -628,7 +628,7 @@ $$
 
 从功能上讲，仅当 `A` 的所有位都等于 `B` 的所有位时，`z` 才为 `1`。换句话说，我们可以执行 32 次按位比较，然后将它们进行与运算。因此，我们的比较块的底层电路如下：
 
-![三十二个并行的一位相等块，成对输入为 a31 b31 到 a0 b0，全部送入一个输出为 z 的 32 输入与门。当每一对位都匹配时，输出 z 为高电平。](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-32-circuit.png)
+![三十二个并行的一位相等块，成对输入为 a31 b31 到 a0 b0，全部送入一个输出为 z 的 32 输入与门。当每一对位都匹配时，输出 z 为高电平。](/learn/cs61c/assets/sds-combinational-logic-compare-32-circuit.webp)
 
 *32 位比较电路图，假设我们已经实现了按位比较电路。32 输入与门可以用 2 输入或 4 输入与门递归实现。*
 
@@ -638,9 +638,9 @@ $$
 
 本讲的目标是构建组合逻辑块。我们可以用下图总结这种方法：
 
-![包含三个气泡的图，描述组合逻辑的三种表示：真值表、布尔表达式和逻辑门图。这些表示之间用弯曲箭头连接，表示它们之间的转换。](https://notes.cs61c.org/content/sds-combinational-logic/#fig-cl-block-representation)
+![包含三个气泡的图，描述组合逻辑的三种表示：真值表、布尔表达式和逻辑门图。这些表示之间用弯曲箭头连接，表示它们之间的转换。](/learn/cs61c/assets/sds-combinational-logic-cl-block-representation.webp)
 
-*fig-cl-block-representation 在[上一节](#sec-cl-practice)中。*
+*fig-cl-block-representation 在[上一节](#学习成果-2)中。*
 
 我们讨论了如何在这三种表示之间进行转换，正如示意图中的弧线所示。下面是一个总结：
 
@@ -655,16 +655,16 @@ $$
 
 我们可以使用布尔代数的九条关键定律来化简表达式：
 
-![九条基本布尔代数定律表的转载，包含同一律、零律、幂等律、反演律、交换律、结合律、分配律、吸收律和德摩根性质的表达式。](https://notes.cs61c.org/content/sds-combinational-logic/#tab-boolean-laws)
+[图表见：九条基本布尔代数定律表的转载，包含同一律、零律、幂等律、反演律、交换律、结合律、分配律、吸收律和德摩根性质的表达式。](#布尔代数定律)
 
-*布尔代数定律（转载自[本节](#sec-boolean-algebra)的 tab-boolean-laws）。*
+*布尔代数定律（转载自[本节](#学习成果-1)的 tab-boolean-laws）。*
 
-此外，我们有许多布尔函数，它们以布尔信号（0 或 1）为输入并输出布尔结果（0 或 1）。在设计数字系统时，布尔函数表示为逻辑门。常见逻辑门可在[本节](#sec-common-logic-gates)中找到
+此外，我们有许多布尔函数，它们以布尔信号（0 或 1）为输入并输出布尔结果（0 或 1）。在设计数字系统时，布尔函数表示为逻辑门。常见逻辑门可在[本节](#常见逻辑门)中找到
 
 电路有两种基本类型：**组合逻辑**电路和状态元件。
 组合逻辑电路只是在其相关的传播延迟之后根据输入发生变化。例如，如果一个 AND 门（如下图所示）的相关传播延迟为 2ps，其输出将根据其输入变化如下：
 
-![左图描绘了一个二输入 AND 门，输入为 INPUT_A 和 INPUT_B，输出为低电平；右图显示了 a、b 和 output 的相关时序波形，展示 AND 行为，并在输入边沿后可见传播延迟。](https://notes.cs61c.org/content/sds-combinational-logic/images/SDS_Precheck_Disc8.png)
+![左图描绘了一个二输入 AND 门，输入为 INPUT_A 和 INPUT_B，输出为低电平；右图显示了 a、b 和 output 的相关时序波形，展示 AND 行为，并在输入边沿后可见传播延迟。](/learn/cs61c/assets/sds-combinational-logic-SDS_Precheck_Disc8.webp)
 
 你应该注意到，这个 AND 门的输出总是在其输入变化后 2ps 才变化。
 另一方面，**状态元件**即使在输入变化后也能记住其输入。状态元件根据时钟信号改变值。例如，上升沿触发的寄存器在时钟的上升沿（当时钟信号从 0 变为 1 时）采样其输入。
@@ -677,7 +677,7 @@ P&H A.3-A.6
 
 如果没有 John Wawrzynek 教授的 CS 61C 讲义，这些笔记将无法完成：
 
-* [布尔讲义](../resources/boolean.pdf)
+* [布尔讲义](https://github.com/61c-teach/course-notes/blob/main/content/resources/boolean.pdf)
 
 ### 练习
 
@@ -746,7 +746,7 @@ P&H A.3-A.6
 
 1. 为下列每个逻辑门标注其对应的布尔函数，并画出表示其输出的真值表：
 
-![七个标准门符号排成一行：NOT、AND、OR、XOR、NAND、NOR 和 XNOR。](https://notes.cs61c.org/content/sds-combinational-logic/images/exercises-1-gates.png)
+![七个标准门符号排成一行：NOT、AND、OR、XOR、NAND、NOR 和 XNOR。](/learn/cs61c/assets/sds-combinational-logic-exercises-1-gates.webp)
 
 <details>
 <summary>官方解答</summary>

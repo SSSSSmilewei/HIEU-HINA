@@ -16,7 +16,7 @@
 
 > 此处官方笔记嵌入了另一节的内容（#fig-great-idea-new-school），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/caches-intro/>
 
-为了唤起你的记忆（嘿嘿），我们重温来自[很早之前的一节](#sec-architecture-elements)的计算机组成部件图。我们将在本章中看到，实际情况比这张图更复杂；我们想在某个地方插入**缓存**。但怎么插入呢？
+为了唤起你的记忆（嘿嘿），我们重温来自[很早之前的一节](/courses/cs61c/learn/lec09#学习成果)的计算机组成部件图。我们将在本章中看到，实际情况比这张图更复杂；我们想在某个地方插入**缓存**。但怎么插入呢？
 
 > 此处官方笔记嵌入了另一节的内容（#fig-von-neumann），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/caches-intro/>
 
@@ -35,7 +35,7 @@
 
 更大的图书馆会加剧两种延迟：大型图书馆会有庞大的目录，使查找时间更长。此外，大型图书馆在物理上拥有更多书籍，因此你在往返取书时不得不走得更远。
 
-就像图书馆是校园中所有书籍的一个庞大“存储器”一样，电子存储器也有同样的问题。存储器的延迟还会因所采用的技术而加剧（例如 SRAM、DRAM 与磁盘，见[下方附加小节](#sec-storage)）。
+就像图书馆是校园中所有书籍的一个庞大“存储器”一样，电子存储器也有同样的问题。存储器的延迟还会因所采用的技术而加剧（例如 SRAM、DRAM 与磁盘，见[下方附加小节](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-storage)）。
 
 > **提示**：存储器体系结构的目标。
 > 我们想要的是一个**大**而**快**的存储器。虽然在理论上不可能，但在实践中，我们希望创造出这样一种**错觉**：我们可以像访问非常小的存储器一样快速地访问一个大容量存储器。从表面上看，我们必须显得是在访问一个真正很大的存储器——大到我们在物理上能达到的程度——但速度却像最小的元件——寄存器一样快。我们能实现吗？让我们来看看。
@@ -82,7 +82,7 @@ The memory hierarchy.
 
 > **注意**：复习内存层次结构
 >
-> 复习我们当前对 [内存](#sec-memory-hierarchy-early) 的假设：假设有处理器、寄存器和内存。
+> 复习我们当前对 [内存](/courses/cs61c/learn/lec09#内存层级) 的假设：假设有处理器、寄存器和内存。
 >
 
 > 理想情况下，人们会希望拥有无限大的内存容量，使得任何特定的……字都能立即可用。……我们……不得不承认，有可能构造一个存储器层次结构，其中每一层的容量都比前一层更大，但访问速度更慢。
@@ -97,7 +97,7 @@ The memory hierarchy.
 [^att]:  Maurice Wilkes. "The memory gap and the future of high performance memories." ACM SIGARCH 2001. DOI: [10.1145/373574.373576](https://dl.acm.org/doi/abs/10.1145/373574.373576)
 [^arxiv]: Amir Gholami 等. "AI and Memory Wall." IEEE Micro Journal 2024. 扩展版本见 arXiV。DOI: [10.1109/MM.2024.3373763](https://doi.org/10.1109/MM.2024.3373763), [arXiV:2403.14123](https://arxiv.org/abs/2403.14123)
 
-![时间序列图，显示 1980 年至 2010 年的 30 年间处理器速度与 DRAM 访问速度之间不断扩大的性能差距。](https://notes.cs61c.org/content/caches-intro/images/graph-processor-dram-gap.png)
+![时间序列图，显示 1980 年至 2010 年的 30 年间处理器速度与 DRAM 访问速度之间不断扩大的性能差距。](/learn/cs61c/assets/caches-intro-graph-processor-dram-gap.webp)
 
 *DRAM 与 CPU 之间的性能差距。*
 
@@ -105,11 +105,11 @@ The memory hierarchy.
 
 ### 再探内存层次结构
 
-此前，我们假设内存层次结构只有 **两** 层：寄存器（位于 CPU 上）和内存（DRAM 距离较近，但在单独的芯片上）。现在我们接着进行之前关于内存层次结构的 [讨论](#sec-memory-hierarchy-early)。
+此前，我们假设内存层次结构只有 **两** 层：寄存器（位于 CPU 上）和内存（DRAM 距离较近，但在单独的芯片上）。现在我们接着进行之前关于内存层次结构的 [讨论](/courses/cs61c/learn/lec09#内存层级)。
 
 此处官方笔记嵌入了另一节的内容（#fig-3-memory-hierarchy），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/caches-intro/>
 
-处理器与内存速度之间的不匹配（即[前面](#sec-memory-hierarchy)描述的“谨慎探戈”）促使我们增加一个新层级：**内存缓存**，简称 cache。缓存通常与 CPU 位于同一芯片上，并按如下方式融入内存层次结构：
+处理器与内存速度之间的不匹配（即[前面](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy)描述的“谨慎探戈”）促使我们增加一个新层级：**内存缓存**，简称 cache。缓存通常与 CPU 位于同一芯片上，并按如下方式融入内存层次结构：
 
 * **大小**：比内存小，但肯定比我们 RISC-V 处理器上的 32 个寄存器大。
 * **速度**：使用比 DRAM（用于主存）快得多，但比寄存器慢的硬件。
@@ -125,7 +125,7 @@ The memory hierarchy.
 
 * **寄存器与内存**：由编译器管理。加载和存储指令将数据移入和移出。
 * **Cache 与内存**：由 cache 控制器硬件管理。我们将描述高层操作，但把实现留到后续课程。
-* **内存与磁盘**：由操作系统和特殊硬件通过[虚拟内存](#sec-virtual-memory)管理，我们稍后讨论这个概念。此外还由程序员/用户通过文件和文件流管理。
+* **内存与磁盘**：由操作系统和特殊硬件通过[虚拟内存](/courses/cs61c/learn/lec36#学习目标)管理，我们稍后讨论这个概念。此外还由程序员/用户通过文件和文件流管理。
 +++
 
 总结一下，我们追求的是“非常大且快的内存”这一假象：
@@ -133,15 +133,15 @@ The memory hierarchy.
 * 我们通过使用层次结构让内存变得**快**，其中较高层使用更快、更小且更昂贵的硬件，并且在物理上更靠近处理器。
 * 我们通过利用**局部性**原理让内存变得**大**：将“正确的”数据“缓存”到较高层，并委托较低层存储更多数据。最低层包含所有可用数据（不过如今我们不会一直下到磁盘，而是止步于 SSD）。
 
-如有需要，我们回顾 [Jim Gray 的类比](#sec-memory-hierarchy)，它涉及在寄存器、cache、主存和磁盘上访问数据的时间。
+如有需要，我们回顾 [Jim Gray 的类比](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy)，它涉及在寄存器、cache、主存和磁盘上访问数据的时间。
 
 > 此处官方笔记嵌入了另一节的内容（#fig-3-locality），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/caches-intro/>
 
 ### 多级 Cache
 
-你可能已经注意到，[内存层次结构图](#fig-3-memory-hierarchy)包含多个标记为 Level 1、Level 2 和 Level 3 的 cache。一台计算机可以有多个 cache，其中每个 cache 都是来自内存层次结构中较低层数据的**副本**。
+你可能已经注意到，[内存层次结构图](/courses/cs61c/learn/lec09#内存层级)包含多个标记为 Level 1、Level 2 和 Level 3 的 cache。一台计算机可以有多个 cache，其中每个 cache 都是来自内存层次结构中较低层数据的**副本**。
 
-考虑 Apple 的 A14 仿生芯片，我们在[前面](#sec-intro-sds)介绍过它：
+考虑 Apple 的 A14 仿生芯片，我们在[前面](/courses/cs61c/learn/lec16#学习成果)介绍过它：
 
 > 此处官方笔记嵌入了另一节的内容（#fig-apple-a14），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/caches-intro/>
 
@@ -151,12 +151,12 @@ L2 缓存位于集成电路上，通常与 CPU 相邻。图中标注的 System L
 
 > **提示**：IMEM 和 DMEM 就是缓存！
 >
-> L1 缓存通常被嵌入为两部分：**L1i**（指令存储器）和 **L1d**（数据存储器）。它们**正是**我们 [RISC-V 数据通路](#sec-state-elements) 上的 IMEM 和 DMEM 块！
+> L1 缓存通常被嵌入为两部分：**L1i**（指令存储器）和 **L1d**（数据存储器）。它们**正是**我们 [RISC-V 数据通路](/courses/cs61c/learn/lec20#学习成果) 上的 IMEM 和 DMEM 块！
 
 1. **L1 缓存**（L1$[^cash-money]）：通常直接嵌入在 CPU 上，因此上图中未标注。  
-    * 大小：数十或数百 [KiB](#sec-iec-prefixes)。
-    * 命中时间（见 [缓存术语](#sec-cache-terminology)）：在一个时钟周期或更短时间内完成。
-    * 缺失率（见 [缓存术语](#sec-cache-terminology)）：1-5%
+    * 大小：数十或数百 [KiB](/courses/cs61c/learn/lec07#学习成果-1)。
+    * 命中时间（见 [缓存术语](/courses/cs61c/learn/lec27#学习目标)）：在一个时钟周期或更短时间内完成。
+    * 缺失率（见 [缓存术语](/courses/cs61c/learn/lec27#学习目标)）：1-5%
 2. **L2 缓存**（L2$）：位于集成电路上，通常与 CPU 相邻。
     * 大小：数十或数百 MiB。
     * 命中时间：几个时钟周期
@@ -296,7 +296,7 @@ $$
 
 考虑 fig-amat-l1-only 中的内存层次结构设计：
 
-![表示带有 L1 缓存和处理器的 CPU 的矩形。蓝色箭头显示处理器访问 L1 缓存，以及命中时从 L1 缓存返回。右侧第二个矩形表示 DRAM，当 L1 缓存缺失时，通过绿色访问箭头连接到 CPU 内部的 L1 缓存，其中包括因访问 CPU 框外而产生缺失代价的返回箭头。](https://notes.cs61c.org/content/caches-intro/images/amat-l1-only.png)
+![表示带有 L1 缓存和处理器的 CPU 的矩形。蓝色箭头显示处理器访问 L1 缓存，以及命中时从 L1 缓存返回。右侧第二个矩形表示 DRAM，当 L1 缓存缺失时，通过绿色访问箭头连接到 CPU 内部的 L1 缓存，其中包括因访问 CPU 框外而产生缺失代价的返回箭头。](/learn/cs61c/assets/caches-intro-amat-l1-only.webp)
 
 *仅含一个 L1 缓存的存储层次结构。*
 
@@ -325,7 +325,7 @@ $$
 当产生缺失代价时，我们_仍然会产生往返命中时间_。fig-amat-l1-only-tree 说明了这两种情况。
 
 
-![仅含 L1 缓存的概率树，包含命中和缺失两个分支的 AMAT 计算及其周期代价。](https://notes.cs61c.org/content/caches-intro/images/amat-l1-only-tree.png)
+![仅含 L1 缓存的概率树，包含命中和缺失两个分支的 AMAT 计算及其周期代价。](/learn/cs61c/assets/caches-intro-amat-l1-only-tree.webp)
 
 *单层缓存性能分析。95% 的情况下，我们为访问 L1 缓存产生 1 cycle 延迟。5% 的情况下，我们产生 201 cycles 延迟（用于访问 L1 缓存和访问内存）。*
 
@@ -337,7 +337,7 @@ $$
 
 现在，考虑在层次结构中插入一个 L2 缓存，如 fig-amat-l1-l2 所示：
 
-![两级存储层次结构图，包含表示带有内部 L1 缓存的 CPU、L2 缓存和主存（DRAM）的矩形。访问箭头显示：处理器与 L1 缓存之间以 L1 命中时间访问 L1 缓存；L1 与 L2 缓存之间以 L2 命中时间访问 L2 缓存；DRAM 与 L2 缓存之间以缺失代价访问 DRAM。](https://notes.cs61c.org/content/caches-intro/images/amat-l1-l2.png)
+![两级存储层次结构图，包含表示带有内部 L1 缓存的 CPU、L2 缓存和主存（DRAM）的矩形。访问箭头显示：处理器与 L1 缓存之间以 L1 命中时间访问 L1 缓存；L1 与 L2 缓存之间以 L2 命中时间访问 L2 缓存；DRAM 与 L2 缓存之间以缺失代价访问 DRAM。](/learn/cs61c/assets/caches-intro-amat-l1-l2.webp)
 
 *带有 L1 缓存和 L2 缓存的存储层次结构。*
 
@@ -355,7 +355,7 @@ $$
 <summary>官方解答</summary>
 
 
-基于 [AMAT 假设](#sec-amat)，L2 缓存的缺失率是 L1 缓存缺失中_也_在 L2 缓存中缺失的比例。
+基于 [AMAT 假设](#平均内存访问时间)，L2 缓存的缺失率是 L1 缓存缺失中_也_在 L2 缓存中缺失的比例。
 
 我们可以递归地使用公式 eq-amat：
 
@@ -372,7 +372,7 @@ $$
 现在，L1 缺失代价包括 L2 命中和 L2 缺失两种情况，如 fig-amat-l1-l2-tree 所示。
 
 
-![两级 AMAT 概率树，先按 L1 命中-缺失以 95% 命中率分支，再按 L2 命中-缺失以 85% 命中率分支。该树还计算访问缓存产生的延迟时间。](https://notes.cs61c.org/content/caches-intro/images/amat-l1-l2-tree.png)
+![两级 AMAT 概率树，先按 L1 命中-缺失以 95% 命中率分支，再按 L2 命中-缺失以 85% 命中率分支。该树还计算访问缓存产生的延迟时间。](/learn/cs61c/assets/caches-intro-amat-l1-l2-tree.webp)
 
 *两层缓存性能分析。95% 的情况下，我们为访问 L1 缓存产生 1 cycle 延迟。5% 的情况下，我们缺失 L1 缓存。在此 L1 缺失情形中，85% 的情况下我们产生 6 cycles 延迟（用于访问 L1 和 L2 缓存）。15% 的情况下我们产生 206 cycles 延迟（用于访问 L1 缓存、L2 缓存和内存）。*
 

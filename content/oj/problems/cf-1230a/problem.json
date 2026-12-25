@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1230a",
-  "title": "Dawid and Bags of Candies",
+  "title": "Dawid 与糖果袋",
+  "titleEn": "Dawid and Bags of Candies",
   "kind": "io",
   "languages": [
     "c",

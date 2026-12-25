@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1011a",
-  "title": "Stages",
+  "title": "火箭级",
+  "titleEn": "Stages",
   "kind": "io",
   "languages": [
     "c",

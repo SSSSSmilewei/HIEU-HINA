@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1023b",
-  "title": "Pair of Toys",
+  "title": "一对玩具",
+  "titleEn": "Pair of Toys",
   "kind": "io",
   "languages": [
     "c",

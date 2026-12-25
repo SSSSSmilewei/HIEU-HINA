@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-194a",
-  "title": "Exams",
+  "title": "考试",
+  "titleEn": "Exams",
   "kind": "io",
   "languages": [
     "c",

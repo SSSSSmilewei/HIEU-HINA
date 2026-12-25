@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-779b",
-  "title": "Weird Rounding",
+  "title": "奇怪的取整",
+  "titleEn": "Weird Rounding",
   "kind": "io",
   "languages": [
     "c",

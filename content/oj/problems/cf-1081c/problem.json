@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1081c",
-  "title": "Colorful Bricks",
+  "title": "彩色砖块",
+  "titleEn": "Colorful Bricks",
   "kind": "io",
   "languages": [
     "c",

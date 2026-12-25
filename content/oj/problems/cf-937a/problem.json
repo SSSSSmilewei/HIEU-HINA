@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-937a",
-  "title": "Olympiad",
+  "title": "奥林匹克竞赛",
+  "titleEn": "Olympiad",
   "kind": "io",
   "languages": [
     "c",

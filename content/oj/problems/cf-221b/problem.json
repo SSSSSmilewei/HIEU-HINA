@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-221b",
-  "title": "Little Elephant and Numbers",
+  "title": "小象与数字",
+  "titleEn": "Little Elephant and Numbers",
   "kind": "io",
   "languages": [
     "c",

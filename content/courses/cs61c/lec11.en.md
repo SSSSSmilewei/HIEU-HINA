@@ -19,21 +19,21 @@ We discuss the basics of the RISC-V memory model across the next two chapters.
 
 ### Stored Program, Revisited
 
-In an [earlier section](#sec-stored-program) we discussed the concept of the **stored-program** computer, which is effectively used for all general-purpose computers today:
+In an [earlier section](/courses/cs61c/learn/lec03#the-stored-program-computer) we discussed the concept of the **stored-program** computer, which is effectively used for all general-purpose computers today:
 
 > Data doesn't just have to represent numbers; it can represent the program itself.
 
 Recall that assembly language is typically produced by a compiler.[^call] An assembler then produces the machine-readable code. Typically, this is stored as an executable file, which is then loaded in to the **text** segment of memory:
 
-![Diagram of the C address space with text at the lowest addresses, data above text, heap above data growing upward, stack growing downward from the highest addresses, and unused space between heap and stack.](https://notes.cs61c.org/content/rv-decision-making/#fig-c-mem-layout)
+![Diagram of the C address space with text at the lowest addresses, data above text, heap above data growing upward, stack growing downward from the highest addresses, and unused space between heap and stack.](/learn/cs61c/assets/c-memory-management-c-mem-layout.webp)
 
-*The C memory layout (reprint of fig-c-mem-layout from [this section](#sec-mem-layout)).*
+*The C memory layout (reprint of fig-c-mem-layout from [this section](/courses/cs61c/learn/lec03#learning-outcomes)).*
 
-[^call]: We expand on the compiler-assembler-linker-loader process in a [later section](#sec-call).
+[^call]: We expand on the compiler-assembler-linker-loader process in a [later section](/courses/cs61c/learn/lec15#learning-outcomes).
 
 RISC-V has a similar memory model. Each RISC-V assembly instruction is stored as **machine code**, i.e., bits. Each assembly instruction translates to a 32-bit machine instruction (in RV32I, our word size is 32 bits). For example, the instruction `slli x12 x10 0x10` translates to the bits `0x01051613`.[^instruction-formats]. These 32-bit machine instructions then compose the machine code executable file.
 
-The machine code executable is too large to fit in registers, so it resides in **memory** (in C, this would be the text segment). The program itself is essentially a sequence of RISC-V instructions, each 32 bits wide, which are usually executed in order until the processor hits a [branch or a jump](#sec-branches).
+The machine code executable is too large to fit in registers, so it resides in **memory** (in C, this would be the text segment). The program itself is essentially a sequence of RISC-V instructions, each 32 bits wide, which are usually executed in order until the processor hits a [branch or a jump](#learning-outcomes-1).
 
 [^instruction-formats]: We see how to do this translation later.
 
@@ -49,9 +49,9 @@ The **Program Counter** (PC[^pc]) is effectively a pointer to memory and is a re
 
 [^pc-name]: Intel calls the program counter an Instruction Pointer (IP). Verilog syntax is PC, though the [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html) calls it `pc`.
 
-We revisit our [conceptual computer layout](#fig-von-neumann) from [earlier](#sec-architecture-elements) and focus on the program counter in fig-program-counter.
+We revisit our [conceptual computer layout](/courses/cs61c/learn/lec09#conceptual-layout-of-a-computer) from [earlier](/courses/cs61c/learn/lec09#learning-outcomes-1) and focus on the program counter in fig-program-counter.
 
-![Processor and memory block diagram: the datapath contains the program counter, registers, and ALU; an orange arrow labeled instruction address runs from the PC to the program region in memory, and read instruction returns to the control unit.](https://notes.cs61c.org/content/rv-decision-making/images/program-counter.png)
+![Processor and memory block diagram: the datapath contains the program counter, registers, and ALU; an orange arrow labeled instruction address runs from the PC to the program region in memory, and read instruction returns to the control unit.](/learn/cs61c/assets/rv-decision-making-program-counter.webp)
 
 *The program counter holds the address of the current instruction.*
 
@@ -101,7 +101,7 @@ Certain instructions will request that the PC be updated differently. These inst
 >
 > Until 8:50
 
-In the past few chapters, we have learned how to use RISC-V as a calculator. We have learned [arithmetic](#sec-rv-arithmetic) and [bitwise](#sec-rv-bitwise) operations and [data transfers instructions](#sec-data-transfer) for accessing memory.
+In the past few chapters, we have learned how to use RISC-V as a calculator. We have learned [arithmetic](/courses/cs61c/learn/lec09#learning-outcomes-3) and [bitwise](/courses/cs61c/learn/lec09#learning-outcomes-4) operations and [data transfers instructions](/courses/cs61c/learn/lec10#learning-outcomes-1) for accessing memory.
 To support modern programming languages, however, we need to support **decision-making**–meaning, the computer should be able to _conditionally_ execute certain instructions based on the results of other instructions.
 
 ### Review: Control Flow
@@ -116,7 +116,7 @@ In C and higher-level languages, we specify decision-making with **control flow*
 
 If we consider the processor as a central component, we **transfer** control to subsequent statements for their execution. Control flow can specify **conditional** or **unconditional** transfer to out-of-order statements. Consider the C code in fig-c-control-flow:
 
-![Line-numbered C snippet with foo and main: green and black arrows from the if show conditional paths to the then body or past it otherwise, while blue arrows show unconditional call into foo and return to the line after the call.](https://notes.cs61c.org/content/rv-decision-making/images/c-control-flow.png)
+![Line-numbered C snippet with foo and main: green and black arrows from the if show conditional paths to the then body or past it otherwise, while blue arrows show unconditional call into foo and return to the line after the call.](/learn/cs61c/assets/rv-decision-making-c-control-flow.webp)
 
 *Illustration of unconditional and conditional control flow transfer.*
 
@@ -124,7 +124,7 @@ The conditional `if` statement conditionally executes Line 4 only if `n > 5`; ot
 
 ### Branches and Jumps
 
-RISC-V implements control flow by changing the order of execution in the code. Specifically, such instructions **transfer control** by updating the [program counter](#sec-program-counter) not to the next instruction as is the default, but _another_ instruction. There are two types[^philosophy] of such instructions in RV32I: **unconditional jumps** and **conditional branches**.
+RISC-V implements control flow by changing the order of execution in the code. Specifically, such instructions **transfer control** by updating the [program counter](#the-program-counter-pc) not to the next instruction as is the default, but _another_ instruction. There are two types[^philosophy] of such instructions in RV32I: **unconditional jumps** and **conditional branches**.
 
 [^philosophy]: If jumps are defined as unconditional, are there _conditional_ jumps? What about _unconditional_ branches? Both of these can probably be defined using the other, and you will see this overlap in terminology in lecture, in conversation, and in the literature. The [RISC-V ISA](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-6-control-transfer-instructions) is careful to refer to both "control transfer instructions" and, in almost all cases, associates the adjectives "unconditional" and "conditional" solely with "jump" and "branch," respectively.
 
@@ -237,7 +237,7 @@ End:   # …
 
 ### Branch Instructions Summary
 
-tab-rv-branch lists the conditional branch instructions from the [RISC-V green card Control table](#tab-rv32i-control):
+tab-rv-branch lists the conditional branch instructions from the [RISC-V green card Control table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-control):
 
 | Instruction | Name/Description |
 |:--- |:---|
@@ -256,7 +256,7 @@ This set[^mnemonic] is sufficient to describe the C comparators: `==`, `!=`, `>`
 
 In other words, `bgt`, `bgtu`, `ble`, `bleu` are pseudoinstructions! We leave their translation as an exercise to you :-)
 
-We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will explain this pseudoinstruction in more detail in a [future section](#sec-jumps).
+We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will explain this pseudoinstruction in more detail in a [future section](/courses/cs61c/learn/lec12#jump-instructions).
 
 | Instruction | Name/Description |
 |:--- |:---|
@@ -312,7 +312,7 @@ We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will ex
 ```
 
 >
-> Implementing loops in assembly is similar to writing loops with `goto` [syntax](#sec-goto-warning). Click to show how we can rewrite the loop above with `goto` and [labels](#sec-labels).
+> Implementing loops in assembly is similar to writing loops with `goto` [syntax](#loops). Click to show how we can rewrite the loop above with `goto` and [labels](#branches-and-jumps).
 >
 
 > **Note:** Click to show `goto` loop
@@ -335,7 +335,7 @@ We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will ex
 >
 
 > **Note:** `goto` is not good C practice
-> Do not write `goto` in real C code! For reasons we discuss in the [Appendix](#sec-appendix-goto) of this page.
+> Do not write `goto` in real C code! For reasons we discuss in the [Appendix](#loops) of this page.
 
 >
 
@@ -343,7 +343,7 @@ We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will ex
 >
 > ## RISC-V translation
 >
-> Here is the full assembly translation of the [original C code](#code-c-for-loop).
+> Here is the full assembly translation of the [original C code](#loops).
 >
 
 ```bash
@@ -368,9 +368,9 @@ End:
 
 > **Tip:** Quick Check
 >
-> As you trace the code, try to understand how the register numbers used map to the local variables in the [original C code](#code-c-for-loop).
+> As you trace the code, try to understand how the register numbers used map to the local variables in the [original C code](#loops).
 >
-> Reading the [assembly above](#code-for-loop-rv), match the registers on the left to one of the C expressions on the right.
+> Reading the [assembly above](#loops), match the registers on the left to one of the C expressions on the right.
 >
 > | Registers | C expression |
 > | :--: | :-- |
@@ -389,7 +389,7 @@ End:
 
 > **Note:** Show Answer
 >
-> Reference the [assembly above](#code-for-loop-rv) as you go through the answers.
+> Reference the [assembly above](#loops) as you go through the answers.
 >
 > 1. Register `x8` holds `&arr[0]`, the address of the first element of the `arr` (equivalently, the address of `arr`).
 > 1. Register `x11` holds `i` , the loop variable. Hints are from the `add x11 x0 x0` instruction right before the `Loop`, and the `addi x11 x11 1` instruction before we jump back to the start of the `Loop`.
@@ -404,7 +404,7 @@ End:
 >
 > ### Line-by-Line
 >
-> The assembly again, now commented. Hover to reference the [original C code](#code-c-for-loop).
+> The assembly again, now commented. Hover to reference the [original C code](#loops).
 >
 
 ```bash
@@ -512,7 +512,7 @@ print_int:
 >
 > ### `if` conditional
 >
-> Consider the below C code. The code reduction uses the idea leveraged in [Example 1](#sec-branch-ex1) and [Example 2](#sec-branch-ex2) to flip the conditional with a `goto` statement.
+> Consider the below C code. The code reduction uses the idea leveraged in [Example 1](#branch-example) and [Example 2](#branch-example) to flip the conditional with a `goto` statement.
 >
 
 ```c
@@ -673,7 +673,7 @@ line3;
 >
 > ## Appendix: `goto`
 >
-> In C, the `goto Label;` statement sets the next line to execute to be the line [labeled](#sec-labels) with `Label`. This labeled line can be anywhere else in the program.
+> In C, the `goto Label;` statement sets the next line to execute to be the line [labeled](#branches-and-jumps) with `Label`. This labeled line can be anywhere else in the program.
 >
 >
 
@@ -686,7 +686,7 @@ line3;
 > fig-goto-xkcd gives us one humorous (if not fictional) reason why we should not use `goto` in C programming.
 >
 
-![xkcd comic in four panels: a programmer chooses goto main_sub3 instead of restructuring, compiles, then a velociraptor attacks; the joke warns against careless goto use.](https://notes.cs61c.org/content/rv-decision-making/images/goto-xkcd.png)
+![xkcd comic in four panels: a programmer chooses goto main_sub3 instead of restructuring, compiles, then a velociraptor attacks; the joke warns against careless goto use.](/learn/cs61c/assets/rv-decision-making-goto-xkcd.webp)
 
 *Using `goto` could lead to velociraptor attacks. ([xkcd](https://xkcd.com/292/), [explainxkcd](https://www.explainxkcd.com/wiki/index.php/292:_goto))*
 
@@ -757,9 +757,9 @@ The below are abbreviations that will be used in the table:
 * `R[register]`: Value contained in register
 * `inst`: One of the instructions in the table
 
-![Reprint of the RV32I branch instruction reference table with B-type opcode, funct3 comparisons, and PC-relative branch semantics from the branches section.](https://notes.cs61c.org/content/rv-decision-making/#tab-rv-branch)
+[See: Reprint of the RV32I branch instruction reference table with B-type opcode, funct3 comparisons, and PC-relative branch semantics from the branches section.](#branch-instructions-summary)
 
-*Branch Instructions (reprint of tab-rv-branch from [this section](#sec-branches)).*
+*Branch Instructions (reprint of tab-rv-branch from [this section](#learning-outcomes-1)).*
 
 ### Textbook Readings
 
@@ -767,4 +767,4 @@ P&H 2.6, 2.7, 3.2
 
 ### Additional References
 
-See the RISC-V manual links on our [RISC-V green card page](#sec-green-card).
+See the RISC-V manual links on our [RISC-V green card page](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).

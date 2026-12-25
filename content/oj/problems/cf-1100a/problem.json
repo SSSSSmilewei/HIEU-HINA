@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1100a",
-  "title": "Roman and Browser",
+  "title": "Roman 与浏览器",
+  "titleEn": "Roman and Browser",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-733a",
-  "title": "Grasshopper And the String",
+  "title": "蚱蜢与字符串",
+  "titleEn": "Grasshopper And the String",
   "kind": "io",
   "languages": [
     "c",

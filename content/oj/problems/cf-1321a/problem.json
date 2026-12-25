@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1321a",
-  "title": "Contest for Robots",
+  "title": "机器人竞赛",
+  "titleEn": "Contest for Robots",
   "kind": "io",
   "languages": [
     "c",

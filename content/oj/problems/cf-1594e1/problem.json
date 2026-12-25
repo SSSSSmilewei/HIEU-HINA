@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1594e1",
-  "title": "Rubik's Cube Coloring (easy version)",
+  "title": "魔方染色（简单版）",
+  "titleEn": "Rubik's Cube Coloring (easy version)",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1151a",
-  "title": "Maxim and Biology",
+  "title": "Maxim 与生物",
+  "titleEn": "Maxim and Biology",
   "kind": "io",
   "languages": [
     "c",

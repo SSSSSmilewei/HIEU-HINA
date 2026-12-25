@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-450b",
-  "title": "Jzzhu and Sequences",
+  "title": "Jzzhu 与数列",
+  "titleEn": "Jzzhu and Sequences",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-255a",
-  "title": "Greg's Workout",
+  "title": "Greg 的健身",
+  "titleEn": "Greg's Workout",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1271a",
-  "title": "Suits",
+  "title": "套装",
+  "titleEn": "Suits",
   "kind": "io",
   "languages": [
     "c",

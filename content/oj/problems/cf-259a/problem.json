@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-259a",
-  "title": "Little Elephant and Chess",
+  "title": "小象与国际象棋",
+  "titleEn": "Little Elephant and Chess",
   "kind": "io",
   "languages": [
     "c",

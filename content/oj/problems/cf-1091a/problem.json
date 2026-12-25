@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1091a",
-  "title": "New Year and the Christmas Ornament",
+  "title": "新年与圣诞装饰",
+  "titleEn": "New Year and the Christmas Ornament",
   "kind": "io",
   "languages": [
     "c",

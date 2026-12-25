@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc093a",
-  "title": "abc of ABC",
+  "title": "ABC 的 abc",
+  "titleEn": "abc of ABC",
   "kind": "io",
   "languages": [
     "c",

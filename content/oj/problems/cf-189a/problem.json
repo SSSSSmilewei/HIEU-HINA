@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-189a",
-  "title": "Cut Ribbon",
+  "title": "剪缎带",
+  "titleEn": "Cut Ribbon",
   "kind": "io",
   "languages": [
     "c",

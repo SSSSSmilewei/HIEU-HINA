@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc060b",
-  "title": "Choose Integers",
+  "title": "选择整数",
+  "titleEn": "Choose Integers",
   "kind": "io",
   "languages": [
     "c",

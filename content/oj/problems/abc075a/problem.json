@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc075a",
-  "title": "One out of Three",
+  "title": "三选一",
+  "titleEn": "One out of Three",
   "kind": "io",
   "languages": [
     "c",

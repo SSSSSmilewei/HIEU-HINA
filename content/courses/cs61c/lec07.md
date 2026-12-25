@@ -3,7 +3,7 @@
 ## 引言
 
 > **注意**：⚠️⚠️⚠️ 正在寻找 IEC 前缀？
-> 像 MiB、GiB 这样的 IEC 前缀严格来说不属于 C 语言内容，但本讲中有所涉及。它们链接在底部侧边栏中：[IEC 与十进制前缀](#sec-iec-prefixes)。
+> 像 MiB、GiB 这样的 IEC 前缀严格来说不属于 C 语言内容，但本讲中有所涉及。它们链接在底部侧边栏中：[IEC 与十进制前缀](#学习成果-1)。
 
 ### 学习目标
 
@@ -12,7 +12,7 @@
 
 在本章中，我们通过另外两个涉及指针的概念来练习 C 内存技能。
 
-正如[上一章](#sec-pointers)中提到的，通常指针只能指向一种类型。声明 `int *p;` 告诉我们 `p` 应指向一个 `int` 值，它还决定了 `p` 在指针运算（按什么字节步长调整）和解引用（读取多少字节）等运算符下的操作。
+正如[上一章](/courses/cs61c/learn/lec04#学习成果)中提到的，通常指针只能指向一种类型。声明 `int *p;` 告诉我们 `p` 应指向一个 `int` 值，它还决定了 `p` 在指针运算（按什么字节步长调整）和解引用（读取多少字节）等运算符下的操作。
 
 在本节中，我们讨论 `void *` 指针，这是一种可以指向任何内容的**泛型指针**。泛型通过减少**代码重复**来支持通用代码。泛型在 C 中广泛用于对任意类型的数组排序、搜索任意类型的数组、释放包含任意类型数据的内存等。
 
@@ -23,7 +23,7 @@
 1. 泛型通常应当与参数类型无关。
 1. 泛型应当通过访问内存块来工作，而不管这些块中存储的是什么数据类型。
 
-其中第一个是不言自明的；第二个将在[稍后](#sec-generic-swap)变得清楚。
+其中第一个是不言自明的；第二个将在[稍后](#学习成果)变得清楚。
 
 ### 标准 C 库中的泛型函数
 
@@ -33,7 +33,7 @@
 * `void free(void *ptr)`
 * `void *realloc(void *ptr, size_t size)`
 
-这些函数是**泛型函数**（简称**泛型**[^java]），因为它们不对正在分配或释放的内存类型做任何假设。正如在[上一节](#sec-heap)中所述，我们将 `malloc` 和 `realloc` 调用的返回值强制转换为适当的指针类型，并在局部带类型的指针变量中使用它们。
+这些函数是**泛型函数**（简称**泛型**[^java]），因为它们不对正在分配或释放的内存类型做任何假设。正如在[上一节](/courses/cs61c/learn/lec05#学习成果-1)中所述，我们将 `malloc` 和 `realloc` 调用的返回值强制转换为适当的指针类型，并在局部带类型的指针变量中使用它们。
 
 [^java]: Java also supports generics to (among other things) support the creation of data structures that can hold any reference type, e.g.,  `DataStructure<T>`
 
@@ -70,9 +70,9 @@ swap_int(&x, &y);
 > 函数 `swap_int` 利用指针解引用及其自身的 `temp` 局部变量来更新内存中的正确值。
 >
 > * 函数调用：局部变量 `x` 和 `y` 的_地址_分别作为 `ptr1` 和 `ptr2` 传递给 `swap_int` 函数调用。`ptr1` 存储地址 `0x100`，`ptr2` 存储地址 `0x104`。
-> * [第 2 行](#code-swap-int)：局部变量 `temp` 复制 `ptr1` 处的值，该值为 `2`（当前存储在地址 `0x100`）。
-> * [第 3 行](#code-swap-int)：将 `ptr1` 处的值设置为 `ptr2` 处值的副本。右侧 `*ptr2` 解引用 `ptr2` 并求值为 `5`（因为那些是地址 `0x104` 处的 `int` 个字节）。左侧 `*ptr1` 表示目标位置——地址 `0x100` 处的整数字节。
-> * [第 4 行](#code-swap-int)：将 `ptr2` 处的值设置为 `temp` 的副本。右侧求值为一个 `int`——值 `2`。左侧 `*ptr2` 表示用于存储这些字节的目标位置——位于地址 `0x104`。
+> * [第 2 行](#swap_int)：局部变量 `temp` 复制 `ptr1` 处的值，该值为 `2`（当前存储在地址 `0x100`）。
+> * [第 3 行](#swap_int)：将 `ptr1` 处的值设置为 `ptr2` 处值的副本。右侧 `*ptr2` 解引用 `ptr2` 并求值为 `5`（因为那些是地址 `0x104` 处的 `int` 个字节）。左侧 `*ptr1` 表示目标位置——地址 `0x100` 处的整数字节。
+> * [第 4 行](#swap_int)：将 `ptr2` 处的值设置为 `temp` 的副本。右侧求值为一个 `int`——值 `2`。左侧 `*ptr2` 表示用于存储这些字节的目标位置——位于地址 `0x104`。
 
 #### `swap_short`
 
@@ -110,11 +110,11 @@ swap_string(&s1, &s2);
 
 fig-swap-string-before 展示了调用 `swap_string` 开始时内存的一个简单示例；fig-swap-string-after 展示了调用返回前一刻的内存。
 
-![swap_string 初始状态：ptr1 和 ptr2 分别指向变量 s1 和 s2，其中 s1 存储字符串 CS 的地址 0x0FACE0，s2 存储字符串 61C 的地址 0x0ABBA0，二者均以空字符终止。](https://notes.cs61c.org/content/c-generics/images/swap-string-before.png)
+![swap_string 初始状态：ptr1 和 ptr2 分别指向变量 s1 和 s2，其中 s1 存储字符串 CS 的地址 0x0FACE0，s2 存储字符串 61C 的地址 0x0ABBA0，二者均以空字符终止。](/learn/cs61c/assets/c-generics-swap-string-before.webp)
 
 *调用 `swap_string`。*
 
-![返回前 swap_string 的最终状态：s1 现在存储 0x0ABBA0 并指向字符串 61C，而 s2 存储 0x0FACE0 并指向字符串 CS；内存中的字符串数据未改变。](https://notes.cs61c.org/content/c-generics/images/swap-string-after.png)
+![返回前 swap_string 的最终状态：s1 现在存储 0x0ABBA0 并指向字符串 61C，而 s2 存储 0x0FACE0 并指向字符串 CS；内存中的字符串数据未改变。](/learn/cs61c/assets/c-generics-swap-string-after.webp)
 
 *就在 `swap_string` 调用返回之前。*
 
@@ -124,15 +124,15 @@ fig-swap-string-before 展示了调用 `swap_string` 开始时内存的一个简
 >
 > fig-swap-string-before:
 >
-> * [函数调用](#code-swap-string-main)：变量 `s1` 和 `s2` 的_地址_分别作为 `ptr1` 和 `ptr2` 传递给 `swap_string` 函数调用。这些变量的类型为 `char *`，因此指向这些变量的指针类型为 `char **`。`ptr1` 存储地址 `0x7F...F0`；`ptr2` 存储地址 `0x7F...F4`。
+> * [函数调用](#swap_string)：变量 `s1` 和 `s2` 的_地址_分别作为 `ptr1` 和 `ptr2` 传递给 `swap_string` 函数调用。这些变量的类型为 `char *`，因此指向这些变量的指针类型为 `char **`。`ptr1` 存储地址 `0x7F...F0`；`ptr2` 存储地址 `0x7F...F4`。
 > * `s1` 是指向位于 `0x0FACE0` 的字符串的指针。`s1` 将值 `0x0FACE0` 存储在地址 `0x7F...F0` 处。
 > * `s2` 是指向位于 `0x0ABBA0` 的字符串的指针。`s2` 将值 `0x0ABBA0` 存储在地址 `0x7F...F4` 处。
 >
 > fig-swap-string-after:
 >
-> * [第 2 行](#code-swap-string)：局部变量 `temp` 复制 `ptr1` 处的值，该值为 `0x0FACE0`。
-> * [第 3 行](#code-swap-string)：将 `ptr1` 处的值设置为 `ptr2` 处值的副本。右侧 `*ptr2` 解引用 `ptr2`，求值为 `0x0ABBA0`（因为这些是地址 `0x7F...F4` 处的字节）。左侧 `*ptr1` 表示目标位置——地址 `0x7F...F0` 处的字节。
-> * [第 4 行](#code-swap-string)：将 `ptr2` 处的值设置为 `temp` 的副本。右侧求值为值 `0x0FACE0`。左侧 `*ptr2` 表示用于存储这些字节的目标位置——地址 `0x7F...F4` 处。
+> * [第 2 行](#swap_string)：局部变量 `temp` 复制 `ptr1` 处的值，该值为 `0x0FACE0`。
+> * [第 3 行](#swap_string)：将 `ptr1` 处的值设置为 `ptr2` 处值的副本。右侧 `*ptr2` 解引用 `ptr2`，求值为 `0x0ABBA0`（因为这些是地址 `0x7F...F4` 处的字节）。左侧 `*ptr1` 表示目标位置——地址 `0x7F...F0` 处的字节。
+> * [第 4 行](#swap_string)：将 `ptr2` 处的值设置为 `temp` 的副本。右侧求值为值 `0x0FACE0`。左侧 `*ptr2` 表示用于存储这些字节的目标位置——地址 `0x7F...F4` 处。
 
 #### 我们能编写一个泛型交换吗？
 
@@ -141,14 +141,14 @@ fig-swap-string-before 展示了调用 `swap_string` 开始时内存的一个简
 ## 泛型
 
 > **注意**：⚠️⚠️⚠️ 在找 IEC 前缀吗？
-> 像 MiB、GiB 这样的 IEC 前缀严格来说不是 C 语言内容，但本讲座中已涵盖。它们链接在底部侧边栏中：[IEC 和十进制前缀](#sec-iec-prefixes)。
+> 像 MiB、GiB 这样的 IEC 前缀严格来说不是 C 语言内容，但本讲座中已涵盖。它们链接在底部侧边栏中：[IEC 和十进制前缀](#学习成果-1)。
 
 ### 学习成果
 
 * 理解为什么泛型指针（`void *`）不能被解引用
 * 使用 `memcpy` 和 `memmove` 在泛型函数中访问内存
 
-在本节中，我们重点实现 **泛型** swap。回顾我们在[介绍](#sec-generics)中为泛型函数设定的目标：
+在本节中，我们重点实现 **泛型** swap。回顾我们在[介绍](#学习目标)中为泛型函数设定的目标：
 
 1. 泛型应无论参数类型如何都能工作。
 1. 泛型应通过访问内存块来工作，无论这些块中存储的数据类型是什么。
@@ -167,11 +167,11 @@ void swap(void *ptr1, void *ptr2) {
 
 上述参数大致实现了我们为泛型函数设定的第一个目标。通过用 `void *` 将 `ptr1` 和 `ptr2` 声明为泛型指针，我们实际上假设在 `ptr1` 和 `ptr2` 所指向的位置存在需要交换的数据。（我们稍后会看到，需要对该函数签名做一些调整。）
 
-那么函数体呢？我们之前那个 [`swap_int` 函数](#code-swap-int) 函数使用解引用运算符（`*`）来从 `ptr1` 和 `ptr2` 所指向的内存读取数据以及向其中写入数据。我们将在本节中看到，对泛型指针进行解引用 _行不通_，我们必须探索其他访问内存的操作。
+那么函数体呢？我们之前那个 [`swap_int` 函数](#swap_int) 函数使用解引用运算符（`*`）来从 `ptr1` 和 `ptr2` 所指向的内存读取数据以及向其中写入数据。我们将在本节中看到，对泛型指针进行解引用 _行不通_，我们必须探索其他访问内存的操作。
 
 ### 你不能解引用 `void *`
 
-很自然地，我们会想按照 [之前](#sec-swap-motivation) 中 `swap_int`、`swap_short` 和 `swap_string` 的模式来编写一个泛型 swap 函数。然而，下面的代码 _不会_ 工作：
+很自然地，我们会想按照 [之前](#动机swap_intswap_shortswap_string) 中 `swap_int`、`swap_short` 和 `swap_string` 的模式来编写一个泛型 swap 函数。然而，下面的代码 _不会_ 工作：
 
 ```c
 /* produces compiler errors */
@@ -258,7 +258,7 @@ void *memmove(void *dest, const void *src, size_t n);
 
 ### 泛型交换
 
-让我们考虑泛型 `memcpy` 将如何替换我们 [`swap_int` 函数](#code-swap-int) 函数中某条语句里的解引用：
+让我们考虑泛型 `memcpy` 将如何替换我们 [`swap_int` 函数](#swap_int) 函数中某条语句里的解引用：
 
 ```c
 // in swap_int:
@@ -273,7 +273,7 @@ void *memmove(void *dest, const void *src, size_t n);
 memcpy(ptr1, ptr2, sizeof(int));
 ```
 
-`memcpy` 需要知道从源到目标要复制多少字节。回想[之前的章节](#sec-array-decay)，对于指针参数，函数_不会知道_所指向的数据有多少。因此，我们必须更新[伪代码](#code-swap-pseudo)，增加一个额外的大小参数：
+`memcpy` 需要知道从源到目标要复制多少字节。回想[之前的章节](/courses/cs61c/learn/lec04#数组名在函数中退化)，对于指针参数，函数_不会知道_所指向的数据有多少。因此，我们必须更新[伪代码](#学习成果)，增加一个额外的大小参数：
 
 ```c
 void swap(void *ptr1, void *ptr2, size_t nbytes) {
@@ -309,7 +309,7 @@ void swap(void *ptr1, void *ptr2, size_t nbytes) {
 
 > **注意**：那个 `char temp[nbytes]` 声明是怎么回事？
 >
-> 我们非泛型的 [`swap_int` 函数](#code-swap-int) 将 `temp` 声明为一个局部变量，其大小足以容纳 `sizeof(int)` 个字节。要在泛型函数中做同样的事，我们必须声明一个类似的临时“泛型”存储。
+> 我们非泛型的 [`swap_int` 函数](#swap_int) 将 `temp` 声明为一个局部变量，其大小足以容纳 `sizeof(int)` 个字节。要在泛型函数中做同样的事，我们必须声明一个类似的临时“泛型”存储。
 >
 > 由于在 C 中 `sizeof(char)` 被定义为一个字节，我们可以通过声明一个局部 `char` 数组来实现这种泛型存储，即一个**缓冲区**。
 
@@ -321,7 +321,7 @@ int data2 = 61;
 swap(&data1, &data2, sizeof(data1));
 ```
 
-这个函数调用看起来与[我们对 `swap_int` 的非泛型调用](#code-swap-int-main)几乎完全相同！和之前一样，我们传入想要交换的两个值的位置。唯一的修改是，我们现在额外传入值的大小，并假定这些大小相同。
+这个函数调用看起来与[我们对 `swap_int` 的非泛型调用](#swap_int)几乎完全相同！和之前一样，我们传入想要交换的两个值的位置。唯一的修改是，我们现在额外传入值的大小，并假定这些大小相同。
 
 下面的幻灯片组用一个小例子追踪了 `swap` 的实际运行过程。最初，`data1` 在地址 `0x100` 处存储 `22`，而 `data2` 在地址 `0x104` 处存储 `61`。假设 `sizeof(int)` 为 4。
 
@@ -333,7 +333,7 @@ swap(&data1, &data2, sizeof(data1));
 
 我们希望使用 `swap` 函数编写一个函数 `swap_ends`，用于交换数组中第一个和最后一个元素。
 
-[下面的代码](#code-swap-ends-main)将更新数组 `arr`，如 fig-swap-ends 所示：
+[下面的代码](#应用swap_ends)将更新数组 `arr`，如 fig-swap-ends 所示：
 
 ```c
 int main() {
@@ -345,7 +345,7 @@ int main() {
 }
 ```
 
-![swap_ends 后的数组示例：地址 0x100 到 0x110 处的五个连续整数现在依次为 5、2、3、4、1，表明第一个和最后一个元素已交换。](https://notes.cs61c.org/content/c-generics/images/swap-ends.png)
+![swap_ends 后的数组示例：地址 0x100 到 0x110 处的五个连续整数现在依次为 5、2、3、4、1，表明第一个和最后一个元素已交换。](/learn/cs61c/assets/c-generics-swap-ends.webp)
 
 *`swap_ends` 交换 `arr` 数组中的元素 `1` 和 `5`。*
 
@@ -444,7 +444,7 @@ char *strncpy(char *dest, const char *src, size_t n) {
 ## 函数指针
 
 > **注意**：⚠️⚠️⚠️ 想找 IEC 前缀？
-> MiB、GiB 等 IEC 前缀严格来说并不属于 C 语言内容，但本讲中已经讲过。它们链接在底部的侧边栏中：[IEC 和十进制前缀](#sec-iec-prefixes)。
+> MiB、GiB 等 IEC 前缀严格来说并不属于 C 语言内容，但本讲中已经讲过。它们链接在底部的侧边栏中：[IEC 和十进制前缀](#学习成果-1)。
 
 ### 学习目标
 
@@ -457,7 +457,7 @@ char *strncpy(char *dest, const char *src, size_t n) {
 
 #### 函数指针
 
-在[上一章](#sec-pointers)中，我们简要提到了**函数指针**。
+在[上一章](/courses/cs61c/learn/lec04#学习成果)中，我们简要提到了**函数指针**。
 
 ```c
 int (*fn) (void *, void *) = &foo;
@@ -468,7 +468,7 @@ int (*fn) (void *, void *) = &foo;
 
 函数指针允许我们定义**高阶函数**，例如 map、filter 和泛型排序。
 
-通常，一个指针只能指向一种类型。在[未来的一章](#sec-generics)中，我们讨论 `void *` 指针，这是一种可以指向任何内容的**泛型指针**。在本课程中，我们将少量使用泛型指针，以帮助避免程序 bug……以及安全问题……以及其他问题……话虽如此，在处理 C 标准库（`stdlib`）中的内存管理函数时，我们会遇到泛型指针。
+通常，一个指针只能指向一种类型。在[未来的一章](#学习目标)中，我们讨论 `void *` 指针，这是一种可以指向任何内容的**泛型指针**。在本课程中，我们将少量使用泛型指针，以帮助避免程序 bug……以及安全问题……以及其他问题……话虽如此，在处理 C 标准库（`stdlib`）中的内存管理函数时，我们会遇到泛型指针。
 
 ### 示例代码与输出
 
@@ -533,7 +533,7 @@ $ ./map_func
 ## 总结
 
 > **注意**：⚠️⚠️⚠️ 在找 IEC 前缀？
-> 像 MiB、GiB 这样的 IEC 前缀严格来说不属于 C 语言内容，但本讲中有所涉及。它们链接在底部侧边栏：[IEC 与十进制前缀](#sec-iec-prefixes)。
+> 像 MiB、GiB 这样的 IEC 前缀严格来说不属于 C 语言内容，但本讲中有所涉及。它们链接在底部侧边栏：[IEC 与十进制前缀](#学习成果-1)。
 
 ### 总结$\dots$
 

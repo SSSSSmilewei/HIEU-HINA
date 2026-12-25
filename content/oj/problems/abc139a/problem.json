@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc139a",
-  "title": "Tenki",
+  "title": "天气",
+  "titleEn": "Tenki",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "strings"
   ],
-  "statementEn": "You will be given a string S of length 3 representing the weather forecast for three days in the past.\n\nThe $i-th$ $character (1 \\leq i \\leq 3) of$ S represents the forecast for the $i-th$ day. `S`, `C`, and `R` stand for sunny, cloudy, and rainy, respectively.\n\nYou will also be given a string T of length 3 representing the actual weather on those three days.\n\nThe $i-th$ $character (1 \\leq i \\leq 3) of$ S represents the actual weather on the $i-th$ day. `S`, `C`, and `R` stand for sunny, cloudy, and rainy, respectively.\n\nPrint the number of days for which the forecast was correct.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT\n\n### Output\n\nPrint the number of days for which the forecast was correct.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nCSS\nCSR\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\nSSR\nSSR\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\nRRR\nSSS\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* S and T are strings of length 3 each.\n* S and T consist of `S`, `C`, and `R`.\n",
+  "statementEn": "You will be given a string S of length 3 representing the weather forecast for three days in the past.\n\nThe i-th character $(1 \\leq i \\leq 3)$ of S represents the forecast for the i-th day. `S`, `C`, and `R` stand for sunny, cloudy, and rainy, respectively.\n\nYou will also be given a string T of length 3 representing the actual weather on those three days.\n\nThe i-th character $(1 \\leq i \\leq 3)$ of S represents the actual weather on the i-th day. `S`, `C`, and `R` stand for sunny, cloudy, and rainy, respectively.\n\nPrint the number of days for which the forecast was correct.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\nT\n\n### Output\n\nPrint the number of days for which the forecast was correct.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nCSS\nCSR\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\nSSR\nSSR\n\nOutput:\n3\n```\n\n**Example 3**\n\n```text\nInput:\nRRR\nSSS\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* S and T are strings of length 3 each.\n* S and T consist of `S`, `C`, and `R`.\n",
   "rating": 500
 }

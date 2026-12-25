@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-851b",
-  "title": "Arpa and an exam about geometry",
+  "title": "Arpa 与几何考试",
+  "titleEn": "Arpa and an exam about geometry",
   "kind": "io",
   "languages": [
     "c",

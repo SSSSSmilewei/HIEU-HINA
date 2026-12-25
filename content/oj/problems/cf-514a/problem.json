@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-514a",
-  "title": "Chewbacca and Number",
+  "title": "Chewbacca 与数字",
+  "titleEn": "Chewbacca and Number",
   "kind": "io",
   "languages": [
     "c",

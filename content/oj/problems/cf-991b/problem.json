@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-991b",
-  "title": "Getting an A",
+  "title": "拿个 A",
+  "titleEn": "Getting an A",
   "kind": "io",
   "languages": [
     "c",

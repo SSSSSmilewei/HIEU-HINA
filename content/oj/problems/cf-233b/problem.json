@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-233b",
-  "title": "Non-square Equation",
+  "title": "非平方方程",
+  "titleEn": "Non-square Equation",
   "kind": "io",
   "languages": [
     "c",

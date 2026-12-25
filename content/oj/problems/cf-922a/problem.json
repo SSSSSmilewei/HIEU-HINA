@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-922a",
-  "title": "Cloning Toys",
+  "title": "克隆玩具",
+  "titleEn": "Cloning Toys",
   "kind": "io",
   "languages": [
     "c",

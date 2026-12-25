@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-387a",
-  "title": "George and Sleep",
+  "title": "George 与睡眠",
+  "titleEn": "George and Sleep",
   "kind": "io",
   "languages": [
     "c",

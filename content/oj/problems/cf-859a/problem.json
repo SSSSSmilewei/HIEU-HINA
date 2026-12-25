@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-859a",
-  "title": "Declined Finalists",
+  "title": "被拒绝的决赛选手",
+  "titleEn": "Declined Finalists",
   "kind": "io",
   "languages": [
     "c",

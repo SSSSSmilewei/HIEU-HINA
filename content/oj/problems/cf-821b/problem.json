@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-821b",
-  "title": "Okabe and Banana Trees",
+  "title": "Okabe 与香蕉树",
+  "titleEn": "Okabe and Banana Trees",
   "kind": "io",
   "languages": [
     "c",

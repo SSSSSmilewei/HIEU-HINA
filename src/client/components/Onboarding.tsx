@@ -5,7 +5,7 @@ import { Spinner } from "../ui";
 import { PalettePicker, SkinPicker, StylePickers } from "./Appearance";
 import { BrandMark } from "./Shell";
 
-/** 注册成功后的个性化引导：风格与深浅 → 配色 → 昵称。外观改动即时生效，保存在本机。 */
+/** 注册成功后的个性化引导：风格与深浅 → 配色 → 首页称呼。外观改动即时生效，保存在本机。 */
 const KEY = "hiana-onboarding";
 
 export function markOnboarding(uid: string) {
@@ -32,7 +32,7 @@ function finish() {
   }
 }
 
-const STEPS = ["皮肤与深浅", "配色", "昵称"] as const;
+const STEPS = ["皮肤与深浅", "配色", "首页称呼"] as const;
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const { me, setMe } = useMe();
@@ -87,9 +87,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           {step === 1 && <PalettePicker />}
           {step === 2 && (
             <label className="field">
-              昵称
+              首页称呼
               <input className="input" value={nick} onChange={(e) => setNick(e.target.value)} maxLength={20} placeholder={real} autoComplete="nickname" autoFocus />
-              <span className="hint xsmall">留空用真实姓名</span>
+              <span className="hint xsmall">只用于首页欢迎语，留空则使用真实姓名；以后可以在设置里修改</span>
             </label>
           )}
           {error && (

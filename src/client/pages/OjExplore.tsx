@@ -46,7 +46,7 @@ function Notice({ children, onBack, backLabel }: { children: React.ReactNode; on
     <div className="arc-notice">
       <div className="px-board">
         <div className="px-bh">
-          <span className="nm">算法群岛 · 试炼世界</span>
+          <span className="nm">算法群岛</span>
         </div>
         <div className="bd">
           <p>{children}</p>
@@ -79,7 +79,7 @@ export function OjExplorePage(props: { id?: string }) {
   const byId = useMemo(() => new Map((index?.problems ?? []).map((p) => [p.id, p])), [index]);
   const idx = props.id ? modules.findIndex((x) => x.id === props.id) : -1;
   const m = idx >= 0 ? modules[idx] : undefined;
-  useTitle(props.id ? (m ? `${m.title} · 算法试炼` : "算法试炼") : "算法群岛 · 试炼世界");
+  useTitle(props.id ? (m ? `${m.title} · 算法试炼` : "算法试炼") : "算法群岛 · 算法试炼");
 
   const toBank = (el: HTMLElement) => pixelSwitch(false, el, () => navigate(back ?? "/oj"));
   const toWorld = (el: HTMLElement) => (back ? pixelSwitch(false, el, () => navigate(back)) : pixelSwitch(true, el, () => navigate("/oj/explore")));

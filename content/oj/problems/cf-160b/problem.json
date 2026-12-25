@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-160b",
-  "title": "Unlucky Ticket",
+  "title": "不幸运的车票",
+  "titleEn": "Unlucky Ticket",
   "kind": "io",
   "languages": [
     "c",

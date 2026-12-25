@@ -21,7 +21,7 @@ deadlock
 openMP timing
 -->
 
-As discussed [earlier](#sec-thread-state), threads operate under a shared memory model, where different threads can read from and write to the same locations in memory.
+As discussed [earlier](/courses/cs61c/learn/lec32#thread-state), threads operate under a shared memory model, where different threads can read from and write to the same locations in memory.
 
 Consider the below program. What are possible values of `x` after running this program with **four** OpenMP threads?
 
@@ -48,9 +48,9 @@ Two memory accesses form a **data race** if:
 
 In our multi-thread execution model, instructions from different threads have their execution **interleaved** in time, thus causing data races.[^data-hazard]
 
-[^data-hazard]: A data race is **not** a [_data hazard_](#block-def-hazard-data). While _data hazards_ result from instruction-level parallelism on a pipelined processor architecture, **data races** can occur even on single-cycle processors. **Data races** result from not determining instruction execution order _between_ threads—i.e., which thread accesses memory first.
+[^data-hazard]: A data race is **not** a [_data hazard_](/courses/cs61c/learn/lec24#learning-outcomes). While _data hazards_ result from instruction-level parallelism on a pipelined processor architecture, **data races** can occur even on single-cycle processors. **Data races** result from not determining instruction execution order _between_ threads—i.e., which thread accesses memory first.
 
-Let us translate the parallel section of our [example code](#code-data-race) into the three RISC-V instructions below. With four OpenMP threads, there are four sets of three instructions to execute. Each thread accesses the same variable `x` in (shared) memory but has its copy of register `t0` used in arithmetic, resulting in the data race.
+Let us translate the parallel section of our [example code](#learning-outcomes) into the three RISC-V instructions below. With four OpenMP threads, there are four sets of three instructions to execute. Each thread accesses the same variable `x` in (shared) memory but has its copy of register `t0` used in arithmetic, resulting in the data race.
 
 ```bash
 lw t0 0(sp)   # x @ sp
@@ -60,7 +60,7 @@ sw t0 0(sp)
 
 Because of the many possibilities of interleaving the execution of these twelve instructions, the final value of `x` is not always the same.[^correctness] Consider the cases below.
 
-[^correctness]: Formally, a multithreaded program is only considered correct if ANY interlacing of threads yield the same result. Our [example code](#code-data-race) is an incorrect program. For those curious, there are $8!/(2!)^4 = 2520$ different possible orders of load and store instruction pairs (or 105 orders if we consider that all threads are identical).
+[^correctness]: Formally, a multithreaded program is only considered correct if ANY interlacing of threads yield the same result. Our [example code](#learning-outcomes) is an incorrect program. For those curious, there are $8!/(2!)^4 = 2520$ different possible orders of load and store instruction pairs (or 105 orders if we consider that all threads are identical).
 
 **[Case 1]**
 
@@ -130,7 +130,7 @@ We discuss two OpenMP synchronization constructs:
 * `#pragma omp critical`: Creates a critical section within a parallel code segment. [OpenMP docs](https://www.openmp.org/spec-html/5.0/openmpsu89.html)
 * `#pragma omp barrier`: Forces all threads to wait until all threads have hit the barrier. [OpenMP docs](https://www.openmp.org/spec-html/5.0/openmpsu90.html)
 
-Returning to our [example code](#code-data-race), we can specify a critical section and prevent any data races:
+Returning to our [example code](#learning-outcomes), we can specify a critical section and prevent any data races:
 
 ```c
 
@@ -150,7 +150,7 @@ int main() {
 
 > **Note:** Amdahl's Law
 >
-> Note that a correct program is one where threads execute a given critical section sequentially. However, in our [modified code](#code-data-race-critical) the entire program is now one big critical section! We have effectively have designed a serial program. If critical sections are too large, Amdahl's Law cuts down any gains due to performance.
+> Note that a correct program is one where threads execute a given critical section sequentially. However, in our [modified code](#critical-sections-in-openmp) the entire program is now one big critical section! We have effectively have designed a serial program. If critical sections are too large, Amdahl's Law cuts down any gains due to performance.
 >
 > Ultimately, OpenMP is most useful for worksharing, e.g., with `for` loops. There are better options for programs that work on a large amount of shared memory.
 
@@ -160,7 +160,7 @@ int main() {
 
 > **Tip:** Quick Check
 >
-> Suppose we modify our [OpenMP Hello World](#code-hello-world-openmp) to the [below code](#code-hello-world-openmp-add). When we run the program with 12 OpenMP threads, will the values of `x` be printed in order? Why or why not?
+> Suppose we modify our [OpenMP Hello World](/courses/cs61c/learn/lec32#openmp-hello-world) to the [below code](#openmp-hello-world-add). When we run the program with 12 OpenMP threads, will the values of `x` be printed in order? Why or why not?
 >
 
 ```c
@@ -213,7 +213,7 @@ Final value of x: 12
 
 > **Tip:** Quick Check
 >
-> Consider the DGEMM OpenMP code discussed in an [earlier section](#sec-dgemm-mimd):
+> Consider the DGEMM OpenMP code discussed in an [earlier section](/courses/cs61c/learn/lec32#learning-outcomes-3):
 >
 
 > Here the official notes embed content from another section (#code-dgemm-openmp); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/parallel-tlp/>
@@ -222,7 +222,7 @@ Final value of x: 12
 
 > **Note:** Show Answer
 >
-> First, review the definition of [data race](#sec-data-race). 
+> First, review the definition of [data race](#data-race). 
 >
 > Consider all of the memory accesses in the innermost loop (i.e., for all values of `j` and `k`), assuming that two different threads run the `i = 0` and `i = 1` iterations, respectively. Below, we explain that none of these memory accesses will cause races:
 >
@@ -231,9 +231,9 @@ Final value of x: 12
 > * Read element $B_{kj}$: No data race, because neither thread's access is a write.
 > * Write element $C_{ij}$: No data race. While both threads' accesses are writes, the elements $C_{0j}$ and $C_{1j}$ are different, so writes are to different locations.[^cache-coherency]
 >
-> [^cache-coherency]: If caches are in the memory hierarchy, it is likely that the two threads will each have their own copy of the same block of `C` in their respective cache. So while there is no data race, these copies will be "out of sync." Read more about **cache coherency** in a [later section](#sec-cache-coherency).
+> [^cache-coherency]: If caches are in the memory hierarchy, it is likely that the two threads will each have their own copy of the same block of `C` in their respective cache. So while there is no data race, these copies will be "out of sync." Read more about **cache coherency** in a [later section](#learning-outcomes-1).
 >
-> We present the above argument without loss of generality, meaning that it applies for all possible work-sharing configurations in the [DGEMM OpenMP code](#code-dgemm-openmp)
+> We present the above argument without loss of generality, meaning that it applies for all possible work-sharing configurations in the [DGEMM OpenMP code](/courses/cs61c/learn/lec32#dgemm-11-openmp-dgemm)
 >
 
 ## Cache Coherence
@@ -257,13 +257,13 @@ Final value of x: 12
 
 ### Shared memory multiprocessor (SMP)
 
-Recall that in our [multicore processor architecture](#sec-mimd) we assume a shared memory model to enable multithreaded processing. This model is called a **shared memory multiprocessor** (SMP), which assume a single physical address space across all processors.[^sap]
+Recall that in our [multicore processor architecture](/courses/cs61c/learn/lec32#learning-outcomes) we assume a shared memory model to enable multithreaded processing. This model is called a **shared memory multiprocessor** (SMP), which assume a single physical address space across all processors.[^sap]
 
 [^sap]: Given the shared address space, a more accurate term for shared memory multiprocessor might be shared-_address_ multiprocessor. You may also see the term symmetric multiprocessor, but we digress.
 
-Given our understanding of the [memory hierarchy](#fig-3-memory-hierarchy) and Jim Gray's space-time analogy of [locality](#fig-3-locality), memory is a performance bottleneck even with one processor. Shared memory multiprocessors use caches to reduce bandwidths on main memory, as shown in fig-smp.
+Given our understanding of the [memory hierarchy](/courses/cs61c/learn/lec09#memory-hierarchy) and Jim Gray's space-time analogy of [locality](/courses/cs61c/learn/lec09#registers), memory is a performance bottleneck even with one processor. Shared memory multiprocessors use caches to reduce bandwidths on main memory, as shown in fig-smp.
 
-![Shared memory multiprocessor diagram: several cores or sockets connect through a bus to a unified physical memory and optionally a shared last-level cache. One physical address space visible to all processors.](https://notes.cs61c.org/content/parallel-tlp/images/smp.png)
+![Shared memory multiprocessor diagram: several cores or sockets connect through a bus to a unified physical memory and optionally a shared last-level cache. One physical address space visible to all processors.](/learn/cs61c/assets/parallel-tlp-smp.webp)
 
 *Shared-memory Multiprocessor (SMP) with multiple cores and a single, coherent memory.*
 
@@ -275,7 +275,7 @@ Notes about fig-smp:
 
 ### Cache Coherence Problem
 
-In a [different section](#sec-locks), we discuss how threads running on multiple processors can use locks to synchronize access to shared data across processors. In this section, we discuss an additional problem that arises when we introduce caching: **cache coherence**.
+In a [different section](#learning-outcomes-2), we discuss how threads running on multiple processors can use locks to synchronize access to shared data across processors. In this section, we discuss an additional problem that arises when we introduce caching: **cache coherence**.
 
 Consider three example memory accesses on a dual-core system. Assume the word `20` is initially in memory @ address `0x5000` , and we perform three memory accesses:
 
@@ -285,13 +285,13 @@ Consider three example memory accesses on a dual-core system. Assume the word `2
 
 fig-cache-coherence-1 shows that accesses 1 and 2, which are reads, trigger compulsory cache misses in both CPU 1's and CPU 2's caches. The two caches must request the corresponding block from memory, via the communication bus. Each processor gets a copy of this block (and therefore a copy of the word @ address `0x5000`) and stores the block on their own cache.
 
-![Visual description of a dual-core SMP system. The SMP system diagram illustrates several cores or sockets connect through a shared bus to a unified physical memory and to I/O. There are four directed arrows between each CPU's cache and the shared memory unit to show the bus access for the two memory accesses: (1) CPU 1 **reads** word @ address `0x5000`, and (2) CPU 2 **reads** word @ address `0x5000`. One set of arrows is labeled request (cache via bus to memory); the other set is labeled response (memory via bus to cache). Each CPU cache has a copy of the word `20` at memory address `0x5000`.](https://notes.cs61c.org/content/parallel-tlp/images/cache-coherence-1.png)
+![Visual description of a dual-core SMP system. The SMP system diagram illustrates several cores or sockets connect through a shared bus to a unified physical memory and to I/O. There are four directed arrows between each CPU's cache and the shared memory unit to show the bus access for the two memory accesses: (1) CPU 1 **reads** word @ address `0x5000`, and (2) CPU 2 **reads** word @ address `0x5000`. One set of arrows is labeled request (cache via bus to memory); the other set is labeled response (memory via bus to cache). Each CPU cache has a copy of the word `20` at memory address `0x5000`.](/learn/cs61c/assets/parallel-tlp-cache-coherence-1.webp)
 
 *CPU 1 and CPU 2 both read a word @ address `0x5000`. If both caches are cold, these two memory accesses are compulsory cache misses, and the value must be retrieved from shared memory via the shared bus.*
 
 The issue is revealed with fig-cache-coherence-2, which illustrates access 3, which is a write. When CPU 1 performed a write, CPU 1’s cache was up-to-date, but CPU 2’s cache is now stale, and it doesn’t know.
 
-![Dual-core SMP system, continued. Next, CPU 1 performs a memory write to word `40` @ address `0x5000`. Now, CPU 1's cache has a copy of the word `40` at memory address `0x5000`, but CPU 2's cache still has the word `20` at memory address `0x5000`.](https://notes.cs61c.org/content/parallel-tlp/images/cache-coherence-2.png)
+![Dual-core SMP system, continued. Next, CPU 1 performs a memory write to word `40` @ address `0x5000`. Now, CPU 1's cache has a copy of the word `40` at memory address `0x5000`, but CPU 2's cache still has the word `20` at memory address `0x5000`.](/learn/cs61c/assets/parallel-tlp-cache-coherence-2.webp)
 
 *CPU 1 performs a memory write to word `40` @ address `0x5000`. In a non-cache coherent system, CPU 1 and CPU 2 now have different copies of the same region of memory.*
 
@@ -303,7 +303,7 @@ P&H defines cache coherence as the aspect that defines _what values_ can be retu
 
 ### Coherence Miss
 
-> **Note:** Review [cache misses](#sec-cache-misses)
+> **Note:** Review [cache misses](/courses/cs61c/learn/lec28#learning-outcomes)
 >
 > So far, we have discussed three types of cache misses: compulsory miss, capacity miss, and conflict miss.
 
@@ -478,7 +478,7 @@ release fridgelock
 
 Introducing locks introduces a new problem: **deadlock**. **Deadlock** is a system state in which no progress is possible because everything is locked waiting for something else.
 
-![Photograph or stylized aerial diagram of vehicles gridlocked at an intersection, each lane waiting on another in a cycle so no car can proceed—mirroring circular wait in locking. Caption ties the visual metaphor to threads holding locks while waiting on peers.](https://notes.cs61c.org/content/parallel-tlp/images/traffic-jam.jpg)
+![Photograph or stylized aerial diagram of vehicles gridlocked at an intersection, each lane waiting on another in a cycle so no car can proceed—mirroring circular wait in locking. Caption ties the visual metaphor to threads holding locks while waiting on peers.](/learn/cs61c/assets/parallel-tlp-traffic-jam.webp)
 
 *A classic deadlock is a traffic jam, where no car can move because every car is blocked by another. Image source: [Reddit](https://www.reddit.com/r/pics/comments/6qulze/traffic_deadlock/)*
 
@@ -494,7 +494,7 @@ Consider a proposal in which each philosopher is instructed to behave as follows
 * put the right fork down;
 * repeat from the beginning.
 
-![An illustration of the dining philosophers problem.](https://notes.cs61c.org/content/parallel-tlp/images/dining-philosophers.jpg)
+![An illustration of the dining philosophers problem.](/learn/cs61c/assets/parallel-tlp-dining-philosophers.webp)
 
 *In the problem, each philosopher has a bowl of spaghetti and can reach the two forks on either side of them. [Wikipedia](https://commons.wikimedia.org/wiki/File:Dining_philosophers_diagram.jpg)*
 
@@ -546,7 +546,7 @@ lock: sw   t1 0(s0)
 | 7 | `lock: sw t1, 0(s0)` | |
 | 8 | | `lock: sw t1, 0(s0)` |
 
-Unfortunately, this `acquire` implementation effectively recreates the "sticky note" [Approach 2](#code-milk-2) from our milk analogy!
+Unfortunately, this `acquire` implementation effectively recreates the "sticky note" [Approach 2](#analogy-buying-milk) from our milk analogy!
 
 > **Note:** Interleaving memory access
 >
@@ -600,7 +600,7 @@ locked: # already locked now
 unlock: amoswap.w.rl  x0 x0 (s0)
 ```
 
-The code above looks very similar to our [naive implementation](#code-lock-naive), but now we use AMOs in place of `lw` and `sw`.
+The code above looks very similar to our [naive implementation](#naive-implementation-lock), but now we use AMOs in place of `lw` and `sw`.
 
 A single atomic memory swap operation is hard to implement because it requires both memory read and write in a single instruction.
 We know from building the datapath that this is not only difficult but also inefficient, potentially leading to a slower clocked system.

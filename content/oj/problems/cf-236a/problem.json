@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-236a",
-  "title": "Boy or Girl",
+  "title": "男孩还是女孩",
+  "titleEn": "Boy or Girl",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-760b",
-  "title": "Frodo and pillows",
+  "title": "Frodo 与枕头",
+  "titleEn": "Frodo and pillows",
   "kind": "io",
   "languages": [
     "c",

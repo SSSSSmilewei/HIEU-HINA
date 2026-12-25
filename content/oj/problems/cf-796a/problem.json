@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-796a",
-  "title": "Buying A House",
+  "title": "买房子",
+  "titleEn": "Buying A House",
   "kind": "io",
   "languages": [
     "c",

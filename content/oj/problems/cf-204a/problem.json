@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-204a",
-  "title": "Little Elephant and Interval",
+  "title": "小象与区间",
+  "titleEn": "Little Elephant and Interval",
   "kind": "io",
   "languages": [
     "c",

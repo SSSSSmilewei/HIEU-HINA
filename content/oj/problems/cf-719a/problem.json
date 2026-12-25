@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-719a",
-  "title": "Vitya in the Countryside",
+  "title": "乡村中的 Vitya",
+  "titleEn": "Vitya in the Countryside",
   "kind": "io",
   "languages": [
     "c",

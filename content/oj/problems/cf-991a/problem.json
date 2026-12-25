@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-991a",
-  "title": "If at first you don't succeed...",
+  "title": "如果一开始没有成功……",
+  "titleEn": "If at first you don't succeed...",
   "kind": "io",
   "languages": [
     "c",

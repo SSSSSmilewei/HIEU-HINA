@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc163b",
-  "title": "Homework",
+  "title": "作业",
+  "titleEn": "Homework",
   "kind": "io",
   "languages": [
     "c",
@@ -579,6 +580,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "Takahashi has N days of summer vacation.\n\nHis teacher gave him M summer assignments. It will take A_i days for him to do the $i-th$ assignment.\n\nHe cannot do multiple assignments on the same day, or hang out on a day he does an assignment.\n\nWhat is the maximum number of days Takahashi can hang out during the vacation if he finishes all the assignments during this vacation?\n\nIf Takahashi cannot finish all the assignments during the vacation, print `-1` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN M\nA_1 ... A_M\n\n### Output\n\nPrint the maximum number of days Takahashi can hang out during the vacation, or `-1`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n41 2\n5 6\n\nOutput:\n30\n```\n\n**Example 2**\n\n```text\nInput:\n10 2\n5 6\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n11 2\n5 6\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n314 15\n9 26 5 35 8 9 79 3 23 8 46 2 6 43 3\n\nOutput:\n9\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 10^6$\n* $1 \\leq M \\leq 10^4$\n* $1 \\leq A_i \\leq 10^4$\n",
+  "statementEn": "Takahashi has N days of summer vacation.\n\nHis teacher gave him M summer assignments. It will take $A_i$ days for him to do the i-th assignment.\n\nHe cannot do multiple assignments on the same day, or hang out on a day he does an assignment.\n\nWhat is the maximum number of days Takahashi can hang out during the vacation if he finishes all the assignments during this vacation?\n\nIf Takahashi cannot finish all the assignments during the vacation, print `-1` instead.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN M\nA_1 ... A_M\n\n### Output\n\nPrint the maximum number of days Takahashi can hang out during the vacation, or `-1`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n41 2\n5 6\n\nOutput:\n30\n```\n\n**Example 2**\n\n```text\nInput:\n10 2\n5 6\n\nOutput:\n-1\n```\n\n**Example 3**\n\n```text\nInput:\n11 2\n5 6\n\nOutput:\n0\n```\n\n**Example 4**\n\n```text\nInput:\n314 15\n9 26 5 35 8 9 79 3 23 8 46 2 6 43 3\n\nOutput:\n9\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 10^6$\n* $1 \\leq M \\leq 10^4$\n* $1 \\leq A_i \\leq 10^4$\n",
   "rating": 600
 }

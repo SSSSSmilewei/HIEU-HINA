@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-515c",
-  "title": "Drazil and Factorial",
+  "title": "Drazil 与阶乘",
+  "titleEn": "Drazil and Factorial",
   "kind": "io",
   "languages": [
     "c",

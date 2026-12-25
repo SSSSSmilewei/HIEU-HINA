@@ -1,3 +1,4 @@
+import { StartStrip } from "./Start";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ITEM_KIND_LABEL } from "../../shared/light";
 import { overview, type Grid } from "../../shared/heatmap";
@@ -225,7 +226,7 @@ function GuestHome() {
           <p className="hm-track-desc">站内双语讲义、视频换源、在线作业判题与像素探险世界，零基础也能一路走通。</p>
           <div className="hm-track-actions">
             <Link to="/start" className="btn btn-primary btn-lg">
-              开启新生路线
+              开启新生任务
             </Link>
             <WorldButton to="/courses/cs61a/world" label="试逛 CS61A 探险世界" />
           </div>
@@ -240,7 +241,7 @@ function GuestHome() {
           <div className="hm-track-actions">
             <WorldButton to="/oj/explore" label="登上算法群岛" kind="primary" big />
             <Link to="/oj" className="btn btn-soft btn-lg">
-              打开真题题库
+              打开题库
             </Link>
           </div>
         </article>
@@ -260,7 +261,7 @@ function WorkflowStrip() {
   const steps = [
     { num: "01", title: "选择一条路线", text: "学习线系统学讲义，算法试炼按九大算法专题自由闯关，两条线相互独立、随时并行。" },
     { num: "02", title: "写代码，即时判题", text: "在站内 IDE 直接编写、运行与提交代码，也可以使用 VSCode 插件在本地开发。" },
-    { num: "03", title: "沉淀到仓库并交流", text: "全部通过的代码自动写入你的 Forgejo 仓库；遇到不懂的地方，选中讲义文字发起讨论；也可以划线、写想法。" },
+    { num: "03", title: "沉淀到仓库并交流", text: "全部通过的代码自动存进你在平台上的代码仓库；遇到不懂的地方，选中讲义文字发起讨论；也可以划线、写想法。" },
   ] as const;
   return (
     <section className="hm-workflow" aria-label="平台使用流程">
@@ -343,6 +344,7 @@ function MemberHome({ campus }: { campus: boolean }) {
     <div className="page hm-page">
       <HomeHead today={today} week={cal.data?.week} aside={streak !== null ? <StreakPill n={streak} /> : undefined} />
       {attStrip}
+      <StartStrip />
       <section className="hm-tracks" aria-label="学习与算法试炼两条线">
         <LearnTrack items={next.data?.items ?? []} loaded={next.data !== undefined} />
         <OjTrack summary={ojSummary} failed={failed} today={today} />
@@ -369,7 +371,7 @@ function OnboardGrid() {
         <article className="hm-route-card is-primary">
           <span className="hm-route-num">01 · 推荐入门</span>
           <h3 className="hm-route-title">零基础系统学习</h3>
-          <p className="hm-route-desc">适合大一或编程初学者。从新生任务（阅读前言与 CS50x）或 CS61A 起步，按课程顺序系统打牢基础。</p>
+          <p className="hm-route-desc">适合大一或编程初学者。从新生任务起步：先阅读前言，再学 CS50x；之后依次是 Missing Semester、CS61A 和数据结构。</p>
           <div className="hm-route-foot">
             <Link to="/start" className="btn btn-primary">
               开启新生任务
@@ -382,11 +384,11 @@ function OnboardGrid() {
         <article className="hm-route-card">
           <span className="hm-route-num">02 · 算法训练</span>
           <h3 className="hm-route-title">已有 C 基础，开始算法试炼</h3>
-          <p className="hm-route-desc">登上「算法群岛 · 试炼世界」：九大算法专题全部开放、自由选择，建议从「枚举与模拟 · 启航港湾」的教学讲解和例题起步。</p>
+          <p className="hm-route-desc">登上「算法群岛」：九大算法专题全部开放、自由选择，建议从「枚举与模拟 · 启航港湾」的教学讲解和例题起步。</p>
           <div className="hm-route-foot">
             <WorldButton to="/oj/explore" label="登上算法群岛" kind="primary" />
             <Link to="/oj" className="btn btn-soft">
-              真题题库
+              题库
             </Link>
           </div>
         </article>
@@ -570,13 +572,13 @@ function OjTrack({ summary, failed, today }: { summary: ExploreSummary | null; f
             </div>
             <p className="hm-track-desc">
               {allDone
-                ? "九座岛屿已全部加冕，可前往真题题库按标签或难度继续挑战。"
+                ? "九座岛屿已全部加冕，可前往题库按标签或难度继续挑战。"
                 : "先读本岛的知识点法典，再沿闯关路线逐题挑战；通过的代码自动写入你的 oj-practice 仓库。"}
             </p>
           </>
         ) : (
           <>
-            <h2 className="hm-track-title">「算法群岛 · 试炼世界」</h2>
+            <h2 className="hm-track-title">「算法群岛」</h2>
             <p className="hm-track-desc num">群岛共 {summary.totalModules} 座岛屿，加冕进度会显示在这里。</p>
           </>
         )
@@ -595,9 +597,9 @@ function OjTrack({ summary, failed, today }: { summary: ExploreSummary | null; f
         ) : (
           <WorldButton to="/oj/explore" label="查看全部岛屿" kind="primary" big />
         )}
-        <WorldButton to="/oj/explore" label="群岛世界地图" />
+        <WorldButton to="/oj/explore" label="算法群岛地图" />
         <Link to="/oj" className="btn btn-soft btn-lg">
-          真题题库
+          题库
         </Link>
       </div>
       <OjDailyRow today={today} />
@@ -645,7 +647,7 @@ function ActivityRow({ grid, today }: { grid: Grid | null; today?: string }) {
       </article>
       <article className="hm-repo-card">
         <h2 className="h3">代码仓库与主页</h2>
-        <p className="small sub pretty">通过的课程作业与算法试炼代码会自动同步至你的 Forgejo 仓库，并点亮个人贡献图。</p>
+        <p className="small sub pretty">通过的课程作业与算法试炼代码会自动存进你在平台上的代码仓库，并点亮个人贡献图。</p>
         <div className="hm-quick-links">
           <QuickLink to="/repos" icon="code" title="我的代码仓库" sub="浏览提交历史与下载 VSCode 插件" />
           <QuickLink to="/me" icon="user" title="我的个人主页" sub="GitHub 式主页与置顶仓库" />

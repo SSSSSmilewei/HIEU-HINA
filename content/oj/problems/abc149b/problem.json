@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc149b",
-  "title": "Greedy Takahashi",
+  "title": "贪吃的高桥",
+  "titleEn": "Greedy Takahashi",
   "kind": "io",
   "languages": [
     "c",

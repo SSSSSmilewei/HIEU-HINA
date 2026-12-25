@@ -596,6 +596,8 @@ export const MIGRATIONS: string[][] = [
     )`,
     `CREATE INDEX IF NOT EXISTS vocab_by_due ON vocab(user_id, due_at)`,
   ],
+  // v27：公告「需要每个人确认」（2026-12-24）：打开的才在登录后弹窗，以前的公告都不再弹
+  [`ALTER TABLE notices ADD COLUMN must_confirm INTEGER NOT NULL DEFAULT 0`],
 ];
 
 // 每个数据库连接只迁移一次（Worker 里通常只有一个；测试里每个用例一个内存库）

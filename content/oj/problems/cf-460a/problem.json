@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-460a",
-  "title": "Vasya and Socks",
+  "title": "Vasya 与袜子",
+  "titleEn": "Vasya and Socks",
   "kind": "io",
   "languages": [
     "c",

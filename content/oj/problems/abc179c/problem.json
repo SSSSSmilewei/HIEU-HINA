@@ -574,6 +574,6 @@
     "math",
     "number theory"
   ],
-  "statementEn": "Given is a positive integer N. How many $tuples (A$,B,$C) of$ positive integers satisfy $A \\times B + C = N$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n100\n\nOutput:\n473\n```\n\n**Example 3**\n\n```text\nInput:\n1000000\n\nOutput:\n13969985\n```\n\n### Note\n\n* $2 \\leq N \\leq 10^6$\n* All values in input are integers.\n",
+  "statementEn": "Given is a positive integer N. How many tuples $(A,B,C)$ of positive integers satisfy $A \\times B + C = N$?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n100\n\nOutput:\n473\n```\n\n**Example 3**\n\n```text\nInput:\n1000000\n\nOutput:\n13969985\n```\n\n### Note\n\n* $2 \\leq N \\leq 10^6$\n* All values in input are integers.\n",
   "rating": 800
 }

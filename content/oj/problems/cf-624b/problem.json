@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-624b",
-  "title": "Making a String",
+  "title": "构造字符串",
+  "titleEn": "Making a String",
   "kind": "io",
   "languages": [
     "c",

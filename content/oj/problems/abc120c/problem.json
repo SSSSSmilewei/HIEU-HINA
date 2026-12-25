@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc120c",
-  "title": "Unification",
+  "title": "统一",
+  "titleEn": "Unification",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "greedy",
     "strings"
   ],
-  "statementEn": "There are N cubes stacked vertically on a desk.\n\nYou are given a string S of length N. The color of the $i-th$ cube from the bottom is red if the $i-th$ character in S is `0`, and blue if that character is `1`.\n\nYou can perform the following operation any number of times: choose a red cube and a blue cube that are adjacent, and remove them. Here, the cubes that were stacked on the removed cubes will fall down onto the object below them.\n\nAt most how many cubes can be removed?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the maximum number of cubes that can be removed.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0011\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n11011010001011\n\nOutput:\n12\n```\n\n**Example 3**\n\n```text\nInput:\n0\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 10^5$\n* |S| = N\n* Each character in S is `0` or `1`.\n",
+  "statementEn": "There are N cubes stacked vertically on a desk.\n\nYou are given a string S of length N. The color of the i-th cube from the bottom is red if the i-th character in S is `0`, and blue if that character is `1`.\n\nYou can perform the following operation any number of times: choose a red cube and a blue cube that are adjacent, and remove them. Here, the cubes that were stacked on the removed cubes will fall down onto the object below them.\n\nAt most how many cubes can be removed?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the maximum number of cubes that can be removed.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n0011\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n11011010001011\n\nOutput:\n12\n```\n\n**Example 3**\n\n```text\nInput:\n0\n\nOutput:\n0\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq N \\leq 10^5$\n* |S| = N\n* Each character in S is `0` or `1`.\n",
   "rating": 800
 }

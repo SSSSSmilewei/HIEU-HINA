@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc154c",
-  "title": "Distinct or Not",
+  "title": "是否互不相同",
+  "titleEn": "Distinct or Not",
   "kind": "io",
   "languages": [
     "c",

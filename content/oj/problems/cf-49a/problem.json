@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-49a",
-  "title": "Sleuth",
+  "title": "侦探",
+  "titleEn": "Sleuth",
   "kind": "io",
   "languages": [
     "c",

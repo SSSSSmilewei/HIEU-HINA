@@ -32,19 +32,19 @@ The simplest logic gates are **binary** or **unary** operators that take as inpu
 
 >
 
-![Truth table for two-input AND listing all combinations of inputs a and b with output y as reprinted from the combinational logic reference.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-and)
+[See: Truth table for two-input AND listing all combinations of inputs a and b with output y as reprinted from the combinational logic reference.](/courses/cs61c/learn/lec06#bitwise-operations)
 
 *2. Truth Table*
 
 >
 
-![Cartoon AND gate symbol shaped like the letter D in AND, used as a mnemonic linking the gate outline to the word AND.](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate-mnemonic.png)
+![Cartoon AND gate symbol shaped like the letter D in AND, used as a mnemonic linking the gate outline to the word AND.](/learn/cs61c/assets/sds-combinational-logic-and-gate-mnemonic.webp)
 
 *3. Graphical Representation[^mnemonic] [^mnemonic]: Mnemonic: The AND gate is shaped like the "D" in AN**D**.*
 
 >
 
-![CMOS transistor-level schematic of a two-input AND gate showing complementary pull-up and pull-down networks that implement the AND truth function.](https://notes.cs61c.org/content/sds-combinational-logic/images/and-transistor.png)
+![CMOS transistor-level schematic of a two-input AND gate showing complementary pull-up and pull-down networks that implement the AND truth function.](/learn/cs61c/assets/sds-combinational-logic-and-transistor.webp)
 
 *4. Transistor Circuit*
 
@@ -62,37 +62,37 @@ The simplest logic gates are **binary** or **unary** operators that take as inpu
 
 ### Common Logic Gates
 
-Here are some common logic gates, many of which you have already seen as [C bitwise operations](#sec-c-bitwise-ops). For each we define its name, a graphical representation, and a truth table that defines its function.
+Here are some common logic gates, many of which you have already seen as [C bitwise operations](/courses/cs61c/learn/lec06#learning-outcomes). For each we define its name, a graphical representation, and a truth table that defines its function.
 
 <!-- begin grid -->
 
 **[Gate]**
 
-![Two-input AND gate symbol: flat left edge with inputs a and b, rounded right edge with output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate.png)
+![Two-input AND gate symbol: flat left edge with inputs a and b, rounded right edge with output y.](/learn/cs61c/assets/sds-combinational-logic-and-gate.webp)
 
 **[Truth Table]**
 
-![Truth table for two-input AND with rows for each binary pattern of a and b and the resulting output y.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-and)
+[See: Truth table for two-input AND with rows for each binary pattern of a and b and the resulting output y.](/courses/cs61c/learn/lec06#bitwise-operations)
 
 **[Gate]**
 
-![Two-input OR gate symbol: curved input edge with inputs a and b, pointed output edge with output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/or-gate.png)
+![Two-input OR gate symbol: curved input edge with inputs a and b, pointed output edge with output y.](/learn/cs61c/assets/sds-combinational-logic-or-gate.webp)
 
 **[Truth Table]**
 
-![Truth table for two-input OR with rows for each binary pattern of a and b and the resulting output y.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-or)
+[See: Truth table for two-input OR with rows for each binary pattern of a and b and the resulting output y.](/courses/cs61c/learn/lec06#bitwise-operations)
 
 **[Gate]**
 
-![NOT gate symbol: triangle pointing right with inversion bubble on the tip, input a, and output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/not-gate.png)
+![NOT gate symbol: triangle pointing right with inversion bubble on the tip, input a, and output y.](/learn/cs61c/assets/sds-combinational-logic-not-gate.webp)
 
 **[Truth Table]**
 
-![Truth table for unary NOT showing input a and inverted output y for both logic levels.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-not)
+[See: Truth table for unary NOT showing input a and inverted output y for both logic levels.](/courses/cs61c/learn/lec06#bitwise-operations)
 
 **[Gate]**
 
-![Two-input NAND gate symbol: AND shape with inversion bubble on the output side, inputs a and b, and output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/nand-gate.png)
+![Two-input NAND gate symbol: AND shape with inversion bubble on the output side, inputs a and b, and output y.](/learn/cs61c/assets/sds-combinational-logic-nand-gate.webp)
 
 **[Truth Table]**
 
@@ -105,7 +105,7 @@ Here are some common logic gates, many of which you have already seen as [C bitw
 
 **[Gate]**
 
-![Two-input NOR gate symbol: OR shape with inversion bubble on the output side, inputs a and b, and output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/nor-gate.png)
+![Two-input NOR gate symbol: OR shape with inversion bubble on the output side, inputs a and b, and output y.](/learn/cs61c/assets/sds-combinational-logic-nor-gate.webp)
 
 **[Truth Table]**
 
@@ -118,11 +118,11 @@ Here are some common logic gates, many of which you have already seen as [C bitw
 
 **[Gate]**
 
-![Two-input XOR gate symbol: OR outline with extra curved line on the input side, inputs a and b, and output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/xor-gate.png)
+![Two-input XOR gate symbol: OR outline with extra curved line on the input side, inputs a and b, and output y.](/learn/cs61c/assets/sds-combinational-logic-xor-gate.webp)
 
 **[Truth Table]**
 
-![Truth table for two-input XOR with rows for each binary pattern of a and b and the resulting output y.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-xor)
+[See: Truth table for two-input XOR with rows for each binary pattern of a and b and the resulting output y.](/courses/cs61c/learn/lec06#bitwise-operations)
 
 <!-- end grid -->
 
@@ -134,10 +134,10 @@ Here are some common logic gates, many of which you have already seen as [C bitw
 
 Notes:
 
-* [AND](#fig-and-gate), [OR](#fig-or-gate), [NOT](#fig-not-gate) and [XOR](#fig-xor-gate) follow from the C bitwise operations you learned earlier.
+* [AND](#common-logic-gates), [OR](#common-logic-gates), [NOT](#common-logic-gates) and [XOR](#common-logic-gates) follow from the C bitwise operations you learned earlier.
   * The NOT gate is commonly called an **inverter**. Note the "bubble" (circle).
-* [NAND](#fig-nand-gate) is "NOT" AND. Note the bubble on its output.
-* [NOR](#fig-nor-gate) is "NOT" OR. Again, note the bubble.
+* [NAND](#common-logic-gates) is "NOT" AND. Note the bubble on its output.
+* [NOR](#common-logic-gates) is "NOT" OR. Again, note the bubble.
 
 > **Tip:** Compose logic gates to build circuits
 >
@@ -150,28 +150,28 @@ Notes:
 > * Just the set of OR and NOT
 > * NAND gates only (NAND is known as a **universal gate**)
 > * NOR gates only (again, also a universal gate)
-> * **AND, OR, and NOT** are particularly useful; we will see why when we discuss boolean algebra in a [later section](#sec-boolean-algebra).
+> * **AND, OR, and NOT** are particularly useful; we will see why when we discuss boolean algebra in a [later section](#learning-outcomes-1).
 
 ### N-Input Logic Gates
 
 Except for NOT (which is a unary operator), we have shown 2-input versions of these common gates. Versions of these gates with more
 than two inputs also exist. For performance reasons, the number of inputs to logic gates is usually restricted to around a maximum of four.
 
-![Four-input AND gate symbol: stacked inputs a, b, c, and d on the left and single output y on the curved right edge.](https://notes.cs61c.org/content/sds-combinational-logic/images/and-gate-n.png)
+![Four-input AND gate symbol: stacked inputs a, b, c, and d on the left and single output y on the curved right edge.](/learn/cs61c/assets/sds-combinational-logic-and-gate-n.webp)
 
 *4-input AND gate. The output `y` is `1` if and only if `a`, `b`, `c`, and `d` are all `1`.*
 
 The function of these gates with more than two inputs is generally self-evident and can be determined by repeatedly composing the equivalent 2-input gate. For example, `AND(a, b, c, d) = AND(a, AND(b, AND(c, d))) = AND(AND(a, b), AND(c, d))`, etc. There are a few exceptions, such as the exclusive-or gate; let's try your reasoning with some quick checks.
 
-> **Tip:** What is an N-input [NAND](#fig-nand-gate)?
+> **Tip:** What is an N-input [NAND](#common-logic-gates)?
 >
 > An N-input NAND is NOT of an (N-input AND).
 
-> **Tip**: What is an N-input [NOR](#fig-nor-gate)?
+> **Tip**: What is an N-input [NOR](#common-logic-gates)?
 >
 > An N-input NOR is NOT of an (N-input OR).
 
-> **Tip:** [Important] What is an N-input [XOR](#fig-xor-gate)?
+> **Tip:** [Important] What is an N-input [XOR](#common-logic-gates)?
 >
 > An N-input XOR is 1 if the number of 1s on all the inputs is **odd**.
 >
@@ -214,11 +214,11 @@ However, to understand what a circuit actually does, we need more than just its 
 
 >
 
-In the [previous section](#sec-logic-gates) we explained how to generate a truth-table from a given circuit (we simply need to evaluate it for input combinations). The big question is: How do we go _the other way_? How do we derive a circuit of logic gates from a truth-table?
+In the [previous section](#learning-outcomes) we explained how to generate a truth-table from a given circuit (we simply need to evaluate it for input combinations). The big question is: How do we go _the other way_? How do we derive a circuit of logic gates from a truth-table?
 
 > **Tip:** There is a one-to-one correspondence between circuits composed of AND, OR, NOT gates and Boolean Algebra equations.
 >
-> The basic operations (i.e., primitive functions) of **Boolean algebra** are also AND, OR, and NOT–defined with the exact truth tables we saw in the [logic gate section](#sec-common-logic-gates). Boolean algebra is a mathematical system (i.e., algebra) with theorems and equations. Because of Boolean algebra we can apply math to give theory to hardware design, minimization, and more.
+> The basic operations (i.e., primitive functions) of **Boolean algebra** are also AND, OR, and NOT–defined with the exact truth tables we saw in the [logic gate section](#common-logic-gates). Boolean algebra is a mathematical system (i.e., algebra) with theorems and equations. Because of Boolean algebra we can apply math to give theory to hardware design, minimization, and more.
 
 > **Note:** History: George Boole and Claude Shannon
 >
@@ -257,13 +257,13 @@ would be to derive a new Boolean expression based on the circuit. Then through a
 
 #### Example
 
-We can use Boolean algebra to verify the below simplification. The [first circuit](#fig-equivalent-circuit) ($y = ab + a + c$), which uses three gates, is **equivalent** to the [second circuit](#fig-equivalent-circuit-or) ($y = a + c$), which uses just one OR gate. We describe this approach at the [end of this section](#sec-or-simplify-proof).
+We can use Boolean algebra to verify the below simplification. The [first circuit](#example) ($y = ab + a + c$), which uses three gates, is **equivalent** to the [second circuit](#example) ($y = a + c$), which uses just one OR gate. We describe this approach at the [end of this section](#boolean-algebra).
 
-![Cascade of an AND on b and a into an OR with a, and then an OR with c to output y, equivalent to y equals a OR c after simplification.](https://notes.cs61c.org/content/sds-combinational-logic/images/equivalent-circuit.png)
+![Cascade of an AND on b and a into an OR with a, and then an OR with c to output y, equivalent to y equals a OR c after simplification.](/learn/cs61c/assets/sds-combinational-logic-equivalent-circuit.webp)
 
 *First circuit: $y = ab + a + c$.*
 
-![Equivalent single two-input OR gate with inputs a and c and output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/equivalent-circuit-or.png)
+![Equivalent single two-input OR gate with inputs a and c and output y.](/learn/cs61c/assets/sds-combinational-logic-equivalent-circuit-or.webp)
 
 *Second equivalent circuit: $y = a + c$.*
 
@@ -380,7 +380,7 @@ $$
 >
 > ### Example, revisited
 >
-> Let us return to the example described [above](#sec-or-simplify-setup) and prove that the [first circuit](#fig-equivalent-circuit) is equivalent to the [second circuit](#fig-equivalent-circuit-or).
+> Let us return to the example described [above](#example) and prove that the [first circuit](#example) is equivalent to the [second circuit](#example).
 >
 $$
 \begin{aligned}
@@ -408,7 +408,7 @@ $$
 
 Our goal this lecture is to build combinational logic blocks. We can summarize this approach with the following diagram:
 
-![Diagram with three bubbles describing three representations of combinational logic: Truth Table, Boolean Expression, and Gate Diagram. The representations are connected with curved arrows showing conversions between them.](https://notes.cs61c.org/content/sds-combinational-logic/images/cl-block-representation.png)
+![Diagram with three bubbles describing three representations of combinational logic: Truth Table, Boolean Expression, and Gate Diagram. The representations are connected with curved arrows showing conversions between them.](/learn/cs61c/assets/sds-combinational-logic-cl-block-representation.webp)
 
 *The three representations of a combinational logic block: truth table, Boolean expression, and gate diagram. We can translate between different representations.*
 
@@ -448,7 +448,7 @@ Equation eq-majority-circuit has the corresponding truth table
 
 and has the corresponding gate circuit
 
-![Three two-input AND gates pairwise on a, b, and c feed a three-input OR gate to output y, implementing the majority function with a note on wire junctions.](https://notes.cs61c.org/content/sds-combinational-logic/images/majority-circuit.png)
+![Three two-input AND gates pairwise on a, b, and c feed a three-input OR gate to output y, implementing the majority function with a note on wire junctions.](/learn/cs61c/assets/sds-combinational-logic-majority-circuit.webp)
 
 *Circuit corresponding to $y = ab + bc + ac$.*
 
@@ -523,9 +523,9 @@ $$
 
 **3. Draw the gate diagram.** The circuit specified by the canonical form is one of many circuits that implement the original 3-input function.
 
-![Sum-of-products style circuit: NOT gates on a, b, and c; one AND combines NOT a with NOT b, another AND combines a with NOT c; both outputs drive an OR gate to output y.](https://notes.cs61c.org/content/sds-combinational-logic/images/sum-product-example.png)
+![Sum-of-products style circuit: NOT gates on a, b, and c; one AND combines NOT a with NOT b, another AND combines a with NOT c; both outputs drive an OR gate to output y.](/learn/cs61c/assets/sds-combinational-logic-sum-product-example.webp)
 
-*Circuit specified by canonical form in [example](#sec-sum-product-example).*
+*Circuit specified by canonical form in [example](#example-truth-table-boolean-expression-gate-diagram).*
 
 > **Tip**: Follow-up
 > Try designing this circuit with just NOR gates.
@@ -534,14 +534,14 @@ $$
 
 Simplifying circuits involves taking a gate diagram and writing its Boolean expression, simplifying it, then translating back to a gate diagram.
 
-> **Tip:** See the circuit simplification in the [previous section](#sec-boolean-algebra).
+> **Tip:** See the circuit simplification in the [previous section](#learning-outcomes-1).
 >
-> * [Setup](#sec-or-simplify-setup)
-> * [Proof](#sec-or-simplify-proof)
+> * [Setup](#example)
+> * [Proof](#boolean-algebra)
 
 ### Example: Verify Circuit (Majority Circuit, Revisited)
 
-In our [three-input majority circuit](#sec-majority-circuit), we can use the truth table to build the canonical form:
+In our [three-input majority circuit](#example-majority-circuit), we can use the truth table to build the canonical form:
 
 $$y = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc$$
 
@@ -560,7 +560,7 @@ $$y = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc$$
 > | 1 | 1 | 1 | 1 | $a \cdot b \cdot c$ |
 >
 
-We can then use Boolean algebra to verify that the canonical form is equivalent to the intuitive [majority circuit equation](#eq-majority-circuit):
+We can then use Boolean algebra to verify that the canonical form is equivalent to the intuitive [majority circuit equation](#example-majority-circuit):
 
 $$
 \begin{aligned}
@@ -582,7 +582,7 @@ To generate a truth table from a given circuit, we just need to evaluate the out
 
 > **Tip**: What is the truth table of the below circuit?
 
-![One-bit equality circuit: an AND of a and b in parallel with an AND of NOT a and NOT b, both outputs feed an OR gate to output y, representing logic where y is high when both bits match.](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-2-circuit.png)
+![One-bit equality circuit: an AND of a and b in parallel with an AND of NOT a and NOT b, both outputs feed an OR gate to output y, representing logic where y is high when both bits match.](/learn/cs61c/assets/sds-combinational-logic-compare-2-circuit.webp)
 
 *Circuit for 2-bit compare block.*
 
@@ -607,7 +607,7 @@ Truth Table:
 
 #### 2-Bit Compare
 
-After some thought, you may have realized that this combinational logic circuit can be described as a **compare**: Take two inputs and returns `1` if the two inputs are equal and `0` otherwise. We use this functionality in a [later example](#sec-compose-circuits).[^compare-xor]
+After some thought, you may have realized that this combinational logic circuit can be described as a **compare**: Take two inputs and returns `1` if the two inputs are equal and `0` otherwise. We use this functionality in a [later example](#composing-circuits-32-bit-comparator).[^compare-xor]
 
 [^compare-xor]: We note that the outputs of the two AND gates will never _both_ be `1`, so we could have replaced the OR gate with an XOR gate.
 
@@ -615,7 +615,7 @@ After some thought, you may have realized that this combinational logic circuit 
 
 We would like to a circuit that **compares two 32-bit values**; this 32-bit compare circuit can be used in our processor to implement the equality comparison for the RV32I instruction `beq rs1 rs2 Label`.
 
-![Block symbol with 32-bit slash buses for A and B entering the top of the block. A single output Z results from the block; the block interior shows equals with subscript 32 and a question mark, representing that the combinational logic checks for equality.](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-32-block.png)
+![Block symbol with 32-bit slash buses for A and B entering the top of the block. A single output Z results from the block; the block interior shows equals with subscript 32 and a question mark, representing that the combinational logic checks for equality.](/learn/cs61c/assets/sds-combinational-logic-compare-32-block.webp)
 
 *32-bit compare circuit.*
 
@@ -625,9 +625,9 @@ We would like to a circuit that **compares two 32-bit values**; this 32-bit comp
 >
 > If truth tables are too big to construct, decompose by defining smaller circuits first, then compose the larger circuit with these smaller circuit blocks. This is the power of **modular design**.
 
-We'd therefore like to use the 2-bit compare circuit we built in [a previous example](#sec-compare-2). We represent the circuit as a **combinational logic block**, as below. This block helps abstraction; any time you see the block in fig-compare-2-block, know it is implemented as the circuit in fig-compare-2-circuit.
+We'd therefore like to use the 2-bit compare circuit we built in [a previous example](#2-bit-compare). We represent the circuit as a **combinational logic block**, as below. This block helps abstraction; any time you see the block in fig-compare-2-block, know it is implemented as the circuit in fig-compare-2-circuit.
 
-![Rectangular block with single-bit inputs a and b on top and output y below. An equals subscript of one with a question mark inside the block denotes a one-bit compare that checks for equality.](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-2-block.png)
+![Rectangular block with single-bit inputs a and b on top and output y below. An equals subscript of one with a question mark inside the block denotes a one-bit compare that checks for equality.](/learn/cs61c/assets/sds-combinational-logic-compare-2-block.webp)
 
 *Bitwise compare circuit; a block representation of the mystery circuit in fig-compare-2-circuit.*
 
@@ -638,7 +638,7 @@ By way of comparison, for the 32-bit compare circuit(fig-compare-32-block):
 
 Functionally, `z` is `1` only if all of `A`'s bits are equal to all of `B`'s bits. In other words, we can perform 32 bitwise comparisons, then AND them together. The underlying circuit for our compare block is therefore as follows:
 
-![Thirty-two parallel one-bit equality blocks on paired inputs a31 b31 through a0 b0, all feeding a single 32-input AND gate whose output is z. The output z is high when every bit pair matches.](https://notes.cs61c.org/content/sds-combinational-logic/images/compare-32-circuit.png)
+![Thirty-two parallel one-bit equality blocks on paired inputs a31 b31 through a0 b0, all feeding a single 32-input AND gate whose output is z. The output z is high when every bit pair matches.](/learn/cs61c/assets/sds-combinational-logic-compare-32-circuit.webp)
 
 *32-bit compare circuit diagram, assuming we have implemented the bitwise compare circuit. The 32-input AND gate can be implemented recursively with 2- or 4-input AND gates.*
 
@@ -648,9 +648,9 @@ Functionally, `z` is `1` only if all of `A`'s bits are equal to all of `B`'s bit
 
 Our goal this lecture was to build combinational logic blocks. We can summarize this approach with the following diagram:
 
-![Diagram with three bubbles describing three representations of combinational logic: Truth Table, Boolean Expression, and Gate Diagram. The representations are connected with curved arrows showing conversions between them.](https://notes.cs61c.org/content/sds-combinational-logic/#fig-cl-block-representation)
+![Diagram with three bubbles describing three representations of combinational logic: Truth Table, Boolean Expression, and Gate Diagram. The representations are connected with curved arrows showing conversions between them.](/learn/cs61c/assets/sds-combinational-logic-cl-block-representation.webp)
 
-*fig-cl-block-representation in [previous section](#sec-cl-practice).*
+*fig-cl-block-representation in [previous section](#learning-outcomes-2).*
 
 We discussed how to convert among these three representations, as represented by the arcs in the diagram. Here is a summary:
 
@@ -665,17 +665,17 @@ In digital electronics, it is often important to get certain outputs based on yo
 
 We can simplify expressions using the nine key laws of Boolean algebra:
 
-![Reprint of the nine fundamental Boolean algebra laws table with expressions for identity, null, idempotent, inverse, commutative, associative, distributive, absorption, and De Morgan properties.](https://notes.cs61c.org/content/sds-combinational-logic/#tab-boolean-laws)
+[See: Reprint of the nine fundamental Boolean algebra laws table with expressions for identity, null, idempotent, inverse, commutative, associative, distributive, absorption, and De Morgan properties.](#laws-of-boolean-algebra)
 
-*Laws of Boolean Algebra (reprint of tab-boolean-laws from [this section](#sec-boolean-algebra)).*
+*Laws of Boolean Algebra (reprint of tab-boolean-laws from [this section](#learning-outcomes-1)).*
 
-Additionally, we have many boolean functions which take boolean signals (0 or 1) as input and output a boolean result (0 or 1). When designing digital systems, boolean functions are represented as logic gates. Common logic gates can be found in [this section](#sec-common-logic-gates)
+Additionally, we have many boolean functions which take boolean signals (0 or 1) as input and output a boolean result (0 or 1). When designing digital systems, boolean functions are represented as logic gates. Common logic gates can be found in [this section](#common-logic-gates)
 
 There are two basic types of circuits: **combinational logic** circuits and state elements.
 Combinational logic circuits simply change based on their inputs after whatever propagation
 delay is associated with them. For example, if an AND gate (pictured below) has an associated propagation delay of 2ps, its output will change based on its input as follows:
 
-![The left diagram depicts a two-input AND gate with inputs INPUT_A and INPUT_B and low output; the right diagram shows the associated timing waveforms for a, b, and output showing AND behavior with visible propagation delay after input edges.](https://notes.cs61c.org/content/sds-combinational-logic/images/SDS_Precheck_Disc8.png)
+![The left diagram depicts a two-input AND gate with inputs INPUT_A and INPUT_B and low output; the right diagram shows the associated timing waveforms for a, b, and output showing AND behavior with visible propagation delay after input edges.](/learn/cs61c/assets/sds-combinational-logic-SDS_Precheck_Disc8.webp)
 
 You should notice that the output of this AND gate always changes 2ps after its inputs change.
 **State elements**, on the other hand, can remember their inputs even after the inputs change. State elements change value based on a clock signal. A rising edge-triggered register, for example, samples its input at the rising edge of the clock (when the clock signal goes from 0 to 1).
@@ -688,7 +688,7 @@ P&H A.3-A.6
 
 These notes would not be possible without Professor John Wawrzynek's CS 61C handouts:
 
-* [Boolean Handout](../resources/boolean.pdf)
+* [Boolean Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/boolean.pdf)
 
 ### Exercises
 
@@ -757,7 +757,7 @@ Check your knowledge!
 
 1. Label each of the following logic gates with their respective boolean function, and draw a truth table representing their outputs:
 
-![Row of seven standard gate symbols: NOT, AND, OR, XOR, NAND, NOR, and XNOR.](https://notes.cs61c.org/content/sds-combinational-logic/images/exercises-1-gates.png)
+![Row of seven standard gate symbols: NOT, AND, OR, XOR, NAND, NOR, and XNOR.](/learn/cs61c/assets/sds-combinational-logic-exercises-1-gates.webp)
 
 <details>
 <summary>Official Solution</summary>

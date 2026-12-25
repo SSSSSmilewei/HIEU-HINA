@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-288a",
-  "title": "Polo the Penguin and Strings",
+  "title": "企鹅 Polo 与字符串",
+  "titleEn": "Polo the Penguin and Strings",
   "kind": "io",
   "languages": [
     "c",

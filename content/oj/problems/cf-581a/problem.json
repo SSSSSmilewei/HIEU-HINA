@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-581a",
-  "title": "Vasya the Hipster",
+  "title": "时髦的 Vasya",
+  "titleEn": "Vasya the Hipster",
   "kind": "io",
   "languages": [
     "c",

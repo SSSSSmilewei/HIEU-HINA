@@ -161,6 +161,7 @@ export function buildOj(root, out) {
     problems: problems.map((p) => ({
       id: p.id,
       title: p.title,
+      ...(p.titleEn ? { titleEn: p.titleEn } : {}),
       difficulty: p.difficulty,
       ...(p.rating !== undefined ? { rating: p.rating } : {}),
       tags: p.tags,

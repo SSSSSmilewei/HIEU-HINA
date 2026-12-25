@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc152c",
-  "title": "Low Elements",
+  "title": "低位元素",
+  "titleEn": "Low Elements",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-760a",
-  "title": "Petr and a calendar",
+  "title": "Petr 与日历",
+  "titleEn": "Petr and a calendar",
   "kind": "io",
   "languages": [
     "c",

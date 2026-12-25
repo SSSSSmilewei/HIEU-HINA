@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-592b",
-  "title": "The Monster and the Squirrel",
+  "title": "怪物与松鼠",
+  "titleEn": "The Monster and the Squirrel",
   "kind": "io",
   "languages": [
     "c",

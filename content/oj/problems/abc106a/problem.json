@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc106a",
-  "title": "Garden",
+  "title": "花园",
+  "titleEn": "Garden",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "There is a farm whose length and width are A yard and B yard, respectively. A farmer, John, made a vertical road and a horizontal road inside the farm from one border to another, as shown below: (The gray part represents the roads.)\n\nWhat is the area of this yard excluding the roads? Find it.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the area of this yard excluding the $roads (in$ square $yards)$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n5 7\n\nOutput:\n24\n```\n\n### Note\n\n### Constraints\n\n* A is an integer between 2 and $100 (inclusive)$.\n* B is an integer between 2 and $100 (inclusive)$.\n",
+  "statementEn": "There is a farm whose length and width are A yard and B yard, respectively. A farmer, John, made a vertical road and a horizontal road inside the farm from one border to another, as shown below: (The gray part represents the roads.)\n\nWhat is the area of this yard excluding the roads? Find it.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the area of this yard excluding the roads (in square yards).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2\n\nOutput:\n1\n```\n\n**Example 2**\n\n```text\nInput:\n5 7\n\nOutput:\n24\n```\n\n### Note\n\n### Constraints\n\n* A is an integer between 2 and 100 (inclusive).\n* B is an integer between 2 and 100 (inclusive).\n",
   "rating": 500
 }

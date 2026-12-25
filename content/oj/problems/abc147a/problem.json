@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc147a",
-  "title": "Blackjack",
+  "title": "二十一点",
+  "titleEn": "Blackjack",
   "kind": "io",
   "languages": [
     "c",
@@ -568,6 +569,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "Given are three integers A_1, A_2, and A_3.\n\nIf $A_1+A_2+A_3$ is greater than or equal to 22, print `bust`; otherwise, print `win`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA_1 A_2 A_3\n\n### Output\n\nIf $A_1+A_2+A_3$ is greater than or equal to 22, print `bust`; otherwise, print `win`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 7 9\n\nOutput:\nwin\n```\n\n**Example 2**\n\n```text\nInput:\n13 7 2\n\nOutput:\nbust\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq A_i \\leq 13$ \\ \\ ($i=1$,2,$3)$\n* All values in input are integers.\n",
+  "statementEn": "Given are three integers A_1, A_2, and A_3.\n\nIf $A_1+A_2+A_3$ is greater than or equal to 22, print `bust`; otherwise, print `win`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA_1 A_2 A_3\n\n### Output\n\nIf $A_1+A_2+A_3$ is greater than or equal to 22, print `bust`; otherwise, print `win`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 7 9\n\nOutput:\nwin\n```\n\n**Example 2**\n\n```text\nInput:\n13 7 2\n\nOutput:\nbust\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq A_i \\leq 13 \\ \\ (i=1,2,3)$\n* All values in input are integers.\n",
   "rating": 500
 }

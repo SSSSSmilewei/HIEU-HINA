@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-41a",
-  "title": "Translation",
+  "title": "翻译",
+  "titleEn": "Translation",
   "kind": "io",
   "languages": [
     "c",

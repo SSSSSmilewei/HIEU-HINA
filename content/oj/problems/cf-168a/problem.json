@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-168a",
-  "title": "Wizards and Demonstration",
+  "title": "巫师与示威",
+  "titleEn": "Wizards and Demonstration",
   "kind": "io",
   "languages": [
     "c",

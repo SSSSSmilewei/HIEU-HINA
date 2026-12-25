@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-460b",
-  "title": "Little Dima and Equation",
+  "title": "小 Dima 与方程",
+  "titleEn": "Little Dima and Equation",
   "kind": "io",
   "languages": [
     "c",

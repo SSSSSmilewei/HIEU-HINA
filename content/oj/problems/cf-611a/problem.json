@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-611a",
-  "title": "New Year and Days",
+  "title": "新年与日子",
+  "titleEn": "New Year and Days",
   "kind": "io",
   "languages": [
     "c",

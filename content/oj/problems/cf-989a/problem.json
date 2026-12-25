@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-989a",
-  "title": "A Blend of Springtime",
+  "title": "春日的调和",
+  "titleEn": "A Blend of Springtime",
   "kind": "io",
   "languages": [
     "c",

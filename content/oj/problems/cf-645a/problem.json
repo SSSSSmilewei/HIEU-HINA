@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-645a",
-  "title": "Amity Assessment",
+  "title": "友谊评估",
+  "titleEn": "Amity Assessment",
   "kind": "io",
   "languages": [
     "c",

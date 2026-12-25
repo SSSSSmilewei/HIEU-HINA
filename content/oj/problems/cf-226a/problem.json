@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-226a",
-  "title": "Flying Saucer Segments",
+  "title": "飞碟舱段",
+  "titleEn": "Flying Saucer Segments",
   "kind": "io",
   "languages": [
     "c",

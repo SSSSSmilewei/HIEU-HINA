@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-731a",
-  "title": "Night at the Museum",
+  "title": "博物馆之夜",
+  "titleEn": "Night at the Museum",
   "kind": "io",
   "languages": [
     "c",

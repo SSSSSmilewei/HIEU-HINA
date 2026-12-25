@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-271a",
-  "title": "Beautiful Year",
+  "title": "美丽年份",
+  "titleEn": "Beautiful Year",
   "kind": "io",
   "languages": [
     "c",

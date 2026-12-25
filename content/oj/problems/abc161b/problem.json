@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc161b",
-  "title": "Popular Vote",
+  "title": "人气投票",
+  "titleEn": "Popular Vote",
   "kind": "io",
   "languages": [
     "c",

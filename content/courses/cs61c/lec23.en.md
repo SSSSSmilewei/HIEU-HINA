@@ -15,10 +15,10 @@
 
 > **Note:** Review pipelined circuits
 >
-> We briefly mention throughput and latency when we discuss registers in pipelined circuits, covered in [this section](#sec-pipelining-circuits) of the Synchronous Digital Systems unit. We recommend reviewing that section before continuing.
+> We briefly mention throughput and latency when we discuss registers in pipelined circuits, covered in [this section](/courses/cs61c/learn/lec18#learning-outcomes-4) of the Synchronous Digital Systems unit. We recommend reviewing that section before continuing.
 >
 
-In our discussion of [instruction timing](#sec-instruction-timing), we computed the fastest clock frequency possible for our single-cycle datapath. With [some assumptions](#tab-timing-steps), we determined that the shortest clock period 800 ps was determined by the critical path of load instructions. This resulted in a maximum clock frequency of 1.25 GHz, meaning the CPU could finish 1.25 billion instructions per second.
+In our discussion of [instruction timing](/courses/cs61c/learn/lec22#learning-outcomes-1), we computed the fastest clock frequency possible for our single-cycle datapath. With [some assumptions](/courses/cs61c/learn/lec22#the-single-cycle-datapath-clock-is-slow), we determined that the shortest clock period 800 ps was determined by the critical path of load instructions. This resulted in a maximum clock frequency of 1.25 GHz, meaning the CPU could finish 1.25 billion instructions per second.
 
 Consider one of the great ideas of this course: **Performance measurement and improvement**. Can we improve our processor's performance? It's not obvious what we mean by this question. There are many **performance measures** possible:
 
@@ -76,7 +76,7 @@ Let us translate this analogy back to the computer world in tab-performance-comp
 
 ### In This Course
 
-In this unit, we use this discussion of latency and throughput to motivate our RISC-V five-stage pipeline, which increases instruction throughput from the single-cycle case. After describing the details of this architecture, we consider how to fix [pipeline hazards](#sec-pipeline-hazards)—when instructions cannot execute properly.
+In this unit, we use this discussion of latency and throughput to motivate our RISC-V five-stage pipeline, which increases instruction throughput from the single-cycle case. After describing the details of this architecture, we consider how to fix [pipeline hazards](/courses/cs61c/learn/lec24#learning-outcomes)—when instructions cannot execute properly.
 
 We then discuss latency with the "iron law of processor performance," which identifies the high-level components that impact program execution time on a given processor, regardless of implementation.
 
@@ -98,7 +98,7 @@ While not the focus of our class, we must also mention real industry metrics lik
 
 The concept of **pipelining** will increase our compute throughput. Before we jump into our RISC-V pipeline, let's first start with a real-life example of laundry. Anyone who has done a lot of laundry has intuitively used pipelining. The four steps of laundry are shown in fig-laundry-setup:
 
-![Laundry-room setup diagram mapping washer, dryer, and folding tasks to pipeline-style stages where each stage takes a sequential 30 minutes.](https://notes.cs61c.org/content/pipeline/images/laundry-setup.png)
+![Laundry-room setup diagram mapping washer, dryer, and folding tasks to pipeline-style stages where each stage takes a sequential 30 minutes.](/learn/cs61c/assets/pipeline-laundry-setup.webp)
 
 *Laundry analogy.*
 
@@ -118,7 +118,7 @@ Person 1 starts at 6pm and finishes all four steps at 8pm; then, Person 2 starts
 
 [^sequential-assumptions]: Imagine there is a single key for the shared laundry room. At the beginning of the washing stage, you instantaneously obtain the key, unlock the room and enter, and relock the room so no one else can enter. Then right at the end of the folding stage, you instantaneously unlock the room, exit and relock, and put back the key.
 
-![Sequential laundry schedule where one person's load fully completes all stages (washer, dryer, folder, and stasher) before the next person starts.](https://notes.cs61c.org/content/pipeline/images/sequential-laundry.png)
+![Sequential laundry schedule where one person's load fully completes all stages (washer, dryer, folder, and stasher) before the next person starts.](/learn/cs61c/assets/pipeline-sequential-laundry.webp)
 
 *Timeline for sequential laundry.*
 
@@ -132,13 +132,13 @@ Now consider a **pipelined** approach to using laundry,[^pipelined-assumptions] 
 
 [^pipelined-assumptions]: Assume the door is unlocked now. The laundromat owner figured it out.
 
-![Pipelined laundry schedule with overlapping washer, dryer, and folding work across different customers to optimize time. The next person can start the washer stage (stage 1) once the person ahead of them moves onto the dryer stage (stage 2).](https://notes.cs61c.org/content/pipeline/images/parallel-laundry.png)
+![Pipelined laundry schedule with overlapping washer, dryer, and folding work across different customers to optimize time. The next person can start the washer stage (stage 1) once the person ahead of them moves onto the dryer stage (stage 2).](/learn/cs61c/assets/pipeline-parallel-laundry.webp)
 
 *Timeline for pipelined laundry.*
 
 This implementation takes just **3.5 hours** for the same **4 loads** of laundry. At different 30-minute intervals, customers share the four resources because they are completing different steps of their laundry routine (fig-different-phases). At 7:30-8pm, all four resources are occupied by customers.
 
-![Two synchronized views of pipelined laundry: on the left, a timeline showing the four customers each starting their washer stage as soon as the person ahead of them starts the dryer stage, and on the right, a focused progression of the laundry stages in order for a given 30 minute increment, showing how each stage in that 30 minutes is used by a different customer.](https://notes.cs61c.org/content/pipeline/images/customers-different-phases.png)
+![Two synchronized views of pipelined laundry: on the left, a timeline showing the four customers each starting their washer stage as soon as the person ahead of them starts the dryer stage, and on the right, a focused progression of the laundry stages in order for a given 30 minute increment, showing how each stage in that 30 minutes is used by a different customer.](/learn/cs61c/assets/pipeline-customers-different-phases.webp)
 
 *Two views of pipelined laundry: Over time (left) versus the snapshot of the laundry room during a given time interval (e.g., 7-7:30pm).*
 
@@ -172,13 +172,13 @@ IPC Timeline diagram showing one customer per "cycle" in laundry analogy.
 
 Let us translate this laundry analogy back our RISC-V processor.
 
-Consider how an instruction like `add t0 t1 t2` accesses the hardware in the **single-cycle processor**. Like when we computed [instruction timing](#sec-instruction-timing), fig-single-cycle-processor-hl represents the five phases[^pedantic] with its [major hardware unit](#tab-timing-steps).
+Consider how an instruction like `add t0 t1 t2` accesses the hardware in the **single-cycle processor**. Like when we computed [instruction timing](/courses/cs61c/learn/lec22#learning-outcomes-1), fig-single-cycle-processor-hl represents the five phases[^pedantic] with its [major hardware unit](/courses/cs61c/learn/lec22#the-single-cycle-datapath-clock-is-slow).
 
-[^pedantic]: Steps? Phases? Stages? See this [note](#sec-phases-stages) from when we discussed the five steps to a RISC-V instruction.
+[^pedantic]: Steps? Phases? Stages? See this [note](/courses/cs61c/learn/lec03#introduction) from when we discussed the five steps to a RISC-V instruction.
 
-![Single-cycle processor phase icons for one add instruction with read and write shading by hardware resource. The phases include IF with IMEM block, ID with Reg block, EX with ALU, MEM with DMEM block, and WB with Reg block.](https://notes.cs61c.org/content/pipeline/images/single-cycle-processor-hl.png)
+![Single-cycle processor phase icons for one add instruction with read and write shading by hardware resource. The phases include IF with IMEM block, ID with Reg block, EX with ALU, MEM with DMEM block, and WB with Reg block.](/learn/cs61c/assets/pipeline-single-cycle-processor-hl.webp)
 
-*High-level diagram of single-cycle processor executing the instruction `add t0 t1 t2`. We adopt a graphic representation of each of the [five phases](#sec-five-steps), where each symbol represents the major hardware resource accessed in that phase. The shading illustrates if the unit is read (i.e., the right half is shaded for IMEM in `IF` and RegFile in `ID`) or the unit is written (i.e., the left half is shaded for RegFile in `WB`). For R-Type instructions, MEM is transparent because `add` does not access the data memory.*
+*High-level diagram of single-cycle processor executing the instruction `add t0 t1 t2`. We adopt a graphic representation of each of the [five phases](/courses/cs61c/learn/lec03#introduction), where each symbol represents the major hardware resource accessed in that phase. The shading illustrates if the unit is read (i.e., the right half is shaded for IMEM in `IF` and RegFile in `ID`) or the unit is written (i.e., the left half is shaded for RegFile in `WB`). For R-Type instructions, MEM is transparent because `add` does not access the data memory.*
 
 Suppose we use the single-cycle processor to execute three instructions, in sequence.
 
@@ -190,25 +190,25 @@ lw  t6 8(t7)
 
 In our **single-cycle CPU**, _only one instruction can access any resources in one clock cycle, in sequence_. As in fig-sequential-processor, executing these three instructions will take $3 \cdot t_{cycle}$ time, where $t_{instruction} = t_{cycle}$.
 
-![Single-cycle processor timeline for three instructions, each instruction occupying an entire cycle and waiting to begin until the previous instruction has completed all stages.](https://notes.cs61c.org/content/pipeline/images/sequential-processor.png)
+![Single-cycle processor timeline for three instructions, each instruction occupying an entire cycle and waiting to begin until the previous instruction has completed all stages.](/learn/cs61c/assets/pipeline-sequential-processor.webp)
 
 *Single-cycle processor usage for three instructions. The instruction time $t_{instruction}$ is equal to the length of one clock cycle, $t_{cycle}$.*
 
 In a **pipelined** processor, on the other hand, multiple instructions access different resources in a single cycle. Following our laundry analogy, we would like to design a pipelined processor that can produce the following timeline in fig-pipelined-processor.
 
-![Five-stage pipelined processor timeline for three instructions overlapped across IF through WB stages.](https://notes.cs61c.org/content/pipeline/images/pipelined-processor.png)
+![Five-stage pipelined processor timeline for three instructions overlapped across IF through WB stages.](/learn/cs61c/assets/pipeline-pipelined-processor.webp)
 
 *Pipelined RISC-V processor usage for three instructions. In the first cycle, `add` is in the `IF` stage. In the second cycle, `or` is in the `IF` stage, while `add` has moved onto the `ID` stage. In the third cycle, `lw` is in the `IF` stage, while `or` and `add` have moved onto the `ID` and `EX` stages, respectively. Each instruction now takes **five cycles** to execute, but the clock cycle can be timed to the duration of the longest stage.*
 
 If we examine our `add t0 t1 t2` instruction and how it accesses the _pipelined_ processor, we observe something like fig-pipelined-processor-hl.
 
-![High-level pipelined processor resource-use diagram for add showing stage-by-stage hardware activity.](https://notes.cs61c.org/content/pipeline/images/pipelined-processor-hl.png)
+![High-level pipelined processor resource-use diagram for add showing stage-by-stage hardware activity.](/learn/cs61c/assets/pipeline-pipelined-processor-hl.webp)
 
 *High-level diagram of pipelined processor executing the instruction `add t0 t1 t2`. Shading is described in the caption of fig-single-cycle-processor-hl.*
 
 Notes:
 
-* We have [pipeline registers](#sec-pipelining-circuits) separating each stage, meaning that **each pipeline stage takes one clock cycle**. We discuss this design in more detail in the [next section](#sec-five-stage-pipeline).
+* We have [pipeline registers](/courses/cs61c/learn/lec18#learning-outcomes-4) separating each stage, meaning that **each pipeline stage takes one clock cycle**. We discuss this design in more detail in the [next section](#learning-outcomes-2).
 * The `add` instruction now takes **five cycles** to execute, so $t_{instruction} = 5 \cdot t_{cycle}$.
 * The three instructions together now take $7 \cdot t_{cycle}$ time to execute.
 * Each cycle is _much_ shorter, so the overall program execution time is shorter than the single-cycle processor.
@@ -217,7 +217,7 @@ Notes:
 >
 > In the pipelined processor, there **is still one clock**, which is used for all stages. The clock period is limited by the duration of the _slowest_ stage.
 
-All stages in the pipelined processor take the _same_ length. Let us assume the same phase durations from the single-cycle processor as tab-timing-steps from our [instruction timing](#sec-instruction-timing). In the pipeline, even though the hardware in the `ID` and `WB` stages may compute values faster, a singular clock means they will take as long as the other stages.
+All stages in the pipelined processor take the _same_ length. Let us assume the same phase durations from the single-cycle processor as tab-timing-steps from our [instruction timing](/courses/cs61c/learn/lec22#learning-outcomes-1). In the pipeline, even though the hardware in the `ID` and `WB` stages may compute values faster, a singular clock means they will take as long as the other stages.
 
 | Step | Operation time | Single-cycle phase duration | Pipelined stage duration |
 | :-- | :-- | :-- | :-- |
@@ -241,7 +241,7 @@ Let's compare this performance in tab-processor-compare.
 
 Based on tab-processor-compare, our **throughput gain**, or pipelining speedup, is close to the ratio of times between instructions. One approach is to time the single-cycle and pipelined processors against a benchmark program like 1 million `lw` instructions[^no-hazards]:
 
-[^no-hazards]: We assume no [load data hazards](#sec-data-hazards-load) in this program.
+[^no-hazards]: We assume no [load data hazards](/courses/cs61c/learn/lec24#load-data-hazards) in this program.
 
 * The single-cycle processor takes $10^{6} \cdot t_{cycle}$ = 800,000,000 ps.
 * The pipelined processor takes $10^{6} \cdot t_{cycle} + 4 \cdot t_{cycle}$ = 200,000,800 ps, where there are four cycles to accommodate the "startup" time of the pipeline (where not all stages of pipeline are used).
@@ -252,7 +252,7 @@ $$ \dfrac{800,000,000 \text{ps}}{200,000,800 \text{ps}} \approx \dfrac{800 \text
 
 > **Note:** Why not a 5x speedup?
 >
-> Stages are imperfectly balanced, and there is some additional overhead to pipelining, which we will see in the [next chapter](#sec-pipeline-hazards)).
+> Stages are imperfectly balanced, and there is some additional overhead to pipelining, which we will see in the [next chapter](/courses/cs61c/learn/lec24#learning-outcomes)).
 >
 
 > **Tip:** Instruction-level parallelism
@@ -283,27 +283,27 @@ Instead of repeatedly drawing the same tiny diagram as in fig-pipelined-processo
 
 > **Note:** Review pipelined circuits
 >
-> We strongly recommend first reading about **registers in pipelined circuits**, covered in [this section](#sec-pipelining-circuits) of the Synchronous Digital Systems unit.
+> We strongly recommend first reading about **registers in pipelined circuits**, covered in [this section](/courses/cs61c/learn/lec18#learning-outcomes-4) of the Synchronous Digital Systems unit.
 >
 
 In this section, we transform the single-cycle processor into our RISC-V **five-stage pipelined processor**. 
-A pipelined processor "separates" the [five steps to a RISC-V instruction](#sec-five-steps) into **stages**, where instructions execute in stages, and stages of different instructions execute in **parallel** during the same clock cycle.
+A pipelined processor "separates" the [five steps to a RISC-V instruction](/courses/cs61c/learn/lec03#introduction) into **stages**, where instructions execute in stages, and stages of different instructions execute in **parallel** during the same clock cycle.
 
 ### Pipelined Datapath
 
-Toggle between the visualizations below to visualize the five-stage pipelined datapath. At each rising clock edge, **pipeline registers** carry data and control signals to the next stage. We discuss control [below](#sec-pipeline-control).
+Toggle between the visualizations below to visualize the five-stage pipelined datapath. At each rising clock edge, **pipeline registers** carry data and control signals to the next stage. We discuss control [below](#pipelined-control).
 
 **[5-Stage Pipelined Datapath]**
 
-![Five-stage pipeline datapath with IF, ID, EX, MEM, and WB separated by pipeline registers.](https://notes.cs61c.org/content/pipeline/images/five-stage-pipeline.png)
+![Five-stage pipeline datapath with IF, ID, EX, MEM, and WB separated by pipeline registers.](/learn/cs61c/assets/pipeline-five-stage-pipeline.webp)
 
 *Five-stage RISC-V datapath diagram. Pipeline registers are inserted between stages to hold signals until the next clock cycle.*
 
 **[Single-Cycle Datapath]**
 
-![Single-cycle datapath partitioned into the five logical instruction-execution steps for comparison.](https://notes.cs61c.org/content/pipeline/images/five-stage-single-cycle.png)
+![Single-cycle datapath partitioned into the five logical instruction-execution steps for comparison.](/learn/cs61c/assets/pipeline-five-stage-single-cycle.webp)
 
-*Single-cycle RISC-V datapath, separated into the [five steps](#sec-five-steps).*
+*Single-cycle RISC-V datapath, separated into the [five steps](/courses/cs61c/learn/lec03#introduction).*
 
 > **Note:** Pipeline registers
 >
@@ -312,7 +312,7 @@ Toggle between the visualizations below to visualize the five-stage pipelined da
 > **Pipeline registers** are registers inserted between stages that retain the results of individual instructions computed in one stage to be used in the next stage. These registers allow for portions of a single processor to be shared by multiple instructions.
 >
 
-Just like [the single-cycle datapath](#sec-single-cycle), in the five-stage pipeline, data and control signals still generally move left to right. There are also still two loops. We extend our original quote from P&H 4.7:
+Just like [the single-cycle datapath](/courses/cs61c/learn/lec03#learning-outcomes), in the five-stage pipeline, data and control signals still generally move left to right. There are also still two loops. We extend our original quote from P&H 4.7:
 
 > Instructions and data move generally from left to right through the five stages as they complete execution. Returning to our laundry analogy, clothes get cleaner, drier, and more organized as they move through the line, and they never move backward.
 >
@@ -323,7 +323,7 @@ Just like [the single-cycle datapath](#sec-single-cycle), in the five-stage pipe
 >
 > Data flowing from right to left do not affect the current instruction; these reverse data movements influence only later instructions in the pipeline. Note that the first right-to-left flow of data can lead to data hazards and the second leads to control hazards.[^hazards]
 
-[^hazards]: We discuss [hazards](#sec-pipeline-hazards) in a later section of this chapter.
+[^hazards]: We discuss [hazards](/courses/cs61c/learn/lec24#learning-outcomes) in a later section of this chapter.
 
 We define pipeline registers by the two stages they are inserted between, e.g., `IF/ID` pipeline registers refer to the registers between the `IF` and `ID` stages. From P&H 4.7:
 
@@ -331,7 +331,7 @@ We define pipeline registers by the two stages they are inserted between, e.g., 
 
 ### Five Stages of the RISC-V Pipelined Processor
 
-We now revisit the [five steps to a RISC-V instruction](#sec-five-steps) in the context of our new five-stage pipelined datapath in fig-five-stage-pipeline. Here are the five steps.
+We now revisit the [five steps to a RISC-V instruction](/courses/cs61c/learn/lec03#introduction) in the context of our new five-stage pipelined datapath in fig-five-stage-pipeline. Here are the five steps.
 
 > The official notes here embed content from another section (#sec-five-steps); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/pipeline/>
 
@@ -354,12 +354,12 @@ And here are the stages of the five-stage RISC-V pipelined processor, one step p
 >
 >     The `EX/MEM` pipeline registers provide the memory address and the data to write.
 >
->     Additionally, the results of the Branch Comparator are known at this time. Use the control unit to determine the `PCSel` control signal. In a [later section](#sec-control-hazards), we discuss how this design may lead to **control hazards**, or potential out-of-order execution of instructions.
+>     Additionally, the results of the Branch Comparator are known at this time. Use the control unit to determine the `PCSel` control signal. In a [later section](/courses/cs61c/learn/lec25#learning-outcomes), we discuss how this design may lead to **control hazards**, or potential out-of-order execution of instructions.
 > 1. **Write Back (`WB`)**: Write back to the RegFile.
 >
 >     The `MEM/WB` pipeline registers provide the data to write, as well as the instruction bits that determine what to write (for the `WBSel` mux).
 >
->     Recall that in our discussion of [instruction timing](#sec-instruction-timing) the `WB` phase of the single-cycle datapath simply included a MUX and register setup time, because it was assumed that the RegFile element performed rising-edge triggered writes. In a [later section](#sec-data-hazards), we discuss a modified RegFile element that can perform writes on the _falling edge_ of the clock.
+>     Recall that in our discussion of [instruction timing](/courses/cs61c/learn/lec22#learning-outcomes-1) the `WB` phase of the single-cycle datapath simply included a MUX and register setup time, because it was assumed that the RegFile element performed rising-edge triggered writes. In a [later section](/courses/cs61c/learn/lec24#learning-outcomes-2), we discuss a modified RegFile element that can perform writes on the _falling edge_ of the clock.
 
 ### Pipeline Registers in the 5-Stage Datapath
 
@@ -438,7 +438,7 @@ We note there is nothing special to control in the `IF` stage, because the contr
 >  So the *data* is ready one stage earlier than the corresponding *control* signal! See CS 152 for an alternate design that leverages this finding.
 >
 
-![Five-stage pipeline diagram annotated with control signals carried and used at later stages.](https://notes.cs61c.org/content/pipeline/images/five-stage-with-control.png)
+![Five-stage pipeline diagram annotated with control signals carried and used at later stages.](/learn/cs61c/assets/pipeline-five-stage-with-control.webp)
 
 *Five-stage RISC-V processor diagram with control.*
 
@@ -453,7 +453,7 @@ fig-five-stage-control above shows a **one** approach. Each stage now has a sepa
 > Another approach computes as many control signals as possible during instruction decode (`ID`) because all control signals but `PCSel` can be derived from the instruction. As shown in fig-pipelined-control, this extends the pipeline registers to include control information to pipeline control "words" between stages. This approach reuses much of the control circuitry from our single-cycle processor, but it breaks from the grouping in tab-controller-signals-pipeline.
 >
 
-![Added pipeline register fields for control bits flowing alongside datapath values between stages.](https://notes.cs61c.org/content/pipeline/images/pipelined-control.png)
+![Added pipeline register fields for control bits flowing alongside datapath values between stages.](/learn/cs61c/assets/pipeline-pipelined-control.webp)
 
 *Diagram of additional pipelined register for control.*
 
@@ -463,7 +463,7 @@ fig-five-stage-control above shows a **one** approach. Each stage now has a sepa
 
 The full five-stage pipeline processor is shown in fig-five-stage-summary; this is also on the course reference card.
 
-![Combined summary diagram of five-stage datapath and associated pipelined control paths.](https://notes.cs61c.org/content/pipeline/images/five-stage-summary.png)
+![Combined summary diagram of five-stage datapath and associated pipelined control paths.](/learn/cs61c/assets/pipeline-five-stage-summary.webp)
 
 *Five-stage RISC-V processor diagram: datapath and control.*
 
@@ -518,10 +518,10 @@ The second component in Equation eq-iron-law is **cycles per instruction**, or C
 
 Examples:
 
-* RISC-V [single-cycle processor](#sec-single-cycle): CPI = 1.
-* RISC-V [five-stage pipelined processor](#sec-five-stage-pipeline) discussed in this chapter: CPI $\approx$ 1. CPI is often slightly greater than 1 because of stalls due to [pipeline hazards](#sec-pipeline-hazards).
+* RISC-V [single-cycle processor](/courses/cs61c/learn/lec03#learning-outcomes): CPI = 1.
+* RISC-V [five-stage pipelined processor](#learning-outcomes-2) discussed in this chapter: CPI $\approx$ 1. CPI is often slightly greater than 1 because of stalls due to [pipeline hazards](/courses/cs61c/learn/lec24#learning-outcomes).
 * **Complex instructions**: CPI >> 1, if used in a program benchmark. For example, take an ISA that specifies the C `strcpy` function as an assembly-level `strcpy`. The assembly-level `strcpy` will necessarily incur more cycles than, say, an assembly-level `add`.
-* [Superscalar processors](#sec-superscalar): CPI < 1.
+* [Superscalar processors](#learning-outcomes-4): CPI < 1.
 
 To measure CPI, run a processor on a program benchmark. On the same program benchmark, processors will have different CPI because of differences in the ISA and the processor implementation. Nevertheless, CPI provides one way of comparing **two different implementations of the same ISA**, since the program benchmark (and number of instructions in the program) will be the same.
 
@@ -531,9 +531,9 @@ $$ \frac{\text{time}}{\text{cycles}}$$
 
 The clock period is the time it takes for a single clock cycle and is the inverse of the clock frequency and is measured in seconds (or ms, ns, etc.). The clock period is determined by the following:[^ee-105]
 
-* Processor implementation, e.g., the [critical path](#sec-critical-path) through combinational logic.
+* Processor implementation, e.g., the [critical path](/courses/cs61c/learn/lec18#computing-maximum-clock-frequency) through combinational logic.
 * The delay through logic gates, determined by the technology (e.g., 5nm vs. 14nm vs. 28nm)
-* The power budget. For example, desktop processors run at clock frequencies like 4GHz but burn much more energy than phones, who run at frequencies closer to 2-2.5 GHz. Power is also determined by supply voltage. Lower voltage reduces transistor speed but improves energy efficiency. For more information, read the [optional section](#sec-energy-efficiency) on energy efficiency.
+* The power budget. For example, desktop processors run at clock frequencies like 4GHz but burn much more energy than phones, who run at frequencies closer to 2-2.5 GHz. Power is also determined by supply voltage. Lower voltage reduces transistor speed but improves energy efficiency. For more information, read the [optional section](https://notes.cs61c.org/content/pipeline/energy#sec-energy-efficiency) on energy efficiency.
 
 [^ee-105]: For more information, take upper-division courses like EE 105.
 
@@ -648,7 +648,7 @@ We can try multiple strategies to further increase performance:
 
 At a high-level, superscalar processors are **multiple-issue**, meaning they start multiple instructions per clock cycle. In a superscalar processor, multiple execution units execute instructions in parallel, where each execution unit has its own pipeline.
 
-![Superscalar timeline showing multiple instructions beginning execution in the same clock cycle using parallel issue slots.](https://notes.cs61c.org/content/pipeline/images/superscalar-processors.png)
+![Superscalar timeline showing multiple instructions beginning execution in the same clock cycle using parallel issue slots.](/learn/cs61c/assets/pipeline-superscalar-processors.webp)
 
 *Superscalar processors start multiple instructions per clock cycle.*
 
@@ -656,7 +656,7 @@ The processor hardware must also have some sort of dynamic "out-of-order" execut
 
 We note that superscalar processors, where multiple instructions are executed on multiple pipelines in a single processor, should be contrasted with multicore processors, which have separate threads per core.
 
-Superscalar processors start multiple instructions per clock cycle.In our [Iron Law of Processor Performance](#sec-iron-law), superscalar processors have average CPI < 1 because IPC > 1 (multiple instructions completed per clock cycle).
+Superscalar processors start multiple instructions per clock cycle.In our [Iron Law of Processor Performance](#learning-outcomes-3), superscalar processors have average CPI < 1 because IPC > 1 (multiple instructions completed per clock cycle).
 
 <!-- reprint of iron-law -->
 
@@ -668,7 +668,7 @@ Superscalar processors start multiple instructions per clock cycle.In our [Iron 
 
 ``` -->
 
-![ARM Cortex-A53 benchmark plot with CPI on the y-axis and a highlighted horizontal reference line at CPI equals one.](https://notes.cs61c.org/content/pipeline/images/arm-a53-benchmark.png)
+![ARM Cortex-A53 benchmark plot with CPI on the y-axis and a highlighted horizontal reference line at CPI equals one.](/learn/cs61c/assets/pipeline-arm-a53-benchmark.webp)
 
 *ARM A53 Benchmark (horizontal yellow line where $\text{CPI}=1$).*
 

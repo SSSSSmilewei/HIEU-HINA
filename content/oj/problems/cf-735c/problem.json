@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-735c",
-  "title": "Tennis Championship",
+  "title": "网球锦标赛",
+  "titleEn": "Tennis Championship",
   "kind": "io",
   "languages": [
     "c",

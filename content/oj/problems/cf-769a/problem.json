@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-769a",
-  "title": "Year of University Entrance",
+  "title": "大学入学年份",
+  "titleEn": "Year of University Entrance",
   "kind": "io",
   "languages": [
     "c",

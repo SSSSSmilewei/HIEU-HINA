@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc174c",
-  "title": "Repsept",
+  "title": "连续的 7",
+  "titleEn": "Repsept",
   "kind": "io",
   "languages": [
     "c",

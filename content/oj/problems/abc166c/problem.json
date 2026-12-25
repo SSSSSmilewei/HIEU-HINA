@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc166c",
-  "title": "Peaks",
+  "title": "山峰",
+  "titleEn": "Peaks",
   "kind": "io",
   "languages": [
     "c",

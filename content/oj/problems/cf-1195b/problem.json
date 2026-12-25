@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1195b",
-  "title": "Sport Mafia",
+  "title": "运动黑手党",
+  "titleEn": "Sport Mafia",
   "kind": "io",
   "languages": [
     "c",

@@ -20,7 +20,7 @@
 
 >
 
-本课程的目标之一是教你如何编写计算机程序以提升性能。我们建议复习[处理器性能铁律](#sec-iron-law)，它指出了缩短程序执行时间的各个组成部分：
+本课程的目标之一是教你如何编写计算机程序以提升性能。我们建议复习[处理器性能铁律](/courses/cs61c/learn/lec23#学习成果-2)，它指出了缩短程序执行时间的各个组成部分：
 
 > 此处官方笔记嵌入了另一节的内容（#eq-iron-law），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -29,15 +29,15 @@
 1. **提高时钟频率**，$f_s$，从而减少每周期时间。如果你是一名构建系统的计算机工程师，为了提高性能，你首先可能做的就是通过转动时钟速度的曲柄来改变“心率”。
 
     对于当今的技术，我们已经达到了实际最大值——通用计算机约为 5GHz。由于功耗和**功耗墙**，我们基本上已经停在那里，也就是说，我们根本无法让这些芯片保持足够低的温度以大幅提升速度。见图 fig-moores-multicore。
-1. **降低 CPI**，即每条指令的周期数。由于我们无法提高完成单条指令的速度，我们转而关注在同一周期内完成多条指令。我们已经简要讨论了**指令级并行**[^ilp]；在本单元中，我们还介绍了 [SIMD 架构](#sec-simd)，其中一条指令操作多个数据流。SIMD 可以看作在一个周期内完成多条指令的一种方式。
+1. **降低 CPI**，即每条指令的周期数。由于我们无法提高完成单条指令的速度，我们转而关注在同一周期内完成多条指令。我们已经简要讨论了**指令级并行**[^ilp]；在本单元中，我们还介绍了 [SIMD 架构](/courses/cs61c/learn/lec31#学习成果-1)，其中一条指令操作多个数据流。SIMD 可以看作在一个周期内完成多条指令的一种方式。
 
-1. **同时执行多个任务**。在铁律之外，我们还可以利用**多个 CPU** 来执行相关或不相关的任务（见[下文](#sec-task-plp)）。
+1. **同时执行多个任务**。在铁律之外，我们还可以利用**多个 CPU** 来执行相关或不相关的任务（见[下文](#多核处理器的使用场景)）。
 
 1. **完成上述所有措施**：高时钟频率、SIMD 和多个并行任务。
 
-[^ilp]: ILP 架构：[超标量处理器](#sec-superscalar) 的 CPI < 1。流水线不会提高 CPI，但会大幅提高时钟频率。
+[^ilp]: ILP 架构：[超标量处理器](/courses/cs61c/learn/lec23#学习成果-3) 的 CPI < 1。流水线不会提高 CPI，但会大幅提高时钟频率。
 
-![标题为 50 Years of Microprocessor Data 的多线时间序列图，比较数十年间的晶体管数量、单线程性能、时钟频率和核心数量，数据来源于 Karl Rupp 微处理器趋势数据。](https://notes.cs61c.org/content/parallel-tlp/images/moores-multicore.png)
+![标题为 50 Years of Microprocessor Data 的多线时间序列图，比较数十年间的晶体管数量、单线程性能、时钟频率和核心数量，数据来源于 Karl Rupp 微处理器趋势数据。](/learn/cs61c/assets/parallel-tlp-moores-multicore.webp)
 
 *50 Years of Microprocessor Data。来源：[Karl Rupp: 42 Years of Microprocessor Trend Data](https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/)，2018。[GitHub 源码](https://github.com/karlrupp/microprocessor-trend-data/tree/master/50yrs)。*
 
@@ -69,23 +69,23 @@
 
 **多核执行模型**（有时称为多处理器执行模型）有两个组成部分：
 
-1. 每个处理器（核心）都独立于其他处理器（核心）执行一个**指令流**，即**线程**。我们将在[后面的章节](#sec-threads)中讨论线程。
+1. 每个处理器（核心）都独立于其他处理器（核心）执行一个**指令流**，即**线程**。我们将在[后面的章节](#learning-outcomes)中讨论线程。
 
     * 每个核心都有自己的数据通路：PC、寄存器、ALU 等。
     * 每个核心都有自己的一组更高层级的缓存：L1 缓存和 L2 缓存。
-1. **共享内存模型**：所有处理器（核心）都访问同一块共享内存。我们将在[后面的章节](#sec-cache-coherency)中讨论缓存一致性。
+1. **共享内存模型**：所有处理器（核心）都访问同一块共享内存。我们将在[后面的章节](/courses/cs61c/learn/lec33#学习成果)中讨论缓存一致性。
 
     * 所有核心共享主存（DRAM），有时也共享 L3 缓存。
     * 优点：处理器（核心）可以通过向共享内存中的公共位置存储/从其中加载来进行协调和通信。芯片上也可以只有一个 DRAM 单元。
-    * 缺点：处理器之间的通信必须使用较慢的 DRAM 介质；回想我们的[延迟类比](#fig-3-locality)，这个瓶颈就像每次核心间通信都要“去萨克拉门托”。核心之间的同步[^synchronization]会强制某种执行串行化，而[阿姆达尔定律](#sec-amdahls-law)最终会成为任何多核性能提升的绊脚石。
+    * 缺点：处理器之间的通信必须使用较慢的 DRAM 介质；回想我们的[延迟类比](/courses/cs61c/learn/lec09#寄存器)，这个瓶颈就像每次核心间通信都要“去萨克拉门托”。核心之间的同步[^synchronization]会强制某种执行串行化，而[阿姆达尔定律](/courses/cs61c/learn/lec30#学习成果)最终会成为任何多核性能提升的绊脚石。
 
-[^synchronization]: 同步是指多个执行线程（通常位于不同核心上）尝试协调如何在同一时间读写同一位置。正如我们将在[后面的章节](#sec-data-race)中看到的，同步会强制某种执行串行化。
+[^synchronization]: 同步是指多个执行线程（通常位于不同核心上）尝试协调如何在同一时间读写同一位置。正如我们将在[后面的章节](/courses/cs61c/learn/lec33#数据竞争)中看到的，同步会强制某种执行串行化。
 
-[^multicore-terminology]:（学究式脚注）微处理器是单个集成电路上的处理器。多处理器就是[上面](#sec-multiprocessor)描述的执行模型。因此，**多核处理器**实际上应该被称为“多处理器微处理器”，但如今大多数人使用前者，因为后者存在命名冗余。为什么多处理器术语如此令人困惑？因为许多相关的并行处理思想是同时被探索的，而且它们现在都在使用。
+[^multicore-terminology]:（学究式脚注）微处理器是单个集成电路上的处理器。多处理器就是[上面](#多核执行模型)描述的执行模型。因此，**多核处理器**实际上应该被称为“多处理器微处理器”，但如今大多数人使用前者，因为后者存在命名冗余。为什么多处理器术语如此令人困惑？因为许多相关的并行处理思想是同时被探索的，而且它们现在都在使用。
 
 该模型如 fig-multicore-model 所示。处理器 0 和处理器 1 是这个双核多核处理器中的两个核心。
 
-![多核处理器平面图的近视图：两个或更多带标签的核心、私有的 L1 缓存、共享的末级缓存或系统代理，以及作为简化方框的时钟域或电源域。核心间通信路径展示了共享硅片的硬件线程与独立芯片的对比。](https://notes.cs61c.org/content/parallel-tlp/images/multicore-model.png)
+![多核处理器平面图的近视图：两个或更多带标签的核心、私有的 L1 缓存、共享的末级缓存或系统代理，以及作为简化方框的时钟域或电源域。核心间通信路径展示了共享硅片的硬件线程与独立芯片的对比。](/learn/cs61c/assets/parallel-tlp-multicore-model.webp)
 
 *多核处理器执行模型强制采用共享内存模型。*
 
@@ -95,7 +95,7 @@
 > * 两个核心访问同一内存（即，我们不会将内存硬件需求翻倍）。[^vm] 这就是**共享内存模型。**
 > * 两个核心还访问相同的 I/O 接口。
 >
-> [^vm]:  我们在 fig-multicore-model 中没有展示缓存，但每个核心都会有自己的 L1 和 L2 缓存。我们将在后续章节讨论 [虚拟内存](#sec-virtual-memory)。
+> [^vm]:  我们在 fig-multicore-model 中没有展示缓存，但每个核心都会有自己的 L1 和 L2 缓存。我们将在后续章节讨论 [虚拟内存](/courses/cs61c/learn/lec36#学习目标)。
 
 本章探讨多核系统的设计：
 
@@ -112,9 +112,9 @@ hw.perflevel1.physicalcpu: 6
 hw.physicalcpu: 10
 ```
 
-1. How do different processors (cores) share data? Via a shared-memory multiprocessor, as discussed [above](#sec-multiprocessor).
+1. How do different processors (cores) share data? Via a shared-memory multiprocessor, as discussed [above](#多核执行模型).
 
-1. How do different processors coordinate/communicate? We will discuss this more when we cover [synchronization](#sec-locks). At a high-level:
+1. How do different processors coordinate/communicate? We will discuss this more when we cover [synchronization](/courses/cs61c/learn/lec33#学习成果-1). At a high-level:
 
     * Shared variables in memory and load/store instructions
     * Coordinated access to shared data through synchronization primitives (e.g., locks) that restrict access to one processor at a time
@@ -130,7 +130,7 @@ Historically, **parallel computing systems** primarily referred to **distributed
 [^savio]: Read about the [Savio supercomputer](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio) at UC Berkeley.
 
 
-![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
+![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](/learn/cs61c/assets/parallel-tlp-datacenter-google.webp)
 
 *Google Datacenter, in Council Bluffs, Iowa. [Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html), [Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/).*
 
@@ -169,7 +169,7 @@ Each thread maintains state as shown in fig-single-multi-thread:
 * Shared memory (heap, global variables) with other threads
 
 
-![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
+![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](/learn/cs61c/assets/parallel-tlp-single-v-multi-thread.webp)
 
 *Single-threaded process vs. multi-threaded process.*
 
@@ -179,7 +179,7 @@ Each thread maintains state as shown in fig-single-multi-thread:
 We assume that multi-threaded processes run using the **fork-join model** in fig-fork-join:
 
 
-![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
+![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](/learn/cs61c/assets/parallel-tlp-fork-join-model.webp)
 
 *Fork-join model over time with multiple parallel tasks off the main thread. **Top**: Parallel Task I is composed of concurrent threads A, B, C; Task II is composed of A, B, C, and D; Task III is composed of A, B. **Bottom**: Main Thread forks into the three threads for Parallel Task I, then joins, then forks into the four threads for Parallel Task II, then joins, then forks into the two threads for Parallel Task III, then joins and finishes execution.*
 
@@ -193,7 +193,7 @@ We assume that multi-threaded processes run using the **fork-join model** in fig
 >
 > A thread is simply a single stream of instructions that must be executed sequentially to perform some task. Up until now, we have effectively called this a "program" or "process." Given the above definition, it is therefore possible to execute a multi-threaded program on **both multi-core and single-core architectures.**
 >
-> Revisiting our terminology from an [earlier section](#sec-flynns-taxonomy):
+> Revisiting our terminology from an [earlier section](/courses/cs61c/learn/lec31#学习成果):
 >
 
 > 此处官方笔记嵌入了另一节的内容（#tab-hw-sw-parallelism），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
@@ -225,14 +225,14 @@ We are so sorry,[^note-terminology] but we will introduce one more set of terms 
 * Each core provides one (or more) **hardware threads** that actively execute instructions.
 * An **active thread** is a software thread that is currently mapped to a hardware thread and executing. All software threads that are not active wait until they are able to execute.
 
-[^note-terminology]: From an [earlier section](#sec-flynns-taxonomy): "Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism."
+[^note-terminology]: From an [earlier section](/courses/cs61c/learn/lec31#学习成果): "Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism."
 
 A special program called the **Operating System** "multiplexes"[^multiplex] multiple software threads onto the available hardware threads. With the OS's help, a single-core CPU can "concurrently" execute many threads by time-sharing the processor between the threads, as shown in fig-process-v-time-threads.
 
-[^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](#sec-mux)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
+[^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](/courses/cs61c/learn/lec19#学习成果)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
 
 
-![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
+![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](/learn/cs61c/assets/parallel-tlp-process-v-time-threads.webp)
 
 *Process over time when executing multiple threads on a single-core CPU.*
 
@@ -259,9 +259,9 @@ To switch to a different thread in the process, the OS does the following:
 1. Removes the old software thread from the hardware thread by interrupting its execution. Save the old software thread's state, e.g., register values (including PC value) and stack pointer to memory. Because threads in the same process share memory, we keep any memory tables.[^vm]
 1. Start executing a different software thread. Load its state into the hardware thread's registers (including the thread's PC value). Then, run the hardware thread by reading the value of the PC (which is the address of the next instruction of the newly active thread).
 
-[^vm]: We use the term "memory tables" colloquially here to refer to all extra information to speed up memory access needed for this particular process. We mean caches and [virtual memory page tables](#sec-virtual-memory).
+[^vm]: We use the term "memory tables" colloquially here to refer to all extra information to speed up memory access needed for this particular process. We mean caches and [virtual memory page tables](/courses/cs61c/learn/lec36#学习目标).
 
-The OS can also perform context switches to multiplex different processes. We leave the description of process context switches to a [later section](#sec-context-switch-process)
+The OS can also perform context switches to multiplex different processes. We leave the description of process context switches to a [later section](/courses/cs61c/learn/lec36#进程上下文切换)
 
 ### Hardware Multithreading
 
@@ -304,7 +304,7 @@ Vendor ID:                GenuineIntel
 
 简而言之——硬件多线程模型见图 fig-hardware-multithreading。在这里，每个核心可以同时运行多个线程。这两个硬件线程共享诸如 cache、ALU 单元等资源，但拥有各自独立的状态（PC、寄存器等）。这种设计利用了“摩尔定律”，因为晶体管数量充足。
 
-![一个核心对外呈现多个硬件线程上下文的框图，各线程上下文拥有独立的 PC 和寄存器堆，同时共享执行单元与缓存，用以说明同时多线程或超线程式的重叠执行。](https://notes.cs61c.org/content/parallel-tlp/images/hardware-multithreading.png)
+![一个核心对外呈现多个硬件线程上下文的框图，各线程上下文拥有独立的 PC 和寄存器堆，同时共享执行单元与缓存，用以说明同时多线程或超线程式的重叠执行。](/learn/cs61c/assets/parallel-tlp-hardware-multithreading.webp)
 
 *硬件多线程：多个线程在同一处理器中同时处于 *活跃* 状态。*
 
@@ -330,7 +330,7 @@ Vendor ID:                GenuineIntel
 
 >
 
-**OpenMP** 代表“Open Multi-Processing”，是一个 API[^api]，为 C、C++ 和 Fortran 提供语言扩展。OpenMP 通过 [fork-join 模型](#fig-fork-join) 实现**多线程、共享内存并行**。
+**OpenMP** 代表“Open Multi-Processing”，是一个 API[^api]，为 C、C++ 和 Fortran 提供语言扩展。OpenMP 通过 [fork-join 模型](https://notes.cs61c.org/content/parallel-I/parallel-I-multithreading#fig-fork-join) 实现**多线程、共享内存并行**。
 
 [^api]: 应用程序编程接口
 
@@ -339,7 +339,7 @@ OpenMP 是一个可移植、标准化的 API，受许多编译器支持，包括
 * 在你的 C 代码中包含 `<omp.h>` 库：`#include <omp.h>`
 * 向你的 `gcc` 编译器提供一个额外标志：`gcc -fopenmp foo.c`
 
-在 C 中，OpenMP 使用称为 **pragmas** 的编译器指令。Pragmas 是一种为语言扩展而提供的 [C 预处理器机制](#sec-preprocessor)。[^pragmas] OpenMP 使用这种机制，因为不认识某个 pragma 的编译器应当忽略它们，这意味着带有内嵌 OpenMP pragmas 的 C 代码仍然可以在顺序计算机上可行地编译和运行。
+在 C 中，OpenMP 使用称为 **pragmas** 的编译器指令。Pragmas 是一种为语言扩展而提供的 [C 预处理器机制](/courses/cs61c/learn/lec03#c-预处理器宏define)。[^pragmas] OpenMP 使用这种机制，因为不认识某个 pragma 的编译器应当忽略它们，这意味着带有内嵌 OpenMP pragmas 的 C 代码仍然可以在顺序计算机上可行地编译和运行。
 
 [^pragmas]: 本课程未涵盖的常见已实现 pragmas：结构体打包、符号别名、浮点异常模式。
 
@@ -392,13 +392,13 @@ Hello World from thread = 6
 
 #### 并行区域
 
-**并行区域**是一段并行执行的代码段，由 `parallel` 构造划定。在[上面的代码](#code-hello-world-openmp)中，并行区域跨越第 6 行至第 14 行。
+**并行区域**是一段并行执行的代码段，由 `parallel` 构造划定。在[上面的代码](#openmp-hello-world)中，并行区域跨越第 6 行至第 14 行。
 
 #### OpenMP 线程
 
 OpenMP 会创建与环境变量 `OMP_NUM_THREADS` 中指定数量相同的**软件线程**。在执行期间，每个 OpenMP（软件）线程会被多路复用到可用的硬件线程上。
 
-要指定线程数，请在并行区域外使用 `omp_set_num_threads(x);`。否则，默认情况下，OpenMP 线程数会被设置为该机器上硬件线程的最大数量。我们[之前](#code-hive-lscpu)看到，课程 hive 机器有 12 个硬件线程。
+要指定线程数，请在并行区域外使用 `omp_set_num_threads(x);`。否则，默认情况下，OpenMP 线程数会被设置为该机器上硬件线程的最大数量。我们[之前](#hardware-multithreading)看到，课程 hive 机器有 12 个硬件线程。
 
 | OpenMP 内建函数 | 描述 |
 | :--- | :--- |
@@ -406,14 +406,14 @@ OpenMP 会创建与环境变量 `OMP_NUM_THREADS` 中指定数量相同的**软�
 | `num_th = omp_get_num_threads();` | 获取线程数。 |
 | `tid = omp_get_thread_num();` | 获取线程 ID 号。 |
 
-完全可能指定比硬件线程更多的 OpenMP 线程。同一台机器上很可能还运行着其他并发任务。如果你的 OpenMP 并行区域有大量 I/O 或内存访问，多路复用在一定程度上不可避免。要警惕共享机器上过多的上下文切换：在高峰时段，对 OpenMP 程序进行计时可能会无意中测量共享机器的工作负载，而不是基准测试目标。当我们构建 [OpenMP DGEMM 基准测试](#sec-dgemm-benchmark-mimd) 时，可进一步阅读有关 OpenMP 计时的内容。
+完全可能指定比硬件线程更多的 OpenMP 线程。同一台机器上很可能还运行着其他并发任务。如果你的 OpenMP 并行区域有大量 I/O 或内存访问，多路复用在一定程度上不可避免。要警惕共享机器上过多的上下文切换：在高峰时段，对 OpenMP 程序进行计时可能会无意中测量共享机器的工作负载，而不是基准测试目标。当我们构建 [OpenMP DGEMM 基准测试](#学习成果-1) 时，可进一步阅读有关 OpenMP 计时的内容。
 
 #### 共享变量与私有变量
 
 OpenMP 既有共享变量，也有私有变量。
 
 * **共享变量**，即所有线程读/写同一个变量。共享变量是在并行区域之外声明的变量、堆分配的变量以及静态变量。
-* **私有变量**，即每个线程都有自己的变量副本。私有变量是在并行区域内部声明的变量；它们将被分配到该线程自己的栈帧中（复习 [本节](#sec-thread-state) 中的线程状态）。
+* **私有变量**，即每个线程都有自己的变量副本。私有变量是在并行区域内部声明的变量；它们将被分配到该线程自己的栈帧中（复习 [本节](#thread-state) 中的线程状态）。
 
 ```c
   int var1, var2;
@@ -431,7 +431,7 @@ OpenMP 既有共享变量，也有私有变量。
 
 ### 使用 `for` 的 OpenMP 工作共享
 
-在我们的 [hello world 示例](#code-hello-world-openmp) 中，并行区域的工作被复制到所有 OpenMP 线程上。在实践中，我们可能希望编写用于**工作共享**的多线程程序，其中我们将工作 _拆分/划分_ 并 _分发_ 到各个 OpenMP 线程上。
+在我们的 [hello world 示例](#openmp-hello-world) 中，并行区域的工作被复制到所有 OpenMP 线程上。在实践中，我们可能希望编写用于**工作共享**的多线程程序，其中我们将工作 _拆分/划分_ 并 _分发_ 到各个 OpenMP 线程上。
 
 OpenMP `for` 构造可以与并行区域中的 `for` 循环相关联。给定该构造，运行时系统决定将哪一块循环迭代分配给每个线程。从高层来看，代码
 
@@ -457,7 +457,7 @@ for (int i=0; i<100; i++) {
 * `#pragma omp parallel` 声明一个并行区域
 * `#pragma omp for` 在并行区域内声明一个工作共享 for 循环
 
-如果一个并行区域就是一个巨大的 `for` 循环，我们可以用 `#pragma omp parallel for` 将这两个声明合并起来。有兴趣的话，可以查看[相关示例](#sec-openmp-for-ex)。
+如果一个并行区域就是一个巨大的 `for` 循环，我们可以用 `#pragma omp parallel for` 将这两个声明合并起来。有兴趣的话，可以查看[相关示例](#示例-3进一步了解-for-指令)。
 
 ### OpenMP 之外
 
@@ -532,9 +532,9 @@ for (int i=0; i<100; i++) {
 
 在继续之前，我们建议复习：
 
-* [DGEMM 基准测试](#sec-dgemm-benchmark)
-* 串行程序上的[性能优化](#sec-dgemm-sisd)
-* [SIMD 架构上的 DGEMM](#sec-dgemm-simd)
+* [DGEMM 基准测试](/courses/cs61c/learn/lec30#演示信息)
+* 串行程序上的[性能优化](/courses/cs61c/learn/lec30#学习成果-3)
+* [SIMD 架构上的 DGEMM](/courses/cs61c/learn/lec31#学习成果-2)
 
 > 此处官方笔记嵌入了另一节的内容（#fig-dgemm），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -575,7 +575,7 @@ int main() {
 
 ### DGEMM 11：OpenMP DGEMM
 
-在[下方代码](#code-dgemm-openmp)中，第 5 行是使这段代码能在多个处理器上运行的唯一插入内容。第 5 行 `#pragma omp parallel for` 是一个 OpenMP pragma，告诉编译器在最外层循环中使用多个线程。编译得到的程序将最外层循环的工作分配到课程 hive 机器上的 12 个线程上。对于 512 x 512 的矩阵乘法，每个线程随后处理该循环的大约 42 次迭代。
+在[下方代码](#dgemm-11openmp-dgemm)中，第 5 行是使这段代码能在多个处理器上运行的唯一插入内容。第 5 行 `#pragma omp parallel for` 是一个 OpenMP pragma，告诉编译器在最外层循环中使用多个线程。编译得到的程序将最外层循环的工作分配到课程 hive 机器上的 12 个线程上。对于 512 x 512 的矩阵乘法，每个线程随后处理该循环的大约 42 次迭代。
 
 **【DGEMM，MIMD】**
 
@@ -616,11 +616,11 @@ openmp:            0.131526 seconds
 
 ### DGEMM 12：OpenMP 分块 SIMD DGEMM
 
-这是我们的最终程序优化。回想一下我们[之前](#sec-flynns-taxonomy)说过的话：
+这是我们的最终程序优化。回想一下我们[之前](/courses/cs61c/learn/lec31#学习成果)说过的话：
 
 > 此处官方笔记嵌入了另一节的内容（#sec-spmd），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
-[下面的代码](#code-dgemm-openmp-simd-tile)结合了我们的核心优化：
+[下面的代码](#dgemm-12openmp-分块-simd-dgemm)结合了我们的核心优化：
 
 * 使用 Intel Intrinsics 利用 SIMD 进行浮点运算。
 * 使用缓存分块，将 C 的多个元素的计算分块并同时进行。
@@ -689,11 +689,11 @@ openmp,simd,tiled: 0.069595 seconds
 |  |  |  |  |  |
 |---|---|---|---|---|
 | 程序 | `-O0` | `-O1` | `-O2` | `-O3` |
-| [DGEMM](#code-dgemm)（原始） | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
-| [DGEMM，朴素 SIMD](#code-dgemm-simd-naive) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
-| [DGEMM 分块 SIMD](#code-dgemm-simd-tile) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
-| [DGEMM，多线程](#code-dgemm-openmp) | 0.131526 | 0.050824 | 0.039006 | 0.046711 |
-| [DGEMM，多线程，分块 SIMD](#code-dgemm-openmp-simd-tile) | 0.069595 | 0.012494 | 0.012640 | 0.013847 |
+| [DGEMM](/courses/cs61c/learn/lec30#dgemm-代码基准测试)（原始） | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
+| [DGEMM，朴素 SIMD](/courses/cs61c/learn/lec31#dgemm-simd-代码) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
+| [DGEMM 分块 SIMD](/courses/cs61c/learn/lec31#dgemm-simd-代码) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
+| [DGEMM，多线程](#dgemm-11openmp-dgemm) | 0.131526 | 0.050824 | 0.039006 | 0.046711 |
+| [DGEMM，多线程，分块 SIMD](#dgemm-12openmp-分块-simd-dgemm) | 0.069595 | 0.012494 | 0.012640 | 0.013847 |
 
 ## OpenMP 示例
 
@@ -813,7 +813,7 @@ int main(void) {
 }
 ```
 
-问题：每个线程都需要访问共享变量 `sum`。但多个线程并发更新 `sum` 会导致 [数据竞争](#sec-data-race-overall)！
+问题：每个线程都需要访问共享变量 `sum`。但多个线程并发更新 `sum` 会导致 [数据竞争](/courses/cs61c/learn/lec33#学习目标)！
 
 **【并行化 2】**
 
@@ -926,7 +926,7 @@ pi = 3.141592653590
 
 ### 示例 3：进一步了解 `for` 指令
 
-本节进一步阐述在[前面的小节](#sec-openmp-for)中描述的 OpenMP 指令 `for`。请考虑下面的程序，它使用一个循环来为巨大的堆分配数组的各元素赋值：
+本节进一步阐述在[前面的小节](#使用-for-的-openmp-工作共享)中描述的 OpenMP 指令 `for`。请考虑下面的程序，它使用一个循环来为巨大的堆分配数组的各元素赋值：
 
 ```c
 #define LENGTH (1 << 27)

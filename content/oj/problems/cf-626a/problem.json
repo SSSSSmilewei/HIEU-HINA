@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-626a",
-  "title": "Robot Sequence",
+  "title": "机器人序列",
+  "titleEn": "Robot Sequence",
   "kind": "io",
   "languages": [
     "c",

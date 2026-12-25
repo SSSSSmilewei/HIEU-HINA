@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1163a",
-  "title": "Eating Soup",
+  "title": "喝汤",
+  "titleEn": "Eating Soup",
   "kind": "io",
   "languages": [
     "c",

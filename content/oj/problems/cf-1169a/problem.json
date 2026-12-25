@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1169a",
-  "title": "Circle Metro",
+  "title": "环形地铁",
+  "titleEn": "Circle Metro",
   "kind": "io",
   "languages": [
     "c",

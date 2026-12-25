@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-108a",
-  "title": "Palindromic Times",
+  "title": "回文时刻",
+  "titleEn": "Palindromic Times",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1348a",
-  "title": "Phoenix and Balance",
+  "title": "Phoenix 与平衡",
+  "titleEn": "Phoenix and Balance",
   "kind": "io",
   "languages": [
     "c",

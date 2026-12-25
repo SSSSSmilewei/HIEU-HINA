@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc158b",
-  "title": "Count Balls",
+  "title": "数球",
+  "titleEn": "Count Balls",
   "kind": "io",
   "languages": [
     "c",

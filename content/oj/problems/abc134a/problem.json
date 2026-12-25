@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc134a",
-  "title": "Dodecagon",
+  "title": "十二边形",
+  "titleEn": "Dodecagon",
   "kind": "io",
   "languages": [
     "c",

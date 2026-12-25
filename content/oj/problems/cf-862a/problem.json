@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-862a",
-  "title": "Mahmoud and Ehab and the MEX",
+  "title": "Mahmoud 与 Ehab 和 MEX",
+  "titleEn": "Mahmoud and Ehab and the MEX",
   "kind": "io",
   "languages": [
     "c",

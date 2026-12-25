@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc158a",
-  "title": "Station and Bus",
+  "title": "车站与巴士",
+  "titleEn": "Station and Bus",
   "kind": "io",
   "languages": [
     "c",

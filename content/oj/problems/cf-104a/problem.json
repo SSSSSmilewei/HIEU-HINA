@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-104a",
-  "title": "Blackjack",
+  "title": "二十一点",
+  "titleEn": "Blackjack",
   "kind": "io",
   "languages": [
     "c",

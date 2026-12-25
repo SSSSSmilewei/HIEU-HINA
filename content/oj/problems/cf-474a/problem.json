@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-474a",
-  "title": "Keyboard",
+  "title": "键盘",
+  "titleEn": "Keyboard",
   "kind": "io",
   "languages": [
     "c",

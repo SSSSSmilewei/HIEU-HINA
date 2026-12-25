@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-112b",
-  "title": "Petya and Square",
+  "title": "Petya 与正方形",
+  "titleEn": "Petya and Square",
   "kind": "io",
   "languages": [
     "c",

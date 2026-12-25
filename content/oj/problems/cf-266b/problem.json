@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-266b",
-  "title": "Queue at the School",
+  "title": "学校的队列",
+  "titleEn": "Queue at the School",
   "kind": "io",
   "languages": [
     "c",

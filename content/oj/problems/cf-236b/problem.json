@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-236b",
-  "title": "Easy Number Challenge",
+  "title": "简单数字挑战",
+  "titleEn": "Easy Number Challenge",
   "kind": "io",
   "languages": [
     "c",

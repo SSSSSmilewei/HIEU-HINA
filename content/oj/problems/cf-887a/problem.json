@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-887a",
-  "title": "Div. 64",
+  "title": "被 64 整除",
+  "titleEn": "Div. 64",
   "kind": "io",
   "languages": [
     "c",

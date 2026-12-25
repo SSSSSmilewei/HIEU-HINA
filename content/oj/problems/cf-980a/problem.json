@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-980a",
-  "title": "Links and Pearls",
+  "title": "项链与珍珠",
+  "titleEn": "Links and Pearls",
   "kind": "io",
   "languages": [
     "c",

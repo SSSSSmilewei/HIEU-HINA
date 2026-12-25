@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-812a",
-  "title": "Sagheer and Crossroads",
+  "title": "Sagheer 与十字路口",
+  "titleEn": "Sagheer and Crossroads",
   "kind": "io",
   "languages": [
     "c",

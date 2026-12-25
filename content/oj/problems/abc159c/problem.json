@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc159c",
-  "title": "Maximum Volume",
+  "title": "最大体积",
+  "titleEn": "Maximum Volume",
   "kind": "io",
   "languages": [
     "c",
@@ -572,6 +573,6 @@
   "tags": [
     "math"
   ],
-  "statementEn": "Given is a positive integer L. Find the maximum possible volume of a rectangular cuboid whose sum of the $dimensions (not$ necessarily $integers) is$ L.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nL\n\n### Output\n\nPrint the maximum possible volume of a rectangular cuboid whose sum of the $dimensions (not$ necessarily $integers) is$ L. Your output is considered correct if its absolute or relative error from our answer is at most $10^{-6}$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n1.000000000000\n```\n\n**Example 2**\n\n```text\nInput:\n999\n\nOutput:\n36926037.000000000000\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ L ≤ 1000\n* L is an integer.\n",
+  "statementEn": "Given is a positive integer L. Find the maximum possible volume of a rectangular cuboid whose sum of the dimensions (not necessarily integers) is L.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nL\n\n### Output\n\nPrint the maximum possible volume of a rectangular cuboid whose sum of the dimensions (not necessarily integers) is L. Your output is considered correct if its absolute or relative error from our answer is at most $10^{-6}$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n1.000000000000\n```\n\n**Example 2**\n\n```text\nInput:\n999\n\nOutput:\n36926037.000000000000\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ L ≤ 1000\n* L is an integer.\n",
   "rating": 600
 }

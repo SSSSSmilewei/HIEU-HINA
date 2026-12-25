@@ -17,7 +17,7 @@
 
 Let's understand a little bit about the basics of computer organization. One of the earliest computers was the ENIAC at UPenn in 1945-46.
 
-![A black and white photograph captures a large room filled with the tall electronic panels and tangled patch cables of the ENIAC computer system. Two people are positioned among the equipment, including a woman in the foreground standing beside a large control cabinet while holding a document.](https://notes.cs61c.org/content/c-basics/images/eniac.jpg)
+![A black and white photograph captures a large room filled with the tall electronic panels and tangled patch cables of the ENIAC computer system. Two people are positioned among the equipment, including a woman in the foreground standing beside a large control cabinet while holding a document.](/learn/cs61c/assets/c-basics-eniac.webp)
 
 *The ENIAC (Electronic Numerical Integrator and Computer) was the first programmable, electronic, general-purpose digital computer, completed in 1945. ([Wikipedia](https://en.wikipedia.org/wiki/ENIAC))*
 
@@ -36,7 +36,7 @@ Early programmers were often women who were part of the UPenn group, and they do
 
 Next, the **EDSAC** at Cambridge (1949) was the first general **stored-program** computer.
 
-![A black and white photograph shows multiple tall vertical racks of the EDSAC computer system densely populated with vacuum tubes and electronic components. The image captures the large-scale physical architecture of early stored-program computers within a laboratory setting.](https://notes.cs61c.org/content/c-basics/images/edsac.jpg)
+![A black and white photograph shows multiple tall vertical racks of the EDSAC computer system densely populated with vacuum tubes and electronic components. The image captures the large-scale physical architecture of early stored-program computers within a laboratory setting.](/learn/cs61c/assets/c-basics-edsac.webp)
 
 *The EDSAC (Electronic Delay Storage Automatic Calculator) was one of the first general stored-program computers, completed in 1949. [Wikipedia](https://en.wikipedia.org/wiki/EDSAC)*
 
@@ -50,7 +50,7 @@ Side note: At the time, the notion of the 8-bit byte was less standard. The EDSA
 
 Throughout this course, we will see how all of the layers in fig-great-idea-abstraction are tied together by this idea.
 
-![Hierarchical diagram of computer abstraction with five stacked levels from top to bottom: a high-level language program (C code snippet), RISC-V assembly, binary machine language, a hardware architecture block diagram of the processor datapath and memory interfaces, and a logic-circuit level with gate-level schematics. Arrows or grouping show that each upper layer compiles or refines into the next, ending at physical gates that implement the ISA.](https://notes.cs61c.org/content/c-basics/images/great-idea-abstraction.png)
+![Hierarchical diagram of computer abstraction with five stacked levels from top to bottom: a high-level language program (C code snippet), RISC-V assembly, binary machine language, a hardware architecture block diagram of the processor datapath and memory interfaces, and a logic-circuit level with gate-level schematics. Arrows or grouping show that each upper layer compiles or refines into the next, ending at physical gates that implement the ISA.](/learn/cs61c/assets/c-basics-great-idea-abstraction.webp)
 
 *Great Idea #1: Abstraction. Anything can be a number (i.e., string of bits): data, instructions, etc.*
 
@@ -175,16 +175,16 @@ We will discuss this as a four-stage process ("CALL": Compile, Assemble, Link, L
 
 With this two-step process, when coding in C you can experience two categories of errors.
 
-**Compile-time errors** are often syntax-based, e.g., you forget a semicolon. Because C is a type-based language, compile-time errors will also arise if you use an invalid operation on a particular variable. For example, the division operator (`/`) is not defined for [pointer variable types](#sec-pointers), which store addresses, and a program that tries to do so will trigger an error at compile time.
+**Compile-time errors** are often syntax-based, e.g., you forget a semicolon. Because C is a type-based language, compile-time errors will also arise if you use an invalid operation on a particular variable. For example, the division operator (`/`) is not defined for [pointer variable types](/courses/cs61c/learn/lec04#learning-outcomes-1), which store addresses, and a program that tries to do so will trigger an error at compile time.
 
 **Runtime errors** occur during the execution of the program. The most common runtime error is a **segfault**, or a segmentation fault. A segfault occurs when you try to access a piece of memory that "does not belong to you."
 
 When programming in C, there are many ways that segfaults can occur. It is important to note that depending on your exact program, not every case below may cause segfaults!
 
-1. Dereferencing a null pointer. This will  _always_ trigger a segfault. Read more about [pointers](#sec-pointers).
-1. Attempting to write to read-only memory. This will _always_ trigger a segfault. Read more about [memory layout](#sec-mem-layout), and see an example when we discuss [strings](#sec-strings).
-1. Accessing an out-of-bounds index on an array. The index at which a segfault will occur is somewhat unpredictable, hence the security risks of [buffer overflow](#sec-array).
-1. Accessing a pointer to the heap that has previously been `free`'d. This is implementation-dependent; read more about [the heap](#sec-heap).
+1. Dereferencing a null pointer. This will  _always_ trigger a segfault. Read more about [pointers](/courses/cs61c/learn/lec04#learning-outcomes-1).
+1. Attempting to write to read-only memory. This will _always_ trigger a segfault. Read more about [memory layout](#learning-outcomes), and see an example when we discuss [strings](/courses/cs61c/learn/lec04#learning-outcomes-3).
+1. Accessing an out-of-bounds index on an array. The index at which a segfault will occur is somewhat unpredictable, hence the security risks of [buffer overflow](/courses/cs61c/learn/lec04#learning-outcomes-2).
+1. Accessing a pointer to the heap that has previously been `free`'d. This is implementation-dependent; read more about [the heap](/courses/cs61c/learn/lec05#learning-outcomes-2).
 1. Many other potential cases!
 
 The list above will seem like a disjoint list of facts, particularly for students unfamiliar with C. We recommend you return to this list once you have read more about pointers, arrays, and memory layout.
@@ -234,7 +234,7 @@ public class HelloWorld {
 
 #### Run Demo
 
-The below instructions are mostly for reference.  Refer to [this section](#compile-vs-interpret-sec) to understand details.
+The below instructions are mostly for reference.  Refer to [this section](#learning-outcomes-1) to understand details.
 
 > **Note:** Compile and run C
 >
@@ -302,7 +302,7 @@ tab-c-vs-java below is adapted from the [C Programming vs. Java Programming](htt
     Java is an object-oriented language; C is mostly a functional language. In C, the core idea is the function, whereas in Java, it’s the class or abstract data type. While it is possible to write object-like code in C, if programs required objects then you should really be using C++.
 
 [^compile-vs-interpret]:
-    We've discussed this in detail in a [previous section](#compile-vs-interpret-sec).
+    We've discussed this in detail in a [previous section](#learning-outcomes-1).
 
 [^dmm]:
     Java manages memory for you with garbage collection. In C, all the safety belts and padded rooms are gone; you do all the memory management yourself, and you can get in trouble very quickly. More next time.
@@ -319,7 +319,7 @@ tab-c-vs-java below is adapted from the [C Programming vs. Java Programming](htt
 
 [^camelcase]: [Wikipedia](https://en.wikipedia.org/wiki/Camel_case)
 
-**2. Command-line arguments**: In our [`hello_world.c`](#hello_world_c) program, the `main` function can take in command-line arguments with two parameters:
+**2. Command-line arguments**: In our [`hello_world.c`](#hello-world) program, the `main` function can take in command-line arguments with two parameters:
 
 * `argc` is an integer count of how many arguments you have. The executable itself counts as one argument. If you run something like `./hello_world my_file`, `argc` is `2`.
 * `argv`: is a pointer to an array of the arguments themselves, as C strings. We discuss pointers, arrays, and strings in more detail next time. For now, if you run `./hello_world my_file`, the first[^zero-index] argument is the path of the program itself (`./hello_world`) and the second argument is the string `my_file`.
@@ -401,7 +401,7 @@ A variable's type is fixed at compile-time and cannot change for the duration of
 
 `uint16_t y = 38;`
 
-* `y` stores a 16-bit unsigned integer. (See [below](#inttypes) regarding `uint16_t`)
+* `y` stores a 16-bit unsigned integer. (See [below](#sizes-of-integer-types) regarding `uint16_t`)
 * `y` is initialized to a 16-bit unsigned representation of 38, i.e., the 16 bits `0000 0000 0010 0110`.
 
 #### `sizeof`
@@ -413,7 +413,7 @@ A variable's type is fixed at compile-time and cannot change for the duration of
 > `sizeof(arg)` is **not a function call**! Instead, the C compiler resolves every `sizeof(arg)` value to the size of a data type or variable `arg`, in **bytes** and continues compiling the resulting program.
 >
 
-While types of variables can't change, you can typecast values and define new variable types. This is discussed in the [laundry list](sec-laundry-list=).
+While types of variables can't change, you can typecast values and define new variable types. This is discussed in the [laundry list](#learning-outcomes-4).
 
 #### Sizes of Integer Types
 
@@ -652,7 +652,7 @@ My strong recommendation: don't peek under the hood to find out what those bits 
 
 Very similar to Java. Not much to say here beyond two items:
 
-**Curly braces**: Bodies of if-else conditionals and loops can be surrounded by curly braces or stand-alone. See the [previous section](#c-vs-java-sec).
+**Curly braces**: Bodies of if-else conditionals and loops can be surrounded by curly braces or stand-alone. See the [previous section](#c-vs-java-1).
 
 **While loops**: In addition to the standard `while` loop, C also has the `do-while` loop:
 

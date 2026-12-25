@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc097b",
-  "title": "Exponential",
+  "title": "指数",
+  "titleEn": "Exponential",
   "kind": "io",
   "languages": [
     "c",

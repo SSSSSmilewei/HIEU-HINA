@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-417a",
-  "title": "Elimination",
+  "title": "淘汰赛",
+  "titleEn": "Elimination",
   "kind": "io",
   "languages": [
     "c",

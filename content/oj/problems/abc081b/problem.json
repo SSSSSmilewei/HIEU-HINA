@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc081b",
-  "title": "Shift only",
+  "title": "只做移位",
+  "titleEn": "Shift only",
   "kind": "io",
   "languages": [
     "c",

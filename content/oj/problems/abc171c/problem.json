@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc171c",
-  "title": "One Quadrillion and One Dalmatians",
+  "title": "一千万亿零一只斑点狗",
+  "titleEn": "One Quadrillion and One Dalmatians",
   "kind": "io",
   "languages": [
     "c",

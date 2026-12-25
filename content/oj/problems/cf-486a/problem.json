@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-486a",
-  "title": "Calculating Function",
+  "title": "计算函数",
+  "titleEn": "Calculating Function",
   "kind": "io",
   "languages": [
     "c",

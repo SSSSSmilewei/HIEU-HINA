@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-606a",
-  "title": "Magic Spheres",
+  "title": "魔法球",
+  "titleEn": "Magic Spheres",
   "kind": "io",
   "languages": [
     "c",

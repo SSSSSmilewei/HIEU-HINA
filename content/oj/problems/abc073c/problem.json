@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc073c",
-  "title": "Write and Erase",
+  "title": "写与擦",
+  "titleEn": "Write and Erase",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-764a",
-  "title": "Taymyr is calling you",
+  "title": "Taymyr 在呼叫你",
+  "titleEn": "Taymyr is calling you",
   "kind": "io",
   "languages": [
     "c",

@@ -4,7 +4,7 @@
   "title": "新手知识块",
   "summary": "零基础到能独立写完一个小项目",
   "audience": "大一、没写过程序或只写过一点",
-  "intro": "先学会用电脑干活，再上一门完整的编程入门课，最后用数据结构把基础打牢。每一步都只挑一门，学完再去下一个知识块。\n\n不知道选哪门时：**CS50x** 最友好，讲义、练手题都在站内；**CS61A** 更硬核，适合想打牢编程思维的同学。",
+  "intro": "这是协会推荐的唯一一条入门顺序，和首页、新生任务一致：先读前言，再学第一门课 CS50x，接着用 Missing Semester 学会命令行和 Git，然后学 CS61A 打牢编程思维，最后学数据结构。学完再去下一个知识块。\n\n已经有编程基础的同学，可以跳过 CS50x，直接从第三步或第四步开始。",
   "nodes": [
     {
       "id": "goal",
@@ -45,7 +45,26 @@
       ]
     },
     {
-      "title": "② 会用电脑写程序",
+      "title": "② 第一门课：CS50x",
+      "note": "协会全体成员的第一门课",
+      "children": [
+        {
+          "course": "cs50x",
+          "note": "讲义和练手题都在站内，C → Python → SQL → Web"
+        },
+        {
+          "course": "cs50p",
+          "optional": true,
+          "note": "选学：只想先学 Python 时看"
+        }
+      ],
+      "id": "first",
+      "pre": [
+        "start"
+      ]
+    },
+    {
+      "title": "③ 会用电脑写程序",
       "note": "命令行、编辑器、Git：后面每门课都要用",
       "children": [
         {
@@ -71,34 +90,24 @@
       ],
       "id": "tools",
       "pre": [
-        "start"
+        "first"
       ]
     },
     {
-      "title": "③ 第一门编程课",
-      "pick": 1,
-      "note": "三门选一门",
+      "title": "④ 编程思维：CS61A",
       "children": [
         {
-          "course": "cs50x",
-          "note": "推荐：站内全文 + 练手题，C → Python → SQL → Web"
-        },
-        {
           "course": "cs61a",
-          "note": "Python + 函数式思维，作业质量很高"
-        },
-        {
-          "course": "cs50p",
-          "note": "只想先学 Python 的话"
+          "note": "Python 与函数式思维，作业和项目都在站内完成"
         }
       ],
-      "id": "first",
+      "id": "cs61a",
       "pre": [
         "tools"
       ]
     },
     {
-      "title": "④ 数据结构",
+      "title": "⑤ 数据结构",
       "pick": 1,
       "children": [
         {
@@ -112,8 +121,9 @@
       ],
       "id": "ds",
       "pre": [
-        "first"
-      ]
+        "cs61a"
+      ],
+      "note": "两门选一门"
     },
     {
       "title": "顺手补的数学",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-992b",
-  "title": "Nastya Studies Informatics",
+  "title": "Nastya 学习信息学",
+  "titleEn": "Nastya Studies Informatics",
   "kind": "io",
   "languages": [
     "c",

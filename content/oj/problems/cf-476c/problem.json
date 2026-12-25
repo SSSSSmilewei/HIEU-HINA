@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-476c",
-  "title": "Dreamoon and Sums",
+  "title": "Dreamoon 与求和",
+  "titleEn": "Dreamoon and Sums",
   "kind": "io",
   "languages": [
     "c",

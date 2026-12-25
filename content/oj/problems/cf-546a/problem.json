@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-546a",
-  "title": "Soldier and Bananas",
+  "title": "士兵与香蕉",
+  "titleEn": "Soldier and Bananas",
   "kind": "io",
   "languages": [
     "c",

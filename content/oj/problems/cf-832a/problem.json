@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-832a",
-  "title": "Sasha and Sticks",
+  "title": "Sasha 与木棍",
+  "titleEn": "Sasha and Sticks",
   "kind": "io",
   "languages": [
     "c",

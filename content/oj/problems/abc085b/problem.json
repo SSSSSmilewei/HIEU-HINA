@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc085b",
-  "title": "Kagami Mochi",
+  "title": "镜饼",
+  "titleEn": "Kagami Mochi",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "sortings",
     "implementation"
   ],
-  "statementEn": "An $X-layered$ kagami $mochi (X$ ≥ $1) is$ a pile of X round $mochi (rice$ $cake) stacked$ vertically where each $mochi (except$ the bottom $one) has$ a smaller diameter than that of the mochi directly below it. For example, if you stack three mochi with diameters of 10, 8 and 6 centimeters from bottom to top in this order, you have a $3-layered$ kagami mochi; if you put just one mochi, you have a $1-layered$ kagami mochi.\n\nLunlun the dachshund has N round mochi, and the diameter of the $i-th$ mochi is d_i centimeters. When we make a kagami mochi using some or all of them, at most how many layers can our kagami mochi have?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nd_1\n:\nd_N\n\n### Output\n\nPrint the maximum number of layers in a kagami mochi that can be made.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n10\n8\n8\n6\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n3\n15\n15\n15\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n7\n50\n30\n50\n100\n50\n80\n30\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ N ≤ 100\n* 1 ≤ d_i ≤ 100\n* All input values are integers.\n",
+  "statementEn": "An X-layered kagami mochi $(X ≥ 1)$ is a pile of X round mochi (rice cake) stacked vertically where each mochi (except the bottom one) has a smaller diameter than that of the mochi directly below it. For example, if you stack three mochi with diameters of 10, 8 and 6 centimeters from bottom to top in this order, you have a 3-layered kagami mochi; if you put just one mochi, you have a 1-layered kagami mochi.\n\nLunlun the dachshund has N round mochi, and the diameter of the i-th mochi is $d_i$ centimeters. When we make a kagami mochi using some or all of them, at most how many layers can our kagami mochi have?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nd_1\n:\nd_N\n\n### Output\n\nPrint the maximum number of layers in a kagami mochi that can be made.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4\n10\n8\n8\n6\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n3\n15\n15\n15\n\nOutput:\n1\n```\n\n**Example 3**\n\n```text\nInput:\n7\n50\n30\n50\n100\n50\n80\n30\n\nOutput:\n4\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ N ≤ 100\n* 1 ≤ d_i ≤ 100\n* All input values are integers.\n",
   "rating": 600
 }

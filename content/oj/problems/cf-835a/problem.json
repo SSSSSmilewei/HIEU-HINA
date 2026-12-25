@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-835a",
-  "title": "Key races",
+  "title": "键盘竞速",
+  "titleEn": "Key races",
   "kind": "io",
   "languages": [
     "c",

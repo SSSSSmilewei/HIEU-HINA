@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc144c",
-  "title": "Walk on Multiplication Table",
+  "title": "乘法表上的行走",
+  "titleEn": "Walk on Multiplication Table",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "number theory",
     "math"
   ],
-  "statementEn": "Takahashi is standing on a multiplication table with infinitely many rows and columns.\n\nThe $square (i$,$j) contains$ the integer $i \\times j$. Initially, Takahashi is standing $at (1$,$1)$.\n\nIn one move, he can move $from (i$,$j) to$ $either (i+1$,$j) or (i$,$j+1)$.\n\nGiven an integer N, find the minimum number of moves needed to reach a square that contains N.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the minimum number of moves needed to reach a square that contains the integer N.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n50\n\nOutput:\n13\n```\n\n**Example 3**\n\n```text\nInput:\n10000000019\n\nOutput:\n10000000018\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq N \\leq 10^{12}$\n* N is an integer.\n",
+  "statementEn": "Takahashi is standing on a multiplication table with infinitely many rows and columns.\n\nThe square $(i,j)$ contains the integer $i \\times j$. Initially, Takahashi is standing at (1,1).\n\nIn one move, he can move from $(i,j)$ to either $(i+1,j)$ or $(i,j+1)$.\n\nGiven an integer N, find the minimum number of moves needed to reach a square that contains N.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the minimum number of moves needed to reach a square that contains the integer N.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n50\n\nOutput:\n13\n```\n\n**Example 3**\n\n```text\nInput:\n10000000019\n\nOutput:\n10000000018\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq N \\leq 10^{12}$\n* N is an integer.\n",
   "rating": 800
 }

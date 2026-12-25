@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-495a",
-  "title": "Digital Counter",
+  "title": "数字计数器",
+  "titleEn": "Digital Counter",
   "kind": "io",
   "languages": [
     "c",

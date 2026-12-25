@@ -19,11 +19,11 @@
 
 数据**多路选择器**，通常称为 **mux** 或**选择器**，是一种从一组输入值中选择其输出值的电路。下面是两个 mux 电路。
 
-![1 位 2 选 1 多路选择器符号，数据输入为 a 和 b，选择输入为 s，输出为 y。](https://notes.cs61c.org/content/sds-blocks/images/mux-2.png)
+![1 位 2 选 1 多路选择器符号，数据输入为 a 和 b，选择输入为 s，输出为 y。](/learn/cs61c/assets/sds-blocks-mux-2.webp)
 
 *一个 1 位宽的 2 选 1 MUX。*
 
-![n 位 2 选 1 多路选择器符号，n 位输入为 A 和 B，1 位选择输入为 s，n 位输出为 Y。](https://notes.cs61c.org/content/sds-blocks/images/mux-n.png)
+![n 位 2 选 1 多路选择器符号，n 位输入为 A 和 B，1 位选择输入为 s，n 位输出为 Y。](/learn/cs61c/assets/sds-blocks-mux-n.webp)
 
 *一个 n 位宽的 2 选 1 MUX。*
 
@@ -43,7 +43,7 @@ fig-mux-n 展示了一个 **n 位宽**、**2 选 1** 的 MUX 电路：
 * 它的位宽为 n 位，因为所有数据信号（`A` 和 `B`）的宽度都是 n 位。
 * `s` 信号仍然是 1 位宽，因为它必须在 2 个输入之间进行选择。
 
-例如，[1 位宽的 2 选 1 多路选择器](#fig-mux-2) 的功能可以用两条规则来描述：
+例如，[1 位宽的 2 选 1 多路选择器](#多路选择器) 的功能可以用两条规则来描述：
 
 $$
 \texttt{y} = 
@@ -69,7 +69,7 @@ $$
 > **注**：显示答案
 >
 
-![32 位 4 选 1 多路选择器模块，具有四个 32 位数据输入 A、B、C、D，一个 2 位选择信号 S，以及单个 n 位输出 Y。](https://notes.cs61c.org/content/sds-blocks/images/mux-4.png)
+![32 位 4 选 1 多路选择器模块，具有四个 32 位数据输入 A、B、C、D，一个 2 位选择信号 S，以及单个 n 位输出 Y。](/learn/cs61c/assets/sds-blocks-mux-4.webp)
 
 *32 位 4 选 1 多路选择器电路。*
 
@@ -99,7 +99,7 @@ $$ y = \overline{s} a + s b $$
 >
 > fig-mux-2-circuit 展示了 1 位宽、2 选 1 多路选择器的逻辑门图，其输入为 `a` 和 `b`，输出为 `c`。下方，$c = \overline{s} a + s b$。
 
-![门级 1 位 2 选 1 多路选择器，实现 c 等于（非 s 与 a）或（s 与 b）。](https://notes.cs61c.org/content/sds-blocks/images/mux-2-circuit.png)
+![门级 1 位 2 选 1 多路选择器，实现 c 等于（非 s 与 a）或（s 与 b）。](/learn/cs61c/assets/sds-blocks-mux-2-circuit.webp)
 
 *1 位宽、2 选 1 多路选择器的门级图。*
 
@@ -123,7 +123,7 @@ $$ y = \overline{s} a + s b $$
 
 > **注**：显示布尔代数解释
 >
-> 为了得到逻辑方程以及相关的门级电路图，我们可以应用[上一章](#sec-boolean-algebra)中学习过的技术。我们写出乘积之和规范形式，并通过代数运算进行化简：
+> 为了得到逻辑方程以及相关的门级电路图，我们可以应用[上一章](/courses/cs61c/learn/lec17#学习成果-1)中学习过的技术。我们写出乘积之和规范形式，并通过代数运算进行化简：
 >
 $$
 \begin{aligned}
@@ -142,13 +142,13 @@ $$
 
 我们常常需要扩展多路选择器的数据输入数量。例如，考虑 fig-mux-4-bits 中的 4 选 1 多路选择器：
 
-![1 位宽 4 选 1 多路选择器符号，输入为 a 到 d，选择位为 s1 s0，输出为 1 位 e。](https://notes.cs61c.org/content/sds-blocks/images/mux-4-bits.png)
+![1 位宽 4 选 1 多路选择器符号，输入为 a 到 d，选择位为 s1 s0，输出为 1 位 e。](/learn/cs61c/assets/sds-blocks-mux-4-bits.webp)
 
 *一个 1 位宽的 4 选 1 MUX。*
 
 fig-mux-4-block 展示了如何通过将较小的 MUX 连接起来构成这个更大的 MUX。
 
-![由三个 2 选 1 MUX 构成的 4 选 1 MUX。最初，两个 2 选 1 MUX 由选择位 s0 选择，其输出送入第三个 2 选 1 MUX，该 MUX 使用选择位 s1 得到最终结果输出 e。](https://notes.cs61c.org/content/sds-blocks/images/mux-4-block.png)
+![由三个 2 选 1 MUX 构成的 4 选 1 MUX。最初，两个 2 选 1 MUX 由选择位 s0 选择，其输出送入第三个 2 选 1 MUX，该 MUX 使用选择位 s1 得到最终结果输出 e。](/learn/cs61c/assets/sds-blocks-mux-4-block.webp)
 
 *4 选 1 多路选择器（MUX）电路图。*
 
@@ -189,9 +189,9 @@ $$
 
 >
 
-fig-add-sub-block 展示了我们[基本 ALU](#sec-alu)中使用的加法/减法模块：
+fig-add-sub-block 展示了我们[基本 ALU](#学习目标-1)中使用的加法/减法模块：
 
-![带有 32 位输入 A 和 B、控制信号 SUB、32 位输出 Y 以及溢出标志的加法器-减法器模块。](https://notes.cs61c.org/content/sds-blocks/images/adder-sub-block.png)
+![带有 32 位输入 A 和 B、控制信号 SUB、32 位输出 Y 以及溢出标志的加法器-减法器模块。](/learn/cs61c/assets/sds-blocks-adder-sub-block.webp)
 
 *加法器/减法器模块。*
 
@@ -204,7 +204,7 @@ fig-add-sub-block 展示了我们[基本 ALU](#sec-alu)中使用的加法/减法
 
 当 SUB=1 时，该电路执行减法 `A - B`。当 SUB=0 时，该电路执行加法 `A + B`。
 
-标记为 **overflow** 的“特殊”输出用于指示[整数溢出](#sec-integer-overflow)。在执行加法或减法时，如果结果太大而无法放入 32 位，则该输出将为 1。我们[稍后](#sec-adder-overflow)会回到这一事实。
+标记为 **overflow** 的“特殊”输出用于指示[整数溢出](/courses/cs61c/learn/lec02#整数溢出)。在执行加法或减法时，如果结果太大而无法放入 32 位，则该输出将为 1。我们[稍后](#溢出)会回到这一事实。
 
 为了设计我们的加法器/减法器电路，我们将首先研究加法器电路的设计，然后再扩展它，使其也能执行减法。
 
@@ -216,7 +216,7 @@ fig-add-sub-block 展示了我们[基本 ALU](#sec-alu)中使用的加法/减法
 部分，然后将它们连接在一起，构成整个宽加法器。
 
 [^strawman]: 维基百科：[稻草人](https://en.wikipedia.org/wiki/Straw_man)
-[^cl-practice]: 如[上一章](#sec-cl-practice)所讨论的：从真值表开始，写出规范布尔方程，然后化简。
+[^cl-practice]: 如[上一章](/courses/cs61c/learn/lec17#学习成果-2)所讨论的：从真值表开始，写出规范布尔方程，然后化简。
 
 > **注意**：级联 1 位加法器
 > 与其为真值表计算规范形式，不如将 n 位加法器分解为 1 位加法器的**级联**。
@@ -266,7 +266,7 @@ $$
 
 我们通过考虑第零个位置（最低有效级）的加法器，来建立实现 1 位加法器的直觉。它计算最低有效结果位 $\texttt{y}_{\texttt{0}}$，以及最低有效级的**进位输出**位 $\texttt{c}_{\texttt{1}}$。
 
-![1 位加法器模块，展示 a0 与 b0 之间的一次按位加法，产生输出 y0 和进位位 c1，后者将包含在下一次单个位加法中。左侧描绘了完整写出的 4 位 a 与 4 位 b 之间的 4 位加法，结果为 4 位 y。在 a0 与 b0 之间的第一次单个位加法中没有进位输入位。](https://notes.cs61c.org/content/sds-blocks/images/adder-1-zero.png)
+![1 位加法器模块，展示 a0 与 b0 之间的一次按位加法，产生输出 y0 和进位位 c1，后者将包含在下一次单个位加法中。左侧描绘了完整写出的 4 位 a 与 4 位 b 之间的 4 位加法，结果为 4 位 y。在 a0 与 b0 之间的第一次单个位加法中没有进位输入位。](/learn/cs61c/assets/sds-blocks-adder-1-zero.webp)
 
 *第零个位置中的 1 位加法器，_没有_进位输入位。*
 
@@ -295,7 +295,7 @@ $$
 
 接下来，考虑下一个更高有效位阶段（以及所有后续阶段）的逻辑：
 
-![位 a1 与 b1 之间的单比特加法，带有来自前一次加法的进位位 c1，并产生和位 y1 以及第二个进位输出位 c2。](https://notes.cs61c.org/content/sds-blocks/images/adder-1-one.png)
+![位 a1 与 b1 之间的单比特加法，带有来自前一次加法的进位位 c1，并产生和位 y1 以及第二个进位输出位 c2。](/learn/cs61c/assets/sds-blocks-adder-1-one.webp)
 
 *第一个位置中的 1 位加法器，_带有_进位输入位。*
 
@@ -337,14 +337,14 @@ $$
 >
 > 仔细检查真值表，你会注意到：
 >
-> * **结果位** $\texttt{y}_{\texttt{1}}$：和输出是**三个输入的 XOR**。回想一下，[N 位 XOR](#sec-n-xor) 在输入中 1 的个数为奇数时为 1。
-> * **进位输出位** $\texttt{c}_{\texttt{2}}$：进位输出函数是**多数函数**。回想一下，[三输入多数电路](#sec-majority-circuit) 在其输入中 1 的个数大于 0 的个数时为 1。
+> * **结果位** $\texttt{y}_{\texttt{1}}$：和输出是**三个输入的 XOR**。回想一下，[N 位 XOR](/courses/cs61c/learn/lec17#n-输入逻辑门) 在输入中 1 的个数为奇数时为 1。
+> * **进位输出位** $\texttt{c}_{\texttt{2}}$：进位输出函数是**多数函数**。回想一下，[三输入多数电路](/courses/cs61c/learn/lec17#示例多数电路) 在其输入中 1 的个数大于 0 的个数时为 1。
 
 #### 一般情况
 
 最后让我们考虑第 i{sup}`th` 位的逻辑，其中 $i = 0, ..., n-1$ 用于 $n$ 位宽加法。我们将把加法运算的一个阶段（或一列）的操作封装成一个小块，如图 fig-adder-1-i 所示：
 
-![第 i 个全加器块的通用图示，输入为 ai、bi 和进位位 ci，输出为 yi 和 c_i+1。这展示了 n 位乘 n 位求和中的一个中间单比特加法步骤。](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i.png)
+![第 i 个全加器块的通用图示，输入为 ai、bi 和进位位 ci，输出为 yi 和 c_i+1。这展示了 n 位乘 n 位求和中的一个中间单比特加法步骤。](/learn/cs61c/assets/sds-blocks-adder-1-i.webp)
 
 *第 i{sup}`th` 个位置上的 1 位加法器，_带_进位输入位。*
 
@@ -352,7 +352,7 @@ $$
 
 1 位加法器内部的门级电路图见 fig-adder-1-i-circuit。逻辑方程可以通过我们之前的讨论进行模式匹配得到，即 Equation eq-adder-1-i。
 
-![使用 XOR 计算求和位、并使用由 3 个 AND 门和一个 OR 门组成的组合逻辑计算进位输出位的门级全加器实现。](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i-circuit.png)
+![使用 XOR 计算求和位、并使用由 3 个 AND 门和一个 OR 门组成的组合逻辑计算进位输出位的门级全加器实现。](/learn/cs61c/assets/sds-blocks-adder-1-i-circuit.webp)
 
 *1 位加法器电路。*
 
@@ -376,19 +376,19 @@ $$
 
 我们加法器电路设计的下一步，是把一组 1 位加法器连接起来，构成一个 **n 位加法器**。我们只需要把一级的进位输出接到下一级的进位输入，从最低有效位到最高有效位，如图 fig-cascade-add 所示：
 
-![由 1 位加法器从第 0 位到第 n-1 位级联而成的行波进位 n 位加法器，初始进位输入位 c0 接低电平。](https://notes.cs61c.org/content/sds-blocks/images/cascade-add.png)
+![由 1 位加法器从第 0 位到第 n-1 位级联而成的行波进位 n 位加法器，初始进位输入位 c0 接低电平。](/learn/cs61c/assets/sds-blocks-cascade-add.webp)
 
 *(不完整) 级联 n 位加法器。进位输入位 c{sub}`0` 被置为 GND，但进位输出位 c{sub}`n` 目前未使用。*
 
 输入施加在顶部，并且在 _经过一定延迟后_——该延迟与各块逻辑门的延迟以及进位从一级到下一级的延迟有关——最终结果出现在底部。
 
-**进位输入位 c{sub}`0` 该怎么处理？** 为了使加法器产生正确结果，请自己确认 c{sub}`0` 必须连接到逻辑 0 的源（在电路中为 GND）。但当我们下面讨论[减法器](#sec-subtractor)时，会发现对 c{sub}`0` 可以做更有趣的事情。
+**进位输入位 c{sub}`0` 该怎么处理？** 为了使加法器产生正确结果，请自己确认 c{sub}`0` 必须连接到逻辑 0 的源（在电路中为 GND）。但当我们下面讨论[减法器](#减法器)时，会发现对 c{sub}`0` 可以做更有趣的事情。
 
 **进位输出位 c{sub}`n` 该怎么处理？** 最高有效级产生的进位输出 c{sub}`n` 可以用作结果的第 (n+1){sup}`th` 位（记住，两个 n 位数相加可能得到 (n+1) 位的结果）。然而，在加法器的大多数用途中，我们必须生成 n 位结果。例如，RV32I 寄存器只能存储 32 位，因此 add 指令的结果必须是 32 位数。在这种情况下，我们必须发出 **溢出** 信号，我们接下来讨论这一点。
 
 #### 溢出
 
-正如我们在最初的[加法器/减法器设计](#fig-add-sub-block)中讨论的那样，必须生成溢出输出，以指示结果何时无法放入 n 位。回想[前面的章节](#sec-integer-overflow)，两个负数相加或两个正数相加时可能发生溢出。
+正如我们在最初的[加法器/减法器设计](#学习目标)中讨论的那样，必须生成溢出输出，以指示结果何时无法放入 n 位。回想[前面的章节](/courses/cs61c/learn/lec02#整数溢出)，两个负数相加或两个正数相加时可能发生溢出。
 
 关于此电路中的加法，我们可以做出以下观察。记住，最高有效级是与符号位相关联的那一级，即第 n-1 级。
 
@@ -398,7 +398,7 @@ $$
 
 我们在 fig-2bit-add-overflow-table 中用 2 位加法器演示这一直觉。
 
-![展示 2 位加法在不同进位位和有符号解释下产生不同输出的表格图，突出用于推理溢出的情况。](https://notes.cs61c.org/content/sds-blocks/images/2bit-add-overflow-table.png)
+![展示 2 位加法在不同进位位和有符号解释下产生不同输出的表格图，突出用于推理溢出的情况。](/learn/cs61c/assets/sds-blocks-2bit-add-overflow-table.webp)
 
 *2 位加法器溢出表图。三个高亮的加法发生溢出并产生错误结果。*
 
@@ -407,7 +407,7 @@ $$
 > fig-2bit-add-overflow-overview 提供了使用 2 位数 `A` 和 `B` 进行加法的高层概念。在相加整数时，请记住左侧的整数轮。
 >
 
-![左侧在数值轮上展示 2 位有符号加法的结果，包括回绕行为。右侧展示类似的 2 位有符号加法表，显示各种输出可能性及其十进制解释。](https://notes.cs61c.org/content/sds-blocks/images/2bit-add-overflow-overview.png)
+![左侧在数值轮上展示 2 位有符号加法的结果，包括回绕行为。右侧展示类似的 2 位有符号加法表，显示各种输出可能性及其十进制解释。](/learn/cs61c/assets/sds-blocks-2bit-add-overflow-overview.webp)
 
 *高层 2 位加法器溢出表图。*
 
@@ -430,7 +430,7 @@ $$ \texttt{overflow} = \texttt{c}_{\texttt{n}} XOR \texttt{c}_{\texttt{n-1}} $$
 
 fig-cascade-add-overflow 展示了我们完整的 n 位加法器：
 
-![完整的行波进位加法器，由针对位 a0 和 b0 直到 a_n-1 和 b_n-1 的顺序单比特加法器块表示。溢出检测在针对位 a_n-1 和 b_n-1 的加法器逻辑之后计算，使用一个 XOR 门，其输入为来自最终加法器块之前的 c_n 和 c_n-1。](https://notes.cs61c.org/content/sds-blocks/images/cascade-add-overflow.png)
+![完整的行波进位加法器，由针对位 a0 和 b0 直到 a_n-1 和 b_n-1 的顺序单比特加法器块表示。溢出检测在针对位 a_n-1 和 b_n-1 的加法器逻辑之后计算，使用一个 XOR 门，其输入为来自最终加法器块之前的 c_n 和 c_n-1。](/learn/cs61c/assets/sds-blocks-cascade-add-overflow.webp)
 
 *带溢出的级联 n 位加法器。*
 
@@ -438,7 +438,7 @@ fig-cascade-add-overflow 展示了我们完整的 n 位加法器：
 
 我们之前提到，加法和减法密切相关，因此我们会预期它们各自的电路相似。因此，我们可以在加法电路的基础上集成减法，从而同时服务于这两个目的。
 
-正如我们在最初的[加法器/减法器设计](#fig-add-sub-block)中讨论的，控制位 SUB 指示加/减块是否应执行减法。我们注意到，由于补码，以下关系成立：
+正如我们在最初的[加法器/减法器设计](#学习目标)中讨论的，控制位 SUB 指示加/减块是否应执行减法。我们注意到，由于补码，以下关系成立：
 
 * 当 SUB=0 时，电路执行加法 `A + B`。
 * 当 SUB=1 时，电路执行减法 `A - B`。以下陈述等价：
@@ -463,7 +463,7 @@ fig-cascade-add-overflow 展示了我们完整的 n 位加法器：
 > **提示**：将 SUB 与 B 的各位进行 XOR
 > 减法所需的另一项扩展是，在将 B 的所有位送入加法器顶部之前先将其全部取反。当然，我们希望取反操作是**有条件的**，取决于我们希望电路执行哪种操作：ADD 或 SUB。
 >
-> 再一次，我们求助于老朋友 XOR 门。如果以正确的方式来看，XOR 门就是一个条件反相器（复习你的[按位运算的性质](#sec-bitwise-props)！）。
+> 再一次，我们求助于老朋友 XOR 门。如果以正确的方式来看，XOR 门就是一个条件反相器（复习你的[按位运算的性质](/courses/cs61c/learn/lec06#按位运算的性质)！）。
 >
 > * 如果 XOR 门的一个输入为 0，则输出取另一个输入的值。
 > * 另一方面，如果 XOR 门的一个输入为 1，则另一个输入会**取反**后通过。
@@ -472,7 +472,7 @@ fig-cascade-add-overflow 展示了我们完整的 n 位加法器：
 
 扩展后的加法器设计如下所示。当输入 SUB 为 1 时，该模块执行减法；当 SUB=0 时，该模块执行加法。
 
-![同样的带溢出检测的 n 位加法器电路，但现在采用减法器设计，使用 XOR 门根据控制输入 SUB 有条件地对 B 取反，而 SUB 决定初始进位输入位 c0。](https://notes.cs61c.org/content/sds-blocks/images/nbit-add-sub.png)
+![同样的带溢出检测的 n 位加法器电路，但现在采用减法器设计，使用 XOR 门根据控制输入 SUB 有条件地对 B 取反，而 SUB 决定初始进位输入位 c0。](/learn/cs61c/assets/sds-blocks-nbit-add-sub.webp)
 
 *N 位加法器/减法器设计电路图。*
 
@@ -512,13 +512,13 @@ fig-cascade-add-overflow 展示了我们完整的 n 位加法器：
 * 一个宽度为 32-bit 的数据输出，`R`；以及
 * 一个宽度为 2-bit 的控制输入，`S`
 
-![基本 ALU 模块符号，具有 32-bit 输入 A 和 B、2-bit 控制 S 以及 32-bit 结果 R。黑盒 ALU 符号可以由加法、减法、AND、OR 等操作组成。](https://notes.cs61c.org/content/sds-blocks/images/alu.png)
+![基本 ALU 模块符号，具有 32-bit 输入 A 和 B、2-bit 控制 S 以及 32-bit 结果 R。黑盒 ALU 符号可以由加法、减法、AND、OR 等操作组成。](/learn/cs61c/assets/sds-blocks-alu.webp)
 
 *基本 ALU：ADD、SUB、AND 和 OR*
 
 > **提示**：ALU 的输入 S 是什么？
 >
-> S 是一个选择器，用于指示 ALU 要执行四种可能操作中的哪一种（参见[前面的章节](#sec-mux) 中关于多路选择器的内容）。通常，S 输入将由处理器根据当前正在处理器上执行的指令的操作来控制（对于 RISC-V R 型指令，是 `func7` 和 `func3` 字段）。
+> S 是一个选择器，用于指示 ALU 要执行四种可能操作中的哪一种（参见[前面的章节](#学习成果) 中关于多路选择器的内容）。通常，S 输入将由处理器根据当前正在处理器上执行的指令的操作来控制（对于 RISC-V R 型指令，是 `func7` 和 `func3` 字段）。
 >
 
 在我们的基本 ALU 中，S 用于选择 R 作为四种运算之一：
@@ -538,11 +538,11 @@ $$
 
 我们简单 ALU 的内部设计如图 fig-alu-circuit 所示：
 
-![内部 ALU 数据通路，显示并行的 AND、OR 和加/减法模块。一个 4 选 1 多路选择器从并行逻辑模块的输出中选择最终的 32-bit 结果。](https://notes.cs61c.org/content/sds-blocks/images/simple-alu.png)
+![内部 ALU 数据通路，显示并行的 AND、OR 和加/减法模块。一个 4 选 1 多路选择器从并行逻辑模块的输出中选择最终的 32-bit 结果。](/learn/cs61c/assets/sds-blocks-simple-alu.webp)
 
 *包含三个模块（AND、OR、加/减法）和一个 4 选 1 多路选择器的基本 ALU 电路。*
 
-对于我们的简单 ALU，我们将需要一个加/减法模块、一个 AND 模块和一个 OR 模块。这些模块中的每一个都将接收两个 32-bit 输入并产生一个 32-bit 输出。关于实现这些模块的更多内容，请参阅[下文](#sec-alu-internal)。
+对于我们的简单 ALU，我们将需要一个加/减法模块、一个 AND 模块和一个 OR 模块。这些模块中的每一个都将接收两个 32-bit 输入并产生一个 32-bit 输出。关于实现这些模块的更多内容，请参阅[下文](#实现内部模块)。
 
 > **注**：更多解释
 >
@@ -567,7 +567,7 @@ $$
 
 * AND：$r_i$，为 $a_i$ `&` $b_i$，分别对应输出 `R`、`A` 和 `B` 的第 $i$ 位。将此按位运算实现为 32 个 AND 门的集合，其中每个 AND 门负责 32 个结果位中的一个。
 * OR：类似地，OR 块是 32 个 OR 门的集合。
-* 加/减块是比 AND 块或 OR 块复杂得多的块；其设计是[下一节](#sec-adder-subtractor)的主题。目前我们注意到，减法器电路与加法器非常相似，因此我们提供一个能够执行任一操作的单一电路。
+* 加/减块是比 AND 块或 OR 块复杂得多的块；其设计是[下一节](#学习目标)的主题。目前我们注意到，减法器电路与加法器非常相似，因此我们提供一个能够执行任一操作的单一电路。
 
 ## 总结
 

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-479a",
-  "title": "Expression",
+  "title": "表达式",
+  "titleEn": "Expression",
   "kind": "io",
   "languages": [
     "c",

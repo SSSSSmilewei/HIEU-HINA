@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-334b",
-  "title": "Eight Point Sets",
+  "title": "八点集",
+  "titleEn": "Eight Point Sets",
   "kind": "io",
   "languages": [
     "c",

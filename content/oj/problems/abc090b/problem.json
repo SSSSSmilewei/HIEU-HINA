@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc090b",
-  "title": "Palindromic Numbers",
+  "title": "回文数",
+  "titleEn": "Palindromic Numbers",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "implementation",
     "strings"
   ],
-  "statementEn": "Find the number of palindromic numbers among the integers between A and $B (inclusive)$. Here, a palindromic number is a positive integer whose string representation in base $10 (without$ leading $zeros) reads$ the same forward and backward.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the number of palindromic numbers among the integers between A and $B (inclusive)$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n11009 11332\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n31415 92653\n\nOutput:\n612\n```\n\n### Note\n\n## Constraints\n\n* $10000 \\leq A \\leq B \\leq 99999$\n* All input values are integers.\n",
+  "statementEn": "Find the number of palindromic numbers among the integers between A and B (inclusive). Here, a palindromic number is a positive integer whose string representation in base 10 (without leading zeros) reads the same forward and backward.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B\n\n### Output\n\nPrint the number of palindromic numbers among the integers between A and B (inclusive).\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n11009 11332\n\nOutput:\n4\n```\n\n**Example 2**\n\n```text\nInput:\n31415 92653\n\nOutput:\n612\n```\n\n### Note\n\n## Constraints\n\n* $10000 \\leq A \\leq B \\leq 99999$\n* All input values are integers.\n",
   "rating": 700
 }

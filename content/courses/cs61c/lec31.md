@@ -13,7 +13,7 @@
 
 >
 
-我们能否在串行处理器上更高效地编写顺序 C 代码？我们在[前面的章节](#sec-dgemm-sequential)中讨论了一些优化。我们可以编写汇编代码，并通过循环展开之类的“微观”优化做得更好——但总的来说，如今的编译器已经相当不错，并不那么容易超越它们。我们可以重写程序，以更好地利用存储层次结构，就像我们之前用缓存分块练习所探索的那样。
+我们能否在串行处理器上更高效地编写顺序 C 代码？我们在[前面的章节](/courses/cs61c/learn/lec30#学习成果-1)中讨论了一些优化。我们可以编写汇编代码，并通过循环展开之类的“微观”优化做得更好——但总的来说，如今的编译器已经相当不错，并不那么容易超越它们。我们可以重写程序，以更好地利用存储层次结构，就像我们之前用缓存分块练习所探索的那样。
 
 但是，我们如何利用 **硬件** 改进？这就是本节的主题。
 
@@ -124,10 +124,10 @@
     </tbody>
 </table>
 
-* [SISD](#fig-sisd)（**Single Instruction, Single Data**，读作“SIS-dee”）：一种串行计算机，在指令流和数据流中均不利用并行性。
-* [SIMD](#fig-simd)（**Single Instruction, Multiple Data**，读作“SIM-dee”）：将单一指令流应用于多个数据流，以执行可自然并行化的操作的计算机。
-* [MISD](#fig-misd)（**Multiple Instruction, Single Data**，读作“MIZ-dee”）：针对可自然并行化的数据操作，利用多条指令流作用于单个数据流。
-* [MIMD](#fig-mimd)（**Multiple Instruction, Multiple Data**，读作“MIM-dee”）：多个自主处理器同时在不同数据上执行不同指令。
+* [SISD](#flynn-分类法-1)（**Single Instruction, Single Data**，读作“SIS-dee”）：一种串行计算机，在指令流和数据流中均不利用并行性。
+* [SIMD](#flynn-分类法-1)（**Single Instruction, Multiple Data**，读作“SIM-dee”）：将单一指令流应用于多个数据流，以执行可自然并行化的操作的计算机。
+* [MISD](#flynn-分类法-1)（**Multiple Instruction, Single Data**，读作“MIZ-dee”）：针对可自然并行化的数据操作，利用多条指令流作用于单个数据流。
+* [MIMD](#flynn-分类法-1)（**Multiple Instruction, Multiple Data**，读作“MIM-dee”）：多个自主处理器同时在不同数据上执行不同指令。
 
 切换下面的标签页，以查看每种体系结构的示例。
 
@@ -135,7 +135,7 @@
 
 **【SISD】**
 
-![Flynn 分类法 SISD 示意图：左侧为数据池，顶部为指令池，二者均输入到中央的处理器单元框。](https://notes.cs61c.org/content/parallel-dlp/images/sisd.png)
+![Flynn 分类法 SISD 示意图：左侧为数据池，顶部为指令池，二者均输入到中央的处理器单元框。](/learn/cs61c/assets/parallel-dlp-sisd.webp)
 
 *SISD：单指令/单数据流*
 
@@ -148,7 +148,7 @@
 
 **【SIMD】**
 
-![Flynn 分类法 SIMD 图：左侧的数据池馈入中央四个并行处理器单元框。顶部单个指令池同样馈入这四个并行处理器单元。](https://notes.cs61c.org/content/parallel-dlp/images/simd.png)
+![Flynn 分类法 SIMD 图：左侧的数据池馈入中央四个并行处理器单元框。顶部单个指令池同样馈入这四个并行处理器单元。](/learn/cs61c/assets/parallel-dlp-simd.webp)
 
 *SIMD：单指令/多数据流*
 
@@ -156,14 +156,14 @@
 
 发出一条指令（例如 “add”），同时操作多对数据。适用于神经网络、成像和科学应用。
 
-* Intel SIMD 指令扩展（参见后面关于 [Intel intrinsics](#sec-intrinsics) 的章节）
+* Intel SIMD 指令扩展（参见后面关于 [Intel intrinsics](#学习成果-3) 的章节）
 * NVIDIA 图形处理器（GPU）[^nvidia]
 
 [^nvidia]: See [NVIDIA Graphics Cards](https://www.nvidia.com/en-us/geforce/graphics-cards/).
 
 **【MISD】**
 
-![Flynn 分类法 MISD 图，其中单个流数据池馈入一个处理器单元，然后再馈入另一个处理器单元，而指令池并行馈入两个处理器单元。](https://notes.cs61c.org/content/parallel-dlp/images/misd.png)
+![Flynn 分类法 MISD 图，其中单个流数据池馈入一个处理器单元，然后再馈入另一个处理器单元，而指令池并行馈入两个处理器单元。](/learn/cs61c/assets/parallel-dlp-misd.webp)
 
 *MISD：多指令/单数据流*
 
@@ -176,7 +176,7 @@
 
 **【MIMD】**
 
-![Flynn 分类法 MIMD 示意图：一个数据池将四路数据流送入四个并行处理器单元，然后再送入另外四个并行处理器单元；一个指令池并行地向第一组处理器单元提供指令，并以第二条指令流并行地向第二组四个处理器单元提供指令。](https://notes.cs61c.org/content/parallel-dlp/images/mimd.png)
+![Flynn 分类法 MIMD 示意图：一个数据池将四路数据流送入四个并行处理器单元，然后再送入另外四个并行处理器单元；一个指令池并行地向第一组处理器单元提供指令，并以第二条指令流并行地向第二组四个处理器单元提供指令。](/learn/cs61c/assets/parallel-dlp-mimd.webp)
 
 *MIMD：多指令/多数据流*
 
@@ -220,13 +220,13 @@ SIMD 架构利用**数据级并行**（Data-Level Parallelism，DLP），同时�
 
 **SIMD 加法**：fig-simd-add 将 SIMD 加法与标量加法进行比较。在标量一侧，我们取一条 `add` 指令，并将其应用于一对操作数 `A` 和 `B`。在 SIMD 一侧，我们执行**向量加法**：我们仍然取一条 `add` 指令，但现在我们对向量 `A` 和 `B` 逐元素执行向量加法。对于 fig-simd-add 中的八元素**向量**，向量加法因此对*八*对操作数（“多数据”）执行*一次*加法（“单指令”）。
 
-![SIMD 与标量加法的并排比较。左侧：八条并行通道绘制为成对分段，因此一条加法指令可同时更新八个独立和。右侧：单次加法对一个 A 操作数和一个 B 操作数进行运算，产生一个结果。标签和通道分组清楚表明，SIMD 在许多数据元素上分摊译码和发射成本，而标量每条指令只发出一个结果。](https://notes.cs61c.org/content/parallel-dlp/images/simd-add.png)
+![SIMD 与标量加法的并排比较。左侧：八条并行通道绘制为成对分段，因此一条加法指令可同时更新八个独立和。右侧：单次加法对一个 A 操作数和一个 B 操作数进行运算，产生一个结果。标签和通道分组清楚表明，SIMD 在许多数据元素上分摊译码和发射成本，而标量每条指令只发出一个结果。](/learn/cs61c/assets/parallel-dlp-simd-add.webp)
 
 *(左) SIMD 加法；(右) 标量加法。*
 
 **SIMD 乘法**：一种常见的向量操作是将某个系数向量 `c` 与某个数据向量 `x` 逐元素相乘。虽然这可以在标量模式下用循环完成（fig-simd-mul），但向量乘法同样会加载一条乘法指令并将其应用于向量内的多对操作数。
 
-![上半部分：Python、C 和 Snap! 中的简短代码片段，展示向量化乘法惯用法。下半部分：示意图，其中四条并排的操作数通道送入逐元素乘法，这些乘法合并为一个四宽结果寄存器块。这种并置突出表明，一次向量化乘法映射为多个一起执行的标量乘积。](https://notes.cs61c.org/content/parallel-dlp/images/simd-mul.png)
+![上半部分：Python、C 和 Snap! 中的简短代码片段，展示向量化乘法惯用法。下半部分：示意图，其中四条并排的操作数通道送入逐元素乘法，这些乘法合并为一个四宽结果寄存器块。这种并置突出表明，一次向量化乘法映射为多个一起执行的标量乘积。](/learn/cs61c/assets/parallel-dlp-simd-mul.webp)
 
 *（左）SIMD 乘法；（右）标量乘法。*
 
@@ -245,11 +245,11 @@ SIMD 架构利用**数据级并行**（Data-Level Parallelism，DLP），同时�
 
 [^bits]: Remember, standardized bytes/words wasn't around back then.
 
-![合成幻灯片，其中包含早期 SIMD 相关系统的水平时间线（包括 MIT Lincoln Lab TX-2 里程碑），旁边是一个小表格，概述了与这些系统共存的寄存器宽度或内建寄存器系列。时间线刻度和表头足够清晰，可在硬件能力旁传达时间顺序进展。](https://notes.cs61c.org/content/parallel-dlp/images/simd-ext.png)
+![合成幻灯片，其中包含早期 SIMD 相关系统的水平时间线（包括 MIT Lincoln Lab TX-2 里程碑），旁边是一个小表格，概述了与这些系统共存的寄存器宽度或内建寄存器系列。时间线刻度和表头足够清晰，可在硬件能力旁传达时间顺序进展。](/learn/cs61c/assets/parallel-dlp-simd-ext.webp)
 
 *最早的 SIMD 扩展：MIT Lincoln Labs TX-2，1957 年。*
 
-![MIT Lincoln Laboratory 的 TX-2 存储体硬件的黑白照片：一排排机柜框架、线束以及 20 世纪 50 年代末机器典型的指示器硬件。该图像将早期分区算术的历史讨论置于真实物理设备之中。](https://notes.cs61c.org/content/parallel-dlp/images/simd-tx2.png)
+![MIT Lincoln Laboratory 的 TX-2 存储体硬件的黑白照片：一排排机柜框架、线束以及 20 世纪 50 年代末机器典型的指示器硬件。该图像将早期分区算术的历史讨论置于真实物理设备之中。](/learn/cs61c/assets/parallel-dlp-simd-tx2.webp)
 
 *TX-2 计算机的存储体。MIT Lincoln Lab。[来源](https://www.billbuxton.com/Lincoln.html)*
 
@@ -263,7 +263,7 @@ SIMD 架构在 20 世纪 90 年代末被引入 Intel 计算机时获得了广泛
 
 [^intel]: See: Intel [Advanced Digtal Media Boost](https://intelmicrotech.blogspot.com/2009/11/intel-advanced-digital-media-boost.html) from 2009.
 
-![SIMD 算术指令的框图，具有四个并行通道。两个源 SIMD 寄存器分别标记为 X3 到 X0 和 Y3 到 Y0；每个通道馈入一个专用运算符气泡（加法、乘法或其他 OP），绘制在源下方。右侧的目标 SIMD 寄存器收集通道输出 X3 OP Y3 到 X0 OP Y0，强调各通道具有相同的操作码语义。](https://notes.cs61c.org/content/parallel-dlp/images/simd-ops.png)
+![SIMD 算术指令的框图，具有四个并行通道。两个源 SIMD 寄存器分别标记为 X3 到 X0 和 Y3 到 Y0；每个通道馈入一个专用运算符气泡（加法、乘法或其他 OP），绘制在源下方。右侧的目标 SIMD 寄存器收集通道输出 X3 OP Y3 到 X0 OP Y0，强调各通道具有相同的操作码语义。](/learn/cs61c/assets/parallel-dlp-simd-ops.webp)
 
 *SIMD 操作数：两个源 SIMD 寄存器操作数，一个目标 SIMD 寄存器。如果源寄存器打包四个等宽的值，那么目标寄存器同样打包四个相同宽度的值。*
 
@@ -278,11 +278,11 @@ fig-intel-evolution 展示了不同 Intel SIMD ISA 随时间的变化。
 * AVX（Advanced Vector Extension）使用 256 位寄存器，首次出现在 2011 年。
 * AVX-512 使用 512 位寄存器，见于最新的 Intel 处理器中。
 
-![从 MMX（1997，64 位多媒体寄存器）经 SSE 系列（128 位 XMM）、AVX 和 AVX2（256 位 YMM），到近期核心上的 AVX-512（512 位 ZMM）的 Intel SIMD ISA 各代水平时间线。刻度标记或标注指出了更宽的向量和新增的指令组，同时强调较新的 CPU 仍保留对较旧 SIMD 操作码的解码，以保持向后兼容。](https://notes.cs61c.org/content/parallel-dlp/images/intel-evolution.png)
+![从 MMX（1997，64 位多媒体寄存器）经 SSE 系列（128 位 XMM）、AVX 和 AVX2（256 位 YMM），到近期核心上的 AVX-512（512 位 ZMM）的 Intel SIMD ISA 各代水平时间线。刻度标记或标注指出了更宽的向量和新增的指令组，同时强调较新的 CPU 仍保留对较旧 SIMD 操作码的解码，以保持向后兼容。](/learn/cs61c/assets/parallel-dlp-intel-evolution.webp)
 
 *Intel x86 SIMD 演进：x86 和 x87 之上的 SIMD 扩展（[浮点数](https://en.wikipedia.org/wiki/X87)）。*
 
-所有 Intel 处理器都向后兼容，因此即使是像 MMX 这样的较旧 SIMD 扩展也仍然存在。我们将看到这如何使 [Intel intrinsics](#sec-intrinsics) 的文档变得复杂。
+所有 Intel 处理器都向后兼容，因此即使是像 MMX 这样的较旧 SIMD 扩展也仍然存在。我们将看到这如何使 [Intel intrinsics](#学习成果-3) 的文档变得复杂。
 
 ## DGEMM：使用 Intel Intrinsics 的 SIMD
 
@@ -299,8 +299,8 @@ fig-intel-evolution 展示了不同 Intel SIMD ISA 随时间的变化。
 
 在继续之前，我们建议复习：
 
-* [DGEMM 基准测试](#sec-dgemm-benchmark)
-* 串行程序上的[性能优化](#sec-dgemm-sisd)
+* [DGEMM 基准测试](/courses/cs61c/learn/lec30#演示信息)
+* 串行程序上的[性能优化](/courses/cs61c/learn/lec30#学习成果-3)
 
 > 此处官方笔记嵌入了另一节的内容（#fig-dgemm），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-dlp/>
 
@@ -320,9 +320,9 @@ fig-intel-evolution 展示了不同 Intel SIMD ISA 随时间的变化。
 
 有了执行 SIMD 乘法的能力，我们很容易想用新的 256 位宽寄存器加载 A 的行块和 B 的列块，以进行点积所需的逐元素乘法，如图 fig-dgemm-simd-naive 所示。
 
-![使用三个分别标记为 A、B 和 C 的矩阵面板展示朴素 SIMD DGEMM 的示意图。A 的第 0 行和 B 的若干列被勾勒或加阴影，以显示在一步点积中哪些操作数会加载到宽 SIMD 寄存器中；元素 C[0,0] 被强调为累加器槽位。该图展示了将同一点积中的若干独立乘法打包到一个 SIMD 指令流中，然后再求和到 C 中。](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-naive.png)
+![使用三个分别标记为 A、B 和 C 的矩阵面板展示朴素 SIMD DGEMM 的示意图。A 的第 0 行和 B 的若干列被勾勒或加阴影，以显示在一步点积中哪些操作数会加载到宽 SIMD 寄存器中；元素 C[0,0] 被强调为累加器槽位。该图展示了将同一点积中的若干独立乘法打包到一个 SIMD 指令流中，然后再求和到 C 中。](/learn/cs61c/assets/parallel-dlp-dgemm-simd-naive.webp)
 
-*“朴素”SIMD DGEMM 利用 SIMD 架构寄存器在单个点积_内部_并行化乘法。勾勒出的方框表示哪些值被加载到 256 位宽寄存器中。[^block-assumption] [^block-assumption]: 在 fig-dgemm-simd-naive 中，我们假设缓存具有 256 位块。这延续了我们[缓存分块讨论](#sec-cache-blocking)中的缓存假设。*
+*“朴素”SIMD DGEMM 利用 SIMD 架构寄存器在单个点积_内部_并行化乘法。勾勒出的方框表示哪些值被加载到 256 位宽寄存器中。[^block-assumption] [^block-assumption]: 在 fig-dgemm-simd-naive 中，我们假设缓存具有 256 位块。这延续了我们[缓存分块讨论](/courses/cs61c/learn/lec29#学习成果)中的缓存假设。*
 
 这种朴素 SIMD 实现比我们的朴素 DGEMM 表现更好，但比在 C 中使用 `register` 关键字指定窄寄存器更差：
 
@@ -338,7 +338,7 @@ simd,naive:     0.416584 seconds
 
 我们接下来应用 cache 分块：先转置 B，再利用 256 位宽（四个 double）的寄存器进行逐元素乘法：
 
-![与朴素 SIMD 情形相同的三矩阵布局，但 B 显示为转置后的形式，因此连续内存访问与 SIMD 加载对齐。A 的第 0 行以及沿转置后 B 布局的连续条带被高亮，以表示 256 位宽寄存器的填充；C[0,0] 仍是高亮的输出单元。该图强调，转置 B 将按列遍历转换为适合行主序的块，以供 SIMD 内核使用。](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-transpose.png)
+![与朴素 SIMD 情形相同的三矩阵布局，但 B 显示为转置后的形式，因此连续内存访问与 SIMD 加载对齐。A 的第 0 行以及沿转置后 B 布局的连续条带被高亮，以表示 256 位宽寄存器的填充；C[0,0] 仍是高亮的输出单元。该图强调，转置 B 将按列遍历转换为适合行主序的块，以供 SIMD 内核使用。](/learn/cs61c/assets/parallel-dlp-dgemm-simd-transpose.webp)
 
 *“转置”SIMD DGEMM 使用转置后的 B 来加载 B 的列，以简化内存访问。带轮廓的方框表示哪些值被加载到 256 位宽的寄存器中。*
 
@@ -353,11 +353,11 @@ simd,transpose: 0.275622 seconds
 
 ### DGEMM 9：分块 SIMD DGEMM
 
-回想一下，cache 分块是对我们的算法进行任何重新设计以调整内存访问。[之前](#sec-cache-blocking-tiling)，我们讨论了矩阵乘法的子矩阵分块方法——其中我们用当前的一组 A 的行和一组 B 的列来计算 C 的多个元素。
+回想一下，cache 分块是对我们的算法进行任何重新设计以调整内存访问。[之前](/courses/cs61c/learn/lec29#方法-3带子矩阵计算分块的缓存分块)，我们讨论了矩阵乘法的子矩阵分块方法——其中我们用当前的一组 A 的行和一组 B 的列来计算 C 的多个元素。
 
 在图 fig-dgemm-simd-block 中，我们假设标量与向量的乘积可以作为一个向量运算来计算，前提是将该标量复制到长度相同的向量的每个元素中。
 
-![分块 SIMD 矩阵乘法示意图，分为左右两个区域。左：C 的一行，从 C[i,j] 开始并行累加四个相邻元素。右：云状分组，其中 B 第 k 行的四个元素由标量 A[i,k] 缩放，并在各次 k 迭代中求和；箭头或索引表示内层 k 循环。两个面板共同展示了一个分块如何在每一步更新 C 条目的短向量时复用 A 和 B 数据。](https://notes.cs61c.org/content/parallel-dlp/images/dgemm-simd-block.png)
+![分块 SIMD 矩阵乘法示意图，分为左右两个区域。左：C 的一行，从 C[i,j] 开始并行累加四个相邻元素。右：云状分组，其中 B 第 k 行的四个元素由标量 A[i,k] 缩放，并在各次 k 迭代中求和；箭头或索引表示内层 k 循环。两个面板共同展示了一个分块如何在每一步更新 C 条目的短向量时复用 A 和 B 数据。](/learn/cs61c/assets/parallel-dlp-dgemm-simd-block.webp)
 
 *通过迭代地将 B 的第 $k$ 行中四个元素（从 $B_{kj}$ 开始）用 $A_{ik}$ 缩放后的结果相加，计算 C 的四个元素（从 $C_{ij}$ 开始）。*
 
@@ -388,17 +388,17 @@ simd,tiled:     0.356344 seconds
 |  |  |  |  |  |
 |---|---|---|---|---|
 | 程序 | `-O0` | `-O1` | `-O2` | `-O3` |
-| [DGEMM](#code-dgemm)（原始） | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
-| [使用寄存器的 DGEMM](#code-dgemm-reg) | 0.277462 | 0.191474 | 0.191921 | 0.126439 |
-| [DGEMM，朴素 SIMD](#code-dgemm-simd-naive) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
-| [DGEMM 转置 SIMD](#code-dgemm-simd-transpose) | 0.275622 | 0.031824 | 0.032188 | 0.031978 |
-| [DGEMM 分块 SIMD](#code-dgemm-simd-tile) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
+| [DGEMM](/courses/cs61c/learn/lec30#dgemm-代码基准测试)（原始） | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
+| [使用寄存器的 DGEMM](/courses/cs61c/learn/lec30#dgemm-4register-关键字) | 0.277462 | 0.191474 | 0.191921 | 0.126439 |
+| [DGEMM，朴素 SIMD](#dgemm-simd-代码) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
+| [DGEMM 转置 SIMD](#dgemm-simd-代码) | 0.275622 | 0.031824 | 0.032188 | 0.031978 |
+| [DGEMM 分块 SIMD](#dgemm-simd-代码) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
 
 一般来说，大部分加速效果并非来自一次执行多个数学运算，而是来自一次进行**大规模内存加载/存储**。
 
 ### DGEMM SIMD 代码
 
-本节讨论的三种算法利用了 Intel SIMD 扩展。你会在下面的代码中看到，SIMD 指令以 [Intel Intrinsics](#sec-intrinsics) 的形式用 C 编写。更多内容即将呈现！
+本节讨论的三种算法利用了 Intel SIMD 扩展。你会在下面的代码中看到，SIMD 指令以 [Intel Intrinsics](#学习成果-3) 的形式用 C 编写。更多内容即将呈现！
 
 **【DGEMM，SIMD 朴素版】**
 
@@ -562,7 +562,7 @@ SIMD Scalar `dgemm` Matrix Multiplication - result stored in column major order.
 
 >
 
-我们[之前](#sec-simd-intel-isa)已经讨论过，Intel SIMD 指令集架构（ISA）是基础 Intel x86/x87 架构的**扩展**。ISA 指定**汇编指令**。在本节中，我们从高层次讨论汇编指令格式，然后更侧重于如何使用 **Intel Intrinsics** 从我们的高级 C 程序中调用这些汇编指令。
+我们[之前](#intel-simd-指令集架构isa)已经讨论过，Intel SIMD 指令集架构（ISA）是基础 Intel x86/x87 架构的**扩展**。ISA 指定**汇编指令**。在本节中，我们从高层次讨论汇编指令格式，然后更侧重于如何使用 **Intel Intrinsics** 从我们的高级 C 程序中调用这些汇编指令。
 
 ### Intel ISA（续）
 
@@ -572,13 +572,13 @@ SIMD 指令作为基础指令集的扩展，不同系统支持不同的 SIMD 指
 
 Intel SIMD 架构使用的“宽”寄存器与 x86/x87 中使用的通用寄存器和浮点寄存器是分开的。例如，SSE2 扩展具有 128-bit 寄存器。如图 fig-intel-simd-regs 所示，这些 128-bit 宽的寄存器可以按不同方式解释为**打包**的值：两个 64-bit 字、四个 32-bit 字，等等。
 
-![图：比较相同的物理寄存器位在 SSE 与 AVX 下如何被解释。上方图示：128 位 XMM 通道以堆叠矩形展示，列举了诸如四个单精度浮点数、两个双精度浮点数、十六个字节、八个 16 位字、四个 32 位双字、两个 64 位四字或一个 128 位块的打包方式。下方图示：256 位 YMM 通道展示了并排打包的八个浮点数或四个双精度浮点数。标签标明每个通道的位宽，以便读者将内建类型映射到寄存器图示。](https://notes.cs61c.org/content/parallel-dlp/images/intel-simd-regs.png)
+![图：比较相同的物理寄存器位在 SSE 与 AVX 下如何被解释。上方图示：128 位 XMM 通道以堆叠矩形展示，列举了诸如四个单精度浮点数、两个双精度浮点数、十六个字节、八个 16 位字、四个 32 位双字、两个 64 位四字或一个 128 位块的打包方式。下方图示：256 位 YMM 通道展示了并排打包的八个浮点数或四个双精度浮点数。标签标明每个通道的位宽，以便读者将内建类型映射到寄存器图示。](/learn/cs61c/assets/parallel-dlp-intel-simd-regs.webp)
 
 *Intel SSE/AVX-128 的 128-bit-wide 寄存器和 AVX 的 256-bit-wide 寄存器可打包不同数量的数据类型。在 Intel 架构中，字是 16-bits，因此单精度浮点数是双字（32bit），双精度浮点数是四字（64-bit）。*
 
 作为附注，来自旧扩展的寄存器作用于现代扩展的低位，如图 fig-intel-simd-regs-compatible 所示。
 
-![AVX YMM 与旧版 XMM 寄存器的兼容性示意图。前景：三个宽 YMM 寄存器块（圆点暗示更大的物理寄存器堆），每个跨越 256 bits。背景：淡淡的半宽 XMM 覆盖层仅占据每个 YMM 的低 128 bits，表明 SSE 指令仍针对较低通道，而 AVX 指令可使用完整宽度。箭头或阴影阐明 XMM 与 YMM 名称之间的别名关系。](https://notes.cs61c.org/content/parallel-dlp/images/intel-simd-regs-compatible.png)
+![AVX YMM 与旧版 XMM 寄存器的兼容性示意图。前景：三个宽 YMM 寄存器块（圆点暗示更大的物理寄存器堆），每个跨越 256 bits。背景：淡淡的半宽 XMM 覆盖层仅占据每个 YMM 的低 128 bits，表明 SSE 指令仍针对较低通道，而 AVX 指令可使用完整宽度。箭头或阴影阐明 XMM 与 YMM 名称之间的别名关系。](/learn/cs61c/assets/parallel-dlp-intel-simd-regs-compatible.webp)
 
 *AVX 256 位宽的 YMM 寄存器。旧版 SSE 指令（使用 XMM 寄存器）仍可用于操作 YMM 寄存器的低 128 位。*
 
@@ -638,7 +638,7 @@ RISC-V 没有标准的向量库，所以我们在课程 hive 机器上使用 x86
 
 C 具有带类型的变量（与汇编不同，汇编只有存储位的硬件寄存器）。要使用 Intel intrinsics，我们必须将寄存器声明为特定 Intel intrinsic 变量类型的 C 变量。
 
-![用于已声明的 Intel intrinsic 变量（如 __m256d）的带注释寄存器条。一条水平条被划分为四个等宽槽位，从左到右标记为 X3 到 X0，每个槽位表示 256 位 AVX 寄存器中的一个双精度通道。图注将图示与 C intrinsic 类型联系起来，该类型为向量化算术打包四个 double。](https://notes.cs61c.org/content/parallel-dlp/images/intrinsic-reg.png)
+![用于已声明的 Intel intrinsic 变量（如 __m256d）的带注释寄存器条。一条水平条被划分为四个等宽槽位，从左到右标记为 X3 到 X0，每个槽位表示 256 位 AVX 寄存器中的一个双精度通道。图注将图示与 C intrinsic 类型联系起来，该类型为向量化算术打包四个 double。](/learn/cs61c/assets/parallel-dlp-intrinsic-reg.webp)
 
 *在 Intel AVX 扩展家族中，寄存器宽度为 256 位。相应的 Intel intrinsic `__m256d reg;` 声明表明，`reg` 是一个 256 位宽的 AVX 寄存器，其中打包了四个双精度浮点值。*
 
@@ -666,7 +666,7 @@ C 具有带类型的变量（与汇编不同，汇编只有存储位的硬件寄
 
 幸运的是，大多数 Intel intrinsic 过程和数据类型都采用类似的格式。fig-intrinsics-format 提供了一个指南。
 
-![关于 Intel intrinsic 命名约定的教学海报，包含三个堆叠面板。顶部：通用模板字符串 _mm<width>_<operation>_<element type>，并解释每个以下划线分隔的字段。中部：示例 _mm256_add_epi32，展示 256 位向量内的八个 32 位有符号整数通道，以及该助记符如何编码宽度、add 和打包的 32 位整数。底部：加载示例，目标是一个包含四个 32 位浮点数的 128 位寄存器，包括由 intrinsic 后缀隐含的内存对齐提示。](https://notes.cs61c.org/content/parallel-dlp/images/intrinsics-format.png)
+![关于 Intel intrinsic 命名约定的教学海报，包含三个堆叠面板。顶部：通用模板字符串 _mm<width>_<operation>_<element type>，并解释每个以下划线分隔的字段。中部：示例 _mm256_add_epi32，展示 256 位向量内的八个 32 位有符号整数通道，以及该助记符如何编码宽度、add 和打包的 32 位整数。底部：加载示例，目标是一个包含四个 32 位浮点数的 128 位寄存器，包括由 intrinsic 后缀隐含的内存对齐提示。](/learn/cs61c/assets/parallel-dlp-intrinsics-format.webp)
 
 *Intel 指令与格式。*
 
@@ -693,7 +693,7 @@ C 具有带类型的变量（与汇编不同，汇编只有存储位的硬件寄
 
 > **提示**：快速检查
 >
-> [下面的伪代码](#code-simd-ex-pseudo) 做什么？我们暂时抽象掉了 Intel Intrinsics，以便你可以专注于代码的向量流程。
+> [下面的伪代码](#示例) 做什么？我们暂时抽象掉了 Intel Intrinsics，以便你可以专注于代码的向量流程。
 >
 
 ```c
@@ -731,7 +731,7 @@ void simd_example_pseudo() {
 > 1. 通过将数组 `arr` 的元素 4-7 加到 `sum_sse` 来处理这些元素。
 > 1. 计算 `sum_sse` 中元素的和。具体做法是将 `sum_sse` 打包后的值存储到 C 的 `int` 数组 `tmp_arr` 中，然后使用常规 C 对 `tmp_arr` 的值求和。
 
-让我们用 Intel Intrinsics 重写这段伪代码，你能解释[下面的代码](#code-simd-ex-sse)如何实现前面的向量伪代码吗？
+让我们用 Intel Intrinsics 重写这段伪代码，你能解释[下面的代码](#示例)如何实现前面的向量伪代码吗？
 
 **【Intel Intrinsics】**
 
@@ -769,14 +769,14 @@ int simd_example_sse() {
 
 > **提示**：快速检查
 >
-> 考虑 [SSE 代码](#code-simd-ex-sse) 第 21 行中的 `sum` 变量。为什么我们不能将 `sum` 计算为 Intel intrinsic 过程调用的结果？
+> 考虑 [SSE 代码](#示例) 第 21 行中的 `sum` 变量。为什么我们不能将 `sum` 计算为 Intel intrinsic 过程调用的结果？
 
 > **注**：显示答案
 > 这不是“单指令多数据”操作，因为数据通道并不独立。相反，对数组元素求和（“累积和”）意味着后续加法依赖于先前的加法。
 
 > **提示**：快速检查
 >
-> 考虑 [SSE 代码](#code-simd-ex-sse) 第 14 行和第 20 行中使用的加载和存储指令：
+> 考虑 [SSE 代码](#示例) 第 14 行和第 20 行中使用的加载和存储指令：
 >
 > * `tmp = _mm_loadu_si128((__m128i *) (arr + 4));`
 > * `_mm_storeu_si128((__m128i *) tmp_arr, sum_sse);`

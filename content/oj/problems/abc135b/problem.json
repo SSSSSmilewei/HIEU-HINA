@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc135b",
-  "title": "0 or 1 Swap",
+  "title": "0 或 1 次交换",
+  "titleEn": "0 or 1 Swap",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "sortings"
   ],
-  "statementEn": "### Problem Statement\n\nWe have a sequence $p = {p_1$,\\ p_2,\\ ...,\\ p_N} which is a permutation of {1,\\ 2,\\ ...,\\ N}.\n\nYou can perform the following operation at most once: choose integers i and $j (1 \\leq i < j \\leq N)$, and swap p_i and p_j. Note that you can also choose not to perform it.\n\nPrint `YES` if you can sort p in ascending order in this way, and `NO` otherwise.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\np_1 p_2 ... p_N\n\n### Output\n\nPrint `YES` if you can sort p in ascending order in the way stated in the problem statement, and `NO` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n5 2 3 4 1\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n5\n2 4 3 5 1\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\n7\n1 2 3 4 5 6 7\n\nOutput:\nYES\n```\n",
+  "statementEn": "### Problem Statement\n\nWe have a sequence $p = \\{p_1,\\ p_2,\\ ...,\\ p_N\\}$ which is a permutation of $\\{1,\\ 2,\\ ...,\\ N\\}$.\n\nYou can perform the following operation at most once: choose integers i and $j (1 \\leq i < j \\leq N)$, and swap p_i and p_j. Note that you can also choose not to perform it.\n\nPrint `YES` if you can sort p in ascending order in this way, and `NO` otherwise.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\np_1 p_2 ... p_N\n\n### Output\n\nPrint `YES` if you can sort p in ascending order in the way stated in the problem statement, and `NO` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n5 2 3 4 1\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n5\n2 4 3 5 1\n\nOutput:\nNO\n```\n\n**Example 3**\n\n```text\nInput:\n7\n1 2 3 4 5 6 7\n\nOutput:\nYES\n```\n",
   "rating": 600
 }

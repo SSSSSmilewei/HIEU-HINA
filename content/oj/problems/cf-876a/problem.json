@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-876a",
-  "title": "Trip For Meal",
+  "title": "觅食之旅",
+  "titleEn": "Trip For Meal",
   "kind": "io",
   "languages": [
     "c",

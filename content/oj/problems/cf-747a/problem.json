@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-747a",
-  "title": "Display Size",
+  "title": "显示器尺寸",
+  "titleEn": "Display Size",
   "kind": "io",
   "languages": [
     "c",

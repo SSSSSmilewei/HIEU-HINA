@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc066a",
-  "title": "ringring",
+  "title": "铃铛",
+  "titleEn": "ringring",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "Snuke is buying a bicycle. The bicycle of his choice does not come with a bell, so he has to buy one separately.\n\nHe has very high awareness of safety, and decides to buy two bells, one for each hand.\n\nThe store sells three kinds of bells for the price of a, b and c $yen (the$ currency of $Japan)$, respectively. Find the minimum total price of two different bells.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b c\n\n### Output\n\nPrint the minimum total price of two different bells.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n700 600 780\n\nOutput:\n1300\n```\n\n**Example 2**\n\n```text\nInput:\n10000 10000 10000\n\nOutput:\n20000\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq a$,b,$c \\leq 10000$\n* a, b and c are integers.\n",
+  "statementEn": "Snuke is buying a bicycle. The bicycle of his choice does not come with a bell, so he has to buy one separately.\n\nHe has very high awareness of safety, and decides to buy two bells, one for each hand.\n\nThe store sells three kinds of bells for the price of a, b and c yen (the currency of Japan), respectively. Find the minimum total price of two different bells.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\na b c\n\n### Output\n\nPrint the minimum total price of two different bells.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n700 600 780\n\nOutput:\n1300\n```\n\n**Example 2**\n\n```text\nInput:\n10000 10000 10000\n\nOutput:\n20000\n```\n\n### Note\n\n## Constraints\n\n* $1 \\leq a$,b,$c \\leq 10000$\n* a, b and c are integers.\n",
   "rating": 600
 }

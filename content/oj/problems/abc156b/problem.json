@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc156b",
-  "title": "Digits",
+  "title": "数位",
+  "titleEn": "Digits",
   "kind": "io",
   "languages": [
     "c",

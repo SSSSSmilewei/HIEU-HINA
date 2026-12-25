@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-430b",
-  "title": "Balls Game",
+  "title": "小球游戏",
+  "titleEn": "Balls Game",
   "kind": "io",
   "languages": [
     "c",
